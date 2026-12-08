@@ -1,0 +1,735 @@
+{
+ "_meta": {
+  "status": "candidate",
+  "review": "pending_clinical_review",
+  "runtime_allowed": false,
+  "clinicalStatus": "CLINICALLY_PENDING",
+  "release": "NO_GO_CLINICAL_RELEASE",
+  "sourceLanguage": "en",
+  "translationStatus": {
+   "en": "source",
+   "es": "machine_draft_unreviewed",
+   "pt": "machine_draft_unreviewed",
+   "fr": "machine_draft_unreviewed",
+   "de": "machine_draft_unreviewed",
+   "it": "machine_draft_unreviewed",
+   "ru": "machine_draft_unreviewed",
+   "tr": "machine_draft_unreviewed",
+   "id": "machine_draft_unreviewed",
+   "zh": "machine_draft_unreviewed",
+   "ja": "machine_draft_unreviewed",
+   "ko": "machine_draft_unreviewed",
+   "hi": "machine_draft_unreviewed",
+   "ar": "machine_draft_unreviewed"
+  },
+  "translatedBy": "Claude Code",
+  "reviewedBy": null,
+  "date": "2026-12-07",
+  "scope": "Hypokalaemia: adults and children beyond the neonatal period. Neonates out of scope.",
+  "note": "Structured app reference; canonical modules remain primary. No mL/h, volume or product equivalence is derived. RCUK 2025 adult arrest-only regimen documented as information pending medical validation (no automatic order). Paediatric K 3.0 mmol/L classified as mild (owner decision 07/12/2026). RCUK 2025 paediatric arrest regimen documented as information pending medical validation (owner decision DEC-209-E2)."
+ },
+ "sources": {
+  "sps": {
+   "title": "NHS Specialist Pharmacy Service. Treating acute hypokalaemia in adults",
+   "version": "updated 24 Nov 2026",
+   "url": "https://sps.nhs.uk/articles/hypokalaemia/",
+   "retrieved": "2026-12-07",
+   "population": "adult",
+   "label": "SPS"
+  },
+  "rch": {
+   "title": "Royal Children's Hospital Melbourne. Clinical Practice Guideline: Hypokalaemia",
+   "version": "last updated Oct 2024",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/Hypokalaemia/",
+   "retrieved": "2026-12-07",
+   "population": "pediatric",
+   "label": "RCH"
+  },
+  "rcuk2025": {
+   "title": "Resuscitation Council UK. Guidelines 2025: Special circumstances (hypokalaemia)",
+   "version": "2025",
+   "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
+   "retrieved": "2026-12-07",
+   "population": "adult",
+   "label": "RCUK 2025"
+  },
+  "module_adult": {
+   "title": "Canonical module potassium-emergencies",
+   "version": "repository HEAD",
+   "url": "clinical/modules/renal-metabolic.md#potassium-emergencies",
+   "retrieved": "2026-12-07",
+   "population": "adult",
+   "label": "potassium-emergencies"
+  },
+  "module_camg": {
+   "title": "Canonical module calcium-magnesium-emergencies",
+   "version": "repository HEAD",
+   "url": "clinical/modules/renal-metabolic.md#calcium-magnesium-emergencies",
+   "retrieved": "2026-12-07",
+   "population": "adult",
+   "label": "calcium-magnesium-emergencies"
+  },
+  "module_ped": {
+   "title": "Canonical module pediatric-electrolyte-emergencies",
+   "version": "repository HEAD",
+   "url": "clinical/modules/special-populations.md#pediatric-electrolyte-emergencies",
+   "retrieved": "2026-12-07",
+   "population": "pediatric",
+   "label": "pediatric-electrolyte-emergencies"
+  },
+  "owner_209": {
+   "title": "Owner order #209 (07/12/2026 16:19 UTC): initial safety actions and gates",
+   "version": "issuecomment-7488480895",
+   "url": "https://github.com/JuanCopado/Emergency/issues/209#issuecomment-7488480895",
+   "retrieved": "2026-12-07",
+   "population": "both",
+   "label": "#209"
+  },
+  "owner_20261207": {
+   "title": "Owner decisions 07/12/2026 (#209 a–d): RCUK arrest regimen documented, SPS concentration, local disposition, paediatric K 3.0",
+   "version": "DEC-209-B1..B4",
+   "url": "clinical/references/owner-decisions-2026-12-07-p1-209.json",
+   "retrieved": "2026-12-07",
+   "population": "both",
+   "label": "Owner 07/12"
+  },
+  "rcuk2025_ped": {
+   "title": "Resuscitation Council UK. Guidelines 2025: Paediatric Life Support (reversible causes and special circumstances: hypokalaemia)",
+   "version": "2025",
+   "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+   "retrieved": "2026-12-07",
+   "population": "pediatric",
+   "label": "RCUK 2025 PLS"
+  },
+  "owner_20261207e": {
+   "title": "Owner decisions 07/12/2026 (#209 E1–E3): implausible paediatric interval, paediatric arrest regimen documented, paediatric weight plausibility",
+   "version": "DEC-209-E1..E3",
+   "url": "clinical/references/owner-decisions-2026-12-07-p1-209.json",
+   "retrieved": "2026-12-07",
+   "population": "pediatric",
+   "label": "Owner 07/12 E"
+  }
+ },
+ "adult": [
+  {
+   "id": "a_immediate",
+   "phase": "immediate",
+   "sources": [
+    "module_adult",
+    "owner_209"
+   ],
+   "text": {
+    "en": "Severe (<2.5 mmol/L) or symptomatic hypokalaemia: immediate ABCDE assessment, 12-lead ECG and continuous ECG monitoring, IV access and senior or critical care review. Do not delay treatment to repeat the sample when there are symptoms or ECG change.",
+    "es": "Hipopotasemia grave (<2,5 mmol/L) o sintomática: valoración ABCDE inmediata, ECG de 12 derivaciones y monitorización ECG continua, acceso IV y valoración por senior o cuidados críticos. No retrasar el tratamiento para repetir la muestra si hay síntomas o cambios en el ECG.",
+    "pt": "Hipocaliemia grave (<2,5 mmol/L) ou sintomática: avaliação ABCDE imediata, ECG de 12 derivações e monitorização ECG contínua, acesso IV e avaliação por sénior ou cuidados intensivos. Não atrasar o tratamento para repetir a amostra se houver sintomas ou alterações no ECG.",
+    "fr": "Hypokaliémie sévère (<2,5 mmol/L) ou symptomatique : évaluation ABCDE immédiate, ECG 12 dérivations et monitorage ECG continu, accès IV et avis senior ou réanimation. Ne pas retarder le traitement pour répéter le prélèvement en cas de symptômes ou de modification de l'ECG.",
+    "de": "Schwere (<2,5 mmol/L) oder symptomatische Hypokaliämie: sofortige ABCDE-Beurteilung, 12-Kanal-EKG und kontinuierliches EKG-Monitoring, IV-Zugang und Beurteilung durch Oberarzt oder Intensivmedizin. Die Behandlung bei Symptomen oder EKG-Veränderungen nicht für eine Probenwiederholung verzögern.",
+    "it": "Ipokaliemia grave (<2,5 mmol/L) o sintomatica: valutazione ABCDE immediata, ECG a 12 derivazioni e monitoraggio ECG continuo, accesso EV e valutazione senior o di terapia intensiva. Non ritardare il trattamento per ripetere il campione in presenza di sintomi o alterazioni ECG.",
+    "ru": "Тяжёлая (<2,5 mmol/L) или симптомная гипокалиемия: немедленная оценка ABCDE, ЭКГ в 12 отведениях и непрерывный ЭКГ-мониторинг, внутривенный доступ и осмотр старшим врачом или реаниматологом. Не откладывать лечение ради повторного анализа при симптомах или изменениях ЭКГ.",
+    "tr": "Ağır (<2,5 mmol/L) veya semptomatik hipokalemi: hemen ABCDE değerlendirmesi, 12 derivasyonlu EKG ve sürekli EKG monitörizasyonu, IV erişim ve kıdemli hekim veya yoğun bakım değerlendirmesi. Semptom veya EKG değişikliği varsa örneği tekrarlamak için tedaviyi geciktirmeyin.",
+    "id": "Hipokalemia berat (<2,5 mmol/L) atau simtomatik: segera nilai ABCDE, EKG 12 sadapan dan pemantauan EKG kontinu, akses IV, serta evaluasi oleh dokter senior atau perawatan intensif. Jangan menunda terapi untuk mengulang sampel bila ada gejala atau perubahan EKG.",
+    "zh": "严重（<2.5 mmol/L）或有症状的低钾血症：立即进行 ABCDE 评估、12 导联心电图和持续心电监护，建立静脉通路，并由上级医师或重症团队评估。有症状或心电图改变时，不要为复查标本而延误治疗。",
+    "ja": "重症（<2.5 mmol/L）または症候性の低カリウム血症：直ちに ABCDE 評価、12 誘導心電図と持続心電図モニタリング、静脈路確保、上級医または集中治療チームの評価を行う。症状や心電図変化がある場合、再検のために治療を遅らせない。",
+    "ko": "중증(<2.5 mmol/L) 또는 증상이 있는 저칼륨혈증: 즉시 ABCDE 평가, 12 유도 심전도와 지속 심전도 감시, 정맥로 확보, 상급의 또는 중환자 진료팀 평가. 증상이나 심전도 변화가 있으면 재검을 위해 치료를 지연하지 않는다.",
+    "hi": "गंभीर (<2.5 mmol/L) या लक्षणयुक्त हाइपोकैलिमिया: तुरंत ABCDE मूल्यांकन, 12-लीड ECG और निरंतर ECG निगरानी, IV पहुंच तथा वरिष्ठ या क्रिटिकल केयर समीक्षा। लक्षण या ECG परिवर्तन होने पर नमूना दोहराने के लिए उपचार में देरी न करें।",
+    "ar": "نقص بوتاسيوم الدم الشديد (<2.5 mmol/L) أو العرضي: تقييم ABCDE فوري، وتخطيط قلب بـ 12 اتجاهًا ومراقبة مستمرة لتخطيط القلب، ووصول وريدي، ومراجعة من طبيب أول أو فريق الرعاية الحرجة. لا تؤخر العلاج لإعادة العينة عند وجود أعراض أو تغير في تخطيط القلب."
+   }
+  },
+  {
+   "id": "a_assess",
+   "phase": "assess",
+   "sources": [
+    "module_adult",
+    "sps"
+   ],
+   "text": {
+    "en": "Assess symptoms (weakness, paralysis, arrhythmia) and ECG change; measure magnesium, renal function, glucose, blood gas and urine output; identify ongoing losses (diarrhoea, vomiting, renal), transcellular shift and medicines (loop and thiazide diuretics, beta-agonists, insulin, theophylline, aminoglycosides).",
+    "es": "Valorar síntomas (debilidad, parálisis, arritmia) y cambios en el ECG; medir magnesio, función renal, glucosa, gasometría y diuresis; identificar pérdidas en curso (diarrea, vómitos, renales), redistribución transcelular y fármacos (diuréticos de asa y tiazídicos, beta-agonistas, insulina, teofilina, aminoglucósidos).",
+    "pt": "Avaliar sintomas (fraqueza, paralisia, arritmia) e alterações no ECG; medir magnésio, função renal, glicose, gasometria e débito urinário; identificar perdas em curso (diarreia, vómitos, renais), redistribuição transcelular e fármacos (diuréticos de ansa e tiazídicos, beta-agonistas, insulina, teofilina, aminoglicosídeos).",
+    "fr": "Évaluer les symptômes (faiblesse, paralysie, arythmie) et les modifications de l'ECG ; doser magnésium, fonction rénale, glucose, gaz du sang et diurèse ; identifier les pertes en cours (diarrhée, vomissements, rénales), le transfert transcellulaire et les médicaments (diurétiques de l'anse et thiazidiques, bêta-agonistes, insuline, théophylline, aminosides).",
+    "de": "Symptome (Schwäche, Lähmung, Arrhythmie) und EKG-Veränderungen beurteilen; Magnesium, Nierenfunktion, Glukose, Blutgas und Urinausscheidung messen; laufende Verluste (Durchfall, Erbrechen, renal), transzelluläre Verschiebung und Medikamente (Schleifen- und Thiaziddiuretika, Beta-Agonisten, Insulin, Theophyllin, Aminoglykoside) erkennen.",
+    "it": "Valutare sintomi (debolezza, paralisi, aritmia) e alterazioni ECG; misurare magnesio, funzione renale, glucosio, emogasanalisi e diuresi; identificare perdite in corso (diarrea, vomito, renali), shift transcellulare e farmaci (diuretici dell'ansa e tiazidici, beta-agonisti, insulina, teofillina, aminoglicosidi).",
+    "ru": "Оценить симптомы (слабость, паралич, аритмия) и изменения ЭКГ; определить магний, функцию почек, глюкозу, газы крови и диурез; выявить продолжающиеся потери (диарея, рвота, почечные), трансцеллюлярный сдвиг и препараты (петлевые и тиазидные диуретики, бета-агонисты, инсулин, теофиллин, аминогликозиды).",
+    "tr": "Semptomları (güçsüzlük, paralizi, aritmi) ve EKG değişikliğini değerlendirin; magnezyum, böbrek fonksiyonu, glukoz, kan gazı ve idrar çıkışını ölçün; süren kayıpları (ishal, kusma, renal), hücreler arası kaymayı ve ilaçları (kıvrım ve tiyazid diüretikleri, beta-agonistler, insülin, teofilin, aminoglikozidler) belirleyin.",
+    "id": "Nilai gejala (lemah, paralisis, aritmia) dan perubahan EKG; ukur magnesium, fungsi ginjal, glukosa, gas darah dan produksi urin; identifikasi kehilangan yang berlangsung (diare, muntah, ginjal), pergeseran transeluler dan obat (diuretik loop dan tiazid, beta-agonis, insulin, teofilin, aminoglikosida).",
+    "zh": "评估症状（无力、瘫痪、心律失常）和心电图改变；检测镁、肾功能、血糖、血气和尿量；识别持续丢失（腹泻、呕吐、肾性）、跨细胞转移和药物（袢利尿剂和噻嗪类利尿剂、β受体激动剂、胰岛素、茶碱、氨基糖苷类）。",
+    "ja": "症状（筋力低下、麻痺、不整脈）と心電図変化を評価し、マグネシウム、腎機能、血糖、血液ガス、尿量を測定する。持続する喪失（下痢、嘔吐、腎性）、細胞内外シフト、薬剤（ループ利尿薬・サイアザイド系利尿薬、β刺激薬、インスリン、テオフィリン、アミノグリコシド）を確認する。",
+    "ko": "증상(근력 저하, 마비, 부정맥)과 심전도 변화를 평가하고 마그네슘, 신기능, 혈당, 혈액가스, 소변량을 측정한다. 지속적 손실(설사, 구토, 신성), 세포 내외 이동, 약물(고리 이뇨제와 티아지드 이뇨제, 베타 작용제, 인슐린, 테오필린, 아미노글리코사이드)을 확인한다.",
+    "hi": "लक्षण (कमज़ोरी, लकवा, अतालता) और ECG परिवर्तन का आकलन करें; मैग्नीशियम, गुर्दे का कार्य, ग्लूकोज़, रक्त गैस और मूत्र उत्पादन मापें; जारी हानि (दस्त, उल्टी, गुर्दे से), कोशिकीय स्थानांतरण और दवाएं (लूप और थियाज़ाइड मूत्रवर्धक, बीटा-एगोनिस्ट, इंसुलिन, थियोफ़िलीन, एमिनोग्लाइकोसाइड) पहचानें।",
+    "ar": "قيّم الأعراض (الضعف، الشلل، اضطراب النظم) وتغير تخطيط القلب؛ قِس المغنيسيوم ووظائف الكلى والغلوكوز وغازات الدم وإدرار البول؛ حدد الفقد المستمر (إسهال، قيء، كلوي) والانتقال عبر الخلايا والأدوية (مدرات العروة والثيازيد، ناهضات بيتا، الإنسولين، الثيوفيلين، الأمينوغليكوزيدات)."
+   }
+  },
+  {
+   "id": "a_severity",
+   "phase": "severity",
+   "sources": [
+    "sps"
+   ],
+   "text": {
+    "en": "Severity (SPS): mild 3.0–3.5, moderate 2.5–2.9, severe <2.5 mmol/L.",
+    "es": "Gravedad (SPS): leve 3,0–3,5, moderada 2,5–2,9, grave <2,5 mmol/L.",
+    "pt": "Gravidade (SPS): ligeira 3,0–3,5, moderada 2,5–2,9, grave <2,5 mmol/L.",
+    "fr": "Sévérité (SPS) : légère 3,0–3,5, modérée 2,5–2,9, sévère <2,5 mmol/L.",
+    "de": "Schweregrad (SPS): leicht 3,0–3,5, mittel 2,5–2,9, schwer <2,5 mmol/L.",
+    "it": "Gravità (SPS): lieve 3,0–3,5, moderata 2,5–2,9, grave <2,5 mmol/L.",
+    "ru": "Тяжесть (SPS): лёгкая 3,0–3,5, умеренная 2,5–2,9, тяжёлая <2,5 mmol/L.",
+    "tr": "Şiddet (SPS): hafif 3,0–3,5, orta 2,5–2,9, ağır <2,5 mmol/L.",
+    "id": "Derajat (SPS): ringan 3,0–3,5, sedang 2,5–2,9, berat <2,5 mmol/L.",
+    "zh": "严重程度（SPS）：轻度 3.0–3.5，中度 2.5–2.9，重度 <2.5 mmol/L。",
+    "ja": "重症度（SPS）：軽症 3.0–3.5、中等症 2.5–2.9、重症 <2.5 mmol/L。",
+    "ko": "중증도(SPS): 경증 3.0–3.5, 중등증 2.5–2.9, 중증 <2.5 mmol/L.",
+    "hi": "गंभीरता (SPS): हल्का 3.0–3.5, मध्यम 2.5–2.9, गंभीर <2.5 mmol/L।",
+    "ar": "الشدة (SPS): خفيف 3.0–3.5، متوسط 2.5–2.9، شديد <2.5 mmol/L."
+   }
+  },
+  {
+   "id": "a_route",
+   "phase": "route",
+   "sources": [
+    "sps",
+    "module_adult"
+   ],
+   "text": {
+    "en": "Oral replacement when safe. Oral is not suitable for severe hypokalaemia, nil by mouth, absent or limited gastrointestinal absorption, oral intolerance or when immediate correction is required. Severe or symptomatic hypokalaemia: IV potassium chloride in hospital.",
+    "es": "Reposición oral cuando sea segura. La vía oral no es adecuada en hipopotasemia grave, dieta absoluta, absorción digestiva nula o limitada, intolerancia oral o cuando se requiere corrección inmediata. Hipopotasemia grave o sintomática: cloruro potásico IV en el hospital.",
+    "pt": "Reposição oral quando segura. A via oral não é adequada na hipocaliemia grave, em pausa alimentar, com absorção gastrointestinal ausente ou limitada, intolerância oral ou quando é necessária correção imediata. Hipocaliemia grave ou sintomática: cloreto de potássio IV no hospital.",
+    "fr": "Supplémentation orale si elle est sûre. La voie orale ne convient pas en cas d'hypokaliémie sévère, de jeûne, d'absorption digestive absente ou limitée, d'intolérance orale ou lorsqu'une correction immédiate est nécessaire. Hypokaliémie sévère ou symptomatique : chlorure de potassium IV à l'hôpital.",
+    "de": "Orale Substitution, wenn sicher. Oral ist ungeeignet bei schwerer Hypokaliämie, Nahrungskarenz, fehlender oder eingeschränkter gastrointestinaler Resorption, oraler Unverträglichkeit oder wenn eine sofortige Korrektur nötig ist. Schwere oder symptomatische Hypokaliämie: Kaliumchlorid IV im Krankenhaus.",
+    "it": "Reintegrazione orale quando sicura. La via orale non è adatta in caso di ipokaliemia grave, digiuno, assorbimento gastrointestinale assente o limitato, intolleranza orale o quando serve una correzione immediata. Ipokaliemia grave o sintomatica: cloruro di potassio EV in ospedale.",
+    "ru": "Пероральное восполнение, если безопасно. Пероральный путь не подходит при тяжёлой гипокалиемии, запрете приёма пищи, отсутствующем или ограниченном всасывании, непереносимости приёма внутрь или когда требуется немедленная коррекция. Тяжёлая или симптомная гипокалиемия: калия хлорид внутривенно в стационаре.",
+    "tr": "Güvenliyse oral replasman. Oral yol ağır hipokalemide, ağızdan beslenme yasağında, gastrointestinal emilim yok veya sınırlıysa, oral intoleransta veya hemen düzeltme gerektiğinde uygun değildir. Ağır veya semptomatik hipokalemi: hastanede IV potasyum klorür.",
+    "id": "Penggantian oral bila aman. Jalur oral tidak sesuai pada hipokalemia berat, puasa, absorpsi saluran cerna tidak ada atau terbatas, intoleransi oral atau bila perlu koreksi segera. Hipokalemia berat atau simtomatik: kalium klorida IV di rumah sakit.",
+    "zh": "安全时口服补钾。重度低钾血症、禁食、胃肠吸收缺失或受限、不能耐受口服或需要立即纠正时，不适合口服。重度或有症状的低钾血症：在医院静脉输注氯化钾。",
+    "ja": "安全であれば経口補充。重症低カリウム血症、絶飲食、消化管吸収の欠如または制限、経口不耐、または即時補正が必要な場合は経口は適さない。重症または症候性の低カリウム血症：病院で塩化カリウムを静注（点滴）する。",
+    "ko": "안전하면 경구 보충. 중증 저칼륨혈증, 금식, 위장관 흡수가 없거나 제한된 경우, 경구 불내성 또는 즉각적 교정이 필요할 때는 경구가 적합하지 않다. 중증 또는 증상이 있는 저칼륨혈증: 병원에서 염화칼륨 정맥 투여.",
+    "hi": "सुरक्षित होने पर मौखिक प्रतिस्थापन। गंभीर हाइपोकैलिमिया, मुंह से कुछ न देने, अनुपस्थित या सीमित जठरांत्र अवशोषण, मौखिक असहिष्णुता या तत्काल सुधार की आवश्यकता में मौखिक मार्ग उपयुक्त नहीं है। गंभीर या लक्षणयुक्त हाइपोकैलिमिया: अस्पताल में IV पोटैशियम क्लोराइड।",
+    "ar": "التعويض الفموي عندما يكون آمنًا. الطريق الفموي غير مناسب في نقص البوتاسيوم الشديد، أو الصيام عن الفم، أو غياب الامتصاص المعدي المعوي أو محدوديته، أو عدم تحمل الفم، أو عند الحاجة إلى تصحيح فوري. نقص البوتاسيوم الشديد أو العرضي: كلوريد البوتاسيوم الوريدي في المستشفى."
+   }
+  },
+  {
+   "id": "a_oral",
+   "phase": "oral",
+   "sources": [
+    "sps"
+   ],
+   "text": {
+    "en": "Oral: mild, potassium 24 mmol up to 2–3 times a day; moderate, 24–36 mmol up to 3–4 times a day; with or after food.",
+    "es": "Oral: leve, potasio 24 mmol hasta 2–3 veces al día; moderada, 24–36 mmol hasta 3–4 veces al día; con o tras la comida.",
+    "pt": "Oral: ligeira, potássio 24 mmol até 2–3 vezes por dia; moderada, 24–36 mmol até 3–4 vezes por dia; com ou após a refeição.",
+    "fr": "Orale : légère, potassium 24 mmol jusqu'à 2–3 fois par jour ; modérée, 24–36 mmol jusqu'à 3–4 fois par jour ; pendant ou après le repas.",
+    "de": "Oral: leicht, Kalium 24 mmol bis zu 2–3-mal täglich; mittel, 24–36 mmol bis zu 3–4-mal täglich; zu oder nach dem Essen.",
+    "it": "Orale: lieve, potassio 24 mmol fino a 2–3 volte al giorno; moderata, 24–36 mmol fino a 3–4 volte al giorno; durante o dopo i pasti.",
+    "ru": "Внутрь: лёгкая — калий 24 mmol до 2–3 раз в день; умеренная — 24–36 mmol до 3–4 раз в день; во время или после еды.",
+    "tr": "Oral: hafif, potasyum 24 mmol günde 2–3 kereye kadar; orta, 24–36 mmol günde 3–4 kereye kadar; yemekle veya yemekten sonra.",
+    "id": "Oral: ringan, kalium 24 mmol hingga 2–3 kali sehari; sedang, 24–36 mmol hingga 3–4 kali sehari; bersama atau setelah makan.",
+    "zh": "口服：轻度，钾 24 mmol，每日最多 2–3 次；中度，24–36 mmol，每日最多 3–4 次；随餐或餐后服用。",
+    "ja": "経口：軽症はカリウム 24 mmol を日に 2–3 回まで、中等症は 24–36 mmol を日に 3–4 回まで、食事中または食後に。",
+    "ko": "경구: 경증은 칼륨 24 mmol 하루 최대 2–3회, 중등증은 24–36 mmol 하루 최대 3–4회, 식사와 함께 또는 식후.",
+    "hi": "मौखिक: हल्का, पोटैशियम 24 mmol दिन में 2–3 बार तक; मध्यम, 24–36 mmol दिन में 3–4 बार तक; भोजन के साथ या बाद।",
+    "ar": "فمويًا: الخفيف، بوتاسيوم 24 mmol حتى 2–3 مرات يوميًا؛ المتوسط، 24–36 mmol حتى 3–4 مرات يوميًا؛ مع الطعام أو بعده."
+   }
+  },
+  {
+   "id": "a_iv_prep",
+   "phase": "iv",
+   "sources": [
+    "sps",
+    "module_adult"
+   ],
+   "text": {
+    "en": "IV: glucose-free ready-to-use diluted solution where possible; peripheral concentration ≤40 mmol/L; central line if a higher concentration or rate is needed; always an infusion pump. Never IV push; never prescribe potassium only in mL without mmol and final concentration.",
+    "es": "IV: solución diluida lista para usar y sin glucosa cuando sea posible; concentración periférica ≤40 mmol/L; vía central si se necesita mayor concentración o velocidad; siempre bomba de infusión. Nunca en bolo IV; nunca prescribir potasio solo en mL sin mmol y concentración final.",
+    "pt": "IV: solução diluída pronta a usar e sem glicose sempre que possível; concentração periférica ≤40 mmol/L; via central se for necessária maior concentração ou velocidade; sempre bomba de perfusão. Nunca em bólus IV; nunca prescrever potássio apenas em mL sem mmol e concentração final.",
+    "fr": "IV : solution diluée prête à l'emploi sans glucose si possible ; concentration périphérique ≤40 mmol/L ; voie centrale si une concentration ou un débit plus élevé est nécessaire ; toujours une pompe. Jamais en bolus IV ; ne jamais prescrire le potassium uniquement en mL sans mmol ni concentration finale.",
+    "de": "IV: glukosefreie, gebrauchsfertig verdünnte Lösung, wenn möglich; periphere Konzentration ≤40 mmol/L; zentraler Zugang, wenn höhere Konzentration oder Rate nötig ist; immer Infusionspumpe. Niemals IV-Bolus; Kalium niemals nur in mL ohne mmol und Endkonzentration verordnen.",
+    "it": "EV: soluzione diluita pronta all'uso senza glucosio quando possibile; concentrazione periferica ≤40 mmol/L; accesso centrale se serve concentrazione o velocità maggiore; sempre pompa d'infusione. Mai in bolo EV; mai prescrivere potassio solo in mL senza mmol e concentrazione finale.",
+    "ru": "Внутривенно: по возможности готовый разведённый раствор без глюкозы; периферическая концентрация ≤40 mmol/L; центральный доступ, если нужна более высокая концентрация или скорость; всегда инфузомат. Никогда не вводить болюсно; никогда не назначать калий только в mL без mmol и конечной концентрации.",
+    "tr": "IV: mümkünse glukozsuz, kullanıma hazır seyreltik çözelti; periferik konsantrasyon ≤40 mmol/L; daha yüksek konsantrasyon veya hız gerekiyorsa santral yol; her zaman infüzyon pompası. Asla IV bolus yapmayın; potasyumu asla mmol ve son konsantrasyon olmadan yalnızca mL olarak yazmayın.",
+    "id": "IV: larutan encer siap pakai tanpa glukosa bila memungkinkan; konsentrasi perifer ≤40 mmol/L; jalur sentral bila perlu konsentrasi atau kecepatan lebih tinggi; selalu pompa infus. Jangan pernah bolus IV; jangan pernah meresepkan kalium hanya dalam mL tanpa mmol dan konsentrasi akhir.",
+    "zh": "静脉：尽可能使用不含葡萄糖的即用型稀释溶液；外周浓度 ≤40 mmol/L；需要更高浓度或速度时使用中心静脉；始终使用输液泵。禁止静脉推注；禁止仅以 mL 开具钾而不注明 mmol 和最终浓度。",
+    "ja": "静脈投与：可能な限りブドウ糖を含まない調製済み希釈液を用いる。末梢濃度 ≤40 mmol/L。より高い濃度や速度が必要なら中心静脈。常に輸液ポンプを使用する。静脈ワンショットは禁止。mmol と最終濃度を示さずに mL のみでカリウムを処方してはならない。",
+    "ko": "정맥: 가능하면 포도당이 없는 즉시 사용 희석 용액; 말초 농도 ≤40 mmol/L; 더 높은 농도나 속도가 필요하면 중심정맥; 항상 수액 펌프 사용. 정맥 일시 주사 금지; mmol과 최종 농도 없이 mL로만 칼륨을 처방하지 않는다.",
+    "hi": "IV: जहां संभव हो ग्लूकोज़-रहित, उपयोग हेतु तैयार पतला घोल; परिधीय सांद्रता ≤40 mmol/L; अधिक सांद्रता या दर की आवश्यकता हो तो सेंट्रल लाइन; हमेशा इन्फ़्यूज़न पंप। कभी IV पुश नहीं; mmol और अंतिम सांद्रता के बिना केवल mL में पोटैशियम कभी न लिखें।",
+    "ar": "وريديًا: محلول مخفف جاهز للاستخدام خالٍ من الغلوكوز متى أمكن؛ التركيز المحيطي ≤40 mmol/L؛ قسطرة مركزية إذا لزم تركيز أو معدل أعلى؛ مضخة تسريب دائمًا. لا حقن وريدي سريع أبدًا؛ لا يوصف البوتاسيوم أبدًا بالـ mL فقط دون mmol والتركيز النهائي."
+   }
+  },
+  {
+   "id": "a_iv_rate",
+   "phase": "iv",
+   "sources": [
+    "module_adult",
+    "sps",
+    "owner_20261207"
+   ],
+   "text": {
+    "en": "Rate: usual monitored rate 10 mmol/h; a short emergency rate up to 20 mmol/h only with continuous ECG, controlled pump and protocol-approved concentration and access. Maximum 2–3 mmol/kg in 24 h. The SPS initial amount of 20–40 or 40 mmol/L is a concentration: no mmol dose, volume or mL/h is derived from it.",
+    "es": "Velocidad: velocidad habitual monitorizada 10 mmol/h; una velocidad urgente breve de hasta 20 mmol/h solo con ECG continuo, bomba controlada y concentración y acceso aprobados por protocolo. Máximo 2–3 mmol/kg en 24 h. La cantidad inicial de SPS de 20–40 o 40 mmol/L es una concentración: de ella no se deriva dosis en mmol, volumen ni mL/h.",
+    "pt": "Velocidade: velocidade habitual monitorizada 10 mmol/h; uma velocidade urgente breve até 20 mmol/h apenas com ECG contínuo, bomba controlada e concentração e acesso aprovados por protocolo. Máximo 2–3 mmol/kg em 24 h. A quantidade inicial da SPS de 20–40 ou 40 mmol/L é uma concentração: dela não se deriva dose em mmol, volume nem mL/h.",
+    "fr": "Débit : débit habituel surveillé 10 mmol/h ; un bref débit d'urgence jusqu'à 20 mmol/h uniquement avec ECG continu, pompe contrôlée et concentration et accès approuvés par protocole. Maximum 2–3 mmol/kg sur 24 h. La quantité initiale SPS de 20–40 ou 40 mmol/L est une concentration : aucune dose en mmol, aucun volume ni mL/h n'en est déduit.",
+    "de": "Rate: übliche überwachte Rate 10 mmol/h; eine kurze Notfallrate bis 20 mmol/h nur mit kontinuierlichem EKG, kontrollierter Pumpe sowie per Protokoll freigegebener Konzentration und Zugang. Maximal 2–3 mmol/kg in 24 h. Die SPS-Anfangsmenge von 20–40 oder 40 mmol/L ist eine Konzentration: daraus wird keine mmol-Dosis, kein Volumen und keine mL/h abgeleitet.",
+    "it": "Velocità: velocità abituale monitorata 10 mmol/h; una breve velocità d'urgenza fino a 20 mmol/h solo con ECG continuo, pompa controllata e concentrazione e accesso approvati da protocollo. Massimo 2–3 mmol/kg in 24 h. La quantità iniziale SPS di 20–40 o 40 mmol/L è una concentrazione: da essa non si ricava una dose in mmol, un volume né mL/h.",
+    "ru": "Скорость: обычная скорость под мониторингом 10 mmol/h; короткая экстренная скорость до 20 mmol/h только при непрерывной ЭКГ, контролируемом насосе и утверждённых протоколом концентрации и доступе. Максимум 2–3 mmol/kg за 24 h. Начальное количество SPS 20–40 или 40 mmol/L — это концентрация: из неё не выводится доза в mmol, объём или mL/h.",
+    "tr": "Hız: olağan monitörize hız 10 mmol/h; 20 mmol/h'ye kadar kısa acil hız yalnızca sürekli EKG, kontrollü pompa ve protokolce onaylı konsantrasyon ve erişimle. 24 h içinde en fazla 2–3 mmol/kg. SPS'nin 20–40 veya 40 mmol/L başlangıç miktarı bir konsantrasyondur: bundan mmol doz, hacim veya mL/h türetilmez.",
+    "id": "Kecepatan: kecepatan terpantau biasa 10 mmol/h; kecepatan darurat singkat hingga 20 mmol/h hanya dengan EKG kontinu, pompa terkontrol serta konsentrasi dan akses yang disetujui protokol. Maksimum 2–3 mmol/kg dalam 24 h. Jumlah awal SPS 20–40 atau 40 mmol/L adalah konsentrasi: tidak diturunkan dosis mmol, volume atau mL/h darinya.",
+    "zh": "速度：常规监护速度 10 mmol/h；短时紧急速度最高 20 mmol/h，仅限持续心电监护、受控输液泵以及方案批准的浓度和通路。24 h 内最多 2–3 mmol/kg。SPS 的初始量 20–40 或 40 mmol/L 是浓度：不能据此推算 mmol 剂量、容量或 mL/h。",
+    "ja": "速度：通常のモニター下速度は 10 mmol/h。短時間の緊急速度 20 mmol/h までは、持続心電図、制御されたポンプ、プロトコルで承認された濃度と投与経路がある場合に限る。24 h で最大 2–3 mmol/kg。SPS の初期量 20–40 または 40 mmol/L は濃度であり、ここから mmol 用量、容量、mL/h を導いてはならない。",
+    "ko": "속도: 일반 감시 속도 10 mmol/h; 최대 20 mmol/h의 단시간 응급 속도는 지속 심전도, 제어된 펌프, 프로토콜이 승인한 농도와 투여 경로가 있을 때만. 24 h 동안 최대 2–3 mmol/kg. SPS 초기량 20–40 또는 40 mmol/L는 농도이며, 이로부터 mmol 용량, 부피 또는 mL/h를 산출하지 않는다.",
+    "hi": "दर: सामान्य निगरानी दर 10 mmol/h; 20 mmol/h तक की अल्पकालिक आपात दर केवल निरंतर ECG, नियंत्रित पंप और प्रोटोकॉल-स्वीकृत सांद्रता व पहुंच के साथ। 24 h में अधिकतम 2–3 mmol/kg। SPS की 20–40 या 40 mmol/L की प्रारंभिक मात्रा एक सांद्रता है: इससे कोई mmol खुराक, आयतन या mL/h नहीं निकाला जाता।",
+    "ar": "المعدل: المعدل المعتاد تحت المراقبة 10 mmol/h؛ معدل إسعافي قصير حتى 20 mmol/h فقط مع تخطيط قلب مستمر ومضخة مضبوطة وتركيز ووصول معتمدين في البروتوكول. الحد الأقصى 2–3 mmol/kg خلال 24 h. الكمية الأولية لدى SPS البالغة 20–40 أو 40 mmol/L هي تركيز: لا تُشتق منها جرعة mmol أو حجم أو mL/h."
+   }
+  },
+  {
+   "id": "a_renal",
+   "phase": "gate",
+   "sources": [
+    "sps",
+    "owner_209"
+   ],
+   "text": {
+    "en": "Renal impairment: lower doses may be required because of hyperkalaemia risk. Oliguria or anuria: senior review before replacement.",
+    "es": "Insuficiencia renal: pueden requerirse dosis menores por riesgo de hiperpotasemia. Oliguria o anuria: valoración por senior antes de reponer.",
+    "pt": "Insuficiência renal: podem ser necessárias doses menores pelo risco de hipercaliemia. Oligúria ou anúria: avaliação por sénior antes de repor.",
+    "fr": "Insuffisance rénale : des doses plus faibles peuvent être nécessaires en raison du risque d'hyperkaliémie. Oligurie ou anurie : avis senior avant la supplémentation.",
+    "de": "Niereninsuffizienz: wegen Hyperkaliämierisiko können niedrigere Dosen nötig sein. Oligurie oder Anurie: oberärztliche Beurteilung vor der Substitution.",
+    "it": "Insufficienza renale: possono servire dosi più basse per rischio di iperkaliemia. Oliguria o anuria: valutazione senior prima della reintegrazione.",
+    "ru": "Почечная недостаточность: могут потребоваться меньшие дозы из-за риска гиперкалиемии. Олигурия или анурия: осмотр старшим врачом до восполнения.",
+    "tr": "Böbrek yetmezliği: hiperkalemi riski nedeniyle daha düşük dozlar gerekebilir. Oligüri veya anüri: replasmandan önce kıdemli hekim değerlendirmesi.",
+    "id": "Gangguan ginjal: mungkin perlu dosis lebih rendah karena risiko hiperkalemia. Oliguria atau anuria: evaluasi dokter senior sebelum penggantian.",
+    "zh": "肾功能损害：因高钾血症风险可能需要减量。少尿或无尿：补钾前由上级医师评估。",
+    "ja": "腎機能障害：高カリウム血症のリスクにより減量が必要な場合がある。乏尿または無尿：補充前に上級医が評価する。",
+    "ko": "신기능 장애: 고칼륨혈증 위험 때문에 더 낮은 용량이 필요할 수 있다. 핍뇨 또는 무뇨: 보충 전 상급의 평가.",
+    "hi": "गुर्दे की क्षति: हाइपरकैलिमिया के जोखिम के कारण कम खुराक की आवश्यकता हो सकती है। ऑलिगुरिया या एनुरिया: प्रतिस्थापन से पहले वरिष्ठ समीक्षा।",
+    "ar": "القصور الكلوي: قد تلزم جرعات أقل بسبب خطر فرط بوتاسيوم الدم. قلة البول أو انقطاعه: مراجعة من طبيب أول قبل التعويض."
+   }
+  },
+  {
+   "id": "a_magnesium",
+   "phase": "magnesium",
+   "sources": [
+    "rcuk2025",
+    "module_camg"
+   ],
+   "text": {
+    "en": "Correct magnesium deficit concurrently where appropriate; the severe symptomatic hypomagnesaemia regimen is in the calcium and magnesium emergencies guide.",
+    "es": "Corregir a la vez el déficit de magnesio cuando proceda; la pauta de hipomagnesemia grave sintomática está en la guía de urgencias de calcio y magnesio.",
+    "pt": "Corrigir em simultâneo o défice de magnésio quando indicado; o esquema da hipomagnesemia grave sintomática está na guia de emergências de cálcio e magnésio.",
+    "fr": "Corriger simultanément le déficit en magnésium si indiqué ; le schéma de l'hypomagnésémie sévère symptomatique figure dans le guide des urgences calcium et magnésium.",
+    "de": "Magnesiummangel gleichzeitig korrigieren, wenn angezeigt; das Schema der schweren symptomatischen Hypomagnesiämie steht im Leitfaden Kalzium- und Magnesiumnotfälle.",
+    "it": "Correggere contemporaneamente il deficit di magnesio quando indicato; lo schema dell'ipomagnesiemia grave sintomatica è nella guida delle emergenze di calcio e magnesio.",
+    "ru": "Одновременно корригировать дефицит магния, когда это показано; схема тяжёлой симптомной гипомагниемии приведена в руководстве по неотложным состояниям кальция и магния.",
+    "tr": "Uygunsa magnezyum eksikliğini eş zamanlı düzeltin; ağır semptomatik hipomagnezemi rejimi kalsiyum ve magnezyum acilleri kılavuzundadır.",
+    "id": "Koreksi defisit magnesium bersamaan bila sesuai; regimen hipomagnesemia berat simtomatik ada di panduan kegawatan kalsium dan magnesium.",
+    "zh": "在适当时同时纠正镁缺乏；重度有症状低镁血症的方案见钙镁急症指南。",
+    "ja": "適応があればマグネシウム欠乏を同時に補正する。重症症候性低マグネシウム血症のレジメンはカルシウム・マグネシウム救急ガイドにある。",
+    "ko": "적절한 경우 마그네슘 결핍을 동시에 교정한다; 중증 증상성 저마그네슘혈증 요법은 칼슘·마그네슘 응급 지침에 있다.",
+    "hi": "उचित होने पर मैग्नीशियम की कमी को साथ-साथ ठीक करें; गंभीर लक्षणयुक्त हाइपोमैग्नीसीमिया की पद्धति कैल्शियम और मैग्नीशियम आपातकाल मार्गदर्शिका में है।",
+    "ar": "صحح نقص المغنيسيوم بالتزامن عند الاقتضاء؛ نظام نقص مغنيسيوم الدم العرضي الشديد موجود في دليل طوارئ الكالسيوم والمغنيسيوم."
+   }
+  },
+  {
+   "id": "a_monitor",
+   "phase": "monitor",
+   "sources": [
+    "sps"
+   ],
+   "text": {
+    "en": "Monitor serum potassium, magnesium and renal function during replacement, with ECG monitoring for high-concentration potassium; repeat doses only after rechecking serum potassium.",
+    "es": "Monitorizar potasio sérico, magnesio y función renal durante la reposición, con monitorización ECG si se usa potasio de alta concentración; repetir dosis solo tras volver a medir el potasio sérico.",
+    "pt": "Monitorizar potássio sérico, magnésio e função renal durante a reposição, com monitorização ECG se for usado potássio de alta concentração; repetir doses apenas após nova medição do potássio sérico.",
+    "fr": "Surveiller kaliémie, magnésium et fonction rénale pendant la supplémentation, avec monitorage ECG en cas de potassium concentré ; ne répéter les doses qu'après un nouveau dosage de la kaliémie.",
+    "de": "Serumkalium, Magnesium und Nierenfunktion während der Substitution überwachen, mit EKG-Monitoring bei hochkonzentriertem Kalium; Dosen nur nach erneuter Messung des Serumkaliums wiederholen.",
+    "it": "Monitorare potassiemia, magnesio e funzione renale durante la reintegrazione, con monitoraggio ECG se si usa potassio ad alta concentrazione; ripetere le dosi solo dopo una nuova misurazione della potassiemia.",
+    "ru": "Контролировать калий сыворотки, магний и функцию почек во время восполнения, с ЭКГ-мониторингом при введении высококонцентрированного калия; повторять дозы только после повторного измерения калия.",
+    "tr": "Replasman sırasında serum potasyumu, magnezyum ve böbrek fonksiyonunu izleyin; yüksek konsantrasyonlu potasyumda EKG monitörizasyonu yapın; dozları yalnızca serum potasyumunu yeniden ölçtükten sonra tekrarlayın.",
+    "id": "Pantau kalium serum, magnesium dan fungsi ginjal selama penggantian, dengan pemantauan EKG bila memakai kalium konsentrasi tinggi; ulangi dosis hanya setelah kalium serum diperiksa ulang.",
+    "zh": "补钾期间监测血清钾、镁和肾功能，使用高浓度钾时进行心电监护；仅在复查血清钾后重复给药。",
+    "ja": "補充中は血清カリウム、マグネシウム、腎機能をモニターし、高濃度カリウムでは心電図モニタリングを行う。追加投与は血清カリウムを再測定した後に限る。",
+    "ko": "보충 중 혈청 칼륨, 마그네슘, 신기능을 감시하고 고농도 칼륨에는 심전도 감시를 한다; 혈청 칼륨을 재측정한 후에만 반복 투여한다.",
+    "hi": "प्रतिस्थापन के दौरान सीरम पोटैशियम, मैग्नीशियम और गुर्दे के कार्य की निगरानी करें, उच्च-सांद्रता पोटैशियम के साथ ECG निगरानी करें; सीरम पोटैशियम दोबारा जांचने के बाद ही खुराक दोहराएं।",
+    "ar": "راقب بوتاسيوم المصل والمغنيسيوم ووظائف الكلى أثناء التعويض، مع مراقبة تخطيط القلب عند استخدام بوتاسيوم عالي التركيز؛ لا تكرر الجرعات إلا بعد إعادة قياس بوتاسيوم المصل."
+   }
+  },
+  {
+   "id": "a_disposition",
+   "phase": "disposition",
+   "sources": [
+    "sps",
+    "owner_209",
+    "owner_20261207"
+   ],
+   "text": {
+    "en": "IV potassium only in hospital with monitoring. Adult admission level and transfer criteria are not defined in the cited sources: local decision (pending).",
+    "es": "Potasio IV solo en el hospital con monitorización. El nivel de ingreso y los criterios de traslado del adulto no están definidos en las fuentes citadas: decisión local (pendiente).",
+    "pt": "Potássio IV apenas no hospital com monitorização. O nível de internamento e os critérios de transferência do adulto não estão definidos nas fontes citadas: decisão local (pendente).",
+    "fr": "Potassium IV uniquement à l'hôpital sous surveillance. Le niveau d'hospitalisation et les critères de transfert de l'adulte ne sont pas définis dans les sources citées : décision locale (en attente).",
+    "de": "Kalium IV nur im Krankenhaus mit Überwachung. Aufnahmestufe und Verlegungskriterien für Erwachsene sind in den zitierten Quellen nicht definiert: lokale Entscheidung (ausstehend).",
+    "it": "Potassio EV solo in ospedale con monitoraggio. Livello di ricovero e criteri di trasferimento dell'adulto non sono definiti nelle fonti citate: decisione locale (in sospeso).",
+    "ru": "Внутривенный калий только в стационаре с мониторингом. Уровень госпитализации и критерии перевода взрослых в цитируемых источниках не определены: локальное решение (ожидается).",
+    "tr": "IV potasyum yalnızca hastanede monitörizasyonla. Erişkin yatış düzeyi ve sevk ölçütleri kaynaklarda tanımlı değildir: yerel karar (beklemede).",
+    "id": "Kalium IV hanya di rumah sakit dengan pemantauan. Tingkat rawat inap dan kriteria rujukan dewasa tidak ditetapkan dalam sumber yang dikutip: keputusan lokal (tertunda).",
+    "zh": "静脉补钾仅在医院监护下进行。所引用来源未规定成人收治级别和转运标准：由当地决定（待定）。",
+    "ja": "静注カリウムはモニタリング下の病院でのみ行う。成人の入院レベルと転送基準は引用した情報源に定義されていない：施設の判断（保留）。",
+    "ko": "정맥 칼륨은 감시가 가능한 병원에서만. 성인 입원 수준과 전원 기준은 인용 출처에 정의되어 있지 않다: 기관 결정(보류).",
+    "hi": "IV पोटैशियम केवल निगरानी सहित अस्पताल में। उद्धृत स्रोतों में वयस्क भर्ती स्तर और स्थानांतरण मानदंड परिभाषित नहीं हैं: स्थानीय निर्णय (लंबित)।",
+    "ar": "البوتاسيوم الوريدي في المستشفى فقط مع المراقبة. مستوى الإدخال ومعايير النقل للبالغين غير محددة في المصادر المذكورة: قرار محلي (معلق)."
+   }
+  },
+  {
+   "id": "a_arrest",
+   "phase": "arrest",
+   "sources": [
+    "rcuk2025",
+    "owner_20261207"
+   ],
+   "text": {
+    "en": "Hypokalaemic cardiac arrest (adults, RCUK 2025): ALS pathway. RCUK documents potassium chloride 20 mmol IV/IO over 2–3 min, followed by 10 mmol over 2 min, then monitoring potassium and adjusting the infusion. Documented information pending medical validation: no automatic order, volume, concentration or infusion rate is generated. Arrest only: never in a patient with a pulse; not extrapolated to children.",
+    "es": "Parada cardíaca por hipopotasemia (adultos, RCUK 2025): vía SVA. RCUK documenta cloruro potásico 20 mmol IV/IO en 2–3 min, seguido de 10 mmol en 2 min, y después vigilar el potasio y ajustar la infusión. Información documentada pendiente de validación médica: no se genera ninguna orden automática, volumen, concentración ni velocidad de infusión. Solo en parada: nunca en un paciente con pulso; no se extrapola a niños.",
+    "pt": "Paragem cardíaca por hipocaliemia (adultos, RCUK 2025): via SAV. O RCUK documenta cloreto de potássio 20 mmol IV/IO em 2–3 min, seguido de 10 mmol em 2 min, e depois monitorizar o potássio e ajustar a perfusão. Informação documentada pendente de validação médica: não é gerada nenhuma prescrição automática, volume, concentração nem velocidade de perfusão. Apenas em paragem: nunca num doente com pulso; não é extrapolado para crianças.",
+    "fr": "Arrêt cardiaque hypokaliémique (adultes, RCUK 2025) : filière ALS. Le RCUK documente le chlorure de potassium 20 mmol IV/IO en 2–3 min, suivi de 10 mmol en 2 min, puis la surveillance de la kaliémie et l'ajustement de la perfusion. Information documentée en attente de validation médicale : aucune prescription automatique, aucun volume, aucune concentration ni aucun débit de perfusion n'est généré. Arrêt uniquement : jamais chez un patient avec pouls ; non extrapolé aux enfants.",
+    "de": "Hypokaliämischer Herzstillstand (Erwachsene, RCUK 2025): ALS-Pfad. Das RCUK dokumentiert Kaliumchlorid 20 mmol IV/IO über 2–3 min, gefolgt von 10 mmol über 2 min, danach Kaliumkontrolle und Anpassung der Infusion. Dokumentierte Information, ärztliche Validierung ausstehend: Es wird keine automatische Verordnung, kein Volumen, keine Konzentration und keine Infusionsrate erzeugt. Nur im Stillstand: nie bei einem Patienten mit Puls; keine Übertragung auf Kinder.",
+    "it": "Arresto cardiaco ipokaliemico (adulti, RCUK 2025): percorso ALS. RCUK documenta potassio cloruro 20 mmol EV/IO in 2–3 min, seguito da 10 mmol in 2 min, poi monitoraggio del potassio e adeguamento dell'infusione. Informazione documentata in attesa di validazione medica: non viene generata alcuna prescrizione automatica, volume, concentrazione né velocità di infusione. Solo in arresto: mai in un paziente con polso; non estrapolato ai bambini.",
+    "ru": "Остановка сердца при гипокалиемии (взрослые, RCUK 2025): алгоритм ALS. RCUK описывает калия хлорид 20 mmol внутривенно/внутрикостно за 2–3 min, затем 10 mmol за 2 min, далее контроль калия и коррекцию инфузии. Задокументированная информация, ожидающая врачебной валидации: автоматическое назначение, объём, концентрация и скорость инфузии не формируются. Только при остановке сердца: никогда у пациента с пульсом; не переносится на детей.",
+    "tr": "Hipokalemik kardiyak arrest (erişkinler, RCUK 2025): ALS yolu. RCUK, potasyum klorür 20 mmol IV/IO 2–3 min içinde, ardından 10 mmol 2 min içinde verilmesini, sonra potasyumun izlenip infüzyonun ayarlanmasını belgeler. Tıbbi doğrulama bekleyen belgelenmiş bilgi: otomatik order, hacim, konsantrasyon veya infüzyon hızı üretilmez. Yalnızca arrestte: nabzı olan hastada asla; çocuklara genellenmez.",
+    "id": "Henti jantung hipokalemik (dewasa, RCUK 2025): jalur ALS. RCUK mendokumentasikan kalium klorida 20 mmol IV/IO selama 2–3 min, diikuti 10 mmol selama 2 min, lalu pemantauan kalium dan penyesuaian infus. Informasi terdokumentasi yang menunggu validasi medis: tidak ada order otomatis, volume, konsentrasi, atau laju infus yang dihasilkan. Hanya saat henti jantung: tidak pernah pada pasien yang masih berdenyut nadi; tidak diekstrapolasi ke anak.",
+    "zh": "低钾性心脏骤停（成人，RCUK 2025）：ALS 流程。RCUK 记载氯化钾 20 mmol 静脉/骨内于 2–3 min 内给予，随后 10 mmol 于 2 min 内给予，然后监测血钾并调整输注。此为待医疗验证的记载信息：不生成任何自动医嘱、容量、浓度或输注速度。仅用于心脏骤停：绝不用于有脉搏的患者；不外推至儿童。",
+    "ja": "低カリウム血症による心停止（成人、RCUK 2025）：ALS の手順。RCUK は塩化カリウム 20 mmol を静注/骨髄内で 2–3 min かけて、続いて 10 mmol を 2 min かけて投与し、その後カリウムを監視して輸液を調整すると記載している。医師の検証待ちの記載情報であり、自動指示、容量、濃度、投与速度は生成しない。心停止時のみ：脈拍のある患者には決して用いず、小児には外挿しない。",
+    "ko": "저칼륨성 심정지(성인, RCUK 2025): ALS 경로. RCUK는 염화칼륨 20 mmol을 정맥/골내로 2–3 min에 걸쳐, 이어서 10 mmol을 2 min에 걸쳐 투여한 뒤 칼륨을 감시하며 주입을 조정한다고 기록한다. 의료진 검증 대기 중인 기록 정보로, 자동 처방, 용량, 농도 또는 주입 속도를 생성하지 않는다. 심정지에서만: 맥박이 있는 환자에게는 절대 사용하지 않으며 소아에게 외삽하지 않는다.",
+    "hi": "हाइपोकैलिमिक कार्डियक अरेस्ट (वयस्क, RCUK 2025): ALS मार्ग। RCUK पोटैशियम क्लोराइड 20 mmol IV/IO 2–3 min में, उसके बाद 10 mmol 2 min में, फिर पोटैशियम की निगरानी और इन्फ्यूज़न समायोजन का उल्लेख करता है। चिकित्सीय सत्यापन लंबित प्रलेखित जानकारी: कोई स्वचालित आदेश, मात्रा, सांद्रता या इन्फ्यूज़न दर उत्पन्न नहीं होती। केवल अरेस्ट में: नाड़ी वाले रोगी पर कभी नहीं; बच्चों पर लागू नहीं।",
+    "ar": "السكتة القلبية الناتجة عن نقص البوتاسيوم (البالغون، RCUK 2025): مسار ALS. يوثّق RCUK كلوريد البوتاسيوم 20 mmol وريديًا/داخل العظم خلال 2–3 min، يليه 10 mmol خلال 2 min، ثم مراقبة البوتاسيوم وتعديل التسريب. معلومات موثقة بانتظار التحقق الطبي: لا يُنشأ أي أمر تلقائي أو حجم أو تركيز أو معدل تسريب. في السكتة فقط: أبدًا لدى مريض لديه نبض، ولا يُعمم على الأطفال."
+   }
+  }
+ ],
+ "pediatric": [
+  {
+   "id": "p_scope",
+   "phase": "scope",
+   "sources": [
+    "module_ped",
+    "rch"
+   ],
+   "text": {
+    "en": "Children beyond the neonatal period. Neonates are outside this pathway: neonatal or specialist advice.",
+    "es": "Niños tras el periodo neonatal. Los neonatos quedan fuera de esta vía: consejo neonatal o especializado.",
+    "pt": "Crianças após o período neonatal. Os recém-nascidos ficam fora desta via: aconselhamento neonatal ou especializado.",
+    "fr": "Enfants après la période néonatale. Les nouveau-nés sont hors de ce parcours : avis néonatal ou spécialisé.",
+    "de": "Kinder nach der Neugeborenenperiode. Neugeborene sind außerhalb dieses Pfads: neonatologischer oder fachärztlicher Rat.",
+    "it": "Bambini dopo il periodo neonatale. I neonati sono esclusi da questo percorso: consulenza neonatale o specialistica.",
+    "ru": "Дети после неонатального периода. Новорождённые не входят в этот алгоритм: консультация неонатолога или специалиста.",
+    "tr": "Yenidoğan dönemi sonrası çocuklar. Yenidoğanlar bu yolun dışındadır: neonatal veya uzman görüşü.",
+    "id": "Anak setelah periode neonatus. Neonatus di luar jalur ini: saran neonatal atau spesialis.",
+    "zh": "新生儿期以后的儿童。新生儿不在本流程范围内：请咨询新生儿科或专科医师。",
+    "ja": "新生児期以降の小児。新生児は本手順の対象外：新生児科または専門医に相談する。",
+    "ko": "신생아기 이후 소아. 신생아는 이 경로의 대상이 아니다: 신생아 또는 전문의 자문.",
+    "hi": "नवजात अवधि के बाद के बच्चे। नवजात इस मार्ग से बाहर हैं: नवजात या विशेषज्ञ परामर्श।",
+    "ar": "الأطفال بعد فترة حديثي الولادة. حديثو الولادة خارج هذا المسار: استشارة طب حديثي الولادة أو أخصائي."
+   }
+  },
+  {
+   "id": "p_immediate",
+   "phase": "immediate",
+   "sources": [
+    "rch",
+    "module_ped",
+    "owner_209"
+   ],
+   "text": {
+    "en": "Critical (<2.0 mmol/L) or symptomatic hypokalaemia: seek specialist advice now; ABCDE, cardiac monitoring, IV access and consider transfer. Do not delay treatment of life-threatening physiology to repeat the sample.",
+    "es": "Hipopotasemia crítica (<2,0 mmol/L) o sintomática: pedir consejo especializado ya; ABCDE, monitorización cardíaca, acceso IV y valorar traslado. No retrasar el tratamiento de una fisiología con riesgo vital para repetir la muestra.",
+    "pt": "Hipocaliemia crítica (<2,0 mmol/L) ou sintomática: pedir aconselhamento especializado já; ABCDE, monitorização cardíaca, acesso IV e considerar transferência. Não atrasar o tratamento de fisiologia com risco de vida para repetir a amostra.",
+    "fr": "Hypokaliémie critique (<2,0 mmol/L) ou symptomatique : demander immédiatement un avis spécialisé ; ABCDE, monitorage cardiaque, accès IV et envisager un transfert. Ne pas retarder le traitement d'une situation vitale pour répéter le prélèvement.",
+    "de": "Kritische (<2,0 mmol/L) oder symptomatische Hypokaliämie: sofort fachärztlichen Rat einholen; ABCDE, Herzmonitoring, IV-Zugang und Verlegung erwägen. Die Behandlung lebensbedrohlicher Zustände nicht für eine Probenwiederholung verzögern.",
+    "it": "Ipokaliemia critica (<2,0 mmol/L) o sintomatica: chiedere subito consulenza specialistica; ABCDE, monitoraggio cardiaco, accesso EV e valutare il trasferimento. Non ritardare il trattamento di una condizione a rischio vitale per ripetere il campione.",
+    "ru": "Критическая (<2,0 mmol/L) или симптомная гипокалиемия: немедленно получить консультацию специалиста; ABCDE, кардиомониторинг, внутривенный доступ и рассмотреть перевод. Не откладывать лечение жизнеугрожающего состояния ради повторного анализа.",
+    "tr": "Kritik (<2,0 mmol/L) veya semptomatik hipokalemi: hemen uzman görüşü alın; ABCDE, kardiyak monitörizasyon, IV erişim ve sevki değerlendirin. Yaşamı tehdit eden durumun tedavisini örneği tekrarlamak için geciktirmeyin.",
+    "id": "Hipokalemia kritis (<2,0 mmol/L) atau simtomatik: segera minta saran spesialis; ABCDE, pemantauan jantung, akses IV dan pertimbangkan rujukan. Jangan menunda terapi kondisi yang mengancam jiwa untuk mengulang sampel.",
+    "zh": "危急（<2.0 mmol/L）或有症状的低钾血症：立即寻求专科意见；ABCDE、心电监护、静脉通路，并考虑转运。不要为复查标本而延误危及生命情况的治疗。",
+    "ja": "危機的（<2.0 mmol/L）または症候性の低カリウム血症：直ちに専門医に相談する。ABCDE、心電図モニタリング、静脈路確保、転送を検討する。生命を脅かす状態の治療を再検のために遅らせない。",
+    "ko": "위급(<2.0 mmol/L) 또는 증상이 있는 저칼륨혈증: 즉시 전문의 자문; ABCDE, 심장 감시, 정맥로 확보, 전원 고려. 생명을 위협하는 상태의 치료를 재검을 위해 지연하지 않는다.",
+    "hi": "गंभीर-संकट (<2.0 mmol/L) या लक्षणयुक्त हाइपोकैलिमिया: अभी विशेषज्ञ परामर्श लें; ABCDE, हृदय निगरानी, IV पहुंच और स्थानांतरण पर विचार करें। जीवन-घातक स्थिति के उपचार में नमूना दोहराने के लिए देरी न करें।",
+    "ar": "نقص البوتاسيوم الحرج (<2.0 mmol/L) أو العرضي: اطلب استشارة أخصائي الآن؛ ABCDE، ومراقبة القلب، ووصول وريدي، وفكّر في النقل. لا تؤخر علاج الحالة المهددة للحياة لإعادة العينة."
+   }
+  },
+  {
+   "id": "p_arrest",
+   "phase": "arrest",
+   "sources": [
+    "rcuk2025_ped",
+    "owner_20261207e"
+   ],
+   "text": {
+    "en": "Hypokalaemic cardiac arrest (children, RCUK 2025): PALS pathway. In cardiac arrest with severe hypokalaemia (<2.5 mmol/L), RCUK documents potassium 1 mmol/kg (max 30 mmol) at 2 mmol/min for 10 min, then the rest of the dose (if necessary) in 5–10 min; repeat if necessary until serum potassium is >2.5 mmol/L, and consider magnesium for concomitant hypomagnesaemia. RCUK also applies it to severe hypokalaemia with life-threatening symptoms, followed by an IV infusion (e.g. 0.5–1 mmol/kg/h, max 20 mmol/h): this differs from the RCH rates and is kept as a discrepancy, not applied outside arrest. Documented information pending medical validation: no automatic order, volume, concentration or infusion rate is generated; the adult regimen is not used in children.",
+    "es": "Parada cardíaca por hipopotasemia (niños, RCUK 2025): vía SVAP. En parada cardíaca con hipopotasemia grave (<2,5 mmol/L), RCUK documenta potasio 1 mmol/kg (máx. 30 mmol) a 2 mmol/min durante 10 min y después el resto de la dosis (si es necesario) en 5–10 min; repetir si es necesario hasta potasio sérico >2,5 mmol/L y considerar magnesio si hay hipomagnesemia concomitante. RCUK también la aplica a la hipopotasemia grave con síntomas que amenazan la vida, seguida de una infusión IV (p. ej., 0,5–1 mmol/kg/h, máx. 20 mmol/h): difiere de las velocidades de RCH y se conserva como discrepancia, sin aplicarse fuera de la parada. Información documentada pendiente de validación médica: no se genera ninguna orden automática, volumen, concentración ni velocidad de infusión; la pauta del adulto no se usa en niños.",
+    "pt": "Paragem cardíaca por hipocaliemia (crianças, RCUK 2025): via SAVP. Em paragem cardíaca com hipocaliemia grave (<2,5 mmol/L), o RCUK documenta potássio 1 mmol/kg (máx. 30 mmol) a 2 mmol/min durante 10 min e depois o resto da dose (se necessário) em 5–10 min; repetir se necessário até potássio sérico >2,5 mmol/L e considerar magnésio se houver hipomagnesemia concomitante. O RCUK também a aplica à hipocaliemia grave com sintomas que ameaçam a vida, seguida de perfusão IV (p. ex., 0,5–1 mmol/kg/h, máx. 20 mmol/h): difere das velocidades do RCH e mantém-se como discrepância, sem aplicação fora da paragem. Informação documentada pendente de validação médica: não é gerada nenhuma prescrição automática, volume, concentração nem velocidade de perfusão; o esquema do adulto não é usado em crianças.",
+    "fr": "Arrêt cardiaque hypokaliémique (enfants, RCUK 2025) : filière PALS. En arrêt cardiaque avec hypokaliémie sévère (<2,5 mmol/L), le RCUK documente le potassium 1 mmol/kg (max 30 mmol) à 2 mmol/min pendant 10 min, puis le reste de la dose (si nécessaire) en 5–10 min ; répéter si nécessaire jusqu'à une kaliémie >2,5 mmol/L et envisager le magnésium en cas d'hypomagnésémie associée. Le RCUK l'applique aussi à l'hypokaliémie sévère avec symptômes menaçant le pronostic vital, suivie d'une perfusion IV (p. ex. 0,5–1 mmol/kg/h, max 20 mmol/h) : cela diffère des débits du RCH et est conservé comme discordance, sans application hors arrêt. Information documentée en attente de validation médicale : aucune prescription automatique, aucun volume, aucune concentration ni aucun débit de perfusion n'est généré ; le schéma adulte n'est pas utilisé chez l'enfant.",
+    "de": "Hypokaliämischer Herzstillstand (Kinder, RCUK 2025): PALS-Pfad. Im Herzstillstand mit schwerer Hypokaliämie (<2,5 mmol/L) dokumentiert das RCUK Kalium 1 mmol/kg (max. 30 mmol) mit 2 mmol/min über 10 min, danach den Rest der Dosis (falls nötig) in 5–10 min; bei Bedarf wiederholen, bis das Serumkalium >2,5 mmol/L liegt, und Magnesium bei begleitender Hypomagnesiämie erwägen. Das RCUK wendet dies auch bei schwerer Hypokaliämie mit lebensbedrohlichen Symptomen an, gefolgt von einer IV-Infusion (z. B. 0,5–1 mmol/kg/h, max. 20 mmol/h): Dies weicht von den RCH-Raten ab und bleibt als Diskrepanz erhalten, ohne Anwendung außerhalb des Stillstands. Dokumentierte Information, ärztliche Validierung ausstehend: Es wird keine automatische Verordnung, kein Volumen, keine Konzentration und keine Infusionsrate erzeugt; das Erwachsenenschema wird bei Kindern nicht verwendet.",
+    "it": "Arresto cardiaco ipokaliemico (bambini, RCUK 2025): percorso PALS. In arresto cardiaco con ipokaliemia grave (<2,5 mmol/L), RCUK documenta potassio 1 mmol/kg (max 30 mmol) a 2 mmol/min per 10 min, poi il resto della dose (se necessario) in 5–10 min; ripetere se necessario fino a potassiemia >2,5 mmol/L e considerare il magnesio in caso di ipomagnesiemia concomitante. RCUK lo applica anche all'ipokaliemia grave con sintomi pericolosi per la vita, seguito da un'infusione EV (p. es. 0,5–1 mmol/kg/h, max 20 mmol/h): differisce dalle velocità RCH ed è conservato come discrepanza, senza applicazione al di fuori dell'arresto. Informazione documentata in attesa di validazione medica: non viene generata alcuna prescrizione automatica, volume, concentrazione né velocità di infusione; lo schema dell'adulto non è usato nei bambini.",
+    "ru": "Остановка сердца при гипокалиемии (дети, RCUK 2025): алгоритм PALS. При остановке сердца с тяжёлой гипокалиемией (<2.5 mmol/L) RCUK описывает калий 1 mmol/kg (макс. 30 mmol) со скоростью 2 mmol/min в течение 10 min, затем остаток дозы (при необходимости) за 5–10 min; при необходимости повторять до уровня калия в сыворотке >2.5 mmol/L и рассмотреть магний при сопутствующей гипомагниемии. RCUK применяет это и при тяжёлой гипокалиемии с жизнеугрожающими симптомами с последующей внутривенной инфузией (например, 0.5–1 mmol/kg/h, макс. 20 mmol/h): это отличается от скоростей RCH и сохраняется как расхождение, без применения вне остановки сердца. Задокументированная информация, ожидающая врачебной валидации: автоматическое назначение, объём, концентрация и скорость инфузии не формируются; схема для взрослых у детей не используется.",
+    "tr": "Hipokalemik kardiyak arrest (çocuklar, RCUK 2025): PALS yolu. Ağır hipokalemili (<2.5 mmol/L) kardiyak arrestte RCUK, potasyum 1 mmol/kg (maks. 30 mmol) 2 mmol/min hızla 10 min, ardından dozun kalanını (gerekirse) 5–10 min içinde verilmesini belgeler; gerekirse serum potasyumu >2.5 mmol/L olana dek tekrarlanır ve eşlik eden hipomagnezemide magnezyum düşünülür. RCUK bunu yaşamı tehdit eden semptomlu ağır hipokalemide de uygular ve ardından IV infüzyon (ör. 0.5–1 mmol/kg/h, maks. 20 mmol/h) önerir: bu RCH hızlarından farklıdır ve tutarsızlık olarak korunur, arrest dışında uygulanmaz. Tıbbi doğrulama bekleyen belgelenmiş bilgi: otomatik order, hacim, konsantrasyon veya infüzyon hızı üretilmez; erişkin şeması çocuklarda kullanılmaz.",
+    "id": "Henti jantung hipokalemik (anak, RCUK 2025): jalur PALS. Pada henti jantung dengan hipokalemia berat (<2.5 mmol/L), RCUK mendokumentasikan kalium 1 mmol/kg (maks. 30 mmol) dengan 2 mmol/min selama 10 min, lalu sisa dosis (bila perlu) dalam 5–10 min; ulangi bila perlu hingga kalium serum >2.5 mmol/L, dan pertimbangkan magnesium bila ada hipomagnesemia penyerta. RCUK juga menerapkannya pada hipokalemia berat dengan gejala yang mengancam jiwa, diikuti infus IV (mis. 0.5–1 mmol/kg/h, maks. 20 mmol/h): ini berbeda dari laju RCH dan dipertahankan sebagai ketidaksesuaian, tidak diterapkan di luar henti jantung. Informasi terdokumentasi yang menunggu validasi medis: tidak ada order otomatis, volume, konsentrasi, atau laju infus yang dihasilkan; regimen dewasa tidak digunakan pada anak.",
+    "zh": "低钾性心脏骤停（儿童，RCUK 2025）：PALS 流程。在伴严重低钾血症（<2.5 mmol/L）的心脏骤停中，RCUK 记载钾 1 mmol/kg（最大 30 mmol），以 2 mmol/min 给予 10 min，随后（如需）于 5–10 min 内给予剩余剂量；如需可重复，直至血清钾 >2.5 mmol/L，并在合并低镁血症时考虑镁。RCUK 也将其用于伴危及生命症状的严重低钾血症，随后静脉输注（例如 0.5–1 mmol/kg/h，最大 20 mmol/h）：这与 RCH 的速度不同，作为差异保留，不在心脏骤停以外使用。此为待医疗验证的记载信息：不生成任何自动医嘱、容量、浓度或输注速度；成人方案不用于儿童。",
+    "ja": "低カリウム血症による心停止（小児、RCUK 2025）：PALS の手順。重度低カリウム血症（<2.5 mmol/L）を伴う心停止では、RCUK はカリウム 1 mmol/kg（最大 30 mmol）を 2 mmol/min で 10 min 投与し、その後（必要なら）残りの量を 5–10 min で投与すると記載している。必要に応じて血清カリウムが >2.5 mmol/L になるまで繰り返し、低マグネシウム血症を伴う場合はマグネシウムを考慮する。RCUK は生命を脅かす症状を伴う重度低カリウム血症にも適用し、その後の静注輸液（例：0.5–1 mmol/kg/h、最大 20 mmol/h）を示す。これは RCH の投与速度と異なり、不一致として保持し、心停止以外では適用しない。医師の検証待ちの記載情報であり、自動指示、容量、濃度、投与速度は生成しない。成人のレジメンは小児に用いない。",
+    "ko": "저칼륨성 심정지(소아, RCUK 2025): PALS 경로. 중증 저칼륨혈증(<2.5 mmol/L)을 동반한 심정지에서 RCUK는 칼륨 1 mmol/kg(최대 30 mmol)을 2 mmol/min으로 10 min 동안, 이어서 (필요 시) 나머지 용량을 5–10 min에 투여한다고 기록한다. 필요하면 혈청 칼륨이 >2.5 mmol/L이 될 때까지 반복하고, 저마그네슘혈증이 동반되면 마그네슘을 고려한다. RCUK는 생명을 위협하는 증상이 있는 중증 저칼륨혈증에도 이를 적용하고 이후 정맥 주입(예: 0.5–1 mmol/kg/h, 최대 20 mmol/h)을 제시한다. 이는 RCH 속도와 달라 불일치로 보존하며 심정지 외에는 적용하지 않는다. 의료진 검증 대기 중인 기록 정보로, 자동 처방, 용량, 농도 또는 주입 속도를 생성하지 않으며 성인 요법은 소아에게 사용하지 않는다.",
+    "hi": "हाइपोकैलिमिक कार्डियक अरेस्ट (बच्चे, RCUK 2025): PALS मार्ग। गंभीर हाइपोकैलीमिया (<2.5 mmol/L) के साथ कार्डियक अरेस्ट में RCUK पोटैशियम 1 mmol/kg (अधिकतम 30 mmol) 2 mmol/min की दर से 10 min तक, फिर शेष खुराक (यदि आवश्यक हो) 5–10 min में देने का उल्लेख करता है; आवश्यक होने पर सीरम पोटैशियम >2.5 mmol/L होने तक दोहराएँ, और साथ में हाइपोमैग्नेसीमिया हो तो मैग्नीशियम पर विचार करें। RCUK इसे जानलेवा लक्षणों वाली गंभीर हाइपोकैलीमिया पर भी लागू करता है, उसके बाद IV इन्फ्यूज़न (जैसे 0.5–1 mmol/kg/h, अधिकतम 20 mmol/h): यह RCH की दरों से भिन्न है और विसंगति के रूप में रखा गया है, अरेस्ट के बाहर लागू नहीं। चिकित्सीय सत्यापन लंबित प्रलेखित जानकारी: कोई स्वचालित आदेश, मात्रा, सांद्रता या इन्फ्यूज़न दर उत्पन्न नहीं होती; वयस्क पद्धति बच्चों में उपयोग नहीं होती।",
+    "ar": "السكتة القلبية الناتجة عن نقص البوتاسيوم (الأطفال، RCUK 2025): مسار PALS. في السكتة القلبية مع نقص بوتاسيوم شديد (<2.5 mmol/L) يوثّق RCUK البوتاسيوم 1 mmol/kg (بحد أقصى 30 mmol) بمعدل 2 mmol/min لمدة 10 min، ثم بقية الجرعة (عند الحاجة) خلال 5–10 min؛ يُكرر عند الحاجة حتى يصبح بوتاسيوم المصل >2.5 mmol/L، ويُنظر في المغنيسيوم عند وجود نقص مغنيسيوم مرافق. يطبّقه RCUK أيضًا على نقص البوتاسيوم الشديد مع أعراض مهددة للحياة، يليه تسريب وريدي (مثلًا 0.5–1 mmol/kg/h، بحد أقصى 20 mmol/h): وهذا يختلف عن معدلات RCH ويُحتفظ به كتعارض، ولا يُطبّق خارج السكتة. معلومات موثقة بانتظار التحقق الطبي: لا يُنشأ أي أمر تلقائي أو حجم أو تركيز أو معدل تسريب، ولا يُستخدم نظام البالغين لدى الأطفال."
+   }
+  },
+  {
+   "id": "p_assess",
+   "phase": "assess",
+   "sources": [
+    "rch"
+   ],
+   "text": {
+    "en": "Repeat a venous potassium to verify; urea, creatinine and electrolytes, glucose, venous blood gas and magnesium. ECG if symptoms, arrhythmia risk or K <3 mmol/L: T flattening or inversion, ST depression, U wave, QT prolongation, ectopic beats, arrhythmia. Look for losses, shifts (alkalosis, insulin, salbutamol, DKA, refeeding) and medicines.",
+    "es": "Repetir un potasio venoso para verificar; urea, creatinina y electrolitos, glucosa, gasometría venosa y magnesio. ECG si hay síntomas, riesgo de arritmia o K <3 mmol/L: aplanamiento o inversión de T, descenso del ST, onda U, QT prolongado, extrasístoles, arritmia. Buscar pérdidas, redistribución (alcalosis, insulina, salbutamol, CAD, realimentación) y fármacos.",
+    "pt": "Repetir um potássio venoso para confirmar; ureia, creatinina e eletrólitos, glicose, gasometria venosa e magnésio. ECG se houver sintomas, risco de arritmia ou K <3 mmol/L: achatamento ou inversão de T, depressão do ST, onda U, QT prolongado, extrassístoles, arritmia. Procurar perdas, redistribuição (alcalose, insulina, salbutamol, CAD, realimentação) e fármacos.",
+    "fr": "Répéter une kaliémie veineuse pour confirmer ; urée, créatinine et électrolytes, glucose, gaz du sang veineux et magnésium. ECG si symptômes, risque d'arythmie ou K <3 mmol/L : aplatissement ou inversion de T, sous-décalage du ST, onde U, allongement du QT, extrasystoles, arythmie. Rechercher pertes, transferts (alcalose, insuline, salbutamol, acidocétose, renutrition) et médicaments.",
+    "de": "Venöses Kalium zur Bestätigung wiederholen; Harnstoff, Kreatinin und Elektrolyte, Glukose, venöses Blutgas und Magnesium. EKG bei Symptomen, Arrhythmierisiko oder K <3 mmol/L: T-Abflachung oder -Inversion, ST-Senkung, U-Welle, QT-Verlängerung, Extrasystolen, Arrhythmie. Nach Verlusten, Verschiebungen (Alkalose, Insulin, Salbutamol, DKA, Refeeding) und Medikamenten suchen.",
+    "it": "Ripetere un potassio venoso per conferma; urea, creatinina ed elettroliti, glucosio, emogasanalisi venosa e magnesio. ECG se sintomi, rischio di aritmia o K <3 mmol/L: appiattimento o inversione di T, sottoslivellamento ST, onda U, QT lungo, extrasistoli, aritmia. Cercare perdite, shift (alcalosi, insulina, salbutamolo, chetoacidosi, rialimentazione) e farmaci.",
+    "ru": "Повторить венозный калий для подтверждения; мочевина, креатинин и электролиты, глюкоза, венозные газы крови и магний. ЭКГ при симптомах, риске аритмии или K <3 mmol/L: уплощение или инверсия T, депрессия ST, волна U, удлинение QT, экстрасистолы, аритмия. Искать потери, сдвиги (алкалоз, инсулин, сальбутамол, ДКА, рефидинг) и препараты.",
+    "tr": "Doğrulamak için venöz potasyumu tekrarlayın; üre, kreatinin ve elektrolitler, glukoz, venöz kan gazı ve magnezyum. Semptom, aritmi riski veya K <3 mmol/L varsa EKG: T düzleşmesi veya inversiyonu, ST çökmesi, U dalgası, QT uzaması, ektopik atımlar, aritmi. Kayıpları, kaymaları (alkaloz, insülin, salbutamol, DKA, yeniden beslenme) ve ilaçları araştırın.",
+    "id": "Ulangi kalium vena untuk konfirmasi; ureum, kreatinin dan elektrolit, glukosa, gas darah vena dan magnesium. EKG bila ada gejala, risiko aritmia atau K <3 mmol/L: T mendatar atau terbalik, depresi ST, gelombang U, pemanjangan QT, denyut ektopik, aritmia. Cari kehilangan, pergeseran (alkalosis, insulin, salbutamol, KAD, refeeding) dan obat.",
+    "zh": "复查静脉血钾以确认；尿素、肌酐和电解质、血糖、静脉血气和镁。有症状、心律失常风险或 K <3 mmol/L 时做心电图：T 波低平或倒置、ST 段压低、U 波、QT 延长、异位搏动、心律失常。寻找丢失、转移（碱中毒、胰岛素、沙丁胺醇、DKA、再喂养）和药物因素。",
+    "ja": "確認のため静脈血カリウムを再検する。尿素、クレアチニン、電解質、血糖、静脈血ガス、マグネシウム。症状、不整脈リスク、または K <3 mmol/L があれば心電図：T 波平低化または陰転、ST 低下、U 波、QT 延長、期外収縮、不整脈。喪失、シフト（アルカローシス、インスリン、サルブタモール、DKA、リフィーディング）、薬剤を検索する。",
+    "ko": "확인을 위해 정맥 칼륨 재검; 요소, 크레아티닌과 전해질, 혈당, 정맥 혈액가스, 마그네슘. 증상, 부정맥 위험 또는 K <3 mmol/L이면 심전도: T파 평탄화 또는 역위, ST 하강, U파, QT 연장, 이소성 박동, 부정맥. 손실, 이동(알칼리증, 인슐린, 살부타몰, DKA, 재급식)과 약물을 찾는다.",
+    "hi": "पुष्टि के लिए शिरापरक पोटैशियम दोहराएं; यूरिया, क्रिएटिनिन और इलेक्ट्रोलाइट, ग्लूकोज़, शिरापरक रक्त गैस और मैग्नीशियम। लक्षण, अतालता जोखिम या K <3 mmol/L होने पर ECG: T का चपटा होना या उलटना, ST अवसाद, U तरंग, QT लंबा होना, एक्टोपिक धड़कनें, अतालता। हानि, स्थानांतरण (एल्कलोसिस, इंसुलिन, सालब्यूटामोल, DKA, रीफ़ीडिंग) और दवाएं खोजें।",
+    "ar": "أعد قياس البوتاسيوم الوريدي للتأكيد؛ اليوريا والكرياتينين والكهارل، والغلوكوز، وغازات الدم الوريدية، والمغنيسيوم. تخطيط القلب عند وجود أعراض أو خطر اضطراب النظم أو K <3 mmol/L: تسطح T أو انقلابها، انخفاض ST، موجة U، إطالة QT، ضربات منتبذة، اضطراب النظم. ابحث عن الفقد والانتقال (القلاء، الإنسولين، السالبوتامول، DKA، إعادة التغذية) والأدوية."
+   }
+  },
+  {
+   "id": "p_severity",
+   "phase": "severity",
+   "sources": [
+    "rch",
+    "owner_20261207"
+   ],
+   "text": {
+    "en": "Severity (RCH): mild 3.0–3.4, moderate 2.5–3.0, severe 2.0–2.4, critical <2.0 mmol/L. RCH places exactly 3.0 in both mild and moderate; Emergency classifies 3.0 as mild and moderate as 2.5 to <3.0 mmol/L (owner decision 07/12/2026, pending medical validation). Cardiac monitoring if K <3.0 mmol/L or IV replacement.",
+    "es": "Gravedad (RCH): leve 3,0–3,4, moderada 2,5–3,0, grave 2,0–2,4, crítica <2,0 mmol/L. RCH sitúa exactamente 3,0 a la vez en leve y en moderada; Emergency clasifica 3,0 como leve y moderada como 2,5 a <3,0 mmol/L (decisión del propietario 07/12/2026, pendiente de validación médica). Monitorización cardíaca si K <3,0 mmol/L o reposición IV.",
+    "pt": "Gravidade (RCH): ligeira 3,0–3,4, moderada 2,5–3,0, grave 2,0–2,4, crítica <2,0 mmol/L. O RCH coloca exatamente 3,0 simultaneamente em ligeira e em moderada; o Emergency classifica 3,0 como ligeira e moderada como 2,5 a <3,0 mmol/L (decisão do proprietário 07/12/2026, pendente de validação médica). Monitorização cardíaca se K <3,0 mmol/L ou reposição IV.",
+    "fr": "Sévérité (RCH) : légère 3,0–3,4, modérée 2,5–3,0, sévère 2,0–2,4, critique <2,0 mmol/L. Le RCH place exactement 3,0 à la fois en légère et en modérée ; Emergency classe 3,0 comme légère et modérée comme 2,5 à <3,0 mmol/L (décision du propriétaire 07/12/2026, en attente de validation médicale). Monitorage cardiaque si K <3,0 mmol/L ou supplémentation IV.",
+    "de": "Schweregrad (RCH): leicht 3,0–3,4, mittel 2,5–3,0, schwer 2,0–2,4, kritisch <2,0 mmol/L. RCH ordnet genau 3,0 sowohl leicht als auch mittel zu; Emergency stuft 3,0 als leicht und mittel als 2,5 bis <3,0 mmol/L ein (Entscheidung des Eigentümers 07/12/2026, ärztliche Validierung ausstehend). Herzmonitoring bei K <3,0 mmol/L oder IV-Substitution.",
+    "it": "Gravità (RCH): lieve 3,0–3,4, moderata 2,5–3,0, grave 2,0–2,4, critica <2,0 mmol/L. RCH colloca esattamente 3,0 sia in lieve sia in moderata; Emergency classifica 3,0 come lieve e moderata come 2,5 fino a <3,0 mmol/L (decisione del titolare 07/12/2026, in attesa di validazione medica). Monitoraggio cardiaco se K <3,0 mmol/L o reintegrazione EV.",
+    "ru": "Тяжесть (RCH): лёгкая 3,0–3,4, умеренная 2,5–3,0, тяжёлая 2,0–2,4, критическая <2,0 mmol/L. RCH относит ровно 3,0 одновременно к лёгкой и умеренной; Emergency относит 3,0 к лёгкой, а умеренную определяет как 2,5 до <3,0 mmol/L (решение владельца 07/12/2026, ожидает врачебной валидации). Кардиомониторинг при K <3,0 mmol/L или внутривенном восполнении.",
+    "tr": "Şiddet (RCH): hafif 3,0–3,4, orta 2,5–3,0, ağır 2,0–2,4, kritik <2,0 mmol/L. RCH tam 3,0 değerini hem hafif hem orta gruba koyar; Emergency 3,0 değerini hafif, ortayı ise 2,5 ile <3,0 mmol/L arası olarak sınıflar (sahip kararı 07/12/2026, tıbbi doğrulama bekliyor). K <3,0 mmol/L veya IV replasmanda kardiyak monitörizasyon.",
+    "id": "Derajat (RCH): ringan 3,0–3,4, sedang 2,5–3,0, berat 2,0–2,4, kritis <2,0 mmol/L. RCH menempatkan tepat 3,0 sekaligus pada ringan dan sedang; Emergency mengklasifikasikan 3,0 sebagai ringan dan sedang sebagai 2,5 hingga <3,0 mmol/L (keputusan pemilik 07/12/2026, menunggu validasi medis). Pemantauan jantung bila K <3,0 mmol/L atau penggantian IV.",
+    "zh": "严重程度（RCH）：轻度 3.0–3.4，中度 2.5–3.0，重度 2.0–2.4，危急 <2.0 mmol/L。RCH 将恰好 3.0 同时列入轻度和中度；Emergency 将 3.0 归为轻度，中度为 2.5 至 <3.0 mmol/L（所有者决定 07/12/2026，待医疗验证）。K <3.0 mmol/L 或静脉补钾时进行心电监护。",
+    "ja": "重症度（RCH）：軽症 3.0–3.4、中等症 2.5–3.0、重症 2.0–2.4、危機的 <2.0 mmol/L。RCH はちょうど 3.0 を軽症と中等症の両方に含めている。Emergency は 3.0 を軽症とし、中等症を 2.5 以上 <3.0 mmol/L とする（所有者決定 07/12/2026、医師の検証待ち）。K <3.0 mmol/L または静脈補充時は心電図モニタリング。",
+    "ko": "중증도(RCH): 경증 3.0–3.4, 중등증 2.5–3.0, 중증 2.0–2.4, 위급 <2.0 mmol/L. RCH는 정확히 3.0을 경증과 중등증 양쪽에 포함한다. Emergency는 3.0을 경증으로, 중등증을 2.5 이상 <3.0 mmol/L로 분류한다(소유자 결정 07/12/2026, 의료진 검증 대기). K <3.0 mmol/L 또는 정맥 보충 시 심장 감시.",
+    "hi": "गंभीरता (RCH): हल्का 3.0–3.4, मध्यम 2.5–3.0, गंभीर 2.0–2.4, गंभीर-संकट <2.0 mmol/L। RCH ठीक 3.0 को हल्का और मध्यम दोनों में रखता है; Emergency 3.0 को हल्का और मध्यम को 2.5 से <3.0 mmol/L वर्गीकृत करता है (स्वामी का निर्णय 07/12/2026, चिकित्सीय सत्यापन लंबित)। K <3.0 mmol/L या IV प्रतिस्थापन पर हृदय निगरानी।",
+    "ar": "الشدة (RCH): خفيف 3.0–3.4، متوسط 2.5–3.0، شديد 2.0–2.4، حرج <2.0 mmol/L. يضع RCH القيمة 3.0 تمامًا في الخفيف والمتوسط معًا؛ ويصنف Emergency القيمة 3.0 خفيفًا والمتوسط من 2.5 إلى <3.0 mmol/L (قرار المالك 07/12/2026، بانتظار التحقق الطبي). مراقبة القلب إذا كان K <3.0 mmol/L أو عند التعويض الوريدي."
+   }
+  },
+  {
+   "id": "p_decision",
+   "phase": "route",
+   "sources": [
+    "rch"
+   ],
+   "text": {
+    "en": "Ensure the child is passing urine before replacement. Replace if K <3.0 mmol/L, or <3.5 mmol/L with symptoms, signs or ECG change. Stable haemodynamics without ECG change: gradual correction over 24–48 h.",
+    "es": "Comprobar que el niño orina antes de reponer. Reponer si K <3,0 mmol/L, o <3,5 mmol/L con síntomas, signos o cambios en el ECG. Hemodinámica estable sin cambios en el ECG: corrección gradual en 24–48 h.",
+    "pt": "Confirmar que a criança urina antes de repor. Repor se K <3,0 mmol/L, ou <3,5 mmol/L com sintomas, sinais ou alterações no ECG. Hemodinâmica estável sem alterações no ECG: correção gradual em 24–48 h.",
+    "fr": "Vérifier que l'enfant urine avant la supplémentation. Supplémenter si K <3,0 mmol/L, ou <3,5 mmol/L avec symptômes, signes ou modification de l'ECG. Hémodynamique stable sans modification de l'ECG : correction progressive sur 24–48 h.",
+    "de": "Vor der Substitution sicherstellen, dass das Kind Urin lässt. Substituieren bei K <3,0 mmol/L oder <3,5 mmol/L mit Symptomen, Zeichen oder EKG-Veränderungen. Stabile Hämodynamik ohne EKG-Veränderungen: schrittweise Korrektur über 24–48 h.",
+    "it": "Verificare che il bambino urini prima della reintegrazione. Reintegrare se K <3,0 mmol/L, o <3,5 mmol/L con sintomi, segni o alterazioni ECG. Emodinamica stabile senza alterazioni ECG: correzione graduale in 24–48 h.",
+    "ru": "Перед восполнением убедиться, что ребёнок мочится. Восполнять при K <3,0 mmol/L или <3,5 mmol/L с симптомами, признаками или изменениями ЭКГ. Стабильная гемодинамика без изменений ЭКГ: постепенная коррекция за 24–48 h.",
+    "tr": "Replasmandan önce çocuğun idrar yaptığından emin olun. K <3,0 mmol/L ise veya semptom, bulgu ya da EKG değişikliğiyle <3,5 mmol/L ise replasman yapın. EKG değişikliği olmayan stabil hemodinamide: 24–48 h içinde kademeli düzeltme.",
+    "id": "Pastikan anak berkemih sebelum penggantian. Ganti bila K <3,0 mmol/L, atau <3,5 mmol/L dengan gejala, tanda atau perubahan EKG. Hemodinamik stabil tanpa perubahan EKG: koreksi bertahap selama 24–48 h.",
+    "zh": "补钾前确认患儿有尿。K <3.0 mmol/L，或 <3.5 mmol/L 且有症状、体征或心电图改变时补钾。血流动力学稳定且无心电图改变：在 24–48 h 内逐步纠正。",
+    "ja": "補充前に排尿があることを確認する。K <3.0 mmol/L、または症状・徴候・心電図変化を伴う <3.5 mmol/L で補充する。血行動態が安定し心電図変化がなければ 24–48 h かけて緩徐に補正する。",
+    "ko": "보충 전 소변이 나오는지 확인한다. K <3.0 mmol/L이거나, 증상·징후·심전도 변화가 있는 <3.5 mmol/L이면 보충한다. 심전도 변화 없이 혈역학이 안정적이면 24–48 h에 걸쳐 서서히 교정.",
+    "hi": "प्रतिस्थापन से पहले सुनिश्चित करें कि बच्चा पेशाब कर रहा है। K <3.0 mmol/L हो, या लक्षण, संकेत या ECG परिवर्तन के साथ <3.5 mmol/L हो तो प्रतिस्थापन करें। ECG परिवर्तन रहित स्थिर हेमोडायनामिक्स: 24–48 h में क्रमिक सुधार।",
+    "ar": "تأكد من أن الطفل يتبول قبل التعويض. عوّض إذا كان K <3.0 mmol/L، أو <3.5 mmol/L مع أعراض أو علامات أو تغير في تخطيط القلب. ديناميكا دموية مستقرة دون تغير في تخطيط القلب: تصحيح تدريجي خلال 24–48 h."
+   }
+  },
+  {
+   "id": "p_route",
+   "phase": "route",
+   "sources": [
+    "rch"
+   ],
+   "text": {
+    "en": "Oral/enteral route preferred. IV if enteral medication is not tolerated, initial K <2.5 mmol/L or ECG changes.",
+    "es": "Se prefiere la vía oral/enteral. IV si no se tolera la medicación enteral, K inicial <2,5 mmol/L o cambios en el ECG.",
+    "pt": "A via oral/entérica é preferida. IV se a medicação entérica não for tolerada, K inicial <2,5 mmol/L ou alterações no ECG.",
+    "fr": "La voie orale/entérale est préférée. IV si la voie entérale n'est pas tolérée, K initial <2,5 mmol/L ou modifications de l'ECG.",
+    "de": "Oraler/enteraler Weg bevorzugt. IV, wenn enterale Medikation nicht vertragen wird, Ausgangs-K <2,5 mmol/L oder EKG-Veränderungen.",
+    "it": "Via orale/enterale preferita. EV se la terapia enterale non è tollerata, K iniziale <2,5 mmol/L o alterazioni ECG.",
+    "ru": "Предпочтителен пероральный/энтеральный путь. Внутривенно — если энтеральный приём не переносится, исходный K <2,5 mmol/L или есть изменения ЭКГ.",
+    "tr": "Oral/enteral yol tercih edilir. Enteral ilaç tolere edilemiyorsa, başlangıç K <2,5 mmol/L ise veya EKG değişikliği varsa IV.",
+    "id": "Jalur oral/enteral lebih disukai. IV bila obat enteral tidak ditoleransi, K awal <2,5 mmol/L atau ada perubahan EKG.",
+    "zh": "首选口服/肠内途径。不能耐受肠内给药、初始 K <2.5 mmol/L 或有心电图改变时静脉给药。",
+    "ja": "経口/経腸投与を優先する。経腸投与に耐えられない、初期 K <2.5 mmol/L、または心電図変化があれば静脈投与。",
+    "ko": "경구/경장 경로 우선. 경장 투약을 견디지 못하거나, 초기 K <2.5 mmol/L이거나, 심전도 변화가 있으면 정맥.",
+    "hi": "मौखिक/आंत्र मार्ग प्राथमिक। आंत्र दवा सहन न हो, प्रारंभिक K <2.5 mmol/L हो या ECG परिवर्तन हों तो IV।",
+    "ar": "يُفضل الطريق الفموي/المعوي. وريديًا إذا لم يُتحمل الدواء المعوي، أو كان K الأولي <2.5 mmol/L، أو وُجدت تغيرات في تخطيط القلب."
+   }
+  },
+  {
+   "id": "p_oral",
+   "phase": "oral",
+   "sources": [
+    "module_ped",
+    "rch"
+   ],
+   "text": {
+    "en": "Oral KCl: 1–2 mmol/kg/dose, max 20 mmol/dose; repeat after checking potassium, up to 5 mmol/kg/day, max 50 mmol/day.",
+    "es": "KCl oral: 1–2 mmol/kg/dosis, máx. 20 mmol/dosis; repetir tras comprobar el potasio, hasta 5 mmol/kg/día, máx. 50 mmol/día.",
+    "pt": "KCl oral: 1–2 mmol/kg/dose, máx. 20 mmol/dose; repetir após verificar o potássio, até 5 mmol/kg/dia, máx. 50 mmol/dia.",
+    "fr": "KCl oral : 1–2 mmol/kg/dose, max 20 mmol/dose ; répéter après contrôle de la kaliémie, jusqu'à 5 mmol/kg/jour, max 50 mmol/jour.",
+    "de": "Orales KCl: 1–2 mmol/kg/Dosis, max. 20 mmol/Dosis; nach Kaliumkontrolle wiederholen, bis 5 mmol/kg/Tag, max. 50 mmol/Tag.",
+    "it": "KCl orale: 1–2 mmol/kg/dose, max 20 mmol/dose; ripetere dopo controllo del potassio, fino a 5 mmol/kg/giorno, max 50 mmol/giorno.",
+    "ru": "KCl внутрь: 1–2 mmol/kg/доза, макс. 20 mmol/доза; повторять после контроля калия, до 5 mmol/kg/сут, макс. 50 mmol/сут.",
+    "tr": "Oral KCl: 1–2 mmol/kg/doz, en fazla 20 mmol/doz; potasyum kontrolünden sonra tekrarlayın, en fazla 5 mmol/kg/gün, en fazla 50 mmol/gün.",
+    "id": "KCl oral: 1–2 mmol/kg/dosis, maks 20 mmol/dosis; ulangi setelah memeriksa kalium, hingga 5 mmol/kg/hari, maks 50 mmol/hari.",
+    "zh": "口服 KCl：1–2 mmol/kg/次，最大 20 mmol/次；复查血钾后重复，最多 5 mmol/kg/日，最大 50 mmol/日。",
+    "ja": "経口 KCl：1–2 mmol/kg/回、最大 20 mmol/回。カリウム確認後に反復し、5 mmol/kg/日まで、最大 50 mmol/日。",
+    "ko": "경구 KCl: 1–2 mmol/kg/회, 최대 20 mmol/회; 칼륨 확인 후 반복, 최대 5 mmol/kg/일, 최대 50 mmol/일.",
+    "hi": "मौखिक KCl: 1–2 mmol/kg/खुराक, अधिकतम 20 mmol/खुराक; पोटैशियम जांचने के बाद दोहराएं, 5 mmol/kg/दिन तक, अधिकतम 50 mmol/दिन।",
+    "ar": "KCl فمويًا: 1–2 mmol/kg/جرعة، بحد أقصى 20 mmol/جرعة؛ يُكرر بعد فحص البوتاسيوم، حتى 5 mmol/kg/يوم، بحد أقصى 50 mmol/يوم."
+   }
+  },
+  {
+   "id": "p_iv",
+   "phase": "iv",
+   "sources": [
+    "module_ped",
+    "rch"
+   ],
+   "text": {
+    "en": "IV infusion: general ward 0.2 mmol/kg/h for 3 h, max 10 mmol/h; critical care 0.4 mmol/kg/h for 1–2 h, max 20 mmol/h, usually central access and a concentrated protocol.",
+    "es": "Infusión IV: planta general 0,2 mmol/kg/h durante 3 h, máx. 10 mmol/h; cuidados críticos 0,4 mmol/kg/h durante 1–2 h, máx. 20 mmol/h, habitualmente con acceso central y protocolo concentrado.",
+    "pt": "Perfusão IV: enfermaria geral 0,2 mmol/kg/h durante 3 h, máx. 10 mmol/h; cuidados intensivos 0,4 mmol/kg/h durante 1–2 h, máx. 20 mmol/h, habitualmente com acesso central e protocolo concentrado.",
+    "fr": "Perfusion IV : service général 0,2 mmol/kg/h pendant 3 h, max 10 mmol/h ; soins critiques 0,4 mmol/kg/h pendant 1–2 h, max 20 mmol/h, généralement par voie centrale avec un protocole concentré.",
+    "de": "IV-Infusion: Normalstation 0,2 mmol/kg/h über 3 h, max. 10 mmol/h; Intensivbereich 0,4 mmol/kg/h über 1–2 h, max. 20 mmol/h, meist mit zentralem Zugang und konzentriertem Protokoll.",
+    "it": "Infusione EV: reparto generale 0,2 mmol/kg/h per 3 h, max 10 mmol/h; terapia intensiva 0,4 mmol/kg/h per 1–2 h, max 20 mmol/h, di solito con accesso centrale e protocollo concentrato.",
+    "ru": "Внутривенная инфузия: общее отделение 0,2 mmol/kg/h в течение 3 h, макс. 10 mmol/h; интенсивная терапия 0,4 mmol/kg/h в течение 1–2 h, макс. 20 mmol/h, обычно через центральный доступ по протоколу концентрированных растворов.",
+    "tr": "IV infüzyon: genel servis 0,2 mmol/kg/h, 3 h, en fazla 10 mmol/h; yoğun bakım 0,4 mmol/kg/h, 1–2 h, en fazla 20 mmol/h, genellikle santral erişim ve konsantre protokolle.",
+    "id": "Infus IV: bangsal umum 0,2 mmol/kg/h selama 3 h, maks 10 mmol/h; perawatan intensif 0,4 mmol/kg/h selama 1–2 h, maks 20 mmol/h, biasanya dengan akses sentral dan protokol konsentrat.",
+    "zh": "静脉输注：普通病房 0.2 mmol/kg/h，持续 3 h，最大 10 mmol/h；重症监护 0.4 mmol/kg/h，持续 1–2 h，最大 20 mmol/h，通常经中心静脉并按浓缩液方案。",
+    "ja": "静脈持続投与：一般病棟 0.2 mmol/kg/h を 3 h、最大 10 mmol/h。集中治療 0.4 mmol/kg/h を 1–2 h、最大 20 mmol/h、通常は中心静脈かつ高濃度プロトコルで。",
+    "ko": "정맥 주입: 일반 병동 0.2 mmol/kg/h로 3 h, 최대 10 mmol/h; 중환자실 0.4 mmol/kg/h로 1–2 h, 최대 20 mmol/h, 보통 중심정맥과 고농도 프로토콜로.",
+    "hi": "IV इन्फ़्यूज़न: सामान्य वार्ड 0.2 mmol/kg/h, 3 h तक, अधिकतम 10 mmol/h; क्रिटिकल केयर 0.4 mmol/kg/h, 1–2 h तक, अधिकतम 20 mmol/h, सामान्यतः सेंट्रल पहुंच और सांद्र प्रोटोकॉल के साथ।",
+    "ar": "تسريب وريدي: الجناح العام 0.2 mmol/kg/h لمدة 3 h، بحد أقصى 10 mmol/h؛ الرعاية الحرجة 0.4 mmol/kg/h لمدة 1–2 h، بحد أقصى 20 mmol/h، عادة عبر وصول مركزي وبروتوكول مركز."
+   }
+  },
+  {
+   "id": "p_concentration",
+   "phase": "iv",
+   "sources": [
+    "rch",
+    "module_ped"
+   ],
+   "text": {
+    "en": "Peripheral line usual max 40 mmol/L (40–60 mmol/L only after senior discussion); >60 mmol/L only via central line, max 0.4 mmol/kg/h, with protocol, senior approval and ECG. Premixed bags, label every line, include all potassium sources and pause other potassium-containing fluids if needed. Infusion only: never IV push, never flush the line.",
+    "es": "Vía periférica máximo habitual 40 mmol/L (40–60 mmol/L solo tras comentarlo con un senior); >60 mmol/L solo por vía central, máx. 0,4 mmol/kg/h, con protocolo, aprobación senior y ECG. Bolsas premezcladas, etiquetar cada vía, sumar todas las fuentes de potasio y pausar otros fluidos con potasio si es necesario. Solo en infusión: nunca en bolo IV, nunca purgar la vía.",
+    "pt": "Via periférica máximo habitual 40 mmol/L (40–60 mmol/L só após discussão com sénior); >60 mmol/L apenas por via central, máx. 0,4 mmol/kg/h, com protocolo, aprovação sénior e ECG. Sacos pré-misturados, rotular cada linha, somar todas as fontes de potássio e suspender outros fluidos com potássio se necessário. Apenas em perfusão: nunca em bólus IV, nunca lavar a linha.",
+    "fr": "Voie périphérique maximum habituel 40 mmol/L (40–60 mmol/L seulement après discussion avec un senior) ; >60 mmol/L uniquement par voie centrale, max 0,4 mmol/kg/h, avec protocole, accord senior et ECG. Poches prémélangées, étiqueter chaque ligne, inclure toutes les sources de potassium et suspendre les autres solutés potassiques si besoin. Perfusion uniquement : jamais de bolus IV, ne jamais rincer la ligne.",
+    "de": "Peripherer Zugang übliches Maximum 40 mmol/L (40–60 mmol/L nur nach Rücksprache mit Oberarzt); >60 mmol/L nur zentral, max. 0,4 mmol/kg/h, mit Protokoll, oberärztlicher Freigabe und EKG. Vorgemischte Beutel, jede Leitung beschriften, alle Kaliumquellen einrechnen und andere kaliumhaltige Infusionen bei Bedarf pausieren. Nur als Infusion: niemals IV-Bolus, Leitung niemals spülen.",
+    "it": "Via periferica massimo abituale 40 mmol/L (40–60 mmol/L solo dopo discussione con un senior); >60 mmol/L solo da accesso centrale, max 0,4 mmol/kg/h, con protocollo, approvazione senior ed ECG. Sacche premiscelate, etichettare ogni linea, includere tutte le fonti di potassio e sospendere altri fluidi con potassio se necessario. Solo in infusione: mai in bolo EV, mai lavare la linea.",
+    "ru": "Периферический доступ — обычный максимум 40 mmol/L (40–60 mmol/L только после обсуждения со старшим врачом); >60 mmol/L только через центральный доступ, макс. 0,4 mmol/kg/h, по протоколу, с одобрения старшего врача и под ЭКГ. Готовые смеси, маркировать каждую линию, учитывать все источники калия и при необходимости приостановить другие калийсодержащие растворы. Только инфузия: никогда болюс, никогда не промывать линию.",
+    "tr": "Periferik yol olağan üst sınır 40 mmol/L (40–60 mmol/L yalnızca kıdemli hekimle görüştükten sonra); >60 mmol/L yalnızca santral yoldan, en fazla 0,4 mmol/kg/h, protokol, kıdemli onayı ve EKG ile. Hazır karışım torbalar, her hattı etiketleyin, tüm potasyum kaynaklarını hesaba katın ve gerekirse diğer potasyumlu sıvıları durdurun. Yalnızca infüzyon: asla IV bolus, hattı asla yıkamayın.",
+    "id": "Jalur perifer maksimum biasa 40 mmol/L (40–60 mmol/L hanya setelah diskusi dengan senior); >60 mmol/L hanya melalui jalur sentral, maks 0,4 mmol/kg/h, dengan protokol, persetujuan senior dan EKG. Kantong pracampur, beri label setiap jalur, hitung semua sumber kalium dan hentikan sementara cairan lain yang mengandung kalium bila perlu. Hanya infus: jangan pernah bolus IV, jangan pernah membilas jalur.",
+    "zh": "外周静脉通常最大 40 mmol/L（40–60 mmol/L 仅在与上级医师讨论后）；>60 mmol/L 仅经中心静脉，最大 0.4 mmol/kg/h，需有方案、上级批准和心电监护。使用预混袋，标记每条管路，计入所有钾来源，必要时暂停其他含钾液体。仅可输注：禁止静脉推注，禁止冲管。",
+    "ja": "末梢静脈は通常最大 40 mmol/L（40–60 mmol/L は上級医と協議した場合のみ）。>60 mmol/L は中心静脈のみ、最大 0.4 mmol/kg/h、プロトコル、上級医の承認、心電図が必要。プレミックスバッグを使用し、すべてのラインにラベルを付け、すべてのカリウム源を計算に含め、必要なら他のカリウム含有輸液を中断する。持続投与のみ：静脈ワンショット禁止、ラインのフラッシュ禁止。",
+    "ko": "말초정맥 통상 최대 40 mmol/L(40–60 mmol/L는 상급의와 상의 후에만); >60 mmol/L는 중심정맥으로만, 최대 0.4 mmol/kg/h, 프로토콜, 상급의 승인, 심전도 필요. 사전 혼합 백 사용, 모든 라인에 표시, 모든 칼륨 공급원 포함, 필요하면 다른 칼륨 함유 수액 중단. 주입만 가능: 정맥 일시 주사 금지, 라인 플러시 금지.",
+    "hi": "परिधीय लाइन सामान्य अधिकतम 40 mmol/L (40–60 mmol/L केवल वरिष्ठ से चर्चा के बाद); >60 mmol/L केवल सेंट्रल लाइन से, अधिकतम 0.4 mmol/kg/h, प्रोटोकॉल, वरिष्ठ अनुमोदन और ECG के साथ। पूर्व-मिश्रित बैग, हर लाइन पर लेबल, सभी पोटैशियम स्रोत शामिल करें और आवश्यक हो तो अन्य पोटैशियम-युक्त तरल रोकें। केवल इन्फ़्यूज़न: कभी IV पुश नहीं, लाइन कभी फ़्लश नहीं।",
+    "ar": "الخط المحيطي الحد الأقصى المعتاد 40 mmol/L (40–60 mmol/L فقط بعد مناقشة طبيب أول)؛ >60 mmol/L عبر خط مركزي فقط، بحد أقصى 0.4 mmol/kg/h، مع بروتوكول وموافقة طبيب أول وتخطيط قلب. أكياس ممزوجة مسبقًا، ضع ملصقًا على كل خط، احسب كل مصادر البوتاسيوم وأوقف السوائل الأخرى المحتوية على البوتاسيوم عند الحاجة. تسريب فقط: لا حقن وريدي سريع أبدًا، ولا غسل للخط أبدًا."
+   }
+  },
+  {
+   "id": "p_checks",
+   "phase": "monitor",
+   "sources": [
+    "rch"
+   ],
+   "text": {
+    "en": "Repeat potassium 1 h after completing ward replacement; in critical care 1 h after starting and 1 h after completing; check potassium before any further dose. Monitor vital signs, fluid status, urine output, signs of hyperkalaemia and the IV site.",
+    "es": "Repetir el potasio 1 h tras completar la reposición en planta; en cuidados críticos 1 h tras iniciarla y 1 h tras completarla; comprobar el potasio antes de cualquier nueva dosis. Vigilar constantes, estado de volumen, diuresis, signos de hiperpotasemia y el punto de punción IV.",
+    "pt": "Repetir o potássio 1 h após concluir a reposição na enfermaria; em cuidados intensivos 1 h após iniciar e 1 h após concluir; verificar o potássio antes de qualquer nova dose. Vigiar sinais vitais, estado de volume, débito urinário, sinais de hipercaliemia e o local IV.",
+    "fr": "Répéter la kaliémie 1 h après la fin de la supplémentation en service ; en soins critiques 1 h après le début et 1 h après la fin ; contrôler la kaliémie avant toute nouvelle dose. Surveiller constantes, état volémique, diurèse, signes d'hyperkaliémie et site IV.",
+    "de": "Kalium 1 h nach Ende der Substitution auf Station wiederholen; im Intensivbereich 1 h nach Beginn und 1 h nach Ende; vor jeder weiteren Dosis Kalium prüfen. Vitalzeichen, Volumenstatus, Urinausscheidung, Hyperkaliämiezeichen und IV-Einstichstelle überwachen.",
+    "it": "Ripetere il potassio 1 h dopo il termine della reintegrazione in reparto; in terapia intensiva 1 h dopo l'inizio e 1 h dopo il termine; controllare il potassio prima di ogni nuova dose. Monitorare parametri vitali, stato volemico, diuresi, segni di iperkaliemia e sito EV.",
+    "ru": "Повторить калий через 1 h после окончания восполнения в отделении; в интенсивной терапии через 1 h после начала и через 1 h после окончания; проверять калий перед каждой новой дозой. Контролировать витальные показатели, волемический статус, диурез, признаки гиперкалиемии и место внутривенного доступа.",
+    "tr": "Servis replasmanı bittikten 1 h sonra potasyumu tekrarlayın; yoğun bakımda başladıktan 1 h ve bittikten 1 h sonra; her yeni dozdan önce potasyumu kontrol edin. Vital bulguları, sıvı durumunu, idrar çıkışını, hiperkalemi bulgularını ve IV bölgesini izleyin.",
+    "id": "Ulangi kalium 1 h setelah penggantian di bangsal selesai; di perawatan intensif 1 h setelah mulai dan 1 h setelah selesai; periksa kalium sebelum setiap dosis berikutnya. Pantau tanda vital, status cairan, produksi urin, tanda hiperkalemia dan lokasi IV.",
+    "zh": "病房补钾结束后 1 h 复查血钾；重症监护中开始后 1 h 和结束后 1 h 复查；任何追加剂量前检查血钾。监测生命体征、液体状态、尿量、高钾血症征象和静脉穿刺部位。",
+    "ja": "病棟での補充終了 1 h 後にカリウムを再検。集中治療では開始 1 h 後と終了 1 h 後。追加投与前に毎回カリウムを確認する。バイタルサイン、体液状態、尿量、高カリウム血症の徴候、静脈刺入部をモニターする。",
+    "ko": "병동 보충 완료 1 h 후 칼륨 재검; 중환자실에서는 시작 1 h 후와 완료 1 h 후; 추가 투여 전마다 칼륨 확인. 활력징후, 체액 상태, 소변량, 고칼륨혈증 징후, 정맥 부위를 감시한다.",
+    "hi": "वार्ड प्रतिस्थापन पूरा होने के 1 h बाद पोटैशियम दोहराएं; क्रिटिकल केयर में शुरू करने के 1 h बाद और पूरा होने के 1 h बाद; हर अगली खुराक से पहले पोटैशियम जांचें। जीवन संकेत, तरल स्थिति, मूत्र उत्पादन, हाइपरकैलिमिया के संकेत और IV स्थल की निगरानी करें।",
+    "ar": "أعد قياس البوتاسيوم بعد 1 h من إكمال التعويض في الجناح؛ وفي الرعاية الحرجة بعد 1 h من البدء وبعد 1 h من الإكمال؛ افحص البوتاسيوم قبل أي جرعة إضافية. راقب العلامات الحيوية وحالة السوائل وإدرار البول وعلامات فرط البوتاسيوم وموضع الوريد."
+   }
+  },
+  {
+   "id": "p_magnesium",
+   "phase": "magnesium",
+   "sources": [
+    "rch",
+    "module_ped"
+   ],
+   "text": {
+    "en": "Measure and correct magnesium: oral 0.1–0.2 mmol/kg three times daily; severe symptomatic IV 0.1–0.2 mmol/kg, up to 0.4 mmol/kg, max 8 mmol, over 2–4 h.",
+    "es": "Medir y corregir el magnesio: oral 0,1–0,2 mmol/kg tres veces al día; grave sintomática IV 0,1–0,2 mmol/kg, hasta 0,4 mmol/kg, máx. 8 mmol, en 2–4 h.",
+    "pt": "Medir e corrigir o magnésio: oral 0,1–0,2 mmol/kg três vezes por dia; grave sintomática IV 0,1–0,2 mmol/kg, até 0,4 mmol/kg, máx. 8 mmol, em 2–4 h.",
+    "fr": "Doser et corriger le magnésium : oral 0,1–0,2 mmol/kg trois fois par jour ; sévère symptomatique IV 0,1–0,2 mmol/kg, jusqu'à 0,4 mmol/kg, max 8 mmol, sur 2–4 h.",
+    "de": "Magnesium messen und korrigieren: oral 0,1–0,2 mmol/kg dreimal täglich; schwer symptomatisch IV 0,1–0,2 mmol/kg, bis 0,4 mmol/kg, max. 8 mmol, über 2–4 h.",
+    "it": "Misurare e correggere il magnesio: orale 0,1–0,2 mmol/kg tre volte al giorno; grave sintomatica EV 0,1–0,2 mmol/kg, fino a 0,4 mmol/kg, max 8 mmol, in 2–4 h.",
+    "ru": "Определить и корригировать магний: внутрь 0,1–0,2 mmol/kg три раза в день; тяжёлая симптомная — внутривенно 0,1–0,2 mmol/kg, до 0,4 mmol/kg, макс. 8 mmol, за 2–4 h.",
+    "tr": "Magnezyumu ölçüp düzeltin: oral 0,1–0,2 mmol/kg günde üç kez; ağır semptomatikte IV 0,1–0,2 mmol/kg, 0,4 mmol/kg'a kadar, en fazla 8 mmol, 2–4 h içinde.",
+    "id": "Ukur dan koreksi magnesium: oral 0,1–0,2 mmol/kg tiga kali sehari; berat simtomatik IV 0,1–0,2 mmol/kg, hingga 0,4 mmol/kg, maks 8 mmol, selama 2–4 h.",
+    "zh": "检测并纠正镁：口服 0.1–0.2 mmol/kg，每日三次；重度有症状者静脉 0.1–0.2 mmol/kg，最多 0.4 mmol/kg，最大 8 mmol，输注 2–4 h。",
+    "ja": "マグネシウムを測定し補正する：経口 0.1–0.2 mmol/kg を日に三回。重症症候性では静脈 0.1–0.2 mmol/kg、0.4 mmol/kg まで、最大 8 mmol を 2–4 h かけて。",
+    "ko": "마그네슘 측정 및 교정: 경구 0.1–0.2 mmol/kg 하루 세 번; 중증 증상성은 정맥 0.1–0.2 mmol/kg, 최대 0.4 mmol/kg, 최대 8 mmol, 2–4 h에 걸쳐.",
+    "hi": "मैग्नीशियम मापें और ठीक करें: मौखिक 0.1–0.2 mmol/kg दिन में तीन बार; गंभीर लक्षणयुक्त में IV 0.1–0.2 mmol/kg, 0.4 mmol/kg तक, अधिकतम 8 mmol, 2–4 h में।",
+    "ar": "قِس المغنيسيوم وصححه: فمويًا 0.1–0.2 mmol/kg ثلاث مرات يوميًا؛ العرضي الشديد وريديًا 0.1–0.2 mmol/kg، حتى 0.4 mmol/kg، بحد أقصى 8 mmol، خلال 2–4 h."
+   }
+  },
+  {
+   "id": "p_transfer",
+   "phase": "disposition",
+   "sources": [
+    "rch"
+   ],
+   "text": {
+    "en": "Consider transfer: K <2.0 mmol/L, symptomatic hypokalaemia (especially paralysis), significant ECG changes, renal impairment, oliguria or rising creatinine, arrhythmia risk, fluid overload, neonate or complex medical condition.",
+    "es": "Valorar traslado: K <2,0 mmol/L, hipopotasemia sintomática (sobre todo parálisis), cambios significativos en el ECG, insuficiencia renal, oliguria o creatinina en ascenso, riesgo de arritmia, sobrecarga de volumen, neonato o enfermedad compleja.",
+    "pt": "Considerar transferência: K <2,0 mmol/L, hipocaliemia sintomática (sobretudo paralisia), alterações significativas no ECG, insuficiência renal, oligúria ou creatinina em subida, risco de arritmia, sobrecarga de volume, recém-nascido ou doença complexa.",
+    "fr": "Envisager un transfert : K <2,0 mmol/L, hypokaliémie symptomatique (surtout paralysie), modifications significatives de l'ECG, insuffisance rénale, oligurie ou créatinine en hausse, risque d'arythmie, surcharge volémique, nouveau-né ou pathologie complexe.",
+    "de": "Verlegung erwägen: K <2,0 mmol/L, symptomatische Hypokaliämie (vor allem Lähmung), deutliche EKG-Veränderungen, Niereninsuffizienz, Oligurie oder steigendes Kreatinin, Arrhythmierisiko, Volumenüberladung, Neugeborenes oder komplexe Erkrankung.",
+    "it": "Valutare il trasferimento: K <2,0 mmol/L, ipokaliemia sintomatica (soprattutto paralisi), alterazioni ECG significative, insufficienza renale, oliguria o creatinina in aumento, rischio di aritmia, sovraccarico volemico, neonato o patologia complessa.",
+    "ru": "Рассмотреть перевод: K <2,0 mmol/L, симптомная гипокалиемия (особенно паралич), значимые изменения ЭКГ, почечная недостаточность, олигурия или растущий креатинин, риск аритмии, перегрузка объёмом, новорождённый или сложное заболевание.",
+    "tr": "Sevki değerlendirin: K <2,0 mmol/L, semptomatik hipokalemi (özellikle paralizi), belirgin EKG değişiklikleri, böbrek yetmezliği, oligüri veya yükselen kreatinin, aritmi riski, sıvı yüklenmesi, yenidoğan veya karmaşık hastalık.",
+    "id": "Pertimbangkan rujukan: K <2,0 mmol/L, hipokalemia simtomatik (terutama paralisis), perubahan EKG bermakna, gangguan ginjal, oliguria atau kreatinin meningkat, risiko aritmia, kelebihan cairan, neonatus atau kondisi medis kompleks.",
+    "zh": "考虑转运：K <2.0 mmol/L、有症状的低钾血症（尤其瘫痪）、明显心电图改变、肾功能损害、少尿或肌酐升高、心律失常风险、液体超负荷、新生儿或复杂疾病。",
+    "ja": "転送を検討：K <2.0 mmol/L、症候性低カリウム血症（特に麻痺）、有意な心電図変化、腎機能障害、乏尿またはクレアチニン上昇、不整脈リスク、体液過剰、新生児、または複雑な病態。",
+    "ko": "전원 고려: K <2.0 mmol/L, 증상성 저칼륨혈증(특히 마비), 유의한 심전도 변화, 신기능 장애, 핍뇨 또는 크레아티닌 상승, 부정맥 위험, 체액 과부하, 신생아 또는 복잡한 질환.",
+    "hi": "स्थानांतरण पर विचार करें: K <2.0 mmol/L, लक्षणयुक्त हाइपोकैलिमिया (विशेषकर लकवा), महत्वपूर्ण ECG परिवर्तन, गुर्दे की क्षति, ऑलिगुरिया या बढ़ता क्रिएटिनिन, अतालता जोखिम, तरल अधिभार, नवजात या जटिल चिकित्सीय स्थिति।",
+    "ar": "فكّر في النقل: K <2.0 mmol/L، نقص بوتاسيوم عرضي (خاصة الشلل)، تغيرات مهمة في تخطيط القلب، قصور كلوي، قلة البول أو ارتفاع الكرياتينين، خطر اضطراب النظم، فرط حمل السوائل، حديث ولادة أو حالة طبية معقدة."
+   }
+  },
+  {
+   "id": "p_discharge",
+   "phase": "disposition",
+   "sources": [
+    "rch"
+   ],
+   "text": {
+    "en": "Consider discharge only if asymptomatic, K >3.0 mmol/L and stable, losses replaced with ongoing replacement possible and repeat levels planned.",
+    "es": "Valorar el alta solo si está asintomático, K >3,0 mmol/L y estable, pérdidas repuestas con reposición continuada posible y controles analíticos programados.",
+    "pt": "Considerar alta apenas se assintomático, K >3,0 mmol/L e estável, perdas repostas com reposição continuada possível e análises de controlo planeadas.",
+    "fr": "Envisager la sortie seulement si asymptomatique, K >3,0 mmol/L et stable, pertes compensées avec supplémentation poursuivie possible et contrôles programmés.",
+    "de": "Entlassung nur erwägen, wenn asymptomatisch, K >3,0 mmol/L und stabil, Verluste ersetzt mit möglicher fortlaufender Substitution und geplante Kontrollen.",
+    "it": "Valutare la dimissione solo se asintomatico, K >3,0 mmol/L e stabile, perdite reintegrate con reintegrazione continuativa possibile e controlli programmati.",
+    "ru": "Рассматривать выписку только если нет симптомов, K >3,0 mmol/L и стабилен, потери восполнены с возможностью продолжения и запланирован повторный контроль.",
+    "tr": "Taburculuğu yalnızca asemptomatik, K >3,0 mmol/L ve stabil, kayıplar yerine konmuş ve süren replasman mümkün, kontrol tetkikleri planlanmışsa değerlendirin.",
+    "id": "Pertimbangkan pulang hanya bila tanpa gejala, K >3,0 mmol/L dan stabil, kehilangan telah diganti dengan penggantian lanjutan memungkinkan, dan pemeriksaan ulang terjadwal.",
+    "zh": "仅在无症状、K >3.0 mmol/L 且稳定、丢失已补足且可继续补充、并已安排复查时考虑出院。",
+    "ja": "退院は、無症状で K >3.0 mmol/L かつ安定し、喪失が補われ継続補充が可能で、再検が予定されている場合のみ検討する。",
+    "ko": "무증상, K >3.0 mmol/L이고 안정적, 손실이 보충되고 지속 보충이 가능하며 재검이 계획된 경우에만 퇴원을 고려한다.",
+    "hi": "छुट्टी पर केवल तभी विचार करें जब लक्षणहीन हो, K >3.0 mmol/L और स्थिर हो, हानि की पूर्ति हो चुकी हो और आगे प्रतिस्थापन संभव हो, तथा दोबारा जांच नियोजित हो।",
+    "ar": "فكّر في الخروج فقط إذا كان بلا أعراض، وK >3.0 mmol/L ومستقرًا، وعُوّض الفقد مع إمكانية استمرار التعويض، وخُطط لإعادة القياس."
+   }
+  }
+ ]
+}

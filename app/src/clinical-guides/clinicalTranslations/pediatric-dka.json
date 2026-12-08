@@ -1,0 +1,136 @@
+{
+ "guideId": "pediatric-dka",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4cd25cf4",
+     "text": "Alcance: cetoacidosis diabética en niños/adolescentes. No usar la vía de fluidos/bicarbonato de CAD/EHH del adulto. Tríada diagnóstica: glucosa >11 mmol/L, pH venoso <7,3 o bicarbonato <18 mmol/L, y cetonemia ≥3 mmol/L o cetonuria ≥2+."
+    },
+    {
+     "source": "4804b7b9",
+     "text": "Iniciar monitorización ABC, observación neurológica, monitorización cardiaca cuando el potasio sea anormal, peso medido y controles frecuentes a pie de cama de glucosa/electrolitos/cetonas. La lesión cerebral es la complicación potencialmente mortal clave."
+    },
+    {
+     "source": "fabf93d2",
+     "text": "Fluidos: RCH 2025 comienza con cloruro sódico al 0,9%. En un niño taquicárdico con relleno capilar central retrasado, administrar **10 mL/kg de cloruro sódico al 0,9% en 30 min** y reevaluar. El shock, poco frecuente, requiere reanimación dirigida a la causa y apoyo de sénior/UCIP; evitar bolos rápidos repetidos por reflejo."
+    },
+    {
+     "source": "97d10946",
+     "text": "Potasio: usar **40 mmol/L de KCl** en el fluido de rehidratación cuando el K sérico sea ≤5,5 mmol/L y la diuresis esté establecida; puede aumentarse a **60 mmol/L** si es necesario. Si K <3,0 mmol/L, reponer potasio antes de la insulina. No añadir potasio a una bolsa ya colgada."
+    },
+    {
+     "source": "992d02a4",
+     "text": "Iniciar la insulina IV solo tras **1 h de rehidratación IV**. **No** administrar bolo de insulina. RCH: **0,1 unidades/kg/h** en la mayoría de los niños; considerar **0,05 unidades/kg/h** en edad <5 años, traslado interhospitalario/monitorización bioquímica limitada, o glucemia <15 mmol/L al iniciar la insulina."
+    },
+    {
+     "source": "47782b1d",
+     "text": "Preparaciones para bomba respaldadas por la fuente: **1 unidad/mL** (50 unidades en un volumen final de 50 mL) o **0,1 unidades/mL** (50 unidades en un volumen final de 500 mL). La calculadora informa mL/h para ambas concentraciones; usar una sola concentración claramente etiquetada y evitar cambios de decimales/concentración."
+    },
+    {
+     "source": "f3a79be4",
+     "text": "Glucosa: cuando la glucemia sea ≤15 mmol/L, cambiar a cloruro sódico al 0,9% con **glucosa al 5%** más potasio según indicación. Si la glucosa baja de <5 mmol/L o desciende >5 mmol/L/h mientras persiste la acidosis, aumentar la glucosa al **10%** antes de reducir la insulina. Objetivo de glucemia en torno a 5--10 mmol/L mientras se resuelven la cetosis/acidosis."
+    },
+    {
+     "source": "41034977",
+     "text": "Hipoglucemia <4 mmol/L: administrar **glucosa al 10% 2 mL/kg IV**, repetir si es necesario y continuar la insulina mientras se aumenta el aporte de glucosa. Si la glucosa sigue bajando pese a la glucosa al 10%, reducir la insulina (por ejemplo 0,1 -> 0,05 unidades/kg/h) dentro de la vía de CAD pediátrica."
+    },
+    {
+     "source": "57432145",
+     "text": "Sodio corregido (RCH): **Na corregido = Na medido + 0,4 x (glucosa - 5,5)** con la glucosa en mmol/L. Seguir la tendencia del sodio corregido y de la osmolalidad; comentar precozmente un Na corregido <125 o >150 mmol/L."
+    },
+    {
+     "source": "40ba07ca",
+     "text": "Lesión cerebral: no esperar a la imagen. Elevar la cabecera, reducir el ritmo de fluidos en aproximadamente un tercio y administrar **manitol al 20% 0,5 g/kg IV en 20 min** o **cloruro sódico al 3% 3 mL/kg IV en 15 min**; si no hay respuesta en 15 min, escalar con urgencia a UCIP/cuidados críticos."
+    },
+    {
+     "source": "8951ea29",
+     "text": "El bicarbonato no es rutinario. RCH lo limita a situaciones excepcionales como hiperpotasemia potencialmente mortal o fallo circulatorio grave que requiere inotrópicos, con apoyo de cuidados intensivos."
+    },
+    {
+     "source": "11b7773d",
+     "text": "Pasar a insulina subcutánea solo cuando esté alerta, coma y esté metabólicamente estable (pH >7,3, bicarbonato >18 mmol/L); solapar la insulina subcutánea de acción rápida con la perfusión IV durante **30--60 min**."
+    },
+    {
+     "source": "f81693cf",
+     "text": "Usar pediatric_dka_calculator.py para el sodio corregido, los ritmos de la bomba de insulina y las dosis urgentes de lesión cerebral. Estos resultados aritméticos no sustituyen la reevaluación bioquímica/neurológica seriada."
+    },
+    {
+     "source": "91bd5a2e",
+     "text": "**Límite de monitorización y transición:** medir el potasio en la 1 h siguiente al inicio de la insulina y después a intervalos de 2--4 h según indicación clínica; continuar los controles frecuentes de glucosa/neurológicos. El **solapamiento de 30--60 min corresponde a la primera dosis SC de acción rápida** en la transición de RCH. No es una regla de conversión solo basal; coordinar la cobertura basal y la pauta de comidas/SC con endocrinología pediátrica. Nunca importar a esta vía el bolo de insulina del adulto ni la pauta de IV a basal. Asegurar una comunicación precoz con UCIP/transporte en caso de coma, shock, convulsiones, signos de lesión cerebral o acidosis grave."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "4cd25cf4",
+     "text": "Âmbito: cetoacidose diabética em crianças/adolescentes. Não usar a via de fluidos/bicarbonato de CAD/EHH do adulto. Tríade diagnóstica: glicose >11 mmol/L, pH venoso <7,3 ou bicarbonato <18 mmol/L, e cetonemia ≥3 mmol/L ou cetonúria ≥2+."
+    },
+    {
+     "source": "4804b7b9",
+     "text": "Iniciar monitorização ABC, observações neurológicas, monitorização cardíaca quando o potássio for anormal, peso medido e determinações frequentes à cabeceira de glicose/eletrólitos/cetonas. A lesão cerebral é a complicação potencialmente fatal principal."
+    },
+    {
+     "source": "fabf93d2",
+     "text": "Fluidos: o RCH 2025 começa com cloreto de sódio a 0,9%. Numa criança taquicárdica com repreenchimento capilar central lentificado, administrar **10 mL/kg de cloreto de sódio a 0,9% em 30 min** e reavaliar. O choque, raro, exige reanimação dirigida à causa e apoio sénior/UCIP; evitar bólus rápidos repetidos por reflexo."
+    },
+    {
+     "source": "97d10946",
+     "text": "Potássio: usar **40 mmol/L de KCl** no fluido de reidratação quando o K sérico for ≤5,5 mmol/L e a diurese estiver estabelecida; pode aumentar-se para **60 mmol/L** se necessário. Se K <3,0 mmol/L, repor potássio antes da insulina. Não adicionar potássio a um saco já em curso."
+    },
+    {
+     "source": "992d02a4",
+     "text": "Iniciar a insulina IV apenas após **1 h de reidratação IV**. **Não** administrar bólus de insulina. RCH: **0,1 unidades/kg/h** na maioria das crianças; considerar **0,05 unidades/kg/h** em idade <5 anos, transferência inter-hospitalar/monitorização bioquímica limitada, ou glicemia <15 mmol/L no início da insulina."
+    },
+    {
+     "source": "47782b1d",
+     "text": "Preparações para bomba suportadas pela fonte: **1 unidade/mL** (50 unidades num volume final de 50 mL) ou **0,1 unidades/mL** (50 unidades num volume final de 500 mL). A calculadora indica mL/h para ambas as concentrações; usar uma única concentração claramente rotulada e evitar trocas de decimais/concentração."
+    },
+    {
+     "source": "f3a79be4",
+     "text": "Glicose: quando a glicemia for ≤15 mmol/L, mudar para cloreto de sódio a 0,9% com **glicose a 5%** mais potássio conforme indicado. Se a glicose descer para <5 mmol/L ou cair >5 mmol/L/h enquanto a acidose persiste, aumentar a glicose para **10%** antes de reduzir a insulina. Alvo de glicemia cerca de 5--10 mmol/L enquanto a cetose/acidose se resolve."
+    },
+    {
+     "source": "41034977",
+     "text": "Hipoglicemia <4 mmol/L: administrar **glicose a 10% 2 mL/kg IV**, repetir se necessário e manter a insulina enquanto se aumenta o aporte de glicose. Se a glicose continuar a descer apesar da glicose a 10%, reduzir a insulina (por exemplo 0,1 -> 0,05 unidades/kg/h) dentro da via de CAD pediátrica."
+    },
+    {
+     "source": "57432145",
+     "text": "Sódio corrigido (RCH): **Na corrigido = Na medido + 0,4 x (glicose - 5,5)** com a glicose em mmol/L. Seguir a tendência do sódio corrigido e da osmolalidade; discutir precocemente um Na corrigido <125 ou >150 mmol/L."
+    },
+    {
+     "source": "40ba07ca",
+     "text": "Lesão cerebral: não esperar pela imagem. Elevar a cabeceira, reduzir o débito de fluidos em cerca de um terço e administrar **manitol a 20% 0,5 g/kg IV em 20 min** ou **cloreto de sódio a 3% 3 mL/kg IV em 15 min**; se não houver resposta em 15 min, escalar com urgência para UCIP/cuidados intensivos."
+    },
+    {
+     "source": "8951ea29",
+     "text": "O bicarbonato não é de rotina. O RCH limita-o a situações excecionais como hipercaliemia potencialmente fatal ou falência circulatória grave que exige inotrópicos, com apoio de cuidados intensivos."
+    },
+    {
+     "source": "11b7773d",
+     "text": "Passar a insulina subcutânea apenas quando estiver alerta, a comer e metabolicamente estável (pH >7,3, bicarbonato >18 mmol/L); sobrepor a insulina subcutânea de ação rápida à perfusão IV durante **30--60 min**."
+    },
+    {
+     "source": "f81693cf",
+     "text": "Usar pediatric_dka_calculator.py para o sódio corrigido, os débitos da bomba de insulina e as doses de emergência da lesão cerebral. Estes resultados aritméticos não substituem a reavaliação bioquímica/neurológica seriada."
+    },
+    {
+     "source": "91bd5a2e",
+     "text": "**Limite de monitorização e transição:** medir o potássio na 1 h seguinte ao início da insulina e depois em intervalos de 2--4 h conforme indicação clínica; manter as verificações frequentes de glicose/neurológicas. A **sobreposição de 30--60 min destina-se à primeira dose SC de ação rápida** na transição do RCH. Não é uma regra de conversão apenas basal; coordenar a cobertura basal e o esquema de refeições/SC com endocrinologia pediátrica. Nunca importar para esta via o bólus de insulina do adulto nem o esquema de IV para basal. Assegurar discussão precoce com UCIP/transporte em caso de coma, choque, convulsões, sinais de lesão cerebral ou acidose grave."
+    }
+   ]
+  }
+ }
+}

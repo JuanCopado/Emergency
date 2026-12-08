@@ -1,0 +1,996 @@
+{
+ "guideId": "pediatric-sepsis",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "Alcance: sospecha de sepsis/shock séptico en lactantes, niños y adolescentes fuera de la vía de transición neonatal inmediata. Usar en paralelo el reconocimiento específico por edad y la vía de infección específica de la fuente."
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "Tiempos: SSC 2026 recomienda antimicrobianos en la sospecha de shock séptico **lo antes posible, idealmente en 1 h**. En la sepsis probable sin shock, realizar una evaluación rápida y limitada en el tiempo y, si persiste la preocupación, iniciar antimicrobianos **idealmente en 3 h**. NICE NG254 exige antimicrobianos de amplio espectro **en 1 h** una vez que el niño cumple criterios de alto riesgo."
+    },
+    {
+     "source": "23ac752d",
+     "text": "Sepsis adquirida en la comunidad, edad >=28 días y <16 años: NICE usa ceftriaxona **80 mg/kg IV una vez al día, máx. 4 g**. En lactantes <3 meses añadir cobertura activa frente a Listeria (por ejemplo ampicilina/amoxicilina). En niños <50 kg usar el registro pediátrico protegido de antibióticos; con >=50 kg seguir el control de indicación adulta indicado más abajo en lugar de extrapolar el cálculo por peso."
+    },
+    {
+     "source": "1949152a",
+     "text": "Recién nacido <28 días con sepsis adquirida en la comunidad: NICE permite ceftriaxona **50 mg/kg una vez al día** solo cuando la edad gestacional corregida es >40 semanas y el lactante no recibe calcio IV; en caso contrario usar cefotaxima **50 mg/kg cada 6–12 h** según la edad. La sepsis neonatal precoz sigue siendo una vía neonatal."
+    },
+    {
+     "source": "c9a46343",
+     "text": "Fluidos (SSC 2026, entorno con capacidad de UCI): usar **10–20 mL/kg por bolo**, reevaluando tras cada bolo, hasta **40–60 mL/kg en la primera hora** si persiste el shock y no hay signos de sobrecarga. Preferir cristaloide balanceado/tamponado cuando proceda; el suero salino al 0,9% es aceptable y puede preferirse en situaciones seleccionadas de sodio/SNC."
+    },
+    {
+     "source": "ecdf397f",
+     "text": "Detener el escalado de fluidos cuando se resuelva el shock o aparezcan signos de sobrecarga. Usar el relleno capilar, la calidad del pulso, el estado mental, la diuresis, la presión arterial, la temperatura de las extremidades, la tendencia del lactato y la ecografía a pie de cama cuando esté disponible para precisar el fenotipo."
+    },
+    {
+     "source": "f714047a",
+     "text": "Vasoactivos: no retrasarlos por falta de acceso central; SSC 2026 respalda el inicio periférico cuando sea necesario. Hay **evidencia insuficiente para preferir universalmente la epinefrina sobre la norepinefrina o viceversa** como tratamiento de primera línea del shock séptico pediátrico. Elegir según el fenotipo hemodinámico y titular según la perfusión."
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "Si se requieren catecolaminas a dosis altas, SSC 2026 sugiere añadir vasopresina o seguir titulando las catecolaminas. El uso de inodilatadores en la disfunción miocárdica sigue siendo individualizado porque la evidencia es insuficiente para una recomendación universal."
+    },
+    {
+     "source": "6cc2072d",
+     "text": "Corticoides: **no** administrar hidrocortisona de rutina cuando se restablece la estabilidad hemodinámica con fluidos/vasoactivos. Si el shock sigue inestable pese a una reanimación adecuada y vasoactivos, la evidencia es insuficiente para una recomendación universal de hidrocortisona; no obstante, administrar hidrocortisona a dosis de estrés cuando se sospeche o documente insuficiencia suprarrenal."
+    },
+    {
+     "source": "53f66150",
+     "text": "Límite entre guías de oxígeno: SSC 2026 sugiere un rango conservador de SpO2 tras la reanimación, mientras que la guía respiratoria pediátrica ERC/RCUK suele fijar como objetivo 94–98% en niños previamente sanos con insuficiencia aguda. No fusionar estos objetivos en silencio; derivar la insuficiencia respiratoria activa a pediatric-acute-respiratory-support e individualizar."
+    },
+    {
+     "source": "f4e49068",
+     "text": "Obtener cultivos antes de los antibióticos cuando pueda hacerse rápidamente sin retrasar el tratamiento. Identificar y controlar con prontitud los focos drenables/extraíbles, y desescalar los antimicrobianos cuando la microbiología y la evolución clínica lo permitan."
+    },
+    {
+     "source": "0cf26085",
+     "text": "**Límite de recursos (SSC 2026):** sin disponibilidad de cuidados intensivos, no administrar fluidos en bolo en la sepsis sin hipotensión; en el shock séptico con hipotensión, el techo sugerido para la primera hora es **40 mL/kg**, con reevaluación tras cada bolo. No exigir un volumen acumulado arbitrario antes de iniciar un vasoactivo necesario. La sugerencia SSC posreanimación de **SpO2 88–92%** es condicional y no es el objetivo inicial de una reanimación respiratoria/de vía aérea en fracaso activo. Ante foco confirmado o riesgo de microorganismo resistente usar la vía empírica correspondiente; los antibióticos iniciales urgentes pueden cambiar según el riesgo local de resistencias y los cultivos posteriores."
+    },
+    {
+     "source": "7d312d24",
+     "text": "**Conciliación de fuente/población de ceftriaxona (2026-11-16):** ambas entradas del catálogo `sepsis-community-ceftriaxone` usan ahora NG254, edad >=28 días y <16 años. El texto de la fuente y las restricciones específicas del producto se concilian en `references/ceftriaxone-sepsis-under16-safety.md`; no implica un cierre global automático de P1 ni un módulo nuevo."
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**Controles de peso y función orgánica para ceftriaxona:** con >=50 kg elegir una pauta adulta para la indicación real; no sustituir por una elección universal automática de 2 g/4 g. Un CrCl <10 mL/min requiere revisar la pauta (techo de ficha técnica 2 g/día); la insuficiencia hepática grave o la renal y hepática combinada requieren revisión individual. La insuficiencia hepática aislada leve/moderada con función renal conservada es una categoría distinta."
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**Controles de calcio/vía para ceftriaxona:** sin reconstitución con productos que contengan calcio ni administración simultánea, incluidas las conexiones en la misma vía/en Y; la contraindicación neonatal de calcio <=28 días sigue incluyendo el día 28. El calcio secuencial por encima de 28 días requiere las precauciones de vía documentadas. La excepción de NPT continua es solo para expertos y queda fuera del cálculo automatizado. La ceftriaxona con lidocaína nunca es IV; la vía IM 1 g/punto y la reconstitución específica del producto son independientes de esta entrada de sepsis IV."
+    },
+    {
+     "source": "1bf31919",
+     "text": "**Límite del producto neonatal:** el criterio NICE de >40 semanas anterior no prevalece sobre las restricciones más estrictas de prematuridad, hiperbilirrubinemia o calcio de la ficha técnica de la ceftriaxona dispensada; elegir la alternativa neonatal cuando esté contraindicada."
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**Comparación con Portugal:** la DGS 014/2018 (fiebre PAI, 03/08/2018, vía hospitalaria de riesgo) describe un bolo salino a 20 mL/kg y cefalosporina de tercera generación inmediata a 100 mg/kg/dosis, más ampicilina en lactantes <3 meses. Esto difiere de la referencia general de sepsis NICE 80 mg/kg/día anterior y no debe sustituirse, promediarse ni repetirse en silencio como una pauta abierta de 100 mg/kg. La referencia internacional actualizada usa los límites de reevaluación/recursos de SSC 2026 y pautas antibióticas atribuidas explícitamente; aplicar la pauta por edad/foco aprobada por el servicio. El índice oficial sigue mostrando la DGS 014/2018 sin marca de revocación en la entrada consultada; esta revisión no certifica una sustitución nacional exhaustiva ni la adopción local."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "Âmbito: suspeita de sépsis/choque sético em lactentes, crianças e adolescentes fora da via de transição neonatal imediata. Usar em paralelo o reconhecimento específico por idade e a via de infeção específica da fonte."
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "Tempos: a SSC 2026 recomenda antimicrobianos na suspeita de choque sético **o mais cedo possível, idealmente em 1 h**. Na sépsis provável sem choque, fazer uma avaliação rápida e limitada no tempo e, se a preocupação persistir, iniciar antimicrobianos **idealmente em 3 h**. A NICE NG254 exige antimicrobianos de largo espetro **em 1 h** quando a criança cumpre critérios de alto risco."
+    },
+    {
+     "source": "23ac752d",
+     "text": "Sépsis adquirida na comunidade, idade >=28 dias e <16 anos: a NICE usa ceftriaxona **80 mg/kg IV uma vez por dia, máx. 4 g**. Em lactentes <3 meses acrescentar cobertura ativa contra Listeria (por exemplo ampicilina/amoxicilina). Em crianças <50 kg usar o registo pediátrico protegido de antibióticos; com >=50 kg seguir o controlo de indicação adulta abaixo em vez de extrapolar o cálculo por peso."
+    },
+    {
+     "source": "1949152a",
+     "text": "Recém-nascido <28 dias com sépsis adquirida na comunidade: a NICE permite ceftriaxona **50 mg/kg uma vez por dia** apenas quando a idade gestacional corrigida é >40 semanas e o lactente não recebe cálcio IV; caso contrário usar cefotaxima **50 mg/kg a cada 6–12 h** consoante a idade. A sépsis neonatal precoce continua a ser uma via neonatal."
+    },
+    {
+     "source": "c9a46343",
+     "text": "Fluidos (SSC 2026, contexto com capacidade de UCI): usar **10–20 mL/kg por bólus**, reavaliando após cada bólus, até **40–60 mL/kg na primeira hora** se o choque persistir e não houver sinais de sobrecarga. Preferir cristaloide equilibrado/tamponado quando adequado; o soro fisiológico a 0,9% é aceitável e pode ser preferido em situações selecionadas de sódio/SNC."
+    },
+    {
+     "source": "ecdf397f",
+     "text": "Parar a escalada de fluidos quando o choque resolver ou surgirem sinais de sobrecarga. Usar o preenchimento capilar, a qualidade do pulso, o estado mental, a diurese, a pressão arterial, a temperatura das extremidades, a tendência do lactato e a ecografia à cabeceira quando disponível para refinar o fenótipo."
+    },
+    {
+     "source": "f714047a",
+     "text": "Vasoativos: não os atrasar por falta de acesso central; a SSC 2026 apoia o início periférico quando necessário. Há **evidência insuficiente para preferir universalmente a epinefrina à norepinefrina ou vice-versa** como terapêutica de primeira linha do choque sético pediátrico. Escolher pelo fenótipo hemodinâmico e titular pela perfusão."
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "Se forem necessárias catecolaminas em dose alta, a SSC 2026 sugere acrescentar vasopressina ou continuar a titular as catecolaminas. O uso de inodilatadores na disfunção miocárdica continua individualizado porque a evidência é insuficiente para uma recomendação universal."
+    },
+    {
+     "source": "6cc2072d",
+     "text": "Corticosteroides: **não** administrar hidrocortisona por rotina quando a estabilidade hemodinâmica é restabelecida com fluidos/vasoativos. Se o choque se mantiver instável apesar de reanimação adequada e vasoativos, a evidência é insuficiente para uma recomendação universal de hidrocortisona; no entanto, administrar hidrocortisona em dose de stress quando houver suspeita ou documentação de insuficiência suprarrenal."
+    },
+    {
+     "source": "53f66150",
+     "text": "Limite entre normas de oxigénio: a SSC 2026 sugere um intervalo conservador de SpO2 após a reanimação, enquanto a orientação respiratória pediátrica ERC/RCUK costuma visar 94–98% em crianças previamente saudáveis com insuficiência aguda. Não fundir estes alvos em silêncio; encaminhar a insuficiência respiratória ativa para pediatric-acute-respiratory-support e individualizar."
+    },
+    {
+     "source": "f4e49068",
+     "text": "Colher culturas antes dos antibióticos quando possível de forma rápida sem atrasar o tratamento. Identificar e controlar prontamente os focos drenáveis/removíveis e descalar os antimicrobianos quando a microbiologia e a evolução clínica o permitirem."
+    },
+    {
+     "source": "0cf26085",
+     "text": "**Limite de recursos (SSC 2026):** sem disponibilidade de cuidados intensivos, não administrar fluidos em bólus na sépsis sem hipotensão; no choque sético com hipotensão, o teto sugerido para a primeira hora é **40 mL/kg**, com reavaliação após cada bólus. Não exigir um volume cumulativo arbitrário antes de iniciar um vasoativo necessário. A sugestão SSC pós-reanimação de **SpO2 88–92%** é condicional e não é o alvo inicial de uma reanimação respiratória/da via aérea em falência ativa. Perante foco confirmado ou risco de microrganismo resistente usar a via empírica correspondente; os antibióticos iniciais urgentes podem mudar consoante o risco local de resistências e as culturas subsequentes."
+    },
+    {
+     "source": "7d312d24",
+     "text": "**Conciliação de fonte/população da ceftriaxona (2026-11-16):** ambas as entradas do catálogo `sepsis-community-ceftriaxone` usam agora NG254, idade >=28 dias e <16 anos. O texto da fonte e as restrições específicas do produto são conciliados em `references/ceftriaxone-sepsis-under16-safety.md`; não implica um fecho global automático de P1 nem um módulo novo."
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**Controlos de peso e função orgânica para a ceftriaxona:** com >=50 kg escolher um esquema adulto para a indicação real; não substituir por uma escolha universal automática de 2 g/4 g. Uma CrCl <10 mL/min exige revisão do esquema (teto do RCM 2 g/dia); a insuficiência hepática grave ou renal e hepática combinada exige revisão individual. A insuficiência hepática isolada ligeira/moderada com função renal preservada é uma categoria diferente."
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**Controlos de cálcio/via para a ceftriaxona:** sem reconstituição com produtos contendo cálcio nem administração simultânea, incluindo ligações na mesma linha/em Y; a contraindicação neonatal de cálcio <=28 dias continua a incluir o dia 28. O cálcio sequencial acima de 28 dias exige as precauções de linha documentadas. A exceção de NPT contínua é apenas para peritos e fica fora do cálculo automatizado. A ceftriaxona com lidocaína nunca é IV; a via IM 1 g/local e a reconstituição específica do produto são independentes desta entrada de sépsis IV."
+    },
+    {
+     "source": "1bf31919",
+     "text": "**Limite do produto neonatal:** o critério NICE de >40 semanas acima não prevalece sobre as restrições mais estritas de prematuridade, hiperbilirrubinemia ou cálcio do RCM da ceftriaxona dispensada; escolher a alternativa neonatal quando contraindicada."
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**Comparação com Portugal:** a DGS 014/2018 (febre PAI, 03/08/2018, via hospitalar de risco) descreve um bólus salino a 20 mL/kg e cefalosporina de terceira geração imediata a 100 mg/kg/dose, mais ampicilina em lactentes <3 meses. Isto difere da referência geral de sépsis NICE 80 mg/kg/dia acima e não deve ser substituído, ponderado nem repetido em silêncio como um esquema aberto de 100 mg/kg. A referência internacional atualizada usa os limites de reavaliação/recursos da SSC 2026 e esquemas antibióticos atribuídos explicitamente; aplicar o esquema por idade/foco aprovado pelo serviço. O índice oficial continua a listar a DGS 014/2018 sem marca de revogação na entrada consultada; esta revisão não certifica uma substituição nacional exaustiva nem a adoção local."
+    }
+   ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "范围：疑似脓毒症/脓毒性休克的婴儿、儿童和青少年，不包括新生儿即刻过渡期路径。同时采用年龄特异的识别方法和来源特异的感染路径。"
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "时机：SSC 2026 建议对疑似脓毒性休克**尽快给予抗菌药物，最好在 1 h 内**。对于无休克的可能脓毒症，进行快速、限时的评估，若仍有担忧，**最好在 3 h 内**开始抗菌药物。NICE NG254 要求儿童一旦符合高风险标准，**须在 1 h 内**给予广谱抗菌药物。"
+    },
+    {
+     "source": "23ac752d",
+     "text": "社区获得性脓毒症，年龄 >=28 days 且 <16 years：NICE 采用头孢曲松 **80 mg/kg IV 每日一次，最大 4 g**。<3 months 的婴儿应加用覆盖李斯特菌的药物（例如氨苄西林/阿莫西林）。体重 <50 kg 的儿童使用受控的儿科抗生素登记表；>=50 kg 时遵循下文成人适应证关口，而不是外推按体重计算。"
+    },
+    {
+     "source": "1949152a",
+     "text": "<28 days 的社区获得性脓毒症新生儿：NICE 仅在校正胎龄 >40 weeks 且婴儿未接受静脉钙剂时允许使用头孢曲松 **50 mg/kg 每日一次**；否则按年龄使用头孢噻肟 **50 mg/kg every 6--12 h**。早发型新生儿脓毒症仍属新生儿路径。"
+    },
+    {
+     "source": "c9a46343",
+     "text": "液体（SSC 2026，具备 ICU 条件的环境）：采用**每次推注 10--20 mL/kg**，每次推注后复评；若休克持续且无超负荷征象，**第一小时内最多 40--60 mL/kg**。适当时首选平衡/缓冲晶体液；0.9% 盐水可接受，在特定钠/中枢神经系统情况下可能更可取。"
+    },
+    {
+     "source": "ecdf397f",
+     "text": "休克缓解或出现超负荷征象时停止扩容升级。利用毛细血管再充盈、脉搏质量、精神状态、尿量、血压、肢端温度、乳酸趋势以及可获得时的 POCUS 来细化表型。"
+    },
+    {
+     "source": "f714047a",
+     "text": "血管活性药：不要因等待中心静脉通路而延误；SSC 2026 支持必要时经外周开始使用。作为儿科脓毒性休克一线治疗，**没有充分证据普遍优先选择肾上腺素而非去甲肾上腺素，反之亦然**。根据血流动力学表型选择，并按灌注调整剂量。"
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "若需要大剂量儿茶酚胺，SSC 2026 建议加用血管加压素或进一步上调儿茶酚胺剂量。针对心肌功能障碍使用正性肌力扩血管药仍需个体化，因为证据不足以形成通用推荐。"
+    },
+    {
+     "source": "6cc2072d",
+     "text": "糖皮质激素：当液体/血管活性药已恢复血流动力学稳定时，**不要**常规给予氢化可的松。若尽管充分复苏并使用血管活性药，休克仍不稳定，则证据不足以形成通用的氢化可的松推荐；但怀疑或已证实肾上腺皮质功能不全时，应给予应激剂量氢化可的松。"
+    },
+    {
+     "source": "53f66150",
+     "text": "氧疗指南边界：SSC 2026 建议复苏后采用保守的 SpO2 范围，而 ERC/RCUK 儿科呼吸指南对既往健康的急性呼吸衰竭儿童一般以 94--98% 为目标。不要默默合并这些目标；将活动性呼吸衰竭转至 pediatric-acute-respiratory-support 并个体化处理。"
+    },
+    {
+     "source": "f4e49068",
+     "text": "若能在不延误治疗的前提下迅速完成，应在使用抗生素前采集培养标本。及时识别并控制可引流/可移除的感染源，并在微生物学结果和临床进程允许时降阶梯使用抗菌药物。"
+    },
+    {
+     "source": "0cf26085",
+     "text": "**资源边界（SSC 2026）：**在无重症监护条件时，脓毒症无低血压者不要给予液体推注；低血压性脓毒性休克时，建议第一小时上限为 **40 mL/kg**，每次推注后均需复评。不要求在开始所需的血管活性药前达到任意设定的累计容量。SSC 复苏后 **SpO2 88--92%** 的建议为有条件建议，并非正在衰竭的气道/呼吸复苏时的初始目标。对于已确认的感染源/耐药菌风险，采用相应的经验性治疗路径；紧急初始抗生素可因本地耐药风险以及后续培养结果而改变。"
+    },
+    {
+     "source": "7d312d24",
+     "text": "**头孢曲松来源/人群核对（2026-11-16）：**两条 `sepsis-community-ceftriaxone` 目录条目现均采用 NG254，年龄 >=28 days 且 <16 years。来源文本及产品特定限制已在 `references/ceftriaxone-sepsis-under16-safety.md` 中核对；并不意味着自动全局关闭 P1 或新增模块。"
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**头孢曲松体重与器官功能关口：**体重 >=50 kg 时，按实际适应证选择成人方案；不要以自动的通用 2 g/4 g 选择代替。CrCl <10 mL/min 需审查方案（说明书上限 2 g/day）；重度肝功能损害或肾/肝功能合并损害需个体化审查。肾功能保留的轻/中度单纯肝功能损害属于不同类别。"
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**头孢曲松钙剂/给药途径关口：**不得使用含钙溶液复溶或同时给药，包括同一管路/Y 型接头；新生儿 <=28 日龄的钙剂禁忌仍包括第 28 天。28 日龄以上序贯给予钙剂须采取有记录的管路预防措施。持续 TPN 例外仅限专家处理，不在自动计算范围内。含利多卡因的头孢曲松绝不可静脉给药；IM 1 g/site 和产品特定复溶方法与本静脉脓毒症条目分开。"
+    },
+    {
+     "source": "1bf31919",
+     "text": "**新生儿产品边界：**上述 NICE >40-week 标准并不凌驾于所发放头孢曲松说明书中关于早产、高胆红素血症或钙剂的更严格限制；存在禁忌时选择新生儿替代药物。"
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**葡萄牙对比：**DGS 014/2018（PAI 发热，03/08/2018，医院风险路径）描述了 20 mL/kg 盐水推注和立即给予第三代头孢菌素 100 mg/kg/dose，<3 months 婴儿加用氨苄西林。这与上文 NICE 80 mg/kg/day 一般脓毒症参考不同，不得被默默替换、取平均值，或作为无限期的 100 mg/kg 方案重复使用。更新后的国际参考采用 SSC 2026 复评/资源限制及明确注明来源的抗生素方案；应采用服务机构批准的按年龄/感染源方案。官方索引在检索到的条目中仍列出 DGS 014/2018，未标注撤销；本审查不认证已穷尽核查国家层面的替代情况或本地采纳情况。"
+    }
+   ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "Champ d'application : sepsis/choc septique suspecté chez les nourrissons, les enfants et les adolescents en dehors du parcours de transition néonatale immédiate. Utiliser en parallèle une reconnaissance adaptée à l'âge et le parcours infectieux propre à la source."
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "Délais : la SSC 2026 recommande les antimicrobiens en cas de choc septique suspecté **dès que possible, idéalement dans un délai de 1 h**. En cas de sepsis probable sans choc, réaliser une évaluation rapide et limitée dans le temps et, si l'inquiétude persiste, débuter les antimicrobiens **idéalement dans un délai de 3 h**. Le NICE NG254 exige des antimicrobiens à large spectre **dans un délai de 1 h** dès qu'un enfant remplit les critères de haut risque."
+    },
+    {
+     "source": "23ac752d",
+     "text": "Sepsis communautaire, âge >=28 jours et <16 ans : le NICE utilise la ceftriaxone **80 mg/kg IV une fois par jour, max 4 g**. Chez les nourrissons <3 mois, ajouter une couverture active contre Listeria (par exemple ampicilline/amoxicilline). Pour les enfants <50 kg, utiliser le registre pédiatrique sécurisé des antibiotiques ; à >=50 kg, suivre le contrôle d'indication adulte ci-dessous plutôt que d'extrapoler le calcul fondé sur le poids."
+    },
+    {
+     "source": "1949152a",
+     "text": "Nouveau-né <28 jours avec un sepsis communautaire : le NICE autorise la ceftriaxone **50 mg/kg une fois par jour** uniquement lorsque l'âge gestationnel corrigé est >40 semaines et que le nourrisson ne reçoit pas de calcium IV ; sinon, utiliser le céfotaxime **50 mg/kg toutes les 6--12 h** selon l'âge. Le sepsis néonatal précoce relève d'un parcours néonatal."
+    },
+    {
+     "source": "c9a46343",
+     "text": "Remplissage (SSC 2026, structure disposant de soins intensifs) : utiliser **10--20 mL/kg par bolus**, en réévaluant après chaque bolus, jusqu'à **40--60 mL/kg au cours de la première heure** si le choc persiste et en l'absence de signes de surcharge. Préférer un cristalloïde balancé/tamponné lorsque cela est approprié ; le sérum salé à 0.9% est acceptable et peut être préféré dans certaines situations liées au sodium/au SNC."
+    },
+    {
+     "source": "ecdf397f",
+     "text": "Arrêter l'escalade du remplissage lorsque le choc se résout ou que des signes de surcharge apparaissent. Utiliser le temps de recoloration capillaire, la qualité du pouls, l'état de conscience, la diurèse, la pression artérielle, la température des extrémités, l'évolution du lactate et l'échographie au lit du patient (POCUS) si disponible pour affiner le phénotype."
+    },
+    {
+     "source": "f714047a",
+     "text": "Vasoactifs : ne pas attendre un accès central ; la SSC 2026 soutient une initiation périphérique si nécessaire. Les **données sont insuffisantes pour préférer universellement l'adrénaline à la noradrénaline ou inversement** comme traitement de première ligne du choc septique pédiatrique. Choisir selon le phénotype hémodynamique et titrer sur la perfusion."
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "Si des catécholamines à forte dose sont nécessaires, la SSC 2026 suggère soit d'ajouter de la vasopressine, soit de poursuivre la titration des catécholamines. L'utilisation d'inodilatateurs en cas de dysfonction myocardique reste individualisée, car les données sont insuffisantes pour une recommandation universelle."
+    },
+    {
+     "source": "6cc2072d",
+     "text": "Corticoïdes : ne **pas** administrer systématiquement d'hydrocortisone lorsque la stabilité hémodynamique est rétablie par le remplissage/les vasoactifs. Si le choc reste instable malgré une réanimation adéquate et des vasoactifs, les données sont insuffisantes pour une recommandation universelle d'hydrocortisone ; toutefois, administrer de l'hydrocortisone à dose de stress lorsqu'une insuffisance surrénalienne est suspectée ou documentée."
+    },
+    {
+     "source": "53f66150",
+     "text": "Limite des recommandations sur l'oxygène : la SSC 2026 suggère une plage de SpO2 prudente après la réanimation, tandis que les recommandations respiratoires pédiatriques de l'ERC/du RCUK visent généralement 94--98% chez les enfants auparavant en bonne santé présentant une défaillance aiguë. Ne pas fusionner tacitement ces cibles ; orienter l'insuffisance respiratoire active vers pediatric-acute-respiratory-support et individualiser."
+    },
+    {
+     "source": "f4e49068",
+     "text": "Prélever des cultures avant les antibiotiques lorsque cela peut être fait rapidement sans retarder le traitement. Identifier et contrôler rapidement les foyers drainables/amovibles, et désescalader les antimicrobiens lorsque la microbiologie et l'évolution clinique le permettent."
+    },
+    {
+     "source": "0cf26085",
+     "text": "**Limite liée aux ressources (SSC 2026) :** en l'absence de soins intensifs disponibles, ne pas administrer de bolus de remplissage pour un sepsis sans hypotension ; en cas de choc septique avec hypotension, le plafond suggéré pour la première heure est de **40 mL/kg**, avec une réévaluation après chaque bolus. Ne pas exiger un volume cumulé arbitraire avant de débuter un vasoactif nécessaire. La suggestion de la SSC après la réanimation, **SpO2 88--92%**, est conditionnelle et ne constitue pas la cible initiale pour une réanimation respiratoire/des voies aériennes en défaillance active. En cas de foyer confirmé/de risque d'organisme résistant, utiliser le parcours empirique pertinent ; les antibiotiques initiaux urgents peuvent changer en fonction du risque de résistance local ainsi que des cultures ultérieures."
+    },
+    {
+     "source": "7d312d24",
+     "text": "**Conciliation source/population de la ceftriaxone (2026-11-16) :** les deux entrées de catalogue `sepsis-community-ceftriaxone` utilisent désormais le NG254, âge >=28 jours et <16 ans. Le texte source et les restrictions propres au produit sont conciliés dans `references/ceftriaxone-sepsis-under16-safety.md` ; aucune clôture globale automatique de P1 ni aucun nouveau module n'en découle."
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**Contrôles de la ceftriaxone liés au poids et à la fonction des organes :** à >=50 kg, choisir un schéma adulte pour l'indication réelle ; ne pas substituer un choix universel automatique de 2 g/4 g. Une ClCr <10 mL/min nécessite une revue du schéma (plafond de la notice 2 g/jour) ; une insuffisance hépatique sévère ou une insuffisance rénale/hépatique combinée nécessite une revue individuelle. Une insuffisance hépatique isolée légère/modérée avec une fonction rénale préservée constitue une catégorie différente."
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**Contrôles de la ceftriaxone liés au calcium/à la voie :** aucune reconstitution avec une solution contenant du calcium ni administration simultanée, y compris sur la même ligne/en Y ; la contre-indication néonatale du calcium <=28 jours inclut toujours le jour 28. L'administration séquentielle de calcium au-delà de 28 jours nécessite les précautions documentées concernant la ligne. L'exception de la NPT continue est réservée aux experts et exclue du calcul automatisé. La ceftriaxone contenant de la lidocaïne n'est jamais administrée par voie IV ; l'IM 1 g/site et la reconstitution propre au produit sont distinctes de cette entrée de sepsis IV."
+    },
+    {
+     "source": "1bf31919",
+     "text": "**Limite liée au produit néonatal :** le critère du NICE >40 semaines ci-dessus ne prévaut pas sur les restrictions plus strictes concernant la prématurité, l'hyperbilirubinémie ou le calcium figurant dans la notice de la ceftriaxone dispensée ; choisir l'alternative néonatale en cas de contre-indication."
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**Comparaison avec le Portugal :** la DGS 014/2018 (PAI fièvre, 03/08/2018, parcours de risque hospitalier) décrit un bolus de sérum salé de 20 mL/kg et une céphalosporine de troisième génération immédiate à 100 mg/kg/dose, plus de l'ampicilline chez les nourrissons <3 mois. Cela diffère de la référence générale du NICE pour le sepsis, 80 mg/kg/jour, ci-dessus, et ne doit pas être tacitement substitué, moyenné ni répété sous forme d'un schéma ouvert de 100 mg/kg. La référence internationale actualisée utilise les limites de réévaluation/de ressources de la SSC 2026 et des schémas antibiotiques explicitement attribués ; appliquer le schéma selon l'âge/la source approuvé par le service. L'index officiel répertorie toujours la DGS 014/2018 sans marqueur de révocation dans l'entrée consultée ; cette revue ne certifie pas un remplacement national exhaustif ni une adoption locale."
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "Geltungsbereich: Verdacht auf Sepsis/septischen Schock bei Säuglingen, Kindern und Jugendlichen außerhalb des unmittelbaren Pfads der Neugeborenen-Transition. Altersspezifische Erkennung und den quellenspezifischen Infektionspfad parallel anwenden."
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "Zeitpunkt: SSC 2026 empfiehlt bei Verdacht auf septischen Schock antimikrobielle Therapie **so früh wie möglich, idealerweise innerhalb von 1 h**. Bei wahrscheinlicher Sepsis ohne Schock eine rasche, zeitlich begrenzte Abklärung durchführen und, falls die Besorgnis fortbesteht, antimikrobielle Therapie **idealerweise innerhalb von 3 h** beginnen. NICE NG254 fordert Breitspektrum-Antibiotika **innerhalb von 1 h**, sobald ein Kind Hochrisikokriterien erfüllt."
+    },
+    {
+     "source": "23ac752d",
+     "text": "Ambulant erworbene Sepsis, Alter >=28 Tage und <16 Jahre: NICE verwendet Ceftriaxon **80 mg/kg IV einmal täglich, max 4 g**. Bei Säuglingen <3 Monate eine Listeria-wirksame Abdeckung ergänzen (zum Beispiel Ampicillin/Amoxicillin). Für Kinder <50 kg das abgesicherte pädiatrische Antibiotikaregister verwenden; bei >=50 kg der unten stehenden Erwachsenen-Indikationsschwelle folgen, statt die gewichtsbasierte Berechnung zu extrapolieren."
+    },
+    {
+     "source": "1949152a",
+     "text": "Neugeborene <28 Tage mit ambulant erworbener Sepsis: NICE erlaubt Ceftriaxon **50 mg/kg einmal täglich** nur, wenn das korrigierte Gestationsalter >40 Wochen beträgt und das Kind kein IV-Calcium erhält; andernfalls Cefotaxim **50 mg/kg alle 6--12 h** je nach Alter verwenden. Die early-onset Neugeborenensepsis bleibt ein neonataler Pfad."
+    },
+    {
+     "source": "c9a46343",
+     "text": "Flüssigkeit (SSC 2026, Setting mit Intensivkapazität): **10--20 mL/kg pro Bolus** verwenden, mit Neubewertung nach jedem Bolus, bis zu **40--60 mL/kg in der ersten Stunde**, wenn der Schock fortbesteht und keine Zeichen einer Überladung vorliegen. Wenn angemessen, balancierte/gepufferte Kristalloide bevorzugen; 0.9% Kochsalzlösung ist akzeptabel und kann in ausgewählten Natrium-/ZNS-Situationen bevorzugt werden."
+    },
+    {
+     "source": "ecdf397f",
+     "text": "Die Flüssigkeitseskalation beenden, wenn der Schock sich zurückbildet oder Zeichen einer Überladung auftreten. Kapillarfüllung, Pulsqualität, mentalen Status, Urinausscheidung, Blutdruck, Temperatur der Extremitäten, Laktatverlauf und POCUS, falls verfügbar, zur Präzisierung des Phänotyps verwenden."
+    },
+    {
+     "source": "f714047a",
+     "text": "Vasoaktiva: nicht auf einen zentralen Zugang warten; SSC 2026 unterstützt bei Bedarf den peripheren Beginn. Es gibt **unzureichende Evidenz, um Epinephrin gegenüber Norepinephrin oder umgekehrt allgemein zu bevorzugen** als Erstlinientherapie des pädiatrischen septischen Schocks. Nach hämodynamischem Phänotyp wählen und nach Perfusion titrieren."
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "Wenn hochdosierte Katecholamine erforderlich sind, schlägt SSC 2026 vor, entweder Vasopressin hinzuzufügen oder die Katecholamine weiter zu titrieren. Der Einsatz von Inodilatatoren bei myokardialer Dysfunktion bleibt individualisiert, da die Evidenz für eine allgemeine Empfehlung unzureichend ist."
+    },
+    {
+     "source": "6cc2072d",
+     "text": "Kortikosteroide: Hydrocortison **nicht** routinemäßig geben, wenn die hämodynamische Stabilität mit Flüssigkeit/Vasoaktiva wiederhergestellt ist. Wenn der Schock trotz adäquater Reanimation und Vasoaktiva instabil bleibt, ist die Evidenz für eine allgemeine Hydrocortison-Empfehlung unzureichend; Hydrocortison in Stressdosis jedoch geben, wenn eine Nebenniereninsuffizienz vermutet oder dokumentiert ist."
+    },
+    {
+     "source": "53f66150",
+     "text": "Grenze der Sauerstoffleitlinien: SSC 2026 schlägt nach der Reanimation einen konservativen SpO2-Bereich vor, während die pädiatrischen respiratorischen Empfehlungen von ERC/RCUK bei zuvor gesunden Kindern mit akutem Versagen im Allgemeinen 94--98% anstreben. Diese Zielwerte nicht stillschweigend zusammenführen; aktives respiratorisches Versagen an pediatric-acute-respiratory-support weiterleiten und individualisieren."
+    },
+    {
+     "source": "f4e49068",
+     "text": "Kulturen vor Antibiotika abnehmen, wenn dies rasch und ohne Verzögerung der Behandlung möglich ist. Drainierbare/entfernbare Herde umgehend identifizieren und kontrollieren und die antimikrobielle Therapie deeskalieren, wenn Mikrobiologie und klinischer Verlauf dies erlauben."
+    },
+    {
+     "source": "0cf26085",
+     "text": "**Ressourcengrenze (SSC 2026):** ohne Verfügbarkeit von Intensivmedizin keinen Flüssigkeitsbolus bei Sepsis ohne Hypotonie geben; bei hypotensivem septischem Schock liegt die vorgeschlagene Obergrenze für die erste Stunde bei **40 mL/kg**, mit Neubewertung nach jedem Bolus. Kein willkürliches kumulatives Volumen verlangen, bevor ein benötigtes Vasoaktivum begonnen wird. Der SSC-Vorschlag **SpO2 88--92%** nach der Reanimation ist bedingt und nicht der initiale Zielwert für eine aktiv versagende Atemweg-/respiratorische Reanimation. Bei bestätigtem Herd-/Risiko für resistente Erreger den entsprechenden empirischen Pfad verwenden; dringende initiale Antibiotika können sich mit dem lokalen Resistenzrisiko sowie mit nachfolgenden Kulturen ändern."
+    },
+    {
+     "source": "7d312d24",
+     "text": "**Ceftriaxon-Abgleich von Quelle/Population (2026-11-16):** beide Katalogeinträge `sepsis-community-ceftriaxone` verwenden jetzt NG254, Alter >=28 Tage und <16 Jahre. Quelltext und produktspezifische Einschränkungen sind in `references/ceftriaxone-sepsis-under16-safety.md` abgeglichen; ein automatischer globaler P1-Abschluss oder ein neues Modul ist damit nicht verbunden."
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**Ceftriaxon-Schwellen für Gewicht und Organfunktion:** bei >=50 kg ein Erwachsenenschema für die tatsächliche Indikation wählen; keine automatische universelle 2 g/4 g-Wahl ersetzen. CrCl <10 mL/min erfordert eine Überprüfung des Schemas (Obergrenze laut Produktinformation 2 g/Tag); schwere Leberfunktionsstörung oder kombinierte Nieren-/Leberfunktionsstörung erfordert eine individuelle Überprüfung. Leichte/mittelschwere isolierte Leberfunktionsstörung bei erhaltener Nierenfunktion ist eine andere Kategorie."
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**Ceftriaxon-Schwellen für Calcium/Applikationsweg:** keine calciumhaltige Rekonstitution oder gleichzeitige Gabe, einschließlich derselben Leitung/Y-Verbindungen; die neonatale Calcium-Kontraindikation <=28 Tage schließt Tag 28 weiterhin ein. Sequenzielles Calcium über 28 Tage erfordert die dokumentierten Leitungsvorsichtsmaßnahmen. Die Ausnahme bei kontinuierlicher TPN ist Experten vorbehalten und außerhalb der automatisierten Berechnung. Lidocainhaltiges Ceftriaxon wird niemals IV gegeben; IM 1 g/Stelle und die produktspezifische Rekonstitution sind von diesem IV-Sepsis-Eintrag getrennt."
+    },
+    {
+     "source": "1bf31919",
+     "text": "**Neonatale Produktgrenze:** das oben genannte NICE-Kriterium >40 Wochen hebt strengere Einschränkungen bezüglich Frühgeburtlichkeit, Hyperbilirubinämie oder Calcium in der Produktinformation des abgegebenen Ceftriaxons nicht auf; bei Kontraindikation die neonatale Alternative wählen."
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**Vergleich Portugal:** DGS 014/2018 (PAI Fieber, 03/08/2018, Krankenhaus-Risikopfad) beschreibt einen Kochsalzbolus von 20 mL/kg und ein sofortiges Cephalosporin der dritten Generation 100 mg/kg/Dosis, plus Ampicillin bei Säuglingen <3 Monate. Dies weicht von der oben genannten allgemeinen Sepsis-Referenz von NICE mit 80 mg/kg/Tag ab und darf nicht stillschweigend ersetzt, gemittelt oder als unbefristetes 100 mg/kg-Schema wiederholt werden. Die aktualisierte internationale Referenz verwendet die Neubewertung/Ressourcengrenzen der SSC 2026 und ausdrücklich zugeordnete Antibiotikaschemata; das vom Dienst freigegebene alters-/herdbezogene Schema anwenden. Der offizielle Index führt DGS 014/2018 im abgerufenen Eintrag weiterhin ohne Widerrufsvermerk; diese Prüfung bestätigt weder eine vollständige nationale Ablösung noch eine lokale Übernahme."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "Ambito: sospetta sepsi/shock settico in lattanti, bambini e adolescenti al di fuori del percorso di transizione neonatale immediata. Usare in parallelo il riconoscimento specifico per età e il percorso infettivo specifico per la fonte."
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "Tempistica: SSC 2026 raccomanda antimicrobici per sospetto shock settico **il prima possibile, idealmente entro 1 h**. Per sepsi probabile senza shock, eseguire una valutazione rapida e limitata nel tempo e, se la preoccupazione persiste, iniziare antimicrobici **idealmente entro 3 h**. NICE NG254 richiede antimicrobici ad ampio spettro **entro 1 h** quando un bambino soddisfa i criteri di alto rischio."
+    },
+    {
+     "source": "23ac752d",
+     "text": "Sepsi acquisita in comunità, età >=28 giorni e <16 anni: NICE usa ceftriaxone **80 mg/kg IV una volta al giorno, max 4 g**. Nei lattanti <3 mesi aggiungere una copertura attiva contro Listeria (per esempio ampicillina/amoxicillina). Per bambini <50 kg usare il registro pediatrico protetto degli antibiotici; a >=50 kg seguire il controllo di indicazione adulta riportato sotto anziché estrapolare il calcolo basato sul peso."
+    },
+    {
+     "source": "1949152a",
+     "text": "Neonato <28 giorni con sepsi acquisita in comunità: NICE consente ceftriaxone **50 mg/kg una volta al giorno** solo quando l'età gestazionale corretta è >40 settimane e il lattante non riceve calcio IV; altrimenti usare cefotaxime **50 mg/kg ogni 6--12 h** in base all'età. La sepsi neonatale a esordio precoce resta un percorso neonatale."
+    },
+    {
+     "source": "c9a46343",
+     "text": "Liquidi (SSC 2026, contesto con capacità di terapia intensiva): usare **10--20 mL/kg per bolo**, rivalutando dopo ogni bolo, fino a **40--60 mL/kg nella prima ora** se lo shock persiste e non ci sono segni di sovraccarico. Preferire cristalloidi bilanciati/tamponati quando appropriato; la soluzione salina 0.9% è accettabile e può essere preferita in situazioni selezionate di sodio/SNC."
+    },
+    {
+     "source": "ecdf397f",
+     "text": "Interrompere l'escalation dei liquidi quando lo shock si risolve o compaiono segni di sovraccarico. Usare riempimento capillare, qualità del polso, stato mentale, diuresi, pressione arteriosa, temperatura delle estremità, andamento del lattato e POCUS quando disponibile per definire meglio il fenotipo."
+    },
+    {
+     "source": "f714047a",
+     "text": "Vasoattivi: non ritardarli per l'accesso centrale; SSC 2026 supporta l'avvio periferico quando necessario. Vi sono **prove insufficienti per preferire universalmente l'epinefrina alla norepinefrina o viceversa** come terapia di prima linea dello shock settico pediatrico. Scegliere in base al fenotipo emodinamico e titolare sulla perfusione."
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "Se sono necessarie catecolamine ad alte dosi, SSC 2026 suggerisce di aggiungere vasopressina oppure di titolare ulteriormente le catecolamine. L'uso di inodilatatori per la disfunzione miocardica resta individualizzato perché le prove sono insufficienti per una raccomandazione universale."
+    },
+    {
+     "source": "6cc2072d",
+     "text": "Corticosteroidi: **non** somministrare di routine idrocortisone quando la stabilità emodinamica è ripristinata con liquidi/vasoattivi. Se lo shock resta instabile nonostante rianimazione e vasoattivi adeguati, le prove sono insufficienti per una raccomandazione universale sull'idrocortisone; tuttavia, somministrare idrocortisone a dose da stress quando l'insufficienza surrenalica è sospettata o documentata."
+    },
+    {
+     "source": "53f66150",
+     "text": "Confine tra linee guida sull'ossigeno: SSC 2026 suggerisce un intervallo conservativo di SpO2 dopo la rianimazione, mentre le indicazioni respiratorie pediatriche ERC/RCUK in genere puntano a 94--98% nei bambini precedentemente sani con insufficienza acuta. Non unire tacitamente questi obiettivi; indirizzare l'insufficienza respiratoria attiva a pediatric-acute-respiratory-support e individualizzare."
+    },
+    {
+     "source": "f4e49068",
+     "text": "Ottenere colture prima degli antibiotici quando ciò può essere fatto rapidamente senza ritardare il trattamento. Identificare e controllare tempestivamente le fonti drenabili/rimovibili e de-escalare gli antimicrobici quando microbiologia e decorso clinico lo consentono."
+    },
+    {
+     "source": "0cf26085",
+     "text": "**Confine di risorse (SSC 2026):** senza disponibilità di terapia intensiva, non somministrare liquidi in bolo per sepsi senza ipotensione; nello shock settico ipotensivo, il limite suggerito per la prima ora è **40 mL/kg**, con rivalutazione dopo ogni bolo. Non richiedere un volume cumulativo arbitrario prima di iniziare un vasoattivo necessario. Il suggerimento SSC post-rianimazione **SpO2 88--92%** è condizionale e non è l'obiettivo iniziale per una rianimazione respiratoria/delle vie aeree in insufficienza attiva. Per fonte confermata/rischio di organismo resistente usare il percorso empirico pertinente; gli antibiotici iniziali urgenti possono cambiare in base al rischio locale di resistenza così come alle colture successive."
+    },
+    {
+     "source": "7d312d24",
+     "text": "**Riconciliazione fonte/popolazione del ceftriaxone (2026-11-16):** entrambe le voci di catalogo `sepsis-community-ceftriaxone` usano ora NG254, età >=28 giorni e <16 anni. Il testo della fonte e le restrizioni specifiche del prodotto sono riconciliati in `references/ceftriaxone-sepsis-under16-safety.md`; non è implicata alcuna chiusura globale automatica di P1 né un nuovo modulo."
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**Controlli di peso e funzione d'organo per il ceftriaxone:** a >=50 kg scegliere uno schema per adulti per l'indicazione effettiva; non sostituire con una scelta universale automatica di 2 g/4 g. CrCl <10 mL/min richiede la revisione dello schema (limite da scheda tecnica 2 g/die); l'insufficienza epatica grave o renale/epatica combinata richiede una revisione individuale. L'insufficienza epatica isolata lieve/moderata con funzione renale conservata è una categoria diversa."
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**Controlli calcio/via per il ceftriaxone:** nessuna ricostituzione con prodotti contenenti calcio né somministrazione simultanea, incluse connessioni sulla stessa linea/a Y; la controindicazione neonatale al calcio <=28 giorni include ancora il giorno 28. Il calcio sequenziale oltre 28 giorni richiede le precauzioni di linea documentate. L'eccezione della NPT continua è riservata agli esperti ed esclusa dal calcolo automatico. Il ceftriaxone contenente lidocaina non è mai IV; IM 1 g/sito e la ricostituzione specifica del prodotto sono separate da questa voce di sepsi IV."
+    },
+    {
+     "source": "1bf31919",
+     "text": "**Confine del prodotto neonatale:** il criterio NICE >40 settimane sopra indicato non prevale sulle restrizioni più severe per prematurità, iperbilirubinemia o calcio nella scheda tecnica del ceftriaxone dispensato; scegliere l'alternativa neonatale quando controindicato."
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**Confronto con il Portogallo:** DGS 014/2018 (febbre PAI, 03/08/2018, percorso di rischio ospedaliero) descrive un bolo di soluzione salina da 20 mL/kg e una cefalosporina di terza generazione immediata 100 mg/kg/dose, più ampicillina nei lattanti <3 mesi. Ciò differisce dal riferimento NICE generale per la sepsi di 80 mg/kg/die sopra indicato e non deve essere tacitamente sostituito, mediato o ripetuto come schema aperto da 100 mg/kg. Il riferimento internazionale aggiornato usa i limiti di rivalutazione/risorse di SSC 2026 e schemi antibiotici esplicitamente attribuiti; applicare lo schema per età/fonte approvato dal servizio. L'indice ufficiale elenca ancora DGS 014/2018 senza indicatore di revoca nella voce consultata; questa revisione non certifica un superamento nazionale esaustivo né l'adozione locale."
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "Область применения: подозрение на сепсис/септический шок у младенцев, детей и подростков вне пути непосредственной неонатальной адаптации. Параллельно используйте возрастные критерии распознавания и путь, специфичный для источника инфекции."
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "Сроки: SSC 2026 рекомендует антимикробные препараты при подозрении на септический шок **как можно скорее, в идеале в течение 1 h**. При вероятном сепсисе без шока проведите быструю оценку, ограниченную по времени, и, если опасения сохраняются, начните антимикробную терапию **в идеале в течение 3 h**. NICE NG254 требует антимикробных препаратов широкого спектра **в течение 1 h**, как только ребёнок соответствует критериям высокого риска."
+    },
+    {
+     "source": "23ac752d",
+     "text": "Внебольничный сепсис, возраст >=28 дней и <16 лет: NICE использует цефтриаксон **80 mg/kg в/в один раз в сутки, максимум 4 g**. У младенцев <3 месяцев добавьте препарат, активный против Listeria (например, ампициллин/амоксициллин). Для детей <50 kg используйте защищённый педиатрический реестр антибиотиков; при >=50 kg следуйте приведённому ниже порогу показаний для взрослых, а не экстраполируйте расчёт по массе тела."
+    },
+    {
+     "source": "1949152a",
+     "text": "Новорождённые <28 дней с внебольничным сепсисом: NICE допускает цефтриаксон **50 mg/kg один раз в сутки** только если скорректированный гестационный возраст >40 недель и младенец не получает кальций в/в; в противном случае используйте цефотаксим **50 mg/kg каждые 6--12 h** в зависимости от возраста. Ранний неонатальный сепсис остаётся в рамках неонатального пути."
+    },
+    {
+     "source": "c9a46343",
+     "text": "Инфузионная терапия (SSC 2026, условия с возможностью интенсивной терапии): используйте **10--20 mL/kg на болюс** с повторной оценкой после каждого болюса, до **40--60 mL/kg в первый час**, если шок сохраняется и нет признаков перегрузки. Предпочтительны сбалансированные/буферированные кристаллоиды, когда это уместно; 0.9% физиологический раствор приемлем и может быть предпочтителен в отдельных ситуациях, связанных с натрием/ЦНС."
+    },
+    {
+     "source": "ecdf397f",
+     "text": "Прекратите наращивание инфузии, когда шок разрешается или появляются признаки перегрузки. Для уточнения фенотипа используйте время капиллярного наполнения, характеристики пульса, психический статус, диурез, артериальное давление, температуру конечностей, динамику лактата и POCUS при наличии."
+    },
+    {
+     "source": "f714047a",
+     "text": "Вазоактивные препараты: не откладывайте их ради центрального доступа; SSC 2026 поддерживает начало через периферический доступ при необходимости. **Недостаточно данных, чтобы универсально предпочесть эпинефрин норэпинефрину или наоборот** в качестве терапии первой линии педиатрического септического шока. Выбирайте по гемодинамическому фенотипу и титруйте по перфузии."
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "Если требуются высокие дозы катехоламинов, SSC 2026 предлагает либо добавить вазопрессин, либо продолжить титрование катехоламинов. Применение инодилататоров при дисфункции миокарда остаётся индивидуальным, поскольку данных недостаточно для универсальной рекомендации."
+    },
+    {
+     "source": "6cc2072d",
+     "text": "Кортикостероиды: **не** назначайте гидрокортизон рутинно, если гемодинамическая стабильность восстановлена инфузией/вазоактивными препаратами. Если шок остаётся нестабильным, несмотря на адекватную реанимацию и вазоактивные препараты, данных недостаточно для универсальной рекомендации по гидрокортизону; однако вводите стрессовую дозу гидрокортизона при подозреваемой или подтверждённой надпочечниковой недостаточности."
+    },
+    {
+     "source": "53f66150",
+     "text": "Граница рекомендаций по кислороду: SSC 2026 предлагает консервативный диапазон SpO2 после реанимации, тогда как педиатрические респираторные рекомендации ERC/RCUK обычно ориентируются на 94--98% у ранее здоровых детей с острой недостаточностью. Не объединяйте эти цели молча; направляйте активную дыхательную недостаточность в pediatric-acute-respiratory-support и действуйте индивидуально."
+    },
+    {
+     "source": "f4e49068",
+     "text": "Берите посевы до антибиотиков, если это можно сделать быстро, не задерживая лечение. Своевременно выявляйте и контролируйте дренируемые/удаляемые источники и деэскалируйте антимикробную терапию, когда это позволяют микробиологические данные и клиническая динамика."
+    },
+    {
+     "source": "0cf26085",
+     "text": "**Ограничение по ресурсам (SSC 2026):** при отсутствии возможности интенсивной терапии не вводите болюсы жидкости при сепсисе без гипотензии; при септическом шоке с гипотензией предлагаемый потолок в первый час — **40 mL/kg** с повторной оценкой после каждого болюса. Не требуйте произвольного кумулятивного объёма перед началом необходимого вазоактивного препарата. Предложение SSC после реанимации **SpO2 88--92%** является условным и не является начальной целью при активной реанимации с недостаточностью дыхательных путей/дыхания. При подтверждённом источнике/риске резистентных возбудителей используйте соответствующий эмпирический путь; срочные начальные антибиотики могут меняться с учётом местного риска резистентности, а также последующих посевов."
+    },
+    {
+     "source": "7d312d24",
+     "text": "**Согласование источника/популяции для цефтриаксона (2026-11-16):** обе записи каталога `sepsis-community-ceftriaxone` теперь используют NG254, возраст >=28 дней и <16 лет. Текст источника и ограничения, специфичные для препарата, согласованы в `references/ceftriaxone-sepsis-under16-safety.md`; это не подразумевает автоматического глобального закрытия P1 или нового модуля."
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**Пороги массы тела и функции органов для цефтриаксона:** при >=50 kg выбирайте взрослую схему для фактического показания; не подменяйте её автоматическим универсальным выбором 2 g/4 g. CrCl <10 mL/min требует пересмотра схемы (потолок по инструкции 2 g/сутки); тяжёлое печёночное или сочетанное почечно-печёночное нарушение требует индивидуальной оценки. Лёгкое/умеренное изолированное нарушение функции печени при сохранной функции почек — другая категория."
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**Пороги по кальцию/пути введения для цефтриаксона:** никакого восстановления растворами, содержащими кальций, и никакого одновременного введения, включая одну линию/Y-соединения; противопоказание по кальцию у новорождённых <=28 дней по-прежнему включает 28-й день. Последовательное введение кальция старше 28 дней требует задокументированных мер предосторожности для линии. Исключение для непрерывного ПП предназначено только для экспертов и находится вне автоматического расчёта. Цефтриаксон, содержащий лидокаин, никогда не вводится в/в; в/м 1 g/место и восстановление, специфичное для препарата, рассматриваются отдельно от этой записи о в/в лечении сепсиса."
+    },
+    {
+     "source": "1bf31919",
+     "text": "**Граница для неонатальных препаратов:** приведённый выше критерий NICE >40 недель не отменяет более строгих ограничений по недоношенности, гипербилирубинемии или кальцию в инструкции к отпущенному цефтриаксону; при противопоказаниях выбирайте неонатальную альтернативу."
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**Сравнение с Португалией:** DGS 014/2018 (PAI fever, 03/08/2018, больничный путь риска) описывает болюс физиологического раствора 20 mL/kg и немедленное введение цефалоспорина третьего поколения 100 mg/kg/доза, а также ампициллина у младенцев <3 месяцев. Это отличается от приведённого выше ориентира NICE 80 mg/kg/сутки для сепсиса в целом и не должно молча подменяться, усредняться или повторяться как бессрочная схема 100 mg/kg. Обновлённый международный ориентир использует повторную оценку/ограничения по ресурсам SSC 2026 и схемы антибиотиков с явным указанием источника; применяйте утверждённую службой схему по возрасту/источнику. Официальный указатель по-прежнему содержит DGS 014/2018 без отметки об отмене в полученной записи; эта проверка не сертифицирует исчерпывающую национальную замену или местное принятие."
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "Kapsam: hemen yenidoğan geçiş yolağı dışındaki bebeklerde, çocuklarda ve ergenlerde şüpheli sepsis/septik şok. Yaşa özgü tanıma ölçütlerini ve kaynağa özgü enfeksiyon yolağını paralel olarak kullanın."
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "Zamanlama: SSC 2026, şüpheli septik şokta antimikrobiyallerin **mümkün olan en kısa sürede, ideal olarak 1 h içinde** verilmesini önerir. Şoksuz olası sepsiste hızlı, zaman sınırlı bir değerlendirme yapın ve endişe sürerse antimikrobiyallere **ideal olarak 3 h içinde** başlayın. NICE NG254, bir çocuk yüksek risk kriterlerini karşıladığında geniş spektrumlu antimikrobiyallerin **1 h içinde** verilmesini gerektirir."
+    },
+    {
+     "source": "23ac752d",
+     "text": "Toplum kökenli sepsis, yaş >=28 gün ve <16 yaş: NICE seftriakson **80 mg/kg IV günde bir kez, maks. 4 g** kullanır. <3 ay bebeklerde Listeria'ya etkili kapsam ekleyin (örneğin ampisilin/amoksisilin). <50 kg çocuklar için korumalı pediatrik antibiyotik kaydını kullanın; >=50 kg'da ağırlığa dayalı hesaplamayı ekstrapole etmek yerine aşağıdaki erişkin endikasyon eşiğini izleyin."
+    },
+    {
+     "source": "1949152a",
+     "text": "Toplum kökenli sepsisi olan <28 gün yenidoğan: NICE seftriakson **50 mg/kg günde bir kez** uygulamasına yalnızca düzeltilmiş gestasyonel yaş >40 hafta olduğunda ve bebek IV kalsiyum almıyorsa izin verir; aksi halde yaşa göre sefotaksim **50 mg/kg her 6--12 h'de bir** kullanın. Erken başlangıçlı yenidoğan sepsisi yenidoğan yolağında kalır."
+    },
+    {
+     "source": "c9a46343",
+     "text": "Sıvılar (SSC 2026, yoğun bakım olanağı olan ortam): **bolus başına 10--20 mL/kg** kullanın, her bolustan sonra yeniden değerlendirin; şok sürerse ve aşırı yüklenme bulgusu yoksa **ilk saatte 40--60 mL/kg**'ye kadar. Uygun olduğunda dengeli/tamponlu kristaloidi tercih edin; 0.9% salin kabul edilebilir ve seçilmiş sodyum/MSS durumlarında tercih edilebilir."
+    },
+    {
+     "source": "ecdf397f",
+     "text": "Şok düzeldiğinde veya aşırı yüklenme bulguları geliştiğinde sıvı artırımını durdurun. Fenotipi netleştirmek için kapiller dolum, nabız kalitesi, mental durum, idrar çıkışı, kan basıncı, ekstremite sıcaklığı, laktat eğilimi ve mevcutsa POCUS kullanın."
+    },
+    {
+     "source": "f714047a",
+     "text": "Vazoaktifler: santral erişim için geciktirmeyin; SSC 2026 gerektiğinde periferik başlangıcı destekler. Birinci basamak pediatrik septik şok tedavisi olarak **epinefrini norepinefrine veya tersini evrensel olarak tercih etmek için yetersiz kanıt** vardır. Hemodinamik fenotipe göre seçin ve perfüzyona göre titre edin."
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "Yüksek doz katekolamin gerekiyorsa, SSC 2026 vazopressin eklenmesini veya katekolaminlerin daha fazla titre edilmesini önerir. Miyokard disfonksiyonu için inodilatör kullanımı bireyselleştirilmiş kalır, çünkü kanıt evrensel bir öneri için yetersizdir."
+    },
+    {
+     "source": "6cc2072d",
+     "text": "Kortikosteroidler: hemodinamik stabilite sıvılar/vazoaktiflerle sağlandığında hidrokortizonu rutin olarak **vermeyin**. Yeterli resüsitasyon ve vazoaktiflere rağmen şok stabil değilse, kanıt evrensel bir hidrokortizon önerisi için yetersizdir; ancak adrenal yetmezlikten şüphelenildiğinde veya belgelendiğinde stres dozunda hidrokortizon verin."
+    },
+    {
+     "source": "53f66150",
+     "text": "Oksijen kılavuzu sınırı: SSC 2026 resüsitasyon sonrasında konservatif bir SpO2 aralığı önerirken, ERC/RCUK pediatrik solunum rehberliği önceden sağlıklı akut yetmezlikli çocuklarda genellikle 94--98% hedefler. Bu hedefleri sessizce birleştirmeyin; aktif solunum yetmezliğini pediatric-acute-respiratory-support yolağına yönlendirin ve bireyselleştirin."
+    },
+    {
+     "source": "f4e49068",
+     "text": "Tedaviyi geciktirmeden hızla yapılabildiğinde antibiyotiklerden önce kültür alın. Drene edilebilir/çıkarılabilir kaynakları derhal belirleyip kontrol altına alın ve mikrobiyoloji ve klinik seyir izin verdiğinde antimikrobiyalleri de-eskale edin."
+    },
+    {
+     "source": "0cf26085",
+     "text": "**Kaynak sınırı (SSC 2026):** yoğun bakım olanağı yoksa, hipotansiyonsuz sepsiste bolus sıvı vermeyin; hipotansif septik şokta önerilen ilk saat üst sınırı **40 mL/kg**'dır ve her bolustan sonra yeniden değerlendirme yapılır. Gerekli bir vazoaktife başlamadan önce keyfi bir kümülatif hacim şartı aramayın. Resüsitasyon sonrası SSC **SpO2 88--92%** önerisi koşulludur ve aktif olarak yetmezliğe giren havayolu/solunum resüsitasyonu için başlangıç hedefi değildir. Doğrulanmış kaynak/dirençli organizma riski için ilgili ampirik yolağı kullanın; acil başlangıç antibiyotikleri yerel direnç riskine ve sonraki kültürlere göre değişebilir."
+    },
+    {
+     "source": "7d312d24",
+     "text": "**Seftriakson kaynak/popülasyon uzlaştırması (2026-11-16):** her iki `sepsis-community-ceftriaxone` katalog kaydı artık NG254, yaş >=28 gün ve <16 yaş kullanır. Kaynak metin ve ürüne özgü kısıtlamalar `references/ceftriaxone-sepsis-under16-safety.md` içinde uzlaştırılmıştır; otomatik küresel P1 kapanışı veya yeni bir modül ima edilmez."
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**Seftriakson ağırlık ve organ fonksiyonu eşikleri:** >=50 kg'da gerçek endikasyona yönelik bir erişkin rejimi seçin; otomatik evrensel 2 g/4 g seçimini ikame etmeyin. CrCl <10 mL/min rejim incelemesi gerektirir (etiket üst sınırı 2 g/gün); ağır hepatik veya birleşik renal/hepatik bozukluk bireysel inceleme gerektirir. Renal fonksiyonu korunmuş hafif/orta izole hepatik bozukluk farklı bir kategoridir."
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**Seftriakson kalsiyum/uygulama yolu eşikleri:** aynı hat/Y bağlantıları dahil, kalsiyum içeren rekonstitüsyon veya eşzamanlı uygulama yok; yenidoğanda <=28 günlük kalsiyum kontrendikasyonu 28. günü de kapsamaya devam eder. 28 günün üzerinde ardışık kalsiyum, belgelenmiş hat önlemlerini gerektirir. Sürekli TPN istisnası yalnızca uzmanlara yöneliktir ve otomatik hesaplamanın dışındadır. Lidokain içeren seftriakson asla IV değildir; IM 1 g/bölge ve ürüne özgü rekonstitüsyon bu IV sepsis kaydından ayrıdır."
+    },
+    {
+     "source": "1bf31919",
+     "text": "**Yenidoğan ürün sınırı:** yukarıdaki NICE >40 hafta kriteri, verilen seftriakson etiketindeki daha katı prematürite, hiperbilirubinemi veya kalsiyum kısıtlamalarını geçersiz kılmaz; kontrendike olduğunda yenidoğan alternatifini seçin."
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**Portekiz karşılaştırması:** DGS 014/2018 (PAI ateş, 03/08/2018, hastane risk yolağı) 20 mL/kg salin bolusu ve hemen üçüncü kuşak sefalosporin 100 mg/kg/doz, ayrıca <3 ay bebeklerde ampisilin tanımlar. Bu, yukarıdaki NICE 80 mg/kg/gün genel sepsis referansından farklıdır ve sessizce ikame edilmemeli, ortalaması alınmamalı veya açık uçlu bir 100 mg/kg şeması olarak tekrarlanmamalıdır. Güncellenmiş uluslararası referans SSC 2026 yeniden değerlendirme/kaynak sınırlarını ve açıkça atfedilmiş antibiyotik rejimlerini kullanır; hizmet tarafından onaylanmış yaşa/kaynağa göre rejimi uygulayın. Resmi dizin, alınan kayıtta DGS 014/2018'i hâlâ bir iptal işareti olmadan listelemektedir; bu inceleme kapsamlı ulusal yürürlükten kaldırmayı veya yerel benimsemeyi onaylamaz."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "Cakupan: dugaan sepsis/syok septik pada bayi, anak, dan remaja di luar jalur transisi neonatal segera. Gunakan pengenalan spesifik usia dan jalur infeksi spesifik sumber secara paralel."
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "Waktu: SSC 2026 merekomendasikan antimikroba untuk dugaan syok septik **sesegera mungkin, idealnya dalam 1 h**. Untuk kemungkinan sepsis tanpa syok, lakukan evaluasi cepat yang dibatasi waktu dan, jika kekhawatiran menetap, mulai antimikroba **idealnya dalam 3 h**. NICE NG254 mewajibkan antimikroba spektrum luas **dalam 1 h** setelah anak memenuhi kriteria risiko tinggi."
+    },
+    {
+     "source": "23ac752d",
+     "text": "Sepsis didapat di komunitas, usia >=28 hari dan <16 tahun: NICE menggunakan seftriakson **80 mg/kg IV sekali sehari, maks 4 g**. Pada bayi <3 bulan tambahkan cakupan yang aktif terhadap Listeria (misalnya ampisilin/amoksisilin). Untuk anak <50 kg gunakan registri antibiotik pediatrik yang terlindungi; pada >=50 kg ikuti gerbang indikasi dewasa di bawah ini alih-alih mengekstrapolasi perhitungan berbasis berat badan."
+    },
+    {
+     "source": "1949152a",
+     "text": "Bayi baru lahir <28 hari dengan sepsis didapat di komunitas: NICE mengizinkan seftriakson **50 mg/kg sekali sehari** hanya bila usia gestasi terkoreksi >40 minggu dan bayi tidak sedang menerima kalsium IV; jika tidak, gunakan sefotaksim **50 mg/kg setiap 6--12 h** sesuai usia. Sepsis neonatal awitan dini tetap mengikuti jalur neonatal."
+    },
+    {
+     "source": "c9a46343",
+     "text": "Cairan (SSC 2026, fasilitas dengan kemampuan ICU): gunakan **10--20 mL/kg per bolus**, dengan penilaian ulang setelah setiap bolus, hingga **40--60 mL/kg dalam jam pertama** jika syok menetap dan tidak ada tanda kelebihan cairan. Utamakan kristaloid seimbang/berbufer bila sesuai; salin 0.9% dapat diterima dan dapat lebih dipilih pada situasi natrium/SSP tertentu."
+    },
+    {
+     "source": "ecdf397f",
+     "text": "Hentikan peningkatan cairan bila syok teratasi atau muncul tanda kelebihan cairan. Gunakan pengisian kapiler, kualitas nadi, status mental, produksi urine, tekanan darah, suhu ekstremitas, tren laktat, dan POCUS bila tersedia untuk memperjelas fenotipe."
+    },
+    {
+     "source": "f714047a",
+     "text": "Vasoaktif: jangan menunda demi akses sentral; SSC 2026 mendukung inisiasi perifer bila diperlukan. **Bukti tidak cukup untuk lebih memilih epinefrin daripada norepinefrin atau sebaliknya secara universal** sebagai terapi lini pertama syok septik pediatrik. Pilih berdasarkan fenotipe hemodinamik dan titrasi sesuai perfusi."
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "Jika diperlukan katekolamin dosis tinggi, SSC 2026 menyarankan menambahkan vasopresin atau menitrasi katekolamin lebih lanjut. Penggunaan inodilator untuk disfungsi miokard tetap bersifat individual karena bukti tidak cukup untuk rekomendasi universal."
+    },
+    {
+     "source": "6cc2072d",
+     "text": "Kortikosteroid: **jangan** rutin memberikan hidrokortison bila stabilitas hemodinamik telah pulih dengan cairan/vasoaktif. Jika syok tetap tidak stabil meskipun resusitasi dan vasoaktif adekuat, bukti tidak cukup untuk rekomendasi hidrokortison universal; namun, berikan hidrokortison dosis stres bila insufisiensi adrenal dicurigai atau terdokumentasi."
+    },
+    {
+     "source": "53f66150",
+     "text": "Batas pedoman oksigen: SSC 2026 menyarankan rentang SpO2 konservatif setelah resusitasi, sedangkan panduan pernapasan pediatrik ERC/RCUK umumnya menargetkan 94--98% pada anak yang sebelumnya sehat dengan gagal napas akut. Jangan menggabungkan target-target ini secara diam-diam; arahkan gagal napas aktif ke pediatric-acute-respiratory-support dan sesuaikan secara individual."
+    },
+    {
+     "source": "f4e49068",
+     "text": "Ambil kultur sebelum antibiotik bila hal ini dapat dilakukan dengan cepat tanpa menunda pengobatan. Identifikasi dan kendalikan sumber yang dapat didrainase/diangkat dengan segera, dan lakukan de-eskalasi antimikroba bila mikrobiologi dan perjalanan klinis memungkinkan."
+    },
+    {
+     "source": "0cf26085",
+     "text": "**Batas sumber daya (SSC 2026):** tanpa ketersediaan perawatan intensif, jangan berikan cairan bolus untuk sepsis tanpa hipotensi; pada syok septik dengan hipotensi, batas atas jam pertama yang disarankan adalah **40 mL/kg**, dengan penilaian ulang setelah setiap bolus. Jangan mensyaratkan volume kumulatif sembarang sebelum memulai vasoaktif yang diperlukan. Saran SSC pascaresusitasi **SpO2 88--92%** bersifat kondisional dan bukan target awal untuk resusitasi jalan napas/pernapasan yang sedang gagal secara aktif. Untuk sumber yang terkonfirmasi/risiko organisme resisten, gunakan jalur empiris yang relevan; antibiotik awal yang mendesak dapat berubah sesuai risiko resistensi lokal maupun kultur berikutnya."
+    },
+    {
+     "source": "7d312d24",
+     "text": "**Rekonsiliasi sumber/populasi seftriakson (2026-11-16):** kedua entri katalog `sepsis-community-ceftriaxone` kini menggunakan NG254, usia >=28 hari dan <16 tahun. Teks sumber dan pembatasan spesifik produk direkonsiliasi dalam `references/ceftriaxone-sepsis-under16-safety.md`; tidak ada penutupan P1 global otomatis atau modul baru yang tersirat."
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**Gerbang berat badan dan fungsi organ untuk seftriakson:** pada >=50 kg pilih regimen dewasa untuk indikasi yang sebenarnya; jangan menggantinya dengan pilihan universal otomatis 2 g/4 g. CrCl <10 mL/min memerlukan tinjauan regimen (batas atas label 2 g/hari); gangguan hati berat atau gangguan ginjal/hati gabungan memerlukan tinjauan individual. Gangguan hati terisolasi ringan/sedang dengan fungsi ginjal yang terjaga merupakan kategori yang berbeda."
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**Gerbang kalsium/rute untuk seftriakson:** tidak boleh ada rekonstitusi yang mengandung kalsium atau pemberian bersamaan, termasuk pada jalur yang sama/sambungan Y; kontraindikasi kalsium neonatal <=28 hari tetap mencakup hari ke-28. Pemberian kalsium berurutan di atas 28 hari memerlukan tindakan pencegahan jalur yang terdokumentasi. Pengecualian TPN kontinu hanya untuk ahli dan berada di luar perhitungan otomatis. Seftriakson yang mengandung lidokain tidak pernah diberikan IV; IM 1 g/lokasi dan rekonstitusi spesifik produk terpisah dari entri sepsis IV ini."
+    },
+    {
+     "source": "1bf31919",
+     "text": "**Batas produk neonatal:** kriteria NICE >40 minggu di atas tidak mengesampingkan pembatasan prematuritas, hiperbilirubinemia, atau kalsium yang lebih ketat pada label seftriakson yang diserahkan; pilih alternatif neonatal bila terdapat kontraindikasi."
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**Perbandingan Portugal:** DGS 014/2018 (PAI demam, 03/08/2018, jalur risiko rumah sakit) menjelaskan bolus salin 20 mL/kg dan sefalosporin generasi ketiga segera 100 mg/kg/dosis, ditambah ampisilin pada bayi <3 bulan. Ini berbeda dari referensi sepsis umum NICE 80 mg/kg/hari di atas dan tidak boleh secara diam-diam diganti, dirata-ratakan, atau diulang sebagai jadwal 100 mg/kg tanpa batas akhir. Referensi internasional yang diperbarui menggunakan penilaian ulang/batas sumber daya SSC 2026 dan regimen antibiotik yang atribusinya eksplisit; terapkan regimen usia/sumber yang disetujui layanan. Indeks resmi masih mencantumkan DGS 014/2018 tanpa penanda pencabutan pada entri yang diambil; tinjauan ini tidak menyertifikasi penggantian nasional secara menyeluruh atau adopsi lokal."
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "対象：新生児移行期直後の経路以外の、乳児、小児および思春期の患者における敗血症/敗血症性ショックの疑い。年齢別の認識と感染源別の感染症経路を並行して用いる。"
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "タイミング：SSC 2026 は、敗血症性ショックの疑いに対して抗菌薬を**できるだけ早く、理想的には 1 h 以内に**投与することを推奨している。ショックを伴わない敗血症の可能性がある場合は、迅速かつ時間を区切った評価を行い、懸念が持続すれば**理想的には 3 h 以内に**抗菌薬を開始する。NICE NG254 は、小児が高リスク基準を満たした時点で広域抗菌薬を **1 h 以内に**投与することを求めている。"
+    },
+    {
+     "source": "23ac752d",
+     "text": "市中発症敗血症、年齢 >=28 日かつ <16 歳：NICE はセフトリアキソン **80 mg/kg IV 一日一回、最大 4 g** を用いる。<3 か月の乳児ではリステリアに有効な薬剤（例：アンピシリン/アモキシシリン）を追加する。<50 kg の小児では管理された小児抗菌薬レジストリを用いる。>=50 kg では体重換算の計算を外挿せず、下記の成人適応ゲートに従う。"
+    },
+    {
+     "source": "1949152a",
+     "text": "市中発症敗血症の <28 日の新生児：NICE は、修正在胎週数が >40 週で、かつ IV カルシウムを投与されていない場合に限り、セフトリアキソン **50 mg/kg 一日一回**を認めている。それ以外では年齢に応じてセフォタキシム **50 mg/kg を 6--12 h ごと**に用いる。早発型新生児敗血症は新生児経路のままとする。"
+    },
+    {
+     "source": "c9a46343",
+     "text": "輸液（SSC 2026、ICU 対応可能な環境）：**ボーラスあたり 10--20 mL/kg** を用い、各ボーラス後に再評価し、ショックが持続し過負荷の徴候がなければ**最初の一時間で 40--60 mL/kg** まで投与する。適切な場合はバランス型/緩衝晶質液を優先する。0.9% 生理食塩液も許容され、選択されたナトリウム/CNS の状況では優先されることがある。"
+    },
+    {
+     "source": "ecdf397f",
+     "text": "ショックが改善した場合、または過負荷の徴候が出現した場合は輸液の増量を中止する。表現型を精緻化するため、毛細血管再充満、脈の性状、精神状態、尿量、血圧、四肢の温度、乳酸値の推移、および利用可能であれば POCUS を用いる。"
+    },
+    {
+     "source": "f714047a",
+     "text": "血管作動薬：中心静脈アクセスのために遅らせてはならない。SSC 2026 は必要時の末梢静脈からの開始を支持している。小児敗血症性ショックの第一選択療法として、**エピネフリンをノルエピネフリンより、またはその逆を普遍的に優先する十分なエビデンスはない**。血行動態の表現型により選択し、灌流に合わせて漸増する。"
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "高用量のカテコラミンが必要な場合、SSC 2026 はバソプレシンの追加か、カテコラミンのさらなる漸増のいずれかを提案している。心筋機能障害に対する強心血管拡張薬の使用は、普遍的な推奨に十分なエビデンスがないため個別化される。"
+    },
+    {
+     "source": "6cc2072d",
+     "text": "副腎皮質ステロイド：輸液/血管作動薬で血行動態の安定が回復した場合は、ヒドロコルチゾンをルーチンに投与**しない**。適切な蘇生と血管作動薬にもかかわらずショックが不安定なままの場合、普遍的なヒドロコルチゾン推奨にはエビデンスが不十分である。ただし、副腎不全が疑われるか確認されている場合は、ストレス量のヒドロコルチゾンを投与する。"
+    },
+    {
+     "source": "53f66150",
+     "text": "酸素ガイドラインの境界：SSC 2026 は蘇生後に保守的な SpO2 範囲を提案しているが、ERC/RCUK の小児呼吸ガイダンスは、急性呼吸不全を呈する既往のない健康な小児では一般に 94--98% を目標とする。これらの目標を黙って統合してはならない。進行中の呼吸不全は pediatric-acute-respiratory-support に回し、個別化する。"
+    },
+    {
+     "source": "f4e49068",
+     "text": "治療を遅らせずに迅速に実施できる場合は、抗菌薬投与前に培養を採取する。ドレナージ/除去可能な感染源を速やかに特定してコントロールし、微生物学的結果と臨床経過が許せば抗菌薬をデエスカレーションする。"
+    },
+    {
+     "source": "0cf26085",
+     "text": "**資源の境界（SSC 2026）：**集中治療が利用できない場合、低血圧を伴わない敗血症にはボーラス輸液を投与しない。低血圧性敗血症性ショックでは、提案される最初の一時間の上限は **40 mL/kg** であり、各ボーラス後に再評価する。必要な血管作動薬の開始前に恣意的な累積輸液量を求めてはならない。蘇生後の SSC **SpO2 88--92%** の提案は条件付きであり、進行中の気道/呼吸不全に対する蘇生の初期目標ではない。確認された感染源/耐性菌のリスクには該当する経験的治療経路を用いる。緊急の初期抗菌薬は、施設の耐性リスクおよびその後の培養結果に応じて変更されうる。"
+    },
+    {
+     "source": "7d312d24",
+     "text": "**セフトリアキソンの出典/対象集団の調整（2026-11-16）：**`sepsis-community-ceftriaxone` のカタログ項目は両方とも、現在 NG254、年齢 >=28 日かつ <16 歳を用いている。出典本文と製品固有の制限は `references/ceftriaxone-sepsis-under16-safety.md` で調整されている。自動的な全体の P1 クローズや新規モジュールを意味するものではない。"
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**セフトリアキソンの体重および臓器機能ゲート：**>=50 kg では実際の適応に対する成人レジメンを選択する。自動的な普遍的 2 g/4 g の選択で代用してはならない。CrCl <10 mL/min ではレジメンの見直しを要する（添付文書上の上限 2 g/day）。重度の肝機能障害または腎/肝の複合障害では個別の見直しを要する。腎機能が保たれた軽度/中等度の単独肝機能障害は別のカテゴリーである。"
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**セフトリアキソンのカルシウム/投与経路ゲート：**カルシウム含有液での溶解や同時投与は、同一ライン/Y 字接続を含め行わない。新生児の <=28 日におけるカルシウム禁忌は 28 日目も含む。28 日を超える場合のカルシウムの順次投与には、記録されたラインの予防措置を要する。持続 TPN の例外は専門家のみが扱い、自動計算の対象外である。リドカイン含有セフトリアキソンは決して IV 投与しない。IM 1 g/部位 および製品固有の溶解方法は、この IV 敗血症項目とは別である。"
+    },
+    {
+     "source": "1bf31919",
+     "text": "**新生児の製品の境界：**上記の NICE の >40 週基準は、調剤されたセフトリアキソンの添付文書にある、より厳格な早産、高ビリルビン血症またはカルシウムに関する制限に優先するものではない。禁忌の場合は新生児用の代替薬を選択する。"
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**ポルトガルとの比較：**DGS 014/2018（PAI 発熱、03/08/2018、病院リスク経路）は、20 mL/kg の生理食塩液ボーラスと、直ちに第三世代セファロスポリン 100 mg/kg/dose を投与し、<3 か月の乳児ではアンピシリンを追加することを記載している。これは上記の NICE 80 mg/kg/day の一般敗血症の参照とは異なり、黙って置き換えたり、平均をとったり、期限のない 100 mg/kg スケジュールとして反復したりしてはならない。更新された国際参照は SSC 2026 の再評価/資源の制限と、明示的に出典を示した抗菌薬レジメンを用いる。施設で承認された年齢/感染源別レジメンを適用する。公式索引では、取得した項目において DGS 014/2018 が廃止の表示なしにまだ掲載されている。本レビューは、全国的な置き換えの網羅性や施設での採用を認証するものではない。"
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "적용 범위: 즉각적인 신생아 전환기 경로 밖의 영아, 소아 및 청소년에서 의심되는 패혈증/패혈성 쇼크. 연령별 인지 기준과 감염원별 감염 경로를 병행하여 사용한다."
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "시기: SSC 2026은 의심되는 패혈성 쇼크에서 항균제를 **가능한 한 빨리, 이상적으로는 1 h 이내에** 투여할 것을 권고한다. 쇼크가 없는 개연성 있는 패혈증에서는 신속하고 시간 제한적인 평가를 시행하고, 우려가 지속되면 **이상적으로는 3 h 이내에** 항균제를 시작한다. NICE NG254는 소아가 고위험 기준을 충족하면 **1 h 이내에** 광범위 항균제 투여를 요구한다."
+    },
+    {
+     "source": "23ac752d",
+     "text": "지역사회 획득 패혈증, 연령 >=28일 및 <16세: NICE는 세프트리악손 **80 mg/kg IV 하루 한 번, 최대 4 g**을 사용한다. <3개월 영아에서는 리스테리아에 효과적인 약제를 추가한다(예: 암피실린/아목시실린). <50 kg 소아에서는 보호된 소아 항생제 레지스트리를 사용한다. >=50 kg에서는 체중 기반 계산을 외삽하지 말고 아래의 성인 적응증 관문을 따른다."
+    },
+    {
+     "source": "1949152a",
+     "text": "지역사회 획득 패혈증이 있는 <28일 신생아: NICE는 교정 재태 연령이 >40주이고 영아가 IV 칼슘을 투여받고 있지 않은 경우에만 세프트리악손 **50 mg/kg 하루 한 번**을 허용한다. 그렇지 않으면 연령에 따라 세포탁심 **50 mg/kg 6--12 h마다**를 사용한다. 조기 발병 신생아 패혈증은 신생아 경로에 해당한다."
+    },
+    {
+     "source": "c9a46343",
+     "text": "수액(SSC 2026, ICU 가능 환경): **볼루스당 10--20 mL/kg**을 사용하고 매 볼루스 후 재평가하며, 쇼크가 지속되고 과부하 징후가 없으면 **첫 한 시간에 40--60 mL/kg**까지 투여한다. 적절한 경우 균형/완충 정질액을 선호한다. 0.9% 생리식염수도 허용되며 일부 나트륨/CNS 상황에서는 선호될 수 있다."
+    },
+    {
+     "source": "ecdf397f",
+     "text": "쇼크가 해소되거나 과부하 징후가 나타나면 수액 증량을 중단한다. 표현형을 구체화하기 위해 모세혈관 재충전, 맥박의 질, 의식 상태, 소변량, 혈압, 사지 온도, 젖산 추세 및 가능한 경우 POCUS를 사용한다."
+    },
+    {
+     "source": "f714047a",
+     "text": "혈관작용제: 중심 정맥 확보를 위해 지연시키지 않는다. SSC 2026은 필요시 말초 정맥을 통한 시작을 지지한다. 일차 소아 패혈성 쇼크 치료로 **에피네프린을 노르에피네프린보다, 또는 그 반대로 보편적으로 선호할 근거는 불충분하다**. 혈역학적 표현형에 따라 선택하고 관류에 맞추어 적정한다."
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "고용량 카테콜아민이 필요한 경우, SSC 2026은 바소프레신 추가 또는 카테콜아민 추가 적정 중 하나를 제안한다. 심근 기능장애에 대한 강심혈관확장제 사용은 보편적 권고를 하기에 근거가 불충분하므로 개별화한다."
+    },
+    {
+     "source": "6cc2072d",
+     "text": "코르티코스테로이드: 수액/혈관작용제로 혈역학적 안정이 회복되면 하이드로코르티손을 일상적으로 투여하지 **않는다**. 적절한 소생술과 혈관작용제에도 불구하고 쇼크가 불안정하게 지속되면 보편적인 하이드로코르티손 권고에 대한 근거는 불충분하다. 그러나 부신 기능부전이 의심되거나 확인된 경우에는 스트레스 용량 하이드로코르티손을 투여한다."
+    },
+    {
+     "source": "53f66150",
+     "text": "산소 지침 경계: SSC 2026은 소생술 후 보수적인 SpO2 범위를 제안하는 반면, ERC/RCUK 소아 호흡 지침은 일반적으로 급성 부전이 있는 이전에 건강했던 소아에서 94--98%를 목표로 한다. 이 목표들을 암묵적으로 통합하지 않는다. 진행 중인 호흡부전은 pediatric-acute-respiratory-support로 연결하고 개별화한다."
+    },
+    {
+     "source": "f4e49068",
+     "text": "치료를 지연시키지 않고 신속하게 시행할 수 있다면 항생제 투여 전에 배양 검사를 시행한다. 배액/제거 가능한 감염원을 신속히 확인하고 조절하며, 미생물학적 결과와 임상 경과가 허용하면 항균제를 단계적으로 축소한다."
+    },
+    {
+     "source": "0cf26085",
+     "text": "**자원 경계(SSC 2026):** 집중치료를 이용할 수 없는 경우, 저혈압이 없는 패혈증에는 볼루스 수액을 투여하지 않는다. 저혈압성 패혈성 쇼크에서 제안되는 첫 한 시간 상한은 **40 mL/kg**이며, 매 볼루스 후 재평가한다. 필요한 혈관작용제를 시작하기 전에 임의의 누적 용량을 요구하지 않는다. 소생술 후 SSC **SpO2 88--92%** 제안은 조건부이며, 진행 중으로 악화되는 기도/호흡 소생술의 초기 목표가 아니다. 확인된 감염원/내성균 위험에는 관련 경험적 경로를 사용한다. 긴급 초기 항생제는 지역 내성 위험과 이후 배양 결과에 따라 변경될 수 있다."
+    },
+    {
+     "source": "7d312d24",
+     "text": "**세프트리악손 출처/대상 집단 조정(2026-11-16):** 두 `sepsis-community-ceftriaxone` 카탈로그 항목 모두 현재 NG254, 연령 >=28일 및 <16세를 사용한다. 출처 문구와 제품별 제한은 `references/ceftriaxone-sepsis-under16-safety.md`에서 조정되었다. 자동적인 전역 P1 종결이나 새 모듈을 의미하지 않는다."
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**세프트리악손 체중 및 장기 기능 관문:** >=50 kg에서는 실제 적응증에 맞는 성인 요법을 선택한다. 자동적인 보편적 2 g/4 g 선택으로 대체하지 않는다. CrCl <10 mL/min은 요법 검토가 필요하다(라벨 상한 2 g/day). 중증 간장애 또는 신장/간 복합 장애는 개별 검토가 필요하다. 신기능이 보존된 경증/중등도 단독 간장애는 다른 범주이다."
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**세프트리악손 칼슘/경로 관문:** 동일 라인/Y 연결을 포함하여 칼슘 함유 용액으로의 재구성이나 동시 투여를 하지 않는다. 신생아 <=28일 칼슘 금기는 여전히 생후 28일째를 포함한다. 28일 초과에서 순차적 칼슘 투여는 문서화된 라인 주의사항이 필요하다. 지속 TPN 예외는 전문가 전용이며 자동 계산 범위 밖이다. 리도카인 함유 세프트리악손은 절대 IV로 투여하지 않는다. IM 1 g/site 및 제품별 재구성은 이 IV 패혈증 항목과 별개이다."
+    },
+    {
+     "source": "1bf31919",
+     "text": "**신생아 제품 경계:** 위의 NICE >40주 기준은 조제된 세프트리악손 라벨의 더 엄격한 미숙아, 고빌리루빈혈증 또는 칼슘 제한을 무효화하지 않는다. 금기인 경우 신생아 대체 약제를 선택한다."
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**포르투갈 비교:** DGS 014/2018(PAI 발열, 03/08/2018, 병원 위험 경로)은 20 mL/kg 생리식염수 볼루스와 즉각적인 제삼세대 세팔로스포린 100 mg/kg/dose, 그리고 <3개월 영아에서 암피실린 추가를 기술한다. 이는 위의 NICE 80 mg/kg/day 일반 패혈증 기준과 다르며, 암묵적으로 대체되거나 평균화되거나 기한 없는 100 mg/kg 일정으로 반복되어서는 안 된다. 갱신된 국제 기준은 SSC 2026 재평가/자원 제한과 출처가 명시된 항생제 요법을 사용한다. 서비스에서 승인된 연령/감염원별 요법을 적용한다. 공식 색인은 검색된 항목에서 폐지 표시 없이 DGS 014/2018을 여전히 등재하고 있다. 이 검토는 포괄적인 국가 차원의 대체나 지역 채택을 인증하지 않는다."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "दायरा: तत्काल नवजात-संक्रमण मार्ग के बाहर शिशुओं, बच्चों और किशोरों में संदिग्ध सेप्सिस/सेप्टिक शॉक। आयु-विशिष्ट पहचान और स्रोत-विशिष्ट संक्रमण मार्ग का समानांतर रूप से उपयोग करें।"
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "समय: SSC 2026 संदिग्ध सेप्टिक शॉक के लिए एंटीमाइक्रोबियल **जितनी जल्दी हो सके, आदर्श रूप से 1 h के भीतर** देने की अनुशंसा करता है। शॉक के बिना संभावित सेप्सिस के लिए, एक त्वरित समय-सीमित मूल्यांकन करें और, यदि चिंता बनी रहे, तो एंटीमाइक्रोबियल **आदर्श रूप से 3 h के भीतर** शुरू करें। NICE NG254 के अनुसार जब कोई बच्चा उच्च-जोखिम मानदंड पूरे करता है तो **1 h के भीतर** व्यापक-स्पेक्ट्रम एंटीमाइक्रोबियल आवश्यक हैं।"
+    },
+    {
+     "source": "23ac752d",
+     "text": "समुदाय-अर्जित सेप्सिस, आयु >=28 दिन और <16 वर्ष: NICE सेफ्ट्रियाक्सोन **80 mg/kg IV दिन में एक बार, अधिकतम 4 g** का उपयोग करता है। <3 माह के शिशुओं में Listeria-सक्रिय कवरेज जोड़ें (उदाहरण के लिए एम्पिसिलिन/एमोक्सिसिलिन)। <50 kg के बच्चों के लिए संरक्षित बाल चिकित्सा एंटीबायोटिक रजिस्ट्री का उपयोग करें; >=50 kg पर वजन-आधारित गणना का बाह्यगणन करने के बजाय नीचे दिए गए वयस्क-संकेत गेट का पालन करें।"
+    },
+    {
+     "source": "1949152a",
+     "text": "समुदाय-अर्जित सेप्सिस वाला <28 दिन का नवजात: NICE सेफ्ट्रियाक्सोन **50 mg/kg दिन में एक बार** की अनुमति केवल तब देता है जब संशोधित गर्भकालीन आयु >40 सप्ताह हो और शिशु IV कैल्शियम प्राप्त नहीं कर रहा हो; अन्यथा आयु के अनुसार सेफ़ोटैक्सिम **50 mg/kg हर 6--12 h** का उपयोग करें। प्रारंभिक-शुरुआत नवजात सेप्सिस एक नवजात मार्ग ही रहता है।"
+    },
+    {
+     "source": "c9a46343",
+     "text": "फ्लूइड (SSC 2026, ICU-सक्षम सेटिंग): **प्रति बोलस 10--20 mL/kg** का उपयोग करें, प्रत्येक बोलस के बाद पुनर्मूल्यांकन करते हुए, यदि शॉक बना रहे और ओवरलोड के कोई संकेत न हों तो **पहले घंटे में 40--60 mL/kg** तक। उपयुक्त होने पर संतुलित/बफ़र्ड क्रिस्टलॉइड को प्राथमिकता दें; 0.9% सलाइन स्वीकार्य है और चयनित सोडियम/CNS स्थितियों में इसे प्राथमिकता दी जा सकती है।"
+    },
+    {
+     "source": "ecdf397f",
+     "text": "जब शॉक ठीक हो जाए या ओवरलोड के संकेत विकसित हों तो फ्लूइड वृद्धि रोकें। फ़िनोटाइप को परिष्कृत करने के लिए कैपिलरी रिफिल, नाड़ी की गुणवत्ता, मानसिक स्थिति, मूत्र उत्पादन, रक्तचाप, हाथ-पैरों का तापमान, लैक्टेट रुझान और उपलब्ध होने पर POCUS का उपयोग करें।"
+    },
+    {
+     "source": "f714047a",
+     "text": "वैसोएक्टिव: सेंट्रल पहुँच के लिए देरी न करें; SSC 2026 आवश्यकता होने पर पेरिफेरल शुरुआत का समर्थन करता है। प्रथम-पंक्ति बाल चिकित्सा सेप्टिक-शॉक चिकित्सा के रूप में **सार्वभौमिक रूप से एपिनेफ्रीन को नॉरएपिनेफ्रीन पर या इसके विपरीत प्राथमिकता देने के लिए अपर्याप्त प्रमाण** हैं। हीमोडायनामिक फ़िनोटाइप के अनुसार चुनें और परफ्यूज़न के अनुसार टाइट्रेट करें।"
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "यदि उच्च-खुराक कैटेकोलामाइन की आवश्यकता हो, तो SSC 2026 या तो वैसोप्रेसिन जोड़ने या कैटेकोलामाइन को और टाइट्रेट करने का सुझाव देता है। मायोकार्डियल दुष्क्रिया के लिए इनोडाइलेटर का उपयोग व्यक्तिगत रहता है क्योंकि सार्वभौमिक अनुशंसा के लिए प्रमाण अपर्याप्त हैं।"
+    },
+    {
+     "source": "6cc2072d",
+     "text": "कॉर्टिकोस्टेरॉइड: जब फ्लूइड/वैसोएक्टिव से हीमोडायनामिक स्थिरता बहाल हो जाए तो नियमित रूप से हाइड्रोकॉर्टिसोन **न** दें। यदि पर्याप्त पुनर्जीवन और वैसोएक्टिव के बावजूद शॉक अस्थिर बना रहता है, तो सार्वभौमिक हाइड्रोकॉर्टिसोन अनुशंसा के लिए प्रमाण अपर्याप्त हैं; हालाँकि, जब अधिवृक्क अपर्याप्तता संदिग्ध या प्रलेखित हो तो स्ट्रेस-डोज़ हाइड्रोकॉर्टिसोन दें।"
+    },
+    {
+     "source": "53f66150",
+     "text": "ऑक्सीजन-दिशानिर्देश सीमा: SSC 2026 पुनर्जीवन के बाद एक रूढ़िवादी SpO2 सीमा का सुझाव देता है, जबकि ERC/RCUK बाल चिकित्सा श्वसन मार्गदर्शन आमतौर पर तीव्र विफलता वाले पहले से स्वस्थ बच्चों में 94--98% का लक्ष्य रखता है। इन लक्ष्यों को चुपचाप न मिलाएँ; सक्रिय श्वसन विफलता को pediatric-acute-respiratory-support पर भेजें और व्यक्तिगत बनाएँ।"
+    },
+    {
+     "source": "f4e49068",
+     "text": "जब यह उपचार में देरी किए बिना तेज़ी से किया जा सके, तो एंटीबायोटिक से पहले कल्चर लें। निकासी-योग्य/हटाने-योग्य स्रोतों की तुरंत पहचान और नियंत्रण करें, और जब माइक्रोबायोलॉजी और नैदानिक प्रगति अनुमति दें तो एंटीमाइक्रोबियल को डी-एस्केलेट करें।"
+    },
+    {
+     "source": "0cf26085",
+     "text": "**संसाधन सीमा (SSC 2026):** गहन-देखभाल उपलब्धता के बिना, हाइपोटेंशन रहित सेप्सिस के लिए बोलस फ्लूइड न दें; हाइपोटेंसिव सेप्टिक शॉक में, सुझाई गई पहले-घंटे की अधिकतम सीमा **40 mL/kg** है, प्रत्येक बोलस के बाद पुनर्मूल्यांकन के साथ। आवश्यक वैसोएक्टिव शुरू करने से पहले किसी मनमानी संचयी मात्रा की शर्त न रखें। पुनर्जीवन-पश्चात SSC **SpO2 88--92%** सुझाव सशर्त है और सक्रिय रूप से विफल हो रहे वायुमार्ग/श्वसन पुनर्जीवन के लिए प्रारंभिक लक्ष्य नहीं है। पुष्ट स्रोत/प्रतिरोधी-जीव जोखिम के लिए प्रासंगिक अनुभवजन्य मार्ग का उपयोग करें; तत्काल प्रारंभिक एंटीबायोटिक स्थानीय प्रतिरोध जोखिम के साथ-साथ बाद के कल्चर के अनुसार भी बदल सकते हैं।"
+    },
+    {
+     "source": "7d312d24",
+     "text": "**सेफ्ट्रियाक्सोन स्रोत/जनसंख्या सामंजस्य (2026-11-16):** दोनों `sepsis-community-ceftriaxone` कैटलॉग प्रविष्टियाँ अब NG254, आयु >=28 दिन और <16 वर्ष का उपयोग करती हैं। स्रोत पाठ और उत्पाद-विशिष्ट प्रतिबंधों का सामंजस्य `references/ceftriaxone-sepsis-under16-safety.md` में किया गया है; कोई स्वचालित वैश्विक P1 समापन या नया मॉड्यूल निहित नहीं है।"
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**सेफ्ट्रियाक्सोन वजन और अंग-कार्य गेट:** >=50 kg पर वास्तविक संकेत के लिए वयस्क रेजिमेन चुनें; स्वचालित सार्वभौमिक 2 g/4 g विकल्प से प्रतिस्थापित न करें। CrCl <10 mL/min के लिए रेजिमेन समीक्षा आवश्यक है (लेबल अधिकतम सीमा 2 g/day); गंभीर यकृत या संयुक्त वृक्क/यकृत हानि के लिए व्यक्तिगत समीक्षा आवश्यक है। संरक्षित वृक्क कार्य के साथ हल्की/मध्यम पृथक यकृत हानि एक अलग श्रेणी है।"
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**सेफ्ट्रियाक्सोन कैल्शियम/मार्ग गेट:** कोई कैल्शियम-युक्त पुनर्गठन या एक साथ प्रशासन नहीं, जिसमें समान-लाइन/Y कनेक्शन शामिल हैं; नवजात <=28-दिन कैल्शियम प्रतिनिषेध में अभी भी दिन 28 शामिल है। 28 दिन से अधिक आयु में क्रमिक कैल्शियम के लिए प्रलेखित लाइन सावधानियाँ आवश्यक हैं। निरंतर-TPN अपवाद केवल विशेषज्ञ के लिए है और स्वचालित गणना से बाहर है। लिडोकेन-युक्त सेफ्ट्रियाक्सोन कभी IV नहीं दिया जाता; IM 1 g/site और उत्पाद-विशिष्ट पुनर्गठन इस IV सेप्सिस प्रविष्टि से अलग हैं।"
+    },
+    {
+     "source": "1bf31919",
+     "text": "**नवजात उत्पाद सीमा:** ऊपर दिया गया NICE >40-सप्ताह मानदंड वितरित सेफ्ट्रियाक्सोन लेबल में अधिक सख्त समय-पूर्वता, हाइपरबिलीरुबिनेमिया या कैल्शियम प्रतिबंधों को रद्द नहीं करता; प्रतिनिषिद्ध होने पर नवजात विकल्प चुनें।"
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**पुर्तगाल तुलना:** DGS 014/2018 (PAI बुखार, 03/08/2018, अस्पताल जोखिम मार्ग) 20 mL/kg सलाइन बोलस और तत्काल तृतीय-पीढ़ी सेफ़ालोस्पोरिन 100 mg/kg/dose, साथ ही <3 माह के शिशुओं में एम्पिसिलिन का वर्णन करता है। यह ऊपर दिए गए NICE 80 mg/kg/day सामान्य-सेप्सिस संदर्भ से भिन्न है और इसे चुपचाप प्रतिस्थापित, औसत या खुले-अंत वाले 100 mg/kg शेड्यूल के रूप में दोहराया नहीं जाना चाहिए। अद्यतन अंतर्राष्ट्रीय संदर्भ SSC 2026 पुनर्मूल्यांकन/संसाधन सीमाओं और स्पष्ट रूप से श्रेय दिए गए एंटीबायोटिक रेजिमेन का उपयोग करता है; सेवा-अनुमोदित आयु/स्रोत रेजिमेन लागू करें। आधिकारिक सूचकांक अभी भी प्राप्त प्रविष्टि में DGS 014/2018 को निरसन चिह्न के बिना सूचीबद्ध करता है; यह समीक्षा संपूर्ण राष्ट्रीय प्रतिस्थापन या स्थानीय अंगीकरण को प्रमाणित नहीं करती।"
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-08",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f5a70e68",
+     "text": "النطاق: الإنتان/الصدمة الإنتانية المشتبه بها لدى الرضّع والأطفال والمراهقين خارج مسار الانتقال الوليدي الفوري. استخدم التعرّف الخاص بالعمر ومسار العدوى الخاص بالمصدر بالتوازي."
+    },
+    {
+     "source": "d44bd5c7",
+     "text": "التوقيت: يوصي SSC 2026 بمضادات الميكروبات للصدمة الإنتانية المشتبه بها **في أقرب وقت ممكن، ويُفضَّل خلال 1 h**. للإنتان المحتمل دون صدمة، أجرِ تقييماً سريعاً محدد الوقت، وإذا استمر القلق فابدأ مضادات الميكروبات **ويُفضَّل خلال 3 h**. يتطلب NICE NG254 مضادات ميكروبات واسعة الطيف **خلال 1 h** متى استوفى الطفل معايير الخطورة العالية."
+    },
+    {
+     "source": "23ac752d",
+     "text": "الإنتان المكتسب من المجتمع، العمر >=28 days و<16 years: يستخدم NICE السيفترياكسون **80 mg/kg IV مرة واحدة يومياً، الحد الأقصى 4 g**. لدى الرضّع <3 months أضف تغطية فعالة ضد الليستيريا (مثلاً الأمبيسيلين/الأموكسيسيلين). للأطفال <50 kg استخدم سجل المضادات الحيوية المحمي للأطفال؛ وعند >=50 kg اتبع بوابة استطباب البالغين أدناه بدلاً من استقراء الحساب المعتمد على الوزن."
+    },
+    {
+     "source": "1949152a",
+     "text": "حديث الولادة <28 days المصاب بإنتان مكتسب من المجتمع: يسمح NICE بالسيفترياكسون **50 mg/kg مرة واحدة يومياً** فقط عندما يكون عمر الحمل المصحَّح >40 weeks ولا يتلقى الرضيع الكالسيوم وريدياً؛ وإلا فاستخدم السيفوتاكسيم **50 mg/kg كل 6--12 h** وفقاً للعمر. يبقى الإنتان الوليدي مبكر البداية ضمن المسار الوليدي."
+    },
+    {
+     "source": "c9a46343",
+     "text": "السوائل (SSC 2026، بيئة تتوفر فيها العناية المركزة): استخدم **10--20 mL/kg لكل دفعة**، مع إعادة التقييم بعد كل دفعة، حتى **40--60 mL/kg في الساعة الأولى** إذا استمرت الصدمة ولم تظهر علامات فرط الحمل. فضّل المحاليل البلورية المتوازنة/المنظَّمة عند الاقتضاء؛ المحلول الملحي 0.9% مقبول وقد يُفضَّل في حالات مختارة متعلقة بالصوديوم/الجهاز العصبي المركزي."
+    },
+    {
+     "source": "ecdf397f",
+     "text": "أوقف تصعيد السوائل عندما تزول الصدمة أو تظهر علامات فرط الحمل. استخدم إعادة امتلاء الشعيرات، وجودة النبض، والحالة الذهنية، والنتاج البولي، وضغط الدم، وحرارة الأطراف، واتجاه اللاكتات وPOCUS عند توفره لتدقيق النمط الظاهري."
+    },
+    {
+     "source": "f714047a",
+     "text": "الأدوية الفعالة وعائياً: لا تؤخرها انتظاراً لمدخل مركزي؛ يدعم SSC 2026 البدء عبر الوريد المحيطي عند الحاجة. هناك **أدلة غير كافية لتفضيل الإبينفرين على النورإبينفرين أو العكس بشكل عام** كعلاج خط أول للصدمة الإنتانية لدى الأطفال. اختر وفقاً للنمط الظاهري الديناميكي الدموي وعايِر حسب التروية."
+    },
+    {
+     "source": "f0a08d1d",
+     "text": "إذا لزمت جرعات عالية من الكاتيكولامينات، يقترح SSC 2026 إما إضافة الفازوبريسين أو زيادة معايرة الكاتيكولامينات. يبقى استخدام الموسعات القلوصة لخلل وظيفة العضلة القلبية فردياً لأن الأدلة غير كافية لتوصية عامة."
+    },
+    {
+     "source": "6cc2072d",
+     "text": "الكورتيكوستيرويدات: **لا** تعطِ الهيدروكورتيزون روتينياً عند استعادة الاستقرار الديناميكي الدموي بالسوائل/الأدوية الفعالة وعائياً. إذا بقيت الصدمة غير مستقرة رغم الإنعاش الكافي والأدوية الفعالة وعائياً، فالأدلة غير كافية لتوصية عامة بالهيدروكورتيزون؛ ومع ذلك، أعطِ الهيدروكورتيزون بجرعة الإجهاد عند الاشتباه بقصور الكظر أو توثيقه."
+    },
+    {
+     "source": "53f66150",
+     "text": "حدود إرشادات الأكسجين: يقترح SSC 2026 نطاقاً محافظاً لـ SpO2 بعد الإنعاش، بينما تستهدف إرشادات ERC/RCUK التنفسية للأطفال عموماً 94--98% لدى الأطفال الأصحاء سابقاً المصابين بفشل حاد. لا تدمج هذه الأهداف بصمت؛ وجّه الفشل التنفسي النشط إلى pediatric-acute-respiratory-support وطبّق التقييم الفردي."
+    },
+    {
+     "source": "f4e49068",
+     "text": "احصل على المزارع قبل المضادات الحيوية عندما يمكن ذلك بسرعة دون تأخير العلاج. حدّد المصادر القابلة للتصريف/الإزالة وسيطر عليها فوراً، وخفّف تصعيد مضادات الميكروبات عندما تسمح نتائج الأحياء الدقيقة والمسار السريري."
+    },
+    {
+     "source": "0cf26085",
+     "text": "**حدود الموارد (SSC 2026):** في غياب توفر العناية المركزة، لا تعطِ دفعة سوائل للإنتان دون انخفاض ضغط الدم؛ ومع الصدمة الإنتانية المصحوبة بانخفاض ضغط الدم، يكون السقف المقترح للساعة الأولى **40 mL/kg**، مع إعادة التقييم بعد كل دفعة. لا تشترط حجماً تراكمياً اعتباطياً قبل بدء دواء فعال وعائياً لازم. اقتراح SSC لما بعد الإنعاش **SpO2 88--92%** مشروط وليس الهدف الأولي لإنعاش مجرى الهواء/التنفس الفاشل بشكل نشط. عند تأكد خطر المصدر/الكائن المقاوم استخدم المسار التجريبي المناسب؛ وقد تتغير المضادات الحيوية الأولية العاجلة بحسب خطر المقاومة المحلي وكذلك المزارع اللاحقة."
+    },
+    {
+     "source": "7d312d24",
+     "text": "**مواءمة مصدر/فئة السيفترياكسون (2026-11-16):** يستخدم كلا مدخلي الكتالوج `sepsis-community-ceftriaxone` الآن NG254، العمر >=28 days و<16 years. نص المصدر والقيود الخاصة بالمنتج مُواءَمة في `references/ceftriaxone-sepsis-under16-safety.md`؛ ولا يُقصد أي إغلاق عالمي تلقائي لـ P1 أو وحدة جديدة."
+    },
+    {
+     "source": "ef96c87a",
+     "text": "**بوابات الوزن ووظائف الأعضاء للسيفترياكسون:** عند >=50 kg اختر نظام البالغين للاستطباب الفعلي؛ ولا تستبدل به خياراً عاماً تلقائياً 2 g/4 g. تصفية الكرياتينين CrCl <10 mL/min تتطلب مراجعة النظام (سقف النشرة 2 g/day)؛ والقصور الكبدي الشديد أو القصور الكلوي/الكبدي المشترك يتطلب مراجعة فردية. القصور الكبدي المعزول الخفيف/المتوسط مع وظيفة كلوية محفوظة فئة مختلفة."
+    },
+    {
+     "source": "ef4d7da9",
+     "text": "**بوابات الكالسيوم/الطريق للسيفترياكسون:** لا حلّ بمحاليل تحتوي على الكالسيوم ولا إعطاء متزامن، بما في ذلك عبر الخط نفسه/وصلات Y؛ ولا يزال مانع الكالسيوم الوليدي <=28-day يشمل اليوم 28. يتطلب إعطاء الكالسيوم المتعاقب فوق 28 days احتياطات الخط الموثقة. استثناء التغذية الوريدية الكاملة المستمرة (TPN) للخبراء فقط وخارج الحساب الآلي. السيفترياكسون المحتوي على الليدوكائين لا يُعطى وريدياً أبداً؛ والحقن العضلي IM 1 g/موضع والحلّ الخاص بالمنتج منفصلان عن مدخل الإنتان الوريدي هذا."
+    },
+    {
+     "source": "1bf31919",
+     "text": "**حدود المنتج الوليدي:** معيار NICE >40-week أعلاه لا يلغي قيود الخداج أو فرط بيليروبين الدم أو الكالسيوم الأكثر صرامة في نشرة السيفترياكسون المصروف؛ اختر البديل الوليدي عند وجود مانع استعمال."
+    },
+    {
+     "source": "40c54cd4",
+     "text": "**مقارنة البرتغال:** يصف DGS 014/2018 (PAI الحمى، 03/08/2018، مسار الخطورة في المستشفى) دفعة محلول ملحي 20 mL/kg وسيفالوسبورين من الجيل الثالث فوراً 100 mg/kg/جرعة، مع الأمبيسيلين لدى الرضّع <3 months. يختلف هذا عن مرجع NICE للإنتان العام 80 mg/kg/day أعلاه، ويجب عدم استبداله أو حساب متوسطه أو تكراره بصمت كجدول مفتوح 100 mg/kg. يستخدم المرجع الدولي المحدَّث حدود إعادة التقييم/الموارد في SSC 2026 وأنظمة مضادات حيوية منسوبة صراحةً؛ طبّق نظام العمر/المصدر المعتمد من الخدمة. لا يزال الفهرس الرسمي يدرج DGS 014/2018 دون علامة إلغاء في المدخل المسترجَع؛ ولا تُصادق هذه المراجعة على إحلال وطني شامل أو اعتماد محلي."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "guideId": "pediatric-iv-fluid-therapy",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "83a3f838",
+     "text": "Alcance: selección, dosis y ritmo de fluidos IV pediátricos tras la transición neonatal. Usar en paralelo el módulo específico del síndrome. **No trasladar un plan de fluidos de gastroenteritis, sepsis, CAD, hipernatremia, hemorragia o shock cardiogénico a otro síndrome.**"
+    },
+    {
+     "source": "f9013b3e",
+     "text": "**Valorar primero:** peso medido, cambio de peso reciente cuando esté disponible, perfusión/shock, gravedad de la deshidratación, diuresis, pérdidas continuas, sodio/potasio/glucosa/urea/creatinina cuando se necesiten fluidos IV, y contexto cardiaco/renal/neurológico/CAD/sepsis/traumatismo. Los pesos seriados son la mejor medida del cambio agudo de fluidos; las estimaciones clínicas en porcentaje son aproximadas."
+    },
+    {
+     "source": "be179237",
+     "text": "**Tipos de fluido:** para la reanimación usar un **cristaloide isotónico sin glucosa con sodio de 131--154 mmol/L**. Como ejemplos, cloruro sódico al 0,9% y soluciones balanceadas como Hartmann/Ringer lactato u otros cristaloides balanceados tamponados. Para el mantenimiento rutinario, empezar con un **cristaloide isotónico**; el fluido isotónico con glucosa es adecuado cuando se necesita aporte de glucosa. Añadir potasio solo cuando se conozcan el potasio/la función renal y la diuresis y la reposición esté indicada."
+    },
+    {
+     "source": "a05ac36f",
+     "text": "**Reanimación general (NICE NG29):** **10 mL/kg IV/IO en <10 min**, y reevaluar de inmediato. Usar alícuotas menores en la enfermedad cardiaca/renal. Si se necesitan **40--60 mL/kg** o más durante la reanimación inicial, solicitar apoyo de UCIP/experto y reevaluar el fenotipo del shock en lugar de continuar con bolos por reflejo."
+    },
+    {
+     "source": "d9c2e07a",
+     "text": "**Shock séptico (SSC 2026):** cuando se disponga de capacidad de UCI, usar **10--20 mL/kg por bolo**, reevaluando tras cada bolo, hasta **40--60 mL/kg durante la primera hora** si el shock persiste y no aparece sobrecarga de fluidos. Preferir cristaloide balanceado/tamponado frente a suero salino al 0,9% cuando proceda; el suero salino al 0,9% sigue siendo aceptable y puede preferirse con alteraciones electrolíticas seleccionadas o sospecha de PIC elevada. Iniciar precozmente el tratamiento vasoactivo cuando la perfusión siga siendo anormal o más fluido no sea seguro."
+    },
+    {
+     "source": "c7ffd96e",
+     "text": "**Shock cardiogénico:** el fluido no es automático. Si es plausible la respuesta a precarga y no hay congestión pulmonar/sistémica, usar una prueba pequeña como **5 mL/kg** con reevaluación inmediata; priorizar ecocardiografía/fenotipo y soporte inotrópico/vasoactivo cuando proceda."
+    },
+    {
+     "source": "f4086122",
+     "text": "**Shock hemorrágico:** controlar la hemorragia y pasar pronto a hemoderivados/sangre total. Mantener mínima la exposición a cristaloides; la vía de shock pediátrico vinculada usa **no más de 20 mL/kg de cristaloide** antes de que prevalezca la estrategia de hemoderivados cuando se sospecha hemorragia masiva."
+    },
+    {
+     "source": "664dc23d",
+     "text": "**Gastroenteritis sin shock:** usar primero SRO de baja osmolaridad. NICE CG84 usa **50 mL/kg en 4 h más mantenimiento**, en tomas frecuentes y pequeñas; la administración por SNG es adecuada si falla la ingesta oral pero el intestino sigue siendo utilizable."
+    },
+    {
+     "source": "afd1dfb4",
+     "text": "**Gastroenteritis con shock:** administrar **cloruro sódico al 0,9% 10 mL/kg rápidamente**, reevaluar y, si sigue en shock, administrar otros **10 mL/kg**. Si el shock persiste tras la segunda infusión rápida, buscar otra causa y obtener apoyo de UCIP. Cuando el shock se resuelva, pasar de la reanimación a déficit + mantenimiento en lugar de continuar con bolos rápidos."
+    },
+    {
+     "source": "692f8a57",
+     "text": "**Rehidratación IV tras gastroenteritis, no hipernatrémica:** usar una solución isotónica como **cloruro sódico al 0,9% o cloruro sódico al 0,9% + glucosa al 5%**. Si se necesitaron bolos por shock, añadir **100 mL/kg de reposición del déficit** al mantenimiento; si el niño no estuvo en shock pero requiere rehidratación IV, añadir **50 mL/kg de reposición del déficit** al mantenimiento. Reevaluar la respuesta clínica y la analítica; volver a la rehidratación enteral en cuanto se tolere."
+    },
+    {
+     "source": "aa15f865",
+     "text": "**Deshidratación genérica por porcentaje estimado:** déficit aproximado = **% de deshidratación x 10 mL/kg** (por ejemplo 5% = 50 mL/kg; 10% = 100 mL/kg). La guía de RCH indica que, cuando la deshidratación es >5%, un enfoque general práctico es reponer **hasta el primer 5% (50 mL/kg) durante las primeras 24 h**, y después el déficit restante en las 24 h siguientes, salvo que una vía específica del síndrome requiera otro ritmo. No usar esta pauta genérica en el shock, la CAD ni la hipernatremia."
+    },
+    {
+     "source": "a6939151",
+     "text": "**Deshidratación hipernatrémica:** tras cualquier reanimación inmediata del shock, usar inicialmente **cloruro sódico al 0,9% con glucosa al 5%** y reponer el déficit de agua **en 48 h**, más mantenimiento y pérdidas continuas. Objetivo de descenso del sodio **≤0,5 mmol/L/h y ≤10--12 mmol/L/24 h**; controlar el sodio con frecuencia (NICE: cada 4--6 h al inicio). Si el sodio no desciende adecuadamente, reevaluar la composición del fluido en lugar de acelerar a ciegas."
+    },
+    {
+     "source": "0f3f9ea3",
+     "text": "**Hiponatremia sintomática aguda durante la fluidoterapia IV (NICE NG29):** considerar **cloruro sódico al 2,7% 2 mL/kg, máx. 100 mL, en 10--15 min**; repetir una vez si persisten los síntomas y considerar un tercer bolo tras comprobar el sodio si sigue sintomático. Medir el sodio al menos cada hora durante la corrección aguda. No usar solo la restricción hídrica en la encefalopatía hiponatrémica."
+    },
+    {
+     "source": "74767774",
+     "text": "**CAD:** usar la vía de CAD, no la reposición genérica de la deshidratación. ISPAD respalda **suero salino al 0,9% 10--20 mL/kg en 20--30 min** en la depleción de volumen sin shock; en el niño poco frecuente con CAD y shock, **20 mL/kg de suero salino al 0,9% rápidamente**, reevaluando tras cada bolo. Reponer el déficit estimado más el mantenimiento en **24--48 h** con **suero salino al 0,45--0,9% o cristaloide balanceado** según sodio/osmolalidad/situación clínica. Añadir glucosa a medida que desciende la glucemia según el protocolo de CAD; RCH usa suero salino al 0,9% al menos durante las primeras 6 h y añade glucosa al 5% cuando la glucemia es ≤15 mmol/L, aumentando la concentración de glucosa si es necesario mientras persiste la acidosis."
+    },
+    {
+     "source": "e4db8c0b",
+     "text": "**Mantenimiento rutinario:** Holliday-Segar **100/50/20 mL/kg/día**. La aproximación horaria del mantenimiento completo es **4/2/1 mL/kg/h**. NICE recomienda cristaloide isotónico para el mantenimiento rutinario. En muchos niños enfermos con secreción no osmótica de ADH, considerar **50--80% del mantenimiento calculado** (RCH usa habitualmente unos **2/3 del mantenimiento**) en lugar de administrar automáticamente el 100%."
+    },
+    {
+     "source": "7ae0488d",
+     "text": "**Pérdidas anormales continuas:** reponer las pérdidas medidas por separado del mantenimiento/déficit. NICE recomienda **cloruro sódico al 0,9% con potasio** para reponer las pérdidas continuas cuando el potasio sea adecuado; reevaluar electrolitos y glucosa y adaptar a la composición de la pérdida."
+    },
+    {
+     "source": "a8ff75c2",
+     "text": "**Ejemplos resueltos:** bolo de shock de 12 kg a 10 mL/kg = **120 mL en <10 min**. Deshidratación clínica de 18 kg tratada por vía enteral = **900 mL de SRO en 4 h más mantenimiento**. Mantenimiento completo de 25 kg = **1.600 mL/día = 66,7 mL/h**; 2/3 del mantenimiento ≈ **44,4 mL/h**. Un déficit estimado del 7% en 20 kg = **1.400 mL de déficit total**; la reposición genérica sin síndrome especial administraría los primeros 1.000 mL (5%) en las primeras 24 h y los 400 mL restantes en las 24 h siguientes, además del plan de mantenimiento/pérdidas continuas ajustado individualmente."
+    },
+    {
+     "source": "8ba9bcc5",
+     "text": "**Reglas de reevaluación/suspensión:** tras cada bolo de reanimación, reevaluar FC, PA, calidad del pulso, relleno capilar, estado mental, diuresis, borde hepático, exploración pulmonar/trabajo respiratorio y signos de sobrecarga. Recalcular el plan tras pérdidas significativas por orina/digestivas/drenajes o cambio de peso. Suspender/escalar ante edema pulmonar, hepatomegalia/congestión, empeoramiento respiratorio, descenso de la diuresis pese a la reanimación, cambios rápidos del sodio, síntomas cerebrales o shock persistente."
+    },
+    {
+     "source": "ea77eb7e",
+     "text": "**Límite de concentración:** el rescate NICE anterior es específicamente al **2,7%**. No sustituirlo por los mismos mL/kg ni el mismo límite de 100 mL de una solución al **3%** preparada localmente. Una orden al 3% necesita un protocolo pediátrico al 3% seleccionado explícitamente, una preparación verificada y un volumen prescrito; esta revisión no autoriza una conversión automática ni libera el control separado de sodio/preparación."
+    },
+    {
+     "source": "33a4dc89",
+     "text": "**Límite de recursos/condición:** la sugerencia de volumen de la primera hora de SSC supone disponibilidad de cuidados intensivos. Sin ella, la sepsis sin hipotensión no recibe tratamiento rutinario con bolos; el shock séptico con hipotensión tiene la estrategia SSC separada de hasta 40 mL/kg con reevaluación. Los detalles de fluidos de la CAD siguen correspondiendo a la vía de CAD pediátrica y esta revisión del marco no los promueve. Holliday-Segar diario dividido entre 24 y la aproximación horaria 4/2/1 no son idénticos; no cambiar de método silenciosamente en una orden existente."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "83a3f838",
+     "text": "Âmbito: seleção, dose e ritmo de fluidos IV pediátricos após a transição neonatal. Usar em paralelo o módulo específico da síndrome. **Não transferir um plano de fluidos de gastroenterite, sépsis, CAD, hipernatremia, hemorragia ou choque cardiogénico para outra síndrome.**"
+    },
+    {
+     "source": "f9013b3e",
+     "text": "**Avaliar primeiro:** peso medido, variação de peso recente quando disponível, perfusão/choque, gravidade da desidratação, diurese, perdas em curso, sódio/potássio/glicose/ureia/creatinina quando forem necessários fluidos IV, e contexto cardíaco/renal/neurológico/CAD/sépsis/trauma. Os pesos seriados são a melhor medida da variação aguda de fluidos; as estimativas clínicas em percentagem são aproximadas."
+    },
+    {
+     "source": "be179237",
+     "text": "**Tipos de fluido:** para a reanimação usar um **cristaloide isotónico sem glicose com sódio de 131--154 mmol/L**. Exemplos: cloreto de sódio a 0,9% e soluções equilibradas como Hartmann/lactato de Ringer ou outros cristaloides equilibrados tamponados. Para a manutenção de rotina, começar com um **cristaloide isotónico**; o fluido isotónico com glicose é adequado quando é necessário aporte de glicose. Adicionar potássio apenas quando se conhecerem o potássio/a função renal e a diurese e a reposição estiver indicada."
+    },
+    {
+     "source": "a05ac36f",
+     "text": "**Reanimação geral (NICE NG29):** **10 mL/kg IV/IO em <10 min**, e reavaliar de imediato. Usar alíquotas menores na doença cardíaca/renal. Se forem necessários **40--60 mL/kg** ou mais durante a reanimação inicial, pedir apoio de UCIP/especialista e reavaliar o fenótipo do choque em vez de continuar bólus por reflexo."
+    },
+    {
+     "source": "d9c2e07a",
+     "text": "**Choque sético (SSC 2026):** quando houver capacidade de UCI, usar **10--20 mL/kg por bólus**, reavaliando após cada bólus, até **40--60 mL/kg durante a primeira hora** se o choque persistir e não surgir sobrecarga de fluidos. Preferir cristaloide equilibrado/tamponado ao soro fisiológico a 0,9% quando apropriado; o soro fisiológico a 0,9% continua aceitável e pode ser preferido em alterações eletrolíticas selecionadas ou suspeita de PIC elevada. Iniciar precocemente terapêutica vasoativa quando a perfusão se mantiver anormal ou mais fluido não for seguro."
+    },
+    {
+     "source": "c7ffd96e",
+     "text": "**Choque cardiogénico:** o fluido não é automático. Se a resposta à pré-carga for plausível e não houver congestão pulmonar/sistémica, usar uma prova pequena como **5 mL/kg** com reavaliação imediata; priorizar ecocardiografia/fenótipo e suporte inotrópico/vasoativo quando apropriado."
+    },
+    {
+     "source": "f4086122",
+     "text": "**Choque hemorrágico:** controlar a hemorragia e passar cedo a hemoderivados/sangue total. Manter mínima a exposição a cristaloides; a via de choque pediátrico associada usa **não mais de 20 mL/kg de cristaloide** antes de a estratégia de hemoderivados prevalecer quando se suspeita de hemorragia major."
+    },
+    {
+     "source": "664dc23d",
+     "text": "**Gastroenterite sem choque:** usar primeiro SRO de baixa osmolaridade. A NICE CG84 usa **50 mL/kg em 4 h mais manutenção**, em pequenas quantidades frequentes; a administração por SNG é adequada se a ingestão oral falhar mas o intestino continuar utilizável."
+    },
+    {
+     "source": "afd1dfb4",
+     "text": "**Gastroenterite com choque:** administrar **cloreto de sódio a 0,9% 10 mL/kg rapidamente**, reavaliar e, se ainda em choque, administrar mais **10 mL/kg**. Se o choque persistir após a segunda perfusão rápida, procurar outra causa e obter apoio de UCIP. Quando o choque resolver, passar da reanimação a défice + manutenção em vez de continuar bólus rápidos."
+    },
+    {
+     "source": "692f8a57",
+     "text": "**Reidratação IV após gastroenterite, não hipernatrémica:** usar uma solução isotónica como **cloreto de sódio a 0,9% ou cloreto de sódio a 0,9% + glicose a 5%**. Se foram necessários bólus por choque, adicionar **100 mL/kg de reposição do défice** à manutenção; se a criança não esteve em choque mas precisa de reidratação IV, adicionar **50 mL/kg de reposição do défice** à manutenção. Reavaliar a resposta clínica e as análises; regressar à reidratação entérica logo que tolerada."
+    },
+    {
+     "source": "aa15f865",
+     "text": "**Desidratação genérica por percentagem estimada:** défice aproximado = **% de desidratação x 10 mL/kg** (por exemplo 5% = 50 mL/kg; 10% = 100 mL/kg). A orientação do RCH indica que, quando a desidratação é >5%, uma abordagem geral prática é repor **até aos primeiros 5% (50 mL/kg) durante as primeiras 24 h**, e depois o défice restante nas 24 h seguintes, salvo se uma via específica da síndrome exigir outro ritmo. Não usar este esquema genérico no choque, na CAD nem na hipernatremia."
+    },
+    {
+     "source": "a6939151",
+     "text": "**Desidratação hipernatrémica:** após qualquer reanimação imediata do choque, usar inicialmente **cloreto de sódio a 0,9% com glicose a 5%** e repor o défice de água **em 48 h**, mais manutenção e perdas em curso. Alvo de descida do sódio **≤0,5 mmol/L/h e ≤10--12 mmol/L/24 h**; controlar o sódio com frequência (NICE: a cada 4--6 h inicialmente). Se o sódio não descer adequadamente, reavaliar a composição do fluido em vez de acelerar às cegas."
+    },
+    {
+     "source": "0f3f9ea3",
+     "text": "**Hiponatremia sintomática aguda durante a fluidoterapia IV (NICE NG29):** considerar **cloreto de sódio a 2,7% 2 mL/kg, máx. 100 mL, em 10--15 min**; repetir uma vez se os sintomas persistirem e considerar um terceiro bólus após verificar o sódio se ainda sintomático. Medir o sódio pelo menos de hora a hora durante a correção aguda. Não usar apenas a restrição hídrica na encefalopatia hiponatrémica."
+    },
+    {
+     "source": "74767774",
+     "text": "**CAD:** usar a via da CAD, não a reposição genérica da desidratação. A ISPAD suporta **soro fisiológico a 0,9% 10--20 mL/kg em 20--30 min** na depleção de volume sem choque; na criança rara com CAD e choque, **20 mL/kg de soro fisiológico a 0,9% rapidamente**, reavaliando após cada bólus. Repor o défice estimado mais a manutenção em **24--48 h** com **soro salino a 0,45--0,9% ou cristaloide equilibrado** conforme sódio/osmolalidade/estado clínico. Adicionar glicose à medida que a glicemia desce segundo o protocolo de CAD; o RCH usa soro fisiológico a 0,9% pelo menos nas primeiras 6 h e adiciona glicose a 5% quando a glicemia é ≤15 mmol/L, aumentando a concentração de glicose se necessário enquanto a acidose persistir."
+    },
+    {
+     "source": "e4db8c0b",
+     "text": "**Manutenção de rotina:** Holliday-Segar **100/50/20 mL/kg/dia**. A aproximação horária da manutenção completa é **4/2/1 mL/kg/h**. A NICE recomenda cristaloide isotónico para a manutenção de rotina. Em muitas crianças doentes com secreção não osmótica de ADH, considerar **50--80% da manutenção calculada** (o RCH usa habitualmente cerca de **2/3 da manutenção**) em vez de administrar automaticamente 100%."
+    },
+    {
+     "source": "7ae0488d",
+     "text": "**Perdas anormais em curso:** repor as perdas medidas separadamente da manutenção/défice. A NICE recomenda **cloreto de sódio a 0,9% com potássio** para repor as perdas em curso quando o potássio for apropriado; reavaliar eletrólitos e glicose e adaptar à composição da perda."
+    },
+    {
+     "source": "a8ff75c2",
+     "text": "**Exemplos resolvidos:** bólus de choque em 12 kg a 10 mL/kg = **120 mL em <10 min**. Desidratação clínica em 18 kg tratada por via entérica = **900 mL de SRO em 4 h mais manutenção**. Manutenção completa em 25 kg = **1.600 mL/dia = 66,7 mL/h**; 2/3 da manutenção ≈ **44,4 mL/h**. Um défice estimado de 7% em 20 kg = **1.400 mL de défice total**; a reposição genérica sem síndrome especial daria os primeiros 1.000 mL (5%) nas primeiras 24 h e os 400 mL restantes nas 24 h seguintes, além do plano de manutenção/perdas em curso ajustado individualmente."
+    },
+    {
+     "source": "8ba9bcc5",
+     "text": "**Regras de reavaliação/suspensão:** após cada bólus de reanimação reavaliar FC, PA, qualidade do pulso, repreenchimento capilar, estado mental, diurese, bordo hepático, auscultação pulmonar/trabalho respiratório e sinais de sobrecarga. Recalcular o plano após perdas significativas urinárias/gastrointestinais/por drenos ou variação de peso. Suspender/escalar perante edema pulmonar, hepatomegalia/congestão, agravamento respiratório, diminuição da diurese apesar da reanimação, variação rápida do sódio, sintomas cerebrais ou choque persistente."
+    },
+    {
+     "source": "ea77eb7e",
+     "text": "**Limite de concentração:** o resgate NICE acima é especificamente a **2,7%**. Não o substituir pelos mesmos mL/kg nem pelo mesmo limite de 100 mL de uma solução a **3%** preparada localmente. Uma prescrição a 3% precisa de um protocolo pediátrico a 3% selecionado explicitamente, preparação verificada e volume prescrito; esta revisão não autoriza uma conversão automática nem liberta o controlo separado de sódio/preparação."
+    },
+    {
+     "source": "33a4dc89",
+     "text": "**Limite de recursos/condição:** a sugestão de volume da primeira hora da SSC pressupõe disponibilidade de cuidados intensivos. Sem ela, a sépsis sem hipotensão não recebe terapêutica de rotina com bólus; o choque sético com hipotensão tem a estratégia SSC separada de até 40 mL/kg com reavaliação. Os detalhes de fluidos da CAD continuam a pertencer à via de CAD pediátrica e não são promovidos por esta revisão do enquadramento. Holliday-Segar diário dividido por 24 e a aproximação horária 4/2/1 não são idênticos; não mudar silenciosamente de método numa prescrição existente."
+    }
+   ]
+  }
+ }
+}
