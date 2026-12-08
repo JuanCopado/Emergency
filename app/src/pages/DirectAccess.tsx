@@ -1,11 +1,17 @@
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
-import { searchDirect, type DirectEntry, type PopulationFilter } from '../direct-access/catalog';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { AVAILABILITIES, guideOnlyList, searchDirect, type Availability, type DirectEntry, type PopulationFilter } from '../direct-access/catalog';
 import { COVERED_LANGS, HTML_LANG, UI_PARAM, baseLang, copyFor, copyTable, coveredLang, languageLabel, type Copy, type CoveredLang } from '../direct-access/copy';
+import { newToken, readToken, recall, remember, type Choice } from '../direct-access/transientSearch';
 import guideLanguageCopy from '../clinical-guides/guideLanguageCopy.json';
 
 const MAX_RESULTS = 30;
+/**
+ * Navigation state carried to a guide and back (C22): only an opaque token. The free-text query and the explicit language
+ * choice stay in the transient in-memory store (see transientSearch.ts), never in the URL or browser history.
+ */
+export type DirectAccessReturnState = { directAccess: string; ui: CoveredLang; directAccessToken: string };
 
 /**
  * Direct access by condition, syndrome or symptom (#209). It only navigates to plans, guides and procedure sheets
@@ -14,12 +20,15 @@ const MAX_RESULTS = 30;
  */
 export default function DirectAccess({ plansAvailable = import.meta.env.DEV }: { plansAvailable?: boolean }) {
   const { i18n } = useTranslation();
+  const location = useLocation();
   const active = baseLang(i18n.resolvedLanguage ?? i18n.language);
   // A choice made under an uncovered locale belongs to that locale: switching to another uncovered locale asks again.
-  const [chosen, setChosen] = useState<{ locale: string; lang: CoveredLang } | null>(null);
+  // An explicit choice returns with the user from a guide (history state), restored only for the same uncovered locale.
+  const [token] = useState(() => readToken(location.state) ?? newToken());
+  const [chosen, setChosen] = useState<Choice | null>(() => recall(token)?.choice ?? null);
   const lang = coveredLang(active) ?? (chosen?.locale === active ? chosen.lang : null);
   if (!lang) return <LanguageChoice active={active} onChoose={choice => setChosen({ locale: active, lang: choice })} onSwitch={code => void i18n.changeLanguage(code)} />;
-  return <DirectAccessBody lang={lang} fallbackFrom={coveredLang(active) ? null : active} plansAvailable={plansAvailable} onReset={() => setChosen(null)} />;
+  return <DirectAccessBody lang={lang} fallbackFrom={coveredLang(active) ? null : active} choice={coveredLang(active) ? null : chosen} token={token} plansAvailable={plansAvailable} onReset={() => setChosen(null)} />;
 }
 
 function LanguageChoice({ active, onChoose, onSwitch }: { active: string; onChoose: (lang: CoveredLang) => void; onSwitch: (code: string) => void }) {
@@ -41,15 +50,33 @@ function LanguageChoice({ active, onChoose, onSwitch }: { active: string; onChoo
   </div>;
 }
 
-function DirectAccessBody({ lang, fallbackFrom, plansAvailable, onReset }: { lang: CoveredLang; fallbackFrom: string | null; plansAvailable: boolean; onReset: () => void }) {
+function DirectAccessBody({ lang, fallbackFrom, choice, token, plansAvailable, onReset }: { lang: CoveredLang; fallbackFrom: string | null; choice: Choice | null; token: string; plansAvailable: boolean; onReset: () => void }) {
   const t = copyFor(lang);
   const uid = useId();
-  const [query, setQuery] = useState('');
-  const [population, setPopulation] = useState<PopulationFilter>('todos');
-  const results = useMemo(() => searchDirect(query, population), [query, population]);
-  const shown = results.slice(0, MAX_RESULTS);
+  const location = useLocation();
+  // Query and filters are local state (immediate input). Only the two closed filters are mirrored into the URL; the free-text
+  // query lives in transient memory under an opaque token, so returning from a guide (link or browser back) restores it.
+  const [params, setParams] = useSearchParams();
+  const [query, setQuery] = useState(() => recall(token)?.query ?? '');
+  const [population, setPopulation] = useState<PopulationFilter>(() => (['todos', 'adulto', 'pediatrico'] as const).find(value => value === params.get('pop')) ?? 'todos');
+  const [availability, setAvailability] = useState<Availability>(() => AVAILABILITIES.find(value => value === params.get('disp')) ?? 'todo');
+  useEffect(() => {
+    const next = new URLSearchParams();
+    if (population !== 'todos') next.set('pop', population);
+    if (availability !== 'todo') next.set('disp', availability);
+    remember(token, { query, choice });
+    const current = (location.state as { directAccessToken?: unknown } | null)?.directAccessToken;
+    if (next.toString() === params.toString() && current === token) return;
+    setParams(next, { replace: true, state: { directAccessToken: token } });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, population, availability, choice, token]);
   const short = query.trim().length < 2;
-  const status = short ? t('statusShort') : results.length === 0 ? t('statusNone') : results.length > MAX_RESULTS
+  const browsing = short && availability === 'guia';
+  const results = useMemo(() => browsing ? guideOnlyList(population, lang) : searchDirect(query, population, undefined, availability),
+    [browsing, query, population, availability, lang]);
+  const shown = browsing ? results : results.slice(0, MAX_RESULTS);
+  const back: DirectAccessReturnState = { directAccess: `${location.pathname}${location.search}`, ui: lang, directAccessToken: token };
+  const status = browsing ? t('browseGuideOnly', { count: results.length }) : short ? t('statusShort') : results.length === 0 ? t('statusNone') : results.length > MAX_RESULTS
     ? t('statusTruncated', { count: results.length, shown: MAX_RESULTS }) : results.length === 1 ? t('statusOne') : t('statusMany', { count: results.length });
   return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="direct-access" lang={HTML_LANG[lang]} data-lang={lang}>
     {fallbackFrom && <p role="note" className="rounded-xl border border-border p-3 text-sm" data-testid="direct-access-language-fallback">
@@ -71,25 +98,40 @@ function DirectAccessBody({ lang, fallbackFrom, plansAvailable, onReset }: { lan
           <input type="radio" name={`${uid}-pop`} value={value} checked={population === value} onChange={() => setPopulation(value)} />
           {value === 'todos' ? t('popAll') : value === 'adulto' ? t('popAdult') : t('popPaediatric')}</label>)}
       </fieldset>
+      <fieldset className="flex flex-wrap items-center gap-3" data-testid="direct-access-availability"><legend className="mb-1 text-sm font-semibold">{t('availability')}</legend>
+        {AVAILABILITIES.map((value: Availability) => <label key={value} className="flex min-h-11 items-center gap-2">
+          <input type="radio" name={`${uid}-disp`} value={value} checked={availability === value} onChange={() => setAvailability(value)}
+            data-testid={`direct-access-availability-${value}`} />
+          {value === 'plan' && !plansAvailable ? t('avail_plan_catalog') : t(`avail_${value}`)}</label>)}
+      </fieldset>
       <p role="status" aria-live="polite" className="text-sm text-muted" data-testid="direct-access-status">{status}</p>
     </section>
-    {!short && results.length === 0 && <section className="card space-y-2 p-4" data-testid="direct-access-empty">
+    {!short && !browsing && results.length === 0 && <section className="card space-y-2 p-4" data-testid="direct-access-empty">
       <p>{t('emptyBody')}</p>
       <p><Link to="/guides" className="underline">{t('emptyGuides')}</Link> · <Link to="/clinical-note" className="underline">{t('emptyHistory')}</Link></p>
     </section>}
     <ul className="space-y-3" aria-label={t('results')} data-testid="direct-access-results">
       {shown.map(entry => <li key={`${entry.type}-${entry.id}`} className="card space-y-1 p-4" data-type={entry.type} data-id={entry.id}>
-        <ResultBody entry={entry} lang={lang} t={t} plansAvailable={plansAvailable} carryChoice={fallbackFrom !== null} />
+        <ResultBody entry={entry} lang={lang} t={t} plansAvailable={plansAvailable} carryChoice={fallbackFrom !== null} back={back} />
       </li>)}
     </ul>
   </div>;
 }
 
-function ResultBody({ entry, lang, t, plansAvailable, carryChoice }: { entry: DirectEntry; lang: CoveredLang; t: Copy; plansAvailable: boolean; carryChoice: boolean }) {
+/** Visible availability badge: a full interactive plan versus a guide without one. Never inferred beyond the plan catalogue. */
+function AvailabilityBadge({ entry, value, t, plansAvailable }: { entry: DirectEntry; value: 'plan' | 'guia'; t: Copy; plansAvailable: boolean }) {
+  // Production: the plan exists in the catalogue but its viewer is not shipped, so availability is never claimed.
+  const label = value === 'plan' && !plansAvailable ? t('avail_plan_catalog') : t(`avail_${value}`);
+  return <p className={`w-fit rounded-full border px-2 py-0.5 text-xs font-semibold ${value === 'plan' ? 'border-primary' : 'border-warn'}`}
+    data-testid={`direct-availability-${entry.type}-${entry.id}`} data-availability={value}>{label}</p>;
+}
+
+function ResultBody({ entry, lang, t, plansAvailable, carryChoice, back }: { entry: DirectEntry; lang: CoveredLang; t: Copy; plansAvailable: boolean; carryChoice: boolean; back: DirectAccessReturnState }) {
   // Plan and procedure titles are clinical source content in Spanish: shown untranslated and tagged as such.
   const sourceLang = lang === 'es' ? undefined : 'es';
   if (entry.type === 'plan') return <>
     <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('planCategory')} · {t(`pop_${entry.population}`)}</p>
+    <AvailabilityBadge entry={entry} value="plan" t={t} plansAvailable={plansAvailable} />
     {plansAvailable
       ? <Link to={`/treatment-plans?plan=${encodeURIComponent(entry.id)}${carryChoice ? `&${UI_PARAM}=${lang}` : ''}`} lang={sourceLang} className="text-lg font-bold underline" data-testid={`direct-plan-${entry.id}`}>{entry.title}</Link>
       : <p lang={sourceLang} className="text-lg font-bold" data-testid={`direct-plan-${entry.id}`}>{entry.title}</p>}
@@ -98,13 +140,15 @@ function ResultBody({ entry, lang, t, plansAvailable, carryChoice }: { entry: Di
     <p className="text-sm text-muted">{t('planHistoryBlock')}</p>
     {!plansAvailable && <p className="text-sm font-semibold" role="note" data-testid={`direct-plan-unavailable-${entry.id}`}>{t('planUnavailable')}</p>}
     {entry.moduleId
-      ? <p className="text-sm"><Link to={`/guides/${entry.moduleId}`} className="underline">{t('relatedGuide')}</Link></p>
+      ? <p className="text-sm"><Link to={`/guides/${entry.moduleId}`} state={back} className="underline">{t('relatedGuide')}</Link></p>
       : <p className="text-sm text-muted">{t('noModule')}</p>}
   </>;
   if (entry.type === 'guide') return <>
     <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t(`kind_${entry.kind}`)} · {t(`pop_${entry.population}`)} · {t(`review_${entry.reviewStatus}`)}</p>
-    <Link to={`/guides/${entry.id}`} className="text-lg font-bold underline" data-testid={`direct-guide-${entry.id}`}>{entry.titles[lang]}</Link>
+    <AvailabilityBadge entry={entry} value={entry.planKeys.length === 0 ? 'guia' : 'plan'} t={t} plansAvailable={plansAvailable} />
+    <Link to={`/guides/${entry.id}`} state={back} className="text-lg font-bold underline" data-testid={`direct-guide-${entry.id}`}>{entry.titles[lang]}</Link>
     <p className="text-sm">{entry.planKeys.length === 0 ? t('guideOnly') : entry.planKeys.length === 1 ? t('guidePlansOne') : t('guidePlansMany', { count: entry.planKeys.length })}</p>
+    {entry.planKeys.length === 0 && <p className="text-sm text-muted" data-testid={`direct-guide-only-note-${entry.id}`}>{t('guideOnlyNote')}</p>}
   </>;
   return <>
     <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('procedureCategory')} · <span lang={sourceLang}>{entry.family}</span></p>

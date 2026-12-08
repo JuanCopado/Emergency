@@ -145,6 +145,7 @@ describe('#209 i18n · safety states in the active language', () => {
     type('sepsis');
     for (const lang of ['en', 'pt', 'zh', 'es']) {
       await act(async () => { await i18n.changeLanguage(lang); });
+      // The free-text query stays out of the URL (C22): the route survives the change.
       expect(screen.getByTestId('where').textContent).toBe('/direct-access');
       expect(screen.getByTestId('hc-probe').textContent).toBe('SYNTHETIC_FREE_HISTORY');
       expect(screen.queryByTestId('plan-case-bar')).toBeNull();
