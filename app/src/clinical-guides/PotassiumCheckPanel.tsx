@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { languageEntry } from '../i18n';
 import type { CanonicalGuide } from './canonical';
-import { canonicalBlocks, guideLanguageState, translationCatalog } from './guideLanguage';
+import { canonicalBlocks, guideLanguageState, translationCatalog, useTranslationCatalog } from './guideLanguage';
 import { InlineSource } from './InlineSource';
 import copyTable from './potassiumCheckCopy.json';
 import protocol from './hypokalaemiaProtocol.json';
@@ -48,6 +48,7 @@ function branchBlocks(guide: CanonicalGuide, lang: string, indices: number[], so
 
 /** Issue #209 · K check: critical alert and complete algorithm without forms; interval optional; orders stay blocked (CLINICALLY_PENDING). */
 export function PotassiumCheck({ guide, lang, sourceLanguage }: { guide: CanonicalGuide; lang: string; sourceLanguage?: string }) {
+  useTranslationCatalog();
   const population = potassiumPopulation(guide.id);
   const [value, setValue] = useState('');
   const [unit, setUnit] = useState<PotassiumUnit>('mmol/L');

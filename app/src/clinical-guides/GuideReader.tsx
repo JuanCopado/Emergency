@@ -17,10 +17,11 @@ import { Sedation } from './StudyMap';
 import { InlineSource } from './InlineSource';
 import { ActiveLanguageTreatment } from './ActiveLanguageTreatment';
 import { PotassiumCheck } from './PotassiumCheckPanel';
-import { guideLanguageState } from './guideLanguage';
+import { guideLanguageState, useTranslationCatalog } from './guideLanguage';
 
 import {ShockEnergy} from './ShockEnergy';
 export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;lang:string;hideEnergy?:boolean}) {
+  useTranslationCatalog();
   const priorities=guide.id==='anticoagulation-reversal'?<ReversalPriority lang={lang}/>:<PediatricPriorities id={guide.id} lang={lang}/>;
   const energy=!hideEnergy&&<ShockEnergy id={guide.id} lang={lang}/>;
   const reviewCopy=guideReview(guide.id,lang);
