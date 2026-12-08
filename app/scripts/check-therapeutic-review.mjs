@@ -98,6 +98,7 @@ async function confirmAndReview(page) {
 async function prepareCase(page, { age, unit, weight, moduleId, label }) {
   await page.goto(`${baseUrl}/clinical-note`);
   await page.getByTestId('clinical-note-workspace').waitFor();
+  await page.getByTestId('note-tab-history').click();
   await page.getByRole('combobox', { name: 'Unidad de edad', exact: true }).selectOption(unit);
   await page.getByLabel('Edad', { exact: true }).fill(age);
   await page.getByLabel('Motivo de consulta', { exact: true }).fill('Evaluación sintética de QA sin paciente real.');

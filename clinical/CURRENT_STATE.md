@@ -1,3 +1,17 @@
+05/12 · Segunda entrega P1 sobre 3be00f5. Revisión por acción de los 18 planes de adulto y transferencia a nota, alta profesional y PDF/DOCX con el receptor de Claude Code. Una revisión obsoleta bloquea la exportación. [Alcance y comprobaciones](qa/ADULT_PLAN_ACTION_REVIEW_P1_20261205.md). CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+05/12 · Candidato P1 de planes integrales sobre c7577d15. Guardas PR211–214, acciones diagnósticas y de seguimiento de los 18 perfiles y lectura local de hechos de historia desde el plan. La revisión y el exportador de la nota mantienen su titular y circuito. Alcance y pendientes en clinical/qa/ADULT_PLAN_EPISODE_P1_20261205.md. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+05/12 · MED-PLAN-FREQUENT-20261205 v1: ampliación candidata de6 a18 planes conjuntos del adulto; doce proyecciones de módulos existentes con dosis atribuidas y una revisión del caso. [Alcance y diferencias](references/adult-frequent-plans-20261205.md). Aceptaciones anteriores conservadas; contenido nuevo PENDING_OWNER_ACCEPTANCE. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
+
+05/12 · MED-PLAN-FOUR-20261205 v1: el propietario acepta explícitamente los cuatro planes TEP/NAC grave/bradicardia/ictus y sus variantes/límites como contenido candidato, y autoriza continuar evaluación local sin despliegue. [Respuesta](references/owner-acceptance-four-plans-20261205.json). Dosis/modelo y fuentes factuales sin cambios; no autorización por caso ni liberación asistencial. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
+
+05/12 · MED-PLAN-FOUR-20261205 v1: cuatro planes iniciales conjuntos TEP/NAC grave/bradicardia/ictus para simulación local, dosis por variante y revisión única con invalidación al editar. [Alcance, discrepancias y fuentes](references/adult-four-plans-20261205.md). PENDING_OWNER_ACCEPTANCE; aceptación sepsis/EAP conservada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
+
+05/12 · MED-PLAN-SEPSIS-EAP-20261205 v1: el propietario acepta explícitamente las propuestas iniciales y límites como contenido candidato y autoriza continuar evaluación local, sin despliegue. [Respuesta](references/owner-acceptance-sepsis-eap-20261205.json). Dosis/modelo y fuentes factuales sin cambios; no autorización por caso ni promoción asistencial. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
+
+05/12 · Candidato aislado de planes iniciales conjuntos sepsis/EAP: selección por foco, función renal y fenotipo, dosis/preparación y revisión única de simulación. Variante y límites en [referencia](references/adult-treatment-plans-20261205.md); fuentes/localizadores en app/src/treatment-plans/acuteEvidence.json. MED-PLAN-SEPSIS-EAP-20261205 PENDING_OWNER_ACCEPTANCE; no cambio de módulos ni admisiones. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
+
 30/11 · Seis adaptadores INTL-06 residuales incorporados sobre PR155; validador INTL-01–07: 0 hallazgos, 11/11 hashes locales y 0/11 admisiones. Once expedientes Gemini conservados como autorrevisión; CAP, TEP/TVP, teléfonos y otros bloqueos clínicos permanecen. [Recibo](qa/INTL06_RESIDUAL_RECEIPT_20261130.md). CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
 
 30/11 · Consolidación PR152–154 en rama aislada: resolvedores de cuatro decisiones aprobadas conectados al evaluador de revisión donde procede; índice v6 y candidatos v5 como fuente única, seis hallazgos INTL-06 retenidos en tres perfiles. Sin admisión ni runtime. [Recibo](qa/PR152_154_CONSOLIDATION_20261130.md). CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.

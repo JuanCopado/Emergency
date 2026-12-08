@@ -94,6 +94,10 @@ export const ANALYTES: readonly Analyte[] = [
   { key: 'k', label: 'K', names: ['k', 'potasio', 'potassio'], units: { 'mmol/l': [1.5, 9], 'meq/l': [1.5, 9] }, display: { 'mmol/l': 'mmol/L', 'meq/l': 'mEq/L' } },
   { key: 'cl', label: 'Cl', names: ['cl', 'cloro'], units: { 'mmol/l': [60, 140], 'meq/l': [60, 140] }, display: { 'mmol/l': 'mmol/L', 'meq/l': 'mEq/L' } },
   { key: 'creat', label: 'Creatinina', names: ['creatinina', 'creat', 'cr'], units: { 'mg/dl': [0.1, 25], 'µmol/l': [10, 2000] }, display: { 'mg/dl': 'mg/dL', 'µmol/l': 'µmol/L' } },
+  // HC-CLS-03: creatinine clearance as written (mL/min). An indexed eGFR (mL/min/1,73 m²) is not this analyte and is
+  // never converted into it; nothing is calculated from it here.
+  { key: 'clcr', label: 'ClCr (aclaramiento de creatinina)', names: ['clcr', 'cl cr', 'crcl', 'aclaramiento de creatinina', 'depuracion de creatinina', 'clearance de creatinina', 'depuracao de creatinina', 'creatinine clearance'],
+    units: { 'ml/min': [1, 250] }, display: { 'ml/min': 'mL/min' } },
   { key: 'urea', label: 'Urea', names: ['urea', 'ureia'], units: { 'mg/dl': [3, 400], 'mmol/l': [1, 70] }, display: { 'mg/dl': 'mg/dL', 'mmol/l': 'mmol/L' } },
   { key: 'glu', label: 'Glucosa', names: ['glucosa', 'glucemia', 'glucemia capilar', 'glu', 'glicose', 'glicemia', 'glicemia capilar'], units: { 'mg/dl': [10, 1500], 'mmol/l': [1, 80] },
     display: { 'mg/dl': 'mg/dL', 'mmol/l': 'mmol/L' } },

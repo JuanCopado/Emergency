@@ -1,3 +1,6 @@
+import {createCandidateExportBridge} from '../treatment-plans/candidatePlanExport';
+import {episodePlanDocumentsCurrent} from '../treatment-plans/episodePlanDocuments';
+import {EpisodePlanInNote,EpisodePlanDocumentsStatus} from '../treatment-plans/EpisodePlanConnection';
 import QuickPlan from './QuickPlan';
 import type { LangCode } from '../i18n';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -23,19 +26,24 @@ import { applyFlowProposal, applyReviewedTestNote, flowRequestSnapshot, isCurren
 import FreeTextWorkspace from '../clinical-note/FreeTextWorkspace';
 import FinalTextExportNotice from '../clinical-note/FinalTextExportNotice';
 import FinalPlanTransferPanel from '../clinical-note/FinalPlanTransferPanel';
-import { appendProposalCollections, createPlanTransfer, FINAL_EVOLUTION_SOURCE, getFinalPlanText, PROPOSAL_EVOLUTION_SOURCE, planTransferMatches, readFinalDocumentFields, rewriteFinalDocumentFields, snapshotFinalCollections, undoFinalDocumentFields, undoPlanTransfer, type PlanTransferState } from '../clinical-note/finalDocument';
+import { appendProposalCollections, createPlanTransfer, FINAL_EVOLUTION_SOURCE, getFinalPlanText, PROPOSAL_EVOLUTION_SOURCE, planTransferMatches, readFinalDocumentFields, rewriteFinalDocumentFields, snapshotFinalCollections, undoFinalDocumentFields, undoPlanTransfer, type FinalDocumentCollections, type PlanTransferState } from '../clinical-note/finalDocument';
 import IntegrationPanel from '../clinical-note/IntegrationPanel';
+import { useIntegrationCopy } from '../clinical-note/integrationCopy';
 import ClinicalHistoryWorkspace from '../clinical-note/history/ClinicalHistoryWorkspace';
+import EpisodeHistoryProjection, { useEpisodeHistory } from '../clinical-note/history/EpisodeHistoryProjection';
+import { reviewHash } from '../clinical-note/history/contract';
+import { addedLines, addendumConflicts, reviewedLineIndices } from '../clinical-note/history/addendumReview';
+import { HC_SECTIONS } from '../clinical-note/history/clinicalHistory';
 import { TEXT_WORKSPACE_COPY, useTextWorkspaceCopy } from '../clinical-note/textWorkspaceCopy';
 import { NOTE_FIELDS, planApplication, planFinalUndo, snapshotWorkspaceFields, type FinalNoteField, type FinalNoteValues, type NoteField, type WorkspaceSection } from '../clinical-note/textStructuring';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
 import { buildDischargeReportDraft } from '../clinical-note/dischargeDraft';
 import DischargeTemplates, { PLACEHOLDER, type InsertedLine } from '../clinical-note/DischargeTemplates';
 import { hasTherapeuticReceipt, THERAPEUTIC_SECTION_KEYS, therapyContextSnapshot, therapyReviewSnapshot, therapySourceSnapshot } from '../clinical-note/therapeuticReview';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { connectionErrorMessage, effectiveCategoryLabel, excludedContainer, kindSourceMessage, mediaPrivacyMessages, mediaQualityMessages, reviewMessage, uploadError } from '../clinical-note/imageReview';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { ClinicalNoteDraftScope, useClinicalNoteDraft, useNoteDraftField, type NoteTab, type McdtCard } from '../clinical-note/draft';
+import { ClinicalNoteDraftScope, useClinicalNoteDraft, useFinalSourceChanged, useNoteDraftField, type NoteTab, type McdtCard } from '../clinical-note/draft';
 import { useTranslation } from 'react-i18next';
 import {
   acceptClinicalUpload,
@@ -45,6 +53,7 @@ import {
   type ExportDocument,
   interpretClinicalUpload,
   preflightClinicalNote,
+  attestHistoryReview,
   prepareClinicalUpload,
   getTherapyCatalog,
   generateTherapeuticFlow,
@@ -138,6 +147,19 @@ const noteLanguages: Record<LangCode, ClinicalNotePayload['language']> = {
   pt: 'pt-PT', es: 'es-ES', en: 'en', zh: 'zh',
 };
 type PreviewRequest = { revision: number; snapshot: string };
+// UX-PR220-01: wording of the collapsed classical note tools under the single episode history entry.
+const CLASSIC_ENTRY_COPY = {
+  es: { title: 'Nota clásica (opcional): documentos, OCR y extracción a los apartados', intro: 'La entrada del episodio es la historia clínica de arriba. Estas herramientas rellenan los apartados de la nota clásica y no modifican esa historia.' },
+  pt: { title: 'Nota clássica (opcional): documentos, OCR e extração para as secções', intro: 'A entrada do episódio é a história clínica acima. Estas ferramentas preenchem as secções da nota clássica e não alteram essa história.' },
+  en: { title: 'Classical note (optional): documents, OCR and extraction into sections', intro: 'The episode entry is the clinical history above. These tools fill the classical note sections and do not change that history.' },
+  zh: { title: '经典病历（可选）：文档、OCR 与分栏提取', intro: '本次就诊的主入口是上方的临床病史。这些工具仅填充经典病历分栏，不会修改上方病史。' },
+} as const;
+
+/** Lines of the newer history document that were not in the one the report came from (shown, never applied). */
+function historyChanges(before:string,after:string):string[]{
+  const old=new Set(before.split('\n').map(line=>line.trim()).filter(Boolean));
+  return after.split('\n').map(line=>line.trim()).filter(line=>line&&!old.has(line));
+}
 
 export default function ClinicalNote(){
   return <ClinicalNoteDraftScope><ClinicalNoteEditor /></ClinicalNoteDraftScope>;
@@ -154,6 +176,10 @@ function ClinicalNoteEditor(){
  // Output language of the note is its own choice; by default it follows the interface language.
  const noteLanguage = outputLanguage!=='ui' ? outputLanguage : (noteLanguages[i18n.resolvedLanguage as LangCode] ?? 'en');
  const [tab,setTab]=useNoteDraftField('tab');
+ const [advancedTextOpen,setAdvancedTextOpen]=useState(false);
+ // UX-PR220-01: classical note tools start collapsed unless this episode already uses them.
+ const [classicEntryOpen,setClassicEntryOpen]=useState(()=>draftSession.draft.integration.docs.length>0||draftSession.draft.integration.manual.length>0);
+ const classicEntryCopy=CLASSIC_ENTRY_COPY[(i18n.resolvedLanguage??'es').startsWith('pt')?'pt':(i18n.resolvedLanguage??'es').startsWith('en')?'en':(i18n.resolvedLanguage??'es').startsWith('zh')?'zh':'es'];
  const workspaceRoot=useRef<HTMLDivElement>(null);
  const finalReviewRequested=useRef(false);
  const finalPlanReviewRequested=useRef(false);
@@ -175,7 +201,10 @@ function ClinicalNoteEditor(){
    }
    if(tab!=='text'||!finalReviewRequested.current) return;
    finalReviewRequested.current=false;
-   workspaceRoot.current?.querySelector<HTMLTextAreaElement>('[data-testid="free-text-final"]')?.focus();
+   const editor=workspaceRoot.current?.querySelector<HTMLTextAreaElement>('[data-testid="free-text-final"]');
+   const details=editor?.closest('details');
+   if(details) details.open=true;
+   editor?.focus();
  },[tab]);
  const [searchParams,setSearchParams]=useSearchParams();
  // Deep link from the home (?tab=mcdt): opens the requested tab once, only for known tabs.
@@ -196,7 +225,9 @@ function ClinicalNoteEditor(){
    if([...searchParams.keys()].some(key=>key!=='tab')){const tab=searchParams.get('tab');setSearchParams(tab?{tab}:{},{replace:true});}
  },[]); // eslint-disable-line react-hooks/exhaustive-deps
  const workspaceCopy=useTextWorkspaceCopy();
+ const integrationCopy=useIntegrationCopy();
  const [workspaceText]=useNoteDraftField('workspaceText'); const [workspaceFinal]=useNoteDraftField('workspaceFinal');
+ const finalSourceChanged=useFinalSourceChanged();
  const [workspacePlanTransfer,setWorkspacePlanTransfer]=useNoteDraftField('workspacePlanTransfer');
  const [workspaceCollectionsUndo,setWorkspaceCollectionsUndo]=useNoteDraftField('workspaceCollectionsUndo');
  const [,setWorkspaceUndo]=useNoteDraftField('workspaceUndo');
@@ -297,6 +328,27 @@ function ClinicalNoteEditor(){
  },[tab,therapyCatalogRequested]);
  const [mcdt,setMcdt]=useNoteDraftField('mcdt'); const [privacyAck,setPrivacyAck]=useNoteDraftField('privacyAck');
  const [discharge,setDischarge]=useNoteDraftField('discharge');
+ const [hcReport,setHcReport]=useNoteDraftField('hcReport');
+ const episodeHistory=useEpisodeHistory();
+ const episodeHistoryValue=episodeHistory?.history;
+ const historyHash=useMemo(()=>episodeHistoryValue?reviewHash(episodeHistoryValue):null,[episodeHistoryValue]);
+ // Work 07/12: a report taken from the history is current only for the reviewed version it came from.
+ const hcReportLinked=Boolean(episodeHistory&&hcReport&&discharge.report.trim());
+ const hcReportCurrent=hcReportLinked&&episodeHistory?.review==='reviewed'&&hcReport?.version===episodeHistory.history.version&&hcReport?.hash===historyHash;
+ // Work 07/12 (2e6fbe9c): no global confirmation; text appended after the history is kept by «Usar como informe», an edit
+ // inside the history text keeps export blocked until the clinician redoes the report.
+ const hcReportStale:'inserted'|'appended'|'edited'|null=hcReportLinked&&!hcReportCurrent?(discharge.report===hcReport?.text?'inserted':discharge.report.startsWith(hcReport?.text??'\u0000')?'appended':'edited'):null;
+ // Work 07/12 (d8bbf696): text appended against an older history and kept by «Usar como informe» may contradict the new
+ // facts. It is never altered; it blocks export until the clinician reviews it specifically or removes it from the report.
+ const hcReportTail=hcReport&&discharge.report.startsWith(hcReport.text)?discharge.report.slice(hcReport.text.length):null;
+ const hcAddendumLines=hcReportCurrent&&hcReport?addedLines(discharge.report,hcReport.text):[];
+ // Work 07/12 (70721ee4): the review is bound to the exact report text and history version/hash; any later edit asks again,
+ // and the alert always shows the current text, never a stale snapshot.
+ const hcAddendumReviewed=Boolean(hcReport?.addendum?.reviewed&&hcReport.addendum.reviewed.report===discharge.report&&hcReport.addendum.reviewed.version===hcReport.version&&hcReport.addendum.reviewed.hash===hcReport.hash);
+ const hcAddendumPending=hcReportCurrent&&hcReport?.addendum&&!(hcReportTail!==null&&!hcReportTail.trim())&&!hcAddendumReviewed?{...hcReport.addendum,text:hcAddendumLines.join('\n')}:null;
+ // A line the clinician added that states a reconciled-away critical value without labelling it blocks export by itself:
+ // the clinician corrects it or labels it as not current. Nothing is corrected automatically.
+ const hcAddendumConflicts=hcReportCurrent&&episodeHistory?addendumConflicts(hcAddendumLines,episodeHistory.history.reconciliation,discharge.report,hcReport?.text):[];
  const [draftKind,setDraftKind]=useNoteDraftField('draftKind'); const [draftName,setDraftName]=useNoteDraftField('draftName');
  const [draftOfficial,setDraftOfficial]=useNoteDraftField('draftOfficial'); const [draftAi,setDraftAi]=useNoteDraftField('draftAi');
  const [uploadName,setUploadName]=useNoteDraftField('uploadName'); const [apiBusy,setApiBusy]=useState(false);
@@ -328,7 +380,23 @@ function ClinicalNoteEditor(){
  const busy=apiBusy||diagnosticBusy||therapyBusy!==null;
  const numericStop=Boolean(age.trim()) && (numberOrNull(age)===null || (numberOrNull(age) ?? 0)<0);
  const assessmentLanguageChanged=Boolean(assessment&&assessmentLanguage!==noteLanguage);
- const baseExportBlocked=numericStop||privacyStop||!privacyAck||!clinicianReviewed||pending>0||busy||assessmentLanguageChanged;
+ const hcReconOpen=episodeHistory?Object.values(episodeHistory.history.reconciliation).filter(field=>field.needsReview).length:0;
+ // HC-EXPORT-SERVER (Work retest C1): once the report is the reviewed history with no open reconciliation and no pending or
+ // conflicting addendum, the server attests that exact text, the history version/hash and the text appended after it. Any
+ // later edit changes the request and needs a new attestation, which is only requested in this same reviewed state.
+ const hcAttestKey=hcReportCurrent&&hcReport&&!hcAddendumPending&&hcAddendumConflicts.length===0&&hcReconOpen===0
+   ?JSON.stringify({reviewed_text:hcReport.text,version:hcReport.version,hash:hcReport.hash,report:discharge.report}):null;
+ const [hcAttestation,setHcAttestation]=useState<{key:string;token:string}|null>(null);
+ useEffect(()=>{
+   if(!hcAttestKey) return;
+   let current=true;
+   attestHistoryReview(JSON.parse(hcAttestKey)).then(result=>{
+     if(current&&active.current&&typeof result?.attestation==='string') setHcAttestation({key:hcAttestKey,token:result.attestation});
+   }).catch(()=>{});
+   return()=>{current=false;};
+ },[hcAttestKey]);
+ const hcAttestationToken=hcAttestation&&hcAttestation.key===hcAttestKey?hcAttestation.token:null;
+ const baseExportBlocked=hcReconOpen>0||Boolean(hcReportStale)||Boolean(hcAddendumPending)||hcAddendumConflicts.length>0||numericStop||privacyStop||!privacyAck||!clinicianReviewed||pending>0||busy||assessmentLanguageChanged||Boolean(hcAttestKey&&!hcAttestationToken);
  const weightNumber=numberOrNull(therapyWeight);
  const therapyWeightInvalid=Boolean(therapyWeight.trim())&&(weightNumber===null||weightNumber<=0);
  const therapyContext:TherapyContext={weight_kg:weightNumber,allergies_reviewed:therapyAllergiesReviewed};
@@ -336,7 +404,12 @@ function ClinicalNoteEditor(){
  const therapyCaseCurrent=therapyCaseSnapshot!==null&&therapyGeneratedContext===therapyCaseSnapshot;
  const therapyReviewValid=Boolean(therapyCaseCurrent&&hasTherapeuticReceipt(therapeuticReview)&&therapyValidatedSnapshot===therapyReviewSnapshot(buildNote()));
  const therapyRequired=Boolean(therapeuticPlan||plan.trim()||assessment?.treatment_suggestions.length);
- const exportBlocked=baseExportBlocked||(therapyRequired&&!therapyReviewValid);
+ const linkedPlanPending=Boolean(draftSession.draft.adultPlanReview)&&!episodePlanDocumentsCurrent(draftSession.draft);
+ const canPrepareLinkedExport=Boolean(!therapeuticPlan&&episodePlanDocumentsCurrent(draftSession.draft)&&!finalSourceChanged);
+ const exportBlocked=baseExportBlocked||linkedPlanPending||(therapyRequired&&!therapyReviewValid&&!canPrepareLinkedExport);
+ const linkedExportBridge=useRef(createCandidateExportBridge());
+ const linkedRevisionRef=useRef(draftSession.draft.adultPlanRevision);linkedRevisionRef.current=draftSession.draft.adultPlanRevision;
+ const linkedReviewRef=useRef(draftSession.draft.adultPlanReview);linkedReviewRef.current=draftSession.draft.adultPlanReview;
  const canSuggestTherapy=Boolean(age.trim()&&!numericStop&&!therapyWeightInvalid&&!privacyStop&&privacyAck&&!busy);
  const canValidateTherapy=Boolean(therapeuticPlan&&therapyCaseCurrent&&!privacyStop&&!numericStop&&!therapyWeightInvalid&&
    THERAPEUTIC_SECTION_KEYS.every(key=>therapeuticPlan.sections[key].trim())&&
@@ -351,6 +424,7 @@ function ClinicalNoteEditor(){
  const finalCurrent:FinalNoteValues={...noteFields,...workspaceCollections,
    plan:therapeuticPlan?(finalPlanTransferred?finalPlanSource.plan:''):plan,
    evolution:finalPlanTransferred?finalPlanSource.evolution.join('\n'):workspaceCollections.evolution};
+ function reviewFinalText(){finalReviewRequested.current=true;setAdvancedTextOpen(true);setTab('text');}
  function reviewStructuredPlan(){finalPlanReviewRequested.current=true;setTab('plan');}
 
  function clearTherapyReview(){
@@ -367,11 +441,13 @@ function ClinicalNoteEditor(){
    setClinicianReviewed(false);
  }
 
- function applyWorkspace(next:Record<NoteField,string>,changed:NoteField[]){
+ function applyWorkspace(next:Record<NoteField,string>,changed:NoteField[],collections?:FinalDocumentCollections){
    const setters:Record<NoteField,(value:string)=>void>={chief:setChief,hpi:setHpi,pmh:setPmh,meds:setMeds,allergies:setAllergies,exam:setExam,problems:setProblems,plan:setPlan};
    const applicable=changed.filter(field=>field!=='plan'||!therapeuticPlan);
    applicable.forEach(field=>setters[field](next[field]));
-   if(applicable.length) touch();
+   if(collections && collections.reports!==reports) setReports(collections.reports);
+   if(collections && collections.timeline!==timeline) setTimeline(collections.timeline);
+   if(applicable.length||collections) touch();
  }
  function applyProposalWorkspace(sections:WorkspaceSection[]){
    const basic=planApplication(sections.filter(section=>section.field!=='tests'&&section.field!=='evolution'),noteFields);
@@ -381,10 +457,7 @@ function ClinicalNoteEditor(){
    if(changed.length||collections.changed.length){
      setWorkspaceUndo({action:'proposal',fields:snapshotWorkspaceFields(noteFields,basic.next,changed)});
      setWorkspaceCollectionsUndo(snapshotFinalCollections(before,collections.next,collections.changed));
-     applyWorkspace(basic.next,changed);
-     if(collections.changed.includes('tests')) setReports(collections.next.reports);
-     if(collections.changed.includes('evolution')) setTimeline(collections.next.timeline);
-     if(!changed.length) touch();
+     applyWorkspace(basic.next,changed,collections.changed.length?collections.next:undefined);
    }
    return {
      appliedIds:[...basic.appliedIds,...collections.appliedIds],
@@ -418,12 +491,47 @@ function ClinicalNoteEditor(){
  }
  // Discharge documents are written after the plan: they need a new note review but do not change the clinical case.
  function touchDischarge(){setClinicianReviewed(false);}
- // The integrated report only fills an EMPTY professional report: an existing one is never overwritten.
- function useIntegratedReport(text:string):'added'|'exists'{
-   if(discharge.report.trim()) return 'exists';
-   setDischarge(current=>({...current,report:text}));
+ // Work 07/12 (70721ee4): explicit, clinician-initiated label after a line the clinician added; the statement itself is kept verbatim.
+ // Work 07/12 (391f94f7): the label is inserted right after the stale value it resolves (`at`, an offset in the trimmed line),
+ // so it cannot be read as a label for another field of the same line. The clinician's words are kept as written.
+ // Gemini 07/12 (DUP-07): with `row` (the conflict's position among the non-empty report lines) the label goes on that exact
+ // copy; a copy with the same text that is not in conflict is left untouched.
+ function labelAddendumLine(line:string,at:number,label:string,row?:number){
+   if(!hcReport) return;
+   const historyText=hcReport.text;
+   setDischarge(current=>{
+     const lines=current.report.split('\n');
+     // Work 07/12 (retest 2c9eae94): the line is found among the positions addendumConflicts reviewed (ordered diff),
+     // never by excluding every string present in the history, so a repeated or moved history line can be labelled.
+     const rows:number[]=[];lines.forEach((item,position)=>{if(item.trim())rows.push(position);});
+     const reviewed=reviewedLineIndices(current.report,historyText);
+     const index=row!==undefined?(reviewed.includes(row)&&lines[rows[row]??-1]?.trim()===line?rows[row]!:-1):reviewed.map(position=>rows[position]??-1).find(position=>position>=0&&lines[position]?.trim()===line)??-1;
+     if(index<0) return current;
+     const raw=lines[index]??'';
+     const offset=raw.indexOf(line)+at;
+     lines[index]=`${raw.slice(0,offset)} ${label}${raw.slice(offset)}`;
+     return {...current,report:lines.join('\n')};
+   });
    touchDischarge();
-   return 'added';
+ }
+ // The integrated report only fills an EMPTY professional report: an existing one is never overwritten. Work 07/12: a report
+ // taken from the history is replaced by a newer reviewed version; text the clinician APPENDED after it is kept verbatim at the
+ // end. A report edited inside the history text, or written by hand, is never overwritten.
+ function useIntegratedReport(text:string,source?:{version:string;hash:string}):'added'|'updated'|'updatedKept'|'exists'{
+   const appended=source&&hcReport&&discharge.report.trim()&&discharge.report.startsWith(hcReport.text)?discharge.report.slice(hcReport.text.length):null;
+   if(discharge.report.trim()&&appended===null) return 'exists';
+   if(appended!==null&&hcReport?.version===source?.version&&hcReport?.hash===source?.hash&&hcReport?.text===text) return 'exists';
+   setDischarge(current=>({...current,report:text+(appended??'')}));
+   // Work 07/12 (d8bbf696): kept text written against the previous history is flagged with the lines that changed since.
+   const previous=hcReport;
+   const keptAddendum=appended&&appended.trim()&&previous?{
+     text:appended.replace(/^\n+/,''),
+     fromVersion:previous.addendum?.fromVersion??previous.version,
+     changes:[...new Set([...(previous.addendum?.changes??[]),...historyChanges(previous.text,text)])].slice(0,12),
+   }:null;
+   setHcReport(source?{...source,text,addendum:keptAddendum}:null);
+   touchDischarge();
+   return appended===null?'added':appended?'updatedKept':'updated';
  }
  function touch(){
    noteRevision.current+=1;
@@ -469,6 +577,10 @@ function ClinicalNoteEditor(){
      assessment:baseAssessment,
      ...(therapeuticPlan?{therapeutic_plan:therapeuticPlan}:{}),
      ...(therapeuticReview?{therapeutic_review:therapeuticReview}:{}),
+     // HC-EXPORT-SERVER: the same clinical-history gate the interface applies, for the server to check again before export.
+     ...(episodeHistory||hcReport?{history_review:{schema:'hc-review/1',reconciliation_open:hcReconOpen,linked:hcReportLinked,reviewed:Boolean(hcReportCurrent),
+       reviewed_text:hcReportLinked&&hcReport?hcReport.text:null,addendum_pending:Boolean(hcAddendumPending),addendum_conflicts:hcAddendumConflicts.length,
+       version:hcReportLinked&&hcReport?hcReport.version:null,hash:hcReportLinked&&hcReport?hcReport.hash:null,attestation:hcAttestationToken}}:{}),
      clinician_validation:{
        reviewed:clinicianReviewed,reviewer_role:clinicianReviewed?'treating_clinician':null,
        reviewed_at:clinicianReviewed?new Date().toISOString():null,
@@ -500,7 +612,7 @@ function ClinicalNoteEditor(){
  }
  function transferFinalPlan(field:keyof TherapeuticSections){
    // Keep the previous destination recoverable until its explicit selective undo.
-   if(!therapeuticPlan||!finalPlanText||busy||workspacePlanTransfer) return;
+   if(!therapeuticPlan||!finalPlanText||finalSourceChanged||busy||workspacePlanTransfer) return;
    const transfer=createPlanTransfer(therapeuticPlan,field,finalPlanText);
    setTherapeuticPlan(transfer.plan);
    setWorkspacePlanTransfer(transfer.receipt);
@@ -898,18 +1010,21 @@ function ClinicalNoteEditor(){
    const revision=noteRevision.current;
    const planCourseTransfer=finalPlanTransferred&&workspacePlanTransfer&&finalPlanSource.evolution.length&&format!=='json'&&part!=='patient'
      ? {field:workspacePlanTransfer.field,source_text:workspacePlanTransfer.sourceText,evolution:finalPlanSource.evolution} : undefined;
-   const isCurrent=()=>active.current&&revision===noteRevision.current;
+   const linkedRevision=linkedRevisionRef.current,linkedReview=linkedReviewRef.current;
+   const isCurrent=()=>active.current&&revision===noteRevision.current&&linkedRevision===linkedRevisionRef.current&&linkedReview===linkedReviewRef.current;
    setApiError('');setApiBusy(true);
    try{
-     const note=buildNote(true);
+     let note=buildNote(true);
+     if(canPrepareLinkedExport&&!therapyReviewValid){note=await linkedExportBridge.current.prepare(note,draftSession.draft,workspaceCopy.labels);if(!isCurrent())return;}
      const preflight=await preflightClinicalNote(note);
      if(!isCurrent()) return;
-     if(preflight.blocked){revokeTherapyAuthorization();setApiError(preflight.findings.map(x=>x.message).join(' · '));return;}
+     if(preflight.blocked){linkedExportBridge.current.clear();revokeTherapyAuthorization();setApiError(preflight.findings.map(x=>x.message).join(' · '));return;}
      const out=await exportClinicalNote(note,format,part,planCourseTransfer);
      if(!isCurrent()) return;
      downloadBlob(out.filename,out.blob);
    }catch(e){
      if(isCurrent()){
+       linkedExportBridge.current.clear();
        // A server rejection can revoke a previously valid source/receipt after a
        // backend restart or source change. Network failures do not claim that.
        if(e instanceof ClinicalApiResponseError&&((e.status>=400&&e.status<500)||/THERAPY_|RECEIPT|SOURCE/i.test(e.code??''))) revokeTherapyAuthorization();
@@ -924,21 +1039,43 @@ function ClinicalNoteEditor(){
    [PROPOSAL_EVOLUTION_SOURCE,workspaceCopy.proposalEvolutionSource],
    [FINAL_EVOLUTION_SOURCE,workspaceCopy.finalLabel],
  ]);
+ function timelineSourceLabel(source:string){
+   if(!source.startsWith('integration:')) return workspaceEvolutionSources.get(source)??source;
+   const [,docId]=source.split(':',2);
+   if(docId==='manual') return integrationCopy.manualChip;
+   return draftSession.draft.integration.docs.find(doc=>doc.id===docId)?.name.trim()||integrationCopy.notDocumented;
+ }
  function tabLabel(id:NoteTab,label:string){
-   if(id==='text') return workspaceCopy.tab;
+   if(id==='text') return integrationCopy.quickEntry.title;
    if(id==='plan') return therapyCopy.navigationTreatment;
    return ui(label);
  }
 
  const content=<>
-   {tab==='text'&&<div className="space-y-4"><ClinicalHistoryWorkspace onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/><FreeTextWorkspace current={noteFields} finalCurrent={finalCurrent} onApply={applyWorkspace} onApplyProposal={applyProposalWorkspace} onApplyFinal={applyFinalWorkspace} onUndoWorkspace={undoWorkspace} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/><IntegrationPanel current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/></div>}
+   {tab==='text'&&<div className="space-y-4">
+    {import.meta.env.DEV&&<EpisodePlanInNote/>}
+    <ClinicalHistoryWorkspace onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/>
+    {/* UX-PR220-01: the episode history above is the single free-text entry. The classical note tools (documents, OCR and
+        extraction into the note fields) stay available but collapsed and subordinate, so no second free-text box competes with it. */}
+    <details className={card} data-testid="note-classic-entry" open={classicEntryOpen} onToggle={event=>setClassicEntryOpen(event.currentTarget.open)}>
+      <summary className="min-h-11 cursor-pointer py-3 font-semibold">{classicEntryCopy.title}</summary>
+      <p className="mb-3 text-sm text-muted">{classicEntryCopy.intro}</p>
+      <IntegrationPanel quickEntry current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onDraftChange={touchDischarge} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/>
+    </details>
+    <details className={card} data-testid="note-advanced-text" open={advancedTextOpen} onToggle={event=>setAdvancedTextOpen(event.currentTarget.open)}>
+      <summary className="min-h-11 cursor-pointer py-3 font-semibold">{integrationCopy.quickEntry.advanced}</summary>
+      <FreeTextWorkspace sharedSource current={noteFields} finalCurrent={finalCurrent} onApply={applyWorkspace} onApplyProposal={applyProposalWorkspace} onApplyFinal={applyFinalWorkspace} onUndoWorkspace={undoWorkspace} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onGoExport={()=>setTab('export')} hasIdentifier={hasLocalIdentifierLabel}/>
+    </details>
+   </div>}
    {tab==='history'&&<section className={card}><h2 className="text-lg font-bold">{ui("História clínica")}</h2><div className="mt-4 grid gap-4">
+    <EpisodeHistoryProjection sections={['identification','chief','hpi','background','allergies_meds']} onOpenHistory={()=>setTab('text')}/>
     <label><span className="label">{ui("Motivo de consulta")}</span><textarea className="input min-h-20" value={chief} onChange={e=>{setChief(e.target.value);touch()}}/></label>
     <label><span className="label">{ui("História da doença atual")}</span><textarea className="input min-h-32" value={hpi} onChange={e=>{setHpi(e.target.value);touch()}}/></label>
     <div className="grid gap-4 md:grid-cols-3"><label><span className="label">{ui("Antecedentes · um por linha")}</span><textarea className="input min-h-24" value={pmh} onChange={e=>{setPmh(e.target.value);touch()}}/></label><label><span className="label">{ui("Medicação habitual · um por linha")}</span><textarea className="input min-h-24" value={meds} onChange={e=>{setMeds(e.target.value);touch()}}/></label><label><span className="label">{ui("Alergias · uma por linha")}</span><textarea className="input min-h-24" value={allergies} onChange={e=>{setAllergies(e.target.value);touch()}} placeholder={ui("Fármaco + reação; ou desconhecido")}/></label></div>
    </div></section>}
 
    {tab==='exam'&&<section className="space-y-4">
+    <EpisodeHistoryProjection sections={['exam']} onOpenHistory={()=>setTab('text')}/>
     <div className={card}><h2 className="text-lg font-bold">{ui("Constantes seriadas")}</h2><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {([['time',ui("Hora")],['bp',ui("TA")],['hr',ui("FC")],['rr',ui("FR")],['spo2','SpO₂'],['oxygen',ui("O₂ / dispositivo")],['temp',ui("T °C")],['gcs','GCS']] as const).map(([key,label])=><label key={key}><span className="label">{label}</span><input className="input" value={vitalDraft[key]} onChange={e=>setVitalDraft(v=>({...v,[key]:e.target.value}))}/></label>)}
     </div><button className="btn-primary mt-3" onClick={addVital}>{ui("Adicionar constantes")}</button>
@@ -948,6 +1085,7 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='mcdt'&&<section className="space-y-4">
+    <EpisodeHistoryProjection sections={['tests']} onOpenHistory={()=>setTab('text')}/>
 
     <FastCalculationsPanel calculations={fastCalcs} onRemove={item=>{forgetCalculation(item.source,item.id);setFastCalcs(recallCalculations());}}/>
     <TestsCalculationPanel reports={reports} selected={testsSelected} onSelect={report=>void prepareTests(report)} calculator={testsCalculator}
@@ -992,7 +1130,7 @@ function ClinicalNoteEditor(){
     })}
    </section>}
 
-   {tab==='problems'&&<section className={card}><h2 className="text-lg font-bold">{ui("Problemas")}</h2><p className="mt-1 text-sm text-muted">{ui("Lista numerada editável: ativo · a melhorar · resolvido · por esclarecer.")}</p><textarea className="input mt-4 min-h-56" aria-label={ui("Problemas")} value={problems} onChange={e=>{setProblems(e.target.value);touch()}} placeholder={ui("1. [ativo] …\n2. [por esclarecer] …")}/>{assessment?.active_problems.length? <div className="mt-4 rounded-xl border border-border p-3"><p className="text-xs font-bold uppercase text-muted">{ui("Problemas sugeridos pelo motor · requer revisão")}</p><ul className="mt-2 space-y-1 text-sm">{assessment.active_problems.map((x,i)=><li key={i}>• {x}</li>)}</ul></div>:null}</section>}
+   {tab==='problems'&&<section className={card}><h2 className="text-lg font-bold">{ui("Problemas")}</h2><p className="mt-1 text-sm text-muted">{ui("Lista numerada editável: ativo · a melhorar · resolvido · por esclarecer.")}</p><div className="mt-3"><EpisodeHistoryProjection sections={['assessment','plan']} onOpenHistory={()=>setTab('text')}/></div><textarea className="input mt-4 min-h-56" aria-label={ui("Problemas")} value={problems} onChange={e=>{setProblems(e.target.value);touch()}} placeholder={ui("1. [ativo] …\n2. [por esclarecer] …")}/>{assessment?.active_problems.length? <div className="mt-4 rounded-xl border border-border p-3"><p className="text-xs font-bold uppercase text-muted">{ui("Problemas sugeridos pelo motor · requer revisão")}</p><ul className="mt-2 space-y-1 text-sm">{assessment.active_problems.map((x,i)=><li key={i}>• {x}</li>)}</ul></div>:null}</section>}
 
    {tab==='diagnostic'&&<section className="space-y-4">
     <div className={card}><div className="flex flex-wrap items-center gap-3"><div><h2 className="text-lg font-bold">{ui("Apoio diagnóstico")}</h2><p className="text-sm text-muted">{ui("Executado apenas sobre dados aceites e após preflight de privacidade.")}</p></div><button className="btn-primary ms-auto" disabled={busy||privacyStop||numericStop} onClick={()=>void runDiagnostic()}>{busy?ui("A processar…"):ui("Atualizar apoio diagnóstico")}</button></div>{diagnosticStale&&assessment&&<p className="mt-3 text-sm font-semibold text-warn">{ui("Os dados mudaram desde a última análise; resultado marcado como desatualizado.")}</p>}</div>
@@ -1024,7 +1162,7 @@ function ClinicalNoteEditor(){
 
    {tab==='plan'&&<section className="space-y-4">
     {import.meta.env.DEV && (chief.trim()||hpi.trim()) && <QuickPlan key={JSON.stringify([chief,hpi,age,ageUnit,therapyWeight,meds,allergies])} text={[chief,hpi,age?age+(ageUnit==='years'?' años':' meses'):'',therapyWeight?therapyWeight+' kg':'',meds,allergies].join(' ')} lang={i18n.resolvedLanguage??'es'}/>}
-    {therapeuticPlan&&(finalPlanText||workspacePlanTransfer)&&<FinalPlanTransferPanel text={finalPlanText} ignoredFields={finalPlanSource.ignoredFields} sectionLabels={workspaceCopy.labels} state={structuredPlanTransferState} copy={workspaceCopy} labels={therapyCopy} current={therapeuticPlan.sections} busy={busy} canUndo={Boolean(workspacePlanTransfer)} transferredTarget={workspacePlanTransfer?.field??null} onApply={transferFinalPlan} onUndo={undoFinalPlan}/>}
+    {therapeuticPlan&&(finalPlanText||workspacePlanTransfer)&&<FinalPlanTransferPanel text={finalPlanText} ignoredFields={finalPlanSource.ignoredFields} sectionLabels={workspaceCopy.labels} state={structuredPlanTransferState} copy={workspaceCopy} labels={therapyCopy} current={therapeuticPlan.sections} busy={busy} canUndo={Boolean(workspacePlanTransfer)} transferredTarget={workspacePlanTransfer?.field??null} onReviewSource={finalSourceChanged ? reviewFinalText : undefined} onApply={transferFinalPlan} onUndo={undoFinalPlan}/>}
     <MedicationReviewCard allergies={allergies} meds={meds} plan={therapeuticPlan ? THERAPEUTIC_SECTION_KEYS.map(key => therapeuticPlan.sections[key]).join('\n\n') : plan} planState={!therapeuticPlan?'free':!therapyCaseCurrent?'stale':therapyReviewValid?'structured_reviewed':'structured_pending'}/>
     {!flowQuery.trim()&&problems.trim()!==''&&<div className={card} data-testid="diagnosis-to-treatment"><p className="text-sm text-muted">{ui('Los problemas activos que escribió están disponibles para el tratamiento. Se copian solo si usted lo indica y puede editarlos.')}</p><button type="button" className="btn-ghost mt-2 min-h-[44px]" onClick={()=>changeFlowQuery((problems.trim().split(/\r?\n/)[0]??'').slice(0,400))}>{ui('Usar el primer problema activo como consulta de tratamiento')}</button></div>}
     <TherapeuticPlanPanel
@@ -1058,24 +1196,28 @@ function ClinicalNoteEditor(){
    </section>}
 
    {tab==='discharge'&&<section className={card} data-testid="discharge-editor"><h2 className="text-lg font-bold">{ui('Informe de alta')}</h2>
+    <EpisodePlanDocumentsStatus/>
     <p className="mt-2 text-sm text-muted">{ui('Documentación profesional de esta nota. Las instrucciones para el paciente se revisan aparte; el módulo pediátrico existente está disponible como herramienta independiente.')}</p>
     <Link className="btn-ghost mt-2 inline-flex" to="/pediatrics">{ui('Abrir módulo pediátrico ambulatorio')}</Link>
     <p className="mt-2 text-sm text-muted">{ui('Revise el destino, el tratamiento y las instrucciones para este paciente. No se generan recomendaciones automáticamente.')}</p>
-    <p className="mt-2 text-sm font-semibold" role="note" data-testid="discharge-no-promotion">{ui('El tratamiento del episodio no se traslada automáticamente al alta. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.')}</p>
+    <p className="mt-2 text-sm font-semibold" role="note" data-testid="discharge-no-promotion">{ui('El plan revisado se incorpora al informe como propuesta del episodio, sin acreditar administración. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.')}</p>
     <DischargeTemplates moduleId={therapeuticPlan?.diagnosis.module_id??null} onInsert={insertDischargeLines}/>
     <div className="mt-4 grid gap-3">{([
       ['report','Informe de alta'],['instructions','Instrucciones para el paciente'],
       ['treatment','Tratamiento al alta'],['followUp','Seguimiento'],['warningSigns','Signos de alarma'],
-    ] as const).map(([key,label])=><label key={key}><span className="label">{ui(label)}</span><textarea className="input min-h-24" value={discharge[key]} onChange={event=>{setDischarge(current=>({...current,[key]:event.target.value}));touchDischarge()}}/></label>)}</div>
+    ] as const).map(([key,label])=><label key={key}><span className="label">{ui(label)}</span><textarea className="input min-h-24" value={discharge[key]} onChange={event=>{setDischarge(current=>({...current,[key]:event.target.value}));if(key==='report'&&!event.target.value.trim())setHcReport(null);touchDischarge()}}/></label>)}</div>
     <button className="btn-ghost mt-4" disabled={!clinicianReviewed} onClick={()=>{setDischarge(current=>({...current,report:current.report||buildDischargeReportDraft({chief,hpi,pmh,allergies,chronicMedications:meds,exam,problems,episodeTreatment:therapeuticPlan&&therapyReviewValid?THERAPEUTIC_SECTION_KEYS.filter(key=>key!=='disposition').map(key=>({title:therapyCopy[key],text:therapeuticPlan.sections[key]})):[],planDisposition:therapeuticPlan&&therapyReviewValid?therapeuticPlan.sections.disposition:'',reviewedTests:[...(testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[]),...fastCalcs.map(fastCalculationLine)],reassessments:reassessments.map(entry=>formatReassessmentLine(entry,reassessmentLabels(reassessmentCopy)))},{chief:ui('Motivo de consulta'),hpi:ui('Enfermedad actual'),pmh:ui('Antecedentes'),allergies:ui('Alergias'),chronicMedications:ui('Medicación crónica'),exam:ui('Exploración'),problems:ui('Problemas activos'),episodeTreatment:ui('Tratamiento durante el episodio (no se traslada al alta)'),planDisposition:ui('Destino y seguimiento del plan validado (revise antes de usarlo en el alta)'),reviewedTests:ui('Resultados revisados de TESTS (cálculos sobre datos revisados)'),reassessments:reassessmentCopy.title})}));touchDischarge()}}>{ui('Copiar datos revisados de la nota')}</button>
     <button className="btn-primary ms-2 mt-4" onClick={()=>setTab('export')}>{ui('Revisar y exportar')}</button>
    </section>}
    {tab==='export'&&<section className={card}><h2 className="text-lg font-bold">{ui("Revisão e exportação")}</h2>
-    <FinalTextExportNotice current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} finalCurrent={finalCurrent} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onReview={()=>{finalReviewRequested.current=true;setTab('text')}}/>
+    <div className="mt-3"><EpisodeHistoryProjection sections={HC_SECTIONS} testId="hc-projection-export" notInExport={!hcReportCurrent} staleReport={hcReportStale} pendingAddendum={hcAddendumPending} addendumConflicts={hcAddendumConflicts} onAckAddendum={()=>setHcReport(current=>current?.addendum?{...current,addendum:{...current.addendum,reviewed:{report:discharge.report,version:current.version,hash:current.hash}}}:current)} onLabelConflict={labelAddendumLine} onOpenHistory={()=>setTab('text')}/></div>
+    <FinalTextExportNotice current={{chief,hpi,pmh,meds,allergies,exam,problems,plan}} finalCurrent={finalCurrent} structuredPlanActive={Boolean(therapeuticPlan)} structuredPlanTransferState={structuredPlanTransferState} onReviewStructuredPlan={reviewStructuredPlan} onReview={reviewFinalText}/>
     <div className="mt-4 grid gap-2 text-sm">
     <label className="flex items-center gap-2"><input type="checkbox" checked={privacyAck} onChange={e=>changePrivacy(e.target.checked)}/>{ui("Identificadores diretos removidos; texto livre, metadados e privacidade revistos.")}</label>
     <label className="flex items-center gap-2"><input type="checkbox" checked={clinicianReviewed} onChange={e=>{setClinicianReviewed(e.target.checked);noteRevision.current+=1;}}/>{ui("Médico reviu e valida o conteúdo clínico atual.")}</label>
-    {therapyRequired&&!therapyReviewValid&&<div role="status" className="rounded-xl border border-danger p-3 text-danger"><p>{therapyCopy.reviewNeeded}</p><button type="button" className="btn-ghost mt-2" onClick={()=>setTab('plan')}>{therapyCopy.reviewPlan}</button></div>}
+    {linkedPlanPending&&<div role="alert">El tratamiento vinculado cambió: vuelve a revisar y validar el plan completo antes de exportar.</div>}
+    {canPrepareLinkedExport&&<p role="note">El plan conjunto y sus fuentes se incluirán tras las comprobaciones de revisión médica y privacidad de esta versión.</p>}
+    {therapyRequired&&!therapyReviewValid&&!canPrepareLinkedExport&&<div role="status" className="rounded-xl border border-danger p-3 text-danger"><p>{therapyCopy.reviewNeeded}</p><button type="button" className="btn-ghost mt-2" onClick={()=>setTab('plan')}>{therapyCopy.reviewPlan}</button></div>}
     <p>{pending===0?ui("✓ Sem cartões MCDT pendentes"):ui("STOP: {{count}} MCDT pendente(s) de aceitar/editar/rejeitar.", {count:pending})}</p>
     {assessmentLanguageChanged&&<p className="text-warn">{ui("O idioma mudou; atualize o apoio diagnóstico antes de exportar.")}</p>}
     {diagnosticStale&&assessment&&!assessmentLanguageChanged&&<p className="text-warn">{ui("A análise diagnóstica está desatualizada; pode exportar apenas se o médico aceitar explicitamente o estado atual.")}</p>}
@@ -1085,12 +1227,19 @@ function ClinicalNoteEditor(){
       <span className="text-sm">{ui('Informe profesional')}</span>
       <button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-docx" aria-label={`${ui('Informe profesional')} · Word (.docx)`} onClick={()=>void doExport('docx','professional')}>Word (.docx)</button>
       <button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-pdf" onClick={()=>void doExport('pdf','professional')}>{ui('PDF de la nota y el informe')}</button>
+      {discharge.report.trim()&&<button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-report-docx" onClick={()=>void doExport('docx','professional-report')}>Word solo del informe</button>}
       {discharge.report.trim()&&<button disabled={exportBlocked} className="btn-ghost" data-testid="export-professional-report-pdf" aria-describedby="professional-report-pdf-scope" onClick={()=>void doExport('pdf','professional-report')}>{ui('PDF solo del informe')}</button>}
      </div>
      {discharge.report.trim()&&<p id="professional-report-pdf-scope" className="text-xs text-muted">{ui('Incluye el texto revisado del informe. Para incluir los campos de la nota, elija el PDF de la nota y el informe.')}</p>}
      <div className="flex flex-wrap items-center gap-2"><span className="text-sm">{ui('Instrucciones para el paciente (documento aparte)')}</span><button disabled={exportBlocked||!discharge.instructions.trim()||patientPlaceholders} className="btn-ghost" data-testid="export-patient-docx" aria-label={`${ui('Instrucciones para el paciente (documento aparte)')} · Word (.docx)`} onClick={()=>void doExport('docx','patient')}>Word (.docx)</button><button disabled={exportBlocked||!discharge.instructions.trim()||patientPlaceholders} className="btn-ghost" data-testid="export-patient-pdf" aria-label={`${ui('Instrucciones para el paciente (documento aparte)')} · PDF`} onClick={()=>void doExport('pdf','patient')}>PDF</button></div>
      <p className="text-xs text-muted">{ui('El documento del paciente contiene solo el texto que usted escribió en Alta; no se genera ningún contenido clínico.')}</p>{patientPlaceholders&&<p role="alert" className="text-xs font-semibold text-danger" data-testid="patient-placeholders">{ui('Hay textos entre corchetes [ ] sin completar en el documento del paciente: complételos o elimínelos para exportarlo.')}</p>}{!discharge.instructions.trim()&&<p className="text-xs text-muted" data-testid="patient-document-hint">{ui('Escriba las instrucciones en Alta para habilitar el documento del paciente.')}</p>}</div>{exportBlocked&&<p role="status" className="mt-3 text-sm font-semibold text-danger">{ui("Exportação bloqueada até cumprir privacidade, revisão médica e resolução dos MCDT pendentes.")}</p>}</section>}
  </>;
+
+ const encounterFields=<div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-2"><label><span className="label">{ui("Idade")}</span><input aria-label={ui("Idade")} className="input" inputMode="decimal" lang="en" aria-invalid={numericStop || undefined} aria-describedby="note-number-policy" value={age} onChange={e=>{setAge(e.target.value);touch()}} placeholder={ageUnit==='years'?therapyCopy.years:therapyCopy.months}/></label><label><span className="label">{therapyCopy.ageUnit}</span><select className="input" value={ageUnit} onChange={e=>{setAgeUnit(e.target.value as 'years'|'months');setAge('');touch();}}><option value="years">{therapyCopy.years}</option><option value="months">{therapyCopy.months}</option></select></label></div>
+      <label><span className="label">{ui("Sexo")}</span><select aria-label={ui("Sexo")} className="input" value={sex} onChange={e=>{setSex(e.target.value as ClinicalNotePayload['encounter']['sex']);touch()}}><option value="unknown">{ui("Não registado")}</option><option value="female">{ui("Feminino")}</option><option value="male">{ui("Masculino")}</option><option value="intersex">{ui("Intersexo")}</option></select></label>
+      <label><span className="label">{ui("Origem / transferência")}</span><input data-testid="note-origin" aria-label={ui("Origem")} className="input" value={origin} onChange={e=>{setOrigin(e.target.value);touch()}} placeholder={ui("Sem identificadores diretos")}/></label>
+ </div>;
 
  return <div ref={workspaceRoot} className="space-y-4" data-testid="clinical-note-workspace">
    <section className={card}>
@@ -1121,12 +1270,10 @@ function ClinicalNoteEditor(){
       <p className="mt-1 text-xs text-muted">{t('noteLanguage.help')}</p>
       <p className="mt-2 text-sm text-muted">{t('noteDraft.memoryOnly')}</p>
       <p className="mt-1 text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
+      {tab==='text'&&encounterFields}
+      <div className="mt-3"><EpisodeHistoryProjection sections={['identification']} testId="hc-projection-details"/></div>
     </details>
-    <div className="mt-4 grid gap-3 sm:grid-cols-3">
-      <div className="grid grid-cols-2 gap-2"><label><span className="label">{ui("Idade")}</span><input aria-label={ui("Idade")} className="input" inputMode="decimal" lang="en" aria-invalid={numericStop || undefined} aria-describedby="note-number-policy" value={age} onChange={e=>{setAge(e.target.value);touch()}} placeholder={ageUnit==='years'?therapyCopy.years:therapyCopy.months}/></label><label><span className="label">{therapyCopy.ageUnit}</span><select className="input" value={ageUnit} onChange={e=>{setAgeUnit(e.target.value as 'years'|'months');setAge('');touch();}}><option value="years">{therapyCopy.years}</option><option value="months">{therapyCopy.months}</option></select></label></div>
-      <label><span className="label">{ui("Sexo")}</span><select aria-label={ui("Sexo")} className="input" value={sex} onChange={e=>{setSex(e.target.value as ClinicalNotePayload['encounter']['sex']);touch()}}><option value="unknown">{ui("Não registado")}</option><option value="female">{ui("Feminino")}</option><option value="male">{ui("Masculino")}</option><option value="intersex">{ui("Intersexo")}</option></select></label>
-      <label><span className="label">{ui("Origem / transferência")}</span><input data-testid="note-origin" aria-label={ui("Origem")} className="input" value={origin} onChange={e=>{setOrigin(e.target.value);touch()}} placeholder={ui("Sem identificadores diretos")}/></label>
-    </div>
+    {tab!=='text'&&encounterFields}
    </section>
 
    {numericStop&&<p role="alert" className="text-danger">{ui('{{label}}: introduce un número finito con punto decimal.', {label:ui('Idade')})}</p>}
@@ -1142,8 +1289,9 @@ function ClinicalNoteEditor(){
      <aside className={`${card} h-fit lg:sticky lg:top-24`} aria-label={ui("Timeline clínica")}>
        <div className="flex items-center gap-2"><h2 className="font-bold">{ui("Timeline")}</h2><span className="chip ms-auto">{timeline.length}</span></div>
        <div className="mt-4 space-y-3 border-s border-border ps-4">
-         {timelineItems.length?timelineItems.map((x,i)=><div key={i} className="relative text-sm"><span className="absolute -start-[21px] top-1.5 h-2 w-2 rounded-full bg-primary"/>{x.time_label&&<p className="text-xs font-semibold text-muted">{x.time_label}</p>}<p className="whitespace-pre-wrap break-words">{x.event}</p>{x.source&&<p className="mt-1 break-all text-[11px] text-muted">{ui("Proveniência:")} {workspaceEvolutionSources.get(x.source)??x.source}</p>}</div>):<p className="text-sm text-muted">{ui("Sem eventos aceites ainda.")}</p>}
+         {timelineItems.length?timelineItems.map((x,i)=><div key={i} className="relative text-sm"><span className="absolute -start-[21px] top-1.5 h-2 w-2 rounded-full bg-primary"/>{x.time_label&&<p className="text-xs font-semibold text-muted">{x.time_label}</p>}<p className="whitespace-pre-wrap break-words">{x.event}</p>{x.source&&<p className="mt-1 text-[11px] text-muted [overflow-wrap:anywhere]">{ui("Proveniência:")} {timelineSourceLabel(x.source)}</p>}</div>):<p className="text-sm text-muted">{ui("Sem eventos aceites ainda.")}</p>}
        </div>
+       <div className="mt-4"><EpisodeHistoryProjection sections={['evolution']} testId="hc-projection-timeline" onOpenHistory={()=>setTab('text')}/></div>
      </aside>
    </div>
  </div>

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "language": "pt-PT",
+  "encounter": {
+    "encounter_id": "b322aa21-536b-4bfd-854d-b4f924781f60",
+    "age": {
+      "years": 35,
+      "months": null
+    },
+    "sex": "unknown",
+    "origin": null,
+    "transfer_status": null,
+    "functional_status": null,
+    "cognitive_status": null,
+    "living_context": null
+  },
+  "history": {
+    "chief_complaint": null,
+    "present_illness": null,
+    "past_medical_history": [],
+    "past_surgical_history": [],
+    "chronic_medications": [],
+    "medication_discrepancies": [],
+    "allergies": [],
+    "social_history": null,
+    "baseline_status": null,
+    "source_reliability": null
+  },
+  "timeline": [],
+  "exam": {
+    "vitals": [],
+    "general": null,
+    "neurologic": null,
+    "respiratory": null,
+    "cardiovascular": null,
+    "abdominal": null,
+    "skin_wounds": null,
+    "extremities": null,
+    "other": null
+  },
+  "complementary_tests": {
+    "laboratory": [],
+    "blood_gas": [],
+    "ecg": [],
+    "imaging": [],
+    "microbiology": [],
+    "other": []
+  },
+  "assessment": {
+    "problem_representation": null,
+    "active_problems": [],
+    "likely_diagnoses": [],
+    "differential_diagnoses": [],
+    "must_not_miss": [],
+    "suggested_tests": [],
+    "treatment_suggestions": [],
+    "disposition": [],
+    "reassessment": [],
+    "contradictions_to_clarify": [],
+    "limitations": []
+  },
+  "clinician_validation": {
+    "reviewed": false,
+    "reviewer_role": null,
+    "reviewed_at": null,
+    "changes_made": null
+  },
+  "privacy": {
+    "mode": "clinical_pseudonymized",
+    "direct_identifiers_removed": false,
+    "free_text_screened": false,
+    "source_metadata_checked": false,
+    "burned_in_identifiers_checked": false,
+    "export_allowed": false,
+    "privacy_notes": []
+  }
+}

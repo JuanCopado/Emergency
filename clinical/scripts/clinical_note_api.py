@@ -44,6 +44,7 @@ from clinical_note_vision_adapter import (
 import image_upload_guard
 from clinical_note_support import (
     add_report,
+    attest_history_review,
     new_note,
     require_boolean,
     require_contract,
@@ -520,8 +521,6 @@ def export_note_bytes(note, fmt, document="full", plan_course_transfer=None):
     fmt = str(fmt or "").lower()
     if document not in (*DISCHARGE_DOCUMENTS, PROFESSIONAL_REPORT_PDF):
         raise ValueError("document must be full, professional, patient or professional-report")
-    if document == PROFESSIONAL_REPORT_PDF and fmt != "pdf":
-        raise ValueError("the professional report alone is exported as PDF")
     if document != "full" and fmt not in ("docx", "pdf"):
         raise ValueError("separate discharge documents are exported as docx or pdf")
     gate = validate_for_export(note)
@@ -542,6 +541,13 @@ def export_note_bytes(note, fmt, document="full", plan_course_transfer=None):
         elif fmt == "pdf":
             export_pdf(note, out, document, plan_course_transfer)
         return out.read_bytes()
+
+
+# Routes that only pass the request payload to one function (kept out of dispatch's branch count).
+_PAYLOAD_ROUTES = {
+    "/api/clinical-note/history-review/attest": attest_history_review,
+    "/api/clinical-note/medication/preflight": lambda payload: medication_preflight(payload),
+}
 
 
 def dispatch(path, payload):
@@ -652,8 +658,8 @@ def dispatch(path, payload):
     if path == "/api/clinical-note/therapy/validate":
         from therapeutic_plan_workflow import validate
         return HTTPStatus.OK, validate(payload)
-    if path == "/api/clinical-note/medication/preflight":
-        return HTTPStatus.OK, medication_preflight(payload)
+    if path in _PAYLOAD_ROUTES:
+        return HTTPStatus.OK, _PAYLOAD_ROUTES[path](payload)
     if path == "/api/clinical-note/export":
         fmt = payload.get("format")
         document = payload.get("document", "full")

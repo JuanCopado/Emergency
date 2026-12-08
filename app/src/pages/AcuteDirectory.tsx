@@ -35,7 +35,7 @@ export default function AcuteDirectory({pt,rows,select,renderCase}:{renderCase:(
  return <section className="space-y-3" data-testid="acute-directory">
  {!root?<><input type="search" className="input" aria-label={t('Buscar cuadro o fármaco','Pesquisar quadro ou fármaco')} placeholder={t('Sepsis, politraumatismo, disnea, diazepam…','Sépsis, politraumatismo, dispneia, diazepam…')} value={query} onChange={e=>setQuery(e.target.value)}/>
  {meds.map(r=><button className={button} key={r.id} onClick={()=>select(r.id)}>{t('Pauta','Esquema')} · {r.title}</button>)}
- <div className="flex justify-between"><strong>{t('Guías','Guias')} · {q?found.length:ids.length}</strong>{!q&&<button className="underline" onClick={()=>expand(!all)}>{all?t('Frecuentes','Frequentes'):t('Ver todas','Ver todos')}</button>}</div>
+ <div className="flex items-center justify-between"><strong>{t('Guías','Guias')} · {q?found.length:ids.length}</strong>{!q&&<button className="inline-flex min-h-[44px] items-center px-2 underline" onClick={()=>expand(!all)}>{all?t('Frecuentes','Frequentes'):t('Ver todas','Ver todos')}</button>}</div>
  {!found.length&&!meds.length&&<p>{t('Sin coincidencias. Prueba otro término.','Sem resultados. Tente outro termo.')}</p>}
  <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">{found.map(id=><button className={button} data-guide={id} key={id} onClick={()=>{pick(id);open(id)}}>{title(id)}</button>)}</div></>:<>
  <button className="underline" onClick={()=>{setCase("");pick(undefined);open(undefined)}}>← {t('Volver a la búsqueda','Voltar à pesquisa')}</button>

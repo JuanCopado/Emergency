@@ -314,7 +314,7 @@
   "STOP: possível identificador direto no texto. Remova-o antes de análise/exportação.": "STOP: possível identificador direto no texto. Remova-o antes de análise/exportação.",
   "Secções da nota": "Secções da nota",
   "Timeline clínica": "Timeline clínica",
-  "Timeline": "Timeline",
+  "Timeline": "Cronologia",
   "Sem eventos aceites ainda.": "Sem eventos aceites ainda.",
   "STOP: {{count}} MCDT pendente(s) de aceitar/editar/rejeitar.": "STOP: {{count}} MCDT pendente(s) de aceitar/editar/rejeitar.",
   "1. [ativo] …\n2. [por esclarecer] …": "1. [ativo] …\n2. [por esclarecer] …",
@@ -410,6 +410,7 @@
   "Peso introducido: de {{minimum}} a {{maximum}} kg, ambos incluidos; se conservan los límites propios de cada pauta.": "Peso introduzido: de {{minimum}} a {{maximum}} kg, ambos incluídos; mantêm-se os limites próprios de cada regime.",
   "El peso debe estar entre 1 y 180 kg, ambos incluidos.": "O peso deve estar entre 1 e 180 kg, ambos incluídos.",
   "El peso no cumple los límites específicos de esta pauta.": "O peso não cumpre os limites específicos deste regime.",
+  "El plan revisado se incorpora al informe como propuesta del episodio, sin acreditar administración. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.": "O plano revisto integra o relatório como proposta para este episódio. A inclusão não comprova a administração. Uma perfusão intravenosa não se converte em tratamento domiciliário. Indique explicitamente o tratamento à alta.",
   "El tratamiento del episodio no se traslada automáticamente al alta. Una perfusión intravenosa no se convierte en tratamiento domiciliario: indique el tratamiento al alta de forma explícita.": "O tratamento do episódio não é transferido automaticamente para a alta. Uma perfusão intravenosa não se converte em tratamento domiciliário: indique o tratamento à alta de forma explícita.",
   "Documentos de alta (se exportan por separado)": "Documentos de alta (exportados em separado)",
   "Informe profesional": "Relatório profissional",
@@ -518,5 +519,10 @@
   "Se compara con una pauta estructurada desactualizada.": "Comparação com um plano estruturado desatualizado.",
   "Alerta.": "Alerta.",
   "Advertencia.": "Aviso.",
-  "Información.": "Informação."
+  "Información.": "Informação.",
+  "Alta": "Alta",
+  "Instrucciones para el paciente": "Instruções para o doente",
+  "Tratamiento al alta": "Tratamento na alta",
+  "Seguimiento": "Seguimento",
+  "Signos de alarma": "Sinais de alarme"
 }

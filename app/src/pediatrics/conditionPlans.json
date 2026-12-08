@@ -1,0 +1,1237 @@
+{
+  "source_revision": "c6fce6dccf65f669968d22aac4364911aa3b955e47718798b2165d1592b38620",
+  "clinical_status": "CLINICALLY_PENDING",
+  "runtime_allowed": false,
+  "plans": [
+    {
+      "key": "middle",
+      "label": "Otitis media aguda",
+      "slots": [
+        {
+          "key": "antibiotic",
+          "label": "Antibiótico · solo si está indicado",
+          "ids": [
+            "amoxicillin-aom",
+            "clarithromycin-aom-penicillin-allergy"
+          ],
+          "optional": true,
+          "stage": null
+        },
+        {
+          "key": "drops",
+          "label": "Analgesia ótica · alternativa si no hay antibiótico inmediato",
+          "ids": [
+            "phenazone-lidocaine-aom-pain"
+          ],
+          "optional": true,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Alivio del dolor y confort; considerar observación o antibiótico diferido cuando corresponda.",
+        "No asociar las gotas analgésicas a antibiótico inmediato ni usarlas con perforación u otorrea.",
+        "Reevaluar si empeora o no comienza a mejorar; explicar los signos de complicación y el acceso a revisión."
+      ],
+      "pain": true,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+        "https://www.nice.org.uk/guidance/ng91/chapter/Recommendations"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "external",
+      "label": "Otitis externa",
+      "slots": [
+        {
+          "key": "topical",
+          "label": "Tratamiento ótico",
+          "ids": [
+            "ciprofloxacin-aoe-ge1y-intact-tm",
+            "ciprofloxacin-dexamethasone-aoe-ge1y"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Mantener el oído seco y comprobar el estado de la membrana timpánica.",
+        "Evitar instrumentación y revisar la técnica de aplicación de gotas.",
+        "Reevaluar dolor progresivo, extensión periauricular o síntomas sistémicos."
+      ],
+      "pain": true,
+      "sources": [
+        "https://www.medicines.org.uk/emc/product/8847/smpc",
+        "https://www.medicines.org.uk/emc/product/101381/smpc"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "pain",
+      "label": "Dolor o fiebre",
+      "slots": [],
+      "care": [
+        "Tratar el malestar o dolor, no solamente la cifra de temperatura.",
+        "Ofrecer líquidos y explicar las tomas máximas y los signos de deterioro.",
+        "Los dos antitérmicos son opciones revisables; no se genera una administración simultánea ni una alternancia rutinaria."
+      ],
+      "pain": true,
+      "sources": [],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "urticaria",
+      "label": "Urticaria sin anafilaxia",
+      "slots": [
+        {
+          "key": "antihistamine",
+          "label": "Un antihistamínico adecuado a la edad",
+          "ids": [
+            "cetirizine-urticaria-6to11mo",
+            "cetirizine-urticaria-ge1y",
+            "desloratadine-allergic-rhinitis-urticaria",
+            "loratadine-allergic-rhinitis-urticaria"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Descartar anafilaxia; un antihistamínico no la sustituye ni trata su compromiso respiratorio o circulatorio.",
+        "Evitar el desencadenante identificado y revisar la posible relación con medicamentos.",
+        "Reevaluar si aparece afectación de otros órganos o persisten los síntomas."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Urticaria/",
+        "https://www.medicines.org.uk/emc/product/6510/smpc",
+        "https://www.medicines.org.uk/emc/product/13696/smpc"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "gas",
+      "label": "Faringitis estreptocócica",
+      "slots": [
+        {
+          "key": "antibiotic",
+          "label": "Un antibiótico según indicación y alergias",
+          "ids": [
+            "phenoxymethylpenicillin-gas-sore-throat",
+            "azithromycin-gas-sore-throat-immediate-beta-lactam-allergy",
+            "amoxicillin-gas-sore-throat-adherence",
+            "cefalexin-gas-sore-throat-nonimmediate-penicillin-allergy"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Confirmar la indicación del antibiótico y distinguir el tipo de alergia.",
+        "Ofrecer hidratación y alivio del dolor; comprobar que tolera la vía oral.",
+        "Reevaluar empeoramiento, dificultad respiratoria, incapacidad para beber o sospecha de complicación."
+      ],
+      "pain": true,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/sore_throat/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "cap",
+      "label": "Neumonía ambulatoria",
+      "slots": [
+        {
+          "key": "antibiotic",
+          "label": "Antibiótico oral adecuado a la hipótesis clínica",
+          "ids": [
+            "amoxicillin-cap-outpatient",
+            "clarithromycin-cap-penicillin-allergy"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Confirmar aptitud para manejo ambulatorio y tolerancia oral.",
+        "Explicar hidratación, administración y duración de la pauta escogida.",
+        "Reevaluar respuesta y consultar antes si aumenta el trabajo respiratorio o empeora el estado general."
+      ],
+      "pain": true,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+        "https://www.nice.org.uk/guidance/NG250/chapter/recommendations"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "cystitis",
+      "label": "Cistitis",
+      "slots": [
+        {
+          "key": "antibiotic",
+          "label": "Un antibiótico según función renal y contexto",
+          "ids": [
+            "nitrofurantoin-cystitis-nice-3d",
+            "nitrofurantoin-cystitis-smpc-7d",
+            "trimethoprim-cystitis-low-resistance",
+            "cefalexin-cystitis"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Obtener la muestra de orina antes del antibiótico cuando lo exige la pauta.",
+        "Mantener hidratación y revisar cultivo y sensibilidad para ajustar el tratamiento.",
+        "Reevaluar fiebre, dolor lumbar, vómitos o deterioro: no tratar pielonefritis como una cistitis simple."
+      ],
+      "pain": true,
+      "sources": [
+        "https://www.nice.org.uk/guidance/ng109",
+        "https://www.medicines.org.uk/emc/product/9953/smpc",
+        "https://www.nice.org.uk/guidance/ng109/chapter/Recommendations",
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "cellulitis",
+      "label": "Celulitis ambulatoria",
+      "slots": [
+        {
+          "key": "antibiotic",
+          "label": "Antibiótico oral",
+          "ids": [
+            "cefalexin-cellulitis"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Valorar foco, extensión y posible absceso que requiera drenaje.",
+        "Explicar cuidados locales y vigilancia de la extensión.",
+        "Reevaluar progresión, dolor desproporcionado o afectación general."
+      ],
+      "pain": true,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "impetigo",
+      "label": "Impétigo",
+      "slots": [
+        {
+          "key": "treatment",
+          "label": "Elegir tratamiento tópico u oral según extensión",
+          "ids": [
+            "cefalexin-impetigo-extensive",
+            "mupirocin-localized-impetigo"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Cuidados locales, higiene de manos y evitar compartir objetos personales.",
+        "Elegir la vía por extensión y contexto; no añadir antibióticos por duplicación de opciones.",
+        "Reevaluar extensión, fracaso o afectación sistémica."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "croup",
+      "label": "Crup ambulatorio",
+      "slots": [
+        {
+          "key": "steroid",
+          "label": "Corticoide de la pauta",
+          "ids": [
+            "dexamethasone-croup-mild-moderate"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Mantener al niño tranquilo y comprobar la respuesta y aptitud para el domicilio.",
+        "Explicar observación y signos de dificultad respiratoria.",
+        "El estridor en reposo persistente o el deterioro requieren reevaluación; este plan no es una pauta de adrenalina nebulizada."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Croup/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "influenza",
+      "label": "Gripe",
+      "slots": [
+        {
+          "key": "antiviral",
+          "label": "Antiviral · cuando se confirma su indicación",
+          "ids": [
+            "oseltamivir-influenza-ge1y",
+            "oseltamivir-influenza-lt1y"
+          ],
+          "optional": true,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Cuidados de soporte e hidratación según tolerancia.",
+        "Confirmar indicación y ventana/contexto del antiviral; no añadir antibiótico sin indicación propia.",
+        "Reevaluar dificultad respiratoria, deshidratación o empeoramiento."
+      ],
+      "pain": true,
+      "sources": [
+        "https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "acute-asthma",
+      "label": "Asma o sibilancias · plan tras valoración",
+      "slots": [
+        {
+          "key": "reliever",
+          "label": "Broncodilatador de rescate y dispositivo",
+          "ids": [
+            "salbutamol-asthma-discharge-rch"
+          ],
+          "optional": false,
+          "stage": null
+        },
+        {
+          "key": "steroid",
+          "label": "Corticoide sistémico · solo si está indicado",
+          "ids": [
+            "dexamethasone-asthma-1to11y",
+            "prednisolone-asthma-2to5y",
+            "prednisolone-asthma-6to11y",
+            "prednisolone-asthma-lt2y"
+          ],
+          "optional": true,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Revisar respuesta al broncodilatador, técnica inhalatoria y uso de cámara.",
+        "Entregar un plan de acción escrito y revisar el tratamiento preventivo existente, sin duplicarlo.",
+        "Confirmar criterios de alta; explicar empeoramiento y acceso a reevaluación."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Asthma_Inpatient_Discharge_Education/",
+        "https://ginasthma.org/2026-gina-strategy-report/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "asthma-maintenance",
+      "label": "Asma · revisión de mantenimiento",
+      "slots": [
+        {
+          "key": "controller",
+          "label": "Una estrategia de mantenimiento apropiada a edad y escalón",
+          "ids": [
+            "budesonide-formoterol-air-mart-12to17-gina2026",
+            "budesonide-formoterol-air-mart-6to11-gina2026",
+            "budesonide-formoterol-controller-6to11-step3-rch",
+            "ciclesonide-controller-6to11-step2",
+            "fluticasone-controller-6to11-step2",
+            "fluticasone-controller-preschool",
+            "montelukast-controller-6to11",
+            "montelukast-controller-preschool"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Comprobar control, adherencia, técnica y dispositivo.",
+        "Distinguir preventivo y rescate; no aplicar como tratamiento de una crisis no estabilizada.",
+        "Revisar el plan de acción y programar seguimiento."
+      ],
+      "pain": false,
+      "sources": [
+        "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf",
+        "https://www.rch.org.au/clinicalguide/guideline_index/Asthma_in_primary_school-aged_children_%286-11_years%29/",
+        "https://www.rch.org.au/clinicalguide/guideline_index/Preschool_asthma_%281-5_years%29/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "gastroenteritis",
+      "label": "Gastroenteritis · rehidratación",
+      "slots": [
+        {
+          "key": "rehydration",
+          "label": "Fase inicial · solo si hay deshidratación clínica",
+          "ids": [
+            "ors-clinical-dehydration-50mlkg4h"
+          ],
+          "optional": true,
+          "stage": "Rehidratación inicial"
+        },
+        {
+          "key": "replacement",
+          "label": "Fase posterior · tras deposición y después de rehidratar",
+          "ids": [
+            "ors-post-stool-highrisk-5mlkg"
+          ],
+          "optional": true,
+          "stage": "Reposición posterior, no simultánea a la fase inicial"
+        },
+        {
+          "key": "antiemetic",
+          "label": "Antiemético · solo si está indicado",
+          "ids": [
+            "ondansetron-gastroenteritis-initial"
+          ],
+          "optional": true,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Priorizar rehidratación oral y comprobar tolerancia; no añadir antibióticos rutinariamente.",
+        "Distinguir el volumen del ciclo inicial de la reposición posterior: no son dos dosis simultáneas.",
+        "Reevaluar tolerancia, diuresis y signos de deshidratación o deterioro; no mantener en domicilio una situación que requiere otra vía de soporte."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.nice.org.uk/guidance/cg84/chapter/Recommendations",
+        "https://www.rch.org.au/clinicalguide/guideline_index/Gastroenteritis/"
+      ],
+      "sequentialPairs": [
+        [
+          "ors-clinical-dehydration-50mlkg4h",
+          "ors-post-stool-highrisk-5mlkg"
+        ]
+      ],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "constipation",
+      "label": "Estreñimiento funcional",
+      "slots": [
+        {
+          "key": "laxative",
+          "label": "Una estrategia según mantenimiento o impactación",
+          "ids": [
+            "docusate-paediatric-constipation-ge6mo",
+            "lactulose-constipation-1mo18y",
+            "macrogol3350-electrolytes-constipation-maintenance-1to11",
+            "macrogol3350-electrolytes-disimpaction-5to11"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Descartar signos de alarma y distinguir desimpactación de mantenimiento.",
+        "Acordar hábitos, rutina de baño y seguimiento adecuados a edad y contexto.",
+        "Revisar respuesta y ajustar la estrategia; no ejecutar simultáneamente todas las alternativas del catálogo."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.medicines.org.uk/emc/product/12341/smpc",
+        "https://www.nice.org.uk/guidance/cg99/chapter/Recommendations"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "eczema",
+      "label": "Eccema",
+      "slots": [
+        {
+          "key": "skin",
+          "label": "Un tratamiento antiinflamatorio acorde con zona y potencia",
+          "ids": [
+            "hydrocortisone1-eczema-sensitive-mild",
+            "methylprednisolone-aceponate-eczema-body-moderate",
+            "mometasone-eczema-body-severe",
+            "pimecrolimus-eczema-sensitive-secondline"
+          ],
+          "optional": false,
+          "stage": null
+        },
+        {
+          "key": "infection",
+          "label": "Antibiótico · solo ante sobreinfección indicada",
+          "ids": [
+            "cefalexin-infected-eczema-bacterial"
+          ],
+          "optional": true,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Mantener cuidados cutáneos y emolientes y revisar irritantes.",
+        "Elegir potencia y zona de aplicación; no superponer las alternativas antiinflamatorias.",
+        "Reevaluar infección extensa, empeoramiento o sospecha de eccema herpético."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Eczema/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "rhinitis",
+      "label": "Rinitis alérgica",
+      "slots": [
+        {
+          "key": "treatment",
+          "label": "Una estrategia acorde con edad y respuesta",
+          "ids": [
+            "azelastine-fluticasone-nasal-ge12",
+            "desloratadine-allergic-rhinitis-urticaria",
+            "fexofenadine-allergic-rhinitis",
+            "fluticasone-propionate-nasal-allergic-rhinitis",
+            "loratadine-allergic-rhinitis-urticaria",
+            "mometasone-nasal-allergic-rhinitis"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Revisar desencadenantes y técnica de administración.",
+        "Distinguir monoterapia y escalada por respuesta insuficiente; no acumular todas las opciones.",
+        "Reevaluar control, adherencia y síntomas persistentes."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.medicines.org.uk/emc/product/101780/smpc",
+        "https://www.medicines.org.uk/emc/product/6510/smpc",
+        "https://www.medicines.org.uk/",
+        "https://www.medicines.org.uk/emc/product/845/smpc",
+        "https://www.medicines.org.uk/emc/product/13696/smpc",
+        "https://www.medicines.org.uk/emc/product/10299/smpc"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "migraine",
+      "label": "Migraña",
+      "slots": [
+        {
+          "key": "abortive",
+          "label": "Tratamiento específico · si los analgésicos simples no han sido eficaces",
+          "ids": [
+            "rizatriptan-migraine-rch"
+          ],
+          "optional": true,
+          "stage": null
+        },
+        {
+          "key": "antiemetic",
+          "label": "Antiemético · si está indicado",
+          "ids": [
+            "ondansetron-migraine-vomiting-ed"
+          ],
+          "optional": true,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Descartar signos de alarma y confirmar el contexto clínico.",
+        "Facilitar reposo, tolerancia oral e hidratación según situación.",
+        "Revisar respuesta y recurrencias; no asumir que toda cefalea es una migraña."
+      ],
+      "pain": true,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Headache/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "hsv",
+      "label": "Herpes simple mucocutáneo",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "acyclovir-hsv-mucocutaneous-standard-renal"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Confirmar que no es neonatal, diseminado, grave o con un contexto que requiere otra vía.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.medicines.org.uk/emc/product/2450/smpc"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "varicella",
+      "label": "Varicela con indicación antiviral",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "acyclovir-varicella-standard-renal"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Confirmar el riesgo/indicación del antiviral y vigilar complicaciones.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.cdc.gov/chickenpox/hcp/clinical-guidance/index.html"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "pinworm",
+      "label": "Oxiuriasis",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "albendazole-pinworm-ge2y",
+            "mebendazole-pinworm-ge2y",
+            "pyrantel-pinworm-ge2y"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Acompañar la pauta con higiene familiar y revisar las instrucciones de repetición de la ficha.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "ascariasis",
+      "label": "Ascariasis",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "albendazole-ascariasis-ge2y"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Confirmar indicación y edad; revisar higiene y prevención de reinfección.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.cdc.gov/sth/hcp/clinical-care/index.html"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "strongyloides",
+      "label": "Estrongiloidiasis",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "ivermectin-strongyloides-ge15kg"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Confirmar indicación y contexto parasitológico; respetar las exclusiones de la fuente.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.cdc.gov/strongyloides/hcp/clinical-care/index.html"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "schistosomiasis",
+      "label": "Esquistosomiasis",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "praziquantel-schisto-mansoni-haematobium-ge4y"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Mantener la confirmación del plan específico y seguimiento según especie/contexto.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.cdc.gov/schistosomiasis/hcp/treatment/index.html"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "bite",
+      "label": "Mordedura · profilaxis indicada",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "amox-clav-bite"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Valorar e irrigar la herida; revisar prevención específica según exposición y contexto, sin inferir vacunación.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Animal_and_human_bites/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "orbital-stepdown",
+      "label": "Celulitis orbitaria · transición oral supervisada",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "amox-clav-preseptal-stepdown"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Solo tras la fase intravenosa y mejoría ya valoradas por especialistas; no es tratamiento inicial domiciliario.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Periorbital_and_orbital_cellulitis/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "dental",
+      "label": "Absceso dental",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "amoxicillin-dental-abscess"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "El antibiótico no sustituye la valoración y el tratamiento dental o quirúrgico.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "lymphadenitis",
+      "label": "Linfadenitis cervical leve",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "cefalexin-cervical-lymphadenitis-mild"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Comprobar el foco y si existe colección o necesidad de otra intervención.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "preseptal",
+      "label": "Celulitis preseptal leve",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "cefalexin-preseptal"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Distinguir compromiso orbitario y asegurar el seguimiento de la pauta.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "pyelonephritis",
+      "label": "Pielonefritis · pauta oral tras valoración",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "cefalexin-pyelonephritis-ge12mo",
+            "cefalexin-pyelonephritis-lt12mo"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Mantener los criterios de la pauta tras valoración inicial y ajustar por cultivo; no tratar como cistitis simple.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Urinary_tract_infection/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "conjunctivitis-bacterial",
+      "label": "Conjuntivitis bacteriana",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "chloramphenicol05-bacterial-conjunctivitis"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Higiene ocular y de manos; descartar afectación corneal, neonatal o amenazante para visión.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Acute_red_eye/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "conjunctivitis-allergic",
+      "label": "Conjuntivitis alérgica",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "ketotifen-eye-allergic-conjunctivitis-ge3",
+            "olopatadine-allergic-conjunctivitis-ge3"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Revisar desencadenantes y técnica; reevaluar dolor ocular o alteración visual.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.medicines.org.uk/emc/product/4327/smpc",
+        "https://www.medicines.org.uk/emc/product/10890/smpc"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "pertussis",
+      "label": "Tos ferina",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "azithromycin-pertussis-ge6mo",
+            "azithromycin-pertussis-lt6mo",
+            "clarithromycin-pertussis-ge1mo",
+            "tmp-smx-pertussis-ge6wk"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Elegir una alternativa según edad/contraindicaciones; revisar exposición, contactos y medidas de control aplicables.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "sinusitis",
+      "label": "Sinusitis con indicación antibiótica",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "clarithromycin-sinusitis-penicillin-allergy",
+            "phenoxymethylpenicillin-sinusitis-child"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Confirmar la indicación antibiótica y reevaluar signos de complicación.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.nice.org.uk/guidance/ng79/chapter/Recommendations"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "mrsa-skin",
+      "label": "Infección cutánea por SARM",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "clindamycin-mrsa-skin",
+            "tmp-smx-mrsa-skin"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Valorar la necesidad de drenaje y adaptar la opción por microbiología/contexto.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "cutaneous-candida",
+      "label": "Candidiasis cutánea",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "clotrimazole1-cutaneous-candida"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Cuidados de la piel y control de humedad/irritantes; reevaluar extensión o fracaso.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.medicines.org.uk/emc/product/102509/smpc"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "tinea",
+      "label": "Tiña corporal o crural",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "clotrimazole1-tinea-corporis"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Revisar localización; esta pauta no cubre automáticamente cuero cabelludo o uñas.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.medicines.org.uk/emc/product/102509/smpc"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "lice",
+      "label": "Pediculosis",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "dimeticone4-head-lice"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Aplicar y repetir solo según la ficha; revisar contactos y medidas de prevención de reinfestación.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "scabies",
+      "label": "Sarna",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "permethrin5-scabies"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Revisar aplicación, contactos y medidas para evitar reinfestación de acuerdo con la pauta.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    },
+    {
+      "key": "anaphylaxis-discharge",
+      "label": "Anafilaxia · plan después de estabilización",
+      "slots": [
+        {
+          "key": "main",
+          "label": "Tratamiento específico",
+          "ids": [
+            "epinephrine-autoinjector-discharge-rch"
+          ],
+          "optional": false,
+          "stage": null
+        }
+      ],
+      "care": [
+        "Comprobar indicación y dispositivo, enseñar su uso y entregar plan de actuación; no sustituye la atención de una anafilaxia activa.",
+        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+      ],
+      "pain": false,
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Anaphylaxis/"
+      ],
+      "sequentialPairs": [],
+      "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
+      "clinical_status": "CLINICALLY_PENDING",
+      "runtime_allowed": false
+    }
+  ]
+}

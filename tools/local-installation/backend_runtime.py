@@ -29,7 +29,7 @@ ALLOWED_ROUTES = frozenset({
     '/api/clinical-note/therapy/flow', '/api/clinical-note/therapy/preview',
     '/api/clinical-note/therapy/tests/prepare', '/api/clinical-note/therapy/tests/calculate',
     '/api/clinical-note/discharge/templates', '/api/clinical-note/guidelines/lifecycle', '/api/clinical-note/alerts/registry',
-    '/api/clinical-note/export',
+    '/api/clinical-note/history-review/attest', '/api/clinical-note/export',
 })
 MAX_INPUT = 26_165_824  # Canonical 12 MiB binary upload plus base64/metadata envelope.
 MAX_OUTPUT = 32 * 1024 * 1024

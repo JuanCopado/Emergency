@@ -6,7 +6,7 @@ import { fixture } from './fixtures';
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  document.querySelectorAll('meta[name="emergency-local-platform"], meta[name="emergency-individual-installation"]').forEach((element) => element.remove());
+  document.querySelectorAll('meta[name="emergency-local-platform"], meta[name="emergency-individual-installation"], meta[name="emergency-local-review-notes-only"]').forEach((element) => element.remove());
 });
 
 function platformMeta(platform: string) {
@@ -56,6 +56,22 @@ describe('T06 route adapter', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ejecutar circuito' }));
     expect(await screen.findByText('Documento sintético de prueba')).toBeVisible();
     expect(fetcher).toHaveBeenCalledOnce();
+  });
+
+  it('disables the circuit in a notes-only session on Linux', () => {
+    platformMeta('linux');
+    const marker = document.createElement('meta');
+    marker.name = 'emergency-local-review-notes-only';
+    marker.content = 'enabled';
+    document.head.appendChild(marker);
+    const fetcher = vi.fn();
+    vi.stubGlobal('fetch', fetcher);
+    render(<T06Lab />);
+    const button = screen.getByRole('button', { name: 'Ejecutar circuito' });
+    expect(button).toBeDisabled();
+    fireEvent.click(button);
+    expect(fetcher).not.toHaveBeenCalled();
+    expect(screen.getByRole('status')).toHaveTextContent('No disponible en esta sesión');
   });
 
   it.each([undefined, 'linux'])('disables an individual package without T06 even when platform is %j', (platform) => {

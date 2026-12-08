@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import importlib.util
 import os
+import re
 from pathlib import Path
 from threading import Thread
 import unittest
@@ -85,6 +86,19 @@ class LocalReviewHealthTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 LAUNCHER.service_ready('https://untrusted.invalid/', 5173)
             connection.assert_not_called()
+
+    def test_root_launchers_pass_only_options_the_launcher_accepts(self):
+        """OpenCode H-01 (07/12): a .cmd shortcut must never call options removed from run_local_review.py."""
+        accepted = set(re.findall(r"add_argument\('(--[a-z0-9-]+)'", SCRIPT.read_text(encoding='utf-8')))
+        self.assertIn('--ui-port', accepted)
+        for launcher in sorted(SCRIPT.parents[1].glob('*.cmd')):
+            text = launcher.read_text(encoding='utf-8', errors='replace')
+            if not re.search(r'RUN_LOCAL_REVIEW\.cmd|run_local_review\.py', text, re.IGNORECASE):
+                continue
+            for line in text.splitlines():
+                if re.search(r'RUN_LOCAL_REVIEW\.cmd|run_local_review\.py', line, re.IGNORECASE):
+                    unknown = set(re.findall(r'(?<![\w-])(--[a-z0-9-]+)', line)) - accepted
+                    self.assertEqual(unknown, set(), f'{launcher.name}: {line.strip()}')
 
 
 if __name__ == '__main__':
