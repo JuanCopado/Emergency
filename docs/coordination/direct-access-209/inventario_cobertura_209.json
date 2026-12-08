@@ -1,0 +1,1293 @@
+{
+ "coverage": {
+  "guides": 131,
+  "plans": 18,
+  "procedures": 196,
+  "byKind": {
+   "cuadro": 98,
+   "soporte": 17,
+   "imagen": 10,
+   "procedimiento": 5,
+   "puerta": 1
+  },
+  "conditionsWithPlan": [
+   "acute-ischemic-stroke",
+   "pulmonary-embolism",
+   "sepsis-shock",
+   "adult-arrhythmias",
+   "anaphylaxis",
+   "acute-severe-asthma",
+   "copd-exacerbation",
+   "headache-sah",
+   "urologic-emergencies",
+   "endocrine-metabolic",
+   "dermatology-severe",
+   "acute-musculoskeletal-pain",
+   "emergency-infectious-diseases",
+   "acute-heart-failure"
+  ],
+  "conditionsGuideOnly": [
+   "spontaneous-intracerebral-hemorrhage",
+   "acute-coronary-syndrome",
+   "arrhythmias-cardiac-arrest",
+   "adult-cardiac-arrest",
+   "undifferentiated-shock",
+   "electrolytes",
+   "sodium-emergencies",
+   "potassium-emergencies",
+   "calcium-magnesium-emergencies",
+   "toxicology",
+   "pediatric-emergencies",
+   "pediatric-cns-infection",
+   "pediatric-dka",
+   "pediatric-sepsis",
+   "pediatric-hematology-oncology-emergencies",
+   "pediatric-drowning-hypothermia",
+   "pediatric-foreign-body-emergencies",
+   "pediatric-hypertensive-emergency",
+   "pediatric-major-trauma",
+   "pediatric-head-injury",
+   "pediatric-abdominal-surgical-emergencies",
+   "pediatric-adrenal-crisis",
+   "pediatric-burns",
+   "pediatric-toxicology",
+   "pediatric-acute-asthma",
+   "pediatric-electrolyte-emergencies",
+   "pediatric-blood-transfusion-major-hemorrhage",
+   "febrile-infant-0-90-days",
+   "bronchiolitis",
+   "croup",
+   "pediatric-dehydration-shock",
+   "pediatric-shock",
+   "pediatric-arrhythmias",
+   "pediatric-cardiac-arrest",
+   "pediatric-status-epilepticus",
+   "trauma-major-hemorrhage",
+   "major-burns",
+   "smoke-inhalation-toxic-injury",
+   "obstetric-emergencies",
+   "hypertensive-emergencies",
+   "acute-respiratory-failure",
+   "life-threatening-hemoptysis",
+   "tension-pneumothorax",
+   "status-epilepticus",
+   "altered-consciousness",
+   "cns-infection",
+   "traumatic-intracranial-mass-effect",
+   "acute-spinal-cord-compression",
+   "cauda-equina-conus-emergency",
+   "upper-gi-bleeding",
+   "lower-gi-bleeding",
+   "acute-mesenteric-ischemia",
+   "acute-abdomen",
+   "abdominal-aortic-aneurysm",
+   "adrenal-crisis",
+   "thyroid-storm",
+   "myxedema-coma",
+   "diabetic-ketoacidosis-hhs",
+   "acid-base-emergencies",
+   "aki-nephrology",
+   "rhabdomyolysis",
+   "acute-liver-failure",
+   "pancreatitis",
+   "hematology-oncology",
+   "anticoagulation-reversal",
+   "ophthalmology-emergencies",
+   "ent-emergencies",
+   "soft-tissue-infections",
+   "orthopedic-emergencies",
+   "geriatric-emergencies",
+   "delirium",
+   "syncope-falls-frailty",
+   "psychiatric-emergencies",
+   "suicide-risk",
+   "alcohol-withdrawal",
+   "environmental-emergencies",
+   "non-coronary-chest-pain",
+   "cardiogenic-shock",
+   "acute-aortic-syndrome",
+   "cardiac-tamponade-pericardial-emergency",
+   "critical-valvular-disease",
+   "infective-endocarditis",
+   "dvt",
+   "device-complications"
+  ],
+  "plansWithoutCanonicalModule": [
+   "neumonia-grave"
+  ],
+  "plansWithMissingGuide": []
+ },
+ "plans": [
+  {
+   "id": "edema-agudo-pulmon",
+   "title": "Edema agudo de pulmón",
+   "moduleId": "acute-heart-failure"
+  },
+  {
+   "id": "embolia-pulmonar",
+   "title": "Embolia pulmonar",
+   "moduleId": "pulmonary-embolism"
+  },
+  {
+   "id": "neumonia-grave",
+   "title": "Neumonía adquirida en la comunidad",
+   "moduleId": null
+  },
+  {
+   "id": "sepsis-shock",
+   "title": "Sepsis y shock séptico",
+   "moduleId": "sepsis-shock"
+  },
+  {
+   "id": "bradicardia",
+   "title": "Bradicardia sintomática",
+   "moduleId": "adult-arrhythmias"
+  },
+  {
+   "id": "ictus-isquemico",
+   "title": "Ictus isquémico agudo",
+   "moduleId": "acute-ischemic-stroke"
+  },
+  {
+   "id": "asma-adulto",
+   "title": "Crisis asmática del adulto",
+   "moduleId": "acute-severe-asthma"
+  },
+  {
+   "id": "epoc-agudizado",
+   "title": "EPOC agudizado",
+   "moduleId": "copd-exacerbation"
+  },
+  {
+   "id": "nac-no-grave",
+   "title": "Neumonía comunitaria no grave",
+   "moduleId": "emergency-infectious-diseases"
+  },
+  {
+   "id": "cistitis-no-complicada",
+   "title": "Cistitis no complicada",
+   "moduleId": "urologic-emergencies"
+  },
+  {
+   "id": "pielonefritis-estable",
+   "title": "Pielonefritis estable · vía oral",
+   "moduleId": "urologic-emergencies"
+  },
+  {
+   "id": "colico-renal",
+   "title": "Cólico renal · analgesia inicial",
+   "moduleId": "urologic-emergencies"
+  },
+  {
+   "id": "lumbalgia-aguda",
+   "title": "Lumbalgia aguda no específica",
+   "moduleId": "acute-musculoskeletal-pain"
+  },
+  {
+   "id": "migrana-aguda",
+   "title": "Migraña aguda conocida",
+   "moduleId": "headache-sah"
+  },
+  {
+   "id": "urticaria-aguda",
+   "title": "Urticaria aguda sin anafilaxia",
+   "moduleId": "dermatology-severe"
+  },
+  {
+   "id": "anafilaxia-adulto",
+   "title": "Anafilaxia del adulto · primera línea",
+   "moduleId": "anaphylaxis"
+  },
+  {
+   "id": "hipoglucemia-adulto",
+   "title": "Hipoglucemia en adulto con diabetes",
+   "moduleId": "endocrine-metabolic"
+  },
+  {
+   "id": "gastroenteritis-adulto",
+   "title": "Gastroenteritis/diarrea aguda acuosa",
+   "moduleId": "emergency-infectious-diseases"
+  }
+ ],
+ "guides": [
+  {
+   "id": "clinical-image-interpretation",
+   "title": "Interpretación de imágenes clínicas",
+   "kind": "imagen",
+   "population": "general",
+   "review": "yellow",
+   "planKeys": []
+  },
+  {
+   "id": "musculoskeletal-xray",
+   "title": "Radiografía musculoesquelética",
+   "kind": "imagen",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "chest-xray",
+   "title": "Radiografía de tórax",
+   "kind": "imagen",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pocus-image",
+   "title": "Ecografía clínica en imágenes",
+   "kind": "imagen",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "ecg-image",
+   "title": "Imagen de ECG",
+   "kind": "imagen",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "blood-gas-image",
+   "title": "Imagen de gasometría",
+   "kind": "imagen",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "skin-wound-image",
+   "title": "Imágenes de piel y heridas",
+   "kind": "imagen",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "ct-mri-screenshot",
+   "title": "Capturas de TC y RM",
+   "kind": "imagen",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "ophthalmology-image",
+   "title": "Imágenes oftalmológicas",
+   "kind": "imagen",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "other-clinical-image",
+   "title": "Otras imágenes clínicas",
+   "kind": "imagen",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "acute-ischemic-stroke",
+   "title": "Ictus isquémico agudo",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "ictus-isquemico"
+   ]
+  },
+  {
+   "id": "spontaneous-intracerebral-hemorrhage",
+   "title": "Hemorragia intracerebral espontánea",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "acute-coronary-syndrome",
+   "title": "Síndrome coronario agudo",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pulmonary-embolism",
+   "title": "Embolia pulmonar",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "embolia-pulmonar"
+   ]
+  },
+  {
+   "id": "sepsis-shock",
+   "title": "Sepsis y shock",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "sepsis-shock"
+   ]
+  },
+  {
+   "id": "airway-rsi",
+   "title": "Vía aérea e intubación de secuencia rápida",
+   "kind": "procedimiento",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-airway-rsi",
+   "title": "Vía aérea e intubación rápida pediátrica",
+   "kind": "procedimiento",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "arrhythmias-cardiac-arrest",
+   "title": "Arritmias y parada cardiaca",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "adult-arrhythmias",
+   "title": "Arritmias en adultos",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "bradicardia"
+   ]
+  },
+  {
+   "id": "adult-cardiac-arrest",
+   "title": "Parada cardiaca en adultos",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "undifferentiated-shock",
+   "title": "Shock indiferenciado",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "electrolytes",
+   "title": "Electrolitos",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "sodium-emergencies",
+   "title": "Urgencias del sodio",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "potassium-emergencies",
+   "title": "Urgencias del potasio",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "calcium-magnesium-emergencies",
+   "title": "Urgencias del calcio y el magnesio",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "sedoanalgesia",
+   "title": "Sedoanalgesia",
+   "kind": "procedimiento",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "icu-sedation-analgesia-infusions",
+   "title": "Perfusiones de sedoanalgesia en UCI",
+   "kind": "soporte",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "empiric-antibiotics",
+   "title": "Antibioterapia empírica",
+   "kind": "soporte",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "anaphylaxis",
+   "title": "Anafilaxia",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "anafilaxia-adulto"
+   ]
+  },
+  {
+   "id": "toxicology",
+   "title": "Toxicología",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-emergencies",
+   "title": "Urgencias pediátricas",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-procedural-sedation",
+   "title": "Sedación pediátrica para procedimientos",
+   "kind": "procedimiento",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-acute-respiratory-support",
+   "title": "Soporte respiratorio agudo pediátrico",
+   "kind": "soporte",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-cns-infection",
+   "title": "Infección del SNC en pediatría",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-dka",
+   "title": "Cetoacidosis diabética pediátrica",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-sepsis",
+   "title": "Sepsis pediátrica",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-hematology-oncology-emergencies",
+   "title": "Urgencias hematooncológicas pediátricas",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-drowning-hypothermia",
+   "title": "Ahogamiento e hipotermia pediátricos",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-foreign-body-emergencies",
+   "title": "Cuerpos extraños en pediatría",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-hypertensive-emergency",
+   "title": "Emergencia hipertensiva pediátrica",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-major-trauma",
+   "title": "Trauma grave pediátrico",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-head-injury",
+   "title": "Traumatismo craneal pediátrico",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-abdominal-surgical-emergencies",
+   "title": "Urgencias quirúrgicas abdominales pediátricas",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-adrenal-crisis",
+   "title": "Crisis suprarrenal pediátrica",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-burns",
+   "title": "Quemaduras pediátricas",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-toxicology",
+   "title": "Toxicología pediátrica",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-acute-asthma",
+   "title": "Asma aguda pediátrica",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-emergency-medications",
+   "title": "Medicación de urgencias pediátricas",
+   "kind": "soporte",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-outpatient-medications",
+   "title": "Medicación ambulatoria pediátrica",
+   "kind": "soporte",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-iv-fluid-therapy",
+   "title": "Fluidoterapia IV pediátrica",
+   "kind": "soporte",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-electrolyte-emergencies",
+   "title": "Urgencias electrolíticas pediátricas",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-blood-transfusion-major-hemorrhage",
+   "title": "Transfusión y hemorragia grave pediátricas",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "febrile-infant-0-90-days",
+   "title": "Lactante febril de 0 a 90 días",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "bronchiolitis",
+   "title": "Bronquiolitis",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "croup",
+   "title": "Crup",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-dehydration-shock",
+   "title": "Deshidratación y shock pediátricos",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-shock",
+   "title": "Shock pediátrico",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-arrhythmias",
+   "title": "Arritmias pediátricas",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-cardiac-arrest",
+   "title": "Parada cardiaca pediátrica",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pediatric-status-epilepticus",
+   "title": "Estado epiléptico pediátrico",
+   "kind": "cuadro",
+   "population": "pediatrico",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "trauma-major-hemorrhage",
+   "title": "Traumatismo y hemorragia grave",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "major-burns",
+   "title": "Grandes quemados",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "smoke-inhalation-toxic-injury",
+   "title": "Inhalación de humo y lesión tóxica",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "obstetric-emergencies",
+   "title": "Urgencias obstétricas",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "hypertensive-emergencies",
+   "title": "Emergencias hipertensivas",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "iv-antihypertensive-selection",
+   "title": "Selección de antihipertensivos IV",
+   "kind": "soporte",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "acute-respiratory-failure",
+   "title": "Insuficiencia respiratoria aguda",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "acute-severe-asthma",
+   "title": "Asma aguda grave",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "asma-adulto"
+   ]
+  },
+  {
+   "id": "copd-exacerbation",
+   "title": "Agudización de EPOC",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "epoc-agudizado"
+   ]
+  },
+  {
+   "id": "life-threatening-hemoptysis",
+   "title": "Hemoptisis de riesgo vital",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "oxygen-therapy-emergency",
+   "title": "Oxigenoterapia en urgencias",
+   "kind": "soporte",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "high-flow-nasal-oxygen",
+   "title": "Oxígeno nasal de alto flujo",
+   "kind": "soporte",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "noninvasive-ventilation",
+   "title": "Ventilación no invasiva",
+   "kind": "soporte",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "tension-pneumothorax",
+   "title": "Neumotórax a tensión",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "observation-discharge",
+   "title": "Observación y alta",
+   "kind": "soporte",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "status-epilepticus",
+   "title": "Estado epiléptico",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "altered-consciousness",
+   "title": "Alteración de la consciencia",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "headache-sah",
+   "title": "Cefalea y hemorragia subaracnoidea",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "migrana-aguda"
+   ]
+  },
+  {
+   "id": "cns-infection",
+   "title": "Infección del sistema nervioso central",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "traumatic-intracranial-mass-effect",
+   "title": "Efecto de masa intracraneal traumático",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "acute-spinal-cord-compression",
+   "title": "Compresión medular aguda",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "cauda-equina-conus-emergency",
+   "title": "Cola de caballo y cono medular",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "upper-gi-bleeding",
+   "title": "Hemorragia digestiva alta",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "lower-gi-bleeding",
+   "title": "Hemorragia digestiva baja",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "acute-mesenteric-ischemia",
+   "title": "Isquemia mesentérica aguda",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "acute-abdomen",
+   "title": "Abdomen agudo",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "abdominal-aortic-aneurysm",
+   "title": "Aneurisma de aorta abdominal",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "urologic-emergencies",
+   "title": "Urgencias urológicas",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "cistitis-no-complicada",
+    "pielonefritis-estable",
+    "colico-renal"
+   ]
+  },
+  {
+   "id": "endocrine-metabolic",
+   "title": "Urgencias endocrinas y metabólicas",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "hipoglucemia-adulto"
+   ]
+  },
+  {
+   "id": "adrenal-crisis",
+   "title": "Crisis suprarrenal",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "thyroid-storm",
+   "title": "Tormenta tiroidea",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "myxedema-coma",
+   "title": "Coma mixedematoso",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "diabetic-ketoacidosis-hhs",
+   "title": "Cetoacidosis diabética y estado hiperosmolar",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "acid-base-emergencies",
+   "title": "Urgencias del equilibrio ácido-base",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "aki-nephrology",
+   "title": "Lesión renal aguda y nefrología",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "rhabdomyolysis",
+   "title": "Rabdomiólisis",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "acute-liver-failure",
+   "title": "Insuficiencia hepática aguda",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pancreatitis",
+   "title": "Pancreatitis",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "hematology-oncology",
+   "title": "Hematología y oncología",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "anticoagulation-reversal",
+   "title": "Reversión de la anticoagulación",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "medication-selection-safety",
+   "title": "Seguridad en la selección de medicamentos",
+   "kind": "soporte",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "ophthalmology-emergencies",
+   "title": "Urgencias oftalmológicas",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "ent-emergencies",
+   "title": "Urgencias de otorrinolaringología",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "dermatology-severe",
+   "title": "Dermatología grave",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "urticaria-aguda"
+   ]
+  },
+  {
+   "id": "soft-tissue-infections",
+   "title": "Infecciones de tejidos blandos",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "orthopedic-emergencies",
+   "title": "Urgencias ortopédicas",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "acute-musculoskeletal-pain",
+   "title": "Dolor musculoesquelético agudo",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "lumbalgia-aguda"
+   ]
+  },
+  {
+   "id": "emergency-procedures",
+   "title": "Procedimientos de urgencias",
+   "kind": "procedimiento",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "geriatric-emergencies",
+   "title": "Urgencias geriátricas",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "delirium",
+   "title": "Síndrome confusional agudo",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "syncope-falls-frailty",
+   "title": "Síncope, caídas y fragilidad",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "psychiatric-emergencies",
+   "title": "Urgencias psiquiátricas",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "suicide-risk",
+   "title": "Riesgo de suicidio",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "alcohol-withdrawal",
+   "title": "Abstinencia alcohólica",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "environmental-emergencies",
+   "title": "Urgencias ambientales",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "emergency-infectious-diseases",
+   "title": "Enfermedades infecciosas en urgencias",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "nac-no-grave",
+    "gastroenteritis-adulto"
+   ]
+  },
+  {
+   "id": "non-coronary-chest-pain",
+   "title": "Dolor torácico no coronario",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "acute-heart-failure",
+   "title": "Insuficiencia cardiaca aguda",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": [
+    "edema-agudo-pulmon"
+   ]
+  },
+  {
+   "id": "cardiogenic-shock",
+   "title": "Shock cardiogénico",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "vasoactive-inotrope-infusions",
+   "title": "Perfusiones de vasoactivos e inotrópicos",
+   "kind": "soporte",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "acute-aortic-syndrome",
+   "title": "Síndrome aórtico agudo",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "cardiac-tamponade-pericardial-emergency",
+   "title": "Taponamiento cardiaco y urgencias pericárdicas",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "critical-valvular-disease",
+   "title": "Valvulopatía crítica",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "infective-endocarditis",
+   "title": "Endocarditis infecciosa",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "dvt",
+   "title": "Trombosis venosa profunda",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "device-complications",
+   "title": "Complicaciones de dispositivos",
+   "kind": "cuadro",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "ecg-pocus-integration",
+   "title": "Integración de ECG y ecografía clínica",
+   "kind": "soporte",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "pocus",
+   "title": "Ecografía clínica a pie de cama",
+   "kind": "soporte",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "clinical-scores-calculators",
+   "title": "Escalas y calculadoras clínicas",
+   "kind": "soporte",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  },
+  {
+   "id": "clinical-note-diagnostic-support",
+   "title": "Apoyo diagnóstico en la nota clínica",
+   "kind": "soporte",
+   "population": "general",
+   "review": "yellow",
+   "planKeys": []
+  },
+  {
+   "id": "final-human-review-gate",
+   "title": "Revisión humana final",
+   "kind": "puerta",
+   "population": "general",
+   "review": "green",
+   "planKeys": []
+  }
+ ]
+}
