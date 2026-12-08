@@ -1,0 +1,96 @@
+{
+ "guideId": "pediatric-adrenal-crisis",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "Sospechar crisis suprarrenal en un niño con insuficiencia suprarrenal conocida/dependencia de corticoides o con shock, deshidratación grave, vómitos, hipoglucemia, hiponatremia y/o hiperpotasemia sin otra explicación. Extraer cortisol/ACTH y pruebas endocrinas relacionadas antes de los corticoides solo si **no causa demora**."
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "Administrar de inmediato hidrocortisona a dosis de estrés. Dosis inicial IV/IM de succinato sódico de hidrocortisona por edad según RCH: **nacimiento--6 semanas 25 mg; 6 semanas--2 años 25 mg; 3--12 años 50 mg; >12 años 100 mg**."
+    },
+    {
+     "source": "e6944a12",
+     "text": "Continuar la hidrocortisona cada 6 h tras la dosis inicial: nacimiento--6 semanas **5--10 mg q6h**; 6 semanas--2 años **10 mg q6h**; 3--6 años **12,5 mg q6h**; 7--12 años **25 mg q6h**; >12 años **25 mg q6h**. Repetir la dosis inicial de estrés en la primera hora si la respuesta a corticoide + fluidos es mala y el consejo de sénior/endocrinología lo respalda."
+    },
+    {
+     "source": "5237fd3d",
+     "text": "Shock/deshidratación moderada-grave: administrar **cloruro sódico al 0,9% 10 mL/kg IV**, reevaluar y repetir solo lo necesario para restaurar la circulación. Después reponer el déficit restante + mantenimiento de forma uniforme en **24 h** con **cloruro sódico al 0,9% + glucosa al 5%**, ajustando según electrolitos, glucosa y situación clínica."
+    },
+    {
+     "source": "c8164591",
+     "text": "Tratar la hipoglucemia de inmediato con la vía de hipoglucemia pediátrica (la dosificación de glucosa al 10% está en pediatric-emergency-medications). Vigilar potasio/ECG; la hiperpotasemia grave suele mejorar con fluidos e hidrocortisona, pero la hiperpotasemia grave **o los cambios ECG de hiperpotasemia** requieren la vía de urgencia de hiperpotasemia pediátrica. Un ECG normal no hace seguro un potasio críticamente alto; no esperar a tener a la vez K >7 y cambios ECG para escalar."
+    },
+    {
+     "source": "9878abd4",
+     "text": "En la insuficiencia suprarrenal primaria, la hidrocortisona a dosis de estrés aporta inicialmente actividad mineralocorticoide; reanudar/iniciar fludrocortisona cuando sea factible el tratamiento oral, con orientación de endocrinología."
+    },
+    {
+     "source": "9f4953f3",
+     "text": "Si un niño con insuficiencia suprarrenal conocida está moderadamente enfermo pero tolera el tratamiento oral, RCH usa hidrocortisona en torno a **30 mg/m2/día**; la enfermedad leve puede usar **20 mg/m2/día**. Los vómitos persistentes hacen poco fiable la absorción del corticoide oral y deben tratarse como crisis inminente con hidrocortisona parenteral."
+    },
+    {
+     "source": "0fdedf88",
+     "text": "Identificar y tratar la enfermedad/lesión desencadenante. Pasar a dosis de estrés orales solo cuando esté hemodinámicamente estable, la glucosa/electrolitos estén controlados y la ingesta oral sea fiable."
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**Identidad de la pauta / monitorización:** seguir el plan individualizado de corticoides de urgencia del niño cuando esté disponible; la tabla anterior es la pauta de crisis seleccionada de RCH, no una mezcla con las franjas de edad distintas de BSPED ni con las tablas perioperatorias de RCH. Recomprobar la glucosa con prontitud tras el rescate y seguir de cerca los electrolitos durante la reposición de fluidos/corticoides. Evitar una corrección del sodio >8 mmol/L en 24 h; escalar la sobrecorrección inminente a la vía pediátrica de sodio."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "Suspeitar de crise suprarrenal numa criança com insuficiência suprarrenal conhecida/dependência de corticosteroides ou com choque, desidratação grave, vómitos, hipoglicemia, hiponatremia e/ou hipercaliemia sem outra explicação. Colher cortisol/ACTH e análises endócrinas relacionadas antes dos corticosteroides apenas se isso **não causar atraso**."
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "Administrar imediatamente hidrocortisona em dose de stress. Dose inicial IV/IM de succinato sódico de hidrocortisona por idade segundo o RCH: **nascimento--6 semanas 25 mg; 6 semanas--2 anos 25 mg; 3--12 anos 50 mg; >12 anos 100 mg**."
+    },
+    {
+     "source": "e6944a12",
+     "text": "Continuar a hidrocortisona a cada 6 h após a dose inicial: nascimento--6 semanas **5--10 mg q6h**; 6 semanas--2 anos **10 mg q6h**; 3--6 anos **12,5 mg q6h**; 7--12 anos **25 mg q6h**; >12 anos **25 mg q6h**. Repetir a dose inicial de stress na primeira hora se a resposta a corticosteroide + fluidos for má e o parecer sénior/de endocrinologia o apoiar."
+    },
+    {
+     "source": "5237fd3d",
+     "text": "Choque/desidratação moderada-grave: administrar **cloreto de sódio a 0,9% 10 mL/kg IV**, reavaliar e repetir apenas o necessário para restaurar a circulação. Depois repor o défice restante + manutenção de forma uniforme em **24 h** com **cloreto de sódio a 0,9% + glicose a 5%**, ajustando aos eletrólitos, à glicose e ao estado clínico."
+    },
+    {
+     "source": "c8164591",
+     "text": "Tratar a hipoglicemia de imediato com a via de hipoglicemia pediátrica (a posologia de glicose a 10% está em pediatric-emergency-medications). Monitorizar potássio/ECG; a hipercaliemia grave melhora habitualmente com fluidos e hidrocortisona, mas a hipercaliemia grave **ou alterações ECG de hipercaliemia** exigem a via de emergência de hipercaliemia pediátrica. Um ECG normal não torna seguro um potássio criticamente elevado; não esperar por K >7 e alterações ECG em simultâneo para escalar."
+    },
+    {
+     "source": "9878abd4",
+     "text": "Na insuficiência suprarrenal primária, a hidrocortisona em dose de stress fornece inicialmente atividade mineralocorticoide; retomar/iniciar fludrocortisona quando a terapêutica oral for exequível, com orientação de endocrinologia."
+    },
+    {
+     "source": "9f4953f3",
+     "text": "Se uma criança com insuficiência suprarrenal conhecida estiver moderadamente doente mas tolerar a terapêutica oral, o RCH usa hidrocortisona cerca de **30 mg/m2/dia**; a doença ligeira pode usar **20 mg/m2/dia**. Os vómitos persistentes tornam pouco fiável a absorção do corticosteroide oral e devem ser tratados como crise iminente com hidrocortisona parentérica."
+    },
+    {
+     "source": "0fdedf88",
+     "text": "Identificar e tratar a doença/lesão precipitante. Passar a doses de stress orais apenas quando houver estabilidade hemodinâmica, glicose/eletrólitos controlados e ingestão oral fiável."
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**Identidade do regime / monitorização:** seguir o plano individualizado de corticosteroides de emergência da criança quando disponível; a tabela acima é o esquema de crise selecionado do RCH, não uma mistura com os escalões etários diferentes da BSPED nem com as tabelas perioperatórias do RCH. Reverificar a glicose prontamente após o resgate e seguir de perto os eletrólitos durante a reposição de fluidos/corticosteroides. Evitar uma correção do sódio >8 mmol/L em 24 h; escalar a sobrecorreção iminente para a via pediátrica do sódio."
+    }
+   ]
+  }
+ }
+}

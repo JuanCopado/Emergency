@@ -1,0 +1,219 @@
+import { describe, expect, it, beforeEach } from 'vitest';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { I18nextProvider } from 'react-i18next';
+import { MemoryRouter } from 'react-router-dom';
+import i18n, { LANGUAGES, LANG_STORAGE_KEY } from '../i18n';
+import copyTable from './guideLanguageCopy.json';
+import { getCanonicalGuide, type CanonicalGuide } from './canonical';
+import { blockHash, canonicalBlocks, guideLanguageState, protectedTokens, translationCatalog, translationCatalogReady } from './guideLanguage';
+import { GuideReader } from './GuideReader';
+
+// Issue #209 · first P1 batch: the six existing canonical modules named by the owner.
+const P1 = ['pediatric-blood-transfusion-major-hemorrhage', 'pediatric-shock', 'pediatric-dehydration-shock', 'pediatric-major-trauma', 'potassium-emergencies', 'pediatric-electrolyte-emergencies'];
+// Issue #209 · batch 2 (risk order): time-critical paediatric therapeutic guides.
+const BATCH2 = ['pediatric-cardiac-arrest', 'pediatric-status-epilepticus', 'pediatric-sepsis'];
+// Issue #209 · batch 3 (risk order): anaphylaxis and time-critical paediatric DKA, acute asthma and procedural sedation.
+const BATCH3 = ['anaphylaxis', 'pediatric-dka', 'pediatric-acute-asthma', 'pediatric-procedural-sedation'];
+// Issue #209 · batch 4 (risk order): paediatric reference and time-critical therapeutic guides.
+const BATCH4 = ['pediatric-emergency-medications', 'pediatric-iv-fluid-therapy', 'pediatric-arrhythmias', 'pediatric-adrenal-crisis', 'pediatric-toxicology', 'pediatric-burns'];
+const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4];
+const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
+const DRAFTED = ['es', 'pt'];
+// Owner decision DEC-209-A (07/12/2026): further languages in phases, as unreviewed drafts. Phase 1: Simplified Chinese for the P1 batch.
+const PHASE1_ZH = P1;
+// DEC-209-A phase 2 (08/12/2026): K 1,2 in the active language — both potassium guides drafted in the remaining manifest languages;
+// then the rest of the P1 batch (paediatric haemorrhage/transfusion, shock, dehydration shock, major trauma), in risk order.
+const PHASE2_K = ['potassium-emergencies', 'pediatric-electrolyte-emergencies'];
+// Batch 2 (08/12/2026): paediatric cardiac arrest, status epilepticus and sepsis — remaining manifest languages plus Simplified Chinese.
+const PHASE2 = [...P1, ...BATCH2];
+const PHASE2_LANGS = ['fr', 'de', 'it', 'ru', 'tr', 'id', 'ja', 'ko', 'hi', 'ar'];
+const draftedFor = (id: string) => [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])];
+
+describe('issue #209 · treatment coverage in the active language', () => {
+  it('drafts load as lazy chunks; a guide whose file is not loaded fails safe (pending, no text, never complete)', async () => {
+    await expect(translationCatalogReady).resolves.toBeUndefined();
+    const unloaded = { id: 'not-yet-loaded-guide', sectionBody: guide('pediatric-sepsis').sectionBody };
+    for (const l of LANGUAGES.filter((l) => l.code !== 'en')) expect(guideLanguageState(unloaded, l.code)).toEqual({ coverage: 'pending', reason: 'no_translation', sourceLanguage: 'en' });
+  });
+
+  it('the catalog holds exactly the drafted batches; nothing is marked reviewed', () => {
+    expect(Object.keys(translationCatalog).sort()).toEqual([...DRAFTED_GUIDES].sort());
+    for (const file of Object.values(translationCatalog)) for (const locale of Object.values(file.locales)) expect(locale.reviewedBy).toBeNull();
+  });
+
+  it('every manifest language has the coverage copy', () => {
+    expect(Object.keys(copyTable).sort()).toEqual(LANGUAGES.map((l) => l.code).sort());
+  });
+
+  it.each(DRAFTED_GUIDES)('%s · classifies all 14 languages as complete, pending or blocked', (id) => {
+    const states = Object.fromEntries(LANGUAGES.map((l) => [l.code, guideLanguageState(guide(id), l.code)]));
+    expect(states.en).toMatchObject({ coverage: 'complete', reason: 'source_language' });
+    for (const code of draftedFor(id)) expect(states[code]).toMatchObject({ coverage: 'pending', reason: 'draft' });
+    for (const l of LANGUAGES.filter((l) => !['en', ...draftedFor(id)].includes(l.code))) expect(states[l.code]).toMatchObject({ coverage: 'pending', reason: 'no_translation' });
+    expect(Object.keys(translationCatalog[id]!.locales).sort()).toEqual([...draftedFor(id)].sort());
+  });
+
+  it.each(DRAFTED_GUIDES)('%s · each draft is aligned 1:1 with the canonical blocks and keeps numbers and routes', (id) => {
+    const source = canonicalBlocks(guide(id).sectionBody);
+    for (const [code, locale] of Object.entries(translationCatalog[id]!.locales)) {
+      expect(locale.review, code).toBe('machine_draft_unreviewed');
+      expect(locale.blocks.map((b) => b.source)).toEqual(source.map(blockHash));
+      locale.blocks.forEach((b, i) => expect(protectedTokens(b.text), `${code}#${i}`).toBe(protectedTokens(source[i]!)));
+    }
+  });
+
+  it('blocks a draft when the canonical source changes or a number is altered', () => {
+    const base = guide('potassium-emergencies');
+    expect(guideLanguageState({ ...base, sectionBody: base.sectionBody.replace('30 mL IV over 10 minutes', '30 mL IV over 5 minutes') }, 'es')).toMatchObject({ coverage: 'blocked', reason: 'source_changed' });
+    const entry = translationCatalog['potassium-emergencies']!.locales.es!;
+    const original = entry.blocks[1]!.text;
+    try {
+      entry.blocks[1]!.text = original.replace('30 mL', '3 mL');
+      expect(guideLanguageState(base, 'es')).toMatchObject({ coverage: 'blocked', reason: 'protected_tokens_mismatch' });
+    } finally { entry.blocks[1]!.text = original; }
+  });
+
+  // Work retest 07/12 (PR223): unit, value-unit, operator and range controls; negation stays a semantic-review limit.
+  it.each([
+    ['unit mmol/L → mg/dL', (t: string) => t.replace('6,5 mmol/L', '6,5 mg/dL'), 'blocked'],
+    ['range endpoint order 6,0–6,4 → 6,4–6,0', (t: string) => t.replace('6,0–6,4', '6,4–6,0'), 'blocked'],
+    ['unit g → mg', (t: string) => t.replace('glucosa 25 g en', 'glucosa 25 mg en'), 'blocked'],
+    ['negation removed (semantic limit)', (t: string) => t.replace('no generalizar', 'generalizar'), 'pending'],
+  ] as const)('ES potassium draft · %s', (_name, mutate, expected) => {
+    const base = guide('potassium-emergencies');
+    const entry = translationCatalog['potassium-emergencies']!.locales.es!;
+    const original = entry.blocks[2]!.text;
+    const mutated = mutate(original);
+    expect(mutated).not.toBe(original);
+    try {
+      entry.blocks[2]!.text = mutated;
+      expect(guideLanguageState(base, 'es')).toMatchObject(expected === 'blocked' ? { coverage: 'blocked', reason: 'protected_tokens_mismatch' } : { coverage: 'pending', reason: 'draft' });
+    } finally { entry.blocks[2]!.text = original; }
+  });
+
+  it('protected tokens bind values to units, operators and ranges, with ASCII and typographic forms equivalent', () => {
+    expect(protectedTokens('**2.5 mg if <=25 kg**, 10--12 mmol/L')).toBe(protectedTokens('**2,5 mg si ≤25 kg**, 10–12 mmol/L'));
+    expect(protectedTokens('5 mmol/kg/day')).toBe(protectedTokens('5 mmol/kg/día'));
+    expect(protectedTokens('For >20 kg, one unit')).not.toBe(protectedTokens('Por encima de 20 kg, una unidad'));
+    expect(protectedTokens('30 g')).not.toBe(protectedTokens('30 mg'));
+    expect(protectedTokens('10 mmol/h')).not.toBe(protectedTokens('10 mmol/kg/h'));
+  });
+
+  // Work retest of da8d877c (owner, 07/12): sign and operator-value-unit tuple; synthetic mutations, not observed defects.
+  it('protected tokens keep the sign and bind operator, value and unit as one tuple', () => {
+    expect(protectedTokens('−2 mmol/L')).not.toBe(protectedTokens('2 mmol/L'));
+    expect(protectedTokens('-2 mmol/L')).toBe(protectedTokens('−2 mmol/L'));
+    expect(protectedTokens('>5 mg; <5 g')).not.toBe(protectedTokens('<5 mg; >5 g'));
+    expect(protectedTokens('<-2 mmol/L')).not.toBe(protectedTokens('<2 mmol/L'));
+    expect(protectedTokens('-2 mmol/L; 2 mg')).not.toBe(protectedTokens('2 mmol/L; -2 mg'));
+    expect(protectedTokens('−2 mmol/L; 2 mg')).toBe(protectedTokens('-2 mmol/L; 2 mg'));
+    expect(protectedTokens('beta-2 mg')).toBe(protectedTokens('beta 2 mg'));
+    expect(protectedTokens('10 - 12 mmol/L')).toBe(protectedTokens('10–12 mmol/L'));
+    expect(protectedTokens('COVID-19, 6,0-6,4 mmol/L')).toBe(protectedTokens('COVID-19, 6.0–6.4 mmol/L'));
+    // Declared limits that stay with semantic review: translated unit words and negations.
+    expect(protectedTokens('5 mg/kg/day')).toBe(protectedTokens('5 mg/kg/dose'));
+    expect(protectedTokens('do not give 5 mg')).toBe(protectedTokens('give 5 mg'));
+  });
+
+  it('a draft is never reported complete without a recorded clinical reviewer', () => {
+    const entry = translationCatalog['pediatric-shock']!.locales.pt!;
+    const saved = { review: entry.review, reviewedBy: entry.reviewedBy };
+    try {
+      entry.review = 'clinically_reviewed';
+      expect(guideLanguageState(guide('pediatric-shock'), 'pt').coverage).toBe('pending');
+    } finally { Object.assign(entry, saved); }
+  });
+});
+
+describe('issue #209 · GuideReader in the browser DOM', () => {
+  beforeEach(() => { localStorage.clear(); });
+  const view = (id: string, lang: string) => render(<MemoryRouter><I18nextProvider i18n={i18n}><GuideReader guide={guide(id)} lang={lang} /></I18nextProvider></MemoryRouter>);
+
+  it('Spanish shows the complete K treatment visibly, labelled as an unreviewed draft', () => {
+    view('potassium-emergencies', 'es');
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('pending');
+    expect(box.textContent).toContain('gluconato cálcico al 10 % 30 mL IV en 10 minutos');
+    expect(box.textContent).toContain('Nunca administrar potasio IV en bolo');
+    expect(screen.getByTestId('guide-locale-notice').textContent).toMatch(/borrador automático sin revisión médica/);
+    expect(box.closest('details')).toBeNull();
+  });
+
+  it.each(LANGUAGES.filter((l) => !['en', 'es', 'pt', 'fr', 'zh'].includes(l.code)).map((l) => l.code))('%s · no English treatment is shown until the user chooses it (guide without a draft in that language)', (code) => {
+    view('anaphylaxis', code);
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('pending');
+    expect(document.body.textContent).not.toContain('Adrenaline (epinephrine) IM is first-line');
+    fireEvent.click(screen.getByTestId('guide-locale-show-source'));
+    expect(screen.getByTestId('guide-locale-source').textContent).toContain('Adrenaline (epinephrine) IM is first-line');
+  });
+
+  it('Chinese shows the P1 draft labelled unreviewed and no English treatment until chosen (DEC-209-A phase 1)', () => {
+    view('pediatric-electrolyte-emergencies', 'zh');
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('pending');
+    expect(box.textContent).toContain('0.2 mmol/kg/h，持续 3 h，最大 10 mmol/h');
+    expect(box.textContent).toContain('绝不可静脉推注钾');
+    expect(document.body.textContent).not.toContain('IV potassium is high-risk');
+    expect(screen.getByTestId('guide-locale-notice').textContent?.length).toBeGreaterThan(0);
+  });
+
+  it('K 1,2 (DEC-209-A phase 2): every manifest language has both potassium guides as unreviewed drafts', () => {
+    for (const id of PHASE2_K) {
+      expect(Object.keys(translationCatalog[id]!.locales).sort()).toEqual(LANGUAGES.map((l) => l.code).filter((c) => c !== 'en').sort());
+      for (const l of LANGUAGES) expect(guideLanguageState(guide(id), l.code).coverage, `${id}/${l.code}`).toBe(l.code === 'en' ? 'complete' : 'pending');
+    }
+  });
+
+  it.each([
+    ['ja', 'potassium-emergencies', 'カリウムを決して静脈内ボーラス投与せず', 'Never IV-push potassium'],
+    ['ar', 'potassium-emergencies', 'لا تعطِ البوتاسيوم أبدًا دفعةً وريدية', 'Never IV-push potassium'],
+    ['hi', 'pediatric-electrolyte-emergencies', '0.2 mmol/kg/h, अधिकतम 10 mmol/h', 'IV potassium is high-risk'],
+    ['de', 'pediatric-electrolyte-emergencies', '0.2 mmol/kg/h', 'IV potassium is high-risk'],
+  ] as const)('%s · %s draft is shown labelled unreviewed and without English treatment (DEC-209-A phase 2)', (code, id, needle, english) => {
+    view(id, code);
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('pending');
+    expect(box.textContent).toContain(needle);
+    expect(document.body.textContent).not.toContain(english);
+    expect(screen.getByTestId('guide-locale-notice').textContent).toContain((copyTable as Record<string, { pendingDraft: string }>)[code]!.pendingDraft);
+  });
+
+  it.each(PHASE2.filter((id) => !PHASE2_K.includes(id)).flatMap((id) => [...PHASE2_LANGS, ...(BATCH2.includes(id) ? ['zh'] : [])].map((code) => [id, code] as const)))('%s · %s draft shown in full, labelled unreviewed, no English blocks (DEC-209-A phase 2)', (id, code) => {
+    view(id, code);
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('pending');
+    expect(box.dataset.reason).toBe('draft');
+    const items = within(screen.getByTestId('guide-locale-blocks')).getAllByRole('listitem');
+    const source = canonicalBlocks(guide(id).sectionBody);
+    expect(items).toHaveLength(source.length);
+    const plain = source.find((b) => !b.includes('`'))!.replaceAll('**', '');
+    // Only an explicitly opened source (closed <details>, French reader) may hold the English text.
+    const visible = document.body.cloneNode(true) as HTMLElement;
+    visible.querySelectorAll('details').forEach((d) => d.remove());
+    expect(visible.textContent).not.toContain(plain.slice(0, 60));
+    expect(box.textContent).not.toContain(plain.slice(0, 60));
+    expect(screen.getByTestId('guide-locale-notice').textContent).toContain((copyTable as Record<string, { pendingDraft: string }>)[code]!.pendingDraft);
+  });
+
+  it('Chinese without a draft (guide outside the drafted phases) stays pending with no translated or English treatment shown', () => {
+    view('anaphylaxis', 'zh');
+    expect(screen.getByTestId('guide-locale-treatment').dataset.coverage).toBe('pending');
+    expect(document.body.textContent).not.toContain('Adrenaline (epinephrine) IM is first-line');
+  });
+
+  it('the language switch is explicit and persisted', async () => {
+    await act(async () => { await i18n.changeLanguage('ja'); });
+    view('pediatric-dehydration-shock', 'ja');
+    await act(async () => { fireEvent.click(screen.getByTestId('guide-locale-switch')); });
+    expect(i18n.language).toBe('en');
+    expect(localStorage.getItem(LANG_STORAGE_KEY)).toBe('en');
+    await act(async () => { await i18n.changeLanguage('es'); });
+  });
+
+  it('English keeps the full canonical treatment visible', () => {
+    view('pediatric-blood-transfusion-major-hemorrhage', 'en');
+    expect(screen.getByTestId('guide-locale-treatment').dataset.coverage).toBe('complete');
+    expect(document.body.textContent).toContain('15--20 mg/kg IV, max 1 g over 10 min');
+  });
+});

@@ -1,0 +1,136 @@
+{
+ "guideId": "pediatric-acute-asthma",
+ "sourcePath": "clinical/modules/special-populations.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "177a86bb",
+     "text": "Alcance: asma/sibilancias agudas en niños cuando el asma es el diagnóstico de trabajo. Diferenciar bronquiolitis, cuerpo extraño, anafilaxia, neumonía y obstrucción de la vía aérea superior. Tratar de inmediato mientras se valora la gravedad."
+    },
+    {
+     "source": "413ef9f8",
+     "text": "**Signos de riesgo vital:** somnolencia/confusión/agotamiento, cianosis, tórax silente o mal ventilado, esfuerzo respiratorio débil, bradicardia/hipotensión, hipoxemia refractaria o parada inminente -> avisar precozmente a UCIP/anestesia y preparar el manejo invasivo de la vía aérea."
+    },
+    {
+     "source": "1a603c18",
+     "text": "**Oxígeno (GINA 2026):** el oxígeno suplementario está indicado cuando la SpO2 con aire ambiente es **<92%**. Si se administra, objetivo **≥92% en niños ≤5 años** y **92--95% en niños de 6--11 años**, ajustando por altitud, limitaciones de la medición y enfermedad individual. Esto sustituye la redacción anterior para niños mayores de «94% o más». Tratar de inmediato; estos objetivos específicos del asma no son objetivos para la parada ni para la reanimación inicial indiferenciada."
+    },
+    {
+     "source": "6c8e8fbc",
+     "text": "**Salbutamol/albuterol:** se prefiere pMDI + cámara espaciadora cuando sea factible. En niños ≤5 años, GINA 2026: **4 o más pulsaciones de 100 microgramos/pulsación**, una pulsación cada vez, o **2,5 mg nebulizados**; en la exacerbación moderada/grave repetir aproximadamente cada **20 min hasta 3 dosis**, y después reevaluar. En niños de 6--11 años, la estrategia de atención inicial seleccionada de GINA 2026 usa **4 pulsaciones** en las crisis leves (repetir una vez a los 30--60 min si es necesario), **4--6 pulsaciones** en las moderadas (hasta 3 tratamientos separados 20--30 min) o **6--10 pulsaciones** en las graves/de riesgo vital (repetir cada 20--30 min mientras se organiza el traslado a atención aguda). No aplicar la dosis de crisis grave a todas las presentaciones."
+    },
+    {
+     "source": "77189083",
+     "text": "**Ipratropio:** en la exacerbación moderada/grave o con mala respuesta inicial, GINA 2026 respalda **4 pulsaciones de 20 microgramos** por pMDI/cámara junto con SABA, hasta 3 dosis separadas unos 20--30 min en la primera hora. La alternativa de **250 microgramos nebulizados** aquí es la referencia para ≤5 años; no inferir una única dosis nebulizada para todas las edades."
+    },
+    {
+     "source": "03fd2ec7",
+     "text": "**Corticoide sistémico ≤5 años:** en la exacerbación moderadamente grave/grave, prednisolona **1--2 mg/kg/día**; máximo **20 mg/día si <2 años** y **30 mg/día entre 2--5 años**, habitualmente **3--5 días**. Alternativa: dexametasona **0,3--0,6 mg/kg, máx. 12 mg**, 1 dosis con o sin una segunda dosis al día siguiente."
+    },
+    {
+     "source": "5846dcdf",
+     "text": "**Corticoide sistémico 6--11 años:** prednisona/prednisolona **1--2 mg/kg/día, máx. 40 mg/día**, habitualmente **3--5 días**; dexametasona oral **0,3--0,6 mg/kg, máx. 12 mg**, total 1--2 días."
+    },
+    {
+     "source": "08533246",
+     "text": "**Corticoide sistémico 12--17 años:** cuando esté indicada una pauta sistémica por una exacerbación, prednisona/prednisolona **40--50 mg VO una vez al día**, preferiblemente por la mañana, durante **5--7 días**. Es la pauta del adolescente identificada explícitamente en [GINA 2026, Box 9-2](https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf), no una conversión de la franja de 6--11 años. Las franjas de edad son alternativas: seleccionar la que coincide con la edad documentada, individualizar el caso y revisar la exposición previa a corticoides sistémicos. La referencia no selecciona automáticamente una dosis ni justifica una pauta sistémica en todo episodio leve."
+    },
+    {
+     "source": "bd35c95c",
+     "text": "**Sulfato de magnesio IV:** en niños **≥2 años** con asma aguda grave y respuesta insuficiente tras el tratamiento inicial, GINA 2026 respalda **40--50 mg/kg IV, máx. 2 g**, en perfusión lenta durante **20--60 min**. Es de segunda línea, no rutinario en las crisis leves/moderadas."
+    },
+    {
+     "source": "a2601e8f",
+     "text": "Vigilar la respuesta tras cada ciclo de broncodilatador: trabajo respiratorio, habla, entrada de aire, SpO2, FC, estado mental y fatiga. Comprobar potasio, glucosa y lactato cuando la exposición a beta-agonistas sea alta o el deterioro no tenga explicación."
+    },
+    {
+     "source": "30100849",
+     "text": "Evitar sedantes en un niño con asma grave que respira espontáneamente. Los antibióticos rutinarios, los mucolíticos y la aminofilina IV no son tratamiento estándar de primera línea. La adrenalina IM es para la anafilaxia/angioedema, no para el asma aislada rutinaria."
+    },
+    {
+     "source": "afbbf9c8",
+     "text": "Escalar si no mejora en la primera hora, saturación de oxígeno <92%, fatiga creciente, alteración de la conciencia, tórax silente, hipoxemia/hipercapnia refractarias o necesidad de SABA con más frecuencia que cada 1--2 h. La VNI no debe retrasar la intubación."
+    },
+    {
+     "source": "9034ad46",
+     "text": "**Alta:** mejoría clínica mantenida, oxigenación estable con aire ambiente, espaciado del broncodilatador adecuado para el domicilio, competencia del cuidador, técnica de inhalador/cámara, plan de acción escrito y seguimiento. Asegurar una **estrategia de control que contenga ICS** adecuada a la edad/gravedad; GINA 2026 sigue priorizando el tratamiento antiinflamatorio frente al manejo a largo plazo solo con SABA."
+    },
+    {
+     "source": "d333c38e",
+     "text": "**Solapamiento con anafilaxia:** administrar primero adrenalina IM cuando el asma forma parte de una anafilaxia, y después broncodilatadores. Revisar tras el último broncodilatador antes del alta; se requieren mejoría mantenida y acceso seguro del cuidador. Organizar un seguimiento pediátrico precoz (referencia GINA ≤5 años: en 1--3 días). No se infiere ninguna concentración local de inhalador/producto de esta revisión de referencia."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "177a86bb",
+     "text": "Âmbito: asma/sibilância aguda em crianças quando a asma é o diagnóstico de trabalho. Distinguir bronquiolite, corpo estranho, anafilaxia, pneumonia e obstrução da via aérea superior. Tratar de imediato enquanto se avalia a gravidade."
+    },
+    {
+     "source": "413ef9f8",
+     "text": "**Sinais de risco de vida:** sonolência/confusão/exaustão, cianose, tórax silencioso ou mal ventilado, esforço respiratório fraco, bradicardia/hipotensão, hipoxemia refratária ou paragem iminente -> chamar precocemente UCIP/anestesia e preparar a abordagem invasiva da via aérea."
+    },
+    {
+     "source": "1a603c18",
+     "text": "**Oxigénio (GINA 2026):** o oxigénio suplementar está indicado quando a SpO2 em ar ambiente é **<92%**. Se administrado, alvo **≥92% em crianças ≤5 anos** e **92--95% em crianças de 6--11 anos**, ajustando à altitude, às limitações da medição e à doença individual. Isto substitui a redação anterior para crianças mais velhas de «94% ou mais». Tratar de imediato; estes alvos específicos da asma não são alvos para a paragem nem para a reanimação inicial indiferenciada."
+    },
+    {
+     "source": "6c8e8fbc",
+     "text": "**Salbutamol/albuterol:** prefere-se pMDI + câmara expansora quando exequível. Em crianças ≤5 anos, GINA 2026: **4 ou mais inalações de 100 microgramas/inalação**, uma inalação de cada vez, ou **2,5 mg nebulizados**; na exacerbação moderada/grave repetir cerca de cada **20 min até 3 doses**, e depois reavaliar. Em crianças de 6--11 anos, a estratégia de cuidados iniciais selecionada da GINA 2026 usa **4 inalações** nas crises ligeiras (repetir uma vez após 30--60 min se necessário), **4--6 inalações** nas moderadas (até 3 tratamentos com 20--30 min de intervalo) ou **6--10 inalações** nas graves/com risco de vida (repetir com 20--30 min de intervalo enquanto se organiza a transferência para cuidados agudos). Não aplicar a dose de crise grave a todas as apresentações."
+    },
+    {
+     "source": "77189083",
+     "text": "**Ipratrópio:** na exacerbação moderada/grave ou com má resposta inicial, a GINA 2026 suporta **4 inalações de 20 microgramas** por pMDI/câmara com SABA, até 3 doses com cerca de 20--30 min de intervalo na primeira hora. A alternativa de **250 microgramas nebulizados** aqui é a referência para ≤5 anos; não inferir uma única dose nebulizada para todas as idades."
+    },
+    {
+     "source": "03fd2ec7",
+     "text": "**Corticosteroide sistémico ≤5 anos:** na exacerbação moderadamente grave/grave, prednisolona **1--2 mg/kg/dia**; máximo **20 mg/dia se <2 anos** e **30 mg/dia entre 2--5 anos**, habitualmente **3--5 dias**. Alternativa: dexametasona **0,3--0,6 mg/kg, máx. 12 mg**, 1 dose com ou sem uma segunda dose no dia seguinte."
+    },
+    {
+     "source": "5846dcdf",
+     "text": "**Corticosteroide sistémico 6--11 anos:** prednisona/prednisolona **1--2 mg/kg/dia, máx. 40 mg/dia**, habitualmente **3--5 dias**; dexametasona oral **0,3--0,6 mg/kg, máx. 12 mg**, total 1--2 dias."
+    },
+    {
+     "source": "08533246",
+     "text": "**Corticosteroide sistémico 12--17 anos:** quando estiver indicado um ciclo sistémico por uma exacerbação, prednisona/prednisolona **40--50 mg PO uma vez por dia**, de preferência de manhã, durante **5--7 dias**. É o regime do adolescente identificado explicitamente na [GINA 2026, Box 9-2](https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf), não uma conversão do escalão de 6--11 anos. Os escalões etários são alternativas: selecionar o que corresponde à idade documentada, individualizar o caso e rever a exposição prévia a corticosteroides sistémicos. A referência não seleciona automaticamente uma dose nem justifica um ciclo sistémico em todos os episódios ligeiros."
+    },
+    {
+     "source": "bd35c95c",
+     "text": "**Sulfato de magnésio IV:** em crianças **≥2 anos** com asma aguda grave e resposta insuficiente após o tratamento inicial, a GINA 2026 suporta **40--50 mg/kg IV, máx. 2 g**, em perfusão lenta durante **20--60 min**. É de segunda linha, não de rotina nas crises ligeiras/moderadas."
+    },
+    {
+     "source": "a2601e8f",
+     "text": "Monitorizar a resposta após cada ciclo de broncodilatador: trabalho respiratório, fala, entrada de ar, SpO2, FC, estado mental e fadiga. Verificar potássio, glicose e lactato quando a exposição a beta-agonistas for elevada ou o agravamento não tiver explicação."
+    },
+    {
+     "source": "30100849",
+     "text": "Evitar sedativos numa criança com asma grave em respiração espontânea. Os antibióticos de rotina, os mucolíticos e a aminofilina IV não são tratamento padrão de primeira linha. A adrenalina IM destina-se à anafilaxia/angioedema, não à asma isolada de rotina."
+    },
+    {
+     "source": "afbbf9c8",
+     "text": "Escalar se não melhorar na primeira hora, saturação de oxigénio <92%, fadiga crescente, alteração da consciência, tórax silencioso, hipoxemia/hipercapnia refratárias ou necessidade de SABA com frequência superior a cada 1--2 h. A VNI não deve atrasar a intubação."
+    },
+    {
+     "source": "9034ad46",
+     "text": "**Alta:** melhoria clínica sustentada, oxigenação estável em ar ambiente, espaçamento do broncodilatador adequado ao domicílio, competência do cuidador, técnica de inalador/câmara, plano de ação escrito e seguimento. Assegurar uma **estratégia de controlo contendo ICS** adequada à idade/gravidade; a GINA 2026 continua a privilegiar o tratamento anti-inflamatório em vez da abordagem a longo prazo apenas com SABA."
+    },
+    {
+     "source": "d333c38e",
+     "text": "**Sobreposição com anafilaxia:** administrar primeiro adrenalina IM quando a asma faz parte de uma anafilaxia, e depois broncodilatadores. Rever após o último broncodilatador antes da alta; exigem-se melhoria sustentada e acesso seguro do cuidador. Organizar seguimento pediátrico precoce (referência GINA ≤5 anos: em 1--3 dias). Não se infere nenhuma concentração local de inalador/produto desta revisão de referência."
+    }
+   ]
+  }
+ }
+}

@@ -46,6 +46,12 @@ for (const base of ['/clinical', '/guides'] as const) {
     }
     // Rendering the panel cannot navigate or alter the canonical clinical text.
     expect(screen.getByRole('heading', { level: 1, name: (lang === 'es' || lang === 'pt') ? titles['non-coronary-chest-pain'][lang === 'es' ? 0 : 1]! : getCanonicalGuide('non-coronary-chest-pain')!.title })).toBeInTheDocument();
+    // Issue #209 (owner, 07/12): without a verified treatment in the active language the English canonical body is not shown
+    // silently; it appears only after the user chooses it, and the canonical text itself is unchanged.
+    if (lang === 'zh') {
+      expect(container.querySelector('.canonical-body')).toBeNull();
+      fireEvent.click(screen.getByTestId('guide-locale-show-source'));
+    }
     expect(container.querySelector('.canonical-body')?.textContent).toContain('Antithrombotic treatment must follow the actual diagnosis');
   });
   it.each(ids)(`${base} manually opens existing destination %s`, async (id) => {

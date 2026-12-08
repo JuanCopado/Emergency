@@ -1,0 +1,136 @@
+{
+ "guideId": "anaphylaxis",
+ "sourcePath": "clinical/modules/infection-respiratory.md",
+ "sourceLanguage": "en",
+ "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "b9221003",
+     "text": "Diagnosticar clínicamente ante un compromiso súbito y compatible de la **vía aérea, la respiración o la circulación**, con o sin hallazgos cutáneos/mucosos, tras un desencadenante probable. Los signos cutáneos pueden faltar. Retirar/suspender el desencadenante si es posible de inmediato y pedir ayuda de reanimación."
+    },
+    {
+     "source": "728eec23",
+     "text": "**La adrenalina (epinefrina) IM es de primera línea.** Inyectar en la cara anterolateral del muslo con la solución de **1 mg/mL (1:1000)**. Dosis adulta RCUK/ERC 2025: **500 microgramos IM (0,5 mL)**. Repetir a los **5 min** si persisten los problemas de vía aérea/respiración/circulación."
+    },
+    {
+     "source": "a2f6c3c1",
+     "text": "Dosis IM pediátricas por franjas de edad de la guía completa de anafilaxia del RCUK (2021, todavía la guía completa más reciente en el listado oficial vigente; distinta de la actualización de circunstancias especiales de 2025): >12 años **500 microgramos**; 6--12 años **300 microgramos**; 6 meses--6 años **150 microgramos**; <6 meses **100--150 microgramos**. Usar tablas pediátricas por peso/locales cuando estén disponibles y comprobar de forma independiente las dosis de volumen pequeño."
+    },
+    {
+     "source": "769f010a",
+     "text": "**Vía IM revisada para lactantes menores de 6 meses (aceptación del propietario 2026-11-16):** en la anafilaxia aguda diagnosticada clínicamente con compromiso persistente de vía aérea/respiración/circulación, usar el peso actual verificado: **0,01 mg/kg = 10 microgramos/kg = 0,01 mL/kg de adrenalina 1 mg/mL SIN DILUIR**, inyectada en la cara anterolateral del tercio medio del muslo. Esto selecciona la recomendación basada en el peso de [ERC Paediatric Life Support 2025](https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf) y de [WAO Anaphylaxis Guidance 2020](https://www.worldallergyorganizationjournal.org/article/S1939-4551%2820%2930375-6/fulltext). El techo general por dosis única es 0,5 mg; no es un mínimo ni una dosis esperada en lactantes. La franja RCUK <6 meses de **100--150 microgramos** sigue siendo una alternativa documentada, no un suelo impuesto al cálculo por peso. Reevaluar a los 5 min; una repetición más precoz es una decisión experta individual fuera de esta pauta numérica. El software mantiene accesible el soporte urgente a la decisión, pero no proporciona ninguna dosis de repetición calculada antes de 5 min. Confirmar un dispositivo capaz de administrar con exactitud el volumen exacto; sin redondeo ni dilución automáticos. **No diluir esta dosis IM a 0,1 mg/mL**: esa concentración corresponde a vías IV distintas. La anafilaxia neonatal requiere valoración individual; este contrato no cubre la reanimación al nacer ni la parada cardiaca. Dos dosis IM adecuadas con compromiso persistente activan la valoración experta de anafilaxia refractaria, y la vía IM puede continuar según indicación hasta que haya una perfusión segura en marcha. Detalles y conciliación de fuentes: [contratos revisados de anafilaxia](../references/acute-anaphylaxis-reviewed-2026-11-16.md)."
+    },
+    {
+     "source": "03decd64",
+     "text": "**La adrenalina IM no tiene contraindicación absoluta en la anafilaxia.** Revisar riesgos, interacciones e identidad del producto sin retrasar el tratamiento de primera línea; las contraindicaciones relativas no deben convertirse en un bloqueo general del software."
+    },
+    {
+     "source": "5c4c8bbd",
+     "text": "Colocar en decúbito supino con o sin elevación de piernas, salvo que la dificultad respiratoria obligue a sentarse; en el embarazo usar inclinación/posición lateral izquierda según proceda. Administrar oxígeno a alto flujo y monitorizar."
+    },
+    {
+     "source": "d51d6c2d",
+     "text": "**Fluidos:** administrar precozmente cristaloide isotónico IV en el shock y reevaluar. Bolo de referencia RCUK en adultos **500--1000 mL**; niños **10 mL/kg**, repetido según la respuesta y el riesgo de sobrecarga."
+    },
+    {
+     "source": "cc8b3be5",
+     "text": "El edema progresivo de la vía aérea requiere una planificación experta y precoz de la vía aérea. No retrasar la adrenalina IM mientras se prepara la vía aérea."
+    },
+    {
+     "source": "d183a93c",
+     "text": "**Anafilaxia refractaria:** el compromiso persistente de vía aérea/respiración/circulación tras **2 dosis IM adecuadas de adrenalina** debe activar la vía de anafilaxia refractaria y una **perfusión IV de adrenalina a dosis bajas** por expertos con monitorización continua. Evitar bolos IV de adrenalina sin monitorización."
+    },
+    {
+     "source": "ca6ca3a3",
+     "text": "Los antihistamínicos no tratan el compromiso vital de vía aérea/respiración/circulación. **Los corticoides, incluida la hidrocortisona, no se recomiendan de forma rutinaria en la anafilaxia en adultos ni en niños** ([RCUK 2021, section 5.5](https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf)). Considerarlos solo tras la reanimación inicial en reacciones refractarias o con asma/shock persistentes. No deben sustituir ni retrasar la adrenalina IM, una perfusión de adrenalina indicada ni la reposición de fluidos. Véase la [referencia de corticoides](../references/corticosteroids.md); una tabla de equivalencias no crea una indicación en la anafilaxia."
+    },
+    {
+     "source": "d27418e5",
+     "text": "**Referencia aceptada de perfusión refractaria (aceptación del propietario 2026-11-13):** adrenalina **1 mg completada hasta un volumen final de 100 mL con NaCl 0,9% = 10 microgramos/mL**. Iniciar a **0,5--1 mL/kg/h**, titulando según la respuesta al ritmo eficaz más bajo bajo supervisión experimentada de cuidados críticos. Cálculo: 10 microgramos/mL x 0,5--1 mL/kg/h / 60 = **0,083--0,167 microgramos/kg/min**. Continuar adrenalina IM cada 5 min hasta que la perfusión esté en marcha. Purgar la línea dedicada de la bomba; no conectar en Y ni usar el brazo del manguito de PA. Son obligatorios ECG/SpO2 continuos y PA frecuente, con comprobaciones periódicas de la cánula/extravasación. La preparación, la estabilidad y el intervalo de recambio específicos del producto siguen pendientes de verificación; la aceptación no certifica estos detalles."
+    },
+    {
+     "source": "97a10177",
+     "text": "**Inicio IV revisado (aceptación del propietario 2026-11-16):** la [pauta seleccionada de RCUK 2021 section 6.6](https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf) se aplica a adultos y niños con compromiso respiratorio/circulatorio persistente tras dos dosis IM adecuadas. Usar **0,5 mL/kg/h en gravedad moderada** o **1 mL/kg/h en presentaciones graves con hipotensión/hipoxia**, con la preparación ya especificada de **1 mg completada hasta un volumen final de 100 mL**. Equivalen respectivamente a **0,083333... y 0,166666... microgramos/kg/min**. El cálculo cubre un ritmo de inicio seleccionado por expertos; no impone 1 mL/kg/h como máximo universal de mantenimiento ni genera titulación automática. Si las dos dosis IM previas se separaron menos de 5 min, proporcionar soporte experto urgente a la decisión sin ritmo de inicio IV calculado. Verificar las dosis/horas previas reales, la compatibilidad y el límite de uso específicos del producto, la bomba, la línea dedicada purgada, ECG/SpO2 continuos, PA al menos cada 5 min y vigilancia de extravasación. Detalles: [contratos revisados de anafilaxia](../references/acute-anaphylaxis-reviewed-2026-11-16.md)."
+    },
+    {
+     "source": "fe24149a",
+     "text": "**Observación/alta (NICE NG258, 2026):** considerar **2 h** de observación tras la resolución del edema de vía aérea y la normalización de la respiración, la PA y la FC solo si hubo respuesta rápida en 5--10 min a una dosis IM administrada en los 30 min siguientes al inicio, resolución completa, dos autoinyectores en vigor con uso demostrado y supervisión adulta adecuada si se necesita. Observar al menos **6 h tras la resolución de todos los síntomas** si se necesitaron dos dosis IM o hay anafilaxia bifásica previa. Observar al menos **12 h tras la resolución de todos los síntomas** en reacciones graves que requirieron >2 dosis, asma grave/compromiso respiratorio, absorción continuada del alérgeno, presentación fuera de horario, incapacidad para responder a un deterioro o acceso de urgencia difícil. Son mínimos basados en el riesgo, no plazos automáticos de alta; los casos refractarios necesitan valoración por cuidados críticos."
+    },
+    {
+     "source": "c315cbda",
+     "text": "Antes del alta: entregar recomendaciones escritas sobre recurrencia/urgencias, evitación del desencadenante, dos autoinyectores de adrenalina adecuados con formación cuando esté indicado y derivación a alergología. El propietario acepta esta vía de referencia el 2026-11-13; no se infiere ninguna firma nominal de farmacia, auditoría de existencias locales ni disponibilidad de derivación verificada de forma independiente. El propietario reconfirmó la liberación de los contratos revisados el 2026-11-16: los bloqueos permanentes previos del software quedan sustituidos por comprobaciones específicas del caso de datos de entrada, preparación y monitorización. Esto no certifica el despliegue clínico prospectivo."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-07",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "b9221003",
+     "text": "Diagnosticar clinicamente perante um compromisso súbito e compatível da **via aérea, da respiração ou da circulação**, com ou sem achados cutâneos/mucosos, após um desencadeante provável. Os sinais cutâneos podem estar ausentes. Retirar/suspender o desencadeante se for imediatamente possível e pedir ajuda de reanimação."
+    },
+    {
+     "source": "728eec23",
+     "text": "**A adrenalina (epinefrina) IM é de primeira linha.** Injetar na face anterolateral da coxa com a solução de **1 mg/mL (1:1000)**. Dose de adulto RCUK/ERC 2025: **500 microgramas IM (0,5 mL)**. Repetir após **5 min** se persistirem problemas de via aérea/respiração/circulação."
+    },
+    {
+     "source": "a2f6c3c1",
+     "text": "Doses IM pediátricas por escalões etários da norma completa de anafilaxia do RCUK (2021, ainda a norma completa mais recente na listagem oficial em vigor; distinta da atualização de circunstâncias especiais de 2025): >12 anos **500 microgramas**; 6--12 anos **300 microgramas**; 6 meses--6 anos **150 microgramas**; <6 meses **100--150 microgramas**. Usar tabelas pediátricas por peso/locais quando disponíveis e verificar de forma independente as doses de pequeno volume."
+    },
+    {
+     "source": "769f010a",
+     "text": "**Via IM revista para lactentes com menos de 6 meses (aceitação do proprietário 2026-11-16):** na anafilaxia aguda diagnosticada clinicamente com compromisso persistente da via aérea/respiração/circulação, usar o peso atual verificado: **0,01 mg/kg = 10 microgramas/kg = 0,01 mL/kg de adrenalina 1 mg/mL NÃO DILUÍDA**, injetada na face anterolateral do terço médio da coxa. Isto seleciona a recomendação baseada no peso do [ERC Paediatric Life Support 2025](https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf) e da [WAO Anaphylaxis Guidance 2020](https://www.worldallergyorganizationjournal.org/article/S1939-4551%2820%2930375-6/fulltext). O teto geral por dose única é 0,5 mg; não é um mínimo nem uma dose esperada em lactentes. O escalão RCUK <6 meses de **100--150 microgramas** continua a ser uma alternativa documentada, não um piso imposto ao cálculo por peso. Reavaliar aos 5 min; uma repetição mais precoce é uma decisão especializada individual fora deste regime numérico. O software mantém acessível o apoio urgente à decisão, mas não fornece nenhuma dose de repetição calculada antes de 5 min. Confirmar um dispositivo capaz de administrar com exatidão o volume exato; sem arredondamento nem diluição automáticos. **Não diluir esta dose IM para 0,1 mg/mL**: essa concentração pertence a vias IV distintas. A anafilaxia neonatal requer avaliação individual; este contrato não abrange a reanimação ao nascer nem a paragem cardíaca. Duas doses IM adequadas com compromisso persistente desencadeiam a avaliação especializada de anafilaxia refratária, e a via IM pode continuar conforme indicado até estar em curso uma perfusão segura. Detalhes e conciliação de fontes: [contratos revistos de anafilaxia](../references/acute-anaphylaxis-reviewed-2026-11-16.md)."
+    },
+    {
+     "source": "03decd64",
+     "text": "**A adrenalina IM não tem contraindicação absoluta na anafilaxia.** Rever riscos, interações e identidade do produto sem atrasar o tratamento de primeira linha; as contraindicações relativas não devem tornar-se um bloqueio geral do software."
+    },
+    {
+     "source": "5c4c8bbd",
+     "text": "Posicionar em decúbito dorsal com ou sem elevação dos membros inferiores, salvo se a dificuldade respiratória obrigar a sentar; na gravidez usar inclinação/posicionamento lateral esquerdo conforme apropriado. Administrar oxigénio de alto débito e monitorizar."
+    },
+    {
+     "source": "d51d6c2d",
+     "text": "**Fluidos:** administrar precocemente cristaloide isotónico IV no choque e reavaliar. Bólus de referência RCUK no adulto **500--1000 mL**; crianças **10 mL/kg**, repetido conforme a resposta e o risco de sobrecarga."
+    },
+    {
+     "source": "cc8b3be5",
+     "text": "O edema progressivo da via aérea requer planeamento especializado e precoce da via aérea. Não atrasar a adrenalina IM enquanto se prepara a via aérea."
+    },
+    {
+     "source": "d183a93c",
+     "text": "**Anafilaxia refratária:** o compromisso persistente da via aérea/respiração/circulação após **2 doses IM adequadas de adrenalina** deve desencadear a via de anafilaxia refratária e uma **perfusão IV de adrenalina em dose baixa** por especialistas com monitorização contínua. Evitar bólus IV de adrenalina sem monitorização."
+    },
+    {
+     "source": "ca6ca3a3",
+     "text": "Os anti-histamínicos não tratam o compromisso vital da via aérea/respiração/circulação. **Os corticosteroides, incluindo a hidrocortisona, não são recomendados por rotina na anafilaxia em adultos ou crianças** ([RCUK 2021, section 5.5](https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf)). Considerá-los apenas após a reanimação inicial em reações refratárias ou com asma/choque persistentes. Não devem substituir nem atrasar a adrenalina IM, uma perfusão de adrenalina indicada ou a reposição de fluidos. Ver a [referência de corticosteroides](../references/corticosteroids.md); uma tabela de equivalências não cria uma indicação na anafilaxia."
+    },
+    {
+     "source": "d27418e5",
+     "text": "**Referência aceite de perfusão refratária (aceitação do proprietário 2026-11-13):** adrenalina **1 mg completada até um volume final de 100 mL com NaCl 0,9% = 10 microgramas/mL**. Iniciar a **0,5--1 mL/kg/h**, titulando conforme a resposta para o débito eficaz mais baixo sob supervisão experiente de cuidados intensivos. Cálculo: 10 microgramas/mL x 0,5--1 mL/kg/h / 60 = **0,083--0,167 microgramas/kg/min**. Continuar adrenalina IM a cada 5 min até a perfusão estar em curso. Purgar a linha dedicada da bomba; não ligar em Y nem usar o braço com a braçadeira de PA. São obrigatórios ECG/SpO2 contínuos e PA frequente, com verificações regulares da cânula/extravasão. A preparação, a estabilidade e o intervalo de substituição específicos do produto continuam sujeitos a verificação; a aceitação não certifica estes detalhes."
+    },
+    {
+     "source": "97a10177",
+     "text": "**Início IV revisto (aceitação do proprietário 2026-11-16):** o [regime selecionado do RCUK 2021 section 6.6](https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf) aplica-se a adultos e crianças com compromisso respiratório/circulatório persistente após duas doses IM adequadas. Usar **0,5 mL/kg/h na gravidade moderada** ou **1 mL/kg/h nas apresentações graves com hipotensão/hipoxia**, com a preparação já especificada de **1 mg completada até um volume final de 100 mL**. Equivalem respetivamente a **0,083333... e 0,166666... microgramas/kg/min**. O cálculo abrange um débito inicial selecionado por especialistas; não impõe 1 mL/kg/h como máximo universal de manutenção nem gera titulação automática. Se as duas doses IM anteriores foram separadas por menos de 5 min, fornecer apoio especializado urgente à decisão sem débito inicial IV calculado. Verificar as doses/horas anteriores reais, a compatibilidade e o limite de utilização específicos do produto, a bomba, a linha dedicada purgada, ECG/SpO2 contínuos, PA pelo menos a cada 5 min e vigilância de extravasão. Detalhes: [contratos revistos de anafilaxia](../references/acute-anaphylaxis-reviewed-2026-11-16.md)."
+    },
+    {
+     "source": "fe24149a",
+     "text": "**Observação/alta (NICE NG258, 2026):** considerar **2 h** de observação após resolução do edema da via aérea e normalização da respiração, da PA e da FC apenas se houve resposta rápida em 5--10 min a uma dose IM administrada nos 30 min após o início, resolução completa, dois autoinjetores dentro da validade com utilização demonstrada e supervisão adulta adequada se necessária. Observar pelo menos **6 h após a resolução de todos os sintomas** se foram necessárias duas doses IM ou se há anafilaxia bifásica prévia. Observar pelo menos **12 h após a resolução de todos os sintomas** em reações graves que exigiram >2 doses, asma grave/compromisso respiratório, absorção contínua do alergénio, apresentação fora de horas, incapacidade de responder a um agravamento ou acesso de emergência difícil. São mínimos baseados no risco, não prazos automáticos de alta; os casos refratários precisam de avaliação por cuidados intensivos."
+    },
+    {
+     "source": "c315cbda",
+     "text": "Antes da alta: fornecer indicações escritas sobre recorrência/emergência, evicção do desencadeante, dois autoinjetores de adrenalina adequados com formação quando indicado e referenciação para imunoalergologia. O proprietário aceita esta via de referência em 2026-11-13; não se infere nenhuma validação nominal da farmácia, auditoria de existências locais nem disponibilidade de referenciação verificada de forma independente. O proprietário reconfirmou a libertação dos contratos revistos em 2026-11-16: os bloqueios permanentes anteriores do software são substituídos por verificações específicas do caso de dados de entrada, preparação e monitorização. Isto não certifica a implementação clínica prospetiva."
+    }
+   ]
+  }
+ }
+}
