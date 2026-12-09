@@ -68,3 +68,20 @@ Columnas: ramas recorridas · pasos de algoritmo · pautas de referencia distint
 - El aviso de idioma pasa al backend (`REPORT_LANGUAGE_NOTICE` en «Estado y límites de validación»): vista previa, impresión, JSON, PDF y DOCX llevan el mismo texto. La UI ya no añade una etiqueta que los archivos no tenían. La exportación sigue sin enviar idioma (claves: format, calculation, expected_result, confirmed). Etiquetar no equivale a traducir.
 - Recorrido de amiodarona (`amiodarone-arrest-third`, caso ficticio) en ES/PT/EN con backend real y descargas reales: aviso presente en JSON/PDF/DOCX en los tres idiomas; secciones idénticas entre idiomas; impresión = vista previa; dosis de 300 mg sin cambios.
 - OCR: se prepara el modelo fijado (tessdata_fast 4.1.0, SHA-256 7d4322bd…) con `scripts/prepare_blood_gas_model.py`, el mismo paso que la CI; la guarda no se toca. blood_gas focal 81/81 OK; suite clínica 2456 OK (16 omitidas).
+
+## Seguimiento C32 / v4 (09/12)
+- Corregido: el texto de la fuente (`monitoring_and_warnings`, idéntico a `source.body`) aparecía dos veces en PDF/DOCX. Ahora se imprime una vez («Vigilancia y advertencias · texto de la fuente (original en inglés)»).
+- El informe humano queda separado del registro técnico. Contiene: estado del documento, caso confirmado, resultado u orientación clínica, siguientes pasos, límites, lo no especificado en la fuente, vigilancia y fuentes sin duplicar. No contiene claves internas, `null`/`None` ni volcado de campos.
+- Anexo «Registro técnico de auditoría»: id de pauta, revisión de la fuente, huella SHA-256 del registro íntegro y preámbulo. La revisión del contrato se cita por ruta y SHA-256; su texto íntegro está en la exportación JSON, que conserva todo el registro.
+- Apoyo a decisión (estatus refractario) en lenguaje clínico; «Tratamiento anestésico autorizado por este flujo: No» visible. No se calcula dosis.
+- Encabezado «BORRADOR NO VALIDADO · Farmacología aguda · CLINICALLY_PENDING · no es una orden médica» en cada página. PDF y DOCX lo toman del backend; la impresión del navegador lo repite en `thead`.
+- Paginación A4:
+  - amiodarona: 3 páginas;
+  - estatus refractario: 9 → 4 páginas. La prosa se divide por viñetas con el mismo texto, de modo que ya no hay página a medio llenar.
+- Sin cambios en dosis, unidades, contraindicaciones ni resultados (`snapshot.result` = `result`; 300 mg sin cambios).
+- Comprobado:
+  - suite clínica: 2464 OK (16 omitidas);
+  - pruebas focales: aguda 109 OK, exportación 55 OK;
+  - app: vitest 3138 OK y build OK. Se hizo antes del último cambio de impresión; tras ese cambio, las pruebas focales de TEP, bradicardia, documento, aguda e impresión dan 99 OK, con tsc y build OK.
+  - E2E con backend real en ES/PT/EN: vista previa = impresión = JSON = PDF = DOCX, con el encabezado en las 3 páginas de la impresión A4.
+- Pendiente: CI sobre el SHA exacto (no hay disparador autorizado), pruebas físicas en Windows y traducción clínica verificada.
