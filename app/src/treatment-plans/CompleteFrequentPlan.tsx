@@ -31,7 +31,7 @@ export default function CompleteFrequentPlan({condition,episode,catalog,caseText
   <section className="card space-y-4 p-4" aria-label="Datos de la propuesta">
    <label className="block space-y-1"><span>Patología del adulto</span><select className="input" aria-label="Patología del adulto" value={condition} onChange={e=>onConditionChange(e.target.value)}>{catalog.map(s=><option value={s.key} key={s.key}>{s.title}</option>)}</select></label>
    {!episode.caseText&&<label className="block space-y-1"><span>Caso de evaluación · entrada libre</span><textarea className="input min-h-24" aria-label="Caso de evaluación · entrada libre" value={c.caseText} placeholder="Solo datos ficticios. No se infieren diagnóstico ni datos ausentes." onChange={e=>{onCaseChange(e.target.value);update({caseText:e.target.value});}}/></label>}
-   {(()=>{const label=scopeContextLabel(condition,c.sex);return label?<p className="rounded-xl border border-warn p-2 text-sm font-semibold" role="note" data-testid={label.id} data-review-status={label.reviewStatus}>{label.text}</p>:null;})()}
+   {(()=>{const label=scopeContextLabel(condition,c.sex);return label?<p className="rounded-xl border border-warn p-2 text-sm font-semibold" role="note" data-testid={label.id} data-review-status={label.reviewStatus} data-translation-status={label.translationStatus} lang="es">{label.text}</p>:null;})()}
    <p className="text-sm text-muted">{plan.definition.scope} Datos solo en memoria; no IA ni envío del caso. La revisión de la app no debe retrasar tratamiento urgente.</p>
    <div className="grid gap-3 sm:grid-cols-2">
     {field('age','Edad (años)')}{needsWeight&&field('weight','Peso real (kg)')}

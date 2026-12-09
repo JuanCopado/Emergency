@@ -23,7 +23,7 @@ export function PlanDocumentBody({doc}:{doc:PlanDocument}) {
     </header>
     <section className="plan-doc-section"><h3 className="font-bold">Datos y procedencia</h3>
       <dl className="grid gap-1">{doc.provenance.map(p=><div key={p.label}><dt className="inline font-semibold">{p.label}: </dt><dd className="inline">{p.value}</dd></div>)}</dl></section>
-    <Section title="Problema y alcance" items={[doc.scope]}/>
+    <Section title="Problema y alcance" items={[...doc.scopeNotes,doc.scope]}/>
     {doc.decisions.length>0&&<section className="plan-doc-section"><h3 className="font-bold">Algoritmo · decisiones y bifurcaciones</h3>
       <ol className="list-decimal space-y-1 ps-5">{doc.decisions.map(d=><li key={d.title+d.detail}><strong>{clinicalText(d.title)}.</strong> {clinicalText(d.detail)}
         {d.branches.length>0&&<span className="block text-sm">Ramas: {d.branches.join(' | ')}</span>}</li>)}</ol></section>}

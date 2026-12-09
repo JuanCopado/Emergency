@@ -11,6 +11,7 @@
  *
  * Reusable contract for other conditions/procedures: provide a `PlanSnapshot` producer and a list of selector variants.
  */
+import {referenceScopeNote,scopeContextLabel} from './scopeContext';
 import {applicability,reviewProjection,type ActionBlock,type ReviewAction,type TreatmentLine} from './actionReview';
 import type {PlanAction} from './planAction';
 import {frequentCatalog} from './frequentCatalog';
@@ -35,6 +36,8 @@ export type DocTreatment={
 };
 export type PlanDocument={
   mode:'REFERENCIA'|'PLAN_INDIVIDUAL';family:PlanFamily;key:string;title:string;revision:string;scope:string;
+  /** Etiquetas contextuales del alcance (scopeContext.ts); no modifican `scope` ni las pautas. */
+  scopeNotes:string[];
   banner:string[];provenance:{label:string;value:string}[];
   decisions:{title:string;detail:string;branches:string[]}[];algorithm:string[];
   treatments:DocTreatment[];monitoring:string[];destination:string[];precautions:string[];pending:string[];
@@ -126,7 +129,8 @@ export function referenceDocument(d:PlanDescriptor):PlanDocument{
     ...(treatments.size?[]:['Ninguna pauta farmacológica puede mostrarse sin datos del caso en este plan; consultar el algoritmo y la fuente primaria.']),
     'Pautas que dependen de datos del caso (peso, función renal, dosis previas, presión, tiempos) aparecen como «pendiente» o no se generan en este documento: el motor no inventa datos.',
   ];
-  return {mode:'REFERENCIA',family:d.family,key:d.key,title:d.title,revision:d.revision,scope:d.scope,banner:BANNER_REFERENCE,
+  return {mode:'REFERENCIA',family:d.family,key:d.key,title:d.title,revision:d.revision,scope:d.scope,
+    scopeNotes:d.family==='frequent'?[referenceScopeNote(d.key)?.text].filter((x):x is string=>Boolean(x)):[],banner:BANNER_REFERENCE,
     provenance:[{label:'Datos del caso',value:'Ninguno (documento de referencia sin paciente).'},{label:'Ramas del algoritmo recorridas',value:String(vs.length)},
       {label:'Versión de la evidencia',value:d.revision},{label:'Estado',value:PLAN_DOCUMENT_STATUS}],
     decisions:[...decisions.values()],algorithm:all(p=>p.initial),treatments:[...treatments.values()],
@@ -135,12 +139,13 @@ export function referenceDocument(d:PlanDescriptor):PlanDocument{
 }
 
 /** PLAN_INDIVIDUAL: regimen only for APLICABLE treatments; excluded/reference keep status and reasons, never the dose. */
-export function individualDocument(d:PlanDescriptor,plan:PlanSnapshot,items:readonly ReviewAction[],provenance:{label:string;value:string}[]):PlanDocument{
+export function individualDocument(d:PlanDescriptor,plan:PlanSnapshot,items:readonly ReviewAction[],provenance:{label:string;value:string}[],caseSex=''):PlanDocument{
   const byId=new Map(items.map(i=>[i.id,i]));
   const treatments=plan.lines.map(l=>{const i=byId.get('treatment:'+l.id);const group=i?applicability(i):'REFERENCIA';
     return {id:l.id,name:l.name,group,status:i?.status??'PENDIENTE DE DATOS',branches:[],regimen:group==='APLICABLE'?regimenOf(l):null,
       reasons:[i?.exclusion,...(i?.reasons??[])].filter((r):r is string=>Boolean(r)),sources:[...l.sources]} satisfies DocTreatment;});
   return {mode:'PLAN_INDIVIDUAL',family:d.family,key:d.key,title:d.title,revision:d.revision,scope:d.scope,
+    scopeNotes:d.family==='frequent'?[scopeContextLabel(d.key,caseSex)?.text].filter((x):x is string=>Boolean(x)):[],
     banner:['PLAN INDIVIDUAL · BORRADOR NO VALIDADO','Exportable solo por la ruta revisada (controles clínicos y de privacidad de la versión exacta del caso).',PLAN_DOCUMENT_STATUS],
     provenance,decisions:plan.actions.map(a=>({title:a.title,detail:a.detail,branches:[]})),algorithm:[...plan.initial],treatments,
     monitoring:[...plan.monitoring],destination:[...plan.destination],precautions:[...plan.warnings],pending:uniq(plan.missing),
@@ -148,9 +153,9 @@ export function individualDocument(d:PlanDescriptor,plan:PlanSnapshot,items:read
 }
 
 /** Convenience used by tests and coverage: individual projection straight from a snapshot. */
-export function projectIndividual(d:PlanDescriptor,plan:PlanSnapshot,provenance:{label:string;value:string}[]=[]){
+export function projectIndividual(d:PlanDescriptor,plan:PlanSnapshot,provenance:{label:string;value:string}[]=[],caseSex=''){
   const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??''});
-  return individualDocument(d,plan,items,provenance);
+  return individualDocument(d,plan,items,provenance,caseSex);
 }
 
 /** Plain text rendering (A4 print/PDF parity checks and plain export). Same section order as the visual document. */
@@ -159,7 +164,7 @@ export function planDocumentText(doc:PlanDocument):string{
   return [
     `# PLAN CLÍNICO COMPLETO · ${doc.title}`,...doc.banner,
     sec('Datos y procedencia',doc.provenance.map(p=>`${p.label}: ${p.value}`)),
-    sec('Problema y alcance',[doc.scope]),
+    sec('Problema y alcance',[...doc.scopeNotes,doc.scope]),
     sec('Algoritmo · decisiones',doc.decisions.map(x=>`${x.title}: ${x.detail}${x.branches.length?` [${x.branches.join(' | ')}]`:''}`)),
     sec('Algoritmo · actuación inicial, pruebas y soporte',doc.algorithm),
     sec('Tratamiento',doc.treatments.map(t=>`${t.group==='APLICABLE'?'':t.group+' · '}${t.name}${t.status!==t.group?' · '+t.status:''}`+
