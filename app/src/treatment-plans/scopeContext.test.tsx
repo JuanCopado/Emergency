@@ -3,7 +3,8 @@ import {fireEvent,render,screen} from '@testing-library/react';
 import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
 import ReferencePlanDocument from './PlanDocumentView';
 import {planDescriptor,planDocumentText,projectIndividual,referenceDocument} from './planDocument';
-import {referenceScopeNote,scopeContextLabel} from './scopeContext';
+import {referenceScopeNote,scopeContextLabel,utiBranchDefinition} from './scopeContext';
+import {frequentCatalog} from './frequentCatalog';
 import {emptyFrequentContext,verifiedFrequentPlan} from './verifiedFrequentPlan';
 
 const UTI='cistitis-no-complicada';
@@ -56,5 +57,40 @@ describe('C38 · etiqueta contextual de alcance',()=>{
 
  it('otros planes frecuentes sin etiquetas añadidas',()=>{
   expect(referenceDocument(planDescriptor('frequent','asma-adulto')).scopeNotes).toEqual([]);
+ });
+
+ it('C41 · confirmación de seguridad y diferencial según la rama, sin cambiar pautas ni guardas',()=>{
+  const cat=frequentCatalog.find(d=>d.key===UTI)!;
+  const plan=(sex:string)=>verifiedFrequentPlan(UTI,{...emptyFrequentContext,caseText:'CASO SINTÉTICO',age:'52',sex,jurisdiction:'ES'});
+  const man=plan('man').definition,other=plan('other').definition;
+  expect(man.safety).not.toMatch(/mujer|gestante|nitrofuranto/iu);expect(man.safety).toContain('varón');expect(man.safety).toContain('pendiente de revisión médica');
+  expect(man.initial[0]).not.toMatch(/vaginitis/iu);expect(man.initial[0]).toContain('prostatitis');expect(man.initial.slice(1)).toEqual(cat.initial.slice(1));
+  expect(other.safety).not.toMatch(/He confirmado mujer/u);expect(other.initial).toEqual(cat.initial);
+  for(const sex of ['woman',''])expect(plan(sex).definition).toBe(cat);
+  for(const d of [man,other]){expect(d.scope).toBe(cat.scope);expect(d.followUp).toEqual(cat.followUp);expect(d.sources).toEqual(cat.sources);}
+  expect(utiBranchDefinition('asma-adulto','man',cat)).toBe(cat);
+  // Pautas, bloqueos y pendientes no dependen del texto de la rama: se comparan con la definición del catálogo intacta.
+  const full=(sex:string)=>({...emptyFrequentContext,caseText:'CASO SINTÉTICO',age:'52',sex,jurisdiction:'ES',maleProfile:'localized',urineCulture:'susceptible',tmpSafety:'yes',tmpProduct:'septrin-forte-58501',crcl:'60',option:'fosfomycin',scope:'standard',redFlags:'no',allergy:'none',support:'none',reviewed:true,products:true,criteria:true});
+  for(const sex of ['man','woman','other']){const p=verifiedFrequentPlan(UTI,full(sex));expect(p.lines.length+p.actions.length).toBeGreaterThan(0);
+   expect(JSON.stringify(p.lines)).not.toMatch(/vaginitis/iu);}
+  expect(verifiedFrequentPlan(UTI,full('man')).lines.map(l=>l.id)).toEqual(['tmp-smx']);
+  expect(verifiedFrequentPlan(UTI,full('woman')).lines.map(l=>l.id)).toEqual(['fosfomycin']);
+ });
+
+ it('C41 · pantalla: la casilla cambia con la rama y la confirmación previa no se arrastra',()=>{
+  render(<AdultTreatmentPlans/>);
+  fireEvent.change(screen.getByLabelText('Patología del adulto',{exact:false}),{target:{value:UTI}});
+  const sex=(v:string)=>fireEvent.change(screen.getByLabelText('Perfil de infección urinaria',{exact:true}),{target:{value:v}});
+  const box=(text:RegExp)=>screen.getByText(text).closest('label')!.querySelector('input') as HTMLInputElement;
+  sex('woman');const female=box(/^He confirmado mujer no gestante/u);fireEvent.click(female);expect(female.checked).toBe(true);
+  sex('man');expect(screen.queryByText(/^He confirmado mujer no gestante/u)).toBeNull();
+  const male=box(/^He confirmado varón adulto/u);expect(male.checked).toBe(false);
+  // El documento de referencia (perfil de mujer, sin caso) conserva el catálogo; la sección del caso usa el diferencial de varón.
+  expect(screen.getAllByText(/^Diferenciar cistitis de pielonefritis, vaginitis/u)).toHaveLength(1);expect(screen.getAllByText(/^Diferenciar la ITU baja localizada de prostatitis/u)).toHaveLength(1);
+  fireEvent.click(male);expect(male.checked).toBe(true);
+  sex('man');expect(box(/^He confirmado varón adulto/u).checked).toBe(true);
+  sex('other');expect(box(/^He confirmado que el perfil urinario queda fuera/u).checked).toBe(false);
+  sex('woman');expect(box(/^He confirmado mujer no gestante/u).checked).toBe(false);
+  expect(screen.getAllByText(/^Diferenciar cistitis de pielonefritis, vaginitis/u)).toHaveLength(2);expect(screen.queryByText(/^Diferenciar la ITU baja localizada/u)).toBeNull();
  });
 });
