@@ -96,6 +96,12 @@ describe('avisos sin repetición y bloqueos acotados',()=>{
   expect(document.body.textContent?.split('Añadir el caso sintético concreto.').length).toBe(1);
   expect(document.querySelectorAll('[data-common-pending]').length).toBeGreaterThan(0);
  });
+ it('sin texto libre: el algoritmo queda disponible; los tratamientos pasan a REFERENCIA; el plan no se cierra',()=>{
+  const p=pe({caseText:''});const all=items(p);
+  expect(all.filter(i=>/^(initial|monitoring|destination):/.test(i.id)).every(i=>i.reasons.length===0)).toBe(true);
+  expect(all.filter(i=>i.id.startsWith('treatment:')).every(i=>applicability(i)==='REFERENCIA')).toBe(true);
+  expect(p.missing).toContain('Añadir el caso sintético concreto.');
+ });
  it('un pendiente específico de un fármaco no bloquea las demás opciones',()=>{
   const p=pe({branch:'intermediate',sbp:'120',option:'enoxaparin',hit:'yes'});
   const others=items(p).filter(i=>i.id.startsWith('initial:'));

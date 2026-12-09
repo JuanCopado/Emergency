@@ -79,7 +79,7 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
  const warnings:string[]=[],lines:FrequentLine[]=[];
  const rawAge=num(c.age,0,120),adultScopeOut=key==='gastroenteritis-adulto'&&rawAge!==null&&rawAge<18;
  const age=num(c.age,18,120),weight=num(c.weight,1,500),crcl=num(c.crcl,0,300),egfr=num(c.egfr,0,300);
- if(!c.caseText.trim())hold('*','Añadir caso sintético concreto.');if(age===null)hold('treatments','Edad adulta válida obligatoria.');
+ if(!c.caseText.trim())hold('treatments','Añadir caso sintético concreto.');if(age===null)hold('treatments','Edad adulta válida obligatoria.');
  if(c.scope!=='standard')hold('treatments','Confirmar alcance: adulto no gestante, sin AKI/diálisis/hepatopatía grave ni situación que requiera otra pauta.');
  if(c.allergy!=='none'&&key!=='anafilaxia-adulto')hold('treatments','Aclarar alergia a los fármacos seleccionados; si existe, elegir estrategia apta fuera de este candidato.');
  if(key==='anafilaxia-adulto'&&!['none','present'].includes(c.allergy))hold('adrenaline-im','Revisar alergias/producto sin retrasar adrenalina IM, que no tiene contraindicación absoluta en anafilaxia.');

@@ -27,7 +27,7 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
  let lines:FourLine[]=[];
  const weight=n(c.weight,20,300),crcl=n(c.crcl,0,300),sbp=n(c.sbp,20,300),spo2=n(c.spo2,1,100),add=(line:FourLine)=>lines.push(line);
  if(c.weight.trim()&&weight===null)hold(['noradrenaline','pe-alteplase','enoxaparin','ufh','fondaparinux','dopamine','stroke-ivt','stroke-tenecteplase','stroke-alteplase'],'Peso fuera del intervalo operativo20–300 kg o no numérico: verificar dato/individualizar, no calcular automáticamente. No es una contraindicación clínica por peso.');
- if(!c.caseText.trim())hold('*','Añadir el caso sintético concreto.');
+ if(!c.caseText.trim())hold('treatments','Añadir el caso sintético concreto.');
  if(c.scope!=='standard')hold('treatments','Este candidato cubre adulto no gestante, sin diálisis, lesión renal aguda ni hepatopatía grave; individualizar fuera de ese alcance.');
  if(c.allergy!=='none')hold('treatments','Aclarar alergias a los tratamientos y excipientes propuestos; no hay sustitución automática.');
  if(sbp===null||spo2===null)hold(['oxygen','noradrenaline','pe-alteplase','pe-ufh-after-lysis','nicardipine','stroke-ivt'],'Faltan presión sistólica y saturación válidas.');
