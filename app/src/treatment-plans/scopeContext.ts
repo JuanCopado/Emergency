@@ -16,18 +16,20 @@ export function referenceScopeNote(condition:string):ScopeContextLabel|null{
  return null;
 }
 
-// C41: textos de la rama del caso en ITU. El catálogo de cistitis describe el perfil de mujer; en las ramas varón y «otro perfil»
-// la confirmación de seguridad y el diagnóstico diferencial heredados no se aplican. Solo se reformulan con términos que ya
-// figuran en los campos y guardas de cada rama: sin cambios de pautas, productos, dosis ni guardas. Pendiente de revisión médica.
-const BRANCH_PENDING=' (Texto de la rama pendiente de revisión médica.)';
+// C41/C42: textos de la rama del caso en ITU. El catálogo de cistitis describe el perfil de mujer; en las ramas varón y «otro perfil»
+// la confirmación de seguridad, el diferencial y los textos de elección fosfomicina/nitrofurantoína no se aplican. Textos de rama
+// aceptados por el propietario clínico (P1–P3, C42); sin cambios de pautas, productos, dosis ni guardas. El estado global sigue
+// CLINICALLY_PENDING. El seguimiento de varón reproduce la guarda existente «uti-male-excluded».
 const MALE_SAFETY='He confirmado varón adulto con ITU baja localizada, afebril, sin sospecha de prostatitis ni afectación renal/sistémica; urocultivo/susceptibilidad y antecedentes revisados. TMP-SMX: alergia a sulfamidas/trimetoprima, interacciones de alto riesgo, hiperpotasemia y alteración hematológica valoradas.';
 const OTHER_SAFETY='He confirmado que el perfil urinario queda fuera de la cistitis no complicada (gestante, fiebre, dolor lumbar, sonda o anomalía urológica) y que no se aplican pautas de cistitis simple.';
-const MALE_DIFFERENTIAL='Diferenciar la ITU baja localizada de prostatitis, pielonefritis, ITS e infección complicada o sistémica. No tratar bacteriuria asintomática con este plan.';
-type BranchDefinition={safety:string;initial:string[]};
+const MALE_DIFFERENTIAL='Diferenciar la ITU baja localizada de prostatitis, uretritis/ITS, pielonefritis e infección complicada o sistémica. No tratar bacteriuria asintomática con este plan.';
+const MALE_SUPPORT='Hidratación habitual; no forzar líquidos.';
+const MALE_FOLLOW_UP_LIMIT='No usar esta pauta oral de TMP-SMX en fiebre, prostatitis, pielonefritis o ITU sistémica.';
+type BranchDefinition={safety:string;initial:string[];followUp:string[]};
 /** Definición mostrada y transferida según la rama urinaria seleccionada; mujer y «sin aclarar» conservan el catálogo. */
 export function utiBranchDefinition<T extends BranchDefinition>(condition:string,sex:string,definition:T):T{
  if(condition!==UTI)return definition;
- if(sex==='man')return {...definition,safety:MALE_SAFETY+BRANCH_PENDING,initial:[MALE_DIFFERENTIAL,...definition.initial.slice(1)]};
- if(sex==='other')return {...definition,safety:OTHER_SAFETY+BRANCH_PENDING};
+ if(sex==='man')return {...definition,safety:MALE_SAFETY,initial:[MALE_DIFFERENTIAL,MALE_SUPPORT],followUp:[definition.followUp[0],MALE_FOLLOW_UP_LIMIT]};
+ if(sex==='other')return {...definition,safety:OTHER_SAFETY};
  return definition;
 }

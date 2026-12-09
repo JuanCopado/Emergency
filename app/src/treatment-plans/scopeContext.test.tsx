@@ -59,15 +59,21 @@ describe('C38 · etiqueta contextual de alcance',()=>{
   expect(referenceDocument(planDescriptor('frequent','asma-adulto')).scopeNotes).toEqual([]);
  });
 
- it('C41 · confirmación de seguridad y diferencial según la rama, sin cambiar pautas ni guardas',()=>{
+ it('C41/C42 · textos de rama aceptados (P1–P3): seguridad, diferencial y seguimiento según la rama, sin cambiar pautas ni guardas',()=>{
   const cat=frequentCatalog.find(d=>d.key===UTI)!;
   const plan=(sex:string)=>verifiedFrequentPlan(UTI,{...emptyFrequentContext,caseText:'CASO SINTÉTICO',age:'52',sex,jurisdiction:'ES'});
   const man=plan('man').definition,other=plan('other').definition;
-  expect(man.safety).not.toMatch(/mujer|gestante|nitrofuranto/iu);expect(man.safety).toContain('varón');expect(man.safety).toContain('pendiente de revisión médica');
-  expect(man.initial[0]).not.toMatch(/vaginitis/iu);expect(man.initial[0]).toContain('prostatitis');expect(man.initial.slice(1)).toEqual(cat.initial.slice(1));
+  expect(man.safety).not.toMatch(/mujer|gestante|nitrofuranto/iu);expect(man.safety).toContain('varón');
+  for(const d of [man,other])expect(d.safety).not.toContain('pendiente de revisión');
+  expect(man.initial[0]).not.toMatch(/vaginitis/iu);expect(man.initial[0]).toContain('prostatitis');expect(man.initial[0]).toContain('uretritis/ITS');
+  expect(man.initial[1]).toBe('Hidratación habitual; no forzar líquidos.');
+  expect(man.followUp[0]).toBe(cat.followUp[0]);expect(man.followUp[1]).toBe('No usar esta pauta oral de TMP-SMX en fiebre, prostatitis, pielonefritis o ITU sistémica.');
+  expect(JSON.stringify([man.initial,man.followUp])).not.toMatch(/nitrofuranto|fosfomic|nunca ambos|vaginitis/iu);
+  expect(other.followUp).toEqual(cat.followUp);
   expect(other.safety).not.toMatch(/He confirmado mujer/u);expect(other.initial).toEqual(cat.initial);
   for(const sex of ['woman',''])expect(plan(sex).definition).toBe(cat);
-  for(const d of [man,other]){expect(d.scope).toBe(cat.scope);expect(d.followUp).toEqual(cat.followUp);expect(d.sources).toEqual(cat.sources);}
+  for(const d of [man,other]){expect(d.scope).toBe(cat.scope);expect(d.sources).toEqual(cat.sources);}
+  expect(cat.initial[1]).toContain('nunca ambos');expect(cat.followUp[1]).toContain('nitrofurantoína/fosfomicina');
   expect(utiBranchDefinition('asma-adulto','man',cat)).toBe(cat);
   // Pautas, bloqueos y pendientes no dependen del texto de la rama: se comparan con la definición del catálogo intacta.
   const full=(sex:string)=>({...emptyFrequentContext,caseText:'CASO SINTÉTICO',age:'52',sex,jurisdiction:'ES',maleProfile:'localized',urineCulture:'susceptible',tmpSafety:'yes',tmpProduct:'septrin-forte-58501',crcl:'60',option:'fosfomycin',scope:'standard',redFlags:'no',allergy:'none',support:'none',reviewed:true,products:true,criteria:true});
