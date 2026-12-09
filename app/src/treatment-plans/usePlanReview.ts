@@ -1,6 +1,6 @@
 import type {Dispatch,SetStateAction} from 'react';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
-import {allowActionReview,reviewedActionsText,type ReviewAction} from './actionReview';
+import {allowActionReview,reviewedActionsText,sharedReasons,type ReviewAction} from './actionReview';
 import type {EpisodePlanFacts} from './episodePlanFacts';
 import type {EpisodePlanSlot} from './episodePatient';
 
@@ -57,6 +57,6 @@ export function usePlanReview(items: readonly ReviewAction[], missing: readonly 
       reviewedActionIds:actionIds,medicationSafetyReviewed:true}};
   });
 
-  return {reviewedIds,complete,allEligible:canClose(reviewedIds),record:(action:ReviewAction)=>register(action),
+  return {reviewedIds,complete,allEligible:canClose(reviewedIds),sharedReasons:new Set([...sharedReasons(items)].filter(reason=>missing.includes(reason))),record:(action:ReviewAction)=>register(action),
     reviewComplete:()=>register(),transferred};
 }
