@@ -1,0 +1,112 @@
+{
+  "guideId": "status-epilepticus",
+  "sourcePath": "clinical/modules/neurologic.md",
+  "sourceLanguage": "en",
+  "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+  "locales": {
+    "es": {
+      "review": "machine_draft_unreviewed",
+      "translatedBy": "Claude Code",
+      "date": "2026-12-09",
+      "reviewedBy": null,
+      "blocks": [
+        {
+          "source": "87307e92",
+          "text": "Tratar el estado epiléptico convulsivo generalizado ante una crisis **de 5 minutos o más (≥5 minutos)** o crisis recurrentes sin recuperación. No esperar a los 30 minutos. Estabilizar vía aérea/respiración/circulación, comprobar la glucosa de inmediato, obtener acceso IV/IO, corregir la hipoxia/los electrolitos e investigar en paralelo tóxicos, infección, embarazo/eclampsia, lesiones estructurales y falta de adherencia a la medicación."
+        },
+        {
+          "source": "96f350a3",
+          "text": "**Benzodiacepina de primera línea: administrar pronto una dosis eficaz completa, no fracciones pequeñas repetidas.** Si hay acceso IV y medios de reanimación: lorazepam **0,1 mg/kg IV (máx. 4 mg)**, puede repetirse una vez si la crisis persiste. Alternativa: diazepam **0,15-0,2 mg/kg IV (máx. 10 mg)**, puede repetirse una vez. Sin acceso IV: la pauta de midazolam IM estudiada por la AES es **10 mg si >40 kg o 5 mg con 13-40 kg**, como dosis inicial única; los niños más pequeños requieren su vía pediátrica. Preparar el soporte de vía aérea antes/mientras se administran benzodiacepinas; el riesgo de depresión respiratoria es real, pero el infratratamiento del estado epiléptico también es peligroso."
+        },
+        {
+          "source": "a5f5a4e5",
+          "text": "**Estado establecido refractario a benzodiacepinas:** administrar pronto un antiepiléptico IV de segunda línea a dosis adecuada. La evidencia actual en urgencias respalda una equivalencia clínica entre:\n  - levetiracetam **60 mg/kg IV, máx. 4.500 mg**;\n  - fosfenitoína **20 mg PE/kg IV, máx. 1.500 mg PE**;\n  - valproato sódico **40 mg/kg IV, máx. 3.000 mg**.\n  El ESETT infundió cada una de estas pautas del ensayo en **10 minutos**; usar la preparación/el producto local verificado y un protocolo de infusión monitorizada, no la concentración del vial del ensayo por suposición. Elegir según contraindicaciones, interacciones, embarazo, hepatopatía, trastorno de la conducción cardiaca y disponibilidad local; no retrasar la escalada buscando un fármaco teóricamente superior."
+        },
+        {
+          "source": "57a5e807",
+          "text": "**Alternativa revisada de fenitoína en adultos (aceptación del propietario reconfirmada 2026-11-16):** cuando se elige en lugar de fosfenitoína para un estado convulsivo persistente tras una benzodiacepina adecuada, la referencia de carga inicial es **20 mg/kg IV, máximo 2 g**. El propietario del proyecto adoptó previamente la administración en **al menos 40 min**; es una elección declarada del proyecto, no un requisito universal de las guías. Respetar la velocidad máxima individual, nunca por encima de **50 mg/min**, y velocidades más lentas cuando esté indicado; el contrato revisado exige de forma conservadora **25 mg/min o menos** en pacientes mayores o con cardiopatía. Se requiere monitorización continua de ECG, presión arterial y respiración. La exposición previa a fenitoína/fosfenitoína o de mantenimiento requiere una valoración individualizada de dosis complementaria, no otra carga completa automática. No intercambiar mg de fenitoína por mg PE de fosfenitoína."
+        },
+        {
+          "source": "06376140",
+          "text": "**La dosis y la preparación del producto son capacidades separadas:** la vía global de dosis/tiempo no requiere identificar un hospital. El cálculo opcional de preparación verificada cubre solo los productos y la preparación completa descritos explícitamente en la [referencia revisada del estado epiléptico](../references/acute-status-reviewed-2026-11-16.md): volumen real de diluyente más fármaco, volumen final exacto, filtros específicos del producto, suero salino, uso inmediato y finalización dentro de la ventana de preparación admitida, incluida la administración del fármaco residual. No se infiere ningún volumen nominal de bolsa, sustitución por un producto extranjero ni estabilidad universal. La falta de una preparación verificada impide solo el resultado dependiente en mL/bomba."
+        },
+        {
+          "source": "a234d6e5",
+          "text": "**Límites importantes de selección:** evitar el valproato cuando esté contraindicado (en especial hepatopatía significativa y embarazo/personas con capacidad de gestación, salvo que el beneficio valorado por el especialista supere claramente el riesgo); precaución con fosfenitoína/fenitoína en bradicardia, bloqueo AV o trastorno de conducción importante. El levetiracetam suele ser operativamente más sencillo, pero no es universalmente superior."
+        },
+        {
+          "source": "79c4a0f3",
+          "text": "Si la actividad convulsiva cesa pero la conciencia no se recupera como se espera, sospechar un **estado no convulsivo** y obtener EEG/valoración neurológica urgente en lugar de suponer un estado poscrítico."
+        },
+        {
+          "source": "f58e6ba2",
+          "text": "**Estado epiléptico refractario:** tras una benzodiacepina adecuada más una carga de segunda línea adecuada, implicar a UCI/neurología, asegurar la vía aérea según sea necesario, iniciar EEG continuo y usar una vía de infusión anestésica (p. ej., midazolam/propofol/otra pauta de especialista) con soporte hemodinámico y ventilatorio. Ninguna estrategia anestésica tiene superioridad definitiva."
+        },
+        {
+          "source": "f6310332",
+          "text": "**Liberación del flujo refractario (2026-11-16):** el bloqueo permanente anterior del software se sustituye por un apoyo estructurado a la decisión: confirmar el tratamiento previo adecuado, distinguir convulsiones persistentes, crisis confirmadas por EEG y falta de recuperación de la conciencia, activar el apoyo de especialista/UCI/vía aérea y establecer acceso a EEG o traslado. Las carencias de recursos siguen siendo hallazgos con acción; no ocultan el flujo de escalada. Este contrato no genera ninguna dosis anestésica universal ni ajuste de bomba. La aceptación del propietario consta en la [liberación del contrato agudo](../references/acute-contract-owner-acceptance-2026-11-16.json)."
+        },
+        {
+          "source": "320f9f83",
+          "text": "El embarazo/la eclampsia, las crisis mediadas por tóxicos, la abstinencia alcohólica y las alteraciones metabólicas graves requieren la vía específica de su causa; no aplicar este algoritmo genérico sin modificarlo."
+        },
+        {
+          "source": "7349a35a",
+          "text": "Portugal/Azores: el 2026-11-13 el propietario confirma todos los requisitos locales solicitados (fármacos/preparaciones, acceso/circuito de EEG y escalada a neurología/UCI) y acepta la vía. Esta declaración no identifica marcas/concentraciones ni demuestra EEG continuo en el centro; verificar el producto exacto y la preparación de la bomba en cada administración y usar el circuito confirmado de EEG/escalada. No se infiere ninguna nueva firma independiente de farmacia/neurología ni validación prospectiva."
+        }
+      ]
+    },
+    "pt": {
+      "review": "machine_draft_unreviewed",
+      "translatedBy": "Claude Code",
+      "date": "2026-12-09",
+      "reviewedBy": null,
+      "blocks": [
+        {
+          "source": "87307e92",
+          "text": "Tratar o estado de mal epilético convulsivo generalizado perante uma crise **com duração de 5 minutos ou mais (≥5 minutos)** ou crises recorrentes sem recuperação. Não esperar pelos 30 minutos. Estabilizar via aérea/respiração/circulação, verificar a glicemia de imediato, obter acesso IV/IO, corrigir a hipoxia/os eletrólitos e investigar em paralelo tóxicos, infeção, gravidez/eclâmpsia, lesões estruturais e falta de adesão à medicação."
+        },
+        {
+          "source": "96f350a3",
+          "text": "**Benzodiazepina de primeira linha: administrar prontamente uma dose eficaz completa, não pequenas frações repetidas.** Se houver acesso IV e meios de reanimação: lorazepam **0,1 mg/kg IV (máx. 4 mg)**, pode repetir-se uma vez se a crise persistir. Alternativa: diazepam **0,15-0,2 mg/kg IV (máx. 10 mg)**, pode repetir-se uma vez. Sem acesso IV: o esquema de midazolam IM estudado pela AES é **10 mg se >40 kg ou 5 mg com 13-40 kg**, como dose inicial única; as crianças mais pequenas requerem a sua via pediátrica. Preparar o suporte de via aérea antes/durante a administração de benzodiazepinas; o risco de depressão respiratória é real, mas o subtratamento do estado de mal também é perigoso."
+        },
+        {
+          "source": "a5f5a4e5",
+          "text": "**Estado estabelecido refratário a benzodiazepinas:** administrar prontamente um antiepilético IV de segunda linha em dose adequada. A evidência atual na urgência apoia equivalência clínica entre:\n  - levetiracetam **60 mg/kg IV, máx. 4.500 mg**;\n  - fosfenitoína **20 mg PE/kg IV, máx. 1.500 mg PE**;\n  - valproato de sódio **40 mg/kg IV, máx. 3.000 mg**.\n  O ESETT administrou cada um destes esquemas do ensaio em **10 minutos**; usar a preparação/o produto local verificado e um protocolo de perfusão monitorizada, não a concentração do frasco do ensaio por pressuposto. Escolher de acordo com contraindicações, interações, gravidez, doença hepática, doença da condução cardíaca e disponibilidade local; não atrasar a escalada à procura de um fármaco teoricamente superior."
+        },
+        {
+          "source": "57a5e807",
+          "text": "**Alternativa revista de fenitoína no adulto (aceitação do proprietário reconfirmada 2026-11-16):** quando escolhida em vez da fosfenitoína para estado convulsivo persistente após uma benzodiazepina adequada, a referência de carga inicial é **20 mg/kg IV, máximo 2 g**. O proprietário do projeto adotou previamente a administração em **pelo menos 40 min**; é uma escolha declarada do projeto, não um requisito universal das normas. Respeitar o débito máximo individual, nunca acima de **50 mg/min**, e débitos mais lentos quando indicado; o contrato revisto exige de forma conservadora **25 mg/min ou menos** em doentes idosos ou com doença cardíaca. É necessária monitorização contínua de ECG, pressão arterial e respiração. Exposição prévia a fenitoína/fosfenitoína ou de manutenção requer avaliação individualizada de dose complementar, não outra carga completa automática. Não trocar mg de fenitoína por mg PE de fosfenitoína."
+        },
+        {
+          "source": "06376140",
+          "text": "**A dose e a preparação do produto são capacidades separadas:** a via global de dose/tempo não requer identificar um hospital. O cálculo opcional de preparação verificada cobre apenas os produtos e a preparação completa descritos explicitamente na [referência revista do estado de mal](../references/acute-status-reviewed-2026-11-16.md): volume real de diluente mais fármaco, volume final exato, filtros específicos do produto, soro fisiológico, uso imediato e conclusão dentro da janela de preparação suportada, incluindo a administração do fármaco residual. Não se infere qualquer volume nominal de saco, substituição por produto estrangeiro ou estabilidade universal. A falta de uma preparação verificada impede apenas o resultado dependente em mL/bomba."
+        },
+        {
+          "source": "a234d6e5",
+          "text": "**Limites importantes de seleção:** evitar o valproato quando contraindicado (nomeadamente doença hepática significativa e gravidez/pessoas com potencial para engravidar, salvo se o benefício avaliado pelo especialista superar claramente o risco); precaução com fosfenitoína/fenitoína em bradicardia, bloqueio AV ou doença de condução importante. O levetiracetam é muitas vezes operacionalmente mais simples, mas não é universalmente superior."
+        },
+        {
+          "source": "79c4a0f3",
+          "text": "Se a atividade convulsiva parar mas a consciência não recuperar como esperado, suspeitar de **estado de mal não convulsivo** e obter EEG/avaliação neurológica urgente em vez de presumir um estado pós-crítico."
+        },
+        {
+          "source": "f58e6ba2",
+          "text": "**Estado de mal epilético refratário:** após uma benzodiazepina adequada e uma carga de segunda linha adequada, envolver UCI/neurologia, assegurar a via aérea conforme necessário, iniciar EEG contínuo e usar uma via de perfusão anestésica (p. ex., midazolam/propofol/outro esquema de especialista) com suporte hemodinâmico e ventilatório. Nenhuma estratégia anestésica tem superioridade definitiva."
+        },
+        {
+          "source": "f6310332",
+          "text": "**Libertação do fluxo refratário (2026-11-16):** o bloqueio permanente anterior do software é substituído por apoio estruturado à decisão: confirmar o tratamento prévio adequado, distinguir convulsões persistentes, crises confirmadas por EEG e falta de recuperação da consciência, ativar o apoio de especialista/UCI/via aérea e estabelecer acesso a EEG ou transferência. As lacunas de recursos continuam a ser achados com ação; não ocultam o fluxo de escalada. Este contrato não gera qualquer dose anestésica universal nem programação de bomba. A aceitação do proprietário está registada na [libertação do contrato agudo](../references/acute-contract-owner-acceptance-2026-11-16.json)."
+        },
+        {
+          "source": "320f9f83",
+          "text": "Gravidez/eclâmpsia, crises mediadas por tóxicos, abstinência alcoólica e alterações metabólicas graves requerem a via específica da respetiva causa; não aplicar este algoritmo genérico sem modificação."
+        },
+        {
+          "source": "7349a35a",
+          "text": "Portugal/Açores: em 2026-11-13 o proprietário confirma todos os requisitos locais solicitados (fármacos/preparações, acesso/circuito de EEG e escalada para neurologia/UCI) e aceita a via. Esta declaração não identifica marcas/concentrações nem prova EEG contínuo no local; verificar o produto exato e a preparação da bomba em cada administração e usar o circuito confirmado de EEG/escalada. Não se infere qualquer nova assinatura independente de farmácia/neurologia nem validação prospetiva."
+        }
+      ]
+    }
+  }
+}
