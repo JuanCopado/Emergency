@@ -1,5 +1,6 @@
 import {clinicalText} from './clinicalText';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
+import ReferencePlanDocument from './PlanDocumentView';
 import {contextForPlan,episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
 import PlanActions from './PlanActions';
 import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanReviewSections';
@@ -25,6 +26,7 @@ export default function CompleteAcutePlan({source,episode,caseText,onCaseChange,
     <header className="space-y-2"><h1 className="text-2xl font-bold">Plan inicial · {source.title}</h1>
       <p>Tratamientos seleccionados, dosis, vías, tiempos, cuidados y reevaluación reunidos para revisar el conjunto.</p>
       <p role="note" className="rounded-xl border border-warn p-3 font-semibold">SIMULACIÓN · NO USAR EN PACIENTES. Contenido candidato aceptado por el propietario para evaluación local el {acuteEvidence.ownerAcceptance.date}; siguen vigentes los límites y la revisión de cada caso. Sin despliegue. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.</p></header>
+  <ReferencePlanDocument family="acute" planKey={source.key} title={source.title}/>
   <EpisodeFactsPanel episode={episode}/>
   <PlanActions actions={items.filter(action=>action.id.startsWith("decision:"))} sources={acuteEvidence.sources} review={review}/>
     <section className="card space-y-4 p-4" aria-label="Caso y condiciones del plan">

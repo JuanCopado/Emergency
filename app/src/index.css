@@ -263,3 +263,14 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
   .family-sheet__field-name { width: 31%; }
   .family-sheet__detail .text-warn, .family-sheet__detail .text-danger { color: #000; }
 }
+
+/* Transversal clinical plan document (reference draft): A4 print/PDF with the same content as the screen view. */
+.plan-print-root { display: none; }
+@media print {
+  @page plan-document { size: A4 portrait; margin: 14mm 12mm; }
+  body.print-plan-document > *:not(.plan-print-root) { display: none !important; }
+  body.print-plan-document .plan-print-root { display: block; page: plan-document; color: #000; background: #fff; font-size: 10.5pt; }
+  body.print-plan-document .plan-print-root a { color: #000; text-decoration: none; }
+  body.print-plan-document .plan-doc-card, body.print-plan-document [data-plan-banner] { break-inside: avoid; }
+  body.print-plan-document .plan-doc-section h3 { break-after: avoid; }
+}

@@ -1,0 +1,84 @@
+import {useMemo,useState} from 'react';
+import {createPortal} from 'react-dom';
+import {clinicalText} from './clinicalText';
+import {planDescriptor,referenceDocument,type PlanDocument,type PlanFamily} from './planDocument';
+
+function Section({title,items}:{title:string;items:readonly string[]}) {
+  if(!items.length)return null;
+  return <section className="plan-doc-section"><h3 className="font-bold">{title}</h3>
+    <ul className="list-disc ps-5">{items.map(item=><li key={item}>{clinicalText(item)}</li>)}</ul></section>;
+}
+
+/** Full structured document. Same content on screen and in print (A4); reference regimens are labelled, never as indication. */
+export function PlanDocumentBody({doc}:{doc:PlanDocument}) {
+  const groups=[['APLICABLE','Tratamiento aplicable al caso'],['REFERENCIA',doc.mode==='REFERENCIA'?'Alternativas terapéuticas · pautas de referencia (no son indicación para ningún caso)':'Alternativas de referencia · no aplicables hasta resolver pendientes'],
+    ['EXCLUIDO','Excluido para este caso']] as const;
+  return <article lang="es" className="plan-document space-y-4 [overflow-wrap:anywhere]" data-plan-document={doc.mode} data-plan-key={doc.key}>
+    <header className="space-y-1 border-b border-border pb-2">
+      <h2 className="text-xl font-bold">PLAN CLÍNICO COMPLETO · {clinicalText(doc.title)}</h2>
+      <div role="note" className="rounded-xl border-2 border-danger p-3 font-semibold" data-plan-banner>
+        {doc.banner.map(line=><p key={line}>{line}</p>)}
+      </div>
+    </header>
+    <section className="plan-doc-section"><h3 className="font-bold">Datos y procedencia</h3>
+      <dl className="grid gap-1 sm:grid-cols-2">{doc.provenance.map(p=><div key={p.label}><dt className="inline font-semibold">{p.label}: </dt><dd className="inline">{p.value}</dd></div>)}</dl></section>
+    <Section title="Problema y alcance" items={[doc.scope]}/>
+    {doc.decisions.length>0&&<section className="plan-doc-section"><h3 className="font-bold">Algoritmo · decisiones y bifurcaciones</h3>
+      <ol className="list-decimal space-y-1 ps-5">{doc.decisions.map(d=><li key={d.title+d.detail}><strong>{clinicalText(d.title)}.</strong> {clinicalText(d.detail)}
+        {d.branches.length>0&&<span className="block text-sm">Ramas: {d.branches.join(' | ')}</span>}</li>)}</ol></section>}
+    <Section title="Algoritmo · actuación inicial, pruebas y soporte" items={doc.algorithm}/>
+    <section className="plan-doc-section space-y-3"><h3 className="font-bold">Tratamiento farmacológico y alternativas</h3>
+      {groups.map(([group,label])=>{const ts=doc.treatments.filter(t=>t.group===group);if(!ts.length)return null;
+        return <div key={group} data-doc-group={group} className="space-y-2"><h4 className="font-semibold">{label}</h4>
+          {ts.map(t=><div key={t.id+(t.regimen?.dose??'')} data-doc-treatment={t.id} className={`plan-doc-card rounded-xl border p-3 ${group==='EXCLUIDO'?'border-2 border-danger':'border-border'}`}>
+            <p className="font-bold">{group!=='APLICABLE'&&`${group} · `}{clinicalText(t.name)} · {t.status}</p>
+            {t.regimen?<dl className="text-sm">
+              <div><dt className="inline font-semibold">Dosis: </dt><dd className="inline">{clinicalText(t.regimen.dose)}</dd></div>
+              <div><dt className="inline font-semibold">Vía, frecuencia y duración: </dt><dd className="inline">{clinicalText(t.regimen.route)} · {clinicalText(t.regimen.timing)}</dd></div>
+              <div><dt className="inline font-semibold">Preparación y administración: </dt><dd className="inline">{clinicalText(t.regimen.administration)}</dd></div>
+              <div><dt className="inline font-semibold">Condición y límites: </dt><dd className="inline">{clinicalText(t.regimen.condition)}</dd></div>
+            </dl>:<p className="text-sm">Pauta no trasladada al documento.</p>}
+            {t.reasons.length>0&&<ul className="list-disc ps-5 text-sm">{t.reasons.map(r=><li key={r}>{clinicalText(r)}</li>)}</ul>}
+            {t.branches.length>0&&<p className="text-sm">Rama(s): {t.branches.join(' | ')}</p>}
+            <p className="text-sm">Fuente(s): {t.sources.join(', ')}</p>
+          </div>)}</div>;})}
+      {!doc.treatments.length&&<p>Sin pauta farmacológica generable sin datos del caso.</p>}
+    </section>
+    <Section title="Vigilancia, enfermería y reevaluación" items={doc.monitoring}/>
+    <Section title="Escalada, destino y seguimiento" items={doc.destination}/>
+    <Section title="Precauciones y límites" items={doc.precautions}/>
+    <Section title="Pendientes" items={doc.pending}/>
+    <Section title="Limitaciones de este documento" items={doc.gaps}/>
+    <section className="plan-doc-section"><h3 className="font-bold">Fuentes primarias</h3>
+      <ul className="list-disc ps-5">{doc.sources.map(s=><li key={s.id}>{s.title} · <a className="underline" href={s.url} target="_blank" rel="noreferrer">{s.url}</a></li>)}</ul>
+      <p className="mt-2 text-sm">Versión: {doc.revision}</p></section>
+  </article>;
+}
+
+/**
+ * Shown when a condition opens, before and independently of the form. REFERENCIA only: no case data, printable as a
+ * draft. The individual plan keeps its reviewed export route; it is not printed from here.
+ */
+export default function ReferencePlanDocument({family,planKey,title}:{family:PlanFamily;planKey:string;title?:string}) {
+  const doc=useMemo(()=>referenceDocument(planDescriptor(family,planKey,title)),[family,planKey,title]);
+  const [printing,setPrinting]=useState(false);
+  const print=()=>{
+    setPrinting(true);
+    document.body.classList.add('print-plan-document');
+    const done=()=>{document.body.classList.remove('print-plan-document');setPrinting(false);window.removeEventListener('afterprint',done);};
+    window.addEventListener('afterprint',done);
+    window.setTimeout(()=>{window.print();},0);
+  };
+  const algorithm=doc.decisions.length+doc.algorithm.length;
+  return <section className="card space-y-3 p-4" aria-label="Documento clínico de referencia" data-testid="reference-plan-document">
+    <h2 className="text-lg font-bold">Documento de referencia · algoritmo y alternativas</h2>
+    <p className="font-semibold">BORRADOR NO VALIDADO · consultable sin rellenar el formulario · no es una orden médica ni un plan individual.</p>
+    <p className="text-sm">{algorithm} pasos de algoritmo · {doc.treatments.length} pautas de referencia · {doc.sources.length} fuentes · {doc.gaps.length} limitaciones declaradas.</p>
+    <div className="flex flex-wrap gap-2">
+      <button type="button" className="btn-ghost min-h-9 px-3" data-print-reference onClick={print}>Imprimir / guardar PDF (A4)</button>
+    </div>
+    <details data-reference-details><summary className="cursor-pointer underline">Ver el documento completo</summary>
+      <div className="mt-3"><PlanDocumentBody doc={doc}/></div></details>
+    {printing&&createPortal(<div className="plan-print-root" data-print-document><PlanDocumentBody doc={doc}/></div>,document.body)}
+  </section>;
+}
