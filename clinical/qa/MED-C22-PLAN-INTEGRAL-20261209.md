@@ -100,3 +100,14 @@ Columnas: ramas recorridas · pasos de algoritmo · pautas de referencia distint
   - el PDF impreso por el navegador, leído con Poppler, coincide en texto completo (0 caracteres PUA) y lleva el encabezado en cada página;
   - los 884 caracteres PUA que devuelve pypdf vienen del mapeo de fuentes de Chromium y se registran solo como dato informativo.
 - Pendiente: CI sobre el SHA exacto, pruebas físicas en Windows y traducción verificada (#209 P1).
+
+## Seguimiento CI PR229 / v6 (09/12)
+- PR borrador JuanCopado/Emergency#229. La CI sobre `e9ef69be` falló en dos puntos:
+  - ruff C901 nuevo en `_human_report`;
+  - el verificador de contratos agudos en Chromium no encontraba enteros los párrafos que cruzan de página, porque la cabecera de borrador se extrae en cada salto.
+- Correcciones en `8886fda5`, sin cambios clínicos:
+  - `_human_report` se divide en funciones auxiliares; las secciones salen idénticas en las 61 fixtures, salvo los hashes de revisión;
+  - el verificador retira por página la cabecera y el número de página antes de buscar cada párrafo, y exige la cabecera en todas las páginas;
+  - la hoja de impresión aguda ya no tiene relleno inferior, que añadía una página A4 vacía en 2 de 21 casos.
+- La CI sobre `8886fda5` pasó 13/13, incluidos `qa`, `ui` y `local-quality-lint`. La evidencia se depositó en Drive como `CLAUDE_C22_plan_integral_20261209_v6`.
+- Pendiente: pruebas físicas en Windows y traducción verificada (#209 P1).
