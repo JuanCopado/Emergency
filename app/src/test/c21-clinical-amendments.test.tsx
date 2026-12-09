@@ -204,7 +204,7 @@ describe('C21-B2 · hipoglucemia v2 (MED-HIPOGLUCEMIA-RECUR-DESTINO-20261205)',(
  });
  it('destino sin aclarar → PENDIENTE DE DATOS',()=>{expect(hypo({hypoDischarge:''}).missing.join(' ')).toContain('destino');});
  it('tiamina en alcoholismo/desnutrición sin retrasar glucosa y sin dosis emitida',()=>{
-  const p=hypo({thiamineRisk:'yes',swallow:'unsafe',option:'iv20'});
+  const p=hypo({thiamineRisk:'yes',wernickeSuspected:'no',swallow:'unsafe',option:'iv20'});
   expect(action(p,'hypo-thiamine')?.status).toBe('CONDICIONAL');expect(action(p,'hypo-thiamine')?.detail).toContain('sin retrasar la glucosa');
   expect(p.lines.map(l=>l.id)).toEqual(['iv-glucose']);expect(p.lines.some(l=>/tiamin|thiamin/i.test(l.id))).toBe(false);
   expect(hypo({thiamineRisk:''}).missing.join(' ')).toContain('tiamina');
@@ -291,8 +291,8 @@ describe('A-B2 · tiamina en Wernicke sospechado, separada de la profilaxis',()=
  const w=(patch:Partial<FrequentContext>)=>verifiedFrequentPlan('hipoglucemia-adulto',{...freqBase,glucose:'50',glucoseUnit:'mgdl',swallow:'unsafe',option:'iv10',thiamineRisk:'yes',hypoDischarge:'basal-usual',postGlucose:'110',postGlucoseUnit:'mgdl',hypoRecovered:'yes',...patch});
  const line=(p:ReturnType<typeof w>)=>p.lines.find(l=>l.id==='thiamine-wernicke');
  it('sospecha + producto verificado + preparación/monitorización comprobadas → 500 mg IV cada 8 h, inicialmente 3 días; la glucosa sigue primero',()=>{
-  const p=w({wernickeSuspected:'yes',thiamineProduct:'verified',wernickeReadiness:'yes'});
-  expect(p.missing).toEqual([]);expect(p.lines.map(l=>l.id)).toEqual(['iv-glucose','thiamine-wernicke']);
+  const p=w({wernickeSuspected:'yes',thiamineProduct:'verified',wernickeReadiness:'yes',thiamineProductRef:'Presentación ficticia QA-TIA-01 · ficha/protocolo QA-REF'});
+  expect(p.missing).toEqual([]);expect(line(p)?.name).toContain('QA-TIA-01');expect(line(p)?.administration).toContain('QA-REF');expect(p.lines.map(l=>l.id)).toEqual(['iv-glucose','thiamine-wernicke']);
   expect(line(p)?.dose).toBe('500 mg');expect(line(p)?.timing).toContain('Cada 8 h, inicialmente 3 días');expect(line(p)?.timing).toContain('no suspender automáticamente');
   expect(line(p)?.sources).toEqual(['dhscAlcohol16']);expect(action(p,'hypo-thiamine')).toBeUndefined();
   expect(`${line(p)?.administration}`).not.toMatch(/\d+\s*mL|mL\/h|minutos/);
@@ -312,12 +312,42 @@ describe('A-B2 · tiamina en Wernicke sospechado, separada de la profilaxis',()=
  it('los campos de Wernicke solo aparecen con riesgo y sospecha',()=>{
   const keys=(c:Partial<FrequentContext>)=>frequentFields('hipoglucemia-adulto',{...emptyFrequentContext,...c}).map(f=>f.key);
   expect(keys({thiamineRisk:'no'})).not.toContain('wernickeSuspected');expect(keys({thiamineRisk:'yes'})).toContain('wernickeSuspected');
-  expect(keys({thiamineRisk:'yes',wernickeSuspected:'yes'})).toEqual(expect.arrayContaining(['thiamineProduct','wernickeReadiness']));
+  expect(keys({thiamineRisk:'yes',wernickeSuspected:'yes'})).toEqual(expect.arrayContaining(['thiamineProduct','thiamineProductRef','wernickeReadiness']));
  });
+ // Auditoría 7537030244: trazabilidad de la presentación, profilaxis no sustitutiva y guardas generales.
+ const ok:Partial<FrequentContext>={wernickeSuspected:'yes',thiamineProduct:'verified',wernickeReadiness:'yes',thiamineProductRef:'Presentación ficticia QA-TIA-01 · ficha/protocolo QA-REF'};
+ it.each(['','  ','ab'])('verificado sin identidad/referencia de la presentación (%j) → sin dosis de Wernicke',ref=>{
+  const p=w({...ok,thiamineProductRef:ref});expect(line(p)).toBeUndefined();expect(action(p,'hypo-wernicke')?.detail).toContain('referencia de ficha/protocolo');
+  expect(p.lines.map(l=>l.id)).toEqual(['iv-glucose']);
+ });
+ it('sospecha de Wernicke sin aclarar → sin profilaxis validable; acción PENDIENTE y retención',()=>{
+  const p=w({wernickeSuspected:''});expect(action(p,'hypo-thiamine')).toBeUndefined();
+  expect(action(p,'hypo-wernicke')?.status).toBe('PENDIENTE DE DATOS');expect(p.actions.some(a=>/tiamina/i.test(a.title)&&a.status==='CONDICIONAL')).toBe(false);
+  expect(p.missing.join(' ')).toContain('Wernicke');expect(p.lines.map(l=>l.id)).toEqual(['iv-glucose']);
+ });
+ it.each([
+  ['edad 17',{age:'17'}],['alcance fuera',{scope:'pregnancy'}],['productos sin verificar',{products:false}],['criterios sin comprobar',{criteria:false}],
+  ['revisión pendiente',{reviewed:false}],['alergia presente',{allergy:'present'}],['alergia sin aclarar',{allergy:'unknown'}],
+ ] as [string,Partial<FrequentContext>][])('guarda general (%s) → sin línea de 500 mg; la glucosa IV no se retrasa por la guarda de tiamina',(_n,patch)=>{
+  const p=w({...ok,...patch});expect(line(p)).toBeUndefined();expect(action(p,'hypo-wernicke')?.status).toBe('PENDIENTE DE DATOS');
+  expect(p.lines[0]?.id).toBe('iv-glucose');expect(p.missing.length).toBeGreaterThan(0);
+ });
+ it('control: con vía oral segura la glucosa oral sigue disponible aunque Wernicke esté retenido',()=>{
+  const p=w({...ok,swallow:'safe',option:'oral',thiamineProductRef:''});expect(line(p)).toBeUndefined();expect(p.lines[0]?.id).toBe('oral-glucose');
+ });
+
 });
 describe('C-B2 · TMP-SMX en varón con ITU baja localizada',()=>{
  const m=(patch:Partial<FrequentContext>)=>verifiedFrequentPlan('cistitis-no-complicada',{...freqBase,age:'52',sex:'man',jurisdiction:'ES',maleProfile:'localized',urineCulture:'susceptible',tmpSafety:'yes',tmpProduct:'septrin-forte-58501',crcl:'72',support:'none',...patch});
  const tmp=(p:ReturnType<typeof m>)=>p.lines.find(l=>l.id==='tmp-smx');
+ // Auditoría 7537030244: ninguna guarda general puede coexistir con la dosis.
+ it.each([
+  ['edad 17',{age:'17'}],['edad vacía',{age:''}],['alcance fuera',{scope:'pregnancy'}],['productos sin verificar',{products:false}],['criterios sin comprobar',{criteria:false}],
+  ['revisión pendiente',{reviewed:false}],['banderas rojas sí',{redFlags:'yes'}],['banderas rojas sin aclarar',{redFlags:''}],
+  ['alergia presente con tmpSafety sí',{allergy:'present',tmpSafety:'yes'}],['alergia sin aclarar',{allergy:'unknown'}],['caso vacío',{caseText:''}],
+ ] as [string,Partial<FrequentContext>][])('guarda general (%s) → sin línea TMP-SMX y PENDIENTE',(_n,patch)=>{
+  const p=m(patch);expect(tmp(p)).toBeUndefined();expect(p.lines).toEqual([]);expect(action(p,'uti-tmp-pending')?.status).toBe('PENDIENTE DE DATOS');expect(p.missing.length).toBeGreaterThan(0);
+ });
  it('apto, ClCr 72, Septrin Forte ES → 160/800 mg cada 12 h × 7 días; Furantoína NO INDICADO',()=>{
   const p=m({});expect(p.missing).toEqual([]);expect(p.lines.map(l=>l.id)).toEqual(['tmp-smx']);
   expect(tmp(p)?.dose).toBe('160 mg/800 mg (1 comprimido)');expect(tmp(p)?.timing).toContain('Cada 12 h durante 7 días');

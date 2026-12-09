@@ -104,6 +104,18 @@ Cierre B2: **implementación parcial autorizada + DELIMITACIÓN DOCUMENTADA** de
 | Umbral 70/72 | A: alerta preventiva en 70–71 mg/dL. B: hidrato rápido de 15–20 g en perfil JBDS. Son conductas distintas. | No hay selección automática de protocolo. 70–71 queda por debajo del umbral aprobado para el hidrato lento y marcada para revisión médica. El umbral de rescate (<4 mmol/L) no cambia. |
 | TMP-SMX en varón | EAU 2026: 160/800 mg cada 12 h ×7 días. AEMPS FT 58501: dosis estándar con función renal >30; la mitad con 15–30; «no se recomienda» con <15. | **No aprobado.** Sin línea ni ajuste automático. |
 
+## Auditoría incremental A-B2/C-B2 (PR228, comentario 7537030244) sobre `7ede6e9d`
+
+| Hallazgo | Corrección | Prueba |
+| --- | --- | --- |
+| P1: las guardas generales retenían pero no impedían `add('tmp-smx')` ni `add('thiamine-wernicke')` | `generalExclusion` (caso, edad adulta, alcance, alergia, revisión, productos, criterios y, fuera de anafilaxia/hipoglucemia/asma, banderas rojas) entra en `tmpWhy` y en `wWhy`; sin línea y con PENDIENTE | 11 negativos TMP-SMX (edad 17/vacía, alcance, productos, criterios, revisión, banderas sí/vacío, alergia presente con `tmpSafety` sí, alergia sin aclarar, caso vacío); 7 negativos Wernicke |
+| Glucosa urgente no retrasada | La línea de glucosa se mantiene primera con cualquier guarda de tiamina | `lines[0]` = `iv-glucose` en los 7 negativos; control oral (`oral-glucose`) con Wernicke retenido |
+| Trazabilidad A-B2 | Campo de texto `thiamineProductRef` (presentación y referencia de ficha/protocolo); obligatorio (≥3 caracteres) para la línea; el nombre y la administración citan la referencia; no se infieren dilución ni velocidad | 3 negativos (vacío, espacios, 2 caracteres) |
+| Profilaxis como sustituto | `hypo-thiamine` solo con `wernickeSuspected='no'`; si está vacío: retención + `hypo-wernicke` PENDIENTE, ninguna acción de tiamina CONDICIONAL | Prueba específica |
+| Ruta UI/exportación | `CompleteFrequentPlan`/`PlanTreatments` muestran `plan.lines` del motor: la corrección se hereda. Entrada de texto (no decimal) para la referencia | Suite completa |
+
+No se amplía la indicación ni se modifican dosis, umbrales ni fuentes.
+
 ## Bloqueos reales pendientes
 
 - **B1 · Loperamida:** implementado (resolución por jurisdicción/producto/modalidad). Residual: etiqueta OTC de EE. UU. y otras jurisdicciones sin perfil → PENDIENTE DE DATOS sin dosis; regla de suspensión de la etiqueta US Rx no verificada.
