@@ -277,9 +277,14 @@ describe('C21 auditoría · P1-2 cistitis fuera de alcance sin líneas',()=>{
 describe('C21 auditoría · P1-3 hidrato lento con guarda real',()=>{
  const h=(patch:Partial<FrequentContext>)=>verifiedFrequentPlan('hipoglucemia-adulto',{...freqBase,glucose:'54',glucoseUnit:'mgdl',swallow:'safe',option:'oral',thiamineRisk:'no',hypoDischarge:'basal-usual',postGlucoseUnit:'mgdl',hypoRecovered:'yes',...patch});
  const st=(patch:Partial<FrequentContext>)=>action(h(patch),'hypo-slow-carb')?.status;
- it.each([['71','PENDIENTE DE DATOS'],['72','CONDICIONAL'],['73','CONDICIONAL'],['70','PENDIENTE DE DATOS']])('recontrol %s mg/dL → %s',(v,s)=>expect(st({postGlucose:v})).toBe(s));
+ it.each([['69','PENDIENTE DE DATOS'],['70','CONDICIONAL'],['71','CONDICIONAL'],['72','CONDICIONAL'],['73','CONDICIONAL']])('recontrol %s mg/dL → %s',(v,s)=>expect(st({postGlucose:v})).toBe(s));
  it.each([['3.9','PENDIENTE DE DATOS'],['4.0','CONDICIONAL'],['4','CONDICIONAL']])('recontrol %s mmol/L → %s (sin conversión)',(v,s)=>expect(st({postGlucose:v,postGlucoseUnit:'mmol'})).toBe(s));
- it('franja 70–71 mg/dL: sin redondeo y marcada para revisión médica',()=>{expect(action(h({postGlucose:'71'}),'hypo-slow-carb')?.detail).toContain('pendiente de revisión médica');});
+ // PR228 7542791393: «Redondea a 72» solo para 70–71 mg/dL, con el valor medido conservado y etiquetado.
+ it.each(['70','71'])('franja %s mg/dL → redondeo operativo a 72 etiquetado, valor medido conservado',v=>{const p=h({postGlucose:v});const d=`${action(p,'hypo-slow-carb')?.detail}`;
+  expect(d).toContain(`Recontrol medido ${v} mg/dL (valor original conservado)`);expect(d).toContain('redondeo operativo a 72 mg/dL');expect(p.missing).toEqual([]);});
+ it.each([['69'],['72']])('%s mg/dL sin etiqueta de redondeo',v=>{expect(`${action(h({postGlucose:v}),'hypo-slow-carb')?.detail}`).not.toContain('redondeo');});
+ it('franja 70–71 mantiene las guardas de recuperación y deglución',()=>{const p=h({postGlucose:'71',hypoRecovered:'no'});expect(action(p,'hypo-slow-carb')?.status).toBe('PENDIENTE DE DATOS');expect(action(p,'hypo-slow-carb')?.detail).toContain('valor original conservado');});
+ it('mmol/L sin redondeo ni conversión: 3,9 sigue PENDIENTE',()=>{expect(`${action(h({postGlucose:'3.9',postGlucoseUnit:'mmol'}),'hypo-slow-carb')?.detail}`).not.toContain('redondeo');});
  it('73 mg/dL con somnolencia o vómitos (no recuperado) → PENDIENTE y bloqueado',()=>{const p=h({postGlucose:'73',hypoRecovered:'no'});expect(action(p,'hypo-slow-carb')?.status).toBe('PENDIENTE DE DATOS');expect(p.missing.join(' ')).toContain('hidrato lento');});
  it('sin medida posterior o sin unidad → PENDIENTE y bloqueado',()=>{
   expect(h({postGlucose:''}).missing.join(' ')).toContain('recontrol');expect(st({postGlucose:'90',postGlucoseUnit:''})).toBe('PENDIENTE DE DATOS');
@@ -356,8 +361,18 @@ describe('C-B2 · TMP-SMX en varón con ITU baja localizada',()=>{
  it.each([['31',true],['30',false],['15',false],['14.9',false],['14',false]])('frontera renal ClCr %s → línea %s',(crcl,shown)=>{
   const p=m({crcl});expect(Boolean(tmp(p))).toBe(shown);if(!shown)expect(p.missing.length).toBeGreaterThan(0);
  });
- it('ClCr 30 pertenece a 15–30 (mitad de dosis, sin pauta numérica); <15 «no se recomienda» sin etiqueta de contraindicación',()=>{
-  const at30=action(m({crcl:'30'}),'uti-tmp-renal');expect(at30?.status).toBe('CONDICIONAL');expect(at30?.detail).toContain('mitad de la dosis');expect(at30?.detail).toContain('exactamente 30');
+ // PR228 7542791393: ajuste al 50 % con ClCr 15–30 (ambos incluidos) mediante Septrin 80/400 mg, sin fraccionar el Forte.
+ it.each([['14.9',false],['15',true],['30',true],['30.1',false]])('Septrin 80/400 con ClCr %s → línea al 50 %%: %s',(crcl,shown)=>{
+  const p=m({crcl,tmpProduct:'septrin-80-400-58501'});expect(Boolean(tmp(p))).toBe(shown);
+  if(shown){expect(p.missing).toEqual([]);expect(tmp(p)?.dose).toBe('80 mg/400 mg (1 comprimido) · 50 % de la dosis estándar');expect(tmp(p)?.timing).toContain('Cada 12 h durante 7 días');
+   expect(tmp(p)?.administration).toContain('sulfametoxazol');expect(action(p,'uti-tmp-renal')?.status).toBe('CONDICIONAL');}
+  else expect(action(p,'uti-tmp-pending')?.status).toBe('PENDIENTE DE DATOS');
+ });
+ it.each(['15','30'])('ClCr %s con Septrin Forte → sin fraccionar: PENDIENTE que pide 80/400',crcl=>{const p=m({crcl});expect(tmp(p)).toBeUndefined();expect(action(p,'uti-tmp-pending')?.detail).toContain('Septrin 80/400');});
+ it('ClCr 30,1 con Forte → estándar 160/800',()=>{expect(tmp(m({crcl:'30.1'}))?.dose).toBe('160 mg/800 mg (1 comprimido)');});
+ it.each([[{allergy:'present'}],[{urineCulture:'no'}],[{tmpSafety:'no'}],[{redFlags:'yes'}]] as [Partial<FrequentContext>][])('ClCr 20 con 80/400 y exclusión %j → sin línea',patch=>{expect(tmp(m({crcl:'20',tmpProduct:'septrin-80-400-58501',...patch}))).toBeUndefined();});
+ it('<15 «no se recomienda» sin etiqueta de contraindicación',()=>{
+  const at30=action(m({crcl:'30',tmpProduct:'septrin-80-400-58501'}),'uti-tmp-renal');expect(at30?.status).toBe('CONDICIONAL');expect(at30?.detail).toContain('Mitad de la dosis');expect(at30?.detail).toContain('15 y 30');
   const low=action(m({crcl:'14'}),'uti-tmp-renal');expect(low?.status).toBe('NO INDICADO');expect(low?.detail).toContain('No se recomienda');expect(low?.detail).toContain('no se clasifica como contraindicación absoluta');
  });
  it.each([

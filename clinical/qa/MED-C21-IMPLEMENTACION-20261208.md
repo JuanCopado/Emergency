@@ -116,6 +116,15 @@ Cierre B2: **implementación parcial autorizada + DELIMITACIÓN DOCUMENTADA** de
 
 No se amplía la indicación ni se modifican dosis, umbrales ni fuentes.
 
+## Decisiones explícitas del propietario (PR228, comentario 7542791393; confirmadas en sesión)
+
+| Decisión | Implementación | Prueba |
+| --- | --- | --- |
+| «Redondea a 72» (recontrol 70–71 mg/dL) | 70 ≤ recontrol < 72 mg/dL cuenta como 72 para el hidrato lento; la acción muestra el valor medido y la etiqueta «redondeo operativo a 72 mg/dL». mmol/L sin cambio ni conversión; guardas de recuperación/deglución, recurrencia y destino intactas | 69 PENDIENTE; 70, 71 CONDICIONAL con etiqueta; 72, 73 sin etiqueta; 71 no recuperado PENDIENTE; 3,9 mmol/L PENDIENTE; 4,0 CONDICIONAL |
+| Ajuste al 50 % con ClCr 15–30 (TMP-SMX, varón) | Línea 80/400 mg (1 comprimido de Septrin 80/400 mg, ficha CIMA 58501 §2/§3/§6.5) cada 12 h × 7 días; vigilancia plasmática de sulfametoxazol según la ficha. El Forte no se fracciona (ranurado sin división en dosis iguales acreditada). >30: Forte estándar; <15: «no se recomienda» | ClCr 14,9 sin línea; 15 y 30 línea al 50 %; 30,1 estándar; Forte con 15/30 → PENDIENTE; exclusiones con ClCr 20 sin línea |
+
+Dato técnico no verificado: número de registro propio de la presentación 80/400 (consta dentro de la ficha 58501).
+
 ## Bloqueos reales pendientes
 
 - **B1 · Loperamida:** implementado (resolución por jurisdicción/producto/modalidad). Residual: etiqueta OTC de EE. UU. y otras jurisdicciones sin perfil → PENDIENTE DE DATOS sin dosis; regla de suspensión de la etiqueta US Rx no verificada.
