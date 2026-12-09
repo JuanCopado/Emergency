@@ -270,6 +270,10 @@ REPORT_LANGUAGE_NOTICE = ('IDIOMA · LANGUAGE: original mixto ES/EN — encabeza
 
 REPORT_RUNNING_HEADER = 'BORRADOR NO VALIDADO · Farmacología aguda · CLINICALLY_PENDING · no es una orden médica'
 
+_CAPABILITY_LABELS = {'dose_and_time': 'dosis y tiempo', 'product_withdrawal': 'volumen a retirar del producto',
+                      'pump_setting': 'velocidad de bomba', 'specialist_escalation': 'escalada especializada',
+                      'anaesthetic_regimen': 'pauta anestésica'}
+
 _RESULT_LABELS = {
     'calculation': [('indication', 'Indicación'), ('drug', 'Fármaco'), ('route', 'Vía'), ('dose', 'Dosis'),
                     ('components', 'Componentes y secuencia (no intercambiables)'),
@@ -384,6 +388,12 @@ def _human_report(row, inputs, result, source_revision, snapshot):
             outcome += _decision_lines(v, row)
         else:
             outcome.append(f'{label}: {_value(k, v, result)}')
+    # Explicit scope of this output (C33): what the flow did and did not calculate is printed, never implied.
+    if isinstance(result.get('treatment_calculated'), bool):
+        outcome.append(f"Tratamiento calculado por este flujo: {_number(result['treatment_calculated'])}")
+    if isinstance(result.get('capabilities'), dict) and result['capabilities']:
+        outcome.append('Alcance de esta salida: ' + ' · '.join(
+            f"{_CAPABILITY_LABELS.get(k, k.replace('_', ' '))}: {_number(v)}" for k, v in result['capabilities'].items()))
     # A decision-support flow has no route by design: it is not listed as missing.
     missing = [label for k, label in fields if _empty(result.get(k)) and not (decision and k in ('drug', 'route'))]
     sections = [[heading, []], ['Estado del documento', status], ['Caso confirmado (datos introducidos)', case],

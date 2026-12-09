@@ -380,3 +380,82 @@ class StatusMidazolamSourceRegression(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class FullCoverageC33(unittest.TestCase):
+    """C33: every executable fixture; full-text (not prefix) equivalence; clinically relevant fields always printed."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        bank = json.loads((Path(__file__).resolve().parents[1] / 'qa/V1.44_ACUTE_MEDICATION_CASES.json').read_text(encoding='utf-8'))
+        current = catalog()
+        rev = current['source_revision']
+        cls.cases = []
+        for case in bank['cases']:
+            row = next(r for r in current['regimens'] if r['id'] == case['id'])
+            keys = {f['key'] for f in row['fields']}
+            inputs = {k: v for k, v in {**bank['common'], **case['inputs']}.items() if k in keys}
+            payload = {'regimen_id': case['id'], 'source_revision': rev, 'inputs': inputs}
+            try:
+                data = calculate_request(payload)
+            except ValueError:
+                continue  # negative fixture: the API rejects it by design
+            if not data['blocked']:
+                cls.cases.append((case['id'], payload, data))
+                cls.groups = getattr(cls, 'groups', set()) | {case['group']}
+
+    @staticmethod
+    def _human(sections):
+        return '\n'.join(p for h, ps in sections if h != 'Registro técnico de auditoría' and 'texto de la fuente' not in h for p in ps)
+
+    def test_fixture_bank_reaches_every_group(self):
+        self.assertGreaterEqual(len(self.cases), 20)
+        self.assertEqual(self.groups, {'amiodarone', 'insulin', 'sodium', 'status', 'anaphylaxis', 'reversal'})
+
+    def test_clinically_relevant_result_fields_are_always_printed(self):
+        from acute_medication_api import _RESULT_LABELS, _CAPABILITY_LABELS, _DECISION_LABELS
+        for rid, _, data in self.cases:
+            with self.subTest(rid=rid):
+                result, text = data['result'], self._human(data['report']['sections'])
+                kind = 'decision_support' if result.get('result_kind') == 'decision_support' else 'calculation'
+                for key, label in _RESULT_LABELS[kind]:
+                    value = result.get(key)
+                    if value in (None, '', [], {}) or key == 'decision_support':
+                        continue
+                    self.assertIn(label + ':', text, key)
+                for key in (result.get('decision_support') or {}) if isinstance(result.get('decision_support'), dict) else ():
+                    self.assertIn(_DECISION_LABELS.get(key, key), text, key)
+                for item in result.get('limitations') or []:
+                    self.assertIn(str(item), text)
+                if isinstance(result.get('treatment_calculated'), bool):
+                    self.assertIn('Tratamiento calculado por este flujo: ' + ('Sí' if result['treatment_calculated'] else 'No'), text)
+                for key, value in (result.get('capabilities') or {}).items():
+                    self.assertIn(f"{_CAPABILITY_LABELS[key]}: {'Sí' if value else 'No'}", text, key)
+                for bad in ('null', 'None', 'True', 'False'):
+                    self.assertNotRegex(text, r'\b%s\b' % bad)
+
+    def test_pdf_and_docx_text_equal_the_report_in_full_and_in_order(self):
+        import base64, io, re, zipfile
+        from pypdf import PdfReader
+        from acute_medication_api import REPORT_RUNNING_HEADER
+        squash = lambda t: re.sub(r'\s+', '', t)
+        for rid, payload, data in self.cases:
+            with self.subTest(rid=rid):
+                expected = squash(''.join(h + ''.join(ps) for h, ps in data['report']['sections']))
+                def export(fmt):
+                    out = export_request({'calculation': payload, 'expected_result': data['result'], 'format': fmt, 'confirmed': True})
+                    return base64.b64decode(out['content_base64'])
+                body = []
+                for number, page in enumerate(PdfReader(io.BytesIO(export('pdf'))).pages, 1):
+                    text = squash(page.extract_text() or '')
+                    self.assertTrue(text.startswith(squash(REPORT_RUNNING_HEADER)), (rid, number))
+                    text = text[len(squash(REPORT_RUNNING_HEADER)):]
+                    self.assertTrue(text.startswith(str(number)), (rid, number))
+                    body.append(text[len(str(number)):])
+                self.assertEqual(''.join(body), expected)
+                with zipfile.ZipFile(io.BytesIO(export('docx'))) as z:
+                    xml = z.read('word/document.xml').decode('utf-8')
+                runs = ''.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', xml))
+                runs = runs.replace('&lt;', '<').replace('&gt;', '>').replace('&quot;', '"').replace('&apos;', "'").replace('&amp;', '&')
+                self.assertEqual(squash(runs), expected)
