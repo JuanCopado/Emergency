@@ -1,0 +1,59 @@
+# MED-C22 · Plan clínico integral transversal · cobertura incremental · 2026-12-09
+
+Rama aislada `claude/c22-plan-integral-20261209` (base PR228 `28cf57b1` + contrato `fc081d43`).
+`CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false`. Sin cambios de dosis.
+
+## Qué cambia
+1. Seguridad (P1): exclusión por opción CONTRAINDICADO/NO INDICADO separada de pendientes; la UI separa
+   «Aplicable al caso», «Pautas de referencia» y «Excluido para este caso»; el texto documental nunca traslada
+   la pauta de lo no aplicable. Avisos comunes listados una vez. Falta de texto libre ya no bloquea el algoritmo.
+2. Documento común (P2/P3): `planDocument.ts` (contrato reutilizable) + `PlanDocumentView.tsx`, visible al abrir
+   cada uno de los 18 planes, sin formulario; impresión/PDF A4 con el mismo contenido; BORRADOR NO VALIDADO.
+   El plan individual sigue exportándose solo por la ruta revisada (PDF/DOCX con controles).
+3. Idioma (P4): fuente canónica inglesa de farmacología aguda y documento de referencia fuera de español →
+   «TRADUCCIÓN CLÍNICA PENDIENTE» con original voluntario.
+
+## Regresiones obligatorias (ficticias)
+- TEP en shock + hemorragia mayor activa + anticoagulación reciente + alteplasa: CONTRAINDICADO, sin dosis en
+  UI aplicable ni en documento, plan no cerrable. Controles: elegible (100 mg TOTALES a 80 kg), hemorragia sin
+  aclarar → REFERENCIA, solo anticoagulación reciente → REFERENCIA, cambio de caso.
+- Bradicardia sintomática con bloqueo de alto grado/QRS ancho/trasplante: atropina NO INDICADO con motivo,
+  pauta plegada, no trasladada, plan no bloqueado. Controles: sin bloqueo → aplicable; bloqueo sin aclarar →
+  sin línea y pendiente; marco sin elegir → no se fabrica pauta.
+
+## Matriz · 18 planes (documento de referencia generado desde los motores con caso vacío)
+Columnas: ramas recorridas · pasos de algoritmo · pautas de referencia distintas · vigilancia/destino · fuentes.
+
+| ID | Familia | Estado | Ramas | Algoritmo | Pautas | Vig./Destino | Fuentes | Opciones no generables sin datos | Observaciones |
+|---|---|---|---|---|---|---|---|---|---|
+| asma-adulto | frequent | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 2 | 4 | 3 | 0/2 | 2 | — | Vigilancia integrada en seguimiento (sin sección propia). |
+| epoc-agudizado | frequent | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 2 | 4 | 2 | 0/2 | 5 | — | Vigilancia integrada en seguimiento (sin sección propia). |
+| nac-no-grave | frequent | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 2 | 3 | 2 | 0/2 | 2 | — | Vigilancia integrada en seguimiento (sin sección propia). |
+| cistitis-no-complicada | frequent | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 2 | 4 | 0 | 0/2 | 3 | Fosfomicina3 g · única dosis; Nitrofurantoína MR100 mg · EAU5 días | Ninguna pauta sin datos (función renal/embarazo). Vigilancia integrada en seguimiento (sin sección propia). |
+| pielonefritis-estable | frequent | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 1 | 3 | 1 | 0/2 | 1 | — | Vigilancia integrada en seguimiento (sin sección propia). |
+| colico-renal | frequent | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 1 | 3 | 1 | 0/2 | 2 | — | Vigilancia integrada en seguimiento (sin sección propia). |
+| lumbalgia-aguda | frequent | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 1 | 3 | 1 | 0/2 | 2 | — | Vigilancia integrada en seguimiento (sin sección propia). |
+| migrana-aguda | frequent | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 5 | 3 | 3 | 0/2 | 5 | Sumatriptán + ibuprofeno; Sumatriptán + paracetamol | Vigilancia integrada en seguimiento (sin sección propia). |
+| urticaria-aguda | frequent | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 1 | 3 | 1 | 0/2 | 2 | — | Vigilancia integrada en seguimiento (sin sección propia). |
+| anafilaxia-adulto | frequent | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 1 | 3 | 1 | 0/2 | 2 | — | Vigilancia integrada en seguimiento (sin sección propia). |
+| hipoglucemia-adulto | frequent | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 4 | 4 | 3 | 0/2 | 1 | Glucosa IV10%; Glucosa IV20% | Vigilancia integrada en seguimiento (sin sección propia). |
+| gastroenteritis-adulto | frequent | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 2 | 4 | 1 | 0/2 | 2 | SRO + loperamida si apto | Vigilancia integrada en seguimiento (sin sección propia). |
+| sepsis-shock | acute | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 8 | 4 | 2 | 3/1 | 2 | — | Antimicrobianos por foco no generados sin datos (función renal/peso); selector de foco sin id esperado: no auditado por opción. |
+| edema-agudo-pulmon | acute | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 3 | 4 | 2 | 2/1 | 4 | — | Nitrato/diurético dependen de PAS y dosis previa; no auditado por opción. |
+| embolia-pulmonar | four | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 16 | 5 | 7 | 2/1 | 8 | Bajo riesgo · Fondaparinux; Categoría C · Fondaparinux; Categoría D · Fondaparinux | — |
+| neumonia-grave | four | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 2 | 6 | 2 | 4/1 | 4 | — | Antibióticos no generados sin datos del caso; no auditado por opción. |
+| bradicardia | four | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 8 | 3 | 3 | 1/2 | 2 | ERC · con compromiso · puente; AHA · con compromiso · puente | — |
+| ictus-isquemico | four | PLAN COMPLETO (estructura) · CLINICALLY_PENDING | 7 | 9 | 2 | 3/1 | 3 | IVT estándar · tenecteplase; IVT estándar · alteplase; Control de PA previo a IVT · tenecteplase; Control de PA previo a IVT · alteplase | — |
+
+## Resto del catálogo
+- 131 secciones canónicas (`grep -oE '^## [a-z0-9-]+' clinical/modules/*.md`): 18 con plan interactivo
+  (arriba); el resto **SOLO GUÍA** a efectos de este contrato, sin auditoría individual en este incremento.
+- Contrato reutilizable para nuevos cuadros/procedimientos: aportar un productor `PlanSnapshot` y la lista de
+  selectores de rama (`Variant`, con `expect` por opción); `referenceDocument`/`individualDocument` y la vista
+  impresa no requieren cambios.
+- **PENDIENTE (no inventariado aquí):** cuadros del catálogo sin sección canónica; procedimientos.
+
+## Límites declarados
+- No es cierre global: tres familias/18 planes con documento; alternativas dependientes de datos se declaran.
+- PDF sintético generado por impresión del navegador (Chromium) del mismo DOM; DOCX no cambia (ruta individual).
+- Pruebas físicas Windows: no ejecutadas.
