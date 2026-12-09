@@ -32,7 +32,7 @@ export function PlanDocumentBody({doc}:{doc:PlanDocument}) {
       {groups.map(([group,label])=>{const ts=doc.treatments.filter(t=>t.group===group);if(!ts.length)return null;
         return <div key={group} data-doc-group={group} className="space-y-2"><h4 className="font-semibold">{label}</h4>
           {ts.map(t=><div key={t.id+(t.regimen?.dose??'')} data-doc-treatment={t.id} className={`plan-doc-card rounded-xl border p-3 ${group==='EXCLUIDO'?'border-2 border-danger':'border-border'}`}>
-            <p className="font-bold">{group!=='APLICABLE'&&`${group} · `}{clinicalText(t.name)} · {t.status}</p>
+            <p className="font-bold">{group!=='APLICABLE'&&`${group} · `}{clinicalText(t.name)}{t.status!==group&&` · ${t.status}`}</p>
             {t.regimen?<dl className="text-sm">
               <div><dt className="inline font-semibold">Dosis: </dt><dd className="inline">{clinicalText(t.regimen.dose)}</dd></div>
               <div><dt className="inline font-semibold">Vía, frecuencia y duración: </dt><dd className="inline">{clinicalText(t.regimen.route)} · {clinicalText(t.regimen.timing)}</dd></div>

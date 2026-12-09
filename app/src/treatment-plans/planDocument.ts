@@ -162,7 +162,7 @@ export function planDocumentText(doc:PlanDocument):string{
     sec('Problema y alcance',[doc.scope]),
     sec('Algoritmo · decisiones',doc.decisions.map(x=>`${x.title}: ${x.detail}${x.branches.length?` [${x.branches.join(' | ')}]`:''}`)),
     sec('Algoritmo · actuación inicial, pruebas y soporte',doc.algorithm),
-    sec('Tratamiento',doc.treatments.map(t=>`${t.group==='APLICABLE'?'':t.group+' · '}${t.name} · ${t.status}`+
+    sec('Tratamiento',doc.treatments.map(t=>`${t.group==='APLICABLE'?'':t.group+' · '}${t.name}${t.status!==t.group?' · '+t.status:''}`+
       (t.regimen?` · Dosis: ${t.regimen.dose} · Vía/frecuencia: ${t.regimen.route} · ${t.regimen.timing} · Preparación: ${t.regimen.administration} · Condición: ${t.regimen.condition}`:' · pauta no trasladada')+
       (t.reasons.length?` · Motivos: ${t.reasons.join('; ')}`:'')+(t.branches.length?` · Ramas: ${t.branches.join(' | ')}`:''))),
     sec('Vigilancia y reevaluación',doc.monitoring),sec('Escalada, destino y seguimiento',doc.destination),
