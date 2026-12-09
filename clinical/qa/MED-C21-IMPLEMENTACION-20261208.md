@@ -19,7 +19,7 @@ El documento de Gemini atribuía COR 1 al objetivo glucémico de 140–180 mg/dL
 Verificación:
 - **Hecho:** el resumen indexado de la guía primaria confirma que el objetivo 80–130 mg/dL no se recomienda.
 - **Hecho:** «Guideline in Action», Stroke (PMC12841914), recoge 140–180 mg/dL como COR 2a, LOE C-LD, y 80–130 mg/dL como COR 3: No Benefit, LOE A.
-- **No verificado directamente en la tabla de 2026:** COR 1 / C-LD para la hipoglucemia. Coincide con la orden del propietario, con la edición de 2019 y con resúmenes de 2026.
+- **Evidencia verificada (B3):** tabla de recomendaciones AHA/ASA 2026 §4.5, verificada por el propietario (comentario PR228 7535943313): <60 mg/dL COR 1 / C-LD; 140–180 mg/dL COR 2a / C-LD; 80–130 mg/dL COR 3: No Benefit / A. Reproducción de la tabla: <https://eguideline.guidelinecentral.com/i/1542862-aha-asa-early-management-of-acute-ischemic-stroke-2026/20>. No autoriza cambios de dosis fuera del ictus. La normoglucemia no se trata como hiperglucemia persistente (prueba C21-B3).
 
 El intervalo glucémico aprobado (140–180 mg/dL) no cambia; solo se corrige su clase. No se ha cambiado ninguna recomendación a partir de otra fuente.
 
@@ -39,7 +39,7 @@ El intervalo glucémico aprobado (140–180 mg/dL) no cambia; solo se corrige su
 | ″ | — | EPOC estable sin datos gasométricos: sin cambios (regresión). Con la rama «failure» se exigen los datos. | ″ |
 | MED-GASTRO-SEGURIDAD-FARMACOS-20261208 v2.2 C21 | Edad <18: retención genérica, con la línea de loperamida generada pero bloqueada | Edad <18: `FUERA_DE_ALCANCE_PLAN_ADULTO`, retención global y ninguna línea (ni SRO ni loperamida). Frontera: 17 queda fuera; 18 queda dentro. | `verifiedFrequentPlan.ts` |
 | ″ | Diarrea con fiebre o sangre: línea mostrada y retenida | Sin línea de loperamida. Acción CONTRAINDICADO y retención conservada. | ″ |
-| ″ | Loperamida 2 mg, máximo 12 mg/24 h (SmPC 14912) | Sin cambios: no se inventan dosis. Ver bloqueo B1. | ″ |
+| ″ | Texto global «producto 2 mg, máximo 12 mg» | **B1:** resolución por jurisdicción + medicamento/formulación + modalidad OTC/Rx (`loperamideProfiles.ts`). GB SmPC 14912: 12 mg/24 h. ES Fortasec CIMA 56523: 16 mg/día (8 cápsulas), máximo 2 días, suspender a 48 h. ES Salvacolina Flas CIMA 82401: 16 mg/día (8 comprimidos), interrumpir a 48 h o con fiebre, aspartamo. US Rx (DailyMed, ANDA073192): 16 mg/día. US OTC, «otra», sin producto o producto incoherente con la jurisdicción: PENDIENTE DE DATOS sin dosis. Sangre/fiebre y <18 años prevalecen. SRO se conserva. | `loperamideProfiles.ts`, `verifiedFrequentPlan.ts`, `frequentEvidence.json` |
 
 ## Fuentes
 
@@ -49,27 +49,47 @@ El intervalo glucémico aprobado (140–180 mg/dL) no cambia; solo se corrige su
 - IDSA 2017, diarrea infecciosa, Rec. 47: <https://www.idsociety.org/practice-guideline/infectious-diarrhea/>.
 - La ficha técnica de loperamida se mantiene como fuente regulatoria separada (`loperamide`).
 
-## Hipoglucemia y cistitis
+## B2 · Hipoglucemia v2 y cistitis v2.1: matriz aprobado → implementado → prueba → pendiente
 
-No se modifican en este incremento.
+Contratos vecinos revisados antes de declarar ausencias: `frequentCatalog.ts` (texto inicial/seguimiento), `frequentAssessment.ts`, `frequentCanonicalBindings.json`, `CompleteFrequentPlan.tsx`, `clinical-guides/decisionPaths.json` y `clinical/modules/renal-metabolic.md`. Ninguno contenía guardas ejecutables de tiamina, destino o métrica AEMPS para estos planes.
 
-- **MED-HIPOGLUCEMIA-RECUR-DESTINO-20261205 v2 · implementación parcial, no verificada en su totalidad.** En el candidato constan:
-  - el gating por deglución y la elección de vía oral, IV al 10 % o IV al 20 %;
-  - el aviso de supervisión ante sulfonilurea o recurrencia;
-  - la advertencia de no retirar automáticamente la insulina basal en DM1.
+### MED-HIPOGLUCEMIA-RECUR-DESTINO-20261205 v2
 
-  No consta la tiamina. No se ha cotejado regla a regla.
-- **MED-CISTITIS-EXCLUSION-RENAL-20261208 v2.1 · implementación parcial, no verificada en su totalidad.** En el candidato constan:
-  - la separación entre ClCr (fosfomicina) y eGFR (nitrofurantoína);
-  - la duración de 5 días (EAU).
+| Regla aprobada | Implementado (archivo/función) | Prueba | Pendiente |
+| --- | --- | --- | --- |
+| Rescate oral 15–20 g si vía oral segura; recontrol 10–15 min | Ya existía: `verifiedFrequentPlan` línea `oral-glucose` | fixture + `verified-frequent-plans` | — |
+| Vía oral bloqueada con somnolencia, disfagia, vómitos o NPO | Existía (`hypo-oral-route` CONTRAINDICADO); etiqueta ampliada | C21-B2 «vía oral bloqueada» | — |
+| Glucosa IV 10 % (150–200 mL) / 20 % (75–100 mL) en 15 min | Ya existía: 200 mL al 10 % / 100 mL al 20 % (20 g), dentro del intervalo | `verified-frequent-plans` | — |
+| Glucagón 1 mg IM si no hay vía; ineficacia con hepatopatía/alcohol/sulfonilurea | Ya existía (`glucagon` + `glucagonSuitable`) | `verified-frequent-plans` | — |
+| HC lentos 15–20 g solo tras ≥72 mg/dL, consciencia y tolerancia | **Nuevo:** acción `hypo-slow-carb` CONDICIONAL | C21-B2 | — |
+| Tiamina IV en alcoholismo/desnutrición sin retrasar glucosa | **Nuevo:** campo `thiamineRisk`; acción `hypo-thiamine` CONDICIONAL **sin dosis** | C21-B2 | Dosis: el texto aprobado dice 100–200 mg y `renal-metabolic.md` recoge 200–300 mg IV en alto riesgo. Discrepancia entre fuentes → no se emite pauta. Requiere decisión del propietario. |
+| Bloqueo de alta precoz (sulfonilurea, sobredosis basal/ultralenta, recurrencia, LRA/hepatopatía grave, sin soporte) | **Nuevo:** campo `hypoDischarge`; `hypo-early-discharge` CONTRAINDICADO + retención de destino | C21-B2 positiva (79 años, glibenclamida) | Horas de observación (12–24 h del caso sintético) no se automatizan. |
+| Excepción: basal habitual DM1/DM2, episodio leve aislado, estable, con apoyo → alta permitida; no suspender basal en DM1 | **Nuevo:** `hypo-basal-discharge` CONDICIONAL sin retención | C21-B2 negativa (DM1 tras ejercicio) | — |
+| Umbral de población <70 mg/dL | El plan corrige con <4 mmol/L (72 mg/dL, JBDS) | `verified-frequent-plans` (72 no trata) | Discrepancia 70 vs 72 mg/dL registrada; no se cambia sin orden. |
 
-  La excepción AEMPS para eGFR 30–44 en MDR no está automatizada: el código la retiene. La restricción en varones es más amplia: cualquier perfil distinto de «mujer no gestante» se retiene.
+### MED-CISTITIS-EXCLUSION-RENAL-20261208 v2.1
+
+Ficha AEMPS Furantoína 50 mg (CIMA 22974, rev. febrero 2019) leída el 09/12: §4.1 solo niñas >6 años, adolescentes y mujeres; §4.3 contraindicada con ClCr <45; §4.2.1/§4.4 30–44 solo con antecedente/sospecha de multirresistencia; §4.4 no indicada en ITU de varones ni vías altas.
+
+| Regla aprobada | Implementado (archivo/función) | Prueba | Pendiente |
+| --- | --- | --- | --- |
+| Cistitis no complicada solo en mujer no gestante sin complicación | Ya existía (`sex`≠woman → retención); opciones `man` y «otro» explícitas | `verified-frequent-plans` | — |
+| ITU en varón: urocultivo + 7 días; sin Furantoína en España | **Nuevo:** `uti-male` CONDICIONAL; con `jurisdiction=ES`, `uti-male-nitro-es` CONTRAINDICADO | C21-B2 negativa (varón 52 años) | Pauta TMP-SMX: sin dosis en el texto aprobado → no se emite. |
+| Métrica: ClCr (AEMPS) frente a eGFR (MHRA), sin intercambiar | **Nuevo:** con ES el campo pasa a ClCr; fuera de ES se mantiene eGFR | C21-B2 | Sin jurisdicción se conserva el perfil EAU/MHRA aprobado. |
+| Bloqueo duro <30 | **Nuevo:** `uti-nitro-renal` CONTRAINDICADO (ClCr en ES, eGFR fuera) | C21-B2 | — |
+| ClCr 30–44 en España: no off-label; fosfomicina o valoración médica por MDR; sin autohabilitar | **Nuevo:** `uti-nitro-30-44` CONDICIONAL + retención | C21-B2 positiva (ClCr 38, BLEE) | — |
+| Producto español Furantoína 50 mg | Sin línea: `uti-nitro-es-product` PENDIENTE DE DATOS | C21-B2 | La ficha da 50–100 mg cada 8 h, 5–7 días (§4.2.1). No se implementa sin orden expresa (no extrapolar la línea MR 100 mg). |
+| Duraciones (fosfomicina 1 d; nitrofurantoína 5 d EAU / 5–7 d AEMPS) | Fosfomicina 3 g DU y nitrofurantoína MR 5 d (EAU) ya existían | `verified-frequent-plans` | Pivmecilinam no está en el plan. |
+| No combinar fosfomicina + nitrofurantoína ni metoclopramida rutinaria | Ya existía (una sola opción + texto) | `verified-frequent-plans` | — |
+| Gestación (urocultivo, 7 días, evitar nitrofurantoína en las 2 últimas semanas, G6PD) | Gestante queda fuera del perfil («otro» → retención) | `verified-frequent-plans` | Rama gestante no automatizada. |
+
+Cierre B2: **implementación parcial autorizada + DELIMITACIÓN DOCUMENTADA** de lo pendiente. No es un PASS completo.
 
 ## Bloqueos reales pendientes
 
-- **B1 · Loperamida en adultos según jurisdicción.** La conciliación cita un máximo de 16 mg/día durante 2 días en España (Fortasec / Salvacolina) y 8 mg/día OTC o 16 mg/día con receta en EE. UU. Ninguna de esas reglas está implementada en este candidato, que conserva el máximo de 12 mg/24 h del producto SmPC 14912. No se implementan aquí porque la orden C21 prohíbe crear dosis nuevas. Requiere localizar la implementación aprobada (v2.1) o una orden expresa.
-- **B2 · Hipoglucemia v2 y cistitis v2.1.** Falta el cotejo completo de la implementación (ver arriba).
-- **B3 · Clase de la hipoglucemia <60 mg/dL.** COR 1 / C-LD no se ha leído directamente en la tabla de 2026.
+- **B1 · Loperamida:** implementado (resolución por jurisdicción/producto/modalidad). Residual: etiqueta OTC de EE. UU. y otras jurisdicciones sin perfil → PENDIENTE DE DATOS sin dosis; regla de suspensión de la etiqueta US Rx no verificada.
+- **B2:** ver la columna «Pendiente» de la matriz anterior (dosis de tiamina, horas de observación, umbral 70/72 mg/dL, pauta de Furantoína ES, TMP-SMX en varón, rama gestante).
+- **B3:** resuelto documentalmente (evidencia verificada por el propietario).
 
 ## Pruebas
 

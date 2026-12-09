@@ -2,6 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {emptyFourContext,verifiedFourPlan,type FourContext} from '../treatment-plans/verifiedFourPlan';
 import {emptyFrequentContext,frequentEvidence,frequentFields,verifiedFrequentPlan,type FrequentContext} from '../treatment-plans/verifiedFrequentPlan';
 import {copdNivAssessment,type NivInput} from '../treatment-plans/copdNiv';
+import {loperamideProfiles,resolveLoperamide} from '../treatment-plans/loperamideProfiles';
 import {reviewProjection} from '../treatment-plans/actionReview';
 import fourEvidence from '../treatment-plans/fourPlanEvidence.json';
 
@@ -122,7 +123,7 @@ describe('C21 · EPOC VNI (MED-EPOC-O2-VNI-GUARD-20261205 v2.2 C21)',()=>{
 });
 
 describe('C21 · gastroenteritis aguda (MED-GASTRO-SEGURIDAD-FARMACOS-20261208 v2.2 C21)',()=>{
- const gastro=(patch:Partial<FrequentContext>={})=>verifiedFrequentPlan('gastroenteritis-adulto',{...emptyFrequentContext,caseText:'CASO SINTÉTICO C21',age:'28',weight:'70',scope:'standard',allergy:'none',redFlags:'no',reviewed:true,products:true,criteria:true,option:'loperamide',diarrheaRisk:'no',...patch});
+ const gastro=(patch:Partial<FrequentContext>={})=>verifiedFrequentPlan('gastroenteritis-adulto',{...emptyFrequentContext,caseText:'CASO SINTÉTICO C21',age:'28',weight:'70',scope:'standard',allergy:'none',redFlags:'no',reviewed:true,products:true,criteria:true,option:'loperamide',diarrheaRisk:'no',jurisdiction:'GB',loperamideProduct:'uk-ipca-14912',...patch});
  it('15 años con diarrea acuosa afebril → FUERA_DE_ALCANCE_PLAN_ADULTO sin pauta de loperamida',()=>{
   const p=gastro({age:'15'});
   expect(p.scopeStatus).toBe('FUERA_DE_ALCANCE_PLAN_ADULTO');expect(p.lines).toEqual([]);expect(p.missing.join(' ')).toContain('FUERA_DE_ALCANCE_PLAN_ADULTO');
@@ -134,14 +135,112 @@ describe('C21 · gastroenteritis aguda (MED-GASTRO-SEGURIDAD-FARMACOS-20261208 v
  });
  it('adulto con diarrea acuosa: conserva las reglas ya aprobadas en este candidato (sin dosis nuevas)',()=>{
   const p=gastro();expect(p.missing).toEqual([]);expect(p.lines.map(l=>l.id)).toEqual(['ors','loperamide']);
-  const lop=p.lines.find(l=>l.id==='loperamide');expect(lop?.dose).toBe('4 mg inicial;2 mg tras cada deposición líquida');expect(lop?.timing).toContain('12 mg/24 h');
+  const lop=p.lines.find(l=>l.id==='loperamide');expect(lop?.dose).toBe('4 mg inicial; 2 mg tras cada deposición líquida');expect(lop?.sources).toContain('loperamide');expect(lop?.timing).toContain('12 mg/24 h');
  });
  it('adulto con diarrea sanguinolenta → bloqueo de loperamida sin mostrar pauta',()=>{
   const p=gastro({age:'35',diarrheaRisk:'yes'});
   expect(p.lines.some(l=>l.id==='loperamide')).toBe(false);expect(action(p,'gastro-loperamide')?.status).toBe('CONTRAINDICADO');expect(p.missing.length).toBeGreaterThan(0);
   expect(p.lines.map(l=>l.id)).toEqual(['ors']);
  });
+ // B1 (PR228): resolución por jurisdicción + producto/formulación + modalidad. Sin perfil verificado → sin dosis.
+ const lop=(p:ReturnType<typeof gastro>)=>p.lines.find(l=>l.id==='loperamide');
+ it.each([
+  ['GB','uk-ipca-14912','12 mg/24 h','loperamide'],
+  ['ES','es-fortasec-56523','16 mg/día (8 cápsulas)','loperamideFortasec'],
+  ['ES','es-salvacolina-82401','16 mg/día (8 comprimidos)','loperamideSalvacolina'],
+  ['US','us-rx-anda073192','16 mg/día (8 cápsulas)','loperamideUsRx'],
+ ])('perfil verificado %s/%s → máximo de su propia ficha',(jurisdiction,product,max,source)=>{
+  const p=gastro({jurisdiction,loperamideProduct:product});
+  expect(p.missing).toEqual([]);expect(lop(p)?.timing).toContain(max);expect(lop(p)?.sources).toEqual([source,'diarrhea']);
+  expect(action(p,'gastro-loperamide-product')).toBeUndefined();
+ });
+ it.each([
+  ['','',''],['GB','',''],['ES','',''],['US','',''],['other','',''],['other','uk-ipca-14912',''],
+  ['US','us-otc','OTC'],['ES','uk-ipca-14912',''],['GB','es-fortasec-56523',''],['US','es-salvacolina-82401',''],['ES','us-rx-anda073192',''],['ES','producto-inventado',''],['XX','uk-ipca-14912',''],
+ ])('sin resolver (jurisdicción=%j, producto=%j) → PENDIENTE DE DATOS sin dosis',(jurisdiction,product,word)=>{
+  const p=gastro({jurisdiction,loperamideProduct:product});
+  expect(lop(p)).toBeUndefined();expect(p.lines.map(l=>l.id)).toEqual(['ors']);
+  expect(action(p,'gastro-loperamide-product')?.status).toBe('PENDIENTE DE DATOS');
+  expect(p.missing.join(' ')).toContain('PENDIENTE DE DATOS');if(word)expect(p.missing.join(' ')).toContain(word);
+  expect(JSON.stringify(p.lines)).not.toMatch(/\b(12|16) mg/);
+ });
+ it('negativos: UK 14912 nunca 16 mg; Fortasec ES nunca 12 mg; ningún perfil sin fuente propia',()=>{
+  const uk=lop(gastro())!,fortasec=lop(gastro({jurisdiction:'ES',loperamideProduct:'es-fortasec-56523'}))!;
+  expect(`${uk.name} ${uk.timing}`).not.toMatch(/16 mg/);expect(`${fortasec.name} ${fortasec.timing}`).not.toMatch(/12 mg/);
+  for(const profile of loperamideProfiles)expect(frequentEvidence.sources).toHaveProperty(profile.source);
+  expect(loperamideProfiles.find(p=>p.id==='uk-ipca-14912')?.maxMgPerDay).toBe(12);
+  expect(loperamideProfiles.filter(p=>p.id!=='uk-ipca-14912').every(p=>p.maxMgPerDay===16)).toBe(true);
+ });
+ it('sangre/fiebre prevalece sobre el producto; <18 prevalece sobre todo; SRO se conserva',()=>{
+  const blood=gastro({diarrheaRisk:'yes',jurisdiction:'ES',loperamideProduct:'es-fortasec-56523'});
+  expect(lop(blood)).toBeUndefined();expect(action(blood,'gastro-loperamide')?.status).toBe('CONTRAINDICADO');expect(blood.lines.map(l=>l.id)).toEqual(['ors']);
+  const teen=gastro({age:'15',jurisdiction:'US',loperamideProduct:'us-rx-anda073192'});
+  expect(teen.lines).toEqual([]);expect(teen.scopeStatus).toBe('FUERA_DE_ALCANCE_PLAN_ADULTO');
+  expect(resolveLoperamide('US','us-otc').status).toBe('pending');
+ });
+ it('el selector de producto solo ofrece productos de la jurisdicción elegida',()=>{
+  const keys=(c:Partial<FrequentContext>)=>frequentFields('gastroenteritis-adulto',{...emptyFrequentContext,option:'loperamide',...c});
+  expect(keys({}).map(f=>f.key)).toEqual(['option','diarrheaRisk','jurisdiction']);
+  expect(keys({jurisdiction:'ES'}).find(f=>f.key==='loperamideProduct')?.options?.map(o=>o[0])).toEqual(['es-fortasec-56523','es-salvacolina-82401']);
+  expect(keys({jurisdiction:'other'}).some(f=>f.key==='loperamideProduct')).toBe(false);
+ });
  it('fuente IDSA Rec. 47 separada de la ficha técnica',()=>{
   expect(frequentEvidence.sources.diarrheaPediatric.section).toContain('Rec. 47');expect(frequentEvidence.sources.loperamide.title).toContain('SmPC');
+ });
+});
+
+// B2 (PR228 · orden 7535849887): guardas aprobadas de hipoglucemia v2 y cistitis v2.1, sin dosis nuevas.
+const freqBase={...emptyFrequentContext,caseText:'CASO SINTÉTICO C21-B2',age:'60',weight:'70',scope:'standard',allergy:'none',redFlags:'no',reviewed:true,products:true,criteria:true};
+describe('C21-B2 · hipoglucemia v2 (MED-HIPOGLUCEMIA-RECUR-DESTINO-20261205)',()=>{
+ const hypo=(patch:Partial<FrequentContext>={})=>verifiedFrequentPlan('hipoglucemia-adulto',{...freqBase,glucose:'54',glucoseUnit:'mgdl',swallow:'safe',option:'oral',thiamineRisk:'no',hypoDischarge:'basal-usual',...patch});
+ it('positiva: 79 años, glibenclamida, glucosa IV → bloquea alta precoz',()=>{
+  const p=hypo({age:'79',glucose:'42',swallow:'unsafe',option:'iv10',hypoDischarge:'high'});
+  expect(action(p,'hypo-early-discharge')?.status).toBe('CONTRAINDICADO');expect(p.missing.join(' ')).toContain('Alta precoz bloqueada');
+  expect(p.lines.map(l=>l.id)).toEqual(['iv-glucose']);
+ });
+ it('negativa: DM1 con basal habitual, episodio tras ejercicio, estable → alta sin falso bloqueo y aviso de mantener basal',()=>{
+  const p=hypo();expect(p.missing).toEqual([]);expect(action(p,'hypo-early-discharge')).toBeUndefined();
+  expect(action(p,'hypo-basal-discharge')?.detail).toContain('No suspender la insulina basal en DM1');
+ });
+ it('destino sin aclarar → PENDIENTE DE DATOS',()=>{expect(hypo({hypoDischarge:''}).missing.join(' ')).toContain('destino');});
+ it('tiamina en alcoholismo/desnutrición sin retrasar glucosa y sin dosis emitida',()=>{
+  const p=hypo({thiamineRisk:'yes',swallow:'unsafe',option:'iv20'});
+  expect(action(p,'hypo-thiamine')?.status).toBe('CONDICIONAL');expect(action(p,'hypo-thiamine')?.detail).toContain('sin retrasar la glucosa');
+  expect(p.lines.map(l=>l.id)).toEqual(['iv-glucose']);expect(p.lines.some(l=>/tiamin|thiamin/i.test(l.id))).toBe(false);
+  expect(hypo({thiamineRisk:''}).missing.join(' ')).toContain('tiamina');
+ });
+ it('hidrato lento solo tras ≥72 mg/dL, consciencia y tolerancia; vía oral bloqueada si no segura',()=>{
+  expect(action(hypo(),'hypo-slow-carb')?.detail).toContain('≥4 mmol/L (72 mg/dL)');
+  const unsafe=hypo({swallow:'unsafe'});expect(unsafe.lines.some(l=>l.id==='oral-glucose')).toBe(false);expect(action(unsafe,'hypo-oral-route')?.status).toBe('CONTRAINDICADO');
+ });
+});
+describe('C21-B2 · cistitis v2.1 (MED-CISTITIS-EXCLUSION-RENAL-20261208)',()=>{
+ const uti=(patch:Partial<FrequentContext>={})=>verifiedFrequentPlan('cistitis-no-complicada',{...freqBase,age:'40',sex:'woman',option:'nitrofurantoin',egfr:'80',support:'none',...patch});
+ it('negativa: varón 52 años en España, ClCr 72 → ITU en varón, Furantoína CONTRAINDICADO, sin pauta',()=>{
+  const p=uti({age:'52',sex:'man',jurisdiction:'ES',crcl:'72',egfr:''});
+  expect(action(p,'uti-male')?.status).toBe('CONDICIONAL');expect(action(p,'uti-male-nitro-es')?.status).toBe('CONTRAINDICADO');expect(p.missing.length).toBeGreaterThan(0);
+ });
+ it('positiva: mujer en España, ClCr 38 y BLEE → sin etiqueta off-label, sin autoprescripción, valoración médica MDR',()=>{
+  const p=uti({jurisdiction:'ES',crcl:'38',egfr:''});
+  const a=action(p,'uti-nitro-30-44');expect(a?.status).toBe('CONDICIONAL');expect(a?.detail).toContain('No etiquetar como fuera de ficha');expect(a?.detail).toContain('multirresistente');
+  expect(p.lines.some(l=>l.id==='nitrofurantoin')).toBe(false);expect(p.missing.length).toBeGreaterThan(0);
+ });
+ it('España: métrica ClCr, no eGFR; <30 bloqueo duro; ≥45 sin dosis del producto español no verificada',()=>{
+  expect(uti({jurisdiction:'ES',crcl:'',egfr:'80'}).missing.join(' ')).toContain('ClCr');
+  expect(action(uti({jurisdiction:'ES',crcl:'29'}),'uti-nitro-renal')?.status).toBe('CONTRAINDICADO');
+  const ok=uti({jurisdiction:'ES',crcl:'60'});expect(ok.lines.some(l=>l.id==='nitrofurantoin')).toBe(false);expect(action(ok,'uti-nitro-es-product')?.status).toBe('PENDIENTE DE DATOS');
+  expect(frequentFields('cistitis-no-complicada',{...freqBase,option:'nitrofurantoin',jurisdiction:'ES'}).some(f=>f.key==='crcl')).toBe(true);
+ });
+ it('fuera de España: eGFR (MHRA) <30 bloqueo duro; 45 conserva la pauta aprobada',()=>{
+  const low=uti({egfr:'29'});expect(action(low,'uti-nitro-renal')?.status).toBe('CONTRAINDICADO');expect(low.lines.some(l=>l.id==='nitrofurantoin')).toBe(false);
+  const ok=uti({egfr:'45'});expect(ok.missing).toEqual([]);expect(ok.lines.map(l=>l.id)).toEqual(['nitrofurantoin']);
+ });
+ it('fuente AEMPS registrada',()=>{expect(frequentEvidence.sources.nitroAemps.section).toContain('4.4');});
+});
+describe('C21-B3 · normoglucemia en ictus no es hiperglucemia persistente',()=>{
+ it('glucemia 110 mg/dL: sin insulina, sin estado INDICADO para corrección',()=>{
+  const p=stroke({glucose:'110',glucoseUnit:'mgdl'});
+  expect(action(p,'stroke-glucose')?.status).not.toBe('INDICADO');expect(p.lines.some(l=>/insulin/i.test(l.id))).toBe(false);
+  expect(action(p,'stroke-glucose-intensive')).toBeUndefined();
  });
 });

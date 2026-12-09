@@ -3,10 +3,11 @@ import type {PlanAction} from './planAction';
 import {frequentAssessment} from './frequentAssessment';
 import evidence from './frequentEvidence.json';
 import {frequentCatalog} from './frequentCatalog';
+import {loperamideJurisdictions,loperamideProductOptions,resolveLoperamide,type LoperamideJurisdiction} from './loperamideProfiles';
 import {copdNivAssessment,type NivState} from './copdNiv';
 export {evidence as frequentEvidence};
-export type FrequentContext={caseText:string;age:string;weight:string;scope:string;allergy:string;branch:string;option:string;spo2:string;pef:string;careSetting:string;ipratropium:string;crcl:string;egfr:string;support:string;antiemetic:string;steroid:string;antibiotic:string;purulence:string;nsaidSafe:string;triptanSafe:string;metoclopSafe:string;sex:string;glucose:string;glucoseUnit:string;swallow:string;glucagonSuitable:string;previousIM:string;elapsedIM:string;shock:string;redFlags:string;diarrheaRisk:string;nivGuideline:string;gasPh:string;gasCo2:string;gasCo2Unit:string;optimalTreatment:string;respRate:string;gcs:string;vomiting:string;airway:string;haemodynamic:string;arrest:string;nivFailure:string;expertTeam:string;reviewed:boolean;products:boolean;criteria:boolean};
-export const emptyFrequentContext:FrequentContext={caseText:'',age:'',weight:'',scope:'',allergy:'',branch:'',option:'',spo2:'',pef:'',careSetting:'',ipratropium:'',crcl:'',egfr:'',support:'',antiemetic:'',steroid:'',antibiotic:'',purulence:'',nsaidSafe:'',triptanSafe:'',metoclopSafe:'',sex:'',glucose:'',glucoseUnit:'',swallow:'',glucagonSuitable:'',previousIM:'',elapsedIM:'',shock:'',redFlags:'',diarrheaRisk:'',nivGuideline:'',gasPh:'',gasCo2:'',gasCo2Unit:'',optimalTreatment:'',respRate:'',gcs:'',vomiting:'',airway:'',haemodynamic:'',arrest:'',nivFailure:'',expertTeam:'',reviewed:false,products:false,criteria:false};
+export type FrequentContext={caseText:string;age:string;weight:string;scope:string;allergy:string;branch:string;option:string;spo2:string;pef:string;careSetting:string;ipratropium:string;crcl:string;egfr:string;support:string;antiemetic:string;steroid:string;antibiotic:string;purulence:string;nsaidSafe:string;triptanSafe:string;metoclopSafe:string;sex:string;glucose:string;glucoseUnit:string;swallow:string;glucagonSuitable:string;previousIM:string;elapsedIM:string;shock:string;redFlags:string;diarrheaRisk:string;nivGuideline:string;gasPh:string;gasCo2:string;gasCo2Unit:string;optimalTreatment:string;respRate:string;gcs:string;vomiting:string;airway:string;haemodynamic:string;arrest:string;nivFailure:string;expertTeam:string;jurisdiction:string;loperamideProduct:string;thiamineRisk:string;hypoDischarge:string;reviewed:boolean;products:boolean;criteria:boolean};
+export const emptyFrequentContext:FrequentContext={caseText:'',age:'',weight:'',scope:'',allergy:'',branch:'',option:'',spo2:'',pef:'',careSetting:'',ipratropium:'',crcl:'',egfr:'',support:'',antiemetic:'',steroid:'',antibiotic:'',purulence:'',nsaidSafe:'',triptanSafe:'',metoclopSafe:'',sex:'',glucose:'',glucoseUnit:'',swallow:'',glucagonSuitable:'',previousIM:'',elapsedIM:'',shock:'',redFlags:'',diarrheaRisk:'',nivGuideline:'',gasPh:'',gasCo2:'',gasCo2Unit:'',optimalTreatment:'',respRate:'',gcs:'',vomiting:'',airway:'',haemodynamic:'',arrest:'',nivFailure:'',expertTeam:'',jurisdiction:'',loperamideProduct:'',thiamineRisk:'',hypoDischarge:'',reviewed:false,products:false,criteria:false};
 export type FrequentLine={id:string;name:string;dose:string;route:string;timing:string;administration:string;condition:string;sources:string[]};
 export type PlanField={key:keyof FrequentContext;label:string;options?:readonly(readonly[string,string])[]};
 const yesNo=[['no','No, tras revisión'],['yes','Sí · revisar estrategia']] as const;
@@ -38,9 +39,9 @@ export function frequentFields(key:string,c:FrequentContext):PlanField[]{
  }
  if(key==='nac-no-grave'){field('option','Antibiótico NAC',[['amoxicillin','Amoxicilina · ATS/IDSA'],['doxycycline','Doxiciclina · ATS/IDSA']]);field('crcl','ClCr revisado (mL/min)');}
  if(key==='cistitis-no-complicada'){
-  field('sex','Perfil de infección urinaria',[['woman','Mujer no gestante · cistitis no complicada'],['other','Otro perfil · individualizar']]);
+  field('sex','Perfil de infección urinaria',[['woman','Mujer no gestante · cistitis no complicada'],['man','Varón · ITU en varón'],['other','Otro perfil (gestante, fiebre, dolor lumbar, sonda, anomalía) · individualizar']]);field('jurisdiction','Jurisdicción del producto',loperamideJurisdictions);
   field('option','Antibiótico cistitis',[['fosfomycin','Fosfomicina3 g · única dosis'],['nitrofurantoin','Nitrofurantoína MR100 mg · EAU5 días']]);
-  if(c.option==='nitrofurantoin')field('egfr','eGFR revisado (mL/min/1,73 m²)');
+  if(c.option==='nitrofurantoin')field(c.jurisdiction==='ES'?'crcl':'egfr',c.jurisdiction==='ES'?'ClCr revisado (mL/min) · métrica de la ficha AEMPS':'eGFR revisado (mL/min/1,73 m²) · métrica MHRA');
   if(c.option==='fosfomycin')field('crcl','ClCr revisado (mL/min)');
  }
  if(key==='pielonefritis-estable')field('crcl','ClCr revisado (mL/min)');
@@ -56,11 +57,11 @@ export function frequentFields(key:string,c:FrequentContext):PlanField[]{
  if(key==='anafilaxia-adulto'){field('previousIM','Dosis IM apropiadas ya administradas (número)');if(c.previousIM!==''&&c.previousIM!=='0')field('elapsedIM','Minutos desde última adrenalina IM');field('shock','Shock/hipoperfusión que precisa cristaloide',[['no','No'],['yes','Sí, reevaluación tras bolo']]);}
  if(key==='hipoglucemia-adulto'){
   field('glucose','Glucemia medida');field('glucoseUnit','Unidad de glucemia',[['mgdl','mg/dL'],['mmol','mmol/L']]);
-  field('swallow','Consciencia y deglución',[['safe','Consciente, orientado y deglución segura'],['unsafe','No segura / alteración de consciencia']]);
+  field('swallow','Consciencia y deglución',[['safe','Consciente, orientado y deglución segura'],['unsafe','No segura: somnolencia, disfagia, vómitos o dieta absoluta']]);field('thiamineRisk','Alcoholismo o desnutrición',yesNo);field('hypoDischarge','Destino tras recuperación',[['high','Sulfonilurea, sobredosis de insulina basal/ultralenta, recurrencia, LRA/hepatopatía grave o sin soporte domiciliario'],['basal-usual','DM1/DM2 con basal habitual, episodio leve aislado con causa puntual resuelta, estable y con apoyo domiciliario']]);
   field('option','Vía de corrección',[['oral','Glucosa/hidrato rápido oral'],['iv10','Glucosa IV10%'],['iv20','Glucosa IV20%'],['glucagon','Sin IV · glucagón IM en perfil apto']]);
   if(c.option==='glucagon')field('glucagonSuitable','Insulinodependiente, sin depleción de glucógeno/alcohol/hepatopatía/sulfonilurea que invalide rescate',[['yes','Apto tras revisión; buscar acceso IV'],['no','No apto o incierto']]);
  }
- if(key==='gastroenteritis-adulto'){field('option','Tratamiento sintomático de diarrea',[['ors','Solo rehidratación oral'],['loperamide','SRO + loperamida si apto']]);if(c.option==='loperamide')field('diarrheaRisk','Fiebre, sangre, colitis, C.difficile, infección invasiva o íleo',yesNo);}
+ if(key==='gastroenteritis-adulto'){field('option','Tratamiento sintomático de diarrea',[['ors','Solo rehidratación oral'],['loperamide','SRO + loperamida si apto']]);if(c.option==='loperamide'){field('diarrheaRisk','Fiebre, sangre, colitis, C.difficile, infección invasiva o íleo',yesNo);field('jurisdiction','Jurisdicción del producto',loperamideJurisdictions);const opts=loperamideProductOptions[c.jurisdiction as LoperamideJurisdiction];if(opts?.length)field('loperamideProduct','Medicamento/formulación y modalidad (OTC/Rx)',opts);}}
  return fields;
 }
 const num=(s:string,min=0,max=10000)=>/^\d+(?:[.,]\d+)?$/.test(s.trim())&&Number.isFinite(Number(s.replace(',','.')))&&Number(s.replace(',','.'))>=min&&Number(s.replace(',','.'))<=max?Number(s.replace(',','.')):null;
@@ -150,13 +151,24 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
   if(c.option==='doxycycline')add('doxycycline','Doxiciclina · variante ATS/IDSA','100 mg','Oral','Cada12 h, curso elegido5 días y reevaluación.','No convertir a pauta NG114100 mg/día. Agua, postura e interacciones con cationes revisadas.','Alternativa elegida, no añadir macrólido por defecto.',['atsAbx','atsDuration']);
  }else if(key==='cistitis-no-complicada'){
   if(c.sex!=='woman')hold(['fosfomycin','nitrofurantoin','destination'],'Este perfil solo cubre mujer adulta no gestante con cistitis no complicada.');
+  if(c.sex==='man'){actions.push({id:'uti-male',title:'ITU en varón: fuera del perfil de cistitis no complicada',source:'eau',status:'CONDICIONAL',detail:'Clasificar como ITU en varón: urocultivo y tratamiento de 7 días según sensibilidad (EAU 2024, Treatment in men). Este perfil no emite la pauta.'});
+   if(c.jurisdiction==='ES')actions.push({id:'uti-male-nitro-es',treatment:'nitrofurantoin',title:'Furantoína/nitrofurantoína en varón (España)',source:'nitroAemps',status:'CONTRAINDICADO',detail:'Ficha técnica AEMPS de Furantoína 50 mg: indicada solo en niñas >6 años, adolescentes y mujeres (§4.1); no indicada en ITU de varones (§4.4). No se muestra pauta.'});}
   if(!['fosfomycin','nitrofurantoin'].includes(c.option))hold(['fosfomycin','nitrofurantoin'],'Elegir UN antibiótico cistitis.');
   if(c.option==='fosfomycin'){
    if(crcl===null||crcl<10)hold('fosfomycin','Fosfomicina: ClCr conocido≥10; no recomendada<10.');
    add('fosfomycin','Fosfomicina trometamol','3 g, dosis ÚNICA','Oral','Una vez, ayunas2–3 h de comida; preferible tras vaciar vejiga.','Disolver el sobre3 g en agua y tomar enseguida. No combinar con metoclopramida ni otra pauta antibiótica sin reevaluar.','Solo cistitis, no pielonefritis ni profilaxis prostática.',['eau','fosfomycin']);
   }else if(c.option==='nitrofurantoin'){
-   if(egfr===null||egfr<45)hold('nitrofurantoin','Nitrofurantoína: eGFR≥45 en este perfil ordinario. No automatiza excepción30–44.');
+   if(c.jurisdiction==='ES'){
+    // AEMPS: métrica ClCr (mL/min), no eGFR. Producto español (Furantoína 50 mg) sin pauta verificada en este incremento → sin dosis.
+    if(crcl===null)hold('nitrofurantoin','España: ClCr (mL/min) obligatorio para Furantoína según ficha AEMPS; no se intercambia con eGFR.');
+    else if(crcl<30){hold('nitrofurantoin','ClCr <30 mL/min: Furantoína contraindicada.');actions.push({id:'uti-nitro-renal',treatment:'nitrofurantoin',title:'Furantoína con ClCr <30 mL/min',source:'nitroAemps',status:'CONTRAINDICADO',detail:'Bloqueo duro: ClCr <30 mL/min (contraindicada con ClCr <45, §4.3; excepción solo 30–44 con multirresistencia). No se muestra pauta.'});}
+    else if(crcl<45){hold('nitrofurantoin','ClCr 30–44 mL/min: no se habilita automáticamente.');actions.push({id:'uti-nitro-30-44',treatment:'nitrofurantoin',title:'Furantoína con ClCr 30–44 mL/min',source:'nitroAemps',status:'CONDICIONAL',detail:'No etiquetar como fuera de ficha. Usar alternativa de primera línea (fosfomicina 3 g dosis única) o valoración médica expresa por sospecha/antecedente de microorganismo multirresistente documentado (AEMPS §4.2.1/§4.4).'});}
+    if(crcl===null||crcl>=30){hold('nitrofurantoin','PENDIENTE DE DATOS · pauta de Furantoína 50 mg (producto español) no verificada en este perfil: no se muestra dosis ni se extrapola la de nitrofurantoína MR 100 mg.');actions.push({id:'uti-nitro-es-product',treatment:'nitrofurantoin',title:'Furantoína (España): producto sin pauta verificada',source:'nitroAemps',status:'PENDIENTE DE DATOS',detail:'La línea de nitrofurantoína MR 100 mg (EAU/MHRA) no se aplica al producto español. Sin dosis mostrada.'});}
+   }else if(egfr!==null&&egfr<30){hold('nitrofurantoin','eGFR <30: nitrofurantoína contraindicada.');actions.push({id:'uti-nitro-renal',treatment:'nitrofurantoin',title:'Nitrofurantoína con eGFR <30',source:'nitroRenal',status:'CONTRAINDICADO',detail:'Bloqueo duro: eGFR <30 mL/min/1,73 m². No se muestra pauta.'});}
+   else{
+    if(egfr===null||egfr<45)hold('nitrofurantoin','Nitrofurantoína: eGFR≥45 en este perfil ordinario. No automatiza excepción30–44.');
    add('nitrofurantoin','Nitrofurantoína mono/macrocristales o MR','100 mg','Oral','Cada12 h5 días · variante EAU, no3 días NG109.','Con comida; verificar formulación100 mg/12 h (no intercambiar por macrocristales de4 tomas). Revisar G6PD y toxicidad pulmonar/hepática.','No infección alta/sistémica ni resistencia.',['eau','nitroRenal']);
+   }
   }
  }else if(key==='pielonefritis-estable'){
   if(crcl===null||crcl<60)hold('cefalexin','Cefalexina sin ajuste de este perfil requiere ClCr≥60; individualizar si menor.');
@@ -189,6 +201,13 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
   const raw=num(c.glucose,0.1,1000),glucose=raw===null?null:c.glucoseUnit==='mgdl'?raw/18:c.glucoseUnit==='mmol'?raw:null;
   if(glucose===null||glucose>=4)hold(['oral-glucose','iv-glucose','glucagon'],'Este tratamiento corrector requiere glucemia medida<4 mmol/L (72 mg/dL) y unidad explícita; no tratar una cifra normal.');
   if(!['safe','unsafe'].includes(c.swallow))hold(['oral-glucose','iv-glucose','glucagon'],'Aclarar deglución/consciencia.');if(!['oral','iv10','iv20','glucagon'].includes(c.option))hold(['oral-glucose','iv-glucose','glucagon'],'Elegir UNA vía de corrección.');
+  // B2 · MED-HIPOGLUCEMIA-RECUR-DESTINO-20261205 v2 (aprobada): guardas sin dosis nuevas.
+  if(!['yes','no'].includes(c.thiamineRisk))hold('thiamine','Aclarar alcoholismo/desnutrición (tiamina) sin retrasar la glucosa.');
+  if(c.thiamineRisk==='yes')actions.push({id:'hypo-thiamine',title:'Tiamina IV por alcoholismo/desnutrición',source:'jbds',status:'CONDICIONAL',detail:'Administrar tiamina IV sin retrasar la glucosa: el rescate con glucosa IV no espera a disponer de tiamina. Producto, dosis y dilución según ficha/protocolo verificados; no se emite pauta en este plan (discrepancia de dosis entre fuentes registrada para revisión).'});
+  actions.push({id:'hypo-slow-carb',title:'Hidrato de absorción lenta tras el rescate',source:'jbds',status:'CONDICIONAL',detail:'Solo tras glucemia ≥4 mmol/L (72 mg/dL), consciencia plena y tolerancia oral: 15–20 g de hidrato de absorción lenta o comida. No por boca si somnolencia, disfagia, vómitos o dieta absoluta.'});
+  if(c.hypoDischarge==='high'){hold('destination','Alta precoz bloqueada: sulfonilurea, sobredosis de insulina basal/ultralenta, recurrencia, LRA/hepatopatía grave o sin soporte domiciliario.');actions.push({id:'hypo-early-discharge',title:'Alta precoz ordinaria',source:'jbds',status:'CONTRAINDICADO',detail:'Riesgo de recurrencia o hipoglucemia prolongada: observación prolongada o ingreso según el fármaco y la evolución; no alta por una medición corregida.'});}
+  else if(c.hypoDischarge==='basal-usual')actions.push({id:'hypo-basal-discharge',title:'Alta tras recuperación estable con insulina basal habitual',source:'jbds',status:'CONDICIONAL',detail:'Excepción aprobada: DM1/DM2 en pauta basal-bolo con episodio leve aislado y causa puntual resuelta, glucemias estables y apoyo domiciliario. No bloquear el alta por la basal habitual. No suspender la insulina basal en DM1.'});
+  else hold('destination','PENDIENTE DE DATOS · destino: valorar sulfonilurea, sobredosis de basal/ultralenta, recurrencia, LRA/hepatopatía grave y soporte domiciliario.');
   if(c.option==='oral'){
    if(c.swallow!=='safe')hold('oral-glucose','No administrar hidrato oral si deglución no segura.');
    if(c.swallow==='unsafe')actions.push({id:'hypo-oral-route',treatment:'oral-glucose',title:'Hidrato oral no aplicable',source:'jbds',status:'CONTRAINDICADO',detail:'Deglución/consciencia no seguras: no se muestra la pauta oral. Elegir otra vía de corrección (glucosa IV o glucagón IM en perfil apto), sin retrasar el tratamiento.'});
@@ -205,7 +224,9 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
   if(c.option==='loperamide'){
    if(c.diarrheaRisk!=='no')hold('loperamide','No loperamida con fiebre, sangre, infección invasiva/C.difficile, colitis o íleo, ni si está sin aclarar.');
    if(c.diarrheaRisk==='yes')actions.push({id:'gastro-loperamide',treatment:'loperamide',title:'Loperamida no aplicable',source:'diarrhea',status:'CONTRAINDICADO',detail:'Fiebre, sangre, disentería, colitis, C. difficile, infección invasiva o íleo: bloqueo de loperamida; no se muestra pauta.'});
-   else add('loperamide','Loperamida · producto2 mg, máximo12 mg','4 mg inicial;2 mg tras cada deposición líquida','Oral','Máximo12 mg/24 h, no16 mg de otras fichas. Suspender/revisar si no mejora48 h.','Retirar con estreñimiento/distensión. Revisar QT/interacciones y no superar dosis.','Solo diarrea acuosa inmunocompetente apta; nunca sustituye SRO.',['loperamide','diarrhea']);
+   else{const r=resolveLoperamide(c.jurisdiction,c.loperamideProduct);
+    if(r.status==='pending'){hold('loperamide','PENDIENTE DE DATOS · '+r.reason);actions.push({id:'gastro-loperamide-product',treatment:'loperamide',title:'Loperamida: producto sin resolver',source:'loperamide',status:'PENDIENTE DE DATOS',detail:r.reason+' Requiere jurisdicción, medicamento/formulación y modalidad OTC/Rx si aplica; no se extrapolan máximos entre fichas.'});}
+    else add('loperamide',r.profile.name,r.profile.dose,'Oral',r.profile.timing,r.profile.administration,'Solo diarrea acuosa inmunocompetente apta; nunca sustituye SRO.',[r.profile.source,'diarrhea']);}
   }
  }
  if(['nac-no-grave','cistitis-no-complicada','pielonefritis-estable'].includes(key)){if(!['none','paracetamol'].includes(c.support))hold('paracetamol','Decidir tratamiento sintomático: no necesario o paracetamol apto.');if(c.support==='paracetamol')paracetamol();else if(c.support==='none')omit('symptomatic-treatment','Fármaco sintomático por dolor o fiebre','paracetamol');}
