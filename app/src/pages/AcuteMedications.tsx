@@ -18,7 +18,7 @@ type Field = {key:string; label:string; kind:'number'|'boolean'|'choice'; intege
 type Regimen = {administration?:string; model?:string; dose?:number|null; maximum?:{value:number}|null;id:string; label:string; group:string; group_label:string; drug:string; route:string|null; dose_unit:string|null; fields:Field[]; source:{module?:string;body:string; preamble:string; contract_review?:{body:string}}; limitations:string[]};
 type Catalog = {source_revision:string; regimens:Regimen[]};
 type Result = Record<string, unknown>;
-type Report = {snapshot:Result; sections:[string,string[]][]};
+type Report = {snapshot:Result; sections:[string,string[]][]; running_header?:string};
 type Outcome = {blocked:boolean; alerts:{code:string;message:string}[]; result?:Result; report?:Report};
 const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/, '');
 async function post<T,>(path:string, body:unknown):Promise<T> {
@@ -255,6 +255,6 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
         <details><summary>{ui("Contenido íntegro de la exportación")}</summary><div data-testid="acute-export-content">{reportContent}</div></details>
       </>}
     </section>}
-    {confirmed && outcome?.report && createPortal(<article className="acute-print-sheet" aria-hidden="true">{reportContent}</article>, document.body)}
+    {confirmed && outcome?.report && createPortal(<article className="acute-print-sheet" aria-hidden="true"><table className="acute-print-frame"><thead><tr><td data-print-running-notice>{outcome.report.running_header}</td></tr></thead><tbody><tr><td data-print-body>{reportContent}</td></tr></tbody></table></article>, document.body)}
   </div>;
 }

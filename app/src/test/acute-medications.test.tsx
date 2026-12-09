@@ -165,7 +165,7 @@ it('P1 idioma: informe, avisos, exportación e impresión se etiquetan como form
   expect(labels()[0]?.textContent).toContain('TRADUCCIÓN CLÍNICA PENDIENTE');
   expect(labels()[0]?.textContent).toContain('No es una traducción');
   fireEvent.click(screen.getByRole('checkbox'));
-  expect(document.querySelector('.acute-print-sheet')?.textContent).toBe(screen.getByTestId('acute-export-content').textContent);
+  expect(document.querySelector('.acute-print-sheet [data-print-body]')?.textContent).toBe(screen.getByTestId('acute-export-content').textContent);
   expect(fetcher).toHaveBeenCalledTimes(2);
 });
 
@@ -178,4 +178,16 @@ it('P1 idioma: la exportación pide el original canónico sin idioma; los bytes 
   await waitFor(()=>expect(fetcher).toHaveBeenCalledTimes(3));
   const body=JSON.parse(String((fetcher.mock.calls[2]?.[1] as RequestInit).body));
   expect(Object.keys(body).sort()).toEqual(['calculation','confirmed','expected_result','format']);
+});
+
+it('C22 v4: la impresión repite en cada página el encabezado de borrador del backend, el mismo de PDF/DOCX',async () => {
+  const header='BORRADOR NO VALIDADO · Farmacología aguda · CLINICALLY_PENDING · no es una orden médica';
+  const withHeader={...outcome,report:{...outcome.report,running_header:header}};
+  vi.spyOn(globalThis,'fetch').mockResolvedValueOnce(response(catalog)).mockResolvedValueOnce(response(withHeader));
+  await mount(); enter('70'); calculate();
+  await screen.findByRole('region',{name:'Resultado farmacológico'});
+  fireEvent.click(screen.getByRole('checkbox'));
+  const notice=document.querySelector('.acute-print-sheet thead [data-print-running-notice]');
+  expect(notice?.textContent).toBe(header);
+  expect(screen.getByTestId('acute-export-content').textContent).not.toContain(header);
 });
