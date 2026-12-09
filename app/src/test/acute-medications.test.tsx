@@ -153,3 +153,17 @@ it('P1 idioma: la fuente canónica inglesa se marca TRADUCCIÓN CLÍNICA PENDIEN
   expect(original.querySelector('summary')?.textContent).toBe('Consultar el original en inglés (voluntario)');
 });
 
+
+it('P1 idioma: informe, avisos, exportación e impresión se etiquetan como formato de la fuente',async () => {
+  const fetcher=vi.spyOn(globalThis,'fetch').mockResolvedValueOnce(response(catalog)).mockResolvedValueOnce(response(outcome));
+  await mount(); enter('70'); calculate();
+  const region=await screen.findByRole('region',{name:'Resultado farmacológico'});
+  const labels=()=>[...document.querySelectorAll('[data-translation-status="source-original"]')];
+  expect(region.querySelector('[data-translation-status="source-original"] + [data-testid="acute-warnings"]')).not.toBeNull();
+  expect(screen.getByTestId('acute-export-content').firstElementChild?.getAttribute('data-translation-status')).toBe('source-original');
+  expect(labels()[0]?.textContent).toContain('TRADUCCIÓN CLÍNICA PENDIENTE');
+  expect(labels()[0]?.textContent).toContain('No es una traducción');
+  fireEvent.click(screen.getByRole('checkbox'));
+  expect(document.querySelector('.acute-print-sheet')?.firstElementChild?.getAttribute('data-translation-status')).toBe('source-original');
+  expect(fetcher).toHaveBeenCalledTimes(2);
+});

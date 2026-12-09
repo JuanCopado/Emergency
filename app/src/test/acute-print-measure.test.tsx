@@ -23,7 +23,8 @@ it.each([
   expect(document.querySelector('.acute-print-sheet')).toBeNull();
   fireEvent.click(screen.getByRole('checkbox'));
   const sheet=document.querySelector('.acute-print-sheet')!;
-  expect([...sheet.querySelectorAll('p')].map(p=>p.textContent)).toEqual([...lines,'Keep the warning.']);
+  expect([...sheet.querySelectorAll('p:not([data-translation-status])')].map(p=>p.textContent)).toEqual([...lines,'Keep the warning.']);
+  expect(sheet.firstElementChild?.getAttribute('data-translation-status')).toBe('source-original');
   expect(sheet.querySelectorAll('.acute-print-measure')).toHaveLength(grouped?1:0);
   if(grouped) expect([...sheet.querySelectorAll('.acute-print-measure p')].map(p=>p.textContent)).toEqual(lines.slice(0,2));
   expect(JSON.stringify(outcome)).toBe(before);
