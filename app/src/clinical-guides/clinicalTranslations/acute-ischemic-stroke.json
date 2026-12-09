@@ -1,0 +1,56 @@
+{
+  "guideId": "acute-ischemic-stroke",
+  "sourcePath": "clinical/modules/neurologic.md",
+  "sourceLanguage": "en",
+  "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+  "locales": {
+    "es": {
+      "review": "machine_draft_unreviewed",
+      "translatedBy": "Claude Code",
+      "date": "2026-12-09",
+      "reviewedBy": null,
+      "blocks": [
+        {
+          "source": "85242bd8",
+          "text": "Activar de inmediato la vía de ictus; obtener neuroimagen cerebral sin contraste e imagen vascular según la capacidad local, sin demoras evitables."
+        },
+        {
+          "source": "d02dcd04",
+          "text": "Evaluar déficit incapacitante, hemorragia, oclusión de gran vaso y simuladores. No usar un NIHSS bajo como único motivo para descartar una presentación incapacitante."
+        },
+        {
+          "source": "5ed304e5",
+          "text": "Verificar el trombolítico vigente, la dosis según peso, la ventana temporal/de imagen, el requisito de presión arterial y las contraindicaciones. Valorar la trombectomía con independencia de la elegibilidad para trombólisis."
+        },
+        {
+          "source": "ee9d68ad",
+          "text": "Vigilar vía aérea, glucosa, temperatura, PA y cambios neurológicos; ingresar/trasladar a una unidad con capacidad de atención del ictus."
+        }
+      ]
+    },
+    "pt": {
+      "review": "machine_draft_unreviewed",
+      "translatedBy": "Claude Code",
+      "date": "2026-12-09",
+      "reviewedBy": null,
+      "blocks": [
+        {
+          "source": "85242bd8",
+          "text": "Ativar imediatamente a via verde do AVC; obter imagem cerebral sem contraste e imagem vascular de acordo com a capacidade local, sem atrasos evitáveis."
+        },
+        {
+          "source": "d02dcd04",
+          "text": "Avaliar défice incapacitante, hemorragia, oclusão de grande vaso e simuladores. Não usar um NIHSS baixo, por si só, para excluir uma apresentação incapacitante."
+        },
+        {
+          "source": "5ed304e5",
+          "text": "Verificar o trombolítico em uso, a dose por peso, a janela temporal/de imagem, o requisito de pressão arterial e as contraindicações. Avaliar a trombectomia independentemente da elegibilidade para trombólise."
+        },
+        {
+          "source": "ee9d68ad",
+          "text": "Monitorizar via aérea, glicemia, temperatura, PA e alterações neurológicas; internar/transferir para uma unidade com capacidade de tratamento do AVC."
+        }
+      ]
+    }
+  }
+}

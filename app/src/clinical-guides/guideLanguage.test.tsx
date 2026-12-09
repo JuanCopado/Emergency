@@ -16,7 +16,9 @@ const BATCH2 = ['pediatric-cardiac-arrest', 'pediatric-status-epilepticus', 'ped
 const BATCH3 = ['anaphylaxis', 'pediatric-dka', 'pediatric-acute-asthma', 'pediatric-procedural-sedation'];
 // Issue #209 · batch 4 (risk order): paediatric reference and time-critical therapeutic guides.
 const BATCH4 = ['pediatric-emergency-medications', 'pediatric-iv-fluid-therapy', 'pediatric-arrhythmias', 'pediatric-adrenal-crisis', 'pediatric-toxicology', 'pediatric-burns'];
-const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4];
+// Issue #209 · adult P1 batch (09/12/2026, ES/PT-PT only): time-critical adult algorithms; status epilepticus is also the source of the acute pharmacology report.
+const ADULT_P1 = ['adult-cardiac-arrest', 'sepsis-shock', 'status-epilepticus', 'acute-ischemic-stroke'];
+const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4, ...ADULT_P1];
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const DRAFTED = ['es', 'pt'];
 // Owner decision DEC-209-A (07/12/2026): further languages in phases, as unreviewed drafts. Phase 1: Simplified Chinese for the P1 batch.

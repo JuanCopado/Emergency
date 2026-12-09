@@ -1,0 +1,120 @@
+{
+  "guideId": "adult-cardiac-arrest",
+  "sourcePath": "clinical/modules/cardiovascular.md",
+  "sourceLanguage": "en",
+  "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+  "locales": {
+    "es": {
+      "review": "machine_draft_unreviewed",
+      "translatedBy": "Claude Code",
+      "date": "2026-12-09",
+      "reviewedBy": null,
+      "blocks": [
+        {
+          "source": "7b41ecae",
+          "text": "Vía de SVA del adulto: reconocer la ausencia de respuesta con respiración ausente/anormal, avisar al equipo de reanimación, iniciar RCP de alta calidad, conectar el desfibrilador y minimizar las pausas. Confirmar la parada con rapidez; no retrasar las compresiones por los electrodos del monitor, el acceso IV o los procedimientos de vía aérea."
+        },
+        {
+          "source": "ab2f18ab",
+          "text": "Clasificar el ritmo como desfibrilable (FV/TV sin pulso) o no desfibrilable (AESP/asistolia). Administrar una sola descarga en los ritmos desfibrilables y reanudar de inmediato la RCP durante 2 minutos. Hasta tres descargas seguidas se reservan para FV/TVsp presenciada/monitorizada seleccionada con un desfibrilador disponible de inmediato."
+        },
+        {
+          "source": "0e92afc6",
+          "text": "**Energía de desfibrilación (ERC/RCUK 2025):** con ondas bifásicas rectilíneas o bifásicas exponenciales truncadas, la primera descarga debe ser de al menos 150 J; con ondas bifásicas pulsadas, 130-150 J. Si la primera descarga fracasa y el equipo permite más energía, aumentar las descargas siguientes."
+        },
+        {
+          "source": "54ad69a6",
+          "text": "**Adrenalina:** parada no desfibrilable: 1 mg IV lo antes posible; FV/TVsp desfibrilable: 1 mg tras la tercera descarga. Repetir 1 mg cada 3-5 min mientras continúe el SVA."
+        },
+        {
+          "source": "b3abce63",
+          "text": "**Amiodarona en FV/TVsp refractaria:** 300 mg IV tras un total de tres descargas; administrar otros 150 mg IV tras un total de cinco descargas."
+        },
+        {
+          "source": "464c0338",
+          "text": "Intentar primero el acceso IV. Si no se logra con rapidez en dos intentos, el acceso IO es una alternativa razonable."
+        },
+        {
+          "source": "d9d24e0a",
+          "text": "Usar capnografía de onda con una vía aérea avanzada; priorizar compresiones ininterrumpidas y ventilación eficaz sin hiperventilar. La ecografía a pie de cama (POCUS) solo se permite a un operador entrenado durante pausas planificadas y nunca debe prolongar la comprobación de pulso/ritmo."
+        },
+        {
+          "source": "b445120f",
+          "text": "Buscar y tratar sin demora las causas reversibles: hipoxia, hipovolemia, hipo-/hiperpotasemia y otras alteraciones metabólicas, hipotermia, neumotórax a tensión, taponamiento cardiaco, tóxicos, trombosis pulmonar y trombosis coronaria."
+        },
+        {
+          "source": "7852c18c",
+          "text": "Con RCE, pasar de inmediato a los cuidados posparada: oxigenación/ventilación controladas, estabilización hemodinámica, ECG de 12 derivaciones y evaluación coronaria/neurológica/de cuidados críticos dirigida a la causa. Sin RCE, continuar el algoritmo y seguir la política local vigente de finalización/traslado; no usar un único factor como regla de finalización."
+        },
+        {
+          "source": "0fd72669",
+          "text": "Estas dosis y energías operativas proceden del ERC/RCUK 2025. Antes de la implantación local deben conciliarse la onda del desfibrilador local, la presentación de los fármacos, los estándares del carro de parada y los protocolos de Portugal/Azores."
+        },
+        {
+          "source": "55fa728c",
+          "text": "Excepción seleccionada de descargas seguidas presenciadas/monitorizadas: las hasta tres descargas seguidas iniciales cuentan como **una descarga del algoritmo** para el momento de la adrenalina/amiodarona en la vía adulta ERC/RCUK. No administrar los fármacos rutinarios de la tercera descarga solo porque se hayan producido tres descargas físicas rápidas; continuar según la secuencia especial seleccionada. No es lo mismo que la excepción pediátrica monitorizada. La calculadora genérica de dosis no codifica este contador excepcional de descargas y no debe usarse para decidir su momento."
+        },
+        {
+          "source": "e46294e1",
+          "text": "No administrar de forma rutinaria calcio, bicarbonato sódico ni líquidos en toda parada; usarlos ante una indicación reversible específica demostrada/sospechada. No usar ETCO2, un único hallazgo ecográfico ni un único factor pronóstico de forma aislada para finalizar la reanimación. Documentar los tiempos de la parada, la secuencia real de descargas/algoritmo, las dosis/horas de los fármacos, las causas reversibles y el traspaso con RCE."
+        }
+      ]
+    },
+    "pt": {
+      "review": "machine_draft_unreviewed",
+      "translatedBy": "Claude Code",
+      "date": "2026-12-09",
+      "reviewedBy": null,
+      "blocks": [
+        {
+          "source": "7b41ecae",
+          "text": "Via de SAV do adulto: reconhecer a ausência de resposta com respiração ausente/anormal, chamar a equipa de reanimação, iniciar RCP de alta qualidade, ligar o desfibrilhador e minimizar as pausas. Confirmar a paragem com rapidez; não atrasar as compressões por causa dos elétrodos do monitor, do acesso IV ou de procedimentos de via aérea."
+        },
+        {
+          "source": "ab2f18ab",
+          "text": "Classificar o ritmo como desfibrilhável (FV/TV sem pulso) ou não desfibrilhável (AEsP/assistolia). Administrar um único choque nos ritmos desfibrilháveis e retomar de imediato a RCP durante 2 minutos. Até três choques seguidos ficam reservados para FV/TVsp presenciada/monitorizada selecionada com um desfibrilhador imediatamente disponível."
+        },
+        {
+          "source": "0e92afc6",
+          "text": "**Energia de desfibrilhação (ERC/RCUK 2025):** com ondas bifásicas retilíneas ou bifásicas exponenciais truncadas, o primeiro choque deve ser de pelo menos 150 J; com ondas bifásicas pulsadas, 130-150 J. Se o primeiro choque falhar e o equipamento permitir mais energia, aumentar os choques seguintes."
+        },
+        {
+          "source": "54ad69a6",
+          "text": "**Adrenalina:** paragem não desfibrilhável: 1 mg IV o mais cedo possível; FV/TVsp desfibrilhável: 1 mg após o terceiro choque. Repetir 1 mg a cada 3-5 min enquanto continuar o SAV."
+        },
+        {
+          "source": "b3abce63",
+          "text": "**Amiodarona na FV/TVsp refratária:** 300 mg IV após um total de três choques; administrar mais 150 mg IV após um total de cinco choques."
+        },
+        {
+          "source": "464c0338",
+          "text": "Tentar primeiro o acesso IV. Se não for possível obtê-lo rapidamente em duas tentativas, o acesso IO é uma alternativa razoável."
+        },
+        {
+          "source": "d9d24e0a",
+          "text": "Usar capnografia com curva com uma via aérea avançada; dar prioridade a compressões ininterruptas e ventilação eficaz sem hiperventilação. A ecografia point-of-care (POCUS) só é permitida a um operador treinado durante pausas planeadas e nunca deve prolongar a verificação de pulso/ritmo."
+        },
+        {
+          "source": "b445120f",
+          "text": "Procurar e tratar sem demora as causas reversíveis: hipoxia, hipovolemia, hipo-/hipercaliemia e outras alterações metabólicas, hipotermia, pneumotórax hipertensivo, tamponamento cardíaco, tóxicos, trombose pulmonar e trombose coronária."
+        },
+        {
+          "source": "7852c18c",
+          "text": "Com RCE, passar de imediato aos cuidados pós-paragem: oxigenação/ventilação controladas, estabilização hemodinâmica, ECG de 12 derivações e avaliação coronária/neurológica/de cuidados intensivos dirigida à causa. Sem RCE, continuar o algoritmo e seguir a política local em vigor de cessação/transporte; não usar um único fator como regra de cessação."
+        },
+        {
+          "source": "0fd72669",
+          "text": "Estas doses e energias operacionais provêm do ERC/RCUK 2025. Antes da implementação local, devem ser conciliados a onda do desfibrilhador local, a apresentação dos fármacos, as normas do carro de emergência e os protocolos de Portugal/Açores."
+        },
+        {
+          "source": "55fa728c",
+          "text": "Exceção selecionada de choques seguidos presenciados/monitorizados: os até três choques seguidos iniciais contam como **um choque do algoritmo** para o momento da adrenalina/amiodarona na via adulta ERC/RCUK. Não administrar os fármacos de rotina do terceiro choque apenas porque ocorreram três descargas físicas rápidas; continuar de acordo com a sequência especial selecionada. Não é o mesmo que a exceção pediátrica monitorizada. A calculadora genérica de doses não codifica este contador excecional de choques e não deve ser usada para decidir o seu momento."
+        },
+        {
+          "source": "e46294e1",
+          "text": "Não administrar por rotina cálcio, bicarbonato de sódio ou fluidos em todas as paragens; usá-los perante uma indicação reversível específica demonstrada/suspeita. Não usar ETCO2, um único achado ecográfico ou um único fator prognóstico isoladamente para cessar a reanimação. Documentar os tempos da paragem, a sequência real de choques/algoritmo, as doses/horas dos fármacos, as causas reversíveis e a passagem de turno com RCE."
+        }
+      ]
+    }
+  }
+}

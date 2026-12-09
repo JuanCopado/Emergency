@@ -1,0 +1,80 @@
+{
+  "guideId": "sepsis-shock",
+  "sourcePath": "clinical/modules/infection-respiratory.md",
+  "sourceLanguage": "en",
+  "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+  "locales": {
+    "es": {
+      "review": "machine_draft_unreviewed",
+      "translatedBy": "Claude Code",
+      "date": "2026-12-09",
+      "reviewedBy": null,
+      "blocks": [
+        {
+          "source": "4d4f768e",
+          "text": "La sepsis/el shock es una emergencia: obtener lactato y hemocultivos lo antes posible, idealmente antes de los antimicrobianos, pero nunca retrasar el tratamiento antimicrobiano, el soporte hemodinámico ni el control del foco por la toma de muestras."
+        },
+        {
+          "source": "4a082784",
+          "text": "Administrar antimicrobianos de inmediato, idealmente en 1 hora, en el shock séptico o la sepsis probable/confirmada. En la sepsis posible sin shock, completar una evaluación rápida y limitada en el tiempo y administrar antimicrobianos en 3 horas si la sospecha persiste; cuando la infección es improbable, diferir con vigilancia estrecha en lugar de tratar por reflejo."
+        },
+        {
+          "source": "62267171",
+          "text": "En la hipoperfusión inducida por sepsis o el shock séptico, considerar al menos 30 mL/kg de cristaloide IV en las primeras 3 horas, pero individualizar y reevaluar tras cada incremento. Usar cristaloide balanceado, medidas dinámicas de respuesta y signos de congestión; no continuar los líquidos solo para normalizar el lactato. En el shock inestable puede ser necesario iniciar vasopresor y líquidos a la vez."
+        },
+        {
+          "source": "8165c1b6",
+          "text": "Iniciar noradrenalina como primera línea en la hipotensión persistente o inestable, incluso por una vía periférica corta, bien situada y revisada con frecuencia, en lugar de retrasarla hasta tener acceso central. Objetivo inicial de PAM 65 mm Hg; en adultos de 65 años o más, 60-65 mm Hg es un intervalo inicial razonable cuando sea clínicamente apropiado. Verificar la preparación y mostrar la aritmética de la infusión."
+        },
+        {
+          "source": "ead26031",
+          "text": "Elegir los antimicrobianos empíricos según el foco sospechado, la gravedad, el riesgo de multirresistencia, la alergia, la función renal/hepática y la ecología local; desescalar cuando los datos lo permitan. Escalar pronto el control del foco y el ingreso en UCI."
+        },
+        {
+          "source": "b6cea6b3",
+          "text": "**Shock séptico del adulto — corticoides:** la [recomendación 79 de la SSC 2026](https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026) sugiere de forma condicional corticoides IV (evidencia de certeza baja). Considerar hidrocortisona en el shock séptico con dependencia mantenida de vasopresores, con reevaluación; no es un tratamiento rutinario de la sepsis sin shock y no sustituye a los líquidos, los vasopresores, los antimicrobianos ni el control del foco. Una pauta habitual del adulto en la [tabla 4 de la SCCM 2024](https://doi.org/10.1097/CCM.0000000000006172) es **200 mg IV cada 24 h**, en infusión continua o **50 mg IV cada 6 h**. Vigilar la respuesta hemodinámica, la glucosa y el sodio; decidir la duración y la retirada según la evolución clínica. Evitar pautas de dosis alta y ciclo corto (>400 mg/día de equivalente de hidrocortisona durante <3 días). Para una infusión prescrita a concentración verificada C mg/mL, la velocidad de bomba es `(200/24)/C mL/h`; confirmar producto, diluyente compatible y estabilidad antes de prepararla."
+        },
+        {
+          "source": "a7fc2407",
+          "text": "Esta es la recomendación para **adultos**. En niños, usar `pediatric-sepsis` y la [referencia pediátrica de corticoides](../references/corticosteroids.md): la SSC pediátrica 2026 no respalda trasladar la pauta del adulto. La sospecha de crisis suprarrenal es una indicación distinta con su propia pauta adulta/pediátrica."
+        }
+      ]
+    },
+    "pt": {
+      "review": "machine_draft_unreviewed",
+      "translatedBy": "Claude Code",
+      "date": "2026-12-09",
+      "reviewedBy": null,
+      "blocks": [
+        {
+          "source": "4d4f768e",
+          "text": "A sépsis/o choque é uma emergência: obter lactato e hemoculturas o mais cedo possível, idealmente antes dos antimicrobianos, mas nunca atrasar o tratamento antimicrobiano, o suporte hemodinâmico ou o controlo do foco por causa das colheitas."
+        },
+        {
+          "source": "4a082784",
+          "text": "Administrar antimicrobianos de imediato, idealmente em 1 hora, no choque sético ou na sépsis provável/confirmada. Na sépsis possível sem choque, concluir uma avaliação rápida e limitada no tempo e administrar antimicrobianos em 3 horas se a suspeita persistir; quando a infeção é improvável, adiar com vigilância apertada em vez de tratar por reflexo."
+        },
+        {
+          "source": "62267171",
+          "text": "Na hipoperfusão induzida por sépsis ou no choque sético, considerar pelo menos 30 mL/kg de cristaloide IV nas primeiras 3 horas, mas individualizar e reavaliar após cada incremento. Usar cristaloide equilibrado, medidas dinâmicas de resposta e sinais de congestão; não manter fluidos apenas para normalizar o lactato. No choque instável pode ser necessário iniciar vasopressor e fluidos em simultâneo."
+        },
+        {
+          "source": "8165c1b6",
+          "text": "Iniciar noradrenalina como primeira linha na hipotensão persistente ou instável, incluindo por um acesso periférico curto, bem posicionado e vigiado com frequência, em vez de atrasar à espera de acesso central. Alvo inicial de PAM 65 mm Hg; em adultos com 65 anos ou mais, 60-65 mm Hg é um intervalo inicial razoável quando clinicamente apropriado. Verificar a preparação e mostrar o cálculo da perfusão."
+        },
+        {
+          "source": "ead26031",
+          "text": "Escolher os antimicrobianos empíricos de acordo com o foco suspeito, a gravidade, o risco de multirresistência, a alergia, a função renal/hepática e a ecologia local; descalar quando os dados o permitirem. Escalar cedo o controlo do foco e a admissão em UCI."
+        },
+        {
+          "source": "b6cea6b3",
+          "text": "**Choque sético do adulto — corticosteroides:** a [recomendação 79 da SSC 2026](https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026) sugere condicionalmente corticosteroides IV (evidência de baixa certeza). Considerar hidrocortisona no choque sético com dependência mantida de vasopressores, com reavaliação; não é tratamento de rotina da sépsis sem choque e não substitui fluidos, vasopressores, antimicrobianos nem o controlo do foco. Um esquema adulto habitual na [tabela 4 da SCCM 2024](https://doi.org/10.1097/CCM.0000000000006172) é **200 mg IV por 24 h**, em perfusão contínua ou **50 mg IV a cada 6 h**. Monitorizar a resposta hemodinâmica, a glicemia e o sódio; decidir a duração e a suspensão de acordo com a evolução clínica. Evitar esquemas de dose alta e curta duração (>400 mg/dia de equivalente de hidrocortisona durante <3 dias). Para uma perfusão prescrita com concentração verificada C mg/mL, o débito da bomba é `(200/24)/C mL/h`; confirmar produto, diluente compatível e estabilidade antes de a preparar."
+        },
+        {
+          "source": "a7fc2407",
+          "text": "Esta é a recomendação para **adultos**. Em crianças, usar `pediatric-sepsis` e a [referência pediátrica de corticosteroides](../references/corticosteroids.md): a SSC pediátrica 2026 não apoia a transposição do esquema do adulto. A suspeita de crise suprarrenal é uma indicação distinta, com o seu próprio esquema adulto/pediátrico."
+        }
+      ]
+    }
+  }
+}
