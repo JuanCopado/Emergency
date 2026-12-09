@@ -262,6 +262,12 @@ def _lines(value, prefix=''):
     return [prefix + ': ' + (value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, allow_nan=False))]
 
 
+# Persisted in every report so the preview, print, JSON, PDF and DOCX carry the same language status; a label is not a translation.
+REPORT_LANGUAGE_NOTICE = ('IDIOMA · LANGUAGE: original mixto ES/EN — encabezados en español, contenido clínico en el original inglés. '
+                          'TRADUCCIÓN CLÍNICA PENDIENTE; no es una traducción. · Mixed ES/EN original: Spanish headings, clinical content '
+                          'in the English source. CLINICAL TRANSLATION PENDING; not a translation.')
+
+
 def calculate_request(payload):
     if not isinstance(payload, dict) or set(payload) != {'regimen_id', 'source_revision', 'inputs'}:
         raise ValueError('Required contract: regimen_id, source_revision, inputs')
@@ -282,7 +288,7 @@ def calculate_request(payload):
                else 'Farmacología aguda — cálculo condicionado')
     report = {'snapshot': snapshot, 'sections': [
         [heading, []],
-        ['Estado y límites de validación', ['CLINICALLY_PENDING', 'Functional validation does not constitute prospective clinical validation.']],
+        ['Estado y límites de validación', ['CLINICALLY_PENDING', 'Functional validation does not constitute prospective clinical validation.', REPORT_LANGUAGE_NOTICE]],
         ['Datos y selección confirmados', _lines({'regimen_id': row['id'], 'inputs': payload['inputs']})],
         ['Resultado, preparación, límites, monitorización y evidencia', _lines(result)],
         ['Procedencia', _lines({'source_revision': current['source_revision']})],

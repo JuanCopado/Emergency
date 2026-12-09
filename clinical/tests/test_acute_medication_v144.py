@@ -99,6 +99,27 @@ class AmiodaroneFlow(unittest.TestCase):
             for value in [title, *paragraphs]: self.assertIn(value, text)
 
 
+    def test_language_notice_is_persisted_in_report_and_every_export(self):
+        import base64, io, json, zipfile
+        from acute_medication_api import REPORT_LANGUAGE_NOTICE
+        from pypdf import PdfReader
+        payload = request('amiodarone-arrest-third', shock_count=3)
+        data = calculate_request(payload)
+        status = dict(data['report']['sections'])['Estado y límites de validación']
+        self.assertIn(REPORT_LANGUAGE_NOTICE, status)
+        self.assertIn('TRADUCCIÓN CLÍNICA PENDIENTE; no es una traducción', REPORT_LANGUAGE_NOTICE)
+        def export(fmt):
+            out = export_request({'calculation': payload, 'expected_result': data['result'], 'format': fmt, 'confirmed': True})
+            return base64.b64decode(out['content_base64'])
+        self.assertIn(REPORT_LANGUAGE_NOTICE, json.loads(export('json'))['sections'][1][1])
+        with zipfile.ZipFile(io.BytesIO(export('docx'))) as document:
+            self.assertIn('TRADUCCIÓN CLÍNICA PENDIENTE', document.read('word/document.xml').decode('utf-8'))
+        pdf = ' '.join(page.extract_text() or '' for page in PdfReader(io.BytesIO(export('pdf'))).pages)
+        self.assertIn('TRADUCCIÓN CLÍNICA PENDIENTE', ' '.join(pdf.split()))
+        # The notice adds no dose, guard or source: the clinical result is unchanged.
+        self.assertNotIn(REPORT_LANGUAGE_NOTICE, json.dumps(data['result'], ensure_ascii=False))
+
+
 class SourceBoundFlowCases(unittest.TestCase):
     def test_acute_report_prose_preserves_raw_snapshot_and_clinical_payload(self):
         result = calculate_request(request('amiodarone-arrest-third', shock_count=3))

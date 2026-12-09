@@ -141,7 +141,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     {name:tr('Datos del caso','Dados do caso'),fields:visible.filter(f=>f.kind==='number'||['population','route'].includes(f.key))},
     {name:tr('Comprobaciones de seguridad','Verificações de segurança'),fields:visible.filter(f=>f.kind!=='number'&&!['population','route'].includes(f.key))}
   ]:[{name:'',fields:visible}];
-  // The backend report and exports are canonical (Spanish headings, clinical content in the English source); the export API takes no language, so every copy is labelled instead of passed off as a translation.
+  // The backend report is the canonical mixed ES/EN original and persists its own language notice, so preview, print and JSON/PDF/DOCX stay identical; this UI-language label sits beside the warnings only.
   const sourceNote=(i18n.resolvedLanguage??'').startsWith('en')
     ?'SOURCE-FORMAT REPORT · headings in Spanish, clinical content in the English original. Clinical translation pending; exports reproduce this report unchanged.'
     :pt?'TRADUÇÃO CLÍNICA PENDENTE · relatório canónico no formato da fonte: conteúdo clínico no original em inglês. Não é uma tradução; as exportações reproduzem este relatório sem alterações.'
@@ -252,9 +252,9 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
         <div className="whitespace-pre-wrap" data-testid="acute-warnings">{display(outcome.result.monitoring_and_warnings)}</div>
         <label className="block"><input type="checkbox" checked={confirmed} onChange={e => {revision.current++; setConfirmed(e.target.checked); setBusy(false);}} />{ui("Confirmo haber revisado el resultado completo, sus límites y advertencias")}</label>
         <div data-testid="acute-export" className="flex flex-wrap gap-2">{(['json','pdf','docx'] as const).map(f => <button key={f} className="btn-ghost" disabled={!confirmed || busy} onClick={() => download(f)}>{ui("Exportar")} {f.toUpperCase()}</button>)}<button className="btn-ghost" disabled={!confirmed} onClick={() => window.print()}>{ui("Imprimir resultado")}</button></div>
-        <details><summary>{ui("Contenido íntegro de la exportación")}</summary><div data-testid="acute-export-content">{sourceLabel}{reportContent}</div></details>
+        <details><summary>{ui("Contenido íntegro de la exportación")}</summary><div data-testid="acute-export-content">{reportContent}</div></details>
       </>}
     </section>}
-    {confirmed && outcome?.report && createPortal(<article className="acute-print-sheet" aria-hidden="true">{sourceLabel}{reportContent}</article>, document.body)}
+    {confirmed && outcome?.report && createPortal(<article className="acute-print-sheet" aria-hidden="true">{reportContent}</article>, document.body)}
   </div>;
 }
