@@ -3,7 +3,7 @@ import {emptyFourContext,verifiedFourPlan,type FourContext} from '../treatment-p
 import {emptyFrequentContext,frequentEvidence,frequentFields,verifiedFrequentPlan,type FrequentContext} from '../treatment-plans/verifiedFrequentPlan';
 import {copdNivAssessment,type NivInput} from '../treatment-plans/copdNiv';
 import {loperamideProfiles,resolveLoperamide} from '../treatment-plans/loperamideProfiles';
-import {reviewProjection} from '../treatment-plans/actionReview';
+import {reviewProjection,reviewedActionsText} from '../treatment-plans/actionReview';
 import fourEvidence from '../treatment-plans/fourPlanEvidence.json';
 
 // Casos SINTÉTICOS C21. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
@@ -398,4 +398,18 @@ describe('C-B2 · TMP-SMX en varón con ITU baja localizada',()=>{
   expect(frequentFields('cistitis-no-complicada',{...emptyFrequentContext,sex:'man'}).some(f=>f.key==='option')).toBe(false);
  });
  it('fuentes registradas',()=>{expect(frequentEvidence.sources.septrinForte.section).toContain('4.2');expect(frequentEvidence.sources.septrin80400.url).toContain('/48670/');expect(frequentEvidence.sources.septrin80400.scope).toContain('48.670');expect(frequentEvidence.sources.dhscAlcohol16.url).toContain('gov.uk');expect(frequentEvidence.sources.eauMenUti.section).toContain('Tabla 3');});
+});
+
+// PR228 7543392783: lo que entra en la nota/informe revisado (base de PDF/DOCX) conserva valor medido, etiqueta de redondeo y registro 48670.
+describe('trazabilidad hasta el texto revisado que alimenta la exportación',()=>{
+ const text=(p:ReturnType<typeof verifiedFrequentPlan>)=>reviewedActionsText(reviewProjection({...p,initial:p.definition.initial,monitoring:[],destination:p.definition.followUp,primarySource:p.definition.sources[0]??''}),frequentEvidence.sources);
+ const h=(post:string,extra:Partial<FrequentContext>={})=>verifiedFrequentPlan('hipoglucemia-adulto',{...freqBase,glucose:'54',glucoseUnit:'mgdl',swallow:'safe',option:'oral',thiamineRisk:'no',hypoDischarge:'basal-usual',postGlucose:post,postGlucoseUnit:'mgdl',hypoRecovered:'yes',...extra});
+ it.each(['70','71'])('recontrol %s mg/dL: valor medido y redondeo operativo en el texto revisado',v=>{const t=text(h(v));expect(t).toContain(`Recontrol medido ${v} mg/dL (valor original conservado)`);expect(t).toContain('redondeo operativo a 72 mg/dL');});
+ it.each(['69','72'])('recontrol %s mg/dL: sin etiqueta de redondeo',v=>{expect(text(h(v))).not.toContain('redondeo operativo');});
+ it('71 no recuperado: etiqueta conservada junto al pendiente',()=>{const t=text(h('71',{hypoRecovered:'no'}));expect(t).toContain('Recontrol medido 71 mg/dL');expect(t).toContain('PENDIENTE DE DATOS');});
+ it('caso renal ClCr 20: registro 48670 y ficha propia en el texto revisado; nunca 58501 para el 80/400',()=>{
+  const t=text(verifiedFrequentPlan('cistitis-no-complicada',{...freqBase,age:'52',sex:'man',jurisdiction:'ES',maleProfile:'localized',urineCulture:'susceptible',tmpSafety:'yes',tmpProduct:'septrin-80-400-48670',crcl:'20',support:'none'}));
+  expect(t).toContain('Septrin 80/400 mg comprimidos (Nº reg. AEMPS 48670)');expect(t).toContain('80 mg/400 mg (1 comprimido) · 50 % de la dosis estándar');expect(t).toContain('/ft/48670/');
+  expect(t).not.toMatch(/80\/400[^\n]*58501/);
+ });
 });
