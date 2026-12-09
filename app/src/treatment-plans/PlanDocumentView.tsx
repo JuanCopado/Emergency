@@ -1,5 +1,6 @@
 import {useMemo,useState} from 'react';
 import {createPortal} from 'react-dom';
+import {useTranslation} from 'react-i18next';
 import {clinicalText} from './clinicalText';
 import {planDescriptor,referenceDocument,type PlanDocument,type PlanFamily} from './planDocument';
 
@@ -62,6 +63,9 @@ export function PlanDocumentBody({doc}:{doc:PlanDocument}) {
 export default function ReferencePlanDocument({family,planKey,title}:{family:PlanFamily;planKey:string;title?:string}) {
   const doc=useMemo(()=>referenceDocument(planDescriptor(family,planKey,title)),[family,planKey,title]);
   const [printing,setPrinting]=useState(false);
+  const {i18n}=useTranslation();
+  // The clinical content of these plans exists only in Spanish: in any other language it is flagged, never passed off as a translation.
+  const untranslated=!(i18n.resolvedLanguage??'es').startsWith('es');
   const print=()=>{
     setPrinting(true);
     document.body.classList.add('print-plan-document');
@@ -73,6 +77,7 @@ export default function ReferencePlanDocument({family,planKey,title}:{family:Pla
   return <section className="card space-y-3 p-4" aria-label="Documento clínico de referencia" data-testid="reference-plan-document">
     <h2 className="text-lg font-bold">Documento de referencia · algoritmo y alternativas</h2>
     <p className="font-semibold">BORRADOR NO VALIDADO · consultable sin rellenar el formulario · no es una orden médica ni un plan individual.</p>
+    {untranslated&&<p role="note" lang="es" className="font-semibold text-warn" data-translation-status="pending">TRADUCCIÓN CLÍNICA PENDIENTE · CLINICAL TRANSLATION PENDING: este documento clínico solo está disponible en su original en español; no es una traducción verificada.</p>}
     <p className="text-sm">{algorithm} pasos de algoritmo · {doc.treatments.length} pautas de referencia · {doc.sources.length} fuentes · {doc.gaps.length} limitaciones declaradas.</p>
     <div className="flex flex-wrap gap-2">
       <button type="button" className="btn-ghost min-h-9 px-3" data-print-reference onClick={print}>Imprimir / guardar PDF (A4)</button>

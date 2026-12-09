@@ -140,3 +140,16 @@ it.each(['es','pt'])('starts with the clinical problem and clears the previous p
  expect(screen.getByLabelText('Alergia')).toHaveValue('');
  expect(api).toHaveBeenCalledTimes(1);
 });
+
+it('P1 idioma: la fuente canónica inglesa se marca TRADUCCIÓN CLÍNICA PENDIENTE y el original solo se abre a petición',async () => {
+  vi.spyOn(globalThis,'fetch').mockResolvedValue(response(catalog));
+  await mount();
+  const region=screen.getByRole('region',{name:'Fuente y precauciones'});
+  const pending=region.querySelector('[data-translation-status="pending"]')!;
+  expect(pending.textContent).toContain('TRADUCCIÓN CLÍNICA PENDIENTE');
+  const original=pending.querySelector('details[data-original-source]')!;
+  expect(original.getAttribute('lang')).toBe('en');
+  expect(original.hasAttribute('open')).toBe(false);
+  expect(original.querySelector('summary')?.textContent).toBe('Consultar el original en inglés (voluntario)');
+});
+

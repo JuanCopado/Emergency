@@ -4,6 +4,7 @@ import {render,screen,fireEvent,act,cleanup} from '@testing-library/react';
 import {frequentCatalog} from '../treatment-plans/frequentCatalog';
 import {planDescriptor,referenceDocument,projectIndividual,planDocumentText,PLAN_DOCUMENT_STATUS,type PlanFamily} from '../treatment-plans/planDocument';
 import ReferencePlanDocument from '../treatment-plans/PlanDocumentView';
+import i18n from '../i18n';
 import {emptyFourContext,verifiedFourPlan,type FourContext} from '../treatment-plans/verifiedFourPlan';
 
 const all:[PlanFamily,string][]=[...frequentCatalog.map(d=>['frequent',d.key] as [PlanFamily,string]),['acute','sepsis-shock'],['acute','edema-agudo-pulmon'],
@@ -80,5 +81,19 @@ describe('vista e impresión A4',()=>{
     act(()=>{window.dispatchEvent(new Event('afterprint'));});
     expect(document.body.classList.contains('print-plan-document')).toBe(false);
     expect(document.querySelector('.plan-print-root')).toBeNull();
+  });
+});
+
+describe('idioma del documento',()=>{
+  it('en español no hay aviso; en otro idioma se declara TRADUCCIÓN CLÍNICA PENDIENTE y el original queda marcado lang=es',async()=>{
+    await act(async()=>{await i18n.changeLanguage('es');});
+    render(<ReferencePlanDocument family="frequent" planKey="asma-adulto"/>);
+    expect(document.querySelector('[data-translation-status="pending"]')).toBeNull();
+    cleanup();
+    await act(async()=>{await i18n.changeLanguage('en');});
+    render(<ReferencePlanDocument family="frequent" planKey="asma-adulto"/>);
+    expect(document.querySelector('[data-translation-status="pending"]')?.textContent).toContain('TRADUCCIÓN CLÍNICA PENDIENTE');
+    expect(document.querySelector('[data-plan-document]')?.getAttribute('lang')).toBe('es');
+    await act(async()=>{await i18n.changeLanguage('es');});
   });
 });
