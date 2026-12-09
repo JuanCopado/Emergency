@@ -57,3 +57,9 @@ Columnas: ramas recorridas · pasos de algoritmo · pautas de referencia distint
 - No es cierre global: tres familias/18 planes con documento; alternativas dependientes de datos se declaran.
 - PDF sintético generado por impresión del navegador (Chromium) del mismo DOM; DOCX no cambia (ruta individual).
 - Pruebas físicas Windows: no ejecutadas.
+
+## Seguimiento C30 (09/12)
+- Farmacología aguda: el informe del backend (encabezados en español, contenido clínico en el original inglés) se etiqueta «TRADUCCIÓN CLÍNICA PENDIENTE · no es una traducción» junto a avisos, en el contenido de exportación y en la hoja impresa. `export_request` solo lee `format`, `calculation`, `expected_result` y `confirmed`: no se envía idioma (sería ignorado en silencio). Traducción verificada del informe: pendiente.
+- Documento de referencia: fuera del español el botón dice «Imprimir el original en español, sin traducir», y la impresión lleva aviso de traducción en el cuerpo y en el encabezado repetido.
+- PDF A4: encabezado `thead` repetido en las 4 páginas («BORRADOR NO VALIDADO · DOCUMENTO DE REFERENCIA · no ejecutable»); la página 1 ya no termina en encabezado huérfano; paridad 96/96 líneas.
+- `clinical` unittest: 2449 pruebas, 22 errores, todos `ValueError: Configure el modelo OCR local verificado` (dependencia de entorno de las pruebas OCR de `blood_gas`, no del cambio). Log: `CLAUDE_C22_plan_integral_20261209_v2_clinical_unittest.log` en Drive.
