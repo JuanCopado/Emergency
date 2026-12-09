@@ -76,8 +76,10 @@ describe('vista e impresión A4',()=>{
     expect(printSpy).toHaveBeenCalledTimes(1);
     expect(document.body.classList.contains('print-plan-document')).toBe(true);
     const printed=document.querySelector('.plan-print-root [data-plan-document]')!;
-    expect(printed.parentElement?.parentElement).toBe(document.body);
+    expect(printed.closest('.plan-print-root')?.parentElement).toBe(document.body);
     expect(printed.textContent).toBe(screenDoc.textContent);
+    expect(document.querySelector('.plan-print-root thead [data-print-running-notice]')?.textContent).toContain('BORRADOR NO VALIDADO · DOCUMENTO DE REFERENCIA · no ejecutable');
+    expect(document.querySelector('.plan-print-root [data-translation-status]')).toBeNull();
     act(()=>{window.dispatchEvent(new Event('afterprint'));});
     expect(document.body.classList.contains('print-plan-document')).toBe(false);
     expect(document.querySelector('.plan-print-root')).toBeNull();
@@ -94,6 +96,18 @@ describe('idioma del documento',()=>{
     render(<ReferencePlanDocument family="frequent" planKey="asma-adulto"/>);
     expect(document.querySelector('[data-translation-status="pending"]')?.textContent).toContain('TRADUCCIÓN CLÍNICA PENDIENTE');
     expect(document.querySelector('[data-plan-document]')?.getAttribute('lang')).toBe('es');
+    // Printing outside Spanish is an explicit choice of the original, labelled in the body and on every page.
+    const printSpy=vi.spyOn(window,'print').mockImplementation(()=>{});
+    vi.useFakeTimers();
+    fireEvent.click(screen.getByText(/Imprimir el original en español, sin traducir/));
+    act(()=>{vi.runAllTimers();});
+    vi.useRealTimers();
+    expect(printSpy).toHaveBeenCalledTimes(1);
+    const root=document.querySelector('.plan-print-root')!;
+    expect(root.querySelector('[data-translation-status="pending"]')?.textContent).toContain('no es una traducción verificada');
+    expect(root.querySelector('thead [data-print-running-notice]')?.textContent).toContain('UNTRANSLATED SPANISH ORIGINAL');
+    act(()=>{window.dispatchEvent(new Event('afterprint'));});
+    printSpy.mockRestore();
     await act(async()=>{await i18n.changeLanguage('es');});
   });
 });
