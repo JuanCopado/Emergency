@@ -63,3 +63,8 @@ Columnas: ramas recorridas · pasos de algoritmo · pautas de referencia distint
 - Documento de referencia: fuera del español el botón dice «Imprimir el original en español, sin traducir», y la impresión lleva aviso de traducción en el cuerpo y en el encabezado repetido.
 - PDF A4: encabezado `thead` repetido en las 4 páginas («BORRADOR NO VALIDADO · DOCUMENTO DE REFERENCIA · no ejecutable»); la página 1 ya no termina en encabezado huérfano; paridad 96/96 líneas.
 - `clinical` unittest: 2449 pruebas, 22 errores, todos `ValueError: Configure el modelo OCR local verificado` (dependencia de entorno de las pruebas OCR de `blood_gas`, no del cambio). Log: `CLAUDE_C22_plan_integral_20261209_v2_clinical_unittest.log` en Drive.
+
+## Seguimiento C31 (09/12)
+- El aviso de idioma pasa al backend (`REPORT_LANGUAGE_NOTICE` en «Estado y límites de validación»): vista previa, impresión, JSON, PDF y DOCX llevan el mismo texto. La UI ya no añade una etiqueta que los archivos no tenían. La exportación sigue sin enviar idioma (claves: format, calculation, expected_result, confirmed). Etiquetar no equivale a traducir.
+- Recorrido de amiodarona (`amiodarone-arrest-third`, caso ficticio) en ES/PT/EN con backend real y descargas reales: aviso presente en JSON/PDF/DOCX en los tres idiomas; secciones idénticas entre idiomas; impresión = vista previa; dosis de 300 mg sin cambios.
+- OCR: se prepara el modelo fijado (tessdata_fast 4.1.0, SHA-256 7d4322bd…) con `scripts/prepare_blood_gas_model.py`, el mismo paso que la CI; la guarda no se toca. blood_gas focal 81/81 OK; suite clínica 2456 OK (16 omitidas).
