@@ -4,6 +4,8 @@ La validación clínica del proyecto corresponde al Dr. Juan Copado Ceballos. Pr
 
 Idioma: español. Respuestas breves, sin introducción ni resumen final.
 
+**P1 permanente para TODAS las urgencias y emergencias, NO solo 18 planes:** leer y ejecutar antes de intervenir en planes el «CONTRATO CLÍNICO GLOBAL, VINCULANTE Y TRANSVERSAL · 09/12/2026» de `AGENTS.md`, [#207](https://github.com/JuanCopado/Emergency/issues/207) y [#209](https://github.com/JuanCopado/Emergency/issues/209). Todo cuadro clínico/procedimiento pertinente, existente o futuro, debe mostrar sin rellenar formularios su algoritmo secuenciado y TODAS las opciones relevantes verificadas (farmacológicas/no farmacológicas), con referencias, exclusiones, monitorización y destino; separar guía siempre visible y propuesta individual con bloqueos focales. Los 18 planes adultos son solo el primer lote; inventariar el resto como PLAN COMPLETO/SOLO GUÍA/PENDIENTE y probar la completitud. No declarar cierre por CI verde o formulario completo. No copiar texto entre patologías ni inventar dosis.
+
 ## Arranque mínimo
 1. Leer `AGENTS.md`, `docs/INTERNATIONAL_SCOPE.md` y `STATE.md` (estado vivo, ≤30 líneas). Emergency mantiene un núcleo clínico global coherente, utilizable sin hospital seleccionado. No inferir país ni hospital del idioma o la biografía. Leer CHANGELOG, VALIDATION o updates/ solo cuando la tarea lo requiera.
 2. No abrir bundles enteros: localizar con `grep -n "^## <id>" clinical/modules/*.md` y leer solo esa sección (offset/limit).
