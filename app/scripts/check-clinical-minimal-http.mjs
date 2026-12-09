@@ -1,9 +1,17 @@
 // Missing integration coverage only: real loopback HTTP/API, synthetic non-prescribing input.
+// Modes (synthetic data only):
+//  - CI/harness: preview of dist/ + real Python API with an ephemeral token held by Node (clinical-test-session.mjs).
+//  - Windows real: start RUN_LOCAL_REVIEW.cmd (scripts/run_local_review.py --evidence-dir <dir>) and set
+//    MINIMAL_HTTP_LAUNCH_DIR=<dir>; the script reads LAUNCH.json, probes catalogs (200), a foreign Origin (403) and the
+//    direct backend without the session token (non-200), then drives the launcher origin. It never reads the token.
+//    The 503 «session not configured» case is covered by scripts/clinical-api-boundary-direct.test.ts.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+import { chromiumPath } from './chromium.mjs';
 import { withClinicalApp } from './functional-harness.mjs';
 
 const output = process.env.MINIMAL_HTTP_QA_OUTPUT;
@@ -15,11 +23,12 @@ const therapy = JSON.parse(readFileSync(new URL('../src/clinical-note/therapyCop
 const report = {
   scope: 'Previously unverified Clinical Minimal integration; no clinical validity or native printing certification',
   selectedCoverage: process.env.MINIMAL_HTTP_FLOW_ONLY === '1' ? 'FOCAL_CLINICAL_FLOWS_ONLY' : 'COMPLEMENTARY_VISUAL_NAVIGATION_AND_CLINICAL_FLOWS',
-  platform: process.platform, architecture: process.arch, transport: 'REAL_LOOPBACK_HTTP_WITH_AUTHENTICATED_PYTHON_API',
+  platform: process.platform, architecture: process.arch,
+  transport: process.env.MINIMAL_HTTP_LAUNCH_DIR ? 'INTEGRATED_LAUNCHER_RUN_LOCAL_REVIEW' : 'REAL_LOOPBACK_HTTP_WITH_AUTHENTICATED_PYTHON_API',
   browserControl: 'playwright-core/preinstalled browser',
   responseInterception: false, sourceRevision: process.env.MINIMAL_HTTP_SOURCE_SHA || null,
   harnessSha256: createHash('sha256').update(readFileSync(fileURLToPath(import.meta.url))).digest('hex'),
-  status: 'RUNNING', complementaryHeroStates: [], navigation: [], clinicalFlows: [], apiResponses: [], errors: [],
+  status: 'RUNNING', complementaryHeroStates: [], navigation: [], clinicalFlows: [], apiResponses: [], launcherChecks: [], errors: [],
   limits: ['No screen reader or native Word/PDF application/print dialog operated by this script',
     'Blood gas and T06 entry navigation does not certify their separate native services'],
 };
@@ -78,22 +87,30 @@ async function downloadExport(page, format, marker, reviewedDigest) {
   return { format, filename: basename(path), bytes: bytes.length, httpStatus: exported.response.status() };
 }
 
+// After editing, the same control reads «validate changes»; both labels come from the localized copy.
+const validateButton = (page, copy) => page.getByRole('button', { name: new RegExp(`^(?:${[copy.validate, copy.validateChanges].map(v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})$`) });
+
 async function clinicalFlow(page, base, lang) {
   const labels = JSON.parse(readFileSync(new URL(`../src/i18n/locales/${lang}.clinical.json`, import.meta.url), 'utf8'));
   const ui = key => labels[key] || key;
   const copy = therapy[lang];
   await enterFromHome(page, base, '/clinical-note');
   await page.getByTestId('clinical-note-workspace').waitFor();
+  await page.getByTestId('note-tab-history').click();
   await page.getByRole('combobox', { name: copy.ageUnit, exact: true }).selectOption('years');
   await page.getByLabel(ui('Idade'), { exact: true }).fill('55');
   await page.getByLabel(ui('Motivo de consulta'), { exact: true }).fill('SYNTHETIC NON-PRESCRIBING QA; no real patient.');
   await page.getByTestId('note-tab-plan').click();
   await page.getByRole('textbox', { name: copy.diagnosis, exact: true }).fill('Synthetic QA scenario');
-  await page.getByRole('combobox', { name: copy.module, exact: true }).selectOption('acute-severe-asthma');
+  const moduleSelect = page.getByRole('combobox', { name: copy.module, exact: true });
+  await moduleSelect.locator('option[value="acute-severe-asthma"]').waitFor({ state: 'attached' });
+  await moduleSelect.selectOption('acute-severe-asthma');
   await page.getByRole('textbox', { name: copy.weight, exact: true }).fill('70');
   await page.getByLabel(copy.allergies, { exact: true }).check();
   await page.getByLabel(copy.privacy, { exact: true }).check();
-  const generated = await apiAction(page, '/api/clinical-note/therapy/suggest', () => page.getByRole('button', { name: copy.suggest, exact: true }).click());
+  // Unified flow: a plan is prepared only for a diagnosis the physician explicitly establishes.
+  await page.getByRole('radio', { name: copy.statusEstablished, exact: true }).check();
+  const generated = await apiAction(page, '/api/clinical-note/therapy/flow', () => page.getByRole('button', { name: copy.suggest, exact: true }).click());
   assert.equal(generated.data.plan.medication_safety.actionable, false);
   await page.getByTestId('note-tab-export').click();
   for (const name of ['JSON', 'PDF', 'Word']) assert(await page.getByRole('button', { name: name === 'Word' ? 'Word (.docx)' : name, exact: true }).isDisabled(), `Unreviewed ${name} export enabled`);
@@ -103,9 +120,9 @@ async function clinicalFlow(page, base, lang) {
     await page.getByRole('textbox', { name: copy[key], exact: true }).fill(`SYNTHETIC NON-PRESCRIBING QA ${key}; no treatment or real patient.`);
   }
   await page.getByLabel(copy.individualized, { exact: true }).check();
-  assert(await page.getByRole('button', { name: copy.validate, exact: true }).isDisabled(), 'Missing safety confirmation must block review');
+  assert(await validateButton(page, copy).isDisabled(), 'Missing safety confirmation must block review');
   await page.getByLabel(copy.safety, { exact: true }).check();
-  const reviewed = await apiAction(page, '/api/clinical-note/therapy/validate', () => page.getByRole('button', { name: copy.validate, exact: true }).click());
+  const reviewed = await apiAction(page, '/api/clinical-note/therapy/validate', () => validateButton(page, copy).click());
   assert.equal(reviewed.data.review.scope, 'physician_review_of_this_version');
   await page.getByRole('button', { name: copy.validated, exact: true }).waitFor();
   await page.getByTestId('note-tab-export').click();
@@ -122,6 +139,40 @@ async function clinicalFlow(page, base, lang) {
     unreviewedAndEditedExportsBlocked: true, missingSafetyConfirmationBlocked: true, exports };
 }
 
+// Windows real: connect to the integrated launcher (RUN_LOCAL_REVIEW.cmd → scripts/run_local_review.py --evidence-dir <dir>).
+// The session token stays in the launcher's Python/Vite processes: this script never reads, copies or prints it.
+async function probe(url, headers = {}, body) {
+  const init = body === undefined ? { headers, redirect: 'manual' }
+    : { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body), redirect: 'manual' };
+  const response = await fetch(url, init);
+  await response.arrayBuffer().catch(() => null); // drain the body so the socket closes cleanly
+  return response.status;
+}
+async function withLauncher(run) {
+  const receipt = JSON.parse(readFileSync(join(resolve(process.env.MINIMAL_HTTP_LAUNCH_DIR), 'LAUNCH.json'), 'utf8'));
+  const origin = new URL(receipt.origin);
+  assert(['127.0.0.1', 'localhost'].includes(origin.hostname), 'Launcher origin must be loopback');
+  assert.equal(receipt.state, 'CLINICALLY_PENDING');
+  assert.equal(receipt.synthetic_only, true);
+  report.launcher = { origin: origin.origin, versions: receipt.versions ?? null, capabilities: receipt.capabilities ?? null };
+  const base = origin.origin;
+  const check = async (name, url, headers, expected, body) => {
+    const status = await probe(url, headers, body);
+    report.launcherChecks.push({ name, status });
+    assert(expected(status), `${name}: HTTP ${status}`);
+  };
+  await check('ui', `${base}/`, {}, s => s === 200);
+  // Catalog endpoints are POST {} from the same origin, exactly as the application calls them.
+  const same = { Origin: base };
+  await check('clinical-scores catalog via launcher', `${base}/api/clinical-scores/catalog`, same, s => s === 200, {});
+  await check('acute-medications catalog via launcher', `${base}/api/acute-medications/catalog`, same, s => s === 200, {});
+  await check('clinical-note therapy catalog via launcher', `${base}/api/clinical-note/therapy/catalog`, same, s => s === 200, {});
+  await check('unauthorized Origin rejected', `${base}/api/clinical-scores/catalog`, { Origin: 'https://attacker.invalid' }, s => s === 403, {});
+  await check('direct clinical backend without session token rejected', 'http://127.0.0.1:8765/api/clinical-scores/catalog', { Origin: base }, s => s !== 200, {});
+  const browser = await chromium.launch({ executablePath: chromiumPath(), headless: true });
+  try { await run({ browser, base }); } finally { await browser.close(); }
+}
+
 try {
   writeFileSync(join(destination, 'CLINICAL_MINIMAL_HTTP_QA.json'), JSON.stringify(report, null, 2) + '\n');
   if (process.env.MINIMAL_HTTP_REQUIRE_WINDOWS === '1') assert.equal(process.platform, 'win32', 'Windows evidence requires a real Windows process');
@@ -131,8 +182,10 @@ try {
       'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
     ].find(existsSync);
   }
-  assert(existsSync(join(sourceRoot, 'dist/index.html')), 'Build the requested source before HTTP validation');
-  await withClinicalApp(async ({ browser, base }) => {
+  const launchDir = process.env.MINIMAL_HTTP_LAUNCH_DIR;
+  if (!launchDir) assert(existsSync(join(sourceRoot, 'dist/index.html')), 'Build the requested source before HTTP validation');
+  const runner = launchDir ? withLauncher : withClinicalApp;
+  await runner(async ({ browser, base }) => {
     report.browser = browser.version();
     report.origin = base;
     for (const [lang, theme] of [['es', 'dark'], ['pt', 'light'], ['en', 'dark'], ['zh', 'light']]) {
@@ -169,7 +222,10 @@ try {
         report.complementaryHeroStates.push({ lang, theme, width, heading: 'PASS', illustration: 'loaded', focus: 'visible', overflow: false });
       }
       const hrefs = await page.locator('main a').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')));
-      assert.equal(hrefs.length, 30);
+      // Link count follows the current Home (a route may appear twice); require the critical clinical entry instead of a fixed number.
+      assert(hrefs.length > 0, 'Home exposes no navigation links');
+      report.homeLinks = { total: hrefs.length, unique: new Set(hrefs).size };
+      assert(hrefs.includes('/clinical-note'), 'Clinical note entry missing from Home');
       for (const [index, href] of hrefs.entries()) {
         await page.goto(`${base}/?design=clinical-minimal`);
         await page.locator('main a').nth(index).click();
