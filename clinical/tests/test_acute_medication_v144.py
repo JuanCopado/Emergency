@@ -105,7 +105,7 @@ class AmiodaroneFlow(unittest.TestCase):
         from pypdf import PdfReader
         payload = request('amiodarone-arrest-third', shock_count=3)
         data = calculate_request(payload)
-        status = dict(data['report']['sections'])['Estado y límites de validación']
+        status = dict(data['report']['sections'])['Estado del documento']
         self.assertIn(REPORT_LANGUAGE_NOTICE, status)
         self.assertIn('TRADUCCIÓN CLÍNICA PENDIENTE; no es una traducción', REPORT_LANGUAGE_NOTICE)
         def export(fmt):
@@ -120,6 +120,100 @@ class AmiodaroneFlow(unittest.TestCase):
         self.assertNotIn(REPORT_LANGUAGE_NOTICE, json.dumps(data['result'], ensure_ascii=False))
 
 
+class HumanReportC22v4(unittest.TestCase):
+    """C22 v4: human document separated from the audit record; nothing clinical altered."""
+
+    def setUp(self):
+        import base64, io, zipfile
+        from pypdf import PdfReader
+        self.payload = request('amiodarone-arrest-third', shock_count=3)
+        self.data = calculate_request(self.payload)
+        def export(fmt):
+            out = export_request({'calculation': self.payload, 'expected_result': self.data['result'], 'format': fmt, 'confirmed': True})
+            return base64.b64decode(out['content_base64'])
+        self.pdf_pages = [' '.join((p.extract_text() or '').split()) for p in PdfReader(io.BytesIO(export('pdf'))).pages]
+        with zipfile.ZipFile(io.BytesIO(export('docx'))) as z:
+            self.docx = z.read('word/document.xml').decode('utf-8')
+            self.docx_header = z.read('word/header1.xml').decode('utf-8') if 'word/header1.xml' in z.namelist() else ''
+        self.json = export('json')
+        self.lines = [p for _, ps in self.data['report']['sections'] for p in ps]
+        self.text = '\n'.join(self.lines)
+
+    def test_source_block_is_printed_once_in_report_pdf_and_docx(self):
+        marker = 'Amiodarone for refractory VF/pVT: 300 mg IV'
+        self.assertEqual(self.text.count(marker), 1)
+        self.assertEqual(' '.join(self.pdf_pages).count(marker), 1)
+        self.assertEqual(self.docx.count(marker), 1)
+
+    def test_no_null_or_technical_field_dump_in_the_human_document(self):
+        for bad in ('null', 'None', 'source.evidence', 'source.localization', 'inputs.', 'dose_unit:', 'concentration.role'):
+            self.assertNotIn(bad, self.text, bad)
+            self.assertNotIn(bad, ' '.join(self.pdf_pages), bad)
+
+    def test_clinical_values_are_kept_and_result_unchanged(self):
+        result = self.data['result']
+        self.assertEqual((result['dose'], result['dose_unit'], result['withdrawal_ml']), (300, 'mg', 6.0))
+        for value in ('Dosis: 300 mg', 'Volumen extraído del producto (mL): 6', result['administration'], *result['limitations']):
+            self.assertIn(value, self.text)
+        self.assertEqual(self.data['report']['snapshot']['result'], result)
+        import json
+        self.assertEqual(json.loads(self.json)['snapshot']['result']['monitoring_and_warnings'], result['source']['body'])
+
+    def test_evidence_status_is_not_presented_as_approval(self):
+        self.assertIn('No equivale a aprobación de este cálculo', self.text)
+
+    def test_audit_annex_traces_the_full_record(self):
+        import hashlib, json
+        sections = dict(self.data['report']['sections'])
+        audit = '\n'.join(sections['Registro técnico de auditoría'])
+        fingerprint = hashlib.sha256(json.dumps(self.data['report']['snapshot'], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        self.assertIn(fingerprint, audit)
+        self.assertIn('amiodarone-arrest-third', audit)
+        self.assertIn('Cardiovascular modules', audit)
+
+    def test_draft_header_on_every_pdf_page_and_in_docx_header(self):
+        from acute_medication_api import REPORT_RUNNING_HEADER
+        self.assertGreaterEqual(len(self.pdf_pages), 2)
+        for page in self.pdf_pages:
+            self.assertTrue(page.startswith(REPORT_RUNNING_HEADER), page[:120])
+        self.assertIn(REPORT_RUNNING_HEADER, self.docx_header)
+
+    def test_pdf_and_docx_carry_every_report_line(self):
+        pdf = ''.join(''.join(self.pdf_pages).split())
+        for line in self.lines:
+            for piece in line.split('\n'):
+                if piece.strip():
+                    self.assertIn(''.join(piece.split()), pdf, piece[:80])
+
+
+class RunningHeaderC22v4(unittest.TestCase):
+    def test_browser_print_header_is_the_same_backend_string_as_pdf_and_docx(self):
+        from acute_medication_api import REPORT_RUNNING_HEADER
+        data = calculate_request(request('amiodarone-arrest-third', shock_count=3))
+        self.assertEqual(data['report']['running_header'], REPORT_RUNNING_HEADER)
+        self.assertIn('BORRADOR NO VALIDADO', REPORT_RUNNING_HEADER)
+        self.assertIn('no es una orden médica', REPORT_RUNNING_HEADER)
+
+
+class DecisionReportC22v4(unittest.TestCase):
+    def test_structured_decision_is_in_clinical_words_and_keeps_the_no_anaesthesia_statement(self):
+        from test_acute_reviewed_status import REFRACTORY_INPUTS
+        payload = {'regimen_id': 'status-refractory', 'source_revision': catalog()['source_revision'], 'inputs': REFRACTORY_INPUTS}
+        data = calculate_request(payload)
+        text = '\n'.join(p for _, ps in data['report']['sections'] for p in ps)
+        self.assertIn('Tratamiento anestésico autorizado por este flujo: No', text)
+        self.assertIn('Situación actual: Persisten las convulsiones', text)
+        human = '\n'.join(p for h, ps in data['report']['sections'] if h not in ('Registro técnico de auditoría',) and 'texto de la fuente' not in h for p in ps)
+        for bad in ('stage:', 'anaesthetic_treatment_authorized', 'null', 'None', 'refractory_status_supported'):
+            self.assertNotIn(bad, human)
+        self.assertNotIn('Vía', dict(data['report']['sections']).get('No especificado en la fuente · requiere verificación profesional', [''])[0])
+        self.assertEqual(data['report']['snapshot']['result']['decision_support']['anaesthetic_treatment_authorized'], False)
+        audit = dict(data['report']['sections'])['Registro técnico de auditoría']
+        review = data['result']['source']['contract_review']
+        self.assertTrue(any(review['sha256'] in line and review['path'] in line for line in audit))
+        self.assertNotIn(review['body'][:200], text)
+
+
 class SourceBoundFlowCases(unittest.TestCase):
     def test_acute_report_prose_preserves_raw_snapshot_and_clinical_payload(self):
         result = calculate_request(request('amiodarone-arrest-third', shock_count=3))
@@ -129,7 +223,7 @@ class SourceBoundFlowCases(unittest.TestCase):
         displayed = '\n'.join(p for _, paragraphs in result['report']['sections'] for p in paragraphs)
         self.assertIn('• Amiodarone for refractory VF/pVT: 300 mg IV', displayed)
         self.assertNotIn('**Amiodarone for refractory VF/pVT:**', displayed)
-        self.assertIn('dose: 300\ndose_unit: mg', displayed)
+        self.assertIn('Dosis: 300 mg', displayed)
 
     def test_only_known_source_prose_is_formatted(self):
         source = '# Source\n- **Dose:** ≤ 0.5 mg/kg/min; **never** double.\n'
