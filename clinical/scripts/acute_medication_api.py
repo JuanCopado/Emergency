@@ -351,18 +351,7 @@ def _empty(value):
     return value is None or value == [] or value == {} or value == ''
 
 
-def _human_report(row, inputs, result, source_revision, snapshot):
-    """Human clinical document plus an audit annex: no null fields, no technical keys and no duplicated source block.
-
-    The full snapshot (inputs, result and source with every field) is unchanged in the JSON export; doses, units, guards
-    and the calculated result are only rendered, never altered. monitoring_and_warnings is the source body, so the body is
-    printed once and the annex points to it instead of repeating it.
-    """
-    kind = result.get('result_kind') or 'calculation'
-    decision = kind == 'decision_support'
-    source = result.get('source') or {}
-    evidence = source.get('evidence') or {}
-    heading = 'Farmacología aguda — apoyo de decisión' if decision else 'Farmacología aguda — cálculo condicionado'
+def _report_status(result, evidence):
     status = ['BORRADOR NO VALIDADO · No es una orden médica: el profesional verifica cada dato y decide.',
               f"Estado clínico: {result.get('clinical_status', 'CLINICALLY_PENDING')} · revisión: "
               f"{_REVIEW_LABELS.get(result.get('review_status'), result.get('review_status'))}.",
@@ -371,6 +360,10 @@ def _human_report(row, inputs, result, source_revision, snapshot):
     if evidence.get('status'):
         status.append(f"Estado de la evidencia de la fuente: {evidence['status']} (cotejo de la referencia). "
                       'No equivale a aprobación de este cálculo ni del uso en este caso.')
+    return status
+
+
+def _report_case(row, inputs, result):
     fields_by_key = {f['key']: f for f in row.get('fields', [])}
 
     def shown(k, v):
@@ -378,7 +371,10 @@ def _human_report(row, inputs, result, source_revision, snapshot):
         return str(options.get(v, v)) if isinstance(v, str) else _number(v)
     case = ['Pauta seleccionada: ' + ' · '.join(str(result[k]) for k in ('indication', 'drug', 'route') if not _empty(result.get(k)))]
     case += [f"{(fields_by_key.get(k) or {}).get('label', k)}: {shown(k, v)}" for k, v in inputs.items() if not _empty(v)]
-    fields = [(k, l) for k, l in _RESULT_LABELS[kind] if not (k == 'correction_ceiling_mmol_l' and not row.get('sodium_correction'))]
+    return case
+
+
+def _report_outcome(row, result, fields):
     outcome = []
     for k, label in fields:
         v = result.get(k)
@@ -394,19 +390,10 @@ def _human_report(row, inputs, result, source_revision, snapshot):
     if isinstance(result.get('capabilities'), dict) and result['capabilities']:
         outcome.append('Alcance de esta salida: ' + ' · '.join(
             f"{_CAPABILITY_LABELS.get(k, k.replace('_', ' '))}: {_number(v)}" for k, v in result['capabilities'].items()))
-    # A decision-support flow has no route by design: it is not listed as missing.
-    missing = [label for k, label in fields if _empty(result.get(k)) and not (decision and k in ('drug', 'route'))]
-    sections = [[heading, []], ['Estado del documento', status], ['Caso confirmado (datos introducidos)', case],
-                ['Orientación clínica' if decision else 'Resultado', outcome]]
-    if result.get('next_actions'):
-        sections.append(['Siguientes pasos', [_value('next_actions', a, result) for a in result['next_actions']]])
-    if result.get('limitations'):
-        sections.append(['Límites declarados', [str(t) for t in result['limitations']]])
-    if missing:
-        sections.append(['No especificado en la fuente · requiere verificación profesional', [' · '.join(missing)]])
-    if result.get('monitoring_and_warnings'):
-        sections.append(['Vigilancia y advertencias · texto de la fuente (original en inglés)',
-                         _prose_paragraphs(_report_prose(result['monitoring_and_warnings']))])
+    return outcome
+
+
+def _report_sources(source, evidence):
     refs = []
     if evidence.get('primary_source'):
         parts = []
@@ -422,8 +409,10 @@ def _human_report(row, inputs, result, source_revision, snapshot):
     local_bits = [str(local[k]) for k in ('status', 'product_strength', 'source') if local.get(k)]
     if local_bits:
         refs.append('Adaptación local: ' + ' · '.join(local_bits))
-    if refs:
-        sections.append(['Fuentes', refs])
+    return refs
+
+
+def _report_audit(row, source, source_revision, snapshot):
     fingerprint = hashlib.sha256(json.dumps(snapshot, ensure_ascii=False, sort_keys=True, allow_nan=False).encode('utf-8')).hexdigest()
     audit = [f"Identificador de pauta: {row['id']}", f'Revisión de la fuente: {source_revision}',
              f'Huella SHA-256 del registro íntegro (entradas, resultado y fuente): {fingerprint}',
@@ -435,7 +424,42 @@ def _human_report(row, inputs, result, source_revision, snapshot):
     if review.get('body'):
         audit.append(f"Revisión de la pauta y alcance de la aceptación: {review['path']} · SHA-256 {review['sha256']}. "
                      'Texto íntegro (original en inglés) en la exportación JSON; no se reproduce en este informe.')
-    sections.append(['Registro técnico de auditoría', audit])
+    return audit
+
+
+def _human_report(row, inputs, result, source_revision, snapshot):
+    """Human clinical document plus an audit annex: no null fields, no technical keys and no duplicated source block.
+
+    The full snapshot (inputs, result and source with every field) is unchanged in the JSON export; doses, units, guards
+    and the calculated result are only rendered, never altered. monitoring_and_warnings is the source body, so the body is
+    printed once and the annex points to it instead of repeating it.
+    """
+    kind = result.get('result_kind') or 'calculation'
+    decision = kind == 'decision_support'
+    source = result.get('source') or {}
+    evidence = source.get('evidence') or {}
+    heading = 'Farmacología aguda — apoyo de decisión' if decision else 'Farmacología aguda — cálculo condicionado'
+    status = _report_status(result, evidence)
+    case = _report_case(row, inputs, result)
+    fields = [(k, l) for k, l in _RESULT_LABELS[kind] if not (k == 'correction_ceiling_mmol_l' and not row.get('sodium_correction'))]
+    outcome = _report_outcome(row, result, fields)
+    # A decision-support flow has no route by design: it is not listed as missing.
+    missing = [label for k, label in fields if _empty(result.get(k)) and not (decision and k in ('drug', 'route'))]
+    sections = [[heading, []], ['Estado del documento', status], ['Caso confirmado (datos introducidos)', case],
+                ['Orientación clínica' if decision else 'Resultado', outcome]]
+    if result.get('next_actions'):
+        sections.append(['Siguientes pasos', [_value('next_actions', a, result) for a in result['next_actions']]])
+    if result.get('limitations'):
+        sections.append(['Límites declarados', [str(t) for t in result['limitations']]])
+    if missing:
+        sections.append(['No especificado en la fuente · requiere verificación profesional', [' · '.join(missing)]])
+    if result.get('monitoring_and_warnings'):
+        sections.append(['Vigilancia y advertencias · texto de la fuente (original en inglés)',
+                         _prose_paragraphs(_report_prose(result['monitoring_and_warnings']))])
+    refs = _report_sources(source, evidence)
+    if refs:
+        sections.append(['Fuentes', refs])
+    sections.append(['Registro técnico de auditoría', _report_audit(row, source, source_revision, snapshot)])
     return sections
 
 
