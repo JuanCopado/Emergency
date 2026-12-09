@@ -285,3 +285,62 @@ describe('C21 auditoría · P1-3 hidrato lento con guarda real',()=>{
   expect(h({postGlucose:''}).missing.join(' ')).toContain('recontrol');expect(st({postGlucose:'90',postGlucoseUnit:''})).toBe('PENDIENTE DE DATOS');
  });
 });
+
+// A-B2 / C-B2 aprobadas por el propietario (PR228 7536732756; acta 1-ah2qgnya1O12VTAbcQAJkZkLM2Wc0adtF0sDdxKt2o).
+describe('A-B2 · tiamina en Wernicke sospechado, separada de la profilaxis',()=>{
+ const w=(patch:Partial<FrequentContext>)=>verifiedFrequentPlan('hipoglucemia-adulto',{...freqBase,glucose:'50',glucoseUnit:'mgdl',swallow:'unsafe',option:'iv10',thiamineRisk:'yes',hypoDischarge:'basal-usual',postGlucose:'110',postGlucoseUnit:'mgdl',hypoRecovered:'yes',...patch});
+ const line=(p:ReturnType<typeof w>)=>p.lines.find(l=>l.id==='thiamine-wernicke');
+ it('sospecha + producto verificado + preparación/monitorización comprobadas → 500 mg IV cada 8 h, inicialmente 3 días; la glucosa sigue primero',()=>{
+  const p=w({wernickeSuspected:'yes',thiamineProduct:'verified',wernickeReadiness:'yes'});
+  expect(p.missing).toEqual([]);expect(p.lines.map(l=>l.id)).toEqual(['iv-glucose','thiamine-wernicke']);
+  expect(line(p)?.dose).toBe('500 mg');expect(line(p)?.timing).toContain('Cada 8 h, inicialmente 3 días');expect(line(p)?.timing).toContain('no suspender automáticamente');
+  expect(line(p)?.sources).toEqual(['dhscAlcohol16']);expect(action(p,'hypo-thiamine')).toBeUndefined();
+  expect(`${line(p)?.administration}`).not.toMatch(/\d+\s*mL|mL\/h|minutos/);
+ });
+ it.each([[{thiamineProduct:'unverified',wernickeReadiness:'yes'}],[{thiamineProduct:'verified',wernickeReadiness:'no'}],[{thiamineProduct:'',wernickeReadiness:''}]] as [Partial<FrequentContext>][])('producto o preparación sin verificar %j → PENDIENTE sin dosis',patch=>{
+  const p=w({wernickeSuspected:'yes',...patch});
+  expect(line(p)).toBeUndefined();expect(action(p,'hypo-wernicke')?.status).toBe('PENDIENTE DE DATOS');expect(p.missing.join(' ')).toContain('Wernicke');
+  expect(p.lines.map(l=>l.id)).toEqual(['iv-glucose']);
+ });
+ it('sin sospecha → solo profilaxis CONDICIONAL, sin línea de 500 mg',()=>{
+  const p=w({wernickeSuspected:'no'});expect(line(p)).toBeUndefined();expect(action(p,'hypo-thiamine')?.detail).toContain('No es tratamiento de Wernicke');
+ });
+ it('sospecha sin aclarar → retención; sin alcoholismo/desnutrición no aparece la rama',()=>{
+  expect(w({wernickeSuspected:''}).missing.join(' ')).toContain('Wernicke');
+  const none=w({thiamineRisk:'no',wernickeSuspected:'yes',thiamineProduct:'verified',wernickeReadiness:'yes'});expect(line(none)).toBeUndefined();
+ });
+ it('los campos de Wernicke solo aparecen con riesgo y sospecha',()=>{
+  const keys=(c:Partial<FrequentContext>)=>frequentFields('hipoglucemia-adulto',{...emptyFrequentContext,...c}).map(f=>f.key);
+  expect(keys({thiamineRisk:'no'})).not.toContain('wernickeSuspected');expect(keys({thiamineRisk:'yes'})).toContain('wernickeSuspected');
+  expect(keys({thiamineRisk:'yes',wernickeSuspected:'yes'})).toEqual(expect.arrayContaining(['thiamineProduct','wernickeReadiness']));
+ });
+});
+describe('C-B2 · TMP-SMX en varón con ITU baja localizada',()=>{
+ const m=(patch:Partial<FrequentContext>)=>verifiedFrequentPlan('cistitis-no-complicada',{...freqBase,age:'52',sex:'man',jurisdiction:'ES',maleProfile:'localized',urineCulture:'susceptible',tmpSafety:'yes',tmpProduct:'septrin-forte-58501',crcl:'72',support:'none',...patch});
+ const tmp=(p:ReturnType<typeof m>)=>p.lines.find(l=>l.id==='tmp-smx');
+ it('apto, ClCr 72, Septrin Forte ES → 160/800 mg cada 12 h × 7 días; Furantoína NO INDICADO',()=>{
+  const p=m({});expect(p.missing).toEqual([]);expect(p.lines.map(l=>l.id)).toEqual(['tmp-smx']);
+  expect(tmp(p)?.dose).toBe('160 mg/800 mg (1 comprimido)');expect(tmp(p)?.timing).toContain('Cada 12 h durante 7 días');
+  expect(tmp(p)?.sources).toEqual(['eauMenUti','septrinForte']);expect(action(p,'uti-male-nitro-es')?.status).toBe('NO INDICADO');
+ });
+ it.each([['31',true],['30',false],['15',false],['14.9',false],['14',false]])('frontera renal ClCr %s → línea %s',(crcl,shown)=>{
+  const p=m({crcl});expect(Boolean(tmp(p))).toBe(shown);if(!shown)expect(p.missing.length).toBeGreaterThan(0);
+ });
+ it('ClCr 30 pertenece a 15–30 (mitad de dosis, sin pauta numérica); <15 «no se recomienda» sin etiqueta de contraindicación',()=>{
+  const at30=action(m({crcl:'30'}),'uti-tmp-renal');expect(at30?.status).toBe('CONDICIONAL');expect(at30?.detail).toContain('mitad de la dosis');expect(at30?.detail).toContain('exactamente 30');
+  const low=action(m({crcl:'14'}),'uti-tmp-renal');expect(low?.status).toBe('NO INDICADO');expect(low?.detail).toContain('No se recomienda');expect(low?.detail).toContain('no se clasifica como contraindicación absoluta');
+ });
+ it.each([
+  [{maleProfile:'excluded'}],[{maleProfile:''}],[{urineCulture:'no'}],[{tmpSafety:'no'}],[{tmpSafety:''}],
+  [{jurisdiction:'GB',tmpProduct:''}],[{tmpProduct:''}],[{crcl:''}],
+ ] as [Partial<FrequentContext>][])('requisito incumplido %j → sin línea de TMP-SMX, retenido',patch=>{
+  const p=m(patch);expect(tmp(p)).toBeUndefined();expect(p.missing.length).toBeGreaterThan(0);expect(action(p,'uti-tmp-pending')?.status).toBe('PENDIENTE DE DATOS');
+ });
+ it('fiebre/prostatitis → NO INDICADO y derivación',()=>{expect(action(m({maleProfile:'excluded'}),'uti-male-excluded')?.status).toBe('NO INDICADO');});
+ it('mujer y perfil «otro» no reciben TMP-SMX; el varón no recibe fosfomicina ni nitrofurantoína',()=>{
+  expect(tmp(m({sex:'woman',option:'fosfomycin',support:'none'}))).toBeUndefined();expect(tmp(m({sex:'other'}))).toBeUndefined();
+  const p=m({option:'fosfomycin'});expect(p.lines.map(l=>l.id)).toEqual(['tmp-smx']);
+  expect(frequentFields('cistitis-no-complicada',{...emptyFrequentContext,sex:'man'}).some(f=>f.key==='option')).toBe(false);
+ });
+ it('fuentes registradas',()=>{expect(frequentEvidence.sources.septrinForte.section).toContain('4.2');expect(frequentEvidence.sources.dhscAlcohol16.url).toContain('gov.uk');expect(frequentEvidence.sources.eauMenUti.section).toContain('Tabla 3');});
+});
