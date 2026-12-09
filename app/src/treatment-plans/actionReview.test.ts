@@ -20,7 +20,8 @@ const checks:Record<string,{patch:Partial<FrequentContext>;line:string;omitted?:
   'urticaria-aguda':{patch:{egfr:''},line:'cetirizine'},
   'anafilaxia-adulto':{patch:{previousIM:'1',elapsedIM:'4'},line:'adrenaline-im'},
   'hipoglucemia-adulto':{patch:{swallow:'unsafe'},line:'oral-glucose',omitted:['hypo-oral-route','CONTRAINDICADO']},
-  'gastroenteritis-adulto':{patch:{diarrheaRisk:'yes'},line:'loperamide'},
+  // C21 (MED-GASTRO-SEGURIDAD-FARMACOS-20261208 v2.2): sangre/fiebre/invasiva oculta la pauta y registra el bloqueo explícito.
+  'gastroenteritis-adulto':{patch:{diarrheaRisk:'yes'},line:'loperamide',omitted:['gastro-loperamide','CONTRAINDICADO']},
 };
 
 function projected(plan:ReturnType<typeof verifiedFrequentPlan>){

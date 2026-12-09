@@ -11,8 +11,9 @@ export type FourContext=AcuteContext & {
  framework:string;advancedBlock:string;atropineGiven:string;secondary:string;ischaemia:string;
  imaging:string;onsetMinutes:string;dbp:string;glucose:string;glucoseUnit:string;nihss:string;disabling:string;swallow:string;
  priorIVTHours:string;controlImaging:string;cardioembolic:string;steroid:string;steroidContra:string;capConfirmed:boolean;contraBP:string;
+ evtStatus:string;evtHours:string;bpTarget:string;bpIndication:string;antihypertensive:string;insulinIntensive:string;
 };
-export const emptyFourContext:FourContext={...emptyAcuteContext,branch:'',option:'',bleeding:'',recentAnticoagulant:'',hit:'',riskReviewed:false,lyticClear:false,framework:'',advancedBlock:'',atropineGiven:'',secondary:'',ischaemia:'',imaging:'',onsetMinutes:'',dbp:'',glucose:'',glucoseUnit:'',nihss:'',disabling:'',swallow:'',priorIVTHours:'',controlImaging:'',cardioembolic:'',steroid:'',steroidContra:'',capConfirmed:false,contraBP:''};
+export const emptyFourContext:FourContext={...emptyAcuteContext,branch:'',option:'',bleeding:'',recentAnticoagulant:'',hit:'',riskReviewed:false,lyticClear:false,framework:'',advancedBlock:'',atropineGiven:'',secondary:'',ischaemia:'',imaging:'',onsetMinutes:'',dbp:'',glucose:'',glucoseUnit:'',nihss:'',disabling:'',swallow:'',priorIVTHours:'',controlImaging:'',cardioembolic:'',steroid:'',steroidContra:'',capConfirmed:false,contraBP:'',evtStatus:'',evtHours:'',bpTarget:'',bpIndication:'',antihypertensive:'',insulinIntensive:''};
 export type FourLine=Omit<AcuteLine,'sources'>&{sources:string[]};
 export type FourPlan={condition:FourCondition;revision:string;lines:FourLine[];initial:string[];monitoring:string[];destination:string[];warnings:string[];actions:PlanAction[];blocks:ActionBlock[];missing:string[];sourceIds:string[];runtimeAllowed:false;context:FourContext};
 const n=(raw:string,min=0,max=10000)=>/^\d+(?:[.,]\d+)?$/.test(raw.trim())&&Number.isFinite(Number(raw.replace(',','.')))&&Number(raw.replace(',','.'))>=min&&Number(raw.replace(',','.'))<=max?Number(raw.replace(',','.')):null;
@@ -165,7 +166,7 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
    actions.push(
      {id:'stroke-imaging',title:'Código ictus y neuroimagen urgente',status:'INDICADO',source:'stroke2026',detail:'ABC y acceso IV, NIHSS seriado, última vez bien y TC craneal sin contraste urgente. Coordinar imagen vascular para detectar oclusión de gran vaso y valoración de trombectomía. Considerar hemorragia, crisis con déficit posictal e imitadores metabólicos sin demorar el circuito.'},
      {id:'stroke-glucose',title:'Evaluar y corregir la alteración de glucemia',status:glucose===null?'PENDIENTE DE DATOS':lowGlucose||extremeGlucose?'INDICADO':'CONDICIONAL',source:extremeGlucose?'hyperglycemicCrises':'stroke2026',
-       detail:extremeGlucose?'Confirmar glucemia, evaluar estado de volumen y solicitar electrolitos, función renal, cetonas, gas venoso y osmolalidad si se sospecha crisis hiperglucémica. Corregir según el protocolo verificado, con producto, potasio, función renal y monitorización. Repetir glucemia y reevaluar déficit; continuar en paralelo neuroimagen y valoración de trombectomía.':'Comprobar glucemia, tratar hipoglucemia si se confirma y reevaluar el déficit. Vigilar la glucemia y evitar hipoglucemia por corrección intensiva.'},
+       detail:extremeGlucose?'Confirmar glucemia, evaluar estado de volumen y solicitar electrolitos, función renal, cetonas, gas venoso y osmolalidad si se sospecha crisis hiperglucémica. Corregir según el protocolo verificado, con producto, potasio, función renal y monitorización. Repetir glucemia y reevaluar déficit; continuar en paralelo neuroimagen y valoración de trombectomía.':'Comprobar glucemia y tratar la hipoglucemia <60 mg/dL (COR 1, LOE C-LD). En hiperglucemia persistente, objetivo 140–180 mg/dL (COR 2a, LOE C-LD). Insulina IV intensiva con objetivo 80–130 mg/dL: COR 3: No Benefit (LOE A), aumenta la hipoglucemia grave. Reevaluar el déficit.'},
      {id:'stroke-ivt',treatment:'stroke-ivt',title:'Reperfusión intravenosa',status:c.imaging==='bleed'||lyticGlucoseExcluded?'CONTRAINDICADO':lyticReady?'CONDICIONAL':withIVT||!c.branch?'PENDIENTE DE DATOS':'CONDICIONAL',source:'stroke2026',
        detail:lyticGlucoseExcluded?'La glucemia actual excluye la pauta según las fichas seleccionadas. Corregir y reevaluar el déficit y la elegibilidad en ventana con neurología.':'La ventana sola no establece elegibilidad. Verificar neuroimagen, peso real, contraindicaciones, producto y anticoagulación reciente antes de presentar una dosis.'},
      {id:'stroke-bp',treatment:'nicardipine',title:'Reducción aguda de presión arterial',status:!bpKnown?'PENDIENTE DE DATOS':withIVT&&preIVTPressureHigh||sbp>=220||dbp>=120?'CONDICIONAL':c.branch==='post-ivt'&&(sbp>=180||dbp>=105)?'CONDICIONAL':'NO INDICADO',source:'stroke2026',detail:'Reevaluar según estrategia de reperfusión y otras indicaciones urgentes. Antes de IVT la PA debe cumplir el umbral de la pauta elegida. Evitar descensos intensivos tras reperfusión y descensos rutinarios cuando las cifras no los justifican.'},
@@ -173,6 +174,31 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
      {id:'stroke-catheter',title:'Sondaje urinario rutinario',status:'NO INDICADO',source:'strokeSupport',detail:'Vigilar retención y balance. Valorar sonda solo por una indicación individual, como retención no resuelta, y retirarla tan pronto sea posible.'},
      {id:'stroke-monitor',title:'Vigilancia y destino',status:'INDICADO',source:'stroke2026',detail:'Unidad de ictus o traslado al centro adecuado. Monitorizar neurología, PA, ritmo, SpO₂, temperatura y glucemia. Deterioro neurológico: valoración y neuroimagen urgente. Aplicar la frecuencia de vigilancia específica si se reperfunde.'},
    );
+   // MED-ICTUS-DISFAGIA-PA-20261205 v2.1 C21 · AHA/ASA 2026 §4.3 y §4.5. Solo evaluación; no habilita objetivos intensivos.
+   const evtHours=n(c.evtHours,0,720),evtSuccess=c.evtStatus==='success-anterior',postIVT=c.branch==='post-ivt';
+   if(c.bpTarget==='intensive-lt140'){
+     const separate=c.bpIndication==='documented';
+     if(evtSuccess&&evtHours===null){
+       actions.push({id:'stroke-bp-intensive',title:'Objetivo de PAS <140 mmHg tras EVT',status:'PENDIENTE DE DATOS',source:'stroke2026',detail:'Indicar las horas transcurridas desde la EVT para aplicar la restricción de las primeras 72 h.'});
+       hold('stroke-bp-intensive','Indicar horas desde la EVT; no se habilita un objetivo intensivo de PAS sin conocer la ventana de 72 h.');
+     }else if(evtSuccess&&evtHours!==null&&evtHours<=72&&!separate){
+       actions.push({id:'stroke-bp-intensive',title:'Objetivo de PAS <140 mmHg tras EVT exitosa · COR 3: Harm',status:'CONTRAINDICADO',source:'stroke2026',detail:'EVT por oclusión de gran vaso anterior con recanalización mTICI 2b/2c/3, primeras 72 h y sin otra indicación de control tensional: no se habilita la reducción intensiva de PAS <140 mmHg (AHA/ASA 2026 §4.3, COR 3: Harm). La recanalización mTICI 3 no lo justifica.'});
+     }else if(separate){
+       actions.push({id:'stroke-bp-intensive',title:'Objetivo tensional individualizado por indicación independiente',status:'CONDICIONAL',source:'stroke2026',detail:'Existe una indicación clínica separada y documentada (p. ej., transformación hemorrágica sintomática, disección aórtica, síndrome coronario agudo o preeclampsia). Neurología/Críticos fijan el objetivo; no se atribuye a la recanalización mTICI.'});
+       hold('stroke-bp-intensive','Objetivo individualizado: decisión de Neurología/Críticos sobre la indicación independiente documentada; el motor no lo habilita.');
+     }else if(postIVT&&!evtSuccess){
+       actions.push({id:'stroke-bp-intensive',title:'Reducción intensiva de PAS <140 mmHg tras IVT · COR 3: No Benefit',status:'NO INDICADO',source:'stroke2026',detail:'Tras IVT en ictus leve-moderado mantener PA <180/105 mmHg; no iniciar ni escalar antihipertensivos para PAS <140 mmHg (AHA/ASA 2026 §4.3, COR 3: No Benefit).'});
+     }else{
+       actions.push({id:'stroke-bp-intensive',title:'Objetivo de PAS <140 mmHg fuera de las situaciones cubiertas',status:'CONDICIONAL',source:'stroke2026',detail:'Situación no cubierta por las reglas post-IVT/post-EVT de esta guarda (p. ej., EVT no exitosa, circulación posterior o más de 72 h): individualizar con Neurología.'});
+       hold('stroke-bp-intensive','Objetivo intensivo de PAS en situación no cubierta: individualizar con Neurología; el motor no lo habilita.');
+     }
+   }
+   if(evtSuccess&&sbp!==null&&sbp<140&&c.antihypertensive==='no'&&c.bpTarget!=='intensive-lt140')
+     warnings.push('PAS espontánea <140 mmHg sin antihipertensivos tras EVT: no bloquea el plan ni obliga a vasopresores salvo hipotensión sintomática o deterioro neurológico.');
+   if(evtSuccess&&evtHours!==null&&evtHours<=72&&sbp!==null&&sbp<140&&c.antihypertensive==='yes'&&c.bpIndication!=='documented')
+     warnings.push('Alerta: antihipertensivo activo con PAS <140 mmHg en las primeras 72 h tras EVT exitosa y sin indicación independiente: revisar; no mantener una reducción intensiva (COR 3: Harm).');
+   if(c.insulinIntensive==='requested')
+     actions.push({id:'stroke-glucose-intensive',title:'Insulina IV intensiva con objetivo 80–130 mg/dL · COR 3: No Benefit',status:'NO INDICADO',source:'stroke2026',detail:'No se habilita la plantilla intensiva (AHA/ASA 2026 §4.5, COR 3: No Benefit, LOE A): no mejora el resultado funcional y aumenta la hipoglucemia grave. Objetivo en hiperglucemia persistente: 140–180 mg/dL (COR 2a, LOE C-LD).'});
    if(lowGlucose)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','aspirin','clopidogrel','nicardipine'],'Hipoglucemia<60 mg/dL: tratar y reevaluar déficit antes de validar esta estrategia; no se confirma ictus desde una glucemia baja.');
    if(c.bleeding!=='no')hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','aspirin','clopidogrel','nicardipine'],'Excluir hemorragia activa/alto riesgo y contraindicaciones antes de lítico o antiagregantes.');
    if(c.branch==='ivt'||c.branch==='bp'){

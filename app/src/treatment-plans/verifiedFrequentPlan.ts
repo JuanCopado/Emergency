@@ -3,9 +3,10 @@ import type {PlanAction} from './planAction';
 import {frequentAssessment} from './frequentAssessment';
 import evidence from './frequentEvidence.json';
 import {frequentCatalog} from './frequentCatalog';
+import {copdNivAssessment,type NivState} from './copdNiv';
 export {evidence as frequentEvidence};
-export type FrequentContext={caseText:string;age:string;weight:string;scope:string;allergy:string;branch:string;option:string;spo2:string;pef:string;careSetting:string;ipratropium:string;crcl:string;egfr:string;support:string;antiemetic:string;steroid:string;antibiotic:string;purulence:string;nsaidSafe:string;triptanSafe:string;metoclopSafe:string;sex:string;glucose:string;glucoseUnit:string;swallow:string;glucagonSuitable:string;previousIM:string;elapsedIM:string;shock:string;redFlags:string;diarrheaRisk:string;reviewed:boolean;products:boolean;criteria:boolean};
-export const emptyFrequentContext:FrequentContext={caseText:'',age:'',weight:'',scope:'',allergy:'',branch:'',option:'',spo2:'',pef:'',careSetting:'',ipratropium:'',crcl:'',egfr:'',support:'',antiemetic:'',steroid:'',antibiotic:'',purulence:'',nsaidSafe:'',triptanSafe:'',metoclopSafe:'',sex:'',glucose:'',glucoseUnit:'',swallow:'',glucagonSuitable:'',previousIM:'',elapsedIM:'',shock:'',redFlags:'',diarrheaRisk:'',reviewed:false,products:false,criteria:false};
+export type FrequentContext={caseText:string;age:string;weight:string;scope:string;allergy:string;branch:string;option:string;spo2:string;pef:string;careSetting:string;ipratropium:string;crcl:string;egfr:string;support:string;antiemetic:string;steroid:string;antibiotic:string;purulence:string;nsaidSafe:string;triptanSafe:string;metoclopSafe:string;sex:string;glucose:string;glucoseUnit:string;swallow:string;glucagonSuitable:string;previousIM:string;elapsedIM:string;shock:string;redFlags:string;diarrheaRisk:string;nivGuideline:string;gasPh:string;gasCo2:string;gasCo2Unit:string;optimalTreatment:string;respRate:string;gcs:string;vomiting:string;airway:string;haemodynamic:string;arrest:string;nivFailure:string;expertTeam:string;reviewed:boolean;products:boolean;criteria:boolean};
+export const emptyFrequentContext:FrequentContext={caseText:'',age:'',weight:'',scope:'',allergy:'',branch:'',option:'',spo2:'',pef:'',careSetting:'',ipratropium:'',crcl:'',egfr:'',support:'',antiemetic:'',steroid:'',antibiotic:'',purulence:'',nsaidSafe:'',triptanSafe:'',metoclopSafe:'',sex:'',glucose:'',glucoseUnit:'',swallow:'',glucagonSuitable:'',previousIM:'',elapsedIM:'',shock:'',redFlags:'',diarrheaRisk:'',nivGuideline:'',gasPh:'',gasCo2:'',gasCo2Unit:'',optimalTreatment:'',respRate:'',gcs:'',vomiting:'',airway:'',haemodynamic:'',arrest:'',nivFailure:'',expertTeam:'',reviewed:false,products:false,criteria:false};
 export type FrequentLine={id:string;name:string;dose:string;route:string;timing:string;administration:string;condition:string;sources:string[]};
 export type PlanField={key:keyof FrequentContext;label:string;options?:readonly(readonly[string,string])[]};
 const yesNo=[['no','No, tras revisión'],['yes','Sí · revisar estrategia']] as const;
@@ -23,6 +24,16 @@ export function frequentFields(key:string,c:FrequentContext):PlanField[]{
   field('branch','Situación respiratoria EPOC',[['stable','Sin insuficiencia ventilatoria que exija otra vía'],['failure','Acidosis, agotamiento o deterioro · escalar']]);
   field('steroid','Corticoide sistémico',[['include','Incluir por indicación revisada'],['omit','No indicado en este caso revisado']]);
   field('antibiotic','Antibiótico EPOC',[['none','No indicado'],['amoxicillin','Amoxicilina · NG114'],['doxycycline','Doxiciclina · NG114']]);
+  field('nivGuideline','VNI · guía de referencia (umbrales sin mezclar)',[['ers-ats','ERS/ATS 2017 · pH ≤7,35 y PaCO₂ >45 mmHg'],['bts-ics','BTS/ICS 2016 · pH <7,35 y pCO₂ >6,5 kPa tras tratamiento óptimo']]);
+  field('gasPh','pH arterial');field('gasCo2','CO₂ arterial');field('gasCo2Unit','Unidad de CO₂',[['mmhg','mmHg'],['kpa','kPa']]);
+  if(c.nivGuideline==='bts-ics')field('optimalTreatment','Persiste tras tratamiento médico óptimo y O₂ controlado',[['yes','Sí, persiste'],['no','No o sin completar']]);
+  field('respRate','Frecuencia respiratoria (/min)');field('gcs','GCS (3–15)');
+  field('vomiting','Vómitos incoercibles o aspiración',[['no','No'],['yes','Sí']]);
+  field('airway','Protección de la vía aérea',[['preserved','Conservada'],['uncertain','Dudosa'],['lost','Perdida']]);
+  field('haemodynamic','Situación hemodinámica',[['stable','Estable'],['unstable','Inestable no refractaria'],['refractory','Inestabilidad grave refractaria']]);
+  field('arrest','Parada o periparada respiratoria',[['no','No'],['yes','Sí']]);
+  field('nivFailure','Ensayo de VNI fallido o deterioro (incl. pH <7,15 persistente)',[['no','No'],['yes','Sí']]);
+  field('expertTeam','Equipo experto y capacidad de IOT inmediata',[['yes','Disponibles'],['no','No disponibles']]);
   if(c.antibiotic!==''&&c.antibiotic!=='none'){field('purulence','Criterios bacterianos revisados',[['yes','Purulencia más síntoma cardinal/riesgo que justifica pauta'],['no','No confirmados']]);field('crcl','ClCr revisado (mL/min)');}
  }
  if(key==='nac-no-grave'){field('option','Antibiótico NAC',[['amoxicillin','Amoxicilina · ATS/IDSA'],['doxycycline','Doxiciclina · ATS/IDSA']]);field('crcl','ClCr revisado (mL/min)');}
@@ -57,6 +68,7 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
  const definition=frequentCatalog.find(d=>d.key===key);if(!definition)throw new Error('Unknown condition');
  const {missing,blocks,hold}=actionChecks();
  const warnings:string[]=[],lines:FrequentLine[]=[];
+ const rawAge=num(c.age,0,120),adultScopeOut=key==='gastroenteritis-adulto'&&rawAge!==null&&rawAge<18;
  const age=num(c.age,18,120),weight=num(c.weight,1,500),crcl=num(c.crcl,0,300),egfr=num(c.egfr,0,300);
  if(!c.caseText.trim())hold('*','Añadir caso sintético concreto.');if(age===null)hold('treatments','Edad adulta válida obligatoria.');
  if(c.scope!=='standard')hold('treatments','Confirmar alcance: adulto no gestante, sin AKI/diálisis/hepatopatía grave ni situación que requiera otra pauta.');
@@ -65,6 +77,11 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
  if(!c.reviewed)hold('treatments','Falta revisión conjunta del caso y medicación previa.');if(!c.products)hold('treatments','Verificar productos exactos, preparaciones, vías y exposición diaria total.');if(!c.criteria)hold(['treatments','destination'],'Falta comprobar los criterios de esta patología.');
  if(!['anafilaxia-adulto','hipoglucemia-adulto','asma-adulto'].includes(key)&&c.redFlags!=='no')hold(['treatments','destination'],'Hay banderas rojas o están sin aclarar: no validar el perfil estable; reevaluar/escalar.');
  const actions:PlanAction[]=[frequentAssessment(definition.key,c.redFlags)];
+ if(adultScopeOut){
+  hold('*','FUERA_DE_ALCANCE_PLAN_ADULTO: el plan de gastroenteritis aplica solo a 18 años o más. No se genera pauta ni recomendación automática de loperamida en menores de 18 años.');
+  actions.push({id:'gastro-adult-scope',treatment:'loperamide',title:'Fuera de alcance del plan adulto',source:'diarrheaPediatric',status:'CONTRAINDICADO',detail:'FUERA_DE_ALCANCE_PLAN_ADULTO. Edad <18 años: este plan no emite pauta. IDSA 2017 Rec. 47 desaconseja antimotilidad en <18 años con diarrea aguda. La autorización de ficha técnica para adolescentes es información regulatoria separada y no habilita el plan adulto.'});
+ }
+ let nivState:NivState|null=null;
  const omit=(id:string,title:string,source:string)=>actions.push({
   id,title,source,status:'NO INDICADO',detail:'Omisión expresamente seleccionada para este caso.',
  });
@@ -114,6 +131,16 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
    if(c.purulence!=='yes')hold(['amoxicillin','doxycycline'],'Faltan criterios bacterianos/sensibilidad que justifiquen antibiótico.');if(crcl===null||crcl<60)hold(['amoxicillin','doxycycline'],'Este perfil antimicrobiano sin ajuste requiere ClCr≥60; individualizar fuera (no contraindicación universal).');
    if(c.antibiotic==='amoxicillin')add('amoxicillin','Amoxicilina','500 mg','Oral','Cada8 h5 días; revisar respuesta/sensibilidad.','No trasladar a neumonía ni perfil resistente sin reevaluar.','Antibiótico indicado y producto apto.',['copdAbx']);
    if(c.antibiotic==='doxycycline')add('doxycycline','Doxiciclina · variante NG114','200 mg día1;100 mg/día días2–5','Oral','Una toma diaria; total5 días, no la pauta ATS100 mg/12 h.','Agua suficiente y no acostarse enseguida; separar hierro/calcio/antiácidos. No gestación.','Alternativa, no sumar amoxicilina.',['copdAbx']);
+  }
+  const nivFields=[c.nivGuideline,c.gasPh,c.gasCo2,c.gasCo2Unit,c.optimalTreatment,c.respRate,c.gcs,c.vomiting,c.airway,c.haemodynamic,c.arrest,c.nivFailure,c.expertTeam];
+  if(c.branch==='failure'||nivFields.some(value=>value!=='')){
+   const niv=copdNivAssessment({guideline:c.nivGuideline,ph:c.gasPh,co2:c.gasCo2,co2Unit:c.gasCo2Unit,optimalTreatment:c.optimalTreatment,respRate:c.respRate,gcs:c.gcs,vomiting:c.vomiting,airway:c.airway,haemodynamic:c.haemodynamic,arrest:c.arrest,nivFailure:c.nivFailure,expertTeam:c.expertTeam});
+   nivState=niv.state;const nivSource=c.nivGuideline==='bts-ics'?'btsNiv':'ersAtsNiv',detail=[niv.state,...niv.reasons].join(' ');
+   if(niv.state==='PENDIENTE_DE_DATOS'){actions.push({id:'copd-niv',title:'VNI · datos insuficientes',source:nivSource,status:'PENDIENTE DE DATOS',detail});hold('copd-niv',niv.reasons.join(' '));}
+   if(niv.state==='ESTADO_1_RECOMENDACION_VNI')actions.push({id:'copd-niv',title:'Estado 1 · Recomendación de VNI',source:nivSource,status:'CONDICIONAL',detail:detail+' Sin contraindicaciones ni compromiso de vía aérea registrados; ajustar y reevaluar gasometría tras el inicio.'});
+   if(niv.state==='ESTADO_2_VALORACION_MEDICA_ALTO_RIESGO'){actions.push({id:'copd-niv',title:'Estado 2 · Valoración médica obligatoria de alto riesgo',source:nivSource,status:'CONDICIONAL',detail:detail+' El motor no indica VNI ciega ni intubación automática.'});hold('copd-niv','Valoración médica obligatoria antes de decidir VNI o IOT: '+niv.reasons.join(' '));}
+   if(niv.state==='ESTADO_3_CONTRAINDICACION_VNI_VIA_AEREA'){actions.push({id:'copd-niv',title:'Estado 3 · VNI contraindicada',source:nivSource,status:'CONTRAINDICADO',detail});actions.push({id:'copd-airway',title:'Manejo invasivo de la vía aérea · UCI',source:nivSource,status:'CONDICIONAL',detail:'Contraindicación real de VNI: decisión inmediata del equipo experto sobre vía aérea avanzada e ingreso en UCI, respetando las decisiones previas del paciente.'});}
+   if(niv.state==='SIN_CRITERIO_GASOMETRICO_VNI')actions.push({id:'copd-niv',title:'VNI sin criterio gasométrico automático',source:nivSource,status:'NO INDICADO',detail});
   }
   if(saturation!==null&&saturation<88)add('oxygen','Oxígeno controlado','Titular a SpO₂88–92%','Inhalada','Revisar gasometría y respuesta; no hiperoxia.','No asumir que una saturación normal descarta hipercapnia/acidosis.','Hipoxemia, con escalada si no responde.',['gold']);
  }else if(key==='nac-no-grave'){
@@ -172,15 +199,16 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
    if(c.glucagonSuitable!=='yes')hold('glucagon','Glucagón: aclarar perfil apto; buscar acceso IV si no apto o no responde.');
    add('glucagon','Glucagón · rescate sin IV','1 mg','IM','Dosis inicial mientras se obtiene IV; reevaluar respuesta y glucemia10–15 min.','Puede fallar con reservas bajas, alcohol, sulfonilurea o hepatopatía. No repetir indefinidamente ni dar comida hasta deglución segura.','Perfil insulinodependiente apto; no reemplaza glucosa IV necesaria.',['jbds']);
   }
- }else if(key==='gastroenteritis-adulto'){
+ }else if(key==='gastroenteritis-adulto'&&!adultScopeOut){
   if(!['ors','loperamide'].includes(c.option))hold(['ors','loperamide'],'Elegir rehidratación sola o con tratamiento sintomático apto.');
   add('ors','Solución de rehidratación oral hipoosmolar','Reposición oral de pérdidas y sed en pequeños sorbos','Oral','Reevaluar tolerancia/diuresis; ajustar volumen al caso, no pauta fija de litros para todos.','Preparar el producto exacto en el volumen de agua de SU envase; no asumir que todos los sobres son para1 L.','Solo vía oral segura, sin shock/fracaso oral. El volumen es objetivo de reposición, no una dosis farmacológica fija.',['diarrhea']);
   if(c.option==='loperamide'){
    if(c.diarrheaRisk!=='no')hold('loperamide','No loperamida con fiebre, sangre, infección invasiva/C.difficile, colitis o íleo, ni si está sin aclarar.');
-   add('loperamide','Loperamida · producto2 mg, máximo12 mg','4 mg inicial;2 mg tras cada deposición líquida','Oral','Máximo12 mg/24 h, no16 mg de otras fichas. Suspender/revisar si no mejora48 h.','Retirar con estreñimiento/distensión. Revisar QT/interacciones y no superar dosis.','Solo diarrea acuosa inmunocompetente apta; nunca sustituye SRO.',['loperamide','diarrhea']);
+   if(c.diarrheaRisk==='yes')actions.push({id:'gastro-loperamide',treatment:'loperamide',title:'Loperamida no aplicable',source:'diarrhea',status:'CONTRAINDICADO',detail:'Fiebre, sangre, disentería, colitis, C. difficile, infección invasiva o íleo: bloqueo de loperamida; no se muestra pauta.'});
+   else add('loperamide','Loperamida · producto2 mg, máximo12 mg','4 mg inicial;2 mg tras cada deposición líquida','Oral','Máximo12 mg/24 h, no16 mg de otras fichas. Suspender/revisar si no mejora48 h.','Retirar con estreñimiento/distensión. Revisar QT/interacciones y no superar dosis.','Solo diarrea acuosa inmunocompetente apta; nunca sustituye SRO.',['loperamide','diarrhea']);
   }
  }
  if(['nac-no-grave','cistitis-no-complicada','pielonefritis-estable'].includes(key)){if(!['none','paracetamol'].includes(c.support))hold('paracetamol','Decidir tratamiento sintomático: no necesario o paracetamol apto.');if(c.support==='paracetamol')paracetamol();else if(c.support==='none')omit('symptomatic-treatment','Fármaco sintomático por dolor o fiebre','paracetamol');}
  warnings.push('Plan inicial y fases condicionadas; no administrar todas las alternativas ni confundir registro de revisión con prescripción/alta automática.');
- return {definition,lines,actions,blocks,missing:[...new Set(missing)],warnings,sources:[...new Set([...definition.sources,...actions.map(action=>action.source),...lines.flatMap(l=>l.sources)])],revision:evidence.revision,runtimeAllowed:false as const,context:{...c}};
+ return {definition,lines,actions,blocks,missing:[...new Set(missing)],warnings,sources:[...new Set([...definition.sources,...actions.map(action=>action.source),...lines.flatMap(l=>l.sources)])],revision:evidence.revision,runtimeAllowed:false as const,scopeStatus:adultScopeOut?'FUERA_DE_ALCANCE_PLAN_ADULTO' as const:null,nivState,context:{...c}};
 }
