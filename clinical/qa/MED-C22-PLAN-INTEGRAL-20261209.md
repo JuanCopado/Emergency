@@ -85,3 +85,18 @@ Columnas: ramas recorridas · pasos de algoritmo · pautas de referencia distint
   - app: vitest 3138 OK y build OK. Se hizo antes del último cambio de impresión; tras ese cambio, las pruebas focales de TEP, bradicardia, documento, aguda e impresión dan 99 OK, con tsc y build OK.
   - E2E con backend real en ES/PT/EN: vista previa = impresión = JSON = PDF = DOCX, con el encabezado en las 3 páginas de la impresión A4.
 - Pendiente: CI sobre el SHA exacto (no hay disparador autorizado), pruebas físicas en Windows y traducción clínica verificada.
+
+## Seguimiento C33 / v5 (09/12)
+- El informe humano ya imprime siempre el alcance de la salida. Los valores proceden del propio resultado; no hay cálculos ni guardas nuevos.
+  - «Tratamiento calculado por este flujo: Sí/No».
+  - «Alcance de esta salida» con sus capacidades: dosis y tiempo, volumen a retirar, velocidad de bomba, escalada especializada y pauta anestésica.
+  - Afecta a fenitoína y a estatus refractario, que antes no lo mostraban.
+- Prueba `FullCoverageC33` sobre las 61 fixtures del banco V1.44, que cubren los 6 grupos:
+  - cada campo clínico no vacío del resultado aparece con su etiqueta: límites, capacidades, tratamiento calculado y claves de decisión;
+  - no aparece null/None/True/False;
+  - el PDF y el DOCX reproducen el texto completo y en orden del informe. Del PDF solo se retiran el encabezado y el número de página; no se compara por prefijos.
+- E2E con el navegador:
+  - la vista previa, el JSON, el PDF del backend y el DOCX coinciden en texto completo;
+  - el PDF impreso por el navegador, leído con Poppler, coincide en texto completo (0 caracteres PUA) y lleva el encabezado en cada página;
+  - los 884 caracteres PUA que devuelve pypdf vienen del mapeo de fuentes de Chromium y se registran solo como dato informativo.
+- Pendiente: CI sobre el SHA exacto, pruebas físicas en Windows y traducción verificada (#209 P1).
