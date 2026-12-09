@@ -1,3 +1,4 @@
+09/12 · C21 trazabilidad TMP-SMX (PR228 7543392783): Septrin 80/400 identificado con su registro AEMPS propio 48670 (ficha conjunta, §8); identificador provisional anterior bloqueado sin reasignación; pauta sin cambios.
 09/12 · Arnés check-clinical-minimal-http reparado (PR228 7542801487): selectores de la UI actual, flujo unificado, enlaces Home sin recuento fijo y modo launcher RUN_LOCAL_REVIEW sin leer el token. Sin cambios clínicos.
 09/12 · C21 decisiones del propietario (PR228 7542791393): recontrol 70–71 mg/dL redondeado operativamente a 72 con valor medido conservado; TMP-SMX con ClCr 15–30 al 50 % con Septrin 80/400 mg (sin fraccionar Forte). CLINICALLY_PENDING.
 09/12 · C21 auditoría incremental A-B2/C-B2 (PR228, 7537030244): guardas generales impiden construir TMP-SMX y tiamina de Wernicke; referencia obligatoria de la presentación de tiamina; profilaxis solo con Wernicke descartado; glucosa sin retraso. Sin cambios de dosis. CLINICALLY_PENDING.

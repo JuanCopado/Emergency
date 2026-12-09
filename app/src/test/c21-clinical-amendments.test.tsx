@@ -363,16 +363,26 @@ describe('C-B2 · TMP-SMX en varón con ITU baja localizada',()=>{
  });
  // PR228 7542791393: ajuste al 50 % con ClCr 15–30 (ambos incluidos) mediante Septrin 80/400 mg, sin fraccionar el Forte.
  it.each([['14.9',false],['15',true],['30',true],['30.1',false]])('Septrin 80/400 con ClCr %s → línea al 50 %%: %s',(crcl,shown)=>{
-  const p=m({crcl,tmpProduct:'septrin-80-400-58501'});expect(Boolean(tmp(p))).toBe(shown);
+  const p=m({crcl,tmpProduct:'septrin-80-400-48670'});expect(Boolean(tmp(p))).toBe(shown);
   if(shown){expect(p.missing).toEqual([]);expect(tmp(p)?.dose).toBe('80 mg/400 mg (1 comprimido) · 50 % de la dosis estándar');expect(tmp(p)?.timing).toContain('Cada 12 h durante 7 días');
    expect(tmp(p)?.administration).toContain('sulfametoxazol');expect(action(p,'uti-tmp-renal')?.status).toBe('CONDICIONAL');}
   else expect(action(p,'uti-tmp-pending')?.status).toBe('PENDIENTE DE DATOS');
  });
+  // PR228 7543392783: 80/400 identificado con su registro propio AEMPS 48670; el identificador provisional anterior no se reasigna en silencio.
+ it('línea 80/400 rotulada con Nº reg. 48670 y fuente propia',()=>{const t=tmp(m({crcl:'20',tmpProduct:'septrin-80-400-48670'}));expect(t?.name).toContain('48670');expect(t?.name).not.toContain('58501');expect(t?.sources).toEqual(['eauMenUti','septrin80400']);});
+ it.each(['15','20','30','72'])('identificador anterior septrin-80-400-58501 con ClCr %s → sin línea, PENDIENTE que pide reseleccionar 48670',crcl=>{
+  const p=m({crcl,tmpProduct:'septrin-80-400-58501'});expect(tmp(p)).toBeUndefined();expect(p.missing.length).toBeGreaterThan(0);
+  expect(action(p,'uti-tmp-pending')?.detail).toContain('identificador de producto anterior');expect(action(p,'uti-tmp-pending')?.detail).toContain('48670');
+ });
+ it('selector ES ofrece Forte 58501 y 80/400 48670, sin el identificador anterior',()=>{
+  const f=frequentFields('cistitis-no-complicada',{...emptyFrequentContext,sex:'man',jurisdiction:'ES'}).find(x=>x.key==='tmpProduct');
+  expect(f?.options?.map(o=>o[0])).toEqual(['septrin-forte-58501','septrin-80-400-48670']);
+ });
  it.each(['15','30'])('ClCr %s con Septrin Forte → sin fraccionar: PENDIENTE que pide 80/400',crcl=>{const p=m({crcl});expect(tmp(p)).toBeUndefined();expect(action(p,'uti-tmp-pending')?.detail).toContain('Septrin 80/400');});
  it('ClCr 30,1 con Forte → estándar 160/800',()=>{expect(tmp(m({crcl:'30.1'}))?.dose).toBe('160 mg/800 mg (1 comprimido)');});
- it.each([[{allergy:'present'}],[{urineCulture:'no'}],[{tmpSafety:'no'}],[{redFlags:'yes'}]] as [Partial<FrequentContext>][])('ClCr 20 con 80/400 y exclusión %j → sin línea',patch=>{expect(tmp(m({crcl:'20',tmpProduct:'septrin-80-400-58501',...patch}))).toBeUndefined();});
+ it.each([[{allergy:'present'}],[{urineCulture:'no'}],[{tmpSafety:'no'}],[{redFlags:'yes'}]] as [Partial<FrequentContext>][])('ClCr 20 con 80/400 y exclusión %j → sin línea',patch=>{expect(tmp(m({crcl:'20',tmpProduct:'septrin-80-400-48670',...patch}))).toBeUndefined();});
  it('<15 «no se recomienda» sin etiqueta de contraindicación',()=>{
-  const at30=action(m({crcl:'30',tmpProduct:'septrin-80-400-58501'}),'uti-tmp-renal');expect(at30?.status).toBe('CONDICIONAL');expect(at30?.detail).toContain('Mitad de la dosis');expect(at30?.detail).toContain('15 y 30');
+  const at30=action(m({crcl:'30',tmpProduct:'septrin-80-400-48670'}),'uti-tmp-renal');expect(at30?.status).toBe('CONDICIONAL');expect(at30?.detail).toContain('Mitad de la dosis');expect(at30?.detail).toContain('15 y 30');
   const low=action(m({crcl:'14'}),'uti-tmp-renal');expect(low?.status).toBe('NO INDICADO');expect(low?.detail).toContain('No se recomienda');expect(low?.detail).toContain('no se clasifica como contraindicación absoluta');
  });
  it.each([
@@ -387,5 +397,5 @@ describe('C-B2 · TMP-SMX en varón con ITU baja localizada',()=>{
   const p=m({option:'fosfomycin'});expect(p.lines.map(l=>l.id)).toEqual(['tmp-smx']);
   expect(frequentFields('cistitis-no-complicada',{...emptyFrequentContext,sex:'man'}).some(f=>f.key==='option')).toBe(false);
  });
- it('fuentes registradas',()=>{expect(frequentEvidence.sources.septrinForte.section).toContain('4.2');expect(frequentEvidence.sources.dhscAlcohol16.url).toContain('gov.uk');expect(frequentEvidence.sources.eauMenUti.section).toContain('Tabla 3');});
+ it('fuentes registradas',()=>{expect(frequentEvidence.sources.septrinForte.section).toContain('4.2');expect(frequentEvidence.sources.septrin80400.url).toContain('/48670/');expect(frequentEvidence.sources.septrin80400.scope).toContain('48.670');expect(frequentEvidence.sources.dhscAlcohol16.url).toContain('gov.uk');expect(frequentEvidence.sources.eauMenUti.section).toContain('Tabla 3');});
 });

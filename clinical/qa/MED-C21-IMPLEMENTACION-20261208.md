@@ -121,14 +121,14 @@ No se amplía la indicación ni se modifican dosis, umbrales ni fuentes.
 | Decisión | Implementación | Prueba |
 | --- | --- | --- |
 | «Redondea a 72» (recontrol 70–71 mg/dL) | 70 ≤ recontrol < 72 mg/dL cuenta como 72 para el hidrato lento; la acción muestra el valor medido y la etiqueta «redondeo operativo a 72 mg/dL». mmol/L sin cambio ni conversión; guardas de recuperación/deglución, recurrencia y destino intactas | 69 PENDIENTE; 70, 71 CONDICIONAL con etiqueta; 72, 73 sin etiqueta; 71 no recuperado PENDIENTE; 3,9 mmol/L PENDIENTE; 4,0 CONDICIONAL |
-| Ajuste al 50 % con ClCr 15–30 (TMP-SMX, varón) | Línea 80/400 mg (1 comprimido de Septrin 80/400 mg, ficha CIMA 58501 §2/§3/§6.5) cada 12 h × 7 días; vigilancia plasmática de sulfametoxazol según la ficha. El Forte no se fracciona (ranurado sin división en dosis iguales acreditada). >30: Forte estándar; <15: «no se recomienda» | ClCr 14,9 sin línea; 15 y 30 línea al 50 %; 30,1 estándar; Forte con 15/30 → PENDIENTE; exclusiones con ClCr 20 sin línea |
+| Ajuste al 50 % con ClCr 15–30 (TMP-SMX, varón) | Línea 80/400 mg (1 comprimido de Septrin 80/400 mg, Nº reg. AEMPS 48670; ficha conjunta con Forte 58501, §2/§3/§6.5/§8) cada 12 h × 7 días; vigilancia plasmática de sulfametoxazol según la ficha. El Forte no se fracciona (ranurado sin división en dosis iguales acreditada). >30: Forte estándar; <15: «no se recomienda» | ClCr 14,9 sin línea; 15 y 30 línea al 50 %; 30,1 estándar; Forte con 15/30 → PENDIENTE; exclusiones con ClCr 20 sin línea |
 
-Dato técnico no verificado: número de registro propio de la presentación 80/400 (consta dentro de la ficha 58501).
+~~Dato técnico no verificado: número de registro propio de la presentación 80/400 (consta dentro de la ficha 58501).~~ **Superado (PR228 7543392783, Work):** ficha técnica AEMPS conjunta, rev. julio 2026, §8: Septrin 80/400 mg Nº reg. **48.670**; Septrin Forte 160/800 mg Nº reg. **58.501** (cotejado en CIMA 48670 el 09/12/2026). Identificador corregido `septrin-80-400-58501` → `septrin-80-400-48670`, rótulo de la línea y exportación «Nº reg. AEMPS 48670», fuente propia `septrin80400`. El identificador provisional anterior (solo en a1ce1e64) no se reasigna: queda PENDIENTE y pide reseleccionar. Pauta, tramos y no fraccionamiento sin cambios. El registro no acredita disponibilidad física local.
 
 ## Bloqueos reales pendientes
 
 - **B1 · Loperamida:** implementado (resolución por jurisdicción/producto/modalidad). Residual: etiqueta OTC de EE. UU. y otras jurisdicciones sin perfil → PENDIENTE DE DATOS sin dosis; regla de suspensión de la etiqueta US Rx no verificada.
-- **B2:** A-B2 y C-B2 implementadas tras la aprobación del propietario (acta `1-ah2qgnya1O12VTAbcQAJkZkLM2Wc0adtF0sDdxKt2o`). Pendiente: franja 70–71 mg/dL (sin automatizar, sin aprobación), horas de observación, pauta de Furantoína ES, rama gestante y dilución/velocidad de la tiamina (según la ficha de la presentación).
+- **B2:** A-B2 y C-B2 implementadas tras la aprobación del propietario (acta `1-ah2qgnya1O12VTAbcQAJkZkLM2Wc0adtF0sDdxKt2o`). Pendiente: ~~franja 70–71 mg/dL~~ (resuelta por 7542791393: redondeo operativo a 72), horas de observación, pauta de Furantoína ES, rama gestante y dilución/velocidad de la tiamina (según la ficha de la presentación).
 - **B3:** resuelto documentalmente (evidencia verificada por el propietario).
 
 ## Pruebas
