@@ -61,7 +61,7 @@ Contratos vecinos revisados antes de declarar ausencias: `frequentCatalog.ts` (t
 | Vía oral bloqueada con somnolencia, disfagia, vómitos o NPO | Existía (`hypo-oral-route` CONTRAINDICADO); etiqueta ampliada | C21-B2 «vía oral bloqueada» | — |
 | Glucosa IV 10 % (150–200 mL) / 20 % (75–100 mL) en 15 min | Ya existía: 200 mL al 10 % / 100 mL al 20 % (20 g), dentro del intervalo | `verified-frequent-plans` | — |
 | Glucagón 1 mg IM si no hay vía; ineficacia con hepatopatía/alcohol/sulfonilurea | Ya existía (`glucagon` + `glucagonSuitable`) | `verified-frequent-plans` | — |
-| HC lentos 15–20 g solo tras ≥72 mg/dL, consciencia y tolerancia | **Nuevo:** acción `hypo-slow-carb` CONDICIONAL | C21-B2 | — |
+| HC lentos 15–20 g solo tras ≥72 mg/dL, consciencia y tolerancia | **Nuevo:** `hypo-slow-carb` con guarda real: recontrol posterior con unidad nativa (≥4,0 mmol/L o ≥72 mg/dL, sin conversión ni redondeo) y `hypoRecovered`; si falta, PENDIENTE + retención | C21 auditoría P1-3 (70/71/72/73 mg/dL; 3,9/4,0 mmol/L; no recuperado; sin medida) | Conducta en la franja 70–71 mg/dL: revisión médica. |
 | Tiamina IV en alcoholismo/desnutrición sin retrasar glucosa | **Nuevo:** campo `thiamineRisk`; acción `hypo-thiamine` CONDICIONAL **sin dosis** | C21-B2 | Dosis: el texto aprobado dice 100–200 mg y `renal-metabolic.md` recoge 200–300 mg IV en alto riesgo. Discrepancia entre fuentes → no se emite pauta. Requiere decisión del propietario. |
 | Bloqueo de alta precoz (sulfonilurea, sobredosis basal/ultralenta, recurrencia, LRA/hepatopatía grave, sin soporte) | **Nuevo:** campo `hypoDischarge`; `hypo-early-discharge` CONTRAINDICADO + retención de destino | C21-B2 positiva (79 años, glibenclamida) | Horas de observación (12–24 h del caso sintético) no se automatizan. |
 | Excepción: basal habitual DM1/DM2, episodio leve aislado, estable, con apoyo → alta permitida; no suspender basal en DM1 | **Nuevo:** `hypo-basal-discharge` CONDICIONAL sin retención | C21-B2 negativa (DM1 tras ejercicio) | — |
@@ -74,7 +74,7 @@ Ficha AEMPS Furantoína 50 mg (CIMA 22974, rev. febrero 2019) leída el 09/12: �
 | Regla aprobada | Implementado (archivo/función) | Prueba | Pendiente |
 | --- | --- | --- | --- |
 | Cistitis no complicada solo en mujer no gestante sin complicación | Ya existía (`sex`≠woman → retención); opciones `man` y «otro» explícitas | `verified-frequent-plans` | — |
-| ITU en varón: urocultivo + 7 días; sin Furantoína en España | **Nuevo:** `uti-male` CONDICIONAL; con `jurisdiction=ES`, `uti-male-nitro-es` CONTRAINDICADO | C21-B2 negativa (varón 52 años) | Pauta TMP-SMX: sin dosis en el texto aprobado → no se emite. |
+| ITU en varón: urocultivo + 7 días; sin Furantoína en España | **Nuevo:** `uti-male` CONDICIONAL; con `jurisdiction=ES`, `uti-male-nitro-es` **NO INDICADO · fuera de ficha** (§4.4 «no está indicado», no contraindicación §4.3); solo en España | C21-B2 negativa (varón 52 años) | Pauta TMP-SMX: sin dosis en el texto aprobado → no se emite. |
 | Métrica: ClCr (AEMPS) frente a eGFR (MHRA), sin intercambiar | **Nuevo:** con ES el campo pasa a ClCr; fuera de ES se mantiene eGFR | C21-B2 | Sin jurisdicción se conserva el perfil EAU/MHRA aprobado. |
 | Bloqueo duro <30 | **Nuevo:** `uti-nitro-renal` CONTRAINDICADO (ClCr en ES, eGFR fuera) | C21-B2 | — |
 | ClCr 30–44 en España: no off-label; fosfomicina o valoración médica por MDR; sin autohabilitar | **Nuevo:** `uti-nitro-30-44` CONDICIONAL + retención | C21-B2 positiva (ClCr 38, BLEE) | — |
@@ -84,6 +84,23 @@ Ficha AEMPS Furantoína 50 mg (CIMA 22974, rev. febrero 2019) leída el 09/12: �
 | Gestación (urocultivo, 7 días, evitar nitrofurantoína en las 2 últimas semanas, G6PD) | Gestante queda fuera del perfil («otro» → retención) | `verified-frequent-plans` | Rama gestante no automatizada. |
 
 Cierre B2: **implementación parcial autorizada + DELIMITACIÓN DOCUMENTADA** de lo pendiente. No es un PASS completo.
+
+## Auditoría focal C21-B2 (PR228, comentario 7536671486) sobre `10baaad1`
+
+| Hallazgo | Corrección | Prueba |
+| --- | --- | --- |
+| P1-1 · línea de loperamida visible con `diarrheaRisk` vacío | La línea solo se genera con `diarrheaRisk==='no'`; `yes` → CONTRAINDICADO sin dosis; vacío/desconocido → `gastro-loperamide` PENDIENTE DE DATOS sin dosis | Fortasec ES con riesgo `''` y desconocido |
+| P1-2 · fosfomicina/nitrofurantoína visibles fuera de perfil | Con `sex`≠mujer no se crea ninguna línea de cistitis simple: acción de exclusión (`uti-male`, `uti-out-of-scope` NO INDICADO o PENDIENTE) y bloqueo conservado | varón ES + fosfomicina; «otro» + fosfomicina; varón GB + nitrofurantoína; perfil vacío |
+| P1-3 · hidrato lento con guarda solo textual | Guarda real (ver matriz B2) | 70/71/72/73 mg/dL; 3,9/4/4,0 mmol/L; 73 no recuperado; sin medida o sin unidad |
+| P2-1 · semántica de Furantoína en varón | NO INDICADO · fuera de ficha, bloqueo de producto/país solo en España | varón ES; varón GB sin la regla AEMPS |
+
+### Conciliación Gemini A y B (B2) · solo informe, ninguna pauta promovida
+
+| Tema | Gemini A / B | Estado en el plan |
+| --- | --- | --- |
+| Tiamina | Ambos: profilaxis 100–200 mg IV sin retrasar la glucosa; proponen una rama nueva de Wernicke a 500 mg IV/8 h. La auditoría señala citas imprecisas: NICE CG100 §1.2.1.4 exige tiamina parenteral ≥5 días sin fijar 500 mg/8 h; la guía UK §16.9.4 da 300–500 mg IV 3 veces/día para encefalopatía de Wernicke y 200–300 mg/día para profilaxis de alto riesgo. | Sin dosis. Acción CONDICIONAL. Rama de Wernicke **no aprobada**: no se codifica. |
+| Umbral 70/72 | A: alerta preventiva en 70–71 mg/dL. B: hidrato rápido de 15–20 g en perfil JBDS. Son conductas distintas. | No hay selección automática de protocolo. 70–71 queda por debajo del umbral aprobado para el hidrato lento y marcada para revisión médica. El umbral de rescate (<4 mmol/L) no cambia. |
+| TMP-SMX en varón | EAU 2026: 160/800 mg cada 12 h ×7 días. AEMPS FT 58501: dosis estándar con función renal >30; la mitad con 15–30; «no se recomienda» con <15. | **No aprobado.** Sin línea ni ajuste automático. |
 
 ## Bloqueos reales pendientes
 

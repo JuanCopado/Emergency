@@ -192,7 +192,7 @@ describe('C21 · gastroenteritis aguda (MED-GASTRO-SEGURIDAD-FARMACOS-20261208 v
 // B2 (PR228 · orden 7535849887): guardas aprobadas de hipoglucemia v2 y cistitis v2.1, sin dosis nuevas.
 const freqBase={...emptyFrequentContext,caseText:'CASO SINTÉTICO C21-B2',age:'60',weight:'70',scope:'standard',allergy:'none',redFlags:'no',reviewed:true,products:true,criteria:true};
 describe('C21-B2 · hipoglucemia v2 (MED-HIPOGLUCEMIA-RECUR-DESTINO-20261205)',()=>{
- const hypo=(patch:Partial<FrequentContext>={})=>verifiedFrequentPlan('hipoglucemia-adulto',{...freqBase,glucose:'54',glucoseUnit:'mgdl',swallow:'safe',option:'oral',thiamineRisk:'no',hypoDischarge:'basal-usual',...patch});
+ const hypo=(patch:Partial<FrequentContext>={})=>verifiedFrequentPlan('hipoglucemia-adulto',{...freqBase,glucose:'54',glucoseUnit:'mgdl',swallow:'safe',option:'oral',thiamineRisk:'no',hypoDischarge:'basal-usual',postGlucose:'135',postGlucoseUnit:'mgdl',hypoRecovered:'yes',...patch});
  it('positiva: 79 años, glibenclamida, glucosa IV → bloquea alta precoz',()=>{
   const p=hypo({age:'79',glucose:'42',swallow:'unsafe',option:'iv10',hypoDischarge:'high'});
   expect(action(p,'hypo-early-discharge')?.status).toBe('CONTRAINDICADO');expect(p.missing.join(' ')).toContain('Alta precoz bloqueada');
@@ -210,15 +210,15 @@ describe('C21-B2 · hipoglucemia v2 (MED-HIPOGLUCEMIA-RECUR-DESTINO-20261205)',(
   expect(hypo({thiamineRisk:''}).missing.join(' ')).toContain('tiamina');
  });
  it('hidrato lento solo tras ≥72 mg/dL, consciencia y tolerancia; vía oral bloqueada si no segura',()=>{
-  expect(action(hypo(),'hypo-slow-carb')?.detail).toContain('≥4 mmol/L (72 mg/dL)');
+  expect(action(hypo(),'hypo-slow-carb')?.status).toBe('CONDICIONAL');
   const unsafe=hypo({swallow:'unsafe'});expect(unsafe.lines.some(l=>l.id==='oral-glucose')).toBe(false);expect(action(unsafe,'hypo-oral-route')?.status).toBe('CONTRAINDICADO');
  });
 });
 describe('C21-B2 · cistitis v2.1 (MED-CISTITIS-EXCLUSION-RENAL-20261208)',()=>{
  const uti=(patch:Partial<FrequentContext>={})=>verifiedFrequentPlan('cistitis-no-complicada',{...freqBase,age:'40',sex:'woman',option:'nitrofurantoin',egfr:'80',support:'none',...patch});
- it('negativa: varón 52 años en España, ClCr 72 → ITU en varón, Furantoína CONTRAINDICADO, sin pauta',()=>{
+ it('negativa: varón 52 años en España, ClCr 72 → ITU en varón, Furantoína NO INDICADO (fuera de ficha), sin pauta',()=>{
   const p=uti({age:'52',sex:'man',jurisdiction:'ES',crcl:'72',egfr:''});
-  expect(action(p,'uti-male')?.status).toBe('CONDICIONAL');expect(action(p,'uti-male-nitro-es')?.status).toBe('CONTRAINDICADO');expect(p.missing.length).toBeGreaterThan(0);
+  expect(action(p,'uti-male')?.status).toBe('CONDICIONAL');expect(action(p,'uti-male-nitro-es')?.status).toBe('NO INDICADO');expect(action(p,'uti-male-nitro-es')?.detail).toContain('fuera de ficha');expect(p.lines).toEqual([]);expect(p.missing.length).toBeGreaterThan(0);
  });
  it('positiva: mujer en España, ClCr 38 y BLEE → sin etiqueta off-label, sin autoprescripción, valoración médica MDR',()=>{
   const p=uti({jurisdiction:'ES',crcl:'38',egfr:''});
@@ -242,5 +242,46 @@ describe('C21-B3 · normoglucemia en ictus no es hiperglucemia persistente',()=>
   const p=stroke({glucose:'110',glucoseUnit:'mgdl'});
   expect(action(p,'stroke-glucose')?.status).not.toBe('INDICADO');expect(p.lines.some(l=>/insulin/i.test(l.id))).toBe(false);
   expect(action(p,'stroke-glucose-intensive')).toBeUndefined();
+ });
+});
+
+// Auditoría PR228 7536671486: P1-1/P1-2/P1-3 y P2-1. Solo guardas y visibilidad; sin dosis nuevas.
+describe('C21 auditoría · P1-1 loperamida con riesgo sin aclarar',()=>{
+ const g=(patch:Partial<FrequentContext>)=>verifiedFrequentPlan('gastroenteritis-adulto',{...freqBase,age:'30',option:'loperamide',jurisdiction:'ES',loperamideProduct:'es-fortasec-56523',...patch});
+ it.each(['','desconocido'])('Fortasec ES, diarrheaRisk=%j → sin línea ni dosis; PENDIENTE DE DATOS',risk=>{
+  const p=g({diarrheaRisk:risk});
+  expect(p.lines.map(l=>l.id)).toEqual(['ors']);expect(JSON.stringify(p.lines)).not.toMatch(/mg\/día|tras cada deposición/);
+  expect(action(p,'gastro-loperamide')?.status).toBe('PENDIENTE DE DATOS');expect(p.missing.length).toBeGreaterThan(0);
+ });
+ it('diarrheaRisk=no conserva la línea; yes la bloquea',()=>{
+  expect(g({diarrheaRisk:'no'}).lines.map(l=>l.id)).toEqual(['ors','loperamide']);
+  expect(action(g({diarrheaRisk:'yes'}),'gastro-loperamide')?.status).toBe('CONTRAINDICADO');
+ });
+});
+describe('C21 auditoría · P1-2 cistitis fuera de alcance sin líneas',()=>{
+ const u=(patch:Partial<FrequentContext>)=>verifiedFrequentPlan('cistitis-no-complicada',{...freqBase,age:'45',support:'none',...patch});
+ it.each([
+  [{sex:'man',jurisdiction:'ES',option:'fosfomycin',crcl:'80'}],
+  [{sex:'other',option:'fosfomycin',crcl:'80'}],
+  [{sex:'man',jurisdiction:'GB',option:'nitrofurantoin',egfr:'80'}],
+  [{sex:'',option:'fosfomycin',crcl:'80'}],
+ ] as [Partial<FrequentContext>][])('%j → sin líneas de cistitis simple, bloqueo conservado',patch=>{
+  const p=u(patch);expect(p.lines.filter(l=>['fosfomycin','nitrofurantoin'].includes(l.id))).toEqual([]);expect(p.missing.length).toBeGreaterThan(0);
+  const exclusion=patch.sex==='man'?action(p,'uti-male'):action(p,'uti-out-of-scope');expect(exclusion).toBeDefined();
+ });
+ it('mujer no gestante conserva las pautas aprobadas',()=>{
+  expect(u({sex:'woman',option:'fosfomycin',crcl:'80'}).lines.map(l=>l.id)).toEqual(['fosfomycin']);
+ });
+ it('P2-1: fuera de España no se aplica la regla AEMPS del varón',()=>{expect(action(u({sex:'man',jurisdiction:'GB',option:'nitrofurantoin',egfr:'80'}),'uti-male-nitro-es')).toBeUndefined();});
+});
+describe('C21 auditoría · P1-3 hidrato lento con guarda real',()=>{
+ const h=(patch:Partial<FrequentContext>)=>verifiedFrequentPlan('hipoglucemia-adulto',{...freqBase,glucose:'54',glucoseUnit:'mgdl',swallow:'safe',option:'oral',thiamineRisk:'no',hypoDischarge:'basal-usual',postGlucoseUnit:'mgdl',hypoRecovered:'yes',...patch});
+ const st=(patch:Partial<FrequentContext>)=>action(h(patch),'hypo-slow-carb')?.status;
+ it.each([['71','PENDIENTE DE DATOS'],['72','CONDICIONAL'],['73','CONDICIONAL'],['70','PENDIENTE DE DATOS']])('recontrol %s mg/dL → %s',(v,s)=>expect(st({postGlucose:v})).toBe(s));
+ it.each([['3.9','PENDIENTE DE DATOS'],['4.0','CONDICIONAL'],['4','CONDICIONAL']])('recontrol %s mmol/L → %s (sin conversión)',(v,s)=>expect(st({postGlucose:v,postGlucoseUnit:'mmol'})).toBe(s));
+ it('franja 70–71 mg/dL: sin redondeo y marcada para revisión médica',()=>{expect(action(h({postGlucose:'71'}),'hypo-slow-carb')?.detail).toContain('pendiente de revisión médica');});
+ it('73 mg/dL con somnolencia o vómitos (no recuperado) → PENDIENTE y bloqueado',()=>{const p=h({postGlucose:'73',hypoRecovered:'no'});expect(action(p,'hypo-slow-carb')?.status).toBe('PENDIENTE DE DATOS');expect(p.missing.join(' ')).toContain('hidrato lento');});
+ it('sin medida posterior o sin unidad → PENDIENTE y bloqueado',()=>{
+  expect(h({postGlucose:''}).missing.join(' ')).toContain('recontrol');expect(st({postGlucose:'90',postGlucoseUnit:''})).toBe('PENDIENTE DE DATOS');
  });
 });
