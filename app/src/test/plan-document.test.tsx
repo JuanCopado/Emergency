@@ -32,6 +32,7 @@ describe('documento de referencia · sin formulario ni datos del caso',()=>{
     expect(d.treatments.map(t=>t.id)).toEqual(expect.arrayContaining(['apixaban','rivaroxaban','enoxaparin','ufh','pe-alteplase']));
     expect(d.treatments.find(t=>t.id==='pe-alteplase')?.regimen?.dose).toBe('Peso pendiente');
     expect(d.gaps.join(' ')).toContain('Fondaparinux');
+    expect(d.decisions[0]?.branches).toEqual(['Todas las ramas']);
   });
   it('bradicardia: la atropina no generable sin dosis previa declarada queda como limitación, no inventada',()=>{
     const d=referenceDocument(planDescriptor('four','bradicardia','Bradicardia'));

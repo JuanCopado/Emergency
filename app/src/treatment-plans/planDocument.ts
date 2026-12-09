@@ -114,6 +114,10 @@ export function referenceDocument(d:PlanDescriptor):PlanDocument{
   const decisions=new Map<string,{title:string;detail:string;branches:string[]}>();
   for(const v of vs)for(const a of v.plan.actions){const k=a.title+'\u0000'+a.detail;const x=decisions.get(k);
     if(x)x.branches=uniq([...x.branches,v.label]);else decisions.set(k,{title:a.title,detail:a.detail,branches:[v.label]});}
+  // A step/regimen common to every traversed branch is labelled once instead of listing all branches.
+  const every=(branches:string[])=>branches.length===vs.length&&vs.length>1?['Todas las ramas']:branches;
+  for(const t of treatments.values())t.branches=every(t.branches);
+  for(const x of decisions.values())x.branches=every(x.branches);
   const all=(pick:(p:PlanSnapshot)=>readonly string[])=>uniq(vs.flatMap(v=>pick(v.plan)));
   const ids=all(p=>p.sourceIds).concat([...treatments.values()].flatMap(t=>t.sources));
   const missingOptions=uniq(vs.filter(v=>v.expect&&!v.plan.lines.some(l=>l.id===v.expect||l.id.startsWith(v.expect+'-'))).map(v=>v.label));

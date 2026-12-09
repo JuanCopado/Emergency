@@ -269,7 +269,9 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
 @media print {
   @page plan-document { size: A4 portrait; margin: 14mm 12mm; }
   body.print-plan-document > *:not(.plan-print-root) { display: none !important; }
-  body.print-plan-document .plan-print-root { display: block; page: plan-document; color: #000; background: #fff; font-size: 10.5pt; }
+  html:has(.plan-print-root), body.print-plan-document, body.print-plan-document .plan-print-root { page: plan-document; }
+  .plan-print-root, .plan-print-root * { visibility: visible; }
+  body.print-plan-document > .plan-print-root { display: block !important; color: #000; background: #fff; font-size: 10.5pt; }
   body.print-plan-document .plan-print-root a { color: #000; text-decoration: none; }
   body.print-plan-document .plan-doc-card, body.print-plan-document [data-plan-banner] { break-inside: avoid; }
   body.print-plan-document .plan-doc-section h3 { break-after: avoid; }
