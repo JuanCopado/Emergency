@@ -3,7 +3,9 @@
 //  - CI/harness: preview of dist/ + real Python API with an ephemeral token held by Node (clinical-test-session.mjs).
 //  - Windows real: start RUN_LOCAL_REVIEW.cmd (scripts/run_local_review.py --evidence-dir <dir>) and set
 //    MINIMAL_HTTP_LAUNCH_DIR=<dir>; the script reads LAUNCH.json, probes catalogs (200), a foreign Origin (403) and the
-//    direct backend without the session token (non-200), then drives the launcher origin. It never reads the token.
+//    direct backend (port from LAUNCH.json backend_ports, never inferred) without/with an invalid session token (401 exact),
+//    then drives the launcher origin. MINIMAL_HTTP_SOURCE_SHA is mandatory in launcher and FLOW_ONLY runs and the served
+//    build identity is compared in every mode. It never reads the token.
 //    The 503 «session not configured» case is covered by scripts/clinical-api-boundary-direct.test.ts.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -28,7 +30,7 @@ const report = {
   browserControl: 'playwright-core/preinstalled browser',
   responseInterception: false, sourceRevision: process.env.MINIMAL_HTTP_SOURCE_SHA || null,
   harnessSha256: createHash('sha256').update(readFileSync(fileURLToPath(import.meta.url))).digest('hex'),
-  status: 'RUNNING', complementaryHeroStates: [], navigation: [], clinicalFlows: [], apiResponses: [], launcherChecks: [], errors: [],
+  status: 'RUNNING', complementaryHeroStates: [], navigation: [], clinicalFlows: [], apiResponses: [], launcherChecks: [], buildIdentityChecks: [], errors: [],
   limits: ['No screen reader or native Word/PDF application/print dialog operated by this script',
     'Blood gas and T06 entry navigation does not certify their separate native services'],
 };
@@ -154,7 +156,14 @@ async function withLauncher(run) {
   assert(['127.0.0.1', 'localhost'].includes(origin.hostname), 'Launcher origin must be loopback');
   assert.equal(receipt.state, 'CLINICALLY_PENDING');
   assert.equal(receipt.synthetic_only, true);
-  report.launcher = { origin: origin.origin, versions: receipt.versions ?? null, capabilities: receipt.capabilities ?? null };
+  // The clinical backend port comes from the receipt only: no fallback to 8765, so EMERGENCY_SCORE_REVIEW (8775) or an older
+  // launcher without backend_ports is identified or rejected explicitly instead of probing the wrong process.
+  const clinicalPort = receipt.backend_ports?.clinical;
+  assert(Number.isInteger(clinicalPort) && clinicalPort >= 1024 && clinicalPort <= 65535,
+    'LAUNCH.json lacks backend_ports.clinical (older launcher or unidentified mode); refusing to infer the backend port');
+  assert.equal(typeof receipt.score_review, 'boolean', 'LAUNCH.json lacks score_review; refusing to infer the launcher mode');
+  report.launcher = { origin: origin.origin, versions: receipt.versions ?? null, capabilities: receipt.capabilities ?? null,
+    scoreReview: receipt.score_review, backendPorts: receipt.backend_ports };
   const base = origin.origin;
   const check = async (name, url, headers, expected, body) => {
     const status = await probe(url, headers, body);
@@ -168,7 +177,12 @@ async function withLauncher(run) {
   await check('acute-medications catalog via launcher', `${base}/api/acute-medications/catalog`, same, s => s === 200, {});
   await check('clinical-note therapy catalog via launcher', `${base}/api/clinical-note/therapy/catalog`, same, s => s === 200, {});
   await check('unauthorized Origin rejected', `${base}/api/clinical-scores/catalog`, { Origin: 'https://attacker.invalid' }, s => s === 403, {});
-  await check('direct clinical backend without session token rejected', 'http://127.0.0.1:8765/api/clinical-scores/catalog', { Origin: base }, s => s !== 200, {});
+  // Contract (clinical_http_boundary.require_local_request): allowed origin without a valid session credential → 401 exactly.
+  // 503 «session not configured» belongs to the UI proxy when its token is absent; the 200 catalog checks above exclude it.
+  const direct = `http://127.0.0.1:${clinicalPort}/api/clinical-scores/catalog`;
+  await check('direct clinical backend without session token → 401', direct, { Origin: base }, s => s === 401, {});
+  await check('direct clinical backend with invalid session token → 401', direct,
+    { Origin: base, 'X-Emergency-Local-Token': '0'.repeat(64) }, s => s === 401, {});
   const browser = await chromium.launch({ executablePath: chromiumPath(), headless: true });
   try { await run({ browser, base }); } finally { await browser.close(); }
 }
@@ -183,6 +197,8 @@ try {
     ].find(existsSync);
   }
   const launchDir = process.env.MINIMAL_HTTP_LAUNCH_DIR;
+  if (launchDir || process.env.MINIMAL_HTTP_FLOW_ONLY === '1')
+    assert(/^[0-9a-f]{40}$/.test(report.sourceRevision ?? ''), 'MINIMAL_HTTP_SOURCE_SHA (40-hex commit) is required for launcher and focal runs');
   if (!launchDir) assert(existsSync(join(sourceRoot, 'dist/index.html')), 'Build the requested source before HTTP validation');
   const runner = launchDir ? withLauncher : withClinicalApp;
   await runner(async ({ browser, base }) => {
@@ -201,6 +217,12 @@ try {
         const url = new URL(response.url());
         if (url.pathname.startsWith('/api/clinical-note')) report.apiResponses.push({ endpoint: url.pathname, status: response.status() });
       });
+      // Build identity is verified in every mode, including the focal Windows run (FLOW_ONLY and launcher).
+      await page.goto(`${base}/?design=clinical-minimal`);
+      const servedRevision = await page.getByTestId('build-identity').locator('code').first().getAttribute('title');
+      if (report.sourceRevision) assert.equal(servedRevision, report.sourceRevision, 'Served build revision differs from requested source');
+      report.servedBuildRevision = servedRevision;
+      report.buildIdentityChecks.push({ lang, servedRevision, expected: report.sourceRevision, match: servedRevision === report.sourceRevision });
       if (process.env.MINIMAL_HTTP_FLOW_ONLY !== '1') {
       for (const width of [360, 1366]) {
         await page.setViewportSize({ width, height: 900 });

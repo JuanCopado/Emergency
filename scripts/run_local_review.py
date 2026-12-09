@@ -209,6 +209,9 @@ def main():
             'synthetic_only': True, 'versions': versions, 'model_sha256': MODEL_SHA256,
             'capabilities': {'t05_native_extraction': native_extraction, 't06_transport': native_t06},
             'processes': {name: process.pid for name, process in processes.items()},
+            # Backend ports are published so external checks never infer them (EMERGENCY_SCORE_REVIEW moves them to 8775–8777).
+            'score_review': SCORE_REVIEW,
+            'backend_ports': {'clinical': CLINICAL_PORT, 'blood_gas': GAS_PORT, **({'t06': LAB_PORT} if native_t06 else {})},
         })
         print(f'Emergency · revisión local con datos sintéticos: {origin}', flush=True)
         print(f'Gasometría: {origin}/blood-gas · T06: {origin}/t06-lab', flush=True)
