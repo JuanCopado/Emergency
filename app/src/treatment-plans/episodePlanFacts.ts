@@ -1,5 +1,6 @@
+import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
-import {integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState} from '../clinical-note/integration/engine';
+import {hasMultipleDates, integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState} from '../clinical-note/integration/engine';
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import {reviewNoteMedication} from '../clinical-note/medicationReview';
 import {resolveFast} from '../lib/fastResolver';
@@ -115,24 +116,55 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const allergies=[...new Set([source.allergies,...structuredAllergy].filter(Boolean))].join('\n');
   const meds=[...new Set([source.meds,...current.filter(item=>item.med&&item.med.status==='habitual').map(item=>item.text)].filter(Boolean))].join('\n');
 
+  const dates=new Map<Field,Set<string>>();
+  const recordDate=(key:Field,date:string|null)=>{
+    if(!date||source.integration.episodeDate)return;
+    const seen=dates.get(key)??new Set<string>();seen.add(date);dates.set(key,seen);
+  };
+  const held=new Set<Field>();
   const ambiguousBaseline=new Set<Field>();
   for(const item of current){
+    // A fragment containing multiple dates cannot assign one item.date to all its observations.
+    const ambiguousDate=hasMultipleDates(item.text);
+    for(const fact of item.facts)for(const key of FACT_FIELDS[fact.key]??[]){
+      recordDate(key,fact.date??item.date);
+      if(ambiguousDate)held.add(key);
+    }
     // F3: an item whose only age qualifier is «basal» is kept; only the facts of the «basal» clause are left out.
     const basalOnly=basalWord.test(item.text)&&!recentNotBasal.test(item.text);
     if(item.negated||(recent.test(item.text)&&!basalOnly)||uncertain.test(item.text))continue;
     const clauses=basalOnly?clausesOf(item.text):[];
-    if(note.referenceDate&&item.date&&item.date!==note.referenceDate)continue;
+    const activeDate=!note.referenceDate||!item.date||item.date===note.referenceDate;
+
     const provenance={literal:item.raw||item.text,document:source.integration.docs.find(doc=>doc.id===item.docId)?.name??'Texto del episodio',date:item.date,time:item.time};
+    const addText=(key:Field,value:string)=>{
+      recordDate(key,item.date);
+      if(ambiguousDate){held.add(key);return;}
+      if(activeDate)add(key,value,provenance);
+    };
+    if(activeDate&&demographicDoubts(item.text).has('age'))held.add('age');
     if(/^\s*(?:edad|idade|paciente|doente|var[oó]n|hombre|homem|mujer|mulher)\b/iu.test(item.text)){
       const identity=resolveFast(item.text);
-      if(!identity.ambiguities.includes('age')&&identity.ageYears!==null)add('age',String(identity.ageYears),provenance);
+      if(!identity.ambiguities.includes('age')&&identity.ageYears!==null)addText('age',String(identity.ageYears));
     }
+    // Canonical vital matching accepts plain SpO2. Recognize the typographic subscript without changing the literal.
+    const subscript=/^\s*SpO₂\s*[:=]?\s*(\d{2,3})\s*%\s*\.?$/iu.exec(item.text);
+    if(subscript?.[1])addText('spo2',String(Number(subscript[1])));
+    for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][]){
+      for(const match of (basalOnly?clauses.filter(clause=>!basalWord.test(clause)):[item.text]).flatMap(text=>[...text.matchAll(pattern)])){
+        if(match[1])addText(field,String(Number(match[1].replace(',','.'))));
+      }
+    }
+    if(!activeDate)continue;
     for(const fact of item.edited?[]:item.facts){
       if(replaced.has([item.key,fact.key].join('/'))||note.referenceDate&&fact.date&&fact.date!==note.referenceDate)continue;
       if(basalOnly){
         const placement=basalPlacement(clauses,fact.value);
         if(placement==='ambiguous')(FACT_FIELDS[fact.key]??[]).forEach(key=>ambiguousBaseline.add(key));
         if(placement!=='current')continue;
+      }
+      if(fact.key==='bp'&&(fact.unit??fact.unitImplied)!=='mmHg'){
+        held.add('sbp');held.add('dbp');continue;
       }
       const measured={...provenance,date:fact.date,time:fact.time};
       if(fact.key==='bp'&&/^\d{2,3}\/\d{2,3}$/u.test(fact.value)&&(fact.unit??fact.unitImplied)==='mmHg'){
@@ -146,14 +178,6 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
       if(fact.key==='glu'&&['mg/dl','mmol/l'].includes(fact.unit?.toLowerCase()??'')&&/^\d+(?:[.,]\d+)?$/u.test(fact.value)){
         add('glucose',String(fact.numeric),measured);
         add('glucoseUnit',fact.unit?.toLowerCase()==='mg/dl'?'mgdl':'mmol',measured);
-      }
-    }
-    // Canonical vital matching accepts plain SpO2. Recognize the typographic subscript without changing the literal.
-    const subscript=/^\s*SpO₂\s*[:=]?\s*(\d{2,3})\s*%\s*\.?$/iu.exec(item.text);
-    if(subscript?.[1])add('spo2',String(Number(subscript[1])),provenance);
-    for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][]){
-      for(const match of (basalOnly?clauses.filter(clause=>!basalWord.test(clause)):[item.text]).flatMap(text=>[...text.matchAll(pattern)])){
-        if(match[1])add(field,String(Number(match[1].replace(',','.'))),provenance);
       }
     }
     if(/^\s*(?:entorno|contexto|servicio|contexto assistencial)\s*:/iu.test(item.text)){
@@ -226,19 +250,8 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   ambiguousBaseline.forEach(unavailable);
   // A first date found in a pasted document is not an explicit episode date. Multiple
   // dates for one field cannot select the older observation or restore a cached value.
-  if(!source.integration.episodeDate){
-    const dates=new Map<Field,Set<string>>();
-    for(const item of current){
-      for(const fact of item.facts){
-        const date=fact.date??item.date;
-        if(!date)continue;
-        for(const key of FACT_FIELDS[fact.key]??[]){
-          const seen=dates.get(key)??new Set<string>();seen.add(date);dates.set(key,seen);
-        }
-      }
-    }
-    for(const [key,seen] of dates)if(seen.size>1)unavailable(key);
-  }
+  for(const [key,seen] of dates)if(seen.size>1)unavailable(key);
+  held.forEach(unavailable);
   if(allergyConflict)unavailable('allergy');
   if(note.flags.some(f=>f.code==='med_dose_discrepancy'&&current.some(i=>f.itemKeys.includes(i.key)&&/anticoagul|apixab|rivaroxab|heparin|warfarin/iu.test(i.text))))unavailable('recentAnticoagulant');
   if(conflicts.includes('glucoseUnit')||conflicts.includes('glucose')){

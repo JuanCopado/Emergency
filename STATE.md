@@ -1,3 +1,5 @@
+C47 · Rama de corrección sobre 53419e57. Reutiliza las guardas C46 y añade retención temporal de datos, control de unidad de PA y veto de demografía ambigua. Regresiones y arnés para auditar el SHA en evidence/c47-fix. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 10/12 · Auditoría final independiente de 61bae7d0 en codex/c46-final-audit-61bae7d0: cuatro cierres verificados; C46-02 parcial por P1 residual de temporalidad ClCr/NIHSS/edad. 146 PASS / 3 FAIL nuevos reproducidos también en 8d2a23a. Guardas de revisión/exportación dirigidas PASS. Sin cambios de producción; CODEX_C46_AUDITORIA_FINAL_61BAE7D0.md y evidence/c46-final. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 10/12 · C46: auditoría aislada de PR232 8d2a23a; cinco defectos reproducidos de snapshot canónico, temporalidad y procedencia demográfica corregidos en codex/c46-pr232-audit. 140 pruebas dirigidas PASS; suite completa no acreditada. Informe CODEX_C46_AUDITORIA_PR232_F2_F3_F4.md y evidence/c46. Sin main, merge, despliegue ni cambios de cálculos/recomendaciones. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
