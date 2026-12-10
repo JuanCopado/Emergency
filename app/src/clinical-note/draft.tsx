@@ -131,6 +131,7 @@ export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
     // Every actual edit invalidates, including A -> B -> A. Reviews never revive by matching text.
     const relevant: (keyof Draft)[]=['age','ageUnit','sex','therapyWeight','allergies','meds','chief','hpi','pmh','exam','problems','plan','therapeuticPlan','workspaceText','workspaceFinal','vitalDraft','vitalSets','reports','mcdt','hcLibre'];
     const sourceChanged=next.integration!==current.integration&&treatmentSources(next.integration)!==treatmentSources(current.integration);
+    if(sourceChanged||next.workspaceText!==current.workspaceText)next={...next,demographicsProvenance:null};
     const reportChanged=next.discharge.report!==current.discharge.report;
     const sourceEdited=sourceChanged||reportChanged||relevant.some(key=>next[key]!==current[key]);
     if(!sourceEdited&&next.planFactReceipts===current.planFactReceipts)return synchronizeEpisodePlanDocuments(current,next);
