@@ -382,6 +382,13 @@ def detect_data_quality_issues(note):
     if not isinstance(h.get("allergies"), list):
         issues.append({"severity": "ALERT", "code": "ALLERGY_STATUS_UNCLEAR",
                        "message": "Allergy status is not represented as a reviewed list."})
+    # C47: the additive allergy_status must agree with the list it qualifies.
+    status = h.get("allergy_status")
+    if status is not None and isinstance(h.get("allergies"), list) and (
+            (status in {"none_known", "not_recorded"} and h["allergies"]) or (status == "documented" and not h["allergies"])
+            or (status == "none_known" and not str(h.get("allergy_statement") or "").strip())):
+        issues.append({"severity": "STOP", "code": "ALLERGY_STATUS_INCONSISTENT",
+                       "message": "allergy_status contradicts the allergy list or lacks the literal negation."})
     for section, reports in note.get("complementary_tests", {}).items():
         for i, report in enumerate(reports):
             if report.get("ai_interpretation") and not report.get("provenance"):

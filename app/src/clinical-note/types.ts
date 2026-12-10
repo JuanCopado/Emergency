@@ -185,6 +185,9 @@ export type ClinicalNotePayload = {
     chronic_medications: { name: string; dose: string | null; schedule: string | null; source: string | null }[];
     medication_discrepancies: string[];
     allergies: { substance: string | null; class: string | null; reaction: string | null; severity: string | null; confirmed: boolean | null }[];
+    /** C47: «none_known» = general written negation (literal in allergy_statement); «not_recorded» is never a negative finding. */
+    allergy_status?: 'none_known' | 'documented' | 'not_recorded';
+    allergy_statement?: string | null;
     social_history: string | null;
     baseline_status: string | null;
     source_reliability: string | null;

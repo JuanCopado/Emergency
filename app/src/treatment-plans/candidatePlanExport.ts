@@ -6,6 +6,7 @@ import {suggestTherapeuticPlan,validateTherapeuticPlan} from '../clinical-note/a
 import {hasTherapeuticReceipt,therapyReviewSnapshot} from '../clinical-note/therapeuticReview';
 import {episodePlanFacts} from './episodePlanFacts';
 import {episodePlanDocumentsCurrent} from './episodePlanDocuments';
+import {structuredAllergies} from '../clinical-note/allergyStatus';
 
 /** Physician-supplied manual plan, not a claim that the backend generated/verified these doses. */
 export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,labels:Partial<Record<SectionField,string>>){
@@ -28,7 +29,7 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
     history:{...note.history,chief_complaint:text('chief')||note.history.chief_complaint,present_illness:hpi||null,
       past_medical_history:text('pmh')?list(text('pmh')):note.history.past_medical_history,
       chronic_medications:medications?list(medications).map(name=>({name,dose:null,schedule:null,source:'clinician_entry'})):note.history.chronic_medications,
-      allergies:allergies?list(allergies).map(substance=>({substance,class:null,reaction:null,severity:null,confirmed:null})):note.history.allergies},
+      ...(allergies?structuredAllergies(list(allergies),substance=>({substance,class:null,reaction:null,severity:null,confirmed:null})):{})},
     exam:{...note.exam,general:text('exam')||note.exam.general},
     complementary_tests:collections.reports,timeline:collections.timeline,
     assessment:{...note.assessment,active_problems:text('problems')?list(text('problems')):note.assessment.active_problems},
