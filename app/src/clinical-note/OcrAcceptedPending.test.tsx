@@ -59,6 +59,9 @@ describe('FID06-v2 control · páginas aceptadas en la interfaz', () => {
     expect(p1!.queryByTestId('ocr-page-rejected')).toBeNull();
     expect(p2!.queryByTestId('ocr-page-rejected')).toBeNull();
     expect(p1!.getByTestId('ocr-field-continuation')).toHaveTextContent('1–2');
+    expect(p1!.queryByTestId('ocr-pending-rows')).toBeNull(); // todas sus filas son campos
+    expect(p2!.getByTestId('ocr-pending-rows')).toHaveTextContent('Filas leídas que no son campos');
+    expect(p2!.getByTestId('ocr-pending-rows')).not.toHaveTextContent('rechazada');
     const rows = p2!.getAllByTestId('ocr-pending-row');
     expect(rows.map(row => row.getAttribute('data-engine'))).toEqual(['tesseract', 'tesseract', 'tesseract', 'rapidocr', 'rapidocr', 'rapidocr']);
     expect(rows.filter(row => within(row).queryByTestId('ocr-pending-continuation')).map(row => row.textContent)).toEqual([expect.stringContaining('Repetido en muestra nueva'), expect.stringContaining('Repetido en muestra nueva')]);

@@ -108,6 +108,21 @@ describe('FID06-v2 control · abstención y discrepancias', () => {
     expect(page.fields).toEqual([]);
     expect((page.pending ?? []).filter(row => /epsilon/i.test(row.fragment)).map(row => [row.engine, row.fragment])).toEqual([['tesseract', 'Epsilon 15 mg/L Control'], ['rapidocr', 'Epsilon 16 mg/L Control']]);
   });
+  it('documento mixto (pág. 1 aceptada, pág. 2 rechazada): Beta sigue enlazada, la pág. 1 lo declara y la pág. 2 exige revisar sus filas', () => {
+    const raw = RAW.pages[1]!;
+    const other = { ...raw.rapidocr, text: raw.rapidocr.text.replace('Epsilon 15 mg/L', 'Epsilon 16 mg/L') };
+    const pages = [read(RAW.pages[0]!), read(raw, other)];
+    const [p1, p2] = pages as [PageReading, PageReading];
+    const links = linkContinuations(pages);
+    expect([p1.decision.status, p2.decision.status]).toEqual(['accepted', 'rejected']);
+    expect(links).toEqual([expect.objectContaining({ label: 'beta', pages: [1, 2], imageSha256: [p1.imageSha256, p2.imageSha256], previousNotFound: false })]);
+    expect(confirmedText(p1, confirmedAll(p1), identityOf(p1), [], links)).toMatch(/^beta 4,2 mmol\/L \(continúa en pág\. 2\)$/m);
+    expect((p2.pending ?? []).filter(row => row.continuation || row.valueMissing).map(row => [row.engine, row.fragment])).toEqual([
+      ['tesseract', 'Beta (cont.) Repetido en muestra nueva'], ['tesseract', 'Gamma EE mg/dL'], ['rapidocr', 'Beta (cont.) Repetido en muestra nueva'], ['rapidocr', 'Gamma mg/dL']]);
+    expect(blockers(p2, [], identityOf(p2), reviewedAll(p2))).toContain('page_rejected:degraded');
+    expect(transcriptBlockers(p2, initialPendingReviews(p2), identityOf(p2))).toEqual(['pending_rows_unreviewed']);
+    expect(transcriptBlockers(p2, reviewedAll(p2), identityOf(p2))).toEqual([]);
+  });
   it('con una cifra discrepante en página aceptada, ese campo queda ilegible y sin valor y su fila no se duplica como pendiente', () => {
     const raw = RAW.pages[0]!;
     const other = { ...raw.rapidocr, text: raw.rapidocr.text.replace('Alpha 12,4', 'Alpha 12,9') };

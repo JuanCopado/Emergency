@@ -296,11 +296,13 @@ function PendingRows({ page, reviews, links, hasImage, onToggle }: { page: PageR
   const copy = useIntegrationCopy().ocr;
   const rows = page.pending ?? [];
   const tableLines = page.header.tableLines ?? [];
-  if (!rows.length && !tableLines.length) return null;
+  const accepted = page.decision.status === 'accepted';
+  // an accepted page whose rows all became fields has nothing to review here (its table header is only metadata)
+  if (!rows.length && (accepted || !tableLines.length)) return null;
   const linkOf = (label: string) => links.find(link => link.label === label && link.pages.includes(page.page));
   return <div className="mt-3 rounded-lg border border-border p-2" data-testid="ocr-pending-rows">
-    <p className="font-semibold">{copy.pendingTitle}</p>
-    <p className="text-xs text-muted">{copy.pendingHint}</p>
+    <p className="font-semibold">{accepted ? copy.pendingTitleAccepted : copy.pendingTitle}</p>
+    <p className="text-xs text-muted">{accepted ? copy.pendingHintAccepted : copy.pendingHint}</p>
     {tableLines.length > 0 && <p className="mt-1 text-xs text-muted" data-testid="ocr-table-header">{fillCopy(copy.tableHeader, { lines: tableLines.join(' · ') })}</p>}
     <ul className="mt-2 space-y-2">
       {rows.map((row, rowIndex) => {
