@@ -40,5 +40,18 @@ describe('C47 P3 · la alergia de la historia acompaña al plan conectado', () =
     expect(episodePlanFacts({...blank,workspaceText:'Sin alergias medicamentosas conocidas.'}).values.allergy).toBe('none');
   });
   // Residual pendiente de decisión SÍ/NO del propietario: el plan independiente (sin episodio) no lee alergias del texto libre del caso.
-  it.todo('plan independiente: «alergia a penicilina» en el texto del caso + allergy none + amoxicilina debería bloquear (decisión pendiente)');
+  // PREPARADO para la decisión de Juan (vía Work): sustituye al TODO solo si se aprueba la regla.
+  const PEN='CASO SINTÉTICO C47 · varón 52 a, NAC LID. Alergia a penicilina (exantema). Peso 78 kg, ClCr 95 mL/min.';
+  it('plan independiente: «alergia a penicilina» en el texto + allergy none + amoxicilina queda retenido', () => {
+    expect(nac({caseText:PEN,option:'amoxicillin'}).missing.join(' ')).toMatch(/documenta alergia.*penicilina/i);
+  });
+  it('plan independiente: la contradicción texto/selector también retiene doxiciclina hasta aclararla', () => {
+    expect(nac({caseText:PEN,option:'doxycycline'}).missing.join(' ')).toMatch(/documenta alergia/i);
+  });
+  it('plan independiente: una negación general escrita no retiene el plan', () => {
+    expect(nac({caseText:`${CASE} Sin alergias medicamentosas conocidas.`}).missing).toEqual([]);
+  });
+  it('plan independiente: sin mención de alergias en el texto no cambia el resultado', () => {
+    expect(nac({option:'amoxicillin'}).missing).toEqual([]);
+  });
 });

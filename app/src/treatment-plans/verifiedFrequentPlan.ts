@@ -6,6 +6,8 @@ import {frequentCatalog} from './frequentCatalog';
 import {utiBranchDefinition} from './scopeContext';
 import {loperamideJurisdictions,loperamideProductOptions,resolveLoperamide,type LoperamideJurisdiction} from './loperamideProfiles';
 import {copdNivAssessment,type NivState} from './copdNiv';
+import {episodePlanFacts} from './episodePlanFacts';
+import {emptyState} from '../clinical-note/integration/engine';
 export {evidence as frequentEvidence};
 export type FrequentContext={caseText:string;age:string;weight:string;scope:string;allergy:string;branch:string;option:string;spo2:string;pef:string;careSetting:string;ipratropium:string;crcl:string;egfr:string;support:string;antiemetic:string;steroid:string;antibiotic:string;purulence:string;nsaidSafe:string;triptanSafe:string;metoclopSafe:string;sex:string;glucose:string;glucoseUnit:string;swallow:string;glucagonSuitable:string;previousIM:string;elapsedIM:string;shock:string;redFlags:string;diarrheaRisk:string;nivGuideline:string;gasPh:string;gasCo2:string;gasCo2Unit:string;optimalTreatment:string;respRate:string;gcs:string;vomiting:string;airway:string;haemodynamic:string;arrest:string;nivFailure:string;expertTeam:string;jurisdiction:string;loperamideProduct:string;thiamineRisk:string;hypoDischarge:string;postGlucose:string;postGlucoseUnit:string;hypoRecovered:string;wernickeSuspected:string;thiamineProduct:string;wernickeReadiness:string;thiamineProductRef:string;maleProfile:string;urineCulture:string;tmpSafety:string;tmpProduct:string;reviewed:boolean;products:boolean;criteria:boolean};
 export const emptyFrequentContext:FrequentContext={caseText:'',age:'',weight:'',scope:'',allergy:'',branch:'',option:'',spo2:'',pef:'',careSetting:'',ipratropium:'',crcl:'',egfr:'',support:'',antiemetic:'',steroid:'',antibiotic:'',purulence:'',nsaidSafe:'',triptanSafe:'',metoclopSafe:'',sex:'',glucose:'',glucoseUnit:'',swallow:'',glucagonSuitable:'',previousIM:'',elapsedIM:'',shock:'',redFlags:'',diarrheaRisk:'',nivGuideline:'',gasPh:'',gasCo2:'',gasCo2Unit:'',optimalTreatment:'',respRate:'',gcs:'',vomiting:'',airway:'',haemodynamic:'',arrest:'',nivFailure:'',expertTeam:'',jurisdiction:'',loperamideProduct:'',thiamineRisk:'',hypoDischarge:'',postGlucose:'',postGlucoseUnit:'',hypoRecovered:'',wernickeSuspected:'',thiamineProduct:'',wernickeReadiness:'',thiamineProductRef:'',maleProfile:'',urineCulture:'',tmpSafety:'',tmpProduct:'',reviewed:false,products:false,criteria:false};
@@ -84,6 +86,8 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
  if(!c.caseText.trim())hold('treatments','Añadir caso sintético concreto.');if(age===null)hold('treatments','Edad adulta válida obligatoria.');
  if(c.scope!=='standard')hold('treatments','Confirmar alcance: adulto no gestante, sin AKI/diálisis/hepatopatía grave ni situación que requiera otra pauta.');
  if(c.allergy!=='none'&&key!=='anafilaxia-adulto')hold('treatments','Aclarar alergia a los fármacos seleccionados; si existe, elegir estrategia apta fuera de este candidato.');
+ // PREPARADO · PENDIENTE DE DECISIÓN (C47 TODO plan independiente): una alergia escrita en el texto del caso contradice «sin alergias».
+ if(c.allergy==='none'&&key!=='anafilaxia-adulto'&&writtenAllergy(c.caseText))hold('treatments',`El texto del caso documenta alergia («${writtenAllergy(c.caseText)}») y el selector indica «sin alergias»: aclarar antes de validar.`);
  if(key==='anafilaxia-adulto'&&!['none','present'].includes(c.allergy))hold('adrenaline-im','Revisar alergias/producto sin retrasar adrenalina IM, que no tiene contraindicación absoluta en anafilaxia.');
  if(!c.reviewed)hold('treatments','Falta revisión conjunta del caso y medicación previa.');if(!c.products)hold('treatments','Verificar productos exactos, preparaciones, vías y exposición diaria total.');if(!c.criteria)hold(['treatments','destination'],'Falta comprobar los criterios de esta patología.');
  if(!['anafilaxia-adulto','hipoglucemia-adulto','asma-adulto'].includes(key)&&c.redFlags!=='no')hold(['treatments','destination'],'Hay banderas rojas o están sin aclarar: no validar el perfil estable; reevaluar/escalar.');
@@ -288,4 +292,11 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
  if(['nac-no-grave','cistitis-no-complicada','pielonefritis-estable'].includes(key)){if(!['none','paracetamol'].includes(c.support))hold('paracetamol','Decidir tratamiento sintomático: no necesario o paracetamol apto.');if(c.support==='paracetamol')paracetamol();else if(c.support==='none')omit('symptomatic-treatment','Fármaco sintomático por dolor o fiebre','paracetamol');}
  warnings.push('Plan inicial y fases condicionadas; no administrar todas las alternativas ni confundir registro de revisión con prescripción/alta automática.');
  return {definition,lines,actions,blocks,missing:[...new Set(missing)],warnings,sources:[...new Set([...definition.sources,...actions.map(action=>action.source),...lines.flatMap(l=>l.sources)])],revision:evidence.revision,runtimeAllowed:false as const,scopeStatus:adultScopeOut?'FUERA_DE_ALCANCE_PLAN_ADULTO' as const:null,nivState,context:{...c}};
+}
+
+/** Alergia escrita en el texto del caso (misma lectura que la historia del episodio); una negación general no cuenta. */
+function writtenAllergy(caseText:string):string{
+ if(!caseText.trim())return '';
+ const facts=episodePlanFacts({episodeId:'standalone-plan',sourceRevision:1,workspaceText:caseText,integration:emptyState(),age:'',ageUnit:'years',therapyWeight:'',allergies:'',meds:''});
+ return facts.values.allergy==='none'?'':facts.allergies.trim();
 }
