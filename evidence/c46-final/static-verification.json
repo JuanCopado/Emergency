@@ -1,0 +1,11 @@
+{
+  "audited_sha": "61bae7d0b47278b9a78ec7d8414c3e1d4a0f1c22",
+  "base_sha": "8d2a23a54e36ff34c5157fe779c6c36d6d1aa9d3",
+  "prior_evidence_blob_hashes_verified": true,
+  "privacy_policy_identical": true,
+  "labelled_identifier_unchanged": true,
+  "canonical_catalogs_unchanged": true,
+  "orchestration_unchanged": true,
+  "runtime_allowed": false,
+  "production_changes_in_final_audit": false
+}

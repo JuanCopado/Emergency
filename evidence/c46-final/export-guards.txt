@@ -1,0 +1,11 @@
+test_missing_or_forged_review_blocks_all_writers (__main__.FinalExportAudit.test_missing_or_forged_review_blocks_all_writers) ... ok
+test_omitted_plan_cannot_export_legacy_treatment (__main__.FinalExportAudit.test_omitted_plan_cannot_export_legacy_treatment) ... ok
+test_positive_current_review_exports_real_payloads (__main__.FinalExportAudit.test_positive_current_review_exports_real_payloads) ... ok
+test_post_review_case_or_plan_edit_blocks_all_writers (__main__.FinalExportAudit.test_post_review_case_or_plan_edit_blocks_all_writers) ... ok
+test_provenance_age_and_sex_mismatch_block_all_writers (__main__.FinalExportAudit.test_provenance_age_and_sex_mismatch_block_all_writers) ... ok
+test_reloaded_source_url_blocks_all_writers (__main__.FinalExportAudit.test_reloaded_source_url_blocks_all_writers) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.421s
+
+OK

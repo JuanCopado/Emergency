@@ -1,0 +1,184 @@
+
+ RUN  v4.1.12 C:/Users/juanc/.codex/worktrees/c46-pr232-baseline/Emergency/app
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts (3 tests | 3 failed) 262ms
+   × withholds temporally ambiguous crcl before it enters a plan context 112ms
+   × withholds temporally ambiguous nihss before it enters a plan context 9ms
+   × withholds temporally ambiguous age before it enters a plan context 140ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous crcl before it enters a plan context
+AssertionError: expected '40' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"40"
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:12:37
+     10|  const episode=episodePlanFacts({integration:emptyState(),workspaceTex…
+     11|  const context=contextForPlan({[field]:'',caseText:''},episode);
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+       |                                     ^
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous crcl before it enters a plan context
+AssertionError: expected [] to include 'crcl'
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:13:33
+     11|  const context=contextForPlan({[field]:'',caseText:''},episode);
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+     13|  expect.soft(episode.conflicts).toContain(field);
+       |                                 ^
+     14|  expect.soft(context[field]).toBe('');
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous crcl before it enters a plan context
+AssertionError: expected '40' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ 40
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:14:30
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+       |                              ^
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous crcl before it enters a plan context
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous nihss before it enters a plan context
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous age before it enters a plan context
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:15:120
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+       |                                                                                                                        ^
+     16| });
+     17|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous nihss before it enters a plan context
+AssertionError: expected '5' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"5"
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:12:37
+     10|  const episode=episodePlanFacts({integration:emptyState(),workspaceTex…
+     11|  const context=contextForPlan({[field]:'',caseText:''},episode);
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+       |                                     ^
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous nihss before it enters a plan context
+AssertionError: expected [] to include 'nihss'
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:13:33
+     11|  const context=contextForPlan({[field]:'',caseText:''},episode);
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+     13|  expect.soft(episode.conflicts).toContain(field);
+       |                                 ^
+     14|  expect.soft(context[field]).toBe('');
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous nihss before it enters a plan context
+AssertionError: expected '5' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ 5
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:14:30
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+       |                              ^
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous age before it enters a plan context
+AssertionError: expected '52' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"52"
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:12:37
+     10|  const episode=episodePlanFacts({integration:emptyState(),workspaceTex…
+     11|  const context=contextForPlan({[field]:'',caseText:''},episode);
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+       |                                     ^
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous age before it enters a plan context
+AssertionError: expected [] to include 'age'
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:13:33
+     11|  const context=contextForPlan({[field]:'',caseText:''},episode);
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+     13|  expect.soft(episode.conflicts).toContain(field);
+       |                                 ^
+     14|  expect.soft(context[field]).toBe('');
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous age before it enters a plan context
+AssertionError: expected '52' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ 52
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:14:30
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+       |                              ^
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  16:14:53
+   Duration  2.36s (transform 627ms, setup 321ms, import 349ms, tests 262ms, environment 1.22s)
+
