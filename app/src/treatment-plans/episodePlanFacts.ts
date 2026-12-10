@@ -47,6 +47,23 @@ const RECON_TO_FIELDS:Partial<Record<ReconField,Field[]>>={weight:['weight'],age
 const none=/^(?:sin alergias(?: medicamentosas)?(?: conocidas)?|niega alergias(?: medicamentosas)?|sem alergias(?: medicamentosas)?(?: conhecidas)?|nega alergias(?: medicamentosas)?)[.!]?$/iu;
 
 const recent = /\b(?:previa|previo|anterior|habitual|basal|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo)\b/iu;
+// F3 (decisión del propietario 10/12/2026): «basal» solo descarta el hecho de su propia cláusula; los demás calificativos
+// de antigüedad conservan el descarte de la línea completa.
+const recentNotBasal = /\b(?:previa|previo|anterior|habitual|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo)\b/iu;
+const basalWord = /\bbasal\b/iu;
+/** Clauses of one item: «;», a comma not followed by a digit (decimal comma kept) and a full stop before a space or the end. */
+const clausesOf=(text:string)=>text.split(/;|,(?!\d)|\.(?=\s|$)/u);
+const escapeRe=(value:string)=>value.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&');
+/** Where a written value sits: only in non-«basal» clauses (current), only in «basal» ones (baseline), or both / nowhere
+ *  (ambiguous: never used, and the field is flagged instead of guessed). */
+function basalPlacement(clauses:string[],value:string):'current'|'baseline'|'ambiguous' {
+  const pattern=new RegExp(`(?<![\\d.,/])${escapeRe(value)}(?![\\d/]|[.,]\\d)`,'u');
+  const located=clauses.filter(clause=>pattern.test(clause));
+  const basal=located.filter(clause=>basalWord.test(clause)).length;
+  if(!located.length||basal&&basal<located.length)return 'ambiguous';
+  return basal?'baseline':'current';
+}
+const FACT_FIELDS:Record<string,Field[]>={bp:['sbp','dbp'],spo2:['spo2'],weight:['weight'],glu:['glucose','glucoseUnit']};
 const uncertain = /\b(?:posible|poss[ií]vel|desconocid[oa]|incertidumbre|pendiente|no consta|sin confirmar|n[aã]o confirmad[oa])\b/iu;
 const explicit = {
   nihss:/\bNIHSS\s*[:=]?\s*(\d{1,2})(?!\d|[.,]\d)/giu,
@@ -98,8 +115,12 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const allergies=[...new Set([source.allergies,...structuredAllergy].filter(Boolean))].join('\n');
   const meds=[...new Set([source.meds,...current.filter(item=>item.med&&item.med.status==='habitual').map(item=>item.text)].filter(Boolean))].join('\n');
 
+  const ambiguousBaseline=new Set<Field>();
   for(const item of current){
-    if(item.negated||recent.test(item.text)||uncertain.test(item.text))continue;
+    // F3: an item whose only age qualifier is «basal» is kept; only the facts of the «basal» clause are left out.
+    const basalOnly=basalWord.test(item.text)&&!recentNotBasal.test(item.text);
+    if(item.negated||(recent.test(item.text)&&!basalOnly)||uncertain.test(item.text))continue;
+    const clauses=basalOnly?clausesOf(item.text):[];
     if(note.referenceDate&&item.date&&item.date!==note.referenceDate)continue;
     const provenance={literal:item.raw||item.text,document:source.integration.docs.find(doc=>doc.id===item.docId)?.name??'Texto del episodio',date:item.date,time:item.time};
     if(/^\s*(?:edad|idade|paciente|doente|var[oó]n|hombre|homem|mujer|mulher)\b/iu.test(item.text)){
@@ -108,6 +129,11 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     }
     for(const fact of item.edited?[]:item.facts){
       if(replaced.has([item.key,fact.key].join('/'))||note.referenceDate&&fact.date&&fact.date!==note.referenceDate)continue;
+      if(basalOnly){
+        const placement=basalPlacement(clauses,fact.value);
+        if(placement==='ambiguous')(FACT_FIELDS[fact.key]??[]).forEach(key=>ambiguousBaseline.add(key));
+        if(placement!=='current')continue;
+      }
       const measured={...provenance,date:fact.date,time:fact.time};
       if(fact.key==='bp'&&/^\d{2,3}\/\d{2,3}$/u.test(fact.value)&&(fact.unit??fact.unitImplied)==='mmHg'){
         const [sbp='',dbp='']=fact.value.split('/');
@@ -126,7 +152,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     const subscript=/^\s*SpO₂\s*[:=]?\s*(\d{2,3})\s*%\s*\.?$/iu.exec(item.text);
     if(subscript?.[1])add('spo2',String(Number(subscript[1])),provenance);
     for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][]){
-      for(const match of item.text.matchAll(pattern)){
+      for(const match of (basalOnly?clauses.filter(clause=>!basalWord.test(clause)):[item.text]).flatMap(text=>[...text.matchAll(pattern)])){
         if(match[1])add(field,String(Number(match[1].replace(',','.'))),provenance);
       }
     }
@@ -196,6 +222,8 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
       for(const [pattern,keys] of uncertainFields)if(pattern.test(clause))keys.forEach(unavailable);
     }
   }
+  // F3: a value that cannot be placed inside or outside a «basal» clause stays ambiguous and visible, never guessed.
+  ambiguousBaseline.forEach(unavailable);
   if(allergyConflict)unavailable('allergy');
   if(note.flags.some(f=>f.code==='med_dose_discrepancy'&&current.some(i=>f.itemKeys.includes(i.key)&&/anticoagul|apixab|rivaroxab|heparin|warfarin/iu.test(i.text))))unavailable('recentAnticoagulant');
   if(conflicts.includes('glucoseUnit')||conflicts.includes('glucose')){
