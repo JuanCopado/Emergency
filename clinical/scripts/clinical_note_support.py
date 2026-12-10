@@ -71,7 +71,28 @@ def require_boolean(value, name):
         raise ValueError(f"{name} must be a boolean")
     return value
 
+# F2/F4 (C47): the structured fields added for canonical references and demographic provenance also enforce
+# maxLength, maxItems and pattern. Every other field keeps the approved, unchanged checks.
 STRICT_CONTRACT_PATHS = frozenset({"$.evidence_refs", "$.encounter.demographics_provenance"})
+
+
+def _strict_scope(path, inherited):
+    return inherited or path in STRICT_CONTRACT_PATHS
+
+
+def _strict_errors(item, spec, path, strict):
+    """maxItems / maxLength / pattern violations of `item`, only inside the strict F2/F4 fields."""
+    if not strict:
+        return []
+    messages = []
+    if isinstance(item, list) and len(item) > spec.get("maxItems", len(item)):
+        messages.append(f"maximum number of items is {spec['maxItems']}")
+    if isinstance(item, str) and len(item) > spec.get("maxLength", len(item)):
+        messages.append(f"maximum length is {spec['maxLength']}")
+    if isinstance(item, str) and "pattern" in spec and not re.fullmatch(spec["pattern"], item):
+        messages.append("value does not match the allowed format")
+    return [{"severity": "STOP", "code": "INVALID_CONTRACT", "path": path, "message": f"{path}: {message}"}
+            for message in messages]
 
 def validate_contract(value, definition=None):
     """Validate the keywords used by the local note schema without coercion.
@@ -95,9 +116,7 @@ def validate_contract(value, definition=None):
         }.get(kind, False)
 
     def visit(item, spec, path, strict=False):
-        # F2/F4 (C47): the structured fields added for canonical references and demographic provenance also enforce
-        # maxLength, maxItems and pattern. Every other field keeps the approved, unchanged checks.
-        strict = strict or path in STRICT_CONTRACT_PATHS
+        strict = _strict_scope(path, strict)
         if "$ref" in spec:
             spec = schema["$defs"][spec["$ref"].removeprefix("#/$defs/")]
         types = spec.get("type", [])
@@ -106,6 +125,7 @@ def validate_contract(value, definition=None):
         if types and not any(matches(item, kind) for kind in types):
             fail(path, "expected " + " or ".join(types))
             return
+        errors.extend(_strict_errors(item, spec, path, strict))
         if "const" in spec and item != spec["const"]:
             fail(path, "unsupported value")
         if "enum" in spec and item not in spec["enum"]:
@@ -121,16 +141,10 @@ def validate_contract(value, definition=None):
                 elif spec.get("additionalProperties") is False:
                     fail(f"{path}.{key}", "unknown field")
         elif isinstance(item, list):
-            if strict and "maxItems" in spec and len(item) > spec["maxItems"]:
-                fail(path, f"maximum number of items is {spec['maxItems']}")
             for index, child in enumerate(item):
                 visit(child, spec.get("items", {}), f"{path}[{index}]", strict)
         elif isinstance(item, str) and len(item) < spec.get("minLength", 0):
             fail(path, f"minimum length is {spec['minLength']}")
-        elif isinstance(item, str) and strict and "maxLength" in spec and len(item) > spec["maxLength"]:
-            fail(path, f"maximum length is {spec['maxLength']}")
-        elif isinstance(item, str) and strict and "pattern" in spec and not re.fullmatch(spec["pattern"], item):
-            fail(path, "value does not match the allowed format")
         elif type(item) in (int, float):
             if "minimum" in spec and item < spec["minimum"]:
                 fail(path, f"must be >= {spec['minimum']}")
