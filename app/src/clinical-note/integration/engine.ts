@@ -208,6 +208,15 @@ function dateFromMatch(match: RegExpMatchArray): string | null {
   }
   return null;
 }
+export function hasMultipleDates(text: string): boolean {
+  const dates = new Set<string>();
+  for (const match of text.matchAll(DATE_RE)) {
+    const date = dateFromMatch(match);
+    if (date) dates.add(date);
+    if (dates.size > 1) return true;
+  }
+  return false;
+}
 export function findDate(text: string): string | null {
   for (const match of text.matchAll(DATE_RE)) { const date = dateFromMatch(match); if (date) return date; }
   return null;
@@ -312,7 +321,7 @@ const DATE_TOKEN = '(\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4})';
 const COLLECTION_TOKEN = '(?:extraccion|extracao|colheita|colecta|sampled|collected|recogida)';
 type Ctx = { date: string | null; time: string | null; lang?: string | null };
 const VITAL_PATTERNS: { key: string; name: string; re: RegExp; unit: string | null }[] = [
-  { key: 'bp', name: 'TA', re: /(?<![\p{L}\p{N}])(?:ta|pa|tas?|bp)\s*[:=]?\s*(\d{2,3})\s*\/\s*(\d{2,3})(?:\s*(mmhg))?/giu, unit: 'mmHg' },
+  { key: 'bp', name: 'TA', re: /(?<![\p{L}\p{N}])(?:ta|pa|tas?|bp)\s*[:=]?\s*(\d{2,3})\s*\/\s*(\d{2,3})(?!\d)(?:\s*(mmhg|kpa|hpa|mpa|pa|cmh2o|mmh2o|mbar|bar|psi)(?![\p{L}\p{N}/]))?/giu, unit: 'mmHg' },
   { key: 'hr', name: 'FC', re: /(?<![\p{L}\p{N}])(?:fc|hr|frecuencia cardiaca|pulso)\s*[:=]?\s*(\d{2,3})(?:\s*(lpm|bpm|\/min))?/giu, unit: 'lpm' },
   { key: 'rr', name: 'FR', re: /(?<![\p{L}\p{N}])(?:fr|rr|frecuencia respiratoria)\s*[:=]?\s*(\d{1,2})(?:\s*(rpm|\/min|resp\/min))?/giu, unit: 'rpm' },
   { key: 'spo2', name: 'SpO2', re: /(?<![\p{L}\p{N}])(?:sat(?:uracion)?(?:\s*o2)?|spo2|sato2)\s*[:=]?\s*(\d{2,3})\s*(%)?/giu, unit: '%' },
@@ -338,7 +347,7 @@ function parseVitals(folded: string, ctx: Ctx): Fact[] {
   const writtenUnit = (key: string, raw: string | undefined): string | null => {
     if (!raw) return null;
     const unit = raw.toLowerCase();
-    return key === 'bp' ? 'mmHg' : key === 'temp' ? '°C' : unit === '/min' ? '/min' : unit;
+    return key === 'bp' && unit === 'mmhg' ? 'mmHg' : key === 'temp' ? '°C' : unit === '/min' ? '/min' : unit;
   };
   for (const pattern of VITAL_PATTERNS) {
     for (const match of folded.matchAll(pattern.re)) {
@@ -354,7 +363,11 @@ function parseVitals(folded: string, ctx: Ctx): Fact[] {
       const value = pattern.key === 'bp' ? `${match[1]}/${match[2]}` : (match[1] ?? '');
       const unitRaw = pattern.key === 'bp' ? match[3] : pattern.key === 'temp' ? undefined : match[2];
       const written = writtenUnit(pattern.key, unitRaw);
-      facts.push({ kind: 'vital', key: pattern.key, name: pattern.name, value, unit: written, unitImplied: written ? null : impliedUnit(pattern.key),
+      // Only imply mmHg at a measurement boundary. Preserve an uncertain suffix in the literal.
+      const tail = pattern.key === 'bp' && !written ? folded.slice(match.index! + match[0].length).trimStart() : '';
+      const ambiguousBPUnit = pattern.key === 'bp' && !written && tail !== '' &&
+        !/^(?:[,;.!?](?!\d)|\(\s*\d{4}-\d\d-\d\d\)|(?:basal|actual|hoy|hoje|today)\b)/u.test(tail);
+      facts.push({ kind: 'vital', key: pattern.key, name: pattern.name, value, unit: written, unitImplied: written || ambiguousBPUnit ? null : impliedUnit(pattern.key),
         numeric: pattern.key === 'bp' ? null : toNumber(value), date: ctx.date, time: ctx.time, ...base });
     }
   }

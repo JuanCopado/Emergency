@@ -14,22 +14,50 @@ function clauseReadings(clause: string): string[] {
   return readings;
 }
 
+// Read qualifiers and alternatives as vetoes only. They never supply a value to fill.
+export function demographicDoubts(clause: string): Set<'age' | 'sex'> {
+  const blocked = new Set<'age' | 'sex'>();
+  const lead = findDemographics(clause);
+  const uncertain = /^(?:(?:no|não|nao|sin|sem)\s+(?:confirmad[oa]|confirmar|confirmação)|unconfirmed|uncertain|dudos[oa]|duvidos[oa])\b/iu;
+  for (const match of clause.matchAll(/\b(edad|idade|age|sexo|sex)\b\s*[:(]?\s*/giu)) {
+    if (uncertain.test(clause.slice(match.index! + match[0].length))) blocked.add(/^(?:sexo|sex)$/iu.test(match[1]!) ? 'sex' : 'age');
+  }
+  if (!lead) return blocked;
+  const tail = clause.slice(lead.leadEnd);
+  if (uncertain.test(tail.replace(/^[\s(,]*/u,''))) {
+    if (lead.age) blocked.add('age');
+    if (lead.sex) blocked.add('sex');
+  }
+  for (const part of tail.split(/\b(?:o|u|ou|or|y|e|and)\b|\//iu).slice(1)) {
+    const next = part.trim();
+    const other = findDemographics(next);
+    const age = other?.age ?? (lead.age ? findDemographics('edad '+next.replace(/^(?:de|com)\s+/iu,''))?.age : null);
+    if (age && lead.age && age.value !== lead.age.value) blocked.add('age');
+    if (other?.sex && lead.sex && other.sex.value !== lead.sex.value) blocked.add('sex');
+  }
+  return blocked;
+}
+
 /** Every explicit age/sex written at the start of any sentence or clause of the current documents, or right after a
  *  colon: only to detect a discordant value that the item-level demographics (start of a fragment) would not see.
- *  Never used to fill. */
-function writtenValues(state: IntegrationState): { ages: Set<number>; sexes: Set<string> } {
+ *  Never used to fill. Qualifiers and alternatives are collected as vetoes (Codex C46/C47). */
+function writtenValues(state: IntegrationState, note: IntegratedNote): { ages: Set<number>; sexes: Set<string>; doubtful: Set<'age' | 'sex'> } {
   const ages = new Set<number>(); const sexes = new Set<string>();
-  for (const doc of state.docs) {
+  const doubtful = new Set<'age' | 'sex'>();
+  for (const doc of [...state.docs, ...note.items.filter(item => item.edited).map(item => ({scope:item.scope,text:item.text}))]) {
     if (doc.scope !== 'current') continue;
+    // Check the complete sentence as well: a trailing qualifier can follow a comma.
+    for (const sentence of doc.text.split(/[.;\n]/u)) demographicDoubts(sentence.trim()).forEach(field => doubtful.add(field));
     for (const clause of doc.text.split(/(?<=[.;\n])\s*|,\s*/u)) {
       for (const reading of clauseReadings(clause)) {
+        demographicDoubts(reading).forEach(field => doubtful.add(field));
         const found = findDemographics(reading);
         if (found?.age) ages.add(found.age.value);
         if (found?.sex) sexes.add(found.sex.value);
       }
     }
   }
-  return { ages, sexes };
+  return { ages, sexes, doubtful };
 }
 
 export type DemographicProvenance<V> = { value: V; quote: string; source: string };
@@ -47,7 +75,7 @@ export function demographicFill(note: IntegratedNote, state: IntegrationState, c
   const ages: Candidate<number>[] = [];
   const sexes: Candidate<'male' | 'female'>[] = [];
   for (const item of note.items) {
-    if (!item.demographics || item.scope !== 'current' || item.superseded || item.resolved || item.uncertain || item.negated) continue;
+    if (!item.demographics || item.edited || item.scope !== 'current' || item.superseded || item.resolved || item.uncertain || item.negated) continue;
     const doc = state.docs.find(candidate => candidate.id === item.docId);
     const source = doc?.name ?? item.docId;
     const quoteOf = (start: number, end: number) => (doc?.text.slice(start, end) ?? '').trim();
@@ -56,10 +84,10 @@ export function demographicFill(note: IntegratedNote, state: IntegrationState, c
     if (sex) sexes.push({ value: sex.value, quote: quoteOf(sex.start, sex.end) || sex.raw, source });
   }
   const conflicts: DemographicFill['conflicts'] = [];
-  const written = writtenValues(state);
+  const written = writtenValues(state, note);
   const unique = <V>(field: 'age' | 'sex', list: Candidate<V>[]): Candidate<V> | null => {
     const values = new Set<unknown>([...list.map(entry => entry.value), ...(field === 'age' ? written.ages : written.sexes)]);
-    if (values.size > 1) { conflicts.push(field); return null; }
+    if (written.doubtful.has(field) || values.size > 1) { conflicts.push(field); return null; }
     return list[0] ?? null;
   };
   const age = unique('age', ages);

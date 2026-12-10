@@ -90,6 +90,16 @@ class C47ClientContentIsNeverPrintedAsReference(unittest.TestCase):
     """C47: identifiers follow the contract (catalog key format, length) and malformed client content never reaches
     the reference section. Datos ficticios."""
 
+    def test_review_digest_accepts_rejected_and_valid_refs_together(self):
+        # C47 cierre: the C46 source binding (Codex) sorts the resolved snapshot; a rejected ref (catalog/id None)
+        # next to a valid one raised TypeError before the integration fix.
+        from therapeutic_plan_workflow import context_digest
+        note = new_note()
+        note["evidence_refs"] = [{"catalog": "frequent", "id": "atsAbx"}, {"catalog": "frequent", "id": "https://evil.example/x"}]
+        digest = context_digest(note)
+        self.assertRegex(digest, r"^[0-9a-f]{64}$")
+        self.assertEqual(digest, context_digest(json.loads(json.dumps(note))))
+
     def test_schema_pattern_is_the_resolver_pattern_and_admits_every_catalog_key(self):
         from canonical_references import ID_PATTERN
         from clinical_note_support import SCHEMA_PATH
