@@ -34,6 +34,13 @@ export type SourceDoc = {
   scanned: boolean; pages: number | null;
   /** Text produced by OCR: its identifiers are never trusted without the clinician's confirmation. */
   ocr?: boolean;
+  /** C47 FID06-v2: provenance of an OCR document (pages, image hashes, cross-page links, rows reviewed on the image). Never a value. */
+  ocrEvidence?: OcrEvidence;
+};
+export type OcrEvidence = {
+  pages: { page: number; imageSha256: string }[];
+  links: { label: string; pages: number[]; imageSha256: string[]; fragments: { page: number; engine: string; fragment: string }[]; previousNotFound: boolean }[];
+  reviewedRows: { page: number; imageSha256: string; engine: string; version: string; row: number; fragment: string; continuation: boolean; valueMissing: boolean; reviewer: string | null; reviewedAt: string | null }[];
 };
 
 export type Fact = {

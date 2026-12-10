@@ -1,4 +1,5 @@
 import type {PlanFactReceipt} from '../treatment-plans/episodePlanFacts';
+import type { OcrSession } from './ocr/session';
 import { parsePatientWeight } from '../lib/patientWeight';
 import type {EpisodePlanSlot,EpisodePlanReview} from '../treatment-plans/episodePatient';
 import {synchronizeEpisodePlanDocuments,type EpisodePlanDocuments} from '../treatment-plans/episodePlanDocuments';
@@ -82,6 +83,8 @@ export type Draft = {
   // Work 07/12: the history version a discharge report was taken from (null for a report written by hand).
   hcReport: { version: string; hash: string; text: string; addendum?: HcReportAddendum | null } | null;
   ocrOriginals: Record<string, OcrOriginal>;
+  /** C47 FID06-v2 · B1: OCR reading still under review (pages not yet applied, their images and reviews). */
+  ocrSession: OcrSession | null;
 };
 let sequence = 0;
 function emptyDraft(): Draft {
@@ -100,7 +103,7 @@ function emptyDraft(): Draft {
     therapyConfirmations:{individualized:false,medication_safety_reviewed:false},therapyEditing:false,therapyIncludePrevious:false,
     reassessments:[],
     workspaceText:'',workspaceSource:null,workspaceSections:null,workspaceFinal:'',workspaceFinalOrigin:null,workspaceFinalEdited:false,workspaceUndo:null,workspacePlanTransfer:null,workspaceCollectionsUndo:null,
-    integration:emptyIntegration(),hcLibre:emptyHcLibreSlot(),hcReport:null,integratedCollectionSnapshot:{},integratedTransferUndo:null,ocrOriginals:{},
+    integration:emptyIntegration(),hcLibre:emptyHcLibreSlot(),hcReport:null,integratedCollectionSnapshot:{},integratedTransferUndo:null,ocrOriginals:{},ocrSession:null,
   };
 }
 function hasContent(draft: Draft) {
