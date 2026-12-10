@@ -38,7 +38,7 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
   const weight=number(c.weight,1,500),crcl=number(c.crcl,0,300),sbp=number(c.sbp,20,300),spo2=number(c.spo2,1,100);
   const initial:string[]=[],monitoring:string[]=[],destination:string[]=[];
   const add=(line:AcuteLine)=>lines.push(line);
-  if(!c.caseText.trim())hold('*','Añade el caso sintético que se está revisando.');
+  if(!c.caseText.trim())hold('treatments','Añade el caso sintético que se está revisando.');
   if(c.scope!=='standard')hold('treatments','Confirmar adulto no gestante, sin diálisis, lesión renal aguda ni insuficiencia hepática grave. Estos contextos requieren una pauta individual fuera de este candidato.');
   if(c.allergy!=='none')hold('treatments','Revisar alergias antes de utilizar estas pautas: una alergia presente o sin aclarar no tiene una sustitución automática.');
   if(sbp===null)hold(['noradrenaline','vasopressin','dobutamine','nitroglycerin','crystalloid'],'Falta una presión sistólica válida, en mmHg.');

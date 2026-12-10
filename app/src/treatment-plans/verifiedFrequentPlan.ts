@@ -3,6 +3,7 @@ import type {PlanAction} from './planAction';
 import {frequentAssessment} from './frequentAssessment';
 import evidence from './frequentEvidence.json';
 import {frequentCatalog} from './frequentCatalog';
+import {utiBranchDefinition} from './scopeContext';
 import {loperamideJurisdictions,loperamideProductOptions,resolveLoperamide,type LoperamideJurisdiction} from './loperamideProfiles';
 import {copdNivAssessment,type NivState} from './copdNiv';
 export {evidence as frequentEvidence};
@@ -74,12 +75,13 @@ export function frequentFields(key:string,c:FrequentContext):PlanField[]{
 }
 const num=(s:string,min=0,max=10000)=>/^\d+(?:[.,]\d+)?$/.test(s.trim())&&Number.isFinite(Number(s.replace(',','.')))&&Number(s.replace(',','.'))>=min&&Number(s.replace(',','.'))<=max?Number(s.replace(',','.')):null;
 export function verifiedFrequentPlan(key:string,c:FrequentContext){
- const definition=frequentCatalog.find(d=>d.key===key);if(!definition)throw new Error('Unknown condition');
+ const catalogDefinition=frequentCatalog.find(d=>d.key===key);if(!catalogDefinition)throw new Error('Unknown condition');
+ const definition=utiBranchDefinition(key,c.sex,catalogDefinition,c.maleProfile);
  const {missing,blocks,hold}=actionChecks();
  const warnings:string[]=[],lines:FrequentLine[]=[];
  const rawAge=num(c.age,0,120),adultScopeOut=key==='gastroenteritis-adulto'&&rawAge!==null&&rawAge<18;
  const age=num(c.age,18,120),weight=num(c.weight,1,500),crcl=num(c.crcl,0,300),egfr=num(c.egfr,0,300);
- if(!c.caseText.trim())hold('*','Añadir caso sintético concreto.');if(age===null)hold('treatments','Edad adulta válida obligatoria.');
+ if(!c.caseText.trim())hold('treatments','Añadir caso sintético concreto.');if(age===null)hold('treatments','Edad adulta válida obligatoria.');
  if(c.scope!=='standard')hold('treatments','Confirmar alcance: adulto no gestante, sin AKI/diálisis/hepatopatía grave ni situación que requiera otra pauta.');
  if(c.allergy!=='none'&&key!=='anafilaxia-adulto')hold('treatments','Aclarar alergia a los fármacos seleccionados; si existe, elegir estrategia apta fuera de este candidato.');
  if(key==='anafilaxia-adulto'&&!['none','present'].includes(c.allergy))hold('adrenaline-im','Revisar alergias/producto sin retrasar adrenalina IM, que no tiene contraindicación absoluta en anafilaxia.');

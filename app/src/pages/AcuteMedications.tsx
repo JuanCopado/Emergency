@@ -18,7 +18,7 @@ type Field = {key:string; label:string; kind:'number'|'boolean'|'choice'; intege
 type Regimen = {administration?:string; model?:string; dose?:number|null; maximum?:{value:number}|null;id:string; label:string; group:string; group_label:string; drug:string; route:string|null; dose_unit:string|null; fields:Field[]; source:{module?:string;body:string; preamble:string; contract_review?:{body:string}}; limitations:string[]};
 type Catalog = {source_revision:string; regimens:Regimen[]};
 type Result = Record<string, unknown>;
-type Report = {snapshot:Result; sections:[string,string[]][]};
+type Report = {snapshot:Result; sections:[string,string[]][]; running_header?:string};
 type Outcome = {blocked:boolean; alerts:{code:string;message:string}[]; result?:Result; report?:Report};
 const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/, '');
 async function post<T,>(path:string, body:unknown):Promise<T> {
@@ -141,6 +141,12 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     {name:tr('Datos del caso','Dados do caso'),fields:visible.filter(f=>f.kind==='number'||['population','route'].includes(f.key))},
     {name:tr('Comprobaciones de seguridad','Verificações de segurança'),fields:visible.filter(f=>f.kind!=='number'&&!['population','route'].includes(f.key))}
   ]:[{name:'',fields:visible}];
+  // The backend report is the canonical mixed ES/EN original and persists its own language notice, so preview, print and JSON/PDF/DOCX stay identical; this UI-language label sits beside the warnings only.
+  const sourceNote=(i18n.resolvedLanguage??'').startsWith('en')
+    ?'SOURCE-FORMAT REPORT · headings in Spanish, clinical content in the English original. Clinical translation pending; exports reproduce this report unchanged.'
+    :pt?'TRADUÇÃO CLÍNICA PENDENTE · relatório canónico no formato da fonte: conteúdo clínico no original em inglês. Não é uma tradução; as exportações reproduzem este relatório sem alterações.'
+    :'TRADUCCIÓN CLÍNICA PENDIENTE · informe canónico en el formato de la fuente: contenido clínico en su original en inglés. No es una traducción; las exportaciones reproducen este informe sin cambios.';
+  const sourceLabel=<p role="note" className="text-sm font-semibold text-warn" data-translation-status="source-original">{sourceNote}</p>;
   const reportContent = outcome?.report?.sections.map(([heading,paragraphs],i) => <section key={i}><h3 className="font-bold mt-4">{heading}</h3>{paragraphs.map((text,j) => {
     const isDoseUnit = text.startsWith('dose_unit:') && paragraphs[j - 1]?.startsWith('dose:');
     if (isDoseUnit) return null;
@@ -195,7 +201,10 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
         <p>{regimen.id==='anaphylaxis-refractory'?tr('Precisa equipo experto y concentración verificada antes del cálculo.','Requer equipa especializada e concentração verificada antes do cálculo.'):pt?administrationPT[regimen.administration as keyof typeof administrationPT]??'Consultar o esquema completo.':regimen.administration}</p>
       </aside>}
       <CountryReferences key={regimen.id} drug={regimen.drug} />
-      <section className="card p-4" aria-label={ui("Fuente y precauciones")}><h2 className="font-bold">{[regimen.drug, regimen.route, regimen.dose_unit].map(v=>v&&acuteLabel(v)).filter(Boolean).join(' · ')}</h2><ul>{regimen.limitations.filter(t=>!guided||regimen.id==="status-fosphenytoin"||!t.startsWith("PE significa")).map(t => <li key={t}>{acuteLabel(t)}</li>)}</ul><details><summary>{ui("Fuente canónica completa y advertencias")}</summary><p className="whitespace-pre-wrap">{regimen.source.preamble}</p><p className="whitespace-pre-wrap">{regimen.source.body}</p>{regimen.source.contract_review && <><h3 className="font-bold mt-4">{ui("Revisión de esta pauta y alcance de la aceptación")}</h3><p className="whitespace-pre-wrap">{regimen.source.contract_review.body}</p></>}</details></section>
+      <section className="card p-4" aria-label={ui("Fuente y precauciones")}><h2 className="font-bold">{[regimen.drug, regimen.route, regimen.dose_unit].map(v=>v&&acuteLabel(v)).filter(Boolean).join(' · ')}</h2><ul>{regimen.limitations.filter(t=>!guided||regimen.id==="status-fosphenytoin"||!t.startsWith("PE significa")).map(t => <li key={t}>{acuteLabel(t)}</li>)}</ul><details><summary>{ui("Fuente canónica completa y advertencias")}</summary>{(()=>{const original=<><p className="whitespace-pre-wrap">{regimen.source.preamble}</p><p className="whitespace-pre-wrap">{regimen.source.body}</p>{regimen.source.contract_review && <><h3 className="font-bold mt-4">{ui("Revisión de esta pauta y alcance de la aceptación")}</h3><p className="whitespace-pre-wrap">{regimen.source.contract_review.body}</p></>}</>;
+        // The canonical source is the English original: outside English it is flagged and opened only on request, never shown as a translation.
+        return (i18n.resolvedLanguage??'').startsWith('en')?<div lang="en">{original}</div>:<div data-translation-status="pending"><p role="note" className="font-semibold text-warn">TRADUCCIÓN CLÍNICA PENDIENTE · la fuente canónica de esta pauta solo existe en su original en inglés{regimen.source.module?` (módulo ${regimen.source.module})`:''}. No se muestra como traducción.</p>
+          <details lang="en" data-original-source><summary className="cursor-pointer underline">Consultar el original en inglés (voluntario)</summary>{original}</details></div>;})()}</details></section>
       <details key={regimen.id} open={!guided||embedded||undefined}>
       <summary hidden={!guided||embedded} className="cursor-pointer font-semibold p-3">{tr('Comprobar caso individual y calcular','Verificar caso individual e calcular')}</summary>
       <form onSubmit={calculate} className="card p-4 space-y-3" data-testid="acute-form" data-selected-regimen={regimen.id} aria-label={ui("Datos farmacológicos")}>
@@ -239,12 +248,13 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
           </>;
         })()}
         {outcome.result.result_kind !== 'decision_support' && Array.isArray(outcome.result.next_actions) && outcome.result.next_actions.length > 0 && <div><h3 className="font-bold">{ui("Siguientes pasos")}</h3><div className="whitespace-pre-wrap">{display(outcome.result.next_actions)}</div></div>}
+        {sourceLabel}
         <div className="whitespace-pre-wrap" data-testid="acute-warnings">{display(outcome.result.monitoring_and_warnings)}</div>
         <label className="block"><input type="checkbox" checked={confirmed} onChange={e => {revision.current++; setConfirmed(e.target.checked); setBusy(false);}} />{ui("Confirmo haber revisado el resultado completo, sus límites y advertencias")}</label>
         <div data-testid="acute-export" className="flex flex-wrap gap-2">{(['json','pdf','docx'] as const).map(f => <button key={f} className="btn-ghost" disabled={!confirmed || busy} onClick={() => download(f)}>{ui("Exportar")} {f.toUpperCase()}</button>)}<button className="btn-ghost" disabled={!confirmed} onClick={() => window.print()}>{ui("Imprimir resultado")}</button></div>
         <details><summary>{ui("Contenido íntegro de la exportación")}</summary><div data-testid="acute-export-content">{reportContent}</div></details>
       </>}
     </section>}
-    {confirmed && outcome?.report && createPortal(<article className="acute-print-sheet" aria-hidden="true">{reportContent}</article>, document.body)}
+    {confirmed && outcome?.report && createPortal(<article className="acute-print-sheet" aria-hidden="true"><table className="acute-print-frame"><thead><tr><td data-print-running-notice>{outcome.report.running_header}</td></tr></thead><tbody><tr><td data-print-body>{reportContent}</td></tr></tbody></table></article>, document.body)}
   </div>;
 }

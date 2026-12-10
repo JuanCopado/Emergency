@@ -262,6 +262,207 @@ def _lines(value, prefix=''):
     return [prefix + ': ' + (value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, allow_nan=False))]
 
 
+# Persisted in every report so the preview, print, JSON, PDF and DOCX carry the same language status; a label is not a translation.
+REPORT_LANGUAGE_NOTICE = ('IDIOMA · LANGUAGE: original mixto ES/EN — encabezados en español, contenido clínico en el original inglés. '
+                          'TRADUCCIÓN CLÍNICA PENDIENTE; no es una traducción. · Mixed ES/EN original: Spanish headings, clinical content '
+                          'in the English source. CLINICAL TRANSLATION PENDING; not a translation.')
+
+
+REPORT_RUNNING_HEADER = 'BORRADOR NO VALIDADO · Farmacología aguda · CLINICALLY_PENDING · no es una orden médica'
+
+_CAPABILITY_LABELS = {'dose_and_time': 'dosis y tiempo', 'product_withdrawal': 'volumen a retirar del producto',
+                      'pump_setting': 'velocidad de bomba', 'specialist_escalation': 'escalada especializada',
+                      'anaesthetic_regimen': 'pauta anestésica'}
+
+_RESULT_LABELS = {
+    'calculation': [('indication', 'Indicación'), ('drug', 'Fármaco'), ('route', 'Vía'), ('dose', 'Dosis'),
+                    ('components', 'Componentes y secuencia (no intercambiables)'),
+                    ('correction_ceiling_mmol_l', 'Límite acumulado de corrección de Na (mmol/L; no objetivo)'),
+                    ('concentration', 'Concentración y función'), ('withdrawal_ml', 'Volumen extraído del producto (mL)'),
+                    ('administration_volume_ml', 'Volumen de administración (mL)'), ('pump_ml_h', 'Velocidad de bomba (mL/h)'),
+                    ('duration_min', 'Duración (min)'), ('amount_per_hour', 'Cantidad por hora'), ('maximum', 'Máximo'),
+                    ('preparation', 'Preparación / dilución'), ('compatibility', 'Compatibilidad'), ('stability', 'Estabilidad'),
+                    ('administration', 'Administración')],
+    'decision_support': [('indication', 'Situación evaluada'), ('drug', 'Fármaco'), ('route', 'Vía'),
+                         ('decision_support', 'Orientación clínica')],
+}
+_REVIEW_LABELS = {'CLINICAL_REVIEW_REQUIRED': 'requiere revisión clínica', 'OWNER_VALIDATED_2026_11_16': 'validación del propietario registrada 16/11/2026, condicionada a los datos y controles de este caso'}
+_ROLE_LABELS = {'stock': 'producto (no dilución final)', 'final': 'concentración final'}
+_DECISION_LABELS = {'stage': 'Fase', 'refractory_status_supported_by_entered_state': 'Estatus refractario coherente con los datos introducidos',
+                    'priority': 'Prioridad', 'current_state': 'Situación actual', 'previous_second_line_agent': 'Segunda línea ya administrada',
+                    'resource_gaps': 'Carencias de recursos declaradas', 'anaesthetic_treatment_authorized': 'Tratamiento anestésico autorizado por este flujo'}
+_DECISION_VALUES = {'refractory_status': 'estatus refractario', 'persistent_impaired_consciousness_requires_eeg': 'alteración de conciencia persistente: requiere EEG',
+                    'urgent': 'urgente'}
+
+
+def _number(value):
+    """Exact value, without a spurious trailing .0; never rounded."""
+    if isinstance(value, bool):
+        return 'Sí' if value else 'No'
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
+
+
+def _decision_lines(value, row):
+    """Structured decision support in clinical words; unknown keys keep their literal name rather than being dropped."""
+    options = {}
+    for f in row.get('fields', []):
+        options.update(f.get('option_labels') or {})
+    def word(v):
+        if isinstance(v, list):
+            return ', '.join(word(x) for x in v) if v else 'ninguna'
+        if isinstance(v, str):
+            return str(_DECISION_VALUES.get(v, options.get(v, v)))
+        return _number(v)
+    return [f'{_DECISION_LABELS.get(k, k)}: {word(v)}' for k, v in value.items()]
+
+
+def _value(key, value, result):
+    if key == 'dose':
+        return f"{_number(value)} {result.get('dose_unit') or ''}".strip()
+    if key == 'amount_per_hour':
+        return f"{_number(value)} {result.get('amount_per_hour_unit') or ''}".strip()
+    if isinstance(value, dict) and 'value' in value and 'unit' in value:
+        role = _ROLE_LABELS.get(value.get('role'), value.get('role'))
+        rest = [f'{k}: {_number(v)}' for k, v in value.items() if k not in ('value', 'unit', 'role') and v is not None]
+        return ' · '.join([f"{_number(value['value'])} {value['unit']}", *([role] if role else []), *rest])
+    if isinstance(value, dict):
+        return ' · '.join(f'{k}: {_number(v)}' for k, v in value.items() if v is not None)
+    if isinstance(value, list):
+        return '\n'.join(_value(key, v, result) for v in value)
+    return _number(value)
+
+
+def _prose_paragraphs(text):
+    """Split source prose at top-level bullets so long sources flow across A4 pages; text is unchanged."""
+    parts, current = [], []
+    for line in text.split('\n'):
+        if line.startswith('• ') and current:
+            parts.append('\n'.join(current))
+            current = []
+        current.append(line)
+    if current:
+        parts.append('\n'.join(current))
+    return [p for p in parts if p.strip()] or [text]
+
+
+def _empty(value):
+    return value is None or value == [] or value == {} or value == ''
+
+
+def _report_status(result, evidence):
+    status = ['BORRADOR NO VALIDADO · No es una orden médica: el profesional verifica cada dato y decide.',
+              f"Estado clínico: {result.get('clinical_status', 'CLINICALLY_PENDING')} · revisión: "
+              f"{_REVIEW_LABELS.get(result.get('review_status'), result.get('review_status'))}.",
+              'La validación funcional no constituye validación clínica prospectiva.',
+              REPORT_LANGUAGE_NOTICE]
+    if evidence.get('status'):
+        status.append(f"Estado de la evidencia de la fuente: {evidence['status']} (cotejo de la referencia). "
+                      'No equivale a aprobación de este cálculo ni del uso en este caso.')
+    return status
+
+
+def _report_case(row, inputs, result):
+    fields_by_key = {f['key']: f for f in row.get('fields', [])}
+
+    def shown(k, v):
+        options = (fields_by_key.get(k) or {}).get('option_labels') or {}
+        return str(options.get(v, v)) if isinstance(v, str) else _number(v)
+    case = ['Pauta seleccionada: ' + ' · '.join(str(result[k]) for k in ('indication', 'drug', 'route') if not _empty(result.get(k)))]
+    case += [f"{(fields_by_key.get(k) or {}).get('label', k)}: {shown(k, v)}" for k, v in inputs.items() if not _empty(v)]
+    return case
+
+
+def _report_outcome(row, result, fields):
+    outcome = []
+    for k, label in fields:
+        v = result.get(k)
+        if _empty(v):
+            continue
+        if k == 'decision_support' and isinstance(v, dict):
+            outcome += _decision_lines(v, row)
+        else:
+            outcome.append(f'{label}: {_value(k, v, result)}')
+    # Explicit scope of this output (C33): what the flow did and did not calculate is printed, never implied.
+    if isinstance(result.get('treatment_calculated'), bool):
+        outcome.append(f"Tratamiento calculado por este flujo: {_number(result['treatment_calculated'])}")
+    if isinstance(result.get('capabilities'), dict) and result['capabilities']:
+        outcome.append('Alcance de esta salida: ' + ' · '.join(
+            f"{_CAPABILITY_LABELS.get(k, k.replace('_', ' '))}: {_number(v)}" for k, v in result['capabilities'].items()))
+    return outcome
+
+
+def _report_sources(source, evidence):
+    refs = []
+    if evidence.get('primary_source'):
+        parts = []
+        for x in (evidence['primary_source'], evidence.get('stored_version'), evidence.get('primary_source_url')):
+            if x and str(x) not in parts:  # a version identical to the source name is not repeated
+                parts.append(str(x))
+        refs.append(' · '.join(parts))
+    if evidence.get('last_checked'):
+        refs.append(f"Última comprobación de la fuente: {evidence['last_checked']}")
+    if source.get('module'):
+        refs.append(f"Módulo canónico: {source['module']} ({source.get('path', '')})".replace(' ()', ''))
+    local = source.get('localization') or {}
+    local_bits = [str(local[k]) for k in ('status', 'product_strength', 'source') if local.get(k)]
+    if local_bits:
+        refs.append('Adaptación local: ' + ' · '.join(local_bits))
+    return refs
+
+
+def _report_audit(row, source, source_revision, snapshot):
+    fingerprint = hashlib.sha256(json.dumps(snapshot, ensure_ascii=False, sort_keys=True, allow_nan=False).encode('utf-8')).hexdigest()
+    audit = [f"Identificador de pauta: {row['id']}", f'Revisión de la fuente: {source_revision}',
+             f'Huella SHA-256 del registro íntegro (entradas, resultado y fuente): {fingerprint}',
+             'El registro íntegro, con todos los campos internos y la evidencia completa, está en la exportación JSON.',
+             'El cuerpo de la fuente canónica es el texto de «Vigilancia y advertencias»; no se repite aquí.']
+    if source.get('preamble'):
+        audit.append('Preámbulo de la fuente (original en inglés):\n' + _report_prose(source['preamble']))
+    review = source.get('contract_review') or {}
+    if review.get('body'):
+        audit.append(f"Revisión de la pauta y alcance de la aceptación: {review['path']} · SHA-256 {review['sha256']}. "
+                     'Texto íntegro (original en inglés) en la exportación JSON; no se reproduce en este informe.')
+    return audit
+
+
+def _human_report(row, inputs, result, source_revision, snapshot):
+    """Human clinical document plus an audit annex: no null fields, no technical keys and no duplicated source block.
+
+    The full snapshot (inputs, result and source with every field) is unchanged in the JSON export; doses, units, guards
+    and the calculated result are only rendered, never altered. monitoring_and_warnings is the source body, so the body is
+    printed once and the annex points to it instead of repeating it.
+    """
+    kind = result.get('result_kind') or 'calculation'
+    decision = kind == 'decision_support'
+    source = result.get('source') or {}
+    evidence = source.get('evidence') or {}
+    heading = 'Farmacología aguda — apoyo de decisión' if decision else 'Farmacología aguda — cálculo condicionado'
+    status = _report_status(result, evidence)
+    case = _report_case(row, inputs, result)
+    fields = [(k, l) for k, l in _RESULT_LABELS[kind] if not (k == 'correction_ceiling_mmol_l' and not row.get('sodium_correction'))]
+    outcome = _report_outcome(row, result, fields)
+    # A decision-support flow has no route by design: it is not listed as missing.
+    missing = [label for k, label in fields if _empty(result.get(k)) and not (decision and k in ('drug', 'route'))]
+    sections = [[heading, []], ['Estado del documento', status], ['Caso confirmado (datos introducidos)', case],
+                ['Orientación clínica' if decision else 'Resultado', outcome]]
+    if result.get('next_actions'):
+        sections.append(['Siguientes pasos', [_value('next_actions', a, result) for a in result['next_actions']]])
+    if result.get('limitations'):
+        sections.append(['Límites declarados', [str(t) for t in result['limitations']]])
+    if missing:
+        sections.append(['No especificado en la fuente · requiere verificación profesional', [' · '.join(missing)]])
+    if result.get('monitoring_and_warnings'):
+        sections.append(['Vigilancia y advertencias · texto de la fuente (original en inglés)',
+                         _prose_paragraphs(_report_prose(result['monitoring_and_warnings']))])
+    refs = _report_sources(source, evidence)
+    if refs:
+        sections.append(['Fuentes', refs])
+    sections.append(['Registro técnico de auditoría', _report_audit(row, source, source_revision, snapshot)])
+    return sections
+
+
 def calculate_request(payload):
     if not isinstance(payload, dict) or set(payload) != {'regimen_id', 'source_revision', 'inputs'}:
         raise ValueError('Required contract: regimen_id, source_revision, inputs')
@@ -278,15 +479,8 @@ def calculate_request(payload):
     finite_tree(result)
     snapshot = {'clinical_status': 'CLINICALLY_PENDING', 'regimen_id': row['id'],
                 'source_revision': current['source_revision'], 'inputs': deepcopy(payload['inputs']), 'result': result}
-    heading = ('Farmacología aguda — apoyo de decisión' if result.get('result_kind') == 'decision_support'
-               else 'Farmacología aguda — cálculo condicionado')
-    report = {'snapshot': snapshot, 'sections': [
-        [heading, []],
-        ['Estado y límites de validación', ['CLINICALLY_PENDING', 'Functional validation does not constitute prospective clinical validation.']],
-        ['Datos y selección confirmados', _lines({'regimen_id': row['id'], 'inputs': payload['inputs']})],
-        ['Resultado, preparación, límites, monitorización y evidencia', _lines(result)],
-        ['Procedencia', _lines({'source_revision': current['source_revision']})],
-    ]}
+    report = {'snapshot': snapshot, 'sections': _human_report(row, payload['inputs'], result, current['source_revision'], snapshot),
+              'running_header': REPORT_RUNNING_HEADER}
     return {'blocked': False, 'alerts': [], 'result': result, 'report': report}
 
 
@@ -322,7 +516,7 @@ def export_request(payload):
             filename, exporter = {'pdf': ('acute-medication.pdf', export_sections_pdf),
                                   'docx': ('acute-medication.docx', export_sections_docx)}[fmt]
             path = Path(directory) / filename
-            exporter(report['sections'], path)
+            exporter(report['sections'], path, running_header=REPORT_RUNNING_HEADER)
             data = path.read_bytes()
     mime = {'json': 'application/json', 'pdf': 'application/pdf', 'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}
     return {'filename': {'json': 'acute-medication.json', 'pdf': 'acute-medication.pdf', 'docx': 'acute-medication.docx'}[fmt], 'mime_type': mime[fmt], 'content_base64': base64.b64encode(data).decode('ascii')}

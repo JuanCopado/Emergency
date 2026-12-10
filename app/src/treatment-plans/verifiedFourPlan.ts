@@ -21,13 +21,13 @@ const f=(value:number)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:2})
 export function metalyseStrokeBand(weight:number):number{return weight<60?15:weight<70?17.5:weight<80?20:weight<90?22.5:25;}
 
 export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan{
- const {missing,blocks,hold}=actionChecks();
+ const {missing,blocks,hold,exclude}=actionChecks();
  const initial:string[]=[],monitoring:string[]=[],destination:string[]=[],warnings:string[]=[];
  const actions:PlanAction[]=[];
  let lines:FourLine[]=[];
  const weight=n(c.weight,20,300),crcl=n(c.crcl,0,300),sbp=n(c.sbp,20,300),spo2=n(c.spo2,1,100),add=(line:FourLine)=>lines.push(line);
  if(c.weight.trim()&&weight===null)hold(['noradrenaline','pe-alteplase','enoxaparin','ufh','fondaparinux','dopamine','stroke-ivt','stroke-tenecteplase','stroke-alteplase'],'Peso fuera del intervalo operativo20–300 kg o no numérico: verificar dato/individualizar, no calcular automáticamente. No es una contraindicación clínica por peso.');
- if(!c.caseText.trim())hold('*','Añadir el caso sintético concreto.');
+ if(!c.caseText.trim())hold('treatments','Añadir el caso sintético concreto.');
  if(c.scope!=='standard')hold('treatments','Este candidato cubre adulto no gestante, sin diálisis, lesión renal aguda ni hepatopatía grave; individualizar fuera de ese alcance.');
  if(c.allergy!=='none')hold('treatments','Aclarar alergias a los tratamientos y excipientes propuestos; no hay sustitución automática.');
  if(sbp===null||spo2===null)hold(['oxygen','noradrenaline','pe-alteplase','pe-ufh-after-lysis','nicardipine','stroke-ivt'],'Faltan presión sistólica y saturación válidas.');
@@ -42,7 +42,10 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
      missing.push(...base.missing.filter(s=>s.includes('noradrenalina')));warnings.push('Noradrenalina de referencia:80 microgramos/mL de BASE, producto listo, vía central y adulto>50 kg; no extrapolar a otra presentación ni a tartrato.');}
  };
  const anticoagulationClear=()=>{
-   if(c.bleeding!=='no')hold(['apixaban','rivaroxaban','enoxaparin','fondaparinux','ufh','pe-alteplase','pe-ufh-after-lysis'],'Excluir hemorragia mayor activa/HIC antes de anticoagulación o lisis.');
+   // Hemorragia mayor activa/HIC confirmada: contraindicación de la fibrinólisis y de los anticoagulantes citados (fichas §4.3).
+   // La opción sigue consultable como referencia excluida; nunca como tratamiento aplicable ni en documentos.
+   if(c.bleeding==='yes')exclude(['apixaban','rivaroxaban','enoxaparin','fondaparinux','ufh','pe-alteplase','pe-ufh-after-lysis'],'Hemorragia mayor activa o HIC: fibrinólisis y anticoagulación CONTRAINDICADAS en este caso (fichas técnicas §4.3). Soporte, control de la hemorragia y valoración experta/PERT de reperfusión mecánica o quirúrgica; no se calcula ni traslada dosis.');
+   else if(c.bleeding!=='no')hold(['apixaban','rivaroxaban','enoxaparin','fondaparinux','ufh','pe-alteplase','pe-ufh-after-lysis'],'Excluir hemorragia mayor activa/HIC antes de anticoagulación o lisis.');
    if(c.recentAnticoagulant!=='no')hold(['apixaban','rivaroxaban','enoxaparin','fondaparinux','ufh','pe-alteplase','pe-ufh-after-lysis'],'Hay anticoagulación/antiagregación relevante reciente o sin aclarar: revisar dosis, última toma, pruebas y transición; no duplicar tratamientos automáticamente.');
  };
  if(condition==='embolia-pulmonar'){
@@ -128,7 +131,15 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
        if(received===null||Math.abs(received/dose-Math.round(received/dose))>1e-8)hold('atropine','Aclarar atropina acumulada y coherencia con el marco elegido; no fabricar una dosis parcial ni reiniciar el contador.');
        if(received!==null&&received<=3-dose)add({id:'atropine',name:`Atropina · ${c.framework==='aha'?'AHA':'ERC/RCUK'}`,dose:`${f(dose)} mg (${f(dose*1000)} microgramos) por bolo`,route:'IV',timing:`Repetir cada3–5 min si precisa; máximo acumulado3 mg. Declarado previo: ${f(received)} mg; restante hasta máximo: ${f(3-received)} mg.`,administration:'No reiniciar la dosis acumulada al cambiar el formulario; repetir solo tras valorar respuesta. Revisar presentación exacta.',condition:'Bradicardia con compromiso; no retrasar estimulación si respuesta inadecuada.',sources:[c.framework==='aha'?'ahaBrady2025':'erc2025']});
        else if(received===3)warnings.push('Atropina acumulada3 mg: no proponer otro bolo; valorar estimulación/puente.');
-     }else warnings.push('Bloqueo de alto grado con QRS ancho/trasplante: no se propone atropina; preparar estimulación inmediata y ayuda experta, sin esperar una respuesta farmacológica.');
+     }else{
+       warnings.push('Bloqueo de alto grado con QRS ancho/trasplante: no se propone atropina; preparar estimulación inmediata y ayuda experta, sin esperar una respuesta farmacológica.');
+       // P1: the atropine alternative stays visible as an explained exclusion (reference regimen of the selected framework), never silently absent nor applicable.
+       if(c.advancedBlock==='yes'&&(c.framework==='erc'||c.framework==='aha')){
+         const dose=c.framework==='aha'?1:0.5;
+         add({id:'atropine',name:`Atropina · ${c.framework==='aha'?'AHA':'ERC/RCUK'}`,dose:`${f(dose)} mg (${f(dose*1000)} microgramos) por bolo · pauta de referencia del marco`,route:'IV',timing:'Repetir cada3–5 min si precisa; máximo acumulado3 mg.',administration:'Revisar presentación exacta.',condition:'Solo bradicardia con compromiso sin bloqueo de alto grado con QRS ancho ni trasplante cardiaco.',sources:[c.framework==='aha'?'ahaBrady2025':'erc2025']});
+         exclude('atropine','Bloqueo AV de alto grado con QRS ancho o trasplante cardiaco declarado: atropina NO INDICADA en este caso (respuesta improbable o paradójica y riesgo de demorar la estimulación). Estimulación transcutánea inmediata y ayuda experta; puente farmacológico solo según el marco elegido.','NO INDICADO',false);
+       }
+     }
      const choices=c.framework==='erc'?['none','adrenaline','isoprenaline']:c.framework==='aha'?['none','adrenaline','dopamine']:[];
      if(!choices.includes(c.secondary))hold('destination','Elegir puente: estimulación sin fármaco adicional o UNA perfusión del marco seleccionado.');
      if(c.secondary==='adrenaline')add({id:'brady-adrenaline',name:'Adrenalina · puente condicionado',dose:'2–10 microgramos/min, FIJOS',route:'Perfusión IV con bomba',timing:'Titular a respuesta mientras se prepara estimulación; NO bolo de1 mg de parada.',administration:'Preparación final comprobada; no confundir mg con microgramos ni concentración del vial con la perfusión.',condition:'Solo si atropina ineficaz/no apropiada o como puente experto; no administración automática junto a todos los fármacos.',sources:[c.framework==='aha'?'ahaBrady2025':'erc2025']});

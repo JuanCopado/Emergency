@@ -18,7 +18,7 @@ import { judgeIdentities } from './identity';
 import { classesOf, sameListedClass } from './drugClasses';
 import { STATUS_ONLY_CLAUSE } from '../history/studyStatus';
 import {
-  ANALYTES, CORE_SECTIONS, DRUG_SYNONYMS, HEADING_ALIASES, KNOWN_UNITS, LIST_SECTIONS, VITAL_RANGES,
+  ANALYTES, CORE_SECTIONS, DRUG_SYNONYMS, HEADING_ALIASES, KNOWN_UNITS, LIST_SECTIONS, PROVISIONAL_DIAGNOSIS_HEADINGS, VITAL_RANGES,
   type Analyte, type Section,
 } from './terms';
 
@@ -71,8 +71,14 @@ export type Item = {
   sources: ItemSource[];
   /** Quick free text only: the patient's age and/or sex exactly as written at the start of the fragment (document offsets). */
   demographics?: PatientDemographics;
-  /** Quick free text only: the fragment is written with explicit hedging (posible, probable, sospecha, ¿…?). */
+  /** Quick free text only: the fragment is written with explicit hedging (posible, probable, sospecha, ¿…?).
+   *  Also set for any diagnosis written under an explicit provisional heading (C43/W1). */
   uncertain?: true;
+  /** C43/W1: written under a provisional / working-diagnosis heading. */
+  provisional?: true;
+  /** C43/W1: the heading exactly as written in the source («Diagnóstico provisional»), so it stays visible and traceable
+   *  when the item text itself does not contain it (heading on its own line). */
+  provisionalLabel?: string;
 };
 export type DemographicSpan = { raw: string; start: number; end: number };
 /** Never inferred: only an explicit sex word (varón, mujer, homem, mulher…) and an explicit age (“72 años”, “72a”). */
@@ -165,7 +171,10 @@ const canonUnit = (unit: string) => fold(unit).replace(/μ/g, 'µ').replace(/\s+
 const LOOKUP = new Map<string, Section>(
   (Object.entries(HEADING_ALIASES) as [Section, string[]][]).flatMap(([section, names]) => names.map(name => [fold(name), section] as const)),
 );
-type Heading = { section: Section; rest: string; restOffset: number };
+/** `labelOffset`/`label`: where the written label starts and its literal text. `provisional`: the label states a
+ *  provisional / working diagnosis (C43/W1); that label is never cut from the item it qualifies. */
+type Heading = { section: Section; rest: string; restOffset: number; labelOffset: number; label: string; provisional: boolean };
+const PROVISIONAL_LABELS = new Set(PROVISIONAL_DIAGNOSIS_HEADINGS.map(fold));
 function detectHeading(text: string): Heading | null {
   const lead = /^[\s#*_>\-•·\d.)(]*/u.exec(text)?.[0].length ?? 0;
   const body = text.slice(lead);
@@ -176,12 +185,14 @@ function detectHeading(text: string): Heading | null {
     if (section) {
       const after = body.slice(colon + 1);
       const ws = /^[*_\s]*/u.exec(after)?.[0].length ?? 0;
-      return { section, rest: after.slice(ws), restOffset: lead + colon + 1 + ws };
+      const provisional = section === 'diagnoses' && PROVISIONAL_LABELS.has(fold(label));
+      return { section, rest: after.slice(ws), restOffset: lead + colon + 1 + ws, labelOffset: lead, label, provisional };
     }
   }
-  const whole = fold(body.replace(/[*_:：.\-–—\s]+$/u, ''));
+  const label = body.replace(/[*_:：.\-–—\s]+$/u, '');
+  const whole = fold(label);
   const section = whole ? LOOKUP.get(whole) : undefined;
-  return section ? { section, rest: '', restOffset: text.length } : null;
+  return section ? { section, rest: '', restOffset: text.length, labelOffset: lead, label, provisional: section === 'diagnoses' && PROVISIONAL_LABELS.has(whole) } : null;
 }
 
 /* ---------- dates, negations, identity ---------- */
@@ -990,7 +1001,7 @@ function freeClauses(text: string, from: number, to: number): [number, number][]
   return out;
 }
 
-type Raw = { section: Section; guessed: boolean; start: number; end: number; ctx: Ctx; medicationNegated?: boolean; episodeDateHeader?: true; /** The entry's own date: dates written inside its text do not replace it. */ fixedDate?: string; /** Comes from the quick free-text input. */ free?: true };
+type Raw = { section: Section; guessed: boolean; start: number; end: number; ctx: Ctx; medicationNegated?: boolean; /** C43/W1 */ provisionalLabel?: string; episodeDateHeader?: true; /** The entry's own date: dates written inside its text do not replace it. */ fixedDate?: string; /** Comes from the quick free-text input. */ free?: true };
 const EPISODE_DATE_HEADER = new RegExp(`^(?:fecha del episodio|data do episodio|date of (?:the )?episode)\\s*[:：]\\s*${DATE_TOKEN}(?:${TIME_AFTER_DATE.source}(?:\\s*h)?)?\\.?$`);
 /** "[2026-05-02] Urgencia: pneumonia …": a dated history entry with its own date and type label. */
 const DATED_ENTRY = /^\s*\[?(\d{4}-\d{2}-\d{2})\]?\s*[-–:]?\s*([\p{L}][\p{L} ]{2,25}?)\s*:\s*(\S.*)$/u;
@@ -1024,8 +1035,11 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
   });
   const defaultSection: Section | null = !mixedModalities && (docType === 'ecg' || docType === 'ultrasound' || docType === 'radiology') ? docType : null;
   let planProhibition: { listIndent: number | null } | null = null;
+  // C43/W1: label of the provisional diagnosis heading in force; any other heading closes it.
+  let provisionalHeading: string | null = null;
   const addRaw = (raw: Raw) => {
-    const marked = planProhibition ? { ...raw, medicationNegated: true } : raw;
+    const qualified = provisionalHeading !== null && raw.section === 'diagnoses' ? { ...raw, provisionalLabel: provisionalHeading } : raw;
+    const marked = planProhibition ? { ...qualified, medicationNegated: true } : qualified;
     raws.push(quickPaste ? { ...marked, free: true } : marked);
   };
   let paragraph: { start: number; end: number; ctx: Ctx } | null = null;
@@ -1125,8 +1139,10 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
       // "AP: MVC" is pulmonary auscultation, not "antecedentes personales".
       const heading = found && !(found.section === 'pmh' && freeSectionOf(foldPos(text.slice(start, end))) === 'exam') ? found : null;
       if (heading) {
+        provisionalHeading = heading.provisional ? heading.label : null;
         if (!heading.rest.trim()) { previous = heading.section; continue; }
-        start += heading.restOffset; destination = heading.section;
+        // C43/W1: a provisional label stays in the item it qualifies.
+        start += heading.provisional ? heading.labelOffset : heading.restOffset; destination = heading.section;
       }
       const literal = text.slice(start, end);
       const folded = fold(literal);
@@ -1186,6 +1202,7 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
     const heading = detectHeading(lineText);
     if (heading) {
       flushParagraph(); planProhibition = null;
+      provisionalHeading = heading.provisional ? heading.label : null;
       // Reassessment is a subsection within an explicitly supplied plan.
       section = inEffectivePlan && heading.section === 'evolution' ? 'plan' : heading.section;
       guessed = false;
@@ -1195,7 +1212,8 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
       // Quick text "AP: MVC sin ruidos" is pulmonary auscultation, not "antecedentes personales".
       if (quickPaste && section === 'pmh' && freeSectionOf(foldPos(lineText)) === 'exam') section = 'exam';
       if (heading.rest.trim()) {
-        const start = from + heading.restOffset;
+        // C43/W1: a provisional label stays in the item it qualifies.
+        const start = from + (heading.provisional ? heading.labelOffset : heading.restOffset);
         // A sentence clearly about the current illness or history does not inherit
         // an inline medication/allergy heading from an earlier sentence.
         const quickBoundary = quickPaste && (section === 'meds' || section === 'allergies')
@@ -1509,6 +1527,7 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
         }
         if (FREE_UNCERTAIN.test(foldPos(text))) item.uncertain = true;
       }
+      if (raw.provisionalLabel && section === 'diagnoses') { item.provisional = true; item.uncertain = true; item.provisionalLabel = raw.provisionalLabel; }
       dedupe.set(dupKey, item); items.push(item);
       if (correction) corrections.push({ ...correction, docId: doc.id, itemKey: key, date });
       if (raw.guessed && section !== 'unassigned') addFlag('section_inferred', 'info', [key], [doc.id], { section });

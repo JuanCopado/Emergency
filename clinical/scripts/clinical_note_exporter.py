@@ -659,7 +659,7 @@ def export_docx(note, out_path, document="full", plan_course_transfer=None):
     return export_sections_docx(note_to_sections(note, document, plan_course_transfer), out_path)
 
 
-def export_sections_docx(sections, out_path):
+def export_sections_docx(sections, out_path, running_header=None):
     paras=[]
     for idx,(heading,lines) in enumerate(sections):
         if idx==0:
@@ -682,11 +682,16 @@ def export_sections_docx(sections, out_path):
         return "".join(pxml(style,line,keep_next=index+1<len(lines) and bool(line.strip()) and bool(lines[index+1].strip()))
                        for index,line in enumerate(lines))
     body="".join(pxml(st,tx,keep_next=True) if st in ("Title","Heading1") else block_xml(st,tx) for st,tx in paras)
-    document=f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>{body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>'''
+    # Optional running header (e.g. draft status), repeated by Word/LibreOffice on every page; absent by default.
+    header_ref='<w:headerReference w:type="default" r:id="rId2"/>' if running_header else ''
+    document=f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>{body}<w:sectPr>{header_ref}<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>'''
     styles='''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:sz w:val="20"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:rPr><w:b/><w:sz w:val="30"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="Heading 1"/><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style></w:styles>'''
     content_types='''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>'''
     rels='''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>'''
-    wrels='''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'''
+    header_rel='<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>' if running_header else ''
+    wrels=f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>{header_rel}</Relationships>'''
+    if running_header:
+        content_types=content_types.replace('</Types>','<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>')
     now=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     core=f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>{_xml_escape(sections[0][0])}</dc:title><dc:creator>Emergency</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">{now}</dcterms:created></cp:coreProperties>'''
     app='''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Emergency Clinical Note Module</Application></Properties>'''
@@ -695,6 +700,8 @@ def export_sections_docx(sections, out_path):
         z.writestr("[Content_Types].xml",content_types); z.writestr("_rels/.rels",rels)
         z.writestr("word/document.xml",document); z.writestr("word/styles.xml",styles); z.writestr("word/_rels/document.xml.rels",wrels)
         z.writestr("docProps/core.xml",core); z.writestr("docProps/app.xml",app)
+        if running_header:
+            z.writestr("word/header1.xml",f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="000000"/></w:pBdr></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="16"/></w:rPr><w:t xml:space="preserve">{_xml_escape(running_header)}</w:t></w:r></w:p></w:hdr>')
     return str(out)
 
 @lru_cache(maxsize=2)
@@ -873,7 +880,7 @@ def _pdf_line_flowables(lines, markup, style, frame_height, language_key, group)
     return out
 
 
-def export_sections_pdf(sections, out_path, *, report_body=False, language=None):
+def export_sections_pdf(sections, out_path, *, report_body=False, language=None, running_header=None):
     # Lazy imports keep DOCX/JSON independent of the PDF runtime dependency.
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.pdfgen.canvas import Canvas
@@ -933,7 +940,21 @@ def export_sections_pdf(sections, out_path, *, report_body=False, language=None)
     document = SimpleDocTemplate(buffer, pagesize=(595, 842), leftMargin=50,
                                  rightMargin=50, topMargin=42, bottomMargin=45,
                                  title=sections[0][0], author="Emergency")
-    document.build(story, canvasmaker=partial(Canvas, pdfVersion=(1, 4)))
+    def page_header(canvas, doc):
+        # Optional running header (draft status) and page number on every page; absent by default.
+        canvas.saveState()
+        canvas.setFont("EmergencySansBold", 7.5)
+        canvas.drawString(50, 842 - 26, running_header)
+        canvas.setLineWidth(0.5)
+        canvas.line(50, 842 - 30, 595 - 50, 842 - 30)
+        canvas.setFont("EmergencySans", 7.5)
+        canvas.drawRightString(595 - 50, 24, f"{doc.page}")
+        canvas.restoreState()
+    if running_header:
+        document.topMargin = 48
+        document.build(story, onFirstPage=page_header, onLaterPages=page_header, canvasmaker=partial(Canvas, pdfVersion=(1, 4)))
+    else:
+        document.build(story, canvasmaker=partial(Canvas, pdfVersion=(1, 4)))
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(buffer.getvalue())
