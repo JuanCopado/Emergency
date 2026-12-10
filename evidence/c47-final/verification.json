@@ -1,0 +1,17 @@
+{
+  "audited_sha": "1811f89e40de2d1f12f4c75d691deb696b9bed39",
+  "exit_codes": {
+    "frontend": 0,
+    "types": 0,
+    "export": 0,
+    "backend": 0
+  },
+  "backend_tests": 58,
+  "runtime_allowed": false,
+  "log_sha256": {
+    "frontend": "e8b9449d4b8ddd47c50ab8ef7dc5df34fd30166336c7be1f23fb391cc1d5f12d",
+    "types": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "export": "cf5d5239a9a85c025aeb6feda9593bb6620b53038e607c138afefbe9b93ee725",
+    "backend": "b885254f0601a7ef89b98e09074a20e96b1c55556785067bd5c6a767eba7336a"
+  }
+}

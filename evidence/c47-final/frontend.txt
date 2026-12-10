@@ -1,0 +1,13 @@
+
+ RUN  v4.1.12 C:/Users/juanc/.codex/worktrees/c47-verify/Emergency/app
+
+
+warn - The `content` option in your Tailwind CSS configuration is missing or empty.
+warn - Configure your content sources or your generated CSS will be missing styles.
+warn - https://tailwindcss.com/docs/content-configuration
+
+ Test Files  15 passed (15)
+      Tests  201 passed (201)
+   Start at  16:34:19
+   Duration  30.39s (transform 3.23s, setup 3.89s, import 5.53s, tests 27.47s, environment 19.06s)
+
