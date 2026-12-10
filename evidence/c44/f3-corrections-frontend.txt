@@ -1,0 +1,8 @@
+
+ RUN  v4.1.12 C:/Users/juanc/.codex/worktrees/c44-f3/Emergency/app
+
+
+ Test Files  11 passed (11)
+      Tests  66 passed (66)
+   Start at  14:24:31
+   Duration  15.44s (transform 3.69s, setup 15.55s, import 8.68s, tests 8.08s, environment 52.48s)

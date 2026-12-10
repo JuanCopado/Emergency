@@ -22,12 +22,15 @@ describe('HC → plan · same synthetic source, independent human review, closed
    expect(amount(pending)).not.toMatch(/\d+ mg/);
    const state=pending.reconciliation.weight!;
    const confirmed=episodePlanFacts({...raw,integration:docs,reconciliationReceipts:[{field:'weight',value:'80',episodeId:'synthetic-A',sourceRevision:3,fingerprint:state.fingerprint}]});
-   expect(amount(confirmed)).toMatch(/^80 mg/);
+   expect(confirmed.reconciliation.weight?.status).toBe('reconciled');
+   expect(amount(confirmed)).not.toMatch(/\d+ mg/);
    const receipt={field:'weight' as const,value:'80',fingerprint:state.fingerprint,episodeId:'synthetic-A',sourceRevision:3};
    for(const identity of [{episodeId:'synthetic-B',sourceRevision:3},{episodeId:'synthetic-A',sourceRevision:4},{episodeId:undefined,sourceRevision:undefined}]){
      expect(amount(episodePlanFacts({...raw,...identity,integration:docs,reconciliationReceipts:[receipt]}))).not.toMatch(/\d+ mg/);
    }
-   expect(confirmed.values.weight).toBe(reviewed.reconciliation.weight.value);
+   expect(reviewed.reconciliation.weight.value).toBe('80');
+   expect(confirmed.values.weight).toBeUndefined();
+   expect(confirmed.calculationHolds).toContain('weight');
    expect(state.observations.map(o=>o.docId)).toEqual(expect.arrayContaining(['n0','n1']));
  });
  it.each(['Peso 78 kg. Peso actual 80 kg.','Peso 78 kg. Peso desconocido.','Peso 78 kg. '+correction])('blocks stale manual weight for %s',workspaceText=>{
