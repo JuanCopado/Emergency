@@ -96,10 +96,16 @@ function eligibleText(text:string):boolean {
   const basalOnly=basalWord.test(text)&&!recentNotBasal.test(text);
   return !((recent.test(text)&&!basalOnly)||uncertain.test(text));
 }
+/** F3 + C47 (Codex 9be5fd2c, NIHSS basal): the text parts where an explicit field can be read. With «basal» as the only
+ *  age qualifier only the non-«basal» clauses count. Shared by the edit-support check and the extraction, so a field
+ *  the extraction leaves out is never reported as still supported (and a cached value withdrawn by the edit is held). */
+function explicitScopes(text:string):string[] {
+  return basalWord.test(text)&&!recentNotBasal.test(text)?clausesOf(text).filter(clause=>!basalWord.test(clause)):[text];
+}
 /** C47 audit (R1–R2): fields a text writes explicitly (NIHSS, onset, ClCr, the patient's age). */
 function writtenFields(text:string):Set<Field> {
   const fields=new Set<Field>();
-  for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][])if([...text.matchAll(pattern)].length)fields.add(field);
+  for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][])if(explicitScopes(text).some(part=>[...part.matchAll(pattern)].length))fields.add(field);
   if(/^\s*(?:edad|idade|paciente|doente|var[oó]n|hombre|homem|mujer|mulher)\b/iu.test(text)){
     const identity=resolveFast(text);
     if(identity.ageYears!==null||identity.ambiguities.includes('age'))fields.add('age');
@@ -240,7 +246,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     const subscript=/^\s*SpO₂\s*[:=]?\s*(\d{2,3})\s*%\s*\.?$/iu.exec(item.text);
     if(subscript?.[1])addText('spo2',String(Number(subscript[1])));
     for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][]){
-      for(const match of (basalOnly?clauses.filter(clause=>!basalWord.test(clause)):[item.text]).flatMap(text=>[...text.matchAll(pattern)])){
+      for(const match of explicitScopes(item.text).flatMap(text=>[...text.matchAll(pattern)])){
         if(match[1])addText(field,String(Number(match[1].replace(',','.'))),basalOnly?undefined:match.index!+match[0].length);
       }
     }
