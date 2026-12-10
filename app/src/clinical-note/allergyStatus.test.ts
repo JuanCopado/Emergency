@@ -16,8 +16,10 @@ describe('C47 · negación general de alergias en el JSON estructurado', () => {
   it('una negación específica de un fármaco no es «sin alergias conocidas»', () => {
     expect(structuredAllergies(['Niega alergia a dipirona'],entry).allergy_status).toBe('documented');
   });
-  it('«alergias desconocidas» no se convierte en negación', () => {
-    expect(structuredAllergies(['Alergias desconocidas'],entry).allergy_status).toBe('documented');
+  it('«alergias desconocidas» no se convierte en negación (A1: incertidumbre literal, sin sustancia)', () => {
+    const r=structuredAllergies(['Alergias desconocidas'],entry);
+    expect(r.allergy_status).not.toBe('none_known');
+    expect(r).toEqual({allergies:[],allergy_status:'not_recorded',allergy_statement:'Alergias desconocidas'});
   });
   it('mezcla de negación y alergia: se conserva todo literal como documentado', () => {
     const r=structuredAllergies(['no conocidas.','Penicilina'],entry);
