@@ -36,6 +36,13 @@ class DemographicsProvenance(unittest.TestCase):
         self.assertEqual(validate_contract(note_with(PROV)), [])
         self.assertEqual(validate_contract(note_with({"age": PROV["age"], "sex": None})), [])
 
+    def test_c47_quote_and_source_length_follow_the_contract(self):
+        long_quote = {"age": dict(PROV["age"], quote="x" * 201), "sex": None}
+        self.assertTrue(any("maximum length is 200" in e["message"] for e in validate_contract(note_with(long_quote))))
+        long_source = {"age": None, "sex": dict(PROV["sex"], source="y" * 201)}
+        self.assertTrue(any("maximum length is 200" in e["message"] for e in validate_contract(note_with(long_source))))
+        self.assertEqual(validate_contract(note_with({"age": dict(PROV["age"], quote="x" * 200), "sex": None})), [])
+
     def test_contract_rejects_unknown_keys_and_inferred_sex_values(self):
         bad = {"age": dict(PROV["age"], guessed=True), "sex": None}
         self.assertTrue(validate_contract(note_with(bad)))

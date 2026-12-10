@@ -71,6 +71,8 @@ def require_boolean(value, name):
         raise ValueError(f"{name} must be a boolean")
     return value
 
+STRICT_CONTRACT_PATHS = frozenset({"$.evidence_refs", "$.encounter.demographics_provenance"})
+
 def validate_contract(value, definition=None):
     """Validate the keywords used by the local note schema without coercion.
 
@@ -92,7 +94,10 @@ def validate_contract(value, definition=None):
             "number": type(item) in (int, float), "integer": type(item) is int, "null": item is None,
         }.get(kind, False)
 
-    def visit(item, spec, path):
+    def visit(item, spec, path, strict=False):
+        # F2/F4 (C47): the structured fields added for canonical references and demographic provenance also enforce
+        # maxLength, maxItems and pattern. Every other field keeps the approved, unchanged checks.
+        strict = strict or path in STRICT_CONTRACT_PATHS
         if "$ref" in spec:
             spec = schema["$defs"][spec["$ref"].removeprefix("#/$defs/")]
         types = spec.get("type", [])
@@ -112,14 +117,20 @@ def validate_contract(value, definition=None):
             properties = spec.get("properties", {})
             for key, child in item.items():
                 if key in properties:
-                    visit(child, properties[key], f"{path}.{key}")
+                    visit(child, properties[key], f"{path}.{key}", strict)
                 elif spec.get("additionalProperties") is False:
                     fail(f"{path}.{key}", "unknown field")
         elif isinstance(item, list):
+            if strict and "maxItems" in spec and len(item) > spec["maxItems"]:
+                fail(path, f"maximum number of items is {spec['maxItems']}")
             for index, child in enumerate(item):
-                visit(child, spec.get("items", {}), f"{path}[{index}]")
+                visit(child, spec.get("items", {}), f"{path}[{index}]", strict)
         elif isinstance(item, str) and len(item) < spec.get("minLength", 0):
             fail(path, f"minimum length is {spec['minLength']}")
+        elif isinstance(item, str) and strict and "maxLength" in spec and len(item) > spec["maxLength"]:
+            fail(path, f"maximum length is {spec['maxLength']}")
+        elif isinstance(item, str) and strict and "pattern" in spec and not re.fullmatch(spec["pattern"], item):
+            fail(path, "value does not match the allowed format")
         elif type(item) in (int, float):
             if "minimum" in spec and item < spec["minimum"]:
                 fail(path, f"must be >= {spec['minimum']}")

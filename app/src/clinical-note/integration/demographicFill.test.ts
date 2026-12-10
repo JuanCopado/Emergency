@@ -61,3 +61,30 @@ describe('F4 · procedencia en el payload', () => {
     expect(demographicsProvenanceFor(null, 52, 'male')).toEqual({});
   });
 });
+
+describe('C47 · contradicciones demográficas dentro de otro apartado (p. ej. tras «Motivo:»)', () => {
+  it.each([
+    'Varón de 52 años. Motivo: tos.\nEdad: 15 años.',
+    'Varón de 52 años. Motivo de consulta: tos.\nEdad: 15 años.',
+    'Varón de 52 años. Motivo: tos. Edad: 15 años.',
+    'Varón de 52 años. Motivo: tos.\nIdade: 15 anos.',
+    'Varón de 52 años. Motivo: paciente de 15 años con tos.',
+  ])('no se completa la edad y el conflicto queda visible: %s', text => {
+    const f = fill(text);
+    expect(f.age).toBeNull();
+    expect(f.conflicts).toContain('age');
+    expect(f.sex?.value).toBe('male');
+  });
+  it('sexo contradictorio tras «Motivo:»: no se completa el sexo', () => {
+    const f = fill('Varón de 52 años. Motivo: tos.\nSexo: mujer.');
+    expect(f.sex).toBeNull();
+    expect(f.conflicts).toContain('sex');
+    expect(f.age?.value).toBe(52);
+  });
+  it('sin contradicción, «Motivo:» no impide el relleno inequívoco', () => {
+    const f = fill('Varón de 52 años. Motivo: tos.\nEdad: 52 años.');
+    expect(f.age?.value).toBe(52);
+    expect(f.sex?.value).toBe('male');
+    expect(f.conflicts).toEqual([]);
+  });
+});

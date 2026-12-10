@@ -49,3 +49,10 @@ it('sin demografía explícita: no hay propuesta ni relleno', async () => {
   expect(ageInput().value).toBe('');
   expect(sexSelect().value).toBe('unknown');
 });
+
+it('C47 · edad contradictoria tras «Motivo:»: no se completa y el conflicto es visible', async () => {
+  await open('Varón de 52 años. Motivo: tos.\nEdad: 15 años.');
+  expect(screen.getByTestId('integration-demographics-conflict')).toHaveTextContent('No se completa edad');
+  fireEvent.click(screen.getByTestId('integration-apply'));
+  expect(ageInput().value).toBe('');
+});

@@ -11,6 +11,7 @@ from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG_FILES = {
@@ -41,13 +42,29 @@ def catalog():
     return loaded
 
 
+# Same format as clinical-note-schema.json `evidence_refs[].id` (C47): a catalog key, never free text or a URL.
+ID_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{0,79}$")
+
+
+def _well_formed(name, key):
+    return isinstance(name, str) and name in CATALOG_FILES and isinstance(key, str) and bool(ID_PATTERN.fullmatch(key))
+
+
 def resolve(refs):
-    """Resolve structured identifiers. Duplicates are kept once, in order. Status: verified | not_verifiable."""
+    """Resolve structured identifiers. Duplicates are kept once, in order.
+
+    Status: verified | not_verifiable (well-formed key absent from the catalog) | rejected (malformed: nothing of the
+    client value is echoed, C47)."""
     out, seen = [], set()
     for ref in refs or []:
         if not isinstance(ref, dict):
             continue
         name, key = ref.get("catalog"), ref.get("id")
+        if not _well_formed(name, key):
+            if "rejected" not in seen:
+                seen.add("rejected")
+                out.append({"catalog": None, "id": None, "status": "rejected"})
+            continue
         if (name, key) in seen:
             continue
         seen.add((name, key))
@@ -69,6 +86,14 @@ _WORDS = {
 }
 
 
+_REJECTED = {
+    "es": "Identificador de referencia rechazado: formato no válido; no se reproduce su contenido",
+    "pt": "Identificador de referência rejeitado: formato inválido; o seu conteúdo não é reproduzido",
+    "en": "Reference identifier rejected: invalid format; its content is not reproduced",
+    "zh": "参考标识符被拒绝：格式无效；不复制其内容",
+}
+
+
 def reference_section(note):
     """(heading, lines) for the exports, or None when the note carries no identifiers."""
     refs = note.get("evidence_refs")
@@ -79,7 +104,9 @@ def reference_section(note):
     heading, missing, revision = _WORDS[key]
     lines = []
     for item in resolve(refs):
-        if item["status"] == "verified":
+        if item["status"] == "rejected":
+            lines.append(_REJECTED[key])
+        elif item["status"] == "verified":
             section = f" · {item['section']}" if item.get("section") else ""
             lines.append(f"[{item['catalog']}/{item['id']}] {item['title']}{section} · {item['url']} · {revision} {item['revision']} · SHA-256 {item['sha256'][:12]}")
         else:

@@ -86,5 +86,52 @@ class CanonicalReferences(unittest.TestCase):
         self.assertEqual(codes(reviewed([{"catalog": "frequent", "id": "paracetamol"}])) & {"POSSIBLE_IDENTIFIER_IN_TEXT"}, set())
 
 
+class C47ClientContentIsNeverPrintedAsReference(unittest.TestCase):
+    """C47: identifiers follow the contract (catalog key format, length) and malformed client content never reaches
+    the reference section. Datos ficticios."""
+
+    def test_schema_pattern_is_the_resolver_pattern_and_admits_every_catalog_key(self):
+        from canonical_references import ID_PATTERN
+        from clinical_note_support import SCHEMA_PATH
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        spec = schema["properties"]["evidence_refs"]["items"]["properties"]["id"]
+        self.assertEqual(spec["pattern"], ID_PATTERN.pattern)
+        for source in catalog().values():
+            for key in source["entries"]:
+                self.assertRegex(key, ID_PATTERN)
+
+    def test_url_or_free_text_identifier_is_rejected_and_not_printed(self):
+        for bad in ("https://evil.example/x", "Falso título · https://evil.example/", "paracetamol x", "<b>x</b>"):
+            note = reviewed([{"catalog": "frequent", "id": bad}])
+            self.assertIn("$.evidence_refs[0].id", {e["path"] for e in validate_contract(note)}, bad)
+            self.assertTrue(validate_for_export(note)["blocked"], bad)
+            rendered = text(note_to_sections(note)) + text(professional_report_sections(note))
+            self.assertNotIn("evil.example", rendered)
+            self.assertNotIn(bad, rendered)
+            self.assertIn("Identificador de referencia rechazado", rendered)
+            self.assertEqual(resolve(note["evidence_refs"]), [{"catalog": None, "id": None, "status": "rejected"}])
+
+    def test_identifier_length_and_item_count_follow_the_contract(self):
+        self.assertEqual(validate_contract(reviewed([{"catalog": "frequent", "id": "a" * 80}])), [])
+        too_long = validate_contract(reviewed([{"catalog": "frequent", "id": "a" * 81}]))
+        self.assertTrue(any("maximum length is 80" in e["message"] for e in too_long))
+        too_many = validate_contract(reviewed([{"catalog": "frequent", "id": "paracetamol"}] * 201))
+        self.assertTrue(any("maximum number of items is 200" in e["message"] for e in too_many))
+
+    def test_well_formed_unknown_key_is_still_declared_not_verifiable(self):
+        note = reviewed([{"catalog": "frequent", "id": "inexistente"}])
+        self.assertEqual(validate_contract(note), [])
+        self.assertIn("[frequent/inexistente] no verificable", text(note_to_sections(note)))
+
+    def test_other_fields_keep_the_approved_checks(self):
+        # Outside the new F2/F4 fields, maxLength is still not enforced (approved contract unchanged).
+        from clinical_note_support import SCHEMA_PATH
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        item = schema["$defs"]["report_item"]
+        self.assertIn("maxLength", item["properties"]["calculation_provenance"]["properties"]["context_digest"])
+        errors = validate_contract({"calculation_provenance": {"context_digest": "x" * 5000}}, item)
+        self.assertFalse(any("maximum length" in e["message"] for e in errors))
+
+
 if __name__ == "__main__":
     unittest.main()

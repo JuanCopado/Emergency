@@ -6,16 +6,27 @@
  */
 import { findDemographics, type IntegratedNote, type IntegrationState } from './engine';
 
-/** Every explicit age/sex written at the start of any sentence or clause of the current documents: only to detect a
- *  discordant value that the item-level demographics (start of a fragment) would not see. Never used to fill. */
+/** A clause and every text that follows one of its colons: «Motivo: tos.\nEdad: 15 años» is read as «Edad: 15 años»
+ *  (label kept with its value) and as «15 años», so a labelled value inside another section is still seen. */
+function clauseReadings(clause: string): string[] {
+  const readings = [clause];
+  for (let at = clause.indexOf(':'); at !== -1; at = clause.indexOf(':', at + 1)) readings.push(clause.slice(at + 1).trim());
+  return readings;
+}
+
+/** Every explicit age/sex written at the start of any sentence or clause of the current documents, or right after a
+ *  colon: only to detect a discordant value that the item-level demographics (start of a fragment) would not see.
+ *  Never used to fill. */
 function writtenValues(state: IntegrationState): { ages: Set<number>; sexes: Set<string> } {
   const ages = new Set<number>(); const sexes = new Set<string>();
   for (const doc of state.docs) {
     if (doc.scope !== 'current') continue;
-    for (const clause of doc.text.split(/(?<=[.;:\n])\s*|,\s*/u)) {
-      const found = findDemographics(clause);
-      if (found?.age) ages.add(found.age.value);
-      if (found?.sex) sexes.add(found.sex.value);
+    for (const clause of doc.text.split(/(?<=[.;\n])\s*|,\s*/u)) {
+      for (const reading of clauseReadings(clause)) {
+        const found = findDemographics(reading);
+        if (found?.age) ages.add(found.age.value);
+        if (found?.sex) sexes.add(found.sex.value);
+      }
     }
   }
   return { ages, sexes };
