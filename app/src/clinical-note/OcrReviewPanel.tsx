@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { fillCopy, useIntegrationCopy } from './integrationCopy';
-import { makeDoc, type SourceDoc } from './integration/engine';
+import { makeDoc, type OcrEvidence, type SourceDoc } from './integration/engine';
 import { linkContinuations, readPage, type ContinuationLink, type PageReading } from './ocr/agreement';
 import { blockers, confirm, confirmedText, edit, initialPendingReviews, initialReviews, markPendingReviewed, reject, transcriptBlockers, unmarkPendingReviewed, type FieldReview, type IdentityReview, type PendingReview } from './ocr/review';
 import { OCR_UNSUPPORTED } from './ocr/agreement';
@@ -107,7 +107,7 @@ export default function OcrReviewPanel({ language, onApply, onUseText }: Props) 
 
   const state = useMemo(() => loaded?.pages.map((page, index) => {
     const identity = { ...(loaded.identity[index] as IdentityReview), dateConfirmed: loaded.dateConfirmed[index] };
-    return { page, identity, blocked: blockers(page, loaded.reviews[index] as FieldReview[], identity) };
+    return { page, identity, blocked: blockers(page, loaded.reviews[index] as FieldReview[], identity, loaded.pendingReviews[index] ?? []) };
   }) ?? [], [loaded]);
   const unconsumed = state.filter(({ page }) => !reviewed[pageKey(page)] && !loaded?.consumed.includes(pageKey(page)));
   const usable = unconsumed.filter(entry => entry.blocked.length === 0 && entry.page.decision.status === 'accepted');
@@ -130,12 +130,29 @@ export default function OcrReviewPanel({ language, onApply, onUseText }: Props) 
     });
   }
 
+  /** C47 FID06-v2: what was reviewed, kept with the document handed to the integration: pages, image hashes, cross-page links and each row reviewed on the image. */
+  function evidenceOf(pages: PageReading[]): OcrEvidence {
+    const indexes = pages.map(page => loaded?.pages.indexOf(page) ?? -1);
+    const numbers = new Set(pages.map(page => page.page));
+    return {
+      pages: pages.map(page => ({ page: page.page, imageSha256: page.imageSha256 })),
+      links: (loaded?.links ?? []).filter(link => link.pages.some(number => numbers.has(number))).map(link => ({ label: link.label, pages: [...link.pages], imageSha256: [...link.imageSha256], fragments: link.fragments.map(fragment => ({ ...fragment })), previousNotFound: link.previousNotFound })),
+      reviewedRows: indexes.flatMap((index, i) => {
+        const page = pages[i] as PageReading;
+        return (page.pending ?? []).map((row, r) => {
+          const review = loaded?.pendingReviews[index]?.[r];
+          return { page: page.page, imageSha256: page.imageSha256, engine: row.engine, version: row.version, row: row.row, fragment: row.fragment, continuation: row.continuation, valueMissing: row.valueMissing, reviewer: review?.reviewer ?? null, reviewedAt: review?.reviewedAt ?? null };
+        });
+      }),
+    };
+  }
+
   function apply() {
     if (!loaded || usable.length === 0) return;
-    const text = state.flatMap((entry, index) => usable.includes(entry) ? [confirmedText(entry.page, loaded.reviews[index] as FieldReview[], entry.identity)] : []).filter(Boolean).join('\n');
+    const text = state.flatMap((entry, index) => usable.includes(entry) ? [confirmedText(entry.page, loaded.reviews[index] as FieldReview[], entry.identity, loaded.pendingReviews[index] ?? [], loaded.links)] : []).filter(Boolean).join('\n');
     if (!text) return;
     const id = `ocr-${usable.map(entry => pageKey(entry.page)).join('-')}`;
-    onApply({ ...makeDoc({ id, name: loaded.name.replace(/\.(json|pdf|png|jpe?g|tiff?|webp)$/i, ''), kind: 'pdf', text }), ocr: true });
+    onApply({ ...makeDoc({ id, name: loaded.name.replace(/\.(json|pdf|png|jpe?g|tiff?|webp)$/i, ''), kind: 'pdf', text }), ocr: true, ocrEvidence: evidenceOf(usable.map(entry => entry.page)) });
     keepOriginals(id, loaded.name, usable.map(entry => entry.page));
     setMessage(fillCopy(copy.applied, { pages: usable.length }));
   }
@@ -146,7 +163,7 @@ export default function OcrReviewPanel({ language, onApply, onUseText }: Props) 
         identity.confirmedImageSha256 !== page.imageSha256 || !text.trim() ||
         transcriptBlockers(page, loaded.pendingReviews[index] ?? [], identity).length) return;
     const id = `ocr-transcript-${page.imageSha256}-${page.page}`;
-    onApply({ ...makeDoc({ id, name: `${loaded.name} · ${fillCopy(copy.page, { page: page.page })}`, kind: 'pdf', text }), ocr: true });
+    onApply({ ...makeDoc({ id, name: `${loaded.name} · ${fillCopy(copy.page, { page: page.page })}`, kind: 'pdf', text }), ocr: true, ocrEvidence: evidenceOf([page]) });
     keepOriginals(id, loaded.name, [page]);
     setMessage(fillCopy(copy.applied, { pages: 1 }));
   }
@@ -211,7 +228,7 @@ export default function OcrReviewPanel({ language, onApply, onUseText }: Props) 
                   {page.identity.mismatched.length > 0 && <p className="mt-1 text-xs text-warn">{fillCopy(copy.identityMismatch, { tokens: page.identity.mismatched.join(', ') })}</p>}
                 </div>
             )}
-            {rejected && <PendingRows page={page} reviews={loaded.pendingReviews[index] ?? []} links={loaded.links} hasImage={!!image}
+            {<PendingRows page={page} reviews={loaded.pendingReviews[index] ?? []} links={loaded.links} hasImage={!!image}
               onToggle={(rowIndex, checked) => setLoaded(current => current && ({ ...current, pendingReviews: current.pendingReviews.map((rows, i) => (i === index ? rows.map((row, r) => (r === rowIndex ? (checked ? markPendingReviewed(row, page, REVIEWER, stamp()) : unmarkPendingReviewed(row)) : row)) : rows)) }))} />}
             {reading && image && <NarrativeReview reading={reading} identityConfirmed={identity.confirmed && identity.confirmedImageSha256 === page.imageSha256}
               pendingReviewed={!transcriptBlockers(page, loaded.pendingReviews[index] ?? [], identity).includes('pending_rows_unreviewed')} onApply={text => applyTranscript(page, identity, text)} />}
@@ -228,6 +245,7 @@ export default function OcrReviewPanel({ language, onApply, onUseText }: Props) 
                           : <p className="text-warn">{copy.illegible} <span className="text-xs">({(copy.illegibleReasons as Record<string, string>)[field.reason ?? ''] ?? field.reason})</span></p>}
                         {field.rowDisagreement && <p className="text-xs text-warn">{copy.rowDisagreement}</p>}
                         <p className="text-xs text-muted">{copy.fragment}: {field.fragment}</p>
+                        {(() => { const link = loaded.links.find(entry => entry.pages.length > 1 && entry.fragments.some(fragment => fragment.page === page.page && fragment.fragment === field.fragment)); return link ? <p className="text-xs text-warn" data-testid="ocr-field-continuation">{fillCopy(copy.pendingContinuation, { pages: link.pages.join('–') })}</p> : null; })()}
                         <div className="mt-1 flex flex-wrap items-center gap-2">
                           {field.status === 'proposed' && <button type="button" className="btn-ghost min-h-11" data-testid="ocr-field-confirm" onClick={() => patch(index, (_, all) => all.map((entry, i) => (i === fieldIndex ? confirm(entry, REVIEWER, stamp()) : entry)))}>{copy.confirm}</button>}
                           <button type="button" className="btn-ghost min-h-11" data-testid="ocr-field-reject" onClick={() => patch(index, (_, all) => all.map((entry, i) => (i === fieldIndex ? reject(entry, REVIEWER, stamp()) : entry)))}>{copy.reject}</button>

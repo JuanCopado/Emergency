@@ -1,0 +1,65 @@
+{
+  "engines": {
+    "tesseract": "tesseract 5.5.4",
+    "rapidocr": "1.2.3",
+    "onnxruntime": "1.32.0",
+    "pdfium": "159.0.8149.0@sourcebuild-toolchained"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image_sha256": "a55eeae93104751007491bf05da99139e623eabbf755285498c7c3552937628c",
+      "image_mime": "image/png",
+      "tesseract": {
+        "text": "DOCUMENTO SINTÉTICO - LABORATORIO\nMuestra: 2026-12-02 08:00\nParametro Resultado Unidad Comentario\nAlpha 12,4 mg/L Estable\nBeta 4,2 mmol/L",
+        "line_conf": [
+          0.0,
+          0.9614553833007813,
+          0.9252023315429687,
+          0.9668376159667968,
+          0.8911566162109374
+        ]
+      },
+      "rapidocr": {
+        "text": "DOCUMENTO SINTETICO - LABORATORIO\nMuestra: 2026-12-02 08:00\nParametro Resultado Unidad Comentario\nAlpha 12,4 mg/L Estable\nBeta 4,2 mmol/L",
+        "line_conf": [
+          0.9144221859819749,
+          0.878058875982578,
+          0.8440756261348724,
+          0.7194037437438965,
+          0.6343329548835754
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "image_sha256": "5773eea4ebab53449c5c83f688cf41357d174b680fdd02af454b994b02d4e7b0",
+      "image_mime": "image/png",
+      "tesseract": {
+        "text": "DOCUMENTO SINTÉTICO - LABORATORIO\nMuestra: 2026-12-02 08:00\nParametro Resultado Unidad Comentario\nBeta (cont.) Repetido en muestra nueva\nGamma EE mg/dL\nDelta Negativo n/a Sin hallazgos\nEpsilon 15 mg/L Control",
+        "line_conf": [
+          0.5886958312988281,
+          0.965115966796875,
+          0.924378662109375,
+          0.9193891906738281,
+          0.4894052505493164,
+          0.9648101043701172,
+          0.9227146911621094
+        ]
+      },
+      "rapidocr": {
+        "text": "DOCUMENTO SINTETICO - LABORATORIO\nMuestra: 2026-12-02 08:00\nParametro Resultado Unidad Comentario\nBeta (cont.) Repetido en muestra nueva\nGamma mg/dL\nDelta Negativo n/a Sin hallazgos\nEpsilon 15 mg/L Control",
+        "line_conf": [
+          0.9121136332259459,
+          0.9358035188454848,
+          0.8403300166130065,
+          0.9017963180175195,
+          0.7117383082707723,
+          0.7347181936105093,
+          0.5250065128008524
+        ]
+      }
+    }
+  ],
+  "seconds": 5.58
+}

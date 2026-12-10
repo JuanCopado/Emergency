@@ -107,7 +107,7 @@ export type OcrField = {
 /** Numeric text that either engine read but that was not proposed: the physician must look at the image for it. */
 export type Unresolved = { engine: string; fragment: string };
 /**
- * C47 FID06-v2: on a REJECTED page nothing is proposed, but every row either engine read is kept, with its engine, version and
+ * C47 FID06-v2: on a REJECTED page nothing is proposed (on an accepted page, the same applies to table rows that are not fields), but every row either engine read is kept, with its engine, version and
  * row, linked to the page image, until the physician reviews it on the original. Nothing here is a value: a row is never
  * merged, completed or turned into a field, and a figure read by one engine only stays one engine's reading.
  */
@@ -133,7 +133,7 @@ export type PageReading = {
   header: { identityLines: string[]; dateLines: string[]; datesVerified: boolean;
     /** C47 FID06-v2: repeated column headers («Parámetro … Resultado Unidad»), as either engine read them: page metadata, never a measurement. */
     tableLines?: string[] };
-  /** C47 FID06-v2: rows of a rejected page kept for review on the image (empty on an accepted page, whose rows are fields or `unresolved`). */
+  /** C47 FID06-v2: rows kept for review on the image: every row of a rejected page; on an accepted page, the rows of the results table that did not become a field. */
   pending?: PendingRow[];
 };
 
@@ -309,5 +309,21 @@ export function readPage(input: ReadPageInput): PageReading {
     const kept = pendingRowsOf([labelEngine, otherEngine]);
     return { language, page, imageSha256, decision: { status: 'rejected', reason: 'degraded', rowAgreement, numericRows: numericA.length }, fields: [], identity, unresolved, illegibleLabels, header: { ...header, tableLines: kept.tableLines }, pending: kept.pending };
   }
-  return { language, page, imageSha256, decision: { status: 'accepted', reason: null, rowAgreement, numericRows: numericA.length }, fields, identity, unresolved, illegibleLabels, header };
+  // C47 FID06-v2 (accepted pages): rows of the results table that did not become a field («Beta (cont.) …», «Gamma ▒ mg/dL», a
+  // qualitative row) are kept for review on the image exactly as on a rejected page. Nothing here is proposed as a value.
+  const consumed = new Map<string, Set<string>>([[labelEngine.id, new Set(fields.map(field => String(field.row)))], [otherEngine.id, new Set(fields.map(field => field.engines[1]?.fragment ?? '').filter(Boolean))]]);
+  const kept = pendingRowsOf([labelEngine, otherEngine]);
+  const tableStart = (engine: string) => {
+    const run = engine === labelEngine.id ? labelEngine : otherEngine;
+    const lines = run.text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    const first = lines.findIndex((line, index) => (TABLE_HEADER.test(line) && !/\d/.test(line)) || (engine === labelEngine.id ? consumed.get(engine)?.has(String(index)) : consumed.get(engine)?.has(line)));
+    return first < 0 ? Number.POSITIVE_INFINITY : first;
+  };
+  const starts = new Map([[labelEngine.id, tableStart(labelEngine.id)], [otherEngine.id, tableStart(otherEngine.id)]]);
+  const pending = kept.pending.filter(row => {
+    const used = consumed.get(row.engine);
+    if (used?.has(row.engine === labelEngine.id ? String(row.row) : row.fragment)) return false;
+    return row.continuation || row.valueMissing || row.row >= (starts.get(row.engine) ?? Number.POSITIVE_INFINITY);
+  });
+  return { language, page, imageSha256, decision: { status: 'accepted', reason: null, rowAgreement, numericRows: numericA.length }, fields, identity, unresolved, illegibleLabels, header: { ...header, tableLines: kept.tableLines }, pending };
 }

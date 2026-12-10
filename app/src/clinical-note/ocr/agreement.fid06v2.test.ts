@@ -92,12 +92,12 @@ describe('FID06-v2 · lo leído en páginas rechazadas se conserva para revisió
   });
 });
 
-describe('FID06-v2 · sin cambios en páginas aceptadas ni en los umbrales', () => {
+describe('FID06-v2 · páginas aceptadas sin filas sobrantes y umbrales sin cambios', () => {
   const LAB = 'Paciente: JUAN PRUEBA\nNHC: SX0001\nFecha extraccion: 2026-11-29 08:15\nPotasio 5,1 mmol/L\nCreatinina 1,62 mg/dL';
-  it('una página aceptada no añade filas pendientes y propone solo lo que ambos motores leen igual', () => {
+  it('una página aceptada cuyas filas son todas campos no añade filas pendientes y propone solo lo que ambos motores leen igual', () => {
     const page = readPage({ language: 'es', page: 1, imageSha256: 'x', labelEngine: { id: 'tesseract', version: '5', text: LAB }, otherEngine: { id: 'rapidocr', version: '1', text: LAB } });
     expect(page.decision.status).toBe('accepted');
-    expect(page.pending).toBeUndefined();
+    expect(page.pending).toEqual([]);
     expect(page.fields.map(field => [field.value, field.unit])).toEqual([['5,1', 'mmol/L'], ['1,62', 'mg/dL']]);
   });
   it('dos textos vacíos siguen siendo un rechazo vacío sin filas', () => {
