@@ -626,20 +626,17 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
     sections.append(_validation_section(note))
 
     sections = [(heading, [p for p in paragraphs if p]) for heading, paragraphs in sections if heading and (paragraphs or heading == L["title"])]
+    from canonical_plan_references import render_references
     if document == "professional":
-        return [(heading, lines) for heading, lines in sections if heading != PATIENT_INSTRUCTIONS_TITLE]
+        return render_references([(heading, lines) for heading, lines in sections if heading != PATIENT_INSTRUCTIONS_TITLE])
     if document == "patient":
         selected = [(heading, lines) for heading, lines in sections if heading in PATIENT_DOCUMENT_TITLES]
         if not any(heading == PATIENT_INSTRUCTIONS_TITLE for heading, _ in selected):
             raise ValueError("patient document requires physician-authored instructions")
         patient_title = {"es": "Documento para el paciente", "pt": "Documento para o doente", "en": "Patient document", "zh": "患者文件"}[
             language if language in {"en", "zh"} else ("es" if es else "pt")]
-        return [(patient_title, [simulation_banner(language)])] + selected
-    from canonical_plan_references import bibliography_section
-    bibliography = bibliography_section(note)
-    if bibliography[1]:
-        sections.append(bibliography)
-    return sections
+        return render_references([(patient_title, [simulation_banner(language)])] + selected)
+    return render_references(sections)
 
 
 def _xml_escape(s): return html.escape(str(s), quote=False)
@@ -652,9 +649,8 @@ def professional_report_sections(note):
         raise ValueError("professional report requires report text")
     language = note.get("language")
     title = "Informe profesional" if language == "es-ES" else export_label(language, "Relatório profissional")
-    from canonical_plan_references import bibliography_section
-    bibliography = bibliography_section(note)
-    return [(title, [simulation_banner(language), report]), _validation_section(note)] + ([bibliography] if bibliography[1] else [])
+    from canonical_plan_references import render_references
+    return render_references([(title, [simulation_banner(language), report]), _validation_section(note)])
 
 
 def export_docx(note, out_path, document="full", plan_course_transfer=None):

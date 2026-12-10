@@ -29,10 +29,12 @@ describe('HC-PLAN-01 · the corrected weight never feeds a calculation before re
     });
   }
 
-  it('after a receipt bound to the fingerprint only 80 kg is used; a receipt for 78 kg is rejected', () => {
+  it('a receipt reconciles evidence but cannot authorize calculation; a receipt for 78 kg is rejected', () => {
     const pending=episodePlanFacts(twoDocs()).reconciliation.weight!;
     const confirmed=episodePlanFacts({...twoDocs(),reconciliationReceipts:[{field:'weight',value:'80',episodeId:'synthetic-A',sourceRevision:3,fingerprint:pending.fingerprint}]});
-    expect(confirmed.values.weight).toBe('80');
+    expect(confirmed.reconciliation.weight?.value).toBe('80');
+    expect(confirmed.values.weight).toBeUndefined();
+    expect(confirmed.calculationHolds).toContain('weight');
     expect(confirmed.conflicts).not.toContain('weight');
     const wrong=episodePlanFacts({...twoDocs(),reconciliationReceipts:[{field:'weight',value:'78',episodeId:'synthetic-A',sourceRevision:3,fingerprint:pending.fingerprint}]});
     expect(wrong.values.weight).toBeUndefined();
@@ -48,9 +50,11 @@ describe('HC-PLAN-01 · the corrected weight never feeds a calculation before re
     expect(changed.conflicts).toContain('weight');
   });
 
-  it('negative: a single uncontested weight still works', () => {
+  it('a single uncontested extracted weight stays review-only', () => {
     const facts=episodePlanFacts({...blank,workspaceText:'Mulher 64 anos. Peso 78 kg.'});
-    expect(facts.values.weight).toBe('78');
+    expect(facts.facts.weight?.[0]?.value).toBe('78');
+    expect(facts.values.weight).toBeUndefined();
+    expect(facts.calculationHolds).toContain('weight');
     expect(facts.needsReview).toEqual([]);
   });
 

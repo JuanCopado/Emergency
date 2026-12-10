@@ -35,7 +35,8 @@ const action=(id:string)=>screen.getByRole('region',{name:'Decisiones y actuacio
 describe('Structured Episode → Plan',()=>{
   it('projects ICTUS-01 without filling undocumented fields',()=>{
     const result=facts(ictus01);
-    expect(result.values).toEqual({sbp:'150',dbp:'60',spo2:'99',glucose:'444',glucoseUnit:'mgdl',onsetMinutes:'89',nihss:'13'});
+    expect(result.values).toEqual({});
+    expect(result.calculationHolds).toEqual(expect.arrayContaining(['sbp','dbp','spo2','glucose','glucoseUnit','onsetMinutes','nihss']));
     expect(result.caseText).toBe(ictus01);
     expect(result.allergies).toBe('');
     expect(result.meds).toBe('');
@@ -47,7 +48,8 @@ describe('Structured Episode → Plan',()=>{
     expect(result.facts.weight?.map(fact=>fact.value)).toEqual(['65','75']);
     expect(result.values.weight).toBeUndefined();
     expect(result.values.crcl).toBeUndefined();
-    expect(facts('ClCr 40 mL/min.').values.crcl).toBe('40');
+    expect(facts('ClCr 40 mL/min.').values.crcl).toBeUndefined();
+    expect(facts('ClCr 40 mL/min.').calculationHolds).toContain('crcl');
     const prior=makeDoc({id:'paste',kind:'paste',name:'Anterior',scope:'prior',text:'PA 75/40 mmHg. Peso 60 kg.'});
     expect(facts(prior.text,{...emptyState(),docs:[prior]}).values).toEqual({});
     expect(facts(prior.text,{...emptyState(),excludedPaste:prior.text}).caseText).toBe('');
@@ -65,9 +67,9 @@ describe('Structured Episode → Plan',()=>{
     for(const label of ['Presión sistólica (mmHg)','Presión diastólica (mmHg)','Glucemia (mg/dL)','NIHSS ya evaluado (0–42)','Minutos desde última vez bien']){
       expect(screen.queryByLabelText(label)).not.toBeInTheDocument();
     }
-    expect(action('stroke-glucose')).toHaveTextContent('INDICADO');
-    expect(action('stroke-ivt')).toHaveTextContent('CONTRAINDICADO');
-    expect(action('stroke-bp')).toHaveTextContent('NO INDICADO');
+    expect(action('stroke-glucose')).toHaveTextContent('PENDIENTE DE DATOS');
+    expect(action('stroke-ivt')).toHaveTextContent('PENDIENTE DE DATOS');
+    expect(action('stroke-bp')).toHaveTextContent('PENDIENTE DE DATOS');
     expect(action('stroke-catheter')).toHaveTextContent('NO INDICADO');
     expect(action('stroke-swallow')).toHaveTextContent('INDICADO');
     expect(action('stroke-monitor')).toHaveTextContent('Unidad de ictus');
@@ -93,14 +95,15 @@ describe('Structured Episode → Plan',()=>{
     openScenario(original,'sepsis-shock');
     const branch=()=>screen.getByLabelText('Situación hemodinámica');
     fireEvent.change(branch(),{target:{value:'sepsis'}});
-    expect(action('sepsis-profile')).toHaveTextContent('Escalada urgente');
+    expect(action('sepsis-profile')).toBeNull();
+    expect(action('sepsis-perfusion')).toHaveTextContent('Valorar perfusión');
     expect(screen.queryByLabelText('Presión sistólica (mmHg)')).not.toBeInTheDocument();
-    for(const [text,blocked] of [['PA 120/70 mmHg. SpO2 96%.',false],[original,true]] as const){
+    for(const text of ['PA 120/70 mmHg. SpO2 96%.',original]){
       fireEvent.change(screen.getByLabelText('Historia de prueba'),{target:{value:text}});
       fireEvent.click(screen.getByRole('button',{name:'Establecer historia de prueba'}));
       expect(branch()).toHaveValue('sepsis');
-      if(blocked)expect(action('sepsis-profile')).toHaveTextContent('Escalada urgente');
-      else expect(action('sepsis-profile')).toBeNull();
+      expect(action('sepsis-profile')).toBeNull();
+      expect(screen.getAllByText(/no disponibles para cálculos/).length).toBeGreaterThan(0);
       expect(screen.getByRole('button',{name:'Validar plan completo'})).toBeDisabled();
     }
   });

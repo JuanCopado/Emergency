@@ -7,6 +7,7 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
   if(!episode.caseText&&!Object.keys(episode.facts).length&&!episode.allergies&&!episode.meds&&!episode.blocking)return null;
   return <section className="card space-y-3 p-4" aria-label="Datos de la historia del episodio">
     <h2 className="text-lg font-bold">Datos de la historia del episodio</h2>
+    {!!episode.calculationHolds?.length&&<p role="alert">Datos extraídos solo para revisión: no disponibles para cálculos ({episode.calculationHolds.map(key=>episodeFactNames[key]).join(', ')}).</p>}
     <dl className="grid gap-3 sm:grid-cols-2">
       {Object.entries(episode.facts).map(([name,observations])=><div key={name}>
         <dt className="font-semibold">{episodeFactNames[name as keyof typeof episodeFactNames]}</dt>

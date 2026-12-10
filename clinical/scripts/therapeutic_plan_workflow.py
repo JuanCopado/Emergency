@@ -81,14 +81,6 @@ def _valid_signature(token, expected):
 
 def context_digest(note):
     context = deepcopy(note)
-    from canonical_plan_references import references_in
-    try:
-        resolved = references_in(note)
-    except (ValueError, OSError):
-        resolved = []
-        context["_server_canonical_references_invalid"] = True
-    if resolved:
-        context["_server_canonical_references"] = resolved
     # The discharge documents are outputs written after the plan, not inputs to it: editing them does not change the case.
     for key in ("therapeutic_plan", "therapeutic_review", "clinician_validation", "discharge", "history_review"):
         context.pop(key, None)
@@ -97,7 +89,24 @@ def context_digest(note):
     # clinical content, including the selected diagnoses and language, stays bound.
     for key in ("treatment_suggestions", "disposition", "reassessment"):
         context.get("assessment", {}).pop(key, None)
+    from canonical_plan_references import references_in
+    try:
+        resolved = references_in(context)
+    except (ValueError, OSError):
+        resolved = []
+        context["_server_canonical_references_invalid"] = True
+    if resolved:
+        context["_server_canonical_references"] = resolved
     return _digest(context)
+
+
+def _plan_digest(plan):
+    from canonical_plan_references import references_in
+    try:
+        resolved = references_in(plan)
+    except (ValueError, OSError):
+        return _digest({"plan": plan, "invalid_references": True})
+    return _digest({"plan": plan, "canonical_references": resolved}) if resolved else _digest(plan)
 
 
 def _population(note):
@@ -256,7 +265,7 @@ def validate(payload):
         "status": "validated", "scope": REVIEW_SCOPE,
         "mode": "as_suggested" if _digest(plan["sections"]) == plan["suggested_content_digest"] else "edited",
         "reviewed_at": datetime.now(timezone.utc).isoformat(),
-        "plan_digest": _digest(plan), "context_digest": context_digest(note),
+        "plan_digest": _plan_digest(plan), "context_digest": context_digest(note),
         "confirmations": deepcopy(confirmations),
     }
     review["validation_token"] = _sign("therapy-physician-review-v1", review)
@@ -279,7 +288,7 @@ def export_findings(note):
         return issues + [_issue(note, "THERAPY_REVIEW_INVALID")]
     signed = {key: value for key, value in review.items() if key != "validation_token"}
     if (not _valid_signature(review["validation_token"], _sign("therapy-physician-review-v1", signed))
-            or review["plan_digest"] != _digest(plan)
+            or review["plan_digest"] != _plan_digest(plan)
             or review["context_digest"] != context_digest(note)
             or any(value is not True for value in review["confirmations"].values())):
         issues.append(_issue(note, "THERAPY_REVIEW_INVALID"))

@@ -1,3 +1,4 @@
+import {calculationHolds,holdCalculationInputs,numericFields} from './episodeCalculationHold';
 import type {ActionBlock} from './actionReview';
 import {integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState} from '../clinical-note/integration/engine';
 import type {ClinicalNotePayload} from '../clinical-note/types';
@@ -9,6 +10,7 @@ type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'o
 type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null};
 export type EpisodePlanFacts = {
   caseText:string;
+  calculationHolds:ReturnType<typeof calculationHolds>;
   values:Partial<Record<Field,string>>;
   facts:Partial<Record<Field,Provenance[]>>;
   conflicts:Field[];
@@ -73,7 +75,10 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const note=projectedNote(source);
   const blocking=note.blocking||note.needsReference||Boolean(source.integration.inputLanguage&&note.unsupported)||note.quarantined.length>0;
   const facts:EpisodePlanFacts['facts']={};
+  const textFields=new Set<string>();
+  let collectingText=false;
   const add=(key:Field,value:string,provenance:Omit<Provenance,'value'>)=>{
+    if(collectingText&&numericFields.includes(key as typeof numericFields[number]))textFields.add(key);
     (facts[key]??=[]).push({value,...provenance});
   };
   const current=note.items.filter(item=>item.scope==='current'&&!item.superseded&&!item.resolved);
@@ -98,6 +103,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const allergies=[...new Set([source.allergies,...structuredAllergy].filter(Boolean))].join('\n');
   const meds=[...new Set([source.meds,...current.filter(item=>item.med&&item.med.status==='habitual').map(item=>item.text)].filter(Boolean))].join('\n');
 
+  collectingText=true;
   for(const item of current){
     if(item.negated||recent.test(item.text)||uncertain.test(item.text))continue;
     if(note.referenceDate&&item.date&&item.date!==note.referenceDate)continue;
@@ -203,7 +209,9 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     delete values.glucoseUnit;
   }
   const usableText=source.workspaceText===source.integration.excludedPaste||source.integration.docs.some(doc=>doc.id==='paste'&&doc.scope==='prior')?'':source.workspaceText;
-  return {caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
+  const holds=calculationHolds([...textFields,...current.flatMap(item=>[...item.facts.map(f=>f.key),...(item.demographics?.age?['age']:[])])]);
+  for(const key of holds)delete values[key];
+  return {calculationHolds:holds,caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
     blocking,allergies,meds,reconciliation,needsReview};
 }
 
@@ -220,16 +228,17 @@ export function contextForPlan<T extends Record<string,string|boolean>>(local:T,
   if(episode.blocking || (episode.values.age!==undefined && Number(episode.values.age)<18)){
     for(const key of Object.keys(merged))if(key!=='caseText')merged[key]=typeof merged[key]==='boolean'?false:'';
   }
-  return merged as T;
+  return holdCalculationInputs(merged as T,episode.calculationHolds??[]);
 }
 
 export function isEpisodeField(facts:EpisodePlanFacts,key:string){
-  return Object.hasOwn(facts.values,key)||facts.conflicts.includes(key as Field);
+  return (facts.calculationHolds??[]).includes(key as typeof facts.calculationHolds[number])||Object.hasOwn(facts.values,key)||facts.conflicts.includes(key as Field);
 }
 
 
 export function episodeActionBlocks(episode:EpisodePlanFacts, lines:{id:string;name:string;dose:string;route:string;timing:string}[]):ActionBlock[] {
   const blocked:ActionBlock[]=[];
+  if(episode.calculationHolds?.length)blocked.push({targets:['plan',...lines.map(line=>line.id)],reason:'Datos extraídos pendientes de autorización para cálculos; solo revisión.'});
   if(episode.blocking||episode.values.age!==undefined&&Number(episode.values.age)<18){
     blocked.push({targets:['*'],reason:'Conciliar datos de la historia y confirmar el alcance de adulto antes de validar.'});
   }
