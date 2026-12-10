@@ -169,6 +169,11 @@ export type ClinicalNotePayload = {
     functional_status: string | null;
     cognitive_status: string | null;
     living_context: string | null;
+    /** F4: literal quote and source of an age/sex completed from explicit text; absent when entered by hand. */
+    demographics_provenance?: {
+      age: { value: number; quote: string; source: string } | null;
+      sex: { value: 'male' | 'female'; quote: string; source: string } | null;
+    };
   };
   history: {
     chief_complaint: string | null;

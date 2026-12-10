@@ -282,6 +282,17 @@
       "transcriptHint": "Compare las dos lecturas con la página original. Escriba el texto revisado y conserve las negaciones, las fechas y las unidades.",
       "transcriptConfirm": "He cotejado la transcripción completa con la página original.",
       "transcriptApply": "Añadir transcripción revisada"
+    },
+    "demographics": {
+      "fill": "Se completará solo en campos vacíos (sin sobrescribir): {{items}}.",
+      "conflict": "No se completa {{fields}}: hay valores discordantes en el texto.",
+      "age": "Edad {{value}} años · cita «{{quote}}» ({{source}})",
+      "sex": "Sexo {{value}} · cita «{{quote}}» ({{source}})",
+      "male": "varón",
+      "female": "mujer",
+      "ageField": "edad",
+      "sexField": "sexo",
+      "done": "Edad/sexo completados desde el texto, con su cita."
     }
   },
   "en": {
@@ -567,6 +578,17 @@
       "transcriptHint": "Compare both readings with the original page. Enter the reviewed text, preserving negations, dates and units.",
       "transcriptConfirm": "I checked the full transcript against the original page.",
       "transcriptApply": "Add reviewed transcript"
+    },
+    "demographics": {
+      "fill": "Will fill empty fields only (never overwrites): {{items}}.",
+      "conflict": "{{fields}} not filled: the text has discordant values.",
+      "age": "Age {{value}} years · quote «{{quote}}» ({{source}})",
+      "sex": "Sex {{value}} · quote «{{quote}}» ({{source}})",
+      "male": "male",
+      "female": "female",
+      "ageField": "age",
+      "sexField": "sex",
+      "done": "Age/sex filled from the text, with its quote."
     }
   },
   "pt": {
@@ -852,6 +874,17 @@
       "transcriptHint": "Compare as duas leituras com a página original. Introduza o texto revisto, preservando negações, datas e unidades.",
       "transcriptConfirm": "Conferi a transcrição completa com a página original.",
       "transcriptApply": "Adicionar transcrição revista"
+    },
+    "demographics": {
+      "fill": "Será preenchido apenas em campos vazios (sem sobrescrever): {{items}}.",
+      "conflict": "Não se preenche {{fields}}: há valores discordantes no texto.",
+      "age": "Idade {{value}} anos · citação «{{quote}}» ({{source}})",
+      "sex": "Sexo {{value}} · citação «{{quote}}» ({{source}})",
+      "male": "masculino",
+      "female": "feminino",
+      "ageField": "idade",
+      "sexField": "sexo",
+      "done": "Idade/sexo preenchidos a partir do texto, com a citação."
     }
   },
   "zh": {
@@ -1137,6 +1170,17 @@
       "transcriptHint": "将两份识别结果与原始页面比较。录入核对后的文本，并保留否定表述、日期和单位。",
       "transcriptConfirm": "我已对照原始页面核对完整转录文本。",
       "transcriptApply": "添加已核对的转录文本"
+    },
+    "demographics": {
+      "fill": "仅填写空白字段（不覆盖）：{{items}}。",
+      "conflict": "未填写{{fields}}：文本中存在不一致的值。",
+      "age": "年龄 {{value}} 岁 · 引文「{{quote}}」（{{source}}）",
+      "sex": "性别 {{value}} · 引文「{{quote}}」（{{source}}）",
+      "male": "男",
+      "female": "女",
+      "ageField": "年龄",
+      "sexField": "性别",
+      "done": "已根据文本填写年龄/性别，并保留引文。"
     }
   },
   "fr": {
@@ -1422,6 +1466,17 @@
       "transcriptHint": "Comparez les deux lectures à la page originale. Saisissez le texte vérifié en conservant les négations, les dates et les unités.",
       "transcriptConfirm": "J’ai vérifié la transcription complète sur la page originale.",
       "transcriptApply": "Ajouter la transcription vérifiée"
+    },
+    "demographics": {
+      "fill": "Seuls les champs vides seront remplis (sans écraser) : {{items}}.",
+      "conflict": "{{fields}} non rempli : le texte contient des valeurs discordantes.",
+      "age": "Âge {{value}} ans · citation «{{quote}}» ({{source}})",
+      "sex": "Sexe {{value}} · citation «{{quote}}» ({{source}})",
+      "male": "homme",
+      "female": "femme",
+      "ageField": "âge",
+      "sexField": "sexe",
+      "done": "Âge/sexe remplis à partir du texte, avec la citation."
     }
   },
   "de": {
@@ -1707,6 +1762,17 @@
       "transcriptHint": "Vergleichen Sie beide Lesungen mit der Originalseite. Geben Sie den geprüften Text mit Verneinungen, Daten und Einheiten ein.",
       "transcriptConfirm": "Ich habe die vollständige Abschrift mit der Originalseite abgeglichen.",
       "transcriptApply": "Geprüfte Abschrift hinzufügen"
+    },
+    "demographics": {
+      "fill": "Nur leere Felder werden ausgefüllt (ohne Überschreiben): {{items}}.",
+      "conflict": "{{fields}} nicht ausgefüllt: widersprüchliche Werte im Text.",
+      "age": "Alter {{value}} Jahre · Zitat «{{quote}}» ({{source}})",
+      "sex": "Geschlecht {{value}} · Zitat «{{quote}}» ({{source}})",
+      "male": "männlich",
+      "female": "weiblich",
+      "ageField": "Alter",
+      "sexField": "Geschlecht",
+      "done": "Alter/Geschlecht aus dem Text übernommen, mit Zitat."
     }
   },
   "it": {
@@ -1992,6 +2058,17 @@
       "transcriptHint": "Confronta entrambe le letture con la pagina originale. Inserisci il testo verificato mantenendo negazioni, date e unità.",
       "transcriptConfirm": "Ho verificato l’intera trascrizione sulla pagina originale.",
       "transcriptApply": "Aggiungi trascrizione verificata"
+    },
+    "demographics": {
+      "fill": "Verranno compilati solo i campi vuoti (senza sovrascrivere): {{items}}.",
+      "conflict": "{{fields}} non compilato: valori discordanti nel testo.",
+      "age": "Età {{value}} anni · citazione «{{quote}}» ({{source}})",
+      "sex": "Sesso {{value}} · citazione «{{quote}}» ({{source}})",
+      "male": "maschio",
+      "female": "femmina",
+      "ageField": "età",
+      "sexField": "sesso",
+      "done": "Età/sesso compilati dal testo, con la citazione."
     }
   },
   "ru": {
@@ -2277,6 +2354,17 @@
       "transcriptHint": "Сравните обе версии с исходной страницей. Введите проверенный текст, сохраняя отрицания, даты и единицы измерения.",
       "transcriptConfirm": "Я сверил всю расшифровку с исходной страницей.",
       "transcriptApply": "Добавить проверенную расшифровку"
+    },
+    "demographics": {
+      "fill": "Будут заполнены только пустые поля (без перезаписи): {{items}}.",
+      "conflict": "{{fields}} не заполнено: в тексте противоречивые значения.",
+      "age": "Возраст {{value}} лет · цитата «{{quote}}» ({{source}})",
+      "sex": "Пол {{value}} · цитата «{{quote}}» ({{source}})",
+      "male": "мужской",
+      "female": "женский",
+      "ageField": "возраст",
+      "sexField": "пол",
+      "done": "Возраст/пол заполнены из текста с цитатой."
     }
   },
   "ja": {
@@ -2562,6 +2650,17 @@
       "transcriptHint": "2つの認識結果を原本と比較してください。否定、日付、単位を保って確認済みテキストを入力してください。",
       "transcriptConfirm": "原本ページと転記の全文を照合しました。",
       "transcriptApply": "確認済みの転記を追加"
+    },
+    "demographics": {
+      "fill": "空欄のみ入力します（上書きしません）：{{items}}。",
+      "conflict": "{{fields}}は入力しません：本文に矛盾する値があります。",
+      "age": "年齢 {{value}} 歳 · 引用「{{quote}}」（{{source}}）",
+      "sex": "性別 {{value}} · 引用「{{quote}}」（{{source}}）",
+      "male": "男性",
+      "female": "女性",
+      "ageField": "年齢",
+      "sexField": "性別",
+      "done": "本文から年齢/性別を引用付きで入力しました。"
     }
   },
   "ko": {
@@ -2847,6 +2946,17 @@
       "transcriptHint": "두 판독 결과를 원본 페이지와 비교하세요. 부정 표현, 날짜와 단위를 유지해 검토한 텍스트를 입력하세요.",
       "transcriptConfirm": "전체 전사문을 원본 페이지와 대조했습니다.",
       "transcriptApply": "검토한 전사문 추가"
+    },
+    "demographics": {
+      "fill": "빈 칸만 채웁니다(덮어쓰지 않음): {{items}}.",
+      "conflict": "{{fields}}을(를) 채우지 않습니다: 본문에 상충하는 값이 있습니다.",
+      "age": "나이 {{value}}세 · 인용 «{{quote}}» ({{source}})",
+      "sex": "성별 {{value}} · 인용 «{{quote}}» ({{source}})",
+      "male": "남성",
+      "female": "여성",
+      "ageField": "나이",
+      "sexField": "성별",
+      "done": "본문에서 인용과 함께 나이/성별을 채웠습니다."
     }
   },
   "hi": {
@@ -3132,6 +3242,17 @@
       "transcriptHint": "दोनों परिणामों को मूल पृष्ठ से मिलाएँ। नकार, तारीखें और इकाइयाँ बनाए रखते हुए जाँचा हुआ पाठ लिखें।",
       "transcriptConfirm": "मैंने पूरे प्रतिलेख को मूल पृष्ठ से मिलाया है।",
       "transcriptApply": "जाँचा हुआ प्रतिलेख जोड़ें"
+    },
+    "demographics": {
+      "fill": "केवल खाली फ़ील्ड भरे जाएँगे (बिना बदले): {{items}}।",
+      "conflict": "{{fields}} नहीं भरा गया: पाठ में परस्पर विरोधी मान हैं।",
+      "age": "आयु {{value}} वर्ष · उद्धरण «{{quote}}» ({{source}})",
+      "sex": "लिंग {{value}} · उद्धरण «{{quote}}» ({{source}})",
+      "male": "पुरुष",
+      "female": "महिला",
+      "ageField": "आयु",
+      "sexField": "लिंग",
+      "done": "पाठ से उद्धरण सहित आयु/लिंग भरा गया।"
     }
   },
   "tr": {
@@ -3417,6 +3538,17 @@
       "transcriptHint": "İki okumayı da özgün sayfayla karşılaştırın. Olumsuz ifadeleri, tarihleri ve birimleri koruyarak incelenmiş metni girin.",
       "transcriptConfirm": "Dökümün tamamını özgün sayfayla karşılaştırdım.",
       "transcriptApply": "İncelenmiş dökümü ekle"
+    },
+    "demographics": {
+      "fill": "Yalnızca boş alanlar doldurulacak (üzerine yazılmadan): {{items}}.",
+      "conflict": "{{fields}} doldurulmadı: metinde çelişkili değerler var.",
+      "age": "Yaş {{value}} · alıntı «{{quote}}» ({{source}})",
+      "sex": "Cinsiyet {{value}} · alıntı «{{quote}}» ({{source}})",
+      "male": "erkek",
+      "female": "kadın",
+      "ageField": "yaş",
+      "sexField": "cinsiyet",
+      "done": "Yaş/cinsiyet metinden alıntıyla dolduruldu."
     }
   },
   "id": {
@@ -3702,6 +3834,17 @@
       "transcriptHint": "Bandingkan kedua hasil dengan halaman asli. Masukkan teks yang telah diperiksa tanpa mengubah negasi, tanggal, dan satuan.",
       "transcriptConfirm": "Saya telah mencocokkan seluruh transkrip dengan halaman asli.",
       "transcriptApply": "Tambahkan transkrip yang telah diperiksa"
+    },
+    "demographics": {
+      "fill": "Hanya kolom kosong yang diisi (tanpa menimpa): {{items}}.",
+      "conflict": "{{fields}} tidak diisi: ada nilai yang bertentangan dalam teks.",
+      "age": "Usia {{value}} tahun · kutipan «{{quote}}» ({{source}})",
+      "sex": "Jenis kelamin {{value}} · kutipan «{{quote}}» ({{source}})",
+      "male": "laki-laki",
+      "female": "perempuan",
+      "ageField": "usia",
+      "sexField": "jenis kelamin",
+      "done": "Usia/jenis kelamin diisi dari teks, dengan kutipannya."
     }
   },
   "ar": {
@@ -3987,6 +4130,17 @@
       "transcriptHint": "قارن القراءتين بالصفحة الأصلية. أدخل النص المُراجع مع الحفاظ على النفي والتواريخ والوحدات.",
       "transcriptConfirm": "راجعت النص المنسوخ كاملًا بمقارنته بالصفحة الأصلية.",
       "transcriptApply": "أضف النص المنسوخ المُراجع"
+    },
+    "demographics": {
+      "fill": "ستُملأ الحقول الفارغة فقط (دون استبدال): {{items}}.",
+      "conflict": "لم يُملأ {{fields}}: يحتوي النص على قيم متعارضة.",
+      "age": "العمر {{value}} سنة · اقتباس «{{quote}}» ({{source}})",
+      "sex": "الجنس {{value}} · اقتباس «{{quote}}» ({{source}})",
+      "male": "ذكر",
+      "female": "أنثى",
+      "ageField": "العمر",
+      "sexField": "الجنس",
+      "done": "مُلئ العمر/الجنس من النص مع الاقتباس."
     }
   }
 }

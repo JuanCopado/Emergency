@@ -48,6 +48,8 @@ export type Draft = {
   adultPlanRevision:number; adultPlanReview:EpisodePlanReview|null;
   adultPlanDocuments:EpisodePlanDocuments|null;
   encounter: string; tab: NoteTab; language:ClinicalNotePayload['language']|null; outputLanguage:ClinicalNotePayload['language']|'ui'; age: string; ageUnit: 'years'|'months'; sex: ClinicalNotePayload['encounter']['sex'];
+  /** F4: quote and source of an age/sex completed from explicit text; dropped when the value is edited by hand. */
+  demographicsProvenance: NonNullable<ClinicalNotePayload['encounter']['demographics_provenance']>|null;
   origin: string; chief: string; hpi: string; pmh: string; meds: string; allergies: string;
   exam: string; problems: string; plan: string;
   discharge: {report:string;instructions:string;treatment:string;followUp:string;warningSigns:string};
@@ -86,7 +88,7 @@ function emptyDraft(): Draft {
   return {
     planFactReceipts:[],planFactSourceRevision:0,adultPlanCondition:'',adultPlanDrafts:{},adultPlanRevision:0,adultPlanReview:null,adultPlanDocuments:null,
     encounter: globalThis.crypto.randomUUID?.() ?? `enc-${Date.now()}-${++sequence}`,
-    tab:'text',language:null,outputLanguage:'ui',age:'',ageUnit:'years',sex:'unknown',origin:'',chief:'',hpi:'',pmh:'',meds:'',allergies:'',exam:'',problems:'',plan:'',
+    tab:'text',language:null,outputLanguage:'ui',age:'',ageUnit:'years',sex:'unknown',demographicsProvenance:null,origin:'',chief:'',hpi:'',pmh:'',meds:'',allergies:'',exam:'',problems:'',plan:'',
     discharge:{report:'',instructions:'',treatment:'',followUp:'',warningSigns:''},
     vitalDraft:{time:'',bp:'',hr:'',rr:'',spo2:'',oxygen:'',temp:'',gcs:''},vitalSets:[],timeline:[],
     reports:{laboratory:[],blood_gas:[],ecg:[],imaging:[],microbiology:[],other:[]},assessment:null,

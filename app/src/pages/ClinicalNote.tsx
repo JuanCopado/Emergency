@@ -63,6 +63,7 @@ import {
   validateTherapeuticPlan,
   ClinicalApiResponseError,
 } from '../clinical-note/api';
+import { demographicsProvenanceFor, type DemographicFill } from '../clinical-note/integration/demographicFill';
 import type {
   ClinicalAssessment,
   DiagnosticCandidate,
@@ -234,6 +235,7 @@ function ClinicalNoteEditor(){
  const [fastCalcs,setFastCalcs]=useState(()=>recallCalculations());
  const [age,setAge]=useNoteDraftField('age'); const [sex,setSex]=useNoteDraftField('sex');
  const [ageUnit,setAgeUnit]=useNoteDraftField('ageUnit');
+ const [demographicsProvenance,setDemographicsProvenance]=useNoteDraftField('demographicsProvenance');
  const [origin,setOrigin]=useNoteDraftField('origin'); const [chief,setChief]=useNoteDraftField('chief'); const [hpi,setHpi]=useNoteDraftField('hpi');
  const [pmh,setPmh]=useNoteDraftField('pmh'); const [meds,setMeds]=useNoteDraftField('meds'); const [allergies,setAllergies]=useNoteDraftField('allergies');
  const [exam,setExam]=useNoteDraftField('exam'); const [problems,setProblems]=useNoteDraftField('problems'); const [plan,setPlan]=useNoteDraftField('plan');
@@ -441,6 +443,14 @@ function ClinicalNoteEditor(){
    setClinicianReviewed(false);
  }
 
+ // F4: fills only fields that are still empty, with the literal quote kept as provenance; never overwrites.
+ function applyDemographics(fill:DemographicFill){
+   const next={age:demographicsProvenance?.age??null,sex:demographicsProvenance?.sex??null};
+   if(fill.age&&!age.trim()){setAgeUnit('years');setAge(String(fill.age.value));next.age=fill.age;}
+   if(fill.sex&&(sex==='unknown'||!sex)){setSex(fill.sex.value);next.sex=fill.sex;}
+   if(next.age!==(demographicsProvenance?.age??null)||next.sex!==(demographicsProvenance?.sex??null)){setDemographicsProvenance(next);touch();}
+ }
+
  function applyWorkspace(next:Record<NoteField,string>,changed:NoteField[],collections?:FinalDocumentCollections){
    const setters:Record<NoteField,(value:string)=>void>={chief:setChief,hpi:setHpi,pmh:setPmh,meds:setMeds,allergies:setAllergies,exam:setExam,problems:setProblems,plan:setPlan};
    const applicable=changed.filter(field=>field!=='plan'||!therapeuticPlan);
@@ -561,7 +571,7 @@ function ClinicalNoteEditor(){
    return {
      schema_version:'1.0',language:noteLanguage,
      ...(Object.values(discharge).some(value=>value.trim())?{discharge:{report:discharge.report,instructions:discharge.instructions,treatment:discharge.treatment,follow_up:discharge.followUp,warning_signs:discharge.warningSigns}}:{}),
-     encounter:{encounter_id:encounter,age:{years:ageUnit==='years'?years:null,months:ageUnit==='months'?years:null},sex,origin:origin||null,transfer_status:null,functional_status:null,cognitive_status:null,living_context:null},
+     encounter:{encounter_id:encounter,age:{years:ageUnit==='years'?years:null,months:ageUnit==='months'?years:null},sex,origin:origin||null,transfer_status:null,functional_status:null,cognitive_status:null,living_context:null,...demographicsProvenanceFor(demographicsProvenance,ageUnit==='years'?years:null,sex)},
      history:{
        chief_complaint:chief||null,present_illness:hpi||null,past_medical_history:lines(pmh),past_surgical_history:[],
        chronic_medications:listLines(meds).map(name=>({name,dose:null,schedule:null,source:'clinician_entry'})),
@@ -1060,7 +1070,7 @@ function ClinicalNoteEditor(){
     <details className={card} data-testid="note-classic-entry" open={classicEntryOpen} onToggle={event=>setClassicEntryOpen(event.currentTarget.open)}>
       <summary className="min-h-11 cursor-pointer py-3 font-semibold">{classicEntryCopy.title}</summary>
       <p className="mb-3 text-sm text-muted">{classicEntryCopy.intro}</p>
-      <IntegrationPanel quickEntry current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onDraftChange={touchDischarge} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/>
+      <IntegrationPanel quickEntry demographics={{age,ageUnit,sex}} onApplyDemographics={applyDemographics} current={noteFields} structuredPlanActive={Boolean(therapeuticPlan)} onApply={applyWorkspace} onDraftChange={touchDischarge} onUseAsReport={useIntegratedReport} hasIdentifier={hasLocalIdentifierLabel}/>
     </details>
     <details className={card} data-testid="note-advanced-text" open={advancedTextOpen} onToggle={event=>setAdvancedTextOpen(event.currentTarget.open)}>
       <summary className="min-h-11 cursor-pointer py-3 font-semibold">{integrationCopy.quickEntry.advanced}</summary>

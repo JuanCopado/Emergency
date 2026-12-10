@@ -417,6 +417,13 @@ def _encounter_context(encounter, language, report=False):
             f"{export_label(language, 'Idade')}: {age_text}",
             f"{export_label(language, 'Sexo')}: {sex_text}",
         ]
+    # F4: an age/sex completed from explicit text keeps its literal quote and source visible in every export.
+    provenance = encounter.get("demographics_provenance") or {}
+    taken = "Tomado del texto del episodio (cita literal)" if es else export_label(language, "Tomado do texto do episódio (citação literal)")
+    for key, label in (("age", "Edad" if es else export_label(language, "Idade")), ("sex", "Sexo" if es else export_label(language, "Sexo"))):
+        entry = provenance.get(key) if isinstance(provenance, dict) else None
+        if isinstance(entry, dict) and entry.get("quote"):
+            context.append(f"{label} · {taken}: «{entry['quote']}» ({entry.get('source', '')})")
     context_fields = (
         ("origin", "Origen" if es else "Origem"),
         ("transfer_status", "Transferencia" if es else "Transferência"),
