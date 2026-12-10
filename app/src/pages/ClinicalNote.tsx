@@ -1,3 +1,4 @@
+import {structuredAllergies} from '../clinical-note/allergyStatus';
 import {createCandidateExportBridge} from '../treatment-plans/candidatePlanExport';
 import {episodePlanDocumentsCurrent} from '../treatment-plans/episodePlanDocuments';
 import {EpisodePlanInNote,EpisodePlanDocumentsStatus} from '../treatment-plans/EpisodePlanConnection';
@@ -577,7 +578,7 @@ function ClinicalNoteEditor(){
      history:{
        chief_complaint:chief||null,present_illness:hpi||null,past_medical_history:lines(pmh),past_surgical_history:[],
        chronic_medications:listLines(meds).map(name=>({name,dose:null,schedule:null,source:'clinician_entry'})),
-       medication_discrepancies:[],allergies:listLines(allergies).map(allergyEntry).map(({substance,reaction})=>({substance,class:null,reaction,severity:null,confirmed:null})),
+       medication_discrepancies:[],...structuredAllergies(listLines(allergies),line=>{const {substance,reaction}=allergyEntry(line);return {substance,class:null,reaction,severity:null,confirmed:null};}),
        social_history:null,baseline_status:null,source_reliability:null,
      },
      timeline,
