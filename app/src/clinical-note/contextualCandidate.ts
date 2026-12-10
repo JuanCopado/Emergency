@@ -1,4 +1,4 @@
-/** Offline C44 proposal. No caller in clinical UI, persistence or calculation paths. */
+/** C44 review-only projection. Never authorizes calculations or writes structured inputs. */
 import {emptyState, integrate, makeDoc, upsertDoc} from './integration/engine';
 
 export function contextualCandidates(text:string, document='c44') {

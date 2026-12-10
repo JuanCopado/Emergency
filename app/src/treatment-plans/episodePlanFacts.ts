@@ -1,3 +1,4 @@
+import {contextualCandidates} from '../clinical-note/contextualCandidate';
 import type {ActionBlock} from './actionReview';
 import {integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState} from '../clinical-note/integration/engine';
 import type {ClinicalNotePayload} from '../clinical-note/types';
@@ -9,6 +10,7 @@ type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'o
 type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null};
 export type EpisodePlanFacts = {
   caseText:string;
+  reviewCandidates:ReturnType<typeof contextualCandidates>;
   values:Partial<Record<Field,string>>;
   facts:Partial<Record<Field,Provenance[]>>;
   conflicts:Field[];
@@ -203,7 +205,10 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     delete values.glucoseUnit;
   }
   const usableText=source.workspaceText===source.integration.excludedPaste||source.integration.docs.some(doc=>doc.id==='paste'&&doc.scope==='prior')?'':source.workspaceText;
-  return {caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
+  const observations=current.flatMap(item=>contextualCandidates(item.text,item.docId).observations.map(fact=>({...fact,start:item.start+fact.start,end:item.start+fact.end,date:fact.date??item.date,time:fact.time??item.time})));
+  const candidateConflicts=[...new Set(observations.filter(a=>observations.some(b=>a.key===b.key&&(a.value!==b.value||a.unit!==b.unit))).map(a=>a.key))];
+  const reviewCandidates={observations,conflicts:candidateConflicts,runtime_allowed:false as const};
+  return {reviewCandidates,caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
     blocking,allergies,meds,reconciliation,needsReview};
 }
 
