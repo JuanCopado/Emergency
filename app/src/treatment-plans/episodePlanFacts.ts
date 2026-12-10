@@ -116,17 +116,35 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const meds=[...new Set([source.meds,...current.filter(item=>item.med&&item.med.status==='habitual').map(item=>item.text)].filter(Boolean))].join('\n');
 
   const ambiguousBaseline=new Set<Field>();
+  const datedFields=['crcl','nihss','age'] as const;
+  type DatedField=typeof datedFields[number];
+  const observations:Record<DatedField,Provenance[]>={crcl:[],nihss:[],age:[]};
+  const temporalConflicts=new Set<DatedField>();
   for(const item of current){
     // F3: an item whose only age qualifier is «basal» is kept; only the facts of the «basal» clause are left out.
     const basalOnly=basalWord.test(item.text)&&!recentNotBasal.test(item.text);
     if(item.negated||(recent.test(item.text)&&!basalOnly)||uncertain.test(item.text))continue;
     const clauses=basalOnly?clausesOf(item.text):[];
-    if(note.referenceDate&&item.date&&item.date!==note.referenceDate)continue;
+    const matchesDate=!note.referenceDate||!item.date||item.date===note.referenceDate;
     const provenance={literal:item.raw||item.text,document:source.integration.docs.find(doc=>doc.id===item.docId)?.name??'Texto del episodio',date:item.date,time:item.time};
+    // Keep the evidence before applying a date inferred from the first pasted item.
+    const observe=(field:DatedField,value:string)=>{
+      const observation={...provenance,literal:item.text,value};
+      observations[field].push(observation);
+    };
     if(/^\s*(?:edad|idade|paciente|doente|var[oó]n|hombre|homem|mujer|mulher)\b/iu.test(item.text)){
       const identity=resolveFast(item.text);
-      if(!identity.ambiguities.includes('age')&&identity.ageYears!==null)add('age',String(identity.ageYears),provenance);
+      if(!identity.ambiguities.includes('age')&&identity.ageYears!==null)observe('age',String(identity.ageYears));
     }
+    for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][]){
+      for(const match of (basalOnly?clauses.filter(clause=>!basalWord.test(clause)):[item.text]).flatMap(text=>[...text.matchAll(pattern)])){
+        if(!match[1])continue;
+        const value=String(Number(match[1].replace(',','.')));
+        if(field==='onsetMinutes'){if(matchesDate)add(field,value,provenance);}
+        else observe(field,value);
+      }
+    }
+    if(!matchesDate)continue;
     for(const fact of item.edited?[]:item.facts){
       if(replaced.has([item.key,fact.key].join('/'))||note.referenceDate&&fact.date&&fact.date!==note.referenceDate)continue;
       if(basalOnly){
@@ -151,11 +169,6 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     // Canonical vital matching accepts plain SpO2. Recognize the typographic subscript without changing the literal.
     const subscript=/^\s*SpO₂\s*[:=]?\s*(\d{2,3})\s*%\s*\.?$/iu.exec(item.text);
     if(subscript?.[1])add('spo2',String(Number(subscript[1])),provenance);
-    for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][]){
-      for(const match of (basalOnly?clauses.filter(clause=>!basalWord.test(clause)):[item.text]).flatMap(text=>[...text.matchAll(pattern)])){
-        if(match[1])add(field,String(Number(match[1].replace(',','.'))),provenance);
-      }
-    }
     if(/^\s*(?:entorno|contexto|servicio|contexto assistencial)\s*:/iu.test(item.text)){
       if(/\b(?:urgencias|urgências|emerg[eê]ncia)\b/iu.test(item.text))add('careSetting','ed',provenance);
       if(/\b(?:atenci[oó]n primaria|cuidados (?:de sa[uú]de )?prim[aá]rios)\b/iu.test(item.text))add('careSetting','primary',provenance);
@@ -165,6 +178,14 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     add('allergy','none',{...episodeField,literal:allergies});
   }
   const values:EpisodePlanFacts['values']={},conflicts:Field[]=[];
+  for(const field of datedFields){
+    const entries=observations[field];
+    const ambiguous=!source.integration.episodeDate&&new Set(entries.flatMap(entry=>entry.date?[entry.date]:[])).size>1;
+    if(ambiguous)temporalConflicts.add(field);
+    for(const entry of entries){
+      if(ambiguous||!note.referenceDate||!entry.date||entry.date===note.referenceDate)(facts[field]??=[]).push(entry);
+    }
+  }
   for(const key of Object.keys(facts) as Field[]){
     const unique=new Set(facts[key]?.map(item=>item.value));
     if(unique.size>1)conflicts.push(key);
@@ -224,6 +245,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   }
   // F3: a value that cannot be placed inside or outside a «basal» clause stays ambiguous and visible, never guessed.
   ambiguousBaseline.forEach(unavailable);
+  temporalConflicts.forEach(unavailable);
   if(allergyConflict)unavailable('allergy');
   if(note.flags.some(f=>f.code==='med_dose_discrepancy'&&current.some(i=>f.itemKeys.includes(i.key)&&/anticoagul|apixab|rivaroxab|heparin|warfarin/iu.test(i.text))))unavailable('recentAnticoagulant');
   if(conflicts.includes('glucoseUnit')||conflicts.includes('glucose')){
