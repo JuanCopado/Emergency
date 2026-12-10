@@ -1,0 +1,3 @@
+{"branch":"f2","sha":"1ce264cb3385e94400d137a7c9baf57056bea790","gate_cases":6,"cached_inputs_blocked":true,"evidence_regressions":"not_applicable","corrected_demographics":"not_applicable","runtime_allowed":false,"result":"PASS"}
+{"branch":"f3","sha":"96b068a76d4f39d0822cc28147857dea4ec53a46","gate_cases":6,"cached_inputs_blocked":true,"evidence_regressions":"PASS","corrected_demographics":"not_applicable","runtime_allowed":false,"result":"PASS"}
+{"branch":"f4","sha":"12bda2941f91af8e20cd62a77d40b853cb127c22","gate_cases":6,"cached_inputs_blocked":true,"evidence_regressions":"PASS","corrected_demographics":"PASS","runtime_allowed":false,"result":"PASS"}
