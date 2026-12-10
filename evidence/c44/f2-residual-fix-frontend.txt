@@ -4,5 +4,5 @@
 
  Test Files  10 passed (10)
       Tests  93 passed (93)
-   Start at  15:08:45
-   Duration  13.58s (transform 3.54s, setup 6.07s, import 4.59s, tests 5.24s, environment 52.17s)
+   Start at  15:13:56
+   Duration  25.72s (transform 14.05s, setup 18.55s, import 15.71s, tests 8.97s, environment 96.23s)

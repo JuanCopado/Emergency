@@ -1,3 +1,5 @@
+Actualización: este documento es antecedente; el alcance vigente de A01 residual y orden JSON está en CODEX_C44_RESIDUAL_CORREGIDO.md.
+
 # C44 · corrección de los siete hallazgos y reauditoría
 
 10/12/2026 · REAUDITORÍA FOCAL PASS · CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
