@@ -2,7 +2,7 @@
  * Reports and exports of the integrated note. Pure and local: each line is a clinician-visible item exactly as
  * extracted or corrected; nothing is generated. Empty sections are listed as "not documented", never as normal.
  */
-import { appendToField, type NoteField } from '../textStructuring';
+import { appendToField, fold, type NoteField } from '../textStructuring';
 import { noteTextReport, type FinalDocumentCollections } from '../finalDocument';
 import type { ReportItem } from '../types';
 import { isHistorySection, type Section } from './terms';
@@ -36,7 +36,14 @@ const EXPECTED: Record<ReportKind, Section[]> = {
   transfer: ['chief', 'hpi', 'allergies', 'meds', 'vitals', 'diagnoses', 'plan'],
 };
 
-const bullet = (item: Item) => `- ${item.text.trim().replace(/\n+/g, ' ')}`;
+/** C43/W1: a provisional diagnosis keeps the heading written in its source when its own text does not contain it. */
+export function withProvisionalLabel(item: Item): string {
+  const text = item.text.trim();
+  const label = item.provisionalLabel?.trim();
+  if (!item.provisional || !label || fold(text).includes(fold(label))) return text;
+  return `${label}: ${text}`;
+}
+const bullet = (item: Item) => `- ${withProvisionalLabel(item).replace(/\n+/g, ' ')}`;
 
 export type BuiltReport = { text: string; missing: Section[]; itemKeys: string[] };
 
@@ -207,7 +214,7 @@ export function planFieldApplication(note: IntegratedNote, current: Record<NoteF
     const usable = isHistorySection(item.section) || item.scope === 'current';
     if (!field || !usable) { noTarget.push(item.key); continue; }
     if (item.section === 'meds' && item.med && item.med.status !== 'habitual' && item.med.status !== 'unclear' && item.med.status !== 'suspended') { noTarget.push(item.key); continue; }
-    const line = prefixed.includes(item.section) ? `${sectionLabels[item.section]}: ${item.text.trim()}` : item.text.trim();
+    const line = prefixed.includes(item.section) ? `${sectionLabels[item.section]}: ${item.text.trim()}` : withProvisionalLabel(item);
     const result = appendToField(next[field], line);
     next[field] = result.value;
     (result.changed ? applied : alreadyPresent).push(item.key);

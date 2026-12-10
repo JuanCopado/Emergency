@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import AcuteMedications from '../pages/AcuteMedications';
 import { renderAt } from './render';
@@ -139,4 +139,55 @@ it.each(['es','pt'])('starts with the clinical problem and clears the previous p
  expect(screen.getByLabelText('kg')).toHaveValue('');
  expect(screen.getByLabelText('Alergia')).toHaveValue('');
  expect(api).toHaveBeenCalledTimes(1);
+});
+
+it('P1 idioma: la fuente canónica inglesa se marca TRADUCCIÓN CLÍNICA PENDIENTE y el original solo se abre a petición',async () => {
+  vi.spyOn(globalThis,'fetch').mockResolvedValue(response(catalog));
+  await mount();
+  const region=screen.getByRole('region',{name:'Fuente y precauciones'});
+  const pending=region.querySelector('[data-translation-status="pending"]')!;
+  expect(pending.textContent).toContain('TRADUCCIÓN CLÍNICA PENDIENTE');
+  const original=pending.querySelector('details[data-original-source]')!;
+  expect(original.getAttribute('lang')).toBe('en');
+  expect(original.hasAttribute('open')).toBe(false);
+  expect(original.querySelector('summary')?.textContent).toBe('Consultar el original en inglés (voluntario)');
+});
+
+
+it('P1 idioma: informe, avisos, exportación e impresión se etiquetan como formato de la fuente',async () => {
+  const fetcher=vi.spyOn(globalThis,'fetch').mockResolvedValueOnce(response(catalog)).mockResolvedValueOnce(response(outcome));
+  await mount(); enter('70'); calculate();
+  const region=await screen.findByRole('region',{name:'Resultado farmacológico'});
+  const labels=()=>[...document.querySelectorAll('[data-translation-status="source-original"]')];
+  expect(region.querySelector('[data-translation-status="source-original"] + [data-testid="acute-warnings"]')).not.toBeNull();
+  // Preview and print render the backend sections unchanged (the backend persists the notice): no UI-only label that the downloaded files would lack.
+  expect(screen.getByTestId('acute-export-content').querySelector('[data-translation-status]')).toBeNull();
+  expect(labels()[0]?.textContent).toContain('TRADUCCIÓN CLÍNICA PENDIENTE');
+  expect(labels()[0]?.textContent).toContain('No es una traducción');
+  fireEvent.click(screen.getByRole('checkbox'));
+  expect(document.querySelector('.acute-print-sheet [data-print-body]')?.textContent).toBe(screen.getByTestId('acute-export-content').textContent);
+  expect(fetcher).toHaveBeenCalledTimes(2);
+});
+
+it('P1 idioma: la exportación pide el original canónico sin idioma; los bytes son los del backend con su aviso persistido',async () => {
+  const fetcher=vi.spyOn(globalThis,'fetch').mockResolvedValueOnce(response(catalog)).mockResolvedValueOnce(response(outcome))
+    .mockResolvedValueOnce(response({filename:'out.json',mime_type:'application/json',content_base64:'e30='}));
+  vi.spyOn(HTMLAnchorElement.prototype,'click').mockImplementation(()=>{});
+  await mount(); enter('70'); calculate(); await screen.findByRole('checkbox');
+  fireEvent.click(screen.getByRole('checkbox')); fireEvent.click(screen.getByRole('button',{name:'Exportar JSON'}));
+  await waitFor(()=>expect(fetcher).toHaveBeenCalledTimes(3));
+  const body=JSON.parse(String((fetcher.mock.calls[2]?.[1] as RequestInit).body));
+  expect(Object.keys(body).sort()).toEqual(['calculation','confirmed','expected_result','format']);
+});
+
+it('C22 v4: la impresión repite en cada página el encabezado de borrador del backend, el mismo de PDF/DOCX',async () => {
+  const header='BORRADOR NO VALIDADO · Farmacología aguda · CLINICALLY_PENDING · no es una orden médica';
+  const withHeader={...outcome,report:{...outcome.report,running_header:header}};
+  vi.spyOn(globalThis,'fetch').mockResolvedValueOnce(response(catalog)).mockResolvedValueOnce(response(withHeader));
+  await mount(); enter('70'); calculate();
+  await screen.findByRole('region',{name:'Resultado farmacológico'});
+  fireEvent.click(screen.getByRole('checkbox'));
+  const notice=document.querySelector('.acute-print-sheet thead [data-print-running-notice]');
+  expect(notice?.textContent).toBe(header);
+  expect(screen.getByTestId('acute-export-content').textContent).not.toContain(header);
 });

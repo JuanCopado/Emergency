@@ -1,4 +1,5 @@
 import EpisodeFactsPanel from './EpisodeFactsPanel';
+import ReferencePlanDocument from './PlanDocumentView';
 import {contextForPlan,episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
 import PlanActions from './PlanActions';
 import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanReviewSections';
@@ -29,6 +30,7 @@ export default function CompleteFourPlan({source,episode,caseText,onCaseChange,o
  return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="complete-four-plan">
   <header className="space-y-2"><h1 className="text-2xl font-bold">Plan inicial · {source.title}</h1><p>Una propuesta conjunta del caso: tratamientos seleccionados, dosis, vías, fases, vigilancia y fuentes.</p>
    <p role="note" className="rounded-xl border border-warn p-3 font-semibold">SIMULACIÓN · NO USAR EN PACIENTES. Contenido candidato aceptado por el propietario para evaluación local el {fourEvidence.ownerAcceptance.date}; siguen vigentes variantes, límites y revisión de cada caso. La aceptación de sepsis/EAP se conserva. Sin despliegue. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.</p></header>
+  <ReferencePlanDocument family="four" planKey={source.key} title={source.title}/>
   <EpisodeFactsPanel episode={episode}/>
   <PlanActions actions={items.filter(action=>action.id.startsWith("decision:"))} sources={sources} review={review}/>
   <section className="card space-y-4 p-4" aria-label="Caso y condiciones">
