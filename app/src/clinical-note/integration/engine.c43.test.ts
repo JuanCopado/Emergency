@@ -69,3 +69,28 @@ describe('C43/W1 · la provisionalidad explícita permanece visible y trazable',
     expect(dx(text).map(item => [item.text.trim(), item.provisional ?? false])).toEqual([['Neumonía adquirida en la comunidad.', true], ['EPOC.', false]]);
   });
 });
+
+// C44: «Diagnóstico de trabajo» (es) y «Diagnóstico de trabalho» (pt) caían en Exploración y sin marca provisional
+// (reproducido en aa386765). Mismo tratamiento que «Diagnóstico provisional»; sin inferir diagnósticos.
+describe('C44 · «diagnóstico de trabajo / de trabalho» como diagnóstico provisional', () => {
+  const run = (kind: 'text' | 'paste', text: string) => integrate(upsertDoc(emptyState(), makeDoc({ id: 'c44', name: 'c44', kind, text }))).items;
+  it.each([
+    ['Diagnóstico de trabajo: neumonía adquirida en la comunidad.', 'neumonía adquirida en la comunidad', /Diagnóstico de trabajo/u],
+    ['Diagnóstico de trabalho: pneumonia adquirida na comunidade.', 'pneumonia adquirida na comunidade', /Diagnóstico de trabalho/u],
+  ])('%s', (line, expected, label) => {
+    for (const kind of ['text', 'paste'] as const) {
+      const items = run(kind, `Exploración: crepitantes en base derecha. ${line}`);
+      const dx = items.filter(item => item.section === 'diagnoses');
+      expect(dx).toHaveLength(1);
+      expect(dx[0]!.text).toContain(expected);
+      expect(dx[0]!.text).toMatch(label);
+      expect(dx[0]!.provisional).toBe(true);
+      expect(dx[0]!.uncertain).toBe(true);
+      expect(items.filter(item => item.section === 'exam').map(item => item.text).join(' ')).not.toContain(expected);
+    }
+  });
+  it('«trabajo respiratorio» en Exploración no abre un ámbito diagnóstico', () => {
+    const items = run('text', 'Exploración: sin trabajo respiratorio grave.');
+    expect(items.filter(item => item.section === 'diagnoses')).toHaveLength(0);
+  });
+});

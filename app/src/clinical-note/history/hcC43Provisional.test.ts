@@ -30,3 +30,13 @@ describe('C43/W1 · historia libre y nota clásica', () => {
     expect(confirmed).not.toMatch(/provisional/iu);
   });
 });
+
+describe('C44 · «diagnóstico de trabajo» en la historia libre', () => {
+  it('no confirmado en la historia y visible en el documento', () => {
+    expect(dxEntries('Diagnóstico de trabajo: neumonía adquirida en la comunidad.').map(entry => entry.certainty)).toEqual(['suspected']);
+    expect(dxEntries('Diagnóstico de trabalho: pneumonia adquirida na comunidade.').map(entry => entry.certainty)).toEqual(['suspected']);
+    const text = renderHistory(buildClinicalHistory(state('Diagnóstico de trabajo: neumonía adquirida en la comunidad.')), { language: 'es', withSources: false });
+    expect(text).toContain('Diagnóstico de trabajo: neumonía adquirida en la comunidad.');
+    expect(text).toContain('no confirmado');
+  });
+});

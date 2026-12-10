@@ -29,7 +29,10 @@ export const LIST_SECTIONS: readonly Section[] = [
 ];
 
 /** Folded diagnosis headings that state the diagnosis is provisional / a working diagnosis (C43/W1). */
-export const PROVISIONAL_DIAGNOSIS_HEADINGS = ['diagnostico provisional', 'diagnostico provisorio', 'provisional diagnosis', 'working diagnosis'];
+// C44: «diagnóstico de trabajo» (es) y «diagnóstico de trabalho» (pt) son el término habitual de «working diagnosis»; sin ellos
+// el diagnóstico caía en Exploración y sin marca provisional (mismo defecto que C43/F1–W1).
+export const PROVISIONAL_DIAGNOSIS_HEADINGS = ['diagnostico provisional', 'diagnostico provisorio', 'diagnostico de trabajo', 'diagnostico de trabalho',
+  'provisional diagnosis', 'working diagnosis'];
 
 export const HEADING_ALIASES: Record<Exclude<Section, 'unassigned'>, string[]> = {
   chief: ['motivo de consulta', 'motivo', 'mc', 'motivo de ingreso', 'motivo da consulta', 'queja principal', 'queixa principal',
