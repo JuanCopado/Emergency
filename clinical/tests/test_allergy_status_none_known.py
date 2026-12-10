@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'scripts'), str(Path(__file__).resolve().parent)]
 from test_therapeutic_plan_workflow import clean_note
-from clinical_note_support import detect_data_quality_issues, validate_for_export, validate_contract
+from clinical_note_support import detect_data_quality_issues, is_general_allergy_negation, validate_for_export, validate_contract
 from clinical_note_api import export_note_bytes
 
 
@@ -56,6 +56,25 @@ class AllergyStatusNoneKnown(unittest.TestCase):
             with self.subTest(note=note['history']):
                 self.assertIn('ALLERGY_STATUS_INCONSISTENT', {i['code'] for i in detect_data_quality_issues(note)})
         self.assertNotIn('ALLERGY_STATUS_INCONSISTENT', {i['code'] for i in detect_data_quality_issues(nkda())})
+
+    def test_none_known_with_a_non_negating_literal_blocks_and_is_never_exported_as_negation(self):
+        # Work 10/12: API payload with none_known, empty list and an allergen as the «literal».
+        for statement in ['Penicilina', 'Sin alergias conocidas salvo penicilina', 'NKDA pero reacción a contraste yodado',
+                          'Alergias desconocidas', 'no conocidas.\nPenicilina']:
+            with self.subTest(statement=statement):
+                note = nkda(statement=statement)
+                self.assertIn('ALLERGY_STATUS_INCONSISTENT', {i['code'] for i in detect_data_quality_issues(note)})
+                self.assertIn('ALLERGY_STATUS_INCONSISTENT', {f['code'] for f in validate_for_export(note)['findings']})
+        self.assertNotIn('ALLERGY_STATUS_INCONSISTENT', {i['code'] for i in detect_data_quality_issues(nkda(statement='NKDA\nSin alergias medicamentosas conocidas.'))})
+
+    def test_shared_contract_cases_match_the_app_reading(self):
+        contract = json.loads((Path(__file__).resolve().parents[1] / 'qa' / 'allergy-general-negation.json').read_text(encoding='utf-8'))
+        for line in contract['cases']['none_known'] + contract['phrases']:
+            with self.subTest(line=line):
+                self.assertTrue(is_general_allergy_negation(line))
+        for line in contract['cases']['documented']:
+            with self.subTest(line=line):
+                self.assertFalse(is_general_allergy_negation(line))
 
 
 if __name__ == '__main__':

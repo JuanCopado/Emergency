@@ -366,6 +366,16 @@ def scan_privacy(note, policy=None):
                                  "message": f"Possible direct identifier detected in free text ({rid})."})
     return findings
 
+_ALLERGY_NEGATION = json.loads((Path(__file__).resolve().parents[1] / "qa" / "allergy-general-negation.json").read_text(encoding="utf-8"))
+_ALLERGY_PREFIX = re.compile(r"^(?:%s)\s*[:\-]\s*" % "|".join(map(re.escape, _ALLERGY_NEGATION["label_prefixes"])))
+_ALLERGY_PHRASES = frozenset(_ALLERGY_NEGATION["phrases"])
+
+def is_general_allergy_negation(line):
+    """C47: same strict reading as app/src/clinical-note/allergyStatus.ts (shared contract)."""
+    folded = " ".join(unicodedata.normalize("NFD", str(line)).encode("ascii", "ignore").decode().lower().split())
+    core = re.sub(r"[\s.;,!]+$", "", _ALLERGY_PREFIX.sub("", re.sub(r"^[-•*]\s*", "", folded)))
+    return core in _ALLERGY_PHRASES
+
 def detect_data_quality_issues(note):
     issues = []
     encounter = note.get("encounter", {})
@@ -382,13 +392,15 @@ def detect_data_quality_issues(note):
     if not isinstance(h.get("allergies"), list):
         issues.append({"severity": "ALERT", "code": "ALLERGY_STATUS_UNCLEAR",
                        "message": "Allergy status is not represented as a reviewed list."})
-    # C47: the additive allergy_status must agree with the list it qualifies.
+    # C47: the additive allergy_status must agree with the list it qualifies, and «none_known» needs a literal
+    # statement whose every line is a general negation under the contract shared with the app.
     status = h.get("allergy_status")
+    statement = [line for line in str(h.get("allergy_statement") or "").splitlines() if line.strip()]
     if status is not None and isinstance(h.get("allergies"), list) and (
             (status in {"none_known", "not_recorded"} and h["allergies"]) or (status == "documented" and not h["allergies"])
-            or (status == "none_known" and not str(h.get("allergy_statement") or "").strip())):
+            or (status == "none_known" and (not statement or not all(is_general_allergy_negation(line) for line in statement)))):
         issues.append({"severity": "STOP", "code": "ALLERGY_STATUS_INCONSISTENT",
-                       "message": "allergy_status contradicts the allergy list or lacks the literal negation."})
+                       "message": "allergy_status contradicts the allergy list or its literal statement is not a general negation."})
     for section, reports in note.get("complementary_tests", {}).items():
         for i, report in enumerate(reports):
             if report.get("ai_interpretation") and not report.get("provenance"):
