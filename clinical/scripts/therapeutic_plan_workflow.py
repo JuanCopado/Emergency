@@ -128,7 +128,7 @@ def trusted_source_paths(note):
     if not _valid_signature(plan["generation_token"], _sign("therapy-draft-v1", _metadata(plan))):
         return set()
     try:
-        reference = build_reference(plan["diagnosis"]["module_id"], plan["population"])
+        reference = build_reference(plan["diagnosis"]["module_id"], plan["population"], note.get("evidence_refs"))
     except (KeyError, ValueError, OSError, RuntimeError):
         return set()
     if any(plan[key] != reference[key] for key in ("reference_text", "source_refs", "source_revision", "missing_requirements")):
@@ -161,7 +161,7 @@ def suggest(payload):
         if not any(x.get("diagnosis") == selection["label"] and selection["module_id"] in x.get("source_modules", []) for x in candidates):
             return {"blocked": True, "issues": [_issue(note, "THERAPY_SELECTION_INVALID")], "plan": None}
     try:
-        reference = build_reference(selection["module_id"], population)
+        reference = build_reference(selection["module_id"], population, note.get("evidence_refs"))
     except (KeyError, ValueError, RuntimeError):
         return {"blocked": True, "issues": [_issue(note, "THERAPY_SELECTION_INVALID")], "plan": None}
     plan = {
@@ -202,7 +202,7 @@ def _check_draft(note):
         if plan["flow"].get("source_review_revision") != review_revision(plan["diagnosis"]["module_id"]):
             issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
     try:
-        reference = build_reference(plan["diagnosis"]["module_id"], plan["population"])
+        reference = build_reference(plan["diagnosis"]["module_id"], plan["population"], note.get("evidence_refs"))
         if any(plan[key] != reference[key] for key in ("source_revision", "source_refs", "reference_text")):
             issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
     except (ValueError, KeyError, OSError, RuntimeError):

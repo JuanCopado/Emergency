@@ -69,6 +69,7 @@ EXPORT_TRANSLATIONS = {
     "Estado funcional": {"en": "Functional status", "zh": "功能状态"},
     "Estado cognitivo": {"en": "Cognitive status", "zh": "认知状态"},
     "Contexto domiciliário": {"en": "Living context", "zh": "居住情况"},
+    "Sem alergias conhecidas (texto literal: «{statement}»).": {"en": "No known allergies (literal text: «{statement}»).", "zh": "无已知过敏史（原文：«{statement}»）。"},
     "Alergias não documentadas; confirmar revisão.": {"en": "Allergies not documented; confirm review.", "zh": "未记录过敏史；请确认复核。"},
     "Alergias sem registo nos campos estruturados; verificar as alergias do relatório antes de prescrever.": {"en": "Allergies not recorded in structured fields; check the allergies in the report before prescribing.", "zh": "结构化字段未记录过敏史；处方前请核对报告中的过敏信息。"},
     "Tomado do texto do episódio (citação literal)": {"en": "Taken from the episode text (literal quote)", "zh": "取自病历文本（原文引用）"},

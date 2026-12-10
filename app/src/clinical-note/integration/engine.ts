@@ -502,6 +502,8 @@ const COURSE_TOLERANCE = /\b(?:cumpriu|completou|terminou|tomou|tolerou|completo
 const reactionOf = (text: string): string | null => /\(([^)]{3,40})\)/.exec(text)?.[1]?.trim() ?? null;
 /** "Pendiente de confirmar alergias", "alergias desconocidas": unknown, which is neither an allergy nor a negation. */
 export const ALLERGY_UNKNOWN = /\b(?:pendiente de (?:confirmar|aclarar|verificar)|por (?:confirmar|aclarar|esclarecer)|a confirmar|desconocid[oa]s?|desconhecid[oa]s?|no (?:se )?(?:puede|pudo) (?:confirmar|obtener)|nao (?:foi possivel|e possivel) confirmar|unknown|not known|no consta)\b/;
+/** C47: a written statement that denies allergies in general («no conocidas», «NKDA») and names no allergen; same reading as the history's allergyGeneral. */
+export const isGeneralAllergyNegation = (text: string): boolean => { const a = parseAllergy(text); return !!a && a.polarity === 'none' && !a.name.trim(); };
 function parseAllergy(text: string): AllergyInfo | null {
   const folded = fold(text);
   if (ALLERGY_UNKNOWN.test(folded) && !/\balergi\p{L}*\s+(?:a|al|ao)\s+\p{L}/u.test(folded)) return null;

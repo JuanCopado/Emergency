@@ -8,13 +8,13 @@ import {syntheticTherapeuticPlan,syntheticTherapeuticReview} from '../test/fixtu
 import {synchronizeEpisodePlanDocuments} from './episodePlanDocuments';
 import {candidateExportProjection,createCandidateExportBridge} from './candidatePlanExport';
 vi.mock('../clinical-note/api',()=>({suggestTherapeuticPlan:vi.fn(),validateTherapeuticPlan:vi.fn()}));
-function fixture(){
+function fixture(allergyLine='Alergias: Penicilina'){
  const note=structuredClone(rawNote) as ClinicalNotePayload;
  note.privacy.direct_identifiers_removed=true;note.privacy.free_text_screened=true;
  note.clinician_validation.reviewed=true;
  const draft={adultPlanReview:null,adultPlanRevision:1,adultPlanDocuments:null,adultPlanDrafts:{},
   age:'35',ageUnit:'years',therapyWeight:'70',allergies:'',meds:'',integration:emptyState(),vitalSets:[],
-  workspaceText:'Paciente de 35 años, 70 kg\nEnfermedad actual: HISTORIA SINTÉTICA\nAlergias: Penicilina\nMedicación habitual: Metformina 500 mg cada 12 h',
+  workspaceText:`Paciente de 35 años, 70 kg\nEnfermedad actual: HISTORIA SINTÉTICA\n${allergyLine}\nMedicación habitual: Metformina 500 mg cada 12 h`,
   workspaceFinal:'',workspaceFinalOrigin:null,workspaceFinalEdited:false,plan:'',chief:'',hpi:'',pmh:'',exam:'',problems:'',
   discharge:{report:'',instructions:'INSTRUCCIONES SINTÉTICAS',treatment:'',followUp:'',warningSigns:''},clinicianReviewed:false,therapeuticReview:null,therapyValidatedSnapshot:null} as unknown as Draft;
  const review={condition:'synthetic',title:'SYNTHETIC',text:'Tratamiento sintético\nDOSE_SYNTHETIC\nFuente: https://example.invalid/source',revision:1,stale:false,reviewedActionIds:['treatment:synthetic'],medicationSafetyReviewed:true as const};
@@ -31,10 +31,15 @@ beforeEach(()=>{
 it('exports the authored final-note fields, exact complete treatment and sources as a manual plan, without inventing canonical source refs',()=>{
  const{note,draft}=fixture();const p=candidateExportProjection(note,draft,{});
  expect(p.note.encounter.age.years).toBe(35);expect(p.context.weight_kg).toBe(70);
- expect(p.note.history.present_illness).toContain('HISTORIA SINTÉTICA');expect(p.note.history.allergies[0]?.substance).toBe('Penicilina');
+ expect(p.note.history.present_illness).toContain('HISTORIA SINTÉTICA');expect(p.note.history.allergies[0]?.substance).toBe('Penicilina');expect(p.note.history.allergy_status).toBe('documented');
  expect(p.sections.medications).toContain('DOSE_SYNTHETIC');expect(p.sections.medications).toContain('https://example.invalid/source');
  expect(p.note.discharge?.report).toContain('DOSE_SYNTHETIC');expect(p.note.discharge?.instructions).toBe('INSTRUCCIONES SINTÉTICAS');expect(p.note.discharge?.treatment).toBe('');
  expect(p.selection.module_id).toBeNull();expect(p.selection.selection).toBe('manual');expect(p.note.discharge?.report).not.toContain('Fin de la propuesta terapéutica revisada.');
+});
+it('C47: «Alergias: no conocidas.» se proyecta como none_known con el literal, nunca como sustancia',()=>{
+ const{note,draft}=fixture('Alergias: no conocidas.');
+ const h=candidateExportProjection(note,draft,{}).note.history;
+ expect(h.allergies).toEqual([]);expect(h.allergy_status).toBe('none_known');expect(h.allergy_statement).toBe('no conocidas.');
 });
 it('calls real-workflow APIs in order and reuses the receipt only for the same reviewed version',async()=>{
  const{note,draft}=fixture();const bridge=createCandidateExportBridge();

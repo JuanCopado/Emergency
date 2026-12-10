@@ -463,7 +463,12 @@ def _history_and_timeline_sections(note, L, X, document, plan_course_transfer):
         sections.append((X["reconciliation"], [f"- {x}" for x in h["medication_discrepancies"]]))
 
     allergy_lines = [f"- {_allergy_txt(x)}" for x in h.get("allergies", [])]
-    if not allergy_lines and _has_report(note):
+    if not allergy_lines and h.get("allergy_status") == "none_known":
+        # C47: a general written negation, shown as such with its literal text (never a substance, never «not documented»).
+        statement = _txt(h.get("allergy_statement") or "")
+        allergy_lines = [(f"Sin alergias conocidas (texto literal: «{statement}»)." if es
+                          else export_label(language, "Sem alergias conhecidas (texto literal: «{statement}»).").format(statement=statement))]
+    elif not allergy_lines and _has_report(note):
         allergy_lines = [
             "Alergias sin registrar en los campos estructurados; comprobar las alergias del informe antes de prescribir." if es
             else export_label(language, "Alergias sem registo nos campos estruturados; verificar as alergias do relatório antes de prescrever.")
