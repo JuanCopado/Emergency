@@ -40,6 +40,9 @@ export type Entry = {
   medStatus?: 'current' | 'past';
   /** Allergy entries: written polarity. «Nega alergia à dipirona» is a specific denial, never «no allergies» nor an allergy. */
   allergyPolarity?: 'allergic' | 'denied' | 'tolerates' | 'unknown';
+  /** C43/F5: a denied entry that names no allergen («no conocidas», «sin alergias conocidas») is a general written
+   *  statement, not a specific denial of one substance. */
+  allergyGeneral?: true;
   /** HC-PLAN-01: role of the entry in the reconciliation of a critical value (never deleted, never silently replaced). */
   reconciliation?: { role: HcReconRole; fields: ReconField[]; marks: ReconMark[] };
 };
@@ -158,6 +161,7 @@ function entryOf(item: Item, state: IntegrationState, batches: Map<string, numbe
     provenance: provenanceOf(item, state, batches),
     ...(item.section === 'meds' ? { medStatus: item.med?.status === 'suspended' || temporality === 'past' ? 'past' as const : 'current' as const } : {}),
     ...(item.section === 'allergies' ? { allergyPolarity: unknown ? 'unknown' as const : item.negated || item.allergy?.polarity === 'none' ? 'denied' as const : item.allergy?.polarity === 'tolerates' ? 'tolerates' as const : 'allergic' as const } : {}),
+    ...(item.section === 'allergies' && !unknown && item.allergy?.polarity === 'none' && !item.allergy.name.trim() ? { allergyGeneral: true as const } : {}),
   };
 }
 

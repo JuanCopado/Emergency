@@ -12,7 +12,7 @@ type Labels = {
   sections: Record<HcSectionId, string>; notDocumented: string; notClassified: string;
   age: string; years: string; sex: string; sexValue: Record<'M' | 'F', string>; asWritten: string;
   sub: Record<'pmh' | 'pmh_surgical' | 'pmh_family' | 'habits' | 'baseline' | 'allergies' | 'meds' | 'vitals' | 'exam' | 'treatments_given' | 'evolution' | 'diagnoses' | 'assessment', string>;
-  allergiesNotDocumented: string; allergiesUnknown: string; allergiesDenied: string; medMentioned: string; sameAsChief: string; sameAsHpi: string;
+  allergiesNotDocumented: string; allergiesUnknown: string; allergiesDenied: string; allergiesNoneKnown: string; medMentioned: string; sameAsChief: string; sameAsHpi: string;
   superseded: string; correctionPending: string; correctionConfirmed: string; reconConflicted: string; reconField: Record<string, string>; past: string; pastMeds: string; uncertain: string; ruledOut: string; inferred: string; edited: string;
   panels: Record<LabPanel, string>; trend: string; trendDir: Record<'up' | 'down' | 'stable', string>; unordered: string; reference: string; high: string; low: string; replaced: string; replacedByCorrection: string; correctionValue: string; notCurrent: string; impliedUnit: string;
   modality: Record<StudyModality, string>; reportOrigin: string; pendingStudy: string; noImageAnalysis: string;
@@ -53,7 +53,7 @@ const LABELS: Record<HcLanguage, Labels> = {
       allergies: 'Alergias', meds: 'Medicación habitual', vitals: 'Constantes', exam: 'Exploración', treatments_given: 'Tratamientos realizados', evolution: 'Evolución',
       diagnoses: 'Diagnósticos', assessment: 'Valoración' },
     allergiesNotDocumented: 'Alergias: no consta (no se ha documentado; no equivale a «sin alergias»).', allergiesUnknown: 'desconocido / pendiente de confirmar',
-    allergiesDenied: 'Alergias negadas expresamente (negación específica; no equivale a «sin alergias»)', medMentioned: 'Medicación actual citada en antecedentes (fragmento literal)', sameAsChief: 'misma frase que el motivo de consulta', sameAsHpi: 'misma frase que la enfermedad actual',
+    allergiesDenied: 'Alergias negadas expresamente (negación específica; no equivale a «sin alergias»)', allergiesNoneKnown: 'Ausencia de alergias conocidas, según el texto (declaración general escrita; requiere confirmación)', medMentioned: 'Medicación actual citada en antecedentes (fragmento literal)', sameAsChief: 'misma frase que el motivo de consulta', sameAsHpi: 'misma frase que la enfermedad actual',
     superseded: 'sustituido por una corrección posterior; no se usa en cálculos', correctionPending: 'corrección pendiente de confirmación médica; ningún cálculo dependiente hasta confirmarla',
     correctionConfirmed: 'valor vigente confirmado por el médico', reconConflicted: 'valor discordante sin conciliar; ningún cálculo dependiente',
     reconField: { weight: 'peso', age: 'edad', bp: 'presión arterial', glucose: 'glucemia', crcl: 'aclaramiento de creatinina', creatinine: 'creatinina', onsetMinutes: 'hora de inicio', allergy: 'alergias', anticoagulation: 'anticoagulación' },
@@ -112,7 +112,7 @@ LABELS.pt = {
     allergies: 'Alergias', meds: 'Medicação habitual', vitals: 'Sinais vitais', exam: 'Exame objetivo', treatments_given: 'Tratamentos efetuados', evolution: 'Evolução',
     diagnoses: 'Diagnósticos', assessment: 'Avaliação' },
   allergiesNotDocumented: 'Alergias: não consta (não documentado; não equivale a «sem alergias»).', allergiesUnknown: 'desconhecido / por confirmar',
-  allergiesDenied: 'Alergias negadas expressamente (negação específica; não equivale a «sem alergias»)', medMentioned: 'Medicação atual citada nos antecedentes (fragmento literal)', sameAsChief: 'mesma frase do motivo de consulta', sameAsHpi: 'mesma frase da doença atual',
+  allergiesDenied: 'Alergias negadas expressamente (negação específica; não equivale a «sem alergias»)', allergiesNoneKnown: 'Ausência de alergias conhecidas, segundo o texto (declaração geral escrita; requer confirmação)', medMentioned: 'Medicação atual citada nos antecedentes (fragmento literal)', sameAsChief: 'mesma frase do motivo de consulta', sameAsHpi: 'mesma frase da doença atual',
   superseded: 'substituído por uma correção posterior; não é usado em cálculos', correctionPending: 'correção pendente de confirmação médica; nenhum cálculo dependente até a confirmar',
   correctionConfirmed: 'valor vigente confirmado pelo médico', reconConflicted: 'valor discordante não conciliado; nenhum cálculo dependente',
   reconField: { weight: 'peso', age: 'idade', bp: 'pressão arterial', glucose: 'glicemia', crcl: 'depuração de creatinina', creatinine: 'creatinina', onsetMinutes: 'hora de início', allergy: 'alergias', anticoagulation: 'anticoagulação' },
@@ -175,7 +175,7 @@ LABELS.en = {
     allergies: 'Allergies', meds: 'Usual medication', vitals: 'Vital signs', exam: 'Examination', treatments_given: 'Treatments given', evolution: 'Course',
     diagnoses: 'Diagnoses', assessment: 'Assessment' },
   allergiesNotDocumented: 'Allergies: not documented (this is not "no known allergies").', allergiesUnknown: 'unknown / to be confirmed',
-  allergiesDenied: 'Allergies explicitly denied (specific denial; this is not "no known allergies")', medMentioned: 'Current medication mentioned in the history (literal fragment)', sameAsChief: 'same sentence as the presenting complaint', sameAsHpi: 'same sentence as the present illness',
+  allergiesDenied: 'Allergies explicitly denied (specific denial; this is not "no known allergies")', allergiesNoneKnown: 'No known allergies, as written (general written statement; requires confirmation)', medMentioned: 'Current medication mentioned in the history (literal fragment)', sameAsChief: 'same sentence as the presenting complaint', sameAsHpi: 'same sentence as the present illness',
   superseded: 'replaced by a later correction; not used for calculations', correctionPending: 'correction pending clinician confirmation; no dependent calculation until confirmed',
   correctionConfirmed: 'current value confirmed by the clinician', reconConflicted: 'discordant value not reconciled; no dependent calculation',
   reconField: { weight: 'weight', age: 'age', bp: 'blood pressure', glucose: 'glucose', crcl: 'creatinine clearance', creatinine: 'creatinine', onsetMinutes: 'onset time', allergy: 'allergies', anticoagulation: 'anticoagulation' },
@@ -287,10 +287,13 @@ export function renderHistory(history: ClinicalHistory, options: RenderOptions):
     } else if (id === 'allergies_meds') {
       // HC-PT-01: a documented allergy and a specific written denial are never listed together.
       const allergies = history.sections.allergies_meds.filter(entry => entry.section === 'allergies');
-      const denied = allergies.filter(entry => entry.allergyPolarity === 'denied');
+      // C43/F5: a general written statement («no conocidas») is shown as such; it is neither a specific denial nor «no consta».
+      const general = allergies.filter(entry => entry.allergyPolarity === 'denied' && entry.allergyGeneral);
+      const denied = allergies.filter(entry => entry.allergyPolarity === 'denied' && !entry.allergyGeneral);
       const positive = allergies.filter(entry => entry.allergyPolarity !== 'denied');
-      body.push(...(positive.length ? sub(l.sub.allergies, positive) : denied.length ? [] : [l.allergiesNotDocumented]), ...sub(l.allergiesDenied, denied));
-      if (!positive.length && denied.length) body.push(l.allergiesNotDocumented);
+      body.push(...(positive.length ? sub(l.sub.allergies, positive) : denied.length || general.length ? [] : [l.allergiesNotDocumented]),
+        ...sub(l.allergiesNoneKnown, general), ...sub(l.allergiesDenied, denied));
+      if (!positive.length && !general.length && denied.length) body.push(l.allergiesNotDocumented);
       const meds = history.sections.allergies_meds.filter(entry => entry.section === 'meds');
       body.push(...sub(l.sub.meds, meds.filter(entry => entry.medStatus !== 'past')));
       if (history.medMentions.length) body.push(`${l.medMentioned}:`, ...history.medMentions.map(mention => `- ${flat(mention.text)}${src ? ` ⟨${l.source(mention.provenance.batch)}⟩` : ''}`));
