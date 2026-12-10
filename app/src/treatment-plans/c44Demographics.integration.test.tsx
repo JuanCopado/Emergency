@@ -9,13 +9,13 @@ import EpisodeFactsPanel from './EpisodeFactsPanel';
 const source={workspaceText:'Varón de 52 años. Constantes: PA 124/76 mmHg, peso 80 kg, SpO2 92 % basal',integration:emptyState(),age:'',ageUnit:'years' as const,therapyWeight:'',allergies:'',meds:''};
 it('shows explicit demographics in the episode UI without filling fields or adding candidates to calculation inputs',()=>{
  const episode=episodePlanFacts(source);
- // The pre-C44 legacy projection already reads age: the new candidates add no calculation input.
- expect(episode.values.age).toBe('52');
+ // The legacy route is now closed as well as the candidate channel.
+ expect(episode.values.age).toBeUndefined();
  expect(source.age).toBe('');
  expect(episode.structuredReview.candidates.age).toMatchObject({value:52,calcAllowed:false});
  expect(episode.structuredReview.candidates.sex).toMatchObject({value:'male',calcAllowed:false});
  const context=contextForPlan({age:'',weight:'',sex:'',caseText:''},episode);
- expect(context.age).toBe('52');expect(context.sex).toBe('');expect(context.weight).toBe('');
+ expect(context.age).toBe('');expect(context.sex).toBe('');expect(context.weight).toBe('');
  render(<MemoryRouter><ClinicalNoteDraftProvider><EpisodeFactsPanel episode={episode}/></ClinicalNoteDraftProvider></MemoryRouter>);
  const region=screen.getByRole('region',{name:'Datos explícitos pendientes de revisión'});
  expect(region.textContent).toContain('Edad: 52');expect(region.textContent).toContain('Sexo: male');
