@@ -14,6 +14,7 @@ import { hasLocalIdentifierLabel } from './privacy';
 import type { NoteField } from './textStructuring';
 import { sha256Hex } from './ocr/sidecarJson';
 import control from './ocr/__fixtures__/fid06-v2/readings_control_5cf3ac03_codex.json';
+import work from './ocr/__fixtures__/fid06-v2/readings_f5d7404b_codex.json';
 
 vi.mock('../lib/score-pdf', () => ({ readPdf: vi.fn(async () => []) }));
 const empty: Record<NoteField, string> = { chief: '', hpi: '', pmh: '', meds: '', allergies: '', exam: '', problems: '', plan: '' };
@@ -21,11 +22,11 @@ const IMAGES = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 1, 1]), new Uin
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
 let SHAS: string[] = [];
 
-function mockService() {
+function mockService(corpus: typeof control | typeof work = control) {
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
-    if (String(input).endsWith('/health')) return new Response(JSON.stringify({ service: 'emergency-ocr-local', ready: true, languages: ['es'], engines: control.engines }), { status: 200 });
-    const pages = control.pages.map((page, index) => ({ ...page, image_sha256: SHAS[index], image_b64: b64(IMAGES[index] as Uint8Array) }));
-    return new Response(JSON.stringify({ ...control, seconds: 2, pages }), { status: 200 });
+    if (String(input).endsWith('/health')) return new Response(JSON.stringify({ service: 'emergency-ocr-local', ready: true, languages: ['es'], engines: corpus.engines }), { status: 200 });
+    const pages = corpus.pages.map((page, index) => ({ ...page, image_sha256: SHAS[index], image_b64: b64(IMAGES[index] as Uint8Array) }));
+    return new Response(JSON.stringify({ ...corpus, seconds: 2, pages }), { status: 200 });
   }));
 }
 beforeAll(async () => {
@@ -190,5 +191,46 @@ describe('FID06-v2 control · páginas aceptadas en la interfaz', () => {
     fireEvent.change(screen.getByTestId('integration-input-language'), { target: { value: 'pt' } });
     await waitFor(() => expect(screen.queryAllByTestId('ocr-page')).toHaveLength(0));
     expect(stored()).toEqual([]);
+  });
+
+  it('B1 · corpus de Work (páginas rechazadas): transcribir solo la página 1 y reabrir conserva la página 2 con su imagen y filas', async () => {
+    mockService(work);
+    const tree = (open: boolean) => <ClinicalNoteDraftProvider>{open && <IntegrationPanel current={empty} onApply={vi.fn()} onUseAsReport={() => 'added'} hasIdentifier={hasLocalIdentifierLabel} />}<StoredDocs /></ClinicalNoteDraftProvider>;
+    const { rerender } = render(tree(true));
+    fireEvent.change(screen.getByTestId('integration-input-language'), { target: { value: 'es' } });
+    await screen.findByTestId('ocr-service-ready');
+    const file = new File([new Uint8Array([37, 80, 68, 70])], 'work.pdf', { type: 'application/pdf' });
+    Object.defineProperty(file, 'arrayBuffer', { value: async () => new Uint8Array([37, 80, 68, 70]).buffer });
+    fireEvent.change(screen.getByTestId('ocr-document'), { target: { files: [file] } });
+    await waitFor(() => expect(screen.getAllByTestId('ocr-image')).toHaveLength(2));
+    const [first, second] = screen.getAllByTestId('ocr-page');
+    expect(within(first!).getByTestId('ocr-page-rejected')).toBeTruthy();
+    expect(within(second!).getByTestId('ocr-page-rejected')).toBeTruthy();
+    const before = within(second!).getAllByTestId('ocr-pending-row').map(row => row.textContent);
+    expect(before.length).toBeGreaterThan(0);
+
+    // transcripción revisada solo de la página 1
+    const p1 = within(first!);
+    fireEvent.click(p1.getByTestId('ocr-identity-confirm'));
+    p1.getAllByTestId('ocr-pending-reviewed').forEach(box => fireEvent.click(box));
+    const narrative = within(p1.getByTestId('ocr-transcript'));
+    fireEvent.click(narrative.getByText('Transcripción revisada', { selector: 'summary' }));
+    fireEvent.change(narrative.getByRole('textbox'), { target: { value: 'Página 1 transcrita por el revisor de prueba.' } });
+    fireEvent.click(narrative.getByRole('checkbox'));
+    fireEvent.click(narrative.getByRole('button'));
+    expect(stored()).toHaveLength(1);
+    expect(stored()[0]!.ocrEvidence!.pages).toEqual([{ page: 1, imageSha256: SHAS[0] }]);
+
+    rerender(tree(false));
+    rerender(tree(true));
+    const pages = screen.getAllByTestId('ocr-page');
+    expect(pages).toHaveLength(1);
+    const p2 = within(pages[0]!);
+    expect(p2.getByTestId('ocr-page-rejected')).toBeTruthy();
+    expect(p2.getByTestId('ocr-image')).toBeTruthy();
+    expect(p2.getAllByTestId('ocr-pending-row').map(row => row.textContent)).toEqual(before);
+    expect(p2.getAllByTestId('ocr-pending-row').some(row => within(row).queryByTestId('ocr-pending-continuation'))).toBe(true);
+    expect(p2.getByTestId('ocr-identity-confirm')).not.toBeChecked();
+    expect(p2.getAllByTestId('ocr-pending-reviewed').every(box => !(box as HTMLInputElement).checked)).toBe(true);
   });
 });
