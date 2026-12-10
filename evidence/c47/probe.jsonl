@@ -1,0 +1,18 @@
+{"narrative":"Constantes: PA 124/76 mmHg, peso 80 kg, SpO2 92 % basal.","context":{"sbp":"124","dbp":"76","weight":"80"},"conflicts":[],"blocks":[]}
+{"narrative":"Peso 80 kg (2026-01-01). Peso 62 kg (2026-12-10).","context":{"weight":"80"},"conflicts":[],"blocks":[]}
+{"narrative":"Peso 80 lb.","context":{},"conflicts":[],"blocks":[]}
+{"narrative":"Peso 80.","context":{},"conflicts":[],"blocks":[]}
+{"narrative":"SpO2 92 % basal, PA 16/10 kPa.","context":{"sbp":"16","dbp":"10"},"conflicts":[],"blocks":[]}
+{"narrative":"PA 16/10 kPa.","context":{"sbp":"16","dbp":"10"},"conflicts":[],"blocks":[]}
+{"narrative":"PA 120/80 kPa.","context":{"sbp":"120","dbp":"80"},"conflicts":[],"blocks":[]}
+{"narrative":"SpO2 0.94.","context":{},"conflicts":[],"blocks":[]}
+{"narrative":"PA 130/80 mmHg (2026-01-01). PA 110/70 mmHg (2026-12-10).","context":{"sbp":"130","dbp":"80"},"conflicts":[],"blocks":[]}
+{"narrative":"ClCr 40 mL/min (2026-01-01). ClCr 80 mL/min (2026-12-10).","context":{"crcl":"40"},"conflicts":[],"blocks":[]}
+{"narrative":"NIHSS 5 (2026-01-01). NIHSS 10 (2026-12-10).","context":{"nihss":"5"},"conflicts":[],"blocks":[]}
+{"narrative":"Varón de 52 años (2026-01-01). Varón de 60 años (2026-12-10).","context":{"age":"52"},"conflicts":[],"blocks":[]}
+{"narrative":"Peso 80 kg. Peso 82 kg.","context":{"weight":"","resuscitationWeight":""},"conflicts":["weight"],"blocks":[{"targets":["plan"],"reason":"Resolver datos discordantes en la historia antes de cerrar el conjunto."}]}
+{"narrative":"Varón de 52 años y mujer de 60 años.","fill":{"age":{"value":52,"quote":"52 años","source":"Synthetic"},"sex":{"value":"male","quote":"Varón","source":"Synthetic"},"conflicts":[]},"blocking":false}
+{"narrative":"Paciente de 52 años o de 60 años.","fill":{"age":{"value":52,"quote":"52 años","source":"Synthetic"},"sex":null,"conflicts":[]},"blocking":false}
+{"narrative":"Paciente de 52 años (edad no confirmada).","fill":{"age":{"value":52,"quote":"52 años","source":"Synthetic"},"sex":null,"conflicts":[]},"blocking":false}
+{"narrative":"Madre: mujer de 63 años.","fill":{"age":null,"sex":null,"conflicts":[]},"blocking":false}
+{"narrative":"Paciente de 52 años. Corrección: paciente de 60 años.","fill":{"age":null,"sex":null,"conflicts":["age"]},"blocking":false}

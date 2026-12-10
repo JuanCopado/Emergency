@@ -1,0 +1,481 @@
+
+ RUN  v4.1.12 C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app
+
+ ❯ src/treatment-plans/episodePlanFacts.c46.test.ts (6 tests | 3 failed) 135ms
+   × does not choose an inferred old encounter date among repeated dated pressures: PA 130/80 mmHg (2026-01-01). PA 110/70 mmHg (2026-12-10). 112ms
+   × does not choose an inferred old encounter date among repeated dated pressures: PA 130/80 mmHg (2026-01-01). PA 130/80 mmHg (2026-12-10). 8ms
+   × withholds repeated weights from distinct dates even when the numbers agree 8ms
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts (3 tests | 3 failed) 311ms
+   × withholds temporally ambiguous crcl before it enters a plan context 129ms
+   × withholds temporally ambiguous nihss before it enters a plan context 11ms
+   × withholds temporally ambiguous age before it enters a plan context 170ms
+ ❯ src/clinical-note/integration/demographicFill.c46.test.ts (2 tests | 2 failed) 118ms
+   × does not reapply the original demographics after an explicit override 115ms
+   × includes edited contradictory text in the conflict census of other unedited sources 3ms
+ ❯ src/test/c46-demographics-provenance.test.tsx (1 test | 1 failed) 34ms
+   × revokes the old source citation after a case edit without overwriting occupied demographic fields 32ms
+
+warn - The `content` option in your Tailwind CSS configuration is missing or empty.
+warn - Configure your content sources or your generated CSS will be missing styles.
+warn - https://tailwindcss.com/docs/content-configuration
+stderr | src/test/c47-additional.test.tsx > preserves empty fields when applying an ambiguous source: Paciente de 52 años o de 60 años.
+Warning: An update to OcrReviewPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at OcrReviewPanel (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/OcrReviewPanel.tsx:16:27)
+    at div
+    at details
+    at section
+    at IntegrationPanel (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/IntegrationPanel.tsx:49:29)
+    at details
+    at div
+    at div
+    at div
+    at div
+    at ClinicalNoteEditor (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/pages/ClinicalNote.tsx:213:71)
+    at ClinicalNoteDraftScope (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/draft.tsx:154:35)
+    at ClinicalNoteDraftProvider (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/draft.tsx:124:38)
+    at ClinicalNoteDraftScope (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/draft.tsx:154:35)
+    at ClinicalNote
+    at RenderedRoute (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:6314:26)
+    at Outlet (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:7130:26)
+    at main
+    at div
+    at Layout (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/components/Layout.tsx:27:57)
+    at RenderedRoute (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:6314:26)
+    at Routes (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:7200:3)
+    at SettingsProvider (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/state/settings.tsx:18:29)
+    at Router (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:7139:13)
+    at MemoryRouter (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:7049:3)
+
+stderr | src/test/c47-additional.test.tsx > preserves empty fields when applying an ambiguous source: Paciente de 52 años (edad no confirmada).
+Warning: An update to OcrReviewPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at OcrReviewPanel (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/OcrReviewPanel.tsx:16:27)
+    at div
+    at details
+    at section
+    at IntegrationPanel (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/IntegrationPanel.tsx:49:29)
+    at details
+    at div
+    at div
+    at div
+    at div
+    at ClinicalNoteEditor (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/pages/ClinicalNote.tsx:213:71)
+    at ClinicalNoteDraftScope (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/draft.tsx:154:35)
+    at ClinicalNoteDraftProvider (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/draft.tsx:124:38)
+    at ClinicalNoteDraftScope (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/draft.tsx:154:35)
+    at ClinicalNote
+    at RenderedRoute (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:6314:26)
+    at Outlet (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:7130:26)
+    at main
+    at div
+    at Layout (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/components/Layout.tsx:27:57)
+    at RenderedRoute (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:6314:26)
+    at Routes (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:7200:3)
+    at SettingsProvider (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/state/settings.tsx:18:29)
+    at Router (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:7139:13)
+    at MemoryRouter (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:7049:3)
+
+stderr | src/test/c47-additional.test.tsx > preserves empty fields when applying an ambiguous source: Varón de 52 años y mujer de 60 años.
+Warning: An update to OcrReviewPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at OcrReviewPanel (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/OcrReviewPanel.tsx:16:27)
+    at div
+    at details
+    at section
+    at IntegrationPanel (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/IntegrationPanel.tsx:49:29)
+    at details
+    at div
+    at div
+    at div
+    at div
+    at ClinicalNoteEditor (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/pages/ClinicalNote.tsx:213:71)
+    at ClinicalNoteDraftScope (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/draft.tsx:154:35)
+    at ClinicalNoteDraftProvider (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/draft.tsx:124:38)
+    at ClinicalNoteDraftScope (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/clinical-note/draft.tsx:154:35)
+    at ClinicalNote
+    at RenderedRoute (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:6314:26)
+    at Outlet (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:7130:26)
+    at main
+    at div
+    at Layout (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/components/Layout.tsx:27:57)
+    at RenderedRoute (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:6314:26)
+    at Routes (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:7200:3)
+    at SettingsProvider (C:/Users/juanc/.codex/worktrees/c47-security/Emergency/app/src/state/settings.tsx:18:29)
+    at Router (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:7139:13)
+    at MemoryRouter (file:///C:/Users/juanc/OneDrive/Documentos/ChatGPT/PROYECTO%20EMERGENCY/Emergency/app/node_modules/react-router/dist/development/chunk-6KYCQHYJ.mjs:7049:3)
+
+stderr | src/test/c47-additional.test.tsx
+Warning: Please use the `legacy` build in Node.js environments.
+
+ ❯ src/test/c47-additional.test.tsx (4 tests | 4 failed) 1831ms
+   × retains an incompatible BP unit outside numeric plan inputs 111ms
+   × preserves empty fields when applying an ambiguous source: Paciente de 52 años o de 60 años. 656ms
+   × preserves empty fields when applying an ambiguous source: Paciente de 52 años (edad no confirmada). 539ms
+   × preserves empty fields when applying an ambiguous source: Varón de 52 años y mujer de 60 años. 522ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous crcl before it enters a plan context
+AssertionError: expected '40' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"40"
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:12:37
+     10|  const episode=episodePlanFacts({integration:emptyState(),workspaceTex…
+     11|  const context=contextForPlan({[field]:'',caseText:''},episode);
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+       |                                     ^
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous crcl before it enters a plan context
+AssertionError: expected [] to include 'crcl'
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:13:33
+     11|  const context=contextForPlan({[field]:'',caseText:''},episode);
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+     13|  expect.soft(episode.conflicts).toContain(field);
+       |                                 ^
+     14|  expect.soft(context[field]).toBe('');
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous crcl before it enters a plan context
+AssertionError: expected '40' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ 40
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:14:30
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+       |                              ^
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous crcl before it enters a plan context
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous nihss before it enters a plan context
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous age before it enters a plan context
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:15:120
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+       |                                                                                                                        ^
+     16| });
+     17|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous nihss before it enters a plan context
+AssertionError: expected '5' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"5"
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:12:37
+     10|  const episode=episodePlanFacts({integration:emptyState(),workspaceTex…
+     11|  const context=contextForPlan({[field]:'',caseText:''},episode);
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+       |                                     ^
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous nihss before it enters a plan context
+AssertionError: expected [] to include 'nihss'
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:13:33
+     11|  const context=contextForPlan({[field]:'',caseText:''},episode);
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+     13|  expect.soft(episode.conflicts).toContain(field);
+       |                                 ^
+     14|  expect.soft(context[field]).toBe('');
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous nihss before it enters a plan context
+AssertionError: expected '5' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ 5
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:14:30
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+       |                              ^
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous age before it enters a plan context
+AssertionError: expected '52' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"52"
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:12:37
+     10|  const episode=episodePlanFacts({integration:emptyState(),workspaceTex…
+     11|  const context=contextForPlan({[field]:'',caseText:''},episode);
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+       |                                     ^
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous age before it enters a plan context
+AssertionError: expected [] to include 'age'
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:13:33
+     11|  const context=contextForPlan({[field]:'',caseText:''},episode);
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+     13|  expect.soft(episode.conflicts).toContain(field);
+       |                                 ^
+     14|  expect.soft(context[field]).toBe('');
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46-final.test.ts > withholds temporally ambiguous age before it enters a plan context
+AssertionError: expected '52' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ 52
+
+ ❯ src/treatment-plans/episodePlanFacts.c46-final.test.ts:14:30
+     12|  expect.soft(episode.values[field]).toBeUndefined();
+     13|  expect.soft(episode.conflicts).toContain(field);
+     14|  expect.soft(context[field]).toBe('');
+       |                              ^
+     15|  expect.soft(episodeActionBlocks(episode,[]).some(block=>block.targets…
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46.test.ts > does not choose an inferred old encounter date among repeated dated pressures: PA 130/80 mmHg (2026-01-01). PA 110/70 mmHg (2026-12-10).
+ FAIL  src/treatment-plans/episodePlanFacts.c46.test.ts > does not choose an inferred old encounter date among repeated dated pressures: PA 130/80 mmHg (2026-01-01). PA 130/80 mmHg (2026-12-10).
+AssertionError: expected '130' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"130"
+
+ ❯ src/treatment-plans/episodePlanFacts.c46.test.ts:8:29
+      6|  'PA 130/80 mmHg (2026-01-01). PA 130/80 mmHg (2026-12-10).'])('does n…
+      7|  const episode=episodePlanFacts({...blank,workspaceText});
+      8|  expect(episode.values.sbp).toBeUndefined();expect(episode.conflicts).…
+       |                             ^
+      9|  expect(contextForPlan({sbp:'130',dbp:'80',caseText:''},episode).sbp).…
+     10| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46.test.ts > withholds repeated weights from distinct dates even when the numbers agree
+AssertionError: expected '80' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"80"
+
+ ❯ src/treatment-plans/episodePlanFacts.c46.test.ts:17:32
+     15| it('withholds repeated weights from distinct dates even when the numbe…
+     16|  const episode=episodePlanFacts({...blank,workspaceText:'Peso 80 kg (2…
+     17|  expect(episode.values.weight).toBeUndefined();expect(episode.conflict…
+       |                                ^
+     18|  expect(contextForPlan({weight:'80',caseText:''},episode).weight).toBe…
+     19| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  src/test/c46-demographics-provenance.test.tsx > revokes the old source citation after a case edit without overwriting occupied demographic fields
+AssertionError: expected '{"age":{"value":52,"quote":"52 años",…' to be 'null' // Object.is equality
+
+Expected: "null"
+Received: "{"age":{"value":52,"quote":"52 años","source":"Synthetic"},"sex":null}"
+
+ ❯ src/test/c46-demographics-provenance.test.tsx:15:55
+     13|  expect(screen.getByTestId('provenance').textContent).toContain('52 añ…
+     14|  fireEvent.click(screen.getByText('Edit case'));
+     15|  expect(screen.getByTestId('provenance').textContent).toBe('null');
+       |                                                       ^
+     16|  expect(screen.getByTestId('age').textContent).toBe('52');
+     17|  expect(screen.getByTestId('sex').textContent).toBe('male');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  src/test/c47-additional.test.tsx > retains an incompatible BP unit outside numeric plan inputs
+AssertionError: expected [ '16', '10' ] to deeply equal [ '', '' ]
+
+- Expected
++ Received
+
+  [
+-   "",
+-   "",
++   "16",
++   "10",
+  ]
+
+ ❯ src/test/c47-additional.test.tsx:11:24
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  src/test/c47-additional.test.tsx > preserves empty fields when applying an ambiguous source: Paciente de 52 años o de 60 años.
+ FAIL  src/test/c47-additional.test.tsx > preserves empty fields when applying an ambiguous source: Paciente de 52 años (edad no confirmada).
+AssertionError: expected [ '52', 'unknown' ] to deeply equal [ '', 'unknown' ]
+
+- Expected
++ Received
+
+  [
+-   "",
++   "52",
+    "unknown",
+  ]
+
+ ❯ src/test/c47-additional.test.tsx:18:166
+     16|  await screen.findByTestId('integration-note',{}, {timeout:3000});
+     17|  fireEvent.click(screen.getByTestId('integration-apply'));
+     18|  expect([document.querySelector<HTMLInputElement>('input[aria-label="E…
+       |                                                                                                                                                                      ^
+     19| });
+     20|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  src/test/c47-additional.test.tsx > preserves empty fields when applying an ambiguous source: Varón de 52 años y mujer de 60 años.
+AssertionError: expected [ '52', 'male' ] to deeply equal [ '', 'unknown' ]
+
+- Expected
++ Received
+
+  [
+-   "",
+-   "unknown",
++   "52",
++   "male",
+  ]
+
+ ❯ src/test/c47-additional.test.tsx:18:166
+     16|  await screen.findByTestId('integration-note',{}, {timeout:3000});
+     17|  fireEvent.click(screen.getByTestId('integration-apply'));
+     18|  expect([document.querySelector<HTMLInputElement>('input[aria-label="E…
+       |                                                                                                                                                                      ^
+     19| });
+     20|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  src/clinical-note/integration/demographicFill.c46.test.ts > does not reapply the original demographics after an explicit override
+AssertionError: expected { value: 52, quote: '52 años', …(1) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "quote": "52 años",
+  "source": "Synthetic",
+  "value": 52,
+}
+
+ ❯ src/clinical-note/integration/demographicFill.c46.test.ts:9:19
+      7|  state={...state,overrides:{[item.key]:{text:'Mujer de 60 años.'}}};
+      8|  const fill=demographicFill(integrate(state,{quickPasteId:'paste'}),st…
+      9|  expect(fill.age).toBeNull();expect(fill.sex).toBeNull();
+       |                   ^
+     10| });
+     11| it('includes edited contradictory text in the conflict census of other…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  src/clinical-note/integration/demographicFill.c46.test.ts > includes edited contradictory text in the conflict census of other unedited sources
+AssertionError: expected { value: 52, quote: '52 años', …(1) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "quote": "52 años",
+  "source": "Synthetic",
+  "value": 52,
+}
+
+ ❯ src/clinical-note/integration/demographicFill.c46.test.ts:16:19
+     14|  state=upsertDoc({...state,overrides:{[item.key]:{text:'Mujer de 60 añ…
+     15|  const fill=demographicFill(integrate(state,{quickPasteId:'paste'}),st…
+     16|  expect(fill.age).toBeNull();expect(fill.sex).toBeNull();expect(fill.c…
+       |                   ^
+     17| });
+     18|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+
+ Test Files  5 failed | 6 passed (11)
+      Tests  13 failed | 76 passed (89)
+   Start at  16:25:56
+   Duration  27.70s (transform 4.56s, setup 2.55s, import 6.25s, tests 24.80s, environment 13.06s)
+

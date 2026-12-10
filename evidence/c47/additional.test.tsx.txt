@@ -1,0 +1,19 @@
+import {cleanup,fireEvent,screen} from '@testing-library/react';
+import {afterEach,expect,it} from 'vitest';
+import ClinicalNote from '../pages/ClinicalNote';
+import {renderAt} from './render';
+import {emptyState} from '../clinical-note/integration/engine';
+import {episodePlanFacts,contextForPlan} from '../treatment-plans/episodePlanFacts';
+afterEach(cleanup);
+it('retains an incompatible BP unit outside numeric plan inputs',()=>{
+ const e=episodePlanFacts({workspaceText:'PA 16/10 kPa.',integration:emptyState(),age:'',ageUnit:'years',therapyWeight:'',meds:'',allergies:''});
+ const c=contextForPlan({sbp:'',dbp:'',caseText:''},e);
+ expect([c.sbp,c.dbp]).toEqual(['','']);
+});
+it.each(['Paciente de 52 años o de 60 años.','Paciente de 52 años (edad no confirmada).','Varón de 52 años y mujer de 60 años.'])('preserves empty fields when applying an ambiguous source: %s',async text=>{
+ await renderAt('/clinical-note',[{path:'/clinical-note',element:<ClinicalNote/>}],'es');
+ fireEvent.change(screen.getByTestId('free-text-original'),{target:{value:text}});
+ await screen.findByTestId('integration-note',{}, {timeout:3000});
+ fireEvent.click(screen.getByTestId('integration-apply'));
+ expect([document.querySelector<HTMLInputElement>('input[aria-label="Edad"]')?.value,document.querySelector<HTMLSelectElement>('select[aria-label="Sexo"]')?.value]).toEqual(['','unknown']);
+});
