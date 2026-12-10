@@ -224,6 +224,21 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   }
   // F3: a value that cannot be placed inside or outside a «basal» clause stays ambiguous and visible, never guessed.
   ambiguousBaseline.forEach(unavailable);
+  // A first date found in a pasted document is not an explicit episode date. Multiple
+  // dates for one field cannot select the older observation or restore a cached value.
+  if(!source.integration.episodeDate){
+    const dates=new Map<Field,Set<string>>();
+    for(const item of current){
+      for(const fact of item.facts){
+        const date=fact.date??item.date;
+        if(!date)continue;
+        for(const key of FACT_FIELDS[fact.key]??[]){
+          const seen=dates.get(key)??new Set<string>();seen.add(date);dates.set(key,seen);
+        }
+      }
+    }
+    for(const [key,seen] of dates)if(seen.size>1)unavailable(key);
+  }
   if(allergyConflict)unavailable('allergy');
   if(note.flags.some(f=>f.code==='med_dose_discrepancy'&&current.some(i=>f.itemKeys.includes(i.key)&&/anticoagul|apixab|rivaroxab|heparin|warfarin/iu.test(i.text))))unavailable('recentAnticoagulant');
   if(conflicts.includes('glucoseUnit')||conflicts.includes('glucose')){

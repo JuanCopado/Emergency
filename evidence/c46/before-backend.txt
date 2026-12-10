@@ -1,0 +1,23 @@
+.FF.
+======================================================================
+FAIL: test_demographic_provenance_must_match_encounter_values (test_c46_integrity_regressions.C46Integrity.test_demographic_provenance_must_match_encounter_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\juanc\.codex\worktrees\c46-pr232-baseline\Emergency\clinical\tests\test_c46_integrity_regressions.py", line 53, in test_demographic_provenance_must_match_encounter_values
+    self.assertTrue(gate['blocked'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_reloaded_canonical_source_invalidates_existing_review (test_c46_integrity_regressions.C46Integrity.test_reloaded_canonical_source_invalidates_existing_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\juanc\.codex\worktrees\c46-pr232-baseline\Emergency\clinical\tests\test_c46_integrity_regressions.py", line 24, in test_reloaded_canonical_source_invalidates_existing_review
+    self.assertTrue(validate_for_export(note)['blocked'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.432s
+
+FAILED (failures=2)

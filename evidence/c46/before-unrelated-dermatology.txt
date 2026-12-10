@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 C:/Users/juanc/.codex/worktrees/c46-pr232-baseline/Emergency/app
+
+ ❯ scripts/dermatology-asset-admission.test.mjs (15 tests | 1 failed) 2324ms
+     × reads the real repository evidence and supplies an empty media catalog 2160ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/dermatology-asset-admission.test.mjs > product/repository dermatology admission contract > reads the real repository evidence and supplies an empty media catalog
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "code": "DERM_SCAN_LINK_FORBIDDEN",
++   },
++ ]
+
+ ❯ scripts/dermatology-asset-admission.test.mjs:40:37
+     38|     expect(validateManifest(reordered)).toMatchObject({ assets: 24, ca…
+     39|     const repositoryResult = checkRepository(repository);
+     40|     expect(repositoryResult.issues).toEqual([]);
+       |                                     ^
+     41|     expect(repositoryResult).toMatchObject({ status: 'PASS', registry_…
+     42|       product_catalog_size: 0, product_media_admitted: 0, clinical: 'C…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  16:04:10
+   Duration  4.71s (transform 871ms, setup 484ms, import 36ms, tests 2.32s, environment 1.56s)
+

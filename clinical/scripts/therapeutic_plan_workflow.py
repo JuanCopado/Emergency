@@ -80,7 +80,11 @@ def _valid_signature(token, expected):
 
 
 def context_digest(note):
+    from canonical_references import resolve
     context = deepcopy(note)
+    # Bind the review to the server snapshot actually cited, including unresolved IDs.
+    context["canonical_evidence_snapshot"] = sorted(
+        resolve(note.get("evidence_refs", [])), key=lambda ref: (ref["catalog"], ref["id"]))
     # The discharge documents are outputs written after the plan, not inputs to it: editing them does not change the case.
     for key in ("therapeutic_plan", "therapeutic_review", "clinician_validation", "discharge", "history_review"):
         context.pop(key, None)

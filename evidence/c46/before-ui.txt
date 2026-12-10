@@ -1,0 +1,30 @@
+
+ RUN  v4.1.12 C:/Users/juanc/.codex/worktrees/c46-pr232-audit/Emergency/app
+
+ ❯ src/test/c46-demographics-provenance.test.tsx (1 test | 1 failed) 40ms
+   × revokes the old source citation after a case edit without overwriting occupied demographic fields 37ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/test/c46-demographics-provenance.test.tsx > revokes the old source citation after a case edit without overwriting occupied demographic fields
+AssertionError: expected '{"age":{"value":52,"quote":"52 años",…' to be 'null' // Object.is equality
+
+Expected: "null"
+Received: "{"age":{"value":52,"quote":"52 años","source":"Synthetic"},"sex":null}"
+
+ ❯ src/test/c46-demographics-provenance.test.tsx:15:55
+     13|  expect(screen.getByTestId('provenance').textContent).toContain('52 añ…
+     14|  fireEvent.click(screen.getByText('Edit case'));
+     15|  expect(screen.getByTestId('provenance').textContent).toBe('null');
+       |                                                       ^
+     16|  expect(screen.getByTestId('age').textContent).toBe('52');
+     17|  expect(screen.getByTestId('sex').textContent).toBe('male');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:58:49
+   Duration  2.54s (transform 789ms, setup 397ms, import 327ms, tests 40ms, environment 1.53s)
+

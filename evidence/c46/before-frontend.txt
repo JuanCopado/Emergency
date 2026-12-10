@@ -1,0 +1,126 @@
+
+ RUN  v4.1.12 C:/Users/juanc/.codex/worktrees/c46-pr232-baseline/Emergency/app
+
+
+warn - The `content` option in your Tailwind CSS configuration is missing or empty.
+warn - Configure your content sources or your generated CSS will be missing styles.
+warn - https://tailwindcss.com/docs/content-configuration
+ ❯ src/treatment-plans/episodePlanFacts.c46.test.ts (6 tests | 3 failed) 180ms
+   × does not choose an inferred old encounter date among repeated dated pressures: PA 130/80 mmHg (2026-01-01). PA 110/70 mmHg (2026-12-10). 148ms
+   × does not choose an inferred old encounter date among repeated dated pressures: PA 130/80 mmHg (2026-01-01). PA 130/80 mmHg (2026-12-10). 12ms
+   × withholds repeated weights from distinct dates even when the numbers agree 12ms
+ ❯ src/clinical-note/integration/demographicFill.c46.test.ts (2 tests | 2 failed) 152ms
+   × does not reapply the original demographics after an explicit override 147ms
+   × includes edited contradictory text in the conflict census of other unedited sources 4ms
+ ❯ src/test/c46-demographics-provenance.test.tsx (1 test | 1 failed) 37ms
+   × revokes the old source citation after a case edit without overwriting occupied demographic fields 35ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/test/c46-demographics-provenance.test.tsx > revokes the old source citation after a case edit without overwriting occupied demographic fields
+AssertionError: expected '{"age":{"value":52,"quote":"52 años",…' to be 'null' // Object.is equality
+
+Expected: "null"
+Received: "{"age":{"value":52,"quote":"52 años","source":"Synthetic"},"sex":null}"
+
+ ❯ src/test/c46-demographics-provenance.test.tsx:15:55
+     13|  expect(screen.getByTestId('provenance').textContent).toContain('52 añ…
+     14|  fireEvent.click(screen.getByText('Edit case'));
+     15|  expect(screen.getByTestId('provenance').textContent).toBe('null');
+       |                                                       ^
+     16|  expect(screen.getByTestId('age').textContent).toBe('52');
+     17|  expect(screen.getByTestId('sex').textContent).toBe('male');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46.test.ts > does not choose an inferred old encounter date among repeated dated pressures: PA 130/80 mmHg (2026-01-01). PA 110/70 mmHg (2026-12-10).
+ FAIL  src/treatment-plans/episodePlanFacts.c46.test.ts > does not choose an inferred old encounter date among repeated dated pressures: PA 130/80 mmHg (2026-01-01). PA 130/80 mmHg (2026-12-10).
+AssertionError: expected '130' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"130"
+
+ ❯ src/treatment-plans/episodePlanFacts.c46.test.ts:8:29
+      6|  'PA 130/80 mmHg (2026-01-01). PA 130/80 mmHg (2026-12-10).'])('does n…
+      7|  const episode=episodePlanFacts({...blank,workspaceText});
+      8|  expect(episode.values.sbp).toBeUndefined();expect(episode.conflicts).…
+       |                             ^
+      9|  expect(contextForPlan({sbp:'130',dbp:'80',caseText:''},episode).sbp).…
+     10| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/treatment-plans/episodePlanFacts.c46.test.ts > withholds repeated weights from distinct dates even when the numbers agree
+AssertionError: expected '80' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"80"
+
+ ❯ src/treatment-plans/episodePlanFacts.c46.test.ts:17:32
+     15| it('withholds repeated weights from distinct dates even when the numbe…
+     16|  const episode=episodePlanFacts({...blank,workspaceText:'Peso 80 kg (2…
+     17|  expect(episode.values.weight).toBeUndefined();expect(episode.conflict…
+       |                                ^
+     18|  expect(contextForPlan({weight:'80',caseText:''},episode).weight).toBe…
+     19| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/clinical-note/integration/demographicFill.c46.test.ts > does not reapply the original demographics after an explicit override
+AssertionError: expected { value: 52, quote: '52 años', …(1) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "quote": "52 años",
+  "source": "Synthetic",
+  "value": 52,
+}
+
+ ❯ src/clinical-note/integration/demographicFill.c46.test.ts:9:19
+      7|  state={...state,overrides:{[item.key]:{text:'Mujer de 60 años.'}}};
+      8|  const fill=demographicFill(integrate(state,{quickPasteId:'paste'}),st…
+      9|  expect(fill.age).toBeNull();expect(fill.sex).toBeNull();
+       |                   ^
+     10| });
+     11| it('includes edited contradictory text in the conflict census of other…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/clinical-note/integration/demographicFill.c46.test.ts > includes edited contradictory text in the conflict census of other unedited sources
+AssertionError: expected { value: 52, quote: '52 años', …(1) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "quote": "52 años",
+  "source": "Synthetic",
+  "value": 52,
+}
+
+ ❯ src/clinical-note/integration/demographicFill.c46.test.ts:16:19
+     14|  state=upsertDoc({...state,overrides:{[item.key]:{text:'Mujer de 60 añ…
+     15|  const fill=demographicFill(integrate(state,{quickPasteId:'paste'}),st…
+     16|  expect(fill.age).toBeNull();expect(fill.sex).toBeNull();expect(fill.c…
+       |                   ^
+     17| });
+     18|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+ Test Files  3 failed | 6 passed (9)
+      Tests  6 failed | 76 passed (82)
+   Start at  16:03:45
+   Duration  31.08s (transform 4.96s, setup 2.70s, import 6.34s, tests 30.05s, environment 15.06s)
+

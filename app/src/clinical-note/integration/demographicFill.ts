@@ -8,9 +8,9 @@ import { findDemographics, type IntegratedNote, type IntegrationState } from './
 
 /** Every explicit age/sex written at the start of any sentence or clause of the current documents: only to detect a
  *  discordant value that the item-level demographics (start of a fragment) would not see. Never used to fill. */
-function writtenValues(state: IntegrationState): { ages: Set<number>; sexes: Set<string> } {
+function writtenValues(state: IntegrationState, note: IntegratedNote): { ages: Set<number>; sexes: Set<string> } {
   const ages = new Set<number>(); const sexes = new Set<string>();
-  for (const doc of state.docs) {
+  for (const doc of [...state.docs, ...note.items.filter(item => item.edited).map(item => ({scope:item.scope,text:item.text}))]) {
     if (doc.scope !== 'current') continue;
     for (const clause of doc.text.split(/(?<=[.;:\n])\s*|,\s*/u)) {
       const found = findDemographics(clause);
@@ -36,7 +36,7 @@ export function demographicFill(note: IntegratedNote, state: IntegrationState, c
   const ages: Candidate<number>[] = [];
   const sexes: Candidate<'male' | 'female'>[] = [];
   for (const item of note.items) {
-    if (!item.demographics || item.scope !== 'current' || item.superseded || item.resolved || item.uncertain || item.negated) continue;
+    if (!item.demographics || item.edited || item.scope !== 'current' || item.superseded || item.resolved || item.uncertain || item.negated) continue;
     const doc = state.docs.find(candidate => candidate.id === item.docId);
     const source = doc?.name ?? item.docId;
     const quoteOf = (start: number, end: number) => (doc?.text.slice(start, end) ?? '').trim();
@@ -45,7 +45,7 @@ export function demographicFill(note: IntegratedNote, state: IntegrationState, c
     if (sex) sexes.push({ value: sex.value, quote: quoteOf(sex.start, sex.end) || sex.raw, source });
   }
   const conflicts: DemographicFill['conflicts'] = [];
-  const written = writtenValues(state);
+  const written = writtenValues(state, note);
   const unique = <V>(field: 'age' | 'sex', list: Candidate<V>[]): Candidate<V> | null => {
     const values = new Set<unknown>([...list.map(entry => entry.value), ...(field === 'age' ? written.ages : written.sexes)]);
     if (values.size > 1) { conflicts.push(field); return null; }

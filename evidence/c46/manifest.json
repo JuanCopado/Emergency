@@ -1,0 +1,76 @@
+{
+  "base_sha": "8d2a23a54e36ff34c5157fe779c6c36d6d1aa9d3",
+  "runtime_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "files": {
+    "after-backend.txt": {
+      "bytes": 107,
+      "sha256": "09863453fc8a2d010372d70362b33972b13359e064a1df52760bc40953e5d1c9"
+    },
+    "after-canonical.txt": {
+      "bytes": 109,
+      "sha256": "951e9e3cfcc6d185415e90c424e298ac8416ae465b30e823240fad5945e19545"
+    },
+    "after-demographics-backend.txt": {
+      "bytes": 109,
+      "sha256": "579538b6be3cf5ff21efda1d38b16fc834431e22a90ebe3a84f4bb3160762dfd"
+    },
+    "after-frontend.txt": {
+      "bytes": 495,
+      "sha256": "8c6271cc8164179754bcae93092ea2b1cf5b0b588dd599ec206e1ab2af1bd24b"
+    },
+    "after-privacy.txt": {
+      "bytes": 116,
+      "sha256": "7345d478eb23469a032b164fe4dcab0e121ff0aa3575a68d1ddd06309761540b"
+    },
+    "after-provenance.txt": {
+      "bytes": 110,
+      "sha256": "adaf45cffff90298b211e952b0cf9e129e58543834904e8a381f6f361b5b28c1"
+    },
+    "after-workflow.txt": {
+      "bytes": 127,
+      "sha256": "95136cf8cccf07e3ca4177d0bf43483fcb69cefca8ea9c16b0a44c8951e56a60"
+    },
+    "before-backend.txt": {
+      "bytes": 1469,
+      "sha256": "93a0540300b5b8793bae523502ca3dee983d9db56b3bb046bd1fbc95b31e5b0c"
+    },
+    "before-canonical.txt": {
+      "bytes": 109,
+      "sha256": "ea9af967c835f9c22c62835554870d93d25e38bfd3438561e2d4535b639ad8c4"
+    },
+    "before-demographics-backend.txt": {
+      "bytes": 109,
+      "sha256": "3322c8d9037e2b126b35ebe95deca60a6f3875166decac7a4c51de28ac1b1215"
+    },
+    "before-frontend.txt": {
+      "bytes": 5871,
+      "sha256": "7eb37e5e2e84ebd1c1e4221072042c0e134f00dbc4cf668cc47f54abdedf239d"
+    },
+    "before-ui.txt": {
+      "bytes": 1447,
+      "sha256": "6443089a170e6398994acb166ae7d63613ce1911660455083f293d3efb86fe68"
+    },
+    "before-unrelated-dermatology.txt": {
+      "bytes": 1415,
+      "sha256": "9a616a75bf2a88603d257c977c7ca48fdbf5c6a2e1c95fdc609451acb4b5e6ea"
+    },
+    "full-backend.txt": {
+      "bytes": 37,
+      "sha256": "dcb9dad9cf8c6415914db1fb3041431337d9c4f72e04b047442bf328dc23785c"
+    },
+    "full-frontend.txt": {
+      "bytes": 734,
+      "sha256": "4def5dae930168d2aaeee8f968dcccc0c3ca0adb6a0b21cca7327806a36ffe3d"
+    },
+    "README.md": {
+      "bytes": 2696,
+      "sha256": "f01e15df4c0b6fb7ae1ba07c6114234b8a06a7c628694d0923d6a1ae38537cd4"
+    },
+    "typecheck.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

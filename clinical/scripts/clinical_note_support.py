@@ -343,6 +343,13 @@ def scan_privacy(note, policy=None):
 
 def detect_data_quality_issues(note):
     issues = []
+    encounter = note.get("encounter", {})
+    provenance = encounter.get("demographics_provenance") or {}
+    age = encounter.get("age", {})
+    if (provenance.get("age") and (provenance["age"]["value"] != age.get("years") or age.get("months") is not None)
+            or provenance.get("sex") and provenance["sex"]["value"] != encounter.get("sex")):
+        issues.append({"severity": "STOP", "code": "DEMOGRAPHICS_PROVENANCE_MISMATCH",
+                       "message": "Demographic provenance does not match the current encounter values."})
     h = note.get("history", {})
     if h.get("medication_discrepancies"):
         issues.append({"severity": "ALERT", "code": "MEDICATION_RECONCILIATION_DISCREPANCY",

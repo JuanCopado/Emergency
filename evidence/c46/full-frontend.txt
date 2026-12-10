@@ -1,0 +1,12 @@
+
+ RUN  v4.1.12 C:/Users/juanc/.codex/worktrees/c46-pr232-audit/Emergency/app
+
+
+warn - The `content` option in your Tailwind CSS configuration is missing or empty.
+warn - Configure your content sources or your generated CSS will be missing styles.
+warn - https://tailwindcss.com/docs/content-configuration
+ ❯ scripts/dermatology-asset-admission.test.mjs (15 tests | 1 failed) 1796ms
+     × reads the real repository evidence and supplies an empty media catalog 1642ms
+ ❯ src/test/canonical-build-adapters.test.mjs (8 tests | 2 failed) 179ms
+     × preserves all canonical metadata, aliases and every structured sheet field 142ms
+     × checks guide regeneration without writing the committed clinical projection 1ms
