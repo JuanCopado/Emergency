@@ -12,6 +12,7 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
         <dt className="font-semibold">{episodeFactNames[name as keyof typeof episodeFactNames]}</dt>
         {observations.map((fact,i)=><dd key={i} className="text-sm">
           {fact.literal} · {fact.document}{fact.date?(' · '+fact.date):''}{fact.time?(' '+fact.time):''}
+          {fact.origin==='edit'&&<span> · edición del usuario (original: {fact.original})</span>}
         </dd>)}
       </div>)}
       <div><dt className="font-semibold">Alergias</dt><dd className="whitespace-pre-wrap">{episode.allergies||'No consta'}</dd></div>

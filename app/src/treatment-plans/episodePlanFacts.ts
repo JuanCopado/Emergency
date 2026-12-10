@@ -1,13 +1,15 @@
 import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
-import {hasMultipleDates, integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState} from '../clinical-note/integration/engine';
+import {findDate, findDemographics, hasMultipleDates, integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState, type Item} from '../clinical-note/integration/engine';
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import {reviewNoteMedication} from '../clinical-note/medicationReview';
 import {resolveFast} from '../lib/fastResolver';
 import {reconcile, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
 
 type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'onsetMinutes'|'nihss'|'careSetting'|'allergy'|'recentAnticoagulant'|'egfr';
-type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null};
+type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null;
+  /** C47 audit: set when the literal is a clinician edit; the source fragment stays as its antecedent. */
+  origin?:'edit'; original?:string};
 export type EpisodePlanFacts = {
   caseText:string;
   values:Partial<Record<Field,string>>;
@@ -63,6 +65,39 @@ function basalPlacement(clauses:string[],value:string):'current'|'baseline'|'amb
   const basal=located.filter(clause=>basalWord.test(clause)).length;
   if(!located.length||basal&&basal<located.length)return 'ambiguous';
   return basal?'baseline':'current';
+}
+/** C47 audit (hallazgo 3): the date written in parentheses right after one measurement of a multi-date fragment
+ *  («NIHSS 5 (2026-01-01) / NIHSS 10 (2026-12-10)»). Any other layout stays unresolved (null), never positional. */
+function boundDate(text:string,end:number):string|null {
+  const tail=/^\s*\(\s*(\d{4}-\d{2}-\d{2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))\s*\)/u.exec(text.slice(end));
+  return tail?.[1]?findDate(tail[1]):null;
+}
+/** C47 audit (hallazgos 1–2): the date of the effective version of an item. An edit carries its own written date; an
+ *  edit that drops a date written in the source fragment leaves the date unresolved (undefined) instead of reusing it. */
+function effectiveDate(item:Item):string|null|undefined {
+  if(!item.edited)return item.date;
+  const written=findDate(item.text);
+  if(written)return written;
+  return findDate(item.raw)?undefined:item.date;
+}
+/** C47 audit (hallazgo 4): every explicit age written in alternatives of one fragment, as demographicDoubts splits them,
+ *  with the offset where each age ends (to bind its own date). Evidence only: never selects nor fills a value. */
+function writtenAges(text:string):{value:string;end:number}[] {
+  const lead=findDemographics(text);
+  if(!lead?.age)return [];
+  const ages=[{value:String(lead.age.value),end:lead.age.end}];
+  const cuts=[...text.slice(lead.leadEnd).matchAll(/\b(?:o|u|ou|or|y|e|and)\b|\//giu)].map(m=>({start:lead.leadEnd+m.index!,end:lead.leadEnd+m.index!+m[0].length}));
+  for(const [i,cut] of cuts.entries()){
+    const part=text.slice(cut.end,cuts[i+1]?.start??text.length);
+    const lead2=part.length-part.trimStart().length;
+    const trimmed=part.trimStart();
+    const own=findDemographics(trimmed)?.age;
+    if(own){ages.push({value:String(own.value),end:cut.end+lead2+own.end});continue;}
+    const prefix=/^(?:de|com)\s+/iu.exec(trimmed)?.[0].length??0;
+    const labelled=findDemographics('edad '+trimmed.slice(prefix))?.age;
+    if(labelled)ages.push({value:String(labelled.value),end:cut.end+lead2+prefix+labelled.end-5});
+  }
+  return ages;
 }
 const FACT_FIELDS:Record<string,Field[]>={bp:['sbp','dbp'],spo2:['spo2'],weight:['weight'],glu:['glucose','glucoseUnit']};
 const uncertain = /\b(?:posible|poss[ií]vel|desconocid[oa]|incertidumbre|pendiente|no consta|sin confirmar|n[aã]o confirmad[oa])\b/iu;
@@ -137,25 +172,48 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     const basalOnly=basalWord.test(item.text)&&!recentNotBasal.test(item.text);
     if(item.negated||(recent.test(item.text)&&!basalOnly)||uncertain.test(item.text))continue;
     const clauses=basalOnly?clausesOf(item.text):[];
-    const activeDate=!note.referenceDate||!item.date||item.date===note.referenceDate;
+    // C47 audit (hallazgos 1–2): the date filter uses the date of the same (effective) version as the value.
+    const itemDate=effectiveDate(item);
+    const activeDate=itemDate!==undefined&&(!note.referenceDate||itemDate===null||itemDate===note.referenceDate);
+    const rawActive=!note.referenceDate||!item.date||item.date===note.referenceDate;
 
-    const provenance={literal:item.raw||item.text,document:source.integration.docs.find(doc=>doc.id===item.docId)?.name??'Texto del episodio',date:item.date,time:item.time};
-    const addText=(key:Field,value:string)=>{
-      recordDate(key,item.date);
-      if(ambiguousDate)held.add(key);
-      pending.push({key,value,provenance,active:activeDate&&!ambiguousDate});
+    const document=source.integration.docs.find(doc=>doc.id===item.docId)?.name??'Texto del episodio';
+    const provenance:Omit<Provenance,'value'>=item.edited
+      ?{literal:item.text,document,date:itemDate??null,time:item.time,origin:'edit',original:item.raw}
+      :{literal:item.raw||item.text,document,date:item.date,time:item.time};
+    const textKeys=new Set<Field>();
+    const addText=(key:Field,value:string,end?:number)=>{
+      // C47 audit (hallazgo 3): inside a multi-date fragment each measurement keeps only the date bound to it.
+      const date=ambiguousDate?(end===undefined?null:boundDate(item.text,end)):itemDate??null;
+      recordDate(key,date);
+      textKeys.add(key);
+      if(ambiguousDate||itemDate===undefined)held.add(key);
+      pending.push({key,value,provenance:{...provenance,date},active:activeDate&&!ambiguousDate});
     };
     if(activeDate&&demographicDoubts(item.text).has('age'))held.add('age');
     if(/^\s*(?:edad|idade|paciente|doente|var[oó]n|hombre|homem|mujer|mulher)\b/iu.test(item.text)){
       const identity=resolveFast(item.text);
       if(!identity.ambiguities.includes('age')&&identity.ageYears!==null)addText('age',String(identity.ageYears));
+      else if(identity.ambiguities.includes('age')){
+        // C47 audit (hallazgo 4): contradictory explicit ages stay as evidence with date, literal and document; the
+        // field stays withheld (no automatic selection, no autofill).
+        for(const written of writtenAges(item.text))addText('age',written.value,written.end);
+        if(activeDate)held.add('age');
+      }
     }
     // Canonical vital matching accepts plain SpO2. Recognize the typographic subscript without changing the literal.
     const subscript=/^\s*SpO₂\s*[:=]?\s*(\d{2,3})\s*%\s*\.?$/iu.exec(item.text);
     if(subscript?.[1])addText('spo2',String(Number(subscript[1])));
     for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][]){
       for(const match of (basalOnly?clauses.filter(clause=>!basalWord.test(clause)):[item.text]).flatMap(text=>[...text.matchAll(pattern)])){
-        if(match[1])addText(field,String(Number(match[1].replace(',','.'))));
+        if(match[1])addText(field,String(Number(match[1].replace(',','.'))),basalOnly?undefined:match.index!+match[0].length);
+      }
+    }
+    // C47 audit (hallazgo 1): an edit that moves or removes a measurement that was usable for the episode withholds the
+    // field until review, so neither the edited value nor a value kept from the previous state is used silently.
+    if(item.edited&&rawActive){
+      for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][]){
+        if([...item.raw.matchAll(pattern)].length&&!(activeDate&&textKeys.has(field)))held.add(field);
       }
     }
     if(!activeDate)continue;
@@ -206,7 +264,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const reconSources:ReconSource[]=[];
   if(/^\d+(?:[.,]\d+)?$/u.test(source.therapyWeight))reconSources.push({id:'form-weight',text:source.therapyWeight,docId:'episode',order:0,field:'weight'});
   const staleItems=new Set(note.flags.filter(flag=>flag.code==='outdated').flatMap(flag=>flag.itemKeys));
-  current.filter(item=>!staleItems.has(item.key)&&(!note.referenceDate||!item.date||item.date===note.referenceDate))
+  current.filter(item=>{const date=effectiveDate(item);return !staleItems.has(item.key)&&(!note.referenceDate||date===null||date===note.referenceDate);})
     .forEach((item,index)=>reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,order:index+1}));
   // Include independently entered demographics and measured vitals in the same review footprint.
   if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:String(age),docId:'episode',order:0,field:'age'});
