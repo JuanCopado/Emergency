@@ -110,6 +110,11 @@ describe('OCR direct upload (PDF or image, local service, review on the same scr
     expect(accept).toBeDisabled();
     fireEvent.click(screen.getByTestId('ocr-identity-confirm'));
     fireEvent.click(textCheck);
+    // C47 FID06-v2: the rows each engine read on this rejected page must be reviewed on the image first
+    expect(accept).toBeDisabled();
+    expect(narrative.getByTestId('ocr-transcript-pending-first')).toBeVisible();
+    expect(screen.getAllByTestId('ocr-pending-row').map(row => row.getAttribute('data-engine'))).toEqual(['tesseract', 'rapidocr']);
+    screen.getAllByTestId('ocr-pending-reviewed').forEach(box => fireEvent.click(box));
     expect(accept).toBeEnabled();
     fireEvent.change(edit, { target: { value: `${a} No se registran datos personales.` } });
     expect(textCheck).not.toBeChecked();

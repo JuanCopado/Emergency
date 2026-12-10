@@ -1,0 +1,62 @@
+{
+  "engines": {
+    "tesseract": "tesseract 5.5.4",
+    "rapidocr": "1.2.3",
+    "onnxruntime": "1.32.0",
+    "pdfium": "159.0.8149.0@sourcebuild-toolchained"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image_sha256": "0597518e225b766ac72d633541e14e4a676e2adddb3a0d399479c6ffd943c4e5",
+      "image_mime": "image/png",
+      "tesseract": {
+        "text": "DOCUMENTO SINTETICO - DATOS FICTICIOS\nFIDO6-v2 - Pagina 1/2\nPaciente: SINT-FIDO6 (NHC-SINT-F06) | Muestra: 2026-12-02 08:00\nIndicador Alpha Estable\nIndicador Beta Corte de pagina",
+        "line_conf": [
+          0.8929183959960938,
+          0.8330129241943359,
+          0.5932043075561524,
+          0.9640252685546875,
+          0.9634626770019531
+        ]
+      },
+      "rapidocr": {
+        "text": "DOCUMENTO SINTETICO -DATOS FICTICIOS\nFID06-v2 - Pagina 1/2\nPaciente: SINT-FID06 (NHC-SINT-F06)/ Muestra: 2026-12-02 08:00\nParametro sintetico Resultado Unidad Comentario\nIndicador Alpha 12,4 u/L Estable\nIndicador Beta 4,2 mmol/L Corte de pagina",
+        "line_conf": [
+          0.8823389394863231,
+          0.9330283538861708,
+          0.9121597404517825,
+          0.8200447261333466,
+          0.6069027543067932,
+          0.6309341937303543
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "image_sha256": "6f812b04c249ea5c1f9284652f7d40c54cf1e53944b653f15153f0eb0352612d",
+      "image_mime": "image/png",
+      "tesseract": {
+        "text": "DOCUMENTO SINTETICO - DATOS FICTICIOS\nFIDO6-v2 - Pagina 2/2\nE A\nA IN",
+        "line_conf": [
+          0.8972578430175782,
+          0.8750924682617187,
+          0.100455322265625,
+          0.28481277465820315
+        ]
+      },
+      "rapidocr": {
+        "text": "DOCUMENTO SINTETICO - DATOS FICTICIOS\nFID06-v2 - Pagina 2/2\nParametro sintetico Resultado Unidad Comentario\nIndicador Beta (cont.) Repetido en muestra nueva\nIndicador Gamma mg/dL Mancha de tinta sobre cifra\nIndicador Delta Negativo n/a Sin hallazgos",
+        "line_conf": [
+          0.8916190768543043,
+          0.9410612799904563,
+          0.797805096421923,
+          0.9008226083672565,
+          0.7893262207508087,
+          0.6421320587396622
+        ]
+      }
+    }
+  ],
+  "seconds": 6.78
+}
