@@ -3,8 +3,11 @@ import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {allowActionReview,reviewedActionsText,sharedReasons,type ReviewAction} from './actionReview';
 import type {EpisodePlanFacts} from './episodePlanFacts';
 import type {EpisodePlanSlot} from './episodePatient';
+import {actionEvidenceRefs,type EvidenceCatalog} from './evidenceRefs';
 
-type Metadata = {condition:string;title:string;revision:string};
+type Metadata = {condition:string;title:string;revision:string;
+  /** F2: canonical catalogs that hold this plan's sources, in lookup order. */
+  catalogs:readonly EvidenceCatalog[]};
 
 function planSlot(slot:EpisodePlanSlot|undefined):EpisodePlanSlot {
   return slot??{context:{},version:0,review:null};
@@ -30,7 +33,7 @@ export function usePlanContext<T extends Record<string,string|boolean>>(conditio
 export function usePlanReview(items: readonly ReviewAction[], missing: readonly string[], episode:EpisodePlanFacts,
   metadata:Metadata,sources:Record<string,{title:string;url:string}>) {
   const {draft,setDraft}=useClinicalNoteDraft();
-  const {condition,title,revision}=metadata;
+  const {condition,title,revision,catalogs}=metadata;
   const slot=planSlot(draft.adultPlanDrafts[condition]);
   const snapshot=JSON.stringify({items,missing,revision,episode:draft.adultPlanRevision});
   const entry=slot.review?.snapshot===snapshot?slot.review:null;
@@ -52,9 +55,9 @@ export function usePlanReview(items: readonly ReviewAction[], missing: readonly 
     const review={snapshot,version:latest.version,actionIds,complete:!action};
     const next={...current,adultPlanDrafts:{...current.adultPlanDrafts,[condition]:{...latest,review}}};
     if(action||!canTransfer||current.therapeuticPlan||current.adultPlanDocuments?.conflicts.length)return next;
-    const text=['Revisión de acciones · '+revision,reviewedActionsText(items,sources)].join('\n\n');
+    const text=['Revisión de acciones · '+revision,reviewedActionsText(items,sources,catalogs)].join('\n\n');
     return {...next,adultPlanReview:{condition,title,text,revision:current.adultPlanRevision,stale:false,
-      reviewedActionIds:actionIds,medicationSafetyReviewed:true}};
+      reviewedActionIds:actionIds,medicationSafetyReviewed:true,evidenceRefs:actionEvidenceRefs(items,catalogs)}};
   });
 
   return {reviewedIds,complete,allEligible:canClose(reviewedIds),sharedReasons:new Set([...sharedReasons(items)].filter(reason=>missing.includes(reason))),record:(action:ReviewAction)=>register(action),

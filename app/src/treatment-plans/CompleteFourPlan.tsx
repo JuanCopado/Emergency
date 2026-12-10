@@ -18,7 +18,7 @@ export default function CompleteFourPlan({source,episode,caseText,onCaseChange,o
  const episodeBlocks=episodeActionBlocks(episode,plan.lines);
  plan.missing.push(...episodeBlocks.map(block=>block.reason));
  const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??''},episodeBlocks);
- const review=usePlanReview(items,plan.missing,episode,{condition:source.key,title:source.title,revision:plan.revision},sources);
+ const review=usePlanReview(items,plan.missing,episode,{condition:source.key,title:source.title,revision:plan.revision,catalogs:['fourPlan','acute']},sources);
  const update=(patch:Partial<FourContext>)=>{setContext(old=>({...old,...patch,contextReviewed:false}));};
  const select=(key:keyof FourContext,label:string,options:readonly(readonly[string,string])[])=>isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{label}</span><select className="input" aria-label={label} value={String(c[key])} onChange={event=>update({[key]:event.target.value})}><option value="">Por aclarar</option>{options.map(([value,text])=><option key={value} value={value}>{text}</option>)}</select></label>;
  const input=(key:keyof FourContext,label:string)=>isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{label}</span><input className="input" inputMode="decimal" value={String(c[key])} onChange={event=>update({[key]:event.target.value})}/></label>;
