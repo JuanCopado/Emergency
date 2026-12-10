@@ -17,9 +17,9 @@ export default function AdultTreatmentPlans() {
 
 function AdultTreatmentPlanEpisode(){
   const {draft,setDraft,reset}=useClinicalNoteDraft();
-  const {workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,planFactReceipts,encounter,planFactSourceRevision}=draft;
-  const episode=useMemo(()=>episodePlanFacts({workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,episodeId:encounter,sourceRevision:planFactSourceRevision,reconciliationReceipts:planFactReceipts}),
-    [workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,planFactReceipts,encounter,planFactSourceRevision]);
+  const {workspaceText,integration,age,sex,ageUnit,therapyWeight,allergies,meds,vitalSets,planFactReceipts,encounter,planFactSourceRevision}=draft;
+  const episode=useMemo(()=>episodePlanFacts({workspaceText,integration,age,sex,ageUnit,therapyWeight,allergies,meds,vitalSets,episodeId:encounter,sourceRevision:planFactSourceRevision,reconciliationReceipts:planFactReceipts}),
+    [workspaceText,integration,age,sex,ageUnit,therapyWeight,allergies,meds,vitalSets,planFactReceipts,encounter,planFactSourceRevision]);
   const [boundEpisode,setBoundEpisode]=useState(episode);
   const [episodeVersion,setEpisodeVersion]=useState(0);
   if(episode!==boundEpisode){

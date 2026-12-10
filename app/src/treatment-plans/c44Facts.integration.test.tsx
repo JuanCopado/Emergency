@@ -1,7 +1,8 @@
+import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
 import {it,expect} from 'vitest';
-import {render,screen} from '@testing-library/react';
+import {render,screen,fireEvent} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
-import {ClinicalNoteDraftProvider} from '../clinical-note/draft';
+import {ClinicalNoteDraftProvider,useNoteDraftField} from '../clinical-note/draft';
 import {emptyState} from '../clinical-note/integration/engine';
 import {episodePlanFacts,contextForPlan} from './episodePlanFacts';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
@@ -23,4 +24,17 @@ it('retains cross-document contradictions for review',()=>{
  const episode=episodePlanFacts({workspaceText:'Peso 80 kg; peso 82 kg; SpO2 92 % basal',integration:emptyState(),age:'',ageUnit:'years',therapyWeight:'',allergies:'',meds:''});
  expect(episode.reviewCandidates.conflicts).toContain('weight');
  expect(episode.reviewCandidates.observations.every(f=>!f.calcAllowed&&f.needsReview)).toBe(true);
+});
+
+function SeedEpisode(){
+ const [,setText]=useNoteDraftField('workspaceText');
+ return <><button onClick={()=>setText('Constantes: PA 124/76 mmHg, peso 80 kg, SpO2 92 % basal')}>Cargar episodio ficticio C44</button><AdultTreatmentPlans/></>;
+}
+it('connects the actual shared draft and AdultTreatmentPlans route to review-only candidates',()=>{
+ render(<MemoryRouter><ClinicalNoteDraftProvider><SeedEpisode/></ClinicalNoteDraftProvider></MemoryRouter>);
+ expect(screen.queryByRole('region',{name:'Constantes pendientes de revisión'})).toBeNull();
+ fireEvent.click(screen.getByRole('button',{name:'Cargar episodio ficticio C44'}));
+ const panel=screen.getByRole('region',{name:'Constantes pendientes de revisión'});
+ expect(panel.textContent).toContain('80 kg');expect(panel.textContent).toContain('124/76');
+ expect(panel.getAttribute('data-runtime-allowed')).toBe('false');
 });

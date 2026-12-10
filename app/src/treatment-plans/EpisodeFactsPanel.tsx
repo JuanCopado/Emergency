@@ -12,6 +12,12 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
       <p>Propuesta sin autorización para cálculos. Revisar valor, unidad, temporalidad y procedencia en la historia.</p>
       {episode.reviewCandidates.observations.map((fact,i)=><p key={i}>{fact.name}: {fact.value} {fact.unit??''} · {fact.document} · {fact.literal} · {fact.temporal==='unspecified'?'Temporalidad no especificada':'Basal o histórico: aclarar'} · {fact.uncertain?'incierto':'sin marca de duda'}{episode.reviewCandidates.conflicts.includes(fact.key)?' · CONTRADICCIÓN: bloqueo':''}</p>)}
     </section>}
+    {!!Object.keys(episode.structuredReview.candidates).length&&<section aria-label="Datos explícitos pendientes de revisión" data-runtime-allowed="false">
+      <h3>Datos explícitos · revisión obligatoria</h3>
+      <p>No se rellenan campos ni se autorizan cálculos. Confirmar los datos en la historia.</p>
+      {Object.entries(episode.structuredReview.candidates).map(([key,value])=>{const fact=value as {value:string|number;literal:string;document:string};return <p key={key}>{key==='age'?'Edad':key==='sex'?'Sexo':key}: {String(fact.value)} · {fact.literal} · {fact.document}</p>;})}
+    </section>}
+    {!!episode.structuredReview.conflicts.length&&<p role="alert">Extracción ambigua o contradictoria: {episode.structuredReview.conflicts.join(', ')}. Revisión obligatoria.</p>}
     <dl className="grid gap-3 sm:grid-cols-2">
       {Object.entries(episode.facts).map(([name,observations])=><div key={name}>
         <dt className="font-semibold">{episodeFactNames[name as keyof typeof episodeFactNames]}</dt>

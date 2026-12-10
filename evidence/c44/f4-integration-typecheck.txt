@@ -1,0 +1,1 @@
+tsc -b app/tsconfig.json --noEmit: PASS

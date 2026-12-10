@@ -12,7 +12,7 @@ describe('C44 F4 offline review only',()=>{
   expect(structuredCandidate(text,existing).candidates.age).toBeUndefined();
   expect(existing).toEqual({age:60,sex:'female',weight:82});
  });
- it.each(['Madre de 52 años.','3 años de evolución.','Posible varón de 52 años.','¿Varón de 52 años?','Varón de 52 años. Mujer de 60 años.','Varón de 52 años. Varón de 52 años.'])('rejects inference, uncertainty or nonunique data: %s',text=>{
+ it.each(['Varón de 52 años mujer de 60 años.','Madre de 52 años.','3 años de evolución.','Posible varón de 52 años.','¿Varón de 52 años?','Varón de 52 años. Mujer de 60 años.','Varón de 52 años. Varón de 52 años.'])('rejects inference, uncertainty or nonunique data: %s',text=>{
   expect(structuredCandidate(text).candidates.age).toBeUndefined();
  });
  it('withholds conflicting or baseline vitals',()=>{

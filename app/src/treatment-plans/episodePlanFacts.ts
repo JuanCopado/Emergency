@@ -1,3 +1,4 @@
+import {structuredCandidate} from '../clinical-note/structuredCandidate';
 import {contextualCandidates} from '../clinical-note/contextualCandidate';
 import type {ActionBlock} from './actionReview';
 import {integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState} from '../clinical-note/integration/engine';
@@ -11,6 +12,7 @@ type Provenance = {value:string; literal:string; document:string; date:string|nu
 export type EpisodePlanFacts = {
   caseText:string;
   reviewCandidates:ReturnType<typeof contextualCandidates>;
+  structuredReview:{candidates:Record<string,unknown>;conflicts:string[];runtime_allowed:false};
   values:Partial<Record<Field,string>>;
   facts:Partial<Record<Field,Provenance[]>>;
   conflicts:Field[];
@@ -35,6 +37,7 @@ type ContextSource = {
   workspaceText:string;
   integration:IntegrationState;
   age:string;
+  sex?:string;
   ageUnit:'years'|'months';
   therapyWeight:string;
   allergies:string;
@@ -208,7 +211,23 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const observations=current.flatMap(item=>contextualCandidates(item.text,item.docId).observations.map(fact=>({...fact,start:item.start+fact.start,end:item.start+fact.end,date:fact.date??item.date,time:fact.time??item.time})));
   const candidateConflicts=[...new Set(observations.filter(a=>observations.some(b=>a.key===b.key&&(a.value!==b.value||a.unit!==b.unit))).map(a=>a.key))];
   const reviewCandidates={observations,conflicts:candidateConflicts,runtime_allowed:false as const};
-  return {reviewCandidates,caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
+  const projections=current.map(item=>{
+    const proposal=structuredCandidate(item.raw,{age:source.age||undefined,sex:source.sex&&source.sex!=='unknown'?source.sex:undefined,weight:source.therapyWeight||undefined},item.docId);
+    proposal.candidates=Object.fromEntries(Object.entries(proposal.candidates).map(([key,entry])=>{
+      const fact=entry as {start:number;end:number};
+      return [key,{...fact,start:item.start+fact.start,end:item.start+fact.end}];
+    }));
+    return proposal;
+  });
+  const candidates:Record<string,unknown>={};
+  const structuralConflicts=[...new Set(projections.flatMap(p=>p.conflicts))];
+  for(const key of ['age','sex',...new Set(reviewCandidates.observations.map(f=>f.key))]){
+    const found=projections.flatMap(p=>p.candidates[key]?[p.candidates[key]]:[]);
+    if(found.length===1&&!structuralConflicts.includes(key)&&!candidateConflicts.includes(key))candidates[key]=found[0];
+    if(found.length>1)structuralConflicts.push(key);
+  }
+  const structuredReview={candidates,conflicts:structuralConflicts,runtime_allowed:false as const};
+  return {structuredReview,reviewCandidates,caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
     blocking,allergies,meds,reconciliation,needsReview};
 }
 
