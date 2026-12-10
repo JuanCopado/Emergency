@@ -3,6 +3,7 @@ import type {ActionBlock} from './actionReview';
 import {findDate, findDateTime, findDemographics, hasMultipleDates, integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState, type Item} from '../clinical-note/integration/engine';
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import {reviewNoteMedication} from '../clinical-note/medicationReview';
+import {isStrictGeneralAllergyNegation} from '../clinical-note/allergyStatus';
 import {resolveFast} from '../lib/fastResolver';
 import {reconcile, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
 
@@ -179,7 +180,16 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const allergyConflict=note.flags.some(flag=>flag.code==='allergy_contradiction');
   // HC-PT-01: a specific denial («Nega alergia à dipirona») is not an allergy and is never passed as one; a general
   // denial keeps its literal so that the explicit «none» rule below still applies.
-  const structuredAllergy=current.flatMap(item=>item.allergy&&(!(item.negated||item.allergy.polarity==='none')||none.test(item.text.trim()))?[item.text]:[]);
+  // C47: a line read as a denial that names no allergen but is not a strict general negation of the shared contract
+  // («Sin alergias conocidas salvo penicilina», «NKDA pero reacción a…») keeps its literal, so the allergy it names is
+  // never dropped and the medication review below still sees it. It never produces «none».
+  const keepAllergyLiteral=(item:Item&{allergy:NonNullable<Item['allergy']>})=>{
+    const text=item.text.trim();
+    if(item.allergy.polarity==='allergic')return true;
+    if(!(item.negated||item.allergy.polarity==='none')||none.test(text))return true;
+    return !item.allergy.name.trim()&&!isStrictGeneralAllergyNegation(text);
+  };
+  const structuredAllergy=current.flatMap(item=>item.allergy&&keepAllergyLiteral(item as Item&{allergy:NonNullable<Item['allergy']>})?[item.text]:[]);
   const allergies=[...new Set([source.allergies,...structuredAllergy].filter(Boolean))].join('\n');
   const meds=[...new Set([source.meds,...current.filter(item=>item.med&&item.med.status==='habitual').map(item=>item.text)].filter(Boolean))].join('\n');
 

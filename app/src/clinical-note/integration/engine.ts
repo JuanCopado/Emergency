@@ -504,6 +504,8 @@ const reactionOf = (text: string): string | null => /\(([^)]{3,40})\)/.exec(text
 export const ALLERGY_UNKNOWN = /\b(?:pendiente de (?:confirmar|aclarar|verificar)|por (?:confirmar|aclarar|esclarecer)|a confirmar|desconocid[oa]s?|desconhecid[oa]s?|no (?:se )?(?:puede|pudo) (?:confirmar|obtener)|nao (?:foi possivel|e possivel) confirmar|unknown|not known|no consta)\b/;
 /** C47: a written statement that denies allergies in general («no conocidas», «NKDA») and names no allergen; same reading as the history's allergyGeneral. */
 export const isGeneralAllergyNegation = (text: string): boolean => { const a = parseAllergy(text); return !!a && a.polarity === 'none' && !a.name.trim(); };
+/** Exception clause after a general negation: «salvo/excepto/exceto/except (a) X»; «pero/mas/but/aunque/embora reacción|alergia a X». */
+const ALLERGY_EXCEPTION = /\b(?:(?:salvo|excepto|exceto|except|menos)\s+(?:(?:a|al|ao|to)\s+(?:la\s+|o\s+|a\s+)?)?|(?:pero|mas|but|aunque|embora|salvo|excepto|exceto|except)\s+(?:(?:una?|um|uma|a)\s+)?(?:reaccion(?:es)?|reacao|reacoes|reaction|alergia|alergias|allergy|intolerancia)\s+(?:alergicas?\s+)?(?:a\s+la|a|al|ao|con|to)\s+)([\p{L}][\p{L}\-/ ]{2,40})/u;
 function parseAllergy(text: string): AllergyInfo | null {
   const folded = fold(text);
   if (ALLERGY_UNKNOWN.test(folded) && !/\balergi\p{L}*\s+(?:a|al|ao)\s+\p{L}/u.test(folded)) return null;
@@ -511,6 +513,11 @@ function parseAllergy(text: string): AllergyInfo | null {
   const denied = /\b(?:se\s+descarta|descarta(?:da|n)?|niega|nega|sin|sem|no\s+(?:presenta|refiere|hay|tiene)|ausencia\s+de)\s+(?:alergia|alergias|reaccion(?:es)?\s+alergica?s?)\s+(?:a\s+la|a|al|ao)\s+([\p{L}][\p{L}\-/ ]{2,40})/u.exec(folded);
   if (denied) return { name: (denied[1] ?? '').trim(), key: drugKey(denied[1] ?? ''), polarity: 'none', reaction: null };
   if (ALLERGY_NONE.test(folded)) {
+    // C47: "sin alergias conocidas salvo penicilina", "NKDA pero reacción a contraste": the exception names an allergy;
+    // it is never read as a general negation (the allergen is kept so medication review still sees it).
+    const exception = ALLERGY_EXCEPTION.exec(folded);
+    const excepted = (exception?.[1] ?? '').replace(/\(.*$/, '').replace(/[.:,;\s]+$/, '').trim();
+    if (excepted.length >= 3) return { name: excepted, key: drugKey(excepted), polarity: 'allergic', reaction: reactionOf(text) };
     // "AINE: sem alergia conhecida" is a negation for that class only, never a general "no allergies".
     const scoped = /^\s*(?:[-•*]\s*)?([\p{L}][\p{L}\- ]{1,24}?)\s*:\s*(?:sem|sin|no)\s+alerg/u.exec(folded);
     return { name: scoped ? (scoped[1] ?? '').trim() : '', key: '', polarity: 'none', reaction: null };
