@@ -106,6 +106,20 @@ export type OcrField = {
 };
 /** Numeric text that either engine read but that was not proposed: the physician must look at the image for it. */
 export type Unresolved = { engine: string; fragment: string };
+/**
+ * C47 FID06-v2: on a REJECTED page nothing is proposed, but every row either engine read is kept, with its engine, version and
+ * row, linked to the page image, until the physician reviews it on the original. Nothing here is a value: a row is never
+ * merged, completed or turned into a field, and a figure read by one engine only stays one engine's reading.
+ */
+export type PendingRow = {
+  engine: string; version: string; row: number; fragment: string;
+  /** Words before the first figure (or before «(cont.)»), folded; used only to link rows, never to fill a field. */
+  label: string;
+  /** «(cont.)», «continuación»: the row continues a row of the previous page (see linkContinuations). */
+  continuation: boolean;
+  /** A unit is written with no figure before it (ink stain, cut cell): the cell stays illegible, never filled in. */
+  valueMissing: boolean;
+};
 export type PageDecision = { status: 'accepted' | 'rejected'; reason: 'degraded' | 'empty' | 'unsupported_language' | null; rowAgreement: number; numericRows: number };
 export type PageReading = {
   language: string; page: number; imageSha256: string;
@@ -116,7 +130,11 @@ export type PageReading = {
   /** Analyte names that BOTH engines wrote before an unreadable figure: shown in the note as «ilegible - verificar original», never with a value. */
   illegibleLabels: string[];
   /** Lines of the label engine that carry identity and dates; used to rebuild the note text only after confirmation. */
-  header: { identityLines: string[]; dateLines: string[]; datesVerified: boolean };
+  header: { identityLines: string[]; dateLines: string[]; datesVerified: boolean;
+    /** C47 FID06-v2: repeated column headers («Parámetro … Resultado Unidad»), as either engine read them: page metadata, never a measurement. */
+    tableLines?: string[] };
+  /** C47 FID06-v2: rows of a rejected page kept for review on the image (empty on an accepted page, whose rows are fields or `unresolved`). */
+  pending?: PendingRow[];
 };
 
 /** Row agreement under which a page is rejected as degraded. Calibrated on the tuning set, checked on the held-out one (see calibration test). */
@@ -125,6 +143,11 @@ export const DEGRADED_ROW_AGREEMENT = 0.25;
 const BANNER = /^\W*documento\s+sint[eé]tico|datos\s+ficticios|no\s+es\s+un\s+paciente\s+real/i;
 const IDENTITY_LINE = /\b(?:nhc|nh|utente|n[ºo°.]?\s*(?:proc|process)|paciente|doente|nac(?:imiento)?|nasc(?:imento)?|dob|f\.?\s*nac)\b/i;
 const IDENTITY_TOKEN = /[A-Z0-9]{2,}(?:-[A-Z0-9]+)*|\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}/g;
+/** Column header of a results table: names a result column, carries no figure. */
+const TABLE_HEADER = /\b(?:par[aá]metro|prueba|determinaci[oó]n|analito|an[aá]lise|exame|test|analyte)\b.*\b(?:resultado|valor|result|value)\b/i;
+const PAGE_LINE = /\bp[aá]g(?:ina)?\.?\s*\d+\s*(?:\/|de|of)\s*\d+/i;
+const CONTINUATION = /\(\s*cont\.?\s*\)|\(\s*continued\s*\)|\bcontinuaci[oó]n\b|\bcontinua[cç][aã]o\b/i;
+const SLASH_UNIT = /(?:^|[\s(])[mµμunp]?(?:g|mol|eq|ui|u|iu)\s*\/\s*(?:d?l|ml|l|h|min)(?=$|[\s)])/i;
 const identityTokens = (text: string): string[] => text.split(/\r?\n/).filter(line => IDENTITY_LINE.test(line)).flatMap(line => line.match(IDENTITY_TOKEN) ?? []).filter(token => /\d/.test(token));
 
 const confidenceOf = (run: OcrEngineRun, row: number): number | null => (run.lineConf && row < run.lineConf.length ? run.lineConf[row] ?? null : null);
@@ -141,6 +164,53 @@ export type ReadPageInput = {
   minRowAgreement?: number;
 };
 
+/**
+ * C47 FID06-v2: every row of either engine on a rejected page, except the synthetic banner, identity, page number, date-only lines
+ * and repeated column headers (kept as page metadata). Read-only provenance for review on the image; nothing becomes a value.
+ */
+function pendingRowsOf(engines: readonly OcrEngineRun[]): { pending: PendingRow[]; tableLines: string[] } {
+  const pending: PendingRow[] = [];
+  const tableLines: string[] = [];
+  for (const run of engines) {
+    run.text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).forEach((raw, index) => {
+      if (BANNER.test(raw) || IDENTITY_LINE.test(raw) || PAGE_LINE.test(raw)) return;
+      const undated = raw.replace(/\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}/g, '');
+      if (undated !== raw && !/\p{L}{3,}/u.test(undated.replace(/\b(?:muestra|sample|colheita|fecha|data|date|hora)\b/gi, ''))) return;
+      if (TABLE_HEADER.test(raw) && !/\d/.test(raw)) { if (!tableLines.includes(raw)) tableLines.push(raw); return; }
+      const continuation = CONTINUATION.test(raw);
+      const head = continuation ? raw.split(CONTINUATION)[0] ?? '' : raw.split(/\d/)[0] ?? '';
+      const label = cleanLabel(head.replace(/\(.*$/, ''));
+      const valueMissing = !/\d/.test(undated) && (SLASH_UNIT.test(raw) || OCR_UNITS.some(unit => unit.includes('/') && raw.includes(unit)));
+      pending.push({ engine: run.id, version: run.version, row: index, fragment: raw, label, continuation, valueMissing });
+    });
+  }
+  return { pending, tableLines };
+}
+
+/** A cross-page link: a «(cont.)» row and the row of the previous page it continues, from both engines. Never merged into a value. */
+export type ContinuationLink = {
+  label: string; pages: number[]; imageSha256: string[];
+  fragments: { page: number; engine: string; fragment: string }[];
+  /** No row with that label was found on the previous page: the physician looks for it on the images. */
+  previousNotFound: boolean;
+};
+export function linkContinuations(pages: readonly PageReading[]): ContinuationLink[] {
+  const links: ContinuationLink[] = [];
+  for (const current of pages) {
+    const labels = [...new Set((current.pending ?? []).filter(row => row.continuation && row.label).map(row => row.label))];
+    for (const label of labels) {
+      const previous = pages.find(candidate => candidate.page === current.page - 1);
+      const sameLabel = (fragment: string) => cleanLabel(fragment.replace(/\(.*$/, '').split(/\d/)[0] ?? '').startsWith(label);
+      const before = previous ? [...(previous.pending ?? []).map(row => ({ engine: row.engine, fragment: row.fragment })), ...previous.fields.map(field => ({ engine: field.engines[0]?.id ?? '', fragment: field.fragment }))].filter(row => sameLabel(row.fragment)) : [];
+      const own = (current.pending ?? []).filter(row => row.continuation && row.label === label);
+      const fragments = [...before.map(row => ({ page: previous?.page ?? 0, ...row })), ...own.map(row => ({ page: current.page, engine: row.engine, fragment: row.fragment }))];
+      const used = before.length && previous ? [previous, current] : [current];
+      links.push({ label, pages: used.map(page => page.page), imageSha256: used.map(page => page.imageSha256), fragments, previousNotFound: !before.length });
+    }
+  }
+  return links;
+}
+
 export function readPage(input: ReadPageInput): PageReading {
   const { language, page, imageSha256, labelEngine, otherEngine } = input;
   const dateMode = input.dateContext ?? 'strict';
@@ -149,7 +219,18 @@ export function readPage(input: ReadPageInput): PageReading {
   const rowsA = parseRows(labelEngine.text);
   const rowsB = parseRows(otherEngine.text);
   const numericA = rowsA.filter(row => row.pairs.length);
-  if (!labelEngine.text.trim() || !otherEngine.text.trim() || !numericA.length) return reject('empty', numericA.length);
+  if (!labelEngine.text.trim() && !otherEngine.text.trim()) return reject('empty', 0);
+  if (!labelEngine.text.trim() || !otherEngine.text.trim() || !numericA.length) {
+    // C47 FID06-v2: still rejected and nothing proposed, but what the engines read is kept for review on the image.
+    const kept = pendingRowsOf([labelEngine, otherEngine]);
+    const tokensA = identityTokens(labelEngine.text);
+    const tokensB = new Set(identityTokens(otherEngine.text));
+    const mismatched = tokensA.filter(token => !tokensB.has(token));
+    return { ...reject('empty', numericA.length),
+      identity: { verified: false, tokens: tokensA, mismatched },
+      header: { identityLines: rowsA.filter(row => IDENTITY_LINE.test(row.raw) && !BANNER.test(row.raw)).map(row => row.raw), dateLines: rowsA.filter(row => !IDENTITY_LINE.test(row.raw) && /\d{4}-\d{2}-\d{2}/.test(row.raw)).map(row => row.raw), datesVerified: false, tableLines: kept.tableLines },
+      pending: kept.pending };
+  }
 
   const mode = alignmentFor(language);
   const cellsA = toCells(rowsA);
@@ -224,6 +305,9 @@ export function readPage(input: ReadPageInput): PageReading {
   const heads = (engine: string) => new Set(unresolved.filter(item => item.engine === engine).map(item => firstWord(item.fragment)).filter(word => word.length >= 3));
   const otherHeads = heads(otherEngine.id);
   const illegibleLabels = [...heads(labelEngine.id)].filter(word => otherHeads.has(word) && ![...covered].some(label => label.startsWith(word)));
-  if (rowAgreement < (input.minRowAgreement ?? DEGRADED_ROW_AGREEMENT)) return { language, page, imageSha256, decision: { status: 'rejected', reason: 'degraded', rowAgreement, numericRows: numericA.length }, fields: [], identity, unresolved, illegibleLabels, header };
+  if (rowAgreement < (input.minRowAgreement ?? DEGRADED_ROW_AGREEMENT)) {
+    const kept = pendingRowsOf([labelEngine, otherEngine]);
+    return { language, page, imageSha256, decision: { status: 'rejected', reason: 'degraded', rowAgreement, numericRows: numericA.length }, fields: [], identity, unresolved, illegibleLabels, header: { ...header, tableLines: kept.tableLines }, pending: kept.pending };
+  }
   return { language, page, imageSha256, decision: { status: 'accepted', reason: null, rowAgreement, numericRows: numericA.length }, fields, identity, unresolved, illegibleLabels, header };
 }

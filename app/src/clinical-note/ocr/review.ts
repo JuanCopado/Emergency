@@ -4,7 +4,7 @@
  * The text handed to the note engine is rebuilt ONLY from confirmed pairs: a row fragment that contains an unconfirmed or
  * illegible value is never copied.
  */
-import type { OcrField, PageReading } from './agreement';
+import type { OcrField, PageReading, PendingRow } from './agreement';
 
 export type ReviewState = 'pending' | 'confirmed' | 'edited' | 'rejected';
 export type FieldReview = {
@@ -52,4 +52,26 @@ export function confirmedText(page: PageReading, reviews: readonly FieldReview[]
   });
   const illegible = page.illegibleLabels.map(label => `${label} ILEGIBLE - verificar original`);
   return [...header, ...body, ...illegible].join('\n');
+}
+
+/**
+ * C47 FID06-v2: each row kept from a rejected page must be marked as reviewed on the ORIGINAL image before the physician's own
+ * transcription of that page can be applied. Marking a row reviewed never turns it into a value: the transcription is typed by the
+ * physician, and the review is void for any other image.
+ */
+export type PendingReview = { key: string; reviewed: boolean; reviewer: string | null; reviewedAt: string | null; imageSha256: string | null };
+export const pendingKey = (page: PageReading, row: PendingRow, index: number): string => `${page.imageSha256}:${page.page}:${row.engine}:${row.row}:${index}`;
+export const initialPendingReviews = (page: PageReading): PendingReview[] =>
+  (page.pending ?? []).map((row, index) => ({ key: pendingKey(page, row, index), reviewed: false, reviewer: null, reviewedAt: null, imageSha256: null }));
+export const markPendingReviewed = (review: PendingReview, page: PageReading, reviewer: string, at: string): PendingReview =>
+  ({ ...review, reviewed: true, reviewer, reviewedAt: at, imageSha256: page.imageSha256 });
+export const unmarkPendingReviewed = (review: PendingReview): PendingReview => ({ ...review, reviewed: false, reviewer: null, reviewedAt: null, imageSha256: null });
+
+/** Reasons a rejected page's transcription cannot be applied yet. */
+export function transcriptBlockers(page: PageReading, pending: readonly PendingReview[], identity: IdentityReview): string[] {
+  const out: string[] = [];
+  if (!identity.confirmed || identity.confirmedImageSha256 !== page.imageSha256) out.push('identity_unconfirmed');
+  const expected = (page.pending ?? []).length;
+  if (pending.length !== expected || pending.some(review => !review.reviewed || review.imageSha256 !== page.imageSha256)) out.push('pending_rows_unreviewed');
+  return out;
 }
