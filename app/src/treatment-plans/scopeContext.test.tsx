@@ -100,3 +100,34 @@ describe('C38 · etiqueta contextual de alcance',()=>{
   expect(screen.getAllByText(/^Diferenciar cistitis de pielonefritis, vaginitis/u)).toHaveLength(2);expect(screen.queryByText(/^Diferenciar la ITU baja localizada/u)).toBeNull();
  });
 });
+
+describe('C44 · confirmación de seguridad de la rama varón según el perfil clínico',()=>{
+ const LOCALIZED=/^He confirmado varón adulto con ITU baja localizada, afebril/u;
+ const EXCLUDED=/^He confirmado varón con ITU no localizada/u;
+ const plan=(maleProfile:string)=>verifiedFrequentPlan(UTI,{...emptyFrequentContext,caseText:'CASO SINTÉTICO',age:'52',sex:'man',jurisdiction:'ES',maleProfile});
+ it('perfil no localizado: la confirmación no afirma ITU localizada ni afebril; localizado conserva el texto aceptado',()=>{
+  const excluded=plan('excluded').definition.safety,localized=plan('localized').definition.safety;
+  expect(excluded).toMatch(EXCLUDED);expect(excluded).not.toMatch(/localizada, afebril|sin sospecha de prostatitis/u);
+  expect(excluded).toContain('fiebre, prostatitis no excluida, pielonefritis o ITU sistémica');expect(excluded).toContain('TMP-SMX');
+  expect(excluded).not.toMatch(/mujer|gestante|nitrofuranto|fosfomic/iu);
+  expect(localized).toMatch(LOCALIZED);expect(plan('').definition.safety).toBe(localized);
+  expect(utiBranchDefinition(UTI,'man',frequentCatalog.find(d=>d.key===UTI)!).safety).toBe(localized);
+ });
+ it('pautas, pendientes y bloqueos idénticos con independencia del texto de confirmación',()=>{
+  const full={...emptyFrequentContext,caseText:'CASO SINTÉTICO',age:'52',sex:'man',jurisdiction:'ES',maleProfile:'excluded',urineCulture:'susceptible',tmpSafety:'yes',tmpProduct:'septrin-forte-58501',crcl:'60',scope:'standard',redFlags:'no',allergy:'none',support:'none',reviewed:true,products:true,criteria:true};
+  const p=verifiedFrequentPlan(UTI,full);
+  expect(p.lines.map(l=>l.id)).toEqual([]);expect(p.actions.map(a=>a.id)).toContain('uti-male-excluded');
+  expect(verifiedFrequentPlan(UTI,{...full,maleProfile:'localized'}).lines.map(l=>l.id)).toEqual(['tmp-smx']);
+ });
+ it('pantalla: la casilla cambia con el perfil de varón y la marca previa no se arrastra',()=>{
+  render(<AdultTreatmentPlans/>);
+  fireEvent.change(screen.getByLabelText('Patología del adulto',{exact:false}),{target:{value:UTI}});
+  fireEvent.change(screen.getByLabelText('Perfil de infección urinaria',{exact:true}),{target:{value:'man'}});
+  const profile=(v:string)=>fireEvent.change(screen.getByLabelText('ITU en varón: perfil clínico',{exact:true}),{target:{value:v}});
+  const box=(text:RegExp)=>screen.getByText(text).closest('label')!.querySelector('input') as HTMLInputElement;
+  profile('localized');fireEvent.click(box(LOCALIZED));expect(box(LOCALIZED).checked).toBe(true);
+  profile('excluded');expect(screen.queryByText(LOCALIZED)).toBeNull();expect(box(EXCLUDED).checked).toBe(false);
+  fireEvent.click(box(EXCLUDED));expect(box(EXCLUDED).checked).toBe(true);
+  profile('localized');expect(box(LOCALIZED).checked).toBe(false);
+ });
+});

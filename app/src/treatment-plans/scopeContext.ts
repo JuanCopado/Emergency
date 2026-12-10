@@ -21,15 +21,18 @@ export function referenceScopeNote(condition:string):ScopeContextLabel|null{
 // aceptados por el propietario clínico (P1–P3, C42); sin cambios de pautas, productos, dosis ni guardas. El estado global sigue
 // CLINICALLY_PENDING. El seguimiento de varón reproduce la guarda existente «uti-male-excluded».
 const MALE_SAFETY='He confirmado varón adulto con ITU baja localizada, afebril, sin sospecha de prostatitis ni afectación renal/sistémica; urocultivo/susceptibilidad y antecedentes revisados. TMP-SMX: alergia a sulfamidas/trimetoprima, interacciones de alto riesgo, hiperpotasemia y alteración hematológica valoradas.';
+// C44: con perfil «no localizado» la casilla no puede afirmar ITU localizada/afebril. Redacción tomada de la opción del campo
+// «ITU en varón: perfil clínico» y de la guarda «uti-male-excluded»; sin cambio de pautas, productos, dosis ni guardas.
+const MALE_EXCLUDED_SAFETY='He confirmado varón con ITU no localizada (fiebre, prostatitis no excluida, pielonefritis o ITU sistémica) y que no se aplica la pauta oral de TMP-SMX de este plan; derivar al perfil correspondiente.';
 const OTHER_SAFETY='He confirmado que el perfil urinario queda fuera de la cistitis no complicada (gestante, fiebre, dolor lumbar, sonda o anomalía urológica) y que no se aplican pautas de cistitis simple.';
 const MALE_DIFFERENTIAL='Diferenciar la ITU baja localizada de prostatitis, uretritis/ITS, pielonefritis e infección complicada o sistémica. No tratar bacteriuria asintomática con este plan.';
 const MALE_SUPPORT='Hidratación habitual; no forzar líquidos.';
 const MALE_FOLLOW_UP_LIMIT='No usar esta pauta oral de TMP-SMX en fiebre, prostatitis, pielonefritis o ITU sistémica.';
 type BranchDefinition={safety:string;initial:string[];followUp:string[]};
 /** Definición mostrada y transferida según la rama urinaria seleccionada; mujer y «sin aclarar» conservan el catálogo. */
-export function utiBranchDefinition<T extends BranchDefinition>(condition:string,sex:string,definition:T):T{
+export function utiBranchDefinition<T extends BranchDefinition>(condition:string,sex:string,definition:T,maleProfile=''):T{
  if(condition!==UTI)return definition;
- if(sex==='man')return {...definition,safety:MALE_SAFETY,initial:[MALE_DIFFERENTIAL,MALE_SUPPORT],followUp:[definition.followUp[0],MALE_FOLLOW_UP_LIMIT]};
+ if(sex==='man')return {...definition,safety:maleProfile==='excluded'?MALE_EXCLUDED_SAFETY:MALE_SAFETY,initial:[MALE_DIFFERENTIAL,MALE_SUPPORT],followUp:[definition.followUp[0],MALE_FOLLOW_UP_LIMIT]};
  if(sex==='other')return {...definition,safety:OTHER_SAFETY};
  return definition;
 }

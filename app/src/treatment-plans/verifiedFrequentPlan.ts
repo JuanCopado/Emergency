@@ -76,7 +76,7 @@ export function frequentFields(key:string,c:FrequentContext):PlanField[]{
 const num=(s:string,min=0,max=10000)=>/^\d+(?:[.,]\d+)?$/.test(s.trim())&&Number.isFinite(Number(s.replace(',','.')))&&Number(s.replace(',','.'))>=min&&Number(s.replace(',','.'))<=max?Number(s.replace(',','.')):null;
 export function verifiedFrequentPlan(key:string,c:FrequentContext){
  const catalogDefinition=frequentCatalog.find(d=>d.key===key);if(!catalogDefinition)throw new Error('Unknown condition');
- const definition=utiBranchDefinition(key,c.sex,catalogDefinition);
+ const definition=utiBranchDefinition(key,c.sex,catalogDefinition,c.maleProfile);
  const {missing,blocks,hold}=actionChecks();
  const warnings:string[]=[],lines:FrequentLine[]=[];
  const rawAge=num(c.age,0,120),adultScopeOut=key==='gastroenteritis-adulto'&&rawAge!==null&&rawAge<18;
