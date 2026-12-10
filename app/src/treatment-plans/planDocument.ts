@@ -1,3 +1,4 @@
+import {canonicalReferenceToken} from './canonicalReferences';
 /**
  * Transversal clinical plan document (contrato global 09/12/2026 §1, §2 y §5).
  *
@@ -172,6 +173,6 @@ export function planDocumentText(doc:PlanDocument):string{
       (t.reasons.length?` · Motivos: ${t.reasons.join('; ')}`:'')+(t.branches.length?` · Ramas: ${t.branches.join(' | ')}`:''))),
     sec('Vigilancia y reevaluación',doc.monitoring),sec('Escalada, destino y seguimiento',doc.destination),
     sec('Precauciones y límites',doc.precautions),sec('Pendientes',doc.pending),sec('Limitaciones del documento',doc.gaps),
-    sec('Fuentes primarias',doc.sources.map(s=>`${s.title} · ${s.url}`)),`Versión: ${doc.revision}`,
+    sec('Fuentes primarias',doc.sources.map(canonicalReferenceToken)),`Versión: ${doc.revision}`,
   ].filter(Boolean).join('\n\n');
 }

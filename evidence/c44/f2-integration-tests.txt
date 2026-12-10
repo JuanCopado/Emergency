@@ -1,0 +1,9 @@
+test_actual_export_before_after_and_review_required (test_c44_reference_integration.IntegratedReferences.test_actual_export_before_after_and_review_required) ... ok
+test_canonical_source_change_invalidates_review (test_c44_reference_integration.IntegratedReferences.test_canonical_source_change_invalidates_review) ... ok
+test_unknown_id_on_previously_reviewed_plan_returns_blocked_gate (test_c44_reference_integration.IntegratedReferences.test_unknown_id_on_previously_reviewed_plan_returns_blocked_gate) ... ok
+test_unknown_ids_and_text_injection_never_bypass (test_c44_reference_integration.IntegratedReferences.test_unknown_ids_and_text_injection_never_bypass) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.323s
+
+OK

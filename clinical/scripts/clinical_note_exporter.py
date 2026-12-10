@@ -635,6 +635,10 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
         patient_title = {"es": "Documento para el paciente", "pt": "Documento para o doente", "en": "Patient document", "zh": "患者文件"}[
             language if language in {"en", "zh"} else ("es" if es else "pt")]
         return [(patient_title, [simulation_banner(language)])] + selected
+    from canonical_plan_references import bibliography_section
+    bibliography = bibliography_section(note)
+    if bibliography[1]:
+        sections.append(bibliography)
     return sections
 
 
@@ -648,7 +652,9 @@ def professional_report_sections(note):
         raise ValueError("professional report requires report text")
     language = note.get("language")
     title = "Informe profesional" if language == "es-ES" else export_label(language, "Relatório profissional")
-    return [(title, [simulation_banner(language), report]), _validation_section(note)]
+    from canonical_plan_references import bibliography_section
+    bibliography = bibliography_section(note)
+    return [(title, [simulation_banner(language), report]), _validation_section(note)] + ([bibliography] if bibliography[1] else [])
 
 
 def export_docx(note, out_path, document="full", plan_course_transfer=None):

@@ -1,3 +1,4 @@
+import {canonicalReferenceToken} from './canonicalReferences';
 import type {ActionStatus, PlanAction} from './planAction';
 
 export type TreatmentLine = {
@@ -106,7 +107,7 @@ export function reviewedActionsText(actions: readonly ReviewAction[], sourceMap:
       ?(applicability(action)==='EXCLUIDO'?'EXCLUIDO PARA ESTE CASO · pauta no trasladada':'REFERENCIA · no aplicable al caso · pauta no trasladada')
         +([action.exclusion,...action.reasons].filter(Boolean).length?': '+[action.exclusion,...action.reasons].filter(Boolean).join('; '):'')
       :action.detail,
-    ...action.sources.map(id=>sourceMap[id]).filter(source=>source!==undefined).map(source=>source.title+' · '+source.url),
+    ...action.sources.map(id=>sourceMap[id]).filter(source=>source!==undefined).map(canonicalReferenceToken),
   ].join('\n')).join('\n\n');
 }
 

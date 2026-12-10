@@ -375,6 +375,11 @@ def validate_for_analysis(note):
     if enc.get("sex") not in {"female", "male", "intersex", "unknown"}:
         errors.append({"severity": "STOP", "code": "SEX_INVALID", "message": "Invalid sex value."})
     errors.extend(scan_privacy(note))
+    from canonical_plan_references import references_in
+    try:
+        references_in(note)
+    except (ValueError, OSError):
+        errors.append({"severity": "STOP", "code": "CANONICAL_REFERENCE_INVALID", "message": "Canonical reference cannot be resolved."})
     errors.extend(detect_data_quality_issues(note))
     return errors
 

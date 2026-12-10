@@ -81,6 +81,14 @@ def _valid_signature(token, expected):
 
 def context_digest(note):
     context = deepcopy(note)
+    from canonical_plan_references import references_in
+    try:
+        resolved = references_in(note)
+    except (ValueError, OSError):
+        resolved = []
+        context["_server_canonical_references_invalid"] = True
+    if resolved:
+        context["_server_canonical_references"] = resolved
     # The discharge documents are outputs written after the plan, not inputs to it: editing them does not change the case.
     for key in ("therapeutic_plan", "therapeutic_review", "clinician_validation", "discharge", "history_review"):
         context.pop(key, None)
