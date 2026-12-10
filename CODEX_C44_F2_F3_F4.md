@@ -1,3 +1,5 @@
+Actualización: este documento es antecedente; el alcance vigente de A01 residual y orden JSON está en CODEX_C44_RESIDUAL_CORREGIDO.md.
+
 Actualización C44: este informe se conserva como antecedente. El alcance vigente y la reauditoría están en CODEX_C44_CORRECCIONES_REAUDITORIA.md; los datos numéricos extraídos ya no se habilitan para cálculos por el canal legado.
 
 # CODEX C44 · F2 / F3 / F4 · integración completada
