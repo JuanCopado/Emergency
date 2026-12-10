@@ -4,7 +4,7 @@ export const calculationFields=['age','sex','weight','sbp','dbp','spo2','glucose
 export type CalculationHold=typeof calculationFields[number]|'unmapped';
 const aliases:Record<string,readonly CalculationHold[]>={bp:['sbp','dbp'],glu:['glucose','glucoseUnit'],clcr:['crcl'],creat:['crcl','egfr'],rr:['respRate'],ph:['gasPh'],pco2:['gasCo2','gasCo2Unit']};
 export function calculationHolds(keys:Iterable<string>):CalculationHold[]{
-  return [...new Set([...keys].flatMap(key=>aliases[key]??(calculationFields.includes(key as typeof calculationFields[number])?[key as CalculationHold]:['unmapped' as const])))];
+  return [...new Set([...keys].flatMap(key=>(Object.hasOwn(aliases,key)?aliases[key]:undefined)??(calculationFields.includes(key as typeof calculationFields[number])?[key as CalculationHold]:['unmapped' as const])))];
 }
 /** Use the canonical extractors, independently of paste/text mode or candidate suppression by existing fields. */
 export function extractedCalculationKeys(item:Item):string[]{
