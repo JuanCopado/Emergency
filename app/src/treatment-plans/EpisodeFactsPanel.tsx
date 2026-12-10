@@ -1,3 +1,4 @@
+import {calculationHoldLabel} from './episodeCalculationHold';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {Link} from 'react-router-dom';
 import {episodeFactNames,type EpisodePlanFacts} from './episodePlanFacts';
@@ -12,7 +13,7 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
       <p>Propuesta sin autorización para cálculos. Revisar valor, unidad, temporalidad y procedencia en la historia.</p>
       {episode.reviewCandidates.observations.map((fact,i)=><p key={i}>{fact.name}: {fact.value} {fact.unit??''} · {fact.sourceKind==='override'?'Corrección clínica':fact.document} · {fact.literal}{fact.sourceKind==='override'&&<span> · Original conservado: {fact.original.literal}</span>} · {fact.temporal==='unspecified'?'Temporalidad no especificada':'Basal o histórico: aclarar'} · {fact.uncertain?'incierto':'sin marca de duda'}{episode.reviewCandidates.conflicts.includes(fact.key)?' · CONTRADICCIÓN: bloqueo':''}</p>)}
     </section>}
-    {!!episode.calculationHolds?.length&&<p role="alert">Datos extraídos solo para revisión: no disponibles para cálculos ({episode.calculationHolds.map(key=>episodeFactNames[key]).join(', ')}).</p>}
+    {!!episode.calculationHolds?.length&&<p role="alert">Datos extraídos solo para revisión: no disponibles para cálculos ({episode.calculationHolds.map(key=>episodeFactNames[key as keyof typeof episodeFactNames]??calculationHoldLabel(key)).join(', ')}).</p>}
     <dl className="grid gap-3 sm:grid-cols-2">
       {Object.entries(episode.facts).map(([name,observations])=><div key={name}>
         <dt className="font-semibold">{episodeFactNames[name as keyof typeof episodeFactNames]}</dt>

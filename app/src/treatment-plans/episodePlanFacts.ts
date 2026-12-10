@@ -1,4 +1,4 @@
-import {calculationHolds,holdCalculationInputs,numericFields} from './episodeCalculationHold';
+import {calculationHolds,holdCalculationInputs,calculationFields,extractedCalculationKeys} from './episodeCalculationHold';
 import {contextualCandidates,candidateProvenance} from '../clinical-note/contextualCandidate';
 import type {ActionBlock} from './actionReview';
 import {integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState} from '../clinical-note/integration/engine';
@@ -80,7 +80,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const textFields=new Set<string>();
   let collectingText=false;
   const add=(key:Field,value:string,provenance:Omit<Provenance,'value'>)=>{
-    if(collectingText&&numericFields.includes(key as typeof numericFields[number]))textFields.add(key);
+    if(collectingText&&calculationFields.includes(key as typeof calculationFields[number]))textFields.add(key);
     (facts[key]??=[]).push({value,...provenance});
   };
   const current=note.items.filter(item=>item.scope==='current'&&!item.superseded&&!item.resolved);
@@ -214,8 +214,9 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const observations=current.flatMap(item=>contextualCandidates(item.text,item.docId).observations.map(fact=>({...fact,...candidateProvenance(item,fact.start,fact.end),date:fact.date??item.date,time:fact.time??item.time})));
   const candidateConflicts=[...new Set(observations.filter(a=>observations.some(b=>a.key===b.key&&(a.value!==b.value||a.unit!==b.unit))).map(a=>a.key))];
   const reviewCandidates={observations,conflicts:candidateConflicts,runtime_allowed:false as const};
-  const holds=calculationHolds([...textFields,...current.flatMap(item=>[...item.facts.map(f=>f.key),...(item.demographics?.age?['age']:[])]),...observations.map(f=>f.key)]);
-  for(const key of holds)delete values[key];
+  const holds=calculationHolds([...textFields,...current.flatMap(extractedCalculationKeys),...observations.map(f=>f.key)]);
+  if(holds.includes('unmapped'))for(const key of Object.keys(values))delete values[key as Field];
+  else for(const key of holds)delete (values as Record<string,string>)[key];
   return {calculationHolds:holds,reviewCandidates,caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
     blocking,allergies,meds,reconciliation,needsReview};
 }
