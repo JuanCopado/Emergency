@@ -366,6 +366,28 @@ def scan_privacy(note, policy=None):
                                  "message": f"Possible direct identifier detected in free text ({rid})."})
     return findings
 
+_ALLERGY_NEGATION = json.loads((Path(__file__).resolve().parents[1] / "qa" / "allergy-general-negation.json").read_text(encoding="utf-8"))
+_ALLERGY_PREFIX = re.compile(r"^(?:%s)\s*[:\-]\s*" % "|".join(map(re.escape, _ALLERGY_NEGATION["label_prefixes"])))
+_ALLERGY_PHRASES = frozenset(_ALLERGY_NEGATION["phrases"])
+_ALLERGY_UNCERTAIN = frozenset(_ALLERGY_NEGATION["uncertain_phrases"])
+
+def _allergy_fold(line):
+    """C47 A2 (contract v2), same as app/src/clinical-note/allergyStatus.ts: NFD, drop combining marks only (letters of every
+    script are kept, so «青霉素» or «Пенициллин» never vanish), lower case, single spaces."""
+    decomposed = unicodedata.normalize("NFD", str(line))
+    return " ".join("".join(ch for ch in decomposed if not unicodedata.category(ch).startswith("M")).lower().split())
+
+def _allergy_core(line):
+    return re.sub(r"[\s.;,!]+$", "", _ALLERGY_PREFIX.sub("", re.sub(r"^[-•*]\s*", "", _allergy_fold(line))))
+
+def is_general_allergy_negation(line):
+    """C47: same strict reading as app/src/clinical-note/allergyStatus.ts (shared contract)."""
+    return _allergy_core(line) in _ALLERGY_PHRASES
+
+def is_allergy_status_uncertainty(line):
+    """C47 A1: «No consta», «Alergias desconocidas»…: unknown or not recorded in the source; never an absence, never a substance."""
+    return _allergy_core(line) in _ALLERGY_UNCERTAIN
+
 def detect_data_quality_issues(note):
     issues = []
     encounter = note.get("encounter", {})
@@ -382,6 +404,18 @@ def detect_data_quality_issues(note):
     if not isinstance(h.get("allergies"), list):
         issues.append({"severity": "ALERT", "code": "ALLERGY_STATUS_UNCLEAR",
                        "message": "Allergy status is not represented as a reviewed list."})
+    # C47: the additive allergy_status must agree with the list it qualifies, and «none_known» needs a literal
+    # statement whose every line is a general negation under the contract shared with the app.
+    status = h.get("allergy_status")
+    statement = [line for line in str(h.get("allergy_statement") or "").splitlines() if line.strip()]
+    # A1/A4: with not_recorded or documented, the statement may only carry uncertainty literals; a positive literal there
+    # (e.g. not_recorded + «Penicilina» + empty list) would be hidden by the human-readable documents, so it stops.
+    if status is not None and isinstance(h.get("allergies"), list) and (
+            (status in {"none_known", "not_recorded"} and h["allergies"]) or (status == "documented" and not h["allergies"])
+            or (status == "none_known" and (not statement or not all(is_general_allergy_negation(line) for line in statement)))
+            or (status in {"not_recorded", "documented"} and not all(is_allergy_status_uncertainty(line) for line in statement))):
+        issues.append({"severity": "STOP", "code": "ALLERGY_STATUS_INCONSISTENT",
+                       "message": "allergy_status contradicts the allergy list or its literal statement (none_known needs general negations; not_recorded/documented only allow uncertainty literals)."})
     for section, reports in note.get("complementary_tests", {}).items():
         for i, report in enumerate(reports):
             if report.get("ai_interpretation") and not report.get("provenance"):

@@ -206,6 +206,21 @@
             "$ref": "#/$defs/allergy"
           }
         },
+        "allergy_status": {
+          "type": "string",
+          "enum": [
+            "none_known",
+            "documented",
+            "not_recorded"
+          ],
+          "description": "C47: none_known = general written negation recorded literally in allergy_statement with an empty allergies list; not_recorded is never a negative finding."
+        },
+        "allergy_statement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "social_history": {
           "type": [
             "string",

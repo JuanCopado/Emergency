@@ -463,7 +463,20 @@ def _history_and_timeline_sections(note, L, X, document, plan_course_transfer):
         sections.append((X["reconciliation"], [f"- {x}" for x in h["medication_discrepancies"]]))
 
     allergy_lines = [f"- {_allergy_txt(x)}" for x in h.get("allergies", [])]
-    if not allergy_lines and _has_report(note):
+    # C47 A1: an uncertainty literal («No consta», «Alergias desconocidas») is shown as such, never as a substance or an absence.
+    uncertain = _txt(h.get("allergy_statement") or "") if h.get("allergy_status") in {"not_recorded", "documented"} else ""
+    if uncertain and allergy_lines:
+        allergy_lines.append(f"- Estado de alergias incierto en la fuente (texto literal: «{uncertain}»)." if es
+                             else "- " + export_label(language, "Estado de alergias incerto na fonte (texto literal: «{statement}»).").format(statement=uncertain))
+    elif uncertain:
+        allergy_lines = [f"Alergias desconocidas o no registradas en la fuente (texto literal: «{uncertain}»); confirmar antes de prescribir." if es
+                         else export_label(language, "Alergias desconhecidas ou não registadas na fonte (texto literal: «{statement}»); confirmar antes de prescrever.").format(statement=uncertain)]
+    elif not allergy_lines and h.get("allergy_status") == "none_known":
+        # C47: a general written negation, shown as such with its literal text (never a substance, never «not documented»).
+        statement = _txt(h.get("allergy_statement") or "")
+        allergy_lines = [(f"Sin alergias conocidas (texto literal: «{statement}»)." if es
+                          else export_label(language, "Sem alergias conhecidas (texto literal: «{statement}»).").format(statement=statement))]
+    elif not allergy_lines and _has_report(note):
         allergy_lines = [
             "Alergias sin registrar en los campos estructurados; comprobar las alergias del informe antes de prescribir." if es
             else export_label(language, "Alergias sem registo nos campos estruturados; verificar as alergias do relatório antes de prescrever.")

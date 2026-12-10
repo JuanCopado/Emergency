@@ -1,0 +1,29 @@
+{
+  "contract": "c47-allergy-general-negation/2",
+  "status": "CLINICALLY_PENDING",
+  "runtime_allowed": false,
+  "purpose": "Single source shared by the app (allergyStatus.ts) and the exporter guard (clinical_note_support.py). Folding (v2): Unicode NFD, remove combining marks only (letters of every script are kept), lower case, single spaces. A line is a general allergy negation only when, after folding, removing a leading bullet, one optional label prefix followed by ':' or '-', and trailing punctuation, it is exactly one of the phrases. It is an allergy-status uncertainty (unknown or not recorded in the source: never an absence, never a substance) when it is exactly one of the uncertain_phrases. Anything else (an allergen in any script, 'salvo', 'excepto', a second sentence) stays a documented literal entry. Payload: none_known = empty list and every statement line a general negation; not_recorded = empty list and no statement or every statement line an uncertainty; documented = non-empty list and no statement or every statement line an uncertainty. Any other combination is ALLERGY_STATUS_INCONSISTENT (STOP).",
+  "label_prefixes": ["alergias", "alergia", "alergias medicamentosas", "alergia medicamentosa", "alergias conocidas", "alergias conhecidas", "allergies", "amc"],
+  "phrases": [
+    "sin alergias", "sin alergias conocidas", "sin alergias medicamentosas", "sin alergias medicamentosas conocidas",
+    "no alergias", "no alergias conocidas", "niega alergias", "niega alergias conocidas", "niega alergias medicamentosas",
+    "no conocidas", "no conocida", "ninguna", "ninguna conocida", "no alergico", "negativas", "negativa", "nkda", "namc",
+    "sem alergias", "sem alergia", "sem alergias conhecidas", "sem alergia conhecida", "sem alergias medicamentosas",
+    "sem alergias medicamentosas conhecidas", "nenhuma", "nenhuma conhecida", "no known allergies", "no known drug allergies"
+  ],
+  "uncertain_phrases": [
+    "no consta", "no constan", "no consta alergias", "alergias no constan", "desconocidas", "desconocida", "desconocido", "desconocidos",
+    "alergias desconocidas", "alergia desconocida", "se desconocen", "se desconoce", "no documentadas", "no registradas",
+    "nao consta", "nao constam", "desconhecidas", "desconhecida", "desconhecido", "alergias desconhecidas", "nao documentadas", "nao registadas",
+    "unknown", "allergies unknown", "unknown allergies", "not documented", "not recorded"
+  ],
+  "cases": {
+    "none_known": ["no conocidas.", "Alergias: no conocidas.", "Sin alergias medicamentosas conocidas.", "NKDA", "Niega alergias.",
+      "Sem alergias conhecidas.", "No known drug allergies", "- Alergias medicamentosas: ninguna conocida", "AMC: negativas"],
+    "documented": ["Penicilina", "Penicilina (exantema)", "Sin alergias conocidas salvo penicilina", "Niega alergias. Penicilina (exantema)",
+      "No conocidas. Amoxicilina", "Ninguna conocida excepto látex", "NKDA pero reacción a contraste yodado", "Negativas salvo AINE",
+      "Niega alergia a dipirona", "Sin alergias conocidas a penicilina", "Penicilina: no conocidas",
+      "No conocidas. 青霉素", "NKDA — 青霉素", "Sin alergias conocidas. Пенициллин"],
+    "uncertain": ["No consta", "Alergias desconocidas", "Desconocidas.", "- Alergias: no consta", "Não consta", "Unknown"]
+  }
+}

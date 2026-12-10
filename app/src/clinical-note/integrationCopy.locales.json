@@ -247,7 +247,8 @@
       "blockers": {
         "identity_unconfirmed": "falta confirmar la identidad sobre la imagen",
         "fields_pending": "quedan campos sin confirmar o rechazar",
-        "page_rejected": "página rechazada"
+        "page_rejected": "página rechazada",
+        "pending_rows_unreviewed": "filas pendientes sin revisar en la imagen"
       },
       "apply": "Llevar a la integración ({{pages}} página(s))",
       "pagesPending": "{{count}} página(s) aún con pasos pendientes: no se incorporan.",
@@ -281,7 +282,17 @@
       "transcriptTitle": "Transcripción revisada",
       "transcriptHint": "Compare las dos lecturas con la página original. Escriba el texto revisado y conserve las negaciones, las fechas y las unidades.",
       "transcriptConfirm": "He cotejado la transcripción completa con la página original.",
-      "transcriptApply": "Añadir transcripción revisada"
+      "transcriptApply": "Añadir transcripción revisada",
+      "pendingTitle": "Filas leídas en esta página rechazada (pendientes de revisión en la imagen)",
+      "pendingHint": "Ninguna fila entra en la nota con valor. Cada una muestra el motor que la leyó; las cifras de un solo motor no se proponen. Revise cada fila en la imagen original.",
+      "pendingTitleAccepted": "Filas leídas que no son campos (pendientes de revisión en la imagen)",
+      "pendingHintAccepted": "Estas filas no se proponen como valor. Revise cada una en la imagen original: la continuación solo se lleva literal si ambos motores la leen igual; una celda sin cifra se lleva como ilegible y el resto como fila no transcrita.",
+      "pendingReviewed": "Revisada en la imagen",
+      "pendingContinuation": "Continúa entre páginas {{pages}}: revise las dos imágenes.",
+      "pendingContinuationOrphan": "Marcada como continuación, pero no se encontró la fila de la página anterior: búsquela en las imágenes.",
+      "pendingValueMissing": "Celda sin cifra legible: no se rellena.",
+      "tableHeader": "Cabecera de tabla (metadato, no es una medida): {{lines}}",
+      "transcriptPendingFirst": "Marque como revisadas en la imagen todas las filas pendientes antes de aplicar la transcripción."
     },
     "demographics": {
       "fill": "Se completará solo en campos vacíos (sin sobrescribir): {{items}}.",
@@ -543,7 +554,8 @@
       "blockers": {
         "identity_unconfirmed": "identity on the image not confirmed",
         "fields_pending": "fields still to confirm or reject",
-        "page_rejected": "page rejected"
+        "page_rejected": "page rejected",
+        "pending_rows_unreviewed": "pending rows not reviewed on the image"
       },
       "apply": "Send to the integration ({{pages}} page(s))",
       "pagesPending": "{{count}} page(s) still have pending steps: not incorporated.",
@@ -577,7 +589,17 @@
       "transcriptTitle": "Reviewed transcript",
       "transcriptHint": "Compare both readings with the original page. Enter the reviewed text, preserving negations, dates and units.",
       "transcriptConfirm": "I checked the full transcript against the original page.",
-      "transcriptApply": "Add reviewed transcript"
+      "transcriptApply": "Add reviewed transcript",
+      "pendingTitle": "Rows read on this rejected page (pending review on the image)",
+      "pendingHint": "No row enters the note with a value. Each shows the engine that read it; a figure read by one engine only is not proposed. Check each row on the original image.",
+      "pendingTitleAccepted": "Rows read that are not fields (pending review on the image)",
+      "pendingHintAccepted": "These rows are not proposed as values. Check each on the original image: a continuation is carried literally only if both engines read it identically; a cell without a figure is carried as illegible and any other row as not transcribed.",
+      "pendingReviewed": "Reviewed on the image",
+      "pendingContinuation": "Continues across pages {{pages}}: check both images.",
+      "pendingContinuationOrphan": "Marked as a continuation, but the row on the previous page was not found: look for it on the images.",
+      "pendingValueMissing": "Cell without a legible figure: not filled in.",
+      "tableHeader": "Table header (metadata, not a measurement): {{lines}}",
+      "transcriptPendingFirst": "Mark every pending row as reviewed on the image before applying the transcription."
     },
     "demographics": {
       "fill": "Will fill empty fields only (never overwrites): {{items}}.",
@@ -839,7 +861,8 @@
       "blockers": {
         "identity_unconfirmed": "falta confirmar a identidade na imagem",
         "fields_pending": "há campos por confirmar ou rejeitar",
-        "page_rejected": "página rejeitada"
+        "page_rejected": "página rejeitada",
+        "pending_rows_unreviewed": "linhas pendentes não revistas na imagem"
       },
       "apply": "Levar para a integração ({{pages}} página(s))",
       "pagesPending": "{{count}} página(s) ainda com passos pendentes: não são incorporadas.",
@@ -873,7 +896,17 @@
       "transcriptTitle": "Transcrição revista",
       "transcriptHint": "Compare as duas leituras com a página original. Introduza o texto revisto, preservando negações, datas e unidades.",
       "transcriptConfirm": "Conferi a transcrição completa com a página original.",
-      "transcriptApply": "Adicionar transcrição revista"
+      "transcriptApply": "Adicionar transcrição revista",
+      "pendingTitle": "Linhas lidas nesta página rejeitada (pendentes de revisão na imagem)",
+      "pendingHint": "Nenhuma linha entra na nota com valor. Cada uma mostra o motor que a leu; os números lidos por um só motor não são propostos. Reveja cada linha na imagem original.",
+      "pendingTitleAccepted": "Linhas lidas que não são campos (pendentes de revisão na imagem)",
+      "pendingHintAccepted": "Estas linhas não são propostas como valor. Reveja cada uma na imagem original: a continuação só é levada literalmente se ambos os motores a lerem igual; uma célula sem algarismo é levada como ilegível e as restantes como linha não transcrita.",
+      "pendingReviewed": "Revista na imagem",
+      "pendingContinuation": "Continua entre as páginas {{pages}}: reveja as duas imagens.",
+      "pendingContinuationOrphan": "Marcada como continuação, mas a linha da página anterior não foi encontrada: procure-a nas imagens.",
+      "pendingValueMissing": "Célula sem número legível: não é preenchida.",
+      "tableHeader": "Cabeçalho de tabela (metadado, não é uma medição): {{lines}}",
+      "transcriptPendingFirst": "Marque todas as linhas pendentes como revistas na imagem antes de aplicar a transcrição."
     },
     "demographics": {
       "fill": "Será preenchido apenas em campos vazios (sem sobrescrever): {{items}}.",
@@ -1135,7 +1168,8 @@
       "blockers": {
         "identity_unconfirmed": "尚未在图像上确认身份",
         "fields_pending": "仍有字段待确认或拒绝",
-        "page_rejected": "页面已拒绝"
+        "page_rejected": "页面已拒绝",
+        "pending_rows_unreviewed": "应用转录前，请将所有待处理行标记为已对照图像复核。"
       },
       "apply": "送入整合（{{pages}} 页）",
       "pagesPending": "{{count}} 页仍有未完成步骤：不会纳入。",
@@ -1169,7 +1203,17 @@
       "transcriptTitle": "已核对的转录文本",
       "transcriptHint": "将两份识别结果与原始页面比较。录入核对后的文本，并保留否定表述、日期和单位。",
       "transcriptConfirm": "我已对照原始页面核对完整转录文本。",
-      "transcriptApply": "添加已核对的转录文本"
+      "transcriptApply": "添加已核对的转录文本",
+      "pendingTitle": "此被拒页面上读取的行（待对照图像复核）",
+      "pendingHint": "没有任何行会带数值进入记录。每行显示读取它的引擎；仅由一个引擎读出的数字不予建议。请对照原始图像逐行复核。",
+      "pendingTitleAccepted": "已读取但不是字段的行（待对照图像复核）",
+      "pendingHintAccepted": "这些行不会作为数值提出。请对照原始图像逐行复核：仅当两个引擎读取完全一致时才原文带入续行；无数字的单元格作为“无法辨认”带入，其余作为未转录行带入。",
+      "pendingReviewed": "已对照图像复核",
+      "pendingContinuation": "跨页延续（第 {{pages}} 页）：请复核两张图像。",
+      "pendingContinuationOrphan": "标记为续行，但未找到上一页的对应行：请在图像中查找。",
+      "pendingValueMissing": "单元格无可辨认数字：不予填写。",
+      "tableHeader": "表头（元数据，不是测量值）：{{lines}}",
+      "transcriptPendingFirst": "应用转录前，请将所有待处理行标记为已对照图像复核。"
     },
     "demographics": {
       "fill": "仅填写空白字段（不覆盖）：{{items}}。",
@@ -1431,7 +1475,8 @@
       "blockers": {
         "identity_unconfirmed": "identité sur l'image non confirmée",
         "fields_pending": "champs restant à confirmer ou à rejeter",
-        "page_rejected": "page rejetée"
+        "page_rejected": "page rejetée",
+        "pending_rows_unreviewed": "Marquez toutes les lignes en attente comme vérifiées sur l’image avant d’appliquer la transcription."
       },
       "apply": "Envoyer à l'intégration ({{pages}} page(s))",
       "pagesPending": "{{count}} page(s) ont encore des étapes en attente : non incorporées.",
@@ -1465,7 +1510,17 @@
       "transcriptTitle": "Transcription vérifiée",
       "transcriptHint": "Comparez les deux lectures à la page originale. Saisissez le texte vérifié en conservant les négations, les dates et les unités.",
       "transcriptConfirm": "J’ai vérifié la transcription complète sur la page originale.",
-      "transcriptApply": "Ajouter la transcription vérifiée"
+      "transcriptApply": "Ajouter la transcription vérifiée",
+      "pendingTitle": "Lignes lues sur cette page rejetée (à vérifier sur l’image)",
+      "pendingHint": "Aucune ligne n’entre dans la note avec une valeur. Chacune indique le moteur qui l’a lue ; un chiffre lu par un seul moteur n’est pas proposé. Vérifiez chaque ligne sur l’image originale.",
+      "pendingTitleAccepted": "Lignes lues qui ne sont pas des champs (à vérifier sur l’image)",
+      "pendingHintAccepted": "Ces lignes ne sont pas proposées comme valeurs. Vérifiez chacune sur l’image originale : une suite n’est reprise mot à mot que si les deux moteurs la lisent à l’identique ; une cellule sans chiffre est reprise comme illisible et les autres lignes comme non transcrites.",
+      "pendingReviewed": "Vérifiée sur l’image",
+      "pendingContinuation": "Se poursuit sur les pages {{pages}} : vérifiez les deux images.",
+      "pendingContinuationOrphan": "Marquée comme suite, mais la ligne de la page précédente est introuvable : cherchez-la sur les images.",
+      "pendingValueMissing": "Cellule sans chiffre lisible : non complétée.",
+      "tableHeader": "En-tête de tableau (métadonnée, pas une mesure) : {{lines}}",
+      "transcriptPendingFirst": "Marquez toutes les lignes en attente comme vérifiées sur l’image avant d’appliquer la transcription."
     },
     "demographics": {
       "fill": "Seuls les champs vides seront remplis (sans écraser) : {{items}}.",
@@ -1727,7 +1782,8 @@
       "blockers": {
         "identity_unconfirmed": "Identität am Bild nicht bestätigt",
         "fields_pending": "Felder noch zu bestätigen oder abzulehnen",
-        "page_rejected": "Seite abgelehnt"
+        "page_rejected": "Seite abgelehnt",
+        "pending_rows_unreviewed": "Markieren Sie alle offenen Zeilen als am Bild geprüft, bevor Sie die Transkription übernehmen."
       },
       "apply": "An die Integration senden ({{pages}} Seite(n))",
       "pagesPending": "Bei {{count}} Seite(n) stehen noch Schritte aus: nicht übernommen.",
@@ -1761,7 +1817,17 @@
       "transcriptTitle": "Geprüfte Abschrift",
       "transcriptHint": "Vergleichen Sie beide Lesungen mit der Originalseite. Geben Sie den geprüften Text mit Verneinungen, Daten und Einheiten ein.",
       "transcriptConfirm": "Ich habe die vollständige Abschrift mit der Originalseite abgeglichen.",
-      "transcriptApply": "Geprüfte Abschrift hinzufügen"
+      "transcriptApply": "Geprüfte Abschrift hinzufügen",
+      "pendingTitle": "Auf dieser abgelehnten Seite gelesene Zeilen (am Bild zu prüfen)",
+      "pendingHint": "Keine Zeile gelangt mit einem Wert in die Notiz. Jede zeigt die Engine, die sie gelesen hat; eine nur von einer Engine gelesene Zahl wird nicht vorgeschlagen. Prüfen Sie jede Zeile am Originalbild.",
+      "pendingTitleAccepted": "Gelesene Zeilen, die keine Felder sind (am Bild zu prüfen)",
+      "pendingHintAccepted": "Diese Zeilen werden nicht als Werte vorgeschlagen. Prüfen Sie jede am Originalbild: Eine Fortsetzung wird nur wörtlich übernommen, wenn beide Engines sie identisch lesen; eine Zelle ohne Zahl wird als unleserlich übernommen, alle übrigen als nicht transkribierte Zeile.",
+      "pendingReviewed": "Am Bild geprüft",
+      "pendingContinuation": "Setzt sich über die Seiten {{pages}} fort: beide Bilder prüfen.",
+      "pendingContinuationOrphan": "Als Fortsetzung markiert, aber die Zeile der vorherigen Seite wurde nicht gefunden: in den Bildern suchen.",
+      "pendingValueMissing": "Zelle ohne lesbare Zahl: wird nicht ausgefüllt.",
+      "tableHeader": "Tabellenkopf (Metadaten, keine Messung): {{lines}}",
+      "transcriptPendingFirst": "Markieren Sie alle offenen Zeilen als am Bild geprüft, bevor Sie die Transkription übernehmen."
     },
     "demographics": {
       "fill": "Nur leere Felder werden ausgefüllt (ohne Überschreiben): {{items}}.",
@@ -2023,7 +2089,8 @@
       "blockers": {
         "identity_unconfirmed": "identità sull'immagine non confermata",
         "fields_pending": "campi ancora da confermare o rifiutare",
-        "page_rejected": "pagina rifiutata"
+        "page_rejected": "pagina rifiutata",
+        "pending_rows_unreviewed": "Segni come verificate sull’immagine tutte le righe in sospeso prima di applicare la trascrizione."
       },
       "apply": "Invia all'integrazione ({{pages}} pagina/e)",
       "pagesPending": "{{count}} pagina/e hanno ancora passaggi in sospeso: non incorporate.",
@@ -2057,7 +2124,17 @@
       "transcriptTitle": "Trascrizione verificata",
       "transcriptHint": "Confronta entrambe le letture con la pagina originale. Inserisci il testo verificato mantenendo negazioni, date e unità.",
       "transcriptConfirm": "Ho verificato l’intera trascrizione sulla pagina originale.",
-      "transcriptApply": "Aggiungi trascrizione verificata"
+      "transcriptApply": "Aggiungi trascrizione verificata",
+      "pendingTitle": "Righe lette in questa pagina rifiutata (da verificare sull’immagine)",
+      "pendingHint": "Nessuna riga entra nella nota con un valore. Ognuna mostra il motore che l’ha letta; una cifra letta da un solo motore non viene proposta. Verifichi ogni riga sull’immagine originale.",
+      "pendingTitleAccepted": "Righe lette che non sono campi (da verificare sull’immagine)",
+      "pendingHintAccepted": "Queste righe non vengono proposte come valori. Verifichi ciascuna sull’immagine originale: una continuazione è riportata alla lettera solo se entrambi i motori la leggono in modo identico; una cella senza cifra è riportata come illeggibile e le altre righe come non trascritte.",
+      "pendingReviewed": "Verificata sull’immagine",
+      "pendingContinuation": "Prosegue tra le pagine {{pages}}: verifichi entrambe le immagini.",
+      "pendingContinuationOrphan": "Segnata come continuazione, ma la riga della pagina precedente non è stata trovata: la cerchi nelle immagini.",
+      "pendingValueMissing": "Cella senza cifra leggibile: non viene compilata.",
+      "tableHeader": "Intestazione di tabella (metadato, non una misura): {{lines}}",
+      "transcriptPendingFirst": "Segni come verificate sull’immagine tutte le righe in sospeso prima di applicare la trascrizione."
     },
     "demographics": {
       "fill": "Verranno compilati solo i campi vuoti (senza sovrascrivere): {{items}}.",
@@ -2319,7 +2396,8 @@
       "blockers": {
         "identity_unconfirmed": "идентичность на изображении не подтверждена",
         "fields_pending": "остались поля для подтверждения или отклонения",
-        "page_rejected": "страница отклонена"
+        "page_rejected": "страница отклонена",
+        "pending_rows_unreviewed": "Отметьте все ожидающие строки как проверенные по изображению, прежде чем применять расшифровку."
       },
       "apply": "Отправить в интеграцию (страниц: {{pages}})",
       "pagesPending": "Страниц с незавершёнными шагами: {{count}}; не включено.",
@@ -2353,7 +2431,17 @@
       "transcriptTitle": "Проверенная расшифровка",
       "transcriptHint": "Сравните обе версии с исходной страницей. Введите проверенный текст, сохраняя отрицания, даты и единицы измерения.",
       "transcriptConfirm": "Я сверил всю расшифровку с исходной страницей.",
-      "transcriptApply": "Добавить проверенную расшифровку"
+      "transcriptApply": "Добавить проверенную расшифровку",
+      "pendingTitle": "Строки, прочитанные на этой отклонённой странице (требуют проверки по изображению)",
+      "pendingHint": "Ни одна строка не попадает в запись со значением. У каждой указан распознавший её движок; число, прочитанное только одним движком, не предлагается. Проверьте каждую строку по исходному изображению.",
+      "pendingTitleAccepted": "Прочитанные строки, не являющиеся полями (проверить по изображению)",
+      "pendingHintAccepted": "Эти строки не предлагаются как значения. Проверьте каждую по исходному изображению: продолжение переносится дословно, только если оба движка прочитали его одинаково; ячейка без цифры переносится как неразборчивая, остальные строки — как нетранскрибированные.",
+      "pendingReviewed": "Проверено по изображению",
+      "pendingContinuation": "Продолжается на страницах {{pages}}: проверьте оба изображения.",
+      "pendingContinuationOrphan": "Отмечено как продолжение, но строка предыдущей страницы не найдена: найдите её на изображениях.",
+      "pendingValueMissing": "Ячейка без читаемого числа: не заполняется.",
+      "tableHeader": "Заголовок таблицы (метаданные, не измерение): {{lines}}",
+      "transcriptPendingFirst": "Отметьте все ожидающие строки как проверенные по изображению, прежде чем применять расшифровку."
     },
     "demographics": {
       "fill": "Будут заполнены только пустые поля (без перезаписи): {{items}}.",
@@ -2615,7 +2703,8 @@
       "blockers": {
         "identity_unconfirmed": "画像上の本人情報が未確認",
         "fields_pending": "確認または却下が必要な項目が残っています",
-        "page_rejected": "ページ却下"
+        "page_rejected": "ページ却下",
+        "pending_rows_unreviewed": "転記を適用する前に、保留中のすべての行を画像で確認済みにしてください。"
       },
       "apply": "統合に送る({{pages}}ページ)",
       "pagesPending": "{{count}}ページに未完了の手順があります:取り込まれていません。",
@@ -2649,7 +2738,17 @@
       "transcriptTitle": "確認済みの転記",
       "transcriptHint": "2つの認識結果を原本と比較してください。否定、日付、単位を保って確認済みテキストを入力してください。",
       "transcriptConfirm": "原本ページと転記の全文を照合しました。",
-      "transcriptApply": "確認済みの転記を追加"
+      "transcriptApply": "確認済みの転記を追加",
+      "pendingTitle": "この却下されたページで読み取られた行（画像での確認待ち）",
+      "pendingHint": "値を伴ってノートに入る行はありません。各行には読み取ったエンジンが表示されます。1つのエンジンだけが読んだ数値は提案されません。各行を元の画像で確認してください。",
+      "pendingTitleAccepted": "フィールドではない読み取り行（画像での確認待ち）",
+      "pendingHintAccepted": "これらの行は値として提案されません。原画像で各行を確認してください。続きの行は両エンジンが同一に読んだ場合のみそのまま転記し、数字のないセルは判読不能として、その他の行は未転記行として転記します。",
+      "pendingReviewed": "画像で確認済み",
+      "pendingContinuation": "{{pages}} ページにまたがって続きます：両方の画像を確認してください。",
+      "pendingContinuationOrphan": "続きとして示されていますが、前のページの行が見つかりません：画像で探してください。",
+      "pendingValueMissing": "判読できる数値のないセル：入力しません。",
+      "tableHeader": "表のヘッダー（メタデータであり測定値ではありません）：{{lines}}",
+      "transcriptPendingFirst": "転記を適用する前に、保留中のすべての行を画像で確認済みにしてください。"
     },
     "demographics": {
       "fill": "空欄のみ入力します（上書きしません）：{{items}}。",
@@ -2911,7 +3010,8 @@
       "blockers": {
         "identity_unconfirmed": "이미지에서 신원이 확인되지 않음",
         "fields_pending": "확인하거나 거부해야 할 필드가 남아 있음",
-        "page_rejected": "페이지 거부됨"
+        "page_rejected": "페이지 거부됨",
+        "pending_rows_unreviewed": "전사를 적용하기 전에 대기 중인 모든 행을 이미지에서 검토함으로 표시하십시오."
       },
       "apply": "통합으로 보내기({{pages}}페이지)",
       "pagesPending": "{{count}}페이지에 아직 대기 중인 단계가 있습니다. 반영되지 않았습니다.",
@@ -2945,7 +3045,17 @@
       "transcriptTitle": "검토한 전사문",
       "transcriptHint": "두 판독 결과를 원본 페이지와 비교하세요. 부정 표현, 날짜와 단위를 유지해 검토한 텍스트를 입력하세요.",
       "transcriptConfirm": "전체 전사문을 원본 페이지와 대조했습니다.",
-      "transcriptApply": "검토한 전사문 추가"
+      "transcriptApply": "검토한 전사문 추가",
+      "pendingTitle": "이 거부된 페이지에서 읽은 행(이미지에서 검토 대기)",
+      "pendingHint": "값을 가진 채 노트에 들어가는 행은 없습니다. 각 행에는 읽은 엔진이 표시되며, 한 엔진만 읽은 숫자는 제안되지 않습니다. 원본 이미지에서 각 행을 확인하십시오.",
+      "pendingTitleAccepted": "필드가 아닌 판독 행(이미지에서 검토 대기)",
+      "pendingHintAccepted": "이 행들은 값으로 제안되지 않습니다. 원본 이미지에서 각 행을 검토하십시오. 이어지는 행은 두 엔진이 동일하게 읽은 경우에만 그대로 옮기고, 숫자가 없는 칸은 판독 불가로, 나머지 행은 전사되지 않은 행으로 옮깁니다.",
+      "pendingReviewed": "이미지에서 검토함",
+      "pendingContinuation": "{{pages}} 페이지에 걸쳐 이어집니다: 두 이미지를 모두 확인하십시오.",
+      "pendingContinuationOrphan": "연속으로 표시되었으나 이전 페이지의 행을 찾지 못했습니다: 이미지에서 찾으십시오.",
+      "pendingValueMissing": "판독 가능한 숫자가 없는 셀: 채우지 않습니다.",
+      "tableHeader": "표 머리글(메타데이터이며 측정값이 아님): {{lines}}",
+      "transcriptPendingFirst": "전사를 적용하기 전에 대기 중인 모든 행을 이미지에서 검토함으로 표시하십시오."
     },
     "demographics": {
       "fill": "빈 칸만 채웁니다(덮어쓰지 않음): {{items}}.",
@@ -3207,7 +3317,8 @@
       "blockers": {
         "identity_unconfirmed": "छवि पर पहचान की पुष्टि नहीं हुई",
         "fields_pending": "फ़ील्ड की पुष्टि या अस्वीकृति शेष",
-        "page_rejected": "पृष्ठ अस्वीकृत"
+        "page_rejected": "पृष्ठ अस्वीकृत",
+        "pending_rows_unreviewed": "प्रतिलेखन लागू करने से पहले सभी लंबित पंक्तियों को छवि पर समीक्षित चिह्नित करें।"
       },
       "apply": "एकीकरण को भेजें ({{pages}} पृष्ठ)",
       "pagesPending": "{{count}} पृष्ठों के चरण अभी लंबित हैं: शामिल नहीं किए गए।",
@@ -3241,7 +3352,17 @@
       "transcriptTitle": "जाँचा हुआ प्रतिलेख",
       "transcriptHint": "दोनों परिणामों को मूल पृष्ठ से मिलाएँ। नकार, तारीखें और इकाइयाँ बनाए रखते हुए जाँचा हुआ पाठ लिखें।",
       "transcriptConfirm": "मैंने पूरे प्रतिलेख को मूल पृष्ठ से मिलाया है।",
-      "transcriptApply": "जाँचा हुआ प्रतिलेख जोड़ें"
+      "transcriptApply": "जाँचा हुआ प्रतिलेख जोड़ें",
+      "pendingTitle": "इस अस्वीकृत पृष्ठ पर पढ़ी गई पंक्तियाँ (छवि पर समीक्षा लंबित)",
+      "pendingHint": "कोई भी पंक्ति मान के साथ नोट में नहीं जाती। प्रत्येक पंक्ति उसे पढ़ने वाला इंजन दिखाती है; केवल एक इंजन द्वारा पढ़ी गई संख्या प्रस्तावित नहीं की जाती। प्रत्येक पंक्ति मूल छवि पर जाँचें।",
+      "pendingTitleAccepted": "पढ़ी गई पंक्तियाँ जो फ़ील्ड नहीं हैं (छवि पर समीक्षा लंबित)",
+      "pendingHintAccepted": "ये पंक्तियाँ मान के रूप में प्रस्तावित नहीं होतीं। प्रत्येक को मूल छवि पर जाँचें: निरंतरता पंक्ति शब्दशः तभी ली जाती है जब दोनों इंजन उसे समान पढ़ें; बिना अंक वाला सेल अपठनीय के रूप में और शेष पंक्तियाँ अप्रतिलिखित के रूप में ली जाती हैं।",
+      "pendingReviewed": "छवि पर समीक्षित",
+      "pendingContinuation": "पृष्ठ {{pages}} में जारी है: दोनों छवियाँ जाँचें।",
+      "pendingContinuationOrphan": "निरंतरता के रूप में चिह्नित, पर पिछले पृष्ठ की पंक्ति नहीं मिली: छवियों में खोजें।",
+      "pendingValueMissing": "पठनीय संख्या रहित सेल: भरा नहीं जाता।",
+      "tableHeader": "तालिका शीर्षक (मेटाडेटा, माप नहीं): {{lines}}",
+      "transcriptPendingFirst": "प्रतिलेखन लागू करने से पहले सभी लंबित पंक्तियों को छवि पर समीक्षित चिह्नित करें।"
     },
     "demographics": {
       "fill": "केवल खाली फ़ील्ड भरे जाएँगे (बिना बदले): {{items}}।",
@@ -3503,7 +3624,8 @@
       "blockers": {
         "identity_unconfirmed": "görüntüdeki kimlik onaylanmadı",
         "fields_pending": "onaylanması veya reddedilmesi gereken alanlar var",
-        "page_rejected": "sayfa reddedildi"
+        "page_rejected": "sayfa reddedildi",
+        "pending_rows_unreviewed": "Transkripsiyonu uygulamadan önce bekleyen tüm satırları görüntüde incelendi olarak işaretleyin."
       },
       "apply": "Entegrasyona gönder ({{pages}} sayfa)",
       "pagesPending": "{{count}} sayfanın bekleyen adımları var: dahil edilmedi.",
@@ -3537,7 +3659,17 @@
       "transcriptTitle": "İncelenmiş döküm",
       "transcriptHint": "İki okumayı da özgün sayfayla karşılaştırın. Olumsuz ifadeleri, tarihleri ve birimleri koruyarak incelenmiş metni girin.",
       "transcriptConfirm": "Dökümün tamamını özgün sayfayla karşılaştırdım.",
-      "transcriptApply": "İncelenmiş dökümü ekle"
+      "transcriptApply": "İncelenmiş dökümü ekle",
+      "pendingTitle": "Bu reddedilen sayfada okunan satırlar (görüntüde incelenmeyi bekliyor)",
+      "pendingHint": "Hiçbir satır nota bir değerle girmez. Her satır onu okuyan motoru gösterir; yalnızca bir motorun okuduğu sayı önerilmez. Her satırı özgün görüntüde kontrol edin.",
+      "pendingTitleAccepted": "Alan olmayan okunmuş satırlar (görüntüde inceleme bekliyor)",
+      "pendingHintAccepted": "Bu satırlar değer olarak önerilmez. Her birini özgün görüntüde inceleyin: devam satırı yalnızca iki motor da aynı okuduysa aynen aktarılır; rakamsız hücre okunamaz olarak, diğer satırlar yazıya geçirilmemiş satır olarak aktarılır.",
+      "pendingReviewed": "Görüntüde incelendi",
+      "pendingContinuation": "{{pages}} sayfaları boyunca devam ediyor: iki görüntüyü de kontrol edin.",
+      "pendingContinuationOrphan": "Devam olarak işaretlenmiş ancak önceki sayfadaki satır bulunamadı: görüntülerde arayın.",
+      "pendingValueMissing": "Okunabilir sayı içermeyen hücre: doldurulmaz.",
+      "tableHeader": "Tablo başlığı (üst veri, ölçüm değil): {{lines}}",
+      "transcriptPendingFirst": "Transkripsiyonu uygulamadan önce bekleyen tüm satırları görüntüde incelendi olarak işaretleyin."
     },
     "demographics": {
       "fill": "Yalnızca boş alanlar doldurulacak (üzerine yazılmadan): {{items}}.",
@@ -3799,7 +3931,8 @@
       "blockers": {
         "identity_unconfirmed": "identitas pada gambar belum dikonfirmasi",
         "fields_pending": "bidang yang masih harus dikonfirmasi atau ditolak",
-        "page_rejected": "halaman ditolak"
+        "page_rejected": "halaman ditolak",
+        "pending_rows_unreviewed": "Tandai semua baris yang tertunda sebagai ditinjau pada gambar sebelum menerapkan transkripsi."
       },
       "apply": "Kirim ke integrasi ({{pages}} halaman)",
       "pagesPending": "{{count}} halaman masih memiliki langkah yang tertunda: tidak dimasukkan.",
@@ -3833,7 +3966,17 @@
       "transcriptTitle": "Transkrip yang telah diperiksa",
       "transcriptHint": "Bandingkan kedua hasil dengan halaman asli. Masukkan teks yang telah diperiksa tanpa mengubah negasi, tanggal, dan satuan.",
       "transcriptConfirm": "Saya telah mencocokkan seluruh transkrip dengan halaman asli.",
-      "transcriptApply": "Tambahkan transkrip yang telah diperiksa"
+      "transcriptApply": "Tambahkan transkrip yang telah diperiksa",
+      "pendingTitle": "Baris yang terbaca pada halaman yang ditolak ini (menunggu peninjauan pada gambar)",
+      "pendingHint": "Tidak ada baris yang masuk ke catatan dengan nilai. Setiap baris menunjukkan mesin yang membacanya; angka yang dibaca hanya oleh satu mesin tidak diusulkan. Periksa setiap baris pada gambar asli.",
+      "pendingTitleAccepted": "Baris terbaca yang bukan bidang (menunggu tinjauan pada gambar)",
+      "pendingHintAccepted": "Baris ini tidak diusulkan sebagai nilai. Tinjau masing-masing pada gambar asli: lanjutan hanya dibawa apa adanya jika kedua mesin membacanya sama; sel tanpa angka dibawa sebagai tidak terbaca dan baris lain sebagai baris yang tidak ditranskripsi.",
+      "pendingReviewed": "Ditinjau pada gambar",
+      "pendingContinuation": "Berlanjut di halaman {{pages}}: periksa kedua gambar.",
+      "pendingContinuationOrphan": "Ditandai sebagai lanjutan, tetapi baris pada halaman sebelumnya tidak ditemukan: cari pada gambar.",
+      "pendingValueMissing": "Sel tanpa angka yang terbaca: tidak diisi.",
+      "tableHeader": "Judul tabel (metadata, bukan pengukuran): {{lines}}",
+      "transcriptPendingFirst": "Tandai semua baris yang tertunda sebagai ditinjau pada gambar sebelum menerapkan transkripsi."
     },
     "demographics": {
       "fill": "Hanya kolom kosong yang diisi (tanpa menimpa): {{items}}.",
@@ -4095,7 +4238,8 @@
       "blockers": {
         "identity_unconfirmed": "الهوية على الصورة غير مؤكدة",
         "fields_pending": "حقول لا تزال بحاجة إلى تأكيد أو رفض",
-        "page_rejected": "صفحة مرفوضة"
+        "page_rejected": "صفحة مرفوضة",
+        "pending_rows_unreviewed": "علّم جميع الأسطر المعلّقة على أنها روجعت على الصورة قبل تطبيق النسخ."
       },
       "apply": "إرسال إلى التكامل ({{pages}} صفحة)",
       "pagesPending": "{{count}} صفحة لا تزال لها خطوات معلقة: لم تُدمج.",
@@ -4129,7 +4273,17 @@
       "transcriptTitle": "النص المنسوخ المُراجع",
       "transcriptHint": "قارن القراءتين بالصفحة الأصلية. أدخل النص المُراجع مع الحفاظ على النفي والتواريخ والوحدات.",
       "transcriptConfirm": "راجعت النص المنسوخ كاملًا بمقارنته بالصفحة الأصلية.",
-      "transcriptApply": "أضف النص المنسوخ المُراجع"
+      "transcriptApply": "أضف النص المنسوخ المُراجع",
+      "pendingTitle": "الأسطر المقروءة في هذه الصفحة المرفوضة (بانتظار المراجعة على الصورة)",
+      "pendingHint": "لا يدخل أي سطر إلى المذكرة بقيمة. يُظهر كل سطر المحرك الذي قرأه؛ ولا يُقترح رقم قرأه محرك واحد فقط. راجع كل سطر على الصورة الأصلية.",
+      "pendingTitleAccepted": "صفوف مقروءة ليست حقولًا (بانتظار المراجعة على الصورة)",
+      "pendingHintAccepted": "لا تُقترح هذه الصفوف كقيم. راجع كل صف على الصورة الأصلية: يُنقل الاستمرار حرفيًا فقط إذا قرأه المحركان بشكل متطابق؛ وتُنقل الخلية بلا رقم على أنها غير مقروءة، وبقية الصفوف على أنها غير مُفرَّغة.",
+      "pendingReviewed": "تمت مراجعته على الصورة",
+      "pendingContinuation": "يستمر عبر الصفحات {{pages}}: راجع الصورتين.",
+      "pendingContinuationOrphan": "مُعلَّم كاستمرار، لكن لم يُعثر على السطر في الصفحة السابقة: ابحث عنه في الصور.",
+      "pendingValueMissing": "خلية بلا رقم مقروء: لا تُملأ.",
+      "tableHeader": "ترويسة جدول (بيانات وصفية، وليست قياسًا): {{lines}}",
+      "transcriptPendingFirst": "علّم جميع الأسطر المعلّقة على أنها روجعت على الصورة قبل تطبيق النسخ."
     },
     "demographics": {
       "fill": "ستُملأ الحقول الفارغة فقط (دون استبدال): {{items}}.",
