@@ -1,4 +1,6 @@
 import sys
+import json
+import copy
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -72,3 +74,29 @@ class AuditRegressions(unittest.TestCase):
             return [(key, {**entry, 'title': entry['title']+' changed'}) for key, entry in original(value)]
         with patch('canonical_plan_references.references_in', side_effect=changed):
             self.assertTrue(validate_for_export(note)['blocked'])
+
+    def test_json_key_order_does_not_invalidate_review_but_real_changes_do(self):
+        note = complete_draft(add_manual_draft(clean_note()))
+        note['therapeutic_plan']['sections']['initial_actions'] += ' [C44REF:frequent:gina]'
+        note['therapeutic_plan']['sections']['disposition'] += ' [C44REF:frequent:paracetamol]'
+        review(note)
+        self.assertFalse(validate_for_export(note)['blocked'])
+        reordered = json.loads(json.dumps(note, sort_keys=True))
+        self.assertEqual(note, reordered)
+        self.assertFalse(validate_for_export(reordered)['blocked'])
+        edited = copy.deepcopy(reordered)
+        edited['therapeutic_plan']['sections']['initial_actions'] += ' Cambio clínico ficticio.'
+        self.assertTrue(validate_for_export(edited)['blocked'])
+        original = references_in
+        def changed(value):
+            return [(key, {**entry, 'title': entry['title']+' changed'}) for key, entry in original(value)]
+        with patch('canonical_plan_references.references_in', side_effect=changed):
+            self.assertTrue(validate_for_export(reordered)['blocked'])
+
+    def test_context_reference_binding_is_independent_of_json_key_order(self):
+        note = clean_note()
+        note['history']['chief_complaint'] = 'Caso ficticio. [C44REF:frequent:gina]'
+        note['history']['baseline_status'] = 'Situación basal ficticia. [C44REF:frequent:paracetamol]'
+        # Compare canonical binding even when references occur in separately ordered subtrees.
+        import therapeutic_plan_workflow as therapy
+        self.assertEqual(therapy.context_digest(note), therapy.context_digest(json.loads(json.dumps(note, sort_keys=True))))

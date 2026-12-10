@@ -91,7 +91,7 @@ def context_digest(note):
         context.get("assessment", {}).pop(key, None)
     from canonical_plan_references import references_in
     try:
-        resolved = references_in(context)
+        resolved = sorted(references_in(context), key=lambda entry: entry[0])
     except (ValueError, OSError):
         resolved = []
         context["_server_canonical_references_invalid"] = True
@@ -103,7 +103,7 @@ def context_digest(note):
 def _plan_digest(plan):
     from canonical_plan_references import references_in
     try:
-        resolved = references_in(plan)
+        resolved = sorted(references_in(plan), key=lambda entry: entry[0])
     except (ValueError, OSError):
         return _digest({"plan": plan, "invalid_references": True})
     return _digest({"plan": plan, "canonical_references": resolved}) if resolved else _digest(plan)
