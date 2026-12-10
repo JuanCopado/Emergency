@@ -13,10 +13,11 @@ import re
 from pathlib import Path
 
 import load_module
+from canonical_references import CATALOG_FILES, ROOT as REPO_ROOT, resolve as resolve_evidence
 
 
 ROOT = Path(__file__).resolve().parents[1]
-GENERATOR_VERSION = "therapeutic-plan-sources/1.0"
+GENERATOR_VERSION = "therapeutic-plan-sources/1.1"
 SECTION_NAMES = (
     "initial_actions", "medications", "monitoring", "reassessment", "disposition",
 )
@@ -282,7 +283,21 @@ def _revision(module_id: str | None, population: str, source_refs: list[dict], r
     return _sha(json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
 
-def build_reference(module_id: str | None, population: str) -> dict:
+def catalog_source_refs(evidence_refs) -> list[dict]:
+    """Citations of a manual plan: only identifiers the server resolves as verified in the adult canonical catalogs.
+
+    Not-verifiable or rejected identifiers are left out (the export already reports them); nothing comes from the client
+    except the {catalog, id} key, and no paragraph is copied into the editable sections.
+    """
+    return [{
+        "module_id": f'{item["catalog"]}/{item["id"]}',
+        "path": CATALOG_FILES[item["catalog"]].relative_to(REPO_ROOT).as_posix(),
+        "sha256": item["sha256"],
+        "language": SOURCE_LANGUAGE,
+    } for item in resolve_evidence(evidence_refs if isinstance(evidence_refs, list) else []) if item["status"] == "verified"]
+
+
+def build_reference(module_id: str | None, population: str, evidence_refs=None) -> dict:
     """Build an unreviewed source projection; never claim clinical completeness."""
     population = _population(population)
     sections = {name: "" for name in SECTION_NAMES}
@@ -293,6 +308,10 @@ def build_reference(module_id: str | None, population: str) -> dict:
 
     if module_id is None:
         missing.insert(0, "No canonical module was selected; the clinician must supply and review the therapeutic plan and its sources.")
+        # The evidence catalogs belong to the adult plans; they are never attached to a pediatric manual plan.
+        source_refs = catalog_source_refs(evidence_refs) if population == "adult" else []
+        if source_refs:
+            missing.insert(1, "Source references are only the server-verified catalog citations of this note version (evidence_refs); they are not a canonical module projection and no section was prefilled from them.")
     else:
         focused = FOCUSED_PROTOCOLS.get(module_id)
         relative, reference, body, source_sha256, manifest_sha256 = (_focused_source(module_id) if focused else _source(module_id))
