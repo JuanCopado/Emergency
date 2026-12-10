@@ -101,6 +101,12 @@ describe('H3 · asociación valor-fecha dentro de un fragmento', () => {
     expect(e.conflicts).toContain('nihss');
     expect(contextForPlan({nihss:'5',caseText:''},e).nihss).toBe('');
   });
+  it('cada medición conserva solo la hora escrita junto a su fecha (R3 en fragmento con varias fechas)', () => {
+    const text='NIHSS 5 (2026-01-01 08:15) / NIHSS 10 (2026-12-10).';
+    const e=episodePlanFacts({...source,workspaceText:text,integration:paste(text)});
+    expect(e.facts.nihss?.map(({value,date,time})=>({value,date,time}))).toEqual([
+      {value:'5',date:'2026-01-01',time:'08:15'},{value:'10',date:'2026-12-10',time:null}]);
+  });
   it('con fecha de episodio, el fragmento con varias fechas sigue retenido', () => {
     const text='NIHSS 5 (2026-01-01) / NIHSS 10 (2026-12-10).';
     const e=episodePlanFacts({...source,workspaceText:text,integration:{...paste(text),episodeDate:'2026-01-01'}});

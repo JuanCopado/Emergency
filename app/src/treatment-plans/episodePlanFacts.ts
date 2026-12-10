@@ -1,6 +1,6 @@
 import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
-import {findDate, findDemographics, hasMultipleDates, integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState, type Item} from '../clinical-note/integration/engine';
+import {findDate, findDateTime, findDemographics, hasMultipleDates, integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState, type Item} from '../clinical-note/integration/engine';
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import {reviewNoteMedication} from '../clinical-note/medicationReview';
 import {resolveFast} from '../lib/fastResolver';
@@ -68,9 +68,10 @@ function basalPlacement(clauses:string[],value:string):'current'|'baseline'|'amb
 }
 /** C47 audit (hallazgo 3): the date written in parentheses right after one measurement of a multi-date fragment
  *  («NIHSS 5 (2026-01-01) / NIHSS 10 (2026-12-10)»). Any other layout stays unresolved (null), never positional. */
-function boundDate(text:string,end:number):string|null {
-  const tail=/^\s*\(\s*(\d{4}-\d{2}-\d{2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))\s*\)/u.exec(text.slice(end));
-  return tail?.[1]?findDate(tail[1]):null;
+function boundDate(text:string,end:number):{date:string|null;time:string|null}|null {
+  const tail=/^\s*\(\s*(\d{4}-\d{2}-\d{2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))(?:[\sT]+([01]?\d|2[0-3]):([0-5]\d))?\s*\)/u.exec(text.slice(end));
+  if(!tail?.[1])return null;
+  return {date:findDate(tail[1]),time:tail[2]&&tail[3]?tail[2].padStart(2,'0')+':'+tail[3]:null};
 }
 /** C47 audit (hallazgos 1–2): the date of the effective version of an item (null: no date). An edit carries its own
  *  written date; an edit that drops a date written in the source fragment leaves it unresolved (false), never reused.
@@ -80,6 +81,30 @@ function effectiveDate(item:Item):string|null|false {
   const written=findDate(item.text);
   if(written)return written;
   return findDate(item.raw)?false:item.date||null;
+}
+/** C47 audit (R3): the clock time of the same effective version as the date. An edit with its own written date takes
+ *  its own time (or none); an edit that drops a written date leaves no time instead of reusing the original one. */
+function effectiveTime(item:Item):string|null {
+  if(!item.edited)return item.time;
+  const written=findDateTime(item.text);
+  if(written)return written.time;
+  return findDate(item.raw)?null:item.time;
+}
+/** C47 audit (R1–R2): an observation is usable only if it is not qualified as earlier/estimated nor uncertain (as the
+ *  projector below requires; «basal» alone keeps the item). */
+function eligibleText(text:string):boolean {
+  const basalOnly=basalWord.test(text)&&!recentNotBasal.test(text);
+  return !((recent.test(text)&&!basalOnly)||uncertain.test(text));
+}
+/** C47 audit (R1–R2): fields a text writes explicitly (NIHSS, onset, ClCr, the patient's age). */
+function writtenFields(text:string):Set<Field> {
+  const fields=new Set<Field>();
+  for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][])if([...text.matchAll(pattern)].length)fields.add(field);
+  if(/^\s*(?:edad|idade|paciente|doente|var[oó]n|hombre|homem|mujer|mulher)\b/iu.test(text)){
+    const identity=resolveFast(text);
+    if(identity.ageYears!==null||identity.ambiguities.includes('age'))fields.add('age');
+  }
+  return fields;
 }
 /** C47 audit (hallazgo 4): every explicit age written in alternatives of one fragment, as demographicDoubts splits them,
  *  with the offset where each age ends (to bind its own date). Evidence only: never selects nor fills a value. */
@@ -171,25 +196,34 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     }
     // F3: an item whose only age qualifier is «basal» is kept; only the facts of the «basal» clause are left out.
     const basalOnly=basalWord.test(item.text)&&!recentNotBasal.test(item.text);
-    if(item.negated||(recent.test(item.text)&&!basalOnly)||uncertain.test(item.text))continue;
-    const clauses=basalOnly?clausesOf(item.text):[];
     // C47 audit (hallazgos 1–2): the date filter uses the date of the same (effective) version as the value.
     const itemDate=effectiveDate(item);
     const activeDate=itemDate!==false&&(!note.referenceDate||itemDate===null||itemDate===note.referenceDate);
-    const rawActive=!note.referenceDate||!item.date||item.date===note.referenceDate;
+    // C47 audit (H1, R1, R2): an edit that leaves a field the source fragment supported for this episode without support
+    // (moved to another date, reclassified as earlier/uncertain, or removed) withholds that field until review, so
+    // neither the edited value nor a value kept from the previous state is used silently. Evaluated before the
+    // clinical discard of earlier values, which is kept.
+    if(item.edited&&!item.negated){
+      const rawActive=!note.referenceDate||!item.date||item.date===note.referenceDate;
+      const supported=(text:string,active:boolean)=>active&&eligibleText(text)?writtenFields(text):new Set<Field>();
+      const now=supported(item.text,activeDate);
+      for(const field of supported(item.raw,rawActive))if(!now.has(field))held.add(field);
+    }
+    if(item.negated||(recent.test(item.text)&&!basalOnly)||uncertain.test(item.text))continue;
+    const clauses=basalOnly?clausesOf(item.text):[];
 
     const document=source.integration.docs.find(doc=>doc.id===item.docId)?.name??'Texto del episodio';
     const provenance:Omit<Provenance,'value'>=item.edited
-      ?{literal:item.text,document,date:itemDate||null,time:item.time,origin:'edit',original:item.raw}
+      ?{literal:item.text,document,date:itemDate||null,time:effectiveTime(item),origin:'edit',original:item.raw}
       :{literal:item.raw||item.text,document,date:item.date,time:item.time};
-    const textKeys=new Set<Field>();
     const addText=(key:Field,value:string,end?:number)=>{
       // C47 audit (hallazgo 3): inside a multi-date fragment each measurement keeps only the date bound to it.
-      const date=ambiguousDate?(end===undefined?null:boundDate(item.text,end)):itemDate||null;
+      const bound=ambiguousDate&&end!==undefined?boundDate(item.text,end):null;
+      const date=ambiguousDate?bound?.date??null:itemDate||null;
+      const time=ambiguousDate?bound?.time??null:provenance.time;
       recordDate(key,date);
-      textKeys.add(key);
       if(ambiguousDate||itemDate===false)held.add(key);
-      pending.push({key,value,provenance:{...provenance,date},active:activeDate&&!ambiguousDate});
+      pending.push({key,value,provenance:{...provenance,date,time},active:activeDate&&!ambiguousDate});
     };
     if(activeDate&&demographicDoubts(item.text).has('age'))held.add('age');
     if(/^\s*(?:edad|idade|paciente|doente|var[oó]n|hombre|homem|mujer|mulher)\b/iu.test(item.text)){
@@ -208,13 +242,6 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][]){
       for(const match of (basalOnly?clauses.filter(clause=>!basalWord.test(clause)):[item.text]).flatMap(text=>[...text.matchAll(pattern)])){
         if(match[1])addText(field,String(Number(match[1].replace(',','.'))),basalOnly?undefined:match.index!+match[0].length);
-      }
-    }
-    // C47 audit (hallazgo 1): an edit that moves or removes a measurement that was usable for the episode withholds the
-    // field until review, so neither the edited value nor a value kept from the previous state is used silently.
-    if(item.edited&&rawActive){
-      for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][]){
-        if([...item.raw.matchAll(pattern)].length&&!(activeDate&&textKeys.has(field)))held.add(field);
       }
     }
     if(!activeDate)continue;
