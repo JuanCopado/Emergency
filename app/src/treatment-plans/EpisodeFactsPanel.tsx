@@ -7,6 +7,11 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
   if(!episode.caseText&&!Object.keys(episode.facts).length&&!episode.allergies&&!episode.meds&&!episode.blocking)return null;
   return <section className="card space-y-3 p-4" aria-label="Datos de la historia del episodio">
     <h2 className="text-lg font-bold">Datos de la historia del episodio</h2>
+    {!!episode.reviewCandidates.observations.length&&<section aria-label="Constantes pendientes de revisión" data-runtime-allowed="false">
+      <h3>Constantes extraídas · revisión obligatoria</h3>
+      <p>Propuesta sin autorización para cálculos. Revisar valor, unidad, temporalidad y procedencia en la historia.</p>
+      {episode.reviewCandidates.observations.map((fact,i)=><p key={i}>{fact.name}: {fact.value} {fact.unit??''} · {fact.document} · {fact.literal} · {fact.temporal==='unspecified'?'Temporalidad no especificada':'Basal o histórico: aclarar'} · {fact.uncertain?'incierto':'sin marca de duda'}{episode.reviewCandidates.conflicts.includes(fact.key)?' · CONTRADICCIÓN: bloqueo':''}</p>)}
+    </section>}
     <dl className="grid gap-3 sm:grid-cols-2">
       {Object.entries(episode.facts).map(([name,observations])=><div key={name}>
         <dt className="font-semibold">{episodeFactNames[name as keyof typeof episodeFactNames]}</dt>
