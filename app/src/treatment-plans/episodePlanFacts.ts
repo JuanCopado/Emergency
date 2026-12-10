@@ -72,13 +72,14 @@ function boundDate(text:string,end:number):string|null {
   const tail=/^\s*\(\s*(\d{4}-\d{2}-\d{2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))\s*\)/u.exec(text.slice(end));
   return tail?.[1]?findDate(tail[1]):null;
 }
-/** C47 audit (hallazgos 1–2): the date of the effective version of an item. An edit carries its own written date; an
- *  edit that drops a date written in the source fragment leaves the date unresolved (undefined) instead of reusing it. */
-function effectiveDate(item:Item):string|null|undefined {
-  if(!item.edited)return item.date;
+/** C47 audit (hallazgos 1–2): the date of the effective version of an item (null: no date). An edit carries its own
+ *  written date; an edit that drops a date written in the source fragment leaves it unresolved (false), never reused.
+ *  A missing date may arrive as null, undefined or '' depending on the path: all mean «no date». */
+function effectiveDate(item:Item):string|null|false {
+  if(!item.edited)return item.date||null;
   const written=findDate(item.text);
   if(written)return written;
-  return findDate(item.raw)?undefined:item.date;
+  return findDate(item.raw)?false:item.date||null;
 }
 /** C47 audit (hallazgo 4): every explicit age written in alternatives of one fragment, as demographicDoubts splits them,
  *  with the offset where each age ends (to bind its own date). Evidence only: never selects nor fills a value. */
@@ -174,20 +175,20 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     const clauses=basalOnly?clausesOf(item.text):[];
     // C47 audit (hallazgos 1–2): the date filter uses the date of the same (effective) version as the value.
     const itemDate=effectiveDate(item);
-    const activeDate=itemDate!==undefined&&(!note.referenceDate||itemDate===null||itemDate===note.referenceDate);
+    const activeDate=itemDate!==false&&(!note.referenceDate||itemDate===null||itemDate===note.referenceDate);
     const rawActive=!note.referenceDate||!item.date||item.date===note.referenceDate;
 
     const document=source.integration.docs.find(doc=>doc.id===item.docId)?.name??'Texto del episodio';
     const provenance:Omit<Provenance,'value'>=item.edited
-      ?{literal:item.text,document,date:itemDate??null,time:item.time,origin:'edit',original:item.raw}
+      ?{literal:item.text,document,date:itemDate||null,time:item.time,origin:'edit',original:item.raw}
       :{literal:item.raw||item.text,document,date:item.date,time:item.time};
     const textKeys=new Set<Field>();
     const addText=(key:Field,value:string,end?:number)=>{
       // C47 audit (hallazgo 3): inside a multi-date fragment each measurement keeps only the date bound to it.
-      const date=ambiguousDate?(end===undefined?null:boundDate(item.text,end)):itemDate??null;
+      const date=ambiguousDate?(end===undefined?null:boundDate(item.text,end)):itemDate||null;
       recordDate(key,date);
       textKeys.add(key);
-      if(ambiguousDate||itemDate===undefined)held.add(key);
+      if(ambiguousDate||itemDate===false)held.add(key);
       pending.push({key,value,provenance:{...provenance,date},active:activeDate&&!ambiguousDate});
     };
     if(activeDate&&demographicDoubts(item.text).has('age'))held.add('age');
