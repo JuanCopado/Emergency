@@ -1,3 +1,5 @@
+10/12 · C44 f2: siete hallazgos corregidos según alcance de rama; canal legado de datos numéricos extraídos retenido también tras conciliación. Pruebas y reauditoría: CODEX_C44_CORRECCIONES_REAUDITORIA.md. Sin merge ni despliegue. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 10/12 · C44 f2 · integración en rama aislada codex/c44-f2. Evidencia y alcance: CODEX_C44_F2_F3_F4.md; logs evidence/c44. Revisión obligatoria, sin nuevas entradas a cálculos, merge ni despliegue. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 27/11 · Laboratorio funcional aislado sobre receptor fa2381dc (PR127 integrada por autorización expresa). RAG extractivo de gobernanza propia/fixtures separados; FHIR/HL7/DICOM sintéticos sin red hospitalaria; guarda de finalidad dermatológica sin admisión de píxeles. QA focal observada, CI/auditoría del candidato por registrar. Sin dosis, cálculos, last_checked ni validación clínica nueva. docs/coordination/functional-lab-20261127/README.md. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
