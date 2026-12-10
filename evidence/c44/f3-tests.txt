@@ -6,4 +6,3 @@
       Tests  2 passed (2)
    Start at  13:28:45
    Duration  1.93s (transform 831ms, setup 263ms, import 356ms, tests 117ms, environment 965ms)
-
