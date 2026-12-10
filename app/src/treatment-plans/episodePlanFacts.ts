@@ -123,6 +123,9 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   };
   const held=new Set<Field>();
   const ambiguousBaseline=new Set<Field>();
+  // F-A01 (PR235): written observations are kept until the date of each field is known, so an ambiguous field keeps
+  // every observation with value, date, literal and document while it stays withheld.
+  const pending:{key:Field;value:string;provenance:Omit<Provenance,'value'>;active:boolean}[]=[];
   for(const item of current){
     // A fragment containing multiple dates cannot assign one item.date to all its observations.
     const ambiguousDate=hasMultipleDates(item.text);
@@ -139,8 +142,8 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     const provenance={literal:item.raw||item.text,document:source.integration.docs.find(doc=>doc.id===item.docId)?.name??'Texto del episodio',date:item.date,time:item.time};
     const addText=(key:Field,value:string)=>{
       recordDate(key,item.date);
-      if(ambiguousDate){held.add(key);return;}
-      if(activeDate)add(key,value,provenance);
+      if(ambiguousDate)held.add(key);
+      pending.push({key,value,provenance,active:activeDate&&!ambiguousDate});
     };
     if(activeDate&&demographicDoubts(item.text).has('age'))held.add('age');
     if(/^\s*(?:edad|idade|paciente|doente|var[oó]n|hombre|homem|mujer|mulher)\b/iu.test(item.text)){
@@ -184,6 +187,9 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
       if(/\b(?:urgencias|urgências|emerg[eê]ncia)\b/iu.test(item.text))add('careSetting','ed',provenance);
       if(/\b(?:atenci[oó]n primaria|cuidados (?:de sa[uú]de )?prim[aá]rios)\b/iu.test(item.text))add('careSetting','primary',provenance);
     }
+  }
+  for(const entry of pending){
+    if(entry.active||held.has(entry.key)||(dates.get(entry.key)?.size??0)>1)add(entry.key,entry.value,entry.provenance);
   }
   if(!allergyConflict&&allergies&&allergies.split('\n').every(text=>none.test(text.trim()))){
     add('allergy','none',{...episodeField,literal:allergies});
