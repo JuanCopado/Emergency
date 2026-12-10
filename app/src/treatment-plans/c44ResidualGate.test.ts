@@ -45,7 +45,7 @@ it('includes demographics introduced by a clinician override',()=>{
  expect(contextForPlan(local,episode).age).toBe('');
 });
 it('fails closed for an extracted fact with no consumer policy, including future cached inputs',()=>{
- expect(calculationHolds(['future_metric'])).toContain('unmapped');
+ for(const key of ['future_metric','constructor','__proto__','toString'])expect(calculationHolds([key])).toEqual(['unmapped']);
  const episode=episodePlanFacts({...raw,workspaceText:'Temperatura 38 °C.'});
  expect(episode.calculationHolds).toContain('unmapped');
  const context=contextForPlan({...local,futureDoseInput:'999'},episode);
