@@ -1,3 +1,4 @@
+import {evidenceMarker,type EvidenceCatalog} from './evidenceRefs';
 import type {ActionStatus, PlanAction} from './planAction';
 
 export type TreatmentLine = {
@@ -99,14 +100,16 @@ export function applicability(action: ReviewAction): Applicability {
 }
 
 /** Document text: a treatment that is not applicable never carries its regimen into clinical documents. */
-export function reviewedActionsText(actions: readonly ReviewAction[], sourceMap: Record<string,{title:string;url:string}>) {
+/** With `catalogs` (F2), each source is written as a canonical identifier marker instead of «title · URL». */
+export function reviewedActionsText(actions: readonly ReviewAction[], sourceMap: Record<string,{title:string;url:string}>, catalogs?: readonly EvidenceCatalog[]) {
   return actions.map(action=>[
     action.title+' · '+action.status,
     action.id.startsWith('treatment:')&&applicability(action)!=='APLICABLE'
       ?(applicability(action)==='EXCLUIDO'?'EXCLUIDO PARA ESTE CASO · pauta no trasladada':'REFERENCIA · no aplicable al caso · pauta no trasladada')
         +([action.exclusion,...action.reasons].filter(Boolean).length?': '+[action.exclusion,...action.reasons].filter(Boolean).join('; '):'')
       :action.detail,
-    ...action.sources.map(id=>sourceMap[id]).filter(source=>source!==undefined).map(source=>source.title+' · '+source.url),
+    ...(catalogs?action.sources.filter(id=>sourceMap[id]!==undefined).map(id=>evidenceMarker(id,catalogs))
+      :action.sources.map(id=>sourceMap[id]).filter(source=>source!==undefined).map(source=>source.title+' · '+source.url)),
   ].join('\n')).join('\n\n');
 }
 

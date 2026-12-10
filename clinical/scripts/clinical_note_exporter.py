@@ -597,6 +597,9 @@ def _assessment_and_discharge_sections(note, L):
     return sections
 
 
+from canonical_references import reference_section
+
+
 def note_to_sections(note, document="full", plan_course_transfer=None):
     """document: full (default, unchanged), professional (no patient instructions) or patient (physician-authored discharge text only)."""
     if document not in DISCHARGE_DOCUMENTS:
@@ -630,6 +633,10 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
     sections.extend(_exam_sections(note["exam"], L, X, language))
     sections.extend(_complementary_test_sections(note["complementary_tests"], X, language))
     sections.extend(_assessment_and_discharge_sections(note, L))
+    # F2: canonical references resolved and rendered by the server from structured identifiers, after the privacy scan.
+    references = reference_section(note)
+    if references:
+        sections.append(references)
     sections.append(_validation_section(note))
 
     sections = [(heading, [p for p in paragraphs if p]) for heading, paragraphs in sections if heading and (paragraphs or heading == L["title"])]
@@ -655,7 +662,8 @@ def professional_report_sections(note):
         raise ValueError("professional report requires report text")
     language = note.get("language")
     title = "Informe profesional" if language == "es-ES" else export_label(language, "Relatório profissional")
-    return [(title, [simulation_banner(language), report]), _validation_section(note)]
+    references = reference_section(note)
+    return [(title, [simulation_banner(language), report]), *([references] if references else []), _validation_section(note)]
 
 
 def export_docx(note, out_path, document="full", plan_course_transfer=None):

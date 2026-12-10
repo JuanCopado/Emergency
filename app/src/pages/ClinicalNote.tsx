@@ -570,6 +570,8 @@ function ClinicalNoteEditor(){
    const years=numberOrNull(age);
    return {
      schema_version:'1.0',language:noteLanguage,
+     // F2: canonical source identifiers of the current reviewed plan; the server resolves and renders the citations.
+     ...(draftSession.draft.adultPlanReview&&!draftSession.draft.adultPlanReview.stale&&draftSession.draft.adultPlanReview.evidenceRefs?.length?{evidence_refs:draftSession.draft.adultPlanReview.evidenceRefs}:{}),
      ...(Object.values(discharge).some(value=>value.trim())?{discharge:{report:discharge.report,instructions:discharge.instructions,treatment:discharge.treatment,follow_up:discharge.followUp,warning_signs:discharge.warningSigns}}:{}),
      encounter:{encounter_id:encounter,age:{years:ageUnit==='years'?years:null,months:ageUnit==='months'?years:null},sex,origin:origin||null,transfer_status:null,functional_status:null,cognitive_status:null,living_context:null,...demographicsProvenanceFor(demographicsProvenance,ageUnit==='years'?years:null,sex)},
      history:{

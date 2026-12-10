@@ -281,6 +281,10 @@ def export_findings(note):
 def export_payload(note):
     """Keep one therapeutic plan in JSON; replaced legacy outputs are not signed."""
     result = deepcopy(note)
+    if result.get("evidence_refs"):
+        # F2: the JSON carries the server-resolved canonical entries next to the identifiers sent by the client.
+        from canonical_references import resolve
+        result["evidence_references_resolved"] = resolve(result["evidence_refs"])
     if result.get("therapeutic_plan"):
         for key in ("treatment_suggestions", "disposition", "reassessment"):
             result["assessment"][key] = []

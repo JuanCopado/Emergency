@@ -58,11 +58,15 @@ describe('reviewed adult episode → note and professional report',()=>{
     const valid=read();
     expect(valid.receipt.stale).toBe(false);
     expect(valid.receipt.medicationSafetyReviewed).toBe(true);
+    expect(valid.receipt.evidenceRefs?.length).toBeGreaterThan(0);
+    expect(valid.receipt.evidenceRefs?.every((ref:{catalog:string})=>ref.catalog==='frequent')).toBe(true);
     expect(valid.original).toBe(note);
     for(const text of [valid.plan,valid.final,valid.discharge.report]){
       expect(text).toContain('Ibuprofeno');
       expect(text).toContain('400 mg');
-      expect(text).toContain('https://');
+      // F2: the source travels as a canonical identifier (resolved and rendered by the server), not as «title · URL».
+      expect(text).toMatch(/Fuente canónica: frequent\/\w+/u);
+      expect(text).not.toContain('https://');
       expect(text.match(/Fin de la propuesta terapéutica revisada\./g)).toHaveLength(1);
     }
     expect(valid.discharge.treatment).toBe('');
