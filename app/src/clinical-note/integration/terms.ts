@@ -28,6 +28,9 @@ export const LIST_SECTIONS: readonly Section[] = [
   'ecg', 'radiology', 'ultrasound', 'other_tests', 'diagnoses', 'treatments_given', 'plan', 'unassigned',
 ];
 
+/** Folded diagnosis headings that state the diagnosis is provisional / a working diagnosis (C43/W1). */
+export const PROVISIONAL_DIAGNOSIS_HEADINGS = ['diagnostico provisional', 'diagnostico provisorio', 'provisional diagnosis', 'working diagnosis'];
+
 export const HEADING_ALIASES: Record<Exclude<Section, 'unassigned'>, string[]> = {
   chief: ['motivo de consulta', 'motivo', 'mc', 'motivo de ingreso', 'motivo da consulta', 'queja principal', 'queixa principal',
     'chief complaint', 'reason for visit', 'reason for consultation', 'cc'],
@@ -59,8 +62,8 @@ export const HEADING_ALIASES: Record<Exclude<Section, 'unassigned'>, string[]> =
     'exames complementares', 'meios complementares', 'microbiologia', 'hemocultivos', 'otras pruebas'],
   diagnoses: ['dx', 'diagnostico', 'diagnosticos', 'diagnostico principal', 'diagnosticos documentados', 'juicio clinico', 'impresion diagnostica',
     'orientacion diagnostica', 'diagnosis', 'diagnostico de ingreso', 'diagnostico al alta', 'problemas', 'lista de problemas', 'impressao diagnostica',
-    // C43: diagnóstico de trabajo escrito como encabezado (es/pt/en).
-    'diagnostico provisional', 'diagnostico provisorio', 'provisional diagnosis', 'working diagnosis'],
+    // C43: diagnóstico de trabajo escrito como encabezado (es/pt/en). W1: la provisionalidad se conserva (engine.ts).
+    ...PROVISIONAL_DIAGNOSIS_HEADINGS],
   treatments_given: ['tratamiento administrado', 'tratamientos administrados', 'tratamiento en urgencias', 'tratamiento recibido', 'medicacion administrada', 'tratamiento realizado',
     'tratamiento urgencias', 'treatment given', 'medication administered', 'administrado', 'tratamento administrado'],
   evolution: ['evolucion', 'evolucion clinica', 'reevaluacion', 'reevaluaciones', 'curso clinico', 'course', 'clinical course', 'hospital course',

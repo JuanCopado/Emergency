@@ -147,7 +147,8 @@ function provenanceOf(item: Item, state: IntegrationState, batches: Map<string, 
 function entryOf(item: Item, state: IntegrationState, batches: Map<string, number>): Entry {
   const folded = fold(item.text);
   // «No se descarta / Não se descarta TEP» is an open suspicion: checked before «se descarta», which it contains.
-  const certainty: Certainty = NOT_EXCLUDED.test(folded) || UNCERTAIN.test(folded) ? 'suspected' : RULED_OUT.test(folded) ? 'ruled_out' : 'documented';
+  // C43/W1: a diagnosis written under a provisional / working-diagnosis heading is never shown as documented.
+  const certainty: Certainty = item.provisional || NOT_EXCLUDED.test(folded) || UNCERTAIN.test(folded) ? 'suspected' : RULED_OUT.test(folded) ? 'ruled_out' : 'documented';
   const unknown = ALLERGY_UNKNOWN.test(folded);
   const past = PAST.test(folded) && !NOT_PAST_SECTIONS.includes(item.section) && !CURRENT_ONSET.test(folded) && !(HOME_MED.test(folded) && !HOME_MED_STOPPED.test(folded)) && !MIXED_COMPARISON.test(folded);
   const temporality: Temporality = unknown || certainty === 'suspected' ? 'uncertain' : past ? 'past' : 'current';

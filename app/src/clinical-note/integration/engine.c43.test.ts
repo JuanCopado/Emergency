@@ -31,3 +31,41 @@ describe('C43 · encabezado «Diagnóstico provisional» y equivalentes pt/en', 
     expect(by('exam')).not.toContain(expected);
   });
 });
+
+// W1 (revisión Work C43 sobre aea98830): recortar el encabezado no puede borrar la provisionalidad escrita.
+// Diagnóstico de trabajo sin otra marca de duda frente a diagnóstico confirmado; sin inferir diagnósticos.
+describe('C43/W1 · la provisionalidad explícita permanece visible y trazable', () => {
+  const dx = (text: string) => integrate(upsertDoc(emptyState(), makeDoc({ id: 'w1', name: 'w1', kind: 'text', text })))
+    .items.filter(item => item.section === 'diagnoses');
+  const free = (text: string) => integrate(upsertDoc(emptyState(), makeDoc({ id: 'w1f', name: 'w1f', kind: 'paste', text })))
+    .items.filter(item => item.section === 'diagnoses');
+  it.each([
+    ['Diagnóstico provisional: neumonía adquirida en la comunidad.', /Diagnóstico provisional/u],
+    ['Diagnóstico provisório: pneumonia adquirida na comunidade.', /Diagnóstico provisório/u],
+    ['Provisional diagnosis: community-acquired pneumonia.', /Provisional diagnosis/u],
+    ['Working diagnosis: community-acquired pneumonia.', /Working diagnosis/u],
+  ])('misma línea · %s', (line, label) => {
+    for (const items of [dx(line), free(line)]) {
+      expect(items).toHaveLength(1);
+      expect(items[0]!.text).toMatch(label);
+      expect(items[0]!.provisional).toBe(true);
+      expect(items[0]!.uncertain).toBe(true);
+    }
+  });
+  it('encabezado en su propia línea: todos los diagnósticos que siguen quedan marcados como provisionales', () => {
+    const items = dx('Diagnóstico provisional:\nNeumonía adquirida en la comunidad.\nInsuficiencia respiratoria leve.');
+    expect(items.map(item => item.provisional)).toEqual([true, true]);
+  });
+  it('diagnóstico confirmado: sin marca provisional ni de duda', () => {
+    for (const items of [dx('Diagnóstico: neumonía adquirida en la comunidad.'), free('Diagnóstico: neumonía adquirida en la comunidad.')]) {
+      expect(items).toHaveLength(1);
+      expect(items[0]!.text).not.toMatch(/provisional/iu);
+      expect(items[0]!.provisional).toBeUndefined();
+      expect(items[0]!.uncertain).toBeUndefined();
+    }
+  });
+  it('un encabezado posterior cierra el ámbito provisional', () => {
+    const text = 'Diagnóstico provisional:\nNeumonía adquirida en la comunidad.\nDiagnóstico principal:\nEPOC.';
+    expect(dx(text).map(item => [item.text.trim(), item.provisional ?? false])).toEqual([['Neumonía adquirida en la comunidad.', true], ['EPOC.', false]]);
+  });
+});
