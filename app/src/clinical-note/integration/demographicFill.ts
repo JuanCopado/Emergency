@@ -1,0 +1,83 @@
+/**
+ * F4 (decisión del propietario 10/12/2026): completar edad y sexo VACÍOS de la nota solo desde demografía explícita,
+ * única y no contradictoria del texto del episodio, con la cita literal y su procedencia visibles.
+ * Nunca sobrescribe, nunca infiere (la demografía del motor solo reconoce palabras de sexo y edades escritas) y no
+ * completa nada si hay valores discordantes, si el fragmento está escrito con duda o si procede de antecedentes familiares.
+ */
+import { findDemographics, type IntegratedNote, type IntegrationState } from './engine';
+
+/** A clause and every text that follows one of its colons: «Motivo: tos.\nEdad: 15 años» is read as «Edad: 15 años»
+ *  (label kept with its value) and as «15 años», so a labelled value inside another section is still seen. */
+function clauseReadings(clause: string): string[] {
+  const readings = [clause];
+  for (let at = clause.indexOf(':'); at !== -1; at = clause.indexOf(':', at + 1)) readings.push(clause.slice(at + 1).trim());
+  return readings;
+}
+
+/** Every explicit age/sex written at the start of any sentence or clause of the current documents, or right after a
+ *  colon: only to detect a discordant value that the item-level demographics (start of a fragment) would not see.
+ *  Never used to fill. */
+function writtenValues(state: IntegrationState): { ages: Set<number>; sexes: Set<string> } {
+  const ages = new Set<number>(); const sexes = new Set<string>();
+  for (const doc of state.docs) {
+    if (doc.scope !== 'current') continue;
+    for (const clause of doc.text.split(/(?<=[.;\n])\s*|,\s*/u)) {
+      for (const reading of clauseReadings(clause)) {
+        const found = findDemographics(reading);
+        if (found?.age) ages.add(found.age.value);
+        if (found?.sex) sexes.add(found.sex.value);
+      }
+    }
+  }
+  return { ages, sexes };
+}
+
+export type DemographicProvenance<V> = { value: V; quote: string; source: string };
+export type DemographicFill = {
+  age: DemographicProvenance<number> | null;
+  sex: DemographicProvenance<'male' | 'female'> | null;
+  /** Fields with two or more different explicit values: left empty, shown as a conflict. */
+  conflicts: ('age' | 'sex')[];
+};
+export type CurrentDemographics = { age: string; ageUnit: 'years' | 'months'; sex: string };
+
+type Candidate<V> = { value: V; quote: string; source: string };
+
+export function demographicFill(note: IntegratedNote, state: IntegrationState, current: CurrentDemographics): DemographicFill {
+  const ages: Candidate<number>[] = [];
+  const sexes: Candidate<'male' | 'female'>[] = [];
+  for (const item of note.items) {
+    if (!item.demographics || item.scope !== 'current' || item.superseded || item.resolved || item.uncertain || item.negated) continue;
+    const doc = state.docs.find(candidate => candidate.id === item.docId);
+    const source = doc?.name ?? item.docId;
+    const quoteOf = (start: number, end: number) => (doc?.text.slice(start, end) ?? '').trim();
+    const { age, sex } = item.demographics;
+    if (age) ages.push({ value: age.value, quote: quoteOf(age.start, age.end) || age.raw, source });
+    if (sex) sexes.push({ value: sex.value, quote: quoteOf(sex.start, sex.end) || sex.raw, source });
+  }
+  const conflicts: DemographicFill['conflicts'] = [];
+  const written = writtenValues(state);
+  const unique = <V>(field: 'age' | 'sex', list: Candidate<V>[]): Candidate<V> | null => {
+    const values = new Set<unknown>([...list.map(entry => entry.value), ...(field === 'age' ? written.ages : written.sexes)]);
+    if (values.size > 1) { conflicts.push(field); return null; }
+    return list[0] ?? null;
+  };
+  const age = unique('age', ages);
+  const sex = unique('sex', sexes);
+  return {
+    age: !current.age.trim() && age && Number.isFinite(age.value) && age.value >= 0 && age.value <= 130 ? age : null,
+    sex: (current.sex === 'unknown' || !current.sex) && sex ? sex : null,
+    conflicts,
+  };
+}
+
+export type StoredDemographicProvenance = { age: DemographicProvenance<number> | null; sex: DemographicProvenance<'male' | 'female'> | null };
+
+/** Payload part: a provenance entry travels only while the note still holds exactly the completed value; once the
+ *  clinician edits age or sex by hand, the quote no longer describes it and is dropped. */
+export function demographicsProvenanceFor(stored: StoredDemographicProvenance | null, ageYears: number | null, sex: string):
+  { demographics_provenance?: StoredDemographicProvenance } {
+  const age = stored?.age && ageYears !== null && ageYears === stored.age.value ? stored.age : null;
+  const sexEntry = stored?.sex && sex === stored.sex.value ? stored.sex : null;
+  return age || sexEntry ? { demographics_provenance: { age, sex: sexEntry } } : {};
+}

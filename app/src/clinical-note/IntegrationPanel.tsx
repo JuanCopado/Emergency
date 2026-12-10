@@ -11,6 +11,7 @@ import OcrReviewPanel from './OcrReviewPanel';
 import { supportOf } from './integration/docinfo';
 import { LANGUAGES } from '../i18n';
 import type { FinalDocumentCollections } from './finalDocument';
+import { demographicFill, type CurrentDemographics, type DemographicFill } from './integration/demographicFill';
 import { buildJson, buildReport, planFieldApplication, reconcileIntegratedCollections, REPORT_KINDS, type ReportKind } from './integration/reports';
 import { SECTIONS, isHistorySection, type Section } from './integration/terms';
 import { planFinalUndo, snapshotWorkspaceFields, type FinalNoteField, type NoteField } from './textStructuring';
@@ -25,6 +26,9 @@ type Props = {
   /** Adds the report to the professional discharge report when it is empty. */
   onUseAsReport: (text: string) => 'added' | 'updated' | 'updatedKept' | 'exists';
   hasIdentifier: (text: string) => boolean;
+  /** F4: current age/sex of the note; when given, empty ones can be completed from explicit, unique, non-contradictory text. */
+  demographics?: CurrentDemographics;
+  onApplyDemographics?: (fill: DemographicFill) => void;
 };
 
 const card = 'rounded-2xl border border-border bg-surface p-4 shadow-card';
@@ -58,7 +62,7 @@ function syncPastedSource(state: IntegrationState, text: string, name: string, i
  * documents are added here. Everything is extracted literally, shown with its source and discrepancies, and stays
  * editable. Nothing leaves the device.
  */
-export default function IntegrationPanel({ fileInputRef, quickEntry = false, onDraftChange, current, onApply, structuredPlanActive, onUseAsReport, hasIdentifier }: Props) {
+export default function IntegrationPanel({ fileInputRef, quickEntry = false, onDraftChange, current, onApply, structuredPlanActive, onUseAsReport, hasIdentifier, demographics, onApplyDemographics }: Props) {
   const copy = useIntegrationCopy();
   const workspaceCopy = useTextWorkspaceCopy();
   const [state, setState] = useNoteDraftField('integration');
@@ -131,6 +135,14 @@ export default function IntegrationPanel({ fileInputRef, quickEntry = false, onD
     const rows = reconcileIntegratedCollections({ reports: draft.reports, timeline: draft.timeline }, lastCollections, plan.collections);
     return { plan, changed, rows };
   }, [outputsBlocked, structuredPlanActive, note, current, labels, draft.reports, draft.timeline, lastCollections]);
+  const demographicProposal = useMemo(
+    () => (outputsBlocked || !demographics || !onApplyDemographics ? null : demographicFill(note, state, demographics)),
+    [outputsBlocked, demographics, onApplyDemographics, note, state]);
+  const demographicItems = demographicProposal ? [
+    ...(demographicProposal.age ? [fillCopy(copy.demographics.age, { value: demographicProposal.age.value, quote: demographicProposal.age.quote, source: demographicProposal.age.source })] : []),
+    ...(demographicProposal.sex ? [fillCopy(copy.demographics.sex, { value: copy.demographics[demographicProposal.sex.value], quote: demographicProposal.sex.quote, source: demographicProposal.sex.source })] : []),
+  ] : [];
+  const demographicConflicts = (demographicProposal?.conflicts ?? []).map(field => copy.demographics[field === 'age' ? 'ageField' : 'sexField']);
   const collectionPreview = application?.rows.affected.size
     ? `${[...application.rows.affected].map(field => workspaceCopy.labels[field]).join(', ')}. ` +
       fillCopy(copy.applyCollectionChanges, { updated: application.rows.updated, removed: application.rows.removed }) : '';
@@ -255,7 +267,8 @@ export default function IntegrationPanel({ fileInputRef, quickEntry = false, onD
     const same = plan.alreadyPresent.length + rows.alreadyPresent.length;
     const none = plan.noTarget.length + rows.protectedKeys.length + pendingPlanKeys.size;
     const announce = quickEntry ? setApplicationStatus : setStatus;
-    if (!applied && !same && !rows.changed && !none) { announce(copy.applyNothing); return; }
+    const demographicsApplied = Boolean(demographicProposal && (demographicProposal.age || demographicProposal.sex) && onApplyDemographics);
+    if (!applied && !same && !rows.changed && !none && !demographicsApplied) { announce(copy.applyNothing); return; }
     if (quickEntry && (changed.length || rows.changed)) {
       setTransferUndo({
         fields: snapshotWorkspaceFields(current, plan.next, changed),
@@ -267,7 +280,9 @@ export default function IntegrationPanel({ fileInputRef, quickEntry = false, onD
       onApply(plan.next, changed, rows.next);
       setLastCollections(structuredClone(rows.snapshot));
     } else if (changed.length) onApply(plan.next, changed);
+    if (demographicsApplied && demographicProposal) onApplyDemographics?.(demographicProposal);
     announce(fillCopy(copy.applyDone, { applied, same, none }) +
+      (demographicsApplied ? ` ${copy.demographics.done}` : '') +
       (rows.removed ? ` ${fillCopy(copy.applyRemoved, { count: rows.removed })}` : '') +
       (pendingPlanKeys.size ? ` ${workspaceCopy.planTransferPending}` : ''));
   }
@@ -621,6 +636,8 @@ export default function IntegrationPanel({ fileInputRef, quickEntry = false, onD
       )}
 
       {collectionPreview && <p id="integration-collection-changes" role="status" className="text-sm">{collectionPreview}</p>}
+      {demographicItems.length > 0 && <p role="status" className="text-sm" data-testid="integration-demographics">{fillCopy(copy.demographics.fill, { items: demographicItems.join('; ') })}</p>}
+      {demographicConflicts.length > 0 && <p role="status" className="text-sm text-warning" data-testid="integration-demographics-conflict">{fillCopy(copy.demographics.conflict, { fields: demographicConflicts.join(', ') })}</p>}
       {((quickEntry && (note.items.length > 0 || transferUndo)) || (!note.items.length && Object.keys(lastCollections).length > 0)) && <div className="flex flex-wrap gap-2">
         {((quickEntry && note.items.length > 0) || (!note.items.length && Object.keys(lastCollections).length > 0)) && applyButton}
         {quickEntry && transferUndo && <button type="button" className="btn-ghost min-h-11" disabled={importProgress !== null} onClick={undoTransfer} data-testid="integration-undo">{workspaceCopy.undoProposal}</button>}
