@@ -24,6 +24,8 @@ const MALE_SAFETY='He confirmado varón adulto con ITU baja localizada, afebril,
 // C44: con perfil «no localizado» la casilla no puede afirmar ITU localizada/afebril. Redacción tomada de la opción del campo
 // «ITU en varón: perfil clínico» y de la guarda «uti-male-excluded»; sin cambio de pautas, productos, dosis ni guardas.
 const MALE_EXCLUDED_SAFETY='He confirmado varón con ITU no localizada (fiebre, prostatitis no excluida, pielonefritis o ITU sistémica) y que no se aplica la pauta oral de TMP-SMX de este plan; derivar al perfil correspondiente.';
+// C44b: perfil de varón «Por aclarar»: la casilla tampoco afirma ITU localizada; recoge la guarda existente «perfil clínico sin aclarar».
+const MALE_PENDING_SAFETY='He confirmado varón con ITU de perfil clínico por aclarar y que no se aplica la pauta oral de TMP-SMX de este plan hasta registrar si es localizada o no localizada.';
 const OTHER_SAFETY='He confirmado que el perfil urinario queda fuera de la cistitis no complicada (gestante, fiebre, dolor lumbar, sonda o anomalía urológica) y que no se aplican pautas de cistitis simple.';
 const MALE_DIFFERENTIAL='Diferenciar la ITU baja localizada de prostatitis, uretritis/ITS, pielonefritis e infección complicada o sistémica. No tratar bacteriuria asintomática con este plan.';
 const MALE_SUPPORT='Hidratación habitual; no forzar líquidos.';
@@ -32,7 +34,7 @@ type BranchDefinition={safety:string;initial:string[];followUp:string[]};
 /** Definición mostrada y transferida según la rama urinaria seleccionada; mujer y «sin aclarar» conservan el catálogo. */
 export function utiBranchDefinition<T extends BranchDefinition>(condition:string,sex:string,definition:T,maleProfile=''):T{
  if(condition!==UTI)return definition;
- if(sex==='man')return {...definition,safety:maleProfile==='excluded'?MALE_EXCLUDED_SAFETY:MALE_SAFETY,initial:[MALE_DIFFERENTIAL,MALE_SUPPORT],followUp:[definition.followUp[0],MALE_FOLLOW_UP_LIMIT]};
+ if(sex==='man')return {...definition,safety:maleProfile==='localized'?MALE_SAFETY:maleProfile==='excluded'?MALE_EXCLUDED_SAFETY:MALE_PENDING_SAFETY,initial:[MALE_DIFFERENTIAL,MALE_SUPPORT],followUp:[definition.followUp[0],MALE_FOLLOW_UP_LIMIT]};
  if(sex==='other')return {...definition,safety:OTHER_SAFETY};
  return definition;
 }
