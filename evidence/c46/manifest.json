@@ -6,71 +6,107 @@
   "files": {
     "after-backend.txt": {
       "bytes": 107,
-      "sha256": "09863453fc8a2d010372d70362b33972b13359e064a1df52760bc40953e5d1c9"
+      "sha256": "09863453fc8a2d010372d70362b33972b13359e064a1df52760bc40953e5d1c9",
+      "git_blob_sha256": "e03cd0985c91028a4d7dba1a3513ace67742a07d68774d4d7f7788727435b6ae",
+      "git_blob_bytes": 102
     },
     "after-canonical.txt": {
       "bytes": 109,
-      "sha256": "951e9e3cfcc6d185415e90c424e298ac8416ae465b30e823240fad5945e19545"
+      "sha256": "951e9e3cfcc6d185415e90c424e298ac8416ae465b30e823240fad5945e19545",
+      "git_blob_sha256": "0c497649bd48505b7346f5a8dffc7d03429d2dcc76ce07b9993a6be0d61687c8",
+      "git_blob_bytes": 104
     },
     "after-demographics-backend.txt": {
       "bytes": 109,
-      "sha256": "579538b6be3cf5ff21efda1d38b16fc834431e22a90ebe3a84f4bb3160762dfd"
+      "sha256": "579538b6be3cf5ff21efda1d38b16fc834431e22a90ebe3a84f4bb3160762dfd",
+      "git_blob_sha256": "6262854da233bfc52d9606e4cc75ac77e78bbad0540d78db419d4bd77f060a08",
+      "git_blob_bytes": 104
     },
     "after-frontend.txt": {
       "bytes": 495,
-      "sha256": "8c6271cc8164179754bcae93092ea2b1cf5b0b588dd599ec206e1ab2af1bd24b"
+      "sha256": "8c6271cc8164179754bcae93092ea2b1cf5b0b588dd599ec206e1ab2af1bd24b",
+      "git_blob_sha256": "7e4bd2bbf1da8174dfd9a07428be8f59abe1e13a89226f5d4e00aba605ca0f4e",
+      "git_blob_bytes": 482
     },
     "after-privacy.txt": {
       "bytes": 116,
-      "sha256": "7345d478eb23469a032b164fe4dcab0e121ff0aa3575a68d1ddd06309761540b"
+      "sha256": "7345d478eb23469a032b164fe4dcab0e121ff0aa3575a68d1ddd06309761540b",
+      "git_blob_sha256": "9313e3ffe1df2180d4ac29b40490cd846fc83931676b9332ce80be46e511ce76",
+      "git_blob_bytes": 111
     },
     "after-provenance.txt": {
       "bytes": 110,
-      "sha256": "adaf45cffff90298b211e952b0cf9e129e58543834904e8a381f6f361b5b28c1"
+      "sha256": "adaf45cffff90298b211e952b0cf9e129e58543834904e8a381f6f361b5b28c1",
+      "git_blob_sha256": "ba3b1b1ccf448d83beb11148f0d2e88907c924ee4a1a931728f97c852936a66e",
+      "git_blob_bytes": 105
     },
     "after-workflow.txt": {
       "bytes": 127,
-      "sha256": "95136cf8cccf07e3ca4177d0bf43483fcb69cefca8ea9c16b0a44c8951e56a60"
+      "sha256": "95136cf8cccf07e3ca4177d0bf43483fcb69cefca8ea9c16b0a44c8951e56a60",
+      "git_blob_sha256": "767c81569160c0319ef290112ef7bf08b5aee85cae20315e54add2c102b0375f",
+      "git_blob_bytes": 122
     },
     "before-backend.txt": {
       "bytes": 1469,
-      "sha256": "93a0540300b5b8793bae523502ca3dee983d9db56b3bb046bd1fbc95b31e5b0c"
+      "sha256": "93a0540300b5b8793bae523502ca3dee983d9db56b3bb046bd1fbc95b31e5b0c",
+      "git_blob_sha256": "d27264bf1125d52a16d56a195490609cd0c3d9fe540e8e0531d2e465a3afe520",
+      "git_blob_bytes": 1446
     },
     "before-canonical.txt": {
       "bytes": 109,
-      "sha256": "ea9af967c835f9c22c62835554870d93d25e38bfd3438561e2d4535b639ad8c4"
+      "sha256": "ea9af967c835f9c22c62835554870d93d25e38bfd3438561e2d4535b639ad8c4",
+      "git_blob_sha256": "0c4c5c2184d00bb1a2cc8247d010064830edfd9055be88923c8c8f632a6b3dcd",
+      "git_blob_bytes": 104
     },
     "before-demographics-backend.txt": {
       "bytes": 109,
-      "sha256": "3322c8d9037e2b126b35ebe95deca60a6f3875166decac7a4c51de28ac1b1215"
+      "sha256": "3322c8d9037e2b126b35ebe95deca60a6f3875166decac7a4c51de28ac1b1215",
+      "git_blob_sha256": "0d0711185f25014f39b302eb75290bb99f560517daa61588e5d8646042f8ba94",
+      "git_blob_bytes": 104
     },
     "before-frontend.txt": {
       "bytes": 5871,
-      "sha256": "7eb37e5e2e84ebd1c1e4221072042c0e134f00dbc4cf668cc47f54abdedf239d"
+      "sha256": "7eb37e5e2e84ebd1c1e4221072042c0e134f00dbc4cf668cc47f54abdedf239d",
+      "git_blob_sha256": "5d02368d3e703fd277ddb04cc2e872b44e239f411d7bbb3ed22d913ccd21317b",
+      "git_blob_bytes": 5745
     },
     "before-ui.txt": {
       "bytes": 1447,
-      "sha256": "6443089a170e6398994acb166ae7d63613ce1911660455083f293d3efb86fe68"
+      "sha256": "6443089a170e6398994acb166ae7d63613ce1911660455083f293d3efb86fe68",
+      "git_blob_sha256": "1e060cf8759f1af394759b19e1b7074d6c83cff452d9df712fd704395531b024",
+      "git_blob_bytes": 1417
     },
     "before-unrelated-dermatology.txt": {
       "bytes": 1415,
-      "sha256": "9a616a75bf2a88603d257c977c7ca48fdbf5c6a2e1c95fdc609451acb4b5e6ea"
+      "sha256": "9a616a75bf2a88603d257c977c7ca48fdbf5c6a2e1c95fdc609451acb4b5e6ea",
+      "git_blob_sha256": "1dff1d30829645f77669c1dc36beb4527bb443800ea09d4a9049be5d3329f3f1",
+      "git_blob_bytes": 1378
     },
     "full-backend.txt": {
       "bytes": 37,
-      "sha256": "dcb9dad9cf8c6415914db1fb3041431337d9c4f72e04b047442bf328dc23785c"
+      "sha256": "dcb9dad9cf8c6415914db1fb3041431337d9c4f72e04b047442bf328dc23785c",
+      "git_blob_sha256": "94a439cc594e4798c5e39212b995c9a2b4d0771630454652ae87b854efb960e8",
+      "git_blob_bytes": 36
     },
     "full-frontend.txt": {
       "bytes": 734,
-      "sha256": "4def5dae930168d2aaeee8f968dcccc0c3ca0adb6a0b21cca7327806a36ffe3d"
+      "sha256": "4def5dae930168d2aaeee8f968dcccc0c3ca0adb6a0b21cca7327806a36ffe3d",
+      "git_blob_sha256": "42b3c758f40a9d02de7e6dfb06d8b48b5f3d5112fe12f7bb19c2c00f2a5f1b96",
+      "git_blob_bytes": 722
     },
     "README.md": {
       "bytes": 2696,
-      "sha256": "f01e15df4c0b6fb7ae1ba07c6114234b8a06a7c628694d0923d6a1ae38537cd4"
+      "sha256": "f01e15df4c0b6fb7ae1ba07c6114234b8a06a7c628694d0923d6a1ae38537cd4",
+      "git_blob_sha256": "f01e15df4c0b6fb7ae1ba07c6114234b8a06a7c628694d0923d6a1ae38537cd4",
+      "git_blob_bytes": 2696
     },
     "typecheck.txt": {
       "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_bytes": 0
     }
-  }
+  },
+  "tested_code_sha": "4dd110566aacadb9baf1c27d7ccf87ff4d61eefa",
+  "hash_convention": "sha256/bytes describe captured local files; git_blob_sha256/git_blob_bytes describe committed content independent of checkout newlines."
 }
