@@ -1,4 +1,4 @@
-import {calculationHolds,holdCalculationInputs,numericFields} from './episodeCalculationHold';
+import {calculationHolds,holdCalculationInputs,calculationFields,extractedCalculationKeys} from './episodeCalculationHold';
 import {structuredCandidate} from '../clinical-note/structuredCandidate';
 import {contextualCandidates,candidateProvenance} from '../clinical-note/contextualCandidate';
 import type {ActionBlock} from './actionReview';
@@ -83,7 +83,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const textFields=new Set<string>();
   let collectingText=false;
   const add=(key:Field,value:string,provenance:Omit<Provenance,'value'>)=>{
-    if(collectingText&&numericFields.includes(key as typeof numericFields[number]))textFields.add(key);
+    if(collectingText&&calculationFields.includes(key as typeof calculationFields[number]))textFields.add(key);
     (facts[key]??=[]).push({value,...provenance});
   };
   const current=note.items.filter(item=>item.scope==='current'&&!item.superseded&&!item.resolved);
@@ -233,8 +233,9 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     if(found.length>1)structuralConflicts.push(key);
   }
   const structuredReview={candidates,conflicts:structuralConflicts,runtime_allowed:false as const};
-  const holds=calculationHolds([...textFields,...current.flatMap(item=>[...item.facts.map(f=>f.key),...(item.demographics?.age?['age']:[])]),...observations.map(f=>f.key)]);
-  for(const key of holds)delete values[key];
+  const holds=calculationHolds([...textFields,...current.flatMap(extractedCalculationKeys),...observations.map(f=>f.key),...projections.flatMap(p=>[...p.observations.map(f=>f.key),...p.vitals.observations.map(f=>f.key)])]);
+  if(holds.includes('unmapped'))for(const key of Object.keys(values))delete values[key as Field];
+  else for(const key of holds)delete (values as Record<string,string>)[key];
   return {calculationHolds:holds,structuredReview,reviewCandidates,caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
     blocking,allergies,meds,reconciliation,needsReview};
 }
