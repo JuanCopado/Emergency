@@ -8,6 +8,7 @@ import { parseSidecar, sha256Hex, type RawPage } from './ocr/sidecarJson';
 import { OCR_ACCEPT, OcrServiceError, recognizeFile, serviceHealth, type ServiceHealth } from './ocr/service';
 import { declarationOf } from './ocr/support';
 import { useNoteDraftField } from './draft';
+import type { OcrLoaded, OcrSession } from './ocr/session';
 
 type Props = {
   /** Language of the scanned documents (the input-language selector of the integration panel); null when it is not chosen yet. */
@@ -16,12 +17,12 @@ type Props = {
   onApply: (doc: SourceDoc) => void;
   onUseText: () => void;
 };
-type Loaded = { name: string; pages: PageReading[]; readings?: RawPage[]; reviews: FieldReview[][]; identity: IdentityReview[]; dateConfirmed: boolean[]; consumed: string[];
-  /** C47 FID06-v2: per-row review, on the image, of what was read on a rejected page; and cross-page continuations. */
-  pendingReviews: PendingReview[][]; links: ContinuationLink[] };
+type Loaded = OcrLoaded;
 const card = 'rounded-2xl border border-border bg-surface p-4 shadow-card';
 const noIdentity: IdentityReview = { confirmed: false, reviewer: null, reviewedAt: null, confirmedImageSha256: null };
 const REVIEWER = 'physician';
+const NO_IMAGES: Record<string, Blob> = {};
+const keepSession = (session: OcrSession): OcrSession | null => (session.loaded || Object.keys(session.images).length ? session : null);
 
 /**
  * Review of a two-engine OCR reading, entirely on this device. Nothing read by OCR reaches the note before the physician
@@ -32,8 +33,18 @@ const REVIEWER = 'physician';
 export default function OcrReviewPanel({ language, onApply, onUseText }: Props) {
   const integrationCopy = useIntegrationCopy();
   const copy = integrationCopy.ocr;
-  const [loaded, setLoaded] = useState<Loaded | null>(null);
-  const [images, setImages] = useState<Record<string, Blob>>({});
+  // B1: the reading under review is kept in the episode draft so that reopening the panel does not lose unapplied pages.
+  const [session, setSession] = useNoteDraftField('ocrSession');
+  const loaded = session?.loaded ?? null;
+  const images = session?.images ?? NO_IMAGES;
+  const setLoaded = (action: Loaded | null | ((current: Loaded | null) => Loaded | null)) => setSession(current => {
+    const next = typeof action === 'function' ? action(current?.loaded ?? null) : action;
+    return keepSession({ language: current?.language ?? language ?? '', loaded: next, images: current?.images ?? {} });
+  });
+  const setImages = (action: Record<string, Blob> | ((current: Record<string, Blob>) => Record<string, Blob>)) => setSession(current => {
+    const next = typeof action === 'function' ? action(current?.images ?? {}) : action;
+    return keepSession({ language: current?.language ?? language ?? '', loaded: current?.loaded ?? null, images: next });
+  });
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [health, setHealth] = useState<ServiceHealth | null | undefined>(undefined);
@@ -52,9 +63,10 @@ export default function OcrReviewPanel({ language, onApply, onUseText }: Props) 
     abort.current?.abort();
     abort.current = null;
     setBusy(false);
-    setLoaded(null);
+    // Reopening with the same input language keeps the reading; another language discards it (as before, the images stay).
+    setSession(current => (current && current.language !== (language ?? '') ? keepSession({ ...current, language: language ?? '', loaded: null }) : current));
     setMessage('');
-  }, [language]);
+  }, [language, setSession]);
   const lang = language ?? '';
   const unsupported = lang !== '' && OCR_UNSUPPORTED.has(lang);
   const evidence = lang === '' ? null : declarationOf(lang).ocrEvidence;

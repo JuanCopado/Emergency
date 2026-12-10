@@ -112,4 +112,83 @@ describe('FID06-v2 control · páginas aceptadas en la interfaz', () => {
     expect(within(originals).getAllByRole('img')).toHaveLength(2);
     expect(screen.queryAllByTestId('ocr-page')).toHaveLength(0); // nada revisado reaparece como pendiente ni se re-confirma
   });
+
+  // Dictamen B · B1 (Codex, sobre 0bd28d64): aplicar solo la página 1 y reabrir dejaba cero páginas revisables; la página 2,
+  // su imagen, la continuación de Beta y Gamma ilegible solo podían recuperarse con una nueva carga.
+  it('B1 · transferencia parcial y reapertura: la página 2 sigue revisable con su imagen, Beta (cont.) y Gamma', async () => {
+    mockService();
+    const tree = (open: boolean) => <ClinicalNoteDraftProvider>{open && <IntegrationPanel current={empty} onApply={vi.fn()} onUseAsReport={() => 'added'} hasIdentifier={hasLocalIdentifierLabel} />}<StoredDocs /></ClinicalNoteDraftProvider>;
+    const { rerender } = render(tree(true));
+    fireEvent.change(screen.getByTestId('integration-input-language'), { target: { value: 'es' } });
+    await screen.findByTestId('ocr-service-ready');
+    const file = new File([new Uint8Array([37, 80, 68, 70])], 'control.pdf', { type: 'application/pdf' });
+    Object.defineProperty(file, 'arrayBuffer', { value: async () => new Uint8Array([37, 80, 68, 70]).buffer });
+    fireEvent.change(screen.getByTestId('ocr-document'), { target: { files: [file] } });
+    await waitFor(() => expect(screen.getAllByTestId('ocr-image')).toHaveLength(2));
+    const p1 = within(screen.getAllByTestId('ocr-page')[0]!);
+
+    // solo la página 1: identidad, Alpha y Beta; se aplica en cuanto queda habilitada
+    fireEvent.click(p1.getByTestId('ocr-identity-confirm'));
+    p1.getAllByTestId('ocr-field-confirm').forEach(button => fireEvent.click(button));
+    fireEvent.click(screen.getByTestId('ocr-apply'));
+    const first = stored();
+    expect(first).toHaveLength(1);
+    expect(first[0]!.text.split('\n')).toEqual(['Muestra: 2026-12-02 08:00', 'alpha 12,4 mg/L', 'beta 4,2 mmol/L (continúa en pág. 2)']);
+    expect(first[0]!.ocrEvidence!.links[0]!.imageSha256).toEqual(SHAS);
+    expect(screen.getAllByTestId('ocr-page')).toHaveLength(1);
+
+    // cerrar y reabrir la integración en el mismo episodio
+    rerender(tree(false));
+    rerender(tree(true));
+    expect(stored()).toEqual(first);
+    const pages = screen.getAllByTestId('ocr-page');
+    expect(pages).toHaveLength(1); // la página 1 no reaparece; la 2 sigue pendiente
+    const p2 = within(pages[0]!);
+    expect(p2.getByTestId('ocr-image')).toBeTruthy(); // su imagen original sigue disponible sin recargar
+    const rows = p2.getAllByTestId('ocr-pending-row');
+    expect(rows).toHaveLength(6);
+    expect(rows.filter(row => within(row).queryByTestId('ocr-pending-continuation'))).toHaveLength(2);
+    expect(rows.filter(row => within(row).queryByTestId('ocr-pending-value-missing')).map(row => row.textContent)).toEqual([expect.stringContaining('Gamma EE mg/dL'), expect.stringContaining('Gamma mg/dL')]);
+
+    // nada se confirma solo al reabrir: identidad, Epsilon y filas siguen exigiendo revisión
+    expect(p2.getByTestId('ocr-identity-confirm')).not.toBeChecked();
+    expect(screen.getByTestId('ocr-apply')).toBeDisabled();
+    fireEvent.click(p2.getByTestId('ocr-identity-confirm'));
+    p2.getAllByTestId('ocr-field-confirm').forEach(button => fireEvent.click(button));
+    expect(p2.getByTestId('ocr-blockers')).toHaveTextContent('filas');
+    p2.getAllByTestId('ocr-pending-reviewed').forEach(box => fireEvent.click(box));
+    fireEvent.click(screen.getByTestId('ocr-apply'));
+
+    const docs = stored();
+    expect(docs).toHaveLength(2);
+    expect(docs[1]!.text.split('\n')).toEqual([
+      'Muestra: 2026-12-02 08:00', 'epsilon 15 mg/L', 'Beta (cont.) Repetido en muestra nueva [pág. 1–2]',
+      'gamma ILEGIBLE - verificar original [pág. 2]', 'delta - fila no transcrita, verificar original [pág. 2]',
+    ]);
+    expect(docs[1]!.ocrEvidence!.pages).toEqual([{ page: 2, imageSha256: SHAS[1] }]);
+    expect(docs[1]!.ocrEvidence!.links[0]!.pages).toEqual([1, 2]);
+    expect(docs[1]!.ocrEvidence!.reviewedRows).toHaveLength(6);
+    expect(screen.queryAllByTestId('ocr-page')).toHaveLength(0);
+    const originals = screen.getByTestId('ocr-reviewed-originals');
+    fireEvent.click(within(originals).getByText('Imágenes originales de las páginas'));
+    expect(within(originals).getAllByRole('img')).toHaveLength(2);
+  });
+
+  it('B1 · cambiar el idioma de entrada descarta la lectura pendiente conservada', async () => {
+    mockService();
+    const tree = (open: boolean) => <ClinicalNoteDraftProvider>{open && <IntegrationPanel current={empty} onApply={vi.fn()} onUseAsReport={() => 'added'} hasIdentifier={hasLocalIdentifierLabel} />}<StoredDocs /></ClinicalNoteDraftProvider>;
+    const { rerender } = render(tree(true));
+    fireEvent.change(screen.getByTestId('integration-input-language'), { target: { value: 'es' } });
+    await screen.findByTestId('ocr-service-ready');
+    const file = new File([new Uint8Array([37, 80, 68, 70])], 'control.pdf', { type: 'application/pdf' });
+    Object.defineProperty(file, 'arrayBuffer', { value: async () => new Uint8Array([37, 80, 68, 70]).buffer });
+    fireEvent.change(screen.getByTestId('ocr-document'), { target: { files: [file] } });
+    await waitFor(() => expect(screen.getAllByTestId('ocr-page')).toHaveLength(2));
+    rerender(tree(false));
+    rerender(tree(true));
+    expect(screen.getAllByTestId('ocr-page')).toHaveLength(2); // reabrir no la descarta
+    fireEvent.change(screen.getByTestId('integration-input-language'), { target: { value: 'pt' } });
+    await waitFor(() => expect(screen.queryAllByTestId('ocr-page')).toHaveLength(0));
+    expect(stored()).toEqual([]);
+  });
 });
