@@ -235,8 +235,19 @@ data=json.load(sys.stdin); norm=lambda s:''.join(s.split()); pages={}
 for fmt,b64 in data['files'].items():
  raw=base64.b64decode(b64)
  if fmt in ('pdf','print'):
-  pdf=PdfReader(io.BytesIO(raw)); pages[fmt]=len(pdf.pages)
-  text='\\n'.join(page.extract_text() or '' for page in pdf.pages)
+  pdf=PdfReader(io.BytesIO(raw)); pages[fmt]=len(pdf.pages); header=norm(data['running_header']); body=[]
+  for number,page in enumerate(pdf.pages,1):
+   # Every page carries the running draft header (and, in the exported PDF, its
+   # page number); strip that page furniture so paragraphs crossing a page
+   # break are still checked whole.
+   page_text=norm(page.extract_text() or '')
+   assert header in page_text,(fmt,'running header',number,page_text[:200])
+   page_text=page_text.replace(header,'',1)
+   if fmt=='pdf':
+    assert page_text.startswith(str(number)),(fmt,'page number',number)
+    page_text=page_text[len(str(number)):]
+   body.append(page_text)
+  text=''.join(body)
  else:
   with zipfile.ZipFile(io.BytesIO(raw)) as document:
    xml=ElementTree.fromstring(document.read('word/document.xml'))
@@ -245,7 +256,7 @@ for fmt,b64 in data['files'].items():
   for expected in [heading]+paragraphs:
    assert norm(expected) in norm(text),(fmt,expected)
 print(json.dumps(pages))
-`], {input: JSON.stringify({sections: calculated.report.sections, files: Object.fromEntries(documents.map(key => [key, files[key].toString('base64')]))}), encoding: 'utf8', windowsHide: true, maxBuffer: 4 * 1024 * 1024});
+`], {input: JSON.stringify({sections: calculated.report.sections, running_header: calculated.report.running_header, files: Object.fromEntries(documents.map(key => [key, files[key].toString('base64')]))}), encoding: 'utf8', windowsHide: true, maxBuffer: 4 * 1024 * 1024});
   assert.equal(check.status, 0, check.stderr || check.error?.message);
   return {formats: Object.keys(files), pages: JSON.parse(check.stdout), sha256: Object.fromEntries(Object.entries(files).map(([key, value]) => [key, digest(value)])), all_report_sections_preserved: true};
 }

@@ -1,5 +1,10 @@
 # Instrucciones de continuidad
 
+## Regla transversal obligatoria: algoritmos y planes en TODAS las urgencias y emergencias
+
+Aplicar íntegramente el **«CONTRATO CLÍNICO GLOBAL, VINCULANTE Y TRANSVERSAL · 09/12/2026»** de `../AGENTS.md`, además de los issues [#207](https://github.com/JuanCopado/Emergency/issues/207) y [#209](https://github.com/JuanCopado/Emergency/issues/209). Los 18 planes iniciales son solo el primer lote, **NO** la cobertura final. Cada cuadro/procedimiento clínico pertinente, actual o futuro, requiere algoritmo visible y detallado, opciones farmacológicas y no farmacológicas verificadas, alternativas/contraindicaciones, vigilancia, escalada, fuente y trazabilidad; separar consulta de referencia de validación de una acción individual. Nunca sustituir un algoritmo por selectores, campos obligatorios o documentos fuente íntegros. Inventariar faltantes; no inventar tratamientos ni declarar cobertura completada sin pruebas específicas.
+
+
 La validación clínica del proyecto corresponde al Dr. Juan Copado Ceballos. Preparar la evidencia y presentar una pregunta SÍ/NO por decisión según `../AGENTS.md`. Farmacia es consultiva.
 
 Aplicar primero `../AGENTS.md` y `../docs/INTERNATIONAL_SCOPE.md` (directriz del propietario, 16/11/2026). Emergency tiene alcance internacional y ampliable. Portugal/Azores/Horta son perfiles de aplicación; no valores por defecto del núcleo. Leer `references/international-context.md` cuando país, producto, centro o recursos afecten a la tarea.

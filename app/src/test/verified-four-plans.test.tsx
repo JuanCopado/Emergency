@@ -67,7 +67,9 @@ describe('four complete initial proposals, source-specific and case-gated',()=>{
   expect(brady({framework:'aha'}).lines.find(l=>l.id==='atropine')?.dose).toBe('1 mg (1000 microgramos) por bolo');
   expect(brady({atropineGiven:'3'}).lines.some(l=>l.id==='atropine')).toBe(false);
   expect(brady({framework:'aha',atropineGiven:'0.5'}).missing.join(' ')).toContain('coherencia');
-  expect(brady({advancedBlock:'yes',atropineGiven:''}).lines.some(l=>l.id==='atropine')).toBe(false);
+  // P1: with high-grade block the atropine line is kept only as an explained NO INDICADO exclusion (never applicable).
+  const blocked=brady({advancedBlock:'yes',atropineGiven:''});
+  expect(blocked.blocks.some(b=>b.exclusion==='NO INDICADO'&&b.targets.includes('atropine'))).toBe(true);
  });
  it('does not add vasoactives to stable bradycardia or the wrong framework and blocks ischaemic isoprenaline',()=>{
   expect(brady({branch:'stable',secondary:'adrenaline'}).lines).toEqual([]);
