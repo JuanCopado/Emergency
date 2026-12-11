@@ -4,6 +4,8 @@
  * 2. El extractor NEWS2 se abstiene ante una cifra seguida de unidad de tiempo («Temperatura de 38 días»).
  * 3. Con «ºC» escrito, el hecho de temperatura registra unit='°C' y unitImplied=null (HC y entrada rápida).
  * 4. La entrada rápida no clasifica «T 38» (T sola sin unidad) como constantes.
+ * 5. (Dictamen sobre 731c9109) Plan clásico desde un documento IMPORTADO (archivo/PDF, workspaceText vacío): control pareado
+ *    archivo/texto; además «T4 libre», «Onda T» y «Temperatura axilar normal» tras «Alergias:» no son alérgenos.
  * Datos sintéticos. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
  */
 import { describe, expect, it } from 'vitest';
@@ -96,5 +98,36 @@ describe('Codex 4 · «T» sin unidad no se clasifica como constantes en la entr
   });
   it.each([['T 38 ºC.', 'T 38 ºC.'], ['Temperatura 38.', 'Temperatura 38.'], ['Tª 37,5.', 'Tª 37,5.']])('control: «%s» sigue en constantes', line => {
     expect(quickItem(`Varón de 52 años.\n${line}`, line)?.section).toBe('vitals');
+  });
+});
+
+describe('Codex 5 · plan clásico: documento importado frente a texto pegado (control pareado)', () => {
+  const fileFacts = (text: string, kind: 'text' | 'pdf' | 'paste', id = 'f1') => episodePlanFacts({ episodeId: 'synthetic-C47-codex-file', sourceRevision: 1,
+    workspaceText: '', integration: upsertDoc(emptyState(), makeDoc({ id, name: 'caso.txt', kind, text, scope: 'current' })),
+    age: '', ageUnit: 'years', therapyWeight: '', allergies: '', meds: '' });
+  const LINES = ['Temperatura de 38 días.', 'Temperatura 38 días.', 'T 38.', 'Temperatura 38,2 ºC.', 'PA 124/76 mmHg.', 'T4 libre 1,2 ng/dL.', 'Onda T negativa en V1-V3.', 'Temperatura axilar normal.'];
+  it.each(LINES.map(line => [line]))('«%s» tras «Alergias:» no llega a alergias del plan (archivo TXT/PDF, pegado y texto)', line => {
+    const text = `Varón de 52 años.\n${ALLERGY}${line}`;
+    for (const kind of ['text', 'pdf', 'paste'] as const) expect(fileFacts(text, kind).allergies).toBe('alergia a penicilina con exantema.');
+    expect(planFacts(text).allergies).toBe('alergia a penicilina con exantema.');
+    const history = buildClinicalHistory(upsertDoc(emptyState(), makeDoc({ id: 'f1', name: 'caso.txt', kind: 'text', text, scope: 'current' })));
+    expect(history.sections.allergies_meds.map(entry => entry.text)).toEqual(['alergia a penicilina con exantema.']);
+    expect(renderHistory(history, { language: 'es' })).toContain(line);
+  });
+  it('la PA importada llega al plan como constante, no como alergia', () => {
+    const facts = fileFacts(`Varón de 52 años.\n${ALLERGY}PA 124/76 mmHg.`, 'text');
+    expect(facts.values.sbp).toBe('124'); expect(facts.values.dbp).toBe('76');
+  });
+  it('control: alérgenos importados tras «Alergias:» siguen en alergias del plan', () => {
+    for (const line of ['Látex.', 'Amoxicilina.', 'Contraste yodado.', 'Paracetamol.']) {
+      const text = `Varón de 52 años.\n${ALLERGY}${line}`;
+      for (const kind of ['text', 'pdf'] as const) expect(fileFacts(text, kind).allergies).toBe(`alergia a penicilina con exantema.\n${line}`);
+      expect(planFacts(text).allergies).toBe(`alergia a penicilina con exantema.\n${line}`);
+    }
+  });
+  it('control: una concentración bajo «Medicación:» sigue en medicación', () => {
+    const text = 'Varón de 52 años.\nMedicación: heparina sódica 5000 UI/mL.\nEnoxaparina 40 mg/0,4 mL.';
+    const history = buildClinicalHistory(upsertDoc(emptyState(), makeDoc({ id: 'f1', name: 'caso.txt', kind: 'text', text, scope: 'current' })));
+    expect(history.sections.allergies_meds.map(entry => entry.text)).toEqual(expect.arrayContaining(['Enoxaparina 40 mg/0,4 mL.']));
   });
 });
