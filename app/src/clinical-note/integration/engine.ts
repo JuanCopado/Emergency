@@ -332,7 +332,10 @@ const VITAL_PATTERNS: { key: string; name: string; re: RegExp; unit: string | nu
   { key: 'hr', name: 'FC', re: /(?<![\p{L}\p{N}])(?:fc|hr|frecuencia cardiaca|pulso)\s*[:=]?\s*(\d{2,3})(?:\s*(lpm|bpm|\/min))?/giu, unit: 'lpm' },
   { key: 'rr', name: 'FR', re: /(?<![\p{L}\p{N}])(?:fr|rr|frecuencia respiratoria)\s*[:=]?\s*(\d{1,2})(?:\s*(rpm|\/min|resp\/min))?/giu, unit: 'rpm' },
   { key: 'spo2', name: 'SpO2', re: /(?<![\p{L}\p{N}])(?:sat(?:uracion)?(?:\s*o2)?|spo2|sato2)\s*[:=]?\s*(\d{2,3})\s*(%)?/giu, unit: '%' },
-  { key: 'temp', name: 'T', re: /(?<![\p{L}\p{N}])(?:t[ªa°º]|temp(?:eratura)?)\s*[:=]?\s*(3\d(?:[.,]\d)?|4[0-3](?:[.,]\d)?)\s*(?:º|°)?\s*c?(?![\p{L}\p{N}])/giu, unit: '°C' },
+  // C47: the measurement site («Temperatura axilar 38,2 ºC») may follow the label; the value and unit are unchanged.
+  { key: 'temp', name: 'T', re: /(?<![\p{L}\p{N}])(?:t[ªa°º]|temp(?:eratura)?)(?:\s+(?:axilar|timpanica|rectal|retal|oral|bucal|sublingual|central|periferica|esofagica|vesical|cutanea|frontal|axillary|tympanic|core))?\s*[:=]?\s*(3\d(?:[.,]\d)?|4[0-3](?:[.,]\d)?)\s*(?:º|°)?\s*c?(?![\p{L}\p{N}])/giu, unit: '°C' },
+  // C47: a bare «T» is a temperature only with a written degree or Celsius unit («T 38,2 ºC»), never a bare number.
+  { key: 'temp', name: 'T', re: /(?<![\p{L}\p{N}])t\s*[:=]?\s*(3\d(?:[.,]\d)?|4[0-3](?:[.,]\d)?)\s*(?:(?:º|°)\s*c?|c)(?![\p{L}\p{N}])/giu, unit: '°C' },
   { key: 'temp', name: 'T', re: /(?<![\p{L}\p{N}])(?:febre|fiebre|fever)\s*(?:de\s+)?(3\d(?:[.,]\d)?|4[0-3](?:[.,]\d)?)\s*(?:º|°)?\s*c(?![\p{L}\p{N}])/giu, unit: '°C' },
   { key: 'pr', name: 'PR', re: /(?<![\p{L}\p{N}])pr\s*[:=]?\s*(\d{2,3})\s*(ms)\b/giu, unit: 'ms' },
   { key: 'qrs', name: 'QRS', re: /(?<![\p{L}\p{N}])qrs\s*[:=]?\s*(\d{2,3})\s*(ms)\b/giu, unit: 'ms' },
@@ -715,7 +718,7 @@ function classifyLine(text: string, narrative = false): { section: Section; gues
   if (narrative && (MED_NEGATED.test(folded) || MED_PAST.test(folded))) return { section: MED_PAST.test(folded) ? 'pmh' : 'meds', guessed: true, free: true };
   if (narrative && EVOLUTION_START.test(folded)) return { section: 'evolution', guessed: true, free: true };
   if (narrative && LAB_CORRECTION.test(folded) && parseLabs(folded, NO_CTX).some(fact => fact.kind === 'lab' || fact.kind === 'gas')) return { section: 'labs', guessed: true };
-  if (narrative && /^(?:peso|weight|ta|pa|fc|fr|sat|spo2|sato2|t[ªa°º]|temp(?:eratura)?|glasgow|gcs)(?![\p{L}\p{N}])/u.test(folded) && parseVitals(folded, NO_CTX).length >= 1) return { section: 'vitals', guessed: true };
+  if (narrative && /^(?:peso|weight|ta|pa|fc|fr|sat|spo2|sato2|t[ªa°º]?|temp(?:eratura)?|glasgow|gcs)(?![\p{L}\p{N}])/u.test(folded) && parseVitals(folded, NO_CTX).length >= 1) return { section: 'vitals', guessed: true };
   const correction = parseCorrection(text);
   if (correction) return { section: correction.kind === 'allergy' ? 'allergies' : 'meds', guessed: true };
   if (parseVitals(folded, NO_CTX).length >= 2) return { section: 'vitals', guessed: true };
@@ -889,7 +892,7 @@ const FREE_MARKERS: [Section, RegExp][] = [
   ['pmh_surgical', /^(?:aq\s*[:.]|iqx\b|iq\s*:|intervenid[oa]s?\s+(?:de|por|em|en)\b|operad[oa]s?\s+(?:de|por|em|en)\b|antecedentes? (?:quirurgicos?|cirurgicos?)\b|cirugias? previas?\b|cirurgias? previas?\b)/],
   ['allergies', /^(?:alerg|namc\b|nkda\b|(?:sin|sem|niega|nega|no|nao)\s+(?:(?:refiere|tiene|presenta|tem|conocen?)\s+)?(?:alerg|reac\w* alergic))/],
   ['meds', /^(?:(?:ultima|last) (?:dosis|dose|toma) (?:de |do |da |of )?[a-z]|(?:en (?:su )?domicilio|em casa|no domicilio|at home)\s+(?:toma|tomaba|tomava|takes|took|was taking)\b|(?:no\s+|nao\s+)?(?:toma|tomaba)\b(?!\s+de\b)|en tratamiento con\b|em tratamento com\b|(?:tratamiento|tto\.?|medicacion|medicacao|terapeutica|tratamento) (?:habitual|cronic[oa]|domiciliari[oa])\b|medicad[oa] com\b|(?:sin|sem) (?:tratamiento|tratamento|medicacion|medicacao)(?: habitual| cronic[oa])?\b|habitualmente toma\b|refiere tomar\b|refere tomar\b)/],
-  ['vitals', /^(?:(?:ta|pa|tas|fc|fr|sat\w*|spo2|sato2|glasgow|gcs)\s*[:=]?\s*[<>]?\s*\d|(?:temp(?:eratura)?|t[ªa°]?)\s*[:=]?\s*(?:3\d|4[0-2])(?:[.,]\d)?\s*(?:º|°|ºc|°c|c)?(?![\d/]))/],
+  ['vitals', /^(?:(?:ta|pa|tas|fc|fr|sat\w*|spo2|sato2|glasgow|gcs)\s*[:=]?\s*[<>]?\s*\d|(?:temp(?:eratura)?|t[ªa°]?)(?:\s+(?:axilar|timpanica|rectal|retal|oral|bucal|sublingual|central|periferica|esofagica|vesical|cutanea|frontal|axillary|tympanic|core))?\s*[:=]?\s*(?:3\d|4[0-2])(?:[.,]\d)?\s*(?:º|°|ºc|°c|c)?(?![\d/]))/],
   ['exam', /^(?:a la exploracion\b|ao exame\b|exploracion(?: fisica)?\b|exame (?:fisico|objetivo|objectivo)\b|ef\s*[:.]|eo\s*[:.]|consciente\b|lucid[oa]\b|orientad[oa]\b|desorientad[oa]\b|ac\s*[:.]|acp\s*[:.]|auscultacion\b|auscultacao\b|ap\s*:?\s*(?:mvc|mv\b|murmullo|crepitantes|roncus|sibilancias)|abdomen\s*(?::|blando|depresible|globuloso|distendido|doloroso|no doloroso)|mmii\b|eeii\b|murmullo vesicular\b|eupneic|taquipneic|normocoloread|normohidratad|bien perfundid|bem perfundid|afebril\b|apiretic)/],
   ['ecg', /^(?:ecg|ekg|electrocardiograma|eletrocardiograma)\b/],
   ['radiology', /^(?:rx\b|radiografia\b|tc\b|tac\b|angio-?tc\b|angio-?tac\b|tomografia\b|rm\b|rmn\b|resonancia\b|ressonancia\b|ct\b|ctpa\b|cta\b|mri\b|(?:chest )?x-?ray\b)/],
