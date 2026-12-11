@@ -639,6 +639,15 @@ function startsQuickHistory(text: string): boolean {
     || NOW_NARRATIVE.test(literal) || /^(?:antecedente(?: de)?|episodios previos de)\b/.test(literal)
     || EPISODE_PNEUMONIA.test(literal);
 }
+/** C47 «PA tras Alergias»: a line that OPENS with a measured vital sign (label + value of VITAL_PATTERNS, e.g.
+ *  «PA 124/76 mmHg.», «FC 88 lpm», «Temperatura 38,2 ºC») is never an allergen or a drug. Positive evidence only: a line
+ *  without a measured value at its start (any allergen name) keeps its section. */
+const VITAL_LINE_STARTS = VITAL_PATTERNS.filter(p => !['st', 'pr', 'qrs', 'qtc'].includes(p.key))
+  .map(p => new RegExp(`^[\\s\\-•*·>]*(?:${p.re.source})`, 'iu'));
+function startsVitalMeasurement(text: string): boolean {
+  const literal = foldPos(text);
+  return VITAL_LINE_STARTS.some(re => re.test(literal));
+}
 const ECG_NARRATIVE = /^(?:ecg|ekg|electrocardiograma)\b/;
 /**
  * HC-LIBRE (issue #208): sentences of free text written WITHOUT headings. Lexical cues only (es/pt/en), applied to
@@ -1294,7 +1303,7 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
     }
     if (section === 'unassigned' && defaultSection) { section = defaultSection; guessed = true; }
     if (narrative && section === 'unassigned') { placeSentences(from, to); return; }
-    if (quickPaste && (section === 'meds' || section === 'allergies') && startsQuickHistory(lineText)) {
+    if (quickPaste && (section === 'meds' || section === 'allergies') && (startsQuickHistory(lineText) || startsVitalMeasurement(lineText))) {
       pushHeadless(from, to);
       return;
     }
