@@ -594,7 +594,7 @@ function splitOutside(text: string, delimiter: RegExp): [number, number][] {
     const char = text[i];
     if (char === '(') depth += 1; else if (char === ')') depth = Math.max(0, depth - 1);
     // C47: a decimal comma («Calcio 9,1 mg/dL») never separates two entries; the literal is kept whole.
-    else if (depth === 0 && delimiter.test(char ?? '') && !(char === ',' && /\d/.test(text[i - 1] ?? '') && /\d/.test(text[i + 1] ?? ''))) {
+    else if (depth === 0 && delimiter.test(text.charAt(i)) && !(char === ',' && /\d/.test(text.charAt(i - 1)) && /\d/.test(text.charAt(i + 1)))) {
       pieces.push([from, i]); from = i + 1;
     }
   }
