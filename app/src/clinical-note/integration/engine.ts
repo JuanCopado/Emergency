@@ -630,10 +630,14 @@ function quickNarrativeSection(text: string): 'hpi' | 'pmh' | null {
   return destination === 'chief' ? 'hpi' : destination === 'hpi' || destination === 'pmh' ? destination : null;
 }
 
+/** C47 «NAC LID.»: a sentence that opens with a pneumonia diagnosis (the word itself, or NAC/NAV with a lobar site) is
+ *  never an allergen; bare «NAC» stays where it is (it can name acetylcysteine). Positive evidence only. */
+const EPISODE_PNEUMONIA = /^(?:(?:bronco)?(?:neumonia|pneumonia)s?\b|(?:nac|nacc|nav)\b[^.;]{0,40}?\b(?:lid|lii|lsd|lsi|lm|lingula|lobul\w*|lobar|basal(?:es)?|bibasal|bilateral)\b)/;
 function startsQuickHistory(text: string): boolean {
   const literal = fold(text);
   return QUICK_PRESENT_NARRATIVE.test(literal) || QUICK_NEGATED_SYMPTOM.test(literal)
-    || NOW_NARRATIVE.test(literal) || /^(?:antecedente(?: de)?|episodios previos de)\b/.test(literal);
+    || NOW_NARRATIVE.test(literal) || /^(?:antecedente(?: de)?|episodios previos de)\b/.test(literal)
+    || EPISODE_PNEUMONIA.test(literal);
 }
 const ECG_NARRATIVE = /^(?:ecg|ekg|electrocardiograma)\b/;
 /**
