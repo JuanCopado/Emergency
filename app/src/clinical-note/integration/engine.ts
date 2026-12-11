@@ -659,12 +659,13 @@ function startsVitalMeasurement(text: string): boolean {
 }
 /** C47 (Codex CHANGES_REQUIRED, 731c9109): after «Alergias:», a line that opens with a finding that names no allergen is
  *  classified by sentence too. Positive evidence only: the temperature word itself («Temperatura axilar normal.»), an ECG
- *  wave or interval («Onda T negativa…») or a laboratory concentration («T4 libre 1,2 ng/dL»). Any other line keeps its
- *  section. Allergy section only, so a medication concentration under medication is never moved. */
+ *  wave or interval («Onda T negativa…») or a thyroid laboratory result written alone («T4 libre 1,2 ng/dL.»). A drug with
+ *  a concentration («Morfina 10 mg/mL: anafilaxia.») is never matched, and any other line keeps its section. Allergy
+ *  section only, so nothing under medication is moved. */
 const NON_ALLERGEN_STARTS = [
   /^[\s\-•*·>]*(?:temp(?:eratura)?|t[ª°º])\.?(?![\p{L}\p{N}])/u,
   /^[\s\-•*·>]*(?:ondas?|segmento|intervalo|complejos?)\s+(?:t|p|q|u|st|pr|qt|qtc|qrs|delta)(?![\p{L}\p{N}])/u,
-  /^[\s\-•*·>]*[\p{L}\p{N}]{1,8}(?:\s+(?:libre|total|libres))?\s*[:=]?\s*\d+(?:[.,]\d+)?\s*(?:ng|pg|µg|ug|mg|g|mmol|µmol|umol|nmol|pmol|meq)\s*\/\s*(?:dl|l|ml)(?![\p{L}])/u,
+  /^[\s\-•*·>]*(?:t3|t4|tsh)(?:\s+(?:libre|total))?\s*[:=]?\s*\d+(?:[.,]\d+)?\s*(?:ng|pg|µg|ug|mu|mui|µui|uui|pmol|nmol)\s*\/\s*(?:dl|l|ml)\s*[.;]?\s*$/u,
 ];
 function leavesAllergySection(section: Section, text: string): boolean {
   if (section !== 'meds' && section !== 'allergies') return false;
