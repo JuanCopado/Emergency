@@ -333,10 +333,10 @@ const VITAL_PATTERNS: { key: string; name: string; re: RegExp; unit: string | nu
   { key: 'rr', name: 'FR', re: /(?<![\p{L}\p{N}])(?:fr|rr|frecuencia respiratoria)\s*[:=]?\s*(\d{1,2})(?:\s*(rpm|\/min|resp\/min))?/giu, unit: 'rpm' },
   { key: 'spo2', name: 'SpO2', re: /(?<![\p{L}\p{N}])(?:sat(?:uracion)?(?:\s*o2)?|spo2|sato2)\s*[:=]?\s*(\d{2,3})\s*(%)?/giu, unit: '%' },
   // C47: the measurement site («Temperatura axilar 38,2 ºC») may follow the label; the value and unit are unchanged.
-  { key: 'temp', name: 'T', re: /(?<![\p{L}\p{N}])(?:t[ªa°º]|temp(?:eratura)?)(?:\s+(?:axilar|timpanica|rectal|retal|oral|bucal|sublingual|central|periferica|esofagica|vesical|cutanea|frontal|axillary|tympanic|core))?\s*[:=]?\s*(3\d(?:[.,]\d)?|4[0-3](?:[.,]\d)?)\s*(?:º|°)?\s*c?(?![\p{L}\p{N}])/giu, unit: '°C' },
+  { key: 'temp', name: 'T', re: /(?<![\p{L}\p{N}])(?:t[ªa°º]|temp(?:eratura)?)(?:\s+(?:axilar|timpanica|rectal|retal|oral|bucal|sublingual|central|periferica|esofagica|vesical|cutanea|frontal|axillary|tympanic|core))?\s*[:=]?\s*(3\d(?:[.,]\d)?|4[0-3](?:[.,]\d)?)\s*((?:º|°)\s*c?|c)?(?![\p{L}\p{N}])(?![.,]\d)(?!\s*(?:d[ií]as?|d|horas?|h|hs|hrs?|semanas?|sem|mes(?:es)?|a[ñn]os?|minutos?|min|segundos?|seg|days?|hours?|weeks?|months?|years?)(?![\p{L}]))/giu, unit: '°C' },
   // C47: a bare «T» is a temperature only with a written degree or Celsius unit («T 38,2 ºC»), never a bare number.
-  { key: 'temp', name: 'T', re: /(?<![\p{L}\p{N}])t\s*[:=]?\s*(3\d(?:[.,]\d)?|4[0-3](?:[.,]\d)?)\s*(?:(?:º|°)\s*c?|c)(?![\p{L}\p{N}])/giu, unit: '°C' },
-  { key: 'temp', name: 'T', re: /(?<![\p{L}\p{N}])(?:febre|fiebre|fever)\s*(?:de\s+)?(3\d(?:[.,]\d)?|4[0-3](?:[.,]\d)?)\s*(?:º|°)?\s*c(?![\p{L}\p{N}])/giu, unit: '°C' },
+  { key: 'temp', name: 'T', re: /(?<![\p{L}\p{N}])t\s*[:=]?\s*(3\d(?:[.,]\d)?|4[0-3](?:[.,]\d)?)\s*((?:º|°)\s*c?|c)(?![\p{L}\p{N}])/giu, unit: '°C' },
+  { key: 'temp', name: 'T', re: /(?<![\p{L}\p{N}])(?:febre|fiebre|fever)\s*(?:de\s+)?(3\d(?:[.,]\d)?|4[0-3](?:[.,]\d)?)\s*((?:º|°)?\s*c)(?![\p{L}\p{N}])/giu, unit: '°C' },
   { key: 'pr', name: 'PR', re: /(?<![\p{L}\p{N}])pr\s*[:=]?\s*(\d{2,3})\s*(ms)\b/giu, unit: 'ms' },
   { key: 'qrs', name: 'QRS', re: /(?<![\p{L}\p{N}])qrs\s*[:=]?\s*(\d{2,3})\s*(ms)\b/giu, unit: 'ms' },
   { key: 'qtc', name: 'QTc', re: /(?<![\p{L}\p{N}])qtc(?:\s*\(\s*[\p{L}]+\s*\))?\s*[:=]?\s*(\d{3})\s*(ms)\b/giu, unit: 'ms' },
@@ -371,7 +371,9 @@ function parseVitals(folded: string, ctx: Ctx): Fact[] {
         continue;
       }
       const value = pattern.key === 'bp' ? `${match[1]}/${match[2]}` : (match[1] ?? '');
-      const unitRaw = pattern.key === 'bp' ? match[3] : pattern.key === 'temp' ? undefined : match[2];
+      // C47 (Codex CHANGES_REQUIRED): the temperature patterns capture the unit as written (group 2), so «38,2 ºC» is
+      // recorded with unit °C and no implied unit; «38,2» alone keeps unit null and the implied °C.
+      const unitRaw = pattern.key === 'bp' ? match[3] : match[2];
       const written = writtenUnit(pattern.key, unitRaw);
       // Only imply mmHg at a measurement boundary. Preserve an uncertain suffix in the literal.
       const tail = pattern.key === 'bp' && !written ? folded.slice(match.index! + match[0].length).trimStart() : '';
@@ -647,9 +649,29 @@ function startsQuickHistory(text: string): boolean {
  *  without a measured value at its start (any allergen name) keeps its section. */
 const VITAL_LINE_STARTS = VITAL_PATTERNS.filter(p => !['st', 'pr', 'qrs', 'qtc'].includes(p.key))
   .map(p => new RegExp(`^[\\s\\-•*·>]*(?:${p.re.source})`, 'iu'));
+/** C47 (Codex CHANGES_REQUIRED): a line that opens with a temperature label followed by a number («Temperatura de 38 días.»,
+ *  «T 38.») is not an allergen or a drug either, even when the number is not a measured temperature: it leaves the
+ *  allergy/medication section and is classified by sentence (it stays as text that requires classification). */
+const TEMP_LABEL_NUMBER_START = /^[\s\-•*·>]*(?:(?:temp(?:eratura)?|t[ª°º])\.?(?:\s+\p{L}+)?\s*[:=]?\s*|t\s*[:=]\s*|t\s+)(?:de\s+)?\d/u;
 function startsVitalMeasurement(text: string): boolean {
   const literal = foldPos(text);
-  return VITAL_LINE_STARTS.some(re => re.test(literal));
+  return VITAL_LINE_STARTS.some(re => re.test(literal)) || TEMP_LABEL_NUMBER_START.test(literal);
+}
+/** C47 (Codex CHANGES_REQUIRED, 731c9109): after «Alergias:», a line that opens with a finding that names no allergen is
+ *  classified by sentence too. Positive evidence only: the temperature word itself («Temperatura axilar normal.»), an ECG
+ *  wave or interval («Onda T negativa…») or a thyroid laboratory result written alone («T4 libre 1,2 ng/dL.»). A drug with
+ *  a concentration («Morfina 10 mg/mL: anafilaxia.») is never matched, and any other line keeps its section. Allergy
+ *  section only, so nothing under medication is moved. */
+const NON_ALLERGEN_STARTS = [
+  /^[\s\-•*·>]*(?:temp(?:eratura)?|t[ª°º])\.?(?![\p{L}\p{N}])/u,
+  /^[\s\-•*·>]*(?:ondas?|segmento|intervalo|complejos?)\s+(?:t|p|q|u|st|pr|qt|qtc|qrs|delta)(?![\p{L}\p{N}])/u,
+  /^[\s\-•*·>]*(?:t3|t4|tsh)(?:\s+(?:libre|total))?\s*[:=]?\s*\d+(?:[.,]\d+)?\s*(?:ng|pg|µg|ug|mu|mui|µui|uui|pmol|nmol)\s*\/\s*(?:dl|l|ml)\s*[.;]?\s*$/u,
+];
+function leavesAllergySection(section: Section, text: string): boolean {
+  if (section !== 'meds' && section !== 'allergies') return false;
+  if (startsVitalMeasurement(text)) return true;
+  const literal = foldPos(text);
+  return section === 'allergies' && NON_ALLERGEN_STARTS.some(re => re.test(literal));
 }
 const ECG_NARRATIVE = /^(?:ecg|ekg|electrocardiograma)\b/;
 /**
@@ -892,7 +914,7 @@ const FREE_MARKERS: [Section, RegExp][] = [
   ['pmh_surgical', /^(?:aq\s*[:.]|iqx\b|iq\s*:|intervenid[oa]s?\s+(?:de|por|em|en)\b|operad[oa]s?\s+(?:de|por|em|en)\b|antecedentes? (?:quirurgicos?|cirurgicos?)\b|cirugias? previas?\b|cirurgias? previas?\b)/],
   ['allergies', /^(?:alerg|namc\b|nkda\b|(?:sin|sem|niega|nega|no|nao)\s+(?:(?:refiere|tiene|presenta|tem|conocen?)\s+)?(?:alerg|reac\w* alergic))/],
   ['meds', /^(?:(?:ultima|last) (?:dosis|dose|toma) (?:de |do |da |of )?[a-z]|(?:en (?:su )?domicilio|em casa|no domicilio|at home)\s+(?:toma|tomaba|tomava|takes|took|was taking)\b|(?:no\s+|nao\s+)?(?:toma|tomaba)\b(?!\s+de\b)|en tratamiento con\b|em tratamento com\b|(?:tratamiento|tto\.?|medicacion|medicacao|terapeutica|tratamento) (?:habitual|cronic[oa]|domiciliari[oa])\b|medicad[oa] com\b|(?:sin|sem) (?:tratamiento|tratamento|medicacion|medicacao)(?: habitual| cronic[oa])?\b|habitualmente toma\b|refiere tomar\b|refere tomar\b)/],
-  ['vitals', /^(?:(?:ta|pa|tas|fc|fr|sat\w*|spo2|sato2|glasgow|gcs)\s*[:=]?\s*[<>]?\s*\d|(?:temp(?:eratura)?|t[ªa°]?)(?:\s+(?:axilar|timpanica|rectal|retal|oral|bucal|sublingual|central|periferica|esofagica|vesical|cutanea|frontal|axillary|tympanic|core))?\s*[:=]?\s*(?:3\d|4[0-2])(?:[.,]\d)?\s*(?:º|°|ºc|°c|c)?(?![\d/]))/],
+  ['vitals', /^(?:(?:ta|pa|tas|fc|fr|sat\w*|spo2|sato2|glasgow|gcs)\s*[:=]?\s*[<>]?\s*\d|(?:(?:temp(?:eratura)?|t[ªa°])(?:\s+(?:axilar|timpanica|rectal|retal|oral|bucal|sublingual|central|periferica|esofagica|vesical|cutanea|frontal|axillary|tympanic|core))?\s*[:=]?\s*(?:3\d|4[0-2])(?:[.,]\d)?\s*(?:º|°|ºc|°c|c)?|t\s*[:=]?\s*(?:3\d|4[0-2])(?:[.,]\d)?\s*(?:(?:º|°)\s*c?|c))(?![\d/])(?![.,]\d)(?!\s*(?:dias?|d|horas?|h|hs|hrs?|semanas?|sem|mes(?:es)?|anos?|minutos?|min|segundos?|seg|days?|hours?|weeks?|months?|years?)(?![a-z])))/],
   ['exam', /^(?:a la exploracion\b|ao exame\b|exploracion(?: fisica)?\b|exame (?:fisico|objetivo|objectivo)\b|ef\s*[:.]|eo\s*[:.]|consciente\b|lucid[oa]\b|orientad[oa]\b|desorientad[oa]\b|ac\s*[:.]|acp\s*[:.]|auscultacion\b|auscultacao\b|ap\s*:?\s*(?:mvc|mv\b|murmullo|crepitantes|roncus|sibilancias)|abdomen\s*(?::|blando|depresible|globuloso|distendido|doloroso|no doloroso)|mmii\b|eeii\b|murmullo vesicular\b|eupneic|taquipneic|normocoloread|normohidratad|bien perfundid|bem perfundid|afebril\b|apiretic)/],
   ['ecg', /^(?:ecg|ekg|electrocardiograma|eletrocardiograma)\b/],
   ['radiology', /^(?:rx\b|radiografia\b|tc\b|tac\b|angio-?tc\b|angio-?tac\b|tomografia\b|rm\b|rmn\b|resonancia\b|ressonancia\b|ct\b|ctpa\b|cta\b|mri\b|(?:chest )?x-?ray\b)/],
@@ -1306,15 +1328,22 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
     }
     if (section === 'unassigned' && defaultSection) { section = defaultSection; guessed = true; }
     if (narrative && section === 'unassigned') { placeSentences(from, to); return; }
-    if (quickPaste && (section === 'meds' || section === 'allergies') && (startsQuickHistory(lineText) || startsVitalMeasurement(lineText))) {
+    if (quickPaste && (section === 'meds' || section === 'allergies') && (startsQuickHistory(lineText) || leavesAllergySection(section, lineText))) {
       pushHeadless(from, to);
       return;
     }
     // C47 «PA tras Alergias», recorrido principal de HC (narrative): la misma evidencia positiva —la línea ABRE con etiqueta y valor
     // medido— la clasifica por frases en lugar de heredar alergias/medicación. La procedencia es el mismo rango literal.
-    if (narrative && (section === 'meds' || section === 'allergies') && startsVitalMeasurement(lineText)) {
+    if (narrative && leavesAllergySection(section, lineText)) {
       flushParagraph();
       placeSentences(from, to);
+      return;
+    }
+    // C47 (Codex CHANGES_REQUIRED, 731c9109): the same evidence for an imported document (file/PDF/dictation, neither quick
+    // paste nor narrative), which feeds the classic plan: the line is classified by sentence instead of inheriting allergies.
+    if (!quickPaste && !narrative && leavesAllergySection(section, lineText)) {
+      flushParagraph();
+      pushHeadless(from, to);
       return;
     }
     if (section === 'unassigned' || (quickPaste && guessed && defaultSection === null)) {

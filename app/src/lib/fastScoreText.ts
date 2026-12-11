@@ -48,7 +48,8 @@ const SPO2 = labelled('spo2|sao2|sat o2|o2 sat|saturacion(?: de)?(?: oxigeno| o2
 const BP_LABEL = labelled('ta|pa|tension arterial|presion arterial|blood pressure|bp|pressao arterial|血压', String.raw`(\d{2,3})\s*/\s*(\d{2,3})(?![\d/])`);
 const BP_UNIT = String.raw`(?<![\d/.,])(\d{2,3})\s*/\s*(\d{2,3})\s*mmhg`;
 const SBP = labelled('tas|pas|sbp|sistolica|systolic|收缩压', String.raw`(\d{2,3})(?![\d/])`);
-const TEMP_LABEL = labelled('temperatura|temp|temperature|体温', String.raw`(\d{2,3}(?:[.,]\d)?)\s*(?:°|º|o)?\s*([cf])?(?![\p{L}\p{N}])`);
+// C47 (Codex CHANGES_REQUIRED): a number followed by a time unit («Temperatura de 38 días») is a duration, never a temperature.
+const TEMP_LABEL = labelled('temperatura|temp|temperature|体温', String.raw`(\d{2,3}(?:[.,]\d)?)\s*(?:°|º|o)?\s*([cf])?(?![\p{L}\p{N}])(?![.,]\d)(?!\s*(?:dias?|d|horas?|h|hs|hrs?|semanas?|sem|mes(?:es)?|anos?|minutos?|min|segundos?|seg|days?|hours?|weeks?|months?|years?)(?![\p{L}]))`);
 const TEMP_UNIT = String.raw`(?<![\d/.,])(\d{2,3}(?:[.,]\d)?)\s*(?:°|º|o)\s*([cf])(?![\p{L}])`;
 export const AGE = String.raw`(?<![\p{L}\p{N}])(?<![\p{N}][.,])(\d{1,3})[\s-]*(?:anos|ano|years?|yrs?|岁)(?![\p{L}])|(?<![\p{L}\p{N}])(?<![\p{N}][.,])(\d{1,3})\s*(?:y/o|yo)(?![\p{L}])`;
 const UREA = labelled('urea|ureia|尿素|bun|nitrogeno ureico', String.raw`(\d+(?:[.,]\d+)?)\s*(mmol/l|mmol|mg/dl)?`);
