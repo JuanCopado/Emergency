@@ -328,7 +328,7 @@ const DATE_TOKEN = '(\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4})';
 const COLLECTION_TOKEN = '(?:extraccion|extracao|colheita|colecta|sampled|collected|recogida)';
 type Ctx = { date: string | null; time: string | null; lang?: string | null };
 const VITAL_PATTERNS: { key: string; name: string; re: RegExp; unit: string | null }[] = [
-  { key: 'bp', name: 'TA', re: /(?<![\p{L}\p{N}])(?:ta|pa|tas?|bp)\s*[:=]?\s*(\d{2,3})\s*\/\s*(\d{2,3})(?!\d)(?:\s*(mmhg|kpa|hpa|mpa|pa|cmh2o|mmh2o|mbar|bar|psi)(?![\p{L}\p{N}/]))?/giu, unit: 'mmHg' },
+  { key: 'bp', name: 'TA', re: /(?<![\p{L}\p{N}])(?:t\.a\.?|p\.a\.?|ta|pa|tas?|bp)\s*[:=]?\s*(\d{2,3})\s*\/\s*(\d{2,3})(?!\d)(?:\s*(mmhg|kpa|hpa|mpa|pa|cmh2o|mmh2o|mbar|bar|psi)(?![\p{L}\p{N}/]))?/giu, unit: 'mmHg' },
   { key: 'hr', name: 'FC', re: /(?<![\p{L}\p{N}])(?:fc|hr|frecuencia cardiaca|pulso)\s*[:=]?\s*(\d{2,3})(?:\s*(lpm|bpm|\/min))?/giu, unit: 'lpm' },
   { key: 'rr', name: 'FR', re: /(?<![\p{L}\p{N}])(?:fr|rr|frecuencia respiratoria)\s*[:=]?\s*(\d{1,2})(?:\s*(rpm|\/min|resp\/min))?/giu, unit: 'rpm' },
   { key: 'spo2', name: 'SpO2', re: /(?<![\p{L}\p{N}])(?:sat(?:uracion)?(?:\s*o2)?|spo2|sato2)\s*[:=]?\s*(\d{2,3})\s*(%)?/giu, unit: '%' },
@@ -593,7 +593,10 @@ function splitOutside(text: string, delimiter: RegExp): [number, number][] {
   for (let i = 0; i < text.length; i += 1) {
     const char = text[i];
     if (char === '(') depth += 1; else if (char === ')') depth = Math.max(0, depth - 1);
-    else if (depth === 0 && delimiter.test(char ?? '')) { pieces.push([from, i]); from = i + 1; }
+    // C47: a decimal comma («Calcio 9,1 mg/dL») never separates two entries; the literal is kept whole.
+    else if (depth === 0 && delimiter.test(char ?? '') && !(char === ',' && /\d/.test(text[i - 1] ?? '') && /\d/.test(text[i + 1] ?? ''))) {
+      pieces.push([from, i]); from = i + 1;
+    }
   }
   pieces.push([from, text.length]);
   return pieces;
@@ -606,10 +609,11 @@ function trimRange(text: string, from: number, to: number): [number, number] | n
   while (b > a && /\s/u.test(text.charAt(b - 1))) b -= 1;
   return b > a ? [a, b] : null;
 }
-/** Sentences of a free-text line (a full stop followed by a capital or digit; decimals and "7.o" are not boundaries). */
+/** Sentences of a free-text line (a full stop followed by a capital or digit; decimals and "7.o" are not boundaries). C47: the
+ *  dot of an abbreviated label before its value («T. 38,2 ºC», «T.A. 124/76 mmHg», «P.A. 124/76») is not a boundary either. */
 function sentenceRanges(text: string, from: number, to: number): [number, number][] {
   const slice = text.slice(from, to); const out: [number, number][] = []; let start = 0;
-  for (const match of slice.matchAll(/(?<=[\p{L}\p{N}%)\]])\.\s+(?=[\p{Lu}¿¡]|(?<!(?<![\p{L}\p{N}])[Tt]\.\s+)\d)/gu)) {
+  for (const match of slice.matchAll(/(?<=[\p{L}\p{N}%)\]])\.\s+(?=[\p{Lu}¿¡]|(?<!(?<![\p{L}\p{N}])(?:[Tt]|[TtPp]\.[Aa])\.\s+)\d)/gu)) {
     out.push([start, (match.index ?? 0) + 1]); start = (match.index ?? 0) + match[0].length;
   }
   out.push([start, slice.length]);
@@ -666,6 +670,12 @@ const NON_ALLERGEN_STARTS = [
   /^[\s\-•*·>]*(?:temp(?:eratura)?|t[ª°º])\.?(?![\p{L}\p{N}])/u,
   /^[\s\-•*·>]*(?:ondas?|segmento|intervalo|complejos?)\s+(?:t|p|q|u|st|pr|qt|qtc|qrs|delta)(?![\p{L}\p{N}])/u,
   /^[\s\-•*·>]*(?:t3|t4|tsh)(?:\s+(?:libre|total))?\s*[:=]?\s*\d+(?:[.,]\d+)?\s*(?:ng|pg|µg|ug|mu|mui|µui|uui|pmol|nmol)\s*\/\s*(?:dl|l|ml)\s*[.;]?\s*$/u,
+  // C47 residual: an ECG finding named by its change («Inversión de onda T.», «Elevación del ST en V2-V4.»).
+  /^[\s\-•*·>]*(?:inversion|elevacion|ascenso|descenso|depresion|aplanamiento|infradesnivel\p{L}*|supradesnivel\p{L}*)\s+(?:del?\s+)?(?:(?:la|las|los)\s+)?(?:ondas?\s+(?:t|p|q|u)|segmento\s+st|st)(?![\p{L}\p{N}])/u,
+  // C47 residual: a laboratory result written alone, for a closed list of laboratory-only analytes (never a medicinal
+  // product: calcium, magnesium, phosphate, iron, albumin, fibrinogen and every drug keep their section), with value and
+  // laboratory unit and nothing after it (no reaction).
+  /^[\s\-•*·>]*(?:ferritina|ldh|lactato deshidrogenasa|cpk|ck(?:-?mb)?|creatin(?:a|in)?\s*-?\s*(?:quinasa|cinasa|kinasa)|ggt|gamma\s*-?\s*gt|fosfatasa alcalina|amilasa|lipasa|vsg|hba1c|hemoglobina (?:glicada|glicosilada)|acido urico|colesterol(?:\s+(?:total|hdl|ldl))?|hdl|ldl|trigliceridos|proteinas totales|mioglobina|bilirrubina directa|osmolalidad(?:\s+plasmatica)?|amonio)\s*[:=]?\s*\d+(?:[.,]\d+)?\s*(?:(?:mg|g|µg|ug|ng|pg|mmol|µmol|umol|nmol|meq|u|ui|mu|mui)\s*\/\s*(?:dl|l|ml)|%|mm\s*\/\s*h|mosm\s*\/\s*kg)\s*[.;]?\s*$/u,
 ];
 function leavesAllergySection(section: Section, text: string): boolean {
   if (section !== 'meds' && section !== 'allergies') return false;
@@ -740,7 +750,7 @@ function classifyLine(text: string, narrative = false): { section: Section; gues
   if (narrative && (MED_NEGATED.test(folded) || MED_PAST.test(folded))) return { section: MED_PAST.test(folded) ? 'pmh' : 'meds', guessed: true, free: true };
   if (narrative && EVOLUTION_START.test(folded)) return { section: 'evolution', guessed: true, free: true };
   if (narrative && LAB_CORRECTION.test(folded) && parseLabs(folded, NO_CTX).some(fact => fact.kind === 'lab' || fact.kind === 'gas')) return { section: 'labs', guessed: true };
-  if (narrative && /^(?:peso|weight|ta|pa|fc|fr|sat|spo2|sato2|t[ªa°º]?|temp(?:eratura)?|glasgow|gcs)(?![\p{L}\p{N}])/u.test(folded) && parseVitals(folded, NO_CTX).length >= 1) return { section: 'vitals', guessed: true };
+  if (narrative && /^(?:peso|weight|t\.a\.?|p\.a\.?|ta|pa|fc|fr|sat|spo2|sato2|t[ªa°º]?|temp(?:eratura)?|glasgow|gcs)(?![\p{L}\p{N}])/u.test(folded) && parseVitals(folded, NO_CTX).length >= 1) return { section: 'vitals', guessed: true };
   const correction = parseCorrection(text);
   if (correction) return { section: correction.kind === 'allergy' ? 'allergies' : 'meds', guessed: true };
   if (parseVitals(folded, NO_CTX).length >= 2) return { section: 'vitals', guessed: true };
@@ -914,7 +924,7 @@ const FREE_MARKERS: [Section, RegExp][] = [
   ['pmh_surgical', /^(?:aq\s*[:.]|iqx\b|iq\s*:|intervenid[oa]s?\s+(?:de|por|em|en)\b|operad[oa]s?\s+(?:de|por|em|en)\b|antecedentes? (?:quirurgicos?|cirurgicos?)\b|cirugias? previas?\b|cirurgias? previas?\b)/],
   ['allergies', /^(?:alerg|namc\b|nkda\b|(?:sin|sem|niega|nega|no|nao)\s+(?:(?:refiere|tiene|presenta|tem|conocen?)\s+)?(?:alerg|reac\w* alergic))/],
   ['meds', /^(?:(?:ultima|last) (?:dosis|dose|toma) (?:de |do |da |of )?[a-z]|(?:en (?:su )?domicilio|em casa|no domicilio|at home)\s+(?:toma|tomaba|tomava|takes|took|was taking)\b|(?:no\s+|nao\s+)?(?:toma|tomaba)\b(?!\s+de\b)|en tratamiento con\b|em tratamento com\b|(?:tratamiento|tto\.?|medicacion|medicacao|terapeutica|tratamento) (?:habitual|cronic[oa]|domiciliari[oa])\b|medicad[oa] com\b|(?:sin|sem) (?:tratamiento|tratamento|medicacion|medicacao)(?: habitual| cronic[oa])?\b|habitualmente toma\b|refiere tomar\b|refere tomar\b)/],
-  ['vitals', /^(?:(?:ta|pa|tas|fc|fr|sat\w*|spo2|sato2|glasgow|gcs)\s*[:=]?\s*[<>]?\s*\d|(?:(?:temp(?:eratura)?|t[ªa°]|t\.(?=(?:\s+(?:axilar|timpanica|rectal|retal|oral|bucal|sublingual|central|periferica|esofagica|vesical|cutanea|frontal|axillary|tympanic|core))))(?:\s+(?:axilar|timpanica|rectal|retal|oral|bucal|sublingual|central|periferica|esofagica|vesical|cutanea|frontal|axillary|tympanic|core))?\s*[:=]?\s*(?:3\d|4[0-2])(?:[.,]\d)?\s*(?:º|°|ºc|°c|c)?|t\.?\s*[:=]?\s*(?:3\d|4[0-2])(?:[.,]\d)?\s*(?:(?:º|°)\s*c?|c))(?![\d/])(?![.,]\d)(?!\s*(?:dias?|d|horas?|h|hs|hrs?|semanas?|sem|mes(?:es)?|anos?|minutos?|min|segundos?|seg|days?|hours?|weeks?|months?|years?)(?![a-z])))/],
+  ['vitals', /^(?:(?:t\.a\.?|p\.a\.?|ta|pa|tas|fc|fr|sat\w*|spo2|sato2|glasgow|gcs)\s*[:=]?\s*[<>]?\s*\d|(?:(?:temp(?:eratura)?|t[ªa°]|t\.(?=(?:\s+(?:axilar|timpanica|rectal|retal|oral|bucal|sublingual|central|periferica|esofagica|vesical|cutanea|frontal|axillary|tympanic|core))))(?:\s+(?:axilar|timpanica|rectal|retal|oral|bucal|sublingual|central|periferica|esofagica|vesical|cutanea|frontal|axillary|tympanic|core))?\s*[:=]?\s*(?:3\d|4[0-2])(?:[.,]\d)?\s*(?:º|°|ºc|°c|c)?|t\.?\s*[:=]?\s*(?:3\d|4[0-2])(?:[.,]\d)?\s*(?:(?:º|°)\s*c?|c))(?![\d/])(?![.,]\d)(?!\s*(?:dias?|d|horas?|h|hs|hrs?|semanas?|sem|mes(?:es)?|anos?|minutos?|min|segundos?|seg|days?|hours?|weeks?|months?|years?)(?![a-z])))/],
   ['exam', /^(?:a la exploracion\b|ao exame\b|exploracion(?: fisica)?\b|exame (?:fisico|objetivo|objectivo)\b|ef\s*[:.]|eo\s*[:.]|consciente\b|lucid[oa]\b|orientad[oa]\b|desorientad[oa]\b|ac\s*[:.]|acp\s*[:.]|auscultacion\b|auscultacao\b|ap\s*:?\s*(?:mvc|mv\b|murmullo|crepitantes|roncus|sibilancias)|abdomen\s*(?::|blando|depresible|globuloso|distendido|doloroso|no doloroso)|mmii\b|eeii\b|murmullo vesicular\b|eupneic|taquipneic|normocoloread|normohidratad|bien perfundid|bem perfundid|afebril\b|apiretic)/],
   ['ecg', /^(?:ecg|ekg|electrocardiograma|eletrocardiograma)\b/],
   ['radiology', /^(?:rx\b|radiografia\b|tc\b|tac\b|angio-?tc\b|angio-?tac\b|tomografia\b|rm\b|rmn\b|resonancia\b|ressonancia\b|ct\b|ctpa\b|cta\b|mri\b|(?:chest )?x-?ray\b)/],
