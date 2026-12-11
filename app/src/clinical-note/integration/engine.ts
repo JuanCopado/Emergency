@@ -1307,6 +1307,13 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
       pushHeadless(from, to);
       return;
     }
+    // C47 «PA tras Alergias», recorrido principal de HC (narrative): la misma evidencia positiva —la línea ABRE con etiqueta y valor
+    // medido— la clasifica por frases en lugar de heredar alergias/medicación. La procedencia es el mismo rango literal.
+    if (narrative && (section === 'meds' || section === 'allergies') && startsVitalMeasurement(lineText)) {
+      flushParagraph();
+      placeSentences(from, to);
+      return;
+    }
     if (section === 'unassigned' || (quickPaste && guessed && defaultSection === null)) {
       pushHeadless(from, to);
       return;
