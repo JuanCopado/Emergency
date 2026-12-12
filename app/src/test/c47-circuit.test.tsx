@@ -39,6 +39,10 @@ describe('C47 P3 · la alergia de la historia acompaña al plan conectado', () =
   it('una negación general explícita sí produce «none»', () => {
     expect(episodePlanFacts({...blank,workspaceText:'Sin alergias medicamentosas conocidas.'}).values.allergy).toBe('none');
   });
-  // Residual pendiente de decisión SÍ/NO del propietario: el plan independiente (sin episodio) no lee alergias del texto libre del caso.
-  it.todo('plan independiente: «alergia a penicilina» en el texto del caso + allergy none + amoxicilina debería bloquear (decisión pendiente)');
+  // Acta de Juan, decisión F: resuelto en treatment-plans/caseAllergyContradiction.test.ts (plan independiente).
+  it('plan independiente: «alergia a penicilina» en el texto del caso + allergy none + amoxicilina bloquea solo lo afectado',()=>{
+    const p=nac({caseText:CASE+' Alergia a penicilina.',option:'amoxicillin'});
+    expect(p.blocks.some(block=>block.reason.startsWith('Alergia escrita en el caso')&&block.targets.includes('amoxicillin'))).toBe(true);
+    expect(p.blocks.some(block=>block.reason.startsWith('Alergia escrita en el caso')&&block.targets.includes('treatments'))).toBe(false);
+  });
 });

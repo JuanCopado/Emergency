@@ -1,4 +1,5 @@
 import {actionChecks} from './actionReview';
+import {allergyReleased,caseAllergyHold} from './caseAllergyContradiction';
 import type {PlanAction} from './planAction';
 import {frequentAssessment} from './frequentAssessment';
 import evidence from './frequentEvidence.json';
@@ -286,6 +287,18 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
   }
  }
  if(['nac-no-grave','cistitis-no-complicada','pielonefritis-estable'].includes(key)){if(!['none','paracetamol'].includes(c.support))hold('paracetamol','Decidir tratamiento sintomático: no necesario o paracetamol apto.');if(c.support==='paracetamol')paracetamol();else if(c.support==='none')omit('symptomatic-treatment','Fármaco sintomático por dolor o fiebre','paracetamol');}
+ // C47 acta F: alergia escrita en el texto del caso frente a «sin alergia» en el selector. Se retienen los tratamientos afectados
+ // (alérgeno identificable y mapeable, incluidas reactividades declaradas) o todos (genérico/ambiguo/no mapeable) hasta cumplir
+ // las tres condiciones de revalidación; la adrenalina IM de la anafilaxia nunca se retrasa por este motivo.
+ if(c.allergy==='none'){
+  const allergyHold=caseAllergyHold(c.caseText,lines);
+  const extra=c as unknown as Record<string,string|boolean|undefined>;
+  const confirmation=extra.allergyConfirmBy&&extra.allergyConfirmAt?{by:String(extra.allergyConfirmBy),at:String(extra.allergyConfirmAt),fingerprint:String(extra.allergyConfirmFp??'')}:null;
+  if(!allergyReleased(allergyHold,{sourceReconciled:extra.allergyReconciled==='yes',medicalConfirmation:confirmation,fingerprint:String(extra.allergyConfirmFp??'')},c.caseText,c.allergy)){
+   const ids=(allergyHold.scope==='all'?[...lines.map(line=>line.id),'treatments']:allergyHold.affected).filter(id=>!(key==='anafilaxia-adulto'&&id==='adrenaline-im'));
+   if(ids.length)hold(ids,allergyHold.reason+' Requiere conciliación de la fuente, confirmación médica auditada de ausencia de alergia al principio activo/clase y reevaluación (cualquier cambio invalida la aprobación previa).');
+  }
+ }
  warnings.push('Plan inicial y fases condicionadas; no administrar todas las alternativas ni confundir registro de revisión con prescripción/alta automática.');
  return {definition,lines,actions,blocks,missing:[...new Set(missing)],warnings,sources:[...new Set([...definition.sources,...actions.map(action=>action.source),...lines.flatMap(l=>l.sources)])],revision:evidence.revision,runtimeAllowed:false as const,scopeStatus:adultScopeOut?'FUERA_DE_ALCANCE_PLAN_ADULTO' as const:null,nivState,context:{...c}};
 }

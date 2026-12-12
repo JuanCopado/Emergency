@@ -23,6 +23,12 @@ export type EpisodePlanFacts = {
   reconciliation:Partial<Record<ReconField,ReconFieldState>>;
   /** Fields whose value is withheld until a clinician confirms it (receipt bound to the exact fingerprint). */
   needsReview:ReconField[];
+  /** C47 acta A/B/C: values written as «basal». Never used for calculation; kept visible with their literal. */
+  baseline:Partial<Record<Field,Provenance[]>>;
+  /** Visible alerts (current value differs from the baseline). They never choose nor assume anything. */
+  alerts:{field:Field;text:string}[];
+  /** Fields whose «basal» vs current placement is unclear: value withheld until the clinician clarifies the history. */
+  ambiguousBaseline:Field[];
 };
 
 const names:Record<Field,string>={
@@ -56,8 +62,30 @@ const recent = /\b(?:previa|previo|anterior|habitual|basal|ontem|ayer|estimad[oa
 const recentNotBasal = /\b(?:previa|previo|anterior|habitual|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo)\b/iu;
 const basalWord = /\bbasal\b/iu;
 /** Clauses of one item: «;», a comma not followed by a digit (decimal comma kept) and a full stop before a space or the end. */
-const clausesOf=(text:string)=>text.split(/;|,(?!\d)|\.(?=\s|$)/u);
+// C47 acta A/B/C: a parenthesis that carries a number and a «basal»/«actual» marker is its own clause («Peso 80 kg (basal 78 kg)»),
+// and «y/pero/and/but» ends the clause of a «basal» value («SpO2 92 % basal y 88 % ahora»). Other parentheses (dates) stay attached.
+const clauseMarker=/\b(?:basal|actual(?:es|mente)?|ahora|hoy|current(?:ly)?|now|today|atual(?:mente)?|agora|hoje)\b/iu;
+const currentMarker=/\b(?:actual(?:es|mente)?|ahora|hoy|agora|hoje|now|current(?:ly)?)\b/iu;
+const clausesOf=(text:string)=>text
+  .replace(/\(([^()]*)\)/gu,(whole,inner:string)=>/\d/u.test(inner)&&clauseMarker.test(inner)?`;${inner};`:whole)
+  .split(/;|,(?!\d)|\.(?=\s|$)|\s+(?:y|e|pero|mas|but|and)\s+/iu);
 const escapeRe=(value:string)=>value.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&');
+/** C47 acta A/B/C: weight (kg) and SpO₂ (%) per clause. A clause that starts with a bare value inherits the field of the
+ *  previous named clause («SpO2 92 % basal y 88 % ahora»). Evidence only: it never selects a value by itself. */
+function scanBasalClauses(clauses:string[]):{field:'weight'|'spo2';value:string;basal:boolean}[] {
+  const out:{field:'weight'|'spo2';value:string;basal:boolean}[]=[];
+  let last:'weight'|'spo2'|null=null;
+  const norm=(value:string)=>String(Number(value.replace(',','.')));
+  for(const clause of clauses){
+    const field=/\b(?:spo2|spo₂|sat(?:uraci[oó]n|\.)?)/iu.test(clause)||/spo₂/iu.test(clause)?'spo2'
+      :/\b(?:peso|weight)\b/iu.test(clause)?'weight':last;
+    if(!field)continue;
+    last=field;
+    const match=field==='weight'?/(?<![\d.,])(\d{1,3}(?:[.,]\d{1,2})?)\s*kg\b/iu.exec(clause):/(?<![\d.,])(\d{2,3})\s*%/u.exec(clause);
+    if(match?.[1])out.push({field,value:norm(match[1]),basal:basalWord.test(clause)});
+  }
+  return out;
+}
 /** Where a written value sits: only in non-«basal» clauses (current), only in «basal» ones (baseline), or both / nowhere
  *  (ambiguous: never used, and the field is flagged instead of guessed). */
 function basalPlacement(clauses:string[],value:string):'current'|'baseline'|'ambiguous' {
@@ -200,6 +228,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   };
   const held=new Set<Field>();
   const ambiguousBaseline=new Set<Field>();
+  const baseline:EpisodePlanFacts['baseline']={};
   // F-A01 (PR235): written observations are kept until the date of each field is known, so an ambiguous field keeps
   // every observation with value, date, literal and document while it stays withheld.
   const pending:{key:Field;value:string;provenance:Omit<Provenance,'value'>;active:boolean}[]=[];
@@ -285,6 +314,19 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
         add('glucoseUnit',fact.unit?.toLowerCase()==='mg/dl'?'mgdl':'mmol',measured);
       }
     }
+    // C47 acta A/B/C: weight and SpO₂ written in the clauses of an item with «basal». The «basal» ones stay visible and are
+    // never used; the current one is used (also when the engine did not read it: «SpO2 actual 88 %», «… y 88 % ahora»).
+    // The same number as baseline and current, or a current value that disagrees with another current one, stays withheld.
+    if(basalOnly||currentMarker.test(item.text)){
+      const scanned=scanBasalClauses(basalOnly?clauses:clausesOf(item.text));
+      for(const key of ['weight','spo2'] as const){
+        const baselineValues=[...new Set(scanned.filter(s=>s.field===key&&s.basal).map(s=>s.value))];
+        const currentValues=[...new Set(scanned.filter(s=>s.field===key&&!s.basal).map(s=>s.value))];
+        for(const value of baselineValues)(baseline[key]??=[]).push({value,...provenance});
+        if(baselineValues.some(value=>currentValues.includes(value)))ambiguousBaseline.add(key);
+        if(!ambiguousBaseline.has(key))for(const value of currentValues)if(!facts[key]?.some(f=>f.value===value&&f.literal===provenance.literal))add(key,value,provenance);
+      }
+    }
     if(/^\s*(?:entorno|contexto|servicio|contexto assistencial)\s*:/iu.test(item.text)){
       if(/\b(?:urgencias|urgências|emerg[eê]ncia)\b/iu.test(item.text))add('careSetting','ed',provenance);
       if(/\b(?:atenci[oó]n primaria|cuidados (?:de sa[uú]de )?prim[aá]rios)\b/iu.test(item.text))add('careSetting','primary',provenance);
@@ -366,9 +408,15 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     delete values.glucose;
     delete values.glucoseUnit;
   }
+  // C47 acta B: SpO₂ written as current and as baseline differ → visible alert. The current value is the one used; the
+  // baseline is never read as room air nor as the oxygen support of the current measurement.
+  const alerts:EpisodePlanFacts['alerts']=[];
+  const currentSpo2=facts.spo2?.[0]?.value,baselineSpo2=baseline.spo2?.[0]?.value;
+  if(currentSpo2!==undefined&&baselineSpo2!==undefined&&Number(currentSpo2)!==Number(baselineSpo2))
+    alerts.push({field:'spo2',text:`SpO₂ actual ${currentSpo2} % frente a basal ${baselineSpo2} %: discrepancia. Se usa la actual; no se asume aire ambiente ni se toma la basal como referencia.`});
   const usableText=source.workspaceText===source.integration.excludedPaste||source.integration.docs.some(doc=>doc.id==='paste'&&doc.scope==='prior')?'':source.workspaceText;
   return {caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
-    blocking,allergies,meds,reconciliation,needsReview};
+    blocking,allergies,meds,reconciliation,needsReview,baseline,alerts,ambiguousBaseline:[...ambiguousBaseline]};
 }
 
 /** Apply episode restrictions after merging so persisted manual values cannot reappear at calculation time. */

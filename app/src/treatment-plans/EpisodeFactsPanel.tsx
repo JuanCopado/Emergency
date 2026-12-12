@@ -4,7 +4,7 @@ import {episodeFactNames,type EpisodePlanFacts} from './episodePlanFacts';
 
 export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
   const {draft,setDraft}=useClinicalNoteDraft();
-  if(!episode.caseText&&!Object.keys(episode.facts).length&&!episode.allergies&&!episode.meds&&!episode.blocking)return null;
+  if(!episode.caseText&&!Object.keys(episode.facts).length&&!episode.allergies&&!episode.meds&&!episode.blocking&&!Object.keys(episode.baseline).length)return null;
   return <section className="card space-y-3 p-4" aria-label="Datos de la historia del episodio">
     <h2 className="text-lg font-bold">Datos de la historia del episodio</h2>
     <dl className="grid gap-3 sm:grid-cols-2">
@@ -18,6 +18,10 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
       <div><dt className="font-semibold">Alergias</dt><dd className="whitespace-pre-wrap">{episode.allergies||'No consta'}</dd></div>
       <div><dt className="font-semibold">Medicación habitual</dt><dd className="whitespace-pre-wrap">{episode.meds||'No consta'}</dd></div>
     </dl>
+    {Object.entries(episode.baseline).map(([name,observations])=><p key={'baseline-'+name} data-testid={'plan-baseline-'+name} className="text-sm">
+      {episodeFactNames[name as keyof typeof episodeFactNames]} basal (excluido del cálculo): {observations.map(fact=>fact.literal).join(' · ')}</p>)}
+    {episode.alerts.map(alert=><p key={'alert-'+alert.field} role="alert" data-testid={'plan-alert-'+alert.field}>{alert.text}</p>)}
+    {!!episode.ambiguousBaseline.length&&<p role="alert" data-testid="plan-baseline-ambiguous">No se distingue el valor basal del actual en: {episode.ambiguousBaseline.map(key=>episodeFactNames[key]).join(', ')}. Confirmar el valor actual en la historia antes de usarlo.</p>}
     {Object.values(episode.reconciliation).map(state=><div key={state.field} data-testid={'plan-recon-'+state.field}>
       {state.observations.map((obs,i)=><p key={i}>{state.superseded.includes(obs)?<del>{obs.written} (sustituido)</del>:obs.written} · {obs.docId} · {obs.literal}</p>)}
       {state.needsReview&&<p>Dato pendiente de conciliación.</p>}
