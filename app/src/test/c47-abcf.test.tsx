@@ -173,6 +173,20 @@ describe('Acta F · texto del caso con alergia frente a selector «sin alergias�
     expect(nac({caseText:textA,option:'doxycycline',allergyTextSeen:'penicilina'}).missing.join(' ')).toMatch(/antes documentaba «penicilina».*se retienen TODOS/);
     expect(rememberAllergens('penicilina','Alergia a Penicilina (exantema).')).toBe('penicilina');
   });
+  it('decisión del propietario 12/12/2026: alergia escrita a penicilina con cefalosporina en el plan → F2, se retienen TODOS',()=>{
+    const pyelo=(caseText:string)=>verifiedFrequentPlan('pielonefritis-estable',{...emptyFrequentContext,caseText,age:'52',weight:'78',crcl:'95',allergy:'none'});
+    for(const text of ['CASO SINTÉTICO · mujer 40 a, pielonefritis estable. Alergia a penicilina.','CASO SINTÉTICO · mujer 40 a, pielonefritis estable. Alérgica a amoxicilina (urticaria).']){
+      const plan=pyelo(text);
+      expect(plan.missing.join(' ')).toMatch(/alergia a penicilina con una cefalosporina en el plan \(decisión del propietario 12\/12\/2026: se trata como F2; no se infiere reactividad cruzada\); se retienen TODOS/);
+      expect(allergyTextConflict(text,plan.lines)).toMatchObject({mode:'all',reason:'penicillin-cephalosporin'});
+      expect(applicability(items(plan).find(item=>item.id==='treatment:cefalexin')!)).toBe('REFERENCIA');
+    }
+    // Sin cefalosporina en el plan, F1 sigue igual; alergia a la propia cefalosporina sigue siendo no identificada (F2).
+    expect(allergyTextConflict(PEN,nac().lines)).toMatchObject({mode:'selective',reason:'mapped'});
+    expect(allergyTextConflict('CASO SINTÉTICO · mujer 40 a. Alergia a cefalosporinas.',pyelo('CASO SINTÉTICO · mujer 40 a. Alergia a cefalosporinas.').lines)?.reason).toBe('unmapped');
+    // Sin conflicto texto/selector no se añade nada: la guarda general del selector sigue intacta.
+    expect(pyelo('CASO SINTÉTICO · mujer 40 a, pielonefritis estable. Sin alergias conocidas.').missing.join(' ')).not.toMatch(/cefalosporina en el plan/);
+  });
   it('anafilaxia conserva su excepción: la adrenalina IM no se retiene por este conflicto',()=>{
     const plan=verifiedFrequentPlan('anafilaxia-adulto',{...emptyFrequentContext,caseText:PEN,age:'52',allergy:'none'});
     expect(plan.missing.join(' ')).not.toMatch(/documenta alergia/);

@@ -303,7 +303,7 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
     ?`El texto del caso documenta alergia («${allergyText.written}») y antes documentaba «${allergyText.previous.join('; ')}», sin conciliar; el selector indica «sin alergias»: la sustitución del texto no levanta la retención`
     :`El texto del caso documenta alergia («${allergyText.literal}») y el selector indica «sin alergias»`;
   const lift='Para levantar la retención: actualizar el selector a «Presente» o registrar, tras revisión, la ausencia de alergia al principio activo y a su clase.';
-  if(allergyText.mode==='all')hold('treatments',`${head}: mención genérica, ambigua o no identificada en la tabla de clases; se retienen TODOS los tratamientos. ${lift}`);
+  if(allergyText.mode==='all')hold('treatments',`${head}: ${allergyText.reason==='penicillin-cephalosporin'?'alergia a penicilina con una cefalosporina en el plan (decisión del propietario 12/12/2026: se trata como F2; no se infiere reactividad cruzada)':'mención genérica, ambigua o no identificada en la tabla de clases'}; se retienen TODOS los tratamientos. ${lift}`);
   else{
    const affected=allergyText.affected.map(line=>line.name.split('·')[0]?.trim()).join(', ');
    hold('allergy-text-conflict',`${head}: ${affected?'se retiene '+affected+' (mismo fármaco o misma clase listada)':'ningún tratamiento de este plan es del mismo fármaco ni de la clase listada'}; los tratamientos no afectados pueden continuar. ${lift}`);

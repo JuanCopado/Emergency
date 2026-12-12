@@ -15,6 +15,8 @@ export type AllergyTextConflict = {
   /** Allergen names read from the literal (reaction in parentheses removed). */
   allergens: string[];
   mode: 'selective' | 'all';
+  /** Why every treatment is held: an unmapped mention (F2) or the owner's penicillin/cephalosporin decision. */
+  reason: 'mapped' | 'unmapped' | 'penicillin-cephalosporin';
   /** Allergy written in the case text now (empty when the text no longer documents one). */
   written: string;
   /** Allergens documented earlier in this episode that the current text no longer names: still unresolved. */
@@ -44,6 +46,12 @@ export function writtenAllergy(caseText: string): string {
 
 const sameAllergen = (a: string, b: string) => fold(a) === fold(b);
 
+/**
+ * Owner decision (Dr. Copado, 12/12/2026, «Sí» to the open question of PR249): a written penicillin allergy with a cephalosporin in the plan is
+ * handled as F2 (every treatment held). The closed class table still asserts the J01C family only; no cross-reactivity is inferred from it.
+ */
+const isCephalosporin = (drug: string) => /(?:^|[\s/+-])(?:cef|ceph)[a-z]/u.test(fold(drug)) || /cefalospor|cephalospor/u.test(fold(drug));
+
 /** Allergens documented in this episode so far plus those written now, without repeats («; »-separated). */
 export function rememberAllergens(seen: string, written: string): string {
   const names = allergenNames(seen);
@@ -62,7 +70,12 @@ export function allergyTextConflict(caseText: string, lines: readonly {id: strin
   if (!literal) return null;
   const allergens = [...writtenNames, ...previous];
   const mapped = allergens.length > 0 && allergens.every(name => classesOf(name).length > 0);
-  if (!mapped) return {literal, written, previous, allergens, mode: 'all', edited, affected: lines.map(({id, name}) => ({id, name}))};
+  const all = lines.map(({id, name}) => ({id, name}));
+  if (!mapped) return {literal, written, previous, allergens, mode: 'all', reason: 'unmapped', edited, affected: all};
+  const penicillin = allergens.some(name => classesOf(name).includes('penicillins'));
+  if (penicillin && lines.some(line => isCephalosporin(line.name.split('·')[0] ?? ''))) {
+    return {literal, written, previous, allergens, mode: 'all', reason: 'penicillin-cephalosporin', edited, affected: all};
+  }
   const affected = lines.filter(line => {
     const drug = line.name.split('·')[0]?.trim() ?? '';
     const tokens = fold(drug).split(/[ /+-]/);
@@ -70,7 +83,7 @@ export function allergyTextConflict(caseText: string, lines: readonly {id: strin
     const plan = ['se pauta', drug, line.dose ?? '', line.route ?? '', line.timing ?? ''].join(' ');
     return reviewNoteMedication({allergies: literal, meds: '', plan}).some(finding => finding.severity === 'alert');
   }).map(({id, name}) => ({id, name}));
-  return {literal, written, previous, allergens, mode: 'selective', edited, affected};
+  return {literal, written, previous, allergens, mode: 'selective', reason: 'mapped', edited, affected};
 }
 
 /** Value stored when the clinician confirms, after review, that there is no allergy to the written drug or class. */
