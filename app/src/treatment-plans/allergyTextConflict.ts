@@ -1,0 +1,56 @@
+/**
+ * Acta F (propietario, 12/12/2026; origen PR238): the case text documents an allergy while the allergy selector says
+ * «none». F1: when every written allergen is identified in the closed class table, only the affected lines (same drug or
+ * same listed class) are held and the rest may continue. F2: a generic, ambiguous or unmapped mention holds every
+ * treatment. Nothing is inferred outside the closed table; the table asserts family only, never cross-reactivity.
+ */
+import {emptyState} from '../clinical-note/integration/engine';
+import {classesOf, sameListedClass} from '../clinical-note/integration/drugClasses';
+import {reviewNoteMedication} from '../clinical-note/medicationReview';
+import {episodePlanFacts} from './episodePlanFacts';
+
+export type AllergyTextConflict = {
+  /** Allergy literal as written in the case text. */
+  literal: string;
+  /** Allergen names read from the literal (reaction in parentheses removed). */
+  allergens: string[];
+  mode: 'selective' | 'all';
+  affected: {id: string; name: string}[];
+};
+
+const fold = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const LEAD = /^(?:alergias?|al[eé]rgic[oa]s?|antecedentes? de alergias?|allerg(?:y|ies|ic))\s*(?::\s*)?(?:(?:a|al|a los|a las|to)\s+)?/iu;
+
+/** Allergen names of the written literal: one per line, «;», «,» or « y/e/o/and/or », without the reaction. */
+export function allergenNames(literal: string): string[] {
+  return literal.split(/\r?\n|;|,(?!\d)|\s(?:y|e|o|u|and|or)\s/iu)
+    .map(part => part.replace(/\([^)]*\)/gu, ' ').replace(/[.:]+\s*$/u, '').trim().replace(LEAD, '').replace(/[.:]+\s*$/u, '').trim())
+    .filter(Boolean);
+}
+
+/** The allergy written in the case text (empty when none, or when the text is an explicit general negation). */
+export function writtenAllergy(caseText: string): string {
+  if (!caseText.trim()) return '';
+  const facts = episodePlanFacts({episodeId: 'standalone-plan', sourceRevision: 1, workspaceText: caseText, integration: emptyState(),
+    age: '', ageUnit: 'years', therapyWeight: '', allergies: '', meds: ''});
+  return facts.values.allergy === 'none' ? '' : facts.allergies.trim();
+}
+
+export function allergyTextConflict(caseText: string, lines: readonly {id: string; name: string; dose?: string; route?: string; timing?: string}[]): AllergyTextConflict | null {
+  const literal = writtenAllergy(caseText);
+  if (!literal) return null;
+  const allergens = allergenNames(literal);
+  const mapped = allergens.length > 0 && allergens.every(name => classesOf(name).length > 0);
+  if (!mapped) return {literal, allergens, mode: 'all', affected: lines.map(({id, name}) => ({id, name}))};
+  const affected = lines.filter(line => {
+    const drug = line.name.split('·')[0]?.trim() ?? '';
+    const tokens = fold(drug).split(/[ /+-]/);
+    if (allergens.some(name => sameListedClass(name, drug) || tokens.includes(fold(name)))) return true;
+    const plan = ['se pauta', drug, line.dose ?? '', line.route ?? '', line.timing ?? ''].join(' ');
+    return reviewNoteMedication({allergies: literal, meds: '', plan}).some(finding => finding.severity === 'alert');
+  }).map(({id, name}) => ({id, name}));
+  return {literal, allergens, mode: 'selective', affected};
+}
+
+/** Value stored when the clinician confirms, after review, that there is no allergy to the written drug or class. */
+export const confirmedAbsence = (literal: string) => 'confirmed-absent:' + fold(literal);

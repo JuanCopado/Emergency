@@ -27,6 +27,9 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
         Confirmar {state.written[value]??value}</button>)}
       {state.status==='reconciled'&&<p>Vigente confirmado · {state.written[state.value!]??state.value}</p>}
     </div>)}
+    {episode.baselines.map((b,i)=><p key={'basal-'+i} className="text-sm" data-testid={'plan-baseline-'+b.field}>
+      {episodeFactNames[b.field]} basal excluido: {b.value} {b.field==='weight'?'kg':'%'} · {b.literal} · {b.document} · descartado, no se usa en el cálculo.</p>)}
+    {episode.notices.map((notice,i)=><p key={'notice-'+i} role="alert" data-testid="plan-baseline-notice">{notice}</p>)}
     {episode.blocking&&<p role="alert">Conciliar las fuentes pendientes en la historia antes de validar el plan.</p>}
     {!!episode.conflicts.length&&<p role="alert">Datos discordantes: {episode.conflicts.map(key=>episodeFactNames[key]).join(', ')}. Revisar los fragmentos en la historia.</p>}
     <Link className="underline" to="/clinical-note">Ir a la historia del episodio</Link>

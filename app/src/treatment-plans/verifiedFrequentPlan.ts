@@ -6,15 +6,19 @@ import {frequentCatalog} from './frequentCatalog';
 import {utiBranchDefinition} from './scopeContext';
 import {loperamideJurisdictions,loperamideProductOptions,resolveLoperamide,type LoperamideJurisdiction} from './loperamideProfiles';
 import {copdNivAssessment,type NivState} from './copdNiv';
+import {allergyTextConflict,confirmedAbsence,writtenAllergy} from './allergyTextConflict';
 export {evidence as frequentEvidence};
-export type FrequentContext={caseText:string;age:string;weight:string;scope:string;allergy:string;branch:string;option:string;spo2:string;pef:string;careSetting:string;ipratropium:string;crcl:string;egfr:string;support:string;antiemetic:string;steroid:string;antibiotic:string;purulence:string;nsaidSafe:string;triptanSafe:string;metoclopSafe:string;sex:string;glucose:string;glucoseUnit:string;swallow:string;glucagonSuitable:string;previousIM:string;elapsedIM:string;shock:string;redFlags:string;diarrheaRisk:string;nivGuideline:string;gasPh:string;gasCo2:string;gasCo2Unit:string;optimalTreatment:string;respRate:string;gcs:string;vomiting:string;airway:string;haemodynamic:string;arrest:string;nivFailure:string;expertTeam:string;jurisdiction:string;loperamideProduct:string;thiamineRisk:string;hypoDischarge:string;postGlucose:string;postGlucoseUnit:string;hypoRecovered:string;wernickeSuspected:string;thiamineProduct:string;wernickeReadiness:string;thiamineProductRef:string;maleProfile:string;urineCulture:string;tmpSafety:string;tmpProduct:string;reviewed:boolean;products:boolean;criteria:boolean};
-export const emptyFrequentContext:FrequentContext={caseText:'',age:'',weight:'',scope:'',allergy:'',branch:'',option:'',spo2:'',pef:'',careSetting:'',ipratropium:'',crcl:'',egfr:'',support:'',antiemetic:'',steroid:'',antibiotic:'',purulence:'',nsaidSafe:'',triptanSafe:'',metoclopSafe:'',sex:'',glucose:'',glucoseUnit:'',swallow:'',glucagonSuitable:'',previousIM:'',elapsedIM:'',shock:'',redFlags:'',diarrheaRisk:'',nivGuideline:'',gasPh:'',gasCo2:'',gasCo2Unit:'',optimalTreatment:'',respRate:'',gcs:'',vomiting:'',airway:'',haemodynamic:'',arrest:'',nivFailure:'',expertTeam:'',jurisdiction:'',loperamideProduct:'',thiamineRisk:'',hypoDischarge:'',postGlucose:'',postGlucoseUnit:'',hypoRecovered:'',wernickeSuspected:'',thiamineProduct:'',wernickeReadiness:'',thiamineProductRef:'',maleProfile:'',urineCulture:'',tmpSafety:'',tmpProduct:'',reviewed:false,products:false,criteria:false};
+export type FrequentContext={caseText:string;age:string;weight:string;scope:string;allergy:string;branch:string;option:string;spo2:string;pef:string;careSetting:string;ipratropium:string;crcl:string;egfr:string;support:string;antiemetic:string;steroid:string;antibiotic:string;purulence:string;nsaidSafe:string;triptanSafe:string;metoclopSafe:string;sex:string;glucose:string;glucoseUnit:string;swallow:string;glucagonSuitable:string;previousIM:string;elapsedIM:string;shock:string;redFlags:string;diarrheaRisk:string;nivGuideline:string;gasPh:string;gasCo2:string;gasCo2Unit:string;optimalTreatment:string;respRate:string;gcs:string;vomiting:string;airway:string;haemodynamic:string;arrest:string;nivFailure:string;expertTeam:string;jurisdiction:string;loperamideProduct:string;thiamineRisk:string;hypoDischarge:string;postGlucose:string;postGlucoseUnit:string;hypoRecovered:string;wernickeSuspected:string;thiamineProduct:string;wernickeReadiness:string;thiamineProductRef:string;maleProfile:string;urineCulture:string;tmpSafety:string;tmpProduct:string;allergyTextResolution:string;reviewed:boolean;products:boolean;criteria:boolean};
+export const emptyFrequentContext:FrequentContext={caseText:'',age:'',weight:'',scope:'',allergy:'',branch:'',option:'',spo2:'',pef:'',careSetting:'',ipratropium:'',crcl:'',egfr:'',support:'',antiemetic:'',steroid:'',antibiotic:'',purulence:'',nsaidSafe:'',triptanSafe:'',metoclopSafe:'',sex:'',glucose:'',glucoseUnit:'',swallow:'',glucagonSuitable:'',previousIM:'',elapsedIM:'',shock:'',redFlags:'',diarrheaRisk:'',nivGuideline:'',gasPh:'',gasCo2:'',gasCo2Unit:'',optimalTreatment:'',respRate:'',gcs:'',vomiting:'',airway:'',haemodynamic:'',arrest:'',nivFailure:'',expertTeam:'',jurisdiction:'',loperamideProduct:'',thiamineRisk:'',hypoDischarge:'',postGlucose:'',postGlucoseUnit:'',hypoRecovered:'',wernickeSuspected:'',thiamineProduct:'',wernickeReadiness:'',thiamineProductRef:'',maleProfile:'',urineCulture:'',tmpSafety:'',tmpProduct:'',allergyTextResolution:'',reviewed:false,products:false,criteria:false};
 export type FrequentLine={id:string;name:string;dose:string;route:string;timing:string;administration:string;condition:string;sources:string[]};
 export type PlanField={key:keyof FrequentContext;label:string;options?:readonly(readonly[string,string])[]};
 const yesNo=[['no','No, tras revisión'],['yes','Sí · revisar estrategia']] as const;
 export function frequentFields(key:string,c:FrequentContext):PlanField[]{
  const fields:PlanField[]=[];
  const field=(k:PlanField['key'],label:string,options?:PlanField['options'])=>fields.push({key:k,label,options});
+ // Acta F (12/12/2026): registro explícito de qué fuente prevalece cuando el texto del caso documenta alergia y el selector no.
+ const allergyText=c.allergy==='none'&&key!=='anafilaxia-adulto'?writtenAllergy(c.caseText):'';
+ if(allergyText)field('allergyTextResolution',`Conflicto de alergia: el caso documenta «${allergyText}» y el selector indica «sin alergias»`,[[confirmedAbsence(allergyText),'Confirmo tras revisión la ausencia de alergia a este principio activo y a su clase (prevalece el selector)']]);
  if(['asma-adulto','epoc-agudizado'].includes(key))field('spo2','SpO₂ (%)');
  if(key==='asma-adulto'){
   field('careSetting','Entorno de atención',[['ed','Urgencias / unidad de atención aguda'],['primary','Atención primaria']]);
@@ -286,6 +290,22 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
   }
  }
  if(['nac-no-grave','cistitis-no-complicada','pielonefritis-estable'].includes(key)){if(!['none','paracetamol'].includes(c.support))hold('paracetamol','Decidir tratamiento sintomático: no necesario o paracetamol apto.');if(c.support==='paracetamol')paracetamol();else if(c.support==='none')omit('symptomatic-treatment','Fármaco sintomático por dolor o fiebre','paracetamol');}
+ // Acta F (propietario, 12/12/2026; origen PR238): texto del caso con alergia frente a selector «sin alergias».
+ // F1: alérgeno identificado en la tabla cerrada → se retienen solo las líneas del mismo fármaco o clase listada.
+ // F2: mención genérica, ambigua o no identificada → se retienen todos los tratamientos. La guarda general se mantiene.
+ const allergyText=c.allergy==='none'&&key!=='anafilaxia-adulto'?allergyTextConflict(c.caseText,lines):null;
+ if(allergyText&&c.allergyTextResolution===confirmedAbsence(allergyText.literal)){
+  warnings.push(`Conflicto de alergia resuelto por el clínico: confirmada tras revisión la ausencia de alergia al principio activo y a la clase de «${allergyText.literal}»; prevalece el selector. Si cambian el texto o el selector, se reevalúa y la revisión anterior deja de valer.`);
+ }else if(allergyText){
+  const head=`El texto del caso documenta alergia («${allergyText.literal}») y el selector indica «sin alergias»`;
+  const lift='Para levantar la retención: actualizar el selector a «Presente» o registrar, tras revisión, la ausencia de alergia al principio activo y a su clase.';
+  if(allergyText.mode==='all')hold('treatments',`${head}: mención genérica, ambigua o no identificada en la tabla de clases; se retienen TODOS los tratamientos. ${lift}`);
+  else{
+   const affected=allergyText.affected.map(line=>line.name.split('·')[0]?.trim()).join(', ');
+   hold('allergy-text-conflict',`${head}: ${affected?'se retiene '+affected+' (mismo fármaco o misma clase listada)':'ningún tratamiento de este plan es del mismo fármaco ni de la clase listada'}; los tratamientos no afectados pueden continuar. ${lift}`);
+   if(allergyText.affected.length)hold(allergyText.affected.map(line=>line.id),`Retenido por alergia documentada en el texto del caso («${allergyText.literal}»): aclarar antes de validar.`);
+  }
+ }
  warnings.push('Plan inicial y fases condicionadas; no administrar todas las alternativas ni confundir registro de revisión con prescripción/alta automática.');
  return {definition,lines,actions,blocks,missing:[...new Set(missing)],warnings,sources:[...new Set([...definition.sources,...actions.map(action=>action.source),...lines.flatMap(l=>l.sources)])],revision:evidence.revision,runtimeAllowed:false as const,scopeStatus:adultScopeOut?'FUERA_DE_ALCANCE_PLAN_ADULTO' as const:null,nivState,context:{...c}};
 }
