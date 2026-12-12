@@ -8,18 +8,28 @@ import {usePlanContext,usePlanReview} from './usePlanReview';
 import {clinicalText} from './clinicalText';
 import {scopeContextLabel} from './scopeContext';
 import {type CatalogChoice} from './frequentCatalog';
+import {useEffect} from 'react';
+import {rememberAllergens,writtenAllergy} from './allergyTextConflict';
+import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {emptyFrequentContext,frequentEvidence,frequentFields,verifiedFrequentPlan,type FrequentContext} from './verifiedFrequentPlan';
 
 const sources:Record<string,{title:string;url:string;section:string;scope:string}>=frequentEvidence.sources;
 export default function CompleteFrequentPlan({condition,episode,catalog,caseText,onCaseChange,onConditionChange}:{condition:string;catalog:CatalogChoice[];episode:EpisodePlanFacts;caseText:string;onCaseChange:(value:string)=>void;onConditionChange:(value:string)=>void}){
  const [local,setContext]=usePlanContext<FrequentContext>(condition,{...emptyFrequentContext,caseText});
- const c:FrequentContext=contextForPlan(local,episode);
+ const {draft}=useClinicalNoteDraft();
+ // Acta F (Codex 7642583428, Work 7649717524): every allergen documented in this episode, in any plan, stays on record
+ // until it is reconciled; replacing or removing it in the text never lifts its retention. A new episode starts empty.
+ const episodeSeen=Object.values(draft.adultPlanDrafts).reduce((seen,slot)=>rememberAllergens(seen,String(slot?.context?.allergyTextSeen??'')),'');
+ const c:FrequentContext={...contextForPlan(local,episode),allergyTextSeen:rememberAllergens(episodeSeen,local.allergyTextSeen)};
+ const written=writtenAllergy(c.caseText);
+ const remembered=rememberAllergens(local.allergyTextSeen,written);
+ useEffect(()=>{if(written&&remembered!==local.allergyTextSeen)setContext(old=>({...old,allergyTextSeen:rememberAllergens(old.allergyTextSeen,written)}));},[written,remembered,local.allergyTextSeen,setContext]);
  const plan=verifiedFrequentPlan(condition,c);
  const episodeBlocks=episodeActionBlocks(episode,plan.lines);
  plan.missing.push(...episodeBlocks.map(block=>block.reason));
  const items=reviewProjection({...plan,initial:plan.definition.initial,monitoring:[],destination:plan.definition.followUp,primarySource:plan.definition.sources[0]??''},episodeBlocks);
  const review=usePlanReview(items,plan.missing,episode,{condition,title:plan.definition.title,revision:plan.revision,catalogs:['frequent']},sources);
- const update=(patch:Partial<FrequentContext>)=>{setContext(old=>({...old,...patch,...(patch.branch!==undefined||patch.careSetting!==undefined||patch.spo2!==undefined||patch.pef!==undefined?{ipratropium:''}:{}),...(patch.sex!==undefined&&patch.sex!==old.sex||patch.maleProfile!==undefined&&patch.maleProfile!==old.maleProfile?{criteria:false}:{}),reviewed:false}));};
+ const update=(patch:Partial<FrequentContext>)=>{setContext(old=>({...old,...patch,...(patch.branch!==undefined||patch.careSetting!==undefined||patch.spo2!==undefined||patch.pef!==undefined?{ipratropium:''}:{}),...(patch.sex!==undefined&&patch.sex!==old.sex||patch.maleProfile!==undefined&&patch.maleProfile!==old.maleProfile?{criteria:false}:{}),...(patch.allergy!==undefined||patch.caseText!==undefined?{allergyTextResolution:''}:{}),reviewed:false}));};
  const field=(key:keyof FrequentContext,label:string,options?:readonly(readonly[string,string])[])=>isEpisodeField(episode,key)?null:<label className="block space-y-1" key={key}><span>{clinicalText(label)}</span>{options?<select className="input" aria-label={label} value={String(c[key])} onChange={e=>update({[key]:e.target.value})}><option value="">Por aclarar</option>{options.map(([value,title])=><option value={value} key={value}>{clinicalText(title)}</option>)}</select>:<input className="input" aria-label={label} inputMode={key==='thiamineProductRef'?'text':'decimal'} value={String(c[key])} onChange={e=>update({[key]:e.target.value})}/>}</label>;
  const check=(key:'reviewed'|'criteria'|'products',label:string)=><label className="flex min-h-11 items-start gap-3"><input className="mt-1" type="checkbox" checked={c[key]} onChange={e=>{if(key==='reviewed'){const reviewed=e.target.checked;setContext(old=>({...old,reviewed}));}else update({[key]:e.target.checked});}}/><span>{label}</span></label>;
  const needsWeight=c.support==='paracetamol'||condition==='migrana-aguda'&&(c.option.includes('paracetamol')||c.antiemetic==='metoclopramide');
