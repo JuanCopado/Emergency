@@ -1,3 +1,5 @@
+import {useEffect,useState} from 'react';
+import {allergyConfirmationPatch,allergyGate,allergyStatePatch,readAllergyAudit,type AllergyContext} from './caseAllergyContradiction';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
 import ReferencePlanDocument from './PlanDocumentView';
 import {contextForPlan,episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
@@ -22,6 +24,16 @@ export default function CompleteFrequentPlan({condition,episode,catalog,caseText
  const update=(patch:Partial<FrequentContext>)=>{setContext(old=>({...old,...patch,...(patch.branch!==undefined||patch.careSetting!==undefined||patch.spo2!==undefined||patch.pef!==undefined?{ipratropium:''}:{}),...(patch.sex!==undefined&&patch.sex!==old.sex||patch.maleProfile!==undefined&&patch.maleProfile!==old.maleProfile?{criteria:false}:{}),reviewed:false}));};
  const field=(key:keyof FrequentContext,label:string,options?:readonly(readonly[string,string])[])=>isEpisodeField(episode,key)?null:<label className="block space-y-1" key={key}><span>{clinicalText(label)}</span>{options?<select className="input" aria-label={label} value={String(c[key])} onChange={e=>update({[key]:e.target.value})}><option value="">Por aclarar</option>{options.map(([value,title])=><option value={value} key={value}>{clinicalText(title)}</option>)}</select>:<input className="input" aria-label={label} inputMode={key==='thiamineProductRef'?'text':'decimal'} value={String(c[key])} onChange={e=>update({[key]:e.target.value})}/>}</label>;
  const check=(key:'reviewed'|'criteria'|'products',label:string)=><label className="flex min-h-11 items-start gap-3"><input className="mt-1" type="checkbox" checked={c[key]} onChange={e=>{if(key==='reviewed'){const reviewed=e.target.checked;setContext(old=>({...old,reviewed}));}else update({[key]:e.target.checked});}}/><span>{label}</span></label>;
+ // C47 acta F: registro del conflicto texto-selector e invalidación de confirmaciones obsoletas; el recorrido de conciliación y
+ // confirmación médica específica del principio activo/clase se muestra abajo. Ninguna de estas acciones libera por sí sola.
+ const allergyContext=c as unknown as AllergyContext;
+ const allergy=allergyGate(allergyContext,plan.lines);
+ const allergyPatch=allergyStatePatch(allergyContext,plan.lines,new Date().toISOString());
+ const patchKey=allergyPatch?JSON.stringify(Object.keys(allergyPatch))+allergy.fp:'';
+ useEffect(()=>{if(allergyPatch)setContext(old=>({...old,...allergyPatch}));// eslint-disable-next-line react-hooks/exhaustive-deps
+ },[patchKey]);
+ const [allergyInput,setAllergyInput]=useState({reconciled:false,agent:'',by:''});
+ const confirmAllergy=()=>{const patch=allergyConfirmationPatch(allergyContext,plan.lines,{...allergyInput,now:new Date().toISOString()});if(patch)setContext(old=>({...old,...patch,reviewed:false}));};
  const needsWeight=c.support==='paracetamol'||condition==='migrana-aguda'&&(c.option.includes('paracetamol')||c.antiemetic==='metoclopramide');
  return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="complete-frequent-plan">
   <header className="space-y-2"><h1 className="text-2xl font-bold">Plan conjunto · {plan.definition.title}</h1><p>Tratamiento inicial, dosis, cuidados y seguimiento juntos. Una revisión del conjunto; alternativas y fases claramente separadas.</p><p className="rounded-xl border border-warn p-3 font-semibold" role="note">SIMULACIÓN · NO USAR EN PACIENTES. Nuevos planes candidatos pendientes de aceptación de su alcance. Se conservan las aceptaciones de los seis planes anteriores. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE. Sin despliegue.</p></header>
@@ -41,6 +53,17 @@ export default function CompleteFrequentPlan({condition,episode,catalog,caseText
     {frequentFields(condition,c).map(f=>field(f.key,f.label,f.options))}
    </div>
   </section>
+  {allergy.latched&&<section className="card space-y-3 p-4" aria-label="Conflicto de alergia texto-selector" data-testid="allergy-conflict">
+   <h2 className="text-lg font-bold">Alergia: conflicto entre el texto del caso y el selector</h2>
+   <p role="alert">{allergy.reason} {allergy.released?'Confirmación médica vigente para estas evidencias.':allergy.targets==='all'?'Retenidos: todos los tratamientos.':'Retenidos solo los tratamientos afectados: '+allergy.targets.join(', ')+'. El resto se revisa de forma selectiva.'}</p>
+   {!allergy.released&&<div className="space-y-2">
+    <label className="flex min-h-11 items-start gap-3"><input className="mt-1" type="checkbox" checked={allergyInput.reconciled} onChange={e=>setAllergyInput(prev=>({...prev,reconciled:e.target.checked}))}/><span>He conciliado la fuente: el texto del caso y el selector de alergia describen la misma situación.</span></label>
+    <label className="block space-y-1"><span>Principio activo o clase confirmado sin alergia (específico)</span><input className="input" aria-label="Principio activo o clase confirmado" value={allergyInput.agent} onChange={e=>setAllergyInput(prev=>({...prev,agent:e.target.value}))}/></label>
+    <label className="block space-y-1"><span>Médico que confirma (nombre)</span><input className="input" aria-label="Médico que confirma" value={allergyInput.by} onChange={e=>setAllergyInput(prev=>({...prev,by:e.target.value}))}/></label>
+    <button className="btn-ghost" type="button" onClick={confirmAllergy}>Registrar confirmación médica de ausencia de alergia</button>
+   </div>}
+   <ul className="text-sm" aria-label="Registro de auditoría de alergia">{readAllergyAudit(allergyContext).map((entry,i)=><li key={i}>{entry.at} · {entry.action} · {entry.by||'—'} · {entry.agent||'—'}</li>)}</ul>
+  </section>}
   <PlanActions title="Actuaciones iniciales" actions={items.filter(action=>action.id.startsWith("initial:"))} sources={sources} review={review}/>
   <PlanTreatments lines={plan.lines} items={items} omitted={omittedTreatments(plan.actions,plan.lines,items)} sources={sources} review={review} description="Las dosis visibles son propuestas. Resuelve los pendientes antes de registrar la revisión."/>
    <PlanContinuationActions items={items} sources={sources} review={review}/>
