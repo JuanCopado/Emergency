@@ -19,7 +19,7 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
       <div><dt className="font-semibold">Medicación habitual</dt><dd className="whitespace-pre-wrap">{episode.meds||'No consta'}</dd></div>
     </dl>
     {Object.entries(episode.baseline).map(([name,observations])=><p key={'baseline-'+name} data-testid={'plan-baseline-'+name} className="text-sm">
-      {episodeFactNames[name as keyof typeof episodeFactNames]} basal (excluido del cálculo): {observations.map(fact=>fact.literal).join(' · ')}</p>)}
+      {episodeFactNames[name as keyof typeof episodeFactNames]} basal, excluido del cálculo: {observations.map(fact=>fact.value+(fact.unit?' '+fact.unit:'')+' («'+fact.literal+'»)'+(fact.fragment&&fact.fragment!==fact.literal?' · fragmento: '+fact.fragment:'')+' · '+fact.document).join(' | ')}</p>)}
     {episode.alerts.map(alert=><p key={'alert-'+alert.field} role="alert" data-testid={'plan-alert-'+alert.field}>{alert.text}</p>)}
     {!!episode.ambiguousBaseline.length&&<p role="alert" data-testid="plan-baseline-ambiguous">No se distingue el valor basal del actual en: {episode.ambiguousBaseline.map(key=>episodeFactNames[key]).join(', ')}. Confirmar el valor actual en la historia antes de usarlo.</p>}
     {Object.values(episode.reconciliation).map(state=><div key={state.field} data-testid={'plan-recon-'+state.field}>

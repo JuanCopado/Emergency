@@ -10,7 +10,9 @@ import {reconcile, type ReconField, type ReconFieldState, type ReconReceipt, typ
 type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'onsetMinutes'|'nihss'|'careSetting'|'allergy'|'recentAnticoagulant'|'egfr';
 type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null;
   /** C47 audit: set when the literal is a clinician edit; the source fragment stays as its antecedent. */
-  origin?:'edit'; original?:string};
+  origin?:'edit'; original?:string;
+  /** C47 acta A/C: unit written with the value («kg», «%») and the whole fragment the clause literal comes from. */
+  unit?:string; fragment?:string};
 export type EpisodePlanFacts = {
   caseText:string;
   values:Partial<Record<Field,string>>;
@@ -72,17 +74,19 @@ const clausesOf=(text:string)=>text
 const escapeRe=(value:string)=>value.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&');
 /** C47 acta A/B/C: weight (kg) and SpO₂ (%) per clause. A clause that starts with a bare value inherits the field of the
  *  previous named clause («SpO2 92 % basal y 88 % ahora»). Evidence only: it never selects a value by itself. */
-function scanBasalClauses(clauses:string[]):{field:'weight'|'spo2';value:string;basal:boolean}[] {
-  const out:{field:'weight'|'spo2';value:string;basal:boolean}[]=[];
+type ScannedValue={field:'weight'|'spo2';value:string;unit:'kg'|'%';basal:boolean;clause:string};
+function scanBasalClauses(clauses:string[]):ScannedValue[] {
+  const out:ScannedValue[]=[];
   let last:'weight'|'spo2'|null=null;
   const norm=(value:string)=>String(Number(value.replace(',','.')));
   for(const clause of clauses){
-    const field=/\b(?:spo2|spo₂|sat(?:uraci[oó]n|\.)?)/iu.test(clause)||/spo₂/iu.test(clause)?'spo2'
-      :/\b(?:peso|weight)\b/iu.test(clause)?'weight':last;
+    const named:'weight'|'spo2'|null=/\b(?:spo2|sat(?:uraci[oó]n|\.)?)/iu.test(clause)||/spo₂/iu.test(clause)?'spo2'
+      :/\b(?:peso|weight)\b/iu.test(clause)?'weight':null;
+    const field:'weight'|'spo2'|null=named??last;
     if(!field)continue;
     last=field;
     const match=field==='weight'?/(?<![\d.,])(\d{1,3}(?:[.,]\d{1,2})?)\s*kg\b/iu.exec(clause):/(?<![\d.,])(\d{2,3})\s*%/u.exec(clause);
-    if(match?.[1])out.push({field,value:norm(match[1]),basal:basalWord.test(clause)});
+    if(match?.[1])out.push({field,value:norm(match[1]),unit:field==='weight'?'kg':'%',basal:basalWord.test(clause),clause:clause.trim()});
   }
   return out;
 }
@@ -307,8 +311,8 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
         add('dbp',dbp,measured);
       }
       if(fact.numeric===null)continue;
-      if(fact.key==='weight'&&fact.unit==='kg'&&!/\b(?:hace|havia|ha)\s+\d/iu.test(item.text))add('weight',String(fact.numeric),measured);
-      if(fact.key==='spo2'&&(fact.unit??fact.unitImplied)==='%')add('spo2',String(fact.numeric),measured);
+      if(fact.key==='weight'&&fact.unit==='kg'&&!/\b(?:hace|havia|ha)\s+\d/iu.test(item.text))add('weight',String(fact.numeric),{...measured,unit:'kg'});
+      if(fact.key==='spo2'&&(fact.unit??fact.unitImplied)==='%')add('spo2',String(fact.numeric),{...measured,unit:'%'});
       if(fact.key==='glu'&&['mg/dl','mmol/l'].includes(fact.unit?.toLowerCase()??'')&&/^\d+(?:[.,]\d+)?$/u.test(fact.value)){
         add('glucose',String(fact.numeric),measured);
         add('glucoseUnit',fact.unit?.toLowerCase()==='mg/dl'?'mgdl':'mmol',measured);
@@ -320,11 +324,13 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     if(basalOnly||currentMarker.test(item.text)){
       const scanned=scanBasalClauses(basalOnly?clauses:clausesOf(item.text));
       for(const key of ['weight','spo2'] as const){
-        const baselineValues=[...new Set(scanned.filter(s=>s.field===key&&s.basal).map(s=>s.value))];
-        const currentValues=[...new Set(scanned.filter(s=>s.field===key&&!s.basal).map(s=>s.value))];
-        for(const value of baselineValues)(baseline[key]??=[]).push({value,...provenance});
-        if(baselineValues.some(value=>currentValues.includes(value)))ambiguousBaseline.add(key);
-        if(!ambiguousBaseline.has(key))for(const value of currentValues)if(!facts[key]?.some(f=>f.value===value&&f.literal===provenance.literal))add(key,value,provenance);
+        const basalOnes=scanned.filter(s=>s.field===key&&s.basal);
+        const currentOnes=scanned.filter(s=>s.field===key&&!s.basal);
+        // Each value keeps its own clause as literal (with unit) and the whole fragment as provenance, apart from the other.
+        const own=(s:ScannedValue)=>({...provenance,literal:s.clause,fragment:provenance.literal,unit:s.unit});
+        for(const s of basalOnes)if(!baseline[key]?.some(b=>b.value===s.value&&b.literal===s.clause))(baseline[key]??=[]).push({value:s.value,...own(s)});
+        if(basalOnes.some(b=>currentOnes.some(cu=>cu.value===b.value)))ambiguousBaseline.add(key);
+        if(!ambiguousBaseline.has(key))for(const s of currentOnes)if(!facts[key]?.some(f=>f.value===s.value))add(key,s.value,own(s));
       }
     }
     if(/^\s*(?:entorno|contexto|servicio|contexto assistencial)\s*:/iu.test(item.text)){

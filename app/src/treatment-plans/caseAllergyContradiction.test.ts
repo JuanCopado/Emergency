@@ -1,12 +1,14 @@
 // C47 acta de Juan, decisión F: alergia en el texto del caso frente a «sin alergia» en el selector (plan independiente). Datos ficticios.
 import {describe, expect, it} from 'vitest';
 import {emptyFrequentContext,verifiedFrequentPlan} from './verifiedFrequentPlan';
-import {allergyFingerprint,allergyReleased,caseAllergyHold} from './caseAllergyContradiction';
+import {allergyConfirmationPatch,allergyGate,allergyStatePatch,caseAllergyHold,readAllergyAudit,type AllergyContext} from './caseAllergyContradiction';
 
 const base='CASO SINTÉTICO · varón 52 a, NAC lóbulo inferior derecho, PA 124/76, SpO2 96 %, peso 78 kg, ClCr 95 mL/min.';
 const plan=(caseText:string,option:'amoxicillin'|'doxycycline',extra:Record<string,string|boolean>={})=>verifiedFrequentPlan('nac-no-grave',{...emptyFrequentContext,caseText,age:'52',weight:'78',crcl:'95',
   scope:'standard',allergy:'none',redFlags:'no',reviewed:true,products:true,criteria:true,option,support:'none',...extra} as never);
 const held=(p:ReturnType<typeof plan>,id:string)=>p.blocks.some(block=>block.reason.startsWith('Alergia escrita en el caso')&&(block.targets.includes(id)||block.targets.includes('*')));
+const anyHold=(p:ReturnType<typeof plan>,id:string)=>p.blocks.some(block=>/conflicto de alergia|Alergia escrita en el caso/u.test(block.reason)&&(block.targets.includes(id)||block.targets.includes('treatments')));
+const amox=[{id:'amoxicillin',name:'Amoxicilina',dose:'500 mg',route:'Oral',timing:'Cada8 h5 días; revisar respuesta/sensibilidad.'}];
 
 describe('F · alergia del texto frente a selector «none»', () => {
   it('alérgeno identificable y mapeable (penicilina → amoxicilina): se retiene solo el afectado', () => {
@@ -38,29 +40,58 @@ describe('F · alergia del texto frente a selector «none»', () => {
   });
 });
 
-describe('F · revalidación: tres condiciones, cualquier cambio invalida', () => {
-  const hold=caseAllergyHold('Alergia a penicilina.',[{id:'amoxicillin',name:'Amoxicilina',dose:'500 mg',route:'VO',timing:'cada 8 h'}]);
-  const fp=allergyFingerprint('Alergia a penicilina.','none',hold.affected);
-  const ok={sourceReconciled:true,medicalConfirmation:{by:'Médico ficticio',at:'2026-12-11T10:00',fingerprint:fp},fingerprint:fp};
-  it('con las tres condiciones y huella vigente se libera', () => {
-    expect(allergyReleased(hold,ok,'Alergia a penicilina.','none')).toBe(true);
+describe('F · liberación: solo conciliación + confirmación médica específica, y nada más', () => {
+  const text=base+' Alergia a penicilina (exantema).';
+  const ctx=(extra:AllergyContext={}):AllergyContext=>({caseText:text,allergy:'none',...extra});
+  const confirm=(context:AllergyContext,agent='penicilinas (bencilpenicilina, amoxicilina)')=>
+    allergyConfirmationPatch(context,amox,{reconciled:true,agent,by:'Médico ficticio',now:'2026-12-12T10:00:00Z'});
+
+  it('la revisión general (reviewed) no libera la acción retenida', () => {
+    const p=plan(text,'amoxicillin',{reviewed:true,products:true,criteria:true});
+    expect(held(p,'amoxicillin')).toBe(true);
   });
-  it('falta conciliación de fuente, confirmación médica o ambas: sigue retenido', () => {
-    expect(allergyReleased(hold,{...ok,sourceReconciled:false},'Alergia a penicilina.','none')).toBe(false);
-    expect(allergyReleased(hold,{...ok,medicalConfirmation:null},'Alergia a penicilina.','none')).toBe(false);
-    expect(allergyReleased(hold,undefined,'Alergia a penicilina.','none')).toBe(false);
+  it('confirmación completa libera; sin conciliar, sin médico o con principio activo genérico no', () => {
+    const patch=confirm(ctx())!;
+    expect(allergyGate({...ctx(),...patch},amox).released).toBe(true);
+    expect(allergyConfirmationPatch(ctx(),amox,{reconciled:false,agent:'penicilinas',by:'Médico',now:'t'})).toBeNull();
+    expect(allergyConfirmationPatch(ctx(),amox,{reconciled:true,agent:'penicilinas',by:'',now:'t'})).toBeNull();
+    expect(allergyConfirmationPatch(ctx(),amox,{reconciled:true,agent:'medicamentos',by:'Médico',now:'t'})).toBeNull();
   });
-  it('un cambio en el texto o en el selector invalida la aprobación previa', () => {
-    expect(allergyReleased(hold,ok,'Alergia a penicilina y sulfamidas.','none')).toBe(false);
-    expect(allergyReleased(hold,ok,'Alergia a penicilina.','present')).toBe(false);
+  it('integrado en el plan: confirmación vigente libera lo afectado; sin ella sigue retenido', () => {
+    const real=plan(text,'amoxicillin').lines;
+    const patch=allergyConfirmationPatch(ctx(),real,{reconciled:true,agent:'penicilinas (bencilpenicilina, amoxicilina)',by:'Médico ficticio',now:'2026-12-12T10:00:00Z'})!;
+    expect(held(plan(text,'amoxicillin',patch),'amoxicillin')).toBe(false);
+    expect(held(plan(text,'amoxicillin'),'amoxicillin')).toBe(true);
   });
-  it('integrado en el plan: confirmación vigente libera el afectado; huella obsoleta lo retiene', () => {
-    const text=base+' Alergia a penicilina (exantema).';
-    const live=caseAllergyHold(text,[{id:'amoxicillin',name:'Amoxicilina',dose:'500 mg',route:'Oral',timing:'Cada8 h5 días; revisar respuesta/sensibilidad.'}]);
-    const good=allergyFingerprint(text,'none',live.affected);
-    const released=plan(text,'amoxicillin',{allergyReconciled:'yes',allergyConfirmBy:'Médico ficticio',allergyConfirmAt:'2026-12-11T10:00',allergyConfirmFp:good});
-    expect(released.blocks.some(block=>block.reason.startsWith('Alergia escrita en el caso'))).toBe(false);
-    const stale=plan(text+' Edad 53.','amoxicillin',{allergyReconciled:'yes',allergyConfirmBy:'Médico ficticio',allergyConfirmAt:'2026-12-11T10:00',allergyConfirmFp:good});
-    expect(held(stale,'amoxicillin')).toBe(true);
+  it('editar el texto invalida la confirmación y la deja auditada; revertir no la restaura', () => {
+    const patch=confirm(ctx())!;
+    const confirmed={...ctx(),...patch};
+    const edited={...confirmed,caseText:text+' Edad 53.'};
+    expect(allergyGate(edited,amox).released).toBe(false);
+    const invalidation=allergyStatePatch(edited,amox,'2026-12-12T11:00:00Z')!;
+    expect(invalidation.allergyConfirmFp).toBe('');
+    const afterEdit={...edited,...invalidation};
+    expect(readAllergyAudit(afterEdit).map(e=>e.action)).toEqual(['confirmada','invalidada']);
+    const reverted={...afterEdit,caseText:text};
+    expect(allergyGate(reverted,amox).released).toBe(false);
+    expect(held(plan(text,'amoxicillin',{...patch,allergyConfirmFp:''}),'amoxicillin')).toBe(true);
+  });
+  it('quitar la alergia del texto tras el conflicto no libera: el conflicto queda registrado', () => {
+    const latched=ctx({allergyLatched:'yes'});
+    const cleaned={...latched,caseText:base};
+    expect(allergyGate(cleaned,amox).released).toBe(false);
+    expect(allergyGate(cleaned,amox).targets).toBe('all');
+    expect(anyHold(plan(base,'doxycycline',{allergyLatched:'yes'}),'doxycycline')).toBe(true);
+  });
+  it('cambiar la línea afectada invalida: la confirmación de amoxicilina no sirve para otra línea', () => {
+    const patch=confirm(ctx())!;
+    const other=[{id:'amoxicillin',name:'Amoxicilina/clavulánico',dose:'875 mg',route:'Oral',timing:'cada 8 h'}];
+    const gate=allergyGate({...ctx(),...patch},other);
+    expect(gate.fp).not.toBe(patch.allergyConfirmFp);
+    expect(gate.released).toBe(false);
+  });
+  it('revisión selectiva: con alergia afectada solo se retiene lo afectado; el resto sigue revisable', () => {
+    const p=plan(text,'doxycycline');
+    expect(anyHold(p,'doxycycline')).toBe(false);
   });
 });

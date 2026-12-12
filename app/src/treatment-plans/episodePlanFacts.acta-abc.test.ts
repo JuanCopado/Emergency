@@ -43,6 +43,15 @@ describe('acta A/B/C · actual frente a basal', () => {
     expect(f.ambiguousBaseline).toContain('weight');
     expect(f.conflicts).toContain('weight');
   });
+  it('A/C: actual y basal distinguidos con unidad, literal de cláusula y fragmento aparte', () => {
+    const a=facts('Peso 80 kg (basal 78 kg).');
+    expect(a.baseline.weight?.[0]).toMatchObject({value:'78',unit:'kg',literal:'basal 78 kg',fragment:'Peso 80 kg (basal 78 kg).'});
+    expect(a.facts.weight?.[0]).toMatchObject({value:'80',unit:'kg'});
+    const c=facts('Peso basal 70 kg, peso 72 kg.');
+    expect(c.baseline.weight?.[0]).toMatchObject({value:'70',unit:'kg',literal:'Peso basal 70 kg'});
+    expect(c.values.weight).toBe('72');
+    expect(facts('SpO2 92 % basal y 88 % ahora.').baseline.spo2?.[0]).toMatchObject({value:'92',unit:'%'});
+  });
   it('un paréntesis con fecha no se trata como cláusula basal (sin cambios)', () => {
     const f=facts('SpO2 94 % (2026-01-01), TA 110/70 mmHg.');
     expect(f.values.spo2).toBe('94');

@@ -1,5 +1,5 @@
 import {actionChecks} from './actionReview';
-import {allergyReleased,caseAllergyHold} from './caseAllergyContradiction';
+import {allergyGate,type AllergyContext} from './caseAllergyContradiction';
 import type {PlanAction} from './planAction';
 import {frequentAssessment} from './frequentAssessment';
 import evidence from './frequentEvidence.json';
@@ -291,12 +291,10 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
  // (alérgeno identificable y mapeable, incluidas reactividades declaradas) o todos (genérico/ambiguo/no mapeable) hasta cumplir
  // las tres condiciones de revalidación; la adrenalina IM de la anafilaxia nunca se retrasa por este motivo.
  if(c.allergy==='none'){
-  const allergyHold=caseAllergyHold(c.caseText,lines);
-  const extra=c as unknown as Record<string,string|boolean|undefined>;
-  const confirmation=extra.allergyConfirmBy&&extra.allergyConfirmAt?{by:String(extra.allergyConfirmBy),at:String(extra.allergyConfirmAt),fingerprint:String(extra.allergyConfirmFp??'')}:null;
-  if(!allergyReleased(allergyHold,{sourceReconciled:extra.allergyReconciled==='yes',medicalConfirmation:confirmation,fingerprint:String(extra.allergyConfirmFp??'')},c.caseText,c.allergy)){
-   const ids=(allergyHold.scope==='all'?[...lines.map(line=>line.id),'treatments']:allergyHold.affected).filter(id=>!(key==='anafilaxia-adulto'&&id==='adrenaline-im'));
-   if(ids.length)hold(ids,allergyHold.reason+' Requiere conciliación de la fuente, confirmación médica auditada de ausencia de alergia al principio activo/clase y reevaluación (cualquier cambio invalida la aprobación previa).');
+  const gate=allergyGate(c as unknown as AllergyContext,lines);
+  if(!gate.released){
+   const ids=(gate.targets==='all'?[...lines.map(line=>line.id),'treatments']:gate.targets).filter(id=>!(key==='anafilaxia-adulto'&&id==='adrenaline-im'));
+   if(ids.length)hold(ids,gate.reason+' Requiere conciliación de la fuente, confirmación médica auditada del principio activo/clase y reevaluación; la revisión general no libera y cualquier cambio de evidencias o de líneas afectadas invalida la confirmación.');
   }
  }
  warnings.push('Plan inicial y fases condicionadas; no administrar todas las alternativas ni confundir registro de revisión con prescripción/alta automática.');
