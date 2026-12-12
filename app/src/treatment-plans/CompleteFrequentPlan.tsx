@@ -9,16 +9,21 @@ import {clinicalText} from './clinicalText';
 import {scopeContextLabel} from './scopeContext';
 import {type CatalogChoice} from './frequentCatalog';
 import {useEffect} from 'react';
-import {writtenAllergy} from './allergyTextConflict';
+import {rememberAllergens,writtenAllergy} from './allergyTextConflict';
+import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {emptyFrequentContext,frequentEvidence,frequentFields,verifiedFrequentPlan,type FrequentContext} from './verifiedFrequentPlan';
 
 const sources:Record<string,{title:string;url:string;section:string;scope:string}>=frequentEvidence.sources;
 export default function CompleteFrequentPlan({condition,episode,catalog,caseText,onCaseChange,onConditionChange}:{condition:string;catalog:CatalogChoice[];episode:EpisodePlanFacts;caseText:string;onCaseChange:(value:string)=>void;onConditionChange:(value:string)=>void}){
  const [local,setContext]=usePlanContext<FrequentContext>(condition,{...emptyFrequentContext,caseText});
- const c:FrequentContext=contextForPlan(local,episode);
- // Acta F (Codex 7642583428): an allergy once documented in this case stays on record until it is reconciled.
+ const {draft}=useClinicalNoteDraft();
+ // Acta F (Codex 7642583428, Work 7649717524): every allergen documented in this episode, in any plan, stays on record
+ // until it is reconciled; replacing or removing it in the text never lifts its retention. A new episode starts empty.
+ const episodeSeen=Object.values(draft.adultPlanDrafts).reduce((seen,slot)=>rememberAllergens(seen,String(slot?.context?.allergyTextSeen??'')),'');
+ const c:FrequentContext={...contextForPlan(local,episode),allergyTextSeen:rememberAllergens(episodeSeen,local.allergyTextSeen)};
  const written=writtenAllergy(c.caseText);
- useEffect(()=>{if(written&&written!==local.allergyTextSeen)setContext(old=>({...old,allergyTextSeen:written}));},[written,local.allergyTextSeen,setContext]);
+ const remembered=rememberAllergens(local.allergyTextSeen,written);
+ useEffect(()=>{if(written&&remembered!==local.allergyTextSeen)setContext(old=>({...old,allergyTextSeen:rememberAllergens(old.allergyTextSeen,written)}));},[written,remembered,local.allergyTextSeen,setContext]);
  const plan=verifiedFrequentPlan(condition,c);
  const episodeBlocks=episodeActionBlocks(episode,plan.lines);
  plan.missing.push(...episodeBlocks.map(block=>block.reason));

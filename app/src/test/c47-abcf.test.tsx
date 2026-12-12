@@ -5,13 +5,13 @@ import {fireEvent,render,screen,within} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import {describe,expect,it} from 'vitest';
 import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
-import {ClinicalNoteDraftProvider,useNoteDraftField,type Draft} from '../clinical-note/draft';
+import {ClinicalNoteDraftProvider,useClinicalNoteDraft,useNoteDraftField,type Draft} from '../clinical-note/draft';
 import {emptyState,makeDoc,upsertDoc} from '../clinical-note/integration/engine';
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import rawNote from './fixtures/candidate-export-note.json';
 import {contextForPlan,episodePlanFacts} from '../treatment-plans/episodePlanFacts';
 import {applicability,reviewProjection} from '../treatment-plans/actionReview';
-import {allergenNames,allergyTextConflict,confirmedAbsence} from '../treatment-plans/allergyTextConflict';
+import {allergenNames,allergyTextConflict,confirmedAbsence,rememberAllergens} from '../treatment-plans/allergyTextConflict';
 import {emptyFrequentContext,verifiedFrequentPlan,type FrequentContext} from '../treatment-plans/verifiedFrequentPlan';
 import {synchronizeEpisodePlanDocuments} from '../treatment-plans/episodePlanDocuments';
 import {candidateExportProjection} from '../treatment-plans/candidatePlanExport';
@@ -149,8 +149,29 @@ describe('Acta F · texto del caso con alergia frente a selector «sin alergias�
     const plan=nac({caseText:edited,allergyTextSeen:seen});
     expect(plan.missing.join(' ')).toMatch(/documentaba alergia.*ya no consta tras una edición.*no levanta la retención/);
     expect(applicability(line(plan,'amoxicillin'))).toBe('REFERENCIA');
-    expect(nac({caseText:edited,allergyTextSeen:seen,allergyTextResolution:confirmedAbsence(seen)}).missing).toEqual([]);
+    expect(nac({caseText:edited,allergyTextSeen:seen,allergyTextResolution:confirmedAbsence('penicilina')}).missing).toEqual([]);
     expect(nac({caseText:edited,allergyTextSeen:seen,allergy:'present'}).missing.join(' ')).not.toMatch(/documentaba alergia/);
+  });
+  it('Work 7649717524 · A no identificada → B identificada → negación: nunca se libera la retención por sustitución del texto',()=>{
+    const head='CASO SINTÉTICO · varón 52 a, NAC LID. ';
+    const textA=head+'Alergia a contraste yodado.',textB=head+'Alergia a penicilina.',textN=head+'Sin alergias conocidas.';
+    const seenA=rememberAllergens('','Alergia a contraste yodado.');
+    expect(seenA).toBe('contraste yodado');
+    expect(nac({caseText:textA,option:'doxycycline'}).missing.join(' ')).toMatch(/se retienen TODOS/);
+    // B sustituye a A sin conciliar A: la retención total de A se mantiene y B se añade.
+    const planB=nac({caseText:textB,option:'doxycycline',allergyTextSeen:seenA});
+    expect(planB.missing.join(' ')).toMatch(/documenta alergia \(«Alergia a penicilina\.»\) y antes documentaba «contraste yodado», sin conciliar.*la sustitución del texto no levanta la retención.*se retienen TODOS/);
+    expect(applicability(line(planB,'doxycycline'))).toBe('REFERENCIA');
+    // Negación posterior: siguen A y B, y la confirmación de solo uno de ellos no levanta nada.
+    const seenAB=rememberAllergens(seenA,'Alergia a penicilina.');
+    expect(seenAB).toBe('contraste yodado; penicilina');
+    const planN=nac({caseText:textN,option:'doxycycline',allergyTextSeen:seenAB});
+    expect(planN.missing.join(' ')).toMatch(/documentaba alergia \(«contraste yodado; penicilina»\).*se retienen TODOS/);
+    expect(nac({caseText:textN,option:'doxycycline',allergyTextSeen:seenAB,allergyTextResolution:confirmedAbsence('penicilina')}).missing.join(' ')).toMatch(/se retienen TODOS/);
+    expect(nac({caseText:textN,option:'doxycycline',allergyTextSeen:seenAB,allergyTextResolution:confirmedAbsence('contraste yodado; penicilina')}).missing).toEqual([]);
+    // Orden inverso (B identificada → A no identificada): pasa de retención selectiva a total, nunca al revés.
+    expect(nac({caseText:textA,option:'doxycycline',allergyTextSeen:'penicilina'}).missing.join(' ')).toMatch(/antes documentaba «penicilina».*se retienen TODOS/);
+    expect(rememberAllergens('penicilina','Alergia a Penicilina (exantema).')).toBe('penicilina');
   });
   it('anafilaxia conserva su excepción: la adrenalina IM no se retiene por este conflicto',()=>{
     const plan=verifiedFrequentPlan('anafilaxia-adulto',{...emptyFrequentContext,caseText:PEN,age:'52',allergy:'none'});
@@ -201,11 +222,55 @@ describe('Acta F · interfaz del plan independiente (recorrido de Codex 76425834
     fireEvent.change(screen.getByLabelText('Alergia a medicamentos/productos de ESTE plan'),{target:{value:'none'}});
     expect(screen.getByRole('combobox',{name:/Conflicto de alergia: el caso documenta «Alergia a penicilina\.»/})).toBeTruthy();
     fireEvent.change(caseBox(),{target:{value:'CASO SINTÉTICO · varón 52 a, NAC LID. Sin alergias conocidas.'}});
-    const reconcile=screen.getByRole('combobox',{name:/Conflicto de alergia: el caso documentaba «Alergia a penicilina\.»/});
+    const reconcile=screen.getByRole('combobox',{name:/Conflicto de alergia: el caso documentaba «penicilina»/});
     expect(document.body.textContent).toMatch(/ya no consta tras una edición/);
-    fireEvent.change(reconcile,{target:{value:confirmedAbsence('Alergia a penicilina.')}});
+    fireEvent.change(reconcile,{target:{value:confirmedAbsence('penicilina')}});
     expect(document.body.textContent).not.toMatch(/ya no consta tras una edición/);
     expect(document.body.textContent).toMatch(/Conflicto de alergia resuelto por el clínico/);
+  });
+});
+
+function NewEpisode(){
+  const {reset}=useClinicalNoteDraft();
+  return <button type="button" onClick={reset}>Nuevo episodio de prueba</button>;
+}
+describe('Acta F · secuencias de Work 7649717524 en la interfaz independiente',()=>{
+  const head='CASO SINTÉTICO · varón 52 a, NAC LID. ';
+  const mount=()=>render(<MemoryRouter><ClinicalNoteDraftProvider><NewEpisode/><AdultTreatmentPlans/></ClinicalNoteDraftProvider></MemoryRouter>);
+  const caseBox=()=>screen.getByLabelText('Caso de evaluación · entrada libre');
+  const selector=()=>screen.getByLabelText('Alergia a medicamentos/productos de ESTE plan');
+  const condition=(value:string)=>fireEvent.change(screen.getByLabelText('Patología del adulto'),{target:{value}});
+  it('A → B → negación en el mismo plan: A y B siguen en el registro de conciliación',()=>{
+    mount();condition('nac-no-grave');
+    fireEvent.change(caseBox(),{target:{value:head+'Alergia a contraste yodado.'}});
+    fireEvent.change(selector(),{target:{value:'none'}});
+    fireEvent.change(caseBox(),{target:{value:head+'Alergia a penicilina.'}});
+    expect(document.body.textContent).toMatch(/antes documentaba «contraste yodado», sin conciliar/);
+    fireEvent.change(caseBox(),{target:{value:head+'Sin alergias conocidas.'}});
+    expect(screen.getByRole('combobox',{name:/Conflicto de alergia: el caso documentaba «contraste yodado; penicilina»/})).toBeTruthy();
+    expect(document.body.textContent).toMatch(/se retienen TODOS los tratamientos/);
+  });
+  it('cambio de plan en el mismo episodio: la alergia vista en otro plan sigue retenida tras borrarla del texto',()=>{
+    mount();condition('nac-no-grave');
+    fireEvent.change(caseBox(),{target:{value:head+'Alergia a contraste yodado.'}});
+    fireEvent.change(selector(),{target:{value:'none'}});
+    fireEvent.change(caseBox(),{target:{value:head+'Sin alergias conocidas.'}});
+    condition('pielonefritis-estable');
+    fireEvent.change(selector(),{target:{value:'none'}});
+    expect(screen.getByRole('combobox',{name:/Conflicto de alergia: el caso documentaba «contraste yodado»/})).toBeTruthy();
+    condition('nac-no-grave');
+    expect(screen.getByRole('combobox',{name:/Conflicto de alergia: el caso documentaba «contraste yodado»/})).toBeTruthy();
+  });
+  it('aislamiento entre episodios: un episodio nuevo no hereda alergias del anterior',()=>{
+    mount();condition('nac-no-grave');
+    fireEvent.change(caseBox(),{target:{value:head+'Alergia a contraste yodado.'}});
+    fireEvent.change(selector(),{target:{value:'none'}});
+    fireEvent.click(screen.getByRole('button',{name:'Nuevo episodio de prueba'}));
+    condition('nac-no-grave');
+    fireEvent.change(caseBox(),{target:{value:head+'Sin alergias conocidas.'}});
+    fireEvent.change(selector(),{target:{value:'none'}});
+    expect(screen.queryByRole('combobox',{name:/Conflicto de alergia/})).toBeNull();
+    expect(document.body.textContent).not.toMatch(/contraste yodado/);
   });
 });
 
