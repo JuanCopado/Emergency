@@ -15,6 +15,8 @@ export type AllergyTextConflict = {
   /** Allergen names read from the literal (reaction in parentheses removed). */
   allergens: string[];
   mode: 'selective' | 'all';
+  /** The allergy is no longer written (the text was edited) but was documented earlier in this plan: still unresolved. */
+  edited: boolean;
   affected: {id: string; name: string}[];
 };
 
@@ -36,12 +38,15 @@ export function writtenAllergy(caseText: string): string {
   return facts.values.allergy === 'none' ? '' : facts.allergies.trim();
 }
 
-export function allergyTextConflict(caseText: string, lines: readonly {id: string; name: string; dose?: string; route?: string; timing?: string}[]): AllergyTextConflict | null {
-  const literal = writtenAllergy(caseText);
+export function allergyTextConflict(caseText: string, lines: readonly {id: string; name: string; dose?: string; route?: string; timing?: string}[], remembered = ''): AllergyTextConflict | null {
+  const written = writtenAllergy(caseText);
+  // Codex 7642583428: editing the allergy out of the text never lifts the retention by itself.
+  const literal = written || remembered.trim();
+  const edited = !written;
   if (!literal) return null;
   const allergens = allergenNames(literal);
   const mapped = allergens.length > 0 && allergens.every(name => classesOf(name).length > 0);
-  if (!mapped) return {literal, allergens, mode: 'all', affected: lines.map(({id, name}) => ({id, name}))};
+  if (!mapped) return {literal, allergens, mode: 'all', edited, affected: lines.map(({id, name}) => ({id, name}))};
   const affected = lines.filter(line => {
     const drug = line.name.split('·')[0]?.trim() ?? '';
     const tokens = fold(drug).split(/[ /+-]/);
@@ -49,7 +54,7 @@ export function allergyTextConflict(caseText: string, lines: readonly {id: strin
     const plan = ['se pauta', drug, line.dose ?? '', line.route ?? '', line.timing ?? ''].join(' ');
     return reviewNoteMedication({allergies: literal, meds: '', plan}).some(finding => finding.severity === 'alert');
   }).map(({id, name}) => ({id, name}));
-  return {literal, allergens, mode: 'selective', affected};
+  return {literal, allergens, mode: 'selective', edited, affected};
 }
 
 /** Value stored when the clinician confirms, after review, that there is no allergy to the written drug or class. */

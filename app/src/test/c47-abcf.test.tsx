@@ -143,6 +143,15 @@ describe('Acta F · texto del caso con alergia frente a selector «sin alergias�
     expect(plan.missing.join(' ')).toMatch(/se retienen TODOS/);
     expect(plan.missing).not.toEqual(nac({allergyTextResolution:stale}).missing);
   });
+  it('Codex 7642583428 · editar el texto a «Sin alergias conocidas» no levanta la retención por sí solo',()=>{
+    const edited='CASO SINTÉTICO C47 · varón 52 a, NAC LID. Sin alergias conocidas. Peso 78 kg, ClCr 95 mL/min.';
+    const seen='Alergia a penicilina (exantema).';
+    const plan=nac({caseText:edited,allergyTextSeen:seen});
+    expect(plan.missing.join(' ')).toMatch(/documentaba alergia.*ya no consta tras una edición.*no levanta la retención/);
+    expect(applicability(line(plan,'amoxicillin'))).toBe('REFERENCIA');
+    expect(nac({caseText:edited,allergyTextSeen:seen,allergyTextResolution:confirmedAbsence(seen)}).missing).toEqual([]);
+    expect(nac({caseText:edited,allergyTextSeen:seen,allergy:'present'}).missing.join(' ')).not.toMatch(/documentaba alergia/);
+  });
   it('anafilaxia conserva su excepción: la adrenalina IM no se retiene por este conflicto',()=>{
     const plan=verifiedFrequentPlan('anafilaxia-adulto',{...emptyFrequentContext,caseText:PEN,age:'52',allergy:'none'});
     expect(plan.missing.join(' ')).not.toMatch(/documenta alergia/);
@@ -164,18 +173,39 @@ describe('Acta A/B/C/F · interfaz del plan conectado a la historia',()=>{
   it('muestra el basal excluido (A) y la alerta de discrepancia de SpO₂ (B)',()=>{
     open(LEAD+A+'\n'+B1,'epoc-agudizado');
     const panel=screen.getByRole('region',{name:'Datos de la historia del episodio'});
-    expect(within(panel).getByTestId('plan-baseline-weight').textContent).toMatch(/Peso real basal excluido: 78 kg · Peso 80 kg \(basal 78 kg\)\. .*no se usa en el cálculo/);
-    expect(within(panel).getByTestId('plan-baseline-spo2').textContent).toMatch(/SpO₂ basal excluido: 94 %/);
+    // Codex 7642583428 (A/C): actual y basal rotulados por separado; el literal queda como procedencia.
+    expect(within(panel).getByTestId('plan-current-weight').textContent).toBe('Actual (usado en el cálculo): 80 kg · procedencia: «Peso 80 kg (basal 78 kg).»');
+    expect(within(panel).getByTestId('plan-baseline-weight').textContent).toMatch(/^Peso real · basal \(excluido del cálculo\): 78 kg · descartado · procedencia: «Peso 80 kg \(basal 78 kg\)\.»/);
+    expect(within(panel).getByTestId('plan-baseline-spo2').textContent).toMatch(/^SpO₂ · basal \(excluido del cálculo\): 94 %/);
     expect(within(panel).getAllByRole('alert').map(node=>node.textContent).join(' ')).toMatch(/SpO₂ actual 88 % frente a basal 94 %/);
   });
   it('C: basal 70 kg visible como descartado',()=>{
     open(LEAD+C,'nac-no-grave');
-    expect(screen.getByTestId('plan-baseline-weight').textContent).toMatch(/basal excluido: 70 kg.*descartado/);
+    expect(screen.getByTestId('plan-current-weight').textContent).toMatch(/^Actual \(usado en el cálculo\): 72 kg · procedencia/);
+    expect(screen.getByTestId('plan-baseline-weight').textContent).toMatch(/basal \(excluido del cálculo\): 70 kg · descartado/);
+    expect(screen.getByTestId('plan-baseline-weight').textContent).not.toMatch(/: 72 kg/);
   });
   it('F: con alergia escrita y selector «sin alergias» aparece el registro explícito de conciliación',()=>{
     open(PEN,'nac-no-grave');
     fireEvent.change(screen.getByLabelText('Alergia a medicamentos/productos de ESTE plan'),{target:{value:'none'}});
     expect(screen.getByRole('combobox',{name:/Conflicto de alergia: el caso documenta «Alergia a penicilina \(exantema\)\.»/})).toBeTruthy();
+  });
+});
+
+describe('Acta F · interfaz del plan independiente (recorrido de Codex 7642583428)',()=>{
+  it('la edición del texto mantiene la retención y ofrece el registro de conciliación; la confirmación la levanta',()=>{
+    render(<MemoryRouter><ClinicalNoteDraftProvider><AdultTreatmentPlans/></ClinicalNoteDraftProvider></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Patología del adulto'),{target:{value:'nac-no-grave'}});
+    const caseBox=()=>screen.getByLabelText('Caso de evaluación · entrada libre');
+    fireEvent.change(caseBox(),{target:{value:'CASO SINTÉTICO · varón 52 a, NAC LID. Alergia a penicilina.'}});
+    fireEvent.change(screen.getByLabelText('Alergia a medicamentos/productos de ESTE plan'),{target:{value:'none'}});
+    expect(screen.getByRole('combobox',{name:/Conflicto de alergia: el caso documenta «Alergia a penicilina\.»/})).toBeTruthy();
+    fireEvent.change(caseBox(),{target:{value:'CASO SINTÉTICO · varón 52 a, NAC LID. Sin alergias conocidas.'}});
+    const reconcile=screen.getByRole('combobox',{name:/Conflicto de alergia: el caso documentaba «Alergia a penicilina\.»/});
+    expect(document.body.textContent).toMatch(/ya no consta tras una edición/);
+    fireEvent.change(reconcile,{target:{value:confirmedAbsence('Alergia a penicilina.')}});
+    expect(document.body.textContent).not.toMatch(/ya no consta tras una edición/);
+    expect(document.body.textContent).toMatch(/Conflicto de alergia resuelto por el clínico/);
   });
 });
 

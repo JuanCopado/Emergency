@@ -8,12 +8,17 @@ import {usePlanContext,usePlanReview} from './usePlanReview';
 import {clinicalText} from './clinicalText';
 import {scopeContextLabel} from './scopeContext';
 import {type CatalogChoice} from './frequentCatalog';
+import {useEffect} from 'react';
+import {writtenAllergy} from './allergyTextConflict';
 import {emptyFrequentContext,frequentEvidence,frequentFields,verifiedFrequentPlan,type FrequentContext} from './verifiedFrequentPlan';
 
 const sources:Record<string,{title:string;url:string;section:string;scope:string}>=frequentEvidence.sources;
 export default function CompleteFrequentPlan({condition,episode,catalog,caseText,onCaseChange,onConditionChange}:{condition:string;catalog:CatalogChoice[];episode:EpisodePlanFacts;caseText:string;onCaseChange:(value:string)=>void;onConditionChange:(value:string)=>void}){
  const [local,setContext]=usePlanContext<FrequentContext>(condition,{...emptyFrequentContext,caseText});
  const c:FrequentContext=contextForPlan(local,episode);
+ // Acta F (Codex 7642583428): an allergy once documented in this case stays on record until it is reconciled.
+ const written=writtenAllergy(c.caseText);
+ useEffect(()=>{if(written&&written!==local.allergyTextSeen)setContext(old=>({...old,allergyTextSeen:written}));},[written,local.allergyTextSeen,setContext]);
  const plan=verifiedFrequentPlan(condition,c);
  const episodeBlocks=episodeActionBlocks(episode,plan.lines);
  plan.missing.push(...episodeBlocks.map(block=>block.reason));
