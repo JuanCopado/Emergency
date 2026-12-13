@@ -232,6 +232,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const age=Number(source.age.replace(',','.'))/(source.ageUnit==='months'?12:1);
   if(/^\d+(?:[.,]\d+)?$/u.test(source.age)&&age>=0&&age<=120)add('age',String(age),{...episodeField,literal:source.age});
   if(/^\d+(?:[.,]\d+)?$/u.test(source.therapyWeight))add('weight',String(Number(source.therapyWeight.replace(',','.'))),{...episodeField,literal:source.therapyWeight});
+  const baselines:BaselineTrace[]=[],notices:string[]=[];
   for(const vital of source.vitalSets??[]){
     const pressure=/^(\d{2,3})\s*\/\s*(\d{2,3})(?:\s*mmHg)?$/iu.exec(vital.bp?.trim()??'');
     const provenance={document:vital.source||'Constantes del episodio',date:null,time:vital.time_label};
@@ -239,7 +240,12 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
       add('sbp',pressure[1],{...provenance,literal:vital.bp??''});
       add('dbp',pressure[2],{...provenance,literal:vital.bp??''});
     }
-    if(vital.spo2!==null&&Number.isFinite(vital.spo2))add('spo2',String(vital.spo2),{...provenance,literal:vital.spo2+' %'});
+    if(vital.spo2!==null&&Number.isFinite(vital.spo2)){
+      const value=String(vital.spo2);
+      if(basalWord.test(vital.time_label??'')){
+        baselines.push({field:'spo2',value,literal:value+' % · '+vital.time_label,document:provenance.document});
+      }else add('spo2',value,{...provenance,literal:value+' %'});
+    }
   }
   const allergyConflict=note.flags.some(flag=>flag.code==='allergy_contradiction');
   // HC-PT-01: a specific denial («Nega alergia à dipirona») is not an allergy and is never passed as one; a general
@@ -264,7 +270,6 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   };
   const held=new Set<Field>();
   const ambiguousBaseline=new Set<Field>();
-  const baselines:BaselineTrace[]=[],notices:string[]=[];
   // F-A01 (PR235): written observations are kept until the date of each field is known, so an ambiguous field keeps
   // every observation with value, date, literal and document while it stays withheld.
   const pending:{key:Field;value:string;provenance:Omit<Provenance,'value'>;active:boolean}[]=[];

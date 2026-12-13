@@ -22,6 +22,19 @@ const A='Peso 80 kg (basal 78 kg).';
 const B1='SpO2 basal 94 %; SpO2 actual 88 %.';
 const B2='SpO2 92 % basal y 88 % ahora.';
 const C='Peso basal 70 kg, peso 72 kg.';
+describe('Acta B · constantes introducidas manualmente',()=>{
+  const vital={time_label:'basal',bp:null,hr:null,rr:null,spo2:94,oxygen:null,temperature_c:null,gcs:null,source:'clinician_entry' as const};
+  it.each(['','SpO2 actual 88 %'])('excluye la basal del contexto con texto «%s»',workspaceText=>{
+    const result=episodePlanFacts({...blank,workspaceText,vitalSets:[vital]});
+    expect(contextForPlan({spo2:'',caseText:''},result).spo2).toBe(workspaceText?'88':'');
+    expect(result.baselines).toContainEqual({field:'spo2',value:'94',literal:'94 % · basal',document:'clinician_entry'});
+    expect(result.notices.some(n=>n.includes('88 %')&&n.includes('94 %'))).toBe(Boolean(workspaceText));
+  });
+  it('conserva la medición manual actual si otra fila es basal',()=>{
+    const result=episodePlanFacts({...blank,vitalSets:[vital,{...vital,time_label:'actual',spo2:88}]});
+    expect(result.values.spo2).toBe('88');
+  });
+});
 /** Three entry routes of the same text: quick paste (transient), saved paste in the history, and a classic text file. */
 const routes:Record<string,(text:string)=>ReturnType<typeof episodePlanFacts>>={
   'pegado rápido':text=>episodePlanFacts({...blank,workspaceText:text}),
