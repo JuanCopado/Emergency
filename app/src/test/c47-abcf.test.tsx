@@ -307,3 +307,56 @@ describe('Acta A/B/C · contrato exportado (JSON que alimenta PDF/DOCX)',()=>{
     expect(exported).toContain('SpO2 basal 94 %; SpO2 actual 88 %.');
   });
 });
+
+// Work 7667246111 (13/12/2026): la conciliación explícita caduca con cada edición de una fuente de la HC.
+const HC_HEAD='CASO SINTÉTICO W13 · varón 52 a, NAC LID. Peso 78 kg, ClCr 95 mL/min. ';
+function HcSources(){
+  const [,setText]=useNoteDraftField('workspaceText');
+  const [,setAllergies]=useNoteDraftField('allergies');
+  return <>
+    <button type="button" onClick={()=>setText(HC_HEAD+'Alergia a penicilina (exantema).')}>HC con penicilina</button>
+    <button type="button" onClick={()=>setText(HC_HEAD+'Sin alergias conocidas.')}>HC negada</button>
+    <button type="button" onClick={()=>setText(HC_HEAD+'Sin alergias conocidas. Afebril.')}>HC negada editada</button>
+    <button type="button" onClick={()=>setAllergies('Sin alergias medicamentosas conocidas')}>Selector HC sin alergias</button>
+    <AdultTreatmentPlans/>
+  </>;
+}
+describe('Acta F · caducidad de la conciliación al editar la HC (Work 7667246111)',()=>{
+  const press=(name:string)=>fireEvent.click(screen.getByRole('button',{name}));
+  const reconcile=()=>screen.getByRole('combobox',{name:/Conflicto de alergia: el caso documentaba «penicilina»/}) as HTMLSelectElement;
+  const resolved=()=>/Conflicto de alergia resuelto por el clínico/.test(document.body.textContent??'');
+  const start=()=>{
+    render(<MemoryRouter><ClinicalNoteDraftProvider><HcSources/></ClinicalNoteDraftProvider></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Patología del adulto'),{target:{value:'nac-no-grave'}});
+    press('HC con penicilina');press('HC negada');
+    fireEvent.change(reconcile(),{target:{value:confirmedAbsence('penicilina')}});
+    expect(reconcile().value).toBe(confirmedAbsence('penicilina'));
+    expect(resolved()).toBe(true);
+  };
+  it('A recordado → negación → confirmación → edición de la fuente manteniendo la negación: la confirmación caduca',()=>{
+    start();
+    press('HC negada editada');
+    expect(reconcile().value).toBe('');
+    expect(resolved()).toBe(false);
+    expect(document.body.textContent).toMatch(/la edición no levanta la retención/);
+  });
+  it('fuente A → B → A: la confirmación no revive al volver al texto confirmado',()=>{
+    start();
+    press('HC negada editada');press('HC negada');
+    expect(reconcile().value).toBe('');
+    expect(resolved()).toBe(false);
+  });
+  it('cambio del campo de alergias de la HC manteniendo la negación: la confirmación caduca',()=>{
+    start();
+    press('Selector HC sin alergias');
+    expect(reconcile().value).toBe('');
+    expect(resolved()).toBe(false);
+  });
+  it('tras caducar se conserva el alérgeno visto y una nueva confirmación explícita vuelve a levantar la retención',()=>{
+    start();
+    press('HC negada editada');
+    expect(resolved()).toBe(false);
+    fireEvent.change(reconcile(),{target:{value:confirmedAbsence('penicilina')}});
+    expect(resolved()).toBe(true);
+  });
+});
