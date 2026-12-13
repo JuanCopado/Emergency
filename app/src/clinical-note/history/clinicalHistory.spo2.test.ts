@@ -1,0 +1,101 @@
+// @vitest-environment node
+// C47 B1: documentary classification only. Synthetic data, no clinical release or calculation authorisation.
+import { describe, expect, it } from 'vitest';
+import { emptyState, integrate, makeDoc, upsertDoc } from '../integration/engine';
+import { buildClinicalHistory } from './clinicalHistory';
+import { toPlanInput } from './contract';
+import { renderHistory } from './historyDocument';
+
+const stateOf = (text: string) => upsertDoc(emptyState(), makeDoc({ id: 'b1', name: 'Aportación 1', kind: 'paste', text }));
+const sectionSix = (text: string) => text.slice(text.indexOf('\n6. '), text.indexOf('\n7. '));
+
+describe('C47 B1 · SpO2 with explicit temporal qualifiers in the principal history', () => {
+  it.each(['', 'Plan:\n', 'Plan: control ambulatorio.\n'])('keeps labelled observations outside the preceding plan: %s', prefix => {
+    const text = prefix + 'CASE B1: SpO2 basal 94 %; SpO2 actual 88 %';
+    const history = buildClinicalHistory(stateOf(text));
+    expect(history.vitals.map(v => v.text)).toEqual(['CASE B1: SpO2 basal 94 %', 'SpO2 actual 88 %']);
+    for (const vital of history.vitals) {
+      const source = vital.provenance[0]!;
+      expect(text.slice(source.start, source.end)).toBe(vital.text);
+    }
+    expect(history.sections.plan.map(p => p.text).join(' ')).not.toContain('SpO2');
+  });
+
+  it.each([
+    ['SpO2 basal 94 %; SpO2 actual 88 %', ['uncertain', 'current']],
+    ['SpO2 92 % basal y 88 % ahora', ['uncertain']],
+    ['SpO₂ basal 94 %', ['uncertain']],
+    ['SpO2 actual 88 %', ['current']],
+  ])('does not tag a baseline or a mixed literal as a current fact: %s', (text, expected) => {
+    const payload = toPlanInput(buildClinicalHistory(stateOf(text)));
+    expect(payload.facts.map(f => f.temporality)).toEqual(expected);
+    expect(payload.facts.every(f => f.value === null && f.unit === null)).toBe(true);
+    expect(payload.contract.runtime_allowed).toBe(false);
+  });
+  it.each([
+    ['SpO2 basal 94 %; SpO2 actual 88 %', ['SpO2 basal 94 %', 'SpO2 actual 88 %']],
+    ['SpO₂ basal 94 %; SpO₂ actual 88 %.', ['SpO₂ basal 94 %', 'SpO₂ actual 88 %.']],
+    ['SatO2 basal: 94 %; SatO2 actual: 88 %.', ['SatO2 basal: 94 %', 'SatO2 actual: 88 %.']],
+  ] as const)('places both observations from %s in section 6 with exact provenance', (text, literals) => {
+    const state = stateOf(text);
+    const history = buildClinicalHistory(state);
+    expect(history.vitals.map(entry => entry.text)).toEqual(literals);
+    expect(history.unclassified).toEqual([]);
+    for (const entry of history.vitals) {
+      expect(entry.provenance).toHaveLength(1);
+      const source = entry.provenance[0]!;
+      expect(source).toMatchObject({ docId: 'b1', batch: 1, quote: entry.text });
+      expect(text.slice(source.start, source.end)).toBe(entry.text);
+    }
+    const report = renderHistory(history, { language: 'es' });
+    for (const literal of literals) {
+      expect(sectionSix(report)).toContain(`${literal} ⟨aportación 1⟩`);
+      expect(report.split(literal)).toHaveLength(2);
+    }
+    const contract = toPlanInput(history);
+    expect(contract.facts.map(fact => [fact.section, fact.text])).toEqual(literals.map(text => ['vitals', text]));
+    expect(contract.contract.runtime_allowed).toBe(false);
+    // This repair classifies the written observation; it does not create numeric facts or select a current value.
+    expect(integrate(state, { narrative: true }).items.flatMap(item => item.facts)).toEqual([]);
+    expect(history.conflicts.some(conflict => conflict.code === 'vital_value_conflict')).toBe(false);
+  });
+
+  it.each(['Alergias: alergia a penicilina con exantema.', 'Medicación habitual: enalapril 10 mg cada 24 h.'])(
+    'does not absorb a measured SpO2 line into %s', heading => {
+      const history = buildClinicalHistory(stateOf(`${heading}\nSpO2 basal 94 %; SpO2 actual 88 %`));
+      expect(history.vitals.map(entry => entry.text)).toEqual(['SpO2 basal 94 %', 'SpO2 actual 88 %']);
+      expect(history.sections.allergies_meds.map(entry => entry.text).join(' ')).not.toContain('SpO2');
+      expect(history.sections.allergies_meds).toHaveLength(1);
+    });
+
+  it('preserves the existing B2 wording and both written percentages', () => {
+    const text = 'SpO2 92 % basal y 88 % ahora';
+    const history = buildClinicalHistory(stateOf(text));
+    expect(history.vitals.map(entry => entry.text)).toEqual([text]);
+    expect(sectionSix(renderHistory(history, { language: 'es' }))).toContain(`${text} ⟨aportación 1⟩`);
+    expect(toPlanInput(history).contract.runtime_allowed).toBe(false);
+  });
+
+  it.each([
+    'CASE B1: SpO2 objetivo 94 %',
+    'No consta SpO2 actual', 'SpO2 actual no medida', 'SpO2 basal', 'SpO2 actual',
+    'SpO2 objetivo 94 %', 'FiO2 basal 40 %', 'SpO2 actual 88 mg', 'SpO2 actual 8800 %',
+    'SpO2 actual 94 % no confirmada',
+  ])('does not promote a missing, uncertain, unrelated or malformed observation: %s', text => {
+    const history = buildClinicalHistory(stateOf(text));
+    expect(history.vitals).toEqual([]);
+    expect([...Object.values(history.sections).flat(), ...history.unclassified].map(entry => entry.text)).toContain(text);
+  });
+
+  it('keeps a plan instruction under its heading', () => {
+    const history = buildClinicalHistory(stateOf('Plan: mantener SpO2 basal 94 %'));
+    expect(history.vitals).toEqual([]);
+    expect(history.sections.plan.map(entry => entry.text)).toEqual(['mantener SpO2 basal 94 %']);
+  });
+
+  it('keeps an explicit past-history heading instead of promoting it to current vital signs', () => {
+    const history = buildClinicalHistory(stateOf('Antecedentes: SpO2 basal 94 %'));
+    expect(history.vitals).toEqual([]);
+    expect(history.sections.background.map(entry => entry.text)).toContain('SpO2 basal 94 %');
+  });
+});
