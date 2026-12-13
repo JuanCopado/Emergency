@@ -10,6 +10,7 @@ import {emptyState,makeDoc,upsertDoc} from '../clinical-note/integration/engine'
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import rawNote from './fixtures/candidate-export-note.json';
 import {contextForPlan,episodePlanFacts} from '../treatment-plans/episodePlanFacts';
+import EpisodeFactsPanel from '../treatment-plans/EpisodeFactsPanel';
 import {applicability,reviewProjection} from '../treatment-plans/actionReview';
 import {allergenNames,allergyTextConflict,confirmedAbsence,rememberAllergens} from '../treatment-plans/allergyTextConflict';
 import {emptyFrequentContext,verifiedFrequentPlan,type FrequentContext} from '../treatment-plans/verifiedFrequentPlan';
@@ -24,6 +25,40 @@ const B2='SpO2 92 % basal y 88 % ahora.';
 const C='Peso basal 70 kg, peso 72 kg.';
 describe('Acta B · constantes introducidas manualmente',()=>{
   const vital={time_label:'basal',bp:null,hr:null,rr:null,spo2:94,oxygen:null,temperature_c:null,gcs:null,source:'clinician_entry' as const};
+  it('excluye la TA basal del cálculo y conserva el literal y origen de la fila',()=>{
+    const row={...vital,time_label:'TA basal',bp:'90/60 mmHg'};
+    const result=episodePlanFacts({...blank,vitalSets:[row]});
+    expect(contextForPlan({sbp:'',dbp:'',spo2:''},result)).toMatchObject({sbp:'',dbp:'',spo2:''});
+    expect(result.facts.sbp).toBeUndefined();
+    expect(result.facts.dbp).toBeUndefined();
+    expect(result.baselines).toEqual(expect.arrayContaining([
+      {field:'sbp',value:'90',literal:'90/60 mmHg · TA basal',document:'clinician_entry'},
+      {field:'dbp',value:'60',literal:'90/60 mmHg · TA basal',document:'clinician_entry'},
+    ]));
+    expect(row.bp).toBe('90/60 mmHg');
+  });
+  it('muestra unidades y origen incluso si la única fila es baseline',()=>{
+    const result=episodePlanFacts({...blank,vitalSets:[{...vital,time_label:'Baseline',bp:'90/60'}]});
+    expect(result.values).toEqual({});
+    render(<MemoryRouter><ClinicalNoteDraftProvider><EpisodeFactsPanel episode={result}/></ClinicalNoteDraftProvider></MemoryRouter>);
+    expect(screen.getByTestId('plan-baseline-sbp')).toHaveTextContent('90 mmHg · descartado · procedencia: «90/60 · Baseline» · clinician_entry');
+    expect(screen.getByTestId('plan-baseline-dbp')).toHaveTextContent('60 mmHg');
+    expect(screen.getByTestId('plan-baseline-spo2')).toHaveTextContent('94 %');
+  });
+  it.each(['basal','baseline'])('la TA basal posterior (%s) no desplaza ni exige conciliar la TA actual',time_label=>{
+    const actual={...vital,time_label:'actual',bp:'124/76',spo2:88};
+    const result=episodePlanFacts({...blank,vitalSets:[actual,{...vital,time_label,bp:'90/60'}]});
+    expect(result.values).toMatchObject({sbp:'124',dbp:'76',spo2:'88'});
+    expect(result.reconciliation.bp).toBeUndefined();
+    expect(result.needsReview).not.toContain('bp');
+  });
+  it('dos TA actuales discordantes siguen requiriendo conciliación sin ofrecer la basal',()=>{
+    const current={...vital,time_label:'actual',bp:'124/76'};
+    const result=episodePlanFacts({...blank,vitalSets:[current,{...current,bp:'130/80'},{...vital,bp:'90/60'}]});
+    expect(result.needsReview).toContain('bp');
+    expect(result.reconciliation.bp?.options).toHaveLength(2);
+    expect(result.reconciliation.bp?.options).not.toContain('90/60');
+  });
   it.each(['','SpO2 actual 88 %'])('excluye la basal del contexto con texto «%s»',workspaceText=>{
     const result=episodePlanFacts({...blank,workspaceText,vitalSets:[vital]});
     expect(contextForPlan({spo2:'',caseText:''},result).spo2).toBe(workspaceText?'88':'');

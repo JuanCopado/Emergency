@@ -23,12 +23,12 @@ export type EpisodePlanFacts = {
   reconciliation:Partial<Record<ReconField,ReconFieldState>>;
   /** Fields whose value is withheld until a clinician confirms it (receipt bound to the exact fingerprint). */
   needsReview:ReconField[];
-  /** Acta A/B/C (12/12/2026): baseline weight/SpO₂ written beside the current value. Shown as excluded; never used. */
+  /** Baseline weight, SpO₂ and manual blood pressure are displayed as excluded from calculations. */
   baselines:BaselineTrace[];
   /** Acta A/B/C: visible notices (current SpO₂ against baseline; wording that does not say which value is current). */
   notices:string[];
 };
-export type BaselineTrace={field:'weight'|'spo2';value:string;literal:string;document:string};
+export type BaselineTrace={field:'weight'|'spo2'|'sbp'|'dbp';value:string;literal:string;document:string};
 
 const names:Record<Field,string>={
   age:'Edad',weight:'Peso real',sbp:'PAS',dbp:'PAD',spo2:'SpO₂',glucose:'Glucemia',glucoseUnit:'Unidad de glucemia',
@@ -60,6 +60,7 @@ const recent = /\b(?:previa|previo|anterior|habitual|basal|ontem|ayer|estimad[oa
 // de antigüedad conservan el descarte de la línea completa.
 const recentNotBasal = /\b(?:previa|previo|anterior|habitual|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo)\b/iu;
 const basalWord = /\bbasal\b/iu;
+const manualBaselineLabel = /\b(?:basal|baseline)\b/iu;
 /** Clauses of one item: «;», a comma not followed by a digit (decimal comma kept) and a full stop before a space or the end. */
 const clausesOf=(text:string)=>text.split(/;|,(?!\d)|\.(?=\s|$)/u);
 const escapeRe=(value:string)=>value.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&');
@@ -249,15 +250,22 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     baselines.push(trace);
   };
   for(const vital of source.vitalSets??[]){
+    const basal=manualBaselineLabel.test(vital.time_label??'');
     const pressure=/^(\d{2,3})\s*\/\s*(\d{2,3})(?:\s*mmHg)?$/iu.exec(vital.bp?.trim()??'');
     const provenance={document:vital.source||'Constantes del episodio',date:null,time:vital.time_label};
     if(pressure?.[1]&&pressure[2]){
-      add('sbp',pressure[1],{...provenance,literal:vital.bp??''});
-      add('dbp',pressure[2],{...provenance,literal:vital.bp??''});
+      if(basal){
+        const literal=vital.bp+' · '+vital.time_label;
+        addBaseline({field:'sbp',value:pressure[1],literal,document:provenance.document});
+        addBaseline({field:'dbp',value:pressure[2],literal,document:provenance.document});
+      }else{
+        add('sbp',pressure[1],{...provenance,literal:vital.bp??''});
+        add('dbp',pressure[2],{...provenance,literal:vital.bp??''});
+      }
     }
     if(vital.spo2!==null&&Number.isFinite(vital.spo2)){
       const value=String(vital.spo2);
-      if(basalWord.test(vital.time_label??'')){
+      if(basal){
         addBaseline({field:'spo2',value,literal:value+' % · '+vital.time_label,document:provenance.document});
       }else add('spo2',value,{...provenance,literal:value+' %'});
     }
@@ -408,6 +416,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   // Include independently entered demographics and measured vitals in the same review footprint.
   if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:String(age),docId:'episode',order:0,field:'age'});
   for(const [index,vital] of (source.vitalSets??[]).entries()){
+    if(manualBaselineLabel.test(vital.time_label??''))continue;
     if(vital.bp)reconSources.unshift({id:'vital-'+index,text:vital.bp.replace(/\s*(?:mmHg)?\s*$/iu,'').replace(/\s/g,''),docId:'episode',order:0,field:'bp'});
   }
   const reconciliation:EpisodePlanFacts['reconciliation']={};

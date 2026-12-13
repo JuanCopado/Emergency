@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from clinical_note_diagnostic_engine import analyze
+from clinical_note_diagnostic_engine import _documented_discriminants, analyze
 from clinical_note_exporter import note_to_sections
 from clinical_note_support import validate_contract
 from run_clinical_note_diagnostic_cases import build
@@ -21,6 +21,37 @@ def candidate(response, module):
 
 
 class DiagnosticObservations(unittest.TestCase):
+    def test_diagnostic_signals_ignore_explicit_baseline_rows(self):
+        baseline = {"time_label": "basal", "spo2": 88, "source": "clinician_entry"}
+        current = {"time_label": "actual", "spo2": 98, "source": "clinician_entry"}
+        low = dict(current, spo2=88, temperature_c=39)
+        for rows, expected in [
+            ([baseline], set()),
+            ([current, baseline], set()),
+            ([baseline, current], set()),
+            ([low, dict(baseline, time_label="SpO2 BASAL", spo2=98)], {"hipoxemia", "fever"}),
+            ([low, current], set()),
+            ([dict(low, time_label="baseline")], set()),
+        ]:
+            with self.subTest(rows=rows):
+                note = build({"age_years": 40})
+                note["exam"]["vitals"] = [dict(row) for row in rows]
+                response = analyze(note, apply_to_note=True)
+                self.assertFalse(response["blocked"])
+                self.assertEqual(response["note"]["exam"]["vitals"], rows)
+                self.assertEqual({s["code"] for s in response["signals"]}, expected)
+
+
+    def test_baseline_is_not_a_current_discriminant(self):
+        note = build({"age_years": 40})
+        baseline = {"time_label": "basal", "spo2": 88, "gcs": "12", "rr": 32}
+        current = {"time_label": "actual", "spo2": 98}
+        note["exam"]["vitals"] = [baseline]
+        self.assertEqual(set(_documented_discriminants(note)), {"idade"})
+        for rows in ([current, baseline], [baseline, current]):
+            note["exam"]["vitals"] = rows
+            self.assertEqual(set(_documented_discriminants(note)), {"idade", "SpO2"})
+
     def test_only_explicit_current_denials_are_opposing_observations(self):
         for phrase in ("Denies chest pain.", "Niega dolor torácico.", "Sem dor torácica."):
             with self.subTest(phrase=phrase):
