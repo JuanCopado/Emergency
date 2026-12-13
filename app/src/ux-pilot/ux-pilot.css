@@ -14,7 +14,7 @@
     --c-primary: 20 84 195;
     --c-primary-fg: 255 255 255;
     /* Pilot-only helpers */
-    --ux-control-border: 124 146 164;   /* >= 3:1 against surface: boundary of inputs and quiet buttons */
+    --ux-control-border: 116 138 157;   /* >= 3:1 against surface and page background: boundary of inputs, chips and quiet buttons */
     --ux-primary-strong: 14 66 160;      /* hover/pressed of the primary action */
     --ux-primary-tint: 232 240 253;      /* selected / tinted backgrounds */
     --ux-radius-card: 16px;
@@ -37,6 +37,10 @@
   }
   html:has([data-ux='pilot']) body { background: rgb(245 247 250); }
   html.dark:has([data-ux='pilot']) body { background: rgb(11 20 32); }
+  /* Keyboard focus is not left under the fixed bottom navigation on small screens. */
+  @media (max-width: 1023px) {
+    html:has([data-ux='pilot']) { scroll-padding-bottom: 88px; }
+  }
 
   /* Focus: thicker ring, always visible on keyboard navigation. */
   [data-ux='pilot'] :focus-visible {
@@ -61,7 +65,7 @@
     background: rgb(var(--ux-primary-strong));
   }
   [data-ux='pilot'] .btn-ghost {
-    border-color: rgb(var(--ux-control-border) / 0.65);
+    border-color: rgb(var(--ux-control-border));
   }
   [data-ux='pilot'] .btn-ghost:hover:not(:disabled) {
     border-color: rgb(var(--c-primary));
@@ -73,16 +77,20 @@
     cursor: not-allowed;
     color: rgb(var(--c-muted));
     background: rgb(var(--c-surface-2));
-    border: 1px dashed rgb(var(--ux-control-border) / 0.7);
+    border: 1px dashed rgb(var(--ux-control-border));
   }
   [data-ux='pilot'] .input {
     border-radius: var(--ux-radius-control);
     border-color: rgb(var(--ux-control-border));
   }
+  /* Placeholders stay AA-legible but must never read as an entered value: lighter and italic (Latin scripts). */
   [data-ux='pilot'] .input::placeholder {
-    color: rgb(var(--c-muted));
+    color: rgb(var(--c-muted) / 0.85);
     opacity: 1;
+    font-style: italic;
   }
+  [data-ux='pilot'] :is(:lang(ar), :lang(zh), :lang(ja), :lang(ko), :lang(hi)) .input::placeholder,
+  [data-ux='pilot']:is(:lang(ar), :lang(zh), :lang(ja), :lang(ko), :lang(hi)) .input::placeholder { font-style: normal; }
   [data-ux='pilot'] .input:focus {
     border-color: rgb(var(--c-primary));
   }
@@ -91,5 +99,9 @@
   }
   [data-ux='pilot'] .section-title {
     letter-spacing: 0.08em;
+  }
+  /* Windows high contrast: the current section keeps a non-colour indicator. */
+  @media (forced-colors: active) {
+    [data-ux='pilot'] [aria-current='page'] { outline: 2px solid CanvasText; outline-offset: -2px; }
   }
 }

@@ -107,7 +107,7 @@
     font-size: 0.875rem;
     font-weight: 600;
     background: transparent;
-    border: 1px solid rgb(var(--c-border));
+    border: 1px solid rgb(var(--ux-control-border)); /* >= 3:1: the chip boundary is its only affordance */
     border-radius: 999px;
     color: rgb(var(--c-fg));
     text-align: center;
@@ -233,6 +233,9 @@
   [data-ux='pilot'] .ux-ref-title { color: rgb(var(--c-fg)); font-size: 0.9375rem; }
   [data-ux='pilot'] .ux-ref-count { font-size: 0.8125rem; }
   [data-ux='pilot'] .ux-ref-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
     padding: 0;
     background: transparent;
     color: rgb(var(--c-muted));

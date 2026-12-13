@@ -12,6 +12,7 @@ import './clinical-minimal.css';
 import '../ux-pilot/ux-pilot-home.css';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
 import { QuickAccess } from '../components/QuickAccess';
+import { useUxPilot } from '../ux-pilot/uxPilot';
 
 const GROUP_ICON: Record<string, IconName> = { vasoactive: 'heart', sedation: 'moon' };
 
@@ -33,6 +34,7 @@ export default function Home() {
   const cover = homeCoverCopy[i18n.resolvedLanguage as keyof typeof homeCoverCopy] ?? homeCoverCopy.en;
   const navigate = useNavigate();
   const openSearch = useToolSearchOpener();
+  const uxPilot = useUxPilot();
   const [searchParams] = useSearchParams();
   const clinicalMinimal = searchParams.get('design') === 'clinical-minimal';
   const [q, setQ] = useState('');
@@ -219,9 +221,9 @@ export default function Home() {
                 <span className="ux-ref-title block font-semibold leading-snug text-fg/80">{t(`groups.${g.key}.title`)}</span>
                 <span className="ux-ref-count block text-xs text-muted">{t('home.referenceCount', { count: g.count })}</span>
               </span>
-              <span className="ux-ref-open inline-flex shrink-0 items-center gap-1 rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-muted">
+              <span className="ux-ref-open shrink-0 rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-muted">
                 {t('home.openReferences')}
-                <Icon name="chevronRight" size={16} className="ux-chev" />
+                {uxPilot && <Icon name="chevronRight" size={16} className="ux-chev" />}
               </span>
               </Link>
             </li>
