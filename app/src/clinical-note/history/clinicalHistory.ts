@@ -156,12 +156,15 @@ function entryOf(item: Item, state: IntegrationState, batches: Map<string, numbe
   const past = PAST.test(folded) && !NOT_PAST_SECTIONS.includes(item.section) && !CURRENT_ONSET.test(folded) && !(HOME_MED.test(folded) && !HOME_MED_STOPPED.test(folded)) && !MIXED_COMPARISON.test(folded);
   // The draft contract carries one time category per literal. Neither a baseline nor a mixed
   // baseline/current observation can be treated as one current measurement.
+  // Preserve the time qualifier without inferring what an unlabelled percentage measures.
+  const baselinePercentage = /^basal\s*[:=]?\s*\d+(?:[.,]\d+)?\s*%/u.test(folded);
+  const baselineWeight = item.section === 'vitals' && /\b(?:peso|weight)\s+basal\b/u.test(folded);
   const baselineSaturation = item.section === 'vitals' &&
     /\b(?:spo[2₂]|sato[2₂]|sat(?:uracion)?(?:\s*o[2₂])?)\s*[:=]?\s*(?:basal\b|\d{2,3}\s*%\s*basal\b)/u.test(folded);
   // A written saturation above 100 % is not a valid current measurement, whatever section keeps the literal.
   const impossibleSaturation = /(?:^|[^\p{L}])(?:spo[2₂]|sato[2₂]|sat(?:uracion)?(?:\s*o[2₂])?)(?!\p{L})/u.test(folded) &&
     [...folded.matchAll(/(\d+)\s*%/gu)].some(match => Number(match[1]) > 100);
-  const temporality: Temporality = unknown || certainty === 'suspected' || baselineSaturation || impossibleSaturation ? 'uncertain' : past ? 'past' : 'current';
+  const temporality: Temporality = unknown || certainty === 'suspected' || baselinePercentage || baselineWeight || baselineSaturation || impossibleSaturation ? 'uncertain' : past ? 'past' : 'current';
   return {
     key: item.key, section: item.section, text: item.text, inferred: item.guessed, negated: item.negated, edited: item.edited,
     temporality, certainty, unknown, date: item.date, time: item.time, superseded: item.superseded !== null,

@@ -153,3 +153,41 @@ describe('C47 composite retest · observations after «Plan» and out-of-range p
     expect(impossible[0]).toMatchObject({ temporality: 'uncertain', value: null, unit: null });
   });
 });
+
+describe('C47 physical acceptance · reviewed observations', () => {
+  it('does not treat bare temporal percentages as drugs or inherited doses', () => {
+    const text = 'Constantes: Peso actual 72 kg; peso basal 70 kg. SpO2 basal 92 %; SpO2 actual 88 %.\nPlan: amoxicilina 1 g/8 h; basal 92 %; actual 88 %; reevaluar en 48 h.';
+    const history = buildClinicalHistory(stateOf(text));
+    expect(history.conflicts.map(c => c.code)).not.toContain('med_dose_discrepancy');
+    expect(history.note.items.filter(i => i.med).map(i => i.med?.key)).toEqual(['amoxicilina']);
+    const fact = toPlanInput(history).facts.find(f => f.text === 'basal 92 %');
+    expect(fact).toMatchObject({temporality: 'uncertain', value: null, unit: null});
+    const plan = history.sections.plan.map(p => p.text);
+    expect(plan).toEqual(['amoxicilina 1 g/8 h', 'basal 92 %', 'actual 88 %', 'reevaluar en 48 h.']);
+  });
+
+  it('retains actual medication concentration conflicts', () => {
+    const history = buildClinicalHistory(stateOf('Plan: lidocaina 1 %; lidocaina 2 %.'));
+    expect(history.conflicts.map(c => c.code)).toContain('med_dose_discrepancy');
+  });
+
+  it('places explicit measurements inside an inline plan in section 6', () => {
+    const text = 'Plan: ceftriaxona 1 g/24 h intravenosa; SpO2 basal 94 %; SpO2 actual 88 %; control de constantes cada 6 h.';
+    const history = buildClinicalHistory(stateOf(text));
+    expect(history.vitals.map(v => v.text)).toEqual(['SpO2 basal 94 %', 'SpO2 actual 88 %']);
+    expect(history.sections.plan.map(p => p.text)).toEqual(['ceftriaxona 1 g/24 h intravenosa', 'control de constantes cada 6 h.']);
+    for (const entry of [...history.vitals, ...history.sections.plan]) {
+      const source = entry.provenance[0]!;
+      expect(text.slice(source.start, source.end)).toBe(entry.text);
+    }
+  });
+
+  it.each([[80, 78], [72, 70]])('preserves baseline weight with its qualifier alongside %s kg', (current, basal) => {
+    const text = `Peso actual ${current} kg; peso basal ${basal} kg.`;
+    const history = buildClinicalHistory(stateOf(text));
+    const literal = `peso basal ${basal} kg.`;
+    expect(history.vitals.map(v => v.text)).toContain(literal);
+    expect(toPlanInput(history).facts.find(f => f.text === literal)).toMatchObject({temporality: 'uncertain', value: null, unit: null});
+    expect(sectionSix(renderHistory(history, {language: 'es'}))).toContain(literal);
+  });
+});

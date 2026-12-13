@@ -471,6 +471,8 @@ function parseMed(text: string, section: Section, inherit?: { written: string; k
   let folded = foldPos(text);
   // "No toma anticoagulantes", "tomó apixabán hace un año": a negation or a past exposure, never a current medication.
   if (MED_NEGATED.test(fold(text)) || MED_PAST.test(fold(text))) return null;
+  // A time label followed by a percentage supplies neither a drug nor a dose for the preceding drug.
+  if (/^(?:basal|actual|ahora)\s*[:=]?\s*\d+(?:[.,]\d+)?\s*%/u.test(folded)) return null;
   const dose = DOSE_RE.exec(folded);
   if (!dose && section !== 'meds' && section !== 'treatments_given') return null;
   let head = dose ? folded.slice(0, dose.index) : folded;
@@ -752,6 +754,8 @@ function classifyLine(text: string, narrative = false): { section: Section; gues
   if (narrative && (MED_NEGATED.test(folded) || MED_PAST.test(folded))) return { section: MED_PAST.test(folded) ? 'pmh' : 'meds', guessed: true, free: true };
   if (narrative && EVOLUTION_START.test(folded)) return { section: 'evolution', guessed: true, free: true };
   if (narrative && LAB_CORRECTION.test(folded) && parseLabs(folded, NO_CTX).some(fact => fact.kind === 'lab' || fact.kind === 'gas')) return { section: 'labs', guessed: true };
+  // Preserve the baseline as a documentary observation, without adding a numeric current weight.
+  if (/^(?:peso|weight)\s+basal\s*[:=]?\s*\d{1,3}(?:[.,]\d{1,2})?\s*kg\.?$/u.test(folded)) return { section: 'vitals', guessed: true };
   if (TEMPORAL_SPO2_START.test(folded)) return { section: 'vitals', guessed: true };
   if (narrative && /^(?:peso|weight|ta|pa|fc|fr|sat|spo2|sato2|t[ªa°º]?|temp(?:eratura)?|glasgow|gcs)(?![\p{L}\p{N}])/u.test(folded) && parseVitals(folded, NO_CTX).length >= 1) return { section: 'vitals', guessed: true };
   const correction = parseCorrection(text);
@@ -1191,6 +1195,14 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
         for (const [a, b] of useful) {
           const range = trimRange(text, a, b);
           if (!range) continue;
+          // Inline plans can start with a drug before a separately labelled observation.
+          if (narrative && sectionNow === 'plan' && !planProhibition) {
+            const kind = temporalSpo2Observation(text.slice(...range));
+            if (kind) {
+              addRaw({ section: kind === 'valid' ? 'vitals' : 'unassigned', guessed: kind === 'valid', start: range[0], end: range[1], ctx });
+              continue;
+            }
+          }
           const unknownLead = /^\s*([\p{L}][\p{L}./ ]{0,24}?)\s*[:：]\s*\S/u.exec(text.slice(range[0], range[1]));
           if (!guessedNow && sa > start && unknownLead && !FACT_LABELS.has(fold(unknownLead[1] ?? '')) && (unknownLead[1] ?? '').trim().split(/\s+/).length <= 3) {
             const found = classifyLine(text.slice(range[0], range[1]));
