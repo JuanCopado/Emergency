@@ -103,7 +103,11 @@ def _age_years(note):
 
 def _latest_vitals(note):
     vals=note.get("exam",{}).get("vitals",[]) or []
-    return vals[-1] if vals else {}
+    # A time label applies to the entire row. Never fill absent fields from another row.
+    for row in reversed(vals):
+        if not re.search(r"\b(?:basal|baseline)\b", _norm(row.get("time_label"))):
+            return row
+    return {}
 
 def _structured_signals(note):
     v=_latest_vitals(note)

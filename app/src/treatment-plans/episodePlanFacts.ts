@@ -23,7 +23,12 @@ export type EpisodePlanFacts = {
   reconciliation:Partial<Record<ReconField,ReconFieldState>>;
   /** Fields whose value is withheld until a clinician confirms it (receipt bound to the exact fingerprint). */
   needsReview:ReconField[];
+  /** Baseline weight, SpO₂ and manual blood pressure are displayed as excluded from calculations. */
+  baselines:BaselineTrace[];
+  /** Acta A/B/C: visible notices (current SpO₂ against baseline; wording that does not say which value is current). */
+  notices:string[];
 };
+export type BaselineTrace={field:'weight'|'spo2'|'sbp'|'dbp';value:string;literal:string;document:string};
 
 const names:Record<Field,string>={
   age:'Edad',weight:'Peso real',sbp:'PAS',dbp:'PAD',spo2:'SpO₂',glucose:'Glucemia',glucoseUnit:'Unidad de glucemia',
@@ -55,6 +60,7 @@ const recent = /\b(?:previa|previo|anterior|habitual|basal|ontem|ayer|estimad[oa
 // de antigüedad conservan el descarte de la línea completa.
 const recentNotBasal = /\b(?:previa|previo|anterior|habitual|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo)\b/iu;
 const basalWord = /\bbasal\b/iu;
+const manualBaselineLabel = /\b(?:basal|baseline)\b/iu;
 /** Clauses of one item: «;», a comma not followed by a digit (decimal comma kept) and a full stop before a space or the end. */
 const clausesOf=(text:string)=>text.split(/;|,(?!\d)|\.(?=\s|$)/u);
 const escapeRe=(value:string)=>value.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&');
@@ -66,6 +72,65 @@ function basalPlacement(clauses:string[],value:string):'current'|'baseline'|'amb
   const basal=located.filter(clause=>basalWord.test(clause)).length;
   if(!located.length||basal&&basal<located.length)return 'ambiguous';
   return basal?'baseline':'current';
+}
+// Acta A/B/C (propietario, 12/12/2026): baseline and current weight/SpO₂ in one fragment. The current value is used,
+// the baseline is kept visible as excluded, and wording that does not say which value is current is never guessed.
+const currentWord=/(?<![\p{L}\p{N}])(?:actual|actualmente|ahora|hoy|atual|atualmente|agora|hoje|now|current)(?![\p{L}\p{N}])/iu;
+const weightLabel=/(?<![\p{L}\p{N}])(?:peso|pesa|weight)(?![\p{L}\p{N}])/iu;
+const spo2Labels=/(?<![\p{L}\p{N}])(?:spo2|spo₂|sato2|sato₂|sat|saturaci[oó]n|satura[cç][aã]o)(?![\p{L}\p{N}])/giu;
+const otherPercentLabels=/(?<![\p{L}\p{N}])(?:fio2|fio₂|hba1c|hb|hto|hematocrito|fevi|fe|ef|lvef|pef)(?![\p{L}\p{N}])/giu;
+type QualifiedField='weight'|'spo2';
+type QualifiedResult={current?:string;baselines:string[];ambiguous:boolean;literal:string};
+/** Segments of one fragment: «;», «,» not between digits, a full stop, « y/e/and », and a parenthesis that holds a
+ *  number. A parenthesis without a number («(basal)») stays inside its segment as a qualifier. */
+function segmentRanges(text:string):[number,number][] {
+  const cuts:[number,number][]=[];
+  for(const m of text.matchAll(/\(([^()]*)\)/gu))if(/\d/u.test(m[1]??'')){cuts.push([m.index!,m.index!+1]);cuts.push([m.index!+m[0].length-1,m.index!+m[0].length]);}
+  for(const m of text.matchAll(/;|,(?!\d)|\.(?=\s|$)|\s(?:y|e|and)\s/giu))cuts.push([m.index!,m.index!+m[0].length]);
+  cuts.sort((a,b)=>a[0]-b[0]);
+  const ranges:[number,number][]=[];let start=0;
+  for(const [s,e] of cuts)if(s>=start){ranges.push([start,s]);start=e;}
+  ranges.push([start,text.length]);
+  return ranges.filter(([s,e])=>text.slice(s,e).trim());
+}
+function nearestLabel(before:string):'spo2'|'other'|null {
+  const last=(re:RegExp)=>Math.max(-1,...[...before.matchAll(re)].map(m=>m.index!));
+  const spo2=last(spo2Labels),other=last(otherPercentLabels);
+  return spo2<0&&other<0?null:spo2>other?'spo2':'other';
+}
+/** Weight (kg, with a weight label) and SpO₂ (%, nearest label SpO₂) values of one fragment, classified as baseline
+ *  («basal» in its segment) or current (any other segment). Several distinct current values, or one segment with both
+ *  qualifiers or two values, is ambiguous. */
+function qualifiedMeasures(text:string):Partial<Record<QualifiedField,QualifiedResult>> {
+  const found:{field:QualifiedField;value:string;at:number}[]=[];
+  if(weightLabel.test(text)&&!/\b(?:hace|havia|ha)\s+\d/iu.test(text))
+    for(const m of text.matchAll(/(?<![\d.,])(\d{1,3}(?:[.,]\d+)?)\s*kg(?![\p{L}/])/giu))found.push({field:'weight',value:String(Number(m[1]!.replace(',','.'))),at:m.index!});
+  for(const m of text.matchAll(/(?<![\d.,])(\d{2,3})\s*%/gu))if(nearestLabel(text.slice(0,m.index!))==='spo2')found.push({field:'spo2',value:String(Number(m[1])),at:m.index!});
+  const result:Partial<Record<QualifiedField,QualifiedResult>>={};
+  const ranges=segmentRanges(text);
+  // F3 safeguard kept: a current value whose number is also written in a «basal» segment for another datum stays ambiguous.
+  const basalNumbers:{value:string;field:QualifiedField|null}[]=[];
+  for(const [s,e] of ranges)if(basalWord.test(text.slice(s,e)))for(const m of text.slice(s,e).matchAll(/\d+(?:[.,]\d+)?/gu)){
+    const at=s+m.index!;
+    basalNumbers.push({value:String(Number(m[0].replace(',','.'))),field:found.find(f=>f.at===at)?.field??null});
+  }
+  for(const field of ['weight','spo2'] as const){
+    const own=found.filter(f=>f.field===field);
+    if(!own.length)continue;
+    const entry:QualifiedResult={baselines:[],ambiguous:false,literal:text};
+    const current=new Set<string>();
+    for(const [s,e] of ranges){
+      const inside=own.filter(f=>f.at>=s&&f.at<e);
+      if(!inside.length)continue;
+      const segment=text.slice(s,e),basal=basalWord.test(segment),now=currentWord.test(segment);
+      if(inside.length>1||basal&&now){entry.ambiguous=true;continue;}
+      if(basal)entry.baselines.push(inside[0]!.value);else current.add(inside[0]!.value);
+    }
+    if(current.size>1||[...current].some(value=>basalNumbers.some(n=>n.value===value&&n.field!==field)))entry.ambiguous=true;
+    else if(current.size===1&&!entry.ambiguous)entry.current=[...current][0];
+    result[field]=entry;
+  }
+  return result;
 }
 /** C47 audit (hallazgo 3): the date written in parentheses right after one measurement of a multi-date fragment
  *  («NIHSS 5 (2026-01-01) / NIHSS 10 (2026-12-10)»). Any other layout stays unresolved (null), never positional. */
@@ -159,7 +224,14 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const note=projectedNote(source);
   const blocking=note.blocking||note.needsReference||Boolean(source.integration.inputLanguage&&note.unsupported)||note.quarantined.length>0;
   const facts:EpisodePlanFacts['facts']={};
+  // A written saturation outside 0-100 % is impossible: it is never a usable value, and the field is withheld with a notice.
+  const impossible=new Map<Field,Set<string>>();
   const add=(key:Field,value:string,provenance:Omit<Provenance,'value'>)=>{
+    if(key==='spo2'&&(Number(value)<0||Number(value)>100)){
+      if(!impossible.has(key))impossible.set(key,new Set());
+      impossible.get(key)!.add(value);
+      return;
+    }
     (facts[key]??=[]).push({value,...provenance});
   };
   const current=note.items.filter(item=>item.scope==='current'&&!item.superseded&&!item.resolved);
@@ -168,14 +240,35 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const age=Number(source.age.replace(',','.'))/(source.ageUnit==='months'?12:1);
   if(/^\d+(?:[.,]\d+)?$/u.test(source.age)&&age>=0&&age<=120)add('age',String(age),{...episodeField,literal:source.age});
   if(/^\d+(?:[.,]\d+)?$/u.test(source.therapyWeight))add('weight',String(Number(source.therapyWeight.replace(',','.'))),{...episodeField,literal:source.therapyWeight});
+  const baselines:BaselineTrace[]=[],notices:string[]=[];
+  // An impossible written baseline (SpO₂ outside 0-100 %) is not kept as a baseline trace; only a notice remains.
+  const addBaseline=(trace:BaselineTrace)=>{
+    if(trace.field==='spo2'&&(Number(trace.value)<0||Number(trace.value)>100)){
+      notices.push(`${names.spo2} basal: valor escrito fuera de rango (${trace.value} %). Confirmar en la historia; no se usa como basal.`);
+      return;
+    }
+    baselines.push(trace);
+  };
   for(const vital of source.vitalSets??[]){
+    const basal=manualBaselineLabel.test(vital.time_label??'');
     const pressure=/^(\d{2,3})\s*\/\s*(\d{2,3})(?:\s*mmHg)?$/iu.exec(vital.bp?.trim()??'');
     const provenance={document:vital.source||'Constantes del episodio',date:null,time:vital.time_label};
     if(pressure?.[1]&&pressure[2]){
-      add('sbp',pressure[1],{...provenance,literal:vital.bp??''});
-      add('dbp',pressure[2],{...provenance,literal:vital.bp??''});
+      if(basal){
+        const literal=vital.bp+' · '+vital.time_label;
+        addBaseline({field:'sbp',value:pressure[1],literal,document:provenance.document});
+        addBaseline({field:'dbp',value:pressure[2],literal,document:provenance.document});
+      }else{
+        add('sbp',pressure[1],{...provenance,literal:vital.bp??''});
+        add('dbp',pressure[2],{...provenance,literal:vital.bp??''});
+      }
     }
-    if(vital.spo2!==null&&Number.isFinite(vital.spo2))add('spo2',String(vital.spo2),{...provenance,literal:vital.spo2+' %'});
+    if(vital.spo2!==null&&Number.isFinite(vital.spo2)){
+      const value=String(vital.spo2);
+      if(basal){
+        addBaseline({field:'spo2',value,literal:value+' % · '+vital.time_label,document:provenance.document});
+      }else add('spo2',value,{...provenance,literal:value+' %'});
+    }
   }
   const allergyConflict=note.flags.some(flag=>flag.code==='allergy_contradiction');
   // HC-PT-01: a specific denial («Nega alergia à dipirona») is not an allergy and is never passed as one; a general
@@ -261,8 +354,18 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
       }
     }
     if(!activeDate)continue;
+    // Acta A/B/C: a fragment qualified as «basal» or current reads weight/SpO₂ by segment instead of by clause.
+    const qualified=basalWord.test(item.text)||currentWord.test(item.text)?qualifiedMeasures(item.text):{};
+    for(const [field,entry] of Object.entries(qualified) as [QualifiedField,QualifiedResult][]){
+      for(const value of entry.baselines)addBaseline({field,value,literal:provenance.literal,document});
+      if(entry.ambiguous){
+        ambiguousBaseline.add(field);
+        notices.push(`${names[field]}: la redacción no delimita cuál es el valor actual («${provenance.literal}»). Confirmar en la historia; no se usa en el cálculo.`);
+      }else if(entry.current!==undefined)add(field,entry.current,provenance);
+    }
     for(const fact of item.edited?[]:item.facts){
       if(replaced.has([item.key,fact.key].join('/'))||note.referenceDate&&fact.date&&fact.date!==note.referenceDate)continue;
+      if((FACT_FIELDS[fact.key]??[]).some(key=>key in qualified))continue;
       if(basalOnly){
         const placement=basalPlacement(clauses,fact.value);
         if(placement==='ambiguous')(FACT_FIELDS[fact.key]??[]).forEach(key=>ambiguousBaseline.add(key));
@@ -313,6 +416,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   // Include independently entered demographics and measured vitals in the same review footprint.
   if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:String(age),docId:'episode',order:0,field:'age'});
   for(const [index,vital] of (source.vitalSets??[]).entries()){
+    if(manualBaselineLabel.test(vital.time_label??''))continue;
     if(vital.bp)reconSources.unshift({id:'vital-'+index,text:vital.bp.replace(/\s*(?:mmHg)?\s*$/iu,'').replace(/\s/g,''),docId:'episode',order:0,field:'bp'});
   }
   const reconciliation:EpisodePlanFacts['reconciliation']={};
@@ -356,6 +460,10 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   }
   // F3: a value that cannot be placed inside or outside a «basal» clause stays ambiguous and visible, never guessed.
   ambiguousBaseline.forEach(unavailable);
+  for(const [key,values] of impossible){
+    unavailable(key);
+    notices.push(`${names[key]}: valor escrito fuera de rango (${[...values].join(' / ')} %). Confirmar en la historia; no se usa en el cálculo.`);
+  }
   // A first date found in a pasted document is not an explicit episode date. Multiple
   // dates for one field cannot select the older observation or restore a cached value.
   for(const [key,seen] of dates)if(seen.size>1)unavailable(key);
@@ -366,9 +474,14 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     delete values.glucose;
     delete values.glucoseUnit;
   }
+  // Acta B: the current SpO₂ is used; a different baseline is a visible discrepancy, never read as room air.
+  const spo2Baselines=[...new Set(baselines.filter(b=>b.field==='spo2').map(b=>b.value))];
+  const spo2Now=values.spo2??(facts.spo2?.length===1?facts.spo2[0]?.value:undefined);
+  if(spo2Now!==undefined&&spo2Baselines.some(value=>value!==spo2Now))
+    notices.unshift(`SpO₂ actual ${spo2Now} % frente a basal ${spo2Baselines.join(' / ')} %: discrepancia con la basal; conciliar en la historia. «Basal» no equivale a aire ambiente ni a una FiO₂ conocida.`);
   const usableText=source.workspaceText===source.integration.excludedPaste||source.integration.docs.some(doc=>doc.id==='paste'&&doc.scope==='prior')?'':source.workspaceText;
   return {caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
-    blocking,allergies,meds,reconciliation,needsReview};
+    blocking,allergies,meds,reconciliation,needsReview,baselines,notices};
 }
 
 /** Apply episode restrictions after merging so persisted manual values cannot reappear at calculation time. */

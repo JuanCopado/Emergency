@@ -2,16 +2,20 @@ import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {Link} from 'react-router-dom';
 import {episodeFactNames,type EpisodePlanFacts} from './episodePlanFacts';
 
+const baselineUnits={weight:'kg',spo2:'%',sbp:'mmHg',dbp:'mmHg'};
+
 export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
   const {draft,setDraft}=useClinicalNoteDraft();
-  if(!episode.caseText&&!Object.keys(episode.facts).length&&!episode.allergies&&!episode.meds&&!episode.blocking)return null;
+  if(!episode.caseText&&!Object.keys(episode.facts).length&&!episode.baselines.length&&!episode.notices.length&&!episode.allergies&&!episode.meds&&!episode.blocking)return null;
   return <section className="card space-y-3 p-4" aria-label="Datos de la historia del episodio">
     <h2 className="text-lg font-bold">Datos de la historia del episodio</h2>
     <dl className="grid gap-3 sm:grid-cols-2">
       {Object.entries(episode.facts).map(([name,observations])=><div key={name}>
         <dt className="font-semibold">{episodeFactNames[name as keyof typeof episodeFactNames]}</dt>
         {observations.map((fact,i)=><dd key={i} className="text-sm">
-          {fact.literal} · {fact.document}{fact.date?(' · '+fact.date):''}{fact.time?(' '+fact.time):''}
+          {(name==='weight'||name==='spo2')&&episode.baselines.some(b=>b.field===name&&b.literal===fact.literal)
+            ?<span data-testid={'plan-current-'+name}>Actual (usado en el cálculo): {fact.value} {name==='weight'?'kg':'%'} · procedencia: «{fact.literal}»</span>
+            :fact.literal} · {fact.document}{fact.date?(' · '+fact.date):''}{fact.time?(' '+fact.time):''}
           {fact.origin==='edit'&&<span> · edición del usuario (original: {fact.original})</span>}
         </dd>)}
       </div>)}
@@ -27,6 +31,9 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
         Confirmar {state.written[value]??value}</button>)}
       {state.status==='reconciled'&&<p>Vigente confirmado · {state.written[state.value!]??state.value}</p>}
     </div>)}
+    {episode.baselines.map((b,i)=><p key={'basal-'+i} className="text-sm" data-testid={'plan-baseline-'+b.field}>
+      {episodeFactNames[b.field]} · basal (excluido del cálculo): {b.value} {baselineUnits[b.field]} · descartado · procedencia: «{b.literal}» · {b.document}</p>)}
+    {episode.notices.map((notice,i)=><p key={'notice-'+i} role="alert" data-testid="plan-baseline-notice">{notice}</p>)}
     {episode.blocking&&<p role="alert">Conciliar las fuentes pendientes en la historia antes de validar el plan.</p>}
     {!!episode.conflicts.length&&<p role="alert">Datos discordantes: {episode.conflicts.map(key=>episodeFactNames[key]).join(', ')}. Revisar los fragmentos en la historia.</p>}
     <Link className="underline" to="/clinical-note">Ir a la historia del episodio</Link>

@@ -9,7 +9,8 @@ import backend_bundle
 class TherapeuticSourceDataTests(unittest.TestCase):
     def test_consumed_profile_and_existing_queue_are_explicit_bundle_data(self):
         root=Path(__file__).resolve().parents[2]
-        sources={"clinical/references/therapeutic-flow-projections.json":"profiles",
+        sources={"clinical/qa/allergy-general-negation.json":"phrases",
+                 "clinical/references/therapeutic-flow-projections.json":"profiles",
                  "clinical/updates/pending-updates.json":"pending_updates"}
         for relative,key in sources.items():
             with self.subTest(path=relative):
