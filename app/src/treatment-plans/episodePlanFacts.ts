@@ -224,10 +224,10 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const note=projectedNote(source);
   const blocking=note.blocking||note.needsReference||Boolean(source.integration.inputLanguage&&note.unsupported)||note.quarantined.length>0;
   const facts:EpisodePlanFacts['facts']={};
-  // A written saturation above 100 % is impossible: it is never a usable value, and the field is withheld with a notice.
+  // A written saturation outside 0-100 % is impossible: it is never a usable value, and the field is withheld with a notice.
   const impossible=new Map<Field,Set<string>>();
   const add=(key:Field,value:string,provenance:Omit<Provenance,'value'>)=>{
-    if(key==='spo2'&&Number(value)>100){
+    if(key==='spo2'&&(Number(value)<0||Number(value)>100)){
       if(!impossible.has(key))impossible.set(key,new Set());
       impossible.get(key)!.add(value);
       return;
@@ -241,9 +241,9 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   if(/^\d+(?:[.,]\d+)?$/u.test(source.age)&&age>=0&&age<=120)add('age',String(age),{...episodeField,literal:source.age});
   if(/^\d+(?:[.,]\d+)?$/u.test(source.therapyWeight))add('weight',String(Number(source.therapyWeight.replace(',','.'))),{...episodeField,literal:source.therapyWeight});
   const baselines:BaselineTrace[]=[],notices:string[]=[];
-  // An impossible written baseline (SpO₂ above 100 %) is not kept as a baseline trace; only a notice remains.
+  // An impossible written baseline (SpO₂ outside 0-100 %) is not kept as a baseline trace; only a notice remains.
   const addBaseline=(trace:BaselineTrace)=>{
-    if(trace.field==='spo2'&&Number(trace.value)>100){
+    if(trace.field==='spo2'&&(Number(trace.value)<0||Number(trace.value)>100)){
       notices.push(`${names.spo2} basal: valor escrito fuera de rango (${trace.value} %). Confirmar en la historia; no se usa como basal.`);
       return;
     }

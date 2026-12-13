@@ -88,8 +88,8 @@ describe('Acta B · retest compuesto (Work): ninguna basal ni valor imposible se
       expect(result.notices.some(n=>n.includes('999 %')&&n.includes('fuera de rango'))).toBe(outOfRange);
     }
   });
-  it('retiene una fila manual imposible y no la usa como actual ni como basal',()=>{
-    const row={time_label:'actual',bp:null,hr:null,rr:null,spo2:999,oxygen:null,temperature_c:null,gcs:null,source:'clinician_entry' as const};
+  it.each([-1,100.1,999])('SpO2 bounds: excludes %s from current and baseline facts',spo2=>{
+    const row={time_label:'actual',bp:null,hr:null,rr:null,spo2,oxygen:null,temperature_c:null,gcs:null,source:'clinician_entry' as const};
     const result=episodePlanFacts({...blank,vitalSets:[row,{...row,time_label:'basal'}]});
     expect(contextForPlan({spo2:'',caseText:''},result).spo2).toBe('');
     expect(result.baselines).toEqual([]);

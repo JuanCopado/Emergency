@@ -1415,6 +1415,23 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
         return;
       }
     }
+    // A line of its own can end a narrative heading. Reuse the classifier and
+    // keep exact source boundaries instead of appending a measurement to the complaint.
+    if (narrative && (section === 'chief' || section === 'hpi' || section === 'pmh')) {
+      const lead = fold(lineText);
+      const separateWeight = /^(?:peso|weight)\b/u.test(lead) && classifyLine(lead.split(';', 1)[0]!, true)?.section === 'vitals';
+      if (separateWeight || freeSectionOf(lead) === 'allergies') {
+        flushParagraph();
+        placeSentences(from, to);
+        return;
+      }
+    }
+    // Do not assign an explicitly family-scoped allergy to the patient.
+    if (narrative && section === 'pmh_family' && FREE_FAMILY.test(fold(lineText)) &&
+        ALLERGY_CUE.test(fold(lineText)) && sentenceRanges(text, from, to).length === 1 && !lineText.includes(';')) {
+      push(from, to, section, guessed);
+      return;
+    }
     const moved = reclassify(lineText, section);
     if (moved && narrative && sentenceRanges(text, from, to).length > 1) {
       // HC-LIBRE: "TA …, FC … . Taquipneica, crepitantes …": each sentence goes to its own section.

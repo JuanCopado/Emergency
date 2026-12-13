@@ -856,7 +856,10 @@ function ClinicalNoteEditor(){
    }catch(error){if(isCurrent())setApiError(connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate));}
    finally{if(requestId===therapyRequestId.current)setTherapyBusy(null);}
  }
+ const draftSpo2=numberOrNull(vitalDraft.spo2);
+ const spo2OutOfRange=draftSpo2!==null&&(draftSpo2<0||draftSpo2>100);
  function addVital(){
+   if(spo2OutOfRange)return;
    for (const key of ['hr','rr','spo2','temp'] as const) {
      if (vitalDraft[key].trim() && numberOrNull(vitalDraft[key])===null) {
        setApiError(ui('{{label}}: introduce un número finito con punto decimal.', {label:ui(({hr:'FC',rr:'FR',spo2:'SpO₂',temp:'T °C'} as const)[key])}));
@@ -866,7 +869,7 @@ function ClinicalNoteEditor(){
    if(!Object.values(vitalDraft).some(Boolean)) return;
    const item:ClinicalNotePayload['exam']['vitals'][number]={
      time_label:vitalDraft.time||null,bp:vitalDraft.bp||null,hr:numberOrNull(vitalDraft.hr),rr:numberOrNull(vitalDraft.rr),
-     spo2:numberOrNull(vitalDraft.spo2),oxygen:vitalDraft.oxygen||null,temperature_c:numberOrNull(vitalDraft.temp),
+     spo2:draftSpo2,oxygen:vitalDraft.oxygen||null,temperature_c:numberOrNull(vitalDraft.temp),
      gcs:vitalDraft.gcs||null,source:'clinician_entry',
    };
    setVitalSets(v=>[...v,item]);
@@ -1091,7 +1094,9 @@ function ClinicalNoteEditor(){
     <EpisodeHistoryProjection sections={['exam']} onOpenHistory={()=>setTab('text')}/>
     <div className={card}><h2 className="text-lg font-bold">{ui("Constantes seriadas")}</h2><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {([['time',ui("Hora")],['bp',ui("TA")],['hr',ui("FC")],['rr',ui("FR")],['spo2','SpO₂'],['oxygen',ui("O₂ / dispositivo")],['temp',ui("T °C")],['gcs','GCS']] as const).map(([key,label])=><label key={key}><span className="label">{label}</span><input className="input" value={vitalDraft[key]} onChange={e=>setVitalDraft(v=>({...v,[key]:e.target.value}))}/></label>)}
-    </div><button className="btn-primary mt-3" onClick={addVital}>{ui("Adicionar constantes")}</button>
+    </div>
+    {spo2OutOfRange&&<p role="alert" className="text-danger">SpO₂: 0–100 %</p>}
+    <button type="button" className="btn-primary mt-3" disabled={spo2OutOfRange} onClick={addVital}>{ui("Adicionar constantes")}</button>
     {vitalSets.length>0&&<div className="mt-4 space-y-2 text-sm">{vitalSets.map((v,i)=><div key={i} className="rounded-xl border border-border p-3">{v.time_label||'—'} · {ui("TA")} {v.bp||'—'} · {ui("FC")} {v.hr == null ? '—' : formatCanonicalNumber(v.hr, f.locale)} · {ui("FR")} {v.rr == null ? '—' : formatCanonicalNumber(v.rr, f.locale)} · SpO₂ {v.spo2 == null ? '—' : formatCanonicalNumber(v.spo2, f.locale)}% · {v.oxygen||ui("sem O₂ registado")}</div>)}</div>}
     </div>
     <div className={card}><h2 className="text-lg font-bold">{ui("Exploração")}</h2><p className="mt-1 text-sm text-muted">{ui("Registe nova observação sem apagar a avaliação inicial.")}</p><textarea className="input mt-4 min-h-40" aria-label={ui("Exploração")} value={exam} onChange={e=>{setExam(e.target.value);touch()}} placeholder={ui("Geral · Neuro · Respiratório · CV · Abdómen · Pele · Extremidades")}/></div>

@@ -26,6 +26,24 @@ async function openExport() {
 }
 
 describe('Synthetic note export and privacy contracts', () => {
+  it('SpO2 bounds: keeps an invalid draft for correction without adding it to the episode', async () => {
+    await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es');
+    await userEvent.click(screen.getByTestId('note-tab-exam'));
+    const field = screen.getByLabelText(/^SpO/i);
+    const add = screen.getByRole('button', {name:/constantes/i});
+    for (const value of ['999','-1','100.1']) {
+      fireEvent.change(field, {target:{value}});
+      expect(add).toBeDisabled();
+      fireEvent.click(add);
+      expect(field).toHaveValue(value);
+      expect(screen.getByRole('alert')).toHaveTextContent(/0.*100/);
+    }
+    fireEvent.change(field, {target:{value:'100'}});
+    expect(add).toBeEnabled();
+    fireEvent.click(add);
+    expect(field).toHaveValue('');
+    expect(screen.queryByText(/SpO.*999%/)).toBeNull();
+  });
   it('exports current integrated tests and course exactly once after explicit review', async () => {
     vi.spyOn(api, 'preflightClinicalNote').mockResolvedValue({ blocked: false, findings: [] });
     const exported = vi.spyOn(api, 'exportClinicalNote').mockResolvedValue({ filename: 'synthetic.pdf', blob: new Blob(['PDF']) });

@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from clinical_note_diagnostic_engine import _documented_discriminants, analyze
 from clinical_note_exporter import note_to_sections
-from clinical_note_support import validate_contract
+from clinical_note_support import validate_contract, validate_for_export
 from run_clinical_note_diagnostic_cases import build
 from test_clinical_note_provenance import corpus
 
@@ -21,6 +21,24 @@ def candidate(response, module):
 
 
 class DiagnosticObservations(unittest.TestCase):
+    def test_spo2_bounds_preserve_valid_rows_and_block_impossible_values(self):
+        for label in ("actual", "basal"):
+            for value in (-1, 100.1, 999, 0, 88.5, 100, None):
+                with self.subTest(label=label, value=value):
+                    note = build({"age_years": 40})
+                    note["exam"]["vitals"] = [{"time_label": label, "spo2": value, "source": "clinician_entry"}]
+                    invalid = value is not None and not 0 <= value <= 100
+                    self.assertEqual(bool(validate_contract(note)), invalid)
+                    response = analyze(note, apply_to_note=True)
+                    self.assertEqual(response["blocked"], invalid)
+                    if invalid:
+                        self.assertFalse(response.get("signals"))
+                        gate = validate_for_export(note)
+                        self.assertTrue(gate["blocked"])
+                        self.assertEqual(gate["findings"][0]["path"], "$.exam.vitals[0].spo2")
+                    else:
+                        self.assertEqual(response["note"]["exam"]["vitals"], note["exam"]["vitals"])
+
     def test_diagnostic_signals_ignore_explicit_baseline_rows(self):
         baseline = {"time_label": "basal", "spo2": 88, "source": "clinician_entry"}
         current = {"time_label": "actual", "spo2": 98, "source": "clinician_entry"}
@@ -157,7 +175,9 @@ class DiagnosticObservations(unittest.TestCase):
             return candidate(result(case, **fields), "hematology-oncology")["missing_discriminating_data"]
         self.assertIn("SpO2", missing())
         self.assertNotIn("SpO2", missing(vitals={"spo2": 96}))
-        self.assertIn("SpO2", missing(vitals={"spo2": 120}))
+        invalid = build({"age_years": 40, "hpi": case, "vitals": {"spo2": 120}})
+        self.assertNotIn("SpO2", _documented_discriminants(invalid))
+        self.assertTrue(analyze(invalid)["blocked"])
         self.assertIn("dor/analgesia prévia", missing(vitals={"spo2": 96}))
 
     def test_unresolved_relation_visible_without_fabricated_candidate(self):
