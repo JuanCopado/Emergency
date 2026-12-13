@@ -22,7 +22,7 @@ DATA = {
     "clinical/references/therapeutic-flow-projections.json", "clinical/updates/pending-updates.json", "clinical/references/coexistence-rules.json", "clinical/references/discharge-instruction-lines.json", "clinical/references/guideline-update-lifecycle.json", "clinical/references/safety-alert-rules-v4.json",
     "clinical/references/acute-contract-owner-acceptance-2026-11-16.json",
     *('clinical/qa/' + n + '.json' for n in (
-        'clinical-note-privacy-policy', 'clinical-note-schema', 'clinical-note-diagnostic-rules',
+        'allergy-general-negation', 'clinical-note-privacy-policy', 'clinical-note-schema', 'clinical-note-diagnostic-rules',
         'pediatric-outpatient-medications', 'pediatric-outpatient-alert-rules', 'localization-portugal-azores')),
     *('clinical/assets/fonts/' + n for n in (
         'DejaVuSans.ttf', 'DejaVuSans-Bold.ttf', 'EmergencyCJK-Regular.ttf', 'EmergencyCJK-Bold.ttf',
