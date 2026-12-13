@@ -1,0 +1,95 @@
+/* Visual pilot UX-PAR-20261213-01 · Clinical Minimal direction (owner decision 27/11/2026, visual scope only).
+   Everything here is scoped to [data-ux='pilot'], set by Layout on the pilot routes (Home and Clinical note).
+   Outside that scope, and in every print root appended to <body>, nothing changes.
+   Alert tokens (--c-warn, --c-warn-bg, --c-danger, --c-ok, --c-vaso, --c-sed) are deliberately NOT redefined:
+   alert colors keep their meaning and values. No @media print rule lives in the pilot. */
+@media screen {
+  [data-ux='pilot'] {
+    --c-bg: 245 247 250;
+    --c-surface: 255 255 255;
+    --c-surface-2: 236 242 248;
+    --c-border: 203 216 225;
+    --c-fg: 16 40 59;
+    --c-muted: 66 93 112;
+    --c-primary: 20 84 195;
+    --c-primary-fg: 255 255 255;
+    /* Pilot-only helpers */
+    --ux-control-border: 124 146 164;   /* >= 3:1 against surface: boundary of inputs and quiet buttons */
+    --ux-primary-strong: 14 66 160;      /* hover/pressed of the primary action */
+    --ux-primary-tint: 232 240 253;      /* selected / tinted backgrounds */
+    --ux-radius-card: 16px;
+    --ux-radius-control: 10px;
+    color: rgb(var(--c-fg));
+    background: rgb(var(--c-bg));
+  }
+  .dark [data-ux='pilot'] {
+    --c-bg: 11 20 32;
+    --c-surface: 17 31 45;
+    --c-surface-2: 28 48 66;
+    --c-border: 52 77 97;
+    --c-fg: 240 246 250;
+    --c-muted: 183 200 214;
+    --c-primary: 131 180 255;
+    --c-primary-fg: 11 20 32;
+    --ux-control-border: 112 138 160;
+    --ux-primary-strong: 164 201 255;
+    --ux-primary-tint: 26 49 82;
+  }
+  html:has([data-ux='pilot']) body { background: rgb(245 247 250); }
+  html.dark:has([data-ux='pilot']) body { background: rgb(11 20 32); }
+
+  /* Focus: thicker ring, always visible on keyboard navigation. */
+  [data-ux='pilot'] :focus-visible {
+    outline: 3px solid rgb(var(--c-primary));
+    outline-offset: 2px;
+  }
+
+  /* Shared primitives, restyled only inside the pilot. Sizes never go below 44 px targets / 12 px text. */
+  [data-ux='pilot'] .card {
+    border-radius: var(--ux-radius-card);
+    box-shadow: none;
+  }
+  [data-ux='pilot'] .btn,
+  [data-ux='pilot'] .btn-primary,
+  [data-ux='pilot'] .btn-ghost {
+    border-radius: var(--ux-radius-control);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  [data-ux='pilot'] .btn-primary:hover:not(:disabled) {
+    opacity: 1;
+    background: rgb(var(--ux-primary-strong));
+  }
+  [data-ux='pilot'] .btn-ghost {
+    border-color: rgb(var(--ux-control-border) / 0.65);
+  }
+  [data-ux='pilot'] .btn-ghost:hover:not(:disabled) {
+    border-color: rgb(var(--c-primary));
+    background: rgb(var(--ux-primary-tint));
+  }
+  /* Disabled actions stay readable (the former 50 % opacity fell below legibility) and clearly inactive. */
+  [data-ux='pilot'] :is(.btn, .btn-primary, .btn-ghost):disabled {
+    opacity: 1;
+    cursor: not-allowed;
+    color: rgb(var(--c-muted));
+    background: rgb(var(--c-surface-2));
+    border: 1px dashed rgb(var(--ux-control-border) / 0.7);
+  }
+  [data-ux='pilot'] .input {
+    border-radius: var(--ux-radius-control);
+    border-color: rgb(var(--ux-control-border));
+  }
+  [data-ux='pilot'] .input::placeholder {
+    color: rgb(var(--c-muted));
+    opacity: 1;
+  }
+  [data-ux='pilot'] .input:focus {
+    border-color: rgb(var(--c-primary));
+  }
+  [data-ux='pilot'] .label {
+    font-weight: 600;
+  }
+  [data-ux='pilot'] .section-title {
+    letter-spacing: 0.08em;
+  }
+}
