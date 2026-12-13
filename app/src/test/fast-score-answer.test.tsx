@@ -120,6 +120,7 @@ describe('FAST direct formula answers', () => {
     await open('en', 'Cockcroft: male, 70 years, 80 kg, creatinine 106 umol/L');
     const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
     expect(await within(answer).findByTestId('fast-score-ambiguity-unit_unsupported')).toBeTruthy();
+    expect(within(answer).getByTestId('fast-score-ambiguity-unit_unsupported').className).toMatch(/(^|\s)text-warn(\s|$)/);
     expect((within(answer).getByTestId('fast-score-field-Scr') as HTMLInputElement).value).toBe('');
     expect(posted).toHaveLength(0);
   });

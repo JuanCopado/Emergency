@@ -104,7 +104,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
     <section className="card p-4 space-y-3" data-testid={`fast-score-answer-${scoreId}`} aria-label={`${c.title}: ${score.name}`}>
       <h2 className="text-lg font-bold">{c.title}: {score.name}</h2>
       {extraction.ambiguities.map(item => (
-        <p key={`${item.field}:${item.reason}`} role="note" className="text-sm text-warning" data-testid={`fast-score-ambiguity-${item.reason}`}>
+        <p key={`${item.field}:${item.reason}`} role="note" className="text-sm text-warn" data-testid={`fast-score-ambiguity-${item.reason}`}>
           {fill((c.amb as Record<string, string>)[item.reason] ?? item.reason, { field: label(item.field, item.field) })}
         </p>
       ))}
@@ -138,7 +138,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
               ) : (
                 <input id={id} data-testid={`fast-score-field-${field.key}`} className="input w-full" inputMode="decimal" value={values[field.key] ?? ''} onChange={e => edit(field.key, e.target.value)} aria-invalid={checked.invalid.includes(field.key) || (blocked.has(field.key) && !values[field.key])} />
               )}
-              {field.key === 'temperature_c' && extraction.unitNotes.includes('temperature_c') && fromText.has('temperature_c') && <p className="text-xs text-warning">{c.unitAssumed}</p>}
+              {field.key === 'temperature_c' && extraction.unitNotes.includes('temperature_c') && fromText.has('temperature_c') && <p className="text-xs text-warn">{c.unitAssumed}</p>}
             </div>
           );
         })}

@@ -43,6 +43,7 @@ describe('ClinicalHistoryWorkspace (HC-LIBRE)', () => {
     addBatch('Plan: ingreso en medicina interna.');
     expect(screen.getByTestId('hc-review-invalid').textContent).toContain('Plan, interconsultas y destino documentado');
     expect(screen.getByTestId('hc-review-invalid').textContent).not.toContain('Pruebas complementarias');
+    expect(screen.getByTestId('hc-review-invalid').className).toMatch(/(^|\s)text-warn(\s|$)/);
     expect((screen.getByTestId('hc-use-report') as HTMLButtonElement).disabled).toBe(true);
   });
 
@@ -98,6 +99,8 @@ describe('ClinicalHistoryWorkspace (HC-LIBRE)', () => {
     expect(meds.getByText('apixabán 5 mg cada 12 h').parentElement?.textContent).not.toContain('no actual');
     expect(within(screen.getByTestId('hc-section-hpi')).getByText(/Posible síncope/).parentElement?.textContent).toContain('(no confirmado)');
     expect(screen.getByTestId('hc-conflicts').textContent).toContain('apixabán: consta como medicación habitual y como suspendido');
+    // Work 7677565564: the conflict alert uses the defined `warn` token (Tailwind drops `warning`).
+    expect(screen.getByTestId('hc-conflicts').className).toMatch(/(^|\s)border-warn(\s|$)/);
     expect((screen.getByTestId('hc-final') as HTMLTextAreaElement).value).toContain('¿Toma actualmente apixabán?');
     expect(screen.queryByTestId('hc-unclassified')).toBeNull();
     const background = within(screen.getByTestId('hc-section-background'));

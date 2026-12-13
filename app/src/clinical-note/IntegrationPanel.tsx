@@ -637,7 +637,7 @@ export default function IntegrationPanel({ fileInputRef, quickEntry = false, onD
 
       {collectionPreview && <p id="integration-collection-changes" role="status" className="text-sm">{collectionPreview}</p>}
       {demographicItems.length > 0 && <p role="status" className="text-sm" data-testid="integration-demographics">{fillCopy(copy.demographics.fill, { items: demographicItems.join('; ') })}</p>}
-      {demographicConflicts.length > 0 && <p role="status" className="text-sm text-warning" data-testid="integration-demographics-conflict">{fillCopy(copy.demographics.conflict, { fields: demographicConflicts.join(', ') })}</p>}
+      {demographicConflicts.length > 0 && <p role="status" className="text-sm text-warn" data-testid="integration-demographics-conflict">{fillCopy(copy.demographics.conflict, { fields: demographicConflicts.join(', ') })}</p>}
       {((quickEntry && (note.items.length > 0 || transferUndo)) || (!note.items.length && Object.keys(lastCollections).length > 0)) && <div className="flex flex-wrap gap-2">
         {((quickEntry && note.items.length > 0) || (!note.items.length && Object.keys(lastCollections).length > 0)) && applyButton}
         {quickEntry && transferUndo && <button type="button" className="btn-ghost min-h-11" disabled={importProgress !== null} onClick={undoTransfer} data-testid="integration-undo">{workspaceCopy.undoProposal}</button>}

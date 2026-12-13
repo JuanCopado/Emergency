@@ -38,7 +38,7 @@ export default function InsulinUci(){
    <p className="mt-3 font-semibold text-danger">Simulación técnica · CLINICALLY_PENDING · No usar con pacientes</p>
   </header>
   <InsulinEvidence/>
-  <section aria-label="Ámbito y estado clínico" className="rounded-2xl border border-warning/50 bg-warning/10 p-4 space-y-2">
+  <section aria-label="Ámbito y estado clínico" className="rounded-2xl border border-warn/50 bg-warn/10 p-4 space-y-2">
    <h2 className="font-bold">{ui('Protocolo local en verificación técnica')}</h2>
    <p>La tabla ha sido elegida por el propietario. La revisión clínica y de Farmacia fue comunicada el 13/11/2026. Esto no equivale a validación prospectiva del programa.</p>
    <p>La tabla general excluye pediatría, CAD/EHH e hiperpotasemia. Para crisis hiperglucémicas: <Link className="underline" to="/acute-medications">farmacología aguda</Link>.</p>
