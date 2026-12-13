@@ -1,0 +1,248 @@
+/* Visual pilot UX-PAR-20261213-01 · Clinical note (/clinical-note) · presentation only.
+   Every rule is scoped to [data-ux='pilot'] [data-testid='clinical-note-workspace'] (or to <html> only while that
+   workspace is shown in the pilot) and lives inside @media screen: ?ux=classic, other routes and every print/export root
+   keep their current appearance. Alert tokens are never redefined; no content is hidden, reordered, truncated or rewritten.
+   Hooks (ux-note-*) are inert class names added in ClinicalNote.tsx. */
+@media screen {
+  /* Sticky geometry (desktop only). The app header is sticky and, with the validation strip inside it, measures 102 px
+     at >= 1024 px in every UI language checked (es/pt/en/de/ar/zh). If the shell exposes --ux-header-h it is used instead.
+     On phones the tab bar is not sticky: header (~112 px) + bottom navigation already take a large share of the viewport.
+     scroll-padding keeps focused or scrolled-to elements clear of the bars. */
+  html:has([data-ux='pilot'] [data-testid='clinical-note-workspace']) {
+    --ux-note-header-h: var(--ux-header-h, 102px);
+    --ux-note-tabs-h: 50px;
+    --ux-note-gap: 12px;
+    scroll-padding-top: calc(var(--ux-note-header-h) + 12px);
+    scroll-padding-bottom: 88px; /* fixed bottom navigation on small screens */
+  }
+  @media (min-width: 1024px) {
+    html:has([data-ux='pilot'] [data-testid='clinical-note-workspace']) {
+      scroll-padding-top: calc(var(--ux-note-header-h) + var(--ux-note-tabs-h) + var(--ux-note-gap) + 8px);
+      scroll-padding-bottom: 16px;
+    }
+  }
+
+  /* ── Base rhythm ─────────────────────────────────────────────────────────────────────────────────────────── */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  /* Flat cards (border 1 px, radius 16 px, no shadow); comfortable padding on wider screens, 16 px on phones. */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .rounded-2xl.border.bg-surface {
+    box-shadow: none;
+    border-radius: var(--ux-radius-card);
+  }
+  @media (min-width: 640px) {
+    [data-ux='pilot'] [data-testid='clinical-note-workspace'] .rounded-2xl.border.bg-surface.p-4 { padding: 1.25rem; }
+  }
+
+  /* One type scale for every card: h2 1.125rem/700, h3 1rem/650, h4 0.9375rem/600. Colors (e.g. text-danger) are kept. */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] h2 {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] h3 {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 650;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] h4 {
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+    font-weight: 600;
+  }
+  /* Auxiliary text never below 12 px. */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] :is(.text-\[9px\], .text-\[10px\], .text-\[11px\]) {
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .text-xs { line-height: 1.125rem; }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .text-sm { line-height: 1.375rem; }
+
+  /* ClinicalHistoryWorkspace uses text-warning / border-warning, which the Tailwind theme does not define (only `warn`),
+     so those warnings currently render without the warning color. In the pilot they take the existing warn token. */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .text-warning { color: rgb(var(--c-warn)); }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .border-warning { border-color: rgb(var(--c-warn)); }
+
+  /* Block notices (alerts, warnings, reconciliation): 4 px inline-start border and a light tint of their own alert color,
+     layered as a background-image so background-color and the warn/danger/ok tokens stay untouched. More salient, never less. */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] :is(div, p, section, article, aside, ul, ol):is(.border-danger, .border-warn, .border-warning, .border-ok):is(.rounded-xl, .rounded-lg, .rounded):not(.input, .chip, .btn, .btn-primary, .btn-ghost) {
+    border-inline-start-width: 4px;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] :is(div, p, section, article, aside, ul, ol).border-danger:is(.rounded-xl, .rounded-lg, .rounded):not(.input, .chip) {
+    background-image: linear-gradient(rgb(var(--c-danger) / 0.06), rgb(var(--c-danger) / 0.06));
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] :is(div, p, section, article, aside, ul, ol):is(.border-warn, .border-warning):is(.rounded-xl, .rounded-lg, .rounded):not(.input, .chip, .bg-warn-bg) {
+    background-image: linear-gradient(rgb(var(--c-warn) / 0.07), rgb(var(--c-warn) / 0.07));
+  }
+
+  /* ── Note header ────────────────────────────────────────────────────────────────────────────────────────── */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-header h1 {
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-title-row { row-gap: 0.5rem; }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-title-row > .btn-ghost { flex-shrink: 0; }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] [data-testid='note-status'] {
+    margin-top: 0.75rem;
+    gap: 0.375rem;
+  }
+  /* Status chips: quiet tinted pill with a readable weight; the STOP chip keeps its danger border and text. */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] [data-testid='note-status'] .chip {
+    background: rgb(var(--c-surface-2));
+    border-color: rgb(var(--c-border));
+    color: rgb(var(--c-fg));
+    font-weight: 600;
+    line-height: 1.25rem;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] [data-testid='note-status'] .chip.text-danger {
+    color: rgb(var(--c-danger));
+    border-color: rgb(var(--c-danger));
+    background: rgb(var(--c-surface));
+    font-weight: 700;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-help {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    max-width: 72ch;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-help:first-of-type { margin-top: 0.75rem; }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] [data-testid='note-details'] {
+    margin-top: 0.75rem;
+    border-top: 1px solid rgb(var(--c-border));
+    padding-top: 0.25rem;
+  }
+
+  /* ── Tab bar ────────────────────────────────────────────────────────────────────────────────────────────── */
+  /* Real tabs: sticky under the app header on desktop, bottom indicator on the active tab (plus color and weight), 48 px targets.
+     When it overflows, edge shadows show there is more (scroll-shadow technique: covers scroll with the content, shadows stay
+     at the edges; symmetric, so it also works in RTL). */
+  @media (min-width: 1024px) {
+    [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-tabs {
+      position: sticky;
+      top: var(--ux-note-header-h);
+      z-index: 20;
+    }
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-tabs {
+    border: 1px solid rgb(var(--c-border));
+    border-radius: var(--ux-radius-control);
+    background:
+      linear-gradient(to right, rgb(var(--c-surface)) 40%, rgb(var(--c-surface) / 0)) left center / 2.5rem 100% no-repeat local,
+      linear-gradient(to left, rgb(var(--c-surface)) 40%, rgb(var(--c-surface) / 0)) right center / 2.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgb(var(--c-fg) / 0.22), rgb(var(--c-fg) / 0)) left center / 0.875rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgb(var(--c-fg) / 0.22), rgb(var(--c-fg) / 0)) right center / 0.875rem 100% no-repeat scroll,
+      rgb(var(--c-surface));
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: thin;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-tablist {
+    gap: 0;
+    padding: 0 0.25rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-tablist > button {
+    min-height: 48px;
+    padding-inline: 0.875rem;
+    border-radius: 0;
+    background: transparent;
+    color: rgb(var(--c-muted));
+    font-weight: 600;
+    box-shadow: inset 0 -3px 0 transparent;
+    scroll-snap-align: start;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-tablist > button:hover {
+    color: rgb(var(--c-fg));
+    background: rgb(var(--c-surface-2));
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-tablist > button[aria-current='page'] {
+    color: rgb(var(--c-primary));
+    background: transparent;
+    font-weight: 700;
+    box-shadow: inset 0 -3px 0 rgb(var(--c-primary));
+  }
+  /* The tab bar scrolls (overflow), so the focus ring is drawn inside the button to stay fully visible. */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-tablist > button:focus-visible {
+    outline-offset: -3px;
+    border-radius: var(--ux-radius-control);
+  }
+
+  /* ── Layout and timeline ────────────────────────────────────────────────────────────────────────────────── */
+  @media (min-width: 1024px) {
+    [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-layout { grid-template-columns: minmax(0, 1fr) 19rem; }
+    /* Existing sticky behaviour (lg:sticky) kept, now placed under the sticky tab bar instead of under it. No inner scroll
+       area or max-height: nothing in the timeline (projection warnings included) is clipped. */
+    [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-timeline {
+      top: calc(var(--ux-note-header-h) + var(--ux-note-tabs-h) + var(--ux-note-gap));
+    }
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-timeline > div:first-child h2 { font-size: 1rem; }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-timeline .chip {
+    min-height: 28px;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.8125rem;
+    background: rgb(var(--c-surface-2));
+  }
+
+  /* ── Disclosure cards (classic entry, advanced editing) ─────────────────────────────────────────────────── */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] details.rounded-2xl > summary {
+    font-size: 1rem;
+    font-weight: 650;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] details.rounded-2xl > summary::marker { color: rgb(var(--c-primary)); }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] details.rounded-2xl[open] > summary {
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid rgb(var(--c-border));
+  }
+
+  /* ── Text entry ─────────────────────────────────────────────────────────────────────────────────────────── */
+  /* Readable free text: 16 px sans, 1.5 line height (also avoids zoom-on-focus on phones). */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] textarea.input {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] textarea.input.font-mono { font-family: inherit; }
+  /* Final editable document: 15 px sans instead of 12 px monospace. */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] [data-testid='hc-final'] {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] pre {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  /* Structured history empty: one column instead of an empty left column beside a 28 rem editor. */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] [data-testid='hc-workspace'] > .grid:not(:has([data-testid='hc-structured'])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] [data-testid='hc-workspace'] > .grid:not(:has([data-testid='hc-structured'])) [data-testid='hc-final'] {
+    min-height: 12rem;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] [data-testid='hc-workspace'] > .grid {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(var(--c-border));
+    gap: 1.25rem 1.5rem;
+  }
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] [data-testid='hc-structured'] > li + li {
+    padding-top: 0.75rem;
+    border-top: 1px solid rgb(var(--c-border) / 0.6);
+  }
+
+  /* ── Actions ────────────────────────────────────────────────────────────────────────────────────────────── */
+  [data-ux='pilot'] [data-testid='clinical-note-workspace'] :is(.btn, .btn-primary, .btn-ghost) { min-height: 44px; }
+
+  /* Color/border transitions only, 150 ms, and only when motion is welcome. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-ux='pilot'] [data-testid='clinical-note-workspace'] .ux-note-tablist > button {
+      transition: color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+  }
+}
