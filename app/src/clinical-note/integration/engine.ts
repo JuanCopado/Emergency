@@ -655,7 +655,7 @@ const VITAL_LINE_STARTS = VITAL_PATTERNS.filter(p => !['st', 'pr', 'qrs', 'qtc']
 const TEMP_LABEL_NUMBER_START = /^[\s\-•*·>]*(?:(?:temp(?:eratura)?|t[ª°º])\.?(?:\s+\p{L}+)?\s*[:=]?\s*|t\s*[:=]\s*|t\s+)(?:de\s+)?\d/u;
 /** C47 B1: classify a written basal/current SpO2 observation without changing numeric extraction or choosing a value.
  * The explicit qualifier, percentage and clause boundary keep missing values, targets and unrelated quantities out. */
-const TEMPORAL_SPO2_START = /^[\s\-•*·>]*(?:spo[2₂]|sato[2₂]|sat(?:uracion)?(?:\s*o[2₂])?)\s+(?:basal|actual)\s*[:=]?\s*\d{2,3}\s*%(?=\s*(?:;|\.(?:\s|$)|$))/u;
+const TEMPORAL_SPO2_START = /^[\s\-•*·>]*(?:(?:case|caso)\s+[a-z]?\d+\s*:\s*)?(?:spo[2₂]|sato[2₂]|sat(?:uracion)?(?:\s*o[2₂])?)\s+(?:basal|actual)\s*[:=]?\s*\d{2,3}\s*%(?=\s*(?:;|\.(?:\s|$)|$))/u;
 function startsVitalMeasurement(text: string): boolean {
   const literal = foldPos(text);
   return VITAL_LINE_STARTS.some(re => re.test(literal)) || TEMP_LABEL_NUMBER_START.test(literal) || TEMPORAL_SPO2_START.test(literal);
@@ -1332,6 +1332,13 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
     }
     if (section === 'unassigned' && defaultSection) { section = defaultSection; guessed = true; }
     if (narrative && section === 'unassigned') { placeSentences(from, to); return; }
+    // A separate observation line can follow a plan. Preserve the plan heading for later instructions.
+    if (narrative && section === 'plan' && !planProhibition &&
+        lineText.split(';').every(part => TEMPORAL_SPO2_START.test(foldPos(part)) && /%\s*\.?\s*$/.test(part))) {
+      flushParagraph();
+      placeSentences(from, to);
+      return;
+    }
     if (quickPaste && (section === 'meds' || section === 'allergies') && (startsQuickHistory(lineText) || leavesAllergySection(section, lineText))) {
       pushHeadless(from, to);
       return;
