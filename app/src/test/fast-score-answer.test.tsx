@@ -249,6 +249,15 @@ describe('FAST direct score answers', () => {
     expect(posted).toHaveLength(0);
   });
 
+  it('a temperature without unit is read as °C and flagged with the warn token (Work 7677565564)', async () => {
+    posted.length = 0; stubFetch();
+    await open('en', 'NEWS2: RR 24, SpO2 90% on oxygen, BP 95/60, HR 120, temp 39.0, responds to voice');
+    const answer = await screen.findByTestId('fast-score-answer-news2');
+    const note = await within(answer).findByText('Unit assumed: °C. Please confirm.');
+    expect(note.className).toMatch(/(^|\s)text-warn(\s|$)/);
+    expect((within(answer).getByTestId('fast-score-field-temperature_c') as HTMLInputElement).value).toBe('39');
+  });
+
   it('answers NEWS2 and leaves the SpO2 scale to the physician', async () => {
     posted.length = 0; stubFetch();
     const user = userEvent.setup();

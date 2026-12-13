@@ -12,6 +12,16 @@ const addBatch = (text: string) => {
 };
 
 describe('ClinicalHistoryWorkspace (HC-LIBRE)', () => {
+  it('a direct identifier label shows the privacy notice with the warn token (Work 7677565564)', () => {
+    render(<ClinicalHistoryWorkspace onUseAsReport={vi.fn(() => 'added' as const)} hasIdentifier={hasLocalIdentifierLabel} />);
+    fireEvent.change(screen.getByTestId('hc-input'), { target: { value: 'NHC: 000000\nDolor torácico.' } });
+    const notice = screen.getByText(/etiqueta de identificador directo/);
+    expect(notice.getAttribute('role')).toBe('status');
+    expect(notice.className).toMatch(/(^|\s)text-warn(\s|$)/);
+    fireEvent.change(screen.getByTestId('hc-input'), { target: { value: 'Dolor torácico.' } });
+    expect(screen.queryByText(/etiqueta de identificador directo/)).toBeNull();
+  });
+
   it('free text in batches -> structured history -> review -> export, with originals and provenance kept', () => {
     const onUseAsReport = vi.fn((text: string) => (text ? 'added' as const : 'exists' as const));
     render(<ClinicalHistoryWorkspace onUseAsReport={onUseAsReport} hasIdentifier={hasLocalIdentifierLabel} />);
