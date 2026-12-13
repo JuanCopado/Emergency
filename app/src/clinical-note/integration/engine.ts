@@ -653,9 +653,12 @@ const VITAL_LINE_STARTS = VITAL_PATTERNS.filter(p => !['st', 'pr', 'qrs', 'qtc']
  *  «T 38.») is not an allergen or a drug either, even when the number is not a measured temperature: it leaves the
  *  allergy/medication section and is classified by sentence (it stays as text that requires classification). */
 const TEMP_LABEL_NUMBER_START = /^[\s\-•*·>]*(?:(?:temp(?:eratura)?|t[ª°º])\.?(?:\s+\p{L}+)?\s*[:=]?\s*|t\s*[:=]\s*|t\s+)(?:de\s+)?\d/u;
+/** C47 B1: classify a written basal/current SpO2 observation without changing numeric extraction or choosing a value.
+ * The explicit qualifier, percentage and clause boundary keep missing values, targets and unrelated quantities out. */
+const TEMPORAL_SPO2_START = /^[\s\-•*·>]*(?:spo[2₂]|sato[2₂]|sat(?:uracion)?(?:\s*o[2₂])?)\s+(?:basal|actual)\s*[:=]?\s*\d{2,3}\s*%(?=\s*(?:;|\.(?:\s|$)|$))/u;
 function startsVitalMeasurement(text: string): boolean {
   const literal = foldPos(text);
-  return VITAL_LINE_STARTS.some(re => re.test(literal)) || TEMP_LABEL_NUMBER_START.test(literal);
+  return VITAL_LINE_STARTS.some(re => re.test(literal)) || TEMP_LABEL_NUMBER_START.test(literal) || TEMPORAL_SPO2_START.test(literal);
 }
 /** C47 (Codex CHANGES_REQUIRED, 731c9109): after «Alergias:», a line that opens with a finding that names no allergen is
  *  classified by sentence too. Positive evidence only: the temperature word itself («Temperatura axilar normal.»), an ECG
@@ -740,6 +743,7 @@ function classifyLine(text: string, narrative = false): { section: Section; gues
   if (narrative && (MED_NEGATED.test(folded) || MED_PAST.test(folded))) return { section: MED_PAST.test(folded) ? 'pmh' : 'meds', guessed: true, free: true };
   if (narrative && EVOLUTION_START.test(folded)) return { section: 'evolution', guessed: true, free: true };
   if (narrative && LAB_CORRECTION.test(folded) && parseLabs(folded, NO_CTX).some(fact => fact.kind === 'lab' || fact.kind === 'gas')) return { section: 'labs', guessed: true };
+  if (TEMPORAL_SPO2_START.test(folded)) return { section: 'vitals', guessed: true };
   if (narrative && /^(?:peso|weight|ta|pa|fc|fr|sat|spo2|sato2|t[ªa°º]?|temp(?:eratura)?|glasgow|gcs)(?![\p{L}\p{N}])/u.test(folded) && parseVitals(folded, NO_CTX).length >= 1) return { section: 'vitals', guessed: true };
   const correction = parseCorrection(text);
   if (correction) return { section: correction.kind === 'allergy' ? 'allergies' : 'meds', guessed: true };
