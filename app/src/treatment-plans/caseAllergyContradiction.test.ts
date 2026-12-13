@@ -44,7 +44,7 @@ describe('F · liberación: solo conciliación + confirmación médica específi
   const text=base+' Alergia a penicilina (exantema).';
   const ctx=(extra:AllergyContext={}):AllergyContext=>({caseText:text,allergy:'none',...extra});
   const confirm=(context:AllergyContext,agent='penicilinas (bencilpenicilina, amoxicilina)')=>
-    allergyConfirmationPatch(context,amox,{reconciled:true,agent,by:'Médico ficticio',now:'2026-12-12T10:00:00Z'});
+    allergyConfirmationPatch(context,amox,{reconciled:true,agent,by:'Médico ficticio',now:'2026-12-12T10:00:00Z',sourceRef:'Informe de alergias ficticio 2026-12-01'});
 
   it('la revisión general (reviewed) no libera la acción retenida', () => {
     const p=plan(text,'amoxicillin',{reviewed:true,products:true,criteria:true});
@@ -59,7 +59,7 @@ describe('F · liberación: solo conciliación + confirmación médica específi
   });
   it('integrado en el plan: confirmación vigente libera lo afectado; sin ella sigue retenido', () => {
     const real=plan(text,'amoxicillin').lines;
-    const patch=allergyConfirmationPatch(ctx(),real,{reconciled:true,agent:'penicilinas (bencilpenicilina, amoxicilina)',by:'Médico ficticio',now:'2026-12-12T10:00:00Z'})!;
+    const patch=allergyConfirmationPatch(ctx(),real,{reconciled:true,agent:'penicilinas (bencilpenicilina, amoxicilina)',by:'Médico ficticio',now:'2026-12-12T10:00:00Z',sourceRef:'Informe de alergias ficticio 2026-12-01'})!;
     expect(held(plan(text,'amoxicillin',patch),'amoxicillin')).toBe(false);
     expect(held(plan(text,'amoxicillin'),'amoxicillin')).toBe(true);
   });
@@ -89,6 +89,48 @@ describe('F · liberación: solo conciliación + confirmación médica específi
     const gate=allergyGate({...ctx(),...patch},other);
     expect(gate.fp).not.toBe(patch.allergyConfirmFp);
     expect(gate.released).toBe(false);
+  });
+  // Reproducción Codex f69d5359: NAC no grave, penicilina escrita, selector Ninguna, amoxicilina y paracetamol.
+  const edited='CASO SINTÉTICO · varón 52 a, NAC lóbulo inferior derecho. Sin alergias conocidas.';
+  const latchedAffected=():AllergyContext=>{
+    const patch=allergyStatePatch(ctx(),amox,'2026-12-12T09:00:00Z')!;
+    return {...ctx(),...patch};
+  };
+  it('1 · tras editar a «Sin alergias conocidas», confirmar doxiciclina no libera amoxicilina; exige correspondencia', () => {
+    const state={...latchedAffected(),caseText:edited};
+    const wrong=allergyConfirmationPatch(state,amox,{reconciled:true,agent:'doxiciclina',by:'Médico ficticio',now:'2026-12-12T10:00:00Z'});
+    expect(wrong).toBeNull();
+    const ok=allergyConfirmationPatch(state,amox,{reconciled:true,agent:'penicilinas',by:'Médico ficticio',now:'2026-12-12T10:00:00Z'});
+    expect(ok).not.toBeNull();
+    expect(allergyGate({...state,...ok},amox).released).toBe(true);
+    expect(allergyGate({...state,allergyReconciled:'yes',allergyConfirmBy:'M',allergyConfirmAt:'t',allergyConfirmAgent:'doxiciclina'},amox).missing.join(' ')).toMatch(/corresponda/);
+  });
+  it('2 · editar y revertir tras confirmar invalida y exige nueva conciliación explícita (sin heredar casilla)', () => {
+    const confirmed={...ctx(),...confirm(ctx())!};
+    const afterEdit={...confirmed,caseText:text+' Edad 53.'};
+    const invalid:AllergyContext={...afterEdit,...allergyStatePatch(afterEdit,amox,'2026-12-12T11:00:00Z')!};
+    expect(invalid.allergyReconciled).toBe('');
+    const reverted={...invalid,caseText:text};
+    const gate=allergyGate(reverted,amox);
+    expect(gate.released).toBe(false);
+    expect(gate.missing.join(' ')).toMatch(/conciliación explícita/);
+    expect(allergyGate(confirmed,amox).evidence).not.toBe(allergyGate(afterEdit,amox).evidence);
+    expect(allergyConfirmationPatch(reverted,amox,{reconciled:false,agent:'penicilinas',by:'Médico ficticio',now:'t',sourceRef:'Informe'})).toBeNull();
+  });
+  it('3 · conflicto positivo con selector Ninguna exige fuente prevalente además de la confirmación específica', () => {
+    expect(allergyConfirmationPatch(ctx(),amox,{reconciled:true,agent:'penicilinas',by:'Médico ficticio',now:'t'})).toBeNull();
+    const withSource=allergyConfirmationPatch(ctx(),amox,{reconciled:true,agent:'penicilinas',by:'Médico ficticio',now:'t',sourceRef:'Informe ficticio'});
+    expect(withSource).not.toBeNull();
+    expect(allergyGate({...ctx(),...withSource},amox).released).toBe(true);
+    expect(allergyGate({...ctx(),...withSource,allergySourceRef:''},amox).released).toBe(false);
+  });
+  it('4 · tras editar se conserva el alcance selectivo: amoxicilina retenida, paracetamol independiente disponible', () => {
+    const state:AllergyContext={...latchedAffected(),caseText:edited,allergy:'none'};
+    const snapshotPlan=plan(edited,'amoxicillin',{support:'paracetamol',allergyLatched:'yes',allergyLatchSnapshot:String(state.allergyLatchSnapshot)});
+    expect(anyHold(snapshotPlan,'amoxicillin')).toBe(true);
+    expect(anyHold(snapshotPlan,'paracetamol')).toBe(false);
+    expect(anyHold(snapshotPlan,'treatments')).toBe(false);
+    expect(allergyGate(state,amox).targets).toEqual(['amoxicillin']);
   });
   it('revisión selectiva: con alergia afectada solo se retiene lo afectado; el resto sigue revisable', () => {
     const p=plan(text,'doxycycline');

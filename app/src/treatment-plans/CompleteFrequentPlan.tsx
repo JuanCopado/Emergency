@@ -32,7 +32,9 @@ export default function CompleteFrequentPlan({condition,episode,catalog,caseText
  const patchKey=allergyPatch?JSON.stringify(Object.keys(allergyPatch))+allergy.fp:'';
  useEffect(()=>{if(allergyPatch)setContext(old=>({...old,...allergyPatch}));// eslint-disable-next-line react-hooks/exhaustive-deps
  },[patchKey]);
- const [allergyInput,setAllergyInput]=useState({reconciled:false,agent:'',by:''});
+ const [allergyInput,setAllergyInput]=useState({reconciled:false,agent:'',by:'',sourceRef:''});
+ // Una confirmación nueva exige una conciliación explícita nueva: si cambian las evidencias la casilla no se hereda.
+ useEffect(()=>{setAllergyInput(prev=>prev.reconciled?{...prev,reconciled:false}:prev);},[allergy.evidence]);
  const confirmAllergy=()=>{const patch=allergyConfirmationPatch(allergyContext,plan.lines,{...allergyInput,now:new Date().toISOString()});if(patch)setContext(old=>({...old,...patch,reviewed:false}));};
  const needsWeight=c.support==='paracetamol'||condition==='migrana-aguda'&&(c.option.includes('paracetamol')||c.antiemetic==='metoclopramide');
  return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="complete-frequent-plan">
@@ -59,7 +61,9 @@ export default function CompleteFrequentPlan({condition,episode,catalog,caseText
    {!allergy.released&&<div className="space-y-2">
     <label className="flex min-h-11 items-start gap-3"><input className="mt-1" type="checkbox" checked={allergyInput.reconciled} onChange={e=>setAllergyInput(prev=>({...prev,reconciled:e.target.checked}))}/><span>He conciliado la fuente: el texto del caso y el selector de alergia describen la misma situación.</span></label>
     <label className="block space-y-1"><span>Principio activo o clase confirmado sin alergia (específico)</span><input className="input" aria-label="Principio activo o clase confirmado" value={allergyInput.agent} onChange={e=>setAllergyInput(prev=>({...prev,agent:e.target.value}))}/></label>
+    {allergy.live&&c.allergy==='none'&&<label className="block space-y-1"><span>Fuente prevalente que respalda la ausencia de alergia (documento o registro); si no, cambie el selector</span><input className="input" aria-label="Fuente prevalente" value={allergyInput.sourceRef} onChange={e=>setAllergyInput(prev=>({...prev,sourceRef:e.target.value}))}/></label>}
     <label className="block space-y-1"><span>Médico que confirma (nombre)</span><input className="input" aria-label="Médico que confirma" value={allergyInput.by} onChange={e=>setAllergyInput(prev=>({...prev,by:e.target.value}))}/></label>
+    <p className="text-sm" data-testid="allergy-missing">Pendiente para liberar: {allergy.missing.join('; ')}.</p>
     <button className="btn-ghost" type="button" onClick={confirmAllergy}>Registrar confirmación médica de ausencia de alergia</button>
    </div>}
    <ul className="text-sm" aria-label="Registro de auditoría de alergia">{readAllergyAudit(allergyContext).map((entry,i)=><li key={i}>{entry.at} · {entry.action} · {entry.by||'—'} · {entry.agent||'—'}</li>)}</ul>
