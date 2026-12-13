@@ -174,6 +174,39 @@ const items=(plan:ReturnType<typeof nac>)=>reviewProjection({...plan,initial:pla
 const line=(plan:ReturnType<typeof nac>,id:string)=>items(plan).find(item=>item.id==='treatment:'+id)!;
 
 describe('Acta F · texto del caso con alergia frente a selector «sin alergias»',()=>{
+  const asCase=(line:string,reason='neumonía adquirida en la comunidad')=>
+    ['Paciente de 45 años, mujer.','Motivo de consulta: '+reason+'.',line,'Plan: amoxicilina 1 g/8 h; reevaluar en 48 h.'].join('\n');
+  it.each(['faringoamigdalitis aguda','neumonía adquirida en la comunidad'])('F1: línea explícita tras motivo de consulta (%s)',reason=>{
+    const caseText=asCase('Alergia a penicilina documentada (urticaria).',reason);
+    const plan=nac({caseText});
+    expect(allergyTextConflict(caseText,plan.lines)?.literal).toBe('Alergia a penicilina documentada (urticaria).');
+    expect(plan.missing.join(' ')).toMatch(/documenta alergia/i);
+    expect(applicability(line(plan,'amoxicillin'))).toBe('REFERENCIA');
+  });
+  it('F1: principio identificado tras motivo conserva retención selectiva',()=>{
+    const caseText=asCase('Alergia a penicilina (urticaria).');
+    const plan=nac({caseText});
+    expect(allergyTextConflict(caseText,plan.lines)?.mode).toBe('selective');
+    expect(applicability(line(plan,'amoxicillin'))).toBe('REFERENCIA');
+  });
+  it('F2: mención ambigua tras motivo retiene todos los tratamientos',()=>{
+    const caseText=asCase('Alergia a medicamentos.');
+    const plan=nac({caseText,option:'doxycycline'});
+    expect(allergyTextConflict(caseText,plan.lines)?.mode).toBe('all');
+    expect(applicability(line(plan,'doxycycline'))).toBe('REFERENCIA');
+  });
+  it.each(['Sin alergias conocidas.','Niega alergia a penicilina.','Madre con alergia a penicilina.','Antecedentes familiares: madre con alergia a penicilina.'])('Sin imputar al paciente: %s',literal=>{
+    const caseText=asCase(literal);
+    expect(allergyTextConflict(caseText,nac({caseText}).lines)).toBeNull();
+  });
+  it.each(['Antecedentes personales: hipertensión.', 'Antecedentes familiares: madre asmática.'])('Distingue alergia familiar y personal tras %s',heading=>{
+    for(const family of ['Madre con alergia a penicilina.', 'Madre alérgica a penicilina.']){
+      const caseText=heading+'\n'+family;
+      expect(allergyTextConflict(caseText,nac({caseText}).lines)).toBeNull();
+      const both=caseText+'\nAlergia a amoxicilina.';
+      expect(allergyTextConflict(both,nac({caseText:both}).lines)?.literal).toBe('Alergia a amoxicilina.');
+    }
+  });
   it('lectura de alérgenos: reacción fuera, varios alérgenos separados',()=>{
     expect(allergenNames('Alergia a penicilina (exantema).')).toEqual(['penicilina']);
     expect(allergenNames('Alérgico a amoxicilina y metamizol.')).toEqual(['amoxicilina','metamizol']);
@@ -302,6 +335,16 @@ describe('Acta A/B/C/F · interfaz del plan conectado a la historia',()=>{
 });
 
 describe('Acta F · interfaz del plan independiente (recorrido de Codex 7642583428)',()=>{
+  it('F1: la línea tras el motivo exige conciliación en el plan independiente',()=>{
+    render(<MemoryRouter><ClinicalNoteDraftProvider><AdultTreatmentPlans/></ClinicalNoteDraftProvider></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Patología del adulto'),{target:{value:'nac-no-grave'}});
+    const text='Paciente de 45 años, mujer.\nMotivo de consulta: neumonía adquirida en la comunidad.\nAlergia a penicilina documentada (urticaria).\nPlan: amoxicilina 1 g/8 h; reevaluar en 48 h.';
+    fireEvent.change(screen.getByLabelText('Caso de evaluación · entrada libre'),{target:{value:text}});
+    fireEvent.change(screen.getByLabelText('Alergia a medicamentos/productos de ESTE plan'),{target:{value:'none'}});
+    fireEvent.change(screen.getByLabelText('Antibiótico NAC'),{target:{value:'amoxicillin'}});
+    expect(screen.getByRole('combobox',{name:/Conflicto de alergia: el caso documenta «Alergia a penicilina documentada/})).toBeTruthy();
+    expect(screen.getByRole('button',{name:'Validar plan completo'})).toBeDisabled();
+  });
   it('la edición del texto mantiene la retención y ofrece el registro de conciliación; la confirmación la levanta',()=>{
     render(<MemoryRouter><ClinicalNoteDraftProvider><AdultTreatmentPlans/></ClinicalNoteDraftProvider></MemoryRouter>);
     fireEvent.change(screen.getByLabelText('Patología del adulto'),{target:{value:'nac-no-grave'}});

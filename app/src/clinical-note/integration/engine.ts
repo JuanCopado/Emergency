@@ -927,6 +927,7 @@ function inlineSegments(text: string, from: number, to: number): [number, number
 // behaviour (lexical narrative cues or unassigned). Nothing is rewritten: markers only choose cut points and destinations.
 const FAMILY_WORD = '(?:padre|madre|hermano|hermana|hermanos|hijo|hija|hijos|abuelo|abuela|tio|tia|primo|prima|pai|mae|irmao|irma|irmaos|filho|filha|avo|familiar(?:es)?(?: de primer grado| de primeiro grau)?)';
 const FREE_FAMILY = new RegExp(String.raw`^(?:af\s*(?:[:.]|de\b)|antecedentes? familiares?\b|historia familiar\b|(?:(?:su|sus|el|la|o|a|os|as)\s+)?${FAMILY_WORD}\s+(?:con|com|de \d|fallecid|falecid|murio|morreu|tiene|tem|tuvo|teve|padece|diagnosticad|afect|portador|alergic))`);
+const FAMILY_ALLERGY_LEAD = new RegExp(String.raw`^(?:(?:su|sus|el|la|o|a|os|as)\s+)?${FAMILY_WORD}\s+(?:(?:con|com|tiene|tem)\s+alergias?|alergic[oa]s?)\b`, 'u');
 const FREE_MARKERS: [Section, RegExp][] = [
   ['pmh_surgical', /^(?:aq\s*[:.]|iqx\b|iq\s*:|intervenid[oa]s?\s+(?:de|por|em|en)\b|operad[oa]s?\s+(?:de|por|em|en)\b|antecedentes? (?:quirurgicos?|cirurgicos?)\b|cirugias? previas?\b|cirurgias? previas?\b)/],
   ['allergies', /^(?:alerg|namc\b|nkda\b|(?:sin|sem|niega|nega|no|nao)\s+(?:(?:refiere|tiene|presenta|tem|conocen?)\s+)?(?:alerg|reac\w* alergic))/],
@@ -1417,14 +1418,24 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
     }
     // A line of its own can end a narrative heading. Reuse the classifier and
     // keep exact source boundaries instead of appending a measurement to the complaint.
-    if (narrative && (section === 'chief' || section === 'hpi' || section === 'pmh')) {
+    // The independent plan uses quick paste. Share the allergy boundary there
+    // without changing how that route handles measurements.
+    if ((narrative || quickPaste) && (section === 'chief' || section === 'hpi' || section === 'pmh')) {
       const lead = fold(lineText);
-      const separateWeight = /^(?:peso|weight)\b/u.test(lead) && classifyLine(lead.split(';', 1)[0]!, true)?.section === 'vitals';
+      const separateWeight = narrative && /^(?:peso|weight)\b/u.test(lead) && classifyLine(lead.split(';', 1)[0]!, true)?.section === 'vitals';
       if (separateWeight || freeSectionOf(lead) === 'allergies') {
         flushParagraph();
         placeSentences(from, to);
         return;
       }
+    }
+    // A simple relative-led allergy after a background heading belongs to
+    // family history. Leave mixed clauses or a second subject to normal review.
+    if (quickPaste && (section === 'pmh' || section === 'pmh_family') && FAMILY_ALLERGY_LEAD.test(fold(lineText)) &&
+        !/[,;]|\b(?:paciente|enfermo|enferma|pero|mas|y|e)\b/u.test(fold(lineText)) && sentenceRanges(text, from, to).length === 1) {
+      flushParagraph();
+      push(from, to, 'pmh_family', true);
+      return;
     }
     // Do not assign an explicitly family-scoped allergy to the patient.
     if (narrative && section === 'pmh_family' && FREE_FAMILY.test(fold(lineText)) &&
