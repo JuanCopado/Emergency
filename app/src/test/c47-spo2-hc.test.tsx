@@ -13,10 +13,15 @@ beforeAll(async () => { await i18n.changeLanguage('es'); });
 
 describe('C47 SpO2 · principal history component and reviewed report', () => {
   it.each([
-    ['B1', 'SpO2 basal 94 %; SpO2 actual 88 %', ['SpO2 basal 94 %', 'SpO2 actual 88 %']],
-    ['B2', 'SpO2 92 % basal y 88 % ahora', ['SpO2 92 % basal y 88 % ahora']],
-    ['case after plan', 'Plan: seguimiento.\nCASE B1: SpO2 basal 94 %; SpO2 actual 88 %', ['CASE B1: SpO2 basal 94 %', 'SpO2 actual 88 %']],
-  ] as const)('%s keeps the observations in section 6 and requires review before transfer', (_, text, literals) => {
+    ['B1', 'SpO2 basal 94 %; SpO2 actual 88 %', ['SpO2 basal 94 %', 'SpO2 actual 88 %'], []],
+    ['B2', 'SpO2 92 % basal y 88 % ahora', ['SpO2 92 % basal y 88 % ahora'], []],
+    ['case after plan', 'Plan: seguimiento.\nCASE B1: SpO2 basal 94 %; SpO2 actual 88 %', ['CASE B1: SpO2 basal 94 %', 'SpO2 actual 88 %'], ['seguimiento.']],
+    // Composite retest requested by Work: B2 with and without prefix, a final separator and plan instructions kept.
+    ['B2 after plan', 'Plan: seguimiento.\nSpO2 92 % basal y 88 % ahora', ['SpO2 92 % basal y 88 % ahora'], ['seguimiento.']],
+    ['prefixed B2 after plan', 'Plan: seguimiento.\nCASE B2: SpO2 92 % basal y 88 % ahora', ['CASE B2: SpO2 92 % basal y 88 % ahora'], ['seguimiento.']],
+    ['B1 with final separator after plan', 'Plan: control ambulatorio.\nSpO2 basal 94 %; SpO2 actual 88 %;', ['SpO2 basal 94 %', 'SpO2 actual 88 %'], ['control ambulatorio.']],
+    ['instructions around the observation', 'Plan: control ambulatorio. Reevaluar en 24 h.\nSpO2 basal 94 %; SpO2 actual 88 %. Avisar si empeora.', ['SpO2 basal 94 %', 'SpO2 actual 88 %.'], ['control ambulatorio.', 'Reevaluar en 24 h.', 'Avisar si empeora.']],
+  ] as const)('%s keeps the observations in section 6 and requires review before transfer', (_, text, literals, planned) => {
     const onUseAsReport = vi.fn((sent: string) => sent ? 'added' as const : 'exists' as const);
     render(<ClinicalHistoryWorkspace onUseAsReport={onUseAsReport} />);
 
@@ -28,6 +33,9 @@ describe('C47 SpO2 · principal history component and reviewed report', () => {
     expect(exam.querySelector('h4')?.textContent).toMatch(/^6\. /);
     for (const literal of literals) expect(exam.textContent).toContain(literal);
     expect(screen.queryByTestId('hc-unclassified')).not.toBeInTheDocument();
+    const plan = screen.getByTestId('hc-section-plan');
+    for (const instruction of planned) expect(plan.textContent).toContain(instruction);
+    expect(plan.textContent).not.toContain('SpO2');
 
     const useReport = screen.getByTestId('hc-use-report');
     expect(useReport).toBeDisabled();
@@ -48,6 +56,9 @@ describe('C47 SpO2 · principal history component and reviewed report', () => {
       expect(sectionSix).toContain(`${literal} ⟨aportación 1⟩`);
       expect(sent.split(literal)).toHaveLength(2);
     }
+    const sectionTen = sent.slice(sent.indexOf('\n10. '));
+    for (const instruction of planned) expect(sectionTen).toContain(`${instruction} ⟨aportación 1⟩`);
+    expect(sectionTen).not.toContain('SpO2');
 
     // Withdrawing the review closes the transfer gate again.
     fireEvent.click(screen.getByTestId('hc-reviewed'));

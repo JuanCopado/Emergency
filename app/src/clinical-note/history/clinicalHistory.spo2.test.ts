@@ -99,3 +99,57 @@ describe('C47 B1 · SpO2 with explicit temporal qualifiers in the principal hist
     expect(history.sections.background.map(entry => entry.text)).toContain('SpO2 basal 94 %');
   });
 });
+
+// Composite retest requested by Work (PR253): B2 and separators after «Plan», out-of-range percentages and the
+// preservation of plan instructions written before or after the observation. Synthetic data only.
+describe('C47 composite retest · observations after «Plan» and out-of-range percentages', () => {
+  it.each([
+    ['B2 after a plan', 'Plan: seguimiento.\nSpO2 92 % basal y 88 % ahora', ['SpO2 92 % basal y 88 % ahora'], ['seguimiento.']],
+    ['B2 with prefix after a plan', 'Plan: seguimiento.\nCASE B2: SpO2 92 % basal y 88 % ahora', ['CASE B2: SpO2 92 % basal y 88 % ahora'], ['seguimiento.']],
+    ['B2 under an empty plan heading', 'Plan:\nSpO2 92 % basal y 88 % ahora', ['SpO2 92 % basal y 88 % ahora'], []],
+    ['B1 with a final separator', 'Plan: seguimiento.\nSpO2 basal 94 %; SpO2 actual 88 %;', ['SpO2 basal 94 %', 'SpO2 actual 88 %'], ['seguimiento.']],
+    ['B1 with prefix and final separator', 'Plan: seguimiento.\nCASE B1: SpO2 basal 94 %; SpO2 actual 88 %;', ['CASE B1: SpO2 basal 94 %', 'SpO2 actual 88 %'], ['seguimiento.']],
+    ['earlier instructions', 'Plan: control ambulatorio. Reevaluar en 24 h.\nCASE B1: SpO2 basal 94 %; SpO2 actual 88 %', ['CASE B1: SpO2 basal 94 %', 'SpO2 actual 88 %'], ['control ambulatorio.', 'Reevaluar en 24 h.']],
+    ['an instruction after the observation', 'Plan: seguimiento.\nSpO2 basal 94 %; SpO2 actual 88 %. Avisar si empeora.', ['SpO2 basal 94 %', 'SpO2 actual 88 %.'], ['seguimiento.', 'Avisar si empeora.']],
+    ['a clause after B2', 'Plan: seguimiento.\nSpO2 92 % basal y 88 % ahora; avisar si baja', ['SpO2 92 % basal y 88 % ahora'], ['seguimiento.', 'avisar si baja']],
+    ['a later plan line', 'Plan: seguimiento.\nSpO₂ 92 % basal y 88 % ahora.\nReevaluar en 2 h.', ['SpO₂ 92 % basal y 88 % ahora.'], ['seguimiento.', 'Reevaluar en 2 h.']],
+  ] as const)('%s: observations go to section 6 and instructions stay in the plan', (_, text, vitals, plan) => {
+    const history = buildClinicalHistory(stateOf(text));
+    expect(history.vitals.map(entry => entry.text)).toEqual(vitals);
+    expect(history.sections.plan.map(entry => entry.text)).toEqual(plan);
+    expect(history.unclassified).toEqual([]);
+    for (const entry of [...history.vitals, ...history.sections.plan]) {
+      const source = entry.provenance[0]!;
+      expect(source).toMatchObject({ docId: 'b1', batch: 1, quote: entry.text });
+      expect(text.slice(source.start, source.end)).toBe(entry.text);
+    }
+    const report = renderHistory(history, { language: 'es' });
+    for (const literal of vitals) {
+      expect(sectionSix(report)).toContain(`${literal} ⟨aportación 1⟩`);
+      expect(report.split(literal)).toHaveLength(2);
+    }
+    const contract = toPlanInput(history);
+    expect(contract.facts.every(fact => fact.value === null && fact.unit === null)).toBe(true);
+    // A baseline or mixed literal is never tagged as a current fact.
+    for (const fact of contract.facts) if (/basal/u.test(fact.text)) expect(fact.temporality).toBe('uncertain');
+    expect(contract.contract.runtime_allowed).toBe(false);
+  });
+
+  it.each([
+    ['SpO2 basal 999 %', [], ['SpO2 basal 999 %']],
+    ['SpO2 actual 999 %', [], ['SpO2 actual 999 %']],
+    ['Plan: seguimiento.\nSpO2 basal 999 %', [], ['SpO2 basal 999 %']],
+    ['Plan: seguimiento.\nSpO2 actual 999 %', [], ['SpO2 actual 999 %']],
+    ['Plan: seguimiento.\nSpO2 basal 94 %; SpO2 actual 999 %', ['SpO2 basal 94 %'], ['SpO2 actual 999 %']],
+    ['SpO2 basal 999 %; SpO2 actual 88 %', ['SpO2 actual 88 %'], ['SpO2 basal 999 %']],
+  ] as const)('keeps an out-of-range percentage as a literal that needs classification: %s', (text, vitals, unclassified) => {
+    const history = buildClinicalHistory(stateOf(text));
+    expect(history.vitals.map(entry => entry.text)).toEqual(vitals);
+    expect(history.unclassified.map(entry => entry.text)).toEqual(unclassified);
+    expect(history.sections.plan.map(entry => entry.text).join(' ')).not.toContain('999');
+    expect(sectionSix(renderHistory(history, { language: 'es' }))).not.toContain('999');
+    const impossible = toPlanInput(history).facts.filter(fact => fact.text.includes('999'));
+    expect(impossible).toHaveLength(1);
+    expect(impossible[0]).toMatchObject({ temporality: 'uncertain', value: null, unit: null });
+  });
+});

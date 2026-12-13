@@ -35,6 +35,32 @@ describe('Acta B · constantes introducidas manualmente',()=>{
     expect(result.values.spo2).toBe('88');
   });
 });
+describe('Acta B · retest compuesto (Work): ninguna basal ni valor imposible se usa como actual',()=>{
+  const viaHistory=(text:string)=>episodePlanFacts({...blank,integration:upsertDoc(emptyState(),makeDoc({id:'b1',name:'Aportación 1',kind:'paste',text}))});
+  it.each([
+    ['Plan: seguimiento.\nSpO2 92 % basal y 88 % ahora','88',false],
+    ['Plan: seguimiento.\nCASE B2: SpO2 92 % basal y 88 % ahora','88',false],
+    ['Plan: seguimiento.\nSpO2 basal 94 %; SpO2 actual 88 %;','88',false],
+    ['SpO2 basal 999 %','',true],
+    ['SpO2 actual 999 %','',true],
+    ['Plan: seguimiento.\nSpO2 basal 94 %; SpO2 actual 999 %','',true],
+    ['SpO2 basal 999 %; SpO2 actual 88 %','88',true],
+  ] as const)('«%s» → SpO₂ del plan «%s»',(text,expected,outOfRange)=>{
+    for(const result of [episodePlanFacts({...blank,workspaceText:text}),viaHistory(text)]){
+      expect(contextForPlan({spo2:'',caseText:''},result).spo2).toBe(expected);
+      expect(result.values.spo2??'').toBe(expected);
+      expect(result.baselines.some(b=>Number(b.value)>100)).toBe(false);
+      expect(result.notices.some(n=>n.includes('999 %')&&n.includes('fuera de rango'))).toBe(outOfRange);
+    }
+  });
+  it('retiene una fila manual imposible y no la usa como actual ni como basal',()=>{
+    const row={time_label:'actual',bp:null,hr:null,rr:null,spo2:999,oxygen:null,temperature_c:null,gcs:null,source:'clinician_entry' as const};
+    const result=episodePlanFacts({...blank,vitalSets:[row,{...row,time_label:'basal'}]});
+    expect(contextForPlan({spo2:'',caseText:''},result).spo2).toBe('');
+    expect(result.baselines).toEqual([]);
+    expect(result.conflicts).toContain('spo2');
+  });
+});
 /** Three entry routes of the same text: quick paste (transient), saved paste in the history, and a classic text file. */
 const routes:Record<string,(text:string)=>ReturnType<typeof episodePlanFacts>>={
   'pegado rápido':text=>episodePlanFacts({...blank,workspaceText:text}),

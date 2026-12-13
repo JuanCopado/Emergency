@@ -655,7 +655,16 @@ const VITAL_LINE_STARTS = VITAL_PATTERNS.filter(p => !['st', 'pr', 'qrs', 'qtc']
 const TEMP_LABEL_NUMBER_START = /^[\s\-•*·>]*(?:(?:temp(?:eratura)?|t[ª°º])\.?(?:\s+\p{L}+)?\s*[:=]?\s*|t\s*[:=]\s*|t\s+)(?:de\s+)?\d/u;
 /** C47 B1: classify a written basal/current SpO2 observation without changing numeric extraction or choosing a value.
  * The explicit qualifier, percentage and clause boundary keep missing values, targets and unrelated quantities out. */
-const TEMPORAL_SPO2_START = /^[\s\-•*·>]*(?:(?:case|caso)\s+[a-z]?\d+\s*:\s*)?(?:spo[2₂]|sato[2₂]|sat(?:uracion)?(?:\s*o[2₂])?)\s+(?:basal|actual)\s*[:=]?\s*\d{2,3}\s*%(?=\s*(?:;|\.(?:\s|$)|$))/u;
+const TEMPORAL_SPO2_START = /^[\s\-•*·>]*(?:(?:case|caso)\s+[a-z]?\d+\s*:\s*)?(?:spo[2₂]|sato[2₂]|sat(?:uracion)?(?:\s*o[2₂])?)\s+(?:basal|actual)\s*[:=]?\s*(?:100|[1-9]?\d)\s*%(?=\s*(?:;|\.(?:\s|$)|$))/u;
+/** C47 B1/B2 after «Plan»: one whole written SpO2 observation with an explicit time qualifier, before («basal 94 %») or after
+ *  the percentage («92 % basal y 88 % ahora»). Every percentage is captured so that a value above 100 % is never placed as
+ *  an observation; it is left for the clinician to classify. */
+const TEMPORAL_SPO2_OBSERVATION = /^[\s\-•*·>]*(?:(?:case|caso)\s+[a-z]?\d+\s*:\s*)?(?:spo[2₂]|sato[2₂]|sat(?:uracion)?(?:\s*o[2₂])?)\s*(?:(?:basal|actual)\s*[:=]?\s*(\d+)\s*%|[:=]?\s*(\d+)\s*%\s+(?:basal|actual|ahora)(?:\s+y\s+(\d+)\s*%\s+(?:basal|actual|ahora))?)\s*\.?\s*$/u;
+function temporalSpo2Observation(text: string): 'valid' | 'invalid' | null {
+  const match = TEMPORAL_SPO2_OBSERVATION.exec(foldPos(text));
+  if (!match) return null;
+  return match.slice(1).every(value => value === undefined || Number(value) <= 100) ? 'valid' : 'invalid';
+}
 function startsVitalMeasurement(text: string): boolean {
   const literal = foldPos(text);
   return VITAL_LINE_STARTS.some(re => re.test(literal)) || TEMP_LABEL_NUMBER_START.test(literal) || TEMPORAL_SPO2_START.test(literal);
@@ -1332,12 +1341,25 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
     }
     if (section === 'unassigned' && defaultSection) { section = defaultSection; guessed = true; }
     if (narrative && section === 'unassigned') { placeSentences(from, to); return; }
-    // A separate observation line can follow a plan. Preserve the plan heading for later instructions.
-    if (narrative && section === 'plan' && !planProhibition &&
-        lineText.split(';').every(part => TEMPORAL_SPO2_START.test(foldPos(part)) && /%\s*\.?\s*$/.test(part))) {
-      flushParagraph();
-      placeSentences(from, to);
-      return;
+    // C47 B1/B2: a separate observation line can follow a plan. Its written SpO2 observations go to vitals (an
+    // out-of-range one stays unclassified); any other sentence of the line, and every later line, keeps the plan heading.
+    if (narrative && section === 'plan' && !planProhibition) {
+      const clauses = (a: number, b: number) => splitOutside(text.slice(a, b), /;/)
+        .map(([x, y]) => trimRange(text, a + x, a + y)).filter((range): range is [number, number] => range !== null)
+        .map(range => ({ range, kind: temporalSpo2Observation(text.slice(...range)) }));
+      const sentences = sentenceRanges(text, from, to);
+      if (sentences[0] && clauses(...sentences[0])[0]?.kind) {
+        flushParagraph();
+        for (const [a, b] of sentences) {
+          const parts = clauses(a, b);
+          if (parts.every(part => part.kind === null)) { push(a, b, 'plan', guessed); continue; }
+          for (const { range, kind } of parts) {
+            if (kind === null) push(range[0], range[1], 'plan', guessed);
+            else addRaw({ section: kind === 'valid' ? 'vitals' : 'unassigned', guessed: kind === 'valid', start: range[0], end: range[1], ctx });
+          }
+        }
+        return;
+      }
     }
     if (quickPaste && (section === 'meds' || section === 'allergies') && (startsQuickHistory(lineText) || leavesAllergySection(section, lineText))) {
       pushHeadless(from, to);

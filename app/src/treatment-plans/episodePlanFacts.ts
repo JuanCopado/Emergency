@@ -223,7 +223,14 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const note=projectedNote(source);
   const blocking=note.blocking||note.needsReference||Boolean(source.integration.inputLanguage&&note.unsupported)||note.quarantined.length>0;
   const facts:EpisodePlanFacts['facts']={};
+  // A written saturation above 100 % is impossible: it is never a usable value, and the field is withheld with a notice.
+  const impossible=new Map<Field,Set<string>>();
   const add=(key:Field,value:string,provenance:Omit<Provenance,'value'>)=>{
+    if(key==='spo2'&&Number(value)>100){
+      if(!impossible.has(key))impossible.set(key,new Set());
+      impossible.get(key)!.add(value);
+      return;
+    }
     (facts[key]??=[]).push({value,...provenance});
   };
   const current=note.items.filter(item=>item.scope==='current'&&!item.superseded&&!item.resolved);
@@ -233,6 +240,14 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   if(/^\d+(?:[.,]\d+)?$/u.test(source.age)&&age>=0&&age<=120)add('age',String(age),{...episodeField,literal:source.age});
   if(/^\d+(?:[.,]\d+)?$/u.test(source.therapyWeight))add('weight',String(Number(source.therapyWeight.replace(',','.'))),{...episodeField,literal:source.therapyWeight});
   const baselines:BaselineTrace[]=[],notices:string[]=[];
+  // An impossible written baseline (SpO₂ above 100 %) is not kept as a baseline trace; only a notice remains.
+  const addBaseline=(trace:BaselineTrace)=>{
+    if(trace.field==='spo2'&&Number(trace.value)>100){
+      notices.push(`${names.spo2} basal: valor escrito fuera de rango (${trace.value} %). Confirmar en la historia; no se usa como basal.`);
+      return;
+    }
+    baselines.push(trace);
+  };
   for(const vital of source.vitalSets??[]){
     const pressure=/^(\d{2,3})\s*\/\s*(\d{2,3})(?:\s*mmHg)?$/iu.exec(vital.bp?.trim()??'');
     const provenance={document:vital.source||'Constantes del episodio',date:null,time:vital.time_label};
@@ -243,7 +258,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     if(vital.spo2!==null&&Number.isFinite(vital.spo2)){
       const value=String(vital.spo2);
       if(basalWord.test(vital.time_label??'')){
-        baselines.push({field:'spo2',value,literal:value+' % · '+vital.time_label,document:provenance.document});
+        addBaseline({field:'spo2',value,literal:value+' % · '+vital.time_label,document:provenance.document});
       }else add('spo2',value,{...provenance,literal:value+' %'});
     }
   }
@@ -334,7 +349,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     // Acta A/B/C: a fragment qualified as «basal» or current reads weight/SpO₂ by segment instead of by clause.
     const qualified=basalWord.test(item.text)||currentWord.test(item.text)?qualifiedMeasures(item.text):{};
     for(const [field,entry] of Object.entries(qualified) as [QualifiedField,QualifiedResult][]){
-      for(const value of entry.baselines)baselines.push({field,value,literal:provenance.literal,document});
+      for(const value of entry.baselines)addBaseline({field,value,literal:provenance.literal,document});
       if(entry.ambiguous){
         ambiguousBaseline.add(field);
         notices.push(`${names[field]}: la redacción no delimita cuál es el valor actual («${provenance.literal}»). Confirmar en la historia; no se usa en el cálculo.`);
@@ -436,6 +451,10 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   }
   // F3: a value that cannot be placed inside or outside a «basal» clause stays ambiguous and visible, never guessed.
   ambiguousBaseline.forEach(unavailable);
+  for(const [key,values] of impossible){
+    unavailable(key);
+    notices.push(`${names[key]}: valor escrito fuera de rango (${[...values].join(' / ')} %). Confirmar en la historia; no se usa en el cálculo.`);
+  }
   // A first date found in a pasted document is not an explicit episode date. Multiple
   // dates for one field cannot select the older observation or restore a cached value.
   for(const [key,seen] of dates)if(seen.size>1)unavailable(key);
