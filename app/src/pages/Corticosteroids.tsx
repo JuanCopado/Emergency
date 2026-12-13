@@ -61,7 +61,7 @@ export default function Corticosteroids() {
       <Link className="mt-3 inline-block underline" to="/clinical/medication-selection-safety">{ui.return}</Link>
     </header>
 
-    <p className="rounded-xl border border-warning/50 bg-warning/10 p-4">{ui.sourceDifference}</p>
+    <p className="rounded-xl border border-warn/50 bg-warn/10 p-4">{ui.sourceDifference}</p>
 
     <div className="grid items-start gap-5 xl:grid-cols-2">
       <form noValidate onSubmit={calculate} className="card space-y-4 p-5" aria-label={ui.comparison}>

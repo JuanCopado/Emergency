@@ -120,6 +120,7 @@ describe('FAST direct formula answers', () => {
     await open('en', 'Cockcroft: male, 70 years, 80 kg, creatinine 106 umol/L');
     const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
     expect(await within(answer).findByTestId('fast-score-ambiguity-unit_unsupported')).toBeTruthy();
+    expect(within(answer).getByTestId('fast-score-ambiguity-unit_unsupported').className).toMatch(/(^|\s)text-warn(\s|$)/);
     expect((within(answer).getByTestId('fast-score-field-Scr') as HTMLInputElement).value).toBe('');
     expect(posted).toHaveLength(0);
   });
@@ -246,6 +247,15 @@ describe('FAST direct score answers', () => {
     expect(await within(answer).findByTestId('fast-score-ambiguity-unit_urea')).toBeTruthy();
     expect((within(answer).getByTestId('fast-score-field-urea_mmol_L') as HTMLInputElement).value).toBe('');
     expect(posted).toHaveLength(0);
+  });
+
+  it('a temperature without unit is read as °C and flagged with the warn token (Work 7677565564)', async () => {
+    posted.length = 0; stubFetch();
+    await open('en', 'NEWS2: RR 24, SpO2 90% on oxygen, BP 95/60, HR 120, temp 39.0, responds to voice');
+    const answer = await screen.findByTestId('fast-score-answer-news2');
+    const note = await within(answer).findByText('Unit assumed: °C. Please confirm.');
+    expect(note.className).toMatch(/(^|\s)text-warn(\s|$)/);
+    expect((within(answer).getByTestId('fast-score-field-temperature_c') as HTMLInputElement).value).toBe('39');
   });
 
   it('answers NEWS2 and leaves the SpO2 scale to the physician', async () => {

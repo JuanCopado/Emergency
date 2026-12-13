@@ -38,6 +38,7 @@ it('edad ya escrita a mano: no se sobrescribe; solo se propone el sexo vacío', 
 it('edades discordantes: no se completa la edad y el conflicto es visible', async () => {
   await open('Varón de 52 años. Motivo de consulta: disnea.\nPaciente de 60 años, varón, exfumador.');
   expect(screen.getByTestId('integration-demographics-conflict')).toHaveTextContent('No se completa edad');
+  expect(screen.getByTestId('integration-demographics-conflict').className).toMatch(/(^|\s)text-warn(\s|$)/);
   fireEvent.click(screen.getByTestId('integration-apply'));
   expect(ageInput().value).toBe('');
 });
