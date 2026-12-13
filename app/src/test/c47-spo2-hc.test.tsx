@@ -15,6 +15,7 @@ describe('C47 SpO2 · principal history component and reviewed report', () => {
   it.each([
     ['B1', 'SpO2 basal 94 %; SpO2 actual 88 %', ['SpO2 basal 94 %', 'SpO2 actual 88 %']],
     ['B2', 'SpO2 92 % basal y 88 % ahora', ['SpO2 92 % basal y 88 % ahora']],
+    ['case after plan', 'Plan: seguimiento.\nCASE B1: SpO2 basal 94 %; SpO2 actual 88 %', ['CASE B1: SpO2 basal 94 %', 'SpO2 actual 88 %']],
   ] as const)('%s keeps the observations in section 6 and requires review before transfer', (_, text, literals) => {
     const onUseAsReport = vi.fn((sent: string) => sent ? 'added' as const : 'exists' as const);
     render(<ClinicalHistoryWorkspace onUseAsReport={onUseAsReport} />);

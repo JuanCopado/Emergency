@@ -10,6 +10,28 @@ const stateOf = (text: string) => upsertDoc(emptyState(), makeDoc({ id: 'b1', na
 const sectionSix = (text: string) => text.slice(text.indexOf('\n6. '), text.indexOf('\n7. '));
 
 describe('C47 B1 · SpO2 with explicit temporal qualifiers in the principal history', () => {
+  it.each(['', 'Plan:\n', 'Plan: control ambulatorio.\n'])('keeps labelled observations outside the preceding plan: %s', prefix => {
+    const text = prefix + 'CASE B1: SpO2 basal 94 %; SpO2 actual 88 %';
+    const history = buildClinicalHistory(stateOf(text));
+    expect(history.vitals.map(v => v.text)).toEqual(['CASE B1: SpO2 basal 94 %', 'SpO2 actual 88 %']);
+    for (const vital of history.vitals) {
+      const source = vital.provenance[0]!;
+      expect(text.slice(source.start, source.end)).toBe(vital.text);
+    }
+    expect(history.sections.plan.map(p => p.text).join(' ')).not.toContain('SpO2');
+  });
+
+  it.each([
+    ['SpO2 basal 94 %; SpO2 actual 88 %', ['uncertain', 'current']],
+    ['SpO2 92 % basal y 88 % ahora', ['uncertain']],
+    ['SpO₂ basal 94 %', ['uncertain']],
+    ['SpO2 actual 88 %', ['current']],
+  ])('does not tag a baseline or a mixed literal as a current fact: %s', (text, expected) => {
+    const payload = toPlanInput(buildClinicalHistory(stateOf(text)));
+    expect(payload.facts.map(f => f.temporality)).toEqual(expected);
+    expect(payload.facts.every(f => f.value === null && f.unit === null)).toBe(true);
+    expect(payload.contract.runtime_allowed).toBe(false);
+  });
   it.each([
     ['SpO2 basal 94 %; SpO2 actual 88 %', ['SpO2 basal 94 %', 'SpO2 actual 88 %']],
     ['SpO₂ basal 94 %; SpO₂ actual 88 %.', ['SpO₂ basal 94 %', 'SpO₂ actual 88 %.']],
@@ -55,6 +77,7 @@ describe('C47 B1 · SpO2 with explicit temporal qualifiers in the principal hist
   });
 
   it.each([
+    'CASE B1: SpO2 objetivo 94 %',
     'No consta SpO2 actual', 'SpO2 actual no medida', 'SpO2 basal', 'SpO2 actual',
     'SpO2 objetivo 94 %', 'FiO2 basal 40 %', 'SpO2 actual 88 mg', 'SpO2 actual 8800 %',
     'SpO2 actual 94 % no confirmada',
@@ -62,6 +85,12 @@ describe('C47 B1 · SpO2 with explicit temporal qualifiers in the principal hist
     const history = buildClinicalHistory(stateOf(text));
     expect(history.vitals).toEqual([]);
     expect([...Object.values(history.sections).flat(), ...history.unclassified].map(entry => entry.text)).toContain(text);
+  });
+
+  it('keeps a plan instruction under its heading', () => {
+    const history = buildClinicalHistory(stateOf('Plan: mantener SpO2 basal 94 %'));
+    expect(history.vitals).toEqual([]);
+    expect(history.sections.plan.map(entry => entry.text)).toEqual(['mantener SpO2 basal 94 %']);
   });
 
   it('keeps an explicit past-history heading instead of promoting it to current vital signs', () => {

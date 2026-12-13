@@ -154,7 +154,11 @@ function entryOf(item: Item, state: IntegrationState, batches: Map<string, numbe
   const certainty: Certainty = item.provisional || NOT_EXCLUDED.test(folded) || UNCERTAIN.test(folded) ? 'suspected' : RULED_OUT.test(folded) ? 'ruled_out' : 'documented';
   const unknown = ALLERGY_UNKNOWN.test(folded);
   const past = PAST.test(folded) && !NOT_PAST_SECTIONS.includes(item.section) && !CURRENT_ONSET.test(folded) && !(HOME_MED.test(folded) && !HOME_MED_STOPPED.test(folded)) && !MIXED_COMPARISON.test(folded);
-  const temporality: Temporality = unknown || certainty === 'suspected' ? 'uncertain' : past ? 'past' : 'current';
+  // The draft contract carries one time category per literal. Neither a baseline nor a mixed
+  // baseline/current observation can be treated as one current measurement.
+  const baselineSaturation = item.section === 'vitals' &&
+    /\b(?:spo[2₂]|sato[2₂]|sat(?:uracion)?(?:\s*o[2₂])?)\s*[:=]?\s*(?:basal\b|\d{2,3}\s*%\s*basal\b)/u.test(folded);
+  const temporality: Temporality = unknown || certainty === 'suspected' || baselineSaturation ? 'uncertain' : past ? 'past' : 'current';
   return {
     key: item.key, section: item.section, text: item.text, inferred: item.guessed, negated: item.negated, edited: item.edited,
     temporality, certainty, unknown, date: item.date, time: item.time, superseded: item.superseded !== null,
