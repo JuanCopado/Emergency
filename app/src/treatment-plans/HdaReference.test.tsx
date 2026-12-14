@@ -5,7 +5,7 @@ import i18n,{LANGUAGES} from '../i18n';
 import GuidePlans from './GuidePlans';
 import {guideExpired} from './guideValidity';
 import {guideChoices} from './guideInterventions';
-import {hdaReference} from './HdaReference';
+import {hdaReference} from './hdaReferenceData';
 
 afterEach(()=>{cleanup();vi.useRealTimers();});
 const key='upper-gi-bleeding';
