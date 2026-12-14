@@ -8,7 +8,7 @@ Reutiliza `evidence-sources.json`, `evidence-registry.json` y el grafo397nodos/4
 
 ## Ejecución
 
-El operador debe disponer del grafo existente dentro de su carpeta de entrada autorizada. La recepción copió, sin regenerarlo, `architecture-delivery/project-graph.json` a `knowledge-graph/generated/project-graph.json`, excluido de Git. SHA256 `78c3fd153c44bebf4434a6456fb320819a1bfa3cf1e7ade160eddb52afd0112d`.
+Metadatos C49 en e6951e6073f28985796376515f785f56aab0e181. Reproducir el grafo con python -X utf8 clinical/scripts/build_project_graph.py y conservar sus bytes UTF-8 LF exactos. SHA-256 8a94a741713aaaae8532df8761c4bf03184a263e084347aa36fd4f1abcbaed8f. El contenido autorizado sigue ligado al commit original. No se extienden plazos, permisos ni usos.
 
 Desde la raíz:
 
@@ -26,7 +26,7 @@ La salida contiene el commit canónico; SHA256 de catálogo, registro, grafo y c
 
 Para catálogo/registro se comparan los bytes Git LF, tolerando únicamente CRLF del checkout Windows. El grafo externo conserva su hash de bytes exactos. Cambiar valores sigue rechazándose; no se fuerza una configuración global para ejecutar el prototipo.
 
-El ejemplo ACS devuelve `src-b3266402`, `/sources/110`, versión `ESC ACS 2023 (2024 correction); ACC/AHA 2025 currency comparison`. `license_status=unknown` permanece unknown; green es el estado bibliográfico existente. La salida conserva `can_answer_clinical_question=false`, `source_content_retrieved=false`, `clinical_generation_performed=false` y `runtime_activation_authorized=false`.
+El ejemplo ACS devuelve `src-66a6ae9d`, `/sources/110`, versión `ESC ACS 2023 (2024 correction); ACC/AHA 2025 currency comparison`. `license_status=unknown` permanece unknown; green es el estado bibliográfico existente. La salida conserva `can_answer_clinical_question=false`, `source_content_retrieved=false`, `clinical_generation_performed=false` y `runtime_activation_authorized=false`.
 
 Se abstiene ante consulta no sintética/campos libres, IDs no vinculados, identidad compuesta, componente histórico no conciliado, versión ausente/distinta, bytes alterados, discrepancia catálogo/registro/grafo o contrato ampliado a textos, generación clínica o consumidores externos. No hace coincidencia aproximada ni sustituye la identidad canónica por un componente histórico. `src-who-meningitis-2025` conserva verified, pero su relación histórica pendiente no se vuelve fuente actual de `cns-infection`.
 

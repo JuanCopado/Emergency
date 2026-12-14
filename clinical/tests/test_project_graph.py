@@ -1,9 +1,11 @@
+import hashlib
 import importlib.util
 import json
 import tempfile
 import shutil
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 CLINICAL_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = CLINICAL_ROOT / "scripts" / "build_project_graph.py"
@@ -13,6 +15,17 @@ SPEC.loader.exec_module(MOD)
 
 
 class ProjectGraphTests(unittest.TestCase):
+    def test_cli_bytes_match_pinned_synthetic_metadata_graph(self):
+        contract = CLINICAL_ROOT.parent / "rag/synthetic-provenance-consumer.json"
+        expected = json.loads(contract.read_text(encoding="utf-8"))["snapshot_sha256"]["graph"]
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "graph.json"
+            with patch("sys.argv", [str(SCRIPT), "--output", str(output)]):
+                self.assertEqual(MOD.main(), 0)
+            raw = output.read_bytes()
+            self.assertNotIn(b"\r", raw)
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
+
     def test_graph_covers_manifest_and_evidence_registry(self):
         graph = MOD.build_graph()
         meta = graph["metadata"]

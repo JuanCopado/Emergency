@@ -1,6 +1,6 @@
 {
   "schema": "emergency-mcp-source-pins-v1",
-  "source_commit": "08b5000104cd4324d4c07d44064294e71e1cae7b",
+  "source_commit": "e6951e6073f28985796376515f785f56aab0e181",
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
@@ -80,11 +80,11 @@
       "bytes_lf": 2248
     },
     "clinical/references/evidence-registry.json": {
-      "sha256_lf": "3a60b719633ed49c16d9b05758711d5eab9e954986012625abc58d492d6d6f8c",
-      "bytes_lf": 271730
+      "sha256_lf": "8a463fd43806c02c72adc2b9a04c366e20f909c8fadf7ee5e9a72b72a0f745ad",
+      "bytes_lf": 277724
     },
     "clinical/references/evidence-sources.json": {
-      "sha256_lf": "e4627a58a35a59d99d699668b2d230020bd78e6f23d351a1aa5440dfc9c37c2a",
+      "sha256_lf": "e4800aa278db30c9cf8c782996b98bb8eb0a5188cb067c5af8e54fdbc35969b7",
       "bytes_lf": 247034
     },
     "clinical/references/module-index.md": {
@@ -96,8 +96,8 @@
       "bytes_lf": 20703
     },
     "clinical/scripts/build_project_graph.py": {
-      "sha256_lf": "79bc26c2bc2eee0a5ce9b0fc32741cc891f20ba78c59714037a54759241b686f",
-      "bytes_lf": 6320
+      "sha256_lf": "65beba85cdb032981a16d56afdca27d306a40134966c717f1d83e664671212b0",
+      "bytes_lf": 6388
     },
     "docs/coordination/clinical-minimal-http-20261127/CLINICAL_MINIMAL_HTTP_QA.json": {
       "sha256_lf": "88ed458b964f50f7e335f20de8b926bc1183628e2ba038935994d1cb804b80b3",

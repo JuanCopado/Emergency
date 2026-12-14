@@ -89,7 +89,7 @@ class ProvenanceRetrieval(unittest.TestCase):
         self.assert_abstains("SOURCE_VERSION_MISMATCH", {**self.query, "expected_version": "SYNTHETIC-NONEXISTENT-VERSION"})
 
     def test_unknown_version_is_not_inferred_from_title_or_date(self):
-        source = next(item for item in self.snapshot["catalog"]["sources"] if item["source_id"] == "src-b3266402")
+        source = next(item for item in self.snapshot["catalog"]["sources"] if item["source_id"] == "src-66a6ae9d")
         source["version"] = None
         self.assert_abstains("SOURCE_VERSION_UNKNOWN")
 
