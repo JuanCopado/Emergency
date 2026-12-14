@@ -23,12 +23,12 @@ export type EpisodePlanFacts = {
   reconciliation:Partial<Record<ReconField,ReconFieldState>>;
   /** Fields whose value is withheld until a clinician confirms it (receipt bound to the exact fingerprint). */
   needsReview:ReconField[];
-  /** Acta A/B/C (12/12/2026): baseline weight/SpO₂ written beside the current value. Shown as excluded; never used. */
+  /** Baseline weight, SpO₂ and manual blood pressure are displayed as excluded from calculations. */
   baselines:BaselineTrace[];
   /** Acta A/B/C: visible notices (current SpO₂ against baseline; wording that does not say which value is current). */
   notices:string[];
 };
-export type BaselineTrace={field:'weight'|'spo2';value:string;literal:string;document:string};
+export type BaselineTrace={field:'weight'|'spo2'|'sbp'|'dbp';value:string;literal:string;document:string};
 
 const names:Record<Field,string>={
   age:'Edad',weight:'Peso real',sbp:'PAS',dbp:'PAD',spo2:'SpO₂',glucose:'Glucemia',glucoseUnit:'Unidad de glucemia',
@@ -60,6 +60,7 @@ const recent = /\b(?:previa|previo|anterior|habitual|basal|ontem|ayer|estimad[oa
 // de antigüedad conservan el descarte de la línea completa.
 const recentNotBasal = /\b(?:previa|previo|anterior|habitual|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo)\b/iu;
 const basalWord = /\bbasal\b/iu;
+const manualBaselineLabel = /\b(?:basal|baseline)\b/iu;
 /** Clauses of one item: «;», a comma not followed by a digit (decimal comma kept) and a full stop before a space or the end. */
 const clausesOf=(text:string)=>text.split(/;|,(?!\d)|\.(?=\s|$)/u);
 const escapeRe=(value:string)=>value.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&');
@@ -223,7 +224,14 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const note=projectedNote(source);
   const blocking=note.blocking||note.needsReference||Boolean(source.integration.inputLanguage&&note.unsupported)||note.quarantined.length>0;
   const facts:EpisodePlanFacts['facts']={};
+  // A written saturation outside 0-100 % is impossible: it is never a usable value, and the field is withheld with a notice.
+  const impossible=new Map<Field,Set<string>>();
   const add=(key:Field,value:string,provenance:Omit<Provenance,'value'>)=>{
+    if(key==='spo2'&&(Number(value)<0||Number(value)>100)){
+      if(!impossible.has(key))impossible.set(key,new Set());
+      impossible.get(key)!.add(value);
+      return;
+    }
     (facts[key]??=[]).push({value,...provenance});
   };
   const current=note.items.filter(item=>item.scope==='current'&&!item.superseded&&!item.resolved);
@@ -232,14 +240,35 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const age=Number(source.age.replace(',','.'))/(source.ageUnit==='months'?12:1);
   if(/^\d+(?:[.,]\d+)?$/u.test(source.age)&&age>=0&&age<=120)add('age',String(age),{...episodeField,literal:source.age});
   if(/^\d+(?:[.,]\d+)?$/u.test(source.therapyWeight))add('weight',String(Number(source.therapyWeight.replace(',','.'))),{...episodeField,literal:source.therapyWeight});
+  const baselines:BaselineTrace[]=[],notices:string[]=[];
+  // An impossible written baseline (SpO₂ outside 0-100 %) is not kept as a baseline trace; only a notice remains.
+  const addBaseline=(trace:BaselineTrace)=>{
+    if(trace.field==='spo2'&&(Number(trace.value)<0||Number(trace.value)>100)){
+      notices.push(`${names.spo2} basal: valor escrito fuera de rango (${trace.value} %). Confirmar en la historia; no se usa como basal.`);
+      return;
+    }
+    baselines.push(trace);
+  };
   for(const vital of source.vitalSets??[]){
+    const basal=manualBaselineLabel.test(vital.time_label??'');
     const pressure=/^(\d{2,3})\s*\/\s*(\d{2,3})(?:\s*mmHg)?$/iu.exec(vital.bp?.trim()??'');
     const provenance={document:vital.source||'Constantes del episodio',date:null,time:vital.time_label};
     if(pressure?.[1]&&pressure[2]){
-      add('sbp',pressure[1],{...provenance,literal:vital.bp??''});
-      add('dbp',pressure[2],{...provenance,literal:vital.bp??''});
+      if(basal){
+        const literal=vital.bp+' · '+vital.time_label;
+        addBaseline({field:'sbp',value:pressure[1],literal,document:provenance.document});
+        addBaseline({field:'dbp',value:pressure[2],literal,document:provenance.document});
+      }else{
+        add('sbp',pressure[1],{...provenance,literal:vital.bp??''});
+        add('dbp',pressure[2],{...provenance,literal:vital.bp??''});
+      }
     }
-    if(vital.spo2!==null&&Number.isFinite(vital.spo2))add('spo2',String(vital.spo2),{...provenance,literal:vital.spo2+' %'});
+    if(vital.spo2!==null&&Number.isFinite(vital.spo2)){
+      const value=String(vital.spo2);
+      if(basal){
+        addBaseline({field:'spo2',value,literal:value+' % · '+vital.time_label,document:provenance.document});
+      }else add('spo2',value,{...provenance,literal:value+' %'});
+    }
   }
   const allergyConflict=note.flags.some(flag=>flag.code==='allergy_contradiction');
   // HC-PT-01: a specific denial («Nega alergia à dipirona») is not an allergy and is never passed as one; a general
@@ -264,7 +293,6 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   };
   const held=new Set<Field>();
   const ambiguousBaseline=new Set<Field>();
-  const baselines:BaselineTrace[]=[],notices:string[]=[];
   // F-A01 (PR235): written observations are kept until the date of each field is known, so an ambiguous field keeps
   // every observation with value, date, literal and document while it stays withheld.
   const pending:{key:Field;value:string;provenance:Omit<Provenance,'value'>;active:boolean}[]=[];
@@ -329,7 +357,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     // Acta A/B/C: a fragment qualified as «basal» or current reads weight/SpO₂ by segment instead of by clause.
     const qualified=basalWord.test(item.text)||currentWord.test(item.text)?qualifiedMeasures(item.text):{};
     for(const [field,entry] of Object.entries(qualified) as [QualifiedField,QualifiedResult][]){
-      for(const value of entry.baselines)baselines.push({field,value,literal:provenance.literal,document});
+      for(const value of entry.baselines)addBaseline({field,value,literal:provenance.literal,document});
       if(entry.ambiguous){
         ambiguousBaseline.add(field);
         notices.push(`${names[field]}: la redacción no delimita cuál es el valor actual («${provenance.literal}»). Confirmar en la historia; no se usa en el cálculo.`);
@@ -388,6 +416,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   // Include independently entered demographics and measured vitals in the same review footprint.
   if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:String(age),docId:'episode',order:0,field:'age'});
   for(const [index,vital] of (source.vitalSets??[]).entries()){
+    if(manualBaselineLabel.test(vital.time_label??''))continue;
     if(vital.bp)reconSources.unshift({id:'vital-'+index,text:vital.bp.replace(/\s*(?:mmHg)?\s*$/iu,'').replace(/\s/g,''),docId:'episode',order:0,field:'bp'});
   }
   const reconciliation:EpisodePlanFacts['reconciliation']={};
@@ -431,6 +460,10 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   }
   // F3: a value that cannot be placed inside or outside a «basal» clause stays ambiguous and visible, never guessed.
   ambiguousBaseline.forEach(unavailable);
+  for(const [key,values] of impossible){
+    unavailable(key);
+    notices.push(`${names[key]}: valor escrito fuera de rango (${[...values].join(' / ')} %). Confirmar en la historia; no se usa en el cálculo.`);
+  }
   // A first date found in a pasted document is not an explicit episode date. Multiple
   // dates for one field cannot select the older observation or restore a cached value.
   for(const [key,seen] of dates)if(seen.size>1)unavailable(key);

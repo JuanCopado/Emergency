@@ -471,6 +471,8 @@ function parseMed(text: string, section: Section, inherit?: { written: string; k
   let folded = foldPos(text);
   // "No toma anticoagulantes", "tomó apixabán hace un año": a negation or a past exposure, never a current medication.
   if (MED_NEGATED.test(fold(text)) || MED_PAST.test(fold(text))) return null;
+  // A time label followed by a percentage supplies neither a drug nor a dose for the preceding drug.
+  if (/^(?:basal|actual|ahora)\s*[:=]?\s*\d+(?:[.,]\d+)?\s*%/u.test(folded)) return null;
   const dose = DOSE_RE.exec(folded);
   if (!dose && section !== 'meds' && section !== 'treatments_given') return null;
   let head = dose ? folded.slice(0, dose.index) : folded;
@@ -653,9 +655,21 @@ const VITAL_LINE_STARTS = VITAL_PATTERNS.filter(p => !['st', 'pr', 'qrs', 'qtc']
  *  «T 38.») is not an allergen or a drug either, even when the number is not a measured temperature: it leaves the
  *  allergy/medication section and is classified by sentence (it stays as text that requires classification). */
 const TEMP_LABEL_NUMBER_START = /^[\s\-•*·>]*(?:(?:temp(?:eratura)?|t[ª°º])\.?(?:\s+\p{L}+)?\s*[:=]?\s*|t\s*[:=]\s*|t\s+)(?:de\s+)?\d/u;
+/** C47 B1: classify a written basal/current SpO2 observation without changing numeric extraction or choosing a value.
+ * The explicit qualifier, percentage and clause boundary keep missing values, targets and unrelated quantities out. */
+const TEMPORAL_SPO2_START = /^[\s\-•*·>]*(?:(?:case|caso)\s+[a-z]?\d+\s*:\s*)?(?:spo[2₂]|sato[2₂]|sat(?:uracion)?(?:\s*o[2₂])?)\s+(?:basal|actual)\s*[:=]?\s*(?:100|[1-9]?\d)\s*%(?=\s*(?:;|\.(?:\s|$)|$))/u;
+/** C47 B1/B2 after «Plan»: one whole written SpO2 observation with an explicit time qualifier, before («basal 94 %») or after
+ *  the percentage («92 % basal y 88 % ahora»). Every percentage is captured so that a value above 100 % is never placed as
+ *  an observation; it is left for the clinician to classify. */
+const TEMPORAL_SPO2_OBSERVATION = /^[\s\-•*·>]*(?:(?:case|caso)\s+[a-z]?\d+\s*:\s*)?(?:spo[2₂]|sato[2₂]|sat(?:uracion)?(?:\s*o[2₂])?)\s*(?:(?:basal|actual)\s*[:=]?\s*(\d+)\s*%|[:=]?\s*(\d+)\s*%\s+(?:basal|actual|ahora)(?:\s+y\s+(\d+)\s*%\s+(?:basal|actual|ahora))?)\s*\.?\s*$/u;
+function temporalSpo2Observation(text: string): 'valid' | 'invalid' | null {
+  const match = TEMPORAL_SPO2_OBSERVATION.exec(foldPos(text));
+  if (!match) return null;
+  return match.slice(1).every(value => value === undefined || Number(value) <= 100) ? 'valid' : 'invalid';
+}
 function startsVitalMeasurement(text: string): boolean {
   const literal = foldPos(text);
-  return VITAL_LINE_STARTS.some(re => re.test(literal)) || TEMP_LABEL_NUMBER_START.test(literal);
+  return VITAL_LINE_STARTS.some(re => re.test(literal)) || TEMP_LABEL_NUMBER_START.test(literal) || TEMPORAL_SPO2_START.test(literal);
 }
 /** C47 (Codex CHANGES_REQUIRED, 731c9109): after «Alergias:», a line that opens with a finding that names no allergen is
  *  classified by sentence too. Positive evidence only: the temperature word itself («Temperatura axilar normal.»), an ECG
@@ -740,6 +754,9 @@ function classifyLine(text: string, narrative = false): { section: Section; gues
   if (narrative && (MED_NEGATED.test(folded) || MED_PAST.test(folded))) return { section: MED_PAST.test(folded) ? 'pmh' : 'meds', guessed: true, free: true };
   if (narrative && EVOLUTION_START.test(folded)) return { section: 'evolution', guessed: true, free: true };
   if (narrative && LAB_CORRECTION.test(folded) && parseLabs(folded, NO_CTX).some(fact => fact.kind === 'lab' || fact.kind === 'gas')) return { section: 'labs', guessed: true };
+  // Preserve the baseline as a documentary observation, without adding a numeric current weight.
+  if (/^(?:peso|weight)\s+basal\s*[:=]?\s*\d{1,3}(?:[.,]\d{1,2})?\s*kg\.?$/u.test(folded)) return { section: 'vitals', guessed: true };
+  if (TEMPORAL_SPO2_START.test(folded)) return { section: 'vitals', guessed: true };
   if (narrative && /^(?:peso|weight|ta|pa|fc|fr|sat|spo2|sato2|t[ªa°º]?|temp(?:eratura)?|glasgow|gcs)(?![\p{L}\p{N}])/u.test(folded) && parseVitals(folded, NO_CTX).length >= 1) return { section: 'vitals', guessed: true };
   const correction = parseCorrection(text);
   if (correction) return { section: correction.kind === 'allergy' ? 'allergies' : 'meds', guessed: true };
@@ -910,6 +927,7 @@ function inlineSegments(text: string, from: number, to: number): [number, number
 // behaviour (lexical narrative cues or unassigned). Nothing is rewritten: markers only choose cut points and destinations.
 const FAMILY_WORD = '(?:padre|madre|hermano|hermana|hermanos|hijo|hija|hijos|abuelo|abuela|tio|tia|primo|prima|pai|mae|irmao|irma|irmaos|filho|filha|avo|familiar(?:es)?(?: de primer grado| de primeiro grau)?)';
 const FREE_FAMILY = new RegExp(String.raw`^(?:af\s*(?:[:.]|de\b)|antecedentes? familiares?\b|historia familiar\b|(?:(?:su|sus|el|la|o|a|os|as)\s+)?${FAMILY_WORD}\s+(?:con|com|de \d|fallecid|falecid|murio|morreu|tiene|tem|tuvo|teve|padece|diagnosticad|afect|portador|alergic))`);
+const FAMILY_ALLERGY_LEAD = new RegExp(String.raw`^(?:(?:su|sus|el|la|o|a|os|as)\s+)?${FAMILY_WORD}\s+(?:(?:con|com|tiene|tem)\s+alergias?|alergic[oa]s?)\b`, 'u');
 const FREE_MARKERS: [Section, RegExp][] = [
   ['pmh_surgical', /^(?:aq\s*[:.]|iqx\b|iq\s*:|intervenid[oa]s?\s+(?:de|por|em|en)\b|operad[oa]s?\s+(?:de|por|em|en)\b|antecedentes? (?:quirurgicos?|cirurgicos?)\b|cirugias? previas?\b|cirurgias? previas?\b)/],
   ['allergies', /^(?:alerg|namc\b|nkda\b|(?:sin|sem|niega|nega|no|nao)\s+(?:(?:refiere|tiene|presenta|tem|conocen?)\s+)?(?:alerg|reac\w* alergic))/],
@@ -1178,6 +1196,14 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
         for (const [a, b] of useful) {
           const range = trimRange(text, a, b);
           if (!range) continue;
+          // Inline plans can start with a drug before a separately labelled observation.
+          if (narrative && sectionNow === 'plan' && !planProhibition) {
+            const kind = temporalSpo2Observation(text.slice(...range));
+            if (kind) {
+              addRaw({ section: kind === 'valid' ? 'vitals' : 'unassigned', guessed: kind === 'valid', start: range[0], end: range[1], ctx });
+              continue;
+            }
+          }
           const unknownLead = /^\s*([\p{L}][\p{L}./ ]{0,24}?)\s*[:：]\s*\S/u.exec(text.slice(range[0], range[1]));
           if (!guessedNow && sa > start && unknownLead && !FACT_LABELS.has(fold(unknownLead[1] ?? '')) && (unknownLead[1] ?? '').trim().split(/\s+/).length <= 3) {
             const found = classifyLine(text.slice(range[0], range[1]));
@@ -1328,6 +1354,26 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
     }
     if (section === 'unassigned' && defaultSection) { section = defaultSection; guessed = true; }
     if (narrative && section === 'unassigned') { placeSentences(from, to); return; }
+    // C47 B1/B2: a separate observation line can follow a plan. Its written SpO2 observations go to vitals (an
+    // out-of-range one stays unclassified); any other sentence of the line, and every later line, keeps the plan heading.
+    if (narrative && section === 'plan' && !planProhibition) {
+      const clauses = (a: number, b: number) => splitOutside(text.slice(a, b), /;/)
+        .map(([x, y]) => trimRange(text, a + x, a + y)).filter((range): range is [number, number] => range !== null)
+        .map(range => ({ range, kind: temporalSpo2Observation(text.slice(...range)) }));
+      const sentences = sentenceRanges(text, from, to);
+      if (sentences[0] && clauses(...sentences[0])[0]?.kind) {
+        flushParagraph();
+        for (const [a, b] of sentences) {
+          const parts = clauses(a, b);
+          if (parts.every(part => part.kind === null)) { push(a, b, 'plan', guessed); continue; }
+          for (const { range, kind } of parts) {
+            if (kind === null) push(range[0], range[1], 'plan', guessed);
+            else addRaw({ section: kind === 'valid' ? 'vitals' : 'unassigned', guessed: kind === 'valid', start: range[0], end: range[1], ctx });
+          }
+        }
+        return;
+      }
+    }
     if (quickPaste && (section === 'meds' || section === 'allergies') && (startsQuickHistory(lineText) || leavesAllergySection(section, lineText))) {
       pushHeadless(from, to);
       return;
@@ -1369,6 +1415,33 @@ function extractRaw(doc: SourceDoc, docType: DocType | null, reference: string |
         placeSentences(from, to);
         return;
       }
+    }
+    // A line of its own can end a narrative heading. Reuse the classifier and
+    // keep exact source boundaries instead of appending a measurement to the complaint.
+    // The independent plan uses quick paste. Share the allergy boundary there
+    // without changing how that route handles measurements.
+    if ((narrative || quickPaste) && (section === 'chief' || section === 'hpi' || section === 'pmh')) {
+      const lead = fold(lineText);
+      const separateWeight = narrative && /^(?:peso|weight)\b/u.test(lead) && classifyLine(lead.split(';', 1)[0]!, true)?.section === 'vitals';
+      if (separateWeight || freeSectionOf(lead) === 'allergies') {
+        flushParagraph();
+        placeSentences(from, to);
+        return;
+      }
+    }
+    // A simple relative-led allergy after a background heading belongs to
+    // family history. Leave mixed clauses or a second subject to normal review.
+    if (quickPaste && (section === 'pmh' || section === 'pmh_family') && FAMILY_ALLERGY_LEAD.test(fold(lineText)) &&
+        !/[,;]|\b(?:paciente|enfermo|enferma|pero|mas|y|e)\b/u.test(fold(lineText)) && sentenceRanges(text, from, to).length === 1) {
+      flushParagraph();
+      push(from, to, 'pmh_family', true);
+      return;
+    }
+    // Do not assign an explicitly family-scoped allergy to the patient.
+    if (narrative && section === 'pmh_family' && FREE_FAMILY.test(fold(lineText)) &&
+        ALLERGY_CUE.test(fold(lineText)) && sentenceRanges(text, from, to).length === 1 && !lineText.includes(';')) {
+      push(from, to, section, guessed);
+      return;
     }
     const moved = reclassify(lineText, section);
     if (moved && narrative && sentenceRanges(text, from, to).length > 1) {

@@ -10,6 +10,7 @@ import {emptyState,makeDoc,upsertDoc} from '../clinical-note/integration/engine'
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import rawNote from './fixtures/candidate-export-note.json';
 import {contextForPlan,episodePlanFacts} from '../treatment-plans/episodePlanFacts';
+import EpisodeFactsPanel from '../treatment-plans/EpisodeFactsPanel';
 import {applicability,reviewProjection} from '../treatment-plans/actionReview';
 import {allergenNames,allergyTextConflict,confirmedAbsence,rememberAllergens} from '../treatment-plans/allergyTextConflict';
 import {emptyFrequentContext,verifiedFrequentPlan,type FrequentContext} from '../treatment-plans/verifiedFrequentPlan';
@@ -22,6 +23,79 @@ const A='Peso 80 kg (basal 78 kg).';
 const B1='SpO2 basal 94 %; SpO2 actual 88 %.';
 const B2='SpO2 92 % basal y 88 % ahora.';
 const C='Peso basal 70 kg, peso 72 kg.';
+describe('Acta B · constantes introducidas manualmente',()=>{
+  const vital={time_label:'basal',bp:null,hr:null,rr:null,spo2:94,oxygen:null,temperature_c:null,gcs:null,source:'clinician_entry' as const};
+  it('excluye la TA basal del cálculo y conserva el literal y origen de la fila',()=>{
+    const row={...vital,time_label:'TA basal',bp:'90/60 mmHg'};
+    const result=episodePlanFacts({...blank,vitalSets:[row]});
+    expect(contextForPlan({sbp:'',dbp:'',spo2:''},result)).toMatchObject({sbp:'',dbp:'',spo2:''});
+    expect(result.facts.sbp).toBeUndefined();
+    expect(result.facts.dbp).toBeUndefined();
+    expect(result.baselines).toEqual(expect.arrayContaining([
+      {field:'sbp',value:'90',literal:'90/60 mmHg · TA basal',document:'clinician_entry'},
+      {field:'dbp',value:'60',literal:'90/60 mmHg · TA basal',document:'clinician_entry'},
+    ]));
+    expect(row.bp).toBe('90/60 mmHg');
+  });
+  it('muestra unidades y origen incluso si la única fila es baseline',()=>{
+    const result=episodePlanFacts({...blank,vitalSets:[{...vital,time_label:'Baseline',bp:'90/60'}]});
+    expect(result.values).toEqual({});
+    render(<MemoryRouter><ClinicalNoteDraftProvider><EpisodeFactsPanel episode={result}/></ClinicalNoteDraftProvider></MemoryRouter>);
+    expect(screen.getByTestId('plan-baseline-sbp')).toHaveTextContent('90 mmHg · descartado · procedencia: «90/60 · Baseline» · clinician_entry');
+    expect(screen.getByTestId('plan-baseline-dbp')).toHaveTextContent('60 mmHg');
+    expect(screen.getByTestId('plan-baseline-spo2')).toHaveTextContent('94 %');
+  });
+  it.each(['basal','baseline'])('la TA basal posterior (%s) no desplaza ni exige conciliar la TA actual',time_label=>{
+    const actual={...vital,time_label:'actual',bp:'124/76',spo2:88};
+    const result=episodePlanFacts({...blank,vitalSets:[actual,{...vital,time_label,bp:'90/60'}]});
+    expect(result.values).toMatchObject({sbp:'124',dbp:'76',spo2:'88'});
+    expect(result.reconciliation.bp).toBeUndefined();
+    expect(result.needsReview).not.toContain('bp');
+  });
+  it('dos TA actuales discordantes siguen requiriendo conciliación sin ofrecer la basal',()=>{
+    const current={...vital,time_label:'actual',bp:'124/76'};
+    const result=episodePlanFacts({...blank,vitalSets:[current,{...current,bp:'130/80'},{...vital,bp:'90/60'}]});
+    expect(result.needsReview).toContain('bp');
+    expect(result.reconciliation.bp?.options).toHaveLength(2);
+    expect(result.reconciliation.bp?.options).not.toContain('90/60');
+  });
+  it.each(['','SpO2 actual 88 %'])('excluye la basal del contexto con texto «%s»',workspaceText=>{
+    const result=episodePlanFacts({...blank,workspaceText,vitalSets:[vital]});
+    expect(contextForPlan({spo2:'',caseText:''},result).spo2).toBe(workspaceText?'88':'');
+    expect(result.baselines).toContainEqual({field:'spo2',value:'94',literal:'94 % · basal',document:'clinician_entry'});
+    expect(result.notices.some(n=>n.includes('88 %')&&n.includes('94 %'))).toBe(Boolean(workspaceText));
+  });
+  it('conserva la medición manual actual si otra fila es basal',()=>{
+    const result=episodePlanFacts({...blank,vitalSets:[vital,{...vital,time_label:'actual',spo2:88}]});
+    expect(result.values.spo2).toBe('88');
+  });
+});
+describe('Acta B · retest compuesto (Work): ninguna basal ni valor imposible se usa como actual',()=>{
+  const viaHistory=(text:string)=>episodePlanFacts({...blank,integration:upsertDoc(emptyState(),makeDoc({id:'b1',name:'Aportación 1',kind:'paste',text}))});
+  it.each([
+    ['Plan: seguimiento.\nSpO2 92 % basal y 88 % ahora','88',false],
+    ['Plan: seguimiento.\nCASE B2: SpO2 92 % basal y 88 % ahora','88',false],
+    ['Plan: seguimiento.\nSpO2 basal 94 %; SpO2 actual 88 %;','88',false],
+    ['SpO2 basal 999 %','',true],
+    ['SpO2 actual 999 %','',true],
+    ['Plan: seguimiento.\nSpO2 basal 94 %; SpO2 actual 999 %','',true],
+    ['SpO2 basal 999 %; SpO2 actual 88 %','88',true],
+  ] as const)('«%s» → SpO₂ del plan «%s»',(text,expected,outOfRange)=>{
+    for(const result of [episodePlanFacts({...blank,workspaceText:text}),viaHistory(text)]){
+      expect(contextForPlan({spo2:'',caseText:''},result).spo2).toBe(expected);
+      expect(result.values.spo2??'').toBe(expected);
+      expect(result.baselines.some(b=>Number(b.value)>100)).toBe(false);
+      expect(result.notices.some(n=>n.includes('999 %')&&n.includes('fuera de rango'))).toBe(outOfRange);
+    }
+  });
+  it.each([-1,100.1,999])('SpO2 bounds: excludes %s from current and baseline facts',spo2=>{
+    const row={time_label:'actual',bp:null,hr:null,rr:null,spo2,oxygen:null,temperature_c:null,gcs:null,source:'clinician_entry' as const};
+    const result=episodePlanFacts({...blank,vitalSets:[row,{...row,time_label:'basal'}]});
+    expect(contextForPlan({spo2:'',caseText:''},result).spo2).toBe('');
+    expect(result.baselines).toEqual([]);
+    expect(result.conflicts).toContain('spo2');
+  });
+});
 /** Three entry routes of the same text: quick paste (transient), saved paste in the history, and a classic text file. */
 const routes:Record<string,(text:string)=>ReturnType<typeof episodePlanFacts>>={
   'pegado rápido':text=>episodePlanFacts({...blank,workspaceText:text}),
@@ -100,6 +174,39 @@ const items=(plan:ReturnType<typeof nac>)=>reviewProjection({...plan,initial:pla
 const line=(plan:ReturnType<typeof nac>,id:string)=>items(plan).find(item=>item.id==='treatment:'+id)!;
 
 describe('Acta F · texto del caso con alergia frente a selector «sin alergias»',()=>{
+  const asCase=(line:string,reason='neumonía adquirida en la comunidad')=>
+    ['Paciente de 45 años, mujer.','Motivo de consulta: '+reason+'.',line,'Plan: amoxicilina 1 g/8 h; reevaluar en 48 h.'].join('\n');
+  it.each(['faringoamigdalitis aguda','neumonía adquirida en la comunidad'])('F1: línea explícita tras motivo de consulta (%s)',reason=>{
+    const caseText=asCase('Alergia a penicilina documentada (urticaria).',reason);
+    const plan=nac({caseText});
+    expect(allergyTextConflict(caseText,plan.lines)?.literal).toBe('Alergia a penicilina documentada (urticaria).');
+    expect(plan.missing.join(' ')).toMatch(/documenta alergia/i);
+    expect(applicability(line(plan,'amoxicillin'))).toBe('REFERENCIA');
+  });
+  it('F1: principio identificado tras motivo conserva retención selectiva',()=>{
+    const caseText=asCase('Alergia a penicilina (urticaria).');
+    const plan=nac({caseText});
+    expect(allergyTextConflict(caseText,plan.lines)?.mode).toBe('selective');
+    expect(applicability(line(plan,'amoxicillin'))).toBe('REFERENCIA');
+  });
+  it('F2: mención ambigua tras motivo retiene todos los tratamientos',()=>{
+    const caseText=asCase('Alergia a medicamentos.');
+    const plan=nac({caseText,option:'doxycycline'});
+    expect(allergyTextConflict(caseText,plan.lines)?.mode).toBe('all');
+    expect(applicability(line(plan,'doxycycline'))).toBe('REFERENCIA');
+  });
+  it.each(['Sin alergias conocidas.','Niega alergia a penicilina.','Madre con alergia a penicilina.','Antecedentes familiares: madre con alergia a penicilina.'])('Sin imputar al paciente: %s',literal=>{
+    const caseText=asCase(literal);
+    expect(allergyTextConflict(caseText,nac({caseText}).lines)).toBeNull();
+  });
+  it.each(['Antecedentes personales: hipertensión.', 'Antecedentes familiares: madre asmática.'])('Distingue alergia familiar y personal tras %s',heading=>{
+    for(const family of ['Madre con alergia a penicilina.', 'Madre alérgica a penicilina.']){
+      const caseText=heading+'\n'+family;
+      expect(allergyTextConflict(caseText,nac({caseText}).lines)).toBeNull();
+      const both=caseText+'\nAlergia a amoxicilina.';
+      expect(allergyTextConflict(both,nac({caseText:both}).lines)?.literal).toBe('Alergia a amoxicilina.');
+    }
+  });
   it('lectura de alérgenos: reacción fuera, varios alérgenos separados',()=>{
     expect(allergenNames('Alergia a penicilina (exantema).')).toEqual(['penicilina']);
     expect(allergenNames('Alérgico a amoxicilina y metamizol.')).toEqual(['amoxicilina','metamizol']);
@@ -228,6 +335,16 @@ describe('Acta A/B/C/F · interfaz del plan conectado a la historia',()=>{
 });
 
 describe('Acta F · interfaz del plan independiente (recorrido de Codex 7642583428)',()=>{
+  it('F1: la línea tras el motivo exige conciliación en el plan independiente',()=>{
+    render(<MemoryRouter><ClinicalNoteDraftProvider><AdultTreatmentPlans/></ClinicalNoteDraftProvider></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Patología del adulto'),{target:{value:'nac-no-grave'}});
+    const text='Paciente de 45 años, mujer.\nMotivo de consulta: neumonía adquirida en la comunidad.\nAlergia a penicilina documentada (urticaria).\nPlan: amoxicilina 1 g/8 h; reevaluar en 48 h.';
+    fireEvent.change(screen.getByLabelText('Caso de evaluación · entrada libre'),{target:{value:text}});
+    fireEvent.change(screen.getByLabelText('Alergia a medicamentos/productos de ESTE plan'),{target:{value:'none'}});
+    fireEvent.change(screen.getByLabelText('Antibiótico NAC'),{target:{value:'amoxicillin'}});
+    expect(screen.getByRole('combobox',{name:/Conflicto de alergia: el caso documenta «Alergia a penicilina documentada/})).toBeTruthy();
+    expect(screen.getByRole('button',{name:'Validar plan completo'})).toBeDisabled();
+  });
   it('la edición del texto mantiene la retención y ofrece el registro de conciliación; la confirmación la levanta',()=>{
     render(<MemoryRouter><ClinicalNoteDraftProvider><AdultTreatmentPlans/></ClinicalNoteDraftProvider></MemoryRouter>);
     fireEvent.change(screen.getByLabelText('Patología del adulto'),{target:{value:'nac-no-grave'}});
