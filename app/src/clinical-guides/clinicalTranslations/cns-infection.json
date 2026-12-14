@@ -19,8 +19,8 @@
      "text": "Valorar las contraindicaciones clínicas para decidir si hace falta imagen antes de la punción lumbar. Evitar la TC sistemática. Ante sospecha de meningitis bacteriana y si el protocolo aplicable lo recomienda, administrar dexametasona con la primera dosis de antibiótico o justo antes. El beneficio es menos seguro cuando ya se ha establecido el tratamiento antibiótico."
     },
     {
-     "source": "f545c523",
-     "text": "Ante sospecha de meningitis bacteriana comunitaria, revisar las alergias antes de elegir el tratamiento. Si hubo una reacción potencialmente mortal a un betalactámico, evitar toda la clase y solicitar una alternativa especializada urgente. En los demás casos, si procede, iniciar ceftriaxona o cefotaxima IV. Si hay riesgo de Listeria (edad >60 años, embarazo o inmunodepresión), añadir ampicilina o amoxicilina IV. Valorar añadir vancomicina IV si hay alta resistencia neumocócica a penicilina o cefalosporinas de tercera generación (OMS 2025, B.2.2)."
+     "source": "e4833d43",
+     "text": "Ante sospecha de meningitis bacteriana comunitaria, revisar las alergias antes de elegir el tratamiento. Si hubo una reacción potencialmente mortal a un betalactámico, evitar toda la clase y solicitar una alternativa especializada urgente. En los demás casos, si procede, iniciar ceftriaxona o cefotaxima IV. Si hay riesgo de Listeria (edad >60 años, embarazo o inmunodepresión), añadir ampicilina o amoxicilina IV solo si se pueden usar betalactámicos. Valorar añadir vancomicina IV si hay alta resistencia neumocócica a penicilina o cefalosporinas de tercera generación (OMS 2025, B.2.2)."
     },
     {
      "source": "85e2b68f",
@@ -51,8 +51,8 @@
      "text": "Avaliar as contraindicações clínicas para decidir se é necessária imagiologia antes da punção lombar. Evitar a TC por rotina. Se houver suspeita de meningite bacteriana e o protocolo aplicável o recomendar, administrar dexametasona com a primeira dose de antibiótico ou imediatamente antes. O benefício é menos certo se a antibioterapia já estiver estabelecida."
     },
     {
-     "source": "f545c523",
-     "text": "Perante suspeita de meningite bacteriana da comunidade, rever as alergias antes de escolher a terapêutica. Se houve reação potencialmente fatal a um betalactâmico, evitar toda a classe e solicitar de imediato uma alternativa especializada. Nos restantes casos, se indicado, iniciar ceftriaxona ou cefotaxima IV. Se houver risco de Listeria (idade >60 anos, gravidez ou imunodepressão), associar ampicilina ou amoxicilina IV. Ponderar associar vancomicina IV se a resistência pneumocócica à penicilina ou às cefalosporinas de terceira geração for elevada (OMS 2025, B.2.2)."
+     "source": "e4833d43",
+     "text": "Perante suspeita de meningite bacteriana da comunidade, rever as alergias antes de escolher a terapêutica. Se houve reação potencialmente fatal a um betalactâmico, evitar toda a classe e solicitar de imediato uma alternativa especializada. Nos restantes casos, se indicado, iniciar ceftriaxona ou cefotaxima IV. Se houver risco de Listeria (idade >60 anos, gravidez ou imunodepressão), associar ampicilina ou amoxicilina IV apenas se for possível usar betalactâmicos. Ponderar associar vancomicina IV se a resistência pneumocócica à penicilina ou às cefalosporinas de terceira geração for elevada (OMS 2025, B.2.2)."
     },
     {
      "source": "85e2b68f",

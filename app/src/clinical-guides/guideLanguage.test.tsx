@@ -139,6 +139,9 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(box.dataset.coverage).toBe('pending');
     expect(box.closest('details')).toBeNull();
     for (const text of ['>60', risk, allergy, hearing, 'B.2.2', 'C.4']) expect(box).toHaveTextContent(text);
+    expect(box).toHaveTextContent(lang === 'es'
+      ? 'ampicilina o amoxicilina IV solo si se pueden usar betalactámicos'
+      : 'ampicilina ou amoxicilina IV apenas se for possível usar betalactâmicos');
     expect(box).not.toHaveTextContent('life-threatening reaction');
     expect(box.querySelector('input:checked')).toBeNull();
   });
