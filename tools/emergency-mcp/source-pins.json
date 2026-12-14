@@ -1,6 +1,6 @@
 {
   "schema": "emergency-mcp-source-pins-v1",
-  "source_commit": "860ef0b276f99cb8b539e3e2726f33ce5b7b7ace",
+  "source_commit": "92c814c7b98ac86da1552bcff43a48336f3f7b62",
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
@@ -44,8 +44,8 @@
       "bytes_lf": 52549
     },
     "clinical/modules/renal-metabolic.md": {
-      "sha256_lf": "455f3006c1ab3279e164701433d433fbbc9f4cf966995c7e7d5b53f6eefab12c",
-      "bytes_lf": 73050
+      "sha256_lf": "88c84090497243a8cdeaa58def8c4d1e5772e44a06a008b841e354483a2c5668",
+      "bytes_lf": 73373
     },
     "clinical/modules/special-populations.md": {
       "sha256_lf": "92517093ec04965a264d8fc4560d1481be81c2a52082e61c1445ef744ed6b1d7",
@@ -80,11 +80,11 @@
       "bytes_lf": 2248
     },
     "clinical/references/evidence-registry.json": {
-      "sha256_lf": "5dc307274daba8a34c2833a3b29bf0ed33a58af7f9ce53ca64b9a4e9611461e9",
-      "bytes_lf": 280199
+      "sha256_lf": "6d519692c9d9f54c8a8a926de0f145ddcee69fa7ef141680e6d5a98b9ced999a",
+      "bytes_lf": 283669
     },
     "clinical/references/evidence-sources.json": {
-      "sha256_lf": "b850ea7348c85cbf71bd9289ae655362a7c9f8db8e3b8e799bc85e089c1b0039",
+      "sha256_lf": "23bf55fb48c6e6e8b69f0a53112c23207ee2885d53f695f47b0d50d0d3da3df3",
       "bytes_lf": 247034
     },
     "clinical/references/module-index.md": {

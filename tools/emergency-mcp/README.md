@@ -1,7 +1,7 @@
 # EMERGENCY MCP — local read-only laboratory
 
 This increment reads the existing Emergency sources at the pinned source snapshot
-`860ef0b276f99cb8b539e3e2726f33ce5b7b7ace`. It does not create another clinical
+`92c814c7b98ac86da1552bcff43a48336f3f7b62`. It does not create another clinical
 database, copy full-text publications, modify evidence, prescribe or accept patient
 records. It keeps CLINICALLY_PENDING and NO_GO_CLINICAL_RELEASE.
 
