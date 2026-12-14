@@ -15,9 +15,8 @@ import { ToolSearchDialog } from './ToolSearchDialog';
 import { ToolSearchContext } from './toolSearchContext';
 import { ValidationStrip } from './ValidationStrip';
 import { FAVORITE_ROUTES, type Favorite } from '../lib/favorites';
-import { useUxPilot } from '../ux-pilot/uxPilot';
-import '../ux-pilot/ux-pilot.css';
-import '../ux-pilot/ux-pilot-shell.css';
+import { useApplyTheme } from '../design-system/themes';
+import '../design-system/index.css';
 
 /** Primary navigation. Everything else lives in the "More" menu and the global search. */
 const NAV: { to: string; key: string; icon: IconName; end?: boolean }[] = [
@@ -30,7 +29,7 @@ const NAV: { to: string; key: string; icon: IconName; end?: boolean }[] = [
 export function Layout() {
   const { t } = useTranslation();
   const location = useLocation();
-  const uxPilot = useUxPilot();
+  useApplyTheme();
   const routeFavorite: Favorite | null = (FAVORITE_ROUTES as readonly string[]).includes(location.pathname) ? ({ kind: 'route', id: location.pathname } as Favorite) : null;
   const mainRef = useRef<HTMLElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -75,7 +74,7 @@ export function Layout() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-dvh" data-ux={uxPilot ? 'pilot' : undefined}>
+    <div className="min-h-dvh">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-fg"

@@ -1,0 +1,30 @@
+/* Theme · Clinical Minimal (pilot UX-PAR-20261213-01). Token values only. */
+@media screen {
+  [data-ds='minimal'] {
+    --c-bg: 245 247 250;
+    --c-surface: 255 255 255;
+    --c-surface-2: 236 242 248;
+    --c-border: 203 216 225;
+    --c-fg: 16 40 59;
+    --c-muted: 66 93 112;
+    --c-primary: 20 84 195;
+    --c-primary-fg: 255 255 255;
+    --ds-control-border: 116 138 157;
+    --ds-primary-strong: 14 66 160;
+    --ds-primary-tint: 232 240 253;
+  }
+  .dark[data-ds='minimal'],
+  .dark [data-ds='minimal'] {
+    --c-bg: 11 20 32;
+    --c-surface: 17 31 45;
+    --c-surface-2: 28 48 66;
+    --c-border: 52 77 97;
+    --c-fg: 240 246 250;
+    --c-muted: 183 200 214;
+    --c-primary: 131 180 255;
+    --c-primary-fg: 11 20 32;
+    --ds-control-border: 112 138 160;
+    --ds-primary-strong: 164 201 255;
+    --ds-primary-tint: 26 49 82;
+  }
+}

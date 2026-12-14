@@ -42,7 +42,6 @@ import { buildDischargeReportDraft } from '../clinical-note/dischargeDraft';
 import DischargeTemplates, { PLACEHOLDER, type InsertedLine } from '../clinical-note/DischargeTemplates';
 import { hasTherapeuticReceipt, THERAPEUTIC_SECTION_KEYS, therapyContextSnapshot, therapyReviewSnapshot, therapySourceSnapshot } from '../clinical-note/therapeuticReview';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import '../ux-pilot/ux-pilot-note.css';
 import { connectionErrorMessage, effectiveCategoryLabel, excludedContainer, kindSourceMessage, mediaPrivacyMessages, mediaQualityMessages, reviewMessage, uploadError } from '../clinical-note/imageReview';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ClinicalNoteDraftScope, useClinicalNoteDraft, useFinalSourceChanged, useNoteDraftField, type NoteTab, type McdtCard } from '../clinical-note/draft';

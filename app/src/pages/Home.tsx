@@ -9,10 +9,9 @@ import { useToolSearchOpener } from '../components/toolSearchContext';
 import { ClinicalMinimalIntro } from './ClinicalMinimalIntro';
 import homeCoverCopy from './homeCover.locales.json';
 import './clinical-minimal.css';
-import '../ux-pilot/ux-pilot-home.css';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
 import { QuickAccess } from '../components/QuickAccess';
-import { useUxPilot } from '../ux-pilot/uxPilot';
+import { useTheme } from '../design-system/themes';
 
 const GROUP_ICON: Record<string, IconName> = { vasoactive: 'heart', sedation: 'moon' };
 
@@ -34,7 +33,7 @@ export default function Home() {
   const cover = homeCoverCopy[i18n.resolvedLanguage as keyof typeof homeCoverCopy] ?? homeCoverCopy.en;
   const navigate = useNavigate();
   const openSearch = useToolSearchOpener();
-  const uxPilot = useUxPilot();
+  const theme = useTheme();
   const [searchParams] = useSearchParams();
   const clinicalMinimal = searchParams.get('design') === 'clinical-minimal';
   const [q, setQ] = useState('');
@@ -223,7 +222,7 @@ export default function Home() {
               </span>
               <span className="ux-ref-open shrink-0 rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-muted">
                 {t('home.openReferences')}
-                {uxPilot && <Icon name="chevronRight" size={16} className="ux-chev" />}
+                {theme.managed && <Icon name="chevronRight" size={16} className="ux-chev" />}
               </span>
               </Link>
             </li>

@@ -1,0 +1,258 @@
+/* Design system · Home screen. Presentation only.
+   Scoped to @media screen and [data-ds]; `?ux=classic` keeps the Tailwind look from Home.tsx. */
+@media screen {
+  /* Section rhythm and headings. */
+  [data-ds] .ux-home { row-gap: 0; }
+  [data-ds] .ux-home > * + * { margin-top: 1.75rem; }
+  [data-ds] .ux-home h2 { font-size: 1.125rem; line-height: 1.3; letter-spacing: 0; }
+  [data-ds] .ux-aux { font-size: max(0.8125rem, 12px); line-height: 1.4; }
+  [data-ds] .ux-home [data-testid='quick-access'] .text-xs { font-size: max(0.8125rem, 12px); }
+
+  /* 1. Global search: the first thing on the screen. */
+  [data-ds] .ux-search {
+    min-height: 3.5rem;
+    border-radius: 14px;
+    border: 1px solid rgb(var(--ds-control-border));
+    background: rgb(var(--c-surface));
+    box-shadow: none;
+    color: rgb(var(--c-muted));
+    font-size: 1rem;
+    transition: border-color var(--ds-motion), background-color var(--ds-motion);
+  }
+  [data-ds] .ux-search:hover { border-color: rgb(var(--c-primary)); }
+  [data-ds] .ux-search svg:first-child { color: rgb(var(--c-primary)); }
+  [data-ds] .ux-kbd {
+    min-width: 1.75rem;
+    padding: 0.125rem 0.5rem;
+    text-align: center;
+    font-size: max(0.8125rem, 12px);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    border-color: rgb(var(--ds-control-border));
+    background: rgb(var(--c-surface-2));
+    color: rgb(var(--c-fg));
+  }
+
+  /* 2. Care tasks: calculator and note are the two main actions, the other five are uniform tiles. */
+  [data-ds] .ux-tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  [data-ds] .ux-tasks > li:last-child { grid-column: 1 / -1; }
+  @media (min-width: 640px) {
+    [data-ds] .ux-tasks { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    [data-ds] .ux-tasks > li { grid-column: span 2; }
+    [data-ds] .ux-tasks > li:nth-child(-n + 2) { grid-column: span 5; }
+    [data-ds] .ux-tasks > li:last-child { grid-column: span 2; }
+  }
+  [data-ds] .ux-task {
+    gap: 0.75rem;
+    min-height: 5.5rem;
+    padding: 0.875rem;
+    border-radius: var(--ds-radius-card);
+    border: 1px solid rgb(var(--c-border));
+    background: rgb(var(--c-surface));
+    color: rgb(var(--c-fg));
+    box-shadow: none;
+    transition: border-color var(--ds-motion), background-color var(--ds-motion);
+  }
+  [data-ds] .ux-task:hover { opacity: 1; border-color: rgb(var(--c-primary)); background: rgb(var(--ds-primary-tint)); }
+  [data-ds] .ux-task-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--ds-radius-control);
+    background: rgb(var(--ds-primary-tint));
+    color: rgb(var(--c-primary));
+  }
+  [data-ds] .ux-task-label { font-size: 0.9375rem; font-weight: 700; hyphens: auto; overflow-wrap: anywhere; }
+  [data-ds] .ux-task-hint { font-size: max(0.8125rem, 12px); line-height: 1.35; opacity: 1; color: rgb(var(--c-muted)); }
+
+  [data-ds] .ux-task--primary,
+  [data-ds] .ux-task--dark { min-height: 6.5rem; }
+  [data-ds] .ux-task--primary .ux-task-label,
+  [data-ds] .ux-task--dark .ux-task-label { font-size: 1.0625rem; }
+  [data-ds] .ux-task--primary {
+    background: rgb(var(--c-primary));
+    border-color: rgb(var(--c-primary));
+    color: rgb(var(--c-primary-fg));
+  }
+  [data-ds] .ux-task--primary:hover { background: rgb(var(--ds-primary-strong)); border-color: rgb(var(--ds-primary-strong)); }
+  [data-ds] .ux-task--primary .ux-task-icon { background: rgb(var(--c-primary-fg) / 0.18); color: rgb(var(--c-primary-fg)); }
+  [data-ds] .ux-task--primary .ux-task-hint { color: rgb(var(--c-primary-fg)); }
+  [data-ds] .ux-task--dark {
+    background: rgb(var(--ds-primary-tint));
+    border: 2px solid rgb(var(--c-primary));
+    padding: calc(0.875rem - 1px);
+  }
+  [data-ds] .ux-task--dark:hover { background: rgb(var(--ds-primary-tint)); border-color: rgb(var(--ds-primary-strong)); }
+  [data-ds] .ux-task--dark .ux-task-icon { background: rgb(var(--c-surface)); }
+  [data-ds] .ux-task--dark .ux-task-hint { color: rgb(var(--c-fg)); }
+  @media (min-width: 640px) {
+    [data-ds] :is(.ux-task--primary, .ux-task--dark) { flex-direction: row; align-items: center; justify-content: flex-start; gap: 1rem; padding-inline: 1.125rem; }
+    [data-ds] .ux-task--dark { padding-inline: calc(1.125rem - 1px); }
+    [data-ds] :is(.ux-task--primary, .ux-task--dark) .ux-task-icon { width: 3rem; height: 3rem; }
+  }
+  /* A pointer-free primary tile keeps a visible keyboard ring against its own blue background. */
+  [data-ds] .ux-task--primary:focus-visible { outline-offset: 3px; }
+
+  /* 3. More tools: light, compact chips (still 44 px tall to touch). */
+  [data-ds] .ux-more { gap: 0.5rem; padding-top: 0.25rem; }
+  [data-ds] .ux-more-label { flex-basis: 100%; font-size: max(0.8125rem, 12px); letter-spacing: 0.06em; }
+  @media (min-width: 640px) {
+    [data-ds] .ux-more-label { flex-basis: auto; margin-inline-end: 0.25rem; }
+  }
+  [data-ds] .ux-chip {
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: transparent;
+    border: 1px solid rgb(var(--ds-control-border)); /* >= 3:1: the chip boundary is its only affordance */
+    border-radius: 999px;
+    color: rgb(var(--c-fg));
+    text-align: center;
+  }
+  [data-ds] .ux-chip:hover:not(:disabled) { background: rgb(var(--ds-primary-tint)); border-color: rgb(var(--c-primary)); }
+
+  /* 4. Title block and drug search: compact, one card. */
+  [data-ds] .ux-intro { padding: 1rem; border-radius: var(--ds-radius-card); background: rgb(var(--c-surface)); }
+  @media (min-width: 640px) { [data-ds] .ux-intro { padding: 1.25rem 1.5rem; } }
+  [data-ds] .ux-intro .section-title { font-size: max(0.75rem, 12px); line-height: 1.3; letter-spacing: 0.06em; margin: 0; }
+  [data-ds] .ux-intro h1 { margin-top: 0.25rem; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; font-weight: 800; }
+  @media (min-width: 640px) { [data-ds] .ux-intro h1 { font-size: 1.625rem; } }
+  [data-ds] .ux-intro-sub { font-size: 0.875rem; line-height: 1.5; color: rgb(var(--c-muted)); margin-top: 0.375rem; }
+  [data-ds] .ux-intro #home-search-hint { margin-top: 0; font-size: max(0.8125rem, 12px); line-height: 1.4; }
+  [data-ds] .ux-intro .ux-drugsearch { margin-top: 0.5rem; }
+  [data-ds] .ux-intro .ux-intro-links { margin-top: 0.75rem; }
+  [data-ds] .ux-intro .ux-intro-search { margin-top: 1rem; }
+  [data-ds] .ux-intro .input,
+  [data-ds] .ux-intro .btn-primary,
+  [data-ds] .ux-intro .btn-ghost { min-height: 2.75rem; }
+  @media (min-width: 1024px) {
+    [data-ds] .ux-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem; align-items: center; }
+    [data-ds] .ux-intro-grid .ux-intro-search { margin-top: 0; }
+  }
+
+  /* 5. Shift flow: numbered steps joined by a line; status = shape + text + colour. */
+  [data-ds] .ux-flow { gap: 0.75rem; counter-reset: none; }
+  [data-ds] .ux-flow > li { position: relative; }
+  [data-ds] .ux-step {
+    min-height: 5.5rem;
+    padding: 0.875rem;
+    border-radius: var(--ds-radius-card);
+    background: rgb(var(--c-surface));
+    transition: border-color var(--ds-motion), background-color var(--ds-motion);
+  }
+  [data-ds] .ux-step:hover { border-color: rgb(var(--c-primary)); background: rgb(var(--ds-primary-tint)); }
+  [data-ds] .ux-step-head { flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  @media (min-width: 1024px) {
+    [data-ds] .ux-step-head { flex-direction: column; align-items: flex-start; }
+  }
+  [data-ds] .ux-step-title { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; line-height: 1.25; }
+  [data-ds] .ux-step-num {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0;
+    border-radius: 999px;
+    border: 2px solid rgb(var(--c-primary));
+    background: rgb(var(--c-surface));
+    color: rgb(var(--c-primary));
+    font-size: max(0.8125rem, 12px);
+    font-weight: 800;
+    position: relative;
+    z-index: 1;
+  }
+  [data-ds] .ux-step-desc { font-size: max(0.8125rem, 12px); line-height: 1.4; }
+  [data-ds] .ux-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.5rem;
+    font-size: max(0.75rem, 12px);
+    font-weight: 700;
+    line-height: 1.3;
+    border: 1px solid transparent;
+  }
+  [data-ds] .ux-status[data-status='available'] { border-color: rgb(var(--c-primary)); background: rgb(var(--ds-primary-tint)); color: rgb(var(--c-primary)); }
+  [data-ds] .ux-status[data-status='partial'] { border-color: rgb(var(--ds-control-border)); background: transparent; color: rgb(var(--c-muted)); }
+  [data-ds] .ux-status-dot {
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    box-sizing: border-box;
+  }
+  /* Available = solid dot, partial = half-filled dot. */
+  [data-ds] .ux-status[data-status='available'] .ux-status-dot { background: currentColor; }
+  [data-ds] .ux-status[data-status='partial'] .ux-status-dot { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+  [data-ds] [dir='rtl'] .ux-status[data-status='partial'] .ux-status-dot,
+  [dir='rtl'] [data-ds] .ux-status[data-status='partial'] .ux-status-dot { background: linear-gradient(270deg, currentColor 50%, transparent 50%); }
+  /* Connectors between steps: vertical on one column, horizontal on the 5-column layout. */
+  [data-ds] .ux-flow > li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    background: rgb(var(--c-primary) / 0.45);
+    inset-inline-start: calc(0.875rem + 0.875rem - 1px);
+    top: 100%;
+    width: 2px;
+    height: 0.75rem;
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    [data-ds] .ux-flow > li:not(:last-child)::after { display: none; }
+  }
+  @media (min-width: 1024px) {
+    [data-ds] .ux-flow > li:not(:last-child)::after {
+      inset-inline-start: 100%;
+      top: calc(0.875rem + 0.875rem - 1px);
+      width: 0.75rem;
+      height: 2px;
+    }
+  }
+
+  /* 6. Categories and reference guides: clean rows with a chevron. */
+  [data-ds] .ux-cat { border-radius: var(--ds-radius-card); box-shadow: none; transition: border-color var(--ds-motion), background-color var(--ds-motion); }
+  [data-ds] .ux-cat:hover { background: rgb(var(--ds-primary-tint)); border-color: rgb(var(--c-primary)); }
+  [data-ds] .ux-cat-icon { border-radius: var(--ds-radius-control); }
+  [data-ds] .ux-cat-count { font-size: max(0.8125rem, 12px); }
+  [data-ds] .ux-chev { color: rgb(var(--c-muted)); flex: none; }
+  [dir='rtl'] [data-ds] .ux-chev, [data-ds] [dir='rtl'] .ux-chev { transform: scaleX(-1); }
+
+  [data-ds] .ux-ref-list { gap: 0.5rem; }
+  [data-ds] .ux-ref {
+    border-radius: var(--ds-radius-card);
+    min-height: 3.75rem;
+    transition: border-color var(--ds-motion), background-color var(--ds-motion);
+  }
+  [data-ds] .ux-ref:hover { background: rgb(var(--ds-primary-tint)); border-color: rgb(var(--c-primary)); }
+  [data-ds] .ux-ref-title { color: rgb(var(--c-fg)); font-size: 0.9375rem; }
+  [data-ds] .ux-ref-count { font-size: max(0.8125rem, 12px); }
+  [data-ds] .ux-ref-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0;
+    background: transparent;
+    color: rgb(var(--c-muted));
+    font-size: max(0.8125rem, 12px);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+  [data-ds] .ux-ref:hover .ux-ref-open { color: rgb(var(--c-primary)); }
+}
+
+@media screen and (max-width: 479px) {
+  /* Narrow phones: the drug field gets its own full-width row so its placeholder is not cut. */
+  [data-ds] .ux-drugsearch { flex-wrap: wrap; }
+  [data-ds] .ux-drugsearch > .relative { flex: 1 1 100%; }
+  [data-ds] .ux-drugsearch > .btn-primary { flex: 1 1 0; }
+  /* Section headings with a side note wrap instead of squeezing the title on narrow screens. */
+  [data-ds] .ux-refs > div:first-child { flex-wrap: wrap; row-gap: 0.125rem; }
+}

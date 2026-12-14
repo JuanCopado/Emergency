@@ -7,6 +7,7 @@ import ReferenceContextSelector from '../components/ReferenceContextSelector';
 import { BuildIdentity } from '../components/BuildIdentity';
 import { PreferencesTransfer } from '../components/PreferencesTransfer';
 import { useSettings, type MicroSymbol, type ThemePref } from '../state/settings';
+import { ThemeSwitcher } from '../design-system/ThemeSwitcher';
 
 function Radio<T extends string>({ name, value, current, onChange, children }: { name: string; value: T; current: T; onChange: (v: T) => void; children: React.ReactNode }) {
   const checked = value === current;
@@ -55,6 +56,8 @@ export default function Settings() {
           ))}
         </div>
       </fieldset>
+
+      <ThemeSwitcher />
 
       <fieldset className="card p-4 sm:p-5">
         <legend className="sr-only">{t('settings.units')}</legend>
