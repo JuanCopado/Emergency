@@ -11,9 +11,9 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE_COMMIT = "e6951e6073f28985796376515f785f56aab0e181"
+SOURCE_COMMIT = "2d6364a547aa3454fe4e1b5c85705d7969759dbd"
 PINS = "tools/emergency-mcp/source-pins.json"
-PINS_SHA256 = "7552f4f55800263c3535ac3a3c2e4a39465ea9029d56e5186594252125cad63c"
+PINS_SHA256 = "8d1e2bd6c4200a3c09ecba20fd556c8ceb404d6a92f533f3cae3713e9810b999"
 INDEX = "clinical/references/module-index.md"
 REGISTRY = "clinical/references/evidence-registry.json"
 SOURCES = "clinical/references/evidence-sources.json"

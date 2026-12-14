@@ -8,7 +8,7 @@ Reutiliza `evidence-sources.json`, `evidence-registry.json` y el grafo397nodos/4
 
 ## Ejecución
 
-Metadatos C49 en e6951e6073f28985796376515f785f56aab0e181. Reproducir el grafo con python -X utf8 clinical/scripts/build_project_graph.py y conservar sus bytes UTF-8 LF exactos. SHA-256 8a94a741713aaaae8532df8761c4bf03184a263e084347aa36fd4f1abcbaed8f. El contenido autorizado sigue ligado al commit original. No se extienden plazos, permisos ni usos.
+Metadatos C50 en 2d6364a547aa3454fe4e1b5c85705d7969759dbd. Reproducir el grafo con python -X utf8 clinical/scripts/build_project_graph.py y conservar sus bytes UTF-8 LF exactos. SHA-256 203e5e2cf1780035ef72d74afde10684203aea36acb60879859f05b138fdbdca. El contenido autorizado sigue ligado al commit original. No se extienden plazos, permisos ni usos.
 
 Desde la raíz:
 
