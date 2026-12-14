@@ -472,7 +472,7 @@
     "reference": "https://www.ukkidney.org/wp-content/uploads/drupal-archive/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf",
     "extra": null,
     "access": "document",
-    "checked": "2026-11-13",
+    "checked": "2026-12-13",
     "days": 30,
     "pending": 4
   },
@@ -539,7 +539,7 @@
     "reference": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
     "extra": null,
     "access": "document",
-    "checked": "2026-11-13",
+    "checked": "2026-12-13",
     "days": 30,
     "pending": 1
   },
@@ -1331,7 +1331,7 @@
     "reference": "https://doi.org/10.1161/CIR.0000000000001356",
     "extra": null,
     "access": "match",
-    "checked": "2026-11-13",
+    "checked": "2026-12-13",
     "days": 30,
     "pending": 0
   },
@@ -1353,7 +1353,7 @@
     "reference": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
     "extra": null,
     "access": "match",
-    "checked": "2026-11-13",
+    "checked": "2026-12-13",
     "days": 30,
     "pending": 3
   },
@@ -1537,7 +1537,7 @@
     "reference": "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf",
     "extra": null,
     "access": "document",
-    "checked": "2026-11-13",
+    "checked": "2026-12-13",
     "days": 30,
     "pending": 0
   },
@@ -1632,7 +1632,7 @@
     "reference": "https://www.who.int/publications/i/item/9789240108042",
     "extra": null,
     "access": "document",
-    "checked": "2026-11-13",
+    "checked": "2026-12-13",
     "days": 30,
     "pending": 0
   },
@@ -2021,7 +2021,7 @@
     "reference": "https://tsaco.bmj.com/content/7/1/e000836",
     "extra": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/",
     "access": "pending",
-    "checked": "2026-11-13",
+    "checked": "2026-12-13",
     "days": 30,
     "pending": 1
   },
@@ -2113,7 +2113,7 @@
     "reference": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
     "extra": null,
     "access": "document",
-    "checked": "2026-11-13",
+    "checked": "2026-12-13",
     "days": 30,
     "pending": 14
   },
@@ -2135,7 +2135,7 @@
     "reference": "https://www.who.int/publications/i/item/9789240062764",
     "extra": null,
     "access": "document",
-    "checked": "2026-11-13",
+    "checked": "2026-12-13",
     "days": 30,
     "pending": 3
   },
@@ -2611,7 +2611,7 @@
     "reference": "https://doi.org/10.1093/eurheartj/ehaf192",
     "extra": null,
     "access": "match",
-    "checked": "2026-11-13",
+    "checked": "2026-12-13",
     "days": 30,
     "pending": 1
   },
