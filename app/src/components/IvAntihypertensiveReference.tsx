@@ -68,6 +68,12 @@ function ReferenceSelector({profile}: {profile?:Profile}) {
       {row && <dl className="space-y-2 text-sm" aria-label={ui('Posición de referencia aprobada')}>
         <dt className="font-bold">{ui('Posición de referencia aprobada')}</dt><dd>{lang==='es'?positionEs[drug]?.[0]??row.owner_role:row.owner_role}</dd>
         <dt className="font-bold">{ui('Precaución principal de referencia')}</dt><dd>{lang==='es'?positionEs[drug]?.[1]??row.owner_guard:row.owner_guard}</dd>
+        {lang==='es' && positionEs[drug] && <dd>
+          <details>
+            <summary>Consultar posición y precaución originales en inglés</summary>
+            <div lang="en">{row.owner_role} · {row.owner_guard}</div>
+          </details>
+        </dd>}
         <dd className="text-muted">{ui('Las precauciones mostradas no sustituyen la ficha completa del producto.')}</dd>
       </dl>}
       {row && country && <div className="space-y-3" aria-live="polite">
