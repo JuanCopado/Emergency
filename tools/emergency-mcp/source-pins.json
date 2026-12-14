@@ -1,6 +1,6 @@
 {
   "schema": "emergency-mcp-source-pins-v1",
-  "source_commit": "4c80081172632d551fb966c2340f8e536e201f02",
+  "source_commit": "c42339efb83ca4c250314e5321cda2102029546c",
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
@@ -80,11 +80,11 @@
       "bytes_lf": 2248
     },
     "clinical/references/evidence-registry.json": {
-      "sha256_lf": "d6e9ad1b9bd993b13a43e15cf6d83e0de2f6bb23d5c8d281bf1933e520841ba6",
-      "bytes_lf": 276266
+      "sha256_lf": "7c1a7cb224333d317109b741c96758dcf9a08fd375057f5b8386f465d4b5abf9",
+      "bytes_lf": 277400
     },
     "clinical/references/evidence-sources.json": {
-      "sha256_lf": "d3f1ea3378fa47692bec695cd11408cc0f85ac5ced367261b2dfb57364735322",
+      "sha256_lf": "d02148f8feefd525c884e3e20349bc3a0d44cdcb451b9739def40a41f454430a",
       "bytes_lf": 247034
     },
     "clinical/references/module-index.md": {
