@@ -35,6 +35,8 @@ const bacterialStep='Iniciar antibióticos empíricos sin demora según el proto
 const bleedInitial='Valorar protección de la vía aérea ante hematemesis activa o alteración de conciencia. Revisar perfusión, pérdidas, antitrombóticos y comorbilidad. Obtener accesos venosos, hemograma seriado y pruebas de compatibilidad. La hematoquecia con shock puede tener origen alto. Activar soporte de hemorragia mayor si procede.';
 const tamponadeInitial='Activar cardiología y cirugía cardiaca. Valorar perfusión y realizar ecografía cardiaca inmediata sin interrumpir la reanimación. Correlacionar distribución del derrame, colapso derecho y congestión venosa. Excluir otras causas de shock. La PA conservada no lo descarta.';
 const tamponadeMonitor='Tras el drenaje, reevaluar presión, perfusión, conciencia y ecografía. Si persiste shock, buscar reacumulación, coágulos, sangrado o disfunción ventricular.';
+const pleuralContext='He excluido parada traumática. Si existe, activar el circuito de parada traumática, sin utilizar esta propuesta unilateral.';
+const pleuralDrain=['Drenaje definitivo previsto','Coordinar drenaje pleural definitivo por personal competente. Prever fijación con sutura y control de permeabilidad y acodamientos. Tras colocarlo, comprobar posición mediante radiografía en las horas siguientes, sin retrasar la descompresión urgente. Registrar respuesta, complicaciones y destino por separado.','b8157262f7b2f1'] satisfies [string,string,string];
 const pleuralCheck='La sospecha de neumotórax a tensión se acompaña de inestabilidad hemodinámica o compromiso respiratorio grave.';
 const pleuralInitial='Activar reanimación, corregir hipoxemia y obtener acceso vascular. Si se requiere soporte circulatorio, reevaluarlo como puente. Ni los líquidos ni los vasopresores deben retrasar la descompresión. No esperar radiografía ni trasladar a TC al paciente inestable.';
 const pleuralMonitor='Reevaluar de inmediato presión, oxigenación, trabajo respiratorio y entrada bilateral de aire. Comprobar acceso pleural y respuesta con imagen si está disponible sin demora. Ante fracaso, buscar embolia pulmonar masiva, taponamiento, hemorragia o hiperinsuflación dinámica.';
@@ -51,7 +53,8 @@ const branches:Record<GuideKey,Branch[]>={
         'He verificado la sal de calcio y su presentación para este contexto, el acceso y las medidas de redistribución.'],
       initial:potassiumUrgency,
       steps:[['Protección miocárdica','Priorizar calcio IV según la ficha y el contexto de reanimación verificados. Si hay parada, seguir el circuito de RCP específico y no extrapolar la velocidad de periparada. Reevaluar el ECG tras administrarlo.'],
-        ['Redistribución y eliminación','Continuar con el protocolo hospitalario de hiperpotasemia. En hemodiálisis con hiperpotasemia grave y toxicidad eléctrica, no omitir el calcio IV aunque la diálisis esté disponible de inmediato. '+renalEscalation,'potassium-emergencies']],
+        ['Redistribución','Fuera de parada, aplicar el protocolo hospitalario de insulina soluble y glucosa IV en hiperpotasemia grave y valorarlo si es moderada. Comprobar glucemia basal y vigilar hipoglucemia. La redistribución es temporal y no elimina potasio.','08b41f51d40574'],
+        ['Eliminación','En hemodiálisis con hiperpotasemia grave y toxicidad eléctrica, no omitir el calcio IV aunque la diálisis esté disponible de inmediato. '+renalEscalation,'potassium-emergencies']],
       monitor:'Controlar ECG y potasio seriado por riesgo de rebote. En hiperpotasemia moderada o grave tratada, repetir potasio al menos a las 1, 2, 4, 6 y 24 horas. '+glucoseMonitoring,
       destination:'Mantener monitorización y solicitar apoyo urgente de críticos y nefrología si persiste la toxicidad.',
       warning:'El calcio estabiliza el miocardio, pero no reduce el potasio. No intercambiar sales ni volúmenes.',
@@ -89,11 +92,14 @@ const branches:Record<GuideKey,Branch[]>={
   'hypertensive-emergencies':[
     {
       id:'organ-injury',label:'Con daño agudo de órgano diana',
-      checks:[pressureReview,'He confirmado daño agudo y revisado el objetivo, las contraindicaciones y el circuito específico del órgano afectado.'],
+      checks:[pressureReview,'He comprobado la presentación y la ficha de la jurisdicción aplicable, el objetivo, la titulación, el límite y los criterios de suspensión del agente previsto.',
+        'He confirmado daño agudo y revisado el objetivo, las contraindicaciones y el circuito específico del órgano afectado.'],
       initial:'Activar el circuito del órgano afectado y monitorizar de forma continua. Documentar PA, perfusión, ECG, función renal y signos neurológicos. Diferenciar ictus, síndrome aórtico, edema pulmonar, isquemia coronaria y causas tóxicas.',
       steps:[['Verificación previa a la perfusión','Cotejar fármaco, contraindicaciones, concentración final y cálculo de la perfusión con la pauta y el protocolo local. Confirmar el objetivo del síndrome y los límites de titulación antes de iniciar.'],
+        ['Exclusiones si se contempla labetalol IV','Comprobar asma o antecedente obstructivo, bloqueo AV de segundo o tercer grado, bradicardia grave, shock cardiogénico e hipotensión grave prolongada. Si concurren, descartar labetalol y revisar otra alternativa. En España comprobar además la exclusión tras infarto con vasoconstricción periférica sugestiva de bajo gasto. No intercambiar bolos ni límites entre países.','4907177b90618c'],
+        ['Contraste de jurisdicción','Si se consulta la ficha estadounidense de labetalol IV, excluir también insuficiencia cardiaca manifiesta. Aplicar únicamente la ficha del producto previsto. No se ha seleccionado un producto.','f4975407476d07'],
         ['Reducción dirigida','Titular el antihipertensivo IV seleccionado por el equipo según el objetivo y el ritmo propios del síndrome.']],
-      monitor:'Reevaluar presión, estado neurológico y perfusión en cada ajuste. Revisar la titulación ante hipoperfusión.',
+      monitor:'Reevaluar presión, estado neurológico y perfusión en cada ajuste. Ante hipoperfusión, hipotensión, bradicardia, bloqueo o broncoespasmo, interrumpir la titulación y reevaluar el agente y el objetivo.',
       destination:'Continuar en una unidad monitorizada con apoyo del equipo responsable del órgano afectado.',
       warning:'No extrapolar un objetivo general a cuadros aórticos, ictus, edema pulmonar o síndrome coronario.',
     },
@@ -126,10 +132,12 @@ const branches:Record<GuideKey,Branch[]>={
     {
       id:'hsv',label:'Sospecha de encefalitis herpética',primary:'c4a25c83a19d11',
       checks:['He confirmado sospecha de encefalitis y evaluado la posible necesidad de cobertura bacteriana simultánea.',
-        'He comprobado alergias, función renal, ajuste, hidratación y compatibilidad del aciclovir IV.'],
+        'He comprobado alergias, función renal, ajuste, hidratación y compatibilidad del aciclovir IV.',
+        'He revisado el aclaramiento de creatinina del adulto, el estado de diálisis y el horario aplicable antes de individualizar el antiviral.'],
       initial:infectionInitial,
       steps:[['Cobertura antiviral','Iniciar aciclovir IV empírico sin esperar la confirmación etiológica.'],
-        ['Seguridad renal','Referencia española de seguridad, sin selección de producto. Verificar ficha local, ajuste por función renal e hidratación adecuada durante la perfusión.','df183fdac2172b']],
+        ['Seguridad renal','Referencia española de seguridad, sin selección de producto. Verificar ficha local, ajuste por función renal e hidratación adecuada durante la perfusión.','df183fdac2172b'],
+        ['Conciliación del antiviral','Para la ficha española 81361 cotejar la columna de encefalitis y el aclaramiento de creatinina del adulto en ml/min. No usar la tabla pediátrica. En hemodiálisis, coordinar la administración tras la sesión. Si el aclaramiento cambia o el intervalo es ambiguo, revisar la pauta con el equipo experto.','df183fdac2172b']],
       monitor:'Vigilar conciencia, crisis, función renal y diuresis. Revisar microbiología y la indicación de continuar el antiviral.',
       destination:infectionDestination,warning:'No confundir encefalitis con estado poscrítico o alteración metabólica. El antiviral no sustituye la cobertura antibacteriana cuando también se sospecha meningitis bacteriana.',
     },
@@ -148,8 +156,9 @@ const branches:Record<GuideKey,Branch[]>={
       id:'variceal',label:'Sospecha de sangrado varicoso en cirrosis',primary:'d258c7d1edb367',
       checks:['He confirmado cirrosis y sospecha varicosa. He revisado alergias, resistencia local, antitrombóticos y contraindicaciones de los vasoactivos.'],
       initial:bleedInitial,
-      steps:[['Vasoactivo','Iniciar tratamiento vasoactivo según protocolo de hemorragia varicosa. Reevaluar duración con hepatología. Sin orden farmacológica.','650cfc0529a898'],
-        ['Control del foco','Iniciar profilaxis antibiótica según alergias y resistencias. Tras reanimación, organizar endoscopia dentro de las 12 h desde la presentación. Si persiste inestabilidad, actuar tan pronto como sea seguro. Valorar ligadura en varices esofágicas y técnica específica experta en gástricas.']],
+      steps:[['Vasoactivo','Iniciar tratamiento vasoactivo según protocolo de hemorragia varicosa. Revisar con hepatología la duración de referencia de 2–5 días y la tolerancia, sin fijar un fármaco por defecto. Sin orden farmacológica.','650cfc0529a898'],
+        ['Profilaxis desde el ingreso','Iniciar profilaxis antibiótica desde el ingreso en cirrosis con hemorragia digestiva alta. Revisar alergias, profilaxis previa con quinolonas y resistencia local. En cirrosis avanzada valorar ceftriaxona IV según estos factores y la política antimicrobiana local, sin selección automática.','d258c7d1edb367'],
+        ['Control del foco','Tras reanimación, organizar endoscopia dentro de las 12 h desde la presentación. Si persiste inestabilidad, actuar tan pronto como sea seguro. Valorar ligadura en varices esofágicas y técnica específica experta en gástricas.']],
       monitor:'Vigilar perfusión, pérdidas y hemoglobina. Reevaluar control endoscópico y riesgo de resangrado.',
       destination:'Ante hemorragia varicosa aguda, organizar vigilancia en cuidados intensivos o intermedios. Coordinar con hepatología y digestivo. Ante hemorragia no controlada, activar derivación urgente para TIPS de rescate. Valorar TIPS precoz si alto riesgo y coordinar profilaxis secundaria.',
       warning:'Distinguir varices gástricas de esofágicas antes de elegir la técnica. No generalizar la ligadura.',
@@ -158,10 +167,15 @@ const branches:Record<GuideKey,Branch[]>={
   'cardiac-tamponade-pericardial-emergency':[
     {
       id:'percutaneous',label:'Taponamiento médico con acceso percutáneo seguro',
-      checks:['He confirmado compromiso hemodinámico y derrame accesible por imagen, con equipo experto disponible.',
+      checks:['He verificado ecógrafo, protección estéril, material de acceso, guía, catéter, monitorización ECG y equipo de reanimación.',
+        'He comparado ventanas y confirmado un trayecto visible sin órganos interpuestos y disponibilidad de rescate quirúrgico.',
+        'He confirmado compromiso hemodinámico y derrame accesible por imagen, con equipo experto disponible.',
         'He descartado indicaciones de drenaje quirúrgico, incluida sospecha de disección aórtica o rotura cardiaca.'],
       initial:tamponadeInitial,
-      steps:[['Drenaje guiado','Preparar pericardiocentesis con imagen en tiempo real, monitorización y técnica estéril. Seleccionar por imagen el trayecto seguro más corto. Aspirar gradualmente y verificar respuesta clínica y ecográfica. Valorar dejar un catéter. Orientar el estudio del líquido a la sospecha infecciosa, neoplásica o inflamatoria sin demorar la estabilización. Detener y escalar ante arritmia, lesión, sangrado o neumotórax.']],
+      steps:[['Material y rescate previstos','Preparar campo y funda estériles, ecógrafo, material de acceso, guía, catéter y sistema de drenaje. Comprobar ECG continuo, equipo de reanimación y acceso a cirugía.','9525d2f8dec99e'],
+        ['Drenaje guiado','Preparar pericardiocentesis con imagen en tiempo real, monitorización y técnica estéril. Seleccionar por imagen el trayecto seguro más corto. Aspirar gradualmente y verificar respuesta clínica y ecográfica. Valorar dejar un catéter. Orientar el estudio del líquido a la sospecha infecciosa, neoplásica o inflamatoria sin demorar la estabilización. Detener y escalar ante arritmia, lesión, sangrado o neumotórax.','9525d2f8dec99e'],
+        ['Control del acceso','Si se pierde la visualización, el aspirado es inesperado o la guía ofrece resistencia, detener el avance, reevaluar por imagen y solicitar ayuda experta. Ante sospecha de lesión, activar rescate quirúrgico.','9525d2f8dec99e'],
+        ['Control posterior previsto','Si se deja catéter, verificar posición por imagen, fijación, permeabilidad, débito y evolución ecográfica y hemodinámica. Documentar los hallazgos reales por separado. La preparación no acredita un drenaje realizado.','9525d2f8dec99e']],
       monitor:tamponadeMonitor,destination:'Ingreso en críticos. Escalar a cirugía ante aspiración fallida, sangrado, lesión o shock persistente.',
       warning:'Evitar reducir la precarga. Si la vía aérea requiere intervención, preparar drenaje y reanimación con el operador más experto. La sedación y la presión positiva pueden precipitar colapso.',
     },
@@ -177,17 +191,17 @@ const branches:Record<GuideKey,Branch[]>={
   'tension-pneumothorax':[
     {
       id:'catheter',label:'Descompresión pleural con catéter',
-      checks:[pleuralCheck,'El equipo entrenado ha confirmado lado, sitio, dispositivo y rescate para descompresión con catéter según protocolo.'],
+      checks:[pleuralCheck,pleuralContext,'He verificado competencia del operador, equipo disponible y acceso a drenaje definitivo.','El equipo entrenado ha confirmado lado, sitio, dispositivo y rescate para descompresión con catéter según protocolo.'],
       initial:pleuralInitial+' '+pleuralSafety,
-      steps:[['Descompresión inmediata','Preparar descompresión pleural urgente con catéter según protocolo. Confirmar acceso y respuesta clínica al intervenir.']],
+      steps:[['Descompresión inmediata','Preparar descompresión pleural urgente con catéter según protocolo. Confirmar acceso y respuesta clínica al intervenir. Si el acceso falla, evitar intentos ciegos repetidos y escalar al equipo de rescate.'],pleuralDrain],
       monitor:pleuralMonitor+' Descartar obstrucción o mala posición del dispositivo. Si falla, activar de inmediato el rescate por equipo capacitado, incluida toracostomía si procede.',destination:pleuralDestination,
       warning:'La mejoría inicial no excluye recurrencia. El catéter de descompresión no sustituye al drenaje definitivo.',
     },
     {
       id:'open',label:'Toracostomía abierta',
-      checks:[pleuralCheck,'El contexto y el protocolo permiten toracostomía abierta. El equipo experto ha confirmado lado, sitio, material y rescate.'],
+      checks:[pleuralCheck,pleuralContext,'He verificado competencia del operador, equipo disponible y acceso a drenaje definitivo.','El contexto y el protocolo permiten toracostomía abierta. El equipo experto ha confirmado lado, sitio, material y rescate.'],
       initial:pleuralInitial+' '+pleuralSafety,
-      steps:[['Descompresión inmediata','Preparar toracostomía abierta urgente por personal entrenado según protocolo. Confirmar acceso y respuesta clínica al intervenir.']],
+      steps:[['Descompresión inmediata','Preparar toracostomía abierta urgente por personal entrenado según protocolo. Confirmar acceso y respuesta clínica al intervenir. Si el acceso falla, evitar intentos ciegos repetidos y escalar al equipo de rescate.'],pleuralDrain],
       monitor:pleuralMonitor+' Si fracasa la toracostomía, reevaluar permeabilidad y acceso con el equipo experto y coordinar drenaje definitivo urgente.',destination:pleuralDestination,
       warning:'Una ecografía limitada no excluye el cuadro. No retrasar el control de la causa por medidas de soporte.',
     },

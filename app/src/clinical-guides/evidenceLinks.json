@@ -1,4 +1,32 @@
 {
+  "hypertensive-emergencies": [
+    [
+      "4907177b90618c",
+      "https://cima.aemps.es/cima/dochtml/ft/55318/FT_55318.html",
+      "España · AEMPS 55318 §§4.2–4.5 · Labetalol IV.",
+      "Espanha · AEMPS 55318 §§4.2–4.5 · Labetalol IV."
+    ],
+    [
+      "f4975407476d07",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6cb2c117-584c-4440-acfb-e4b1af4dc509",
+      "EE. UU. · DailyMed · Labetalol IV, contraindicaciones y administración.",
+      "EUA · DailyMed · Labetalol IV, contraindicações e administração."
+    ]
+  ],
+  "tension-pneumothorax": [
+    [
+      "83ac2b975f48e9",
+      "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf#page=32",
+      "ERC 2025 · Parada traumática y descompresión torácica, p. 32.",
+      "ERC 2025 · Paragem traumática e descompressão torácica, p. 32."
+    ],
+    [
+      "b8157262f7b2f1",
+      "https://www.brit-thoracic.org.uk/document-library/clinical-statements/pleural-procedures/clinical-statement-on-pleural-procedures",
+      "BTS · Fijación y control tras drenaje pleural.",
+      "BTS · Fixação e controlo após drenagem pleural."
+    ]
+  ],
   "cns-infection": [
     [
       "c4a25c83a19d11",

@@ -78,6 +78,11 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
   };
   return <section className="plan-document space-y-4 [overflow-wrap:anywhere]" lang="es">
     <p className="font-semibold">Guía de consulta · Simulación en adultos no gestantes. La propuesta de episodio es parcial, no acredita tratamiento realizado ni alta.</p>
+    {id==='tension-pneumothorax'&&<aside className="border-s-4 border-warn ps-2">
+      <strong>Parada traumática · circuito separado</strong>
+      <p>Activar de inmediato el protocolo de parada traumática. El equipo competente con material disponible debe valorar y realizar la descompresión bilateral mediante toracostomías según el protocolo de reanimación. Si faltan competencia o instrumental, recurrir a la alternativa con aguja según el protocolo. La selección unilateral del episodio no representa este circuito.</p>
+      {cite('83ac2b975f48e9')}
+    </aside>}
     <p className="border-s-4 border-warn ps-2">Límites de la propuesta · {pendingScope[id]}</p>
     {id==='potassium-emergencies'&&<p className="border-s-4 border-warn ps-2">Distinguir periparada con pulso de RCP. El apéndice 4A de UKKA diferencia la administración de cloruro durante RCP de la pauta de periparada. La propuesta no aplica la velocidad de periparada a la parada. Consultar el protocolo específico de reanimación.</p>}
     <GuideIndex id={id}/>

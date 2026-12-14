@@ -90,6 +90,7 @@ it.each(LANGUAGES)('Guías · $code · navegación, aviso e impresión sin aplic
     expect(screen.getByText(copy.prepare)).toBeEnabled();
     const sheet=container.querySelector('[data-quick-reference="'+id+'"]')!;
     expect(sheet).toHaveTextContent(copy.printNotice);
+    expect(sheet.querySelector('[data-reference-header] bdi')).toHaveTextContent(copy.titles[id]!);
     expect(sheet).not.toHaveTextContent(copy.blocked);
     if(id==='potassium-emergencies'){
       for(const product of ['60354','61371']){

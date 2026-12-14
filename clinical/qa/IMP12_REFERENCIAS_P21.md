@@ -68,3 +68,12 @@ UK Kidney Association, Management of Hyperkalaemia in Adults, julio de 2026, [§
 - [Meinsol 2 mEq/ml, AEMPS 61371 §§4.2–4.4](https://cima.aemps.es/cima/dochtml/ft/61371/FT_61371.htm). Ante alteración renal la ficha exige reducir la dosis sin especificar un porcentaje fijo. Requiere diuresis garantizada y monitorizada.
 - Las concentraciones identifican los envases. La simulación bloquea la alternativa general con bomba si falta la revisión renal, se requiere ajuste o la diuresis es incierta. El bloqueo de la pauta general no atribuye una contraindicación a otra ficha. La elección de otra jurisdicción bloquea la alternativa hasta que exista una ficha propia vinculada. Sin cálculo individual, selección automática ni orden de administración.
 - La revisión separa función renal y diuresis. Para Braun se excluye la presentación afectada, sin extender esa contraindicación a toda la vía IV. Para Meinsol la oliguria postoperatoria figura como precaución (§4.4). Cambiar de presentación invalida ambas comprobaciones y modificar la función renal obliga a revisar de nuevo la diuresis. Una confirmación antigua sin estos datos no basta para generar la propuesta.
+
+### Revisión por fases de las propuestas parciales
+
+- Potasio con toxicidad eléctrica. UKKA §§16.3 y 18–19. Separación de protección, redistribución y eliminación. Sin cálculos nuevos.
+- Hipertensión. [AEMPS 55318](https://cima.aemps.es/cima/dochtml/ft/55318/FT_55318.html) y [DailyMed](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6cb2c117-584c-4440-acfb-e4b1af4dc509). Comparación condicionada de exclusiones de labetalol IV. No intercambiar pautas.
+- SNC. AEMPS 81361 §4.2, tabla de encefalitis en adultos y hemodiálisis. Sin resolver por inferencia límites de intervalos solapados.
+- HDA. Baveno VII §§6.5–6.9, revisión de duración y profilaxis por separado. Sin selección automática.
+- Taponamiento. ESC, Equipment, Patient preparation y Post-procedure, junto con PROC-CV-006. Separar recursos, trayecto, parada de seguridad y comprobación posterior. Sin volumen universal.
+- Neumotórax. [ERC 2025 p. 32](https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf#page=32) y [BTS, procedimientos pleurales](https://www.brit-thoracic.org.uk/document-library/clinical-statements/pleural-procedures/clinical-statement-on-pleural-procedures). No aplicar una propuesta unilateral en parada traumática. El control posterior previsto no demuestra una intervención realizada.

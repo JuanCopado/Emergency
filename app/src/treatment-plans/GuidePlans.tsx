@@ -31,7 +31,7 @@ export default function GuidePlans({episode,requested,onApply}:{requested?:Guide
       {blocked&&<p role="status" className="font-semibold text-warn">{labels.blocked}</p>}
       {onApply&&<button type="button" className="btn-primary min-h-11" onClick={()=>onApply(key)}>{labels.prepare}</button>}
       <div data-quick-reference={key} lang={lang}>
-        <div className="hidden font-bold" data-reference-header><div>{labels.printNotice}</div></div>
+        <div className="hidden font-bold" data-reference-header><div><bdi>{labels.titles[key]}</bdi> · {labels.printNotice}</div></div>
         <div data-reference-body>
         {key==='potassium-emergencies'&&lang!=='es'&&lang!=='pt'&&
           <aside className="space-y-1 print:space-y-0 print:text-[8pt] print:leading-tight" data-kcl-references>

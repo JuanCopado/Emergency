@@ -206,6 +206,23 @@ describe('HDA · selección explícita por contexto',()=>{
   });
 });
 
+it('hyper-ecg permite revisar por separado protección, redistribución y eliminación',()=>{
+  const b=options.find(row=>row.id==='hyper-ecg')!;
+  const plan=buildGuideCase(b.key,b.id,confirm(b.checks),adult);
+  expect(plan.missing).toEqual([]);
+  expect(plan.lines).toEqual([]);
+  expect(plan.actions.map(a=>[a.title,a.source])).toEqual([
+    ['Protección miocárdica','42e6cd67a52a73'],
+    ['Redistribución','08b41f51d40574'],
+    ['Eliminación','potassium-emergencies'],
+  ]);
+  expect(new Set(plan.actions.map(a=>a.id)).size).toBe(3);
+  expect(plan.actions[0]?.detail).toContain('circuito de RCP');
+  expect(plan.actions[1]?.detail).toContain('Fuera de parada');
+  expect(plan.actions[1]?.detail).toContain('glucemia basal');
+  expect(plan.actions[2]?.detail).toContain('no omitir el calcio IV');
+});
+
 it.each(guideBranches('potassium-emergencies'))('rescate renal condicionado · $id',branch=>{
   const plan=buildGuideCase('potassium-emergencies',branch.id,confirm(branch.checks),adult);
   const details=project(plan).map(a=>a.detail).join(' ');
@@ -251,4 +268,24 @@ describe('KCl IV · producto y revisión renal independientes de la interfaz',()
     expect(ref.url).toContain('/ft/'+id.slice(3));
     expect(action.detail).toContain('diuresis garantizada y monitorizada');
   });
+});
+
+it.each([
+  ['percutaneous','guía ofrece resistencia','verificar posición por imagen'],
+  ['catheter','intentos ciegos','fijación con sutura'],
+  ['open','intentos ciegos','fijación con sutura'],
+  ['variceal','2–5 días','profilaxis previa con quinolonas'],
+  ['hsv','columna de encefalitis','tras la sesión'],
+  ['organ-injury','vasoconstricción periférica','insuficiencia cardiaca manifiesta'],
+])('%s · conserva precauciones y rescate sin órdenes', (id,one,two)=>{
+  const branch=options.find(o=>o.id===id)!;
+  const plan=buildGuideCase(branch.key,id,confirm(branch.checks),adult);
+  const text=plan.actions.map(a=>a.detail).join(' ');
+  expect(text).toContain(one);
+  expect(text).toContain(two);
+  expect(plan.lines).toEqual([]);
+  if(id==='catheter'||id==='open'){
+    const check=branch.checks.find(c=>c.includes('parada traumática'))!;
+    expectHeld(buildGuideCase(branch.key,id,{...confirm(branch.checks),[check]:'no'},adult));
+  }
 });
