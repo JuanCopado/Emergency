@@ -5,14 +5,16 @@
 @media screen {
   /* ---- Procedures: sticky section index for quick consultation; STOP, contraindications, confirmation, rescue ---- */
   [data-ds] nav[aria-label='Secciones del procedimiento'] {
-    position: sticky; top: 3.5rem; z-index: 20;
     display: flex; flex-wrap: nowrap; gap: 0.375rem; overflow-x: auto; overscroll-behavior-x: contain;
     margin-inline: calc(-1 * var(--ds-gap) / 2); padding: 0.5rem calc(var(--ds-gap) / 2);
     background: rgb(var(--c-bg)); border-bottom: 1px solid rgb(var(--c-border));
   }
-  @media (min-width: 640px) { [data-ds] nav[aria-label='Secciones del procedimiento'] { top: 4rem; } }
+  /* Sticky under the app header (102 px with the validation strip; --ds-header-h wins if set) on desktop only:
+     below 1024 px the header height varies with language and wrapping, so the index stays in flow. */
+  @media (min-width: 1024px) { [data-ds] nav[aria-label='Secciones del procedimiento'] { position: sticky; top: var(--ds-header-h, 102px); z-index: 20; } }
   [data-ds] nav[aria-label='Secciones del procedimiento'] > a { flex: none; white-space: nowrap; }
-  [data-ds] .clinical-guide-sheet :is(section[id^='procedure-'], details#procedure-fuentes, section[aria-label='Rescate y escalada']) { scroll-margin-top: 8rem; }
+  [data-ds] .clinical-guide-sheet :is(section[id^='procedure-'], details#procedure-fuentes, section[aria-label='Rescate y escalada']) { scroll-margin-top: calc(var(--ds-header-h, 112px) + 1rem); }
+  @media (min-width: 1024px) { [data-ds] .clinical-guide-sheet :is(section[id^='procedure-'], details#procedure-fuentes, section[aria-label='Rescate y escalada']) { scroll-margin-top: calc(var(--ds-header-h, 102px) + 4.5rem); } }
   [data-ds] section#procedure-stop { border-inline-start: var(--ds-alert-bar) solid rgb(var(--c-danger)); }
   [data-ds] section#procedure-contraindicaciones-precauciones,
   [data-ds] section[aria-label='Rescate y escalada'] { border-inline-start: var(--ds-alert-bar) solid rgb(var(--c-warn)); }
@@ -75,6 +77,29 @@
   [data-ds] section[aria-label='Vigilancia, reevaluación y destino'] { border-inline-start: var(--ds-state-bar) solid rgb(var(--c-primary)); }
   [data-ds] .plan-document .plan-doc-section { padding-inline-start: 0.75rem; border-inline-start: 2px solid rgb(var(--c-border)); }
   [data-ds] :is([data-testid='complete-acute-plan'], [data-testid='complete-four-plan'], [data-testid='complete-frequent-plan']) > section { scroll-margin-top: 5rem; }
+
+  /* ---- IMP-12 guides: consultation without data and episode proposal (data-* hooks of src/treatment-plans).
+          Unselected references keep the dashed REFERENCIA signature; nothing reads as applied to the patient ---- */
+  [data-ds] nav[data-guide-index] { padding-block: 0.5rem; background: rgb(var(--c-bg)); border-bottom: 1px solid rgb(var(--c-border)); }
+  /* Sticky only on desktop, under the app header (102 px with the validation strip; --ds-header-h wins if the shell sets it),
+     as the clinical-note tabs do; on phones and tablets it stays in flow and wraps, so every entry remains visible. */
+  @media (min-width: 1024px) { [data-ds] nav[data-guide-index] { position: sticky; top: var(--ds-header-h, 102px); z-index: 20; } }
+  [data-ds] :is(article[data-alternative], article[data-guide-procedure], section[data-international]) { scroll-margin-top: calc(var(--ds-header-h, 112px) + 1rem); }
+  @media (min-width: 1024px) { [data-ds] :is(article[data-alternative], article[data-guide-procedure], section[data-international]) { scroll-margin-top: calc(var(--ds-header-h, 102px) + 7rem); } }
+  [data-ds] :is(article[data-alternative], article[data-guide-procedure]) {
+    border-radius: var(--ds-radius-card); border-color: rgb(var(--c-border)); background: rgb(var(--c-surface));
+  }
+  [data-ds] :is(article[data-alternative], article[data-guide-procedure]):focus { outline: var(--ds-focus-width) solid rgb(var(--ds-focus-color)); outline-offset: var(--ds-focus-offset); }
+  [data-ds] :is(section[data-profile-ref], section[data-option-ref], details[data-considered]) { border-inline-start: var(--ds-state-bar) dashed rgb(var(--ds-control-border)); }
+  [data-ds] :is(section[data-profile-ref], section[data-option-ref], [data-quick-reference], fieldset[data-regimen]) { font-variant-numeric: tabular-nums; }
+  [data-ds] :is(aside[data-kcl-references], section[data-product-references]) { padding-inline-start: 0.75rem; border-inline-start: 2px solid rgb(var(--c-border)); }
+  [data-ds] section[data-international] { padding: var(--ds-pad-card); border-radius: var(--ds-radius-card); background: rgb(var(--c-surface-2)); }
+  [data-ds] [data-testid='guide-case-form'] :is(fieldset[data-guide-options], fieldset[data-regimen], fieldset[data-adjunct], fieldset[data-prophylaxis], details[data-considered]) {
+    border-radius: var(--ds-radius-card); border-color: rgb(var(--c-border)); background: rgb(var(--c-surface));
+  }
+  [data-ds] [data-testid='guide-case-form'] details[data-considered] { border-inline-start-color: rgb(var(--ds-control-border)); }
+  [data-ds] [data-testid='guide-case-form'] :is(fieldset, details) > :is(legend, summary) { font-weight: 700; }
+  [data-ds] [data-testid='guide-case-form'] fieldset[data-guide-options]:has(input:checked) { border-inline-start: var(--ds-state-bar) solid rgb(var(--c-primary)); }
 
   /* ---- Shortcut links hard-coded in sky-800 (urgent picker): 2.58:1 on the dark page; the theme primary reaches AA ---- */
   [data-ds] #main .text-sky-800 { color: rgb(var(--c-primary)); }

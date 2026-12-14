@@ -15,13 +15,13 @@ import { Alert, DataTable, PlanBlock, ResultPanel, StateTag, Steps, Tabs } from 
 const rate = doseToRate({ dose: 0.05, doseUnit: 'mcg/kg/min', concentration: { value: 80, unit: 'mcg/mL' }, weightKg: 70 });
 const rateText = rate.status === 'ok' ? String(rate.mlPerHourDisplay) : '—';
 
-type TabId = 'datos' | 'plan' | 'algoritmo';
+type TabId = 'datos' | 'plan' | 'algoritmo' | 'guia';
 
 function Specimen() {
   const [tab, setTab] = useState<TabId>('datos');
   return (
     <div className="space-y-4 p-4">
-      <Tabs label="Secciones de la muestra" active={tab} onSelect={setTab} tabs={[{ id: 'datos', label: 'Datos y avisos' }, { id: 'plan', label: 'Plan' }, { id: 'algoritmo', label: 'Algoritmo' }]} />
+      <Tabs label="Secciones de la muestra" active={tab} onSelect={setTab} tabs={[{ id: 'datos', label: 'Datos y avisos' }, { id: 'plan', label: 'Plan' }, { id: 'algoritmo', label: 'Algoritmo' }, { id: 'guia', label: 'Guía' }]} />
       {tab === 'datos' && (
         <>
           <div className="space-y-2">
@@ -61,6 +61,52 @@ function Specimen() {
       {tab === 'algoritmo' && (
         <Steps label="Algoritmo de ejemplo" steps={[{ title: 'Paso 1', detail: 'Acción de ejemplo.' }, { title: '¿Condición de ejemplo?', detail: 'Punto de decisión.', kind: 'decision' }, { title: 'Paso 3', detail: 'Acción de ejemplo.' }, { title: 'Paso 4', detail: 'Reevaluación de ejemplo.' }]} />
       )}
+      {tab === 'guia' && <GuideSpecimen />}
+    </div>
+  );
+}
+
+/** Same data-* hooks as the guides of src/treatment-plans (consultation without data and episode form); synthetic text only. */
+function GuideSpecimen() {
+  return (
+    <div className="space-y-3">
+      <nav className="flex flex-wrap gap-2" aria-label="Consultar sin seleccionar" data-guide-index>
+        <button type="button" className="btn-ghost">Consultar · rama A</button>
+        <button type="button" className="btn-ghost">Ficha · procedimiento de ejemplo</button>
+      </nav>
+      <article tabIndex={-1} data-alternative="rama-a" className="space-y-2 rounded-xl border p-4">
+        <h4 className="font-bold">Rama A de ejemplo</h4>
+        <p className="font-semibold">Criterios por confirmar · ninguno validado en esta consulta</p>
+        <section data-profile-ref="perfil-a" className="space-y-1 border-s-2 ps-3">
+          <h5 className="font-semibold">Producto de ejemplo · consulta sin selección</h5>
+          <p>Producto X · cantidad de ejemplo · vía de ejemplo · frecuencia de ejemplo</p>
+          <p>Criterio por confirmar · «texto sintético»</p>
+        </section>
+        <section data-option-ref="opcion-b" className="space-y-1 border-s-2 ps-3">
+          <h5 className="font-semibold">Opción B de ejemplo · referencia sin seleccionar</h5>
+          <p>Detalle sintético de la opción.</p>
+        </section>
+        <p className="border-s-4 border-warn ps-2"><strong>Precauciones</strong> · aviso sintético.</p>
+      </article>
+      <section data-international className="space-y-2">
+        <h3 className="font-bold">Núcleo internacional de ejemplo · sin selección</h3>
+        <p>Texto sintético de referencia internacional.</p>
+      </section>
+      <div className="space-y-4" data-testid="guide-case-form">
+        <fieldset className="space-y-2 rounded-xl border p-3" data-guide-options="ejemplo">
+          <legend>Alternativa · selección manual</legend>
+          <label className="flex gap-2"><input type="radio" name="ds-guide-option" defaultChecked /> Alternativa 1</label>
+          <label className="flex gap-2"><input type="radio" name="ds-guide-option" /> Alternativa 2</label>
+        </fieldset>
+        <fieldset className="space-y-2 rounded-xl border p-3" data-regimen>
+          <legend>Pauta · simulación sin prescripción</legend>
+          <p>Producto X · cantidad de ejemplo · vía de ejemplo</p>
+        </fieldset>
+        <details className="rounded-xl border p-3" data-considered>
+          <summary>Otras alternativas valoradas · 0 documentadas</summary>
+          <p>Motivo sintético.</p>
+        </details>
+      </div>
     </div>
   );
 }
@@ -68,7 +114,7 @@ function Specimen() {
 function Column({ initial }: { initial: ThemeId }) {
   const [theme, setTheme] = useState<ThemeId>(initial);
   return (
-    <section className="min-w-0 border border-border" data-ds={theme} data-testid={`preview-${theme}`}>
+    <section className="min-w-0 border border-border" data-ds={theme} data-testid={`preview-${theme}`} style={{ ['--ds-header-h' as string]: '0px' }}>
       <label className="flex items-center gap-2 whitespace-nowrap border-b border-border p-3 text-sm font-semibold">
         Diseño
         <select className="input" value={theme} onChange={(event) => setTheme(event.target.value as ThemeId)}>
