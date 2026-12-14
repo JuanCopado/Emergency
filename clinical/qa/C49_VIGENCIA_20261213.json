@@ -97,14 +97,15 @@
       "previous_check": "2026-11-13",
       "previous_record": "qa/TBI_NIV_CALCIUM_MAGNESIUM_RECONCILIATION_2026-11-13.json",
       "classification": "A",
-      "renewed": false,
-      "finding": "El suplemento de hipocalcemia y las fichas consultadas no certifican por sí solos todas las equivalencias de sales, hidratos y compatibilidades de la versión compuesta. Pendiente cotejo completo por producto.",
+      "renewed": true,
+      "finding": "CIMA 49072, 69465 y 89749. Cotejadas formas hidratadas, contenido por presentación, incompatibilidad con ceftriaxona en la ficha de gluconato y condiciones de uso tras dilución del sulfato. RCUK V3 de marzo de 2026 para la indicación arrítmica. No intercambiar volúmenes ni trasladar a otras presentaciones.",
       "consulted": [
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117371/",
         "https://pubmed.ncbi.nlm.nih.gov/27935816/",
         "https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf#page=1",
-        "https://cima.aemps.es/cima/pdfs/es/ft/89748/FT_89748.html.pdf#page=1",
-        "https://cima.aemps.es/cima/pdfs/es/ft/69465/69465_ft.pdf#page=1"
+        "https://cima.aemps.es/cima/dochtml/ft/49072/FT_49072.html",
+        "https://cima.aemps.es/cima/dochtml/ft/69465/FT_69465.html",
+        "https://cima.aemps.es/cima/dochtml/ft/89749/FT_89749.html"
       ]
     },
     "rhabdomyolysis": {
@@ -248,11 +249,12 @@
       "bundle": "modules/trauma-surgical.md",
       "previous_check": "2026-11-13",
       "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
-      "classification": "D",
-      "renewed": false,
-      "finding": "ESVS 2024 ya está citada. Angio-TC condicionada a estabilidad y traslado sin demora. Falta contrastar el rango numérico y anatomía frente al ejemplar completo antes de proponer un cambio.",
+      "classification": "A+D",
+      "renewed": true,
+      "finding": "ESVS 2024 recs. 70, 72 y 80. Confirmadas imagen pronta, hipotensión permisiva y preferencia endovascular condicionada por anatomía. Pág. 50 del PDF matiza el límite inferior y reduce el nivel a C. Mantener la individualización existente. No fijar una presión automática ni cambiar la selección de reparación.",
       "consulted": [
-        "https://www.sciencedirect.com/science/article/pii/S1078588423008894"
+        "https://www.sciencedirect.com/science/article/pii/S1078588423008894",
+        "https://pure.amsterdamumc.nl/ws/portalfiles/portal/156657105/Editors-choice--european-society-for-vascular-surgery-esvs-2024-clinical-practice-guidelines-on-the-management-of-ab.pdf"
       ]
     },
     "acute-ischemic-stroke": {
@@ -328,10 +330,10 @@
       "previous_check": "2026-11-13",
       "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
       "classification": "A",
-      "renewed": false,
-      "finding": "Se conserva la referencia GIRFT de marzo de 2026 del registro. El módulo ya mide desde la solicitud. La edición anterior recuperada no basta para renovar marzo de 2026.",
+      "renewed": true,
+      "finding": "GIRFT marzo de 2026, p. 9 y apartado vesical. El intervalo de cuatro horas se mide desde la solicitud a radiología, ya reflejado. Un residual bajo no excluye el cuadro. No sustituir por la edición anterior.",
       "consulted": [
-        "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2025/07/National-Suspected-Cauda-Equina-Pathway-September-2025.pdf#page=9",
+        "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
         "https://www.gloshospitals.nhs.uk/media/documents/CES_guidline_May_23_DI3XATf.pdf#page=6"
       ]
     },
@@ -448,12 +450,13 @@
       "bundle": "modules/trauma-surgical.md",
       "previous_check": "2026-11-13",
       "previous_record": "qa/LGIB_OWNER_CONCORDANCE_GREEN_2026-11-13.json",
-      "classification": "D",
-      "renewed": false,
-      "finding": "ACG 2023 ya está incorporada para colonoscopia no urgente. Oakland procede de una rama ESGE para sangrado autolimitado sin rasgos adversos. No añadir un alta por puntuación.",
+      "classification": "A+D",
+      "renewed": true,
+      "finding": "ACG 2023 ya incorporada para colonoscopia no urgente. ESGE 2021 distingue reinicio y puente según riesgo y fármaco. Contraste con ACG-CAG 2022 en reversión y ESGE 2022 en cápsula. Oakland se limita a sangrado autolimitado sin rasgos adversos. No incorporar un alta automática.",
       "consulted": [
         "https://pubmed.ncbi.nlm.nih.gov/36735555/",
         "https://pubmed.ncbi.nlm.nih.gov/34062566/",
+        "https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1496_8969.pdf",
         "https://www.esge.com/assets/downloads/pdfs/guidelines/2022_a-1973-3796.pdf#page=5",
         "https://gi.org/wp-content/uploads/2022/03/ACG-CAG-Guideline.pdf#page=7"
       ]
@@ -574,13 +577,18 @@
       "previous_check": "2026-11-13",
       "previous_record": "qa/OBSTETRIC_OWNER_CIRCUIT_GREEN_2026-11-13.json",
       "classification": "A",
-      "renewed": false,
-      "finding": "Añadidas referencias diferenciadas de hemorragia posparto, sepsis materna y embolia de líquido amniótico. No se atribuyen a ACOG PB222. No basta para renovar todas las ramas.",
+      "renewed": true,
+      "finding": "ACOG, lista reproducida en 2025 pp. 1–2 y CO 767. Coinciden el circuito urgente y la secuencia de bolos, distinta del máximo acumulado diario. NG133 como contraste, sin fusionar pautas. Añadido respaldo separado por rama para hemorragia posparto (OMS), sepsis materna (RCOG) y embolia de líquido amniótico (SMFM). No se atribuyen estas tres ramas a PB222.",
       "consulted": [
         "https://www.who.int/publications/i/item/9789240115637",
         "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/identification-and-management-of-maternal-sepsis-during-and-following-pregnancy-green-top-guideline-no-64/",
         "https://publications.smfm.org/publications/581-society-for-maternal-fetal-medicine-clinical-guidelines-9/",
-        "https://publications.smfm.org/publications/636-society-for-maternal-fetal-medicine-special-statement-checklist/"
+        "https://publications.smfm.org/publications/636-society-for-maternal-fetal-medicine-special-statement-checklist/",
+        "https://khconline.org/files/Office_Hours/HTN_Bundle.Hypertensive_Emergency_protocol._ACOG_2025.pdf",
+        "https://www.nice.org.uk/guidance/ng133/chapter/recommendations",
+        "https://publications.smfm.org/publications/434-society-for-maternal-fetal-medicine-special-statement-a/",
+        "https://pubmed.ncbi.nlm.nih.gov/32443079/",
+        "https://pubmed.ncbi.nlm.nih.gov/30575639/"
       ]
     },
     "pediatric-emergencies": {
@@ -616,10 +624,11 @@
       "previous_check": "2026-11-13",
       "previous_record": "qa/TRAUMA_OWNER_PROTOCOL_GREEN_2026-11-13.json",
       "classification": "A",
-      "renewed": false,
-      "finding": "Confirmados control del sangrado y TXA en guía europea, no recuperada con certeza la versión DGS 011/2013 modificada en 2017 del perfil adicional. No sustituir por ATLS.",
+      "renewed": true,
+      "finding": "Guía europea sexta edición y DGS 011/2013 revisada el 18/07/2017 pp. 2 y 7. Cotejados control de hemorragia, paquetes y momento de TXA. Conservar las diferencias del perfil portugués sin extrapolar ni reemplazar por ATLS.",
       "consulted": [
-        "https://link.springer.com/article/10.1186/s13054-023-04327-7"
+        "https://link.springer.com/article/10.1186/s13054-023-04327-7",
+        "https://www.dgs.pt/directrizes-da-dgs/normas-e-circulares-normativas/norma-n-0112013-de-30072013-jpg.aspx"
       ]
     },
     "tension-pneumothorax": {
@@ -704,7 +713,8 @@
       "consulted": [
         "https://www.who.int/publications/i/item/9789240062764/",
         "https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations",
-        "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-alerts-healthcare-professionals-about-risk-medication-errors-tranexamic-acid-injection-resulting"
+        "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-alerts-healthcare-professionals-about-risk-medication-errors-tranexamic-acid-injection-resulting",
+        "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2022-i6-Tranexamic-Acid-Spinal-Anesthesia.pdf#page=2"
       ]
     },
     "toxicology": {
@@ -726,13 +736,13 @@
       "previous_check": "2026-11-13",
       "previous_record": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
       "classification": "A",
-      "renewed": false,
-      "finding": "Delphi 2026 partes 1 y 2 identifica gobernanza y vigilancia. El PDF RCEM hallado corresponde a revisión anterior. Falta confirmar el anexo de dosis de 2022.",
+      "renewed": true,
+      "finding": "Delphi 2026 partes 1 y 2 para gobernanza y vigilancia. RCEM agosto 2022, tabla de adultos p. 33 y apartados de reversión para el anexo. Cotejo de propofol, ketamina, fentanilo y midazolam sin cambiar pautas ni extrapolar a pediatría.",
       "consulted": [
         "https://www.acmt.net/wp-content/uploads/2026/08/Part-1-Unscheduled-Procedural-Sedation.pdf#page=1",
         "https://www.acmt.net/wp-content/uploads/2026/08/Part-2-Unscheduled-Procedural-Sedation.pdf#page=1",
         "https://www.acmt.net/wp-content/uploads/2026/08/Part-2-Unscheduled-Procedural-Sedation.pdf#page=8",
-        "https://rcem.ac.uk/wp-content/uploads/2021/10/Pharmacological_Agents_for_Procedural_Sedation_and_Analgesia_October_2020_Revised_230421.pdf#page=7"
+        "https://rcem.ac.uk/wp-content/uploads/2022/08/RCEM_BPC_Procedural_Sedation_Final_Aug_22.pdf"
       ]
     }
   },

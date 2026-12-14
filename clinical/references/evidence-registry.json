@@ -104,7 +104,7 @@
       "primary_source": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
       "primary_source_url": "https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1496_8969.pdf",
       "stored_version": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "ESGE2021/capsule2022/ACG2023/ACG-CAG2022 reference comparison completed2026-11-13; drug-specific restart correction and low-certainty guideline divergence preserved. Owner explicitly confirms reversal/restart validated and reconciled and requests GREEN. No new antidote dose, bridging order, institution-specific signature or contract inferred.",
       "focused_review": {
@@ -123,6 +123,11 @@
         "basis": "Confirmación explícita del propietario",
         "independently_verified": false,
         "new_named_specialist_signature": false
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
       }
     },
     "acute-mesenteric-ischemia": {
@@ -252,7 +257,7 @@
       "primary_source": "UK National Suspected Cauda Equina Syndrome Pathway",
       "primary_source_url": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
       "stored_version": "GIRFT March 2026 pathway",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Emergency MRI timing, PVR limitation and non-delay referral rules cross-checked; prospective outcome validation remains pending.",
       "focused_review": {
@@ -260,6 +265,11 @@
         "outcome": "green",
         "report": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
       }
     },
     "acute-coronary-syndrome": {
@@ -584,7 +594,7 @@
       "priority": "high",
       "primary_source": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
       "stored_version": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Prior source comparison completed; owner explicitly confirms circuit and requests GREEN on2026-11-13. Existing doses retained. No new named obstetric/anesthesia/pharmacy signature or independent product/pump/stock audit inferred; verify exact products for each administration.",
       "primary_source_url": "https://www.acog.org/community/districts-and-sections/district-ii/programs-and-resources/safe-motherhood-initiative/severe-hypertension",
@@ -595,6 +605,11 @@
         "remaining_gate": "Circuit accepted by owner; patient-specific and product-specific checks remain in use, not an overdue evidence-review gate.",
         "report": "qa/OBSTETRIC_OWNER_CIRCUIT_GREEN_2026-11-13.json",
         "limitations": "Official ACOG current listing and primary bulletin abstract; ACOG-authored reproduced checklist; official NICE. ACOG direct full-page access402 not treated as read.; no new local professional signature, stock confirmation or prospective validation inferred."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
       }
     },
     "anticoagulation-reversal": {
@@ -736,7 +751,7 @@
       "priority": "high",
       "primary_source": "European trauma sixth edition2023; DGS011/2013 updated2017",
       "stored_version": "European trauma sixth edition2023; DGS011/2013 updated2017",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Core stored recommendations concordant with latest European trauma guideline located (sixth2023); DGS official listing remains updated18/07/2017. Owner confirms activation protocol and explicitly authorizes GREEN if current. No invented pack, response time or resource verification.",
       "primary_source_url": "https://link.springer.com/article/10.1186/s13054-023-04327-7",
@@ -747,6 +762,11 @@
         "remaining_gate": "No remaining bibliographic gate in the reviewed reference scope; individual product and patient safeguards apply.",
         "report": "qa/TRAUMA_OWNER_PROTOCOL_GREEN_2026-11-13.json",
         "limitations": "Primary European guideline and official DGS listing; no newer complete edition found in scoped search; no new local professional signature, stock confirmation or prospective validation inferred."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
       }
     },
     "anaphylaxis": {
@@ -1121,7 +1141,7 @@
       "priority": "high",
       "primary_source": "SfE acute hypocalcaemia emergency guidance; SfE acute hypercalcaemia emergency guidance; ERC special circumstances; RCUK adult tachyarrhythmia algorithm; ERC ALS; CIMA calcium gluconate69465; CIMA calcium chloride49072; CIMA magnesium sulfate heptahydrate89749; CIMA magnesium sulfate heptahydrate23622",
       "stored_version": "SfE2016/addendum2019; ERC2025; RCUK tachyarrhythmia V3 March2026; product-specific CIMA calcium/magnesium labels",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Owner requests GREEN for doses/equivalence/preparation/compatibility/monitoring. Product-specific hydrate/calcium content and magnesium indication/timing reconciled. Reviewed reference status, not verification of an unspecified locally dispensed product or maintenance infusion; no new Pharmacy signature.",
       "primary_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117371/",
@@ -1188,13 +1208,18 @@
           }
         ],
         "limitations": "Reference/source reconciliation and owner acceptance; product-specific bedside checks, existing19 blocked medication contracts and CLINICALLY_PENDING global remain distinct."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
       }
     },
     "abdominal-aortic-aneurysm": {
       "priority": "high",
       "primary_source": "European Society for Vascular Surgery abdominal aorto-iliac aneurysm guideline",
       "stored_version": "ESVS AAA guideline 2024",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Permissive hypotension, rapid vascular activation and definitive repair are central; POCUS confirms aneurysm but does not exclude rupture.",
       "primary_source_url": "https://www.sciencedirect.com/science/article/pii/S1078588423008894",
@@ -1203,13 +1228,18 @@
         "outcome": "green",
         "report": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
       }
     },
     "sedoanalgesia": {
       "priority": "high",
       "primary_source": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
       "stored_version": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "ACEP2026 parts1/2 compared in full accessible PDFs for the module scope; RCEM2022 remains dose source. Staffing differences, GLP1 risk, monitoring and recovery reconciled; credentialing/local policy remains required.",
       "focused_review": {
@@ -1218,7 +1248,12 @@
         "report": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
         "limitations": "Bibliographic/content reconciliation, not local clinical release, new human signature or prospective validation. See source-access details and differences in linked report."
       },
-      "primary_source_url": "https://www.acmt.net/wp-content/uploads/2026/08/Part-2-Unscheduled-Procedural-Sedation.pdf"
+      "primary_source_url": "https://www.acmt.net/wp-content/uploads/2026/08/Part-2-Unscheduled-Procedural-Sedation.pdf",
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
+      }
     },
     "diabetic-ketoacidosis-hhs": {
       "priority": "high",

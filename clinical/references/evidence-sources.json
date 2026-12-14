@@ -13,6 +13,25 @@
   },
   "sources": [
     {
+      "source_id": "src-02190950",
+      "title": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
+      "organization": "NICE",
+      "source_type": "other",
+      "url": "https://www.acog.org/community/districts-and-sections/district-ii/programs-and-resources/safe-motherhood-initiative/severe-hypertension",
+      "persistent_id": null,
+      "version": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
+      "publication_date": null,
+      "last_verified": "2026-12-13",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "obstetric-emergencies"
+      ]
+    },
+    {
       "source_id": "src-02d6e553",
       "title": "Surviving Sepsis Campaign pediatric 2026 + NICE NG254 2025",
       "organization": "NICE",
@@ -70,25 +89,6 @@
       ]
     },
     {
-      "source_id": "src-085c1c6a",
-      "title": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
-      "organization": "ACG",
-      "source_type": "other",
-      "url": "https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1496_8969.pdf",
-      "persistent_id": null,
-      "version": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
-      "publication_date": null,
-      "last_verified": "2026-11-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "lower-gi-bleeding"
-      ]
-    },
-    {
       "source_id": "src-0b1a0170",
       "title": "ERC/RCUK adult advanced life support",
       "organization": "ERC",
@@ -125,6 +125,25 @@
       "compound_identity": false,
       "modules": [
         "pancreatitis"
+      ]
+    },
+    {
+      "source_id": "src-0ec37d2a",
+      "title": "UK National Suspected Cauda Equina Syndrome Pathway",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
+      "persistent_id": null,
+      "version": "GIRFT March 2026 pathway",
+      "publication_date": null,
+      "last_verified": "2026-12-13",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "cauda-equina-conus-emergency"
       ]
     },
     {
@@ -353,6 +372,25 @@
       "compound_identity": false,
       "modules": [
         "potassium-emergencies"
+      ]
+    },
+    {
+      "source_id": "src-2f8b55e1",
+      "title": "European trauma sixth edition2023; DGS011/2013 updated2017",
+      "organization": null,
+      "source_type": "other",
+      "url": "https://link.springer.com/article/10.1186/s13054-023-04327-7",
+      "persistent_id": null,
+      "version": "European trauma sixth edition2023; DGS011/2013 updated2017",
+      "publication_date": null,
+      "last_verified": "2026-12-13",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "trauma-major-hemorrhage"
       ]
     },
     {
@@ -736,25 +774,6 @@
       ]
     },
     {
-      "source_id": "src-52bb9ac4",
-      "title": "European Society for Vascular Surgery abdominal aorto-iliac aneurysm guideline",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://www.sciencedirect.com/science/article/pii/S1078588423008894",
-      "persistent_id": null,
-      "version": "ESVS AAA guideline 2024",
-      "publication_date": null,
-      "last_verified": "2026-11-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "abdominal-aortic-aneurysm"
-      ]
-    },
-    {
       "source_id": "src-57035065",
       "title": "ACEP Ultrasound Guidelines: Emergency, Point-of-Care, and Clinical Ultrasound Guidelines in Medicine",
       "organization": "ACEP",
@@ -869,25 +888,6 @@
       ]
     },
     {
-      "source_id": "src-5d95c486",
-      "title": "European trauma sixth edition2023; DGS011/2013 updated2017",
-      "organization": null,
-      "source_type": "other",
-      "url": "https://link.springer.com/article/10.1186/s13054-023-04327-7",
-      "persistent_id": null,
-      "version": "European trauma sixth edition2023; DGS011/2013 updated2017",
-      "publication_date": null,
-      "last_verified": "2026-11-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "trauma-major-hemorrhage"
-      ]
-    },
-    {
       "source_id": "src-61631230",
       "title": "S3 epidermal necrolysis2024; Japanese2025 supplement; international adult DRESS consensus",
       "organization": null,
@@ -980,6 +980,25 @@
       "compound_identity": false,
       "modules": [
         "acute-coronary-syndrome"
+      ]
+    },
+    {
+      "source_id": "src-6a3bff57",
+      "title": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
+      "organization": "ACEP",
+      "source_type": "consensus",
+      "url": "https://www.acmt.net/wp-content/uploads/2026/08/Part-2-Unscheduled-Procedural-Sedation.pdf",
+      "persistent_id": null,
+      "version": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
+      "publication_date": null,
+      "last_verified": "2026-12-13",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "sedoanalgesia"
       ]
     },
     {
@@ -1116,22 +1135,22 @@
       ]
     },
     {
-      "source_id": "src-802e7b78",
-      "title": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
-      "organization": "ACEP",
-      "source_type": "consensus",
-      "url": "https://www.acmt.net/wp-content/uploads/2026/08/Part-2-Unscheduled-Procedural-Sedation.pdf",
+      "source_id": "src-7f10c4cf",
+      "title": "SfE acute hypocalcaemia emergency guidance; SfE acute hypercalcaemia emergency guidance; ERC special circumstances; RCUK adult tachyarrhythmia algorithm; ERC ALS; CIMA calcium gluconate69465; CIMA calcium chloride49072; CIMA magnesium sulfate heptahydrate89749; CIMA magnesium sulfate heptahydrate23622",
+      "organization": "ERC",
+      "source_type": "guideline",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117371/",
       "persistent_id": null,
-      "version": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
+      "version": "SfE2016/addendum2019; ERC2025; RCUK tachyarrhythmia V3 March2026; product-specific CIMA calcium/magnesium labels",
       "publication_date": null,
-      "last_verified": "2026-11-13",
+      "last_verified": "2026-12-13",
       "language": null,
       "jurisdiction": null,
       "license_status": "unknown",
       "provenance": "legacy_evidence_registry",
       "compound_identity": true,
       "modules": [
-        "sedoanalgesia"
+        "calcium-magnesium-emergencies"
       ]
     },
     {
@@ -1227,6 +1246,25 @@
       "compound_identity": true,
       "modules": [
         "altered-consciousness"
+      ]
+    },
+    {
+      "source_id": "src-8c2afe63",
+      "title": "European Society for Vascular Surgery abdominal aorto-iliac aneurysm guideline",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1078588423008894",
+      "persistent_id": null,
+      "version": "ESVS AAA guideline 2024",
+      "publication_date": null,
+      "last_verified": "2026-12-13",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "abdominal-aortic-aneurysm"
       ]
     },
     {
@@ -1934,25 +1972,6 @@
       "compound_identity": false,
       "modules": [
         "headache-sah"
-      ]
-    },
-    {
-      "source_id": "src-aee07f6f",
-      "title": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
-      "organization": "NICE",
-      "source_type": "other",
-      "url": "https://www.acog.org/community/districts-and-sections/district-ii/programs-and-resources/safe-motherhood-initiative/severe-hypertension",
-      "persistent_id": null,
-      "version": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
-      "publication_date": null,
-      "last_verified": "2026-11-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "obstetric-emergencies"
       ]
     },
     {
@@ -3374,25 +3393,6 @@
       ]
     },
     {
-      "source_id": "src-f1fd7fb0",
-      "title": "SfE acute hypocalcaemia emergency guidance; SfE acute hypercalcaemia emergency guidance; ERC special circumstances; RCUK adult tachyarrhythmia algorithm; ERC ALS; CIMA calcium gluconate69465; CIMA calcium chloride49072; CIMA magnesium sulfate heptahydrate89749; CIMA magnesium sulfate heptahydrate23622",
-      "organization": "ERC",
-      "source_type": "guideline",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117371/",
-      "persistent_id": null,
-      "version": "SfE2016/addendum2019; ERC2025; RCUK tachyarrhythmia V3 March2026; product-specific CIMA calcium/magnesium labels",
-      "publication_date": null,
-      "last_verified": "2026-11-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "calcium-magnesium-emergencies"
-      ]
-    },
-    {
       "source_id": "src-f3a004e0",
       "title": "ATS noninvasive respiratory support guideline; ERS/ATS NIV guideline; BTS/ICS acute hypercapnic respiratory failure guideline; NHS GGC NIV protocol in COPD",
       "organization": "ERS",
@@ -3450,6 +3450,25 @@
       ]
     },
     {
+      "source_id": "src-f6ed4445",
+      "title": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
+      "organization": "ACG",
+      "source_type": "other",
+      "url": "https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1496_8969.pdf",
+      "persistent_id": null,
+      "version": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
+      "publication_date": null,
+      "last_verified": "2026-12-13",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "lower-gi-bleeding"
+      ]
+    },
+    {
       "source_id": "src-f88faae5",
       "title": "AAST Critical Care Committee Clinical Consensus Document on Rhabdomyolysis",
       "organization": null,
@@ -3485,25 +3504,6 @@
       "compound_identity": true,
       "modules": [
         "myxedema-coma"
-      ]
-    },
-    {
-      "source_id": "src-fd531205",
-      "title": "UK National Suspected Cauda Equina Syndrome Pathway",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
-      "persistent_id": null,
-      "version": "GIRFT March 2026 pathway",
-      "publication_date": null,
-      "last_verified": "2026-11-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "cauda-equina-conus-emergency"
       ]
     },
     {
@@ -4915,7 +4915,7 @@
     ],
     "lower-gi-bleeding": [
       {
-        "source_id": "src-085c1c6a",
+        "source_id": "src-f6ed4445",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5004,7 +5004,7 @@
     ],
     "cauda-equina-conus-emergency": [
       {
-        "source_id": "src-fd531205",
+        "source_id": "src-0ec37d2a",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5224,7 +5224,7 @@
     ],
     "obstetric-emergencies": [
       {
-        "source_id": "src-aee07f6f",
+        "source_id": "src-02190950",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5286,7 +5286,7 @@
     ],
     "trauma-major-hemorrhage": [
       {
-        "source_id": "src-5d95c486",
+        "source_id": "src-2f8b55e1",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5431,21 +5431,21 @@
     ],
     "calcium-magnesium-emergencies": [
       {
-        "source_id": "src-f1fd7fb0",
+        "source_id": "src-7f10c4cf",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "abdominal-aortic-aneurysm": [
       {
-        "source_id": "src-52bb9ac4",
+        "source_id": "src-8c2afe63",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "sedoanalgesia": [
       {
-        "source_id": "src-802e7b78",
+        "source_id": "src-6a3bff57",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
