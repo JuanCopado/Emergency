@@ -3,8 +3,11 @@
 @import './tokens/contract.css';
 @import './themes/minimal.css';
 @import './themes/dense.css';
+@import './themes/pulso.css';
 @import './components/base.css';
 @import './components/shell.css';
 @import './components/states.css';
 @import './compositions/home.css';
 @import './compositions/note.css';
+@import './compositions/home-pulso.css';
+@import './compositions/note-pulso.css';

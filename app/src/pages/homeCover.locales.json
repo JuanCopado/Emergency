@@ -29,7 +29,8 @@
       "Analítica, gasometría, ECG e imagen"
     ],
     "acuteByIndication": "Farmacología aguda por indicación",
-    "adultPlans": "Planes del adulto · simulación"
+    "adultPlans": "Planes del adulto · simulación",
+    "agentsMotto": "El médico decide. Los agentes preparan."
   },
   "en": {
     "noteHint": "Paste, structure, review",
@@ -61,7 +62,8 @@
       "Labs, blood gas, ECG and imaging"
     ],
     "acuteByIndication": "Acute pharmacology by indication",
-    "adultPlans": "Adult plans · simulation"
+    "adultPlans": "Adult plans · simulation",
+    "agentsMotto": "The physician decides. The agents prepare."
   },
   "pt": {
     "noteHint": "Cole, organize, reveja",
@@ -93,7 +95,8 @@
       "Análises, gasometria, ECG e imagem"
     ],
     "acuteByIndication": "Farmacologia aguda por indicação",
-    "adultPlans": "Planos do adulto · simulação"
+    "adultPlans": "Planos do adulto · simulação",
+    "agentsMotto": "O médico decide. Os agentes preparam."
   },
   "zh": {
     "noteHint": "粘贴、整理、复核",
@@ -125,6 +128,7 @@
       "化验、血气、心电图与影像"
     ],
     "acuteByIndication": "按适应证的急性药理",
-    "adultPlans": "成人诊疗方案 · 模拟"
+    "adultPlans": "成人诊疗方案 · 模拟",
+    "agentsMotto": "医生决策，智能体准备。"
   }
 }

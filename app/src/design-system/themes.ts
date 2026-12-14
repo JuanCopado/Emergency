@@ -23,6 +23,7 @@ export const THEMES = [
   { id: 'classic', managed: false },
   { id: 'minimal', managed: true },
   { id: 'dense', managed: true },
+  { id: 'pulso', managed: true, homeCover: 'pulso' },
 ] as const satisfies readonly ThemeDef[];
 
 export type ThemeId = (typeof THEMES)[number]['id'];

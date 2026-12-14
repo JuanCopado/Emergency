@@ -12,6 +12,7 @@ import './clinical-minimal.css';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
 import { QuickAccess } from '../components/QuickAccess';
 import { useTheme } from '../design-system/themes';
+import { HomeCover } from '../design-system/compositions/HomeCover';
 
 const GROUP_ICON: Record<string, IconName> = { vasoactive: 'heart', sedation: 'moon' };
 
@@ -153,6 +154,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <HomeCover theme={theme} motto={cover.agentsMotto} labels={[t('home.openCalculator'), t('nav.clinicalNote'), t('nav.drugs'), t('home.scores'), t('home.guides'), t('home.procedures')]} />
 
       <section aria-labelledby="flow-title" data-testid="shift-flow" className="ux-flow-block">
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
