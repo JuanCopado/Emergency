@@ -328,9 +328,18 @@ describe('IMP-12 · circuito sintético',()=>{
         change('Diuresis para esta presentación','postoperative-oliguria');
         expect(ui.getByLabelText(choice.confirm)).toBeDisabled();
         change('Diuresis para esta presentación','verified');
+        const review='Otras contraindicaciones de Braun';
+        expect(ui.getByLabelText(choice.confirm)).toBeDisabled();
+        change(review,'acidosis');
+        expect(ui.getByLabelText(choice.confirm)).toBeDisabled();
+        change(review,'excluded');
         expect(ui.getByLabelText(choice.confirm)).toBeEnabled();
         fireEvent.click(ui.getByLabelText(choice.confirm));
+        change(review,'sparing');
+        expect(ui.getByLabelText(choice.confirm)).not.toBeChecked();
+        expect(ui.getByLabelText(choice.confirm)).toBeDisabled();
         change('Producto y jurisdicción de KCl IV','es-61371');
+        expect(ui.queryByLabelText(review)).toBeNull();
         expect(ui.getByLabelText(choice.confirm)).not.toBeChecked();
         expect(ui.getByLabelText('Revisión renal del producto')).toHaveValue('');
         expect(ui.getByLabelText('Diuresis para esta presentación')).toHaveValue('');

@@ -1,3 +1,4 @@
+import {getCanonicalGuide} from '../clinical-guides/canonical';
 import {describe,expect,it} from 'vitest';
 import {applicability,reviewProjection} from './actionReview';
 import type {EpisodePlanFacts} from './episodePlanFacts';
@@ -239,8 +240,17 @@ it.each(guideBranches('potassium-emergencies'))('rescate renal condicionado · $
 describe('KCl IV · producto y revisión renal independientes de la interfaz',()=>{
   const b=options.find(o=>o.id==='hypo-iv')!;
   const sample={value:'2,4',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
-  const build=(kclProduct:string,kclRenal:string,kclDiuresis='',kclReviewedProduct=kclProduct)=>buildGuideCase(b.key,b.id,confirm(b.checks),adult,sample,
-    {option:'pump',confirmed:true,kclProduct,kclRenal,kclDiuresis,kclReviewedProduct});
+  const build=(kclProduct:string,kclRenal:string,kclDiuresis='',kclReviewedProduct=kclProduct,braunReview='')=>buildGuideCase(b.key,b.id,confirm(b.checks),adult,sample,
+    {option:'pump',confirmed:true,kclProduct,kclRenal,kclDiuresis,kclReviewedProduct,braunReview});
+  it('O1 · Braun no hereda la revisión renal como comprobación del resto de la ficha',()=>{
+    for(const answer of ['','unknown','true','__proto__'])expectHeld(build('es-60354','clear','verified','es-60354',answer));
+    for(const answer of ['allergy','adrenal','hyperkalemia','digitalis-block','shock','acidosis','sparing']){
+      const blocked=build('es-60354','clear','verified','es-60354',answer);
+      expectHeld(blocked);
+      expect(blocked.blocks.some(x=>x.exclusion==='CONTRAINDICADO')).toBe(true);
+      expect(blocked.actions.some(a=>a.id.endsWith('-option'))).toBe(false);
+    }
+  });
   it.each(['','desconocido','__proto__','local','uk-60354','es-61371-otro'])('bloquea producto no verificado %s',id=>expectHeld(build(id,'clear','verified')));
   it.each(['es-60354','es-61371'])('%s · no confundir ajuste y contraindicación',id=>{
     for(const status of ['','hold','true','unknown']){
@@ -262,7 +272,7 @@ describe('KCl IV · producto y revisión renal independientes de la interfaz',()
       expect(held.blocks.some(block=>block.exclusion==='CONTRAINDICADO'&&block.targets.includes(b.key+'-'+b.id+'-option'))).toBe(id==='es-60354');
       expect(held.actions).toMatchObject([{status:'PENDIENTE DE DATOS'}]);
     }
-    const valid=build(id,'clear','verified');
+    const valid=build(id,'clear','verified',id,id==='es-60354'?'excluded':'');
     expect(valid.missing).toEqual([]);
     expect(valid.lines).toEqual([]);
     const action=valid.actions.find(a=>a.id.endsWith('-option'))!;
@@ -290,4 +300,13 @@ it.each([
     const check=branch.checks.find(c=>c.includes('parada traumática'))!;
     expectHeld(buildGuideCase(branch.key,id,{...confirm(branch.checks),[check]:'no'},adult));
   }
+});
+
+it.each([
+  ['potassium-emergencies','guidelines.ukkidney.org','18.1–18.3','19.6','dialysis'],
+  ['cns-infection','NBK614844','A.1','A.2.4','B.2.1','PCR'],
+  ['upper-gi-bleeding','PMC11090185','Baveno VII','6.20','intermediate care'],
+])('F1 · %s conserva localizadores y criterio en la guía canónica',(id,...terms)=>{
+  const body=getCanonicalGuide(id)!.body;
+  for(const term of terms)expect(body).toContain(term);
 });

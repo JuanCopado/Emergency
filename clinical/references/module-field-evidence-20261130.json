@@ -6,8 +6,8 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 82,
-  "dose_statements": 384,
-  "cited": 62,
+  "dose_statements": 385,
+  "cited": 63,
   "pending_fields": 322,
   "by_support": {
    "all_cited_in_bullet": 2,
@@ -281,9 +281,9 @@
    "module_id": "potassium-emergencies",
    "registry_primary_source": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7",
    "registry_status": "green",
-   "bullets": 5,
-   "dose_statements": 4,
-   "cited": 0,
+   "bullets": 6,
+   "dose_statements": 5,
+   "cited": 1,
    "pending_evidence_fields": [
     "For hyperkalemic ECG toxicity outside cardiac arrest, give calcium gluconate 10% 30 mL IV over 10 minutes; in cardiac arrest/peri-arrest, give calcium chloride 10% 10 mL IV over 5 minutes. Reassess the ECG and repeat cal",
     "For severe hyperkalemia (K at least 6.5 mmol/L), use the UKKA July 2026 hospital algorithm: soluble insulin 10 units IV plus glucose 25 g by infusion over 15--30 minutes; consider the same regimen for K 6.0--6.4 accordin",
@@ -1095,7 +1095,7 @@
    "module_id": "cns-infection",
    "registry_primary_source": "WHO guidelines on meningitis diagnosis, treatment and care plus encephalitis guidance",
    "registry_status": "green",
-   "bullets": 7,
+   "bullets": 8,
    "dose_statements": 0,
    "cited": 0,
    "pending_evidence_fields": [],
@@ -1154,7 +1154,7 @@
    "module_id": "upper-gi-bleeding",
    "registry_primary_source": "ESGE peptic ulcer2026; Baveno VIII2026 focused bleeding update; ACG-CAG2022 antithrombotics",
    "registry_status": "green",
-   "bullets": 11,
+   "bullets": 12,
    "dose_statements": 6,
    "cited": 4,
    "pending_evidence_fields": [

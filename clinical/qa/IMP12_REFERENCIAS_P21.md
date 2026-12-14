@@ -77,3 +77,11 @@ UK Kidney Association, Management of Hyperkalaemia in Adults, julio de 2026, [§
 - HDA. Baveno VII §§6.5–6.9, revisión de duración y profilaxis por separado. Sin selección automática.
 - Taponamiento. ESC, Equipment, Patient preparation y Post-procedure, junto con PROC-CV-006. Separar recursos, trayecto, parada de seguridad y comprobación posterior. Sin volumen universal.
 - Neumotórax. [ERC 2025 p. 32](https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf#page=32) y [BTS, procedimientos pleurales](https://www.brit-thoracic.org.uk/document-library/clinical-statements/pleural-procedures/clinical-statement-on-pleural-procedures). No aplicar una propuesta unilateral en parada traumática. El control posterior previsto no demuestra una intervención realizada.
+
+## PR267 · O1 y F1 · 14/12/2026
+
+- [Braun ES 60354 §4.3](https://cima.aemps.es/cima/dochtml/ft/60354). Las siete contraindicaciones restantes se revisan además de función renal y diuresis. Una presente excluye la presentación. La incertidumbre retiene la propuesta. La conjunción de digitálicos con bloqueo grave o completo y la condición de shock se conservan. Sin extrapolar a Meinsol.
+- [UKKA 2026 §§18.1–18.3 y 19.6](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) · renal-metabolic, potassium-emergencies. Hemodiálisis urgente, toxicidad eléctrica, demora de diálisis y decisión especializada de sustitución renal.
+- [OMS 2025 A.1, A.2.4 y B.2.1](https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/) · neurologic, cns-infection. Reevaluación tras diferir la punción y PCR complementaria al cultivo, sin demorar terapia.
+- [Baveno VII §6.20](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) · trauma-surgical, upper-gi-bleeding. Cuidados intensivos o intermedios para hemorragia varicosa aguda. Sin extensión a la rama péptica.
+- Se conservan los idiomas ya disponibles por guía, con bloques nuevos en estado machine_draft_unreviewed. El cotejo de localizadores, unidades y ramas no certifica equivalencia clínica.

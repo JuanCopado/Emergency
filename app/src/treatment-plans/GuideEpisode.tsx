@@ -1,5 +1,5 @@
 import {guideLabels} from './guideLabels';
-import {checkKclReview,kclProducts} from './kclReview';
+import {braunContraindications,checkKclReview,kclProducts} from './kclReview';
 import {guideChoices,isVaricealFocus} from './guideInterventions';
 import {compareSample} from './guidePotassium';
 import {Link} from 'react-router-dom';
@@ -89,7 +89,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const considered=Object.fromEntries(Object.entries(fields)
     .filter(([field,value])=>field.startsWith('reason:')&&value!=='')
     .map(([field,value])=>[field.slice(7),String(value)]));
-  const selection={kclReviewedProduct:String(fields.kclReviewedProduct??''),kclDiuresis:String(fields.kclDiuresis??''),
+  const selection={braunReview:String(fields.braunReview??''),kclReviewedProduct:String(fields.kclReviewedProduct??''),kclDiuresis:String(fields.kclDiuresis??''),
     kclProduct:String(fields.kclProduct??''),kclRenal:String(fields.kclRenal??''),considered,focus:String(fields.focus??''),focusConfirmed:fields.focusReviewed===true,
     option:String(fields.option??''),confirmed:fields.optionReviewed===true,
     side:String(fields.side??''),site:String(fields.site??''),device:String(fields.device??'')};
@@ -98,6 +98,8 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
     ...Object.fromEntries(Object.entries(fields).filter(([k,v])=>k.startsWith('reason:')&&v===contraindicated)),
     ...(field==='kclRenal'?{kclProduct:selection.kclProduct}:{}),
     ...(field==='kclDiuresis'?{kclProduct:selection.kclProduct,kclRenal:selection.kclRenal,kclReviewedProduct:selection.kclProduct}:{}),
+    ...(field==='braunReview'?{kclProduct:selection.kclProduct,kclRenal:selection.kclRenal,
+      kclDiuresis:selection.kclDiuresis,kclReviewedProduct:selection.kclReviewedProduct}:{}),
     option:selection.option,focus:selection.focus,side:selection.side,site:selection.site,device:selection.device,[field]:value});
   const plan=buildGuideCase(id,selected?.id??'',answers,episode,sample,selection);
   const blocks=episodeActionBlocks(episode,[...plan.lines]);
@@ -196,6 +198,14 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
                 <option value="verified">Diuresis garantizada y monitorizada, sin oliguria postoperatoria</option>
               </select>
             </label>
+            {selection.kclProduct==='es-60354'&&<label className="block">Otras contraindicaciones de Braun
+              <select className="input" value={selection.braunReview} disabled={selection.kclDiuresis!=='verified'||selection.kclRenal!=='clear'}
+                onChange={e=>reviseSelection('braunReview',e.target.value)}>
+                <option value="">Revisión pendiente o información insuficiente</option>
+                {braunContraindications.map(([key,label])=><option key={key} value={key}>{label}</option>)}
+                <option value="excluded">He descartado todas las demás contraindicaciones de la ficha 60354</option>
+              </select>
+            </label>}
           </>}
           <label className="block"><input type="checkbox" disabled={picked.id==='pump'&&!!renal.issue} data-confirm-option checked={fields[reviewField]===true}
             onChange={e=>write({...fields,[reviewField]:e.target.checked,safety:false})}/> {picked.confirm}</label>

@@ -315,7 +315,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     if(selection.confirmed!==true)hold('option','Confirmar indicación y exclusiones de la alternativa elegida.');
     if(!issue&&selection.confirmed===true){
       actions.push({id:id+'-option',title:'Propuesta parcial · '+choice.label,
-        status:'CONDICIONAL',source:product?.source||citation,detail:(product?product.name+' · Revisión simulada de esta presentación · función renal conservada sin ajuste, diuresis garantizada y monitorizada, sin oliguria postoperatoria. '+product.warning+'\n':'')+choice.detail+'\nCriterio confirmado en simulación · '+choice.confirm});
+        status:'CONDICIONAL',source:product?.source||citation,detail:(product?product.name+' · Revisión simulada de esta presentación · función renal conservada sin ajuste, diuresis garantizada y monitorizada, sin oliguria postoperatoria. '+(product.id==='es-60354'?'Demás contraindicaciones de Braun descartadas en simulación. ':'')+product.warning+'\n':'')+choice.detail+'\nCriterio confirmado en simulación · '+choice.confirm});
       if(choice.line)lines.push({...choice.line,id:'guide-'+choice.id,sources:[citation]});
     }
   }

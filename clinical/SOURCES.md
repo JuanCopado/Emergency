@@ -1,3 +1,5 @@
+14/12/2026 Bogotá · [IMP-12 PR267 · O1 y F1](qa/IMP12_REFERENCIAS_P21.md). Braun ES 60354 §4.3 y trazabilidad de potassium-emergencies (UKKA 2026 §§18.1–18.3, 19.6), cns-infection (OMS 2025 A.1, A.2.4, B.2.1) y upper-gi-bleeding (Baveno VII §6.20). Borradores pendientes de revisión. Sin cambio de vigencia, dosis ni autorización. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 14/12/2026 Bogotá · IMP-12 PR267 · cns-infection. Conciliación de [B.2.2](qa/C50_DECISION_CNS_LISTERIA_BETALACTAM_20261214.json) y [C.4](qa/C50_DECISION_CNS_HEARING_20261214.json) con R4. Sin automatizar por edad ni modificar vigencia o dosis. ES/PT pendientes de revisión. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 14/12/2026 Bogotá · [IMP-12 R4](qa/IMP12_REFERENCIAS_P21.md) · cns-infection, OMS 2025 B.2.2 y C.4. Canon EN, borradores ES/PT y seguimiento audiológico en las dos ramas de meningitis. Sin selección automática, cambios de vigencia ni liberación clínica.
