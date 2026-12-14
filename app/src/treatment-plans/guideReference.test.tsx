@@ -51,6 +51,7 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
       expect(branch).toHaveTextContent('la aplicación no la selecciona');
       expect(branch).not.toHaveTextContent(/asegurar cobertura adicional|Considerar cobertura adicional de Listeria/);
       // D-SNC authorizes the separate Spanish product profile only, not the WHO algorithm.
+      expect(branch).toHaveTextContent('la propuesta individual de Noridem queda retenida');
       const general=branch!.cloneNode(true) as HTMLElement;
       const manual=general.querySelector('[data-profile-ref="listeria"]')!;
       expect(manual).toHaveTextContent('consulta sin selección');

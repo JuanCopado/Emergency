@@ -1,4 +1,4 @@
-import {noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {needsBetaLactamReview,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {checkPeripheralKcl,checkKclReview} from './kclReview';
 import {choiceIssue,guideChoices,isVaricealFocus,type Selection} from './guideInterventions';
 import {checkGuideSample,compareSample,type Sample} from './guidePotassium';
@@ -329,7 +329,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   if(contextual&&selection.moderate!==true)hold('*','Confirmar por separado la indicación contextual de redistribución en hiperpotasemia moderada.');
   if(profile?.id==='aorta-labetalol'&&/\b(?:esmolol|brevibloc)(?=\b|\d)/iu.test(episode.meds.normalize('NFKC')))
     hold('*','Conciliar esmolol antes de proponer Trandate. No combinar.');
-  if((selection.listeria||profile?.id==='normon-meningitis')&&/(?:^|[^\p{L}\p{M}])(?:(?:beta|\u03b2)[\s\p{Pd}]*lact|penicil|ampicil|amoxicil|cefalospor|cephalospor|ceftriax|cefotax|noridem|carbapen|meropen|aztreonam|piperacil|cloxacil)/iu.test(episode.allergies.normalize('NFD').replace(/\p{M}/gu,'')))
+  if((selection.listeria||profile?.id==='normon-meningitis')&&needsBetaLactamReview(episode.allergies))
     hold('*','Conciliar alergia a betalactámicos con infecciosas antes de proponer esta cobertura.');
   const amp=selection.listeria?noridem(episode,selection):undefined;
   if(amp?.issue)hold('*',amp.issue);

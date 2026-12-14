@@ -416,14 +416,33 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{regimen:'trandate-infusion',reviewedRegimen:'trandate-infusion'}));
     expect(simulate(cases.find(c=>c.id==='aorta-esmolol')!).lines).toEqual([]);
   });
+  it.each(['Augmentin','Augmentine 875','Clamoxyl','cefuroxima','cefazolina','ceftazidima','cefepima','cephalexin','PNC'])(
+    'S-1 · retiene base y cobertura adicional ante %s',allergy=>{
+      for(const row of cases.filter(c=>c.id==='normon-meningitis')){
+        for(const selection of [{},{listeria:true,ampBase:'12',ampCount:'4'}]){
+          const plan=simulate(row,selection,'70','85','6','47',allergy);
+          expect(plan.missing.join(' ')).toContain('Conciliar alergia');
+          expectHeld(plan);
+        }
+      }
+    });
+  it.each(['Látex','PNCextra','Doxiciclina · cefalea'])('S-1 · sin bloqueo de clase por %s',allergy=>{
+    const row=cases.find(c=>c.id==='normon-meningitis')!;
+    expect(simulate(row,{listeria:true,ampBase:'12',ampCount:'4'},'70','85','6','47',allergy).missing).toEqual([]);
+  });
+  it.each(['20','25','30'])('S-2 · retener ajuste ambiguo a ClCr %s',cl=>{
+    const row=cases.find(c=>c.id==='normon-meningitis')!;
+    expectHeld(simulate(row,{listeria:true,ampBase:'12',ampCount:'4',ampDaily:'8'},'70',cl));
+    expect(simulate(row,{},'70',cl).missing).toEqual([]);
+  });
   it('D-SNC · solo dosis transcritas compatibles con base, ClCr y límites',()=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;
     const selection={listeria:true,ampBase:'12',ampCount:'4'};
-    for(const [cl,ampBase,ampCount,ampDaily] of [['31','8','3',''],['85','16','4',''],['30','12','4','8'],['20','9','3','6'],['19','9','3','3'],['10','9','3','3']]){
+    for(const [cl,ampBase,ampCount,ampDaily] of [['31','8','3',''],['85','16','4',''],['19','9','3','3'],['10','9','3','3']]){
       const plan=simulate(row,{listeria:true,ampBase,ampCount,ampDaily},'70',cl);
       expect(plan.lines.find(l=>l.name==='Ampicilina Noridem')).toMatchObject({dose:(ampDaily||ampBase)+' g/día',sources:expect.arrayContaining(['97cbd2d339f072'])});
     }
-    for(const [cl,ampBase,ampCount,ampDaily] of [['','9','3',''],['31','7','3',''],['31','17','4',''],['31','12','2',''],['31','12','5',''],['31','12','4','8'],['30','12','4',''],['20','12','3','9'],['19','12','3','4'],['19','9','4','3'],['9','9','3','3']])
+    for(const [cl,ampBase,ampCount,ampDaily] of [['30','12','4','8'],['20','9','3','6'],['','9','3',''],['31','7','3',''],['31','17','4',''],['31','12','2',''],['31','12','5',''],['31','12','4','8'],['30','12','4',''],['20','12','3','9'],['19','12','3','4'],['19','9','4','3'],['9','9','3','3']])
       expectHeld(simulate(row,{listeria:true,ampBase,ampCount,ampDaily},'70',cl));
     expectHeld(simulate(row,{...selection,regimen:'',reviewedRegimen:''}));
     expectHeld(simulate(row,selection,'70','85','6','47','Anafilaxia a betalactámicos'));
