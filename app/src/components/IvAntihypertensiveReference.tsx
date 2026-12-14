@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useId, useState } from 'react';
 import reference from '../clinical-guides/iv-antihypertensive-reference.json';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -85,7 +86,49 @@ function ReferenceSelector() {
   );
 }
 
+const respiratoryLabels = {
+  es: {
+    check: 'La ausencia de broncoespasmo activo no garantiza que pueda usarse labetalol. Consulte la ficha del producto exacto.',
+    onesource: 'Contraindicado en asma bronquial. Evitar si hay antecedentes de obstrucción de las vías respiratorias.',
+    hikma: 'Contraindicado en asma bronquial o enfermedad obstructiva de las vías respiratorias.',
+    trandate: 'No usar en caso de asma o antecedentes de obstrucción de las vías respiratorias.',
+  },
+  pt: {
+    check: 'A ausência de broncospasmo ativo não garante que o labetalol possa ser utilizado. Consulte a informação do produto específico.',
+    onesource: 'Contraindicado na asma brônquica. Evitar em caso de antecedentes de obstrução das vias respiratórias.',
+    hikma: 'Contraindicado na asma brônquica ou doença obstrutiva das vias respiratórias.',
+    trandate: 'Não utilizar em caso de asma ou antecedentes de obstrução das vias respiratórias.',
+  },
+  en: {
+    check: 'Absence of active bronchospasm does not establish eligibility. Check the exact product label.',
+    onesource: 'Contraindicated in bronchial asthma. Avoid use with a history of obstructive airway disease.',
+    hikma: 'Contraindicated in bronchial asthma or obstructive airway disease.',
+    trandate: 'Do not use in patients with asthma or a history of airway obstruction.',
+  },
+} as const;
+
+function LabetalolLabelNotice() {
+  const { i18n } = useTranslation();
+  const language = i18n.resolvedLanguage?.split('-')[0];
+  const lang = language === 'es' || language === 'pt' ? language : 'en';
+  const copy = respiratoryLabels[lang];
+  return (
+    <aside lang={lang} aria-label="Labetalol IV" className="mt-5 space-y-2 rounded-xl border border-warn bg-warn-bg p-4 text-sm">
+      <p><strong>Labetalol IV</strong> · {copy.check}</p>
+      <ul className="list-disc space-y-1 pl-5">
+        <li><a className="underline" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6cb2c117-584c-4440-acfb-e4b1af4dc509" target="_blank" rel="noreferrer">US · DailyMed · Onesource</a> — {copy.onesource}</li>
+        <li><a className="underline" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=99a715a0-4579-410c-b102-7ef6fab8db55" target="_blank" rel="noreferrer">US · DailyMed · Hikma §4</a> — {copy.hikma}</li>
+        <li><a className="underline" href="https://cima.aemps.es/cima/dochtml/ft/55318/FT_55318.html" target="_blank" rel="noreferrer">ES · CIMA · Trandate 55318 §4.3</a> — {copy.trandate}</li>
+      </ul>
+    </aside>
+  );
+}
+
 /** Reference display only: no case inputs, dose fields, calculations or operational profiles. */
 export function IvAntihypertensiveReference({ moduleId }: { moduleId: string }) {
-  return moduleId === 'iv-antihypertensive-selection' ? <ReferenceSelector /> : null;
+  if (moduleId !== 'iv-antihypertensive-selection') return null;
+  return <>
+    <LabetalolLabelNotice />
+    <ReferenceSelector />
+  </>;
 }

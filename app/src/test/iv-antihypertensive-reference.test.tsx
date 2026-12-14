@@ -95,6 +95,35 @@ for (const base of ['/clinical', '/guides']) {
       expect(translated.querySelector('input, output, button')).toBeNull();
     });
 
+    it.each([
+      ['es', 'es', 'La ausencia de broncoespasmo activo', 'asma bronquial o enfermedad obstructiva', 'No usar en caso de asma'],
+      ['pt', 'pt', 'A ausência de broncospasmo ativo', 'asma brônquica ou doença obstrutiva', 'Não utilizar em caso de asma'],
+      ['en', 'en', 'Absence of active bronchospasm', 'bronchial asthma or obstructive airway disease', 'Do not use in patients with asthma'],
+      ['zh', 'en', 'Absence of active bronchospasm', 'bronchial asthma or obstructive airway disease', 'Do not use in patients with asthma'],
+    ])('shows label-specific exclusions before selection and preserves the guard in %s', async (locale, lang, first, hikma, trandate) => {
+      const user = userEvent.setup();
+      await renderAt(`${base}/${moduleId}`, routes, locale);
+      const note = screen.getByRole('complementary', { name: 'Labetalol IV' });
+      expect(note).toBeVisible();
+      expect(note).toHaveAttribute('lang', lang);
+      expect(note).toHaveTextContent(first);
+      expect(note).toHaveTextContent(hikma);
+      expect(note).toHaveTextContent(trandate);
+      expect(within(note).getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([
+        'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6cb2c117-584c-4440-acfb-e4b1af4dc509',
+        'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=99a715a0-4579-410c-b102-7ef6fab8db55',
+        'https://cima.aemps.es/cima/dochtml/ft/55318/FT_55318.html',
+      ]);
+      const panel = screen.getByRole('region', { name: languages.find(([code]) => code === locale)![1] });
+      const [drug, country] = selectors(panel);
+      expect(drug).toHaveValue('');
+      expect(country).toHaveValue('');
+      await user.selectOptions(drug, 'labetalol');
+      expect(panel).toHaveTextContent('Bradycardia, AV block, bronchospasm, decompensated heart failure');
+      expect(country).toHaveValue('');
+      expect(note).toBeVisible();
+    });
+
     it('keeps the two US labetalol products distinct without identifying the original compound source', async () => {
       const user = userEvent.setup();
       await renderAt(`${base}/${moduleId}`, routes, 'en');
@@ -131,6 +160,7 @@ for (const base of ['/clinical', '/guides']) {
     it('is absent from an unrelated canonical module', async () => {
       await renderAt(`${base}/critical-valvular-disease`, routes, 'en');
       expect(screen.queryByRole('region', { name: languages[2][1] })).not.toBeInTheDocument();
+      expect(screen.queryByRole('complementary', { name: 'Labetalol IV' })).not.toBeInTheDocument();
     });
   });
 }
