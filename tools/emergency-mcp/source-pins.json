@@ -1,6 +1,6 @@
 {
   "schema": "emergency-mcp-source-pins-v1",
-  "source_commit": "f59bf873e1a0a2fdeaafe458c4d7798f2b7f2b53",
+  "source_commit": "79886716849283d77296b8ec81579f54799d0e07",
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
@@ -36,24 +36,24 @@
       "bytes_lf": 43359
     },
     "clinical/modules/neurologic.md": {
-      "sha256_lf": "0d21361b3dc822bd5fc5c18289d1334f38c24b32e104b914fa55192ee27adbcc",
-      "bytes_lf": 34066
+      "sha256_lf": "cd004f35f5cbf564974ed0ccda92558f4dbb2b612dcc13adf131a10fbeee1e5a",
+      "bytes_lf": 34390
     },
     "clinical/modules/procedures-pharmacology.md": {
       "sha256_lf": "600e37e3bf2780d9eaee225777fdeb8719bbbc2abee85909c2d17fdb8575ad95",
       "bytes_lf": 52549
     },
     "clinical/modules/renal-metabolic.md": {
-      "sha256_lf": "88c84090497243a8cdeaa58def8c4d1e5772e44a06a008b841e354483a2c5668",
-      "bytes_lf": 73373
+      "sha256_lf": "f331b75e9aa492035690c97971a43b5e3f1ab43263f4307c09010847212f6b81",
+      "bytes_lf": 74031
     },
     "clinical/modules/special-populations.md": {
       "sha256_lf": "92517093ec04965a264d8fc4560d1481be81c2a52082e61c1445ef744ed6b1d7",
       "bytes_lf": 146408
     },
     "clinical/modules/trauma-surgical.md": {
-      "sha256_lf": "0eb5059e3cc2d80a0fbe6caad2b93c9e9331a24cd8882af6552ca993bb5a3928",
-      "bytes_lf": 41388
+      "sha256_lf": "1950bc3a96b8236e5e4f4c93d2e6a72948b22c3366b4c12ac46b391507f74705",
+      "bytes_lf": 41531
     },
     "clinical/pharmacology/corticosteroids.json": {
       "sha256_lf": "48a87025fcf2484dd5c8b4d2d4a701ab107b2042671e4a031770faa6c2ffe499",
