@@ -416,6 +416,21 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{regimen:'trandate-infusion',reviewedRegimen:'trandate-infusion'}));
     expect(simulate(cases.find(c=>c.id==='aorta-esmolol')!).lines).toEqual([]);
   });
+  it.each(['PNCR','PNCR (anafilaxia)','P.N.CR. (anafilaxia)','Ibuprofeno pncr','P-N-CR'])(
+    'D-1b - conciliar %s solo en opciones afectadas',allergy=>{
+      const base=cases.filter(c=>c.id==='normon-meningitis');
+      const alternatives=cases.filter(c=>c.id==='severe-allergy'||c.id==='hikma-normal');
+      expect(base).toHaveLength(2);
+      expect(alternatives).toHaveLength(3);
+      for(const row of base){
+        for(const selection of [{},{listeria:true,ampBase:'12',ampCount:'4'}]){
+          const plan=simulate(row,selection,'70','90','6','47',allergy);
+          expect(plan.missing.join(' ')).toContain('Conciliar alergia');
+          expectHeld(plan);
+        }
+      }
+      for(const row of alternatives)expect(simulate(row,{},'70','90','6','47',allergy).missing).toEqual([]);
+    });
   it.each(['Augmentin','Augmentine 875','Clamoxyl','Zinnat','imipenem','cefuroxima','cefazolina','ceftazidima','cefepima','cephalexin','cefalexina','cefalotina','cefalosporinas','P.N.C. reacción','PNC.R.','p.n.c.r. y P.N.C.','cefalalgia y cefuroxima','PNC','P.N.C.','P. N. C.','p-n-c','Alergia P N C','P\u00b7N\u00b7C','P.N.C. (anafilaxia)',
     // D-1b: an isolated or qualified acronym remains ambiguous.
     'P.N.C.R.','Alergia P.N.C.R.','P.N.C.R. (anafilaxia)','P. N. C. R.','Ibuprofeno p.n.c.r. (anafilaxia)','Ibuprofeno p.n.c.r. y P.N.C.'])(
@@ -428,7 +443,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
         }
       }
     });
-  it.each(['Látex','PNCextra','P.N.Cextra','P. N. control','Plan P / N / C','Doxiciclina · cefalea','cefalalgia','cefaleia','Cephalgia','cefalorraquídeo','Ibuprofeno p.n.c.r.'])('S-1 · sin bloqueo de clase por %s',allergy=>{
+  it.each(['Látex','PNCextra','PNCRextra','  IBUPROFENO P.N.C.R.  ','P.N.Cextra','P. N. control','Plan P / N / C','Doxiciclina · cefalea','cefalalgia','cefaleia','Cephalgia','cefalorraquídeo','Ibuprofeno p.n.c.r.'])('S-1 · sin bloqueo de clase por %s',allergy=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;
     expect(simulate(row,{listeria:true,ampBase:'12',ampCount:'4'},'70','85','6','47',allergy).missing).toEqual([]);
   });
