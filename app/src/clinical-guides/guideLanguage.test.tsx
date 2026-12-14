@@ -131,17 +131,20 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
   const view = (id: string, lang: string) => render(<MemoryRouter><I18nextProvider i18n={i18n}><GuideReader guide={guide(id)} lang={lang} /></I18nextProvider></MemoryRouter>);
 
   it.each([
-    ['es', 'embarazo o inmunodepresión', 'evitar toda la clase', '4 semanas siguientes al alta'],
-    ['pt', 'gravidez ou imunodepressão', 'evitar toda a classe', '4 semanas seguintes à alta'],
+    ['es', 'embarazo, tratamiento inmunosupresor', 'evitar todos los betalactámicos', 'cuatro semanas siguientes al alta'],
+    ['pt', 'gravidez, terapêutica imunossupressora', 'evitar todos os betalactâmicos', 'quatro semanas seguintes à alta'],
   ])('R4 · %s keeps allergy, Listeria and follow-up together without selecting therapy', (lang, risk, allergy, hearing) => {
     view('cns-infection', lang);
     const box = screen.getByTestId('guide-locale-treatment');
     expect(box.dataset.coverage).toBe('pending');
     expect(box.closest('details')).toBeNull();
-    for (const text of ['>60', risk, allergy, hearing, 'B.2.2', 'C.4']) expect(box).toHaveTextContent(text);
+    for (const text of ['60', risk, allergy, hearing, 'B.2.2', 'C.4']) expect(box).toHaveTextContent(text);
     expect(box).toHaveTextContent(lang === 'es'
-      ? 'ampicilina o amoxicilina IV solo si se pueden usar betalactámicos'
-      : 'ampicilina ou amoxicilina IV apenas se for possível usar betalactâmicos');
+      ? 'añadir ampicilina o amoxicilina IV a la pauta empírica inicial'
+      : 'associar ampicilina ou amoxicilina IV ao esquema empírico inicial');
+    expect(box).toHaveTextContent(lang === 'es' ? 'recomendación fuerte, certeza muy baja' : 'recomendação forte, certeza muito baixa');
+    expect(box).toHaveTextContent(lang === 'es' ? 'alternativa activa frente a Listeria, sin inferirla' : 'alternativa ativa contra Listeria, sem a inferir');
+    expect(box.textContent).not.toMatch(/\d+(?:[.,]\d+)?\s?(?:g|mg)\b/);
     expect(box).not.toHaveTextContent('life-threatening reaction');
     expect(box.querySelector('input:checked')).toBeNull();
   });

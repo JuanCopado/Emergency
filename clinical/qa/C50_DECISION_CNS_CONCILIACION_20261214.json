@@ -1,0 +1,41 @@
+{
+ "scope": "cns-infection canonical text: single reconciled canon for PR267 (IMP-12) and PR270 (C50)",
+ "decided_on": "2026-12-14",
+ "decided_by": "Dr. Juan Copado Ceballos (owner)",
+ "question": "Reconcile the cns-infection canon of PR267 and PR270 into one text?",
+ "answer": "yes",
+ "inputs": {
+  "pr267_head": "a7f37a6eb209c765afe82a4a8ba7d360ebb50759",
+  "pr270_head": "c688c5ab (branch claude/c50-cns-listeria-betalactam)",
+  "prior_decisions": [
+   "clinical/qa/C50_DECISION_CNS_LISTERIA_BETALACTAM_20261214.json",
+   "clinical/qa/C50_DECISION_CNS_HEARING_20261214.json"
+  ]
+ },
+ "taken_from_pr267": [
+  "empiric IV ceftriaxone or cefotaxime if eligible",
+  "consider adding IV vancomycin where pneumococcal resistance to penicillin or third-generation cephalosporins is high (WHO 2025, B.2.2)",
+  "allergy check before choosing therapy; avoid all beta-lactams after a life-threatening reaction and seek an urgent specialist alternative"
+ ],
+ "taken_from_pr270": [
+  "cephalosporins usable in most non-severe penicillin allergy; alternative from the applicable protocol with infectious diseases input",
+  "full WHO B.2.2 Listeria risk-factor list, strong recommendation / very low certainty, no automatic age selection, Listeria-active alternative not inferred",
+  "WHO C.4 audiological screening bullet (strong recommendation / very low certainty) replacing the shorter PR267 hearing bullet"
+ ],
+ "removed": [
+  "PR267 short Listeria clause (age >60 years, pregnancy or immunocompromise) superseded by the full WHO list",
+  "PR267 hearing bullet superseded by the full C.4 bullet"
+ ],
+ "translations": "app clinicalTranslations/cns-infection.json ES/PT: blocks 3, 4 and 7 redrafted; review stays machine_draft_unreviewed",
+ "not_changed": [
+  "doses",
+  "products",
+  "evidence-registry last_checked/status",
+  "review_policy",
+  "thresholds",
+  "app treatment-plan step text (PR271 handles guideCase.ts separately)"
+ ],
+ "clinical": "CLINICALLY_PENDING",
+ "release": "NO_GO_CLINICAL_RELEASE",
+ "runtime_allowed": false
+}
