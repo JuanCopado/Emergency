@@ -50,6 +50,7 @@ async function enter(){
   fireEvent.click(await screen.findByText('Preparar propuesta para este episodio',{}, {timeout:8000}));
   return within(await screen.findByTestId('guide-case-form'));
 }
+function pleuralDevice(branch:string){return branch==='catheter'?'Catéter de descompresión':'Equipo de toracostomía abierta y tubo de drenaje';}
 beforeEach(async()=>{await i18n.changeLanguage('es');});
 afterEach(()=>{cleanup();vi.restoreAllMocks();});
 async function prepareCase(id:GuideKey,branch:string,conflict=false){
@@ -387,8 +388,9 @@ describe('IMP-12 · circuito sintético',()=>{
     }else{
       expect(id).toBe('tension-pneumothorax');
       fireEvent.click(ui.getByLabelText('Lado derecho'));
-      change('Sitio anatómico previsto','Punto de simulación A');
-      change('Material o dispositivo previsto','Equipo de simulación B');
+      change('Sitio anatómico previsto','Intercostal lateral');
+      change('Material o dispositivo previsto',pleuralDevice(branch.id));
+      fireEvent.click(ui.getByLabelText(/Confirmo la concordancia/));
     }
     const discarded=otherAlternatives(id,branch.id,choice?.id)[0]!;
     fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
@@ -410,7 +412,7 @@ describe('IMP-12 · circuito sintético',()=>{
       source_metadata_checked:true,burned_in_identifiers_checked:true});
     Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
     const projection=candidateExportProjection(note,current,{});
-    const expected=choice?.detail??'lado derecho · sitio previsto Punto de simulación A · material previsto Equipo de simulación B';
+    const expected=choice?.detail??'lado derecho · sitio previsto Intercostal lateral · material previsto '+pleuralDevice(branch.id);
     for(const doc of [current.workspaceFinal,current.discharge.report,projection.sections.medications,projection.note.discharge!.report]){
       expect(doc).toContain(expected);
       if(choice?.id==='pump'){
@@ -426,7 +428,7 @@ describe('IMP-12 · circuito sintético',()=>{
       for(const other of guideChoices(branch.id))if(other!==choice)expect(doc).not.toContain(other.detail);
     }
     if(choice)fireEvent.click(ui.getByText('Retirar alternativa'));
-    else change('Material o dispositivo previsto','Equipo C');
+    else change('Material o dispositivo previsto','');
     expect(episodePlanDocumentsCurrent(current)).toBe(false);
     expect(current.workspaceFinal).not.toContain(expected);
     expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
@@ -483,16 +485,18 @@ describe('IMP-12 · circuito sintético',()=>{
     change('Rama clínica',branch);
     fireEvent.click(ui.getByLabelText('Lado derecho'));
     const site='Sitio anatómico previsto',device='Material o dispositivo previsto';
-    change(site,'Punto A');
-    change(device,'Equipo B');
+    change(site,'Intercostal lateral');
+    change(device,pleuralDevice(branch));
     const review=()=>{
-      for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
-      fireEvent.click(ui.getByRole('checkbox'));
+      expect(ui.getByLabelText(/Confirmo la concordancia/)).not.toBeChecked();
+      fireEvent.click(ui.getByLabelText(/Confirmo la concordancia/));
+      for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
+      fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
       for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
       fireEvent.click(ui.getByText('Vincular actuaciones revisadas'));
     };
     review();
-    expect(current.workspaceFinal).toContain('lado derecho · sitio previsto Punto A');
+    expect(current.workspaceFinal).toContain('lado derecho · sitio previsto Intercostal lateral');
     const project=(language:ClinicalNotePayload['language']='es-ES')=>{
       const note=structuredClone(rawNote) as ClinicalNotePayload;
       note.language=language;
@@ -503,7 +507,7 @@ describe('IMP-12 · circuito sintético',()=>{
       Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
       return candidateExportProjection(note,current,{});
     };
-    expect(project().sections.medications).toContain('Punto A');
+    expect(project().sections.medications).toContain('lado derecho · sitio previsto Intercostal lateral');
     fireEvent.click(ui.getByLabelText('Lado izquierdo'));
     expect(episodePlanDocumentsCurrent(current)).toBe(false);
     expect(project).toThrow(/revisión/);
@@ -511,8 +515,8 @@ describe('IMP-12 · circuito sintético',()=>{
     expect(ui.getByLabelText(device)).toHaveValue('');
     expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
     expect(ui.getByLabelText('Lado izquierdo')).toBeChecked();
-    change(site,'Punto C');
-    change(device,'Equipo D');
+    change(site,'Intercostal lateral');
+    change(device,pleuralDevice(branch));
     review();
     const output=project();
     for(const {code} of LANGUAGES){
@@ -520,13 +524,13 @@ describe('IMP-12 · circuito sintético',()=>{
       const language=code==='es'?'es-ES':code==='pt'?'pt-PT':code==='zh'?'zh':'en';
       const translated=project(language);
       for(const text of [translated.sections.medications,translated.note.discharge!.report]){
-        expect(text).toContain('lado izquierdo · sitio previsto Punto C · material previsto Equipo D');
-        expect(text).not.toMatch(/Punto A|Equipo B/);
+        expect(text).toContain('lado izquierdo · sitio previsto Intercostal lateral · material previsto '+pleuralDevice(branch));
+        expect(text).not.toMatch(/lado derecho · sitio previsto/);
       }
     }
     for(const text of [current.workspaceFinal,output.sections.medications,output.note.discharge!.report]){
-      expect(text).toContain('lado izquierdo · sitio previsto Punto C · material previsto Equipo D');
-      expect(text).not.toMatch(/Punto A|Equipo B/);
+      expect(text).toContain('lado izquierdo · sitio previsto Intercostal lateral · material previsto '+pleuralDevice(branch));
+      expect(text).not.toMatch(/lado derecho · sitio previsto/);
     }
   },15000);
   it('no admite la indicación técnica con material incompleto',async()=>{
@@ -599,8 +603,8 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
     }
     if(id==='tension-pneumothorax'){
       fireEvent.click(ui.getByLabelText('Lado derecho'));
-      change('Sitio anatómico previsto','Sitio simulado');
-      change('Material o dispositivo previsto','Equipo simulado');
+      change('Sitio anatómico previsto','Intercostal lateral');
+      change('Material o dispositivo previsto',pleuralDevice(branch.id));
     }
     const choices=guideChoices(branch.id);
     const option=choices.find(c=>c.id===(pid==='normon-meningitis'?'steroid':profile.option));
@@ -624,21 +628,23 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
       for(const site of ['Lateral izquierda','hemitórax (E)','hemitórax izdo.','hemitórax izqdo.','hemitórax izda.','hemitórax E','ambos lados','hemitórax dch.']){
         fireEvent.click(ui.getByLabelText(site.endsWith('dch.')?'Lado izquierdo':'Lado derecho'));
         change('Sitio anatómico previsto',site);
-        change('Material o dispositivo previsto','Equipo simulado');
+        change('Material o dispositivo previsto',pleuralDevice(branch.id));
         fireEvent.change(picker,{target:{value:pid}});
         expect(ui.getByLabelText(profile.check)).toBeDisabled();
         expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
         expect(current.adultPlanReview).toBeFalsy();
       }
-      change('Sitio anatómico previsto','Sitio simulado');
+      change('Sitio anatómico previsto','Intercostal lateral');
       change('Material o dispositivo previsto','Equipo R/L');
       fireEvent.change(picker,{target:{value:pid}});
       expect(ui.getByLabelText(profile.check)).toBeDisabled();
       expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
       expect(current.adultPlanReview).toBeFalsy();
       fireEvent.click(ui.getByLabelText('Lado derecho'));
-      change('Material o dispositivo previsto','Equipo simulado');
-      change('Sitio anatómico previsto','Sitio simulado');
+      change('Material o dispositivo previsto',pleuralDevice(branch.id));
+      change('Sitio anatómico previsto','Intercostal lateral');
+      expect(ui.getByLabelText(/Confirmo la concordancia/)).not.toBeChecked();
+      fireEvent.click(ui.getByLabelText(/Confirmo la concordancia/));
       fireEvent.change(picker,{target:{value:pid}});
     }
     if(profile.product&&option){
@@ -697,6 +703,10 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
         expect(doc).toContain('Cobertura adicional de neumococo resistente');
       }
       if(profile.product)expect(doc).toContain('Volumen final tras dilución (mL) = 500');
+      if(pid.startsWith('ppi-')||pid==='eso-continuous'){
+        expect(doc).not.toContain('40 mg oral una vez al día');
+        if(pid.startsWith('ppi-'))expect(doc).not.toContain('8 mg/h');
+      }
       if(pid==='echo-drain')expect(doc).toContain('síndrome de descompresión pericárdica');
       if(branch.id==='variceal')expect(doc).toContain('hasta 7 días');
       if(pid.startsWith('glypressin-'))expect(doc).toContain('dosis posteriores a 1 mg');

@@ -319,7 +319,9 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     return buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,allergies,meds,values:{...adult.values,age,weight,crcl:cl}},sample,{
       option:p.option,confirmed:true,regimen:p.id,reviewedRegimen:p.id,
       kVolume:'500',kAmount:'20',kRate:'10',kDaily:'60',kConcentration:'40',kclProduct:p.product,kclReviewedProduct:p.product,kclRenal:'clear',kclDiuresis:'verified',braunReview:'excluded',
-      side:'derecho',site:'lateral',device:'Equipo simulado',
+      ...(b.key==='tension-pneumothorax'?{side:'derecho',site:'Intercostal lateral',
+        device:b.id==='open'?'Equipo de toracostomía abierta y tubo de drenaje':'Catéter de descompresión',
+        pleuralConfirmation:b.id+'|derecho|Intercostal lateral|'+(b.id==='open'?'Equipo de toracostomía abierta y tubo de drenaje':'Catéter de descompresión')}:{}),
       ...(p.id==='gp-pharm'?{focus:'esophageal',focusConfirmed:true}:{}),...override,
     });
   }
@@ -353,7 +355,11 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
       expectHeld(simulate(row,{site:value}));
       expectHeld(simulate(row,{device:value}));
     }
-    expect(simulate(row,{site:'Punto C',device:'Equipo D'}).missing).toEqual([]);
+    expectHeld(simulate(row,{site:'Punto C',device:'Equipo D'}));
+    expectHeld(simulate(row,{pleuralConfirmation:''}));
+    expectHeld(simulate(row,{side:'izquierdo'}));
+    expectHeld(simulate(row,{site:'Intercostal anterior'}));
+    expectHeld(simulate(row,{device:id==='open-drain'?'Catéter de descompresión':'Equipo de toracostomía abierta y tubo de drenaje'}));
   });
   it.each(['catheter-rescue','open-drain'])('%s · no construir la técnica con datos pleurales incoherentes',id=>{
     const row=cases.find(c=>c.id===id)!;
@@ -364,7 +370,9 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     }
     expectHeld(simulate(row,{device:'   '}));
     expectHeld(simulate(row,{side:'izquierdo',site:'derecho'}));
-    expect(simulate(row,{side:'izquierdo',site:'lateral izquierda'}).missing).toEqual([]);
+    expectHeld(simulate(row,{side:'izquierdo',site:'lateral izquierda'}));
+    const device=id==='open-drain'?'Equipo de toracostomía abierta y tubo de drenaje':'Catéter de descompresión';
+    expect(simulate(row,{side:'izquierdo',pleuralConfirmation:row.b.id+'|izquierdo|Intercostal lateral|'+device}).missing).toEqual([]);
   });
   it.each(['10','25','', '25 ml/min','-1'])('ClCr %s · no resolver extremos compartidos o datos inválidos',cl=>{
     for(const row of cases.filter(c=>c.id.startsWith('hikma-')&&c.id!=='hikma-dialysis'))expectHeld(simulate(row,{},'71',cl));
@@ -390,6 +398,13 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     const both={listeria:true,resistance:true,ampBase:'12',ampCount:'4'};
     expect(simulate(row,both).actions.filter(a=>a.title.includes('Cobertura adicional'))).toHaveLength(2);
     expectHeld(simulate(cases.find(c=>c.id==='severe-allergy')!,both));
+  });
+  it.each(['ppi-IV','ppi-oral'])('%s · la ficha de otra fase no prescribe IBP intermitente',id=>{
+    const row=cases.find(c=>c.id===id)!;
+    const plan=simulate(row);
+    expect(plan.sourceIds).toContain(id==='ppi-IV'?'5532f05be537e4':'516d234b76f6be');
+    expect(plan.lines).toEqual([]);
+    expectHeld(simulate(row,{option:'ppi-continuous'}));
   });
   it('D-HTA · control aórtico sin sumar esmolol ni perfusión',()=>{
     const row=cases.find(c=>c.id==='aorta-labetalol')!;

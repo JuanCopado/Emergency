@@ -244,25 +244,22 @@ export const pendingScope:Record<GuideKey,string>={
 };
 
 // Detect explicit conflicts only. Free text cannot establish anatomical suitability.
-export function pleuralIssue({side,site,device}:Selection){
-  if(!['derecho','izquierdo'].includes(side??'')||![site,device].every(v=>typeof v==='string'&&/^[\p{L}\d][\p{L}\p{M}\d .\u00ba\u00aa\u00b0/()-]{1,79}$/u.test(v.trim())))
-    return 'Completar lado, sitio anat\u00f3mico y dispositivo previstos sin identificadores ni instrucciones adicionales.';
-  const fields=[site!,device!].map(value=>value.trim().normalize('NFKC').toLowerCase());
-  const normalized=fields.join(' ');
-  const words=normalized.split(/[^\p{L}\p{M}]+/u);
-  const opposite=side==='derecho'
-    ?['izquierdo','izquierda','izq','izdo','izda','izqdo','izqda','esquerdo','esquerda','esq','left','gauche','links','sinistra','sinistro','\u043b\u0435\u0432\u044b\u0439','\u043b\u0435\u0432\u0430\u044f','\u0441\u043b\u0435\u0432\u0430','sol','kiri','\u0623\u064a\u0633\u0631','\u064a\u0633\u0627\u0631','\u092c\u093e\u092f\u093e\u0901','\u092c\u093e\u090f\u0902']
-    :['derecho','derecha','dcho','dcha','dch','der','direito','direita','right','droit','droite','rechts','destra','destro','\u043f\u0440\u0430\u0432\u044b\u0439','\u043f\u0440\u0430\u0432\u0430\u044f','\u0441\u043f\u0440\u0430\u0432\u0430','sa\u011f','kanan','\u0623\u064a\u0645\u0646','\u064a\u0645\u064a\u0646','\u0926\u093e\u092f\u093e\u0901','\u0926\u093e\u090f\u0902'];
-  const conflict=side==='derecho'?/\u5de6|\uc67c\ucabd|\uc88c\uce21/u:/\u53f3|\uc624\ub978\ucabd|\uc6b0\uce21/u;
-  // Keep the two fields separate so their join cannot manufacture a side pair.
-  const ambiguous=(field:string)=>
-    /\b(?:ambos|ambas|bilat(?:eral(?:es)?)?|both|contrari[oa]|contralateral(?:es)?|opuest[oa]|otro[\s-]+lado)\b/u.test(field)||
-    /(?:hemit[o\u00f3]rax|t[o\u00f3]rax|lado|sitio|lateral)[\s.()/-]+[edirl]\b/u.test(field)||
-    /^[edirl](?=$|[\s.()/-])/u.test(field)||
-    /\b[edirl]\s*[/-]\s*[edirl]\b/u.test(field);
-  if(fields.some(ambiguous)||conflict.test(normalized)||words.some(word=>opposite.includes(word)))
-    return 'Sitio o material con lateralidad incompatible o ambigua. Revisar la lateralidad antes de continuar.';
-  return '';
+export function pleuralOptions(branch:string){
+  const sites=branch==='catheter'?['Intercostal lateral','Intercostal anterior']:branch==='open'?['Intercostal lateral']:[];
+  const devices=branch==='catheter'?['Catéter de descompresión']:branch==='open'?['Equipo de toracostomía abierta y tubo de drenaje']:[];
+  return {sites,devices};
+}
+
+export function pleuralKey(branch:string,{side,site,device}:Selection){
+  const {sites,devices}=pleuralOptions(branch);
+  if(!['derecho','izquierdo'].includes(side??'')||!sites.includes(site??'')||!devices.includes(device??''))return '';
+  return [branch,side,site,device].join('|');
+}
+
+export function pleuralIssue(branch:string,s:Selection){
+  const key=pleuralKey(branch,s);
+  if(!key)return 'Completar lado, sitio anatómico y dispositivo previstos según la técnica.';
+  return s.pleuralConfirmation===key?'':'Confirmar explícitamente lado, sitio y material con el protocolo local.';
 }
 
 export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,episode:EpisodePlanFacts,sample?:Sample,selection:Selection={}):PlanSnapshot{
@@ -323,8 +320,8 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     if(profile.id==='gp-pharm'&&(focus?.id!=='esophageal'||selection.focusConfirmed!==true))
       hold('*','Confirmar por separado el foco esofágico para esta presentación.');
   }
-  if(key==='tension-pneumothorax'&&(profile||selection.side||selection.site||selection.device)){
-    const issue=pleuralIssue(selection);
+  if(key==='tension-pneumothorax'&&(profile||selection.side||selection.site||selection.device||selection.pleuralConfirmation)){
+    const issue=pleuralIssue(branchId,selection);
     if(issue)hold('procedure',issue);
   }
   if(selection.prophylaxis&&branchId!=='variceal')hold('*','Profilaxis fuera de la rama varicosa.');
@@ -391,7 +388,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   if(key==='tension-pneumothorax'){
     const {side,site,device}=selection;
     if(!side&&!site&&!device)initial.push('Solo preparación y rescate. Lado, sitio y dispositivo sin documentar. No consta procedimiento realizado.');
-    else initial.push('Propuesta técnica pendiente de ejecución · lado '+side+' · sitio previsto '+site!.trim()+' · material previsto '+device!.trim()+'. Confirmar de nuevo antes de intervenir.');
+    else initial.push('Propuesta técnica pendiente de ejecución · lado '+side+' · sitio previsto '+site!.trim()+' · material previsto '+device!.trim()+'. Concordancia confirmada en simulación. Confirmar de nuevo antes de intervenir.');
   }
   const alternatives=otherAlternatives(key,branchId,selection.option,selection.focus);
   const considered:string[]=[];

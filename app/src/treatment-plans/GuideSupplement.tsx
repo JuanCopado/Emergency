@@ -1,4 +1,4 @@
-import {additionalCoverage,adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {oralContinuation,additionalCoverage,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {RegimenDetails} from './RegimenDetails';
 import {kclProducts} from './kclReview';
 import {guideChoices} from './guideInterventions';
@@ -108,6 +108,10 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
         <strong>Listeria · selección manual según ficha española</strong>
         <p>Si corresponde cobertura adicional y se permiten betalactámicos, no asumir que la pauta de la OMS para ampicilina IV en adultos coincide con la ficha española de Noridem. Difieren los intervalos y debe revisarse la función renal. No trasladar el intervalo pediátrico al adulto ni asignar esta presentación al esquema OMS. Resolver con infecciosas y farmacia.</p>
         {cite('e1baa425d5e771')} {cite('97cbd2d339f072')}
+      </aside>}
+      {branch.id==='peptic'&&<aside className="rounded-xl border p-3" data-oral-continuation>
+        <strong>IBP oral de continuación · referencia sin seleccionar</strong>
+        <p>{oralContinuation}</p>{cite('516d234b76f6be')}
       </aside>}
       {[...additionalCoverage.filter(p=>p.branches.includes(branch.id)),...regimens(branch.id),...(adjunctFor(branch.id)?[adjunctFor(branch.id)!]:[]),...(branch.id==='variceal'?[prophylaxis]:[])].map(p=><section key={p.id} data-profile-ref={p.id} className="space-y-1 border-s-2 ps-3">
         <h5 className="font-semibold">{p.label} · consulta sin selección</h5>

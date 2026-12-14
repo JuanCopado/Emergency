@@ -8,7 +8,7 @@ import {Link} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {guideReference,type GuideKey} from './guideReference';
-import {pleuralIssue,buildGuideCase,contraindicated,guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
+import {pleuralKey,pleuralOptions,pleuralIssue,buildGuideCase,contraindicated,guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
 import {episodeActionBlocks,type EpisodePlanFacts} from './episodePlanFacts';
 import {reviewProjection} from './actionReview';
 import {usePlanContext,usePlanReview} from './usePlanReview';
@@ -98,7 +98,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
     braunReview:String(fields.braunReview??''),kclReviewedProduct:String(fields.kclReviewedProduct??''),kclDiuresis:String(fields.kclDiuresis??''),
     kclProduct:String(fields.kclProduct??''),kclRenal:String(fields.kclRenal??''),considered,focus:String(fields.focus??''),focusConfirmed:fields.focusReviewed===true,
     option:String(fields.option??''),confirmed:fields.optionReviewed===true,
-    side:String(fields.side??''),site:String(fields.site??''),device:String(fields.device??'')};
+    pleuralConfirmation:String(fields.pleuralConfirmation??''),side:String(fields.side??''),site:String(fields.site??''),device:String(fields.device??'')};
   const adjunct=selected?.id==='hyper-ecg'&&isModerate(sample)?undefined:adjunctFor(selected?.id??'',selection);
   const profiles=regimens(selected?.id??'',selection);
   const profile=profiles.find(p=>p.id===selection.regimen);
@@ -111,6 +111,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
       kclDiuresis:selection.kclDiuresis,kclReviewedProduct:selection.kclReviewedProduct}:{}),
     option:selection.option,focus:selection.focus,side:selection.side,
     ...(field==='side'?{}:{site:selection.site,device:selection.device}),[field]:value});
+  const technicalKey=pleuralKey(selected?.id??'',selection);
   const plan=buildGuideCase(id,selected?.id??'',answers,episode,sample,selection);
   const blocks=episodeActionBlocks(episode,[...plan.lines]);
   const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??id},blocks);
@@ -228,10 +229,24 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
         {['derecho','izquierdo'].map(side=><label key={side} className="me-4">
           <input type="radio" name="pleural-side" checked={selection.side===side}
             onChange={()=>reviseSelection('side',side)}/> Lado {side}</label>)}
-        <label className="block">Sitio anatómico previsto<input className="input" maxLength={80} value={selection.site}
-          onChange={e=>reviseSelection('site',e.target.value)}/></label>
-        <label className="block">Material o dispositivo previsto<input className="input" maxLength={80} value={selection.device}
-          onChange={e=>reviseSelection('device',e.target.value)}/></label>
+        <label className="block">Sitio anatómico previsto
+          <select className="input" value={selection.site} onChange={e=>reviseSelection('site',e.target.value)}>
+            <option value="">Seleccionar sitio</option>
+            {pleuralOptions(selected.id).sites.map(site=><option key={site}>{site}</option>)}
+          </select>
+        </label>
+        <label className="block">Material o dispositivo previsto
+          <select className="input" value={selection.device} onChange={e=>reviseSelection('device',e.target.value)}>
+            <option value="">Seleccionar material</option>
+            {pleuralOptions(selected.id).devices.map(device=><option key={device}>{device}</option>)}
+          </select>
+        </label>
+        <label className="block"><input type="checkbox" disabled={!technicalKey}
+          checked={!!technicalKey&&selection.pleuralConfirmation===technicalKey}
+          onChange={e=>reviseSelection('pleuralConfirmation',e.target.checked?technicalKey:'')}/>
+          Confirmo la concordancia de técnica, lado, punto anatómico y material según protocolo
+          {technicalKey&&' · '+selected.label+' · lado '+selection.side+' · '+selection.site+' · '+selection.device}
+        </label>
         <button type="button" className="btn-ghost" onClick={()=>write({branch:selected.id,revision})}>Retirar detalle técnico</button>
       </fieldset>}
       {profiles.length>0&&<fieldset className="space-y-2 rounded-xl border p-3" data-regimen>
@@ -250,7 +265,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
               onChange={e=>write({...fields,[field]:e.target.value,reviewedRegimen:'',optionReviewed:false,safety:false})}/>
           </label>)}
           <label className="block"><input type="checkbox" checked={selection.reviewedRegimen===profile.id}
-            disabled={id==='tension-pneumothorax'&&!!pleuralIssue(selection)||!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
+            disabled={id==='tension-pneumothorax'&&!!pleuralIssue(selected?.id??'',selection)||!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
             onChange={e=>write({...fields,reviewedRegimen:e.target.checked?profile.id:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,adjunct:'',safety:false})}/> {profile.check}</label>
         </>}
       </fieldset>}

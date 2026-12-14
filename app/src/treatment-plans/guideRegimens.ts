@@ -8,6 +8,7 @@ type Regimen={
   label:string; source:string; extra?:string; detail:string; check:string;
   line?:Choice['line']; eligible?:(facts:EpisodePlanFacts,sample?:Sample)=>boolean;
 };
+export const oralContinuation='España · solo consulta tras completar la prevención IV del resangrado ulceroso. Esomeprazol Normon 40 mg oral una vez al día durante 4 semanas según ficha 81798. No es la pauta intermitente inicial. Confirmar tolerancia oral, revisar interacciones y no triturar los gránulos. No aplicar esta pauta con insuficiencia hepática grave, hipersensibilidad a benzimidazoles o nelfinavir concomitante.';
 const [lab]=products['hypertensive-emergencies'];
 const [cef,acic]=products['cns-infection'];
 const shift=guideChoices('hyper-severe').find(c=>c.id==='shift')!;
@@ -96,14 +97,17 @@ const profiles:Regimen[]=[
     detail:acic.limits+' '+acic.monitor,eligible:e=>numeric(e.values.weight)>0,
     check:'He confirmado hemodiálisis intermitente, sesión, horario posterior, peso de dosificación, hidratación y ausencia de contraindicaciones. No extrapolar a otras modalidades.',
     line:{name:acic.name,dose:'5 mg/kg',route:'IV',timing:'Cada 24 horas tras la hemodiálisis.',administration:acic.preparation,condition:'Hemodiálisis confirmada. Conciliar el horario con nefrología.'}},
-  {id:'eso-continuous',branches:['peptic'],option:'ppi-continuous',label:'España · Esomeprazol Normon 40 mg · tras endoscopia terapéutica',source:'5532f05be537e4',
+  {id:'eso-continuous',branches:['peptic'],option:'ppi-continuous',label:'España · Esomeprazol Normon 40 mg · tras endoscopia terapéutica',source:'5532f05be537e4',extra:'516d234b76f6be',
     detail:'Controlar resangrado, revisar interacciones y estabilidad de cada preparación y continuar supresión ácida oral según digestivo.',
     check:'He confirmado hemostasia de úlcera gástrica o duodenal, sin hepatopatía grave, alergia a benzimidazoles ni nelfinavir. He revisado clopidogrel e interacciones.',
     line:{name:'Esomeprazol · Normon',dose:'80 mg en 30 minutos',route:'IV',timing:'Después 8 mg/h durante 71,5 horas. Total 72 horas incluida la carga.',
       administration:'Para 80 mg disolver dos viales de 40 mg en hasta 100 mL de NaCl al 0,9 %. Comprobar recambios con farmacia.',condition:'Solo tras hemostasia endoscópica. No extrapolar a insuficiencia hepática grave.'}},
   ...(['IV','oral'] as const).map(route=>({
-    id:'ppi-'+route,branches:['peptic'],option:'ppi-intermittent',source:'upper-gi-bleeding',label:'Consulta sin pauta individual · IBP intermitente · '+route,
-    detail:'Alternativa de alta dosis por vía '+route+' cada 12 horas tras hemostasia. Concretar producto, dosis y transición con digestivo. Vigilar recidiva.',
+    id:'ppi-'+route,branches:['peptic'],option:'ppi-intermittent',source:'upper-gi-bleeding',
+    extra:route==='IV'?'5532f05be537e4':'516d234b76f6be',label:'Consulta sin pauta individual · IBP intermitente · '+route,
+    detail:'Alternativa de alta dosis por vía '+route+' cada 12 horas tras hemostasia. Concretar producto, dosis y transición con digestivo. Vigilar recidiva. '+(route==='IV'
+      ?'La ficha 76898 de esomeprazol IV respalda carga y perfusión continua. No fraccionar esa pauta en bolos intermitentes.'
+      :'La ficha 81798 de esomeprazol oral describe continuación tras prevención IV. No trasladarla a esta fase inicial.'),
     check:'He verificado viabilidad de la vía '+route+' y protocolo de alta dosis. Sin sumar perfusión continua.',
   })),
   ...(['under','middle','over'] as const).map((band,i)=>({
