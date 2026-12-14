@@ -416,7 +416,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{regimen:'trandate-infusion',reviewedRegimen:'trandate-infusion'}));
     expect(simulate(cases.find(c=>c.id==='aorta-esmolol')!).lines).toEqual([]);
   });
-  it.each(['Augmentin','Augmentine 875','Clamoxyl','Zinnat','imipenem','cefuroxima','cefazolina','ceftazidima','cefepima','cephalexin','PNC'])(
+  it.each(['Augmentin','Augmentine 875','Clamoxyl','Zinnat','imipenem','cefuroxima','cefazolina','ceftazidima','cefepima','cephalexin','PNC','P.N.C.','P. N. C.','p-n-c','Alergia P N C','P\u00b7N\u00b7C','P.N.C. (anafilaxia)'])(
     'S-1 · retiene base y cobertura adicional ante %s',allergy=>{
       for(const row of cases.filter(c=>c.id==='normon-meningitis')){
         for(const selection of [{},{listeria:true,ampBase:'12',ampCount:'4'}]){
@@ -426,7 +426,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
         }
       }
     });
-  it.each(['Látex','PNCextra','Doxiciclina · cefalea'])('S-1 · sin bloqueo de clase por %s',allergy=>{
+  it.each(['Látex','PNCextra','P.N.Cextra','P. N. control','Plan P / N / C','Doxiciclina · cefalea'])('S-1 · sin bloqueo de clase por %s',allergy=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;
     expect(simulate(row,{listeria:true,ampBase:'12',ampCount:'4'},'70','85','6','47',allergy).missing).toEqual([]);
   });

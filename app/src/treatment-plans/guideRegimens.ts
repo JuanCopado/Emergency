@@ -164,9 +164,11 @@ export const isModerate=(s?:Sample)=>numeric(s?.value)>=6&&numeric(s?.value)<6.5
 export function needsBetaLactamReview(literal:string){
   const text=literal.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
   if(/(?:^|[^\p{L}])(?:beta|β)[\s\p{Pd}]*lact/u.test(text))return true;
+  // Preserve PNC as a single review signal even when the initials are separated.
+  if(/(?:^|[^\p{L}])p[\p{Zs}.\u00b7\p{Pd}]*n[\p{Zs}.\u00b7\p{Pd}]*c(?!\p{L})/u.test(text))return true;
   return text.split(/[^\p{L}]+/u).some(word=>word&&(
     classesOf(word).includes('penicillins')||
-    /^(?:pnc$|augmentine?$|clamoxyl$|zinnat$|penicil|ampicil|amoxicil|noridem|carbapen|[a-z]+penem|meropen|aztreonam|piperacil|cloxacil)/u.test(word)||
+    /^(?:augmentine?$|clamoxyl$|zinnat$|penicil|ampicil|amoxicil|noridem|carbapen|[a-z]+penem|meropen|aztreonam|piperacil|cloxacil)/u.test(word)||
     /^(?:cef|ceph)[a-z]/u.test(word)&&!/^cefaleas?$/u.test(word)
   ));
 }
