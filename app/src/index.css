@@ -290,6 +290,14 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
 @media print {
   body:not(:has(.plan-print-root, .acute-print-sheet, .pediatric-print-sheet)):has([data-quick-reference]) {
     page: plan-document;
+    &:has([data-hda-reference]) :has([data-quick-reference]) {
+      display: block !important;
+      height: auto !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    & [data-hda-reference] { break-after: page; }
     & :is([data-quick-reference], [data-quick-reference] *) { visibility: visible; }
     & [data-quick-reference] { color: black; background: white; font-size: 10pt; overflow-wrap: anywhere; }
     & [data-quick-reference] :is(button, input, select, textarea) { display: none !important; }

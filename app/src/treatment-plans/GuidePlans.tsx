@@ -1,3 +1,4 @@
+import {HdaReference} from './HdaReference';
 import {useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import titles from '../clinical-guides/titles.json';
@@ -28,6 +29,7 @@ export default function GuidePlans({episode,requested,onApply}:{requested?:Guide
       {onApply&&<button type="button" className="btn-primary min-h-11" onClick={()=>onApply(key)}>Preparar propuesta para este episodio</button>}
       <div data-quick-reference={key} lang={lang}>
         <p className="hidden print:block font-bold">{lang==='es'?'Solo referencia · Simulación · Sin datos del episodio':lang==='pt'?'Apenas referência · Simulação · Sem dados do episódio':'Reference only · Simulation · No episode data'}</p>
+        {key==='upper-gi-bleeding'&&(lang==='pt'||lang==='en')&&<HdaReference lang={lang}/>}
         {lang==='es'?<GuidePreview key={key} id={key}/>:<GuideReader guide={guide} lang={lang} planReference/>}
       </div>
       {lang!=='es'&&<details><summary>Original en español · Traducción pendiente / Translation pending</summary>
