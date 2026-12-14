@@ -17,7 +17,7 @@ import type { GuideKey } from './guideReference';
 const procedures: Partial<Record<GuideKey, string[]>> = {
   'cns-infection': ['PROC-NEURO-001'],
   'cardiac-tamponade-pericardial-emergency': ['PROC-CV-006'],
-  'tension-pneumothorax': ['PROC-THX-001', 'PROC-THX-003'],
+  'tension-pneumothorax': ['PROC-THX-001', 'PROC-THX-002', 'PROC-THX-003'],
 };
 
 function Technique({code}: {code:string}) {
@@ -26,7 +26,7 @@ function Technique({code}: {code:string}) {
   const { family_preamble, sections, source_path } = sheet.provenance;
   const first = ['Objetivo', 'Indicaciones', 'Contraindicaciones/precauciones', 'STOP'];
   const order = [...first, ...Object.keys(sections).filter(k => !first.includes(k))];
-  return <article data-guide-procedure={code} className="my-4 space-y-3 rounded-xl border p-4">
+  return <article tabIndex={-1} data-guide-procedure={code} className="scroll-mt-32 my-4 space-y-3 rounded-xl border p-4">
     <h3 className="font-bold">{sheet.name} · {code}</h3>
     <p className="font-semibold text-warn">Referencia técnica · {sheet.status} · Pendiente de validación clínica</p>
     <p className="whitespace-pre-line">{family_preamble}</p>
@@ -47,6 +47,25 @@ export function GuidePreview({id}:{id:GuideKey}){
   return <ReferencePreview doc={guideReference(id)}><GuideSupplement id={id} profile={profile}/></ReferencePreview>;
 }
 
+export function GuideIndex({id,episode=false}:{id:GuideKey;episode?:boolean}){
+  function jump(button:HTMLButtonElement,selector:string){
+    const panel=button.closest(episode?'[data-testid="guide-episode"]':'[data-testid="reference-plan-document"]');
+    const target=panel?.querySelector<HTMLElement>(selector);
+    if(!target)return;
+    for(let parent=target.parentElement;parent&&parent!==panel;parent=parent.parentElement){
+      if(parent instanceof HTMLDetailsElement)parent.open=true;
+    }
+    target.focus({preventScroll:true});
+    target.scrollIntoView?.({block:'start'});
+  }
+  return <nav className="no-print flex flex-wrap gap-2" aria-label="Consultar sin seleccionar" data-guide-index>
+    {guideAlternatives(id).map(branch=><button type="button" className="btn-ghost text-start whitespace-normal"
+      key={branch.id} onClick={e=>jump(e.currentTarget,'[data-alternative="'+branch.id+'"]')}>Consultar · {branch.label}</button>)}
+    {procedures[id]?.map(code=><button type="button" key={code} className="btn-ghost text-start whitespace-normal"
+      onClick={e=>jump(e.currentTarget,'[data-guide-procedure="'+code+'"]')}>Ficha · {getProcedureSheet(code)?.name??code}</button>)}
+  </nav>;
+}
+
 function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug:string;change:(drug:string,country:string)=>void}}) {
   const guide = getCanonicalGuide(id);
   if (!guide) return <p role="alert">Guía canónica no disponible.</p>;
@@ -60,10 +79,11 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
     <p className="font-semibold">Guía de consulta · Simulación en adultos no gestantes. La propuesta de episodio es parcial, no acredita tratamiento realizado ni alta.</p>
     <p className="border-s-4 border-warn ps-2">Límites de la propuesta · {pendingScope[id]}</p>
     {id==='potassium-emergencies'&&<p className="border-s-4 border-warn ps-2">Distinguir periparada con pulso de RCP. El apéndice 4A de UKKA diferencia la administración de cloruro durante RCP de la pauta de periparada. La propuesta no aplica la velocidad de periparada a la parada. Consultar el protocolo específico de reanimación.</p>}
+    <GuideIndex id={id}/>
     <h3 className="font-bold">Alternativas por contexto · solo consulta</h3>
     <p>Todos los recorridos están disponibles sin introducir datos. Los criterios se comprueban de nuevo al preparar un episodio.</p>
-    {guideAlternatives(id).map(branch=><article key={branch.id} data-alternative={branch.id}
-      className="rounded-xl border p-4 space-y-2">
+    {guideAlternatives(id).map(branch=><article key={branch.id} tabIndex={-1} data-alternative={branch.id}
+      className="scroll-mt-32 rounded-xl border p-4 space-y-2">
       <h4 className="font-bold">{branch.label}</h4>
       <p className="font-semibold">Criterios por confirmar · ninguno validado en esta consulta</p>
       <ul className="list-disc ps-5">{branch.checks.map(check=><li key={check}>«{check}»</li>)}</ul>

@@ -8,7 +8,7 @@ import {buildGuideCase,guideBranches,otherAlternatives,pendingScope,reviewReason
 import {episodeActionBlocks,type EpisodePlanFacts} from './episodePlanFacts';
 import {reviewProjection} from './actionReview';
 import {usePlanContext,usePlanReview} from './usePlanReview';
-import {GuidePreview} from './GuideSupplement';
+import {GuideIndex,GuidePreview} from './GuideSupplement';
 import {useGuideExpiry} from './guideValidity';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
 import PlanActions from './PlanActions';
@@ -28,6 +28,15 @@ export default function GuideEpisode({id,episode,onExit}:Props){
     <button type="button" className="btn-ghost min-h-11" onClick={onExit}>Volver a patologías</button>
     <h1 className="text-2xl font-bold">{doc.title}</h1>
     <p className="rounded-xl border border-warn p-3 font-semibold">Simulación con datos ficticios. Propuesta parcial para revisión médica. No acredita prescripción ni tratamiento realizado. No usar en pacientes.</p>
+    <a href="#guide-decision-form" className="underline" onClick={e=>{
+      const panel=e.currentTarget.closest('[data-testid="guide-episode"]');
+      const form=panel?.querySelector<HTMLElement>('#guide-decision-form');
+      if(!form)return;
+      e.preventDefault();
+      const translation=form.closest('details');
+      if(translation&&!translation.open)translation.querySelector('summary')?.focus();
+      else {form.focus({preventScroll:true});form.scrollIntoView?.({block:'start'});}
+    }}>Ir a la propuesta del episodio</a>
     <GuidePreview key={id} id={id}/>
     <EpisodeFactsPanel episode={episode}/>
     <Link className="btn-ghost inline-block min-h-11" to="/clinical-note">Revisar la historia del episodio</Link>
@@ -88,8 +97,12 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   },sources);
   return <div className="space-y-4" data-testid="guide-case-form">
     <section className="card space-y-3 p-4">
-      <h2 className="text-lg font-bold">Propuesta para el episodio</h2>
+      <h2 id="guide-decision-form" tabIndex={-1} className="scroll-mt-32 text-lg font-bold">Propuesta para el episodio</h2>
       <p>La revisión es parcial. Solo se documentan actuaciones y alternativas elegidas. Los tratamientos no seleccionados permanecen en la guía.</p>
+      <details>
+        <summary>Consultar otras ramas y fichas sin cambiar la propuesta</summary>
+        <GuideIndex id={id} episode/>
+      </details>
       <p>La rama se elige manualmente. Al cambiarla se invalidan las comprobaciones anteriores.</p>
       <label className="block">Rama clínica
         <select className="input" value={selected?.id??''} onChange={e=>write({...sample,branch:e.target.value,revision})}>

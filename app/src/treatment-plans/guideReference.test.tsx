@@ -92,7 +92,7 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
       expect(ref.querySelector('[data-product-references]')).toBeNull();
     }
     expect(ref.querySelector('[data-product-references] input')).toBeNull();
-    const codes=id==='tension-pneumothorax'?['PROC-THX-001','PROC-THX-003']:
+    const codes=id==='tension-pneumothorax'?['PROC-THX-001','PROC-THX-002','PROC-THX-003']:
       id==='cns-infection'?['PROC-NEURO-001']:id==='cardiac-tamponade-pericardial-emergency'?['PROC-CV-006']:[];
     for(const code of codes){
       const sheet=getProcedureSheet(code)!;
@@ -118,7 +118,10 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     await waitFor(()=>expect(print).toHaveBeenCalledOnce());
     expect(document.querySelector('[data-print-document]')).toHaveTextContent(paths['tension-pneumothorax'].es[1]!);
     const printRoot=document.querySelector('[data-print-document]')!;
-    expect(printRoot.querySelectorAll('[data-guide-procedure]')).toHaveLength(2);
+    expect(printRoot.querySelectorAll('[data-guide-procedure]')).toHaveLength(3);
+    const digital=printRoot.querySelector('[data-guide-procedure="PROC-THX-002"]')!;
+    expect(digital).toHaveTextContent('YELLOW');
+    expect(digital).toHaveTextContent(getProcedureSheet('PROC-THX-002')!.provenance.sections['Técnica paso a paso']!);
     expect(printRoot).toHaveTextContent('TRADUCCIÓN CLÍNICA PENDIENTE');
     expect(printRoot.querySelector('[data-guide-check]')).toBeNull();
     fireEvent(window,new Event('afterprint'));

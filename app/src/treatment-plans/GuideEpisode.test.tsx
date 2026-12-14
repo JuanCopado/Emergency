@@ -267,6 +267,29 @@ describe('IMP-12 · circuito sintético',()=>{
     fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:second!.id}});
     expect(ui.getByText(/Otras alternativas valoradas/)).toHaveTextContent('0 documentadas');
   });
+  it.each(guideKeys)('%s · consultar otra rama no modifica ni confirma la propuesta',async id=>{
+    mount(id);
+    const ui=await enter();
+    const [first,second]=guideBranches(id);
+    const select=ui.getByLabelText('Rama clínica');
+    fireEvent.change(select,{target:{value:first!.id}});
+    fireEvent.click(ui.getByText('Consultar otras ramas y fichas sin cambiar la propuesta'));
+    const ref=screen.getByTestId('reference-plan-document');
+    ref.querySelector('details')!.open=false;
+    const previous=current.adultPlanDrafts[id];
+    fireEvent.click(ui.getByText('Consultar · '+second!.label));
+    expect(ref.querySelector('[data-alternative="'+second!.id+'"]')).toHaveFocus();
+    if(id==='tension-pneumothorax'){
+      fireEvent.click(ui.getByText('Ficha · Toracostomía digital'));
+      expect(ref.querySelector('[data-guide-procedure="PROC-THX-002"]')).toHaveFocus();
+    }
+    fireEvent.click(screen.getByText('Ir a la propuesta del episodio'));
+    expect(ui.getByText('Propuesta para el episodio')).toHaveFocus();
+    expect(select).toHaveValue(first!.id);
+    expect(current.adultPlanDrafts[id]).toEqual(previous);
+    expect(current.adultPlanReview).toBeFalsy();
+    expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+  });
   it('no admite la indicación técnica con material incompleto',async()=>{
     mount('tension-pneumothorax');
     const ui=await enter();
