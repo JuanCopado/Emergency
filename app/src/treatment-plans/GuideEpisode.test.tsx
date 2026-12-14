@@ -621,7 +621,7 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
     expect(picker).toHaveValue('');
     fireEvent.change(picker,{target:{value:pid}});
     if(id==='tension-pneumothorax'){
-      for(const site of ['Lateral izquierda','hemitórax izdo.','hemitórax izqdo.','hemitórax izda.','hemitórax E','ambos lados','hemitórax dch.']){
+      for(const site of ['Lateral izquierda','hemitórax (E)','hemitórax izdo.','hemitórax izqdo.','hemitórax izda.','hemitórax E','ambos lados','hemitórax dch.']){
         fireEvent.click(ui.getByLabelText(site.endsWith('dch.')?'Lado izquierdo':'Lado derecho'));
         change('Sitio anatómico previsto',site);
         change('Material o dispositivo previsto','Equipo simulado');
@@ -630,6 +630,12 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
         expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
         expect(current.adultPlanReview).toBeFalsy();
       }
+      change('Sitio anatómico previsto','Sitio simulado');
+      change('Material o dispositivo previsto','Equipo R/L');
+      fireEvent.change(picker,{target:{value:pid}});
+      expect(ui.getByLabelText(profile.check)).toBeDisabled();
+      expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+      expect(current.adultPlanReview).toBeFalsy();
       fireEvent.click(ui.getByLabelText('Lado derecho'));
       change('Material o dispositivo previsto','Equipo simulado');
       change('Sitio anatómico previsto','Sitio simulado');
