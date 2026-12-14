@@ -365,7 +365,7 @@
       "priority": "high",
       "primary_source": "AHA/ACC BP2025 section6.2; ESC hypertension2024; syndrome-specific guidance",
       "stored_version": "AHA/ACC BP2025 section6.2; ESC hypertension2024; syndrome-specific guidance",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Replace generic MAP20-25 shorthand with explicit AHA2025 SBP<=25% firsthour only without compelling syndrome; do not mix MAP/SBP or transplant into stroke/aorta/pregnancy. Remaining: Evidence status only; individualized drug choice and institutional targets remain mandatory.",
       "primary_source_url": "https://doi.org/10.1161/CIR.0000000000001356",
@@ -383,6 +383,18 @@
         "report": "../docs/coordination/cardio04-stable-phase-20261127/README.md",
         "source_reused": "AHA/ACC BP2025 section6.2; DOI10.1161/CIR.0000000000001356; official slides144/145",
         "global_release": "NO_GO_CLINICAL_RELEASE"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
+      },
+      "owner_scope_decision": {
+        "date": "2026-12-14",
+        "record": "qa/C50_DECISIONES_VIGENCIA_20261214.json",
+        "question": "P3",
+        "answer": "yes",
+        "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
       }
     },
     "acute-heart-failure": {
@@ -446,7 +458,7 @@
       "priority": "high",
       "primary_source": "2025 ESC Guidelines for myocarditis and pericarditis plus current image-guided pericardiocentesis literature",
       "stored_version": "ESC myocarditis/pericarditis 2025",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Definitive drainage is physiology- and cause-driven. The module distinguishes medical effusion from trauma, clot, postoperative collections, free-wall rupture and type A dissection, where surgical strategy or controlled bridge drainage may be required.",
       "primary_source_url": "https://doi.org/10.1093/eurheartj/ehaf192",
@@ -455,6 +467,18 @@
         "outcome": "green",
         "report": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
+      },
+      "owner_scope_decision": {
+        "date": "2026-12-14",
+        "record": "qa/C50_DECISIONES_VIGENCIA_20261214.json",
+        "question": "P4",
+        "answer": "yes",
+        "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
       }
     },
     "critical-valvular-disease": {
@@ -571,7 +595,7 @@
       "primary_source": "2024 ESC hypertension guideline plus syndrome-specific ACC/AHA, AHA/ASA and ACOG guidance and current product labels",
       "primary_source_url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
       "stored_version": "ESC hypertension 2024; syndrome guidelines; DailyMed labetalol/clevidipine labels checked 2026-11-13",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Alternatives are syndrome-specific; clevidipine and labetalol concentrations were cross-checked against current product labels.",
       "focused_review": {
@@ -588,6 +612,18 @@
         "operational_administration_enabled": false,
         "remaining": "Portuguese product/RCM/availability and original compound-source labetalol product remain unestablished; source metadata is not operational verification",
         "global_release": "NO_GO_CLINICAL_RELEASE"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
+      },
+      "owner_scope_decision": {
+        "date": "2026-12-14",
+        "record": "qa/C50_DECISIONES_VIGENCIA_20261214.json",
+        "question": "P3",
+        "answer": "yes",
+        "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
       }
     },
     "obstetric-emergencies": {
@@ -616,7 +652,7 @@
       "priority": "high",
       "primary_source": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
       "stored_version": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Owner accepts updated generic4F-PCC algorithm and activation by any physician with on-call Pharmacy. Supplied secondary DOAC review reconciled with primary/regulatory evidence; no universal GI TXA recommendation adopted. Product-specific verification remains at dispensing; no commercial PCC name required for evidence GREEN and no automated PCC contract unlocked.",
       "primary_source_url": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
@@ -662,13 +698,25 @@
         "review_method": "Primary-source reconciliation plus physician-owner acceptance already provided; no independent pharmacy signature invented.",
         "clinical_release_status": "CLINICALLY_PENDING",
         "limits": "Dose/preparation only within the verified indication, population and product. Specialist decision support is enabled where no universal numerical prescription exists. No prospective validation or deployment implied."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
+      },
+      "owner_scope_decision": {
+        "date": "2026-12-14",
+        "record": "qa/C50_DECISIONES_VIGENCIA_20261214.json",
+        "question": "P5",
+        "answer": "yes",
+        "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
       }
     },
     "empiric-antibiotics": {
       "priority": "high",
       "primary_source": "SSC2026; IDSA cUTI2025",
       "stored_version": "SSC2026; IDSA cUTI2025",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "GREEN for adult empirical-selection framework, not a universal regimen or local formulary certification. SSC2026/IDSA2025 concordant. Do not delay time-critical treatment for pending cultures; relevant prior cultures/local resistance may guide initial selection, new susceptibility guides definitive adjustment.",
       "primary_source_url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
@@ -679,6 +727,18 @@
         "remaining_gate": "No outstanding bibliographic gate in the stated reference scope. Patient-specific operational safeguards and global technical QA remain applicable.",
         "report": "qa/ANAPHYLAXIS_ANTIBIOTICS_ACCEPTANCE_2026-11-13.json",
         "limitations": "Official SCCM recommendation page and full IDSA current selection recommendations indexed; no new local professional signature, stock confirmation or prospective validation inferred."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
+      },
+      "owner_scope_decision": {
+        "date": "2026-12-14",
+        "record": "qa/C50_DECISIONES_VIGENCIA_20261214.json",
+        "question": "P6",
+        "answer": "yes",
+        "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
       }
     },
     "toxicology": {
@@ -707,7 +767,7 @@
       "priority": "high",
       "primary_source": "WHO Medication Without Harm2024; ISMP acute-care2024; FDA TXA route alert2025; ISMP Canada incident report2026",
       "stored_version": "WHO Medication Without Harm2024; ISMP acute-care2024; FDA TXA route alert2025; ISMP Canada incident report2026",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Units/concentrations, patient-product match, independent checks and transitions concordant; explicitly include injectable TXA high-alert and no neuraxial administration. Remaining: Reference safety framework only. No actual Horta pump library, pharmacy process or named product compatibility is certified.",
       "primary_source_url": "https://www.who.int/publications/i/item/9789240062764",
@@ -718,6 +778,18 @@
         "remaining_gate": "Reference safety framework only. No actual Horta pump library, pharmacy process or named product compatibility is certified.",
         "report": "qa/NEXT_TEN_OVERDUE_REVIEW_2026-11-13.json",
         "limitations": "Official WHO/ISMP full primary list indexed; official FDA route warning and ISMP Canada analysis; no new local professional signature, stock confirmation or prospective validation inferred."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
+      },
+      "owner_scope_decision": {
+        "date": "2026-12-14",
+        "record": "qa/C50_DECISIONES_VIGENCIA_20261214.json",
+        "question": "P7",
+        "answer": "yes",
+        "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
       }
     },
     "upper-gi-bleeding": {
@@ -880,7 +952,7 @@
       "priority": "high",
       "primary_source": "Resuscitation Council UK 2025 guidance and BTS Pleural Disease/Procedures guidance 2023",
       "stored_version": "ERC/RCUK resuscitation 2025; BTS 2023; NICE NG39 corroboration",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Immediate decompression is physiology-led when tension is strongly suspected; technique and anatomical site remain context- and protocol-sensitive.",
       "primary_source_url": "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf",
@@ -889,6 +961,18 @@
         "outcome": "green",
         "report": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
+      },
+      "owner_scope_decision": {
+        "date": "2026-12-14",
+        "record": "qa/C50_DECISIONES_VIGENCIA_20261214.json",
+        "question": "P8",
+        "answer": "yes",
+        "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
       }
     },
     "traumatic-intracranial-mass-effect": {
@@ -1131,7 +1215,7 @@
       "priority": "high",
       "primary_source": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7",
       "stored_version": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Full July2026 update compared. Hospital infusion algorithm15-30min selected; Appendix4b50%glucose injection5-15min distinguished by formulation/route. Calcium certainty2C and timed glucose/potassium follow-up recorded; local product/access gates retained.",
       "focused_review": {
@@ -1140,7 +1224,19 @@
         "report": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
         "limitations": "Bibliographic/content reconciliation, not local clinical release, new human signature or prospective validation. See source-access details and differences in linked report."
       },
-      "primary_source_url": "https://www.ukkidney.org/wp-content/uploads/drupal-archive/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf"
+      "primary_source_url": "https://www.ukkidney.org/wp-content/uploads/drupal-archive/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf",
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
+      },
+      "owner_scope_decision": {
+        "date": "2026-12-14",
+        "record": "qa/C50_DECISIONES_VIGENCIA_20261214.json",
+        "question": "P9",
+        "answer": "yes",
+        "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
+      }
     },
     "calcium-magnesium-emergencies": {
       "priority": "high",
@@ -1735,7 +1831,7 @@
       "primary_source": "WHO guidelines on meningitis diagnosis, treatment and care plus encephalitis guidance",
       "primary_source_url": "https://www.who.int/publications/i/item/9789240108042",
       "stored_version": "WHO meningitis 2025; EAN/ESCMID infectious encephalitis 2026",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Empiric treatment must not be delayed by lumbar puncture or imaging when delay is unsafe.",
       "focused_review": {
@@ -1743,6 +1839,18 @@
         "outcome": "green",
         "report": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
+      },
+      "owner_scope_decision": {
+        "date": "2026-12-14",
+        "record": "qa/C50_DECISIONES_VIGENCIA_20261214.json",
+        "question": "P10",
+        "answer": "yes",
+        "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
       }
     },
     "ct-mri-screenshot": {
@@ -2831,13 +2939,25 @@
       "primary_source": "AAST Critical Care Committee Clinical Consensus Document on Rhabdomyolysis",
       "primary_source_url": "https://tsaco.bmj.com/content/7/1/e000836",
       "stored_version": "AAST clinical consensus 2022",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "focused_review": {
         "date": "2026-11-13",
         "outcome": "green",
         "report": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
+      },
+      "owner_scope_decision": {
+        "date": "2026-12-14",
+        "record": "qa/C50_DECISIONES_VIGENCIA_20261214.json",
+        "question": "P11",
+        "answer": "yes",
+        "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
       }
     },
     "skin-wound-image": {
