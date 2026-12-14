@@ -65,8 +65,10 @@ time-critical diagnosis.
 
 - Treat suspected bacterial meningitis/encephalitis as time critical; obtain blood cultures promptly, but never allow cultures, lumbar puncture or CT to delay empiric antimicrobials when delay would be unsafe.
 - Determine whether imaging is needed before LP from clinical contraindications rather than ordering CT routinely. Give dexamethasone with or just before the first antibiotic dose when bacterial meningitis is suspected and the applicable protocol recommends it; benefit is less certain once antibiotics are already established.
+- In suspected community-acquired bacterial meningitis, check allergies before choosing therapy. Avoid all beta-lactams after a life-threatening reaction to this class and seek an urgent specialist alternative. Otherwise, if eligible, start IV ceftriaxone or cefotaxime. For Listeria risk (age >60 years, pregnancy or immunocompromise), add IV ampicillin or amoxicillin. Consider adding IV vancomycin where pneumococcal resistance to penicillin or third-generation cephalosporins is high (WHO 2025, B.2.2).
 - Add IV acyclovir promptly when encephalitis is plausible, with renal adjustment and hydration/renal monitoring.
 - Use age, immune status, pregnancy, renal function and local resistance to select doses. Apply isolation precautions, manage seizures/shock and involve critical care/infectious diseases early.
+- After acute meningitis, arrange formal hearing testing before discharge or, if unavailable, book testing within 4 weeks of discharge. Repeat a normal pre-discharge screen. Refer urgently for rehabilitation if hearing loss is detected (WHO 2025, C.4).
 
 ## traumatic-intracranial-mass-effect
 

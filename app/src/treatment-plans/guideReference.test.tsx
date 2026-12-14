@@ -42,8 +42,10 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
       expect(branch).toHaveTextContent('OMS 2025, B.2.2');
       expect(branch).toHaveTextContent('betalactámicos');
       expect(branch).toHaveTextContent('OMS 2025, sección C');
+      expect(branch).toHaveTextContent('edad >60 años, embarazo o inmunodepresión');
+      expect(branch).toHaveTextContent('4 semanas siguientes al alta');
     }
-    expect(ref.querySelector('[data-alternative="hsv"]')).not.toHaveTextContent('auditivas');
+    expect(ref.querySelector('[data-alternative="hsv"]')).not.toHaveTextContent(/auditivas|audiológica|4 semanas siguientes al alta|Listeria/);
   });
   it('C1 · distingue las dos contraindicaciones de la ficha 62637',async()=>{
     await i18n.changeLanguage('es');

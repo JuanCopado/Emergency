@@ -163,6 +163,16 @@ describe('IMP-12 · circuito sintético',()=>{
       expect(projection.note.evidence_refs?.every(ref=>ref.catalog==='guide')).toBe(true);
       expect(receipt.text).not.toContain('Fuente sin referencia');
       expect(receipt.text).toContain(branch.label);
+      if(id==='cns-infection'){
+        for(const text of [current.workspaceFinal,projection.sections.medications,projection.note.discharge!.report]){
+          if(branch.id==='hsv')expect(text).not.toMatch(/Listeria|audiológica|4 semanas siguientes al alta/);
+          else {
+            expect(text).toContain('edad >60 años, embarazo o inmunodepresión');
+            expect(text).toContain('4 semanas siguientes al alta');
+            expect(text).not.toMatch(/ampicilina 2 g|ceftriaxona 2 g/i);
+          }
+        }
+      }
       expect(receipt.text).not.toMatch(/Trandate|Normon|Hikma|mg\/kg|mg\/mL|14–21 días/u);
       if(id==='potassium-emergencies'){
         expect(receipt.text).toContain(k+' mmol/L');

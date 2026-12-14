@@ -1,3 +1,5 @@
+14/12/2026 Bogotá · [IMP-12 R4](qa/IMP12_REFERENCIAS_P21.md) · cns-infection, OMS 2025 B.2.2 y C.4. Canon EN, borradores ES/PT y seguimiento audiológico en las dos ramas de meningitis. Sin selección automática, cambios de vigencia ni liberación clínica.
+
 14/12/2026 Bogotá · [Cotejo por ámbito · IMP-12](qa/IMP12_REFERENCIAS_P21.md). Cotejo R1–R4 de taponamiento y SNC. Propuestas parciales de adulto, revisión manual y bloqueo al vencer las fuentes. Sin cambio de vigencias ni aceptaciones. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 13/12/2026 Bogotá · [Registro focal de fuentes IMP-12](qa/IMP12_REFERENCIAS_P21.md) · AEMPS 55318, 62637 y 81361. Solo consulta en evaluación, sin renovar la vigencia de los módulos. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.

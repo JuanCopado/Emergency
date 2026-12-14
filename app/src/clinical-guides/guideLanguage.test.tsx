@@ -16,8 +16,8 @@ const BATCH2 = ['pediatric-cardiac-arrest', 'pediatric-status-epilepticus', 'ped
 const BATCH3 = ['anaphylaxis', 'pediatric-dka', 'pediatric-acute-asthma', 'pediatric-procedural-sedation'];
 // Issue #209 · batch 4 (risk order): paediatric reference and time-critical therapeutic guides.
 const BATCH4 = ['pediatric-emergency-medications', 'pediatric-iv-fluid-therapy', 'pediatric-arrhythmias', 'pediatric-adrenal-crisis', 'pediatric-toxicology', 'pediatric-burns'];
-const IMP12_ES = ['hypertensive-emergencies','cns-infection','tension-pneumothorax','cardiac-tamponade-pericardial-emergency','upper-gi-bleeding'];
-const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4, ...IMP12_ES];
+const IMP12_ES = ['hypertensive-emergencies','tension-pneumothorax','cardiac-tamponade-pericardial-emergency','upper-gi-bleeding'];
+const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4, ...IMP12_ES, 'cns-infection'];
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const DRAFTED = ['es', 'pt'];
 // Owner decision DEC-209-A (07/12/2026): further languages in phases, as unreviewed drafts. Phase 1: Simplified Chinese for the P1 batch.
@@ -129,6 +129,19 @@ describe('issue #209 · treatment coverage in the active language', () => {
 describe('issue #209 · GuideReader in the browser DOM', () => {
   beforeEach(() => { localStorage.clear(); });
   const view = (id: string, lang: string) => render(<MemoryRouter><I18nextProvider i18n={i18n}><GuideReader guide={guide(id)} lang={lang} /></I18nextProvider></MemoryRouter>);
+
+  it.each([
+    ['es', 'embarazo o inmunodepresión', 'evitar toda la clase', '4 semanas siguientes al alta'],
+    ['pt', 'gravidez ou imunodepressão', 'evitar toda a classe', '4 semanas seguintes à alta'],
+  ])('R4 · %s keeps allergy, Listeria and follow-up together without selecting therapy', (lang, risk, allergy, hearing) => {
+    view('cns-infection', lang);
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('pending');
+    expect(box.closest('details')).toBeNull();
+    for (const text of ['>60', risk, allergy, hearing, 'B.2.2', 'C.4']) expect(box).toHaveTextContent(text);
+    expect(box).not.toHaveTextContent('life-threatening reaction');
+    expect(box.querySelector('input:checked')).toBeNull();
+  });
 
   it('Spanish shows the complete K treatment visibly, labelled as an unreviewed draft', () => {
     view('potassium-emergencies', 'es');
