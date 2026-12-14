@@ -241,7 +241,7 @@ describe('KCl IV · producto y revisión renal independientes de la interfaz',()
       expectHeld(held);
       expect(held.missing.join(' ').includes('Contraindicado')).toBe(id==='es-60354');
       expect(held.blocks.some(block=>block.exclusion==='CONTRAINDICADO'&&block.targets.includes(b.key+'-'+b.id+'-option'))).toBe(id==='es-60354');
-      expect(held.actions[0].status).toBe('PENDIENTE DE DATOS');
+      expect(held.actions).toMatchObject([{status:'PENDIENTE DE DATOS'}]);
     }
     const valid=build(id,'clear','verified');
     expect(valid.missing).toEqual([]);
