@@ -1,6 +1,6 @@
 {
   "schema": "emergency-mcp-source-pins-v1",
-  "source_commit": "6f4c6b68c71b4558919ac4a0bf03a4a2d9a38693",
+  "source_commit": "b839f064e42a2d7195b3c81e2ecef2f46c834071",
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
@@ -36,8 +36,8 @@
       "bytes_lf": 43359
     },
     "clinical/modules/neurologic.md": {
-      "sha256_lf": "f240aa91bb091cc2ff14b8d8fdf4be8e58b88c125a3224aa043a604417947f39",
-      "bytes_lf": 32082
+      "sha256_lf": "53643dd1c3223cfb92194b85193538ecfa5976a7f41e28e17d159bbdd289c363",
+      "bytes_lf": 32842
     },
     "clinical/modules/procedures-pharmacology.md": {
       "sha256_lf": "600e37e3bf2780d9eaee225777fdeb8719bbbc2abee85909c2d17fdb8575ad95",
