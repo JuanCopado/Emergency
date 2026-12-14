@@ -60,5 +60,11 @@
     "P13–P14": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/",
     "P13, P15–P16": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452032/"
   },
+  "P20": {
+    "owner_decision": "Sí. Alinear las tres guías de adultos. Sin cambios de dosis ni pediatría.",
+    "modules": ["iv-antihypertensive-selection", "acute-aortic-syndrome", "spontaneous-intracerebral-hemorrhage"],
+    "sources": ["https://cima.aemps.es/cima/dochtml/ft/55318/FT_55318.html#4-3-contraindicaciones", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6cb2c117-584c-4440-acfb-e4b1af4dc509"]
+  },
+  "P21": "PR266 → work/c49-ev01-evidencia-0c66629b. Solo evaluación tras CI y dictamen favorables. Sin main.",
   "imp12": "BLOCKED_DEPENDENCY"
 }
