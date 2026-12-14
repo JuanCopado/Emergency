@@ -1,3 +1,4 @@
+import {isGuideKey} from '../clinical-guides/guidePlanKeys';
 import type {Draft} from '../clinical-note/draft';
 import type {ClinicalNotePayload,TherapeuticPlan,TherapeuticReview} from '../clinical-note/types';
 import {structureFinalText,type SectionField} from '../clinical-note/textStructuring';
@@ -23,7 +24,8 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
   const medications=text('meds')||patient.meds,allergies=text('allergies')||patient.allergies;
   const collections=appendProposalCollections({reports:note.complementary_tests,timeline:note.timeline},sections).next;
   const cleanPlan=[docs.parts.plan.base,review.text].filter(Boolean).join('\n\n');
-  const cleanReport=[docs.parts.report.base,`Plan revisado del episodio (no acredita administración ni pauta domiciliaria):\n${review.text}`].filter(Boolean).join('\n\n');
+  const partial=isGuideKey(review.condition);
+  const cleanReport=[docs.parts.report.base,`${partial?'Propuesta parcial revisada':'Plan revisado'} del episodio (no acredita administración ni pauta domiciliaria):\n${review.text}`].filter(Boolean).join('\n\n');
   const projected:ClinicalNotePayload={...note,
     encounter:{...note.encounter,age:{years:Number(patient.values.age),months:null}},
     history:{...note.history,chief_complaint:text('chief')||note.history.chief_complaint,present_illness:hpi||null,
@@ -34,10 +36,10 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
     complementary_tests:collections.reports,timeline:collections.timeline,
     assessment:{...note.assessment,active_problems:text('problems')?list(text('problems')):note.assessment.active_problems},
     ...(note.discharge?{discharge:{...note.discharge,report:cleanReport}}:{})};
-  return {note:projected,selection:{label:`Plan conjunto revisado · ${review.title}`.slice(0,200),module_id:null,selection:'manual' as const},
+  return {note:projected,selection:{label:`${partial?'Propuesta parcial revisada':'Plan conjunto revisado'} · ${review.title}`.slice(0,200),module_id:null,selection:'manual' as const},
     context:{weight_kg:patient.values.weight?Number(patient.values.weight):null,allergies_reviewed:review.medicationSafetyReviewed},
     confirmations:{individualized:true,medication_safety_reviewed:review.medicationSafetyReviewed},
-    sections:{initial_actions:'Plan conjunto aportado y revisado por el médico. Se reproduce íntegro en la sección de tratamientos, con fases y fuentes.',
+    sections:{initial_actions:partial?'Propuesta parcial en simulación. Solo las opciones seleccionadas y revisadas. No acredita administración ni prescripción.':'Plan conjunto aportado y revisado por el médico. Se reproduce íntegro en la sección de tratamientos, con fases y fuentes.',
       medications:cleanPlan,monitoring:'La vigilancia y las precauciones son las indicadas en el conjunto reproducido; no se añaden instrucciones.',
       reassessment:'La reevaluación y el seguimiento constan en el conjunto reproducido; no se infiere alta.',
       disposition:'Se conserva el destino y los límites descritos en el conjunto. El plan del episodio no se convierte en tratamiento domiciliario.'}};

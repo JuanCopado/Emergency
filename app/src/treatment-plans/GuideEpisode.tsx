@@ -1,3 +1,4 @@
+import {compareSample} from './guidePotassium';
 import {Link} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
@@ -6,8 +7,8 @@ import {buildGuideCase,guideBranches} from './guideCase';
 import {episodeActionBlocks,type EpisodePlanFacts} from './episodePlanFacts';
 import {reviewProjection} from './actionReview';
 import {usePlanContext,usePlanReview} from './usePlanReview';
-import {GuideSupplement} from './GuideSupplement';
-import {ReferencePreview} from './PlanDocumentView';
+import {GuidePreview} from './GuideSupplement';
+import {useGuideExpiry} from './guideValidity';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
 import PlanActions from './PlanActions';
 import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanReviewSections';
@@ -19,13 +20,14 @@ type Fields=Record<string,string|boolean>;
 export default function GuideEpisode({id,episode,onExit}:Props){
   const {i18n}=useTranslation();
   const lang=i18n.resolvedLanguage??'es';
+  useGuideExpiry(id);
   const doc=guideReference(id);
   const form=<GuideForm id={id} episode={episode}/>;
   return <div className="mx-auto max-w-5xl space-y-4 pb-8" data-testid="guide-episode">
     <button type="button" className="btn-ghost min-h-11" onClick={onExit}>Volver a patologías</button>
     <h1 className="text-2xl font-bold">{doc.title}</h1>
     <p className="rounded-xl border border-warn p-3 font-semibold">Simulación con datos ficticios. Propuesta inicial de actuaciones, sin prescripción automática. No usar en pacientes.</p>
-    <ReferencePreview doc={doc}><GuideSupplement id={id}/></ReferencePreview>
+    <GuidePreview key={id} id={id}/>
     <EpisodeFactsPanel episode={episode}/>
     <Link className="btn-ghost inline-block min-h-11" to="/clinical-note">Revisar la historia del episodio</Link>
     {lang.startsWith('es')?form:<details key={lang} data-translation-status="pending">
@@ -51,7 +53,10 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
     if(answer==='yes'||answer==='no')answers[check]=answer;
   });
   const sample={value:String(fields.value??''),unit:String(fields.unit??''),
-    lower:String(fields.lower??''),upper:String(fields.upper??'')};
+    lower:String(fields.lower??''),upper:String(fields.upper??''),origin:String(fields.origin??''),
+    date:String(fields.date??''),time:String(fields.time??'')};
+  const history=episode.reviewLiterals?.length?episode.reviewLiterals:[{text:episode.caseText,document:'Historia'}];
+  const observations=id==='potassium-emergencies'?compareSample(history,sample):[];
   // Any change clears every branch confirmation, including A → B → A.
   const editSample=(field:string,value:string)=>write({...sample,[field]:value,branch:selected?.id??'',revision});
   const plan=buildGuideCase(id,selected?.id??'',answers,episode,sample);
@@ -96,6 +101,16 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
         <button type="button" className="btn-ghost" onClick={()=>write({branch:selected?.id??'',revision})}>
           Borrar transcripción y reiniciar revisión
         </button>
+        <p>Origen de la muestra</p>
+        {([['lab','Informe de laboratorio'],['point','Análisis a pie de cama'],['history','Historia del episodio']] as const).map(([value,label])=>
+          <label key={value} className="me-4"><input type="radio" name="origin" checked={sample.origin===value}
+            onChange={()=>editSample('origin',value)}/> {label}</label>)}
+        <label className="block">Fecha de muestra<input type="date" className="input" value={sample.date} onChange={e=>editSample('date',e.target.value)}/></label>
+        <label className="block">Hora de muestra<input type="time" className="input" value={sample.time} onChange={e=>editSample('time',e.target.value)}/></label>
+        <p>Los campos vacíos quedan sin documentar. No se asigna la hora del episodio.</p>
+        {observations.map((o,i)=><p key={i} role={o.discrepancy?'alert':'status'}>
+          {o.document} · «{o.literal}» · {o.discrepancy?'Conciliar con la transcripción antes de vincular':'Cotejo literal. Comprobar temporalidad y muestra.'}
+        </p>)}
       </fieldset>}
       {checks.map((check,i)=><label key={check} className="block">{check}
         <select className="input" data-guide-check={i} value={answers[check]??''}

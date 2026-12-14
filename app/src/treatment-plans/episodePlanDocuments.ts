@@ -1,3 +1,4 @@
+import {guideExpired} from './guideValidity';
 import type {IntegrationState} from '../clinical-note/integration/engine';
 import type {EpisodePlanReview,EpisodePlanSlot} from './episodePatient';
 
@@ -92,7 +93,7 @@ export function synchronizeEpisodePlanDocuments<T extends State>(current:T,reque
 }
 
 export function episodePlanDocumentsCurrent(s:State){
-  return !!s.adultPlanReview&&!s.adultPlanReview.stale&&s.adultPlanReview.revision===s.adultPlanRevision&&
+  return !!s.adultPlanReview&&!guideExpired(s.adultPlanReview.condition)&&!s.adultPlanReview.stale&&s.adultPlanReview.revision===s.adultPlanRevision&&
     !!s.adultPlanDocuments&&!s.adultPlanDocuments.conflicts.length&&
     (['plan','final','report'] as const).every(key=>s.adultPlanDocuments!.parts[key].active&&one(get(s,key),s.adultPlanDocuments!.parts[key].segment)>=0);
 }

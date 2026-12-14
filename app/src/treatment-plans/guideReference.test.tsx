@@ -14,6 +14,34 @@ import paths from '../clinical-guides/decisionPaths.json';
 const clear={blocking:false,conflicts:[],needsReview:[]};
 afterEach(()=>{cleanup();vi.restoreAllMocks();document.body.classList.remove('print-plan-document');});
 describe('IMP-12 · consulta inicial sin prescripción',()=>{
+  it.each(['hypertensive-emergencies','cns-infection'] as const)('J1 · jurisdicción explícita para %s',async id=>{
+    await i18n.changeLanguage('es');
+    render(<MemoryRouter><GuidePlans episode={clear} requested={id}/></MemoryRouter>);
+    const ref=screen.getByTestId('reference-plan-document');
+    expect(ref.querySelector('[data-product-references]')).toBeNull();
+    expect(ref).toHaveTextContent(/no sustituy[e]+ la ficha del país/i);
+  });
+  it('C1 · distingue las dos contraindicaciones de la ficha 62637',async()=>{
+    await i18n.changeLanguage('es');
+    render(<MemoryRouter><GuidePlans episode={clear} requested="cns-infection"/></MemoryRouter>);
+    const ref=screen.getByTestId('reference-plan-document');
+    const selector=within(ref).queryByLabelText('País de la ficha');
+    if(selector)fireEvent.change(selector,{target:{value:'ES'}});
+    const card=ref.querySelector('[data-product-references] article');
+    expect(card).toHaveTextContent(/Contraindicaciones.*cualquier.*cefalosporina.*grave.*betalactámico/i);
+  });
+  it('H1 · núcleo y discrepancia de producto visibles e imprimibles',async()=>{
+    await i18n.changeLanguage('es');
+    render(<MemoryRouter><GuidePlans episode={clear} requested="hypertensive-emergencies"/></MemoryRouter>);
+    const ref=screen.getByTestId('reference-plan-document');
+    expect(ref.textContent).toMatch(/40–80 mg/);
+    expect(ref.textContent).toMatch(/no combinar/i);
+  });
+  it('H2 · nombres de fármacos localizados',async()=>{
+    await i18n.changeLanguage('es');
+    render(<MemoryRouter><GuidePlans episode={clear} requested="hypertensive-emergencies"/></MemoryRouter>);
+    expect(screen.getByRole('option',{name:'Nicardipino'})).toHaveValue('nicardipine');
+  });
   it.each(guideKeys)('conserva ambas alternativas sin elegir ni generar una orden en %s',key=>{
     const doc=guideReference(key);
     expect(doc.mode).toBe('REFERENCIA');
@@ -42,6 +70,7 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     if(id==='cns-infection'){
       expect(ref.querySelector('[data-focus="cns"]')).toHaveTextContent('Ceftriaxona');
       expect(ref.querySelector('[data-focus="lung"]')).toBeNull();
+      fireEvent.change(within(ref).getByLabelText('País de la ficha'),{target:{value:'ES'}});
       const products=ref.querySelector('[data-product-references]');
       expect(products).toHaveTextContent('al menos 50 kg');
       expect(products).toHaveTextContent('volumen total de 50 mL');
@@ -52,8 +81,15 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     }
     if(id==='hypertensive-emergencies'){
       expect(ref).toHaveTextContent('Referencia informativa de antihipertensivos IV');
+      fireEvent.change(within(ref).getByLabelText('Fármaco de referencia'),{target:{value:'labetalol'}});
+      const country=within(ref).getByLabelText('País de la ficha');
+      fireEvent.change(country,{target:{value:'PT'}});
+      expect(ref.querySelector('[data-product-references]')).toBeNull();
+      fireEvent.change(country,{target:{value:'ES'}});
       expect(ref.querySelector('[data-product-references]')).toHaveTextContent('No sumar las dos pautas');
       expect(ref.querySelector('[data-product-references]')).toHaveTextContent('200 mg');
+      fireEvent.change(country,{target:{value:''}});
+      expect(ref.querySelector('[data-product-references]')).toBeNull();
     }
     expect(ref.querySelector('[data-product-references] input')).toBeNull();
     const codes=id==='tension-pneumothorax'?['PROC-THX-001','PROC-THX-003']:

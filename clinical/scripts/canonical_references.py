@@ -7,6 +7,7 @@ that does not resolve to a complete https entry is reported as "not verifiable",
 
 The privacy detector is not involved and not modified: it still scans the whole note, including these identifiers.
 """
+from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 import hashlib
 import json
@@ -61,6 +62,26 @@ def _guide_catalog(paths):
             if re.fullmatch(r"[a-f0-9]{14}", link_id):
                 add("link-" + link_id, label, url, path["checked"])
     return {"revision": "IMP-12", "entries": entries, "file_sha256": _sha(entries)}
+
+
+def guide_sources_current(sources):
+    """Check signed guide IDs against their parent module, including link-only plans."""
+    ids = {ref["module_id"].split("/", 1)[1] for ref in sources if ref["module_id"].startswith("guide/")}
+    if not ids:
+        return True
+    paths = json.loads(CATALOG_FILES["guide"].read_text(encoding="utf-8"))
+    links = json.loads(GUIDE_LINKS.read_text(encoding="utf-8"))
+    now = datetime.now(timezone.utc)
+    matched = set()
+    for key in GUIDE_TITLES:
+        related = ids.intersection({key, *("link-" + row[0] for row in links.get(key, []))})
+        if related:
+            path = paths[key]
+            start = datetime.fromisoformat(path["checked"]).replace(tzinfo=timezone.utc)
+            if now >= start + timedelta(days=path["days"]):
+                return False
+            matched.update(related)
+    return matched == ids
 
 
 @lru_cache(maxsize=1)

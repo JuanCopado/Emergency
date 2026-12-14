@@ -203,7 +203,9 @@ def _check_draft(note):
             issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
     try:
         reference = build_reference(plan["diagnosis"]["module_id"], plan["population"], note.get("evidence_refs"))
-        if any(plan[key] != reference[key] for key in ("source_revision", "source_refs", "reference_text")):
+        from canonical_references import guide_sources_current
+        if (any(plan[key] != reference[key] for key in ("source_revision", "source_refs", "reference_text"))
+                or not guide_sources_current(plan["source_refs"])):
             issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
     except (ValueError, KeyError, OSError, RuntimeError):
         issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))

@@ -1,5 +1,5 @@
 import {render,screen,fireEvent,cleanup,within} from '@testing-library/react';
-import {describe,it,expect,afterEach,beforeEach} from 'vitest';
+import {describe,it,expect,afterEach,beforeEach,vi} from 'vitest';
 import {MemoryRouter} from 'react-router-dom';
 import {ClinicalNoteDraftProvider,useClinicalNoteDraft} from '../clinical-note/draft';
 import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
@@ -13,6 +13,8 @@ import type {Draft} from '../clinical-note/draft';
 import {candidateExportProjection} from './candidatePlanExport';
 import {episodePlanDocumentsCurrent} from './episodePlanDocuments';
 
+import {EpisodePlanInNote} from './EpisodePlanConnection';
+import paths from '../clinical-guides/decisionPaths.json';
 let current:Draft;
 
 function Episode(){
@@ -25,6 +27,9 @@ function Episode(){
     <output data-testid="report">{draft.discharge.report}</output>
     <output data-testid="plan">{draft.plan}</output>
     <output data-testid="refs">{JSON.stringify(draft.adultPlanReview?.evidenceRefs)}</output>
+    <button onClick={()=>setDraft(d=>({...d,workspaceText:'Potasio actual 6,8 mmol/L.'}))}>Cargar valor concordante</button>
+    <button onClick={()=>setDraft(d=>({...d,workspaceText:'Potasio actual 2,4 mmol/L.'}))}>Cargar discrepancia</button>
+    <EpisodePlanInNote/>
     <AdultTreatmentPlans/>
   </>;
 }
@@ -39,7 +44,51 @@ async function enter(){
   return within(await screen.findByTestId('guide-case-form'));
 }
 beforeEach(async()=>{await i18n.changeLanguage('es');});
-afterEach(cleanup);
+afterEach(()=>{cleanup();vi.restoreAllMocks();});
+async function prepareCase(id:GuideKey,branch:string,conflict=false){
+  mount(id);
+  if(conflict)fireEvent.click(screen.getByText('Cargar discrepancia'));
+  const ui=await enter();
+  fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:branch}});
+  if(conflict){
+    fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value:'6,8'}});
+    fireEvent.click(ui.getByLabelText('mmol/L'));
+    fireEvent.click(ui.getByLabelText('Informe de laboratorio'));
+    fireEvent.change(ui.getByLabelText('Fecha de muestra'),{target:{value:'2026-12-13'}});
+    fireEvent.change(ui.getByLabelText('Hora de muestra'),{target:{value:'15:10'}});
+  }
+  for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
+  fireEvent.click(ui.getByRole('checkbox'));
+  for(const el of ui.queryAllByText('Revisar actuación'))fireEvent.click(el);
+  return ui.getByText('Vincular actuaciones revisadas');
+}
+it('T1 · el bloque de historia distingue propuesta parcial y realización',async()=>{
+  fireEvent.click(await prepareCase('tension-pneumothorax','catheter'));
+  const status=screen.getByTestId('episode-plan-documents-status');
+  expect(status).toHaveTextContent(/parcial/i);
+  expect(status.parentElement).not.toHaveTextContent(/plan completo|con dosis/i);
+  await i18n.changeLanguage('pt');
+  expect(status.parentElement).toHaveTextContent(/parcial/i);
+  expect(status.parentElement).not.toHaveTextContent(/plano completo|com doses/i);
+});
+it('K1 · historia de 2,4 frente a 6,8 en una rama grave',async()=>{
+  const close=await prepareCase('potassium-emergencies','hyper-severe',true);
+  expect(close).toBeDisabled();
+  expect(screen.getByTestId('guide-case-form')).toHaveTextContent(/2,4 mmol/);
+  expect(current.adultPlanReview).toBeFalsy();
+});
+it('V1 · cruzar la ventana sin editar invalida solo la nueva exportación',async()=>{
+  const id='upper-gi-bleeding',path=paths[id];
+  const limit=Date.parse(path.checked+'T00:00:00Z')+path.days*86400000;
+  const now=vi.spyOn(Date,'now').mockReturnValue(limit-1000);
+  fireEvent.click(await prepareCase(id,'peptic'));
+  expect(episodePlanDocumentsCurrent(current)).toBe(true);
+  const original=current.workspaceFinal;
+  now.mockReturnValue(limit);
+  expect(episodePlanDocumentsCurrent(current)).toBe(false);
+  expect(()=>candidateExportProjection(rawNote as ClinicalNotePayload,current,{})).toThrow(/revisión/);
+  expect(current.workspaceFinal).toBe(original);
+});
 describe('IMP-12 · circuito sintético',()=>{
   it.each(guideKeys)('accede a %s desde guía, exige revisión y retira al editar el episodio',async id=>{
     mount(id);
@@ -69,12 +118,18 @@ describe('IMP-12 · circuito sintético',()=>{
   it.each(guideKeys.flatMap(id=>guideBranches(id).map(branch=>({id,branch}))))(
     '$id / $branch.id · revisión, privacidad y coherencia del documento exportable',async({id,branch})=>{
       mount(id);
+      if(branch.id==='hyper-severe')fireEvent.click(screen.getByText('Cargar valor concordante'));
       const ui=await enter();
       const select=ui.getByLabelText('Rama clínica');
       const k=branch.id==='hypo-oral'?'3,2':branch.id==='hypo-iv'?'2,4':'6,8';
       if(id==='potassium-emergencies'){
         fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value:k}});
         fireEvent.click(ui.getByLabelText('mmol/L'));
+        if(branch.id==='hyper-severe'){
+          fireEvent.click(ui.getByLabelText('Informe de laboratorio'));
+          fireEvent.change(ui.getByLabelText('Fecha de muestra'),{target:{value:'2026-12-13'}});
+          fireEvent.change(ui.getByLabelText('Hora de muestra'),{target:{value:'15:10'}});
+        }
       }
       fireEvent.change(select,{target:{value:branch.id}});
       for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
@@ -101,6 +156,11 @@ describe('IMP-12 · circuito sintético',()=>{
       expect(receipt.text).not.toMatch(/Trandate|Normon|Hikma|mg\/kg|mg\/mL|14–21 días/u);
       if(id==='potassium-emergencies'){
         expect(receipt.text).toContain(k+' mmol/L');
+        if(branch.id==='hyper-severe'){
+          expect(receipt.text).toContain('Informe de laboratorio · 2026-12-13 · 15:10');
+          fireEvent.change(ui.getByLabelText('Hora de muestra'),{target:{value:'15:11'}});
+          expect(episodePlanDocumentsCurrent(current)).toBe(false);
+        }else expect(receipt.text).toContain('Hora no documentada');
         for(const value of ['4,3',k])fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value}});
         expect(episodePlanDocumentsCurrent(current)).toBe(false);
         expect(ui.getByRole('checkbox')).not.toBeChecked();

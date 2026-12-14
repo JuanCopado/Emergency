@@ -19,6 +19,13 @@ function expectHeld(plan:PlanSnapshot){
 }
 
 describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
+  it.each(['peptic','catheter','open'])('HDA/N1 · proyección de %s',id=>{
+    const branch=options.find(b=>b.id===id)!;
+    const p=buildGuideCase(branch.key,id,confirm(branch.checks),adult);
+    expect(p.missing).toEqual([]);
+    const text=JSON.stringify(p);
+    for(const term of id==='peptic'?['24 h','metoclopramida']:['borde inferior','hiperinsuflación dinámica'])expect(text).toContain(term);
+  });
   it('cubre las seis guías con identificadores únicos y sin rama predeterminada',()=>{
     expect(options).toHaveLength(15);
     for(const key of guideKeys){

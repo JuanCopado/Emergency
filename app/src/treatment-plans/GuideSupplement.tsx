@@ -1,3 +1,6 @@
+import {useState} from 'react';
+import {ReferencePreview} from './PlanDocumentView';
+import {useGuideExpiry} from './guideValidity';
 import { Link } from 'react-router-dom';
 import { GuideProducts } from './GuideProducts';
 import { GuideReader } from '../clinical-guides/GuideReader';
@@ -35,7 +38,15 @@ function Technique({code}: {code:string}) {
 }
 
 /** Spanish reference and A4 share these blocks. They never become episode actions. */
-export function GuideSupplement({id}: {id:GuideKey}) {
+export function GuidePreview({id}:{id:GuideKey}){
+  const [selection,set]=useState({id,drug:'',country:''});
+  useGuideExpiry(id);
+  const profile={...(selection.id===id?selection:{country:'',drug:''}),
+    change:(drug:string,country:string)=>set({id,drug,country})};
+  return <ReferencePreview doc={guideReference(id)}><GuideSupplement id={id} profile={profile}/></ReferencePreview>;
+}
+
+function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug:string;change:(drug:string,country:string)=>void}}) {
   const guide = getCanonicalGuide(id);
   if (!guide) return <p role="alert">Guía canónica no disponible.</p>;
   const sources = new Map(guideReference(id).sources.map(s=>[s.id,s]));
@@ -62,8 +73,22 @@ export function GuideSupplement({id}: {id:GuideKey}) {
       {cite(branch.primary??id)}
     </article>)}
     <GuideReader guide={guide} lang="es" planReference/>
-    {id==='hypertensive-emergencies'&&<IvAntihypertensiveReference moduleId="iv-antihypertensive-selection"/>}
-    <GuideProducts id={id}/>
+    {id==='hypertensive-emergencies'&&<>
+      <section data-international className="space-y-2">
+        <h3 className="font-bold">Antihipertensivos IV · núcleo internacional · sin selección</h3>
+        <p>Encefalopatía y presentaciones neurológicas seleccionadas. Considerar nicardipino o labetalol según el circuito y sus exclusiones. El nimodipino no los sustituye. Clevidipino exige revisar alergia a huevo o soja, metabolismo lipídico y estenosis aórtica grave.</p>
+        <p>Síndrome aórtico agudo. Controlar primero el impulso con esmolol o labetalol si es seguro. Solo después considerar vasodilatación si persiste hipertensión. No iniciar un vasodilatador aislado ante taquicardia.</p>
+        <p>Edema pulmonar hipertensivo o síndrome coronario agudo seleccionado. Valorar nitrato titulable. Evitar ante hipotensión, dependencia de precarga, infarto de ventrículo derecho o uso reciente de inhibidores de PDE5.</p>
+        <p>Gestación y puerperio. Derivar al circuito obstétrico específico. Labetalol IV, hidralazina IV o nifedipino oral de liberación inmediata son alternativas de ese circuito. Nunca nifedipino sublingual. Fuera del episodio simulado.</p>
+        <p>Crisis simpaticomimética. Tratar la causa y evitar betabloqueo aislado sin apoyo de toxicología. Reservar el nitroprusiato para rescate monitorizado por riesgo de toxicidad.</p>
+        <p className="border-s-4 border-warn ps-2"><strong>Discrepancia de labetalol IV</strong> · El núcleo internacional recoge 20 mg IV en 2 minutos y, si procede, 40–80 mg cada 10 minutos hasta un máximo acumulado habitual de 300 mg. La ficha española de Trandate difiere en bolo, intervalo y límite. No combinar ni intercambiar pautas. Verificar producto, ficha y contraindicaciones antes de proponerlo.</p>
+        <p>Monitorizar ECG, presión y perfusión. Suspender y reevaluar ante hipotensión, bradicardia, bloqueo, broncoespasmo o deterioro de la función cardiaca.</p>
+        <a className="underline" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d7c53b1c-b6a5-482a-a7c8-7425d9cd9ef8">DailyMed · Labetalol IV · dosis repetidas</a>
+        <Link className="no-print block underline" to="/guides/iv-antihypertensive-selection">Consultar módulo de selección IV</Link>
+      </section>
+      <IvAntihypertensiveReference moduleId="iv-antihypertensive-selection" profile={profile}/>
+    </>}
+    <GuideProducts id={id} {...profile}/>
     {id==='potassium-emergencies' && <ProtocolSteps population="adult" lang="es" copy={copy.es}/>}
     {procedures[id]?.map(code => <Technique key={code} code={code}/>)}
     <Link className="no-print underline" to={'/guides/'+id}>Abrir la guía y sus herramientas</Link>

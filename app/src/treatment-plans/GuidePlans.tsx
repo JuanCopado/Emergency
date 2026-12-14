@@ -3,9 +3,9 @@ import {useTranslation} from 'react-i18next';
 import titles from '../clinical-guides/titles.json';
 import {getCanonicalGuide} from '../clinical-guides/canonical';
 import type {EpisodePlanFacts} from './episodePlanFacts';
-import {guideKeys,guideReference,type GuideKey} from './guideReference';
-import {GuideSupplement} from './GuideSupplement';
-import {ReferencePreview} from './PlanDocumentView';
+import {guideKeys,type GuideKey} from './guideReference';
+import {GuidePreview} from './GuideSupplement';
+
 
 import {GuideReader} from '../clinical-guides/GuideReader';
 
@@ -26,10 +26,10 @@ export default function GuidePlans({episode,requested,onApply}:{requested?:Guide
     {key&&guide&&<div key={key} className="space-y-3">
       {blocked&&<p role="status" className="font-semibold text-warn">Hay datos pendientes o contradictorios. No se ha seleccionado tratamiento.</p>}
       {onApply&&<button type="button" className="btn-primary min-h-11" onClick={()=>onApply(key)}>Preparar propuesta para este episodio</button>}
-      {lang==='es'&&<ReferencePreview doc={guideReference(key)}><GuideSupplement id={key}/></ReferencePreview>}
+      {lang==='es'&&<GuidePreview key={key} id={key}/>}
       {lang!=='es'&&<GuideReader guide={guide} lang={lang}/>}
       {lang!=='es'&&<details><summary>Original en español · Traducción pendiente / Translation pending</summary>
-        <ReferencePreview doc={guideReference(key)}><GuideSupplement id={key}/></ReferencePreview></details>}
+        <GuidePreview key={key} id={key}/></details>}
     </div>}
   </section>;
 }

@@ -1,3 +1,4 @@
+import {guideExpired} from './guideValidity';
 import type {GuideKey} from '../clinical-guides/guidePlanKeys';
 import paths from '../clinical-guides/decisionPaths.json';
 import titles from '../clinical-guides/titles.json';
@@ -34,7 +35,7 @@ const profiles = {
   'upper-gi-bleeding': {
     source:'ESGE · hemorragia por úlcera péptica 2026',
     initial:'Valorar vía aérea, perfusión y pérdidas. Obtener accesos venosos, hemograma y pruebas de compatibilidad. Revisar cirrosis y antitrombóticos.',
-    options:'Si se sospecha origen varicoso, activar tratamiento vasoactivo, profilaxis antibiótica y endoscopia según protocolo. Si se sospecha úlcera, valorar inhibidor de la bomba de protones sin retrasar la hemostasia endoscópica.',
+    options:'En probable úlcera, organizar endoscopia dentro de las 24 h desde la presentación tras reanimación adecuada. Si persiste inestabilidad, coordinación inmediata. Cuando esté indicada preparación y falte eritromicina IV, valorar metoclopramida IV solo en casos seleccionados. Si se sospecha origen varicoso, activar tratamiento vasoactivo, profilaxis antibiótica y endoscopia según protocolo. Si se sospecha úlcera, valorar inhibidor de la bomba de protones sin retrasar la hemostasia endoscópica.',
     avoid:'No extrapolar la pauta de úlcera a varices ni guiar la transfusión en shock solo por la hemoglobina. Individualizar reversión y reinicio de antitrombóticos.',
     watch:'Revisar perfusión, hemoglobina y signos de resangrado. Reevaluar la necesidad de protección de vía aérea.',
     next:'Tras estabilización, coordinar endoscopia. En recidiva ulcerosa, repetir endoscopia terapéutica y valorar embolización o cirugía si falla.',
@@ -66,7 +67,7 @@ export function guideReference(key:GuideKey,now=Date.now()){
   for(const [id,url,title] of links[key as keyof typeof links]??[]){
     if(id&&url&&title)sources[id]={title,url};
   }
-  const expired=now>=Date.parse(path.checked+'T00:00:00Z')+path.days*86400000;
+  const expired=guideExpired(key,now);
   const vs=[yes,no].map((detail,i)=>{
     const plan:PlanSnapshot={
       initial:[p.initial,p.options],lines:[],missing:[],blocks:[],

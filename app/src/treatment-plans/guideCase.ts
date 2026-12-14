@@ -1,4 +1,4 @@
-import {checkGuideSample,type Sample} from './guidePotassium';
+import {checkGuideSample,compareSample,type Sample} from './guidePotassium';
 import {actionChecks} from './actionReview';
 import type {EpisodePlanFacts} from './episodePlanFacts';
 import type {PlanSnapshot} from './planDocument';
@@ -16,19 +16,22 @@ type Branch = Option & {
 };
 type Answers = Record<string,'yes'|'no'|undefined>;
 
+export const ulcerTiming='Organizar endoscopia dentro de las primeras 24 h desde la presentación tras reanimación adecuada. Si persisten inestabilidad o hemorragia incontrolada, coordinar de inmediato con digestivo, anestesia, radiología intervencionista y cirugía.';
+export const ulcerPrep='Si hay sangrado grave o activo con sangre retenida probable, valorar eritromicina IV antes de la endoscopia. Si no está disponible, la metoclopramida IV solo es una alternativa condicional en pacientes seleccionados. Revisar QT, interacciones y riesgos extrapiramidales y serotoninérgicos. No retrasar la endoscopia.';
+export const pleuralSafety='Confirmar lado, punto de acceso, dispositivo y rescate antes de intervenir. Evitar el paquete neurovascular del borde inferior de la costilla. El sitio depende de la técnica, el contexto y el protocolo local.';
 const potassiumReview='He revisado el potasio actual, la validez de la muestra, el ECG, el magnesio, las pérdidas y la función renal.';
 const potassiumUrgency='ECG inmediato y monitorización continua. No retrasar la atención urgente para repetir una muestra.';
 const pressureReview='He confirmado la medición de presión y evaluado la afectación neurológica, cardiaca, aórtica, renal y retiniana.';
 const infectionReview='He revisado inmunidad, alergias, función renal y resistencias locales para la cobertura empírica.';
-const infectionInitial='Evaluar vía aérea, perfusión, convulsiones y aislamiento. Obtener hemocultivos sin retrasar el tratamiento.';
-const infectionDestination='Coordinar con infecciosas y activar cuidados críticos ante deterioro de conciencia, crisis o shock.';
+const infectionInitial='Evaluar vía aérea, perfusión, convulsiones y aislamiento. Obtener hemocultivos sin retrasar el tratamiento. Diferenciar infección bacteriana, encefalitis, absceso y causas vasculares o metabólicas.';
+const infectionDestination='Ingreso hospitalario y seguimiento de secuelas neurológicas y auditivas. Coordinar con infecciosas y activar cuidados críticos ante deterioro de conciencia, crisis o shock.';
 const bacterialStep='Iniciar antibióticos empíricos sin demora según el protocolo aplicable. Valorar dexametasona antes o junto a la primera dosis si está indicada.';
 const bleedInitial='Revisar vía aérea, perfusión, pérdidas, antitrombóticos y comorbilidad. Obtener accesos venosos y pruebas de compatibilidad.';
-const tamponadeInitial='Activar cardiología y cirugía cardiaca. Valorar perfusión y realizar ecografía cardiaca inmediata sin interrumpir la reanimación.';
+const tamponadeInitial='Activar cardiología y cirugía cardiaca. Valorar perfusión y realizar ecografía cardiaca inmediata sin interrumpir la reanimación. Correlacionar distribución del derrame, colapso derecho y congestión venosa. Excluir otras causas de shock. La PA conservada no lo descarta.';
 const tamponadeMonitor='Tras el drenaje, reevaluar presión, perfusión, conciencia y ecografía. Si persiste shock, buscar reacumulación, coágulos, sangrado o disfunción ventricular.';
 const pleuralCheck='La sospecha de neumotórax a tensión se acompaña de inestabilidad hemodinámica o compromiso respiratorio grave.';
 const pleuralInitial='Activar reanimación, corregir hipoxemia y obtener acceso vascular. No esperar radiografía ni trasladar a TC al paciente inestable.';
-const pleuralMonitor='Reevaluar de inmediato presión, oxigenación, trabajo respiratorio y entrada bilateral de aire. Si no mejora, revisar acceso pleural y otras causas de shock.';
+const pleuralMonitor='Reevaluar de inmediato presión, oxigenación, trabajo respiratorio y entrada bilateral de aire. Comprobar acceso pleural y respuesta con imagen si está disponible sin demora. Ante fracaso, buscar embolia pulmonar masiva, taponamiento, hemorragia o hiperinsuflación dinámica.';
 const pleuralDestination='Organizar drenaje pleural definitivo, confirmar respuesta y coordinar vigilancia con el equipo especialista y críticos.';
 
 // Selected branches of the canonical adult modules. Never infer a drug, device,
@@ -54,7 +57,7 @@ const branches:Record<GuideKey,Branch[]>={
       initial:potassiumUrgency,
       steps:[['Redistribución','Aplicar el protocolo hospitalario de insulina soluble y glucosa IV con vigilancia de hipoglucemia.'],
         ['Eliminación','Valorar la necesidad de diálisis. Los captores no sustituyen una diálisis indicada.','potassium-emergencies']],
-      monitor:'Controlar glucemia y potasio seriados según el protocolo hospitalario. Vigilar rebote y aparición de cambios en el ECG.',
+      monitor:'Tras insulina controlar glucemia basal y a los 30, 60, 90, 120, 180, 240, 300 y 360 minutos. Ampliar según riesgo. Potasio a las 1, 2, 4, 6 y 24 horas. Vigilar rebote y cambios en el ECG.',
       destination:'Coordinar con nefrología y críticos si persiste gravedad o aparece toxicidad eléctrica.',
       warning:'Un ECG inicialmente normal no descarta gravedad. Si cambia el ECG, reevaluar de inmediato la protección miocárdica.',
     },
@@ -63,8 +66,8 @@ const branches:Record<GuideKey,Branch[]>={
       checks:[potassiumReview,'He confirmado hipopotasemia sin criterios de reposición urgente IV y tolerancia oral.'],
       initial:'Identificar síntomas, pérdidas activas y posible déficit de magnesio.',
       steps:[['Reposición oral','Priorizar la reposición oral según el producto y protocolo verificados. Abordar las pérdidas persistentes.']],
-      monitor:'Reevaluar síntomas, potasio, magnesio y función renal.',
-      destination:'Revisar respuesta y seguimiento antes de decidir el destino. Escalar si aparecen síntomas graves o cambios eléctricos.',
+      monitor:'Reevaluar síntomas, potasio, magnesio y función renal antes de repetir. Determinar causa y revisar diuréticos y pérdidas digestivas.',
+      destination:'Plantear seguimiento ambulatorio solo con estabilidad, tolerancia oral, causa abordada y control analítico acordado. Escalar si aparecen síntomas graves o cambios eléctricos.',
       warning:'No asumir que la tolerancia oral descarta una alteración grave.',
     },
     {
@@ -81,7 +84,7 @@ const branches:Record<GuideKey,Branch[]>={
     {
       id:'organ-injury',label:'Con daño agudo de órgano diana',
       checks:[pressureReview,'He confirmado daño agudo y revisado el objetivo, las contraindicaciones y el circuito específico del órgano afectado.'],
-      initial:'Activar el circuito del órgano afectado y monitorizar de forma continua.',
+      initial:'Activar el circuito del órgano afectado y monitorizar de forma continua. Documentar PA, perfusión, ECG, función renal y signos neurológicos. Diferenciar ictus, síndrome aórtico, edema pulmonar, isquemia coronaria y causas tóxicas.',
       steps:[['Reducción dirigida','Titular el antihipertensivo IV seleccionado por el equipo según el objetivo y el ritmo propios del síndrome.']],
       monitor:'Reevaluar presión, estado neurológico y perfusión en cada ajuste. Revisar la titulación ante hipoperfusión.',
       destination:'Continuar en una unidad monitorizada con apoyo del equipo responsable del órgano afectado.',
@@ -103,7 +106,7 @@ const branches:Record<GuideKey,Branch[]>={
       checks:[infectionReview,'He confirmado sospecha bacteriana y que la punción lumbar es segura y no demora el antibiótico.'],
       initial:infectionInitial,
       steps:[['Muestras','Obtener líquido cefalorraquídeo si continúa siendo seguro y no retrasa el tratamiento.'],['Cobertura bacteriana',bacterialStep]],
-      monitor:'Vigilar conciencia, crisis y perfusión. Revisar microbiología y ajustar cobertura.',
+      monitor:'Vigilar conciencia, crisis y perfusión. Revisar celularidad, glucosa, proteínas, Gram, cultivo y pruebas moleculares del LCR. Ajustar cobertura al resultado.',
       destination:infectionDestination,warning:'Si la punción deja de ser segura, diferirla sin retrasar los antimicrobianos.',
     },
     {
@@ -129,8 +132,8 @@ const branches:Record<GuideKey,Branch[]>={
       id:'peptic',label:'Probable hemorragia por úlcera péptica',
       checks:['He revisado estabilidad, antitrombóticos y posibles signos de hipertensión portal. El origen probable es ulceroso.'],
       initial:bleedInitial,
-      steps:[['Control endoscópico','Coordinar endoscopia tras la reanimación. Valorar inhibidor de la bomba de protones según protocolo sin retrasar la endoscopia.']],
-      monitor:'Vigilar pérdidas, hemoglobina y perfusión. Ante recidiva ulcerosa, repetir endoscopia terapéutica.',
+      steps:[['Control endoscópico',ulcerTiming+' Valorar IBP IV según protocolo sin retrasar la endoscopia.'],['Preparación selectiva',ulcerPrep],['Hemostasia y prevención','En Forrest Ia, Ib o IIa coordinar hemostasia mecánica o térmica. En IIb individualizar manejo del coágulo con equipo experto. Tras hemostasia de alto riesgo valorar IBP de alta dosis durante 72 h según protocolo. Sin pauta predeterminada.']],
+      monitor:'Vigilar pérdidas, hemoglobina y perfusión. Ante recidiva ulcerosa, repetir endoscopia terapéutica. Investigar y tratar H. pylori, revisar AINE y coordinar reintroducción de antitrombóticos.',
       destination:'Coordinar de inmediato con digestivo y anestesia si persiste inestabilidad. Valorar embolización si fracasa la segunda hemostasia y cirugía si no es viable o falla.',
       warning:'En shock no decidir la transfusión solo por la hemoglobina. No usar adrenalina como única técnica hemostática.',
     },
@@ -138,10 +141,10 @@ const branches:Record<GuideKey,Branch[]>={
       id:'variceal',label:'Sospecha de sangrado varicoso en cirrosis',primary:'d258c7d1edb367',
       checks:['He confirmado cirrosis y sospecha varicosa. He revisado alergias, resistencia local, antitrombóticos y contraindicaciones de los vasoactivos.'],
       initial:bleedInitial,
-      steps:[['Vasoactivo','Iniciar tratamiento vasoactivo según protocolo de hemorragia varicosa.','650cfc0529a898'],
-        ['Control del foco','Iniciar profilaxis antibiótica y organizar endoscopia tras la reanimación hemodinámica.']],
+      steps:[['Vasoactivo','Iniciar tratamiento vasoactivo según protocolo de hemorragia varicosa. Valorar terlipresina, octreótido o somatostatina sin selección por defecto. Vigilar sodio con terlipresina. Reevaluar duración con hepatología.','650cfc0529a898'],
+        ['Control del foco','Iniciar profilaxis antibiótica según alergias y resistencias. Tras reanimación, organizar endoscopia dentro de las 12 h desde la presentación. Si persiste inestabilidad, actuar tan pronto como sea seguro. Valorar ligadura en varices esofágicas y técnica específica experta en gástricas.']],
       monitor:'Vigilar perfusión, pérdidas y hemoglobina. Reevaluar control endoscópico y riesgo de resangrado.',
-      destination:'Coordinar con hepatología y digestivo. Ante hemorragia no controlada, activar derivación urgente para rescate especializado.',
+      destination:'Coordinar con hepatología y digestivo. Ante hemorragia no controlada, activar derivación urgente para TIPS de rescate. Valorar TIPS precoz si alto riesgo y coordinar profilaxis secundaria.',
       warning:'Distinguir varices gástricas de esofágicas antes de elegir la técnica. No generalizar la ligadura.',
     },
   ],
@@ -151,7 +154,7 @@ const branches:Record<GuideKey,Branch[]>={
       checks:['He confirmado compromiso hemodinámico y derrame accesible por imagen, con equipo experto disponible.',
         'He descartado indicaciones de drenaje quirúrgico, incluida sospecha de disección aórtica o rotura cardiaca.'],
       initial:tamponadeInitial,
-      steps:[['Drenaje guiado','Preparar pericardiocentesis con imagen en tiempo real, monitorización y técnica estéril. Drenar gradualmente y verificar respuesta.']],
+      steps:[['Drenaje guiado','Preparar pericardiocentesis con imagen en tiempo real, monitorización y técnica estéril. Seleccionar por imagen el trayecto seguro más corto. Aspirar gradualmente y verificar respuesta clínica y ecográfica. Considerar catéter y estudio del líquido sin demorar estabilización. Detener y escalar ante arritmia, lesión, sangrado o neumotórax.']],
       monitor:tamponadeMonitor,destination:'Ingreso en críticos. Escalar a cirugía ante aspiración fallida, sangrado, lesión o shock persistente.',
       warning:'Evitar reducir la precarga. La sedación y la presión positiva pueden precipitar colapso.',
     },
@@ -159,7 +162,7 @@ const branches:Record<GuideKey,Branch[]>={
       id:'surgical',label:'Taponamiento de resolución quirúrgica',
       checks:['He confirmado compromiso hemodinámico y causa quirúrgica probable o acceso percutáneo inseguro o fallido.'],
       initial:tamponadeInitial,
-      steps:[['Control quirúrgico','Coordinar cirugía urgente y soporte de perfusión como puente, sin retrasar el control de la causa.']],
+      steps:[['Control quirúrgico','Coordinar cirugía urgente y soporte de perfusión como puente, sin retrasar el control de la causa. Identificar hemopericardio traumático, disección, rotura, coágulo, colección loculada o infección purulenta.']],
       monitor:tamponadeMonitor,destination:'Coordinar traslado inmediato al equipo quirúrgico y vigilancia posterior en críticos.',
       warning:'Ante sospecha de disección tipo A, evitar el vaciado pericárdico completo de rutina por riesgo de agravar la hemorragia.',
     },
@@ -168,17 +171,17 @@ const branches:Record<GuideKey,Branch[]>={
     {
       id:'catheter',label:'Descompresión pleural con catéter',
       checks:[pleuralCheck,'El equipo entrenado ha confirmado lado, sitio, dispositivo y rescate para descompresión con catéter según protocolo.'],
-      initial:pleuralInitial,
+      initial:pleuralInitial+' '+pleuralSafety,
       steps:[['Descompresión inmediata','Realizar descompresión pleural con catéter según protocolo. Confirmar acceso y respuesta clínica.']],
-      monitor:pleuralMonitor+' Descartar obstrucción o mala posición del dispositivo.',destination:pleuralDestination,
+      monitor:pleuralMonitor+' Descartar obstrucción o mala posición del dispositivo. Si falla, activar de inmediato el rescate por equipo capacitado, incluida toracostomía si procede.',destination:pleuralDestination,
       warning:'La mejoría inicial no excluye recurrencia. El catéter de descompresión no sustituye al drenaje definitivo.',
     },
     {
       id:'open',label:'Toracostomía abierta',
       checks:[pleuralCheck,'El contexto y el protocolo permiten toracostomía abierta. El equipo experto ha confirmado lado, sitio, material y rescate.'],
-      initial:pleuralInitial,
+      initial:pleuralInitial+' '+pleuralSafety,
       steps:[['Descompresión inmediata','Realizar toracostomía abierta por personal entrenado según protocolo. Confirmar acceso y respuesta clínica.']],
-      monitor:pleuralMonitor,destination:pleuralDestination,
+      monitor:pleuralMonitor+' Si fracasa la toracostomía, reevaluar permeabilidad y acceso con el equipo experto y coordinar drenaje definitivo urgente.',destination:pleuralDestination,
       warning:'Una ecografía limitada no excluye el cuadro. No retrasar el control de la causa por medidas de soporte.',
     },
   ],
@@ -208,6 +211,14 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   if(!branch)return {missing,blocks,actions:[],initial:[],lines:[],monitoring:[],destination:[],warnings:[],sourceIds:[]};
   const match=key==='potassium-emergencies'&&sample?checkGuideSample(branchId,sample):undefined;
   if(match?.reason)hold('*',match.reason);
+  if(key==='potassium-emergencies'&&sample){
+    const history=episode.reviewLiterals?.length?episode.reviewLiterals:[{text:episode.caseText,document:'Historia'}];
+    const observations=compareSample(history,sample);
+    if(observations.some(o=>o.discrepancy))
+      hold('*','Conciliar el potasio de la historia y la transcripción. Confirmar valor y unidad en la fuente antes de vincular.');
+    if(observations.length&&(!sample.origin||!sample.date||!sample.time))
+      hold('*','Confirmar origen, fecha y hora de la muestra antes de cotejar la cifra de la historia.');
+  }
   const doc=guideReference(key);
   const source=branch.primary??key;
   const sourceIds=[...new Set([source,...branch.steps.map(step=>step[2]??source)])];

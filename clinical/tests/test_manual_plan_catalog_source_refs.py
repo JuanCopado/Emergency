@@ -24,6 +24,26 @@ def note_with(refs, age=45):
 
 
 class ManualPlanCatalogSourceRefs(unittest.TestCase):
+    def test_imp12_expired_after_review(self):
+        from datetime import datetime, timezone, timedelta
+        from unittest.mock import patch
+        from canonical_references import CATALOG_FILES
+        paths = json.loads(CATALOG_FILES["guide"].read_text(encoding="utf-8"))
+        path = paths["potassium-emergencies"]
+        limit = datetime.fromisoformat(path["checked"]).replace(tzinfo=timezone.utc) + timedelta(days=path["days"])
+        for key in ("potassium-emergencies", "link-42e6cd67a52a73"):
+            note = review(complete_draft(add_manual_draft(note_with([{"catalog": "guide", "id": key}]))))
+            history = copy.deepcopy(note)
+            with patch("canonical_references.datetime", wraps=datetime) as clock:
+                clock.now.return_value = limit - timedelta(seconds=1)
+                self.assertFalse(validate_for_export(note)["blocked"])
+                clock.now.return_value = limit
+                self.assertTrue(validate_for_export(note)["blocked"])
+                for fmt in ("pdf", "docx", "json"):
+                    with self.assertRaises(ValueError):
+                        export_note_bytes(note, fmt)
+            self.assertEqual(note, history)
+
     def test_imp12_guide_citations_export_in_pdf_and_docx(self):
         from io import BytesIO
         from xml.etree import ElementTree
