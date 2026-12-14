@@ -1,0 +1,120 @@
+import {products} from './guideProductData';
+import {guideChoices,type Choice,type Selection} from './guideInterventions';
+import type {EpisodePlanFacts} from './episodePlanFacts';
+import type {Sample} from './guidePotassium';
+
+type Regimen={
+  id:string; branches:string[]; option?:string; product?:string;
+  label:string; source:string; extra?:string; detail:string; check:string;
+  line?:Choice['line']; eligible?:(facts:EpisodePlanFacts,sample?:Sample)=>boolean;
+};
+const [lab]=products['hypertensive-emergencies'];
+const [cef,acic]=products['cns-infection'];
+const shift=guideChoices('hyper-severe').find(c=>c.id==='shift')!;
+const bacterial=['bacterial-lp','bacterial-defer'];
+const numeric=(s?:string)=>s&&/^\d+(?:[.,]\d+)?$/u.test(s)?Number(s.replace(',','.')):NaN;
+const labetalol={
+  branches:['organ-injury'],option:'general',source:'4907177b90618c',
+  check:'He confirmado la presentación española, el objetivo individual, el límite de descenso y el registro de dosis previas. He excluido infarto, bajo gasto, insuficiencia cardiaca y las contraindicaciones descritas.',
+  detail:[lab.indication,lab.limits,lab.monitor,'Interrumpir si se alcanza el objetivo o hay signos de hipoperfusión, bloqueo, bradicardia, broncoespasmo o hipotensión. No combinar modalidades.'].join(' '),
+};
+const cefSafety=[cef.contra,cef.limits,cef.monitor].join(' ');
+const profiles:Regimen[]=[
+  ...['gluconate','chloride'].map(option=>({
+    id:'shift-'+option,option,branches:['hyper-ecg'],label:'Redistribución tras protección cardíaca · K ≥ 6,5 mmol/L',
+    source:'08b41f51d40574',detail:shift.detail,check:shift.confirm+' He confirmado hiperpotasemia grave fuera de parada y el plan de eliminación.',
+    line:shift.line,eligible:(_:EpisodePlanFacts,s?:Sample)=>numeric(s?.value)>=6.5,
+  })),
+  {id:'braun-peripheral',branches:['hypo-iv'],option:'pump',product:'es-60354',source:'ea5f6a90441f24',
+    label:'Braun 60354 · comprobación de la reposición periférica',
+    detail:'Concentrado 2 mEq/mL. Diluir, homogeneizar y verificar con bomba. Nunca directo. Límites de ficha adulta de 50 mmol/L y 150 mmol/día. En esta vía mantener el límite más restrictivo de 40 mmol/L y revisar el ritmo habitual de 10 mmol/h. No confundir máximos con objetivos.',
+    check:'He cotejado con farmacia la suma diaria de aportes, dilución periférica, ritmo y bomba. Revisión inmediata ante oliguria, cambios ECG o deterioro renal.'},
+  {id:'meinsol-peripheral',branches:['hypo-iv'],option:'pump',product:'es-61371',source:'00d164a1b9652e',
+    label:'Meinsol 61371 · comprobación de la reposición periférica',
+    detail:'Concentrado 2 mEq/mL. Diluir y mezclar antes de conectar la bomba. Nunca directo. Hasta 40 mEq/L en esta propuesta periférica. Revisar el ritmo habitual de 10 mmol/h. Si cambia la función renal, suspender la validación y revisar reducción individual y diuresis.',
+    check:'He verificado pauta sin ajuste, aportes acumulados, dilución, ritmo, bomba y vigilancia renal y ECG. No aplicar excepciones de concentración.'},
+  {...labetalol,id:'trandate-bolus',label:lab.name+' · bolos',
+    line:{name:lab.name,dose:'50 mg',route:'IV',timing:'En al menos 1 minuto. Reevaluar antes de cada repetición a intervalos de 5 minutos.',
+      administration:'Solución de 5 mg/mL. Máximo acumulado 200 mg por esta modalidad.',condition:labetalol.check}},
+  {...labetalol,id:'trandate-infusion',label:lab.name+' · perfusión para otras causas',
+    line:{name:lab.name,dose:'Aproximadamente 2 mg/min',route:'IV',timing:'Hasta respuesta. Interrumpir entonces y reevaluar.',
+      administration:'Preparar 1 mg/mL en glucosa al 5 %. Confirmar límite individual y bomba. No aplicar al posinfarto.',condition:labetalol.check}},
+  {id:'normon-meningitis',branches:bacterial,source:'e1baa425d5e771',extra:'0e8b5a9b94b387',label:cef.name+' · cobertura empírica de base',
+    detail:cefSafety+' Revisar por separado la cobertura de Listeria y neumococo resistente. No constituye por sí sola el esquema completo.',
+    eligible:e=>numeric(e.values.weight)>=50&&numeric(e.values.crcl)>=10,
+    check:'He confirmado peso actual ≥50 kg y ClCr ≥10 mL/min en la historia, sin diálisis, hipersensibilidad ni conflicto con calcio. He conciliado riesgo de Listeria, resistencias y cobertura adicional con el protocolo.',
+    line:{name:cef.name,dose:'2 g',route:'IV',timing:'Cada 12 horas, máximo 4 g/día.',administration:cef.preparation,condition:'Adulto sin contraindicación. Revisar microbiología y cobertura adicional de inmediato.'}},
+  {id:'severe-allergy',branches:bacterial,source:'a834fa234876c2',label:'Alergia grave · consulta inmediata con infecciosas',
+    detail:'NICE NG240 §1.6.16. Valorar cloranfenicol con el especialista y, ante riesgo de Listeria, la combinación con cotrimoxazol. Revisar alergias, interacciones, función renal y hemograma. Sin pauta validada en esta propuesta.',
+    check:'He confirmado alergia grave y activación del circuito especializado, sin seleccionar un betalactámico.'},
+  ...([
+    ['normal','Función renal normal confirmada',8,50,Infinity],
+    ['intermediate','ClCr mayor de 25 y hasta 50 mL/min',12,25,50],
+    ['low','ClCr mayor de 10 y menor de 25 mL/min',24,10,25],
+    ['very-low','ClCr de 0 a menos de 10 mL/min',24,-1,10],
+  ] as const).map(([id,band,h,min,max])=>({
+    id:'hikma-'+id,branches:['hsv'],option:'renal',label:acic.name+' · '+band,source:'df183fdac2172b',
+    detail:acic.limits+' '+acic.monitor,check:'He confirmado '+band+', peso de dosificación, hidratación, ausencia de diálisis y de contraindicaciones. No uso filtrado indexado.',
+    eligible:(e:EpisodePlanFacts)=>{
+      const cl=numeric(e.values.crcl);
+      return numeric(e.values.weight)>0&&cl>min&&(max===50?cl<=max:cl<max);
+    },
+    line:{name:acic.name,dose:id==='very-low'?'5 mg/kg':'10 mg/kg',route:'IV',timing:'Cada '+h+' horas.',administration:acic.preparation,condition:band+'. Sin cálculo automático. Reevaluar si cambia la función renal.'},
+  })),
+  {id:'eso-continuous',branches:['peptic'],option:'ppi-continuous',label:'Esomeprazol Normon 40 mg · tras endoscopia terapéutica',source:'5532f05be537e4',
+    detail:'Controlar resangrado, revisar interacciones y estabilidad de cada preparación y continuar supresión ácida oral según digestivo.',
+    check:'He confirmado hemostasia de úlcera gástrica o duodenal, sin hepatopatía grave, alergia a benzimidazoles ni nelfinavir. He revisado clopidogrel e interacciones.',
+    line:{name:'Esomeprazol · Normon',dose:'80 mg en 30 minutos',route:'IV',timing:'Después 8 mg/h durante 71,5 horas. Total 72 horas incluida la carga.',
+      administration:'Para 80 mg disolver dos viales de 40 mg en hasta 100 mL de NaCl al 0,9 %. Comprobar recambios con farmacia.',condition:'Solo tras hemostasia endoscópica. No extrapolar a insuficiencia hepática grave.'}},
+  ...(['IV','oral'] as const).map(route=>({
+    id:'ppi-'+route,branches:['peptic'],option:'ppi-intermittent',source:'upper-gi-bleeding',label:'IBP intermitente · '+route,
+    detail:'Alternativa de alta dosis por vía '+route+' cada 12 horas tras hemostasia. Concretar producto, dosis y transición con digestivo. Vigilar recidiva.',
+    check:'He verificado viabilidad de la vía '+route+' y protocolo de alta dosis. Sin sumar perfusión continua.',
+  })),
+  ...(['under','middle','over'] as const).map((band,i)=>({
+    id:'glypressin-'+band,branches:['variceal'],option:'terlipressin',source:'1e73b967a46832',
+    label:'Glypressin · acetato de terlipresina · '+['menos de 50 kg','50–70 kg','más de 70 kg'][i],
+    check:'He confirmado hemorragia por varices esofagogástricas y peso actual. He descartado cardiopatía isquémica, vasculopatía periférica grave, hiponatremia grave y demás contraindicaciones.',
+    eligible:(e:EpisodePlanFacts)=>{
+      const w=numeric(e.values.weight);
+      return w>0&&(band==='under'?w<50:band==='middle'?w>=50&&w<=70:w>70);
+    },
+    detail:'Vigilar PA, ECG, QT, oxigenación, isquemia, sodio y balance. Revisar reacciones adversas de inmediato. Prevalece el máximo de esta presentación sobre el intervalo general de la guía.',
+    line:{name:'Terlipresina acetato · Glypressin',dose:['1 mg','1,5 mg','2 mg'][i]!,route:'IV',timing:'Bolo cada 4 horas. Revisar control de la hemorragia a las 24 horas. Máximo 48 horas.',
+      administration:'Comprobar ampolla de 1 mg de acetato y acceso IV. No usar pauta de síndrome hepatorrenal.',condition:'Confirmar peso y tolerancia antes de repetir.'},
+  })),
+  {id:'sandostatin',branches:['variceal'],option:'octreotide',source:'247b5db5201552',label:'Octreótido · Sandostatin 50 microgramos/mL',
+    check:'He confirmado sangrado por varices gastroesofágicas en cirrosis, tratamiento específico asociado, tolerancia y seguridad cardiaca y metabólica.',
+    detail:'Revisar frecuencia, conducción cardiaca, glucemia y tratamientos hipoglucemiantes. Reevaluar respuesta y duración con hepatología.',
+    line:{name:'Octreótido · Sandostatin',dose:'25 microgramos/h',route:'IV',timing:'Perfusión continua durante 5 días.',administration:'Admite dilución en suero salino fisiológico. Verificar bomba.',condition:'Asociado a tratamiento específico de las varices.'}},
+  {id:'gp-pharm',branches:['variceal'],option:'somatostatin',source:'e07c9fa27fb87b',label:'Somatostatina GP Pharm 3 mg · origen esofágico',
+    eligible:e=>numeric(e.values.crcl)>30&&numeric(e.values.weight)>0,
+    check:'He confirmado origen esofágico, peso, ClCr superior a 30 mL/min y ausencia de contraindicaciones. He conciliado la carga con el protocolo.',
+    detail:'Monitorizar PA durante la carga y controlar glucemia y frecuencia. No aplicar a insuficiencia renal grave.',
+    line:{name:'Somatostatina · GP Pharm',dose:'250 microgramos de carga IV en unos 3 minutos',route:'IV',timing:'Inmediatamente después, perfusión continua de 3,5 microgramos/kg/h durante 48–120 horas.',
+      administration:'Comprobar reconstitución y bomba para perfusión uniforme sin interrupciones.',condition:'Varices esofágicas. Complementa el control del foco.'}},
+  {id:'echo-drain',branches:['percutaneous'],label:'Drenaje ecoguiado · preparación y seguridad',source:'9525d2f8dec99e',
+    check:'He confirmado ventana segura, operador experto, material estéril, monitorización y rescate quirúrgico. He descartado causa de resolución quirúrgica inmediata.',
+    detail:'1. Preparar ecógrafo con funda estéril, anestesia local, aguja con vaina, jeringa, guía J, dilatador, catéter pigtail y colector. 2. Elegir por eco la ruta segura a la colección y aspirar bajo control. 3. Confirmar posición pericárdica antes de dilatar. Si hay sangre o duda de punción miocárdica, detener el avance y verificar por eco. 4. Pasar guía, controlar posición, dilatar y colocar catéter. Retirar guía, conectar, fijar y registrar débito. 5. Reevaluar perfusión y derrame por eco. Ante arritmia, hemorragia, deterioro o reacumulación activar rescate especializado.'},
+  {id:'surgical-backup',branches:['surgical'],label:'Transferencia a cirugía · contingencia',source:'9525d2f8dec99e',
+    check:'He confirmado mecanismo, destino quirúrgico, equipos de traslado y rescate.',
+    detail:'Comunicar causa sospechada, eco, perfusión y evolución al equipo quirúrgico. Coordinar traslado monitorizado con soporte de reanimación. Ante deterioro, reevaluación inmediata con cirugía. No extrapolar la vía percutánea de rutina.'},
+  {id:'catheter-rescue',branches:['catheter'],label:'Catéter · comprobación y rescate',source:'tension-pneumothorax',extra:'b8157262f7b2f1',
+    check:'He cotejado lado, sitio, longitud útil y calibre con el protocolo y confirmado disponibilidad de drenaje y rescate.',
+    detail:'1. Preparar antiséptico, protección estéril, dispositivo verificado y equipo de drenaje. 2. Confirmar referencias anatómicas y descomprimir según protocolo. 3. Comprobar respuesta ventilatoria y circulatoria, fijación y permeabilidad. 4. Si persiste el compromiso, revisar acodamiento, longitud y posición sin demorar rescate experto. Completar drenaje definitivo.'},
+  {id:'open-drain',branches:['open'],label:'Trauma · toracostomía y drenaje',source:'e181f46faf8453',extra:'b8157262f7b2f1',
+    check:'He confirmado trauma, equipo entrenado, protección, analgesia según contexto, instrumental, tubo, sutura y sistema de drenaje.',
+    detail:'1. Preparar campo estéril y confirmar acceso lateral y material según protocolo. 2. Toracostomía abierta por experto seguida de drenaje pleural. 3. Conectar, asegurar con sutura y comprobar permeabilidad y respuesta. 4. Ante deterioro o recidiva, revisar desplazamiento, fuga, obstrucción o sangrado y activar rescate torácico.'},
+];
+
+export const prophylaxis:Regimen={
+  id:'cirrhosis-prophylaxis',branches:['variceal'],source:'d258c7d1edb367',label:'Profilaxis antibiótica · Baveno VII §6.9',
+  check:'He confirmado cirrosis avanzada, contexto de resistencia a quinolonas o profilaxis previa con ellas, política antimicrobiana local, ausencia de alergia relevante y compatibilidad IV.',
+  detail:'Revisar necesidad, tolerancia y fin de profilaxis con el equipo según evolución y protocolo local.',
+  line:{name:'Ceftriaxona',dose:'1 g',route:'IV',timing:'Cada 24 horas desde el ingreso.',administration:'Confirmar presentación, dilución y compatibilidad antes de utilizar.',condition:'Solo según epidemiología y protocolo local.'},
+};
+
+export function regimens(branch:string,s?:Selection){
+  return profiles.filter(p=>p.branches.includes(branch)&&(!s||(
+    (!p.option||p.option===s.option)&&(!p.product||p.product===s.kclProduct))));
+}

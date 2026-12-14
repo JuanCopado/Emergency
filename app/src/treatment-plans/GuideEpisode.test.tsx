@@ -1,3 +1,4 @@
+import {regimens} from './guideRegimens';
 import {languageNotice} from './partialLanguage';
 import {guideLabels} from './guideLabels';
 import {act,render,screen,fireEvent,cleanup,within} from '@testing-library/react';
@@ -26,6 +27,8 @@ function Episode(){
   return <>
     <button onClick={()=>setDraft(d=>({...d,workspaceText:'Caso ficticio de evaluación.',age:'48',ageUnit:'years'}))}>Cargar simulación</button>
     <button onClick={()=>setDraft(d=>({...d,age:'16'}))}>Modificar edad</button>
+    {['48 85','80 85','70 85','70 15','70 50','70 7'].map(pair=><button key={pair} onClick={()=>
+      setDraft(d=>({...d,therapyWeight:pair.split(' ')[0]!,workspaceText:'Caso simulado. ClCr '+pair.split(' ')[1]+' mL/min.'}))}>Datos renales {pair}</button>)}
     <output data-testid="note">{draft.workspaceFinal}</output>
     <output data-testid="report">{draft.discharge.report}</output>
     <output data-testid="plan">{draft.plan}</output>
@@ -61,8 +64,8 @@ async function prepareCase(id:GuideKey,branch:string,conflict=false){
     fireEvent.change(ui.getByLabelText('Fecha de muestra'),{target:{value:'2026-12-13'}});
     fireEvent.change(ui.getByLabelText('Hora de muestra'),{target:{value:'15:10'}});
   }
-  for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
-  fireEvent.click(ui.getByRole('checkbox'));
+  for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
+  fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
   for(const el of ui.queryAllByText('Revisar actuación'))fireEvent.click(el);
   return ui.getByText('Vincular actuaciones revisadas');
 }
@@ -162,10 +165,10 @@ describe('IMP-12 · circuito sintético',()=>{
     const close=ui.getByText('Vincular actuaciones revisadas');
     expect(close).toBeDisabled();
     fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:branch.id}});
-    const checkboxes=ui.getAllByRole('combobox').slice(1);
+    const checkboxes=ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check'));
     expect(checkboxes.length).toBe(branch.checks.length);
     for(const el of checkboxes)fireEvent.change(el,{target:{value:'yes'}});
-    fireEvent.click(ui.getByRole('checkbox'));
+    fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
     expect(close).toBeDisabled();
     expect(screen.getByTestId('plan')).toBeEmptyDOMElement();
     for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
@@ -197,8 +200,8 @@ describe('IMP-12 · circuito sintético',()=>{
         }
       }
       fireEvent.change(select,{target:{value:branch.id}});
-      for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
-      fireEvent.click(ui.getByRole('checkbox'));
+      for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
+      fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
       for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
       fireEvent.click(ui.getByText('Vincular actuaciones revisadas'));
       expect(episodePlanDocumentsCurrent(current)).toBe(true);
@@ -276,7 +279,7 @@ describe('IMP-12 · circuito sintético',()=>{
         }else expect(receipt.text).toContain('Hora no documentada');
         for(const value of ['4,3',k])fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value}});
         expect(episodePlanDocumentsCurrent(current)).toBe(false);
-        expect(ui.getByRole('checkbox')).not.toBeChecked();
+        expect(ui.getByRole('checkbox',{name:/He revisado el alcance/})).not.toBeChecked();
         expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
       }
       fireEvent.change(select,{target:{value:''}});
@@ -304,7 +307,7 @@ describe('IMP-12 · circuito sintético',()=>{
     expect(blocked()).toBeDisabled();
     expect(ui.getByLabelText(drug.confirm)).not.toBeChecked();
     fireEvent.click(ui.getByLabelText(focus.confirm));
-    for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
+    for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
     const close=ui.getByText('Vincular actuaciones revisadas');
     expect(close).toBeDisabled();
     fireEvent.click(ui.getByLabelText(drug.confirm));
@@ -391,7 +394,7 @@ describe('IMP-12 · circuito sintético',()=>{
     fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
     const group=ui.getByRole('group',{name:'No seleccionada · '+discarded.label});
     fireEvent.click(within(group).getByLabelText(reviewReasons[2]));
-    for(const el of ui.getAllByRole('combobox').slice(1))if(el.querySelector('option[value="yes"]'))fireEvent.change(el,{target:{value:'yes'}});
+    for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))if(el.querySelector('option[value="yes"]'))fireEvent.change(el,{target:{value:'yes'}});
     fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
     for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
     const close=ui.getByText('Vincular actuaciones revisadas');
@@ -531,8 +534,8 @@ describe('IMP-12 · circuito sintético',()=>{
     const ui=await enter();
     fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:'catheter'}});
     fireEvent.click(ui.getByLabelText('Lado derecho'));
-    for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
-    fireEvent.click(ui.getByRole('checkbox'));
+    for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
+    fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
     for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
     expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
     expect(ui.getByText(/Completar lado/)).toBeVisible();
@@ -577,3 +580,77 @@ it.each(guideKeys)('%s · cada idioma requiere abrir expresamente el original',a
     expect(current.adultPlanReview).toBeFalsy();
   }
 });
+it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.id).map(profile=>({id,branch,profile})))))(
+  'modalidad manual · $branch.id / $profile.id · revisión y exportación',async({id,branch,profile})=>{
+    mount(id);
+    const pid=profile.id;
+    const weight=pid==='glypressin-under'?'48':pid==='glypressin-over'?'80':'70';
+    const cl=({'hikma-low':'15','hikma-intermediate':'50','hikma-very-low':'7'} as Record<string,string>)[pid]??'85';
+    fireEvent.click(screen.getByText('Datos renales '+weight+' '+cl));
+    const ui=await enter();
+    const change=(label:string,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
+    change('Rama clínica',branch.id);
+    if(id==='potassium-emergencies'){
+      change('Potasio medido',profile.product?'2,4':'6,8');
+      fireEvent.click(ui.getByLabelText('mmol/L'));
+      fireEvent.click(ui.getByLabelText('Informe de laboratorio'));
+      change('Fecha de muestra','2026-12-13');
+      change('Hora de muestra','15:10');
+    }
+    if(id==='tension-pneumothorax'){
+      fireEvent.click(ui.getByLabelText('Lado derecho'));
+      change('Sitio anatómico previsto','Sitio simulado');
+      change('Material o dispositivo previsto','Equipo simulado');
+    }
+    const choices=guideChoices(branch.id);
+    const option=choices.find(c=>c.id===profile.option);
+    if(option)fireEvent.click(ui.getByLabelText(option.label));
+    if(profile.product){
+      change('Producto y jurisdicción de KCl IV',profile.product);
+      change('Revisión renal del producto','clear');
+      change('Diuresis para esta presentación','verified');
+      if(profile.product==='es-60354')change('Otras contraindicaciones de Braun','excluded');
+    }
+    if(pid==='gp-pharm'){
+      const focus=choices.find(c=>c.id==='esophageal')!;
+      fireEvent.click(ui.getByLabelText(focus.label));
+      fireEvent.click(ui.getByLabelText(focus.confirm));
+    }
+    if(option)fireEvent.click(ui.getByLabelText(option.confirm));
+    const picker=ui.getByLabelText(/Producto, fase o técnica/);
+    expect(picker).toHaveValue('');
+    fireEvent.change(picker,{target:{value:pid}});
+    const verify=ui.getByLabelText(profile.check);
+    expect(verify).not.toBeChecked();
+    expect(verify).toBeEnabled();
+    fireEvent.click(verify);
+    if(branch.id==='variceal')fireEvent.click(ui.getByLabelText(/Incluir en la simulación/));
+    for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
+    fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
+    const close=ui.getByText('Vincular actuaciones revisadas');
+    expect(close).toBeDisabled();
+    for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
+    expect(close).toBeEnabled();
+    fireEvent.click(close);
+    const receipt=current.adultPlanReview!;
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    const note=structuredClone(rawNote) as ClinicalNotePayload;
+    note.language='es-ES';
+    note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+    note.evidence_refs=receipt.evidenceRefs;
+    Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
+      source_metadata_checked:true,burned_in_identifiers_checked:true});
+    Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+    const projection=candidateExportProjection(note,current,{});
+
+    for(const doc of [current.workspaceFinal,current.discharge.report,projection.sections.medications,projection.note.discharge!.report]){
+      expect(doc).toContain(profile.label);
+      if(profile.line)expect(doc).toContain(profile.line.dose);
+      if(branch.id==='variceal')expect(doc).toContain('Profilaxis antibiótica · Baveno VII');
+    }
+    fireEvent.change(picker,{target:{value:''}});
+    fireEvent.change(picker,{target:{value:pid}});
+    expect(ui.getByLabelText(profile.check)).not.toBeChecked();
+    expect(episodePlanDocumentsCurrent(current)).toBe(false);
+    expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
+  },20000);

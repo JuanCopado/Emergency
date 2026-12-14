@@ -25,6 +25,12 @@
       "https://www.brit-thoracic.org.uk/document-library/clinical-statements/pleural-procedures/clinical-statement-on-pleural-procedures",
       "BTS · Fijación y control tras drenaje pleural.",
       "BTS · Fixação e controlo após drenagem pleural."
+    ],
+    [
+      "e181f46faf8453",
+      "https://www.nice.org.uk/guidance/ng39/chapter/recommendations",
+      "NICE NG39 · Management of chest trauma",
+      "NICE NG39 · Management of chest trauma"
     ]
   ],
   "cns-infection": [
@@ -39,6 +45,24 @@
       "https://cima.aemps.es/cima/dochtml/ft/81361/FT_81361.html",
       "España · AEMPS, aciclovir Hikma IV, apartados 4.2 y 4.4. Ajuste renal, hidratación y precauciones del producto.",
       "Espanha · AEMPS, aciclovir Hikma IV, secções 4.2 e 4.4. Ajuste renal, hidratação e precauções do medicamento."
+    ],
+    [
+      "0e8b5a9b94b387",
+      "https://cima.aemps.es/cima/dochtml/ft/62637/FichaTecnica_62637.html",
+      "AEMPS 62637 §§4.2–4.5, 6.6 · Ceftriaxona Normon",
+      "AEMPS 62637 §§4.2–4.5, 6.6 · Ceftriaxona Normon"
+    ],
+    [
+      "e1baa425d5e771",
+      "https://cdn.who.int/media/docs/default-source/crs-crr/epiwin_bacterial-meningitis-toolkit.pdf#page=31",
+      "WHO · Bacterial meningitis toolkit · IV antibiotic dosing",
+      "WHO · Bacterial meningitis toolkit · IV antibiotic dosing"
+    ],
+    [
+      "a834fa234876c2",
+      "https://www.nice.org.uk/guidance/ng240/chapter/Recommendations",
+      "NICE NG240 · Antibiotic allergy",
+      "NICE NG240 · Antibiotic allergy"
     ]
   ],
   "musculoskeletal-xray": [
@@ -1695,6 +1719,30 @@
       "https://www.journal-of-hepatology.eu/cms/10.1016/j.jhep.2026.07.030/attachment/90bfb286-92c7-432b-99b4-a7da61cd1eec/mmc3.pdf#page=9",
       "Baveno VIII, apartados sobre hemorragia varicosa. Inicio y duración de vasoactivos y condiciones para acortar el tratamiento.",
       "Baveno VIII, secções sobre hemorragia varicosa. Início e duração dos vasoativos e condições para encurtar o tratamento."
+    ],
+    [
+      "5532f05be537e4",
+      "https://cima.aemps.es/cima/dochtml/ft/76898/FichaTecnica_76898.html",
+      "AEMPS 76898 §§4.2–4.5 · Esomeprazol Normon",
+      "AEMPS 76898 §§4.2–4.5 · Esomeprazol Normon"
+    ],
+    [
+      "1e73b967a46832",
+      "https://cima.aemps.es/cima/dochtml/ft/72359/FT_72359.html",
+      "AEMPS 72359 §§4.2–4.5 · Glypressin",
+      "AEMPS 72359 §§4.2–4.5 · Glypressin"
+    ],
+    [
+      "247b5db5201552",
+      "https://cima.aemps.es/cima/dochtml/ft/59561/FT_59561.html",
+      "AEMPS 59561 §§4.2–4.5 · Sandostatin",
+      "AEMPS 59561 §§4.2–4.5 · Sandostatin"
+    ],
+    [
+      "e07c9fa27fb87b",
+      "https://cima.aemps.es/cima/dochtml/ft/63672/FT_63672.html",
+      "AEMPS 63672 §§4.2–4.5 · Somatostatina GP Pharm",
+      "AEMPS 63672 §§4.2–4.5 · Somatostatina GP Pharm"
     ]
   ],
   "lower-gi-bleeding": [

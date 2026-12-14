@@ -1,3 +1,4 @@
+import {regimens,prophylaxis} from './guideRegimens';
 import {checkKclReview} from './kclReview';
 import {choiceIssue,guideChoices,isVaricealFocus,type Selection} from './guideInterventions';
 import {checkGuideSample,compareSample,type Sample} from './guidePotassium';
@@ -97,7 +98,7 @@ const branches:Record<GuideKey,Branch[]>={
       initial:'Activar el circuito del órgano afectado y monitorizar de forma continua. Documentar PA, perfusión, ECG, función renal y signos neurológicos. Diferenciar ictus, síndrome aórtico, edema pulmonar, isquemia coronaria y causas tóxicas.',
       steps:[['Verificación previa a la perfusión','Cotejar fármaco, contraindicaciones, concentración final y cálculo de la perfusión con la pauta y el protocolo local. Confirmar el objetivo del síndrome y los límites de titulación antes de iniciar.'],
         ['Exclusiones si se contempla labetalol IV','Comprobar asma o antecedente obstructivo, bloqueo AV de segundo o tercer grado, bradicardia grave, shock cardiogénico e hipotensión grave prolongada. Si concurren, descartar labetalol y revisar otra alternativa. En España comprobar además la exclusión tras infarto con vasoconstricción periférica sugestiva de bajo gasto. No intercambiar bolos ni límites entre países.','4907177b90618c'],
-        ['Contraste de jurisdicción','Si se consulta la ficha estadounidense de labetalol IV, excluir también insuficiencia cardiaca manifiesta. Aplicar únicamente la ficha del producto previsto. No se ha seleccionado un producto.','f4975407476d07'],
+        ['Contraste de jurisdicción','Si se consulta la ficha estadounidense de labetalol IV, excluir también insuficiencia cardiaca manifiesta. Aplicar únicamente la ficha del producto previsto. Esta ficha estadounidense no es la presentación española.','f4975407476d07'],
         ['Reducción dirigida','Titular el antihipertensivo IV seleccionado por el equipo según el objetivo y el ritmo propios del síndrome.']],
       monitor:'Reevaluar presión, estado neurológico y perfusión en cada ajuste. Ante hipoperfusión, hipotensión, bradicardia, bloqueo o broncoespasmo, interrumpir la titulación y reevaluar el agente y el objetivo.',
       destination:'Continuar en una unidad monitorizada con apoyo del equipo responsable del órgano afectado.',
@@ -136,7 +137,7 @@ const branches:Record<GuideKey,Branch[]>={
         'He revisado el aclaramiento de creatinina del adulto, el estado de diálisis y el horario aplicable antes de individualizar el antiviral.'],
       initial:infectionInitial,
       steps:[['Cobertura antiviral','Iniciar aciclovir IV empírico sin esperar la confirmación etiológica.'],
-        ['Seguridad renal','Referencia española de seguridad, sin selección de producto. Verificar ficha local, ajuste por función renal e hidratación adecuada durante la perfusión.','df183fdac2172b'],
+        ['Seguridad renal','Referencia española de seguridad. Verificar ficha local, ajuste por función renal e hidratación adecuada durante la perfusión.','df183fdac2172b'],
         ['Conciliación del antiviral','Para la ficha española 81361 cotejar la columna de encefalitis y el aclaramiento de creatinina del adulto en ml/min. No usar la tabla pediátrica. En hemodiálisis, coordinar la administración tras la sesión. Si el aclaramiento cambia o el intervalo es ambiguo, revisar la pauta con el equipo experto.','df183fdac2172b']],
       monitor:'Vigilar conciencia, crisis, función renal y diuresis. Revisar microbiología y la indicación de continuar el antiviral.',
       destination:infectionDestination,warning:'No confundir encefalitis con estado poscrítico o alteración metabólica. El antiviral no sustituye la cobertura antibacteriana cuando también se sospecha meningitis bacteriana.',
@@ -235,9 +236,9 @@ export function otherAlternatives(key:GuideKey,branchId:string,option?:string,fo
 
 export const pendingScope:Record<GuideKey,string>={
   'potassium-emergencies':'No se calcula la reposición IV total ni se individualizan ajustes renales o rescate.',
-  'hypertensive-emergencies':'Agente, titulación y límites por producto pendientes de individualización. Las fichas son solo de consulta.',
+  'hypertensive-emergencies':'Sin titulación automática. Verificar objetivo, exposición acumulada y tolerancia antes de cada ajuste.',
   'cns-infection':'Cobertura adicional según OMS B.2.2. Sin selección automática por edad. Pauta y ajustes individuales pendientes (IMP12-SNC-01).',
-  'upper-gi-bleeding':'Sin pauta predeterminada de IBP ni vasoactivo. IMP12-HDA-01 e IMP12-HDA-02 sin resolver.',
+  'upper-gi-bleeding':'Sin pauta predeterminada de IBP ni vasoactivo. IMP12-HDA-01 e IMP12-HDA-02 requieren selección manual y conciliación por producto.',
   'cardiac-tamponade-pericardial-emergency':'La propuesta no valida la técnica, el volumen de drenaje ni el soporte definitivo.',
   'tension-pneumothorax':'Técnica y material previstos sujetos a comprobación. No acredita descompresión ni drenaje realizados.',
 };
@@ -287,8 +288,24 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   // A product contraindication excludes that option only. The branch awaits a safe alternative.
   if(renal?.excluded)exclude(id+'-option',renal.issue,'CONTRAINDICADO');
   else if(renal?.issue)hold('*',renal.issue);
+  const profile=regimens(branchId,selection).find(p=>p.id===selection.regimen);
+  if(selection.regimen&&!profile||selection.reviewedRegimen&&selection.reviewedRegimen!==profile?.id)
+    hold('*','Revisar la modalidad. No corresponde a esta rama, producto o alternativa.');
+  if(profile){
+    if(selection.reviewedRegimen!==profile.id||profile.option&&(!choice||selection.confirmed!==true||choiceIssue(choice,sample)||renal?.issue))
+      hold('*','Confirmar por separado los criterios y las exclusiones de la modalidad seleccionada.');
+    if(profile.eligible&&!profile.eligible(episode,sample))
+      hold('*','Valor ausente o incompatible con la modalidad. Verificar peso actual, aclaramiento de creatinina o muestra según corresponda.');
+    if(profile.id==='gp-pharm'&&(focus?.id!=='esophageal'||selection.focusConfirmed!==true))
+      hold('*','Confirmar por separado el foco esofágico para esta presentación.');
+    if(key==='tension-pneumothorax'&&(!selection.side||!selection.site||!selection.device))
+      hold('*','Para incluir la técnica son necesarios lado, sitio y dispositivo.');
+  }
+  if(selection.prophylaxis&&branchId!=='variceal')hold('*','Profilaxis fuera de la rama varicosa.');
+  const selectedProfiles=[...(profile?[profile]:[]),...(selection.prophylaxis===true&&branchId==='variceal'?[prophylaxis]:[])];
   const citation=choice?.source??source;
-  const sourceIds=[...new Set([source,...branch.steps.map(step=>step[2]??source),citation,...(product?.source?[product.source]:[])])];
+  const sourceIds=[...new Set([source,...branch.steps.map(step=>step[2]??source),citation,
+    ...selectedProfiles.flatMap(p=>p.extra?[p.source,p.extra]:[p.source]),...(product?.source?[product.source]:[])])];
   if(sourceIds.some(s=>!doc.sources.some(ref=>ref.id===s&&ref.url.startsWith('https://'))))
     hold('*','Falta una fuente verificable para esta rama.');
   for(const check of [scope,...branch.checks]){
@@ -318,6 +335,12 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
         status:'CONDICIONAL',source:product?.source||citation,detail:(product?product.name+' · Revisión simulada de esta presentación · función renal conservada sin ajuste, diuresis garantizada y monitorizada, sin oliguria postoperatoria. '+(product.id==='es-60354'?'Demás contraindicaciones de Braun descartadas en simulación. ':'')+product.warning+'\n':'')+choice.detail+'\nCriterio confirmado en simulación · '+choice.confirm});
       if(choice.line)lines.push({...choice.line,id:'guide-'+choice.id,sources:[citation]});
     }
+  }
+  for(const p of selectedProfiles){
+    const refs=p.extra?[p.source,p.extra]:[p.source];
+    actions.push({id:id+'-profile-'+p.id,title:'Propuesta parcial · '+p.label,status:'CONDICIONAL',
+      source:p.source,detail:p.detail+'\nCriterio confirmado en simulación · '+p.check});
+    if(p.line)lines.push({...p.line,id:'guide-profile-'+p.id,sources:refs});
   }
   if(focus){
     if(selection.focusConfirmed!==true)hold('focus','Confirmar localización y viabilidad del control del foco.');

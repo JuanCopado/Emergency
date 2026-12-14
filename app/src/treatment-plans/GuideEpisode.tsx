@@ -1,3 +1,5 @@
+import {regimens,prophylaxis} from './guideRegimens';
+import {RegimenDetails} from './RegimenDetails';
 import {guideLabels} from './guideLabels';
 import {braunContraindications,checkKclReview,kclProducts} from './kclReview';
 import {guideChoices,isVaricealFocus} from './guideInterventions';
@@ -89,10 +91,13 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const considered=Object.fromEntries(Object.entries(fields)
     .filter(([field,value])=>field.startsWith('reason:')&&value!=='')
     .map(([field,value])=>[field.slice(7),String(value)]));
-  const selection={braunReview:String(fields.braunReview??''),kclReviewedProduct:String(fields.kclReviewedProduct??''),kclDiuresis:String(fields.kclDiuresis??''),
+  const selection={regimen:String(fields.regimen??''),reviewedRegimen:String(fields.reviewedRegimen??''),prophylaxis:fields.prophylaxis===true,
+    braunReview:String(fields.braunReview??''),kclReviewedProduct:String(fields.kclReviewedProduct??''),kclDiuresis:String(fields.kclDiuresis??''),
     kclProduct:String(fields.kclProduct??''),kclRenal:String(fields.kclRenal??''),considered,focus:String(fields.focus??''),focusConfirmed:fields.focusReviewed===true,
     option:String(fields.option??''),confirmed:fields.optionReviewed===true,
     side:String(fields.side??''),site:String(fields.site??''),device:String(fields.device??'')};
+  const profiles=regimens(selected?.id??'',selection);
+  const profile=profiles.find(p=>p.id===selection.regimen);
   const renal=checkKclReview(selection);
   const reviseSelection=(field:string,value:string)=>write({...sample,branch:selected?.id??'',revision,
     ...Object.fromEntries(Object.entries(fields).filter(([k,v])=>k.startsWith('reason:')&&v===contraindicated)),
@@ -209,7 +214,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
             </label>}
           </>}
           <label className="block"><input type="checkbox" disabled={picked.id==='pump'&&!!renal.issue} data-confirm-option checked={fields[reviewField]===true}
-            onChange={e=>write({...fields,[reviewField]:e.target.checked,safety:false})}/> {picked.confirm}</label>
+            onChange={e=>write({...fields,[reviewField]:e.target.checked,reviewedRegimen:'',safety:false})}/> {picked.confirm}</label>
         </>}
       </fieldset>;
       })}
@@ -224,6 +229,28 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
         <label className="block">Material o dispositivo previsto<input className="input" maxLength={80} value={selection.device}
           onChange={e=>reviseSelection('device',e.target.value)}/></label>
         <button type="button" className="btn-ghost" onClick={()=>write({branch:selected.id,revision})}>Retirar detalle técnico</button>
+      </fieldset>}
+      {profiles.length>0&&<fieldset className="space-y-2 rounded-xl border p-3" data-regimen>
+        <legend>Modalidad prevista · simulación sin prescripción</legend>
+        <label>Producto, fase o técnica
+          <select className="input" value={selection.regimen}
+            onChange={e=>write({...fields,regimen:e.target.value,reviewedRegimen:'',safety:false})}>
+            <option value="">Sin modalidad adicional</option>
+            {profiles.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}
+          </select>
+        </label>
+        {profile&&<>
+          <RegimenDetails profile={profile}/>
+          <label className="block"><input type="checkbox" checked={selection.reviewedRegimen===profile.id}
+            disabled={!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
+            onChange={e=>write({...fields,reviewedRegimen:e.target.checked?profile.id:'',safety:false})}/> {profile.check}</label>
+        </>}
+      </fieldset>}
+      {selected?.id==='variceal'&&<fieldset className="space-y-2 rounded-xl border p-3" data-prophylaxis>
+        <legend>{prophylaxis.label} · opcional en la propuesta</legend>
+        <RegimenDetails profile={prophylaxis}/>
+        <label><input type="checkbox" checked={selection.prophylaxis}
+          onChange={e=>write({...fields,prophylaxis:e.target.checked,safety:false})}/> Incluir en la simulación. {prophylaxis.check}</label>
       </fieldset>}
       {selected&&<>
         <p role="note" className="border-s-4 border-warn ps-3">{pendingScope[id]}</p>

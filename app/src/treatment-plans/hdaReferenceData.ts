@@ -46,13 +46,15 @@ export function hdaReference(lang:string){
   const sourceVersion=blockHash(JSON.stringify([guideChoices('peptic'),guideChoices('variceal')]));
   if(sourceVersion!=='8852d963')return null;
   const editions:Record<string,string>={'d258c7d1edb367':'Baveno VII','650cfc0529a898':'Baveno VIII'};
-  if(links[key].length!==2||links[key].some(([id,url])=>!id||!editions[id]||!url))return null;
+  // Only the two consensus documents support this translation. Product profiles remain in Spanish.
+  const consensus=links[key].filter(([id])=>id&&Object.hasOwn(editions,id));
+  if(Object.keys(editions).some(key=>consensus.filter(([id,url])=>id===key&&url?.startsWith('https://')).length!==1)||consensus.length!==2)return null;
   const pt=lang==='pt',copy=translated(lang);
   const groups=(['peptic','variceal'] as const).map(branch=>{
     const ulcer=branch==='peptic';
     const title=ulcer?(pt?'Úlcera péptica':'Peptic ulcer'):(pt?'Suspeita de hemorragia varicosa em cirrose':'Suspected variceal bleeding in cirrhosis');
     const sources=ulcer?[{label:'ESGE 2026',url:paths[key].reference}]:
-      links[key].map(([id,url])=>({label:editions[id!]!,url}));
+      consensus.map(([id,url])=>({label:editions[id!]!,url}));
     const choices=guideChoices(branch).map(({id,line})=>{
       const row=copy[id];
       if(!row||line)return null;

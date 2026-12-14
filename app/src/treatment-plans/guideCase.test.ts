@@ -1,3 +1,5 @@
+import {regimens} from './guideRegimens';
+import type {Selection} from './guideInterventions';
 import {getCanonicalGuide} from '../clinical-guides/canonical';
 import {describe,expect,it} from 'vitest';
 import {applicability,reviewProjection} from './actionReview';
@@ -309,4 +311,45 @@ it.each([
 ])('F1 · %s conserva localizadores y criterio en la guía canónica',(id,...terms)=>{
   const body=getCanonicalGuide(id)!.body;
   for(const term of terms)expect(body).toContain(term);
+});
+describe('IMP-12 · modalidades manuales por producto y fase',()=>{
+  const cases=options.flatMap(b=>regimens(b.id).map(p=>({b,p,id:p.id})));
+  function simulate({b,p}:typeof cases[number],override:Selection={},weight='70',cl='85',k='6,8'){
+    const sample={value:b.id==='hypo-iv'?'2,4':k,unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
+    return buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,values:{...adult.values,weight,crcl:cl}},sample,{
+      option:p.option,confirmed:true,regimen:p.id,reviewedRegimen:p.id,
+      kclProduct:p.product,kclReviewedProduct:p.product,kclRenal:'clear',kclDiuresis:'verified',braunReview:'excluded',
+      side:'derecho',site:'lateral',device:'Equipo simulado',
+      ...(p.id==='gp-pharm'?{focus:'esophageal',focusConfirmed:true}:{}),...override,
+    });
+  }
+  it.each(cases)('$b.id · $id · selección, procedencia, retirada y bloqueo',row=>{
+    const {p}=row;
+    const w=p.id==='glypressin-under'?'49':p.id==='glypressin-over'?'71':'70';
+    const cl=({'hikma-low':'15','hikma-intermediate':'50','hikma-very-low':'8'} as Record<string,string>)[p.id]??'90';
+    const plan=simulate(row,{},w,cl);
+    expect(plan.missing).toEqual([]);
+    expect(plan.sourceIds).toContain(p.source);
+    expect(plan.actions.some(a=>a.detail.includes(p.check)&&a.status==='CONDICIONAL')).toBe(true);
+    if(p.line)expect(plan.lines.find(l=>l.id==='guide-profile-'+p.id)?.sources).toContain(p.source);
+    expectHeld(simulate(row,{reviewedRegimen:''},w,cl));
+    expectHeld(simulate(row,{reviewedRegimen:'otra'},w,cl));
+    if(p.option)expectHeld(simulate(row,{confirmed:false},w,cl));
+    if(p.eligible)expectHeld(simulate(row,{},'','','5,9'));
+    if(p.product)expectHeld(simulate(row,{kclRenal:'impaired'}));
+  });
+  it.each(['10','25','', '25 ml/min','-1'])('ClCr %s · no resolver extremos compartidos o datos inválidos',cl=>{
+    for(const row of cases.filter(c=>c.id.startsWith('hikma-')))expectHeld(simulate(row,{},'71',cl));
+  });
+  it('foco, peso y profilaxis no se heredan del vasoactivo',()=>{
+    const som=cases.find(c=>c.id==='gp-pharm')!;
+    expectHeld(simulate(som,{focusConfirmed:false}));
+    expectHeld(simulate(som,{focus:'gastric'}));
+    expectHeld(simulate(som,{},'70','30'));
+    const ter=cases.find(c=>c.id==='glypressin-middle')!;
+    expectHeld(simulate(ter,{},'71'));
+    expect(simulate(ter,{},'50').lines.map(l=>l.dose)).toEqual(['1,5 mg']);
+    expect(simulate(ter,{prophylaxis:true}).lines.map(l=>l.dose)).toEqual(['1,5 mg','1 g']);
+    expectHeld(simulate(cases.find(c=>c.id==='eso-continuous')!,{prophylaxis:true}));
+  });
 });
