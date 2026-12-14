@@ -1,5 +1,5 @@
 import {guideLabels} from './guideLabels';
-import {kclProducts} from './kclReview';
+import {checkKclReview,kclProducts} from './kclReview';
 import {guideChoices,isVaricealFocus} from './guideInterventions';
 import {compareSample} from './guidePotassium';
 import {Link} from 'react-router-dom';
@@ -89,12 +89,15 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const considered=Object.fromEntries(Object.entries(fields)
     .filter(([field,value])=>field.startsWith('reason:')&&value!=='')
     .map(([field,value])=>[field.slice(7),String(value)]));
-  const selection={kclProduct:String(fields.kclProduct??''),kclRenal:String(fields.kclRenal??''),considered,focus:String(fields.focus??''),focusConfirmed:fields.focusReviewed===true,
+  const selection={kclReviewedProduct:String(fields.kclReviewedProduct??''),kclDiuresis:String(fields.kclDiuresis??''),
+    kclProduct:String(fields.kclProduct??''),kclRenal:String(fields.kclRenal??''),considered,focus:String(fields.focus??''),focusConfirmed:fields.focusReviewed===true,
     option:String(fields.option??''),confirmed:fields.optionReviewed===true,
     side:String(fields.side??''),site:String(fields.site??''),device:String(fields.device??'')};
+  const renal=checkKclReview(selection);
   const reviseSelection=(field:string,value:string)=>write({...sample,branch:selected?.id??'',revision,
     ...Object.fromEntries(Object.entries(fields).filter(([k,v])=>k.startsWith('reason:')&&v===contraindicated)),
     ...(field==='kclRenal'?{kclProduct:selection.kclProduct}:{}),
+    ...(field==='kclDiuresis'?{kclProduct:selection.kclProduct,kclRenal:selection.kclRenal,kclReviewedProduct:selection.kclProduct}:{}),
     option:selection.option,focus:selection.focus,side:selection.side,site:selection.site,device:selection.device,[field]:value});
   const plan=buildGuideCase(id,selected?.id??'',answers,episode,sample,selection);
   const blocks=episodeActionBlocks(episode,[...plan.lines]);
@@ -176,16 +179,25 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
                 {kclProducts.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
             </label>
-            {selection.kclProduct&&<p role="note">{kclProducts.find(p=>p.id===selection.kclProduct)?.warning}</p>}
+            {selection.kclProduct&&<p role="note">{renal.product?.warning}</p>}
             <label className="block">Revisión renal del producto
-              <select className="input" disabled={!kclProducts.some(p=>p.id===selection.kclProduct&&p.source)} value={selection.kclRenal} onChange={e=>reviseSelection('kclRenal',e.target.value)}>
+              <select className="input" disabled={!renal.product?.source} value={selection.kclRenal} onChange={e=>reviseSelection('kclRenal',e.target.value)}>
                 <option value="">Pendiente</option>
-                <option value="hold">Alteración renal, oliguria, diuresis incierta o ajuste necesario</option>
-                <option value="clear">Función renal conservada, diuresis comprobada y sin necesidad de ajuste</option>
+                <option value="impaired">Función renal disminuida</option>
+                <option value="hold">Función incierta o ajuste necesario</option>
+                <option value="clear">Función renal conservada sin necesidad de ajuste</option>
+              </select>
+            </label>
+            <label className="block">Diuresis para esta presentación
+              <select className="input" disabled={!renal.product?.source||!selection.kclRenal} value={selection.kclDiuresis} onChange={e=>reviseSelection('kclDiuresis',e.target.value)}>
+                <option value="">Pendiente</option>
+                <option value="postoperative-oliguria">Oliguria postoperatoria</option>
+                <option value="low">Diuresis insuficiente, incierta o sin monitorizar</option>
+                <option value="verified">Diuresis garantizada y monitorizada, sin oliguria postoperatoria</option>
               </select>
             </label>
           </>}
-          <label className="block"><input type="checkbox" disabled={picked.id==='pump'&&selection.kclRenal!=='clear'} data-confirm-option checked={fields[reviewField]===true}
+          <label className="block"><input type="checkbox" disabled={picked.id==='pump'&&!!renal.issue} data-confirm-option checked={fields[reviewField]===true}
             onChange={e=>write({...fields,[reviewField]:e.target.checked,safety:false})}/> {picked.confirm}</label>
         </>}
       </fieldset>;

@@ -311,11 +311,22 @@ describe('IMP-12 · circuito sintético',()=>{
         change('Revisión renal del producto','hold');
         expect(ui.getByLabelText(choice.confirm)).toBeDisabled();
         change('Revisión renal del producto','clear');
+        expect(ui.getByLabelText(choice.confirm)).toBeDisabled();
+        change('Diuresis para esta presentación','postoperative-oliguria');
+        expect(ui.getByLabelText(choice.confirm)).toBeDisabled();
+        change('Diuresis para esta presentación','verified');
+        expect(ui.getByLabelText(choice.confirm)).toBeEnabled();
         fireEvent.click(ui.getByLabelText(choice.confirm));
         change('Producto y jurisdicción de KCl IV','es-61371');
         expect(ui.getByLabelText(choice.confirm)).not.toBeChecked();
         expect(ui.getByLabelText('Revisión renal del producto')).toHaveValue('');
+        expect(ui.getByLabelText('Diuresis para esta presentación')).toHaveValue('');
         change('Revisión renal del producto','clear');
+        expect(ui.getByLabelText(choice.confirm)).toBeDisabled();
+        change('Diuresis para esta presentación','postoperative-oliguria');
+        expect(ui.getByLabelText(choice.confirm)).toBeDisabled();
+        change('Diuresis para esta presentación','verified');
+        expect(ui.getByLabelText(choice.confirm)).toBeEnabled();
       }
       fireEvent.click(ui.getByLabelText(choice.confirm));
     }else{

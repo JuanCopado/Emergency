@@ -220,9 +220,9 @@ it.each(guideBranches('potassium-emergencies'))('rescate renal condicionado · $
 describe('KCl IV · producto y revisión renal independientes de la interfaz',()=>{
   const b=options.find(o=>o.id==='hypo-iv')!;
   const sample={value:'2,4',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
-  const build=(kclProduct:string,kclRenal:string)=>buildGuideCase(b.key,b.id,confirm(b.checks),adult,sample,
-    {option:'pump',confirmed:true,kclProduct,kclRenal});
-  it.each(['','desconocido','__proto__','local'])('bloquea producto no verificado %s',id=>expectHeld(build(id,'clear')));
+  const build=(kclProduct:string,kclRenal:string,kclDiuresis='',kclReviewedProduct=kclProduct)=>buildGuideCase(b.key,b.id,confirm(b.checks),adult,sample,
+    {option:'pump',confirmed:true,kclProduct,kclRenal,kclDiuresis,kclReviewedProduct});
+  it.each(['','desconocido','__proto__','local','uk-60354','es-61371-otro'])('bloquea producto no verificado %s',id=>expectHeld(build(id,'clear','verified')));
   it.each(['es-60354','es-61371'])('%s · no confundir ajuste y contraindicación',id=>{
     for(const status of ['','hold','true','unknown']){
       const blocked=build(id,status);
@@ -231,11 +231,24 @@ describe('KCl IV · producto y revisión renal independientes de la interfaz',()
       if(id==='es-60354')expect(blocked.missing.join(' ')).toContain('oliguria postoperatoria');
       if(id==='es-61371')expect(blocked.missing.join(' ')).toContain('reducción individualizada');
     }
-    const valid=build(id,'clear');
+    for(const urine of ['','unknown','low','true','postoperative-oliguria']){
+      const held=build(id,'clear',urine);
+      expectHeld(held);
+      expect(held.actions.some(a=>a.id.endsWith('-option'))).toBe(false);
+    }
+    for(const other of ['',id==='es-60354'?'es-61371':'es-60354'])expectHeld(build(id,'clear','verified',other));
+    for(const held of [build(id,'impaired','verified'),build(id,'clear','postoperative-oliguria')]){
+      expectHeld(held);
+      expect(held.missing.join(' ').includes('Contraindicado')).toBe(id==='es-60354');
+      expect(held.blocks.some(block=>block.exclusion==='CONTRAINDICADO'&&block.targets.includes(b.key+'-'+b.id+'-option'))).toBe(id==='es-60354');
+      expect(held.actions[0].status).toBe('PENDIENTE DE DATOS');
+    }
+    const valid=build(id,'clear','verified');
     expect(valid.missing).toEqual([]);
     expect(valid.lines).toEqual([]);
     const action=valid.actions.find(a=>a.id.endsWith('-option'))!;
     const ref=guideReference(b.key).sources.find(s=>s.id===action.source)!;
     expect(ref.url).toContain('/ft/'+id.slice(3));
+    expect(action.detail).toContain('diuresis garantizada y monitorizada');
   });
 });
