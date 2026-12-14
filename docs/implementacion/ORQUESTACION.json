@@ -890,7 +890,7 @@
       "hito": "I4",
       "agent": "Work",
       "dependencies": [],
-      "status": "BLOCKED_DEPENDENCY",
+      "status": "IN_PROGRESS",
       "objective": "Ampliar los planes clínicos completos tras la integración acreditada del candidato receptor, reutilizando las guías, motores, procedimientos y exportadores existentes.",
       "authority": {
         "owner_instruction": "pues hazlo ampliable en cuanto este integrado para que se haga",
@@ -905,15 +905,18 @@
         ]
       },
       "integration_gate": {
-        "state": "PENDING_VERIFIED_INTEGRATION",
+        "state": "VERIFIED_INTEGRATION",
+        "successor_pr": 266,
+        "receiver_tree": "192987a0f305b0e58cd9928e42c1e6e79abace27",
+        "evaluation_branch": "work/imp12-lote1-8fc3bea8",
         "candidate_pr": 262,
         "observed_source_sha": "0c66629bdf175170adb2e5e9af566b7f7d6661a6",
         "observed_base_branch": "codex/c47-255-warn-9ea76f40",
         "observed_base_sha": "73ed3ebd8d6c59b4320fd24101b7fc698e569f84",
-        "accepted_source_sha": null,
-        "receiver_branch": null,
-        "receiver_sha": null,
-        "receipt_url": null,
+        "accepted_source_sha": "ff9302c18b55049b80cdbcef89c382ee33e93114",
+        "receiver_branch": "work/c49-ev01-evidencia-0c66629b",
+        "receiver_sha": "8fc3bea83fc76fdc39a5857f4fbefafec8250fef",
+        "receipt_url": "https://docs.google.com/document/d/1piEXUTzw_DF8_T91L7KPEHsqAFhxmxSJuw3L7tdVRi0/edit",
         "rule": "Iniciar al verificar la incorporación del contenido aceptado al receptor autorizado: merge real o composición equivalente aceptada con recibo y cotejo. Una PR abierta, CI verde o merge_commit_sha provisional no acreditan integración. No presumir main.",
         "successor_rule": "Si PR262 se sustituye, registrar recibo de sustitución y actualizar esta identidad y el disparador a la PR sucesora exacta; la orden conserva vigencia.",
         "activation_dependency": "La integración técnica es la dependencia de inicio. IMP-11 y una futura liberación asistencial no son requisitos para desarrollar y probar esta ampliación con datos ficticios."

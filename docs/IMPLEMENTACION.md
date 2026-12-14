@@ -2,6 +2,8 @@
 
 ## Ampliación de planes tras integración · 13/12/2026 · IMP-12
 
+**14/12/2026 UTC · IMP-12 en curso.** [PR266](https://github.com/JuanCopado/Emergency/pull/266) incorpora PR262 y PR263. [Integración P21](https://github.com/JuanCopado/Emergency/commit/8fc3bea83fc76fdc39a5857f4fbefafec8250fef) en `work/c49-ev01-evidencia-0c66629b` con árbol idéntico al candidato ff9302c1. [Recibo de Work](https://docs.google.com/document/d/1piEXUTzw_DF8_T91L7KPEHsqAFhxmxSJuw3L7tdVRi0/edit). Primer lote en evaluación sintética. Los seis documentos de referencia no cuentan como planes individuales completos. Pendientes las pautas específicas revisadas, la validación por idioma y la transferencia individual a nota y exportadores. Se conserva debajo la orden histórica.
+
 **Orden del propietario:** «pues hazlo ampliable en cuanto este integrado para que se haga».
 
 Se registra `IMP-12` en la [cola existente](implementacion/ORQUESTACION.json). Su alcance ya está autorizado por el contrato global de [#207](https://github.com/JuanCopado/Emergency/issues/207), [#209](https://github.com/JuanCopado/Emergency/issues/209) y `AGENTS.md`; no requiere volver a aprobar el requisito. Estado inicial: **BLOCKED_DEPENDENCY**, pendiente de integración acreditada.

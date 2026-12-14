@@ -16,7 +16,7 @@ export function PlanDocumentBody({doc}:{doc:PlanDocument}) {
     ['EXCLUIDO','Excluido para este caso']] as const;
   return <article lang="es" className="plan-document space-y-4 [overflow-wrap:anywhere]" data-plan-document={doc.mode} data-plan-key={doc.key}>
     <header className="space-y-1 border-b border-border pb-2">
-      <h2 className="text-xl font-bold">PLAN CLÍNICO COMPLETO · {clinicalText(doc.title)}</h2>
+      <h2 className="text-xl font-bold">{doc.family==='guide'?'PLAN DE REFERENCIA':'PLAN CLÍNICO COMPLETO'} · {clinicalText(doc.title)}</h2>
       <div role="note" className="rounded-xl border-2 border-danger p-3 font-semibold" data-plan-banner>
         {doc.banner.map(line=><p key={line}>{line}</p>)}
       </div>
@@ -25,7 +25,7 @@ export function PlanDocumentBody({doc}:{doc:PlanDocument}) {
       <dl className="grid gap-1">{doc.provenance.map(p=><div key={p.label}><dt className="inline font-semibold">{p.label}: </dt><dd className="inline">{p.value}</dd></div>)}</dl></section>
     <Section title="Problema y alcance" items={[...doc.scopeNotes,doc.scope]}/>
     {doc.decisions.length>0&&<section className="plan-doc-section"><h3 className="font-bold">Algoritmo · decisiones y bifurcaciones</h3>
-      <ol className="list-decimal space-y-1 ps-5">{doc.decisions.map(d=><li key={d.title+d.detail}><strong>{clinicalText(d.title)}.</strong> {clinicalText(d.detail)}
+      <ol className="list-decimal space-y-1 ps-5">{doc.decisions.map(d=><li key={d.title+d.detail}><strong>{clinicalText(d.title)}{d.title.endsWith('?')?'':'.'}</strong> {clinicalText(d.detail)}
         {d.branches.length>0&&<span className="block text-sm">Ramas: {d.branches.join(' | ')}</span>}</li>)}</ol></section>}
     <Section title="Algoritmo · actuación inicial, pruebas y soporte" items={doc.algorithm}/>
     <section className="plan-doc-section space-y-3"><h3 className="font-bold">Tratamiento farmacológico y alternativas</h3>
@@ -64,10 +64,15 @@ export const TRANSLATION_PRINT_NOTE='TRADUCCIÓN CLÍNICA PENDIENTE · CLINICAL 
 
 export default function ReferencePlanDocument({family,planKey,title}:{family:PlanFamily;planKey:string;title?:string}) {
   const doc=useMemo(()=>referenceDocument(planDescriptor(family,planKey,title)),[family,planKey,title]);
+  return <ReferencePreview doc={doc}/>;
+}
+
+export function ReferencePreview({doc}:{doc:PlanDocument}) {
   const [printing,setPrinting]=useState(false);
   const {i18n}=useTranslation();
   // The clinical content of these plans exists only in Spanish: in any other language it is flagged, never passed off as a translation.
   const untranslated=!(i18n.resolvedLanguage??'es').startsWith('es');
+  if(doc.mode!=='REFERENCIA')return null;
   const print=()=>{
     setPrinting(true);
     document.body.classList.add('print-plan-document');
@@ -85,7 +90,7 @@ export default function ReferencePlanDocument({family,planKey,title}:{family:Pla
     <div className="flex flex-wrap gap-2">
       <button type="button" className="btn-ghost min-h-9 px-3" data-print-reference onClick={print}>{untranslated?'Imprimir el original en español, sin traducir (A4) · Print the untranslated Spanish original (A4)':'Imprimir / guardar PDF (A4)'}</button>
     </div>
-    <details data-reference-details><summary className="cursor-pointer underline">Ver el documento completo</summary>
+    <details open={doc.family==='guide'&&!untranslated?true:undefined} data-reference-details><summary className="cursor-pointer underline">Ver el documento completo</summary>
       <div className="mt-3"><PlanDocumentBody doc={doc}/></div></details>
     {printing&&createPortal(<div className="plan-print-root" data-print-document>
       {/* The thead repeats on every printed page: the draft status (and, outside Spanish, the untranslated-original label) is never lost on page 2+. */}
