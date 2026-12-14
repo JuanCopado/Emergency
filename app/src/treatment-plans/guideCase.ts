@@ -327,9 +327,9 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   if(selection.prophylaxis&&branchId!=='variceal')hold('*','Profilaxis fuera de la rama varicosa.');
   const contextual=profile?.id.startsWith('shift-')&&isModerate(sample);
   if(contextual&&selection.moderate!==true)hold('*','Confirmar por separado la indicación contextual de redistribución en hiperpotasemia moderada.');
-  if(profile?.id==='aorta-labetalol'&&/\b(?:esmolol|brevibloc)\b/iu.test(episode.meds))
+  if(profile?.id==='aorta-labetalol'&&/\b(?:esmolol|brevibloc)(?=\b|\d)/iu.test(episode.meds.normalize('NFKC')))
     hold('*','Conciliar esmolol antes de proponer Trandate. No combinar.');
-  if((selection.listeria||profile?.id==='normon-meningitis')&&/\b(?:beta[\s-]?lact|penicil|ampicil|amoxicil|cefalospor|ceftriax|cefotax|noridem|carbapen|meropen|aztreonam|piperacil|cloxacil)/iu.test(episode.allergies.normalize('NFD').replace(/\p{M}/gu,'')))
+  if((selection.listeria||profile?.id==='normon-meningitis')&&/(?:^|[^\p{L}\p{M}])(?:(?:beta|\u03b2)[\s\p{Pd}]*lact|penicil|ampicil|amoxicil|cefalospor|cephalospor|ceftriax|cefotax|noridem|carbapen|meropen|aztreonam|piperacil|cloxacil)/iu.test(episode.allergies.normalize('NFD').replace(/\p{M}/gu,'')))
     hold('*','Conciliar alergia a betalactámicos con infecciosas antes de proponer esta cobertura.');
   const amp=selection.listeria?noridem(episode,selection):undefined;
   if(amp?.issue)hold('*',amp.issue);

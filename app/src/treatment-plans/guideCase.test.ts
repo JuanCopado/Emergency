@@ -412,7 +412,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expect(line.dose).toBe('50 mg');
     expect(line.administration).toContain('200 mg');
     expect(line.condition).toContain('No combinar con esmolol');
-    for(const med of ['Brevibloc','Esmolol IV'])expectHeld(simulate(row,{},'70','85','6','47','',med));
+    for(const med of ['Brevibloc','Esmolol IV','Esmolol10 mg/mL','BREVIBLOC2500'])expectHeld(simulate(row,{},'70','85','6','47','',med));
     expectHeld(simulate(row,{regimen:'trandate-infusion',reviewedRegimen:'trandate-infusion'}));
     expect(simulate(cases.find(c=>c.id==='aorta-esmolol')!).lines).toEqual([]);
   });
@@ -427,7 +427,8 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
       expectHeld(simulate(row,{listeria:true,ampBase,ampCount,ampDaily},'70',cl));
     expectHeld(simulate(row,{...selection,regimen:'',reviewedRegimen:''}));
     expectHeld(simulate(row,selection,'70','85','6','47','Anafilaxia a betalactámicos'));
-    expectHeld(simulate(row,selection,'70','85','6','47','Penicilina'));
+    for(const allergy of ['Penicilina','\u03b2-lact\u00e1micos','\u0392 lactams','beta\u2011lactams','cephalosporins','amoxicillin','ampicillin'])
+      expectHeld(simulate(row,selection,'70','85','6','47',allergy));
   });
   it('adyuvante solo con intervención principal segura y revisada',()=>{
     const shift=cases.find(c=>c.id==='shift-gluconate')!;
