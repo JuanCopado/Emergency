@@ -42,7 +42,13 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
       expect(branch).toHaveTextContent('OMS 2025, B.2.2');
       expect(branch).toHaveTextContent('betalactámicos');
       expect(branch).toHaveTextContent('OMS 2025, sección C');
-      expect(branch).toHaveTextContent('edad >60 años, embarazo o inmunodepresión');
+      expect(branch).toHaveTextContent('edad >60 años, embarazo, tratamiento inmunosupresor');
+      expect(branch).toHaveTextContent('consumo nocivo de alcohol');
+      expect(branch).toHaveTextContent('añadir ampicilina o amoxicilina IV a la pauta empírica inicial');
+      expect(branch).toHaveTextContent('recomendación fuerte, certeza muy baja');
+      expect(branch).toHaveTextContent('la aplicación no la selecciona');
+      expect(branch).not.toHaveTextContent(/asegurar cobertura adicional|Considerar cobertura adicional de Listeria/);
+      expect(branch).not.toHaveTextContent(/\d+\s*(mg|g)\b.*ampicilina|ampicilina[^.]*\d+\s*(mg|g)\b/);
       expect(branch).toHaveTextContent('4 semanas siguientes al alta');
     }
     expect(ref.querySelector('[data-alternative="hsv"]')).not.toHaveTextContent(/auditivas|audiológica|4 semanas siguientes al alta|Listeria/);

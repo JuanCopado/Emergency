@@ -167,7 +167,7 @@ describe('IMP-12 · circuito sintético',()=>{
         for(const text of [current.workspaceFinal,projection.sections.medications,projection.note.discharge!.report]){
           if(branch.id==='hsv')expect(text).not.toMatch(/Listeria|audiológica|4 semanas siguientes al alta/);
           else {
-            expect(text).toContain('edad >60 años, embarazo o inmunodepresión');
+            expect(text).toContain('edad >60 años, embarazo, tratamiento inmunosupresor');expect(text).toContain('añadir ampicilina o amoxicilina IV a la pauta empírica inicial');expect(text).toContain('recomendación fuerte, certeza muy baja');
             expect(text).toContain('4 semanas siguientes al alta');
             expect(text).not.toMatch(/ampicilina 2 g|ceftriaxona 2 g/i);
           }
