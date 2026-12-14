@@ -1,0 +1,464 @@
+{
+  "base": "0c66629bdf175170adb2e5e9af566b7f7d6661a6",
+  "tree": "8ea68c5e4ba989503d6beb2235d8a9da270f7735",
+  "checked_on": "2026-12-13",
+  "timezone": "America/Bogota",
+  "ci_cutoff": "2026-12-14",
+  "clinical": "CLINICALLY_PENDING",
+  "release": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "inputs": [
+    "clinical/qa/C49_VIGENCIA_20261213.json",
+    "https://docs.google.com/document/d/1oTZUjBD7wmct6d1uFnSlTMnuIFPfoedLC9to463x494/edit",
+    "https://github.com/JuanCopado/Emergency/pull/262#issuecomment-7685278999",
+    "https://github.com/JuanCopado/Emergency/pull/262#issuecomment-7685218039"
+  ],
+  "scope": "Cotejo bibliográfico focal del alcance ya registrado. Los localizadores y las diferencias documentadas prevalecen sobre las propuestas de Gemini. El original se conserva íntegro. No se adoptan variantes, umbrales ni preferencias nuevas. No hay cambio de estados, permisos, firma médica, disponibilidad local ni validación clínica.",
+  "reviews": {
+    "thyroid-storm": {
+      "row": 2,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/THYROID_MODULES_OWNER_ACCEPTED_GREEN_2026-11-13.json",
+      "reviewer": "Work",
+      "scope": "stored_reference_only",
+      "finding": "El consenso conjunto de 2026 ya figura en el registro y en el texto. El cotejo directo confirma la separación temporal para yodo, la selección individual ante lesión hepática y el riesgo de colapso con bloqueo adrenérgico. Se mantiene el ámbito aceptado en THYROID_MODULES_OWNER_ACCEPTED_GREEN_2026-11-13.json.",
+      "limitations": "El criterio hepático publicado incluye bilirrubina o enzimas. La redacción cualitativa local sobre tendencia de bilirrubina no define una equivalencia numérica. Sin convertirla en decisión automática. No seleccionar un fármaco por defecto ni fusionar esquemas ATA y JTA.",
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/",
+          "section": "ETJ-26-0043, General measures, Beta-blockade, Antithyroid drugs, Corticosteroids, Iodine/potassium iodide",
+          "scope": "Lectura del texto principal del consenso, con cautelas por etiología y cardiopatía."
+        }
+      ]
+    },
+    "myxedema-coma": {
+      "row": 3,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/THYROID_MODULES_OWNER_ACCEPTED_GREEN_2026-11-13.json",
+      "reviewer": "Work",
+      "scope": "stored_reference_only",
+      "finding": "El texto completo del consenso ya registrado respalda la separación entre carga IV y mantenimiento, reducción según vulnerabilidad, cautela cardíaca, cobertura esteroidea y recalentamiento pasivo. El acta tiroidea previa se limita a la vía IV.",
+      "limitations": "La sección sobre desencadenantes incluye una propuesta de cobertura antibiótica preventiva que el módulo no explicita. No se incorpora ni se certifica ese apartado. Sin preferencia LT3, equivalencia enteral ni pauta nueva.",
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452032/",
+          "section": "ETJ-26-0044, Thyroid hormone replacement, Glucocorticoid treatment, Warming y Precipitating factor treatment",
+          "scope": "Texto completo, alcance IV de la aceptación de noviembre."
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4267409/",
+          "section": "ATA 2014, 21a y 21c",
+          "scope": "Comparación secundaria de pasajes indexados, no lectura integral de ATA."
+        }
+      ]
+    },
+    "potassium-emergencies": {
+      "row": 5,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
+      "reviewer": "Work",
+      "scope": "stored_reference_only",
+      "finding": "La revisión de UKKA de julio ya consta en el registro. La indicación vinculada a ECG en 16.2 y el umbral de gravedad en 16.3 son criterios diferentes. El algoritmo del hospital y la preparación específica del apéndice 4b se mantienen separados. Concordancia con el marco de seguimiento ya aceptado en SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json.",
+      "limitations": "No activar nuevas variantes de insulina ni calcio por cifra aislada. No validar una concentración periférica, un preparado institucional o un acceso por inferencia. La política local de vigilancia puede ser más estricta. MED-K queda fuera.",
+      "sources": [
+        {
+          "url": "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf",
+          "section": "UKKA julio 2026, 16.2a/b, 16.3, 17 y apéndices 4b y 7",
+          "scope": "Población adulta, ECG, formulaciones y seguimiento. Texto PDF y algoritmo indexado."
+        },
+        {
+          "url": "https://sps.nhs.uk/articles/hypokalaemia/",
+          "section": "NHS SPS, Treating acute hypokalaemia in adults, IV potassium",
+          "scope": "Límites generales de seguridad, no pauta local."
+        }
+      ]
+    },
+    "rhabdomyolysis": {
+      "row": 7,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "reviewer": "Codex",
+      "scope": "stored_reference_only",
+      "finding": "AAST respalda la reanimación ajustada a diuresis, la vigilancia de congestión y electrolitos y la ausencia de indicación de profilaxis rutinaria con bicarbonato o diuréticos. El resumen original EAST confirma la dirección condicional respecto de fluidos, bicarbonato y manitol. El módulo no contiene una regla de alta por CK ni por cociente mioglobina/CK.",
+      "limitations": "La cohorte de esfuerzo registró cinco eventos de lesión renal entre 136 pacientes. En su tabla 3 el cociente detectó 3/5 eventos. La especificidad aislada no acredita un criterio de exclusión ni una regla de destino. Creatinina al ingreso no equivale a basal previa. Sin extrapolación a otras etiologías ni adopción de nuevos umbrales.",
+      "sources": [
+        {
+          "url": "https://tsaco.bmj.com/content/tsaco/7/1/e000836.full.pdf",
+          "section": "AAST 2022, fluidos y objetivos de diuresis, diuréticos y bicarbonato, complicaciones",
+          "scope": "Documento principal ya registrado."
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34836603/",
+          "section": "Sawhney et al., EAST 2022, PMID 34836603, DOI 10.1016/j.amjsurg.2021.11.022, resumen indexado, Results y Conclusion",
+          "scope": "Recomendaciones condicionales. Cotejo del resumen, no del texto íntegro."
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12958926/",
+          "section": "Exertional rhabdomyolysis, 2026, PMC12958926, Methods, Results y tabla 3",
+          "scope": "Cohorte prospectiva de esfuerzo, sin automatización de disposición."
+        }
+      ]
+    },
+    "pulmonary-embolism": {
+      "row": 9,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/PE_OWNER_CONCORDANCE_GREEN_2026-11-13.json",
+      "reviewer": "Codex",
+      "scope": "stored_reference_only",
+      "finding": "La tabla 6 original de AHA/ACC identifica las escalas. El §4.1.1, recomendaciones 1–2 y notas, delimita el manejo ambulatorio a la selección individual en A/B y exige acceso y seguimiento fiables. El apartado de anticoagulación inicial confirma C1–E1 para los pacientes elegibles, no solo C1–C3. La ficha española de Actilyse distingue por peso. El tope específico para menos de 65 kg ya figura en app/src/treatment-plans/adultPlanSources.json y verifiedFourPlan.ts, sección pe-alteplase, que tampoco calcula la pauta acelerada. Se conserva el alcance aceptado el 13/11.",
+      "limitations": "La tabla de ACVC es una referencia, no la ficha de un producto. ESC tabla 10 nota a describe la opción acelerada como no aprobada. El ejemplo genérico de 100 mg no debe aplicarse a todo peso. No extrapolar la ficha española a otros países. Sin orden automática de lisis, alta o incorporación de nuevas técnicas. Las categorías de riesgo no sustituyen la evaluación individual. Cotejo documental y estático, no prueba de ejecución.",
+      "sources": [
+        {
+          "url": "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001415?download=true#page=16",
+          "section": "AHA/ACC 2026, tabla 6 y cuadro de anticoagulación inicial, recomendación 2",
+          "scope": "Herramientas de riesgo y alcance C1–E1 cuando se necesita anticoagulación parenteral."
+        },
+        {
+          "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005",
+          "section": "AHA/ACC 2026, §4.1.1, recomendaciones 1–2 y notas",
+          "scope": "Selección ambulatoria mediante criterios validados, acceso y seguimiento."
+        },
+        {
+          "url": "https://cima.aemps.es/cima/dochtml/ft/59494/FT_59494.html",
+          "section": "AEMPS CIMA 59494, revisión abril de 2026, §§4.1–4.3, embolia pulmonar aguda masiva",
+          "scope": "El umbral de 65 kg separa el esquema de referencia del límite total de 1,5 mg/kg para peso inferior. El cálculo de TEP ya incorpora esa distinción."
+        },
+        {
+          "url": "https://academic.oup.com/eurheartj/article/41/4/543/5556136",
+          "section": "ESC/ERS 2019, DOI 10.1093/eurheartj/ehz405, §6.3.1, tabla 10 nota a",
+          "scope": "Diferenciar el uso excepcional acelerado no aprobado."
+        },
+        {
+          "url": "https://dam-assets.escardio.org/download/5651fc34b32711f098b436c03b5d9632",
+          "section": "ACVC 2025, tabla de tratamiento del TEP, fila Unstable, alteplasa",
+          "scope": "Comparador de las dos referencias en el texto. No establece autorización regulatoria."
+        },
+        {
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2608012",
+          "section": "PRAGUE-26, resultados del resumen primario indexado",
+          "scope": "Desenlace compuesto y hemorragia intracraneal. Sin extrapolar a mortalidad universal ni a intervención de rutina."
+        }
+      ]
+    },
+    "hypertensive-emergencies": {
+      "row": 11,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/FIRST_TEN_OVERDUE_REVIEW_2026-11-13.json",
+      "reviewer": "Work",
+      "scope": "stored_reference_only",
+      "finding": "La recomendación 3 de AHA/ACC confirma que la referencia almacenada usa presión sistólica, no un porcentaje intercambiable de presión media. Se mantiene la separación por órgano diana y el alcance no obstétrico y sin ictus de la regla general.",
+      "limitations": "No importar los objetivos de otros síndromes, ni fijar preferencia IV institucional. MED-HTA-01 separado de este cotejo y del módulo de selección de producto.",
+      "sources": [
+        {
+          "url": "https://www.ahajournals.org/doi/pdf/10.1161/HYP.0000000000000249#page=67",
+          "section": "AHA/ACC 2025, §6.2, recomendación 3, texto indexado de la tabla",
+          "scope": "Variable, exclusiones y reevaluación."
+        },
+        {
+          "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
+          "section": "ESC 2024, hypertensive emergencies",
+          "scope": "Daño agudo y distinción de presentaciones."
+        }
+      ]
+    },
+    "acute-heart-failure": {
+      "row": 12,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/FIRST_TEN_OVERDUE_REVIEW_2026-11-13.json",
+      "reviewer": "Work",
+      "scope": "stored_reference_only",
+      "finding": "Work recuperó el texto ESC 2026 y la tabla de recomendaciones que faltaba a Gemini. Las once recomendaciones y sus notas son compatibles con el alcance previo de estabilización por fenotipo, hipoxemia, perfusión, congestión y presión.",
+      "limitations": "La presión adecuada en el texto es cualitativa. No permite inferir elegibilidad numérica ni automatizar decisiones. Se excluyen optimización crónica, altas automáticas y extrapolación del tratamiento hospitalario tras estabilización.",
+      "sources": [
+        {
+          "url": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
+          "section": "ESC 2026 ehag100, §7.5, Recommendation Table 9 p. 5395",
+          "scope": "Soporte inicial. Distinta de la tabla 9 de péptidos natriuréticos."
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42906949/",
+          "section": "ACVC/HFA/EUSEM 2026 ehag744, resumen",
+          "scope": "Clasificación inicial y revisión del destino, acceso limitado al resumen."
+        }
+      ]
+    },
+    "cardiac-tamponade-pericardial-emergency": {
+      "row": 15,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "reviewer": "Work",
+      "scope": "stored_reference_only",
+      "finding": "Lectura directa de §11.8.3 y figura 12. La vía urgente ya está presente. La figura dice más de seis puntos en al menos dos categorías, no seis o más. No condicionar una actuación en inestabilidad a completar una escala. Se preserva el puente excepcional descrito en el texto.",
+      "limitations": "No implementar puntuación ni adoptar la prohibición absoluta sugerida inicialmente por Gemini. MED-TAMP-01 sigue aparte. El documento de práctica no sustituye la guía ni convierte una excepción en regla.",
+      "sources": [
+        {
+          "url": "https://academic.oup.com/eurheartj/article/46/40/3952/8234483",
+          "section": "ESC 2025 ehaf192, figura 12 y §11.8.3",
+          "scope": "Urgencia, selección contextual del abordaje y cautelas de soporte."
+        },
+        {
+          "url": "https://www.escardio.org/communities/councils/cardiology-practice/scientific-documents-and-publications/ejournal/volume-15/Pericardiocentesis-in-cardiac-tamponade-indications-and-practical-aspects",
+          "section": "ESC e-Journal vol. 15, Contraindications",
+          "scope": "Límites de la excepción ante imposibilidad de cirugía inmediata."
+        }
+      ]
+    },
+    "urologic-emergencies": {
+      "row": 35,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-09-14",
+      "previous_record": null,
+      "reviewer": "Codex",
+      "scope": "stored_reference_only",
+      "finding": "El módulo previo es de reconocimiento y derivación. EAU 2026 mantiene el carácter urgente de la obstrucción infectada, la evaluación dirigida, el control de foco y la reevaluación. RACS y BAUS corroboran el circuito de torsión sin extrapolar una guía pediátrica a adultos. AUA y EAU apoyan la identificación de las amenazas restantes.",
+      "limitations": "La sección correcta para sepsis obstructiva es 3.4.2.a, no 3.4.3 (tratamiento expulsivo). La versión registrada ya era 2026. No generalizar pruebas a todos los pacientes, inferir elección antibiótica por resistencia local ni activar reglas automáticas de alta, analgesia o drenaje. La urgencia del priapismo en EAU se refiere al subtipo isquémico.",
+      "sources": [
+        {
+          "url": "https://uroweb.org/guidelines/urolithiasis/chapter/guidelines",
+          "section": "EAU Urolithiasis 2026, §§ 3.3 y 3.4.2.a",
+          "scope": "Evaluación, descompresión y control de la infección ante obstrucción."
+        },
+        {
+          "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+          "section": "EAU Urological Infections 2026, §§ 3.7.2.b–e, 3.7.3.a, 3.13.5",
+          "scope": "Estudio selectivo, embarazo cuando proceda, imagen, microbiología, seguimiento y Fournier."
+        },
+        {
+          "url": "https://www.surgeons.org/about-racs/position-papers/acute-scrotal-pain-and-suspected-testicular-torsion-guidelines-2022",
+          "section": "RACS 2022, Acute scrotal pain and suspected testicular torsion, recomendaciones de evaluación y exploración",
+          "scope": "Incluye adultos jóvenes, atención sin dilación."
+        },
+        {
+          "url": "https://www.baus.org.uk/trainees/testicular_torsion.aspx",
+          "section": "BAUS, Testicular torsion, resumen inicial y valoración diagnóstica",
+          "scope": "Material educativo de contraste sobre analgesia e imagen sin demorar un caso de alta sospecha."
+        },
+        {
+          "url": "https://www.auanet.org/documents/education/medical%20student%20curriculum/Urologic-%20Emergencies-AUA-Med-Student.pdf",
+          "section": "AUA Urologic Emergencies, Acute Urinary Retention y Gross Hematuria with Clot Retention",
+          "scope": "Corroboración educativa del reconocimiento de retención y coágulos."
+        },
+        {
+          "url": "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/priapism",
+          "section": "EAU Sexual and Reproductive Health, Ischaemic priapism, manejo",
+          "scope": "Reconocimiento del subtipo urgente, sin incorporar técnica."
+        }
+      ]
+    },
+    "cns-infection": {
+      "row": 36,
+      "bundle": "modules/neurologic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "reviewer": "Work",
+      "scope": "stored_reference_only",
+      "finding": "Coinciden la selección clínica de neuroimagen, no retrasar el tratamiento por pruebas y la relación temporal con corticoides cuando estén indicados. La rama de encefalitis tiene soporte independiente. El canon ya subordina la selección a edad, riesgos, función renal y resistencia local.",
+      "limitations": "No se activa un corte automático por edad ni se atribuye a NICE el umbral de otra guía. MED-SNC-01 queda fuera. No extender la rama de encefalitis a toda meningitis.",
+      "sources": [
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/",
+          "section": "OMS 2025, Recommendations, cranial imaging, empiric treatment y adjunctive corticosteroids",
+          "scope": "Riesgos de Listeria y diferencias por entorno."
+        },
+        {
+          "url": "https://academic.oup.com/cid/article/47/3/303/313455",
+          "section": "IDSA encefalitis, recomendación 21",
+          "scope": "Indicación empírica ante sospecha de encefalitis."
+        },
+        {
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cb64dfab-52ee-4312-bc9c-c3d04efe9109",
+          "section": "Acyclovir injection, precauciones y ajuste renal",
+          "scope": "Hidratación y precaución renal, sin validar producto local."
+        }
+      ]
+    },
+    "empiric-antibiotics": {
+      "row": 39,
+      "bundle": "modules/procedures-pharmacology.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/ANAPHYLAXIS_ANTIBIOTICS_ACCEPTANCE_2026-11-13.json",
+      "reviewer": "Codex",
+      "scope": "stored_reference_only",
+      "finding": "SSC 2026 confirma la distinción según shock y probabilidad de infección, la evaluación limitada cuando procede, el control de foco, la cobertura condicionada por riesgo y la desescalada. IDSA 2025 confirma las familias de agentes consignadas y los cuatro pasos en ITU complicada, con antibiograma local, reciente y pertinente si está disponible. Los criterios de sensibilidad son condicionales, no garantías de eficacia.",
+      "limitations": "No sustituir SSC 2026 por SSC 2021 ni trasladar el esquema NICE a este marco. NG254 es pediátrica y NG253 contempla NEWS2 desde 7 inclusive, no >7. El intervalo de revisión de 24–48 h del módulo se mantiene como organización previa, no como requisito literal de las dos guías. No se acredita disponibilidad, microbiología, protocolo local ni nueva pauta.",
+      "sources": [
+        {
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "section": "SCCM/ESICM SSC 2026, Antibiotic initiation, Source control, Multidrug resistance, Antifungal therapy, Anaerobic coverage y De-escalation",
+          "scope": "Criterios diferenciales y ajuste con microbiología."
+        },
+        {
+          "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/",
+          "section": "IDSA 2025, Selection of antibiotic therapy for complicated UTI, figura 1.1 y pasos 1–4, en particular STEP 4, remarks",
+          "scope": "Selección empírica por gravedad, resistencia y factores individuales. Alcance condicionado del antibiograma."
+        },
+        {
+          "url": "https://www.nice.org.uk/guidance/ng253/resources/suspected-sepsis-in-people-aged-16-or-over-recognition-assessment-and-early-management-pdf-66144015386053",
+          "section": "NICE NG253, evaluación del riesgo mediante NEWS2",
+          "scope": "Solo para discriminar la propuesta de Gemini, no sustituye SSC."
+        },
+        {
+          "url": "https://www.nice.org.uk/guidance/ng254/chapter/Managing-suspected-sepsis",
+          "section": "NICE NG254, Managing suspected sepsis, título y población",
+          "scope": "Alcance menor de 16 años excluido de este módulo adulto."
+        }
+      ]
+    },
+    "tension-pneumothorax": {
+      "row": 45,
+      "bundle": "modules/infection-respiratory.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "reviewer": "Work",
+      "scope": "stored_reference_only",
+      "finding": "El canon ya refleja el reconocimiento urgente, sin demora por radiografía, el control posterior y la dependencia de contexto y recursos. Concordancia del marco general de urgencia, sin mezclar trauma, parada y cuadro espontáneo.",
+      "limitations": "No se adopta una técnica ni ubicación universal. MED-NTX-01 sigue separado. La guía de trauma no es una recomendación indiferenciada para todos los escenarios.",
+      "sources": [
+        {
+          "url": "https://www.nice.org.uk/guidance/ng39/chapter/Recommendations",
+          "section": "NICE NG39, 1.4.1–1.4.2, pasajes indexados",
+          "scope": "Trauma y drenaje posterior."
+        },
+        {
+          "url": "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf",
+          "section": "ERC 2025, Special circumstances, traumatic cardiac arrest p. 32",
+          "scope": "Contexto de parada y recursos."
+        },
+        {
+          "url": "https://thorax.bmj.com/content/78/Suppl_3/s43",
+          "section": "BTS Clinical Statement on pleural procedures 2023, preprocedural imaging",
+          "scope": "Excepción ante tensión."
+        }
+      ]
+    },
+    "anticoagulation-reversal": {
+      "row": 48,
+      "bundle": "modules/procedures-pharmacology.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/REVERSAL_GENERIC_PCC_OWNER_ACCEPTANCE_2026-11-13.json",
+      "reviewer": "Codex",
+      "scope": "stored_reference_only",
+      "finding": "La declaración BSH íntegra y las fuentes regulatorias distinguen autorización de indicación individual. BSH subraya riesgo trombótico, posible balance clínico desfavorable y respeto estricto de la indicación autorizada. El acta PRAC de junio enumera explícitamente Ondexxya bajo su conclusión de balance favorable dentro de indicación. El fin de ventas comunicado en EE. UU. no implica retirada en la UE. El marco ya recoge estas cautelas y diferencia la hemorragia intracraneal. Se respeta el algoritmo genérico de PCC y la activación aceptada en el acta del 13/11. La actualización de contratos del 16/11 conserva su alcance separado.",
+      "limitations": "Rechazar la preferencia universal de andexanet sugerida por Gemini. La ficha y ACC 2020 no acreditan disponibilidad, equivalencia de productos ni preferencia para todos los sangrados. Sin pauta institucional añadida, nombres comerciales exigidos para PCC, inferencias de stock, modificación de contratos o autorización de uso. Comprobación del marco previo, no revalidación de cada producto, dilución o dosis local.",
+      "sources": [
+        {
+          "url": "https://onlinelibrary.wiley.com/doi/10.1111/bjh.70509",
+          "section": "BSH 2026, análisis de ANNEXA-I y Recommendations, tres recomendaciones",
+          "scope": "Riesgo trombótico y límites de la indicación autorizada."
+        },
+        {
+          "url": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
+          "section": "EMA Ondexxya, ficha técnica §§4.1, 4.2, 4.4 y 4.5",
+          "scope": "Ámbito adulto para apixabán/rivaroxabán, incertidumbre sobre la última administración y advertencia sobre heparinización."
+        },
+        {
+          "url": "https://www.ema.europa.eu/fr/media/75190#page=59",
+          "section": "EMA/PRAC/186037/2026, 8–11 junio, anexo I §16 y §16.1.2, página 59",
+          "scope": "PSUSA/00010764/202510 dentro del grupo que mantiene condiciones autorizadas."
+        },
+        {
+          "url": "https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa",
+          "section": "FDA, Update on the Safety of Andexxa, 18 de diciembre de 2025, comunicación y datos poscomercialización",
+          "scope": "Valoración y fin de ventas en EE. UU., no regla para otras jurisdicciones."
+        },
+        {
+          "url": "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2020/07/10/11/26/2020-acc-expert-consensus-decision-pathway-on-bleeding",
+          "section": "ACC 2020, consenso sobre hemorragia y anticoagulantes orales, síntesis oficial puntos 6–9",
+          "scope": "Marco histórico para PCC y reversores específicos, interpretado con normativa y evidencia posteriores."
+        },
+        {
+          "url": "https://link.springer.com/article/10.1007/s12028-026-02601-4",
+          "section": "NCS/SCCM 2026, resumen primario indexado, actualización de hemorragia intracraneal",
+          "scope": "Preferencia condicional por 4F-PCC en el contexto intracraneal, sin extensión a otros sitios."
+        }
+      ]
+    },
+    "iv-antihypertensive-selection": {
+      "row": 49,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "reviewer": "Work",
+      "scope": "stored_reference_only",
+      "finding": "MED-RES-CARDIO-05 v1, 27/11, ampara selección por indicación, contraindicación, producto y jurisdicción. La comprobación de los etiquetados confirma que ausencia de broncoespasmo activo no basta para suponer elegibilidad. El asma bronquial figura en ambas fichas estadounidenses y el antecedente obstructivo figura en la ficha española. Mantener estas restricciones a la vista en el alcance de cada producto. Los ejemplos de perfusión no se transfieren entre fabricantes.",
+      "limitations": "Sin nuevas dosis ni orden de preferencia institucional, sin certificar existencias o autorizar cálculos y sin extrapolar etiquetado a otras jurisdicciones. Las referencias por síndrome siguen independientes y MED-HTA-01 queda separado.",
+      "sources": [
+        {
+          "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
+          "section": "ESC 2024, hypertensive emergencies",
+          "scope": "Selección por contexto de lesión aguda."
+        },
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6cb2c117-584c-4440-acfb-e4b1af4dc509",
+          "section": "DailyMed, labetalol, Contraindications y Dosage and Administration",
+          "scope": "Restricciones respiratorias y ejemplo estadounidense de inicio fijo."
+        },
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=99a715a0-4579-410c-b102-7ef6fab8db55",
+          "section": "DailyMed, labetalol, §§3, 4 y 7",
+          "scope": "Presentaciones de perfusión y contraindicación respiratoria."
+        },
+        {
+          "url": "https://cima.aemps.es/cima/dochtml/ft/55318/FT_55318.html",
+          "section": "AEMPS CIMA, Trandate 55318, §4.3",
+          "scope": "Asma o antecedentes de obstrucción de las vías respiratorias. No usar como fuente del esquema de otro país."
+        },
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f9290625-b723-4eda-bab8-a97bef6041f6",
+          "section": "DailyMed Cleviprex, Dosage and Administration",
+          "scope": "Titulación y límite por carga lipídica."
+        },
+        {
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=457a026c-ebce-4701-9deb-2d7652759a99",
+          "section": "DailyMed nitroglycerin in dextrose, Dosage and Administration",
+          "scope": "Limitación por sistema de infusión."
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30575639/",
+          "section": "ACOG 767, resumen",
+          "scope": "Vía obstétrica separada."
+        },
+        {
+          "url": "https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2022/11/01/12/21/2022-guideline-on-aortic-disease-2-gl-ad",
+          "section": "ACC/AHA 2022, síntesis sobre síndrome aórtico",
+          "scope": "Secuencia específica."
+        }
+      ]
+    },
+    "medication-selection-safety": {
+      "row": 50,
+      "bundle": "modules/procedures-pharmacology.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/NEXT_TEN_OVERDUE_REVIEW_2026-11-13.json",
+      "reviewer": "Work",
+      "scope": "stored_reference_only",
+      "finding": "La OMS y la lista de ISMP respaldan barreras específicas para medicamentos de alto riesgo y la estandarización, sin imponer doble verificación manual universal. La alerta sobre vía de administración de TXA confirma la necesidad de cotejar vía, etiqueta y producto. Gemini rectificó la atribución a #209, que trata la ampliación de planes.",
+      "limitations": "Solo marco transversal de prevención. No constituye verificación de cada ficha, ajuste renal o equivalencia de producto. No desbloquea la selección IV ni traduce textos de la interfaz. Se mantienen las revisiones por producto.",
+      "sources": [
+        {
+          "url": "https://www.who.int/publications/i/item/9789240062764/",
+          "section": "OMS Medication without harm 2024, política",
+          "scope": "Seguridad sistémica."
+        },
+        {
+          "url": "https://www.ismp.org/system/files/resources/2024-01/ISMP_HighAlert_AcuteCare_List_010924_MS5760.pdf",
+          "section": "ISMP Acute Care 2024, introducción y clases",
+          "scope": "Barreras específicas."
+        },
+        {
+          "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-alerts-healthcare-professionals-about-risk-medication-errors-tranexamic-acid-injection-resulting",
+          "section": "FDA, alerta actualizada febrero 2025, TXA",
+          "scope": "Error de vía por confusión de inyectables."
+        }
+      ]
+    }
+  }
+}

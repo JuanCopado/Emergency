@@ -1,7 +1,7 @@
 {
   "schema": "emergency.implementation.orchestration.v1",
   "plan_id": "IMP-20261127",
-  "version": "0.7",
+  "version": "0.8",
   "plan": "docs/IMPLEMENTACION.md",
   "review": "docs/implementacion/CLAUDE_REVIEW.md",
   "branch": "integration/individual-total-20261128",
@@ -884,6 +884,119 @@
         }
       ],
       "expected_artifact": "Applicable authorization and verified activation/rollback receipt"
+    },
+    {
+      "id": "IMP-12",
+      "hito": "I4",
+      "agent": "Work",
+      "dependencies": [],
+      "status": "BLOCKED_DEPENDENCY",
+      "objective": "Ampliar los planes clínicos completos tras la integración acreditada del candidato receptor, reutilizando las guías, motores, procedimientos y exportadores existentes.",
+      "authority": {
+        "owner_instruction": "pues hazlo ampliable en cuanto este integrado para que se haga",
+        "recorded_local_date": "2026-12-13",
+        "timezone": "America/Bogota",
+        "scope_reapproval_required": false,
+        "requirements": [
+          "https://github.com/JuanCopado/Emergency/issues/207",
+          "https://github.com/JuanCopado/Emergency/issues/209",
+          "AGENTS.md",
+          "clinical/qa/MED-C22-PLAN-INTEGRAL-20261209.md"
+        ]
+      },
+      "integration_gate": {
+        "state": "PENDING_VERIFIED_INTEGRATION",
+        "candidate_pr": 262,
+        "observed_source_sha": "0c66629bdf175170adb2e5e9af566b7f7d6661a6",
+        "observed_base_branch": "codex/c47-255-warn-9ea76f40",
+        "observed_base_sha": "73ed3ebd8d6c59b4320fd24101b7fc698e569f84",
+        "accepted_source_sha": null,
+        "receiver_branch": null,
+        "receiver_sha": null,
+        "receipt_url": null,
+        "rule": "Iniciar al verificar la incorporación del contenido aceptado al receptor autorizado: merge real o composición equivalente aceptada con recibo y cotejo. Una PR abierta, CI verde o merge_commit_sha provisional no acreditan integración. No presumir main.",
+        "successor_rule": "Si PR262 se sustituye, registrar recibo de sustitución y actualizar esta identidad y el disparador a la PR sucesora exacta; la orden conserva vigencia.",
+        "activation_dependency": "La integración técnica es la dependencia de inicio. IMP-11 y una futura liberación asistencial no son requisitos para desarrollar y probar esta ampliación con datos ficticios."
+      },
+      "first_batch": [
+        "potassium-emergencies",
+        "hypertensive-emergencies",
+        "cns-infection",
+        "upper-gi-bleeding",
+        "cardiac-tamponade-pericardial-emergency",
+        "tension-pneumothorax"
+      ],
+      "extension_policy": {
+        "scope": "Todos los cuadros y procedimientos clínicamente pertinentes del catálogo actual y futuro; los seis iniciales y los 18 existentes no son un límite final.",
+        "fixed_total_limit": null,
+        "registry": "Recuperar y actualizar la matriz clínica única vigente de Work/#209; no crear una matriz paralela ni convertir esta cola en otra fuente clínica.",
+        "selection": "Tras conciliar el candidato integrado, continuar por riesgo, dependencia temporal, frecuencia y utilidad para el emergencista.",
+        "classification": [
+          "PLAN COMPLETO",
+          "SOLO GUÍA",
+          "PENDIENTE"
+        ],
+        "eligibility": "Registrar aplicabilidad por cuadro/procedimiento/población. No fabricar planes para escalas, imágenes o herramientas sin indicación terapéutica propia.",
+        "preserve_existing_evidence": true,
+        "new_module_rule": "Toda nueva alta o cambio material de un módulo clínicamente pertinente entra en la misma matriz; reutilizar su ID y canon, registrar déficit y siguiente incremento, sin duplicar módulos."
+      },
+      "implementation_contract": {
+        "reuse": [
+          "app/src/treatment-plans/planDocument.ts",
+          "app/src/treatment-plans/PlanDocumentView.tsx",
+          "app/src/treatment-plans/PlanReviewSections.tsx",
+          "app/src/treatment-plans/episodePlanDocuments.ts",
+          "app/src/clinical-guides/GuideReader.tsx"
+        ],
+        "extension": "Añadir productores PlanSnapshot y variantes con evidencia por opción al contrato existente; ampliar por registro/identificador sin copiar motores ni construir una pantalla distinta para cada patología.",
+        "reference_and_case": "Consulta del algoritmo y alternativas sin formulario; adaptación al episodio con datos revisados, bloqueos selectivos y misma revisión en interfaz, nota y exportación.",
+        "scope_of_completion": "Comprobar contenido clínico y recorrido real; estructura completa, cobertura lingüística y CI verde no equivalen por sí solos a PLAN COMPLETO."
+      },
+      "acceptance": [
+        "Algoritmo secuenciado y alternativas pertinentes consultables desde la primera apertura, sin exigir completar el caso.",
+        "Tratamiento farmacológico con pautas, vías, tiempos, preparación y ajustes solo cuando estén verificados; procedimiento completo y medidas no farmacológicas cuando proceda.",
+        "Indicaciones, exclusiones, contraindicaciones, interacciones, vigilancia, respuesta/fracaso, rescate y destino explícitos, con fuentes primarias vigentes y localizables.",
+        "Contenido en el idioma activo con estado de revisión real; original accesible sin usarlo como sustituto silencioso de la explicación.",
+        "Conexión al episodio y coherencia de interfaz, nota, impresión, PDF y DOCX en el alcance aplicable.",
+        "Evidencia por SHA con casos ficticios positivo y negativos pertinentes: dato crítico desconocido, contraindicación, alternativa no seleccionada y cambio de caso; conservar comprobaciones previas no afectadas.",
+        "Cada lote actualiza la matriz única con alcance realmente acreditado y continúa con el siguiente pendiente; no declarar cierre global por completar seis o 18."
+      ],
+      "automation": {
+        "mode": "EXISTING_WORK_CONTINUATION",
+        "start_rule": "En cada ejecución ordinaria del seguimiento Work, comprobar integration_gate e iniciar IMP-12 si la integración está acreditada, incluidos composición equivalente o sucesor con recibo. No requiere ni presupone que PR262 se fusione en main.",
+        "existing_cadence": "Hourly Work schedule retained; start on the next execution that verifies integration, not an instantaneous merge event.",
+        "continuation_automation_id": "Automation_7c59df7164688191bf1be30d3b7f6643",
+        "record_maintenance_automation_id": "Automation_207583b3afb881919a272f4be89f3a52",
+        "continuation_prompt_update": "CONFIGURED",
+        "maintenance_prompt_update": "CONFIGURED",
+        "requested_event": {
+          "connector": "github",
+          "repository": "JuanCopado/Emergency",
+          "pull_request_number": 262,
+          "only_on_merge": true
+        },
+        "event_automation_id": null,
+        "event_automation_created": false,
+        "event_registration_result": "Webhook connectors could not be validated before creation.",
+        "ownership": "Un solo lote activo por ID de tarea, módulo y SHA receptor. Work comprueba recibos y ejecución en curso antes de reclamar el siguiente lote y continúa desde el checkpoint; IMPLEMENTACIÓN solo mantiene el registro. La falta de evento de merge no impide verificar una integración por composición aceptada.",
+        "notification": "Comunicar inicio real, entregas verificables o bloqueo que necesite acción; no enviar avisos de espera ni atribuir ejecución por la mera programación."
+      },
+      "execution": {
+        "integration_verified": false,
+        "active_batch": null,
+        "active_worker": null,
+        "checkpoint": null,
+        "completed_modules": [],
+        "receipts": []
+      },
+      "receipt": null,
+      "next_action": "Acreditar la integración del candidato aceptado, registrar el receptor exacto y ejecutar el primer incremento pendiente en rama aislada; después continuar por lotes desde la misma matriz.",
+      "limitations": [
+        "Esta orden prepara ejecución posterior; no declara integrada PR262 ni desarrollados los seis planes.",
+        "No autoriza fusión en ramas protegidas, despliegue ni uso con pacientes reales.",
+        "No inventar dosis ni modificar aceptaciones clínicas por analogía; conservar las decisiones aprobadas en su alcance.",
+        "Mantener CLINICALLY_PENDING, NO_GO_CLINICAL_RELEASE y runtime_allowed=false hasta liberación específica."
+      ]
     }
   ],
   "documentary_pr": {

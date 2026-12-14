@@ -159,9 +159,8 @@ def main() -> int:
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     graph = build_graph()
-    output.write_text(
-        json.dumps(graph, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    # The offline consumer verifies the exact graph bytes, including on Windows.
+    output.write_bytes((json.dumps(graph, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     print(json.dumps(graph["metadata"], ensure_ascii=False))
     return 0
 
