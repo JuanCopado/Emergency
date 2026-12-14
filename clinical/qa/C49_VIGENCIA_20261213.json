@@ -1,0 +1,749 @@
+{
+  "scope": "Revisión bibliográfica focal del contenido ya registrado. No constituye revisión clínica, firma del propietario, validación de producto ni autorización de uso.",
+  "checked_on": "2026-12-13",
+  "timezone": "America/Bogota",
+  "ci_cutoff": "2026-12-14",
+  "base": "73ed3ebd8d6c59b4320fd24101b7fc698e569f84",
+  "clinical": "CLINICALLY_PENDING",
+  "release": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "method": "Cotejo manual de pasajes públicos indexados, recomendaciones, resúmenes originales y fichas con el apartado canónico y sus límites previos. Sin presuponer lectura íntegra. Cada resultado se limita al punto indicado. Las fuentes auxiliares no sustituyen la guía principal.",
+  "inputs": [
+    "https://docs.google.com/document/d/1zfer33QuhDlEc0TQhHOIQ9m5tdHFNDdS2XDXqiP89g4/edit",
+    "https://docs.google.com/document/d/1SIjcPi9sguKkwKSuu7wuFwfip0B1_lHw6W3srZ6IhZI/edit",
+    "https://docs.google.com/document/d/1jx1cu0JVdtHgmdsf5qLKqAzqMhN5Ck_5i7rUY5EhUnA/edit"
+  ],
+  "legend": {
+    "A": "Referencias y documentación",
+    "B": "Técnica sin cambio de criterio",
+    "C": "Contenido previo ya incorporado, sin nueva pauta",
+    "D": "No incorporar la variante sin decisión posterior"
+  },
+  "reviews": {
+    "adrenal-crisis": {
+      "row": 1,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "SfE, Management of adrenal crisis y ESE 2024. Coinciden la actuación sin esperar laboratorio, la vía inicial y la cobertura posterior. La estabilidad de la mezcla exige confirmación propia.",
+      "consulted": [
+        "https://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11180513/"
+      ]
+    },
+    "thyroid-storm": {
+      "row": 2,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/THYROID_MODULES_OWNER_ACCEPTED_GREEN_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "El consenso conjunto 2026 ya es primario y tiene aceptación acotada. Falta cerrar el contraste de ventana y betabloqueo en hipoperfusión con ATA y JTA. No editar la pauta.",
+      "consulted": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/pdf/#page=1"
+      ]
+    },
+    "myxedema-coma": {
+      "row": 3,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/THYROID_MODULES_OWNER_ACCEPTED_GREEN_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "Consenso 2026 disponible. El texto ya distingue LT4 y LT3 especializada. Falta conciliación completa de la carga y rescate con ATA. No inferir equivalencia oral.",
+      "consulted": [
+        "https://pubmed.ncbi.nlm.nih.gov/42466568/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452032/"
+      ]
+    },
+    "diabetic-ketoacidosis-hhs": {
+      "row": 4,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
+      "classification": "C",
+      "renewed": true,
+      "finding": "Crisis hiperglucémicas 2024 y ADA 2026 §16. Diagnóstico euglucémico, pausa por potasio, resolución compuesta y solapamiento basal ya constan. No hay cambio de algoritmo que someter de nuevo.",
+      "consulted": [
+        "https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+        "https://diabetesjournals.org/care/article/49/Supplement_1/S339/163925/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+      ]
+    },
+    "potassium-emergencies": {
+      "row": 5,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "UKKA julio 2026 ya rige la referencia. C48 aporta 8 UI locales, C49 añade 5 UI sin protocolo. No unir poblaciones, formulaciones ni límites de KCl. Pendiente decisión K.",
+      "consulted": [
+        "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=97",
+        "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15",
+        "https://guidelines.ukkidney.org/hyperkalaemia/6-summary-of-clinical-practice-guideline-for-hyperkalaemia/6-2-section-ii-hospital/",
+        "https://www.rightdecisions.scot.nhs.uk/media/1784/inpatient-hyperkalaemia.pdf#page=1",
+        "https://pubmed.ncbi.nlm.nih.gov/28976587/",
+        "https://sps.nhs.uk/articles/hypokalaemia/",
+        "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines"
+      ]
+    },
+    "calcium-magnesium-emergencies": {
+      "row": 6,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/TBI_NIV_CALCIUM_MAGNESIUM_RECONCILIATION_2026-11-13.json",
+      "classification": "A",
+      "renewed": false,
+      "finding": "El suplemento de hipocalcemia y las fichas consultadas no certifican por sí solos todas las equivalencias de sales, hidratos y compatibilidades de la versión compuesta. Pendiente cotejo completo por producto.",
+      "consulted": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117371/",
+        "https://pubmed.ncbi.nlm.nih.gov/27935816/",
+        "https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf#page=1",
+        "https://cima.aemps.es/cima/pdfs/es/ft/89748/FT_89748.html.pdf#page=1",
+        "https://cima.aemps.es/cima/pdfs/es/ft/69465/69465_ft.pdf#page=1"
+      ]
+    },
+    "rhabdomyolysis": {
+      "row": 7,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "AAST desaconseja prevención farmacológica rutinaria. El rendimiento pronóstico observacional de la razón mioglobina/CK no establece una regla de ingreso. No activar corte aislado.",
+      "consulted": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/",
+        "https://pubmed.ncbi.nlm.nih.gov/41605622/"
+      ]
+    },
+    "acute-coronary-syndrome": {
+      "row": 8,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "ESC 2023, diagnóstico y oxígeno, con actualización ACC/AHA 2025. ECG y biomarcadores sin retrasar la reperfusión, equivalentes de oclusión y oxígeno condicionado. Mantener selección antitrombótica individual.",
+      "consulted": [
+        "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+        "https://www.acc.org/about-acc/press-releases/2025/02/28/17/51/acc-aha-issue-new-acute-coronary-syndromes-guideline",
+        "https://pubmed.ncbi.nlm.nih.gov/36757792/"
+      ]
+    },
+    "pulmonary-embolism": {
+      "row": 9,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/PE_OWNER_CONCORDANCE_GREEN_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "AHA/ACC 2026 A–E y comparación ESC ya incorporadas y aceptadas. D1/D2 no convierten automáticamente una categoría en reperfusión. Pendiente trazabilidad adicional de alta y dosis dependiente de producto.",
+      "consulted": [
+        "https://professional.heart.org/en/science-news/2026-guideline-for-the-evaluation-and-management-of-acute-pulmonary-embolism-in-adults",
+        "https://learn.acc.org/AssetListing/2026-AHA-ACC-ACCP-ACEP-CHEST-SCAI-SHM-SIR-SVM-SVN-Guideline-for-the-Evaluation-and-Management-of-Acute-Pulmonary-Embolism-in-Adults-JACC-April-2026-1-26296/Article-2026-AHA-ACC-ACCP-ACEP-CHEST-SCAI-SHM-SIR-SVM-SVN-Guideline-for-the-Evaluation-and-Management-of-Acute-Pulmonary-Embolism-in-Adults-36080",
+        "https://www.acc.org/latest-in-cardiology/journal-scans/2026/02/17/14/32/acc-aha-release-first-ever-guideline-for-treatment-and-management-of-acute-pe"
+      ]
+    },
+    "sepsis-shock": {
+      "row": 10,
+      "bundle": "modules/infection-respiratory.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "SSC 2026 distingue choque o sepsis probable de sospecha posible sin choque. El módulo ya lo hace. Corregir el cruce de Gemini, NG253 desde 16 años y NG254 por debajo de 16. No unificar relojes.",
+      "consulted": [
+        "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+        "https://www.nice.org.uk/guidance/ng253/chapter/Managing-suspected-sepsis",
+        "https://www.nice.org.uk/guidance/NG254/chapter/managing-suspected-sepsis"
+      ]
+    },
+    "hypertensive-emergencies": {
+      "row": 11,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/FIRST_TEN_OVERDUE_REVIEW_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "Daño agudo, no cifra aislada. Las metas difieren en HIC y aorta. Mantener CARDIO04. Las fuentes no autorizan un único fármaco en todos los perfiles.",
+      "consulted": [
+        "https://academic.oup.com/eurheartj/article/45/38/3912/7741010?login=false",
+        "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline/top-things-to-know?trk=article-ssr-frontend-pulse_little-text-block",
+        "https://academic.oup.com/esj/article/10/4/1007/8377192",
+        "https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2022/11/01/12/21/2022-guideline-on-aortic-disease-2-gl-ad"
+      ]
+    },
+    "acute-heart-failure": {
+      "row": 12,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/FIRST_TEN_OVERDUE_REVIEW_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "ESC 2026 §7.5 y consenso de urgencias ACVC/HFA/EUSEM. Contraste focal por congestión, presión y perfusión ya presente. Falta el cotejo íntegro de tabla 9 para cerrar el encargo literal. Es trabajo de fuentes, no una elección médica.",
+      "consulted": [
+        "https://academic.oup.com/eurheartj/article/47/38/5346/8766302?login=false",
+        "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
+        "https://pubmed.ncbi.nlm.nih.gov/42906949/"
+      ]
+    },
+    "cardiogenic-shock": {
+      "row": 13,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "ACC 2025 y revisión ACC 2026. SCAI seriada, activación del equipo de choque y reevaluación ya presentes. No se acredita logística de traslado ni dispositivo de un centro concreto.",
+      "consulted": [
+        "https://pubmed.ncbi.nlm.nih.gov/40100174/",
+        "https://www.acc.org/latest-in-cardiology/journal-scans/2025/03/17/18/39/accs-first-concise-clinical-guidance-focuses-on-evaluation-and-management-of-cardiogenic-shock",
+        "https://www.acc.org/latest-in-cardiology/articles/2026/08/03/15/28/cardiogenic-shock-and-mechanical-circulatory-support"
+      ]
+    },
+    "acute-aortic-syndrome": {
+      "row": 14,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "ESC 2024, síndrome aórtico agudo y ACC/AHA 2022, manejo inicial. Se conserva el objetivo ESC condicionado a perfusión y el intervalo estadounidense como alternativa independiente. No promediar metas.",
+      "consulted": [
+        "https://academic.oup.com/eurheartj/article/45/36/3538/7738955",
+        "https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2022/11/01/12/21/2022-guideline-on-aortic-disease-2-gl-ad"
+      ]
+    },
+    "cardiac-tamponade-pericardial-emergency": {
+      "row": 15,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "ESC 2025, figura de triaje. Más de seis puntos de al menos dos categorías, no seis o más. No usar como requisito para atender inestabilidad ni eliminar el puente excepcional descrito en el canon.",
+      "consulted": [
+        "https://academic.oup.com/eurheartj/article/46/40/3952/8234483"
+      ]
+    },
+    "critical-valvular-disease": {
+      "row": 16,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/FIRST_TEN_OVERDUE_REVIEW_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "ESC/EACTS 2025 ya reemplazó a 2021. Heart Team y centro valvular ya figuran. Conservar las ramas aceptadas CARDIO02. Sin indicación automática de TAVI o cirugía.",
+      "consulted": [
+        "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease",
+        "https://pubmed.ncbi.nlm.nih.gov/40878295/"
+      ]
+    },
+    "abdominal-aortic-aneurysm": {
+      "row": 17,
+      "bundle": "modules/trauma-surgical.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "ESVS 2024 ya está citada. Angio-TC condicionada a estabilidad y traslado sin demora. Falta contrastar el rango numérico y anatomía frente al ejemplar completo antes de proponer un cambio.",
+      "consulted": [
+        "https://www.sciencedirect.com/science/article/pii/S1078588423008894"
+      ]
+    },
+    "acute-ischemic-stroke": {
+      "row": 18,
+      "bundle": "modules/neurologic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "AHA/ASA 2026, puntos clave de reperfusión. Coincide el circuito de imagen, déficit incapacitante pese a NIHSS bajo y valoración de trombectomía. No valida dosis por caso.",
+      "consulted": [
+        "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-%20ischemic-stroke/top-things-to-know"
+      ]
+    },
+    "spontaneous-intracerebral-hemorrhage": {
+      "row": 19,
+      "bundle": "modules/neurologic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "ESO/EANS 2025 y AHA/ASA 2022. El objetivo de PA está condicionado a gravedad y presentación. No extrapolarlo a toda HIC ni equiparar reversión a control tensional. Corregida atribución ESO 2024.",
+      "consulted": [
+        "https://academic.oup.com/esj/article/10/4/1007/8377192",
+        "https://professional.heart.org/en/-/media/CPR2-Files/Private/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-Intracerebral-Hemorrhage-1.pdf#page=19"
+      ]
+    },
+    "headache-sah": {
+      "row": 20,
+      "bundle": "modules/neurologic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "NICE NG228, ACEP y AHA/ASA 2023. Se distinguen tiempo y calidad de TC, riesgo residual y nimodipino tras confirmar HSA aneurismática. Sin pauta antifibrinolítica rutinaria ni nueva regla automática de Ottawa.",
+      "consulted": [
+        "https://professional.heart.org/en/science-news/2023-guideline-for-the-management-of-patients-with-aneurysmal-subarachnoid-hemorrhage%5Ctop-things-to-know",
+        "https://www.nice.org.uk/guidance/ng228/resources/subarachnoid-haemorrhage-caused-by-a-ruptured-aneurysm-diagnosis-and-management-pdf-66143842385605#page=9",
+        "https://www.acep.org/siteassets/sites/acep/media/equal-documents/webinar_strokew1_hemorrhagicstroke_final.pdf#page=29"
+      ]
+    },
+    "status-epilepticus": {
+      "row": 21,
+      "bundle": "modules/neurologic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/STATUS_OWNER_ACCEPTANCE_AND_MIDAZOLAM_FIX_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "NICE NG217 §7.1 y política ACEP adulta 2024 con ESETT. Concordancia en escalada tras benzodiacepinas, opciones de segundo escalón y precauciones. Sin convertirlas en una secuencia obligatoria.",
+      "consulted": [
+        "https://www.nice.org.uk/guidance/ng217/resources/epilepsies-in-children-young-people-and-adults-pdf-66143780239813#page=119",
+        "https://www.acep.org/siteassets/new-pdfs/clinical-policies/seizures.pdf#page=2",
+        "https://www.nejm.org/doi/pdf/10.1056/NEJMoa1905795#page=1"
+      ]
+    },
+    "acute-spinal-cord-compression": {
+      "row": 22,
+      "bundle": "modules/neurologic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "NICE NG234 §§1.5 y 1.8. El módulo ya separa compresión maligna con déficit y otros mecanismos. Se conserva el límite de RM y no se generalizan corticoides a trauma.",
+      "consulted": [
+        "https://www.nice.org.uk/guidance/ng234/chapter/recommendations",
+        "https://www.nice.org.uk/guidance/ng234/resources/spinal-metastases-and-metastatic-spinal-cord-compression-pdf-66143896133317#page=29",
+        "https://pubmed.ncbi.nlm.nih.gov/38526923/"
+      ]
+    },
+    "cauda-equina-conus-emergency": {
+      "row": 23,
+      "bundle": "modules/neurologic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": false,
+      "finding": "Se conserva la referencia GIRFT de marzo de 2026 del registro. El módulo ya mide desde la solicitud. La edición anterior recuperada no basta para renovar marzo de 2026.",
+      "consulted": [
+        "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2025/07/National-Suspected-Cauda-Equina-Pathway-September-2025.pdf#page=9",
+        "https://www.gloshospitals.nhs.uk/media/documents/CES_guidline_May_23_DI3XATf.pdf#page=6"
+      ]
+    },
+    "airway-rsi": {
+      "row": 24,
+      "bundle": "modules/procedures-pharmacology.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "DAS 2025, algoritmo A–D y SCCM 2023, inducción rápida en pacientes críticos. Rescate, oxigenación y secuencia concordantes. NAP4 no sustituye la guía operativa actual.",
+      "consulted": [
+        "https://pubmed.ncbi.nlm.nih.gov/41203471/",
+        "https://sccm.org/clinical-resources/guidelines/guidelines/guidelines-rapid-sequence-intubation"
+      ]
+    },
+    "acute-respiratory-failure": {
+      "row": 25,
+      "bundle": "modules/infection-respiratory.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/HEMOPTYSIS_RESPIRATORY_LIVER_OWNER_ACCEPTANCE_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "ATS 2026, resultados por tipo de fallo. Se diferencia oxigenación de ventilación y se mantiene la escalada si falla el soporte. ERS 2022 y ERS/ATS 2017 son comparadores.",
+      "consulted": [
+        "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
+        "https://pubmed.ncbi.nlm.nih.gov/42371750/",
+        "https://publications.ersnet.org/lookup/doi/10.1183/13993003.01574-2021",
+        "https://pubmed.ncbi.nlm.nih.gov/28860265/"
+      ]
+    },
+    "acute-severe-asthma": {
+      "row": 26,
+      "bundle": "modules/infection-respiratory.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "GINA 2026, cuadro 9-6 y figura 9 del resumen. Coinciden evaluación simultánea, objetivo titulado de oxígeno en el grupo indicado y escalada del episodio grave. No aplicar metas a otras poblaciones.",
+      "consulted": [
+        "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=187",
+        "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=36"
+      ]
+    },
+    "copd-exacerbation": {
+      "row": 27,
+      "bundle": "modules/infection-respiratory.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
+      "classification": "A",
+      "renewed": false,
+      "finding": "La edición GOLD 2027 ya está publicada y la ficha nombra 2026 v1.3. Falta reconciliar íntegramente capítulo de exacerbaciones y tratamiento con 2027. No marcar ambas ediciones equivalentes.",
+      "consulted": [
+        "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.0-15Nov2026_Reduced_WMV.pdf#page=124"
+      ]
+    },
+    "life-threatening-hemoptysis": {
+      "row": 28,
+      "bundle": "modules/infection-respiratory.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/HEMOPTYSIS_RESPIRATORY_LIVER_OWNER_ACCEPTANCE_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "Consenso SCII 2023 y estándares CIRSE 2022. Gravedad funcional, protección de vía aérea y localización para embolización. Sustituye la mención genérica de consenso del envío.",
+      "consulted": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10289864/",
+        "https://pubmed.ncbi.nlm.nih.gov/35396612/"
+      ]
+    },
+    "oxygen-therapy-emergency": {
+      "row": 29,
+      "bundle": "modules/infection-respiratory.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "BTS, oxígeno de emergencia, y RCUK ABCDE. Metas diferenciadas por riesgo hipercápnico y rescate en inestabilidad. El dispositivo real sigue gobernando flujos.",
+      "consulted": [
+        "https://www.brit-thoracic.org.uk/document-library/guidelines/emergency-oxygen/bts-guideline-for-oxygen-use-in-adults-in-healthcare-and-emergency-settings/#page=9",
+        "https://www.resus.org.uk/library/abcde-approach"
+      ]
+    },
+    "high-flow-nasal-oxygen": {
+      "row": 30,
+      "bundle": "modules/infection-respiratory.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "ATS 2026 y ERS 2022. Alto flujo en insuficiencia hipoxémica seleccionada, ROX como apoyo evolutivo y sin retrasar rescate. ROX no determina solo el destino.",
+      "consulted": [
+        "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
+        "https://publications.ersnet.org/lookup/doi/10.1183/13993003.01574-2021",
+        "https://pubmed.ncbi.nlm.nih.gov/30576221/"
+      ]
+    },
+    "noninvasive-ventilation": {
+      "row": 31,
+      "bundle": "modules/infection-respiratory.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/TBI_NIV_CALCIUM_MAGNESIUM_RECONCILIATION_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "ATS 2026, ERS/ATS y BTS/ICS. VNI en fracaso hipercápnico acidótico y soporte condicionado en hipoxemia. Se conservan vigilancia y criterios de fracaso.",
+      "consulted": [
+        "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
+        "https://pubmed.ncbi.nlm.nih.gov/42371750/",
+        "https://pubmed.ncbi.nlm.nih.gov/28860265/",
+        "https://thorax.bmj.com/content/thoraxjnl/71/Suppl_2/ii1.full.pdf#page=2"
+      ]
+    },
+    "lower-gi-bleeding": {
+      "row": 32,
+      "bundle": "modules/trauma-surgical.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/LGIB_OWNER_CONCORDANCE_GREEN_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "ACG 2023 ya está incorporada para colonoscopia no urgente. Oakland procede de una rama ESGE para sangrado autolimitado sin rasgos adversos. No añadir un alta por puntuación.",
+      "consulted": [
+        "https://pubmed.ncbi.nlm.nih.gov/36735555/",
+        "https://pubmed.ncbi.nlm.nih.gov/34062566/",
+        "https://www.esge.com/assets/downloads/pdfs/guidelines/2022_a-1973-3796.pdf#page=5",
+        "https://gi.org/wp-content/uploads/2022/03/ACG-CAG-Guideline.pdf#page=7"
+      ]
+    },
+    "acute-mesenteric-ischemia": {
+      "row": 33,
+      "bundle": "modules/trauma-surgical.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/MESENTERIC_REFERENCE_RECONCILIATION_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "ESVS 2025 y WSES 2022, angio-TC sin demora y ramas etiológicas, con CIRSE 2025 para intervención arterial. Sin validar un nomograma local de heparina.",
+      "consulted": [
+        "https://pubmed.ncbi.nlm.nih.gov/40513642/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9580452/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12325428/"
+      ]
+    },
+    "acute-liver-failure": {
+      "row": 34,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/HEMOPTYSIS_RESPIRATORY_LIVER_OWNER_ACCEPTANCE_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "ACG 2023 y AASLD, evaluación de fallo hepático agudo. Se conserva contacto precoz con trasplante y se diferencia la indicación de NAC. ACG es la referencia canónica, no atribuir su guía a AASLD.",
+      "consulted": [
+        "https://pubmed.ncbi.nlm.nih.gov/37377263/",
+        "https://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure",
+        "https://webfiles.gi.org/links/virtgrandround/Week29ACGVGRShinginaLiverFailure.pdf#page=17"
+      ]
+    },
+    "urologic-emergencies": {
+      "row": 35,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-09-14",
+      "previous_record": null,
+      "classification": "A+D",
+      "renewed": false,
+      "finding": "Desglosada la referencia EAU genérica. Urolitiasis §3.4.2 para obstrucción, infecciones para selección empírica y escroto agudo pediátrico sin extrapolar. Pendiente perfil de resistencias.",
+      "consulted": [
+        "https://uroweb.org/guidelines/urolithiasis/chapter/guidelines",
+        "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+        "https://uroweb.org/guidelines/paediatric-urology/chapter/acute-scrotum"
+      ]
+    },
+    "cns-infection": {
+      "row": 36,
+      "bundle": "modules/neurologic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A+D",
+      "renewed": false,
+      "finding": "NICE NG240 apoya el circuito sin demorar antimicrobianos. OMS 2025 contempla edad superior a 60 entre los riesgos de Listeria. El corte de 50 no se justifica con la misma cita. Encefalitis conserva fuente distinta.",
+      "consulted": [
+        "https://www.nice.org.uk/guidance/NG240/chapter/recommendations",
+        "https://www.who.int/publications/i/item/9789240108042",
+        "https://iris.who.int/bitstream/handle/10665/381006/9789240108042-eng.pdf?sequence=1#page=18",
+        "https://pubmed.ncbi.nlm.nih.gov/42854782/"
+      ]
+    },
+    "infective-endocarditis": {
+      "row": 37,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "ESC 2023, apartados de cultivos, imagen y equipo de endocarditis. Cultivos antes del tratamiento si es viable y escalada ecográfica. Sin demora terapéutica en choque.",
+      "consulted": [
+        "https://academic.oup.com/eurheartj/article/44/39/3948/7243107"
+      ]
+    },
+    "soft-tissue-infections": {
+      "row": 38,
+      "bundle": "modules/infection-respiratory.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/NEXT_TEN_OVERDUE_REVIEW_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "IDSA, infecciones purulentas y sospecha de fascitis necrosante. Coinciden drenaje, evaluación quirúrgica inmediata y cobertura según gravedad. Sin selección empírica territorial.",
+      "consulted": [
+        "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+      ]
+    },
+    "empiric-antibiotics": {
+      "row": 39,
+      "bundle": "modules/procedures-pharmacology.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/ANAPHYLAXIS_ANTIBIOTICS_ACCEPTANCE_2026-11-13.json",
+      "classification": "A+D",
+      "renewed": false,
+      "finding": "Se corrige el cruce de población de Gemini. NG253 para 16 o más, NG254 para menores de 16. No trasplantar NEWS2 a SSC ni omitir sensibilidad local y cUTI IDSA.",
+      "consulted": [
+        "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+        "https://www.nice.org.uk/guidance/ng253/chapter/Managing-suspected-sepsis",
+        "https://www.nice.org.uk/guidance/NG254/chapter/managing-suspected-sepsis",
+        "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections"
+      ]
+    },
+    "anaphylaxis": {
+      "row": 40,
+      "bundle": "modules/infection-respiratory.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/ANAPHYLAXIS_ANTIBIOTICS_ACCEPTANCE_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "RCUK 2021 y 2025 con NICE NG258 para observación y derivación. Coinciden prioridad intramuscular, reevaluación y alta según riesgo. No extrapolar la pauta del adulto.",
+      "consulted": [
+        "https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf#page=10",
+        "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
+        "https://www.nice.org.uk/guidance/ng258/resources/anaphylaxis-assessment-and-referral-after-emergency-treatment-pdf-66144023784133#page=8"
+      ]
+    },
+    "obstetric-emergencies": {
+      "row": 41,
+      "bundle": "modules/special-populations.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/OBSTETRIC_OWNER_CIRCUIT_GREEN_2026-11-13.json",
+      "classification": "A",
+      "renewed": false,
+      "finding": "Añadidas referencias diferenciadas de hemorragia posparto, sepsis materna y embolia de líquido amniótico. No se atribuyen a ACOG PB222. No basta para renovar todas las ramas.",
+      "consulted": [
+        "https://www.who.int/publications/i/item/9789240115637",
+        "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/identification-and-management-of-maternal-sepsis-during-and-following-pregnancy-green-top-guideline-no-64/",
+        "https://publications.smfm.org/publications/581-society-for-maternal-fetal-medicine-clinical-guidelines-9/",
+        "https://publications.smfm.org/publications/636-society-for-maternal-fetal-medicine-special-statement-checklist/"
+      ]
+    },
+    "pediatric-emergencies": {
+      "row": 42,
+      "bundle": "modules/special-populations.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/NEXT_TEN_OVERDUE_REVIEW_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "RCUK 2025, evaluación pediátrica y estimación de peso. Ya figura ERC/RCUK. La transición neonatal exige contexto de nacimiento y equipo. No se cambia a AHA ni se crean umbrales por edad.",
+      "consulted": [
+        "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+        "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/newborn-resuscitation-and-support-transition-infants-birth",
+        "https://www.resus.org.uk/sites/default/files/2024-01/Statement%20on%20the%20application%20of%20NLS%20vs%20PLS%20Guidelines%20Oct%202023%20V2.1_2.pdf#page=1"
+      ]
+    },
+    "suicide-risk": {
+      "row": 43,
+      "bundle": "modules/special-populations.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "NICE NG225 §§1.5–1.6 y 1.11. Evaluación psicosocial y plan de seguridad. Las escalas no deciden alta, acceso ni predicción individual.",
+      "consulted": [
+        "https://www.nice.org.uk/guidance/ng225/chapter/recommendations",
+        "https://www.nice.org.uk/guidance/NG225/chapter/recommendations"
+      ]
+    },
+    "trauma-major-hemorrhage": {
+      "row": 44,
+      "bundle": "modules/trauma-surgical.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/TRAUMA_OWNER_PROTOCOL_GREEN_2026-11-13.json",
+      "classification": "A",
+      "renewed": false,
+      "finding": "Confirmados control del sangrado y TXA en guía europea, no recuperada con certeza la versión DGS 011/2013 modificada en 2017 del perfil adicional. No sustituir por ATLS.",
+      "consulted": [
+        "https://link.springer.com/article/10.1186/s13054-023-04327-7"
+      ]
+    },
+    "tension-pneumothorax": {
+      "row": 45,
+      "bundle": "modules/infection-respiratory.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "NICE NG39 condiciona la intervención antes de imagen a inestabilidad o compromiso respiratorio grave en trauma. Separar parada traumática, técnica y disponibilidad. Pendiente decisión de perfil.",
+      "consulted": [
+        "https://www.nice.org.uk/guidance/ng39/chapter/Recommendations",
+        "https://www.resus.org.uk/sites/default/files/2025-10/Traumatic%20cardiac%20arrest%20algorithm%202025.pdf#page=1",
+        "https://pubmed.ncbi.nlm.nih.gov/40383767/"
+      ]
+    },
+    "major-burns": {
+      "row": 46,
+      "bundle": "modules/trauma-surgical.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "ABA 2024 mantiene alcance adulto de al menos 20 % y estimación inicial titulada. Separar referencia a centro y reanimación. El manual británico no sustituye el perfil canónico ni amplía su umbral.",
+      "consulted": [
+        "https://pubmed.ncbi.nlm.nih.gov/38051821/",
+        "https://www.ameriburn.org/burn-care-team/resources/guidelines-for-burn-patient-referral",
+        "https://www.britishburnassociation.org/wp-content/uploads/2024/12/2024-EMSB-Manual-UK_19ed.pdf#page=1"
+      ]
+    },
+    "smoke-inhalation-toxic-injury": {
+      "row": 47,
+      "bundle": "modules/trauma-surgical.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/FIRST_TEN_OVERDUE_REVIEW_2026-11-13.json",
+      "classification": "A",
+      "renewed": true,
+      "finding": "CDC CO, EMA Cyanokit y ABA. Cooximetría, seguimiento neurológico, sospecha de cianuro y control renal tras tratamiento. No asumir cianuro en toda exposición.",
+      "consulted": [
+        "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/index.html",
+        "https://www.ema.europa.eu/en/documents/product-information/cyanokit-epar-product-information_en.pdf#page=16",
+        "https://www.ema.europa.eu/en/documents/product-information/cyanokit-epar-product-information_en.pdf#page=3",
+        "https://www.ameriburn.org/burn-care-team/resources/guidelines-for-burn-patient-referral"
+      ]
+    },
+    "anticoagulation-reversal": {
+      "row": 48,
+      "bundle": "modules/procedures-pharmacology.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/REVERSAL_GENERIC_PCC_OWNER_ACCEPTANCE_2026-11-13.json",
+      "classification": "A+D",
+      "renewed": false,
+      "finding": "PCC genérico y circuito de activación ya aceptados. EMA y FDA no tienen el mismo alcance. No inferir disponibilidad de andexanet ni reemplazar la decisión vigente con una opción indiferenciada.",
+      "consulted": [
+        "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf#page=26",
+        "https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa",
+        "https://www.ema.europa.eu/fr/media/75190#page=59",
+        "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2020/07/10/11/26/2020-acc-expert-consensus-decision-pathway-on-bleeding"
+      ]
+    },
+    "iv-antihypertensive-selection": {
+      "row": 49,
+      "bundle": "modules/cardiovascular.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/EVIDENCE_RENEWAL_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "La guía ESC depende del órgano diana. Una ficha de producto no establece preferencia institucional ni disponibilidad. Mismo expediente que hipertensión.",
+      "consulted": [
+        "https://academic.oup.com/eurheartj/article/45/38/3912/7741010?login=false",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019734s036lbl.pdf#page=2"
+      ]
+    },
+    "medication-selection-safety": {
+      "row": 50,
+      "bundle": "modules/procedures-pharmacology.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/NEXT_TEN_OVERDUE_REVIEW_2026-11-13.json",
+      "classification": "D",
+      "renewed": false,
+      "finding": "OMS y FDA confirman barreras para medicamentos de alto riesgo y vía de TXA. No resuelven la totalidad de alertas ISMP, alergias, ajuste renal ni la brecha lingüística. Sin cambios de guardas.",
+      "consulted": [
+        "https://www.who.int/publications/i/item/9789240062764/",
+        "https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations",
+        "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-alerts-healthcare-professionals-about-risk-medication-errors-tranexamic-acid-injection-resulting"
+      ]
+    },
+    "toxicology": {
+      "row": 51,
+      "bundle": "modules/renal-metabolic.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/TOXICOLOGY_RARE_PRODUCTS_REVIEW_2026-11-13.json",
+      "classification": "A",
+      "renewed": false,
+      "finding": "AHA 2025 y EXTRIP no cubren las 17 fichas de producto y los antídotos infrecuentes del registro. Pendiente el cotejo producto a producto.",
+      "consulted": [
+        "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation%E2%81%A0",
+        "https://www.extrip-workgroup.org/lithium"
+      ]
+    },
+    "sedoanalgesia": {
+      "row": 52,
+      "bundle": "modules/procedures-pharmacology.md",
+      "previous_check": "2026-11-13",
+      "previous_record": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
+      "classification": "A",
+      "renewed": false,
+      "finding": "Delphi 2026 partes 1 y 2 identifica gobernanza y vigilancia. El PDF RCEM hallado corresponde a revisión anterior. Falta confirmar el anexo de dosis de 2022.",
+      "consulted": [
+        "https://www.acmt.net/wp-content/uploads/2026/08/Part-1-Unscheduled-Procedural-Sedation.pdf#page=1",
+        "https://www.acmt.net/wp-content/uploads/2026/08/Part-2-Unscheduled-Procedural-Sedation.pdf#page=1",
+        "https://www.acmt.net/wp-content/uploads/2026/08/Part-2-Unscheduled-Procedural-Sedation.pdf#page=8",
+        "https://rcem.ac.uk/wp-content/uploads/2021/10/Pharmacological_Agents_for_Procedural_Sedation_and_Analgesia_October_2020_Revised_230421.pdf#page=7"
+      ]
+    }
+  },
+  "separate_warning": {
+    "module": "clinical-image-interpretation",
+    "status": "yellow",
+    "renewed": false,
+    "finding": "La idoneidad de la prueba de imagen no valida una actuación urgente ni el rendimiento diagnóstico. Mantener adjudicación independiente y revisión de seguridad.",
+    "consulted": [
+      "https://acsearch.acr.org/list/TopicNarrativePdf?topicId=270#page=1",
+      "https://www.nice.org.uk/guidance/ng39/chapter/Recommendations"
+    ]
+  }
+}
