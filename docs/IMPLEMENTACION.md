@@ -1,5 +1,19 @@
 # IMPLEMENTACION - referencia permanente de EMERGENCY
 
+## Ampliación de planes tras integración · 13/12/2026 · IMP-12
+
+**Orden del propietario:** «pues hazlo ampliable en cuanto este integrado para que se haga».
+
+Se registra `IMP-12` en la [cola existente](implementacion/ORQUESTACION.json). Su alcance ya está autorizado por el contrato global de [#207](https://github.com/JuanCopado/Emergency/issues/207), [#209](https://github.com/JuanCopado/Emergency/issues/209) y `AGENTS.md`; no requiere volver a aprobar el requisito. Estado inicial: **BLOCKED_DEPENDENCY**, pendiente de integración acreditada.
+
+- **Inicio verificable:** PR262, observada en `0c66629bdf175170adb2e5e9af566b7f7d6661a6`, permanece abierta en borrador. El inicio requiere verificar su integración real en el receptor autorizado, registrando origen, rama receptora, SHA y recibo. No se presume `main` ni se interpreta una PR abierta, un SHA provisional de merge o CI verde como integración. Una composición equivalente o sustitución de candidato requiere recibo y cotejo del contenido; se actualiza el disparador exacto sin perder la orden.
+- **Primer lote:** potasio, emergencias hipertensivas, infección del SNC, hemorragia digestiva alta, taponamiento y neumotórax a tensión. Antes de ampliar, conciliar el contenido que ya exista en el receptor para evitar repetir trabajo.
+- **Continuidad ampliable:** seguir con los demás cuadros y procedimientos pertinentes del catálogo, actual y futuro, priorizados por riesgo y utilidad. Los seis iniciales y los 18 existentes no son el límite final. Usar la matriz clínica única vigente de Work/#209; distinguir `PLAN COMPLETO / SOLO GUÍA / PENDIENTE` y justificar la aplicabilidad de herramientas o escalas sin plan propio.
+- **Implementación:** reutilizar `PlanSnapshot`, variantes y vistas/exportadores de `planDocument.ts` y `PlanDocumentView.tsx`, con los módulos y procedimientos canónicos. Cada nueva incorporación se registra por ID, población, fuente y evidencia; no crear copias de motores o pantallas independientes por patología.
+- **Cierre de cada lote:** algoritmo y alternativas visibles sin formulario; tratamiento o procedimiento completo con fuentes verificadas; adaptación al episodio cuando proceda; idioma activo y coherencia entre interfaz, nota, impresión, PDF y DOCX. Comprobar con casos ficticios los riesgos propios del cambio. Una estructura completa o CI verde por sí solas no acreditan completitud clínica.
+- **Responsabilidad y continuidad:** Work inicia tras acreditar la integración y continúa por lotes desde el último recibo. La automatización de IMPLEMENTACIÓN mantiene el registro sin duplicar ejecución. Un solo lote activo por módulo y SHA; cada entrega deja evidencia, déficit residual y siguiente acción. El seguimiento horario ya existente comprueba la integración en su siguiente ejecución, también para una composición aceptada o sucesor documentado. El registro de evento GitHub no se creó: el servicio no pudo validar el conector. Su estado real queda en `IMP-12.automation`; no se promete un inicio instantáneo por merge.
+- **Alcance de esta entrega:** se prepara la ejecución posterior; no se declara realizada la integración ni completados los nuevos planes. Se conservan los resultados y decisiones anteriores. Desarrollo y evaluación sintética en ramas aisladas; `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false`, sin fusión protegida ni despliegue.
+
 ## Comparador AG-L50 y correcciones de lint en la base QA · 05/12/2026
 
 - Integrado en `qa/zh-clinical-image-20261205` @ `e41f005` el comparador offline de conciliación de idiomas AG-L50 (`docs/translation-review/agl50/`, documental, `runtime_allowed=false`; PR203, CI 12/12 verde en `9bd0eb8`).
