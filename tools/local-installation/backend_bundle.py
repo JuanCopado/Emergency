@@ -18,6 +18,8 @@ PACKAGES = {"reportlab": "5.0.1", "pillow": "13.0.0", "charset-normalizer": "3.5
             "cryptography": "50.0.2", "cffi": "2.1.1", "pycparser": "3.12"}
 DATA = {
     "clinical/calculators/registry.json",
+    "app/src/clinical-guides/decisionPaths.json", "app/src/clinical-guides/evidenceLinks.json",
+    *("app/src/treatment-plans/" + name + "Evidence.json" for name in ("frequent", "acute", "fourPlan")),
     "clinical/references/module-index.md", "clinical/references/evidence-registry.json",
     "clinical/references/therapeutic-flow-projections.json", "clinical/updates/pending-updates.json", "clinical/references/coexistence-rules.json", "clinical/references/discharge-instruction-lines.json", "clinical/references/guideline-update-lifecycle.json", "clinical/references/safety-alert-rules-v4.json",
     "clinical/references/acute-contract-owner-acceptance-2026-11-16.json",

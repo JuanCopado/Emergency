@@ -546,7 +546,8 @@
             "enum": [
               "frequent",
               "acute",
-              "fourPlan"
+              "fourPlan",
+              "guide"
             ]
           },
           "id": {

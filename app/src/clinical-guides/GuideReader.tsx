@@ -1,3 +1,6 @@
+import {useInRouterContext} from 'react-router-dom';
+import {isGuideKey} from './guidePlanKeys';
+import {GuidePlanLink} from './GuidePlanLink';
 import {ReversalPriority} from './ReversalPriority';
 import {PediatricPriorities} from './PediatricPriorities';
 import commonReview from './commonReview.json';
@@ -22,6 +25,9 @@ import { guideLanguageState, useTranslationCatalog } from './guideLanguage';
 import {ShockEnergy} from './ShockEnergy';
 export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;lang:string;hideEnergy?:boolean}) {
   useTranslationCatalog();
+  const routed=useInRouterContext();
+  const planLink=import.meta.env.DEV&&routed&&isGuideKey(guide.id)
+    ?<GuidePlanLink id={guide.id} lang={lang}/>:null;
   const priorities=guide.id==='anticoagulation-reversal'?<ReversalPriority lang={lang}/>:<PediatricPriorities id={guide.id} lang={lang}/>;
   const energy=!hideEnergy&&<ShockEnergy id={guide.id} lang={lang}/>;
   const reviewCopy=guideReview(guide.id,lang);
@@ -49,8 +55,8 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
   // Issue #209: every language shows its real treatment coverage first; no silent fallback to another language.
   const sourceLanguage=originalEs?'es':undefined;
   const potassium=<PotassiumCheck guide={guide} lang={lang} sourceLanguage={sourceLanguage}/>;
-  const treatment=<><ActiveLanguageTreatment guide={guide} lang={lang} sourceLanguage={sourceLanguage} source={original}/>{potassium}</>;
-  const localTreatment=<><ActiveLanguageTreatment guide={guide} lang={lang} sourceLanguage={sourceLanguage}/>{potassium}</>;
+  const treatment=<><ActiveLanguageTreatment guide={guide} lang={lang} sourceLanguage={sourceLanguage} source={original}/>{planLink}{potassium}</>;
+  const localTreatment=<><ActiveLanguageTreatment guide={guide} lang={lang} sourceLanguage={sourceLanguage}/>{planLink}{potassium}</>;
   if(reviewCopy && !local && lang!=='fr') return <>{localTreatment}<ReviewText id={guide.id} lang={lang}/></>;
   if(lang==='fr') return <>{localTreatment}{energy}{priorities}
     {sodium ? <SodiumReview lang="fr"/> : <section className="clinical-flow" lang="fr">
@@ -90,7 +96,7 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
   return <>
     {localTreatment}{energy}{priorities}
     <Empiric key={`empiric-${guide.id}`} id={guide.id} pt={pt}/>
-    {urgent(guide.id)?<UrgentFlow id={guide.id} lang={lang}/>:guide.id==='sedoanalgesia'?<Sedation lang={lang}/>:dedicated?<ClinicalFlow id={guide.id} lang={lang}/>:import.meta.env.DEV?<DecisionPath id={guide.id} pt={pt}/>:
+    {urgent(guide.id)?<UrgentFlow id={guide.id} lang={lang}/>:guide.id==='sedoanalgesia'?<Sedation lang={lang}/>:dedicated?<ClinicalFlow id={guide.id} lang={lang}/>:import.meta.env.DEV&&routed?<DecisionPath id={guide.id} pt={pt}/>:
       <section className="clinical-flow" data-testid="guide-overview">
         <h2>{pt?'Questões para a revisão':'Claves para la revisión'}</h2>
         <ol className="guide-path">{steps?.map((s,i)=><li key={s}><span>0{i+1}</span><strong>{s}</strong></li>)}</ol>

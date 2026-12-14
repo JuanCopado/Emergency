@@ -1,5 +1,5 @@
 import {EpisodeHistoryPlanFacts} from '../clinical-note/history/EpisodeHistoryProjection';
-import {Link} from 'react-router-dom';
+import {Link,useInRouterContext,useSearchParams} from 'react-router-dom';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import {ClinicalNoteDraftScope,useClinicalNoteDraft,useNoteDraftField} from '../clinical-note/draft';
 import {episodePlanFacts} from '../treatment-plans/episodePlanFacts';
@@ -9,14 +9,24 @@ import CompleteAcutePlan from '../treatment-plans/CompleteAcutePlan';
 import CompleteFourPlan from '../treatment-plans/CompleteFourPlan';
 import CompleteFrequentPlan from '../treatment-plans/CompleteFrequentPlan';
 import {frequentCatalog} from '../treatment-plans/frequentCatalog';
+import {isGuideKey,type GuideKey} from '../clinical-guides/guidePlanKeys';
+import titles from '../clinical-guides/titles.json';
+const GuideEpisode=lazy(()=>import('../treatment-plans/GuideEpisode'));
 const GuidePlans=lazy(()=>import('../treatment-plans/GuidePlans'));
 const catalog=[...adultSources,...frequentCatalog];
 
 export default function AdultTreatmentPlans() {
-  return <ClinicalNoteDraftScope><AdultTreatmentPlanEpisode/></ClinicalNoteDraftScope>;
+  const routed=useInRouterContext();
+  return <ClinicalNoteDraftScope>{routed?<RoutedEpisode/>:<AdultTreatmentPlanEpisode/>}</ClinicalNoteDraftScope>;
 }
 
-function AdultTreatmentPlanEpisode(){
+function RoutedEpisode(){
+  const [query,setQuery]=useSearchParams();
+  const id=query.get('guide');
+  return <AdultTreatmentPlanEpisode requested={isGuideKey(id)?id:undefined} dismiss={()=>{const next=new URLSearchParams(query);next.delete('guide');setQuery(next,{replace:true});}}/>;
+}
+
+function AdultTreatmentPlanEpisode({requested,dismiss}:{requested?:GuideKey|undefined;dismiss?:()=>void}){
   const {draft,setDraft,reset}=useClinicalNoteDraft();
   const {workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,planFactReceipts,encounter,planFactSourceRevision}=draft;
   const episode=useMemo(()=>episodePlanFacts({workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,episodeId:encounter,sourceRevision:planFactSourceRevision,reconciliationReceipts:planFactReceipts}),
@@ -41,7 +51,7 @@ function AdultTreatmentPlanEpisode(){
   };
   const [caseText,setCaseText]=useState('');
   const source=adultSourceFor(condition);
-  const titleOf=(key:string)=>catalog.find(item=>item.key===key)?.title??key;
+  const titleOf=(key:string)=>isGuideKey(key)?titles[key][0]:catalog.find(item=>item.key===key)?.title??key;
   const caseBar=<section className="mx-auto mb-4 max-w-5xl space-y-2 rounded-xl border border-border p-3" aria-label="Caso en evaluación" data-testid="plan-case-bar">
     {changedFrom&&condition&&changedFrom!==condition&&<p role="status" data-testid="plan-condition-changed">Cambio de patología en el mismo caso ({titleOf(changedFrom)} → {titleOf(condition)}): se conservan el texto del caso y los datos del episodio; la revisión del plan anterior queda invalidada. Si se trata de otro paciente o caso, use «Nuevo caso».</p>}
     {confirmNewCase
@@ -57,6 +67,16 @@ function AdultTreatmentPlanEpisode(){
       <p>El contrato de transferencia está en borrador. Este episodio conserva la historia y no permite calcular un plan desde ella.</p>
       <EpisodeHistoryPlanFacts/>
       <Link to="/clinical-note">Volver a la historia del episodio</Link></section></>;
+  const openGuide=(id:GuideKey)=>{setCondition(id);dismiss?.();};
+  if(requested)return <>{caseBar}<div className="mx-auto max-w-5xl space-y-4">
+    <button type="button" className="btn-ghost min-h-11" onClick={dismiss}>Volver al episodio</button>
+    <Suspense fallback={<p role="status">Cargando guía…</p>}>
+      <GuidePlans key={requested+episodeVersion} episode={episode} requested={requested} onApply={openGuide}/>
+    </Suspense>
+  </div></>;
+  if(isGuideKey(condition))return <>{caseBar}<Suspense fallback={<p role="status">Cargando propuesta…</p>}>
+    <GuideEpisode key={condition+episodeVersion} id={condition} episode={episode} onExit={()=>setCondition('')}/>
+  </Suspense></>;
   if(frequentCatalog.some(item=>item.key===condition))return <>{caseBar}<CompleteFrequentPlan key={condition+episodeVersion} episode={episode} condition={condition} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>;
   if(source && ['sepsis-shock','edema-agudo-pulmon'].includes(source.key)) return <>{caseBar}<CompleteAcutePlan key={source.key+episodeVersion} episode={episode}
     source={source} catalog={catalog} caseText={caseText} onCaseChange={setCaseText} onConditionChange={setCondition}/></>;
@@ -67,7 +87,7 @@ function AdultTreatmentPlanEpisode(){
       <p>18 planes: seis candidatos ya aceptados y doce nuevos. Tratamientos, dosis, cuidados y seguimiento juntos; una revisión del conjunto por caso.</p>
       <p className="rounded-xl border border-warn p-3 font-semibold">Solo evaluación sintética local. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.</p></header>
     <Suspense fallback={<p role="status">Cargando referencias…</p>}>
-      <GuidePlans key={episodeVersion} episode={episode}/>
+      <GuidePlans key={episodeVersion} episode={episode} onApply={openGuide}/>
     </Suspense>
     <EpisodeFactsPanel episode={episode}/>
     <section className="card space-y-3 p-4"><label className="block space-y-1"><span>Patología del adulto</span>

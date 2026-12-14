@@ -1,5 +1,6 @@
 """Manual (joint) plan: source_refs carry only the server-verified catalog citations of the note version."""
 import copy
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -23,6 +24,54 @@ def note_with(refs, age=45):
 
 
 class ManualPlanCatalogSourceRefs(unittest.TestCase):
+    def test_imp12_guide_citations_export_in_pdf_and_docx(self):
+        from io import BytesIO
+        from xml.etree import ElementTree
+        from zipfile import ZipFile
+        from pypdf import PdfReader
+        from canonical_references import GUIDE_LINKS, GUIDE_TITLES
+
+        links = json.loads(GUIDE_LINKS.read_text(encoding='utf-8'))
+        entries = catalog()['guide']['entries']
+        self.assertEqual(len(GUIDE_TITLES), 6)
+        for key in GUIDE_TITLES:
+            with self.subTest(guide=key):
+                ids = [key] + ['link-' + row[0] for row in links.get(key, [])]
+                refs = [{'catalog': 'guide', 'id': name} for name in ids]
+                note = review(complete_draft(add_manual_draft(note_with(refs))))
+                self.assertFalse(validate_for_export(note)['blocked'])
+                sources = note['therapeutic_plan']['source_refs']
+                self.assertEqual([s['module_id'] for s in sources], ['guide/' + name for name in ids])
+                self.assertTrue(sources[0]['path'].endswith('/decisionPaths.json'))
+                self.assertTrue(all(s['path'].endswith('/evidenceLinks.json') for s in sources[1:]))
+                pdf = PdfReader(BytesIO(export_note_bytes(note, 'pdf')))
+                pdf_text = ''.join(page.extract_text() for page in pdf.pages)
+                with ZipFile(BytesIO(export_note_bytes(note, 'docx'))) as z:
+                    doc_text = ''.join(ElementTree.fromstring(z.read('word/document.xml')).itertext())
+                for rendered in (pdf_text, doc_text):
+                    for name in ids:
+                        self.assertIn('[guide/' + name + ']', rendered)
+                        self.assertIn(entries[name]['url'], ''.join(rendered.split()))
+                        self.assertIn(entries[name]['sha256'][:12], rendered)
+
+    def test_imp12_does_not_admit_an_unlisted_guide_or_client_url(self):
+        from canonical_references import resolve
+        unknown = [{'catalog': 'guide', 'id': 'sepsis-shock'}]
+        self.assertEqual(resolve(unknown)[0]['status'], 'not_verifiable')
+        self.assertEqual(build_reference(None, 'adult', unknown)['source_refs'], [])
+        refs = [{'catalog': 'guide', 'id': 'cns-infection'}]
+        self.assertEqual(build_reference(None, 'pediatric', refs)['source_refs'], [])
+        forged = note_with([{**refs[0], 'url': 'https://evil.example/'}])
+        self.assertTrue(validate_for_export(forged)['blocked'])
+        note = review(complete_draft(add_manual_draft(note_with(refs))))
+        note['evidence_refs'][0]['id'] = 'upper-gi-bleeding'
+        self.assertTrue(validate_for_export(note)['blocked'])
+        for fmt in ('pdf', 'docx'):
+            with self.assertRaises(ValueError):
+                export_note_bytes(note, fmt)
+            with self.assertRaises(ValueError):
+                export_note_bytes(forged, fmt)
+
     def test_verified_refs_become_signed_source_refs_in_order(self):
         plan = add_manual_draft(note_with(REFS))['therapeutic_plan']
         entries = catalog()['frequent']['entries']

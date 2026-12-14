@@ -18,11 +18,49 @@ CATALOG_FILES = {
     "frequent": ROOT / "app/src/treatment-plans/frequentEvidence.json",
     "acute": ROOT / "app/src/treatment-plans/acuteEvidence.json",
     "fourPlan": ROOT / "app/src/treatment-plans/fourPlanEvidence.json",
+    "guide": ROOT / "app/src/clinical-guides/decisionPaths.json",
+}
+GUIDE_LINKS = ROOT / "app/src/clinical-guides/evidenceLinks.json"
+# Server-side admission is explicit and independent of route parameters.
+GUIDE_TITLES = {
+    "potassium-emergencies": "UK Kidney Association · hiperpotasemia en adultos",
+    "hypertensive-emergencies": "AHA/ACC · hipertensión arterial 2025",
+    "cns-infection": "OMS · meningitis 2025",
+    "upper-gi-bleeding": "ESGE · hemorragia por úlcera péptica 2026",
+    "cardiac-tamponade-pericardial-emergency": "ESC · enfermedades pericárdicas 2025",
+    "tension-pneumothorax": "ERC · circunstancias especiales 2025",
 }
 
 
 def _sha(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def catalog_path(name, key):
+    if name == "guide" and key.startswith("link-"):
+        return GUIDE_LINKS
+    return CATALOG_FILES[name]
+
+
+def _guide_catalog(paths):
+    links = json.loads(GUIDE_LINKS.read_text(encoding="utf-8"))
+    entries = {}
+
+    def add(key, title, url, revision):
+        if not (isinstance(title, str) and title.strip() and isinstance(url, str) and url.startswith("https://")):
+            return
+        record = {"title": title, "url": url, "section": None, "revision": revision}
+        if key in entries and entries[key]["sha256"] != _sha(record):
+            raise ValueError("Conflicting canonical guide identifiers")
+        entries[key] = {**record, "sha256": _sha(record)}
+
+    for key, title in GUIDE_TITLES.items():
+        path = paths[key]
+        add(key, title, path["reference"], path["checked"])
+        for link_id, url, label, *_ in links.get(key, []):
+            if re.fullmatch(r"[a-f0-9]{14}", link_id):
+                add("link-" + link_id, label, url, path["checked"])
+    return {"revision": "IMP-12", "entries": entries, "file_sha256": _sha(entries)}
 
 
 @lru_cache(maxsize=1)
@@ -32,6 +70,9 @@ def catalog():
     for name, path in CATALOG_FILES.items():
         raw = path.read_bytes()
         data = json.loads(raw.decode("utf-8"))
+        if name == "guide":
+            loaded[name] = _guide_catalog(data)
+            continue
         entries = {}
         for key, entry in (data.get("sources") or {}).items():
             title, url = entry.get("title"), entry.get("url")

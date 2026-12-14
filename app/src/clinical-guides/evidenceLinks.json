@@ -1,4 +1,18 @@
 {
+  "cns-infection": [
+    [
+      "c4a25c83a19d11",
+      "https://academic.oup.com/cid/article/47/3/303/313455",
+      "IDSA 2008, recomendación 21. Aciclovir empírico en sospecha de encefalitis mientras se estudia la causa.",
+      "IDSA 2008, recomendação 21. Aciclovir empírico na suspeita de encefalite enquanto se investiga a causa."
+    ],
+    [
+      "df183fdac2172b",
+      "https://cima.aemps.es/cima/dochtml/ft/81361/FT_81361.html",
+      "AEMPS, aciclovir Hikma IV, apartados 4.2 y 4.4. Ajuste renal, hidratación y precauciones del producto.",
+      "AEMPS, aciclovir Hikma IV, secções 4.2 e 4.4. Ajuste renal, hidratação e precauções do medicamento."
+    ]
+  ],
   "musculoskeletal-xray": [
     [
       "1e3b4660c7660a",

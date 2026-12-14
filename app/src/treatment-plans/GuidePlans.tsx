@@ -8,8 +8,8 @@ import {ReferencePreview} from './PlanDocumentView';
 
 const Reader=lazy(async()=>({default:(await import('../clinical-guides/GuideReader')).GuideReader}));
 
-export default function GuidePlans({episode}:{episode:Pick<EpisodePlanFacts,'blocking'|'conflicts'|'needsReview'>}){
-  const [key,select]=useState<GuideKey|null>(null);
+export default function GuidePlans({episode,requested,onApply}:{requested?:GuideKey;onApply?:(id:GuideKey)=>void;episode:Pick<EpisodePlanFacts,'blocking'|'conflicts'|'needsReview'>}){
+  const [key,select]=useState<GuideKey|null>(requested??null);
   const {i18n}=useTranslation();
   const lang=(i18n.resolvedLanguage??'es').split('-')[0]||'es';
   const guide=key&&getCanonicalGuide(key);
@@ -24,6 +24,7 @@ export default function GuidePlans({episode}:{episode:Pick<EpisodePlanFacts,'blo
     </div>
     {key&&guide&&<div key={key} className="space-y-3">
       {blocked&&<p role="status" className="font-semibold text-warn">Hay datos pendientes o contradictorios. No se ha seleccionado tratamiento.</p>}
+      {onApply&&<button type="button" className="btn-primary min-h-11" onClick={()=>onApply(key)}>Preparar propuesta para este episodio</button>}
       {lang==='es'&&<ReferencePreview doc={guideReference(key)}/>}
       <Suspense fallback={<p role="status">Cargando guía…</p>}><Reader guide={guide} lang={lang}/></Suspense>
       {lang!=='es'&&<details><summary>Original en español · Traducción pendiente / Translation pending</summary>

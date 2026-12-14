@@ -1,3 +1,4 @@
+import type {GuideKey} from '../clinical-guides/guidePlanKeys';
 import paths from '../clinical-guides/decisionPaths.json';
 import titles from '../clinical-guides/titles.json';
 import links from '../clinical-guides/evidenceLinks.json';
@@ -55,8 +56,7 @@ const profiles = {
     next:'Confirmar el drenaje y continuar vigilancia monitorizada. Activar apoyo de trauma o cuidados críticos según el contexto.',
   },
 };
-export type GuideKey=keyof typeof profiles;
-export const guideKeys=Object.keys(profiles) as GuideKey[];
+export {guideKeys,type GuideKey} from '../clinical-guides/guidePlanKeys';
 export function guideReference(key:GuideKey,now=Date.now()){
   const p=profiles[key], path=paths[key];
   const [question,yes,no]=path.es;

@@ -1,0 +1,97 @@
+import {Link} from 'react-router-dom';
+import {useTranslation} from 'react-i18next';
+import {useClinicalNoteDraft} from '../clinical-note/draft';
+import {guideReference,type GuideKey} from './guideReference';
+import {buildGuideCase,guideBranches} from './guideCase';
+import {episodeActionBlocks,type EpisodePlanFacts} from './episodePlanFacts';
+import {reviewProjection} from './actionReview';
+import {usePlanContext,usePlanReview} from './usePlanReview';
+import {ReferencePreview} from './PlanDocumentView';
+import EpisodeFactsPanel from './EpisodeFactsPanel';
+import PlanActions from './PlanActions';
+import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanReviewSections';
+
+type Props={id:GuideKey;episode:EpisodePlanFacts;onExit:()=>void};
+type Answers=Record<string,'yes'|'no'|undefined>;
+type Fields=Record<string,string|boolean>;
+
+export default function GuideEpisode({id,episode,onExit}:Props){
+  const {i18n}=useTranslation();
+  const lang=i18n.resolvedLanguage??'es';
+  const doc=guideReference(id);
+  const form=<GuideForm id={id} episode={episode}/>;
+  return <div className="mx-auto max-w-5xl space-y-4 pb-8" data-testid="guide-episode">
+    <button type="button" className="btn-ghost min-h-11" onClick={onExit}>Volver a patologías</button>
+    <h1 className="text-2xl font-bold">{doc.title}</h1>
+    <p className="rounded-xl border border-warn p-3 font-semibold">Simulación con datos ficticios. Propuesta inicial de actuaciones, sin prescripción automática. No usar en pacientes.</p>
+    <ReferencePreview doc={doc}/>
+    <EpisodeFactsPanel episode={episode}/>
+    <Link className="btn-ghost inline-block min-h-11" to="/clinical-note">Revisar la historia del episodio</Link>
+    {lang.startsWith('es')?form:<details key={lang} data-translation-status="pending">
+      <summary>Traducción clínica pendiente · Open Spanish simulation / Abrir simulação em espanhol</summary>
+      <div lang="es" dir="ltr">{form}</div>
+    </details>}
+  </div>;
+}
+
+function GuideForm({id,episode}:Omit<Props,'onExit'>){
+  const {draft}=useClinicalNoteDraft();
+  const doc=guideReference(id);
+  const sources=Object.fromEntries(doc.sources.map(s=>[s.id,s]));
+  const [saved,write]=usePlanContext<Fields>(id,{});
+  const revision=String(draft.adultPlanRevision);
+  const fields:Fields=saved.revision===revision?saved:{};
+  const branches=guideBranches(id);
+  const selected=branches.find(b=>b.id===fields.branch);
+  const checks=selected?.checks??[];
+  const answers:Answers={};
+  checks.forEach((check,i)=>{
+    const answer=fields['check'+i];
+    if(answer==='yes'||answer==='no')answers[check]=answer;
+  });
+  const plan=buildGuideCase(id,selected?.id??'',answers,episode);
+  const blocks=episodeActionBlocks(episode,[...plan.lines]);
+  const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??id},blocks);
+  const missing=[...new Set([
+    ...plan.missing,...blocks.map(b=>b.reason),
+    ...(!episode.caseText.trim()?['Registrar una historia ficticia antes de vincular actuaciones.']:[]),
+    ...(episode.needsReview.length?['Aclarar los datos pendientes en la historia.']:[]),
+    ...(draft.therapeuticPlan||draft.adultPlanDocuments?.conflicts.length?['Resolver el plan previo o los cambios en los documentos del episodio.']:[]),
+    ...(!selected||checks.some(c=>answers[c]!=='yes')?['Seleccionar una rama y confirmar todos sus criterios.']:[]),
+    ...(fields.safety!==true?['Revisar seguridad y alcance de la propuesta.']:[]),
+    ...doc.pending.filter(reason=>reason.includes('vencida')),
+  ])];
+  const review=usePlanReview(items,missing,episode,{
+    condition:id,title:doc.title+' · '+(selected?.label??'Sin rama'),
+    revision:'IMP-12 · '+doc.revision+' · actuaciones iniciales de simulación, sin orden farmacológica',catalogs:['guide'],
+  },sources);
+  return <div className="space-y-4" data-testid="guide-case-form">
+    <section className="card space-y-3 p-4">
+      <h2 className="text-lg font-bold">Propuesta para el episodio</h2>
+      <p>La rama se elige manualmente. Al cambiarla se invalidan las comprobaciones anteriores.</p>
+      <label className="block">Rama clínica
+        <select className="input" value={selected?.id??''} onChange={e=>write({branch:e.target.value,revision})}>
+          <option value="">Sin seleccionar</option>
+          {branches.map(b=><option key={b.id} value={b.id}>{b.label}</option>)}
+        </select>
+      </label>
+      {checks.map((check,i)=><label key={check} className="block">{check}
+        <select className="input" data-guide-check={i} value={answers[check]??''}
+          onChange={e=>write({...fields,['check'+i]:e.target.value,safety:false})}>
+          <option value="">Sin confirmar</option><option value="yes">Sí</option><option value="no">No</option>
+        </select>
+      </label>)}
+      {selected&&<label className="flex min-h-11 items-center gap-2">
+        <input type="checkbox" checked={fields.safety===true} onChange={e=>write({...fields,safety:e.target.checked})}/>
+        He revisado el alcance de adulto no gestante, alergias, medicación, interacciones, función renal, contraindicaciones y datos actuales del caso simulado.
+      </label>}
+    </section>
+    <PlanActions actions={items.filter(a=>a.id.startsWith('decision:'))} sources={sources} review={review}/>
+    <PlanActions title="Actuaciones iniciales" actions={items.filter(a=>a.id.startsWith('initial:'))} sources={sources} review={review}/>
+    {plan.lines.length>0&&<PlanTreatments lines={[...plan.lines]} items={items} omitted={[]} sources={sources} review={review}
+      description="Solo se muestran las opciones revisables para la rama elegida." empty="Sin pauta individual."/>}
+    <PlanContinuationActions items={items} sources={sources} review={review}/>
+    <PlanReviewClosure review={review} count={items.length} missing={missing} partial
+      footer="La revisión corresponde solo a las actuaciones mostradas. Editar el caso o la rama invalida la revisión."/>
+  </div>;
+}

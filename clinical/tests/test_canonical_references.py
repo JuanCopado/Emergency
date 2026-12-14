@@ -35,7 +35,7 @@ def text(sections):
 class CanonicalReferences(unittest.TestCase):
     def test_catalog_is_the_existing_evidence_files_with_https_entries(self):
         data = catalog()
-        self.assertEqual(set(data), {"frequent", "acute", "fourPlan"})
+        self.assertEqual(set(data), {"frequent", "acute", "fourPlan", "guide"})
         self.assertEqual(data["frequent"]["entries"]["paracetamol"]["url"], URL)
         for source in data.values():
             self.assertTrue(source["revision"])
