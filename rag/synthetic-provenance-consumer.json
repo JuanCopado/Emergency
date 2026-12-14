@@ -2,7 +2,7 @@
   "schema": "emergency-synthetic-provenance-consumer-v1",
   "task_id": "F4-RAG-FHIR-HL7-PACS-AGENTES-G05",
   "consumer": "offline-synthetic-provenance-cli",
-  "source_commit": "2d6364a547aa3454fe4e1b5c85705d7969759dbd",
+  "source_commit": "aabf1d3f9b55b8248625e61f4b05f94acefd86fe",
   "synthetic_only": true,
   "allowed_metadata_fields": [
     "source_id", "title", "organization", "source_type", "url", "persistent_id",
@@ -17,8 +17,8 @@
   "clinical": "CLINICALLY_PENDING",
   "release": "NO_GO_CLINICAL_RELEASE",
   "snapshot_sha256": {
-    "catalog": "4dff2ffcc76e9c9cc21485c727b99740a6a50fa7be9e209048980ccb578c555f",
-    "registry": "8e07d7ea205b918ef4f8faec6ac206e55a733dc7def3261d56b66f030b4d271a",
-    "graph": "203e5e2cf1780035ef72d74afde10684203aea36acb60879859f05b138fdbdca"
+    "catalog": "2a2fd2597f882449da00c15f24cafa7d09cbfa8a2bb0f665e79e6b39cd3d46c9",
+    "registry": "acb67e9a4c9f1eaefafff4d8a2d42f4a35305a4d9571cb0b3fa7a9057e2e5049",
+    "graph": "7823fd2c737a9a50e6adbd102b3cd0457158f1c69160483e1bd9738cbe9cd6ae"
   }
 }
