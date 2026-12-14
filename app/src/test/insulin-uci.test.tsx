@@ -9,6 +9,7 @@ function adjustment(){fill('Glucemia actual (mg/dL)','220');fill('Glucemia previ
 describe('Selected local insulin protocol UI',()=>{
  it('uses the local +2 row, with no active RCCC attribution, and clears edits',async()=>{
   await mount();expect(screen.queryByText(/RCCC/)).not.toBeInTheDocument();
+  expect(screen.getByRole('region',{name:'Ámbito y estado clínico'})).toHaveClass('border-warn/50','bg-warn-bg');
   expect(screen.getByRole('button',{name:'Simular cálculo'})).toBeDisabled();
   adjustment();submit();expect(screen.getByLabelText('Resultado de simulación')).toHaveTextContent('4 UI/h');
   expect(screen.getByLabelText('Resultado de simulación')).toHaveTextContent('NO ADMINISTRABLE');
