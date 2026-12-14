@@ -22,7 +22,7 @@ CONTRACT_PATH = "rag/synthetic-provenance-consumer.json"
 TASK_ID = "F4-RAG-FHIR-HL7-PACS-AGENTES-G05"
 # Publication permissions remain tied to the original content snapshot.
 SOURCE_COMMIT = "1f0fed8d731f65168ac338b5ddb18f451fccc6d6"
-METADATA_COMMIT = "f59bf873e1a0a2fdeaafe458c4d7798f2b7f2b53"
+METADATA_COMMIT = "79886716849283d77296b8ec81579f54799d0e07"
 FIELDS = ("source_id", "title", "organization", "source_type", "url", "persistent_id",
           "version", "publication_date", "last_verified", "language", "jurisdiction",
           "license_status", "compound_identity")
