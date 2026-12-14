@@ -685,7 +685,7 @@
       "priority": "high",
       "primary_source": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
       "stored_version": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Prior focused safety review plus completed rare-product comparison in stored catalog scope; owner confirms all antidotes available. Updated BAT age distinction, chelator/product specificity and noninterchangeability. Foreign labels do not certify Portuguese brand authorizations; no automatic dosing engine or clinical release.",
       "primary_source_url": "https://doi.org/10.1161/CIR.0000000000001380",
@@ -696,6 +696,11 @@
         "remaining_gate": "No remaining bibliographic gate in the reviewed reference scope; individual product and patient safeguards apply.",
         "report": "qa/TOXICOLOGY_RARE_PRODUCTS_REVIEW_2026-11-13.json",
         "limitations": "17 product references identified; historical labels explicitly dated. Owner-reported availability, not independently audited brand/lot stock. No new specialist or pharmacy signature."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
       }
     },
     "medication-selection-safety": {
@@ -1367,7 +1372,7 @@
       "primary_source": "GOLD2026 v1.3, official current download and chapter4",
       "primary_source_url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
       "stored_version": "GOLD2026 v1.3, official current download and chapter4",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-12-13",
       "status": "green",
       "note": "Official GOLD listing and linked2026 v1.3 report confirmed at review; no official2027 report retrieved/adopted. Bronchodilator frequency and outpatient versus inpatient antibiotic duration reconciled. New version requires renewed review when published.",
       "focused_review": {
@@ -1375,6 +1380,11 @@
         "outcome": "green",
         "report": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
         "limitations": "Bibliographic/content reconciliation, not local clinical release, new human signature or prospective validation. See source-access details and differences in linked report."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-13",
+        "record": "qa/C49_VIGENCIA_20261213.json",
+        "scope": "stored_reference_only"
       }
     },
     "life-threatening-hemoptysis": {

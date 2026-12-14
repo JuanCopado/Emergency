@@ -40,10 +40,12 @@
       "previous_record": "qa/THYROID_MODULES_OWNER_ACCEPTED_GREEN_2026-11-13.json",
       "classification": "D",
       "renewed": false,
-      "finding": "El consenso conjunto 2026 ya es primario y tiene aceptación acotada. Falta cerrar el contraste de ventana y betabloqueo en hipoperfusión con ATA y JTA. No editar la pauta.",
+      "finding": "Consenso 2026, apartados de control adrenérgico y yodo, frente a ATA 2016 y JTA/JES 2016. ATA y el consenso separan el yodo una hora, JTA contempla simultaneidad en hiperfunción. La cautela por bajo gasto ya figura. Sin nueva pauta local ni acta para seleccionar una rama discrepante. Cotejo de pasajes, no certificación de lectura íntegra.",
       "consulted": [
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/",
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/pdf/#page=1"
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/pdf/#page=1",
+        "https://journals.sagepub.com/doi/10.1089/thy.2016.0229",
+        "https://www.jstage.jst.go.jp/article/endocrj/63/12/63_EJ16-0336/_pdf"
       ]
     },
     "myxedema-coma": {
@@ -53,10 +55,11 @@
       "previous_record": "qa/THYROID_MODULES_OWNER_ACCEPTED_GREEN_2026-11-13.json",
       "classification": "D",
       "renewed": false,
-      "finding": "Consenso 2026 disponible. El texto ya distingue LT4 y LT3 especializada. Falta conciliación completa de la carga y rescate con ATA. No inferir equivalencia oral.",
+      "finding": "Consenso de 2026 frente a ATA 2014, apartado de coma. Coinciden carga intravenosa individualizada, cobertura esteroidea y cautela cardíaca. LT3 queda como opción especializada. No inferir equivalencia enteral ni una orden local a partir del extracto. Falta el cotejo íntegro solicitado.",
       "consulted": [
         "https://pubmed.ncbi.nlm.nih.gov/42466568/",
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452032/"
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452032/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4267409/"
       ]
     },
     "diabetic-ketoacidosis-hhs": {
@@ -384,11 +387,18 @@
       "previous_check": "2026-11-13",
       "previous_record": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
       "classification": "A",
-      "renewed": false,
-      "finding": "La edición GOLD 2027 ya está publicada y la ficha nombra 2026 v1.3. Falta reconciliar íntegramente capítulo de exacerbaciones y tratamiento con 2027. No marcar ambas ediciones equivalentes.",
+      "renewed": true,
+      "finding": "GOLD 2026 v1.3 pp. PDF 114–116 comparada con GOLD 2027 v1.1 pp. 124–130. Coinciden frecuencia inicial de SABA, curso de esteroide y distinción del antibiótico ambulatorio en el texto. Fig. 4.7 destaca alto flujo en fallo hipoxémico y distingue hipercapnia. No extrapolar ni sustituir VNI en acidosis. BTS para objetivo de oxígeno y repetición de gas, ERS/ATS para pH con igualdad incluida. El registro anterior describe lo disponible entonces. Cotejo de la referencia almacenada, sin adoptar íntegramente otra edición.",
       "consulted": [
-        "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.0-15Nov2026_Reduced_WMV.pdf#page=124"
-      ]
+        "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
+        "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304/",
+        "https://www.thoracic.org/statements/resources/cc/niv-guidelines.pdf"
+      ],
+      "pdf_sha256": {
+        "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf": "fa12e8e2dbd2090ea84d1a05ba48ab6d967fb1ce9a54d987e54249475714ddac",
+        "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf": "3686f8d26c4b92b30080c4efec4d84a03443a526fc529b3b66d90b3345112106"
+      }
     },
     "life-threatening-hemoptysis": {
       "row": 28,
@@ -723,11 +733,117 @@
       "previous_check": "2026-11-13",
       "previous_record": "qa/TOXICOLOGY_RARE_PRODUCTS_REVIEW_2026-11-13.json",
       "classification": "A",
-      "renewed": false,
-      "finding": "AHA 2025 y EXTRIP no cubren las 17 fichas de producto y los antídotos infrecuentes del registro. Pendiente el cotejo producto a producto.",
+      "renewed": true,
+      "finding": "AHA 2025, EXTRIP, recomendaciones sobre carbón de 2026 y OMS plomo. Se mantiene valoración por tóxico y vía aérea, sin automatizar una ventana ni el QRS del lote. Verificadas identidades y precauciones focales de las 17 referencias de producto del acta previa. No acredita stock, lotes, equivalencia, actualización de cada ficha histórica ni revisión farmacéutica integral.",
       "consulted": [
-        "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation%E2%81%A0",
-        "https://www.extrip-workgroup.org/lithium"
+        "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
+        "https://www.extrip-workgroup.org/lithium",
+        "https://pubmed.ncbi.nlm.nih.gov/41906697/",
+        "https://www.who.int/publications/i/item/9789240037045",
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ed1fc15-ca74-400e-bfdb-64483b2c590b",
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=710a2c8c-3620-4f6f-b8fc-fb19ab9e9f22",
+        "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62035612-9505-3a3f-1ac8-e2dbd711d24e",
+        "https://www.heyl-berlin.de/img_upload/pdf/SPC_Dimaval-Cps-EN_2021-09.pdf",
+        "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=baa68c79-5f3d-468a-a510-58b9e978cd50",
+        "https://www.fachinfo.de/fi/pdf/002481",
+        "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=9f3c4292-8773-4781-8264-d71c80d3eabd&type=display",
+        "https://www.fda.gov/media/150406/download",
+        "https://base-donnees-publique.medicaments.gouv.fr/medicament/62203018/extrait",
+        "https://www.gov.uk/government/publications/vaccine-update-issue-325-april-2022-flu-special-edition/vaccine-update-issue-325-april-2022-flu-special-edition",
+        "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=5cb65048-a30c-48e5-8bc8-897983d08068",
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=600e54ad-af13-462f-8a2d-2c3f7d91a8cd",
+        "https://www.medicines.org.uk/emc/product/102213/smpc",
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6fed6052-f159-46d6-8be1-31e18a7ba918",
+        "https://www.medicines.org.uk/emc/product/101333/smpc",
+        "https://www.ema.europa.eu/en/documents/product-information/cyanokit-epar-product-information_en.pdf",
+        "https://www.medicines.org.uk/emc/product/7355/smpc"
+      ],
+      "product_checks": [
+        {
+          "product": "Dimercaprol / BAL in Oil",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ed1fc15-ca74-400e-bfdb-64483b2c590b",
+          "scope": "Vehículo de cacahuete"
+        },
+        {
+          "product": "Edetato cálcico disódico",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=710a2c8c-3620-4f6f-b8fc-fb19ab9e9f22",
+          "scope": "Sal cálcica y anuria"
+        },
+        {
+          "product": "Succímero / CHEMET",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62035612-9505-3a3f-1ac8-e2dbd711d24e",
+          "scope": "Edad de la indicación estadounidense y cápsula"
+        },
+        {
+          "product": "DMPS / Dimaval oral",
+          "url": "https://www.heyl-berlin.de/img_upload/pdf/SPC_Dimaval-Cps-EN_2021-09.pdf",
+          "scope": "Presentación oral y mercurio"
+        },
+        {
+          "product": "Azul de Prusia / Radiogardase",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=baa68c79-5f3d-468a-a510-58b9e978cd50",
+          "scope": "Forma insoluble y contenido de cápsula"
+        },
+        {
+          "product": "Silibinina / Legalon SIL",
+          "url": "https://www.fachinfo.de/fi/pdf/002481",
+          "scope": "Equivalencia sal y silibinina"
+        },
+        {
+          "product": "Antitoxina botulínica BAT",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=9f3c4292-8773-4781-8264-d71c80d3eabd&type=display",
+          "scope": "Heptavalente y límite de edad"
+        },
+        {
+          "product": "Inmunoglobulina humana BabyBIG",
+          "url": "https://www.fda.gov/media/150406/download",
+          "scope": "Infusión única en lactantes"
+        },
+        {
+          "product": "VIPERFAV",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62203018/extrait",
+          "scope": "Especies y presentación"
+        },
+        {
+          "product": "ViperaTAb",
+          "url": "https://www.gov.uk/government/publications/vaccine-update-issue-325-april-2022-flu-special-edition/vaccine-update-issue-325-april-2022-flu-special-edition",
+          "scope": "Diferente volumen inicial en comparación británica"
+        },
+        {
+          "product": "Anascorp",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=5cb65048-a30c-48e5-8bc8-897983d08068",
+          "scope": "Especificidad para Centruroides"
+        },
+        {
+          "product": "Antivenin Latrodectus mactans",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=600e54ad-af13-462f-8a2d-2c3f7d91a8cd",
+          "scope": "Especificidad para Latrodectus"
+        },
+        {
+          "product": "Fab antidigoxina / DigiFab",
+          "url": "https://www.medicines.org.uk/emc/product/102213/smpc",
+          "scope": "Contenido por vial"
+        },
+        {
+          "product": "Fomepizol — ficha estadounidense",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6fed6052-f159-46d6-8be1-31e18a7ba918",
+          "scope": "Cambio de mantenimiento y diálisis"
+        },
+        {
+          "product": "Fomepizole Waymade",
+          "url": "https://www.medicines.org.uk/emc/product/101333/smpc",
+          "scope": "Indicación y ajuste por concentración"
+        },
+        {
+          "product": "Hidroxocobalamina / Cyanokit",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/cyanokit-epar-product-information_en.pdf",
+          "scope": "Presentaciones y reconstitución"
+        },
+        {
+          "product": "Nitrito y tiosulfato / Nithiodote",
+          "url": "https://www.medicines.org.uk/emc/product/7355/smpc",
+          "scope": "Hipotensión y metahemoglobinemia"
+        }
       ]
     },
     "sedoanalgesia": {

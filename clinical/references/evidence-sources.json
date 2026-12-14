@@ -812,25 +812,6 @@
       ]
     },
     {
-      "source_id": "src-5773d4cd",
-      "title": "GOLD2026 v1.3, official current download and chapter4",
-      "organization": null,
-      "source_type": "other",
-      "url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
-      "persistent_id": null,
-      "version": "GOLD2026 v1.3, official current download and chapter4",
-      "publication_date": null,
-      "last_verified": "2026-11-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "copd-exacerbation"
-      ]
-    },
-    {
       "source_id": "src-5a18bc9a",
       "title": "RCH Procedural Sedation + RCH Ketamine Procedural Sedation + RCH Nitrous Oxide + RCH Intranasal Fentanyl; AAP/AAPD reaffirmed2025",
       "organization": null,
@@ -999,25 +980,6 @@
       "compound_identity": true,
       "modules": [
         "sedoanalgesia"
-      ]
-    },
-    {
-      "source_id": "src-6c7c8360",
-      "title": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
-      "organization": "EMA",
-      "source_type": "regulatory_product_info",
-      "url": "https://doi.org/10.1161/CIR.0000000000001380",
-      "persistent_id": "doi:10.1161/CIR.0000000000001380",
-      "version": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
-      "publication_date": null,
-      "last_verified": "2026-11-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "toxicology"
       ]
     },
     {
@@ -2377,6 +2339,25 @@
       ]
     },
     {
+      "source_id": "src-c12d4272",
+      "title": "GOLD2026 v1.3, official current download and chapter4",
+      "organization": null,
+      "source_type": "other",
+      "url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
+      "persistent_id": null,
+      "version": "GOLD2026 v1.3, official current download and chapter4",
+      "publication_date": null,
+      "last_verified": "2026-12-13",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "copd-exacerbation"
+      ]
+    },
+    {
       "source_id": "src-c16d44f1",
       "title": "ACP/AAFP acute non-low-back musculoskeletal injury pain guideline; BOASt diagnosis and management of compartment syndrome of the extremities; RCEM acute compartment syndrome teaching resource; EBJIS SANJO native-joint septic arthritis guideline; NICE NG38 fractures non-complex assessment and management",
       "organization": "NICE",
@@ -2585,6 +2566,25 @@
       "compound_identity": false,
       "modules": [
         "pediatric-head-injury"
+      ]
+    },
+    {
+      "source_id": "src-cfbd0e3f",
+      "title": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
+      "organization": "EMA",
+      "source_type": "regulatory_product_info",
+      "url": "https://doi.org/10.1161/CIR.0000000000001380",
+      "persistent_id": "doi:10.1161/CIR.0000000000001380",
+      "version": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
+      "publication_date": null,
+      "last_verified": "2026-12-13",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "toxicology"
       ]
     },
     {
@@ -5265,7 +5265,7 @@
     ],
     "toxicology": [
       {
-        "source_id": "src-6c7c8360",
+        "source_id": "src-cfbd0e3f",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5507,7 +5507,7 @@
     ],
     "copd-exacerbation": [
       {
-        "source_id": "src-5773d4cd",
+        "source_id": "src-c12d4272",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
