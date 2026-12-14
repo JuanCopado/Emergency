@@ -1,12 +1,14 @@
 /* EMERGENCY · design system (presentation only). Order matters: contract, themes, recipes, screen compositions.
    Imported once by src/components/Layout.tsx. Without [data-ds] on <html> (theme «classic») nothing here applies. */
 @import './tokens/contract.css';
+@import './themes/classic.css';
 @import './themes/minimal.css';
 @import './themes/dense.css';
 @import './themes/pulso.css';
 @import './components/base.css';
 @import './components/shell.css';
 @import './components/states.css';
+@import './components/data.css';
 @import './compositions/home.css';
 @import './compositions/note.css';
 @import './compositions/home-pulso.css';
