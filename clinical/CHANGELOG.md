@@ -1,3 +1,5 @@
+14/12/2026 · C50 P18–P19. El propietario responde SÍ y se renuevan acute-heart-failure y pulmonary-embolism a la fecha de la lectura íntegra de su fuente primaria almacenada (14/12), sin cambios de canon, dosis, planes ni estado. Siguen vencidos thyroid-storm, myxedema-coma y urologic-emergencies (P12–P17).
+
 14/12/2026 · C50 sobre 0490db2d. [Decisiones de vigencia](qa/C50_DECISIONES_VIGENCIA_20261214.json): el propietario responde SÍ a P1–P11 y se renuevan 10 comprobaciones focales a la fecha del cotejo C49 (13/12), sin cambios de canon, dosis, planes ni estado. Siguen vencidos thyroid-storm, myxedema-coma, urologic-emergencies, pulmonary-embolism y acute-heart-failure: lecturas hechas y nuevas preguntas P12–P19 abiertas.
 
 13/12/2026 · C49 sobre 73ed3ebd. [Matriz bibliográfica](qa/C49_VIGENCIA_20261213.json) con 37 comprobaciones focales renovadas, 15 abiertas al corte UTC del 14/12 e imagen YELLOW separada. Metadatos de MCP y RAG sincronizados, sin ampliar permisos. [Seis diagramas C48 en borrador](qa/C49_P1_SEIS_RECORRIDOS.md). Sin cambios de pauta, módulos, decisiones ni estados. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.

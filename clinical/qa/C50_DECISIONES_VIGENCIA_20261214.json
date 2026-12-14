@@ -10,7 +10,7 @@
   "clinical": "CLINICALLY_PENDING",
   "release": "NO_GO_CLINICAL_RELEASE",
   "runtime_allowed": false,
-  "rule": "last_checked = fecha del cotejo bibliográfico C49 (2026-12-13), no la fecha de la decisión. Sin cambios de canon, dosis, planes, umbrales, review_policy ni estado.",
+  "rule": "last_checked = fecha del cotejo bibliográfico C49 (2026-12-13), no la fecha de la decisión. Sin cambios de canon, dosis, planes, umbrales, review_policy ni estado. Excepción documentada: acute-heart-failure (P18) y pulmonary-embolism (P19) toman 2026-12-14, fecha de la lectura íntegra de su fuente primaria almacenada.",
   "renewed": {
     "hypertensive-emergencies": {
       "question": "P3",
@@ -156,6 +156,30 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/",
         "https://pubmed.ncbi.nlm.nih.gov/41605622/"
       ]
+    },
+    "acute-heart-failure": {
+      "question": "P18",
+      "answer": "SÍ",
+      "decision": "Renovar con la lectura íntegra de ESC HF 2026 Recommendation Table 9 y §7.5, sin cambiar el canon.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-14",
+      "basis": "Lectura íntegra de la fuente primaria almacenada el 2026-12-14 (no cotejo C49); por eso la fecha es la de la lectura.",
+      "reading": "Lectura íntegra de la Recommendation Table 9 y §7.5 de ESC HF 2026 (academic.oup.com/eurheartj/article/47/38/5346/8766302), hecha el 2026-12-14. Sin divergencia con el canon ni con el plan de EAP (nitroglicerina bloqueada con PAS ≤110; sin morfina rutinaria).",
+      "consulted": [
+        "https://academic.oup.com/eurheartj/article/47/38/5346/8766302"
+      ]
+    },
+    "pulmonary-embolism": {
+      "question": "P19",
+      "answer": "SÍ",
+      "decision": "Renovar con la lectura íntegra de AHA/ACC 2026 (CIR.0000000000001415), sin cambiar el canon ni el plan.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-14",
+      "basis": "Lectura íntegra de la fuente primaria almacenada el 2026-12-14 (no cotejo C49); por eso la fecha es la de la lectura.",
+      "reading": "Texto completo de AHA/ACC 2026 (ahajournals.org/doi/10.1161/CIR.0000000000001415), hecho el 2026-12-14: A, alta desde urgencias; B, alta precoz; C–E, ingreso; Hestia/PESI/sPESI (§4.1.1). §4.4.1: sin evidencia de calidad sobre la dosis de trombolítico. El plan aplica la ficha Actilyse (<65 kg: máximo 1,5 mg/kg). Sin divergencia.",
+      "consulted": [
+        "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001415"
+      ]
     }
   },
   "not_renewed": {
@@ -173,16 +197,6 @@
       "decision_or_reading": "Lectura de EAU Urolithiasis, Urological Infections y Paediatric Urology 2026 hecha el 2026-12-14.",
       "reason": "No se renueva: abre P12 (cefalexina NG111 en pielonefritis frente a EAU 2026, que prefiere fluoroquinolona y no la lista) y P17 (desdoblar «EAU guidelines» en 3 fuentes con URL).",
       "last_checked": "2026-09-14"
-    },
-    "pulmonary-embolism": {
-      "decision_or_reading": "Texto completo de AHA/ACC 2026 (ahajournals.org/doi/10.1161/CIR.0000000000001415), hecho el 2026-12-14: A, alta desde urgencias; B, alta precoz; C–E, ingreso; Hestia/PESI/sPESI (§4.1.1). §4.4.1: sin evidencia de calidad sobre la dosis de trombolítico. El plan aplica la ficha Actilyse (<65 kg: máximo 1,5 mg/kg). Sin divergencia.",
-      "reason": "No se renueva: la renovación de last_checked requiere confirmación expresa del propietario (P19).",
-      "last_checked": "2026-11-13"
-    },
-    "acute-heart-failure": {
-      "decision_or_reading": "Lectura íntegra de la Recommendation Table 9 y §7.5 de ESC HF 2026 (academic.oup.com/eurheartj/article/47/38/5346/8766302), hecha el 2026-12-14. Sin divergencia con el canon ni con el plan de EAP (nitroglicerina bloqueada con PAS ≤110; sin morfina rutinaria).",
-      "reason": "No se renueva: la renovación de last_checked requiere confirmación expresa del propietario (P18). Lagunas informativas: umbrales numéricos (SpO2/PaO2, FR >25, PAS >110/<90), acetazolamida o tiazida añadida (IIa), diuresis guiada por sodio urinario (IIb), opiáceos rutinarios III.",
-      "last_checked": "2026-11-13"
     }
   },
   "tension_pneumothorax_url_check": "La URL primaria apunta al PDF ERC 2025 de circunstancias especiales. La página RCUK 2025 equivalente (resus.org.uk/…/special-circumstances-guidelines, consultada 2026-12-14) solo enumera el neumotórax a tensión entre causas reversibles; el detalle está en el PDF ERC. Se mantiene la URL."

@@ -128,6 +128,25 @@
       ]
     },
     {
+      "source_id": "src-0e6d4bdc",
+      "title": "ESC HF2026 section7.5/Table9; ACVC/HFA/EUSEM emergency consensus2026",
+      "organization": "ESC",
+      "source_type": "consensus",
+      "url": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
+      "persistent_id": null,
+      "version": "ESC HF2026 section7.5/Table9; ACVC/HFA/EUSEM emergency consensus2026",
+      "publication_date": null,
+      "last_verified": "2026-12-14",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "acute-heart-failure"
+      ]
+    },
+    {
       "source_id": "src-0ec37d2a",
       "title": "UK National Suspected Cauda Equina Syndrome Pathway",
       "organization": null,
@@ -1230,25 +1249,6 @@
       ]
     },
     {
-      "source_id": "src-8c730242",
-      "title": "ESC HF2026 section7.5/Table9; ACVC/HFA/EUSEM emergency consensus2026",
-      "organization": "ESC",
-      "source_type": "consensus",
-      "url": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
-      "persistent_id": null,
-      "version": "ESC HF2026 section7.5/Table9; ACVC/HFA/EUSEM emergency consensus2026",
-      "publication_date": null,
-      "last_verified": "2026-11-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "acute-heart-failure"
-      ]
-    },
-    {
       "source_id": "src-8d1c4732",
       "title": "CPS well-appearing febrile infants≤90days",
       "organization": "Canadian Paediatric Society",
@@ -2092,6 +2092,25 @@
       ]
     },
     {
+      "source_id": "src-b21b7cb6",
+      "title": "AHA/ACC multisociety acute PE2026; ESC2019/ACVC2025 comparison; PRAGUE-26 NEJM2026",
+      "organization": null,
+      "source_type": "other",
+      "url": "https://doi.org/10.1016/j.jacc.2025.11.005",
+      "persistent_id": "doi:10.1016/j.jacc.2025.11.005",
+      "version": "AHA/ACC multisociety acute PE2026; ESC2019/ACVC2025 comparison; PRAGUE-26 NEJM2026",
+      "publication_date": null,
+      "last_verified": "2026-12-14",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "pulmonary-embolism"
+      ]
+    },
+    {
       "source_id": "src-b3ac057a",
       "title": "ESC PAAD 2024, section9.3.1.4.1/Table45; ACC/AHA2022 comparison",
       "organization": "ESC",
@@ -2680,25 +2699,6 @@
       "compound_identity": false,
       "modules": [
         "febrile-infant-0-90-days"
-      ]
-    },
-    {
-      "source_id": "src-d001d14c",
-      "title": "AHA/ACC multisociety acute PE2026; ESC2019/ACVC2025 comparison; PRAGUE-26 NEJM2026",
-      "organization": null,
-      "source_type": "other",
-      "url": "https://doi.org/10.1016/j.jacc.2025.11.005",
-      "persistent_id": "doi:10.1016/j.jacc.2025.11.005",
-      "version": "AHA/ACC multisociety acute PE2026; ESC2019/ACVC2025 comparison; PRAGUE-26 NEJM2026",
-      "publication_date": null,
-      "last_verified": "2026-11-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "pulmonary-embolism"
       ]
     },
     {
@@ -5018,7 +5018,7 @@
     ],
     "pulmonary-embolism": [
       {
-        "source_id": "src-d001d14c",
+        "source_id": "src-b21b7cb6",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5091,7 +5091,7 @@
     ],
     "acute-heart-failure": [
       {
-        "source_id": "src-8c730242",
+        "source_id": "src-0e6d4bdc",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
