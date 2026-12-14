@@ -1095,7 +1095,7 @@
    "module_id": "cns-infection",
    "registry_primary_source": "WHO guidelines on meningitis diagnosis, treatment and care plus encephalitis guidance",
    "registry_status": "green",
-   "bullets": 6,
+   "bullets": 7,
    "dose_statements": 0,
    "cited": 0,
    "pending_evidence_fields": [],
