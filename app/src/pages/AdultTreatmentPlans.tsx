@@ -1,6 +1,6 @@
 import {EpisodeHistoryPlanFacts} from '../clinical-note/history/EpisodeHistoryProjection';
 import {Link} from 'react-router-dom';
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import {ClinicalNoteDraftScope,useClinicalNoteDraft,useNoteDraftField} from '../clinical-note/draft';
 import {episodePlanFacts} from '../treatment-plans/episodePlanFacts';
 import EpisodeFactsPanel from '../treatment-plans/EpisodeFactsPanel';
@@ -9,6 +9,7 @@ import CompleteAcutePlan from '../treatment-plans/CompleteAcutePlan';
 import CompleteFourPlan from '../treatment-plans/CompleteFourPlan';
 import CompleteFrequentPlan from '../treatment-plans/CompleteFrequentPlan';
 import {frequentCatalog} from '../treatment-plans/frequentCatalog';
+const GuidePlans=lazy(()=>import('../treatment-plans/GuidePlans'));
 const catalog=[...adultSources,...frequentCatalog];
 
 export default function AdultTreatmentPlans() {
@@ -65,6 +66,9 @@ function AdultTreatmentPlanEpisode(){
     <header className="space-y-2"><h1 className="text-2xl font-bold">Plan de urgencias del adulto por patología</h1>
       <p>18 planes: seis candidatos ya aceptados y doce nuevos. Tratamientos, dosis, cuidados y seguimiento juntos; una revisión del conjunto por caso.</p>
       <p className="rounded-xl border border-warn p-3 font-semibold">Solo evaluación sintética local. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.</p></header>
+    <Suspense fallback={<p role="status">Cargando referencias…</p>}>
+      <GuidePlans key={episodeVersion} episode={episode}/>
+    </Suspense>
     <EpisodeFactsPanel episode={episode}/>
     <section className="card space-y-3 p-4"><label className="block space-y-1"><span>Patología del adulto</span>
       <select className="input" value={condition} onChange={event=>setCondition(event.target.value)}><option value="">Seleccionar patología</option>

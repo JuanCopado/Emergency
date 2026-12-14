@@ -1,0 +1,33 @@
+import {lazy,Suspense,useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import titles from '../clinical-guides/titles.json';
+import {getCanonicalGuide} from '../clinical-guides/canonical';
+import type {EpisodePlanFacts} from './episodePlanFacts';
+import {guideKeys,guideReference,type GuideKey} from './guideReference';
+import {ReferencePreview} from './PlanDocumentView';
+
+const Reader=lazy(async()=>({default:(await import('../clinical-guides/GuideReader')).GuideReader}));
+
+export default function GuidePlans({episode}:{episode:Pick<EpisodePlanFacts,'blocking'|'conflicts'|'needsReview'>}){
+  const [key,select]=useState<GuideKey|null>(null);
+  const {i18n}=useTranslation();
+  const lang=(i18n.resolvedLanguage??'es').split('-')[0]||'es';
+  const guide=key&&getCanonicalGuide(key);
+  const blocked=episode.blocking||episode.conflicts.length>0||episode.needsReview.length>0;
+  return <section className="card space-y-3 p-4" aria-labelledby="guide-plan-heading">
+    <h2 id="guide-plan-heading" className="text-lg font-bold">Consulta rápida · algoritmos y alternativas</h2>
+    <p>Solo referencia. Consultar una guía no cambia el plan del episodio.</p>
+    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {guideKeys.map(id=><button key={id} type="button" aria-pressed={key===id}
+        className="btn-ghost min-h-11 whitespace-normal text-start aria-pressed:underline"
+        onClick={()=>select(id===key?null:id)}>{titles[id][lang==='pt'?1:0]}</button>)}
+    </div>
+    {key&&guide&&<div key={key} className="space-y-3">
+      {blocked&&<p role="status" className="font-semibold text-warn">Hay datos pendientes o contradictorios. No se ha seleccionado tratamiento.</p>}
+      {lang==='es'&&<ReferencePreview doc={guideReference(key)}/>}
+      <Suspense fallback={<p role="status">Cargando guía…</p>}><Reader guide={guide} lang={lang}/></Suspense>
+      {lang!=='es'&&<details><summary>Original en español · Traducción pendiente / Translation pending</summary>
+        <ReferencePreview doc={guideReference(key)}/></details>}
+    </div>}
+  </section>;
+}
