@@ -1,3 +1,5 @@
+14/12/2026 UTC · IMP-12 · seis propuestas parciales · L1 del dictamen independiente de `90e574d5`: el PDF, DOCX y JSON exportados en un idioma distinto del español llevan, dentro del propio documento, el mismo aviso que la interfaz («propuesta parcial en español · traducción clínica pendiente») antes de la propuesta revisada; el texto clínico español no se modifica. Sin cambios de texto clínico, dosis ni vigencia. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 14/12/2026 Bogotá · IMP-12 PR267 · cns-infection. Conciliación de [B.2.2](qa/C50_DECISION_CNS_LISTERIA_BETALACTAM_20261214.json) y [C.4](qa/C50_DECISION_CNS_HEARING_20261214.json) con R4. Sin automatizar por edad ni modificar vigencia o dosis. ES/PT pendientes de revisión. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 14/12/2026 Bogotá · [IMP-12 R4](qa/IMP12_REFERENCIAS_P21.md) · cns-infection, OMS 2025 B.2.2 y C.4. Canon EN, borradores ES/PT y seguimiento audiológico en las dos ramas de meningitis. Sin selección automática, cambios de vigencia ni liberación clínica.

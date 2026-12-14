@@ -8,6 +8,7 @@ import {hasTherapeuticReceipt,therapyReviewSnapshot} from '../clinical-note/ther
 import {episodePlanFacts} from './episodePlanFacts';
 import {episodePlanDocumentsCurrent} from './episodePlanDocuments';
 import {structuredAllergies} from '../clinical-note/allergyStatus';
+import {partialLanguageNotice} from './partialLanguageNotice';
 
 /** Physician-supplied manual plan, not a claim that the backend generated/verified these doses. */
 export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,labels:Partial<Record<SectionField,string>>){
@@ -23,9 +24,13 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
   const list=(s:string)=>s.split(/\r?\n/u).map(v=>v.trim()).filter(Boolean);
   const medications=text('meds')||patient.meds,allergies=text('allergies')||patient.allergies;
   const collections=appendProposalCollections({reports:note.complementary_tests,timeline:note.timeline},sections).next;
-  const cleanPlan=[docs.parts.plan.base,review.text].filter(Boolean).join('\n\n');
   const partial=isGuideKey(review.condition);
-  const cleanReport=[docs.parts.report.base,`${partial?'Propuesta parcial revisada':'Plan revisado'} del episodio (no acredita administración ni pauta domiciliaria):\n${review.text}`].filter(Boolean).join('\n\n');
+  // L1: a document exported in another language carries the same notice as the interface;
+  // the reviewed Spanish text itself is not altered.
+  const notice=partial?partialLanguageNotice(note.language):null;
+  const marked=(text:string)=>notice?`${notice}\n${text}`:text;
+  const cleanPlan=[docs.parts.plan.base,marked(review.text)].filter(Boolean).join('\n\n');
+  const cleanReport=[docs.parts.report.base,`${partial?'Propuesta parcial revisada':'Plan revisado'} del episodio (no acredita administración ni pauta domiciliaria):\n${marked(review.text)}`].filter(Boolean).join('\n\n');
   const projected:ClinicalNotePayload={...note,
     encounter:{...note.encounter,age:{years:Number(patient.values.age),months:null}},
     history:{...note.history,chief_complaint:text('chief')||note.history.chief_complaint,present_illness:hpi||null,
@@ -39,7 +44,7 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
   return {note:projected,selection:{label:`${partial?'Propuesta parcial revisada':'Plan conjunto revisado'} · ${review.title}`.slice(0,200),module_id:null,selection:'manual' as const},
     context:{weight_kg:patient.values.weight?Number(patient.values.weight):null,allergies_reviewed:review.medicationSafetyReviewed},
     confirmations:{individualized:true,medication_safety_reviewed:review.medicationSafetyReviewed},
-    sections:{initial_actions:partial?'Propuesta parcial en simulación. Solo las opciones seleccionadas y revisadas. No acredita administración ni prescripción.':'Plan conjunto aportado y revisado por el médico. Se reproduce íntegro en la sección de tratamientos, con fases y fuentes.',
+    sections:{initial_actions:partial?marked('Propuesta parcial en simulación. Solo las opciones seleccionadas y revisadas. No acredita administración ni prescripción.'):'Plan conjunto aportado y revisado por el médico. Se reproduce íntegro en la sección de tratamientos, con fases y fuentes.',
       medications:cleanPlan,monitoring:'La vigilancia y las precauciones son las indicadas en el conjunto reproducido; no se añaden instrucciones.',
       reassessment:'La reevaluación y el seguimiento constan en el conjunto reproducido; no se infiere alta.',
       disposition:'Se conserva el destino y los límites descritos en el conjunto. El plan del episodio no se convierte en tratamiento domiciliario.'}};

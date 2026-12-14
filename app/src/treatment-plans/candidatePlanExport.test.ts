@@ -7,8 +7,9 @@ import {suggestTherapeuticPlan,validateTherapeuticPlan} from '../clinical-note/a
 import {syntheticTherapeuticPlan,syntheticTherapeuticReview} from '../test/fixtures/therapeuticPlan';
 import {synchronizeEpisodePlanDocuments} from './episodePlanDocuments';
 import {candidateExportProjection,createCandidateExportBridge} from './candidatePlanExport';
+import {PARTIAL_LANGUAGE_NOTICE} from './partialLanguageNotice';
 vi.mock('../clinical-note/api',()=>({suggestTherapeuticPlan:vi.fn(),validateTherapeuticPlan:vi.fn()}));
-function fixture(allergyLine='Alergias: Penicilina'){
+function fixture(allergyLine='Alergias: Penicilina',condition='synthetic'){
  const note=structuredClone(rawNote) as ClinicalNotePayload;
  note.privacy.direct_identifiers_removed=true;note.privacy.free_text_screened=true;
  note.clinician_validation.reviewed=true;
@@ -17,7 +18,7 @@ function fixture(allergyLine='Alergias: Penicilina'){
   workspaceText:`Paciente de 35 años, 70 kg\nEnfermedad actual: HISTORIA SINTÉTICA\n${allergyLine}\nMedicación habitual: Metformina 500 mg cada 12 h`,
   workspaceFinal:'',workspaceFinalOrigin:null,workspaceFinalEdited:false,plan:'',chief:'',hpi:'',pmh:'',exam:'',problems:'',
   discharge:{report:'',instructions:'INSTRUCCIONES SINTÉTICAS',treatment:'',followUp:'',warningSigns:''},clinicianReviewed:false,therapeuticReview:null,therapyValidatedSnapshot:null} as unknown as Draft;
- const review={condition:'synthetic',title:'SYNTHETIC',text:'Tratamiento sintético\nDOSE_SYNTHETIC\nFuente: https://example.invalid/source',revision:1,stale:false,reviewedActionIds:['treatment:synthetic'],medicationSafetyReviewed:true as const};
+ const review={condition,title:'SYNTHETIC',text:'Tratamiento sintético\nDOSE_SYNTHETIC\nFuente: https://example.invalid/source',revision:1,stale:false,reviewedActionIds:['treatment:synthetic'],medicationSafetyReviewed:true as const};
  const d=synchronizeEpisodePlanDocuments(draft,{...draft,adultPlanReview:review});
  note.discharge={report:d.discharge.report,instructions:d.discharge.instructions,treatment:'',follow_up:'',warning_signs:''};
  return {note,draft:d};
@@ -71,4 +72,25 @@ it('refuses an old local receipt with no affirmative per-action medication revie
  const incomplete={...draft,adultPlanReview:{...draft.adultPlanReview!,medicationSafetyReviewed:undefined}};
  await expect(createCandidateExportBridge().prepare(note,incomplete,{})).rejects.toThrow(/seguridad de la medicación/);
  expect(suggestTherapeuticPlan).not.toHaveBeenCalled();
+});
+it.each([['en','en'],['pt-PT','pt'],['zh','zh']] as const)('L1 · la propuesta parcial exportada en %s lleva el aviso de idioma sin alterar el texto revisado',(language,code)=>{
+ const{note,draft}=fixture(undefined,'cns-infection');note.language=language;
+ const p=candidateExportProjection(note,draft,{});const notice=PARTIAL_LANGUAGE_NOTICE[code];
+ const review=draft.adultPlanReview!.text;
+ for(const text of [p.sections.initial_actions,p.sections.medications,p.note.discharge!.report]){
+  expect(text).toContain(notice);
+ }
+ expect(p.sections.medications).toContain(`${notice}\n${review}`);
+ expect(p.note.discharge!.report).toContain(`${notice}\n${review}`);
+ expect(draft.adultPlanReview!.text).toBe(review);
+});
+it('L1 · sin aviso en español ni en un plan conjunto que no es propuesta parcial',()=>{
+ const notices=Object.values(PARTIAL_LANGUAGE_NOTICE);
+ const spanish=fixture(undefined,'cns-infection');spanish.note.language='es-ES';
+ const joint=fixture();joint.note.language='en';
+ for(const{note,draft}of[spanish,joint]){
+  const p=candidateExportProjection(note,draft,{});
+  const all=[p.sections.initial_actions,p.sections.medications,p.note.discharge!.report].join('\n');
+  for(const n of notices)expect(all).not.toContain(n);
+ }
 });
