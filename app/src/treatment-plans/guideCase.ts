@@ -1,4 +1,4 @@
-import {additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {checkPeripheralKcl,checkKclReview} from './kclReview';
 import {choiceIssue,guideChoices,isVaricealFocus,type Selection} from './guideInterventions';
 import {checkGuideSample,compareSample,type Sample} from './guidePotassium';
@@ -330,6 +330,12 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   if(selection.prophylaxis&&branchId!=='variceal')hold('*','Profilaxis fuera de la rama varicosa.');
   const contextual=profile?.id.startsWith('shift-')&&isModerate(sample);
   if(contextual&&selection.moderate!==true)hold('*','Confirmar por separado la indicación contextual de redistribución en hiperpotasemia moderada.');
+  if(profile?.id==='aorta-labetalol'&&/\b(?:esmolol|brevibloc)\b/iu.test(episode.meds))
+    hold('*','Conciliar esmolol antes de proponer Trandate. No combinar.');
+  if((selection.listeria||profile?.id==='normon-meningitis')&&/\b(?:beta[\s-]?lact|penicil|ampicil|amoxicil|cefalospor|ceftriax|cefotax|noridem|carbapen|meropen|aztreonam|piperacil|cloxacil)/iu.test(episode.allergies.normalize('NFD').replace(/\p{M}/gu,'')))
+    hold('*','Conciliar alergia a betalactámicos con infecciosas antes de proponer esta cobertura.');
+  const amp=selection.listeria?noridem(episode,selection):undefined;
+  if(amp?.issue)hold('*',amp.issue);
   const extra=additionalCoverage.filter(p=>p.id==='listeria'?selection.listeria===true:selection.resistance===true);
   if(extra.length&&profile?.id!=='normon-meningitis')hold('*','La cobertura adicional exige confirmar la pauta de base compatible. Revisar alergias y riesgo.');
   const adjunct=selection.adjunct?adjunctFor(branchId,selection):undefined;
@@ -374,7 +380,8 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     const refs=p.extra?[p.source,p.extra]:[p.source];
     actions.push({id:id+'-profile-'+p.id,title:'Propuesta parcial · '+p.label,status:'CONDICIONAL',
       source:p.source,detail:p.detail+(p===profile&&contextual?'\n'+moderateCheck:'')+(p.product?'\n'+peripheral?.detail:'')+'\nCriterio confirmado en simulación · '+p.check});
-    if(p.line)lines.push({...p.line,id:'guide-profile-'+p.id,sources:refs});
+    const line=p.id==='listeria'?amp?.line:p.line;
+    if(line)lines.push({...line,id:'guide-profile-'+p.id,sources:refs});
   }
   if(focus){
     if(selection.focusConfirmed!==true)hold('focus','Confirmar localización y viabilidad del control del foco.');

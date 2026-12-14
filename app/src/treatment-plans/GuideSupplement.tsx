@@ -105,7 +105,7 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
         {kclProducts.filter(p=>p.source).map(p=><p key={p.id}>{cite(p.source)} · {p.warning}</p>)}
       </aside>}
       {branch.id.startsWith('bacterial-')&&<aside className="border-s-4 border-warn ps-2">
-        <strong>Listeria · conciliación de pauta y ficha pendiente</strong>
+        <strong>Listeria · selección manual según ficha española</strong>
         <p>Si corresponde cobertura adicional y se permiten betalactámicos, no asumir que la pauta de la OMS para ampicilina IV en adultos coincide con la ficha española de Noridem. Difieren los intervalos y debe revisarse la función renal. No trasladar el intervalo pediátrico al adulto ni asignar esta presentación al esquema OMS. Resolver con infecciosas y farmacia.</p>
         {cite('e1baa425d5e771')} {cite('97cbd2d339f072')}
       </aside>}

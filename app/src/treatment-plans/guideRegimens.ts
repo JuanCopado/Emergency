@@ -18,6 +18,9 @@ const labetalol={
   check:'He confirmado la presentación española, el objetivo individual, el límite de descenso y el registro de dosis previas. He excluido infarto, bajo gasto, insuficiencia cardiaca y las contraindicaciones descritas.',
   detail:[lab.indication,lab.limits,lab.monitor,'Interrumpir si se alcanza el objetivo o hay signos de hipoperfusión, bloqueo, bradicardia, broncoespasmo o hipotensión. No combinar modalidades.'].join(' '),
 };
+const trandateBolus={name:lab.name,dose:'50 mg',route:'IV',timing:'En al menos 1 minuto. Reevaluar antes de cada repetición a intervalos de 5 minutos.',
+  administration:'Solución de 5 mg/mL. Máximo acumulado 200 mg por esta modalidad.'};
+const impulse='Control del impulso con objetivos de FC y PA del protocolo aórtico. No combinar con esmolol. Nicardipino solo si persiste la hipertensión tras controlar el impulso.';
 const cefSafety=[cef.contra,cef.limits,cef.monitor].join(' ');
 const profiles:Regimen[]=[
   ...['gluconate','chloride'].map(option=>({
@@ -35,14 +38,14 @@ const profiles:Regimen[]=[
     detail:'Concentrado 2 mEq/mL. Diluir y mezclar antes de conectar la bomba. Nunca directo. Hasta 40 mEq/L en esta propuesta periférica. Revisar el ritmo habitual de 10 mmol/h. Si cambia la función renal, suspender la validación y revisar reducción individual y diuresis.',
     check:'He verificado pauta sin ajuste, aportes acumulados, dilución, ritmo, bomba y vigilancia renal y ECG. No aplicar excepciones de concentración.'},
   {...labetalol,id:'trandate-bolus',label:'España · '+lab.name+' · bolos',
-    line:{name:lab.name,dose:'50 mg',route:'IV',timing:'En al menos 1 minuto. Reevaluar antes de cada repetición a intervalos de 5 minutos.',
-      administration:'Solución de 5 mg/mL. Máximo acumulado 200 mg por esta modalidad.',condition:labetalol.check}},
+    line:{...trandateBolus,condition:labetalol.check}},
   {...labetalol,id:'trandate-infusion',label:'España · '+lab.name+' · perfusión para otras causas',
     line:{name:lab.name,dose:'Aproximadamente 2 mg/min',route:'IV',timing:'Hasta respuesta. Interrumpir entonces y reevaluar.',
       administration:'Preparar 1 mg/mL en glucosa al 5 %. Confirmar límite individual y bomba. No aplicar al posinfarto.',condition:labetalol.check}},
   {id:'aorta-labetalol',option:'aorta',branches:['organ-injury'],label:'Control inicial · España · Trandate IV',
-    source:'4907177b90618c',detail:labetalol.detail+' Verificar titulación con el protocolo aórtico. No importar límites de la rama general ni combinar con esmolol.',
-    check:'He confirmado indicación de control del impulso, objetivos de frecuencia y presión, tolerancia al betabloqueo y protocolo específico. Sin extrapolar una dosis general.'},
+    source:'4907177b90618c',detail:labetalol.detail+' '+impulse,
+    check:labetalol.check+' He confirmado objetivos de FC y PA del protocolo aórtico y descartado esmolol concomitante.',
+    line:{...trandateBolus,condition:impulse}},
   {id:'aorta-esmolol',option:'aorta',branches:['organ-injury'],label:'Control inicial · esmolol · conciliación de presentación',
     source:'46fb0277f37188',detail:'Brevibloc 10 mg/mL no corresponde a la preparación de referencia de 20 mg/mL. Su ficha no recoge una pauta específica para disección. No trasladar la velocidad de otra formulación. Verificar protocolo con el equipo aórtico y farmacia. Monitorizar ECG y PA y detener titulación ante hipotensión o bradicardia.',
     check:'He revisado la necesidad de control del impulso y la seguridad del betabloqueo. Pendiente validar indicación, producto y titulación. Sin orden de esmolol.'},
@@ -152,10 +155,29 @@ export function regimens(branch:string,s?:Selection){
 }
 export const moderateCheck='He confirmado K de 6,0 a menos de 6,5 mmol/L con toxicidad ECG e indicación contextual de redistribución según protocolo, tras ponderar el riesgo de hipoglucemia.';
 export const isModerate=(s?:Sample)=>numeric(s?.value)>=6&&numeric(s?.value)<6.5;
+const ampAdministration='Inyección IV lenta en al menos 5–10 min o perfusión de 20–30 min. Confirmar preparación y compatibilidad con farmacia.';
+export function noridem(facts:EpisodePlanFacts,s:Selection):{issue:string;line?:Regimen['line']}{
+  const cl=numeric(facts.values.crcl);
+  const grams=(v?:string)=>v&&/^\d{1,2}(?:[.,]\d{1,3})?$/u.test(v)?Math.round(numeric(v)*1000):NaN;
+  const base=grams(s.ampBase);
+  const count=s.ampCount;
+  const daily=cl>30?base:grams(s.ampDaily);
+  if(!Number.isFinite(cl)||cl<10)return {issue:'ClCr ausente o incompatible con esta distribución. Conciliar con farmacia.'};
+  if(!(base>=8000&&base<=16000)||(count!=='3'&&count!=='4'))
+    return {issue:'Transcribir la pauta habitual de Noridem dentro del rango adulto y el número de dosis.'};
+  // Compare manual entries in mg. Never propose a rounded dose or interval.
+  const incompatible=cl>30?!!s.ampDaily:daily*3!==base*(cl<20?1:2);
+  if(incompatible||cl<20&&(count!=='3'||daily>3000))
+    return {issue:'Ajuste renal incompatible o ambiguo. Retener y conciliar con farmacia.'};
+  return {issue:'',line:{name:'Ampicilina Noridem',dose:(cl>30?s.ampBase:s.ampDaily)+' g/día',route:'IV',
+    timing:count+' dosis al día'+(cl<20?' · cada 8 h':''),
+    administration:ampAdministration,condition:'Cobertura adicional de Listeria · ClCr '+facts.values.crcl+' mL/min · '+
+      (cl>30?'sin ajuste':(cl<20?'un tercio':'dos tercios')+' de '+s.ampBase+' g/día')+'. No reducir por mejoría clínica.'}};
+}
 export const additionalCoverage:Regimen[]=[
-  {id:'listeria',branches:bacterial,label:'Cobertura adicional de Listeria',source:'cns-infection',extra:'e1baa425d5e771',
-    check:'He confirmado riesgo de Listeria según OMS B.2.2, tolerancia a betalactámicos, situación renal y protocolo aplicable. No seleccionada por edad.',
-    detail:'Añadir cobertura activa con ampicilina o amoxicilina IV según protocolo y revisión especializada. Conciliar ficha, intervalo y función renal antes de individualizar. No se genera una dosis de producto.'},
+  {id:'listeria',branches:bacterial,label:'Cobertura adicional de Listeria',source:'97cbd2d339f072',extra:'cns-infection',
+    check:'He confirmado riesgo de Listeria según OMS B.2.2, ausencia de hipersensibilidad conocida o sospechada a betalactámicos y de ictericia o insuficiencia hepática previas por ampicilina, ClCr, pauta transcrita y ausencia de conflicto con los límites de insuficiencia renal grave. No seleccionada por edad.',
+    detail:'Referencia de ficha, no sumar a la propuesta individual · Ampicilina Noridem · meningitis por Listeria en adultos · 8–16 g/día IV en 3–4 dosis. ClCr >30 mL/min sin ajuste, 20–30 dos tercios, <20 un tercio. En insuficiencia renal grave no superar 1 g cada 8 h. Si ClCr <10, intervalo de 12–15 h. Conciliar con farmacia ante cualquier conflicto. No reducir por mejoría clínica en meningitis. '+ampAdministration},
   {id:'resistance',branches:bacterial,label:'Cobertura adicional de neumococo resistente',source:'cns-infection',
     check:'He confirmado alta resistencia neumocócica local a penicilina o cefalosporinas de tercera generación y revisado alergias, función renal y protocolo.',
     detail:'Valorar vancomicina IV añadida a la cobertura de base con infecciosas. Verificar exposición, monitorización y ajuste renal según protocolo. Sin pauta automática.'},

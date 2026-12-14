@@ -1,4 +1,4 @@
-import {additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {RegimenDetails} from './RegimenDetails';
 import {guideLabels} from './guideLabels';
 import {peripheralFields,braunContraindications,checkKclReview,kclProducts} from './kclReview';
@@ -91,7 +91,8 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const considered=Object.fromEntries(Object.entries(fields)
     .filter(([field,value])=>field.startsWith('reason:')&&value!=='')
     .map(([field,value])=>[field.slice(7),String(value)]));
-  const selection={moderate:fields.moderate===true,listeria:fields.listeria===true,resistance:fields.resistance===true,
+  const selection={ampBase:String(fields.ampBase??''),ampCount:String(fields.ampCount??''),ampDaily:String(fields.ampDaily??''),
+    moderate:fields.moderate===true,listeria:fields.listeria===true,resistance:fields.resistance===true,
     kVolume:String(fields.kVolume??''),kAmount:String(fields.kAmount??''),kConcentration:String(fields.kConcentration??''),
     kRate:String(fields.kRate??''),kDaily:String(fields.kDaily??''),adjunct:String(fields.adjunct??''),regimen:String(fields.regimen??''),reviewedRegimen:String(fields.reviewedRegimen??''),prophylaxis:fields.prophylaxis===true,
     braunReview:String(fields.braunReview??''),kclReviewedProduct:String(fields.kclReviewedProduct??''),kclDiuresis:String(fields.kclDiuresis??''),
@@ -237,7 +238,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
         <legend>Modalidad prevista · simulación sin prescripción</legend>
         <label>Producto, fase o técnica
           <select className="input" value={selection.regimen}
-            onChange={e=>write({...fields,regimen:e.target.value,kVolume:'',moderate:false,listeria:false,resistance:false,reviewedRegimen:'',adjunct:'',kAmount:'',kConcentration:'',kRate:'',kDaily:'',safety:false})}>
+            onChange={e=>write({...fields,regimen:e.target.value,kVolume:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,reviewedRegimen:'',adjunct:'',kAmount:'',kConcentration:'',kRate:'',kDaily:'',safety:false})}>
             <option value="">Sin modalidad adicional</option>
             {profiles.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}
           </select>
@@ -250,7 +251,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
           </label>)}
           <label className="block"><input type="checkbox" checked={selection.reviewedRegimen===profile.id}
             disabled={id==='tension-pneumothorax'&&!!pleuralIssue(selection)||!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
-            onChange={e=>write({...fields,reviewedRegimen:e.target.checked?profile.id:'',moderate:false,listeria:false,resistance:false,adjunct:'',safety:false})}/> {profile.check}</label>
+            onChange={e=>write({...fields,reviewedRegimen:e.target.checked?profile.id:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,adjunct:'',safety:false})}/> {profile.check}</label>
         </>}
       </fieldset>}
       {profile?.id.startsWith('shift-')&&isModerate(sample)&&<label className="block">
@@ -260,7 +261,16 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
       {profile?.id==='normon-meningitis'&&additionalCoverage.map(p=><fieldset className="rounded-xl border p-3" key={p.id}>
         <legend>{p.label}</legend>
         <RegimenDetails profile={p}/>
-        <label><input type="checkbox" disabled={!selection.reviewedRegimen} checked={fields[p.id]===true}
+        {p.id==='listeria'&&<>
+          {([['ampBase','Noridem · pauta habitual antes del ajuste (g/día)'],['ampCount','Noridem · número de dosis al día'],
+            ['ampDaily','Noridem · pauta ajustada confirmada (g/día)']] as const).map(([field,label])=>
+            field==='ampDaily'&&Number(episode.values.crcl?.replace(',','.'))>30?null:
+              <label key={field} className="block">{label}<input className="input" inputMode="decimal"
+                disabled={!selection.reviewedRegimen} value={selection[field]} onChange={e=>write({...fields,
+                  ...(field==='ampBase'?{ampDaily:''}:{}),[field]:e.target.value,listeria:false,safety:false})}/></label>)}
+          <p aria-live="polite">{noridem(episode,selection).issue}</p>
+        </>}
+        <label><input type="checkbox" disabled={!selection.reviewedRegimen||p.id==='listeria'&&!!noridem(episode,selection).issue} checked={fields[p.id]===true}
           onChange={e=>write({...fields,[p.id]:e.target.checked,safety:false})}/> {p.check}</label>
       </fieldset>)}
       {adjunct&&<fieldset className="space-y-2 rounded-xl border p-3" data-adjunct>

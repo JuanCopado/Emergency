@@ -314,9 +314,9 @@ it.each([
 });
 describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   const cases=options.flatMap(b=>regimens(b.id).map(p=>({b,p,id:p.id})));
-  function simulate({b,p}:typeof cases[number],override:Selection={},weight='70',cl='85',k='6,8',age='47'){
+  function simulate({b,p}:typeof cases[number],override:Selection={},weight='70',cl='85',k='6,8',age='47',allergies='',meds=''){
     const sample={value:b.id==='hypo-iv'?'2,4':k,unit:'mmol/L',lower:'3,5',upper:'5,1',origin:'lab',date:'2026-12-13',time:'15:10'};
-    return buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,values:{...adult.values,age,weight,crcl:cl}},sample,{
+    return buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,allergies,meds,values:{...adult.values,age,weight,crcl:cl}},sample,{
       option:p.option,confirmed:true,regimen:p.id,reviewedRegimen:p.id,
       kVolume:'500',kAmount:'20',kRate:'10',kDaily:'60',kConcentration:'40',kclProduct:p.product,kclReviewedProduct:p.product,kclRenal:'clear',kclDiuresis:'verified',braunReview:'excluded',
       side:'derecho',site:'lateral',device:'Equipo simulado',
@@ -387,9 +387,32 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   it('cobertura adicional manual · excluida con alergia grave',()=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;
     expect(simulate(row).actions.map(a=>a.title).join(' ')).not.toContain('Cobertura adicional');
-    const both={listeria:true,resistance:true};
+    const both={listeria:true,resistance:true,ampBase:'12',ampCount:'4'};
     expect(simulate(row,both).actions.filter(a=>a.title.includes('Cobertura adicional'))).toHaveLength(2);
     expectHeld(simulate(cases.find(c=>c.id==='severe-allergy')!,both));
+  });
+  it('D-HTA · control aórtico sin sumar esmolol ni perfusión',()=>{
+    const row=cases.find(c=>c.id==='aorta-labetalol')!;
+    const line=simulate(row).lines.find(l=>l.id==='guide-profile-aorta-labetalol')!;
+    expect(line.dose).toBe('50 mg');
+    expect(line.administration).toContain('200 mg');
+    expect(line.condition).toContain('No combinar con esmolol');
+    for(const med of ['Brevibloc','Esmolol IV'])expectHeld(simulate(row,{},'70','85','6','47','',med));
+    expectHeld(simulate(row,{regimen:'trandate-infusion',reviewedRegimen:'trandate-infusion'}));
+    expect(simulate(cases.find(c=>c.id==='aorta-esmolol')!).lines).toEqual([]);
+  });
+  it('D-SNC · solo dosis transcritas compatibles con base, ClCr y límites',()=>{
+    const row=cases.find(c=>c.id==='normon-meningitis')!;
+    const selection={listeria:true,ampBase:'12',ampCount:'4'};
+    for(const [cl,ampBase,ampCount,ampDaily] of [['31','8','3',''],['85','16','4',''],['30','12','4','8'],['20','9','3','6'],['19','9','3','3'],['10','9','3','3']]){
+      const plan=simulate(row,{listeria:true,ampBase,ampCount,ampDaily},'70',cl);
+      expect(plan.lines.find(l=>l.name==='Ampicilina Noridem')).toMatchObject({dose:(ampDaily||ampBase)+' g/día',sources:expect.arrayContaining(['97cbd2d339f072'])});
+    }
+    for(const [cl,ampBase,ampCount,ampDaily] of [['','9','3',''],['31','7','3',''],['31','17','4',''],['31','12','2',''],['31','12','5',''],['31','12','4','8'],['30','12','4',''],['20','12','3','9'],['19','12','3','4'],['19','9','4','3'],['9','9','3','3']])
+      expectHeld(simulate(row,{listeria:true,ampBase,ampCount,ampDaily},'70',cl));
+    expectHeld(simulate(row,{...selection,regimen:'',reviewedRegimen:''}));
+    expectHeld(simulate(row,selection,'70','85','6','47','Anafilaxia a betalactámicos'));
+    expectHeld(simulate(row,selection,'70','85','6','47','Penicilina'));
   });
   it('adyuvante solo con intervención principal segura y revisada',()=>{
     const shift=cases.find(c=>c.id==='shift-gluconate')!;

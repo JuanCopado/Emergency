@@ -32,7 +32,7 @@ Se conserva el [corte previo de Claude](https://docs.google.com/document/d/1nujY
 - R1. [Canon cardiovascular, taponamiento](../modules/cardiovascular.md#L172). Se conserva la clase de solución que documenta el módulo, sin imponer una formulación concreta. Sin cambios de cantidad ni repetición.
 - R2. La referencia de seguridad renal [AEMPS 81361](https://cima.aemps.es/cima/dochtml/ft/81361/FT_81361.html) se identifica como española en el catálogo, incluidas las citas impresas y resueltas por servidor. La consulta del producto sigue exigiendo elegir país. No se deduce la jurisdicción del episodio.
 - R3. [AEMPS 62637 §4.3](https://cima.aemps.es/cima/dochtml/ft/62637/FichaTecnica_62637.html). La prohibición IV se refiere a la solución de ceftriaxona que contiene lidocaína. Se sitúa en contraindicaciones. La advertencia de clase en la rama bacteriana remite a la OMS, sin elegir un antibiótico.
-- R4. [OMS 2025, recomendaciones sobre meningitis](https://www.ncbi.nlm.nih.gov/books/NBK614844/), B.2.2 para alergia grave a betalactámicos y cobertura según riesgo de Listeria, sección C y C.4 para secuelas y seguimiento auditivo. Se limita ese seguimiento a meningitis y se mantiene IMP12-SNC-01 bloqueada. No se extrapola una pauta de meningitis a encefalitis aislada.
+- R4. [OMS 2025, recomendaciones sobre meningitis](https://www.ncbi.nlm.nih.gov/books/NBK614844/), B.2.2 para alergia grave a betalactámicos y cobertura según riesgo de Listeria, sección C y C.4 para secuelas y seguimiento auditivo. Se limita ese seguimiento a meningitis (la reserva inicial sobre IMP12-SNC-01 quedó superada en el alcance manual descrito al final). No se extrapola una pauta de meningitis a encefalitis aislada.
 
 ## Límites
 
@@ -90,3 +90,12 @@ UK Kidney Association, Management of Hyperkalaemia in Adults, julio de 2026, [§
 IMP12-SNC-01 permite revisar la base de ceftriaxona y el adyuvante por separado. Listeria y resistencia requieren confirmaciones independientes. No asignar a Noridem el intervalo de la OMS sin conciliar su ficha adulta. IMP12-HDA-01 distingue la pauta continua posthemostasia y la consulta intermitente sin prescripción. IMP12-HDA-02 permite comparar tres presentaciones y exige selección manual. Foco y profilaxis se revisan aparte. Sin automatismos ni promoción clínica.
 
 El catálogo de fuentes de la guía enlaza la ficha 57127 para edema pulmonar, la ficha 60975 y la referencia de esmolol 72608. El esquema general no se traslada al circuito neurológico. Se incorpora el localizador [ESC 2025 · Pericardiocentesis](https://academic.oup.com/eurheartj/article/46/40/3952/8234483?login=false) para el riesgo de descompresión y la revisión de retirada del drenaje. No sustituye la acreditación médica del procedimiento.
+
+## PR267 · decisiones manuales de 14/12/2026
+
+[Decisiones de Juan trasladadas por Claude](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7713628227), solo en simulación y con revisión independiente.
+
+- D-HTA · [Trandate 55318 §4.2](https://cima.aemps.es/cima/dochtml/ft/55318/FT_55318.html). Reutilizar exclusivamente el bolo español en control del impulso aórtico con objetivos de FC y PA confirmados. Excluir esmolol simultáneo. No habilitar perfusión aórtica ni pauta de esmolol.
+- D-SNC · [Ampicilina Noridem 91126 §§4.2–4.3](https://cima.aemps.es/cima/dochtml/ft/91126/FT_91126.html). Pauta adulta manual con base Normon confirmada y cobertura de Listeria revisada independientemente. Verificar pauta habitual, número de dosis, ClCr y transcripción ajustada sin redondeo automático. Retener ante incompatibilidad con los límites renales. No importar intervalos pediátricos ni de otro protocolo. Sin pauta de vancomicina.
+
+CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.

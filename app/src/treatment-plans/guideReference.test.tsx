@@ -50,7 +50,15 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
       expect(branch).toHaveTextContent('recomendación fuerte, certeza muy baja');
       expect(branch).toHaveTextContent('la aplicación no la selecciona');
       expect(branch).not.toHaveTextContent(/asegurar cobertura adicional|Considerar cobertura adicional de Listeria/);
-      expect(branch).not.toHaveTextContent(/\d+\s*(mg|g)\b.*ampicilina|ampicilina[^.]*\d+\s*(mg|g)\b/);
+      // D-SNC authorizes the separate Spanish product profile only, not the WHO algorithm.
+      const general=branch!.cloneNode(true) as HTMLElement;
+      const manual=general.querySelector('[data-profile-ref="listeria"]')!;
+      expect(manual).toHaveTextContent('consulta sin selección');
+      expect(manual).toHaveTextContent('Ampicilina Noridem');
+      expect(manual).toHaveTextContent('8–16 g/día IV en 3–4 dosis');
+      expect(manual).not.toHaveTextContent(/cada 4 h/i);
+      manual.remove();
+      expect(general).not.toHaveTextContent(/\d+\s*(mg|g)\b.*ampicilina|ampicilina[^.]*\d+\s*(mg|g)\b/i);
       expect(branch).toHaveTextContent('4 semanas siguientes al alta');
       expect(branch).toHaveTextContent('cita con lugar y hora antes de salir del centro');
       expect(branch).toHaveTextContent('Si el cribado formal previo al alta fue normal, repetir');

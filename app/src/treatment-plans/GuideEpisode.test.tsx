@@ -655,7 +655,15 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
     expect(verify).toBeEnabled();
     fireEvent.click(verify);
     if(pid==='normon-meningitis'){
-      fireEvent.click(ui.getByLabelText(/He confirmado riesgo de Listeria/));
+      const coverage=ui.getByLabelText(/He confirmado riesgo de Listeria/);
+      expect(coverage).toBeDisabled();
+      change('Noridem · pauta habitual antes del ajuste (g/día)','12');
+      change('Noridem · número de dosis al día','4');
+      fireEvent.click(coverage);
+      expect(coverage).toBeChecked();
+      change('Noridem · número de dosis al día','3');
+      expect(coverage).not.toBeChecked();
+      fireEvent.click(coverage);
       fireEvent.click(ui.getByLabelText(/He confirmado alta resistencia/));
     }
     if(pid.startsWith('shift-')||pid==='normon-meningitis')fireEvent.click(ui.getByLabelText(/Añadir adyuvante/));
@@ -683,6 +691,9 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
       if(pid==='normon-meningitis'){
         expect(doc).toContain('Dexametasona');
         expect(doc).toContain('Cobertura adicional de Listeria');
+        expect(doc).toContain('Ampicilina Noridem');
+        expect(doc).toContain('12 g/día');
+        expect(doc).toContain('3 dosis al día');
         expect(doc).toContain('Cobertura adicional de neumococo resistente');
       }
       if(profile.product)expect(doc).toContain('Volumen final tras dilución (mL) = 500');
@@ -692,6 +703,12 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
       if(pid.startsWith('shift-'))expect(doc).toContain('Salbutamol');
       if(profile.line)expect(doc).toContain(profile.line.dose);
       if(branch.id==='variceal')expect(doc).toContain('Profilaxis antibiótica · Baveno VII');
+    }
+    if(pid==='normon-meningitis'){
+      change('Noridem · número de dosis al día','4');
+      expect(ui.getByLabelText(/He confirmado riesgo de Listeria/)).not.toBeChecked();
+      expect(episodePlanDocumentsCurrent(current)).toBe(false);
+      expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
     }
     fireEvent.change(picker,{target:{value:''}});
     fireEvent.change(picker,{target:{value:pid}});

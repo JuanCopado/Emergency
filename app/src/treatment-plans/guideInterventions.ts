@@ -10,7 +10,7 @@ export type Choice={
   source?:string;
   line?:Omit<TreatmentLine,'id'|'sources'>;
 };
-export type Selection={moderate?:boolean;listeria?:boolean;resistance?:boolean;kVolume?:string;kAmount?:string;kConcentration?:string;kRate?:string;kDaily?:string;adjunct?:string;regimen?:string;reviewedRegimen?:string;prophylaxis?:boolean;kclProduct?:string;kclRenal?:string;kclDiuresis?:string;kclReviewedProduct?:string;braunReview?:string;focus?:string;focusConfirmed?:boolean;option?:string;confirmed?:boolean;side?:string;site?:string;device?:string;considered?:Record<string,string>};
+export type Selection={moderate?:boolean;listeria?:boolean;ampBase?:string;ampDaily?:string;ampCount?:string;resistance?:boolean;kVolume?:string;kAmount?:string;kConcentration?:string;kRate?:string;kDaily?:string;adjunct?:string;regimen?:string;reviewedRegimen?:string;prophylaxis?:boolean;kclProduct?:string;kclRenal?:string;kclDiuresis?:string;kclReviewedProduct?:string;braunReview?:string;focus?:string;focusConfirmed?:boolean;option?:string;confirmed?:boolean;side?:string;site?:string;device?:string;considered?:Record<string,string>};
 
 const bridge:Choice={
   id:'volume',label:'Expansión limitada como puente',source:'9525d2f8dec99e',
