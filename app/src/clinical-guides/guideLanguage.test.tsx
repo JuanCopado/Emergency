@@ -148,8 +148,8 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
   });
 
   it.each([
-    ['es', 'embarazo o inmunodepresión', 'evitar toda la clase', '4 semanas siguientes al alta'],
-    ['pt', 'gravidez ou imunodepressão', 'evitar toda a classe', '4 semanas seguintes à alta'],
+    ['es', 'embarazo, tratamiento inmunosupresor, trasplante de órgano', 'evitar toda la clase', '4 semanas siguientes al alta'],
+    ['pt', 'gravidez, terapêutica imunossupressora, transplante de órgão', 'evitar toda a classe', '4 semanas seguintes à alta'],
   ])('R4 · %s keeps allergy, Listeria and follow-up together without selecting therapy', (lang, risk, allergy, hearing) => {
     view('cns-infection', lang);
     const box = screen.getByTestId('guide-locale-treatment');
@@ -157,8 +157,13 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(box.closest('details')).toBeNull();
     for (const text of ['>60', risk, allergy, hearing, 'B.2.2', 'C.4']) expect(box).toHaveTextContent(text);
     expect(box).toHaveTextContent(lang === 'es'
-      ? 'ampicilina o amoxicilina IV solo si se pueden usar betalactámicos'
-      : 'ampicilina ou amoxicilina IV apenas se for possível usar betalactâmicos');
+      ? 'y se pueden usar betalactámicos, añadir ampicilina o amoxicilina IV a la pauta empírica inicial'
+      : 'e for possível usar betalactâmicos, associar ampicilina ou amoxicilina IV ao esquema empírico inicial');
+    // D1: diabetes, end-stage kidney disease, cirrhosis and alcohol are independent WHO risk factors, not forms of immunosuppression.
+    expect(box.textContent).not.toMatch(/inmunodepresión, incluidos|imunodepressão, incluindo/);
+    expect(box).toHaveTextContent(lang === 'es'
+      ? 'diabetes mellitus, enfermedad renal terminal, cirrosis hepática o trastorno por consumo de alcohol'
+      : 'diabetes mellitus, doença renal terminal, cirrose hepática ou perturbação por consumo de álcool');
     expect(box).not.toHaveTextContent('life-threatening reaction');
     expect(box.querySelector('input:checked')).toBeNull();
   });
