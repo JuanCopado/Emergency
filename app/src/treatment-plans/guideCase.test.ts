@@ -416,7 +416,9 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{regimen:'trandate-infusion',reviewedRegimen:'trandate-infusion'}));
     expect(simulate(cases.find(c=>c.id==='aorta-esmolol')!).lines).toEqual([]);
   });
-  it.each(['Augmentin','Augmentine 875','Clamoxyl','Zinnat','imipenem','cefuroxima','cefazolina','ceftazidima','cefepima','cephalexin','cefalexina','cefalotina','cefalosporinas','P.N.C. reacción','PNC.R.','p.n.c.r. y P.N.C.','cefalalgia y cefuroxima','PNC','P.N.C.','P. N. C.','p-n-c','Alergia P N C','P\u00b7N\u00b7C','P.N.C. (anafilaxia)'])(
+  it.each(['Augmentin','Augmentine 875','Clamoxyl','Zinnat','imipenem','cefuroxima','cefazolina','ceftazidima','cefepima','cephalexin','cefalexina','cefalotina','cefalosporinas','P.N.C. reacción','PNC.R.','p.n.c.r. y P.N.C.','cefalalgia y cefuroxima','PNC','P.N.C.','P. N. C.','p-n-c','Alergia P N C','P\u00b7N\u00b7C','P.N.C. (anafilaxia)',
+    // D-1b: an isolated or qualified acronym remains ambiguous.
+    'P.N.C.R.','Alergia P.N.C.R.','P.N.C.R. (anafilaxia)','P. N. C. R.','Ibuprofeno p.n.c.r. (anafilaxia)','Ibuprofeno p.n.c.r. y P.N.C.'])(
     'S-1 · retiene base y cobertura adicional ante %s',allergy=>{
       for(const row of cases.filter(c=>c.id==='normon-meningitis')){
         for(const selection of [{},{listeria:true,ampBase:'12',ampCount:'4'}]){
