@@ -20,6 +20,8 @@ type Answers = Record<string,'yes'|'no'|undefined>;
 export const ulcerTiming='Organizar endoscopia dentro de las primeras 24 h desde la presentación tras reanimación adecuada. Si persisten inestabilidad o hemorragia incontrolada, coordinar de inmediato con digestivo, anestesia, radiología intervencionista y cirugía.';
 export const ulcerPrep='Si hay sangrado grave o activo con sangre retenida probable, valorar eritromicina IV antes de la endoscopia. Si no está disponible, la metoclopramida IV solo es una alternativa condicional en pacientes seleccionados. Revisar QT, interacciones y riesgos extrapiramidales y serotoninérgicos. No retrasar la endoscopia.';
 export const pleuralSafety='Confirmar lado, punto de acceso, dispositivo y rescate antes de intervenir. Evitar el paquete neurovascular del borde inferior de la costilla. El sitio depende de la técnica, el contexto y el protocolo local.';
+// UKKA July 2026, 18.1–18.3 and 19.6. Conditional guidance, never an inferred dialysis status.
+const renalEscalation='En pacientes en hemodiálisis con potasio sérico ≥ 6,5 mmol/L, coordinar diálisis urgente. Si no está disponible de inmediato, iniciar tratamiento médico para reducir el potasio sin esperar. Ante hiperpotasemia con riesgo vital desde el inicio o refractaria al tratamiento inicial, nefrología o cuidados críticos deben decidir urgentemente la indicación, el momento y la modalidad de terapia renal sustitutiva.';
 const glucoseMonitoring='Tras insulina y glucosa controlar glucemia basal y a los 30, 60, 90, 120, 180, 240, 300 y 360 minutos. Ampliar según riesgo.';
 const potassiumReview='He revisado el potasio actual, la validez de la muestra, el ECG, el magnesio, las pérdidas y la función renal.';
 const potassiumUrgency='Valorar ABCDE, perfusión, síntomas, pérdidas y diuresis. ECG inmediato y monitorización continua. No retrasar la atención urgente para repetir una muestra.';
@@ -48,7 +50,7 @@ const branches:Record<GuideKey,Branch[]>={
         'He verificado la sal de calcio y su presentación para este contexto, el acceso y las medidas de redistribución.'],
       initial:potassiumUrgency,
       steps:[['Protección miocárdica','Priorizar calcio IV según la ficha y el contexto de reanimación verificados. Si hay parada, seguir el circuito de RCP específico y no extrapolar la velocidad de periparada. Reevaluar el ECG tras administrarlo.'],
-        ['Redistribución y eliminación','Continuar con el protocolo hospitalario de hiperpotasemia y valorar diálisis si está indicada.','potassium-emergencies']],
+        ['Redistribución y eliminación','Continuar con el protocolo hospitalario de hiperpotasemia. En hemodiálisis con hiperpotasemia grave y toxicidad eléctrica, no omitir el calcio IV aunque la diálisis esté disponible de inmediato. '+renalEscalation,'potassium-emergencies']],
       monitor:'Controlar ECG y potasio seriado por riesgo de rebote. En hiperpotasemia moderada o grave tratada, repetir potasio al menos a las 1, 2, 4, 6 y 24 horas. '+glucoseMonitoring,
       destination:'Mantener monitorización y solicitar apoyo urgente de críticos y nefrología si persiste la toxicidad.',
       warning:'El calcio estabiliza el miocardio, pero no reduce el potasio. No intercambiar sales ni volúmenes.',
@@ -59,7 +61,7 @@ const branches:Record<GuideKey,Branch[]>={
         'He verificado glucemia basal, presentación de insulina y glucosa, acceso y vigilancia posterior de hipoglucemia.'],
       initial:potassiumUrgency,
       steps:[['Redistribución','Aplicar el protocolo hospitalario de insulina soluble y glucosa IV con vigilancia de hipoglucemia.'],
-        ['Eliminación','Valorar la necesidad de diálisis. Los captores no sustituyen una diálisis indicada.','potassium-emergencies']],
+        ['Eliminación',renalEscalation+' Los captores no sustituyen una diálisis indicada.','potassium-emergencies']],
       monitor:glucoseMonitoring+' Potasio a las 1, 2, 4, 6 y 24 horas. Vigilar rebote y cambios en el ECG.',
       destination:'Coordinar con nefrología y críticos si persiste gravedad o aparece toxicidad eléctrica.',
       warning:'Un ECG inicialmente normal no descarta gravedad. Si cambia el ECG, reevaluar de inmediato la protección miocárdica.',

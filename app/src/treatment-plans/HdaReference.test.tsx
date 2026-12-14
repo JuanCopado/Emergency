@@ -1,3 +1,6 @@
+import {guideLabels} from './guideLabels';
+import labels from './guideLabels.json';
+import {guideKeys} from '../clinical-guides/guidePlanKeys';
 import {act,cleanup,fireEvent,render,screen} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import {afterEach,expect,it,vi} from 'vitest';
@@ -69,3 +72,36 @@ it.each(['en','pt'])('HDA · %s · referencia caducada sin descarga',async lang=
   expect(container.querySelector('[data-hda-reference] [role="alert"]')).toBeVisible();
   expect(container.querySelector('[data-hda-export], [data-hda-choice]')).toBeNull();
 });
+
+it.each(LANGUAGES)('Guías · $code · navegación, aviso e impresión sin aplicar tratamiento',async({code})=>{
+  expect(Object.hasOwn(labels,code)).toBe(true);
+  const copy=guideLabels(code);
+  await change(code);
+  const apply=vi.fn();
+  const {container}=render(<MemoryRouter><GuidePlans episode={episode} onApply={apply}/></MemoryRouter>);
+  const region=container.querySelector('[aria-labelledby="guide-plan-heading"]')!;
+  expect(region).toHaveAttribute('dir',code==='ar'?'rtl':'ltr');
+  expect(region).toHaveTextContent(copy.reference);
+  for(const id of guideKeys){
+    const button=screen.getByText(copy.titles[id]!,{selector:'button'});
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-pressed','true');
+    expect(screen.getByText(copy.blocked)).toBeVisible();
+    expect(screen.getByText(copy.prepare)).toBeEnabled();
+    const sheet=container.querySelector('[data-quick-reference="'+id+'"]')!;
+    expect(sheet).toHaveTextContent(copy.printNotice);
+    expect(sheet).not.toHaveTextContent(copy.blocked);
+    const original=screen.getByTestId('reference-plan-document');
+    expect(original).toHaveAttribute('lang','es');
+    expect(original).toHaveAttribute('dir','ltr');
+    expect(original.querySelector('[data-print-reference]')).toHaveTextContent(copy.printAction);
+    if(code!=='es'){
+      const summary=screen.getByText(copy.original,{selector:'summary'});
+      expect(summary.closest('details')!.open).toBe(false);
+      fireEvent.click(summary);
+      expect(original).toBeVisible();
+    }
+    expect(apply).not.toHaveBeenCalled();
+    expect(container.querySelector('[data-plan-document="PLAN_INDIVIDUAL"]')).toBeNull();
+  }
+},30000);

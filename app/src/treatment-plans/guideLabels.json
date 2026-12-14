@@ -1,0 +1,224 @@
+{
+  "es": {
+    "heading": "Consulta rápida · algoritmos y alternativas",
+    "reference": "Solo referencia. Consultar una guía no cambia el plan del episodio.",
+    "blocked": "Hay datos pendientes o contradictorios. No se ha seleccionado tratamiento.",
+    "prepare": "Preparar propuesta para este episodio",
+    "original": "Original en español",
+    "printNotice": "Solo referencia · Simulación · Sin datos del episodio",
+    "printAction": "Imprimir / guardar PDF (A4)"
+  },
+  "pt": {
+    "heading": "Consulta rápida · algoritmos e alternativas",
+    "reference": "Apenas para consulta. Abrir um guia não altera o plano do episódio.",
+    "blocked": "Há dados pendentes ou contraditórios. Não foi selecionado nenhum tratamento.",
+    "prepare": "Preparar proposta para este episódio",
+    "original": "Original em espanhol · Tradução clínica pendente",
+    "printNotice": "Apenas referência · Simulação · Sem dados do episódio",
+    "printAction": "Imprimir original em espanhol sem tradução (A4)"
+  },
+  "en": {
+    "heading": "Quick reference · algorithms and alternatives",
+    "reference": "For reference only. Opening a guide does not change the episode plan.",
+    "blocked": "Data are missing or conflicting. No treatment has been selected.",
+    "prepare": "Prepare a proposal for this episode",
+    "original": "Spanish original · Clinical translation pending",
+    "printNotice": "Reference only · Simulation · No episode data",
+    "printAction": "Print the untranslated Spanish original (A4)",
+    "titles": {
+      "potassium-emergencies": "Potassium emergencies",
+      "hypertensive-emergencies": "Hypertensive emergencies",
+      "cns-infection": "Central nervous system infection",
+      "upper-gi-bleeding": "Upper gastrointestinal bleeding",
+      "cardiac-tamponade-pericardial-emergency": "Cardiac tamponade and pericardial emergencies",
+      "tension-pneumothorax": "Tension pneumothorax"
+    }
+  },
+  "fr": {
+    "heading": "Consultation rapide · algorithmes et alternatives",
+    "reference": "Pour consultation uniquement. Ouvrir un guide ne modifie pas le plan de cet épisode.",
+    "blocked": "Données manquantes ou contradictoires. Aucun traitement sélectionné.",
+    "prepare": "Préparer une proposition pour cet épisode",
+    "original": "Original en espagnol · Traduction clinique en attente",
+    "printNotice": "Référence uniquement · Simulation · Aucune donnée de l’épisode",
+    "printAction": "Imprimer l’original espagnol non traduit (A4)",
+    "titles": {
+      "potassium-emergencies": "Urgences liées à la kaliémie",
+      "hypertensive-emergencies": "Urgences hypertensives",
+      "cns-infection": "Infection du système nerveux central",
+      "upper-gi-bleeding": "Hémorragie digestive haute",
+      "cardiac-tamponade-pericardial-emergency": "Tamponnade cardiaque et urgences péricardiques",
+      "tension-pneumothorax": "Pneumothorax sous tension"
+    }
+  },
+  "de": {
+    "heading": "Kurzübersicht · Algorithmen und Alternativen",
+    "reference": "Nur zur Information. Das Öffnen eines Leitfadens ändert den Behandlungsplan nicht.",
+    "blocked": "Angaben fehlen oder widersprechen sich. Keine Behandlung ausgewählt.",
+    "prepare": "Vorschlag für diesen Fall vorbereiten",
+    "original": "Spanisches Original · Klinische Übersetzung ausstehend",
+    "printNotice": "Nur zur Information · Simulation · Keine Falldaten",
+    "printAction": "Spanisches Original ohne Übersetzung drucken (A4)",
+    "titles": {
+      "potassium-emergencies": "Kaliumbedingte Notfälle",
+      "hypertensive-emergencies": "Hypertensive Notfälle",
+      "cns-infection": "Infektion des zentralen Nervensystems",
+      "upper-gi-bleeding": "Obere gastrointestinale Blutung",
+      "cardiac-tamponade-pericardial-emergency": "Herztamponade und perikardiale Notfälle",
+      "tension-pneumothorax": "Spannungspneumothorax"
+    }
+  },
+  "it": {
+    "heading": "Consultazione rapida · algoritmi e alternative",
+    "reference": "Solo per consultazione. Aprire una guida non modifica il piano dell’episodio.",
+    "blocked": "Dati mancanti o contraddittori. Nessun trattamento selezionato.",
+    "prepare": "Preparare una proposta per questo episodio",
+    "original": "Originale in spagnolo · Traduzione clinica in attesa",
+    "printNotice": "Solo per consultazione · Simulazione · Nessun dato dell’episodio",
+    "printAction": "Stampa l’originale spagnolo non tradotto (A4)",
+    "titles": {
+      "potassium-emergencies": "Emergenze legate alla potassiemia",
+      "hypertensive-emergencies": "Emergenze ipertensive",
+      "cns-infection": "Infezione del sistema nervoso centrale",
+      "upper-gi-bleeding": "Emorragia digestiva alta",
+      "cardiac-tamponade-pericardial-emergency": "Tamponamento cardiaco ed emergenze pericardiche",
+      "tension-pneumothorax": "Pneumotorace iperteso"
+    }
+  },
+  "ru": {
+    "heading": "Краткий справочник · алгоритмы и альтернативы",
+    "reference": "Только для справки. Просмотр руководства не меняет план лечения.",
+    "blocked": "Данные неполны или противоречивы. Лечение не выбрано.",
+    "prepare": "Подготовить предложение для этого случая",
+    "original": "Оригинал на испанском · Клинический перевод ожидается",
+    "printNotice": "Только для справки · Симуляция · Без данных случая",
+    "printAction": "Напечатать испанский оригинал без перевода (A4)",
+    "titles": {
+      "potassium-emergencies": "Неотложные состояния при нарушениях уровня калия",
+      "hypertensive-emergencies": "Гипертензивные неотложные состояния",
+      "cns-infection": "Инфекция центральной нервной системы",
+      "upper-gi-bleeding": "Кровотечение из верхних отделов ЖКТ",
+      "cardiac-tamponade-pericardial-emergency": "Тампонада сердца и неотложные заболевания перикарда",
+      "tension-pneumothorax": "Напряжённый пневмоторакс"
+    }
+  },
+  "zh": {
+    "heading": "快速查阅 · 流程与备选方案",
+    "reference": "仅供参考。查阅指南不会更改本次诊疗计划。",
+    "blocked": "数据缺失或相互矛盾。尚未选择治疗方案。",
+    "prepare": "为本次就诊准备建议方案",
+    "original": "西班牙语原文 · 临床翻译待完成",
+    "printNotice": "仅供参考 · 模拟 · 不含本次就诊数据",
+    "printAction": "打印未经翻译的西班牙语原文 (A4)",
+    "titles": {
+      "potassium-emergencies": "血钾异常急症",
+      "hypertensive-emergencies": "高血压急症",
+      "cns-infection": "中枢神经系统感染",
+      "upper-gi-bleeding": "上消化道出血",
+      "cardiac-tamponade-pericardial-emergency": "心脏压塞与心包急症",
+      "tension-pneumothorax": "张力性气胸"
+    }
+  },
+  "ja": {
+    "heading": "クイックガイド · アルゴリズムと代替案",
+    "reference": "参照専用です。ガイドを開いても今回の診療計画は変わりません。",
+    "blocked": "データに不足または矛盾があります。治療は選択されていません。",
+    "prepare": "今回の診療の提案を作成",
+    "original": "スペイン語原文 · 臨床翻訳待ち",
+    "printNotice": "参照専用 · シミュレーション · 診療データなし",
+    "printAction": "未翻訳のスペイン語原文を印刷 (A4)",
+    "titles": {
+      "potassium-emergencies": "血清カリウム異常の救急対応",
+      "hypertensive-emergencies": "高血圧緊急症",
+      "cns-infection": "中枢神経系感染症",
+      "upper-gi-bleeding": "上部消化管出血",
+      "cardiac-tamponade-pericardial-emergency": "心タンポナーデと心膜救急疾患",
+      "tension-pneumothorax": "緊張性気胸"
+    }
+  },
+  "ko": {
+    "heading": "빠른 참조 · 알고리즘 및 대안",
+    "reference": "참조 전용입니다. 지침을 열어도 이번 진료 계획은 변경되지 않습니다.",
+    "blocked": "데이터가 누락되었거나 서로 모순됩니다. 치료가 선택되지 않았습니다.",
+    "prepare": "이번 진료를 위한 제안 작성",
+    "original": "스페인어 원문 · 임상 번역 대기 중",
+    "printNotice": "참조 전용 · 시뮬레이션 · 진료 데이터 없음",
+    "printAction": "번역되지 않은 스페인어 원문 인쇄 (A4)",
+    "titles": {
+      "potassium-emergencies": "혈중 칼륨 이상 응급상황",
+      "hypertensive-emergencies": "고혈압 응급증",
+      "cns-infection": "중추신경계 감염",
+      "upper-gi-bleeding": "상부 위장관 출혈",
+      "cardiac-tamponade-pericardial-emergency": "심장압전 및 심낭 응급상황",
+      "tension-pneumothorax": "긴장성 기흉"
+    }
+  },
+  "hi": {
+    "heading": "त्वरित संदर्भ · एल्गोरिदम और विकल्प",
+    "reference": "केवल संदर्भ के लिए। गाइड खोलने से इस मामले की योजना नहीं बदलती।",
+    "blocked": "जानकारी अधूरी या विरोधाभासी है। कोई उपचार नहीं चुना गया है।",
+    "prepare": "इस मामले के लिए प्रस्ताव तैयार करें",
+    "original": "स्पेनी मूल पाठ · नैदानिक अनुवाद लंबित है",
+    "printNotice": "केवल संदर्भ · सिमुलेशन · मामले का कोई डेटा नहीं",
+    "printAction": "बिना अनुवाद के स्पेनी मूल पाठ प्रिंट करें (A4)",
+    "titles": {
+      "potassium-emergencies": "पोटैशियम असंतुलन की आपात स्थितियाँ",
+      "hypertensive-emergencies": "उच्च रक्तचाप की आपात स्थितियाँ",
+      "cns-infection": "केंद्रीय तंत्रिका तंत्र का संक्रमण",
+      "upper-gi-bleeding": "ऊपरी जठरांत्रीय रक्तस्राव",
+      "cardiac-tamponade-pericardial-emergency": "कार्डियक टैम्पोनाड और पेरिकार्डियल आपात स्थितियाँ",
+      "tension-pneumothorax": "टेंशन न्यूमोथोरैक्स"
+    }
+  },
+  "tr": {
+    "heading": "Hızlı başvuru · algoritmalar ve alternatifler",
+    "reference": "Yalnızca bilgi amaçlıdır. Kılavuzu açmak bu vaka için planı değiştirmez.",
+    "blocked": "Eksik veya çelişkili veriler var. Tedavi seçilmedi.",
+    "prepare": "Bu vaka için öneri hazırla",
+    "original": "İspanyolca asıl metin · Klinik çeviri bekleniyor",
+    "printNotice": "Yalnızca bilgi amaçlı · Simülasyon · Vaka verisi yok",
+    "printAction": "Çevrilmemiş İspanyolca asıl metni yazdır (A4)",
+    "titles": {
+      "potassium-emergencies": "Potasyum dengesizliğine bağlı aciller",
+      "hypertensive-emergencies": "Hipertansif aciller",
+      "cns-infection": "Merkezi sinir sistemi enfeksiyonu",
+      "upper-gi-bleeding": "Üst gastrointestinal kanama",
+      "cardiac-tamponade-pericardial-emergency": "Kardiyak tamponad ve perikardiyal aciller",
+      "tension-pneumothorax": "Tansiyon pnömotoraks"
+    }
+  },
+  "id": {
+    "heading": "Referensi cepat · algoritme dan alternatif",
+    "reference": "Hanya untuk referensi. Membuka panduan tidak mengubah rencana perawatan episode ini.",
+    "blocked": "Data belum lengkap atau bertentangan. Belum ada terapi yang dipilih.",
+    "prepare": "Siapkan usulan untuk episode ini",
+    "original": "Naskah asli bahasa Spanyol · Terjemahan klinis tertunda",
+    "printNotice": "Hanya untuk referensi · Simulasi · Tanpa data episode",
+    "printAction": "Cetak naskah asli bahasa Spanyol tanpa terjemahan (A4)",
+    "titles": {
+      "potassium-emergencies": "Kedaruratan gangguan kalium",
+      "hypertensive-emergencies": "Kedaruratan hipertensi",
+      "cns-infection": "Infeksi sistem saraf pusat",
+      "upper-gi-bleeding": "Perdarahan saluran cerna bagian atas",
+      "cardiac-tamponade-pericardial-emergency": "Tamponade jantung dan kedaruratan perikardium",
+      "tension-pneumothorax": "Pneumotoraks tensi"
+    }
+  },
+  "ar": {
+    "heading": "مرجع سريع · الخوارزميات والبدائل",
+    "reference": "للمرجع فقط. فتح الدليل لا يغيّر خطة الحالة.",
+    "blocked": "البيانات ناقصة أو متعارضة. لم يُحدّد أي علاج.",
+    "prepare": "إعداد مقترح لهذه الحالة",
+    "original": "الأصل بالإسبانية · الترجمة السريرية قيد الانتظار",
+    "printNotice": "للمرجع فقط · محاكاة · بلا بيانات الحالة",
+    "printAction": "طباعة الأصل الإسباني دون ترجمة (A4)",
+    "titles": {
+      "potassium-emergencies": "طوارئ اضطرابات البوتاسيوم",
+      "hypertensive-emergencies": "طوارئ ارتفاع ضغط الدم",
+      "cns-infection": "عدوى الجهاز العصبي المركزي",
+      "upper-gi-bleeding": "نزيف الجهاز الهضمي العلوي",
+      "cardiac-tamponade-pericardial-emergency": "اندحاس القلب وطوارئ التامور",
+      "tension-pneumothorax": "استرواح الصدر الضاغط"
+    }
+  }
+}

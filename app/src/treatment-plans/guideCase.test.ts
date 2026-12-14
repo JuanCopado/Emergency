@@ -205,3 +205,14 @@ describe('HDA · selección explícita por contexto',()=>{
     }
   });
 });
+
+it.each(guideBranches('potassium-emergencies'))('rescate renal condicionado · $id',branch=>{
+  const plan=buildGuideCase('potassium-emergencies',branch.id,confirm(branch.checks),adult);
+  const details=project(plan).map(a=>a.detail).join(' ');
+  if(branch.id.startsWith('hyper-')){
+    expect(details).toContain('en hemodiálisis con potasio sérico ≥ 6,5 mmol/L');
+    expect(details).toContain('sin esperar');
+    expect(details).toContain('riesgo vital desde el inicio o refractaria');
+    expect(details.includes('no omitir el calcio IV')).toBe(branch.id==='hyper-ecg');
+  }else expect(details).not.toContain('diálisis urgente');
+});

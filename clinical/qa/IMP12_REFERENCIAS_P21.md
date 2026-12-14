@@ -57,3 +57,7 @@ Se conservan D1 de PR272 y las guardas D2/L1 de 4bcaad4b. La confirmación de f�
 - Taponamiento y neumotórax. Recuperación de las condiciones de estudio del líquido y soporte transitorio de los módulos cardiac-tamponade-pericardial-emergency y tension-pneumothorax. No se infiere realización ni se amplía a otros perfiles.
 
 CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+### Hiperpotasemia · escalada renal condicionada
+
+UK Kidney Association, Management of Hyperkalaemia in Adults, julio de 2026, [§§18.1–18.3 y 19.6, pp. 15–16](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15). Las dos ramas de hiperpotasemia distinguen el supuesto de hemodiálisis previa y la decisión urgente del especialista ante riesgo vital. La protección miocárdica se mantiene en la rama con toxicidad eléctrica. No se infieren antecedentes ni se genera una orden. Continúan pendientes la individualización y la revisión clínica.

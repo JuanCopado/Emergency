@@ -1,3 +1,4 @@
+import {guideLabels} from './guideLabels';
 import {useMemo,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {useTranslation} from 'react-i18next';
@@ -72,6 +73,8 @@ export function ReferencePreview({doc,children}:{doc:PlanDocument;children?:Reac
   const {i18n}=useTranslation();
   // The clinical content of these plans exists only in Spanish: in any other language it is flagged, never passed off as a translation.
   const untranslated=!(i18n.resolvedLanguage??'es').startsWith('es');
+  const lang=(i18n.resolvedLanguage??'es').split('-')[0]||'es';
+  const labels=doc.family==='guide'&&untranslated?guideLabels(lang):null;
   if(doc.mode!=='REFERENCIA')return null;
   const print=()=>{
     setPrinting(true);
@@ -82,19 +85,19 @@ export function ReferencePreview({doc,children}:{doc:PlanDocument;children?:Reac
   };
   const algorithm=doc.decisions.length+doc.algorithm.length;
   const runningNotice=`BORRADOR NO VALIDADO · DOCUMENTO DE REFERENCIA · no ejecutable · ${doc.title}${doc.family==='guide'?' · TRADUCCIÓN CLÍNICA PENDIENTE':''}${untranslated?' · ORIGINAL EN ESPAÑOL SIN TRADUCIR · UNTRANSLATED SPANISH ORIGINAL':''}`;
-  return <section className="card space-y-3 p-4" aria-label="Documento clínico de referencia" data-testid="reference-plan-document">
+  return <section lang="es" dir="ltr" className="card space-y-3 p-4" aria-label="Documento clínico de referencia" data-testid="reference-plan-document">
     <h2 className="text-lg font-bold">Documento de referencia · algoritmo y alternativas</h2>
     <p className="font-semibold">BORRADOR NO VALIDADO · consultable sin rellenar el formulario · no es una orden médica ni un plan individual.</p>
     {untranslated&&<p role="note" lang="es" className="font-semibold text-warn" data-translation-status="pending">TRADUCCIÓN CLÍNICA PENDIENTE · CLINICAL TRANSLATION PENDING: este documento clínico solo está disponible en su original en español; no es una traducción verificada.</p>}
     <p className="text-sm">{algorithm} pasos de algoritmo · {doc.family==='guide'?'consulta sin prescripción':doc.treatments.length+' pautas de referencia'} · {doc.sources.length} fuentes · {doc.gaps.length} limitaciones declaradas.</p>
     <div className="flex flex-wrap gap-2">
-      <button type="button" className="btn-ghost min-h-9 px-3" data-print-reference onClick={print}>{untranslated?'Imprimir el original en español, sin traducir (A4) · Print the untranslated Spanish original (A4)':'Imprimir / guardar PDF (A4)'}</button>
+      <button type="button" className="btn-ghost min-h-9 px-3" data-print-reference onClick={print} lang={labels?lang:'es'} dir="auto">{labels?.printAction??(untranslated?'Imprimir el original en español, sin traducir (A4) · Print the untranslated Spanish original (A4)':'Imprimir / guardar PDF (A4)')}</button>
     </div>
     <details open={doc.family==='guide'&&!untranslated?true:undefined} data-reference-details><summary className="cursor-pointer underline">Ver el documento completo</summary>
       <div className="mt-3"><PlanDocumentBody doc={doc}/>{children}</div></details>
-    {printing&&createPortal(<div className="plan-print-root" data-print-document>
+    {printing&&createPortal(<div className="plan-print-root" lang="es" dir="ltr" data-print-document>
       {/* The thead repeats on every printed page: the draft status (and, outside Spanish, the untranslated-original label) is never lost on page 2+. */}
-      <table className="plan-print-frame"><thead><tr><td data-print-running-notice>{runningNotice}</td></tr></thead>
+      <table className="plan-print-frame"><thead><tr><td data-print-running-notice>{runningNotice}{labels&&<div lang={lang} dir="auto">{labels.original}</div>}</td></tr></thead>
         <tbody><tr><td>{untranslated&&<p role="note" className="plan-print-translation" data-translation-status="pending">{TRANSLATION_PRINT_NOTE}</p>}<PlanDocumentBody doc={doc}/>{children}</td></tr></tbody></table>
     </div>,document.body)}
   </section>;
