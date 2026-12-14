@@ -7,7 +7,7 @@ import {guideKeys,type GuideKey} from '../clinical-guides/guidePlanKeys';
 import {guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
 import {guideChoices} from './guideInterventions';
 import titles from '../clinical-guides/titles.json';
-import i18n from '../i18n';
+import i18n,{LANGUAGES} from '../i18n';
 import rawNote from '../test/fixtures/candidate-export-note.json';
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import type {Draft} from '../clinical-note/draft';
@@ -80,6 +80,31 @@ it('T1 · exportación mantiene el alcance parcial antes y después de editar',a
   fireEvent.click(screen.getByText('Modificar edad'));
   expect(within(notice).getByRole('alert')).toHaveTextContent(/propuesta parcial/i);
   expect(notice).not.toHaveTextContent(/plan completo/i);
+});
+it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras edición',async({code})=>{
+  const close=await prepareCase('upper-gi-bleeding','peptic');
+  fireEvent.click(close);
+  const original=current.workspaceFinal;
+  await act(async()=>{await i18n.changeLanguage(code);});
+  expect(i18n.resolvedLanguage).toBe(code);
+  expect(episodePlanDocumentsCurrent(current)).toBe(true);
+  expect(current.workspaceFinal).toBe(original);
+  const notice=screen.getByTestId('export-notice');
+  expect(within(notice).getByRole('note')).toBeVisible();
+  const checkLanguage=()=>{
+    const warning=notice.querySelector('[data-translation-status="pending"]');
+    if(code==='es')expect(warning).toBeNull();
+    else {
+      expect(warning).toHaveAttribute('lang',code);
+      expect(warning).toBeVisible();
+    }
+  };
+  checkLanguage();
+  fireEvent.click(screen.getByText('Modificar edad'));
+  expect(episodePlanDocumentsCurrent(current)).toBe(false);
+  expect(within(notice).getByRole('alert')).toBeVisible();
+  checkLanguage();
+  expect(()=>candidateExportProjection(structuredClone(rawNote) as ClinicalNotePayload,current,{})).toThrow(/revisión/);
 });
 it('K1 · historia de 2,4 frente a 6,8 en una rama grave',async()=>{
   const close=await prepareCase('potassium-emergencies','hyper-severe',true);
