@@ -20,6 +20,7 @@ type Answers = Record<string,'yes'|'no'|undefined>;
 export const ulcerTiming='Organizar endoscopia dentro de las primeras 24 h desde la presentación tras reanimación adecuada. Si persisten inestabilidad o hemorragia incontrolada, coordinar de inmediato con digestivo, anestesia, radiología intervencionista y cirugía.';
 export const ulcerPrep='Si hay sangrado grave o activo con sangre retenida probable, valorar eritromicina IV antes de la endoscopia. Si no está disponible, la metoclopramida IV solo es una alternativa condicional en pacientes seleccionados. Revisar QT, interacciones y riesgos extrapiramidales y serotoninérgicos. No retrasar la endoscopia.';
 export const pleuralSafety='Confirmar lado, punto de acceso, dispositivo y rescate antes de intervenir. Evitar el paquete neurovascular del borde inferior de la costilla. El sitio depende de la técnica, el contexto y el protocolo local.';
+const glucoseMonitoring='Tras insulina y glucosa controlar glucemia basal y a los 30, 60, 90, 120, 180, 240, 300 y 360 minutos. Ampliar según riesgo.';
 const potassiumReview='He revisado el potasio actual, la validez de la muestra, el ECG, el magnesio, las pérdidas y la función renal.';
 const potassiumUrgency='Valorar ABCDE, perfusión, síntomas, pérdidas y diuresis. ECG inmediato y monitorización continua. No retrasar la atención urgente para repetir una muestra.';
 const pressureReview='He confirmado la medición de presión y evaluado la afectación neurológica, cardiaca, aórtica, renal y retiniana.';
@@ -32,7 +33,7 @@ const bleedInitial='Valorar protección de la vía aérea ante hematemesis activ
 const tamponadeInitial='Activar cardiología y cirugía cardiaca. Valorar perfusión y realizar ecografía cardiaca inmediata sin interrumpir la reanimación. Correlacionar distribución del derrame, colapso derecho y congestión venosa. Excluir otras causas de shock. La PA conservada no lo descarta.';
 const tamponadeMonitor='Tras el drenaje, reevaluar presión, perfusión, conciencia y ecografía. Si persiste shock, buscar reacumulación, coágulos, sangrado o disfunción ventricular.';
 const pleuralCheck='La sospecha de neumotórax a tensión se acompaña de inestabilidad hemodinámica o compromiso respiratorio grave.';
-const pleuralInitial='Activar reanimación, corregir hipoxemia y obtener acceso vascular. No esperar radiografía ni trasladar a TC al paciente inestable.';
+const pleuralInitial='Activar reanimación, corregir hipoxemia y obtener acceso vascular. Si se requiere soporte circulatorio, reevaluarlo como puente. Ni los líquidos ni los vasopresores deben retrasar la descompresión. No esperar radiografía ni trasladar a TC al paciente inestable.';
 const pleuralMonitor='Reevaluar de inmediato presión, oxigenación, trabajo respiratorio y entrada bilateral de aire. Comprobar acceso pleural y respuesta con imagen si está disponible sin demora. Ante fracaso, buscar embolia pulmonar masiva, taponamiento, hemorragia o hiperinsuflación dinámica.';
 const pleuralDestination='Organizar drenaje pleural definitivo, confirmar respuesta y coordinar vigilancia con el equipo especialista y críticos.';
 
@@ -48,7 +49,7 @@ const branches:Record<GuideKey,Branch[]>={
       initial:potassiumUrgency,
       steps:[['Protección miocárdica','Priorizar calcio IV según la ficha y el contexto de reanimación verificados. Si hay parada, seguir el circuito de RCP específico y no extrapolar la velocidad de periparada. Reevaluar el ECG tras administrarlo.'],
         ['Redistribución y eliminación','Continuar con el protocolo hospitalario de hiperpotasemia y valorar diálisis si está indicada.','potassium-emergencies']],
-      monitor:'Controlar ECG y potasio seriado por riesgo de rebote. Si se utiliza insulina, vigilar glucemia desde el inicio.',
+      monitor:'Controlar ECG y potasio seriado por riesgo de rebote. En hiperpotasemia moderada o grave tratada, repetir potasio al menos a las 1, 2, 4, 6 y 24 horas. '+glucoseMonitoring,
       destination:'Mantener monitorización y solicitar apoyo urgente de críticos y nefrología si persiste la toxicidad.',
       warning:'El calcio estabiliza el miocardio, pero no reduce el potasio. No intercambiar sales ni volúmenes.',
     },
@@ -59,7 +60,7 @@ const branches:Record<GuideKey,Branch[]>={
       initial:potassiumUrgency,
       steps:[['Redistribución','Aplicar el protocolo hospitalario de insulina soluble y glucosa IV con vigilancia de hipoglucemia.'],
         ['Eliminación','Valorar la necesidad de diálisis. Los captores no sustituyen una diálisis indicada.','potassium-emergencies']],
-      monitor:'Tras insulina controlar glucemia basal y a los 30, 60, 90, 120, 180, 240, 300 y 360 minutos. Ampliar según riesgo. Potasio a las 1, 2, 4, 6 y 24 horas. Vigilar rebote y cambios en el ECG.',
+      monitor:glucoseMonitoring+' Potasio a las 1, 2, 4, 6 y 24 horas. Vigilar rebote y cambios en el ECG.',
       destination:'Coordinar con nefrología y críticos si persiste gravedad o aparece toxicidad eléctrica.',
       warning:'Un ECG inicialmente normal no descarta gravedad. Si cambia el ECG, reevaluar de inmediato la protección miocárdica.',
     },
@@ -87,7 +88,8 @@ const branches:Record<GuideKey,Branch[]>={
       id:'organ-injury',label:'Con daño agudo de órgano diana',
       checks:[pressureReview,'He confirmado daño agudo y revisado el objetivo, las contraindicaciones y el circuito específico del órgano afectado.'],
       initial:'Activar el circuito del órgano afectado y monitorizar de forma continua. Documentar PA, perfusión, ECG, función renal y signos neurológicos. Diferenciar ictus, síndrome aórtico, edema pulmonar, isquemia coronaria y causas tóxicas.',
-      steps:[['Reducción dirigida','Titular el antihipertensivo IV seleccionado por el equipo según el objetivo y el ritmo propios del síndrome.']],
+      steps:[['Verificación previa a la perfusión','Cotejar fármaco, contraindicaciones, concentración final y cálculo de la perfusión con la pauta y el protocolo local. Confirmar el objetivo del síndrome y los límites de titulación antes de iniciar.'],
+        ['Reducción dirigida','Titular el antihipertensivo IV seleccionado por el equipo según el objetivo y el ritmo propios del síndrome.']],
       monitor:'Reevaluar presión, estado neurológico y perfusión en cada ajuste. Revisar la titulación ante hipoperfusión.',
       destination:'Continuar en una unidad monitorizada con apoyo del equipo responsable del órgano afectado.',
       warning:'No extrapolar un objetivo general a cuadros aórticos, ictus, edema pulmonar o síndrome coronario.',
@@ -115,7 +117,7 @@ const branches:Record<GuideKey,Branch[]>={
       id:'bacterial-defer',label:'Meningitis bacteriana con punción diferida',
       checks:[infectionReview,'He confirmado sospecha bacteriana y que la punción es insegura o demoraría el tratamiento.'],
       initial:infectionInitial,steps:[['Cobertura bacteriana',bacterialStep]],
-      monitor:'Reevaluar conciencia, crisis, perfusión y seguridad de la punción después de estabilizar. Adaptar cobertura a microbiología.',
+      monitor:'Reevaluar conciencia, crisis y perfusión tras estabilizar. Revisar por qué se difirió la punción y realizarla en cuanto sea segura, aunque se haya iniciado el antibiótico. Revisar cultivos y pruebas moleculares para adaptar la cobertura.',
       destination:meningitisDestination,warning:'No esperar a la TC ni a la punción para tratar. Valorar indicaciones específicas de neuroimagen.',
     },
     {
@@ -135,7 +137,7 @@ const branches:Record<GuideKey,Branch[]>={
       checks:['He revisado estabilidad, antitrombóticos y posibles signos de hipertensión portal. El origen probable es ulceroso.'],
       initial:bleedInitial,
       steps:[['Control endoscópico',ulcerTiming+' Valorar IBP IV según protocolo sin retrasar la endoscopia.'],['Preparación selectiva',ulcerPrep],['Hemostasia y prevención','En Forrest Ia, Ib o IIa coordinar hemostasia mecánica o térmica. En IIb individualizar manejo del coágulo con equipo experto. Tras hemostasia de alto riesgo valorar IBP de alta dosis durante 72 h según protocolo. Sin pauta predeterminada.']],
-      monitor:'Vigilar pérdidas, hemoglobina y perfusión. Ante recidiva ulcerosa, repetir endoscopia terapéutica. Investigar y tratar H. pylori, revisar AINE y coordinar reintroducción de antitrombóticos.',
+      monitor:'Vigilar pérdidas, hemoglobina y perfusión. Ante recidiva ulcerosa, repetir endoscopia terapéutica. Investigar y tratar H. pylori. Si la prueba inicial es negativa, programar una nueva comprobación por posibles falsos negativos. Verificar erradicación tras el tratamiento. Revisar AINE y coordinar reintroducción de antitrombóticos.',
       destination:'Coordinar de inmediato con digestivo y anestesia si persiste inestabilidad. Valorar embolización si fracasa la segunda hemostasia y cirugía si no es viable o falla.',
       warning:'Usar Glasgow–Blatchford junto con juicio clínico. Solo valorar seguimiento ambulatorio con riesgo muy bajo, estabilidad, sin sangrado activo ni otra indicación de ingreso y seguimiento fiable. En shock no decidir la transfusión solo por la hemoglobina. No usar adrenalina como única técnica hemostática.',
     },
@@ -146,7 +148,7 @@ const branches:Record<GuideKey,Branch[]>={
       steps:[['Vasoactivo','Iniciar tratamiento vasoactivo según protocolo de hemorragia varicosa. Reevaluar duración con hepatología. Sin orden farmacológica.','650cfc0529a898'],
         ['Control del foco','Iniciar profilaxis antibiótica según alergias y resistencias. Tras reanimación, organizar endoscopia dentro de las 12 h desde la presentación. Si persiste inestabilidad, actuar tan pronto como sea seguro. Valorar ligadura en varices esofágicas y técnica específica experta en gástricas.']],
       monitor:'Vigilar perfusión, pérdidas y hemoglobina. Reevaluar control endoscópico y riesgo de resangrado.',
-      destination:'Coordinar con hepatología y digestivo. Ante hemorragia no controlada, activar derivación urgente para TIPS de rescate. Valorar TIPS precoz si alto riesgo y coordinar profilaxis secundaria.',
+      destination:'Ante hemorragia varicosa aguda, organizar vigilancia en cuidados intensivos o intermedios. Coordinar con hepatología y digestivo. Ante hemorragia no controlada, activar derivación urgente para TIPS de rescate. Valorar TIPS precoz si alto riesgo y coordinar profilaxis secundaria.',
       warning:'Distinguir varices gástricas de esofágicas antes de elegir la técnica. No generalizar la ligadura.',
     },
   ],
@@ -156,7 +158,7 @@ const branches:Record<GuideKey,Branch[]>={
       checks:['He confirmado compromiso hemodinámico y derrame accesible por imagen, con equipo experto disponible.',
         'He descartado indicaciones de drenaje quirúrgico, incluida sospecha de disección aórtica o rotura cardiaca.'],
       initial:tamponadeInitial,
-      steps:[['Drenaje guiado','Preparar pericardiocentesis con imagen en tiempo real, monitorización y técnica estéril. Seleccionar por imagen el trayecto seguro más corto. Aspirar gradualmente y verificar respuesta clínica y ecográfica. Considerar catéter y estudio del líquido sin demorar estabilización. Detener y escalar ante arritmia, lesión, sangrado o neumotórax.']],
+      steps:[['Drenaje guiado','Preparar pericardiocentesis con imagen en tiempo real, monitorización y técnica estéril. Seleccionar por imagen el trayecto seguro más corto. Aspirar gradualmente y verificar respuesta clínica y ecográfica. Valorar dejar un catéter. Orientar el estudio del líquido a la sospecha infecciosa, neoplásica o inflamatoria sin demorar la estabilización. Detener y escalar ante arritmia, lesión, sangrado o neumotórax.']],
       monitor:tamponadeMonitor,destination:'Ingreso en críticos. Escalar a cirugía ante aspiración fallida, sangrado, lesión o shock persistente.',
       warning:'Evitar reducir la precarga. Si la vía aérea requiere intervención, preparar drenaje y reanimación con el operador más experto. La sedación y la presión positiva pueden precipitar colapso.',
     },
@@ -287,8 +289,8 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   if(choice){
     const issue=choiceIssue(choice,sample);
     if(issue)hold('option',issue);
-    if(!selection.confirmed)hold('option','Confirmar indicación y exclusiones de la alternativa elegida.');
-    if(!issue&&selection.confirmed){
+    if(selection.confirmed!==true)hold('option','Confirmar indicación y exclusiones de la alternativa elegida.');
+    if(!issue&&selection.confirmed===true){
       actions.push({id:id+'-option',title:'Propuesta parcial · '+choice.label,
         status:'CONDICIONAL',source:citation,detail:choice.detail+'\nCriterio confirmado en simulación · '+choice.confirm});
       if(choice.line)lines.push({...choice.line,id:'guide-'+choice.id,sources:[citation]});

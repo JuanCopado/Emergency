@@ -19,6 +19,19 @@ function expectHeld(plan:PlanSnapshot){
 }
 
 describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
+  it.each([
+    ['hyper-ecg','360 minutos'],['organ-injury','cálculo de la perfusión'],
+    ['bacterial-defer','en cuanto sea segura'],['peptic','Verificar erradicación'],
+    ['variceal','cuidados intensivos o intermedios'],['percutaneous','neoplásica'],
+    ['catheter','vasopresores'],['open','vasopresores'],
+  ] as const)('%s · vigilancia y escalada condicionadas a la revisión de rama',(id,detail)=>{
+    const b=options.find(row=>row.id===id)!;
+    const safe=buildGuideCase(b.key,id,confirm(b.checks),adult);
+    expect(safe.missing).toEqual([]);
+    expect(project(safe).some(a=>a.detail.includes(detail))).toBe(true);
+    expect(safe.lines).toEqual([]);
+    expectHeld(buildGuideCase(b.key,id,{},adult));
+  });
   it.each(['peptic','catheter','open'])('HDA/N1 · proyección de %s',id=>{
     const branch=options.find(b=>b.id===id)!;
     const p=buildGuideCase(branch.key,id,confirm(branch.checks),adult);
@@ -130,6 +143,15 @@ describe('HDA · selección explícita por contexto',()=>{
     const branch=options.find(b=>b.id==='variceal')!;
     const considered=Object.fromEntries(['terlipressin','octreotide','somatostatin'].map(id=>[id,'Contraindicación presente']));
     expectHeld(buildGuideCase(branch.key,branch.id,confirm(branch.checks),adult,undefined,{considered}));
+  });
+  it.each(['false','true',1])('D2 · no acepta confirmaciones de tipo incorrecto (%s)',raw=>{
+    const b=options.find(row=>row.id==='variceal')!;
+    const confirmed=raw as unknown as boolean;
+    for(const selection of [{option:'octreotide',confirmed},{focus:'gastric',focusConfirmed:confirmed}]){
+      const plan=buildGuideCase(b.key,b.id,confirm(b.checks),adult,undefined,selection);
+      expect(plan.missing.length).toBeGreaterThan(0);
+      expect(plan.actions.some(a=>a.id.endsWith('-option')||a.id.endsWith('-focus'))).toBe(false);
+    }
   });
   it.each(['esophageal','gastric'])('D2 · %s solo admite la confirmación propia del foco',focus=>{
     const build=(selection:Parameters<typeof buildGuideCase>[5],id='variceal')=>buildGuideCase(

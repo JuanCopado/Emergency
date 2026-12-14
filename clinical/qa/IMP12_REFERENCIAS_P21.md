@@ -45,3 +45,15 @@ Los seis cuadros siguen pendientes. Las traducciones nuevas al español conserva
 El [acta de Gemini](https://docs.google.com/document/d/1VIogMOtWfMYBoY2-ImF1YbU_OVy-Eb36cMzMqJh7e-Q/edit) atribuye a Juan «si a las 3» a las 09:01 de Bogotá. El [dossier, sección 7](https://docs.google.com/document/d/1z1qh3XnbfIVlf4tHtA388_5DOKPTm7zYb9Wp5ZdINs8/edit) planteaba alternativas para IMP12-HDA-01 y 02 y una pregunta abierta para IMP12-SNC-01. Se conserva el acta. Sin el intercambio original, no se infiere de la respuesta abreviada una preferencia individual de fármaco ni una orden de tratamiento. El cambio de referencia es independiente de esos valores predeterminados.
 
 Pruebas locales en Windows sobre el cambio de aplicación frente a 870b38d4. Vitest 337/337 en guideLanguage, GuideEpisode, guideReference, guideCase y GuidePlanLink. Se verifica la proyección documental y la retirada al editar. OpenCode ejecutó Chrome sobre la guía de SNC y el enlace a la referencia en ES/PT/EN, con 390 px en PT y 1280 px en ES/EN. Se buscaron el término local de inmunodepresión y C.4 en ambos destinos. No acredita traducción integral ni inspección de PDF, DOCX o impresión del nuevo candidato. Pendiente auditoría independiente.
+
+## IMP-12 · 14/12/2026 · control por rama tras 4bcaad4b
+
+Se conservan D1 de PR272 y las guardas D2/L1 de 4bcaad4b. La confirmación de fármaco, como la del foco, requiere el booleano verdadero. Sin selección automática. Las propuestas se limitan a simulación en adulto no gestante y siguen parciales.
+
+- Potasio con toxicidad eléctrica. UKKA 2026 §17.1.2 y §17.2, pp. 15 y 113 del PDF enlazado arriba. La vigilancia de glucemia es condicional al tratamiento con insulina y glucosa. Los tiempos de potasio corresponden a hiperpotasemia moderada o grave tratada.
+- Emergencia hipertensiva. Control de perfusión previo a titulación según el canon cardiovascular, sección hypertensive-emergencies. No se calcula la velocidad.
+- Meningitis con punción diferida. [OMS 2025, recomendaciones de diagnóstico y B.2.2](https://www.ncbi.nlm.nih.gov/books/NBK614844/). Reevaluación de seguridad tras estabilizar, sin retrasar la terapia.
+- HDA. ESGE 2026, recomendaciones sobre H. pylori, p. 21 del PDF y Baveno VII §6.20. Seguimiento de erradicación en úlcera y destino de la hemorragia varicosa aguda separados.
+- Taponamiento y neumotórax. Recuperación de las condiciones de estudio del líquido y soporte transitorio de los módulos cardiac-tamponade-pericardial-emergency y tension-pneumothorax. No se infiere realización ni se amplía a otros perfiles.
+
+CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
