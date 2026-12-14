@@ -2,7 +2,7 @@
   "schema": "emergency-synthetic-provenance-consumer-v1",
   "task_id": "F4-RAG-FHIR-HL7-PACS-AGENTES-G05",
   "consumer": "offline-synthetic-provenance-cli",
-  "source_commit": "32e8e52b135433fa3d078adb5080c23ca99e6209",
+  "source_commit": "873220bea7daad19a024971f2e4f4fcde14068bf",
   "synthetic_only": true,
   "allowed_metadata_fields": [
     "source_id", "title", "organization", "source_type", "url", "persistent_id",
