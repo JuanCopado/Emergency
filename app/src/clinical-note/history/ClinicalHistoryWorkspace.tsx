@@ -187,7 +187,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
       <p className="mt-1 text-xs text-muted">{copy.local} {history.release.clinical} · {history.release.release}</p>
       <label htmlFor={inputId} className="sr-only">{copy.placeholder}</label>
       <textarea id={inputId} data-testid="hc-input" className="input mt-3 min-h-[12rem] w-full font-mono text-sm" placeholder={copy.placeholder} value={draft} onChange={event => setDraft(event.target.value)} />
-      {hasIdentifier?.(draft) && <p className="mt-1 text-sm text-warning" role="status">{copy.identifier}</p>}
+      {hasIdentifier?.(draft) && <p className="mt-1 text-sm text-warn" role="status">{copy.identifier}</p>}
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <button className="btn-primary" data-testid="hc-add" disabled={!draft.trim()} onClick={add}>{copy.add}</button>
         {reconOpen > 0 && <a href="#hc-recon" className="text-sm font-semibold text-danger underline" data-testid="hc-recon-jump">{copy.reconJump(reconOpen)}</a>}
@@ -264,7 +264,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
             </ol>
           )}
           {history.conflicts.length > 0 && (
-            <div className="mt-3 rounded border border-warning p-2" role="alert" data-testid="hc-conflicts">
+            <div className="mt-3 rounded border border-warn p-2" role="alert" data-testid="hc-conflicts">
               <h4 className="text-sm font-semibold">{labels.conflicts}</h4>
               <ul className="ml-4 list-disc text-sm">{history.conflicts.map((conflict, index) => <li key={index}>{labels.conflict(conflict)}</li>)}</ul>
             </div>
@@ -278,7 +278,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
             <h3 className="font-semibold">{copy.finalDoc}</h3>
             <button className="btn-ghost" data-testid="hc-regenerate" disabled={!state.docs.length} onClick={regenerate}>{copy.regenerate}</button>
           </div>
-          {staleFinal.length > 0 && <p className="mt-1 text-sm text-warning" role="status" data-testid="hc-stale">{copy.staleFinal(names(staleFinal))}</p>}
+          {staleFinal.length > 0 && <p className="mt-1 text-sm text-warn" role="status" data-testid="hc-stale">{copy.staleFinal(names(staleFinal))}</p>}
           <textarea data-testid="hc-final" aria-label={copy.finalDoc} className="input mt-2 min-h-[28rem] w-full font-mono text-xs" value={docText}
             onChange={event => { if (!finalSeed) setFinalSeed({ version: history.version, hashes: history.sectionHashes }); setFinalText(event.target.value); }} />
           <label className="mt-2 flex items-center gap-2 text-sm">
@@ -288,7 +288,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
             {copy.reviewed}
           </label>
           {reconOpen > 0 && <p id={reviewBlockedId} className="text-sm font-semibold text-danger" role="alert" data-testid="hc-review-recon-blocked">{copy.reviewReconBlocked(reconOpen)} <a href="#hc-recon" className="underline">{copy.reconJump(reconOpen)}</a></p>}
-          {invalidated.length > 0 && <p className="text-sm text-warning" role="status" data-testid="hc-review-invalid">{copy.reviewInvalid(names(invalidated))}</p>}
+          {invalidated.length > 0 && <p className="text-sm text-warn" role="status" data-testid="hc-review-invalid">{copy.reviewInvalid(names(invalidated))}</p>}
           <div className="mt-2 flex flex-wrap gap-2">
             <button className="btn-ghost" data-testid="hc-export-txt" disabled={!reviewedCurrent} onClick={() => reviewedCurrent && download(`historia-clinica-${history.version}.txt`, docText, 'text/plain;charset=utf-8')}>{copy.exportTxt}</button>
             <button className="btn-ghost" data-testid="hc-export-json" disabled={!reviewedCurrent} onClick={() => reviewedCurrent && download(`historia-clinica-${history.version}.json`, JSON.stringify(toPlanInput(history, reviewedCurrent && review ? { episode, version: review.version, hash: review.hash } : null, episode), null, 2), 'application/json')}>{copy.exportJson}</button>

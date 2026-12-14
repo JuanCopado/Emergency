@@ -15,6 +15,7 @@ function enterReference(table = 'endotext-2018') {
 
 it('requires an explicit reference and displays no valid result after incomplete input', async () => {
   await mount();
+  expect(screen.getByText(/Dexametasona y betametasona difieren/)).toHaveClass('border-warn/50', 'bg-warn-bg');
   fireEvent.click(screen.getByRole('button', { name: 'Comparar' }));
   expect(screen.getByRole('alert')).toHaveTextContent('Selecciona una referencia completa');
   expect(screen.queryByRole('region', { name: 'Equivalencias aproximadas' })).toBeNull();
