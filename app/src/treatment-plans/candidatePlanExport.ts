@@ -1,3 +1,4 @@
+import {languageNotice} from './partialLanguage';
 import i18n from '../i18n';
 import {isGuideKey} from '../clinical-guides/guidePlanKeys';
 import type {Draft} from '../clinical-note/draft';
@@ -26,10 +27,12 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
   const collections=appendProposalCollections({reports:note.complementary_tests,timeline:note.timeline},sections).next;
   const partial=isGuideKey(review.condition);
   const ui=i18n.resolvedLanguage?.split('-')[0]??'en';
-  const target=ui==='es'?(note.language.split('-')[0]??'en'):ui;
+  const target=note.language.split('-')[0]??'en';
+  const notice=languageNotice[target]??languageNotice.en;
+  const local=ui!==target&&languageNotice[ui]?languageNotice[ui]:'';
   // Document label only. Keep the reviewed clinical content and its receipt intact.
   const origin=target==='es'?'Propuesta parcial original en español [es].':
-    'Original: ES | Translation: pending | Target: '+target;
+    [notice,local,'Original: ES | Translation: pending | Target: '+target].filter(Boolean).join('\n');
   const documented=partial?origin+'\n'+review.text:review.text;
   const cleanPlan=[docs.parts.plan.base,documented].filter(Boolean).join('\n\n');
   const cleanReport=[docs.parts.report.base,`${partial?'Propuesta parcial revisada':'Plan revisado'} del episodio (no acredita administración ni pauta domiciliaria):\n${documented}`].filter(Boolean).join('\n\n');
@@ -46,7 +49,7 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
   return {note:projected,selection:{label:`${partial?'Propuesta parcial revisada':'Plan conjunto revisado'} · ${review.title}`.slice(0,200),module_id:null,selection:'manual' as const},
     context:{weight_kg:patient.values.weight?Number(patient.values.weight):null,allergies_reviewed:review.medicationSafetyReviewed},
     confirmations:{individualized:true,medication_safety_reviewed:review.medicationSafetyReviewed},
-    sections:{initial_actions:partial?'Propuesta parcial en simulación. Solo las opciones seleccionadas y revisadas. No acredita administración ni prescripción.':'Plan conjunto aportado y revisado por el médico. Se reproduce íntegro en la sección de tratamientos, con fases y fuentes.',
+    sections:{initial_actions:partial?origin+'\nPropuesta parcial en simulación. Solo las opciones seleccionadas y revisadas. No acredita administración ni prescripción.':'Plan conjunto aportado y revisado por el médico. Se reproduce íntegro en la sección de tratamientos, con fases y fuentes.',
       medications:cleanPlan,monitoring:'La vigilancia y las precauciones son las indicadas en el conjunto reproducido; no se añaden instrucciones.',
       reassessment:'La reevaluación y el seguimiento constan en el conjunto reproducido; no se infiere alta.',
       disposition:'Se conserva el destino y los límites descritos en el conjunto. El plan del episodio no se convierte en tratamiento domiciliario.'}};

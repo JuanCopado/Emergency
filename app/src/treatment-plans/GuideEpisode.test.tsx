@@ -1,3 +1,4 @@
+import {languageNotice} from './partialLanguage';
 import {guideLabels} from './guideLabels';
 import {act,render,screen,fireEvent,cleanup,within} from '@testing-library/react';
 import {describe,it,expect,afterEach,beforeEach,vi} from 'vitest';
@@ -110,12 +111,21 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
   Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
   const output=candidateExportProjection(note,current,{});
   const marker=code==='es'?'Propuesta parcial original en español [es].':'Original: ES | Translation: pending';
-  for(const field of [output.sections.medications,output.note.discharge!.report]){
+  const target=note.language.split('-')[0]!;
+  for(const field of [output.sections.medications,output.note.discharge!.report,output.sections.initial_actions]){
     expect(field).toContain(marker);
-    expect(field).toContain(current.adultPlanReview!.text);
-    if(code!=='es')expect(field).toContain('Target: '+code);
-    else expect(field).not.toContain('Translation: pending');
+    if(code!=='es'){
+      expect(field).toContain('Target: '+target);
+      expect(field).toContain(languageNotice[code]);
+      if(code!==target)expect(field).not.toContain('Target: '+code);
+    }else expect(field).not.toContain('Translation: pending');
   }
+  for(const field of [output.sections.medications,output.note.discharge!.report]){
+    expect(field).toContain(current.adultPlanReview!.text);
+  }
+  const spanish=candidateExportProjection({...note,language:'es-ES'},current,{});
+  expect(spanish.sections.initial_actions).toContain('original en español [es]');
+  expect(spanish.sections.medications).not.toContain('Translation: pending');
   expect(current.workspaceFinal).toBe(original);
   fireEvent.click(screen.getByText('Modificar edad'));
   expect(episodePlanDocumentsCurrent(current)).toBe(false);
