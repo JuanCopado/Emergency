@@ -1168,7 +1168,7 @@
     "canonicalReference": {
       "moduleId": "acute-ischemic-stroke",
       "path": "clinical/modules/neurologic.md",
-      "sha256": "d5b042905e12e3f9d1b990c0112ad8eb67ab763f61e2cca67508a20dc38dfe08",
+      "sha256": "9f4cac41a44cfce63d299f686a22cfeb2789028ef8a6141c18c552e6e24246d0",
       "body": "- Activate the stroke pathway immediately; obtain noncontrast brain imaging and vascular imaging according to local capability without avoidable delay.\n- Evaluate disabling deficit, hemorrhage, large-vessel occlusion and mimics. Do not use a low NIHSS alone to dismiss a disabling presentation.\n- Verify the current thrombolytic agent, weight-based dose, time/imaging window, blood-pressure requirement and contraindications. Pursue thrombectomy assessment independently of thrombolysis eligibility.\n- Monitor airway, glucose, temperature, BP and neurologic change; admit/transfer to a stroke-capable unit.",
       "preamble": "# Neurologic modules\n\nShared gate: establish last-known-well/onset, glucose, temperature, oxygenation,\nanticoagulants, seizure activity, trauma and baseline function. Perform serial\nfocused neurologic examinations; protect the airway when needed without obscuring\ntime-critical diagnosis."
     }
