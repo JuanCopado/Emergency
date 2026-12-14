@@ -14,7 +14,7 @@ import type {Draft} from '../clinical-note/draft';
 import {candidateExportProjection} from './candidatePlanExport';
 import {episodePlanDocumentsCurrent} from './episodePlanDocuments';
 
-import {EpisodePlanInNote} from './EpisodePlanConnection';
+import {EpisodePlanExportNotice,EpisodePlanInNote} from './EpisodePlanConnection';
 import paths from '../clinical-guides/decisionPaths.json';
 let current:Draft;
 
@@ -31,6 +31,7 @@ function Episode(){
     <button onClick={()=>setDraft(d=>({...d,workspaceText:'Potasio actual 6,8 mmol/L.'}))}>Cargar valor concordante</button>
     <button onClick={()=>setDraft(d=>({...d,workspaceText:'Potasio actual 2,4 mmol/L.'}))}>Cargar discrepancia</button>
     <EpisodePlanInNote/>
+    {draft.adultPlanReview&&<div data-testid="export-notice"><EpisodePlanExportNotice pending={!episodePlanDocumentsCurrent(draft)} ready={episodePlanDocumentsCurrent(draft)}/></div>}
     <AdultTreatmentPlans/>
   </>;
 }
@@ -71,6 +72,14 @@ it('T1 · el bloque de historia distingue propuesta parcial y realización',asyn
   await i18n.changeLanguage('pt');
   expect(status.parentElement).toHaveTextContent(/parcial/i);
   expect(status.parentElement).not.toHaveTextContent(/plano completo|com doses/i);
+});
+it('T1 · exportación mantiene el alcance parcial antes y después de editar',async()=>{
+  fireEvent.click(await prepareCase('tension-pneumothorax','catheter'));
+  const notice=screen.getByTestId('export-notice');
+  expect(within(notice).getByRole('note')).toHaveTextContent(/propuesta parcial y sus fuentes/i);
+  fireEvent.click(screen.getByText('Modificar edad'));
+  expect(within(notice).getByRole('alert')).toHaveTextContent(/propuesta parcial/i);
+  expect(notice).not.toHaveTextContent(/plan completo/i);
 });
 it('K1 · historia de 2,4 frente a 6,8 en una rama grave',async()=>{
   const close=await prepareCase('potassium-emergencies','hyper-severe',true);

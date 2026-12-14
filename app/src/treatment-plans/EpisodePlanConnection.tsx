@@ -101,6 +101,23 @@ const COPY={
 type Lang='es'|'pt'|'en'|'zh';
 const pick=(code:string|undefined):Lang=>(code?.startsWith('pt')?'pt':code?.startsWith('en')?'en':code?.startsWith('zh')?'zh':'es');
 
+const partialExport={
+  es:['Revisa de nuevo la propuesta parcial antes de exportar.','La propuesta parcial y sus fuentes se incluirán tras revisar el contenido clínico y la privacidad. No acredita administración ni prescripción.'],
+  pt:['Volte a rever a proposta parcial antes de exportar.','A proposta parcial e as fontes serão incluídas após revisão clínica e de privacidade. Não comprova administração nem prescrição.'],
+  en:['Review the partial proposal again before exporting.','The partial proposal and its sources will be included after clinical and privacy review. Neither administration nor prescription is confirmed.'],
+  zh:['导出前请重新复核部分建议。','完成临床及隐私复核后，将纳入部分建议及其来源。不代表已用药或开具处方。'],
+} as const;
+
+export function EpisodePlanExportNotice({pending,ready}:{pending:boolean;ready:boolean}){
+  const {i18n}=useI18n();
+  const {draft}=useClinicalNoteDraft();
+  const id=draft.adultPlanReview?.condition;
+  const copy=id&&isGuideKey(id)?partialExport[pick(i18n.resolvedLanguage)]:undefined;
+  if(pending)return <div role="alert">{copy?.[0]??'El tratamiento vinculado cambió: vuelve a revisar y validar el plan completo antes de exportar.'}</div>;
+  if(ready)return <p role="note">{copy?.[1]??'El plan conjunto y sus fuentes se incluirán tras las comprobaciones de revisión médica y privacidad de esta versión.'}</p>;
+  return null;
+}
+
 export function EpisodePlanInNote(){
   const {i18n}=useI18n();
   const c=COPY[pick(i18n.resolvedLanguage)];

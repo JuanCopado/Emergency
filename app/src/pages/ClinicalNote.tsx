@@ -1,7 +1,8 @@
 import {structuredAllergies} from '../clinical-note/allergyStatus';
 import {createCandidateExportBridge} from '../treatment-plans/candidatePlanExport';
 import {episodePlanDocumentsCurrent} from '../treatment-plans/episodePlanDocuments';
-import {EpisodePlanInNote,EpisodePlanDocumentsStatus} from '../treatment-plans/EpisodePlanConnection';
+import {useGuideExpiry} from '../treatment-plans/guideValidity';
+import {EpisodePlanExportNotice,EpisodePlanInNote,EpisodePlanDocumentsStatus} from '../treatment-plans/EpisodePlanConnection';
 import QuickPlan from './QuickPlan';
 import type { LangCode } from '../i18n';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -407,7 +408,8 @@ function ClinicalNoteEditor(){
  const therapyCaseCurrent=therapyCaseSnapshot!==null&&therapyGeneratedContext===therapyCaseSnapshot;
  const therapyReviewValid=Boolean(therapyCaseCurrent&&hasTherapeuticReceipt(therapeuticReview)&&therapyValidatedSnapshot===therapyReviewSnapshot(buildNote()));
  const therapyRequired=Boolean(therapeuticPlan||plan.trim()||assessment?.treatment_suggestions.length);
- const linkedPlanPending=Boolean(draftSession.draft.adultPlanReview)&&!episodePlanDocumentsCurrent(draftSession.draft);
+ const linkedGuideExpired=useGuideExpiry(draftSession.draft.adultPlanReview?.condition);
+ const linkedPlanPending=Boolean(draftSession.draft.adultPlanReview)&&(linkedGuideExpired||!episodePlanDocumentsCurrent(draftSession.draft));
  const canPrepareLinkedExport=Boolean(!therapeuticPlan&&episodePlanDocumentsCurrent(draftSession.draft)&&!finalSourceChanged);
  const exportBlocked=baseExportBlocked||linkedPlanPending||(therapyRequired&&!therapyReviewValid&&!canPrepareLinkedExport);
  const linkedExportBridge=useRef(createCandidateExportBridge());
@@ -1233,8 +1235,7 @@ function ClinicalNoteEditor(){
     <div className="mt-4 grid gap-2 text-sm">
     <label className="flex items-center gap-2"><input type="checkbox" checked={privacyAck} onChange={e=>changePrivacy(e.target.checked)}/>{ui("Identificadores diretos removidos; texto livre, metadados e privacidade revistos.")}</label>
     <label className="flex items-center gap-2"><input type="checkbox" checked={clinicianReviewed} onChange={e=>{setClinicianReviewed(e.target.checked);noteRevision.current+=1;}}/>{ui("Médico reviu e valida o conteúdo clínico atual.")}</label>
-    {linkedPlanPending&&<div role="alert">El tratamiento vinculado cambió: vuelve a revisar y validar el plan completo antes de exportar.</div>}
-    {canPrepareLinkedExport&&<p role="note">El plan conjunto y sus fuentes se incluirán tras las comprobaciones de revisión médica y privacidad de esta versión.</p>}
+    <EpisodePlanExportNotice pending={linkedPlanPending} ready={canPrepareLinkedExport}/>
     {therapyRequired&&!therapyReviewValid&&!canPrepareLinkedExport&&<div role="status" className="rounded-xl border border-danger p-3 text-danger"><p>{therapyCopy.reviewNeeded}</p><button type="button" className="btn-ghost mt-2" onClick={()=>setTab('plan')}>{therapyCopy.reviewPlan}</button></div>}
     <p>{pending===0?ui("✓ Sem cartões MCDT pendentes"):ui("STOP: {{count}} MCDT pendente(s) de aceitar/editar/rejeitar.", {count:pending})}</p>
     {assessmentLanguageChanged&&<p className="text-warn">{ui("O idioma mudou; atualize o apoio diagnóstico antes de exportar.")}</p>}
