@@ -131,6 +131,22 @@ describe('HDA · selección explícita por contexto',()=>{
     const considered=Object.fromEntries(['terlipressin','octreotide','somatostatin'].map(id=>[id,'Contraindicación presente']));
     expectHeld(buildGuideCase(branch.key,branch.id,confirm(branch.checks),adult,undefined,{considered}));
   });
+  it.each(['esophageal','gastric'])('D2 · %s solo admite la confirmación propia del foco',focus=>{
+    const build=(selection:Parameters<typeof buildGuideCase>[5],id='variceal')=>buildGuideCase(
+      'upper-gi-bleeding',id,confirm(options.find(b=>b.id===id)!.checks),adult,undefined,selection);
+    expectHeld(build({option:focus,confirmed:true}));
+    expectHeld(build({option:focus,confirmed:true,focusConfirmed:true}));
+    expectHeld(build({option:focus,confirmed:true,focus,focusConfirmed:true}));
+    expectHeld(build({option:focus,confirmed:true,focus:'octreotide',focusConfirmed:true}));
+    expectHeld(build({focus,focusConfirmed:true},'peptic'));
+    const pending=build({focus,confirmed:true});
+    expect(pending.missing.length).toBeGreaterThan(0);
+    expect(pending.actions.some(a=>a.id.endsWith('-focus'))).toBe(false);
+    const valid=build({focus,focusConfirmed:true});
+    expect(valid.missing).toEqual([]);
+    expect(valid.actions.filter(a=>a.id.endsWith('-focus'))).toHaveLength(1);
+    expect(valid.actions.some(a=>a.id.endsWith('-option'))).toBe(false);
+  });
   it.each(['terlipressin','octreotide','somatostatin'])('HDA · %s y control del foco requieren revisiones independientes',option=>{
     const branch=options.find(b=>b.id==='variceal')!;
     const build=(focus:string,focusConfirmed:boolean,considered={})=>buildGuideCase(branch.key,branch.id,

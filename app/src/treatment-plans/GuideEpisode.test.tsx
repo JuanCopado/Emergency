@@ -100,6 +100,22 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
     }
   };
   checkLanguage();
+  const note=structuredClone(rawNote) as ClinicalNotePayload;
+  note.language=code==='es'?'es-ES':code==='pt'?'pt-PT':code==='zh'?'zh':'en';
+  note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+  note.evidence_refs=current.adultPlanReview!.evidenceRefs;
+  Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
+    source_metadata_checked:true,burned_in_identifiers_checked:true});
+  Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+  const output=candidateExportProjection(note,current,{});
+  const marker=code==='es'?'Propuesta parcial original en español [es].':'Original: ES | Translation: pending';
+  for(const field of [output.sections.medications,output.note.discharge!.report]){
+    expect(field).toContain(marker);
+    expect(field).toContain(current.adultPlanReview!.text);
+    if(code!=='es')expect(field).toContain('Target: '+code);
+    else expect(field).not.toContain('Translation: pending');
+  }
+  expect(current.workspaceFinal).toBe(original);
   fireEvent.click(screen.getByText('Modificar edad'));
   expect(episodePlanDocumentsCurrent(current)).toBe(false);
   expect(within(notice).getByRole('alert')).toBeVisible();

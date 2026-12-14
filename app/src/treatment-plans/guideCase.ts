@@ -248,7 +248,10 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const choice=guideChoices(branchId).find(c=>c.id===selection.option);
   const focus=branchId==='variceal'&&selection.focus?
     guideChoices(branchId).find(c=>isVaricealFocus(c.id)&&c.id===selection.focus):undefined;
-  if(selection.focus&&(!focus||(choice&&isVaricealFocus(choice.id)))){
+  if(selection.option&&isVaricealFocus(selection.option)){
+    hold('*','El control del foco requiere su propia selección y confirmación de localización.');
+  }
+  if(selection.focus&&!focus){
     hold('*','El control del foco debe corresponder a una única localización varicosa.');
   }
   for(const selected of [choice,focus]){
@@ -292,7 +295,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     }
   }
   if(focus){
-    if(!selection.focusConfirmed)hold('focus','Confirmar localización y viabilidad del control del foco.');
+    if(selection.focusConfirmed!==true)hold('focus','Confirmar localización y viabilidad del control del foco.');
     else actions.push({id:id+'-focus',title:'Propuesta parcial · '+focus.label,status:'CONDICIONAL',
       source,detail:focus.detail+'\nCriterio confirmado en simulación · '+focus.confirm});
   }
