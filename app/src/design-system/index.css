@@ -2,6 +2,7 @@
    Imported once by src/components/Layout.tsx. Without [data-ds] on <html> (theme «classic») nothing here applies. */
 @import './tokens/contract.css';
 @import './themes/minimal.css';
+@import './themes/dense.css';
 @import './components/base.css';
 @import './components/shell.css';
 @import './components/states.css';

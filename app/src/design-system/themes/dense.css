@@ -1,0 +1,46 @@
+/* Theme · Alta densidad (high information density). Token values only.
+   Neutral greys, hairlines, small radii. On wide screens with a precise pointer the whole rem scale is reduced to 87.5 %
+   (more rows and columns per screen); on touch or narrow screens sizes stay at 100 % so targets keep 44 px. */
+@media screen {
+  [data-ds='dense'] {
+    --c-bg: 243 244 246;
+    --c-surface: 255 255 255;
+    --c-surface-2: 233 236 240;
+    --c-border: 196 202 211;
+    --c-fg: 20 24 31;
+    --c-muted: 70 78 92;
+    --c-primary: 17 94 133;
+    --c-primary-fg: 255 255 255;
+    --ds-control-border: 122 130 143;
+    --ds-primary-strong: 12 73 104;
+    --ds-primary-tint: 225 238 245;
+    --ds-radius-card: 6px;
+    --ds-radius-control: 4px;
+    --ds-tracking-label: 0.06em;
+    --ds-page-max: 96rem;
+    --ds-pad-card: 0.625rem;
+    --ds-pad-cell-y: 0.25rem;
+    --ds-pad-cell-x: 0.5rem;
+    --ds-gap: 0.5rem;
+    --ds-control-h: 2.25rem;
+    --ds-icon-stroke: 1.75;
+    --ds-focus-width: 2px;
+  }
+  .dark[data-ds='dense'],
+  .dark [data-ds='dense'] {
+    --c-bg: 13 16 20;
+    --c-surface: 21 25 31;
+    --c-surface-2: 34 40 49;
+    --c-border: 62 70 83;
+    --c-fg: 238 241 245;
+    --c-muted: 176 184 196;
+    --c-primary: 112 196 235;
+    --c-primary-fg: 13 16 20;
+    --ds-control-border: 128 138 154;
+    --ds-primary-strong: 160 217 245;
+    --ds-primary-tint: 24 50 64;
+  }
+  @media (min-width: 1024px) and (pointer: fine) {
+    [data-ds='dense'] { --ds-root-font-size: 87.5%; }
+  }
+}
