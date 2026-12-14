@@ -620,6 +620,14 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
     const picker=ui.getByLabelText(/Producto, fase o técnica/);
     expect(picker).toHaveValue('');
     fireEvent.change(picker,{target:{value:pid}});
+    if(id==='tension-pneumothorax'){
+      change('Sitio anatómico previsto','Lateral izquierda');
+      fireEvent.change(picker,{target:{value:pid}});
+      expect(ui.getByLabelText(profile.check)).toBeDisabled();
+      expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+      change('Sitio anatómico previsto','Sitio simulado');
+      fireEvent.change(picker,{target:{value:pid}});
+    }
     const verify=ui.getByLabelText(profile.check);
     expect(verify).not.toBeChecked();
     expect(verify).toBeEnabled();

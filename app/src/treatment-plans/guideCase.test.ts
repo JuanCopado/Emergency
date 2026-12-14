@@ -338,6 +338,17 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     if(p.eligible)expectHeld(simulate(row,{},'','','5,9'));
     if(p.product)expectHeld(simulate(row,{kclRenal:'impaired'}));
   });
+  it.each(['catheter-rescue','open-drain'])('%s · no construir la técnica con datos pleurales incoherentes',id=>{
+    const row=cases.find(c=>c.id===id)!;
+    for(const site of ['  ','A','punto; otro','lado izquierdo','derecha e izquierda','LEFT','esquerdo','bilateral','左侧','gauche','links','sinistra','слева','左側','왼쪽','sol','kiri','يسار','बाएं']){
+      const plan=simulate(row,{site});
+      expectHeld(plan);
+      expect(plan.actions.some(a=>a.detail.includes(row.p.check))).toBe(false);
+    }
+    expectHeld(simulate(row,{device:'   '}));
+    expectHeld(simulate(row,{side:'izquierdo',site:'derecho'}));
+    expect(simulate(row,{side:'izquierdo',site:'lateral izquierda'}).missing).toEqual([]);
+  });
   it.each(['10','25','', '25 ml/min','-1'])('ClCr %s · no resolver extremos compartidos o datos inválidos',cl=>{
     for(const row of cases.filter(c=>c.id.startsWith('hikma-')))expectHeld(simulate(row,{},'71',cl));
   });

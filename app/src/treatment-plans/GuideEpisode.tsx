@@ -8,7 +8,7 @@ import {Link} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {guideReference,type GuideKey} from './guideReference';
-import {buildGuideCase,contraindicated,guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
+import {pleuralIssue,buildGuideCase,contraindicated,guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
 import {episodeActionBlocks,type EpisodePlanFacts} from './episodePlanFacts';
 import {reviewProjection} from './actionReview';
 import {usePlanContext,usePlanReview} from './usePlanReview';
@@ -242,7 +242,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
         {profile&&<>
           <RegimenDetails profile={profile}/>
           <label className="block"><input type="checkbox" checked={selection.reviewedRegimen===profile.id}
-            disabled={!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
+            disabled={id==='tension-pneumothorax'&&!!pleuralIssue(selection)||!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
             onChange={e=>write({...fields,reviewedRegimen:e.target.checked?profile.id:'',safety:false})}/> {profile.check}</label>
         </>}
       </fieldset>}
