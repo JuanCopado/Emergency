@@ -25,8 +25,9 @@ const potassiumUrgency='Valorar ABCDE, perfusión, síntomas, pérdidas y diures
 const pressureReview='He confirmado la medición de presión y evaluado la afectación neurológica, cardiaca, aórtica, renal y retiniana.';
 const infectionReview='He revisado inmunidad, alergias, función renal y resistencias locales para la cobertura empírica.';
 const infectionInitial='Evaluar vía aérea, perfusión, convulsiones y aislamiento. Obtener hemocultivos sin retrasar el tratamiento. Diferenciar infección bacteriana, encefalitis, absceso y causas vasculares o metabólicas.';
-const infectionDestination='Ingreso hospitalario y seguimiento de secuelas neurológicas y auditivas. Coordinar con infecciosas y activar cuidados críticos ante deterioro de conciencia, crisis o shock.';
-const bacterialStep='Iniciar antibióticos empíricos sin demora según el protocolo aplicable. Valorar dexametasona antes o junto a la primera dosis si está indicada. Considerar cobertura adicional de Listeria según factores de riesgo y protocolo, sin umbral automático. Reevaluar cobertura neumocócica según resistencia local.';
+const infectionDestination='Ingreso hospitalario. Coordinar con infecciosas y activar cuidados críticos ante deterioro de conciencia, crisis o shock.';
+const meningitisDestination=infectionDestination+' En meningitis, evaluar secuelas neurológicas y auditivas y organizar seguimiento (OMS 2025, sección C, incluida C.4).';
+const bacterialStep='Iniciar antibióticos empíricos sin demora según el protocolo aplicable. Valorar dexametasona antes o junto a la primera dosis si está indicada. Revisar alergias a betalactámicos. Ante una reacción previa potencialmente mortal a un betalactámico, evitar esta clase y consultar de inmediato la alternativa del protocolo. Considerar cobertura adicional de Listeria según factores de riesgo y protocolo, sin umbral automático (OMS 2025, B.2.2). Reevaluar cobertura neumocócica según resistencia local.';
 const bleedInitial='Valorar protección de la vía aérea ante hematemesis activa o alteración de conciencia. Revisar perfusión, pérdidas, antitrombóticos y comorbilidad. Obtener accesos venosos, hemograma seriado y pruebas de compatibilidad. La hematoquecia con shock puede tener origen alto. Activar soporte de hemorragia mayor si procede.';
 const tamponadeInitial='Activar cardiología y cirugía cardiaca. Valorar perfusión y realizar ecografía cardiaca inmediata sin interrumpir la reanimación. Correlacionar distribución del derrame, colapso derecho y congestión venosa. Excluir otras causas de shock. La PA conservada no lo descarta.';
 const tamponadeMonitor='Tras el drenaje, reevaluar presión, perfusión, conciencia y ecografía. Si persiste shock, buscar reacumulación, coágulos, sangrado o disfunción ventricular.';
@@ -108,14 +109,14 @@ const branches:Record<GuideKey,Branch[]>={
       initial:infectionInitial,
       steps:[['Muestras','Obtener líquido cefalorraquídeo si continúa siendo seguro y no retrasa el tratamiento.'],['Cobertura bacteriana',bacterialStep]],
       monitor:'Vigilar conciencia, crisis y perfusión. Revisar celularidad, glucosa, proteínas, Gram, cultivo y pruebas moleculares del LCR. Ajustar cobertura al resultado.',
-      destination:infectionDestination,warning:'Si la punción deja de ser segura, diferirla sin retrasar los antimicrobianos.',
+      destination:meningitisDestination,warning:'Si la punción deja de ser segura, diferirla sin retrasar los antimicrobianos.',
     },
     {
       id:'bacterial-defer',label:'Meningitis bacteriana con punción diferida',
       checks:[infectionReview,'He confirmado sospecha bacteriana y que la punción es insegura o demoraría el tratamiento.'],
       initial:infectionInitial,steps:[['Cobertura bacteriana',bacterialStep]],
       monitor:'Reevaluar conciencia, crisis, perfusión y seguridad de la punción después de estabilizar. Adaptar cobertura a microbiología.',
-      destination:infectionDestination,warning:'No esperar a la TC ni a la punción para tratar. Valorar indicaciones específicas de neuroimagen.',
+      destination:meningitisDestination,warning:'No esperar a la TC ni a la punción para tratar. Valorar indicaciones específicas de neuroimagen.',
     },
     {
       id:'hsv',label:'Sospecha de encefalitis herpética',primary:'c4a25c83a19d11',
@@ -123,7 +124,7 @@ const branches:Record<GuideKey,Branch[]>={
         'He comprobado alergias, función renal, ajuste, hidratación y compatibilidad del aciclovir IV.'],
       initial:infectionInitial,
       steps:[['Cobertura antiviral','Iniciar aciclovir IV empírico sin esperar la confirmación etiológica.'],
-        ['Seguridad renal','Verificar ajuste por función renal y mantener hidratación adecuada durante la perfusión.','df183fdac2172b']],
+        ['Seguridad renal','Referencia española de seguridad, sin selección de producto. Verificar ficha local, ajuste por función renal e hidratación adecuada durante la perfusión.','df183fdac2172b']],
       monitor:'Vigilar conciencia, crisis, función renal y diuresis. Revisar microbiología y la indicación de continuar el antiviral.',
       destination:infectionDestination,warning:'No confundir encefalitis con estado poscrítico o alteración metabólica. El antiviral no sustituye la cobertura antibacteriana cuando también se sospecha meningitis bacteriana.',
     },

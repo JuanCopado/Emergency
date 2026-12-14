@@ -1,4 +1,4 @@
-14/12/2026 Bogotá · [Evaluación de PR267 · IMP-12](qa/IMP12_REFERENCIAS_P21.md). Propuestas parciales de adulto, revisión manual y bloqueo al vencer las fuentes. Sin cambio de vigencias ni aceptaciones. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+14/12/2026 Bogotá · [Evaluación de PR267 · IMP-12](qa/IMP12_REFERENCIAS_P21.md). Cotejo R1–R4 de taponamiento y SNC. Propuestas parciales de adulto, revisión manual y bloqueo al vencer las fuentes. Sin cambio de vigencias ni aceptaciones. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 13/12/2026 Bogotá · [IMP-12 · PR267](qa/IMP12_REFERENCIAS_P21.md) en evaluación aislada. Consulta de seis guías y 15 ramas, texto de episodio bajo revisión y sin orden farmacológica automática. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 

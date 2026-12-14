@@ -16,7 +16,7 @@ const bridge:Choice={
   id:'volume',label:'Expansión limitada como puente',source:'9525d2f8dec99e',
   confirm:'He confirmado hipotensión con hipovolemia, sin congestión pulmonar, mientras se prepara el drenaje.',
   detail:'Reevaluar perfusión y congestión tras cada aporte. Evitar sobrecarga, diuréticos y nitratos. El soporte no sustituye ni retrasa el drenaje.',
-  line:{name:'Cloruro sódico al 0,9%',dose:'250 mL',route:'IV',timing:'Un aporte como puente, sin repetición automática.',
+  line:{name:'Cristaloide isotónico',dose:'250 mL',route:'IV',timing:'Un aporte como puente, sin repetición automática.',
     administration:'Verificar la solución isotónica y el acceso. Reevaluar de inmediato PA, perfusión y congestión.',
     condition:'Solo en hipotensión con hipovolemia sin congestión. Interrumpir ante deterioro.'},
 };
@@ -87,7 +87,7 @@ const options:Record<string,Choice[]>={
   'bacterial-lp':bacterial,'bacterial-defer':bacterial,
   hsv:[{id:'renal',label:'Vigilancia del antiviral IV',source:'df183fdac2172b',
     confirm:'He revisado aclaramiento renal, diálisis, peso aplicable, alergia a aciclovir o valaciclovir, litio y nefrotóxicos.',
-    detail:'Asegurar hidratación, evitar bolo IV y revisar preparación con farmacia. Controlar diuresis, función renal y cambios neurológicos. Conciliar pauta y duración con infecciosas.'}],
+    detail:'Referencia española de seguridad. Verificar ficha y producto locales antes de aplicar. Asegurar hidratación, evitar bolo IV y revisar preparación con farmacia. Controlar diuresis, función renal y cambios neurológicos. Conciliar pauta y duración con infecciosas.'}],
   peptic:[
     {id:'high-risk',label:'Úlcera con estigmas de alto riesgo',confirm:'He confirmado el hallazgo endoscópico y la hemostasia con digestivo.',
       detail:'Tras hemostasia, discutir IBP intensivo continuo o intermitente según evidencia y protocolo. Sin elección predeterminada. Vigilar resangrado y planificar control de H. pylori.'},

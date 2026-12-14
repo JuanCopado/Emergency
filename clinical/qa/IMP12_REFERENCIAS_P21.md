@@ -25,6 +25,15 @@ Se conserva el [corte previo de Claude](https://docs.google.com/document/d/1nujY
 - Taponamiento. [ESC, aspectos prácticos](https://www.escardio.org/communities/councils/cardiology-practice/scientific-documents-and-publications/ejournal/volume-15/Pericardiocentesis-in-cardiac-tamponade-indications-and-practical-aspects), soporte transitorio ante hipotensión e hipovolemia. Se conserva el límite inferior del canon. Sin incorporar puntuación ni atribuir una lectura completa de ESC 2025 §11.8.3.
 - Neumotórax. [ERC 2025](https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf) y módulo canónico de neumotórax a tensión. Lado, sitio y material previstos se documentan únicamente si se declaran. Las fichas YELLOW siguen en consulta. La revisión no acredita una intervención realizada.
 
+## Cotejo de las reservas de Claude · 14/12/2026
+
+[Dictamen sobre 1d653e45](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7701756315). El cambio conserva los identificadores, URL y vigencias existentes.
+
+- R1. [Canon cardiovascular, taponamiento](../modules/cardiovascular.md#L172). Se conserva la clase de solución que documenta el módulo, sin imponer una formulación concreta. Sin cambios de cantidad ni repetición.
+- R2. La referencia de seguridad renal [AEMPS 81361](https://cima.aemps.es/cima/dochtml/ft/81361/FT_81361.html) se identifica como española en el catálogo, incluidas las citas impresas y resueltas por servidor. La consulta del producto sigue exigiendo elegir país. No se deduce la jurisdicción del episodio.
+- R3. [AEMPS 62637 §4.3](https://cima.aemps.es/cima/dochtml/ft/62637/FichaTecnica_62637.html). La prohibición IV se refiere a la solución de ceftriaxona que contiene lidocaína. Se sitúa en contraindicaciones. La advertencia de clase en la rama bacteriana remite a la OMS, sin elegir un antibiótico.
+- R4. [OMS 2025, recomendaciones sobre meningitis](https://www.ncbi.nlm.nih.gov/books/NBK614844/), B.2.2 para alergia grave a betalactámicos y cobertura según riesgo de Listeria, sección C y C.4 para secuelas y seguimiento auditivo. Se limita ese seguimiento a meningitis y se mantiene IMP12-SNC-01 bloqueada. No se extrapola una pauta de meningitis a encefalitis aislada.
+
 ## Límites
 
 Los seis cuadros siguen pendientes. Las traducciones nuevas al español conservan las anclas del texto canónico y requieren revisión humana. En los demás idiomas rige la disponibilidad real del catálogo. El documento individual conserva la selección revisada y sus fuentes. No certifica administración. Quedan pendientes la adecuación por producto, protocolo, población y jurisdicción, la validación de las alternativas, los procedimientos y los recorridos lingüísticos no ensayados. Sin actualización de fechas de revisión global ni firma médica.

@@ -17,8 +17,8 @@ const products = {
     indication:'Meningitis bacteriana en adultos de al menos 50 kg. El intervalo de ficha no selecciona la dosis empírica. Consultar el protocolo meníngeo, la cobertura adicional y las resistencias antes de elegir.',
     regimen:'La ficha recoge 2–4 g al día en una administración. Por encima de 2 g diarios contempla repartir el total cada 12 horas. No duplicar la dosis diaria. Ajustar duración y cobertura al microorganismo y a la evolución.',
     preparation:'Para este vial de 2 g, reconstituir con 10 mL de cloruro sódico al 0,9% y transferir de inmediato al recipiente de perfusión hasta un volumen total de 50 mL con diluyente compatible sin calcio. Perfusión IV de al menos 30 minutos.',
-    contra:'Hipersensibilidad a ceftriaxona o a cualquier otra cefalosporina, o antecedente de hipersensibilidad grave a otro antibacteriano betalactámico. Ficha 62637, apartado 4.3.',
-    limits:'Nunca usar lidocaína por vía IV. Evitar diluyentes con calcio, mezclas y administración simultánea con soluciones IV de calcio.',
+    contra:'Hipersensibilidad a ceftriaxona o a cualquier otra cefalosporina, o antecedente de hipersensibilidad grave a otro antibacteriano betalactámico. No administrar por vía IV una solución de ceftriaxona que contenga lidocaína. Ficha 62637, apartado 4.3.',
+    limits:'Evitar diluyentes con calcio, mezclas y administración simultánea con soluciones IV de calcio.',
     monitor:'Con aclaramiento de creatinina inferior a 10 mL/min, la ficha limita el total a 2 g al día. Si entra en conflicto con la cobertura requerida, resolver con el equipo especialista. Vigilar eficacia y tolerancia, especialmente si coexisten insuficiencia hepática y renal graves. No añadir una dosis suplementaria tras diálisis.',
     sources:[['AEMPS · Ceftriaxona Normon 2 g · 4.2–4.4 y 6.6','https://cima.aemps.es/cima/dochtml/ft/62637/FichaTecnica_62637.html']],
   },{

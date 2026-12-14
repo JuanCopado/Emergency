@@ -21,6 +21,30 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     expect(ref.querySelector('[data-product-references]')).toBeNull();
     expect(ref).toHaveTextContent(/no sustituy[e]+ la ficha del país/i);
   });
+  it('R1 · el soporte de ambas alternativas no impone una solución concreta',async()=>{
+    await i18n.changeLanguage('es');
+    render(<MemoryRouter><GuidePlans episode={clear} requested="cardiac-tamponade-pericardial-emergency"/></MemoryRouter>);
+    const support=document.querySelectorAll('[data-option-ref="volume"]');
+    expect(support).toHaveLength(2);
+    for(const item of support){
+      expect(item).toHaveTextContent('Cristaloide isotónico · 250 mL');
+      expect(item).not.toHaveTextContent('Cloruro sódico');
+    }
+  });
+  it('R2–R4 · ámbito de la cita y guardas sin país',async()=>{
+    await i18n.changeLanguage('es');
+    render(<MemoryRouter><GuidePlans episode={clear} requested="cns-infection"/></MemoryRouter>);
+    const ref=screen.getByTestId('reference-plan-document');
+    expect(ref.querySelector('[data-product-references]')).toBeNull();
+    expect(ref.querySelector('[data-option-ref="renal"]')).toHaveTextContent('España · AEMPS');
+    for(const id of ['bacterial-lp','bacterial-defer']){
+      const branch=ref.querySelector('[data-alternative="'+id+'"]');
+      expect(branch).toHaveTextContent('OMS 2025, B.2.2');
+      expect(branch).toHaveTextContent('betalactámicos');
+      expect(branch).toHaveTextContent('OMS 2025, sección C');
+    }
+    expect(ref.querySelector('[data-alternative="hsv"]')).not.toHaveTextContent('auditivas');
+  });
   it('C1 · distingue las dos contraindicaciones de la ficha 62637',async()=>{
     await i18n.changeLanguage('es');
     render(<MemoryRouter><GuidePlans episode={clear} requested="cns-infection"/></MemoryRouter>);
@@ -28,6 +52,7 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     const selector=within(ref).queryByLabelText('País de la ficha');
     if(selector)fireEvent.change(selector,{target:{value:'ES'}});
     const card=ref.querySelector('[data-product-references] article');
+    expect(card?.querySelector('strong')?.parentElement).toHaveTextContent('lidocaína');
     expect(card).toHaveTextContent(/Contraindicaciones.*cualquier.*cefalosporina.*grave.*betalactámico/i);
   });
   it('H1 · núcleo y discrepancia de producto visibles e imprimibles',async()=>{
