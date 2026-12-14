@@ -180,8 +180,8 @@ describe('IMP-12 · circuito sintético',()=>{
     for(const key of ['plan','note','report'])expect(screen.getByTestId(key)).not.toHaveTextContent('IMP-12');
     expect(screen.getByLabelText('Rama clínica')).toHaveValue('');
   },15000);
-  it.each(guideKeys.flatMap(id=>guideBranches(id).map(branch=>({id,branch}))))(
-    '$id / $branch.id · revisión, privacidad y coherencia del documento exportable',async({id,branch})=>{
+  const cases=guideKeys.flatMap(id=>guideBranches(id).map(branch=>({id,branch})));
+  async function reviewedBranch({id,branch}:typeof cases[number]){
       mount(id);
       if(branch.id==='hyper-severe')fireEvent.click(screen.getByText('Cargar valor concordante'));
       const ui=await enter();
@@ -211,6 +211,36 @@ describe('IMP-12 · circuito sintético',()=>{
       Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
         source_metadata_checked:true,burned_in_identifiers_checked:true});
       Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+      return {ui,select,k,receipt,note};
+  }
+  it.each(cases)('$id / $branch.id · cambiar de interfaz conserva la nota y permite invalidar por edad',async scenario=>{
+    const {note,receipt}=await reviewedBranch(scenario);
+    const original=current.workspaceFinal;
+    const expected=new Map<ClinicalNotePayload['language'],ReturnType<typeof candidateExportProjection>>();
+    for(const language of ['es-ES','pt-PT','zh','en'] as const){
+      expected.set(language,candidateExportProjection({...note,language},current,{}));
+    }
+    for(const {code} of LANGUAGES){
+      await act(async()=>{await i18n.changeLanguage(code);});
+      expect(i18n.resolvedLanguage).toBe(code);
+      expect(episodePlanDocumentsCurrent(current)).toBe(true);
+      expect(current.workspaceFinal).toBe(original);
+      for(const [language,baseline] of expected){
+        const result=candidateExportProjection({...note,language},current,{});
+        expect(result).toEqual(baseline);
+        expect(result.sections.medications).toContain(receipt.text);
+        expect(result.note.discharge!.report).toContain(receipt.text);
+      }
+    }
+    fireEvent.click(screen.getByText('Modificar edad'));
+    expect(episodePlanDocumentsCurrent(current)).toBe(false);
+    for(const language of expected.keys()){
+      expect(()=>candidateExportProjection({...note,language},current,{})).toThrow(/revisión/);
+    }
+  },20000);
+  it.each(cases)(
+    '$id / $branch.id · revisión, privacidad y coherencia del documento exportable',async({id,branch})=>{
+      const {ui,select,k,receipt,note}=await reviewedBranch({id,branch});
       const projection=candidateExportProjection(note,current,{});
       expect(projection.sections.medications).toContain(receipt.text);
       expect(projection.note.discharge!.report).toContain(receipt.text);
