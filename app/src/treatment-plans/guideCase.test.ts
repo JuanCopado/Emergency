@@ -1,4 +1,4 @@
-import {regimens} from './guideRegimens';
+import {additionalCoverage,regimens} from './guideRegimens';
 import type {Selection} from './guideInterventions';
 import {getCanonicalGuide} from '../clinical-guides/canonical';
 import {describe,expect,it} from 'vitest';
@@ -416,7 +416,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{regimen:'trandate-infusion',reviewedRegimen:'trandate-infusion'}));
     expect(simulate(cases.find(c=>c.id==='aorta-esmolol')!).lines).toEqual([]);
   });
-  it.each(['Augmentin','Augmentine 875','Clamoxyl','Zinnat','imipenem','cefuroxima','cefazolina','ceftazidima','cefepima','cephalexin','PNC','P.N.C.','P. N. C.','p-n-c','Alergia P N C','P\u00b7N\u00b7C','P.N.C. (anafilaxia)'])(
+  it.each(['Augmentin','Augmentine 875','Clamoxyl','Zinnat','imipenem','cefuroxima','cefazolina','ceftazidima','cefepima','cephalexin','cefalexina','cefalotina','cefalosporinas','P.N.C. reacción','PNC.R.','p.n.c.r. y P.N.C.','cefalalgia y cefuroxima','PNC','P.N.C.','P. N. C.','p-n-c','Alergia P N C','P\u00b7N\u00b7C','P.N.C. (anafilaxia)'])(
     'S-1 · retiene base y cobertura adicional ante %s',allergy=>{
       for(const row of cases.filter(c=>c.id==='normon-meningitis')){
         for(const selection of [{},{listeria:true,ampBase:'12',ampCount:'4'}]){
@@ -426,9 +426,20 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
         }
       }
     });
-  it.each(['Látex','PNCextra','P.N.Cextra','P. N. control','Plan P / N / C','Doxiciclina · cefalea'])('S-1 · sin bloqueo de clase por %s',allergy=>{
+  it.each(['Látex','PNCextra','P.N.Cextra','P. N. control','Plan P / N / C','Doxiciclina · cefalea','cefalalgia','cefaleia','Cephalgia','cefalorraquídeo','Ibuprofeno p.n.c.r.'])('S-1 · sin bloqueo de clase por %s',allergy=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;
     expect(simulate(row,{listeria:true,ampBase:'12',ampCount:'4'},'70','85','6','47',allergy).missing).toEqual([]);
+  });
+  it('O-2 · advertencia de Noridem en consulta, confirmación y propuesta solo con Listeria',()=>{
+    const option=additionalCoverage.find(p=>p.id==='listeria')!;
+    for(const row of cases.filter(c=>c.id==='normon-meningitis')){
+      const plan=simulate(row,{listeria:true,ampBase:'12',ampCount:'4'},'70','85');
+      const line=plan.lines.find(l=>l.name==='Ampicilina Noridem')!;
+      for(const field of [option.detail,option.check,line.administration]){
+        expect(field).toMatch(/mononucleosis infecciosa.*citomegalovirus.*leucemia linfática/);
+      }
+      expect(simulate(row,{},'70','85').lines.some(l=>l.administration.includes('mononucleosis'))).toBe(false);
+    }
   });
   it.each(['20','20,1','25','29.9','30'])('S-2 · límite de simulación a ClCr %s',cl=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;

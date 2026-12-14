@@ -165,15 +165,19 @@ export function needsBetaLactamReview(literal:string){
   const text=literal.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
   if(/(?:^|[^\p{L}])(?:beta|β)[\s\p{Pd}]*lact/u.test(text))return true;
   // Preserve PNC as a single review signal even when the initials are separated.
-  if(/(?:^|[^\p{L}])p[\p{Zs}.\u00b7\p{Pd}]*n[\p{Zs}.\u00b7\p{Pd}]*c(?!\p{L})/u.test(text))return true;
+  const initials=text.replace(/(?<!\p{L})p\.n\.c\.r\.(?!\p{L})/gu,' ');
+  if(/(?:^|[^\p{L}])p[\p{Zs}.\u00b7\p{Pd}]*n[\p{Zs}.\u00b7\p{Pd}]*c(?!\p{L})/u.test(initials))return true;
+  // Exclude only whole non-drug words. Cefalexina, cefalotina and co-mentions still require review.
+  const nonDrug=/^(?:cefaleas?|cefaleias?|cefalalgias?|cephalgias?|cefalorraquide[oa]s?)$/u;
   return text.split(/[^\p{L}]+/u).some(word=>word&&(
     classesOf(word).includes('penicillins')||
     /^(?:augmentine?$|clamoxyl$|zinnat$|penicil|ampicil|amoxicil|noridem|carbapen|[a-z]+penem|meropen|aztreonam|piperacil|cloxacil)/u.test(word)||
-    /^(?:cef|ceph)[a-z]/u.test(word)&&!/^cefaleas?$/u.test(word)
+    /^(?:cef|ceph)[a-z]/u.test(word)&&!nonDrug.test(word)
   ));
 }
 
-const ampAdministration='Inyección IV lenta en al menos 5–10 min o perfusión de 20–30 min. Confirmar preparación y compatibilidad con farmacia.';
+const ampPrecautions='mononucleosis infecciosa, infección por citomegalovirus o leucemia linfática';
+const ampAdministration='Inyección IV lenta en al menos 5–10 min o perfusión de 20–30 min. Confirmar preparación y compatibilidad con farmacia. Evitar Noridem en caso de '+ampPrecautions+' por mayor frecuencia de reacciones cutáneas (ficha 91126 §4.4).';
 export function noridem(facts:EpisodePlanFacts,s:Selection):{issue:string;line?:Regimen['line']}{
   const cl=numeric(facts.values.crcl);
   const grams=(v?:string)=>v&&/^\d{1,2}(?:[.,]\d{1,3})?$/u.test(v)?Math.round(numeric(v)*1000):NaN;
@@ -197,7 +201,7 @@ export function noridem(facts:EpisodePlanFacts,s:Selection):{issue:string;line?:
 }
 export const additionalCoverage:Regimen[]=[
   {id:'listeria',branches:bacterial,label:'Cobertura adicional de Listeria',source:'97cbd2d339f072',extra:'cns-infection',
-    check:'He confirmado riesgo de Listeria según OMS B.2.2, ausencia de hipersensibilidad conocida o sospechada a betalactámicos y de ictericia o insuficiencia hepática previas por ampicilina, ClCr, pauta transcrita y ausencia de conflicto con los límites de insuficiencia renal grave. No seleccionada por edad.',
+    check:'He confirmado riesgo de Listeria según OMS B.2.2, ausencia de hipersensibilidad conocida o sospechada a betalactámicos y de ictericia o insuficiencia hepática previas por ampicilina, ClCr, pauta transcrita y ausencia de conflicto con los límites de insuficiencia renal grave. He revisado la advertencia de evitar Noridem en caso de '+ampPrecautions+'. No seleccionada por edad.',
     detail:'Referencia de ficha, no sumar a la propuesta individual · Ampicilina Noridem · meningitis por Listeria en adultos · 8–16 g/día IV en 3–4 dosis. ClCr >30 mL/min sin ajuste, 20–30 dos tercios, <20 un tercio. En insuficiencia renal grave no superar 1 g cada 8 h. Con ClCr de 20 a 30 mL/min, la propuesta individual de Noridem queda retenida. En simulación se aplica también el límite de 1 g cada 8 h a todo este tramo. Dos tercios de la pauta habitual lo superan. La ficha no define la gravedad por ese intervalo. Si ClCr <10, intervalo de 12–15 h. Conciliar con farmacia ante cualquier conflicto. No reducir por mejoría clínica en meningitis (ficha 91126 §4.2). Conciliar el ajuste renal por separado. '+ampAdministration},
   {id:'resistance',branches:bacterial,label:'Cobertura adicional de neumococo resistente',source:'cns-infection',
     check:'He confirmado alta resistencia neumocócica local a penicilina o cefalosporinas de tercera generación y revisado alergias, función renal y protocolo.',
