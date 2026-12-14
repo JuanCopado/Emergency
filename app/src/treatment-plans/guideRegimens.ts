@@ -166,7 +166,7 @@ export function needsBetaLactamReview(literal:string){
   if(/(?:^|[^\p{L}])(?:beta|β)[\s\p{Pd}]*lact/u.test(text))return true;
   return text.split(/[^\p{L}]+/u).some(word=>word&&(
     classesOf(word).includes('penicillins')||
-    /^(?:pnc$|augmentine?$|clamoxyl$|penicil|ampicil|amoxicil|noridem|carbapen|meropen|aztreonam|piperacil|cloxacil)/u.test(word)||
+    /^(?:pnc$|augmentine?$|clamoxyl$|zinnat$|penicil|ampicil|amoxicil|noridem|carbapen|[a-z]+penem|meropen|aztreonam|piperacil|cloxacil)/u.test(word)||
     /^(?:cef|ceph)[a-z]/u.test(word)&&!/^cefaleas?$/u.test(word)
   ));
 }

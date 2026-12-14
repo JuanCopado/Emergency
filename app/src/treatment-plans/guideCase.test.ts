@@ -416,7 +416,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{regimen:'trandate-infusion',reviewedRegimen:'trandate-infusion'}));
     expect(simulate(cases.find(c=>c.id==='aorta-esmolol')!).lines).toEqual([]);
   });
-  it.each(['Augmentin','Augmentine 875','Clamoxyl','cefuroxima','cefazolina','ceftazidima','cefepima','cephalexin','PNC'])(
+  it.each(['Augmentin','Augmentine 875','Clamoxyl','Zinnat','imipenem','cefuroxima','cefazolina','ceftazidima','cefepima','cephalexin','PNC'])(
     'S-1 · retiene base y cobertura adicional ante %s',allergy=>{
       for(const row of cases.filter(c=>c.id==='normon-meningitis')){
         for(const selection of [{},{listeria:true,ampBase:'12',ampCount:'4'}]){
