@@ -7,7 +7,7 @@ import { GuideProducts } from './GuideProducts';
 import { GuideReader } from '../clinical-guides/GuideReader';
 import { IvAntihypertensiveReference } from '../components/IvAntihypertensiveReference';
 import { getCanonicalGuide } from '../clinical-guides/canonical';
-import { guideAlternatives } from './guideCase';
+import { guideAlternatives,pendingScope } from './guideCase';
 import { guideReference } from './guideReference';
 import { ProtocolSteps } from '../clinical-guides/PotassiumCheckPanel';
 import copy from '../clinical-guides/potassiumCheckCopy.json';
@@ -58,8 +58,7 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
   };
   return <section className="plan-document space-y-4 [overflow-wrap:anywhere]" lang="es">
     <p className="font-semibold">Guía de consulta · Simulación en adultos no gestantes. La propuesta de episodio es parcial, no acredita tratamiento realizado ni alta.</p>
-    {id==='upper-gi-bleeding'&&<p role="note">Pendientes de decisión médica · IMP12-HDA-01 y 02. Sin selección predeterminada de IBP tras la hemostasia ni de vasoactivo.</p>}
-    {id==='cns-infection'&&<p role="note">Pendiente de decisión médica · IMP12-SNC-01. Sin pauta empírica ni umbral de edad para cobertura adicional seleccionados automáticamente.</p>}
+    <p className="border-s-4 border-warn ps-2">Límites de la propuesta · {pendingScope[id]}</p>
     {id==='potassium-emergencies'&&<p className="border-s-4 border-warn ps-2">Distinguir periparada con pulso de RCP. El apéndice 4A de UKKA diferencia la administración de cloruro durante RCP de la pauta de periparada. La propuesta no aplica la velocidad de periparada a la parada. Consultar el protocolo específico de reanimación.</p>}
     <h3 className="font-bold">Alternativas por contexto · solo consulta</h3>
     <p>Todos los recorridos están disponibles sin introducir datos. Los criterios se comprueban de nuevo al preparar un episodio.</p>

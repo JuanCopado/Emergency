@@ -199,6 +199,27 @@ export function guideBranches(key:GuideKey):readonly Option[]{
   return branches[key].map(({id,label,checks})=>({id,label,checks:[scope,...checks]}));
 }
 
+// Only reasons explicitly recorded by the reviewer belong in the episode.
+// Keep labels separate from the therapeutic instructions of the options.
+export const reviewReasons=['No corresponde al contexto actual','Precaución o contraindicación revisada',
+  'Pendiente de información adicional','Se prioriza otra alternativa','Recurso no disponible'] as const;
+
+export function otherAlternatives(key:GuideKey,branchId:string,option?:string){
+  return [
+    ...branches[key].filter(b=>b.id!==branchId).map(b=>({id:b.id,label:b.label})),
+    ...guideChoices(branchId).filter(c=>c.id!==option).map(c=>({id:c.id,label:c.label})),
+  ];
+}
+
+export const pendingScope:Record<GuideKey,string>={
+  'potassium-emergencies':'No se calcula la reposición IV total ni se individualizan ajustes renales o rescate.',
+  'hypertensive-emergencies':'Agente, titulación y límites por producto pendientes de individualización. Las fichas son solo de consulta.',
+  'cns-infection':'Pauta empírica, criterios de cobertura adicional y ajustes individuales pendientes. IMP12-SNC-01 sin resolver.',
+  'upper-gi-bleeding':'Sin pauta predeterminada de IBP ni vasoactivo. IMP12-HDA-01 e IMP12-HDA-02 sin resolver.',
+  'cardiac-tamponade-pericardial-emergency':'La propuesta no valida la técnica, el volumen de drenaje ni el soporte definitivo.',
+  'tension-pneumothorax':'Técnica y material previstos sujetos a comprobación. No acredita descompresión ni drenaje realizados.',
+};
+
 export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,episode:EpisodePlanFacts,sample?:Sample,selection:Selection={}):PlanSnapshot{
   const {hold,exclude,blocks,missing}=actionChecks();
   const branch=branches[key].find(b=>b.id===branchId);
@@ -243,6 +264,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   }));
   const lines:Array<PlanSnapshot['lines'][number]>=[];
   const initial=match?.receipt?[match.receipt,branch.initial]:[branch.initial];
+  initial.push('Criterios de selección confirmados por el revisor en simulación · '+branch.checks.join(' '));
   if(selection.option&&!choice)hold('option','Revisar la alternativa. No corresponde a esta rama.');
   if(choice){
     const issue=choiceIssue(choice,sample);
@@ -250,7 +272,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     if(!selection.confirmed)hold('option','Confirmar indicación y exclusiones de la alternativa elegida.');
     if(!issue&&selection.confirmed){
       actions.push({id:id+'-option',title:'Propuesta parcial · '+choice.label,
-        status:'CONDICIONAL',source:citation,detail:choice.detail});
+        status:'CONDICIONAL',source:citation,detail:choice.detail+'\nCriterio confirmado en simulación · '+choice.confirm});
       if(choice.line)lines.push({...choice.line,id:'guide-'+choice.id,sources:[citation]});
     }
   }
@@ -261,6 +283,18 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
       hold('procedure','Completar lado, sitio anatómico y dispositivo previstos sin identificadores ni instrucciones adicionales.');
     else initial.push('Propuesta técnica pendiente de ejecución · lado '+side+' · sitio previsto '+site!.trim()+' · material previsto '+device!.trim()+'. Confirmar de nuevo antes de intervenir.');
   }
+  const alternatives=otherAlternatives(key,branchId,selection.option);
+  const considered:string[]=[];
+  for(const [other,reason] of Object.entries(selection.considered??{})){
+    const alternative=alternatives.find(a=>a.id===other);
+    if(!alternative||!reviewReasons.some(r=>r===reason)){
+      hold('precaution','Revisar la alternativa considerada y su motivo.');
+      continue;
+    }
+    considered.push(alternative.label+' — '+reason);
+  }
+  const warnings=[branch.warning,'Alcance parcial · '+pendingScope[key]];
+  if(considered.length)warnings.push('Alternativas valoradas y NO seleccionadas por el revisor. Sin indicación de uso.\n'+considered.join('\n'));
   return {missing,blocks,actions,initial,lines,monitoring:[branch.monitor],
-    destination:[branch.destination],warnings:[branch.warning],sourceIds};
+    destination:[branch.destination],warnings,sourceIds};
 }

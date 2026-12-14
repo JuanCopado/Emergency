@@ -4,7 +4,7 @@ import {Link} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {guideReference,type GuideKey} from './guideReference';
-import {buildGuideCase,guideBranches} from './guideCase';
+import {buildGuideCase,guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
 import {episodeActionBlocks,type EpisodePlanFacts} from './episodePlanFacts';
 import {reviewProjection} from './actionReview';
 import {usePlanContext,usePlanReview} from './usePlanReview';
@@ -62,7 +62,11 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const editSample=(field:string,value:string)=>write({...sample,[field]:value,branch:selected?.id??'',revision});
   const choices=guideChoices(selected?.id??'');
   const option=choices.find(c=>c.id===fields.option);
-  const selection={option:String(fields.option??''),confirmed:fields.optionReviewed===true,
+  const alternatives=selected?otherAlternatives(id,selected.id,option?.id):[];
+  const considered=Object.fromEntries(Object.entries(fields)
+    .filter(([field,value])=>field.startsWith('reason:')&&value!=='')
+    .map(([field,value])=>[field.slice(7),String(value)]));
+  const selection={considered,option:String(fields.option??''),confirmed:fields.optionReviewed===true,
     side:String(fields.side??''),site:String(fields.site??''),device:String(fields.device??'')};
   const reviseSelection=(field:string,value:string)=>write({...sample,branch:selected?.id??'',revision,
     option:selection.option,side:selection.side,site:selection.site,device:selection.device,[field]:value});
@@ -144,6 +148,21 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
           onChange={e=>reviseSelection('device',e.target.value)}/></label>
         <button type="button" className="btn-ghost" onClick={()=>write({branch:selected.id,revision})}>Retirar detalle técnico</button>
       </fieldset>}
+      {selected&&<>
+        <p role="note" className="border-s-4 border-warn ps-3">{pendingScope[id]}</p>
+        <details className="rounded-xl border p-3" data-considered>
+          <summary className="font-semibold cursor-pointer">Otras alternativas valoradas · {Object.keys(considered).length} documentadas</summary>
+          <p>Solo se guardan los motivos que marques. No se añaden pautas de las opciones descartadas. Cambiar de rama, muestra o intervención retira estos motivos.</p>
+          {alternatives.map(a=><fieldset key={a.id} className="my-3" data-considered-id={a.id}>
+            <legend className="font-semibold">No seleccionada · {a.label}</legend>
+            {reviewReasons.map(reason=><label className="block" key={reason}>
+              <input type="radio" name={'reason:'+a.id} checked={considered[a.id]===reason}
+                onChange={()=>write({...fields,['reason:'+a.id]:reason,safety:false})}/> {reason}
+            </label>)}
+            {considered[a.id]&&<button type="button" className="btn-ghost" onClick={()=>write({...fields,['reason:'+a.id]:'',safety:false})}>Retirar motivo</button>}
+          </fieldset>)}
+        </details>
+      </>}
       {checks.map((check,i)=><label key={check} className="block">{check}
         <select className="input" data-guide-check={i} value={answers[check]??''}
           onChange={e=>write({...fields,['check'+i]:e.target.value,safety:false})}>

@@ -10,7 +10,7 @@ export type Choice={
   source?:string;
   line?:Omit<TreatmentLine,'id'|'sources'>;
 };
-export type Selection={option?:string;confirmed?:boolean;side?:string;site?:string;device?:string};
+export type Selection={option?:string;confirmed?:boolean;side?:string;site?:string;device?:string;considered?:Record<string,string>};
 
 const bridge:Choice={
   id:'volume',label:'Expansión limitada como puente',source:'9525d2f8dec99e',

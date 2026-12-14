@@ -26,6 +26,15 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
     const text=JSON.stringify(p);
     for(const term of id==='peptic'?['24 h','metoclopramida']:['borde inferior','hiperinsuflación dinámica'])expect(text).toContain(term);
   });
+  it.each(options)('$id · nunca acepta como descarte la rama elegida ni un motivo libre',({key,id,checks})=>{
+    const other=guideBranches(key).find(b=>b.id!==id)!;
+    for(const considered of [{[id]:'Recurso no disponible'},{[other.id]:'Texto ajeno al catálogo'},{unknown:'Recurso no disponible'}]){
+      const plan=buildGuideCase(key,id,confirm(checks),adult,undefined,{considered});
+      expect(plan.missing).toContain('Revisar la alternativa considerada y su motivo.');
+      expect(plan.warnings.join(' ')).not.toContain('Texto ajeno');
+      expect(plan.warnings.join(' ')).not.toContain('NO seleccionadas');
+    }
+  });
   it('cubre las seis guías con identificadores únicos y sin rama predeterminada',()=>{
     expect(options).toHaveLength(15);
     for(const key of guideKeys){

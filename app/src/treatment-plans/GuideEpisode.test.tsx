@@ -4,7 +4,7 @@ import {MemoryRouter} from 'react-router-dom';
 import {ClinicalNoteDraftProvider,useClinicalNoteDraft} from '../clinical-note/draft';
 import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
 import {guideKeys,type GuideKey} from '../clinical-guides/guidePlanKeys';
-import {guideBranches} from './guideCase';
+import {guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
 import {guideChoices} from './guideInterventions';
 import titles from '../clinical-guides/titles.json';
 import i18n from '../i18n';
@@ -209,6 +209,10 @@ describe('IMP-12 · circuito sintético',()=>{
       change('Sitio anatómico previsto','Punto de simulación A');
       change('Material o dispositivo previsto','Equipo de simulación B');
     }
+    const discarded=otherAlternatives(id,branch.id,choice?.id)[0]!;
+    fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
+    const group=ui.getByRole('group',{name:'No seleccionada · '+discarded.label});
+    fireEvent.click(within(group).getByLabelText(reviewReasons[2]));
     for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
     fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
     for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
@@ -228,6 +232,10 @@ describe('IMP-12 · circuito sintético',()=>{
     const expected=choice?.detail??'lado derecho · sitio previsto Punto de simulación A · material previsto Equipo de simulación B';
     for(const doc of [current.workspaceFinal,current.discharge.report,projection.sections.medications,projection.note.discharge!.report]){
       expect(doc).toContain(expected);
+      expect(doc).toContain(discarded.label+' — '+reviewReasons[2]);
+      expect(doc).toContain(pendingScope[id]);
+      expect(doc).toContain('Criterios de selección confirmados');
+      expect(doc).not.toContain(reviewReasons[3]);
       if(choice?.line)expect(doc).toContain(choice.line.dose);
       for(const other of guideChoices(branch.id))if(other!==choice)expect(doc).not.toContain(other.detail);
     }
@@ -237,6 +245,28 @@ describe('IMP-12 · circuito sintético',()=>{
     expect(current.workspaceFinal).not.toContain(expected);
     expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
   },15000);
+  it.each(guideKeys)('%s · retirar y volver a indicar un motivo no recupera una revisión',async id=>{
+    const [first,second]=guideBranches(id);
+    const close=await prepareCase(id,first!.id);
+    expect(close).toBeEnabled();
+    const ui=within(screen.getByTestId('guide-case-form'));
+    fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
+    const group=ui.getByRole('group',{name:'No seleccionada · '+second!.label});
+    fireEvent.click(within(group).getByLabelText(reviewReasons[3]));
+    expect(close).toBeDisabled();
+    fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
+    for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
+    fireEvent.click(close);
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    expect(current.workspaceFinal).toContain(reviewReasons[3]);
+    fireEvent.click(within(group).getByText('Retirar motivo'));
+    expect(current.workspaceFinal).not.toContain(reviewReasons[3]);
+    fireEvent.click(within(group).getByLabelText(reviewReasons[3]));
+    expect(episodePlanDocumentsCurrent(current)).toBe(false);
+    expect(close).toBeDisabled();
+    fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:second!.id}});
+    expect(ui.getByText(/Otras alternativas valoradas/)).toHaveTextContent('0 documentadas');
+  });
   it('no admite la indicación técnica con material incompleto',async()=>{
     mount('tension-pneumothorax');
     const ui=await enter();
