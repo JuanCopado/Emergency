@@ -158,8 +158,8 @@ describe('design system · legibility of text and alerts under every theme (WCAG
     ['--ds-control-border', '--c-surface', 3], ['--ds-control-border', '--c-bg', 3], ['--ds-focus-color', '--c-bg', 3],
     // Fixed safety colours against the surfaces of each theme
     ['--c-danger', '--c-surface', 4.5], ['--c-danger', '--c-surface-2', 4.5], ['--c-danger', '--c-bg', 4.5],
-    // «ok» is placed on surface or page by the recipes, never on surface-2 (4.43:1 with the classic palette itself)
-    ['--c-ok', '--c-surface', 4.5], ['--c-ok', '--c-bg', 4.5],
+    // «ok» text on surface, page and surface-2 (Work #177: 4.430041 classic / 4.447853 minimal / 4.232487 dense, light).
+    ['--c-ok', '--c-surface', 4.5], ['--c-ok', '--c-bg', 4.5], ['--c-ok', '--c-surface-2', 4.5],
     ['--c-warn', '--c-warn-bg', 4.5], ['--c-warn', '--c-surface', 4.5],
   ];
   for (const id of managed) {
@@ -167,7 +167,7 @@ describe('design system · legibility of text and alerts under every theme (WCAG
       it(`${id} · ${mode}`, () => {
         const set = tokens(id, mode);
         const failures = pairs
-          .map(([fg, bg, min]) => ({ pair: `${fg} on ${bg}`, value: Math.round(ratio(rgb(set, fg), rgb(set, bg)) * 100) / 100, min }))
+          .map(([fg, bg, min]) => ({ pair: `${fg} on ${bg}`, value: ratio(rgb(set, fg), rgb(set, bg)), min }))
           .filter((item) => item.value < item.min);
         expect(failures).toEqual([]);
       });

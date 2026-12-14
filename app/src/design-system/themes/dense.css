@@ -5,7 +5,7 @@
   [data-ds='dense'] {
     --c-bg: 243 244 246;
     --c-surface: 255 255 255;
-    --c-surface-2: 233 236 240;
+    --c-surface-2: 241 244 247;  /* ok on it 4.544 (was 4.232, Work #177) */
     --c-border: 196 202 211;
     --c-fg: 20 24 31;
     --c-muted: 70 78 92;

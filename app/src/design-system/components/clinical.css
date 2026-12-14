@@ -1,0 +1,86 @@
+/* Design system · clinical content recipes: procedures, algorithms (guide sheet and decision flow), therapeutic plans
+   and discharge templates. Presentation only, on the existing markup (ids, data-testid, data-applicability, aria-label):
+   nothing is hidden, collapsed, reordered or reworded. Colours come from tokens; the fixed safety colours are used,
+   never reassigned. Print is untouched (every rule is inside @media screen), so the exported document stays paper. */
+@media screen {
+  /* ---- Procedures: sticky section index for quick consultation; STOP, contraindications, confirmation, rescue ---- */
+  [data-ds] nav[aria-label='Secciones del procedimiento'] {
+    position: sticky; top: 3.5rem; z-index: 20;
+    display: flex; flex-wrap: nowrap; gap: 0.375rem; overflow-x: auto; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--ds-gap) / 2); padding: 0.5rem calc(var(--ds-gap) / 2);
+    background: rgb(var(--c-bg)); border-bottom: 1px solid rgb(var(--c-border));
+  }
+  @media (min-width: 640px) { [data-ds] nav[aria-label='Secciones del procedimiento'] { top: 4rem; } }
+  [data-ds] nav[aria-label='Secciones del procedimiento'] > a { flex: none; white-space: nowrap; }
+  [data-ds] .clinical-guide-sheet :is(section[id^='procedure-'], details#procedure-fuentes, section[aria-label='Rescate y escalada']) { scroll-margin-top: 8rem; }
+  [data-ds] section#procedure-stop { border-inline-start: var(--ds-alert-bar) solid rgb(var(--c-danger)); }
+  [data-ds] section#procedure-contraindicaciones-precauciones,
+  [data-ds] section[aria-label='Rescate y escalada'] { border-inline-start: var(--ds-alert-bar) solid rgb(var(--c-warn)); }
+  [data-ds] section#procedure-confirmacion { border-inline-start: var(--ds-state-bar) solid rgb(var(--c-ok)); }
+
+  /* ---- Guide sheet on screen follows the theme; print keeps the paper sheet of src/index.css ---- */
+  [data-ds] .clinical-guide-sheet { background: rgb(var(--c-surface)); color: rgb(var(--c-fg)); }
+  [data-ds] .clinical-guide-sheet:fullscreen { background: rgb(var(--c-surface)); }
+  [data-ds] .clinical-guide-sheet :is(.bg-white, .bg-red-50, .bg-emerald-50) { background: rgb(var(--c-surface)); }
+  [data-ds] .clinical-guide-sheet :is(.bg-slate-50, .bg-sky-50, .bg-indigo-50) { background: rgb(var(--c-surface-2)); }
+  [data-ds] .clinical-guide-sheet .bg-amber-50 { background: rgb(var(--c-warn-bg)); }
+  [data-ds] .clinical-guide-sheet .bg-sky-800 { background: rgb(var(--c-primary)); color: rgb(var(--c-primary-fg)); }
+  [data-ds] .clinical-guide-sheet :is(.text-slate-950, .text-slate-800, .text-sky-950, .text-sky-900, .text-indigo-950) { color: rgb(var(--c-fg)); }
+  [data-ds] .clinical-guide-sheet :is(.text-slate-700, .text-slate-600) { color: rgb(var(--c-muted)); }
+  [data-ds] .clinical-guide-sheet :is(.text-sky-800, .text-sky-700) { color: rgb(var(--c-primary)); }
+  [data-ds] .clinical-guide-sheet :is(.text-red-950, .text-red-800) { color: rgb(var(--c-danger)); }
+  [data-ds] .clinical-guide-sheet :is(.text-emerald-950, .text-emerald-800) { color: rgb(var(--c-ok)); }
+  [data-ds] .clinical-guide-sheet :is(.text-amber-950, .text-amber-900, .text-amber-800) { color: rgb(var(--c-warn)); }
+  [data-ds] .clinical-guide-sheet :is(.border-red-300, .border-red-600, .border-red-700) { border-color: rgb(var(--c-danger)); }
+  [data-ds] .clinical-guide-sheet :is(.border-emerald-300, .border-emerald-700) { border-color: rgb(var(--c-ok)); }
+  [data-ds] .clinical-guide-sheet .border-amber-600 { border-color: rgb(var(--c-warn)); }
+  [data-ds] .clinical-guide-sheet :is(.border-sky-600, .border-sky-700, .border-indigo-500, .border-indigo-600) { border-color: rgb(var(--c-primary)); }
+  [data-ds] .clinical-guide-sheet :is(.border-sky-200, .border-slate-200, .border-slate-300) { border-color: rgb(var(--c-border)); }
+
+  /* ---- Decision flow (clinical-guides/flow.css): same shapes, token colours; the semantic bar keeps the fixed colour ---- */
+  [data-ds] .clinical-flow { color: rgb(var(--c-fg)); }
+  [data-ds] .clinical-flow h2 { background: rgb(var(--c-surface-2)); border-inline-color: rgb(var(--c-primary)); }
+  [data-ds] :is(.flow-node, .clinical-flow details) { background: rgb(var(--c-surface)); color: rgb(var(--c-fg)); border-color: rgb(var(--c-border)); border-inline-start-color: rgb(var(--c-primary)); border-radius: var(--ds-radius-control); }
+  [data-ds] .flow-node.start { background: rgb(var(--c-primary)); color: rgb(var(--c-primary-fg)); border-color: rgb(var(--c-primary)); }
+  [data-ds] .flow-node.hot { border-color: rgb(var(--c-danger)); border-inline-start-width: var(--ds-alert-bar); }
+  [data-ds] .flow-node.safe { border-color: rgb(var(--c-ok)); }
+  [data-ds] .flow-node.warn { background: rgb(var(--c-warn-bg)); border-color: rgb(var(--c-warn)); }
+  [data-ds] .flow-node.join { background: rgb(var(--c-surface-2)); }
+  [data-ds] .flow-fork::before, [data-ds] .flow-fork::after { border-color: rgb(var(--c-border)); }
+  [data-ds] .decision-question { background: rgb(var(--c-surface-2)); color: rgb(var(--c-fg)); border: 2px dashed rgb(var(--ds-control-border)); }
+  [data-ds] .flow-fork > :is(.route-0, .route-1) { background: rgb(var(--c-surface)); border-color: rgb(var(--c-primary)); }
+  [data-ds] .flow-fork > .route-1 { border-inline-start-style: dashed; }
+  [data-ds] .quick-check li { border-left-color: rgb(var(--c-primary)); }
+  [data-ds] .quick-actions li::marker { color: rgb(var(--c-primary)); }
+  [data-ds] .guide-path li { background: rgb(var(--c-surface-2)); border-color: rgb(var(--c-border)); border-top-color: rgb(var(--c-primary)); border-radius: var(--ds-radius-control); }
+  [data-ds] .guide-path li span { color: rgb(var(--c-primary)); }
+  [data-ds] .guide-path li + li::before { color: rgb(var(--c-muted)); }
+  [data-ds] .guide-path li:last-child { background: rgb(var(--c-surface)); border-top-color: rgb(var(--c-ok)); }
+  @media (max-width: 620px) { [data-ds] .flow-fork { border-inline-start-color: rgb(var(--c-border)); } }
+
+  /* ---- Therapeutic plans: one signature per block type, regimen readable at a glance (nothing collapsed) ---- */
+  [data-ds] [data-applicability='APLICABLE'] { border-inline-start: var(--ds-state-bar) solid rgb(var(--c-ok)); }
+  [data-ds] [data-applicability='REFERENCIA'] { border-inline-start: var(--ds-state-bar) dashed rgb(var(--ds-control-border)); }
+  [data-ds] [data-applicability='EXCLUIDO'] { border-inline-start: var(--ds-alert-bar) solid rgb(var(--c-danger)); }
+  [data-ds] [data-omitted] { border-inline-start: var(--ds-state-bar) dashed rgb(var(--c-warn)); }
+  [data-ds] [data-treatment-group] > :first-child,
+  [data-ds] h3[data-treatment-group] { font-size: max(0.75rem, 12px); letter-spacing: var(--ds-tracking-label); text-transform: uppercase; color: rgb(var(--c-muted)); }
+  [data-ds] [data-applicability] dl > div { padding-block: 0.25rem; border-bottom: 1px solid rgb(var(--c-border)); }
+  [data-ds] [data-applicability] dl > div:first-child dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+  @media (min-width: 48rem) {
+    [data-ds] [data-applicability] dl > div { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; gap: var(--ds-gap); }
+  }
+  [data-ds] :is(section[aria-label='Precauciones del caso'], ul#pendientes-del-plan) { border-inline-start: var(--ds-state-bar) solid rgb(var(--c-warn)); }
+  [data-ds] ul#pendientes-del-plan { padding-block: 0.25rem; padding-inline-start: 1.75rem; }
+  [data-ds] section[aria-label='Vigilancia, reevaluación y destino'] { border-inline-start: var(--ds-state-bar) solid rgb(var(--c-primary)); }
+  [data-ds] .plan-document .plan-doc-section { padding-inline-start: 0.75rem; border-inline-start: 2px solid rgb(var(--c-border)); }
+  [data-ds] :is([data-testid='complete-acute-plan'], [data-testid='complete-four-plan'], [data-testid='complete-frequent-plan']) > section { scroll-margin-top: 5rem; }
+
+  /* ---- Shortcut links hard-coded in sky-800 (urgent picker): 2.58:1 on the dark page; the theme primary reaches AA ---- */
+  [data-ds] #main .text-sky-800 { color: rgb(var(--c-primary)); }
+
+  /* ---- Discharge templates (alta): each template a card, excluded lines quieter, nothing removed ---- */
+  [data-ds] [data-testid='discharge-templates'] { border-radius: var(--ds-radius-card); }
+  [data-ds] [data-testid^='discharge-template-']:is(fieldset) { border-radius: var(--ds-radius-control); border-color: rgb(var(--c-border)); background: rgb(var(--c-surface)); }
+  [data-ds] [data-testid^='discharge-template-']:is(fieldset) > legend { font-weight: 700; }
+}

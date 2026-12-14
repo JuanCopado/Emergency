@@ -49,8 +49,9 @@ navegador (`sessionStorage`, clave `emergency.dsTheme`).
 | Navegación y pestañas | `components/shell.css`, `data.css`, `compositions/note.css` | `.ux-nav-link` `.ux-tab` `.ux-note-tablist`, `<Tabs>` | cabecera, barra inferior, secciones de la nota |
 | Alertas | `components/states.css` | `<Alert>` → `[data-ds-alert]`, `[role='alert']` en `#main` | avisos de `#main` |
 | Resultados de calculadoras | `components/data.css` | `<ResultPanel>` → `[data-ds-c='result']` | `calc-result`, `news2-result`, `fast-score-result` |
-| Algoritmos y procedimientos | `components/data.css` | `<Steps>` → `[data-ds-c='steps']` | pendiente de adopción (siguiente incremento) |
-| Planes terapéuticos | `components/data.css`, `states.css` | `<PlanBlock>` → `[data-ds-c='plan']` | `plan-current-*`, `plan-baseline-*` |
+| Algoritmos y procedimientos | `components/data.css`, `clinical.css` | `<Steps>` → `[data-ds-c='steps']` | procedimientos: índice fijo, STOP, contraindicaciones, confirmación, rescate; hoja de guía y nodos del algoritmo (`.clinical-flow`, `.flow-node`, `.guide-path`) con tokens en pantalla, papel intacto al imprimir |
+| Planes terapéuticos | `components/data.css`, `states.css`, `clinical.css` | `<PlanBlock>` → `[data-ds-c='plan']` | `plan-current-*`, `plan-baseline-*`; `data-applicability` APLICABLE/REFERENCIA/EXCLUIDO, `data-omitted`, precauciones, vigilancia y destino, pendientes; pauta en dos columnas ≥48rem |
+| Alta | `components/clinical.css` | — | `discharge-templates`, `discharge-template-*` |
 | Indicadores de revisión y validación | `components/states.css` | `<StateTag>` → `[data-ds-state]` | conflictos, pendiente de revisión, desactualizado, sin clasificar, inferido, alergia |
 
 Estados de un dato (misma forma y marcador en todos los temas, además del color que ya asigna la aplicación):
@@ -67,7 +68,7 @@ Espaciado y tamaños: la escala es la de Tailwind en rem (`tailwind.config.js`);
 |---|---|---|---|
 | `--c-bg` | 245 247 250 / 11 20 32 | 243 244 246 / 13 16 20 | 255 255 255 / 14 17 22 |
 | `--c-surface` | 255 255 255 / 17 31 45 | 255 255 255 / 21 25 31 | 255 255 255 / 20 24 31 |
-| `--c-surface-2` | 236 242 248 / 28 48 66 | 233 236 240 / 34 40 49 | 242 244 247 / 33 39 49 |
+| `--c-surface-2` | 240 244 249 / 28 48 66 | 241 244 247 / 34 40 49 | 242 244 247 / 33 39 49 |
 | `--c-border` | 203 216 225 / 52 77 97 | 196 202 211 / 62 70 83 | 201 206 214 / 60 68 82 |
 | `--c-fg` | 16 40 59 / 240 246 250 | 20 24 31 / 238 241 245 | 17 20 24 / 242 244 247 |
 | `--c-muted` | 66 93 112 / 183 200 214 | 70 78 92 / 176 184 196 | 74 82 96 / 178 186 198 |
@@ -136,6 +137,7 @@ cifra de «Resultado» la calcula una sola vez `doseToRate()` del motor. No form
 
 ## Pendiente
 
-- Adoptar `<Steps>` en procedimientos y algoritmos, y los componentes de plan y alta (incrementos siguientes).
+- Marcado `<Steps>`/`<PlanBlock>` nativo en procedimientos, algoritmos y planes: hoy las recetas actúan sobre el marcado existente.
 - El color de los avisos que usaban `text-warning`/`border-warning` lo restituye el delta de PR #261; aquí no se duplica.
-- `--c-ok` sobre `--c-surface-2` da 4,43:1 ya con la paleta clásica; las recetas colocan «correcto» sobre `--c-surface`.
+- `--c-ok` sobre `--c-surface-2` se decide sin redondear: minimal 4,541083 y denso 4,543536 (claro) tras ajustar `--c-surface-2`; pulso 4,551966. Clásico no gestionado sigue en 4,430041 en claro: ningún texto «correcto» medido en pantalla cae sobre ese fondo, pero el token clásico no se corrige desde esta rama.
+- Clásico oscuro: 5 enlaces `text-sky-800` del selector de urgencias en la calculadora a 2,58:1 (axe). Los temas gestionados lo corrigen; clásico queda pendiente fuera del sistema de diseño.

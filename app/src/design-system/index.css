@@ -9,6 +9,7 @@
 @import './components/shell.css';
 @import './components/states.css';
 @import './components/data.css';
+@import './components/clinical.css';
 @import './compositions/home.css';
 @import './compositions/note.css';
 @import './compositions/home-pulso.css';

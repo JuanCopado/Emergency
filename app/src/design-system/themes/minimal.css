@@ -3,7 +3,7 @@
   [data-ds='minimal'] {
     --c-bg: 245 247 250;
     --c-surface: 255 255 255;
-    --c-surface-2: 236 242 248;
+    --c-surface-2: 240 244 249;  /* ok on it 4.541 (was 4.448, Work #177) */
     --c-border: 203 216 225;
     --c-fg: 16 40 59;
     --c-muted: 66 93 112;
