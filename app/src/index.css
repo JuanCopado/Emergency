@@ -285,3 +285,17 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
   body.print-plan-document .plan-print-frame tbody td { padding-top: 2mm; }
   body.print-plan-document .plan-print-translation { border: 2px solid #000; padding: 2mm; font-weight: 700; margin-bottom: 3mm; }
 }
+
+/* Browser print of a selected reference. Dedicated document portals take precedence. */
+@media print {
+  body:not(:has(.plan-print-root, .acute-print-sheet, .pediatric-print-sheet)):has([data-quick-reference]) {
+    page: plan-document;
+    & :is([data-quick-reference], [data-quick-reference] *) { visibility: visible; }
+    & [data-quick-reference] { color: black; background: white; font-size: 10pt; overflow-wrap: anywhere; }
+    & [data-quick-reference] :is(button, input, select, textarea) { display: none !important; }
+    & > :not(:has([data-quick-reference])),
+    & :has([data-quick-reference]) > :not([data-quick-reference]):not(:has([data-quick-reference])) {
+      display: none !important;
+    }
+  }
+}

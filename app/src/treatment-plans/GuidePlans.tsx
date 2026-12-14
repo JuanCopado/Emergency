@@ -26,8 +26,10 @@ export default function GuidePlans({episode,requested,onApply}:{requested?:Guide
     {key&&guide&&<div key={key} className="space-y-3">
       {blocked&&<p role="status" className="font-semibold text-warn">Hay datos pendientes o contradictorios. No se ha seleccionado tratamiento.</p>}
       {onApply&&<button type="button" className="btn-primary min-h-11" onClick={()=>onApply(key)}>Preparar propuesta para este episodio</button>}
-      {lang==='es'&&<GuidePreview key={key} id={key}/>}
-      {lang!=='es'&&<GuideReader guide={guide} lang={lang}/>}
+      <div data-quick-reference={key} lang={lang}>
+        <p className="hidden print:block font-bold">{lang==='es'?'Solo referencia · Simulación · Sin datos del episodio':lang==='pt'?'Apenas referência · Simulação · Sem dados do episódio':'Reference only · Simulation · No episode data'}</p>
+        {lang==='es'?<GuidePreview key={key} id={key}/>:<GuideReader guide={guide} lang={lang} planReference/>}
+      </div>
       {lang!=='es'&&<details><summary>Original en español · Traducción pendiente / Translation pending</summary>
         <GuidePreview key={key} id={key}/></details>}
     </div>}

@@ -136,6 +136,9 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     const print=vi.spyOn(window,'print').mockImplementation(()=>{});
     for(const id of guideKeys){
       fireEvent.click(screen.getByRole('button',{name:titles[id][0]!}));
+      const sheet=document.querySelector('[data-quick-reference="'+id+'"]');
+      expect(sheet).toContainElement(screen.getByTestId('reference-plan-document'));
+      expect(sheet).not.toHaveTextContent('Hay datos pendientes o contradictorios');
       const ref=within(screen.getByTestId('reference-plan-document'));
       expect(ref.getByText(paths[id].es[1]!,{exact:false})).toBeVisible();
       expect(screen.getByText(/Hay datos pendientes o contradictorios/)).toBeVisible();
