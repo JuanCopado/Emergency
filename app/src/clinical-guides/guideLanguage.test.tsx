@@ -16,7 +16,8 @@ const BATCH2 = ['pediatric-cardiac-arrest', 'pediatric-status-epilepticus', 'ped
 const BATCH3 = ['anaphylaxis', 'pediatric-dka', 'pediatric-acute-asthma', 'pediatric-procedural-sedation'];
 // Issue #209 · batch 4 (risk order): paediatric reference and time-critical therapeutic guides.
 const BATCH4 = ['pediatric-emergency-medications', 'pediatric-iv-fluid-therapy', 'pediatric-arrhythmias', 'pediatric-adrenal-crisis', 'pediatric-toxicology', 'pediatric-burns'];
-const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4];
+const IMP12_ES = ['hypertensive-emergencies','cns-infection','tension-pneumothorax','cardiac-tamponade-pericardial-emergency','upper-gi-bleeding'];
+const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4, ...IMP12_ES];
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const DRAFTED = ['es', 'pt'];
 // Owner decision DEC-209-A (07/12/2026): further languages in phases, as unreviewed drafts. Phase 1: Simplified Chinese for the P1 batch.
@@ -27,7 +28,7 @@ const PHASE2_K = ['potassium-emergencies', 'pediatric-electrolyte-emergencies'];
 // Batch 2 (08/12/2026): paediatric cardiac arrest, status epilepticus and sepsis — remaining manifest languages plus Simplified Chinese.
 const PHASE2 = [...P1, ...BATCH2];
 const PHASE2_LANGS = ['fr', 'de', 'it', 'ru', 'tr', 'id', 'ja', 'ko', 'hi', 'ar'];
-const draftedFor = (id: string) => [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])];
+const draftedFor = (id: string) => IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])];
 
 describe('issue #209 · treatment coverage in the active language', () => {
   it('drafts load as lazy chunks; a guide whose file is not loaded fails safe (pending, no text, never complete)', async () => {

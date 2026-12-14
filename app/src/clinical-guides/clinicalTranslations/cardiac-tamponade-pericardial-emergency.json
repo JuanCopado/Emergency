@@ -1,0 +1,48 @@
+{
+ "guideId": "cardiac-tamponade-pericardial-emergency",
+ "sourcePath": "clinical/modules/cardiovascular.md",
+ "sourceLanguage": "en",
+ "note": "IMP-12 · Traducción de evaluación, sin validación clínica. Conservar el original y sus límites.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Codex",
+   "date": "2026-12-13",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "Valorar el taponamiento como shock obstructivo determinado por la presión, la rapidez de acumulación y la interacción ventricular. El tamaño del derrame aislado no lo determina. Puede haber hipotensión, presión venosa elevada, taquicardia, pulso paradójico, presión diferencial estrecha o actividad eléctrica sin pulso. La tríada clásica tiene baja sensibilidad y una presión normal no excluye taponamiento compensado."
+    },
+    {
+     "source": "3477171b",
+     "text": "Realizar ecografía cardiaca focal inmediata mientras continúa la reanimación. Valorar distribución del derrame, colapso sistólico auricular derecho y diastólico ventricular derecho, variación respiratoria de flujos de entrada, vena cava inferior y congestión venosa, tamaño y función ventriculares y otras causas del shock. La ecografía a pie de cama apoya la valoración fisiológica, pero por sí sola no determina la causa ni excluye taponamiento loculado o posoperatorio. Obtener ecocardiografía experta si no retrasa el drenaje."
+    },
+    {
+     "source": "042f36c2",
+     "text": "Avisar a cardiología y cirugía cardiotorácica y preparar drenaje definitivo inmediato ante compromiso hemodinámico. Para derrame médico accesible se prefiere pericardiocentesis guiada por ecografía o fluoroscopia con drenaje por catéter. Favorecer cirugía ante trauma, hemopericardio o coágulo, sospecha de disección tipo A o rotura de pared libre, colecciones posoperatorias o loculadas, enfermedad purulenta o acceso percutáneo fallido o inseguro."
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "Solo mientras se organiza el drenaje, mantener decúbito supino si se tolera, dar oxígeno si hay hipoxemia y considerar bolos de 250 mL de cristaloide isotónico únicamente ante hipotensión sin congestión pulmonar. Reevaluar tras cada bolo. La noradrenalina puede apoyar la perfusión según la preparación y el cálculo de `cardiogenic-shock`. Ni fluidos ni vasoactivos deben retrasar la descompresión."
+    },
+    {
+     "source": "abe2f830",
+     "text": "Evitar nitratos, diuréticos y otras medidas que reduzcan la precarga. Evitar en lo posible sedación, inducción y ventilación con presión positiva porque la pérdida del tono simpático y el aumento de presión intratorácica pueden precipitar parada. Si es inevitable intervenir en la vía aérea, recurrir al operador más experimentado, preparar previamente drenaje y reanimación, preservar ventilación espontánea cuando sea factible y disponer de apoyo vasopresor inmediato."
+    },
+    {
+     "source": "be248493",
+     "text": "Para drenaje percutáneo emplear monitorización continua, técnica estéril e imagen en tiempo real para elegir el trayecto seguro más corto al líquido. Aspirar de forma gradual, dejar drenaje cuando proceda y confirmar respuesta hemodinámica y ecográfica. Detenerse y escalar ante arritmia, lesión miocárdica o coronaria, sangrado, neumotórax, aspiración fallida o shock persistente. Enviar muestras según sospecha infecciosa, neoplásica o inflamatoria sin demorar la estabilización."
+    },
+    {
+     "source": "bf31562b",
+     "text": "Ante sospecha de disección tipo A con taponamiento, evitar el drenaje pericárdico completo de rutina. La descompresión incontrolada puede aumentar el sangrado aórtico. La cirugía inmediata es definitiva. Solo considerar un puente controlado de pequeño volumen dirigido por expertos ante colapso en periparada por lo demás mortal si el traslado inmediato a quirófano resulta imposible."
+    },
+    {
+     "source": "6703fdd8",
+     "text": "Reevaluar inmediatamente tras el drenaje la presión arterial y diferencial, presión venosa, estado mental, relleno capilar, diuresis y fisiología ecográfica. Si persiste el shock, investigar reacumulación, coágulo o loculación, hemorragia activa, fallo ventricular, neumotórax a tensión u otro diagnóstico. Ingresar en cuidados críticos con monitorización y tratar la causa."
+    }
+   ]
+  }
+ }
+}

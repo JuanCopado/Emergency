@@ -23,7 +23,7 @@ import { PotassiumCheck } from './PotassiumCheckPanel';
 import { guideLanguageState, useTranslationCatalog } from './guideLanguage';
 
 import {ShockEnergy} from './ShockEnergy';
-export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;lang:string;hideEnergy?:boolean}) {
+export function GuideReader({guide,lang,hideEnergy=false,planReference=false}:{guide:CanonicalGuide;lang:string;hideEnergy?:boolean;planReference?:boolean}) {
   useTranslationCatalog();
   const routed=useInRouterContext();
   const planLink=import.meta.env.DEV&&routed&&isGuideKey(guide.id)
@@ -57,6 +57,12 @@ export function GuideReader({guide,lang,hideEnergy=false}:{guide:CanonicalGuide;
   const potassium=<PotassiumCheck guide={guide} lang={lang} sourceLanguage={sourceLanguage}/>;
   const treatment=<><ActiveLanguageTreatment guide={guide} lang={lang} sourceLanguage={sourceLanguage} source={original}/>{planLink}{potassium}</>;
   const localTreatment=<><ActiveLanguageTreatment guide={guide} lang={lang} sourceLanguage={sourceLanguage}/>{planLink}{potassium}</>;
+  if(planReference && lang==='es' && isGuideKey(guide.id))return <>
+    <ActiveLanguageTreatment guide={guide} lang={lang} sourceLanguage={sourceLanguage} source={original}/>
+    {precautions}
+    {guide.id==='cns-infection'&&<Empiric pt={false} id={guide.id} fixedFocus/>}
+    <EvidenceScope id={guide.id} pt={false}/>
+  </>;
   if(reviewCopy && !local && lang!=='fr') return <>{localTreatment}<ReviewText id={guide.id} lang={lang}/></>;
   if(lang==='fr') return <>{localTreatment}{energy}{priorities}
     {sodium ? <SodiumReview lang="fr"/> : <section className="clinical-flow" lang="fr">

@@ -1,0 +1,32 @@
+{
+ "guideId": "cns-infection",
+ "sourcePath": "clinical/modules/neurologic.md",
+ "sourceLanguage": "en",
+ "note": "IMP-12 · Traducción de evaluación, sin validación clínica. Conservar el original y sus límites.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Codex",
+   "date": "2026-12-13",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c1971022",
+     "text": "Actuar con urgencia ante sospecha de meningitis bacteriana o encefalitis. Obtener hemocultivos cuanto antes. Si la demora supone riesgo, ni los cultivos ni la punción lumbar ni la TC deben retrasar los antimicrobianos empíricos."
+    },
+    {
+     "source": "ff15601a",
+     "text": "Valorar las contraindicaciones clínicas para decidir si hace falta imagen antes de la punción lumbar. Evitar la TC sistemática. Ante sospecha de meningitis bacteriana y si el protocolo aplicable lo recomienda, administrar dexametasona con la primera dosis de antibiótico o justo antes. El beneficio es menos seguro cuando ya se ha establecido el tratamiento antibiótico."
+    },
+    {
+     "source": "85e2b68f",
+     "text": "Si se considera plausible la encefalitis, añadir aciclovir IV sin demora, con ajuste renal, hidratación y vigilancia de la función renal."
+    },
+    {
+     "source": "106d3260",
+     "text": "Seleccionar las dosis según edad, estado inmunitario, embarazo, función renal y resistencias locales. Aplicar precauciones de aislamiento, tratar las crisis y el shock e implicar pronto a cuidados intensivos y enfermedades infecciosas."
+    }
+   ]
+  }
+ }
+}

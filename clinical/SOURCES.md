@@ -1,3 +1,5 @@
+13/12/2026 Bogotá · [Registro focal de fuentes IMP-12](qa/IMP12_REFERENCIAS_P21.md) · AEMPS 55318, 62637 y 81361. Solo consulta en evaluación, sin renovar la vigencia de los módulos. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 ## 27/11/2026 - CARDIO02 focal structural provenance
 
 Reuse existing ESC/EACTS2025 valvular evidence and VHD01/VHD02 focal MR review. Separate official focal metadata from commit7478b306 covers AR sections7.4/6.5,prosthetic imaging14.2/14.4.4.2 and HeartTeam3.1.1; existing ESC2023IE section8.2.2 supports complication-specific referral. No full guideline or broad reuse permission is asserted. Six monitoring domains derive from the exact accepted owner structure,not a claimed verbatim ESC list. Detail: ../docs/coordination/cardio02-five-branches-20261127/README.md. Existing source identities,statuses and last_checked preserved.

@@ -1,0 +1,40 @@
+{
+ "guideId": "tension-pneumothorax",
+ "sourcePath": "clinical/modules/infection-respiratory.md",
+ "sourceLanguage": "en",
+ "note": "IMP-12 · Traducción de evaluación, sin validación clínica. Conservar el original y sus límites.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Codex",
+   "date": "2026-12-13",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2b90ca0a",
+     "text": "Sospechar fisiología de tensión cuando la disnea aguda o el dolor torácico pleurítico se acompañan de shock, compromiso respiratorio grave o deterioro rápido, sobre todo si los ruidos respiratorios son asimétricos o están ausentes. Una frecuencia cardiaca relativamente normal, la ausencia de desviación traqueal o la falta de ingurgitación yugular no establecen estabilidad ni excluyen el diagnóstico."
+    },
+    {
+     "source": "ee8e524e",
+     "text": "El diagnóstico es clínico y urgente. Activar apoyo de reanimación, administrar oxígeno monitorizado según la hipoxemia, obtener acceso IV o intraóseo y preparar descompresión pleural inmediata. No trasladar a TC a un paciente inestable ni esperar la radiografía de tórax si la probabilidad clínica de neumotórax a tensión es alta."
+    },
+    {
+     "source": "fdee73af",
+     "text": "Usar ecografía pulmonar a pie de cama solo si está disponible de inmediato y no retrasa la descompresión. La ausencia de deslizamiento y de líneas B con patrón compatible apoya el diagnóstico, aunque es inespecífica. El punto pulmonar lo apoya cuando se observa, pero puede faltar en neumotórax muy grandes. Un estudio limitado o negativo no invalida el deterioro compatible con shock obstructivo."
+    },
+    {
+     "source": "8967ac97",
+     "text": "Elegir descompresión con aguja o catéter, o toracostomía abierta o digital, según el contexto, la competencia del profesional, el material y el protocolo local vigente. Explicitar el lugar anatómico y el dispositivo antes de actuar, evitar el paquete neurovascular del borde inferior costal y prever rescate inmediato ante fracaso. No existe una única técnica o localización de elección para todos los escenarios espontáneos, traumáticos y de periparada."
+    },
+    {
+     "source": "17b44cf2",
+     "text": "Tras descomprimir, reevaluar de inmediato presión arterial, oxigenación, trabajo respiratorio y entrada de aire bilateral. Confirmar el acceso pleural y la respuesta mediante la clínica y la imagen disponible. Organizar drenaje intercostal definitivo y apoyo especializado o de cuidados críticos. Si no mejora pronto, comprobar fallo o mala posición del dispositivo y reconsiderar embolia pulmonar masiva, taponamiento, hemorragia, hiperinsuflación dinámica y otras causas de shock."
+    },
+    {
+     "source": "e9cfb248",
+     "text": "Emplear soporte circulatorio prudente con reevaluación solo como puente al control de la causa. Los líquidos o vasopresores no deben retrasar la descompresión ni considerarse tratamiento definitivo del shock obstructivo."
+    }
+   ]
+  }
+ }
+}

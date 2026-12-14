@@ -16,7 +16,7 @@ const ACTIONS: (keyof Copy)[] = ['actAbcde', 'actEcg', 'actRenal', 'actUrine', '
 const severitySource = (population: Population) => (population === 'adult' ? 'SPS' : 'RCH');
 
 /** Full hypokalaemia algorithm for the guide population, in the active language only; no silent English fallback. */
-function ProtocolSteps({ population, lang, copy }: { population: Population; lang: string; copy: Copy }) {
+export function ProtocolSteps({ population, lang, copy }: { population: Population; lang: string; copy: Copy }) {
   const steps = (population === 'adult' ? protocol.adult : protocol.pediatric) as Step[];
   const available = steps.every((step) => typeof step.text[lang] === 'string');
   return (

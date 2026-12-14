@@ -1,0 +1,60 @@
+{
+ "guideId": "upper-gi-bleeding",
+ "sourcePath": "clinical/modules/trauma-surgical.md",
+ "sourceLanguage": "en",
+ "note": "IMP-12 · Traducción de evaluación, sin validación clínica. Conservar el original y sus límites.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Codex",
+   "date": "2026-12-13",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "En la valoración primaria comprobar protección de la vía aérea, shock o pérdida activa, cirrosis o hipertensión portal, comorbilidad, embarazo y antitrombóticos. Obtener accesos de gran calibre, grupo sanguíneo y pruebas cruzadas. Reevaluar perfusión y analítica de forma seriada y activar soporte para hemorragia masiva cuando proceda. Una única hemoglobina temprana no descarta pérdida aguda importante. Evitar demoras en la transfusión y el control del foco, así como cargas indiscriminadas de cristaloides."
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "Distinguir pronto la sospecha de origen varicoso o no varicoso. La hematoquecia con shock puede proceder de una hemorragia alta rápida. Utilizar Glasgow–Blatchford (GBS) y juicio clínico. Un GBS ≤1 solo apoya manejo ambulatorio si existe estabilidad, sin otra indicación de ingreso y con seguimiento fiable. Una puntuación nunca prevalece sobre shock, sangrado activo o comorbilidad."
+    },
+    {
+     "source": "b00afe3f",
+     "text": "Transfusión. En adultos estables sin enfermedad cardiovascular suele aplicarse un umbral restrictivo de hematíes en torno a Hb 7 g/dL. Individualizar por exanguinación activa, isquemia o enfermedad cardiovascular y contexto global. ESGE 2026 sugiere Hb ≤8 g/dL y objetivo tras transfusión ≥10 g/dL ante hemorragia digestiva alta aguda con enfermedad cardiovascular aguda o crónica. La evidencia es baja y el objetivo flexible. En hemorragia mayor, suspender el anticoagulante y reservar la reversión para amenaza vital o sangrado grave persistente con efecto residual plausible. ESGE 2026 contempla reversión específica de anticoagulantes orales directos o complejo protrombínico en sangrado grave persistente. ACG-CAG desaconseja su uso rutinario con evidencia de certeza muy baja. Consultar a especialistas en digestivo, hematología y farmacia sin retrasar la endoscopia. Para aspirina distinguir prevención primaria y secundaria. Mantener o reanudar pronto la de prevención secundaria tras la hemostasia. Con doble antiagregación o stent reciente, continuar aspirina si es posible y coordinar la interrupción y reinicio del inhibidor P2Y12 con cardiología. Tras control duradero, individualizar el reinicio de anticoagulación según riesgo trombótico y de resangrado. Ver `anticoagulation-reversal`."
+    },
+    {
+     "source": "e78954c4",
+     "text": "Vía aérea y preparación endoscópica. Evitar intubación profiláctica sistemática. Valorar protección selectiva ante hematemesis activa, agitación o encefalopatía con incapacidad para proteger la vía aérea. No colocar ni aspirar sonda nasogástrica de rutina. Si el sangrado es clínicamente grave o sigue activo y es probable que queden sangre o coágulos, administrar eritromicina 250 mg IV una vez 30–120 minutos antes de la endoscopia si no hay contraindicación. Mejora la visualización sin beneficio demostrado en supervivencia. Si no hay eritromicina IV, ESGE 2026 sugiere condicionalmente metoclopramida IV en casos seleccionados con evidencia de baja calidad. Valorar QT, arritmias, interacciones y riesgos extrapiramidales y serotoninérgicos sin retrasar la endoscopia. Evitar cápsula convencional o detectora de sangre rutinaria para estratificar el riesgo agudo."
+    },
+    {
+     "source": "34f11aa5",
+     "text": "Sospecha de úlcera péptica no varicosa. Puede usarse un inhibidor de la bomba de protones IV previo según protocolo local sin retrasar endoscopia ni reanimación. Realizar endoscopia en las primeras 24 h desde la presentación tras reanimación adecuada. ESGE 2026 no exige endoscopia sistemática en ≤6 h ni ≤12 h en pacientes estables adecuadamente reanimados. La inestabilidad persistente o hemorragia incontrolada requiere coordinación inmediata con especialistas de digestivo, anestesia, radiología intervencionista y cirugía."
+    },
+    {
+     "source": "8f4381bd",
+     "text": "En endoscopia tratar estigmas Forrest Ia/Ib/IIa de úlcera péptica con modalidad mecánica o térmica aceptada. La inyección de adrenalina diluida nunca será el único método hemostático. Para coágulo adherido IIb, ESGE2026 sugiere retirarlo y tratar endoscópicamente cuando el operador pueda manejar con seguridad el paso a sangrado activo o de alto riesgo. Individualizar si falta esa experiencia. IIc/III generalmente no requieren hemostasia endoscópica. Para úlceras de alto riesgo tras hemostasia y algunos coágulos adheridos sin tratar, usar inhibidor de la bomba de protones a dosis altas durante 72 h con carga de 80 mg IV y después 8 mg/h, o una pauta intermitente IV u oral de dosis altas respaldada por guía. Solo si farmacia verifica compatibilidad y estabilidad del producto elegido a 80 mg/100 mL (0,8 mg/mL), 8 mg/h equivalen a 10 mL/h. Con 80 mg/200 mL corresponden 20 mL/h. Verificar duración de la carga, diluyente e intervalo de recambio. Nunca presuponer estabilidad de la bolsa durante 72 horas."
+    },
+    {
+     "source": "87d65557",
+     "text": "Resangrado de úlcera péptica. Repetir endoscopia y tratamiento. El clip montado sobre capuchón es una opción de rescate. Si falla la nueva hemostasia endoscópica, recurrir a embolización arterial transcatéter (TAE) y a cirugía si no está disponible o fracasa. Reservar TAE profiláctica para riesgo de resangrado muy alto. Investigar y tratar H. pylori, repetir pruebas inicialmente negativas cuando proceda por posibles falsos negativos con inhibidores de la bomba de protones. Abordar AINE, antitrombóticos, ferropenia o anemia y seguimiento."
+    },
+    {
+     "source": "56e763d5",
+     "text": "Sospecha de sangrado varicoso o cirrosis. Iniciar al ingreso vasoactivo (terlipresina, octreótido o somatostatina) y continuar hasta 5 días según pauta especializada o local. Dar pronto profilaxis antibiótica (ESGE propone ceftriaxona 1 g/día hasta 7 días en enfermedad hepática crónica avanzada, adaptada a alergias y resistencia local). Endoscopia en las primeras 12 h tras reanimación hemodinámica. Eritromicina 250 mg IV 30–120 min antes si resulta segura. Para varices esofágicas, ligadura endoscópica con bandas. Las gástricas requieren equipo experimentado y adhesivo, obliteración u otra técnica especializada según lesión. Identificar candidatos de alto riesgo para TIPS preventivo en 72 h, preferiblemente 24 h (Child–Pugh C ≤13 o Child–Pugh B >7 con sangrado activo pese al vasoactivo, o gradiente de presión venosa hepática >20 mmHg). Si persiste o recurre sangrado incontrolado, activar TIPS urgente de rescate o traslado a centro avanzado. Tras el control, planificar profilaxis secundaria con hepatología, con betabloqueante no selectivo y ligadura seriada en varices esofágicas cuando proceda."
+    },
+    {
+     "source": "544a1afb",
+     "text": "Los tiempos y recomendaciones endoscópicas ESGE 2026 para úlcera péptica se refieren a hemorragia ulcerosa no varicosa. El sangrado varicoso mantiene sus propios tiempos y control del foco. Revertir o reiniciar anticoagulación según agente e indicación con `anticoagulation-reversal` y apoyo especializado. Para estudiar origen bajo o sospecha de intestino delgado tras endoscopia alta y baja sin diagnóstico, consultar la extensión de `lower-gi-bleeding` y escalar a digestivo o radiología intervencionista según proceda."
+    },
+    {
+     "source": "908db124",
+     "text": "**Actualización focal Baveno VIII2026.** Diferenciar el abordaje varicoso del de la úlcera no varicosa. Iniciar pronto vasoactivos si se sospecha hemorragia varicosa, generalmente 2–5 días o hasta el TIPS indicado. Una pauta más breve tras hemostasia duradera exige selección especializada. Vigilar sodio con terlipresina. En sangrado esofágico refractario, donde exista experiencia se prefiere una prótesis metálica autoexpandible cubierta específica frente al balón como puente. Coordinar urgentemente el TIPS de rescate. El sangrado gástrico GOV2/IGV1 necesita un plan endoscópico o ecoendoscópico y vascular definitivo propio. Evitar aplicar por defecto la ligadura esofágica."
+    },
+    {
+     "source": "5800f50c",
+     "text": "**Conciliación de reversión y reinicio.** No hay un día universal para reiniciar. Documentar anticoagulante, última dosis, función renal, control del sangrado e indicación antitrombótica. Coordinar digestivo, hematología y cardiología y elegir mediante el circuito de reversión aceptado. ACG-CAG desaconseja la reversión rutinaria de anticoagulantes orales directos o el complejo protrombínico. El rescate selectivo en hemorragia vital constituye una decisión aparte. Si se suspendió la aspirina de prevención secundaria, ACG-CAG respalda reanudarla al confirmar la hemostasia endoscópica. El estado GREEN de la evidencia no acredita disponibilidad local de endoscopia, TAE o TIPS."
+    }
+   ]
+  }
+ }
+}

@@ -71,6 +71,17 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
     expectHeld(buildGuideCase(key,id,answers,{...adult,needsReview:['bp']}));
     expect(buildGuideCase(key,id,answers,{...adult,values:{age:'18'}}).missing).toEqual([]);
   });
+  it.each([
+    ['hypo-oral','1,2','mmol/L','',''],['hypo-iv','6.8','mmol/L','',''],
+    ['hyper-severe','2.4','mEq/L','',''],['hyper-ecg','3,9','mmol/L','3.5','5'],
+    ['hyper-severe','5.8','mmol/L','3.5','5'],['hyper-severe','6.8','mg','',''],
+    ['hyper-severe','6,8','mmol/L','7','8'],['hypo-iv','2,4','','',''],
+    ['hypo-iv','','mEq/L','',''],['hypo-oral','3.2','mmol/L','3.5',''],
+  ] as const)('retiene %s con cotejo discordante %s %s %s %s',(branch,value,unit,lower,upper)=>{
+    const key='potassium-emergencies';
+    const answers=confirm(guideBranches(key).find(b=>b.id===branch)!.checks);
+    expectHeld(buildGuideCase(key,branch,answers,adult,{value,unit,lower,upper}));
+  });
   it('separa reposición y redistribución, sin arrastrar comprobaciones ni medicación',()=>{
     const key='potassium-emergencies';
     const answersFor=(id:string)=>confirm(guideBranches(key).find(b=>b.id===id)!.checks);

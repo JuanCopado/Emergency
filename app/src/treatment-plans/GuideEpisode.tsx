@@ -6,6 +6,7 @@ import {buildGuideCase,guideBranches} from './guideCase';
 import {episodeActionBlocks,type EpisodePlanFacts} from './episodePlanFacts';
 import {reviewProjection} from './actionReview';
 import {usePlanContext,usePlanReview} from './usePlanReview';
+import {GuideSupplement} from './GuideSupplement';
 import {ReferencePreview} from './PlanDocumentView';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
 import PlanActions from './PlanActions';
@@ -24,7 +25,7 @@ export default function GuideEpisode({id,episode,onExit}:Props){
     <button type="button" className="btn-ghost min-h-11" onClick={onExit}>Volver a patologías</button>
     <h1 className="text-2xl font-bold">{doc.title}</h1>
     <p className="rounded-xl border border-warn p-3 font-semibold">Simulación con datos ficticios. Propuesta inicial de actuaciones, sin prescripción automática. No usar en pacientes.</p>
-    <ReferencePreview doc={doc}/>
+    <ReferencePreview doc={doc}><GuideSupplement id={id}/></ReferencePreview>
     <EpisodeFactsPanel episode={episode}/>
     <Link className="btn-ghost inline-block min-h-11" to="/clinical-note">Revisar la historia del episodio</Link>
     {lang.startsWith('es')?form:<details key={lang} data-translation-status="pending">
@@ -49,7 +50,11 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
     const answer=fields['check'+i];
     if(answer==='yes'||answer==='no')answers[check]=answer;
   });
-  const plan=buildGuideCase(id,selected?.id??'',answers,episode);
+  const sample={value:String(fields.value??''),unit:String(fields.unit??''),
+    lower:String(fields.lower??''),upper:String(fields.upper??'')};
+  // Any change clears every branch confirmation, including A → B → A.
+  const editSample=(field:string,value:string)=>write({...sample,[field]:value,branch:selected?.id??'',revision});
+  const plan=buildGuideCase(id,selected?.id??'',answers,episode,sample);
   const blocks=episodeActionBlocks(episode,[...plan.lines]);
   const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??id},blocks);
   const missing=[...new Set([
@@ -63,18 +68,35 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   ])];
   const review=usePlanReview(items,missing,episode,{
     condition:id,title:doc.title+' · '+(selected?.label??'Sin rama'),
-    revision:'IMP-12 · '+doc.revision+' · actuaciones iniciales de simulación, sin orden farmacológica',catalogs:['guide'],
+    revision:'IMP-12 · '+doc.revision+' · '+doc.title+' · '+(selected?.label??'Sin rama')+' · actuaciones iniciales de simulación, sin orden farmacológica · runtime_allowed=false',catalogs:['guide'],
   },sources);
   return <div className="space-y-4" data-testid="guide-case-form">
     <section className="card space-y-3 p-4">
       <h2 className="text-lg font-bold">Propuesta para el episodio</h2>
       <p>La rama se elige manualmente. Al cambiarla se invalidan las comprobaciones anteriores.</p>
       <label className="block">Rama clínica
-        <select className="input" value={selected?.id??''} onChange={e=>write({branch:e.target.value,revision})}>
+        <select className="input" value={selected?.id??''} onChange={e=>write({...sample,branch:e.target.value,revision})}>
           <option value="">Sin seleccionar</option>
           {branches.map(b=><option key={b.id} value={b.id}>{b.label}</option>)}
         </select>
       </label>
+      {id==='potassium-emergencies'&&<fieldset className="space-y-2 rounded-xl border p-3">
+        <legend>Cotejo adicional del potasio actual</legend>
+        <p>Transcripción opcional para la simulación. Si se introduce, debe concordar con la rama.
+          Verificar siempre la muestra, el contexto y el ECG. No se obtiene el valor del texto libre.</p>
+        <div className="grid gap-2 sm:grid-cols-3">
+          {(['value','lower','upper'] as const).map((field,i)=><label key={field}>
+            {['Potasio medido','Límite inferior del laboratorio','Límite superior del laboratorio'][i]}
+            <input className="input" inputMode="decimal" value={sample[field]} onChange={e=>editSample(field,e.target.value)}/>
+          </label>)}
+        </div>
+        {['mmol/L','mEq/L'].map(unit=><label key={unit} className="me-4">
+          <input type="radio" name="sample-unit" checked={sample.unit===unit} onChange={()=>editSample('unit',unit)}/> {unit}
+        </label>)}
+        <button type="button" className="btn-ghost" onClick={()=>write({branch:selected?.id??'',revision})}>
+          Borrar transcripción y reiniciar revisión
+        </button>
+      </fieldset>}
       {checks.map((check,i)=><label key={check} className="block">{check}
         <select className="input" data-guide-check={i} value={answers[check]??''}
           onChange={e=>write({...fields,['check'+i]:e.target.value,safety:false})}>

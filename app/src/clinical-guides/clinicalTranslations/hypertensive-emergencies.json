@@ -1,0 +1,28 @@
+{
+ "guideId": "hypertensive-emergencies",
+ "sourcePath": "clinical/modules/cardiovascular.md",
+ "sourceLanguage": "en",
+ "note": "IMP-12 · Traducción de evaluación, sin validación clínica. Conservar el original y sus límites.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Codex",
+   "date": "2026-12-13",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e9d3b485",
+     "text": "Identificar la lesión aguda de órgano diana por hipertensión. Una presión muy elevada por sí sola, sin lesión aguda, no establece una emergencia hipertensiva. Evaluar complicaciones neurológicas, cardiacas, aórticas, renales, retinianas y del embarazo."
+    },
+    {
+     "source": "22442cae",
+     "text": "Elegir tratamiento IV titulable y objetivo de reducción según el síndrome. En adultos sin otra indicación específica, AHA/ACC 2025 aconseja reducir la PAS como máximo un 25% en la primera hora y reevaluar. No confundir la PAS con objetivos porcentuales de presión arterial media. Disección aórtica, ictus agudo, edema pulmonar, síndrome coronario agudo y preeclampsia o eclampsia requieren objetivos y tiempos propios. En esos mismos adultos sin gestación, ictus ni otra indicación específica, tras la fase inicial y solo si existe estabilidad clínica, buscar una PA inferior a 160/100 mm Hg en las siguientes 2 a 6 horas con monitorización continua y reevaluación neurológica y de la perfusión."
+    },
+    {
+     "source": "0dcb49b1",
+     "text": "Evitar descensos bruscos sin control. Verificar las contraindicaciones de cada fármaco, los cálculos de perfusión y los objetivos locales. Mantener monitorización continua y reevaluar con frecuencia la función neurológica y la perfusión."
+    }
+   ]
+  }
+ }
+}

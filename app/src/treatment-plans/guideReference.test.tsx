@@ -3,6 +3,9 @@ import {MemoryRouter} from 'react-router-dom';
 import {cleanup,render,screen,fireEvent,within,waitFor} from '@testing-library/react';
 import {guideKeys,guideReference} from './guideReference';
 import {planDocumentText} from './planDocument';
+import {guideAlternatives} from './guideCase';
+import {getProcedureSheet} from '../clinical-guides/procedureSheets';
+import {translationCatalogReady} from '../clinical-guides/guideLanguage';
 import GuidePlans from './GuidePlans';
 import i18n from '../i18n';
 import titles from '../clinical-guides/titles.json';
@@ -22,6 +25,46 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     expect(planDocumentText(doc)).toContain('runtime_allowed=false');
     expect(guideReference(key,Date.UTC(2100,1)).pending.join(' ')).toContain('vencida');
   });
+  it.each(guideKeys)('consulta todos los recorridos de %s sin caso ni casillas confirmadas',async id=>{
+    await translationCatalogReady;
+    await i18n.changeLanguage('es');
+    render(<MemoryRouter><GuidePlans episode={clear} requested={id}/></MemoryRouter>);
+    const ref=screen.getByTestId('reference-plan-document');
+    expect(ref.querySelectorAll('[data-alternative]')).toHaveLength(guideAlternatives(id).length);
+    for(const b of guideAlternatives(id)){
+      const branch=ref.querySelector('[data-alternative="'+b.id+'"]')!;
+      for(const text of [b.label,b.initial,b.monitor,b.destination,b.warning,...b.steps.map(s=>s[1])])
+        expect(branch).toHaveTextContent(text);
+    }
+    expect(ref).not.toHaveTextContent('Fuente pendiente de verificación');
+    expect(screen.getByTestId('guide-locale-treatment')).toHaveAttribute('data-reason','draft');
+    if(id==='potassium-emergencies')expect(ref.querySelectorAll('[data-step]')).toHaveLength(12);
+    if(id==='cns-infection'){
+      expect(ref.querySelector('[data-focus="cns"]')).toHaveTextContent('Ceftriaxona');
+      expect(ref.querySelector('[data-focus="lung"]')).toBeNull();
+      const products=ref.querySelector('[data-product-references]');
+      expect(products).toHaveTextContent('al menos 50 kg');
+      expect(products).toHaveTextContent('volumen total de 50 mL');
+      expect(products).toHaveTextContent('14–21 días');
+      expect(products).toHaveTextContent('10 días');
+      expect(products).toHaveTextContent('No se ha fijado una duración automática');
+      expect(products?.querySelectorAll('a[href^="https://"]')).toHaveLength(3);
+    }
+    if(id==='hypertensive-emergencies'){
+      expect(ref).toHaveTextContent('Referencia informativa de antihipertensivos IV');
+      expect(ref.querySelector('[data-product-references]')).toHaveTextContent('No sumar las dos pautas');
+      expect(ref.querySelector('[data-product-references]')).toHaveTextContent('200 mg');
+    }
+    expect(ref.querySelector('[data-product-references] input')).toBeNull();
+    const codes=id==='tension-pneumothorax'?['PROC-THX-001','PROC-THX-003']:
+      id==='cns-infection'?['PROC-NEURO-001']:id==='cardiac-tamponade-pericardial-emergency'?['PROC-CV-006']:[];
+    for(const code of codes){
+      const sheet=getProcedureSheet(code)!;
+      const el=ref.querySelector('[data-guide-procedure="'+code+'"]')!;
+      for(const label of ['Indicaciones','Contraindicaciones/precauciones','Material','STOP','Técnica paso a paso','Complicaciones','Confirmación','Fuentes'])
+        expect(el.textContent).toContain(sheet.provenance.sections[label]);
+    }
+  });
   it('no arrastra decisiones al cambiar de guía ni de episodio y limita la impresión a la referencia',async()=>{
     await i18n.changeLanguage('es');
     const view=(version:number)=><MemoryRouter><GuidePlans key={version} episode={{...clear,blocking:true}}/></MemoryRouter>;
@@ -38,6 +81,10 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     fireEvent.click(screen.getByRole('button',{name:'Imprimir / guardar PDF (A4)'}));
     await waitFor(()=>expect(print).toHaveBeenCalledOnce());
     expect(document.querySelector('[data-print-document]')).toHaveTextContent(paths['tension-pneumothorax'].es[1]!);
+    const printRoot=document.querySelector('[data-print-document]')!;
+    expect(printRoot.querySelectorAll('[data-guide-procedure]')).toHaveLength(2);
+    expect(printRoot).toHaveTextContent('TRADUCCIÓN CLÍNICA PENDIENTE');
+    expect(printRoot.querySelector('[data-guide-check]')).toBeNull();
     fireEvent(window,new Event('afterprint'));
     rerender(view(2));
     expect(screen.queryByTestId('reference-plan-document')).toBeNull();

@@ -43,7 +43,7 @@ export function PlanDocumentBody({doc}:{doc:PlanDocument}) {
             {t.branches.length>0&&<p className="text-sm">Rama(s): {t.branches.join(' | ')}</p>}
             <p className="text-sm">Fuente(s): {t.sources.join(', ')}</p>
           </div>)}</div>;})}
-      {!doc.treatments.length&&<p>Sin pauta farmacológica generable sin datos del caso.</p>}
+      {!doc.treatments.length&&<p>{doc.family==='guide'?'Las pautas disponibles son de consulta. No se genera una orden farmacológica.':'Sin pauta farmacológica generable sin datos del caso.'}</p>}
     </section>
     <Section title="Vigilancia, enfermería y reevaluación" items={doc.monitoring}/>
     <Section title="Escalada, destino y seguimiento" items={doc.destination}/>
@@ -67,7 +67,7 @@ export default function ReferencePlanDocument({family,planKey,title}:{family:Pla
   return <ReferencePreview doc={doc}/>;
 }
 
-export function ReferencePreview({doc}:{doc:PlanDocument}) {
+export function ReferencePreview({doc,children}:{doc:PlanDocument;children?:React.ReactNode}) {
   const [printing,setPrinting]=useState(false);
   const {i18n}=useTranslation();
   // The clinical content of these plans exists only in Spanish: in any other language it is flagged, never passed off as a translation.
@@ -81,21 +81,21 @@ export function ReferencePreview({doc}:{doc:PlanDocument}) {
     window.setTimeout(()=>{window.print();},0);
   };
   const algorithm=doc.decisions.length+doc.algorithm.length;
-  const runningNotice=`BORRADOR NO VALIDADO · DOCUMENTO DE REFERENCIA · no ejecutable · ${doc.title}${untranslated?' · ORIGINAL EN ESPAÑOL SIN TRADUCIR · UNTRANSLATED SPANISH ORIGINAL':''}`;
+  const runningNotice=`BORRADOR NO VALIDADO · DOCUMENTO DE REFERENCIA · no ejecutable · ${doc.title}${doc.family==='guide'?' · TRADUCCIÓN CLÍNICA PENDIENTE':''}${untranslated?' · ORIGINAL EN ESPAÑOL SIN TRADUCIR · UNTRANSLATED SPANISH ORIGINAL':''}`;
   return <section className="card space-y-3 p-4" aria-label="Documento clínico de referencia" data-testid="reference-plan-document">
     <h2 className="text-lg font-bold">Documento de referencia · algoritmo y alternativas</h2>
     <p className="font-semibold">BORRADOR NO VALIDADO · consultable sin rellenar el formulario · no es una orden médica ni un plan individual.</p>
     {untranslated&&<p role="note" lang="es" className="font-semibold text-warn" data-translation-status="pending">TRADUCCIÓN CLÍNICA PENDIENTE · CLINICAL TRANSLATION PENDING: este documento clínico solo está disponible en su original en español; no es una traducción verificada.</p>}
-    <p className="text-sm">{algorithm} pasos de algoritmo · {doc.treatments.length} pautas de referencia · {doc.sources.length} fuentes · {doc.gaps.length} limitaciones declaradas.</p>
+    <p className="text-sm">{algorithm} pasos de algoritmo · {doc.family==='guide'?'consulta sin prescripción':doc.treatments.length+' pautas de referencia'} · {doc.sources.length} fuentes · {doc.gaps.length} limitaciones declaradas.</p>
     <div className="flex flex-wrap gap-2">
       <button type="button" className="btn-ghost min-h-9 px-3" data-print-reference onClick={print}>{untranslated?'Imprimir el original en español, sin traducir (A4) · Print the untranslated Spanish original (A4)':'Imprimir / guardar PDF (A4)'}</button>
     </div>
     <details open={doc.family==='guide'&&!untranslated?true:undefined} data-reference-details><summary className="cursor-pointer underline">Ver el documento completo</summary>
-      <div className="mt-3"><PlanDocumentBody doc={doc}/></div></details>
+      <div className="mt-3"><PlanDocumentBody doc={doc}/>{children}</div></details>
     {printing&&createPortal(<div className="plan-print-root" data-print-document>
       {/* The thead repeats on every printed page: the draft status (and, outside Spanish, the untranslated-original label) is never lost on page 2+. */}
       <table className="plan-print-frame"><thead><tr><td data-print-running-notice>{runningNotice}</td></tr></thead>
-        <tbody><tr><td>{untranslated&&<p role="note" className="plan-print-translation" data-translation-status="pending">{TRANSLATION_PRINT_NOTE}</p>}<PlanDocumentBody doc={doc}/></td></tr></tbody></table>
+        <tbody><tr><td>{untranslated&&<p role="note" className="plan-print-translation" data-translation-status="pending">{TRANSLATION_PRINT_NOTE}</p>}<PlanDocumentBody doc={doc}/>{children}</td></tr></tbody></table>
     </div>,document.body)}
   </section>;
 }

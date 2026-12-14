@@ -1,3 +1,4 @@
+import {checkGuideSample,type Sample} from './guidePotassium';
 import {actionChecks} from './actionReview';
 import type {EpisodePlanFacts} from './episodePlanFacts';
 import type {PlanSnapshot} from './planDocument';
@@ -185,11 +186,16 @@ const branches:Record<GuideKey,Branch[]>={
 
 const scope='He confirmado que se trata de un adulto no gestante y he revisado alergias, medicación e interacciones del episodio.';
 
+/** Browse without satisfying checks or creating episode actions. */
+export function guideAlternatives(key:GuideKey):readonly Readonly<Branch>[] {
+  return branches[key];
+}
+
 export function guideBranches(key:GuideKey):readonly Option[]{
   return branches[key].map(({id,label,checks})=>({id,label,checks:[scope,...checks]}));
 }
 
-export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,episode:EpisodePlanFacts):PlanSnapshot{
+export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,episode:EpisodePlanFacts,sample?:Sample):PlanSnapshot{
   const {hold,exclude,blocks,missing}=actionChecks();
   const branch=branches[key].find(b=>b.id===branchId);
   const id=key+'-'+branchId;
@@ -200,6 +206,8 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   if(episode.blocking||episode.conflicts.length||episode.needsReview.length)
     hold('*','Resolver los bloqueos, discrepancias y datos pendientes de revisión en la historia.');
   if(!branch)return {missing,blocks,actions:[],initial:[],lines:[],monitoring:[],destination:[],warnings:[],sourceIds:[]};
+  const match=key==='potassium-emergencies'&&sample?checkGuideSample(branchId,sample):undefined;
+  if(match?.reason)hold('*',match.reason);
   const doc=guideReference(key);
   const source=branch.primary??key;
   const sourceIds=[...new Set([source,...branch.steps.map(step=>step[2]??source)])];
@@ -219,6 +227,6 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const actions:PlanAction[]=branch.steps.map(([title,detail,ref],i)=>({
     id:id+'-'+i,title,status:'CONDICIONAL',detail,source:ref??source,
   }));
-  return {missing,blocks,actions,initial:[branch.initial],lines:[],monitoring:[branch.monitor],
+  return {missing,blocks,actions,initial:match?.receipt?[match.receipt,branch.initial]:[branch.initial],lines:[],monitoring:[branch.monitor],
     destination:[branch.destination],warnings:[branch.warning],sourceIds};
 }
