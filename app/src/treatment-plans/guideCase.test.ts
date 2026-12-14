@@ -430,15 +430,19 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;
     expect(simulate(row,{listeria:true,ampBase:'12',ampCount:'4'},'70','85','6','47',allergy).missing).toEqual([]);
   });
-  it.each(['20','25','30'])('S-2 · retener ajuste ambiguo a ClCr %s',cl=>{
+  it.each(['20','20,1','25','29.9','30'])('S-2 · límite de simulación a ClCr %s',cl=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;
-    expectHeld(simulate(row,{listeria:true,ampBase:'12',ampCount:'4',ampDaily:'8'},'70',cl));
+    for(const [ampBase,ampDaily,ampCount] of [['8','3','3'],['9','6','3'],['12','8','4'],['16','10,667','4']]){
+      const held=simulate(row,{listeria:true,ampBase,ampCount,ampDaily},'70',cl);
+      expectHeld(held);
+      expect(held.missing.join(' ')).toContain('1 g cada 8 h');
+    }
     expect(simulate(row,{},'70',cl).missing).toEqual([]);
   });
   it('D-SNC · solo dosis transcritas compatibles con base, ClCr y límites',()=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;
     const selection={listeria:true,ampBase:'12',ampCount:'4'};
-    for(const [cl,ampBase,ampCount,ampDaily] of [['31','8','3',''],['85','16','4',''],['19','9','3','3'],['10','9','3','3']]){
+    for(const [cl,ampBase,ampCount,ampDaily] of [['30,1','8','3',''],['19,9','9','3','3'],['31','8','3',''],['85','16','4',''],['19','9','3','3'],['10','9','3','3']]){
       const plan=simulate(row,{listeria:true,ampBase,ampCount,ampDaily},'70',cl);
       expect(plan.lines.find(l=>l.name==='Ampicilina Noridem')).toMatchObject({dose:(ampDaily||ampBase)+' g/día',sources:expect.arrayContaining(['97cbd2d339f072'])});
     }

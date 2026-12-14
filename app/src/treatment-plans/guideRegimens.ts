@@ -179,8 +179,9 @@ export function noridem(facts:EpisodePlanFacts,s:Selection):{issue:string;line?:
   const count=s.ampCount;
   const daily=cl>30?base:grams(s.ampDaily);
   if(!Number.isFinite(cl)||cl<10)return {issue:'ClCr ausente o incompatible con esta distribución. Conciliar con farmacia.'};
-  // S-2: §4.2 gives a fraction, but does not define the severe impairment threshold.
-  if(cl>=20&&cl<=30)return {issue:'ClCr de 20 a 30 mL/min. Pauta de Noridem retenida hasta conciliar con farmacia el límite de insuficiencia renal grave.'};
+  // S-2, owner decision 2: extend the ceiling to the entire 20–30 band in simulation.
+  // Even two thirds of the lowest usual adult daily amount exceed that ceiling.
+  if(cl>=20&&cl<=30)return {issue:'ClCr de 20 a 30 mL/min. Pauta de Noridem retenida. Dos tercios de la pauta habitual superan el límite de 1 g cada 8 h aprobado para la simulación. Conciliar con farmacia.'};
   if(!(base>=8000&&base<=16000)||(count!=='3'&&count!=='4'))
     return {issue:'Transcribir la pauta habitual de Noridem dentro del rango adulto y el número de dosis.'};
   // Compare manual entries in mg. Never propose a rounded dose or interval.
@@ -195,7 +196,7 @@ export function noridem(facts:EpisodePlanFacts,s:Selection):{issue:string;line?:
 export const additionalCoverage:Regimen[]=[
   {id:'listeria',branches:bacterial,label:'Cobertura adicional de Listeria',source:'97cbd2d339f072',extra:'cns-infection',
     check:'He confirmado riesgo de Listeria según OMS B.2.2, ausencia de hipersensibilidad conocida o sospechada a betalactámicos y de ictericia o insuficiencia hepática previas por ampicilina, ClCr, pauta transcrita y ausencia de conflicto con los límites de insuficiencia renal grave. No seleccionada por edad.',
-    detail:'Referencia de ficha, no sumar a la propuesta individual · Ampicilina Noridem · meningitis por Listeria en adultos · 8–16 g/día IV en 3–4 dosis. ClCr >30 mL/min sin ajuste, 20–30 dos tercios, <20 un tercio. En insuficiencia renal grave no superar 1 g cada 8 h. Si ClCr <10, intervalo de 12–15 h. Conciliar con farmacia ante cualquier conflicto. No reducir por mejoría clínica en meningitis (ficha 91126 §4.2). Conciliar el ajuste renal por separado. '+ampAdministration},
+    detail:'Referencia de ficha, no sumar a la propuesta individual · Ampicilina Noridem · meningitis por Listeria en adultos · 8–16 g/día IV en 3–4 dosis. ClCr >30 mL/min sin ajuste, 20–30 dos tercios, <20 un tercio. En insuficiencia renal grave no superar 1 g cada 8 h. Con ClCr de 20 a 30 mL/min, la propuesta individual de Noridem queda retenida. En simulación se aplica también el límite de 1 g cada 8 h a todo este tramo. Dos tercios de la pauta habitual lo superan. La ficha no define la gravedad por ese intervalo. Si ClCr <10, intervalo de 12–15 h. Conciliar con farmacia ante cualquier conflicto. No reducir por mejoría clínica en meningitis (ficha 91126 §4.2). Conciliar el ajuste renal por separado. '+ampAdministration},
   {id:'resistance',branches:bacterial,label:'Cobertura adicional de neumococo resistente',source:'cns-infection',
     check:'He confirmado alta resistencia neumocócica local a penicilina o cefalosporinas de tercera generación y revisado alergias, función renal y protocolo.',
     detail:'Valorar vancomicina IV añadida a la cobertura de base con infecciosas. Verificar exposición, monitorización y ajuste renal según protocolo. Sin pauta automática.'},

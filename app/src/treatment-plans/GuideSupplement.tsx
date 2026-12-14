@@ -107,7 +107,6 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
       {branch.id.startsWith('bacterial-')&&<aside className="border-s-4 border-warn ps-2">
         <strong>Listeria · selección manual según ficha española</strong>
         <p>Si corresponde cobertura adicional y se permiten betalactámicos, no asumir que la pauta de la OMS para ampicilina IV en adultos coincide con la ficha española de Noridem. Difieren los intervalos y debe revisarse la función renal. No trasladar el intervalo pediátrico al adulto ni asignar esta presentación al esquema OMS. Resolver con infecciosas y farmacia.</p>
-        <p>Con ClCr de 20 a 30 mL/min, la propuesta individual de Noridem queda retenida hasta conciliar con farmacia el límite de insuficiencia renal grave. La ficha no define la gravedad por ese intervalo.</p>
         {cite('e1baa425d5e771')} {cite('97cbd2d339f072')}
       </aside>}
       {branch.id==='peptic'&&<aside className="rounded-xl border p-3" data-oral-continuation>
