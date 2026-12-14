@@ -150,6 +150,19 @@ describe('HDA · selección explícita por contexto',()=>{
       }
     }
   });
+  it.each(['esophageal','gastric'])('HDA/D2 · %s no se acepta por el canal de alternativa adicional',focus=>{
+    const branch=options.find(b=>b.id==='variceal')!;
+    const build=(selection:Record<string,unknown>)=>buildGuideCase(branch.key,branch.id,confirm(branch.checks),adult,undefined,selection);
+    for(const plan of [build({option:focus,confirmed:true}),build({option:focus,confirmed:true,focusConfirmed:true}),
+      build({option:focus,confirmed:true,focus,focusConfirmed:true})]){
+      expectHeld(plan);
+      expect(plan.actions.some(a=>a.id.endsWith('-option')||a.id.endsWith('-focus'))).toBe(false);
+    }
+    expect(build({option:focus,confirmed:true}).missing.map(m=>JSON.stringify(m)).join(' ')).toContain('control del foco');
+    const valid=build({focus,focusConfirmed:true});
+    expect(valid.missing).toEqual([]);
+    expect(valid.actions.some(a=>a.id.endsWith('-focus'))).toBe(true);
+  });
   it.each([
     ['peptic','ppi-continuous'],['peptic','ppi-intermittent'],
     ['variceal','terlipressin'],['variceal','octreotide'],['variceal','somatostatin'],

@@ -250,6 +250,9 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     guideChoices(branchId).find(c=>isVaricealFocus(c.id)&&c.id===selection.focus):undefined;
   if(selection.focus&&(!focus||(choice&&isVaricealFocus(choice.id)))){
     hold('*','El control del foco debe corresponder a una única localización varicosa.');
+  }else if(choice&&isVaricealFocus(choice.id)){
+    // A source location is reviewed only through the focus channel, never as the additional alternative.
+    hold('*','La localización varicosa se registra en el control del foco, no como alternativa adicional.');
   }
   for(const selected of [choice,focus]){
     if(selected&&Object.hasOwn(selection.considered??{},selected.id))
