@@ -109,6 +109,12 @@ for (const base of ['/clinical', '/guides']) {
       expect(note).toHaveTextContent(first);
       expect(note).toHaveTextContent(hikma);
       expect(note).toHaveTextContent(trandate);
+      const onesource = within(note).getByRole('link', { name: /Onesource/ }).closest('li');
+      expect(onesource).toHaveTextContent({
+        es: 'No debe usarse si hay antecedentes de obstrucción de las vías respiratorias',
+        pt: 'Não deve ser utilizado em caso de antecedentes de obstrução das vias respiratórias',
+        en: 'Should not be used in patients with a history of obstructive airway disease',
+      }[lang as 'es' | 'pt' | 'en']);
       expect(within(note).getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([
         'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6cb2c117-584c-4440-acfb-e4b1af4dc509',
         'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=99a715a0-4579-410c-b102-7ef6fab8db55',

@@ -89,19 +89,19 @@ function ReferenceSelector() {
 const respiratoryLabels = {
   es: {
     check: 'La ausencia de broncoespasmo activo no garantiza que pueda usarse labetalol. Consulte la ficha del producto exacto.',
-    onesource: 'Contraindicado en asma bronquial. Evitar si hay antecedentes de obstrucción de las vías respiratorias.',
+    onesource: 'Contraindicado en asma bronquial. No debe usarse si hay antecedentes de obstrucción de las vías respiratorias.',
     hikma: 'Contraindicado en asma bronquial o enfermedad obstructiva de las vías respiratorias.',
     trandate: 'No usar en caso de asma o antecedentes de obstrucción de las vías respiratorias.',
   },
   pt: {
     check: 'A ausência de broncospasmo ativo não garante que o labetalol possa ser utilizado. Consulte a informação do produto específico.',
-    onesource: 'Contraindicado na asma brônquica. Evitar em caso de antecedentes de obstrução das vias respiratórias.',
+    onesource: 'Contraindicado na asma brônquica. Não deve ser utilizado em caso de antecedentes de obstrução das vias respiratórias.',
     hikma: 'Contraindicado na asma brônquica ou doença obstrutiva das vias respiratórias.',
     trandate: 'Não utilizar em caso de asma ou antecedentes de obstrução das vias respiratórias.',
   },
   en: {
     check: 'Absence of active bronchospasm does not establish eligibility. Check the exact product label.',
-    onesource: 'Contraindicated in bronchial asthma. Avoid use with a history of obstructive airway disease.',
+    onesource: 'Contraindicated in bronchial asthma. Should not be used in patients with a history of obstructive airway disease.',
     hikma: 'Contraindicated in bronchial asthma or obstructive airway disease.',
     trandate: 'Do not use in patients with asthma or a history of airway obstruction.',
   },
