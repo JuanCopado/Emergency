@@ -473,6 +473,59 @@ describe('IMP-12 · circuito sintético',()=>{
     expect(current.adultPlanReview).toBeFalsy();
     expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
   });
+  it.each(['catheter','open'])('%s · cambiar de lado elimina los datos técnicos y exige nueva revisión',async branch=>{
+    mount('tension-pneumothorax');
+    const ui=await enter();
+    const change=(label:string,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
+    change('Rama clínica',branch);
+    fireEvent.click(ui.getByLabelText('Lado derecho'));
+    const site='Sitio anatómico previsto',device='Material o dispositivo previsto';
+    change(site,'Punto A');
+    change(device,'Equipo B');
+    const review=()=>{
+      for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
+      fireEvent.click(ui.getByRole('checkbox'));
+      for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
+      fireEvent.click(ui.getByText('Vincular actuaciones revisadas'));
+    };
+    review();
+    expect(current.workspaceFinal).toContain('lado derecho · sitio previsto Punto A');
+    const project=(language:ClinicalNotePayload['language']='es-ES')=>{
+      const note=structuredClone(rawNote) as ClinicalNotePayload;
+      note.language=language;
+      note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+      note.evidence_refs=current.adultPlanReview?.evidenceRefs??[];
+      Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
+        source_metadata_checked:true,burned_in_identifiers_checked:true});
+      Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+      return candidateExportProjection(note,current,{});
+    };
+    expect(project().sections.medications).toContain('Punto A');
+    fireEvent.click(ui.getByLabelText('Lado izquierdo'));
+    expect(episodePlanDocumentsCurrent(current)).toBe(false);
+    expect(project).toThrow(/revisión/);
+    expect(ui.getByLabelText(site)).toHaveValue('');
+    expect(ui.getByLabelText(device)).toHaveValue('');
+    expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+    expect(ui.getByLabelText('Lado izquierdo')).toBeChecked();
+    change(site,'Punto C');
+    change(device,'Equipo D');
+    review();
+    const output=project();
+    for(const {code} of LANGUAGES){
+      await act(async()=>{await i18n.changeLanguage(code);});
+      const language=code==='es'?'es-ES':code==='pt'?'pt-PT':code==='zh'?'zh':'en';
+      const translated=project(language);
+      for(const text of [translated.sections.medications,translated.note.discharge!.report]){
+        expect(text).toContain('lado izquierdo · sitio previsto Punto C · material previsto Equipo D');
+        expect(text).not.toMatch(/Punto A|Equipo B/);
+      }
+    }
+    for(const text of [current.workspaceFinal,output.sections.medications,output.note.discharge!.report]){
+      expect(text).toContain('lado izquierdo · sitio previsto Punto C · material previsto Equipo D');
+      expect(text).not.toMatch(/Punto A|Equipo B/);
+    }
+  },15000);
   it('no admite la indicación técnica con material incompleto',async()=>{
     mount('tension-pneumothorax');
     const ui=await enter();

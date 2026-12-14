@@ -100,7 +100,8 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
     ...(field==='kclDiuresis'?{kclProduct:selection.kclProduct,kclRenal:selection.kclRenal,kclReviewedProduct:selection.kclProduct}:{}),
     ...(field==='braunReview'?{kclProduct:selection.kclProduct,kclRenal:selection.kclRenal,
       kclDiuresis:selection.kclDiuresis,kclReviewedProduct:selection.kclReviewedProduct}:{}),
-    option:selection.option,focus:selection.focus,side:selection.side,site:selection.site,device:selection.device,[field]:value});
+    option:selection.option,focus:selection.focus,side:selection.side,
+    ...(field==='side'?{}:{site:selection.site,device:selection.device}),[field]:value});
   const plan=buildGuideCase(id,selected?.id??'',answers,episode,sample,selection);
   const blocks=episodeActionBlocks(episode,[...plan.lines]);
   const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??id},blocks);
