@@ -37,6 +37,7 @@ export function checkKclReview(s:Selection){
 }
 export const peripheralFields=[
   ['kAmount','Cantidad propuesta de potasio (mmol)'],
+  ['kVolume','Volumen final tras dilución (mL)'],
   ['kConcentration','Concentración final (mmol/L)'],
   ['kRate','Ritmo de potasio (mmol/h)'],
   ['kDaily','Aporte diario total incluido el propuesto (mmol)'],
@@ -47,14 +48,18 @@ export const peripheralFields=[
 export function checkPeripheralKcl(s:Selection){
   const product=checkKclReview(s);
   if(product.issue||!product.product?.source)return {issue:product.issue};
-  const [amount,concentration,rate,total]=peripheralFields.map(([field])=>{
+  const [amount,volume,concentration,rate,total]=peripheralFields.map(([field])=>{
     const text=s[field]??'';
-    return /^\d{1,3}(?:[.,]\d{1,2})?$/u.test(text)?Number(text.replace(',','.')):NaN;
-  }) as [number,number,number,number];
-  if(![amount,concentration,rate,total].every(n=>n>0))
-    return {issue:'Transcribir cuatro cantidades positivas sin unidades añadidas y con hasta dos decimales. No se calcula la dosis.'};
+    return /^\d{1,4}(?:[.,]\d{1,2})?$/u.test(text)?Number(text.replace(',','.')):NaN;
+  }) as [number,number,number,number,number];
+  if(![amount,volume,concentration,rate,total].every(n=>n>0))
+    return {issue:'Transcribir cinco cantidades positivas sin unidades añadidas y con hasta dos decimales. No se calcula la dosis.'};
+  // Compare integer hundredths exactly, without generating a dose or an infusion setting.
+  const scaled=(n:number)=>Math.round(100*n);
+  if(scaled(amount)*100000!==scaled(volume)*scaled(concentration))
+    return {issue:'No concuerdan la cantidad, el volumen final y la concentración transcritos.'};
   if(amount>total||total>150)return {issue:'Revisar suma de aportes. El total debe incluir esta reposición y no superar 150 mmol/día en esta propuesta.'};
   if(concentration>40||rate>10)return {issue:'Fuera del alcance periférico general de esta simulación. Revisar concentración y ritmo con farmacia. No extrapolar excepciones.'};
   return {issue:'',detail:'Cotejo manual · '+peripheralFields.map(([key,label])=>label+' = '+s[key]).join(' · ')+
-    '. Cantidades transcritas, no calculadas. Comprobar pérdidas, equilibrio ácido-base, diuresis y función renal antes de continuar. Revisar IECA, ARA-II, AINE, ciclosporina y tacrolimus por riesgo de hiperpotasemia.'};
+    '. Cantidades transcritas, no calculadas. Comprobar pérdidas, equilibrio ácido-base, diuresis y función renal antes de continuar. Revisar IECA, ARA-II, AINE, ciclosporina y tacrolimus por riesgo de hiperpotasemia. Si aparece hiperpotasemia o toxicidad eléctrica, interrumpir el aporte, comprobar ECG y muestra y activar el circuito urgente de hiperpotasemia con críticos.'};
 }

@@ -1,4 +1,4 @@
-import {adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {RegimenDetails} from './RegimenDetails';
 import {guideLabels} from './guideLabels';
 import {peripheralFields,braunContraindications,checkKclReview,kclProducts} from './kclReview';
@@ -91,13 +91,14 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const considered=Object.fromEntries(Object.entries(fields)
     .filter(([field,value])=>field.startsWith('reason:')&&value!=='')
     .map(([field,value])=>[field.slice(7),String(value)]));
-  const selection={kAmount:String(fields.kAmount??''),kConcentration:String(fields.kConcentration??''),
+  const selection={moderate:fields.moderate===true,listeria:fields.listeria===true,resistance:fields.resistance===true,
+    kVolume:String(fields.kVolume??''),kAmount:String(fields.kAmount??''),kConcentration:String(fields.kConcentration??''),
     kRate:String(fields.kRate??''),kDaily:String(fields.kDaily??''),adjunct:String(fields.adjunct??''),regimen:String(fields.regimen??''),reviewedRegimen:String(fields.reviewedRegimen??''),prophylaxis:fields.prophylaxis===true,
     braunReview:String(fields.braunReview??''),kclReviewedProduct:String(fields.kclReviewedProduct??''),kclDiuresis:String(fields.kclDiuresis??''),
     kclProduct:String(fields.kclProduct??''),kclRenal:String(fields.kclRenal??''),considered,focus:String(fields.focus??''),focusConfirmed:fields.focusReviewed===true,
     option:String(fields.option??''),confirmed:fields.optionReviewed===true,
     side:String(fields.side??''),site:String(fields.site??''),device:String(fields.device??'')};
-  const adjunct=adjunctFor(selected?.id??'',selection);
+  const adjunct=selected?.id==='hyper-ecg'&&isModerate(sample)?undefined:adjunctFor(selected?.id??'',selection);
   const profiles=regimens(selected?.id??'',selection);
   const profile=profiles.find(p=>p.id===selection.regimen);
   const renal=checkKclReview(selection);
@@ -236,7 +237,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
         <legend>Modalidad prevista · simulación sin prescripción</legend>
         <label>Producto, fase o técnica
           <select className="input" value={selection.regimen}
-            onChange={e=>write({...fields,regimen:e.target.value,reviewedRegimen:'',adjunct:'',kAmount:'',kConcentration:'',kRate:'',kDaily:'',safety:false})}>
+            onChange={e=>write({...fields,regimen:e.target.value,kVolume:'',moderate:false,listeria:false,resistance:false,reviewedRegimen:'',adjunct:'',kAmount:'',kConcentration:'',kRate:'',kDaily:'',safety:false})}>
             <option value="">Sin modalidad adicional</option>
             {profiles.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}
           </select>
@@ -249,9 +250,19 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
           </label>)}
           <label className="block"><input type="checkbox" checked={selection.reviewedRegimen===profile.id}
             disabled={id==='tension-pneumothorax'&&!!pleuralIssue(selection)||!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
-            onChange={e=>write({...fields,reviewedRegimen:e.target.checked?profile.id:'',adjunct:'',safety:false})}/> {profile.check}</label>
+            onChange={e=>write({...fields,reviewedRegimen:e.target.checked?profile.id:'',moderate:false,listeria:false,resistance:false,adjunct:'',safety:false})}/> {profile.check}</label>
         </>}
       </fieldset>}
+      {profile?.id.startsWith('shift-')&&isModerate(sample)&&<label className="block">
+        <input type="checkbox" disabled={!selection.reviewedRegimen} checked={selection.moderate}
+          onChange={e=>write({...fields,moderate:e.target.checked,safety:false})}/> {moderateCheck}
+      </label>}
+      {profile?.id==='normon-meningitis'&&additionalCoverage.map(p=><fieldset className="rounded-xl border p-3" key={p.id}>
+        <legend>{p.label}</legend>
+        <RegimenDetails profile={p}/>
+        <label><input type="checkbox" disabled={!selection.reviewedRegimen} checked={fields[p.id]===true}
+          onChange={e=>write({...fields,[p.id]:e.target.checked,safety:false})}/> {p.check}</label>
+      </fieldset>)}
       {adjunct&&<fieldset className="space-y-2 rounded-xl border p-3" data-adjunct>
         <legend>{adjunct.label}</legend>
         <RegimenDetails profile={adjunct}/>

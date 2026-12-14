@@ -1,4 +1,4 @@
-import {adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {additionalCoverage,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {RegimenDetails} from './RegimenDetails';
 import {kclProducts} from './kclReview';
 import {guideChoices} from './guideInterventions';
@@ -109,7 +109,7 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
         <p>Si corresponde cobertura adicional y se permiten betalactámicos, no asumir que la pauta de la OMS para ampicilina IV en adultos coincide con la ficha española de Noridem. Difieren los intervalos y debe revisarse la función renal. No trasladar el intervalo pediátrico al adulto ni asignar esta presentación al esquema OMS. Resolver con infecciosas y farmacia.</p>
         {cite('e1baa425d5e771')} {cite('97cbd2d339f072')}
       </aside>}
-      {[...regimens(branch.id),...(adjunctFor(branch.id)?[adjunctFor(branch.id)!]:[]),...(branch.id==='variceal'?[prophylaxis]:[])].map(p=><section key={p.id} data-profile-ref={p.id} className="space-y-1 border-s-2 ps-3">
+      {[...additionalCoverage.filter(p=>p.branches.includes(branch.id)),...regimens(branch.id),...(adjunctFor(branch.id)?[adjunctFor(branch.id)!]:[]),...(branch.id==='variceal'?[prophylaxis]:[])].map(p=><section key={p.id} data-profile-ref={p.id} className="space-y-1 border-s-2 ps-3">
         <h5 className="font-semibold">{p.label} · consulta sin selección</h5>
         <RegimenDetails profile={p}/>
         <p>Criterio por confirmar · «{p.check}»</p>{cite(p.source)} {p.extra&&cite(p.extra)}

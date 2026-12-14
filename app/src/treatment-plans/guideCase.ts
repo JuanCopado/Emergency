@@ -1,4 +1,4 @@
-import {adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {checkPeripheralKcl,checkKclReview} from './kclReview';
 import {choiceIssue,guideChoices,isVaricealFocus,type Selection} from './guideInterventions';
 import {checkGuideSample,compareSample,type Sample} from './guidePotassium';
@@ -237,7 +237,7 @@ export function otherAlternatives(key:GuideKey,branchId:string,option?:string,fo
 export const pendingScope:Record<GuideKey,string>={
   'potassium-emergencies':'Sin cálculo de reposición IV total. La transcripción manual no autoriza ajuste renal ni rescate automático.',
   'hypertensive-emergencies':'Sin titulación automática. Verificar objetivo, exposición acumulada y tolerancia antes de cada ajuste.',
-  'cns-infection':'Cobertura adicional según OMS B.2.2. Sin selección automática por edad. Pauta y ajustes individuales pendientes (IMP12-SNC-01).',
+  'cns-infection':'Cobertura adicional según OMS B.2.2. Sin selección automática por edad. IMP12-SNC-01 · selección manual. Cobertura adicional, ajustes y duración requieren conciliación con el protocolo.',
   'upper-gi-bleeding':'Sin pauta predeterminada de IBP ni vasoactivo. IMP12-HDA-01 e IMP12-HDA-02 requieren selección manual y conciliación por producto.',
   'cardiac-tamponade-pericardial-emergency':'La propuesta no valida la técnica, el volumen de drenaje ni el soporte definitivo.',
   'tension-pneumothorax':'Técnica y material previstos sujetos a comprobación. No acredita descompresión ni drenaje realizados.',
@@ -247,14 +247,15 @@ export const pendingScope:Record<GuideKey,string>={
 export function pleuralIssue({side,site,device}:Selection){
   if(!['derecho','izquierdo'].includes(side??'')||![site,device].every(v=>typeof v==='string'&&/^[\p{L}\d][\p{L}\p{M}\d .\u00ba\u00aa\u00b0/()-]{1,79}$/u.test(v.trim())))
     return 'Completar lado, sitio anat\u00f3mico y dispositivo previstos sin identificadores ni instrucciones adicionales.';
-  const normalized=site!.normalize('NFKC').toLowerCase();
+  const normalized=[site,device].join(' / ').normalize('NFKC').toLowerCase();
   const words=normalized.split(/[^\p{L}\p{M}]+/u);
   const opposite=side==='derecho'
-    ?['izquierdo','izquierda','izq','esquerdo','esquerda','esq','left','gauche','links','sinistra','sinistro','\u043b\u0435\u0432\u044b\u0439','\u043b\u0435\u0432\u0430\u044f','\u0441\u043b\u0435\u0432\u0430','sol','kiri','\u0623\u064a\u0633\u0631','\u064a\u0633\u0627\u0631','\u092c\u093e\u092f\u093e\u0901','\u092c\u093e\u090f\u0902']
-    :['derecho','derecha','dcho','dcha','direito','direita','right','droit','droite','rechts','destra','destro','\u043f\u0440\u0430\u0432\u044b\u0439','\u043f\u0440\u0430\u0432\u0430\u044f','\u0441\u043f\u0440\u0430\u0432\u0430','sa\u011f','kanan','\u0623\u064a\u0645\u0646','\u064a\u0645\u064a\u0646','\u0926\u093e\u092f\u093e\u0901','\u0926\u093e\u090f\u0902'];
+    ?['izquierdo','izquierda','izq','izdo','izda','izqdo','izqda','esquerdo','esquerda','esq','left','gauche','links','sinistra','sinistro','\u043b\u0435\u0432\u044b\u0439','\u043b\u0435\u0432\u0430\u044f','\u0441\u043b\u0435\u0432\u0430','sol','kiri','\u0623\u064a\u0633\u0631','\u064a\u0633\u0627\u0631','\u092c\u093e\u092f\u093e\u0901','\u092c\u093e\u090f\u0902']
+    :['derecho','derecha','dcho','dcha','dch','der','direito','direita','right','droit','droite','rechts','destra','destro','\u043f\u0440\u0430\u0432\u044b\u0439','\u043f\u0440\u0430\u0432\u0430\u044f','\u0441\u043f\u0440\u0430\u0432\u0430','sa\u011f','kanan','\u0623\u064a\u0645\u0646','\u064a\u0645\u064a\u0646','\u0926\u093e\u092f\u093e\u0901','\u0926\u093e\u090f\u0902'];
   const conflict=side==='derecho'?/\u5de6|\uc67c\ucabd|\uc88c\uce21/u:/\u53f3|\uc624\ub978\ucabd|\uc6b0\uce21/u;
-  if(conflict.test(normalized)||words.some(word=>word==='bilateral'||opposite.includes(word)))
-    return 'El sitio contradice el lado seleccionado. Revisar la lateralidad antes de continuar.';
+  const ambiguous=/\b(?:ambos|ambas|bilateral(?:es)?|both)\b|(?:hemit[oó]rax|lado|sitio|lateral)\s+[edirl]\b|^[edirl]\s*\//u;
+  if(ambiguous.test(normalized)||conflict.test(normalized)||words.some(word=>opposite.includes(word)))
+    return 'Sitio o material con lateralidad incompatible o ambigua. Revisar la lateralidad antes de continuar.';
   return '';
 }
 
@@ -321,11 +322,15 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     if(issue)hold('procedure',issue);
   }
   if(selection.prophylaxis&&branchId!=='variceal')hold('*','Profilaxis fuera de la rama varicosa.');
+  const contextual=profile?.id.startsWith('shift-')&&isModerate(sample);
+  if(contextual&&selection.moderate!==true)hold('*','Confirmar por separado la indicación contextual de redistribución en hiperpotasemia moderada.');
+  const extra=additionalCoverage.filter(p=>p.id==='listeria'?selection.listeria===true:selection.resistance===true);
+  if(extra.length&&profile?.id!=='normon-meningitis')hold('*','La cobertura adicional exige confirmar la pauta de base compatible. Revisar alergias y riesgo.');
   const adjunct=selection.adjunct?adjunctFor(branchId,selection):undefined;
   if(selection.adjunct&&(!adjunct||selection.adjunct!==adjunct.id||!choice||choiceIssue(choice,sample)||
     key==='potassium-emergencies'&&!(Number(sample?.value.replace(',','.'))>=6.5)))
     hold('*','El adyuvante requiere la fase principal y sus criterios confirmados.');
-  const selectedProfiles=[...(adjunct?[adjunct]:[]),...(profile?[profile]:[]),...(selection.prophylaxis===true&&branchId==='variceal'?[prophylaxis]:[])];
+  const selectedProfiles=[...extra,...(adjunct?[adjunct]:[]),...(profile?[profile]:[]),...(selection.prophylaxis===true&&branchId==='variceal'?[prophylaxis]:[])];
   const citation=choice?.source??source;
   const sourceIds=[...new Set([source,...branch.steps.map(step=>step[2]??source),citation,
     ...selectedProfiles.flatMap(p=>p.extra?[p.source,p.extra]:[p.source]),...(product?.source?[product.source]:[])])];
@@ -362,7 +367,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   for(const p of selectedProfiles){
     const refs=p.extra?[p.source,p.extra]:[p.source];
     actions.push({id:id+'-profile-'+p.id,title:'Propuesta parcial · '+p.label,status:'CONDICIONAL',
-      source:p.source,detail:p.detail+(p.product?'\n'+peripheral?.detail:'')+'\nCriterio confirmado en simulación · '+p.check});
+      source:p.source,detail:p.detail+(p===profile&&contextual?'\n'+moderateCheck:'')+(p.product?'\n'+peripheral?.detail:'')+'\nCriterio confirmado en simulación · '+p.check});
     if(p.line)lines.push({...p.line,id:'guide-profile-'+p.id,sources:refs});
   }
   if(focus){

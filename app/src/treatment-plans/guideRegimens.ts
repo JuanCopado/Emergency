@@ -21,9 +21,10 @@ const labetalol={
 const cefSafety=[cef.contra,cef.limits,cef.monitor].join(' ');
 const profiles:Regimen[]=[
   ...['gluconate','chloride'].map(option=>({
-    id:'shift-'+option,option,branches:['hyper-ecg'],label:'Redistribución tras protección cardíaca · K ≥ 6,5 mmol/L',
-    source:'08b41f51d40574',detail:shift.detail,check:shift.confirm+' He confirmado hiperpotasemia grave fuera de parada y el plan de eliminación.',
-    line:shift.line,eligible:(_:EpisodePlanFacts,s?:Sample)=>numeric(s?.value)>=6.5,
+    id:'shift-'+option,option,branches:['hyper-ecg'],label:'Redistribución tras protección cardíaca · K ≥ 6,0 mmol/L según contexto',
+    source:'08b41f51d40574',detail:shift.detail,check:shift.confirm+' He confirmado el contexto fuera de parada y el plan de eliminación.',
+    line:{...shift.line!,condition:'Hiperpotasemia grave o moderada con indicación contextual confirmada. Vigilar glucemia y rebote. No sustituye la eliminación.'},
+    eligible:(_:EpisodePlanFacts,s?:Sample)=>numeric(s?.value)>=6,
   })),
   {id:'braun-peripheral',branches:['hypo-iv'],option:'pump',product:'es-60354',source:'ea5f6a90441f24',
     label:'Braun 60354 · comprobación de la reposición periférica',
@@ -39,14 +40,21 @@ const profiles:Regimen[]=[
   {...labetalol,id:'trandate-infusion',label:'España · '+lab.name+' · perfusión para otras causas',
     line:{name:lab.name,dose:'Aproximadamente 2 mg/min',route:'IV',timing:'Hasta respuesta. Interrumpir entonces y reevaluar.',
       administration:'Preparar 1 mg/mL en glucosa al 5 %. Confirmar límite individual y bomba. No aplicar al posinfarto.',condition:labetalol.check}},
+  {id:'aorta-labetalol',option:'aorta',branches:['organ-injury'],label:'Control inicial · España · Trandate IV',
+    source:'4907177b90618c',detail:labetalol.detail+' Verificar titulación con el protocolo aórtico. No importar límites de la rama general ni combinar con esmolol.',
+    check:'He confirmado indicación de control del impulso, objetivos de frecuencia y presión, tolerancia al betabloqueo y protocolo específico. Sin extrapolar una dosis general.'},
+  {id:'aorta-esmolol',option:'aorta',branches:['organ-injury'],label:'Control inicial · esmolol · conciliación de presentación',
+    source:'46fb0277f37188',detail:'Brevibloc 10 mg/mL no corresponde a la preparación de referencia de 20 mg/mL. Su ficha no recoge una pauta específica para disección. No trasladar la velocidad de otra formulación. Verificar protocolo con el equipo aórtico y farmacia. Monitorizar ECG y PA y detener titulación ante hipotensión o bradicardia.',
+    check:'He revisado la necesidad de control del impulso y la seguridad del betabloqueo. Pendiente validar indicación, producto y titulación. Sin orden de esmolol.'},
   ...(['aorta','neuro'] as const).map(option=>({
     id:'vasonase-'+option,option,branches:['organ-injury'],source:'60d6ffca1461da',
-    label:'España · Vasonase 1 mg/mL · '+(option==='aorta'?'disección tras control del impulso':'encefalopatía hipertensiva'),
+    label:'España · Vasonase 1 mg/mL · '+(option==='aorta'?'disección tras control del impulso':'encefalopatía hipertensiva · consulta sin dosis'),
     eligible:(e:EpisodePlanFacts)=>numeric(e.values.age)<65,
     check:(option==='aorta'?'He confirmado disección y presión persistente por encima del objetivo tras control del impulso con betabloqueante. Mantener el control de frecuencia.':'He confirmado encefalopatía hipertensiva, sin aplicar esta pauta a un ictus.')+
       ' He comprobado objetivo específico, sin insuficiencia renal o hepática, estenosis aórtica grave, hipertensión compensatoria, angina inestable, infarto en los últimos 8 días ni hipersensibilidad.',
     detail:'Hospital con vigilancia continua. Comprobar interacciones CYP3A4. Revisar presión y frecuencia al menos cada 5 minutos durante la perfusión y continuar hasta estabilización, al menos 12 horas tras finalizar. Ante hipotensión o taquicardia refleja reevaluar de inmediato y valorar reducir a la mitad o suspender.',
-    line:{name:'Nicardipino · Vasonase',dose:'3–5 mg/h durante 15 minutos',route:'IV',
+    // A neurological target requires its own pathway. Do not project a general dose.
+    line:option==='neuro'?undefined:{name:'Nicardipino · Vasonase',dose:'3–5 mg/h durante 15 minutos',route:'IV',
       timing:'Si es preciso subir, escalones de 0,5 o 1 mg/h cada 15 minutos. Máximo 15 mg/h. Al objetivo reducir progresivamente, habitualmente a 2–4 mg/h.',
       administration:'Perfusión continua con bomba, nunca en bolo. En vía no central diluir a 0,1–0,2 mg/mL con solución compatible.',
       condition:'Solo pauta general de adulto menor de 65 años sin necesidad de ajuste. Vigilar transición a tratamiento oral.'},
@@ -91,7 +99,7 @@ const profiles:Regimen[]=[
     line:{name:'Esomeprazol · Normon',dose:'80 mg en 30 minutos',route:'IV',timing:'Después 8 mg/h durante 71,5 horas. Total 72 horas incluida la carga.',
       administration:'Para 80 mg disolver dos viales de 40 mg en hasta 100 mL de NaCl al 0,9 %. Comprobar recambios con farmacia.',condition:'Solo tras hemostasia endoscópica. No extrapolar a insuficiencia hepática grave.'}},
   ...(['IV','oral'] as const).map(route=>({
-    id:'ppi-'+route,branches:['peptic'],option:'ppi-intermittent',source:'upper-gi-bleeding',label:'IBP intermitente · '+route,
+    id:'ppi-'+route,branches:['peptic'],option:'ppi-intermittent',source:'upper-gi-bleeding',label:'Consulta sin pauta individual · IBP intermitente · '+route,
     detail:'Alternativa de alta dosis por vía '+route+' cada 12 horas tras hemostasia. Concretar producto, dosis y transición con digestivo. Vigilar recidiva.',
     check:'He verificado viabilidad de la vía '+route+' y protocolo de alta dosis. Sin sumar perfusión continua.',
   })),
@@ -103,7 +111,7 @@ const profiles:Regimen[]=[
       const w=numeric(e.values.weight);
       return w>0&&(band==='under'?w<50:band==='middle'?w>=50&&w<=70:w>70);
     },
-    detail:'Vigilar PA, ECG, QT, oxigenación, isquemia, sodio y balance. Revisar reacciones adversas de inmediato. Prevalece el máximo de esta presentación sobre el intervalo general de la guía.',
+    detail:'Vigilar PA, ECG, QT, oxigenación, isquemia, sodio y balance. Ante reacción adversa reevaluar de inmediato. Si procede continuar, la ficha permite reducir las dosis posteriores a 1 mg IV cada 4 horas. Sin cambio automático. Prevalece el máximo de esta presentación sobre el intervalo general de la guía.',
     line:{name:'Terlipresina acetato · Glypressin',dose:['1 mg','1,5 mg','2 mg'][i]!,route:'IV',timing:'Bolo cada 4 horas. Revisar control de la hemorragia a las 24 horas. Máximo 48 horas.',
       administration:'Comprobar ampolla de 1 mg de acetato y acceso IV. No usar pauta de síndrome hepatorrenal.',condition:'Confirmar peso y tolerancia antes de repetir.'},
   })),
@@ -117,9 +125,9 @@ const profiles:Regimen[]=[
     detail:'Monitorizar PA durante la carga y controlar glucemia y frecuencia. No aplicar a insuficiencia renal grave.',
     line:{name:'Somatostatina · GP Pharm',dose:'250 microgramos de carga IV en unos 3 minutos',route:'IV',timing:'Inmediatamente después, perfusión continua de 3,5 microgramos/kg/h durante 48–120 horas.',
       administration:'Comprobar reconstitución y bomba para perfusión uniforme sin interrupciones.',condition:'Varices esofágicas. Complementa el control del foco.'}},
-  {id:'echo-drain',branches:['percutaneous'],label:'Drenaje ecoguiado · preparación y seguridad',source:'9525d2f8dec99e',
+  {id:'echo-drain',branches:['percutaneous'],label:'Drenaje ecoguiado · preparación y seguridad',source:'9525d2f8dec99e',extra:'90df8c7d5c8ad8',
     check:'He confirmado ventana segura, operador experto, material estéril, monitorización y rescate quirúrgico. He descartado causa de resolución quirúrgica inmediata.',
-    detail:'1. Preparar ecógrafo con funda estéril, anestesia local, aguja con vaina, jeringa, guía J, dilatador, catéter pigtail y colector. 2. Elegir por eco la ruta segura a la colección y aspirar bajo control. 3. Confirmar posición pericárdica antes de dilatar. Si hay sangre o duda de punción miocárdica, detener el avance y verificar por eco. 4. Pasar guía, controlar posición, dilatar y colocar catéter. Retirar guía, conectar, fijar y registrar débito. 5. Reevaluar perfusión y derrame por eco. Ante arritmia, hemorragia, deterioro o reacumulación activar rescate especializado.'},
+    detail:'1. Preparar ecógrafo con funda estéril, anestesia local, aguja con vaina, jeringa, guía J, dilatador, catéter pigtail y colector. 2. Elegir por eco la ruta segura a la colección y aspirar bajo control. 3. Confirmar posición pericárdica antes de dilatar. Si hay sangre o duda de punción miocárdica, detener el avance y verificar por eco. 4. Pasar guía, controlar posición, dilatar y colocar catéter. Retirar guía, conectar, fijar y registrar débito. 5. Reevaluar perfusión y derrame por eco. Ante arritmia, hemorragia, deterioro o reacumulación activar rescate especializado. Evitar drenaje masivo rápido por riesgo de síndrome de descompresión pericárdica. Vigilar edema pulmonar y shock. La ESC 2025 describe retirada con débito inferior a 30 mL/24 h. Revisar con cardiología según evolución y ecografía, sin retirada automática.'},
   {id:'surgical-backup',branches:['surgical'],label:'Transferencia a cirugía · contingencia',source:'9525d2f8dec99e',
     check:'He confirmado mecanismo, destino quirúrgico, equipos de traslado y rescate.',
     detail:'Comunicar causa sospechada, eco, perfusión y evolución al equipo quirúrgico. Coordinar traslado monitorizado con soporte de reanimación. Ante deterioro, reevaluación inmediata con cirugía. No extrapolar la vía percutánea de rutina.'},
@@ -132,16 +140,27 @@ const profiles:Regimen[]=[
 ];
 
 export const prophylaxis:Regimen={
-  id:'cirrhosis-prophylaxis',branches:['variceal'],source:'d258c7d1edb367',label:'Profilaxis antibiótica · Baveno VII §6.9',
+  id:'cirrhosis-prophylaxis',branches:['variceal'],source:'d258c7d1edb367',extra:'ddcdfa91165291',label:'Profilaxis antibiótica · Baveno VII §6.9',
   check:'He confirmado cirrosis avanzada, contexto de resistencia a quinolonas o profilaxis previa con ellas, política antimicrobiana local, ausencia de alergia relevante y compatibilidad IV.',
   detail:'Revisar necesidad, tolerancia y fin de profilaxis con el equipo según evolución y protocolo local.',
-  line:{name:'Ceftriaxona',dose:'1 g',route:'IV',timing:'Cada 24 horas desde el ingreso.',administration:'Confirmar presentación, dilución y compatibilidad antes de utilizar.',condition:'Solo según epidemiología y protocolo local.'},
+  line:{name:'Ceftriaxona',dose:'1 g',route:'IV',timing:'Cada 24 horas desde el ingreso, hasta 7 días según protocolo.',administration:'Confirmar presentación, dilución y compatibilidad antes de utilizar.',condition:'Solo según epidemiología y protocolo local.'},
 };
 
 export function regimens(branch:string,s?:Selection){
   return profiles.filter(p=>p.branches.includes(branch)&&(!s||(
     (!p.option||p.option===s.option)&&(!p.product||p.product===s.kclProduct))));
 }
+export const moderateCheck='He confirmado K de 6,0 a menos de 6,5 mmol/L con toxicidad ECG e indicación contextual de redistribución según protocolo, tras ponderar el riesgo de hipoglucemia.';
+export const isModerate=(s?:Sample)=>numeric(s?.value)>=6&&numeric(s?.value)<6.5;
+export const additionalCoverage:Regimen[]=[
+  {id:'listeria',branches:bacterial,label:'Cobertura adicional de Listeria',source:'cns-infection',extra:'e1baa425d5e771',
+    check:'He confirmado riesgo de Listeria según OMS B.2.2, tolerancia a betalactámicos, situación renal y protocolo aplicable. No seleccionada por edad.',
+    detail:'Añadir cobertura activa con ampicilina o amoxicilina IV según protocolo y revisión especializada. Conciliar ficha, intervalo y función renal antes de individualizar. No se genera una dosis de producto.'},
+  {id:'resistance',branches:bacterial,label:'Cobertura adicional de neumococo resistente',source:'cns-infection',
+    check:'He confirmado alta resistencia neumocócica local a penicilina o cefalosporinas de tercera generación y revisado alergias, función renal y protocolo.',
+    detail:'Valorar vancomicina IV añadida a la cobertura de base con infecciosas. Verificar exposición, monitorización y ajuste renal según protocolo. Sin pauta automática.'},
+];
+
 const bronchodilator:Regimen={
   branches:['hyper-ecg','hyper-severe'],id:'adjunct-salbutamol',label:'Salbutamol nebulizado · complemento en hiperpotasemia grave',
   source:'5e0466216940b1',detail:'Nunca como monoterapia. Vigilar frecuencia, ritmo, tolerancia y potasio. Si no hay respuesta, reevaluar sin demorar la eliminación ni la diálisis indicada.',

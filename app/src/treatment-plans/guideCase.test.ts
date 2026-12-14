@@ -315,10 +315,10 @@ it.each([
 describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   const cases=options.flatMap(b=>regimens(b.id).map(p=>({b,p,id:p.id})));
   function simulate({b,p}:typeof cases[number],override:Selection={},weight='70',cl='85',k='6,8',age='47'){
-    const sample={value:b.id==='hypo-iv'?'2,4':k,unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
+    const sample={value:b.id==='hypo-iv'?'2,4':k,unit:'mmol/L',lower:'3,5',upper:'5,1',origin:'lab',date:'2026-12-13',time:'15:10'};
     return buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,values:{...adult.values,age,weight,crcl:cl}},sample,{
       option:p.option,confirmed:true,regimen:p.id,reviewedRegimen:p.id,
-      kAmount:'20',kRate:'10',kDaily:'60',kConcentration:'40',kclProduct:p.product,kclReviewedProduct:p.product,kclRenal:'clear',kclDiuresis:'verified',braunReview:'excluded',
+      kVolume:'500',kAmount:'20',kRate:'10',kDaily:'60',kConcentration:'40',kclProduct:p.product,kclReviewedProduct:p.product,kclRenal:'clear',kclDiuresis:'verified',braunReview:'excluded',
       side:'derecho',site:'lateral',device:'Equipo simulado',
       ...(p.id==='gp-pharm'?{focus:'esophageal',focusConfirmed:true}:{}),...override,
     });
@@ -339,6 +339,14 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     else if(p.eligible)expectHeld(simulate(row,{},'','','5,9'));
     if(p.product)expectHeld(simulate(row,{kclRenal:'impaired'}));
   });
+  it.each(['catheter-rescue','open-drain'].flatMap(id=>
+    ['hemitórax izdo.','hemitórax izqdo.','hemitórax izda.','hemitórax E','ambos lados','hemitórax dch.'].map(site=>({id,site}))))(
+    'Work · $id · bloquear $site en sitio y material',({id,site})=>{
+      const row=cases.find(c=>c.id===id)!;
+      const side=site.endsWith('dch.')?'izquierdo':'derecho';
+      expectHeld(simulate(row,{side,site}));
+      expectHeld(simulate(row,{side,device:site}));
+    });
   it.each(['catheter-rescue','open-drain'])('%s · no construir la técnica con datos pleurales incoherentes',id=>{
     const row=cases.find(c=>c.id===id)!;
     for(const site of ['  ','A','punto; otro','lado izquierdo','derecha e izquierda','LEFT','esquerdo','bilateral','左侧','gauche','links','sinistra','слева','左側','왼쪽','sol','kiri','يسار','बाएं']){
@@ -355,9 +363,25 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   });
   it.each(['braun-peripheral','meinsol-peripheral'])('%s · no calcular ni permitir valores incoherentes',pid=>{
     const row=cases.find(c=>c.id===pid)!;
-    for(const invalid of [{kRate:'10,01'},{kRate:'1e1'},{kAmount:'0'},{kDaily:'19'},{kDaily:'151'},{kConcentration:'40.1'},{kRate:''},{kAmount:'10 mg'}])
+    for(const invalid of [{kVolume:'499'},{kVolume:'0'},{kRate:'10,01'},{kRate:'1e1'},{kAmount:'0'},{kDaily:'19'},{kDaily:'151'},{kConcentration:'40.1'},{kRate:''},{kAmount:'10 mg'}])
       expectHeld(simulate(row,invalid));
     expect(JSON.stringify(simulate(row,{kRate:'7,5'}).actions)).toContain('(mmol/h) = 7,5');
+  });
+  it('K de 6,0 a 6,4 exige revisión adicional y no acepta el complemento de la rama grave',()=>{
+    const row=cases.find(c=>c.id==='shift-chloride')!;
+    for(const k of ['6','6,4']){
+      expectHeld(simulate(row,{},'70','85',k));
+      expect(simulate(row,{moderate:true},'70','85',k).lines).toHaveLength(2);
+      expectHeld(simulate(row,{moderate:true,adjunct:'adjunct-salbutamol'},'70','85',k));
+    }
+    expectHeld(simulate(row,{moderate:true},'70','85','5,9'));
+  });
+  it('cobertura adicional manual · excluida con alergia grave',()=>{
+    const row=cases.find(c=>c.id==='normon-meningitis')!;
+    expect(simulate(row).actions.map(a=>a.title).join(' ')).not.toContain('Cobertura adicional');
+    const both={listeria:true,resistance:true};
+    expect(simulate(row,both).actions.filter(a=>a.title.includes('Cobertura adicional'))).toHaveLength(2);
+    expectHeld(simulate(cases.find(c=>c.id==='severe-allergy')!,both));
   });
   it('adyuvante solo con intervención principal segura y revisada',()=>{
     const shift=cases.find(c=>c.id==='shift-gluconate')!;

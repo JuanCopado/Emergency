@@ -621,14 +621,22 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
     expect(picker).toHaveValue('');
     fireEvent.change(picker,{target:{value:pid}});
     if(id==='tension-pneumothorax'){
-      change('Sitio anatómico previsto','Lateral izquierda');
-      fireEvent.change(picker,{target:{value:pid}});
-      expect(ui.getByLabelText(profile.check)).toBeDisabled();
-      expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+      for(const site of ['Lateral izquierda','hemitórax izdo.','hemitórax izqdo.','hemitórax izda.','hemitórax E','ambos lados','hemitórax dch.']){
+        fireEvent.click(ui.getByLabelText(site.endsWith('dch.')?'Lado izquierdo':'Lado derecho'));
+        change('Sitio anatómico previsto',site);
+        change('Material o dispositivo previsto','Equipo simulado');
+        fireEvent.change(picker,{target:{value:pid}});
+        expect(ui.getByLabelText(profile.check)).toBeDisabled();
+        expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+        expect(current.adultPlanReview).toBeFalsy();
+      }
+      fireEvent.click(ui.getByLabelText('Lado derecho'));
+      change('Material o dispositivo previsto','Equipo simulado');
       change('Sitio anatómico previsto','Sitio simulado');
       fireEvent.change(picker,{target:{value:pid}});
     }
     if(profile.product&&option){
+      change('Volumen final tras dilución (mL)','500');
       change('Cantidad propuesta de potasio (mmol)','20');
       change('Concentración final (mmol/L)','40');
       change('Ritmo de potasio (mmol/h)','10');
@@ -640,6 +648,10 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
     expect(verify).not.toBeChecked();
     expect(verify).toBeEnabled();
     fireEvent.click(verify);
+    if(pid==='normon-meningitis'){
+      fireEvent.click(ui.getByLabelText(/He confirmado riesgo de Listeria/));
+      fireEvent.click(ui.getByLabelText(/He confirmado alta resistencia/));
+    }
     if(pid.startsWith('shift-')||pid==='normon-meningitis')fireEvent.click(ui.getByLabelText(/Añadir adyuvante/));
     if(branch.id==='variceal')fireEvent.click(ui.getByLabelText(/Incluir en la simulación/));
     for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
@@ -662,7 +674,15 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
 
     for(const doc of [current.workspaceFinal,current.discharge.report,projection.sections.medications,projection.note.discharge!.report]){
       expect(doc).toContain(profile.label);
-      if(pid==='normon-meningitis')expect(doc).toContain('Dexametasona');
+      if(pid==='normon-meningitis'){
+        expect(doc).toContain('Dexametasona');
+        expect(doc).toContain('Cobertura adicional de Listeria');
+        expect(doc).toContain('Cobertura adicional de neumococo resistente');
+      }
+      if(profile.product)expect(doc).toContain('Volumen final tras dilución (mL) = 500');
+      if(pid==='echo-drain')expect(doc).toContain('síndrome de descompresión pericárdica');
+      if(branch.id==='variceal')expect(doc).toContain('hasta 7 días');
+      if(pid.startsWith('glypressin-'))expect(doc).toContain('dosis posteriores a 1 mg');
       if(pid.startsWith('shift-'))expect(doc).toContain('Salbutamol');
       if(profile.line)expect(doc).toContain(profile.line.dose);
       if(branch.id==='variceal')expect(doc).toContain('Profilaxis antibiótica · Baveno VII');
