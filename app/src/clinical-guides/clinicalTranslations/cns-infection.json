@@ -19,8 +19,12 @@
      "text": "Valorar las contraindicaciones clínicas para decidir si hace falta imagen antes de la punción lumbar. Evitar la TC sistemática. Ante sospecha de meningitis bacteriana y si el protocolo aplicable lo recomienda, administrar dexametasona con la primera dosis de antibiótico o justo antes. El beneficio es menos seguro cuando ya se ha establecido el tratamiento antibiótico."
     },
     {
-     "source": "e4833d43",
-     "text": "Ante sospecha de meningitis bacteriana comunitaria, revisar las alergias antes de elegir el tratamiento. Si hubo una reacción potencialmente mortal a un betalactámico, evitar toda la clase y solicitar una alternativa especializada urgente. En los demás casos, si procede, iniciar ceftriaxona o cefotaxima IV. Si hay riesgo de Listeria (edad >60 años, embarazo o inmunodepresión), añadir ampicilina o amoxicilina IV solo si se pueden usar betalactámicos. Valorar añadir vancomicina IV si hay alta resistencia neumocócica a penicilina o cefalosporinas de tercera generación (OMS 2025, B.2.2)."
+     "source": "2fe3b3be",
+     "text": "Ante sospecha de meningitis bacteriana comunitaria, revisar las alergias antes de elegir el tratamiento. Si hubo una reacción potencialmente mortal a un betalactámico, evitar toda la clase y solicitar una alternativa especializada urgente. En los demás casos, si procede, iniciar ceftriaxona o cefotaxima IV. En general se pueden usar cefalosporinas ante alergia no grave a penicilina. Valorar añadir vancomicina IV si hay alta resistencia neumocócica a penicilina o cefalosporinas de tercera generación (OMS 2025, B.2.2)."
+    },
+    {
+     "source": "77d37871",
+     "text": "OMS 2025, B.2.2 (recomendación fuerte, certeza muy baja). Si hay riesgo de Listeria (edad >60 años, embarazo o inmunodepresión, incluidos tratamiento inmunosupresor, trasplante de órgano, neoplasia, VIH avanzado, diabetes, enfermedad renal terminal, cirrosis o trastorno por consumo de alcohol), añadir al régimen inicial ampicilina o amoxicilina IV solo si se pueden usar betalactámicos. Las cefalosporinas de tercera generación no cubren Listeria. Consultar dosis en el protocolo, conciliar diferencias entre guías y no seleccionar automáticamente por edad. Ante reacción previa potencialmente mortal a betalactámicos, consultar el protocolo o infecciosas para una alternativa activa frente a Listeria, sin inferirla."
     },
     {
      "source": "85e2b68f",
@@ -31,8 +35,8 @@
      "text": "Seleccionar las dosis según edad, estado inmunitario, embarazo, función renal y resistencias locales. Aplicar precauciones de aislamiento, tratar las crisis y el shock e implicar pronto a cuidados intensivos y enfermedades infecciosas."
     },
     {
-     "source": "0d8e5926",
-     "text": "Tras una meningitis aguda, realizar una evaluación audiológica formal antes del alta o, si no es posible, concertarla para las 4 semanas siguientes al alta. Repetir la prueba si la inicial fue normal antes del alta. Si se detecta hipoacusia, derivar con urgencia a rehabilitación (OMS 2025, C.4)."
+     "source": "cf6709ab",
+     "text": "OMS 2025, C.4 (recomendación fuerte, certeza muy baja). Tras meningitis aguda de cualquier causa en niños y adultos, realizar evaluación audiológica formal antes del alta. Si no es posible, entregar antes de salir lugar y hora de la cita dentro de las 4 semanas siguientes al alta. Repetir el cribado formal si fue normal antes del alta. Ante hipoacusia, derivar urgentemente a rehabilitación auditiva o evaluación para implante coclear. Organizar con audiología sin demorar la atención aguda."
     }
    ]
   },
@@ -51,8 +55,12 @@
      "text": "Avaliar as contraindicações clínicas para decidir se é necessária imagiologia antes da punção lombar. Evitar a TC por rotina. Se houver suspeita de meningite bacteriana e o protocolo aplicável o recomendar, administrar dexametasona com a primeira dose de antibiótico ou imediatamente antes. O benefício é menos certo se a antibioterapia já estiver estabelecida."
     },
     {
-     "source": "e4833d43",
-     "text": "Perante suspeita de meningite bacteriana da comunidade, rever as alergias antes de escolher a terapêutica. Se houve reação potencialmente fatal a um betalactâmico, evitar toda a classe e solicitar de imediato uma alternativa especializada. Nos restantes casos, se indicado, iniciar ceftriaxona ou cefotaxima IV. Se houver risco de Listeria (idade >60 anos, gravidez ou imunodepressão), associar ampicilina ou amoxicilina IV apenas se for possível usar betalactâmicos. Ponderar associar vancomicina IV se a resistência pneumocócica à penicilina ou às cefalosporinas de terceira geração for elevada (OMS 2025, B.2.2)."
+     "source": "2fe3b3be",
+     "text": "Perante suspeita de meningite bacteriana da comunidade, rever as alergias antes de escolher a terapêutica. Se houve reação potencialmente fatal a um betalactâmico, evitar toda a classe e solicitar de imediato uma alternativa especializada. Nos restantes casos, se indicado, iniciar ceftriaxona ou cefotaxima IV. Em geral podem usar-se cefalosporinas na alergia não grave à penicilina. Ponderar associar vancomicina IV se a resistência pneumocócica à penicilina ou às cefalosporinas de terceira geração for elevada (OMS 2025, B.2.2)."
+    },
+    {
+     "source": "77d37871",
+     "text": "OMS 2025, B.2.2 (recomendação forte, certeza muito baixa). Se houver risco de Listeria (idade >60 anos, gravidez ou imunodepressão, incluindo terapêutica imunossupressora, transplante de órgão, neoplasia, VIH avançado, diabetes, doença renal terminal, cirrose ou perturbação por consumo de álcool), associar ao esquema inicial ampicilina ou amoxicilina IV apenas se for possível usar betalactâmicos. As cefalosporinas de terceira geração não cobrem Listeria. Consultar a dose no protocolo, conciliar diferenças entre normas e não selecionar automaticamente pela idade. Perante reação prévia potencialmente fatal a betalactâmicos, consultar o protocolo ou infeciologia para uma alternativa ativa contra Listeria, sem a inferir."
     },
     {
      "source": "85e2b68f",
@@ -63,8 +71,8 @@
      "text": "Escolher as doses de acordo com a idade, o estado imunitário, a gravidez, a função renal e as resistências locais. Aplicar medidas de isolamento, tratar as crises convulsivas e o choque e envolver precocemente os cuidados intensivos e a infeciologia."
     },
     {
-     "source": "0d8e5926",
-     "text": "Após meningite aguda, realizar avaliação audiológica formal antes da alta ou, se tal não for possível, agendá-la para as 4 semanas seguintes à alta. Repetir o rastreio se o resultado antes da alta tiver sido normal. Se houver perda auditiva, referenciar com urgência para reabilitação (OMS 2025, C.4)."
+     "source": "cf6709ab",
+     "text": "OMS 2025, C.4 (recomendação forte, certeza muito baixa). Após meningite aguda de qualquer causa em crianças e adultos, realizar rastreio audiológico formal antes da alta. Se não for possível, comunicar antes da saída local e hora da consulta nas 4 semanas seguintes à alta. Repetir o rastreio formal se foi normal antes da alta. Perante perda auditiva, referenciar urgentemente para reabilitação auditiva ou avaliação para implante coclear. Coordenar com audiologia sem atrasar os cuidados agudos."
     }
    ]
   }
