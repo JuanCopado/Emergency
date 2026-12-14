@@ -124,3 +124,22 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
     expect(severe.monitoring.join(' ')).toContain('glucemia');
   });
 });
+
+describe('HDA · selección explícita por contexto',()=>{
+  it.each([
+    ['peptic','ppi-continuous'],['peptic','ppi-intermittent'],
+    ['variceal','terlipressin'],['variceal','octreotide'],['variceal','somatostatin'],
+  ] as const)('%s · %s sin selección automática ni transferencia entre ramas',(id,option)=>{
+    const key='upper-gi-bleeding';
+    const build=(branch:string,selected?:string,confirmed=false)=>buildGuideCase(key,branch,
+      confirm(options.find(b=>b.id===branch)!.checks),adult,undefined,{option:selected,confirmed});
+    const manual=build(id,option,true);
+    expect(manual.missing).toEqual([]);
+    expect(manual.lines).toEqual([]);
+    expect(manual.actions.length).toBe(build(id).actions.length+1);
+    for(const blocked of [build(id,option),build(id==='peptic'?'variceal':'peptic',option,true),build(id,'high-risk',true)]){
+      expect(blocked.missing.length).toBeGreaterThan(0);
+      expect(blocked.actions.some(a=>a.id.endsWith('-option'))).toBe(false);
+    }
+  });
+});

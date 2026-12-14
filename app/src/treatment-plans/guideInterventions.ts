@@ -89,11 +89,22 @@ const options:Record<string,Choice[]>={
     confirm:'He revisado aclaramiento renal, diálisis, peso aplicable, alergia a aciclovir o valaciclovir, litio y nefrotóxicos.',
     detail:'Referencia española de seguridad. Verificar ficha y producto locales antes de aplicar. Asegurar hidratación, evitar bolo IV y revisar preparación con farmacia. Controlar diuresis, función renal y cambios neurológicos. Conciliar pauta y duración con infecciosas.'}],
   peptic:[
-    {id:'high-risk',label:'Úlcera con estigmas de alto riesgo',confirm:'He confirmado el hallazgo endoscópico y la hemostasia con digestivo.',
-      detail:'Tras hemostasia, discutir IBP intensivo continuo o intermitente según evidencia y protocolo. Sin elección predeterminada. Vigilar resangrado y planificar control de H. pylori.'},
+    {id:'ppi-continuous',label:'IBP continuo tras hemostasia ulcerosa de alto riesgo',
+      confirm:'He confirmado hemostasia, estigmas de alto riesgo y viabilidad de la perfusión continua según protocolo.',
+      detail:'IBP continuo tras hemostasia. Verificar compatibilidad, estabilidad y recambio de la preparación con farmacia. Vigilar resangrado y planificar control de H. pylori.'},
+    {id:'ppi-intermittent',label:'IBP intermitente tras hemostasia ulcerosa de alto riesgo',
+      confirm:'He confirmado hemostasia, estigmas de alto riesgo y una pauta intermitente respaldada por el protocolo.',
+      detail:'IBP intermitente tras hemostasia. Verificar vía e intervalos con digestivo según protocolo. Vigilar resangrado y planificar control de H. pylori.'},
     {id:'rescue',label:'Resangrado tras hemostasia',confirm:'He confirmado recidiva y activado reevaluación especializada.',
       detail:'Nueva hemostasia endoscópica. Valorar clip de rescate y, si fracasa, embolización. Cirugía si no es posible o resulta ineficaz.'}],
   variceal:[
+    ...([['terlipressin','Terlipresina'],['octreotide','Octreótido'],['somatostatin','Somatostatina']] as const).map(([id,drug])=>({
+      id,
+      label:drug+' ante sospecha varicosa',
+      confirm:'He revisado indicación, contraindicaciones y protocolo local para '+drug.toLowerCase()+'.',
+      detail:drug+' como vasoactivo ante sospecha varicosa. Verificar pauta local y duración con hepatología.'+
+        (drug==='Terlipresina'?' Vigilar sodio.':''),
+    })),
     {id:'esophageal',label:'Origen esofágico confirmado',confirm:'He comprobado localización esofágica y disponibilidad de endoscopia terapéutica.',
       detail:'Coordinar ligadura endoscópica y estratificar indicación de TIPS precoz. Tras el control, valorar profilaxis secundaria con hepatología.'},
     {id:'gastric',label:'Origen gástrico confirmado',confirm:'He confirmado la anatomía de las varices gástricas y la vía de derivación.',
