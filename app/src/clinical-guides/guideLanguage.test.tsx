@@ -130,6 +130,23 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
   beforeEach(() => { localStorage.clear(); });
   const view = (id: string, lang: string) => render(<MemoryRouter><I18nextProvider i18n={i18n}><GuideReader guide={guide(id)} lang={lang} /></I18nextProvider></MemoryRouter>);
 
+  it.each(LANGUAGES)('C50 · CNS reference scope and safety in $code', ({code}) => {
+    const {container}=view('cns-infection', code);
+    const box=screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe(code==='en'?'complete':'pending');
+    expect(box.querySelector('input:checked')).toBeNull();
+    if(code==='en'||code==='es'||code==='pt'){
+      const terms=code==='en'?['life-threatening','and beta-lactams are appropriate','liver cirrhosis','cochlear-implant','very low certainty']:
+        code==='es'?['evitar toda la clase','cirrosis','implante coclear','certeza muy baja','lugar y hora']:
+        ['evitar toda a classe','cirrose','implante coclear','certeza muito baixa','local e hora'];
+      for(const term of terms)expect(code==='en'?container:box).toHaveTextContent(term);
+      expect(code==='en'?container:box).not.toHaveTextContent(/(?:ampicilina|ampicillin|ceftriaxona|ceftriaxone)\s*\d+\s*(?:g|mg)/i);
+    }else{
+      expect(guideLanguageState(guide('cns-infection'),code).reason).not.toBe('source_language');
+      expect(box).not.toHaveTextContent('and beta-lactams are appropriate');
+    }
+  });
+
   it.each([
     ['es', 'embarazo o inmunodepresión', 'evitar toda la clase', '4 semanas siguientes al alta'],
     ['pt', 'gravidez ou imunodepressão', 'evitar toda a classe', '4 semanas seguintes à alta'],

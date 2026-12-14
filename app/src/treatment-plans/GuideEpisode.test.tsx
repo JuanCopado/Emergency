@@ -165,10 +165,18 @@ describe('IMP-12 · circuito sintético',()=>{
       expect(receipt.text).toContain(branch.label);
       if(id==='cns-infection'){
         for(const text of [current.workspaceFinal,projection.sections.medications,projection.note.discharge!.report]){
-          if(branch.id==='hsv')expect(text).not.toMatch(/Listeria|audiológica|4 semanas siguientes al alta/);
+          if(branch.id==='hsv')expect(text).not.toMatch(/Listeria|audiológica|implante coclear|cita con lugar y hora|4 semanas siguientes al alta/);
           else {
-            expect(text).toContain('edad >60 años, embarazo, tratamiento inmunosupresor');expect(text).toContain('añadir ampicilina o amoxicilina IV a la pauta empírica inicial');expect(text).toContain('recomendación fuerte, certeza muy baja');
+            expect(text).toContain('edad >60 años, embarazo, tratamiento inmunosupresor');
+            expect(text).toContain('solo si el paciente puede recibir betalactámicos, añadir ampicilina o amoxicilina IV a la pauta empírica inicial');
+            expect(text).toContain('recomendación fuerte, certeza muy baja');
+            expect(text).toContain('evitar esta clase');
+            expect(text).toContain('alternativa activa frente a Listeria, sin inferirla');
             expect(text).toContain('4 semanas siguientes al alta');
+            expect(text).toContain('cita con lugar y hora antes de salir del centro');
+            expect(text).toContain('Si el cribado formal previo al alta fue normal, repetir');
+            expect(text).toContain('rehabilitación auditiva o a valoración de implante coclear');
+            expect(text).toContain('sin retrasar la evaluación ni el tratamiento agudo');
             expect(text).not.toMatch(/ampicilina 2 g|ceftriaxona 2 g/i);
           }
         }

@@ -44,16 +44,20 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
       expect(branch).toHaveTextContent('OMS 2025, sección C');
       expect(branch).toHaveTextContent('edad >60 años, embarazo, tratamiento inmunosupresor');
       expect(branch).toHaveTextContent('trastorno por consumo de alcohol');
-      expect(branch).toHaveTextContent('Solo si se pueden usar betalactámicos');
-      expect(branch).toHaveTextContent('lugar y hora de la cita');
-      expect(branch).toHaveTextContent('añadir ampicilina o amoxicilina IV a la pauta empírica inicial');
+      expect(branch).toHaveTextContent('evitar esta clase');
+      expect(branch).toHaveTextContent('alternativa activa frente a Listeria, sin inferirla');
+      expect(branch).toHaveTextContent('solo si el paciente puede recibir betalactámicos, añadir ampicilina o amoxicilina IV a la pauta empírica inicial');
       expect(branch).toHaveTextContent('recomendación fuerte, certeza muy baja');
       expect(branch).toHaveTextContent('la aplicación no la selecciona');
       expect(branch).not.toHaveTextContent(/asegurar cobertura adicional|Considerar cobertura adicional de Listeria/);
       expect(branch).not.toHaveTextContent(/\d+\s*(mg|g)\b.*ampicilina|ampicilina[^.]*\d+\s*(mg|g)\b/);
       expect(branch).toHaveTextContent('4 semanas siguientes al alta');
+      expect(branch).toHaveTextContent('cita con lugar y hora antes de salir del centro');
+      expect(branch).toHaveTextContent('Si el cribado formal previo al alta fue normal, repetir');
+      expect(branch).toHaveTextContent('rehabilitación auditiva o a valoración de implante coclear');
+      expect(branch).toHaveTextContent('sin retrasar la evaluación ni el tratamiento agudo');
     }
-    expect(ref.querySelector('[data-alternative="hsv"]')).not.toHaveTextContent(/auditivas|audiológica|4 semanas siguientes al alta|Listeria/);
+    expect(ref.querySelector('[data-alternative="hsv"]')).not.toHaveTextContent(/auditivas|audiológica|implante coclear|cita con lugar y hora|4 semanas siguientes al alta|Listeria/);
   });
   it('C1 · distingue las dos contraindicaciones de la ficha 62637',async()=>{
     await i18n.changeLanguage('es');
