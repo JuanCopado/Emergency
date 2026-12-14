@@ -116,8 +116,11 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
     expect(field).toContain(marker);
     if(code!=='es'){
       expect(field).toContain('Target: '+target);
-      expect(field).toContain(languageNotice[code]);
-      if(code!==target)expect(field).not.toContain('Target: '+code);
+      expect(field).toContain(languageNotice[target]);
+      if(code!==target){
+        expect(field).not.toContain(languageNotice[code]);
+        expect(field).not.toContain('Target: '+code);
+      }
     }else expect(field).not.toContain('Translation: pending');
   }
   for(const field of [output.sections.medications,output.note.discharge!.report]){

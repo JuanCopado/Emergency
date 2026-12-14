@@ -1,5 +1,4 @@
 import {languageNotice} from './partialLanguage';
-import i18n from '../i18n';
 import {isGuideKey} from '../clinical-guides/guidePlanKeys';
 import type {Draft} from '../clinical-note/draft';
 import type {ClinicalNotePayload,TherapeuticPlan,TherapeuticReview} from '../clinical-note/types';
@@ -26,13 +25,12 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
   const medications=text('meds')||patient.meds,allergies=text('allergies')||patient.allergies;
   const collections=appendProposalCollections({reports:note.complementary_tests,timeline:note.timeline},sections).next;
   const partial=isGuideKey(review.condition);
-  const ui=i18n.resolvedLanguage?.split('-')[0]??'en';
+  // The export follows the note. The separate UI warning stays in the interface.
   const target=note.language.split('-')[0]??'en';
   const notice=languageNotice[target]??languageNotice.en;
-  const local=ui!==target&&languageNotice[ui]?languageNotice[ui]:'';
   // Document label only. Keep the reviewed clinical content and its receipt intact.
   const origin=target==='es'?'Propuesta parcial original en español [es].':
-    [notice,local,'Original: ES | Translation: pending | Target: '+target].filter(Boolean).join('\n');
+    [notice,'Original: ES | Translation: pending | Target: '+target].filter(Boolean).join('\n');
   const documented=partial?origin+'\n'+review.text:review.text;
   const cleanPlan=[docs.parts.plan.base,documented].filter(Boolean).join('\n\n');
   const cleanReport=[docs.parts.report.base,`${partial?'Propuesta parcial revisada':'Plan revisado'} del episodio (no acredita administración ni pauta domiciliaria):\n${documented}`].filter(Boolean).join('\n\n');
