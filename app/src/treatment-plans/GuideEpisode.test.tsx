@@ -603,7 +603,7 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
       change('Material o dispositivo previsto','Equipo simulado');
     }
     const choices=guideChoices(branch.id);
-    const option=choices.find(c=>c.id===profile.option);
+    const option=choices.find(c=>c.id===(pid==='normon-meningitis'?'steroid':profile.option));
     if(option)fireEvent.click(ui.getByLabelText(option.label));
     if(profile.product){
       change('Producto y jurisdicción de KCl IV',profile.product);
@@ -628,10 +628,19 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
       change('Sitio anatómico previsto','Sitio simulado');
       fireEvent.change(picker,{target:{value:pid}});
     }
+    if(profile.product&&option){
+      change('Cantidad propuesta de potasio (mmol)','20');
+      change('Concentración final (mmol/L)','40');
+      change('Ritmo de potasio (mmol/h)','10');
+      change('Aporte diario total incluido el propuesto (mmol)','60');
+      expect(ui.getByLabelText(option.confirm)).not.toBeChecked();
+      fireEvent.click(ui.getByLabelText(option.confirm));
+    }
     const verify=ui.getByLabelText(profile.check);
     expect(verify).not.toBeChecked();
     expect(verify).toBeEnabled();
     fireEvent.click(verify);
+    if(pid.startsWith('shift-')||pid==='normon-meningitis')fireEvent.click(ui.getByLabelText(/Añadir adyuvante/));
     if(branch.id==='variceal')fireEvent.click(ui.getByLabelText(/Incluir en la simulación/));
     for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
     fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
@@ -653,6 +662,8 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
 
     for(const doc of [current.workspaceFinal,current.discharge.report,projection.sections.medications,projection.note.discharge!.report]){
       expect(doc).toContain(profile.label);
+      if(pid==='normon-meningitis')expect(doc).toContain('Dexametasona');
+      if(pid.startsWith('shift-'))expect(doc).toContain('Salbutamol');
       if(profile.line)expect(doc).toContain(profile.line.dose);
       if(branch.id==='variceal')expect(doc).toContain('Profilaxis antibiótica · Baveno VII');
     }

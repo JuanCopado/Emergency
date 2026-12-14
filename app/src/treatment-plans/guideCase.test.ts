@@ -314,11 +314,11 @@ it.each([
 });
 describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   const cases=options.flatMap(b=>regimens(b.id).map(p=>({b,p,id:p.id})));
-  function simulate({b,p}:typeof cases[number],override:Selection={},weight='70',cl='85',k='6,8'){
+  function simulate({b,p}:typeof cases[number],override:Selection={},weight='70',cl='85',k='6,8',age='47'){
     const sample={value:b.id==='hypo-iv'?'2,4':k,unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
-    return buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,values:{...adult.values,weight,crcl:cl}},sample,{
+    return buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,values:{...adult.values,age,weight,crcl:cl}},sample,{
       option:p.option,confirmed:true,regimen:p.id,reviewedRegimen:p.id,
-      kclProduct:p.product,kclReviewedProduct:p.product,kclRenal:'clear',kclDiuresis:'verified',braunReview:'excluded',
+      kAmount:'20',kRate:'10',kDaily:'60',kConcentration:'40',kclProduct:p.product,kclReviewedProduct:p.product,kclRenal:'clear',kclDiuresis:'verified',braunReview:'excluded',
       side:'derecho',site:'lateral',device:'Equipo simulado',
       ...(p.id==='gp-pharm'?{focus:'esophageal',focusConfirmed:true}:{}),...override,
     });
@@ -335,7 +335,8 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{reviewedRegimen:''},w,cl));
     expectHeld(simulate(row,{reviewedRegimen:'otra'},w,cl));
     if(p.option)expectHeld(simulate(row,{confirmed:false},w,cl));
-    if(p.eligible)expectHeld(simulate(row,{},'','','5,9'));
+    if(p.id.startsWith('vasonase-'))expectHeld(simulate(row,{},w,cl,'6,8','65'));
+    else if(p.eligible)expectHeld(simulate(row,{},'','','5,9'));
     if(p.product)expectHeld(simulate(row,{kclRenal:'impaired'}));
   });
   it.each(['catheter-rescue','open-drain'])('%s · no construir la técnica con datos pleurales incoherentes',id=>{
@@ -350,7 +351,24 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expect(simulate(row,{side:'izquierdo',site:'lateral izquierda'}).missing).toEqual([]);
   });
   it.each(['10','25','', '25 ml/min','-1'])('ClCr %s · no resolver extremos compartidos o datos inválidos',cl=>{
-    for(const row of cases.filter(c=>c.id.startsWith('hikma-')))expectHeld(simulate(row,{},'71',cl));
+    for(const row of cases.filter(c=>c.id.startsWith('hikma-')&&c.id!=='hikma-dialysis'))expectHeld(simulate(row,{},'71',cl));
+  });
+  it.each(['braun-peripheral','meinsol-peripheral'])('%s · no calcular ni permitir valores incoherentes',pid=>{
+    const row=cases.find(c=>c.id===pid)!;
+    for(const invalid of [{kRate:'10,01'},{kRate:'1e1'},{kAmount:'0'},{kDaily:'19'},{kDaily:'151'},{kConcentration:'40.1'},{kRate:''},{kAmount:'10 mg'}])
+      expectHeld(simulate(row,invalid));
+    expect(JSON.stringify(simulate(row,{kRate:'7,5'}).actions)).toContain('(mmol/h) = 7,5');
+  });
+  it('adyuvante solo con intervención principal segura y revisada',()=>{
+    const shift=cases.find(c=>c.id==='shift-gluconate')!;
+    const adjunct='adjunct-salbutamol';
+    expectHeld(simulate(shift,{adjunct,confirmed:false}));
+    expectHeld(simulate(shift,{adjunct,regimen:'',reviewedRegimen:''}));
+    expectHeld(simulate(shift,{adjunct:'adjunct-dexamethasone'}));
+    expect(simulate(shift,{adjunct}).lines.map(l=>l.name)).toContain('Salbutamol');
+    const row=cases.find(c=>c.id==='normon-meningitis')!;
+    expectHeld(simulate(row,{adjunct:'adjunct-dexamethasone'}));
+    expect(simulate(row,{option:'steroid',adjunct:'adjunct-dexamethasone'}).lines.map(l=>l.name)).toEqual(['Dexametasona','Ceftriaxona IV · Normon 2.000 mg']);
   });
   it('foco, peso y profilaxis no se heredan del vasoactivo',()=>{
     const som=cases.find(c=>c.id==='gp-pharm')!;

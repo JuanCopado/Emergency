@@ -1,4 +1,4 @@
-import {regimens,prophylaxis} from './guideRegimens';
+import {adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {RegimenDetails} from './RegimenDetails';
 import {kclProducts} from './kclReview';
 import {guideChoices} from './guideInterventions';
@@ -104,7 +104,12 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
         <p>Concentrados para diluir. Nunca inyectar directamente. Verificar la ficha local sin extrapolar a otras presentaciones.</p>
         {kclProducts.filter(p=>p.source).map(p=><p key={p.id}>{cite(p.source)} · {p.warning}</p>)}
       </aside>}
-      {[...regimens(branch.id),...(branch.id==='variceal'?[prophylaxis]:[])].map(p=><section key={p.id} data-profile-ref={p.id} className="space-y-1 border-s-2 ps-3">
+      {branch.id.startsWith('bacterial-')&&<aside className="border-s-4 border-warn ps-2">
+        <strong>Listeria · conciliación de pauta y ficha pendiente</strong>
+        <p>Si corresponde cobertura adicional y se permiten betalactámicos, no asumir que la pauta de la OMS para ampicilina IV en adultos coincide con la ficha española de Noridem. Difieren los intervalos y debe revisarse la función renal. No trasladar el intervalo pediátrico al adulto ni asignar esta presentación al esquema OMS. Resolver con infecciosas y farmacia.</p>
+        {cite('e1baa425d5e771')} {cite('97cbd2d339f072')}
+      </aside>}
+      {[...regimens(branch.id),...(adjunctFor(branch.id)?[adjunctFor(branch.id)!]:[]),...(branch.id==='variceal'?[prophylaxis]:[])].map(p=><section key={p.id} data-profile-ref={p.id} className="space-y-1 border-s-2 ps-3">
         <h5 className="font-semibold">{p.label} · consulta sin selección</h5>
         <RegimenDetails profile={p}/>
         <p>Criterio por confirmar · «{p.check}»</p>{cite(p.source)} {p.extra&&cite(p.extra)}

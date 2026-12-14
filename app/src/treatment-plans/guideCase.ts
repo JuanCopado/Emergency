@@ -1,5 +1,5 @@
-import {regimens,prophylaxis} from './guideRegimens';
-import {checkKclReview} from './kclReview';
+import {adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {checkPeripheralKcl,checkKclReview} from './kclReview';
 import {choiceIssue,guideChoices,isVaricealFocus,type Selection} from './guideInterventions';
 import {checkGuideSample,compareSample,type Sample} from './guidePotassium';
 import {actionChecks} from './actionReview';
@@ -235,7 +235,7 @@ export function otherAlternatives(key:GuideKey,branchId:string,option?:string,fo
 }
 
 export const pendingScope:Record<GuideKey,string>={
-  'potassium-emergencies':'No se calcula la reposición IV total ni se individualizan ajustes renales o rescate.',
+  'potassium-emergencies':'Sin cálculo de reposición IV total. La transcripción manual no autoriza ajuste renal ni rescate automático.',
   'hypertensive-emergencies':'Sin titulación automática. Verificar objetivo, exposición acumulada y tolerancia antes de cada ajuste.',
   'cns-infection':'Cobertura adicional según OMS B.2.2. Sin selección automática por edad. Pauta y ajustes individuales pendientes (IMP12-SNC-01).',
   'upper-gi-bleeding':'Sin pauta predeterminada de IBP ni vasoactivo. IMP12-HDA-01 e IMP12-HDA-02 requieren selección manual y conciliación por producto.',
@@ -306,11 +306,13 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const profile=regimens(branchId,selection).find(p=>p.id===selection.regimen);
   if(selection.regimen&&!profile||selection.reviewedRegimen&&selection.reviewedRegimen!==profile?.id)
     hold('*','Revisar la modalidad. No corresponde a esta rama, producto o alternativa.');
+  const peripheral=profile?.product?checkPeripheralKcl(selection):undefined;
+  if(peripheral?.issue)hold('*',peripheral.issue);
   if(profile){
     if(selection.reviewedRegimen!==profile.id||profile.option&&(!choice||selection.confirmed!==true||choiceIssue(choice,sample)||renal?.issue))
       hold('*','Confirmar por separado los criterios y las exclusiones de la modalidad seleccionada.');
     if(profile.eligible&&!profile.eligible(episode,sample))
-      hold('*','Valor ausente o incompatible con la modalidad. Verificar peso actual, aclaramiento de creatinina o muestra según corresponda.');
+      hold('*','Valor ausente o incompatible con la modalidad. Verificar edad, peso actual, aclaramiento de creatinina o muestra según corresponda.');
     if(profile.id==='gp-pharm'&&(focus?.id!=='esophageal'||selection.focusConfirmed!==true))
       hold('*','Confirmar por separado el foco esofágico para esta presentación.');
   }
@@ -319,7 +321,11 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     if(issue)hold('procedure',issue);
   }
   if(selection.prophylaxis&&branchId!=='variceal')hold('*','Profilaxis fuera de la rama varicosa.');
-  const selectedProfiles=[...(profile?[profile]:[]),...(selection.prophylaxis===true&&branchId==='variceal'?[prophylaxis]:[])];
+  const adjunct=selection.adjunct?adjunctFor(branchId,selection):undefined;
+  if(selection.adjunct&&(!adjunct||selection.adjunct!==adjunct.id||!choice||choiceIssue(choice,sample)||
+    key==='potassium-emergencies'&&!(Number(sample?.value.replace(',','.'))>=6.5)))
+    hold('*','El adyuvante requiere la fase principal y sus criterios confirmados.');
+  const selectedProfiles=[...(adjunct?[adjunct]:[]),...(profile?[profile]:[]),...(selection.prophylaxis===true&&branchId==='variceal'?[prophylaxis]:[])];
   const citation=choice?.source??source;
   const sourceIds=[...new Set([source,...branch.steps.map(step=>step[2]??source),citation,
     ...selectedProfiles.flatMap(p=>p.extra?[p.source,p.extra]:[p.source]),...(product?.source?[product.source]:[])])];
@@ -356,7 +362,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   for(const p of selectedProfiles){
     const refs=p.extra?[p.source,p.extra]:[p.source];
     actions.push({id:id+'-profile-'+p.id,title:'Propuesta parcial · '+p.label,status:'CONDICIONAL',
-      source:p.source,detail:p.detail+'\nCriterio confirmado en simulación · '+p.check});
+      source:p.source,detail:p.detail+(p.product?'\n'+peripheral?.detail:'')+'\nCriterio confirmado en simulación · '+p.check});
     if(p.line)lines.push({...p.line,id:'guide-profile-'+p.id,sources:refs});
   }
   if(focus){

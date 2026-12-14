@@ -33,13 +33,33 @@ const profiles:Regimen[]=[
     label:'Meinsol 61371 · comprobación de la reposición periférica',
     detail:'Concentrado 2 mEq/mL. Diluir y mezclar antes de conectar la bomba. Nunca directo. Hasta 40 mEq/L en esta propuesta periférica. Revisar el ritmo habitual de 10 mmol/h. Si cambia la función renal, suspender la validación y revisar reducción individual y diuresis.',
     check:'He verificado pauta sin ajuste, aportes acumulados, dilución, ritmo, bomba y vigilancia renal y ECG. No aplicar excepciones de concentración.'},
-  {...labetalol,id:'trandate-bolus',label:lab.name+' · bolos',
+  {...labetalol,id:'trandate-bolus',label:'España · '+lab.name+' · bolos',
     line:{name:lab.name,dose:'50 mg',route:'IV',timing:'En al menos 1 minuto. Reevaluar antes de cada repetición a intervalos de 5 minutos.',
       administration:'Solución de 5 mg/mL. Máximo acumulado 200 mg por esta modalidad.',condition:labetalol.check}},
-  {...labetalol,id:'trandate-infusion',label:lab.name+' · perfusión para otras causas',
+  {...labetalol,id:'trandate-infusion',label:'España · '+lab.name+' · perfusión para otras causas',
     line:{name:lab.name,dose:'Aproximadamente 2 mg/min',route:'IV',timing:'Hasta respuesta. Interrumpir entonces y reevaluar.',
       administration:'Preparar 1 mg/mL en glucosa al 5 %. Confirmar límite individual y bomba. No aplicar al posinfarto.',condition:labetalol.check}},
-  {id:'normon-meningitis',branches:bacterial,source:'e1baa425d5e771',extra:'0e8b5a9b94b387',label:cef.name+' · cobertura empírica de base',
+  ...(['aorta','neuro'] as const).map(option=>({
+    id:'vasonase-'+option,option,branches:['organ-injury'],source:'60d6ffca1461da',
+    label:'España · Vasonase 1 mg/mL · '+(option==='aorta'?'disección tras control del impulso':'encefalopatía hipertensiva'),
+    eligible:(e:EpisodePlanFacts)=>numeric(e.values.age)<65,
+    check:(option==='aorta'?'He confirmado disección y presión persistente por encima del objetivo tras control del impulso con betabloqueante. Mantener el control de frecuencia.':'He confirmado encefalopatía hipertensiva, sin aplicar esta pauta a un ictus.')+
+      ' He comprobado objetivo específico, sin insuficiencia renal o hepática, estenosis aórtica grave, hipertensión compensatoria, angina inestable, infarto en los últimos 8 días ni hipersensibilidad.',
+    detail:'Hospital con vigilancia continua. Comprobar interacciones CYP3A4. Revisar presión y frecuencia al menos cada 5 minutos durante la perfusión y continuar hasta estabilización, al menos 12 horas tras finalizar. Ante hipotensión o taquicardia refleja reevaluar de inmediato y valorar reducir a la mitad o suspender.',
+    line:{name:'Nicardipino · Vasonase',dose:'3–5 mg/h durante 15 minutos',route:'IV',
+      timing:'Si es preciso subir, escalones de 0,5 o 1 mg/h cada 15 minutos. Máximo 15 mg/h. Al objetivo reducir progresivamente, habitualmente a 2–4 mg/h.',
+      administration:'Perfusión continua con bomba, nunca en bolo. En vía no central diluir a 0,1–0,2 mg/mL con solución compatible.',
+      condition:'Solo pauta general de adulto menor de 65 años sin necesidad de ajuste. Vigilar transición a tratamiento oral.'},
+  })),
+  {id:'fuerte-pulmonary',option:'pulmonary',branches:['organ-injury'],source:'7b5474d581e05f',
+    label:'España · Solinitrina Fuerte 5 mg/mL · edema pulmonar por insuficiencia ventricular izquierda aguda',
+    check:'He confirmado edema pulmonar hipertensivo con perfusión conservada. He excluido shock, hipovolemia, taponamiento, anemia grave, hipertensión intracraneal o intraocular, obstrucción, alergia, PDE5, riociguat y necesidad de ajuste hepático o renal.',
+    detail:'Monitorización clínica y hemodinámica continua. Revisar oxigenación, presión y perfusión antes de ajustar. Interrumpir ante hipotensión o deterioro. Evitar PAS inferior a 90 mmHg. No extrapolar a la pauta quirúrgica o de angina.',
+    line:{name:'Nitroglicerina · Solinitrina Fuerte',dose:'1 mg en perfusión durante 3 minutos',route:'IV',
+      timing:'Después perfusión continua de 2–8 mg/h durante 1–2 días solo si la presión lo permite. Revisar respuesta.',
+      administration:'Nunca bolo ni inyección directa. Preparar 50 mg en volumen final de 500 mL de glucosa al 5 % o NaCl al 0,9 % (100 microgramos/mL). Evitar PVC.',
+      condition:'Insuficiencia ventricular izquierda aguda con edema pulmonar. Confirmar tolerancia y pauta concreta bajo vigilancia.'}},
+  {id:'normon-meningitis',branches:bacterial,source:'e1baa425d5e771',extra:'0e8b5a9b94b387',label:'España · '+cef.name+' · cobertura empírica de base',
     detail:cefSafety+' Revisar por separado la cobertura de Listeria y neumococo resistente. No constituye por sí sola el esquema completo.',
     eligible:e=>numeric(e.values.weight)>=50&&numeric(e.values.crcl)>=10,
     check:'He confirmado peso actual ≥50 kg y ClCr ≥10 mL/min en la historia, sin diálisis, hipersensibilidad ni conflicto con calcio. He conciliado riesgo de Listeria, resistencias y cobertura adicional con el protocolo.',
@@ -53,7 +73,7 @@ const profiles:Regimen[]=[
     ['low','ClCr mayor de 10 y menor de 25 mL/min',24,10,25],
     ['very-low','ClCr de 0 a menos de 10 mL/min',24,-1,10],
   ] as const).map(([id,band,h,min,max])=>({
-    id:'hikma-'+id,branches:['hsv'],option:'renal',label:acic.name+' · '+band,source:'df183fdac2172b',
+    id:'hikma-'+id,branches:['hsv'],option:'renal',label:'España · '+acic.name+' · '+band,source:'df183fdac2172b',
     detail:acic.limits+' '+acic.monitor,check:'He confirmado '+band+', peso de dosificación, hidratación, ausencia de diálisis y de contraindicaciones. No uso filtrado indexado.',
     eligible:(e:EpisodePlanFacts)=>{
       const cl=numeric(e.values.crcl);
@@ -61,7 +81,11 @@ const profiles:Regimen[]=[
     },
     line:{name:acic.name,dose:id==='very-low'?'5 mg/kg':'10 mg/kg',route:'IV',timing:'Cada '+h+' horas.',administration:acic.preparation,condition:band+'. Sin cálculo automático. Reevaluar si cambia la función renal.'},
   })),
-  {id:'eso-continuous',branches:['peptic'],option:'ppi-continuous',label:'Esomeprazol Normon 40 mg · tras endoscopia terapéutica',source:'5532f05be537e4',
+  {id:'hikma-dialysis',branches:['hsv'],option:'renal',label:'España · '+acic.name+' · hemodiálisis intermitente',source:'df183fdac2172b',
+    detail:acic.limits+' '+acic.monitor,eligible:e=>numeric(e.values.weight)>0,
+    check:'He confirmado hemodiálisis intermitente, sesión, horario posterior, peso de dosificación, hidratación y ausencia de contraindicaciones. No extrapolar a otras modalidades.',
+    line:{name:acic.name,dose:'5 mg/kg',route:'IV',timing:'Cada 24 horas tras la hemodiálisis.',administration:acic.preparation,condition:'Hemodiálisis confirmada. Conciliar el horario con nefrología.'}},
+  {id:'eso-continuous',branches:['peptic'],option:'ppi-continuous',label:'España · Esomeprazol Normon 40 mg · tras endoscopia terapéutica',source:'5532f05be537e4',
     detail:'Controlar resangrado, revisar interacciones y estabilidad de cada preparación y continuar supresión ácida oral según digestivo.',
     check:'He confirmado hemostasia de úlcera gástrica o duodenal, sin hepatopatía grave, alergia a benzimidazoles ni nelfinavir. He revisado clopidogrel e interacciones.',
     line:{name:'Esomeprazol · Normon',dose:'80 mg en 30 minutos',route:'IV',timing:'Después 8 mg/h durante 71,5 horas. Total 72 horas incluida la carga.',
@@ -73,7 +97,7 @@ const profiles:Regimen[]=[
   })),
   ...(['under','middle','over'] as const).map((band,i)=>({
     id:'glypressin-'+band,branches:['variceal'],option:'terlipressin',source:'1e73b967a46832',
-    label:'Glypressin · acetato de terlipresina · '+['menos de 50 kg','50–70 kg','más de 70 kg'][i],
+    label:'España · Glypressin · acetato de terlipresina · '+['menos de 50 kg','50–70 kg','más de 70 kg'][i],
     check:'He confirmado hemorragia por varices esofagogástricas y peso actual. He descartado cardiopatía isquémica, vasculopatía periférica grave, hiponatremia grave y demás contraindicaciones.',
     eligible:(e:EpisodePlanFacts)=>{
       const w=numeric(e.values.weight);
@@ -83,11 +107,11 @@ const profiles:Regimen[]=[
     line:{name:'Terlipresina acetato · Glypressin',dose:['1 mg','1,5 mg','2 mg'][i]!,route:'IV',timing:'Bolo cada 4 horas. Revisar control de la hemorragia a las 24 horas. Máximo 48 horas.',
       administration:'Comprobar ampolla de 1 mg de acetato y acceso IV. No usar pauta de síndrome hepatorrenal.',condition:'Confirmar peso y tolerancia antes de repetir.'},
   })),
-  {id:'sandostatin',branches:['variceal'],option:'octreotide',source:'247b5db5201552',label:'Octreótido · Sandostatin 50 microgramos/mL',
+  {id:'sandostatin',branches:['variceal'],option:'octreotide',source:'247b5db5201552',label:'España · Octreótido · Sandostatin 50 microgramos/mL',
     check:'He confirmado sangrado por varices gastroesofágicas en cirrosis, tratamiento específico asociado, tolerancia y seguridad cardiaca y metabólica.',
     detail:'Revisar frecuencia, conducción cardiaca, glucemia y tratamientos hipoglucemiantes. Reevaluar respuesta y duración con hepatología.',
     line:{name:'Octreótido · Sandostatin',dose:'25 microgramos/h',route:'IV',timing:'Perfusión continua durante 5 días.',administration:'Admite dilución en suero salino fisiológico. Verificar bomba.',condition:'Asociado a tratamiento específico de las varices.'}},
-  {id:'gp-pharm',branches:['variceal'],option:'somatostatin',source:'e07c9fa27fb87b',label:'Somatostatina GP Pharm 3 mg · origen esofágico',
+  {id:'gp-pharm',branches:['variceal'],option:'somatostatin',source:'e07c9fa27fb87b',label:'España · Somatostatina GP Pharm 3 mg · origen esofágico',
     eligible:e=>numeric(e.values.crcl)>30&&numeric(e.values.weight)>0,
     check:'He confirmado origen esofágico, peso, ClCr superior a 30 mL/min y ausencia de contraindicaciones. He conciliado la carga con el protocolo.',
     detail:'Monitorizar PA durante la carga y controlar glucemia y frecuencia. No aplicar a insuficiencia renal grave.',
@@ -117,4 +141,28 @@ export const prophylaxis:Regimen={
 export function regimens(branch:string,s?:Selection){
   return profiles.filter(p=>p.branches.includes(branch)&&(!s||(
     (!p.option||p.option===s.option)&&(!p.product||p.product===s.kclProduct))));
+}
+const bronchodilator:Regimen={
+  branches:['hyper-ecg','hyper-severe'],id:'adjunct-salbutamol',label:'Salbutamol nebulizado · complemento en hiperpotasemia grave',
+  source:'5e0466216940b1',detail:'Nunca como monoterapia. Vigilar frecuencia, ritmo, tolerancia y potasio. Si no hay respuesta, reevaluar sin demorar la eliminación ni la diálisis indicada.',
+  check:'He confirmado K ≥6,5 mmol/L, tratamiento principal con insulina y glucosa, presentación, nebulizador y monitorización. He descartado cardiopatía isquémica y contraindicaciones.',
+  line:{name:'Salbutamol',dose:'10–20 mg',route:'Nebulizada',timing:'Solo como complemento. Sin repetición automática.',
+    administration:'Confirmar dosis concreta y presentación con el protocolo local antes del uso.',condition:'Hiperpotasemia grave. Excluida cardiopatía isquémica en esta simulación.'},
+};
+const dexamethasone:Regimen={
+  branches:bacterial,id:'adjunct-dexamethasone',label:'Dexametasona · adyuvante inicial en adulto',source:'0311653bed27e8',extra:'a834fa234876c2',
+  check:'He confirmado sospecha bacteriana fuera de brote, indicación y momento de la primera dosis. He excluido infección fúngica invasiva, malaria cerebral y otras contraindicaciones.',
+  detail:'Revisar LCR y microbiología. Suspender si se descarta etiología bacteriana. Si se identifica agente, continuar solo para neumococo o Haemophilus influenzae tipo b. Si no se identifica, consultar con infecciosas.',
+  line:{name:'Dexametasona',dose:'10 mg',route:'IV',timing:'Cada 6 horas hasta 4 días salvo retirada precoz.',
+    administration:'Antes o con la primera dosis de antibiótico, sin retrasarlo. No iniciar tardíamente desde esta propuesta.',condition:'Revisar indicación con LCR y microbiología.'},
+};
+export function adjunctFor(branch:string,s?:Selection){
+  if(bronchodilator.branches.includes(branch)){
+    if(!s)return bronchodilator;
+    const primary=branch==='hyper-severe'?s.option==='shift':
+      ['gluconate','chloride'].includes(s.option??'')&&s.regimen==='shift-'+s.option&&s.reviewedRegimen===s.regimen;
+    if(primary&&s.confirmed===true)return bronchodilator;
+  }
+  if(bacterial.includes(branch)&&(!s||s.option==='steroid'&&s.confirmed===true))return dexamethasone;
+  return undefined;
 }

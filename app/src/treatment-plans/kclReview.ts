@@ -35,3 +35,26 @@ export function checkKclReview(s:Selection){
     return {product,issue:'Descartar las demás contraindicaciones de Braun (§4.3) antes de continuar.'};
   return {product,issue:''};
 }
+export const peripheralFields=[
+  ['kAmount','Cantidad propuesta de potasio (mmol)'],
+  ['kConcentration','Concentración final (mmol/L)'],
+  ['kRate','Ritmo de potasio (mmol/h)'],
+  ['kDaily','Aporte diario total incluido el propuesto (mmol)'],
+] as const;
+
+// Compare the clinician's transcribed values only. Never derive a volume,
+// a replacement requirement or a pump setting from the serum result.
+export function checkPeripheralKcl(s:Selection){
+  const product=checkKclReview(s);
+  if(product.issue||!product.product?.source)return {issue:product.issue};
+  const [amount,concentration,rate,total]=peripheralFields.map(([field])=>{
+    const text=s[field]??'';
+    return /^\d{1,3}(?:[.,]\d{1,2})?$/u.test(text)?Number(text.replace(',','.')):NaN;
+  }) as [number,number,number,number];
+  if(![amount,concentration,rate,total].every(n=>n>0))
+    return {issue:'Transcribir cuatro cantidades positivas sin unidades añadidas y con hasta dos decimales. No se calcula la dosis.'};
+  if(amount>total||total>150)return {issue:'Revisar suma de aportes. El total debe incluir esta reposición y no superar 150 mmol/día en esta propuesta.'};
+  if(concentration>40||rate>10)return {issue:'Fuera del alcance periférico general de esta simulación. Revisar concentración y ritmo con farmacia. No extrapolar excepciones.'};
+  return {issue:'',detail:'Cotejo manual · '+peripheralFields.map(([key,label])=>label+' = '+s[key]).join(' · ')+
+    '. Cantidades transcritas, no calculadas. Comprobar pérdidas, equilibrio ácido-base, diuresis y función renal antes de continuar. Revisar IECA, ARA-II, AINE, ciclosporina y tacrolimus por riesgo de hiperpotasemia.'};
+}
