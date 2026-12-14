@@ -349,7 +349,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     });
   it.each(['catheter-rescue','open-drain'])('%s · lateralidad abreviada con separadores',id=>{
     const row=cases.find(c=>c.id===id)!;
-    for(const value of ['hemitórax (E)','lado-I','R/L','D / I','sitio (L)','hemitórax-E','L. lateral','torax (E)','hemitorax (D)','lateral (R)']){
+    for(const value of ['lado contrario','bilat.','contralateral','lado opuesto','otro lado','hemitórax (E)','lado-I','R/L','D / I','sitio (L)','hemitórax-E','L. lateral','torax (E)','hemitorax (D)','lateral (R)']){
       expectHeld(simulate(row,{site:value}));
       expectHeld(simulate(row,{device:value}));
     }

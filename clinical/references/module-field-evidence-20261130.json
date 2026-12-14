@@ -6,8 +6,8 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 82,
-  "dose_statements": 385,
-  "cited": 63,
+  "dose_statements": 386,
+  "cited": 64,
   "pending_fields": 322,
   "by_support": {
    "all_cited_in_bullet": 2,
@@ -1625,9 +1625,9 @@
    "module_id": "cardiac-tamponade-pericardial-emergency",
    "registry_primary_source": "2025 ESC Guidelines for myocarditis and pericarditis plus current image-guided pericardiocentesis literature",
    "registry_status": "green",
-   "bullets": 8,
-   "dose_statements": 1,
-   "cited": 0,
+   "bullets": 9,
+   "dose_statements": 2,
+   "cited": 1,
    "pending_evidence_fields": [
     "Bridge only while drainage is being assembled: keep the patient supine if tolerated, give oxygen for hypoxemia and consider 250 mL isotonic crystalloid aliquots only for hypotension without pulmonary congestion, with rea"
    ],

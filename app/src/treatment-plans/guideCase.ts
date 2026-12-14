@@ -256,7 +256,7 @@ export function pleuralIssue({side,site,device}:Selection){
   const conflict=side==='derecho'?/\u5de6|\uc67c\ucabd|\uc88c\uce21/u:/\u53f3|\uc624\ub978\ucabd|\uc6b0\uce21/u;
   // Keep the two fields separate so their join cannot manufacture a side pair.
   const ambiguous=(field:string)=>
-    /\b(?:ambos|ambas|bilateral(?:es)?|both)\b/u.test(field)||
+    /\b(?:ambos|ambas|bilat(?:eral(?:es)?)?|both|contrari[oa]|contralateral(?:es)?|opuest[oa]|otro[\s-]+lado)\b/u.test(field)||
     /(?:hemit[o\u00f3]rax|t[o\u00f3]rax|lado|sitio|lateral)[\s.()/-]+[edirl]\b/u.test(field)||
     /^[edirl](?=$|[\s.()/-])/u.test(field)||
     /\b[edirl]\s*[/-]\s*[edirl]\b/u.test(field);
