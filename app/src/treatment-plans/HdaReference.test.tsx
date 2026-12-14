@@ -91,6 +91,11 @@ it.each(LANGUAGES)('Guías · $code · navegación, aviso e impresión sin aplic
     const sheet=container.querySelector('[data-quick-reference="'+id+'"]')!;
     expect(sheet).toHaveTextContent(copy.printNotice);
     expect(sheet).not.toHaveTextContent(copy.blocked);
+    if(id==='potassium-emergencies'){
+      for(const product of ['60354','61371']){
+        expect(sheet.querySelector('a[href*="cima.aemps.es/cima/dochtml/ft/'+product+'"]')).not.toBeNull();
+      }
+    }
     const original=screen.getByTestId('reference-plan-document');
     expect(original).toHaveAttribute('lang','es');
     expect(original).toHaveAttribute('dir','ltr');

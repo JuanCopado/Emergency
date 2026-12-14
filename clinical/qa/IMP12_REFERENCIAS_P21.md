@@ -61,3 +61,9 @@ CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 ### Hiperpotasemia · escalada renal condicionada
 
 UK Kidney Association, Management of Hyperkalaemia in Adults, julio de 2026, [§§18.1–18.3 y 19.6, pp. 15–16](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15). Las dos ramas de hiperpotasemia distinguen el supuesto de hemodiálisis previa y la decisión urgente del especialista ante riesgo vital. La protección miocárdica se mantiene en la rama con toxicidad eléctrica. No se infieren antecedentes ni se genera una orden. Continúan pendientes la individualización y la revisión clínica.
+
+### KCl IV · España · revisión de presentación y función renal
+
+- [Braun 2 mEq/ml, AEMPS 60354 §4.3](https://cima.aemps.es/cima/dochtml/ft/60354). La disminución de la función renal y la oliguria postoperatoria son contraindicaciones independientes.
+- [Meinsol 2 mEq/ml, AEMPS 61371 §§4.2–4.4](https://cima.aemps.es/cima/dochtml/ft/61371/FT_61371.htm). Ante alteración renal la ficha exige reducir la dosis sin especificar un porcentaje fijo. Requiere diuresis garantizada y monitorizada.
+- Las concentraciones identifican los envases. La simulación bloquea la alternativa general con bomba si falta la revisión renal, se requiere ajuste o la diuresis es incierta. El bloqueo de la pauta general no atribuye una contraindicación a otra ficha. La elección de otra jurisdicción bloquea la alternativa hasta que exista una ficha propia vinculada. Sin cálculo individual, selección automática ni orden de administración.

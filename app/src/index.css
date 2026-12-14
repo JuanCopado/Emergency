@@ -314,3 +314,10 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
     }
   }
 }
+
+@media print {
+  [data-quick-reference="potassium-emergencies"] [data-testid="potassium-check"] {
+    break-inside: avoid;
+    margin-bottom: 0;
+  }
+}

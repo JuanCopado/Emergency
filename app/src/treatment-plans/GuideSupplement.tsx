@@ -1,3 +1,4 @@
+import {kclProducts} from './kclReview';
 import {guideChoices} from './guideInterventions';
 import {useState} from 'react';
 import {ReferencePreview} from './PlanDocumentView';
@@ -91,6 +92,11 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
       <ol className="list-decimal ps-5">{branch.steps.map(([title,detail,ref])=><li key={title}>
         <strong>{title}</strong> · {detail} {cite(ref??branch.primary??id)}
       </li>)}</ol>
+      {branch.id==='hypo-iv'&&<aside className="space-y-2" data-kcl-references>
+        <strong>KCl IV · Restricciones renales por presentación</strong>
+        <p>Concentrados para diluir. Nunca inyectar directamente. Verificar la ficha local sin extrapolar a otras presentaciones.</p>
+        {kclProducts.filter(p=>p.source).map(p=><p key={p.id}>{cite(p.source)}</p>)}
+      </aside>}
       {guideChoices(branch.id).map(c=><section key={c.id} className="space-y-1 border-s-2 ps-3" data-option-ref={c.id}>
         <h5 className="font-semibold">{c.label} · referencia sin seleccionar</h5>
         <p>Criterio por confirmar · «{c.confirm}»</p>

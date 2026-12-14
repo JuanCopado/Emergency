@@ -6,7 +6,10 @@
     "prepare": "Preparar propuesta para este episodio",
     "original": "Original en español",
     "printNotice": "Solo referencia · Simulación · Sin datos del episodio",
-    "printAction": "Imprimir / guardar PDF (A4)"
+    "printAction": "Imprimir / guardar PDF (A4)",
+    "back": "Volver a patologías",
+    "openEs": "Abrir referencia y simulación en español",
+    "simulation": "Solo simulación con datos ficticios. No usar en pacientes."
   },
   "pt": {
     "heading": "Consulta rápida · algoritmos e alternativas",
@@ -15,7 +18,10 @@
     "prepare": "Preparar proposta para este episódio",
     "original": "Original em espanhol · Tradução clínica pendente",
     "printNotice": "Apenas referência · Simulação · Sem dados do episódio",
-    "printAction": "Imprimir original em espanhol sem tradução (A4)"
+    "printAction": "Imprimir original em espanhol sem tradução (A4)",
+    "back": "Voltar às patologias",
+    "openEs": "Abrir referência e simulação em espanhol",
+    "simulation": "Apenas para simulação com dados fictícios. Não utilizar em doentes."
   },
   "en": {
     "heading": "Quick reference · algorithms and alternatives",
@@ -32,7 +38,10 @@
       "upper-gi-bleeding": "Upper gastrointestinal bleeding",
       "cardiac-tamponade-pericardial-emergency": "Cardiac tamponade and pericardial emergencies",
       "tension-pneumothorax": "Tension pneumothorax"
-    }
+    },
+    "back": "Back to conditions",
+    "openEs": "Open Spanish reference and simulation",
+    "simulation": "For simulation with fictional data only. Do not use with patients."
   },
   "fr": {
     "heading": "Consultation rapide · algorithmes et alternatives",
@@ -49,7 +58,10 @@
       "upper-gi-bleeding": "Hémorragie digestive haute",
       "cardiac-tamponade-pericardial-emergency": "Tamponnade cardiaque et urgences péricardiques",
       "tension-pneumothorax": "Pneumothorax sous tension"
-    }
+    },
+    "back": "Retour aux pathologies",
+    "openEs": "Ouvrir la référence et la simulation en espagnol",
+    "simulation": "Simulation sur données fictives uniquement. Ne pas utiliser chez des patients."
   },
   "de": {
     "heading": "Kurzübersicht · Algorithmen und Alternativen",
@@ -66,7 +78,10 @@
       "upper-gi-bleeding": "Obere gastrointestinale Blutung",
       "cardiac-tamponade-pericardial-emergency": "Herztamponade und perikardiale Notfälle",
       "tension-pneumothorax": "Spannungspneumothorax"
-    }
+    },
+    "back": "Zurück zu den Krankheitsbildern",
+    "openEs": "Referenz und Simulation auf Spanisch öffnen",
+    "simulation": "Nur zur Simulation mit fiktiven Daten. Nicht bei Patienten anwenden."
   },
   "it": {
     "heading": "Consultazione rapida · algoritmi e alternative",
@@ -83,7 +98,10 @@
       "upper-gi-bleeding": "Emorragia digestiva alta",
       "cardiac-tamponade-pericardial-emergency": "Tamponamento cardiaco ed emergenze pericardiche",
       "tension-pneumothorax": "Pneumotorace iperteso"
-    }
+    },
+    "back": "Torna alle patologie",
+    "openEs": "Apri il riferimento e la simulazione in spagnolo",
+    "simulation": "Solo simulazione con dati fittizi. Non usare sui pazienti."
   },
   "ru": {
     "heading": "Краткий справочник · алгоритмы и альтернативы",
@@ -100,7 +118,10 @@
       "upper-gi-bleeding": "Кровотечение из верхних отделов ЖКТ",
       "cardiac-tamponade-pericardial-emergency": "Тампонада сердца и неотложные заболевания перикарда",
       "tension-pneumothorax": "Напряжённый пневмоторакс"
-    }
+    },
+    "back": "К списку заболеваний",
+    "openEs": "Открыть справку и симуляцию на испанском языке",
+    "simulation": "Только для симуляции с вымышленными данными. Не применять у пациентов."
   },
   "zh": {
     "heading": "快速查阅 · 流程与备选方案",
@@ -117,7 +138,10 @@
       "upper-gi-bleeding": "上消化道出血",
       "cardiac-tamponade-pericardial-emergency": "心脏压塞与心包急症",
       "tension-pneumothorax": "张力性气胸"
-    }
+    },
+    "back": "返回疾病列表",
+    "openEs": "打开西班牙语参考资料和模拟",
+    "simulation": "仅用于虚构数据模拟。不得用于患者。"
   },
   "ja": {
     "heading": "クイックガイド · アルゴリズムと代替案",
@@ -134,7 +158,10 @@
       "upper-gi-bleeding": "上部消化管出血",
       "cardiac-tamponade-pericardial-emergency": "心タンポナーデと心膜救急疾患",
       "tension-pneumothorax": "緊張性気胸"
-    }
+    },
+    "back": "疾患一覧に戻る",
+    "openEs": "スペイン語の参考資料とシミュレーションを開く",
+    "simulation": "架空のデータを使用したシミュレーション専用です。患者には使用しないでください。"
   },
   "ko": {
     "heading": "빠른 참조 · 알고리즘 및 대안",
@@ -151,7 +178,10 @@
       "upper-gi-bleeding": "상부 위장관 출혈",
       "cardiac-tamponade-pericardial-emergency": "심장압전 및 심낭 응급상황",
       "tension-pneumothorax": "긴장성 기흉"
-    }
+    },
+    "back": "질환 목록으로 돌아가기",
+    "openEs": "스페인어 참고 자료 및 시뮬레이션 열기",
+    "simulation": "가상 데이터 시뮬레이션 전용입니다. 환자에게 사용하지 마세요."
   },
   "hi": {
     "heading": "त्वरित संदर्भ · एल्गोरिदम और विकल्प",
@@ -168,7 +198,10 @@
       "upper-gi-bleeding": "ऊपरी जठरांत्रीय रक्तस्राव",
       "cardiac-tamponade-pericardial-emergency": "कार्डियक टैम्पोनाड और पेरिकार्डियल आपात स्थितियाँ",
       "tension-pneumothorax": "टेंशन न्यूमोथोरैक्स"
-    }
+    },
+    "back": "रोग सूची पर लौटें",
+    "openEs": "स्पेनी संदर्भ और सिमुलेशन खोलें",
+    "simulation": "केवल काल्पनिक डेटा के साथ सिमुलेशन के लिए। रोगियों पर उपयोग न करें।"
   },
   "tr": {
     "heading": "Hızlı başvuru · algoritmalar ve alternatifler",
@@ -185,7 +218,10 @@
       "upper-gi-bleeding": "Üst gastrointestinal kanama",
       "cardiac-tamponade-pericardial-emergency": "Kardiyak tamponad ve perikardiyal aciller",
       "tension-pneumothorax": "Tansiyon pnömotoraks"
-    }
+    },
+    "back": "Hastalıklara dön",
+    "openEs": "İspanyolca kaynağı ve simülasyonu aç",
+    "simulation": "Yalnızca kurgusal verilerle simülasyon içindir. Hastalarda kullanmayın."
   },
   "id": {
     "heading": "Referensi cepat · algoritme dan alternatif",
@@ -202,7 +238,10 @@
       "upper-gi-bleeding": "Perdarahan saluran cerna bagian atas",
       "cardiac-tamponade-pericardial-emergency": "Tamponade jantung dan kedaruratan perikardium",
       "tension-pneumothorax": "Pneumotoraks tensi"
-    }
+    },
+    "back": "Kembali ke daftar penyakit",
+    "openEs": "Buka referensi dan simulasi berbahasa Spanyol",
+    "simulation": "Hanya untuk simulasi dengan data fiktif. Jangan digunakan pada pasien."
   },
   "ar": {
     "heading": "مرجع سريع · الخوارزميات والبدائل",
@@ -219,6 +258,9 @@
       "upper-gi-bleeding": "نزيف الجهاز الهضمي العلوي",
       "cardiac-tamponade-pericardial-emergency": "اندحاس القلب وطوارئ التامور",
       "tension-pneumothorax": "استرواح الصدر الضاغط"
-    }
+    },
+    "back": "العودة إلى قائمة الأمراض",
+    "openEs": "فتح المرجع والمحاكاة بالإسبانية",
+    "simulation": "للمحاكاة ببيانات وهمية فقط. لا يُستخدم مع المرضى."
   }
 }

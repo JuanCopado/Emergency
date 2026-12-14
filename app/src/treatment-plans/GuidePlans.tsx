@@ -1,3 +1,5 @@
+import {kclProducts} from './kclReview';
+import {guideReference} from './guideReference';
 import {HdaReference} from './HdaReference';
 import {useState} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -31,6 +33,14 @@ export default function GuidePlans({episode,requested,onApply}:{requested?:Guide
       <div data-quick-reference={key} lang={lang}>
         <div className="hidden font-bold" data-reference-header><div>{labels.printNotice}</div></div>
         <div data-reference-body>
+        {key==='potassium-emergencies'&&lang!=='es'&&lang!=='pt'&&
+          <aside className="space-y-1 print:space-y-0 print:text-[8pt] print:leading-tight" data-kcl-references>
+            <p>{labels.original}</p>
+            {guideReference(key).sources.filter(s=>kclProducts.some(p=>p.source===s.id)).map(s=>
+              <a className="block underline print:inline-block print:me-3" lang="es" dir="ltr" key={s.id} href={s.url} target="_blank" rel="noreferrer">
+                {s.title.split('. ')[0]}
+              </a>)}
+          </aside>}
         {key==='upper-gi-bleeding'&&(lang==='pt'||lang==='en')&&<HdaReference lang={lang}/>}
         {lang==='es'?<GuidePreview key={key} id={key}/>:<GuideReader guide={guide} lang={lang} planReference/>}
         </div>

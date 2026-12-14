@@ -1,3 +1,5 @@
+import {guideLabels} from './guideLabels';
+import {kclProducts} from './kclReview';
 import {guideChoices,isVaricealFocus} from './guideInterventions';
 import {compareSample} from './guidePotassium';
 import {Link} from 'react-router-dom';
@@ -20,11 +22,11 @@ type Fields=Record<string,string|boolean>;
 
 export default function GuideEpisode({id,episode,onExit}:Props){
   const {i18n}=useTranslation();
-  const lang=i18n.resolvedLanguage??'es';
+  const lang=(i18n.resolvedLanguage??'es').split('-')[0]||'es';
   useGuideExpiry(id);
   const doc=guideReference(id);
   const spanish=lang.startsWith('es');
-  const pt=lang.startsWith('pt');
+  const labels=guideLabels(lang);
   const content=<div lang="es" dir="ltr" className="space-y-4">
     <h1 className="text-2xl font-bold">{doc.title}</h1>
     <p className="rounded-xl border border-warn p-3 font-semibold">Simulación con datos ficticios. Propuesta parcial para revisión médica. No acredita prescripción ni tratamiento realizado. No usar en pacientes.</p>
@@ -44,14 +46,14 @@ export default function GuideEpisode({id,episode,onExit}:Props){
   </div>;
   return <div className="mx-auto max-w-5xl space-y-4 pb-8" data-testid="guide-episode">
     <button type="button" className="btn-ghost min-h-11" onClick={onExit}>
-      {spanish?'Volver a patologías':pt?'Voltar às patologias':'Back to conditions'}
+      {labels.back}
     </button>
-    {spanish?content:<section key={lang} lang={pt?'pt':'en'} data-translation-status="pending">
+    {spanish?content:<section key={lang} lang={lang} dir={lang==='ar'?'rtl':'ltr'} data-translation-status="pending">
       <p role="note" className="rounded-xl border border-warn p-3 font-semibold">
-        {pt?'Tradução clínica pendente. Proposta parcial em espanhol, apenas para simulação com dados fictícios. Não utilizar em doentes.':'Clinical translation pending. Partial proposal in Spanish for simulation with fictional data only. Do not use with patients.'}
+        {labels.original} · {labels.simulation}
       </p>
       <details>
-        <summary>{pt?'Abrir referência e simulação em espanhol':'Open Spanish reference and simulation'}</summary>
+        <summary>{labels.openEs}</summary>
         {content}
       </details>
     </section>}
@@ -87,11 +89,12 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const considered=Object.fromEntries(Object.entries(fields)
     .filter(([field,value])=>field.startsWith('reason:')&&value!=='')
     .map(([field,value])=>[field.slice(7),String(value)]));
-  const selection={considered,focus:String(fields.focus??''),focusConfirmed:fields.focusReviewed===true,
+  const selection={kclProduct:String(fields.kclProduct??''),kclRenal:String(fields.kclRenal??''),considered,focus:String(fields.focus??''),focusConfirmed:fields.focusReviewed===true,
     option:String(fields.option??''),confirmed:fields.optionReviewed===true,
     side:String(fields.side??''),site:String(fields.site??''),device:String(fields.device??'')};
   const reviseSelection=(field:string,value:string)=>write({...sample,branch:selected?.id??'',revision,
     ...Object.fromEntries(Object.entries(fields).filter(([k,v])=>k.startsWith('reason:')&&v===contraindicated)),
+    ...(field==='kclRenal'?{kclProduct:selection.kclProduct}:{}),
     option:selection.option,focus:selection.focus,side:selection.side,site:selection.site,device:selection.device,[field]:value});
   const plan=buildGuideCase(id,selected?.id??'',answers,episode,sample,selection);
   const blocks=episodeActionBlocks(episode,[...plan.lines]);
@@ -166,7 +169,23 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
           {considered[c.id]===contraindicated&&' · Contraindicación presente'}</label>)}
         {picked&&<>
           <button type="button" className="btn-ghost" onClick={()=>reviseSelection(field,'')}>Retirar alternativa</button>
-          <label className="block"><input type="checkbox" data-confirm-option checked={fields[reviewField]===true}
+          {picked.id==='pump'&&<>
+            <label className="block">Producto y jurisdicción de KCl IV
+              <select className="input" value={selection.kclProduct} onChange={e=>reviseSelection('kclProduct',e.target.value)}>
+                <option value="">Sin identificar</option>
+                {kclProducts.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}
+              </select>
+            </label>
+            {selection.kclProduct&&<p role="note">{kclProducts.find(p=>p.id===selection.kclProduct)?.warning}</p>}
+            <label className="block">Revisión renal del producto
+              <select className="input" disabled={!kclProducts.some(p=>p.id===selection.kclProduct&&p.source)} value={selection.kclRenal} onChange={e=>reviseSelection('kclRenal',e.target.value)}>
+                <option value="">Pendiente</option>
+                <option value="hold">Alteración renal, oliguria, diuresis incierta o ajuste necesario</option>
+                <option value="clear">Función renal conservada, diuresis comprobada y sin necesidad de ajuste</option>
+              </select>
+            </label>
+          </>}
+          <label className="block"><input type="checkbox" disabled={picked.id==='pump'&&selection.kclRenal!=='clear'} data-confirm-option checked={fields[reviewField]===true}
             onChange={e=>write({...fields,[reviewField]:e.target.checked,safety:false})}/> {picked.confirm}</label>
         </>}
       </fieldset>;

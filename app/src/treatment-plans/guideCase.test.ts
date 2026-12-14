@@ -216,3 +216,26 @@ it.each(guideBranches('potassium-emergencies'))('rescate renal condicionado · $
     expect(details.includes('no omitir el calcio IV')).toBe(branch.id==='hyper-ecg');
   }else expect(details).not.toContain('diálisis urgente');
 });
+
+describe('KCl IV · producto y revisión renal independientes de la interfaz',()=>{
+  const b=options.find(o=>o.id==='hypo-iv')!;
+  const sample={value:'2,4',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
+  const build=(kclProduct:string,kclRenal:string)=>buildGuideCase(b.key,b.id,confirm(b.checks),adult,sample,
+    {option:'pump',confirmed:true,kclProduct,kclRenal});
+  it.each(['','desconocido','__proto__','local'])('bloquea producto no verificado %s',id=>expectHeld(build(id,'clear')));
+  it.each(['es-60354','es-61371'])('%s · no confundir ajuste y contraindicación',id=>{
+    for(const status of ['','hold','true','unknown']){
+      const blocked=build(id,status);
+      expectHeld(blocked);
+      expect(blocked.actions.some(a=>a.id.endsWith('-option'))).toBe(false);
+      if(id==='es-60354')expect(blocked.missing.join(' ')).toContain('oliguria postoperatoria');
+      if(id==='es-61371')expect(blocked.missing.join(' ')).toContain('reducción individualizada');
+    }
+    const valid=build(id,'clear');
+    expect(valid.missing).toEqual([]);
+    expect(valid.lines).toEqual([]);
+    const action=valid.actions.find(a=>a.id.endsWith('-option'))!;
+    const ref=guideReference(b.key).sources.find(s=>s.id===action.source)!;
+    expect(ref.url).toContain('/ft/'+id.slice(3));
+  });
+});

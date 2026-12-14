@@ -1,3 +1,4 @@
+import {kclProducts} from './kclReview';
 import {choiceIssue,guideChoices,isVaricealFocus,type Selection} from './guideInterventions';
 import {checkGuideSample,compareSample,type Sample} from './guidePotassium';
 import {actionChecks} from './actionReview';
@@ -266,8 +267,12 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     .every(c=>selection.considered?.[c.id]===contraindicated)){
     hold('*','Todos los vasoactivos de esta rama constan como contraindicados. Requiere revisión especializada.');
   }
+  const pump=choice?.id==='pump';
+  const product=pump?kclProducts.find(p=>p.id===selection.kclProduct):undefined;
+  if(pump&&!product?.source)hold('*','Identificar el producto de KCl IV y su jurisdicción. Sin ficha específica vinculada, la pauta queda bloqueada.');
+  if(product?.source&&selection.kclRenal!=='clear')hold('*',product.warning+' Revisión renal necesaria. No aplicar la pauta general.');
   const citation=choice?.source??source;
-  const sourceIds=[...new Set([source,...branch.steps.map(step=>step[2]??source),citation])];
+  const sourceIds=[...new Set([source,...branch.steps.map(step=>step[2]??source),citation,...(product?.source?[product.source]:[])])];
   if(sourceIds.some(s=>!doc.sources.some(ref=>ref.id===s&&ref.url.startsWith('https://'))))
     hold('*','Falta una fuente verificable para esta rama.');
   for(const check of [scope,...branch.checks]){
@@ -294,7 +299,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     if(selection.confirmed!==true)hold('option','Confirmar indicación y exclusiones de la alternativa elegida.');
     if(!issue&&selection.confirmed===true){
       actions.push({id:id+'-option',title:'Propuesta parcial · '+choice.label,
-        status:'CONDICIONAL',source:citation,detail:choice.detail+'\nCriterio confirmado en simulación · '+choice.confirm});
+        status:'CONDICIONAL',source:product?.source||citation,detail:(product?product.name+' · '+product.warning+'\n':'')+choice.detail+'\nCriterio confirmado en simulación · '+choice.confirm});
       if(choice.line)lines.push({...choice.line,id:'guide-'+choice.id,sources:[citation]});
     }
   }

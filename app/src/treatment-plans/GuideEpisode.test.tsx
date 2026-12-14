@@ -1,3 +1,4 @@
+import {guideLabels} from './guideLabels';
 import {act,render,screen,fireEvent,cleanup,within} from '@testing-library/react';
 import {describe,it,expect,afterEach,beforeEach,vi} from 'vitest';
 import {MemoryRouter} from 'react-router-dom';
@@ -301,6 +302,21 @@ describe('IMP-12 · circuito sintético',()=>{
       fireEvent.click(ui.getByLabelText(choice.label));
       expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
       expect(screen.getByTestId('guide-case-form').querySelector('[data-medication]')).toBeNull();
+      if(choice.id==='pump'){
+        expect(ui.getByLabelText(choice.confirm)).toBeDisabled();
+        change('Producto y jurisdicción de KCl IV','local');
+        expect(ui.getByLabelText('Revisión renal del producto')).toBeDisabled();
+        expect(ui.getByLabelText(choice.confirm)).toBeDisabled();
+        change('Producto y jurisdicción de KCl IV','es-60354');
+        change('Revisión renal del producto','hold');
+        expect(ui.getByLabelText(choice.confirm)).toBeDisabled();
+        change('Revisión renal del producto','clear');
+        fireEvent.click(ui.getByLabelText(choice.confirm));
+        change('Producto y jurisdicción de KCl IV','es-61371');
+        expect(ui.getByLabelText(choice.confirm)).not.toBeChecked();
+        expect(ui.getByLabelText('Revisión renal del producto')).toHaveValue('');
+        change('Revisión renal del producto','clear');
+      }
       fireEvent.click(ui.getByLabelText(choice.confirm));
     }else{
       expect(id).toBe('tension-pneumothorax');
@@ -312,7 +328,7 @@ describe('IMP-12 · circuito sintético',()=>{
     fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
     const group=ui.getByRole('group',{name:'No seleccionada · '+discarded.label});
     fireEvent.click(within(group).getByLabelText(reviewReasons[2]));
-    for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
+    for(const el of ui.getAllByRole('combobox').slice(1))if(el.querySelector('option[value="yes"]'))fireEvent.change(el,{target:{value:'yes'}});
     fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
     for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
     const close=ui.getByText('Vincular actuaciones revisadas');
@@ -331,6 +347,11 @@ describe('IMP-12 · circuito sintético',()=>{
     const expected=choice?.detail??'lado derecho · sitio previsto Punto de simulación A · material previsto Equipo de simulación B';
     for(const doc of [current.workspaceFinal,current.discharge.report,projection.sections.medications,projection.note.discharge!.report]){
       expect(doc).toContain(expected);
+      if(choice?.id==='pump'){
+        expect(doc).toContain('Meinsol');
+        expect(doc).toContain('Garantizar y monitorizar la diuresis');
+        expect(doc).not.toContain('Braun');
+      }
       expect(doc).toContain(discarded.label+' — '+reviewReasons[2]);
       expect(doc).toContain(pendingScope[id]);
       expect(doc).toContain('Criterios de selección confirmados');
@@ -416,17 +437,23 @@ describe('IMP-12 · circuito sintético',()=>{
   });
 });
 
-it.each(guideKeys)('%s · ES → PT → EN requiere abrir expresamente el original',async id=>{
+it.each(guideKeys)('%s · cada idioma requiere abrir expresamente el original',async id=>{
   mount(id);
   await enter();
-  for(const [lang,label] of [['pt','Tradução clínica pendente'],['en','Clinical translation pending']] as const){
+  for(const {code:lang} of LANGUAGES.filter(l=>l.code!=='es')){
+    const labels=guideLabels(lang);
     await act(async()=>{await i18n.changeLanguage(lang);});
     const episode=screen.getByTestId('guide-episode');
     const notice=episode.querySelector('[data-translation-status="pending"] > [role="note"]');
     expect(notice).toBeVisible();
-    expect(notice).toHaveTextContent(label);
+    expect(notice).toHaveTextContent(labels.original);
+    expect(notice).toHaveTextContent(labels.simulation);
+    expect(notice!.parentElement).toHaveAttribute('lang',lang);
+    expect(notice!.parentElement).toHaveAttribute('dir',lang==='ar'?'rtl':'ltr');
+    expect(within(episode).getByText(labels.back)).toBeVisible();
     const panel=episode.querySelector<HTMLDetailsElement>('[data-translation-status="pending"] > details')!;
     expect(panel.open).toBe(false);
+    expect(panel.querySelector('summary')).toHaveTextContent(labels.openEs);
     expect(panel).toContainElement(screen.getByTestId('reference-plan-document'));
     expect(panel).toContainElement(screen.getByTestId('guide-case-form'));
     fireEvent.click(panel.querySelector('summary')!);
