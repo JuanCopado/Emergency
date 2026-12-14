@@ -5,6 +5,7 @@ import {ClinicalNoteDraftProvider,useClinicalNoteDraft} from '../clinical-note/d
 import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
 import {guideKeys,type GuideKey} from '../clinical-guides/guidePlanKeys';
 import {guideBranches} from './guideCase';
+import {guideChoices} from './guideInterventions';
 import titles from '../clinical-guides/titles.json';
 import i18n from '../i18n';
 import rawNote from '../test/fixtures/candidate-export-note.json';
@@ -172,6 +173,73 @@ describe('IMP-12 · circuito sintético',()=>{
       expect(current.workspaceFinal).not.toContain(receipt.text);
       expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
     },15000);
+  it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>{
+    const choices=guideChoices(branch.id);
+    return (choices.length?choices:[undefined]).map(choice=>({id,branch,choice}));
+  })))('$id / $branch.id · $choice.id · intervención manual y retirada',async({id,branch,choice})=>{
+    mount(id);
+    const ui=await enter();
+    const change=(label:string,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
+    change('Rama clínica',branch.id);
+    if(id==='potassium-emergencies'){
+      change('Potasio medido',choice?.id==='oral-mild'?'3,2':branch.id.startsWith('hypo')?'2,8':'6,8');
+      fireEvent.click(ui.getByLabelText('mmol/L'));
+      fireEvent.click(ui.getByLabelText('Informe de laboratorio'));
+      change('Fecha de muestra','2026-12-13');
+      change('Hora de muestra','15:10');
+    }
+    if(choice){
+      expect(ui.getByLabelText(choice.label)).not.toBeChecked();
+      fireEvent.click(ui.getByLabelText(choice.label));
+      expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+      expect(screen.getByTestId('guide-case-form').querySelector('[data-medication]')).toBeNull();
+      fireEvent.click(ui.getByLabelText(choice.confirm));
+    }else{
+      expect(id).toBe('tension-pneumothorax');
+      fireEvent.click(ui.getByLabelText('Lado derecho'));
+      change('Sitio anatómico previsto','Punto de simulación A');
+      change('Material o dispositivo previsto','Equipo de simulación B');
+    }
+    for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
+    fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
+    for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
+    const close=ui.getByText('Vincular actuaciones revisadas');
+    expect(close).toBeEnabled();
+    fireEvent.click(close);
+    const receipt=current.adultPlanReview!;
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    const note=structuredClone(rawNote) as ClinicalNotePayload;
+    note.language='es-ES';
+    note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+    note.evidence_refs=receipt.evidenceRefs;
+    Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
+      source_metadata_checked:true,burned_in_identifiers_checked:true});
+    Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+    const projection=candidateExportProjection(note,current,{});
+    const expected=choice?.detail??'lado derecho · sitio previsto Punto de simulación A · material previsto Equipo de simulación B';
+    for(const doc of [current.workspaceFinal,current.discharge.report,projection.sections.medications,projection.note.discharge!.report]){
+      expect(doc).toContain(expected);
+      if(choice?.line)expect(doc).toContain(choice.line.dose);
+      for(const other of guideChoices(branch.id))if(other!==choice)expect(doc).not.toContain(other.detail);
+    }
+    if(choice)fireEvent.click(ui.getByText('Retirar alternativa'));
+    else change('Material o dispositivo previsto','Equipo C');
+    expect(episodePlanDocumentsCurrent(current)).toBe(false);
+    expect(current.workspaceFinal).not.toContain(expected);
+    expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
+  },15000);
+  it('no admite la indicación técnica con material incompleto',async()=>{
+    mount('tension-pneumothorax');
+    const ui=await enter();
+    fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:'catheter'}});
+    fireEvent.click(ui.getByLabelText('Lado derecho'));
+    for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
+    fireEvent.click(ui.getByRole('checkbox'));
+    for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
+    expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+    expect(ui.getByText(/Completar lado/)).toBeVisible();
+    expect(current.adultPlanReview).toBeFalsy();
+  });
   it('entra desde el episodio, descarta una rama excluida y limpia controles al cambiar de rama',async()=>{
     mount();
     const id='potassium-emergencies';

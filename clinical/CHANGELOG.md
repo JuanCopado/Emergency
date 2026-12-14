@@ -1,3 +1,5 @@
+14/12/2026 Bogotá · [Vigencia y selección · IMP-12](qa/IMP12_REFERENCIAS_P21.md). Propuestas parciales de adulto, revisión manual y bloqueo al vencer las fuentes. Sin cambio de vigencias ni aceptaciones. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 13/12/2026 Bogotá · [IMP-12](qa/IMP12_REFERENCIAS_P21.md) añade consulta de alternativas, cuatro fichas técnicas de procedimientos, cotejo opcional de potasio, fuentes de producto y traducciones ES pendientes. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 14/12/2026 UTC · [Conciliación C50](qa/C50_CONCILIACION_20261214.json). Se conservan los 15 cotejos bibliográficos de PR264 y se vinculan 12 decisiones de alcance de PR265, incluidas P18 y P19 con lectura íntegra del 14/12. Corrección documental P13 y referencias especializadas P14–P16 en tormenta tiroidea y coma mixedematoso. Sin automatismos, cambios de estado ni fechas de vigencia. IMP-12 bloqueada hasta integración acreditada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.

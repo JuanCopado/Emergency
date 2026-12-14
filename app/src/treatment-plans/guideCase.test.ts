@@ -89,6 +89,19 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
     const answers=confirm(guideBranches(key).find(b=>b.id===branch)!.checks);
     expectHeld(buildGuideCase(key,branch,answers,adult,{value,unit,lower,upper}));
   });
+  it('retiene transcripciones incompletas, ramas ajenas y gravedad oral discordante',()=>{
+    const key='potassium-emergencies';
+    const oral=confirm(guideBranches(key).find(b=>b.id==='hypo-oral')!.checks);
+    const sample={value:'3,2',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
+    for(const [option,s] of [['shift',sample],['oral-moderate',sample],['oral-mild',{...sample,time:''}]] as const){
+      const result=buildGuideCase(key,'hypo-oral',oral,adult,s,{option,confirmed:true});
+      expect(result.lines).toEqual([]);
+      expect(result.missing.length).toBeGreaterThan(0);
+      expect(result.monitoring.length).toBeGreaterThan(0);
+    }
+    for(const caseText of ['K+ 6.8 mmol/L','Potasio 3,2','Potasio 3,2 mmol/L. Potasio actual 6,8 mmol/L.'])
+      expectHeld(buildGuideCase(key,'hypo-oral',oral,{...adult,caseText},sample,{option:'oral-mild',confirmed:true}));
+  });
   it('separa reposición y redistribución, sin arrastrar comprobaciones ni medicación',()=>{
     const key='potassium-emergencies';
     const answersFor=(id:string)=>confirm(guideBranches(key).find(b=>b.id===id)!.checks);

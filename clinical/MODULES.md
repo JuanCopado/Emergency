@@ -1,3 +1,5 @@
+14/12/2026 Bogotá · [Índice de las seis guías · IMP-12](qa/IMP12_REFERENCIAS_P21.md). Propuestas parciales de adulto, revisión manual y bloqueo al vencer las fuentes. Sin cambio de vigencias ni aceptaciones. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 13/12/2026 Bogotá · [Índice IMP-12](qa/IMP12_REFERENCIAS_P21.md) · Los seis cuadros reutilizan módulos y procedimientos existentes. Sin nuevas altas ni cambios de admisión. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 ## T05/gasometría y T06 · integración técnica · 19/11/2026

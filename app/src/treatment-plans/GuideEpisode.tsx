@@ -1,3 +1,4 @@
+import {guideChoices} from './guideInterventions';
 import {compareSample} from './guidePotassium';
 import {Link} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
@@ -26,7 +27,7 @@ export default function GuideEpisode({id,episode,onExit}:Props){
   return <div className="mx-auto max-w-5xl space-y-4 pb-8" data-testid="guide-episode">
     <button type="button" className="btn-ghost min-h-11" onClick={onExit}>Volver a patologías</button>
     <h1 className="text-2xl font-bold">{doc.title}</h1>
-    <p className="rounded-xl border border-warn p-3 font-semibold">Simulación con datos ficticios. Propuesta inicial de actuaciones, sin prescripción automática. No usar en pacientes.</p>
+    <p className="rounded-xl border border-warn p-3 font-semibold">Simulación con datos ficticios. Propuesta parcial para revisión médica. No acredita prescripción ni tratamiento realizado. No usar en pacientes.</p>
     <GuidePreview key={id} id={id}/>
     <EpisodeFactsPanel episode={episode}/>
     <Link className="btn-ghost inline-block min-h-11" to="/clinical-note">Revisar la historia del episodio</Link>
@@ -59,7 +60,13 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const observations=id==='potassium-emergencies'?compareSample(history,sample):[];
   // Any change clears every branch confirmation, including A → B → A.
   const editSample=(field:string,value:string)=>write({...sample,[field]:value,branch:selected?.id??'',revision});
-  const plan=buildGuideCase(id,selected?.id??'',answers,episode,sample);
+  const choices=guideChoices(selected?.id??'');
+  const option=choices.find(c=>c.id===fields.option);
+  const selection={option:String(fields.option??''),confirmed:fields.optionReviewed===true,
+    side:String(fields.side??''),site:String(fields.site??''),device:String(fields.device??'')};
+  const reviseSelection=(field:string,value:string)=>write({...sample,branch:selected?.id??'',revision,
+    option:selection.option,side:selection.side,site:selection.site,device:selection.device,[field]:value});
+  const plan=buildGuideCase(id,selected?.id??'',answers,episode,sample,selection);
   const blocks=episodeActionBlocks(episode,[...plan.lines]);
   const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??id},blocks);
   const missing=[...new Set([
@@ -73,11 +80,12 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   ])];
   const review=usePlanReview(items,missing,episode,{
     condition:id,title:doc.title+' · '+(selected?.label??'Sin rama'),
-    revision:'IMP-12 · '+doc.revision+' · '+doc.title+' · '+(selected?.label??'Sin rama')+' · actuaciones iniciales de simulación, sin orden farmacológica · runtime_allowed=false',catalogs:['guide'],
+    revision:'IMP-12 · '+doc.revision+' · '+doc.title+' · '+(selected?.label??'Sin rama')+(plan.lines.length?' · propuesta parcial de simulación, sin prescripción ni administración':' · actuaciones iniciales de simulación, sin orden farmacológica')+' · runtime_allowed=false',catalogs:['guide'],
   },sources);
   return <div className="space-y-4" data-testid="guide-case-form">
     <section className="card space-y-3 p-4">
       <h2 className="text-lg font-bold">Propuesta para el episodio</h2>
+      <p>La revisión es parcial. Solo se documentan actuaciones y alternativas elegidas. Los tratamientos no seleccionados permanecen en la guía.</p>
       <p>La rama se elige manualmente. Al cambiarla se invalidan las comprobaciones anteriores.</p>
       <label className="block">Rama clínica
         <select className="input" value={selected?.id??''} onChange={e=>write({...sample,branch:e.target.value,revision})}>
@@ -112,6 +120,30 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
           {o.document} · «{o.literal}» · {o.discrepancy?'Conciliar con la transcripción antes de vincular':'Cotejo literal. Comprobar temporalidad y muestra.'}
         </p>)}
       </fieldset>}
+      {!!choices.length&&<fieldset className="space-y-2 rounded-xl border p-3" data-guide-options>
+        <legend>Alternativa adicional · selección médica opcional</legend>
+        <p>Sin selección se conservan solo las actuaciones generales. Cada cambio retira la revisión.</p>
+        {choices.map(c=><label key={c.id} className="block">
+          <input type="radio" name="guide-option" value={c.id} checked={option?.id===c.id}
+            onChange={()=>reviseSelection('option',c.id)}/> {c.label}</label>)}
+        {option&&<>
+          <button type="button" className="btn-ghost" onClick={()=>reviseSelection('option','')}>Retirar alternativa</button>
+          <label className="block"><input type="checkbox" data-confirm-option checked={selection.confirmed}
+            onChange={e=>write({...fields,optionReviewed:e.target.checked,safety:false})}/> {option.confirm}</label>
+        </>}
+      </fieldset>}
+      {selected&&id==='tension-pneumothorax'&&<fieldset className="space-y-2 rounded-xl border p-3">
+        <legend>Técnica prevista · solo simulación</legend>
+        <p>Sin estos datos se documentan únicamente la preparación y el rescate. No introducir identificadores.</p>
+        {['derecho','izquierdo'].map(side=><label key={side} className="me-4">
+          <input type="radio" name="pleural-side" checked={selection.side===side}
+            onChange={()=>reviseSelection('side',side)}/> Lado {side}</label>)}
+        <label className="block">Sitio anatómico previsto<input className="input" maxLength={80} value={selection.site}
+          onChange={e=>reviseSelection('site',e.target.value)}/></label>
+        <label className="block">Material o dispositivo previsto<input className="input" maxLength={80} value={selection.device}
+          onChange={e=>reviseSelection('device',e.target.value)}/></label>
+        <button type="button" className="btn-ghost" onClick={()=>write({branch:selected.id,revision})}>Retirar detalle técnico</button>
+      </fieldset>}
       {checks.map((check,i)=><label key={check} className="block">{check}
         <select className="input" data-guide-check={i} value={answers[check]??''}
           onChange={e=>write({...fields,['check'+i]:e.target.value,safety:false})}>
@@ -126,7 +158,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
     <PlanActions actions={items.filter(a=>a.id.startsWith('decision:'))} sources={sources} review={review}/>
     <PlanActions title="Actuaciones iniciales" actions={items.filter(a=>a.id.startsWith('initial:'))} sources={sources} review={review}/>
     {plan.lines.length>0&&<PlanTreatments lines={[...plan.lines]} items={items} omitted={[]} sources={sources} review={review}
-      description="Solo se muestran las opciones revisables para la rama elegida." empty="Sin pauta individual."/>}
+      description="Alternativa seleccionada para simulación. No es una orden ni acredita administración." empty="Sin pauta individual."/>}
     <PlanContinuationActions items={items} sources={sources} review={review}/>
     <PlanReviewClosure review={review} count={items.length} missing={missing} partial
       footer="La revisión corresponde solo a las actuaciones mostradas. Editar el caso o la rama invalida la revisión."/>

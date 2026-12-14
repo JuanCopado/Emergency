@@ -1,3 +1,4 @@
+import {guideChoices} from './guideInterventions';
 import {useState} from 'react';
 import {ReferencePreview} from './PlanDocumentView';
 import {useGuideExpiry} from './guideValidity';
@@ -56,6 +57,10 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
       : <strong>Fuente pendiente de verificación</strong>;
   };
   return <section className="plan-document space-y-4 [overflow-wrap:anywhere]" lang="es">
+    <p className="font-semibold">Guía de consulta · Simulación en adultos no gestantes. La propuesta de episodio es parcial, no acredita tratamiento realizado ni alta.</p>
+    {id==='upper-gi-bleeding'&&<p role="note">Pendientes de decisión médica · IMP12-HDA-01 y 02. Sin selección predeterminada de IBP tras la hemostasia ni de vasoactivo.</p>}
+    {id==='cns-infection'&&<p role="note">Pendiente de decisión médica · IMP12-SNC-01. Sin pauta empírica ni umbral de edad para cobertura adicional seleccionados automáticamente.</p>}
+    {id==='potassium-emergencies'&&<p className="border-s-4 border-warn ps-2">Distinguir periparada con pulso de RCP. El apéndice 4A de UKKA diferencia la administración de cloruro durante RCP de la pauta de periparada. La propuesta no aplica la velocidad de periparada a la parada. Consultar el protocolo específico de reanimación.</p>}
     <h3 className="font-bold">Alternativas por contexto · solo consulta</h3>
     <p>Todos los recorridos están disponibles sin introducir datos. Los criterios se comprueban de nuevo al preparar un episodio.</p>
     {guideAlternatives(id).map(branch=><article key={branch.id} data-alternative={branch.id}
@@ -67,6 +72,12 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
       <ol className="list-decimal ps-5">{branch.steps.map(([title,detail,ref])=><li key={title}>
         <strong>{title}</strong> · {detail} {cite(ref??branch.primary??id)}
       </li>)}</ol>
+      {guideChoices(branch.id).map(c=><section key={c.id} className="space-y-1 border-s-2 ps-3" data-option-ref={c.id}>
+        <h5 className="font-semibold">{c.label} · referencia sin seleccionar</h5>
+        <p>Criterio por confirmar · «{c.confirm}»</p>
+        {c.line&&<p>{c.line.name} · {c.line.dose} · {c.line.route} · {c.line.timing} {c.line.administration} {c.line.condition}</p>}
+        <p>{c.detail}</p>{cite(c.source??branch.primary??id)}
+      </section>)}
       <p className="border-s-4 border-warn ps-2"><strong>Precauciones</strong> · {branch.warning}</p>
       <p><strong>Reevaluación</strong> · {branch.monitor}</p>
       <p><strong>Destino</strong> · {branch.destination}</p>
@@ -83,7 +94,7 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
         <p>Crisis simpaticomimética. Tratar la causa y evitar betabloqueo aislado sin apoyo de toxicología. Reservar el nitroprusiato para rescate monitorizado por riesgo de toxicidad.</p>
         <p className="border-s-4 border-warn ps-2"><strong>Discrepancia de labetalol IV</strong> · El núcleo internacional recoge 20 mg IV en 2 minutos y, si procede, 40–80 mg cada 10 minutos hasta un máximo acumulado habitual de 300 mg. La ficha española de Trandate difiere en bolo, intervalo y límite. No combinar ni intercambiar pautas. Verificar producto, ficha y contraindicaciones antes de proponerlo.</p>
         <p>Monitorizar ECG, presión y perfusión. Suspender y reevaluar ante hipotensión, bradicardia, bloqueo, broncoespasmo o deterioro de la función cardiaca.</p>
-        <a className="underline" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d7c53b1c-b6a5-482a-a7c8-7425d9cd9ef8">DailyMed · Labetalol IV · dosis repetidas</a>
+        <a className="underline" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6cb2c117-584c-4440-acfb-e4b1af4dc509">DailyMed · Labetalol IV · dosis repetidas</a>
         <Link className="no-print block underline" to="/guides/iv-antihypertensive-selection">Consultar módulo de selección IV</Link>
       </section>
       <IvAntihypertensiveReference moduleId="iv-antihypertensive-selection" profile={profile}/>
