@@ -1,4 +1,4 @@
-import {choiceIssue,guideChoices,type Selection} from './guideInterventions';
+import {choiceIssue,guideChoices,isVaricealFocus,type Selection} from './guideInterventions';
 import {checkGuideSample,compareSample,type Sample} from './guidePotassium';
 import {actionChecks} from './actionReview';
 import type {EpisodePlanFacts} from './episodePlanFacts';
@@ -143,7 +143,7 @@ const branches:Record<GuideKey,Branch[]>={
       id:'variceal',label:'Sospecha de sangrado varicoso en cirrosis',primary:'d258c7d1edb367',
       checks:['He confirmado cirrosis y sospecha varicosa. He revisado alergias, resistencia local, antitrombóticos y contraindicaciones de los vasoactivos.'],
       initial:bleedInitial,
-      steps:[['Vasoactivo','Iniciar tratamiento vasoactivo según protocolo de hemorragia varicosa. Valorar terlipresina, octreótido o somatostatina sin selección por defecto. Vigilar sodio con terlipresina. Reevaluar duración con hepatología.','650cfc0529a898'],
+      steps:[['Vasoactivo','Iniciar tratamiento vasoactivo según protocolo de hemorragia varicosa. Reevaluar duración con hepatología. Sin orden farmacológica.','650cfc0529a898'],
         ['Control del foco','Iniciar profilaxis antibiótica según alergias y resistencias. Tras reanimación, organizar endoscopia dentro de las 12 h desde la presentación. Si persiste inestabilidad, actuar tan pronto como sea seguro. Valorar ligadura en varices esofágicas y técnica específica experta en gástricas.']],
       monitor:'Vigilar perfusión, pérdidas y hemoglobina. Reevaluar control endoscópico y riesgo de resangrado.',
       destination:'Coordinar con hepatología y digestivo. Ante hemorragia no controlada, activar derivación urgente para TIPS de rescate. Valorar TIPS precoz si alto riesgo y coordinar profilaxis secundaria.',
@@ -202,20 +202,21 @@ export function guideBranches(key:GuideKey):readonly Option[]{
 
 // Only reasons explicitly recorded by the reviewer belong in the episode.
 // Keep labels separate from the therapeutic instructions of the options.
+export const contraindicated='Contraindicación presente';
 export const reviewReasons=['No corresponde al contexto actual','Precaución o contraindicación revisada',
-  'Pendiente de información adicional','Se prioriza otra alternativa','Recurso no disponible'] as const;
+  'Pendiente de información adicional','Se prioriza otra alternativa','Recurso no disponible',contraindicated] as const;
 
-export function otherAlternatives(key:GuideKey,branchId:string,option?:string){
+export function otherAlternatives(key:GuideKey,branchId:string,option?:string,focus?:string){
   return [
     ...branches[key].filter(b=>b.id!==branchId).map(b=>({id:b.id,label:b.label})),
-    ...guideChoices(branchId).filter(c=>c.id!==option).map(c=>({id:c.id,label:c.label})),
+    ...guideChoices(branchId).filter(c=>c.id!==option&&c.id!==focus).map(c=>({id:c.id,label:c.label})),
   ];
 }
 
 export const pendingScope:Record<GuideKey,string>={
   'potassium-emergencies':'No se calcula la reposición IV total ni se individualizan ajustes renales o rescate.',
   'hypertensive-emergencies':'Agente, titulación y límites por producto pendientes de individualización. Las fichas son solo de consulta.',
-  'cns-infection':'Pauta empírica, criterios de cobertura adicional y ajustes individuales pendientes. IMP12-SNC-01 sin resolver.',
+  'cns-infection':'Cobertura adicional según OMS B.2.2. Sin selección automática por edad. Pauta y ajustes individuales pendientes (IMP12-SNC-01).',
   'upper-gi-bleeding':'Sin pauta predeterminada de IBP ni vasoactivo. IMP12-HDA-01 e IMP12-HDA-02 sin resolver.',
   'cardiac-tamponade-pericardial-emergency':'La propuesta no valida la técnica, el volumen de drenaje ni el soporte definitivo.',
   'tension-pneumothorax':'Técnica y material previstos sujetos a comprobación. No acredita descompresión ni drenaje realizados.',
@@ -245,6 +246,19 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const doc=guideReference(key);
   const source=branch.primary??key;
   const choice=guideChoices(branchId).find(c=>c.id===selection.option);
+  const focus=branchId==='variceal'&&selection.focus?
+    guideChoices(branchId).find(c=>isVaricealFocus(c.id)&&c.id===selection.focus):undefined;
+  if(selection.focus&&(!focus||(choice&&isVaricealFocus(choice.id)))){
+    hold('*','El control del foco debe corresponder a una única localización varicosa.');
+  }
+  for(const selected of [choice,focus]){
+    if(selected&&Object.hasOwn(selection.considered??{},selected.id))
+      hold('*','Una alternativa descartada no puede incluirse en la propuesta. Revisar el motivo.');
+  }
+  if(branchId==='variceal'&&guideChoices(branchId).filter(c=>!isVaricealFocus(c.id))
+    .every(c=>selection.considered?.[c.id]===contraindicated)){
+    hold('*','Todos los vasoactivos de esta rama constan como contraindicados. Requiere revisión especializada.');
+  }
   const citation=choice?.source??source;
   const sourceIds=[...new Set([source,...branch.steps.map(step=>step[2]??source),citation])];
   if(sourceIds.some(s=>!doc.sources.some(ref=>ref.id===s&&ref.url.startsWith('https://'))))
@@ -277,6 +291,11 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
       if(choice.line)lines.push({...choice.line,id:'guide-'+choice.id,sources:[citation]});
     }
   }
+  if(focus){
+    if(!selection.focusConfirmed)hold('focus','Confirmar localización y viabilidad del control del foco.');
+    else actions.push({id:id+'-focus',title:'Propuesta parcial · '+focus.label,status:'CONDICIONAL',
+      source,detail:focus.detail+'\nCriterio confirmado en simulación · '+focus.confirm});
+  }
   if(key==='tension-pneumothorax'){
     const {side,site,device}=selection;
     if(!side&&!site&&!device)initial.push('Solo preparación y rescate. Lado, sitio y dispositivo sin documentar. No consta procedimiento realizado.');
@@ -284,7 +303,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
       hold('procedure','Completar lado, sitio anatómico y dispositivo previstos sin identificadores ni instrucciones adicionales.');
     else initial.push('Propuesta técnica pendiente de ejecución · lado '+side+' · sitio previsto '+site!.trim()+' · material previsto '+device!.trim()+'. Confirmar de nuevo antes de intervenir.');
   }
-  const alternatives=otherAlternatives(key,branchId,selection.option);
+  const alternatives=otherAlternatives(key,branchId,selection.option,selection.focus);
   const considered:string[]=[];
   for(const [other,reason] of Object.entries(selection.considered??{})){
     const alternative=alternatives.find(a=>a.id===other);

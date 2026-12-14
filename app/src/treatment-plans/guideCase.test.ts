@@ -126,6 +126,30 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
 });
 
 describe('HDA · selección explícita por contexto',()=>{
+  it('HDA · sin vasoactivo viable no se proyecta la instrucción general',()=>{
+    const branch=options.find(b=>b.id==='variceal')!;
+    const considered=Object.fromEntries(['terlipressin','octreotide','somatostatin'].map(id=>[id,'Contraindicación presente']));
+    expectHeld(buildGuideCase(branch.key,branch.id,confirm(branch.checks),adult,undefined,{considered}));
+  });
+  it.each(['terlipressin','octreotide','somatostatin'])('HDA · %s y control del foco requieren revisiones independientes',option=>{
+    const branch=options.find(b=>b.id==='variceal')!;
+    const build=(focus:string,focusConfirmed:boolean,considered={})=>buildGuideCase(branch.key,branch.id,
+      confirm(branch.checks),adult,undefined,{option,confirmed:true,focus,focusConfirmed,considered});
+    for(const focus of ['esophageal','gastric']){
+      const plan=build(focus,true);
+      expect(plan.missing).toEqual([]);
+      expect(plan.actions).toHaveLength(buildGuideCase(branch.key,branch.id,confirm(branch.checks),adult).actions.length+2);
+      expect(plan.lines).toEqual([]);
+      expect(plan.actions.at(-1)?.source).toBe('d258c7d1edb367');
+      expect(plan.actions.at(-2)?.source).toBe('d258c7d1edb367');
+      expect(plan.sourceIds).toContain('650cfc0529a898');
+      for(const blocked of [build(focus,false),build(focus,true,{[option]:'Contraindicación presente'}),
+        build(focus,true,{[focus]:'Contraindicación presente'}),build(option,true),build('ppi-continuous',true)]){
+        expect(blocked.missing.length).toBeGreaterThan(0);
+        expect(blocked.actions.some(a=>a.id.endsWith('-focus'))).toBe(false);
+      }
+    }
+  });
   it.each([
     ['peptic','ppi-continuous'],['peptic','ppi-intermittent'],
     ['variceal','terlipressin'],['variceal','octreotide'],['variceal','somatostatin'],

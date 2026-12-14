@@ -200,6 +200,46 @@ describe('IMP-12 · circuito sintético',()=>{
       expect(current.workspaceFinal).not.toContain(receipt.text);
       expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
     },15000);
+  it.each(['esophageal','gastric'])('HDA · exclusión, doble revisión y retirada de %s',async focusId=>{
+    mount('upper-gi-bleeding');
+    const ui=await enter();
+    fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:'variceal'}});
+    const choices=guideChoices('variceal');
+    const focus=choices.find(c=>c.id===focusId)!;
+    const drug=choices.find(c=>c.id==='octreotide')!;
+    const excluded=choices.find(c=>c.id==='terlipressin')!;
+    fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
+    const group=within(ui.getByRole('group',{name:'No seleccionada · '+excluded.label}));
+    fireEvent.click(group.getByLabelText('Contraindicación presente'));
+    const blocked=()=>ui.getByRole('radio',{name:/^Terlipresina ante/});
+    expect(blocked()).toBeDisabled();
+    fireEvent.click(ui.getByLabelText(drug.label));
+    fireEvent.click(ui.getByLabelText(drug.confirm));
+    fireEvent.click(ui.getByLabelText(focus.label));
+    expect(blocked()).toBeDisabled();
+    expect(ui.getByLabelText(drug.confirm)).not.toBeChecked();
+    fireEvent.click(ui.getByLabelText(focus.confirm));
+    for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
+    const close=ui.getByText('Vincular actuaciones revisadas');
+    expect(close).toBeDisabled();
+    fireEvent.click(ui.getByLabelText(drug.confirm));
+    fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
+    for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
+    expect(close).toBeEnabled();
+    fireEvent.click(close);
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    for(const text of [current.workspaceFinal,current.discharge.report]){
+      expect(text).toContain(drug.detail);
+      expect(text).toContain(focus.detail);
+      expect(text).toContain(excluded.label+' — Contraindicación presente');
+      expect(text).not.toContain(excluded.detail);
+      expect(text).not.toContain('Valorar terlipresina');
+    }
+    fireEvent.click(group.getByText('Retirar motivo'));
+    expect(episodePlanDocumentsCurrent(current)).toBe(false);
+    expect(blocked()).toBeEnabled();
+    expect(close).toBeDisabled();
+  });
   it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>{
     const choices=guideChoices(branch.id);
     return (choices.length?choices:[undefined]).map(choice=>({id,branch,choice}));

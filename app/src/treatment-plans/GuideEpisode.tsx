@@ -1,10 +1,10 @@
-import {guideChoices} from './guideInterventions';
+import {guideChoices,isVaricealFocus} from './guideInterventions';
 import {compareSample} from './guidePotassium';
 import {Link} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {guideReference,type GuideKey} from './guideReference';
-import {buildGuideCase,guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
+import {buildGuideCase,contraindicated,guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
 import {episodeActionBlocks,type EpisodePlanFacts} from './episodePlanFacts';
 import {reviewProjection} from './actionReview';
 import {usePlanContext,usePlanReview} from './usePlanReview';
@@ -82,14 +82,17 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const editSample=(field:string,value:string)=>write({...sample,[field]:value,branch:selected?.id??'',revision});
   const choices=guideChoices(selected?.id??'');
   const option=choices.find(c=>c.id===fields.option);
-  const alternatives=selected?otherAlternatives(id,selected.id,option?.id):[];
+  const focus=choices.find(c=>isVaricealFocus(c.id)&&c.id===fields.focus);
+  const alternatives=selected?otherAlternatives(id,selected.id,option?.id,focus?.id):[];
   const considered=Object.fromEntries(Object.entries(fields)
     .filter(([field,value])=>field.startsWith('reason:')&&value!=='')
     .map(([field,value])=>[field.slice(7),String(value)]));
-  const selection={considered,option:String(fields.option??''),confirmed:fields.optionReviewed===true,
+  const selection={considered,focus:String(fields.focus??''),focusConfirmed:fields.focusReviewed===true,
+    option:String(fields.option??''),confirmed:fields.optionReviewed===true,
     side:String(fields.side??''),site:String(fields.site??''),device:String(fields.device??'')};
   const reviseSelection=(field:string,value:string)=>write({...sample,branch:selected?.id??'',revision,
-    option:selection.option,side:selection.side,site:selection.site,device:selection.device,[field]:value});
+    ...Object.fromEntries(Object.entries(fields).filter(([k,v])=>k.startsWith('reason:')&&v===contraindicated)),
+    option:selection.option,focus:selection.focus,side:selection.side,site:selection.site,device:selection.device,[field]:value});
   const plan=buildGuideCase(id,selected?.id??'',answers,episode,sample,selection);
   const blocks=episodeActionBlocks(episode,[...plan.lines]);
   const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??id},blocks);
@@ -148,18 +151,26 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
           {o.document} · «{o.literal}» · {o.discrepancy?'Conciliar con la transcripción antes de vincular':'Cotejo literal. Comprobar temporalidad y muestra.'}
         </p>)}
       </fieldset>}
-      {!!choices.length&&<fieldset className="space-y-2 rounded-xl border p-3" data-guide-options>
-        <legend>Alternativa adicional · selección médica opcional</legend>
-        <p>Sin selección se conservan solo las actuaciones generales. Cada cambio retira la revisión.</p>
-        {choices.map(c=><label key={c.id} className="block">
-          <input type="radio" name="guide-option" value={c.id} checked={option?.id===c.id}
-            onChange={()=>reviseSelection('option',c.id)}/> {c.label}</label>)}
-        {option&&<>
-          <button type="button" className="btn-ghost" onClick={()=>reviseSelection('option','')}>Retirar alternativa</button>
-          <label className="block"><input type="checkbox" data-confirm-option checked={selection.confirmed}
-            onChange={e=>write({...fields,optionReviewed:e.target.checked,safety:false})}/> {option.confirm}</label>
+      {(['option','focus'] as const).map(field=>{
+        const group=choices.filter(c=>isVaricealFocus(c.id)===(field==='focus'));
+        if(!group.length)return null;
+        const picked=field==='focus'?focus:option;
+        const reviewField=field+'Reviewed';
+        return <fieldset key={field} className="space-y-2 rounded-xl border p-3" data-guide-options={field}>
+        <legend>{selected?.id==='variceal'?(field==='focus'?'Control del foco · localización confirmada':'Vasoactivo · selección manual'):'Alternativa adicional · selección médica opcional'}</legend>
+        <p>Selección opcional. Cada cambio retira la revisión. Una contraindicación presente bloquea esa alternativa hasta revisar el motivo.</p>
+        {group.map(c=><label key={c.id} className="block">
+          <input type="radio" name={'guide-'+field} value={c.id} checked={picked?.id===c.id}
+            disabled={considered[c.id]===contraindicated}
+            onChange={()=>reviseSelection(field,c.id)}/> {c.label}
+          {considered[c.id]===contraindicated&&' · Contraindicación presente'}</label>)}
+        {picked&&<>
+          <button type="button" className="btn-ghost" onClick={()=>reviseSelection(field,'')}>Retirar alternativa</button>
+          <label className="block"><input type="checkbox" data-confirm-option checked={fields[reviewField]===true}
+            onChange={e=>write({...fields,[reviewField]:e.target.checked,safety:false})}/> {picked.confirm}</label>
         </>}
-      </fieldset>}
+      </fieldset>;
+      })}
       {selected&&id==='tension-pneumothorax'&&<fieldset className="space-y-2 rounded-xl border p-3">
         <legend>Técnica prevista · solo simulación</legend>
         <p>Sin estos datos se documentan únicamente la preparación y el rescate. No introducir identificadores.</p>
@@ -176,10 +187,10 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
         <p role="note" className="border-s-4 border-warn ps-3">{pendingScope[id]}</p>
         <details className="rounded-xl border p-3" data-considered>
           <summary className="font-semibold cursor-pointer">Otras alternativas valoradas · {Object.keys(considered).length} documentadas</summary>
-          <p>Solo se guardan los motivos que marques. No se añaden pautas de las opciones descartadas. Cambiar de rama, muestra o intervención retira estos motivos.</p>
+          <p>Solo se guardan los motivos que marques. No se añaden pautas de las opciones descartadas. Cambiar de rama o muestra retira estos motivos. Cambiar de intervención conserva las contraindicaciones presentes.</p>
           {alternatives.map(a=><fieldset key={a.id} className="my-3" data-considered-id={a.id}>
             <legend className="font-semibold">No seleccionada · {a.label}</legend>
-            {reviewReasons.map(reason=><label className="block" key={reason}>
+            {reviewReasons.filter(r=>r!==contraindicated||choices.some(c=>c.id===a.id)).map(reason=><label className="block" key={reason}>
               <input type="radio" name={'reason:'+a.id} checked={considered[a.id]===reason}
                 onChange={()=>write({...fields,['reason:'+a.id]:reason,safety:false})}/> {reason}
             </label>)}

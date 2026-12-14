@@ -10,7 +10,7 @@ export type Choice={
   source?:string;
   line?:Omit<TreatmentLine,'id'|'sources'>;
 };
-export type Selection={option?:string;confirmed?:boolean;side?:string;site?:string;device?:string;considered?:Record<string,string>};
+export type Selection={focus?:string;focusConfirmed?:boolean;option?:string;confirmed?:boolean;side?:string;site?:string;device?:string;considered?:Record<string,string>};
 
 const bridge:Choice={
   id:'volume',label:'Expansión limitada como puente',source:'9525d2f8dec99e',
@@ -111,6 +111,8 @@ const options:Record<string,Choice[]>={
       detail:'Coordinar obliteración o técnica endoscópica especializada y tratamiento vascular definitivo según anatomía. No aplicar ligadura esofágica por defecto.'}],
   percutaneous:[bridge],surgical:[bridge],
 };
+
+export const isVaricealFocus=(id:string)=>id==='esophageal'||id==='gastric';
 
 export const guideChoices=(branch:string):readonly Choice[]=>Object.hasOwn(options,branch)?options[branch]!:[];
 
