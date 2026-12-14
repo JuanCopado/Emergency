@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,hashlib,re,subprocess
 r=Path(__file__).resolve().parents[2]
-SOURCE_COMMIT='92c814c7b98ac86da1552bcff43a48336f3f7b62'
+SOURCE_COMMIT='6f4c6b68c71b4558919ac4a0bf03a4a2d9a38693'
 def source_bytes(path):
  return subprocess.check_output(['git','show',f'{SOURCE_COMMIT}:{path}'],cwd=r).replace(b'\r\n',b'\n')
 paths=['STATE.md','clinical/references/module-index.md','clinical/references/evidence-registry.json','clinical/references/evidence-sources.json','clinical/references/owner-decisions-2026-11-27.json','clinical/references/acute-contract-owner-acceptance-2026-11-16.json','clinical/qa/R54_MEDICAL_OWNER_DECISIONS_20261124.json','clinical/qa/global-medication-audit-v144/entity-inventory.json','clinical/qa/global-medication-audit-v144/products.json','clinical/qa/global-medication-audit-v144/regimens.json','clinical/pharmacology/corticosteroids.json','docs/coordination/supercoord-20261127/TASK_MATRIX.json','docs/coordination/clinical-minimal-http-20261127/CLINICAL_MINIMAL_HTTP_QA.json','clinical/scripts/build_project_graph.py']

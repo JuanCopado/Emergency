@@ -1,6 +1,6 @@
 {
   "schema": "emergency-mcp-source-pins-v1",
-  "source_commit": "92c814c7b98ac86da1552bcff43a48336f3f7b62",
+  "source_commit": "6f4c6b68c71b4558919ac4a0bf03a4a2d9a38693",
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
@@ -8,8 +8,8 @@
       "bytes_lf": 32862
     },
     "clinical/modules/cardiovascular.md": {
-      "sha256_lf": "bb4a7ff6179f2a55fd73133c217ad3ba50839b5fdfee42f3458a46d34d75ebab",
-      "bytes_lf": 66835
+      "sha256_lf": "60036ff9fd50e52fdc23678afec5eb150dd660f66726d8295d6f65a77d585891",
+      "bytes_lf": 67015
     },
     "clinical/modules/clinical-images.md": {
       "sha256_lf": "ec1e12141ee3cdc864f1c2e1071a1877dd859634ac1157bf882448db1167780a",
@@ -36,8 +36,8 @@
       "bytes_lf": 43359
     },
     "clinical/modules/neurologic.md": {
-      "sha256_lf": "f66db1dc92f5c4b7cbf149b080223a97920eb9448ddd7249f0fd32f418420d4d",
-      "bytes_lf": 31986
+      "sha256_lf": "f240aa91bb091cc2ff14b8d8fdf4be8e58b88c125a3224aa043a604417947f39",
+      "bytes_lf": 32082
     },
     "clinical/modules/procedures-pharmacology.md": {
       "sha256_lf": "600e37e3bf2780d9eaee225777fdeb8719bbbc2abee85909c2d17fdb8575ad95",

@@ -2,5 +2,5 @@
   "synthetic": true,
   "question": "Can a single normal ECG or troponin exclude time-critical disease in the synthetic chest pain scenario?",
   "as_of": "2026-11-27",
-  "expected_version": "git:92c814c7b98ac86da1552bcff43a48336f3f7b62"
+  "expected_version": "git:6f4c6b68c71b4558919ac4a0bf03a4a2d9a38693"
 }
