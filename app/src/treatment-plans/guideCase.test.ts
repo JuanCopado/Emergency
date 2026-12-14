@@ -181,6 +181,8 @@ describe('HDA · selección explícita por contexto',()=>{
       expect(plan.actions.at(-1)?.source).toBe('d258c7d1edb367');
       expect(plan.actions.at(-2)?.source).toBe('d258c7d1edb367');
       expect(plan.sourceIds).toContain('650cfc0529a898');
+      expect(plan.actions.find(a=>a.detail.includes('2–5 días'))?.source).toBe('d258c7d1edb367');
+      expect(plan.actions.find(a=>a.detail.includes('alta prevalencia de resistencia'))?.source).toBe('d258c7d1edb367');
       for(const blocked of [build(focus,false),build(focus,true,{[option]:'Contraindicación presente'}),
         build(focus,true,{[focus]:'Contraindicación presente'}),build(option,true),build('ppi-continuous',true)]){
         expect(blocked.missing.length).toBeGreaterThan(0);

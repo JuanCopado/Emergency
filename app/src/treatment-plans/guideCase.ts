@@ -156,8 +156,9 @@ const branches:Record<GuideKey,Branch[]>={
       id:'variceal',label:'Sospecha de sangrado varicoso en cirrosis',primary:'d258c7d1edb367',
       checks:['He confirmado cirrosis y sospecha varicosa. He revisado alergias, resistencia local, antitrombóticos y contraindicaciones de los vasoactivos.'],
       initial:bleedInitial,
-      steps:[['Vasoactivo','Iniciar tratamiento vasoactivo según protocolo de hemorragia varicosa. Revisar con hepatología la duración de referencia de 2–5 días y la tolerancia, sin fijar un fármaco por defecto. Sin orden farmacológica.','650cfc0529a898'],
-        ['Profilaxis desde el ingreso','Iniciar profilaxis antibiótica desde el ingreso en cirrosis con hemorragia digestiva alta. Revisar alergias, profilaxis previa con quinolonas y resistencia local. En cirrosis avanzada valorar ceftriaxona IV según estos factores y la política antimicrobiana local, sin selección automática.','d258c7d1edb367'],
+      steps:[['Vasoactivo','Iniciar tratamiento vasoactivo según protocolo de hemorragia varicosa. Sin selección automática ni orden farmacológica.','650cfc0529a898'],
+        ['Duración y tolerancia','Baveno VII §6.5 recoge 2–5 días como referencia. Conciliar con hepatología la duración y los criterios de acortamiento del protocolo vigente según evolución y tolerancia.','d258c7d1edb367'],
+        ['Profilaxis desde el ingreso','Iniciar profilaxis antibiótica desde el ingreso en cirrosis con hemorragia digestiva alta. Revisar alergias, profilaxis previa con quinolonas y resistencia local. Según Baveno VII §6.9, considerar ceftriaxona IV en cirrosis avanzada en centros con alta prevalencia de resistencia a quinolonas y en pacientes con profilaxis previa con quinolonas. Ajustarse a la epidemiología y política antimicrobiana locales, sin selección automática.','d258c7d1edb367'],
         ['Control del foco','Tras reanimación, organizar endoscopia dentro de las 12 h desde la presentación. Si persiste inestabilidad, actuar tan pronto como sea seguro. Valorar ligadura en varices esofágicas y técnica específica experta en gástricas.']],
       monitor:'Vigilar perfusión, pérdidas y hemoglobina. Reevaluar control endoscópico y riesgo de resangrado.',
       destination:'Ante hemorragia varicosa aguda, organizar vigilancia en cuidados intensivos o intermedios. Coordinar con hepatología y digestivo. Ante hemorragia no controlada, activar derivación urgente para TIPS de rescate. Valorar TIPS precoz si alto riesgo y coordinar profilaxis secundaria.',
@@ -283,6 +284,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   }
   const renal=choice?.id==='pump'?checkKclReview(selection):undefined;
   const product=renal?.product;
+  // A product contraindication excludes that option only. The branch awaits a safe alternative.
   if(renal?.excluded)exclude(id+'-option',renal.issue,'CONTRAINDICADO');
   else if(renal?.issue)hold('*',renal.issue);
   const citation=choice?.source??source;
