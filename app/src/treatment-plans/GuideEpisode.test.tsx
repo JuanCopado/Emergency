@@ -1,4 +1,4 @@
-import {render,screen,fireEvent,cleanup,within} from '@testing-library/react';
+import {act,render,screen,fireEvent,cleanup,within} from '@testing-library/react';
 import {describe,it,expect,afterEach,beforeEach,vi} from 'vitest';
 import {MemoryRouter} from 'react-router-dom';
 import {ClinicalNoteDraftProvider,useClinicalNoteDraft} from '../clinical-note/draft';
@@ -325,4 +325,23 @@ describe('IMP-12 · circuito sintético',()=>{
     expect(ui.getAllByRole('combobox')[1]).toHaveValue('');
     expect(screen.getByTestId('plan')).toBeEmptyDOMElement();
   });
+});
+
+it.each(guideKeys)('%s · ES → PT → EN requiere abrir expresamente el original',async id=>{
+  mount(id);
+  await enter();
+  for(const [lang,label] of [['pt','Tradução clínica pendente'],['en','Clinical translation pending']] as const){
+    await act(async()=>{await i18n.changeLanguage(lang);});
+    const episode=screen.getByTestId('guide-episode');
+    const notice=episode.querySelector('[data-translation-status="pending"] > [role="note"]');
+    expect(notice).toBeVisible();
+    expect(notice).toHaveTextContent(label);
+    const panel=episode.querySelector<HTMLDetailsElement>('[data-translation-status="pending"] > details')!;
+    expect(panel.open).toBe(false);
+    expect(panel).toContainElement(screen.getByTestId('reference-plan-document'));
+    expect(panel).toContainElement(screen.getByTestId('guide-case-form'));
+    fireEvent.click(panel.querySelector('summary')!);
+    expect(panel.open).toBe(true);
+    expect(current.adultPlanReview).toBeFalsy();
+  }
 });
