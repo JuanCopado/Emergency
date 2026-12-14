@@ -4,7 +4,7 @@
   "authority": "owner_phase2_instruction_2026-11-27_for_local_project_owned_clinical_content",
   "permission_scope": "bounded_own_project_synthesis_local_indexing_retrieval_quotation_testing_only",
   "source_commit": "a3ae85412a868c105c64ca8b491e1cb3a1df065c",
-  "metadata_snapshot_commit": "1f0fed8d731f65168ac338b5ddb18f451fccc6d6",
+  "metadata_snapshot_commit": "1ffaa5faff3b655d66fc0d843e4e368934426bfc",
   "allowed_uses": [
     "local_indexing",
     "local_retrieval",
@@ -21,8 +21,8 @@
   "date_policy": "Consumer snapshot revalidation, not clinical evidence currency, review date or legal expiry. Fixture states/dates are simulated.",
   "external_source_content_admitted": [],
   "bibliographic_links_not_content_permissions": [
-    "src-b3266402",
-    "src-72ea28f7"
+    "src-66a6ae9d",
+    "src-3538c398"
   ],
   "historical_binding_not_promoted": "src-internal-image-safety-workflow:historical_component_pending_reconciliation",
   "conflict_policy": "Compare only pinned, manually curated claim slots; no semantic contradiction inference or automated reconciliation.",
@@ -55,7 +55,7 @@
       ],
       "module_id": "acute-coronary-syndrome",
       "module_index_line": 108,
-      "bibliographic_source_id": "src-b3266402",
+      "bibliographic_source_id": "src-66a6ae9d",
       "declared_bibliographic_version": "ESC ACS 2023 (2024 correction); ACC/AHA 2025 currency comparison"
     },
     {
@@ -78,7 +78,7 @@
       ],
       "module_id": "adrenal-crisis",
       "module_index_line": 185,
-      "bibliographic_source_id": "src-72ea28f7",
+      "bibliographic_source_id": "src-3538c398",
       "declared_bibliographic_version": "Society for Endocrinology current guidance; ESE/Endocrine Society 2024 corroboration"
     },
     {

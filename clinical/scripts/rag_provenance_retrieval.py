@@ -20,7 +20,9 @@ CATALOG_PATH = "clinical/references/evidence-sources.json"
 REGISTRY_PATH = "clinical/references/evidence-registry.json"
 CONTRACT_PATH = "rag/synthetic-provenance-consumer.json"
 TASK_ID = "F4-RAG-FHIR-HL7-PACS-AGENTES-G05"
+# Publication permissions remain tied to the original content snapshot.
 SOURCE_COMMIT = "1f0fed8d731f65168ac338b5ddb18f451fccc6d6"
+METADATA_COMMIT = "1ffaa5faff3b655d66fc0d843e4e368934426bfc"
 FIELDS = ("source_id", "title", "organization", "source_type", "url", "persistent_id",
           "version", "publication_date", "last_verified", "language", "jurisdiction",
           "license_status", "compound_identity")
@@ -57,7 +59,7 @@ def _validate_contract(contract):
     if any(type(contract.get(key)) is not type(value) or contract.get(key) != value
            for key, value in expected.items()):
         raise SnapshotRejected("CONSUMER_SCOPE_NOT_AUTHORIZED")
-    if contract.get("source_commit") != SOURCE_COMMIT:
+    if contract.get("source_commit") != METADATA_COMMIT:
         raise SnapshotRejected("SOURCE_COMMIT_NOT_PINNED")
 
 

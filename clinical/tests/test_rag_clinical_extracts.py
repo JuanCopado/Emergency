@@ -147,7 +147,7 @@ class ClinicalExtracts(unittest.TestCase):
     def test_manifest_cannot_expand_spans_or_grant_external_source_text(self):
         changed = deepcopy(self.manifest)
         changed["documents"][0]["spans"][1]["end"] = 15
-        changed["external_source_content_admitted"] = ["src-b3266402"]
+        changed["external_source_content_admitted"] = ["src-66a6ae9d"]
         (self.root / clinical.MANIFEST_PATH).write_text(json.dumps(changed), encoding="utf-8")
         self.assert_abstains("CLINICAL_PERMISSION_OR_POLICY_INTEGRITY_MISMATCH")
 
