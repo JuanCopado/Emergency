@@ -24,7 +24,7 @@ class MCPReadOnlyTests(unittest.TestCase):
     def test_default_module_metadata_preserves_evidence(self):
         result = self.store.get_clinical_module("adrenal-crisis")
         self.assertFalse(result["result"]["content_returned"])
-        self.assertEqual(result["result"]["evidence"]["last_checked"], "2026-11-13")
+        self.assertEqual(result["result"]["evidence"]["last_checked"], "2026-12-13")
         self.assertNotIn("content", result["result"])
         self.assertTrue(result["provenance"][0]["sha256"])
 
