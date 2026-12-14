@@ -277,6 +277,10 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
   .plan-print-root, .plan-print-root * { visibility: visible; }
   body.print-plan-document > .plan-print-root { display: block !important; color: #000; background: #fff; font-size: 10.5pt; }
   body.print-plan-document .plan-print-root a { color: #000; text-decoration: none; }
+  /* Keep the eligibility condition and the treatment it qualifies on one page. */
+  :is(.plan-print-root, [data-quick-reference]) :is([data-alternative="bacterial-lp"], [data-alternative="bacterial-defer"]) li {
+    break-inside: avoid;
+  }
   body.print-plan-document .plan-doc-card, body.print-plan-document [data-plan-banner] { break-inside: avoid; }
   body.print-plan-document .plan-doc-section h3, body.print-plan-document .plan-doc-section h4 { break-after: avoid; }
   body.print-plan-document .plan-print-frame { width: 100%; border-collapse: collapse; }

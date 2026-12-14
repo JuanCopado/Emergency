@@ -7,7 +7,7 @@ import {guideKeys,type GuideKey} from '../clinical-guides/guidePlanKeys';
 import {guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
 import {guideChoices} from './guideInterventions';
 import titles from '../clinical-guides/titles.json';
-import i18n from '../i18n';
+import i18n,{LANGUAGES} from '../i18n';
 import rawNote from '../test/fixtures/candidate-export-note.json';
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import type {Draft} from '../clinical-note/draft';
@@ -80,6 +80,31 @@ it('T1 · exportación mantiene el alcance parcial antes y después de editar',a
   fireEvent.click(screen.getByText('Modificar edad'));
   expect(within(notice).getByRole('alert')).toHaveTextContent(/propuesta parcial/i);
   expect(notice).not.toHaveTextContent(/plan completo/i);
+});
+it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras edición',async({code})=>{
+  const close=await prepareCase('upper-gi-bleeding','peptic');
+  fireEvent.click(close);
+  const original=current.workspaceFinal;
+  await act(async()=>{await i18n.changeLanguage(code);});
+  expect(i18n.resolvedLanguage).toBe(code);
+  expect(episodePlanDocumentsCurrent(current)).toBe(true);
+  expect(current.workspaceFinal).toBe(original);
+  const notice=screen.getByTestId('export-notice');
+  expect(within(notice).getByRole('note')).toBeVisible();
+  const checkLanguage=()=>{
+    const warning=notice.querySelector('[data-translation-status="pending"]');
+    if(code==='es')expect(warning).toBeNull();
+    else {
+      expect(warning).toHaveAttribute('lang',code);
+      expect(warning).toBeVisible();
+    }
+  };
+  checkLanguage();
+  fireEvent.click(screen.getByText('Modificar edad'));
+  expect(episodePlanDocumentsCurrent(current)).toBe(false);
+  expect(within(notice).getByRole('alert')).toBeVisible();
+  checkLanguage();
+  expect(()=>candidateExportProjection(structuredClone(rawNote) as ClinicalNotePayload,current,{})).toThrow(/revisión/);
 });
 it('K1 · historia de 2,4 frente a 6,8 en una rama grave',async()=>{
   const close=await prepareCase('potassium-emergencies','hyper-severe',true);
@@ -165,10 +190,18 @@ describe('IMP-12 · circuito sintético',()=>{
       expect(receipt.text).toContain(branch.label);
       if(id==='cns-infection'){
         for(const text of [current.workspaceFinal,projection.sections.medications,projection.note.discharge!.report]){
-          if(branch.id==='hsv')expect(text).not.toMatch(/Listeria|audiológica|4 semanas siguientes al alta/);
+          if(branch.id==='hsv')expect(text).not.toMatch(/Listeria|audiológica|implante coclear|cita con lugar y hora|4 semanas siguientes al alta/);
           else {
-            expect(text).toContain('edad >60 años, embarazo o inmunodepresión');
+            expect(text).toContain('edad >60 años, embarazo, tratamiento inmunosupresor');
+            expect(text).toContain('solo si el paciente puede recibir betalactámicos, añadir ampicilina o amoxicilina IV a la pauta empírica inicial');
+            expect(text).toContain('recomendación fuerte, certeza muy baja');
+            expect(text).toContain('evitar esta clase');
+            expect(text).toContain('alternativa activa frente a Listeria, sin inferirla');
             expect(text).toContain('4 semanas siguientes al alta');
+            expect(text).toContain('cita con lugar y hora antes de salir del centro');
+            expect(text).toContain('Si el cribado formal previo al alta fue normal, repetir');
+            expect(text).toContain('rehabilitación auditiva o a valoración de implante coclear');
+            expect(text).toContain('sin retrasar la evaluación ni el tratamiento agudo');
             expect(text).not.toMatch(/ampicilina 2 g|ceftriaxona 2 g/i);
           }
         }
@@ -192,6 +225,46 @@ describe('IMP-12 · circuito sintético',()=>{
       expect(current.workspaceFinal).not.toContain(receipt.text);
       expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
     },15000);
+  it.each(['esophageal','gastric'])('HDA · exclusión, doble revisión y retirada de %s',async focusId=>{
+    mount('upper-gi-bleeding');
+    const ui=await enter();
+    fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:'variceal'}});
+    const choices=guideChoices('variceal');
+    const focus=choices.find(c=>c.id===focusId)!;
+    const drug=choices.find(c=>c.id==='octreotide')!;
+    const excluded=choices.find(c=>c.id==='terlipressin')!;
+    fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
+    const group=within(ui.getByRole('group',{name:'No seleccionada · '+excluded.label}));
+    fireEvent.click(group.getByLabelText('Contraindicación presente'));
+    const blocked=()=>ui.getByRole('radio',{name:/^Terlipresina ante/});
+    expect(blocked()).toBeDisabled();
+    fireEvent.click(ui.getByLabelText(drug.label));
+    fireEvent.click(ui.getByLabelText(drug.confirm));
+    fireEvent.click(ui.getByLabelText(focus.label));
+    expect(blocked()).toBeDisabled();
+    expect(ui.getByLabelText(drug.confirm)).not.toBeChecked();
+    fireEvent.click(ui.getByLabelText(focus.confirm));
+    for(const el of ui.getAllByRole('combobox').slice(1))fireEvent.change(el,{target:{value:'yes'}});
+    const close=ui.getByText('Vincular actuaciones revisadas');
+    expect(close).toBeDisabled();
+    fireEvent.click(ui.getByLabelText(drug.confirm));
+    fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
+    for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
+    expect(close).toBeEnabled();
+    fireEvent.click(close);
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    for(const text of [current.workspaceFinal,current.discharge.report]){
+      expect(text).toContain(drug.detail);
+      expect(text).toContain(focus.detail);
+      expect(text).toContain(excluded.label+' — Contraindicación presente');
+      expect(text).not.toContain(excluded.detail);
+      expect(text).not.toContain('Valorar terlipresina');
+    }
+    fireEvent.click(group.getByText('Retirar motivo'));
+    expect(episodePlanDocumentsCurrent(current)).toBe(false);
+    expect(blocked()).toBeEnabled();
+    expect(close).toBeDisabled();
+  });
   it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>{
     const choices=guideChoices(branch.id);
     return (choices.length?choices:[undefined]).map(choice=>({id,branch,choice}));

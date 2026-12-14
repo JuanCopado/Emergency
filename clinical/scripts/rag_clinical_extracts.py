@@ -14,9 +14,9 @@ from cli_paths import input_file, output_file
 from rag_content_retrieval import MAX_CHUNK_CHARS, canonical_bytes, inert_quote, _chunks, _date
 from rag_provenance_retrieval import ROOT, TASK_ID, load_snapshot, retrieve, sha256
 
-COPY_COMMIT = "873220bea7daad19a024971f2e4f4fcde14068bf"
+COPY_COMMIT = "f59bf873e1a0a2fdeaafe458c4d7798f2b7f2b53"
 MANIFEST_PATH = "rag/clinical-extracts-laboratory.json"
-MANIFEST_SHA256 = "6ef6e6da113941f8ccc54551a5bb9140b3ed56c8ee15aba595e2ca368f62dcb9"
+MANIFEST_SHA256 = "408dbbb93fc97e3c2e5e1f061452380b737db57900576c5bfe62b22b8f9e76de"
 INDEX_PATH = "clinical/references/module-index.md"
 INDEX_SHA256 = "1e06e639bb7e89487b4ac6dfbdc4ea534ef1f2cf59f161eb75f937657ac52301"
 MAX_DOCUMENT_BYTES = 131072

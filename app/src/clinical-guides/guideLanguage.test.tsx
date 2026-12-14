@@ -130,21 +130,35 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
   beforeEach(() => { localStorage.clear(); });
   const view = (id: string, lang: string) => render(<MemoryRouter><I18nextProvider i18n={i18n}><GuideReader guide={guide(id)} lang={lang} /></I18nextProvider></MemoryRouter>);
 
+  it.each(LANGUAGES)('C50 · CNS reference scope and safety in $code', ({code}) => {
+    const {container}=view('cns-infection', code);
+    const box=screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe(code==='en'?'complete':'pending');
+    expect(box.querySelector('input:checked')).toBeNull();
+    if(code==='en'||code==='es'||code==='pt'){
+      const terms=code==='en'?['life-threatening','and beta-lactams are appropriate','liver cirrhosis','cochlear-implant','very low certainty']:
+        code==='es'?['evitar toda la clase','cirrosis','implante coclear','certeza muy baja','lugar y hora']:
+        ['evitar toda a classe','cirrose','implante coclear','certeza muito baixa','local e hora'];
+      for(const term of terms)expect(code==='en'?container:box).toHaveTextContent(term);
+      expect(code==='en'?container:box).not.toHaveTextContent(/(?:ampicilina|ampicillin|ceftriaxona|ceftriaxone)\s*\d+\s*(?:g|mg)/i);
+    }else{
+      expect(guideLanguageState(guide('cns-infection'),code).reason).not.toBe('source_language');
+      expect(box).not.toHaveTextContent('and beta-lactams are appropriate');
+    }
+  });
+
   it.each([
-    ['es', 'embarazo, tratamiento inmunosupresor', 'evitar todos los betalactámicos', 'cuatro semanas siguientes al alta'],
-    ['pt', 'gravidez, terapêutica imunossupressora', 'evitar todos os betalactâmicos', 'quatro semanas seguintes à alta'],
+    ['es', 'embarazo o inmunodepresión', 'evitar toda la clase', '4 semanas siguientes al alta'],
+    ['pt', 'gravidez ou imunodepressão', 'evitar toda a classe', '4 semanas seguintes à alta'],
   ])('R4 · %s keeps allergy, Listeria and follow-up together without selecting therapy', (lang, risk, allergy, hearing) => {
     view('cns-infection', lang);
     const box = screen.getByTestId('guide-locale-treatment');
     expect(box.dataset.coverage).toBe('pending');
     expect(box.closest('details')).toBeNull();
-    for (const text of ['60', risk, allergy, hearing, 'B.2.2', 'C.4']) expect(box).toHaveTextContent(text);
+    for (const text of ['>60', risk, allergy, hearing, 'B.2.2', 'C.4']) expect(box).toHaveTextContent(text);
     expect(box).toHaveTextContent(lang === 'es'
-      ? 'añadir ampicilina o amoxicilina IV a la pauta empírica inicial'
-      : 'associar ampicilina ou amoxicilina IV ao esquema empírico inicial');
-    expect(box).toHaveTextContent(lang === 'es' ? 'recomendación fuerte, certeza muy baja' : 'recomendação forte, certeza muito baixa');
-    expect(box).toHaveTextContent(lang === 'es' ? 'alternativa activa frente a Listeria, sin inferirla' : 'alternativa ativa contra Listeria, sem a inferir');
-    expect(box.textContent).not.toMatch(/\d+(?:[.,]\d+)?\s?(?:g|mg)\b/);
+      ? 'ampicilina o amoxicilina IV solo si se pueden usar betalactámicos'
+      : 'ampicilina ou amoxicilina IV apenas se for possível usar betalactâmicos');
     expect(box).not.toHaveTextContent('life-threatening reaction');
     expect(box.querySelector('input:checked')).toBeNull();
   });

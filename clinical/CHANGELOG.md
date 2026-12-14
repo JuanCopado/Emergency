@@ -1,8 +1,4 @@
-14/12/2026 UTC · [C50 · conciliación cns-infection](qa/C50_DECISION_CNS_CONCILIACION_20261214.json). SÍ del propietario: un solo canon para PR267 y PR270 (OMS 2025 B.2.2 y C.4), con la viñeta de cefalosporina/vancomicina de PR267 y la lista completa de factores de Listeria, la conducta ante alergia y el seguimiento auditivo de PR270. Borradores ES/PT actualizados. Sin dosis ni cambio de vigencia. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
-
-14/12/2026 UTC · [C50 · cns-infection, audición](qa/C50_DECISION_CNS_HEARING_20261214.json). SÍ del propietario: el canon añade el cribado audiológico formal antes del alta o en las cuatro semanas siguientes, la derivación urgente si hay hipoacusia y un segundo cribado si el primero es normal (OMS 2025, C.4). Sin cambio de vigencia ni estado. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
-
-14/12/2026 UTC · [C50 · cns-infection](qa/C50_DECISION_CNS_LISTERIA_BETALACTAM_20261214.json). SÍ del propietario: el canon añade cobertura de Listeria según factores de riesgo y la conducta ante alergia a betalactámicos (OMS 2025, B.2.2), sin dosis ni umbral automático. Sin cambio de vigencia ni estado. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+14/12/2026 Bogotá · IMP-12 PR267 · cns-infection. Conciliación de [B.2.2](qa/C50_DECISION_CNS_LISTERIA_BETALACTAM_20261214.json) y [C.4](qa/C50_DECISION_CNS_HEARING_20261214.json) con R4. Sin automatizar por edad ni modificar vigencia o dosis. ES/PT pendientes de revisión. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 14/12/2026 Bogotá · [IMP-12 R4](qa/IMP12_REFERENCIAS_P21.md) · cns-infection, OMS 2025 B.2.2 y C.4. Canon EN, borradores ES/PT y seguimiento audiológico en las dos ramas de meningitis. Sin selección automática, cambios de vigencia ni liberación clínica.
 
