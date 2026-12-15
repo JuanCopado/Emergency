@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 import zipfile
 from xml.etree import ElementTree
 from copy import deepcopy
@@ -47,6 +48,29 @@ class PediatricExportTests(unittest.TestCase):
                 self.assertIn(notice, section)
                 self.assertIn(norm(alert['message']), section)
                 self.assertLess(section.index(notice), section.index(norm(alert['message'])))
+
+    def test_new_sheet_edit_is_detected_in_catalog_and_report_without_extending_acceptance(self):
+        from pediatric_catalog import REGISTRY, serialize_catalog
+        from pediatric_result_exporter import build_report
+        original = REGISTRY.read_bytes()
+        for name in ('paracetamol-pain-fever-home', 'cetirizine-urticaria-ge1y'):
+            registry = json.loads(original)
+            entry = next(row for row in registry['entries'] if row['id'] == name)
+            entry['source'] += ' (synthetic revision)'
+            with self.subTest(name=name), patch('pediatric_catalog.REGISTRY') as source:
+                source.read_text.return_value = json.dumps(registry)
+                decision, = json.loads(serialize_catalog())['reference_decisions']
+                self.assertEqual(decision['count'], 39)
+                report = build_report({'regimen_id': name, 'patient': {}}, {'medication_safety': {}})
+                with self.subTest(output='report'):
+                    self.assertIn('Ficha modificada tras la revisión: ' + name, ' '.join(report['sections'][1][1]))
+                with self.subTest(output='catalog'):
+                    self.assertIn(name, decision['changed_after_review'])
+                    self.assertEqual(len(decision['changed_after_review']), 4)
+                entry['source'] = entry['source'].removesuffix(' (synthetic revision)')
+                source.read_text.return_value = json.dumps(registry, sort_keys=True)
+                restored, = json.loads(serialize_catalog())['reference_decisions']
+                self.assertNotIn(name, restored['changed_after_review'])
 
     def test_sheet_notice_is_bound_to_the_selected_id(self):
         from pediatric_result_exporter import build_report

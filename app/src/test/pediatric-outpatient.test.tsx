@@ -27,6 +27,20 @@ const paracetamol = 'paracetamol-pain-fever-home';
 
 const tick = (label: string) => fireEvent.click(screen.getByLabelText(label));
 
+it('displays a newly flagged paracetamol revision from the catalog', async () => {
+  const decision = pediatricCatalog.reference_decisions.find(item => item.id === 'PED-AMB-20261214')!;
+  const previous = decision.changed_after_review;
+  try {
+    decision.changed_after_review = [...previous, paracetamol];
+    await mount(paracetamol);
+    const notice = screen.getByTestId('pediatric-sheet-scope');
+    expect(notice).toHaveTextContent(paracetamol);
+    expect(notice).toHaveTextContent(reviewLabels.es.sheet);
+  } finally {
+    decision.changed_after_review = previous;
+  }
+});
+
 it.each(LANGUAGES)('$code · distinguishes a modified sheet from the version decision', async ({ code }) => {
   const id = 'tmp-smx-mrsa-skin';
   await renderAt('/pediatrics?regimen=' + id, [{ path: '/pediatrics', element: <PediatricOutpatient /> }], code);

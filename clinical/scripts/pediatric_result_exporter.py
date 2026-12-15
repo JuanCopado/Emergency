@@ -36,7 +36,7 @@ def build_report(payload, result):
         'evidence': evidence,
     }
     limits = ['CLINICALLY_PENDING', 'Estado de las referencias: ' + evidence['status'].upper()]
-    for decision in reference_decisions(evidence):
+    for decision in reference_decisions(evidence, catalog['regimens']):
         limits.append(f"{decision['id']} · Aceptación médica de {decision['count']} cambios en "
                       f"{decision['commit'][:8]}. La decisión excluye cambios posteriores y el uso asistencial.")
         if decision["source_revision"] != catalog["source_revision"]:

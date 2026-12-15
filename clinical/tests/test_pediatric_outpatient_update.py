@@ -205,6 +205,8 @@ class PediatricOutpatientUpdate(unittest.TestCase):
         self.assertEqual(len(decision['changed_after_review']), 3)
         self.assertNotIn('fexofenadine-allergic-rhinitis', decision['changed_after_review'])
         self.assertNotIn('azithromycin-pertussis-ge6mo', decision['changed_after_review'])
+        with self.assertRaisesRegex(ValueError, 'inconsistent pediatric comparison'):
+            reference_decisions({key: {**review, 'changes_in_regimen_records': 40}})
         with self.assertRaisesRegex(ValueError, 'does not match'):
             reference_decisions({key: {**review, 'accepted_source_revision': '0'*64}})
         for change in [dict(owner_response='NO'), dict(accepted_commit=''), dict(runtime_allowed=True),
