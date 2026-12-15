@@ -6,7 +6,7 @@ import type {Sample} from './guidePotassium';
 
 type Regimen={
   id:string; branches:string[]; option?:string; product?:string;
-  label:string; source:string; extra?:string; detail:string; check:string;
+  label:string; source:string; extra?:string; trandate?:boolean; detail:string; check:string;
   line?:Choice['line']; eligible?:(facts:EpisodePlanFacts,sample?:Sample)=>boolean;
 };
 // Comparative references only. Never add these to a selected profile, order or episode document.
@@ -14,15 +14,25 @@ export const cnsComparison={
   ampicillin:'OMS · ampicilina 2 g IV cada 4 horas en adultos. Referencia internacional si se confirma por separado riesgo de Listeria y son admisibles los betalactámicos. No trasladar este intervalo a Noridem 91126 ni seleccionar por edad.',
   vancomycin:'Vancomicina Normon · ficha general adulta, no específica de meningitis. 15–20 mg/kg IV cada 8–12 h, máximo 2 g/dosis. Con ClCr 20–49 mL/min se puede considerar cada 24 h. Con ClCr <20 mL/min o terapia renal sustitutiva, individualizar por niveles, función residual y modalidad. Consultar con infecciosas y farmacia. Sin pauta individual.',
 };
-export const oralContinuation='España · solo consulta tras completar la prevención IV del resangrado ulceroso. Esomeprazol Normon 40 mg oral una vez al día durante 4 semanas según ficha 81798. No es la pauta intermitente inicial. Confirmar tolerancia oral, revisar interacciones y no triturar los gránulos. En insuficiencia hepática grave, máximo de ficha 20 mg. No aplicar esta pauta con insuficiencia hepática grave, hipersensibilidad a benzimidazoles o nelfinavir concomitante.';
+export const oralContinuation='España · solo consulta tras completar la prevención IV del resangrado ulceroso. Esomeprazol Normon 40 mg oral una vez al día durante 4 semanas según ficha 81798. No es la pauta intermitente inicial. Confirmar tolerancia oral, revisar interacciones y no triturar los gránulos. No aplicar esta pauta de 40 mg en insuficiencia hepática grave (máximo de ficha 20 mg), hipersensibilidad a benzimidazoles o uso concomitante de nelfinavir.';
 const [lab]=products['hypertensive-emergencies'];
 const [cef,acic]=products['cns-infection'];
 const shift=guideChoices('hyper-severe').find(c=>c.id==='shift')!;
 const bacterial=['bacterial-lp','bacterial-defer'];
 const numeric=(s?:string)=>s&&/^\d+(?:[.,]\d+)?$/u.test(s)?Number(s.replace(',','.')):NaN;
+// Manual review only. A missing history or an unrecorded heart rate cannot establish eligibility.
+export const trandateChecks=[
+  ['trandateAirway','Asma, EPOC, antecedente de obstrucción respiratoria o broncoespasmo'],
+  ['trandateCardiac','Tras revisar FC, PA, perfusión y ECG, bloqueo AV de segundo o tercer grado, bradicardia grave, shock cardiogénico o hipotensión grave prolongada'],
+] as const;
+export function trandateIssue(s:Selection){
+  if(trandateChecks.some(([field])=>s[field]==='present'))return 'Contraindicación de Trandate registrada. Retirar la modalidad y revisar otra alternativa.';
+  return trandateChecks.every(([field])=>s[field]==='excluded')?'':'Revisar las exclusiones respiratorias y cardiovasculares de Trandate por separado.';
+}
 const labetalol={
+  trandate:true,
   branches:['organ-injury'],option:'general',source:'4907177b90618c',
-  check:'He confirmado la presentación española, el objetivo individual, el límite de descenso y el registro de dosis previas. He excluido infarto, bajo gasto, insuficiencia cardiaca y las contraindicaciones descritas.',
+  check:'He descartado por separado las exclusiones respiratorias y cardiovasculares. He confirmado la presentación española, el objetivo individual, el límite de descenso y el registro de dosis previas. He excluido infarto, bajo gasto, insuficiencia cardiaca y las contraindicaciones descritas.',
   detail:[lab.indication,lab.limits,lab.monitor,'Interrumpir si se alcanza el objetivo o hay signos de hipoperfusión, bloqueo, bradicardia, broncoespasmo o hipotensión. No combinar modalidades.'].join(' '),
 };
 const trandateBolus={name:lab.name,dose:'50 mg',route:'IV',timing:'En al menos 1 minuto. Reevaluar antes de cada repetición a intervalos de 5 minutos.',
@@ -49,7 +59,7 @@ const profiles:Regimen[]=[
   {...labetalol,id:'trandate-infusion',label:'España · '+lab.name+' · perfusión para otras causas',
     line:{name:lab.name,dose:'Aproximadamente 2 mg/min',route:'IV',timing:'Hasta respuesta. Interrumpir entonces y reevaluar.',
       administration:'Preparar 1 mg/mL en glucosa al 5 %. Confirmar límite individual y bomba. No aplicar al posinfarto.',condition:labetalol.check}},
-  {id:'aorta-labetalol',option:'aorta',branches:['organ-injury'],label:'Control inicial · España · Trandate IV',
+  {id:'aorta-labetalol',trandate:true,option:'aorta',branches:['organ-injury'],label:'Control inicial · España · Trandate IV',
     source:'4907177b90618c',detail:labetalol.detail+' '+impulse,
     check:labetalol.check+' He confirmado objetivos de FC y PA del protocolo aórtico y descartado esmolol concomitante.',
     line:{...trandateBolus,condition:impulse}},
@@ -140,7 +150,7 @@ const profiles:Regimen[]=[
       administration:'Comprobar reconstitución y bomba para perfusión uniforme sin interrupciones.',condition:'Varices esofágicas. Complementa el control del foco.'}},
   {id:'echo-drain',branches:['percutaneous'],label:'Drenaje ecoguiado · preparación y seguridad',source:'9525d2f8dec99e',extra:'90df8c7d5c8ad8',
     check:'He confirmado ventana segura, operador experto, material estéril, monitorización y rescate quirúrgico. He descartado causa de resolución quirúrgica inmediata.',
-    detail:'1. Preparar ecógrafo con funda estéril, anestesia local, aguja con vaina, jeringa, guía J, dilatador, catéter pigtail y colector. 2. Elegir por eco la ruta segura a la colección y aspirar bajo control. 3. Confirmar posición pericárdica antes de dilatar. Si hay sangre o duda de punción miocárdica, detener el avance y verificar por eco. 4. Pasar guía, controlar posición, dilatar y colocar catéter. Retirar guía, conectar, fijar y registrar débito. 5. Reevaluar perfusión y derrame por eco. Ante arritmia, hemorragia, deterioro o reacumulación activar rescate especializado. Drenar lentamente por etapas hasta aliviar el compromiso, habitualmente <500 mL inicialmente si es posible (ESC 2025 §6.3.2.1). No superar 1 L (1000 mL) al inicio. No hay volumen seguro garantizado. Se ha comunicado síndrome de descompresión pericárdica (PDS) incluso con 450 mL (PMID 25178691). Ante disnea aguda, edema pulmonar o hipotensión posdrenaje, detener la evacuación, dar soporte hemodinámico, oxígeno si hipoxemia y realizar ecocardiografía urgente para descartar complicaciones. La ESC 2025 describe retirada con débito inferior a 30 mL/24 h. Revisar con cardiología según evolución y ecografía, sin retirada automática.'},
+    detail:'1. Preparar ecógrafo con funda estéril, anestesia local, aguja con vaina, jeringa, guía J, dilatador, catéter pigtail y colector. 2. Elegir por eco la ruta segura a la colección y aspirar bajo control. 3. Confirmar posición pericárdica antes de dilatar. Si hay sangre o duda de punción miocárdica, detener el avance y verificar por eco. 4. Pasar guía, controlar posición, dilatar y colocar catéter. Retirar guía, conectar, fijar y registrar débito. 5. Reevaluar perfusión y derrame por eco. Ante arritmia, hemorragia, deterioro o reacumulación activar rescate especializado. Drenar lentamente por etapas hasta aliviar el compromiso, habitualmente <500 mL inicialmente si es posible (ESC 2025 §6.3.2.1). En esta simulación, no superar 1 L (1000 mL) al inicio ni tomar ese límite como objetivo. No hay volumen seguro garantizado. Se ha comunicado síndrome de descompresión pericárdica (PDS) incluso con 450 mL (PMID 25178691). Ante disnea aguda, edema pulmonar o hipotensión posdrenaje, detener la evacuación, dar soporte hemodinámico, oxígeno si hipoxemia y realizar ecocardiografía urgente para descartar complicaciones. La ESC 2025 describe retirada con débito inferior a 30 mL/24 h. Revisar con cardiología según evolución y ecografía, sin retirada automática.'},
   {id:'surgical-backup',branches:['surgical'],label:'Transferencia a cirugía · contingencia',source:'9525d2f8dec99e',
     check:'He confirmado mecanismo, destino quirúrgico, equipos de traslado y rescate.',
     detail:'Comunicar causa sospechada, eco, perfusión y evolución al equipo quirúrgico. Coordinar traslado monitorizado con soporte de reanimación. Ante deterioro, reevaluación inmediata con cirugía. No extrapolar la vía percutánea de rutina.'},

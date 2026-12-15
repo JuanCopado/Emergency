@@ -1,4 +1,4 @@
-import {noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {trandateChecks,trandateIssue,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {RegimenDetails} from './RegimenDetails';
 import {guideLabels} from './guideLabels';
 import {peripheralFields,braunContraindications,checkKclReview,kclProducts} from './kclReview';
@@ -91,7 +91,9 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const considered=Object.fromEntries(Object.entries(fields)
     .filter(([field,value])=>field.startsWith('reason:')&&value!=='')
     .map(([field,value])=>[field.slice(7),String(value)]));
-  const selection={ampBase:String(fields.ampBase??''),ampCount:String(fields.ampCount??''),ampDaily:String(fields.ampDaily??''),
+  const selection={
+    trandateAirway:String(fields.trandateAirway??''),trandateCardiac:String(fields.trandateCardiac??''),
+    ampBase:String(fields.ampBase??''),ampCount:String(fields.ampCount??''),ampDaily:String(fields.ampDaily??''),
     moderate:fields.moderate===true,listeria:fields.listeria===true,resistance:fields.resistance===true,
     kDiluent:String(fields.kDiluent??''),kVolume:String(fields.kVolume??''),kAmount:String(fields.kAmount??''),kConcentration:String(fields.kConcentration??''),
     kRate:String(fields.kRate??''),kDaily:String(fields.kDaily??''),adjunct:String(fields.adjunct??''),regimen:String(fields.regimen??''),reviewedRegimen:String(fields.reviewedRegimen??''),prophylaxis:fields.prophylaxis===true,
@@ -127,7 +129,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   ])];
   const review=usePlanReview(items,missing,episode,{
     condition:id,title:doc.title+' · '+(selected?.label??'Sin rama'),
-    revision:'IMP-12 · '+doc.revision+' · '+doc.title+' · '+(selected?.label??'Sin rama')+(plan.lines.length?' · propuesta parcial de simulación, sin prescripción ni administración':' · actuaciones iniciales de simulación, sin orden farmacológica')+' · runtime_allowed=false',catalogs:['guide'],
+    revision:'IMP-12 · '+doc.revision+' · '+doc.title+' · '+(selected?.label??'Sin rama')+' · propuesta parcial de simulación, sin prescripción ni administración. No acredita un procedimiento realizado · runtime_allowed=false',catalogs:['guide'],
   },sources);
   return <div className="space-y-4" data-testid="guide-case-form">
     <section className="card space-y-3 p-4">
@@ -254,19 +256,30 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
         <legend>Modalidad prevista · simulación sin prescripción</legend>
         <label>Producto, fase o técnica
           <select className="input" value={selection.regimen}
-            onChange={e=>write({...fields,regimen:e.target.value,kDiluent:'',kVolume:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,reviewedRegimen:'',adjunct:'',kAmount:'',kConcentration:'',kRate:'',kDaily:'',safety:false})}>
+            onChange={e=>write({...fields,regimen:e.target.value,trandateAirway:'',trandateCardiac:'',kDiluent:'',kVolume:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,reviewedRegimen:'',adjunct:'',kAmount:'',kConcentration:'',kRate:'',kDaily:'',safety:false})}>
             <option value="">Sin modalidad adicional</option>
             {profiles.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}
           </select>
         </label>
         {profile&&<>
           <RegimenDetails profile={profile}/>
+          {profile.trandate&&<fieldset className="space-y-2">
+            <legend>Trandate · revisión manual de contraindicaciones · AEMPS 55318 §4.3</legend>
+            {trandateChecks.map(([field,label])=><label key={field} className="block">{label}
+              <select className="input" value={selection[field]}
+                onChange={e=>write({...fields,[field]:e.target.value,reviewedRegimen:'',safety:false})}>
+                <option value="">Pendiente o sin datos suficientes</option>
+                <option value="present">Alguna presente</option>
+                <option value="excluded">Todas descartadas tras revisión</option>
+              </select>
+            </label>)}
+          </fieldset>}
           {profile.product&&peripheralFields.map(([field,label])=><label key={field} className="block">{label}
             <input className="input" inputMode="decimal" value={selection[field]} maxLength={6}
               onChange={e=>write({...fields,[field]:e.target.value,reviewedRegimen:'',optionReviewed:false,safety:false})}/>
           </label>)}
           <label className="block"><input type="checkbox" checked={selection.reviewedRegimen===profile.id}
-            disabled={id==='tension-pneumothorax'&&!!pleuralIssue(selected?.id??'',selection)||!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
+            disabled={!!profile.trandate&&!!trandateIssue(selection)||id==='tension-pneumothorax'&&!!pleuralIssue(selected?.id??'',selection)||!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
             onChange={e=>write({...fields,reviewedRegimen:e.target.checked?profile.id:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,adjunct:'',safety:false})}/> {profile.check}</label>
         </>}
       </fieldset>}

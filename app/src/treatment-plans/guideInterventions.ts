@@ -10,7 +10,7 @@ export type Choice={
   source?:string;
   line?:Omit<TreatmentLine,'id'|'sources'>;
 };
-export type Selection={moderate?:boolean;listeria?:boolean;ampBase?:string;ampDaily?:string;ampCount?:string;resistance?:boolean;kDiluent?:string;kVolume?:string;kAmount?:string;kConcentration?:string;kRate?:string;kDaily?:string;adjunct?:string;regimen?:string;reviewedRegimen?:string;prophylaxis?:boolean;kclProduct?:string;kclRenal?:string;kclDiuresis?:string;kclReviewedProduct?:string;braunReview?:string;focus?:string;focusConfirmed?:boolean;option?:string;confirmed?:boolean;pleuralConfirmation?:string;side?:string;site?:string;device?:string;considered?:Record<string,string>};
+export type Selection={trandateAirway?:string;trandateCardiac?:string;moderate?:boolean;listeria?:boolean;ampBase?:string;ampDaily?:string;ampCount?:string;resistance?:boolean;kDiluent?:string;kVolume?:string;kAmount?:string;kConcentration?:string;kRate?:string;kDaily?:string;adjunct?:string;regimen?:string;reviewedRegimen?:string;prophylaxis?:boolean;kclProduct?:string;kclRenal?:string;kclDiuresis?:string;kclReviewedProduct?:string;braunReview?:string;focus?:string;focusConfirmed?:boolean;option?:string;confirmed?:boolean;pleuralConfirmation?:string;side?:string;site?:string;device?:string;considered?:Record<string,string>};
 
 const bridge:Choice={
   id:'volume',label:'Expansión limitada como puente',source:'9525d2f8dec99e',
@@ -23,7 +23,7 @@ const bridge:Choice={
 const bacterial:Choice[]=[
   {id:'steroid',label:'Adyuvante en sospecha bacteriana',
     confirm:'He confirmado indicación según protocolo, momento de la primera dosis antibiótica y ausencia de contraindicaciones.',
-    detail:'Considerar dexametasona antes o junto al primer antibiótico sin retrasarlo. Reevaluar al identificar el agente. Dosis y duración pendientes del protocolo específico.'},
+    detail:'Considerar dexametasona antes o junto al primer antibiótico sin retrasarlo. Reevaluar al identificar el agente. Confirmar pauta y duración por separado según protocolo y evolución.'},
   {id:'mixed',label:'Posible encefalitis concomitante',
     confirm:'He comprobado la indicación de cobertura antiviral simultánea, las alergias, la hidratación y la función renal.',
     source:'c4a25c83a19d11',

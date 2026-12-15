@@ -29,6 +29,7 @@ function Episode(){
     <button onClick={()=>setDraft(d=>({...d,age:'16'}))}>Modificar edad</button>
     {['48 85','80 85','70 85','70 15','70 50','70 7'].map(pair=><button key={pair} onClick={()=>
       setDraft(d=>({...d,therapyWeight:pair.split(' ')[0]!,workspaceText:'Caso simulado. ClCr '+pair.split(' ')[1]+' mL/min.'}))}>Datos renales {pair}</button>)}
+    <button onClick={()=>setDraft(d=>({...d,allergies:'P.N.CR. (anafilaxia)'}))}>Antecedente ambiguo</button>
     <output data-testid="note">{draft.workspaceFinal}</output>
     <output data-testid="report">{draft.discharge.report}</output>
     <output data-testid="plan">{draft.plan}</output>
@@ -289,6 +290,29 @@ describe('IMP-12 · circuito sintético',()=>{
       expect(current.workspaceFinal).not.toContain(receipt.text);
       expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
     },15000);
+  it('HDA · no permite vincular profilaxis sin conciliar la alergia y conserva la rama sin ella',async()=>{
+    mount('upper-gi-bleeding');
+    fireEvent.click(screen.getByText('Antecedente ambiguo'));
+    const ui=await enter();
+    fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:'variceal'}});
+    const include=ui.getByLabelText(/Incluir en la simulación/);
+    fireEvent.click(include);
+    for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
+    const review=()=>{
+      fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
+      for(const el of ui.queryAllByText('Revisar actuación'))fireEvent.click(el);
+      return ui.getByText('Vincular actuaciones revisadas');
+    };
+    expect(review()).toBeDisabled();
+    expect(ui.getAllByText(/Conciliar alergia a betalactámicos/).length).toBeGreaterThan(0);
+    fireEvent.click(include);
+    const close=review();
+    expect(close).toBeEnabled();
+    fireEvent.click(close);
+    expect(current.adultPlanReview).toBeTruthy();
+    expect(current.workspaceFinal).not.toMatch(/ceftriaxona/iu);
+    expect(current.workspaceFinal).toContain('Conciliar la alergia');
+  });
   it.each(['esophageal','gastric'])('HDA · exclusión, doble revisión y retirada de %s',async focusId=>{
     mount('upper-gi-bleeding');
     const ui=await enter();
@@ -592,7 +616,7 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
     const cl=({'hikma-low':'15','hikma-intermediate':'50','hikma-very-low':'7'} as Record<string,string>)[pid]??'85';
     fireEvent.click(screen.getByText('Datos renales '+weight+' '+cl));
     const ui=await enter();
-    const change=(label:string,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
+    const change=(label:string|RegExp,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
     change('Rama clínica',branch.id);
     if(id==='potassium-emergencies'){
       change('Potasio medido',profile.product?'2,4':'6,8');
@@ -657,6 +681,14 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
       expect(ui.getByLabelText(option.confirm)).not.toBeChecked();
       fireEvent.click(ui.getByLabelText(option.confirm));
     }
+    if(profile.trandate){
+      const confirm=ui.getByLabelText(profile.check);
+      expect(confirm).toBeDisabled();
+      change(/Asma, EPOC/,'present');
+      change(/Tras revisar FC/,'excluded');
+      expect(confirm).toBeDisabled();
+      change(/Asma, EPOC/,'excluded');
+    }
     const verify=ui.getByLabelText(profile.check);
     expect(verify).not.toBeChecked();
     expect(verify).toBeEnabled();
@@ -687,6 +719,11 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
     const note=structuredClone(rawNote) as ClinicalNotePayload;
     note.language='es-ES';
     note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+    const linked=(receipt.evidenceRefs??[]).map(ref=>ref.id);
+    expect(linked.length).toBeGreaterThan(0);
+    if(profile.extra)expect(linked).toContain('link-'+profile.extra);
+    if(pid==='ppi-IV')expect(linked).not.toContain('link-516d234b76f6be');
+    if(pid==='ppi-oral')expect(linked).not.toContain('link-5532f05be537e4');
     note.evidence_refs=receipt.evidenceRefs;
     Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
       source_metadata_checked:true,burned_in_identifiers_checked:true});
@@ -695,6 +732,9 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
 
     for(const doc of [current.workspaceFinal,current.discharge.report,projection.sections.medications,projection.note.discharge!.report]){
       expect(doc).toContain(profile.label);
+      expect(doc).toContain('propuesta parcial de simulación');
+      if(id==='tension-pneumothorax'||pid==='echo-drain')expect(doc).toContain('No acredita un procedimiento realizado');
+      if(pid==='normon-meningitis')expect(doc).not.toContain('Dosis y duración pendientes');
       if(pid==='normon-meningitis'){
         expect(doc).toContain('Dexametasona');
         expect(doc).toContain('Cobertura adicional de Listeria');
@@ -726,6 +766,13 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
       if(pid.startsWith('shift-'))expect(doc).toContain('Salbutamol');
       if(profile.line)expect(doc).toContain(profile.line.dose);
       if(branch.id==='variceal')expect(doc).toContain('Profilaxis antibiótica · Baveno VII');
+    }
+    if(profile.trandate){
+      change(/Tras revisar FC/,'present');
+      expect(ui.getByLabelText(profile.check)).not.toBeChecked();
+      expect(episodePlanDocumentsCurrent(current)).toBe(false);
+      change(/Tras revisar FC/,'excluded');
+      expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
     }
     if(profile.product){
       change('Volumen de diluyente retenido antes de añadir KCl (mL)','500');

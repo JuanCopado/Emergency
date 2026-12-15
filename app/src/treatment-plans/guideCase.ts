@@ -1,4 +1,4 @@
-import {needsBetaLactamReview,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {trandateIssue,needsBetaLactamReview,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {checkPeripheralKcl,checkKclReview} from './kclReview';
 import {choiceIssue,guideChoices,isVaricealFocus,type Selection} from './guideInterventions';
 import {checkGuideSample,compareSample,type Sample} from './guidePotassium';
@@ -11,7 +11,7 @@ import {guideReference,type GuideKey} from './guideReference';
 type Option = {id:string;label:string;checks:string[]};
 type Branch = Option & {
   initial:string;
-  steps:[title:string,detail:string,source?:string][];
+  steps:[title:string,detail:string,source?:string,betaLactamReview?:string][];
   monitor:string;
   destination:string;
   warning:string;
@@ -160,7 +160,8 @@ const branches:Record<GuideKey,Branch[]>={
       initial:bleedInitial,
       steps:[['Vasoactivo','Iniciar tratamiento vasoactivo según protocolo de hemorragia varicosa. Sin selección automática ni orden farmacológica.','650cfc0529a898'],
         ['Duración y tolerancia','Baveno VII §6.5 recoge 2–5 días como referencia. Conciliar con hepatología la duración y los criterios de acortamiento del protocolo vigente según evolución y tolerancia.','d258c7d1edb367'],
-        ['Profilaxis desde el ingreso','Iniciar profilaxis antibiótica desde el ingreso en cirrosis con hemorragia digestiva alta. Revisar alergias, profilaxis previa con quinolonas y resistencia local. Según Baveno VII §6.9, considerar ceftriaxona IV en cirrosis avanzada en centros con alta prevalencia de resistencia a quinolonas y en pacientes con profilaxis previa con quinolonas. Ajustarse a la epidemiología y política antimicrobiana locales, sin selección automática.','d258c7d1edb367'],
+        ['Profilaxis desde el ingreso','Iniciar profilaxis antibiótica desde el ingreso en cirrosis con hemorragia digestiva alta. Revisar alergias, profilaxis previa con quinolonas y resistencia local. Según Baveno VII §6.9, considerar ceftriaxona IV en cirrosis avanzada en centros con alta prevalencia de resistencia a quinolonas y en pacientes con profilaxis previa con quinolonas. Ajustarse a la epidemiología y política antimicrobiana locales, sin selección automática.','d258c7d1edb367',
+          'Conciliar la alergia de inmediato antes de elegir el antibiótico. Revisar con el equipo la profilaxis desde el ingreso en cirrosis, las resistencias y las alternativas del protocolo local. Sin selección automática.'],
         ['Control del foco','Tras reanimación, organizar endoscopia dentro de las 12 h desde la presentación. Si persiste inestabilidad, actuar tan pronto como sea seguro. Valorar ligadura en varices esofágicas y técnica específica experta en gástricas.']],
       monitor:'Vigilar perfusión, pérdidas y hemoglobina. Reevaluar control endoscópico y riesgo de resangrado.',
       destination:'Ante hemorragia varicosa aguda, organizar vigilancia en cuidados intensivos o intermedios. Coordinar con hepatología y digestivo. Ante hemorragia no controlada, activar derivación urgente para TIPS de rescate. Valorar TIPS precoz si alto riesgo y coordinar profilaxis secundaria.',
@@ -328,9 +329,14 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   if(selection.prophylaxis&&branchId!=='variceal')hold('*','Profilaxis fuera de la rama varicosa.');
   const contextual=profile?.id.startsWith('shift-')&&isModerate(sample);
   if(contextual&&selection.moderate!==true)hold('*','Confirmar por separado la indicación contextual de redistribución en hiperpotasemia moderada.');
+  if(profile?.trandate){
+    const issue=trandateIssue(selection);
+    if(issue)hold('*',issue);
+  }
   if(profile?.id==='aorta-labetalol'&&/\b(?:esmolol|brevibloc)(?=\b|\d)/iu.test(episode.meds.normalize('NFKC')))
     hold('*','Conciliar esmolol antes de proponer Trandate. No combinar.');
-  if((selection.listeria||profile?.id==='normon-meningitis')&&needsBetaLactamReview(episode.allergies))
+  const reconcileBetaLactam=needsBetaLactamReview(episode.allergies);
+  if((selection.listeria||profile?.id==='normon-meningitis'||selection.prophylaxis===true)&&reconcileBetaLactam)
     hold('*','Conciliar alergia a betalactámicos con infecciosas antes de proponer esta cobertura.');
   const amp=selection.listeria?noridem(episode,selection):undefined;
   if(amp?.issue)hold('*',amp.issue);
@@ -357,8 +363,9 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     return {missing,blocks,actions:[{id,title:branch.label,status,source,detail:excluded?'Rama excluida.':'Rama pendiente de revisión.'}],
       initial:[],lines:[],monitoring:[],destination:[],warnings:[],sourceIds};
   }
-  const actions:PlanAction[]=branch.steps.map(([title,detail,ref],i)=>({
-    id:id+'-'+i,title,status:'CONDICIONAL',detail,source:ref??source,
+  const actions:PlanAction[]=branch.steps.map(([title,detail,ref,betaLactamReview],i)=>({
+    id:id+'-'+i,title,status:'CONDICIONAL',source:ref??source,
+    detail:reconcileBetaLactam&&betaLactamReview?betaLactamReview:detail,
   }));
   const lines:Array<PlanSnapshot['lines'][number]>=[];
   const initial=match?.receipt?[match.receipt,branch.initial]:[branch.initial];
@@ -375,10 +382,11 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     }
   }
   for(const p of selectedProfiles){
+    const line=p.id==='listeria'?amp?.line:p.line;
+    // Without a treatment line the action itself carries the second canonical citation.
     const refs=p.extra?[p.source,p.extra]:[p.source];
     actions.push({id:id+'-profile-'+p.id,title:'Propuesta parcial · '+p.label,status:'CONDICIONAL',
-      source:p.source,detail:p.detail+(p===profile&&contextual?'\n'+moderateCheck:'')+(p.product?'\n'+peripheral?.detail:'')+'\nCriterio confirmado en simulación · '+p.check});
-    const line=p.id==='listeria'?amp?.line:p.line;
+      source:p.source,...(!line&&p.extra?{extraSource:p.extra}:{}),detail:p.detail+(p===profile&&contextual?'\n'+moderateCheck:'')+(p.product?'\n'+peripheral?.detail:'')+'\nCriterio confirmado en simulación · '+p.check});
     if(line)lines.push({...line,id:'guide-profile-'+p.id,sources:refs});
   }
   if(focus){

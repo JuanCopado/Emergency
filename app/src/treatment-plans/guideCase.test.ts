@@ -142,6 +142,19 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
 });
 
 describe('HDA · selección explícita por contexto',()=>{
+  it.each(['PNCR','P.N.CR. (anafilaxia)','ceftriaxona','amoxicilina'])('profilaxis · conciliar %s antes de proponer ceftriaxona',allergies=>{
+    const b=options.find(row=>row.id==='variceal')!;
+    const build=(prophylaxis:boolean)=>buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,allergies},undefined,{prophylaxis});
+    expectHeld(build(true));
+    expect(build(false).missing).toEqual([]);
+    expect(JSON.stringify(build(false).actions)).not.toMatch(/ceftriaxona/iu);
+  });
+  it('HDA · una alergia no relacionada no elige ni impide la profilaxis',()=>{
+    const b=options.find(row=>row.id==='variceal')!;
+    const build=(prophylaxis:boolean)=>buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,allergies:'látex'},undefined,{prophylaxis});
+    expect(build(false).lines).toEqual([]);
+    expect(build(true).lines.map(line=>line.name)).toEqual(['Ceftriaxona']);
+  });
   it('HDA · sin vasoactivo viable no se proyecta la instrucción general',()=>{
     const branch=options.find(b=>b.id==='variceal')!;
     const considered=Object.fromEntries(['terlipressin','octreotide','somatostatin'].map(id=>[id,'Contraindicación presente']));
@@ -318,6 +331,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     const sample={value:b.id==='hypo-iv'?'2,4':k,unit:'mmol/L',lower:'3,5',upper:'5,1',origin:'lab',date:'2026-12-13',time:'15:10'};
     return buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,allergies,meds,values:{...adult.values,age,weight,crcl:cl}},sample,{
       option:p.option,confirmed:true,regimen:p.id,reviewedRegimen:p.id,
+      ...(p.trandate?{trandateAirway:'excluded',trandateCardiac:'excluded'}:{}),
       kDiluent:'490',kVolume:'500',kAmount:'20',kRate:'10',kDaily:'60',kConcentration:'40',kclProduct:p.product,kclReviewedProduct:p.product,kclRenal:'clear',kclDiuresis:'verified',braunReview:'excluded',
       ...(b.key==='tension-pneumothorax'?{side:'derecho',site:'Intercostal lateral',
         device:b.id==='open'?'Equipo de toracostomía abierta y tubo de drenaje':'Catéter de descompresión',
@@ -332,6 +346,8 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     const plan=simulate(row,{},w,cl);
     expect(plan.missing).toEqual([]);
     expect(plan.sourceIds).toContain(p.source);
+    const refs=project(plan).flatMap(a=>a.sources);
+    expect(new Set(refs)).toEqual(new Set(plan.sourceIds));
     expect(plan.actions.some(a=>a.detail.includes(p.check)&&a.status==='CONDICIONAL')).toBe(true);
     if(p.line)expect(plan.lines.find(l=>l.id==='guide-profile-'+p.id)?.sources).toContain(p.source);
     expectHeld(simulate(row,{reviewedRegimen:''},w,cl));
@@ -407,6 +423,14 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expect(plan.sourceIds).toContain(id==='ppi-IV'?'5532f05be537e4':'516d234b76f6be');
     expect(plan.lines).toEqual([]);
     expectHeld(simulate(row,{option:'ppi-continuous'}));
+  });
+  it.each(['aorta-labetalol','trandate-infusion','trandate-bolus'])('R-1 · %s requiere ambas exclusiones manuales',pid=>{
+    const row=cases.find(c=>c.id===pid)!;
+    for(const value of ['','present','other']){
+      expectHeld(simulate(row,{trandateAirway:value}));
+      expectHeld(simulate(row,{trandateCardiac:value}));
+    }
+    expect(simulate(row).lines).toHaveLength(1);
   });
   it('D-HTA · control aórtico sin sumar esmolol ni perfusión',()=>{
     const row=cases.find(c=>c.id==='aorta-labetalol')!;

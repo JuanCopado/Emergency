@@ -74,8 +74,8 @@ export function reviewProjection(plan: ReviewProjection, episodeBlocks: readonly
     if(excluded)return {...action,status:excluded.exclusion!,reasons:[...new Set(reasons)],exclusion:excluded.reason};
     return {...action, status:reasons.length?'PENDIENTE DE DATOS':action.status, reasons:[...new Set(reasons)]};
   }
-  const decisions=plan.actions.map(({id,title,detail,status,source,treatment})=>
-    resolve({id:'decision:'+id,title,detail,status,sources:[source]},id,'decisions',treatment));
+  const decisions=plan.actions.map(({id,title,detail,status,source,extraSource,treatment})=>
+    resolve({id:'decision:'+id,title,detail,status,sources:extraSource?[source,extraSource]:[source]},id,'decisions',treatment));
   const lines=plan.lines.map(line=>resolve({
     id:'treatment:'+line.id,title:line.name,
     detail:[line.dose,line.route,line.timing,line.administration,line.condition].join('\n'),
