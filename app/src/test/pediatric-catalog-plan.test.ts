@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { execFileSync } from 'node:child_process';
-import { resolve } from 'node:path';
-import { cwd } from 'node:process';
+import { currentPediatricResponses } from '../../scripts/pediatric-nominal.mjs';
 import { completeResult, curatedPlanGroups, planGroups, planLines, confirmedBatch, planReviewable, type Answers, type PlanResult } from '../pediatrics/batchPlan';
 import { pediatricCatalog, type Fields } from '../pediatrics/catalog';
 import fixtures from '../../../clinical/qa/V1.44_PEDIATRIC_BROWSER_CASES.json';
@@ -68,10 +66,7 @@ describe('shared review coverage for the existing catalogue', () => {
     expect(new Set(ids)).toEqual(new Set(pediatricCatalog.regimens.map(r => r.id)));
   });
   it('verifies all current response shapes against the actual Python engine on this source revision', () => {
-    const probe = resolve(cwd(), '../clinical/qa/pediatric_nominal_responses.py');
-    const current = JSON.parse(execFileSync('python', ['-B', probe], {
-      encoding: 'utf8', maxBuffer: 2_000_000,
-    })) as {source_revision:string; cases:Fields[]};
+    const current = currentPediatricResponses();
     expect(current.source_revision).toBe(pediatricCatalog.source_revision);
     expect(current.cases).toHaveLength(pediatricCatalog.regimens.length);
     for (const regimen of pediatricCatalog.regimens) {

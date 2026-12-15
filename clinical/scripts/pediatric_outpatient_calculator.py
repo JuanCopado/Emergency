@@ -222,36 +222,8 @@ def _check_organ_function_gates(entry, patient):
         if hepatic.get("block_if_severe") and severity=="severe":
             raise ValueError(hepatic.get("message","standard regimen is not valid in severe hepatic impairment"))
 
-@finite_result
-def calculate(regimen_id, patient, product=None, selected_dose_per_kg=None, selected_duration_days=None, selected_volume_ml=None, registry=None, active_medications=None):
-    registry=registry or load_registry()
-    entry=_entry(registry,regimen_id)
-    outpatient_inputs(patient, product, entry)
-    finite_tree(entry, "regimen")
-    for name, value in (("selected_dose_per_kg", selected_dose_per_kg),
-                        ("selected_duration_days", selected_duration_days),
-                        ("selected_volume_ml", selected_volume_ml)):
-        if value is not None:
-            positive(name, value)
-    safety=preflight(regimen_id,patient,active_medications=active_medications,product=product,registry=registry)
-    if safety["blocked"]:
-        raise MedicationSafetyStop(safety)
-    e=_entry(registry,regimen_id)
-    _check_age(e,patient)
-    _check_patient_gates(e,patient)
-    _check_organ_function_gates(e,patient)
-    result={
-      "regimen_id":regimen_id,"drug":e["drug"],"diagnosis":e["diagnosis"],"route":e.get("route","PO"),
-      "weight_basis":e.get("weight_basis"),"frequency":e.get("frequency"),
-      "administration":e.get("administration"),"contraindications":e.get("contraindications",[]),
-      "cautions":e.get("cautions",[]),"renal_adjustment":e.get("renal_adjustment"),
-      "hepatic_adjustment":e.get("hepatic_adjustment"),"source":e.get("source"),"source_url":e.get("source_url"),
-      "medication_safety":safety,"prescription_status":safety["prescription_status"],
-      "status":"calculated"
-    }
-    model=e["dose_model"]
-    dose=None
-    doses_per_day=e.get("doses_per_day")
+
+def _course_duration(e, selected_duration_days, result):
     duration=e.get("duration_days")
     if e.get("stepdown_total_includes_iv"):
         if selected_duration_days is not None:
@@ -263,135 +235,202 @@ def calculate(regimen_id, patient, product=None, selected_dose_per_kg=None, sele
         if selected_duration_days < duration[0] or selected_duration_days > duration[1]:
             raise ValueError("selected_duration_days outside source range")
         duration=selected_duration_days
+    return duration
 
-    if model=="mg_per_kg_per_dose":
-        w=_weight(e,patient)
-        perkg=e.get("dose_mg_per_kg")
-        if perkg is None:
-            lo,hi=e["dose_mg_per_kg_range"]
-            if selected_dose_per_kg is None:
-                raise ValueError(f"dose selection required within {lo}-{hi} mg/kg")
-            if selected_dose_per_kg<lo or selected_dose_per_kg>hi:
-                raise ValueError("selected_dose_per_kg outside source range")
-            perkg=selected_dose_per_kg
-        dose=_apply_max(positive("dose_mg_per_kg",perkg)*w,e)
-        result.update({"dosing_weight_kg":w,"dose_mg_per_kg":perkg,"dose_mg":dose})
-    elif model in {"fixed_age_band","fixed_weight_band"}:
-        band=_fixed_band(e,patient)
-        dose=band.get("dose_mg")
-        if dose is None and band.get("dose_mg_per_kg") is not None:
-            w=patient_weight("actual_weight_kg",patient.get("actual_weight_kg"))
-            dose=_apply_max(_num(band["dose_mg_per_kg"],"dose_mg_per_kg")*w,{**e,"max_mg_per_dose":band.get("max_mg_per_dose",e.get("max_mg_per_dose"))})
-            result["dosing_weight_kg"]=w
-            result["dose_mg_per_kg"]=band["dose_mg_per_kg"]
-        doses_per_day=band.get("doses_per_day",doses_per_day)
-        if band.get("weight_basis"):
-            result["weight_basis"] = band["weight_basis"]
-        band_duration=band.get("duration_days",duration)
-        if isinstance(band_duration,list):
-            if selected_duration_days is None:
-                raise ValueError(f"duration selection required within {band_duration}")
-            if selected_duration_days < band_duration[0] or selected_duration_days > band_duration[1]:
-                raise ValueError("selected_duration_days outside source range")
-            duration=selected_duration_days
+
+def _weight_based_dose(e, patient, selected_dose_per_kg, result):
+    w=_weight(e,patient)
+    perkg=e.get("dose_mg_per_kg")
+    if perkg is None:
+        lo,hi=e["dose_mg_per_kg_range"]
+        if selected_dose_per_kg is None:
+            raise ValueError(f"dose selection required within {lo}-{hi} mg/kg")
+        if selected_dose_per_kg<lo or selected_dose_per_kg>hi:
+            raise ValueError("selected_dose_per_kg outside source range")
+        perkg=selected_dose_per_kg
+    dose=_apply_max(positive("dose_mg_per_kg",perkg)*w,e)
+    result.update({"dosing_weight_kg":w,"dose_mg_per_kg":perkg,"dose_mg":dose})
+    return dose
+
+
+def _band_dose(e, patient, doses_per_day, duration, selected_duration_days, result):
+    band=_fixed_band(e,patient)
+    dose=band.get("dose_mg")
+    if dose is None and band.get("dose_mg_per_kg") is not None:
+        w=patient_weight("actual_weight_kg",patient.get("actual_weight_kg"))
+        dose=_apply_max(_num(band["dose_mg_per_kg"],"dose_mg_per_kg")*w,{**e,"max_mg_per_dose":band.get("max_mg_per_dose",e.get("max_mg_per_dose"))})
+        result["dosing_weight_kg"]=w
+        result["dose_mg_per_kg"]=band["dose_mg_per_kg"]
+    doses_per_day=band.get("doses_per_day",doses_per_day)
+    if band.get("weight_basis"):
+        result["weight_basis"] = band["weight_basis"]
+    band_duration=band.get("duration_days",duration)
+    if isinstance(band_duration,list):
+        if selected_duration_days is None:
+            raise ValueError(f"duration selection required within {band_duration}")
+        if selected_duration_days < band_duration[0] or selected_duration_days > band_duration[1]:
+            raise ValueError("selected_duration_days outside source range")
+        duration=selected_duration_days
+    else:
+        duration=band_duration
+    if (band_duration is not None and not isinstance(band_duration, list)
+            and selected_duration_days is not None and selected_duration_days != duration):
+        raise ValueError("Selected duration conflicts with this age and weight band")
+    result["matched_band"]=band
+    if dose is not None: result["dose_mg"]=dose
+    return dose, doses_per_day, duration
+
+
+def _daily_schedule(e, patient, product, result):
+    w=_weight(e,patient)
+    schedule=[]
+    course_doses=0
+    course_ml=0.0
+    for phase in e["schedule"]:
+        perkg=positive("dose_mg_per_kg",phase["dose_mg_per_kg"])
+        phase_dose=_apply_max(perkg*w,{**e,"max_mg_per_dose":phase.get("max_mg_per_dose")})
+        phase_out={**phase,"dose_mg":phase_dose}
+        phase_days=int(positive("phase days",phase.get("days",1)))
+        phase_doses_per_day=int(positive("phase doses_per_day",phase.get("doses_per_day",1)))
+        phase_out["total_phase_doses"]=phase_days*phase_doses_per_day
+        course_doses += phase_out["total_phase_doses"]
+        if product is not None and product.get("concentration_mg_per_ml") is not None:
+            vol=_volume(
+                phase_dose,product["concentration_mg_per_ml"],e,
+                verified_external=product.get("external_concentration_verified") is True
+            )
+            phase_out["volume_per_dose"]=vol
+            drop_out=_drops(phase_dose,vol["exact_ml"],product,e)
+            if drop_out is not None:
+                phase_out["drops_per_dose"]=drop_out
+            elif product.get("form") in {"oral_drops","drops","drop_solution"}:
+                phase_out["drops_status"]="verified_exact_product_drop_factor_required"
+            phase_out["estimated_phase_ml"]=vol["exact_ml"]*phase_out["total_phase_doses"]
+            course_ml += phase_out["estimated_phase_ml"]
+        schedule.append(phase_out)
+    result.update({"dosing_weight_kg":w,"schedule":schedule,"total_doses":course_doses})
+    if product is not None and product.get("concentration_mg_per_ml") is not None:
+        result["estimated_total_course_ml"]=course_ml
+    elif e.get("liquid_capable",False):
+        result["volume_status"]="concentration_required_for_ml"
+
+
+def _fixed_schedule(e, patient, product, result):
+    schedule=[]
+    course_doses=0
+    course_ml=0.0
+    w=None
+    for phase in e["schedule"]:
+        if phase.get("dose_mg") is not None:
+            phase_dose=_apply_max(_num(phase["dose_mg"],"dose_mg"),{**e,"max_mg_per_dose":phase.get("max_mg_per_dose",e.get("max_mg_per_dose"))})
+        elif phase.get("dose_mg_per_kg") is not None:
+            if w is None:
+                w=_weight(e,patient)
+            phase_dose=_apply_max(_num(phase["dose_mg_per_kg"],"dose_mg_per_kg")*w,{**e,"max_mg_per_dose":phase.get("max_mg_per_dose",e.get("max_mg_per_dose"))})
         else:
-            duration=band_duration
-        if (band_duration is not None and not isinstance(band_duration, list)
-                and selected_duration_days is not None and selected_duration_days != duration):
-            raise ValueError("Selected duration conflicts with this age and weight band")
-        result["matched_band"]=band
-        if dose is not None: result["dose_mg"]=dose
-    elif model=="schedule_by_day":
+            raise ValueError("fixed_schedule phase requires dose_mg or dose_mg_per_kg")
+        phase_out={**phase,"dose_mg":phase_dose}
+        phase_doses=int(positive("total_phase_doses",phase.get("total_phase_doses",phase.get("doses",1))))
+        phase_out["total_phase_doses"]=phase_doses
+        course_doses += phase_doses
+        if product is not None and product.get("concentration_mg_per_ml") is not None:
+            vol=_volume(
+                phase_dose,product["concentration_mg_per_ml"],e,
+                verified_external=product.get("external_concentration_verified") is True
+            )
+            phase_out["volume_per_dose"]=vol
+            drop_out=_drops(phase_dose,vol["exact_ml"],product,e)
+            if drop_out is not None:
+                phase_out["drops_per_dose"]=drop_out
+            elif product.get("form") in {"oral_drops","drops","drop_solution"}:
+                phase_out["drops_status"]="verified_exact_product_drop_factor_required"
+            phase_out["estimated_phase_ml"]=vol["exact_ml"]*phase_doses
+            course_ml += phase_out["estimated_phase_ml"]
+        schedule.append(phase_out)
+    result["schedule"]=schedule
+    result["total_doses"]=course_doses
+    if w is not None:
+        result["dosing_weight_kg"]=w
+    if product is not None and product.get("concentration_mg_per_ml") is not None:
+        result["estimated_total_course_ml"]=course_ml
+    elif e.get("liquid_capable",False):
+        result["volume_status"]="concentration_required_for_ml"
+
+
+def _fixed_volume_dose(e, patient, doses_per_day, duration, selected_volume_ml, result):
+    band=_fixed_band(e,patient)
+    if band.get("dose_ml") is not None:
+        volume_ml=_num(band["dose_ml"],"dose_ml")
+    else:
+        lo,hi=band["dose_ml_range"]
+        if selected_volume_ml is None:
+            raise ValueError(f"volume selection required within {lo}-{hi} mL")
+        volume_ml=_num(selected_volume_ml,"selected_volume_ml")
+        if volume_ml<lo or volume_ml>hi:
+            raise ValueError("selected_volume_ml outside source range")
+    doses_per_day=band.get("doses_per_day",doses_per_day)
+    duration=band.get("duration_days",duration)
+    result["matched_band"]=band
+    result["volume_per_dose"]={"exact_ml":volume_ml,"rounded_0_1_ml":_rounded_volume_ml(volume_ml),"concentration_mg_per_ml":None}
+    result["dose_unit"]="mL"
+    return doses_per_day, duration
+
+
+def _dose_volume(e, dose, product, result):
+    if dose is not None and product is not None and product.get("concentration_mg_per_ml") is not None:
+        vol=_volume(
+          dose,product["concentration_mg_per_ml"],e,
+          verified_external=product.get("external_concentration_verified") is True
+        )
+        result["volume_per_dose"]=vol
+        drop_out=_drops(dose,vol["exact_ml"],product,e)
+        if drop_out is not None:
+            result["drops_per_dose"]=drop_out
+        elif product.get("form") in {"oral_drops","drops","drop_solution"}:
+            result["drops_status"]="verified_exact_product_drop_factor_required"
+
+    if dose is not None and product is None and e.get("liquid_capable",False):
+        result["volume_status"]="concentration_required_for_ml"
+
+
+def _check_course_totals(e, patient, dose, doses_per_day, duration, result):
+    if doses_per_day is not None: positive("doses_per_day", doses_per_day)
+    if duration is not None: positive("duration_days", duration)
+    result["doses_per_day"]=doses_per_day
+    result["duration_days"]=duration
+    if dose is not None and doses_per_day and duration:
+        result["total_doses"]=int(doses_per_day*duration)
+        if result.get("volume_per_dose"):
+            result["estimated_total_course_ml"]=result["volume_per_dose"]["exact_ml"]*result["total_doses"]
+
+    daily_limit=e.get("daily_max_mg_per_kg")
+    if dose is not None and daily_limit and doses_per_day:
         w=_weight(e,patient)
-        schedule=[]
-        course_doses=0
-        course_ml=0.0
-        for phase in e["schedule"]:
-            perkg=positive("dose_mg_per_kg",phase["dose_mg_per_kg"])
-            phase_dose=_apply_max(perkg*w,{**e,"max_mg_per_dose":phase.get("max_mg_per_dose")})
-            phase_out={**phase,"dose_mg":phase_dose}
-            phase_days=int(positive("phase days",phase.get("days",1)))
-            phase_doses_per_day=int(positive("phase doses_per_day",phase.get("doses_per_day",1)))
-            phase_out["total_phase_doses"]=phase_days*phase_doses_per_day
-            course_doses += phase_out["total_phase_doses"]
-            if product is not None and product.get("concentration_mg_per_ml") is not None:
-                vol=_volume(
-                    phase_dose,product["concentration_mg_per_ml"],e,
-                    verified_external=product.get("external_concentration_verified") is True
-                )
-                phase_out["volume_per_dose"]=vol
-                drop_out=_drops(phase_dose,vol["exact_ml"],product,e)
-                if drop_out is not None:
-                    phase_out["drops_per_dose"]=drop_out
-                elif product.get("form") in {"oral_drops","drops","drop_solution"}:
-                    phase_out["drops_status"]="verified_exact_product_drop_factor_required"
-                phase_out["estimated_phase_ml"]=vol["exact_ml"]*phase_out["total_phase_doses"]
-                course_ml += phase_out["estimated_phase_ml"]
-            schedule.append(phase_out)
-        result.update({"dosing_weight_kg":w,"schedule":schedule,"total_doses":course_doses})
-        if product is not None and product.get("concentration_mg_per_ml") is not None:
-            result["estimated_total_course_ml"]=course_ml
-        elif e.get("liquid_capable",False):
-            result["volume_status"]="concentration_required_for_ml"
+        if dose*doses_per_day > daily_limit*w + 1e-9:
+            raise ValueError("calculated schedule exceeds source daily mg/kg maximum")
+    if dose is not None and e.get("adult_max_daily_mg") and doses_per_day:
+        if dose*doses_per_day > e["adult_max_daily_mg"] + 1e-9:
+            raise ValueError("calculated schedule exceeds adult/source daily maximum")
+
+
+def _calculate_model(e, patient, product, selected_dose_per_kg, selected_duration_days, selected_volume_ml, result):
+    model=e["dose_model"]
+    dose=None
+    doses_per_day=e.get("doses_per_day")
+    duration = _course_duration(e, selected_duration_days, result)
+    if model=="mg_per_kg_per_dose":
+        dose = _weight_based_dose(e, patient, selected_dose_per_kg, result)
+    elif model in {"fixed_age_band","fixed_weight_band"}:
+        dose, doses_per_day, duration = _band_dose(e, patient, doses_per_day, duration, selected_duration_days, result)
+    elif model=="schedule_by_day":
+        _daily_schedule(e, patient, product, result)
     elif model=="fixed_schedule":
-        schedule=[]
-        course_doses=0
-        course_ml=0.0
-        w=None
-        for phase in e["schedule"]:
-            if phase.get("dose_mg") is not None:
-                phase_dose=_apply_max(_num(phase["dose_mg"],"dose_mg"),{**e,"max_mg_per_dose":phase.get("max_mg_per_dose",e.get("max_mg_per_dose"))})
-            elif phase.get("dose_mg_per_kg") is not None:
-                if w is None:
-                    w=_weight(e,patient)
-                phase_dose=_apply_max(_num(phase["dose_mg_per_kg"],"dose_mg_per_kg")*w,{**e,"max_mg_per_dose":phase.get("max_mg_per_dose",e.get("max_mg_per_dose"))})
-            else:
-                raise ValueError("fixed_schedule phase requires dose_mg or dose_mg_per_kg")
-            phase_out={**phase,"dose_mg":phase_dose}
-            phase_doses=int(positive("total_phase_doses",phase.get("total_phase_doses",phase.get("doses",1))))
-            phase_out["total_phase_doses"]=phase_doses
-            course_doses += phase_doses
-            if product is not None and product.get("concentration_mg_per_ml") is not None:
-                vol=_volume(
-                    phase_dose,product["concentration_mg_per_ml"],e,
-                    verified_external=product.get("external_concentration_verified") is True
-                )
-                phase_out["volume_per_dose"]=vol
-                drop_out=_drops(phase_dose,vol["exact_ml"],product,e)
-                if drop_out is not None:
-                    phase_out["drops_per_dose"]=drop_out
-                elif product.get("form") in {"oral_drops","drops","drop_solution"}:
-                    phase_out["drops_status"]="verified_exact_product_drop_factor_required"
-                phase_out["estimated_phase_ml"]=vol["exact_ml"]*phase_doses
-                course_ml += phase_out["estimated_phase_ml"]
-            schedule.append(phase_out)
-        result["schedule"]=schedule
-        result["total_doses"]=course_doses
-        if w is not None:
-            result["dosing_weight_kg"]=w
-        if product is not None and product.get("concentration_mg_per_ml") is not None:
-            result["estimated_total_course_ml"]=course_ml
-        elif e.get("liquid_capable",False):
-            result["volume_status"]="concentration_required_for_ml"
+        _fixed_schedule(e, patient, product, result)
     elif model=="fixed_dose":
         dose=_apply_max(_num(e["fixed_dose_mg"],"fixed_dose_mg"),e)
         result["dose_mg"]=dose
     elif model=="fixed_volume_band":
-        band=_fixed_band(e,patient)
-        if band.get("dose_ml") is not None:
-            volume_ml=_num(band["dose_ml"],"dose_ml")
-        else:
-            lo,hi=band["dose_ml_range"]
-            if selected_volume_ml is None:
-                raise ValueError(f"volume selection required within {lo}-{hi} mL")
-            volume_ml=_num(selected_volume_ml,"selected_volume_ml")
-            if volume_ml<lo or volume_ml>hi:
-                raise ValueError("selected_volume_ml outside source range")
-        doses_per_day=band.get("doses_per_day",doses_per_day)
-        duration=band.get("duration_days",duration)
-        result["matched_band"]=band
-        result["volume_per_dose"]={"exact_ml":volume_ml,"rounded_0_1_ml":_rounded_volume_ml(volume_ml),"concentration_mg_per_ml":None}
-        result["dose_unit"]="mL"
+        doses_per_day, duration = _fixed_volume_dose(e, patient, doses_per_day, duration, selected_volume_ml, result)
     elif model=="volume_ml_per_kg_course":
         w=patient_weight("actual_weight_kg",patient.get("actual_weight_kg"))
         perkg=positive("volume_ml_per_kg",e["volume_ml_per_kg"])
@@ -420,40 +459,39 @@ def calculate(regimen_id, patient, product=None, selected_dose_per_kg=None, sele
                 result[field]=e[field]
     else:
         raise ValueError("unsupported dose_model")
+    return dose, doses_per_day, duration
 
-    if dose is not None and product is not None and product.get("concentration_mg_per_ml") is not None:
-        vol=_volume(
-          dose,product["concentration_mg_per_ml"],e,
-          verified_external=product.get("external_concentration_verified") is True
-        )
-        result["volume_per_dose"]=vol
-        drop_out=_drops(dose,vol["exact_ml"],product,e)
-        if drop_out is not None:
-            result["drops_per_dose"]=drop_out
-        elif product.get("form") in {"oral_drops","drops","drop_solution"}:
-            result["drops_status"]="verified_exact_product_drop_factor_required"
 
-    if dose is not None and product is None and e.get("liquid_capable",False):
-        result["volume_status"]="concentration_required_for_ml"
-
-    if doses_per_day is not None: positive("doses_per_day", doses_per_day)
-    if duration is not None: positive("duration_days", duration)
-    result["doses_per_day"]=doses_per_day
-    result["duration_days"]=duration
-    if dose is not None and doses_per_day and duration:
-        result["total_doses"]=int(doses_per_day*duration)
-        if result.get("volume_per_dose"):
-            result["estimated_total_course_ml"]=result["volume_per_dose"]["exact_ml"]*result["total_doses"]
-
-    daily_limit=e.get("daily_max_mg_per_kg")
-    if dose is not None and daily_limit and doses_per_day:
-        w=_weight(e,patient)
-        if dose*doses_per_day > daily_limit*w + 1e-9:
-            raise ValueError("calculated schedule exceeds source daily mg/kg maximum")
-    if dose is not None and e.get("adult_max_daily_mg") and doses_per_day:
-        if dose*doses_per_day > e["adult_max_daily_mg"] + 1e-9:
-            raise ValueError("calculated schedule exceeds adult/source daily maximum")
-
+@finite_result
+def calculate(regimen_id, patient, product=None, selected_dose_per_kg=None, selected_duration_days=None, selected_volume_ml=None, registry=None, active_medications=None):
+    registry=registry or load_registry()
+    entry=_entry(registry,regimen_id)
+    outpatient_inputs(patient, product, entry)
+    finite_tree(entry, "regimen")
+    for name, value in (("selected_dose_per_kg", selected_dose_per_kg),
+                        ("selected_duration_days", selected_duration_days),
+                        ("selected_volume_ml", selected_volume_ml)):
+        if value is not None:
+            positive(name, value)
+    safety=preflight(regimen_id,patient,active_medications=active_medications,product=product,registry=registry)
+    if safety["blocked"]:
+        raise MedicationSafetyStop(safety)
+    e = entry
+    _check_age(e,patient)
+    _check_patient_gates(e,patient)
+    _check_organ_function_gates(e,patient)
+    result={
+      "regimen_id":regimen_id,"drug":e["drug"],"diagnosis":e["diagnosis"],"route":e.get("route","PO"),
+      "weight_basis":e.get("weight_basis"),"frequency":e.get("frequency"),
+      "administration":e.get("administration"),"contraindications":e.get("contraindications",[]),
+      "cautions":e.get("cautions",[]),"renal_adjustment":e.get("renal_adjustment"),
+      "hepatic_adjustment":e.get("hepatic_adjustment"),"source":e.get("source"),"source_url":e.get("source_url"),
+      "medication_safety":safety,"prescription_status":safety["prescription_status"],
+      "status":"calculated"
+    }
+    dose, doses_per_day, duration = _calculate_model(e, patient, product, selected_dose_per_kg, selected_duration_days, selected_volume_ml, result)
+    _dose_volume(e, dose, product, result)
+    _check_course_totals(e, patient, dose, doses_per_day, duration, result)
     return result
 
 if __name__=="__main__":
