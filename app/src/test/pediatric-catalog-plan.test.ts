@@ -33,9 +33,9 @@ describe('shared review coverage for the existing catalogue', () => {
     const lines = planLines(group.key, painOnly ? '' : regimen.id, painOnly ? [regimen.id] : [], { [regimen.id]: local });
     expect(lines).toHaveLength(1);
     expect(() => confirmedBatch(lines, values, false, value => value)).toThrow();
-    if (regimen.id === 'ciprofloxacin-aoe-ge1y-intact-tm' && patient.age_months === 12) {
-      expect(() => confirmedBatch(lines, values, true, value => value)).toThrow(/>1 año/);
-      return; // Existing source discrepancy remains an abstention, not a changed age boundary.
+    if (regimen.id === 'ciprofloxacin-aoe-ge1y-intact-tm') {
+      expect(patient.age_months).toBe(13);
+      expect(() => confirmedBatch(lines, { ...values, age_months: '12' }, true, value => value)).toThrow(/>1 año/);
     }
     const request = confirmedBatch(lines, values, true, value => value)[0]!;
     expect(request.body.regimen_id).toBe(regimen.id);

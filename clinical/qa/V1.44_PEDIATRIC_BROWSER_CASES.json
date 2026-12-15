@@ -1,6 +1,6 @@
 {
   "status": "CLINICALLY_PENDING",
-  "source_sha256": "840b5a9fff6b2be00c2ed684a9acc9cf55ea4aff7b2ee8f66884ea5afa683f50",
+  "source_sha256": "2f8cf8b571b478812470a6f774581489295265631133230d9632973c733a946e",
   "oracle": "Registry literals and independent Decimal arithmetic; no calculator imports. Synthetic inputs are not clinical recommendations.",
   "previous_unique_regimens": 16,
   "previous_missing_regimens": [
@@ -588,7 +588,7 @@
       "dose_model": "topical",
       "previous_browser_case": false,
       "source_url": "https://www.medicines.org.uk/emc/product/8847/smpc",
-      "cases": 6
+      "cases": 7
     },
     {
       "regimen_id": "phenazone-lidocaine-aom-pain",
@@ -27929,12 +27929,13 @@
     {
       "regimen_id": "ciprofloxacin-aoe-ge1y-intact-tm",
       "patient": {
-        "age_months": 12,
+        "age_months": 13,
         "actual_weight_kg": 20,
         "allergies": [],
         "active_medications": [],
         "known_renal_impairment": false,
-        "known_hepatic_impairment": false
+        "known_hepatic_impairment": false,
+        "intact_tm_without_wick_confirmed": true
       },
       "id": "ciprofloxacin-aoe-ge1y-intact-tm:nominal",
       "scenario": "nominal",
@@ -27953,14 +27954,15 @@
     {
       "regimen_id": "ciprofloxacin-aoe-ge1y-intact-tm",
       "patient": {
-        "age_months": 12,
+        "age_months": 13,
         "actual_weight_kg": 20,
         "allergies": [
           "ciprofloxacin 2 mg/mL ear drops"
         ],
         "active_medications": [],
         "known_renal_impairment": false,
-        "known_hepatic_impairment": false
+        "known_hepatic_impairment": false,
+        "intact_tm_without_wick_confirmed": true
       },
       "id": "ciprofloxacin-aoe-ge1y-intact-tm:allergy-stop",
       "scenario": "allergy-stop",
@@ -27973,12 +27975,13 @@
     {
       "regimen_id": "ciprofloxacin-aoe-ge1y-intact-tm",
       "patient": {
-        "age_months": 12,
+        "age_months": 13,
         "actual_weight_kg": -1,
         "allergies": [],
         "active_medications": [],
         "known_renal_impairment": false,
-        "known_hepatic_impairment": false
+        "known_hepatic_impairment": false,
+        "intact_tm_without_wick_confirmed": true
       },
       "id": "ciprofloxacin-aoe-ge1y-intact-tm:invalid-numeric",
       "scenario": "invalid-numeric",
@@ -27989,12 +27992,13 @@
     {
       "regimen_id": "ciprofloxacin-aoe-ge1y-intact-tm",
       "patient": {
-        "age_months": 12,
+        "age_months": 13,
         "actual_weight_kg": 20,
         "allergies": null,
         "active_medications": null,
         "known_renal_impairment": false,
-        "known_hepatic_impairment": false
+        "known_hepatic_impairment": false,
+        "intact_tm_without_wick_confirmed": true
       },
       "id": "ciprofloxacin-aoe-ge1y-intact-tm:context-alerts",
       "scenario": "context-alerts",
@@ -28021,21 +28025,14 @@
         "allergies": [],
         "active_medications": [],
         "known_renal_impairment": false,
-        "known_hepatic_impairment": false
+        "known_hepatic_impairment": false,
+        "intact_tm_without_wick_confirmed": true
       },
       "id": "ciprofloxacin-aoe-ge1y-intact-tm:min_age_months-at",
       "scenario": "min_age_months-at",
-      "expect_rejection": false,
+      "expect_rejection": true,
       "expect_alerts": [],
-      "local_error": false,
-      "expect": {
-        "route": "otic",
-        "weight_basis": "topical",
-        "duration_days": 7,
-        "doses_per_day": 2,
-        "instructions": "Instil one 0.25 mL single-dose ampoule into the affected ear twice daily for 7 days. Warm ampoule in the hand; keep affected ear upward about 5 minutes after instillation.",
-        "volume_per_administration_ml": 0.25
-      }
+      "local_error": false
     },
     {
       "regimen_id": "ciprofloxacin-aoe-ge1y-intact-tm",
@@ -28045,12 +28042,32 @@
         "allergies": [],
         "active_medications": [],
         "known_renal_impairment": false,
-        "known_hepatic_impairment": false
+        "known_hepatic_impairment": false,
+        "intact_tm_without_wick_confirmed": true
       },
       "id": "ciprofloxacin-aoe-ge1y-intact-tm:min_age_months-outside",
       "scenario": "min_age_months-outside",
       "expect_rejection": true,
       "expect_alerts": [],
+      "local_error": false
+    },
+    {
+      "regimen_id": "ciprofloxacin-aoe-ge1y-intact-tm",
+      "patient": {
+        "age_months": 13,
+        "actual_weight_kg": 20,
+        "allergies": [],
+        "active_medications": [],
+        "known_renal_impairment": false,
+        "known_hepatic_impairment": false,
+        "intact_tm_without_wick_confirmed": false
+      },
+      "id": "ciprofloxacin-aoe-ge1y-intact-tm:required-0",
+      "scenario": "required-0",
+      "expect_rejection": true,
+      "expect_alerts": [
+        "REQUIRED_CLINICAL_CRITERION_NOT_MET"
+      ],
       "local_error": false
     },
     {

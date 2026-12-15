@@ -3390,10 +3390,19 @@
       ],
       "cautions": [
         "this product indication specifies intact tympanic membrane",
-        "verify exact product and diagnosis"
+        "verify exact product and diagnosis",
+        "At exactly 12 months review the product. Section 4.1 states older than 1 year, but section 4.2 includes 1 year. The calculator does not resolve this discrepancy automatically."
       ],
-      "source": "Cetraxal 2 mg/mL SmPC",
-      "source_url": "https://www.medicines.org.uk/emc/product/8847/smpc"
+      "source": "Cetraxal 2 mg/mL SmPC 8847, sections 4.1, 4.2 and 4.4. Standard dose without an ear wick.",
+      "source_url": "https://www.medicines.org.uk/emc/product/8847/smpc",
+      "min_age_months_exclusive": 12,
+      "required_patient_flags": [
+        {
+          "field": "intact_tm_without_wick_confirmed",
+          "equals": true,
+          "message": "Confirm an intact tympanic membrane and absence of an ear wick. With a wick, the product requires a different first dose. Review separately."
+        }
+      ]
     },
     {
       "id": "phenazone-lidocaine-aom-pain",

@@ -29,6 +29,7 @@ const separateAntipyretics = 'Paracetamol e ibuprofeno figuran como opciones alt
 const antipyreticsSource = 'https://www.nice.org.uk/guidance/ng143/chapter/Recommendations#antipyretic-interventions';
 const knownHistoryLabel = { allergies: 'Alergias', active_medications: 'Medicación actual' };
 const answerLabel: Answers = {
+  intact_tm_without_wick_confirmed: '¿Se ha confirmado que el tímpano está íntegro y que no hay mecha ótica?',
   ibuprofen_age_weight_product_checked: '¿Se han verificado edad, peso y producto para el ibuprofeno?',
   uncomplicated_lower_uti_confirmed: '¿Se ha confirmado una cistitis no complicada?',
   nice_uncomplicated_cap_age_confirmed: '¿Coinciden la edad corregida y los criterios de neumonía no grave?',

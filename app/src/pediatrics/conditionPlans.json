@@ -1,5 +1,5 @@
 {
-  "source_revision": "eb778b85b10b56cd162f7b44168583eef572a2c480085f0ae63c6fb0cde9087f",
+  "source_revision": "81e921ccddf2afbbe69bc5c3e23e4a6dfce5e52a0180be3d205b3726b5995761",
   "clinical_status": "CLINICALLY_PENDING",
   "runtime_allowed": false,
   "plans": [
@@ -60,7 +60,8 @@
       "care": [
         "Mantener el oído seco y comprobar el estado de la membrana timpánica.",
         "Evitar instrumentación y revisar la técnica de aplicación de gotas.",
-        "Reevaluar dolor progresivo, extensión periauricular o síntomas sistémicos."
+        "Reevaluar dolor progresivo, extensión periauricular o síntomas sistémicos.",
+        "Cetraxal 2 mg/mL en monodosis de 0,25 mL requiere tímpano íntegro. A los 12 meses exactos revisar la discrepancia entre indicación y posología. Si hay mecha ótica, cotejar la primera dosis específica antes de continuar."
       ],
       "pain": true,
       "sources": [

@@ -28,6 +28,12 @@ const labels: Record<string, string> = {
   volume_per_dose: 'Volumen por toma', exact_ml: 'Volumen exacto (mL)', rounded_0_1_ml: 'Volumen redondeado (mL)',
   concentration_mg_per_ml: 'Concentración (mg/mL)', estimated_total_course_ml: 'Volumen total del curso (mL)',
   renal_adjustment: 'Función renal', hepatic_adjustment: 'Función hepática', source: 'Fuente', source_url: 'Enlace de la fuente',
+  instructions: 'Instrucciones', drops_per_dose: 'Gotas por toma', doses_per_day_range: 'Intervalo de tomas por día',
+  volume_per_administration_ml: 'Volumen por aplicación (mL)', applications_per_day: 'Aplicaciones por día',
+  sachets_per_day: 'Sobres al día', sachet_schedule: 'Pauta de sobres por día', day: 'Día', sachets: 'Sobres',
+  total_rehydration_ml: 'Volumen total de rehidratación (mL)', administration_hours: 'Duración (horas)',
+  target_ml_per_hour: 'Volumen por hora (mL/h)', min_age_months_exclusive: 'Edad que debe superarse (meses)',
+  oral_course_reconciliation_required: 'Es necesario descontar el tratamiento IV y confirmar las tomas orales pendientes',
   bands: 'Bandas de edad/peso y pauta', schedule: 'Pauta por fases', topical_instructions: 'Instrucciones tópicas',
   device: 'Dispositivo', puffs: 'Inhalaciones (puffs)', matched_band: 'Banda aplicable', dosing_instructions: 'Instrucciones',
   required_patient_flags: 'Criterios clínicos necesarios', excluded_patient_flags: 'Exclusiones clínicas',
@@ -41,9 +47,7 @@ const omitted = new Set(['id', 'drug_id', 'drug', 'diagnosis', 'dose_model', 'li
 
 const familyLabels: Record<string, string> = {
   mode: 'Tipo de ajuste', minimum_egfr: 'Filtrado renal mínimo (mL/min)', message: 'Condición de la ficha',
-  detail: 'Nota de la fuente', block_if_severe: 'Bloqueo si el deterioro es grave', instructions: 'Instrucciones',
-  drops_per_dose: 'Gotas por toma', doses_per_day_range: 'Intervalo de tomas por día',
-  volume_per_administration_ml: 'Volumen por aplicación (mL)', applications_per_day: 'Aplicaciones por día',
+  detail: 'Nota de la fuente', block_if_severe: 'Bloqueo si el deterioro es grave',
   repeat_after_days: 'Repetición después de (días)', min_weight_kg: 'Peso inferior excluido (kg)',
   min_weight_kg_inclusive: 'Peso mínimo incluido (kg)', max_weight_kg: 'Peso máximo (kg)',
   mg_per_drop: 'Cantidad por gota (mg)', drops_per_ml: 'Gotas por mL', exact_product_name: 'Nombre del producto exacto',
@@ -143,7 +147,9 @@ function RegimenPicker({ drug, onPick, onDrug }: { drug: string; onPick: (id: st
 const summaryKeys = ['puffs', 'dose_mg', 'volume_per_dose', 'dosing_weight_kg', 'weight_basis', 'concentration_mg_per_ml',
   'route', 'frequency', 'doses_per_day', 'total_doses', 'duration_days', 'max_mg_per_dose', 'adult_max_daily_mg',
   'daily_max_mg_per_kg', 'estimated_total_course_ml', 'device', 'schedule', 'topical_instructions', 'dosing_instructions',
-  'administration'];
+  'instructions', 'drops_per_dose', 'volume_per_administration_ml', 'doses_per_day_range', 'applications_per_day',
+  'sachets_per_day', 'sachet_schedule', 'total_rehydration_ml', 'administration_hours', 'target_ml_per_hour',
+  'oral_course_reconciliation_required', 'administration'];
 const isEmpty = (v: Value | undefined) => v == null || (Array.isArray(v) && v.length === 0);
 
 function ResultSummary({ result, regimen, maximumIfNeeded = false, family, print }: PlanSummaryProps) {
@@ -165,7 +171,7 @@ function ResultSummary({ result, regimen, maximumIfNeeded = false, family, print
   }
   if (!['actual', 'ideal', 'adjusted'].includes(String(merged.weight_basis))) delete merged.weight_basis;
   if (typeof merged.route === 'string' && routeWords[merged.route]) merged.route = ui(routeWords[merged.route]!);
-  if (!family) for (const key of ['frequency', 'administration'] as const)
+  if (!family) for (const key of ['frequency', 'administration', 'instructions'] as const)
     if (typeof merged[key] === 'string') merged[key] = text.text(merged[key]);
   const primary = summaryKeys.filter((key) => !isEmpty(merged[key]));
   const detail = Object.entries(result).filter(([key]) => flattened.has(key) || !primary.includes(key));

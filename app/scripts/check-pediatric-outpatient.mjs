@@ -114,6 +114,42 @@ try {
   await calculate(); await page.getByRole('alert').filter({ hasText: 'no matching' }).waitFor();
   assert.equal(await result().count(), 0);
   console.log('PASS real API: unresolved 40 kg rizatriptan boundary remains blocked');
+  const field = key => page.locator(`form#pediatric-input [data-field="${key}"]`);
+  const checkedResult = async () => {
+    const [reply] = await Promise.all([
+      page.waitForResponse(r => isCalculation(r.url()) && r.request().method() === 'POST'),
+      calculate(),
+    ]);
+    assert.equal(reply.status(), 200);
+    await result().waitFor();
+    return reply.json();
+  };
+  await choose('clarithromycin-cap-penicillin-allergy');
+  await field('age_months').fill('60');
+  await field('actual_weight_kg').fill('20');
+  await field('cap_outpatient_criteria_met').check();
+  assert.equal((await checkedResult()).blocked, true);
+  await field('nice_uncomplicated_cap_age_confirmed').check();
+  const cap = (await checkedResult()).result;
+  assert.deepEqual([cap.dose_mg, cap.doses_per_day, cap.duration_days, cap.total_doses], [187.5, 2, 3, 6]);
+  assert.match(await result().innerText(), /187,5/);
+  console.log('PASS clinical criteria and the three-day alternative in eligible non-severe pneumonia');
+  await choose('clindamycin-mrsa-skin');
+  await field('age_months').fill('120');
+  await field('actual_weight_kg').fill('20');
+  const skin = (await checkedResult()).result;
+  assert.deepEqual([skin.dose_mg, skin.doses_per_day, skin.duration_days, skin.total_doses], [200, 3, 5, 15]);
+  console.log('PASS oral clindamycin dose, frequency and total');
+  await choose('ciprofloxacin-aoe-ge1y-intact-tm');
+  await field('age_months').fill('12');
+  await field('intact_tm_without_wick_confirmed').check();
+  assert.equal((await checkedResult()).blocked, true);
+  assert.equal(await page.getByRole('button', { name: 'Exportar JSON', exact: true }).count(), 0);
+  await field('age_months').fill('13');
+  const ear = (await checkedResult()).result;
+  assert.deepEqual([ear.volume_per_administration_ml, ear.doses_per_day, ear.duration_days], [0.25, 2, 7]);
+  assert.match(await result().innerText(), /una ampolla monodosis de 0,25 mL/);
+  console.log('PASS otic ampoule age boundary and visible product instructions');
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

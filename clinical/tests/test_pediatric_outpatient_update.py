@@ -110,6 +110,15 @@ class PediatricOutpatientUpdate(unittest.TestCase):
                 calculate(name, dict(age_months=120, actual_weight_kg=35, active_medications=[drug], **flag))
             self.assertTrue(any(a["code"].startswith("DRUG_INTERACTION:") for a in caught.exception.alert_result["alerts"]))
 
+    def test_otitis_externa_standard_ampoule_requires_age_and_intact_tm_without_wick(self):
+        name = "ciprofloxacin-aoe-ge1y-intact-tm"
+        for age, flag in [(11, True), (12, True), (13, False), (13, None)]:
+            with self.assertRaises(MedicationSafetyStop):
+                calc(name, age, 10, intact_tm_without_wick_confirmed=flag)
+        result = calc(name, 13, 10, intact_tm_without_wick_confirmed=True)
+        self.assertEqual((result["volume_per_administration_ml"], result["doses_per_day"], result["duration_days"]),
+                         (0.25, 2, 7))
+
     def test_synchronised_condition_plans(self):
         plans = json.loads((ROOT.parent / "app/src/pediatrics/conditionPlans.json").read_text(encoding="utf-8"))
         self.assertEqual(plans["source_revision"], build_catalog()["source_revision"])

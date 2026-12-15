@@ -4357,7 +4357,7 @@
         "finding_id": "PED-AMB-20261214",
         "scope": "89 regimen IDs screened. Focused primary-source checks and selected product labels only. No blanket product, translation or clinical release verification.",
         "status": "candidate_pending_clinical_review",
-        "changes_in_regimen_records": 38,
+        "changes_in_regimen_records": 39,
         "human_review_required": true,
         "runtime_allowed": false
       }
