@@ -1,3 +1,4 @@
+import {compareSample} from './guidePotassium';
 import {additionalCoverage,regimens} from './guideRegimens';
 import type {Selection} from './guideInterventions';
 import {getCanonicalGuide} from '../clinical-guides/canonical';
@@ -126,6 +127,22 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
     }
     for(const caseText of ['K+ 6.8 mmol/L','Potasio 3,2','Potasio 3,2 mmol/L. Potasio actual 6,8 mmol/L.'])
       expectHeld(buildGuideCase(key,'hypo-oral',oral,{...adult,caseText},sample,{option:'oral-mild',confirmed:true}));
+  });
+  it.each(['K⁺','K＋','K +','K\u00a0⁺','K+','K'])('coteja %s sin perder el literal ni la procedencia',label=>{
+    const key='potassium-emergencies';
+    const answers=confirm(guideBranches(key).find(b=>b.id==='hypo-oral')!.checks);
+    const sample={value:'3,2',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
+    const selection={option:'oral-mild',confirmed:true};
+    const first={document:'Analítica',text:'K+ 3,2 mmol/L'};
+    const literal=label+' 6,8 mmol/L';
+    const second={document:'Historia',text:'Control: '+literal+'.'};
+    const build=(reviewLiterals:typeof first[])=>buildGuideCase(key,'hypo-oral',answers,{...adult,reviewLiterals},sample,selection);
+    expectHeld(build([first,second]));
+    expectHeld(build([second,first]));
+    expectHeld(build([{...second,text:label+' 3,2'}]));
+    expect(compareSample([second],sample)).toEqual([{document:second.document,literal,discrepancy:true}]);
+    expect(build([{...second,text:label+' 3.2 mmol/L'}]).missing).toEqual([]);
+    expect(compareSample([{...second,text:'CK⁺ 99 U/L'}],sample)).toEqual([]);
   });
   it('separa reposición y redistribución, sin arrastrar comprobaciones ni medicación',()=>{
     const key='potassium-emergencies';

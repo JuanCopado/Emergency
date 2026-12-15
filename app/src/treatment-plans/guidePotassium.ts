@@ -6,7 +6,7 @@ export type Sample = {value:string;unit:string;lower:string;upper:string;origin?
 export function compareSample(history:{text:string;document:string}[],sample:Sample){
   const found=[];
   for(const {text,document} of history){
-    const pattern=/(?:^|[^\p{L}\d])((?:potasio|potássio|potassium|k\+?)(?:\s+(?:sérico|plasmático|actual|atual|current|de|es|hoy|serum)){0,3}\s*[:=]?\s*([0-9]+(?:[.,][0-9]+)?)\s*(mmol\s*\/\s*l|meq\s*\/\s*l)?)(?![\p{L}\d])/giu;
+    const pattern=/(?:^|[^\p{L}\d])((?:potasio|potássio|potassium|k(?:[\p{Zs}\t]*[+⁺＋])?)(?:\s+(?:sérico|plasmático|actual|atual|current|de|es|hoy|serum)){0,3}\s*[:=]?\s*([0-9]+(?:[.,][0-9]+)?)\s*(mmol\s*\/\s*l|meq\s*\/\s*l)?)(?![\p{L}\d])/giu;
     for(const m of text.matchAll(pattern)){
       const value=Number(m[2]!.replace(',','.'));
       const unit=m[3]?.replace(/\s/g,'').toLowerCase();
