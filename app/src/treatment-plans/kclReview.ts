@@ -37,6 +37,7 @@ export function checkKclReview(s:Selection){
 }
 export const peripheralFields=[
   ['kAmount','Cantidad propuesta de potasio (mmol)'],
+  ['kDiluent','Volumen de diluyente retenido antes de añadir KCl (mL)'],
   ['kVolume','Volumen final tras dilución (mL)'],
   ['kConcentration','Concentración final (mmol/L)'],
   ['kRate','Ritmo de potasio (mmol/h)'],
@@ -48,14 +49,17 @@ export const peripheralFields=[
 export function checkPeripheralKcl(s:Selection){
   const product=checkKclReview(s);
   if(product.issue||!product.product?.source)return {issue:product.issue};
-  const [amount,volume,concentration,rate,total]=peripheralFields.map(([field])=>{
+  const [amount,diluent,volume,concentration,rate,total]=peripheralFields.map(([field])=>{
     const text=s[field]??'';
     return /^\d{1,4}(?:[.,]\d{1,2})?$/u.test(text)?Number(text.replace(',','.')):NaN;
-  }) as [number,number,number,number,number];
-  if(![amount,volume,concentration,rate,total].every(n=>n>0))
-    return {issue:'Transcribir cinco cantidades positivas sin unidades añadidas y con hasta dos decimales. No se calcula la dosis.'};
+  }) as [number,number,number,number,number,number];
+  if(![amount,diluent,volume,concentration,rate,total].every(n=>n>0))
+    return {issue:'Transcribir seis cantidades positivas sin unidades añadidas y con hasta dos decimales. No se calcula la dosis.'};
   // Compare integer hundredths exactly, without generating a dose or an infusion setting.
   const scaled=(n:number)=>Math.round(100*n);
+  // Both reviewed concentrates contain 2 mEq of K+ per mL. Check the actual retained diluent, not the bag label.
+  if(2*(scaled(volume)-scaled(diluent))!==scaled(amount))
+    return {issue:'No concuerdan el diluyente, la dosis de KCl 2 mEq/mL y el volumen final. Verificar con farmacia.'};
   if(scaled(amount)*100000!==scaled(volume)*scaled(concentration))
     return {issue:'No concuerdan la cantidad, el volumen final y la concentración transcritos.'};
   if(amount>total||total>150)return {issue:'Revisar suma de aportes. El total debe incluir esta reposición y no superar 150 mmol/día en esta propuesta.'};

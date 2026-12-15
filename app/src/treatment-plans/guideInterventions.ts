@@ -10,7 +10,7 @@ export type Choice={
   source?:string;
   line?:Omit<TreatmentLine,'id'|'sources'>;
 };
-export type Selection={moderate?:boolean;listeria?:boolean;ampBase?:string;ampDaily?:string;ampCount?:string;resistance?:boolean;kVolume?:string;kAmount?:string;kConcentration?:string;kRate?:string;kDaily?:string;adjunct?:string;regimen?:string;reviewedRegimen?:string;prophylaxis?:boolean;kclProduct?:string;kclRenal?:string;kclDiuresis?:string;kclReviewedProduct?:string;braunReview?:string;focus?:string;focusConfirmed?:boolean;option?:string;confirmed?:boolean;pleuralConfirmation?:string;side?:string;site?:string;device?:string;considered?:Record<string,string>};
+export type Selection={moderate?:boolean;listeria?:boolean;ampBase?:string;ampDaily?:string;ampCount?:string;resistance?:boolean;kDiluent?:string;kVolume?:string;kAmount?:string;kConcentration?:string;kRate?:string;kDaily?:string;adjunct?:string;regimen?:string;reviewedRegimen?:string;prophylaxis?:boolean;kclProduct?:string;kclRenal?:string;kclDiuresis?:string;kclReviewedProduct?:string;braunReview?:string;focus?:string;focusConfirmed?:boolean;option?:string;confirmed?:boolean;pleuralConfirmation?:string;side?:string;site?:string;device?:string;considered?:Record<string,string>};
 
 const bridge:Choice={
   id:'volume',label:'Expansión limitada como puente',source:'9525d2f8dec99e',
@@ -48,7 +48,7 @@ const options:Record<string,Choice[]>={
   'hyper-severe':[
     {id:'shift',label:'Insulina y glucosa · perfusión hospitalaria',
       confirm:'He verificado glucemia previa, concentración y volumen de glucosa, acceso, doble control de insulina y vigilancia de hipoglucemia.',
-      detail:'Si glucemia previa inferior a 7 mmol/L, revisar la segunda fase UKKA de glucosa al 10 % a 50 mL/h durante 5 h. No se activa automáticamente. Valorar salbutamol nebulizado solo como complemento.',
+      detail:'Si glucemia previa inferior a 7 mmol/L (<126 mg/dL), revisar la segunda fase profiláctica UKKA de glucosa al 10 % a 50 mL/h durante 5 h. No se activa automáticamente. Valorar salbutamol nebulizado solo como complemento, sin selección automática.',
       line:{name:'Insulina soluble con glucosa',dose:'10 unidades de insulina soluble y 25 g de glucosa',route:'IV',
         timing:'Perfusión hospitalaria en 15–30 minutos. Sin repetición automática.',
         administration:'Verificar una sola presentación equivalente de glucosa, 250 mL al 10 %, 125 mL al 20 % o 50 mL al 50 %. Comprobar acceso y preparación local. No trasladar aquí el tiempo de inyección del apéndice 4b.',
@@ -68,19 +68,19 @@ const options:Record<string,Choice[]>={
   ],
   'hypo-iv':[
     {id:'pump',label:'Reposición hospitalaria con bomba',confirm:renal,
-      detail:'Solución diluida lista para usar sin glucosa si es posible. Por vía periférica no superar 40 mmol/L. Velocidad habitual monitorizada de 10 mmol/h. Comprobar cantidad total en mmol, concentración final, vía y bomba. La concentración no determina la dosis. No generar volumen ni velocidad en mL/h.'},
+      detail:'Solución diluida lista para usar sin glucosa si es posible. Por vía periférica no superar 40 mmol/L. Velocidad habitual monitorizada de 10 mmol/h. Techo general de 20 mmol/h con bomba, sujeto al límite inferior de cada ficha. Esta simulación solo admite hasta 10 mmol/h. Comprobar cantidad total en mmol, concentración final, vía y bomba. La concentración no determina la dosis. No generar volumen ni velocidad en mL/h.'},
   ],
   'organ-injury':[
     {id:'general',label:'Sin síndrome con objetivo propio',
       confirm:'He descartado gestación, ictus y cuadros con objetivo o ventana específicos. He fijado límites de perfusión.',
       detail:'Limitar el descenso de PAS al 25 % en la primera hora. Solo si permanece estable, objetivo inferior a 160/100 mmHg en las siguientes 2–6 horas. No aplicar el porcentaje a la PAM.'},
     {id:'aorta',label:'Síndrome aórtico agudo',confirm:'He confirmado el circuito aórtico y revisado la seguridad del betabloqueo.',
-      detail:'Controlar primero el impulso aórtico con el equipo experto. Valorar esmolol o labetalol si son seguros. Solo después valorar vasodilatación adicional y activar cirugía según anatomía.'},
+      detail:'Controlar primero el impulso aórtico con el equipo experto. En disección y con perfusión preservada, contrastar objetivos de PAS <120 mmHg y FC <60 lpm (ESC, emergencias hipertensivas). Reducción inmediata de PAS, en ≤20 min según la guía brasileña de 2020. No generalizar a otros síndromes ni atribuir estos plazos a AHA/ACC. Valorar esmolol o labetalol si son seguros. Solo después valorar vasodilatación adicional y activar cirugía según anatomía.'},
     {id:'pulmonary',label:'Edema pulmonar hipertensivo o isquemia coronaria seleccionada',
       confirm:'He descartado hipotensión, dependencia de precarga, infarto de ventrículo derecho, estenosis crítica e inhibidores recientes de PDE5.',
-      detail:'Valorar nitrato IV titulable según protocolo. Monitorizar presión, síntomas, perfusión y respuesta respiratoria. Suspender ante hipotensión.'},
+      detail:'En edema pulmonar cardiogénico hipertensivo, objetivo de PAS <140 mmHg si la perfusión lo permite. Evitar betabloqueantes en edema pulmonar agudo. Valorar nitrato IV diluido titulable según protocolo. Contraindicado con inhibidores de PDE5. Monitorizar presión, síntomas, perfusión y respuesta respiratoria. Suspender ante hipotensión.'},
     {id:'neuro',label:'Objetivo neurológico específico',confirm:'He confirmado diagnóstico neurológico, reperfusión prevista, objetivo y límites propios del circuito.',
-      detail:'Acordar agente titulable y objetivo con neurología. Reevaluar exploración y perfusión antes de cada ajuste. No sustituir nicardipino por nimodipino.'},
+      detail:'Diferenciar hemorragia intracerebral, ictus isquémico y encefalopatía. Acordar agente titulable y objetivo con neurología o neurocríticos. Evitar nitroprusiato en hemorragia intracerebral por riesgo de elevar la presión intracraneal. Reevaluar exploración y perfusión antes de cada ajuste. No sustituir nicardipino por nimodipino.'},
   ],
   'no-injury':[{id:'follow',label:'Seguimiento tras reevaluación',confirm:'He verificado estabilidad, ausencia de lesión aguda y acceso a seguimiento.',
     detail:'Revisar tratamiento oral y adherencia. Acordar control de PA y reevaluación. Indicar retorno urgente por dolor torácico, disnea o síntomas neurológicos.'}],

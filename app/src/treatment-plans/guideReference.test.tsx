@@ -36,6 +36,11 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     render(<MemoryRouter><GuidePlans episode={clear} requested="cns-infection"/></MemoryRouter>);
     const ref=screen.getByTestId('reference-plan-document');
     expect(ref.querySelector('[data-product-references]')).toBeNull();
+    const comparison=ref.querySelector('[data-cns-comparison]');
+    expect(comparison).toHaveTextContent('ampicilina 2 g IV cada 4 horas');
+    expect(comparison).toHaveTextContent('15–20 mg/kg IV cada 8–12 h');
+    expect(comparison).toHaveTextContent('ClCr 20–49 mL/min');
+    expect(comparison?.querySelector('input,select,button')).toBeNull();
     expect(ref.querySelector('[data-option-ref="renal"]')).toHaveTextContent('España · AEMPS');
     for(const id of ['bacterial-lp','bacterial-defer']){
       const branch=ref.querySelector('[data-alternative="'+id+'"]');
@@ -68,6 +73,16 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
       expect(branch).toHaveTextContent('sin retrasar la evaluación ni el tratamiento agudo');
     }
     expect(ref.querySelector('[data-alternative="hsv"]')).not.toHaveTextContent(/auditivas|audiológica|implante coclear|cita con lugar y hora|4 semanas siguientes al alta|Listeria/);
+  });
+  it.each([
+    ['potassium-emergencies','hypo-oral','40–96 mEq/día','ClCr <30 mL/min','oliguria <500 mL/día'],
+    ['hypertensive-emergencies','organ-injury','PAS <120 mmHg','FC <60 lpm','PAS <140 mmHg','Evitar nitroprusiato','AEMPS 55332'],
+    ['upper-gi-bleeding','peptic','40–80 mg cada 12 h durante 72 h','máximo de ficha 20 mg','4 mg/h durante 71,5 h'],
+  ] as const)('%s · comparadores sin episodio',async(id,branch,...terms)=>{
+    await i18n.changeLanguage('es');
+    render(<MemoryRouter><GuidePlans episode={clear} requested={id}/></MemoryRouter>);
+    const card=screen.getByTestId('reference-plan-document').querySelector('[data-alternative="'+branch+'"]');
+    for(const term of terms)expect(card).toHaveTextContent(term);
   });
   it('C1 · distingue las dos contraindicaciones de la ficha 62637',async()=>{
     await i18n.changeLanguage('es');

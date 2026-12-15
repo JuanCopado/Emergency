@@ -318,7 +318,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     const sample={value:b.id==='hypo-iv'?'2,4':k,unit:'mmol/L',lower:'3,5',upper:'5,1',origin:'lab',date:'2026-12-13',time:'15:10'};
     return buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,allergies,meds,values:{...adult.values,age,weight,crcl:cl}},sample,{
       option:p.option,confirmed:true,regimen:p.id,reviewedRegimen:p.id,
-      kVolume:'500',kAmount:'20',kRate:'10',kDaily:'60',kConcentration:'40',kclProduct:p.product,kclReviewedProduct:p.product,kclRenal:'clear',kclDiuresis:'verified',braunReview:'excluded',
+      kDiluent:'490',kVolume:'500',kAmount:'20',kRate:'10',kDaily:'60',kConcentration:'40',kclProduct:p.product,kclReviewedProduct:p.product,kclRenal:'clear',kclDiuresis:'verified',braunReview:'excluded',
       ...(b.key==='tension-pneumothorax'?{side:'derecho',site:'Intercostal lateral',
         device:b.id==='open'?'Equipo de toracostomía abierta y tubo de drenaje':'Catéter de descompresión',
         pleuralConfirmation:b.id+'|derecho|Intercostal lateral|'+(b.id==='open'?'Equipo de toracostomía abierta y tubo de drenaje':'Catéter de descompresión')}:{}),
@@ -379,12 +379,14 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   });
   it.each(['braun-peripheral','meinsol-peripheral'])('%s · no calcular ni permitir valores incoherentes',pid=>{
     const row=cases.find(c=>c.id===pid)!;
-    for(const invalid of [{kVolume:'499'},{kVolume:'0'},{kRate:'10,01'},{kRate:'1e1'},{kAmount:'0'},{kDaily:'19'},{kDaily:'151'},{kConcentration:'40.1'},{kRate:''},{kAmount:'10 mg'}])
+    for(const invalid of [{kDiluent:''},{kDiluent:'500'},{kDiluent:'489,99'},{kDiluent:'490 mL'},{kDiluent:'0'},{kVolume:'499'},{kVolume:'0'},{kRate:'10,01'},{kRate:'1e1'},{kAmount:'0'},{kDaily:'19'},{kDaily:'151'},{kConcentration:'40.1'},{kRate:''},{kAmount:'10 mg'}])
       expectHeld(simulate(row,invalid));
+    expect(simulate(row,{kDiluent:'245',kAmount:'10',kVolume:'250'}).missing).toEqual([]);
+    expectHeld(simulate(row,{kDiluent:'490',kAmount:'10',kVolume:'250'}));
     expect(JSON.stringify(simulate(row,{kRate:'7,5'}).actions)).toContain('(mmol/h) = 7,5');
   });
-  it('K de 6,0 a 6,4 exige revisión adicional y no acepta el complemento de la rama grave',()=>{
-    const row=cases.find(c=>c.id==='shift-chloride')!;
+  it.each(['shift-chloride','shift-gluconate'])('%s · K de 6,0 a 6,4 exige revisión adicional y no acepta el complemento de la rama grave',pid=>{
+    const row=cases.find(c=>c.id===pid)!;
     for(const k of ['6','6,4']){
       expectHeld(simulate(row,{},'70','85',k));
       expect(simulate(row,{moderate:true},'70','85',k).lines).toHaveLength(2);

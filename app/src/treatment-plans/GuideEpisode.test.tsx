@@ -648,6 +648,7 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
       fireEvent.change(picker,{target:{value:pid}});
     }
     if(profile.product&&option){
+      change('Volumen de diluyente retenido antes de añadir KCl (mL)','490');
       change('Volumen final tras dilución (mL)','500');
       change('Cantidad propuesta de potasio (mmol)','20');
       change('Concentración final (mmol/L)','40');
@@ -701,18 +702,37 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
         expect(doc).toContain('12 g/día');
         expect(doc).toContain('3 dosis al día');
         expect(doc).toContain('Cobertura adicional de neumococo resistente');
+        expect(doc).toContain('OMS 2025 A.2.3');
+        expect(doc).not.toContain('ampicilina 2 g IV cada 4 horas');
+        expect(doc).not.toContain('15–20 mg/kg IV cada 8–12 h');
       }
+      if(profile.product)expect(doc).toContain('Volumen de diluyente retenido antes de añadir KCl (mL) = 490');
       if(profile.product)expect(doc).toContain('Volumen final tras dilución (mL) = 500');
       if(pid.startsWith('ppi-')||pid==='eso-continuous'){
         expect(doc).not.toContain('40 mg oral una vez al día');
         if(pid.startsWith('ppi-'))expect(doc).not.toContain('8 mg/h');
       }
-      if(pid==='echo-drain')expect(doc).toContain('síndrome de descompresión pericárdica');
+      if(pid==='echo-drain'){
+        for(const term of ['síndrome de descompresión pericárdica','>6 puntos','<500 mL','450 mL','detener la evacuación','ecocardiografía urgente','inferior a 30 mL/24 h'])
+          expect(doc).toContain(term);
+      }
+      if(pid.startsWith('ppi-')){
+        expect(doc).toContain('primeras 72 horas');
+        expect(doc).not.toContain('80 mg cada 12 h');
+      }
+      if(profile.product)expect(doc).toContain('detener de inmediato la perfusión de potasio');
       if(branch.id==='variceal')expect(doc).toContain('hasta 7 días');
       if(pid.startsWith('glypressin-'))expect(doc).toContain('dosis posteriores a 1 mg');
       if(pid.startsWith('shift-'))expect(doc).toContain('Salbutamol');
       if(profile.line)expect(doc).toContain(profile.line.dose);
       if(branch.id==='variceal')expect(doc).toContain('Profilaxis antibiótica · Baveno VII');
+    }
+    if(profile.product){
+      change('Volumen de diluyente retenido antes de añadir KCl (mL)','500');
+      expect(ui.getByLabelText(profile.check)).not.toBeChecked();
+      expect(episodePlanDocumentsCurrent(current)).toBe(false);
+      change('Volumen de diluyente retenido antes de añadir KCl (mL)','490');
+      expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
     }
     if(pid==='normon-meningitis'){
       change('Noridem · número de dosis al día','4');

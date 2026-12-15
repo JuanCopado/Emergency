@@ -9,7 +9,12 @@ type Regimen={
   label:string; source:string; extra?:string; detail:string; check:string;
   line?:Choice['line']; eligible?:(facts:EpisodePlanFacts,sample?:Sample)=>boolean;
 };
-export const oralContinuation='España · solo consulta tras completar la prevención IV del resangrado ulceroso. Esomeprazol Normon 40 mg oral una vez al día durante 4 semanas según ficha 81798. No es la pauta intermitente inicial. Confirmar tolerancia oral, revisar interacciones y no triturar los gránulos. No aplicar esta pauta con insuficiencia hepática grave, hipersensibilidad a benzimidazoles o nelfinavir concomitante.';
+// Comparative references only. Never add these to a selected profile, order or episode document.
+export const cnsComparison={
+  ampicillin:'OMS · ampicilina 2 g IV cada 4 horas en adultos. Referencia internacional si se confirma por separado riesgo de Listeria y son admisibles los betalactámicos. No trasladar este intervalo a Noridem 91126 ni seleccionar por edad.',
+  vancomycin:'Vancomicina Normon · ficha general adulta, no específica de meningitis. 15–20 mg/kg IV cada 8–12 h, máximo 2 g/dosis. Con ClCr 20–49 mL/min se puede considerar cada 24 h. Con ClCr <20 mL/min o terapia renal sustitutiva, individualizar por niveles, función residual y modalidad. Consultar con infecciosas y farmacia. Sin pauta individual.',
+};
+export const oralContinuation='España · solo consulta tras completar la prevención IV del resangrado ulceroso. Esomeprazol Normon 40 mg oral una vez al día durante 4 semanas según ficha 81798. No es la pauta intermitente inicial. Confirmar tolerancia oral, revisar interacciones y no triturar los gránulos. En insuficiencia hepática grave, máximo de ficha 20 mg. No aplicar esta pauta con insuficiencia hepática grave, hipersensibilidad a benzimidazoles o nelfinavir concomitante.';
 const [lab]=products['hypertensive-emergencies'];
 const [cef,acic]=products['cns-infection'];
 const shift=guideChoices('hyper-severe').find(c=>c.id==='shift')!;
@@ -33,11 +38,11 @@ const profiles:Regimen[]=[
   })),
   {id:'braun-peripheral',branches:['hypo-iv'],option:'pump',product:'es-60354',source:'ea5f6a90441f24',
     label:'Braun 60354 · comprobación de la reposición periférica',
-    detail:'Concentrado 2 mEq/mL. Diluir, homogeneizar y verificar con bomba. Nunca directo. Límites de ficha adulta de 50 mmol/L y 150 mmol/día. En esta vía mantener el límite más restrictivo de 40 mmol/L y revisar el ritmo habitual de 10 mmol/h. No confundir máximos con objetivos.',
+    detail:'Concentrado 2 mEq/mL. Diluir, homogeneizar y verificar con bomba. Nunca directo. Límites de ficha adulta de 50 mmol/L, 15 mmol/h y 150 mmol/día. En esta vía mantener el límite más restrictivo de 40 mmol/L y revisar el ritmo habitual de 10 mmol/h. No confundir máximos con objetivos.',
     check:'He cotejado con farmacia la suma diaria de aportes, dilución periférica, ritmo y bomba. Revisión inmediata ante oliguria, cambios ECG o deterioro renal.'},
   {id:'meinsol-peripheral',branches:['hypo-iv'],option:'pump',product:'es-61371',source:'00d164a1b9652e',
     label:'Meinsol 61371 · comprobación de la reposición periférica',
-    detail:'Concentrado 2 mEq/mL. Diluir y mezclar antes de conectar la bomba. Nunca directo. Hasta 40 mEq/L en esta propuesta periférica. Revisar el ritmo habitual de 10 mmol/h. Si cambia la función renal, suspender la validación y revisar reducción individual y diuresis.',
+    detail:'Concentrado 2 mEq/mL. Diluir y mezclar antes de conectar la bomba. Nunca directo. Hasta 40 mEq/L en esta propuesta periférica. Ritmo habitual 10 mEq/h, máximo 20 mEq/h y 150 mEq/día. Hiperpotasemia contraindicada (§4.3). Si cambia la función renal, suspender la validación y revisar reducción individual y diuresis.',
     check:'He verificado pauta sin ajuste, aportes acumulados, dilución, ritmo, bomba y vigilancia renal y ECG. No aplicar excepciones de concentración.'},
   {...labetalol,id:'trandate-bolus',label:'España · '+lab.name+' · bolos',
     line:{...trandateBolus,condition:labetalol.check}},
@@ -49,7 +54,7 @@ const profiles:Regimen[]=[
     check:labetalol.check+' He confirmado objetivos de FC y PA del protocolo aórtico y descartado esmolol concomitante.',
     line:{...trandateBolus,condition:impulse}},
   {id:'aorta-esmolol',option:'aorta',branches:['organ-injury'],label:'Control inicial · esmolol · conciliación de presentación',
-    source:'46fb0277f37188',detail:'Brevibloc 10 mg/mL no corresponde a la preparación de referencia de 20 mg/mL. Su ficha no recoge una pauta específica para disección. No trasladar la velocidad de otra formulación. Verificar protocolo con el equipo aórtico y farmacia. Monitorizar ECG y PA y detener titulación ante hipotensión o bradicardia.',
+    source:'46fb0277f37188',detail:'España · AEMPS 72608. Brevibloc 10 mg/mL no corresponde a la preparación de referencia de 20 mg/mL. Su ficha no recoge una pauta específica para disección. No trasladar la velocidad de otra formulación. Verificar protocolo con el equipo aórtico y farmacia. Monitorizar ECG y PA y detener titulación ante hipotensión o bradicardia.',
     check:'He revisado la necesidad de control del impulso y la seguridad del betabloqueo. Pendiente validar indicación, producto y titulación. Sin orden de esmolol.'},
   ...(['aorta','neuro'] as const).map(option=>({
     id:'vasonase-'+option,option,branches:['organ-injury'],source:'60d6ffca1461da',
@@ -67,7 +72,7 @@ const profiles:Regimen[]=[
   {id:'fuerte-pulmonary',option:'pulmonary',branches:['organ-injury'],source:'7b5474d581e05f',
     label:'España · Solinitrina Fuerte 5 mg/mL · edema pulmonar por insuficiencia ventricular izquierda aguda',
     check:'He confirmado edema pulmonar hipertensivo con perfusión conservada. He excluido shock, hipovolemia, taponamiento, anemia grave, hipertensión intracraneal o intraocular, obstrucción, alergia, PDE5, riociguat y necesidad de ajuste hepático o renal.',
-    detail:'Monitorización clínica y hemodinámica continua. Revisar oxigenación, presión y perfusión antes de ajustar. Interrumpir ante hipotensión o deterioro. Evitar PAS inferior a 90 mmHg. No extrapolar a la pauta quirúrgica o de angina.',
+    detail:'España · AEMPS 57127. Monitorización clínica y hemodinámica continua. Revisar oxigenación, presión y perfusión antes de ajustar. Interrumpir ante hipotensión o deterioro. Evitar PAS inferior a 90 mmHg. No extrapolar a la pauta quirúrgica o de angina.',
     line:{name:'Nitroglicerina · Solinitrina Fuerte',dose:'1 mg en perfusión durante 3 minutos',route:'IV',
       timing:'Después perfusión continua de 2–8 mg/h durante 1–2 días solo si la presión lo permite. Revisar respuesta.',
       administration:'Nunca bolo ni inyección directa. Preparar 50 mg en volumen final de 500 mL de glucosa al 5 % o NaCl al 0,9 % (100 microgramos/mL). Evitar PVC.',
@@ -106,7 +111,7 @@ const profiles:Regimen[]=[
   ...(['IV','oral'] as const).map(route=>({
     id:'ppi-'+route,branches:['peptic'],option:'ppi-intermittent',source:'upper-gi-bleeding',
     extra:route==='IV'?'5532f05be537e4':'516d234b76f6be',label:'Consulta sin pauta individual · IBP intermitente · '+route,
-    detail:'Alternativa de alta dosis por vía '+route+' cada 12 horas tras hemostasia. Concretar producto, dosis y transición con digestivo. Vigilar recidiva. '+(route==='IV'
+    detail:'Alternativa de alta dosis por vía '+route+' cada 12 horas en las primeras 72 horas tras hemostasia. Concretar producto, dosis y transición con digestivo. Vigilar recidiva. '+(route==='IV'
       ?'La ficha 76898 de esomeprazol IV respalda carga y perfusión continua. No fraccionar esa pauta en bolos intermitentes.'
       :'La ficha 81798 de esomeprazol oral describe continuación tras prevención IV. No trasladarla a esta fase inicial.'),
     check:'He verificado viabilidad de la vía '+route+' y protocolo de alta dosis. Sin sumar perfusión continua.',
@@ -135,7 +140,7 @@ const profiles:Regimen[]=[
       administration:'Comprobar reconstitución y bomba para perfusión uniforme sin interrupciones.',condition:'Varices esofágicas. Complementa el control del foco.'}},
   {id:'echo-drain',branches:['percutaneous'],label:'Drenaje ecoguiado · preparación y seguridad',source:'9525d2f8dec99e',extra:'90df8c7d5c8ad8',
     check:'He confirmado ventana segura, operador experto, material estéril, monitorización y rescate quirúrgico. He descartado causa de resolución quirúrgica inmediata.',
-    detail:'1. Preparar ecógrafo con funda estéril, anestesia local, aguja con vaina, jeringa, guía J, dilatador, catéter pigtail y colector. 2. Elegir por eco la ruta segura a la colección y aspirar bajo control. 3. Confirmar posición pericárdica antes de dilatar. Si hay sangre o duda de punción miocárdica, detener el avance y verificar por eco. 4. Pasar guía, controlar posición, dilatar y colocar catéter. Retirar guía, conectar, fijar y registrar débito. 5. Reevaluar perfusión y derrame por eco. Ante arritmia, hemorragia, deterioro o reacumulación activar rescate especializado. Evitar drenaje masivo rápido por riesgo de síndrome de descompresión pericárdica. Vigilar edema pulmonar y shock. La ESC 2025 describe retirada con débito inferior a 30 mL/24 h. Revisar con cardiología según evolución y ecografía, sin retirada automática.'},
+    detail:'1. Preparar ecógrafo con funda estéril, anestesia local, aguja con vaina, jeringa, guía J, dilatador, catéter pigtail y colector. 2. Elegir por eco la ruta segura a la colección y aspirar bajo control. 3. Confirmar posición pericárdica antes de dilatar. Si hay sangre o duda de punción miocárdica, detener el avance y verificar por eco. 4. Pasar guía, controlar posición, dilatar y colocar catéter. Retirar guía, conectar, fijar y registrar débito. 5. Reevaluar perfusión y derrame por eco. Ante arritmia, hemorragia, deterioro o reacumulación activar rescate especializado. Drenar lentamente por etapas hasta aliviar el compromiso, habitualmente <500 mL inicialmente si es posible (ESC 2025 §6.3.2.1). No superar 1 L (1000 mL) al inicio. No hay volumen seguro garantizado. Se ha comunicado síndrome de descompresión pericárdica (PDS) incluso con 450 mL (PMID 25178691). Ante disnea aguda, edema pulmonar o hipotensión posdrenaje, detener la evacuación, dar soporte hemodinámico, oxígeno si hipoxemia y realizar ecocardiografía urgente para descartar complicaciones. La ESC 2025 describe retirada con débito inferior a 30 mL/24 h. Revisar con cardiología según evolución y ecografía, sin retirada automática.'},
   {id:'surgical-backup',branches:['surgical'],label:'Transferencia a cirugía · contingencia',source:'9525d2f8dec99e',
     check:'He confirmado mecanismo, destino quirúrgico, equipos de traslado y rescate.',
     detail:'Comunicar causa sospechada, eco, perfusión y evolución al equipo quirúrgico. Coordinar traslado monitorizado con soporte de reanimación. Ante deterioro, reevaluación inmediata con cirugía. No extrapolar la vía percutánea de rutina.'},
@@ -217,7 +222,7 @@ const bronchodilator:Regimen={
 const dexamethasone:Regimen={
   branches:bacterial,id:'adjunct-dexamethasone',label:'Dexametasona · adyuvante inicial en adulto',source:'0311653bed27e8',extra:'a834fa234876c2',
   check:'He confirmado sospecha bacteriana fuera de brote, indicación y momento de la primera dosis. He excluido infección fúngica invasiva, malaria cerebral y otras contraindicaciones.',
-  detail:'Revisar LCR y microbiología. Suspender si se descarta etiología bacteriana. Si se identifica agente, continuar solo para neumococo o Haemophilus influenzae tipo b. Si no se identifica, consultar con infecciosas.',
+  detail:'Solo simulación adulta. Excluir neonatos de hasta 28 días. Revisar LCR y microbiología. Suspender si se descarta etiología bacteriana. Si se identifica agente, continuar solo para neumococo o Haemophilus influenzae tipo b. Si no se identifica, consultar con infecciosas.',
   line:{name:'Dexametasona',dose:'10 mg',route:'IV',timing:'Cada 6 horas hasta 4 días salvo retirada precoz.',
     administration:'Antes o con la primera dosis de antibiótico, sin retrasarlo. No iniciar tardíamente desde esta propuesta.',condition:'Revisar indicación con LCR y microbiología.'},
 };

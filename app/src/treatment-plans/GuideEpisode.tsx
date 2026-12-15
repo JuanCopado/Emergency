@@ -93,7 +93,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
     .map(([field,value])=>[field.slice(7),String(value)]));
   const selection={ampBase:String(fields.ampBase??''),ampCount:String(fields.ampCount??''),ampDaily:String(fields.ampDaily??''),
     moderate:fields.moderate===true,listeria:fields.listeria===true,resistance:fields.resistance===true,
-    kVolume:String(fields.kVolume??''),kAmount:String(fields.kAmount??''),kConcentration:String(fields.kConcentration??''),
+    kDiluent:String(fields.kDiluent??''),kVolume:String(fields.kVolume??''),kAmount:String(fields.kAmount??''),kConcentration:String(fields.kConcentration??''),
     kRate:String(fields.kRate??''),kDaily:String(fields.kDaily??''),adjunct:String(fields.adjunct??''),regimen:String(fields.regimen??''),reviewedRegimen:String(fields.reviewedRegimen??''),prophylaxis:fields.prophylaxis===true,
     braunReview:String(fields.braunReview??''),kclReviewedProduct:String(fields.kclReviewedProduct??''),kclDiuresis:String(fields.kclDiuresis??''),
     kclProduct:String(fields.kclProduct??''),kclRenal:String(fields.kclRenal??''),considered,focus:String(fields.focus??''),focusConfirmed:fields.focusReviewed===true,
@@ -254,7 +254,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
         <legend>Modalidad prevista · simulación sin prescripción</legend>
         <label>Producto, fase o técnica
           <select className="input" value={selection.regimen}
-            onChange={e=>write({...fields,regimen:e.target.value,kVolume:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,reviewedRegimen:'',adjunct:'',kAmount:'',kConcentration:'',kRate:'',kDaily:'',safety:false})}>
+            onChange={e=>write({...fields,regimen:e.target.value,kDiluent:'',kVolume:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,reviewedRegimen:'',adjunct:'',kAmount:'',kConcentration:'',kRate:'',kDaily:'',safety:false})}>
             <option value="">Sin modalidad adicional</option>
             {profiles.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}
           </select>

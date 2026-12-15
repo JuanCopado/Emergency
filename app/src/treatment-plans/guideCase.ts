@@ -32,9 +32,10 @@ const infectionReview='He revisado inmunidad, alergias, función renal y resiste
 const infectionInitial='Evaluar vía aérea, perfusión, convulsiones y aislamiento. Obtener hemocultivos sin retrasar el tratamiento. Diferenciar infección bacteriana, encefalitis, absceso y causas vasculares o metabólicas.';
 const infectionDestination='Ingreso hospitalario. Coordinar con infecciosas y activar cuidados críticos ante deterioro de conciencia, crisis o shock.';
 const meningitisDestination=infectionDestination+' En meningitis aguda de cualquier causa, evaluar secuelas neurológicas y auditivas. Organizar evaluación audiológica formal antes del alta. Si no es posible, programarla dentro de las 4 semanas siguientes al alta y entregar la cita con lugar y hora antes de salir del centro. Si el cribado formal previo al alta fue normal, repetir la evaluación audiológica formal. Ante hipoacusia, derivar con urgencia a rehabilitación auditiva o a valoración de implante coclear. Organizar el seguimiento sin retrasar la evaluación ni el tratamiento agudo (OMS 2025, sección C, incluida C.4).';
+const csfCulture='OMS 2025 A.2.3 · realizar cultivo del LCR y antibiograma de los aislamientos para dirigir el tratamiento. Las pruebas moleculares no los sustituyen.';
 const bacterialStep='Iniciar antibióticos empíricos sin demora según el protocolo aplicable. Valorar dexametasona antes o junto a la primera dosis si está indicada. Revisar alergias a betalactámicos. Ante una reacción previa potencialmente mortal a un betalactámico, evitar esta clase y consultar de inmediato la alternativa del protocolo. La mayoría de las alergias no graves a penicilina permiten usar cefalosporinas. En meningitis bacteriana comunitaria, si procede tras revisar alergias, iniciar ceftriaxona o cefotaxima IV. Si existe cualquier factor de riesgo de Listeria (edad >60 años, embarazo, tratamiento inmunosupresor, trasplante de órgano, neoplasia, infección por VIH avanzada, diabetes mellitus, enfermedad renal terminal, cirrosis hepática o trastorno por consumo de alcohol) y solo si el paciente puede recibir betalactámicos, añadir ampicilina o amoxicilina IV a la pauta empírica inicial, porque las cefalosporinas de tercera generación no cubren Listeria (OMS 2025, B.2.2: recomendación fuerte, certeza muy baja). Dosis según el protocolo aplicable; la aplicación no la selecciona. Si coexiste una reacción previa potencialmente mortal a un betalactámico, obtener del protocolo o de infecciosas la alternativa activa frente a Listeria, sin inferirla. Conciliar las diferencias entre grupos de riesgo de las guías. Valorar añadir vancomicina IV si hay alta resistencia neumocócica local a penicilina o cefalosporinas de tercera generación.';
 const bleedInitial='Valorar protección de la vía aérea ante hematemesis activa o alteración de conciencia. Revisar perfusión, pérdidas, antitrombóticos y comorbilidad. Obtener accesos venosos, hemograma seriado y pruebas de compatibilidad. La hematoquecia con shock puede tener origen alto. Activar soporte de hemorragia mayor si procede.';
-const tamponadeInitial='Activar cardiología y cirugía cardiaca. Valorar perfusión y realizar ecografía cardiaca inmediata sin interrumpir la reanimación. Correlacionar distribución del derrame, colapso derecho y congestión venosa. Excluir otras causas de shock. La PA conservada no lo descarta.';
+const tamponadeInitial='Activar cardiología y cirugía cardiaca. Valorar perfusión y realizar ecografía cardiaca inmediata sin interrumpir la reanimación. Correlacionar distribución del derrame, colapso derecho y congestión venosa. Excluir otras causas de shock. La PA conservada no lo descarta. Si hay inestabilidad, drenar sin esperar la puntuación (ESC 2025 §11.8.3). En el triaje, valorar pericardiocentesis inmediata con >6 puntos en al menos 2 categorías (Fig. 12), si el acceso es seguro y no hay indicación quirúrgica.';
 const tamponadeMonitor='Tras el drenaje, reevaluar presión, perfusión, conciencia y ecografía. Si persiste shock, buscar reacumulación, coágulos, sangrado o disfunción ventricular.';
 const pleuralContext='He excluido parada traumática. Si existe, activar el circuito de parada traumática, sin utilizar esta propuesta unilateral.';
 const pleuralDrain=['Drenaje definitivo previsto','Coordinar drenaje pleural definitivo por personal competente. Prever fijación con sutura y control de permeabilidad y acodamientos. Tras colocarlo, comprobar posición mediante radiografía en las horas siguientes, sin retrasar la descompresión urgente. Registrar respuesta, complicaciones y destino por separado.','b8157262f7b2f1'] satisfies [string,string,string];
@@ -85,7 +86,7 @@ const branches:Record<GuideKey,Branch[]>={
       checks:[potassiumReview,'He confirmado la indicación de reposición IV, vía, concentración final, bomba y monitorización disponibles.'],
       initial:potassiumUrgency,
       steps:[['Reposición controlada','Usar solución preparada cuando esté disponible. Verificar cantidad en mmol y concentración final con el protocolo local.']],
-      monitor:'Monitorizar ECG y repetir potasio, magnesio y función renal antes de reajustar.',
+      monitor:'Monitorizar ECG y repetir potasio, magnesio y función renal antes de reajustar. Si empeora el ECG o aparece arritmia, detener de inmediato la perfusión de potasio, mantener ECG continuo, solicitar K+ urgente y activar críticos. Si se sospecha hiperpotasemia, escalar a su circuito urgente.',
       destination:'Mantener vigilancia hospitalaria durante la reposición IV y escalar ante arritmia o deterioro.',
       warning:'Nunca administrar potasio en bolo IV ni expresar la cantidad solo en mililitros.',
     },
@@ -95,9 +96,9 @@ const branches:Record<GuideKey,Branch[]>={
       id:'organ-injury',label:'Con daño agudo de órgano diana',
       checks:[pressureReview,'He comprobado la presentación y la ficha de la jurisdicción aplicable, el objetivo, la titulación, el límite y los criterios de suspensión del agente previsto.',
         'He confirmado daño agudo y revisado el objetivo, las contraindicaciones y el circuito específico del órgano afectado.'],
-      initial:'Activar el circuito del órgano afectado y monitorizar de forma continua. Documentar PA, perfusión, ECG, función renal y signos neurológicos. Diferenciar ictus, síndrome aórtico, edema pulmonar, isquemia coronaria y causas tóxicas.',
+      initial:'Activar el circuito del órgano afectado y monitorizar de forma continua. No trasladar pautas de DailyMed a España ni utilizar Elgadil 60241 en este circuito español. Documentar PA, perfusión, ECG, función renal y signos neurológicos. Diferenciar ictus, síndrome aórtico, edema pulmonar, isquemia coronaria y causas tóxicas.',
       steps:[['Verificación previa a la perfusión','Cotejar fármaco, contraindicaciones, concentración final y cálculo de la perfusión con la pauta y el protocolo local. Confirmar el objetivo del síndrome y los límites de titulación antes de iniciar.'],
-        ['Exclusiones si se contempla labetalol IV','Comprobar asma o antecedente obstructivo, bloqueo AV de segundo o tercer grado, bradicardia grave, shock cardiogénico e hipotensión grave prolongada. Si concurren, descartar labetalol y revisar otra alternativa. En España comprobar además la exclusión tras infarto con vasoconstricción periférica sugestiva de bajo gasto. No intercambiar bolos ni límites entre países.','4907177b90618c'],
+        ['Exclusiones si se contempla labetalol IV','Comprobar asma o antecedente obstructivo, incluida EPOC, broncoespasmo, bloqueo AV de segundo o tercer grado, bradicardia grave, shock cardiogénico e hipotensión grave prolongada. Si concurren, descartar labetalol y revisar otra alternativa. En España comprobar además la exclusión tras infarto con vasoconstricción periférica sugestiva de bajo gasto. No intercambiar bolos ni límites entre países.','4907177b90618c'],
         ['Contraste de jurisdicción','Si se consulta la ficha estadounidense de labetalol IV, excluir también insuficiencia cardiaca manifiesta. Aplicar únicamente la ficha del producto previsto. Esta ficha estadounidense no es la presentación española.','f4975407476d07'],
         ['Reducción dirigida','Titular el antihipertensivo IV seleccionado por el equipo según el objetivo y el ritmo propios del síndrome.']],
       monitor:'Reevaluar presión, estado neurológico y perfusión en cada ajuste. Ante hipoperfusión, hipotensión, bradicardia, bloqueo o broncoespasmo, interrumpir la titulación y reevaluar el agente y el objetivo.',
@@ -120,14 +121,14 @@ const branches:Record<GuideKey,Branch[]>={
       checks:[infectionReview,'He confirmado sospecha bacteriana y que la punción lumbar es segura y no demora el antibiótico.'],
       initial:infectionInitial,
       steps:[['Muestras','Obtener líquido cefalorraquídeo si continúa siendo seguro y no retrasa el tratamiento.'],['Cobertura bacteriana',bacterialStep]],
-      monitor:'Vigilar conciencia, crisis y perfusión. Revisar celularidad, glucosa, proteínas, Gram, cultivo y pruebas moleculares del LCR. Ajustar cobertura al resultado.',
+      monitor:'Vigilar conciencia, crisis y perfusión. Revisar celularidad, glucosa, proteínas, Gram, cultivo y pruebas moleculares del LCR. Ajustar cobertura al resultado. '+csfCulture,
       destination:meningitisDestination,warning:'Si la punción deja de ser segura, diferirla sin retrasar los antimicrobianos.',
     },
     {
       id:'bacterial-defer',label:'Meningitis bacteriana con punción diferida',
       checks:[infectionReview,'He confirmado sospecha bacteriana y que la punción es insegura o demoraría el tratamiento.'],
       initial:infectionInitial,steps:[['Cobertura bacteriana',bacterialStep]],
-      monitor:'Reevaluar conciencia, crisis y perfusión tras estabilizar. Revisar por qué se difirió la punción y realizarla en cuanto sea segura, aunque se haya iniciado el antibiótico. Revisar cultivos y pruebas moleculares para adaptar la cobertura.',
+      monitor:'Reevaluar conciencia, crisis y perfusión tras estabilizar. Revisar por qué se difirió la punción y realizarla en cuanto sea segura, aunque se haya iniciado el antibiótico. Revisar cultivos y pruebas moleculares para adaptar la cobertura. '+csfCulture,
       destination:meningitisDestination,warning:'No esperar a la TC ni a la punción para tratar. Valorar indicaciones específicas de neuroimagen.',
     },
     {
@@ -237,8 +238,8 @@ export function otherAlternatives(key:GuideKey,branchId:string,option?:string,fo
 export const pendingScope:Record<GuideKey,string>={
   'potassium-emergencies':'Sin cálculo de reposición IV total. La transcripción manual no autoriza ajuste renal ni rescate automático.',
   'hypertensive-emergencies':'Sin titulación automática. Verificar objetivo, exposición acumulada y tolerancia antes de cada ajuste.',
-  'cns-infection':'Cobertura adicional según OMS B.2.2. Sin selección automática por edad. IMP12-SNC-01 · selección manual. Cobertura adicional, ajustes y duración requieren conciliación con el protocolo.',
-  'upper-gi-bleeding':'Sin pauta predeterminada de IBP ni vasoactivo. IMP12-HDA-01 e IMP12-HDA-02 requieren selección manual y conciliación por producto.',
+  'cns-infection':'Cobertura adicional según OMS B.2.2. Sin selección automática por edad. IMP12-SNC-01 · selección manual aprobada en simulación. Sin pauta individual de vancomicina. Cobertura adicional, ajustes y duración requieren conciliación con el protocolo.',
+  'upper-gi-bleeding':'Sin pauta predeterminada de IBP ni vasoactivo. IMP12-HDA-01 e IMP12-HDA-02 · selección manual aprobada en simulación y conciliación por producto. IBP intermitente solo de consulta.',
   'cardiac-tamponade-pericardial-emergency':'La propuesta no valida la técnica, el volumen de drenaje ni el soporte definitivo.',
   'tension-pneumothorax':'Técnica y material previstos sujetos a comprobación. No acredita descompresión ni drenaje realizados.',
 };

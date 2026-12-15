@@ -1,6 +1,6 @@
 {
   "schema": "emergency-mcp-source-pins-v1",
-  "source_commit": "d206e266f2aabfa053b243a527b0219021199ce4",
+  "source_commit": "263705cda715715fa91c6be80bc16aa05368a608",
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
@@ -8,8 +8,8 @@
       "bytes_lf": 32862
     },
     "clinical/modules/cardiovascular.md": {
-      "sha256_lf": "332c3eb4f54c86b9a8a84c10c6bfdb4616304bbd17e6e840556787bc1311a9b4",
-      "bytes_lf": 67401
+      "sha256_lf": "4d0f3e61cc8abec6554fbc01d4b878bdd228a69db439fad59639e0c0b6361893",
+      "bytes_lf": 67826
     },
     "clinical/modules/clinical-images.md": {
       "sha256_lf": "ec1e12141ee3cdc864f1c2e1071a1877dd859634ac1157bf882448db1167780a",

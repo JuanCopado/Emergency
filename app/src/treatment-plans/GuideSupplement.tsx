@@ -1,4 +1,4 @@
-import {oralContinuation,additionalCoverage,adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {cnsComparison,oralContinuation,additionalCoverage,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {RegimenDetails} from './RegimenDetails';
 import {kclProducts} from './kclReview';
 import {guideChoices} from './guideInterventions';
@@ -87,6 +87,11 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
     </aside>}
     <p className="border-s-4 border-warn ps-2">Límites de la propuesta · {pendingScope[id]}</p>
     {id==='potassium-emergencies'&&<p className="border-s-4 border-warn ps-2">Distinguir periparada con pulso de RCP. El apéndice 4A de UKKA diferencia la administración de cloruro durante RCP de la pauta de periparada. La propuesta no aplica la velocidad de periparada a la parada. Consultar el protocolo específico de reanimación.</p>}
+    {id==='cns-infection'&&<aside className="border-s-4 border-warn ps-2" data-cns-comparison>
+      <strong>Contraste de fuentes · solo consulta, sin transferencia al episodio</strong>
+      <p>{cnsComparison.ampicillin} {cite('e1baa425d5e771')}</p>
+      <p>{cnsComparison.vancomycin} <a className="underline" href="https://cima.aemps.es/cima/dochtml/ft/85651/FT_85651.html">AEMPS 85651 §§4.1–4.2</a></p>
+    </aside>}
     <GuideIndex id={id}/>
     <h3 className="font-bold">Alternativas por contexto · solo consulta</h3>
     <p>Todos los recorridos están disponibles sin introducir datos. Los criterios se comprueban de nuevo al preparar un episodio.</p>
@@ -99,6 +104,16 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
       <ol className="list-decimal ps-5">{branch.steps.map(([title,detail,ref])=><li key={title}>
         <strong>{title}</strong> · {detail} {cite(ref??branch.primary??id)}
       </li>)}</ol>
+      {branch.id==='hypo-oral'&&<aside className="border-s-4 border-warn ps-2">
+        <strong>España · Potasion 600 mg · solo consulta</strong>
+        <p>8 mEq de potasio por cápsula. Tratamiento curativo de ficha, 40–96 mEq/día en 2–3 tomas. No convertir las pautas genéricas a cápsulas. Contraindicado con hipersensibilidad, hiperpotasemia (suspender si K+ &gt;5 mEq/L), obstrucción, estenosis, íleo u otra dificultad de tránsito, úlcera péptica o hemorragia digestiva, ClCr &lt;30 mL/min, oliguria &lt;500 mL/día, anuria o enfermedad de Addison.</p>
+        <a className="underline" href="https://cima.aemps.es/cima/dochtml/ft/59805/FT_59805.html">AEMPS 59805 §§2, 4.2–4.3</a>
+      </aside>}
+      {branch.id==='organ-injury'&&<aside className="border-s-4 border-warn ps-2">
+        <strong>Separar objetivos de síndrome y fichas de producto</strong>
+        <p>EE. UU. · consultar AHA/ACC y la presentación DailyMed. España · verificar en AEMPS labetalol 55318, esmolol 72608 o nitroglicerina 57127 según escenario. No intercambiar concentraciones ni velocidades. Solinitrina 1 mg/mL requiere dilución para perfusión y no es Solinitrina Fuerte 5 mg/mL.</p>
+        <a className="underline" href="https://cima.aemps.es/cima/dochtml/ft/55332/FT_55332.html">AEMPS 55332</a> · <a className="underline" href="https://academic.oup.com/ehjcvp/article/5/1/37/5079054">ESC · objetivos por síndrome</a> · <a className="underline" href="https://www.scielo.br/j/abc/a/Z6m5gGNQCvrW3WLV7csqbqh/?format=html&amp;lang=en">Brasil 2020 · plazo en disección</a>
+      </aside>}
       {branch.id==='hypo-iv'&&<aside className="space-y-2" data-kcl-references>
         <strong>KCl IV · Restricciones renales por presentación</strong>
         <p>Concentrados para diluir. Nunca inyectar directamente. Verificar la ficha local sin extrapolar a otras presentaciones.</p>
@@ -111,6 +126,9 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
       </aside>}
       {branch.id==='peptic'&&<aside className="rounded-xl border p-3" data-oral-continuation>
         <strong>IBP oral de continuación · referencia sin seleccionar</strong>
+        <p>IBP intermitente IV u oral · <a className="underline" href="https://learn.mheducation.com/rs/303-FKF-702/images/413696846_Harrison%27s_Manual_Sample_Chapter_FINAL.pdf#page=3">Harrison 20.ª, Fig. 43-1</a> recoge como ejemplo de clase una carga de 80 mg y después 40–80 mg cada 12 h durante 72 h. La dosis óptima es incierta. No es una pauta de ficha ni una autorización para intercambiar productos o vías.</p>
+        <p>Ejemplos estudiados tras hemostasia, sin pauta individual ni equivalencia entre moléculas. Esomeprazol 40 mg cada 12 h por vía <a className="underline" href="https://pubmed.ncbi.nlm.nih.gov/21402254/">IV</a> o <a className="underline" href="https://pubmed.ncbi.nlm.nih.gov/24777150/">oral</a>. Un <a className="underline" href="https://pubmed.ncbi.nlm.nih.gov/31049171/">ensayo de pantoprazol oral</a> estudió 80 mg iniciales y después 80 mg cada 12 h durante 72 h. No trasladar esta dosis a la vía IV.</p>
+        <p>En hepatopatía grave, la ficha 76898 contempla que tras la carga de 80 mg podrían bastar 4 mg/h durante 71,5 h de perfusión continua. No aplicar a la modalidad intermitente.</p>
         <p>{oralContinuation}</p>{cite('516d234b76f6be')}
       </aside>}
       {[...additionalCoverage.filter(p=>p.branches.includes(branch.id)),...regimens(branch.id),...(adjunctFor(branch.id)?[adjunctFor(branch.id)!]:[]),...(branch.id==='variceal'?[prophylaxis]:[])].map(p=><section key={p.id} data-profile-ref={p.id} className="space-y-1 border-s-2 ps-3">
