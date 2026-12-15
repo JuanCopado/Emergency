@@ -25,6 +25,16 @@ const paracetamol = 'paracetamol-pain-fever-home';
 
 const tick = (label: string) => fireEvent.click(screen.getByLabelText(label));
 
+it('separates the accepted reference from later revisions and clinical release', async () => {
+  await mount('clindamycin-mrsa-skin');
+  const notice = screen.getByTestId('pediatric-reference-scope');
+  expect(notice).toHaveTextContent('PED-AMB-20261214');
+  expect(notice).toHaveTextContent('39 cambios en 87f6aeb1');
+  expect(notice).toHaveTextContent('Los cambios posteriores quedan fuera');
+  expect(notice).toHaveTextContent('Sin autorización para uso asistencial');
+  expect(screen.getByTestId('pediatric-language-note')).toHaveTextContent('pendiente de revisión clínica');
+});
+
 it('exposes all 89 canonical regimens through one search list without age/weight filtering', async () => {
   await mount();
   expect(within(screen.getByLabelText('Pautas disponibles')).getAllByRole('listitem')).toHaveLength(12);

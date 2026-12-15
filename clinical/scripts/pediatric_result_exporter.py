@@ -5,7 +5,7 @@ import tempfile
 from copy import deepcopy
 from pathlib import Path
 from pediatric_outpatient_calculator import resolve_profile
-from pediatric_catalog import build_catalog, ROOT
+from pediatric_catalog import build_catalog, ROOT, reference_decisions
 from clinical_note_exporter import export_sections_docx, export_sections_pdf
 
 
@@ -36,6 +36,11 @@ def build_report(payload, result):
         'evidence': evidence,
     }
     limits = ['CLINICALLY_PENDING', 'Estado de las referencias: ' + evidence['status'].upper()]
+    for decision in reference_decisions(evidence):
+        limits.append(f"{decision['id']} · Aceptación médica de {decision['count']} cambios en "
+                      f"{decision['commit'][:8]}. La decisión excluye cambios posteriores y el uso asistencial.")
+        if decision["source_revision"] != catalog["source_revision"]:
+            limits.append("La versión del catálogo de este informe difiere de la revisada en esa decisión.")
     for key, review in evidence.items():
         if (key.startswith('focused_recheck_') and isinstance(review, dict)
                 and review.get('status') == 'candidate_pending_clinical_review'

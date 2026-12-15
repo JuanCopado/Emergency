@@ -1,0 +1,86 @@
+{
+  "es": {
+    "scope": "Aceptación médica de {count} cambios en {version}.",
+    "different": "Los cambios posteriores quedan fuera de esta decisión.",
+    "warning": "Solo evaluación. Sin autorización para uso asistencial.",
+    "diagnoses": "diagnósticos"
+  },
+  "en": {
+    "scope": "Medical acceptance of {count} changes in {version}.",
+    "different": "Later changes are outside this decision.",
+    "warning": "Evaluation only. Not cleared for patient care.",
+    "diagnoses": "diagnoses"
+  },
+  "pt": {
+    "scope": "Aceitação médica de {count} alterações em {version}.",
+    "different": "As alterações posteriores ficam fora desta decisão.",
+    "warning": "Apenas para avaliação. Sem autorização para uso assistencial.",
+    "diagnoses": "diagnósticos"
+  },
+  "fr": {
+    "scope": "Validation médicale de {count} modifications dans {version}.",
+    "different": "Cette décision exclut les modifications ultérieures.",
+    "warning": "Évaluation uniquement. Utilisation clinique non autorisée.",
+    "diagnoses": "diagnostics"
+  },
+  "it": {
+    "scope": "Approvazione medica di {count} modifiche in {version}.",
+    "different": "Le modifiche successive sono escluse dalla decisione.",
+    "warning": "Solo per valutazione. Uso clinico non autorizzato.",
+    "diagnoses": "diagnosi"
+  },
+  "de": {
+    "scope": "Ärztliche Zustimmung zu {count} Änderungen in {version}.",
+    "different": "Spätere Änderungen sind davon ausgenommen.",
+    "warning": "Nur zur Erprobung. Keine Freigabe für die Patientenversorgung.",
+    "diagnoses": "Diagnosen"
+  },
+  "zh": {
+    "scope": "医生已确认 {version} 中的 {count} 项更改。",
+    "different": "本次确认不涵盖后续更改。",
+    "warning": "仅供评估。未经授权用于临床诊疗。",
+    "diagnoses": "项诊断"
+  },
+  "ru": {
+    "scope": "Врач одобрил {count} изменений в версии {version}.",
+    "different": "Последующие изменения не входят в это решение.",
+    "warning": "Только для оценки. Клиническое применение не разрешено.",
+    "diagnoses": "диагнозов"
+  },
+  "ja": {
+    "scope": "医師が {version} の変更 {count} 件を承認しました。",
+    "different": "その後の変更は対象外です。",
+    "warning": "評価専用。診療での使用は許可されていません。",
+    "diagnoses": "件の診断"
+  },
+  "ko": {
+    "scope": "의사가 {version}의 변경 사항 {count}건을 승인했습니다.",
+    "different": "이후의 변경 사항은 승인 대상에서 제외됩니다.",
+    "warning": "평가 전용입니다. 진료용으로 승인되지 않았습니다.",
+    "diagnoses": "개 진단"
+  },
+  "hi": {
+    "scope": "चिकित्सक ने {version} के {count} बदलावों को स्वीकृति दी है।",
+    "different": "बाद के बदलाव इस स्वीकृति में शामिल नहीं हैं।",
+    "warning": "केवल मूल्यांकन के लिए। रोगी की देखभाल में उपयोग की अनुमति नहीं है।",
+    "diagnoses": "निदान"
+  },
+  "tr": {
+    "scope": "{version} sürümündeki {count} değişiklik hekim tarafından onaylandı.",
+    "different": "Sonraki değişiklikler bu kararın dışındadır.",
+    "warning": "Yalnızca değerlendirme içindir. Klinik kullanıma izin verilmemiştir.",
+    "diagnoses": "tanı"
+  },
+  "id": {
+    "scope": "Dokter menyetujui {count} perubahan pada versi {version}.",
+    "different": "Perubahan berikutnya di luar cakupan keputusan ini.",
+    "warning": "Hanya untuk evaluasi. Penggunaan klinis belum diizinkan.",
+    "diagnoses": "diagnosis"
+  },
+  "ar": {
+    "scope": "وافق الطبيب على {count} تغييرًا في الإصدار {version}.",
+    "different": "لا يشمل هذا القرار التغييرات اللاحقة.",
+    "warning": "للتقييم فقط. الاستخدام في رعاية المرضى غير مصرح به.",
+    "diagnoses": "تشخيصًا"
+  }
+}

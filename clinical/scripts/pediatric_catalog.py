@@ -83,5 +83,28 @@ def build_catalog():
     }
 
 
+def reference_decisions(evidence):
+    """Project version-specific owner decisions without affecting calculations or release."""
+    decisions = []
+    for key, review in evidence.items():
+        if not key.startswith('focused_recheck_') or not isinstance(review, dict):
+            continue
+        if (review.get('status') != 'owner_accepted_reference_applied_release_pending'
+                or review.get('owner_response') != 'SI' or review.get('human_review_required') is not False
+                or review.get('runtime_allowed') is not False):
+            continue
+        commit = review.get('accepted_commit')
+        revision = review.get('accepted_source_revision')
+        count = review.get('changes_in_regimen_records')
+        if (not re.fullmatch('[0-9a-f]{40}', str(commit)) or not re.fullmatch('[0-9a-f]{64}', str(revision))
+                or type(count) is not int or count < 1 or not review.get('finding_id')):
+            continue
+        decisions.append({'id': review['finding_id'], 'commit': commit, 'source_revision': revision, 'count': count})
+    return decisions
+
+
 def serialize_catalog():
-    return json.dumps(build_catalog(), indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+    catalog = build_catalog()
+    evidence = json.loads((ROOT / 'references/evidence-registry.json').read_text(encoding='utf-8'))
+    catalog['reference_decisions'] = reference_decisions(evidence['modules']['pediatric-outpatient-medications'])
+    return json.dumps(catalog, indent=2, ensure_ascii=False, allow_nan=False) + '\n'

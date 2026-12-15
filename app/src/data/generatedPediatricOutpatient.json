@@ -4734,5 +4734,13 @@
     "documented_presentation_descriptions": 58,
     "verified_liquid_products": 28,
     "hidden_regimens": 0
-  }
+  },
+  "reference_decisions": [
+    {
+      "id": "PED-AMB-20261214",
+      "commit": "87f6aeb172c78d4a52f86b91b07cb0efa64f1537",
+      "source_revision": "81e921ccddf2afbbe69bc5c3e23e4a6dfce5e52a0180be3d205b3726b5995761",
+      "count": 39
+    }
+  ]
 }

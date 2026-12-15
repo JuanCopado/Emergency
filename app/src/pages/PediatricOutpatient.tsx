@@ -10,6 +10,7 @@ import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import { useTranslation } from 'react-i18next';
 import errorCopy from './pediatricError.locales.json';
+import reviewLabels from './pediatricReview.locales.json';
 import labelsEsFile from '../pediatrics/labels.es.json';
 import { MrsaProfile } from '../pediatrics/MrsaProfile';
 import { displayedRegimen, calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog, regimensForDrug,
@@ -343,7 +344,6 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
     <section id="pediatric-reference" className="card p-4 space-y-2" aria-label={ui("Ficha canónica")}>
       <h2 className="text-xl font-bold">{text.drug(regimen)}</h2>
       <p>{text.diagnosis(regimen)}</p>
-      <p className="text-sm text-muted">{ui("YELLOW · pendiente de revisión clínica")}</p>
       <TranslationNotice translated={text.translated} />
       <details>
         <summary className="min-h-11 cursor-pointer font-semibold">{ui("Ficha completa de la pauta y fuente")}</summary>
@@ -446,6 +446,21 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
   </div>;
 }
 
+function ReviewScope() {
+  const ui = useClinicalUi();
+  const { i18n } = useTranslation();
+  const language = i18n.resolvedLanguage?.split('-')[0] ?? 'en';
+  const copy = reviewLabels[language as keyof typeof reviewLabels] ?? reviewLabels.en;
+  return <div className="text-sm text-muted" data-testid="pediatric-reference-scope">
+    <p>{pediatricCatalog.inventory.regimens} {ui("regímenes ·")} {pediatricCatalog.inventory.drug_groups} {ui("fármacos o combinaciones ·")} {pediatricCatalog.inventory.diagnoses} {copy.diagnoses}</p>
+    {pediatricCatalog.reference_decisions.map(review => <p key={review.id}>
+      <bdi>{review.id}</bdi> · {copy.scope.replace('{count}', String(review.count)).replace('{version}', review.commit.slice(0, 8))}
+      {review.source_revision !== pediatricCatalog.source_revision && <> {copy.different}</>}
+    </p>)}
+    <p className="font-semibold">{copy.warning}</p>
+  </div>;
+}
+
 export default function PediatricOutpatient({ drugId, embedded = false, initialPatient }: { drugId?: string; embedded?: boolean; initialPatient?: Record<string, string> } = {}) {
   const ui = useClinicalUi();
   const [params, setParams] = useScopedSearchParams(embedded, drugId ? { drug: drugId } : {});
@@ -481,7 +496,7 @@ export default function PediatricOutpatient({ drugId, embedded = false, initialP
   };
   return <div className="space-y-4">
     <header>{embedded ? <h2 className="text-xl font-bold">{ui("Pediatría ambulatoria")}</h2> : <h1 className="text-2xl font-bold">{ui("Pediatría ambulatoria")}</h1>}
-      <p className="text-sm text-muted">{pediatricCatalog.inventory.regimens} {ui("regímenes ·")} {pediatricCatalog.inventory.drug_groups} {ui("fármacos o combinaciones ·")} {pediatricCatalog.inventory.diagnoses} {ui("diagnósticos. YELLOW: revisión pediátrica/farmacéutica pendiente.")}</p>
+      <ReviewScope />
     </header>
     {planAvailable && <button type="button" className="btn-primary" onClick={togglePlan}>{planOpen ? ui('Volver al catálogo') : ui('Plan pediátrico por patología · simulación')}</button>}
     {planOpen && <p><Link className="btn-ghost" to="/treatment-plans">{ui('Planes por patología · urgencias del adulto')}</Link></p>}

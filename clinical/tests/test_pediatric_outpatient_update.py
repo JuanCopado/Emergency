@@ -7,7 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from pediatric_outpatient_calculator import calculate, MedicationSafetyStop
-from pediatric_catalog import build_catalog
+from pediatric_catalog import build_catalog, reference_decisions
 from pediatric_outpatient_api import calculate_request
 
 
@@ -173,9 +173,37 @@ class PediatricOutpatientUpdate(unittest.TestCase):
         self.assertEqual((r["dose_mg"], r["doses_per_day"], r["total_doses"]), (450, 3, 15))
         self.assertEqual(response["export_report"]["snapshot"]["result"], r)
         limits = dict(response["export_report"]["sections"])["Estado y límites"]
-        self.assertTrue(any("PED-AMB-20261214" in line and "pendientes" in line for line in limits))
+        self.assertTrue(any("PED-AMB-20261214" in line and "39 cambios en 87f6aeb1" in line for line in limits))
+        self.assertTrue(any("difiere de la revisada" in line for line in limits))
+        self.assertFalse(any("PED-AMB-20261214" in line and "pendientes" in line for line in limits))
+        self.assertEqual(response["export_report"]["snapshot"]["clinical_status"], "CLINICALLY_PENDING")
         with self.assertRaises(ValueError):
             calculate_request(dict(request, source_revision="stale"))
+
+    def test_owner_decision_is_versioned_and_cannot_activate_the_current_catalog(self):
+        evidence = json.loads((ROOT / 'references/evidence-registry.json').read_text(encoding='utf-8'))
+        module = evidence['modules']['pediatric-outpatient-medications']
+        key = 'focused_recheck_2026_12_14'
+        review = module[key]
+        receipt = json.loads((ROOT / review['owner_acceptance_record']).read_text(encoding='utf-8'))
+        updates = json.loads((ROOT / 'updates/pending-updates.json').read_text(encoding='utf-8'))
+        row, = (v for v in updates['pending_updates'] if v.get('finding_id') == 'PED-AMB-20261214')
+        commit = '87f6aeb172c78d4a52f86b91b07cb0efa64f1537'
+        self.assertEqual(module['owner_acceptance']['date'], '2026-11-14')
+        self.assertEqual(len(receipt['accepted_entry_sha256']), 39)
+        self.assertNotIn('lactulose-constipation-1mo18y', receipt['accepted_entry_sha256'])
+        self.assertEqual(receipt['date'], '2026-12-14')
+        for state in (row, review, receipt):
+            self.assertEqual(state['accepted_commit'], commit)
+            self.assertEqual(state['owner_response_literal'], 'SI')
+            self.assertIs(state['runtime_allowed'], False)
+        self.assertEqual(review['accepted_source_revision'], receipt['source_revision'])
+        self.assertNotEqual(build_catalog()['source_revision'], receipt['source_revision'])
+        decision, = (d for d in reference_decisions(module) if d['id'] == row['finding_id'])
+        self.assertEqual((decision['count'], decision['commit']), (39, commit))
+        for change in [dict(owner_response='NO'), dict(accepted_commit=''), dict(runtime_allowed=True),
+                       dict(human_review_required=True), dict(accepted_source_revision='invalid')]:
+            self.assertEqual(reference_decisions({key: {**review, **change}}), [])
 
     def test_product_and_age_specific_schedules(self):
         for age, start, maximum in [(12, 1, 2), (23, 1, 2), (24, 1, 4), (83, 1, 4), (84, 2, 4), (143, 2, 4)]:

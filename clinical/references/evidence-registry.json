@@ -4343,7 +4343,7 @@
       "stored_version": "v1.38 expanded outpatient registry 2026-10-04",
       "last_checked": "2026-12-15",
       "status": "green",
-      "note": "GREEN records the owner acceptance of 2026-11-14 only. The focused update of 2026-12-14 is a review candidate, not covered by the previous acceptance. Verify the actual product, indication, dose, patient and interactions.",
+      "note": "The prior owner acceptance of 2026-11-14 is preserved. PED-AMB-20261214 records acceptance of 39 updates at 87f6aeb1 only. Later changes, individual prescriptions, translations, products and release remain outside that decision.",
       "focused_review": {
         "date": "2026-11-14",
         "outcome": "green",
@@ -4372,10 +4372,18 @@
         "report": "qa/PED_AMB_20261214.md",
         "finding_id": "PED-AMB-20261214",
         "scope": "89 regimen IDs screened. Focused primary-source checks and selected product labels only. No blanket product, translation or clinical release verification.",
-        "status": "candidate_pending_clinical_review",
+        "status": "owner_accepted_reference_applied_release_pending",
         "changes_in_regimen_records": 39,
-        "human_review_required": true,
-        "runtime_allowed": false
+        "human_review_required": false,
+        "runtime_allowed": false,
+        "owner_response": "SI",
+        "owner_response_literal": "SI",
+        "owner_response_date": "2026-12-14",
+        "owner_response_scope": "Las 39 modificaciones documentadas en 87f6aeb1, con sus variantes por fuente y bloqueos de seguridad. Se mantienen la revisión individual del paciente y del producto y los controles de liberación.",
+        "owner_acceptance_record": "qa/PEDIATRIC_OUTPATIENT_OWNER_ACCEPTANCE_2026-12-14.json",
+        "accepted_commit": "87f6aeb172c78d4a52f86b91b07cb0efa64f1537",
+        "accepted_source_revision": "81e921ccddf2afbbe69bc5c3e23e4a6dfce5e52a0180be3d205b3726b5995761",
+        "clinical_release_status": "CLINICALLY_PENDING"
       }
     },
     "clinical-note-diagnostic-support": {
