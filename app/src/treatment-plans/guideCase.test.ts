@@ -416,7 +416,9 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expect(line.condition).toContain('No combinar con esmolol');
     for(const med of ['Brevibloc','Esmolol IV','Esmolol10 mg/mL','BREVIBLOC2500'])expectHeld(simulate(row,{},'70','85','6','47','',med));
     expectHeld(simulate(row,{regimen:'trandate-infusion',reviewedRegimen:'trandate-infusion'}));
-    expect(simulate(cases.find(c=>c.id==='aorta-esmolol')!).lines).toEqual([]);
+    const esmolol=simulate(cases.find(c=>c.id==='aorta-esmolol')!);
+    expect(esmolol.lines).toEqual([]);
+    expect(JSON.stringify(esmolol.actions)).toContain('crisis asmática aguda y acidosis metabólica');
   });
   it.each(['Ibuprofeno p.n.c.r.','  IBUPROFENO P.N.C.R.  ','Ibuprofeno p.n.c.r.\n',
     'PNCR','PNCR (anafilaxia)','P.N.CR. (anafilaxia)','Ibuprofeno pncr','P-N-CR'])(

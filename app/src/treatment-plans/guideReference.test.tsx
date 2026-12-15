@@ -76,7 +76,7 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
   });
   it.each([
     ['potassium-emergencies','hypo-oral','40–96 mEq/día','ClCr <30 mL/min','oliguria <500 mL/día'],
-    ['hypertensive-emergencies','organ-injury','PAS <120 mmHg','FC <60 lpm','PAS <140 mmHg','Evitar nitroprusiato','AEMPS 55332'],
+    ['hypertensive-emergencies','organ-injury','PAS <120 mmHg','FC <60 lpm','PAS <140 mmHg','Evitar nitroprusiato','AEMPS 55332','verapamilo IV concomitante o en las 48 h previas','DailyMed · Brevibloc','nitroglicerina DailyMed'],
     ['upper-gi-bleeding','peptic','40–80 mg cada 12 h durante 72 h','máximo de ficha 20 mg','4 mg/h durante 71,5 h'],
   ] as const)('%s · comparadores sin episodio',async(id,branch,...terms)=>{
     await i18n.changeLanguage('es');

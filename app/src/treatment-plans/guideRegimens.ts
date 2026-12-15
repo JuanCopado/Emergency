@@ -54,7 +54,7 @@ const profiles:Regimen[]=[
     check:labetalol.check+' He confirmado objetivos de FC y PA del protocolo aórtico y descartado esmolol concomitante.',
     line:{...trandateBolus,condition:impulse}},
   {id:'aorta-esmolol',option:'aorta',branches:['organ-injury'],label:'Control inicial · esmolol · conciliación de presentación',
-    source:'46fb0277f37188',detail:'España · AEMPS 72608. Brevibloc 10 mg/mL no corresponde a la preparación de referencia de 20 mg/mL. Su ficha no recoge una pauta específica para disección. No trasladar la velocidad de otra formulación. Verificar protocolo con el equipo aórtico y farmacia. Monitorizar ECG y PA y detener titulación ante hipotensión o bradicardia.',
+    source:'46fb0277f37188',detail:'España · AEMPS 72608 §4.3. Excluir hipersensibilidad, bradicardia sinusal <50 lpm, disfunción sinusal, trastorno AV grave sin marcapasos o bloqueo AV de segundo o tercer grado, shock cardiogénico, hipotensión grave, insuficiencia cardiaca descompensada, verapamilo IV concomitante o en las 48 h previas, feocromocitoma sin tratar, hipertensión pulmonar, crisis asmática aguda y acidosis metabólica. Brevibloc 10 mg/mL no corresponde a la preparación de referencia de 20 mg/mL. Su ficha no recoge una pauta específica para disección. No trasladar la velocidad de otra formulación. Verificar protocolo con el equipo aórtico y farmacia. Monitorizar ECG y PA y detener titulación ante hipotensión o bradicardia.',
     check:'He revisado la necesidad de control del impulso y la seguridad del betabloqueo. Pendiente validar indicación, producto y titulación. Sin orden de esmolol.'},
   ...(['aorta','neuro'] as const).map(option=>({
     id:'vasonase-'+option,option,branches:['organ-injury'],source:'60d6ffca1461da',
