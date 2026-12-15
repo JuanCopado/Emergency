@@ -93,34 +93,7 @@ def _hepatic_alert(entry, patient):
           "Use a product-specific/adjusted regimen.")
     return None
 
-def evaluate(regimen_id, patient, active_medications=None, product=None, registry=None, rules=None):
-    registry=registry or _load(REGISTRY)
-    rules=rules or _load(RULES)
-    e=_entry(registry,regimen_id)
-    try:
-        outpatient_inputs(patient, product, e)
-    except ValueError as exc:
-        return {
-            "regimen_id": regimen_id, "drug": e["drug"], "blocked": True,
-            "prescription_status": "BLOCKED", "highest_severity": "STOP",
-            "counts": {"STOP": 1, "ALERT": 0, "CAUTION": 0, "INFO": 0},
-            "alerts": [_alert("STOP", "INVALID_NUMERIC_INPUT", str(exc), "Correct the numeric input before calculating.")],
-        }
-    drug=e["drug"]
-    drug_norm=_norm(drug)
-    classes=_drug_classes(drug,rules)
-    alerts=[]
-
-    # Safety-context completeness.
-    if "allergies" not in patient:
-        alerts.append(_alert("ALERT","ALLERGY_STATUS_NOT_DOCUMENTED",
-          "Drug-allergy status has not been explicitly reviewed for this prescription.",
-          "Confirm and document drug allergies before prescribing."))
-    if active_medications is None and "active_medications" not in patient:
-        alerts.append(_alert("ALERT","MEDICATION_RECONCILIATION_NOT_DOCUMENTED",
-          "Active medication reconciliation is missing, so interaction screening may be incomplete.",
-          "Confirm current medicines, including OTC/herbal products, before prescribing."))
-
+def _patient_criteria(e, patient, alerts):
     # Age/weight and registry-gate preflight.
     age=patient.get("age_months")
     if (e.get("min_age_months") is not None or e.get("max_age_months") is not None) and age is None:
@@ -145,6 +118,8 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
     if basis in {"fixed_weight_band","device"} and any(("min_weight_kg" in b or "min_weight_kg_inclusive" in b or "max_weight_kg" in b) for b in e.get("bands",[])) and patient.get("actual_weight_kg") is None:
         alerts.append(_alert("STOP","ACTUAL_WEIGHT_REQUIRED","Actual weight is required to select the correct dose/device band.","Enter current measured weight."))
 
+
+def _clinical_flags(e, patient, alerts):
     for gate in e.get("required_patient_flags",[]):
         if patient.get(gate["field"]) is not gate.get("equals",True):
             alerts.append(_alert("STOP","REQUIRED_CLINICAL_CRITERION_NOT_MET",
@@ -155,35 +130,33 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
             alerts.append(_alert("STOP","CLINICAL_EXCLUSION_PRESENT",
               gate.get("message",f"{gate['field']} excludes this regimen."),
               "Do not use this standard regimen while the exclusion is present.",details={"field":gate["field"]}))
-    for gate in e.get("minimum_patient_values",[]):
-        value=patient.get(gate["field"])
-        if value is None:
-            alerts.append(_alert("STOP","REQUIRED_CLINICAL_VALUE_MISSING",
-              gate.get("missing_message",f"{gate['field']} is required."),
-              "Enter/verify the required clinical value.",details={"field":gate["field"]}))
-        else:
-            try:
-                if float(value) < float(gate["minimum"]):
-                    alerts.append(_alert("STOP","CLINICAL_VALUE_BELOW_MINIMUM",
-                      gate.get("message",f"{gate['field']} is below the safe range for this regimen."),
-                      "Use the alternative/adjusted pathway.",details={"field":gate["field"],"value":value}))
-            except Exception:
-                alerts.append(_alert("STOP","CLINICAL_VALUE_INVALID",f"{gate['field']} is invalid.","Correct the clinical value."))
-    for gate in e.get("maximum_patient_values",[]):
-        value=patient.get(gate["field"])
-        if value is None:
-            alerts.append(_alert("STOP","REQUIRED_CLINICAL_VALUE_MISSING",
-              gate.get("missing_message",f"{gate['field']} is required."),
-              "Enter/verify the required clinical value.",details={"field":gate["field"]}))
-        else:
-            try:
-                if float(value) > float(gate["maximum"]):
-                    alerts.append(_alert("STOP","CLINICAL_VALUE_ABOVE_MAXIMUM",
-                      gate.get("message",f"{gate['field']} is above the safe range for this regimen."),
-                      "Use the alternative/adjusted pathway.",details={"field":gate["field"],"value":value}))
-            except Exception:
-                alerts.append(_alert("STOP","CLINICAL_VALUE_INVALID",f"{gate['field']} is invalid.","Correct the clinical value."))
 
+
+def _clinical_values(entry, patient, alerts):
+    for limit in ("minimum", "maximum"):
+        for gate in entry.get(f"{limit}_patient_values", []):
+            field = gate["field"]
+            value = patient.get(field)
+            if value is None:
+                alerts.append(_alert("STOP", "REQUIRED_CLINICAL_VALUE_MISSING",
+                  gate.get("missing_message", f"{field} is required."),
+                  "Enter/verify the required clinical value.", details={"field": field}))
+                continue
+            try:
+                cutoff = float(gate[limit])
+                outside = float(value) < cutoff if limit == "minimum" else float(value) > cutoff
+            except (KeyError, ValueError, TypeError, OverflowError):
+                alerts.append(_alert("STOP", "CLINICAL_VALUE_INVALID", f"{field} is invalid.", "Correct the clinical value."))
+                continue
+            if outside:
+                direction = "below" if limit == "minimum" else "above"
+                alerts.append(_alert("STOP", f"CLINICAL_VALUE_{direction.upper()}_{limit.upper()}",
+                  gate.get("message", f"{field} is {direction} the safe range for this regimen."),
+                  "Use the alternative/adjusted pathway.", details={"field": field, "value": value}))
+
+
+def _allergy_alerts(patient, drug, classes, rules, alerts):
+    drug_norm = _norm(drug)
     allergies=patient.get("allergies") or []
     for raw in allergies:
         a=_allergy_parts(raw)
@@ -221,8 +194,8 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
               "https://www.rch.org.au/clinicalguide/guideline_index/Antibiotic_prescribing_in_children_with_reported_penicillin_or_cephalosporin_allergy/",
               {"allergy":raw}))
 
-    active=active_medications if active_medications is not None else patient.get("active_medications") or []
-    active_names=[_med_name(x) for x in active if _med_name(x)]
+
+def _active_classes(active, active_names, rules):
     active_classes=set()
     for x in active:
         for cls in _med_classes(x):
@@ -231,7 +204,11 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
         for act in active_names:
             if any(_match_med(member,act) for member in members):
                 active_classes.add(cls)
+    return active_classes
 
+
+def _duplication_alerts(drug, classes, active_names, active_classes, rules, alerts):
+    drug_norm = _norm(drug)
     for name in active_names:
         if name==drug_norm or (name and drug_norm and (name in drug_norm or drug_norm in name)):
             alerts.append(_alert("ALERT","DUPLICATE_INGREDIENT",
@@ -246,6 +223,9 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
               dr["message"],"Review therapeutic duplication and cumulative dose before prescribing.",
               details={"drug_class":cls}))
 
+
+def _interaction_alerts(e, active_names, active_classes, rules, alerts):
+    drug_norm = _norm(e["drug"])
     for rule in rules.get("interactions",[]):
         if _norm(rule.get("drug",""))!=drug_norm: continue
         matched=[]
@@ -258,6 +238,9 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
             alerts.append(_alert(rule["severity"],"DRUG_INTERACTION:"+rule["id"],
               rule["message"],rule["action"],rule.get("source_url"),{"matched":sorted(set(matched))}))
 
+
+def _condition_alerts(e, patient, rules, alerts):
+    drug_norm = _norm(e["drug"])
     for rule in rules.get("condition_rules",[]):
         if rule.get("drug") and _norm(rule["drug"])!=drug_norm: continue
         if rule.get("categories") and e.get("category") not in rule["categories"]: continue
@@ -265,6 +248,8 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
             alerts.append(_alert(rule["severity"],"CONDITION:"+rule["id"],
               rule["message"],rule["action"],rule.get("source_url"),{"field":rule["field"]}))
 
+
+def _renal_alerts(e, patient, alerts):
     renal=e.get("renal_adjustment")
     if patient.get("known_renal_impairment") is True and renal:
         mode=renal.get("mode")
@@ -284,6 +269,9 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
                           "Use the renal-adjusted/product-specific regimen.",details={"egfr_mL_min":egfr}))
                 except Exception:
                     alerts.append(_alert("STOP","EGFR_INVALID","eGFR value is invalid.","Correct renal function data."))
+
+
+def _review_alerts(e, patient, alerts):
     hepatic_issue = _hepatic_alert(e, patient)
     if hepatic_issue:
         alerts.append(hepatic_issue)
@@ -301,6 +289,8 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
           "Known hepatic impairment but this regimen has no encoded hepatic dosing rule.",
           "Check the exact product SmPC/hepatic dosing reference before prescribing."))
 
+
+def _product_alerts(e, product, alerts):
     if product is not None and product.get("concentration_mg_per_ml") is not None:
         try:
             conc=float(product["concentration_mg_per_ml"])
@@ -324,6 +314,8 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
           "No product concentration is pre-verified for automatic volume calculation.",
           "Verify the exact product/SmPC concentration before calculating mL."))
 
+
+def _summarize(regimen_id, drug, alerts):
     seen=set(); dedup=[]
     for a in alerts:
         key=(a["severity"],a["code"],a["message"])
@@ -337,6 +329,49 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
       "highest_severity":next((s for s in ("STOP","ALERT","CAUTION","INFO") if counts[s]>0),None),
       "prescription_status":"BLOCKED" if counts["STOP"] else ("REVIEW_REQUIRED" if counts["ALERT"] else "OK_WITH_CAUTIONS" if counts["CAUTION"] else "OK")
     }
+
+
+def evaluate(regimen_id, patient, active_medications=None, product=None, registry=None, rules=None):
+    registry=registry or _load(REGISTRY)
+    rules=rules or _load(RULES)
+    e=_entry(registry,regimen_id)
+    try:
+        outpatient_inputs(patient, product, e)
+    except ValueError as exc:
+        return {
+            "regimen_id": regimen_id, "drug": e["drug"], "blocked": True,
+            "prescription_status": "BLOCKED", "highest_severity": "STOP",
+            "counts": {"STOP": 1, "ALERT": 0, "CAUTION": 0, "INFO": 0},
+            "alerts": [_alert("STOP", "INVALID_NUMERIC_INPUT", str(exc), "Correct the numeric input before calculating.")],
+        }
+    drug=e["drug"]
+    classes=_drug_classes(drug,rules)
+    alerts=[]
+
+    # Safety-context completeness.
+    if "allergies" not in patient:
+        alerts.append(_alert("ALERT","ALLERGY_STATUS_NOT_DOCUMENTED",
+          "Drug-allergy status has not been explicitly reviewed for this prescription.",
+          "Confirm and document drug allergies before prescribing."))
+    if active_medications is None and "active_medications" not in patient:
+        alerts.append(_alert("ALERT","MEDICATION_RECONCILIATION_NOT_DOCUMENTED",
+          "Active medication reconciliation is missing, so interaction screening may be incomplete.",
+          "Confirm current medicines, including OTC/herbal products, before prescribing."))
+    _patient_criteria(e, patient, alerts)
+    _clinical_flags(e, patient, alerts)
+    _clinical_values(e, patient, alerts)
+    _allergy_alerts(patient, drug, classes, rules, alerts)
+    active = active_medications if active_medications is not None else patient.get("active_medications") or []
+    active_names = [_med_name(x) for x in active if _med_name(x)]
+    active_classes = _active_classes(active, active_names, rules)
+    _duplication_alerts(drug, classes, active_names, active_classes, rules, alerts)
+    _interaction_alerts(e, active_names, active_classes, rules, alerts)
+    _condition_alerts(e, patient, rules, alerts)
+    _renal_alerts(e, patient, alerts)
+    _review_alerts(e, patient, alerts)
+    _product_alerts(e, product, alerts)
+    return _summarize(regimen_id, drug, alerts)
+
 
 if __name__=="__main__":
     import argparse
