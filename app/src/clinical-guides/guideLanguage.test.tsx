@@ -299,3 +299,17 @@ it.each(['pediatric-dka', 'pediatric-iv-fluid-therapy'] as const)(
     expect(container.querySelector('[data-testid="source-audit"]')).toBeNull();
   },
 );
+
+it.each(['pediatric-dka', 'pediatric-iv-fluid-therapy'] as const)(
+  'lets the reader print the original explicitly opened in the French source panel of %s', async id => {
+    const { container } = await renderAt('/guides/' + id, [{ path: '/guides/:id', element: <ClinicalGuides /> }], 'fr');
+    const panel = container.querySelector<HTMLDetailsElement>('details.guide-source')!;
+    expect(panel.open).toBe(false);
+    fireEvent.click(within(panel).getByText(/Consulter la source originale/));
+    expect(panel.open).toBe(true);
+    const original = panel.querySelector('.canonical-body')!;
+    expect(original).toHaveTextContent('ISPAD');
+    expect(original.closest('.no-print')).toBeNull();
+    expect(screen.getByTestId('guide-locale-treatment')).toHaveAttribute('data-coverage', 'pending');
+  },
+);

@@ -90,7 +90,7 @@ export function GuideReader({guide,lang,hideEnergy=false,planReference=false}:{g
     {reviewCopy?<ReviewText id={guide.id} lang={lang}/>:<>
     {precautions}
     <aside className="my-4 rounded-xl border p-4" lang="fr">La traduction intégrale est en cours de vérification. Document de simulation, sans validation clinique.</aside>
-    <details className="guide-source no-print"><summary>Consulter la source originale ({originalEs?'espagnol et anglais':'anglais'})</summary>{original}</details></>}
+    <details className="guide-source"><summary>Consulter la source originale ({originalEs?'espagnol et anglais':'anglais'})</summary>{original}</details></>}
   </>;
   if(!local) return guideLanguageState(guide,lang,sourceLanguage).reason==='source_language'?<>{localTreatment}{original}</>:treatment;
   if(guide.id==='empiric-antibiotics')return <>{localTreatment}
