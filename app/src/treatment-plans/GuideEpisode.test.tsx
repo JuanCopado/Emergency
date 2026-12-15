@@ -149,6 +149,7 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
   };
   checkLanguage();
   const note=structuredClone(rawNote) as ClinicalNotePayload;
+  note.encounter.encounter_id=current.encounter;
   note.language=code==='es'?'es-ES':code==='pt'?'pt-PT':code==='zh'?'zh':'en';
   note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
   note.evidence_refs=current.adultPlanReview!.evidenceRefs;
@@ -250,6 +251,7 @@ describe('IMP-12 · circuito sintético',()=>{
       expect(episodePlanDocumentsCurrent(current)).toBe(true);
       const receipt=current.adultPlanReview!;
       const note=structuredClone(rawNote) as ClinicalNotePayload;
+      note.encounter.encounter_id=current.encounter;
       note.language='es-ES';
       note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
       note.evidence_refs=receipt.evidenceRefs;
@@ -268,6 +270,27 @@ describe('IMP-12 · circuito sintético',()=>{
     expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
     expect(current.plan).toBe('Fin de la propuesta terapéutica revisada.');
   });
+  it.each(guideKeys)('%s · coteja episodio, alta y fuentes antes de proyectar',async id=>{
+    const {note}=await reviewedBranch(cases.find(c=>c.id===id)!);
+    const project=(payload:ClinicalNotePayload)=>candidateExportProjection(payload,current,{});
+    const refs=note.evidence_refs!;
+    expect(refs.length).toBeGreaterThan(0);
+    expect(project(structuredClone(note)).note.encounter.encounter_id).toBe(current.encounter);
+    const changes:Partial<ClinicalNotePayload>[]=[
+      {encounter:{...note.encounter,encounter_id:crypto.randomUUID()}},
+      {discharge:undefined},
+      ...(['report','treatment','instructions','follow_up','warning_signs'] as const).map(field=>({
+        discharge:{...note.discharge!,[field]:'EDICIÓN AJENA A LA REVISIÓN'},
+      })),
+      {evidence_refs:[]},
+      {evidence_refs:[...refs,refs[0]!]},
+      {evidence_refs:[{...refs[0]!,id:'ajena'},...refs.slice(1)]},
+      {evidence_refs:[{id:refs[0]!.id,catalog:'acute'},...refs.slice(1)]},
+    ];
+    for(const change of changes)expect.soft(()=>project({...note,...change})).toThrow(/revisión/);
+    expect(project(note).note.evidence_refs).toEqual(refs);
+  });
+
   it.each(guideKeys)('%s · rechaza una segunda copia editada antes de proyectar el informe',async id=>{
     const {note}=await reviewedBranch(cases.find(c=>c.id===id)!);
     const part=current.adultPlanDocuments!.parts.report;
@@ -523,6 +546,7 @@ describe('IMP-12 · circuito sintético',()=>{
     const receipt=current.adultPlanReview!;
     expect(episodePlanDocumentsCurrent(current)).toBe(true);
     const note=structuredClone(rawNote) as ClinicalNotePayload;
+    note.encounter.encounter_id=current.encounter;
     note.language='es-ES';
     note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
     note.evidence_refs=receipt.evidenceRefs;
@@ -638,6 +662,7 @@ describe('IMP-12 · circuito sintético',()=>{
     expect(current.workspaceFinal).toContain('lado derecho · sitio previsto Intercostal lateral');
     const project=(language:ClinicalNotePayload['language']='es-ES')=>{
       const note=structuredClone(rawNote) as ClinicalNotePayload;
+      note.encounter.encounter_id=current.encounter;
       note.language=language;
       note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
       note.evidence_refs=current.adultPlanReview?.evidenceRefs??[];
@@ -877,6 +902,7 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
     const receipt=current.adultPlanReview!;
     expect(episodePlanDocumentsCurrent(current)).toBe(true);
     const note=structuredClone(rawNote) as ClinicalNotePayload;
+    note.encounter.encounter_id=current.encounter;
     note.language='es-ES';
     note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
     const linked=(receipt.evidenceRefs??[]).map(ref=>ref.id);

@@ -10,11 +10,28 @@ import {episodePlanFacts} from './episodePlanFacts';
 import {episodePlanDocumentsCurrent} from './episodePlanDocuments';
 import {structuredAllergies} from '../clinical-note/allergyStatus';
 
+// Validate both inputs before replacing the report or looking up a cached receipt.
+function matchesGuideReview(note:ClinicalNotePayload,draft:Draft){
+  const {encounter,discharge,adultPlanReview}=draft;
+  const output=note.discharge;
+  const expected=adultPlanReview?.evidenceRefs;
+  const refs=note.evidence_refs;
+  return !!encounter&&note.encounter.encounter_id===encounter&&
+    !!output&&output.report===discharge.report&&output.instructions===discharge.instructions&&
+    output.treatment===discharge.treatment&&output.follow_up===discharge.followUp&&
+    output.warning_signs===discharge.warningSigns&&
+    !!expected?.length&&refs?.length===expected.length&&
+    expected.every(({catalog,id},i)=>refs[i]?.catalog===catalog&&refs[i]?.id===id);
+}
+
 /** Physician-supplied manual plan, not a claim that the backend generated/verified these doses. */
 export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,labels:Partial<Record<SectionField,string>>){
   if(!episodePlanDocumentsCurrent(draft)||note.therapeutic_plan)throw new Error('El plan conjunto necesita nueva revisión o ya existe otro plan estructurado.');
   if(!note.clinician_validation.reviewed||!note.privacy.direct_identifiers_removed||!note.privacy.free_text_screened)throw new Error('Completa revisión médica y privacidad antes de exportar.');
   const patient=episodePlanFacts(draft),review=draft.adultPlanReview!,docs=draft.adultPlanDocuments!;
+  const partial=isGuideKey(review.condition);
+  if(partial&&!matchesGuideReview(note,draft))
+    throw new Error('El episodio, el alta o las fuentes no coinciden con la revisión de la propuesta. Vuelve a revisar la nota.');
   if(!review.medicationSafetyReviewed||!review.reviewedActionIds?.length)throw new Error('Revisa las actuaciones y confirma la seguridad de la medicación del conjunto antes de exportar.');
   if(!patient.values.age||Number(patient.values.age)<18||patient.blocking||patient.conflicts.length)throw new Error('Datos del episodio sin aclarar.');
   const sections=structureFinalText(draft.workspaceFinal,labels);
@@ -24,7 +41,7 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
   const list=(s:string)=>s.split(/\r?\n/u).map(v=>v.trim()).filter(Boolean);
   const medications=text('meds')||patient.meds,allergies=text('allergies')||patient.allergies;
   const collections=appendProposalCollections({reports:note.complementary_tests,timeline:note.timeline},sections).next;
-  const partial=isGuideKey(review.condition);
+
   // The export follows the note. The separate UI warning stays in the interface.
   const target=note.language.split('-')[0]??'en';
   const notice=languageNotice[target]??languageNotice.en;
