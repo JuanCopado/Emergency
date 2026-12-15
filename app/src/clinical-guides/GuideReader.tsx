@@ -23,7 +23,7 @@ import { PotassiumCheck } from './PotassiumCheckPanel';
 import { guideLanguageState, useTranslationCatalog } from './guideLanguage';
 
 import {ShockEnergy} from './ShockEnergy';
-export function GuideReader({guide,lang,hideEnergy=false,planReference=false}:{guide:CanonicalGuide;lang:string;hideEnergy?:boolean;planReference?:boolean}) {
+export function GuideReader({guide,lang,hideEnergy=false,planReference=false,printOpenSource=false}:{guide:CanonicalGuide;lang:string;hideEnergy?:boolean;planReference?:boolean;printOpenSource?:boolean}) {
   useTranslationCatalog();
   const routed=useInRouterContext();
   const planLink=import.meta.env.DEV&&routed&&isGuideKey(guide.id)
@@ -90,7 +90,7 @@ export function GuideReader({guide,lang,hideEnergy=false,planReference=false}:{g
     {reviewCopy?<ReviewText id={guide.id} lang={lang}/>:<>
     {precautions}
     <aside className="my-4 rounded-xl border p-4" lang="fr">La traduction intégrale est en cours de vérification. Document de simulation, sans validation clinique.</aside>
-    <details className="guide-source"><summary>Consulter la source originale ({originalEs?'espagnol et anglais':'anglais'})</summary>{original}</details></>}
+    <details className={printOpenSource ? 'guide-source' : 'guide-source no-print'}><summary>Consulter la source originale ({originalEs?'espagnol et anglais':'anglais'})</summary>{original}</details></>}
   </>;
   if(!local) return guideLanguageState(guide,lang,sourceLanguage).reason==='source_language'?<>{localTreatment}{original}</>:treatment;
   if(guide.id==='empiric-antibiotics')return <>{localTreatment}
