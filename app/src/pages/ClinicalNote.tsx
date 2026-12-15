@@ -304,6 +304,8 @@ function ClinicalNoteEditor(){
  const [therapyCatalogError,setTherapyCatalogError]=useState(false);
  const [diagnosticBusy,setDiagnosticBusy]=useState(false);
  const noteRevision=useRef(0);
+ // An edit to discharge or reassessment supersedes in-flight files, even if reverted.
+ const documentRevision=useRef(0);
  const diagnosticRequestId=useRef(0);
  const therapyRequestId=useRef(0);
  const active=useRef(true);
@@ -503,7 +505,7 @@ function ClinicalNoteEditor(){
    return {restored:[...restored,...collections.restored],preserved:[...preserved,...collections.preserved]};
  }
  // Discharge documents are written after the plan: they need a new note review but do not change the clinical case.
- function touchDischarge(){setClinicianReviewed(false);}
+ function touchDischarge(){documentRevision.current+=1;setClinicianReviewed(false);}
  // Work 07/12 (70721ee4): explicit, clinician-initiated label after a line the clinician added; the statement itself is kept verbatim.
  // Work 07/12 (391f94f7): the label is inserted right after the stale value it resolves (`at`, an offset in the trimmed line),
  // so it cannot be read as a label for another field of the same line. The clinician's words are kept as written.
@@ -1025,11 +1027,12 @@ function ClinicalNoteEditor(){
  }
  async function doExport(format:'docx'|'pdf'|'json',part:ExportDocument='full'){
    if (exportBlocked) return;
-   const revision=noteRevision.current;
+   const revision=noteRevision.current,documentVersion=documentRevision.current;
    const planCourseTransfer=finalPlanTransferred&&workspacePlanTransfer&&finalPlanSource.evolution.length&&format!=='json'&&part!=='patient'
      ? {field:workspacePlanTransfer.field,source_text:workspacePlanTransfer.sourceText,evolution:finalPlanSource.evolution} : undefined;
    const linkedRevision=linkedRevisionRef.current,linkedReview=linkedReviewRef.current;
-   const isCurrent=()=>active.current&&revision===noteRevision.current&&linkedRevision===linkedRevisionRef.current&&linkedReview===linkedReviewRef.current;
+   const isCurrent=()=>active.current&&revision===noteRevision.current&&documentVersion===documentRevision.current&&
+     linkedRevision===linkedRevisionRef.current&&linkedReview===linkedReviewRef.current;
    setApiError('');setApiBusy(true);
    try{
      let note=buildNote(true);
