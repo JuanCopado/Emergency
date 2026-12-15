@@ -321,3 +321,20 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
     margin-bottom: 0;
   }
 }
+
+.heart-print-sheet { display: none; }
+@media print {
+  body:has(> .heart-print-sheet) > :not(.heart-print-sheet) { display: none !important; }
+  .heart-print-sheet, .heart-print-sheet * { visibility: visible; }
+  .heart-print-sheet {
+    display: block;
+    background: white;
+    color: black;
+    font-size: 10pt;
+    overflow-wrap: anywhere;
+    font-variant-ligatures: none;
+  }
+  .heart-print-sheet h1 { font-size: 16pt; font-weight: 700; }
+  .heart-print-sheet dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+  .heart-print-sheet dl > div { break-inside: avoid; }
+}

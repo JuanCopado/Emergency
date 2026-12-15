@@ -4,6 +4,7 @@ import { ReviewResult, ReviewNotice } from './ScoreReview';
 import ScoreIndex from './ScoreIndex';
 import scoreText from '../i18n/scoreText.json';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
@@ -19,7 +20,7 @@ import type { Field } from '../lib/score-document';
 
 type Score = {id:string;name:string;use:string;measures:string;version?:string;formula?:string;execution_note?:string;source_url:string;fields:Field[]};
 type Catalog = {revision:string;scores:Score[];total_scales:number;total_formulas:number;evidence:{status:string}};
-type Response = {score_id:string;revision:string;result:Record<string,unknown>;clinical_status:string};
+type Response = {score_id:string;revision:string;inputs?:Record<string,unknown>;result:Record<string,unknown>;clinical_status:string};
 class ScoreServiceError extends Error {}
 const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/,'');
 async function post<T>(path:string, body:unknown, signal?:AbortSignal):Promise<T> {
@@ -131,6 +132,18 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
           </label>})}</div>
           <div className="flex gap-2"><button className="btn-primary" disabled={busy} type="submit">{t(busy?'scores.calculating':id==='grace-2'?'scores.validateGrace':'scores.calculate')}</button><button className="btn-ghost" type="button" onClick={clear}>{t('scores.reset')}</button></div>
         </form>}
+        {!embedded && id === 'heart' && result?.score_id === id && result.revision === catalog.revision &&
+          result.inputs && result.result.status === 'complete' && createPortal(
+            <article className="heart-print-sheet">
+              <h1>HEART · {t('scores.result')}</h1>
+              <strong>{result.clinical_status}</strong>
+              <p>{t('scores.sourceNotice')}</p>
+              <div lang="en" dir="ltr">
+                <ClinicalValue value={result.inputs} sourceLanguage="en" />
+                <ClinicalValue value={result.result} sourceLanguage="en" />
+                <small>{result.revision}</small>
+              </div>
+            </article>, document.body)}
         {result&&<section ref={resultRef} tabIndex={-1} aria-label={t('scores.result')} aria-live="polite" className="card p-4 space-y-3">
           <h2 className="text-xl font-bold">{t('scores.result')}</h2>
           {extended&&id!=='news2'?<ReviewResult data={result.result} lang={lang} use={local(score.use)}/>:<>

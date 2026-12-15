@@ -189,7 +189,7 @@ class SyntheticFixtureIntegrityTests(unittest.TestCase):
         self.assertEqual({**rebuilt, 'source_sha256': committed['source_sha256']}, committed)
         self.assertEqual(destination.read_bytes(), original)
         self.assertEqual(result['output']['status'], 'CLINICALLY_PENDING')
-        self.assertEqual(len(result['output']['cases']), 1148)
+        self.assertEqual(len(result['output']['cases']), 1150)
         self.assertEqual(sum(row['scenario'] == 'nominal' for row in rebuilt['cases']), 89)
 
 

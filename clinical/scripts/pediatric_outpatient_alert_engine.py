@@ -71,13 +71,14 @@ def _hepatic_alert(entry, patient):
     hepatic = entry.get("hepatic_adjustment") or {}
     known = patient.get("known_hepatic_impairment")
     raw = patient.get("hepatic_severity")
-    if hepatic.get("block_if_severe"):
+    if hepatic.get("block_if_severe") or hepatic.get("mode") == "block_standard_regimen":
         if known is not True:
             if (known is not None and known is not False) or raw not in (None, ""):
                 return _alert("STOP", "HEPATIC_STATUS_CONFLICT",
                   "The liver impairment status and severity are inconsistent.",
                   "Check the hepatic history and severity before calculating.")
             return None
+    if hepatic.get("block_if_severe"):
         severity = raw.strip().lower() if isinstance(raw, str) else ""
         if severity == "severe":
             return _alert("STOP", "HEPATIC_SEVERE_BLOCK",
@@ -158,6 +159,12 @@ def _clinical_values(entry, patient, alerts):
 def _allergy_alerts(patient, drug, classes, rules, alerts):
     drug_norm = _norm(drug)
     allergies=patient.get("allergies") or []
+    related_names = {
+        "clindamycin": {"clindamicina", "lincomicina", "lincomycin"},
+        "clarithromycin": {"claritromicina"},
+        "trimethoprim sulfamethoxazole": {"cotrimoxazol", "cotrimoxazole", "trimetoprima",
+                                         "trimetoprim", "sulfametoxazol", "sulfamidas", "sulfas"},
+    }
     for raw in allergies:
         a=_allergy_parts(raw)
         if a["substance"] and (a["substance"]==drug_norm or a["substance"] in drug_norm or drug_norm in a["substance"]):
@@ -165,6 +172,12 @@ def _allergy_alerts(patient, drug, classes, rules, alerts):
               f"Recorded allergy matches {drug}.",
               "Do not prescribe until the allergy record is clarified or an alternative is chosen.",
               details={"allergy":raw}))
+        elif (related_names.get(drug_norm, set()).intersection(a["substance"].split()) or
+              (drug_norm == "trimethoprim sulfamethoxazole" and
+               re.search(r"\b(?:co trimoxazol[e]?|tmp smx|tmp smz)\b", a["substance"]))):
+            alerts.append(_alert("STOP", "ALLERGY_RECONCILIATION",
+                f"Possible hypersensitivity relevant to {drug}.",
+                "Clarify the allergy before prescribing.", details={"allergy":raw}))
         cls=rules.get("class_aliases",{}).get(a["class"],a["class"])
         if not cls and a["substance"]:
             alias_key=a["substance"].replace(" ","_")
@@ -251,7 +264,8 @@ def _condition_alerts(e, patient, rules, alerts):
 
 def _renal_alerts(e, patient, alerts):
     renal=e.get("renal_adjustment")
-    if patient.get("known_renal_impairment") is True and renal:
+    if renal and (patient.get("known_renal_impairment") is True or
+                  (renal.get("mode") == "standard_if_egfr_at_least" and patient.get("egfr_mL_min") is not None)):
         mode=renal.get("mode")
         if mode=="block_standard_regimen":
             alerts.append(_alert("STOP","RENAL_STANDARD_REGIMEN_BLOCKED",

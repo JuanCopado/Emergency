@@ -2867,7 +2867,7 @@
       "priority": "high",
       "primary_source": "ACEP Ultrasound Guidelines: Emergency, Point-of-Care, and Clinical Ultrasound Guidelines in Medicine",
       "stored_version": "ACEP 2023",
-      "last_checked": "2026-12-14",
+      "last_checked": "2026-12-15",
       "status": "green",
       "note": "General framework GREEN with the explicit owner acceptance of 2026-11-14 preserved. The separate pocus-image reference was accepted on 2026-11-20 in POCUS-REF-20261120 v1; image/clip interpretation performance remains unvalidated and the clinical-image-interpretation parent remains YELLOW. Future case bank planned, no automatic learning claimed.",
       "primary_source_url": "https://www.acep.org/siteassets/new-pdfs/policy-statements/ultrasound-guidelines--emergency-point-of-care-and-clinical-ultrasound-guidelines-in-medicine.pdf",
@@ -2898,6 +2898,14 @@
         "limitations": "Cotejo focal del marco general, no auditoría exhaustiva de 63 páginas ni validación del desempeño diagnóstico por aplicación, imagen/vídeo, entorno local o uso prospectivo. El enlace oficial PDF de ACEP requiere autenticación.",
         "unrelated_image_modules_unchanged": true,
         "clinical_release_authorized": false
+      },
+      "owner_review_d6_2026_12_15": {
+        "date_utc": "2026-12-15",
+        "date_bogota": "2026-12-14",
+        "owner": "Dr. Juan Copado",
+        "decision": "D6 VERDE",
+        "scope": "Aceptación del propietario tras cotejo parcial del 2026-12-15. La fuente registrada (ACEP Ultrasound Guidelines 2023) no se leyó: exige acceso de socio. Se leyó ACEP Emergency Ultrasound Imaging Criteria Compendium (aprobado en octubre de 2014; primeros 100 000 de 170 442 caracteres; edición vigente sin confirmar), que respalda la interpretación en el contexto clínico, las limitaciones, los falsos resultados en pulmón y parte de la documentación. Sin respaldo leído: exploración seriada y límite del fotograma aislado.",
+        "follow_up": "The access limit above applies to the Claude review only. Preserve the separate ACEP 2023 verification in focused_recheck_2026_12_14. No image interpretation approval."
       }
     },
     "pocus-image": {
@@ -4291,7 +4299,7 @@
       "primary_source": "Canonical multi-source registry: current specialty guidelines and original/validated score definitions; key anchors include AHA/ASA stroke, RCP NEWS2, SCCM Phoenix pediatric sepsis, NICE GCS/head injury, ESC PE/ACS and validated original score publications",
       "primary_source_url": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/",
       "stored_version": "Central registry v1.0 created 2026-10-03",
-      "last_checked": "2026-11-14",
+      "last_checked": "2026-12-15",
       "status": "green",
       "note": "Entrada manual o importación revisada de PDF con texto, TXT o analítica pegada en los 13 formularios interactivos. El médico selecciona la muestra, completa los campos y solicita el cálculo. GRACE conserva su derivación oficial. Los PDF escaneados requieren transcripción. La precisión en informes reales por centro sigue sin cuantificar. El alcance excluye la validación clínica prospectiva.",
       "focused_review": {
@@ -4304,6 +4312,14 @@
         "limits": "Los PDF escaneados requieren transcripción. La precisión en informes reales por centro sigue sin cuantificar. El alcance excluye la validación clínica prospectiva.",
         "report": "qa/CALCULATOR_DECISION_20261120.md",
         "technical_evidence": "https://github.com/JuanCopado/Emergency/pull/44"
+      },
+      "owner_review_d6_2026_12_15": {
+        "date_utc": "2026-12-15",
+        "date_bogota": "2026-12-14",
+        "owner": "Dr. Juan Copado",
+        "decision": "D6 VERDE",
+        "scope": "Cotejo parcial del 2026-12-15 sobre los 13 formularios. Seis con su fuente registrada (news2, sofa, sofa-2, curb65, glasgow-coma, years-pe). Cinco con fuente alternativa porque la registrada no abrió (perc, wells-dvt, wells-pe, glasgow-blatchford, nihss). heart según la decisión N1. grace-2 sin comprobar: gracescore.org no respondió. Sin verificar: población de validación, texto de interpretación, las 122 escalas sin formulario y las 45 fórmulas. Abiertos: R11 (NIHSS, ítems con UN) y R12 (Glasgow-Blatchford, urea 25 mmol/L).",
+        "follow_up": "R11 subsequently checked against the NINDS 2024 instrument. R12 remains open."
       }
     },
     "pediatric-outpatient-medications": {
@@ -4325,7 +4341,7 @@
       "primary_source": "Royal Children's Hospital pediatric acute pain/urticaria/gastroenteritis/asthma/antimicrobial guidance + GINA 2026 + NICE lower-UTI guidance + current SmPC/product labeling + Pediatric Pharmacy Association obesity dosing principles",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/",
       "stored_version": "v1.38 expanded outpatient registry 2026-10-04",
-      "last_checked": "2026-12-14",
+      "last_checked": "2026-12-15",
       "status": "green",
       "note": "GREEN records the owner acceptance of 2026-11-14 only. The focused update of 2026-12-14 is a review candidate, not covered by the previous acceptance. Verify the actual product, indication, dose, patient and interactions.",
       "focused_review": {

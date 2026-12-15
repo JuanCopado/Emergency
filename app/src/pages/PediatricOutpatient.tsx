@@ -11,7 +11,8 @@ import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import { useTranslation } from 'react-i18next';
 import errorCopy from './pediatricError.locales.json';
 import labelsEsFile from '../pediatrics/labels.es.json';
-import { calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog, regimensForDrug,
+import { MrsaProfile } from '../pediatrics/MrsaProfile';
+import { displayedRegimen, calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog, regimensForDrug,
   type Calculation, type Fields, type Gate, type Regimen, type Value } from '../pediatrics/catalog';
 
 const labels: Record<string, string> = {
@@ -215,7 +216,7 @@ function Flag({ field, title, values, change }: { field: string; title: string; 
     <span>{title}</span></label>;
 }
 
-function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValues?: Record<string, string> }) {
+function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; initialValues?: Record<string, string> }) {
   const ui = useClinicalUi();
   const text = useRegimenText();
   const episodeAge = useEpisodeAgeMonths();
@@ -232,6 +233,7 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
     ...(fromEpisode.has('age_months') && episodeAge !== null ? { age_months: episodeAge } : {}),
     ...(fromEpisode.has('actual_weight_kg') && episodeWeight !== null ? { actual_weight_kg: episodeWeight } : {}),
   });
+  const regimen = displayedRegimen(original, values.mrsa_profile);
   const [response, setResponse] = useState<Calculation>();
   const [calculation, setCalculation] = useState<Fields>();
   const [error, setError] = useState('');
@@ -248,7 +250,7 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
   const revision = useRef(0);
   const change = (field: string, value: string) => {
     revision.current += 1;
-    setValues((old) => ({ ...old, ...(field==='concentration'?{product_verified:'',external_verified:''}:{}), [field]: value }));
+    setValues((old) => ({ ...old, ...(field==='concentration'||field==='mrsa_profile'?{product_verified:'',external_verified:''}:{}), [field]: value }));
     setFromEpisode((old) => { if (!old.has(field)) return old; const next = new Set(old); next.delete(field); return next; });
     setResponse(undefined); setError(''); setBusy(false);
   };
@@ -366,6 +368,7 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
           <a className="underline" href="https://www.guia-abe.es/generalidades-antivirales-de-uso-en-pediatr%C3%ADa" target="_blank" rel="noreferrer">Guía-ABE · {tr('Antivirales pediátricos (España)','Antivirais pediátricos (Espanha)')}</a>
         </> : <p>{tr('La ficha general utiliza tramos de edad. Para gingivoestomatitis, selecciona la simulación por peso.','A ficha geral utiliza grupos etários. Para gengivoestomatite, selecione a simulação por peso.')}</p>}
       </fieldset>}
+      <MrsaProfile regimen={regimen} values={values} change={change} label={ui("Fuente")} />
       {requiredNumbers.some((f) => fromEpisode.has(f)) && <p className="text-sm text-muted" role="note" data-testid="episode-prefill-note">{ui("Edad o peso tomados del episodio actual; compruébelos con este paciente.")}</p>}
       {requiredNumbers.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{requiredNumbers.map((f) => input(f, ui(label(f))))}</div>}
       {(regimen.dose_mg_per_kg_range || durationRange || regimen.dose_model === 'fixed_volume_band') && <div className="grid gap-3 sm:grid-cols-2">

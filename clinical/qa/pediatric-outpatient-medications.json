@@ -1272,7 +1272,15 @@
       },
       "additional_source_urls": [
         "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0032/176882/DUG-Early-Intra.pdf"
-      ]
+      ],
+      "alternative_profile": {
+        "max_mg_per_dose": 320,
+        "source": "RCH Melbourne, AU, Antimicrobial guidelines, October 2026, cellulitis and note 3. Oral TMP/SMX 4/20 mg/kg twice daily (max 320/1600 mg per dose). Dose expressed in TMP. Not the Queensland cap or a UK product indication.",
+        "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+        "additional_source_urls": [
+          "https://www.medicines.org.uk/emc/product/6994/smpc"
+        ]
+      }
     },
     {
       "id": "clindamycin-mrsa-skin",
@@ -2871,11 +2879,20 @@
           "field": "suspected_bowel_obstruction_or_constipation_red_flag",
           "equals": true,
           "message": "laxative outpatient pathway is blocked when bowel obstruction or a constipation red flag suggests an organic/surgical cause"
+        },
+        {
+          "field": "impaired_cardiovascular_function",
+          "equals": true,
+          "message": "Movicol Paediatric Plain SmPC section 4.2 does not recommend disimpaction in children with impaired cardiovascular function. Review individually."
         }
       ],
       "additional_source_urls": [
         "https://www.nice.org.uk/guidance/cg99/chapter/Recommendations"
-      ]
+      ],
+      "renal_adjustment": {
+        "mode": "block_standard_regimen",
+        "message": "Movicol Paediatric Plain SmPC section 4.2 does not recommend disimpaction in children with impaired renal function. Review individually."
+      }
     },
     {
       "id": "lactulose-constipation-1mo18y",
@@ -2921,8 +2938,8 @@
         "dose is titrated to response",
         "contains manufacturing residues of lactose/galactose/fructose; check relevant intolerances"
       ],
-      "source": "NICE CG99 plus Duphalac 3.335 g/5 mL SmPC",
-      "source_url": "https://www.nice.org.uk/guidance/cg99/chapter/Recommendations",
+      "source": "NICE CG99 full guidance, table 4 (volume per dose). Duphalac UK SmPC 5525 for strength and precautions only, not for this dosing schedule.",
+      "source_url": "https://www.nice.org.uk/guidance/cg99/resources/full-guidance-pdf-245466253#page=12",
       "product_strength": "3.335 g/5 mL (667 mg/mL)",
       "excluded_patient_flags": [
         {
@@ -2930,6 +2947,9 @@
           "equals": true,
           "message": "laxative outpatient pathway is blocked when bowel obstruction or a constipation red flag suggests an organic/surgical cause"
         }
+      ],
+      "additional_source_urls": [
+        "https://www.medicines.org.uk/emc/product/5525/smpc"
       ]
     },
     {

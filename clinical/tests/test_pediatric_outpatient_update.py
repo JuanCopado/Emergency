@@ -74,6 +74,96 @@ class PediatricOutpatientUpdate(unittest.TestCase):
             with self.assertRaises(ValueError):
                 calculate(name, dict(age_months=age, actual_weight_kg=weight, **flags), selected_duration_days=10)
 
+    def test_mrsa_profiles_and_independent_limits(self):
+        self.assertEqual(calc("clindamycin-mrsa-skin", 120, 20)["dose_mg"], 200)
+        name = "tmp-smx-mrsa-skin"
+        for profile, weight, mg in [("queensland", 60, 160), ("rch-2026", 60, 240), ("rch-2026", 100, 320)]:
+            request = dict(regimen_id=name, patient=dict(age_months=156, actual_weight_kg=weight,
+                           allergies=[], active_medications=[], mrsa_profile=profile),
+                           product={"concentration_mg_per_ml": 8}, source_revision=build_catalog()["source_revision"])
+            response = calculate_request(request)
+            r = response["result"]
+            self.assertEqual((r["dose_mg"], r["doses_per_day"], r["duration_days"]), (mg, 2, 5))
+            self.assertEqual(r["volume_per_dose"]["exact_ml"], mg/8)
+            snapshot = response["export_report"]["snapshot"]["regimen"]
+            self.assertEqual(snapshot["source_url"], r["source_url"])
+            self.assertEqual(snapshot["max_mg_per_dose"], 160 if profile=="queensland" else 320)
+            self.assertIn("rch.org.au" if profile=="rch-2026" else "qld.gov.au", r["source_url"])
+            self.assertNotIn("alternative_profile", snapshot)
+        with self.assertRaises(ValueError):
+            calc(name, 120, 50, mrsa_profile="other")
+        with self.assertRaises(ValueError):
+            calc("clindamycin-mrsa-skin", 120, 50, mrsa_profile="rch-2026")
+
+    def test_allergies_and_inconsistent_organ_history(self):
+        cap = "clarithromycin-cap-penicillin-allergy"
+        smx = "tmp-smx-mrsa-skin"
+        cli = "clindamycin-mrsa-skin"
+        criteria = dict(nice_uncomplicated_cap_age_confirmed=True, cap_outpatient_criteria_met=True)
+        for name, allergen in [(cli,"clindamicina"),(cli,"lincomicina"),(cli,"lincomycin"),(cap,"claritromicina"),
+                               (smx,"co-trimoxazole"),(smx,"TMP/SMX"),(smx,"cotrimoxazol"),(smx,"sulfametoxazol"),(smx,"trimetoprima")]:
+            with self.subTest(allergen=allergen), self.assertRaises(MedicationSafetyStop):
+                calculate(name, dict(age_months=72, actual_weight_kg=22, allergies=[allergen], active_medications=[], **criteria))
+        self.assertEqual(calc(cap, 72, 22, egfr_mL_min=30, **criteria)["dose_mg"], 187.5)
+        for flags in [{}, {"known_renal_impairment":False}]:
+            with self.assertRaises(MedicationSafetyStop):
+                calc(cap, 72, 22, egfr_mL_min=15, **flags, **criteria)
+        with self.assertRaises(MedicationSafetyStop):
+            calc(smx, 72, 22, hepatic_severity="severe")
+        with self.assertRaises(MedicationSafetyStop):
+            calc("macrogol3350-electrolytes-disimpaction-5to11", 72, 22, known_renal_impairment=True)
+
+    def test_disimpaction_with_impaired_cardiovascular_function(self):
+        name = "macrogol3350-electrolytes-disimpaction-5to11"
+        self.assertEqual(calc(name, 72, 22)["duration_days"], 7)
+        with self.assertRaises(MedicationSafetyStop):
+            calc(name, 72, 22, impaired_cardiovascular_function=True)
+
+    def test_conflicting_liver_history_blocks_both_adjustment_modes_and_export(self):
+        from pediatric_result_exporter import export_request
+        for name in ("fexofenadine-allergic-rhinitis", "tmp-smx-mrsa-skin"):
+            patient = dict(age_months=72, actual_weight_kg=20, allergies=[], active_medications=[],
+                           known_renal_impairment=False)
+            body = dict(regimen_id=name, patient=patient, source_revision=build_catalog()["source_revision"])
+            original = calculate_request(body)["result"]
+            for flag in ({}, {"known_hepatic_impairment": False}):
+                with self.subTest(name=name, flag=flag):
+                    body["patient"] = dict(patient, hepatic_severity="severe", **flag)
+                    reply = calculate_request(body)
+                    self.assertTrue(reply["blocked"])
+                    self.assertNotIn("result", reply)
+                    self.assertIn("HEPATIC_STATUS_CONFLICT", [a["code"] for a in reply["safety"]["alerts"]])
+                    for fmt in ("pdf", "docx", "json"):
+                        with self.assertRaisesRegex(ValueError,"Export blocked"):
+                            export_request(dict(format=fmt, calculation=body, expected_result=original))
+
+    def test_rounding_respects_each_phase_limit(self):
+        result = calculate("azithromycin-pertussis-ge6mo",
+                           dict(age_months=132, actual_weight_kg=50, allergies=[], active_medications=[]),
+                           product={"concentration_mg_per_ml":40})
+        first, later = result["schedule"]
+        self.assertEqual(first["volume_per_dose"]["rounded_0_1_ml"], 12.5)
+        self.assertEqual(later["volume_per_dose"]["exact_ml"], 6.25)
+        self.assertEqual(later["max_mg_per_dose"], 250)
+        self.assertNotIn("rounded_0_1_ml", later["volume_per_dose"])
+        self.assertEqual(result["estimated_total_course_ml"], 37.5)
+
+    def test_no_rounding_above_daily_limit(self):
+        def dose(weight):
+            return calculate("paracetamol-pain-fever-home", dict(age_months=12, actual_weight_kg=weight,
+                ideal_weight_kg=weight, home_analgesia_antipyresis_appropriate=True),
+                {"concentration_mg_per_ml":24}, selected_duration_days=1)["volume_per_dose"]
+        self.assertEqual(dose(7)["exact_ml"], 4.375)
+        self.assertNotIn("rounded_0_1_ml", dose(7))
+        self.assertEqual(dose(8)["rounded_0_1_ml"], 5)
+        drops = calculate("paracetamol-pain-fever-home", dict(age_months=12, actual_weight_kg=7,
+            ideal_weight_kg=7, home_analgesia_antipyresis_appropriate=True),
+            {"concentration_mg_per_ml":24, "external_drop_factor_verified":True, "mg_per_drop":2,
+             "exact_product_name":"synthetic", "drop_factor_source_url":"https://example.invalid/fixture"},
+            selected_duration_days=1)
+        self.assertNotIn("drops_per_dose", drops)
+        self.assertEqual(drops["drops_status"], "rounded_drops_exceed_dose_limit")
+
     def test_clindamycin_and_api_snapshot(self):
         request = dict(regimen_id="clindamycin-mrsa-skin", patient=dict(
             age_months=120, actual_weight_kg=50, allergies=[], active_medications=[]),

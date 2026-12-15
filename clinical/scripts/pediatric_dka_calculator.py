@@ -5,7 +5,9 @@ from pediatric_numbers import positive as _positive, finite_result
 
 @finite_result
 def corrected_sodium(measured_na, glucose_mmol_l):
-    return _positive("measured_na", measured_na) + 0.4*(_positive("glucose_mmol_l", glucose_mmol_l)-5.5)
+    """ISPAD 2026, supplementary material 5, corrected sodium (both inputs in mmol/L)."""
+    glucose = _positive("glucose_mmol_l", glucose_mmol_l)
+    return _positive("measured_na", measured_na) + 1.6 * ((glucose - 5.6) / 5.6)
 
 @finite_result
 def insulin_ml_h(weight_kg, units_per_kg_h, concentration_units_ml):

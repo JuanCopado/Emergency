@@ -6,13 +6,13 @@
  "locales": {
   "es": {
    "review": "machine_draft_unreviewed",
-   "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "translatedBy": "Claude Code + Codex (ISPAD formula and source distinction)",
+   "date": "2026-12-15",
    "reviewedBy": null,
    "blocks": [
     {
-     "source": "4cd25cf4",
-     "text": "Alcance: cetoacidosis diabética en niños/adolescentes. No usar la vía de fluidos/bicarbonato de CAD/EHH del adulto. Tríada diagnóstica: glucosa >11 mmol/L, pH venoso <7,3 o bicarbonato <18 mmol/L, y cetonemia ≥3 mmol/L o cetonuria ≥2+."
+     "source": "f9942539",
+     "text": "Alcance: cetoacidosis diabética en niños/adolescentes. La verificación de ISPAD 2026 solo cubre las fórmulas siguientes. Se mantiene aparte el tratamiento RCH/PIC 2025 pendiente de revisión completa. No usar la vía de fluidos/bicarbonato de CAD/EHH del adulto. Tríada diagnóstica: glucosa >11 mmol/L, pH venoso <7,3 o bicarbonato <18 mmol/L, y cetonemia ≥3 mmol/L o cetonuria ≥2+."
     },
     {
      "source": "4804b7b9",
@@ -43,8 +43,8 @@
      "text": "Hipoglucemia <4 mmol/L: administrar **glucosa al 10% 2 mL/kg IV**, repetir si es necesario y continuar la insulina mientras se aumenta el aporte de glucosa. Si la glucosa sigue bajando pese a la glucosa al 10%, reducir la insulina (por ejemplo 0,1 -> 0,05 unidades/kg/h) dentro de la vía de CAD pediátrica."
     },
     {
-     "source": "57432145",
-     "text": "Sodio corregido (RCH): **Na corregido = Na medido + 0,4 x (glucosa - 5,5)** con la glucosa en mmol/L. Seguir la tendencia del sodio corregido y de la osmolalidad; comentar precozmente un Na corregido <125 o >150 mmol/L."
+     "source": "08cd4dd2",
+     "text": "Sodio corregido y osmolalidad efectiva (ISPAD 2026, [suplemento 5](https://doi.org/10.1159/hrp/adaag078), fórmulas). Con Na plasmático medido y glucosa en mmol/L, **Na corregido = Na medido + 1,6 x (glucosa - 5,6) / 5,6**. Osmolalidad efectiva (mOsm/kg) = 2 x Na medido + glucosa. No sustituir por el sodio corregido. Vigilar las tendencias. Los umbrales de escalada RCH se aplican a su propio método de corrección."
     },
     {
      "source": "40ba07ca",
@@ -70,13 +70,13 @@
   },
   "pt": {
    "review": "machine_draft_unreviewed",
-   "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "translatedBy": "Claude Code + Codex (ISPAD formula and source distinction)",
+   "date": "2026-12-15",
    "reviewedBy": null,
    "blocks": [
     {
-     "source": "4cd25cf4",
-     "text": "Âmbito: cetoacidose diabética em crianças/adolescentes. Não usar a via de fluidos/bicarbonato de CAD/EHH do adulto. Tríade diagnóstica: glicose >11 mmol/L, pH venoso <7,3 ou bicarbonato <18 mmol/L, e cetonemia ≥3 mmol/L ou cetonúria ≥2+."
+     "source": "f9942539",
+     "text": "Âmbito: cetoacidose diabética em crianças/adolescentes. A verificação da ISPAD 2026 abrange apenas as fórmulas abaixo. A via terapêutica RCH/PIC 2025 mantém-se separada até à revisão completa. Não usar a via de fluidos/bicarbonato de CAD/EHH do adulto. Tríade diagnóstica: glicose >11 mmol/L, pH venoso <7,3 ou bicarbonato <18 mmol/L, e cetonemia ≥3 mmol/L ou cetonúria ≥2+."
     },
     {
      "source": "4804b7b9",
@@ -107,8 +107,8 @@
      "text": "Hipoglicemia <4 mmol/L: administrar **glicose a 10% 2 mL/kg IV**, repetir se necessário e manter a insulina enquanto se aumenta o aporte de glicose. Se a glicose continuar a descer apesar da glicose a 10%, reduzir a insulina (por exemplo 0,1 -> 0,05 unidades/kg/h) dentro da via de CAD pediátrica."
     },
     {
-     "source": "57432145",
-     "text": "Sódio corrigido (RCH): **Na corrigido = Na medido + 0,4 x (glicose - 5,5)** com a glicose em mmol/L. Seguir a tendência do sódio corrigido e da osmolalidade; discutir precocemente um Na corrigido <125 ou >150 mmol/L."
+     "source": "08cd4dd2",
+     "text": "Sódio corrigido e osmolalidade efetiva (ISPAD 2026, [suplemento 5](https://doi.org/10.1159/hrp/adaag078), fórmulas). Com Na plasmático medido e glicose em mmol/L, **Na corrigido = Na medido + 1,6 x (glicose - 5,6) / 5,6**. Osmolalidade efetiva (mOsm/kg) = 2 x Na medido + glicose. Não substituir pelo sódio corrigido. Vigiar a evolução. Os limiares de escalada da RCH aplicam-se ao seu próprio método de correção."
     },
     {
      "source": "40ba07ca",

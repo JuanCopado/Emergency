@@ -222,6 +222,25 @@
       ]
     },
     {
+      "source_id": "src-0f96a45c",
+      "title": "Canonical multi-source registry: current specialty guidelines and original/validated score definitions; key anchors include AHA/ASA stroke, RCP NEWS2, SCCM Phoenix pediatric sepsis, NICE GCS/head injury, ESC PE/ACS and validated original score publications",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/",
+      "persistent_id": null,
+      "version": "Central registry v1.0 created 2026-10-03",
+      "publication_date": null,
+      "last_verified": "2026-12-15",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "clinical-scores-calculators"
+      ]
+    },
+    {
       "source_id": "src-0faca941",
       "title": "Royal Children's Hospital Emergency Airway Management current guideline + pediatric emergency airway/CICO guidance",
       "organization": null,
@@ -409,25 +428,6 @@
       "compound_identity": true,
       "modules": [
         "pediatric-dka"
-      ]
-    },
-    {
-      "source_id": "src-244fde60",
-      "title": "Royal Children's Hospital pediatric acute pain/urticaria/gastroenteritis/asthma/antimicrobial guidance + GINA 2026 + NICE lower-UTI guidance + current SmPC/product labeling + Pediatric Pharmacy Association obesity dosing principles",
-      "organization": "NICE",
-      "source_type": "regulatory_product_info",
-      "url": "https://www.rch.org.au/clinicalguide/",
-      "persistent_id": null,
-      "version": "v1.38 expanded outpatient registry 2026-10-04",
-      "publication_date": null,
-      "last_verified": "2026-12-14",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "pediatric-outpatient-medications"
       ]
     },
     {
@@ -830,6 +830,25 @@
       ]
     },
     {
+      "source_id": "src-51a5ef55",
+      "title": "ACEP Ultrasound Guidelines: Emergency, Point-of-Care, and Clinical Ultrasound Guidelines in Medicine",
+      "organization": "ACEP",
+      "source_type": "guideline",
+      "url": "https://www.acep.org/siteassets/new-pdfs/policy-statements/ultrasound-guidelines--emergency-point-of-care-and-clinical-ultrasound-guidelines-in-medicine.pdf",
+      "persistent_id": null,
+      "version": "ACEP 2023",
+      "publication_date": null,
+      "last_verified": "2026-12-15",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "pocus"
+      ]
+    },
+    {
       "source_id": "src-51f85b9a",
       "title": "Society for Endocrinology hyponatraemia emergency guidance; European hyponatraemia clinical practice guideline; Evaluation and management of hypernatremia in adults: clinical perspectives; Adult hypernatremia correction systematic review; ESE/ERA hyponatraemia candidate guideline; ERA guideline collaboration directory; ESE published guideline directory entry;Pattamin2026 hypernatraemia target-trial emulation;You et al6Nov2026 correction meta-analysis",
       "organization": "Society for Endocrinology",
@@ -1172,6 +1191,25 @@
       ]
     },
     {
+      "source_id": "src-76c1b2cf",
+      "title": "Royal Children's Hospital pediatric acute pain/urticaria/gastroenteritis/asthma/antimicrobial guidance + GINA 2026 + NICE lower-UTI guidance + current SmPC/product labeling + Pediatric Pharmacy Association obesity dosing principles",
+      "organization": "NICE",
+      "source_type": "regulatory_product_info",
+      "url": "https://www.rch.org.au/clinicalguide/",
+      "persistent_id": null,
+      "version": "v1.38 expanded outpatient registry 2026-10-04",
+      "publication_date": null,
+      "last_verified": "2026-12-15",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "pediatric-outpatient-medications"
+      ]
+    },
+    {
       "source_id": "src-78e987b4",
       "title": "ERC/RCUK adult advanced life support",
       "organization": "ERC",
@@ -1208,25 +1246,6 @@
       "compound_identity": true,
       "modules": [
         "delirium"
-      ]
-    },
-    {
-      "source_id": "src-7e81f8ee",
-      "title": "ACEP Ultrasound Guidelines: Emergency, Point-of-Care, and Clinical Ultrasound Guidelines in Medicine",
-      "organization": "ACEP",
-      "source_type": "guideline",
-      "url": "https://www.acep.org/siteassets/new-pdfs/policy-statements/ultrasound-guidelines--emergency-point-of-care-and-clinical-ultrasound-guidelines-in-medicine.pdf",
-      "persistent_id": null,
-      "version": "ACEP 2023",
-      "publication_date": null,
-      "last_verified": "2026-12-14",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "pocus"
       ]
     },
     {
@@ -3466,25 +3485,6 @@
       "compound_identity": true,
       "modules": [
         "anaphylaxis"
-      ]
-    },
-    {
-      "source_id": "src-f62f0238",
-      "title": "Canonical multi-source registry: current specialty guidelines and original/validated score definitions; key anchors include AHA/ASA stroke, RCP NEWS2, SCCM Phoenix pediatric sepsis, NICE GCS/head injury, ESC PE/ACS and validated original score publications",
-      "organization": "AHA/ASA",
-      "source_type": "guideline",
-      "url": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/",
-      "persistent_id": null,
-      "version": "Central registry v1.0 created 2026-10-03",
-      "publication_date": null,
-      "last_verified": "2026-11-14",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "clinical-scores-calculators"
       ]
     },
     {
@@ -5896,7 +5896,7 @@
     ],
     "pocus": [
       {
-        "source_id": "src-7e81f8ee",
+        "source_id": "src-51a5ef55",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -6538,14 +6538,14 @@
     ],
     "clinical-scores-calculators": [
       {
-        "source_id": "src-f62f0238",
+        "source_id": "src-0f96a45c",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "pediatric-outpatient-medications": [
       {
-        "source_id": "src-244fde60",
+        "source_id": "src-76c1b2cf",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }

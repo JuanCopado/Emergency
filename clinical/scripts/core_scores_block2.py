@@ -5,9 +5,10 @@ import math
 
 SOURCES={
   "heart":{
-    "authority":"Original/validated HEART literature",
-    "url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6005932/",
-    "version":"HEART 0-10 using local troponin upper reference limit ratio",
+    "authority":"Backus et al. 2013, Table 1, p. 2154 (troponin)",
+    "secondary_url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6005932/",
+    "url":"https://doi.org/10.1016/j.ijcard.2013.01.255",
+    "version":"HEART 0-10 · troponin / local ULN: <=1 = 0, >1 and <3 = 1, >=3 = 2",
   },
   "grace-2":{
     "authority":"GRACE 2.0 ACS Risk Calculator",
@@ -59,7 +60,7 @@ def calculate_heart(data):
 
     trop=_num(data["troponin_multiple_uln"],"troponin_multiple_uln")
     if trop<0: raise ValueError("troponin_multiple_uln cannot be negative")
-    trop_score=0 if trop<=1 else 1 if trop<=3 else 2
+    trop_score=0 if trop<=1 else 1 if trop<3 else 2
 
     components={"history":history_map[h],"ecg":ecg_map[e],"age":age_score,"risk_factors":rf_score,"troponin":trop_score}
     total=sum(components.values())

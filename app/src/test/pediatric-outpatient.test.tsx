@@ -9,6 +9,18 @@ afterEach(() => vi.restoreAllMocks());
 const mount = (id = '') => renderAt(`/pediatrics${id ? `?regimen=${id}` : ''}`, [{ path: '/pediatrics', element: <PediatricOutpatient /> }], 'es');
 const enter = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 const answer = (body: unknown, ok = true) => ({ ok, json: async () => body }) as Response;
+it('keeps the selected TMP/SMX source distinct from the other territory', async () => {
+  mount('tmp-smx-mrsa-skin');
+  const selector = await screen.findByLabelText(/Fuente · TMP\/SMX/);
+  expect(selector).toHaveValue('queensland');
+  const source = () => screen.getByText('Consultar fuente canónica');
+  expect(source()).toHaveAttribute('href', expect.stringContaining('qld.gov.au'));
+  fireEvent.change(selector, { target: { value: 'rch-2026' } });
+  expect(source()).toHaveAttribute('href', expect.stringContaining('rch.org.au'));
+  fireEvent.change(selector, { target: { value: 'queensland' } });
+  expect(source()).toHaveAttribute('href', expect.stringContaining('qld.gov.au'));
+});
+
 const paracetamol = 'paracetamol-pain-fever-home';
 
 const tick = (label: string) => fireEvent.click(screen.getByLabelText(label));
@@ -88,7 +100,7 @@ it('renders canonical dose, ideal weight, limits, administration and the unconfi
 it('submits stable IDs and explicit data to the canonical backend and shows computed course', async () => {
   const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(answer({ blocked: false,
     safety: { prescription_status: 'REVIEW_REQUIRED', alerts: [] },
-    result: { dose_mg: 525, volume_per_dose: { exact_ml: 21.875, rounded_0_1_ml: 21.9 }, total_doses: 8, estimated_total_course_ml: 175 } }));
+    result: { dose_mg: 525, volume_per_dose: { exact_ml: 21.875 }, total_doses: 8, estimated_total_course_ml: 175 } }));
   await mount(paracetamol);
   enter('Edad (meses)', '120'); enter('Peso real (kg)', '55'); enter('Peso ideal (kg)', '35');
   tick('home analgesia antipyresis appropriate');
@@ -97,7 +109,7 @@ it('submits stable IDs and explicit data to the canonical backend and shows comp
   fireEvent.click(screen.getByLabelText('He verificado la concentración del producto exacto'));
   fireEvent.click(screen.getByRole('button', { name: 'Comprobar y calcular' }));
   const result = await screen.findByRole('region', { name: 'Resultado pediátrico' });
-  expect(result).toHaveTextContent('525'); expect(result).toHaveTextContent('21,9'); expect(result).toHaveTextContent('175');
+  expect(result).toHaveTextContent('525'); expect(result).not.toHaveTextContent('21,9'); expect(result).toHaveTextContent('175');
   const summary = within(result).getByLabelText('Cálculo y pauta');
   expect(summary).toHaveTextContent('525'); expect(summary).toHaveTextContent('21,875');
   expect(result).toHaveTextContent('Número total de tomas'); expect(result).toHaveTextContent('8');

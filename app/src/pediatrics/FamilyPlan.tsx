@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 
 import { createPortal, flushSync } from 'react-dom';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { parsePatientWeight } from '../lib/patientWeight';
+import { MrsaProfile } from './MrsaProfile';
 import { findRegimen, type Fields, type Regimen, type Value } from './catalog';
 import { doseDeviceForDisplay } from './doseDeviceDisplay';
 import { carePathway, carePathways, coSelectionRestriction } from './conditionPlans';
@@ -183,6 +184,7 @@ function LineFields({ line: { regimen, values }, change, text, ui }: {
   const rangeText = (range: unknown[]) => range.join('–');
   return <fieldset className="space-y-2 rounded-xl border border-border p-3">
     <legend className="font-bold">{text.drug(regimen)}</legend>
+    <MrsaProfile regimen={regimen} values={values} change={change} label={ui('Fuente')} />
     {Array.isArray(regimen.dose_mg_per_kg_range) && <Input name="selected_dose_per_kg" decimal
       label={ui('Dosis elegida dentro del rango (mg/kg)') + ` · ${rangeText(regimen.dose_mg_per_kg_range)}`}
       value={values.selected_dose_per_kg} change={change} />}
@@ -526,12 +528,13 @@ export default function FamilyPlan({ Summary, Details, translate }: {
 
   function changeLine(id: string, field: string, value: string) {
     invalidate();
-    if (field === 'product_selection' || field === 'concentration') setExternalReviewed(false);
+    if (field === 'product_selection' || field === 'concentration' || field === 'mrsa_profile') setExternalReviewed(false);
     const regimen = lines.find(line => line.regimen.id === id)?.regimen;
     const preferred = regimen ? preferredExternalConcentration(regimen)?.concentration : undefined;
     setLocal(old => ({
       ...old, [id]: {
         ...old[id],
+        ...(field === 'mrsa_profile' ? { product_verified: '', external_verified: '' } : {}),
         ...(field === 'product_selection' ? { concentration: value === 'preferred-external' && preferred != null
           ? String(preferred) : value === 'external' ? '' : value } : {}),
         ...(field === 'concentration' ? { product_selection: 'external' } : {}), [field]: value,

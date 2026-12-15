@@ -4,6 +4,7 @@ import json
 import tempfile
 from copy import deepcopy
 from pathlib import Path
+from pediatric_outpatient_calculator import resolve_profile
 from pediatric_catalog import build_catalog, ROOT
 from clinical_note_exporter import export_sections_docx, export_sections_pdf
 
@@ -21,6 +22,7 @@ def lines(value, prefix=''):
 def build_report(payload, result):
     catalog = build_catalog()
     regimen = next(r for r in catalog['regimens'] if r['id'] == payload['regimen_id'])
+    regimen = resolve_profile(regimen, payload["patient"])
     evidence = json.loads((ROOT/'references/evidence-registry.json').read_text(encoding='utf-8'))['modules']['pediatric-outpatient-medications']
     snapshot = {
         'clinical_status': 'CLINICALLY_PENDING',

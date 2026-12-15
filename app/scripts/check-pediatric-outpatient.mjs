@@ -54,7 +54,7 @@ try {
   await page.getByLabel('He verificado la concentración del producto exacto', { exact: true }).check();
   await calculate(); await result().waitFor();
   const text = await result().innerText();
-  assert.match(text, /525/); assert.match(text, /21,9/); assert.match(text, /175/);
+  assert.match(text, /525/); assert.match(text, /21,875/); assert.doesNotMatch(text, /21,9/); assert.match(text, /175/);
   assert.equal(await result().evaluate(el => el === el.ownerDocument.activeElement), true);
   if (process.env.UI_QA_SCREENSHOTS) {
     mkdirSync(process.env.UI_QA_SCREENSHOTS, { recursive: true });
@@ -124,6 +124,22 @@ try {
     await result().waitFor();
     return reply.json();
   };
+  await choose('tmp-smx-mrsa-skin');
+  await field('age_months').fill('144');
+  await field('actual_weight_kg').fill('60');
+  const chq = (await checkedResult()).result;
+  assert.equal(chq.dose_mg, 160);
+  assert.match(chq.source_url, /qld\.gov\.au/);
+  await field('mrsa_profile').selectOption('rch-2026');
+  assert.equal(await result().count(), 0);
+  const rch = (await checkedResult()).result;
+  assert.equal(rch.dose_mg, 240);
+  assert.match(rch.source_url, /rch\.org\.au/);
+  await openDetails();
+  await field('allergies').fill('cotrimoxazol');
+  assert.equal(await result().count(), 0);
+  assert.equal((await checkedResult()).blocked, true);
+  console.log('PASS change of MRSA source and allergy invalidates the previous result');
   await choose('clarithromycin-cap-penicillin-allergy');
   await field('age_months').fill('60');
   await field('actual_weight_kg').fill('20');

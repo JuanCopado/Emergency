@@ -37,6 +37,11 @@ SOURCES = {
     },
 }
 
+# NINDS, updated February 2024, pp. 4–7. Item 11 is always scored.
+NIHSS_UN_ALLOWED = frozenset({
+    "5a_left_arm", "5b_right_arm", "6a_left_leg", "6b_right_leg", "7_limb_ataxia", "10_dysarthria",
+})
+
 NIHSS_ITEM_MAX = {
     "1a_loc": 3,
     "1b_loc_questions": 2,
@@ -158,11 +163,13 @@ def calculate_nihss(data):
     for item, maximum in NIHSS_ITEM_MAX.items():
         value = items[item]
         if isinstance(value, str) and value.strip().upper() == "UN":
+            if item not in NIHSS_UN_ALLOWED:
+                raise ValueError(f"{item}: UN is not allowed; expected integer 0-{maximum}")
             normalized[item] = "UN"
             untestable.append(item)
             continue
         if isinstance(value, bool) or not isinstance(value, int) or value < 0 or value > maximum:
-            raise ValueError(f"{item}: expected integer 0-{maximum} or UN")
+            raise ValueError(f"{item}: expected integer 0-{maximum}" + (" or UN" if item in NIHSS_UN_ALLOWED else ""))
         normalized[item] = value
 
     if untestable:

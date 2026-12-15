@@ -45,3 +45,28 @@ it('shows server failure without retaining a previous result',async()=>{
   expect(await screen.findByRole('alert')).toHaveTextContent('Canonical gate');
   expect(screen.queryByRole('region',{name:'Resultado e interpretación'})).toBeNull();
 });
+
+it('prints only the current stand-alone HEART response and removes it on edit', async () => {
+  const heart = { ...catalog.scores[0], id: 'heart', name: 'HEART', fields: [
+    { key: 'troponin_multiple_uln', label: 'Troponina', type: 'number', unit: 'ULN', minimum: 0, optional: false },
+  ] };
+  const inputs = { troponin_multiple_uln: 3 };
+  const reply = { ...output, score_id: 'heart', inputs, result: {
+    id: 'heart', status: 'complete', components: { troponin: 2 }, total: 10,
+    source: { authority: 'Backus 2013', version: '>=3 = 2' },
+  }, document: 'private raw input' };
+  vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(response({ ...catalog, scores: [heart] }))
+    .mockResolvedValueOnce(response(reply));
+  await renderAt('/scores?score=heart', [{ path: '/scores', element: <ClinicalScores /> }], 'es');
+  const field = await screen.findByLabelText(/Troponina/);
+  const sheet = () => document.querySelector('.heart-print-sheet');
+  expect(sheet()).toBeNull();
+  fireEvent.change(field, { target: { value: '3' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Calcular' }));
+  await waitFor(() => expect(sheet()).toHaveTextContent('Backus 2013'));
+  expect(sheet()).toHaveTextContent('CLINICALLY_PENDING');
+  expect(sheet()).toHaveTextContent('>=3 = 2');
+  expect(sheet()).not.toHaveTextContent('private raw input');
+  fireEvent.change(field, { target: { value: '1' } });
+  expect(sheet()).toBeNull();
+});

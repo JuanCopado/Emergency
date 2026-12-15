@@ -189,7 +189,8 @@ class PediatricCatalogContract(unittest.TestCase):
         payload['patient']['home_analgesia_antipyresis_appropriate'] = True
         result = calculate_request(payload)['result']
         self.assertEqual(result['dose_mg'], 525)
-        self.assertEqual(result['volume_per_dose']['rounded_0_1_ml'], 21.9)
+        self.assertNotIn('rounded_0_1_ml', result['volume_per_dose'])
+        self.assertIn('exceeds', result['volume_per_dose']['warning'])
         self.assertEqual(result['total_doses'], 8)
         self.assertEqual(result['estimated_total_course_ml'], 175)
         payload['source_revision'] = 'stale'

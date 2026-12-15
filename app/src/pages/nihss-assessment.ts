@@ -214,7 +214,7 @@ export function nihssHelpFor(scoreId: string, fieldKey: string): NihssItemHelp |
 }
 
 export function nihssOptionDescription(help: NihssItemHelp, value: string | number | boolean): string | undefined {
-  if (value === 'UN') return help.untestable ? 'UN · No evaluable según el instrumento (sin total)' : 'UN · Abstención técnica (sin total)';
+  if (value === 'UN' && help.untestable) return 'UN · No evaluable según el instrumento (sin total)';
   const anchor = typeof value === 'number' ? help.anchors[String(value)] : undefined;
   return anchor ? `${value} · ${anchor}` : undefined;
 }

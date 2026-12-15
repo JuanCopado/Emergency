@@ -7,7 +7,7 @@ export function NihssAssessmentIntro() {
     <div className="space-y-1 text-sm" lang="es">
       <p className="font-semibold">Ayuda de exploración NIHSS en español · pendiente de revisión médica</p>
       <p>Material para revisión y simulación, basado en el cuadernillo NINDS de marzo de 2025 (en inglés). El cálculo conserva la referencia de su ficha.</p>
-      <p>Explora en el orden del instrumento y registra lo observado en cada apartado. Según el campo, UN indica una excepción del instrumento o una abstención técnica de la aplicación. Cualquier UN deja el cálculo sin total.</p>
+      <p>Explora en el orden del instrumento y registra lo observado en cada apartado. Usa UN solo en los apartados que lo permiten y documenta el motivo. Cualquier UN deja el cálculo sin total.</p>
     </div>
   );
 }

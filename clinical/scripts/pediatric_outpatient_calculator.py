@@ -38,6 +38,18 @@ def load_registry(path=REGISTRY):
 def _num(v,name):
     return finite_number(name, v)
 
+def resolve_profile(entry, patient):
+    regimen = dict(entry)
+    alternative = regimen.pop("alternative_profile", None)
+    profile = patient.get("mrsa_profile")
+    if profile is not None:
+        if not alternative or profile not in ("queensland", "rch-2026"):
+            raise ValueError("Invalid MRSA profile for this regimen")
+        if profile == "rch-2026":
+            regimen.update(alternative)
+    return regimen
+
+
 def _entry(registry, regimen_id):
     for x in registry.get("entries",[]):
         if x.get("id")==regimen_id:
@@ -281,11 +293,12 @@ def _band_dose(e, patient, doses_per_day, duration, selected_duration_days, resu
     return dose, doses_per_day, duration
 
 
-def _phase_volume(entry, product, phase):
+def _phase_volume(entry, patient, product, phase):
     """Use the same product and drop checks for single and multi-phase regimens."""
     if product is None or product.get("concentration_mg_per_ml") is None:
         return 0.0
     _dose_volume(entry, phase["dose_mg"], product, phase)
+    _guard_rounding(entry, patient, phase, phase.get("doses_per_day"))
     phase["estimated_phase_ml"] = phase["volume_per_dose"]["exact_ml"] * phase["total_phase_doses"]
     return phase["estimated_phase_ml"]
 
@@ -303,7 +316,7 @@ def _daily_schedule(e, patient, product, result):
         phase_doses_per_day=int(positive("phase doses_per_day",phase.get("doses_per_day",1)))
         phase_out["total_phase_doses"]=phase_days*phase_doses_per_day
         course_doses += phase_out["total_phase_doses"]
-        course_ml += _phase_volume(e, product, phase_out)
+        course_ml += _phase_volume(e, patient, product, phase_out)
         schedule.append(phase_out)
     result.update({"dosing_weight_kg":w,"schedule":schedule,"total_doses":course_doses})
     if product is not None and product.get("concentration_mg_per_ml") is not None:
@@ -330,7 +343,7 @@ def _fixed_schedule(e, patient, product, result):
         phase_doses=int(positive("total_phase_doses",phase.get("total_phase_doses",phase.get("doses",1))))
         phase_out["total_phase_doses"]=phase_doses
         course_doses += phase_doses
-        course_ml += _phase_volume(e, product, phase_out)
+        course_ml += _phase_volume(e, patient, product, phase_out)
         schedule.append(phase_out)
     result["schedule"]=schedule
     result["total_doses"]=course_doses
@@ -376,6 +389,28 @@ def _dose_volume(e, dose, product, result):
 
     if dose is not None and product is None and e.get("liquid_capable",False):
         result["volume_status"]="concentration_required_for_ml"
+
+
+def _guard_rounding(e, patient, result, frequency):
+    volume = result.get("volume_per_dose")
+    if not volume or not volume.get("concentration_mg_per_ml"):
+        return
+    limits = [scope["max_mg_per_dose"] for scope in (e, result, result.get("matched_band") or {})
+              if scope.get("max_mg_per_dose")]
+    if frequency and e.get("adult_max_daily_mg"):
+        limits.append(e["adult_max_daily_mg"] / frequency)
+    if frequency and e.get("daily_max_mg_per_kg"):
+        limits.append(e["daily_max_mg_per_kg"] * _weight(e, patient) / frequency)
+    if not limits:
+        return
+    limit = min(limits) + 1e-9
+    if volume["rounded_0_1_ml"] * volume["concentration_mg_per_ml"] > limit:
+        del volume["rounded_0_1_ml"]
+        volume["warning"] = "Rounding to 0.1 mL exceeds a dose limit. Review the exact volume and measuring device."
+    drops = result.get("drops_per_dose")
+    if drops and (drops.get("delivered_mg_at_rounded_drops") or 0) > limit:
+        del result["drops_per_dose"]
+        result["drops_status"] = "rounded_drops_exceed_dose_limit"
 
 
 def _check_course_totals(e, patient, dose, doses_per_day, duration, result):
@@ -450,7 +485,7 @@ def _calculate_model(e, patient, product, selected_dose_per_kg, selected_duratio
 @finite_result
 def calculate(regimen_id, patient, product=None, selected_dose_per_kg=None, selected_duration_days=None, selected_volume_ml=None, registry=None, active_medications=None):
     registry=registry or load_registry()
-    entry=_entry(registry,regimen_id)
+    entry=resolve_profile(_entry(registry,regimen_id), patient)
     outpatient_inputs(patient, product, entry)
     finite_tree(entry, "regimen")
     for name, value in (("selected_dose_per_kg", selected_dose_per_kg),
@@ -477,6 +512,7 @@ def calculate(regimen_id, patient, product=None, selected_dose_per_kg=None, sele
     dose, doses_per_day, duration = _calculate_model(e, patient, product, selected_dose_per_kg, selected_duration_days, selected_volume_ml, result)
     _dose_volume(e, dose, product, result)
     _check_course_totals(e, patient, dose, doses_per_day, duration, result)
+    _guard_rounding(e, patient, result, doses_per_day)
     return result
 
 if __name__=="__main__":

@@ -31,7 +31,7 @@ const catalog = {
     source_url: 'https://www.ninds.nih.gov/sites/default/files/documents/NIH-Stroke-Scale_updatedFeb2024_508.pdf',
     fields: items.map(([key, label, max]) => ({
       key: 'items.' + key, label, type: 'choice', optional: false,
-      options: [...Array.from({ length: max + 1 }, (_, value) => ({ value, label: String(value) })), { value: 'UN', label: 'No evaluable (UN)' }],
+      options: [...Array.from({ length: max + 1 }, (_, value) => ({ value, label: String(value) })), ...(officialUN.has(key) ? [{ value: 'UN', label: 'No evaluable (UN)' }] : [])],
     })),
   }],
 };
@@ -56,9 +56,9 @@ it('renders an accessible examination and all 57 anchors beside the canonical NI
     expect(document.getElementById(field.getAttribute('aria-describedby')!)).toHaveAttribute('lang', 'es');
     expect(field).toHaveValue('');
     expect(Array.from(field.options, item => item.value)).toEqual([
-      '', ...Array.from({ length: max + 1 }, (_, value) => String(value)), JSON.stringify('UN'),
+      '', ...Array.from({ length: max + 1 }, (_, value) => String(value)), ...(officialUN.has(key) ? [JSON.stringify('UN')] : []),
     ]);
-    const numeric = Array.from(field.options).slice(1, -1);
+    const numeric = Array.from(field.options).slice(1, max + 2);
     anchors += numeric.length;
     expect(numeric.map(o => o.textContent)).toEqual(numeric.map(o => o.value + ' · ' + help.anchors[o.value]));
     const details = field.parentElement!.querySelector('details')!;
@@ -67,7 +67,8 @@ it('renders an accessible examination and all 57 anchors beside the canonical NI
     expect(within(details).getByRole('link', { name: /NINDS/ })).toHaveAttribute('href', expect.stringMatching(/March2025_508c\.pdf#page=[3-8]$/));
     expect(within(details).getByText(help.caveat)).toBeVisible();
     const un = field.options.item(field.options.length - 1);
-    expect(un).toHaveTextContent(officialUN.has(key) ? 'No evaluable según el instrumento (sin total)' : 'Abstención técnica (sin total)');
+    if (officialUN.has(key)) expect(un).toHaveTextContent('No evaluable según el instrumento (sin total)');
+    else expect(un).not.toHaveTextContent('UN');
   }
   expect(anchors).toBe(57);
   expect(screen.getByRole('link', { name: /desde página 10/ })).toHaveAttribute('href', expect.stringMatching(/#page=10$/));
@@ -89,7 +90,7 @@ it('blocks blank fields and submits the original numeric and UN values without a
   const expected: Record<string, number | string> = {};
   for (const field of fields()) {
     const key = field.dataset.field!;
-    const value = key === 'items.2_best_gaze' ? 'UN' : 0;
+    const value = key === 'items.7_limb_ataxia' ? 'UN' : 0;
     expected[key] = value;
     fireEvent.change(field, { target: { value: JSON.stringify(value) } });
   }

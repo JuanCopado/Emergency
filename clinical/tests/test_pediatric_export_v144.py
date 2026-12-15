@@ -46,7 +46,8 @@ class PediatricExportTests(unittest.TestCase):
         body['product']['concentration_mg_per_ml'] = 240
         volume = calculate_request(body)['result']['volume_per_dose']
         self.assertEqual(volume['exact_ml'], 0.0625)
-        self.assertEqual(volume['rounded_0_1_ml'], 0.1)
+        self.assertNotIn('rounded_0_1_ml', volume)
+        self.assertIn('exceeds', volume['warning'])
 
     def test_all_three_formats_preserve_all_canonical_fields_and_alerts(self):
         for case in CASES:
@@ -77,6 +78,16 @@ class PediatricExportTests(unittest.TestCase):
                             text='\n'.join(x.text or '' for x in xml.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t'))
                     for heading,paragraphs in report['sections']:
                         for line in [heading,*paragraphs]:self.assertIn(norm(line),norm(text))
+
+    def test_profile_change_requires_recalculation_even_below_both_caps(self):
+        body = request(next(case for case in CASES if case['id'] == 'queensland'))
+        body['patient']['actual_weight_kg'] = 22
+        result = calculate_request(body)['result']
+        body['patient']['mrsa_profile'] = 'rch-2026'
+        self.assertEqual(result['dose_mg'], calculate_request(body)['result']['dose_mg'])
+        for fmt in ('json', 'pdf', 'docx'):
+            with self.assertRaisesRegex(ValueError, 'Calculation changed'):
+                export_request({'format':fmt, 'calculation':body, 'expected_result':result})
 
     def test_rejects_stop_boundary_stale_tampered_and_unknown_format(self):
         body=request(CASES[0]);result=calculate_request(body)['result']

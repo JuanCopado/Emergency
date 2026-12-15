@@ -1,5 +1,5 @@
 {
-  "source_revision": "81e921ccddf2afbbe69bc5c3e23e4a6dfce5e52a0180be3d205b3726b5995761",
+  "source_revision": "6532a58fb181d18ae430c3b2b7ffe06f66b5b0b5beab0c28bf188aaa34eb1980",
   "clinical_status": "CLINICALLY_PENDING",
   "runtime_allowed": false,
   "plans": [
@@ -1121,7 +1121,7 @@
       ],
       "care": [
         "Solo para infección leve y cepa sensible. Valorar drenaje cuando haya colección. Para clindamicina oral, RCH indica 10 mg/kg por toma, máximo 450 mg, tres veces al día. La pauta del catálogo dura 5 días y requiere reevaluación si empeora o no mejora en 48 h.",
-        "La alternativa con cotrimoxazol para celulitis leve con riesgo de SARM no multirresistente se expresa en trimetoprim. Se conserva el límite de Queensland de 160 mg por toma.",
+        "La alternativa con cotrimoxazol para celulitis leve con riesgo de SARM no multirresistente se expresa en trimetoprim. Confirmar el protocolo local y el máximo por toma del perfil seleccionado. No intercambiar los límites de Queensland y RCH.",
         "Explicar cuándo pedir reevaluación y registrar el plan acordado."
       ],
       "pain": false,

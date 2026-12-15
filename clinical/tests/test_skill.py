@@ -132,6 +132,22 @@ from core_scores_block13_toxicology import evaluate_rumack_matthew, evaluate_hun
 
 
 class ModularCoreTests(unittest.TestCase):
+    def test_utc_evidence_dates_keep_future_and_overdue_guards(self):
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        import check_evidence_registry as checks
+        instant = datetime(2026, 12, 15, 3, 1, tzinfo=timezone.utc)
+        with patch("audit_evidence_coverage.datetime", wraps=datetime) as clock:
+            clock.now.return_value = instant
+            self.assertEqual(audit_evidence_coverage(ROOT)["audit_date"], "2026-12-15")
+            clock.now.assert_called_once_with(timezone.utc)
+        with patch.object(checks, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = instant
+            self.assertEqual(checks.days_since("2026-12-15"), 0)
+            clock.now.assert_called_once_with(timezone.utc)
+            self.assertEqual(checks.days_since("2026-12-16"), -1)
+            self.assertEqual(checks.days_since("2026-11-14"), 31)
+
     def test_all_declared_high_risk_modules_have_evidence_records(self):
         result = audit_evidence_coverage(ROOT)
         self.assertEqual(result['errors'], [])
@@ -1681,7 +1697,10 @@ class ModularCoreTests(unittest.TestCase):
         ): self.assertIn(invariant, module)
 
     def test_v136_pediatric_dka_calculator(self):
-        self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 25), 137.8)
+        self.assertEqual(pediatric_dka_corrected_sodium(130, 5.6), 130)
+        self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 11.2), 131.6)
+        self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 25), 135.54285714285714)
+        self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 30), 136.97142857142856)
         self.assertAlmostEqual(pediatric_dka_insulin_ml_h(20, 0.1, 1.0), 2.0)
         self.assertAlmostEqual(pediatric_dka_insulin_ml_h(20, 0.1, 0.1), 20.0)
         rescue = pediatric_dka_cerebral_rescue(20)
@@ -2871,6 +2890,25 @@ class ModularCoreTests(unittest.TestCase):
             self.assertEqual(item['implementation_status'], 'dedicated_source_encoded_v1')
             self.assertIn('source_url', item)
 
+    def test_nihss_un_only_where_ninds_permits_it(self):
+        from clinical_scores_api import FORMS
+        from core_scores_block1 import NIHSS_ITEM_MAX, calculate_nihss
+        allowed = {"5a_left_arm", "5b_right_arm", "6a_left_leg", "6b_right_leg", "7_limb_ataxia", "10_dysarthria"}
+        self.assertEqual(len(FORMS["nihss"]), 15)
+        for field in FORMS["nihss"]:
+            name = field["key"].split(".")[1]
+            with self.subTest(item=name):
+                self.assertEqual("UN" in [o["value"] for o in field["options"]], name in allowed)
+                items = dict.fromkeys(NIHSS_ITEM_MAX, 0)
+                items[name] = " un "
+                if name in allowed:
+                    result = calculate_nihss({"items": items})
+                    self.assertIsNone(result["total"])
+                    self.assertEqual(result["status"], "untestable_item_present")
+                else:
+                    with self.assertRaises(ValueError):
+                        calculate_nihss({"items": items})
+
     def test_v137_heart_source_encoded_boundaries(self):
         low = calculate_heart({
             'history':'slightly_suspicious','ecg':'normal','age':40,
@@ -2880,8 +2918,8 @@ class ModularCoreTests(unittest.TestCase):
         self.assertEqual(low['total'],0)
         self.assertEqual(low['risk_band'],'low_0_3')
 
-        # Brady & de Souza, Table 1: the upper tier is strictly above 3.
-        for ratio, points in [(2.99, 1), (3.0, 1), (3.01, 2)]:
+        # N1: Backus et al. 2013, Table 1, p. 2154 (troponin component).
+        for ratio, points in [(0.99, 0), (1.0, 0), (1.01, 1), (2.99, 1), (3.0, 2), (3.01, 2)]:
             with self.subTest(troponin_multiple_uln=ratio):
                 high = calculate_heart({
                     'history':'highly_suspicious','ecg':'significant_st_depression','age':70,
@@ -4582,7 +4620,8 @@ class ModularCoreTests(unittest.TestCase):
             selected_duration_days=2,
         )
         self.assertAlmostEqual(liquid['volume_per_dose']['exact_ml'], 21.875)
-        self.assertEqual(liquid['volume_per_dose']['rounded_0_1_ml'], 21.9)
+        self.assertNotIn('rounded_0_1_ml', liquid['volume_per_dose'])
+        self.assertIn('exceeds', liquid['volume_per_dose']['warning'])
 
         with self.assertRaisesRegex(ValueError, 'ideal_weight_kg'):
             calculate_pediatric_outpatient(
