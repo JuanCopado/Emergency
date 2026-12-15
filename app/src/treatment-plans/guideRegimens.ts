@@ -165,8 +165,7 @@ export function needsBetaLactamReview(literal:string){
   const text=literal.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
   if(/(?:^|[^\p{L}])(?:beta|β)[\s\p{Pd}]*lact/u.test(text))return true;
   // Preserve PNC as a single review signal even when the initials are separated.
-  // Only the complete reviewed ibuprofen literal disambiguates the initials.
-  if(text.trim()!=='ibuprofeno p.n.c.r.'&&/(?:^|[^\p{L}])p[\p{Zs}.\u00b7\p{Pd}]*n[\p{Zs}.\u00b7\p{Pd}]*cr?(?!\p{L})/u.test(text))return true;
+  if(/(?:^|[^\p{L}])p[\p{Zs}.\u00b7\p{Pd}]*n[\p{Zs}.\u00b7\p{Pd}]*cr?(?!\p{L})/u.test(text))return true;
   // Exclude only whole non-drug words. Cefalexina, cefalotina and co-mentions still require review.
   const nonDrug=/^(?:cefaleas?|cefaleias?|cefalalgias?|cephalgias?|cefalorraquide[oa]s?)$/u;
   return text.split(/[^\p{L}]+/u).some(word=>word&&(
