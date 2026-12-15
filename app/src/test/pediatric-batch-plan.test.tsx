@@ -124,7 +124,8 @@ describe('canonical batch request projection', () => {
     const recorded = planLines('middle', amoxicillin, [], { [amoxicillin]: { concentration: '50', product_selection: '50' } });
     expect(confirmedBatch(recorded, context, true, text)[0]?.body.product)
       .toEqual({ concentration_mg_per_ml: 50, external_concentration_verified: false });
-    const onlyPain = confirmedBatch(pain, { ...context, ideal_weight_kg: '14' }, true, text);
+    expect(() => confirmedBatch(pain, { ...context, ideal_weight_kg: '14' }, true, text)).toThrow(/pendientes/);
+    const onlyPain = confirmedBatch(pain, { ...context, ideal_weight_kg: '14', ibuprofen_age_weight_product_checked:'yes' }, true, text);
     expect(onlyPain[0]?.body.patient).toHaveProperty('home_analgesia_antipyresis_appropriate', true);
     expect(onlyPain[0]?.body).not.toHaveProperty('product');
     const influenza = planLines('influenza', 'oseltamivir-influenza-ge1y', [], {});
@@ -135,7 +136,8 @@ describe('canonical batch request projection', () => {
 
   it('defaults only the eligible compatible antipyretics for each age and indication', () => {
     expect(defaultAntipyretics('middle', 60)).toEqual([paracetamol, ibuprofen]);
-    expect(defaultAntipyretics('pain', 2)).toEqual([paracetamol]);
+    expect(defaultAntipyretics('pain', 2)).toEqual([]);
+    expect(defaultAntipyretics('pain', 3)).toEqual([paracetamol]);
     expect(defaultAntipyretics('urticaria', 60)).toEqual([paracetamol]);
     expect(defaultAntipyretics('middle', 0)).toEqual([]);
     expect(defaultAntipyretics('middle', null)).toEqual([]);
@@ -239,6 +241,7 @@ describe('plan through the development entry point', () => {
     await baseUi();
     expect(screen.getByRole('button', { name: 'Calcular seleccionados' })).toBeDisabled();
     selectOtitis(true);
+    change(screen.getByLabelText(/verificado edad, peso y producto para el ibuprofeno/i), 'yes');
     expect(screen.getByRole('checkbox', { name: /^ibuprofeno$/i })).toBeChecked();
     expect(screen.getByRole('checkbox', { name: /^paracetamol$/i })).toBeChecked();
     const antibiotic = within(screen.getByRole('group', { name: /^amoxicilina$/i }));

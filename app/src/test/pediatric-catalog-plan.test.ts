@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { execFileSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import { cwd } from 'node:process';
 import { completeResult, curatedPlanGroups, planGroups, planLines, confirmedBatch, planReviewable, type Answers, type PlanResult } from '../pediatrics/batchPlan';
 import { pediatricCatalog, type Fields } from '../pediatrics/catalog';
 import fixtures from '../../../clinical/qa/V1.44_PEDIATRIC_BROWSER_CASES.json';
@@ -58,22 +61,32 @@ describe('shared review coverage for the existing catalogue', () => {
     expect(completeResult({ regimen_id: schedule.id, status: 'calculated', schedule: [{ dose_mg: 100, total_phase_doses: 1 }] }, schedule)).toBe(true);
     expect(completeResult({ regimen_id: schedule.id, status: 'calculated', schedule: [{ dose_mg: -1, total_phase_doses: 1 }] }, schedule)).toBe(false);
   });
-  it('accepts the archived canonical response shapes only for the unchanged source revision', () => {
-    expect(archived.source_revision).toBe(pediatricCatalog.source_revision);
+  it('keeps the original browser evidence pinned to its historical revision', () => {
+    expect(archived.source_revision).toBe('c6fce6dccf65f669968d22aac4364911aa3b955e47718798b2165d1592b38620');
+    const ids = (archived.cases as unknown as Fields[]).filter(row => row.scenario === 'nominal' &&
+      row.http_status === 200 && row.blocked === false).map(row => row.regimen_id);
+    expect(new Set(ids)).toEqual(new Set(pediatricCatalog.regimens.map(r => r.id)));
+  });
+  it('verifies all current response shapes against the actual Python engine on this source revision', () => {
+    const probe = resolve(cwd(), '../clinical/qa/pediatric_nominal_responses.py');
+    const current = JSON.parse(execFileSync('python', ['-B', probe], {
+      encoding: 'utf8', maxBuffer: 2_000_000,
+    })) as {source_revision:string; cases:Fields[]};
+    expect(current.source_revision).toBe(pediatricCatalog.source_revision);
+    expect(current.cases).toHaveLength(pediatricCatalog.regimens.length);
     for (const regimen of pediatricCatalog.regimens) {
-      const record = (archived.cases as unknown as Fields[]).find(row => row.regimen_id === regimen.id &&
-        row.scenario === 'nominal' && row.http_status === 200 && row.blocked === false);
+      const record = current.cases.find(row => row.regimen_id === regimen.id && row.blocked === false);
       expect(record, regimen.id).toBeDefined();
       expect(completeResult(record!.result as Fields, regimen), regimen.id).toBe(true);
       const input = record!.input as Fields;
       const row = { regimen, body: input, readyForReview: true, productVerified: true,
         response: { blocked: false, result: record!.result, safety: { prescription_status: 'OK', alerts: [] } } } as PlanResult;
       expect(planReviewable([row]), `${regimen.id} needs a checked product for a liquid calculation`)
-        .toBe(regimen.liquid_capable !== true || Boolean(input.product));
+        .toBe(regimen.stepdown_total_includes_iv !== true && (regimen.liquid_capable !== true || Boolean(input.product)));
       if (regimen.liquid_capable === true) {
         const missing = { ...row, body: {} };
         expect(planReviewable([missing]), `${regimen.id} still needs a checked concentration`).toBe(false);
       }
     }
-  });
+  }, 30000);
 });

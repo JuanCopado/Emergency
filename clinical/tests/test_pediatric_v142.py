@@ -67,7 +67,7 @@ class PediatricSafetyCases(unittest.TestCase):
         for weight, dose in ((35, 5), (41, 10)):
             self.assertEqual(calculate('rizatriptan-migraine-rch', {**patient, 'actual_weight_kg': weight})['dose_mg'], dose)
         self.assertTrue(evaluate('rizatriptan-migraine-rch', patient, ['sumatriptan'])['blocked'])
-        self.assertEqual(evaluate('rizatriptan-migraine-rch', patient, ['propranolol'])['prescription_status'], 'REVIEW_REQUIRED')
+        self.assertEqual(evaluate('rizatriptan-migraine-rch', patient, ['propranolol'])['prescription_status'], 'BLOCKED')
 
 
 class PediatricFiniteNumbers(unittest.TestCase):

@@ -29,6 +29,18 @@ const separateAntipyretics = 'Paracetamol e ibuprofeno figuran como opciones alt
 const antipyreticsSource = 'https://www.nice.org.uk/guidance/ng143/chapter/Recommendations#antipyretic-interventions';
 const knownHistoryLabel = { allergies: 'Alergias', active_medications: 'Medicación actual' };
 const answerLabel: Answers = {
+  ibuprofen_age_weight_product_checked: '¿Se han verificado edad, peso y producto para el ibuprofeno?',
+  uncomplicated_lower_uti_confirmed: '¿Se ha confirmado una cistitis no complicada?',
+  nice_uncomplicated_cap_age_confirmed: '¿Coinciden la edad corregida y los criterios de neumonía no grave?',
+  term_infant_cdc_treatment_confirmed: '¿Nació a término y se ha elegido la pauta de tratamiento CDC?',
+  preterm_birth: '¿Nació prematuro?',
+  rch_pertussis_age_and_product_confirmed: '¿Se ha confirmado la edad en días y la pauta RCH para la tosferina?',
+  montelukast_product_role_confirmed: '¿Se ha comprobado la indicación y presentación de montelukast?',
+  praziquantel_exclusions_reviewed: '¿Se han descartado contraindicaciones para el prazicuantel?',
+  immunocompetent_varicella_confirmed: '¿Está confirmada la inmunocompetencia?',
+  immunocompromised: '¿Hay inmunosupresión?',
+  chloramphenicol_blood_risks_excluded: '¿Se ha descartado riesgo hematológico con cloranfenicol?',
+  intact_tm_no_discharge_no_immediate_antibiotic: '¿Tímpano íntegro, sin otorrea y sin antibiótico oral inmediato?',
   known_renal_impairment: '¿Consta insuficiencia renal?',
   known_hepatic_impairment: '¿Consta insuficiencia hepática?',
   immediate_or_severe_beta_lactam_allergy: '¿Hay alergia inmediata o grave a betalactámicos?',
@@ -354,6 +366,7 @@ function PlanReview({ rows, group, Summary, Details, translate, ui }: {
       {row.error && <p role="alert" className="text-danger">{ui(row.error)}</p>}
       <PlanAlerts row={row} translate={translate} />
       {rowCalculated(row) && <>
+        {row.regimen.stepdown_total_includes_iv === true && <p className="text-warn">{ui('Falta conciliar las tomas orales pendientes tras el tratamiento IV. El cálculo por toma no cierra el plan.')}</p>}
         {!row.readyForReview && <p className="text-warn">{ui('Pendiente de cotejar la presentación, los criterios o las exclusiones de esta línea.')}</p>}
         <details>
           <summary className="cursor-pointer underline">{ui('Cálculo, límites, precauciones y fuente')}</summary>

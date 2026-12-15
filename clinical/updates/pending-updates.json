@@ -2,6 +2,16 @@
   "schema_version": "1.1",
   "pending_updates": [
     {
+      "module": "pediatric-outpatient-medications",
+      "identified_on": "2026-12-14",
+      "finding_id": "PED-AMB-20261214",
+      "clinical_impact": "HIGH",
+      "status": "candidate_pending_clinical_review",
+      "action": "Correct diagnosis-specific oral schedules, age/weight limits, drug interactions and IV-to-oral totals. See qa/PED_AMB_20261214.md for source comparison, exclusions and residual decisions.",
+      "human_review_required": true,
+      "runtime_allowed": false
+    },
+    {
       "module": "blood-gas-image",
       "identified_on": "2026-11-20",
       "review_id": "GAS-REF-20261120",

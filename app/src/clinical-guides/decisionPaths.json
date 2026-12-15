@@ -956,12 +956,12 @@
     "es": [
       "¿Hay signos de alarma, intolerancia oral o dudas sobre la seguridad del alta?",
       "Reevaluar al niño antes de generar una pauta domiciliaria.",
-      "Verificar edad, peso, alergias, medicación y presentación. Explicar tomas, duración, límites y motivos de regreso al cuidador."
+      "Elegir la pauta por diagnóstico. Comprobar edad, peso, alergias, interacciones y presentación. Descontar el tratamiento IV previo y explicar dosis, límites y cuándo volver."
     ],
     "pt": [
       "Há sinais de alarme, intolerância oral ou dúvidas sobre a segurança da alta?",
       "Reavaliar a criança antes de gerar um plano domiciliário.",
-      "Confirmar idade, peso, alergias, medicação e apresentação. Explicar tomas, duração, limites e motivos de regresso ao cuidador."
+      "Escolher o esquema por diagnóstico. Confirmar idade, peso, alergias, interações e apresentação. Contabilizar o tratamento IV prévio e explicar doses, limites e quando regressar."
     ],
     "scores": [],
     "related": [
@@ -970,7 +970,7 @@
     "reference": "https://www.rch.org.au/clinicalguide/",
     "extra": null,
     "access": "document",
-    "checked": "2026-11-14",
+    "checked": "2026-12-14",
     "days": 30,
     "pending": 0
   },
@@ -2747,7 +2747,7 @@
     "reference": "https://www.acep.org/siteassets/new-pdfs/policy-statements/ultrasound-guidelines--emergency-point-of-care-and-clinical-ultrasound-guidelines-in-medicine.pdf",
     "extra": null,
     "access": "document",
-    "checked": "2026-11-14",
+    "checked": "2026-12-14",
     "days": 30,
     "pending": 0
   },

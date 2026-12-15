@@ -4325,9 +4325,9 @@
       "primary_source": "Royal Children's Hospital pediatric acute pain/urticaria/gastroenteritis/asthma/antimicrobial guidance + GINA 2026 + NICE lower-UTI guidance + current SmPC/product labeling + Pediatric Pharmacy Association obesity dosing principles",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/",
       "stored_version": "v1.38 expanded outpatient registry 2026-10-04",
-      "last_checked": "2026-11-14",
+      "last_checked": "2026-12-14",
       "status": "green",
-      "note": "Owner explicitly confirms complete review and conformity after the89-regimen clinical/pharmacy/product scope was presented. GREEN by declared owner acceptance; exact product concentration, age, indication and other runtime gates preserved. No independent signature or prospective validation claimed.",
+      "note": "GREEN records the owner acceptance of 2026-11-14 only. The focused update of 2026-12-14 is a review candidate, not covered by the previous acceptance. Verify the actual product, indication, dose, patient and interactions.",
       "focused_review": {
         "date": "2026-11-14",
         "outcome": "green",
@@ -4350,6 +4350,16 @@
         "technical_qa": {
           "pediatric_high_risk_regressions": "18/18 PASS"
         }
+      },
+      "focused_recheck_2026_12_14": {
+        "date": "2026-12-14",
+        "report": "qa/PED_AMB_20261214.md",
+        "finding_id": "PED-AMB-20261214",
+        "scope": "89 regimen IDs screened. Focused primary-source checks and selected product labels only. No blanket product, translation or clinical release verification.",
+        "status": "candidate_pending_clinical_review",
+        "changes_in_regimen_records": 38,
+        "human_review_required": true,
+        "runtime_allowed": false
       }
     },
     "clinical-note-diagnostic-support": {

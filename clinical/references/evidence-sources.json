@@ -412,6 +412,25 @@
       ]
     },
     {
+      "source_id": "src-244fde60",
+      "title": "Royal Children's Hospital pediatric acute pain/urticaria/gastroenteritis/asthma/antimicrobial guidance + GINA 2026 + NICE lower-UTI guidance + current SmPC/product labeling + Pediatric Pharmacy Association obesity dosing principles",
+      "organization": "NICE",
+      "source_type": "regulatory_product_info",
+      "url": "https://www.rch.org.au/clinicalguide/",
+      "persistent_id": null,
+      "version": "v1.38 expanded outpatient registry 2026-10-04",
+      "publication_date": null,
+      "last_verified": "2026-12-14",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "pediatric-outpatient-medications"
+      ]
+    },
+    {
       "source_id": "src-28a40815",
       "title": "SCII consensus2023; CIRSE BAE standards2022 (current official listing checked2026-11-13)",
       "organization": null,
@@ -849,25 +868,6 @@
       ]
     },
     {
-      "source_id": "src-57035065",
-      "title": "ACEP Ultrasound Guidelines: Emergency, Point-of-Care, and Clinical Ultrasound Guidelines in Medicine",
-      "organization": "ACEP",
-      "source_type": "guideline",
-      "url": "https://www.acep.org/siteassets/new-pdfs/policy-statements/ultrasound-guidelines--emergency-point-of-care-and-clinical-ultrasound-guidelines-in-medicine.pdf",
-      "persistent_id": null,
-      "version": "ACEP 2023",
-      "publication_date": null,
-      "last_verified": "2026-11-14",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "pocus"
-      ]
-    },
-    {
       "source_id": "src-57632779",
       "title": "ESC Guidelines for the management of endocarditis",
       "organization": "ESC",
@@ -1208,6 +1208,25 @@
       "compound_identity": true,
       "modules": [
         "delirium"
+      ]
+    },
+    {
+      "source_id": "src-7e81f8ee",
+      "title": "ACEP Ultrasound Guidelines: Emergency, Point-of-Care, and Clinical Ultrasound Guidelines in Medicine",
+      "organization": "ACEP",
+      "source_type": "guideline",
+      "url": "https://www.acep.org/siteassets/new-pdfs/policy-statements/ultrasound-guidelines--emergency-point-of-care-and-clinical-ultrasound-guidelines-in-medicine.pdf",
+      "persistent_id": null,
+      "version": "ACEP 2023",
+      "publication_date": null,
+      "last_verified": "2026-12-14",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "pocus"
       ]
     },
     {
@@ -1569,25 +1588,6 @@
       "compound_identity": true,
       "modules": [
         "clinical-note-diagnostic-support"
-      ]
-    },
-    {
-      "source_id": "src-a490d453",
-      "title": "Royal Children's Hospital pediatric acute pain/urticaria/gastroenteritis/asthma/antimicrobial guidance + GINA 2026 + NICE lower-UTI guidance + current SmPC/product labeling + Pediatric Pharmacy Association obesity dosing principles",
-      "organization": "NICE",
-      "source_type": "regulatory_product_info",
-      "url": "https://www.rch.org.au/clinicalguide/",
-      "persistent_id": null,
-      "version": "v1.38 expanded outpatient registry 2026-10-04",
-      "publication_date": null,
-      "last_verified": "2026-11-14",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "pediatric-outpatient-medications"
       ]
     },
     {
@@ -5896,7 +5896,7 @@
     ],
     "pocus": [
       {
-        "source_id": "src-57035065",
+        "source_id": "src-7e81f8ee",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -6545,7 +6545,7 @@
     ],
     "pediatric-outpatient-medications": [
       {
-        "source_id": "src-a490d453",
+        "source_id": "src-244fde60",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }

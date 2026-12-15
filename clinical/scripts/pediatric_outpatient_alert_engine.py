@@ -102,7 +102,8 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
     elif age is not None:
         try:
             av=float(age)
-            if e.get("min_age_months") is not None and av < e["min_age_months"]:
+            if (e.get("min_age_months") is not None and av < e["min_age_months"]) or (
+                    "min_age_months_exclusive" in e and av <= e["min_age_months_exclusive"]):
                 alerts.append(_alert("STOP","AGE_BELOW_RANGE","Patient is below the regimen minimum age.","Choose an age-appropriate regimen."))
             if e.get("max_age_months") is not None and av > e["max_age_months"]:
                 alerts.append(_alert("STOP","AGE_ABOVE_RANGE","Patient is above the regimen maximum age.","Choose an age-appropriate regimen."))
@@ -119,7 +120,7 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
         alerts.append(_alert("STOP","ACTUAL_WEIGHT_REQUIRED","Actual weight is required to select the correct dose/device band.","Enter current measured weight."))
 
     for gate in e.get("required_patient_flags",[]):
-        if patient.get(gate["field"]) != gate.get("equals",True):
+        if patient.get(gate["field"]) is not gate.get("equals",True):
             alerts.append(_alert("STOP","REQUIRED_CLINICAL_CRITERION_NOT_MET",
               gate.get("message",f"{gate['field']} must be confirmed before prescribing."),
               "Resolve the clinical criterion or choose another regimen.",details={"field":gate["field"]}))

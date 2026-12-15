@@ -177,7 +177,7 @@ def _check_patient_gates(entry, patient):
     for gate in entry.get("required_patient_flags", []):
         field=gate["field"]
         expected=gate.get("equals", True)
-        if patient.get(field) != expected:
+        if patient.get(field) is not expected:
             raise ValueError(gate.get("message", f"{field} must equal {expected!r}"))
     for gate in entry.get("excluded_patient_flags", []):
         field=gate["field"]
@@ -253,6 +253,10 @@ def calculate(regimen_id, patient, product=None, selected_dose_per_kg=None, sele
     dose=None
     doses_per_day=e.get("doses_per_day")
     duration=e.get("duration_days")
+    if e.get("stepdown_total_includes_iv"):
+        if selected_duration_days is not None:
+            raise ValueError("Do not enter total IV plus oral days as additional oral treatment")
+        result["oral_course_reconciliation_required"] = True
     if isinstance(duration,list):
         if selected_duration_days is None:
             raise ValueError(f"duration selection required within {duration}")
@@ -281,6 +285,8 @@ def calculate(regimen_id, patient, product=None, selected_dose_per_kg=None, sele
             result["dosing_weight_kg"]=w
             result["dose_mg_per_kg"]=band["dose_mg_per_kg"]
         doses_per_day=band.get("doses_per_day",doses_per_day)
+        if band.get("weight_basis"):
+            result["weight_basis"] = band["weight_basis"]
         band_duration=band.get("duration_days",duration)
         if isinstance(band_duration,list):
             if selected_duration_days is None:
@@ -290,6 +296,9 @@ def calculate(regimen_id, patient, product=None, selected_dose_per_kg=None, sele
             duration=selected_duration_days
         else:
             duration=band_duration
+        if (band_duration is not None and not isinstance(band_duration, list)
+                and selected_duration_days is not None and selected_duration_days != duration):
+            raise ValueError("Selected duration conflicts with this age and weight band")
         result["matched_band"]=band
         if dose is not None: result["dose_mg"]=dose
     elif model=="schedule_by_day":

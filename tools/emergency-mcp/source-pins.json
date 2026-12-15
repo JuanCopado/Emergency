@@ -80,11 +80,11 @@
       "bytes_lf": 2248
     },
     "clinical/references/evidence-registry.json": {
-      "sha256_lf": "ffc8ce250cc8821de4c1b9bb78e09ae1a54920af4d5a1ca2ea2233fe5d64fdb8",
-      "bytes_lf": 283669
+      "sha256_lf": "dcc7d8eca39f8bb613a4cb446149d4610a9cbb6976f802861be3c0768a3c0b0c",
+      "bytes_lf": 285726
     },
     "clinical/references/evidence-sources.json": {
-      "sha256_lf": "5c3316aadf7325c3bea3efc81e7104a333b43576cfb2b51c84dd32a46a40a6e0",
+      "sha256_lf": "604e2268bbd6342794f0ff71f54e6da3fa6f6ce21441760032a5ab8bc70ff667",
       "bytes_lf": 247034
     },
     "clinical/references/module-index.md": {
