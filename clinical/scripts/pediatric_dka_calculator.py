@@ -16,6 +16,10 @@ def insulin_ml_h(weight_kg, units_per_kg_h, concentration_units_ml):
 
 @finite_result
 def cerebral_injury_rescue(weight_kg):
-    w=_positive('weight_kg',weight_kg)
-    # mannitol 20% = 0.2 g/mL; dose 0.5 g/kg
-    return {'mannitol_20_percent_ml':(0.5*w)/0.2,'hypertonic_3_percent_ml':3.0*w}
+    """ISPAD 2026 §7.2.1. Alternative volumes for review, never a selected or combined dose."""
+    w = _positive("weight_kg", weight_kg)
+    return {
+        "mannitol_20_percent_ml": {"min": 0.5 * w / 0.2, "max": 1.0 * w / 0.2},
+        "hypertonic_3_percent_ml": {"min": 2.5 * w, "max": 5.0 * w},
+        "duration_min": {"min": 10, "max": 15},
+    }

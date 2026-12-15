@@ -1686,14 +1686,16 @@ class ModularCoreTests(unittest.TestCase):
     def test_v136_pediatric_dka_core_safety(self):
         module = ' '.join(load(ROOT, 'pediatric-dka').split())
         for invariant in (
-            '10 mL/kg 0.9% sodium chloride over 30 min',
-            '1 h of IV rehydration',
-            '0.1 units/kg/h',
-            '0.05 units/kg/h',
-            '40 mmol/L KCl',
-            '10% glucose 2 mL/kg IV',
-            'mannitol 20% 0.5 g/kg IV over 20 min',
-            '3% sodium chloride 3 mL/kg IV over 15 min'
+            '10.1159/hrp/adaag078', 'Do not use the adult DKA/HHS pathway',
+            '0.9% sodium chloride 10--20 mL/kg over 20--30 min', '20 mL/kg** if peripheral perfusion is poor',
+            'Track shock volume separately', '5% (mild), 7% (moderate), 10% (severe)',
+            '24--48 h', 'no earlier than 1 h', '0.1 units/kg/h', '0.05 units/kg/h',
+            '40 mmol/L', '0.5 mmol/kg/h', 'absolute maximum 40 mmol/h',
+            'K >5.5', 'urine output is documented', 'defer insulin until K >=3.5 mmol/L',
+            'withhold insulin if K falls <3.0 mmol/L', '17 mmol/L', '>5 mmol/L/h',
+            'pH <6.9', '10% glucose 2 mL/kg IV', 'RCH (July 2025)',
+            'mannitol 20% 0.5--1 g/kg IV over 10--15 min', '3% sodium chloride 2.5--5 mL/kg IV over 10--15 min',
+            '15--30 min', 'Do not use ketonuria', 'BOHB <1 mmol/L', 'normal anion gap',
         ): self.assertIn(invariant, module)
 
     def test_v136_pediatric_dka_calculator(self):
@@ -1703,9 +1705,16 @@ class ModularCoreTests(unittest.TestCase):
         self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 30), 136.97142857142856)
         self.assertAlmostEqual(pediatric_dka_insulin_ml_h(20, 0.1, 1.0), 2.0)
         self.assertAlmostEqual(pediatric_dka_insulin_ml_h(20, 0.1, 0.1), 20.0)
-        rescue = pediatric_dka_cerebral_rescue(20)
-        self.assertAlmostEqual(rescue['mannitol_20_percent_ml'], 50.0)
-        self.assertAlmostEqual(rescue['hypertonic_3_percent_ml'], 60.0)
+        for weight in (2.5, 20, 37):
+            rescue = pediatric_dka_cerebral_rescue(weight)
+            self.assertEqual(rescue, {
+                'mannitol_20_percent_ml': {'min': 2.5 * weight, 'max': 5 * weight},
+                'hypertonic_3_percent_ml': {'min': 2.5 * weight, 'max': 5 * weight},
+                'duration_min': {'min': 10, 'max': 15},
+            })
+        for invalid in (0, -1, True, None, '20', float('nan'), float('inf'), 1e308):
+            with self.assertRaises(ValueError):
+                pediatric_dka_cerebral_rescue(invalid)
 
     def test_v136_pediatric_burns_core(self):
         module = ' '.join(load(ROOT, 'pediatric-burns').split())

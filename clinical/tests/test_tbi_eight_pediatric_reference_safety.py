@@ -77,8 +77,21 @@ class TbiPediatricReferenceSafetyTests(unittest.TestCase):
 
     def test_dka_retains_no_bolus_and_rapid_acting_overlap_boundary(self):
         text = module('pediatric-dka')
-        for anchor in ['Do **not** give an insulin bolus', 'K <3.0', '30--60 min overlap is for the first rapid-acting SC dose', 'not a basal-only conversion rule', 'mannitol 20% 0.5 g/kg', '3% sodium chloride 3 mL/kg']:
+        for anchor in ['Do **not** give an insulin bolus', 'K <3.5 mmol/L at presentation',
+                       'withhold insulin if K falls <3.0', 'at least 4 h before stopping',
+                       'rapid-acting dose with a meal **15--30 min before stopping',
+                       'restart 1 h before stopping the infusion and do not give SC basal',
+                       'mannitol 20% 0.5--1 g/kg', '3% sodium chloride 2.5--5 mL/kg']:
             self.assertIn(anchor, text)
+        for obsolete in ['30--60 min', 'pH <9.9', '3 mL/kg IV over 15 min', '60 mmol/L']:
+            self.assertNotIn(obsolete, text)
+        fluids = module('pediatric-iv-fluid-therapy')
+        dka = next(line for line in fluids.splitlines() if '**DKA:**' in line)
+        for anchor in ['10--20 mL/kg aliquots', 'first hour', 'reassessed after each bolus',
+                       '17 mmol/L', 'ISPAD 2026', 'pediatric-dka']:
+            self.assertIn(anchor, dka)
+        self.assertNotIn('<=15 mmol/L', dka)
+        self.assertNotIn('20 mL/kg 0.9% saline rapidly', dka)
 
     def test_burn_arithmetic_is_an_initial_estimate_not_prior_fluid_accounting(self):
         # Independent worked case: 20kg,20% =>1200mL resuscitation,

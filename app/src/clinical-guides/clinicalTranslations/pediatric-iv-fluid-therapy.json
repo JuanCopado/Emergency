@@ -6,7 +6,7 @@
  "locales": {
   "es": {
    "review": "machine_draft_unreviewed",
-   "translatedBy": "Claude Code + Codex (ISPAD formula and source distinction)",
+   "translatedBy": "Claude Code + Codex (ISPAD 2026 draft, owner-supplied reference)",
    "date": "2026-12-15",
    "reviewedBy": null,
    "blocks": [
@@ -63,8 +63,8 @@
      "text": "**Hiponatremia sintomática aguda durante la fluidoterapia IV (NICE NG29):** considerar **cloruro sódico al 2,7% 2 mL/kg, máx. 100 mL, en 10--15 min**; repetir una vez si persisten los síntomas y considerar un tercer bolo tras comprobar el sodio si sigue sintomático. Medir el sodio al menos cada hora durante la corrección aguda. No usar solo la restricción hídrica en la encefalopatía hiponatrémica."
     },
     {
-     "source": "63f680b5",
-     "text": "**CAD:** usar la vía pediátrica para vigilancia y sodio corregido (ISPAD 2026, suplemento 5). No aplicar la pauta genérica de deshidratación. La fluidoterapia siguiente procede de ISPAD 2022 y está pendiente de cotejo completo con 2026. ISPAD 2022 respalda **suero salino al 0,9% 10--20 mL/kg en 20--30 min** en la depleción de volumen sin shock; en el niño poco frecuente con CAD y shock, **20 mL/kg de suero salino al 0,9% rápidamente**, reevaluando tras cada bolo. Reponer el déficit estimado más el mantenimiento en **24--48 h** con **suero salino al 0,45--0,9% o cristaloide balanceado** según sodio/osmolalidad/situación clínica. Añadir glucosa a medida que desciende la glucemia según el protocolo de CAD; RCH usa suero salino al 0,9% al menos durante las primeras 6 h y añade glucosa al 5% cuando la glucemia es ≤15 mmol/L, aumentando la concentración de glucosa si es necesario mientras persiste la acidosis."
+     "source": "68ef2c0f",
+     "text": "**CAD.** Seguir `pediatric-dka` (ISPAD 2026, §§5.3–5.4). No aplicar el esquema general de deshidratación. Sin shock, iniciar cloruro de sodio al 0,9% a 10--20 mL/kg en 20--30 min y usar 20 mL/kg si hay mala perfusión periférica. En el caso excepcional de CAD con shock, seguir la guía pediátrica de shock séptico con salino al 0,9% en alícuotas de 10--20 mL/kg durante la primera hora, ajustadas a la perfusión, con reevaluación tras cada bolo y tratamiento empírico de la sepsis. Contabilizar el volumen del shock por separado. Reponer el déficit menos el bolo inicial sin shock, más mantenimiento, en 24--48 h con cloruro de sodio al 0,45--0,9%. El cristaloide equilibrado es una alternativa. Añadir glucosa al 5% al llegar a 17 mmol/L o antes si la glucemia desciende >5 mmol/L/h."
     },
     {
      "source": "e4db8c0b",
@@ -94,7 +94,7 @@
   },
   "pt": {
    "review": "machine_draft_unreviewed",
-   "translatedBy": "Claude Code + Codex (ISPAD formula and source distinction)",
+   "translatedBy": "Claude Code + Codex (ISPAD 2026 draft, owner-supplied reference)",
    "date": "2026-12-15",
    "reviewedBy": null,
    "blocks": [
@@ -151,8 +151,8 @@
      "text": "**Hiponatremia sintomática aguda durante a fluidoterapia IV (NICE NG29):** considerar **cloreto de sódio a 2,7% 2 mL/kg, máx. 100 mL, em 10--15 min**; repetir uma vez se os sintomas persistirem e considerar um terceiro bólus após verificar o sódio se ainda sintomático. Medir o sódio pelo menos de hora a hora durante a correção aguda. Não usar apenas a restrição hídrica na encefalopatia hiponatrémica."
     },
     {
-     "source": "63f680b5",
-     "text": "**CAD:** usar a via pediátrica para vigilância e sódio corrigido (ISPAD 2026, suplemento 5). Não aplicar o esquema genérico de desidratação. A fluidoterapia seguinte provém da ISPAD 2022 e aguarda cotejo completo com 2026. A ISPAD 2022 suporta **soro fisiológico a 0,9% 10--20 mL/kg em 20--30 min** na depleção de volume sem choque; na criança rara com CAD e choque, **20 mL/kg de soro fisiológico a 0,9% rapidamente**, reavaliando após cada bólus. Repor o défice estimado mais a manutenção em **24--48 h** com **soro salino a 0,45--0,9% ou cristaloide equilibrado** conforme sódio/osmolalidade/estado clínico. Adicionar glicose à medida que a glicemia desce segundo o protocolo de CAD; o RCH usa soro fisiológico a 0,9% pelo menos nas primeiras 6 h e adiciona glicose a 5% quando a glicemia é ≤15 mmol/L, aumentando a concentração de glicose se necessário enquanto a acidose persistir."
+     "source": "68ef2c0f",
+     "text": "**CAD.** Seguir `pediatric-dka` (ISPAD 2026, §§5.3–5.4). Não aplicar o esquema geral de desidratação. Sem choque, iniciar cloreto de sódio a 0,9% em dose de 10--20 mL/kg em 20--30 min e usar 20 mL/kg se houver má perfusão periférica. Na situação rara de CAD com choque, seguir a orientação pediátrica para choque séptico com salino a 0,9% em alíquotas de 10--20 mL/kg durante a primeira hora, ajustadas à perfusão, com reavaliação após cada bólus e tratamento empírico da sépsis. Contabilizar o volume do choque separadamente. Repor o défice menos o bólus inicial sem choque, mais manutenção, em 24--48 h com cloreto de sódio a 0,45--0,9%. O cristaloide equilibrado é uma alternativa. Acrescentar glicose a 5% ao atingir 17 mmol/L ou antes se a glicemia descer >5 mmol/L/h."
     },
     {
      "source": "e4db8c0b",

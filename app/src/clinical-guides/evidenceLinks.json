@@ -627,70 +627,106 @@
   ],
   "pediatric-dka": [
     [
-      "1fab7b460d0788",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Tríada diagnóstica pediátrica",
-      "RCH · Tríade diagnóstica pediátrica"
+      "adfb792ff6da4a",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · Diagnóstico pediátrico",
+      "ISPAD 2026 · Diagnóstico pediátrico"
     ],
     [
-      "56a124aa9e36d5",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Expansión inicial con signos de hipoperfusión",
-      "RCH · Expansão inicial com sinais de hipoperfusão"
+      "6e70b4f3c81506",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §3 · Gravedad",
+      "ISPAD 2026 · §3 · Gravidade"
     ],
     [
-      "e631d1b9284458",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Potasio, diuresis y límites de reposición",
-      "RCH · Potássio, diurese e limites de reposição"
+      "e270b4d023b6f3",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · Evaluación y criterios de cuidados intensivos",
+      "ISPAD 2026 · Avaliação e critérios de cuidados intensivos"
     ],
     [
-      "bcef1aff7b1a3b",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Insulina tras la primera hora de hidratación",
-      "RCH · Insulina após a primeira hora de hidratação"
+      "bc472b6ed08540",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.3.1 · Expansión sin shock",
+      "ISPAD 2026 · §5.3.1 · Expansão sem choque"
     ],
     [
-      "ea5415ebc68793",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Concentraciones de insulina y preparación para bomba",
-      "RCH · Concentrações de insulina e preparação para bomba"
+      "64b57ede793366",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.3.2 · Shock y reevaluación",
+      "ISPAD 2026 · §5.3.2 · Choque e reavaliação"
     ],
     [
-      "333fe90006a7bd",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Aporte de glucosa según glucemia y acidosis",
-      "RCH · Aporte de glicose conforme glicemia e acidose"
+      "9a68d15b1f3d63",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.3.3 · Déficit y mantenimiento",
+      "ISPAD 2026 · §5.3.3 · Défice e manutenção"
     ],
     [
-      "5a95c656d828e1",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Hipoglucemia durante el tratamiento",
-      "RCH · Hipoglicemia durante o tratamento"
+      "90a06e6a5bc7f2",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.3.4, tabla 2 · Potasio al ingreso y durante el tratamiento",
+      "ISPAD 2026 · §5.3.4, tabela 2 · Potássio na admissão e durante o tratamento"
     ],
     [
-      "9513367f010ba4",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Corrección del sodio por glucemia",
-      "RCH · Correção do sódio pela glicemia"
+      "9074ee33f0eff5",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · Fosfato",
+      "ISPAD 2026 · Fosfato"
     ],
     [
-      "595db4a187d62c",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Sospecha de lesión cerebral y terapia hiperosmolar",
-      "RCH · Suspeita de lesão cerebral e terapêutica hiperosmolar"
+      "b980e6e383283c",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.4 · Insulina IV sin bolo",
+      "ISPAD 2026 · §5.4 · Insulina IV sem bólus"
     ],
     [
-      "304b07afffdd1a",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Transición a insulina rápida subcutánea",
-      "RCH · Transição para insulina rápida subcutânea"
+      "fd85d04b6241f2",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.4.5 · Aporte de glucosa",
+      "ISPAD 2026 · §5.4.5 · Aporte de glicose"
     ],
     [
-      "cb47cdd342a3f8",
+      "9a3bb03f58595c",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.5 · Límites del bicarbonato",
+      "ISPAD 2026 · §5.5 · Limites do bicarbonato"
+    ],
+    [
+      "852fa7e27a4378",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · Vigilancia metabólica y neurológica",
+      "ISPAD 2026 · Vigilância metabólica e neurológica"
+    ],
+    [
+      "044fc4f3b356d4",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · Suplemento 5 · Fórmulas",
+      "ISPAD 2026 · Suplemento 5 · Fórmulas"
+    ],
+    [
+      "686052a26fda8a",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §7.2.1 · Lesión cerebral",
+      "ISPAD 2026 · §7.2.1 · Lesão cerebral"
+    ],
+    [
+      "d655eb28a4ebf2",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §§5.4 y 5.6 · Resolución",
+      "ISPAD 2026 · §§5.4 e 5.6 · Resolução"
+    ],
+    [
+      "d574c051d6bad5",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.6 · Transición a insulina SC o bomba",
+      "ISPAD 2026 · §5.6 · Transição para insulina SC ou bomba"
+    ],
+    [
+      "0c7fa5e517d8da",
       "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Control de potasio y solapamiento de insulina rápida",
-      "RCH · Vigilância do potássio e sobreposição de insulina rápida"
+      "RCH 2025 · Hipoglucemia, consulta por sodio y preparación alternativa de la bomba",
+      "RCH 2025 · Hipoglicemia, discussão do sódio e preparação alternativa da bomba"
     ]
   ],
   "pediatric-sepsis": [
@@ -1123,10 +1159,10 @@
       "NICE NG29 · Hiponatremia aguda sintomática · NaCl a 2,7 %"
     ],
     [
-      "9bf39f5411146f",
-      "https://www.ispad.org/static/6dd62eae-c8cb-4b4a-84e1efc768505746/Ch11PediatricDiabetes.pdf#page=2",
-      "Cetoacidosis diabética. Secuencia de líquidos antes de la insulina, duración del bolo y reposición posterior. No verifica los umbrales específicos del RCH.",
-      "Cetoacidose diabética. Sequência de fluidos antes da insulina, duração do bólus e reposição posterior. Não verifica os limiares específicos do RCH."
+      "e9bbbb2233e753",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 §§5.3–5.4 · Líquidos específicos de la CAD pediátrica",
+      "ISPAD 2026 §§5.3–5.4 · Fluidos específicos da CAD pediátrica"
     ],
     [
       "3a257ea9087886",

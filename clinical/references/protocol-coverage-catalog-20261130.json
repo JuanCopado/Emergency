@@ -2441,13 +2441,16 @@
    "calculators_named": {
     "scales": [],
     "formulas": [
+     "anion-gap",
      "effective-osmolality"
     ]
    },
    "reachable_by_fast": [
+    "anion-gap",
     "effective-osmolality"
    ],
    "reachable_by_tests": [
+    "anion-gap",
     "effective-osmolality"
    ],
    "drugs_named": [],

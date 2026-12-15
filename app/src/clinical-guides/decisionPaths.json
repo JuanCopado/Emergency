@@ -665,12 +665,12 @@
     "es": [
       "¿Aparecen cefalea progresiva, bradicardia o deterioro neurológico en cetoacidosis?",
       "Activar tratamiento pediátrico urgente de posible lesión cerebral y cuidados intensivos sin esperar la TC.",
-      "Aplicar el protocolo pediátrico de fluidos, potasio e insulina. Vigilar glucemia, cetonas, sodio y consciencia. No usar la pauta adulta."
+      "Antes de iniciar insulina, verificar la hidratación y el potasio según ISPAD 2026. Distinguir el umbral de inicio del de suspensión. Vigilar glucemia, cetonas, sodio y consciencia. No usar la pauta adulta."
     ],
     "pt": [
       "Surgem cefaleia progressiva, bradicardia ou deterioração neurológica na cetoacidose?",
       "Ativar tratamento pediátrico urgente de possível lesão cerebral e cuidados intensivos sem aguardar TC.",
-      "Aplicar o protocolo pediátrico de fluidos, potássio e insulina. Vigiar glicemia, cetonas, sódio e consciência. Não usar o esquema de adultos."
+      "Antes de iniciar insulina, verificar a hidratação e o potássio segundo a ISPAD 2026. Distinguir o limiar de início do de suspensão. Vigiar glicemia, cetonas, sódio e consciência. Não usar o esquema de adultos."
     ],
     "scores": [],
     "related": [
@@ -988,7 +988,8 @@
     "scores": [],
     "related": [
       "pediatric-dehydration-shock",
-      "pediatric-shock"
+      "pediatric-shock",
+      "pediatric-dka"
     ],
     "reference": "https://www.nice.org.uk/guidance/ng29/chapter/recommendations",
     "extra": null,
