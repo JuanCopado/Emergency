@@ -447,7 +447,9 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
       expectHeld(simulate(row,{trandateAirway:value}));
       expectHeld(simulate(row,{trandateCardiac:value}));
     }
-    expect(simulate(row).lines).toHaveLength(1);
+    const plan=simulate(row);
+    expect(plan.lines).toHaveLength(1);
+    expect(plan.warnings.join(' ')).not.toContain('Sin líneas farmacológicas individualizadas');
   });
   it.each(cases.filter(c=>c.p.trandate))('D-HTA · $id concilia marca y principio activo antes de generar la línea',row=>{
     const withAllergy=(literal:string)=>simulate(row,{},'70','85','6','47',literal);

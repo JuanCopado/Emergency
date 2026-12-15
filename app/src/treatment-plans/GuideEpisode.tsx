@@ -82,14 +82,17 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
     date:String(fields.date??''),time:String(fields.time??'')};
   const history=episode.reviewLiterals?.length?episode.reviewLiterals:[{text:episode.caseText,document:'Historia'}];
   const observations=id==='potassium-emergencies'?compareSample(history,sample):[];
-  // Any change clears every branch confirmation, including A → B → A.
-  const editSample=(field:string,value:string)=>write({...sample,[field]:value,branch:selected?.id??'',revision});
+  // Retain exclusions only within this episode revision. An edit never restores a confirmation.
+  const exclusions=Object.fromEntries(Object.entries(fields)
+    .filter(([field,value])=>field.startsWith('reason:')&&value===contraindicated));
+  const editSample=(field:string,value:string)=>write({...sample,...exclusions,[field]:value,branch:selected?.id??'',revision});
   const choices=guideChoices(selected?.id??'');
   const option=choices.find(c=>c.id===fields.option);
   const focus=choices.find(c=>isVaricealFocus(c.id)&&c.id===fields.focus);
   const alternatives=selected?otherAlternatives(id,selected.id,option?.id,focus?.id):[];
   const considered=Object.fromEntries(Object.entries(fields)
-    .filter(([field,value])=>field.startsWith('reason:')&&value!=='')
+    .filter(([field,value])=>field.startsWith('reason:')&&value!==''&&
+      (value!==contraindicated||choices.some(c=>'reason:'+c.id===field)))
     .map(([field,value])=>[field.slice(7),String(value)]));
   const selection={
     trandateAirway:String(fields.trandateAirway??''),trandateCardiac:String(fields.trandateCardiac??''),
@@ -107,7 +110,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const profile=profiles.find(p=>p.id===selection.regimen);
   const renal=checkKclReview(selection);
   const reviseSelection=(field:string,value:string)=>write({...sample,branch:selected?.id??'',revision,
-    ...Object.fromEntries(Object.entries(fields).filter(([k,v])=>k.startsWith('reason:')&&v===contraindicated)),
+    ...exclusions,
     ...(field==='kclRenal'?{kclProduct:selection.kclProduct}:{}),
     ...(field==='kclDiuresis'?{kclProduct:selection.kclProduct,kclRenal:selection.kclRenal,kclReviewedProduct:selection.kclProduct}:{}),
     ...(field==='braunReview'?{kclProduct:selection.kclProduct,kclRenal:selection.kclRenal,
@@ -141,7 +144,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
       </details>
       <p>La rama se elige manualmente. Al cambiarla se invalidan las comprobaciones anteriores.</p>
       <label className="block">Rama clínica
-        <select className="input" value={selected?.id??''} onChange={e=>write({...sample,branch:e.target.value,revision})}>
+        <select className="input" value={selected?.id??''} onChange={e=>write({...sample,...exclusions,branch:e.target.value,revision})}>
           <option value="">Sin seleccionar</option>
           {branches.map(b=><option key={b.id} value={b.id}>{b.label}</option>)}
         </select>
@@ -159,7 +162,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
         {['mmol/L','mEq/L'].map(unit=><label key={unit} className="me-4">
           <input type="radio" name="sample-unit" checked={sample.unit===unit} onChange={()=>editSample('unit',unit)}/> {unit}
         </label>)}
-        <button type="button" className="btn-ghost" onClick={()=>write({branch:selected?.id??'',revision})}>
+        <button type="button" className="btn-ghost" onClick={()=>write({...exclusions,branch:selected?.id??'',revision})}>
           Borrar transcripción y reiniciar revisión
         </button>
         <p>Origen de la muestra</p>

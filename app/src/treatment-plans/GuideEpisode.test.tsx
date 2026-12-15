@@ -55,6 +55,42 @@ async function enter(){
 function pleuralDevice(branch:string){return branch==='catheter'?'Catéter de descompresión':'Equipo de toracostomía abierta y tubo de drenaje';}
 beforeEach(async()=>{await i18n.changeLanguage('es');});
 afterEach(()=>{cleanup();vi.restoreAllMocks();});
+it.each([
+  ['potassium-emergencies','hyper-ecg','hypo-oral','gluconate'],
+  ['hypertensive-emergencies','organ-injury','no-injury','aorta'],
+  ['cns-infection','bacterial-lp','bacterial-defer','steroid'],
+  ['upper-gi-bleeding','variceal','peptic','terlipressin'],
+  ['cardiac-tamponade-pericardial-emergency','percutaneous','surgical','volume'],
+] as const)('%s · a contraindication survives a round trip without restoring confirmations',async (key,branch,other,id)=>{
+  mount(key);
+  const ui=await enter();
+  const choose=(value:string)=>fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value}});
+  choose(branch);
+  const choice=guideChoices(branch).find(c=>c.id===id)!;
+  const radio=()=>document.querySelector<HTMLInputElement>(`[name="guide-option"][value="${id}"]`)!;
+  fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
+  const reason=()=>within(ui.getByRole('group',{name:'No seleccionada · '+choice.label}));
+  fireEvent.click(reason().getByLabelText('Contraindicación presente'));
+  expect(radio()).toBeDisabled();
+  if(key==='potassium-emergencies'){
+    fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value:'6,8'}});
+    expect(radio()).toBeDisabled();
+    fireEvent.click(ui.getByText('Borrar transcripción y reiniciar revisión'));
+    expect(radio()).toBeDisabled();
+  }
+  choose(other);
+  if(guideChoices(other).some(c=>c.id===id))expect(radio()).toBeDisabled();
+  else expect(ui.getByText(/Otras alternativas valoradas/)).toHaveTextContent('0 documentadas');
+  choose(branch);
+  expect(radio()).toBeDisabled();
+  expect(radio()).not.toBeChecked();
+  expect(ui.getByLabelText(/He revisado el alcance de adulto/)).not.toBeChecked();
+  fireEvent.click(reason().getByText('Retirar motivo'));
+  expect(radio()).toBeEnabled();
+  expect(radio()).not.toBeChecked();
+  expect(current.adultPlanReview).toBeFalsy();
+});
+
 async function prepareCase(id:GuideKey,branch:string,conflict=false){
   mount(id);
   if(conflict)fireEvent.click(screen.getByText('Cargar discrepancia'));
@@ -254,6 +290,11 @@ describe('IMP-12 · circuito sintético',()=>{
       expect(projection.note.evidence_refs?.every(ref=>ref.catalog==='guide')).toBe(true);
       expect(receipt.text).not.toContain('Fuente sin referencia');
       expect(receipt.text).toContain(branch.label);
+      for(const text of [current.workspaceFinal,projection.sections.medications,projection.note.discharge!.report]){
+        expect(text).toContain('Vigilancia y reevaluación');
+        expect(text).toContain('Destino y seguimiento');
+        expect(text).toContain('Sin líneas farmacológicas individualizadas');
+      }
       if(id==='cns-infection'){
         for(const text of [current.workspaceFinal,projection.sections.medications,projection.note.discharge!.report]){
           if(branch.id==='hsv')expect(text).not.toMatch(/Listeria|audiológica|implante coclear|cita con lugar y hora|4 semanas siguientes al alta/);

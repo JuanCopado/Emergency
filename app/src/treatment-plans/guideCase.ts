@@ -409,7 +409,8 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     }
     considered.push(alternative.label+' — '+reason);
   }
-  const warnings=[branch.warning,'Alcance parcial · '+pendingScope[key]];
+  const scopeNote=lines.length?'':' Sin líneas farmacológicas individualizadas. Las menciones de fármacos no constituyen órdenes.';
+  const warnings=[branch.warning,'Alcance parcial · '+pendingScope[key]+scopeNote];
   if(considered.length)warnings.push('Alternativas valoradas y NO seleccionadas por el revisor. Sin indicación de uso.\n'+considered.join('\n'));
   return {missing,blocks,actions,initial,lines,monitoring:[branch.monitor],
     destination:[branch.destination],warnings,sourceIds};
