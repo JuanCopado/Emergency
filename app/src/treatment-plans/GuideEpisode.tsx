@@ -30,6 +30,7 @@ export default function GuideEpisode({id,episode,onExit}:Props){
   const doc=guideReference(id);
   const spanish=lang.startsWith('es');
   const labels=guideLabels(lang);
+  const unlinked=hasUnlinkedProposal(useClinicalNoteDraft().draft);
   const content=<div lang="es" dir="ltr" className="space-y-4">
     <h1 className="text-2xl font-bold">{doc.title}</h1>
     <p className="rounded-xl border border-warn p-3 font-semibold">Simulación con datos ficticios. Propuesta parcial para revisión médica. No acredita prescripción ni tratamiento realizado. No usar en pacientes.</p>
@@ -45,7 +46,7 @@ export default function GuideEpisode({id,episode,onExit}:Props){
     <GuidePreview key={id} id={id}/>
     <EpisodeFactsPanel episode={episode}/>
     <Link className="btn-ghost inline-block min-h-11" to="/clinical-note">Revisar la historia del episodio</Link>
-    <GuideForm id={id} episode={episode}/>
+    <GuideForm id={id} episode={episode} unlinked={unlinked}/>
   </div>;
   return <div className="mx-auto max-w-5xl space-y-4 pb-8" data-testid="guide-episode">
     <button type="button" className="btn-ghost min-h-11" onClick={onExit}>
@@ -55,6 +56,7 @@ export default function GuideEpisode({id,episode,onExit}:Props){
       <p role="note" className="rounded-xl border border-warn p-3 font-semibold">
         {labels.original} · {labels.simulation}
       </p>
+      {unlinked&&<p role="alert" className="rounded-xl border border-warn p-3 font-semibold">{labels.unlinked}</p>}
       <details>
         <summary>{labels.openEs}</summary>
         {content}
@@ -63,7 +65,7 @@ export default function GuideEpisode({id,episode,onExit}:Props){
   </div>;
 }
 
-function GuideForm({id,episode}:Omit<Props,'onExit'>){
+function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}){
   const {draft}=useClinicalNoteDraft();
   const doc=guideReference(id);
   const sources=Object.fromEntries(doc.sources.map(s=>[s.id,s]));
@@ -126,7 +128,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??id},blocks);
   const missing=[...new Set([
     ...plan.missing,...blocks.map(b=>b.reason),
-    ...(hasUnlinkedProposal(draft)?['Hay un bloque de propuesta anterior sin vincular. Revisar la nota, el tratamiento y el informe antes de continuar.']:[]),
+    ...(unlinked?[guideLabels('es').unlinked]:[]),
     ...(!episode.caseText.trim()?['Registrar una historia ficticia antes de vincular actuaciones.']:[]),
     ...(episode.needsReview.length?['Aclarar los datos pendientes en la historia.']:[]),
     ...(draft.therapeuticPlan||draft.adultPlanDocuments?.conflicts.length?['Resolver el plan previo o los cambios en los documentos del episodio.']:[]),

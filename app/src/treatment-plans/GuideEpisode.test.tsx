@@ -699,6 +699,32 @@ describe('IMP-12 · circuito sintético',()=>{
   });
 });
 
+it.each(guideKeys)('%s · O-1 avisa en el idioma activo antes de abrir el original',async id=>{
+  mount(id);
+  fireEvent.click(screen.getByText('Pegar cierre previo'));
+  const ui=await enter();
+  fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:guideBranches(id)[0]!.id}});
+  expect(ui.getByText(/bloque de propuesta anterior sin vincular/)).toBeVisible();
+  for(const {code,dir} of LANGUAGES.filter(l=>l.code!=='es')){
+    await act(async()=>{await i18n.changeLanguage(code);});
+    const pane=screen.getByTestId('guide-episode').querySelector('[data-translation-status="pending"]')!;
+    const alert=pane.querySelector(':scope > [role="alert"]');
+    expect(alert).toBeVisible();
+    expect(alert).toHaveTextContent(guideLabels(code).unlinked);
+    expect(alert).not.toHaveTextContent(guideLabels('es').unlinked);
+    expect(pane).toHaveAttribute('dir',dir);
+    expect(pane).toHaveAttribute('lang',code);
+    const panel=pane.querySelector('details')!;
+    expect(panel.open).toBe(false);
+    fireEvent.click(panel.querySelector('summary')!);
+    const form=within(screen.getByTestId('guide-case-form'));
+    expect(form.getByText(guideLabels('es').unlinked)).toBeVisible();
+    expect(form.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+    expect(current.plan).toBe('Fin de la propuesta terapéutica revisada.');
+    expect(current.adultPlanReview).toBeFalsy();
+  }
+});
+
 it.each(guideKeys)('%s · cada idioma requiere abrir expresamente el original',async id=>{
   mount(id);
   await enter();
@@ -710,6 +736,7 @@ it.each(guideKeys)('%s · cada idioma requiere abrir expresamente el original',a
     expect(notice).toBeVisible();
     expect(notice).toHaveTextContent(labels.original);
     expect(notice).toHaveTextContent(labels.simulation);
+    expect(episode.querySelector('[data-translation-status="pending"] > [role="alert"]')).toBeNull();
     expect(notice!.parentElement).toHaveAttribute('lang',lang);
     expect(notice!.parentElement).toHaveAttribute('dir',lang==='ar'?'rtl':'ltr');
     expect(within(episode).getByText(labels.back)).toBeVisible();
