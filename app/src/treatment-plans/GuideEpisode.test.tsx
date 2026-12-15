@@ -26,6 +26,7 @@ function Episode(){
   current=draft;
   return <>
     <button onClick={()=>setDraft(d=>({...d,workspaceText:'Caso ficticio de evaluación.',age:'48',ageUnit:'years'}))}>Cargar simulación</button>
+    <button onClick={()=>setDraft(d=>({...d,plan:'Fin de la propuesta terapéutica revisada.'}))}>Pegar cierre previo</button>
     <button onClick={()=>setDraft(d=>({...d,age:'16'}))}>Modificar edad</button>
     {['48 85','80 85','70 85','70 15','70 50','70 7'].map(pair=><button key={pair} onClick={()=>
       setDraft(d=>({...d,therapyWeight:pair.split(' ')[0]!,workspaceText:'Caso simulado. ClCr '+pair.split(' ')[1]+' mL/min.'}))}>Datos renales {pair}</button>)}
@@ -258,6 +259,31 @@ describe('IMP-12 · circuito sintético',()=>{
       Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
       return {ui,select,k,receipt,note};
   }
+  it('avisa de un bloque previo sin vincular antes de confirmar la nueva propuesta',async()=>{
+    mount('upper-gi-bleeding');
+    fireEvent.click(screen.getByText('Pegar cierre previo'));
+    const ui=await enter();
+    fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:'peptic'}});
+    expect(ui.getAllByText(/bloque de propuesta anterior sin vincular/).length).toBeGreaterThan(0);
+    expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+    expect(current.plan).toBe('Fin de la propuesta terapéutica revisada.');
+  });
+  it.each(guideKeys)('%s · rechaza una segunda copia editada antes de proyectar el informe',async id=>{
+    const {note}=await reviewedBranch(cases.find(c=>c.id===id)!);
+    const part=current.adultPlanDocuments!.parts.report;
+    const copy=part.segment.trimStart().replace('Vigilancia y reevaluación','EDICIÓN SINTÉTICA');
+    const report=current.discharge.report+'\n'+copy;
+    const ambiguous={...current,discharge:{...current.discharge,report}};
+    expect(episodePlanDocumentsCurrent(ambiguous)).toBe(false);
+    expect(()=>candidateExportProjection(note,ambiguous,{})).toThrow(/revisión/);
+    const altered={...current,adultPlanReview:{...current.adultPlanReview!,text:current.adultPlanReview!.text+' EDICIÓN'}};
+    expect(()=>candidateExportProjection(note,altered,{})).toThrow(/revisión/);
+    const projection=candidateExportProjection(note,current,{});
+    const heading='Propuesta parcial revisada del episodio (no acredita administración ni pauta domiciliaria)';
+    expect(current.discharge.report).toContain(heading);
+    expect(projection.note.discharge!.report).toContain(heading);
+    expect(current.discharge.report).not.toContain('Plan revisado del episodio');
+  });
   it.each(cases)('$id / $branch.id · cambiar de interfaz conserva la nota y permite invalidar por edad',async scenario=>{
     const {note,receipt}=await reviewedBranch(scenario);
     const original=current.workspaceFinal;

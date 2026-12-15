@@ -6,6 +6,7 @@ import {guideChoices,isVaricealFocus} from './guideInterventions';
 import {compareSample,sampleOrigins} from './guidePotassium';
 import {Link} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
+import {hasUnlinkedProposal} from './episodePlanDocuments';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {guideReference,type GuideKey} from './guideReference';
 import {pleuralKey,pleuralOptions,pleuralIssue,buildGuideCase,contraindicated,guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
@@ -125,6 +126,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??id},blocks);
   const missing=[...new Set([
     ...plan.missing,...blocks.map(b=>b.reason),
+    ...(hasUnlinkedProposal(draft)?['Hay un bloque de propuesta anterior sin vincular. Revisar la nota, el tratamiento y el informe antes de continuar.']:[]),
     ...(!episode.caseText.trim()?['Registrar una historia ficticia antes de vincular actuaciones.']:[]),
     ...(episode.needsReview.length?['Aclarar los datos pendientes en la historia.']:[]),
     ...(draft.therapeuticPlan||draft.adultPlanDocuments?.conflicts.length?['Resolver el plan previo o los cambios en los documentos del episodio.']:[]),

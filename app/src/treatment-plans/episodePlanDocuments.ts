@@ -1,3 +1,4 @@
+import {isGuideKey} from '../clinical-guides/guidePlanKeys';
 import {guideExpired} from './guideValidity';
 import type {IntegrationState} from '../clinical-note/integration/engine';
 import type {EpisodePlanReview,EpisodePlanSlot} from './episodePatient';
@@ -22,8 +23,14 @@ function put<T extends State>(s:T,key:DocumentKey,value:string):T{
   return {...s,plan:value};
 }
 function one(text:string,needle:string){const at=text.indexOf(needle);return at>=0&&text.indexOf(needle,at+needle.length)<0?at:-1;}
+function hasBoundary(text:string){return text.includes(BEGIN)||text.includes(END);}
+function contribution(base:string,begin:string,text:string){
+  return (base?'\n\n':'')+begin+'\n'+text+'\n'+END;
+}
 function strip(text:string,part:Part){
-  if(!part.active||text===part.base)return {text,removed:'',conflict:false};
+  if(!part.active||text===part.base)return {text,removed:'',conflict:hasBoundary(text)};
+  // An exact segment can coexist with an edited copy. Do not guess which to remove.
+  if(one(text,BEGIN)<0||one(text,END)<0)return {text,removed:'',conflict:true};
   const exact=one(text,part.segment);
   if(exact>=0)return {text:text.slice(0,exact)+text.slice(exact+part.segment.length),removed:'',conflict:false};
   // A physician may edit inside the linked block. Withdraw only its unambiguous
@@ -36,6 +43,20 @@ function strip(text:string,part:Part){
 function noteBase(s:State){
   if(s.workspaceText.trim())return s.workspaceText;
   return ([['Motivo de consulta',s.chief],['Enfermedad actual',s.hpi],['Antecedentes',s.pmh],['Alergias',s.allergies],['Medicación habitual',s.meds],['Exploración',s.exam],['Problemas',s.problems]] as const).filter(([,text])=>text.trim()).map(([label,text])=>`${label}:\n${text}`).join('\n\n');
+}
+
+function documentBases(s:State){
+  const previous=s.adultPlanDocuments?.parts;
+  const seedFinal=!s.workspaceFinal.trim()||s.workspaceFinal===previous?.final.seeded;
+  const finalBase=seedFinal?noteBase(s):s.workspaceFinal;
+  const report=s.discharge.report;
+  const reportBase=!report.trim()||report===previous?.report.seeded?finalBase:report;
+  return {seedFinal,bases:{plan:s.plan,final:finalBase,report:reportBase}};
+}
+
+// Before the first link (or after withdrawal) there is no active segment to strip.
+export function hasUnlinkedProposal(s:State){
+  return !s.adultPlanDocuments?.parts.final.active&&Object.values(documentBases(s).bases).some(hasBoundary);
 }
 
 /** Atomic, in-memory document contribution; never fabricates a therapeutic backend receipt. */
@@ -67,22 +88,19 @@ export function synchronizeEpisodePlanDocuments<T extends State>(current:T,reque
     return {...next,adultPlanDocuments:documents,...(documents?{clinicianReviewed:false}:{} )};
   }
   const review=next.adultPlanReview!;
-  if(documents?.conflicts.length||!review.text.trim()||review.text.includes(BEGIN)||review.text.includes(END)){
+  const {seedFinal,bases}=documentBases(next);
+  if(documents?.conflicts.length||!review.text.trim()||hasBoundary(review.text)||Object.values(bases).some(hasBoundary)){
     const slots=Object.fromEntries(Object.entries(next.adultPlanDrafts).map(([id,slot])=>[id,{...slot,review:null}]));
     return {...next,adultPlanReview:{...review,stale:true},adultPlanDocuments:documents,adultPlanDrafts:slots,clinicianReviewed:false};
   }
-  let finalBase=next.workspaceFinal;
-  const finalSeed=previous?.parts.final.seeded;
-  if(!finalBase.trim()||finalBase===finalSeed){finalBase=noteBase(next);next={...next,workspaceFinalOrigin:{generatedFrom:next.workspaceText},workspaceFinalEdited:false};}
-  let reportBase=next.discharge.report;
-  const reportSeed=previous?.parts.report.seeded;
-  if(!reportBase.trim()||reportBase===reportSeed)reportBase=finalBase;
-  const bases={plan:next.plan,final:finalBase,report:reportBase};
+  if(seedFinal)next={...next,workspaceFinalOrigin:{generatedFrom:next.workspaceText},workspaceFinalEdited:false};
+  const {final:finalBase,report:reportBase}=bases;
+  const reportLabel=isGuideKey(review.condition)?'Propuesta parcial revisada':'Plan revisado';
   const parts={} as Record<DocumentKey,Part>;
   for(const key of ['plan','final','report'] as const){
-    const heading=key==='report'?'Plan revisado del episodio (no acredita administración ni pauta domiciliaria):\n':'Plan:\n';
+    const heading=key==='report'?reportLabel+' del episodio (no acredita administración ni pauta domiciliaria):\n':'Plan:\n';
     const begin=heading+BEGIN;
-    const segment=(bases[key]?'\n\n':'')+begin+'\n'+review.text+'\n'+END;
+    const segment=contribution(bases[key],begin,review.text);
     parts[key]={base:bases[key],segment,begin,active:true,...(key==='final'&&finalBase===noteBase(next)?{seeded:finalBase}:key==='report'&&reportBase===finalBase?{seeded:reportBase}:{})};
     next=put(next,key,bases[key]+segment);
   }
@@ -93,9 +111,14 @@ export function synchronizeEpisodePlanDocuments<T extends State>(current:T,reque
 }
 
 export function episodePlanDocumentsCurrent(s:State){
-  return !!s.adultPlanReview&&!guideExpired(s.adultPlanReview.condition)&&!s.adultPlanReview.stale&&s.adultPlanReview.revision===s.adultPlanRevision&&
-    !!s.adultPlanDocuments&&!s.adultPlanDocuments.conflicts.length&&
-    (['plan','final','report'] as const).every(key=>s.adultPlanDocuments!.parts[key].active&&one(get(s,key),s.adultPlanDocuments!.parts[key].segment)>=0);
+  const {adultPlanReview:review,adultPlanDocuments:docs}=s;
+  return !!review&&!guideExpired(review.condition)&&!review.stale&&review.revision===s.adultPlanRevision&&
+    !!docs&&!docs.conflicts.length&&
+    (['plan','final','report'] as const).every(key=>{
+      const part=docs.parts[key];
+      return part.active&&!hasBoundary(part.base)&&get(s,key)===part.base+part.segment&&
+        part.segment===contribution(part.base,part.begin,review.text);
+    });
 }
 
 /** Explicit user recovery only. The whole edited draft remains available in history. */
