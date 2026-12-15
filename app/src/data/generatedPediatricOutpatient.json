@@ -4740,7 +4740,12 @@
       "id": "PED-AMB-20261214",
       "commit": "87f6aeb172c78d4a52f86b91b07cb0efa64f1537",
       "source_revision": "81e921ccddf2afbbe69bc5c3e23e4a6dfce5e52a0180be3d205b3726b5995761",
-      "count": 39
+      "count": 39,
+      "changed_after_review": [
+        "lactulose-constipation-1mo18y",
+        "macrogol3350-electrolytes-disimpaction-5to11",
+        "tmp-smx-mrsa-skin"
+      ]
     }
   ]
 }

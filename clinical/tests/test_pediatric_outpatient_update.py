@@ -201,6 +201,12 @@ class PediatricOutpatientUpdate(unittest.TestCase):
         self.assertNotEqual(build_catalog()['source_revision'], receipt['source_revision'])
         decision, = (d for d in reference_decisions(module) if d['id'] == row['finding_id'])
         self.assertEqual((decision['count'], decision['commit']), (39, commit))
+        self.assertEqual(decision['changed_after_review'], receipt['later_comparison']['changed_after_review'])
+        self.assertEqual(len(decision['changed_after_review']), 3)
+        self.assertNotIn('fexofenadine-allergic-rhinitis', decision['changed_after_review'])
+        self.assertNotIn('azithromycin-pertussis-ge6mo', decision['changed_after_review'])
+        with self.assertRaisesRegex(ValueError, 'does not match'):
+            reference_decisions({key: {**review, 'accepted_source_revision': '0'*64}})
         for change in [dict(owner_response='NO'), dict(accepted_commit=''), dict(runtime_allowed=True),
                        dict(human_review_required=True), dict(accepted_source_revision='invalid')]:
             self.assertEqual(reference_decisions({key: {**review, **change}}), [])

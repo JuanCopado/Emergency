@@ -41,6 +41,9 @@ def build_report(payload, result):
                       f"{decision['commit'][:8]}. La decisión excluye cambios posteriores y el uso asistencial.")
         if decision["source_revision"] != catalog["source_revision"]:
             limits.append("La versión del catálogo de este informe difiere de la revisada en esa decisión.")
+            limits.append("La aceptación no cubre los cambios del motor de cálculo y alertas posteriores a la revisión.")
+            if regimen['id'] in decision['changed_after_review']:
+                limits.append(f"Ficha modificada tras la revisión: {regimen['id']}.")
     for key, review in evidence.items():
         if (key.startswith('focused_recheck_') and isinstance(review, dict)
                 and review.get('status') == 'candidate_pending_clinical_review'

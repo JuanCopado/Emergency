@@ -13,7 +13,7 @@ export type Regimen = Fields & {
   minimum_patient_values?: Gate[]; maximum_patient_values?: Gate[];
 };
 type Catalog = {
-  reference_decisions: { id: string; commit: string; source_revision: string; count: number }[];
+  reference_decisions: { id: string; commit: string; source_revision: string; count: number; changed_after_review: string[] }[];
   source_revision: string; status: string; regimens: Regimen[];
   drugs: { id: string; name: string; components: string[] }[];
   condition_rules: Gate[];

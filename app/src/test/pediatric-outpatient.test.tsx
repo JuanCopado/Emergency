@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import PediatricOutpatient from '../pages/PediatricOutpatient';
 import { pediatricCatalog, regimensForDrug, numericInput } from '../pediatrics/catalog';
 import { renderAt } from './render';
+import { LANGUAGES } from '../i18n';
+import reviewLabels from '../pages/pediatricReview.locales.json';
 
 afterEach(() => vi.restoreAllMocks());
 const mount = (id = '') => renderAt(`/pediatrics${id ? `?regimen=${id}` : ''}`, [{ path: '/pediatrics', element: <PediatricOutpatient /> }], 'es');
@@ -24,6 +26,30 @@ it('keeps the selected TMP/SMX source distinct from the other territory', async 
 const paracetamol = 'paracetamol-pain-fever-home';
 
 const tick = (label: string) => fireEvent.click(screen.getByLabelText(label));
+
+it.each(LANGUAGES)('$code · distinguishes a modified sheet from the version decision', async ({ code }) => {
+  const id = 'tmp-smx-mrsa-skin';
+  await renderAt('/pediatrics?regimen=' + id, [{ path: '/pediatrics', element: <PediatricOutpatient /> }], code);
+  const notice = screen.getByTestId('pediatric-sheet-scope');
+  expect(notice).toHaveTextContent(id);
+  expect(notice).toHaveTextContent('87f6aeb1');
+  expect(notice).toHaveTextContent(reviewLabels[code as keyof typeof reviewLabels].sheet);
+  expect(notice.closest('details')).toBeNull();
+});
+
+it.each([
+  ['macrogol3350-electrolytes-disimpaction-5to11', true],
+  ['lactulose-constipation-1mo18y', true],
+  ['fexofenadine-allergic-rhinitis', false],
+  ['azithromycin-pertussis-ge6mo', false],
+  ['clindamycin-mrsa-skin', false],
+] as const)('%s · does not confuse engine changes with sheet revisions', async (id, changed) => {
+  await mount(id);
+  const notice = screen.getByTestId('pediatric-sheet-scope');
+  expect(notice).toHaveTextContent(id);
+  expect(notice).toHaveTextContent(reviewLabels.es.engine);
+  expect(notice.textContent?.includes(reviewLabels.es.sheet)).toBe(changed);
+});
 
 it('separates the accepted reference from later revisions and clinical release', async () => {
   await mount('clindamycin-mrsa-skin');

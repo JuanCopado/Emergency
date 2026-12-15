@@ -83,6 +83,18 @@ def build_catalog():
     }
 
 
+def _changed_sheets(review):
+    """Use only the per-ID comparison tied to this decision, never a whole-catalog hash."""
+    receipt = ROOT / 'qa/PEDIATRIC_OUTPATIENT_OWNER_ACCEPTANCE_2026-12-14.json'
+    if review.get('owner_acceptance_record') != receipt.relative_to(ROOT).as_posix():
+        return []
+    record = json.loads(receipt.read_bytes())
+    if (review['finding_id'], review['accepted_commit'], review['accepted_source_revision']) != (
+            record['finding_id'], record['accepted_commit'], record['source_revision']):
+        raise ValueError('Pediatric sheet comparison does not match the owner decision')
+    return record['later_comparison']['changed_after_review']
+
+
 def reference_decisions(evidence):
     """Project version-specific owner decisions without affecting calculations or release."""
     decisions = []
@@ -99,7 +111,8 @@ def reference_decisions(evidence):
         if (not re.fullmatch('[0-9a-f]{40}', str(commit)) or not re.fullmatch('[0-9a-f]{64}', str(revision))
                 or type(count) is not int or count < 1 or not review.get('finding_id')):
             continue
-        decisions.append({'id': review['finding_id'], 'commit': commit, 'source_revision': revision, 'count': count})
+        decisions.append({'id': review['finding_id'], 'commit': commit, 'source_revision': revision, 'count': count,
+                          'changed_after_review': _changed_sheets(review)})
     return decisions
 
 

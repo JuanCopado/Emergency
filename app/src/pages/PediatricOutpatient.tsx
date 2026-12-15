@@ -345,6 +345,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
       <h2 className="text-xl font-bold">{text.drug(regimen)}</h2>
       <p>{text.diagnosis(regimen)}</p>
       <TranslationNotice translated={text.translated} />
+      <SheetScope id={regimen.id} />
       <details>
         <summary className="min-h-11 cursor-pointer font-semibold">{ui("Ficha completa de la pauta y fuente")}</summary>
         <div className="mt-2 space-y-2">
@@ -444,6 +445,21 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
       </details>}
     </section>}
   </div>;
+}
+
+function SheetScope({ id }: { id: string }) {
+  const { i18n } = useTranslation();
+  const language = i18n.resolvedLanguage?.split('-')[0] ?? 'en';
+  const copy = reviewLabels[language as keyof typeof reviewLabels] ?? reviewLabels.en;
+  return pediatricCatalog.reference_decisions.map(review => {
+    if (review.source_revision === pediatricCatalog.source_revision) return null;
+    const changed = review.changed_after_review.includes(id);
+    return <p key={review.id} data-testid="pediatric-sheet-scope" className="text-sm">
+      <bdi>{id}</bdi> · <bdi>{review.id} / {review.commit.slice(0, 8)}</bdi>{' '}
+      {changed && <strong>{copy.sheet} {copy.different} </strong>}
+      {copy.engine}
+    </p>;
+  });
 }
 
 function ReviewScope() {

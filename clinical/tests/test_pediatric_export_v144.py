@@ -24,6 +24,18 @@ def request(case):
 def norm(s): return ''.join(s.split())
 
 class PediatricExportTests(unittest.TestCase):
+    def test_sheet_notice_is_bound_to_the_selected_id(self):
+        from pediatric_result_exporter import build_report
+        for name, changed in [('tmp-smx-mrsa-skin', True), ('lactulose-constipation-1mo18y', True),
+                              ('macrogol3350-electrolytes-disimpaction-5to11', True),
+                              ('azithromycin-pertussis-ge6mo', False), ('fexofenadine-allergic-rhinitis', False)]:
+            with self.subTest(name=name):
+                report = build_report({'regimen_id': name, 'patient': {}}, {'medication_safety': {}})
+                limits = ' '.join(report['sections'][1][1])
+                self.assertIn('87f6aeb1', limits)
+                self.assertIn('cambios del motor', limits)
+                self.assertEqual(f'Ficha modificada tras la revisión: {name}' in limits, changed)
+
     def test_positive_volume_rounding_to_zero_blocks_calculation_and_all_exports(self):
         body = request(next(case for case in CASES if case['id'] == 'paracetamol'))
         last_result = calculate_request(body)['result']
