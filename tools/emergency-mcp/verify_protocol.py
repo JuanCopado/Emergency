@@ -74,7 +74,7 @@ def verify(receipt):
             "calls": [{key: row[key] for key in ("tool", "is_error", "response_bytes", "response_sha256")}
                       for row in receipt["calls"]],
             "server_info": receipt["server_info"], "elapsed_ms": receipt["elapsed_ms"],
-            "canonical_source_commit": "263705cda715715fa91c6be80bc16aa05368a608",
+            "canonical_source_commit": "e6dcc7ddf3a6e9bd53e06b9fcc330c779cbd55ed",
             "clinical": "CLINICALLY_PENDING", "release": "NO_GO_CLINICAL_RELEASE",
             "receipt_scope": "Protocol and metadata only; not clinical validation or live CI certification."}
 
