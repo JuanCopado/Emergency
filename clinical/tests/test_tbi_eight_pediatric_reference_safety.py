@@ -105,6 +105,12 @@ class TbiPediatricReferenceSafetyTests(unittest.TestCase):
         self.assertEqual(paths[key]['checked'], registry['last_checked'])
         self.assertEqual(paths[key]['reference'], primary)
         self.assertEqual(paths[key]['access'], 'owner_reference')
+        review = registry['review_d5b']
+        self.assertFalse(review['publisher_pdf_directly_checked'])
+        self.assertFalse(review['runtime_allowed'])
+        self.assertIn('Figure 4 and section 5.5 agree on pH <6.9', review['historical_review'])
+        self.assertIn('OCR error', review['historical_review'])
+        self.assertNotIn('Figure 4 discrepancy', review['historical_review'])
         self.assertIn('rch.org.au', paths[key]['extra'])
         for name in [key, 'pediatric-iv-fluid-therapy']:
             fields = {item[0]: item[1] for item in links[name]}

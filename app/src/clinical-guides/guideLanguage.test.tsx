@@ -171,6 +171,21 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(box.querySelector('input:checked')).toBeNull();
   });
 
+  it.each([
+    ['es', 'insulina soluble 10 unidades y glucosa 25 g en perfusión IV conjunta durante 15–30 minutos', 'anexo 4b', 'insulina rápida'],
+    ['pt', 'insulina solúvel 10 unidades e glicose 25 g em perfusão IV conjunta durante 15–30 minutos', 'anexo 4b', 'insulina rápida'],
+    ['fr', 'insuline soluble 10 unités et glucose 25 g en perfusion IV conjointe sur 15--30 minutes', 'annexe 4b', 'insuline rapide'],
+    ['zh', '可溶性胰岛素 10 单位与葡萄糖 25 g 一同静脉输注，用时 15--30 分钟', '附录 4b', '胰岛素 10 单位静脉注射'],
+  ])('%s · keeps soluble insulin and glucose in one infusion, distinct from appendix 4b', (code, infusion, appendix, ambiguous) => {
+    view('potassium-emergencies', code);
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('pending');
+    const text = box.textContent ?? '';
+    expect(text).toContain(infusion);
+    expect(text).not.toContain(ambiguous);
+    expect(text.indexOf(appendix)).toBeGreaterThan(text.indexOf(infusion));
+  });
+
   it('Spanish shows the complete K treatment visibly, labelled as an unreviewed draft', () => {
     view('potassium-emergencies', 'es');
     const box = screen.getByTestId('guide-locale-treatment');

@@ -3900,7 +3900,8 @@
         "publisher_pdf_directly_checked": false,
         "supplement_5_checked": true,
         "complementary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-        "historical_review": "focused_review reflects the earlier RCH pathway, superseded for DKA by the D5b decision. The existing ICU escalation warning is retained. Figure 4 discrepancy follows section 5.5 per the accepted reference. No extension to subcutaneous treatment of mild DKA or mixed DKA/HHS.",
+        "erratum_url": "https://drive.google.com/file/d/1YmEZCYDu19uOPceTeT9V5lXTRiCAPX4A/view",
+        "historical_review": "focused_review reflects the earlier RCH pathway, superseded for DKA by the D5b decision. The existing ICU escalation warning is retained. Figure 4 and section 5.5 agree on pH <6.9 according to Claude's 2026-12-15 erratum. The 9.9 in the v1 commentary was an OCR error, not a discrepancy in the article. No extension to subcutaneous treatment of mild DKA or mixed DKA/HHS.",
         "runtime_allowed": false
       }
     },
