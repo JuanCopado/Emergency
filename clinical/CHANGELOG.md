@@ -1,3 +1,5 @@
+15/12/2026 UTC · PR267 · [CAD pediátrica](CURRENT_STATE.md) · O-CAD-1b. Atribución de la escalada a RCH en la fuente y los borradores ES/PT. Sin cambios de dosis, algoritmo ni estados clínicos.
+
 15/12/2026 UTC · [PR267](CURRENT_STATE.md) · Potasio, CAD y avisos de procedencia en el informe pediátrico. Sin cambios en inventario, autorizaciones o cálculos.
 
 15/12/2026 UTC · [PR267](CURRENT_STATE.md) · Se corrige la procedencia del error de OCR en CAD pediátrica y se precisa la perfusión de insulina soluble con glucosa en cuatro borradores de potasio. Sin cambios de pauta, vigencia ni autorización clínica.

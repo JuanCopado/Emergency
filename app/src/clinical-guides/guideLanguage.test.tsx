@@ -171,6 +171,19 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(box.querySelector('input:checked')).toBeNull();
   });
 
+  it.each([
+    ['en', 'discuss suspected cerebral injury immediately with a senior doctor. Involve the consultant on call and discuss transfer with intensive care or the paediatric retrieval service.', 'discuss suspected injury with intensive care immediately.'],
+    ['es', 'comentar de inmediato la sospecha de lesión cerebral con un médico sénior. Consultar al especialista de guardia y valorar el traslado con cuidados intensivos o con el servicio de transporte pediátrico.', 'consultar inmediatamente con cuidados intensivos.'],
+    ['pt', 'discutir de imediato a suspeita de lesão cerebral com um médico sénior. Consultar o especialista de serviço e avaliar a transferência com os cuidados intensivos ou com a equipa de transporte pediátrico.', 'contactar imediatamente os cuidados intensivos.'],
+  ] as const)('%s · RCH distinguishes immediate senior review from transfer coordination', (lang, advice, conflated) => {
+    view('pediatric-dka', lang);
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe(lang === 'en' ? 'complete' : 'pending');
+    const text = lang === 'en' ? document.querySelector('.canonical-body')?.textContent : box.textContent;
+    expect(text).toContain(advice);
+    expect(text).not.toContain(conflated);
+  });
+
   it('UKKA 16.3 · specifies one combined IV infusion in the original', () => {
     const text = guide('potassium-emergencies').sectionBody;
     expect(text).toContain('soluble insulin 10 units in glucose 25 g by IV infusion over 15--30 minutes');
