@@ -281,6 +281,15 @@ def _band_dose(e, patient, doses_per_day, duration, selected_duration_days, resu
     return dose, doses_per_day, duration
 
 
+def _phase_volume(entry, product, phase):
+    """Use the same product and drop checks for single and multi-phase regimens."""
+    if product is None or product.get("concentration_mg_per_ml") is None:
+        return 0.0
+    _dose_volume(entry, phase["dose_mg"], product, phase)
+    phase["estimated_phase_ml"] = phase["volume_per_dose"]["exact_ml"] * phase["total_phase_doses"]
+    return phase["estimated_phase_ml"]
+
+
 def _daily_schedule(e, patient, product, result):
     w=_weight(e,patient)
     schedule=[]
@@ -294,19 +303,7 @@ def _daily_schedule(e, patient, product, result):
         phase_doses_per_day=int(positive("phase doses_per_day",phase.get("doses_per_day",1)))
         phase_out["total_phase_doses"]=phase_days*phase_doses_per_day
         course_doses += phase_out["total_phase_doses"]
-        if product is not None and product.get("concentration_mg_per_ml") is not None:
-            vol=_volume(
-                phase_dose,product["concentration_mg_per_ml"],e,
-                verified_external=product.get("external_concentration_verified") is True
-            )
-            phase_out["volume_per_dose"]=vol
-            drop_out=_drops(phase_dose,vol["exact_ml"],product,e)
-            if drop_out is not None:
-                phase_out["drops_per_dose"]=drop_out
-            elif product.get("form") in {"oral_drops","drops","drop_solution"}:
-                phase_out["drops_status"]="verified_exact_product_drop_factor_required"
-            phase_out["estimated_phase_ml"]=vol["exact_ml"]*phase_out["total_phase_doses"]
-            course_ml += phase_out["estimated_phase_ml"]
+        course_ml += _phase_volume(e, product, phase_out)
         schedule.append(phase_out)
     result.update({"dosing_weight_kg":w,"schedule":schedule,"total_doses":course_doses})
     if product is not None and product.get("concentration_mg_per_ml") is not None:
@@ -333,19 +330,7 @@ def _fixed_schedule(e, patient, product, result):
         phase_doses=int(positive("total_phase_doses",phase.get("total_phase_doses",phase.get("doses",1))))
         phase_out["total_phase_doses"]=phase_doses
         course_doses += phase_doses
-        if product is not None and product.get("concentration_mg_per_ml") is not None:
-            vol=_volume(
-                phase_dose,product["concentration_mg_per_ml"],e,
-                verified_external=product.get("external_concentration_verified") is True
-            )
-            phase_out["volume_per_dose"]=vol
-            drop_out=_drops(phase_dose,vol["exact_ml"],product,e)
-            if drop_out is not None:
-                phase_out["drops_per_dose"]=drop_out
-            elif product.get("form") in {"oral_drops","drops","drop_solution"}:
-                phase_out["drops_status"]="verified_exact_product_drop_factor_required"
-            phase_out["estimated_phase_ml"]=vol["exact_ml"]*phase_doses
-            course_ml += phase_out["estimated_phase_ml"]
+        course_ml += _phase_volume(e, product, phase_out)
         schedule.append(phase_out)
     result["schedule"]=schedule
     result["total_doses"]=course_doses

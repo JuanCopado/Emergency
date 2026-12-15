@@ -45,7 +45,7 @@ it('picks a regimen in one tap, shows it in the selected language and restores t
   await renderAt(`/pediatrics?regimen=${paracetamol}`, [
     { path: '/pediatrics', element: <Screen /> },
   ], 'es');
-  expect(screen.getByRole('region', { name: 'Ficha canónica' })).toHaveTextContent('dolor o fiebre leve/moderado');
+  expect(screen.getByRole('region', { name: 'Ficha canónica' })).toHaveTextContent('Dolor leve o moderado o malestar por fiebre desde los 3 meses');
   fireEvent.click(screen.getByRole('button', { name: 'Cambiar fármaco o pauta' }));
   expect(screen.getByLabelText('Pautas disponibles')).toBeInTheDocument();
   fireEvent.change(screen.getByLabelText('Buscar fármaco o indicación'), { target: { value: 'ibuprofeno' } });
