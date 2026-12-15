@@ -147,7 +147,7 @@
         "total": 0
       },
       "expected_boundary": {
-        "total": 10
+        "total": 9
       },
       "provenance": "test_skill.py::test_v137_heart_source_encoded_boundaries"
     },

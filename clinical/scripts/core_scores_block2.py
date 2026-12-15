@@ -59,7 +59,7 @@ def calculate_heart(data):
 
     trop=_num(data["troponin_multiple_uln"],"troponin_multiple_uln")
     if trop<0: raise ValueError("troponin_multiple_uln cannot be negative")
-    trop_score=0 if trop<=1 else 1 if trop<3 else 2
+    trop_score=0 if trop<=1 else 1 if trop<=3 else 2
 
     components={"history":history_map[h],"ecg":ecg_map[e],"age":age_score,"risk_factors":rf_score,"troponin":trop_score}
     total=sum(components.values())

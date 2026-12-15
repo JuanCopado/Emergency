@@ -2880,13 +2880,17 @@ class ModularCoreTests(unittest.TestCase):
         self.assertEqual(low['total'],0)
         self.assertEqual(low['risk_band'],'low_0_3')
 
-        high = calculate_heart({
-            'history':'highly_suspicious','ecg':'significant_st_depression','age':70,
-            'risk_factor_count':3,'known_atherosclerotic_disease':False,
-            'troponin_multiple_uln':3.0
-        })
-        self.assertEqual(high['total'],10)
-        self.assertEqual(high['risk_band'],'high_7_10')
+        # Brady & de Souza, Table 1: the upper tier is strictly above 3.
+        for ratio, points in [(2.99, 1), (3.0, 1), (3.01, 2)]:
+            with self.subTest(troponin_multiple_uln=ratio):
+                high = calculate_heart({
+                    'history':'highly_suspicious','ecg':'significant_st_depression','age':70,
+                    'risk_factor_count':3,'known_atherosclerotic_disease':False,
+                    'troponin_multiple_uln':ratio
+                })
+                self.assertEqual(high['components']['troponin'],points)
+                self.assertEqual(high['total'],8+points)
+                self.assertEqual(high['risk_band'],'high_7_10')
 
     def test_v137_grace2_routes_to_official_calculator_without_fake_probability(self):
         result = prepare_grace2({
