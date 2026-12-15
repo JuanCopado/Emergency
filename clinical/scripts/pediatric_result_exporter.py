@@ -33,9 +33,16 @@ def build_report(payload, result):
         'source': catalog['source'],
         'evidence': evidence,
     }
+    limits = ['CLINICALLY_PENDING', 'Estado de las referencias: ' + evidence['status'].upper()]
+    for key, review in evidence.items():
+        if (key.startswith('focused_recheck_') and isinstance(review, dict)
+                and review.get('status') == 'candidate_pending_clinical_review'
+                and review.get('human_review_required') and review.get('finding_id')):
+            limits.append(f"Cambios {review['finding_id']} pendientes de aceptación médica. La revisión anterior no los cubre.")
+    limits.append('QA técnico ≠ validación clínica prospectiva. El cálculo no confirma indicación ni criterios de alta.')
     sections = [
         ['Resultado pediátrico — apoyo aritmético', []],
-        ['Estado y límites', ['CLINICALLY_PENDING', evidence['status'].upper(), 'QA técnico ≠ validación clínica prospectiva. El cálculo no confirma indicación ni criterios de alta.']],
+        ['Estado y límites', limits],
         ['Alertas y revisión', lines(snapshot['safety'])],
         ['Datos utilizados', lines(snapshot['inputs'])],
         ['Resultado canónico', lines(snapshot['result'])],

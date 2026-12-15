@@ -313,7 +313,7 @@
   "Select and verify the exact product concentration before finalizing the prescription.": "Seleccionar y verificar la concentración exacta del producto antes de finalizar la prescripción.",
   "Correct the numeric input before calculating.": "Corregir el dato numérico antes de calcular.",
   "Review allergy phenotype/severity and choose an alternative if clinically significant.": "Revisar el fenotipo/gravedad de la alergia y elegir una alternativa si es clínicamente relevante.",
-  "Use an alternative/product-specific regimen.": "Usar una pauta alternativa/específica del producto.",
+  "Use an alternative/product-specific regimen.": "Revisar una alternativa o la pauta específica del producto.",
   "Product concentration must be >0.": "La concentración del producto debe ser >0.",
   "Verify the exact product concentration.": "Verificar la concentración exacta del producto.",
   "Product concentration is invalid.": "La concentración del producto no es válida.",
@@ -385,6 +385,12 @@
   "Instil one 0.25 mL single-dose ampoule into the affected ear twice daily for 7 days. Warm ampoule in the hand; keep affected ear upward about 5 minutes after instillation.": "Instilar una ampolla monodosis de 0,25 mL en el oído afectado dos veces al día durante 7 días. Templar la ampolla en la mano y mantener el oído hacia arriba unos 5 minutos tras la aplicación.",
   "Apply 4 drops to the affected ear 2-3 times daily for up to 7 days.": "Aplicar 4 gotas en el oído afectado 2–3 veces al día durante un máximo de 7 días.",
   "Apply dimeticone 4% according to the exact product directions and repeat treatment after 7 days as recommended by the cited RCH antimicrobial guidance.": "Aplicar dimeticona al 4 % según las instrucciones del producto exacto. Repetir a los 7 días según la guía de antimicrobianos del RCH.",
-  "Instil 1 drop into affected eye(s) twice daily. Avoid touching the dropper tip and follow contact-lens instructions.": "Instilar 1 gota en cada ojo afectado dos veces al día. Evitar tocar la punta del gotero y seguir las indicaciones sobre lentes de contacto."
+  "Instil 1 drop into affected eye(s) twice daily. Avoid touching the dropper tip and follow contact-lens instructions.": "Instilar 1 gota en cada ojo afectado dos veces al día. Evitar tocar la punta del gotero y seguir las indicaciones sobre lentes de contacto.",
+  "The full course includes previous IV therapy. Only the oral dose per administration is available.": "La duración total incluye el tratamiento intravenoso previo. Solo se ha calculado la dosis oral por toma.",
+  "Review the last dose, remaining oral doses and stop date with the treating team.": "Confirmar con el equipo tratante la última dosis, las tomas orales pendientes y la fecha de fin.",
+  "The standard regimen depends on the severity of known liver impairment.": "La pauta habitual depende de la gravedad de la insuficiencia hepática conocida.",
+  "Document the severity and review the specific product before calculating.": "Documentar la gravedad y revisar la ficha del producto antes del cálculo.",
+  "The liver impairment status and severity are inconsistent.": "Hay discrepancias entre la presencia de hepatopatía y su gravedad.",
+  "Check the hepatic history and severity before calculating.": "Revisar los antecedentes hepáticos y la gravedad antes del cálculo."
  }
 }

@@ -150,6 +150,28 @@ try {
   assert.deepEqual([ear.volume_per_administration_ml, ear.doses_per_day, ear.duration_days], [0.25, 2, 7]);
   assert.match(await result().innerText(), /una ampolla monodosis de 0,25 mL/);
   console.log('PASS otic ampoule age boundary and visible product instructions');
+  await choose('loratadine-allergic-rhinitis-urticaria');
+  await field('age_months').fill('145');
+  await field('actual_weight_kg').fill('25');
+  await openDetails();
+  await field('known_hepatic_impairment').check();
+  const missingSeverity = await checkedResult();
+  assert.equal(missingSeverity.blocked, true);
+  assert.ok(missingSeverity.safety.alerts.some(a => a.code === 'HEPATIC_SEVERITY_REQUIRED'));
+  assert.equal(await page.getByRole('button', { name: 'Exportar JSON', exact: true }).count(), 0);
+  console.log('PASS standard loratadine is blocked pending liver impairment severity');
+  await choose('amox-clav-preseptal-stepdown');
+  await field('age_months').fill('120');
+  await field('actual_weight_kg').fill('30');
+  await field('orbital_cellulitis_stepdown_after_iv_confirmed').check();
+  await page.getByLabel('Sin alergias conocidas', { exact: true }).check();
+  await page.getByLabel('Sin medicación actual', { exact: true }).check();
+  const stepdown = await checkedResult();
+  assert.equal(stepdown.result.dose_mg, 675);
+  assert.equal(stepdown.result.total_doses, undefined);
+  assert.equal(stepdown.export_report.snapshot.safety.prescription_status, 'REVIEW_REQUIRED');
+  assert.match(await result().innerText(), /La duración total incluye el tratamiento intravenoso previo/);
+  console.log('PASS oral dose and reconciliation alert survive IV step-down, with no duplicate course');
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

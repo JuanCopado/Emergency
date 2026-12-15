@@ -67,6 +67,32 @@ def _alert(severity,code,message,action,source_url=None,details=None):
       "source_url":source_url,"details":details or {}
     }
 
+def _hepatic_alert(entry, patient):
+    hepatic = entry.get("hepatic_adjustment") or {}
+    known = patient.get("known_hepatic_impairment")
+    raw = patient.get("hepatic_severity")
+    if hepatic.get("block_if_severe"):
+        if known is not True:
+            if (known is not None and known is not False) or raw not in (None, ""):
+                return _alert("STOP", "HEPATIC_STATUS_CONFLICT",
+                  "The liver impairment status and severity are inconsistent.",
+                  "Check the hepatic history and severity before calculating.")
+            return None
+        severity = raw.strip().lower() if isinstance(raw, str) else ""
+        if severity == "severe":
+            return _alert("STOP", "HEPATIC_SEVERE_BLOCK",
+              hepatic.get("message", "Severe hepatic impairment blocks this regimen."),
+              "Use an alternative/product-specific regimen.")
+        if severity not in ("mild", "moderate"):
+            return _alert("STOP", "HEPATIC_SEVERITY_REQUIRED",
+              "The standard regimen depends on the severity of known liver impairment.",
+              "Document the severity and review the specific product before calculating.")
+    if known is True and hepatic.get("mode") == "block_standard_regimen":
+        return _alert("STOP", "HEPATIC_STANDARD_REGIMEN_BLOCKED",
+          hepatic.get("message", "Standard regimen is not valid in hepatic impairment."),
+          "Use a product-specific/adjusted regimen.")
+    return None
+
 def evaluate(regimen_id, patient, active_medications=None, product=None, registry=None, rules=None):
     registry=registry or _load(REGISTRY)
     rules=rules or _load(RULES)
@@ -258,17 +284,13 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
                           "Use the renal-adjusted/product-specific regimen.",details={"egfr_mL_min":egfr}))
                 except Exception:
                     alerts.append(_alert("STOP","EGFR_INVALID","eGFR value is invalid.","Correct renal function data."))
-    hepatic=e.get("hepatic_adjustment")
-    if patient.get("known_hepatic_impairment") is True and hepatic:
-        severity=_norm(patient.get("hepatic_severity",""))
-        if hepatic.get("mode")=="block_standard_regimen":
-            alerts.append(_alert("STOP","HEPATIC_STANDARD_REGIMEN_BLOCKED",
-              hepatic.get("message","Standard regimen is not valid in hepatic impairment."),
-              "Use a product-specific/adjusted regimen."))
-        elif hepatic.get("block_if_severe") and severity=="severe":
-            alerts.append(_alert("STOP","HEPATIC_SEVERE_BLOCK",
-              hepatic.get("message","Severe hepatic impairment blocks this regimen."),
-              "Use an alternative/product-specific regimen."))
+    hepatic_issue = _hepatic_alert(e, patient)
+    if hepatic_issue:
+        alerts.append(hepatic_issue)
+    if e.get("stepdown_total_includes_iv"):
+        alerts.append(_alert("ALERT", "ORAL_COURSE_RECONCILIATION_REQUIRED",
+          "The full course includes previous IV therapy. Only the oral dose per administration is available.",
+          "Review the last dose, remaining oral doses and stop date with the treating team.", e.get("source_url")))
 
     if patient.get("known_renal_impairment") is True and not e.get("renal_adjustment"):
         alerts.append(_alert("ALERT","RENAL_REVIEW_REQUIRED",

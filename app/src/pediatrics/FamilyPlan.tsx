@@ -316,7 +316,7 @@ function PlanTable({ rows, Details, translate, ui, printHeader }: {
                 {typeof result.total_rehydration_ml === 'number' && <p>{ui('Volumen del ciclo')}: <Details value={result.total_rehydration_ml} /> mL</p>}
                 {typeof result.administration_hours === 'number' && <p>{ui('Administrar en')}: <Details value={result.administration_hours} /> h</p>}
                 {typeof result.target_ml_per_hour === 'number' && <p><Details value={result.target_ml_per_hour} /> mL/h</p>}
-                {typeof result.instructions === 'string' && <p>{result.instructions}</p>}
+                {typeof result.instructions === 'string' && <p><SourceText source={result.instructions} translate={translate} /></p>}
                 {regimen.liquid_capable === true && typeof exactVolume !== 'number' && <p>{ui('mL sin confirmar para esta presentación')}</p>}
                 {!result.dose_mg && !exactVolume && !result.instructions && !result.device && !result.schedule && !result.sachets_per_day && !result.sachet_schedule && !result.total_rehydration_ml && <p>—</p>}
               </td>

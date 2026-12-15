@@ -309,7 +309,7 @@ describe('plan through the development entry point', () => {
     expect(screen.getByRole('radio', { name: /(?:fenazona|phenazone)/i })).toBeChecked();
     change(screen.getByLabelText('Edad en meses'), '12');
     change(screen.getByLabelText('Patología o indicación'), 'external');
-    expect(screen.getByText(/mínimo del registro es 12 meses/)).toBeVisible();
+    expect(screen.getByText(/A los 12 meses.*la posología incluye un año/)).toBeVisible();
     expect(screen.getByRole('radio', { name: /^ciprofloxacin 2 mg\/mL ear/i })).toBeDisabled();
     expect(screen.getByRole('radio', { name: /dexamet(?:h)?ason[ae]/i })).toBeEnabled();
   });

@@ -62,6 +62,12 @@ class PediatricOutpatientUpdate(unittest.TestCase):
                                   ("cefalexin-pyelonephritis-ge12mo", 60, 20)]:
             result = calc(name, age, weight, **flags)
             self.assertTrue(result["oral_course_reconciliation_required"])
+            self.assertEqual(result["prescription_status"], "REVIEW_REQUIRED")
+            response = calculate_request(dict(regimen_id=name, source_revision=build_catalog()["source_revision"],
+                patient=dict(age_months=age, actual_weight_kg=weight, allergies=[], active_medications=[], **flags)))
+            safety = response["export_report"]["snapshot"]["safety"]
+            self.assertEqual(safety["prescription_status"], "REVIEW_REQUIRED")
+            self.assertIn("ORAL_COURSE_RECONCILIATION_REQUIRED", [a["code"] for a in safety["alerts"]])
             self.assertIsNone(result["duration_days"])
             self.assertNotIn("total_doses", result)
             self.assertNotIn("estimated_total_course_ml", result)
@@ -76,6 +82,8 @@ class PediatricOutpatientUpdate(unittest.TestCase):
         r = response["result"]
         self.assertEqual((r["dose_mg"], r["doses_per_day"], r["total_doses"]), (450, 3, 15))
         self.assertEqual(response["export_report"]["snapshot"]["result"], r)
+        limits = dict(response["export_report"]["sections"])["Estado y límites"]
+        self.assertTrue(any("PED-AMB-20261214" in line and "pendientes" in line for line in limits))
         with self.assertRaises(ValueError):
             calculate_request(dict(request, source_revision="stale"))
 
@@ -88,6 +96,28 @@ class PediatricOutpatientUpdate(unittest.TestCase):
         self.assertEqual(calc(name, 145, 30)["dose_mg"], 10)
         with self.assertRaises(MedicationSafetyStop):
             calc(name, 145, 30, known_hepatic_impairment=True, hepatic_severity="severe")
+
+    def test_hepatic_severity_cannot_be_missing_or_contradictory(self):
+        name = "loratadine-allergic-rhinitis-urticaria"
+        for status, severity, code in [
+            (True, None, "HEPATIC_SEVERITY_REQUIRED"), (True, "", "HEPATIC_SEVERITY_REQUIRED"),
+            (True, ["mild"], "HEPATIC_SEVERITY_REQUIRED"), (True, "unknown", "HEPATIC_SEVERITY_REQUIRED"),
+            (True, "severe", "HEPATIC_SEVERE_BLOCK"), (False, "severe", "HEPATIC_STATUS_CONFLICT"),
+            ("true", "", "HEPATIC_STATUS_CONFLICT"),
+        ]:
+            patient = dict(age_months=145, actual_weight_kg=25, allergies=[], active_medications=[],
+                           known_hepatic_impairment=status)
+            if severity is not None:
+                patient["hepatic_severity"] = severity
+            response = calculate_request(dict(regimen_id=name, patient=patient, product={"concentration_mg_per_ml": 1},
+                                               source_revision=build_catalog()["source_revision"]))
+            self.assertTrue(response["blocked"])
+            self.assertNotIn("result", response)
+            self.assertNotIn("export_report", response)
+            self.assertIn(code, [a["code"] for a in response["safety"]["alerts"]])
+        for grade in ["mild", "moderate"]:
+            r = calc(name, 145, 25, known_hepatic_impairment=True, hepatic_severity=grade)
+            self.assertEqual(r["dose_mg"], 10)
 
     def test_prematurity_cannot_be_overridden_by_incompatible_confirmation(self):
         name = "oseltamivir-influenza-lt1y"
