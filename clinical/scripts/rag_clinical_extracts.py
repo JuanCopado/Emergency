@@ -16,7 +16,7 @@ from rag_provenance_retrieval import ROOT, TASK_ID, load_snapshot, retrieve, sha
 
 COPY_COMMIT = "263705cda715715fa91c6be80bc16aa05368a608"
 MANIFEST_PATH = "rag/clinical-extracts-laboratory.json"
-MANIFEST_SHA256 = "993a7854b31777432a983ddd5bb24a549c1f84ba7ee1bfac7b0fbedf658a7bdb"
+MANIFEST_SHA256 = "e209428727d380496ec78fdb6de3673e4eb2c3b17ddbf5c46d3e6ddc3c4880c3"
 INDEX_PATH = "clinical/references/module-index.md"
 INDEX_SHA256 = "1e06e639bb7e89487b4ac6dfbdc4ea534ef1f2cf59f161eb75f937657ac52301"
 MAX_DOCUMENT_BYTES = 131072
