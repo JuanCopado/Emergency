@@ -3,7 +3,7 @@ import {RegimenDetails} from './RegimenDetails';
 import {guideLabels} from './guideLabels';
 import {peripheralFields,braunContraindications,checkKclReview,kclProducts} from './kclReview';
 import {guideChoices,isVaricealFocus} from './guideInterventions';
-import {compareSample} from './guidePotassium';
+import {compareSample,sampleOrigins} from './guidePotassium';
 import {Link} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
@@ -83,17 +83,17 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const history=episode.reviewLiterals?.length?episode.reviewLiterals:[{text:episode.caseText,document:'Historia'}];
   const observations=id==='potassium-emergencies'?compareSample(history,sample):[];
   // Retain exclusions only within this episode revision. An edit never restores a confirmation.
-  const exclusions=Object.fromEntries(Object.entries(fields)
-    .filter(([field,value])=>field.startsWith('reason:')&&value===contraindicated));
+  const reasons=Object.entries(fields).filter(([field,value])=>field.startsWith('reason:')&&value!=='');
+  const exclusions=Object.fromEntries(reasons.filter(([,value])=>value===contraindicated));
   const editSample=(field:string,value:string)=>write({...sample,...exclusions,[field]:value,branch:selected?.id??'',revision});
   const choices=guideChoices(selected?.id??'');
   const option=choices.find(c=>c.id===fields.option);
   const focus=choices.find(c=>isVaricealFocus(c.id)&&c.id===fields.focus);
   const alternatives=selected?otherAlternatives(id,selected.id,option?.id,focus?.id):[];
-  const considered=Object.fromEntries(Object.entries(fields)
-    .filter(([field,value])=>field.startsWith('reason:')&&value!==''&&
-      (value!==contraindicated||choices.some(c=>'reason:'+c.id===field)))
+  const considered=Object.fromEntries(reasons
+    .filter(([field,value])=>value!==contraindicated||choices.some(c=>'reason:'+c.id===field))
     .map(([field,value])=>[field.slice(7),String(value)]));
+  const reasonCount=Object.keys(considered).length;
   const selection={
     trandateAirway:String(fields.trandateAirway??''),trandateCardiac:String(fields.trandateCardiac??''),
     ampBase:String(fields.ampBase??''),ampCount:String(fields.ampCount??''),ampDaily:String(fields.ampDaily??''),
@@ -110,7 +110,9 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
   const profile=profiles.find(p=>p.id===selection.regimen);
   const renal=checkKclReview(selection);
   const reviseSelection=(field:string,value:string)=>write({...sample,branch:selected?.id??'',revision,
-    ...exclusions,
+    // Keep other documented alternatives, never the old confirmations or a self-exclusion.
+    ...Object.fromEntries(reasons.filter(([name,reason])=>
+      reason===contraindicated||!['option','focus'].includes(field)||name!=='reason:'+value)),
     ...(field==='kclRenal'?{kclProduct:selection.kclProduct}:{}),
     ...(field==='kclDiuresis'?{kclProduct:selection.kclProduct,kclRenal:selection.kclRenal,kclReviewedProduct:selection.kclProduct}:{}),
     ...(field==='braunReview'?{kclProduct:selection.kclProduct,kclRenal:selection.kclRenal,
@@ -166,7 +168,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
           Borrar transcripción y reiniciar revisión
         </button>
         <p>Origen de la muestra</p>
-        {([['lab','Informe de laboratorio'],['point','Análisis a pie de cama'],['history','Historia del episodio']] as const).map(([value,label])=>
+        {sampleOrigins.map(([value,label])=>
           <label key={value} className="me-4"><input type="radio" name="origin" checked={sample.origin===value}
             onChange={()=>editSample('origin',value)}/> {label}</label>)}
         <label className="block">Fecha de muestra<input type="date" className="input" value={sample.date} onChange={e=>editSample('date',e.target.value)}/></label>
@@ -253,7 +255,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
           Confirmo la concordancia de técnica, lado, punto anatómico y material según protocolo
           {technicalKey&&' · '+selected.label+' · lado '+selection.side+' · '+selection.site+' · '+selection.device}
         </label>
-        <button type="button" className="btn-ghost" onClick={()=>write({branch:selected.id,revision})}>Retirar detalle técnico</button>
+        <button type="button" className="btn-ghost" onClick={()=>write({...Object.fromEntries(reasons),branch:selected.id,revision})}>Retirar detalle técnico</button>
       </fieldset>}
       {profiles.length>0&&<fieldset className="space-y-2 rounded-xl border p-3" data-regimen>
         <legend>Modalidad prevista · simulación sin prescripción</legend>
@@ -320,12 +322,13 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
       {selected&&<>
         <p role="note" className="border-s-4 border-warn ps-3">{pendingScope[id]}</p>
         <details className="rounded-xl border p-3" data-considered>
-          <summary className="font-semibold cursor-pointer">Otras alternativas valoradas · {Object.keys(considered).length} documentadas</summary>
-          <p>Solo se guardan los motivos que marques. No se añaden pautas de las opciones descartadas. Cambiar de rama o muestra retira los motivos distintos de una contraindicación. Las contraindicaciones presentes se conservan en esta revisión hasta retirar explícitamente el motivo. Una nueva revisión invalida las confirmaciones anteriores.</p>
+          <summary className="font-semibold cursor-pointer">Otras alternativas valoradas · {reasonCount} {reasonCount===1?'documentada':'documentadas'}</summary>
+          <p>Solo se guardan los motivos que marques. Elegir una alternativa retira su propio motivo de descarte y conserva los demás. No se añaden pautas de las opciones descartadas. Cambiar de rama o muestra retira los motivos distintos de una contraindicación. Las contraindicaciones presentes se conservan en esta revisión hasta retirar explícitamente el motivo. Una nueva revisión invalida las confirmaciones anteriores.</p>
           {alternatives.map(a=><fieldset key={a.id} className="my-3" data-considered-id={a.id}>
             <legend className="font-semibold">No seleccionada · {a.label}</legend>
             {reviewReasons.filter(r=>r!==contraindicated||choices.some(c=>c.id===a.id)).map(reason=><label className="block" key={reason}>
               <input type="radio" name={'reason:'+a.id} checked={considered[a.id]===reason}
+                disabled={considered[a.id]===contraindicated&&reason!==contraindicated}
                 onChange={()=>write({...fields,['reason:'+a.id]:reason,safety:false})}/> {reason}
             </label>)}
             {considered[a.id]&&<button type="button" className="btn-ghost" onClick={()=>write({...fields,['reason:'+a.id]:'',safety:false})}>Retirar motivo</button>}

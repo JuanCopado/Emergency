@@ -17,9 +17,16 @@ export function compareSample(history:{text:string;document:string}[],sample:Sam
   return found;
 }
 
+export const sampleOrigins=[['lab','Informe de laboratorio'],['point','Análisis a pie de cama'],['history','Historia del episodio']] as const;
+
+function validSampleDate(date:string){
+  if(!/^\d{4}-\d{2}-\d{2}$/u.test(date)||date.startsWith('0000'))return false;
+  const day=new Date(date+'T00:00:00Z');
+  return Number.isFinite(day.getTime())&&day.toISOString().slice(0,10)===date;
+}
+
 export function sampleSource(sample:Sample){
-  const origin=sample.origin==='lab'?'Informe de laboratorio':sample.origin==='point'?'Análisis a pie de cama':
-    sample.origin==='history'?'Historia del episodio':'Origen no documentado';
+  const origin=sampleOrigins.find(([id])=>id===sample.origin)?.[1]??'Origen no documentado';
   return origin+' · '+(sample.date||'Fecha no documentada')+' · '+(sample.time||'Hora no documentada');
 }
 
@@ -31,6 +38,10 @@ export function checkGuideSample(branch:string, sample:Sample) {
   const result=checkPotassium({population:'adult',value,lower,upper,doubtful:false,
     unit:unit==='mmol/L'||unit==='mEq/L'?unit:'other'});
   const reject=(reason:string)=>({receipt:'',reason});
+  if(sample.origin&&!sampleOrigins.some(([id])=>id===sample.origin)||
+    sample.date&&!validSampleDate(sample.date)||
+    sample.time&&!/^(?:[01]\d|2[0-3]):[0-5]\d$/u.test(sample.time))
+    return reject('Revisar el origen, la fecha y la hora de la muestra de potasio.');
   if(result.kind==='invalid')return reject('Revisar el valor, la unidad y el intervalo de potasio.');
   if(result.kind==='needs_interval')return reject('Falta el intervalo del laboratorio para cotejar la rama.');
   if(result.kind!=='hypo'&&result.kind!=='hyper')return reject('La muestra no respalda esta rama de potasio.');

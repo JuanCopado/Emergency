@@ -73,6 +73,8 @@ it.each([
   expect(ui.getByText(/Las contraindicaciones presentes se conservan/)).toHaveTextContent('hasta retirar explícitamente el motivo');
   fireEvent.click(reason().getByLabelText('Contraindicación presente'));
   expect(radio()).toBeDisabled();
+  // Changing another radio must not silently remove a documented contraindication.
+  expect(reason().getByLabelText('Recurso no disponible')).toBeDisabled();
   if(key==='potassium-emergencies'){
     fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value:'6,8'}});
     expect(radio()).toBeDisabled();
@@ -419,8 +421,8 @@ describe('IMP-12 · circuito sintético',()=>{
   });
   it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>{
     const choices=guideChoices(branch.id);
-    return (choices.length?choices:[undefined]).map(choice=>({id,branch,choice}));
-  })))('$id / $branch.id · $choice.id · intervención manual y retirada',async({id,branch,choice})=>{
+    return (choices.length?choices:[undefined]).flatMap(choice=>['antes','después'].map(order=>({id,branch,choice,order})));
+  })))('$id / $branch.id · $choice.id · intervención manual y retirada · descarte $order',async({id,branch,choice,order})=>{
     mount(id);
     const ui=await enter();
     const change=(label:string,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
@@ -432,6 +434,10 @@ describe('IMP-12 · circuito sintético',()=>{
       change('Fecha de muestra','2026-12-13');
       change('Hora de muestra','15:10');
     }
+    const discarded=otherAlternatives(id,branch.id,choice?.id)[0]!;
+    fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
+    const group=ui.getByRole('group',{name:'No seleccionada · '+discarded.label});
+    if(order==='antes')fireEvent.click(within(group).getByLabelText(reviewReasons[2]));
     if(choice){
       expect(ui.getByLabelText(choice.label)).not.toBeChecked();
       fireEvent.click(ui.getByLabelText(choice.label));
@@ -480,10 +486,8 @@ describe('IMP-12 · circuito sintético',()=>{
       change('Material o dispositivo previsto',pleuralDevice(branch.id));
       fireEvent.click(ui.getByLabelText(/Confirmo la concordancia/));
     }
-    const discarded=otherAlternatives(id,branch.id,choice?.id)[0]!;
-    fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
-    const group=ui.getByRole('group',{name:'No seleccionada · '+discarded.label});
-    fireEvent.click(within(group).getByLabelText(reviewReasons[2]));
+    if(order==='después')fireEvent.click(within(group).getByLabelText(reviewReasons[2]));
+    expect(within(group).getByLabelText(reviewReasons[2])).toBeChecked();
     for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))if(el.querySelector('option[value="yes"]'))fireEvent.change(el,{target:{value:'yes'}});
     fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
     for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
@@ -516,11 +520,32 @@ describe('IMP-12 · circuito sintético',()=>{
       for(const other of guideChoices(branch.id))if(other!==choice)expect(doc).not.toContain(other.detail);
     }
     if(choice)fireEvent.click(ui.getByText('Retirar alternativa'));
-    else change('Material o dispositivo previsto','');
+    else {
+      change('Material o dispositivo previsto','');
+      fireEvent.click(ui.getByText('Retirar detalle técnico'));
+    }
+    expect(within(group).getByLabelText(reviewReasons[2])).toBeChecked();
     expect(episodePlanDocumentsCurrent(current)).toBe(false);
     expect(current.workspaceFinal).not.toContain(expected);
     expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
   },15000);
+  it('HDA · elegir una alternativa ya valorada solo retira su propio descarte',async()=>{
+    mount('upper-gi-bleeding');
+    const ui=await enter();
+    fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:'variceal'}});
+    fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
+    const byId=(id:string)=>guideChoices('variceal').find(c=>c.id===id)!;
+    const reason=(id:string)=>within(ui.getByRole('group',{name:'No seleccionada · '+byId(id).label})).getByLabelText(reviewReasons[2]);
+    fireEvent.click(reason('gastric'));
+    fireEvent.click(reason('octreotide'));
+    fireEvent.click(ui.getByLabelText(byId('octreotide').label));
+    expect(reason('gastric')).toBeChecked();
+    expect(ui.getByText(/Otras alternativas valoradas/)).toHaveTextContent('1 documentada');
+    fireEvent.click(ui.getByText('Retirar alternativa'));
+    expect(reason('octreotide')).not.toBeChecked();
+    expect(reason('gastric')).toBeChecked();
+    expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+  });
   it.each(guideKeys)('%s · retirar y volver a indicar un motivo no recupera una revisión',async id=>{
     const [first,second]=guideBranches(id);
     const close=await prepareCase(id,first!.id);

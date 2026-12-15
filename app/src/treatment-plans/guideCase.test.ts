@@ -140,6 +140,15 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
     const answers=confirm(guideBranches(key).find(b=>b.id===branch)!.checks);
     expectHeld(buildGuideCase(key,branch,answers,adult,{value,unit,lower,upper}));
   });
+  it.each([
+    {origin:'otro'},{origin:'   '},{date:'2026-02-29'},{date:'2026-04-31'},{date:'2026-2-1'},{date:'0000-01-01'},{date:'2026-13-01'},{time:'24:00'},{time:'20:61'},
+  ])('no acepta una muestra de potasio con procedencia imposible %j',invalid=>{
+    const b=options.find(row=>row.id==='hypo-oral')!;
+    const sample={value:'3,2',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2024-02-29',time:'00:00'};
+    const build=(s:typeof sample)=>buildGuideCase(b.key,b.id,confirm(b.checks),adult,s,{option:'oral-mild',confirmed:true});
+    expectHeld(build({...sample,...invalid}));
+    expect(build(sample).lines).toHaveLength(1);
+  });
   it('retiene transcripciones incompletas, ramas ajenas y gravedad oral discordante',()=>{
     const key='potassium-emergencies';
     const oral=confirm(guideBranches(key).find(b=>b.id==='hypo-oral')!.checks);
