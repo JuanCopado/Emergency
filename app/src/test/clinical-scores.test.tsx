@@ -66,6 +66,8 @@ it('prints only the current stand-alone HEART response and removes it on edit', 
   await waitFor(() => expect(sheet()).toHaveTextContent('Backus 2013'));
   expect(sheet()).toHaveTextContent('CLINICALLY_PENDING');
   expect(sheet()).toHaveTextContent('>=3 = 2');
+  expect(sheet()).toHaveTextContent('EN (inglés)');
+  expect(sheet()).toHaveTextContent('traducción clínica pendiente');
   expect(sheet()).not.toHaveTextContent('private raw input');
   fireEvent.change(field, { target: { value: '1' } });
   expect(sheet()).toBeNull();

@@ -335,6 +335,9 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
     font-variant-ligatures: none;
   }
   .heart-print-sheet h1 { font-size: 16pt; font-weight: 700; }
-  .heart-print-sheet dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+  .heart-print-sheet dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; }
+  .heart-print-sheet dl > div:has(dl) { grid-column: 1 / -1; }
+  .heart-print-sheet dl > div, .heart-print-sheet ul > li { margin: 0 !important; }
+  .heart-print-sheet dl dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .heart-print-sheet dl > div { break-inside: avoid; }
 }

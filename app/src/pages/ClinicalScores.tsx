@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import ClinicalValue from '../components/ClinicalValue';
+import { useClinicalUi } from '../i18n/useClinicalUi';
 import News2Result from '../components/News2Result';
 import { localRevisionHeaders } from '../lib/individualTransport';
 
@@ -49,6 +50,11 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
   const serial = useRef(0);
   const resultRef = useRef<HTMLElement>(null);
   const id = params.get('score') || 'news2';
+  const ui = useClinicalUi();
+  const heartNotice = id === 'heart' && <p role="note" data-translation-status="pending">
+    <bdi>HEART · EN ({new Intl.DisplayNames([lang], { type: 'language' }).of('en')})</bdi>
+    {' · '}{ui('Contenido clínico en el idioma de la fuente; traducción clínica pendiente de revisión.')}
+  </p>;
   const extended=import.meta.env.DEV&&catalog?.scores.length===180;
   const tr=wording(lang);
   const score = catalog?.scores.find(s=>s.id===id);
@@ -100,7 +106,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
   return <div className="space-y-5">
     {!embedded&&<h1 className="text-2xl font-bold">{t('scores.title')}</h1>}
     {!extended&&<p>{t('scores.scope')}</p>}
-    {!extended&&<p className="text-sm text-muted">{import.meta.env.DEV && (lang==='es'||lang==='pt')?(lang==='pt'?'Formulários traduzidos para revisão. O resultado clínico original pode incluir texto em espanhol.':'Formularios para revisión. Verificar las unidades y la versión antes de interpretar el resultado.'):t('scores.sourceNotice')}</p>}
+    {heartNotice || (!extended&&<p className="text-sm text-muted">{import.meta.env.DEV && (lang==='es'||lang==='pt')?(lang==='pt'?'Formulários traduzidos para revisão. O resultado clínico original pode incluir texto em espanhol.':'Formularios para revisión. Verificar las unidades y la versión antes de interpretar el resultado.'):t('scores.sourceNotice')}</p>)}
     <Link className="inline-flex min-h-11 items-center underline" to="/clinical/clinical-scores-calculators">{t('scores.reference')}</Link>
     {error&&<div role="alert" className="card border-danger p-4 text-danger">{sourceError ? <><p>{t('scores.serviceError')}</p><details><summary>{t('scores.serviceDetails')}</summary><p lang="en">{error}</p></details></> : error}</div>}
     {!catalog&&!error&&<p role="status">{t('scores.loading')}</p>}
@@ -137,7 +143,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
             <article className="heart-print-sheet">
               <h1>HEART · {t('scores.result')}</h1>
               <strong>{result.clinical_status}</strong>
-              <p>{t('scores.sourceNotice')}</p>
+              {heartNotice}
               <div lang="en" dir="ltr">
                 <ClinicalValue value={result.inputs} sourceLanguage="en" />
                 <ClinicalValue value={result.result} sourceLanguage="en" />
@@ -149,7 +155,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
           {extended&&id!=='news2'?<ReviewResult data={result.result} lang={lang} use={local(score.use)}/>:<>
           {result.result.total!=null&&<p className="text-3xl font-bold">{t('scores.points',{value:String(result.result.total)})}</p>}
           {typeof result.result.official_calculator==='string'&&<a className="btn-primary" href={result.result.official_calculator} target="_blank" rel="noreferrer">{t('scores.officialGrace')}</a>}
-          {result.result.id==='news2'?<News2Result result={result.result}/>:<ClinicalValue value={result.result} sourceLanguage="es"/>}
+          {result.result.id==='news2'?<News2Result result={result.result}/>:<ClinicalValue value={result.result} sourceLanguage={id==='heart'?'en':'es'}/>}
           <p>{result.clinical_status}</p></>}
         </section>}
       </>}
