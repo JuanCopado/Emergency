@@ -1,6 +1,6 @@
 {
   "schema": "emergency-mcp-source-pins-v1",
-  "source_commit": "0fe6862ed2684fdec1b4f63ec27ebf0487cdc6a7",
+  "source_commit": "96e12de76b564b0377cf9c09fcc7141da41a768f",
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
@@ -48,8 +48,8 @@
       "bytes_lf": 74031
     },
     "clinical/modules/special-populations.md": {
-      "sha256_lf": "92517093ec04965a264d8fc4560d1481be81c2a52082e61c1445ef744ed6b1d7",
-      "bytes_lf": 146408
+      "sha256_lf": "fd631d6ffd6dbb7ec858c65cac291a61f9fcfd5937a4cfc6af3052838ef0d0af",
+      "bytes_lf": 146917
     },
     "clinical/modules/trauma-surgical.md": {
       "sha256_lf": "1950bc3a96b8236e5e4f4c93d2e6a72948b22c3366b4c12ac46b391507f74705",
@@ -80,11 +80,11 @@
       "bytes_lf": 2248
     },
     "clinical/references/evidence-registry.json": {
-      "sha256_lf": "d0b74a03dbc8871ad5ef8e194237c34c6ddcab95dbbad47d1d330be9a33279e4",
-      "bytes_lf": 285726
+      "sha256_lf": "6527af26d901778088aa5d53f4223bcacc4d2ceec4738c2cbe39804e3ec917e3",
+      "bytes_lf": 287504
     },
     "clinical/references/evidence-sources.json": {
-      "sha256_lf": "604e2268bbd6342794f0ff71f54e6da3fa6f6ce21441760032a5ab8bc70ff667",
+      "sha256_lf": "4b1266382381ffe95caff873baba81ea1327b895ca609e38e36fbe6832977d4c",
       "bytes_lf": 247034
     },
     "clinical/references/module-index.md": {
