@@ -25,7 +25,10 @@ export const trandateChecks=[
   ['trandateAirway','Asma, EPOC, antecedente de obstrucción respiratoria o broncoespasmo'],
   ['trandateCardiac','Tras revisar FC, PA, perfusión y ECG, bloqueo AV de segundo o tercer grado, bradicardia grave, shock cardiogénico o hipotensión grave prolongada'],
 ] as const;
-export function trandateIssue(s:Selection){
+export function trandateIssue(s:Selection,allergies:string){
+  // The generic medication review only sees the part of the label before «·».
+  if(/(?:^|[^\p{L}])(?:trandate|labetalol)(?!\p{L})/iu.test(allergies.normalize('NFKC')))
+    return 'Conciliar la alergia a labetalol o Trandate antes de proponer esta modalidad.';
   if(trandateChecks.some(([field])=>s[field]==='present'))return 'Contraindicación de Trandate registrada. Retirar la modalidad y revisar otra alternativa.';
   return trandateChecks.every(([field])=>s[field]==='excluded')?'':'Revisar las exclusiones respiratorias y cardiovasculares de Trandate por separado.';
 }

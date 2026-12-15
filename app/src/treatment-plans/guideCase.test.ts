@@ -432,6 +432,15 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     }
     expect(simulate(row).lines).toHaveLength(1);
   });
+  it.each(cases.filter(c=>c.p.trandate))('D-HTA · $id concilia marca y principio activo antes de generar la línea',row=>{
+    const withAllergy=(literal:string)=>simulate(row,{},'70','85','6','47',literal);
+    for(const text of ['Trandate','Anafilaxia a TRANDATE®','Trandate5 mg/mL','labetalol','Labetalol IV']){
+      const plan=withAllergy(text);
+      expectHeld(plan);
+      expect(plan.missing.join(' ')).toContain('Conciliar la alergia a labetalol');
+    }
+    for(const text of ['Látex','Sin alergias conocidas','noTrandate'])expect(withAllergy(text).lines).toHaveLength(1);
+  });
   it('D-HTA · control aórtico sin sumar esmolol ni perfusión',()=>{
     const row=cases.find(c=>c.id==='aorta-labetalol')!;
     const line=simulate(row).lines.find(l=>l.id==='guide-profile-aorta-labetalol')!;

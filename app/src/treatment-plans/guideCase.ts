@@ -330,7 +330,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const contextual=profile?.id.startsWith('shift-')&&isModerate(sample);
   if(contextual&&selection.moderate!==true)hold('*','Confirmar por separado la indicación contextual de redistribución en hiperpotasemia moderada.');
   if(profile?.trandate){
-    const issue=trandateIssue(selection);
+    const issue=trandateIssue(selection,episode.allergies);
     if(issue)hold('*',issue);
   }
   if(profile?.id==='aorta-labetalol'&&/\b(?:esmolol|brevibloc)(?=\b|\d)/iu.test(episode.meds.normalize('NFKC')))

@@ -30,6 +30,7 @@ function Episode(){
     {['48 85','80 85','70 85','70 15','70 50','70 7'].map(pair=><button key={pair} onClick={()=>
       setDraft(d=>({...d,therapyWeight:pair.split(' ')[0]!,workspaceText:'Caso simulado. ClCr '+pair.split(' ')[1]+' mL/min.'}))}>Datos renales {pair}</button>)}
     <button onClick={()=>setDraft(d=>({...d,allergies:'P.N.CR. (anafilaxia)'}))}>Antecedente ambiguo</button>
+    <button onClick={()=>setDraft(d=>({...d,allergies:'Trandate'}))}>Alergia a Trandate</button>
     <output data-testid="note">{draft.workspaceFinal}</output>
     <output data-testid="report">{draft.discharge.report}</output>
     <output data-testid="plan">{draft.plan}</output>
@@ -608,6 +609,24 @@ it.each(guideKeys)('%s · cada idioma requiere abrir expresamente el original',a
     expect(current.adultPlanReview).toBeFalsy();
   }
 });
+it.each(regimens('organ-injury').filter(p=>p.trandate))('D-HTA · $id no permite confirmar Trandate ante alergia a la marca',async profile=>{
+  mount('hypertensive-emergencies');
+  fireEvent.click(screen.getByText('Alergia a Trandate'));
+  const ui=await enter();
+  const change=(label:string|RegExp,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
+  change('Rama clínica','organ-injury');
+  const option=guideChoices('organ-injury').find(c=>c.id===profile.option)!;
+  fireEvent.click(ui.getByLabelText(option.label));
+  fireEvent.click(ui.getByLabelText(option.confirm));
+  change(/Producto, fase o técnica/,profile.id);
+  change(/Asma, EPOC/,'excluded');
+  change(/Tras revisar FC/,'excluded');
+  expect(ui.getByLabelText(profile.check)).toBeDisabled();
+  expect(ui.getAllByText(/Conciliar la alergia a labetalol/).length).toBeGreaterThan(0);
+  expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+  expect(current.adultPlanReview).toBeFalsy();
+});
+
 it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.id).map(profile=>({id,branch,profile})))))(
   'modalidad manual · $branch.id / $profile.id · revisión y exportación',async({id,branch,profile})=>{
     mount(id);

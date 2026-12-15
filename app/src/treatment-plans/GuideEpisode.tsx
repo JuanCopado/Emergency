@@ -279,7 +279,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
               onChange={e=>write({...fields,[field]:e.target.value,reviewedRegimen:'',optionReviewed:false,safety:false})}/>
           </label>)}
           <label className="block"><input type="checkbox" checked={selection.reviewedRegimen===profile.id}
-            disabled={!!profile.trandate&&!!trandateIssue(selection)||id==='tension-pneumothorax'&&!!pleuralIssue(selected?.id??'',selection)||!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
+            disabled={!!profile.trandate&&!!trandateIssue(selection,episode.allergies)||id==='tension-pneumothorax'&&!!pleuralIssue(selected?.id??'',selection)||!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
             onChange={e=>write({...fields,reviewedRegimen:e.target.checked?profile.id:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,adjunct:'',safety:false})}/> {profile.check}</label>
         </>}
       </fieldset>}
