@@ -67,8 +67,8 @@
      "text": "Cálculos (ISPAD 2026, suplemento 5). Hiato aniónico = Na - (Cl + HCO3), normal 12 +/- 2. Na corregido = Na medido + 1,6 x (glucosa - 5,6)/5,6 (mmol/L). Osmolalidad efectiva = 2 x Na + glucosa."
     },
     {
-     "source": "2bb025f9",
-     "text": "Sospechar lesión cerebral ante un criterio diagnóstico, dos mayores o uno mayor y dos menores. No contar los signos previos al tratamiento. Consultar inmediatamente con cuidados intensivos. Tratar antes de la imagen con manitol al 20% a 0,5--1 g/kg IV en 10--15 min o cloruro de sodio al 3% a 2,5--5 mL/kg IV en 10--15 min. Sin respuesta en 15--30 min, repetir o dar el otro agente. Ajustar fluidos para mantener la presión normal sin exceso. Si se intuba, evitar una hipocapnia mayor de la esperable por la acidosis."
+     "source": "c0836077",
+     "text": "Sospechar lesión cerebral ante un criterio diagnóstico, dos mayores o uno mayor y dos menores. No contar los signos previos al tratamiento. Escalada según RCH: consultar inmediatamente con cuidados intensivos. Tratar antes de la imagen con manitol al 20% a 0,5--1 g/kg IV en 10--15 min o cloruro de sodio al 3% a 2,5--5 mL/kg IV en 10--15 min. Sin respuesta en 15--30 min, repetir o dar el otro agente. Ajustar fluidos para mantener la presión normal sin exceso. Si se intuba, evitar una hipocapnia mayor de la esperable por la acidosis."
     },
     {
      "source": "ad7efbb5",
@@ -79,8 +79,8 @@
      "text": "Al pasar a vía SC, administrar insulina basal al menos 4 h antes de parar la perfusión IV. Si la basal se administra cerca de la retirada, dar la primera dosis de acción rápida con una comida 15--30 min antes de parar. Con bomba de insulina, reiniciarla 1 h antes de parar la perfusión y no administrar basal SC."
     },
     {
-     "source": "b55de2a0",
-     "text": "Se conservan de RCH (julio de 2025) la glucosa al 10% a 2 mL/kg IV para hipoglucemia <4 mmol/L, la consulta precoz por Na corregido <125 o >150 mmol/L y la preparación alternativa para bomba de 0,1 unidad/mL."
+     "source": "30c0272c",
+     "text": "Como el texto principal de ISPAD no especifica estos valores, se conservan de RCH (julio de 2025) la glucosa al 10% a 2 mL/kg IV para hipoglucemia <4 mmol/L, la consulta precoz por Na corregido <125 o >150 mmol/L y la preparación alternativa para bomba de 0,1 unidad/mL."
     },
     {
      "source": "7873ef3b",
@@ -151,8 +151,8 @@
      "text": "Cálculos (ISPAD 2026, suplemento 5). Hiato aniónico = Na - (Cl + HCO3), normal 12 +/- 2. Na corrigido = Na medido + 1,6 x (glicose - 5,6)/5,6 (mmol/L). Osmolalidade efetiva = 2 x Na + glicose."
     },
     {
-     "source": "2bb025f9",
-     "text": "Suspeitar de lesão cerebral perante um critério diagnóstico, dois major ou um major e dois minor. Excluir os sinais presentes antes do tratamento. Contactar imediatamente os cuidados intensivos. Tratar antes da imagem com manitol a 20% na dose de 0,5--1 g/kg IV em 10--15 min ou cloreto de sódio a 3% na dose de 2,5--5 mL/kg IV em 10--15 min. Sem resposta em 15--30 min, repetir ou dar o outro agente. Ajustar fluidos para manter a pressão normal sem excesso. Em caso de intubação, evitar hipocapnia superior à esperada pela acidose."
+     "source": "c0836077",
+     "text": "Suspeitar de lesão cerebral perante um critério diagnóstico, dois major ou um major e dois minor. Excluir os sinais presentes antes do tratamento. Escalada segundo a RCH: contactar imediatamente os cuidados intensivos. Tratar antes da imagem com manitol a 20% na dose de 0,5--1 g/kg IV em 10--15 min ou cloreto de sódio a 3% na dose de 2,5--5 mL/kg IV em 10--15 min. Sem resposta em 15--30 min, repetir ou dar o outro agente. Ajustar fluidos para manter a pressão normal sem excesso. Em caso de intubação, evitar hipocapnia superior à esperada pela acidose."
     },
     {
      "source": "ad7efbb5",
@@ -163,8 +163,8 @@
      "text": "Na transição para via SC, administrar insulina basal pelo menos 4 h antes de suspender a perfusão IV. Se a basal for administrada perto da suspensão, dar a primeira dose de ação rápida com uma refeição 15--30 min antes da suspensão. Com bomba de insulina, reiniciar a bomba 1 h antes de suspender a perfusão e não administrar basal SC."
     },
     {
-     "source": "b55de2a0",
-     "text": "Mantêm-se da RCH (julho de 2025) a glicose a 10% na dose de 2 mL/kg IV para hipoglicemia <4 mmol/L, a discussão precoce perante Na corrigido <125 ou >150 mmol/L e a preparação alternativa para bomba de 0,1 unidade/mL."
+     "source": "30c0272c",
+     "text": "Como o texto principal da ISPAD não especifica estes valores, mantêm-se da RCH (julho de 2025) a glicose a 10% na dose de 2 mL/kg IV para hipoglicemia <4 mmol/L, a discussão precoce perante Na corrigido <125 ou >150 mmol/L e a preparação alternativa para bomba de 0,1 unidade/mL."
     },
     {
      "source": "7873ef3b",

@@ -681,7 +681,9 @@
     "access": "owner_reference",
     "checked": "2026-12-15",
     "days": 30,
-    "pending": 11
+    "pending": 15,
+    "originalPending": 11,
+    "printReviewLabel": "ISPAD 2026 · MD"
   },
   "pediatric-sepsis": {
     "es": [
@@ -996,7 +998,8 @@
     "access": "match",
     "checked": "2026-12-15",
     "days": 30,
-    "pending": 15
+    "pending": 15,
+    "printReviewLabel": ""
   },
   "pediatric-electrolyte-emergencies": {
     "es": [

@@ -248,7 +248,7 @@ it('hyper-ecg permite revisar por separado protección, redistribución y elimin
   expect(plan.lines).toEqual([]);
   expect(plan.actions.map(a=>[a.title,a.source])).toEqual([
     ['Protección miocárdica','42e6cd67a52a73'],
-    ['Redistribución','08b41f51d40574'],
+    ['Redistribución','b7f77d8a0d0075'],
     ['Eliminación','potassium-emergencies'],
   ]);
   expect(new Set(plan.actions.map(a=>a.id)).size).toBe(3);

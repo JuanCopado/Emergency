@@ -1,3 +1,5 @@
+15/12/2026 UTC · [PR267](CURRENT_STATE.md) · Potasio, CAD y avisos de procedencia en el informe pediátrico. Sin cambios en inventario, autorizaciones o cálculos.
+
 15/12/2026 UTC · [PR267](CURRENT_STATE.md) · Se corrige la procedencia del error de OCR en CAD pediátrica y se precisa la perfusión de insulina soluble con glucosa en cuatro borradores de potasio. Sin cambios de pauta, vigencia ni autorización clínica.
 
 14/12/2026 Bogotá · [Medicación pediátrica ambulatoria](qa/PED_AMB_20261214.md) · [PED-AMB-20261214](qa/PEDIATRIC_OUTPATIENT_OWNER_ACCEPTANCE_2026-12-14.json). El propietario respondió «SI» a las 39 modificaciones de 87f6aeb1. Se mantienen la aceptación previa del 14/11, las variantes y los bloqueos. Esta decisión excluye cambios posteriores y el uso asistencial. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.

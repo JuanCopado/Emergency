@@ -411,7 +411,7 @@ class ModularCoreTests(unittest.TestCase):
                           '10 mmol/L in the first 24 hours', 'relowering strategy'):
             self.assertIn(invariant, sodium)
         for invariant in ('calcium gluconate 10% 30 mL',
-                          'soluble insulin 10 units IV plus glucose 25 g',
+                          'soluble insulin 10 units in glucose 25 g by IV infusion',
                           '50 mL/h for 5 hours', 'Never IV-push potassium'):
             self.assertIn(invariant, potassium)
         self.assertIn('8 mmol IV over 10 min', calcium)

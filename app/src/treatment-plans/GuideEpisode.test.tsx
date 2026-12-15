@@ -70,6 +70,7 @@ it.each([
   const radio=()=>document.querySelector<HTMLInputElement>(`[name="guide-option"][value="${id}"]`)!;
   fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
   const reason=()=>within(ui.getByRole('group',{name:'No seleccionada · '+choice.label}));
+  expect(ui.getByText(/Las contraindicaciones presentes se conservan/)).toHaveTextContent('hasta retirar explícitamente el motivo');
   fireEvent.click(reason().getByLabelText('Contraindicación presente'));
   expect(radio()).toBeDisabled();
   if(key==='potassium-emergencies'){

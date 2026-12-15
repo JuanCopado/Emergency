@@ -45,7 +45,7 @@ const cefSafety=[cef.contra,cef.limits,cef.monitor].join(' ');
 const profiles:Regimen[]=[
   ...['gluconate','chloride'].map(option=>({
     id:'shift-'+option,option,branches:['hyper-ecg'],label:'Redistribución tras protección cardíaca · K ≥ 6,0 mmol/L según contexto',
-    source:'08b41f51d40574',detail:shift.detail,check:shift.confirm+' He confirmado el contexto fuera de parada y el plan de eliminación.',
+    source:'b7f77d8a0d0075',detail:shift.detail,check:shift.confirm+' He confirmado el contexto fuera de parada y el plan de eliminación.',
     line:{...shift.line!,condition:'Hiperpotasemia grave o moderada con indicación contextual confirmada. Vigilar glucemia y rebote. No sustituye la eliminación.'},
     eligible:(_:EpisodePlanFacts,s?:Sample)=>numeric(s?.value)>=6,
   })),

@@ -321,7 +321,7 @@ function GuideForm({id,episode}:Omit<Props,'onExit'>){
         <p role="note" className="border-s-4 border-warn ps-3">{pendingScope[id]}</p>
         <details className="rounded-xl border p-3" data-considered>
           <summary className="font-semibold cursor-pointer">Otras alternativas valoradas · {Object.keys(considered).length} documentadas</summary>
-          <p>Solo se guardan los motivos que marques. No se añaden pautas de las opciones descartadas. Cambiar de rama o muestra retira estos motivos. Cambiar de intervención conserva las contraindicaciones presentes.</p>
+          <p>Solo se guardan los motivos que marques. No se añaden pautas de las opciones descartadas. Cambiar de rama o muestra retira los motivos distintos de una contraindicación. Las contraindicaciones presentes se conservan en esta revisión hasta retirar explícitamente el motivo. Una nueva revisión invalida las confirmaciones anteriores.</p>
           {alternatives.map(a=><fieldset key={a.id} className="my-3" data-considered-id={a.id}>
             <legend className="font-semibold">No seleccionada · {a.label}</legend>
             {reviewReasons.filter(r=>r!==contraindicated||choices.some(c=>c.id===a.id)).map(reason=><label className="block" key={reason}>

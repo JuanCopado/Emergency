@@ -102,6 +102,11 @@ class TbiPediatricReferenceSafetyTests(unittest.TestCase):
         registry = json.loads((ROOT / 'references/evidence-registry.json').read_bytes())['modules'][key]
         primary = 'https://doi.org/10.1159/hrp/adaag078'
         self.assertEqual(registry['primary_source_url'], primary)
+        fields = json.loads((ROOT / 'references/module-field-evidence-20261130.json').read_bytes())
+        row = next(r for r in fields['modules'] if r['module_id'] == key)
+        self.assertEqual(paths[key]['pending'], len(row['pending_evidence_fields']))
+        self.assertIn('RCH escalation advice', module(key))
+        self.assertIn('main text does not specify these values', module(key))
         self.assertEqual(paths[key]['checked'], registry['last_checked'])
         self.assertEqual(paths[key]['reference'], primary)
         self.assertEqual(paths[key]['access'], 'owner_reference')

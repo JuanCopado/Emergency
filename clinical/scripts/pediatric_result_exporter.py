@@ -50,10 +50,13 @@ def build_report(payload, result):
                 and review.get('human_review_required') and review.get('finding_id')):
             limits.append(f"Cambios {review['finding_id']} pendientes de aceptación médica. La revisión anterior no los cubre.")
     limits.append('QA técnico ≠ validación clínica prospectiva. El cálculo no confirma indicación ni criterios de alta.')
+    alert_lines = lines(snapshot['safety'])
+    if snapshot['safety'].get('alerts'):
+        alert_lines.insert(0, 'Alertas originales en inglés [en]. Traducción clínica pendiente.')
     sections = [
         ['Resultado pediátrico — apoyo aritmético', []],
         ['Estado y límites', limits],
-        ['Alertas y revisión', lines(snapshot['safety'])],
+        ['Alertas y revisión', alert_lines],
         ['Datos utilizados', lines(snapshot['inputs'])],
         ['Resultado canónico', lines(snapshot['result'])],
         ['Ficha canónica: indicación, instrucciones y precauciones', lines(regimen)],

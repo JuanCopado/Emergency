@@ -171,7 +171,22 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(box.querySelector('input:checked')).toBeNull();
   });
 
+  it('UKKA 16.3 · specifies one combined IV infusion in the original', () => {
+    const text = guide('potassium-emergencies').sectionBody;
+    expect(text).toContain('soluble insulin 10 units in glucose 25 g by IV infusion over 15--30 minutes');
+    expect(text).not.toContain('10 units IV plus glucose');
+  });
+
   it.each([
+    ['de', '10 Einheiten lösliches Insulin in 25 g Glucose als gemeinsame IV-Infusion über 15--30 Minuten', 'Anhang 4b', 'IV plus Glucose'],
+    ['it', '10 unità di insulina solubile in 25 g di glucosio in un’unica infusione EV di 15--30 minuti', 'Appendice 4b', 'EV più glucosio'],
+    ['ru', '10 единиц растворимого инсулина в 25 g глюкозы в виде единой в/в инфузии за 15--30 минут', 'Приложение 4b', 'в/в плюс глюкоза'],
+    ['tr', '10 ünite çözünür insülini 25 g glukoz içinde tek bir IV infüzyonla 15--30 dakikada verin', 'Ek 4b', 'IV artı glukoz'],
+    ['id', '10 unit insulin larut dalam 25 g glukosa melalui satu infus IV selama 15--30 menit', 'Lampiran 4b', 'IV ditambah glukosa'],
+    ['ja', '可溶性インスリン 10 単位をブドウ糖 25 g に混合し、15--30 分かけて一緒に点滴静注する', '付録 4b', '単位静注にブドウ糖'],
+    ['ko', '수용성 인슐린 10 단위를 포도당 25 g에 섞어 15--30 분에 걸쳐 함께 정맥 주입한다', '부록 4b', '정맥 투여와 포도당'],
+    ['hi', 'घुलनशील इंसुलिन 10 यूनिट को ग्लूकोज 25 g में मिलाकर एक ही IV इन्फ्यूजन में 15--30 मिनट में दें', 'परिशिष्ट 4b', 'IV के साथ ग्लूकोज'],
+    ['ar', 'إنسولين ذوّاب 10 وحدات في 25 g من الغلوكوز ضمن تسريب وريدي واحد خلال 15--30 دقيقة', 'الملحق المنفصل 4b', 'وحدات وريديًا مع غلوكوز'],
     ['es', 'insulina soluble 10 unidades y glucosa 25 g en perfusión IV conjunta durante 15–30 minutos', 'anexo 4b', 'insulina rápida'],
     ['pt', 'insulina solúvel 10 unidades e glicose 25 g em perfusão IV conjunta durante 15–30 minutos', 'anexo 4b', 'insulina rápida'],
     ['fr', 'insuline soluble 10 unités et glucose 25 g en perfusion IV conjointe sur 15--30 minutes', 'annexe 4b', 'insuline rapide'],

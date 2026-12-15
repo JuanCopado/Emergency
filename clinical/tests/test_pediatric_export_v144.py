@@ -24,6 +24,30 @@ def request(case):
 def norm(s): return ''.join(s.split())
 
 class PediatricExportTests(unittest.TestCase):
+    def test_clindamycin_warning_keeps_english_original_with_local_translation_notice(self):
+        body = dict(regimen_id='clindamycin-mrsa-skin', source_revision=build_catalog()['source_revision'],
+                    patient=dict(age_months=60, actual_weight_kg=20, allergies=[], active_medications=[],
+                                 known_renal_impairment=False, known_hepatic_impairment=False))
+        result = calculate_request(body)
+        alert = next(a for a in result['safety']['alerts'] if a['code'] == 'PRODUCT_CONCENTRATION_REQUIRED')
+        self.assertIn('no selected product concentration', alert['message'])
+        for fmt in ('json', 'pdf', 'docx'):
+            with self.subTest(fmt=fmt):
+                data = base64.b64decode(export_request(dict(format=fmt, calculation=body,
+                                                            expected_result=result['result']))['content_base64'])
+                if fmt == 'json':
+                    text = ' '.join(dict(json.loads(data)['sections'])['Alertas y revisión'])
+                elif fmt == 'pdf':
+                    text = ' '.join(p.extract_text() for p in PdfReader(io.BytesIO(data)).pages)
+                else:
+                    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                        text = ' '.join(ElementTree.fromstring(archive.read('word/document.xml')).itertext())
+                notice = norm('Alertas originales en inglés [en]. Traducción clínica pendiente.')
+                section = norm(text).split(norm('Alertas y revisión'))[-1].split(norm('Datos utilizados'))[0]
+                self.assertIn(notice, section)
+                self.assertIn(norm(alert['message']), section)
+                self.assertLess(section.index(notice), section.index(norm(alert['message'])))
+
     def test_sheet_notice_is_bound_to_the_selected_id(self):
         from pediatric_result_exporter import build_report
         for name, changed in [('tmp-smx-mrsa-skin', True), ('lactulose-constipation-1mo18y', True),
