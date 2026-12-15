@@ -458,7 +458,7 @@
   },
   {
    "module_id": "pediatric-dka",
-   "registry_primary_source": "RCH/PIC Diabetic ketoacidosis updated July 2025 + ISPAD DKA/HHS consensus 2022",
+   "registry_primary_source": "ISPAD Clinical Practice Consensus Guidelines 2026: DKA and HHS (doi:10.1159/hrp/adaag078)",
    "registry_status": "green",
    "bullets": 19,
    "dose_statements": 15,
@@ -696,7 +696,7 @@
   },
   {
    "module_id": "pediatric-iv-fluid-therapy",
-   "registry_primary_source": "NICE NG29 IV fluid therapy + NICE CG84 gastroenteritis + SSC Pediatric Sepsis 2026 + ISPAD DKA 2022 + RCH Dehydration/Hypernatraemia 2026",
+   "registry_primary_source": "NICE NG29 IV fluid therapy + NICE CG84 gastroenteritis + SSC Pediatric Sepsis 2026 + ISPAD DKA 2026 (DKA paragraph only, see pediatric-dka D5b) + RCH Dehydration/Hypernatraemia 2026",
    "registry_status": "green",
    "bullets": 20,
    "dose_statements": 16,

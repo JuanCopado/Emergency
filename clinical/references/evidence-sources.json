@@ -412,25 +412,6 @@
       ]
     },
     {
-      "source_id": "src-2055e368",
-      "title": "RCH/PIC Diabetic ketoacidosis updated July 2025 + ISPAD DKA/HHS consensus 2022",
-      "organization": null,
-      "source_type": "consensus",
-      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "persistent_id": null,
-      "version": "RCH July 2025; ISPAD 2022 current pediatric DKA consensus; reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review)",
-      "publication_date": null,
-      "last_verified": "2026-11-14",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "pediatric-dka"
-      ]
-    },
-    {
       "source_id": "src-28a40815",
       "title": "SCII consensus2023; CIRSE BAE standards2022 (current official listing checked2026-11-13)",
       "organization": null,
@@ -735,25 +716,6 @@
       ]
     },
     {
-      "source_id": "src-3f43ec14",
-      "title": "NICE NG29 IV fluid therapy + NICE CG84 gastroenteritis + SSC Pediatric Sepsis 2026 + ISPAD DKA 2022 + RCH Dehydration/Hypernatraemia 2026",
-      "organization": "NICE",
-      "source_type": "other",
-      "url": "https://www.nice.org.uk/guidance/ng29/chapter/recommendations",
-      "persistent_id": null,
-      "version": "NICE NG29 current recommendations incl 2022 bolus update; NICE CG84 current online 2026; SSC pediatric sepsis 2026; ISPAD DKA 2022; RCH dehydration/hypernatraemia updated 2026; v1.36 fluid build 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
-      "publication_date": null,
-      "last_verified": "2026-12-15",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "pediatric-iv-fluid-therapy"
-      ]
-    },
-    {
       "source_id": "src-40eb0cd3",
       "title": "SBC Guideline on the Analysis and Issuance of Electrocardiographic Reports",
       "organization": null,
@@ -827,6 +789,25 @@
       "compound_identity": true,
       "modules": [
         "ent-emergencies"
+      ]
+    },
+    {
+      "source_id": "src-5155d1c6",
+      "title": "ISPAD Clinical Practice Consensus Guidelines 2026: DKA and HHS (doi:10.1159/hrp/adaag078)",
+      "organization": null,
+      "source_type": "consensus",
+      "url": "https://doi.org/10.1159/hrp/adaag078",
+      "persistent_id": "doi:10.1159/hrp/adaag078",
+      "version": "Accepted manuscript, 2026-12-03. Owner-designated Markdown v1 used in lieu of the publisher PDF. Check the typeset version when available.",
+      "publication_date": null,
+      "last_verified": "2026-12-15",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "pediatric-dka"
       ]
     },
     {
@@ -3098,6 +3079,25 @@
       "compound_identity": true,
       "modules": [
         "croup"
+      ]
+    },
+    {
+      "source_id": "src-e81f873e",
+      "title": "NICE NG29 IV fluid therapy + NICE CG84 gastroenteritis + SSC Pediatric Sepsis 2026 + ISPAD DKA 2026 (DKA paragraph only, see pediatric-dka D5b) + RCH Dehydration/Hypernatraemia 2026",
+      "organization": "NICE",
+      "source_type": "other",
+      "url": "https://www.nice.org.uk/guidance/ng29/chapter/recommendations",
+      "persistent_id": null,
+      "version": "NICE NG29 current recommendations incl 2022 bolus update; NICE CG84 current online 2026; SSC pediatric sepsis 2026; ISPAD DKA 2026 (DKA paragraph only, see pediatric-dka D5b); RCH dehydration/hypernatraemia updated 2026; v1.36 fluid build 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
+      "publication_date": null,
+      "last_verified": "2026-12-15",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "pediatric-iv-fluid-therapy"
       ]
     },
     {
@@ -6258,7 +6258,7 @@
     ],
     "pediatric-iv-fluid-therapy": [
       {
-        "source_id": "src-3f43ec14",
+        "source_id": "src-e81f873e",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -6381,7 +6381,7 @@
     ],
     "pediatric-dka": [
       {
-        "source_id": "src-2055e368",
+        "source_id": "src-5155d1c6",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },

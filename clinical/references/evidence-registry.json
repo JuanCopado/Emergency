@@ -3589,9 +3589,9 @@
     },
     "pediatric-iv-fluid-therapy": {
       "priority": "high",
-      "primary_source": "NICE NG29 IV fluid therapy + NICE CG84 gastroenteritis + SSC Pediatric Sepsis 2026 + ISPAD DKA 2022 + RCH Dehydration/Hypernatraemia 2026",
+      "primary_source": "NICE NG29 IV fluid therapy + NICE CG84 gastroenteritis + SSC Pediatric Sepsis 2026 + ISPAD DKA 2026 (DKA paragraph only, see pediatric-dka D5b) + RCH Dehydration/Hypernatraemia 2026",
       "primary_source_url": "https://www.nice.org.uk/guidance/ng29/chapter/recommendations",
-      "stored_version": "NICE NG29 current recommendations incl 2022 bolus update; NICE CG84 current online 2026; SSC pediatric sepsis 2026; ISPAD DKA 2022; RCH dehydration/hypernatraemia updated 2026; v1.36 fluid build 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
+      "stored_version": "NICE NG29 current recommendations incl 2022 bolus update; NICE CG84 current online 2026; SSC pediatric sepsis 2026; ISPAD DKA 2026 (DKA paragraph only, see pediatric-dka D5b); RCH dehydration/hypernatraemia updated 2026; v1.36 fluid build 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
       "last_checked": "2026-12-15",
       "status": "green",
       "note": "NICE/SSC/RCH fluid framework reconciled; resource conditions,2.7% vs3%, daily-vs-hourly approximation and DKA ownership explicit; no new local sodium preparation approval. Owner requested review/validation2026-11-14; reference GREEN does not certify local products, competency, specialist/pharmacy signatures or prospective clinical release.",
@@ -3860,12 +3860,12 @@
     },
     "pediatric-dka": {
       "priority": "high",
-      "primary_source": "RCH/PIC Diabetic ketoacidosis updated July 2025 + ISPAD DKA/HHS consensus 2022",
-      "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "stored_version": "RCH July 2025; ISPAD 2022 current pediatric DKA consensus; reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review)",
-      "last_checked": "2026-11-14",
+      "primary_source": "ISPAD Clinical Practice Consensus Guidelines 2026: DKA and HHS (doi:10.1159/hrp/adaag078)",
+      "primary_source_url": "https://doi.org/10.1159/hrp/adaag078",
+      "stored_version": "Accepted manuscript, 2026-12-03. Owner-designated Markdown v1 used in lieu of the publisher PDF. Check the typeset version when available.",
+      "last_checked": "2026-12-15",
       "status": "green",
-      "note": "Owner-authorized reference review completed: Sin bolo; K/insulina/lesión cerebral; solapamiento30–60min solo rápida SC. GREEN denotes current reference framework only; independent specialty/pharmacy signatures, local product/laboratory/operational qualification and prospective validation are not inferred. CLINICALLY_PENDING and19 blocked medication contracts preserved.",
+      "note": "D5b. Independent technical review of the rewritten module against the owner-accepted substitute on 2026-12-15 UTC. No direct verification of the main PDF. RCH July 2025 remains complementary only for hypoglycaemia, sodium escalation and alternative pump concentration. GREEN applies to this reference review only. No clinical release, automatic orders or local product approval.",
       "focused_review": {
         "date": "2026-11-14",
         "outcome": "green_reference",
@@ -3887,6 +3887,20 @@
           "No new local assay/product/transport/service certification",
           "DGS2018 targeted passages and index, not exhaustive national supersession audit"
         ]
+      },
+      "review_d5b": {
+        "date_utc": "2026-12-15",
+        "date_bogota": "2026-12-14",
+        "reference_file": "CLAUDE_DKA_REFERENCIA_ISPAD2026_39fc7d23_v1.md",
+        "reference_sha256": "9e0ed4a33a489a01a776a2c0cbda533d7dc4ccb58d24734f9fdfbd36df593610",
+        "reviewed_commit": "e2fc77e341a50f875814245b00a78cb8f8759c0f",
+        "reviewed_tree": "71e59459d66a36736f48276aa4384eb2ab9cefd9",
+        "owner_accepted_substitute": true,
+        "publisher_pdf_directly_checked": false,
+        "supplement_5_checked": true,
+        "complementary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+        "historical_review": "focused_review reflects the earlier RCH pathway, superseded for DKA by the D5b decision. The existing ICU escalation warning is retained. Figure 4 discrepancy follows section 5.5 per the accepted reference. No extension to subcutaneous treatment of mild DKA or mixed DKA/HHS.",
+        "runtime_allowed": false
       }
     },
     "pediatric-burns": {

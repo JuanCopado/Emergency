@@ -1,4 +1,5 @@
 """High-risk source boundaries: age, CT triage, dose caps and escalation."""
+import hashlib
 import json
 import re
 import sys
@@ -92,6 +93,32 @@ class TbiPediatricReferenceSafetyTests(unittest.TestCase):
             self.assertIn(anchor, dka)
         self.assertNotIn('<=15 mmol/L', dka)
         self.assertNotIn('20 mL/kg 0.9% saline rapidly', dka)
+
+    def test_dka_guide_source_identity_and_complementary_scope(self):
+        guides = ROOT.parent / 'app' / 'src' / 'clinical-guides'
+        paths = json.loads((guides / 'decisionPaths.json').read_bytes())
+        links = json.loads((guides / 'evidenceLinks.json').read_bytes())
+        key = 'pediatric-dka'
+        registry = json.loads((ROOT / 'references/evidence-registry.json').read_bytes())['modules'][key]
+        primary = 'https://doi.org/10.1159/hrp/adaag078'
+        self.assertEqual(registry['primary_source_url'], primary)
+        self.assertEqual(paths[key]['checked'], registry['last_checked'])
+        self.assertEqual(paths[key]['reference'], primary)
+        self.assertEqual(paths[key]['access'], 'owner_reference')
+        self.assertIn('rch.org.au', paths[key]['extra'])
+        for name in [key, 'pediatric-iv-fluid-therapy']:
+            fields = {item[0]: item[1] for item in links[name]}
+            self.assertEqual(len(fields), len(links[name]))
+            for line in module(name).splitlines():
+                if not line.startswith('- '):
+                    continue
+                if name != key and not line.startswith('- **DKA:**'):
+                    continue
+                if line.startswith(('- Scope:', '- Use pediatric_dka_calculator.py')):
+                    continue
+                link_id = hashlib.sha256((name + '\n' + line[2:]).encode()).hexdigest()[:14]
+                expected = paths[key]['extra'] if line.startswith('- Retained from RCH') else primary
+                self.assertEqual(fields.get(link_id), expected, line[:60])
 
     def test_burn_arithmetic_is_an_initial_estimate_not_prior_fluid_accounting(self):
         # Independent worked case: 20kg,20% =>1200mL resuscitation,

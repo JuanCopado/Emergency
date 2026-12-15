@@ -676,10 +676,10 @@
     "related": [
       "pediatric-electrolyte-emergencies"
     ],
-    "reference": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-    "extra": null,
-    "access": "document",
-    "checked": "2026-11-14",
+    "reference": "https://doi.org/10.1159/hrp/adaag078",
+    "extra": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+    "access": "owner_reference",
+    "checked": "2026-12-15",
     "days": 30,
     "pending": 11
   },

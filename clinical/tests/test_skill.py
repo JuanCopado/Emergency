@@ -1445,7 +1445,7 @@ class ModularCoreTests(unittest.TestCase):
             'replace the water deficit **over 48 h**',
             '<=0.5 mmol/L/h',
             '2.7% sodium chloride 2 mL/kg, max 100 mL, over 10--15 min',
-            '0.9% saline 10--20 mL/kg over 20--30 min',
+            '0.9% sodium chloride 10--20 mL/kg over 20--30 min',
             '24--48 h',
             '100/50/20 mL/kg/day',
             '50--80% of calculated maintenance'
