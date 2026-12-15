@@ -2867,7 +2867,7 @@
       "priority": "high",
       "primary_source": "ACEP Ultrasound Guidelines: Emergency, Point-of-Care, and Clinical Ultrasound Guidelines in Medicine",
       "stored_version": "ACEP 2023",
-      "last_checked": "2026-11-14",
+      "last_checked": "2026-12-14",
       "status": "green",
       "note": "General framework GREEN with the explicit owner acceptance of 2026-11-14 preserved. The separate pocus-image reference was accepted on 2026-11-20 in POCUS-REF-20261120 v1; image/clip interpretation performance remains unvalidated and the clinical-image-interpretation parent remains YELLOW. Future case bank planned, no automatic learning claimed.",
       "primary_source_url": "https://www.acep.org/siteassets/new-pdfs/policy-statements/ultrasound-guidelines--emergency-point-of-care-and-clinical-ultrasound-guidelines-in-medicine.pdf",
@@ -2876,6 +2876,28 @@
         "outcome": "green",
         "report": "qa/POCUS_FRAMEWORK_OWNER_ACCEPTANCE_2026-11-14.json",
         "scope": "General clinical framework only: focused question, acquisition, image quality, documentation, limitations, clinical integration and escalation"
+      },
+      "owner_reaffirmation_2026_12_15": {
+        "owner": "Propietario médico",
+        "owner_instruction": "pocus pasa a verde actualizalo",
+        "date_utc": "2026-12-15",
+        "decision": "GREEN",
+        "scope": "Solo marco general POCUS; no aprueba interpretación automatizada de imagen/vídeo ni liberación clínica",
+        "previous_owner_acceptance": "qa/POCUS_FRAMEWORK_OWNER_ACCEPTANCE_2026-11-14.json"
+      },
+      "focused_recheck_2026_12_14": {
+        "date": "2026-12-14",
+        "timezone": "America/Bogota",
+        "utc_date": "2026-12-15",
+        "outcome": "green_general_framework",
+        "source": "ACEP Ultrasound Guidelines 2023; Ann Emerg Med 2023;82:e115-e155; DOI 10.1016/j.annemergmed.2023.06.005",
+        "source_identity": "https://pubmed.ncbi.nlm.nih.gov/37596025/",
+        "acep_listing": "https://www.acep.org/emultrasound/subcommittees/regional-anesthesia",
+        "reviewed_text": "https://pocusacademy.com/wp-content/uploads/2023/09/ultrasound-guidelines-emergency-point-of-care-and-clinical-ultrasound-guidelines-in-medicine-1.pdf",
+        "inspected": "Secciones 2-3 y 6: pregunta focal, adquisición adecuada y competencia, registro, calidad de imagen, auditoría, integración clínica y escalada",
+        "limitations": "Cotejo focal del marco general, no auditoría exhaustiva de 63 páginas ni validación del desempeño diagnóstico por aplicación, imagen/vídeo, entorno local o uso prospectivo. El enlace oficial PDF de ACEP requiere autenticación.",
+        "unrelated_image_modules_unchanged": true,
+        "clinical_release_authorized": false
       }
     },
     "pocus-image": {
