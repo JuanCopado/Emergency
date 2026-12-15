@@ -7,6 +7,9 @@ import copyTable from './guideLanguageCopy.json';
 import { getCanonicalGuide, type CanonicalGuide } from './canonical';
 import { blockHash, canonicalBlocks, guideLanguageState, protectedTokens, translationCatalog, translationCatalogReady } from './guideLanguage';
 import { GuideReader } from './GuideReader';
+import ClinicalGuides from '../pages/ClinicalGuides';
+import { renderAt } from '../test/render';
+import decisionPaths from './decisionPaths.json';
 
 // Issue #209 · first P1 batch: the six existing canonical modules named by the owner.
 const P1 = ['pediatric-blood-transfusion-major-hemorrhage', 'pediatric-shock', 'pediatric-dehydration-shock', 'pediatric-major-trauma', 'potassium-emergencies', 'pediatric-electrolyte-emergencies'];
@@ -256,3 +259,13 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(document.body.textContent).toContain('15--20 mg/kg IV, max 1 g over 10 min');
   });
 });
+
+it.each(['pediatric-dka', 'pediatric-iv-fluid-therapy'] as const)(
+  'prints the specific review date in the English header of %s without an ES/PT decision path', async id => {
+    const { container } = await renderAt('/guides/' + id, [{ path: '/guides/:id', element: <ClinicalGuides /> }], 'en');
+    const header = container.querySelector('.clinical-guide-sheet > header');
+    expect(header).toHaveTextContent(decisionPaths[id].checked);
+    if (id === 'pediatric-dka') expect(header).toHaveTextContent('ISPAD 2026 · MD');
+    expect(container.querySelector('[data-testid="source-audit"]')).toBeNull();
+  },
+);

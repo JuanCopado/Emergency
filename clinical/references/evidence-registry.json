@@ -3895,6 +3895,7 @@
         "reference_sha256": "9e0ed4a33a489a01a776a2c0cbda533d7dc4ccb58d24734f9fdfbd36df593610",
         "reviewed_commit": "e2fc77e341a50f875814245b00a78cb8f8759c0f",
         "reviewed_tree": "71e59459d66a36736f48276aa4384eb2ab9cefd9",
+        "published_equivalent_content": "1fe2b71e19bf72b7f9c1cae663f216c9c8262bec",
         "owner_accepted_substitute": true,
         "publisher_pdf_directly_checked": false,
         "supplement_5_checked": true,

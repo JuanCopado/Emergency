@@ -184,7 +184,10 @@ export default function ClinicalGuides() {
   const status = (quickGuide?.status ?? canonicalGuide?.status ?? 'yellow') as GuideStatus;
   const sourceModule = quickGuide?.sourceModule ?? canonicalGuide?.id ?? id;
   const sourcePath = quickGuide?.sourcePath ?? canonicalGuide?.sourcePath ?? '';
-  const reviewedAt = path?.checked ?? (fr?undefined:quickGuide?.reviewedAt) ?? tr('según repositorio actual','conforme o repositório atual','current repository');
+  // Keep the reviewed DKA date in print even when the ES/PT decision path is hidden.
+  const reviewedGuide = canonicalGuide?.id === 'pediatric-dka' || canonicalGuide?.id === 'pediatric-iv-fluid-therapy'
+    ? decisionPaths[canonicalGuide.id] : path;
+  const reviewedAt = reviewedGuide?.checked ?? (fr?undefined:quickGuide?.reviewedAt) ?? tr('según repositorio actual','conforme o repositório atual','current repository');
   const format = quickGuide ? 'algorithm' : (canonicalGuide?.format ?? 'guide');
   const formatLabel = fr ? 'Fiche de révision' : diagram ? tr('Algoritmo visual','Algoritmo visual','Flowchart') : quickGuide ? tr('Algoritmo rápido + módulo completo','Algoritmo rápido e módulo completo','Quick algorithm and full module') : format === 'algorithm' ? tr('Algoritmo','Algoritmo','Algorithm') : format === 'procedure' ? tr('Procedimiento','Procedimento','Procedure') : tr('Guía clínica','Guia clínico','Clinical guide');
 
@@ -215,7 +218,7 @@ export default function ClinicalGuides() {
           </div>
           <div className="mt-3 grid gap-1 text-xs text-slate-600 sm:grid-cols-2">
             <p hidden><strong>{tr('Módulo fuente:','Módulo de origem:','Source module:')}</strong> {sourceModule}</p>
-            <p><strong>{tr('Revisión:','Revisão:','Review:')}</strong> {reviewedAt}</p>
+            <p><strong>{tr('Revisión:','Revisão:','Review:')}</strong> {reviewedAt}{reviewedGuide?.access==='owner_reference' && ' · ISPAD 2026 · MD'}</p>
             <p><strong>{tr('Formato:','Formato:','Format:')}</strong> {formatLabel}</p>
           </div>
         </header>}
