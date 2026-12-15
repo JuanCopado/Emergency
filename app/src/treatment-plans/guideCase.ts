@@ -1,4 +1,4 @@
-import {trandateIssue,needsBetaLactamReview,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {trandateIssue,needsBetaLactamReview,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis,preparationSafety} from './guideRegimens';
 import {checkPeripheralKcl,checkKclReview} from './kclReview';
 import {choiceIssue,guideChoices,isVaricealFocus,type Selection} from './guideInterventions';
 import {checkGuideSample,compareSample,type Sample} from './guidePotassium';
@@ -31,7 +31,7 @@ const pressureReview='He confirmado la medición de presión y evaluado la afect
 const infectionReview='He revisado inmunidad, alergias, función renal y resistencias locales para la cobertura empírica.';
 const infectionInitial='Evaluar vía aérea, perfusión, convulsiones y aislamiento. Obtener hemocultivos sin retrasar el tratamiento. Diferenciar infección bacteriana, encefalitis, absceso y causas vasculares o metabólicas.';
 const infectionDestination='Ingreso hospitalario. Coordinar con infecciosas y activar cuidados críticos ante deterioro de conciencia, crisis o shock.';
-const meningitisDestination=infectionDestination+' En meningitis aguda de cualquier causa, evaluar secuelas neurológicas y auditivas. Organizar evaluación audiológica formal antes del alta. Si no es posible, programarla dentro de las 4 semanas siguientes al alta y entregar la cita con lugar y hora antes de salir del centro. Si el cribado formal previo al alta fue normal, repetir la evaluación audiológica formal. Ante hipoacusia, derivar con urgencia a rehabilitación auditiva o a valoración de implante coclear. Organizar el seguimiento sin retrasar la evaluación ni el tratamiento agudo (OMS 2025, sección C, incluida C.4).';
+const meningitisDestination=infectionDestination+' En meningitis aguda de cualquier causa, evaluar secuelas neurológicas y auditivas. El control auditivo no sustituye la revisión general de secuelas. Organizar evaluación audiológica formal antes del alta. Si no es posible, programarla dentro de las 4 semanas siguientes al alta y entregar la cita con lugar y hora antes de salir del centro. Si el cribado formal previo al alta fue normal, repetir la evaluación audiológica formal. Ante hipoacusia, derivar con urgencia a rehabilitación auditiva o a valoración de implante coclear. Organizar el seguimiento sin retrasar la evaluación ni el tratamiento agudo (OMS 2025, sección C, incluida C.4).';
 const csfCulture='OMS 2025 A.2.3 · realizar cultivo del LCR y antibiograma de los aislamientos para dirigir el tratamiento. Las pruebas moleculares no los sustituyen.';
 const bacterialStep='Iniciar antibióticos empíricos sin demora según el protocolo aplicable. Valorar dexametasona antes o junto a la primera dosis si está indicada. Revisar alergias a betalactámicos. Ante una reacción previa potencialmente mortal a un betalactámico, evitar esta clase y consultar de inmediato la alternativa del protocolo. La mayoría de las alergias no graves a penicilina permiten usar cefalosporinas. En meningitis bacteriana comunitaria, si procede tras revisar alergias, iniciar ceftriaxona o cefotaxima IV. Si existe cualquier factor de riesgo de Listeria (edad >60 años, embarazo, tratamiento inmunosupresor, trasplante de órgano, neoplasia, infección por VIH avanzada, diabetes mellitus, enfermedad renal terminal, cirrosis hepática o trastorno por consumo de alcohol) y solo si el paciente puede recibir betalactámicos, añadir ampicilina o amoxicilina IV a la pauta empírica inicial, porque las cefalosporinas de tercera generación no cubren Listeria (OMS 2025, B.2.2: recomendación fuerte, certeza muy baja). Dosis según el protocolo aplicable; la aplicación no la selecciona. Si coexiste una reacción previa potencialmente mortal a un betalactámico, obtener del protocolo o de infecciosas la alternativa activa frente a Listeria, sin inferirla. Conciliar las diferencias entre grupos de riesgo de las guías. Valorar añadir vancomicina IV si hay alta resistencia neumocócica local a penicilina o cefalosporinas de tercera generación.';
 const bleedInitial='Valorar protección de la vía aérea ante hematemesis activa o alteración de conciencia. Revisar perfusión, pérdidas, antitrombóticos y comorbilidad. Obtener accesos venosos, hemograma seriado y pruebas de compatibilidad. La hematoquecia con shock puede tener origen alto. Activar soporte de hemorragia mayor si procede.';
@@ -97,10 +97,10 @@ const branches:Record<GuideKey,Branch[]>={
       checks:[pressureReview,'He comprobado la presentación y la ficha de la jurisdicción aplicable, el objetivo, la titulación, el límite y los criterios de suspensión del agente previsto.',
         'He confirmado daño agudo y revisado el objetivo, las contraindicaciones y el circuito específico del órgano afectado.'],
       initial:'Activar el circuito del órgano afectado y monitorizar de forma continua. No trasladar pautas de DailyMed a España ni utilizar Elgadil 60241 en este circuito español. Documentar PA, perfusión, ECG, función renal y signos neurológicos. Diferenciar ictus, síndrome aórtico, edema pulmonar, isquemia coronaria y causas tóxicas.',
-      steps:[['Verificación previa a la perfusión','Cotejar fármaco, contraindicaciones, concentración final y cálculo de la perfusión con la pauta y el protocolo local. Confirmar el objetivo del síndrome y los límites de titulación antes de iniciar.'],
+      steps:[['Verificación previa a la perfusión','Solo si se plantea una perfusión. Cotejar fármaco, contraindicaciones, concentración final y cálculo de la perfusión con la pauta y el protocolo local. Confirmar el objetivo del síndrome y los límites de titulación antes de iniciar.'],
         ['Exclusiones si se contempla labetalol IV','Comprobar asma o antecedente obstructivo, incluida EPOC, broncoespasmo, bloqueo AV de segundo o tercer grado, bradicardia grave, shock cardiogénico e hipotensión grave prolongada. Si concurren, descartar labetalol y revisar otra alternativa. En España comprobar además la exclusión tras infarto con vasoconstricción periférica sugestiva de bajo gasto. No intercambiar bolos ni límites entre países.','4907177b90618c'],
         ['Contraste de jurisdicción','Si se consulta la ficha estadounidense de labetalol IV, excluir también insuficiencia cardiaca manifiesta. Aplicar únicamente la ficha del producto previsto. Esta ficha estadounidense no es la presentación española.','f4975407476d07'],
-        ['Reducción dirigida','Titular el antihipertensivo IV seleccionado por el equipo según el objetivo y el ritmo propios del síndrome.']],
+        ['Reducción dirigida','Si el equipo confirma un antihipertensivo IV, titularlo según el objetivo y el ritmo propios del síndrome.']],
       monitor:'Reevaluar presión, estado neurológico y perfusión en cada ajuste. Ante hipoperfusión, hipotensión, bradicardia, bloqueo o broncoespasmo, interrumpir la titulación y reevaluar el agente y el objetivo.',
       destination:'Continuar en una unidad monitorizada con apoyo del equipo responsable del órgano afectado.',
       warning:'No extrapolar un objetivo general a cuadros aórticos, ictus, edema pulmonar o síndrome coronario.',
@@ -162,9 +162,10 @@ const branches:Record<GuideKey,Branch[]>={
         ['Duración y tolerancia','Baveno VII §6.5 recoge 2–5 días como referencia. Conciliar con hepatología la duración y los criterios de acortamiento del protocolo vigente según evolución y tolerancia.','d258c7d1edb367'],
         ['Profilaxis desde el ingreso','Iniciar profilaxis antibiótica desde el ingreso en cirrosis con hemorragia digestiva alta. Revisar alergias, profilaxis previa con quinolonas y resistencia local. Según Baveno VII §6.9, considerar ceftriaxona IV en cirrosis avanzada en centros con alta prevalencia de resistencia a quinolonas y en pacientes con profilaxis previa con quinolonas. Ajustarse a la epidemiología y política antimicrobiana locales, sin selección automática.','d258c7d1edb367',
           'Conciliar la alergia de inmediato antes de elegir el antibiótico. Revisar con el equipo la profilaxis desde el ingreso en cirrosis, las resistencias y las alternativas del protocolo local. Sin selección automática.'],
-        ['Control del foco','Tras reanimación, organizar endoscopia dentro de las 12 h desde la presentación. Si persiste inestabilidad, actuar tan pronto como sea seguro. Valorar ligadura en varices esofágicas y técnica específica experta en gástricas.']],
+        ['Control del foco','Tras reanimación, organizar endoscopia dentro de las 12 h desde la presentación. Si persiste inestabilidad, actuar tan pronto como sea seguro. Valorar ligadura en varices esofágicas y técnica específica experta en gástricas.'],
+        ['Derivación según anatomía','Confirmar el origen con endoscopia. Si se confirma GOV2 o IGV1, coordinar control endoscópico especializado y tratamiento vascular definitivo según anatomía. No extrapolar la ligadura esofágica. Sin clasificación automática del foco.','650cfc0529a898']],
       monitor:'Vigilar perfusión, pérdidas y hemoglobina. Reevaluar control endoscópico y riesgo de resangrado.',
-      destination:'Ante hemorragia varicosa aguda, organizar vigilancia en cuidados intensivos o intermedios. Coordinar con hepatología y digestivo. Ante hemorragia no controlada, activar derivación urgente para TIPS de rescate. Valorar TIPS precoz si alto riesgo y coordinar profilaxis secundaria.',
+      destination:'Ante hemorragia varicosa aguda, organizar vigilancia en cuidados intensivos o intermedios. Coordinar con hepatología y digestivo. Ante hemorragia no controlada, activar derivación urgente para TIPS de rescate. Valorar TIPS precoz si alto riesgo y coordinar profilaxis secundaria. La valoración precoz no debe retrasar el rescate si el sangrado sigue sin control.',
       warning:'Distinguir varices gástricas de esofágicas antes de elegir la técnica. No generalizar la ligadura.',
     },
   ],
@@ -348,7 +349,10 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     hold('*','El adyuvante requiere la fase principal y sus criterios confirmados.');
   const selectedProfiles=[...extra,...(adjunct?[adjunct]:[]),...(profile?[profile]:[]),...(selection.prophylaxis===true&&branchId==='variceal'?[prophylaxis]:[])];
   const citation=choice?.source??source;
-  const sourceIds=[...new Set([source,...branch.steps.map(step=>step[2]??source),citation,
+  const safety=branchId==='percutaneous'||branchId==='catheter'||branchId==='open'?preparationSafety[branchId]:undefined;
+  const steps:Branch['steps']=[...branch.steps];
+  if(safety&&profile?.id!==safety.regimen)steps.push([safety.title,safety.detail,safety.source]);
+  const sourceIds=[...new Set([source,...steps.map(step=>step[2]??source),citation,
     ...selectedProfiles.flatMap(p=>p.extra?[p.source,p.extra]:[p.source]),...(product?.source?[product.source]:[])])];
   if(sourceIds.some(s=>!doc.sources.some(ref=>ref.id===s&&ref.url.startsWith('https://'))))
     hold('*','Falta una fuente verificable para esta rama.');
@@ -363,7 +367,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     return {missing,blocks,actions:[{id,title:branch.label,status,source,detail:excluded?'Rama excluida.':'Rama pendiente de revisión.'}],
       initial:[],lines:[],monitoring:[],destination:[],warnings:[],sourceIds};
   }
-  const actions:PlanAction[]=branch.steps.map(([title,detail,ref,betaLactamReview],i)=>({
+  const actions:PlanAction[]=steps.map(([title,detail,ref,betaLactamReview],i)=>({
     id:id+'-'+i,title,status:'CONDICIONAL',source:ref??source,
     detail:reconcileBetaLactam&&betaLactamReview?betaLactamReview:detail,
   }));
@@ -411,6 +415,13 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   }
   const scopeNote=lines.length?'':' Sin líneas farmacológicas individualizadas. Las menciones de fármacos no constituyen órdenes.';
   const warnings=[branch.warning,'Alcance parcial · '+pendingScope[key]+scopeNote];
+  if(branchId==='hypo-iv'&&!product)warnings.push('Sin presentación de KCl seleccionada. La revisión de la rama no confirma producto, dosis ni velocidad.');
+  if(product&&!peripheral)warnings.push('Presentación revisada sin pauta periférica individualizada. Los límites de la ficha no son una prescripción.');
+  if(branchId==='organ-injury'&&!profile)warnings.push('Sin perfil antihipertensivo individualizado. La elección del objetivo no confirma un fármaco ni su titulación.');
+  if(branchId==='variceal'){
+    if(!profile)warnings.push('Sin vasoactivo individualizado. La profilaxis no sustituye la selección del vasoactivo.');
+    if(!focus||selection.focusConfirmed!==true)warnings.push('Sin técnica de control del foco seleccionada y confirmada. Revisar localización y viabilidad por separado.');
+  }
   if(considered.length)warnings.push('Alternativas valoradas y NO seleccionadas por el revisor. Sin indicación de uso.\n'+considered.join('\n'));
   return {missing,blocks,actions,initial,lines,monitoring:[branch.monitor],
     destination:[branch.destination],warnings,sourceIds};

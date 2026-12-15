@@ -24,6 +24,31 @@ function expectHeld(plan:PlanSnapshot){
 
 describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
   it.each([
+    ['percutaneous','echo-drain','síndrome de descompresión pericárdica','90df8c7d5c8ad8'],
+    ['catheter','catheter-rescue','acodamiento, longitud y posición','b8157262f7b2f1'],
+    ['open','open-drain','desplazamiento, fuga, obstrucción o sangrado','b8157262f7b2f1'],
+  ])('%s · la seguridad de la preparación no depende de añadir la modalidad',(id,regimen,term,ref)=>{
+    const b=options.find(row=>row.id===id)!;
+    const build=(selection:Selection)=>buildGuideCase(b.key,id,confirm(b.checks),adult,undefined,selection);
+    for(const plan of [build({}),...(id==='percutaneous'?[build({option:'volume',confirmed:true})]:[])]){
+      expect(plan.missing).toEqual([]);
+      const actions=plan.actions.filter(a=>a.detail.includes(term));
+      expect(actions).toHaveLength(1);
+      expect(actions[0]).toMatchObject({status:'CONDICIONAL',source:ref});
+      expect(plan.sourceIds).toContain(ref);
+      expect(plan.actions.some(a=>a.id.includes('-profile-'))).toBe(false);
+      expect(JSON.stringify(plan.actions)).not.toContain('pigtail');
+    }
+    expectHeld(build({regimen}));
+    expectHeld(buildGuideCase(b.key,id,{},adult));
+  });
+  it('cirugía sin acceso percutáneo no proyecta la pauta de drenaje percutáneo',()=>{
+    const b=options.find(row=>row.id==='surgical')!;
+    const plan=buildGuideCase(b.key,b.id,confirm(b.checks),adult);
+    expect(plan.missing).toEqual([]);
+    expect(JSON.stringify(plan.actions)).not.toMatch(/PDS|pigtail|30 mL\/24 h/);
+  });
+  it.each([
     ['hyper-ecg','360 minutos'],['organ-injury','cálculo de la perfusión'],
     ['bacterial-defer','en cuanto sea segura'],['peptic','Verificar erradicación'],
     ['variceal','cuidados intensivos o intermedios'],['percutaneous','neoplásica'],
@@ -171,6 +196,8 @@ describe('HDA · selección explícita por contexto',()=>{
     const build=(prophylaxis:boolean)=>buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,allergies:'látex'},undefined,{prophylaxis});
     expect(build(false).lines).toEqual([]);
     expect(build(true).lines.map(line=>line.name)).toEqual(['Ceftriaxona']);
+    expect(build(true).warnings.join(' ')).toContain('Sin vasoactivo individualizado');
+    expect(build(true).warnings.join(' ')).toContain('Sin técnica de control del foco seleccionada');
   });
   it('HDA · sin vasoactivo viable no se proyecta la instrucción general',()=>{
     const branch=options.find(b=>b.id==='variceal')!;
@@ -200,6 +227,8 @@ describe('HDA · selección explícita por contexto',()=>{
     const valid=build({focus,focusConfirmed:true});
     expect(valid.missing).toEqual([]);
     expect(valid.actions.filter(a=>a.id.endsWith('-focus'))).toHaveLength(1);
+    expect(valid.warnings.join(' ')).not.toContain('Sin técnica de control del foco seleccionada');
+    expect(valid.warnings.join(' ')).toContain('Sin vasoactivo individualizado');
     expect(valid.actions.some(a=>a.id.endsWith('-option'))).toBe(false);
   });
   it.each(['terlipressin','octreotide','somatostatin'])('HDA · %s y control del foco requieren revisiones independientes',option=>{
@@ -307,6 +336,8 @@ describe('KCl IV · producto y revisión renal independientes de la interfaz',()
     const valid=build(id,'clear','verified',id,id==='es-60354'?'excluded':'');
     expect(valid.missing).toEqual([]);
     expect(valid.lines).toEqual([]);
+    expect(valid.warnings.join(' ')).toContain('Presentación revisada sin pauta periférica individualizada');
+    expect(valid.warnings.join(' ')).not.toContain('Sin presentación de KCl seleccionada');
     const action=valid.actions.find(a=>a.id.endsWith('-option'))!;
     const ref=guideReference(b.key).sources.find(s=>s.id===action.source)!;
     expect(ref.url).toContain('/ft/'+id.slice(3));

@@ -125,6 +125,11 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     expect(ref.querySelectorAll('[data-alternative]')).toHaveLength(guideAlternatives(id).length);
     for(const b of guideAlternatives(id)){
       const branch=ref.querySelector('[data-alternative="'+b.id+'"]')!;
+      if(b.id==='variceal'){
+        expect(branch).toHaveTextContent('Si se confirma GOV2 o IGV1');
+        expect(branch).toHaveTextContent('TIPS de rescate');
+      }
+      if(b.id.startsWith('bacterial-'))expect(branch).toHaveTextContent('El control auditivo no sustituye la revisión general de secuelas');
       for(const text of [b.label,b.initial,b.monitor,b.destination,b.warning,...b.steps.map(s=>s[1])])
         expect(branch).toHaveTextContent(text);
     }

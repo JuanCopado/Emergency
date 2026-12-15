@@ -291,10 +291,31 @@ describe('IMP-12 · circuito sintético',()=>{
       expect(projection.note.evidence_refs?.every(ref=>ref.catalog==='guide')).toBe(true);
       expect(receipt.text).not.toContain('Fuente sin referencia');
       expect(receipt.text).toContain(branch.label);
-      for(const text of [current.workspaceFinal,projection.sections.medications,projection.note.discharge!.report]){
+      for(const text of [current.workspaceFinal,current.discharge.report,projection.sections.medications,projection.note.discharge!.report]){
         expect(text).toContain('Vigilancia y reevaluación');
         expect(text).toContain('Destino y seguimiento');
         expect(text).toContain('Sin líneas farmacológicas individualizadas');
+        if(branch.id==='percutaneous'){
+          expect(text).toContain('La preparación no acredita un drenaje realizado');
+          expect(text).not.toContain('pigtail');
+          for(const term of ['<500 mL','(PDS)','detener la evacuación','inferior a 30 mL/24 h','sin retirada automática'])
+            expect(text).toContain(term);
+        }
+        if(branch.id==='catheter')expect(text).toContain('acodamiento, longitud y posición');
+        if(branch.id==='open')expect(text).toContain('desplazamiento, fuga, obstrucción o sangrado');
+        if(branch.id==='hypo-iv')expect(text).toContain('Sin presentación de KCl seleccionada');
+        if(branch.id==='organ-injury')expect(text).toContain('Sin perfil antihipertensivo individualizado');
+        if(branch.id==='variceal'){
+          expect(text).toContain('Si se confirma GOV2 o IGV1');
+          expect(text).toContain('TIPS de rescate');
+          expect(text).toContain('TIPS precoz');
+          expect(text).not.toMatch(/HVPG|Child-Pugh/);
+          expect(text).toContain('Sin vasoactivo individualizado');
+          expect(text).toContain('Sin técnica de control del foco seleccionada');
+        }
+        if(branch.id==='peptic')expect(text).not.toMatch(/GOV2|IGV1|TIPS de rescate/);
+        if(branch.id==='hsv')expect(text).not.toContain('El control auditivo');
+        if(branch.id.startsWith('bacterial-'))expect(text).toContain('El control auditivo no sustituye la revisión general de secuelas');
       }
       if(id==='cns-infection'){
         for(const text of [current.workspaceFinal,projection.sections.medications,projection.note.discharge!.report]){
@@ -813,7 +834,13 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
         expect(doc).not.toContain('40 mg oral una vez al día');
         if(pid.startsWith('ppi-'))expect(doc).not.toContain('8 mg/h');
       }
+      if(branch.id==='hypo-iv')expect(doc).not.toMatch(/Sin presentación de KCl|sin pauta periférica individualizada/);
+      if(branch.id==='organ-injury')expect(doc).not.toContain('Sin perfil antihipertensivo individualizado');
+      if(branch.id==='variceal')expect(doc).not.toContain('Sin vasoactivo individualizado');
+      if(pid==='catheter-rescue')expect(doc.match(/acodamiento, longitud y posición/g)).toHaveLength(1);
+      if(pid==='open-drain')expect(doc.match(/desplazamiento, fuga, obstrucción o sangrado/g)).toHaveLength(1);
       if(pid==='echo-drain'){
+        expect(doc.match(/síndrome de descompresión pericárdica/g)).toHaveLength(1);
         for(const term of ['síndrome de descompresión pericárdica','>6 puntos','<500 mL','450 mL','detener la evacuación','ecocardiografía urgente','inferior a 30 mL/24 h'])
           expect(doc).toContain(term);
       }

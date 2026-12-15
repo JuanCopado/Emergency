@@ -42,6 +42,16 @@ const trandateBolus={name:lab.name,dose:'50 mg',route:'IV',timing:'En al menos 1
   administration:'Solución de 5 mg/mL. Máximo acumulado 200 mg por esta modalidad.'};
 const impulse='Control del impulso con objetivos de FC y PA del protocolo aórtico. No combinar con esmolol. Nicardipino solo si persiste la hipertensión tras controlar el impulso.';
 const cefSafety=[cef.contra,cef.limits,cef.monitor].join(' ');
+// These precautions also apply to preparation alone. Never imply a technique was selected.
+export const preparationSafety={
+  percutaneous:{regimen:'echo-drain',title:'Seguridad si se realiza el drenaje',source:'90df8c7d5c8ad8',
+    detail:'Drenar lentamente por etapas hasta aliviar el compromiso, habitualmente <500 mL inicialmente si es posible (ESC 2025 §6.3.2.1). En esta simulación, no superar 1 L (1000 mL) al inicio ni tomar ese límite como objetivo. No hay volumen seguro garantizado. Se ha comunicado síndrome de descompresión pericárdica (PDS) incluso con 450 mL (PMID 25178691). Ante disnea aguda, edema pulmonar o hipotensión posdrenaje, detener la evacuación, dar soporte hemodinámico, oxígeno si hipoxemia y realizar ecocardiografía urgente para descartar complicaciones. La ESC 2025 describe retirada con débito inferior a 30 mL/24 h. Revisar con cardiología según evolución y ecografía, sin retirada automática.'},
+  catheter:{regimen:'catheter-rescue',title:'Rescate previsto si falla el catéter',source:'b8157262f7b2f1',
+    detail:'Si persiste el compromiso, revisar acodamiento, longitud y posición sin demorar rescate experto. Completar drenaje definitivo.'},
+  open:{regimen:'open-drain',title:'Rescate previsto tras toracostomía',source:'b8157262f7b2f1',
+    detail:'Ante deterioro o recidiva, revisar desplazamiento, fuga, obstrucción o sangrado y activar rescate torácico.'},
+};
+
 const profiles:Regimen[]=[
   ...['gluconate','chloride'].map(option=>({
     id:'shift-'+option,option,branches:['hyper-ecg'],label:'Redistribución tras protección cardíaca · K ≥ 6,0 mmol/L según contexto',
@@ -151,18 +161,18 @@ const profiles:Regimen[]=[
     detail:'Monitorizar PA durante la carga y controlar glucemia y frecuencia. No aplicar a insuficiencia renal grave.',
     line:{name:'Somatostatina · GP Pharm',dose:'250 microgramos de carga IV en unos 3 minutos',route:'IV',timing:'Inmediatamente después, perfusión continua de 3,5 microgramos/kg/h durante 48–120 horas.',
       administration:'Comprobar reconstitución y bomba para perfusión uniforme sin interrupciones.',condition:'Varices esofágicas. Complementa el control del foco.'}},
-  {id:'echo-drain',branches:['percutaneous'],label:'Drenaje ecoguiado · preparación y seguridad',source:'9525d2f8dec99e',extra:'90df8c7d5c8ad8',
+  {id:'echo-drain',branches:['percutaneous'],label:'Drenaje ecoguiado · preparación y seguridad',source:'9525d2f8dec99e',extra:preparationSafety.percutaneous.source,
     check:'He confirmado ventana segura, operador experto, material estéril, monitorización y rescate quirúrgico. He descartado causa de resolución quirúrgica inmediata.',
-    detail:'1. Preparar ecógrafo con funda estéril, anestesia local, aguja con vaina, jeringa, guía J, dilatador, catéter pigtail y colector. 2. Elegir por eco la ruta segura a la colección y aspirar bajo control. 3. Confirmar posición pericárdica antes de dilatar. Si hay sangre o duda de punción miocárdica, detener el avance y verificar por eco. 4. Pasar guía, controlar posición, dilatar y colocar catéter. Retirar guía, conectar, fijar y registrar débito. 5. Reevaluar perfusión y derrame por eco. Ante arritmia, hemorragia, deterioro o reacumulación activar rescate especializado. Drenar lentamente por etapas hasta aliviar el compromiso, habitualmente <500 mL inicialmente si es posible (ESC 2025 §6.3.2.1). En esta simulación, no superar 1 L (1000 mL) al inicio ni tomar ese límite como objetivo. No hay volumen seguro garantizado. Se ha comunicado síndrome de descompresión pericárdica (PDS) incluso con 450 mL (PMID 25178691). Ante disnea aguda, edema pulmonar o hipotensión posdrenaje, detener la evacuación, dar soporte hemodinámico, oxígeno si hipoxemia y realizar ecocardiografía urgente para descartar complicaciones. La ESC 2025 describe retirada con débito inferior a 30 mL/24 h. Revisar con cardiología según evolución y ecografía, sin retirada automática.'},
+    detail:'1. Preparar ecógrafo con funda estéril, anestesia local, aguja con vaina, jeringa, guía J, dilatador, catéter pigtail y colector. 2. Elegir por eco la ruta segura a la colección y aspirar bajo control. 3. Confirmar posición pericárdica antes de dilatar. Si hay sangre o duda de punción miocárdica, detener el avance y verificar por eco. 4. Pasar guía, controlar posición, dilatar y colocar catéter. Retirar guía, conectar, fijar y registrar débito. 5. Reevaluar perfusión y derrame por eco. Ante arritmia, hemorragia, deterioro o reacumulación activar rescate especializado. '+preparationSafety.percutaneous.detail},
   {id:'surgical-backup',branches:['surgical'],label:'Transferencia a cirugía · contingencia',source:'9525d2f8dec99e',
     check:'He confirmado mecanismo, destino quirúrgico, equipos de traslado y rescate.',
     detail:'Comunicar causa sospechada, eco, perfusión y evolución al equipo quirúrgico. Coordinar traslado monitorizado con soporte de reanimación. Ante deterioro, reevaluación inmediata con cirugía. No extrapolar la vía percutánea de rutina.'},
-  {id:'catheter-rescue',branches:['catheter'],label:'Catéter · comprobación y rescate',source:'tension-pneumothorax',extra:'b8157262f7b2f1',
+  {id:'catheter-rescue',branches:['catheter'],label:'Catéter · comprobación y rescate',source:'tension-pneumothorax',extra:preparationSafety.catheter.source,
     check:'He cotejado lado, sitio, longitud útil y calibre con el protocolo y confirmado disponibilidad de drenaje y rescate.',
-    detail:'1. Preparar antiséptico, protección estéril, dispositivo verificado y equipo de drenaje. 2. Confirmar referencias anatómicas y descomprimir según protocolo. 3. Comprobar respuesta ventilatoria y circulatoria, fijación y permeabilidad. 4. Si persiste el compromiso, revisar acodamiento, longitud y posición sin demorar rescate experto. Completar drenaje definitivo.'},
-  {id:'open-drain',branches:['open'],label:'Trauma · toracostomía y drenaje',source:'e181f46faf8453',extra:'b8157262f7b2f1',
+    detail:'1. Preparar antiséptico, protección estéril, dispositivo verificado y equipo de drenaje. 2. Confirmar referencias anatómicas y descomprimir según protocolo. 3. Comprobar respuesta ventilatoria y circulatoria, fijación y permeabilidad. 4. '+preparationSafety.catheter.detail},
+  {id:'open-drain',branches:['open'],label:'Trauma · toracostomía y drenaje',source:'e181f46faf8453',extra:preparationSafety.open.source,
     check:'He confirmado trauma, equipo entrenado, protección, analgesia según contexto, instrumental, tubo, sutura y sistema de drenaje.',
-    detail:'1. Preparar campo estéril y confirmar acceso lateral y material según protocolo. 2. Toracostomía abierta por experto seguida de drenaje pleural. 3. Conectar, asegurar con sutura y comprobar permeabilidad y respuesta. 4. Ante deterioro o recidiva, revisar desplazamiento, fuga, obstrucción o sangrado y activar rescate torácico.'},
+    detail:'1. Preparar campo estéril y confirmar acceso lateral y material según protocolo. 2. Toracostomía abierta por experto seguida de drenaje pleural. 3. Conectar, asegurar con sutura y comprobar permeabilidad y respuesta. 4. '+preparationSafety.open.detail},
 ];
 
 export const prophylaxis:Regimen={

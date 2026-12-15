@@ -997,10 +997,10 @@
           "base": "8fc3bea83fc76fdc39a5857f4fbefafec8250fef",
           "matrix": "https://drive.google.com/file/d/1DCmszZHqphxy34c6pgJGacpj3gxUMuYG/view",
           "translation_coverage": "https://drive.google.com/file/d/1pox7A9-N0SbcKQwnzo9fc1W64A7_W0ua/view",
-          "evaluation_receipt": "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7725501871",
-          "evaluated_sha": "3de7844d1f43a3b64b631516c8f517f193857750",
-          "evaluated_tree": "6a564bd040afe5308e25cfd8239e323fe19bb596",
-          "observed": "Work recibió 3de7844d. Claude v19 verificó en eecc979f el potasio y las 89 huellas pediátricas. En 3de7844d solo cambian pruebas. O-CAD-1b confirmado en ambos recibos. Se conservan las 56 vigencias documentales y 18 planes anteriores. Seis parciales y 0/6 íntegros A–G. R12 pendiente del original. Sin promoción clínica. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.",
+          "evaluation_receipt": "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7737869910",
+          "evaluated_sha": "8addb53e29009a27fa9c9715c8e9f30704c3792c",
+          "evaluated_tree": "e45024a0c487739afcc36b169b7c5dc9b742b2ea",
+          "observed": "Work recibió 8addb53e y señaló TAP-PROJ sin modalidad. Conservados los 18 planes anteriores y las 56 vigencias documentales. Seis parciales y 0/6 íntegros A–G. R12 pendiente del original. Sin promoción clínica. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.",
           "runtime_allowed": false
         },
         "completed_modules": [],
@@ -1022,7 +1022,16 @@
           "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7724577976",
           "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7724948587",
           "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7725400553",
-          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7725501871"
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7725501871",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7726410744",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7726422677",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7726836078",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7729623892",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7731227269",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7732867161",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7734461219",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7737869910",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7738879531"
         ]
       },
       "receipt": null,
