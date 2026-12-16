@@ -7,6 +7,7 @@ import type {EpisodePlanFacts} from './episodePlanFacts';
 import type {PlanSnapshot} from './planDocument';
 import type {PlanAction} from './planAction';
 import {guideReference,type GuideKey} from './guideReference';
+import {evaluateSncB,sncBAllergyNote,type SncBSelection} from './sncB';
 
 type Option = {id:string;label:string;checks:string[]};
 type Branch = Option & {
@@ -241,7 +242,7 @@ export function otherAlternatives(key:GuideKey,branchId:string,option?:string,fo
 export const pendingScope:Record<GuideKey,string>={
   'potassium-emergencies':'Sin cálculo de reposición IV total. La transcripción manual no autoriza ajuste renal ni rescate automático.',
   'hypertensive-emergencies':'Sin titulación automática. Verificar objetivo, exposición acumulada y tolerancia antes de cada ajuste.',
-  'cns-infection':'Cobertura adicional según OMS B.2.2. Sin selección automática por edad. IMP12-SNC-01 · selección manual aprobada en simulación. Sin pauta individual de vancomicina. Cobertura adicional, ajustes y duración requieren conciliación con el protocolo.',
+  'cns-infection':'Cobertura adicional según OMS B.2.2. Sin selección automática por edad. IMP12-SNC-01 · selección manual aprobada en simulación. Vancomicina solo como primera dosis manual en simulación si se confirma por separado. Sin mantenimiento. Cobertura adicional, ajustes y duración requieren conciliación con el protocolo.',
   'upper-gi-bleeding':'Sin pauta predeterminada de IBP ni vasoactivo. IMP12-HDA-01 e IMP12-HDA-02 · selección manual aprobada en simulación y conciliación por producto. IBP intermitente solo de consulta.',
   'cardiac-tamponade-pericardial-emergency':'La propuesta no valida la técnica, el volumen de drenaje ni el soporte definitivo.',
   'tension-pneumothorax':'Técnica y material previstos sujetos a comprobación. No acredita descompresión ni drenaje realizados.',
@@ -266,7 +267,7 @@ export function pleuralIssue(branch:string,s:Selection){
   return s.pleuralConfirmation===key?'':'Confirmar explícitamente lado, sitio y material con el protocolo local.';
 }
 
-export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,episode:EpisodePlanFacts,sample?:Sample,selection:Selection={}):PlanSnapshot{
+export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,episode:EpisodePlanFacts,sample?:Sample,selection:Selection&SncBSelection={}):PlanSnapshot{
   const {hold,exclude,blocks,missing}=actionChecks();
   const branch=branches[key].find(b=>b.id===branchId);
   const id=key+'-'+branchId;
@@ -343,8 +344,14 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const amp=selection.listeria?noridem(episode,selection):undefined;
   if(amp?.issue)hold('*',amp.issue);
   const vancomycinIssue=vancomycinReviewIssue(episode.allergies);
-  if(selection.resistance&&vancomycinIssue)hold('*',vancomycinIssue);
-  const extra=additionalCoverage.filter(p=>p.id==='listeria'?selection.listeria===true:selection.resistance===true);
+  const bacterialSnc=key==='cns-infection'&&(branchId==='bacterial-lp'||branchId==='bacterial-defer');
+  const individualSnc=bacterialSnc&&selection.vanRequest===true;
+  const severe=bacterialSnc&&selection.vanSevereAllergy==='yes';
+  if(severe&&selection.resistance&&!individualSnc)hold('*',sncBAllergyNote);
+  if(selection.resistance&&vancomycinIssue&&!individualSnc)hold('*',vancomycinIssue);
+  const snc=individualSnc?evaluateSncB(episode,selection,vancomycinIssue,
+    selection.resistance===true&&profile?.id==='normon-meningitis'&&selection.reviewedRegimen===profile.id):undefined;
+  const extra=additionalCoverage.filter(p=>p.id==='listeria'?selection.listeria===true:selection.resistance===true&&!individualSnc);
   if(extra.length&&profile?.id!=='normon-meningitis')hold('*','La cobertura adicional exige confirmar la pauta de base compatible. Revisar alergias y riesgo.');
   const adjunct=selection.adjunct?adjunctFor(branchId,selection):undefined;
   if(selection.adjunct&&(!adjunct||selection.adjunct!==adjunct.id||!choice||choiceIssue(choice,sample)||
@@ -356,7 +363,8 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const steps:Branch['steps']=[...branch.steps];
   if(safety&&profile?.id!==safety.regimen)steps.push([safety.title,safety.detail,safety.source]);
   const sourceIds=[...new Set([source,...steps.map(step=>step[2]??source),citation,
-    ...selectedProfiles.flatMap(p=>p.extra?[p.source,p.extra]:[p.source]),...(product?.source?[product.source]:[])])];
+    ...selectedProfiles.flatMap(p=>p.extra?[p.source,p.extra]:[p.source]),...(product?.source?[product.source]:[]),
+    ...(snc?.line?.sources??[])])];
   if(sourceIds.some(s=>!doc.sources.some(ref=>ref.id===s&&ref.url.startsWith('https://'))))
     hold('*','Falta una fuente verificable para esta rama.');
   for(const check of [scope,...branch.checks]){
@@ -372,10 +380,15 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   }
   const actions:PlanAction[]=steps.map(([title,detail,ref,betaLactamReview,vancomycinBase],i)=>({
     id:id+'-'+i,title,status:'CONDICIONAL',source:ref??source,
-    detail:vancomycinBase&&vancomycinIssue?vancomycinBase+' '+vancomycinIssue:
+    detail:vancomycinBase&&(vancomycinIssue||severe||individualSnc)?vancomycinBase+(vancomycinIssue?' '+vancomycinIssue:''):
       reconcileBetaLactam&&betaLactamReview?betaLactamReview:detail,
   }));
   const lines:Array<PlanSnapshot['lines'][number]>=[];
+  for(const issue of snc?.issues??[])hold('guide-snc-b-first-dose',issue);
+  if(severe){
+    actions.push({id:id+'-snc-b-allergy-note',title:'Valoración especializada · meningitis comunitaria',
+      status:'CONDICIONAL',detail:sncBAllergyNote,source:'cns-infection'});
+  }
   const initial=match?.receipt?[match.receipt,branch.initial]:[branch.initial];
   initial.push('Criterios de selección confirmados por el revisor en simulación · '+branch.checks.join(' '));
   if(selection.option&&!choice)hold('option','Revisar la alternativa. No corresponde a esta rama.');
@@ -396,6 +409,11 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     actions.push({id:id+'-profile-'+p.id,title:'Propuesta parcial · '+p.label,status:'CONDICIONAL',
       source:p.source,...(!line&&p.extra?{extraSource:p.extra}:{}),detail:p.detail+(p===profile&&contextual?'\n'+moderateCheck:'')+(p.product?'\n'+peripheral?.detail:'')+'\nCriterio confirmado en simulación · '+p.check});
     if(line)lines.push({...line,id:'guide-profile-'+p.id,sources:refs});
+  }
+  // Only project the additional dose alongside the reviewed base line.
+  if(snc?.line){
+    if(lines.some(line=>line.id==='guide-profile-normon-meningitis'))lines.push(snc.line);
+    else hold('*','Falta la cobertura antibiótica de base.');
   }
   if(focus){
     if(selection.focusConfirmed!==true)hold('focus','Confirmar localización y viabilidad del control del foco.');
@@ -418,6 +436,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     considered.push(alternative.label+' — '+reason);
   }
   const scopeNote=lines.length?'':' Sin líneas farmacológicas individualizadas. Las menciones de fármacos no constituyen órdenes.';
+
   const warnings=[branch.warning,'Alcance parcial · '+pendingScope[key]+scopeNote];
   if(branchId==='hypo-iv'&&!product)warnings.push('Sin presentación de KCl seleccionada. La revisión de la rama no confirma producto, dosis ni velocidad.');
   if(product&&!peripheral)warnings.push('Presentación revisada sin pauta periférica individualizada. Los límites de la ficha no son una prescripción.');

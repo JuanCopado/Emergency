@@ -1,3 +1,4 @@
+import {sncBProducts} from './sncB';
 import {cnsComparison,oralContinuation,additionalCoverage,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {RegimenDetails} from './RegimenDetails';
 import {kclProducts} from './kclReview';
@@ -90,7 +91,7 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
     {id==='cns-infection'&&<aside className="border-s-4 border-warn ps-2" data-cns-comparison>
       <strong>Contraste de fuentes · solo consulta, sin transferencia al episodio</strong>
       <p>{cnsComparison.ampicillin} {cite('e1baa425d5e771')}</p>
-      <p>{cnsComparison.vancomycin} <a className="underline" href="https://cima.aemps.es/cima/dochtml/ft/85651/FT_85651.html">AEMPS 85651 §§4.1–4.2</a></p>
+      <p>{cnsComparison.vancomycin} {Object.values(sncBProducts).map(p=><span key={p.source}> {cite(p.source)}</span>)}</p>
     </aside>}
     <GuideIndex id={id}/>
     <h3 className="font-bold">Alternativas por contexto · solo consulta</h3>

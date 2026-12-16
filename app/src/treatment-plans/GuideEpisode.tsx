@@ -1,4 +1,5 @@
 import {vancomycinReviewIssue,trandateChecks,trandateIssue,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {SncBControls} from './SncBControls';
 import {RegimenDetails} from './RegimenDetails';
 import {guideLabels} from './guideLabels';
 import {peripheralFields,braunContraindications,checkKclReview,kclProducts} from './kclReview';
@@ -65,6 +66,9 @@ export default function GuideEpisode({id,episode,onExit}:Props){
   </div>;
 }
 
+const clearFirstDose={vanRequest:false,vanConfirmed:false,vanNoAminoglycoside:false,vanPhase:'',vanMgKg:'',
+  vanProduct:'',vanDiluent:'',vanPregnancyExcluded:false,vanRenalStable:false};
+
 function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}){
   const {draft}=useClinicalNoteDraft();
   const doc=guideReference(id);
@@ -101,6 +105,10 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
     trandateAirway:String(fields.trandateAirway??''),trandateCardiac:String(fields.trandateCardiac??''),
     ampBase:String(fields.ampBase??''),ampCount:String(fields.ampCount??''),ampDaily:String(fields.ampDaily??''),
     moderate:fields.moderate===true,listeria:fields.listeria===true,resistance:fields.resistance===true,
+    vanRequest:fields.vanRequest===true,vanProduct:String(fields.vanProduct??''),vanPhase:String(fields.vanPhase??''),
+    vanMgKg:String(fields.vanMgKg??''),vanDiluent:String(fields.vanDiluent??''),vanPregnancyExcluded:fields.vanPregnancyExcluded===true,
+    vanRenalStable:fields.vanRenalStable===true,vanNoAminoglycoside:fields.vanNoAminoglycoside===true,
+    vanSevereAllergy:String(fields.vanSevereAllergy??''),vanConfirmed:fields.vanConfirmed===true,
     kDiluent:String(fields.kDiluent??''),kVolume:String(fields.kVolume??''),kAmount:String(fields.kAmount??''),kConcentration:String(fields.kConcentration??''),
     kRate:String(fields.kRate??''),kDaily:String(fields.kDaily??''),adjunct:String(fields.adjunct??''),regimen:String(fields.regimen??''),reviewedRegimen:String(fields.reviewedRegimen??''),prophylaxis:fields.prophylaxis===true,
     braunReview:String(fields.braunReview??''),kclReviewedProduct:String(fields.kclReviewedProduct??''),kclDiuresis:String(fields.kclDiuresis??''),
@@ -266,7 +274,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
         <legend>Modalidad prevista · simulación sin prescripción</legend>
         <label>Producto, fase o técnica
           <select className="input" value={selection.regimen}
-            onChange={e=>write({...fields,regimen:e.target.value,trandateAirway:'',trandateCardiac:'',kDiluent:'',kVolume:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,reviewedRegimen:'',adjunct:'',kAmount:'',kConcentration:'',kRate:'',kDaily:'',safety:false})}>
+            onChange={e=>write({...fields,...clearFirstDose,regimen:e.target.value,trandateAirway:'',trandateCardiac:'',kDiluent:'',kVolume:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,reviewedRegimen:'',adjunct:'',kAmount:'',kConcentration:'',kRate:'',kDaily:'',safety:false})}>
             <option value="">Sin modalidad adicional</option>
             {profiles.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}
           </select>
@@ -290,7 +298,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
           </label>)}
           <label className="block"><input type="checkbox" checked={selection.reviewedRegimen===profile.id}
             disabled={!!profile.trandate&&!!trandateIssue(selection,episode.allergies)||id==='tension-pneumothorax'&&!!pleuralIssue(selected?.id??'',selection)||!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
-            onChange={e=>write({...fields,reviewedRegimen:e.target.checked?profile.id:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,adjunct:'',safety:false})}/> {profile.check}</label>
+            onChange={e=>write({...fields,...clearFirstDose,reviewedRegimen:e.target.checked?profile.id:'',moderate:false,ampBase:'',ampDaily:'',ampCount:'',listeria:false,resistance:false,adjunct:'',safety:false})}/> {profile.check}</label>
         </>}
       </fieldset>}
       {profile?.id.startsWith('shift-')&&isModerate(sample)&&<label className="block">
@@ -310,8 +318,17 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
           <p aria-live="polite">{ampIssue}</p>
         </>}
         {p.id==='resistance'&&vancomycinIssue&&<p role="alert">{vancomycinIssue}</p>}
-        <label><input type="checkbox" disabled={!selection.reviewedRegimen||(p.id==='listeria'?!!ampIssue:!!vancomycinIssue)} checked={fields[p.id]===true}
-          onChange={e=>write({...fields,[p.id]:e.target.checked,safety:false})}/> {p.check}</label>
+        <label><input type="checkbox" disabled={!selection.reviewedRegimen||(p.id==='listeria'?!!ampIssue:!!vancomycinIssue||selection.vanSevereAllergy==='yes')} checked={fields[p.id]===true}
+          onChange={e=>write({...fields,[p.id]:e.target.checked,safety:false,
+            ...(p.id==='resistance'?clearFirstDose:{})})}/> {p.check}</label>
+        {p.id==='resistance'&&<SncBControls selection={selection}
+          baseReviewed={selection.resistance&&!!selection.reviewedRegimen&&!vancomycinIssue}
+          edit={(field,value)=>write({...fields,vanConfirmed:false,safety:false,
+            ...(field==='vanPhase'?{vanMgKg:''}:{}),
+            ...(field==='vanProduct'?{vanNoAminoglycoside:false}:{}),
+            ...(field==='vanRequest'?clearFirstDose:{}),
+            ...(field==='vanSevereAllergy'?{...clearFirstDose,...(value==='yes'?{resistance:false}:{})}:{}),
+            [field]:value})}/>}
       </fieldset>)}
       {adjunct&&<fieldset className="space-y-2 rounded-xl border p-3" data-adjunct>
         <legend>{adjunct.label}</legend>
