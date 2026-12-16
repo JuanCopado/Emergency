@@ -997,10 +997,10 @@
           "base": "8fc3bea83fc76fdc39a5857f4fbefafec8250fef",
           "matrix": "https://drive.google.com/file/d/1DCmszZHqphxy34c6pgJGacpj3gxUMuYG/view",
           "translation_coverage": "https://drive.google.com/file/d/1pox7A9-N0SbcKQwnzo9fc1W64A7_W0ua/view",
-          "evaluation_receipt": "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7757106816",
-          "evaluated_sha": "3cbe15e335ebd1f764de1f94fe8a63e4d7bcb975",
-          "evaluated_tree": "e1b72cb0d0ea9a6e6b1130efa0f773bb7e997b2a",
-          "observed": "CI 33/33 del antecedente. Claude v35 confirma el delta de 33 borradores, EQ-1/EQ-2 y LD-4. O-2 reproducido en 14 idiomas. El estado de las etiquetas documentales distingue mantenimiento de interfaz y borrador, sin acreditar equivalencia clínica. Seis PARCIAL, 18 anteriores y 56 vigencias sin cambios. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.",
+          "evaluation_receipt": "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7757985219",
+          "evaluated_sha": "0fa34e9f7dd466c162f5b5d92d63283a267c919b",
+          "evaluated_tree": "c3215c049be0bf142b39c6197c79e57021e814e9",
+          "observed": "Claude v36 confirma O-2 y C-1 en el antecedente, CI 35/35. I-1 añade 20 borradores revisados por IA, con 72/78 combinaciones no EN. Se conserva HDA ES y potasio íntegro por K-1 y K-2. Alta por identificador estable en 14 idiomas, sin autorización de uso clínico. Seis PARCIAL, 18 anteriores y 56 vigencias sin cambios. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.",
           "runtime_allowed": false
         },
         "completed_modules": [],
@@ -1042,7 +1042,7 @@
         ]
       },
       "receipt": null,
-      "next_action": "Auditar O-2 y C-1 (7757410726, canon EN y borrador ES HDA). Esperar revisión de Gemini H/T/S/LJ-1 y potasio, cotejos nativos y Word árabe. Sin promoción clínica.",
+      "next_action": "Auditar I-1 y los documentos de alta (7757798232). Pendientes HTA ru, SNC zh/de/ru/ko/id, revisión clínica nativa y Word árabe. Sin promoción clínica.",
       "limitations": [
         "Integración técnica P21 acreditada por Work. Ningún plan nuevo acreditado como completo.",
         "No autoriza fusión en ramas protegidas, despliegue ni uso con pacientes reales.",

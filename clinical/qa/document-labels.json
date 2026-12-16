@@ -25,6 +25,13 @@
       "monitoring": "La vigilancia y las precauciones son las indicadas en el conjunto reproducido; no se añaden instrucciones.",
       "reassessment": "La reevaluación y el seguimiento constan en el conjunto reproducido; no se infiere alta.",
       "disposition": "Se conserva el destino y los límites descritos en el conjunto. El plan del episodio no se convierte en tratamiento domiciliario."
+    },
+    "discharge": {
+      "report": "Informe de alta",
+      "instructions": "Instrucciones para el paciente",
+      "treatment": "Tratamiento al alta",
+      "follow_up": "Seguimiento",
+      "warning_signs": "Signos de alarma"
     }
   },
   "en": {
@@ -53,6 +60,13 @@
       "monitoring": "See the reproduced plan for monitoring and precautions. No instructions are added.",
       "reassessment": "The reproduced plan describes reassessment and follow-up. Discharge is not implied.",
       "disposition": "The stated disposition and limits are preserved. The episode plan does not become a home treatment regimen."
+    },
+    "discharge": {
+      "report": "Discharge report",
+      "instructions": "Patient instructions",
+      "treatment": "Discharge treatment",
+      "follow_up": "Follow-up",
+      "warning_signs": "Warning signs"
     }
   },
   "pt": {
@@ -81,6 +95,13 @@
       "monitoring": "A vigilância e as precauções constam do plano reproduzido. Não se acrescentam instruções.",
       "reassessment": "A reavaliação e o seguimento constam do plano reproduzido. Não se presume alta.",
       "disposition": "Mantêm-se o destino e os limites indicados. O plano do episódio não se converte em tratamento domiciliário."
+    },
+    "discharge": {
+      "report": "Relatório de alta",
+      "instructions": "Instruções para o doente",
+      "treatment": "Tratamento na alta",
+      "follow_up": "Seguimento",
+      "warning_signs": "Sinais de alarme"
     }
   },
   "zh": {
@@ -109,6 +130,13 @@
       "monitoring": "监测和注意事项见所列方案。未添加指示。",
       "reassessment": "复评和随访见所列方案。不表示可以出院。",
       "disposition": "保留所述去向和限制。本次就诊的方案不会转为居家治疗方案。"
+    },
+    "discharge": {
+      "report": "出院报告",
+      "instructions": "患者出院须知",
+      "treatment": "出院治疗方案",
+      "follow_up": "随访计划",
+      "warning_signs": "警示症状"
     }
   },
   "fr": {
@@ -148,6 +176,13 @@
       "monitoring": "Surveillance et précautions selon le plan reproduit. Aucune consigne ajoutée.",
       "reassessment": "Réévaluation et suivi selon le plan reproduit. Aucune sortie présumée.",
       "disposition": "Les orientations et limites indiquées sont conservées. Le plan de cet épisode ne devient pas un traitement à domicile."
+    },
+    "discharge": {
+      "report": "Compte rendu de sortie",
+      "instructions": "Instructions au patient",
+      "treatment": "Traitement à la sortie",
+      "follow_up": "Suivi",
+      "warning_signs": "Signes d’alerte"
     }
   },
   "de": {
@@ -187,6 +222,13 @@
       "monitoring": "Überwachung und Vorsichtsmaßnahmen gemäß dem wiedergegebenen Plan. Keine zusätzlichen Anweisungen.",
       "reassessment": "Neubewertung und Nachsorge gemäß dem wiedergegebenen Plan. Eine Entlassung wird nicht vorausgesetzt.",
       "disposition": "Weiterbehandlung und Grenzen bleiben wie angegeben. Der Plan dieser Episode wird nicht zur häuslichen Therapie."
+    },
+    "discharge": {
+      "report": "Entlassungsbericht",
+      "instructions": "Hinweise für Patienten",
+      "treatment": "Behandlung bei Entlassung",
+      "follow_up": "Nachsorge",
+      "warning_signs": "Warnzeichen"
     }
   },
   "it": {
@@ -226,6 +268,13 @@
       "monitoring": "Monitoraggio e precauzioni come nel piano riportato. Nessuna istruzione aggiunta.",
       "reassessment": "Rivalutazione e follow-up come nel piano riportato. Non si presume la dimissione.",
       "disposition": "Si mantengono destinazione e limiti indicati. Il piano dell’episodio non diventa una terapia domiciliare."
+    },
+    "discharge": {
+      "report": "Relazione di dimissione",
+      "instructions": "Istruzioni per il paziente",
+      "treatment": "Terapia alla dimissione",
+      "follow_up": "Controlli successivi",
+      "warning_signs": "Segnali di allarme"
     }
   },
   "ru": {
@@ -265,6 +314,13 @@
       "monitoring": "Наблюдение и меры предосторожности указаны в приведённом плане. Дополнительных инструкций нет.",
       "reassessment": "Повторная оценка и последующее наблюдение приведены в плане. Выписка не подразумевается.",
       "disposition": "Сохранены указанные условия дальнейшей помощи и ограничения. План эпизода не становится схемой лечения на дому."
+    },
+    "discharge": {
+      "report": "Выписной эпикриз",
+      "instructions": "Инструкции для пациента",
+      "treatment": "Лечение при выписке",
+      "follow_up": "Последующее наблюдение",
+      "warning_signs": "Тревожные признаки"
     }
   },
   "ja": {
@@ -304,6 +360,13 @@
       "monitoring": "監視と注意事項は記載した計画のとおりです。追加の指示はありません。",
       "reassessment": "再評価とフォローアップは記載した計画のとおりです。退院を意味しません。",
       "disposition": "記載された移行先と制限を保持します。今回の計画は在宅治療の指示にはなりません。"
+    },
+    "discharge": {
+      "report": "退院時報告書",
+      "instructions": "患者への説明",
+      "treatment": "退院時の治療",
+      "follow_up": "経過観察",
+      "warning_signs": "警告症状"
     }
   },
   "ko": {
@@ -343,6 +406,13 @@
       "monitoring": "모니터링과 주의 사항은 수록된 계획에 따릅니다. 추가 지시는 없습니다.",
       "reassessment": "재평가 및 추적 관찰은 수록된 계획에 따릅니다. 퇴원을 의미하지 않습니다.",
       "disposition": "명시된 진료 장소와 제한을 유지합니다. 이번 진료 계획이 가정 치료 지시로 전환되지 않습니다."
+    },
+    "discharge": {
+      "report": "퇴원 보고서",
+      "instructions": "환자 안내 사항",
+      "treatment": "퇴원 시 치료",
+      "follow_up": "추적 관찰",
+      "warning_signs": "경고 징후"
     }
   },
   "hi": {
@@ -382,6 +452,13 @@
       "monitoring": "निगरानी और सावधानियाँ दी गई योजना के अनुसार हैं। कोई अतिरिक्त निर्देश नहीं हैं।",
       "reassessment": "पुनर्मूल्यांकन और अनुवर्ती देखभाल योजना में दर्ज हैं। डिस्चार्ज नहीं माना जाता।",
       "disposition": "दर्शाए गए देखभाल स्थल और सीमाएँ बनी रहती हैं। इस प्रकरण की योजना घरेलू उपचार नहीं बनती।"
+    },
+    "discharge": {
+      "report": "डिस्चार्ज रिपोर्ट",
+      "instructions": "रोगी के लिए निर्देश",
+      "treatment": "डिस्चार्ज के समय उपचार",
+      "follow_up": "अनुवर्ती देखभाल",
+      "warning_signs": "चेतावनी के संकेत"
     }
   },
   "tr": {
@@ -421,6 +498,13 @@
       "monitoring": "İzlem ve önlemler belirtilen plandadır. Ek talimat yoktur.",
       "reassessment": "Yeniden değerlendirme ve takip planda belirtilmiştir. Taburculuk varsayılmaz.",
       "disposition": "Belirtilen yönlendirme ve sınırlar korunur. Bu başvurunun planı ev tedavisine dönüşmez."
+    },
+    "discharge": {
+      "report": "Taburculuk raporu",
+      "instructions": "Hasta talimatları",
+      "treatment": "Taburculuk tedavisi",
+      "follow_up": "Takip",
+      "warning_signs": "Uyarı işaretleri"
     }
   },
   "id": {
@@ -460,6 +544,13 @@
       "monitoring": "Pemantauan dan tindakan pencegahan sesuai rencana yang ditampilkan. Tidak ada instruksi tambahan.",
       "reassessment": "Penilaian ulang dan tindak lanjut tercantum dalam rencana. Kepulangan tidak diasumsikan.",
       "disposition": "Tujuan dan batasan yang dinyatakan tetap berlaku. Rencana episode ini tidak menjadi terapi di rumah."
+    },
+    "discharge": {
+      "report": "Laporan kepulangan",
+      "instructions": "Petunjuk untuk pasien",
+      "treatment": "Pengobatan saat pulang",
+      "follow_up": "Tindak lanjut",
+      "warning_signs": "Tanda bahaya"
     }
   },
   "ar": {
@@ -499,6 +590,13 @@
       "monitoring": "المراقبة والاحتياطات واردة في الخطة المعروضة. لا توجد تعليمات إضافية.",
       "reassessment": "إعادة التقييم والمتابعة واردتان في الخطة المعروضة. لا يُفترض خروج المريض.",
       "disposition": "تُحفظ وجهة الرعاية والحدود المذكورة. لا تتحول خطة الحالة إلى علاج منزلي."
+    },
+    "discharge": {
+      "report": "تقرير الخروج",
+      "instructions": "تعليمات للمريض",
+      "treatment": "العلاج عند الخروج",
+      "follow_up": "المتابعة",
+      "warning_signs": "علامات الخطر"
     }
   }
 }

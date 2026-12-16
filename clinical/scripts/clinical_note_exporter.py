@@ -297,8 +297,21 @@ def _report_lines(reports, language, trace=None, section=None):
 
 DISCHARGE_DOCUMENTS = ("full", "professional", "patient")
 PROFESSIONAL_REPORT_PDF = "professional-report"
-PATIENT_INSTRUCTIONS_TITLE = "Instrucciones para el paciente"
-PATIENT_DOCUMENT_TITLES = (PATIENT_INSTRUCTIONS_TITLE, "Tratamiento al alta", "Seguimiento", "Signos de alarma")
+DISCHARGE_FIELDS = ("report", "instructions", "treatment", "follow_up", "warning_signs")
+
+
+def _discharge_sections(note, document, labels):
+    values = note.get("discharge") or {}
+    fields = DISCHARGE_FIELDS
+    if document == "patient":
+        if not values.get("instructions", "").strip():
+            raise ValueError("patient document requires physician-authored instructions")
+        fields = tuple(key for key in fields if key != "report")
+    elif document == "professional":
+        fields = tuple(key for key in fields if key != "instructions")
+    return [(labels[key], [values[key]]) for key in fields if values.get(key, "").strip()]
+
+
 _TRANSFER_COURSE_HEADERS = {"Evolución", "Evolução", "Course", "病程"}
 _TRANSFER_HEADER = re.compile(r"^(Plan|Plano|计划|Evolución|Evolução|Course|病程):[ \t]*\r?$", re.MULTILINE)
 
@@ -576,7 +589,7 @@ def _complementary_test_sections(tests, X, language):
     return sections
 
 
-def _assessment_and_discharge_sections(note, L):
+def _assessment_and_discharge_sections(note, L, discharge_sections):
     a = note["assessment"]
     sections = []
     if a.get("active_problems"):
@@ -600,17 +613,7 @@ def _assessment_and_discharge_sections(note, L):
     disposition = [] if note.get("therapeutic_plan") else _suggestion_lines(a.get("disposition")) + _suggestion_lines(a.get("reassessment"))
     if disposition:
         sections.append((L["disposition"], disposition))
-    discharge = note.get("discharge")
-    if discharge:
-        for key, title in (
-            ("report", "Informe de alta"),
-            ("instructions", "Instrucciones para el paciente"),
-            ("treatment", "Tratamiento al alta"),
-            ("follow_up", "Seguimiento"),
-            ("warning_signs", "Signos de alarma"),
-        ):
-            if discharge[key].strip():
-                sections.append((title, [discharge[key]]))
+    sections.extend(discharge_sections)
     if a.get("contradictions_to_clarify"):
         sections.append((L["clarify"], [f"- {x}" for x in a["contradictions_to_clarify"]]))
     if a.get("limitations"):
@@ -653,7 +656,9 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
     sections.extend(_history_and_timeline_sections(note, L, X, document, plan_course_transfer))
     sections.extend(_exam_sections(note["exam"], L, X, language))
     sections.extend(_complementary_test_sections(note["complementary_tests"], X, language))
-    sections.extend(_assessment_and_discharge_sections(note, L))
+    code = {"es-ES": "es", "pt-PT": "pt"}.get(language, language)
+    discharge = _discharge_sections(note, document, DOCUMENT_COPY[code]["discharge"])
+    sections.extend(_assessment_and_discharge_sections(note, L, discharge))
     # F2: canonical references resolved and rendered by the server from structured identifiers, after the privacy scan.
     references = reference_section(note)
     if references:
@@ -661,17 +666,8 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
     sections.append(_validation_section(note))
 
     sections = [(heading, [p for p in paragraphs if p]) for heading, paragraphs in sections if heading and (paragraphs or heading == L["title"])]
-    if document == "professional":
-        return [(heading, lines) for heading, lines in sections if heading != PATIENT_INSTRUCTIONS_TITLE]
     if document == "patient":
-        selected = [(heading, lines) for heading, lines in sections if heading in PATIENT_DOCUMENT_TITLES]
-        if not any(heading == PATIENT_INSTRUCTIONS_TITLE for heading, _ in selected):
-            raise ValueError("patient document requires physician-authored instructions")
-        patient_title = {"es": "Documento para el paciente", "pt": "Documento para o doente", "en": "Patient document", "zh": "患者文件"}[
-            language if language in {"en", "zh"} else ("es" if es else "pt")]
-        if language in DRAFT_LANGUAGES:
-            patient_title = DOCUMENT_COPY[language]["patient"]
-        return [(patient_title, [simulation_banner(language)])] + selected
+        return [(DOCUMENT_COPY[code]["patient"], [simulation_banner(language)])] + discharge
     return sections
 
 

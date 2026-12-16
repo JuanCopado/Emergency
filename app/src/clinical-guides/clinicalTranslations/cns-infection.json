@@ -163,6 +163,166 @@
      "text": "WHO 2025 (C.4; güçlü öneri, çok düşük kesinlik): herhangi bir nedene bağlı akut menenjitli çocuk ve erişkinlerde taburculuk öncesi resmi odyolojik tarama düzenleyin; bu mümkün değilse taburculuktan sonraki 4 hafta içinde yapılmasını sağlayın ve kişi kurumdan ayrılmadan önce takip randevusu bilgilerini (yer ve zaman) verin. İşitme kaybı saptanırsa işitme rehabilitasyonu veya koklear implant değerlendirmesi için acilen yönlendirin; taburculuk öncesi taraması normal olan kişiye ikinci bir resmi tarama yapılmalıdır. Bu, geçerli odyoloji yolu üzerinden düzenlenen bir taburculuk ve takip adımıdır; akut değerlendirme veya tedaviyi geciktirmemelidir."
     }
    ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c1971022",
+     "text": "Traiter toute suspicion de méningite bactérienne ou d'encéphalite comme une urgence vitale temps-dépendante ; prélever rapidement des hémocultures, mais ne jamais laisser les cultures, la ponction lombaire ou la TDM retarder le traitement antimicrobien empirique lorsqu'un délai serait dangereux."
+    },
+    {
+     "source": "41a34712",
+     "text": "[OMS 2025](https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/) A.1, A.2.3, A.2.4 et B.2.1. Une antibiothérapie préalable peut réduire la rentabilité de la culture du LCR. Si la ponction lombaire est différée, réévaluer après stabilisation et la réaliser dès qu'elle est sûre, même après le début des antibiotiques. Inclure la PCR du LCR pour les agents pathogènes pertinents en complément de la culture et de l'antibiogramme, et non en remplacement."
+    },
+    {
+     "source": "ff15601a",
+     "text": "Déterminer la nécessité d'une imagerie avant la ponction lombaire à partir des contre-indications cliniques plutôt que de prescrire une TDM de façon systématique. Administrer la dexaméthasone avec ou juste avant la première dose d'antibiotique en cas de suspicion de méningite bactérienne lorsque le protocole applicable le recommande ; le bénéfice est moins certain une fois l'antibiothérapie déjà établie."
+    },
+    {
+     "source": "2fe3b3be",
+     "text": "En cas de suspicion de méningite bactérienne communautaire, vérifier les allergies avant de choisir le traitement. Éviter toutes les bêta-lactamines après une réaction mettant en jeu le pronostic vital à cette classe et demander en urgence une alternative spécialisée. Sinon, si le patient est éligible, débuter la ceftriaxone ou le céfotaxime IV. Les céphalosporines sont généralement utilisables en cas d'allergie non sévère à la pénicilline. Envisager d'ajouter la vancomycine IV lorsque la résistance du pneumocoque à la pénicilline ou aux céphalosporines de troisième génération est élevée (OMS 2025, B.2.2)."
+    },
+    {
+     "source": "77d37871",
+     "text": "OMS 2025 (B.2.2 ; recommandation forte, très faible certitude) : lorsqu'un facteur de risque de *Listeria monocytogenes* est présent (âge >60 ans, grossesse, traitement immunosuppresseur, transplantation d'organe, néoplasie, infection à VIH avancée, diabète sucré, insuffisance rénale terminale, cirrhose hépatique ou trouble lié à l'usage de l'alcool) et que les bêta-lactamines sont appropriées, ajouter l'ampicilline ou l'amoxicilline IV au schéma empirique initial, car les céphalosporines de troisième génération ne couvrent pas *Listeria*. Prendre la posologie dans le protocole applicable, concilier explicitement toute autre recommandation définissant différemment les groupes à risque et ne pas transformer le critère d'âge en sélection automatique. Si un facteur de risque de Listeria coexiste avec une allergie aux bêta-lactamines mettant en jeu le pronostic vital, obtenir l'alternative active contre Listeria auprès du protocole ou des maladies infectieuses ; ne pas l'inférer."
+    },
+    {
+     "source": "85e2b68f",
+     "text": "Ajouter rapidement l'aciclovir IV lorsqu'une encéphalite est plausible, avec adaptation rénale, hydratation et surveillance de la fonction rénale."
+    },
+    {
+     "source": "106d3260",
+     "text": "Utiliser l'âge, le statut immunitaire, la grossesse, la fonction rénale et les résistances locales pour sélectionner les doses. Appliquer les précautions d'isolement, prendre en charge les crises convulsives et le choc, et impliquer précocement la réanimation et les maladies infectieuses."
+    },
+    {
+     "source": "cf6709ab",
+     "text": "OMS 2025 (C.4 ; recommandation forte, très faible certitude) : chez l'enfant et l'adulte atteints de méningite aiguë quelle qu'en soit la cause, organiser un dépistage audiologique formel avant la sortie ; si cela n'est pas possible, dans les 4 semaines suivant la sortie, et remettre les détails du rendez-vous de suivi (lieu et heure) avant que la personne ne quitte l'établissement. Si une perte auditive est détectée, orienter en urgence vers une rééducation auditive ou une évaluation pour implant cochléaire ; une personne dont le dépistage avant sortie est normal doit bénéficier d'un deuxième dépistage formel. Il s'agit d'une étape d'orientation et de suivi organisée via la filière d'audiologie applicable ; elle ne doit pas retarder l'évaluation ni le traitement aigus."
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c1971022",
+     "text": "細菌性髄膜炎・脳炎の疑いは時間依存性の緊急事態として扱う。速やかに血液培養を採取するが、遅延が危険となる場合には培養、腰椎穿刺、CTによって経験的抗菌薬投与を遅らせてはならない。"
+    },
+    {
+     "source": "41a34712",
+     "text": "[WHO 2025](https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/) A.1、A.2.3、A.2.4およびB.2.1。先行する抗菌薬投与は髄液培養の検出率を低下させ得る。腰椎穿刺を延期した場合は安定化後に再評価し、抗菌薬開始後であっても安全になり次第速やかに実施する。関連病原体の髄液PCRは培養および感受性試験の代替ではなく併用として含める。"
+    },
+    {
+     "source": "ff15601a",
+     "text": "ルーチンにCTを施行するのではなく、臨床的禁忌に基づいて腰椎穿刺前の画像検査の要否を判断する。細菌性髄膜炎が疑われ適用プロトコルが推奨する場合、初回抗菌薬投与と同時または直前にデキサメタゾンを投与する。抗菌薬治療がすでに確立した後の有益性は不確実になる。"
+    },
+    {
+     "source": "2fe3b3be",
+     "text": "市中獲得性細菌性髄膜炎の疑いでは、治療選択前にアレルギー歴を確認する。β-ラクタム系薬に対する生命を脅かす反応の既往がある場合は同系統すべてを避け、専門医による代替薬を緊急に求める。該当せず適応があればセフトリアキソンまたはセフォタキシム静注を開始する。非重症ペニシリンアレルギーではセファロスポリン系は一般に使用可能である。肺炎球菌のペニシリンまたは第三世代セファロスポリン耐性が高い地域ではバンコマイシン静注の追加を検討する（WHO 2025、B.2.2）。"
+    },
+    {
+     "source": "77d37871",
+     "text": "WHO 2025（B.2.2；強い推奨、極めて低い確実性）：*Listeria monocytogenes*の危険因子（年齢>60歳、妊娠、免疫抑制療法、臓器移植、悪性腫瘍、進行HIV感染症、糖尿病、末期腎疾患、肝硬変、アルコール使用障害）のいずれかが存在し、β-ラクタム系が適切な場合、第三世代セファロスポリンは*Listeria*をカバーしないため、初期経験的レジメンにアンピシリンまたはアモキシシリン静注を追加する。用量は適用プロトコルに従い、リスク群の定義が異なる他ガイドラインとは明示的に整合を取り、年齢基準を自動選択にしてはならない。リステリア危険因子と生命を脅かすβ-ラクタムアレルギーが併存する場合は、プロトコルまたは感染症科からリステリア活性のある代替薬を取得し、独自に推測しない。"
+    },
+    {
+     "source": "85e2b68f",
+     "text": "脳炎が想定される場合は速やかにアシクロビル静注を追加し、腎機能調整、補液および腎機能モニタリングを行う。"
+    },
+    {
+     "source": "106d3260",
+     "text": "年齢、免疫状態、妊娠、腎機能および地域の耐性状況を用いて用量を選択する。隔離予防策を講じ、痙攣・ショックを管理し、集中治療および感染症科を早期に連携させる。"
+    },
+    {
+     "source": "cf6709ab",
+     "text": "WHO 2025（C.4；強い推奨、極めて低い確実性）：原因を問わず急性髄膜炎の小児および成人では、退院前に正式な聴覚スクリーニングを手配する。不可能な場合は退院後4週間以内に実施し、退院前にフォローアップ予約の詳細（場所と日時）を伝える。難聴が検出された場合は聴覚リハビリテーションまたは人工内耳評価へ緊急紹介する。退院前スクリーニングが正常であった患者は二回目の正式なスクリーニングを受けるべきである。これは適用される聴覚医療経路を通じて手配される転帰・フォローアップ手順であり、急性期の評価や治療を遅らせてはならない。"
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c1971022",
+     "text": "संदिग्ध बैक्टीरियल मेनिन्जाइटिस/एन्सेफलाइटिस का समय-संवेदनशील आपातकाल के रूप में उपचार करें; रक्त कल्चर शीघ्र लें, लेकिन जब देरी असुरक्षित हो तो कल्चर, लंबर पंक्चर या CT के कारण कभी भी एम्पिरिक एंटीमाइक्रोबियल्स में देरी न होने दें।"
+    },
+    {
+     "source": "41a34712",
+     "text": "[WHO 2025](https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/) A.1, A.2.3, A.2.4 और B.2.1। पूर्व एंटीबायोटिक्स CSF कल्चर की उपज को कम कर सकते हैं। यदि लंबर पंक्चर टाला गया है, तो स्थिरीकरण के बाद पुनर्मूल्यांकन करें और एंटीबायोटिक्स शुरू होने के बाद भी सुरक्षित होते ही इसे करें। कल्चर और संवेदनशीलता परीक्षण के विकल्प के बजाय उनके साथ प्रासंगिक रोगजनकों के लिए CSF PCR शामिल करें।"
+    },
+    {
+     "source": "ff15601a",
+     "text": "नियमित रूप से CT कराने के बजाय नैदानिक निषेधों के आधार पर तय करें कि LP से पहले इमेजिंग आवश्यक है या नहीं। जब बैक्टीरियल मेनिन्जाइटिस का संदेह हो और लागू प्रोटोकॉल इसकी सिफारिश करता हो, तो पहली एंटीबायोटिक खुराक के साथ या ठीक पहले डेक्सामेथासोन दें; एंटीबायोटिक्स पहले से स्थापित हो जाने पर लाभ कम निश्चित होता है।"
+    },
+    {
+     "source": "2fe3b3be",
+     "text": "संदिग्ध समुदाय-अर्जित बैक्टीरियल मेनिन्जाइटिस में उपचार चुनने से पहले एलर्जी की जांच करें। बीटा-लैक्टम वर्ग के प्रति जीवन-घातक प्रतिक्रिया के बाद सभी बीटा-लैक्टम से बचें और तत्काल विशेषज्ञ विकल्प प्राप्त करें। अन्यथा, पात्र होने पर IV सेफ्ट्रिएक्सोन या सेफोटैक्सिम शुरू करें। गैर-गंभीर पेनिसिलिन एलर्जी में सेफलोस्पोरिन आमतौर पर उपयोग किए जा सकते हैं। जहाँ पेनिसिलिन या तीसरी पीढ़ी के सेफलोस्पोरिन के प्रति न्यूमोकोकल प्रतिरोध अधिक हो, वहाँ IV वैनकोमाइसिन जोड़ने पर विचार करें (WHO 2025, B.2.2)।"
+    },
+    {
+     "source": "77d37871",
+     "text": "WHO 2025 (B.2.2; मजबूत सिफारिश, बहुत कम निश्चितता): जब *Listeria monocytogenes* का कोई भी जोखिम कारक मौजूद हो (आयु >60 वर्ष, गर्भावस्था, इम्यूनोसप्रेसिव थेरेपी, अंग प्रत्यारोपण, घातक ट्यूमर, उन्नत HIV रोग, डायबिटीज मेलिटस, अंतिम चरण का गुर्दा रोग, लिवर सिरोसिस या अल्कोहल उपयोग विकार) और बीटा-लैक्टम उपयुक्त हों, तो प्रारंभिक एम्पिरिक व्यवस्था में IV एम्पीसिलीन या एमोक्सिसिलिन जोड़ें, क्योंकि तीसरी पीढ़ी के सेफलोस्पोरिन *Listeria* को कवर नहीं करते हैं। खुराक लागू प्रोटोकॉल से लें, जोखिम समूहों को अलग तरह से परिभाषित करने वाले किसी अन्य दिशानिर्देश के साथ स्पष्ट सामंजस्य स्थापित करें और आयु मानदंड को स्वचालित चयन न बनाएं। यदि लिस्टीरिया जोखिम कारक के साथ जीवन-घातक बीटा-लैक्टम एलर्जी मौजूद हो, तो प्रोटोकॉल या संक्रामक रोग विशेषज्ञ से लिस्टीरिया-सक्रिय विकल्प प्राप्त करें; स्वयं अनुमान न लगाएं।"
+    },
+    {
+     "source": "85e2b68f",
+     "text": "जब एन्सेफलाइटिस संभावित हो, तो गुर्दे के समायोजन और जलयोजन/गुर्दे की निगरानी के साथ शीघ्र IV एसाइक्लोविर जोड़ें।"
+    },
+    {
+     "source": "106d3260",
+     "text": "खुराक चुनने के लिए आयु, प्रतिरक्षा स्थिति, गर्भावस्था, गुर्दे की कार्यप्रणाली और स्थानीय प्रतिरोध का उपयोग करें। आइसोलेशन सावधानियां लागू करें, दौरे/शॉक का प्रबंधन करें और क्रिटिकल केयर/संक्रामक रोग विशेषज्ञों को शीघ्र शामिल करें।"
+    },
+    {
+     "source": "cf6709ab",
+     "text": "WHO 2025 (C.4; मजबूत सिफारिश, बहुत कम निश्चितता): किसी भी कारण से तीव्र मेनिन्जाइटिस वाले बच्चों और वयस्कों में छुट्टी से पहले औपचारिक श्रवण जांच (ऑडियोलॉजिकल स्क्रीनिंग) की व्यवस्था करें; यदि वह संभव न हो, तो छुट्टी के 4 सप्ताह के भीतर कराएं और रोगी के सुविधा छोड़ने से पहले अनुवर्ती अपॉइंटमेंट का विवरण (स्थान और समय) दें। यदि श्रवण हानि पाई जाती है, तो श्रवण पुनर्वास या कॉक्लियर इम्प्लांट मूल्यांकन के लिए तत्काल रेफर करें; जिस व्यक्ति की छुट्टी-पूर्व जांच सामान्य हो उसकी दूसरी औपचारिक जांच होनी चाहिए। यह लागू ऑडियोलॉजी मार्ग के माध्यम से व्यवस्थित डिस्पोजिशन और फॉलो-अप चरण है; इससे तीव्र मूल्यांकन या उपचार में देरी नहीं होनी चाहिए।"
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c1971022",
+     "text": "تعامل مع الاشتباه بالتهاب السحايا الجرثومي أو التهاب الدماغ كحالة حرجة حساسة للوقت؛ اسحب مزارع الدم فوراً، ولكن لا تسمح أبداً للمزارع أو البزل القطني أو التصوير المقطعي بتأخير مضادات الميكروبات التجريبية عندما يكون التأخير غير آمن."
+    },
+    {
+     "source": "41a34712",
+     "text": "[WHO 2025](https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/) A.1 وA.2.3 وA.2.4 وB.2.1. قد تقلل المضادات الحيوية السابقة من مردود مزرعة السائل الدماغي الشوكي. إذا أُجِّل البزل القطني، أعد التقييم بعد الاستقرار وأجره فور أن يصبح آمناً حتى بعد بدء المضادات الحيوية. أدرج فحص PCR للسائل الدماغي الشوكي للعوامل الممرضة ذات الصلة إلى جانب المزرعة واختبار الحساسية، وليس بديلاً عنهما."
+    },
+    {
+     "source": "ff15601a",
+     "text": "حدد الحاجة إلى التصوير قبل البزل القطني استناداً إلى موانع الاستعمال السريرية بدلاً من طلب التصوير المقطعي بشكل روتيني. أعطِ الديكساميثازون مع الجرعة الأولى من المضاد الحيوي أو قبلها مباشرة عند الاشتباه بالتهاب السحايا الجرثومي وحين يوصي البروتوكول المعتمد بذلك؛ وتصبح الفائدة أقل يقيناً بمجرد ترسخ العلاج بالمضادات الحيوية."
+    },
+    {
+     "source": "2fe3b3be",
+     "text": "عند الاشتباه بالتهاب السحايا الجرثومي المكتسب من المجتمع، تحقق من الحساسية قبل اختيار العلاج. تجنب جميع مضادات بيتا-لاكتام بعد تفاعل مهدد للحياة تجاه هذه الفئة واطلب بديلاً تخصصياً عاجلاً. وبخلاف ذلك، وعند الأهلية، ابدأ بالسيفترياكسون أو السيفوتاكسيم الوريدي. يمكن استخدام السيفالوسبورينات عموماً في الحساسية غير الشديدة للبنسلين. فكر في إضافة الفانكومايسين الوريدي حيث تكون مقاومة المكورات الرئوية للبنسلين أو سيفالوسبورينات الجيل الثالث مرتفعة (WHO 2025، B.2.2)."
+    },
+    {
+     "source": "77d37871",
+     "text": "WHO 2025 (B.2.2؛ توصية قوية، يقين منخفض جداً): عند وجود أي عامل خطر لـ *Listeria monocytogenes* (العمر >60 عاماً، الحمل، العلاج المثبط للمناعة، زراعة الأعضاء، الأورام الخبيثة، مرض فيروس العوز المناعي البشري المتقدم، داء السكري، مرض الكلى في مراحله النهائية، تشمع الكبد أو اضطراب تعاطي الكحول) وكانت مضادات بيتا-لاكتام مناسبة، أضف الأمبيسيلين أو الأموكسيسيلين الوريدي إلى النظام التجريبي الأولي لأن سيفالوسبورينات الجيل الثالث لا تغطي *Listeria*. خذ الجرعة من البروتوكول المعتمد، ووائم صراحةً أي دليل إرشادي آخر يعرّف مجموعات الخطر بشكل مختلف، ولا تحوّل معيار العمر إلى اختيار تلقائي. إذا تزامن عامل خطر لليستيريا مع حساسية مهددة للحياة لمضادات بيتا-لاكتام، فاحصل على البديل الفعال ضد الليستيريا من البروتوكول أو قسم الأمراض المعدية؛ ولا تستنتجه بنفسك."
+    },
+    {
+     "source": "85e2b68f",
+     "text": "أضف الأسيكلوفير الوريدي فوراً عندما يكون التهاب الدماغ محتملاً، مع تعديل الجرعة الكلوي والإماهة ومراقبة وظائف الكلى."
+    },
+    {
+     "source": "106d3260",
+     "text": "استخدم العمر والحالة المناعية والحمل ووظائف الكلى وأنماط المقاومة المحلية لاختيار الجرعات. طبّق احتياطات العزل، وعالج الاختلاجات والصدمة، وأشرك العناية المركزة والأمراض المعدية مبكراً."
+    },
+    {
+     "source": "cf6709ab",
+     "text": "WHO 2025 (C.4؛ توصية قوية، يقين منخفض جداً): لدى الأطفال والبالغين المصابين بالتهاب سحايا حاد لأي سبب، رتّب فحصاً سمعياً رسمياً قبل التخريج؛ وإن تعذر ذلك، فخلال 4 أسابيع من التخريج، وقدّم تفاصيل موعد المتابعة (المكان والوقت) قبل مغادرة الشخص للمرفق. إذا اكتُشف فقدان سمع، حوّل بشكل عاجل للتأهيل السمعي أو تقييم زراعة القوقعة؛ وينبغي للشخص الذي يكون فحصه قبل التخريج طبيعياً أن يخضع لفحص رسمي ثانٍ. هذه خطوة توجيه ومتابعة تُنظَّم عبر مسار السمعيات المعتمد؛ ويجب ألا تؤخر التقييم أو العلاج الحاد."
+    }
+   ]
   }
  }
 }

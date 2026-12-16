@@ -2,6 +2,8 @@
 
 ## Ampliación de planes tras integración · 13/12/2026 · IMP-12
 
+**[PR267 · 0fa34e9f · v36](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7757985219) · 16/12/2026 UTC.** Claude v36 confirma O-2 y C-1 en el antecedente, CI 35/35. I-1 añade 20 borradores revisados por IA, con 72/78 combinaciones no EN. Se conserva HDA ES y potasio íntegro por K-1 y K-2. Alta por identificador estable en 14 idiomas, sin autorización de uso clínico. Seis PARCIAL, 18 anteriores y 56 vigencias sin cambios. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 **[PR267 · 3cbe15e3 · v35](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7757106816) · 15/12/2026.** CI 33/33 del antecedente. Claude v35 confirma el delta de 33 borradores, EQ-1/EQ-2 y LD-4. O-2 reproducido en 14 idiomas. [C-1](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7757410726) aplicado al bloque HDA 502706b8 EN/ES. El estado de las etiquetas documentales distingue mantenimiento de interfaz y borrador, sin acreditar equivalencia clínica. Seis PARCIAL, 18 anteriores y 56 vigencias sin cambios. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 **[PR267 · 38ec8813](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7756134089) · 15/12/2026.** [Claude v33 y v34](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7756506416). R12 y LD-1–3 con PASS focal v33. CI del antecedente 33/33. Gemini v2 y v34 en evaluación. 33 altas como borrador, 3 ajustes ES de 46 diferencias, EQ-1 conservado. LD-4 en verificación en 14 idiomas. Seis PARCIAL, 18 anteriores y 56 vigencias sin cambios. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.

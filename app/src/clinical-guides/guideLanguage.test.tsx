@@ -32,11 +32,13 @@ const PHASE2_K = ['potassium-emergencies', 'pediatric-electrolyte-emergencies'];
 const PHASE2 = [...P1, ...BATCH2];
 const PHASE2_LANGS = ['fr', 'de', 'it', 'ru', 'tr', 'id', 'ja', 'ko', 'hi', 'ar'];
 // PR267 v34. Keep affected locales out until their findings are resolved.
+const ALL_DRAFTS = LANGUAGES.map(({code})=>code).filter(code=>code!=='en');
 const IMP12_DRAFTS: Record<string, string[]> = {
-  'tension-pneumothorax': ['es', 'pt', 'zh', 'fr', 'de', 'it', 'ru', 'ko', 'hi', 'tr', 'id', 'ar'],
-  'cardiac-tamponade-pericardial-emergency': ['es', 'pt', 'zh', 'fr', 'de', 'it', 'ru', 'ja', 'ko', 'hi', 'tr', 'id', 'ar'],
-  'hypertensive-emergencies': ['es', 'pt', 'zh', 'fr', 'de', 'it', 'hi', 'tr', 'id'],
-  'cns-infection': ['es', 'pt', 'it', 'tr'],
+  'tension-pneumothorax': ALL_DRAFTS,
+  'cardiac-tamponade-pericardial-emergency': ALL_DRAFTS,
+  'upper-gi-bleeding': ALL_DRAFTS,
+  'hypertensive-emergencies': ['es', 'pt', 'zh', 'fr', 'de', 'it', 'ja', 'ko', 'hi', 'tr', 'id', 'ar'],
+  'cns-infection': ['es', 'pt', 'fr', 'it', 'ja', 'hi', 'tr', 'ar'],
 };
 const draftedFor = (id: string) => IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 
