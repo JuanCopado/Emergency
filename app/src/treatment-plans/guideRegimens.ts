@@ -190,12 +190,13 @@ export function regimens(branch:string,s?:Selection){
 export const moderateCheck='He confirmado K de 6,0 a menos de 6,5 mmol/L con toxicidad ECG e indicación contextual de redistribución según protocolo, tras ponderar el riesgo de hipoglucemia.';
 export const isModerate=(s?:Sample)=>numeric(s?.value)>=6&&numeric(s?.value)<6.5;
 export function vancomycinReviewIssue(allergies:string){
-  const text=allergies.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
+  const analysis=allergies.normalize('NFKC').replace(/\p{Cf}/gu,'');
+  const text=analysis.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
   // A drug/class mention requires reconciliation, not an inferred allergy or cross-reaction.
   // Match before removing combining marks (kana and Devanagari). A suffix or adjacent
   // text need not be separated by whitespace in these histories.
   const localized=/万古霉素|萬古黴素|[糖醣]肽|替考拉宁|替考拉寧|バンコマイシン|グリコペプチド|テイコプラニン|タゴシッド|반코마이신|글리코펩타이드|테이코플라닌|वैनकोमाइसिन|वैंकोमाइसिन|वैनकोमायसिन|ग्लाइकोपेप्टाइड|टेकोप्लानिन|ванкомицин|гликопептид|тейкопланин|таргоцид|فانكوميسين|فانكومايسين|تايكوبلانين|غليكوببتيد|الببتيدات السكرية/iu;
-  if(localized.test(allergies.normalize('NFKC'))||
+  if(localized.test(analysis)||
     /(?:^|[^\p{L}])(?:vanco(?:m[yi]cin[a-z]*)?|vankomisin[a-z]*|vankomycin|vancocin[a-z]*|(?:lipo)?gl(?:uco|ico|yco|iko|yko)pepti[dt][a-z]*|tei[ck]oplanin[a-z]*|targocid[a-z]*|(?:dalba|orita|tela)vancina?)(?!\p{L})/u.test(text))
     return 'Conciliar el antecedente de glucopéptidos antes de considerar vancomicina.';
   if(!text.trim()||text.split(/[\n;]/u).some(isAllergyStatusUncertainty))

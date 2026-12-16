@@ -1,5 +1,13 @@
 # IMP-12 · Evaluación de referencias en PR267
 
+## F-VAN-03d · controles de formato dentro de nombres · 16/12/2026
+
+[Claude v46](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7782022292) cierra F-VAN-03b y F-VAN-03c sobre 07e0cdd8, con 646 pruebas propias y comprobaciones de selección forzada. Reproduce seis entradas latinas con ZWSP o guion discrecional sin señal de conciliación. Se verificaron las seis antes de corregir. La normalización NFKC y eliminación de caracteres Cf se realiza ahora en el análisis común, antes de las expresiones latina y localizada. La historia original permanece íntegra; no se reescriben unidades ni documentos.
+
+661/661 pruebas guideCase/GuideEpisode, incluidos los seis antecedentes en ambas ramas, controles latinos con Cf y regresión de inserción de ocho controles de formato en cada posición interior de seis nombres latinos, chino y japonés. TypeScript y lint focal correctos. Chrome 159.0.8154.59: 252/252 comprobaciones nuevas (seis antecedentes y tres controles, dos ramas, 14 idiomas), con base conservada, bloqueo selectivo, original voluntario y dirección LTR/RTL. Sin errores JavaScript observados. No se atribuye esta ejecución a auditoría independiente.
+
+No cambian dosis, pautas, criterios clínicos, exportadores o vigencias. Se preservan los cierres documentales G acreditados, los 18 planes y los seis PARCIAL. La revisión independiente de este delta se solicita con su SHA exacto. SNC-B conserva pendiente su protocolo individual validado. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 ## F-VAN-03c · símbolos clínicos en texto latino · 16/12/2026
 
 [Claude v45](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7781661523) revisó el bundle de 0da7048b, confirmó 615/615 y la aplicación de la decisión F-VAN-03b, y reprodujo cuatro retenciones excesivas: β-lactámicos y los marcadores µg/μg dentro de texto latino. Se reprodujeron además βlactámicos sin guion, μL y μmol/L. El respaldo reconoce ahora esos símbolos en contexto latino sin confundirlos con escritura desconocida. La normalización es interna al análisis: no reescribe la historia, las unidades visibles ni ningún documento.
