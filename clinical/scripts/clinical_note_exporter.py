@@ -15,7 +15,7 @@ from functools import lru_cache, partial
 from datetime import datetime, timezone
 
 from clinical_note_support import validate_for_export
-from clinical_note_export_labels import export_label
+from clinical_note_export_labels import DOCUMENT_COPY, DRAFT_LANGUAGES, export_label
 
 LABELS = {
  "pt-PT":{
@@ -54,6 +54,9 @@ def _labels(note):
     translated.update({key: export_label(language, value) for key, value in (
         ("evidence_for", "a favor"), ("evidence_against", "contra"), ("missing", "falta discriminar"),
     )})
+    if language in DRAFT_LANGUAGES:
+        for key in ("title", "encounter", "pmh", "meds", "allergies", "hpi", "exam", "problems"):
+            translated[key] = DOCUMENT_COPY[language][key]
     return translated
 
 def _txt(value):
@@ -92,7 +95,7 @@ def _code_txt(language, value):
     entry = _CODE_TEXT.get(value) if isinstance(value, str) else None
     if not entry:
         return value
-    key = language if language in {"en", "zh"} else ("es" if str(language).lower().startswith("es") else "pt")
+    key = _lang_key(language)
     return entry[key]
 
 
@@ -134,6 +137,9 @@ def _suggestion_lines(items):
     return out
 
 def _lang_key(language):
+    # Only unlocalized legacy fragments use this key. The document itself keeps its language.
+    if language in DRAFT_LANGUAGES:
+        return "en"
     return language if language in {"en", "zh"} else ("es" if str(language).lower().startswith("es") else "pt")
 
 
@@ -363,6 +369,8 @@ _STATUS_TEXT = {
 
 
 def simulation_banner(language):
+    if language in DRAFT_LANGUAGES:
+        return DOCUMENT_COPY[language]["warning"] + " · " + RELEASE_STATUS
     return _SIMULATION_BANNER[_lang_key(language)]
 
 
@@ -395,7 +403,7 @@ def _encounter_context(encounter, language, report=False):
     else:
         age_text = "no documentada" if es else "não documentada"
 
-    if language in {"en", "zh"}:
+    if _lang_key(language) in {"en", "zh"}:
         if age.get("years") is not None:
             age_text = f"{age['years']} {export_label(language, 'anos')}"
         elif age.get("months") is not None:
@@ -411,7 +419,7 @@ def _encounter_context(encounter, language, report=False):
         f"Edad: {age_text}" if es else f"Idade: {age_text}",
         f"Sexo: {sex_text}",
     ]
-    if language in {"en", "zh"}:
+    if _lang_key(language) in {"en", "zh"}:
         context = [
             f"{export_label(language, 'ID pseudónimo do episódio')}: {encounter.get('encounter_id', '')}",
             f"{export_label(language, 'Idade')}: {age_text}",
@@ -661,6 +669,8 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
             raise ValueError("patient document requires physician-authored instructions")
         patient_title = {"es": "Documento para el paciente", "pt": "Documento para o doente", "en": "Patient document", "zh": "患者文件"}[
             language if language in {"en", "zh"} else ("es" if es else "pt")]
+        if language in DRAFT_LANGUAGES:
+            patient_title = DOCUMENT_COPY[language]["patient"]
         return [(patient_title, [simulation_banner(language)])] + selected
     return sections
 
@@ -699,6 +709,13 @@ def export_sections_docx(sections, out_path, running_header=None):
     def pxml(style,text,keep_next=False):
         keep='<w:keepNext/><w:keepLines/>' if keep_next else '<w:keepLines/>'
         runs = '<w:br/>'.join(f'<w:t xml:space="preserve">{_xml_escape(line)}</w:t>' for line in text.split('\n'))
+        if any(unicodedata.bidirectional(c) == "AL" for c in text):
+            # Let Word resolve neutral punctuation in context. Never reverse numbers or Latin units.
+            rtl = next((unicodedata.bidirectional(c) for c in text
+                        if unicodedata.bidirectional(c) in {"L", "R", "AL"}), "L") in {"AL", "R"}
+            if rtl:
+                keep += '<w:bidi/>'
+            runs = '<w:rPr><w:lang w:bidi="ar-SA"/></w:rPr>' + runs
         return f'<w:p><w:pPr><w:pStyle w:val="{style}"/>{keep}</w:pPr><w:r>{runs}</w:r></w:p>'
     def block_xml(style,text):
         # A01 (06/12/2026): a multi-line text keeps its paragraph structure; the lines of one block (no blank line
@@ -885,6 +902,10 @@ def _pdf_plain_markup(line, primary_glyphs, fallback):
     return _pdf_mixed_text(line, primary_glyphs, fallback) if fallback else html.escape(line)
 
 
+def _complex_line(line):
+    return bool(re.search(r"[\u0600-\u06ff\u0900-\u097f\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]", line))
+
+
 def _pdf_line_flowables(lines, markup, style, frame_height, language_key, group):
     """One Paragraph per non-empty line, a Spacer per blank line; consecutive lines form an A01 block when `group`."""
     from reportlab.platypus import Paragraph, Spacer
@@ -900,7 +921,11 @@ def _pdf_line_flowables(lines, markup, style, frame_height, language_key, group)
 
     for line in lines:
         if line:
-            block.append(Paragraph(markup(line), style))
+            if _complex_line(line):
+                from clinical_note_shaping import shaped_lines
+                block.extend(shaped_lines(line, style, _pdf_fonts))
+            else:
+                block.append(Paragraph(markup(line), style))
         else:
             flush()
             out.append(Spacer(1, style.leading))
@@ -946,6 +971,10 @@ def export_sections_pdf(sections, out_path, *, report_body=False, language=None,
             missing = sorted({ord(ch) for ch in text if ch not in "\n\r\t" and not glyphs.get(ord(ch))})
             fallback = None
             primary_glyphs = glyphs
+            if missing and _complex_line(text):
+                # Each complex line checks every input glyph in its own font run.
+                missing = sorted({ord(ch) for line in text.splitlines() if not _complex_line(line)
+                                  for ch in line if ch != "\t" and not glyphs.get(ord(ch))})
             if missing:
                 fallback = "EmergencyCJKBold" if kind in {"title", "heading"} else "EmergencyCJK"
                 glyphs = _pdf_fonts(cjk=True)[fallback].face.charToGlyph

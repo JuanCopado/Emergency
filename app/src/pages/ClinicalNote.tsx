@@ -4,7 +4,9 @@ import {episodePlanDocumentsCurrent} from '../treatment-plans/episodePlanDocumen
 import {useGuideExpiry} from '../treatment-plans/guideValidity';
 import {EpisodePlanExportNotice,EpisodePlanInNote,EpisodePlanDocumentsStatus} from '../treatment-plans/EpisodePlanConnection';
 import QuickPlan from './QuickPlan';
-import type { LangCode } from '../i18n';
+import { LANGUAGES } from '../i18n';
+import documentCopy from '../../../clinical/qa/document-labels.json';
+import { documentLanguage } from '../clinical-note/documentLanguage';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import ModalityEntry from '../clinical-note/ModalityEntry';
 import { r51PrototypeEnabled } from '../clinical-note/r51Prototype';
@@ -146,9 +148,6 @@ const numberOrNull=(value:string)=>{
   return parseFiniteDecimal(value);
 };
 
-const noteLanguages: Record<LangCode, ClinicalNotePayload['language']> = {
-  pt: 'pt-PT', es: 'es-ES', en: 'en', zh: 'zh',
-};
 type PreviewRequest = { revision: number; snapshot: string };
 // UX-PR220-01: wording of the collapsed classical note tools under the single episode history entry.
 const CLASSIC_ENTRY_COPY = {
@@ -177,7 +176,7 @@ function ClinicalNoteEditor(){
   const location = useLocation();
   const [outputLanguage,setOutputLanguage]=useNoteDraftField('outputLanguage');
  // Output language of the note is its own choice; by default it follows the interface language.
- const noteLanguage = outputLanguage!=='ui' ? outputLanguage : (noteLanguages[i18n.resolvedLanguage as LangCode] ?? 'en');
+ const noteLanguage = outputLanguage!=='ui' ? outputLanguage : documentLanguage(i18n.resolvedLanguage);
  const [tab,setTab]=useNoteDraftField('tab');
  const [advancedTextOpen,setAdvancedTextOpen]=useState(false);
  // UX-PR220-01: classical note tools start collapsed unless this episode already uses them.
@@ -1286,10 +1285,11 @@ function ClinicalNoteEditor(){
       <label className="mt-2 block text-sm font-semibold">{t('noteLanguage.label')}
         <select className="input mt-1 font-normal" data-testid="note-output-language" value={outputLanguage} onChange={event=>setOutputLanguage(event.target.value as typeof outputLanguage)}>
           <option value="ui">{t('noteLanguage.sameAsUi')}</option>
-          {(Object.values(noteLanguages) as ClinicalNotePayload['language'][]).map(code=><option key={code} value={code}>{t(`noteLanguage.names.${code}`)}</option>)}
+          {LANGUAGES.map(({code,label})=><option key={code} value={documentLanguage(code)}>{t(`noteLanguage.names.${documentLanguage(code)}`,{defaultValue:label})}</option>)}
         </select>
       </label>
       <p className="mt-1 text-xs text-muted">{t('noteLanguage.help')}</p>
+      {'draft' in documentCopy[noteLanguageKey] && <p lang={noteLanguageKey} dir="auto" data-translation-status="pending" className="text-warn">{documentCopy[noteLanguageKey].warning}</p>}
       <p className="mt-2 text-sm text-muted">{t('noteDraft.memoryOnly')}</p>
       <p className="mt-1 text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
       {tab==='text'&&encounterFields}

@@ -1,0 +1,24 @@
+{
+  "KR": {
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/NotoSansKR[wght].ttf",
+    "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+    "generator": "fonttools 4.68.0 static instances, wght 400/700, default width, recalcTimestamp=False, EmergencyKR names",
+    "files": {
+      "EmergencyKR-Bold.ttf": "e251cacff42fa721fd1a22fcc4a4c9ed0a702c1535e62019544034ba3a5da9c7",
+      "EmergencyKR-Regular.ttf": "5c63957db0de0f9ccc283e518cc077959786955cf97e7c6bed2bd979cd379da9",
+      "LICENSE-NotoSansKR.txt": "babcfe66c8a098b2fa279bc724a3a342f8124f77ce18941fbcc1bbb39823cded"
+    },
+    "upstream_license_sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+  },
+  "Devanagari": {
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansdevanagari/NotoSansDevanagari[wdth,wght].ttf",
+    "sha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e",
+    "generator": "fonttools 4.68.0 static instances, wght 400/700, default width, recalcTimestamp=False, EmergencyDevanagari names",
+    "files": {
+      "EmergencyDevanagari-Bold.ttf": "65f9ecca8566c226799787cd7b420451c23eb285bbcf7481e3177efb08d8be9c",
+      "EmergencyDevanagari-Regular.ttf": "c2ea6a2fef69921018c92920dff6437241f444a634142a14957a3a3116fcfab0",
+      "LICENSE-NotoSansDevanagari.txt": "2fc8248c8a907cb845b1317c824b975109e4e4a89bc917810575c1fd1d11861f"
+    },
+    "upstream_license_sha256": "a216f6f8d85c7228093e0ee5e258d9d377e6671f68acb4db1930b29583d0f331"
+  }
+}

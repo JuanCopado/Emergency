@@ -7,7 +7,7 @@ import {appendProposalCollections} from '../clinical-note/finalDocument';
 import {suggestTherapeuticPlan,validateTherapeuticPlan} from '../clinical-note/api';
 import {hasTherapeuticReceipt,therapyReviewSnapshot} from '../clinical-note/therapeuticReview';
 import {episodePlanFacts} from './episodePlanFacts';
-import {episodePlanDocumentsCurrent} from './episodePlanDocuments';
+import {episodePlanDocumentsCurrent,reportHeading} from './episodePlanDocuments';
 import {structuredAllergies} from '../clinical-note/allergyStatus';
 
 // Validate both inputs before replacing the report or looking up a cached receipt.
@@ -50,7 +50,7 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
     [notice,'Original: ES | Translation: pending | Target: '+target].filter(Boolean).join('\n');
   const documented=partial?origin+'\n'+review.text:review.text;
   const cleanPlan=[docs.parts.plan.base,documented].filter(Boolean).join('\n\n');
-  const cleanReport=[docs.parts.report.base,`${partial?'Propuesta parcial revisada':'Plan revisado'} del episodio (no acredita administración ni pauta domiciliaria):\n${documented}`].filter(Boolean).join('\n\n');
+  const cleanReport=[docs.parts.report.base,reportHeading(note.language,partial)+'\n'+documented].filter(Boolean).join('\n\n');
   const projected:ClinicalNotePayload={...note,
     encounter:{...note.encounter,age:{years:Number(patient.values.age),months:null}},
     history:{...note.history,chief_complaint:text('chief')||note.history.chief_complaint,present_illness:hpi||null,

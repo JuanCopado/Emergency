@@ -1,3 +1,4 @@
+import {documentLanguage} from '../clinical-note/documentLanguage';
 import {regimens} from './guideRegimens';
 import {languageNotice} from './partialLanguage';
 import {guideLabels} from './guideLabels';
@@ -150,7 +151,7 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
   checkLanguage();
   const note=structuredClone(rawNote) as ClinicalNotePayload;
   note.encounter.encounter_id=current.encounter;
-  note.language=code==='es'?'es-ES':code==='pt'?'pt-PT':code==='zh'?'zh':'en';
+  note.language=documentLanguage(code);
   note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
   note.evidence_refs=current.adultPlanReview!.evidenceRefs;
   Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
@@ -164,10 +165,7 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
     if(code!=='es'){
       expect(field).toContain('Target: '+target);
       expect(field).toContain(languageNotice[target]);
-      if(code!==target){
-        expect(field).not.toContain(languageNotice[code]);
-        expect(field).not.toContain('Target: '+code);
-      }
+      expect(target).toBe(code);
     }else expect(field).not.toContain('Translation: pending');
   }
   for(const field of [output.sections.medications,output.note.discharge!.report]){
@@ -685,7 +683,7 @@ describe('IMP-12 · circuito sintético',()=>{
     const output=project();
     for(const {code} of LANGUAGES){
       await act(async()=>{await i18n.changeLanguage(code);});
-      const language=code==='es'?'es-ES':code==='pt'?'pt-PT':code==='zh'?'zh':'en';
+      const language=documentLanguage(code);
       const translated=project(language);
       for(const text of [translated.sections.medications,translated.note.discharge!.report]){
         expect(text).toContain('lado izquierdo · sitio previsto Intercostal lateral · material previsto '+pleuralDevice(branch));

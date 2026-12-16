@@ -1,3 +1,6 @@
+import {LANGUAGES} from '../i18n';
+import {documentLanguage} from '../clinical-note/documentLanguage';
+import labels from '../../../clinical/qa/document-labels.json';
 import {afterEach,it,expect} from 'vitest';
 import {cleanup,fireEvent,render,screen} from '@testing-library/react';
 import {ClinicalNoteDraftProvider,useClinicalNoteDraft} from '../clinical-note/draft';
@@ -29,6 +32,11 @@ function Probe({editor=false}:{editor?:boolean}){
    return {...s,discharge:{...s.discharge,report:s.discharge.report+'\n'+copy}};
  })}>Paste {key}</button>)}
  <button onClick={()=>setDraft(s=>({...s,workspaceText:raw+'\nFin de la propuesta terapéutica revisada.'}))}>Unlinked</button>
+ <button onClick={()=>setDraft(s=>({...s,workspaceFinal:s.workspaceFinal+labels.ar.end}))}>Mixed paste</button>
+ <button onClick={()=>setDraft(s=>({...s,workspaceFinal:s.workspaceFinal.slice(0,s.workspaceFinal.lastIndexOf('\n'))}))}>Missing end</button>
+ <select aria-label="Language" onChange={e=>{const language=documentLanguage(e.target.value);setDraft(s=>({...s,language}));}}>
+  {LANGUAGES.map(({code})=><option key={code}>{code}</option>)}
+ </select>
  <button onClick={reset}>Reset</button>
  <output data-testid="state">{JSON.stringify({draft,current:episodePlanDocumentsCurrent(draft)})}</output>
  {editor&&<FreeTextWorkspace sharedSource current={{chief:draft.chief,hpi:draft.hpi,pmh:draft.pmh,allergies:draft.allergies,meds:draft.meds,exam:draft.exam,problems:draft.problems,plan:draft.plan}} onApply={()=>{}} onGoExport={()=>{}} hasIdentifier={()=>false}/>}
@@ -121,4 +129,24 @@ it('blocks final copy/download on a changed patient even when the original text 
  expect(screen.getByTestId('free-text-copy')).toBeEnabled();expect(screen.getByTestId('free-text-download')).toBeEnabled();
  click('Weight');expect(screen.getByTestId('free-text-copy')).toBeDisabled();expect(screen.getByTestId('free-text-download')).toBeDisabled();
  click('Restore weight');expect(screen.getByTestId('free-text-copy')).toBeDisabled();click('Validate');expect(screen.getByTestId('free-text-copy')).toBeEnabled();
+});
+
+it.each(LANGUAGES)('keeps the reviewed block unique and recoverable in $code',({code})=>{
+ render(<ClinicalNoteDraftProvider><Probe/></ClinicalNoteDraftProvider>);
+ fireEvent.change(screen.getByLabelText('Language'),{target:{value:code}});
+ click('Existing');click('Validate');click('Validate');
+ const copy=labels[code as keyof typeof labels];
+ expect(state().current).toBe(true);
+ for(const text of [state().draft.workspaceFinal,state().draft.plan,state().draft.discharge.report]){
+   expect(text.split(copy.begin)).toHaveLength(2);
+   expect(text.split(copy.end)).toHaveLength(2);
+ }
+ click('Missing end');click('Validate');
+ expect(state().current).toBe(false);
+ expect(state().draft.adultPlanDocuments.conflicts).toContain('final');
+ click('Recover');click('Validate');
+ expect(state().current).toBe(true);
+ click('Mixed paste');click('Validate');
+ expect(state().current).toBe(false);
+ expect(state().draft.adultPlanDocuments.conflicts).toContain('final');
 });
