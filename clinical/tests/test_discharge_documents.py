@@ -52,6 +52,17 @@ class DischargeDocumentTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "physician-authored instructions"):
                 note_to_sections(note, "patient")
 
+    def test_invalid_document_language_never_falls_back_or_leaks_key_error(self):
+        note = reviewed_note(DISCHARGE)
+        for language in ("xx", "es", "pt", "en_US", "", None, []):
+            with self.subTest(language=language):
+                note["language"] = language
+                with self.assertRaisesRegex(ValueError, "language"):
+                    export_note_bytes(note, "pdf")
+                for mode in ("full", "professional", "patient"):
+                    with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, "language"):
+                        note_to_sections(note, mode)
+
     def test_identical_headings_cannot_change_discharge_visibility(self):
         from unittest.mock import patch
         note = reviewed_note(DISCHARGE)

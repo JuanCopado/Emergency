@@ -323,6 +323,206 @@
      "text": "WHO 2025 (C.4؛ توصية قوية، يقين منخفض جداً): لدى الأطفال والبالغين المصابين بالتهاب سحايا حاد لأي سبب، رتّب فحصاً سمعياً رسمياً قبل التخريج؛ وإن تعذر ذلك، فخلال 4 أسابيع من التخريج، وقدّم تفاصيل موعد المتابعة (المكان والوقت) قبل مغادرة الشخص للمرفق. إذا اكتُشف فقدان سمع، حوّل بشكل عاجل للتأهيل السمعي أو تقييم زراعة القوقعة؛ وينبغي للشخص الذي يكون فحصه قبل التخريج طبيعياً أن يخضع لفحص رسمي ثانٍ. هذه خطوة توجيه ومتابعة تُنظَّم عبر مسار السمعيات المعتمد؛ ويجب ألا تؤخر التقييم أو العلاج الحاد."
     }
    ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c1971022",
+     "text": "将疑似细菌性脑膜炎或脑炎作为时间紧迫的急症处理；尽快采集血培养，但当延误存在风险时，绝不能因培养、腰椎穿刺或CT检查而推迟经验性抗微生物治疗。"
+    },
+    {
+     "source": "41a34712",
+     "text": "[WHO 2025](https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/) A.1、A.2.3、A.2.4及B.2.1。既往使用抗生素可降低脑脊液培养阳性率。若腰椎穿刺被推迟，应在病情稳定后重新评估，并在安全前提下尽快完成，即使已开始使用抗生素。除培养和药敏试验外，应纳入相关病原体的脑脊液PCR检测，而非以此替代培养和药敏。"
+    },
+    {
+     "source": "ff15601a",
+     "text": "根据临床禁忌证决定腰椎穿刺前是否需要影像学检查，而非例行开具CT。当怀疑细菌性脑膜炎且适用方案推荐时，在首剂抗生素给药同时或之前即刻给予地塞米松；一旦抗生素治疗已经建立，其获益的确定性降低。"
+    },
+    {
+     "source": "2fe3b3be",
+     "text": "对于疑似社区获得性细菌性脑膜炎，选择治疗前必须核查过敏史。若曾对β-内酰胺类药物发生危及生命的过敏反应，应避免使用所有β-内酰胺类药物并紧急寻求专科替代方案。否则，在符合条件时启动静脉头孢曲松或头孢噻肟。非重度青霉素过敏者通常可使用头孢菌素。在肺炎链球菌对青霉素或第三代头孢菌素耐药率较高的地区，考虑加用静脉万古霉素（WHO 2025，B.2.2）。"
+    },
+    {
+     "source": "77d37871",
+     "text": "WHO 2025（B.2.2；强推荐，极低确定性）：存在任何单核细胞增生李斯特菌（*Listeria monocytogenes*）危险因素（年龄>60岁、妊娠、免疫抑制治疗、器官移植、恶性肿瘤、晚期HIV感染、终末期肾病、糖尿病、肝硬化或酒精使用障碍）且适用β-内酰胺类药物时，应在初始经验性方案中加用静脉氨苄西林或阿莫西林，因为第三代头孢菌素不覆盖*Listeria*。剂量按适用方案执行，明确协调对危险人群定义不同的其他指南，切勿将年龄标准变为自动选择。若李斯特菌危险因素与危及生命的β-内酰胺类过敏并存，应从适用方案或感染科获取针对李斯特菌的有效替代药物，切勿自行推断。"
+    },
+    {
+     "source": "85e2b68f",
+     "text": "当临床上可能存在脑炎时，立即加用静脉阿昔洛韦，并根据肾功能调整剂量，同时给予补液与肾功能监测。"
+    },
+    {
+     "source": "106d3260",
+     "text": "结合年龄、免疫状态、妊娠情况、肾功能及当地耐药谱选择剂量。落实隔离防护措施，处理癫痫发作与休克，并尽早请重症医学科与感染科介入。"
+    },
+    {
+     "source": "cf6709ab",
+     "text": "WHO 2025（C.4；强推荐，极低确定性）：对于任何病因所致急性脑膜炎的儿童及成人，应在出院前安排正式听力筛查；若无法实现，则在出院后4周内完成，并在患者离开医疗机构前提供随访预约详情（地点与时间）。若发现听力损失，紧急转诊进行听力康复或人工耳蜗植入评估；出院前筛查正常者应接受第二次正式筛查。这属于通过适用听力学路径组织的转归与随访步骤，不得延误急性期评估或治疗。"
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c1971022",
+     "text": "Verdacht auf bakterielle Meningitis/Enzephalitis als zeitkritischen Notfall behandeln; Blutkulturen rasch abnehmen, jedoch niemals zulassen, dass Kulturen, Lumbalpunktion oder CT die empirische antimikrobielle Therapie verzögern, wenn eine Verzögerung unsicher wäre."
+    },
+    {
+     "source": "41a34712",
+     "text": "[WHO 2025](https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/) A.1, A.2.3, A.2.4 und B.2.1. Vorherige Antibiotika können die Ausbeute der Liquorkultur verringern. Wird die Lumbalpunktion verschoben, nach Stabilisierung neu bewerten und sie durchführen, sobald sie sicher ist, auch wenn Antibiotika bereits begonnen wurden. Liquor-PCR auf relevante Erreger zusätzlich zu Kultur und Empfindlichkeitsprüfung einbeziehen, nicht als Ersatz."
+    },
+    {
+     "source": "ff15601a",
+     "text": "Anhand klinischer Kontraindikationen entscheiden, ob vor der Lumbalpunktion eine Bildgebung erforderlich ist, statt routinemäßig eine CT anzufordern. Bei Verdacht auf bakterielle Meningitis Dexamethason zusammen mit oder unmittelbar vor der ersten Antibiotikagabe verabreichen, wenn das geltende Protokoll dies empfiehlt; der Nutzen ist weniger sicher, sobald die Antibiotikatherapie bereits etabliert ist."
+    },
+    {
+     "source": "2fe3b3be",
+     "text": "Bei Verdacht auf ambulant erworbene bakterielle Meningitis vor Therapiewahl Allergien prüfen. Nach einer lebensbedrohlichen Reaktion auf Beta-Laktame die gesamte Klasse meiden und dringend eine fachärztliche Alternative einholen. Andernfalls, sofern geeignet, IV Ceftriaxon oder Cefotaxim beginnen. Cephalosporine sind bei nicht schwerer Penicillinallergie im Allgemeinen einsetzbar. IV Vancomycin zusätzlich erwägen, wenn die Pneumokokkenresistenz gegen Penicillin oder Cephalosporine der dritten Generation hoch ist (WHO 2025, B.2.2)."
+    },
+    {
+     "source": "77d37871",
+     "text": "WHO 2025 (B.2.2; starke Empfehlung, sehr niedrige Vertrauenswürdigkeit): Besteht irgendein Risikofaktor für *Listeria monocytogenes* (Alter >60 Jahre, Schwangerschaft, immunsuppressive Therapie, Organtransplantation, Malignom, fortgeschrittene HIV-Erkrankung, Diabetes mellitus, terminale Niereninsuffizienz, Leberzirrhose oder Alkoholkonsumstörung) und sind Beta-Laktame geeignet, dem initialen empirischen Schema IV Ampicillin oder Amoxicillin hinzufügen, da Cephalosporine der dritten Generation *Listeria* nicht abdecken. Dosis aus dem geltenden Protokoll übernehmen, abweichende Risikogruppendefinitionen anderer Leitlinien explizit abgleichen und das Alterskriterium nicht zu einer automatischen Auswahl machen. Besteht neben einem Listeria-Risikofaktor eine lebensbedrohliche Beta-Laktam-Allergie, die Listeria-wirksame Alternative aus dem Protokoll oder über die Infektiologie einholen; nicht ableiten."
+    },
+    {
+     "source": "85e2b68f",
+     "text": "Wenn eine Enzephalitis klinisch in Betracht kommt, umgehend IV Aciclovir hinzufügen, mit Nierenfunktionsanpassung sowie Hydratation und Nierenfunktionsüberwachung."
+    },
+    {
+     "source": "106d3260",
+     "text": "Alter, Immunstatus, Schwangerschaft, Nierenfunktion und lokale Resistenzlage zur Dosiswahl heranziehen. Isolationsmaßnahmen anwenden, Krampfanfälle/Schock behandeln sowie Intensivmedizin und Infektiologie frühzeitig einbinden."
+    },
+    {
+     "source": "cf6709ab",
+     "text": "WHO 2025 (C.4; starke Empfehlung, sehr niedrige Vertrauenswürdigkeit): Bei Kindern und Erwachsenen mit akuter Meningitis jeglicher Ursache vor Entlassung ein formelles audiologisches Screening veranlassen; falls dies nicht möglich ist, innerhalb von 4 Wochen nach Entlassung, und die Angaben zum Nachsorgetermin (Ort und Zeit) vor Verlassen der Einrichtung aushändigen. Bei festgestelltem Hörverlust dringend zur Hörrehabilitation oder Abklärung eines Cochlea-Implantats überweisen; Personen mit unauffälligem Screening vor Entlassung sollten ein zweites formelles Screening erhalten. Dies ist ein über den geltenden Audiologie-Pfad organisierter Entlassungs- und Nachsorgeschritt; er darf die akute Beurteilung oder Behandlung nicht verzögern."
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c1971022",
+     "text": "Рассматривайте подозрение на бактериальный менингит/энцефалит как состояние, критически зависящее от времени; быстро возьмите гемокультуры, но никогда не позволяйте посевам, люмбальной пункции или КТ задерживать эмпирическую антимикробную терапию, если промедление опасно."
+    },
+    {
+     "source": "41a34712",
+     "text": "[ВОЗ 2025](https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/) A.1, A.2.3, A.2.4 и B.2.1. Предшествующее введение антибиотиков может снижать информативность посева ликвора. Если люмбальная пункция отложена, проведите повторную оценку после стабилизации и выполните её, как только это станет безопасно, даже после начала антибиотиков. Включайте ПЦР ликвора на релевантные патогены вместе с посевом и определением чувствительности, а не вместо них."
+    },
+    {
+     "source": "ff15601a",
+     "text": "Определяйте необходимость нейровизуализации перед люмбальной пункцией по клиническим противопоказаниям, а не назначайте КТ рутинно. Назначайте дексаметазон одновременно с первой дозой антибиотика или непосредственно перед ней при подозрении на бактериальный менингит, если это рекомендовано применимым протоколом; польза менее определена после того, как антибиотикотерапия уже начата."
+    },
+    {
+     "source": "2fe3b3be",
+     "text": "При подозрении на внебольничный бактериальный менингит проверьте аллергоанамнез до выбора терапии. Избегайте всех бета-лактамов после жизнеугрожающей реакции на этот класс и срочно запросите специализированную альтернативу. В остальных случаях при отсутствии противопоказаний начните внутривенное введение цефтриаксона или цефотаксима. Цефалоспорины обычно допустимы при нетяжёлой аллергии на пенициллин. Рассмотрите добавление внутривенного ванкомицина при высокой резистентности пневмококка к пенициллину или цефалоспоринам третьего поколения (ВОЗ 2025, B.2.2)."
+    },
+    {
+     "source": "77d37871",
+     "text": "ВОЗ 2025 (B.2.2; сильная рекомендация, очень низкая определённость): при наличии любого фактора риска *Listeria monocytogenes* (возраст >60 лет, беременность, иммуносупрессивная терапия, трансплантация органов, злокачественное новообразование, поздняя стадия ВИЧ-инфекции, сахарный диабет, терминальная болезнь почек, цирроз печени или расстройство, связанное с употреблением алкоголя) и допустимости бета-лактамов добавьте внутривенный ампициллин или амоксициллин к исходной эмпирической схеме, поскольку цефалоспорины третьего поколения не активны в отношении *Listeria*. Берите дозу из применимого протокола, явно согласовывайте любые другие руководства с иным определением групп риска и не превращайте возрастной критерий в автоматический выбор. Если фактор риска Listeria сочетается с жизнеугрожающей аллергией на бета-лактамы, получите альтернативу, активную против Listeria, из протокола или у инфекциониста; не подбирайте её самостоятельно."
+    },
+    {
+     "source": "85e2b68f",
+     "text": "Если энцефалит клинически возможен, незамедлительно добавьте внутривенный ацикловир с коррекцией дозы по функции почек, гидратацией и мониторингом функции почек."
+    },
+    {
+     "source": "106d3260",
+     "text": "Выбирайте дозы с учётом возраста, иммунного статуса, беременности, функции почек и локальной резистентности. Соблюдайте меры изоляции, купируйте судороги и шок и рано привлекайте реанимацию и инфекционистов."
+    },
+    {
+     "source": "cf6709ab",
+     "text": "ВОЗ 2025 (C.4; сильная рекомендация, очень низкая определённость): у детей и взрослых с острым менингитом любой этиологии организуйте формальный аудиологический скрининг до выписки; если это невозможно — в течение 4 недель после выписки, и выдайте данные последующего приёма (место и время) до выхода пациента из учреждения. При выявлении снижения слуха срочно направьте на слуховую реабилитацию или оценку показаний к кохлеарной имплантации; пациенту с нормальным скринингом до выписки следует провести повторный формальный скрининг. Это этап маршрутизации и наблюдения, организуемый через применимый аудиологический маршрут; он не должен задерживать неотложную оценку или лечение."
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c1971022",
+     "text": "세균성 수막염 또는 뇌염이 의심되면 시간 민감성 응급 상황으로 치료한다. 혈액배양을 신속히 채취하되, 지연이 안전하지 않은 경우 배양, 요추천자 또는 CT 때문에 경험적 항미생물제 투여가 지연되어서는 절대 안 된다."
+    },
+    {
+     "source": "41a34712",
+     "text": "[WHO 2025](https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/) A.1, A.2.3, A.2.4 및 B.2.1. 선행 항생제 투여는 뇌척수액 배양 양성률을 낮출 수 있다. 요추천자가 연기된 경우 안정화 후 재평가하여 항생제가 이미 시작되었더라도 안전해지는 즉시 시행한다. 관련 병원체에 대한 뇌척수액 PCR은 배양 및 감수성 검사를 대체하는 것이 아니라 함께 포함한다."
+    },
+    {
+     "source": "ff15601a",
+     "text": "CT를 일상적으로 처방하기보다 임상적 금기 여부에 따라 요추천자 전 영상검사 필요성을 판단한다. 세균성 수막염이 의심되고 적용 프로토콜에서 권고하는 경우 첫 항생제 투여와 함께 또는 직전에 덱사메타손을 투여하며, 항생제 치료가 이미 확립된 이후에는 이득이 덜 확실하다."
+    },
+    {
+     "source": "2fe3b3be",
+     "text": "지역사회 획득 세균성 수막염이 의심되면 치료 선택 전 알레르기력을 확인한다. 베타-락탐 계열에 생명을 위협하는 반응 병력이 있는 경우 이 계열 전체를 피하고 긴급히 전문가 대체요법을 구한다. 그렇지 않고 적합하다면 정맥 세프트리악손 또는 세포탁심을 시작한다. 비중증 페니실린 알레르기에서는 세팔로스포린을 일반적으로 사용할 수 있다. 폐렴구균의 페니실린 또는 삼세대 세팔로스포린 내성이 높은 지역에서는 정맥 반코마이신 추가를 고려한다(WHO 2025, B.2.2)."
+    },
+    {
+     "source": "77d37871",
+     "text": "WHO 2025(B.2.2; 강한 권고, 매우 낮은 근거 확실성): *Listeria monocytogenes* 위험인자(연령 >60세, 임신, 면역억제요법, 장기이식, 악성종양, 진행성 HIV 감염, 당뇨병, 말기신질환, 간경변증 또는 알코올 사용 장애) 중 어느 하나라도 있고 베타-락탐 사용이 적절한 경우, 삼세대 세팔로스포린은 *Listeria*를 포괄하지 못하므로 초기 경험적 요법에 정맥 암피실린 또는 아목시실린을 추가한다. 용량은 적용 프로토콜에 따르며, 위험군을 달리 정의하는 다른 지침과는 명시적으로 조율하고 연령 기준을 자동 선택으로 바꾸지 않는다. 리스테리아 위험인자와 생명을 위협하는 베타-락탐 알레르기가 공존하는 경우 프로토콜 또는 감염내과를 통해 리스테리아 활성 대체약제를 확보하며 임의로 추론하지 않는다."
+    },
+    {
+     "source": "85e2b68f",
+     "text": "뇌염 가능성이 있는 경우 신기능 용량 조절, 수액 공급 및 신기능 모니터링과 함께 정맥 아시클로버를 신속히 추가한다."
+    },
+    {
+     "source": "106d3260",
+     "text": "연령, 면역 상태, 임신, 신기능 및 지역 내성 양상을 반영하여 용량을 선택한다. 격리 주의지침을 적용하고 발작 및 쇼크를 관리하며 중환자의학과와 감염내과를 조기에 참여시킨다."
+    },
+    {
+     "source": "cf6709ab",
+     "text": "WHO 2025(C.4; 강한 권고, 매우 낮은 근거 확실성): 원인에 관계없이 급성 수막염을 앓은 소아 및 성인에서는 퇴원 전 공식 청력 선별검사를 마련하고, 불가능한 경우 퇴원 후 4주 이내에 시행하도록 하며 환자가 의료기관을 떠나기 전에 추적 예약 정보(장소 및 시간)를 제공한다. 난청이 발견되면 청각 재활 또는 인공와우 평가를 위해 긴급 의뢰하고, 퇴원 전 선별검사가 정상인 환자는 두 번째 공식 선별검사를 받아야 한다. 이는 적용 가능한 청각 진료 경로를 통해 조직되는 퇴원·추적 단계이며 급성 평가나 치료를 지연시켜서는 안 된다."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c1971022",
+     "text": "Tangani dugaan meningitis bakterialis/ensefalitis sebagai kondisi darurat yang sensitif terhadap waktu; ambil kultur darah segera, tetapi jangan pernah membiarkan kultur, pungsi lumbal, atau CT menunda antimikroba empiris bila penundaan tidak aman."
+    },
+    {
+     "source": "41a34712",
+     "text": "[WHO 2025](https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/) A.1, A.2.3, A.2.4, dan B.2.1. Antibiotik sebelumnya dapat menurunkan hasil kultur CSS. Jika pungsi lumbal ditunda, nilai ulang setelah stabilisasi dan lakukan segera setelah aman meskipun antibiotik sudah dimulai. Sertakan PCR CSS untuk patogen yang relevan bersama kultur dan uji kepekaan, bukan sebagai pengganti."
+    },
+    {
+     "source": "ff15601a",
+     "text": "Tentukan apakah pencitraan diperlukan sebelum pungsi lumbal berdasarkan kontraindikasi klinis alih-alih memesan CT secara rutin. Berikan deksametason bersamaan atau tepat sebelum dosis antibiotik pertama saat meningitis bakterialis dicurigai dan protokol yang berlaku merekomendasikannya; manfaatnya kurang pasti setelah antibiotik sudah berjalan."
+    },
+    {
+     "source": "2fe3b3be",
+     "text": "Pada dugaan meningitis bakterialis yang didapat dari komunitas, periksa riwayat alergi sebelum memilih terapi. Hindari semua beta-laktam setelah reaksi yang mengancam jiwa terhadap golongan ini dan minta alternatif spesialis secara mendesak. Jika tidak dan memenuhi syarat, mulai seftriakson atau sefotaksim IV. Sefalosporin umumnya dapat digunakan pada alergi penisilin non-berat. Pertimbangkan menambahkan vankomisin IV bila resistensi pneumokokus terhadap penisilin atau sefalosporin generasi ketiga tinggi (WHO 2025, B.2.2)."
+    },
+    {
+     "source": "77d37871",
+     "text": "WHO 2025 (B.2.2; rekomendasi kuat, kepastian sangat rendah): bila terdapat faktor risiko *Listeria monocytogenes* apa pun (usia >60 tahun, kehamilan, terapi imunosupresif, transplantasi organ, keganasan, penyakit HIV lanjut, diabetes melitus, penyakit ginjal stadium akhir, sirosis hati, atau gangguan penggunaan alkohol) dan beta-laktam sesuai, tambahkan ampisilin atau amoksisilin IV pada rejimen empiris awal karena sefalosporin generasi ketiga tidak mencakup *Listeria*. Ambil dosis dari protokol yang berlaku, rekonsiliasi secara eksplisit pedoman lain yang mendefinisikan kelompok risiko secara berbeda, dan jangan menjadikan kriteria usia sebagai pilihan otomatis. Jika faktor risiko Listeria muncul bersamaan dengan alergi beta-laktam yang mengancam jiwa, peroleh alternatif yang aktif terhadap Listeria dari protokol atau penyakit infeksi; jangan menyimpulkannya sendiri."
+    },
+    {
+     "source": "85e2b68f",
+     "text": "Tambahkan asiklovir IV segera bila ensefalitis mungkin terjadi, dengan penyesuaian dosis ginjal serta hidrasi dan pemantauan fungsi ginjal."
+    },
+    {
+     "source": "106d3260",
+     "text": "Gunakan usia, status imun, kehamilan, fungsi ginjal, dan pola resistensi lokal untuk memilih dosis. Terapkan kewaspadaan isolasi, tangani kejang/syok, dan libatkan perawatan intensif serta penyakit infeksi sejak dini."
+    },
+    {
+     "source": "cf6709ab",
+     "text": "WHO 2025 (C.4; rekomendasi kuat, kepastian sangat rendah): pada anak-anak dan orang dewasa dengan meningitis akut dari penyebab apa pun, atur skrining audiologi formal sebelum pemulangan; jika tidak memungkinkan, dalam waktu 4 minggu setelah pemulangan, dan berikan rincian janji tindak lanjut (tempat dan waktu) sebelum pasien meninggalkan fasilitas. Jika gangguan pendengaran terdeteksi, rujuk segera untuk rehabilitasi pendengaran atau evaluasi implan koklea; pasien yang skrining pra-pemulangannya normal harus menjalani skrining formal kedua. Ini merupakan langkah disposisi dan tindak lanjut yang diatur melalui jalur audiologi yang berlaku; tidak boleh menunda penilaian atau terapi akut."
+    }
+   ]
   }
  }
 }

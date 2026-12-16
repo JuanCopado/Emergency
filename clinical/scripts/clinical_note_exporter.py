@@ -628,8 +628,13 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
     """document: full (default, unchanged), professional (no patient instructions) or patient (physician-authored discharge text only)."""
     if document not in DISCHARGE_DOCUMENTS:
         raise ValueError("document must be one of: " + ", ".join(DISCHARGE_DOCUMENTS))
-    L = _labels(note)
     language = note.get("language")
+    if not isinstance(language, str) or language in ("es", "pt"):
+        raise ValueError("unsupported document language")
+    code = {"es-ES": "es", "pt-PT": "pt"}.get(language, language)
+    if code not in DOCUMENT_COPY:
+        raise ValueError("unsupported document language")
+    L = _labels(note)
     es = language == "es-ES"
 
     X = {
@@ -656,7 +661,6 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
     sections.extend(_history_and_timeline_sections(note, L, X, document, plan_course_transfer))
     sections.extend(_exam_sections(note["exam"], L, X, language))
     sections.extend(_complementary_test_sections(note["complementary_tests"], X, language))
-    code = {"es-ES": "es", "pt-PT": "pt"}.get(language, language)
     discharge = _discharge_sections(note, document, DOCUMENT_COPY[code]["discharge"])
     sections.extend(_assessment_and_discharge_sections(note, L, discharge))
     # F2: canonical references resolved and rendered by the server from structured identifiers, after the privacy scan.

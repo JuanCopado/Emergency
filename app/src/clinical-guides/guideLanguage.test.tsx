@@ -37,8 +37,8 @@ const IMP12_DRAFTS: Record<string, string[]> = {
   'tension-pneumothorax': ALL_DRAFTS,
   'cardiac-tamponade-pericardial-emergency': ALL_DRAFTS,
   'upper-gi-bleeding': ALL_DRAFTS,
-  'hypertensive-emergencies': ['es', 'pt', 'zh', 'fr', 'de', 'it', 'ja', 'ko', 'hi', 'tr', 'id', 'ar'],
-  'cns-infection': ['es', 'pt', 'fr', 'it', 'ja', 'hi', 'tr', 'ar'],
+  'hypertensive-emergencies': ALL_DRAFTS,
+  'cns-infection': ALL_DRAFTS,
 };
 const draftedFor = (id: string) => IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 
