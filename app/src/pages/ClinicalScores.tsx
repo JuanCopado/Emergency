@@ -2,6 +2,7 @@ import { applicable } from './scoreReviewRules';
 import { scoreLabel, wording } from './scoreLanguage';
 import { ReviewResult, ReviewNotice } from './ScoreReview';
 import ScoreIndex from './ScoreIndex';
+import { GbsBands } from './GbsBands';
 import scoreText from '../i18n/scoreText.json';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
@@ -19,7 +20,7 @@ import { nihssHelpFor } from './nihss-assessment';
 import { news2SpO2ScaleLabel, visibleScoreOptions, withPresentedOptionLabels } from './score-choice-presentation';
 import type { Field } from '../lib/score-document';
 
-type Score = {id:string;name:string;use:string;measures:string;version?:string;formula?:string;execution_note?:string;source_url:string;fields:Field[]};
+type Score = {id:string;name:string;use:string;measures:string;version?:string;formula?:string;execution_note?:string;source_url:string;bands?:string[];fields:Field[]};
 type Catalog = {revision:string;scores:Score[];total_scales:number;total_formulas:number;evidence:{status:string}};
 type Response = {score_id:string;revision:string;inputs?:Record<string,unknown>;result:Record<string,unknown>;clinical_status:string};
 class ScoreServiceError extends Error {}
@@ -123,6 +124,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
         {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={withPresentedOptionLabels(score.id,score.fields)} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
         {extended&&id==='cssrs'?<a className="btn-primary" href={score.source_url} target="_blank" rel="noreferrer">{tr("Abrir C-SSRS oficial","Abrir C-SSRS oficial","Open official C-SSRS","打开官方 C-SSRS")}</a>:<form noValidate onSubmit={e=>void calculate(e)} className="card p-4 space-y-4">
           <p>{t('scores.instructions')}</p>
+          {score.id === 'glasgow-blatchford' && score.bands && <GbsBands lang={lang} bands={score.bands} />}
           {score.id === 'nihss' && <NihssAssessmentIntro />}
           <div className="grid gap-4 md:grid-cols-2">{score.fields.filter(f=>!extended||applicable(score.id,f.key,values)).map(f=>{
             const help = f.type === 'choice' ? nihssHelpFor(score.id, f.key) : undefined;

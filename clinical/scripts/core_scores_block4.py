@@ -8,6 +8,15 @@ SOURCES={
     "authority":"Blatchford et al. Lancet 2000 + validated table",
     "url":"https://pubmed.ncbi.nlm.nih.gov/11073021/",
     "version":"Glasgow-Blatchford Score",
+    "table":"Blatchford et al. Lancet 2000, Table 1 (PMID 11073021)",
+    "derived_bun":"Urea mmol/L × 2.8 = BUN mg/dL (derived, one decimal display only)",
+    "bands":[
+        "<6.5 ↔ <18.2 → 0",
+        "≥6.5–<8.0 ↔ 18.2–22.3 → 2",
+        "≥8.0–<10.0 ↔ 22.4–27.9 → 3",
+        "≥10.0–<25.0 ↔ 28.0–69.9 → 4",
+        "≥25.0 ↔ ≥70.0 → 6",
+    ],
   },
   "curb65":{
     "authority":"Lim et al. Thorax 2003",
@@ -50,7 +59,7 @@ def calculate_glasgow_blatchford(data):
     if urea<6.5: urea_score=0
     elif urea<8.0: urea_score=2
     elif urea<10.0: urea_score=3
-    elif urea<=25.0: urea_score=4
+    elif urea<25.0: urea_score=4
     else: urea_score=6
 
     female=sex in {"female","f"}

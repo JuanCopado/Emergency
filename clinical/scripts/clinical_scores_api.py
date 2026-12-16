@@ -89,6 +89,9 @@ def catalog():
     evidence = json.loads((ROOT/'references/evidence-registry.json').read_text(encoding='utf-8'))['modules']['clinical-scores-calculators']
     index = {s['id']:s for s in registry['scales'] + registry['formulas']}
     scores = [{**index[sid], 'fields':fields} for sid, fields in FORMS.items()]
+    if 'glasgow-blatchford' in FORMS:
+        from core_scores_block4 import SOURCES
+        next(s for s in scores if s['id'] == 'glasgow-blatchford')['bands'] = SOURCES['glasgow-blatchford']['bands']
     digest = hashlib.sha256(json.dumps(scores, sort_keys=True).encode())
     for name in sorted({s['engine'] for s in scores if 'engine' in s} | {'scripts/clinical_calculator.py'}):
         digest.update((ROOT/name).read_bytes())
