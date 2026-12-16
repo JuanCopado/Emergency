@@ -468,6 +468,8 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{moderate:true},'70','85','5,9'));
   });
   const histories=[
+    // F-VAN-03f: v49 uses ZWJ inside oritavancina; retain the prior ZWSP variant too.
+    'x\u200dori\u200dtavancina\u2060grave',
     // F-VAN-03e: Cf separators must retain drug-name boundaries.
     'Vankomycin\u200banafilaxia','dalbavancina\u00adgrave','x\u200dori\u200btavancina\u2060grave','telavancina\ufeffalergia',
     'alergia\u200bvancomycin','Penicilina\u00advancomicina','x\u200dteicoplanina','alergia\u200bvan\u200bcomycin',
@@ -498,7 +500,8 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   ];
   it.each(['Látex','Lípidos','Sin alergias conocidas','vancouver','Penicilina','Glucosa','Atópico','2026 ١٢٣ १२३','🧪','- Alergias: ninguna conocida',
     'Alergia a β-lactámicos','β-lactámicos','AINE 10 µg','AINE 10 μg','Alergia α-gal','Látex, γ','AINE 10 μg/kg',
-    'βlactámicos','AINE 10 μL','AINE 10 μmol/L','AINE 10 µg/mL','Penicilina\u00ad','Lá\u200btex','avancomycin','Vankomycinx','dalbavancinax'])('SNC/G4 · no atribuir señal de glucopéptidos a %s',history=>{
+    'βlactámicos','AINE 10 μL','AINE 10 μmol/L','AINE 10 µg/mL','Penicilina\u00ad','Lá\u200btex','avancomycin','Vankomycinx','dalbavancinax',
+    'van\u200bcouver','NAMC','Vankomycinanafilaxia','dalbavancinagrave','oritavancinagrave','telavancinaalergia'])('SNC/G4 · no atribuir señal de glucopéptidos a %s',history=>{
     expect(vancomycinReviewIssue(history)).toBe('');
   });
   it('SNC/G4 · controles Cf conservan fronteras entre una palabra y un nombre',()=>{
@@ -521,6 +524,24 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
           expect(vancomycinReviewIssue(literal)).toContain('antecedente de glucopéptidos');
         }
       }
+    }
+  });
+  it.each(cases.filter(row=>row.id==='normon-meningitis').flatMap(row=>
+    ['\u00ad','\u200b','\u200c','\u200d','\u200e','\u202e','\u2060','\ufeff'].flatMap(control=>
+      ['Vankomycin','dalbavancina','oritavancina','telavancina','vancomycin','glicopéptidos','teicoplanina','Targocid','vankomisin']
+        .map(name=>({row,control,name,code:control.codePointAt(0)!.toString(16)}))))
+  )('F-VAN-03f $row.b.id · $name + U+$code final',({row,control,name})=>{
+    for(const history of [name+control+'grave','x'+control+name+control+'grave',
+      'x'+control+name.slice(0,2)+control+name.slice(2)+control+'grave']){
+      expect(vancomycinReviewIssue(history)).toContain('antecedente de glucopéptidos');
+      const base=simulate(row,{},'70','85','6,8','47',history);
+      expect(base.missing).toEqual([]);
+      expect(JSON.stringify(base.actions)).not.toContain('Valorar añadir vancomicina');
+      const forced=simulate(row,{resistance:true},'70','85','6,8','47',history);
+      expect(forced.missing).toContain('Conciliar el antecedente de glucopéptidos antes de considerar vancomicina.');
+      expect(project(forced).filter(a=>applicability(a)==='APLICABLE').map(a=>JSON.stringify(a)).join(' '))
+        .not.toContain('Cobertura adicional de neumococo resistente');
+      expect(JSON.stringify(forced.lines)).not.toMatch(/vancomicina/i);
     }
   });
   it.each(cases.filter(row=>row.id==='normon-meningitis').flatMap(row=>

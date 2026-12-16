@@ -1,8 +1,10 @@
 # IMP-12 · Evaluación de referencias en PR267
 
-## F-VAN-03e · límite final del nombre · 16/12/2026
+## F-VAN-03f · límite final del nombre · 16/12/2026
 
 [Claude v48](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7782470811) acredita los casos originales en 2858a188. La [prueba complementaria en Chrome](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7782604930) reprodujo ocho omisiones cuando el control de formato separaba el final del nombre de la palabra siguiente. El análisis conserva los límites iniciales y finales en el texto normalizado y permite los sufijos que ya admitía el contrato. Los casos incluyen controles antes, dentro y después del nombre. Los términos sin separación se prueban también como controles negativos.
+
+La auditoría independiente v49 sobre `2858a1885aafd7b9486e785042fcca548a7d9869` identifica este defecto como F-VAN-03f. Se incorpora literalmente su variante `x\u200dori\u200dtavancina\u2060grave`, conservando también la variante interior ZWSP del comentario anterior. Regresión parametrizada: ocho Cf × nueve nombres × dos ramas, con tres disposiciones por combinación (final, inicio+final e inicio+interior+final). Verifica conciliación específica, base conservada y selección forzada bloqueada. Controles negativos previos y términos concatenados sin Cf conservados. Pruebas específicas: 906/906; TypeScript correcto; lint completo sin errores (12 advertencias). Suite completa, CI y entrega independiente del nuevo SHA se registran en el recibo externo. No se crea otra matriz de coordinación ni otro lote.
 
 La conciliación afecta a la opción adicional de ambas ramas bacterianas. Se mantienen las guardas independientes, incluida la de betalactámicos. Sin inferir alergia cruzada ni cambiar el texto clínico. SNC-B sigue pendiente.
 

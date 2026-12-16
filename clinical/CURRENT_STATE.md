@@ -1,4 +1,4 @@
-16/12/2026 UTC · PR267 · [F-VAN-03e, límite final](qa/IMP12_REFERENCIAS_P21.md). La conciliación conserva ambos extremos del nombre al analizar controles de formato. Sin cambios de pauta, historia ni documentos. SNC-B pendiente de protocolo individual validado. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+16/12/2026 UTC · PR267 · [F-VAN-03f, límite final](qa/IMP12_REFERENCIAS_P21.md). La conciliación conserva ambos extremos del nombre al analizar controles de formato. Sin cambios de pauta, historia ni documentos. SNC-B pendiente de protocolo individual validado. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 16/12/2026 UTC · PR267 · [F-VAN-03e](qa/IMP12_REFERENCIAS_P21.md). Claude v47 cierra F-VAN-03d y detecta pérdida de frontera al retirar Cf separadores. Se conservan las posiciones originales de inicio en el análisis normalizado, incluso con Cf dentro del nombre y antes de él. 670/670 pruebas y Chrome 364/364 en 14 idiomas; tipos y lint correctos. Bloqueo propio de penicilina intacto. SNC-B pendiente de protocolo individual validado. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
