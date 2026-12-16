@@ -1,5 +1,5 @@
 import {compareSample} from './guidePotassium';
-import {additionalCoverage,regimens} from './guideRegimens';
+import {additionalCoverage,regimens,vancomycinReviewIssue} from './guideRegimens';
 import type {Selection} from './guideInterventions';
 import {getCanonicalGuide} from '../clinical-guides/canonical';
 import {describe,expect,it} from 'vitest';
@@ -468,12 +468,20 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{moderate:true},'70','85','5,9'));
   });
   const histories=[
+    // F-VAN-02: independent audit literals, retained verbatim before Unicode normalization.
+    'حساسية من فانكومايسين','فانكومايسين','تايكوبلانين','वैंकोमाइसिन','वैनकोमायसिन',
+    'glikopeptid','glikopeptida','teikoplanin','Glykopeptid-Allergie',
+    'гликопептиды','тейкопланин','Таргоцид','糖肽类过敏','替考拉宁',
+    'グリコペプチド','テイコプラニン','글리코펩타이드','테이코플라닌',
     'Vankomycin','Targocid','lipoglucopéptidos','dalbavancina','oritavancina','telavancina',
     'Anafilaxia a vancomicina','Vancomycin anaphylaxis','Anafilaxia à vancomicina','万古霉素过敏',
     'Anaphylaxie à la vancomycine','Anaphylaxie auf Vancomycin','Anafilassi da vancomicina',
     'Анафилаксия на ванкомицин','バンコマイシン アナフィラキシー','반코마이신 아나필락시스',
     'वैनकोमाइसिन से एनाफिलैक्सिस','Vankomisin anafilaksisi','Anafilaksis vankomisin','حساسية من فانكوميسين',
   ];
+  it.each(['Látex','Lípidos','Sin alergias conocidas','vancouver'])('SNC/G4 · no atribuir señal de glucopéptidos a %s',history=>{
+    expect(vancomycinReviewIssue(history)).toBe('');
+  });
   it.each(cases.filter(row=>row.id==='normon-meningitis').flatMap(row=>
     histories.map(history=>({row,history}))))('SNC/G4 $row.b.id · $history',({row,history})=>{
     const plan=simulate(row,{resistance:true},'70','85','6,8','47',history);

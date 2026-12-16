@@ -1,5 +1,15 @@
 # IMP-12 · Evaluación de referencias en PR267
 
+## F-VAN-02 · conciliación de antecedentes · 16/12/2026
+
+[Hallazgo independiente de Claude sobre b987ff82](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7780311696). Se reprodujeron los 18 literales sin señal de conciliación. El mismo resolvedor compartido por interfaz y constructor reconoce ahora las grafías indicadas de vancomicina, glucopéptidos y teicoplanina, incluida la marca rusa. La señal exige conciliación conservadora; no diagnostica alergia ni reacción cruzada. Las dos ramas bacterianas conservan la propuesta base y bloquean la cobertura adicional incluso ante selección forzada. Sin cambios de dosis, pautas, fechas de revisión o decisiones médicas.
+
+Vitest: 565/565 pruebas entre guideCase y GuideEpisode, incluidos 36 casos nuevos de construcción (18 antecedentes por dos ramas) y cuatro controles negativos. TypeScript y lint focal correctos. Los accesos desde Guías y episodio, los exportadores, los 18 planes anteriores y los otros cinco cuadros no cambian. Se conservan los cierres acreditados, incluido G de Claude v41 en su alcance y las excepciones G5/G7 del propietario. La equivalencia clínica humana no se atribuye a estas pruebas.
+
+Chrome 159.0.8154.59: 616/616 comprobaciones (18 antecedentes y cuatro controles, dos ramas, 14 idiomas). Acceso real desde la historia a Guías y propuesta; cobertura adicional bloqueada para los 18 antecedentes, propuesta base conservada y dirección LTR/RTL concordante. El original pendiente se abre voluntariamente. Sin errores JavaScript observados. No se repiten PDF/DOCX/Word porque no hay cambios en el contrato documental ni en sus exportadores; se conserva G en su alcance acreditado.
+
+SNC-B sigue pendiente de protocolo individual validado y del cotejo independiente del nuevo delta. El intento local de Claude Code falló por sesión OAuth vencida; ese intento no constituye auditoría. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false. Sin integración, shock ni despliegue.
+
 13/12/2026, Bogotá · CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
 
 [P21](https://docs.google.com/document/d/1piEXUTzw_DF8_T91L7KPEHsqAFhxmxSJuw3L7tdVRi0/edit) recibió [PR266](https://github.com/JuanCopado/Emergency/pull/266) en `8fc3bea83fc76fdc39a5857f4fbefafec8250fef`, árbol `192987a0f305b0e58cd9928e42c1e6e79abace27`. El incremento de aplicación continúa [06b46095](https://github.com/JuanCopado/Emergency/commit/06b46095e838dd20e9036af2d335e25c5a147c4c). Se mantienen las decisiones C50 y la matriz única de Work/#209.

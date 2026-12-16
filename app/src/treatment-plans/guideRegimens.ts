@@ -194,9 +194,9 @@ export function vancomycinReviewIssue(allergies:string){
   // A drug/class mention requires reconciliation, not an inferred allergy or cross-reaction.
   // Match before removing combining marks (kana and Devanagari). A suffix or adjacent
   // text need not be separated by whitespace in these histories.
-  const localized=/万古霉素|萬古黴素|バンコマイシン|반코마이신|वैनकोमाइसिन|ванкомицин|فانكوميسين/iu;
+  const localized=/万古霉素|萬古黴素|糖肽|替考拉宁|替考拉寧|バンコマイシン|グリコペプチド|テイコプラニン|반코마이신|글리코펩타이드|테이코플라닌|वैनकोमाइसिन|वैंकोमाइसिन|वैनकोमायसिन|ванкомицин|гликопептид|тейкопланин|таргоцид|فانكوميسين|فانكومايسين|تايكوبلانين/iu;
   if(localized.test(allergies.normalize('NFKC'))||
-    /(?:^|[^\p{L}])(?:vanco(?:m[yi]cin[a-z]*)?|vankomisin[a-z]*|vankomycin|vancocin[a-z]*|(?:lipo)?gl(?:uco|ico|yco)peptid[a-z]*|teicoplanin[a-z]*|targocid|(?:dalba|orita|tela)vancina?)(?!\p{L})/u.test(text))
+    /(?:^|[^\p{L}])(?:vanco(?:m[yi]cin[a-z]*)?|vankomisin[a-z]*|vankomycin|vancocin[a-z]*|(?:lipo)?gl(?:uco|ico|yco|iko|yko)peptid[a-z]*|tei[ck]oplanin[a-z]*|targocid|(?:dalba|orita|tela)vancina?)(?!\p{L})/u.test(text))
     return 'Conciliar el antecedente de glucopéptidos antes de considerar vancomicina.';
   if(!text.trim()||text.split(/[\n;]/u).some(isAllergyStatusUncertainty))
     return 'Aclarar las alergias antes de considerar vancomicina.';
