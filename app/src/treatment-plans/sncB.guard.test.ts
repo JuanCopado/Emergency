@@ -16,7 +16,16 @@ for(const branch of branches){
     expect(p.lines.map(l=>l.id)).toEqual(['guide-profile-normon-meningitis']);
     expect(p.missing.length).toBeGreaterThan(0);
   });
-  it.each(['Gentamicina','IV\u200bGentamicina','Amika\u200bcina'])('Concomitancia '+branch+' %s',meds=>{
+  it('No interpreta IV dentro de otra palabra como vía '+branch,()=>{
+    const b=guideBranches('cns-infection').find(b=>b.id===branch)!;
+    const p=buildGuideCase('cns-infection',branch,Object.fromEntries(b.checks.map(c=>[c,'yes'])),
+      {...episode,meds:'FicticioXIVgentamicina'},undefined,{...selected,vanProduct:'78672'});
+    expect(p.lines).toHaveLength(2);
+  });
+  it.each([
+    'Gentamicina','IV\u200bGentamicina','IV\u2060Gentamicina','IV\u00adGentamicina',
+    'Genta\u200bmicina','Tobra\u200bmicina','Amika\u200bcina','IVgentamicina','Gentamicin 5 mg/kg','Sin aminoglucósidos',
+  ])('Concomitancia '+branch+' %s',meds=>{
     const b=guideBranches('cns-infection').find(b=>b.id===branch)!;
     for(const vanProduct of ['85651','67282','78672']){
       const p=buildGuideCase('cns-infection',branch,Object.fromEntries(b.checks.map(c=>[c,'yes'])),{...episode,meds},undefined,{...selected,vanProduct});

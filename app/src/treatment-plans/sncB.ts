@@ -54,7 +54,7 @@ export function sncBAllergyHistoryKey(history:string,allergyIssue:string){
 
 const phaseRanges = {ordinary:[15,20], loading:[25,30]} as const;
 const number = (s?:string) => s && /^\d{1,3}(?:[.,]\d{1,3})?$/u.test(s) ? Number(s.replace(',','.')) : NaN;
-const aminoglycoside = /\b(?:amino(?:glu|gli|gly)cosid|ami[ck]acin|gentam[yi]cin|tobram[yi]cin|neom[yi]cin|e?streptom[yi]cin|kanam[yi]cin|plazomicin|netilmicin|paromom[yi]cin|arbekacin|sisomicin)/iu;
+const aminoglycoside = /\b(?:iv)?(?:amino(?:glu|gli|gly)cosid|ami[ck]acin|gentam[yi]cin|tobram[yi]cin|neom[yi]cin|e?streptom[yi]cin|kanam[yi]cin|plazomicin|netilmicin|paromom[yi]cin|arbekacin|sisomicin)/iu;
 const plain=(value:string)=>value.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu,'').toLowerCase();
 // Explicit textual exclusions only; «no se descarta» must retain the risk term.
 const pregnancyExclusion=/\b(?:no (?:gestante|embarazada|gravida|embarazo|gestacion)|sin (?:embarazo|gestacion)|embarazo descartado|gestacion descartada|not pregnant|no pregnancy|pregnancy (?:excluded|ruled out)|sem gravidez|nao gravida)\b/gu;
