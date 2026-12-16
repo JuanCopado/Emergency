@@ -468,6 +468,9 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{moderate:true},'70','85','5,9'));
   });
   const histories=[
+    // F-VAN-03c: recognized clinical symbols must not permit unknown letters/homoglyphs.
+    'vαncomycin','αβ','β','药','μeropenem','vβncomycin','μgamma',
+    'Alergia: α\u200bβ','Alergia: α\u200cβ','Alergia: α\u202eβ',
     // F-VAN-03b: unknown non-Latin text and synthetic negations absent from the shared contract.
     'アレルギー: 不明薬','пыльца','غبار','未知药物','알 수 없는 약물','अज्ञात दवा',
     '无已知过敏','既知のアレルギーなし','알려진 알레르기 없음','कोई ज्ञात एलर्जी नहीं',
@@ -487,7 +490,9 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     'Анафилаксия на ванкомицин','バンコマイシン アナフィラキシー','반코마이신 아나필락시스',
     'वैनकोमाइसिन से एनाफिलैक्सिस','Vankomisin anafilaksisi','Anafilaksis vankomisin','حساسية من فانكوميسين',
   ];
-  it.each(['Látex','Lípidos','Sin alergias conocidas','vancouver','Penicilina','Glucosa','Atópico','2026 ١٢٣ १२३','🧪','- Alergias: ninguna conocida'])('SNC/G4 · no atribuir señal de glucopéptidos a %s',history=>{
+  it.each(['Látex','Lípidos','Sin alergias conocidas','vancouver','Penicilina','Glucosa','Atópico','2026 ١٢٣ १२३','🧪','- Alergias: ninguna conocida',
+    'Alergia a β-lactámicos','β-lactámicos','AINE 10 µg','AINE 10 μg','Alergia α-gal','Látex, γ','AINE 10 μg/kg',
+    'βlactámicos','AINE 10 μL','AINE 10 μmol/L','AINE 10 µg/mL'])('SNC/G4 · no atribuir señal de glucopéptidos a %s',history=>{
     expect(vancomycinReviewIssue(history)).toBe('');
   });
   it.each(cases.filter(row=>row.id==='normon-meningitis').flatMap(row=>

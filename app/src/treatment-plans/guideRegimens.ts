@@ -202,9 +202,18 @@ export function vancomycinReviewIssue(allergies:string){
     return 'Aclarar las alergias antes de considerar vancomicina.';
   // F-VAN-03b: owner-approved conservative reconciliation, not an allergy inference.
   // Reuse the canonical whole-line negation contract; an unrecognized negation is held too.
-  const unresolved=allergies.split(/[\n;]/u).some(line=>
-    !isStrictGeneralAllergyNegation(line)&&Array.from(line).some(char=>
-      /\p{L}/u.test(char)&&! /\p{Script=Latin}/u.test(char)));
+  const unresolved=allergies.split(/[\n;]/u).some(line=>{
+    if(isStrictGeneralAllergyNegation(line))return false;
+    const normalized=line.normalize('NFKC').replace(/\p{Cf}/gu,'');
+    // Known isolated clinical symbols in Latin text are not an unknown script.
+    // Keep single unknown CJK letters, Greek words and embedded homoglyphs held.
+    // Invisible format controls cannot manufacture a symbol boundary.
+    const scriptText=/\p{Script=Latin}/u.test(normalized)?normalized
+      .replace(/(?<![\p{L}\p{M}])β(?=[\s\p{Pd}]*lact)/giu,'b')
+      .replace(/(?<![\p{L}\p{M}])[αβγμ](?![\p{L}\p{M}])/gu,'')
+      .replace(/(?<![\p{L}\p{M}])μ(?=(?:g|[Ll]|m(?:ol)?|M|s)(?![\p{L}\p{M}]))/gu,'u'):normalized;
+    return Array.from(scriptText).some(char=>/\p{L}/u.test(char)&&!/\p{Script=Latin}/u.test(char));
+  });
   if(unresolved)return 'Conciliar el texto de alergias no reconocido antes de considerar vancomicina; no implica alergia cruzada.';
   return '';
 }

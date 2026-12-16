@@ -1,5 +1,15 @@
 # IMP-12 · Evaluación de referencias en PR267
 
+## F-VAN-03c · símbolos clínicos en texto latino · 16/12/2026
+
+[Claude v45](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7781661523) revisó el bundle de 0da7048b, confirmó 615/615 y la aplicación de la decisión F-VAN-03b, y reprodujo cuatro retenciones excesivas: β-lactámicos y los marcadores µg/μg dentro de texto latino. Se reprodujeron además βlactámicos sin guion, μL y μmol/L. El respaldo reconoce ahora esos símbolos en contexto latino sin confundirlos con escritura desconocida. La normalización es interna al análisis: no reescribe la historia, las unidades visibles ni ningún documento.
+
+La excepción no elimina el control de homógrafos incrustados ni de palabras griegas o caracteres CJK desconocidos, incluso de un solo carácter. Los controles de formato invisibles no pueden fabricar límites de símbolo: se reprodujeron y corrigieron tres evasiones con ZWSP, ZWNJ y RLO. Se mantienen las 26 señales F-VAN-02/03 y la retención de las seis negaciones no reconocidas. La propuesta base y las guardas de betalactámicos conservan sus criterios propios.
+
+646/646 pruebas guideCase/GuideEpisode, tipos y lint focal correctos. Chrome 159.0.8154.59: 672 comprobaciones sobre 24 entradas sin Cf y 84 sobre tres entradas con controles de formato, en dos ramas y 14 idiomas. La última variación solo elimina Cf del análisis; se acreditó que las 672 entradas previas no contienen Cf tras NFKC y se reutilizan en ese alcance. Las 84 nuevas se ejecutaron sobre el código final. Total: 756 combinaciones distintas, sin errores JavaScript observados.
+
+No se infiere alergia cruzada ni se modifican dosis, pautas, umbrales, exportadores o vigencias. Juan confirmó también directamente en Codex «Sí, autorizar el respaldo conservador»; registro actualizado. SNC-B sigue pendiente de protocolo individual validado. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 ## F-VAN-03b · respaldo conservador autorizado · 16/12/2026
 
 [Decisión expresa de Juan](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7781435556), respuesta literal observada en su sesión de Claude Code: «Sí respaldo conservador». [Registro acotado](IMP12_FVAN03B_OWNER_DECISION_20261216.json). Sustituye el pendiente de decisión de los cortes anteriores únicamente en este alcance. El resolvedor común conserva las señales ya existentes y exige conciliación de las líneas con letras no latinas no reconocidas, sin inferir alergia ni reacción cruzada y conservando la propuesta base. Reutiliza la negación estricta del contrato canónico; una negación no reconocida también queda retenida. No se cambia ese contrato ni se inventa traducción clínica.
