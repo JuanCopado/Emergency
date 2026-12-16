@@ -2,6 +2,8 @@
 
 ## Ampliación de planes tras integración · 13/12/2026 · IMP-12
 
+**[PR267 · fa6884b3](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7758826851) · 16/12/2026 UTC.** CI 33/33 sobre fa6884b3. 78/78 borradores y 572 bloques contrastados con el canon. G parcial. Las pruebas negativas detectaron bloques vacíos, destinos de enlace sustituidos y revisores en blanco en copias alteradas en memoria. Se conserva el texto publicado y se refuerza el control de presentación. Seis PARCIAL, 18 anteriores y 56 vigencias sin cambios. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 **[PR267 · 88731f7e · v37](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7758749114) · 16/12/2026 UTC.** Claude v37 confirma I-1 y alta en 88731f7e (CI 33/33). Se añaden HTA ru y SNC zh/de/ru/ko/id como borradores de Gemini, con ajustes de Claude v37 M-1/M-2 en de/ru [5] y M-3/M-4 en ko/id [2]. 78/78 combinaciones no EN, sin equivalencia clínica acreditada. O-3 reproducido en la función directa y corregido con rechazo explícito de idioma inválido. Seis PARCIAL, 18 anteriores y 56 vigencias sin cambios. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 **[PR267 · 0fa34e9f · v36](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7757985219) · 16/12/2026 UTC.** Claude v36 confirma O-2 y C-1 en el antecedente, CI 35/35. I-1 añade 20 borradores revisados por IA, con 72/78 combinaciones no EN. Se conserva HDA ES y potasio íntegro por K-1 y K-2. Alta por identificador estable en 14 idiomas, sin autorización de uso clínico. Seis PARCIAL, 18 anteriores y 56 vigencias sin cambios. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.

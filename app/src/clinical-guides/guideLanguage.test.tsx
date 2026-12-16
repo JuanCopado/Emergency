@@ -138,6 +138,31 @@ describe('issue #209 · treatment coverage in the active language', () => {
     expect(protectedTokens('do not give 5 mg')).toBe(protectedTokens('give 5 mg'));
   });
 
+  it.each(['blank block', 'changed link', 'blank reviewer'] as const)('rejects invalid draft metadata or content: %s', issue => {
+    const base = guide('cns-infection');
+    const locales = translationCatalog[base.id]!.locales;
+    const original = locales.es!;
+    const entry = structuredClone(original);
+    locales.es = entry;
+    try {
+      if (issue === 'blank reviewer') {
+        entry.review = 'clinically_reviewed';
+        entry.reviewedBy = '   ';
+        expect(guideLanguageState(base, 'es')).toMatchObject({ coverage: 'pending', reason: 'draft' });
+        return;
+      }
+      if (issue === 'blank block') entry.blocks[0]!.text = '   ';
+      else {
+        const block = entry.blocks[1]!;
+        expect(block.text).toContain('www.ncbi.nlm.nih.gov');
+        block.text = block.text.replace('www.ncbi.nlm.nih.gov', 'example.invalid');
+      }
+      const state = guideLanguageState(base, 'es');
+      expect(state.coverage).toBe('blocked');
+      expect(state.blocks).toBeUndefined();
+    } finally { locales.es = original; }
+  });
+
   it('a draft is never reported complete without a recorded clinical reviewer', () => {
     const entry = translationCatalog['pediatric-shock']!.locales.pt!;
     const saved = { review: entry.review, reviewedBy: entry.reviewedBy };
