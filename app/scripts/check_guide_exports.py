@@ -4,9 +4,9 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
-from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
+from defusedxml import ElementTree as ET
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,7 +19,7 @@ def norm(text):
 def body(path, lang):
     if path.suffix == '.docx':
         with ZipFile(path) as archive:
-            doc = ET.fromstring(archive.read('word/document.xml'))
+            doc = ET.fromstring(archive.read('word/document.xml'), forbid_dtd=True)
             if lang == 'ar':
                 assert doc.find('.//{*}bidi') is not None, path
             return norm(''.join(n.text or '' for n in doc.iter() if n.tag.endswith('}t')))
