@@ -467,11 +467,29 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     }
     expectHeld(simulate(row,{moderate:true},'70','85','5,9'));
   });
+  it.each(cases.filter(row=>row.id==='normon-meningitis'))('SNC-B42 $b.id',row=>{
+    const visible=(allergies:string,resistance:boolean)=>{
+      const plan=simulate(row,{resistance},'70','85','6,8','47',allergies);
+      expect(JSON.stringify(plan.lines)).not.toMatch(/vancomicina/i);
+      return project(plan).some(a=>applicability(a)==='APLICABLE' &&
+        JSON.stringify(a).includes('Cobertura adicional de neumococo resistente'));
+    };
+    expect(visible('Sin alergias conocidas',false)).toBe(false);
+    expect(visible('Sin alergias conocidas',true)).toBe(true);
+    expect(visible('Alergia a penicilina',true)).toBe(false);
+    for(const allergy of ['Anafilaxia a vancomicina','Vancomycin','VANCOMICINA Normon','glucopéptidos','Teicoplanina','Sin alergias salvo vancomicina','No consta','']){
+      expect(visible(allergy,true)).toBe(false);
+      const base=simulate(row,{},'70','85','6,8','47',allergy);
+      expect(base.missing).toEqual([]);
+      expect(JSON.stringify(base.actions)).not.toContain('Valorar añadir vancomicina');
+    }
+    expect(visible('Látex',true)).toBe(true);
+  });
   it('cobertura adicional manual · excluida con alergia grave',()=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;
     expect(simulate(row).actions.map(a=>a.title).join(' ')).not.toContain('Cobertura adicional');
     const both={listeria:true,resistance:true,ampBase:'12',ampCount:'4'};
-    expect(simulate(row,both).actions.filter(a=>a.title.includes('Cobertura adicional'))).toHaveLength(2);
+    expect(simulate(row,both,'70','85','6,8','47','Sin alergias conocidas').actions.filter(a=>a.title.includes('Cobertura adicional'))).toHaveLength(2);
     expectHeld(simulate(cases.find(c=>c.id==='severe-allergy')!,both));
   });
   it.each(['ppi-IV','ppi-oral'])('%s · la ficha de otra fase no prescribe IBP intermitente',id=>{

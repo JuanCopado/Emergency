@@ -1,3 +1,4 @@
+import {isAllergyStatusUncertainty} from '../clinical-note/allergyStatus';
 import {classesOf} from '../clinical-note/integration/drugClasses';
 import {products} from './guideProductData';
 import {guideChoices,type Choice,type Selection} from './guideInterventions';
@@ -188,6 +189,16 @@ export function regimens(branch:string,s?:Selection){
 }
 export const moderateCheck='He confirmado K de 6,0 a menos de 6,5 mmol/L con toxicidad ECG e indicación contextual de redistribución según protocolo, tras ponderar el riesgo de hipoglucemia.';
 export const isModerate=(s?:Sample)=>numeric(s?.value)>=6&&numeric(s?.value)<6.5;
+export function vancomycinReviewIssue(allergies:string){
+  const text=allergies.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
+  // A drug/class mention requires reconciliation, not an inferred allergy or cross-reaction.
+  if(/(?:^|[^\p{L}])(?:vanco(?:m[yi]cin[a-z]*)?|vancocin[a-z]*|gl(?:uco|ico|yco)peptid[a-z]*|teicoplanin[a-z]*)(?!\p{L})/u.test(text))
+    return 'Conciliar el antecedente de glucopéptidos antes de considerar vancomicina.';
+  if(!text.trim()||text.split(/[\n;]/u).some(isAllergyStatusUncertainty))
+    return 'Aclarar las alergias antes de considerar vancomicina.';
+  return '';
+}
+
 // Review signal only. A written brand, abbreviation or stem is not proof of cross-reactivity.
 export function needsBetaLactamReview(literal:string){
   const text=literal.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();

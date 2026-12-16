@@ -1,4 +1,4 @@
-import {trandateIssue,needsBetaLactamReview,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis,preparationSafety} from './guideRegimens';
+import {vancomycinReviewIssue,trandateIssue,needsBetaLactamReview,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis,preparationSafety} from './guideRegimens';
 import {checkPeripheralKcl,checkKclReview} from './kclReview';
 import {choiceIssue,guideChoices,isVaricealFocus,type Selection} from './guideInterventions';
 import {checkGuideSample,compareSample,type Sample} from './guidePotassium';
@@ -11,7 +11,7 @@ import {guideReference,type GuideKey} from './guideReference';
 type Option = {id:string;label:string;checks:string[]};
 type Branch = Option & {
   initial:string;
-  steps:[title:string,detail:string,source?:string,betaLactamReview?:string][];
+  steps:[title:string,detail:string,source?:string,betaLactamReview?:string,vancomycinBase?:string][];
   monitor:string;
   destination:string;
   warning:string;
@@ -33,7 +33,8 @@ const infectionInitial='Evaluar vía aérea, perfusión, convulsiones y aislamie
 const infectionDestination='Ingreso hospitalario. Coordinar con infecciosas y activar cuidados críticos ante deterioro de conciencia, crisis o shock.';
 const meningitisDestination=infectionDestination+' En meningitis aguda de cualquier causa, evaluar secuelas neurológicas y auditivas. El control auditivo no sustituye la revisión general de secuelas. Organizar evaluación audiológica formal antes del alta. Si no es posible, programarla dentro de las 4 semanas siguientes al alta y entregar la cita con lugar y hora antes de salir del centro. Si el cribado formal previo al alta fue normal, repetir la evaluación audiológica formal. Ante hipoacusia, derivar con urgencia a rehabilitación auditiva o a valoración de implante coclear. Organizar el seguimiento sin retrasar la evaluación ni el tratamiento agudo (OMS 2025, sección C, incluida C.4).';
 const csfCulture='OMS 2025 A.2.3 · realizar cultivo del LCR y antibiograma de los aislamientos para dirigir el tratamiento. Las pruebas moleculares no los sustituyen.';
-const bacterialStep='Iniciar antibióticos empíricos sin demora según el protocolo aplicable. Valorar dexametasona antes o junto a la primera dosis si está indicada. Revisar alergias a betalactámicos. Ante una reacción previa potencialmente mortal a un betalactámico, evitar esta clase y consultar de inmediato la alternativa del protocolo. La mayoría de las alergias no graves a penicilina permiten usar cefalosporinas. En meningitis bacteriana comunitaria, si procede tras revisar alergias, iniciar ceftriaxona o cefotaxima IV. Si existe cualquier factor de riesgo de Listeria (edad >60 años, embarazo, tratamiento inmunosupresor, trasplante de órgano, neoplasia, infección por VIH avanzada, diabetes mellitus, enfermedad renal terminal, cirrosis hepática o trastorno por consumo de alcohol) y solo si el paciente puede recibir betalactámicos, añadir ampicilina o amoxicilina IV a la pauta empírica inicial, porque las cefalosporinas de tercera generación no cubren Listeria (OMS 2025, B.2.2: recomendación fuerte, certeza muy baja). Dosis según el protocolo aplicable; la aplicación no la selecciona. Si coexiste una reacción previa potencialmente mortal a un betalactámico, obtener del protocolo o de infecciosas la alternativa activa frente a Listeria, sin inferirla. Conciliar las diferencias entre grupos de riesgo de las guías. Valorar añadir vancomicina IV si hay alta resistencia neumocócica local a penicilina o cefalosporinas de tercera generación.';
+const bacterialBase='Iniciar antibióticos empíricos sin demora según el protocolo aplicable. Valorar dexametasona antes o junto a la primera dosis si está indicada. Revisar alergias a betalactámicos. Ante una reacción previa potencialmente mortal a un betalactámico, evitar esta clase y consultar de inmediato la alternativa del protocolo. La mayoría de las alergias no graves a penicilina permiten usar cefalosporinas. En meningitis bacteriana comunitaria, si procede tras revisar alergias, iniciar ceftriaxona o cefotaxima IV. Si existe cualquier factor de riesgo de Listeria (edad >60 años, embarazo, tratamiento inmunosupresor, trasplante de órgano, neoplasia, infección por VIH avanzada, diabetes mellitus, enfermedad renal terminal, cirrosis hepática o trastorno por consumo de alcohol) y solo si el paciente puede recibir betalactámicos, añadir ampicilina o amoxicilina IV a la pauta empírica inicial, porque las cefalosporinas de tercera generación no cubren Listeria (OMS 2025, B.2.2: recomendación fuerte, certeza muy baja). Dosis según el protocolo aplicable; la aplicación no la selecciona. Si coexiste una reacción previa potencialmente mortal a un betalactámico, obtener del protocolo o de infecciosas la alternativa activa frente a Listeria, sin inferirla. Conciliar las diferencias entre grupos de riesgo de las guías.';
+const bacterialStep=bacterialBase+' Valorar añadir vancomicina IV si hay alta resistencia neumocócica local a penicilina o cefalosporinas de tercera generación.';
 const bleedInitial='Valorar protección de la vía aérea ante hematemesis activa o alteración de conciencia. Revisar perfusión, pérdidas, antitrombóticos y comorbilidad. Obtener accesos venosos, hemograma seriado y pruebas de compatibilidad. La hematoquecia con shock puede tener origen alto. Activar soporte de hemorragia mayor si procede.';
 const tamponadeInitial='Activar cardiología y cirugía cardiaca. Valorar perfusión y realizar ecografía cardiaca inmediata sin interrumpir la reanimación. Correlacionar distribución del derrame, colapso derecho y congestión venosa. Excluir otras causas de shock. La PA conservada no lo descarta. Si hay inestabilidad, drenar sin esperar la puntuación (ESC 2025 §11.8.3). En el triaje, valorar pericardiocentesis inmediata con >6 puntos en al menos 2 categorías (Fig. 12), si el acceso es seguro y no hay indicación quirúrgica.';
 const tamponadeMonitor='Tras el drenaje, reevaluar presión, perfusión, conciencia y ecografía. Si persiste shock, buscar reacumulación, coágulos, sangrado o disfunción ventricular.';
@@ -120,14 +121,14 @@ const branches:Record<GuideKey,Branch[]>={
       id:'bacterial-lp',label:'Meningitis bacteriana con punción inmediata segura',
       checks:[infectionReview,'He confirmado sospecha bacteriana y que la punción lumbar es segura y no demora el antibiótico.'],
       initial:infectionInitial,
-      steps:[['Muestras','Obtener líquido cefalorraquídeo si continúa siendo seguro y no retrasa el tratamiento.'],['Cobertura bacteriana',bacterialStep]],
+      steps:[['Muestras','Obtener líquido cefalorraquídeo si continúa siendo seguro y no retrasa el tratamiento.'],['Cobertura bacteriana',bacterialStep,undefined,undefined,bacterialBase]],
       monitor:'Vigilar conciencia, crisis y perfusión. Revisar celularidad, glucosa, proteínas, Gram, cultivo y pruebas moleculares del LCR. Ajustar cobertura al resultado. '+csfCulture,
       destination:meningitisDestination,warning:'Si la punción deja de ser segura, diferirla sin retrasar los antimicrobianos.',
     },
     {
       id:'bacterial-defer',label:'Meningitis bacteriana con punción diferida',
       checks:[infectionReview,'He confirmado sospecha bacteriana y que la punción es insegura o demoraría el tratamiento.'],
-      initial:infectionInitial,steps:[['Cobertura bacteriana',bacterialStep]],
+      initial:infectionInitial,steps:[['Cobertura bacteriana',bacterialStep,undefined,undefined,bacterialBase]],
       monitor:'Reevaluar conciencia, crisis y perfusión tras estabilizar. Revisar por qué se difirió la punción y realizarla en cuanto sea segura, aunque se haya iniciado el antibiótico. Revisar cultivos y pruebas moleculares para adaptar la cobertura. '+csfCulture,
       destination:meningitisDestination,warning:'No esperar a la TC ni a la punción para tratar. Valorar indicaciones específicas de neuroimagen.',
     },
@@ -341,6 +342,8 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     hold('*','Conciliar alergia a betalactámicos con infecciosas antes de proponer esta cobertura.');
   const amp=selection.listeria?noridem(episode,selection):undefined;
   if(amp?.issue)hold('*',amp.issue);
+  const vancomycinIssue=vancomycinReviewIssue(episode.allergies);
+  if(selection.resistance&&vancomycinIssue)hold('*',vancomycinIssue);
   const extra=additionalCoverage.filter(p=>p.id==='listeria'?selection.listeria===true:selection.resistance===true);
   if(extra.length&&profile?.id!=='normon-meningitis')hold('*','La cobertura adicional exige confirmar la pauta de base compatible. Revisar alergias y riesgo.');
   const adjunct=selection.adjunct?adjunctFor(branchId,selection):undefined;
@@ -367,9 +370,10 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     return {missing,blocks,actions:[{id,title:branch.label,status,source,detail:excluded?'Rama excluida.':'Rama pendiente de revisión.'}],
       initial:[],lines:[],monitoring:[],destination:[],warnings:[],sourceIds};
   }
-  const actions:PlanAction[]=steps.map(([title,detail,ref,betaLactamReview],i)=>({
+  const actions:PlanAction[]=steps.map(([title,detail,ref,betaLactamReview,vancomycinBase],i)=>({
     id:id+'-'+i,title,status:'CONDICIONAL',source:ref??source,
-    detail:reconcileBetaLactam&&betaLactamReview?betaLactamReview:detail,
+    detail:vancomycinBase&&vancomycinIssue?vancomycinBase+' '+vancomycinIssue:
+      reconcileBetaLactam&&betaLactamReview?betaLactamReview:detail,
   }));
   const lines:Array<PlanSnapshot['lines'][number]>=[];
   const initial=match?.receipt?[match.receipt,branch.initial]:[branch.initial];

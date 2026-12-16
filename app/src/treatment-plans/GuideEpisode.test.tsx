@@ -31,6 +31,8 @@ function Episode(){
     <button onClick={()=>setDraft(d=>({...d,age:'16'}))}>Modificar edad</button>
     {['48 85','80 85','70 85','70 15','70 50','70 7'].map(pair=><button key={pair} onClick={()=>
       setDraft(d=>({...d,therapyWeight:pair.split(' ')[0]!,workspaceText:'Caso simulado. ClCr '+pair.split(' ')[1]+' mL/min.'}))}>Datos renales {pair}</button>)}
+    <button onClick={()=>setDraft(d=>({...d,allergies:'Sin alergias conocidas'}))}>Alergias descartadas</button>
+    <button onClick={()=>setDraft(d=>({...d,allergies:'Anafilaxia a vancomicina'}))}>Alergia a vancomicina</button>
     <button onClick={()=>setDraft(d=>({...d,allergies:'P.N.CR. (anafilaxia)'}))}>Antecedente ambiguo</button>
     <button onClick={()=>setDraft(d=>({...d,allergies:'Trandate'}))}>Alergia a Trandate</button>
     <output data-testid="note">{draft.workspaceFinal}</output>
@@ -803,6 +805,9 @@ it.each(manualProfiles.flatMap(row=>{
   if(row.id==='tension-pneumothorax')variants.push({...row,edit:'lado'});
   if(row.profile.id.startsWith('hikma-')&&row.profile.id!=='hikma-dialysis')variants.push({...row,edit:'ClCr'});
   if(row.profile.product)variants.push({...row,edit:'producto'});
+  if(row.profile.id==='normon-meningitis'){
+    variants.push({...row,edit:'anafilaxia'},{...row,edit:'antecedente'});
+  }
   if(row.profile.id.startsWith('trandate-'))variants.push({...row,edit:'bolo/perfusión'});
   if(row.id==='cardiac-tamponade-pericardial-emergency')variants.push({...row,edit:'abordaje'});
   return variants;
@@ -810,6 +815,7 @@ it.each(manualProfiles.flatMap(row=>{
   'modalidad manual · $branch.id / $profile.id · revisión y exportación · editar $edit',async({id,branch,profile,edit})=>{
     mount(id);
     const pid=profile.id;
+    if(pid==='normon-meningitis')fireEvent.click(screen.getByText(edit==='antecedente'?'Alergia a vancomicina':'Alergias descartadas'));
     const weight=pid==='glypressin-under'?'48':pid==='glypressin-over'?'80':'70';
     const cl=({'hikma-low':'15','hikma-intermediate':'50','hikma-very-low':'7'} as Record<string,string>)[pid]??'85';
     fireEvent.click(screen.getByText('Datos renales '+weight+' '+cl));
@@ -892,6 +898,15 @@ it.each(manualProfiles.flatMap(row=>{
     expect(verify).toBeEnabled();
     fireEvent.click(verify);
     if(pid==='normon-meningitis'){
+      const resistant=ui.getByLabelText(/He confirmado alta resistencia/);
+      if(edit==='antecedente'){
+        expect(resistant).toBeDisabled();
+        expect(resistant).not.toBeChecked();
+        expect(ui.getByText(/Conciliar el antecedente de glucopéptidos/)).toBeVisible();
+        expect(verify).toBeChecked();
+        return;
+      }
+      expect(resistant).toBeEnabled();
       const coverage=ui.getByLabelText(/He confirmado riesgo de Listeria/);
       expect(coverage).toBeDisabled();
       change('Noridem · pauta habitual antes del ajuste (g/día)','12');
@@ -901,7 +916,8 @@ it.each(manualProfiles.flatMap(row=>{
       change('Noridem · número de dosis al día','3');
       expect(coverage).not.toBeChecked();
       fireEvent.click(coverage);
-      fireEvent.click(ui.getByLabelText(/He confirmado alta resistencia/));
+      fireEvent.click(resistant);
+      expect(resistant).toBeChecked();
     }
     if(pid.startsWith('shift-')||pid==='normon-meningitis')fireEvent.click(ui.getByLabelText(/Añadir adyuvante/));
     if(branch.id==='variceal')fireEvent.click(ui.getByLabelText(/Incluir en la simulación/));
@@ -984,6 +1000,15 @@ it.each(manualProfiles.flatMap(row=>{
       if(pid.startsWith('shift-'))expect(doc).toContain('Salbutamol');
       if(profile.line)expect(doc).toContain(profile.line.dose);
       if(branch.id==='variceal')expect(doc).toContain('Profilaxis antibiótica · Baveno VII');
+    }
+    if(edit==='anafilaxia'){
+      fireEvent.click(screen.getByText('Alergia a vancomicina'));
+      expect(episodePlanDocumentsCurrent(current)).toBe(false);
+      expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
+      fireEvent.click(screen.getByText('Alergias descartadas'));
+      expect(episodePlanDocumentsCurrent(current)).toBe(false);
+      expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
+      return;
     }
     if(edit==='abordaje'){
       change('Rama clínica',branch.id==='surgical'?'percutaneous':'surgical');

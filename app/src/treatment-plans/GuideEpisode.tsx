@@ -1,4 +1,4 @@
-import {trandateChecks,trandateIssue,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {vancomycinReviewIssue,trandateChecks,trandateIssue,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {RegimenDetails} from './RegimenDetails';
 import {guideLabels} from './guideLabels';
 import {peripheralFields,braunContraindications,checkKclReview,kclProducts} from './kclReview';
@@ -107,6 +107,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
     kclProduct:String(fields.kclProduct??''),kclRenal:String(fields.kclRenal??''),considered,focus:String(fields.focus??''),focusConfirmed:fields.focusReviewed===true,
     option:String(fields.option??''),confirmed:fields.optionReviewed===true,
     pleuralConfirmation:String(fields.pleuralConfirmation??''),side:String(fields.side??''),site:String(fields.site??''),device:String(fields.device??'')};
+  const vancomycinIssue=vancomycinReviewIssue(episode.allergies);
   const ampIssue=selection.regimen==='normon-meningitis'?noridem(episode,selection).issue:'';
   const adjunct=selected?.id==='hyper-ecg'&&isModerate(sample)?undefined:adjunctFor(selected?.id??'',selection);
   const profiles=regimens(selected?.id??'',selection);
@@ -308,7 +309,8 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
                   ...(field==='ampBase'?{ampDaily:''}:{}),[field]:e.target.value,listeria:false,safety:false})}/></label>)}
           <p aria-live="polite">{ampIssue}</p>
         </>}
-        <label><input type="checkbox" disabled={!selection.reviewedRegimen||p.id==='listeria'&&!!ampIssue} checked={fields[p.id]===true}
+        {p.id==='resistance'&&vancomycinIssue&&<p role="alert">{vancomycinIssue}</p>}
+        <label><input type="checkbox" disabled={!selection.reviewedRegimen||(p.id==='listeria'?!!ampIssue:!!vancomycinIssue)} checked={fields[p.id]===true}
           onChange={e=>write({...fields,[p.id]:e.target.checked,safety:false})}/> {p.check}</label>
       </fieldset>)}
       {adjunct&&<fieldset className="space-y-2 rounded-xl border p-3" data-adjunct>
