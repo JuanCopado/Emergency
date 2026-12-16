@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from zipfile import ZipFile
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -48,7 +49,11 @@ class DocumentLanguages(unittest.TestCase):
                     export_sections_docx(sections, target)
                     with ZipFile(target) as z:
                         xml = z.read("word/document.xml").decode()
-                    self.assertIn(value, xml)
+                    paragraphs = re.findall(r"<w:p>(.*?)</w:p>", xml, re.DOTALL)
+                    self.assertIn(value, [re.sub(r"<[^>]+>", "", paragraph) for paragraph in paragraphs])
+                    if code == "ar":
+                        self.assertIn("<w:rtl/>", xml)
+                        self.assertIn('<w:rtl w:val="0"/></w:rPr><w:t xml:space="preserve">(TEST 120/80 mmHg) · SpO2 98%', xml)
                     self.assertEqual("<w:bidi/>" in xml, code == "ar")
                     export_sections_pdf(report, target, report_body=True, language=code)
                     self.assertTrue(target.read_bytes().startswith(b"%PDF"))

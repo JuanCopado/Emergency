@@ -697,6 +697,34 @@ def export_docx(note, out_path, document="full", plan_course_transfer=None):
     return export_sections_docx(note_to_sections(note, document, plan_course_transfer), out_path)
 
 
+def _arabic_word_runs(text):
+    """Emit logical text in source order. Let Word place runs, never reverse digits."""
+    result = []
+    for line_index, line in enumerate(text.split("\n")):
+        if line_index:
+            result.append("<w:r><w:br/></w:r>")
+        # Keep marks bound to the preceding letter. Explicitly mark only Arabic
+        # letters and their spacing, leaving Latin units and numeric runs LTR.
+        arabic = False
+        start = 0
+        for i, char in enumerate(line):
+            direction = unicodedata.bidirectional(char)
+            use_rtl = direction == "AL" or (arabic and direction in {"NSM", "WS"})
+            if arabic != use_rtl:
+                if i > start:
+                    result.append(_word_run(line[start:i], arabic))
+                start = i
+                arabic = use_rtl
+        if line:
+            result.append(_word_run(line[start:], arabic))
+    return "".join(result)
+
+
+def _word_run(text, rtl):
+    direction = '<w:rtl/><w:lang w:bidi="ar-SA"/>' if rtl else '<w:rtl w:val="0"/>'
+    return f'<w:r><w:rPr>{direction}</w:rPr><w:t xml:space="preserve">{_xml_escape(text)}</w:t></w:r>'
+
+
 def export_sections_docx(sections, out_path, running_header=None):
     paras=[]
     for idx,(heading,lines) in enumerate(sections):
@@ -715,8 +743,10 @@ def export_sections_docx(sections, out_path, running_header=None):
                         if unicodedata.bidirectional(c) in {"L", "R", "AL"}), "L") in {"AL", "R"}
             if rtl:
                 keep += '<w:bidi/>'
-            runs = '<w:rPr><w:lang w:bidi="ar-SA"/></w:rPr>' + runs
-        return f'<w:p><w:pPr><w:pStyle w:val="{style}"/>{keep}</w:pPr><w:r>{runs}</w:r></w:p>'
+            content = _arabic_word_runs(text)
+        else:
+            content = f"<w:r>{runs}</w:r>"
+        return f'<w:p><w:pPr><w:pStyle w:val="{style}"/>{keep}</w:pPr>{content}</w:p>'
     def block_xml(style,text):
         # A01 (06/12/2026): a multi-line text keeps its paragraph structure; the lines of one block (no blank line
         # between them) stay together when they fit. Word/LibreOffice may still paginate differently; no data is hidden.
