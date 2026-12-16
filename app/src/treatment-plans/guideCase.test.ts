@@ -468,6 +468,9 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{moderate:true},'70','85','5,9'));
   });
   const histories=[
+    // F-VAN-03: review signals only; Targocide is an ambiguous written stem, not a verified product.
+    'glikopeptit alerjisi','醣肽類過敏','タゴシッド','ग्लाइकोपेप्टाइड',
+    'टेकोप्लानिन','غليكوببتيد','الببتيدات السكرية','Targocide',
     // F-VAN-02: independent audit literals, retained verbatim before Unicode normalization.
     'حساسية من فانكومايسين','فانكومايسين','تايكوبلانين','वैंकोमाइसिन','वैनकोमायसिन',
     'glikopeptid','glikopeptida','teikoplanin','Glykopeptid-Allergie',
@@ -479,7 +482,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     'Анафилаксия на ванкомицин','バンコマイシン アナフィラキシー','반코마이신 아나필락시스',
     'वैनकोमाइसिन से एनाफिलैक्सिस','Vankomisin anafilaksisi','Anafilaksis vankomisin','حساسية من فانكوميسين',
   ];
-  it.each(['Látex','Lípidos','Sin alergias conocidas','vancouver'])('SNC/G4 · no atribuir señal de glucopéptidos a %s',history=>{
+  it.each(['Látex','Lípidos','Sin alergias conocidas','vancouver','Penicilina','Glucosa'])('SNC/G4 · no atribuir señal de glucopéptidos a %s',history=>{
     expect(vancomycinReviewIssue(history)).toBe('');
   });
   it.each(cases.filter(row=>row.id==='normon-meningitis').flatMap(row=>

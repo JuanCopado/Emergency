@@ -1,5 +1,11 @@
 # IMP-12 · Evaluación de referencias en PR267
 
+## F-VAN-03 · variantes reproducidas de v43 · 16/12/2026
+
+[Claude v43](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7781202666) acredita ccdaa72a: CI 33/33, F-VAN-02 cerrado y los cierres anteriores conservados. Reproduce ocho entradas adicionales sin señal, incluida la grafía dudosa Targocide. Se añaden las siete variantes indicadas de clase/fármaco y se amplían los stems latinos de glikopeptit y Targocid. Targocide solo exige conciliación como texto ambiguo: no se identifica como producto verificado ni se infiere reacción cruzada. No cambian dosis, pautas o decisiones clínicas.
+
+Vitest: 583/583 entre guideCase y GuideEpisode, incluidos los ocho antecedentes en ambas ramas y seis controles negativos del helper. Tipos y lint focal correctos. Chrome 159.0.8154.59: 392/392 comprobaciones, ocho entradas y seis controles por dos ramas y 14 idiomas, con propuesta base conservada, bloqueo selectivo y dirección LTR/RTL. Un intento del arnés esperaba incorrectamente bloquear Penicilina mediante la señal de glucopéptidos; se corrigió esa expectativa, sin cambiar producto, y pasó el recorrido completo. La regla general propuesta por Claude para texto no latino no reconocido requiere decisión expresa del propietario; se ha solicitado sin detener la corrección de las entradas reproducidas. Esta entrega no la activa. SNC-B sigue pendiente de protocolo individual validado. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 ## F-VAN-02 · conciliación de antecedentes · 16/12/2026
 
 [Hallazgo independiente de Claude sobre b987ff82](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7780311696). Se reprodujeron los 18 literales sin señal de conciliación. El mismo resolvedor compartido por interfaz y constructor reconoce ahora las grafías indicadas de vancomicina, glucopéptidos y teicoplanina, incluida la marca rusa. La señal exige conciliación conservadora; no diagnostica alergia ni reacción cruzada. Las dos ramas bacterianas conservan la propuesta base y bloquean la cobertura adicional incluso ante selección forzada. Sin cambios de dosis, pautas, fechas de revisión o decisiones médicas.
