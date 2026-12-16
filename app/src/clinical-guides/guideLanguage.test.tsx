@@ -73,6 +73,16 @@ describe('issue #209 · treatment coverage in the active language', () => {
     }
   });
 
+  it('C-1 limits the two nondiagnostic examinations to suspected small-bowel bleeding', () => {
+    const id = 'upper-gi-bleeding';
+    const blocks = canonicalBlocks(guide(id).sectionBody);
+    const index = blocks.findIndex(text => text.includes('For lower-source evaluation'));
+    expect(blocks[index]).toContain('For lower-source evaluation, and for suspected small-bowel bleeding after nondiagnostic upper and lower endoscopy, use');
+    const es = translationCatalog[id]!.locales.es!.blocks[index]!;
+    expect(es.source).toBe(blockHash(blocks[index]!));
+    expect(es.text).toContain('Para estudiar un origen bajo, o ante sospecha de sangrado del intestino delgado tras endoscopia alta y baja no diagnósticas,');
+  });
+
   it('blocks a draft when the canonical source changes or a number is altered', () => {
     const base = guide('potassium-emergencies');
     expect(guideLanguageState({ ...base, sectionBody: base.sectionBody.replace('30 mL IV over 10 minutes', '30 mL IV over 5 minutes') }, 'es')).toMatchObject({ coverage: 'blocked', reason: 'source_changed' });
