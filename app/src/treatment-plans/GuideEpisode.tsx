@@ -1,4 +1,5 @@
 import {vancomycinReviewIssue,trandateChecks,trandateIssue,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
+import {SncBControls} from './SncBControls';
 import {RegimenDetails} from './RegimenDetails';
 import {guideLabels} from './guideLabels';
 import {peripheralFields,braunContraindications,checkKclReview,kclProducts} from './kclReview';
@@ -101,6 +102,10 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
     trandateAirway:String(fields.trandateAirway??''),trandateCardiac:String(fields.trandateCardiac??''),
     ampBase:String(fields.ampBase??''),ampCount:String(fields.ampCount??''),ampDaily:String(fields.ampDaily??''),
     moderate:fields.moderate===true,listeria:fields.listeria===true,resistance:fields.resistance===true,
+    vanRequest:fields.vanRequest===true,vanProduct:String(fields.vanProduct??''),vanPhase:String(fields.vanPhase??''),
+    vanMgKg:String(fields.vanMgKg??''),vanDiluent:String(fields.vanDiluent??''),vanPregnancyExcluded:fields.vanPregnancyExcluded===true,
+    vanRenalStable:fields.vanRenalStable===true,vanNoAminoglycoside:fields.vanNoAminoglycoside===true,
+    vanSevereAllergy:String(fields.vanSevereAllergy??''),vanConfirmed:fields.vanConfirmed===true,
     kDiluent:String(fields.kDiluent??''),kVolume:String(fields.kVolume??''),kAmount:String(fields.kAmount??''),kConcentration:String(fields.kConcentration??''),
     kRate:String(fields.kRate??''),kDaily:String(fields.kDaily??''),adjunct:String(fields.adjunct??''),regimen:String(fields.regimen??''),reviewedRegimen:String(fields.reviewedRegimen??''),prophylaxis:fields.prophylaxis===true,
     braunReview:String(fields.braunReview??''),kclReviewedProduct:String(fields.kclReviewedProduct??''),kclDiuresis:String(fields.kclDiuresis??''),
@@ -311,7 +316,15 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
         </>}
         {p.id==='resistance'&&vancomycinIssue&&<p role="alert">{vancomycinIssue}</p>}
         <label><input type="checkbox" disabled={!selection.reviewedRegimen||(p.id==='listeria'?!!ampIssue:!!vancomycinIssue)} checked={fields[p.id]===true}
-          onChange={e=>write({...fields,[p.id]:e.target.checked,safety:false})}/> {p.check}</label>
+          onChange={e=>write({...fields,[p.id]:e.target.checked,safety:false,
+            ...(p.id==='resistance'?{vanRequest:false,vanConfirmed:false}:{})})}/> {p.check}</label>
+        {p.id==='resistance'&&<SncBControls selection={selection}
+          baseReviewed={selection.resistance&&!!selection.reviewedRegimen&&!vancomycinIssue}
+          edit={(field,value)=>write({...fields,vanConfirmed:false,safety:false,
+            ...(field==='vanPhase'?{vanMgKg:''}:{}),
+            ...(field==='vanProduct'?{vanNoAminoglycoside:false}:{}),
+            ...(field==='vanSevereAllergy'&&value==='yes'?{vanRequest:false,resistance:false}:{}),
+            [field]:value})}/>}
       </fieldset>)}
       {adjunct&&<fieldset className="space-y-2 rounded-xl border p-3" data-adjunct>
         <legend>{adjunct.label}</legend>

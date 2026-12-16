@@ -7,6 +7,7 @@ import type {EpisodePlanFacts} from './episodePlanFacts';
 import type {PlanSnapshot} from './planDocument';
 import type {PlanAction} from './planAction';
 import {guideReference,type GuideKey} from './guideReference';
+import {evaluateSncB,sncBAllergyNote,type SncBSelection} from './sncB';
 
 type Option = {id:string;label:string;checks:string[]};
 type Branch = Option & {
@@ -266,7 +267,7 @@ export function pleuralIssue(branch:string,s:Selection){
   return s.pleuralConfirmation===key?'':'Confirmar explícitamente lado, sitio y material con el protocolo local.';
 }
 
-export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,episode:EpisodePlanFacts,sample?:Sample,selection:Selection={}):PlanSnapshot{
+export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,episode:EpisodePlanFacts,sample?:Sample,selection:Selection&SncBSelection={}):PlanSnapshot{
   const {hold,exclude,blocks,missing}=actionChecks();
   const branch=branches[key].find(b=>b.id===branchId);
   const id=key+'-'+branchId;
@@ -343,8 +344,13 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const amp=selection.listeria?noridem(episode,selection):undefined;
   if(amp?.issue)hold('*',amp.issue);
   const vancomycinIssue=vancomycinReviewIssue(episode.allergies);
-  if(selection.resistance&&vancomycinIssue)hold('*',vancomycinIssue);
-  const extra=additionalCoverage.filter(p=>p.id==='listeria'?selection.listeria===true:selection.resistance===true);
+  const bacterialSnc=key==='cns-infection'&&(branchId==='bacterial-lp'||branchId==='bacterial-defer');
+  const individualSnc=bacterialSnc&&selection.vanRequest===true;
+  if(selection.resistance&&vancomycinIssue&&!individualSnc)hold('*',vancomycinIssue);
+  const snc=individualSnc?evaluateSncB(episode,selection,vancomycinIssue,
+    selection.resistance===true&&profile?.id==='normon-meningitis'&&selection.reviewedRegimen===profile.id):undefined;
+  const extra=additionalCoverage.filter(p=>p.id==='listeria'?selection.listeria===true:
+    selection.resistance===true&&!individualSnc&&selection.vanSevereAllergy!=='yes');
   if(extra.length&&profile?.id!=='normon-meningitis')hold('*','La cobertura adicional exige confirmar la pauta de base compatible. Revisar alergias y riesgo.');
   const adjunct=selection.adjunct?adjunctFor(branchId,selection):undefined;
   if(selection.adjunct&&(!adjunct||selection.adjunct!==adjunct.id||!choice||choiceIssue(choice,sample)||
@@ -356,7 +362,8 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const steps:Branch['steps']=[...branch.steps];
   if(safety&&profile?.id!==safety.regimen)steps.push([safety.title,safety.detail,safety.source]);
   const sourceIds=[...new Set([source,...steps.map(step=>step[2]??source),citation,
-    ...selectedProfiles.flatMap(p=>p.extra?[p.source,p.extra]:[p.source]),...(product?.source?[product.source]:[])])];
+    ...selectedProfiles.flatMap(p=>p.extra?[p.source,p.extra]:[p.source]),...(product?.source?[product.source]:[]),
+    ...(snc?.line?.sources??[])])];
   if(sourceIds.some(s=>!doc.sources.some(ref=>ref.id===s&&ref.url.startsWith('https://'))))
     hold('*','Falta una fuente verificable para esta rama.');
   for(const check of [scope,...branch.checks]){
@@ -372,10 +379,16 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   }
   const actions:PlanAction[]=steps.map(([title,detail,ref,betaLactamReview,vancomycinBase],i)=>({
     id:id+'-'+i,title,status:'CONDICIONAL',source:ref??source,
-    detail:vancomycinBase&&vancomycinIssue?vancomycinBase+' '+vancomycinIssue:
+    detail:vancomycinBase&&(vancomycinIssue||selection.vanSevereAllergy==='yes')?vancomycinBase+(vancomycinIssue?' '+vancomycinIssue:''):
       reconcileBetaLactam&&betaLactamReview?betaLactamReview:detail,
   }));
   const lines:Array<PlanSnapshot['lines'][number]>=[];
+  if(snc?.line)lines.push(snc.line);
+  for(const issue of snc?.issues??[])hold('guide-snc-b-first-dose',issue);
+  if(bacterialSnc&&selection.vanSevereAllergy==='yes'){
+    actions.push({id:id+'-snc-b-allergy-note',title:'Valoración especializada · meningitis comunitaria',
+      status:'CONDICIONAL',detail:sncBAllergyNote,source:'cns-infection'});
+  }
   const initial=match?.receipt?[match.receipt,branch.initial]:[branch.initial];
   initial.push('Criterios de selección confirmados por el revisor en simulación · '+branch.checks.join(' '));
   if(selection.option&&!choice)hold('option','Revisar la alternativa. No corresponde a esta rama.');
@@ -418,7 +431,8 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     considered.push(alternative.label+' — '+reason);
   }
   const scopeNote=lines.length?'':' Sin líneas farmacológicas individualizadas. Las menciones de fármacos no constituyen órdenes.';
-  const warnings=[branch.warning,'Alcance parcial · '+pendingScope[key]+scopeNote];
+  const scopeCopy=snc?.line?pendingScope[key].replace('Sin pauta individual de vancomicina.','Primera dosis manual de vancomicina en simulación.'):pendingScope[key];
+  const warnings=[branch.warning,'Alcance parcial · '+scopeCopy+scopeNote];
   if(branchId==='hypo-iv'&&!product)warnings.push('Sin presentación de KCl seleccionada. La revisión de la rama no confirma producto, dosis ni velocidad.');
   if(product&&!peripheral)warnings.push('Presentación revisada sin pauta periférica individualizada. Los límites de la ficha no son una prescripción.');
   if(branchId==='organ-injury'&&!profile)warnings.push('Sin perfil antihipertensivo individualizado. La elección del objetivo no confirma un fármaco ni su titulación.');

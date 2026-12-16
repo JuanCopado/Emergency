@@ -57,6 +57,58 @@ async function enter(){
   return within(await screen.findByTestId('guide-case-form'));
 }
 function pleuralDevice(branch:string){return branch==='catheter'?'Catéter de descompresión':'Equipo de toracostomía abierta y tubo de drenaje';}
+it.each([
+  ['bacterial-lp','producto'],['bacterial-defer','peso'],['bacterial-defer','ClCr'],
+] as const)('SNC-B · %s verifica transferencia e invalida al modificar %s',async(branch,edit)=>{
+  mount('cns-infection');
+  fireEvent.click(screen.getByText('Alergias descartadas'));
+  fireEvent.click(screen.getByText('Datos renales 70 85'));
+  const ui=await enter();
+  const change=(label:string|RegExp,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
+  change('Rama clínica',branch);
+  change(/Producto, fase o técnica/,'normon-meningitis');
+  const profile=regimens(branch).find(p=>p.id==='normon-meningitis')!;
+  fireEvent.click(ui.getByLabelText(profile.check));
+  fireEvent.click(ui.getByLabelText(/He confirmado alta resistencia/));
+  change('Alergia grave a vancomicina','no');
+  fireEvent.click(ui.getByLabelText('Proponer primera dosis en simulación'));
+  expect(ui.getByLabelText('Producto de vancomicina')).toHaveValue('');
+  change('Producto de vancomicina','85651');
+  change('Modalidad de primera dosis','ordinary');
+  change('Dosis elegida de vancomicina (mg/kg)','20');
+  change('Diluyente de vancomicina','saline');
+  fireEvent.click(ui.getByLabelText(/Embarazo descartado/));
+  fireEvent.click(ui.getByLabelText(/Función renal conciliada/));
+  fireEvent.click(ui.getByLabelText(/He revisado preparación, vigilancia y lavado/));
+  for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))
+    fireEvent.change(el,{target:{value:'yes'}});
+  fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
+  for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
+  const close=ui.getByText('Vincular actuaciones revisadas');
+  expect(close).toBeEnabled();
+  fireEvent.click(close);
+  expect(episodePlanDocumentsCurrent(current)).toBe(true);
+  expect(current.adultPlanReview?.evidenceRefs?.map(ref=>ref.id)).toContain('link-149d75bbcb46e6');
+  expect(current.discharge.report).toContain('1500 mg');
+
+  const note=structuredClone(rawNote) as ClinicalNotePayload;
+  note.encounter.encounter_id=current.encounter;
+  note.language='es-ES';
+  note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+  note.evidence_refs=current.adultPlanReview!.evidenceRefs;
+  Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true});
+  Object.assign(note.clinician_validation,{reviewed:true});
+  expect(candidateExportProjection(note,current,{}).sections.medications).toContain('1500 mg');
+  if(edit==='producto'){
+    change('Producto de vancomicina','67282');
+    change('Producto de vancomicina','85651');
+  }else{
+    fireEvent.click(screen.getByText(edit==='peso'?'Datos renales 80 85':'Datos renales 70 50'));
+    fireEvent.click(screen.getByText('Datos renales 70 85'));
+  }
+  expect(episodePlanDocumentsCurrent(current)).toBe(false);
+  expect(candidateExportProjection.bind(null,note,current,{})).toThrow(/nueva revisión/);
+});
 beforeEach(async()=>{await i18n.changeLanguage('es');});
 afterEach(()=>{cleanup();vi.restoreAllMocks();});
 it.each([

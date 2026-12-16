@@ -1,5 +1,15 @@
 # IMP-12 · Evaluación de referencias en PR267
 
+## SNC-B · P1–P4 · candidato aislado desde f2574015
+
+El propietario confirmó directamente las cuatro decisiones del [acta SNC-B](https://drive.google.com/file/d/1SJoLdJZpOOiXfkj9K35uE0JyL5QpgBv8/view). La rama `work/imp12-snc-b-20261216` parte de `f2574015ae1858ba6b7f58a296a2dc91ed5ba460`. Evaluación exclusivamente sintética.
+
+La primera dosis requiere selección manual de cobertura de base compatible, fase, dosis por peso, diluyente y presentación de AEMPS. P2 limita la propuesta a 2.000 mg como política del propietario. P4 redondea a 250 mg. Los empates positivos suben al múltiplo siguiente antes de aplicar el tope. P3 bloquea la vancomicina ante alergia grave y dirige a revisión especializada. Se conservan las guardas de conciliación de glucopéptidos. Una extensión retenida conserva la línea de base admisible. Se exige confirmar el lavado de vía.
+
+Fuentes vinculadas por presentación: [Normon 85651](https://cima.aemps.es/cima/dochtml/ft/85651/FT_85651.html), [Sala 67282](https://cima.aemps.es/cima/dochtml/ft/67282/FichaTecnica_67282.html), [MIP 78672](https://cima.aemps.es/cima/dochtml/ft/78672/FT_78672.html) y [OMS 2025 B.2.2](https://www.who.int/publications/i/item/9789240108042). El seguimiento de ficha es orientativo. ClCr por sí solo no confirma función renal normal.
+
+Los cambios del episodio o de selección invalidan la revisión. Las traducciones pendientes conservan la consulta voluntaria del original identificado. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 ## F-VAN-03g · grafías francesas y límites de marcas ignorables · 16/12/2026
 
 El [dictamen estático externo sobre944afd1f](https://docs.google.com/document/d/1KzcBnbqksozT6__VpSrqQ5oApaZ0ATSs/edit) considera corregido03f pero deja un P2 preexistente: dalbavancine, oritavancine y télavancine sin señal, y pérdida de límite con U+034F. Se reproduce en el resolvedor y en construcción forzada de ambas ramas bacterianas. La regresión final antes de corregir da 23 fallos y ocho controles correctos (622 pruebas anteriores excluidas por el filtro). No se considera cerrado ese residual por los dictámenes de alcance más estrecho v49/v50.
