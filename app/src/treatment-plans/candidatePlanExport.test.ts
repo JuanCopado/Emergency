@@ -6,7 +6,7 @@ import type {Draft} from '../clinical-note/draft';
 import {suggestTherapeuticPlan,validateTherapeuticPlan} from '../clinical-note/api';
 import {syntheticTherapeuticPlan,syntheticTherapeuticReview} from '../test/fixtures/therapeuticPlan';
 import {synchronizeEpisodePlanDocuments} from './episodePlanDocuments';
-import {candidateExportProjection,createCandidateExportBridge} from './candidatePlanExport';
+import {assertSncBExportAllergy,candidateExportProjection,createCandidateExportBridge} from './candidatePlanExport';
 vi.mock('../clinical-note/api',()=>({suggestTherapeuticPlan:vi.fn(),validateTherapeuticPlan:vi.fn()}));
 function fixture(allergyLine='Alergias: Penicilina'){
  const note=structuredClone(rawNote) as ClinicalNotePayload;
@@ -40,6 +40,14 @@ it('C47: «Alergias: no conocidas.» se proyecta como none_known con el literal,
  const{note,draft}=fixture('Alergias: no conocidas.');
  const h=candidateExportProjection(note,draft,{}).note.history;
  expect(h.allergies).toEqual([]);expect(h.allergy_status).toBe('none_known');expect(h.allergy_statement).toBe('no conocidas.');
+});
+it('rejects an incompatible export of a different plan or of an unlinked history after recording severe SNC-B allergy',()=>{
+ const {note,draft}=fixture('Alergias: Sin alergias conocidas');
+ draft.adultPlanDrafts['cns-infection']={version:1,review:null,context:{vanSevereAllergy:'yes'}};
+ expect(()=>candidateExportProjection(note,draft,{})).toThrow(/Registrar la alergia grave/);
+ const unlinked={...draft,adultPlanReview:null};
+ expect(()=>assertSncBExportAllergy(unlinked,'','Sin alergias conocidas')).toThrow(/Registrar la alergia grave/);
+ expect(()=>assertSncBExportAllergy(unlinked,'','Anafilaxia a vancomicina')).not.toThrow();
 });
 it('calls real-workflow APIs in order and reuses the receipt only for the same reviewed version',async()=>{
  const{note,draft}=fixture();const bridge=createCandidateExportBridge();

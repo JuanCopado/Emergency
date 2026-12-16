@@ -66,7 +66,7 @@ describe('SNC-B primera dosis manual · simulación',()=>{
     expect(plan(b,{}, {...episode,allergies:''}).lines).toHaveLength(1);
   });
   it.each(branches)('$id · concilia aminoglucósidos con Normon y Sala y conserva la retención MIP',b=>{
-    for(const meds of ['Gentamicina','amicacina','aminoglicosídeo','streptomycin','genta','gen\u200dtamicina']){
+    for(const meds of ['Gentamicina','amicacina','aminoglicosídeo','streptomycin','genta','amika','tobra','gen\u200dtamicina']){
       for(const vanProduct of ['85651','67282']){
         const blocked=plan(b,{vanProduct},{...episode,meds});
         expect(blocked.missing.join(' ')).toContain('vigilancia renal');
@@ -80,8 +80,13 @@ describe('SNC-B primera dosis manual · simulación',()=>{
     }
   });
   it.each(['Sin alergias conocidas','Niega anafilaxia a vancomicina','Sin alergias conocidas\nAnafilaxia a vancomicina',
-    'Anafilaxia a vancomicina\nNiega alergia a vancomicina'])('historia grave no conciliada: %s',history=>{
+    'Anafilaxia a vancomicina\nNiega alergia a vancomicina','Alergia grave a vancomicina descartada',
+    'Anafilaxia a vancomicina: no','Anafilaxia a vancomicina\nNiega anafilaxia a vancomicina',
+    'Anafilaxia a vancomicina\nAlergia a vancomicina descartada'])('historia grave no conciliada: %s',history=>{
     expect(sncBSevereAllergyDocumented(history)).toBe(false);
+  });
+  it.each(['Anafilaxia a vancomicina','Anaphylaxis to vancomycin','Reação alérgica grave à vancomicina.'])('conserva una afirmación explícita: %s',history=>{
+    expect(sncBSevereAllergyDocumented(history)).toBe(true);
   });
   it.each([{age:'17'},{weight:'39,999'},{weight:'120,001'},{weight:''},{crcl:'19,999'},{crcl:''}])('retiene datos ausentes o incompatibles %j',values=>{
     expect(evaluate({}, {...episode,values:{...episode.values,...values}}).line).toBeUndefined();

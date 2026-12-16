@@ -1,5 +1,5 @@
 import {structuredAllergies} from '../clinical-note/allergyStatus';
-import {createCandidateExportBridge} from '../treatment-plans/candidatePlanExport';
+import {assertSncBExportAllergy,createCandidateExportBridge} from '../treatment-plans/candidatePlanExport';
 import {episodePlanDocumentsCurrent} from '../treatment-plans/episodePlanDocuments';
 import {useGuideExpiry} from '../treatment-plans/guideValidity';
 import {EpisodePlanExportNotice,EpisodePlanInNote,EpisodePlanDocumentsStatus} from '../treatment-plans/EpisodePlanConnection';
@@ -1036,6 +1036,11 @@ function ClinicalNoteEditor(){
    try{
      let note=buildNote(true);
      if(canPrepareLinkedExport&&!therapyReviewValid){note=await linkedExportBridge.current.prepare(note,draftSession.draft,workspaceCopy.labels);if(!isCurrent())return;}
+     else {
+       const {allergies,allergy_statement}=note.history;
+       const exported=[...allergies.map(item=>item.substance),allergy_statement].filter(Boolean).join('\n');
+       assertSncBExportAllergy(draftSession.draft,draftSession.draft.allergies,exported);
+     }
      const preflight=await preflightClinicalNote(note);
      if(!isCurrent()) return;
      if(preflight.blocked){linkedExportBridge.current.clear();revokeTherapyAuthorization();setApiError(preflight.findings.map(x=>x.message).join(' · '));return;}

@@ -25,6 +25,14 @@ function matchesGuideReview(note:ClinicalNotePayload,draft:Draft){
     expected.every(({catalog,id},i)=>refs[i]?.catalog===catalog&&refs[i]?.id===id);
 }
 
+/** Keep a recorded severe allergy in the exported history even after changing or unlinking the plan. */
+export function assertSncBExportAllergy(draft:Draft,sourceAllergies:string,exportedAllergies:string){
+  const recorded=draft.adultPlanDrafts['cns-infection']?.context.vanSevereAllergy==='yes'||
+    sncBSevereAllergyMention(sourceAllergies)||sncBSevereAllergyMention(exportedAllergies)||
+    draft.adultPlanReview?.reviewedActionIds?.some(id=>id.endsWith('-snc-b-allergy-note'));
+  if(recorded&&!sncBSevereAllergyDocumented(exportedAllergies))throw new Error(sncBAllergyMissing);
+}
+
 /** Physician-supplied manual plan, not a claim that the backend generated/verified these doses. */
 export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,labels:Partial<Record<SectionField,string>>){
   if(!episodePlanDocumentsCurrent(draft)||note.therapeutic_plan)throw new Error('El plan conjunto necesita nueva revisión o ya existe otro plan estructurado.');
@@ -42,11 +50,7 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
   const hpi=[text('hpi')||note.history.present_illness,unassigned?`${copy.projection.unassigned}:\n${unassigned}`:''].filter(Boolean).join('\n\n');
   const list=(s:string)=>s.split(/\r?\n/u).map(v=>v.trim()).filter(Boolean);
   const medications=text('meds')||patient.meds,allergies=text('allergies')||patient.allergies;
-  const sncHistoryRequiresReconciliation=review.condition==='cns-infection'&&(
-    draft.adultPlanDrafts['cns-infection']?.context.vanSevereAllergy==='yes'||
-    sncBSevereAllergyMention(patient.allergies)||
-    review.reviewedActionIds.some(id=>id.endsWith('-snc-b-allergy-note')));
-  if(sncHistoryRequiresReconciliation&&!sncBSevereAllergyDocumented(allergies))throw new Error(sncBAllergyMissing);
+  assertSncBExportAllergy(draft,patient.allergies,allergies);
   const collections=appendProposalCollections({reports:note.complementary_tests,timeline:note.timeline},sections).next;
 
   // The export follows the note. The separate UI warning stays in the interface.

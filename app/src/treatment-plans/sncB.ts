@@ -30,16 +30,21 @@ export const sncBAminoglycosideWarning = 'Posible aminoglucósido concomitante: 
 const phaseRanges = {ordinary:[15,20], loading:[25,30]} as const;
 const number = (s?:string) => s && /^\d{1,3}(?:[.,]\d{1,3})?$/u.test(s) ? Number(s.replace(',','.')) : NaN;
 const fold=(s:string)=>s.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu,'').toLowerCase();
-const aminoglycoside = /\b(?:aminogl[ui]c[oa]sid\w*|ami[ck]acin\w*|genta(?:micin|mycin)?\w*|tobra(?:micin|mycin)\w*|neo(?:micin|mycin)\w*|e?strepto(?:micin|mycin)\w*|kana(?:micin|mycin)\w*|plazo(?:micin|mycin)\w*|netil(?:micin|mycin)\w*|paro(?:momicin|momycin)\w*|arbekacin\w*|siso(?:micin|mycin)\w*)\b/u;
+const aminoglycoside = /\b(?:aminogl[ui]c[oa]sid\w*|ami[ck]a(?:cin\w*)?|genta(?:micin\w*|mycin\w*)?|tobra(?:(?:micin|mycin)\w*)?|neo(?:micin|mycin)\w*|e?strepto(?:micin|mycin)\w*|kana(?:micin|mycin)\w*|plazo(?:micin|mycin)\w*|netil(?:micin|mycin)\w*|paro(?:momicin|momycin)\w*|arbekacin\w*|siso(?:micin|mycin)\w*)\b/u;
 export const sncBAminoglycosideSignal = (medications:string) => aminoglycoside.test(fold(medications));
 
-const severeAllergyLine = /^(?:alergia grave|anafilaxia|reaccion alergica grave|scar|sindrome de kounis)\s+(?:(?:confirmad[ao]|documentad[ao])\s+)?a\s+(?:vancomicina|vancomycin)(?:[ .;:]|$)/u;
+const severeAllergyLine = /^(?:(?:alergia grave|anafilaxia|reaccion alergica grave|reacao alergica grave|scar|sindrome de kounis)\s+(?:(?:confirmad[ao]|documentad[ao])\s+)?a|(?:anaphylaxis|severe allergy|severe allergic reaction)\s+to)\s+(?:vancomicina|vancomycin)[.!]?$/u;
+const allergyLine=(line:string)=>fold(line).trim().replace(/^[-•*]\s*/u,'');
+const vancomycinName=/\b(?:vancomicina|vancomycin)\b/u;
 export function sncBSevereAllergyMention(history:string){
-  return history.split(/\r?\n/u).some(line=>severeAllergyLine.test(fold(line.trim()).replace(/^[-•]\s*/u,'')));
+  return history.split(/\r?\n/u).some(line=>severeAllergyLine.test(allergyLine(line)));
 }
 export function sncBSevereAllergyDocumented(history:string){
-  return sncBSevereAllergyMention(history)&&!history.split(/\r?\n/u).some(line=>
-    isStrictGeneralAllergyNegation(line)||/\b(?:niega|nega|sin|sem|no)\b[^\n]{0,30}\balergia\b[^\n]{0,20}\bvancom(?:icina|ycin)\b/u.test(fold(line)));
+  const lines=history.split(/\r?\n/u);
+  return sncBSevereAllergyMention(history)&&!lines.some(line=>{
+    const value=allergyLine(line);
+    return isStrictGeneralAllergyNegation(line)||(vancomycinName.test(value)&&!severeAllergyLine.test(value));
+  });
 }
 
 /** Evaluates the first-dose proposal only. No repeated dose or maintenance order. */
