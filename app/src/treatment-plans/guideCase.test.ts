@@ -468,7 +468,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{moderate:true},'70','85','5,9'));
   });
   const histories=[
-    // F-VAN-03f: v49 uses ZWJ inside oritavancina; retain the prior ZWSP variant too.
+    // F-VAN-03f: also cover ZWJ inside oritavancina; retain the prior ZWSP variant too.
     'x\u200dori\u200dtavancina\u2060grave',
     // F-VAN-03e: Cf separators must retain drug-name boundaries.
     'Vankomycin\u200banafilaxia','dalbavancina\u00adgrave','x\u200dori\u200btavancina\u2060grave','telavancina\ufeffalergia',
