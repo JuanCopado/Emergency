@@ -132,6 +132,7 @@ function unresolvedQualifier(text:string){
 
 function hasInternationalRisk(text:string,kind:keyof typeof internationalRisks){
   const p=internationalPatterns[kind];
+  if(kind==='pregnancy'&&/避孕套[\s,，、：:（(]*破(?:裂|了)/u.test(text))return true;
   const clauses=text.split(/[;\n.。]/u).map(value=>value.trim()).filter(Boolean);
   const excluded=(clause:string)=>{
     // A named subject does not alter an otherwise complete exclusion.

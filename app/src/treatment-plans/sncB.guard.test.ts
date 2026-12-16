@@ -75,6 +75,7 @@ for(const branch of branches){
 
 for(const branch of branches){
   it.each(['Paciente embara\u3164zada','PD por Parkinson. On PD','避孕套。怀孕','避孕套破裂',
+    '避孕套，破裂','避孕套：破了','避孕套（破裂）','避孕套\n破了',
     'No\u200bembara\u200bzada. HCG positiva','No\u200bembara\u200bzada. Pendiente de confirmar',
   ])('v57 · retención '+branch+' %s',text=>{
     const p=plan(branch,text);
@@ -105,11 +106,14 @@ for(const branch of branches){
     expect(needsBetaLactamReview('Anafilaxia a '+drug)).toBe(true);
   });
 }
-it.each(['Látex','Cefalea','Ambu\u200blatorio','Cefalea. Alergia a látex','cefalea\u200bintensa',
+it.each(['Látex','Cefalea','Ambu\u200blatorio','Cefalea. Alergia a látex','cefalea\u200bintensa','cefalea\u034fintensa',
   'cefalea\u00adintensa','cefalorraquideo\u200bnormal','cefa\u200blea\u200bintensa',
 ])('v57 · sin señal betalactámica %s',text=>{
   expect(needsBetaLactamReview(text)).toBe(false);
 });
 it.each(['alergia\u200bbe\u200bta-lactamicos','alergia\u200bbeta-lac\u200btamicos',
   'alergia\u200bpe\ufff0nicilina','cefalea\u200bintensa; alergia a ce\u200bftriaxona',
+  'alergia\u034fpenicilina','látex\ufe0famoxicilina','alergia\ufe0fcefazolina','alergia\u034fPNC',
+  'alergia\u034fbeta-lactamicos','alergia\u034fpe\u034fnicilina','alergia\u{e0100}ampicilina',
+  'alergia\u3164be\u3164ta-lactam',
 ])('v57 · señales entre límites mixtos %s',text=>expect(needsBetaLactamReview(text)).toBe(true));

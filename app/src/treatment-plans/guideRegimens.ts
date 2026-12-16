@@ -265,7 +265,9 @@ export function needsBetaLactamReview(literal:string){
   // interrupt a single name, including inside a second allergy record.
   const hidden=/[\p{Cf}\p{Default_Ignorable_Code_Point}]/gu;
   if(!hidden.test(literal))return betaLactamSignal(literal);
-  const normalized=literal.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
+  // Preserve a possible boundary before folding marks, including variation
+  // selectors, combining grapheme joiners and Hangul fillers.
+  const normalized=literal.replace(hidden,'\u200b').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
   if(betaClassWithHidden.test(normalized))return true;
   // Keep known unrelated words from becoming synthetic cef/ceph signals
   // when a format mark between words is interpreted as part of a name.
