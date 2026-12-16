@@ -83,6 +83,86 @@
      "text": "OMS 2025, C.4 (recomendação forte, certeza muito baixa). Após meningite aguda de qualquer causa em crianças e adultos, realizar rastreio audiológico formal antes da alta. Se não for possível, comunicar antes da saída local e hora da consulta nas 4 semanas seguintes à alta. Repetir o rastreio formal se foi normal antes da alta. Perante perda auditiva, referenciar urgentemente para reabilitação auditiva ou avaliação para implante coclear. Coordenar com audiologia sem atrasar os cuidados agudos."
     }
    ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c1971022",
+     "text": "Trattare il sospetto di meningite batterica o encefalite come un'emergenza tempo-dipendente; prelevare tempestivamente le emocolture, ma non permettere mai che colture, puntura lombare o TC ritardino gli antimicrobici empirici quando il ritardo non sarebbe sicuro."
+    },
+    {
+     "source": "41a34712",
+     "text": "[OMS 2025](https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/) A.1, A.2.3, A.2.4 e B.2.1. Gli antibiotici precedenti possono ridurre la resa della coltura del liquor. Se la puntura lombare viene differita, rivalutare dopo la stabilizzazione ed eseguirla non appena sicura anche dopo l'avvio degli antibiotici. Includere la PCR su liquor per i patogeni rilevanti insieme a coltura e antibiogramma, non in sostituzione."
+    },
+    {
+     "source": "ff15601a",
+     "text": "Determinare se sia necessaria la diagnostica per immagini prima della puntura lombare in base alle controindicazioni cliniche anziché richiedere la TC di routine. Somministrare desametasone con o subito prima della prima dose di antibiotico quando si sospetta meningite batterica e il protocollo applicabile lo raccomanda; il beneficio è meno certo una volta che la terapia antibiotica è già avviata."
+    },
+    {
+     "source": "2fe3b3be",
+     "text": "Nel sospetto di meningite batterica acquisita in comunità, verificare le allergie prima di scegliere la terapia. Evitare tutti i beta-lattamici dopo una reazione potenzialmente letale a questa classe e richiedere con urgenza un'alternativa specialistica. Altrimenti, se idoneo, iniziare ceftriaxone o cefotaxima IV. Le cefalosporine sono generalmente utilizzabili nell'allergia non grave alla penicillina. Valutare l'aggiunta di vancomicina IV laddove la resistenza pneumococcica a penicillina o cefalosporine di terza generazione sia elevata (OMS 2025, B.2.2)."
+    },
+    {
+     "source": "77d37871",
+     "text": "OMS 2025 (B.2.2; raccomandazione forte, certezza molto bassa): quando è presente qualsiasi fattore di rischio per *Listeria monocytogenes* (età >60 anni, gravidanza, terapia immunosoppressiva, trapianto d'organo, neoplasia, infezione da HIV avanzata, diabete mellito, malattia renale terminale, cirrosi epatica o disturbo da uso di alcol) e i beta-lattamici sono appropriati, aggiungere ampicillina o amoxicillina IV allo schema empirico iniziale, poiché le cefalosporine di terza generazione non coprono *Listeria*. Ricavare la dose dal protocollo applicabile, riconciliare esplicitamente qualsiasi altra linea guida che definisca diversamente i gruppi di rischio e non trasformare il criterio di età in una selezione automatica. Se un fattore di rischio per Listeria coesiste con un'allergia ai beta-lattamici potenzialmente letale, ottenere l'alternativa attiva su Listeria dal protocollo o dalle malattie infettive; non dedurla."
+    },
+    {
+     "source": "85e2b68f",
+     "text": "Aggiungere prontamente aciclovir IV quando l'encefalite è plausibile, con aggiustamento renale, idratazione e monitoraggio della funzione renale."
+    },
+    {
+     "source": "106d3260",
+     "text": "Utilizzare età, stato immunitario, gravidanza, funzione renale e resistenze locali per selezionare le dosi. Applicare le precauzioni di isolamento, gestire crisi convulsive e shock e coinvolgere precocemente terapia intensiva e malattie infettive."
+    },
+    {
+     "source": "cf6709ab",
+     "text": "OMS 2025 (C.4; raccomandazione forte, certezza molto bassa): nei bambini e negli adulti con meningite acuta da qualsiasi causa, predisporre uno screening audiologico formale prima della dimissione; se non possibile, entro 4 settimane dalla dimissione, e fornire i dettagli dell'appuntamento di follow-up (luogo e orario) prima che la persona lasci la struttura. Se si rileva ipoacusia, inviare con urgenza a riabilitazione uditiva o valutazione per impianto cocleare; chi presenta uno screening pre-dimissione normale deve eseguire un secondo screening formale. Si tratta di un passaggio di destinazione e follow-up organizzato attraverso il percorso audiologico applicabile; non deve ritardare la valutazione o il trattamento acuti."
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "c1971022",
+     "text": "Şüpheli bakteriyel menenjit/ensefaliti zamana duyarlı acil olarak tedavi edin; kan kültürlerini hızla alın, ancak gecikmenin güvenli olmadığı durumlarda kültürlerin, lomber ponksiyonun veya BT'nin ampirik antimikrobiyalleri geciktirmesine asla izin vermeyin."
+    },
+    {
+     "source": "41a34712",
+     "text": "[WHO 2025](https://www.ncbi.nlm.nih.gov/sites/books/NBK614844/) A.1, A.2.3, A.2.4 ve B.2.1. Önceden verilen antibiyotikler BOS kültür verimini azaltabilir. Lomber ponksiyon ertelendiyse stabilizasyon sonrası yeniden değerlendirin ve antibiyotikler başlanmış olsa bile güvenli olur olmaz uygulayın. İlgili patojenler için BOS PCR testini kültür ve duyarlılık testlerinin yerine değil, onlarla birlikte dahil edin."
+    },
+    {
+     "source": "ff15601a",
+     "text": "Rutin BT istemek yerine klinik kontrendikasyonlara göre LP öncesi görüntüleme gerekip gerekmediğine karar verin. Bakteriyel menenjitten şüphelenildiğinde ve geçerli protokol önerdiğinde ilk antibiyotik dozuyla birlikte veya hemen öncesinde deksametazon verin; antibiyotikler halihazırda yerleşmişse yarar daha az kesindir."
+    },
+    {
+     "source": "2fe3b3be",
+     "text": "Şüpheli toplum kökenli bakteriyel menenjitte tedavi seçmeden önce alerjileri kontrol edin. Bu sınıfa karşı yaşamı tehdit eden bir reaksiyon sonrası tüm beta-laktamlardan kaçının ve acil uzman alternatifi isteyin. Aksi halde uygunsa IV seftriakson veya sefotaksim başlayın. Ciddi olmayan penisilin alerjisinde sefalosporinler genellikle kullanılabilir. Pnömokoklarda penisilin veya üçüncü kuşak sefalosporin direncinin yüksek olduğu yerlerde IV vankomisin eklemeyi değerlendirin (WHO 2025, B.2.2)."
+    },
+    {
+     "source": "77d37871",
+     "text": "WHO 2025 (B.2.2; güçlü öneri, çok düşük kesinlik): *Listeria monocytogenes* için herhangi bir risk faktörü mevcutsa (yaş >60 yıl, gebelik, immünsüpresif tedavi, organ nakli, malignite, ileri HIV hastalığı, diabetes mellitus, son dönem böbrek hastalığı, karaciğer sirozu veya alkol kullanım bozukluğu) ve beta-laktamlar uygunsa, üçüncü kuşak sefalosporinler *Listeria*'yı kapsamadığından başlangıç ampirik rejimine IV ampisilin veya amoksisilin ekleyin. Dozu geçerli protokolden alın, risk gruplarını farklı tanımlayan diğer kılavuzları açıkça uzlaştırın ve yaş ölçütünü otomatik bir seçime dönüştürmeyin. Bir Listeria risk faktörü yaşamı tehdit eden beta-laktam alerjisiyle birlikte bulunuyorsa Listeria'ya etkili alternatifi protokolden veya enfeksiyon hastalıklarından edinin; kendiniz çıkarmayın."
+    },
+    {
+     "source": "85e2b68f",
+     "text": "Ensefalit olası olduğunda böbrek doz ayarlaması, hidrasyon ve böbrek fonksiyon takibi ile birlikte hızla IV asiklovir ekleyin."
+    },
+    {
+     "source": "106d3260",
+     "text": "Dozları seçmek için yaş, immün durum, gebelik, böbrek fonksiyonu ve yerel direnç verilerini kullanın. İzolasyon önlemlerini uygulayın, nöbet/şoku yönetin ve yoğun bakım ile enfeksiyon hastalıklarını erken dahil edin."
+    },
+    {
+     "source": "cf6709ab",
+     "text": "WHO 2025 (C.4; güçlü öneri, çok düşük kesinlik): herhangi bir nedene bağlı akut menenjitli çocuk ve erişkinlerde taburculuk öncesi resmi odyolojik tarama düzenleyin; bu mümkün değilse taburculuktan sonraki 4 hafta içinde yapılmasını sağlayın ve kişi kurumdan ayrılmadan önce takip randevusu bilgilerini (yer ve zaman) verin. İşitme kaybı saptanırsa işitme rehabilitasyonu veya koklear implant değerlendirmesi için acilen yönlendirin; taburculuk öncesi taraması normal olan kişiye ikinci bir resmi tarama yapılmalıdır. Bu, geçerli odyoloji yolu üzerinden düzenlenen bir taburculuk ve takip adımıdır; akut değerlendirme veya tedaviyi geciktirmemelidir."
+    }
+   ]
   }
  }
 }

@@ -23,6 +23,166 @@
      "text": "Evitar descensos bruscos sin control. Verificar las contraindicaciones de cada fármaco, los cálculos de perfusión y los objetivos locales. Mantener monitorización continua y reevaluar con frecuencia la función neurológica y la perfusión."
     }
    ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e9d3b485",
+     "text": "Diagnosticar lesão aguda de órgão-alvo mediada por hipertensão e não apenas um valor isolado; uma PA gravemente elevada sem lesão aguda de órgão não constitui, por si só, uma emergência hipertensiva. Avaliar complicações neurológicas, cardíacas, aórticas, renais, retinianas e da gravidez."
+    },
+    {
+     "source": "22442cae",
+     "text": "Selecionar terapêutica IV titulável e o alvo de redução para a síndrome específica. Em adultos sem uma condição específica que imponha outra meta, a AHA/ACC 2025 aconselha reduzir a PAS em não mais de 25% na primeira hora, seguida de reavaliação. Não confundir a PAS com metas percentuais de PAM nem transpor esta regra para a disseção aórtica, AVC agudo, edema pulmonar, SCA ou pré-eclâmpsia/eclâmpsia, que exigem alvos e tempos próprios. Nesses mesmos adultos não grávidos, sem AVC e sem condição específica, após essa fase inicial e apenas se clinicamente estáveis, apontar para PA inferior a 160/100 mm Hg nas 2 a 6 horas seguintes, com monitorização contínua e reavaliação neurológica e da perfusão."
+    },
+    {
+     "source": "0dcb49b1",
+     "text": "Evitar reduções abruptas não controladas. Verificar as contraindicações específicas de cada fármaco, os cálculos de perfusão e os alvos locais; utilizar monitorização contínua e reavaliação neurológica e da perfusão frequente."
+    }
+   ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e9d3b485",
+     "text": "诊断急性高血压介导的靶器官损害，而非仅凭单一血压数值；无急性靶器官损害的重度血压升高本身并不构成高血压急症。评估神经、心脏、主动脉、肾脏、视网膜及妊娠相关并发症。"
+    },
+    {
+     "source": "22442cae",
+     "text": "根据具体综合征选择可滴定的静脉治疗及降压目标。对于无特定强制性综合征指征的成人，AHA/ACC 2025建议在最初一小时内将收缩压降低不超过25%，随后重新评估。切勿将收缩压与平均动脉压的百分比目标混淆，也勿将此规则套用于主动脉夹层、急性卒中、肺水肿、急性冠脉综合征或子痫前期/子痫，这些情况需要各自的降压目标与时间窗。对于上述相同的非妊娠、非卒中且无特定强制性指征的成人，在初始阶段后且仅在临床稳定时，目标在接下来的2至6小时内将血压降至160/100 mm Hg以下，并持续监护及重新评估神经功能和灌注。"
+    },
+    {
+     "source": "0dcb49b1",
+     "text": "避免突发、不受控的血压骤降。核实各药物的特异性禁忌证、输注换算及当地目标；采用持续监护并频繁重新评估神经功能与灌注。"
+    }
+   ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e9d3b485",
+     "text": "Diagnostiquer une atteinte aiguë d'organe cible liée à l'hypertension, et non un chiffre isolé ; une PA sévèrement élevée sans atteinte aiguë d'organe ne constitue pas en soi une urgence hypertensive. Évaluer les complications neurologiques, cardiaques, aortiques, rénales, rétiniennes et liées à la grossesse."
+    },
+    {
+     "source": "22442cae",
+     "text": "Choisir un traitement IV titrable et l'objectif de réduction adaptés au syndrome spécifique. Chez l'adulte sans indication syndromique impérative, l'AHA/ACC 2025 recommande de ne pas réduire la PAS de plus de 25% au cours de la première heure, suivie d'une réévaluation. Ne pas confondre la PAS avec des objectifs en pourcentage de PAM ni transposer cette règle à la dissection aortique, à l'AVC aigu, à l'œdème pulmonaire, au SCA ou à la prééclampsie/éclampsie, qui nécessitent leurs propres objectifs et délais. Chez ces mêmes adultes non enceintes, sans AVC et sans indication impérative, après cette phase initiale et uniquement en cas de stabilité clinique, viser une PA inférieure à 160/100 mm Hg au cours des 2 à 6 heures suivantes, avec monitorage continu et réévaluation neurologique et de la perfusion."
+    },
+    {
+     "source": "0dcb49b1",
+     "text": "Éviter les baisses brutales non contrôlées. Vérifier les contre-indications spécifiques de chaque agent, les calculs de perfusion et les objectifs locaux ; assurer un monitorage continu et une réévaluation neurologique et de la perfusion fréquente."
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e9d3b485",
+     "text": "Eine akute hypertensionsbedingte Organschädigung diagnostizieren, nicht bloß einen einzelnen Zahlenwert; ein stark erhöhter Blutdruck ohne akute Organschädigung ist für sich genommen kein hypertensiver Notfall. Neurologische, kardiale, aortale, renale, retinale und schwangerschaftsbedingte Komplikationen prüfen."
+    },
+    {
+     "source": "22442cae",
+     "text": "Titrierbare IV-Therapie und Senkungsziel entsprechend dem spezifischen Syndrom wählen. Für Erwachsene ohne zwingende syndromspezifische Indikation empfiehlt AHA/ACC 2025, den systolischen Blutdruck innerhalb der ersten Stunde um nicht mehr als 25% zu senken, gefolgt von einer Neubewertung. Den systolischen Blutdruck nicht mit prozentualen MAD-Zielen verwechseln und diese Regel nicht auf Aortendissektion, akuten Schlaganfall, Lungenödem, ACS oder Präeklampsie/Eklampsie übertragen, die eigene Zielwerte und Zeitfenster erfordern. Bei denselben nicht schwangeren Erwachsenen ohne Schlaganfall und ohne zwingende Indikation nach dieser Anfangsphase und nur bei klinischer Stabilität innerhalb der nächsten 2 bis 6 Stunden einen Blutdruck unter 160/100 mm Hg anstreben, unter kontinuierlichem Monitoring sowie neurologischer und Perfusions-Neubewertung."
+    },
+    {
+     "source": "0dcb49b1",
+     "text": "Abrupte, unkontrollierte Blutdruckabfälle vermeiden. Wirkstoffspezifische Kontraindikationen, Infusionsberechnungen und lokale Zielwerte prüfen; kontinuierliches Monitoring und häufige neurologische sowie Perfusions-Neubewertungen einsetzen."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e9d3b485",
+     "text": "Diagnosticare un danno d'organo acuto mediato dall'ipertensione, non un valore isolato; una PA severamente elevata senza danno d'organo acuto non costituisce di per sé un'emergenza ipertensiva. Valutare complicanze neurologiche, cardiache, aortiche, renali, retiniche e della gravidanza."
+    },
+    {
+     "source": "22442cae",
+     "text": "Selezionare una terapia IV titolabile e l'obiettivo di riduzione per la sindrome specifica. Negli adulti senza una condizione sindromica specifica stringente, AHA/ACC 2025 consiglia di ridurre la PAS di non oltre il 25% nella prima ora, seguito da rivalutazione. Non confondere la PAS con obiettivi percentuali di PAM né trasferire questa regola a dissezione aortica, ictus acuto, edema polmonare, SCA o preeclampsia/eclampsia, che richiedono obiettivi e tempistiche propri. Negli stessi adulti non in gravidanza, senza ictus e senza una condizione stringente, dopo tale fase iniziale e solo se clinicamente stabili, puntare a una PA inferiore a 160/100 mm Hg tra le 2 e le 6 ore successive, con monitoraggio continuo e rivalutazione neurologica e della perfusione."
+    },
+    {
+     "source": "0dcb49b1",
+     "text": "Evitare riduzioni brusche non controllate. Verificare le controindicazioni specifiche dell'agente, i calcoli di infusione e gli obiettivi locali; utilizzare monitoraggio continuo e frequente rivalutazione neurologica e della perfusione."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e9d3b485",
+     "text": "केवल एक संख्या के बजाय तीव्र उच्च रक्तचाप-जनित अंग क्षति का निदान करें; तीव्र अंग क्षति के बिना गंभीर उच्च रक्तचाप अपने आप में हाइपरटेंसिव इमरजेंसी नहीं है। तंत्रिका संबंधी, हृदय, महाधमनी, गुर्दे, रेटिना और गर्भावस्था संबंधी जटिलताओं का मूल्यांकन करें।"
+    },
+    {
+     "source": "22442cae",
+     "text": "विशिष्ट सिंड्रोम के लिए टाइट्रेट की जा सकने वाली IV थेरेपी और कमी का लक्ष्य चुनें। जिन वयस्कों में कोई विशिष्ट बाध्यकारी सिंड्रोम स्थिति नहीं है, उनके लिए AHA/ACC 2025 पहले घंटे के भीतर SBP को 25% से अधिक कम न करने और उसके बाद पुनर्मूल्यांकन की सलाह देता है। SBP को MAP प्रतिशत लक्ष्यों के साथ भ्रमित न करें और न ही इस नियम को एऑर्टिक डिसेक्शन, तीव्र स्ट्रोक, पल्मोनरी एडीमा, ACS या प्री-एक्लैम्पसिया/एक्लैम्पसिया पर लागू करें, जिनके अपने लक्ष्य और समय-सीमा होती है। उन्हीं गैर-गर्भवती, गैर-स्ट्रोक वयस्कों में जिनमें कोई बाध्यकारी स्थिति नहीं है, उस प्रारंभिक चरण के बाद और केवल तभी जब रोगी चिकित्सकीय रूप से स्थिर हो, अगले 2 से 6 घंटों के भीतर निरंतर निगरानी और तंत्रिका संबंधी/परफ्यूजन पुनर्मूल्यांकन के साथ BP को 160/100 mm Hg से नीचे रखने का लक्ष्य रखें।"
+    },
+    {
+     "source": "0dcb49b1",
+     "text": "अचानक अनियंत्रित गिरावट से बचें। दवा-विशिष्ट निषेधों, इन्फ्यूजन गणना और स्थानीय लक्ष्यों की पुष्टि करें; निरंतर निगरानी और बार-बार तंत्रिका संबंधी/परफ्यूजन पुनर्मूल्यांकन का उपयोग करें।"
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e9d3b485",
+     "text": "Yalnızca bir sayıya değil, akut hipertansiyona bağlı organ hasarına tanı koyun; akut organ hasarı olmaksızın ciddi kan basıncı yüksekliği tek başına hipertansif acil değildir. Nörolojik, kardiyak, aortik, renal, retinal ve gebelik komplikasyonlarını değerlendirin."
+    },
+    {
+     "source": "22442cae",
+     "text": "Spesifik sendrom için titre edilebilir IV tedaviyi ve düşürme hedefini seçin. Zorlayıcı sendrom-spesifik bir durumu olmayan erişkinlerde AHA/ACC 2025, ilk saat içinde SKB'nin 25% oranından fazla düşürülmemesini ve ardından yeniden değerlendirmeyi önerir. SKB'yi OAB yüzde hedefleriyle karıştırmayın ve bu kuralı kendi hedef ve zamanlamalarını gerektiren aort diseksiyonu, akut inme, pulmoner ödem, AKS veya preeklampsi/eklampsiye aktarmayın. Zorlayıcı durumu olmayan aynı gebe olmayan ve inmesi bulunmayan erişkinlerde, bu başlangıç fazından sonra ve yalnızca klinik olarak stabilse, sürekli monitörizasyon ve nörolojik/perfüzyon yeniden değerlendirmesiyle birlikte sonraki 2 ila 6 saat içinde kan basıncını 160/100 mm Hg altına indirmeyi hedefleyin."
+    },
+    {
+     "source": "0dcb49b1",
+     "text": "Ani ve kontrolsüz düşüşlerden kaçının. Ajana özgü kontrendikasyonları, infüzyon hesaplamalarını ve yerel hedefleri doğrulayın; sürekli monitörizasyon ve sık nörolojik/perfüzyon yeniden değerlendirmesi uygulayın."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e9d3b485",
+     "text": "Tegakkan diagnosis cedera organ akut akibat hipertensi, bukan sekadar angka; tekanan darah berat tanpa cedera organ akut tidak dengan sendirinya merupakan emergensi hipertensi. Nilai komplikasi neurologis, kardiak, aorta, ginjal, retina, dan kehamilan."
+    },
+    {
+     "source": "22442cae",
+     "text": "Pilih terapi IV yang dapat dititrasi dan target penurunan sesuai sindrom spesifik. Pada orang dewasa tanpa kondisi spesifik sindrom yang mendesak, AHA/ACC 2025 menganjurkan penurunan TDS tidak lebih dari 25% dalam jam pertama, diikuti penilaian ulang. Jangan mencampuradukkan TDS dengan target persentase MAP atau menerapkan aturan ini pada diseksi aorta, stroke akut, edema paru, SKA, atau preeklamsia/eklamsia, yang memerlukan target dan jangka waktu tersendiri. Pada orang dewasa yang sama yang tidak hamil, tidak mengalami stroke, dan tanpa kondisi mendesak, setelah fase awal tersebut dan hanya jika stabil secara klinis, targetkan TD di bawah 160/100 mm Hg dalam 2 hingga 6 jam berikutnya, dengan pemantauan berkelanjutan serta penilaian ulang neurologis dan perfusi."
+    },
+    {
+     "source": "0dcb49b1",
+     "text": "Hindari penurunan mendadak yang tidak terkendali. Verifikasi kontraindikasi spesifik agen, perhitungan infus, dan target lokal; gunakan pemantauan berkelanjutan serta penilaian ulang neurologis dan perfusi yang sering."
+    }
+   ]
   }
  }
 }

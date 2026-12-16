@@ -158,6 +158,12 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
     source_metadata_checked:true,burned_in_identifiers_checked:true});
   Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
   const output=candidateExportProjection(note,current,{});
+  if(code!=='es'){
+    const {initial_actions,monitoring,reassessment,disposition}=output.sections;
+    const auxiliary=[initial_actions,monitoring,reassessment,disposition,output.selection.label.split(' · ')[0]];
+    expect(auxiliary.join(' ')).not.toMatch(/Propuesta parcial (?:revisada|en simulación)|La vigilancia y las precauciones|La reevaluación y el seguimiento|Se conserva el destino/);
+    expect(output.note.history.present_illness).not.toContain('Texto del clínico sin sección');
+  }
   const marker=code==='es'?'Propuesta parcial original en español [es].':'Original: ES | Translation: pending';
   const target=note.language.split('-')[0]!;
   for(const field of [output.sections.medications,output.note.discharge!.report,output.sections.initial_actions]){

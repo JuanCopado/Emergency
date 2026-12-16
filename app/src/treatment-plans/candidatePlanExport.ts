@@ -7,7 +7,7 @@ import {appendProposalCollections} from '../clinical-note/finalDocument';
 import {suggestTherapeuticPlan,validateTherapeuticPlan} from '../clinical-note/api';
 import {hasTherapeuticReceipt,therapyReviewSnapshot} from '../clinical-note/therapeuticReview';
 import {episodePlanFacts} from './episodePlanFacts';
-import {episodePlanDocumentsCurrent,reportHeading} from './episodePlanDocuments';
+import {documentCopy,episodePlanDocumentsCurrent,reportHeading} from './episodePlanDocuments';
 import {structuredAllergies} from '../clinical-note/allergyStatus';
 
 // Validate both inputs before replacing the report or looking up a cached receipt.
@@ -36,8 +36,9 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
   if(!patient.values.age||Number(patient.values.age)<18||patient.blocking||patient.conflicts.length)throw new Error('Datos del episodio sin aclarar.');
   const sections=structureFinalText(draft.workspaceFinal,labels);
   const text=(field:SectionField)=>sections.filter(s=>s.field===field).map(s=>s.body.trim()).filter(Boolean).join('\n');
+  const copy=documentCopy(note.language);
   const unassigned=text('unassigned');
-  const hpi=[text('hpi')||note.history.present_illness,unassigned?`Texto del clínico sin sección (literal):\n${unassigned}`:''].filter(Boolean).join('\n\n');
+  const hpi=[text('hpi')||note.history.present_illness,unassigned?`${copy.projection.unassigned}:\n${unassigned}`:''].filter(Boolean).join('\n\n');
   const list=(s:string)=>s.split(/\r?\n/u).map(v=>v.trim()).filter(Boolean);
   const medications=text('meds')||patient.meds,allergies=text('allergies')||patient.allergies;
   const collections=appendProposalCollections({reports:note.complementary_tests,timeline:note.timeline},sections).next;
@@ -61,13 +62,12 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
     complementary_tests:collections.reports,timeline:collections.timeline,
     assessment:{...note.assessment,active_problems:text('problems')?list(text('problems')):note.assessment.active_problems},
     ...(note.discharge?{discharge:{...note.discharge,report:cleanReport}}:{})};
-  return {note:projected,selection:{label:`${partial?'Propuesta parcial revisada':'Plan conjunto revisado'} · ${review.title}`.slice(0,200),module_id:null,selection:'manual' as const},
+  return {note:projected,selection:{label:`${partial?copy.partial:copy.reviewed} · ${review.title}`.slice(0,200),module_id:null,selection:'manual' as const},
     context:{weight_kg:patient.values.weight?Number(patient.values.weight):null,allergies_reviewed:review.medicationSafetyReviewed},
     confirmations:{individualized:true,medication_safety_reviewed:review.medicationSafetyReviewed},
-    sections:{initial_actions:partial?origin+'\nPropuesta parcial en simulación. Solo las opciones seleccionadas y revisadas. No acredita administración ni prescripción.':'Plan conjunto aportado y revisado por el médico. Se reproduce íntegro en la sección de tratamientos, con fases y fuentes.',
-      medications:cleanPlan,monitoring:'La vigilancia y las precauciones son las indicadas en el conjunto reproducido; no se añaden instrucciones.',
-      reassessment:'La reevaluación y el seguimiento constan en el conjunto reproducido; no se infiere alta.',
-      disposition:'Se conserva el destino y los límites descritos en el conjunto. El plan del episodio no se convierte en tratamiento domiciliario.'}};
+    sections:{initial_actions:partial?origin+'\n'+copy.projection.simulation:copy.projection.combined,
+      medications:cleanPlan,monitoring:copy.projection.monitoring,
+      reassessment:copy.projection.reassessment,disposition:copy.projection.disposition}};
 }
 
 export function createCandidateExportBridge(){

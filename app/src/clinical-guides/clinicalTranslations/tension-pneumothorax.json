@@ -259,6 +259,134 @@
      "text": "Gunakan dukungan sirkulasi secara hati-hati dengan penilaian ulang hanya sebagai jembatan menuju pengendalian sumber masalah. Cairan atau vasopresor tidak boleh menunda dekompresi maupun dianggap sebagai terapi definitif untuk syok obstruktif."
     }
    ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2b90ca0a",
+     "text": "Suspeitar de fisiologia de tensão (pneumotórax hipertensivo) quando dispneia aguda ou dor torácica pleurítica se acompanham de choque, compromisso respiratório grave ou deterioração rápida, sobretudo com murmúrio vesicular assimétrico ou ausente. Uma frequência cardíaca relativamente normal, ausência de desvio traqueal ou ausência de ingurgitamento jugular não estabelecem estabilidade nem excluem o diagnóstico."
+    },
+    {
+     "source": "ee8e524e",
+     "text": "Tratar como um diagnóstico clínico tempo-crítico. Ativar apoio de reanimação, administrar oxigénio monitorizado adequado à hipoxemia, obter acesso IV/IO e preparar descompressão pleural imediata. Não enviar um doente instável para TC e não aguardar radiografia torácica quando a probabilidade clínica de pneumotórax hipertensivo for elevada."
+    },
+    {
+     "source": "fdee73af",
+     "text": "Utilizar ecografia pulmonar à cabeceira (POCUS) apenas quando estiver imediatamente disponível e não atrasar a descompressão. A ausência de deslizamento pleural e de linhas B com padrão compatível apoia pneumotórax, mas não é específica; o ponto pulmonar apoia o diagnóstico quando observado, mas pode estar ausente num pneumotórax muito volumoso. Um exame tecnicamente limitado ou negativo não se sobrepõe ao agravamento da fisiologia de choque obstrutivo."
+    },
+    {
+     "source": "8967ac97",
+     "text": "Selecionar descompressão com agulha/cateter ou toracostomia aberta/digital consoante o contexto do doente, a experiência do clínico, o equipamento e o protocolo local de reanimação em vigor. Indicar o local anatómico previsto e o dispositivo antes de atuar, evitar o feixe vasculonervoso do bordo inferior costal e ter um plano imediato de falha/resgate. Não apresentar uma única técnica ou localização como universalmente preferida em cenários espontâneos, traumáticos e de periparagem."
+    },
+    {
+     "source": "17b44cf2",
+     "text": "A descompressão não é o fim do procedimento: reavaliar imediatamente pressão arterial, oxigenação, trabalho respiratório e entrada bilateral de ar; confirmar acesso/sucesso pleural pela resposta clínica e imagem disponível, e organizar de seguida drenagem intercostal definitiva e envolvimento de especialidade ou cuidados intensivos. Se não houver melhoria rápida, verificar falha ou mau posicionamento do dispositivo e reavaliar para embolia pulmonar maciça, tamponamento, hemorragia, hiperinsuflação dinâmica e outras causas de choque."
+    },
+    {
+     "source": "e9cfb248",
+     "text": "Utilizar suporte circulatório cauteloso e reavaliado apenas como ponte até ao controlo da causa. Fluidos ou vasopressores não devem atrasar a descompressão nem ser considerados terapêutica definitiva para choque obstrutivo."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2b90ca0a",
+     "text": "Sospettare una fisiologia da tensione (pneumotorace iperteso) quando dispnea acuta o dolore toracico pleuritico si accompagnano a shock, grave compromissione respiratoria o rapido deterioramento, soprattutto con rumori respiratori asimmetrici o assenti. Una frequenza cardiaca relativamente normale, l'assenza di deviazione tracheale o l'assenza di turgore giugulare non stabiliscono stabilità né escludono la diagnosi."
+    },
+    {
+     "source": "ee8e524e",
+     "text": "Trattare questa condizione come una diagnosi clinica tempo-dipendente. Attivare il supporto rianimatorio, somministrare ossigeno monitorato adeguato all'ipossiemia, ottenere un accesso IV/IO e preparare la decompressione pleurica immediata. Non inviare un paziente instabile alla TC e non attendere la radiografia del torace quando la probabilità clinica di pneumotorace iperteso è elevata."
+    },
+    {
+     "source": "fdee73af",
+     "text": "Utilizzare la POCUS polmonare solo se immediatamente disponibile e se non ritarda la decompressione. L'assenza di scorrimento pleurico e di linee B con un quadro compatibile supporta lo pneumotorace ma non è specifica; un punto polmonare supporta la diagnosi quando osservato, ma può mancare in uno pneumotorace molto ampio. Un esame tecnicamente limitato o negativo non prevale su una fisiologia di shock ostruttivo in peggioramento."
+    },
+    {
+     "source": "8967ac97",
+     "text": "Scegliere decompressione con ago/catetere o toracostomia aperta/digitale in base al contesto del paziente, alla competenza del clinico, alla dotazione e al protocollo locale di rianimazione vigente. Dichiarare la sede anatomica prevista e il dispositivo prima di agire, evitare il fascio neurovascolare del margine inferiore costale e predisporre un piano immediato di fallimento/salvataggio. Non presentare una singola tecnica o sede come universalmente preferita nei contesti spontanei, traumatici e di peri-arresto."
+    },
+    {
+     "source": "17b44cf2",
+     "text": "La decompressione non è il punto di arrivo: rivalutare immediatamente pressione arteriosa, ossigenazione, lavoro respiratorio e ingresso d'aria bilaterale; confermare accesso e successo pleurico mediante risposta clinica e imaging disponibile, quindi organizzare il drenaggio intercostale definitivo e il coinvolgimento specialistico o di terapia intensiva. In assenza di pronto miglioramento, verificare malfunzionamento o malposizionamento del dispositivo e rivalutare embolia polmonare massiva, tamponamento, emorragia, iperinflazione dinamica e altre cause di shock."
+    },
+    {
+     "source": "e9cfb248",
+     "text": "Utilizzare un supporto circolatorio prudente e rivalutato solo come ponte al controllo della causa. Liquidi o vasopressori non devono ritardare la decompressione né essere considerati terapia definitiva dello shock ostruttivo."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2b90ca0a",
+     "text": "जब तीव्र श्वास कष्ट या प्लूरिटिक सीने के दर्द के साथ शॉक, गंभीर श्वसन संकट या तेजी से बिगड़ती स्थिति हो, विशेषकर असममित या अनुपस्थित श्वास ध्वनियों के साथ, तो टेंशन फिजियोलॉजी का संदेह करें। अपेक्षाकृत सामान्य हृदय गति, श्वासनली विचलन की अनुपस्थिति या गर्दन की शिराओं का न फूलना स्थिरता सिद्ध नहीं करता और न ही निदान को बाहर करता है।"
+    },
+    {
+     "source": "ee8e524e",
+     "text": "इसे समय-संवेदनशील नैदानिक निदान मानकर उपचार करें। पुनर्जीवन सहायता सक्रिय करें, हाइपोक्सीमिया के अनुरूप निगरानीयुक्त ऑक्सीजन दें, IV/IO मार्ग प्राप्त करें और तत्काल प्लूरल डीकम्प्रेशन की तैयारी करें। अस्थिर रोगी को CT के लिए न भेजें, और जब टेंशन न्यूमोथोरैक्स की नैदानिक संभावना अधिक हो तो छाती के एक्स-रे की प्रतीक्षा न करें।"
+    },
+    {
+     "source": "fdee73af",
+     "text": "फेफड़ों का POCUS तभी करें जब यह तुरंत उपलब्ध हो और डीकम्प्रेशन में देरी न करे। संगत पैटर्न के साथ प्लूरल स्लाइडिंग और B-लाइनों की अनुपस्थिति न्यूमोथोरैक्स का समर्थन करती है, लेकिन विशिष्ट नहीं है; दिखाई देने पर लंग पॉइंट निदान का समर्थन करता है, किंतु बहुत बड़े न्यूमोथोरैक्स में अनुपस्थित हो सकता है। तकनीकी रूप से सीमित या नकारात्मक स्कैन बिगड़ती ऑब्सट्रक्टिव-शॉक फिजियोलॉजी को खारिज नहीं करता।"
+    },
+    {
+     "source": "8967ac97",
+     "text": "रोगी की स्थिति, चिकित्सक के कौशल, उपकरण और वर्तमान स्थानीय पुनर्जीवन प्रोटोकॉल के अनुसार सुई/कैथेटर डीकम्प्रेशन या ओपन/फिंगर थोरैकोस्टॉमी चुनें। प्रक्रिया से पहले लक्षित शारीरिक स्थल और उपकरण स्पष्ट करें, निचली पसली के न्यूरोवैस्कुलर बंडल से बचें और तत्काल विफलता/बचाव योजना तैयार रखें। स्वतःस्फूर्त, आघातजन्य और पेरी-अरेस्ट स्थितियों में किसी एक तकनीक या स्थल को सार्वभौमिक रूप से पसंदीदा न मानें।"
+    },
+    {
+     "source": "17b44cf2",
+     "text": "डीकम्प्रेशन अंतिम चरण नहीं है: तुरंत रक्तचाप, ऑक्सीजनेशन, श्वसन श्रम और द्विपक्षीय वायु प्रवेश का पुनर्मूल्यांकन करें; नैदानिक प्रतिक्रिया और उपलब्ध इमेजिंग से प्लूरल प्रवेश/सफलता की पुष्टि करें, फिर निश्चित इंटरकोस्टल ड्रेनेज और विशेषज्ञ/क्रिटिकल-केयर सहभागिता की व्यवस्था करें। यदि शीघ्र सुधार न हो, तो उपकरण विफलता या गलत स्थिति की जांच करें और बड़े पैमाने पर PE, टैम्पोनेड, रक्तस्राव, डायनामिक हाइपरइन्फ्लेशन तथा शॉक के अन्य कारणों का पुनर्मूल्यांकन करें।"
+    },
+    {
+     "source": "e9cfb248",
+     "text": "स्रोत नियंत्रण तक सेतु के रूप में ही सतर्क और पुनर्मूल्यांकित परिसंचरण सहायता का उपयोग करें। तरल पदार्थ या वैसोप्रेसर्स से डीकम्प्रेशन में देरी नहीं होनी चाहिए और इन्हें ऑब्सट्रक्टिव शॉक का निश्चित उपचार नहीं माना जाना चाहिए।"
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "2b90ca0a",
+     "text": "اشتبه في فيزيولوجيا الاسترواح الضاغط عندما يصاحب ضيق التنفس الحاد أو ألم الصدر الجنبي صدمة أو تدهور تنفسي شديد أو تدهور سريع، خاصة مع عدم تماثل أصوات التنفس أو غيابها. لا يُثبت معدل ضربات القلب الطبيعي نسبيًا أو غياب انحراف الرغامى أو غياب انتباج أوردة العنق استقرار الحالة ولا ينفي التشخيص."
+    },
+    {
+     "source": "ee8e524e",
+     "text": "تعامل مع الحالة كتشخيص سريري حرج الوقت. فعّل دعم الإنعاش، وقدّم الأكسجين المراقَب بما يلائم نقص الأكسجة، وأمّن مدخلًا وريديًا أو داخل العظم (IV/IO)، وهيّئ لإزالة الضغط الجنبي فورًا. لا تُرسل مريضًا غير مستقر لإجراء التصوير المقطعي (CT)، ولا تنتظر تصوير الصدر بالأشعة السينية عندما يكون الاحتمال السريري لاسترواح الصدر الضاغط مرتفعًا."
+    },
+    {
+     "source": "fdee73af",
+     "text": "استخدم تصوير الرئة بالموجات فوق الصوتية بجانب السرير (POCUS) فقط عندما يكون متاحًا فورًا ولا يؤخّر إزالة الضغط. غياب الانزلاق الجنبي وخطوط B مع نمط متوافق يدعم تشخيص استرواح الصدر لكنه غير نوعي؛ وتدعم نقطة الرئة التشخيص عند رؤيتها لكنها قد تغيب في استرواح الصدر الكبير جدًا. لا ينفي الفحص المحدود تقنيًا أو السلبي تدهور فيزيولوجيا الصدمة الانسدادية ولا يتقدم عليه."
+    },
+    {
+     "source": "8967ac97",
+     "text": "اختر إزالة الضغط بالإبرة/القسطرة أو فغر الصدر المفتوح/الإصبعي وفق حالة المريض ومهارة الطبيب والتجهيزات وبروتوكول الإنعاش المحلي المعتمد. حدّد الموضع التشريحي والأداة المقصودة قبل الإجراء، وتجنّب الحزمة العصبية الوعائية للحافة السفلية للضلع، وجهّز خطة فورية للفشل والإنقاذ. لا تعرض تقنية واحدة أو موضعًا واحدًا بوصفه مفضّلًا على نحو شامل في جميع الحالات التلقائية والرضّية وما حول توقف القلب."
+    },
+    {
+     "source": "17b44cf2",
+     "text": "ليست إزالة الضغط نهاية العلاج: أعد فورًا تقييم ضغط الدم والأكسجة وجهد التنفس ودخول الهواء في الجانبين؛ وأكّد الوصول الجنبي والنجاح عبر الاستجابة السريرية والتصوير المتاح، ثم رتّب للتصريف بين الأضلاع النهائي وإشراك الاختصاصيين أو العناية الحرجة. إذا لم يحدث تحسن سريع، فتحقق من فشل الأداة أو سوء موضعها وأعد التقييم للانصمام الرئوي الجسيم والاندحاس القلبي والنزف وفرط الانتفاخ الديناميكي وأسباب الصدمة الأخرى."
+    },
+    {
+     "source": "e9cfb248",
+     "text": "استخدم دعمًا دورانيًا حذرًا مع إعادة التقييم فقط كجسر للسيطرة على السبب. يجب ألا تؤخّر السوائل أو رافعات الضغط إزالة الضغط وألا تُعامل كعلاج نهائي للصدمة الانسدادية."
+    }
+   ]
   }
  }
 }

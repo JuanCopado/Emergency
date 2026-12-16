@@ -16,7 +16,15 @@
     "title": "Nota clínica",
     "report": "Informe profesional",
     "patient": "Documento para el paciente",
-    "warning": "Simulación sin autorización clínica"
+    "warning": "Simulación sin autorización clínica",
+    "projection": {
+      "unassigned": "Texto del clínico sin sección (literal)",
+      "simulation": "Propuesta parcial en simulación. Solo las opciones seleccionadas y revisadas. No acredita administración ni prescripción.",
+      "combined": "Plan conjunto aportado y revisado por el médico. Se reproduce íntegro en la sección de tratamientos, con fases y fuentes.",
+      "monitoring": "La vigilancia y las precauciones son las indicadas en el conjunto reproducido; no se añaden instrucciones.",
+      "reassessment": "La reevaluación y el seguimiento constan en el conjunto reproducido; no se infiere alta.",
+      "disposition": "Se conserva el destino y los límites descritos en el conjunto. El plan del episodio no se convierte en tratamiento domiciliario."
+    }
   },
   "en": {
     "chief": "Reason for visit",
@@ -35,7 +43,15 @@
     "title": "Clinical note",
     "report": "Professional report",
     "patient": "Patient document",
-    "warning": "Simulation only. No clinical authorization"
+    "warning": "Simulation only. No clinical authorization",
+    "projection": {
+      "unassigned": "Unsectioned clinician text (verbatim)",
+      "simulation": "Partial proposal in simulation. Only selected and reviewed options are included. It does not document administration or prescribing.",
+      "combined": "Combined plan supplied and reviewed by the physician. The treatment section reproduces it in full, including stages and sources.",
+      "monitoring": "See the reproduced plan for monitoring and precautions. No instructions are added.",
+      "reassessment": "The reproduced plan describes reassessment and follow-up. Discharge is not implied.",
+      "disposition": "The stated disposition and limits are preserved. The episode plan does not become a home treatment regimen."
+    }
   },
   "pt": {
     "chief": "Motivo de consulta",
@@ -54,7 +70,15 @@
     "title": "Nota clínica",
     "report": "Relatório profissional",
     "patient": "Documento para o doente",
-    "warning": "Simulação sem autorização clínica"
+    "warning": "Simulação sem autorização clínica",
+    "projection": {
+      "unassigned": "Texto do clínico sem secção (literal)",
+      "simulation": "Proposta parcial em simulação. Apenas opções selecionadas e revistas. Não comprova administração nem prescrição.",
+      "combined": "Plano conjunto fornecido e revisto pelo médico. A secção de tratamentos reproduz o plano integralmente, com fases e fontes.",
+      "monitoring": "A vigilância e as precauções constam do plano reproduzido. Não se acrescentam instruções.",
+      "reassessment": "A reavaliação e o seguimento constam do plano reproduzido. Não se presume alta.",
+      "disposition": "Mantêm-se o destino e os limites indicados. O plano do episódio não se converte em tratamento domiciliário."
+    }
   },
   "zh": {
     "chief": "就诊原因",
@@ -73,7 +97,15 @@
     "title": "病历",
     "report": "专业报告",
     "patient": "患者文件",
-    "warning": "仅供模拟，未经临床授权"
+    "warning": "仅供模拟，未经临床授权",
+    "projection": {
+      "unassigned": "未分节的临床医生原文",
+      "simulation": "模拟中的部分建议。仅含已选择并复核的选项。不代表已给药或已开具处方。",
+      "combined": "医生提供并复核的综合方案。治疗部分完整列出各阶段和来源。",
+      "monitoring": "监测和注意事项见所列方案。未添加指示。",
+      "reassessment": "复评和随访见所列方案。不表示可以出院。",
+      "disposition": "保留所述去向和限制。本次就诊的方案不会转为居家治疗方案。"
+    }
   },
   "fr": {
     "chief": "Motif de consultation",
@@ -103,7 +135,15 @@
       "Orientation et suivi",
       "Traçabilité du plan"
     ],
-    "draft": "BROUILLON · traitement en attente de revue"
+    "draft": "BROUILLON · traitement en attente de revue",
+    "projection": {
+      "unassigned": "Texte du clinicien sans rubrique (verbatim)",
+      "simulation": "Proposition partielle en simulation. Seules les options sélectionnées et revues sont incluses. Ne prouve ni administration ni prescription.",
+      "combined": "Plan combiné fourni et revu par le médecin. La rubrique des traitements le reproduit intégralement avec les étapes et les sources.",
+      "monitoring": "Surveillance et précautions selon le plan reproduit. Aucune consigne ajoutée.",
+      "reassessment": "Réévaluation et suivi selon le plan reproduit. Aucune sortie présumée.",
+      "disposition": "Les orientations et limites indiquées sont conservées. Le plan de cet épisode ne devient pas un traitement à domicile."
+    }
   },
   "de": {
     "chief": "Vorstellungsgrund",
@@ -133,7 +173,15 @@
       "Weiterbehandlung und Nachsorge",
       "Nachvollziehbarkeit des Plans"
     ],
-    "draft": "ENTWURF · Prüfung ausstehend"
+    "draft": "ENTWURF · Prüfung ausstehend",
+    "projection": {
+      "unassigned": "Ärztlicher Text ohne Abschnitt (wörtlich)",
+      "simulation": "Teilvorschlag in der Simulation. Nur ausgewählte und geprüfte Optionen. Kein Nachweis einer Gabe oder Verordnung.",
+      "combined": "Ärztlich bereitgestellter und geprüfter Gesamtplan. Im Behandlungsteil vollständig mit Phasen und Quellen wiedergegeben.",
+      "monitoring": "Überwachung und Vorsichtsmaßnahmen gemäß dem wiedergegebenen Plan. Keine zusätzlichen Anweisungen.",
+      "reassessment": "Neubewertung und Nachsorge gemäß dem wiedergegebenen Plan. Eine Entlassung wird nicht vorausgesetzt.",
+      "disposition": "Weiterbehandlung und Grenzen bleiben wie angegeben. Der Plan dieser Episode wird nicht zur häuslichen Therapie."
+    }
   },
   "it": {
     "chief": "Motivo della visita",
@@ -163,7 +211,15 @@
       "Destinazione e follow-up",
       "Tracciabilità del piano"
     ],
-    "draft": "BOZZA · trattamento in attesa di revisione"
+    "draft": "BOZZA · trattamento in attesa di revisione",
+    "projection": {
+      "unassigned": "Testo del medico senza sezione (letterale)",
+      "simulation": "Proposta parziale in simulazione. Solo opzioni selezionate e riviste. Non attesta somministrazione né prescrizione.",
+      "combined": "Piano complessivo fornito e rivisto dal medico. Riprodotto integralmente nella sezione dei trattamenti, con fasi e fonti.",
+      "monitoring": "Monitoraggio e precauzioni come nel piano riportato. Nessuna istruzione aggiunta.",
+      "reassessment": "Rivalutazione e follow-up come nel piano riportato. Non si presume la dimissione.",
+      "disposition": "Si mantengono destinazione e limiti indicati. Il piano dell’episodio non diventa una terapia domiciliare."
+    }
   },
   "ru": {
     "chief": "Причина обращения",
@@ -193,7 +249,15 @@
       "Дальнейшее лечение и наблюдение",
       "Прослеживаемость плана"
     ],
-    "draft": "ЧЕРНОВИК · лечение ожидает проверки"
+    "draft": "ЧЕРНОВИК · лечение ожидает проверки",
+    "projection": {
+      "unassigned": "Текст врача без раздела (дословно)",
+      "simulation": "Частичное предложение в симуляции. Только выбранные и проверенные варианты. Не подтверждает введение или назначение.",
+      "combined": "Общий план предоставлен и проверен врачом. Полностью приведён в разделе лечения с этапами и источниками.",
+      "monitoring": "Наблюдение и меры предосторожности указаны в приведённом плане. Дополнительных инструкций нет.",
+      "reassessment": "Повторная оценка и последующее наблюдение приведены в плане. Выписка не подразумевается.",
+      "disposition": "Сохранены указанные условия дальнейшей помощи и ограничения. План эпизода не становится схемой лечения на дому."
+    }
   },
   "ja": {
     "chief": "受診理由",
@@ -223,7 +287,15 @@
       "移行先とフォローアップ",
       "計画の追跡情報"
     ],
-    "draft": "下書き · 治療内容は確認待ち"
+    "draft": "下書き · 治療内容は確認待ち",
+    "projection": {
+      "unassigned": "項目未分類の医師記載（原文）",
+      "simulation": "シミュレーション上の部分的提案。選択し確認した項目のみ。投与や処方の実施を証明しません。",
+      "combined": "医師が提供し確認した総合計画。段階と出典を含め治療欄に全文を記載します。",
+      "monitoring": "監視と注意事項は記載した計画のとおりです。追加の指示はありません。",
+      "reassessment": "再評価とフォローアップは記載した計画のとおりです。退院を意味しません。",
+      "disposition": "記載された移行先と制限を保持します。今回の計画は在宅治療の指示にはなりません。"
+    }
   },
   "ko": {
     "chief": "방문 이유",
@@ -253,7 +325,15 @@
       "진료 장소 및 추적 관찰",
       "계획 추적 정보"
     ],
-    "draft": "초안 · 치료 검토 대기 중"
+    "draft": "초안 · 치료 검토 대기 중",
+    "projection": {
+      "unassigned": "분류되지 않은 의사 기록 원문",
+      "simulation": "시뮬레이션의 부분 제안입니다. 선택하고 검토한 항목만 포함합니다. 투여나 처방 사실을 증명하지 않습니다.",
+      "combined": "의사가 제공하고 검토한 종합 계획입니다. 단계와 출처를 포함하여 치료 항목에 전문을 수록합니다.",
+      "monitoring": "모니터링과 주의 사항은 수록된 계획에 따릅니다. 추가 지시는 없습니다.",
+      "reassessment": "재평가 및 추적 관찰은 수록된 계획에 따릅니다. 퇴원을 의미하지 않습니다.",
+      "disposition": "명시된 진료 장소와 제한을 유지합니다. 이번 진료 계획이 가정 치료 지시로 전환되지 않습니다."
+    }
   },
   "hi": {
     "chief": "परामर्श का कारण",
@@ -283,7 +363,15 @@
       "अगला देखभाल स्थल और अनुवर्ती देखभाल",
       "योजना के स्रोत और रिकॉर्ड"
     ],
-    "draft": "मसौदा · उपचार की समीक्षा लंबित है"
+    "draft": "मसौदा · उपचार की समीक्षा लंबित है",
+    "projection": {
+      "unassigned": "बिना अनुभाग का चिकित्सक का मूल पाठ",
+      "simulation": "सिमुलेशन में आंशिक प्रस्ताव। केवल चयनित और समीक्षित विकल्प। यह दवा देने या लिखने का प्रमाण नहीं है।",
+      "combined": "चिकित्सक द्वारा दी गई और समीक्षित संयुक्त योजना। उपचार अनुभाग में चरणों और स्रोतों सहित पूरा विवरण है।",
+      "monitoring": "निगरानी और सावधानियाँ दी गई योजना के अनुसार हैं। कोई अतिरिक्त निर्देश नहीं हैं।",
+      "reassessment": "पुनर्मूल्यांकन और अनुवर्ती देखभाल योजना में दर्ज हैं। डिस्चार्ज नहीं माना जाता।",
+      "disposition": "दर्शाए गए देखभाल स्थल और सीमाएँ बनी रहती हैं। इस प्रकरण की योजना घरेलू उपचार नहीं बनती।"
+    }
   },
   "tr": {
     "chief": "Başvuru nedeni",
@@ -313,7 +401,15 @@
       "Yönlendirme ve takip",
       "Planın izlenebilirliği"
     ],
-    "draft": "TASLAK · tedavi inceleme bekliyor"
+    "draft": "TASLAK · tedavi inceleme bekliyor",
+    "projection": {
+      "unassigned": "Bölümsüz hekim metni (aynen)",
+      "simulation": "Simülasyonda kısmi öneri. Yalnızca seçilen ve incelenen seçenekler. Uygulama veya reçete kanıtı değildir.",
+      "combined": "Hekimin sunduğu ve incelediği ortak plan. Tedavi bölümünde aşamaları ve kaynaklarıyla tam olarak yer alır.",
+      "monitoring": "İzlem ve önlemler belirtilen plandadır. Ek talimat yoktur.",
+      "reassessment": "Yeniden değerlendirme ve takip planda belirtilmiştir. Taburculuk varsayılmaz.",
+      "disposition": "Belirtilen yönlendirme ve sınırlar korunur. Bu başvurunun planı ev tedavisine dönüşmez."
+    }
   },
   "id": {
     "chief": "Alasan kunjungan",
@@ -343,7 +439,15 @@
       "Tujuan dan tindak lanjut",
       "Ketertelusuran rencana"
     ],
-    "draft": "DRAF · terapi menunggu peninjauan"
+    "draft": "DRAF · terapi menunggu peninjauan",
+    "projection": {
+      "unassigned": "Teks klinisi tanpa bagian (asli)",
+      "simulation": "Usulan parsial dalam simulasi. Hanya pilihan yang dipilih dan ditinjau. Bukan bukti pemberian atau peresepan.",
+      "combined": "Rencana gabungan dari dokter yang telah ditinjau dokter. Dimuat lengkap dengan tahapan dan sumber dalam bagian terapi.",
+      "monitoring": "Pemantauan dan tindakan pencegahan sesuai rencana yang ditampilkan. Tidak ada instruksi tambahan.",
+      "reassessment": "Penilaian ulang dan tindak lanjut tercantum dalam rencana. Kepulangan tidak diasumsikan.",
+      "disposition": "Tujuan dan batasan yang dinyatakan tetap berlaku. Rencana episode ini tidak menjadi terapi di rumah."
+    }
   },
   "ar": {
     "chief": "سبب الزيارة",
@@ -373,6 +477,14 @@
       "وجهة الرعاية والمتابعة",
       "تتبع الخطة"
     ],
-    "draft": "مسودة · العلاج بانتظار المراجعة"
+    "draft": "مسودة · العلاج بانتظار المراجعة",
+    "projection": {
+      "unassigned": "نص الطبيب دون قسم (حرفيًا)",
+      "simulation": "مقترح جزئي في المحاكاة. يقتصر على الخيارات المختارة والمراجعة. لا يثبت إعطاء الدواء أو وصفه.",
+      "combined": "خطة مجمعة قدمها الطبيب وراجعها. ترد كاملة في قسم العلاج مع المراحل والمصادر.",
+      "monitoring": "المراقبة والاحتياطات واردة في الخطة المعروضة. لا توجد تعليمات إضافية.",
+      "reassessment": "إعادة التقييم والمتابعة واردتان في الخطة المعروضة. لا يُفترض خروج المريض.",
+      "disposition": "تُحفظ وجهة الرعاية والحدود المذكورة. لا تتحول خطة الحالة إلى علاج منزلي."
+    }
   }
 }
