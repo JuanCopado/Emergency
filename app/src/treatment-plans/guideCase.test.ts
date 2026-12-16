@@ -468,6 +468,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{moderate:true},'70','85','5,9'));
   });
   const histories=[
+    'Vankomycin','Targocid','lipoglucopéptidos','dalbavancina','oritavancina','telavancina',
     'Anafilaxia a vancomicina','Vancomycin anaphylaxis','Anafilaxia à vancomicina','万古霉素过敏',
     'Anaphylaxie à la vancomycine','Anaphylaxie auf Vancomycin','Anafilassi da vancomicina',
     'Анафилаксия на ванкомицин','バンコマイシン アナフィラキシー','반코마이신 아나필락시스',
@@ -498,6 +499,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
       expect(JSON.stringify(base.actions)).not.toContain('Valorar añadir vancomicina');
     }
     expect(visible('Látex',true)).toBe(true);
+    expect(visible('Lípidos',true)).toBe(true);
   });
   it('cobertura adicional manual · excluida con alergia grave',()=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;

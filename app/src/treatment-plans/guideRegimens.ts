@@ -196,7 +196,7 @@ export function vancomycinReviewIssue(allergies:string){
   // text need not be separated by whitespace in these histories.
   const localized=/万古霉素|萬古黴素|バンコマイシン|반코마이신|वैनकोमाइसिन|ванкомицин|فانكوميسين/iu;
   if(localized.test(allergies.normalize('NFKC'))||
-    /(?:^|[^\p{L}])(?:vanco(?:m[yi]cin[a-z]*)?|vankomisin[a-z]*|vancocin[a-z]*|gl(?:uco|ico|yco)peptid[a-z]*|teicoplanin[a-z]*)(?!\p{L})/u.test(text))
+    /(?:^|[^\p{L}])(?:vanco(?:m[yi]cin[a-z]*)?|vankomisin[a-z]*|vankomycin|vancocin[a-z]*|(?:lipo)?gl(?:uco|ico|yco)peptid[a-z]*|teicoplanin[a-z]*|targocid|(?:dalba|orita|tela)vancina?)(?!\p{L})/u.test(text))
     return 'Conciliar el antecedente de glucopéptidos antes de considerar vancomicina.';
   if(!text.trim()||text.split(/[\n;]/u).some(isAllergyStatusUncertainty))
     return 'Aclarar las alergias antes de considerar vancomicina.';
