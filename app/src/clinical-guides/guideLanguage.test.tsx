@@ -326,3 +326,13 @@ it.each(['pediatric-dka', 'pediatric-iv-fluid-therapy'] as const)(
     expect(screen.getByTestId('guide-locale-treatment')).toHaveAttribute('data-coverage', 'pending');
   },
 );
+
+it.each([
+  ['tension-pneumothorax','ee8e524e','No trasladar a TC a un paciente inestable. Si la probabilidad clínica de neumotórax a tensión es alta, no esperar la radiografía de tórax.'],
+  ['cardiac-tamponade-pericardial-emergency','5b25df64','El tamaño del derrame, por sí solo, no lo determina.'],
+] as const)('preserves the scope of the Spanish draft for %s', async (id,source,expected)=>{
+  const {default:translation}=await import(`./clinicalTranslations/${id}.json`);
+  const {review,blocks}=translation.locales.es;
+  expect(review).toBe('machine_draft_unreviewed');
+  expect(blocks.find((block:{source:string})=>block.source===source)?.text).toContain(expected);
+});
