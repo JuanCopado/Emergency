@@ -1,5 +1,15 @@
 # IMP-12 · Evaluación de referencias en PR267
 
+## F-VAN-03b · respaldo conservador autorizado · 16/12/2026
+
+[Decisión expresa de Juan](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7781435556), respuesta literal observada en su sesión de Claude Code: «Sí respaldo conservador». [Registro acotado](IMP12_FVAN03B_OWNER_DECISION_20261216.json). Sustituye el pendiente de decisión de los cortes anteriores únicamente en este alcance. El resolvedor común conserva las señales ya existentes y exige conciliación de las líneas con letras no latinas no reconocidas, sin inferir alergia ni reacción cruzada y conservando la propuesta base. Reutiliza la negación estricta del contrato canónico; una negación no reconocida también queda retenida. No se cambia ese contrato ni se inventa traducción clínica.
+
+615/615 pruebas entre guideCase y GuideEpisode, tipos y lint focal correctos. Se comprueba selección forzada y base en las dos ramas, las 26 entradas de F-VAN-02/03, texto desconocido y las seis negaciones sintéticas zh/ja/ko/hi/ru/ar. Estas seis no están reconocidas en el contrato actual y se retienen para conciliación; no se interpretan como ausencia de alergia. Mezclar una negación latina reconocida con texto desconocido no elude el control. Los controles latinos, cifras y símbolos no activan este respaldo por sí solos.
+
+Chrome 159.0.8154.59: 560/560 comprobaciones, 14 antecedentes/negaciones/mezclas y seis controles por dos ramas y 14 idiomas, con bloqueo esperado, base conservada, original voluntario y dirección LTR/RTL. Sin errores JavaScript observados.
+
+Sin cambios de dosis, pautas, umbrales, exportadores, vigencias, otros cuadros o estados clínicos. Se conserva el cierre F-VAN-03 de [Claude v44 sobre 278909ee](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7781400972) en su alcance. SNC-B sigue pendiente de protocolo individual validado. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 ## F-VAN-03 · variantes reproducidas de v43 · 16/12/2026
 
 [Claude v43](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7781202666) acredita ccdaa72a: CI 33/33, F-VAN-02 cerrado y los cierres anteriores conservados. Reproduce ocho entradas adicionales sin señal, incluida la grafía dudosa Targocide. Se añaden las siete variantes indicadas de clase/fármaco y se amplían los stems latinos de glikopeptit y Targocid. Targocide solo exige conciliación como texto ambiguo: no se identifica como producto verificado ni se infiere reacción cruzada. No cambian dosis, pautas o decisiones clínicas.

@@ -1,4 +1,4 @@
-import {isAllergyStatusUncertainty} from '../clinical-note/allergyStatus';
+import {isAllergyStatusUncertainty,isStrictGeneralAllergyNegation} from '../clinical-note/allergyStatus';
 import {classesOf} from '../clinical-note/integration/drugClasses';
 import {products} from './guideProductData';
 import {guideChoices,type Choice,type Selection} from './guideInterventions';
@@ -200,6 +200,12 @@ export function vancomycinReviewIssue(allergies:string){
     return 'Conciliar el antecedente de glucopéptidos antes de considerar vancomicina.';
   if(!text.trim()||text.split(/[\n;]/u).some(isAllergyStatusUncertainty))
     return 'Aclarar las alergias antes de considerar vancomicina.';
+  // F-VAN-03b: owner-approved conservative reconciliation, not an allergy inference.
+  // Reuse the canonical whole-line negation contract; an unrecognized negation is held too.
+  const unresolved=allergies.split(/[\n;]/u).some(line=>
+    !isStrictGeneralAllergyNegation(line)&&Array.from(line).some(char=>
+      /\p{L}/u.test(char)&&! /\p{Script=Latin}/u.test(char)));
+  if(unresolved)return 'Conciliar el texto de alergias no reconocido antes de considerar vancomicina; no implica alergia cruzada.';
   return '';
 }
 

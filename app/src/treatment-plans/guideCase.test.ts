@@ -468,6 +468,11 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{moderate:true},'70','85','5,9'));
   });
   const histories=[
+    // F-VAN-03b: unknown non-Latin text and synthetic negations absent from the shared contract.
+    'アレルギー: 不明薬','пыльца','غبار','未知药物','알 수 없는 약물','अज्ञात दवा',
+    '无已知过敏','既知のアレルギーなし','알려진 알레르기 없음','कोई ज्ञात एलर्जी नहीं',
+    'Нет известных аллергий','لا توجد حساسية معروفة',
+    'Sin alergias conocidas; пыльца','Sin alergias conocidas\nアレルギー: 不明薬',
     // F-VAN-03: review signals only; Targocide is an ambiguous written stem, not a verified product.
     'glikopeptit alerjisi','醣肽類過敏','タゴシッド','ग्लाइकोपेप्टाइड',
     'टेकोप्लानिन','غليكوببتيد','الببتيدات السكرية','Targocide',
@@ -482,7 +487,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     'Анафилаксия на ванкомицин','バンコマイシン アナフィラキシー','반코마이신 아나필락시스',
     'वैनकोमाइसिन से एनाफिलैक्सिस','Vankomisin anafilaksisi','Anafilaksis vankomisin','حساسية من فانكوميسين',
   ];
-  it.each(['Látex','Lípidos','Sin alergias conocidas','vancouver','Penicilina','Glucosa'])('SNC/G4 · no atribuir señal de glucopéptidos a %s',history=>{
+  it.each(['Látex','Lípidos','Sin alergias conocidas','vancouver','Penicilina','Glucosa','Atópico','2026 ١٢٣ १२३','🧪','- Alergias: ninguna conocida'])('SNC/G4 · no atribuir señal de glucopéptidos a %s',history=>{
     expect(vancomycinReviewIssue(history)).toBe('');
   });
   it.each(cases.filter(row=>row.id==='normon-meningitis').flatMap(row=>
