@@ -25,6 +25,13 @@ for(const branch of branches){
   });
   it.each([
     'Gentamicin','Gentamicine','Gentamisin','جنتاميسين','जेंटामाइसिन','겐타마이신',
+    'Aminoglykoside','Aminosides','Aminoglikozid','Amikasin','Tobramisin','Aminoglikosida',
+    'аминогликозид','амикацин','тобрамицин','канамицин','неомицин','плазомицин','стрептомицин',
+    '氨基糖苷','阿米卡星','妥布霉素','卡那霉素','新霉素','普拉佐米星','链霉素',
+    'アミノグリコシド','アミカシン','トブラマイシン','カナマイシン','ネオマイシン','プラゾマイシン','ストレプトマイシン',
+    '아미노글리코사이드','아미카신','토브라마이신','카나마이신','네오마이신','플라조마이신','스트렙토마이신',
+    'أمينوغليكوزيد','أميكاسين','توبراميسين','كاناميسين','نيومايسين','نيوميسين','بلازوميسين','ستربتوميسين',
+    'एमिनोग्लाइकोसाइड','एमिकासिन','अमिकासिन','टोब्रामाइसिन','कैनामाइसिन','नियोमाइसिन','प्लाज़ोमाइसिन','स्ट्रेप्टोमाइसिन',
     'EVgentamicina','IMgentamicina','INHtobramicina','гентамицин','庆大霉素','ゲンタマイシン',
     'Gentamicina','IV\u200bGentamicina','IV\u2060Gentamicina','IV\u00adGentamicina',
     'Genta\u200bmicina','Tobra\u200bmicina','Amika\u200bcina','IVgentamicina','Gentamicin 5 mg/kg','Sin aminoglucósidos',

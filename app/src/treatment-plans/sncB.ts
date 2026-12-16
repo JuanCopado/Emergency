@@ -54,9 +54,18 @@ export function sncBAllergyHistoryKey(history:string,allergyIssue:string){
 
 const phaseRanges = {ordinary:[15,20], loading:[25,30]} as const;
 const number = (s?:string) => s && /^\d{1,3}(?:[.,]\d{1,3})?$/u.test(s) ? Number(s.replace(',','.')) : NaN;
-const aminoglycoside = /\b(?:iv|ev|im|inh)?(?:amino(?:glu|gli|gly)cosid|ami[ck]acin|gentam[yi][cs]in|tobram[yi]cin|neom[yi]cin|e?streptom[yi]cin|kanam[yi]cin|plazomicin|netilmicin|paromom[yi]cin|arbekacin|sisomicin)/iu;
+const aminoglycoside = /\b(?:iv|ev|im|inh)?(?:amino(?:(?:glu|gli|gly)[ck]o[sz]id|side)|ami[ck]a[cs]in|gentam[yi][cs]in|tobram[yi][cs]in|neom[yi]cin|e?streptom[yi]cin|kanam[yi]cin|plazomicin|netilmicin|paromom[yi]cin|arbekacin|sisomicin)/iu;
 const plain=(value:string)=>value.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu,'').toLowerCase();
-const gentamicinNames=['гентамицин','庆大霉素','ゲンタマイシン','جنتاميسين','जेंटामाइसिन','겐타마이신'].map(plain);
+// Additional class and substance signals for reconciliation only. Normalize
+// both sides (including Japanese voicing marks and Hangul decomposition).
+const aminoglycosideTerms=[
+  'аминогликозид','амикацин','тобрамицин','гентамицин','канамицин','неомицин','плазомицин','стрептомицин',
+  '氨基糖苷','阿米卡星','妥布霉素','庆大霉素','卡那霉素','新霉素','普拉佐米星','链霉素',
+  'アミノグリコシド','アミカシン','トブラマイシン','ゲンタマイシン','カナマイシン','ネオマイシン','プラゾマイシン','ストレプトマイシン',
+  '아미노글리코사이드','아미카신','토브라마이신','겐타마이신','카나마이신','네오마이신','플라조마이신','스트렙토마이신',
+  'أمينوغليكوزيد','أميكاسين','توبراميسين','جنتاميسين','كاناميسين','نيومايسين','نيوميسين','بلازوميسين','ستربتوميسين',
+  'एमिनोग्लाइकोसाइड','एमिकासिन','अमिकासिन','टोब्रामाइसिन','जेंटामाइसिन','कैनामाइसिन','नियोमाइसिन','प्लाज़ोमाइसिन','स्ट्रेप्टोमाइसिन',
+].map(plain);
 // Explicit textual exclusions only; «no se descarta» must retain the risk term.
 const pregnancyExclusion=/\b(?:no (?:gestante|embarazada|gravida|embarazo|gestacion)|sin (?:embarazo|gestacion)|embarazo descartado|gestacion descartada|not pregnant|no pregnancy|pregnancy (?:excluded|ruled out)|sem gravidez|nao gravida)\b/gu;
 const pregnancyRisk=/\b(?:embarazada|gestante|primigesta|multigesta|gestacion|embarazo|pregnant|pregnancy|gestation|gravida|gravidez|gestacao)\b/u;
@@ -203,7 +212,7 @@ export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyI
   if(s.vanSevereAllergy==='yes')issues.push(sncBAllergyNote);
   else if(s.vanSevereAllergy!=='no')issues.push('Confirmar ausencia de alergia grave a vancomicina.');
   if(!product)issues.push('Seleccionar expresamente una presentación.');
-  if(s.vanProduct==='78672'&&(s.vanNoAminoglycoside!==true||histories.some(text=>aminoglycoside.test(text)||gentamicinNames.some(name=>text.includes(name)))))
+  if(s.vanProduct==='78672'&&(s.vanNoAminoglycoside!==true||histories.some(text=>aminoglycoside.test(text)||aminoglycosideTerms.some(name=>text.includes(name)))))
     issues.push('Vancomicina MIP retenida. Conciliar aminoglucósidos concomitantes (AEMPS 78672 §4.5).');
   if(!phase||!(mgKg>=phase[0]&&mgKg<=phase[1]))issues.push('Elegir ordinaria o carga y transcribir mg/kg dentro de su rango.');
   if(!diluent)issues.push('Seleccionar el diluyente de uso inmediato.');
