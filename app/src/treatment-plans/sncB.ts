@@ -142,6 +142,30 @@ function hasInternationalRisk(text:string,kind:keyof typeof internationalRisks){
   });
 }
 
+// A format mark can separate words and another can interrupt the same drug
+// or risk term. Check possible starts without generating all 2^n spellings.
+// Keep the original whole-history views for exclusions and multiword terms.
+function mixedBoundaryTerms(literal:string){
+  const terms=new Set<string>();
+  const hidden=/[\p{Cf}\u034f\ufe00-\ufe0f]+/gu;
+  for(const [token] of literal.matchAll(/[\p{L}\p{M}\p{N}\p{Cf}]+/gu)){
+    const parts=token.split(hidden).filter(Boolean);
+    if(parts.length<3)continue;
+    // All relevant single terms fit in 64 code units. Bound work per mark
+    // even for a long malformed token. Never retain a truncated token.
+    for(let start=0;start<parts.length-1;start++){
+      let term=parts[start]!;
+      for(let end=start+1;end<parts.length;end++){
+        term+=parts[end]!;
+        if(term.length>64)break;
+        if(start>0||end<parts.length-1)terms.add(plain(term));
+        if(terms.size>256)return null;
+      }
+    }
+  }
+  return [...terms];
+}
+
 /** Evaluates the first-dose proposal only. No repeated dose or maintenance order. */
 export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyIssue:string, baseReviewed:boolean){
   const issues:string[]=[];
@@ -152,7 +176,9 @@ export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyI
   const history=plain(literal);
   // Preserve both split words and control-delimited boundaries, without changing the history.
   const boundaryHistory=plain(literal.replace(/\p{Cf}|(?=\p{M})\p{Default_Ignorable_Code_Point}/gu,' '));
-  const histories=[history,boundaryHistory];
+  const terms=mixedBoundaryTerms(literal);
+  if(!terms)return {issues:['Conciliar el texto con múltiples separadores invisibles antes de revisar la primera dosis.']};
+  const histories=[history,boundaryHistory,...terms];
   const product=Object.hasOwn(sncBProducts,s.vanProduct??'')?sncBProducts[s.vanProduct as keyof typeof sncBProducts]:undefined;
   const phase=Object.hasOwn(phaseRanges,s.vanPhase??'')?phaseRanges[s.vanPhase as keyof typeof phaseRanges]:undefined;
   const age=number(episode.values.age), weight=number(episode.values.weight), clcr=number(episode.values.crcl);

@@ -40,3 +40,21 @@ for(const branch of branches){
     }
   });
 }
+
+for(const branch of branches){
+  it.each([
+    ['caseText',Array.from({length:260},(_,i)=>'A\u200b'+i+'\u200bZ').join(' ')],
+    ['meds','IV\u200bGenta\u200bmicina'],['meds','IV Genta\u200bmicina'],
+    ['meds','Previo\u200bGenta\u200bmicina'],['meds','Previo\u2060Amika\u00adcina'],
+    ['caseText','Paciente\u200bEmba\u200brazada'],['caseText','Paciente Emba\u200brazada'],
+    ['caseText','Emba\u200brazada\u200bhoy'],['caseText','En\u200bHemodia\u200blisis\u200bhoy'],
+    ['caseText','En\u200bTC\u200bRR\u200bhoy'],['caseText','TC\u200bRR\u200bhoy'],
+    ['caseText','En\u200bHemodia\u200blisis'],['caseText','En Hemodia\u200blisis'],
+  ] as const)('Límites combinados '+branch+' %s %s',(key,text)=>{
+    const b=guideBranches('cns-infection').find(b=>b.id===branch)!;
+    const p=buildGuideCase('cns-infection',branch,Object.fromEntries(b.checks.map(c=>[c,'yes'])),
+      {...episode,[key]:text},undefined,{...selected,vanProduct:'78672'});
+    expect(p.lines.map(l=>l.id)).toEqual(['guide-profile-normon-meningitis']);
+    expect(p.missing.length).toBeGreaterThan(0);
+  });
+}
