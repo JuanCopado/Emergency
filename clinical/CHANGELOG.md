@@ -1,3 +1,5 @@
+16/12/2026 UTC · PR267 · [SNC-B B1/B2/D1](qa/IMP12_SNCB_RESIDUAL_20261216.md). Corregidos aviso de interacción, cierre con alergia discrepante y detección focal de contradicciones de embarazo/TRR. Sin cambios de dosis, redondeo, tope, mantenimiento ni criterios del propietario. Cierre técnico por SHA pendiente de auditoría/CI en recibos externos.
+
 16/12/2026 UTC · PR267 · [C-1](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7757410726) · HDA EN/ES. La condición de ambas endoscopias no diagnósticas se limita a la sospecha de sangrado de intestino delgado. No se exige para estudiar un origen bajo. Sin cambios de pautas, umbrales ni estado clínico.
 
 15/12/2026 UTC · PR267 · [CAD pediátrica](CURRENT_STATE.md) · O-CAD-1b. Atribución de la escalada a RCH en la fuente y los borradores ES/PT. Sin cambios de dosis, algoritmo ni estados clínicos.

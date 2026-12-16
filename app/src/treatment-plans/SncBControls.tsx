@@ -1,12 +1,13 @@
-import {sncBAllergyNote,sncBOffLabel,sncBProducts,type SncBSelection} from './sncB';
+import {sncBAllergyNote,sncBOffLabel,sncBProducts,sncBInteractionNote,type SncBSelection} from './sncB';
 
 type Props = {
   selection:SncBSelection;
   baseReviewed:boolean;
+  allergyHistoryKey:string;
   edit:(field:keyof SncBSelection,value:string|boolean)=>void;
 };
 
-export function SncBControls({selection:s,baseReviewed,edit}:Props){
+export function SncBControls({selection:s,baseReviewed,allergyHistoryKey,edit}:Props){
   return <fieldset className="mt-3 space-y-3 rounded-xl border p-3" data-testid="snc-b">
     <legend>Vancomicina · primera dosis manual · España · simulación</legend>
     <p>{sncBOffLabel}</p>
@@ -18,10 +19,17 @@ export function SncBControls({selection:s,baseReviewed,edit}:Props){
         <option value="no">Alergia grave descartada</option>
       </select>
     </label>
-    {s.vanSevereAllergy==='yes'&&<p role="alert">{sncBAllergyNote}</p>}
+    {s.vanSevereAllergy==='yes'&&<>
+      <p role="alert">Alergia grave a vancomicina declarada en la propuesta. Conciliar el antecedente y la reacción en la historia antes de cerrar o exportar. El selector no modifica la historia. {sncBAllergyNote}</p>
+      <label className="block"><input type="checkbox" disabled={!allergyHistoryKey}
+        checked={!!allergyHistoryKey&&s.vanAllergyHistory===allergyHistoryKey}
+        onChange={e=>edit('vanAllergyHistory',e.target.checked?allergyHistoryKey:'')}/>
+        He conciliado la alergia grave a vancomicina, su reacción y gravedad con el literal de la historia actual.</label>
+    </>}
     <label className="block"><input type="checkbox" disabled={!baseReviewed||s.vanSevereAllergy!=='no'}
       checked={s.vanRequest===true} onChange={e=>edit('vanRequest',e.target.checked)}/> Proponer primera dosis en simulación</label>
     {s.vanRequest&&<div className="space-y-2">
+      <p>{sncBInteractionNote}</p>
       <label className="block">Producto de vancomicina
         <select className="input" value={s.vanProduct??''} onChange={e=>edit('vanProduct',e.target.value)}>
           <option value="">Seleccionar producto</option>
@@ -46,7 +54,7 @@ export function SncBControls({selection:s,baseReviewed,edit}:Props){
       {([['vanPregnancyExcluded','Embarazo descartado o no aplicable.'],
         ['vanRenalStable','Función renal conciliada. Anuria, IRA inestable y terapia renal sustitutiva descartadas.'],
         ...(s.vanProduct==='78672'?[['vanNoAminoglycoside','Sin aminoglucósido concomitante para MIP.'] as const]:[]),
-        ['vanConfirmed','Confirmo el peso corporal total actual, la indicación, los mg/kg y el límite de 2.000 mg. He revisado preparación, vigilancia y lavado de la vía IV con SF 0,9% antes y después frente a betalactámicos.']] as const)
+        ['vanConfirmed','Confirmo el peso corporal total actual, la indicación, los mg/kg y el límite de 2.000 mg. He revisado preparación, vigilancia y lavado de la vía IV con SF 0,9% antes y después frente a betalactámicos. He revisado aminoglucósidos y otros nefrotóxicos/ototóxicos, función renal seriada, niveles y vigilancia auditiva.']] as const)
         .map(([field,label])=><label className="block" key={field}>
           <input type="checkbox" checked={s[field]===true} onChange={e=>edit(field,e.target.checked)}/> {label}
         </label>)}

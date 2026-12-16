@@ -7,7 +7,7 @@ import type {EpisodePlanFacts} from './episodePlanFacts';
 import type {PlanSnapshot} from './planDocument';
 import type {PlanAction} from './planAction';
 import {guideReference,type GuideKey} from './guideReference';
-import {evaluateSncB,sncBAllergyNote,type SncBSelection} from './sncB';
+import {evaluateSncB,sncBAllergyNote,sncBAllergyHistoryKey,type SncBSelection} from './sncB';
 
 type Option = {id:string;label:string;checks:string[]};
 type Branch = Option & {
@@ -346,7 +346,8 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const vancomycinIssue=vancomycinReviewIssue(episode.allergies);
   const bacterialSnc=key==='cns-infection'&&(branchId==='bacterial-lp'||branchId==='bacterial-defer');
   const individualSnc=bacterialSnc&&selection.vanRequest===true;
-  const severe=bacterialSnc&&selection.vanSevereAllergy==='yes';
+  const severeDeclared=key==='cns-infection'&&selection.vanSevereAllergy==='yes';
+  const severe=bacterialSnc&&severeDeclared;
   if(severe&&selection.resistance&&!individualSnc)hold('*',sncBAllergyNote);
   if(selection.resistance&&vancomycinIssue&&!individualSnc)hold('*',vancomycinIssue);
   const snc=individualSnc?evaluateSncB(episode,selection,vancomycinIssue,
@@ -385,8 +386,11 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   }));
   const lines:Array<PlanSnapshot['lines'][number]>=[];
   for(const issue of snc?.issues??[])hold('guide-snc-b-first-dose',issue);
-  if(severe){
-    actions.push({id:id+'-snc-b-allergy-note',title:'Valoración especializada · meningitis comunitaria',
+  if(severeDeclared){
+    const historyKey=sncBAllergyHistoryKey(episode.allergies,vancomycinIssue);
+    if(!historyKey||selection.vanAllergyHistory!==historyKey)
+      hold('guide-snc-b-first-dose','Conciliar la alergia grave declarada con la historia actual y confirmar su reacción y gravedad antes de cerrar o exportar. La base se conserva para revisión.');
+    if(severe)actions.push({id:id+'-snc-b-allergy-note',title:'Valoración especializada · meningitis comunitaria',
       status:'CONDICIONAL',detail:sncBAllergyNote,source:'cns-infection'});
   }
   const initial=match?.receipt?[match.receipt,branch.initial]:[branch.initial];

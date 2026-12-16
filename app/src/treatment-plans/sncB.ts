@@ -1,5 +1,6 @@
 import type {TreatmentLine} from './actionReview';
 import type {EpisodePlanFacts} from './episodePlanFacts';
+import {isStrictGeneralAllergyNegation,isAllergyStatusUncertainty} from '../clinical-note/allergyStatus';
 
 export const sncBProducts = {
   '85651': {name:'Normon', source:'3c45c2a89b4c0e'},
@@ -18,15 +19,82 @@ export type SncBSelection = {
   vanNoAminoglycoside?:boolean;
   vanSevereAllergy?:string;
   vanConfirmed?:boolean;
+  vanAllergyHistory?:string;
 };
 
 export const sncBOffLabel = 'USO FUERA DE FICHA TÉCNICA EN MENINGITIS (AEMPS §4.1) · COBERTURA EMPÍRICA CONDICIONAL (WHO 2025 B.2.2 / ESCMID 2016).';
 export const sncBAllergyNote = 'Vancomicina bloqueada. En meningitis bacteriana comunitaria, solicitar valoración por Infecciosas/UCI. Solo con baja carga de tuberculosis, valorar rifampicina en combinación con el especialista (OMS B.2.2). Nota informativa sin prescripción.';
+export const sncBInteractionNote = 'Aminoglucósidos y otros medicamentos nefrotóxicos u ototóxicos, concomitantes o secuenciales, pueden aumentar la nefrotoxicidad y la ototoxicidad de vancomicina. Revisar necesidad y riesgos con el especialista, monitorizar en serie la función renal e individualizar los niveles séricos y la vigilancia auditiva según situación clínica (AEMPS §§4.4–4.5). La restricción cuantitativa de MIP no se traslada a Normon o Sala.';
+// This is a receipt for the clinician's review of the literal history, not a diagnosis.
+// A missing/negative/uncertain history cannot document a confirmed severe allergy.
+export function sncBAllergyHistoryKey(history:string,allergyIssue:string){
+  if(!history.trim()||isStrictGeneralAllergyNegation(history)||isAllergyStatusUncertainty(history))return '';
+  return allergyIssue.includes('antecedente de glucopéptidos')?history:'';
+}
 
 const phaseRanges = {ordinary:[15,20], loading:[25,30]} as const;
 const number = (s?:string) => s && /^\d{1,3}(?:[.,]\d{1,3})?$/u.test(s) ? Number(s.replace(',','.')) : NaN;
 const aminoglycoside = /\b(?:amino(?:glu|gli|gly)cosid|ami[ck]acin|gentam[yi]cin|tobram[yi]cin|neom[yi]cin|e?streptom[yi]cin|kanam[yi]cin|plazomicin|netilmicin|paromom[yi]cin|arbekacin|sisomicin)/iu;
 const plain=(value:string)=>value.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu,'').toLowerCase();
+// Explicit textual exclusions only; «no se descarta» must retain the risk term.
+const pregnancyExclusion=/\b(?:no (?:gestante|embarazada|gravida|embarazo|gestacion)|sin (?:embarazo|gestacion)|embarazo descartado|gestacion descartada|not pregnant|no pregnancy|pregnancy (?:excluded|ruled out)|sem gravidez|nao gravida)\b/gu;
+const pregnancyRisk=/\b(?:embarazada|gestante|gestacion|embarazo|pregnant|pregnancy|gestation|gravida|gravidez|gestacao)\b/u;
+const renalExclusion=/\b(?:sin|no|no precisa) (?:anuria|oligoanuria|(?:hemo)?dialisis|dialysis|ira inestable|terapia renal sustitutiva|hemofiltracion|hemodiafiltracion|ha?emofiltration|tcrr|trrc|hdfvvc|hfvvc|crrt|rrt|trr|hd|dp)\b/gu;
+const renalRisk=/\b(?:(?:oligo)?anuria|anuric[oa]|ira inestable|(?:hemo)?dialisis|dialysis|hemofiltracion|hemodiafiltracion|ha?emofiltration|hdfvvc|hfvvc|cvvhdf|cvvhd|cvvh|tcrr|trrc|hd|dp|crrt|rrt|trr|terapia renal sustitutiva|renal replacement)\b/u;
+
+// Textual contradictions supplement mandatory clinician confirmations. These are
+// bounded terminology checks, not a diagnosis or a claim to understand free text.
+// Remove only explicit local exclusions; a later positive remains detectable.
+const internationalRisks = {
+  pregnancy: [
+    ['pregnant|pregnancy','not pregnant|no pregnancy'],
+    ['gravida|gravidez|gestacao','nao gravida|sem gravidez|sem gestacao'],
+    ['enceinte|grossesse','pas enceinte|non enceinte|absence de grossesse'],
+    ['schwanger|schwangerschaft','nicht schwanger|keine schwangerschaft'],
+    ['incinta|gravidanza','non incinta|nessuna gravidanza'],
+    ['беременна|беременность','не беременна|беременность исключена'],
+    ['hamile|gebelik','hamile degil|gebelik yok'],
+    ['hamil|kehamilan','tidak hamil|tidak ada kehamilan'],
+    ['حامل|الحمل','ليست حامل|غير حامل|لا يوجد حمل'],
+    ['गर्भवती|गर्भावस्था','गर्भवती नहीं|गर्भावस्था नहीं'],
+    ['怀孕|妊娠','未怀孕|没有怀孕|未妊娠'],
+    ['妊娠','妊娠していない|妊娠なし'],
+    ['임신','임신 아님|임신하지 않음'],
+  ],
+  renal: [
+    ['hemodialysis|haemodialysis|hemofiltration|haemofiltration','no hemodialysis|no haemodialysis|no hemofiltration|no haemofiltration'],
+    ['hemodialise|hemofiltracao','sem hemodialise|sem hemofiltracao'],
+    ['hemodialyse|hemofiltration','sans hemodialyse|sans hemofiltration'],
+    ['hamodialyse|hamofiltration','keine hamodialyse|keine hamofiltration'],
+    ['emodialisi|emofiltrazione','senza emodialisi|senza emofiltrazione'],
+    ['гемодиализ|гемофильтрация','без гемодиализа|без гемофильтрации|гемодиализ не проводится'],
+    ['hemodiyaliz|hemofiltrasyon','hemodiyaliz yok|hemofiltrasyon yok'],
+    ['hemodialisis|hemodialisa|hemofiltrasi','tanpa hemodialisis|tanpa hemodialisa|tanpa hemofiltrasi'],
+    ['غسيل الكلى|الترشيح الدموي','لا غسيل الكلى|بدون غسيل الكلى|لا يوجد غسيل الكلى'],
+    ['हीमोडायलिसिस|हेमोडायलिसिस','हीमोडायलिसिस नहीं|हेमोडायलिसिस नहीं'],
+    ['血液透析|血液滤过','未进行血液透析|无需血液透析|无血液透析|未进行血液滤过'],
+    ['血液透析|血液濾過','血液透析なし|血液透析を行っていない|血液濾過なし'],
+    ['혈액투석|혈액여과','혈액투석 없음|혈액투석 안 함|혈액여과 없음'],
+  ],
+} as const;
+const termPattern=(terms:string)=>{
+  const alternatives=terms.split('|').map(plain).sort((a,b)=>b.length-a.length).map(term=>
+    /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(term)
+      ?term:'(?<![\\p{L}\\p{N}])'+term+'(?![\\p{L}\\p{N}])');
+  return new RegExp(alternatives.join('|'),'gu');
+};
+const internationalPatterns=Object.fromEntries(Object.entries(internationalRisks).map(([kind,rows])=>[
+  kind,{risk:termPattern(rows.map(r=>r[0]).join('|')),excluded:termPattern(rows.map(r=>r[1]).join('|'))},
+])) as Record<keyof typeof internationalRisks,{risk:RegExp;excluded:RegExp}>;
+function hasInternationalRisk(text:string,kind:keyof typeof internationalRisks){
+  const p=internationalPatterns[kind];
+  // match, rather than stateful global test, makes repeated evaluations independent.
+  return text.split(/[;\n.!]/u).some(clause=>{
+    const uncertain=/[?？]|\b(?:posible|posiblemente|quizas|possible|possibly|maybe|uncertain|suspected|possivel|talvez|peut-etre|vielleicht|forse|возможно|belki|mungkin)\b/u.test(clause);
+    const remaining=uncertain?clause:clause.replace(p.excluded,'').replace(kind==='pregnancy'?pregnancyExclusion:renalExclusion,'');
+    return (kind==='pregnancy'?pregnancyRisk:renalRisk).test(remaining)||remaining.match(p.risk)!==null;
+  });
+}
 
 /** Evaluates the first-dose proposal only. No repeated dose or maintenance order. */
 export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyIssue:string, baseReviewed:boolean){
@@ -34,7 +102,11 @@ export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyI
   if(s.vanRequest!==true)return {issues};
   if(episode.blocking||episode.conflicts.length||episode.needsReview.length)
     issues.push('Resolver discrepancias de la historia antes de calcular la primera dosis.');
-  const history=plain([episode.meds,episode.caseText,...(episode.reviewLiterals??[]).map(x=>x.text)].join('\n'));
+  const literal=[episode.meds,episode.caseText,...(episode.reviewLiterals??[]).map(x=>x.text)].join('\n');
+  const history=plain(literal);
+  // Preserve both split words and control-delimited boundaries, without changing the history.
+  const boundaryHistory=plain(literal.replace(/\p{Cf}|(?=\p{M})\p{Default_Ignorable_Code_Point}/gu,' '));
+  const histories=[history,boundaryHistory];
   const product=Object.hasOwn(sncBProducts,s.vanProduct??'')?sncBProducts[s.vanProduct as keyof typeof sncBProducts]:undefined;
   const phase=Object.hasOwn(phaseRanges,s.vanPhase??'')?phaseRanges[s.vanPhase as keyof typeof phaseRanges]:undefined;
   const age=number(episode.values.age), weight=number(episode.values.weight), clcr=number(episode.values.crcl);
@@ -42,10 +114,10 @@ export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyI
   const diluent=s.vanDiluent==='saline'?'SF 0,9%':s.vanDiluent==='glucose'?'SG 5%':undefined;
   if(!baseReviewed)issues.push('Confirmar la cobertura de base compatible y la indicación por resistencia local.');
   if(!(age>=18&&age<=120)||s.vanPregnancyExcluded!==true||
-    /\b(?:embarazada|gestante|embarazo (?:confirmado|de \d+|positivo)|pregnant|gravida)\b/u.test(history.replace(/\bno (?:gestante|embarazada|gravida)\b/gu,'')))issues.push('Confirmar edad adulta y descartar embarazo.');
+    histories.some(text=>hasInternationalRisk(text,'pregnancy')))issues.push('Confirmar edad adulta y descartar embarazo.');
   if(!(weight>=40&&weight<=120))issues.push('Confirmar peso corporal total actual entre 40 y 120 kg.');
   if(!(clcr>=20)||s.vanRenalStable!==true||
-    /\b(?:anuria|anuric[oa]|ira inestable|(?:hemo)?dialisis|hd|dp|crrt|rrt|trr|terapia renal sustitutiva)\b/u.test(history.replace(/\b(?:sin|no) (?:anuria|(?:hemo)?dialisis|ira inestable|terapia renal sustitutiva)\b/gu,'')))issues.push('Confirmar ClCr ≥20 mL/min y descartar anuria, IRA inestable y terapia renal sustitutiva. Si hay insuficiencia grave o diálisis, individualizar con el especialista según niveles, función residual y modalidad.');
+    histories.some(text=>hasInternationalRisk(text,'renal')))issues.push('Confirmar ClCr ≥20 mL/min y descartar anuria, IRA inestable y terapia renal sustitutiva. Si hay insuficiencia grave o diálisis, individualizar con el especialista según niveles, función residual y modalidad.');
   if(allergyIssue)issues.push(allergyIssue);
   if(s.vanSevereAllergy==='yes')issues.push(sncBAllergyNote);
   else if(s.vanSevereAllergy!=='no')issues.push('Confirmar ausencia de alergia grave a vancomicina.');
@@ -69,9 +141,10 @@ export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyI
   const line:TreatmentLine={
     id:'guide-snc-b-first-dose',name:'Vancomicina '+product.name+' · AEMPS '+s.vanProduct,dose:dose+' mg',route:'IV',
     timing:'Primera dosis manual única en simulación. Sin mantenimiento programado.',
-    administration:'Uso inmediato. '+diluent+' · volumen final mínimo '+volume+' mL · concentración ≤5 mg/mL. Perfusión de al menos '+time+' min y no superar 10 mg/min. Lavar la vía con SF 0,9% antes y después frente a betalactámicos.',
+    administration:'Uso inmediato. '+diluent+' · volumen final mínimo '+volume+' mL · concentración ≤5 mg/mL. Perfusión de al menos '+time+' min y no superar 10 mg/min. Lavar la vía con SF 0,9% antes y después frente a betalactámicos. '+sncBInteractionNote,
     condition:sncBOffLabel+' Resistencia neumocócica local alta confirmada. Solo añadida a la cobertura de base. Vigilar función renal, niveles y reacción a la perfusión. · '+(s.vanPhase==='loading'?'Carga en paciente grave':'Inicial ordinaria')+
-      ' · TBW '+weight+' kg × '+mgKg+' mg/kg · redondeo a 250 mg'+(rounded>2000?' · aplicado tope conservador de 2.000 mg':'')+
+      ' · TBW '+weight+' kg × '+mgKg+' mg/kg = '+units/1_000_000+' mg · redondeo a 250 mg'+(rounded>2000?' · aplicado tope conservador de 2.000 mg':'')+
+      ' · Dosis efectiva tras redondeo/tope: '+(dose/weight).toFixed(2).replace('.',',')+' mg/kg'+
       ' · ClCr '+clcr+' mL/min. '+followUp,
     sources:[product.source,'cns-infection'],
   };

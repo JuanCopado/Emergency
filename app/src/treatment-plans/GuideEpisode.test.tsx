@@ -1145,3 +1145,54 @@ it.each(manualProfiles.flatMap(row=>{
     expect(episodePlanDocumentsCurrent(current)).toBe(false);
     expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
   },20000);
+
+it.each(LANGUAGES.flatMap(({code})=>['bacterial-lp','bacterial-defer'].map(branch=>({code,branch}))))('SNC-B residual · $code $branch · alerta persistente e historia conciliada',async({code,branch})=>{
+  mount('cns-infection');
+  fireEvent.click(screen.getByText('Alergias descartadas'));
+  fireEvent.click(screen.getByText('Datos renales 70 85'));
+  let ui=await enter();
+  const change=(label:string|RegExp,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
+  const base=regimens(branch).find(p=>p.id==='normon-meningitis')!;
+  change('Rama clínica',branch);change(/Producto, fase o técnica/,base.id);fireEvent.click(ui.getByLabelText(base.check));
+  change('Alergia grave a vancomicina','yes');
+  expect(ui.getByLabelText(/He conciliado la alergia grave/)).toBeDisabled();
+  expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+  change('Rama clínica',branch==='bacterial-lp'?'bacterial-defer':'bacterial-lp');
+  change(/Producto, fase o técnica/,base.id);
+  expect(ui.getByLabelText('Alergia grave a vancomicina')).toHaveValue('yes');
+  await act(async()=>{await i18n.changeLanguage(code);});
+  const panel=screen.getByTestId('guide-episode');
+  if(code!=='es'){
+    const gate=panel.querySelector('[data-translation-status="pending"]')!;
+    expect(gate).toHaveAttribute('lang',code);expect(gate).toHaveAttribute('dir',code==='ar'?'rtl':'ltr');
+    const original=gate.querySelector('details')!;expect(original.open).toBe(false);
+    fireEvent.click(original.querySelector('summary')!);
+  }
+  ui=within(screen.getByTestId('guide-case-form'));
+  expect(ui.getByLabelText('Alergia grave a vancomicina')).toHaveValue('yes');
+  change('Rama clínica','hsv');
+  expect(ui.getByText(/Declaración de alergia grave a vancomicina conservada/)).toBeVisible();
+  expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+  fireEvent.click(screen.getByText('Alergia a vancomicina'));
+  ui=within(screen.getByTestId('guide-case-form'));
+  change('Rama clínica',branch);change(/Producto, fase o técnica/,base.id);fireEvent.click(ui.getByLabelText(base.check));
+  change('Alergia grave a vancomicina','yes');
+  const receipt=ui.getByLabelText(/He conciliado la alergia grave/);expect(receipt).toBeEnabled();fireEvent.click(receipt);
+  for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
+  fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
+  for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
+  const close=ui.getByText('Vincular actuaciones revisadas');expect(close).toBeEnabled();fireEvent.click(close);
+  expect(current.discharge.report).toContain('Vancomicina bloqueada');
+  const note=structuredClone(rawNote) as ClinicalNotePayload;
+  Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+  Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,source_metadata_checked:true,burned_in_identifiers_checked:true});
+  note.encounter.encounter_id=current.encounter;note.language=documentLanguage(code);
+  note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+  note.evidence_refs=current.adultPlanReview!.evidenceRefs;
+  const projected=candidateExportProjection(note,current,{}).note;
+  expect(JSON.stringify(projected.history.allergies)).toContain('Anafilaxia a vancomicina');
+  expect(projected.history.allergy_status).not.toBe('none_known');
+  fireEvent.click(screen.getByText('Alergias descartadas'));
+  expect(episodePlanDocumentsCurrent(current)).toBe(false);
+  expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
+});
