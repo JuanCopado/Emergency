@@ -37,11 +37,17 @@ export function sncBAllergyHistoryKey(history:string,allergyIssue:string){
   const reaction='(?:alergia(?: grave)?|allergy|allergie|anafilaxia|anafilassi|anaphylaxis|anaphylaxie|hipersensibilidad|hypersensitivity)';
   const positive=new RegExp('^(?:(?:antecedente (?:confirmado )?de )?'+reaction+' (?:a |por |to |au |gegen )?'+drug+'|'+drug+'\\s*:\\s*'+reaction+')(?: (?:confirmad[ao]|documentad[ao]|confirmed))?$','u');
   const mention=new RegExp('(?<![\\p{L}\\p{N}])'+drug+'(?![\\p{L}\\p{N}])','u');
-  const clauses=history.split(/[;\n.!。]/u).map(x=>plain(x).trim()).filter(text=>mention.test(text));
-  // A mixed/negated/uncertain/unrecognized mention is not silently discarded.
-  // All clauses about this drug must be explicit positive assertions. This small
-  // accepted grammar cannot certify arbitrary free text; unknowns need review.
-  return clauses.length&&clauses.every(text=>positive.test(text))?history:'';
+  const clauses=history.split(/[;\n.。]/u).map(x=>plain(x).trim()).filter(Boolean);
+  const other=new RegExp('^(?:(?:no |sin |niega |denies |not )?'+reaction+' (?:a |por |to |au |gegen )(?<agent>[\\p{L}][\\p{L} -]*)|(?<reverse>[\\p{L}][\\p{L} -]*):\\s*'+reaction+')$','u');
+  let found=false;
+  for(const text of clauses){
+    if(mention.test(text)){if(!positive.test(text))return '';found=true;continue;}
+    // Do not drop a detached qualification/retraction. Only an explicit record
+    // about a different named agent can be separated from the vancomycin record.
+    const record=other.exec(text),agent=record?.groups?.agent??record?.groups?.reverse;
+    if(!agent||/\b(?:este|esta|ese|esa|mismo|misma|this|that|it|drug|medication|medicamento|farmaco|anterior)\b/u.test(agent))return '';
+  }
+  return found?history:'';
 }
 
 const phaseRanges = {ordinary:[15,20], loading:[25,30]} as const;
@@ -71,7 +77,7 @@ const internationalRisks = {
     ['गर्भवती|गर्भावस्था','गर्भवती नहीं|गर्भावस्था नहीं'],
     ['怀孕|妊娠|孕妇','未怀孕|没有怀孕|未妊娠'],
     ['妊娠|妊婦','妊娠していない|妊娠なし'],
-    ['임신|임산부','임신 아님|임신하지 않음'],
+    ['임신|임산부|임부','임신 아님|임신하지 않음'],
   ],
   renal: [
     ['hemodialysis|haemodialysis|hemofiltration|haemofiltration','no hemodialysis|no haemodialysis|no hemofiltration|no haemofiltration'],
@@ -98,16 +104,34 @@ const termPattern=(terms:string)=>{
 const internationalPatterns=Object.fromEntries(Object.entries(internationalRisks).map(([kind,rows])=>[
   kind,{risk:termPattern(rows.map(r=>r[0]).join('|')),excluded:termPattern(rows.map(r=>r[1]).join('|'))},
 ])) as Record<keyof typeof internationalRisks,{risk:RegExp;excluded:RegExp}>;
+// Recognized roots retain inflections/compounds instead of enumerating word forms.
+// A signal requires reconciliation; it does not diagnose pregnancy or TRR.
+const pregnancyForms=new RegExp('(?<![\\p{L}\\p{N}])(?:embaraz|encint|gesta(?:nt|ci|ti)|pregnan|gravid|schwanger|incint|enceint|беремен|hamile|gebe|ke?hamil)[\\p{L}]*|(?<![\\p{L}\\p{N}])(?:و|ف|ب|ل|ك|ال)*حامل[\\p{L}]*|[懷怀]孕|孕|임(?:신|산부|부)|'+plain('गर्भ')+'(?![\\p{L}])','u');
+const renalForms=/(?<![\p{L}\p{N}])(?:(?:ha?emo|emo)?dial(?:[iy]s|iz)[\p{L}]*|(?:hemo)?diyal[\p{L}]*|(?:гемо)?диализ[\p{L}]*|nierenersatz[\p{L}]*|trs|pd|eer|зпт)(?![\p{L}\p{N}])|epuration\s+extra[- ]?renale|terapia sostitutiva renale|заместительн[\p{L}]*\s+почечн[\p{L}]*\s+терап[\p{L}]*|(?:ال)?غسيل\s+(?:ال)?كل(?:ى|ي|وي)/u;
 function hasInternationalRisk(text:string,kind:keyof typeof internationalRisks){
   const p=internationalPatterns[kind];
+  const clauses=text.split(/[;\n.。]/u).map(value=>value.trim()).filter(Boolean);
+  const excluded=(clause:string)=>{
+    // A named subject does not alter an otherwise complete exclusion.
+    const assertion=clause.replace(/^(?:paciente|patient|patiente|paziente|patientin)\s+/u,'');
+    return [...assertion.matchAll(p.excluded),...assertion.matchAll(kind==='pregnancy'?pregnancyExclusion:renalExclusion)].some(m=>m[0]===assertion);
+  };
+  if(kind==='pregnancy'&&clauses.some(clause=>
+    /\b(?:hcg|fur)\b/u.test(clause)&&/\b(?:pendiente|desconocid[ao]|por confirmar|pending|awaiting|unknown)\b/u.test(clause)))return true;
   // match, rather than stateful global test, makes repeated evaluations independent.
-  return text.split(/[;\n.!。]/u).some(value=>{
-    const clause=value.trim();
+  return clauses.some((clause,i)=>{
     // A fragment such as «no pregnancy» inside «no pregnancy test performed»
     // is not an exclusion. Only a whole, unqualified local exclusion qualifies.
-    const exclusions=[...clause.matchAll(p.excluded),...clause.matchAll(kind==='pregnancy'?pregnancyExclusion:renalExclusion)];
-    if(exclusions.some(m=>m[0]===clause))return false;
-    return (kind==='pregnancy'?pregnancyRisk:renalRisk).test(clause)||clause.match(p.risk)!==null;
+    if(excluded(clause)){
+      // A following unqualified test/retraction belongs to this review until
+      // reconciled, rather than being ignored because it omits the risk noun.
+      const next=clauses[i+1]??'';
+      if(/^(?:no confirmad[ao]|sin confirmar|dudos[ao]|inciert[ao]|desconocid[ao]|pendiente|not confirmed|uncertain|unclear|doubtful|unknown|pending)(?:\s+(?:aun|todavia|yet))?$/u.test(next))return true;
+      return /\b(?:pendiente|por confirmar|no confirmad[ao]|dudos[ao]|desconocid[ao]|pending|awaiting|uncertain|probably|likely)\b/u.test(next)&&
+        /\b(?:test|prueba|hcg|fur|confirm[\p{L}]*|result[\p{L}]*|iniciar|inicio)\b/u.test(next);
+    }
+    return (kind==='pregnancy'?pregnancyRisk:renalRisk).test(clause)||clause.match(p.risk)!==null||
+      (kind==='pregnancy'?pregnancyForms:renalForms).test(clause);
   });
 }
 
@@ -158,7 +182,7 @@ export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyI
     timing:'Primera dosis manual única en simulación. Sin mantenimiento programado.',
     administration:'Uso inmediato. '+diluent+' · volumen final mínimo '+volume+' mL · concentración ≤5 mg/mL. Perfusión de al menos '+time+' min y no superar 10 mg/min. Lavar la vía con SF 0,9% antes y después frente a betalactámicos. '+sncBInteractionNote,
     condition:sncBOffLabel+' Resistencia neumocócica local alta confirmada. Solo añadida a la cobertura de base. Vigilar función renal, niveles y reacción a la perfusión. · '+(s.vanPhase==='loading'?'Carga en paciente grave':'Inicial ordinaria')+
-      ' · TBW '+weight+' kg × '+mgKg+' mg/kg = '+String(units/1_000_000).replace('.',',')+' mg · redondeo a 250 mg'+(rounded>2000?' · aplicado tope conservador de 2.000 mg':'')+
+      ' · TBW '+String(weight).replace('.',',')+' kg × '+String(mgKg).replace('.',',')+' mg/kg = '+String(units/1_000_000).replace('.',',')+' mg · redondeo a 250 mg'+(rounded>2000?' · aplicado tope conservador de 2.000 mg':'')+
       ' · Dosis efectiva tras redondeo/tope: '+(dose/weight).toFixed(2).replace('.',',')+' mg/kg'+
       ' · ClCr '+clcr+' mL/min. '+followUp,
     sources:[product.source,'cns-infection'],

@@ -32,6 +32,14 @@ Identidades de fuentes y fechas last_checked intactas. No se atribuye lectura í
 
 ## Evidencia y límites
 
+### Reparación tras Claude v55 (LIMITADO sobre01d88210)
+
+[v55](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7786546649) confirma102/102regresiones de v54 y10626combinaciones aritméticas/B1/bruto con coma;1992pruebas propias del auditor,1skip/1todo, tipos/lintPASS. Detecta B2-X (retracciones en cláusulas que no repiten el fármaco), D1-R2 (compuestos/flexiones/clíticos) y D1-U2 (incertidumbre en cláusula contigua). El [TSV completo](https://drive.google.com/file/d/1aDddnGhG7TO0x6XPVxYq7iZO16D4zzUi/view),29392B SHA2564c2d63a6294fbd03e7626533a2a9fe45e78243302665905cd2d6c8ed15c878f1, se preserva en [266casos con procedencia](IMP12_SNCB_V55_CASES_20261216.json). Reproducción propia sobre módulo exacto01d:103FAIL+169PASS/272, incluidos seis controles adicionales; sonda temporal retirada. No se suman suites solapadas.
+
+Reparación: no se descarta texto suplementario de la historia de alergias ni puntuación interrogativa. Una cláusula de otro agente solo puede separarse si es un registro explícito nombrado; calificadores/retracciones sin referente resuelto mantienen la conciliación. Las raíces reconocidas de embarazo/TRR aceptan flexiones/compuestos y clíticos reproducidos, con normalización solo de análisis. Las negaciones inequívocas con sujeto («Paciente no embarazada») se conservan; una cláusula contigua de verificación pendiente no se ignora. Se muestran también peso y mg/kg con coma, sin cambiar cantidades ni algoritmo. Son comprobaciones acotadas de contradicción y documentación; no diagnóstico, traducción clínica verificada, NLP universal ni una nueva contraindicación farmacológica.
+
+[Paquete01d](https://drive.google.com/file/d/1TtWFrYhgV9ubvQkSXTox9LETMLm_a4Pm/view),23711491B SHA2568396b88c42b85dd054194163dfe23636e4d6b8180b93707dc1baa01a98db2053,853entradas verificadas:784documentos reales/14idiomas,210HTTP422,308Chrome,2072páginasA4no vacías. Conserva suSHA y pendientes de auditoría/CI al corte; no acredita esta reparación ni se reescribe. Resultado definitivo del sucesor porSHA en recibo/matriz comunes.
+
 ### Reparación tras Claude v54 (NO FAVORABLE sobre cdde4def)
 
 [Dictamen v54](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7786212860), independiente: B1 y aritmética conformes; C1 tipos, B2-R recibo con menciones negadas/inciertas, D1-R terminología y D1-U alcance de negación pendientes. C1 se reparó en fca201a2 con una anotación Fields: `tsc -b --noEmit` PASS y JavaScript emitido idéntico32123B SHA256e4f5f606ab65d074724d68a0bec70a017a9b24084d095576c6b721f01487cd1d. El PASS anterior de `tsc --noEmit` de raíz no recorría proyectos; se rectifica y se conserva el falloTS2345 deCI, sin ocultarlo.

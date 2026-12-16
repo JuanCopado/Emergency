@@ -47,6 +47,6 @@ it.each(['Anafilaxia a vancomicina','Vancomicina: anafilaxia','Niega alergia a p
 });
 it('v54 nit · cálculo bruto español con coma; misma dosis, volumen y tiempo',()=>{
   const p=evaluateSncB(episode,{...selected,vanMgKg:'17,5'},'',true);
-  expect(p.line?.condition).toContain('1312,5 mg');expect(p.line?.dose).toBe('1250 mg');
+  expect(p.line?.condition).toContain('75 kg × 17,5 mg/kg = 1312,5 mg');expect(p.line?.dose).toBe('1250 mg');
   expect(p.line?.administration).toContain('250 mL');expect(p.line?.administration).toContain('125 min');
 });
