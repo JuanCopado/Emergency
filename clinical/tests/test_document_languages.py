@@ -22,6 +22,9 @@ class DocumentLanguages(unittest.TestCase):
         active = json.loads((ROOT.parent / "app/src/i18n/locales/languages.json").read_bytes())
         codes = {entry["code"] for entry in active}
         self.assertEqual(codes, set(DOCUMENT_COPY))
+        expected = {row["code"]: row["review"] for row in active}
+        self.assertEqual({code: entry.get("review") for code, entry in DOCUMENT_COPY.items()}, expected)
+        self.assertEqual(DRAFT_LANGUAGES, {code for code, status in expected.items() if status != "maintained"})
         schema = json.loads((ROOT / "qa/clinical-note-schema.json").read_bytes())
         self.assertEqual(set(schema["properties"]["language"]["enum"]), codes - {"pt", "es"} | {"pt-PT", "es-ES"})
         for invalid in ("xx", "en_US", "", "constructor"):

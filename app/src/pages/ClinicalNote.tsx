@@ -1289,7 +1289,7 @@ function ClinicalNoteEditor(){
         </select>
       </label>
       <p className="mt-1 text-xs text-muted">{t('noteLanguage.help')}</p>
-      {'draft' in documentCopy[noteLanguageKey] && <p lang={noteLanguageKey} dir="auto" data-translation-status="pending" className="text-warn">{documentCopy[noteLanguageKey].warning}</p>}
+      {(documentCopy[noteLanguageKey].review !== 'maintained' || 'draft' in documentCopy[noteLanguageKey]) && <p lang={noteLanguageKey} dir="auto" data-translation-status="pending" className="text-warn">{documentCopy[noteLanguageKey].warning}</p>}
       <p className="mt-2 text-sm text-muted">{t('noteDraft.memoryOnly')}</p>
       <p className="mt-1 text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
       {tab==='text'&&encounterFields}

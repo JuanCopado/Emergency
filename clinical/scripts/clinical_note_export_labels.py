@@ -4,7 +4,11 @@ import json
 from pathlib import Path
 
 DOCUMENT_COPY = json.loads((Path(__file__).resolve().parents[1] / "qa" / "document-labels.json").read_text(encoding="utf8"))
-DRAFT_LANGUAGES = DOCUMENT_COPY.keys() - {"en", "es", "pt", "zh"}
+# Review describes the UI labels only. Keep the warning if status and copy disagree.
+DRAFT_LANGUAGES = {
+    code for code, entry in DOCUMENT_COPY.items()
+    if entry.get("review") != "maintained" or "draft" in entry
+}
 
 
 EXPORT_TRANSLATIONS = {

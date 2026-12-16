@@ -131,6 +131,13 @@ it('blocks final copy/download on a changed patient even when the original text 
  click('Restore weight');expect(screen.getByTestId('free-text-copy')).toBeDisabled();click('Validate');expect(screen.getByTestId('free-text-copy')).toBeEnabled();
 });
 
+it.each(LANGUAGES)('matches the document label review and warning to the registry in $code',({code,review})=>{
+ const copy=labels[code as keyof typeof labels];
+ expect(copy.review).toBe(review);
+ expect('draft' in copy).toBe(review==='machine_draft_unreviewed');
+ expect(copy.warning.trim()).not.toBe('');
+});
+
 it.each(LANGUAGES)('keeps the reviewed block unique and recoverable in $code',({code})=>{
  render(<ClinicalNoteDraftProvider><Probe/></ClinicalNoteDraftProvider>);
  fireEvent.change(screen.getByLabelText('Language'),{target:{value:code}});
