@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {buildGuideCase,guideBranches} from './guideCase';
-import {evaluateSncB,sncBAllergyNote,sncBProducts,type SncBSelection} from './sncB';
+import {evaluateSncB,sncBAllergyMissing,sncBAllergyNote,sncBProducts,sncBSevereAllergyDocumented,type SncBSelection} from './sncB';
 import type {EpisodePlanFacts} from './episodePlanFacts';
 import {vancomycinReviewIssue} from './guideRegimens';
 
@@ -15,7 +15,7 @@ const selection={
 };
 const lineId='guide-snc-b-first-dose';
 const branches=guideBranches('cns-infection').filter(b=>['bacterial-lp','bacterial-defer'].includes(b.id));
-const plan=(b:typeof branches[number],s:Partial<typeof selection>={},e=episode)=>
+const plan=(b:typeof branches[number],s:Partial<typeof selection>&SncBSelection={},e=episode)=>
   buildGuideCase('cns-infection',b.id,Object.fromEntries(b.checks.map(c=>[c,'yes'])),e,undefined,{...selection,...s});
 const evaluate=(s:SncBSelection={},e=episode)=>evaluateSncB(e,{...selection,...s},vancomycinReviewIssue(e.allergies),true);
 
@@ -52,10 +52,36 @@ describe('SNC-B primera dosis manual · simulación',()=>{
   it.each(branches)('$id · retiene glucopéptidos, alergia grave y MIP con aminoglucósido',b=>{
     const p=plan(b,{vanSevereAllergy:'yes'});
     expect(p.lines).toHaveLength(1);
-    expect(p.actions.some(x=>x.detail===sncBAllergyNote)).toBe(true);
+    expect(p.missing).toContain(sncBAllergyMissing);
+    expect(p.actions.some(x=>x.detail===sncBAllergyNote)).toBe(false);
+    const documented=plan(b,{resistance:false,vanRequest:false,vanSevereAllergy:'yes'},
+      {...episode,allergies:'Anafilaxia a vancomicina'});
+    expect(documented.missing).toEqual([]);
+    expect(documented.lines).toHaveLength(1);
+    expect(documented.actions.some(x=>x.detail===sncBAllergyNote)).toBe(true);
+    expect(plan(b,{vanRequest:false,vanSevereAllergy:'yes'},
+      {...episode,allergies:'Sin alergias conocidas\nAnafilaxia a vancomicina'}).missing).toContain(sncBAllergyMissing);
     expect(plan(b,{vanProduct:'78672'},{...episode,meds:'Gentamicina'}).lines).toHaveLength(1);
     expect(plan(b,{}, {...episode,allergies:'Alergia a télavancine'}).lines).toHaveLength(1);
     expect(plan(b,{}, {...episode,allergies:''}).lines).toHaveLength(1);
+  });
+  it.each(branches)('$id · concilia aminoglucósidos con Normon y Sala y conserva la retención MIP',b=>{
+    for(const meds of ['Gentamicina','amicacina','aminoglicosídeo','streptomycin','genta','gen\u200dtamicina']){
+      for(const vanProduct of ['85651','67282']){
+        const blocked=plan(b,{vanProduct},{...episode,meds});
+        expect(blocked.missing.join(' ')).toContain('vigilancia renal');
+        expect(blocked.lines).toHaveLength(1);
+        const reviewed=plan(b,{vanProduct,vanAminoglycosideReviewed:true},{...episode,meds});
+        const line=reviewed.lines.find(l=>l.id===lineId);
+        expect(reviewed.missing).toEqual([]);
+        expect(line?.condition).toContain('vigilancia renal y de niveles');
+      }
+      expect(plan(b,{vanProduct:'78672',vanAminoglycosideReviewed:true},{...episode,meds}).lines).toHaveLength(1);
+    }
+  });
+  it.each(['Sin alergias conocidas','Niega anafilaxia a vancomicina','Sin alergias conocidas\nAnafilaxia a vancomicina',
+    'Anafilaxia a vancomicina\nNiega alergia a vancomicina'])('historia grave no conciliada: %s',history=>{
+    expect(sncBSevereAllergyDocumented(history)).toBe(false);
   });
   it.each([{age:'17'},{weight:'39,999'},{weight:'120,001'},{weight:''},{crcl:'19,999'},{crcl:''}])('retiene datos ausentes o incompatibles %j',values=>{
     expect(evaluate({}, {...episode,values:{...episode.values,...values}}).line).toBeUndefined();

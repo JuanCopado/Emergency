@@ -10,6 +10,12 @@ Fuentes vinculadas por presentación: [Normon 85651](https://cima.aemps.es/cima/
 
 Los cambios del episodio o de selección invalidan la revisión. Las traducciones pendientes conservan la consulta voluntaria del original identificado. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
+### Respuesta a los bloqueantes de Claude Code sobre 9f263326
+
+Con Normon y Sala, una mención de aminoglucósidos retiene la propuesta hasta documentar conciliación y vigilancia renal y de niveles. La advertencia viaja con la propuesta revisada. Para MIP se conserva la retención con aminoglucósido concomitante. Cambiar la presentación borra la confirmación correspondiente.
+
+La alergia grave seleccionada se conserva al cambiar de rama y obliga a conciliar la historia. La proyección comprueba el texto de alergias que realmente se exportará. Una historia con alergia grave conciliada conserva la base admisible y la nota de valoración especializada. Las afirmaciones incompatibles requieren nueva revisión.
+
 ## F-VAN-03g · grafías francesas y límites de marcas ignorables · 16/12/2026
 
 El [dictamen estático externo sobre944afd1f](https://docs.google.com/document/d/1KzcBnbqksozT6__VpSrqQ5oApaZ0ATSs/edit) considera corregido03f pero deja un P2 preexistente: dalbavancine, oritavancine y télavancine sin señal, y pérdida de límite con U+034F. Se reproduce en el resolvedor y en construcción forzada de ambas ramas bacterianas. La regresión final antes de corregir da 23 fallos y ocho controles correctos (622 pruebas anteriores excluidas por el filtro). No se considera cerrado ese residual por los dictámenes de alcance más estrecho v49/v50.

@@ -9,6 +9,7 @@ import {hasTherapeuticReceipt,therapyReviewSnapshot} from '../clinical-note/ther
 import {episodePlanFacts} from './episodePlanFacts';
 import {documentCopy,episodePlanDocumentsCurrent,reportHeading} from './episodePlanDocuments';
 import {structuredAllergies} from '../clinical-note/allergyStatus';
+import {sncBAllergyMissing,sncBSevereAllergyDocumented,sncBSevereAllergyMention} from './sncB';
 
 // Validate both inputs before replacing the report or looking up a cached receipt.
 function matchesGuideReview(note:ClinicalNotePayload,draft:Draft){
@@ -41,6 +42,11 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
   const hpi=[text('hpi')||note.history.present_illness,unassigned?`${copy.projection.unassigned}:\n${unassigned}`:''].filter(Boolean).join('\n\n');
   const list=(s:string)=>s.split(/\r?\n/u).map(v=>v.trim()).filter(Boolean);
   const medications=text('meds')||patient.meds,allergies=text('allergies')||patient.allergies;
+  const sncHistoryRequiresReconciliation=review.condition==='cns-infection'&&(
+    draft.adultPlanDrafts['cns-infection']?.context.vanSevereAllergy==='yes'||
+    sncBSevereAllergyMention(patient.allergies)||
+    review.reviewedActionIds.some(id=>id.endsWith('-snc-b-allergy-note')));
+  if(sncHistoryRequiresReconciliation&&!sncBSevereAllergyDocumented(allergies))throw new Error(sncBAllergyMissing);
   const collections=appendProposalCollections({reports:note.complementary_tests,timeline:note.timeline},sections).next;
 
   // The export follows the note. The separate UI warning stays in the interface.

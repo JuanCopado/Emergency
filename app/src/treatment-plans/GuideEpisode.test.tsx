@@ -111,6 +111,47 @@ it.each([
 });
 beforeEach(async()=>{await i18n.changeLanguage('es');});
 afterEach(()=>{cleanup();vi.restoreAllMocks();});
+it('SNC-B retiene la alergia grave al cambiar de rama y exige historia documentada',async()=>{
+  mount('cns-infection');
+  fireEvent.click(screen.getByText('Alergias descartadas'));
+  fireEvent.click(screen.getByText('Datos renales 70 85'));
+  let ui=await enter();
+  const choose=(label:string|RegExp,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
+  const mode=/Producto, fase o técnica/;
+  choose('Rama clínica','bacterial-lp');
+  choose(mode,'normon-meningitis');
+  choose('Alergia grave a vancomicina','yes');
+  expect(ui.getByText(/Registrar la alergia grave a vancomicina en la historia/)).toBeVisible();
+  expect(ui.getByLabelText(/He confirmado alta resistencia/)).toBeDisabled();
+  choose('Rama clínica','bacterial-defer');
+  choose(mode,'normon-meningitis');
+  expect(ui.getByLabelText('Alergia grave a vancomicina')).toHaveValue('yes');
+  expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
+  fireEvent.click(screen.getByText('Alergia a vancomicina'));
+  ui=within(await screen.findByTestId('guide-case-form'));
+  choose('Rama clínica','bacterial-defer');
+  choose(mode,'normon-meningitis');
+  const profile=regimens('bacterial-defer').find(p=>p.id==='normon-meningitis')!;
+  fireEvent.click(ui.getByLabelText(profile.check));
+  for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))
+    fireEvent.change(el,{target:{value:'yes'}});
+  fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
+  for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
+  const close=ui.getByText('Vincular actuaciones revisadas');
+  expect(close).toBeEnabled();
+  fireEvent.click(close);
+  const note=structuredClone(rawNote) as ClinicalNotePayload;
+  note.encounter.encounter_id=current.encounter;
+  note.language='es-ES';
+  note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+  note.evidence_refs=current.adultPlanReview!.evidenceRefs;
+  Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true});
+  Object.assign(note.clinician_validation,{reviewed:true});
+  const result=candidateExportProjection(note,current,{}).note;
+  expect(result.history.allergy_status).toBe('documented');
+  expect(result.history.allergies.some(a=>a.substance==='Anafilaxia a vancomicina')).toBe(true);
+  expect(result.discharge?.report).toContain('Alergia grave a vancomicina documentada');
+});
 it.each([
   ['potassium-emergencies','hyper-ecg','hypo-oral','gluconate'],
   ['hypertensive-emergencies','organ-injury','no-injury','aorta'],

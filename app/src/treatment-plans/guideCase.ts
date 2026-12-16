@@ -7,7 +7,7 @@ import type {EpisodePlanFacts} from './episodePlanFacts';
 import type {PlanSnapshot} from './planDocument';
 import type {PlanAction} from './planAction';
 import {guideReference,type GuideKey} from './guideReference';
-import {evaluateSncB,sncBAllergyNote,type SncBSelection} from './sncB';
+import {evaluateSncB,sncBAllergyMissing,sncBAllergyNote,sncBSevereAllergyDocumented,sncBSevereAllergyMention,type SncBSelection} from './sncB';
 
 type Option = {id:string;label:string;checks:string[]};
 type Branch = Option & {
@@ -345,12 +345,13 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   if(amp?.issue)hold('*',amp.issue);
   const vancomycinIssue=vancomycinReviewIssue(episode.allergies);
   const bacterialSnc=key==='cns-infection'&&(branchId==='bacterial-lp'||branchId==='bacterial-defer');
+  const severeVan=key==='cns-infection'&&(selection.vanSevereAllergy==='yes'||sncBSevereAllergyMention(episode.allergies));
   const individualSnc=bacterialSnc&&selection.vanRequest===true;
-  if(selection.resistance&&vancomycinIssue&&!individualSnc)hold('*',vancomycinIssue);
+  if(selection.resistance&&vancomycinIssue&&!individualSnc&&!severeVan)hold('*',vancomycinIssue);
   const snc=individualSnc?evaluateSncB(episode,selection,vancomycinIssue,
     selection.resistance===true&&profile?.id==='normon-meningitis'&&selection.reviewedRegimen===profile.id):undefined;
   const extra=additionalCoverage.filter(p=>p.id==='listeria'?selection.listeria===true:
-    selection.resistance===true&&!individualSnc&&selection.vanSevereAllergy!=='yes');
+    selection.resistance===true&&!individualSnc&&!severeVan);
   if(extra.length&&profile?.id!=='normon-meningitis')hold('*','La cobertura adicional exige confirmar la pauta de base compatible. Revisar alergias y riesgo.');
   const adjunct=selection.adjunct?adjunctFor(branchId,selection):undefined;
   if(selection.adjunct&&(!adjunct||selection.adjunct!==adjunct.id||!choice||choiceIssue(choice,sample)||
@@ -379,13 +380,14 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   }
   const actions:PlanAction[]=steps.map(([title,detail,ref,betaLactamReview,vancomycinBase],i)=>({
     id:id+'-'+i,title,status:'CONDICIONAL',source:ref??source,
-    detail:vancomycinBase&&(vancomycinIssue||selection.vanSevereAllergy==='yes')?vancomycinBase+(vancomycinIssue?' '+vancomycinIssue:''):
+    detail:vancomycinBase&&(vancomycinIssue||severeVan)?vancomycinBase+(vancomycinIssue?' '+vancomycinIssue:''):
       reconcileBetaLactam&&betaLactamReview?betaLactamReview:detail,
   }));
   const lines:Array<PlanSnapshot['lines'][number]>=[];
   if(snc?.line)lines.push(snc.line);
   for(const issue of snc?.issues??[])hold('guide-snc-b-first-dose',issue);
-  if(bacterialSnc&&selection.vanSevereAllergy==='yes'){
+  if(severeVan&&!sncBSevereAllergyDocumented(episode.allergies))hold('guide-snc-b-first-dose',sncBAllergyMissing);
+  if(bacterialSnc&&severeVan&&sncBSevereAllergyDocumented(episode.allergies)){
     actions.push({id:id+'-snc-b-allergy-note',title:'Valoración especializada · meningitis comunitaria',
       status:'CONDICIONAL',detail:sncBAllergyNote,source:'cns-infection'});
   }

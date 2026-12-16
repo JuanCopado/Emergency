@@ -1,5 +1,6 @@
 import {vancomycinReviewIssue,trandateChecks,trandateIssue,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {SncBControls} from './SncBControls';
+import {sncBAminoglycosideSignal,sncBSevereAllergyDocumented,sncBSevereAllergyMention} from './sncB';
 import {RegimenDetails} from './RegimenDetails';
 import {guideLabels} from './guideLabels';
 import {peripheralFields,braunContraindications,checkKclReview,kclProducts} from './kclReview';
@@ -70,9 +71,19 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
   const {draft}=useClinicalNoteDraft();
   const doc=guideReference(id);
   const sources=Object.fromEntries(doc.sources.map(s=>[s.id,s]));
-  const [saved,write]=usePlanContext<Fields>(id,{});
+  const [saved,setContext]=usePlanContext<Fields>(id,{});
   const revision=String(draft.adultPlanRevision);
-  const fields:Fields=saved.revision===revision?saved:{};
+  const fields:Fields=saved.revision===revision?saved:
+    id==='cns-infection'&&saved.vanSevereAllergy==='yes'?{vanSevereAllergy:'yes'}:{};
+  const write=(next:Fields)=>setContext(previous=>{
+    if(id!=='cns-infection')return next;
+    const changedBase=['branch','regimen','reviewedRegimen','resistance'].some(key=>previous[key]!==next[key]);
+    return {...next,
+      ...(previous.vanSevereAllergy==='yes'&&next.vanSevereAllergy!=='no'?{vanSevereAllergy:'yes'}:{}),
+      ...(changedBase?{vanRequest:false,vanConfirmed:false,vanPregnancyExcluded:false,vanRenalStable:false,
+        vanNoAminoglycoside:false,vanAminoglycosideReviewed:false}:{}),
+    };
+  });
   const branches=guideBranches(id);
   const selected=branches.find(b=>b.id===fields.branch);
   const checks=selected?.checks??[];
@@ -106,6 +117,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
     vanMgKg:String(fields.vanMgKg??''),vanDiluent:String(fields.vanDiluent??''),vanPregnancyExcluded:fields.vanPregnancyExcluded===true,
     vanRenalStable:fields.vanRenalStable===true,vanNoAminoglycoside:fields.vanNoAminoglycoside===true,
     vanSevereAllergy:String(fields.vanSevereAllergy??''),vanConfirmed:fields.vanConfirmed===true,
+    vanAminoglycosideReviewed:fields.vanAminoglycosideReviewed===true,
     kDiluent:String(fields.kDiluent??''),kVolume:String(fields.kVolume??''),kAmount:String(fields.kAmount??''),kConcentration:String(fields.kConcentration??''),
     kRate:String(fields.kRate??''),kDaily:String(fields.kDaily??''),adjunct:String(fields.adjunct??''),regimen:String(fields.regimen??''),reviewedRegimen:String(fields.reviewedRegimen??''),prophylaxis:fields.prophylaxis===true,
     braunReview:String(fields.braunReview??''),kclReviewedProduct:String(fields.kclReviewedProduct??''),kclDiuresis:String(fields.kclDiuresis??''),
@@ -113,6 +125,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
     option:String(fields.option??''),confirmed:fields.optionReviewed===true,
     pleuralConfirmation:String(fields.pleuralConfirmation??''),side:String(fields.side??''),site:String(fields.site??''),device:String(fields.device??'')};
   const vancomycinIssue=vancomycinReviewIssue(episode.allergies);
+  const hasSevereAllergyHistory=id==='cns-infection'&&sncBSevereAllergyMention(episode.allergies);
   const ampIssue=selection.regimen==='normon-meningitis'?noridem(episode,selection).issue:'';
   const adjunct=selected?.id==='hyper-ecg'&&isModerate(sample)?undefined:adjunctFor(selected?.id??'',selection);
   const profiles=regimens(selected?.id??'',selection);
@@ -315,14 +328,18 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
           <p aria-live="polite">{ampIssue}</p>
         </>}
         {p.id==='resistance'&&vancomycinIssue&&<p role="alert">{vancomycinIssue}</p>}
-        <label><input type="checkbox" disabled={!selection.reviewedRegimen||(p.id==='listeria'?!!ampIssue:!!vancomycinIssue)} checked={fields[p.id]===true}
+        <label><input type="checkbox" disabled={!selection.reviewedRegimen||(p.id==='listeria'?!!ampIssue:
+          !!vancomycinIssue||hasSevereAllergyHistory||selection.vanSevereAllergy==='yes')} checked={fields[p.id]===true}
           onChange={e=>write({...fields,[p.id]:e.target.checked,safety:false,
             ...(p.id==='resistance'?{vanRequest:false,vanConfirmed:false}:{})})}/> {p.check}</label>
         {p.id==='resistance'&&<SncBControls selection={selection}
           baseReviewed={selection.resistance&&!!selection.reviewedRegimen&&!vancomycinIssue}
+          documentedSevereAllergy={sncBSevereAllergyDocumented(episode.allergies)}
+          hasSevereAllergyHistory={hasSevereAllergyHistory}
+          aminoglycosideSignal={sncBAminoglycosideSignal(episode.meds)}
           edit={(field,value)=>write({...fields,vanConfirmed:false,safety:false,
             ...(field==='vanPhase'?{vanMgKg:''}:{}),
-            ...(field==='vanProduct'?{vanNoAminoglycoside:false}:{}),
+            ...(field==='vanProduct'?{vanNoAminoglycoside:false,vanAminoglycosideReviewed:false}:{}),
             ...(field==='vanSevereAllergy'&&value==='yes'?{vanRequest:false,resistance:false}:{}),
             [field]:value})}/>}
       </fieldset>)}
