@@ -33,6 +33,10 @@ for(const branch of branches){
     'أمينوغليكوزيد','أميكاسين','توبراميسين','كاناميسين','نيومايسين','نيوميسين','بلازوميسين','ستربتوميسين',
     'एमिनोग्लाइकोसाइड','एमिकासिन','अमिकासिन','टोब्रामाइसिन','कैनामाइसिन','नियोमाइसिन','प्लाज़ोमाइसिन','स्ट्रेप्टोमाइसिन',
     'EVgentamicina','IMgentamicina','INHtobramicina','гентамицин','庆大霉素','ゲンタマイシン',
+    'itgentamicina','ivtgentamicina','nebtobramicina','scgentamicina','con\u200bami\ufff0kacina',
+    'aminoglikozit','netilmisin','sisomisin','plazomisin','нетилмицин','сизомицин',
+    '胺基糖苷','胺基醣苷','氨基糖甙','慶大黴素','妥布黴素','鏈黴素','奈替米星','依替米星',
+    'アミノ配糖体','아미노글리코시드','겐타미신','أمينوجليكوزيد','जेन्टामाइसिन',
     'Gentamicina','IV\u200bGentamicina','IV\u2060Gentamicina','IV\u00adGentamicina',
     'Genta\u200bmicina','Tobra\u200bmicina','Amika\u200bcina','IVgentamicina','Gentamicin 5 mg/kg','Sin aminoglucósidos',
   ])('Concomitancia '+branch+' %s',meds=>{
@@ -70,7 +74,7 @@ for(const branch of branches){
 }
 
 for(const branch of branches){
-  it.each(['Paciente embara\u3164zada','PD por Parkinson. On PD','避孕套。怀孕',
+  it.each(['Paciente embara\u3164zada','PD por Parkinson. On PD','避孕套。怀孕','避孕套破裂',
     'No\u200bembara\u200bzada. HCG positiva','No\u200bembara\u200bzada. Pendiente de confirmar',
   ])('v57 · retención '+branch+' %s',text=>{
     const p=plan(branch,text);
@@ -88,7 +92,8 @@ for(const branch of branches){
 
 for(const branch of branches){
   it.each(['ce\u200bftriaxona','ce\u2060ftriaxona','peni\u200bcilina','peni\u00adcilina',
-    'amoxi\ufeffcilina','PN\u200bC','ce\u3164ftriaxona','a\u200bpeni\u200bcilina',
+    'amoxi\ufeffcilina','PN\u200bC','ce\u3164ftriaxona','a\u200bpeni\u200bcilina','pe\ufff0nicilina',
+    'be\u200bta-lactamicos','beta-lac\u200btamicos','be\u200bta lactámicos','b\u200beta-lactam',
   ])('v57 · guarda betalactámica '+branch+' %s',drug=>{
     const allergies='Anafilaxia a vancomicina. Alergia a '+drug;
     const b=guideBranches('cns-infection').find(b=>b.id===branch)!;
@@ -100,6 +105,11 @@ for(const branch of branches){
     expect(needsBetaLactamReview('Anafilaxia a '+drug)).toBe(true);
   });
 }
-it.each(['Látex','Cefalea','Ambu\u200blatorio','Cefalea. Alergia a látex'])('v57 · sin señal betalactámica %s',text=>{
+it.each(['Látex','Cefalea','Ambu\u200blatorio','Cefalea. Alergia a látex','cefalea\u200bintensa',
+  'cefalea\u00adintensa','cefalorraquideo\u200bnormal','cefa\u200blea\u200bintensa',
+])('v57 · sin señal betalactámica %s',text=>{
   expect(needsBetaLactamReview(text)).toBe(false);
 });
+it.each(['alergia\u200bbe\u200bta-lactamicos','alergia\u200bbeta-lac\u200btamicos',
+  'alergia\u200bpe\ufff0nicilina','cefalea\u200bintensa; alergia a ce\u200bftriaxona',
+])('v57 · señales entre límites mixtos %s',text=>expect(needsBetaLactamReview(text)).toBe(true));

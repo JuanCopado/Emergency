@@ -253,14 +253,25 @@ export function vancomycinReviewIssue(allergies:string){
 }
 
 // Review signal only. A written brand, abbreviation or stem is not proof of cross-reactivity.
+const betaHidden='[\\p{Cf}\\p{Default_Ignorable_Code_Point}]';
+const betaSpelling=(word:string)=>Array.from(word).join(betaHidden+'*');
+const betaClassWithHidden=new RegExp(
+  '(?<!\\p{L})(?:'+betaSpelling('beta')+'|β)[\\p{Cf}\\p{Default_Ignorable_Code_Point}\\s\\p{Pd}]*'+betaSpelling('lact'),'u');
+const betaNonDrugWords=['cefalea','cefaleia','cefalalgia','cephalgia','cefalorraquideo','cefalorraquidea'];
+const separateBetaNonDrug=new RegExp(
+  '(?<!\\p{L})(?:'+betaNonDrugWords.map(betaSpelling).join('|')+')'+'(?:'+betaHidden+'*s)?(?!\\p{L})','gu');
 export function needsBetaLactamReview(literal:string){
   // Preserve the original detector. A mark can also divide two words or
   // interrupt a single name, including inside a second allergy record.
-  if(betaLactamSignal(literal))return true;
   const hidden=/[\p{Cf}\p{Default_Ignorable_Code_Point}]/gu;
-  if(!hidden.test(literal))return false;
-  if(betaLactamSignal(literal.replace(hidden,''))||betaLactamSignal(literal.replace(hidden,' ')))return true;
-  const terms=mixedBoundaryTerms(literal);
+  if(!hidden.test(literal))return betaLactamSignal(literal);
+  const normalized=literal.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
+  if(betaClassWithHidden.test(normalized))return true;
+  // Keep known unrelated words from becoming synthetic cef/ceph signals
+  // when a format mark between words is interpreted as part of a name.
+  const withoutNonDrug=normalized.replace(separateBetaNonDrug,' ');
+  if([withoutNonDrug,withoutNonDrug.replace(hidden,''),withoutNonDrug.replace(hidden,' ')].some(betaLactamSignal))return true;
+  const terms=mixedBoundaryTerms(withoutNonDrug);
   return terms===null||terms.some(betaLactamSignal);
 }
 function betaLactamSignal(literal:string){

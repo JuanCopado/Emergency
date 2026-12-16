@@ -54,7 +54,7 @@ export function sncBAllergyHistoryKey(history:string,allergyIssue:string){
 
 const phaseRanges = {ordinary:[15,20], loading:[25,30]} as const;
 const number = (s?:string) => s && /^\d{1,3}(?:[.,]\d{1,3})?$/u.test(s) ? Number(s.replace(',','.')) : NaN;
-const aminoglycoside = /\b(?:iv|ev|im|inh)?(?:amino(?:(?:glu|gli|gly)[ck]o[sz]id|side)|ami[ck]a[cs]in|gentam[yi][cs]in|tobram[yi][cs]in|neom[yi]cin|e?streptom[yi]cin|kanam[yi]cin|plazomicin|netilmicin|paromom[yi]cin|arbekacin|sisomicin)/iu;
+const aminoglycoside = /\b(?:ivt?|ev|im|inh|it|neb|sc)?(?:amino(?:(?:glu|gli|gly)[ck]o[sz]i[dt]|side)|ami[ck]a[cs]in|gentam[yi][cs]in|tobram[yi][cs]in|neom[yi]cin|e?streptom[yi]cin|kanam[yi]cin|plazomi[cs]in|netilmi[cs]in|paromom[yi]cin|arbekacin|sisomi[cs]in)/iu;
 const plain=(value:string)=>value.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu,'').toLowerCase();
 // Additional class and substance signals for reconciliation only. Normalize
 // both sides (including Japanese voicing marks and Hangul decomposition).
@@ -65,6 +65,8 @@ const aminoglycosideTerms=[
   '아미노글리코사이드','아미카신','토브라마이신','겐타마이신','카나마이신','네오마이신','플라조마이신','스트렙토마이신',
   'أمينوغليكوزيد','أميكاسين','توبراميسين','جنتاميسين','كاناميسين','نيومايسين','نيوميسين','بلازوميسين','ستربتوميسين',
   'एमिनोग्लाइकोसाइड','एमिकासिन','अमिकासिन','टोब्रामाइसिन','जेंटामाइसिन','कैनामाइसिन','नियोमाइसिन','प्लाज़ोमाइसिन','स्ट्रेप्टोमाइसिन',
+  'нетилмицин','сизомицин','胺基糖苷','胺基醣苷','氨基糖甙','慶大黴素','妥布黴素','鏈黴素','奈替米星','依替米星',
+  'アミノ配糖体','아미노글리코시드','겐타미신','أمينوجليكوزيد','जेन्टामाइसिन',
 ].map(plain);
 // Explicit textual exclusions only; «no se descarta» must retain the risk term.
 const pregnancyExclusion=/\b(?:no (?:gestante|embarazada|gravida|embarazo|gestacion)|sin (?:embarazo|gestacion)|embarazo descartado|gestacion descartada|not pregnant|no pregnancy|pregnancy (?:excluded|ruled out)|sem gravidez|nao gravida)\b/gu;
@@ -118,7 +120,7 @@ const internationalPatterns=Object.fromEntries(Object.entries(internationalRisks
 ])) as Record<keyof typeof internationalRisks,{risk:RegExp;excluded:RegExp}>;
 // Recognized roots retain inflections/compounds instead of enumerating word forms.
 // A signal requires reconciliation; it does not diagnose pregnancy or TRR.
-const pregnancyForms=new RegExp('(?<![\\p{L}\\p{N}])(?:embaraz|encint|gesta(?:nt|ci|ti)|pregnan|gravid|schwanger|incint|enceint|беремен|hamile|gebe|ke?hamil)[\\p{L}]*|(?<![\\p{L}\\p{N}])(?:و|ف|ب|ل|ك|ال)*حامل[\\p{L}]*|(?<!避)孕|(?<=避)孕(?![药藥套])|'+plain('गर्भ')+'(?![\\p{L}])','u');
+const pregnancyForms=new RegExp('(?<![\\p{L}\\p{N}])(?:embaraz|encint|gesta(?:nt|ci|ti)|pregnan|gravid|schwanger|incint|enceint|беремен|hamile|gebe|ke?hamil)[\\p{L}]*|(?<![\\p{L}\\p{N}])(?:و|ف|ب|ل|ك|ال)*حامل[\\p{L}]*|(?<!避)孕|(?<=避)孕(?![药藥]|套(?!\\p{Script=Han}))|'+plain('गर्भ')+'(?![\\p{L}])','u');
 const renalForms=/(?<![\p{L}\p{N}])(?:(?:ha?emo|emo)?dial(?:[iy]s|iz)[\p{L}]*|(?:hemo)?diyal[\p{L}]*|(?:гемо)?диализ[\p{L}]*|nierenersatz[\p{L}]*|trs|tsfr|sled|dialitic[oa]s?|pd|eer|зпт)(?![\p{L}\p{N}])|血液浄化|ultrafiltracion\s+continua|epuration\s+extra[- ]?renale|terapia sostitutiva renale|заместительн[\p{L}]*\s+почечн[\p{L}]*\s+терап[\p{L}]*|(?:ال)?غسيل\s+(?:ال)?كل(?:ى|ي|وي)/u;
 function unresolvedQualifier(text:string){
   // An explicit pending antibiotic start does not qualify an adjacent exclusion.
@@ -160,7 +162,7 @@ function hasInternationalRisk(text:string,kind:keyof typeof internationalRisks){
 export function mixedBoundaryTerms(literal:string){
   const terms=new Set<string>();
   const hidden=/[\p{Cf}\p{Default_Ignorable_Code_Point}]+/gu;
-  for(const [token] of literal.matchAll(/[\p{L}\p{M}\p{N}\p{Cf}]+/gu)){
+  for(const [token] of literal.matchAll(/[\p{L}\p{M}\p{N}\p{Cf}\p{Default_Ignorable_Code_Point}]+/gu)){
     const parts=token.split(hidden).filter(Boolean);
     if(parts.length<3)continue;
     // All relevant single terms fit in 64 code units. Bound work per mark
