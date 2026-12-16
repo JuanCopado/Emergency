@@ -997,10 +997,10 @@
           "base": "8fc3bea83fc76fdc39a5857f4fbefafec8250fef",
           "matrix": "https://drive.google.com/file/d/1DCmszZHqphxy34c6pgJGacpj3gxUMuYG/view",
           "translation_coverage": "https://drive.google.com/file/d/1pox7A9-N0SbcKQwnzo9fc1W64A7_W0ua/view",
-          "evaluation_receipt": "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7758826851",
-          "evaluated_sha": "fa6884b3565b4f6c9b5eb6aa8ca315dc9fae5e1c",
-          "evaluated_tree": "3375572ceb5a10ba396cd32bc794fce8ac3d7d37",
-          "observed": "CI 33/33 sobre fa6884b3. 78/78 borradores y 572 bloques contrastados con el canon. G parcial. Las pruebas negativas detectaron bloques vacíos, destinos de enlace sustituidos y revisores en blanco en copias alteradas en memoria. Se conserva el texto publicado y se refuerza el control de presentación. Seis PARCIAL, 18 anteriores y 56 vigencias sin cambios. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.",
+          "evaluation_receipt": "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7760552184",
+          "evaluated_sha": "c833791a1208c897079a554dca3ae864ce5955ca",
+          "evaluated_tree": "e7dacf25b538b367d925b7a3175cbd9cb92b9578",
+          "observed": "Claude v38 auditó 88731f7e..c833791a. CI 33/33 en c833791a. PASS técnico de las seis traducciones, O-3 y guardas de integridad. 78/78 borradores, sin equivalencia clínica acreditada. Seis PARCIAL. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.",
           "runtime_allowed": false
         },
         "completed_modules": [],
@@ -1042,7 +1042,7 @@
         ]
       },
       "receipt": null,
-      "next_action": "Auditar el rechazo de traducciones incompletas y referencias alteradas y la identificación del revisor. Pendientes revisión clínica nativa, aprobación médica y papel. No trasladar la aceptación física entre SHA.",
+      "next_action": "Verificar el delta de pruebas de técnica, rescate, producto y función renal. Mantener pendientes revisión clínica nativa, aprobación médica y papel. Sin promoción clínica.",
       "limitations": [
         "Integración técnica P21 acreditada por Work. Ningún plan nuevo acreditado como completo.",
         "No autoriza fusión en ramas protegidas, despliegue ni uso con pacientes reales.",

@@ -797,8 +797,17 @@ it.each(regimens('organ-injury').filter(p=>p.trandate))('D-HTA · $id no permite
   expect(current.adultPlanReview).toBeFalsy();
 });
 
-it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.id).map(profile=>({id,branch,profile})))))(
-  'modalidad manual · $branch.id / $profile.id · revisión y exportación',async({id,branch,profile})=>{
+const manualProfiles=guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.id).map(profile=>({id,branch,profile}))));
+it.each(manualProfiles.flatMap(row=>{
+  const variants=[{...row,edit:'modalidad'}];
+  if(row.id==='tension-pneumothorax')variants.push({...row,edit:'lado'});
+  if(row.profile.id.startsWith('hikma-')&&row.profile.id!=='hikma-dialysis')variants.push({...row,edit:'ClCr'});
+  if(row.profile.product)variants.push({...row,edit:'producto'});
+  if(row.profile.id.startsWith('trandate-'))variants.push({...row,edit:'bolo/perfusión'});
+  if(row.id==='cardiac-tamponade-pericardial-emergency')variants.push({...row,edit:'abordaje'});
+  return variants;
+}))(
+  'modalidad manual · $branch.id / $profile.id · revisión y exportación · editar $edit',async({id,branch,profile,edit})=>{
     mount(id);
     const pid=profile.id;
     const weight=pid==='glypressin-under'?'48':pid==='glypressin-over'?'80':'70';
@@ -922,6 +931,19 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
 
     for(const doc of [current.workspaceFinal,current.discharge.report,projection.sections.medications,projection.note.discharge!.report]){
       expect(doc).toContain(profile.label);
+      // El título solo no acredita que se haya transferido la técnica o su vigilancia.
+      expect(doc).toContain(profile.detail);
+      expect(doc).toContain(profile.check);
+      if(profile.line){
+        for(const value of [profile.line.name,profile.line.route,profile.line.timing,profile.line.administration,profile.line.condition]){
+          if(value)expect(doc).toContain(value);
+        }
+      }
+      if(id==='tension-pneumothorax'){
+        expect(doc).toContain('lado derecho · sitio previsto Intercostal lateral · material previsto '+pleuralDevice(branch.id));
+        expect(doc).not.toContain(pleuralDevice(branch.id==='open'?'catheter':'open'));
+      }
+      if(pid==='surgical-backup')expect(doc).not.toMatch(/pigtail|30 mL\/24 h/);
       expect(doc).toContain('propuesta parcial de simulación');
       if(id==='tension-pneumothorax'||pid==='echo-drain')expect(doc).toContain('No acredita un procedimiento realizado');
       if(pid==='normon-meningitis')expect(doc).not.toContain('Dosis y duración pendientes');
@@ -962,6 +984,55 @@ it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>regimens(branch.
       if(pid.startsWith('shift-'))expect(doc).toContain('Salbutamol');
       if(profile.line)expect(doc).toContain(profile.line.dose);
       if(branch.id==='variceal')expect(doc).toContain('Profilaxis antibiótica · Baveno VII');
+    }
+    if(edit==='abordaje'){
+      change('Rama clínica',branch.id==='surgical'?'percutaneous':'surgical');
+      expect(episodePlanDocumentsCurrent(current)).toBe(false);
+      change('Rama clínica',branch.id);
+      expect(ui.getByLabelText(/Producto, fase o técnica/)).toHaveValue('');
+      expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
+      return;
+    }
+    if(edit==='bolo/perfusión'){
+      const other=pid==='trandate-bolus'?'trandate-infusion':'trandate-bolus';
+      fireEvent.change(picker,{target:{value:other}});
+      expect(picker).toHaveValue(other);
+      expect(episodePlanDocumentsCurrent(current)).toBe(false);
+      fireEvent.change(picker,{target:{value:pid}});
+      expect(ui.getByLabelText(/Asma, EPOC/)).toHaveValue('');
+      expect(ui.getByLabelText(/Tras revisar FC/)).toHaveValue('');
+      expect(ui.getByLabelText(profile.check)).toBeDisabled();
+      expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
+      return;
+    }
+    if(edit==='lado'){
+      fireEvent.click(ui.getByLabelText('Lado izquierdo'));
+      expect(episodePlanDocumentsCurrent(current)).toBe(false);
+      fireEvent.click(ui.getByLabelText('Lado derecho'));
+      expect(ui.getByLabelText('Sitio anatómico previsto')).toHaveValue('');
+      expect(ui.getByLabelText('Material o dispositivo previsto')).toHaveValue('');
+      expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
+      return;
+    }
+    if(edit==='ClCr'){
+      fireEvent.click(screen.getByText('Datos renales 70 '+(cl==='85'?'15':'85')));
+      expect(episodePlanDocumentsCurrent(current)).toBe(false);
+      fireEvent.click(screen.getByText('Datos renales 70 '+cl));
+      expect(episodePlanDocumentsCurrent(current)).toBe(false);
+      expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
+      const reopened=screen.queryByTestId('guide-case-form');
+      const fresh=reopened?within(reopened):await enter();
+      expect(fresh.getByLabelText('Rama clínica')).toHaveValue('');
+      return;
+    }
+    if(edit==='producto'&&profile.product){
+      change('Producto y jurisdicción de KCl IV',profile.product==='es-60354'?'es-61371':'es-60354');
+      expect(episodePlanDocumentsCurrent(current)).toBe(false);
+      change('Producto y jurisdicción de KCl IV',profile.product);
+      expect(ui.getByLabelText('Revisión renal del producto')).toHaveValue('');
+      expect(ui.getByLabelText('Diuresis para esta presentación')).toHaveValue('');
+      expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
+      return;
     }
     if(profile.trandate){
       change(/Tras revisar FC/,'present');
