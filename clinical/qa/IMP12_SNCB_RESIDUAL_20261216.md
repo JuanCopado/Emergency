@@ -55,3 +55,11 @@ El [paquete inmutable de db09](https://drive.google.com/file/d/115oRzbU_9J8u1tYD
 Regresiones nuevas: avisos Normon/Sala, conciliación inválida/vigente/obsoleta, persistencia de alerta y proyección coherente en14idiomas×2ramas, contradicciones embarazo/TRR, negaciones, incertidumbre, controles ignorables y positivos posteriores. Auditoría independiente y CI del sucesor pendientes al corte del código. db09 terminó9/11flujosSUCCESS: Semgrep no analizó por fallo de autenticación DockerHub, incluido un reintento push ajeno. No es PASS ni hallazgo de código.
 
 Se mantiene41/42 hasta acreditación técnica completa. v52 favorable de F-VAN-03f corresponde exclusivamente a f2574015, no se hereda a SNC-B. Se conservan18planes previos, seisPARCIAL, G5 aceptada con IA, G7 físico NO APLICABLE, REG18 y56vigencias. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+### Suplemento v56 sobre 7526f614
+
+El [dictamen v56](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7786983547) corresponde a fb41e2c6. Se repitió el [corpus de 396 filas](https://drive.google.com/file/d/1y4oKEHqY6cZhPVkjg2yiAwJk7oj5BAZ8/view) en 7526f614, hijo que ya corrige la incertidumbre «Unconfirmed» y la separación invisible de gentamicina para MIP. El fichero original tiene SHA-256 e60fe123b7f1e15eccd1089fecae7f6269a820fdb74755df8b24ad3918dccba8. Se reutilizan las 266 filas anteriores y se añaden los 65 pares nuevos en la misma prueba.
+
+Se reprodujeron 58 discrepancias en las dos ramas. B2-Y admite junto al antecedente positivo únicamente otros agentes explícitos de la gramática acotada. Ante un nombre no reconocido, marca, clase o retracción, se requiere conciliación. Los controles K-B2-001/002 comprueban el recibo de vancomicina por separado. La mención de penicilina o amoxicilina sigue reteniendo la base por su propia guarda. D1-U3 y D1-R3 retienen la extensión ante contradicción, prueba pendiente o señal renal reconocida. Una aclaración local no cancela otras señales. Los controles no acreditan comprensión universal de texto libre.
+
+Sin cambio de dosis ni mantenimiento, sin promoción clínica. CI y pruebas por SHA en PR267. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.

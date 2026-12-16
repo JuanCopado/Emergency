@@ -38,14 +38,16 @@ export function sncBAllergyHistoryKey(history:string,allergyIssue:string){
   const positive=new RegExp('^(?:(?:antecedente (?:confirmado )?de )?'+reaction+' (?:a |por |to |au |gegen )?'+drug+'|'+drug+'\\s*:\\s*'+reaction+')(?: (?:confirmad[ao]|documentad[ao]|confirmed))?$','u');
   const mention=new RegExp('(?<![\\p{L}\\p{N}])'+drug+'(?![\\p{L}\\p{N}])','u');
   const clauses=history.split(/[;\n.。]/u).map(x=>plain(x).trim()).filter(Boolean);
-  const other=new RegExp('^(?:(?:no |sin |niega |denies |not )?'+reaction+' (?:a |por |to |au |gegen )(?<agent>[\\p{L}][\\p{L} -]*)|(?<reverse>[\\p{L}][\\p{L} -]*):\\s*'+reaction+')$','u');
+  // Require a known distinct literal, never infer a different agent from
+  // arbitrary words, a class, a pronoun or an unrecognized product alias.
+  const distinct='(?:penicilina|penicillin|amoxicilina|amoxicillin|latex)';
+  const other=new RegExp('^(?:(?:no |sin |niega |denies |not )?'+reaction+' (?:a |por |to |au |gegen )'+distinct+'|'+distinct+':\\s*'+reaction+')$','u');
   let found=false;
   for(const text of clauses){
     if(mention.test(text)){if(!positive.test(text))return '';found=true;continue;}
     // Do not drop a detached qualification/retraction. Only an explicit record
     // about a different named agent can be separated from the vancomycin record.
-    const record=other.exec(text),agent=record?.groups?.agent??record?.groups?.reverse;
-    if(!agent||/\b(?:este|esta|ese|esa|mismo|misma|this|that|it|drug|medication|medicamento|farmaco|anterior)\b/u.test(agent))return '';
+    if(!other.test(text))return '';
   }
   return found?history:'';
 }
@@ -106,29 +108,34 @@ const internationalPatterns=Object.fromEntries(Object.entries(internationalRisks
 ])) as Record<keyof typeof internationalRisks,{risk:RegExp;excluded:RegExp}>;
 // Recognized roots retain inflections/compounds instead of enumerating word forms.
 // A signal requires reconciliation; it does not diagnose pregnancy or TRR.
-const pregnancyForms=new RegExp('(?<![\\p{L}\\p{N}])(?:embaraz|encint|gesta(?:nt|ci|ti)|pregnan|gravid|schwanger|incint|enceint|беремен|hamile|gebe|ke?hamil)[\\p{L}]*|(?<![\\p{L}\\p{N}])(?:و|ف|ب|ل|ك|ال)*حامل[\\p{L}]*|[懷怀]孕|孕|임(?:신|산부|부)|'+plain('गर्भ')+'(?![\\p{L}])','u');
-const renalForms=/(?<![\p{L}\p{N}])(?:(?:ha?emo|emo)?dial(?:[iy]s|iz)[\p{L}]*|(?:hemo)?diyal[\p{L}]*|(?:гемо)?диализ[\p{L}]*|nierenersatz[\p{L}]*|trs|pd|eer|зпт)(?![\p{L}\p{N}])|epuration\s+extra[- ]?renale|terapia sostitutiva renale|заместительн[\p{L}]*\s+почечн[\p{L}]*\s+терап[\p{L}]*|(?:ال)?غسيل\s+(?:ال)?كل(?:ى|ي|وي)/u;
+const pregnancyForms=new RegExp('(?<![\\p{L}\\p{N}])(?:embaraz|encint|gesta(?:nt|ci|ti)|pregnan|gravid|schwanger|incint|enceint|беремен|hamile|gebe|ke?hamil)[\\p{L}]*|(?<![\\p{L}\\p{N}])(?:و|ف|ب|ل|ك|ال)*حامل[\\p{L}]*|(?<!避)孕|(?<=避)孕(?![药藥])|'+plain('गर्भ')+'(?![\\p{L}])','u');
+const renalForms=/(?<![\p{L}\p{N}])(?:(?:ha?emo|emo)?dial(?:[iy]s|iz)[\p{L}]*|(?:hemo)?diyal[\p{L}]*|(?:гемо)?диализ[\p{L}]*|nierenersatz[\p{L}]*|trs|tsfr|sled|dialitic[oa]s?|pd|eer|зпт)(?![\p{L}\p{N}])|血液浄化|ultrafiltracion\s+continua|epuration\s+extra[- ]?renale|terapia sostitutiva renale|заместительн[\p{L}]*\s+почечн[\p{L}]*\s+терап[\p{L}]*|(?:ال)?غسيل\s+(?:ال)?كل(?:ى|ي|وي)/u;
+function unresolvedQualifier(text:string){
+  if(/^(?:no confirmad[ao]|sin confirmar|por confirmar|pendiente de confirmar|dudos[ao]|inciert[ao]|desconocid[ao]|pendiente|not confirmed|unconfirmed|uncertain|unclear|doubtful|unknown|pending)(?:\s+(?:aun|todavia|yet))?[?!]*$/u.test(text))return true;
+  return /\b(?:pendiente|por confirmar|no confirmad[ao]|dudos[ao]|desconocid[ao]|pending|awaiting|uncertain|probably|likely|en curso|a la espera)\b/u.test(text)&&
+    /\b(?:test|prueba|hcg|fur|analitica|confirm[\p{L}]*|result[\p{L}]*|iniciar|inicio)\b/u.test(text);
+}
+
 function hasInternationalRisk(text:string,kind:keyof typeof internationalRisks){
   const p=internationalPatterns[kind];
   const clauses=text.split(/[;\n.。]/u).map(value=>value.trim()).filter(Boolean);
   const excluded=(clause:string)=>{
     // A named subject does not alter an otherwise complete exclusion.
     const assertion=clause.replace(/^(?:paciente|patient|patiente|paziente|patientin)\s+/u,'');
+    if(kind==='pregnancy'&&/^(?:test|prueba) de embarazo negativ[oa]$/u.test(assertion))return true;
     return [...assertion.matchAll(p.excluded),...assertion.matchAll(kind==='pregnancy'?pregnancyExclusion:renalExclusion)].some(m=>m[0]===assertion);
   };
   if(kind==='pregnancy'&&clauses.some(clause=>
     /\b(?:hcg|fur)\b/u.test(clause)&&/\b(?:pendiente|desconocid[ao]|por confirmar|pending|awaiting|unknown)\b/u.test(clause)))return true;
-  // match, rather than stateful global test, makes repeated evaluations independent.
   return clauses.some((clause,i)=>{
-    // A fragment such as «no pregnancy» inside «no pregnancy test performed»
-    // is not an exclusion. Only a whole, unqualified local exclusion qualifies.
-    if(excluded(clause)){
-      // A following unqualified test/retraction belongs to this review until
-      // reconciled, rather than being ignored because it omits the risk noun.
-      const next=clauses[i+1]??'';
-      if(/^(?:no confirmad[ao]|sin confirmar|dudos[ao]|inciert[ao]|desconocid[ao]|pendiente|not confirmed|unconfirmed|uncertain|unclear|doubtful|unknown|pending)(?:\s+(?:aun|todavia|yet))?$/u.test(next))return true;
-      return /\b(?:pendiente|por confirmar|no confirmad[ao]|dudos[ao]|desconocid[ao]|pending|awaiting|uncertain|probably|likely)\b/u.test(next)&&
-        /\b(?:test|prueba|hcg|fur|confirm[\p{L}]*|result[\p{L}]*|iniciar|inicio)\b/u.test(next);
+    // Exclude only the qualified non-renal abbreviation; retain any later PD.
+    if(kind==='renal')clause=clause.replace(/\bpd\s*\(parkinson\)|\bparkinson\s*\(pd\)/gu,' ');
+    if(excluded(clause))return unresolvedQualifier(clauses[i-1]??'')||unresolvedQualifier(clauses[i+1]??'');
+    if(kind==='pregnancy'){
+      // A result or timeline requires reconciliation, never a pregnancy inference.
+      if(/\b(?:amenorrea|fur hace)\b/u.test(clause))return true;
+      if(/(?:β|beta[ -]?)?hcg\b/u.test(clause)&&
+        (unresolvedQualifier(clause)||/hcg\s*[:=+]?\s*(?:positiv[aoe]|\d|\+)/u.test(clause)))return true;
     }
     return (kind==='pregnancy'?pregnancyRisk:renalRisk).test(clause)||clause.match(p.risk)!==null||
       (kind==='pregnancy'?pregnancyForms:renalForms).test(clause);
