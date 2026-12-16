@@ -1,5 +1,15 @@
 # IMP-12 · Evaluación de referencias en PR267
 
+## F-VAN-03e · fronteras y nombres con controles de formato · 16/12/2026
+
+[Claude v47](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7782253082) cierra F-VAN-03d sobre 5d36fe49 con 661 pruebas propias y conserva F-VAN-03b/03c. Reproduce una regresión: retirar Cf entre una palabra y un nombre elimina la frontera. Se reprodujo antes de corregir. Una primera solución con vistas sin Cf y Cf como espacios tampoco reconoce el caso combinado «alergia»+ZWSP+«van»+ZWSP+«comycin»; no se publicó. La solución conserva los posibles inicios originales (principio, carácter no letra o control Cf), los traslada al texto normalizado y comprueba el patrón latino con índice fijo. Los Cf interiores pueden retirarse sin perder las fronteras. El texto original no cambia.
+
+670/670 pruebas guideCase/GuideEpisode, tipos y lint focal correctos. Tres entradas de v47 más el caso combinado en ambas ramas; bucle de ocho Cf ante cinco nombres y simultáneamente dentro de ellos. Conservadas las regresiones de 03d, selección forzada y controles negativos. Un intento previo falló por esperar base vacía en una historia que contiene Penicilina: se corrigió la expectativa y se conserva expresamente su bloqueo independiente de betalactámicos.
+
+Chrome 159.0.8154.59: 364/364 comprobaciones sobre código final (diez antecedentes y tres controles × dos ramas × 14 idiomas), con bloqueo esperado, revisión base conservada, acceso por historia/Guías, original voluntario y dirección LTR/RTL. Sin errores JS observados. La revisión de Codex no se atribuye a auditoría independiente. La observación no bloqueante de v47 sobre espacios reales/Braille interiores queda documentada; no se amplía el reconocimiento para concatenar palabras separadas por espacios.
+
+Sin dosis, pautas, criterios clínicos, exportadores o vigencias nuevos. Se conserva G acreditado, 18 planes y seis PARCIAL; SNC-B sigue pendiente de protocolo individual validado. CI exacta y auditoría independiente del nuevo SHA se acreditarán mediante recibos, sin heredar el verde del padre. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 ## F-VAN-03d · controles de formato dentro de nombres · 16/12/2026
 
 [Claude v46](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7782022292) cierra F-VAN-03b y F-VAN-03c sobre 07e0cdd8, con 646 pruebas propias y comprobaciones de selección forzada. Reproduce seis entradas latinas con ZWSP o guion discrecional sin señal de conciliación. Se verificaron las seis antes de corregir. La normalización NFKC y eliminación de caracteres Cf se realiza ahora en el análisis común, antes de las expresiones latina y localizada. La historia original permanece íntegra; no se reescriben unidades ni documentos.

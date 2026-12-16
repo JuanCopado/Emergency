@@ -468,6 +468,8 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{moderate:true},'70','85','5,9'));
   });
   const histories=[
+    // F-VAN-03e: Cf separators must retain drug-name boundaries.
+    'alergia\u200bvancomycin','Penicilina\u00advancomicina','x\u200dteicoplanina','alergia\u200bvan\u200bcomycin',
     // F-VAN-03d: format controls inside Latin names must not remove a review signal.
     'van\u200bcomycin','van\u00adcomycin','glico\u00adpéptidos','teico\u200bplanina','Targo\u00adcid',
     'V\u200ba\u200bn\u200bc\u200bo\u200bm\u200by\u200bc\u200bi\u200bn',
@@ -498,6 +500,14 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     'βlactámicos','AINE 10 μL','AINE 10 μmol/L','AINE 10 µg/mL','Penicilina\u00ad','Lá\u200btex'])('SNC/G4 · no atribuir señal de glucopéptidos a %s',history=>{
     expect(vancomycinReviewIssue(history)).toBe('');
   });
+  it('SNC/G4 · controles Cf conservan fronteras entre una palabra y un nombre',()=>{
+    for(const name of ['vancomycin','vancomicina','glicopéptidos','teicoplanina','Targocid']){
+      for(const control of ['\u00ad','\u200b','\u200c','\u200d','\u200e','\u202e','\u2060','\ufeff']){
+        expect(vancomycinReviewIssue('alergia'+control+name)).toContain('antecedente de glucopéptidos');
+        expect(vancomycinReviewIssue('alergia'+control+name.slice(0,2)+control+name.slice(2))).toContain('antecedente de glucopéptidos');
+      }
+    }
+  });
   it('SNC/G4 · las posiciones de controles Cf no alteran las señales reconocidas',()=>{
     for(const name of ['vancomycin','glicopéptidos','teicoplanina','Targocid','万古霉素','バンコマイシン']){
       const chars=Array.from(name);
@@ -515,7 +525,8 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expect(project(plan).filter(a=>applicability(a)==='APLICABLE').map(a=>JSON.stringify(a)).join(' '))
       .not.toContain('Cobertura adicional de neumococo resistente');
     expect(JSON.stringify(plan.lines)).not.toMatch(/vancomicina/i);
-    expect(simulate(row,{},'70','85','6,8','47',history).missing).toEqual([]);
+    expect(simulate(row,{},'70','85','6,8','47',history).missing).toEqual(
+      history==='Penicilina\u00advancomicina'?['Conciliar alergia a betalactámicos con infecciosas antes de proponer esta cobertura.']:[]);
   });
   it.each(cases.filter(row=>row.id==='normon-meningitis'))('SNC-B42 $b.id',row=>{
     const visible=(allergies:string,resistance:boolean)=>{
