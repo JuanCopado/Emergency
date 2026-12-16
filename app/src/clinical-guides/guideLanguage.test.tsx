@@ -31,7 +31,12 @@ const PHASE2_K = ['potassium-emergencies', 'pediatric-electrolyte-emergencies'];
 // Batch 2 (08/12/2026): paediatric cardiac arrest, status epilepticus and sepsis — remaining manifest languages plus Simplified Chinese.
 const PHASE2 = [...P1, ...BATCH2];
 const PHASE2_LANGS = ['fr', 'de', 'it', 'ru', 'tr', 'id', 'ja', 'ko', 'hi', 'ar'];
-const draftedFor = (id: string) => IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])];
+// PR267 · v32. Only complete draft locales without unresolved terminology.
+const PAIR_ONE: Record<string, string[]> = {
+  'tension-pneumothorax': ['es', 'zh', 'fr', 'de', 'ru', 'ko', 'tr', 'id'],
+  'cardiac-tamponade-pericardial-emergency': ['es', 'pt', 'zh', 'fr', 'de', 'it', 'ru', 'ja', 'ko', 'tr', 'id', 'ar'],
+};
+const draftedFor = (id: string) => PAIR_ONE[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 
 describe('issue #209 · treatment coverage in the active language', () => {
   it('drafts load as lazy chunks; a guide whose file is not loaded fails safe (pending, no text, never complete)', async () => {
@@ -132,6 +137,30 @@ describe('issue #209 · treatment coverage in the active language', () => {
 describe('issue #209 · GuideReader in the browser DOM', () => {
   beforeEach(() => { localStorage.clear(); });
   const view = (id: string, lang: string) => render(<MemoryRouter><I18nextProvider i18n={i18n}><GuideReader guide={guide(id)} lang={lang} /></I18nextProvider></MemoryRouter>);
+
+  it.each(Object.keys(PAIR_ONE).flatMap(id => LANGUAGES.map(({code}) => [id, code] as const)))(
+    'IMP-12 · %s in %s exposes only aligned draft content or the explicit source', (id, code) => {
+      view(id, code);
+      const panel = screen.getByTestId('guide-locale-treatment');
+      if (code === 'en') {
+        expect(panel.dataset.reason).toBe('source_language');
+        return;
+      }
+      expect(panel.dataset.coverage).toBe('pending');
+      expect(screen.getByTestId('guide-locale-switch')).toBeVisible();
+      expect(screen.queryByTestId('guide-locale-source')).toBeNull();
+      const blocks = screen.queryByTestId('guide-locale-blocks');
+      if (!PAIR_ONE[id]!.includes(code)) {
+        expect(panel.dataset.reason).toBe('no_translation');
+        expect(blocks).toBeNull();
+        return;
+      }
+      expect(panel.dataset.reason).toBe('draft');
+      expect(screen.getByTestId('guide-locale-notice')).toHaveTextContent(copyTable[code as keyof typeof copyTable].pendingDraft);
+      expect(within(blocks!).getAllByRole('listitem')).toHaveLength(canonicalBlocks(guide(id).sectionBody).length);
+      expect(blocks!.closest('.no-print')).toBeNull();
+    },
+  );
 
   it.each(LANGUAGES)('C50 · CNS reference scope and safety in $code', ({code}) => {
     const {container}=view('cns-infection', code);
