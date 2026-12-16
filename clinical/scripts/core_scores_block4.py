@@ -2,6 +2,7 @@
 """Source-encoded CORE clinical scores — block 4 GI / pneumonia / pediatric sepsis."""
 
 import math
+from fractions import Fraction
 
 SOURCES={
   "glasgow-blatchford":{
@@ -47,7 +48,13 @@ def calculate_glasgow_blatchford(data):
         raise ValueError("GBS requires urea_mmol_L or bun_mg_dL")
     if data.get("urea_mmol_L") is not None and data.get("bun_mg_dL") is not None:
         raise ValueError("provide only one of urea_mmol_L or bun_mg_dL")
-    urea=_num(data["urea_mmol_L"],"urea_mmol_L") if data.get("urea_mmol_L") is not None else _num(data["bun_mg_dL"],"bun_mg_dL")/2.8
+    if data.get("urea_mmol_L") is not None:
+        urea = _num(data["urea_mmol_L"], "urea_mmol_L")
+    else:
+        # Preserve the input side of each threshold. Binary division of the
+        # predecessor of 28 by 2.8 yields exactly 10.0 on this API's floats.
+        bun = _num(data["bun_mg_dL"], "bun_mg_dL")
+        urea = Fraction(str(bun)) / Fraction("2.8")
     hb=_num(data["hemoglobin_g_dL"],"hemoglobin_g_dL")
     sbp=_num(data["systolic_bp_mmHg"],"systolic_bp_mmHg")
     pulse=_num(data["pulse_bpm"],"pulse_bpm")

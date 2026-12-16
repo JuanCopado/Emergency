@@ -73,6 +73,13 @@ class GbsBoundary(unittest.TestCase):
             "≥8.0–<10.0 ↔ 22.4–27.9 → 3", "≥10.0–<25.0 ↔ 28.0–69.9 → 4", "≥25.0 ↔ ≥70.0 → 6",
         ])
 
+    def test_binary_neighbors(self):
+        from math import nextafter, inf
+        for key, cuts in (("urea_mmol_L", [6.5, 8, 10, 25]), ("bun_mg_dL", [18.2, 22.4, 28, 70])):
+            for cut, low, high in zip(cuts, [0, 2, 3, 4], [2, 3, 4, 6], strict=True):
+                for n in (cut - 0.01, nextafter(cut, 0), cut, nextafter(cut, inf), cut + 0.01):
+                    self.check_case({key: n}, low if n < cut else high)
+
     def test_invalid(self):
         for fields in ({}, dict(urea_mmol_L=25, bun_mg_dL=70), dict(urea_mmol_L=-1),
                        dict(bun_mg_dL=-1), dict(urea_mmol_L=float("nan")), dict(bun_mg_dL=True)):

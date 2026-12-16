@@ -1000,7 +1000,7 @@
           "evaluation_receipt": "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7754492978",
           "evaluated_sha": "b436ca73be5125df919c492f0c7182765e1d3ac3",
           "evaluated_tree": "0fc9fb9aef5dce4c4604782d7487d133ffb3b9cd",
-          "observed": "R12 v26/v27. Frontera aprobada y equivalencias derivadas. 64 pruebas Python y 14 de presentación. Vecino inferior de BUN 28 reproducido por separado. LANG-DOC en evaluación, sin aprobación de traducciones clínicas. Seis PARCIAL. 18 anteriores y 56 vigencias sin cambios. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.",
+          "observed": "R12 v26/v27. Frontera aprobada y equivalencias derivadas. 64 pruebas Python y 14 de presentación. CI 33/33. Claude v31 PASS focal. Vecino inferior de BUN 28 reproducido por separado y corregido en el sucesor sin cambiar umbrales. LANG-DOC en evaluación, sin aprobación de traducciones clínicas. Seis PARCIAL. 18 anteriores y 56 vigencias sin cambios. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.",
           "runtime_allowed": false
         },
         "completed_modules": [],
@@ -1042,7 +1042,7 @@
         ]
       },
       "receipt": null,
-      "next_action": "Claude audita R12 y la precisión binaria. Work recibe los resultados por SHA. LANG-DOC requiere revisión independiente y comprobación de traducciones. Sin promoción clínica.",
+      "next_action": "Claude audita el delta de precisión, EQ-1/EQ-2 y LANG-DOC. Work recibe los resultados por SHA. LANG-DOC requiere revisión independiente y comprobación de traducciones. Sin promoción clínica.",
       "limitations": [
         "Integración técnica P21 acreditada por Work. Ningún plan nuevo acreditado como completo.",
         "No autoriza fusión en ramas protegidas, despliegue ni uso con pacientes reales.",

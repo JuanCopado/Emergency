@@ -53,13 +53,25 @@ class DocumentLanguages(unittest.TestCase):
                     export_sections_pdf(report, target, report_body=True, language=code)
                     self.assertTrue(target.read_bytes().startswith(b"%PDF"))
 
+    def test_mixed_script_in_spanish_document(self):
+        from pypdf import PdfReader
+        with tempfile.TemporaryDirectory() as folder:
+            for code in ("ko", "hi", "ar"):
+                note = new_note(language="es-ES")
+                literal = DOCUMENT_COPY[code]["chief"] + " (TEST 120/80 mmHg) · SpO2 98%"
+                note["history"]["chief_complaint"] = literal
+                target = Path(folder) / (code + ".pdf")
+                export_sections_pdf(note_to_sections(note), target, language="es-ES")
+                content = PdfReader(target).pages[0].get_contents().get_data()
+                self.assertIn(b"/ActualText <FEFF" + literal.encode("utf-16-be").hex().encode() + b">", content)
+
     def test_fonts_and_layout(self):
         root = ROOT / "assets/fonts"
         for record in json.loads((root / "document-fonts.json").read_bytes()).values():
             for name, expected in record["files"].items():
                 self.assertEqual(hashlib.sha256((root / name).read_bytes()).hexdigest(), expected)
         for bold in (True, False):
-            def render(text, rtl=False):
+            def render(text, rtl=False, bold=bold):
                 return "".join(run for _, run, _ in _runs(text, rtl, bold, 12, _pdf_fonts))
             self.assertEqual(render("진료 기록"), "진료 기록")
             self.assertNotEqual(render("चिकित्सा"), "चिकित्सा")
