@@ -192,7 +192,11 @@ export const isModerate=(s?:Sample)=>numeric(s?.value)>=6&&numeric(s?.value)<6.5
 export function vancomycinReviewIssue(allergies:string){
   const text=allergies.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
   // A drug/class mention requires reconciliation, not an inferred allergy or cross-reaction.
-  if(/(?:^|[^\p{L}])(?:vanco(?:m[yi]cin[a-z]*)?|vancocin[a-z]*|gl(?:uco|ico|yco)peptid[a-z]*|teicoplanin[a-z]*)(?!\p{L})/u.test(text))
+  // Match before removing combining marks (kana and Devanagari). A suffix or adjacent
+  // text need not be separated by whitespace in these histories.
+  const localized=/万古霉素|萬古黴素|バンコマイシン|반코마이신|वैनकोमाइसिन|ванкомицин|فانكوميسين/iu;
+  if(localized.test(allergies.normalize('NFKC'))||
+    /(?:^|[^\p{L}])(?:vanco(?:m[yi]cin[a-z]*)?|vankomisin[a-z]*|vancocin[a-z]*|gl(?:uco|ico|yco)peptid[a-z]*|teicoplanin[a-z]*)(?!\p{L})/u.test(text))
     return 'Conciliar el antecedente de glucopéptidos antes de considerar vancomicina.';
   if(!text.trim()||text.split(/[\n;]/u).some(isAllergyStatusUncertainty))
     return 'Aclarar las alergias antes de considerar vancomicina.';

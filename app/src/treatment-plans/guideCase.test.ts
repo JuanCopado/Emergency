@@ -467,6 +467,20 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     }
     expectHeld(simulate(row,{moderate:true},'70','85','5,9'));
   });
+  const histories=[
+    'Anafilaxia a vancomicina','Vancomycin anaphylaxis','Anafilaxia à vancomicina','万古霉素过敏',
+    'Anaphylaxie à la vancomycine','Anaphylaxie auf Vancomycin','Anafilassi da vancomicina',
+    'Анафилаксия на ванкомицин','バンコマイシン アナフィラキシー','반코마이신 아나필락시스',
+    'वैनकोमाइसिन से एनाफिलैक्सिस','Vankomisin anafilaksisi','Anafilaksis vankomisin','حساسية من فانكوميسين',
+  ];
+  it.each(cases.filter(row=>row.id==='normon-meningitis').flatMap(row=>
+    histories.map(history=>({row,history}))))('SNC/G4 $row.b.id · $history',({row,history})=>{
+    const plan=simulate(row,{resistance:true},'70','85','6,8','47',history);
+    expect(project(plan).filter(a=>applicability(a)==='APLICABLE').map(a=>JSON.stringify(a)).join(' '))
+      .not.toContain('Cobertura adicional de neumococo resistente');
+    expect(JSON.stringify(plan.lines)).not.toMatch(/vancomicina/i);
+    expect(simulate(row,{},'70','85','6,8','47',history).missing).toEqual([]);
+  });
   it.each(cases.filter(row=>row.id==='normon-meningitis'))('SNC-B42 $b.id',row=>{
     const visible=(allergies:string,resistance:boolean)=>{
       const plan=simulate(row,{resistance},'70','85','6,8','47',allergies);
