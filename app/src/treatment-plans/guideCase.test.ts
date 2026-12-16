@@ -553,6 +553,33 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expect(simulate(row,{},'70','85','6,8','47',history).missing).toEqual(
       history==='Penicilina\u00advancomicina'?['Conciliar alergia a betalactámicos con infecciosas antes de proponer esta cobertura.']:[]);
   });
+  it.each(cases.filter(row=>row.id==='normon-meningitis').flatMap(row=>
+    ['dalbavancine','oritavancine','télavancine','dalbavancina\u034fgrave',
+      'x\u034fdalba\u034fvancina\u034fgrave','Vankomycin\u034fanafilaxia',
+      'ori\u034ftavancine\u034fgrave','x\u200dori\u034ftavancine\u2060grave',
+      'dalbavancina\ufe0fgrave','x\u180bdalba\u180bvancina\u{e0100}grave','télavancine\ufe00grave']
+      .map(history=>({row,history}))))('F-VAN-03g $row.b.id · $history',({row,history})=>{
+    const forced=simulate(row,{resistance:true},'70','85','6,8','47',history);
+    expect(forced.missing).toContain('Conciliar el antecedente de glucopéptidos antes de considerar vancomicina.');
+    expect(vancomycinReviewIssue(history)).toContain('antecedente de glucopéptidos');
+    expect(simulate(row,{},'70','85','6,8','47',history).missing).toEqual([]);
+    expect(project(forced).filter(a=>applicability(a)==='APLICABLE').map(a=>JSON.stringify(a)).join(' '))
+      .not.toContain('Cobertura adicional de neumococo resistente');
+    expect(JSON.stringify(forced.lines)).not.toMatch(/vancomicina/i);
+  });
+  it.each(['dalbavancineX','oritavancines','télavancinee','xoritavancine','van\u034fcouver','Lá\u034ftex','van\ufe0fcouver','Lá\ufe0ftex'])('F-VAN-03g · no atribuir señal a %s',history=>expect(vancomycinReviewIssue(history)).toBe(''));
+  it('F-VAN-03g · marcas invisibles preservan fronteras sin separar acentos',()=>{
+    for(const name of ['vancomycin','Vankomycin','dalbavancina','dalbavancine','oritavancine','télavancine','万古霉素','バンコマイシン']){
+      const chars=Array.from(name);
+      for(const control of ['\u034f','\u180b','\ufe00','\ufe0f','\u{e0100}']){
+        for(let at=0;at<=chars.length;at++){
+          const literal=chars.slice(0,at).join('')+control+chars.slice(at).join('');
+          expect(vancomycinReviewIssue('x'+control+literal+control+'grave')).toContain('antecedente de glucopéptidos');
+        }
+      }
+    }
+    expect(vancomycinReviewIssue('te\u0301lavancine')).toContain('antecedente de glucopéptidos');
+  });
   it.each(cases.filter(row=>row.id==='normon-meningitis'))('SNC-B42 $b.id',row=>{
     const visible=(allergies:string,resistance:boolean)=>{
       const plan=simulate(row,{resistance},'70','85','6,8','47',allergies);

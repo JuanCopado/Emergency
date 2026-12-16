@@ -191,8 +191,11 @@ export const moderateCheck='He confirmado K de 6,0 a menos de 6,5 mmol/L con tox
 export const isModerate=(s?:Sample)=>numeric(s?.value)>=6&&numeric(s?.value)<6.5;
 export function vancomycinReviewIssue(allergies:string){
   const normalizedAllergies=allergies.normalize('NFKC');
-  const analysis=normalizedAllergies.replace(/\p{Cf}/gu,'');
-  const segments=normalizedAllergies.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().split(/\p{Cf}/u);
+  // Split ignorable marks (CGJ/variation selectors) before accent removal erases boundaries.
+  const controls=/\p{Cf}|(?=\p{M})\p{Default_Ignorable_Code_Point}/gu;
+  const analysis=normalizedAllergies.replace(controls,'');
+  const segments=normalizedAllergies.split(controls).map(segment=>
+    segment.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase());
   const text=segments.join('');
   // A format control can separate words or occur inside the same name.
   // Retain both boundaries as UTF-16 offsets for the sticky matcher.
@@ -220,7 +223,7 @@ export function vancomycinReviewIssue(allergies:string){
     if(!match)return false;
     let end=latin.lastIndex;
     if(ends.has(end))return true;
-    if(match.groups?.vancin)return text[end]==='a'&&ends.has(end+1);
+    if(match.groups?.vancin)return /[ae]/u.test(text.charAt(end))&&ends.has(end+1);
     if(!match.groups?.stem)return false;
     while(/[a-z]/u.test(text.charAt(end))){
       if(ends.has(++end))return true;
