@@ -21,6 +21,7 @@ export function SncBControls({selection:s,baseReviewed,allergyHistoryKey,edit}:P
     </label>
     {s.vanSevereAllergy==='yes'&&<>
       <p role="alert">Alergia grave a vancomicina declarada en la propuesta. Conciliar el antecedente y la reacción en la historia antes de cerrar o exportar. El selector no modifica la historia. {sncBAllergyNote}</p>
+      {!allergyHistoryKey&&<p>El literal actual no acredita un antecedente positivo específico conciliado. Una mención negada, incierta o no interpretable no valida este recibo.</p>}
       <label className="block"><input type="checkbox" disabled={!allergyHistoryKey}
         checked={!!allergyHistoryKey&&s.vanAllergyHistory===allergyHistoryKey}
         onChange={e=>edit('vanAllergyHistory',e.target.checked?allergyHistoryKey:'')}/>

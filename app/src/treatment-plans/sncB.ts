@@ -29,7 +29,19 @@ export const sncBInteractionNote = 'Aminoglucósidos y otros medicamentos nefrot
 // A missing/negative/uncertain history cannot document a confirmed severe allergy.
 export function sncBAllergyHistoryKey(history:string,allergyIssue:string){
   if(!history.trim()||isStrictGeneralAllergyNegation(history)||isAllergyStatusUncertainty(history))return '';
-  return allergyIssue.includes('antecedente de glucopéptidos')?history:'';
+  if(!allergyIssue.includes('antecedente de glucopéptidos'))return '';
+  // The family mention guard requires reconciliation even for a negated mention.
+  // It cannot itself authenticate a positive allergy. Require a specific positive
+  // assertion in the same clause; the clinician still confirms reaction/severity.
+  const drug='(?:vancomicina|vancomycin|vankomycin|vankomisin|vancomycine|vancomycinum|vanco|万古霉素|萬古黴素|バンコマイシン|반코마이신|ванкомицин|فانكوميسين|فانكومايسين)';
+  const reaction='(?:alergia(?: grave)?|allergy|allergie|anafilaxia|anafilassi|anaphylaxis|anaphylaxie|hipersensibilidad|hypersensitivity)';
+  const positive=new RegExp('^(?:(?:antecedente (?:confirmado )?de )?'+reaction+' (?:a |por |to |au |gegen )?'+drug+'|'+drug+'\\s*:\\s*'+reaction+')(?: (?:confirmad[ao]|documentad[ao]|confirmed))?$','u');
+  const mention=new RegExp('(?<![\\p{L}\\p{N}])'+drug+'(?![\\p{L}\\p{N}])','u');
+  const clauses=history.split(/[;\n.!。]/u).map(x=>plain(x).trim()).filter(text=>mention.test(text));
+  // A mixed/negated/uncertain/unrecognized mention is not silently discarded.
+  // All clauses about this drug must be explicit positive assertions. This small
+  // accepted grammar cannot certify arbitrary free text; unknowns need review.
+  return clauses.length&&clauses.every(text=>positive.test(text))?history:'';
 }
 
 const phaseRanges = {ordinary:[15,20], loading:[25,30]} as const;
@@ -38,9 +50,9 @@ const aminoglycoside = /\b(?:amino(?:glu|gli|gly)cosid|ami[ck]acin|gentam[yi]cin
 const plain=(value:string)=>value.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu,'').toLowerCase();
 // Explicit textual exclusions only; «no se descarta» must retain the risk term.
 const pregnancyExclusion=/\b(?:no (?:gestante|embarazada|gravida|embarazo|gestacion)|sin (?:embarazo|gestacion)|embarazo descartado|gestacion descartada|not pregnant|no pregnancy|pregnancy (?:excluded|ruled out)|sem gravidez|nao gravida)\b/gu;
-const pregnancyRisk=/\b(?:embarazada|gestante|gestacion|embarazo|pregnant|pregnancy|gestation|gravida|gravidez|gestacao)\b/u;
+const pregnancyRisk=/\b(?:embarazada|gestante|primigesta|multigesta|gestacion|embarazo|pregnant|pregnancy|gestation|gravida|gravidez|gestacao)\b/u;
 const renalExclusion=/\b(?:sin|no|no precisa) (?:anuria|oligoanuria|(?:hemo)?dialisis|dialysis|ira inestable|terapia renal sustitutiva|hemofiltracion|hemodiafiltracion|ha?emofiltration|tcrr|trrc|hdfvvc|hfvvc|crrt|rrt|trr|hd|dp)\b/gu;
-const renalRisk=/\b(?:(?:oligo)?anuria|anuric[oa]|ira inestable|(?:hemo)?dialisis|dialysis|hemofiltracion|hemodiafiltracion|ha?emofiltration|hdfvvc|hfvvc|cvvhdf|cvvhd|cvvh|tcrr|trrc|hd|dp|crrt|rrt|trr|terapia renal sustitutiva|renal replacement)\b/u;
+const renalRisk=/\b(?:(?:oligo)?anuria|anuric[oa]|ira inestable|(?:hemo)?dialisis|dialysis|hemofiltracion|hemodiafiltracion|ha?emofiltration|hdfvvc|hfvvc|cvvhdf|cvvhd|cvvh|tcrr|trrc|hdvvc|hdf|hd|dpca|dp|capd|tsr|crrt|rrt|trr|terapia (?:renal sustitutiva|sustitutiva renal|de reemplazo renal)|renal replacement)\b/u;
 
 // Textual contradictions supplement mandatory clinician confirmations. These are
 // bounded terminology checks, not a diagnosis or a claim to understand free text.
@@ -50,31 +62,31 @@ const internationalRisks = {
     ['pregnant|pregnancy','not pregnant|no pregnancy'],
     ['gravida|gravidez|gestacao','nao gravida|sem gravidez|sem gestacao'],
     ['enceinte|grossesse','pas enceinte|non enceinte|absence de grossesse'],
-    ['schwanger|schwangerschaft','nicht schwanger|keine schwangerschaft'],
+    ['schwanger|schwangere|schwangeren|schwangerer|schwangeres|schwangerschaft','nicht schwanger|keine schwangerschaft'],
     ['incinta|gravidanza','non incinta|nessuna gravidanza'],
-    ['беременна|беременность','не беременна|беременность исключена'],
-    ['hamile|gebelik','hamile degil|gebelik yok'],
+    ['беременна|беременность|беременная|беременной|беременных','не беременна|беременность исключена'],
+    ['hamile|gebe|gebelik','hamile degil|gebe degil|gebelik yok'],
     ['hamil|kehamilan','tidak hamil|tidak ada kehamilan'],
-    ['حامل|الحمل','ليست حامل|غير حامل|لا يوجد حمل'],
+    ['حامل|حاملة|الحامل|الحمل','ليست حامل|غير حامل|لا يوجد حمل'],
     ['गर्भवती|गर्भावस्था','गर्भवती नहीं|गर्भावस्था नहीं'],
-    ['怀孕|妊娠','未怀孕|没有怀孕|未妊娠'],
-    ['妊娠','妊娠していない|妊娠なし'],
-    ['임신','임신 아님|임신하지 않음'],
+    ['怀孕|妊娠|孕妇','未怀孕|没有怀孕|未妊娠'],
+    ['妊娠|妊婦','妊娠していない|妊娠なし'],
+    ['임신|임산부','임신 아님|임신하지 않음'],
   ],
   renal: [
     ['hemodialysis|haemodialysis|hemofiltration|haemofiltration','no hemodialysis|no haemodialysis|no hemofiltration|no haemofiltration'],
-    ['hemodialise|hemofiltracao','sem hemodialise|sem hemofiltracao'],
-    ['hemodialyse|hemofiltration','sans hemodialyse|sans hemofiltration'],
-    ['hamodialyse|hamofiltration','keine hamodialyse|keine hamofiltration'],
-    ['emodialisi|emofiltrazione','senza emodialisi|senza emofiltrazione'],
-    ['гемодиализ|гемофильтрация','без гемодиализа|без гемофильтрации|гемодиализ не проводится'],
-    ['hemodiyaliz|hemofiltrasyon','hemodiyaliz yok|hemofiltrasyon yok'],
-    ['hemodialisis|hemodialisa|hemofiltrasi','tanpa hemodialisis|tanpa hemodialisa|tanpa hemofiltrasi'],
-    ['غسيل الكلى|الترشيح الدموي','لا غسيل الكلى|بدون غسيل الكلى|لا يوجد غسيل الكلى'],
-    ['हीमोडायलिसिस|हेमोडायलिसिस','हीमोडायलिसिस नहीं|हेमोडायलिसिस नहीं'],
-    ['血液透析|血液滤过','未进行血液透析|无需血液透析|无血液透析|未进行血液滤过'],
-    ['血液透析|血液濾過','血液透析なし|血液透析を行っていない|血液濾過なし'],
-    ['혈액투석|혈액여과','혈액투석 없음|혈액투석 안 함|혈액여과 없음'],
+    ['hemodialise|dialise|dialisada|dialisado|hemofiltracao','sem hemodialise|sem dialise|sem hemofiltracao'],
+    ['hemodialyse|dialyse|dialysee|hemofiltration','sans hemodialyse|sans dialyse|sans hemofiltration'],
+    ['hamodialyse|dialyse|dialysepflichtig|hamofiltration','keine hamodialyse|keine dialyse|keine hamofiltration'],
+    ['emodialisi|dialisi|emofiltrazione','senza emodialisi|senza dialisi|senza emofiltrazione'],
+    ['гемодиализ|гемодиализе|гемодиализа|диализ|диализе|диализа|гемофильтрация','без гемодиализа|без диализа|без гемофильтрации|гемодиализ не проводится'],
+    ['hemodiyaliz|hemodiyalize|diyaliz|hemofiltrasyon','hemodiyaliz yok|diyaliz yok|hemofiltrasyon yok'],
+    ['hemodialisis|hemodialisa|hemofiltrasi|cuci darah','tanpa hemodialisis|tanpa hemodialisa|tanpa hemofiltrasi|tanpa cuci darah'],
+    ['غسيل الكلى|غسيل الكلي|غسيل كلوي|الترشيح الدموي','لا غسيل الكلى|بدون غسيل الكلى|لا يوجد غسيل الكلى'],
+    ['हीमोडायलिसिस|हेमोडायलिसिस|डायलिसिस','हीमोडायलिसिस नहीं|हेमोडायलिसिस नहीं|डायलिसिस नहीं'],
+    ['血液透析|血液滤过|透析','未进行血液透析|无需血液透析|无血液透析|未进行血液滤过|无透析|无需透析'],
+    ['血液透析|血液濾過|透析','血液透析なし|血液透析を行っていない|血液濾過なし|透析なし'],
+    ['혈액투석|혈액여과|투석','혈액투석 없음|혈액투석 안 함|혈액여과 없음|투석 없음'],
   ],
 } as const;
 const termPattern=(terms:string)=>{
@@ -89,10 +101,13 @@ const internationalPatterns=Object.fromEntries(Object.entries(internationalRisks
 function hasInternationalRisk(text:string,kind:keyof typeof internationalRisks){
   const p=internationalPatterns[kind];
   // match, rather than stateful global test, makes repeated evaluations independent.
-  return text.split(/[;\n.!]/u).some(clause=>{
-    const uncertain=/[?？]|\b(?:posible|posiblemente|quizas|possible|possibly|maybe|uncertain|suspected|possivel|talvez|peut-etre|vielleicht|forse|возможно|belki|mungkin)\b/u.test(clause);
-    const remaining=uncertain?clause:clause.replace(p.excluded,'').replace(kind==='pregnancy'?pregnancyExclusion:renalExclusion,'');
-    return (kind==='pregnancy'?pregnancyRisk:renalRisk).test(remaining)||remaining.match(p.risk)!==null;
+  return text.split(/[;\n.!。]/u).some(value=>{
+    const clause=value.trim();
+    // A fragment such as «no pregnancy» inside «no pregnancy test performed»
+    // is not an exclusion. Only a whole, unqualified local exclusion qualifies.
+    const exclusions=[...clause.matchAll(p.excluded),...clause.matchAll(kind==='pregnancy'?pregnancyExclusion:renalExclusion)];
+    if(exclusions.some(m=>m[0]===clause))return false;
+    return (kind==='pregnancy'?pregnancyRisk:renalRisk).test(clause)||clause.match(p.risk)!==null;
   });
 }
 
@@ -143,7 +158,7 @@ export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyI
     timing:'Primera dosis manual única en simulación. Sin mantenimiento programado.',
     administration:'Uso inmediato. '+diluent+' · volumen final mínimo '+volume+' mL · concentración ≤5 mg/mL. Perfusión de al menos '+time+' min y no superar 10 mg/min. Lavar la vía con SF 0,9% antes y después frente a betalactámicos. '+sncBInteractionNote,
     condition:sncBOffLabel+' Resistencia neumocócica local alta confirmada. Solo añadida a la cobertura de base. Vigilar función renal, niveles y reacción a la perfusión. · '+(s.vanPhase==='loading'?'Carga en paciente grave':'Inicial ordinaria')+
-      ' · TBW '+weight+' kg × '+mgKg+' mg/kg = '+units/1_000_000+' mg · redondeo a 250 mg'+(rounded>2000?' · aplicado tope conservador de 2.000 mg':'')+
+      ' · TBW '+weight+' kg × '+mgKg+' mg/kg = '+String(units/1_000_000).replace('.',',')+' mg · redondeo a 250 mg'+(rounded>2000?' · aplicado tope conservador de 2.000 mg':'')+
       ' · Dosis efectiva tras redondeo/tope: '+(dose/weight).toFixed(2).replace('.',',')+' mg/kg'+
       ' · ClCr '+clcr+' mL/min. '+followUp,
     sources:[product.source,'cns-infection'],
