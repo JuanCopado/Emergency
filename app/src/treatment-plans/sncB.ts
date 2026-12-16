@@ -126,7 +126,7 @@ function hasInternationalRisk(text:string,kind:keyof typeof internationalRisks){
       // A following unqualified test/retraction belongs to this review until
       // reconciled, rather than being ignored because it omits the risk noun.
       const next=clauses[i+1]??'';
-      if(/^(?:no confirmad[ao]|sin confirmar|dudos[ao]|inciert[ao]|desconocid[ao]|pendiente|not confirmed|uncertain|unclear|doubtful|unknown|pending)(?:\s+(?:aun|todavia|yet))?$/u.test(next))return true;
+      if(/^(?:no confirmad[ao]|sin confirmar|dudos[ao]|inciert[ao]|desconocid[ao]|pendiente|not confirmed|unconfirmed|uncertain|unclear|doubtful|unknown|pending)(?:\s+(?:aun|todavia|yet))?$/u.test(next))return true;
       return /\b(?:pendiente|por confirmar|no confirmad[ao]|dudos[ao]|desconocid[ao]|pending|awaiting|uncertain|probably|likely)\b/u.test(next)&&
         /\b(?:test|prueba|hcg|fur|confirm[\p{L}]*|result[\p{L}]*|iniciar|inicio)\b/u.test(next);
     }
@@ -161,7 +161,7 @@ export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyI
   if(s.vanSevereAllergy==='yes')issues.push(sncBAllergyNote);
   else if(s.vanSevereAllergy!=='no')issues.push('Confirmar ausencia de alergia grave a vancomicina.');
   if(!product)issues.push('Seleccionar expresamente una presentación.');
-  if(s.vanProduct==='78672'&&(s.vanNoAminoglycoside!==true||aminoglycoside.test(history)))
+  if(s.vanProduct==='78672'&&(s.vanNoAminoglycoside!==true||histories.some(text=>aminoglycoside.test(text))))
     issues.push('Vancomicina MIP retenida. Conciliar aminoglucósidos concomitantes (AEMPS 78672 §4.5).');
   if(!phase||!(mgKg>=phase[0]&&mgKg<=phase[1]))issues.push('Elegir ordinaria o carga y transcribir mg/kg dentro de su rango.');
   if(!diluent)issues.push('Seleccionar el diluyente de uso inmediato.');
