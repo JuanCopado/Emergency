@@ -102,7 +102,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
     .filter(([field,value])=>value!==contraindicated||choices.some(c=>'reason:'+c.id===field))
     .map(([field,value])=>[field.slice(7),String(value)]));
   const reasonCount=Object.keys(considered).length;
-  const severeAssertion=fields.vanSevereAllergy==='yes'?{vanSevereAllergy:'yes',vanAllergyHistory:String(fields.vanAllergyHistory??'')}:{};
+  const severeAssertion:Fields=fields.vanSevereAllergy==='yes'?{vanSevereAllergy:'yes',vanAllergyHistory:String(fields.vanAllergyHistory??'')}:{};
   const selection={
     trandateAirway:String(fields.trandateAirway??''),trandateCardiac:String(fields.trandateCardiac??''),
     ampBase:String(fields.ampBase??''),ampCount:String(fields.ampCount??''),ampDaily:String(fields.ampDaily??''),
