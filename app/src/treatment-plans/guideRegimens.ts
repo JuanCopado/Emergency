@@ -194,22 +194,38 @@ export function vancomycinReviewIssue(allergies:string){
   const analysis=normalizedAllergies.replace(/\p{Cf}/gu,'');
   const segments=normalizedAllergies.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().split(/\p{Cf}/u);
   const text=segments.join('');
-  // Keep possible word starts from the original while joining format controls inside names.
+  // A format control can separate words or occur inside the same name.
+  // Retain both boundaries as UTF-16 offsets for the sticky matcher.
   const starts=new Set([0]);
+  const ends=new Set<number>();
   let offset=0;
   for(const segment of segments){
-    for(const match of segment.matchAll(/[^\p{L}]/gu))starts.add(offset+match.index+match[0].length);
+    for(const match of segment.matchAll(/[^\p{L}]/gu)){
+      ends.add(offset+match.index);
+      starts.add(offset+match.index+match[0].length);
+    }
     offset+=segment.length;
+    ends.add(offset);
     starts.add(offset);
   }
   // A drug/class mention requires reconciliation, not an inferred allergy or cross-reaction.
   // Match before removing combining marks (kana and Devanagari). A suffix or adjacent
   // text need not be separated by whitespace in these histories.
   const localized=/万古霉素|萬古黴素|[糖醣]肽|替考拉宁|替考拉寧|バンコマイシン|グリコペプチド|テイコプラニン|タゴシッド|반코마이신|글리코펩타이드|테이코플라닌|वैनकोमाइसिन|वैंकोमाइसिन|वैनकोमायसिन|ग्लाइकोपेप्टाइड|टेकोप्लानिन|ванкомицин|гликопептид|тейкопланин|таргоцид|فانكوميسين|فانكومايسين|تايكوبلانين|غليكوببتيد|الببتيدات السكرية/iu;
-  const latin=/(?:vanco(?:m[yi]cin[a-z]*)?|vankomisin[a-z]*|vankomycin|vancocin[a-z]*|(?:lipo)?gl(?:uco|ico|yco|iko|yko)pepti[dt][a-z]*|tei[ck]oplanin[a-z]*|targocid[a-z]*|(?:dalba|orita|tela)vancina?)(?!\p{L})/uy;
+  // Only the existing stems accept free Latin suffixes. Keep exact names bounded.
+  const latin=/(?<stem>vanco(?:m[yi])?cin|vankomisin|(?:lipo)?gl(?:uco|ico|yco|iko|yko)pepti[dt]|tei[ck]oplanin|targocid)|(?<vancin>(?:dalba|orita|tela)vancin)|vankomycin|vanco/uy;
   if(localized.test(analysis)||Array.from(starts).some(start=>{
     latin.lastIndex=start;
-    return latin.test(text);
+    const match=latin.exec(text);
+    if(!match)return false;
+    let end=latin.lastIndex;
+    if(ends.has(end))return true;
+    if(match.groups?.vancin)return text[end]==='a'&&ends.has(end+1);
+    if(!match.groups?.stem)return false;
+    while(/[a-z]/u.test(text.charAt(end))){
+      if(ends.has(++end))return true;
+    }
+    return false;
   }))
     return 'Conciliar el antecedente de glucopéptidos antes de considerar vancomicina.';
   if(!text.trim()||text.split(/[\n;]/u).some(isAllergyStatusUncertainty))

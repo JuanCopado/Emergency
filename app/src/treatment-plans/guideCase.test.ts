@@ -469,6 +469,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   });
   const histories=[
     // F-VAN-03e: Cf separators must retain drug-name boundaries.
+    'Vankomycin\u200banafilaxia','dalbavancina\u00adgrave','x\u200dori\u200btavancina\u2060grave','telavancina\ufeffalergia',
     'alergia\u200bvancomycin','Penicilina\u00advancomicina','x\u200dteicoplanina','alergia\u200bvan\u200bcomycin',
     // F-VAN-03d: format controls inside Latin names must not remove a review signal.
     'van\u200bcomycin','van\u00adcomycin','glico\u00adpéptidos','teico\u200bplanina','Targo\u00adcid',
@@ -497,13 +498,16 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   ];
   it.each(['Látex','Lípidos','Sin alergias conocidas','vancouver','Penicilina','Glucosa','Atópico','2026 ١٢٣ १२३','🧪','- Alergias: ninguna conocida',
     'Alergia a β-lactámicos','β-lactámicos','AINE 10 µg','AINE 10 μg','Alergia α-gal','Látex, γ','AINE 10 μg/kg',
-    'βlactámicos','AINE 10 μL','AINE 10 μmol/L','AINE 10 µg/mL','Penicilina\u00ad','Lá\u200btex'])('SNC/G4 · no atribuir señal de glucopéptidos a %s',history=>{
+    'βlactámicos','AINE 10 μL','AINE 10 μmol/L','AINE 10 µg/mL','Penicilina\u00ad','Lá\u200btex','avancomycin','Vankomycinx','dalbavancinax'])('SNC/G4 · no atribuir señal de glucopéptidos a %s',history=>{
     expect(vancomycinReviewIssue(history)).toBe('');
   });
   it('SNC/G4 · controles Cf conservan fronteras entre una palabra y un nombre',()=>{
-    for(const name of ['vancomycin','vancomicina','glicopéptidos','teicoplanina','Targocid']){
+    for(const name of ['vancomycin','vancomicina','glicopéptidos','teicoplanina','Targocid',
+      'vanco','Vancocin','Vankomycin','dalbavancin','dalbavancina','oritavancina','telavancina']){
       for(const control of ['\u00ad','\u200b','\u200c','\u200d','\u200e','\u202e','\u2060','\ufeff']){
         expect(vancomycinReviewIssue('alergia'+control+name)).toContain('antecedente de glucopéptidos');
+        expect(vancomycinReviewIssue(name+control+'alergia')).toContain('antecedente de glucopéptidos');
+        expect(vancomycinReviewIssue('x'+control+name.slice(0,2)+control+name.slice(2)+control+'grave')).toContain('antecedente de glucopéptidos');
         expect(vancomycinReviewIssue('alergia'+control+name.slice(0,2)+control+name.slice(2))).toContain('antecedente de glucopéptidos');
       }
     }
