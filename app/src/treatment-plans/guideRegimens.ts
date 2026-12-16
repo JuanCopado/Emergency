@@ -1,6 +1,7 @@
 import {isAllergyStatusUncertainty,isStrictGeneralAllergyNegation} from '../clinical-note/allergyStatus';
 import {classesOf} from '../clinical-note/integration/drugClasses';
 import {products} from './guideProductData';
+import {mixedBoundaryTerms} from './sncB';
 import {guideChoices,type Choice,type Selection} from './guideInterventions';
 import type {EpisodePlanFacts} from './episodePlanFacts';
 import type {Sample} from './guidePotassium';
@@ -253,6 +254,16 @@ export function vancomycinReviewIssue(allergies:string){
 
 // Review signal only. A written brand, abbreviation or stem is not proof of cross-reactivity.
 export function needsBetaLactamReview(literal:string){
+  // Preserve the original detector. A mark can also divide two words or
+  // interrupt a single name, including inside a second allergy record.
+  if(betaLactamSignal(literal))return true;
+  const hidden=/[\p{Cf}\p{Default_Ignorable_Code_Point}]/gu;
+  if(!hidden.test(literal))return false;
+  if(betaLactamSignal(literal.replace(hidden,''))||betaLactamSignal(literal.replace(hidden,' ')))return true;
+  const terms=mixedBoundaryTerms(literal);
+  return terms===null||terms.some(betaLactamSignal);
+}
+function betaLactamSignal(literal:string){
   const text=literal.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
   if(/(?:^|[^\p{L}])(?:beta|β)[\s\p{Pd}]*lact/u.test(text))return true;
   // Preserve PNC as a single review signal even when the initials are separated.

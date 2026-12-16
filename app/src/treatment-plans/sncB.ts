@@ -54,8 +54,9 @@ export function sncBAllergyHistoryKey(history:string,allergyIssue:string){
 
 const phaseRanges = {ordinary:[15,20], loading:[25,30]} as const;
 const number = (s?:string) => s && /^\d{1,3}(?:[.,]\d{1,3})?$/u.test(s) ? Number(s.replace(',','.')) : NaN;
-const aminoglycoside = /\b(?:iv)?(?:amino(?:glu|gli|gly)cosid|ami[ck]acin|gentam[yi]cin|tobram[yi]cin|neom[yi]cin|e?streptom[yi]cin|kanam[yi]cin|plazomicin|netilmicin|paromom[yi]cin|arbekacin|sisomicin)/iu;
+const aminoglycoside = /\b(?:iv|ev|im|inh)?(?:amino(?:glu|gli|gly)cosid|ami[ck]acin|gentam[yi][cs]in|tobram[yi]cin|neom[yi]cin|e?streptom[yi]cin|kanam[yi]cin|plazomicin|netilmicin|paromom[yi]cin|arbekacin|sisomicin)/iu;
 const plain=(value:string)=>value.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu,'').toLowerCase();
+const gentamicinNames=['гентамицин','庆大霉素','ゲンタマイシン','جنتاميسين','जेंटामाइसिन','겐타마이신'].map(plain);
 // Explicit textual exclusions only; «no se descarta» must retain the risk term.
 const pregnancyExclusion=/\b(?:no (?:gestante|embarazada|gravida|embarazo|gestacion)|sin (?:embarazo|gestacion)|embarazo descartado|gestacion descartada|not pregnant|no pregnancy|pregnancy (?:excluded|ruled out)|sem gravidez|nao gravida)\b/gu;
 const pregnancyRisk=/\b(?:embarazada|gestante|primigesta|multigesta|gestacion|embarazo|pregnant|pregnancy|gestation|gravida|gravidez|gestacao)\b/u;
@@ -108,9 +109,11 @@ const internationalPatterns=Object.fromEntries(Object.entries(internationalRisks
 ])) as Record<keyof typeof internationalRisks,{risk:RegExp;excluded:RegExp}>;
 // Recognized roots retain inflections/compounds instead of enumerating word forms.
 // A signal requires reconciliation; it does not diagnose pregnancy or TRR.
-const pregnancyForms=new RegExp('(?<![\\p{L}\\p{N}])(?:embaraz|encint|gesta(?:nt|ci|ti)|pregnan|gravid|schwanger|incint|enceint|беремен|hamile|gebe|ke?hamil)[\\p{L}]*|(?<![\\p{L}\\p{N}])(?:و|ف|ب|ل|ك|ال)*حامل[\\p{L}]*|(?<!避)孕|(?<=避)孕(?![药藥])|'+plain('गर्भ')+'(?![\\p{L}])','u');
+const pregnancyForms=new RegExp('(?<![\\p{L}\\p{N}])(?:embaraz|encint|gesta(?:nt|ci|ti)|pregnan|gravid|schwanger|incint|enceint|беремен|hamile|gebe|ke?hamil)[\\p{L}]*|(?<![\\p{L}\\p{N}])(?:و|ف|ب|ل|ك|ال)*حامل[\\p{L}]*|(?<!避)孕|(?<=避)孕(?![药藥套])|'+plain('गर्भ')+'(?![\\p{L}])','u');
 const renalForms=/(?<![\p{L}\p{N}])(?:(?:ha?emo|emo)?dial(?:[iy]s|iz)[\p{L}]*|(?:hemo)?diyal[\p{L}]*|(?:гемо)?диализ[\p{L}]*|nierenersatz[\p{L}]*|trs|tsfr|sled|dialitic[oa]s?|pd|eer|зпт)(?![\p{L}\p{N}])|血液浄化|ultrafiltracion\s+continua|epuration\s+extra[- ]?renale|terapia sostitutiva renale|заместительн[\p{L}]*\s+почечн[\p{L}]*\s+терап[\p{L}]*|(?:ال)?غسيل\s+(?:ال)?كل(?:ى|ي|وي)/u;
 function unresolvedQualifier(text:string){
+  // An explicit pending antibiotic start does not qualify an adjacent exclusion.
+  if(/^pendiente de iniciar (?:el )?antibioticos?$/u.test(text))return false;
   if(/^(?:no confirmad[ao]|sin confirmar|por confirmar|pendiente de confirmar|dudos[ao]|inciert[ao]|desconocid[ao]|pendiente|not confirmed|unconfirmed|uncertain|unclear|doubtful|unknown|pending)(?:\s+(?:aun|todavia|yet))?[?!]*$/u.test(text))return true;
   return /\b(?:pendiente|por confirmar|no confirmad[ao]|dudos[ao]|desconocid[ao]|pending|awaiting|uncertain|probably|likely|en curso|a la espera)\b/u.test(text)&&
     /\b(?:test|prueba|hcg|fur|analitica|confirm[\p{L}]*|result[\p{L}]*|iniciar|inicio)\b/u.test(text);
@@ -129,7 +132,7 @@ function hasInternationalRisk(text:string,kind:keyof typeof internationalRisks){
     /\b(?:hcg|fur)\b/u.test(clause)&&/\b(?:pendiente|desconocid[ao]|por confirmar|pending|awaiting|unknown)\b/u.test(clause)))return true;
   return clauses.some((clause,i)=>{
     // Exclude only the qualified non-renal abbreviation; retain any later PD.
-    if(kind==='renal')clause=clause.replace(/\bpd\s*\(parkinson\)|\bparkinson\s*\(pd\)/gu,' ');
+    if(kind==='renal')clause=clause.replace(/\bpd(?:\s*\(parkinson\)|\s+por parkinson\b)|\bparkinson\s*\(pd\)/gu,' ');
     if(excluded(clause))return unresolvedQualifier(clauses[i-1]??'')||unresolvedQualifier(clauses[i+1]??'');
     if(kind==='pregnancy'){
       // A result or timeline requires reconciliation, never a pregnancy inference.
@@ -145,9 +148,9 @@ function hasInternationalRisk(text:string,kind:keyof typeof internationalRisks){
 // A format mark can separate words and another can interrupt the same drug
 // or risk term. Check possible starts without generating all 2^n spellings.
 // Keep the original whole-history views for exclusions and multiword terms.
-function mixedBoundaryTerms(literal:string){
+export function mixedBoundaryTerms(literal:string){
   const terms=new Set<string>();
-  const hidden=/[\p{Cf}\u034f\ufe00-\ufe0f]+/gu;
+  const hidden=/[\p{Cf}\p{Default_Ignorable_Code_Point}]+/gu;
   for(const [token] of literal.matchAll(/[\p{L}\p{M}\p{N}\p{Cf}]+/gu)){
     const parts=token.split(hidden).filter(Boolean);
     if(parts.length<3)continue;
@@ -173,10 +176,16 @@ export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyI
   if(episode.blocking||episode.conflicts.length||episode.needsReview.length)
     issues.push('Resolver discrepancias de la historia antes de calcular la primera dosis.');
   const literal=[episode.meds,episode.caseText,...(episode.reviewLiterals??[]).map(x=>x.text)].join('\n');
-  const history=plain(literal);
+  // Restore only a complete, explicit negation. Keep its clause and neighbours
+  // in all views so a qualifier or a second assertion still triggers review.
+  const view=literal.replace(/[^;\n.。]+/gu,clause=>{
+    const normalized=plain(clause.replace(/^(\s*no)[\p{Cf}\p{Default_Ignorable_Code_Point}]+/iu,'$1 ')).trim();
+    return normalized==='no embarazada'?normalized:clause;
+  });
+  const history=plain(view.replace(/\p{Default_Ignorable_Code_Point}/gu,''));
   // Preserve both split words and control-delimited boundaries, without changing the history.
-  const boundaryHistory=plain(literal.replace(/\p{Cf}|(?=\p{M})\p{Default_Ignorable_Code_Point}/gu,' '));
-  const terms=mixedBoundaryTerms(literal);
+  const boundaryHistory=plain(view.replace(/[\p{Cf}\p{Default_Ignorable_Code_Point}]/gu,' '));
+  const terms=mixedBoundaryTerms(view);
   if(!terms)return {issues:['Conciliar el texto con múltiples separadores invisibles antes de revisar la primera dosis.']};
   const histories=[history,boundaryHistory,...terms];
   const product=Object.hasOwn(sncBProducts,s.vanProduct??'')?sncBProducts[s.vanProduct as keyof typeof sncBProducts]:undefined;
@@ -194,7 +203,7 @@ export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyI
   if(s.vanSevereAllergy==='yes')issues.push(sncBAllergyNote);
   else if(s.vanSevereAllergy!=='no')issues.push('Confirmar ausencia de alergia grave a vancomicina.');
   if(!product)issues.push('Seleccionar expresamente una presentación.');
-  if(s.vanProduct==='78672'&&(s.vanNoAminoglycoside!==true||histories.some(text=>aminoglycoside.test(text))))
+  if(s.vanProduct==='78672'&&(s.vanNoAminoglycoside!==true||histories.some(text=>aminoglycoside.test(text)||gentamicinNames.some(name=>text.includes(name)))))
     issues.push('Vancomicina MIP retenida. Conciliar aminoglucósidos concomitantes (AEMPS 78672 §4.5).');
   if(!phase||!(mgKg>=phase[0]&&mgKg<=phase[1]))issues.push('Elegir ordinaria o carga y transcribir mg/kg dentro de su rango.');
   if(!diluent)issues.push('Seleccionar el diluyente de uso inmediato.');

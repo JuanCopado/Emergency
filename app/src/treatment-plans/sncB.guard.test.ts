@@ -1,4 +1,5 @@
 import {expect,it} from 'vitest';
+import {needsBetaLactamReview} from './guideRegimens';
 import {buildGuideCase,guideBranches} from './guideCase';
 import type {EpisodePlanFacts} from './episodePlanFacts';
 
@@ -23,6 +24,8 @@ for(const branch of branches){
     expect(p.lines).toHaveLength(2);
   });
   it.each([
+    'Gentamicin','Gentamicine','Gentamisin','جنتاميسين','जेंटामाइसिन','겐타마이신',
+    'EVgentamicina','IMgentamicina','INHtobramicina','гентамицин','庆大霉素','ゲンタマイシン',
     'Gentamicina','IV\u200bGentamicina','IV\u2060Gentamicina','IV\u00adGentamicina',
     'Genta\u200bmicina','Tobra\u200bmicina','Amika\u200bcina','IVgentamicina','Gentamicin 5 mg/kg','Sin aminoglucósidos',
   ])('Concomitancia '+branch+' %s',meds=>{
@@ -58,3 +61,38 @@ for(const branch of branches){
     expect(p.missing.length).toBeGreaterThan(0);
   });
 }
+
+for(const branch of branches){
+  it.each(['Paciente embara\u3164zada','PD por Parkinson. On PD','避孕套。怀孕',
+    'No\u200bembara\u200bzada. HCG positiva','No\u200bembara\u200bzada. Pendiente de confirmar',
+  ])('v57 · retención '+branch+' %s',text=>{
+    const p=plan(branch,text);
+    expect(p.lines).toHaveLength(1);
+    expect(p.missing.length).toBeGreaterThan(0);
+  });
+  it.each(['避孕套','PD por Parkinson','Pendiente de iniciar antibiótico. No embarazada',
+    'No\u200bembara\u200bzada',
+  ])('v57 · control '+branch+' %s',text=>{
+    const p=plan(branch,text);
+    expect(p.lines).toHaveLength(2);
+    expect(p.missing).toHaveLength(0);
+  });
+}
+
+for(const branch of branches){
+  it.each(['ce\u200bftriaxona','ce\u2060ftriaxona','peni\u200bcilina','peni\u00adcilina',
+    'amoxi\ufeffcilina','PN\u200bC','ce\u3164ftriaxona','a\u200bpeni\u200bcilina',
+  ])('v57 · guarda betalactámica '+branch+' %s',drug=>{
+    const allergies='Anafilaxia a vancomicina. Alergia a '+drug;
+    const b=guideBranches('cns-infection').find(b=>b.id===branch)!;
+    const p=buildGuideCase('cns-infection',branch,Object.fromEntries(b.checks.map(c=>[c,'yes'])),
+      {...episode,allergies},undefined,{regimen:'normon-meningitis',reviewedRegimen:'normon-meningitis',
+        vanSevereAllergy:'yes',vanAllergyHistory:allergies});
+    expect(p.lines).toHaveLength(0);
+    expect(p.missing.join(' ')).toContain('betalactámicos');
+    expect(needsBetaLactamReview('Anafilaxia a '+drug)).toBe(true);
+  });
+}
+it.each(['Látex','Cefalea','Ambu\u200blatorio','Cefalea. Alergia a látex'])('v57 · sin señal betalactámica %s',text=>{
+  expect(needsBetaLactamReview(text)).toBe(false);
+});
