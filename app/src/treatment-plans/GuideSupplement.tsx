@@ -17,6 +17,8 @@ import { ProtocolSteps } from '../clinical-guides/PotassiumCheckPanel';
 import copy from '../clinical-guides/potassiumCheckCopy.json';
 import { getProcedureSheet } from '../clinical-guides/procedureSheets';
 import type { GuideKey } from './guideReference';
+import titles from '../clinical-guides/titles.json';
+import assessmentLinks from '../clinical-guides/assessmentLinks.json';
 
 const procedures: Partial<Record<GuideKey, string[]>> = {
   'cns-infection': ['PROC-NEURO-001'],
@@ -40,6 +42,43 @@ function Technique({code}: {code:string}) {
     <p className="text-sm">{source_path}</p>
     <Link className="no-print underline" to={'/procedures/'+code}>Abrir ficha técnica</Link>
   </article>;
+}
+
+// Derivation to the cause guides named by the canonical module. Navigation only: nothing here selects a treatment.
+const shockRoutes: Partial<Record<GuideKey, [id: string, note: string][]>> = {
+  'undifferentiated-shock': [
+    ['sepsis-shock', 'Infección plausible. Fisiología séptica.'],
+    ['cardiogenic-shock', 'Fallo primario de bomba o congestión.'],
+    ['trauma-major-hemorrhage', 'Hemorragia traumática. Hemoderivados y control del foco.'],
+    ['anaphylaxis', 'Reacción alérgica.'],
+    ['pulmonary-embolism', 'Causa obstructiva.'],
+    ['cardiac-tamponade-pericardial-emergency', 'Causa obstructiva.'],
+    ['tension-pneumothorax', 'Causa obstructiva.'],
+    ['adrenal-crisis', 'Sospecha endocrina.'],
+    ['obstetric-emergencies', 'Gestación o puerperio.'],
+    ['pediatric-shock', 'Niños. Esta guía es de adultos.'],
+  ],
+  'cardiogenic-shock': [
+    ['acute-coronary-syndrome', 'Reperfusión del infarto agudo.'],
+    ['adult-arrhythmias', 'Arritmia inestable.'],
+    ['pulmonary-embolism', 'Causa obstructiva. Se trata de otro modo.'],
+    ['cardiac-tamponade-pericardial-emergency', 'Causa obstructiva. Se trata de otro modo.'],
+    ['tension-pneumothorax', 'Causa obstructiva. Se trata de otro modo.'],
+    ['vasoactive-inotrope-infusions', 'Posición, preparación y aritmética de las perfusiones. Ejemplos en borrador.'],
+  ],
+};
+
+function ShockRouting({ id }: { id: GuideKey }) {
+  const rows = shockRoutes[id];
+  if (!rows) return null;
+  const scai = id === 'cardiogenic-shock' ? assessmentLinks['cardiogenic-shock'][0] : undefined;
+  return <aside className="border-s-4 border-warn ps-2" data-guide-derivation={id}>
+    <strong>Derivación a la causa · solo consulta, sin selección de tratamiento</strong>
+    <ul className="list-disc ps-5">{rows.map(([target, note]) => <li key={target}>
+      <Link className="underline" to={'/guides/' + target}>{titles[target as keyof typeof titles]?.[0] ?? target}</Link> · {note}
+    </li>)}</ul>
+    {scai && <a className="underline" href={scai.url} target="_blank" rel="noreferrer">{scai.es}</a>}
+  </aside>;
 }
 
 /** Spanish reference and A4 share these blocks. They never become episode actions. */
@@ -87,6 +126,7 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
       {cite('83ac2b975f48e9')}
     </aside>}
     <p className="border-s-4 border-warn ps-2">Límites de la propuesta · {pendingScope[id]}</p>
+    <ShockRouting id={id}/>
     {id==='potassium-emergencies'&&<p className="border-s-4 border-warn ps-2">Distinguir periparada con pulso de RCP. El apéndice 4A de UKKA diferencia la administración de cloruro durante RCP de la pauta de periparada. La propuesta no aplica la velocidad de periparada a la parada. Consultar el protocolo específico de reanimación.</p>}
     {id==='cns-infection'&&<aside className="border-s-4 border-warn ps-2" data-cns-comparison>
       <strong>Contraste de fuentes · solo consulta, sin transferencia al episodio</strong>

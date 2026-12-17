@@ -5,7 +5,7 @@ import {guideKeys,guideReference} from './guideReference';
 import {planDocumentText} from './planDocument';
 import {guideAlternatives} from './guideCase';
 import {getProcedureSheet} from '../clinical-guides/procedureSheets';
-import {translationCatalogReady} from '../clinical-guides/guideLanguage';
+import {translationCatalog,translationCatalogReady} from '../clinical-guides/guideLanguage';
 import GuidePlans from './GuidePlans';
 import i18n from '../i18n';
 import titles from '../clinical-guides/titles.json';
@@ -134,7 +134,7 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
         expect(branch).toHaveTextContent(text);
     }
     expect(ref).not.toHaveTextContent('Fuente pendiente de verificación');
-    expect(screen.getByTestId('guide-locale-treatment')).toHaveAttribute('data-reason','draft');
+    expect(screen.getByTestId('guide-locale-treatment')).toHaveAttribute('data-reason',translationCatalog[id]?'draft':'no_translation');
     if(id==='potassium-emergencies')expect(ref.querySelectorAll('[data-step]')).toHaveLength(12);
     if(id==='cns-infection'){
       expect(ref.querySelector('[data-focus="cns"]')).toHaveTextContent('Ceftriaxona');
@@ -174,7 +174,7 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     await i18n.changeLanguage('es');
     const view=(version:number)=><MemoryRouter><GuidePlans key={version} episode={{...clear,blocking:true}}/></MemoryRouter>;
     const {rerender}=render(view(1));
-    expect(guideKeys).toHaveLength(6);
+    expect(guideKeys).toHaveLength(8);
     const print=vi.spyOn(window,'print').mockImplementation(()=>{});
     for(const id of guideKeys){
       fireEvent.click(screen.getByRole('button',{name:titles[id][0]!}));
@@ -186,6 +186,8 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
       expect(screen.getByText(/Hay datos pendientes o contradictorios/)).toBeVisible();
       expect(document.querySelector('[data-plan-document="PLAN_INDIVIDUAL"]')).toBeNull();
     }
+    // The print check below targets this guide, no longer the last key of the registry.
+    fireEvent.click(screen.getByRole('button',{name:titles['tension-pneumothorax'][0]!}));
     fireEvent.click(screen.getByRole('button',{name:'Imprimir / guardar PDF (A4)'}));
     await waitFor(()=>expect(print).toHaveBeenCalledOnce());
     expect(document.querySelector('[data-print-document]')).toHaveTextContent(paths['tension-pneumothorax'].es[1]!);

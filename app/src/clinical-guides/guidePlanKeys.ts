@@ -6,6 +6,8 @@ export const guideKeys = [
   'upper-gi-bleeding',
   'cardiac-tamponade-pericardial-emergency',
   'tension-pneumothorax',
+  'undifferentiated-shock',
+  'cardiogenic-shock',
 ] as const;
 
 export type GuideKey = typeof guideKeys[number];

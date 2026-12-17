@@ -78,7 +78,7 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
     }
   });
   it('cubre las seis guías con identificadores únicos y sin rama predeterminada',()=>{
-    expect(options).toHaveLength(15);
+    expect(options).toHaveLength(25);
     for(const key of guideKeys){
       const list=guideBranches(key);
       expect(list.length).toBeGreaterThan(1);

@@ -40,7 +40,9 @@
       "cns-infection": "Central nervous system infection",
       "upper-gi-bleeding": "Upper gastrointestinal bleeding",
       "cardiac-tamponade-pericardial-emergency": "Cardiac tamponade and pericardial emergencies",
-      "tension-pneumothorax": "Tension pneumothorax"
+      "tension-pneumothorax": "Tension pneumothorax",
+      "undifferentiated-shock": "Undifferentiated shock",
+      "cardiogenic-shock": "Cardiogenic shock"
     },
     "back": "Back to conditions",
     "openEs": "Open Spanish reference and simulation",
@@ -61,7 +63,9 @@
       "cns-infection": "Infection du système nerveux central",
       "upper-gi-bleeding": "Hémorragie digestive haute",
       "cardiac-tamponade-pericardial-emergency": "Tamponnade cardiaque et urgences péricardiques",
-      "tension-pneumothorax": "Pneumothorax sous tension"
+      "tension-pneumothorax": "Pneumothorax sous tension",
+      "undifferentiated-shock": "Choc indifférencié",
+      "cardiogenic-shock": "Choc cardiogénique"
     },
     "back": "Retour aux pathologies",
     "openEs": "Ouvrir la référence et la simulation en espagnol",
@@ -82,7 +86,9 @@
       "cns-infection": "Infektion des zentralen Nervensystems",
       "upper-gi-bleeding": "Obere gastrointestinale Blutung",
       "cardiac-tamponade-pericardial-emergency": "Herztamponade und perikardiale Notfälle",
-      "tension-pneumothorax": "Spannungspneumothorax"
+      "tension-pneumothorax": "Spannungspneumothorax",
+      "undifferentiated-shock": "Undifferenzierter Schock",
+      "cardiogenic-shock": "Kardiogener Schock"
     },
     "back": "Zurück zu den Krankheitsbildern",
     "openEs": "Referenz und Simulation auf Spanisch öffnen",
@@ -103,7 +109,9 @@
       "cns-infection": "Infezione del sistema nervoso centrale",
       "upper-gi-bleeding": "Emorragia digestiva alta",
       "cardiac-tamponade-pericardial-emergency": "Tamponamento cardiaco ed emergenze pericardiche",
-      "tension-pneumothorax": "Pneumotorace iperteso"
+      "tension-pneumothorax": "Pneumotorace iperteso",
+      "undifferentiated-shock": "Shock indifferenziato",
+      "cardiogenic-shock": "Shock cardiogeno"
     },
     "back": "Torna alle patologie",
     "openEs": "Apri il riferimento e la simulazione in spagnolo",
@@ -124,7 +132,9 @@
       "cns-infection": "Инфекция центральной нервной системы",
       "upper-gi-bleeding": "Кровотечение из верхних отделов ЖКТ",
       "cardiac-tamponade-pericardial-emergency": "Тампонада сердца и неотложные заболевания перикарда",
-      "tension-pneumothorax": "Напряжённый пневмоторакс"
+      "tension-pneumothorax": "Напряжённый пневмоторакс",
+      "undifferentiated-shock": "Недифференцированный шок",
+      "cardiogenic-shock": "Кардиогенный шок"
     },
     "back": "К списку заболеваний",
     "openEs": "Открыть справку и симуляцию на испанском языке",
@@ -145,7 +155,9 @@
       "cns-infection": "中枢神经系统感染",
       "upper-gi-bleeding": "上消化道出血",
       "cardiac-tamponade-pericardial-emergency": "心脏压塞与心包急症",
-      "tension-pneumothorax": "张力性气胸"
+      "tension-pneumothorax": "张力性气胸",
+      "undifferentiated-shock": "未分化休克",
+      "cardiogenic-shock": "心源性休克"
     },
     "back": "返回疾病列表",
     "openEs": "打开西班牙语参考资料和模拟",
@@ -166,7 +178,9 @@
       "cns-infection": "中枢神経系感染症",
       "upper-gi-bleeding": "上部消化管出血",
       "cardiac-tamponade-pericardial-emergency": "心タンポナーデと心膜救急疾患",
-      "tension-pneumothorax": "緊張性気胸"
+      "tension-pneumothorax": "緊張性気胸",
+      "undifferentiated-shock": "原因不明のショック",
+      "cardiogenic-shock": "心原性ショック"
     },
     "back": "疾患一覧に戻る",
     "openEs": "スペイン語の参考資料とシミュレーションを開く",
@@ -187,7 +201,9 @@
       "cns-infection": "중추신경계 감염",
       "upper-gi-bleeding": "상부 위장관 출혈",
       "cardiac-tamponade-pericardial-emergency": "심장압전 및 심낭 응급상황",
-      "tension-pneumothorax": "긴장성 기흉"
+      "tension-pneumothorax": "긴장성 기흉",
+      "undifferentiated-shock": "감별되지 않은 쇼크",
+      "cardiogenic-shock": "심인성 쇼크"
     },
     "back": "질환 목록으로 돌아가기",
     "openEs": "스페인어 참고 자료 및 시뮬레이션 열기",
@@ -208,7 +224,9 @@
       "cns-infection": "केंद्रीय तंत्रिका तंत्र का संक्रमण",
       "upper-gi-bleeding": "ऊपरी जठरांत्रीय रक्तस्राव",
       "cardiac-tamponade-pericardial-emergency": "कार्डियक टैम्पोनाड और पेरिकार्डियल आपात स्थितियाँ",
-      "tension-pneumothorax": "टेंशन न्यूमोथोरैक्स"
+      "tension-pneumothorax": "टेंशन न्यूमोथोरैक्स",
+      "undifferentiated-shock": "अविभेदित शॉक",
+      "cardiogenic-shock": "कार्डियोजेनिक शॉक"
     },
     "back": "रोग सूची पर लौटें",
     "openEs": "स्पेनी संदर्भ और सिमुलेशन खोलें",
@@ -229,7 +247,9 @@
       "cns-infection": "Merkezi sinir sistemi enfeksiyonu",
       "upper-gi-bleeding": "Üst gastrointestinal kanama",
       "cardiac-tamponade-pericardial-emergency": "Kardiyak tamponad ve perikardiyal aciller",
-      "tension-pneumothorax": "Tansiyon pnömotoraks"
+      "tension-pneumothorax": "Tansiyon pnömotoraks",
+      "undifferentiated-shock": "Ayrımı yapılmamış şok",
+      "cardiogenic-shock": "Kardiyojenik şok"
     },
     "back": "Hastalıklara dön",
     "openEs": "İspanyolca kaynağı ve simülasyonu aç",
@@ -250,7 +270,9 @@
       "cns-infection": "Infeksi sistem saraf pusat",
       "upper-gi-bleeding": "Perdarahan saluran cerna bagian atas",
       "cardiac-tamponade-pericardial-emergency": "Tamponade jantung dan kedaruratan perikardium",
-      "tension-pneumothorax": "Pneumotoraks tensi"
+      "tension-pneumothorax": "Pneumotoraks tensi",
+      "undifferentiated-shock": "Syok tak terdiferensiasi",
+      "cardiogenic-shock": "Syok kardiogenik"
     },
     "back": "Kembali ke daftar penyakit",
     "openEs": "Buka referensi dan simulasi berbahasa Spanyol",
@@ -271,7 +293,9 @@
       "cns-infection": "عدوى الجهاز العصبي المركزي",
       "upper-gi-bleeding": "نزيف الجهاز الهضمي العلوي",
       "cardiac-tamponade-pericardial-emergency": "اندحاس القلب وطوارئ التامور",
-      "tension-pneumothorax": "استرواح الصدر الضاغط"
+      "tension-pneumothorax": "استرواح الصدر الضاغط",
+      "undifferentiated-shock": "صدمة غير متمايزة",
+      "cardiogenic-shock": "صدمة قلبية المنشأ"
     },
     "back": "العودة إلى قائمة الأمراض",
     "openEs": "فتح المرجع والمحاكاة بالإسبانية",
