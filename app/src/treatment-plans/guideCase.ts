@@ -367,7 +367,7 @@ export const pendingScope:Record<GuideKey,string>={
   'cardiac-tamponade-pericardial-emergency':'La propuesta no valida la técnica, el volumen de drenaje ni el soporte definitivo.',
   'tension-pneumothorax':'Técnica y material previstos sujetos a comprobación. No acredita descompresión ni drenaje realizados.',
   'undifferentiated-shock':'Clasificación de fenotipo y derivación a la guía de la causa. Sin líquido, vasopresor ni tratamiento de sepsis o cardiogénico seleccionados de forma automática. Sin pautas de hemoderivados ni de perfusión. No acredita reanimación realizada.',
-  'cardiogenic-shock':'Sin pauta individual de vasopresor ni de inotrópico. Los ejemplos de preparación y velocidad del canon son un borrador sin revisión clínica, con preparaciones sin contrato de bomba habilitado, y quedan sujetos a producto y protocolo local. Consultar el módulo y la calculadora de perfusiones. No usar adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja. No acredita reperfusión ni soporte realizados.',
+  'cardiogenic-shock':'Sin pauta individual de vasopresor ni de inotrópico. La preparación, la concentración y la velocidad de bomba viven solo en el módulo vasoactive-inotrope-infusions y en la calculadora de perfusiones, sujetas a producto y protocolo local. Consultar el módulo y la calculadora de perfusiones. No usar adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja. No acredita reperfusión ni soporte realizados.',
 };
 
 // Detect explicit conflicts only. Free text cannot establish anatomical suitability.

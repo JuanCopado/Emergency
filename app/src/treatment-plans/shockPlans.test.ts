@@ -69,6 +69,37 @@ describe('IMP-12 2A · registro y algoritmo consultable sin formulario',()=>{
   });
 });
 
+describe('IMP-12 2A · D1 · cardiogénico · fuentes ESC 2026 y SCAI 2022 sin protocolo de dispositivo',()=>{
+  const text=()=>planDocumentText(guideReference('cardiogenic-shock'));
+  it('cita la tabla de recomendaciones 10 de la ESC 2026 con clase y nivel solo como referencia de derivación',()=>{
+    for(const term of ['ESC 2026','tabla de recomendaciones 10','clase I, nivel C','clase IIa, nivel B1','clase III, nivel B1','clase IIa, nivel C',
+      'solo para derivar a un equipo o centro de shock','sin criterios operativos ni elección de dispositivo','actualización de consenso de 2022'])expect(text()).toContain(term);
+  });
+  it('no convierte la clase IIa en indicación ni la clase III en prohibición absoluta, ni elige ECMO',()=>{
+    expect(text()).toContain('No convertir la clase IIa en indicación ni la clase III en prohibición absoluta');
+    expect(text()).toContain('Sin recomendación favorable específica para la ECMO venoarterial');
+    expect(text()).toContain('soporte circulatorio mecánico temporal de forma refleja');
+  });
+  it('clases y niveles no se confunden con cifras de dosis, volumen o velocidad',()=>{
+    expect(text()).not.toMatch(DOSE_FIGURE);
+    expect(text()).not.toMatch(NUMERIC_ORDER);
+    for(const token of ['IIa','III','B1'])expect(DOSE_FIGURE.test(token)).toBe(false);
+  });
+  it('el alcance parcial ya no habla de ejemplos de preparación del canon: preparación y velocidad viven en el módulo de perfusiones y la calculadora',()=>{
+    const scope=pendingScope['cardiogenic-shock'];
+    expect(scope).not.toContain('ejemplos de preparación y velocidad del canon');
+    expect(scope).not.toContain('borrador');
+    expect(scope).toContain('vasoactive-inotrope-infusions');
+    expect(scope).toMatch(/calculadora de perfusiones/);
+    expect(scope).toMatch(/No acredita/);
+    expect(scope).toContain('soporte circulatorio mecánico temporal de forma refleja');
+    expect(scope).not.toMatch(DOSE_FIGURE);
+  });
+  it('el indiferenciado no cambia de contenido clínico por D4',()=>{
+    expect(planDocumentText(guideReference('undifferentiated-shock'))).not.toMatch(/ESICM|ESC 2026/);
+  });
+});
+
 describe('IMP-12 2A · shock indiferenciado · fenotipo, derivación y fluidos',()=>{
   it.each(UNDIFFERENTIATED)('%s · cada rama avisa de no iniciar a ciegas sepsis ni tratamiento cardiogénico y conserva la derivación',branch=>{
     const text=alternativesText('undifferentiated-shock',branch);
@@ -183,8 +214,8 @@ describe('IMP-12 2A · shock cardiogénico · presión, bajo gasto, causa y esca
     expect(plan.warnings.join(' ')).toMatch(/Sin (?:vasopresor|inotrópico) individualizado/);
     // Audit m-3: no GREEN/YELLOW label for the vasoactive module (its own closing state is not ours to restate).
     expect(text).not.toMatch(/YELLOW|GREEN/);
-    expect(text).toContain('borrador sin revisión clínica');
-    expect(text).toContain('preparaciones sin contrato de bomba habilitado');
+    expect(text).toContain('vasoactive-inotrope-infusions');
+    expect(text).not.toContain('ejemplos de preparación y velocidad del canon');
     expect(plan.destination.join(' ')).toMatch(/cuidados intensivos cardiológicos/);
     expect(plan.monitoring.join(' ')).toContain('Una respuesta transitoria de la presión no es resolución');
   });
@@ -326,7 +357,7 @@ describe('IMP-12 2A · corrección tras auditoría · fidelidad al canon',()=>{
   it.each(['cs-hypotension','cs-low-output'])('%s · el módulo vasoactivo no se etiqueta con un color (m-3)',branch=>{
     expect(guideChoices(branch).map(c=>c.detail).join(' ')).not.toMatch(/YELLOW|GREEN/);
     expect(pendingScope['cardiogenic-shock']).not.toMatch(/YELLOW|GREEN/);
-    expect(pendingScope['cardiogenic-shock']).toContain('preparaciones sin contrato de bomba habilitado');
+    expect(pendingScope['cardiogenic-shock']).toContain('vasoactive-inotrope-infusions');
   });
   it.each(['cs-hypotension','cs-low-output'])('%s · con volume-test confirmado no se proyecta ninguna cifra con unidad (B-1)',branch=>{
     const plan=build('cardiogenic-shock',branch,{option:'volume-test',confirmed:true});
