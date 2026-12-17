@@ -368,7 +368,7 @@ export const pendingScope:Record<GuideKey,string>={
   'cardiac-tamponade-pericardial-emergency':'La propuesta no valida la técnica, el volumen de drenaje ni el soporte definitivo.',
   'tension-pneumothorax':'Técnica y material previstos sujetos a comprobación. No acredita descompresión ni drenaje realizados.',
   'undifferentiated-shock':'Clasificación de fenotipo y derivación a la guía de la causa. Sin líquido, vasopresor ni tratamiento de sepsis o cardiogénico seleccionados de forma automática. Sin pautas de hemoderivados ni de perfusión. No acredita reanimación realizada.',
-  'cardiogenic-shock':'Sin pauta individual de vasopresor ni de inotrópico. Preparación, concentración y fórmula de bomba: fuente única en vasoactive-inotrope-infusions. En el canon de esta sección quedan, por fármaco, un rango de inicio y un ejemplo aritmético pendientes de decisión del propietario: son un borrador sin revisión clínica, con preparaciones sin contrato de bomba habilitado, y quedan sujetos a producto y protocolo local. Consultar el módulo y la calculadora de perfusiones. No usar adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja. No acredita reperfusión ni soporte realizados.',
+  'cardiogenic-shock':'Sin pauta individual de vasopresor ni de inotrópico. Dosis, rango de inicio, preparación, concentración y fórmula de bomba: fuente única en vasoactive-inotrope-infusions y en la calculadora de perfusiones, que siguen pendientes de revisión clínica y sujetas a producto y protocolo local. Esta guía no lleva cifras de fármaco. Consultar el módulo y la calculadora de perfusiones. No usar adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja. No acredita reperfusión ni soporte realizados.',
 };
 
 // Detect explicit conflicts only. Free text cannot establish anatomical suitability.
@@ -397,7 +397,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const age=episode.values.age;
   if(!branch)hold('*','Seleccionar una rama clínica de esta guía.');
   if(!age||!/^\d+(?:\.\d+)?$/u.test(age)||Number(age)>120)hold('*','Registrar una edad válida en años en la historia.');
-  else if(Number(age)<18)exclude(id,key==='undifferentiated-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Neonatos y quemados requieren sus vías específicas.':'Fuera del alcance de adulto.','NO INDICADO');
+  else if(Number(age)<18)exclude(id,key==='undifferentiated-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Neonatos y quemados requieren sus vías específicas.':key==='cardiogenic-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.':'Fuera del alcance de adulto.','NO INDICADO');
   if(episode.blocking||episode.conflicts.length||episode.needsReview.length)
     hold('*','Resolver los bloqueos, discrepancias y datos pendientes de revisión en la historia.');
   if(!branch)return {missing,blocks,actions:[],initial:[],lines:[],monitoring:[],destination:[],warnings:[],sourceIds:[]};

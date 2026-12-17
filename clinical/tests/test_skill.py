@@ -219,16 +219,24 @@ class ModularCoreTests(unittest.TestCase):
         # D2: ESC HF 2026 Table 10 cited for referral only, without turning class IIa/III into indications or prohibitions.
         for cited in ('Table of Recommendations 10', 'class IIa, level B1', 'class III, level B1', 'no device selection'):
             self.assertIn(cited, shock)
-        # COR1 B-1/M-2: every retained figure names its drug and mixture, flagged provisional and pending owner decision.
-        for named in ('for dobutamine, 2.5--5 micrograms/kg/min as a common starting range',
-                      'arithmetic example for dobutamine at 80 kg: 2.5 micrograms/kg/min = 4.8 mL/h with the dobutamine 250 mg/100 mL mixture',
-                      'or 9.6 mL/h with the dobutamine 250 mg/200 mL mixture', 'not a milrinone dose',
-                      'for norepinephrine, a local starting range of 0.02--0.1 micrograms/kg/min',
-                      'arithmetic example for norepinephrine at 80 kg and 0.05 micrograms/kg/min: 3 mL/h with the norepinephrine 8 mg/100 mL mixture',
-                      'or 6 mL/h with the norepinephrine 8 mg/200 mL mixture',
-                      'the recipe and concentrations are not duplicated here'):
-            self.assertIn(named, shock)
-        self.assertEqual(shock.count('draft without clinical review and pending owner decision'), 2)
+        # D2-P1/P2 (2026-12-17): the drug figures live only in vasoactive-inotrope-infusions; cardiogenic-shock keeps only the qualitative text.
+        for retired in ('0.02--0.1 micrograms/kg/min', '2.5--5 micrograms/kg/min', '3 mL/h with', '4.8 mL/h', '9.6 mL/h',
+                        'Provisional figures retained here', 'not a milrinone dose', '80 kg'):
+            self.assertNotIn(retired, shock)
+        for kept in ('Titrate every 2--5 minutes', 'often initially MAP at least 65 mm Hg',
+                     'stop or reduce for tachyarrhythmia, ischemia or worsening hypotension',
+                     'Milrinone is not a default substitute in hypotensive or renally impaired patients',
+                     'starting dose range and the pump-rate formula: use `vasoactive-inotrope-infusions` as the single source',
+                     'no dose, mixture or pump-rate figure is kept in this section'):
+            self.assertIn(kept, shock)
+        self.assertIn('Draft reference start 0.05--0.1 micrograms/kg/min, individualized', infusions)
+        self.assertIn('Label: start 0.5--1 micrograms/kg/min', infusions)
+        self.assertIn('ACC 2025 expert consensus gives 0.05--1 micrograms/kg/min', infusions)
+        self.assertIn('ESC 2026 heart-failure guidelines (Supplementary Table S16) give 0.2--1.0 micrograms/kg/min', infusions)
+        # P3: the off-label notice missing from the calculator is a release blocker of the infusion module.
+        self.assertIn('Release blocker (owner decision 2026-12-17):**', infusions)
+        # P4: children are routed to pediatric-shock from cardiogenic-shock too.
+        self.assertIn('Referral for age under 18 (owner decision 2026-12-17):** children are routed to `pediatric-shock`', shock)
         # m-1, m-2: journal named; class III stated as a recommendation against use.
         self.assertIn('Eur Heart J 2026;47(38):5346-5457', shock)
         self.assertIn('class III, level B1: a recommendation against its use, because of risk of harm', shock)
@@ -243,7 +251,7 @@ class ModularCoreTests(unittest.TestCase):
         import json as _json
         note = _json.loads((ROOT.parent / 'clinical/references/evidence-registry.json').read_text(encoding='utf8'))['modules']['cardiogenic-shock']['note']
         self.assertNotIn('pump-ready examples', note)
-        self.assertIn('not pump-ready; pending owner decision', note)
+        self.assertIn('keeps no drug dose, mixture or pump-rate figure', note)
         # D7 (2026-12-17): pregnancy or pregnancy-related cause is routed to obstetric-emergencies.
         self.assertIn('pregnancy or a pregnancy-related cause is routed to `obstetric-emergencies`', shock)
         for invariant in ('ESC 2024 anti-impulse targets: HR at most 60/min', 'SBP below 120 mm Hg',

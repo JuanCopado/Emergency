@@ -90,9 +90,10 @@ describe('IMP-12 2A · D1 · cardiogénico · fuentes ESC 2026 y SCAI 2022 sin p
     expect(scope).not.toContain('ejemplos de preparación y velocidad del canon');
     expect(scope).not.toMatch(/viven solo/);
     expect(scope).toContain('fuente única en vasoactive-inotrope-infusions');
-    expect(scope).toContain('borrador sin revisión clínica');
-    expect(scope).toContain('preparaciones sin contrato de bomba habilitado');
-    expect(scope).toContain('pendientes de decisión del propietario');
+    expect(scope).toContain('Dosis, rango de inicio, preparación, concentración y fórmula de bomba');
+    expect(scope).toContain('siguen pendientes de revisión clínica');
+    expect(scope).toContain('Esta guía no lleva cifras de fármaco');
+    expect(scope).not.toMatch(/ejemplo aritmético|rango de inicio y un ejemplo|pendientes de decisión del propietario/);
     expect(scope).toMatch(/calculadora de perfusiones/);
     expect(scope).toMatch(/No acredita/);
     expect(scope).toContain('soporte circulatorio mecánico temporal de forma refleja');
@@ -101,8 +102,8 @@ describe('IMP-12 2A · D1 · cardiogénico · fuentes ESC 2026 y SCAI 2022 sin p
   it('COR1 · M-1 · la referencia no afirma que preparación y velocidad vivan solo en el módulo y conserva la advertencia de borrador',()=>{
     expect(text()).not.toMatch(/viven solo/);
     expect(text()).toContain('fuente única en vasoactive-inotrope-infusions');
-    expect(text()).toContain('borrador sin revisión clínica');
-    expect(text()).toContain('preparaciones sin contrato de bomba habilitado');
+    expect(text()).toContain('siguen pendientes de revisión clínica');
+    expect(text()).toContain('Esta guía no lleva cifras de fármaco');
     expect(text()).not.toMatch(DOSE_FIGURE);
   });
   it('COR1 · m-2 y m-7 · la clase III se enuncia como recomendación en contra por riesgo de daño y B1/B2 consta como no verificado',()=>{
@@ -115,19 +116,19 @@ describe('IMP-12 2A · D1 · cardiogénico · fuentes ESC 2026 y SCAI 2022 sin p
     expect(text).toContain('Práctica sin respaldo de guía localizado');
     expect(text).toContain('consenso ESICM 2014');
     expect(text).toContain('no es una guía actualizada');
-    expect(text).toContain('una ecografía dirigida negativa no excluye shock');
+    expect(text).toContain('una ecografía limitada negativa no excluye shock');
     expect(text).toContain('el shock neurogénico se considera solo tras abordar la hemorragia y otras causas');
     expect(text).not.toMatch(/ESC 2026/);
     expect(text).not.toMatch(DOSE_FIGURE);
   });
   it('COR1 · B-1 · las pantallas de inotrópico no afirman que el canon cite un ejemplo de preparación y no usan «ejemplos de preparación»',()=>{
     const inotrope=guideChoices('cs-low-output').find(c=>c.id==='inotrope')!.detail;
-    expect(inotrope).toContain('El canon nombra la dobutamina solo en un rango de inicio y un ejemplo aritmético provisionales');
-    expect(inotrope).not.toContain('como ejemplo');
+    expect(inotrope).not.toMatch(/El canon (?:cita|nombra)|dobutamina|como ejemplo/);
+    expect(inotrope).toContain('fuente única en vasoactive-inotrope-infusions');
     for(const id of ['norepinephrine','inotrope']){
       const detail=guideChoices(id==='norepinephrine'?'cs-hypotension':'cs-low-output').find(c=>c.id===id)!.detail;
-      expect(detail).toContain('borrador sin revisión clínica');
-      expect(detail).not.toContain('Los ejemplos de preparación del canon');
+      expect(detail).toContain('fuente única en vasoactive-inotrope-infusions');
+      expect(detail).not.toMatch(/Los ejemplos de preparación del canon|cifras provisionales|borrador sin revisión clínica/);
       expect(detail).not.toMatch(DOSE_FIGURE);
     }
   });
@@ -476,11 +477,12 @@ describe('IMP-12 2A · D1 · menor de edad',()=>{
       expect(plan.actions[0]!.status).toBe('NO INDICADO');
     }
   });
-  it('cardiogenic-shock · su canon no menciona pediatría: el bloqueo conserva el texto original',()=>{
+  it('cardiogenic-shock · P4: el bloqueo remite a pediatric-shock con su línea mínima de canon, sin neonatos ni quemados',()=>{
     for(const branch of CARDIOGENIC.filter(b=>b!=='cs-obstructive')){
       const plan=build('cardiogenic-shock',branch,{},episode('9'));
-      expect(plan.missing).toContain('Fuera del alcance de adulto.');
-      expect(plan.missing.join(' ')).not.toContain('pediatric-shock');
+      expect(plan.missing).toContain('Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.');
+      expect(plan.missing.join(' ')).not.toMatch(/Neonatos|quemados/);
+      expect(plan.actions[0]!.status).toBe('NO INDICADO');
     }
   });
   it('las guías previas conservan el texto original del bloqueo',()=>{
