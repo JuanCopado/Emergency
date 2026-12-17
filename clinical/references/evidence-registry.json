@@ -454,7 +454,7 @@
       "stored_version": "ACC cardiogenic shock consensus 2025; ACC 2026 review corroboration; ESC heart-failure guidelines 2026 (doi:10.1093/eurheartj/ehag100) and SCAI SHOCK stage classification update 2022 (doi:10.1016/j.jacc.2022.01.018) added as sources 2026-12-17",
       "last_checked": "2026-12-13",
       "status": "green",
-      "note": "Uses SCAI staging, serial perfusion assessment, rapid cause control and shock-team escalation. Vasoactive concentrations are pump-ready examples that still require local formulation and ceiling verification; temporary MCS is phenotype- and destination-dependent, not automatic. Owner decision 2026-12-17: ESC HF 2026 (Table of Recommendations 10 cited as referral reference, no device protocol) and SCAI 2022 added as sources; primary source and green status unchanged; vasoactive preparations are referred to vasoactive-inotrope-infusions as the single source.",
+      "note": "Uses SCAI staging, serial perfusion assessment, rapid cause control and shock-team escalation. The module retains only provisional, unreviewed starting-range and arithmetic-example figures (not pump-ready; pending owner decision); temporary MCS is phenotype- and destination-dependent, not automatic. Owner decision 2026-12-17: ESC HF 2026 (Table of Recommendations 10 cited as referral reference, no device protocol) and SCAI 2022 added as sources; primary source and green status unchanged; preparation, concentration and the pump-rate formula are referred to vasoactive-inotrope-infusions as the single source.",
       "primary_source_url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.02.018",
       "focused_review": {
         "date": "2026-11-13",

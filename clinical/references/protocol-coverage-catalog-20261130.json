@@ -775,6 +775,7 @@
    "candidate_profile_ids": [],
    "calculators_named": {
     "scales": [
+     "heart",
      "scai-shock"
     ],
     "formulas": [
@@ -782,10 +783,12 @@
     ]
    },
    "reachable_by_fast": [
+    "heart",
     "map"
    ],
    "reachable_by_tests": [],
    "drugs_named": [
+    "dobutamine",
     "dopamine",
     "epinephrine",
     "milrinone",

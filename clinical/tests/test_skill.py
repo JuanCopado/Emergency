@@ -219,6 +219,31 @@ class ModularCoreTests(unittest.TestCase):
         # D2: ESC HF 2026 Table 10 cited for referral only, without turning class IIa/III into indications or prohibitions.
         for cited in ('Table of Recommendations 10', 'class IIa, level B1', 'class III, level B1', 'no device selection'):
             self.assertIn(cited, shock)
+        # COR1 B-1/M-2: every retained figure names its drug and mixture, flagged provisional and pending owner decision.
+        for named in ('for dobutamine, 2.5--5 micrograms/kg/min as a common starting range',
+                      'arithmetic example for dobutamine at 80 kg: 2.5 micrograms/kg/min = 4.8 mL/h with the dobutamine 250 mg/100 mL mixture',
+                      'or 9.6 mL/h with the dobutamine 250 mg/200 mL mixture', 'not a milrinone dose',
+                      'for norepinephrine, a local starting range of 0.02--0.1 micrograms/kg/min',
+                      'arithmetic example for norepinephrine at 80 kg and 0.05 micrograms/kg/min: 3 mL/h with the norepinephrine 8 mg/100 mL mixture',
+                      'or 6 mL/h with the norepinephrine 8 mg/200 mL mixture',
+                      'the recipe and concentrations are not duplicated here'):
+            self.assertIn(named, shock)
+        self.assertEqual(shock.count('draft without clinical review and pending owner decision'), 2)
+        # m-1, m-2: journal named; class III stated as a recommendation against use.
+        self.assertIn('Eur Heart J 2026;47(38):5346-5457', shock)
+        self.assertIn('class III, level B1: a recommendation against its use, because of risk of harm', shock)
+        self.assertNotIn('at risk of harm', shock)
+        # m-5: only what the source reconciliation verified for the AEMPS labels.
+        self.assertIn('only section 4.1 (indications) was checked', infusions)
+        self.assertNotIn('the AEMPS labels cited in the 2026-12-17', infusions)
+        # m-4: sources actually reviewed for the practice statements.
+        self.assertIn('in the sources reviewed (SSC 2026, ERC 2025 ALS and the ESICM 2014 consensus; no trauma guideline was consulted)',
+                      ' '.join(load(ROOT, 'undifferentiated-shock').split()))
+        # m-6: the registry note no longer calls the retained figures pump-ready examples.
+        import json as _json
+        note = _json.loads((ROOT.parent / 'clinical/references/evidence-registry.json').read_text(encoding='utf8'))['modules']['cardiogenic-shock']['note']
+        self.assertNotIn('pump-ready examples', note)
+        self.assertIn('not pump-ready; pending owner decision', note)
         # D7 (2026-12-17): pregnancy or pregnancy-related cause is routed to obstetric-emergencies.
         self.assertIn('pregnancy or a pregnancy-related cause is routed to `obstetric-emergencies`', shock)
         for invariant in ('ESC 2024 anti-impulse targets: HR at most 60/min', 'SBP below 120 mm Hg',
