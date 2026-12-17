@@ -396,11 +396,42 @@ describe('IMP-12 2A · R1 · fidelidad residual al canon',()=>{
     for(const branch of UNDIFFERENTIATED)expect(alternativesText('undifferentiated-shock',branch)).not.toMatch(/puerperio/i);
     expect(alternativesText('undifferentiated-shock','distributive')).toContain('obstetric-emergencies');
     expect(alternativesText('undifferentiated-shock','distributive')).toContain('causa relacionada con el embarazo');
+    // m-2: apunta al paso concreto de derivación, no a shockCause ni a la lista de causas.
+    const distributive=guideAlternatives('undifferentiated-shock').find(b=>b.id==='distributive')!.steps.find(st=>JSON.stringify(st).includes('Derivación a la causa'));
+    expect(distributive).toBeDefined();
+    expect(JSON.stringify(distributive)).toContain('Causa relacionada con el embarazo: obstetric-emergencies');
   });
   it('A6 · pendingScope enumera lo que el canon no permite de forma refleja y no dice «segunda amina»',()=>{
     const scope=pendingScope['cardiogenic-shock'];
     expect(scope).not.toMatch(/segunda amina/i);
     expect(scope).toContain('adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja');
+  });
+});
+
+describe('IMP-12 2A · D7 · gestación: el bloqueo remite a obstetric-emergencies',()=>{
+  const REMISSION='Si hay gestación o una causa relacionada con el embarazo, seguir la guía obstétrica obstetric-emergencies.';
+  const notPregnant=(key:Key,branch:string)=>{
+    const checks=checksOf(key,branch);
+    return buildGuideCase(key,branch,{...yes(checks),[checks[0]!]:'no'},adult);
+  };
+  it.each([['undifferentiated-shock',UNDIFFERENTIATED],['cardiogenic-shock',CARDIOGENIC]] as const)('%s · el criterio «adulto no gestante» incumplido sigue en NO INDICADO y remite a la guía obstétrica',(key,branches)=>{
+    for(const branch of branches){
+      const plan=notPregnant(key,branch);
+      expect(plan.missing.join(' ')).toContain('adulto no gestante');
+      expect(plan.missing.join(' ')).toContain(REMISSION);
+      expect(plan.actions[0]!.status).toBe('NO INDICADO');
+    }
+  });
+  it('las demás guías conservan el bloqueo sin remisión',()=>{
+    const checks=guideBranches('upper-gi-bleeding' as never).find(b=>b.id==='peptic')!.checks;
+    const plan=buildGuideCase('upper-gi-bleeding' as never,'peptic',{...yes(checks),[checks[0]!]:'no'},adult);
+    expect(plan.missing.join(' ')).toContain('adulto no gestante');
+    expect(plan.missing.join(' ')).not.toContain('obstetric-emergencies');
+  });
+  it('m-1 · la elección de hemoderivados dice «causa relacionada con el embarazo» como el canon',()=>{
+    const detail=guideChoices('hypovolemic').find(c=>c.id==='blood-pathway')!.detail;
+    expect(detail).toContain('Si hay una causa relacionada con el embarazo, seguir la guía obstétrica.');
+    expect(detail).not.toContain('Si hay gestación, seguir la guía obstétrica');
   });
 });
 

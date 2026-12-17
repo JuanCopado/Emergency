@@ -1584,7 +1584,7 @@
    "module_id": "cardiogenic-shock",
    "registry_primary_source": "ACC Expert Consensus Statement on Evaluation and Management of Cardiogenic Shock",
    "registry_status": "green",
-   "bullets": 9,
+   "bullets": 10,
    "dose_statements": 3,
    "cited": 0,
    "pending_evidence_fields": [

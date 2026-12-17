@@ -335,6 +335,7 @@ const branches:Record<GuideKey,Branch[]>={
   ],
 };
 
+const pregnancyReferral='Si hay gestación o una causa relacionada con el embarazo, seguir la guía obstétrica obstetric-emergencies.';
 const scope='He confirmado que se trata de un adulto no gestante y he revisado alergias, medicación e interacciones del episodio.';
 
 /** Browse without satisfying checks or creating episode actions. */
@@ -492,7 +493,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     hold('*','Falta una fuente verificable para esta rama.');
   for(const check of [scope,...branch.checks]){
     const answer=answers[check];
-    if(answer==='no')exclude(id,'Criterio no cumplido. '+check,'NO INDICADO');
+    if(answer==='no')exclude(id,'Criterio no cumplido. '+check+(check===scope&&(key==='undifferentiated-shock'||key==='cardiogenic-shock')?' '+pregnancyReferral:''),'NO INDICADO');
     else if(answer!=='yes')hold('*','Pendiente de confirmar. '+check);
   }
   if(missing.length){

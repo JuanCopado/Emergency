@@ -40,7 +40,7 @@ const shockAliquots:Choice={
 const shockBlood:Choice={
   id:'blood-pathway',label:'Vía de hemoderivados y control del foco',
   confirm:'He confirmado sospecha de hemorragia y activado con el equipo responsable la vía de hemoderivados y el control del foco.',
-  detail:'La hemorragia sigue la vía de hemoderivados y control del foco, no cristaloide repetido. Si el contexto es traumático, seguir la guía de traumatismo y hemorragia grave. Si hay gestación, seguir la guía obstétrica. Sin componentes, relación ni volúmenes seleccionados en esta propuesta.'};
+  detail:'La hemorragia sigue la vía de hemoderivados y control del foco, no cristaloide repetido. Si el contexto es traumático, seguir la guía de traumatismo y hemorragia grave. Si hay una causa relacionada con el embarazo, seguir la guía obstétrica. Sin componentes, relación ni volúmenes seleccionados en esta propuesta.'};
 const csVolume:Choice={
   id:'volume-test',label:'Prueba de volumen pequeña con reevaluación inmediata',source:'c7afbb59e77492',
   confirm:'He valorado como plausible una hipovolemia verdadera o un shock derecho dependiente de precarga y no hay congestión pulmonar ni venosa que lo desaconseje. Reevaluaré de inmediato pulmón, congestión venosa y perfusión.',

@@ -219,6 +219,8 @@ class ModularCoreTests(unittest.TestCase):
         # D2: ESC HF 2026 Table 10 cited for referral only, without turning class IIa/III into indications or prohibitions.
         for cited in ('Table of Recommendations 10', 'class IIa, level B1', 'class III, level B1', 'no device selection'):
             self.assertIn(cited, shock)
+        # D7 (2026-12-17): pregnancy or pregnancy-related cause is routed to obstetric-emergencies.
+        self.assertIn('pregnancy or a pregnancy-related cause is routed to `obstetric-emergencies`', shock)
         for invariant in ('ESC 2024 anti-impulse targets: HR at most 60/min', 'SBP below 120 mm Hg',
                           '2 g to a final volume of 100 mL = 20 mg/mL',
                           'Never start a pure vasodilator before impulse control',
