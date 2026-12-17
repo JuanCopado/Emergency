@@ -55,7 +55,7 @@ const shockRoutes: Partial<Record<GuideKey, [id: string, note: string][]>> = {
     ['cardiac-tamponade-pericardial-emergency', 'Causa obstructiva.'],
     ['tension-pneumothorax', 'Causa obstructiva.'],
     ['adrenal-crisis', 'Sospecha endocrina.'],
-    ['obstetric-emergencies', 'Gestación o puerperio.'],
+    ['obstetric-emergencies', 'Causa relacionada con el embarazo.'],
     ['pediatric-shock', 'Niños. Esta guía es de adultos.'],
   ],
   'cardiogenic-shock': [

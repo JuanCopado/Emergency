@@ -43,8 +43,8 @@ const shockBlood:Choice={
   detail:'La hemorragia sigue la vía de hemoderivados y control del foco, no cristaloide repetido. Si el contexto es traumático, seguir la guía de traumatismo y hemorragia grave. Si hay gestación, seguir la guía obstétrica. Sin componentes, relación ni volúmenes seleccionados en esta propuesta.'};
 const csVolume:Choice={
   id:'volume-test',label:'Prueba de volumen pequeña con reevaluación inmediata',source:'c7afbb59e77492',
-  confirm:'He valorado hipovolemia verdadera o shock derecho dependiente de precarga y no hay congestión pulmonar ni venosa que lo desaconseje. Reevaluaré de inmediato pulmón, congestión venosa y perfusión.',
-  detail:'Sin bolos grandes automáticos. Solo una prueba de volumen pequeña con reevaluación inmediata de pulmón, congestión venosa y perfusión. Detener si empeora la congestión o no mejora la perfusión. Sin volumen, tipo de solución ni ritmo seleccionados en esta propuesta.'};
+  confirm:'He valorado como plausible una hipovolemia verdadera o un shock derecho dependiente de precarga y no hay congestión pulmonar ni venosa que lo desaconseje. Reevaluaré de inmediato pulmón, congestión venosa y perfusión.',
+  detail:'Sin bolos grandes automáticos. Solo si es plausible una hipovolemia verdadera o un shock derecho dependiente de precarga, una prueba de volumen pequeña con reevaluación inmediata de pulmón, congestión venosa y perfusión. Detener si empeora la congestión o no mejora la perfusión. Sin volumen, tipo de solución ni ritmo seleccionados en esta propuesta.'};
 const renal='He comprobado función renal, diuresis, magnesio, ECG, producto, protocolo y ausencia de contraindicaciones. He excluido oliguria y necesidad de ajuste renal para esta pauta.';
 const options:Record<string,Choice[]>={
   'hyper-ecg':[

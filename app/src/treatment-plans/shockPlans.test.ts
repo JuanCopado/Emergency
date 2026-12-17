@@ -133,9 +133,9 @@ describe('IMP-12 2A · shock indiferenciado · fenotipo, derivación y fluidos',
     // Audit M-2: congestion forbids fluid; ventricular failure alone does not, and the small test belongs to cardiogenic-shock.
     expect(cardiogenic).toContain('Ante congestión, no dar líquido');
     expect(cardiogenic).not.toMatch(/congestión o fallo ventricular no dar líquido/i);
-    expect(cardiogenic).toContain('sin bolos automáticos');
+    expect(cardiogenic).toContain('sin bolos grandes automáticos');
     expect(cardiogenic).toContain('prueba de volumen pequeña');
-    expect(cardiogenic).toContain('hipovolemia verdadera o ventrículo derecho dependiente de precarga');
+    expect(cardiogenic).toContain('hipovolemia verdadera o un ventrículo derecho dependiente de precarga');
     const distributive=alternativesText('undifferentiated-shock','distributive');
     for(const id of ['sepsis-shock','anaphylaxis','adrenal-crisis','obstetric-emergencies'])expect(distributive).toContain(id);
     expect(distributive).toContain('shock neurogénico solo se considera tras abordar la hemorragia');
@@ -265,7 +265,7 @@ describe('IMP-12 2A · alcance, datos desconocidos y fuentes',()=>{
   it.each(['undifferentiated-shock','cardiogenic-shock'] as const)('%s · menor de edad queda excluido sin plan de adulto',key=>{
     const checks=checksOf(key,first(key));
     const plan=buildGuideCase(key,first(key),yes(checks),episode('12'),undefined,{});
-    expect(plan.missing).toContain('Fuera del alcance de adulto.');
+    expect(plan.missing).toContain('Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.');
     expect(plan.actions[0]!.status).toBe('NO INDICADO');
     expect(plan.lines).toEqual([]);
     const text=planDocumentText(guideReference('undifferentiated-shock'));
@@ -335,5 +335,53 @@ describe('IMP-12 2A · corrección tras auditoría · fidelidad al canon',()=>{
     expect(projected).not.toMatch(DOSE_FIGURE);
     expect(projected).not.toMatch(/\d+\s?mL\b/);
     expect(projected).not.toContain('no se proyecta');
+  });
+});
+
+describe('IMP-12 2A · R1 · fidelidad residual al canon',()=>{
+  it('A1 · la referencia del indiferenciado conserva «por sí solos» en la vigilancia',()=>{
+    expect(planDocumentText(guideReference('undifferentiated-shock'))).toContain('estáticos por sí solos');
+  });
+  it('A2 · la prueba de volumen exige que la hipovolemia verdadera o el ventrículo derecho dependiente de precarga sean plausibles',()=>{
+    const hypotension=alternativesText('cardiogenic-shock','cs-hypotension');
+    expect(hypotension).toContain('Si es plausible una hipovolemia verdadera o un shock derecho dependiente de precarga');
+    for(const branch of ['cs-hypotension','cs-low-output']){
+      const volume=guideChoices(branch).find(c=>c.id==='volume-test')!;
+      expect(volume.confirm).toContain('plausible');
+      expect(volume.detail).toContain('plausible');
+    }
+    expect(alternativesText('undifferentiated-shock','cardiogenic')).toContain('solo si es plausible una hipovolemia verdadera o un ventrículo derecho dependiente de precarga');
+  });
+  it('A3 · la rama cardiogénica del indiferenciado dice «bolos grandes automáticos»',()=>{
+    const text=alternativesText('undifferentiated-shock','cardiogenic');
+    expect(text).toContain('sin bolos grandes automáticos');
+    expect(text).not.toMatch(/sin bolos automáticos/);
+  });
+  it('A4 · el aviso de bajo gasto dice «causa reversible»',()=>{
+    const warning=build('cardiogenic-shock','cs-low-output').warnings.join(' ');
+    expect(warning).toContain('presión, ritmo, precarga y causa reversible');
+  });
+  it('A5 · sin «puerperio» en los textos de shock; solo la causa relacionada con el embarazo',()=>{
+    for(const branch of UNDIFFERENTIATED)expect(alternativesText('undifferentiated-shock',branch)).not.toMatch(/puerperio/i);
+    expect(alternativesText('undifferentiated-shock','distributive')).toContain('obstetric-emergencies');
+    expect(alternativesText('undifferentiated-shock','distributive')).toContain('causa relacionada con el embarazo');
+  });
+  it('A6 · pendingScope enumera lo que el canon no permite de forma refleja y no dice «segunda amina»',()=>{
+    const scope=pendingScope['cardiogenic-shock'];
+    expect(scope).not.toMatch(/segunda amina/i);
+    expect(scope).toContain('adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja');
+  });
+});
+
+describe('IMP-12 2A · R1 · O-1 menor de edad',()=>{
+  it.each([['undifferentiated-shock','hypovolemic'],['cardiogenic-shock','cs-hypotension']] as const)('%s · edad <18: el bloqueo remite a pediatric-shock',(key,branch)=>{
+    const plan=build(key,branch,{},episode('9'));
+    expect(plan.missing.join(' ')).toContain('Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.');
+    expect(plan.actions[0]!.status).toBe('NO INDICADO');
+  });
+  it('las guías previas conservan el texto original del bloqueo',()=>{
+    const plan=build('upper-gi-bleeding' as never,'peptic',{},episode('9'));
+    expect(plan.missing.join(' ')).toContain('Fuera del alcance de adulto.');
+    expect(plan.missing.join(' ')).not.toContain('pediatric-shock');
   });
 });

@@ -247,7 +247,7 @@ const branches:Record<GuideKey,Branch[]>={
       initial:shockInitial,
       steps:[['Vasopresor y control del foco concordantes','Ante shock distributivo persistente, iniciar pronto vasopresor y control del foco concordantes con el síndrome. No iniciar a ciegas el tratamiento de sepsis si la fisiología no está clasificada.'],
         ['Líquido solo si procede','Dar líquido solo si es probable que responda y no hay congestión, con reevaluación dinámica.'],
-        ['Derivación a la causa','Infección plausible: sepsis-shock. Reacción alérgica: anaphylaxis. Sospecha endocrina: adrenal-crisis. Gestación o puerperio: obstetric-emergencies. Consultar el módulo de perfusiones de vasoactivos e inotrópicos para posición y seguridad. Sus pautas no se seleccionan aquí.']],
+        ['Derivación a la causa','Infección plausible: sepsis-shock. Reacción alérgica: anaphylaxis. Sospecha endocrina: adrenal-crisis. Causa relacionada con el embarazo: obstetric-emergencies. Consultar el módulo de perfusiones de vasoactivos e inotrópicos para posición y seguridad. Sus pautas no se seleccionan aquí.']],
       monitor:shockMonitor,destination:shockDestination,
       warning:shockBlind,
     },
@@ -256,7 +256,7 @@ const branches:Record<GuideKey,Branch[]>={
       checks:[shockPhenotype+' Fenotipo de trabajo: cardiogénico, con fallo ventricular o congestión.',shockCause,
         'He descartado una causa obstructiva (TEP, taponamiento o neumotórax a tensión) antes de derivar al circuito cardiogénico.'],
       initial:shockInitial,
-      steps:[['Sin volumen automático','Ante congestión, no dar líquido. Con fallo ventricular, sin bolos automáticos: derivar a cardiogenic-shock, que valora una prueba de volumen pequeña solo ante hipovolemia verdadera o ventrículo derecho dependiente de precarga. No iniciar a ciegas tratamiento de sepsis. No aplicar pautas cardiogénicas sin confirmar el fenotipo.'],
+      steps:[['Sin volumen automático','Ante congestión, no dar líquido. Con fallo ventricular, sin bolos grandes automáticos: derivar a cardiogenic-shock, que valora una prueba de volumen pequeña solo si es plausible una hipovolemia verdadera o un ventrículo derecho dependiente de precarga. No iniciar a ciegas tratamiento de sepsis. No aplicar pautas cardiogénicas sin confirmar el fenotipo.'],
         ['Derivación a la causa','Derivar a cardiogenic-shock para estadio SCAI, causa, presión y bajo gasto. El infarto agudo y las lesiones mecánicas se tratan en esa guía.']],
       monitor:shockMonitor,destination:shockDestination,
       warning:shockBlind,
@@ -288,7 +288,7 @@ const branches:Record<GuideKey,Branch[]>={
       initial:csInitial,
       steps:[['Tratar la causa','Activar la reperfusión en el infarto agudo, corregir la arritmia inestable y buscar tratamiento estructural o cardiotorácico urgente ante rotura del músculo papilar, septal o de pared libre o catástrofe valvular.'],
         ['Primero la presión','Con hipotensión que amenaza la perfusión, la noradrenalina es un primer inopresor razonable mientras se trata la causa. Titular a un objetivo individualizado de presión y perfusión, con registro de ritmo, perfusión de las extremidades, diuresis y lactato. Esta propuesta no fija dosis, concentración ni velocidad. Consultar el módulo de perfusiones de vasoactivos e inotrópicos y la calculadora de perfusiones, sujetos a producto y protocolo local.','bfd0b6b2c71ce2'],
-        ['Oxígeno, ventilación y volumen',csOxygen+' Sin bolos grandes automáticos. Si hay hipovolemia verdadera o shock derecho dependiente de precarga, solo una prueba de volumen pequeña con reevaluación inmediata de pulmón, congestión venosa y perfusión. Detener si empeora la congestión o no mejora la perfusión.','c7afbb59e77492'],
+        ['Oxígeno, ventilación y volumen',csOxygen+' Sin bolos grandes automáticos. Si es plausible una hipovolemia verdadera o un shock derecho dependiente de precarga, solo una prueba de volumen pequeña con reevaluación inmediata de pulmón, congestión venosa y perfusión. Detener si empeora la congestión o no mejora la perfusión.','c7afbb59e77492'],
         ['Escalada sin automatismos',csReflex]],
       monitor:csMonitor,destination:csDestination,
       warning:'La presión adecuada no excluye el shock. No añadir un inotrópico para corregir una hipotensión sin haber tratado antes la presión.',
@@ -302,7 +302,7 @@ const branches:Record<GuideKey,Branch[]>={
         ['Inotrópico selectivo','Añadir un inotrópico solo ante hipoperfusión persistente por bajo gasto, tras corregir presión, ritmo, precarga y causa reversible. Titular según perfusión y gasto cardiaco. Detener o reducir ante taquiarritmia, isquemia o hipotensión que empeora. La milrinona no sustituye por defecto a otro inotrópico en hipotensión o insuficiencia renal. Esta propuesta no fija dosis, concentración ni velocidad.','214315df20135c'],
         ['Escalada sin automatismos',csReflex]],
       monitor:csMonitor,destination:csDestination,
-      warning:'No usar un inotrópico antes de corregir presión, ritmo, precarga y causa. '+csOxygen,
+      warning:'No usar un inotrópico antes de corregir presión, ritmo, precarga y causa reversible. '+csOxygen,
     },
     {
       id:'cs-reperfusion',label:'Infarto agudo de miocardio como causa del shock',
@@ -367,7 +367,7 @@ export const pendingScope:Record<GuideKey,string>={
   'cardiac-tamponade-pericardial-emergency':'La propuesta no valida la técnica, el volumen de drenaje ni el soporte definitivo.',
   'tension-pneumothorax':'Técnica y material previstos sujetos a comprobación. No acredita descompresión ni drenaje realizados.',
   'undifferentiated-shock':'Clasificación de fenotipo y derivación a la guía de la causa. Sin líquido, vasopresor ni tratamiento de sepsis o cardiogénico seleccionados de forma automática. Sin pautas de hemoderivados ni de perfusión. No acredita reanimación realizada.',
-  'cardiogenic-shock':'Sin pauta individual de vasopresor ni de inotrópico. Los ejemplos de preparación y velocidad del canon son un borrador sin revisión clínica, con preparaciones sin contrato de bomba habilitado, y quedan sujetos a producto y protocolo local. Consultar el módulo y la calculadora de perfusiones. Sin soporte mecánico ni segunda amina automáticos. No acredita reperfusión ni soporte realizados.',
+  'cardiogenic-shock':'Sin pauta individual de vasopresor ni de inotrópico. Los ejemplos de preparación y velocidad del canon son un borrador sin revisión clínica, con preparaciones sin contrato de bomba habilitado, y quedan sujetos a producto y protocolo local. Consultar el módulo y la calculadora de perfusiones. No usar adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja. No acredita reperfusión ni soporte realizados.',
 };
 
 // Detect explicit conflicts only. Free text cannot establish anatomical suitability.
@@ -396,7 +396,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const age=episode.values.age;
   if(!branch)hold('*','Seleccionar una rama clínica de esta guía.');
   if(!age||!/^\d+(?:\.\d+)?$/u.test(age)||Number(age)>120)hold('*','Registrar una edad válida en años en la historia.');
-  else if(Number(age)<18)exclude(id,'Fuera del alcance de adulto.','NO INDICADO');
+  else if(Number(age)<18)exclude(id,key==='undifferentiated-shock'||key==='cardiogenic-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.':'Fuera del alcance de adulto.','NO INDICADO');
   if(episode.blocking||episode.conflicts.length||episode.needsReview.length)
     hold('*','Resolver los bloqueos, discrepancias y datos pendientes de revisión en la historia.');
   if(!branch)return {missing,blocks,actions:[],initial:[],lines:[],monitoring:[],destination:[],warnings:[],sourceIds:[]};

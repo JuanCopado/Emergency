@@ -18,6 +18,7 @@ describe('IMP-12 2A · shock · consulta de referencia sin formulario',()=>{
     const ref=screen.getByTestId('reference-plan-document');
     const aside=ref.querySelector('[data-guide-derivation="undifferentiated-shock"]')!;
     expect(aside).not.toBeNull();
+    expect(aside.textContent).not.toMatch(/puerperio/i);
     const links=[...aside.querySelectorAll('a')].map(a=>a.getAttribute('href'));
     for(const id of causes)expect(links).toContain('/guides/'+id);
     expect(ref.querySelectorAll('[data-alternative]')).toHaveLength(5);
