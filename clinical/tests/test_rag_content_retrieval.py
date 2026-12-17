@@ -129,7 +129,7 @@ class ContentRetrieval(unittest.TestCase):
         result = self.retrieve(text="contratos", source_id="src-who-meningitis-2025")
         self.assertEqual(result["reason"], "CANONICAL_SOURCE_CONTENT_NOT_AUTHORIZED")
         audit = canonical_content_audit(self.snapshot)
-        self.assertEqual(len(audit), 254)
+        self.assertEqual(len(audit), 257)
         self.assertTrue(all(item["content_status"] == "BLOCKED" for item in audit))
         self.assertEqual(next(item for item in audit if item["source_id"] == "src-who-meningitis-2025")["license_status_unchanged"], "verified")
 

@@ -53,7 +53,7 @@ class ManualPlanCatalogSourceRefs(unittest.TestCase):
 
         links = json.loads(GUIDE_LINKS.read_text(encoding='utf-8'))
         entries = catalog()['guide']['entries']
-        self.assertEqual(len(GUIDE_TITLES), 6)
+        self.assertEqual(len(GUIDE_TITLES), 8)
         for key in GUIDE_TITLES:
             with self.subTest(guide=key):
                 ids = [key] + ['link-' + row[0] for row in links.get(key, [])]

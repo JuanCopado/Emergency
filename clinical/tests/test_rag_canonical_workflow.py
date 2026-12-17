@@ -96,11 +96,11 @@ class CanonicalWorkflow(unittest.TestCase):
             self.assertEqual(citation["scope"], "internal_workflow_not_primary_evidence")
         self.assertEqual(self.snapshot, before)
 
-    def test_audit_admits_one_canonical_source_and_keeps_253_blocked(self):
+    def test_audit_admits_one_canonical_source_and_keeps_256_blocked(self):
         audit = canonical_content_audit(self.snapshot, self.manifest, root=self.root)
         allowed = [item for item in audit if item["content_status"] == "AUTHORIZED_LOCAL_WORKFLOW_SPANS"]
         self.assertEqual([item["source_id"] for item in allowed], [workflow.SOURCE_ID])
-        self.assertEqual(sum(item["content_status"] == "BLOCKED" for item in audit), 253)
+        self.assertEqual(sum(item["content_status"] == "BLOCKED" for item in audit), 256)
         self.assertIsNone(allowed[0]["declared_canonical_version"])
 
     def test_span_hash_detects_changed_selected_content(self):

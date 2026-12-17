@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 82,
-  "dose_statements": 390,
+  "dose_statements": 389,
   "cited": 64,
-  "pending_fields": 326,
+  "pending_fields": 325,
   "by_support": {
    "all_cited_in_bullet": 2,
    "module_primary_source_only": 80,
@@ -244,7 +244,7 @@
    "module_id": "undifferentiated-shock",
    "registry_primary_source": "ERC 2025 resuscitation guidance and cause-specific authoritative pathways indexed in router",
    "registry_status": "green",
-   "bullets": 6,
+   "bullets": 7,
    "dose_statements": 0,
    "cited": 0,
    "pending_evidence_fields": [],
@@ -1584,13 +1584,12 @@
    "module_id": "cardiogenic-shock",
    "registry_primary_source": "ACC Expert Consensus Statement on Evaluation and Management of Cardiogenic Shock",
    "registry_status": "green",
-   "bullets": 8,
-   "dose_statements": 3,
+   "bullets": 11,
+   "dose_statements": 2,
    "cited": 0,
    "pending_evidence_fields": [
     "Give oxygen only for hypoxemia and choose ventilatory support cautiously because induction and positive pressure can precipitate collapse. Do not give automatic large fluid boluses. If true hypovolemia or preload-depende",
-    "When hypotension threatens perfusion, norepinephrine is a reasonable first inopressor while the cause is treated. Example preparation: norepinephrine 8 mg to a final volume of 100 mL = 80 micrograms/mL (or 8 mg/200 mL = ",
-    "Add an inotrope only for persistent low-output hypoperfusion after pressure, rhythm, preload and reversible cause have been addressed. Example dobutamine: 250 mg/100 mL = 2,500 micrograms/mL (or 250 mg/200 mL = 1,250 mic"
+    "When hypotension threatens perfusion, norepinephrine is a reasonable first inopressor while the cause is treated. Preparation, concentration, starting dose range and the pump-rate formula: use `vasoactive-inotrope-infusi"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1598,7 +1597,7 @@
    "module_id": "vasoactive-inotrope-infusions",
    "registry_primary_source": "Surviving Sepsis Campaign 2026 (Crit Care Med 2026, doi:10.1097/CCM.0000000000007075); SSC 2021; US product labels (norepinephrine, Vasostrict, epinephrine, dopamine, dobutamine, milrinone, phenylephrine, Giapreza); EU/UK SmPC (noradrenaline, Simdax)",
    "registry_status": "green",
-   "bullets": 21,
+   "bullets": 23,
    "dose_statements": 14,
    "cited": 7,
    "pending_evidence_fields": [

@@ -46,6 +46,21 @@ const pleuralInitial='Activar reanimación, corregir hipoxemia y obtener acceso 
 const pleuralMonitor='Reevaluar de inmediato presión, oxigenación, trabajo respiratorio y entrada bilateral de aire. Comprobar acceso pleural y respuesta con imagen si está disponible sin demora. Ante fracaso, buscar embolia pulmonar masiva, taponamiento, hemorragia o hiperinsuflación dinámica.';
 const pleuralDestination='Organizar drenaje pleural definitivo, confirmar respuesta y coordinar vigilancia con el equipo especialista y críticos.';
 
+const shockInitial='Tratar el shock como una emergencia de perfusión. Aplicar ABCDE, pedir apoyo sénior o de reanimación y monitorizar ECG, presión, SpO2 y temperatura. Obtener acceso IV/IO, glucemia capilar, gasometría con lactato, hemograma, electrolitos y función renal. Tomar cultivos si la infección es plausible y pruebas cruzadas si puede haber sangrado. No esperar a la hipotensión ni a un umbral de lactato si la hipoperfusión es evidente.';
+const shockPhenotype='He clasificado el fenotipo de trabajo por historia y exploración, con ecografía dirigida como complemento si está disponible. Un valor normal o una ecografía limitada negativa no descartan el shock.';
+const shockCause='Busco en paralelo hemorragia, infección o foco, isquemia o arritmia, fármaco o tóxico, causa relacionada con el embarazo y crisis endocrina.';
+const shockRoute='Derivar a la guía o plan de la causa: sepsis-shock, cardiogenic-shock, trauma-major-hemorrhage, anaphylaxis, pulmonary-embolism, cardiac-tamponade-pericardial-emergency, tension-pneumothorax, adrenal-crisis u obstetric-emergencies.';
+const shockMonitor='Reevaluar conciencia, relleno capilar, temperatura cutánea, presión de pulso, diuresis y tendencia del lactato. Decidir más líquido con reevaluación dinámica y no con una presión o un lactato estáticos por sí solos. Si persiste la hipoperfusión, escalar de inmediato a un tratamiento dirigido a la causa y al control del foco.';
+const shockDestination='Solicitar apoyo sénior o de reanimación y coordinar con el equipo de la causa identificada.';
+const shockBlind='No iniciar a ciegas el tratamiento de sepsis ni el cardiogénico ante una fisiología indiferenciada. Los criterios de la campaña de sepsis se aplican a la fisiología séptica, no a todo shock indiferenciado.';
+const csInitial='Reconocer el shock por hipoperfusión con un problema primario de bomba. La hipotensión puede faltar al inicio. Registrar el estadio SCAI y seguir conciencia, perfusión periférica, diuresis, lactato, estado ácido-base y necesidad de vasoactivos, no una sola cifra de presión. Activar pronto la vía de shock y cardiología con ECG, troponina seriada, gasometría y lactato, hemograma, electrolitos, función renal y hepática y ecocardiografía urgente. Usar la ecografía dirigida para ver fenotipo ventricular, congestión y posible lesión mecánica. Si el fenotipo o la respuesta siguen inciertos, obtener ecocardiografía experta y hemodinámica invasiva.';
+const csPump='He confirmado hipoperfusión con sospecha de fallo primario de bomba.';
+const csObstructive='He descartado una causa obstructiva (TEP, taponamiento o neumotórax a tensión), cuyo tratamiento definitivo es distinto, o la he derivado a su guía.';
+const csMonitor='Reevaluar al menos cada 5–15 minutos durante la escalada. Revisar presión media y de pulso, ritmo, oxigenación y ventilación, relleno capilar y gradiente térmico, diuresis, trayectoria del lactato y complicaciones de fármacos o dispositivos. Una respuesta transitoria de la presión no es resolución.';
+const csDestination='Trasladar a cuidados intensivos cardiológicos o a un centro con capacidad de shock. Escalar a un equipo multidisciplinar de shock o centro avanzado si empeora un shock SCAI C–E.';
+const csReflex='No usar adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja. La indicación de un dispositivo depende de la causa, el momento, el fenotipo ventricular, el riesgo hemorrágico y vascular y la estrategia de recuperación o destino.';
+const csOxygen='Oxígeno solo ante hipoxemia. Elegir con cautela el soporte ventilatorio, porque la inducción y la presión positiva pueden precipitar el colapso.';
+
 // Selected branches of the canonical adult modules. Never infer a drug, device,
 // dose or diagnosis from the presenting text. Checks gate the simulated document,
 // not time-critical care. Dose-bearing lines require a separately verified profile.
@@ -213,8 +228,114 @@ const branches:Record<GuideKey,Branch[]>={
       warning:'Una ecografía limitada no excluye el cuadro. No retrasar el control de la causa por medidas de soporte.',
     },
   ],
+  'undifferentiated-shock':[
+    {
+      id:'hypovolemic',label:'Fenotipo hipovolémico o hemorrágico',
+      checks:[shockPhenotype+' Fenotipo de trabajo: hipovolémico o hemorrágico.',shockCause,
+        'He valorado si hay hemorragia. Si la hay, sigue la vía de hemoderivados y control del foco y no cristaloide repetido.'],
+      initial:shockInitial,
+      steps:[['Hemorragia: hemoderivados y control del foco','Si hay hemorragia, activar la vía de hemoderivados y de control del foco. No repetir cristaloide como tratamiento de la hemorragia. En el contexto traumático, seguir trauma-major-hemorrhage. En la gestación, seguir obstetric-emergencies.'],
+        ['Líquido solo si procede','Dar líquido solo si es probable que responda y no hay congestión. Con fenotipo incierto, usar alícuotas pequeñas con reevaluación tras cada una.'],
+        ['Derivación a la causa',shockRoute]],
+      monitor:shockMonitor,destination:shockDestination,
+      warning:'La hemorragia no se trata con cristaloide repetido. '+shockBlind,
+    },
+    {
+      id:'distributive',label:'Fenotipo distributivo (séptico, anafiláctico, neurogénico o suprarrenal)',
+      checks:[shockPhenotype+' Fenotipo de trabajo: distributivo.',shockCause,
+        'He valorado el síndrome concreto (séptico, anafiláctico, neurogénico o suprarrenal). El shock neurogénico solo se considera tras abordar la hemorragia y otras causas.'],
+      initial:shockInitial,
+      steps:[['Vasopresor y control del foco concordantes','Ante shock distributivo persistente, iniciar pronto vasopresor y control del foco concordantes con el síndrome. No iniciar a ciegas el tratamiento de sepsis si la fisiología no está clasificada.'],
+        ['Líquido solo si procede','Dar líquido solo si es probable que responda y no hay congestión, con reevaluación dinámica.'],
+        ['Derivación a la causa','Infección plausible: sepsis-shock. Reacción alérgica: anaphylaxis. Sospecha endocrina: adrenal-crisis. Causa relacionada con el embarazo: obstetric-emergencies. Consultar el módulo de perfusiones de vasoactivos e inotrópicos para posición y seguridad. Sus pautas no se seleccionan aquí.']],
+      monitor:shockMonitor,destination:shockDestination,
+      warning:shockBlind,
+    },
+    {
+      id:'cardiogenic',label:'Fenotipo cardiogénico',
+      checks:[shockPhenotype+' Fenotipo de trabajo: cardiogénico, con fallo ventricular o congestión.',shockCause,
+        'He descartado una causa obstructiva (TEP, taponamiento o neumotórax a tensión) antes de derivar al circuito cardiogénico.'],
+      initial:shockInitial,
+      steps:[['Sin volumen automático','Ante congestión, no dar líquido. Con fallo ventricular, sin bolos grandes automáticos: derivar a cardiogenic-shock, que valora una prueba de volumen pequeña solo si es plausible una hipovolemia verdadera o un ventrículo derecho dependiente de precarga. No iniciar a ciegas tratamiento de sepsis. No aplicar pautas cardiogénicas sin confirmar el fenotipo.'],
+        ['Derivación a la causa','Derivar a cardiogenic-shock para estadio SCAI, causa, presión y bajo gasto. El infarto agudo y las lesiones mecánicas se tratan en esa guía.']],
+      monitor:shockMonitor,destination:shockDestination,
+      warning:shockBlind,
+    },
+    {
+      id:'obstructive',label:'Fenotipo obstructivo (TEP masivo, taponamiento, neumotórax a tensión)',
+      checks:[shockPhenotype+' Fenotipo de trabajo: obstructivo.',shockCause,
+        'He identificado la sospecha obstructiva concreta (TEP masivo, taponamiento o neumotórax a tensión) y la derivo a su guía. No la trato como shock cardiogénico.'],
+      initial:shockInitial,
+      steps:[['Derivación a la causa obstructiva','Tratar la causa obstructiva con su guía propia: pulmonary-embolism, cardiac-tamponade-pericardial-emergency o tension-pneumothorax. Su tratamiento definitivo difiere del shock cardiogénico. Esta propuesta no selecciona líquido ni vasoactivos para ellas.']],
+      monitor:shockMonitor,destination:shockDestination,
+      warning:'Un valor normal o una ecografía limitada negativa no descartan el shock. '+shockBlind,
+    },
+    {
+      id:'mixed',label:'Fenotipo mixto o aún sin clasificar',
+      checks:[shockPhenotype+' Fenotipo de trabajo: mixto o sin clasificar.',shockCause],
+      initial:shockInitial,
+      steps:[['Líquido solo con probable respuesta','Dar líquido solo si es probable que responda y no hay congestión. Con fenotipo incierto, usar alícuotas pequeñas con reevaluación dinámica (por ejemplo, elevación pasiva de las piernas con cambio del volumen sistólico, si es factible).'],
+        ['Búsqueda dirigida de la causa','Usar ecografía cardiaca, pulmonar, venosa y abdominal dirigida solo como complemento de la historia, la exploración y la imagen formal. Identificar fallo ventricular, congestión, derrame pericárdico, neumotórax, líquido libre y foco probable.'],
+        ['Derivación a la causa',shockRoute]],
+      monitor:shockMonitor,destination:shockDestination,
+      warning:shockBlind+' Considerar shock neurogénico solo tras abordar la hemorragia y otras causas.',
+    },
+  ],
+  'cardiogenic-shock':[
+    {
+      id:'cs-hypotension',label:'Shock cardiogénico con hipotensión que compromete la perfusión',
+      checks:[csPump+' Hay hipotensión que amenaza la perfusión.',csObstructive],
+      initial:csInitial,
+      steps:[['Tratar la causa','Activar la reperfusión en el infarto agudo, corregir la arritmia inestable y buscar tratamiento estructural o cardiotorácico urgente ante rotura del músculo papilar, septal o de pared libre o catástrofe valvular.'],
+        ['Primero la presión','Con hipotensión que amenaza la perfusión, la noradrenalina es un primer inopresor razonable mientras se trata la causa. Titular a un objetivo individualizado de presión y perfusión, con registro de ritmo, perfusión de las extremidades, diuresis y lactato. Esta propuesta no fija dosis, concentración ni velocidad. Consultar el módulo de perfusiones de vasoactivos e inotrópicos y la calculadora de perfusiones, sujetos a producto y protocolo local.','bfd0b6b2c71ce2'],
+        ['Oxígeno, ventilación y volumen',csOxygen+' Sin bolos grandes automáticos. Si es plausible una hipovolemia verdadera o un shock derecho dependiente de precarga, solo una prueba de volumen pequeña con reevaluación inmediata de pulmón, congestión venosa y perfusión. Detener si empeora la congestión o no mejora la perfusión.','c7afbb59e77492'],
+        ['Escalada sin automatismos',csReflex]],
+      monitor:csMonitor,destination:csDestination,
+      warning:'La presión adecuada no excluye el shock. No añadir un inotrópico para corregir una hipotensión sin haber tratado antes la presión.',
+    },
+    {
+      id:'cs-low-output',label:'Bajo gasto con presión adecuada o ya corregida',
+      checks:[csPump+' Persiste la hipoperfusión por bajo gasto, aunque la presión sea adecuada.',csObstructive,
+        'He corregido o descartado una presión inadecuada, una arritmia, una precarga insuficiente y una causa reversible antes de plantear un inotrópico.'],
+      initial:csInitial,
+      steps:[['Antes de un inotrópico','Corregir presión, ritmo, precarga y causa reversible. Valorar la perfusión y no una cifra aislada de presión. Sin bolos grandes automáticos.'],
+        ['Inotrópico selectivo','Añadir un inotrópico solo ante hipoperfusión persistente por bajo gasto, tras corregir presión, ritmo, precarga y causa reversible. Titular según perfusión y gasto cardiaco. Detener o reducir ante taquiarritmia, isquemia o hipotensión que empeora. La milrinona no sustituye por defecto a otro inotrópico en hipotensión o insuficiencia renal. Esta propuesta no fija dosis, concentración ni velocidad.','214315df20135c'],
+        ['Escalada sin automatismos',csReflex]],
+      monitor:csMonitor,destination:csDestination,
+      warning:'No usar un inotrópico antes de corregir presión, ritmo, precarga y causa reversible. '+csOxygen,
+    },
+    {
+      id:'cs-reperfusion',label:'Infarto agudo de miocardio como causa del shock',
+      checks:[csPump+' La causa probable es un infarto agudo de miocardio.'],
+      initial:csInitial,
+      steps:[['Reperfusión','Tratar la causa de inmediato. Activar la reperfusión del infarto agudo con el equipo de cardiología y la vía de shock.'],
+        ['Soporte mientras se trata la causa','Aplicar la rama de presión o de bajo gasto que corresponda. '+csReflex],
+        ['Complicaciones mecánicas','Si hay sospecha de lesión mecánica, obtener ecocardiografía experta y tratamiento estructural o cardiotorácico urgente.']],
+      monitor:csMonitor,destination:csDestination,
+      warning:'Reperfundir no sustituye la reevaluación del estadio SCAI. '+csReflex,
+    },
+    {
+      id:'cs-mechanical',label:'Arritmia inestable o lesión mecánica y valvular',
+      checks:[csPump+' La causa probable es una arritmia inestable o una lesión mecánica o valvular.',csObstructive],
+      initial:csInitial,
+      steps:[['Arritmia inestable','Corregir la arritmia inestable. Consultar adult-arrhythmias para el circuito de arritmias.'],
+        ['Lesión estructural','Buscar tratamiento estructural o cardiotorácico urgente ante rotura del músculo papilar, septal o de pared libre o catástrofe valvular. Obtener ecocardiografía experta y hemodinámica invasiva si el fenotipo o la respuesta siguen inciertos.'],
+        ['Escalada sin automatismos',csReflex]],
+      monitor:csMonitor,destination:csDestination,
+      warning:csReflex,
+    },
+    {
+      id:'cs-obstructive',label:'Sospecha obstructiva · no es fallo primario de bomba',
+      checks:['He identificado una sospecha de causa obstructiva (TEP, taponamiento o neumotórax a tensión) y la derivo a su guía. Esta rama no propone tratamiento cardiogénico.'],
+      initial:csInitial,
+      steps:[['Derivación a la causa obstructiva','Tratar la causa obstructiva con su guía propia: pulmonary-embolism, cardiac-tamponade-pericardial-emergency o tension-pneumothorax. Su tratamiento definitivo difiere del shock cardiogénico. Esta propuesta no selecciona vasoactivo ni inotrópico para estas causas.']],
+      monitor:csMonitor,destination:csDestination,
+      warning:'No tratar un shock obstructivo como cardiogénico. '+csReflex,
+    },
+  ],
 };
 
+const pregnancyReferral='Si hay gestación o una causa relacionada con el embarazo, seguir la guía obstétrica obstetric-emergencies.';
 const scope='He confirmado que se trata de un adulto no gestante y he revisado alergias, medicación e interacciones del episodio.';
 
 /** Browse without satisfying checks or creating episode actions. */
@@ -246,6 +367,8 @@ export const pendingScope:Record<GuideKey,string>={
   'upper-gi-bleeding':'Sin pauta predeterminada de IBP ni vasoactivo. IMP12-HDA-01 e IMP12-HDA-02 · selección manual aprobada en simulación y conciliación por producto. IBP intermitente solo de consulta.',
   'cardiac-tamponade-pericardial-emergency':'La propuesta no valida la técnica, el volumen de drenaje ni el soporte definitivo.',
   'tension-pneumothorax':'Técnica y material previstos sujetos a comprobación. No acredita descompresión ni drenaje realizados.',
+  'undifferentiated-shock':'Clasificación de fenotipo y derivación a la guía de la causa. Sin líquido, vasopresor ni tratamiento de sepsis o cardiogénico seleccionados de forma automática. Sin pautas de hemoderivados ni de perfusión. No acredita reanimación realizada.',
+  'cardiogenic-shock':'Sin pauta individual de vasopresor ni de inotrópico. Dosis, rango de inicio, preparación, concentración y fórmula de bomba: fuente única en vasoactive-inotrope-infusions y en la calculadora de perfusiones, que siguen pendientes de revisión clínica y sujetas a producto y protocolo local. Esta guía no lleva cifras de fármaco. Consultar el módulo y la calculadora de perfusiones. No usar adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja. No acredita reperfusión ni soporte realizados.',
 };
 
 // Detect explicit conflicts only. Free text cannot establish anatomical suitability.
@@ -274,7 +397,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const age=episode.values.age;
   if(!branch)hold('*','Seleccionar una rama clínica de esta guía.');
   if(!age||!/^\d+(?:\.\d+)?$/u.test(age)||Number(age)>120)hold('*','Registrar una edad válida en años en la historia.');
-  else if(Number(age)<18)exclude(id,'Fuera del alcance de adulto.','NO INDICADO');
+  else if(Number(age)<18)exclude(id,key==='undifferentiated-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Neonatos y quemados requieren sus vías específicas.':key==='cardiogenic-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.':'Fuera del alcance de adulto.','NO INDICADO');
   if(episode.blocking||episode.conflicts.length||episode.needsReview.length)
     hold('*','Resolver los bloqueos, discrepancias y datos pendientes de revisión en la historia.');
   if(!branch)return {missing,blocks,actions:[],initial:[],lines:[],monitoring:[],destination:[],warnings:[],sourceIds:[]};
@@ -370,7 +493,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     hold('*','Falta una fuente verificable para esta rama.');
   for(const check of [scope,...branch.checks]){
     const answer=answers[check];
-    if(answer==='no')exclude(id,'Criterio no cumplido. '+check,'NO INDICADO');
+    if(answer==='no')exclude(id,'Criterio no cumplido. '+check+(check===scope&&(key==='undifferentiated-shock'||key==='cardiogenic-shock')?' '+pregnancyReferral:''),'NO INDICADO');
     else if(answer!=='yes')hold('*','Pendiente de confirmar. '+check);
   }
   if(missing.length){
@@ -449,6 +572,9 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     if(!profile)warnings.push('Sin vasoactivo individualizado. La profilaxis no sustituye la selección del vasoactivo.');
     if(!focus||selection.focusConfirmed!==true)warnings.push('Sin técnica de control del foco seleccionada y confirmada. Revisar localización y viabilidad por separado.');
   }
+  if(key==='undifferentiated-shock'&&!choice)warnings.push('Sin tratamiento de la causa seleccionado. Derivar a la guía o plan de la causa. No iniciar a ciegas el tratamiento de sepsis ni el cardiogénico.');
+  if(branchId==='cs-hypotension')warnings.push('Sin vasopresor individualizado. La referencia de noradrenalina no confirma producto, concentración, dosis ni velocidad.');
+  if(branchId==='cs-low-output')warnings.push('Sin inotrópico individualizado. La referencia no confirma producto, concentración, dosis ni velocidad.');
   if(considered.length)warnings.push('Alternativas valoradas y NO seleccionadas por el revisor. Sin indicación de uso.\n'+considered.join('\n'));
   return {missing,blocks,actions,initial,lines,monitoring:[branch.monitor],
     destination:[branch.destination],warnings,sourceIds};

@@ -202,11 +202,58 @@ class ModularCoreTests(unittest.TestCase):
         aorta = ' '.join(load(ROOT, 'acute-aortic-syndrome').split())
         tamponade = ' '.join(load(
             ROOT, 'cardiac-tamponade-pericardial-emergency').split())
-        for invariant in ('SCAI stage', '8 mg to a final volume of 100 mL = 80 micrograms/mL',
-                          '250 mg/100 mL = 2,500 micrograms/mL',
-                          'Do not give automatic large fluid boluses',
-                          'temporary mechanical circulatory support reflexively'):
+        for invariant in ('SCAI stage', 'Do not give automatic large fluid boluses',
+                          'temporary mechanical circulatory support reflexively',
+                          'use `vasoactive-inotrope-infusions` as the single source'):
             self.assertIn(invariant, shock)
+        # Owner decision D3 (2026-12-17): the duplicated norepinephrine/dobutamine recipes live only in the infusion module.
+        for retired in ('8 mg to a final volume of 100 mL = 80 micrograms/mL',
+                        '250 mg/100 mL = 2,500 micrograms/mL', 'Pump rate = dose'):
+            self.assertNotIn(retired, shock)
+        infusions = ' '.join(load(ROOT, 'vasoactive-inotrope-infusions').split())
+        for source in ('8 mg/100 mL = 80 micrograms/mL', '250 mg to a final volume of 100 mL = 2,500 micrograms/mL'):
+            self.assertIn(source, infusions)
+        # Owner decisions D5/D6 (2026-12-17): local 100 micrograms/mL stays blocked; epinephrine infusion off-label in Spain.
+        self.assertIn('stays BLOCKED for pump use until the INFARMED', infusions)
+        self.assertIn('Off-label in Spain', infusions)
+        # D2: ESC HF 2026 Table 10 cited for referral only, without turning class IIa/III into indications or prohibitions.
+        for cited in ('Table of Recommendations 10', 'class IIa, level B1', 'class III, level B1', 'no device selection'):
+            self.assertIn(cited, shock)
+        # D2-P1/P2 (2026-12-17): the drug figures live only in vasoactive-inotrope-infusions; cardiogenic-shock keeps only the qualitative text.
+        for retired in ('0.02--0.1 micrograms/kg/min', '2.5--5 micrograms/kg/min', '3 mL/h with', '4.8 mL/h', '9.6 mL/h',
+                        'Provisional figures retained here', 'not a milrinone dose', '80 kg'):
+            self.assertNotIn(retired, shock)
+        for kept in ('Titrate every 2--5 minutes', 'often initially MAP at least 65 mm Hg',
+                     'stop or reduce for tachyarrhythmia, ischemia or worsening hypotension',
+                     'Milrinone is not a default substitute in hypotensive or renally impaired patients',
+                     'starting dose range and the pump-rate formula: use `vasoactive-inotrope-infusions` as the single source',
+                     'no dose, mixture or pump-rate figure is kept in this section'):
+            self.assertIn(kept, shock)
+        self.assertIn('Draft reference start 0.05--0.1 micrograms/kg/min, individualized', infusions)
+        self.assertIn('Label: start 0.5--1 micrograms/kg/min', infusions)
+        self.assertIn('ACC 2025 expert consensus gives 0.05--1 micrograms/kg/min', infusions)
+        self.assertIn('ESC 2026 heart-failure guidelines (Supplementary Table S16) give 0.2--1.0 micrograms/kg/min', infusions)
+        # P3: the off-label notice missing from the calculator is a release blocker of the infusion module.
+        self.assertIn('Release blocker (owner decision 2026-12-17):**', infusions)
+        # P4: children are routed to pediatric-shock from cardiogenic-shock too.
+        self.assertIn('Referral for age under 18 (owner decision 2026-12-17):** children are routed to `pediatric-shock`', shock)
+        # m-1, m-2: journal named; class III stated as a recommendation against use.
+        self.assertIn('Eur Heart J 2026;47(38):5346-5457', shock)
+        self.assertIn('class III, level B1: a recommendation against its use, because of risk of harm', shock)
+        self.assertNotIn('at risk of harm', shock)
+        # m-5: only what the source reconciliation verified for the AEMPS labels.
+        self.assertIn('only section 4.1 (indications) was checked', infusions)
+        self.assertNotIn('the AEMPS labels cited in the 2026-12-17', infusions)
+        # m-4: sources actually reviewed for the practice statements.
+        self.assertIn('in the sources reviewed (SSC 2026, ERC 2025 ALS and the ESICM 2014 consensus; no trauma guideline was consulted)',
+                      ' '.join(load(ROOT, 'undifferentiated-shock').split()))
+        # m-6: the registry note no longer calls the retained figures pump-ready examples.
+        import json as _json
+        note = _json.loads((ROOT.parent / 'clinical/references/evidence-registry.json').read_text(encoding='utf8'))['modules']['cardiogenic-shock']['note']
+        self.assertNotIn('pump-ready examples', note)
+        self.assertIn('keeps no drug dose, mixture or pump-rate figure', note)
+        # D7 (2026-12-17): pregnancy or pregnancy-related cause is routed to obstetric-emergencies.
+        self.assertIn('pregnancy or a pregnancy-related cause is routed to `obstetric-emergencies`', shock)
         for invariant in ('ESC 2024 anti-impulse targets: HR at most 60/min', 'SBP below 120 mm Hg',
                           '2 g to a final volume of 100 mL = 20 mg/mL',
                           'Never start a pure vasodilator before impulse control',
