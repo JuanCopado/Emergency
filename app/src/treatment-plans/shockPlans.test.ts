@@ -1,0 +1,275 @@
+import {describe,expect,it} from 'vitest';
+import {buildGuideCase,guideAlternatives,guideBranches,pendingScope} from './guideCase';
+import {guideChoices} from './guideInterventions';
+import type {Selection} from './guideInterventions';
+import {guideKeys,guideReference} from './guideReference';
+import {planDocumentText} from './planDocument';
+import type {EpisodePlanFacts} from './episodePlanFacts';
+import {actionEvidenceRefs} from './evidenceRefs';
+import paths from '../clinical-guides/decisionPaths.json';
+
+// IMP-12 · grupo 2A · shock indiferenciado y shock cardiogénico. Casos sintéticos, sin paciente.
+type Key='undifferentiated-shock'|'cardiogenic-shock';
+const episode=(age:string|undefined):EpisodePlanFacts=>({
+  caseText:'Episodio ficticio IMP-12 shock',values:age===undefined?{}:{age},facts:{},conflicts:[],blocking:false,
+  allergies:'',meds:'',reconciliation:{},needsReview:[],baselines:[],notices:[],
+});
+const adult=episode('52');
+const yes=(checks:string[])=>Object.fromEntries(checks.map(c=>[c,'yes' as const]));
+const checksOf=(key:Key,branch:string)=>guideBranches(key).find(b=>b.id===branch)!.checks;
+const build=(key:Key,branch:string,selection:Selection={},ep=adult)=>
+  buildGuideCase(key,branch,yes(checksOf(key,branch)),ep,undefined,selection);
+const alternativesText=(key:Key,branch:string)=>JSON.stringify(guideAlternatives(key).find(b=>b.id===branch));
+const UNDIFFERENTIATED=['hypovolemic','distributive','cardiogenic','obstructive','mixed'];
+const CARDIOGENIC=['cs-hypotension','cs-low-output','cs-reperfusion','cs-mechanical','cs-obstructive'];
+const CAUSES=['sepsis-shock','cardiogenic-shock','trauma-major-hemorrhage','anaphylaxis','pulmonary-embolism',
+  'cardiac-tamponade-pericardial-emergency','tension-pneumothorax','adrenal-crisis','obstetric-emergencies'];
+// Any rate, concentration, dose or mixture would be an invented or YELLOW pump example.
+const NUMERIC_ORDER=/mL\/h|micro?gramos?|mcg|µg|\bmg\b|unidades\/min|\/kg\/min|\d+\s?mL de/i;
+
+describe('IMP-12 2A · registro y algoritmo consultable sin formulario',()=>{
+  it('registra ambos cuadros con sus ramas y mantiene los seis previos',()=>{
+    expect(guideKeys).toHaveLength(8);
+    expect(guideKeys.slice(0,6)).toEqual(['potassium-emergencies','hypertensive-emergencies','cns-infection',
+      'upper-gi-bleeding','cardiac-tamponade-pericardial-emergency','tension-pneumothorax']);
+    expect(guideKeys.slice(6)).toEqual(['undifferentiated-shock','cardiogenic-shock']);
+    expect(guideBranches('undifferentiated-shock').map(b=>b.id)).toEqual(UNDIFFERENTIATED);
+    expect(guideBranches('cardiogenic-shock').map(b=>b.id)).toEqual(CARDIOGENIC);
+  });
+  it.each(['undifferentiated-shock','cardiogenic-shock'] as const)('%s · la referencia es no ejecutable, sin tratamientos ni pauta y con estado parcial',key=>{
+    const doc=guideReference(key);
+    expect(doc.mode).toBe('REFERENCIA');
+    expect(doc.treatments).toEqual([]);
+    const text=planDocumentText(doc);
+    expect(text).toContain('runtime_allowed=false');
+    expect(text).not.toContain('PLAN CLÍNICO COMPLETO');
+    expect(text).not.toMatch(NUMERIC_ORDER);
+    expect(doc.sources.some(s=>s.url===paths[key].reference)).toBe(true);
+    expect(pendingScope[key]).toMatch(/No acredita/);
+    // Branches, steps and alternatives are readable with no case, no answers and no episode.
+    for(const b of guideAlternatives(key))expect(b.steps.length).toBeGreaterThan(0);
+  });
+  it('indiferenciado · la referencia deriva a todas las causas del canon y remite a niños a la guía pediátrica',()=>{
+    const doc=guideReference('undifferentiated-shock');
+    const text=planDocumentText(doc);
+    for(const cause of CAUSES)expect(text).toContain(cause);
+    expect(text).toContain('pediatric-shock');
+    expect(text).toMatch(/fenotipo/i);
+    for(const phenotype of ['hipovolémico o hemorrágico','distributivo','cardiogénico','obstructivo','mixto'])expect(text).toContain(phenotype);
+    expect(text).toContain('La hemorragia sigue la vía de hemoderivados y control del foco, no cristaloide repetido');
+    expect(text).toContain('Dar líquido solo si es probable que responda y no hay congestión');
+    expect(text).toMatch(/No iniciar a ciegas el tratamiento de sepsis ni el cardiogénico/);
+  });
+  it('cardiogénico · la referencia recoge SCAI, hipotensión ausente, volumen, inopresor, inotrópico, reperfusión y destino',()=>{
+    const text=planDocumentText(guideReference('cardiogenic-shock'));
+    for(const term of ['estadio SCAI','La hipotensión puede faltar','Sin bolos grandes automáticos','noradrenalina es un primer inopresor',
+      'solo ante hipoperfusión persistente por bajo gasto','reperfusión en el infarto agudo','obstructivo','cuidados intensivos cardiológicos',
+      'soporte circulatorio mecánico temporal de forma refleja','5–15 minutos'])expect(text).toContain(term);
+  });
+});
+
+describe('IMP-12 2A · shock indiferenciado · fenotipo, derivación y fluidos',()=>{
+  it.each(UNDIFFERENTIATED)('%s · cada rama avisa de no iniciar a ciegas sepsis ni tratamiento cardiogénico y conserva la derivación',branch=>{
+    const text=alternativesText('undifferentiated-shock',branch);
+    expect(text).toMatch(/No iniciar a ciegas el tratamiento de sepsis ni el cardiogénico/);
+    expect(text).toMatch(/Derivación|Derivar/);
+  });
+  it('hipovolémico · la hemorragia va a hemoderivados y control del foco, no a cristaloide repetido',()=>{
+    const text=alternativesText('undifferentiated-shock','hypovolemic');
+    expect(text).toContain('No repetir cristaloide como tratamiento de la hemorragia');
+    expect(text).toContain('trauma-major-hemorrhage');
+    expect(text).toContain('obstetric-emergencies');
+    const ids=guideChoices('hypovolemic').map(c=>c.id);
+    expect(ids).toEqual(['blood-pathway','aliquots']);
+    const plan=build('undifferentiated-shock','hypovolemic',{option:'blood-pathway',confirmed:true});
+    expect(plan.missing).toEqual([]);
+    expect(plan.actions.some(a=>a.title==='Propuesta parcial · Vía de hemoderivados y control del foco')).toBe(true);
+    expect(plan.lines).toEqual([]);
+    expect(JSON.stringify(plan)).not.toMatch(NUMERIC_ORDER);
+  });
+  it('el líquido solo se ofrece donde procede y siempre como referencia sin volumen ni línea',()=>{
+    for(const branch of ['hypovolemic','distributive','mixed'])expect(guideChoices(branch).map(c=>c.id)).toContain('aliquots');
+    for(const branch of ['cardiogenic','obstructive'])expect(guideChoices(branch)).toEqual([]);
+    const aliquots=guideChoices('mixed').find(c=>c.id==='aliquots')!;
+    expect(aliquots.line).toBeUndefined();
+    expect(aliquots.confirm).toMatch(/probable respuesta/);
+    expect(aliquots.confirm).toMatch(/descartado congestión/);
+    expect(aliquots.confirm).toMatch(/hemorragia no es la causa dominante/);
+    const plan=build('undifferentiated-shock','mixed',{option:'aliquots',confirmed:true});
+    expect(plan.missing).toEqual([]);
+    expect(plan.lines).toEqual([]);
+    expect(JSON.stringify(plan)).not.toMatch(NUMERIC_ORDER);
+  });
+  it.each([['cardiogenic','aliquots'],['obstructive','aliquots'],['distributive','blood-pathway'],['mixed','blood-pathway'],
+    ['hypovolemic','inotrope'],['mixed','norepinephrine']])('%s · una alternativa ajena (%s) bloquea la propuesta y no se proyecta',(branch,option)=>{
+    const plan=build('undifferentiated-shock',branch,{option,confirmed:true});
+    expect(plan.missing).toContain('Revisar la alternativa. No corresponde a esta rama.');
+    expect(JSON.stringify(plan.actions)).not.toContain('Propuesta parcial · ');
+  });
+  it('un líquido sin confirmar probable respuesta y ausencia de congestión no entra en la propuesta',()=>{
+    const plan=build('undifferentiated-shock','distributive',{option:'aliquots'});
+    expect(plan.missing).toContain('Confirmar indicación y exclusiones de la alternativa elegida.');
+    expect(plan.actions.some(a=>a.title.startsWith('Propuesta parcial'))).toBe(false);
+  });
+  it.each(UNDIFFERENTIATED)('%s · sin selección automática: no hay opción preseleccionada, línea de tratamiento ni vasoactivo',branch=>{
+    const plan=build('undifferentiated-shock',branch);
+    expect(plan.missing).toEqual([]);
+    expect(plan.lines).toEqual([]);
+    expect(plan.actions.every(a=>a.status==='CONDICIONAL'&&!a.title.startsWith('Propuesta parcial'))).toBe(true);
+    expect(plan.warnings.join(' ')).toContain('Sin tratamiento de la causa seleccionado');
+    expect(JSON.stringify(plan)).not.toMatch(NUMERIC_ORDER);
+    expect(JSON.stringify(plan)).not.toMatch(/noradrenalina es un primer inopresor/);
+  });
+  it('obstructivo · deriva a TEP, taponamiento y neumotórax a tensión y no selecciona líquido ni vasoactivos',()=>{
+    const text=alternativesText('undifferentiated-shock','obstructive');
+    for(const id of ['pulmonary-embolism','cardiac-tamponade-pericardial-emergency','tension-pneumothorax'])expect(text).toContain(id);
+    expect(text).toContain('no selecciona líquido ni vasoactivos');
+    expect(text).toContain('difiere del shock cardiogénico');
+  });
+  it('cardiogénico y distributivo no activan el tratamiento ajeno',()=>{
+    expect(alternativesText('undifferentiated-shock','cardiogenic')).toContain('Derivar a cardiogenic-shock');
+    expect(alternativesText('undifferentiated-shock','cardiogenic')).toContain('no dar líquido');
+    const distributive=alternativesText('undifferentiated-shock','distributive');
+    for(const id of ['sepsis-shock','anaphylaxis','adrenal-crisis','obstetric-emergencies'])expect(distributive).toContain(id);
+    expect(distributive).toContain('shock neurogénico solo se considera tras abordar la hemorragia');
+  });
+});
+
+describe('IMP-12 2A · shock cardiogénico · presión, bajo gasto, causa y escalada',()=>{
+  it('hipotensión: vasopresor como referencia; bajo gasto: inotrópico solo tras corregir; sin soporte mecánico ni segunda amina',()=>{
+    expect(guideChoices('cs-hypotension').map(c=>c.id)).toEqual(['norepinephrine','volume-test']);
+    expect(guideChoices('cs-low-output').map(c=>c.id)).toEqual(['inotrope','volume-test']);
+    for(const branch of ['cs-reperfusion','cs-mechanical','cs-obstructive'])expect(guideChoices(branch)).toEqual([]);
+    const inotrope=guideChoices('cs-low-output').find(c=>c.id==='inotrope')!;
+    expect(inotrope.confirm).toMatch(/corregido antes la presión, el ritmo, la precarga y la causa reversible/);
+    for(const branch of CARDIOGENIC){
+      const all=[...guideChoices(branch)].map(c=>c.id+c.label).join(' ');
+      expect(all).not.toMatch(/(?<!nor)adrenalina|(?<!nor)epinefrina|dopamina|mecánic|ECMO|balón/i);
+      const text=alternativesText('cardiogenic-shock',branch);
+      expect(text).toContain('No usar adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja');
+    }
+  });
+  it.each(['cs-hypotension','cs-low-output'])('%s · ninguna alternativa lleva línea de dosis, concentración ni volumen',branch=>{
+    for(const c of guideChoices(branch)){
+      expect(c.line).toBeUndefined();
+      expect(c.detail).not.toMatch(/mL\/h|micro?gramos|\bmg\b|\/kg\/min/i);
+    }
+    const volume=guideChoices(branch).find(c=>c.id==='volume-test')!;
+    expect(volume.detail).toContain('Sin bolos grandes automáticos');
+    expect(volume.detail).toContain('no se proyecta como línea ni se preselecciona');
+  });
+  it.each([
+    ['cs-hypotension',{option:'norepinephrine',confirmed:true}],
+    ['cs-hypotension',{option:'volume-test',confirmed:true}],
+    ['cs-low-output',{option:'inotrope',confirmed:true}],
+    ['cs-low-output',{option:'volume-test',confirmed:true}],
+  ] as const)('%s · %j se proyecta como propuesta parcial sin pauta numérica ni línea',(branch,selection)=>{
+    const plan=build('cardiogenic-shock',branch,{...selection});
+    expect(plan.missing).toEqual([]);
+    expect(plan.lines).toEqual([]);
+    expect(plan.actions.some(a=>a.title.startsWith('Propuesta parcial · '))).toBe(true);
+    const text=plan.actions.map(a=>a.detail).join(' ')+plan.warnings.join(' ');
+    expect(text).not.toMatch(/mL\/h|micro?gramos|\bmg\b|\/kg\/min/i);
+    expect(plan.warnings.join(' ')).toMatch(/Sin (?:vasopresor|inotrópico) individualizado/);
+    expect(plan.warnings.join(' ')).toContain('borrador (YELLOW) sujeto a producto y protocolo local');
+    expect(plan.destination.join(' ')).toMatch(/cuidados intensivos cardiológicos/);
+    expect(plan.monitoring.join(' ')).toContain('Una respuesta transitoria de la presión no es resolución');
+  });
+  it.each([['cs-hypotension','inotrope'],['cs-low-output','norepinephrine'],['cs-reperfusion','inotrope'],['cs-reperfusion','norepinephrine'],
+    ['cs-obstructive','norepinephrine'],['cs-obstructive','inotrope'],['cs-mechanical','volume-test']])(
+    '%s · %s no se admite fuera de su rama (vasopresor primero, inotrópico solo con presión corregida)',(branch,option)=>{
+    const plan=build('cardiogenic-shock',branch,{option,confirmed:true});
+    expect(plan.missing).toContain('Revisar la alternativa. No corresponde a esta rama.');
+    expect(plan.actions.some(a=>a.title.startsWith('Propuesta parcial'))).toBe(false);
+  });
+  it('la hipotensión puede faltar: el bajo gasto con presión adecuada es una rama propia y la rama de hipotensión no se aplica sin ella',()=>{
+    const low=guideBranches('cardiogenic-shock').find(b=>b.id==='cs-low-output')!;
+    expect(low.checks.join(' ')).toContain('aunque la presión sea adecuada');
+    expect(alternativesText('cardiogenic-shock','cs-low-output')).toContain('Valorar la perfusión y no una cifra aislada de presión');
+    expect(build('cardiogenic-shock','cs-low-output').missing).toEqual([]);
+    const hypotension=guideBranches('cardiogenic-shock').find(b=>b.id==='cs-hypotension')!;
+    const answers=yes(hypotension.checks);
+    const noHypotension=hypotension.checks.find(c=>c.includes('hipotensión que amenaza la perfusión'))!;
+    const plan=buildGuideCase('cardiogenic-shock','cs-hypotension',{...answers,[noHypotension]:'no'},adult);
+    expect(plan.actions[0]!.status).toBe('NO INDICADO');
+    expect(plan.initial).toEqual([]);
+    expect(plan.lines).toEqual([]);
+  });
+  it.each(['cs-hypotension','cs-low-output','cs-reperfusion','cs-mechanical'])('%s · exige registrar el estadio SCAI; sin responder queda pendiente, no negativo',branch=>{
+    const checks=checksOf('cardiogenic-shock',branch);
+    const scai=checks.find(c=>c.includes('estadio SCAI'))!;
+    expect(scai).toBeTruthy();
+    const unknown=buildGuideCase('cardiogenic-shock',branch,{...yes(checks),[scai]:undefined},adult);
+    expect(unknown.missing).toContain('Pendiente de confirmar. '+scai);
+    expect(unknown.actions[0]!.status).toBe('PENDIENTE DE DATOS');
+    expect(unknown.blocks.some(b=>b.exclusion)).toBe(false);
+    const negative=buildGuideCase('cardiogenic-shock',branch,{...yes(checks),[scai]:'no'},adult);
+    expect(negative.actions[0]!.status).toBe('NO INDICADO');
+  });
+  it.each(['cs-hypotension','cs-low-output','cs-mechanical'])('%s · una causa obstructiva excluye la rama cardiogénica y remite a su guía',branch=>{
+    const checks=checksOf('cardiogenic-shock',branch);
+    const obstructive=checks.find(c=>c.includes('causa obstructiva'))!;
+    expect(obstructive).toBeTruthy();
+    const plan=buildGuideCase('cardiogenic-shock',branch,{...yes(checks),[obstructive]:'no'},adult);
+    expect(plan.actions[0]!.status).toBe('NO INDICADO');
+    expect(plan.lines).toEqual([]);
+    const text=alternativesText('cardiogenic-shock','cs-obstructive');
+    for(const id of ['pulmonary-embolism','cardiac-tamponade-pericardial-emergency','tension-pneumothorax'])expect(text).toContain(id);
+    expect(text).toContain('Su tratamiento definitivo difiere del shock cardiogénico');
+  });
+  it('infarto agudo · activa reperfusión y conserva la reevaluación y el destino',()=>{
+    const text=alternativesText('cardiogenic-shock','cs-reperfusion');
+    expect(text).toContain('Activar la reperfusión del infarto agudo');
+    const plan=build('cardiogenic-shock','cs-reperfusion');
+    expect(plan.missing).toEqual([]);
+    expect(plan.monitoring.join(' ')).toContain('5–15 minutos');
+    expect(plan.destination.join(' ')).toContain('SCAI C–E');
+    expect(plan.destination.join(' ')).toContain('equipo multidisciplinar de shock');
+  });
+});
+
+describe('IMP-12 2A · alcance, datos desconocidos y fuentes',()=>{
+  const first=(key:Key)=>guideBranches(key)[0]!.id;
+  it.each(['undifferentiated-shock','cardiogenic-shock'] as const)('%s · menor de edad queda excluido sin plan de adulto',key=>{
+    const checks=checksOf(key,first(key));
+    const plan=buildGuideCase(key,first(key),yes(checks),episode('12'),undefined,{});
+    expect(plan.missing).toContain('Fuera del alcance de adulto.');
+    expect(plan.actions[0]!.status).toBe('NO INDICADO');
+    expect(plan.lines).toEqual([]);
+    const text=planDocumentText(guideReference('undifferentiated-shock'));
+    expect(text).toContain('pediatric-shock');
+  });
+  it.each(['undifferentiated-shock','cardiogenic-shock'] as const)('%s · edad ausente o inválida es dato pendiente, no adulto ni negativo',key=>{
+    for(const age of [undefined,'','abc','150']){
+      const plan=buildGuideCase(key,first(key),yes(checksOf(key,first(key))),episode(age),undefined,{});
+      expect(plan.missing).toContain('Registrar una edad válida en años en la historia.');
+      expect(plan.initial).toEqual([]);
+    }
+  });
+  it.each([...UNDIFFERENTIATED.map(b=>['undifferentiated-shock',b] as const),...CARDIOGENIC.map(b=>['cardiogenic-shock',b] as const)])(
+    '%s / %s · sin respuestas el dato queda pendiente y con una negativa la rama se excluye',(key,branch)=>{
+    const checks=checksOf(key,branch);
+    const pending=buildGuideCase(key,branch,{},adult,undefined,{});
+    expect(pending.missing.filter(m=>m.startsWith('Pendiente de confirmar. ')).length).toBe(checks.length);
+    expect(pending.actions[0]!.status).toBe('PENDIENTE DE DATOS');
+    expect(pending.blocks.some(b=>b.exclusion)).toBe(false);
+    expect(pending.initial).toEqual([]);
+    for(const check of checks){
+      const excluded=buildGuideCase(key,branch,{...yes(checks),[check]:'no'},adult,undefined,{});
+      expect(excluded.actions[0]!.status).toBe('NO INDICADO');
+      expect(excluded.lines).toEqual([]);
+    }
+  });
+  it.each([...UNDIFFERENTIATED.map(b=>['undifferentiated-shock',b] as const),...CARDIOGENIC.map(b=>['cardiogenic-shock',b] as const)])(
+    '%s / %s · la propuesta cita fuentes canónicas verificables y no mezcla texto de otras patologías',(key,branch)=>{
+    const plan=build(key,branch);
+    expect(plan.missing).toEqual([]);
+    const refs=actionEvidenceRefs(plan.sourceIds.map(id=>({sources:[id]})),['guide']);
+    expect(refs.length).toBe(plan.sourceIds.length);
+    expect(refs.every(r=>r.catalog==='guide')).toBe(true);
+    const text=JSON.stringify(plan);
+    for(const foreign of ['IVT','potasio','toracostomía','pericardiocentesis guiada','Forrest','meningitis'])expect(text).not.toContain(foreign);
+    expect(plan.actions.every(a=>a.id.startsWith(key+'-'+branch+'-'))).toBe(true);
+    expect(plan.warnings.join(' ')).toContain('Alcance parcial · '+pendingScope[key]);
+  });
+});

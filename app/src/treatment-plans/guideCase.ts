@@ -574,8 +574,8 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     if(!focus||selection.focusConfirmed!==true)warnings.push('Sin técnica de control del foco seleccionada y confirmada. Revisar localización y viabilidad por separado.');
   }
   if(key==='undifferentiated-shock'&&!choice)warnings.push('Sin tratamiento de la causa seleccionado. Derivar a la guía o plan de la causa. No iniciar a ciegas el tratamiento de sepsis ni el cardiogénico.');
-  if(branchId==='cs-hypotension'&&choice?.id!=='norepinephrine')warnings.push('Sin vasopresor individualizado. La referencia de noradrenalina no confirma producto, concentración, dosis ni velocidad.');
-  if(branchId==='cs-low-output'&&choice?.id!=='inotrope')warnings.push('Sin inotrópico individualizado. La referencia no confirma producto, concentración, dosis ni velocidad.');
+  if(branchId==='cs-hypotension')warnings.push('Sin vasopresor individualizado. La referencia de noradrenalina no confirma producto, concentración, dosis ni velocidad.');
+  if(branchId==='cs-low-output')warnings.push('Sin inotrópico individualizado. La referencia no confirma producto, concentración, dosis ni velocidad.');
   if(considered.length)warnings.push('Alternativas valoradas y NO seleccionadas por el revisor. Sin indicación de uso.\n'+considered.join('\n'));
   return {missing,blocks,actions,initial,lines,monitoring:[branch.monitor],
     destination:[branch.destination],warnings,sourceIds};
