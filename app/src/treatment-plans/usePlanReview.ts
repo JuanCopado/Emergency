@@ -1,3 +1,4 @@
+import {guideExpired} from './guideValidity';
 import type {Dispatch,SetStateAction} from 'react';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {allowActionReview,reviewedActionsText,sharedReasons,type ReviewAction} from './actionReview';
@@ -39,7 +40,7 @@ export function usePlanReview(items: readonly ReviewAction[], missing: readonly 
   const entry=slot.review?.snapshot===snapshot?slot.review:null;
   const reviewedIds=entry?.actionIds??[];
   const complete=entry?.complete===true;
-  const canClose=(ids:readonly string[])=>items.length>0&&!missing.length&&!episode.conflicts.length&&new Set(items.map(action=>action.id)).size===items.length&&
+  const canClose=(ids:readonly string[])=>!guideExpired(condition)&&items.length>0&&!missing.length&&!episode.conflicts.length&&new Set(items.map(action=>action.id)).size===items.length&&
     items.every(action=>allowActionReview(action)&&action.sources.every(id=>Boolean(sources[id]))&&ids.includes(action.id));
   const canTransfer=Boolean(episode.caseText)&&!draft.therapeuticPlan&&!draft.adultPlanDocuments?.conflicts.length;
   const transferred=complete&&draft.adultPlanReview?.condition===condition&&

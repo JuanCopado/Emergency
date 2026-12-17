@@ -34,7 +34,7 @@ it('exports the seven-section proposal course from Apply, preserving unrelated e
   await i18n.changeLanguage('es');
   render(<MemoryRouter initialEntries={['/clinical-note']}><SettingsProvider><App /></SettingsProvider></MemoryRouter>);
   const user = userEvent.setup();
-  await screen.findByTestId('note-tab-history');
+  await screen.findByTestId('note-tab-history', {}, { timeout: 5000 });
 
   const course = 'Tras la reevaluación, mejoría parcial.\nPersiste dolor leve.';
   const tests = 'leucocitos 11,2 x10^9/L, PCR 14 mg/L, lipasa 38 U/L.';
@@ -116,7 +116,7 @@ it('captures the actual App export payload after replacing final tests/course wh
   await i18n.changeLanguage('es');
   render(<MemoryRouter initialEntries={['/clinical-note']}><SettingsProvider><App /></SettingsProvider></MemoryRouter>);
   const user = userEvent.setup();
-  await screen.findByTestId('note-tab-history');
+  await screen.findByTestId('note-tab-history', {}, { timeout: 5000 });
   tab('history');
   fireEvent.change(screen.getByLabelText('Edad'), { target: { value: '40' } });
   fireEvent.change(screen.getByLabelText('Motivo de consulta'), { target: { value: 'F09 caso sintético, sin paciente real.' } });

@@ -1,12 +1,24 @@
+import {isGuideKey} from '../clinical-guides/guidePlanKeys';
+import {guideExpired} from './guideValidity';
 import type {IntegrationState} from '../clinical-note/integration/engine';
 import type {EpisodePlanReview,EpisodePlanSlot} from './episodePatient';
 
-const BEGIN='Tratamiento del episodio · propuesta revisada en evaluación local';
-const END='Fin de la propuesta terapéutica revisada.';
+import copy from '../../../clinical/qa/document-labels.json';
+import type {DocumentLanguage} from '../clinical-note/documentLanguage';
+
+export function documentCopy(language?:DocumentLanguage|null){
+  return copy[language==='pt-PT'?'pt':language==='es-ES'||!language?'es':language];
+}
+export function reportHeading(language:DocumentLanguage|null|undefined,partial:boolean){
+  const labels=documentCopy(language);
+  return (partial?labels.partial:labels.reviewed)+' '+labels.scope+':';
+}
+const boundaries=Object.values(copy);
 export type DocumentKey='plan'|'final'|'report';
 type Part={base:string;segment:string;begin:string;active:boolean;seeded?:string};
 export type EpisodePlanDocuments={parts:Record<DocumentKey,Part>;conflicts:DocumentKey[];withdrawn:{destination:DocumentKey;text:string}[]};
 type State={
+  language?:DocumentLanguage|null;
   adultPlanReview:EpisodePlanReview|null;adultPlanRevision:number;adultPlanDocuments:EpisodePlanDocuments|null;
   adultPlanDrafts:Record<string,EpisodePlanSlot>;workspaceText:string;workspaceFinal:string;
   workspaceFinalOrigin:{generatedFrom:string;reviewedAgainst?:string}|null;
@@ -21,20 +33,50 @@ function put<T extends State>(s:T,key:DocumentKey,value:string):T{
   return {...s,plan:value};
 }
 function one(text:string,needle:string){const at=text.indexOf(needle);return at>=0&&text.indexOf(needle,at+needle.length)<0?at:-1;}
+function hasBoundary(text:string){
+  return boundaries.some(({begin,end})=>text.includes(begin)||text.includes(end));
+}
+function linkedPair(part:Part){
+  return boundaries.find(({begin})=>part.begin.endsWith('\n'+begin));
+}
+function contribution(base:string,begin:string,text:string,end:string){
+  return (base?'\n\n':'')+begin+'\n'+text+'\n'+end;
+}
 function strip(text:string,part:Part){
-  if(!part.active||text===part.base)return {text,removed:'',conflict:false};
+  if(!part.active||text===part.base)return {text,removed:'',conflict:hasBoundary(text)};
+  // An exact segment can coexist with an edited copy. Do not guess which to remove.
+  const pair=linkedPair(part);
+  if(!pair||one(text,pair.begin)<0||one(text,pair.end)<0||
+    boundaries.some(other=>other!==pair&&(text.includes(other.begin)||text.includes(other.end))))
+    return {text,removed:'',conflict:true};
   const exact=one(text,part.segment);
   if(exact>=0)return {text:text.slice(0,exact)+text.slice(exact+part.segment.length),removed:'',conflict:false};
   // A physician may edit inside the linked block. Withdraw only its unambiguous
   // bounded region and retain that edited draft in the local history, never as valid treatment.
-  let start=one(text,part.begin);const end=one(text,END);
+  let start=one(text,part.begin);const end=one(text,pair.end);
   if(start<0||end<start)return {text,removed:'',conflict:true};
   if(part.segment.startsWith('\n\n')&&text.slice(start-2,start)==='\n\n')start-=2;
-  return {text:text.slice(0,start)+text.slice(end+END.length),removed:text.slice(start,end+END.length),conflict:false};
+  return {text:text.slice(0,start)+text.slice(end+pair.end.length),removed:text.slice(start,end+pair.end.length),conflict:false};
 }
 function noteBase(s:State){
   if(s.workspaceText.trim())return s.workspaceText;
-  return ([['Motivo de consulta',s.chief],['Enfermedad actual',s.hpi],['Antecedentes',s.pmh],['Alergias',s.allergies],['Medicación habitual',s.meds],['Exploración',s.exam],['Problemas',s.problems]] as const).filter(([,text])=>text.trim()).map(([label,text])=>`${label}:\n${text}`).join('\n\n');
+  const labels=documentCopy(s.language);
+  return (['chief','hpi','pmh','allergies','meds','exam','problems'] as const)
+    .filter(field=>s[field].trim()).map(field=>labels[field]+':\n'+s[field]).join('\n\n');
+}
+
+function documentBases(s:State){
+  const previous=s.adultPlanDocuments?.parts;
+  const seedFinal=!s.workspaceFinal.trim()||s.workspaceFinal===previous?.final.seeded;
+  const finalBase=seedFinal?noteBase(s):s.workspaceFinal;
+  const report=s.discharge.report;
+  const reportBase=!report.trim()||report===previous?.report.seeded?finalBase:report;
+  return {seedFinal,bases:{plan:s.plan,final:finalBase,report:reportBase}};
+}
+
+// Before the first link (or after withdrawal) there is no active segment to strip.
+export function hasUnlinkedProposal(s:State){
+  return !s.adultPlanDocuments?.parts.final.active&&Object.values(documentBases(s).bases).some(hasBoundary);
 }
 
 /** Atomic, in-memory document contribution; never fabricates a therapeutic backend receipt. */
@@ -66,22 +108,19 @@ export function synchronizeEpisodePlanDocuments<T extends State>(current:T,reque
     return {...next,adultPlanDocuments:documents,...(documents?{clinicianReviewed:false}:{} )};
   }
   const review=next.adultPlanReview!;
-  if(documents?.conflicts.length||!review.text.trim()||review.text.includes(BEGIN)||review.text.includes(END)){
+  const {seedFinal,bases}=documentBases(next);
+  if(documents?.conflicts.length||!review.text.trim()||hasBoundary(review.text)||Object.values(bases).some(hasBoundary)){
     const slots=Object.fromEntries(Object.entries(next.adultPlanDrafts).map(([id,slot])=>[id,{...slot,review:null}]));
     return {...next,adultPlanReview:{...review,stale:true},adultPlanDocuments:documents,adultPlanDrafts:slots,clinicianReviewed:false};
   }
-  let finalBase=next.workspaceFinal;
-  const finalSeed=previous?.parts.final.seeded;
-  if(!finalBase.trim()||finalBase===finalSeed){finalBase=noteBase(next);next={...next,workspaceFinalOrigin:{generatedFrom:next.workspaceText},workspaceFinalEdited:false};}
-  let reportBase=next.discharge.report;
-  const reportSeed=previous?.parts.report.seeded;
-  if(!reportBase.trim()||reportBase===reportSeed)reportBase=finalBase;
-  const bases={plan:next.plan,final:finalBase,report:reportBase};
+  if(seedFinal)next={...next,workspaceFinalOrigin:{generatedFrom:next.workspaceText},workspaceFinalEdited:false};
+  const {final:finalBase,report:reportBase}=bases;
+  const labels=documentCopy(next.language);
   const parts={} as Record<DocumentKey,Part>;
   for(const key of ['plan','final','report'] as const){
-    const heading=key==='report'?'Plan revisado del episodio (no acredita administración ni pauta domiciliaria):\n':'Plan:\n';
-    const begin=heading+BEGIN;
-    const segment=(bases[key]?'\n\n':'')+begin+'\n'+review.text+'\n'+END;
+    const heading=key==='report'?reportHeading(next.language,isGuideKey(review.condition)):labels.plan+':';
+    const begin=heading+'\n'+labels.begin;
+    const segment=contribution(bases[key],begin,review.text,labels.end);
     parts[key]={base:bases[key],segment,begin,active:true,...(key==='final'&&finalBase===noteBase(next)?{seeded:finalBase}:key==='report'&&reportBase===finalBase?{seeded:reportBase}:{})};
     next=put(next,key,bases[key]+segment);
   }
@@ -92,9 +131,15 @@ export function synchronizeEpisodePlanDocuments<T extends State>(current:T,reque
 }
 
 export function episodePlanDocumentsCurrent(s:State){
-  return !!s.adultPlanReview&&!s.adultPlanReview.stale&&s.adultPlanReview.revision===s.adultPlanRevision&&
-    !!s.adultPlanDocuments&&!s.adultPlanDocuments.conflicts.length&&
-    (['plan','final','report'] as const).every(key=>s.adultPlanDocuments!.parts[key].active&&one(get(s,key),s.adultPlanDocuments!.parts[key].segment)>=0);
+  const {adultPlanReview:review,adultPlanDocuments:docs}=s;
+  return !!review&&!guideExpired(review.condition)&&!review.stale&&review.revision===s.adultPlanRevision&&
+    !!docs&&!docs.conflicts.length&&
+    (['plan','final','report'] as const).every(key=>{
+      const part=docs.parts[key];
+      const pair=linkedPair(part);
+      return !!pair&&part.active&&!hasBoundary(part.base)&&get(s,key)===part.base+part.segment&&
+        part.segment===contribution(part.base,part.begin,review.text,pair.end);
+    });
 }
 
 /** Explicit user recovery only. The whole edited draft remains available in history. */

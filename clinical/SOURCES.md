@@ -1,3 +1,17 @@
+16/12/2026 UTC · [SNC-B residual](qa/IMP12_SNCB_RESIDUAL_20261216.md). Cotejo focal de AEMPS Normon85651, Sala67282 y MIP78672 §§4.4–4.5: nefro/ototoxicidad y vigilancia con aminoglucósidos. Se conserva exclusivamente en MIP su restricción cuantitativa §4.5; no se extrapola a Normon/Sala. Sin renovar vigencias ni sustituir la aceptación original P1–P4.
+
+14/12/2026 Bogotá · [Medicación pediátrica ambulatoria](qa/PED_AMB_20261214.md) · [PED-AMB-20261214](qa/PEDIATRIC_OUTPATIENT_OWNER_ACCEPTANCE_2026-12-14.json). El propietario respondió «SI» a las 39 modificaciones de 87f6aeb1. Se mantienen la aceptación previa del 14/11, las variantes y los bloqueos. Esta decisión excluye cambios posteriores y el uso asistencial. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+14/12/2026 Bogotá · [IMP-12 PR267 · O1 y F1](qa/IMP12_REFERENCIAS_P21.md). Braun ES 60354 §4.3 y trazabilidad de potassium-emergencies (UKKA 2026 §§18.1–18.3, 19.6), cns-infection (OMS 2025 A.1, A.2.4, B.2.1) y upper-gi-bleeding (Baveno VII §6.20). Borradores pendientes de revisión. Sin cambio de vigencia, dosis ni autorización. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+14/12/2026 Bogotá · IMP-12 PR267 · cns-infection. Conciliación de [B.2.2](qa/C50_DECISION_CNS_LISTERIA_BETALACTAM_20261214.json) y [C.4](qa/C50_DECISION_CNS_HEARING_20261214.json) con R4. Sin automatizar por edad ni modificar vigencia o dosis. ES/PT pendientes de revisión. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+14/12/2026 Bogotá · [IMP-12 R4](qa/IMP12_REFERENCIAS_P21.md) · cns-infection, OMS 2025 B.2.2 y C.4. Canon EN, borradores ES/PT y seguimiento audiológico en las dos ramas de meningitis. Sin selección automática, cambios de vigencia ni liberación clínica.
+
+14/12/2026 Bogotá · [Cotejo por ámbito · IMP-12](qa/IMP12_REFERENCIAS_P21.md). Cotejo R1–R4 de taponamiento y SNC. Propuestas parciales de adulto, revisión manual y bloqueo al vencer las fuentes. Sin cambio de vigencias ni aceptaciones. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+13/12/2026 Bogotá · [Registro focal de fuentes IMP-12](qa/IMP12_REFERENCIAS_P21.md) · AEMPS 55318, 62637 y 81361. Solo consulta en evaluación, sin renovar la vigencia de los módulos. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 ## 27/11/2026 - CARDIO02 focal structural provenance
 
 Reuse existing ESC/EACTS2025 valvular evidence and VHD01/VHD02 focal MR review. Separate official focal metadata from commit7478b306 covers AR sections7.4/6.5,prosthetic imaging14.2/14.4.4.2 and HeartTeam3.1.1; existing ESC2023IE section8.2.2 supports complication-specific referral. No full guideline or broad reuse permission is asserted. Six monitoring domains derive from the exact accepted owner structure,not a claimed verbatim ESC list. Detail: ../docs/coordination/cardio02-five-branches-20261127/README.md. Existing source identities,statuses and last_checked preserved.

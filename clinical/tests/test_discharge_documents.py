@@ -11,6 +11,7 @@ from pypdf import PdfReader
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from clinical_note_support import new_note
 from clinical_note_exporter import note_to_sections
+from clinical_note_export_labels import DOCUMENT_COPY
 from clinical_note_api import dispatch, export_note_bytes
 
 DISCHARGE = {'report': 'SYNTHETIC_REPORT', 'instructions': 'SYNTHETIC_INSTRUCTIONS', 'treatment': 'SYNTHETIC_TREATMENT',
@@ -32,6 +33,44 @@ def text(sections):
 
 
 class DischargeDocumentTests(unittest.TestCase):
+    def test_localized_discharge_by_field_in_all_document_languages(self):
+        for code, labels in DOCUMENT_COPY.items():
+            note = reviewed_note(DISCHARGE)
+            note["language"] = {"es": "es-ES", "pt": "pt-PT"}.get(code, code)
+            note["assessment"]["active_problems"] = ["PRIVATE_TEST"]
+            for mode, excluded in (("full", None), ("professional", "instructions"), ("patient", "report")):
+                with self.subTest(code=code, mode=mode):
+                    sections = note_to_sections(note, mode)
+                    projected = [(title, line) for title, lines in sections for line in lines if line in DISCHARGE.values()]
+                    self.assertEqual(projected, [(labels["discharge"][key], value)
+                                                 for key, value in DISCHARGE.items() if key != excluded])
+                    if mode == "patient":
+                        self.assertEqual(len(sections), 5)
+                        self.assertNotIn("PRIVATE_TEST", text(sections))
+                        self.assertEqual(sections[0][0], labels["patient"])
+            note["discharge"]["instructions"] = "  "
+            with self.assertRaisesRegex(ValueError, "physician-authored instructions"):
+                note_to_sections(note, "patient")
+
+    def test_invalid_document_language_never_falls_back_or_leaks_key_error(self):
+        note = reviewed_note(DISCHARGE)
+        for language in ("xx", "es", "pt", "en_US", "", None, []):
+            with self.subTest(language=language):
+                note["language"] = language
+                with self.assertRaisesRegex(ValueError, "language"):
+                    export_note_bytes(note, "pdf")
+                for mode in ("full", "professional", "patient"):
+                    with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, "language"):
+                        note_to_sections(note, mode)
+
+    def test_identical_headings_cannot_change_discharge_visibility(self):
+        from unittest.mock import patch
+        note = reviewed_note(DISCHARGE)
+        note["language"] = "en"
+        with patch.dict(DOCUMENT_COPY["en"]["discharge"], dict.fromkeys(DISCHARGE, "Same")):
+            self.assertNotIn(DISCHARGE["instructions"], text(note_to_sections(note, "professional")))
+            self.assertNotIn(DISCHARGE["report"], text(note_to_sections(note, "patient")))
+
     def test_full_document_is_unchanged_and_keeps_everything(self):
         note = reviewed_note(DISCHARGE)
         rendered = text(note_to_sections(note))
@@ -46,7 +85,9 @@ class DischargeDocumentTests(unittest.TestCase):
             self.assertIn(DISCHARGE[key], rendered)
 
     def test_patient_document_has_only_physician_authored_discharge_text(self):
-        sections = note_to_sections(reviewed_note(DISCHARGE), 'patient')
+        note = reviewed_note(DISCHARGE)
+        note['language'] = 'es-ES'
+        sections = note_to_sections(note, 'patient')
         rendered = text(sections)
         for key in ('instructions', 'treatment', 'follow_up', 'warning_signs'):
             self.assertIn(DISCHARGE[key], rendered)

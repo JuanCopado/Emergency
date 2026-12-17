@@ -13,6 +13,7 @@ export type Regimen = Fields & {
   minimum_patient_values?: Gate[]; maximum_patient_values?: Gate[];
 };
 type Catalog = {
+  reference_decisions: { id: string; commit: string; source_revision: string; count: number; changed_after_review: string[] }[];
   source_revision: string; status: string; regimens: Regimen[];
   drugs: { id: string; name: string; components: string[] }[];
   condition_rules: Gate[];
@@ -36,11 +37,22 @@ export async function calculatePediatric(body: Fields, signal?: AbortSignal): Pr
   return result as Calculation;
 }
 
+export function displayedRegimen(regimen: Regimen, profile?: string): Regimen {
+  const { alternative_profile: alternative, ...base } = regimen;
+  if (profile === 'rch-2026' && alternative && typeof alternative === 'object' && !Array.isArray(alternative)) {
+    return { ...base, ...alternative };
+  }
+  return base;
+}
+
 export function calculationBody(
   regimen: Regimen, patient: Fields, values: Record<string, string>,
   labels: { dose: string; duration: string; volume: string; concentration: string; confirmProduct: string },
 ): Fields {
   const body: Fields = { regimen_id: regimen.id, patient };
+  if (regimen.id === 'tmp-smx-mrsa-skin') {
+    body.patient = { ...patient, mrsa_profile: values.mrsa_profile ?? 'queensland' };
+  }
   for (const [field, label] of [
     ['selected_dose_per_kg', labels.dose], ['selected_duration_days', labels.duration], ['selected_volume_ml', labels.volume],
   ] as const) {

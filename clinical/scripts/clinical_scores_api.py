@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 from clinical_calculator import load_registry, calculate_scale, calculate
-from core_scores_block1 import NIHSS_ITEM_MAX, GCS_EYE, GCS_VERBAL, GCS_MOTOR
+from core_scores_block1 import NIHSS_ITEM_MAX, NIHSS_UN_ALLOWED, GCS_EYE, GCS_VERBAL, GCS_MOTOR
 from core_scores_block8_tev import WELLS_DVT_POSITIVE_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,7 +63,7 @@ FORMS = {
                *flags([('urine_lt_0_5_ml_kg_h_6_12h','Diuresis <0.5 mL/kg/h durante 6–12 h'),('urine_lt_0_5_ml_kg_h_ge12h','Diuresis <0.5 mL/kg/h durante ≥12 h'),('urine_lt_0_3_ml_kg_h_ge24h','Diuresis <0.3 mL/kg/h durante ≥24 h'),('anuria_ge12h','Anuria ≥12 h'),('receiving_or_meets_rrt_criteria','Recibe o cumple criterios de reemplazo renal')]), PLATELETS],
     'heart': [choice('history', 'Historia — valoración clínica', [('slightly_suspicious','Poco sospechosa'),('moderately_suspicious','Moderadamente sospechosa'),('highly_suspicious','Muy sospechosa')]),
               choice('ecg', 'ECG — valoración clínica', [('normal','Normal'),('nonspecific_repolarization','Repolarización inespecífica'),('significant_st_depression','Depresión significativa del ST')]),
-              AGE, number('risk_factor_count','Número de factores de riesgo', integer=True), boolean('known_atherosclerotic_disease','Enfermedad aterosclerótica conocida'), number('troponin_multiple_uln','Troponina / límite superior local','× ULN')],
+              AGE, number('risk_factor_count','Número de factores de riesgo', integer=True), boolean('known_atherosclerotic_disease','Enfermedad aterosclerótica conocida'), number('troponin_multiple_uln','Troponina / límite superior local (≤1 → 0, >1 y <3 → 1, ≥3 → 2 puntos)','× ULN')],
     'grace-2': [AGE, HR, SBP, {**CREAT, 'optional': True}, number('killip_class','Clase Killip','I–IV',minimum=1,maximum=4,integer=True,optional=True),
                 *flags([('cardiac_arrest_at_admission','Parada cardíaca al ingreso'),('st_segment_deviation','Desviación del ST'),('elevated_cardiac_biomarkers','Biomarcadores cardíacos elevados')])],
     'wells-pe': [DVT, boolean('pe_more_likely_than_alternative','TEP más probable que alternativa'), HR,
@@ -73,7 +73,7 @@ FORMS = {
     'years-pe': [DVT, HEMOPTYSIS, boolean('pe_most_likely','TEP como diagnóstico más probable'), number('d_dimer_ng_mL_feu','Dímero D','ng/mL FEU')],
     'glasgow-blatchford': [{**UREA,'optional':True}, number('bun_mg_dL','BUN — usar BUN o urea, no ambos','mg/dL',optional=True), number('hemoglobin_g_dL','Hemoglobina','g/dL'), choice('sex','Sexo para tabla canónica',[('male','Masculino'),('female','Femenino')]), SBP, PULSE, *flags([('melena','Melena'),('syncope','Síncope'),('hepatic_disease','Enfermedad hepática'),('heart_failure','Insuficiencia cardíaca')])],
     'curb65': [boolean('confusion','Confusión'), UREA, RR, SBP, number('diastolic_bp_mmHg','Presión diastólica','mmHg'), AGE],
-    'nihss': [choice('items.'+k, label, [(i,str(i)) for i in range(NIHSS_ITEM_MAX[k]+1)]+[('UN','No evaluable (UN)')]) for k,label in zip(NIHSS_ITEM_MAX, ['1a. Nivel de consciencia','1b. Preguntas','1c. Órdenes','2. Mirada','3. Campos visuales','4. Paresia facial','5a. Brazo izquierdo','5b. Brazo derecho','6a. Pierna izquierda','6b. Pierna derecha','7. Ataxia','8. Sensibilidad','9. Lenguaje','10. Disartria','11. Extinción/inatención'])],
+    'nihss': [choice('items.'+k, label, [(i,str(i)) for i in range(NIHSS_ITEM_MAX[k]+1)] + ([('UN','No evaluable (UN)')] if k in NIHSS_UN_ALLOWED else [])) for k,label in zip(NIHSS_ITEM_MAX, ['1a. Nivel de consciencia','1b. Preguntas','1c. Órdenes','2. Mirada','3. Campos visuales','4. Paresia facial','5a. Brazo izquierdo','5b. Brazo derecho','6a. Pierna izquierda','6b. Pierna derecha','7. Ataxia','8. Sensibilidad','9. Lenguaje','10. Disartria','11. Extinción/inatención'])],
     'glasgow-coma': [choice(k,label,[(v,f'{v} · {name.replace("_"," ")}') for name,v in mapping.items()]+[('NT','No evaluable (NT)')]) for k,label,mapping in [('eye','Apertura ocular',GCS_EYE),('verbal','Respuesta verbal',GCS_VERBAL),('motor','Respuesta motora',GCS_MOTOR)]],
 }
 
@@ -89,6 +89,9 @@ def catalog():
     evidence = json.loads((ROOT/'references/evidence-registry.json').read_text(encoding='utf-8'))['modules']['clinical-scores-calculators']
     index = {s['id']:s for s in registry['scales'] + registry['formulas']}
     scores = [{**index[sid], 'fields':fields} for sid, fields in FORMS.items()]
+    if 'glasgow-blatchford' in FORMS:
+        from core_scores_block4 import SOURCES
+        next(s for s in scores if s['id'] == 'glasgow-blatchford')['bands'] = SOURCES['glasgow-blatchford']['bands']
     digest = hashlib.sha256(json.dumps(scores, sort_keys=True).encode())
     for name in sorted({s['engine'] for s in scores if 'engine' in s} | {'scripts/clinical_calculator.py'}):
         digest.update((ROOT/name).read_bytes())

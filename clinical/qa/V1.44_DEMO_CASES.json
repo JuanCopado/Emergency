@@ -666,7 +666,7 @@
         "expect": {
           "dosing_weight_kg": 35,
           "dose_mg": 525,
-          "volume_per_dose.rounded_0_1_ml": 21.9,
+          "volume_per_dose.exact_ml": 21.875,
           "total_doses": 8
         }
       },

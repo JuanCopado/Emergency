@@ -156,12 +156,12 @@ export type TherapyCatalogEntry = {
 
 export type ClinicalNotePayload = {
   schema_version: '1.0';
-  language: 'pt-PT' | 'es-ES' | 'en' | 'zh';
+  language: import('./documentLanguage').DocumentLanguage;
   discharge?: {report:string;instructions:string;treatment:string;follow_up:string;warning_signs:string};
   therapeutic_plan?: TherapeuticPlan;
   therapeutic_review?: TherapeuticReview;
   /** F2: canonical source identifiers; title/URL are resolved and rendered by the server, never sent by the client. */
-  evidence_refs?: { catalog: 'frequent' | 'acute' | 'fourPlan'; id: string }[];
+  evidence_refs?: { catalog: 'frequent' | 'acute' | 'fourPlan' | 'guide'; id: string }[];
   encounter: {
     encounter_id: string;
     age: { years: number | null; months: number | null };

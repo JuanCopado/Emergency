@@ -2,12 +2,15 @@ import { applicable } from './scoreReviewRules';
 import { scoreLabel, wording } from './scoreLanguage';
 import { ReviewResult, ReviewNotice } from './ScoreReview';
 import ScoreIndex from './ScoreIndex';
+import { GbsBands } from './GbsBands';
 import scoreText from '../i18n/scoreText.json';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import ClinicalValue from '../components/ClinicalValue';
+import { useClinicalUi } from '../i18n/useClinicalUi';
 import News2Result from '../components/News2Result';
 import { localRevisionHeaders } from '../lib/individualTransport';
 
@@ -17,9 +20,9 @@ import { nihssHelpFor } from './nihss-assessment';
 import { news2SpO2ScaleLabel, visibleScoreOptions, withPresentedOptionLabels } from './score-choice-presentation';
 import type { Field } from '../lib/score-document';
 
-type Score = {id:string;name:string;use:string;measures:string;version?:string;formula?:string;execution_note?:string;source_url:string;fields:Field[]};
+type Score = {id:string;name:string;use:string;measures:string;version?:string;formula?:string;execution_note?:string;source_url:string;bands?:string[];fields:Field[]};
 type Catalog = {revision:string;scores:Score[];total_scales:number;total_formulas:number;evidence:{status:string}};
-type Response = {score_id:string;revision:string;result:Record<string,unknown>;clinical_status:string};
+type Response = {score_id:string;revision:string;inputs?:Record<string,unknown>;result:Record<string,unknown>;clinical_status:string};
 class ScoreServiceError extends Error {}
 const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/,'');
 async function post<T>(path:string, body:unknown, signal?:AbortSignal):Promise<T> {
@@ -48,6 +51,11 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
   const serial = useRef(0);
   const resultRef = useRef<HTMLElement>(null);
   const id = params.get('score') || 'news2';
+  const ui = useClinicalUi();
+  const heartNotice = id === 'heart' && <p role="note" data-translation-status="pending">
+    <bdi>HEART · EN ({new Intl.DisplayNames([lang], { type: 'language' }).of('en')})</bdi>
+    {' · '}{ui('Contenido clínico en el idioma de la fuente; traducción clínica pendiente de revisión.')}
+  </p>;
   const extended=import.meta.env.DEV&&catalog?.scores.length===180;
   const tr=wording(lang);
   const score = catalog?.scores.find(s=>s.id===id);
@@ -99,7 +107,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
   return <div className="space-y-5">
     {!embedded&&<h1 className="text-2xl font-bold">{t('scores.title')}</h1>}
     {!extended&&<p>{t('scores.scope')}</p>}
-    {!extended&&<p className="text-sm text-muted">{import.meta.env.DEV && (lang==='es'||lang==='pt')?(lang==='pt'?'Formulários traduzidos para revisão. O resultado clínico original pode incluir texto em espanhol.':'Formularios para revisión. Verificar las unidades y la versión antes de interpretar el resultado.'):t('scores.sourceNotice')}</p>}
+    {heartNotice || (!extended&&<p className="text-sm text-muted">{import.meta.env.DEV && (lang==='es'||lang==='pt')?(lang==='pt'?'Formulários traduzidos para revisão. O resultado clínico original pode incluir texto em espanhol.':'Formularios para revisión. Verificar las unidades y la versión antes de interpretar el resultado.'):t('scores.sourceNotice')}</p>)}
     <Link className="inline-flex min-h-11 items-center underline" to="/clinical/clinical-scores-calculators">{t('scores.reference')}</Link>
     {error&&<div role="alert" className="card border-danger p-4 text-danger">{sourceError ? <><p>{t('scores.serviceError')}</p><details><summary>{t('scores.serviceDetails')}</summary><p lang="en">{error}</p></details></> : error}</div>}
     {!catalog&&!error&&<p role="status">{t('scores.loading')}</p>}
@@ -116,6 +124,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
         {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={withPresentedOptionLabels(score.id,score.fields)} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
         {extended&&id==='cssrs'?<a className="btn-primary" href={score.source_url} target="_blank" rel="noreferrer">{tr("Abrir C-SSRS oficial","Abrir C-SSRS oficial","Open official C-SSRS","打开官方 C-SSRS")}</a>:<form noValidate onSubmit={e=>void calculate(e)} className="card p-4 space-y-4">
           <p>{t('scores.instructions')}</p>
+          {score.id === 'glasgow-blatchford' && score.bands && <GbsBands lang={lang} bands={score.bands} />}
           {score.id === 'nihss' && <NihssAssessmentIntro />}
           <div className="grid gap-4 md:grid-cols-2">{score.fields.filter(f=>!extended||applicable(score.id,f.key,values)).map(f=>{
             const help = f.type === 'choice' ? nihssHelpFor(score.id, f.key) : undefined;
@@ -131,12 +140,24 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
           </label>})}</div>
           <div className="flex gap-2"><button className="btn-primary" disabled={busy} type="submit">{t(busy?'scores.calculating':id==='grace-2'?'scores.validateGrace':'scores.calculate')}</button><button className="btn-ghost" type="button" onClick={clear}>{t('scores.reset')}</button></div>
         </form>}
+        {!embedded && id === 'heart' && result?.score_id === id && result.revision === catalog.revision &&
+          result.inputs && result.result.status === 'complete' && createPortal(
+            <article className="heart-print-sheet">
+              <h1>HEART · {t('scores.result')}</h1>
+              <strong>{result.clinical_status}</strong>
+              {heartNotice}
+              <div lang="en" dir="ltr">
+                <ClinicalValue value={result.inputs} sourceLanguage="en" />
+                <ClinicalValue value={result.result} sourceLanguage="en" />
+                <small>{result.revision}</small>
+              </div>
+            </article>, document.body)}
         {result&&<section ref={resultRef} tabIndex={-1} aria-label={t('scores.result')} aria-live="polite" className="card p-4 space-y-3">
           <h2 className="text-xl font-bold">{t('scores.result')}</h2>
           {extended&&id!=='news2'?<ReviewResult data={result.result} lang={lang} use={local(score.use)}/>:<>
           {result.result.total!=null&&<p className="text-3xl font-bold">{t('scores.points',{value:String(result.result.total)})}</p>}
           {typeof result.result.official_calculator==='string'&&<a className="btn-primary" href={result.result.official_calculator} target="_blank" rel="noreferrer">{t('scores.officialGrace')}</a>}
-          {result.result.id==='news2'?<News2Result result={result.result}/>:<ClinicalValue value={result.result} sourceLanguage="es"/>}
+          {result.result.id==='news2'?<News2Result result={result.result}/>:<ClinicalValue value={result.result} sourceLanguage={id==='heart'?'en':'es'}/>}
           <p>{result.clinical_status}</p></>}
         </section>}
       </>}

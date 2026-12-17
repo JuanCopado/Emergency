@@ -890,7 +890,7 @@
       "hito": "I4",
       "agent": "Work",
       "dependencies": [],
-      "status": "BLOCKED_DEPENDENCY",
+      "status": "IN_PROGRESS",
       "objective": "Ampliar los planes clínicos completos tras la integración acreditada del candidato receptor, reutilizando las guías, motores, procedimientos y exportadores existentes.",
       "authority": {
         "owner_instruction": "pues hazlo ampliable en cuanto este integrado para que se haga",
@@ -905,18 +905,25 @@
         ]
       },
       "integration_gate": {
-        "state": "PENDING_VERIFIED_INTEGRATION",
-        "candidate_pr": 262,
-        "observed_source_sha": "0c66629bdf175170adb2e5e9af566b7f7d6661a6",
-        "observed_base_branch": "codex/c47-255-warn-9ea76f40",
-        "observed_base_sha": "73ed3ebd8d6c59b4320fd24101b7fc698e569f84",
-        "accepted_source_sha": null,
-        "receiver_branch": null,
-        "receiver_sha": null,
-        "receipt_url": null,
+        "state": "VERIFIED_INTEGRATION",
+        "candidate_pr": 266,
+        "observed_source_sha": "ff9302c18b55049b80cdbcef89c382ee33e93114",
+        "observed_base_branch": "work/c49-ev01-evidencia-0c66629b",
+        "observed_base_sha": "77b92feb3c09fffe4bd7e9e3f1f5b73fbb2c94bd",
+        "accepted_source_sha": "ff9302c18b55049b80cdbcef89c382ee33e93114",
+        "receiver_branch": "work/c49-ev01-evidencia-0c66629b",
+        "receiver_sha": "8fc3bea83fc76fdc39a5857f4fbefafec8250fef",
+        "receipt_url": "https://docs.google.com/document/d/1piEXUTzw_DF8_T91L7KPEHsqAFhxmxSJuw3L7tdVRi0/edit",
         "rule": "Iniciar al verificar la incorporación del contenido aceptado al receptor autorizado: merge real o composición equivalente aceptada con recibo y cotejo. Una PR abierta, CI verde o merge_commit_sha provisional no acreditan integración. No presumir main.",
         "successor_rule": "Si PR262 se sustituye, registrar recibo de sustitución y actualizar esta identidad y el disparador a la PR sucesora exacta; la orden conserva vigencia.",
-        "activation_dependency": "La integración técnica es la dependencia de inicio. IMP-11 y una futura liberación asistencial no son requisitos para desarrollar y probar esta ampliación con datos ficticios."
+        "activation_dependency": "La integración técnica es la dependencia de inicio. IMP-11 y una futura liberación asistencial no son requisitos para desarrollar y probar esta ampliación con datos ficticios.",
+        "previous_candidate": {
+          "candidate_pr": 262,
+          "observed_source_sha": "0c66629bdf175170adb2e5e9af566b7f7d6661a6",
+          "observed_base_branch": "codex/c47-255-warn-9ea76f40",
+          "observed_base_sha": "73ed3ebd8d6c59b4320fd24101b7fc698e569f84"
+        },
+        "receiver_tree": "192987a0f305b0e58cd9928e42c1e6e79abace27"
       },
       "first_batch": [
         "potassium-emergencies",
@@ -938,6 +945,24 @@
         ],
         "eligibility": "Registrar aplicabilidad por cuadro/procedimiento/población. No fabricar planes para escalas, imágenes o herramientas sin indicación terapéutica propia.",
         "preserve_existing_evidence": true,
+        "evaluation_policy": {
+          "scope": "IMP-12 · evaluación y simulación del lote actual y posteriores",
+          "decision": "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7779094027",
+          "G5": {
+            "status": "OWNER_ACCEPTED_AI_REVIEW",
+            "condition": "Documentar la revisión IA aplicable al contenido evaluado. Revalidar los cambios. No implica clinically_reviewed. Conservar reviewedBy=null si no existe revisión humana, avisos y guardas."
+          },
+          "G6": "Verificar en Word un informe completo por cuadro. Vincular archivos, SHA y alcance. Repetir ante cambios que afecten a la salida.",
+          "G7": {
+            "physical_print": "NOT_APPLICABLE",
+            "optional": true,
+            "required": [
+              "impresión virtual",
+              "legibilidad",
+              "paginación"
+            ]
+          }
+        },
         "new_module_rule": "Toda nueva alta o cambio material de un módulo clínicamente pertinente entra en la misma matriz; reutilizar su ID y canon, registrar déficit y siguiente incremento, sin duplicar módulos."
       },
       "implementation_contract": {
@@ -972,27 +997,82 @@
         "requested_event": {
           "connector": "github",
           "repository": "JuanCopado/Emergency",
-          "pull_request_number": 262,
+          "pull_request_number": 266,
           "only_on_merge": true
         },
         "event_automation_id": null,
         "event_automation_created": false,
-        "event_registration_result": "Webhook connectors could not be validated before creation.",
+        "event_registration_result": "PR262 historical attempt: Webhook connectors could not be validated before creation. PR266 verified by receipt and Git without webhook.",
         "ownership": "Un solo lote activo por ID de tarea, módulo y SHA receptor. Work comprueba recibos y ejecución en curso antes de reclamar el siguiente lote y continúa desde el checkpoint; IMPLEMENTACIÓN solo mantiene el registro. La falta de evento de merge no impide verificar una integración por composición aceptada.",
         "notification": "Comunicar inicio real, entregas verificables o bloqueo que necesite acción; no enviar avisos de espera ni atribuir ejecución por la mera programación."
       },
       "execution": {
-        "integration_verified": false,
-        "active_batch": null,
-        "active_worker": null,
-        "checkpoint": null,
+        "integration_verified": true,
+        "active_batch": "first_batch",
+        "active_worker": "Codex",
+        "checkpoint": {
+          "branch": "codex/imp12-8fc3bea8",
+          "base": "8fc3bea83fc76fdc39a5857f4fbefafec8250fef",
+          "matrix": "https://drive.google.com/file/d/1DCmszZHqphxy34c6pgJGacpj3gxUMuYG/view",
+          "translation_coverage": "https://drive.google.com/file/d/1pox7A9-N0SbcKQwnzo9fc1W64A7_W0ua/view",
+          "evaluation_receipt": "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7760552184",
+          "evaluated_sha": "c833791a1208c897079a554dca3ae864ce5955ca",
+          "evaluation_g_baseline": {
+            "product_sha": "917f71dee77456a19ab3059d2ec16dc5b619d04c",
+            "product_tree": "e5a474d81a9b8ef283b56ee0c3291125249239d5",
+            "receipt": "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7778446762",
+            "word": "https://drive.google.com/file/d/1lB3b7s3ioRJm4_qrzfAgluXYxQLtYlz-/view",
+            "G5": "OWNER_ACCEPTED_AI_REVIEW · 78 borradores, 572 bloques. Sin revisión humana nativa acreditada.",
+            "G6": "6/6 DOCX completos ES en Word 16.0.20625. Reevaluar SNC tras el cambio de conciliación multilingüe.",
+            "G7": "Papel NO APLICABLE. Impresión virtual de 44 páginas ES y 8 de controles árabe y mixto.",
+            "independent_delta_review": "PENDING"
+          },
+          "evaluated_tree": "e7dacf25b538b367d925b7a3175cbd9cb92b9578",
+          "observed": "Claude v38 auditó 88731f7e..c833791a. CI 33/33 en c833791a. PASS técnico de las seis traducciones, O-3 y guardas de integridad. 78/78 borradores, sin equivalencia clínica acreditada. Seis PARCIAL. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.",
+          "runtime_allowed": false
+        },
         "completed_modules": [],
-        "receipts": []
+        "receipts": [
+          "https://docs.google.com/document/d/1piEXUTzw_DF8_T91L7KPEHsqAFhxmxSJuw3L7tdVRi0/edit",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7709741873",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7718007679",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7718148698",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7719288916",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7721567629",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7723104112",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7723346654",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7723669756",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7724011843",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7724215333",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7724217895",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7724307852",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7724575625",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7724577976",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7724948587",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7725400553",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7725501871",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7726410744",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7726422677",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7726836078",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7729623892",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7731227269",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7732867161",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7734461219",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7737869910",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7738879531",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7739265277",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7739588722",
+          "https://github.com/JuanCopado/Emergency/issues/209#issuecomment-7739592891",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7739993149",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7740155975",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7740493626",
+          "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7740648574"
+        ]
       },
       "receipt": null,
-      "next_action": "Acreditar la integración del candidato aceptado, registrar el receptor exacto y ejecutar el primer incremento pendiente en rama aislada; después continuar por lotes desde la misma matriz.",
+      "next_action": "Claude debe cotejar el delta SNC/G4 y G5–G7 con el recibo del candidato. Mantener SNC-B pendiente de protocolo individual validado y sin promoción clínica.",
       "limitations": [
-        "Esta orden prepara ejecución posterior; no declara integrada PR262 ni desarrollados los seis planes.",
+        "Integración técnica P21 acreditada por Work. Ningún plan nuevo acreditado como completo.",
         "No autoriza fusión en ramas protegidas, despliegue ni uso con pacientes reales.",
         "No inventar dosis ni modificar aceptaciones clínicas por analogía; conservar las decisiones aprobadas en su alcance.",
         "Mantener CLINICALLY_PENDING, NO_GO_CLINICAL_RELEASE y runtime_allowed=false hasta liberación específica."

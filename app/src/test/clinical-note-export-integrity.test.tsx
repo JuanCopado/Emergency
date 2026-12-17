@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ClinicalNote from '../pages/ClinicalNote';
@@ -26,6 +26,57 @@ async function openExport() {
 }
 
 describe('Synthetic note export and privacy contracts', () => {
+  it.each([
+    ['preflight', 'instructions', false],
+    ['preflight', 'follow_up', true],
+    ['export', 'treatment', false],
+    ['export', 'warning_signs', true],
+    ['export', 'report', false],
+    ['export', 'reassessment', false],
+  ] as const)('drops a pending %s after a document edit to %s, including a revert (%s)', async (stage, field, revert) => {
+    vi.spyOn(api, 'getDischargeTemplates').mockResolvedValue({ templates: [] });
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    const preflight = vi.spyOn(api, 'preflightClinicalNote').mockImplementation(async () => {
+      if (stage === 'preflight') await pending;
+      return { blocked: false, findings: [] };
+    });
+    const exported = vi.spyOn(api, 'exportClinicalNote').mockImplementation(async () => {
+      if (stage === 'export') await pending;
+      return { filename: 'synthetic.json', blob: new Blob(['{}']) };
+    });
+    const download = vi.spyOn(api, 'downloadBlob').mockImplementation(() => {});
+    const user = await openExport();
+    const json = () => screen.getByRole('button', { name: 'JSON' });
+    await user.click(json());
+    await waitFor(() => expect(stage === 'export' ? exported : preflight).toHaveBeenCalledOnce());
+    if (field === 'reassessment') {
+      await user.click(screen.getByTestId('note-tab-plan'));
+      await user.click(screen.getByTestId('reassessment-add'));
+      expect(screen.getByTestId('reassessment-list')).toBeVisible();
+    } else {
+      await user.click(screen.getByTestId('note-tab-discharge'));
+      const labels = {
+        report: 'Relatório de alta', instructions: 'Instruções para o doente', treatment: 'Tratamento na alta',
+        follow_up: 'Seguimento', warning_signs: 'Sinais de alarme',
+      };
+      const editor = within(screen.getByTestId('discharge-editor')).getByLabelText(labels[field]);
+      fireEvent.change(editor, { target: { value: 'Alteração sintética' } });
+      if (revert) fireEvent.change(editor, { target: { value: '' } });
+    }
+    await user.click(screen.getByTestId('note-tab-export'));
+    const review = screen.getByRole('checkbox', { name: /Médico reviu e valida/ });
+    expect(review).not.toBeChecked();
+    await act(async () => { release(); await pending; });
+    expect(download).not.toHaveBeenCalled();
+    expect(exported).toHaveBeenCalledTimes(stage === 'export' ? 1 : 0);
+    expect(json()).toBeDisabled();
+    await user.click(review);
+    await user.click(json());
+    await waitFor(() => expect(download).toHaveBeenCalledOnce());
+    if (field !== 'reassessment') expect(exported.mock.calls.at(-1)![0].discharge?.[field] ?? '').toBe(revert ? '' : 'Alteração sintética');
+  });
+
   it('SpO2 bounds: keeps an invalid draft for correction without adding it to the episode', async () => {
     await renderAt('/clinical-note', [{ path: '/clinical-note', element: <ClinicalNote /> }], 'es');
     await userEvent.click(screen.getByTestId('note-tab-exam'));

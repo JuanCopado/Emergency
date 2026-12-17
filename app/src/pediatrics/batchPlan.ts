@@ -1,7 +1,7 @@
 import { parsePatientWeight } from '../lib/patientWeight';
 import { parseFiniteDecimal } from '../lib/format';
 import { carePathway, pathwaySelectionError, sequentialPair } from './conditionPlans';
-import { calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog,
+import { displayedRegimen, calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog,
   type Calculation, type Fields, type Gate, type Regimen } from './catalog';
 
 export const curatedPlanGroups = [
@@ -166,8 +166,9 @@ export function parsePlanAge(input = '') {
 export function ageRestriction(regimen: Regimen, age: number | null) {
   if (age === null) return 'Introduce la edad en meses para comprobar esta banda.';
   if (regimen.id === 'ciprofloxacin-aoe-ge1y-intact-tm' && age === 12)
-    return 'A los 12 meses esta opción queda fuera del plan: la indicación dice «>1 año» y el mínimo del registro es 12 meses.';
-  if ((typeof regimen.min_age_months === 'number' && age < regimen.min_age_months) ||
+    return 'A los 12 meses esta opción queda fuera del plan: la indicación dice «>1 año» y la posología incluye un año. Revisar la ficha del producto.';
+  if ((typeof regimen.min_age_months_exclusive === 'number' && age <= regimen.min_age_months_exclusive) ||
+      (typeof regimen.min_age_months === 'number' && age < regimen.min_age_months) ||
       (typeof regimen.max_age_months === 'number' && age > regimen.max_age_months))
     return 'La edad indicada queda fuera de la banda de esta pauta.';
   return '';
@@ -305,7 +306,7 @@ export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) =
     });
     const productVerified = regimen.liquid_capable === true ? Boolean(body.product) : local.product_verified === 'yes';
     const stage = pathwayKey ? carePathway(pathwayKey)?.slots.find(slot => slot.ids.includes(regimen.id))?.stage ?? undefined : undefined;
-    return { regimen, body, productVerified, stage, readyForReview: productVerified &&
+    return { regimen: displayedRegimen(regimen, local.mrsa_profile), body, productVerified, stage, readyForReview: productVerified &&
       facts.every(fact => patient[fact.field] === (fact.required ? fact.equals : !fact.equals)) };
   });
 }
@@ -395,6 +396,7 @@ export function rowCalculated(row: PlanResult) {
 export function planReviewable(rows: PlanResult[]) {
   return rows.length > 0 && rows.every(row => {
     if (!rowCalculated(row) || !row.readyForReview) return false;
+    if (row.regimen.stepdown_total_includes_iv === true) return false;
     if (row.regimen.route !== 'PO' || row.regimen.liquid_capable !== true) return true;
     const volume = row.response?.result?.volume_per_dose;
     const presentation = verifiedPresentation(row);

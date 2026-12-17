@@ -1,5 +1,5 @@
 {
-  "source_revision": "c6fce6dccf65f669968d22aac4364911aa3b955e47718798b2165d1592b38620",
+  "source_revision": "6532a58fb181d18ae430c3b2b7ffe06f66b5b0b5beab0c28bf188aaa34eb1980",
   "clinical_status": "CLINICALLY_PENDING",
   "runtime_allowed": false,
   "plans": [
@@ -60,7 +60,8 @@
       "care": [
         "Mantener el oído seco y comprobar el estado de la membrana timpánica.",
         "Evitar instrumentación y revisar la técnica de aplicación de gotas.",
-        "Reevaluar dolor progresivo, extensión periauricular o síntomas sistémicos."
+        "Reevaluar dolor progresivo, extensión periauricular o síntomas sistémicos.",
+        "Cetraxal 2 mg/mL en monodosis de 0,25 mL requiere tímpano íntegro. A los 12 meses exactos revisar la discrepancia entre indicación y posología. Si hay mecha ótica, cotejar la primera dosis específica antes de continuar."
       ],
       "pain": true,
       "sources": [
@@ -79,7 +80,9 @@
       "care": [
         "Tratar el malestar o dolor, no solamente la cifra de temperatura.",
         "Ofrecer líquidos y explicar las tomas máximas y los signos de deterioro.",
-        "Los dos antitérmicos son opciones revisables; no se genera una administración simultánea ni una alternancia rutinaria."
+        "Los dos antitérmicos son opciones revisables; no se genera una administración simultánea ni una alternancia rutinaria.",
+        "Si hay fiebre antes de los 3 meses se requiere valoración urgente. En esta pauta general no se calcula el tratamiento domiciliario del lactante menor de 3 meses.",
+        "Tratar el malestar. Elegir un antitérmico y revisar el peso de dosificación, el producto y las tomas previas. Evitar ibuprofeno si hay deshidratación."
       ],
       "pain": true,
       "sources": [],
@@ -170,12 +173,15 @@
       "care": [
         "Confirmar aptitud para manejo ambulatorio y tolerancia oral.",
         "Explicar hidratación, administración y duración de la pauta escogida.",
-        "Reevaluar respuesta y consultar antes si aumenta el trabajo respiratorio o empeora el estado general."
+        "Reevaluar respuesta y consultar antes si aumenta el trabajo respiratorio o empeora el estado general.",
+        "Si se elige claritromicina según NICE NG250, confirmar edad corregida y gravedad. De 3 meses a 11 años, solo en neumonía no grave, sin complicaciones ni enfermedad subyacente, la pauta oral dura 3 días. Reevaluar antes si empeora y reconsiderar la duración si persiste inestabilidad.",
+        "Con 1–2 meses y menos de 8 kg, valorar derivación pediátrica y usar la banda de 5 días solo si se confirma la idoneidad ambulatoria. De 12 a 17 años la referencia es 250–500 mg por vía oral cada 12 h durante 5 días, con selección médica independiente. No extrapolar la duración a otra indicación ni a un antibiótico distinto."
       ],
       "pain": true,
       "sources": [
         "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
-        "https://www.nice.org.uk/guidance/NG250/chapter/recommendations"
+        "https://www.nice.org.uk/guidance/NG250/chapter/recommendations",
+        "https://www.nice.org.uk/guidance/ng250/chapter/Recommendations"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -202,7 +208,9 @@
       "care": [
         "Obtener la muestra de orina antes del antibiótico cuando lo exige la pauta.",
         "Mantener hidratación y revisar cultivo y sensibilidad para ajustar el tratamiento.",
-        "Reevaluar fiebre, dolor lumbar, vómitos o deterioro: no tratar pielonefritis como una cistitis simple."
+        "Reevaluar fiebre, dolor lumbar, vómitos o deterioro: no tratar pielonefritis como una cistitis simple.",
+        "Solo para infección baja no complicada. Con menos de 3 meses, fiebre o sospecha de pielonefritis se requiere valoración pediátrica por otra vía.",
+        "Según NICE NG109, de 12 a 15 años, 3 días por vía oral. Elegir una sola alternativa. Trimetoprim 200 mg cada 12 h si el riesgo de resistencia es bajo, o nitrofurantoína 50 mg cada 6 h de liberación inmediata con filtrado adecuado. Los 100 mg cada 12 h corresponden exclusivamente a liberación modificada. El curso de 7 días de la suspensión tiene su propia ficha."
       ],
       "pain": true,
       "sources": [
@@ -237,7 +245,8 @@
       ],
       "pain": true,
       "sources": [
-        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+        "https://www.rch.org.au/clinicalguide/guideline_index/Cellulitis_and_other_bacterial_skin_infections/"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -290,11 +299,13 @@
       "care": [
         "Mantener al niño tranquilo y comprobar la respuesta y aptitud para el domicilio.",
         "Explicar observación y signos de dificultad respiratoria.",
-        "El estridor en reposo persistente o el deterioro requieren reevaluación; este plan no es una pauta de adrenalina nebulizada."
+        "El estridor en reposo persistente o el deterioro requieren reevaluación; este plan no es una pauta de adrenalina nebulizada.",
+        "Confirmar ausencia de estridor en reposo. Si se administró adrenalina nebulizada, observar al menos 3 horas y reevaluar antes de decidir el alta."
       ],
       "pain": false,
       "sources": [
-        "https://www.rch.org.au/clinicalguide/guideline_index/Croup/"
+        "https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/",
+        "https://www.childrens.health.qld.gov.au/for-health-professionals/queensland-paediatric-emergency-care-qpec/queensland-paediatric-clinical-guidelines/croup"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -319,11 +330,14 @@
       "care": [
         "Cuidados de soporte e hidratación según tolerancia.",
         "Confirmar indicación y ventana/contexto del antiviral; no añadir antibiótico sin indicación propia.",
-        "Reevaluar dificultad respiratoria, deshidratación o empeoramiento."
+        "Reevaluar dificultad respiratoria, deshidratación o empeoramiento.",
+        "Antes del año, confirmar nacimiento a término y pauta de tratamiento. CDC, 3 mg/kg por toma oral cada 12 h durante 5 días. AAP 2026–27, de 9 a 11 meses, 3,5 mg/kg por toma oral cada 12 h durante 5 días como pauta independiente. El calculador aplica solo la primera tras confirmación expresa.",
+        "Si nació prematuro, valorar edad posmenstrual y consultar la pauta neonatal específica. No extrapolar a profilaxis."
       ],
       "pain": true,
       "sources": [
-        "https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html"
+        "https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html",
+        "https://doi.org/10.1542/peds.2026-078778"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -359,7 +373,9 @@
       "care": [
         "Revisar respuesta al broncodilatador, técnica inhalatoria y uso de cámara.",
         "Entregar un plan de acción escrito y revisar el tratamiento preventivo existente, sin duplicarlo.",
-        "Confirmar criterios de alta; explicar empeoramiento y acceso a reevaluación."
+        "Confirmar criterios de alta; explicar empeoramiento y acceso a reevaluación.",
+        "Comprobar oxigenación, estabilidad, técnica con cámara y tratamiento de control. Las inhalaciones que muestra la opción RCH solo corresponden al plan individual escrito de ese protocolo. No usarlas como pauta universal de rescate.",
+        "Si el niño empeora, no responde con rapidez o vuelve a precisar el broncodilatador antes del intervalo del plan, solicitar asistencia urgente."
       ],
       "pain": false,
       "sources": [
@@ -395,13 +411,17 @@
       "care": [
         "Comprobar control, adherencia, técnica y dispositivo.",
         "Distinguir preventivo y rescate; no aplicar como tratamiento de una crisis no estabilizada.",
-        "Revisar el plan de acción y programar seguimiento."
+        "Revisar el plan de acción y programar seguimiento.",
+        "Montelukast de 12 a 23 meses solo como complemento y en granulado según la ficha indicada. Revisar respuesta en 2–4 semanas. Suspender y consultar de inmediato ante cambios neuropsiquiátricos nuevos o agravados."
       ],
       "pain": false,
       "sources": [
         "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf",
         "https://www.rch.org.au/clinicalguide/guideline_index/Asthma_in_primary_school-aged_children_%286-11_years%29/",
-        "https://www.rch.org.au/clinicalguide/guideline_index/Preschool_asthma_%281-5_years%29/"
+        "https://www.rch.org.au/clinicalguide/guideline_index/Preschool_asthma_%281-5_years%29/",
+        "https://www.medicines.org.uk/emc/product/9915/smpc",
+        "https://www.gov.uk/drug-safety-update/montelukast-reminder-of-the-risk-of-neuropsychiatric-reactions",
+        "https://www.medicines.org.uk/emc/product/100604/smpc"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -443,12 +463,15 @@
       "care": [
         "Priorizar rehidratación oral y comprobar tolerancia; no añadir antibióticos rutinariamente.",
         "Distinguir el volumen del ciclo inicial de la reposición posterior: no son dos dosis simultáneas.",
-        "Reevaluar tolerancia, diuresis y signos de deshidratación o deterioro; no mantener en domicilio una situación que requiere otra vía de soporte."
+        "Reevaluar tolerancia, diuresis y signos de deshidratación o deterioro; no mantener en domicilio una situación que requiere otra vía de soporte.",
+        "Priorizar solución de rehidratación oral a sorbos frecuentes y reevaluar hidratación, diuresis y tolerancia. El ondansetrón inicial solo facilita la rehidratación. Las dosis adicionales tras el alta requieren otra decisión clínica."
       ],
       "pain": false,
       "sources": [
         "https://www.nice.org.uk/guidance/cg84/chapter/Recommendations",
-        "https://www.rch.org.au/clinicalguide/guideline_index/Gastroenteritis/"
+        "https://www.rch.org.au/clinicalguide/guideline_index/Gastroenteritis/",
+        "https://doi.org/10.1056/NEJMoa2503596",
+        "https://cps.ca/en/documents/position/oral-ondansetron"
       ],
       "sequentialPairs": [
         [
@@ -480,12 +503,15 @@
       "care": [
         "Descartar signos de alarma y distinguir desimpactación de mantenimiento.",
         "Acordar hábitos, rutina de baño y seguimiento adecuados a edad y contexto.",
-        "Revisar respuesta y ajustar la estrategia; no ejecutar simultáneamente todas las alternativas del catálogo."
+        "Revisar respuesta y ajustar la estrategia; no ejecutar simultáneamente todas las alternativas del catálogo.",
+        "Descartar obstrucción y signos de alarma antes de tratar. Para mantenimiento con Movicol Paediatric Plain 6,9 g, de 1 a 6 años comenzar con un sobre diario y de 7 a 11 con dos. Menores de 2 años, máximo dos sobres al día. De 2 a 11 años habitualmente hasta cuatro. Reconstituir cada sobre en 62,5 mL de agua.",
+        "La desimpactación utiliza otra secuencia, solo de 5 a 11 años para este producto. Detener al lograr la desimpactación, pasar a mantenimiento y revisar en una semana."
       ],
       "pain": false,
       "sources": [
         "https://www.medicines.org.uk/emc/product/12341/smpc",
-        "https://www.nice.org.uk/guidance/cg99/chapter/Recommendations"
+        "https://www.nice.org.uk/guidance/cg99/chapter/Recommendations",
+        "https://www.medicines.org.uk/emc/product/52/smpc"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -560,10 +586,11 @@
       "sources": [
         "https://www.medicines.org.uk/emc/product/101780/smpc",
         "https://www.medicines.org.uk/emc/product/6510/smpc",
-        "https://www.medicines.org.uk/",
         "https://www.medicines.org.uk/emc/product/845/smpc",
         "https://www.medicines.org.uk/emc/product/13696/smpc",
-        "https://www.medicines.org.uk/emc/product/10299/smpc"
+        "https://www.medicines.org.uk/emc/product/10299/smpc",
+        "https://www.medicines.org.uk/emc/product/5529/smpc",
+        "https://www.medicines.org.uk/emc/product/1433/smpc"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -596,11 +623,14 @@
       "care": [
         "Descartar signos de alarma y confirmar el contexto clínico.",
         "Facilitar reposo, tolerancia oral e hidratación según situación.",
-        "Revisar respuesta y recurrencias; no asumir que toda cefalea es una migraña."
+        "Revisar respuesta y recurrencias; no asumir que toda cefalea es una migraña.",
+        "Descartar cefalea secundaria. Si falla la analgesia simple y se elige rizatriptán, comprobar edad, peso, presentación y medicación concomitante. Con propranolol se bloquea la pauta estándar. A los 40 kg exactos hace falta resolver la ficha aplicable.",
+        "Limitar el cálculo a la primera dosis. La repetición que contempla RCH si reaparece la cefalea no está establecida en la ficha estadounidense pediátrica consultada."
       ],
       "pain": true,
       "sources": [
-        "https://www.rch.org.au/clinicalguide/guideline_index/Headache/"
+        "https://www.rch.org.au/clinicalguide/guideline_index/Headache/",
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e547fac-a9e5-4c7b-adba-4e6b75141183"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -652,7 +682,8 @@
       "care": [
         "Confirmar el riesgo/indicación del antiviral y vigilar complicaciones.",
         "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
-        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado.",
+        "Si hay inmunodepresión, enfermedad diseminada o deterioro, valorar con urgencia tratamiento intravenoso. Reservar el antiviral oral para indicación confirmada."
       ],
       "pain": false,
       "sources": [
@@ -682,11 +713,13 @@
       "care": [
         "Acompañar la pauta con higiene familiar y revisar las instrucciones de repetición de la ficha.",
         "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
-        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado.",
+        "Evitar mebendazol junto a metronidazol por riesgo de reacción cutánea grave."
       ],
       "pain": false,
       "sources": [
-        "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html"
+        "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
+        "https://www.medicines.org.uk/emc/product/975/smpc"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -766,11 +799,13 @@
       "care": [
         "Mantener la confirmación del plan específico y seguimiento según especie/contexto.",
         "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
-        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado.",
+        "Descartar cisticercosis ocular e inductores potentes de CYP3A como rifampicina antes de usar prazicuantel. Conservar la pauta CDC para las especies indicadas."
       ],
       "pain": false,
       "sources": [
-        "https://www.cdc.gov/schistosomiasis/hcp/treatment/index.html"
+        "https://www.cdc.gov/schistosomiasis/hcp/treatment/index.html",
+        "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=34ce1cdd-648e-4f1e-8512-bf3d4cc22eb9"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -820,8 +855,8 @@
         }
       ],
       "care": [
-        "Solo tras la fase intravenosa y mejoría ya valoradas por especialistas; no es tratamiento inicial domiciliario.",
-        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Continuar solo tras valoración hospitalaria, mejoría y autorización del especialista. La pauta total IV y oral dura como mínimo 10 días según RCH. La fase IV suele durar al menos 3–4 días.",
+        "Revisar hora de la última dosis, tomas pendientes y fecha de fin. Si hay dolor con movimientos oculares, diplopía, disminución visual o empeoramiento, volver de inmediato.",
         "Explicar cuándo pedir reevaluación y registrar el plan acordado."
       ],
       "pain": false,
@@ -933,8 +968,8 @@
         }
       ],
       "care": [
-        "Mantener los criterios de la pauta tras valoración inicial y ajustar por cultivo; no tratar como cistitis simple.",
-        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "La duración total según RCH es de 7–10 días e incluye el tratamiento intravenoso previo. Revisar el cultivo en 24–48 h y fijar dosis restantes y fecha de fin.",
+        "Si persisten fiebre, vómitos, intolerancia oral o mal estado, reevaluar con urgencia.",
         "Explicar cuándo pedir reevaluación y registrar el plan acordado."
       ],
       "pain": false,
@@ -967,7 +1002,8 @@
       ],
       "pain": false,
       "sources": [
-        "https://www.rch.org.au/clinicalguide/guideline_index/Acute_red_eye/"
+        "https://www.rch.org.au/clinicalguide/guideline_index/Acute_red_eye/",
+        "https://www.medicines.org.uk/emc/product/427/smpc"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -1024,11 +1060,15 @@
       "care": [
         "Elegir una alternativa según edad/contraindicaciones; revisar exposición, contactos y medidas de control aplicables.",
         "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
-        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado.",
+        "Valorar ingreso en lactantes sintomáticos menores de 6 meses, especialmente si hay apnea, dificultad respiratoria o mala alimentación.",
+        "Si el macrólido no procede, RCH contempla cotrimoxazol en mayores de 6 semanas durante 7 días. En el esquema CDC se requieren al menos 2 meses y la duración es de 14 días. Verificar la edad exacta, el producto y la fuente aplicable. No combinar las pautas."
       ],
       "pain": false,
       "sources": [
-        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+        "https://www.rch.org.au/clinicalguide/guideline_index/whooping_cough_pertussis/",
+        "https://www.cdc.gov/pertussis/hcp/clinical-care/index.html"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -1080,13 +1120,16 @@
         }
       ],
       "care": [
-        "Valorar la necesidad de drenaje y adaptar la opción por microbiología/contexto.",
-        "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
+        "Solo para infección leve y cepa sensible. Valorar drenaje cuando haya colección. Para clindamicina oral, RCH indica 10 mg/kg por toma, máximo 450 mg, tres veces al día. La pauta del catálogo dura 5 días y requiere reevaluación si empeora o no mejora en 48 h.",
+        "La alternativa con cotrimoxazol para celulitis leve con riesgo de SARM no multirresistente se expresa en trimetoprim. Confirmar el protocolo local y el máximo por toma del perfil seleccionado. No intercambiar los límites de Queensland y RCH.",
         "Explicar cuándo pedir reevaluación y registrar el plan acordado."
       ],
       "pain": false,
       "sources": [
-        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+        "https://www.rch.org.au/clinicalguide/guideline_index/Cellulitis_and_other_bacterial_skin_infections/",
+        "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0037/176878/Antibiocard.pdf#page=15",
+        "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0032/176882/DUG-Early-Intra.pdf"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -1138,7 +1181,8 @@
       "care": [
         "Revisar localización; esta pauta no cubre automáticamente cuero cabelludo o uñas.",
         "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
-        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado.",
+        "Con la crema de clotrimazol al 1 % indicada mantener el tratamiento al menos un mes. Afectación de cuero cabelludo o uñas requiere otro abordaje."
       ],
       "pain": false,
       "sources": [
@@ -1198,7 +1242,9 @@
       ],
       "pain": false,
       "sources": [
-        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/"
+        "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+        "https://www.cdc.gov/scabies/treatment/",
+        "https://www.cdc.gov/scabies/hcp/clinical-care/"
       ],
       "sequentialPairs": [],
       "status": "DRAFT_FOR_PHYSICIAN_REVIEW",
@@ -1222,7 +1268,8 @@
       "care": [
         "Comprobar indicación y dispositivo, enseñar su uso y entregar plan de actuación; no sustituye la atención de una anafilaxia activa.",
         "Revisar instrucciones de administración, precauciones y seguimiento de la fuente.",
-        "Explicar cuándo pedir reevaluación y registrar el plan acordado."
+        "Explicar cuándo pedir reevaluación y registrar el plan acordado.",
+        "Verificar el dispositivo exacto con el plan prescrito, sobre todo a los 20 o 50 kg. Confirmar que la familia sabe reconocer una recaída, administrar adrenalina y pedir ayuda urgente."
       ],
       "pain": false,
       "sources": [

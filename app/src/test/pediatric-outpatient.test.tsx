@@ -4,14 +4,76 @@ import { useNavigate } from 'react-router-dom';
 import PediatricOutpatient from '../pages/PediatricOutpatient';
 import { pediatricCatalog, regimensForDrug, numericInput } from '../pediatrics/catalog';
 import { renderAt } from './render';
+import { LANGUAGES } from '../i18n';
+import reviewLabels from '../pages/pediatricReview.locales.json';
 
 afterEach(() => vi.restoreAllMocks());
 const mount = (id = '') => renderAt(`/pediatrics${id ? `?regimen=${id}` : ''}`, [{ path: '/pediatrics', element: <PediatricOutpatient /> }], 'es');
 const enter = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 const answer = (body: unknown, ok = true) => ({ ok, json: async () => body }) as Response;
+it('keeps the selected TMP/SMX source distinct from the other territory', async () => {
+  mount('tmp-smx-mrsa-skin');
+  const selector = await screen.findByLabelText(/Fuente · TMP\/SMX/);
+  expect(selector).toHaveValue('queensland');
+  const source = () => screen.getByText('Consultar fuente canónica');
+  expect(source()).toHaveAttribute('href', expect.stringContaining('qld.gov.au'));
+  fireEvent.change(selector, { target: { value: 'rch-2026' } });
+  expect(source()).toHaveAttribute('href', expect.stringContaining('rch.org.au'));
+  fireEvent.change(selector, { target: { value: 'queensland' } });
+  expect(source()).toHaveAttribute('href', expect.stringContaining('qld.gov.au'));
+});
+
 const paracetamol = 'paracetamol-pain-fever-home';
 
 const tick = (label: string) => fireEvent.click(screen.getByLabelText(label));
+
+it('displays a newly flagged paracetamol revision from the catalog', async () => {
+  const decision = pediatricCatalog.reference_decisions.find(item => item.id === 'PED-AMB-20261214')!;
+  const previous = decision.changed_after_review;
+  try {
+    decision.changed_after_review = [...previous, paracetamol];
+    await mount(paracetamol);
+    const notice = screen.getByTestId('pediatric-sheet-scope');
+    expect(notice).toHaveTextContent(paracetamol);
+    expect(notice).toHaveTextContent(reviewLabels.es.sheet);
+  } finally {
+    decision.changed_after_review = previous;
+  }
+});
+
+it.each(LANGUAGES)('$code · distinguishes a modified sheet from the version decision', async ({ code }) => {
+  const id = 'tmp-smx-mrsa-skin';
+  await renderAt('/pediatrics?regimen=' + id, [{ path: '/pediatrics', element: <PediatricOutpatient /> }], code);
+  const notice = screen.getByTestId('pediatric-sheet-scope');
+  expect(notice).toHaveTextContent(id);
+  expect(notice).toHaveTextContent('87f6aeb1');
+  expect(notice).toHaveTextContent(reviewLabels[code as keyof typeof reviewLabels].sheet);
+  expect(notice.closest('details')).toBeNull();
+});
+
+it.each([
+  ['macrogol3350-electrolytes-disimpaction-5to11', true],
+  ['lactulose-constipation-1mo18y', true],
+  ['fexofenadine-allergic-rhinitis', false],
+  ['azithromycin-pertussis-ge6mo', false],
+  ['clindamycin-mrsa-skin', false],
+] as const)('%s · does not confuse engine changes with sheet revisions', async (id, changed) => {
+  await mount(id);
+  const notice = screen.getByTestId('pediatric-sheet-scope');
+  expect(notice).toHaveTextContent(id);
+  expect(notice).toHaveTextContent(reviewLabels.es.engine);
+  expect(notice.textContent?.includes(reviewLabels.es.sheet)).toBe(changed);
+});
+
+it('separates the accepted reference from later revisions and clinical release', async () => {
+  await mount('clindamycin-mrsa-skin');
+  const notice = screen.getByTestId('pediatric-reference-scope');
+  expect(notice).toHaveTextContent('PED-AMB-20261214');
+  expect(notice).toHaveTextContent('39 cambios en 87f6aeb1');
+  expect(notice).toHaveTextContent('Los cambios posteriores quedan fuera');
+  expect(notice).toHaveTextContent('Sin autorización para uso asistencial');
+  expect(screen.getByTestId('pediatric-language-note')).toHaveTextContent('pendiente de revisión clínica');
+});
 
 it('exposes all 89 canonical regimens through one search list without age/weight filtering', async () => {
   await mount();
@@ -45,7 +107,7 @@ it('picks a regimen in one tap, shows it in the selected language and restores t
   await renderAt(`/pediatrics?regimen=${paracetamol}`, [
     { path: '/pediatrics', element: <Screen /> },
   ], 'es');
-  expect(screen.getByRole('region', { name: 'Ficha canónica' })).toHaveTextContent('dolor o fiebre leve/moderado');
+  expect(screen.getByRole('region', { name: 'Ficha canónica' })).toHaveTextContent('Dolor leve o moderado o malestar por fiebre desde los 3 meses');
   fireEvent.click(screen.getByRole('button', { name: 'Cambiar fármaco o pauta' }));
   expect(screen.getByLabelText('Pautas disponibles')).toBeInTheDocument();
   fireEvent.change(screen.getByLabelText('Buscar fármaco o indicación'), { target: { value: 'ibuprofeno' } });
@@ -88,7 +150,7 @@ it('renders canonical dose, ideal weight, limits, administration and the unconfi
 it('submits stable IDs and explicit data to the canonical backend and shows computed course', async () => {
   const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(answer({ blocked: false,
     safety: { prescription_status: 'REVIEW_REQUIRED', alerts: [] },
-    result: { dose_mg: 525, volume_per_dose: { exact_ml: 21.875, rounded_0_1_ml: 21.9 }, total_doses: 8, estimated_total_course_ml: 175 } }));
+    result: { dose_mg: 525, volume_per_dose: { exact_ml: 21.875 }, total_doses: 8, estimated_total_course_ml: 175 } }));
   await mount(paracetamol);
   enter('Edad (meses)', '120'); enter('Peso real (kg)', '55'); enter('Peso ideal (kg)', '35');
   tick('home analgesia antipyresis appropriate');
@@ -97,7 +159,7 @@ it('submits stable IDs and explicit data to the canonical backend and shows comp
   fireEvent.click(screen.getByLabelText('He verificado la concentración del producto exacto'));
   fireEvent.click(screen.getByRole('button', { name: 'Comprobar y calcular' }));
   const result = await screen.findByRole('region', { name: 'Resultado pediátrico' });
-  expect(result).toHaveTextContent('525'); expect(result).toHaveTextContent('21,9'); expect(result).toHaveTextContent('175');
+  expect(result).toHaveTextContent('525'); expect(result).not.toHaveTextContent('21,9'); expect(result).toHaveTextContent('175');
   const summary = within(result).getByLabelText('Cálculo y pauta');
   expect(summary).toHaveTextContent('525'); expect(summary).toHaveTextContent('21,875');
   expect(result).toHaveTextContent('Número total de tomas'); expect(result).toHaveTextContent('8');

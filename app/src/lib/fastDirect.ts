@@ -1,6 +1,6 @@
 import type { ClinicalNotePayload, TherapeuticFlowRequest } from '../clinical-note/types';
 
-const NOTE_LANGUAGE: Record<string, ClinicalNotePayload['language']> = { pt: 'pt-PT', es: 'es-ES', en: 'en', zh: 'zh' };
+import { documentLanguage } from '../clinical-note/documentLanguage';
 
 /**
  * Minimal note for a FAST consultation: only the age the resolver detected and the text typed by the physician.
@@ -8,7 +8,7 @@ const NOTE_LANGUAGE: Record<string, ClinicalNotePayload['language']> = { pt: 'pt
  */
 export function buildFastNote(ageYears: number | null, language: string, privacyAck: boolean): ClinicalNotePayload {
   return {
-    schema_version: '1.0', language: NOTE_LANGUAGE[language] ?? 'en',
+    schema_version: '1.0', language: documentLanguage(language),
     encounter: { encounter_id: 'fast-query', age: { years: ageYears, months: null }, sex: 'unknown', origin: null, transfer_status: null, functional_status: null, cognitive_status: null, living_context: null },
     history: { chief_complaint: null, present_illness: null, past_medical_history: [], past_surgical_history: [], chronic_medications: [], medication_discrepancies: [], allergies: [], social_history: null, baseline_status: null, source_reliability: null },
     timeline: [],

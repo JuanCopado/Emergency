@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 import zipfile
 from xml.etree import ElementTree
 from copy import deepcopy
@@ -24,6 +25,65 @@ def request(case):
 def norm(s): return ''.join(s.split())
 
 class PediatricExportTests(unittest.TestCase):
+    def test_clindamycin_warning_keeps_english_original_with_local_translation_notice(self):
+        body = dict(regimen_id='clindamycin-mrsa-skin', source_revision=build_catalog()['source_revision'],
+                    patient=dict(age_months=60, actual_weight_kg=20, allergies=[], active_medications=[],
+                                 known_renal_impairment=False, known_hepatic_impairment=False))
+        result = calculate_request(body)
+        alert = next(a for a in result['safety']['alerts'] if a['code'] == 'PRODUCT_CONCENTRATION_REQUIRED')
+        self.assertIn('no selected product concentration', alert['message'])
+        for fmt in ('json', 'pdf', 'docx'):
+            with self.subTest(fmt=fmt):
+                data = base64.b64decode(export_request(dict(format=fmt, calculation=body,
+                                                            expected_result=result['result']))['content_base64'])
+                if fmt == 'json':
+                    text = ' '.join(dict(json.loads(data)['sections'])['Alertas y revisión'])
+                elif fmt == 'pdf':
+                    text = ' '.join(p.extract_text() for p in PdfReader(io.BytesIO(data)).pages)
+                else:
+                    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                        text = ' '.join(ElementTree.fromstring(archive.read('word/document.xml')).itertext())
+                notice = norm('Alertas originales en inglés [en]. Traducción clínica pendiente.')
+                section = norm(text).split(norm('Alertas y revisión'))[-1].split(norm('Datos utilizados'))[0]
+                self.assertIn(notice, section)
+                self.assertIn(norm(alert['message']), section)
+                self.assertLess(section.index(notice), section.index(norm(alert['message'])))
+
+    def test_new_sheet_edit_is_detected_in_catalog_and_report_without_extending_acceptance(self):
+        from pediatric_catalog import REGISTRY, serialize_catalog
+        from pediatric_result_exporter import build_report
+        original = REGISTRY.read_bytes()
+        for name in ('paracetamol-pain-fever-home', 'cetirizine-urticaria-ge1y'):
+            registry = json.loads(original)
+            entry = next(row for row in registry['entries'] if row['id'] == name)
+            entry['source'] += ' (synthetic revision)'
+            with self.subTest(name=name), patch('pediatric_catalog.REGISTRY') as source:
+                source.read_text.return_value = json.dumps(registry)
+                decision, = json.loads(serialize_catalog())['reference_decisions']
+                self.assertEqual(decision['count'], 39)
+                report = build_report({'regimen_id': name, 'patient': {}}, {'medication_safety': {}})
+                with self.subTest(output='report'):
+                    self.assertIn('Ficha modificada tras la revisión: ' + name, ' '.join(report['sections'][1][1]))
+                with self.subTest(output='catalog'):
+                    self.assertIn(name, decision['changed_after_review'])
+                    self.assertEqual(len(decision['changed_after_review']), 4)
+                entry['source'] = entry['source'].removesuffix(' (synthetic revision)')
+                source.read_text.return_value = json.dumps(registry, sort_keys=True)
+                restored, = json.loads(serialize_catalog())['reference_decisions']
+                self.assertNotIn(name, restored['changed_after_review'])
+
+    def test_sheet_notice_is_bound_to_the_selected_id(self):
+        from pediatric_result_exporter import build_report
+        for name, changed in [('tmp-smx-mrsa-skin', True), ('lactulose-constipation-1mo18y', True),
+                              ('macrogol3350-electrolytes-disimpaction-5to11', True),
+                              ('azithromycin-pertussis-ge6mo', False), ('fexofenadine-allergic-rhinitis', False)]:
+            with self.subTest(name=name):
+                report = build_report({'regimen_id': name, 'patient': {}}, {'medication_safety': {}})
+                limits = ' '.join(report['sections'][1][1])
+                self.assertIn('87f6aeb1', limits)
+                self.assertIn('cambios del motor', limits)
+                self.assertEqual(f'Ficha modificada tras la revisión: {name}' in limits, changed)
+
     def test_positive_volume_rounding_to_zero_blocks_calculation_and_all_exports(self):
         body = request(next(case for case in CASES if case['id'] == 'paracetamol'))
         last_result = calculate_request(body)['result']
@@ -46,7 +106,8 @@ class PediatricExportTests(unittest.TestCase):
         body['product']['concentration_mg_per_ml'] = 240
         volume = calculate_request(body)['result']['volume_per_dose']
         self.assertEqual(volume['exact_ml'], 0.0625)
-        self.assertEqual(volume['rounded_0_1_ml'], 0.1)
+        self.assertNotIn('rounded_0_1_ml', volume)
+        self.assertIn('exceeds', volume['warning'])
 
     def test_all_three_formats_preserve_all_canonical_fields_and_alerts(self):
         for case in CASES:
@@ -77,6 +138,16 @@ class PediatricExportTests(unittest.TestCase):
                             text='\n'.join(x.text or '' for x in xml.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t'))
                     for heading,paragraphs in report['sections']:
                         for line in [heading,*paragraphs]:self.assertIn(norm(line),norm(text))
+
+    def test_profile_change_requires_recalculation_even_below_both_caps(self):
+        body = request(next(case for case in CASES if case['id'] == 'queensland'))
+        body['patient']['actual_weight_kg'] = 22
+        result = calculate_request(body)['result']
+        body['patient']['mrsa_profile'] = 'rch-2026'
+        self.assertEqual(result['dose_mg'], calculate_request(body)['result']['dose_mg'])
+        for fmt in ('json', 'pdf', 'docx'):
+            with self.assertRaisesRegex(ValueError, 'Calculation changed'):
+                export_request({'format':fmt, 'calculation':body, 'expected_result':result})
 
     def test_rejects_stop_boundary_stale_tampered_and_unknown_format(self):
         body=request(CASES[0]);result=calculate_request(body)['result']
