@@ -8,6 +8,7 @@ import {MemoryRouter} from 'react-router-dom';
 import {ClinicalNoteDraftProvider,useClinicalNoteDraft} from '../clinical-note/draft';
 import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
 import {guideKeys,type GuideKey} from '../clinical-guides/guidePlanKeys';
+import {DOSE_FIGURE} from './shockDoseFigure';
 import {guideAlternatives,guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
 import {guideChoices} from './guideInterventions';
 import titles from '../clinical-guides/titles.json';
@@ -158,7 +159,7 @@ it.each([
   expect(current.adultPlanReview).toBeFalsy();
 });
 
-async function prepareCase(id:GuideKey,branch:string,conflict=false){
+async function prepareCase(id:GuideKey,branch:string,conflict=false,option?:string){
   mount(id);
   if(conflict)fireEvent.click(screen.getByText('Cargar discrepancia'));
   const ui=await enter();
@@ -169,6 +170,11 @@ async function prepareCase(id:GuideKey,branch:string,conflict=false){
     fireEvent.click(ui.getByLabelText('Informe de laboratorio'));
     fireEvent.change(ui.getByLabelText('Fecha de muestra'),{target:{value:'2026-12-13'}});
     fireEvent.change(ui.getByLabelText('Hora de muestra'),{target:{value:'15:10'}});
+  }
+  if(option){
+    const choice=guideChoices(branch).find(c=>c.id===option)!;
+    fireEvent.click(ui.getByLabelText(choice.label));
+    fireEvent.click(ui.getByLabelText(choice.confirm));
   }
   for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
   fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
@@ -1198,7 +1204,7 @@ it.each(LANGUAGES.flatMap(({code})=>['bacterial-lp','bacterial-defer'].map(branc
 });
 
 // IMP-12 · grupo 2A · shock indiferenciado y shock cardiogénico. Datos sintéticos, sin paciente.
-const SHOCK_ORDER=/mL\/h|micro?gramos|mcg|µg|\bmg\b|\/kg\/min/i;
+const SHOCK_ORDER=DOSE_FIGURE;
 describe('IMP-12 2A · shock · ramas de derivación sin alternativa propia',()=>{
   it.each([['undifferentiated-shock','cardiogenic'],['undifferentiated-shock','obstructive'],['cardiogenic-shock','cs-reperfusion'],
     ['cardiogenic-shock','cs-mechanical'],['cardiogenic-shock','cs-obstructive']] as const)('%s / %s · vincula la derivación, conserva el descarte y se invalida al editar',async(id,branchId)=>{
@@ -1267,4 +1273,32 @@ it.each(LANGUAGES.flatMap(({code})=>[['undifferentiated-shock','hypovolemic'],['
   expect(episodePlanDocumentsCurrent(current)).toBe(false);
   expect(within(notice).getByRole('alert')).toBeVisible();
   expect(()=>candidateExportProjection(structuredClone(rawNote) as ClinicalNotePayload,current,{})).toThrow(/revisión/);
+},20000);
+
+// Audit B-1: with an alternative confirmed, the exported documents carry no figure with a dose, volume or rate unit.
+it.each(LANGUAGES.flatMap(({code})=>[['cs-hypotension','volume-test'],['cs-hypotension','norepinephrine'],
+  ['cs-low-output','volume-test'],['cs-low-output','inotrope']].map(([branch,option])=>({code,branch:branch!,option:option!}))))(
+  'shock cardiogénico · $branch · $option confirmado · $code · la exportación no proyecta cifras con unidad',async({code,branch,option})=>{
+  fireEvent.click(await prepareCase('cardiogenic-shock',branch,false,option));
+  fireEvent.click(screen.getByText('Vincular actuaciones revisadas'));
+  expect(episodePlanDocumentsCurrent(current)).toBe(true);
+  await act(async()=>{await i18n.changeLanguage(code);});
+  const note=structuredClone(rawNote) as ClinicalNotePayload;
+  note.encounter.encounter_id=current.encounter;
+  note.language=documentLanguage(code);
+  note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+  note.evidence_refs=current.adultPlanReview!.evidenceRefs;
+  Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
+    source_metadata_checked:true,burned_in_identifiers_checked:true});
+  Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+  const output=candidateExportProjection(note,current,{});
+  const exported=[current.workspaceFinal,current.discharge.report,current.plan,output.note.discharge!.report,
+    ...Object.values(output.sections)].filter((x):x is string=>typeof x==='string');
+  expect(current.workspaceFinal).toContain('Propuesta parcial');
+  for(const text of exported){
+    expect(text).not.toMatch(SHOCK_ORDER);
+    expect(text).not.toMatch(/\d+\s?mL\b/);
+    expect(text).not.toContain('no se proyecta como línea');
+  }
+  expect(JSON.stringify(output.note)).not.toMatch(/\d+\s?mL\b/);
 },20000);

@@ -7,6 +7,7 @@ import {planDocumentText} from './planDocument';
 import type {EpisodePlanFacts} from './episodePlanFacts';
 import {actionEvidenceRefs} from './evidenceRefs';
 import paths from '../clinical-guides/decisionPaths.json';
+import {DOSE_FIGURE} from './shockDoseFigure';
 
 // IMP-12 · grupo 2A · shock indiferenciado y shock cardiogénico. Casos sintéticos, sin paciente.
 type Key='undifferentiated-shock'|'cardiogenic-shock';
@@ -128,7 +129,13 @@ describe('IMP-12 2A · shock indiferenciado · fenotipo, derivación y fluidos',
   });
   it('cardiogénico y distributivo no activan el tratamiento ajeno',()=>{
     expect(alternativesText('undifferentiated-shock','cardiogenic')).toContain('Derivar a cardiogenic-shock');
-    expect(alternativesText('undifferentiated-shock','cardiogenic')).toContain('no dar líquido');
+    const cardiogenic=alternativesText('undifferentiated-shock','cardiogenic');
+    // Audit M-2: congestion forbids fluid; ventricular failure alone does not, and the small test belongs to cardiogenic-shock.
+    expect(cardiogenic).toContain('Ante congestión, no dar líquido');
+    expect(cardiogenic).not.toMatch(/congestión o fallo ventricular no dar líquido/i);
+    expect(cardiogenic).toContain('sin bolos automáticos');
+    expect(cardiogenic).toContain('prueba de volumen pequeña');
+    expect(cardiogenic).toContain('hipovolemia verdadera o ventrículo derecho dependiente de precarga');
     const distributive=alternativesText('undifferentiated-shock','distributive');
     for(const id of ['sepsis-shock','anaphylaxis','adrenal-crisis','obstetric-emergencies'])expect(distributive).toContain(id);
     expect(distributive).toContain('shock neurogénico solo se considera tras abordar la hemorragia');
@@ -152,11 +159,14 @@ describe('IMP-12 2A · shock cardiogénico · presión, bajo gasto, causa y esca
   it.each(['cs-hypotension','cs-low-output'])('%s · ninguna alternativa lleva línea de dosis, concentración ni volumen',branch=>{
     for(const c of guideChoices(branch)){
       expect(c.line).toBeUndefined();
-      expect(c.detail).not.toMatch(/mL\/h|micro?gramos|\bmg\b|\/kg\/min/i);
+      expect(c.detail).not.toMatch(DOSE_FIGURE);
+      expect(c.confirm).not.toMatch(DOSE_FIGURE);
     }
     const volume=guideChoices(branch).find(c=>c.id==='volume-test')!;
     expect(volume.detail).toContain('Sin bolos grandes automáticos');
-    expect(volume.detail).toContain('no se proyecta como línea ni se preselecciona');
+    // The text must not claim «no se proyecta» (it is projected) nor carry the canon's example volume.
+    expect(volume.detail).not.toContain('no se proyecta');
+    expect(volume.detail).not.toMatch(/\d/);
   });
   it.each([
     ['cs-hypotension',{option:'norepinephrine',confirmed:true}],
@@ -169,9 +179,12 @@ describe('IMP-12 2A · shock cardiogénico · presión, bajo gasto, causa y esca
     expect(plan.lines).toEqual([]);
     expect(plan.actions.some(a=>a.title.startsWith('Propuesta parcial · '))).toBe(true);
     const text=plan.actions.map(a=>a.detail).join(' ')+plan.warnings.join(' ');
-    expect(text).not.toMatch(/mL\/h|micro?gramos|\bmg\b|\/kg\/min/i);
+    expect(text).not.toMatch(DOSE_FIGURE);
     expect(plan.warnings.join(' ')).toMatch(/Sin (?:vasopresor|inotrópico) individualizado/);
-    expect(plan.warnings.join(' ')).toContain('borrador (YELLOW) sujeto a producto y protocolo local');
+    // Audit m-3: no GREEN/YELLOW label for the vasoactive module (its own closing state is not ours to restate).
+    expect(text).not.toMatch(/YELLOW|GREEN/);
+    expect(text).toContain('borrador sin revisión clínica');
+    expect(text).toContain('preparaciones sin contrato de bomba habilitado');
     expect(plan.destination.join(' ')).toMatch(/cuidados intensivos cardiológicos/);
     expect(plan.monitoring.join(' ')).toContain('Una respuesta transitoria de la presión no es resolución');
   });
@@ -195,16 +208,35 @@ describe('IMP-12 2A · shock cardiogénico · presión, bajo gasto, causa y esca
     expect(plan.initial).toEqual([]);
     expect(plan.lines).toEqual([]);
   });
-  it.each(['cs-hypotension','cs-low-output','cs-reperfusion','cs-mechanical'])('%s · exige registrar el estadio SCAI; sin responder queda pendiente, no negativo',branch=>{
+  it.each(['cs-hypotension','cs-low-output','cs-reperfusion','cs-mechanical'])('%s · el registro del estadio SCAI no es criterio de indicación (m-1)',branch=>{
+    // A SCAI record not yet made is pending data, not a contraindication: it must never turn the branch into NO INDICADO.
     const checks=checksOf('cardiogenic-shock',branch);
-    const scai=checks.find(c=>c.includes('estadio SCAI'))!;
-    expect(scai).toBeTruthy();
-    const unknown=buildGuideCase('cardiogenic-shock',branch,{...yes(checks),[scai]:undefined},adult);
-    expect(unknown.missing).toContain('Pendiente de confirmar. '+scai);
-    expect(unknown.actions[0]!.status).toBe('PENDIENTE DE DATOS');
-    expect(unknown.blocks.some(b=>b.exclusion)).toBe(false);
-    const negative=buildGuideCase('cardiogenic-shock',branch,{...yes(checks),[scai]:'no'},adult);
-    expect(negative.actions[0]!.status).toBe('NO INDICADO');
+    expect(checks.some(c=>/SCAI/.test(c))).toBe(false);
+    const plan=build('cardiogenic-shock',branch);
+    expect(plan.actions[0]!.status).not.toBe('NO INDICADO');
+    expect(plan.initial.join(' ')).toContain('estadio SCAI');
+    expect(plan.destination.join(' ')).toContain('SCAI C–E');
+    for(const check of checks){
+      const unknown=buildGuideCase('cardiogenic-shock',branch,{...yes(checks),[check]:undefined},adult);
+      expect(unknown.actions[0]!.status).toBe('PENDIENTE DE DATOS');
+    }
+  });
+  it('cs-reperfusion · activar la reperfusión es un paso de la rama, no un criterio (M-1)',()=>{
+    const checks=checksOf('cardiogenic-shock','cs-reperfusion');
+    expect(checks.join(' ')).not.toMatch(/reperfusi|He activado/);
+    expect(checks.join(' ')).toContain('infarto agudo de miocardio');
+    const text=alternativesText('cardiogenic-shock','cs-reperfusion');
+    expect(text).toContain('Activar la reperfusión del infarto agudo');
+    // Nothing the physician has not yet done can exclude the branch: only «no es un infarto» does.
+    const infarction=checks.find(c=>c.includes('infarto agudo de miocardio'))!;
+    const denied=buildGuideCase('cardiogenic-shock','cs-reperfusion',{...yes(checks),[infarction]:'no'},adult);
+    expect(denied.actions[0]!.status).toBe('NO INDICADO');
+    for(const check of checks.filter(c=>c!==infarction&&!c.startsWith('He confirmado que se trata de un adulto'))){
+      expect.fail('criterio inesperado en cs-reperfusion: '+check);
+    }
+    const ready=build('cardiogenic-shock','cs-reperfusion');
+    expect(ready.missing).toEqual([]);
+    expect(ready.actions.map(a=>a.title).join(' ')).toContain('Reperfusión');
   });
   it.each(['cs-hypotension','cs-low-output','cs-mechanical'])('%s · una causa obstructiva excluye la rama cardiogénica y remite a su guía',branch=>{
     const checks=checksOf('cardiogenic-shock',branch);
@@ -271,5 +303,37 @@ describe('IMP-12 2A · alcance, datos desconocidos y fuentes',()=>{
     for(const foreign of ['IVT','potasio','toracostomía','pericardiocentesis guiada','Forrest','meningitis'])expect(text).not.toContain(foreign);
     expect(plan.actions.every(a=>a.id.startsWith(key+'-'+branch+'-'))).toBe(true);
     expect(plan.warnings.join(' ')).toContain('Alcance parcial · '+pendingScope[key]);
+  });
+});
+
+describe('IMP-12 2A · corrección tras auditoría · fidelidad al canon',()=>{
+  it.each(UNDIFFERENTIATED)('%s · la ecografía es complemento y no requisito (m-2)',branch=>{
+    const phenotype=checksOf('undifferentiated-shock',branch).find(c=>c.startsWith('He clasificado'))!;
+    expect(phenotype).toContain('por historia y exploración, con ecografía dirigida como complemento si está disponible');
+    expect(phenotype).not.toMatch(/historia, exploración y ecografía/);
+  });
+  it.each(UNDIFFERENTIATED)('%s · la vigilancia conserva «por sí solos» y el destino no añade unidad monitorizada (O-2 a, c)',branch=>{
+    const plan=build('undifferentiated-shock',branch);
+    expect(plan.monitoring.join(' ')).toContain('no con una presión o un lactato estáticos por sí solos');
+    expect(plan.destination.join(' ')).not.toMatch(/unidad monitorizada/i);
+    expect(plan.destination.join(' ')).toContain('apoyo sénior o de reanimación');
+  });
+  it('distributivo · no generaliza «hemorragia descartada» a todo el distributivo; solo condiciona el neurogénico (O-2 b)',()=>{
+    const checks=checksOf('undifferentiated-shock','distributive').join(' ');
+    expect(checks).not.toMatch(/descartado hemorragia|descartado la hemorragia/i);
+    expect(checks).toContain('El shock neurogénico solo se considera tras abordar la hemorragia y otras causas');
+  });
+  it.each(['cs-hypotension','cs-low-output'])('%s · el módulo vasoactivo no se etiqueta con un color (m-3)',branch=>{
+    expect(guideChoices(branch).map(c=>c.detail).join(' ')).not.toMatch(/YELLOW|GREEN/);
+    expect(pendingScope['cardiogenic-shock']).not.toMatch(/YELLOW|GREEN/);
+    expect(pendingScope['cardiogenic-shock']).toContain('preparaciones sin contrato de bomba habilitado');
+  });
+  it.each(['cs-hypotension','cs-low-output'])('%s · con volume-test confirmado no se proyecta ninguna cifra con unidad (B-1)',branch=>{
+    const plan=build('cardiogenic-shock',branch,{option:'volume-test',confirmed:true});
+    expect(plan.missing).toEqual([]);
+    const projected=JSON.stringify(plan);
+    expect(projected).not.toMatch(DOSE_FIGURE);
+    expect(projected).not.toMatch(/\d+\s?mL\b/);
+    expect(projected).not.toContain('no se proyecta');
   });
 });

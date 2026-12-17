@@ -31,7 +31,7 @@ const bacterial:Choice[]=[
 ];
 // Shock phenotype and cardiogenic-shock references. These are references, never
 // preselected orders: they carry no dose, concentration, rate or volume line. The
-// numeric vasoactive examples of the canon are draft (YELLOW) and stay in their own
+// numeric vasoactive examples of the canon are draft, without clinical review and stay in their own
 // infusion module and calculator.
 const shockAliquots:Choice={
   id:'aliquots',label:'Líquido en alícuotas pequeñas con reevaluación dinámica',
@@ -44,7 +44,7 @@ const shockBlood:Choice={
 const csVolume:Choice={
   id:'volume-test',label:'Prueba de volumen pequeña con reevaluación inmediata',source:'c7afbb59e77492',
   confirm:'He valorado hipovolemia verdadera o shock derecho dependiente de precarga y no hay congestión pulmonar ni venosa que lo desaconseje. Reevaluaré de inmediato pulmón, congestión venosa y perfusión.',
-  detail:'Sin bolos grandes automáticos. Solo una prueba de volumen pequeña con reevaluación inmediata de pulmón, congestión venosa y perfusión. Detener si empeora la congestión o no mejora la perfusión. El canon cita como ejemplo 250 mL de cristaloide balanceado. Ese volumen no se proyecta como línea ni se preselecciona.'};
+  detail:'Sin bolos grandes automáticos. Solo una prueba de volumen pequeña con reevaluación inmediata de pulmón, congestión venosa y perfusión. Detener si empeora la congestión o no mejora la perfusión. Sin volumen, tipo de solución ni ritmo seleccionados en esta propuesta.'};
 const renal='He comprobado función renal, diuresis, magnesio, ECG, producto, protocolo y ausencia de contraindicaciones. He excluido oliguria y necesidad de ajuste renal para esta pauta.';
 const options:Record<string,Choice[]>={
   'hyper-ecg':[
@@ -132,12 +132,12 @@ const options:Record<string,Choice[]>={
   'cs-hypotension':[
     {id:'norepinephrine',label:'Noradrenalina como primer inopresor · referencia sin pauta',source:'bfd0b6b2c71ce2',
       confirm:'He confirmado hipotensión que amenaza la perfusión mientras se trata la causa. Producto, concentración, vía y límites se fijan con el protocolo local. Esta propuesta no calcula la pauta.',
-      detail:'Con hipotensión que amenaza la perfusión, la noradrenalina es un primer inopresor razonable mientras se trata la causa. Titular a un objetivo individualizado de presión y perfusión, con registro de ritmo, perfusión de las extremidades, diuresis y lactato. Sin dosis, concentración ni velocidad en esta propuesta. Los ejemplos del canon son borrador (YELLOW) sujeto a producto y protocolo local. Consultar el módulo de perfusiones de vasoactivos e inotrópicos y la calculadora de perfusiones.'},
+      detail:'Con hipotensión que amenaza la perfusión, la noradrenalina es un primer inopresor razonable mientras se trata la causa. Titular a un objetivo individualizado de presión y perfusión, con registro de ritmo, perfusión de las extremidades, diuresis y lactato. Sin dosis, concentración ni velocidad en esta propuesta. Los ejemplos de preparación del canon son un borrador sin revisión clínica, con preparaciones sin contrato de bomba habilitado, y quedan sujetos a producto y protocolo local. Consultar el módulo de perfusiones de vasoactivos e inotrópicos y la calculadora de perfusiones.'},
     csVolume],
   'cs-low-output':[
     {id:'inotrope',label:'Inotrópico selectivo por bajo gasto · referencia sin pauta',source:'214315df20135c',
       confirm:'He confirmado hipoperfusión persistente por bajo gasto y he corregido antes la presión, el ritmo, la precarga y la causa reversible. He revisado taquiarritmia, isquemia e hipotensión.',
-      detail:'Añadir un inotrópico solo ante hipoperfusión persistente por bajo gasto, tras corregir presión, ritmo, precarga y causa reversible. El canon cita la dobutamina como ejemplo. Titular según perfusión y gasto cardiaco. Detener o reducir ante taquiarritmia, isquemia o hipotensión que empeora. La milrinona no sustituye por defecto a otro inotrópico en hipotensión o insuficiencia renal. Sin dosis, concentración ni velocidad en esta propuesta. Los ejemplos del canon son borrador (YELLOW) sujeto a producto y protocolo local. Consultar el módulo de perfusiones de vasoactivos e inotrópicos y la calculadora de perfusiones.'},
+      detail:'Añadir un inotrópico solo ante hipoperfusión persistente por bajo gasto, tras corregir presión, ritmo, precarga y causa reversible. El canon cita la dobutamina como ejemplo. Titular según perfusión y gasto cardiaco. Detener o reducir ante taquiarritmia, isquemia o hipotensión que empeora. La milrinona no sustituye por defecto a otro inotrópico en hipotensión o insuficiencia renal. Sin dosis, concentración ni velocidad en esta propuesta. Los ejemplos de preparación del canon son un borrador sin revisión clínica, con preparaciones sin contrato de bomba habilitado, y quedan sujetos a producto y protocolo local. Consultar el módulo de perfusiones de vasoactivos e inotrópicos y la calculadora de perfusiones.'},
     csVolume],
 };
 
