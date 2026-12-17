@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 82,
-  "dose_statements": 389,
-  "cited": 64,
-  "pending_fields": 325,
+  "dose_statements": 394,
+  "cited": 68,
+  "pending_fields": 326,
   "by_support": {
    "all_cited_in_bullet": 2,
    "module_primary_source_only": 80,
@@ -1085,13 +1085,14 @@
   },
   {
    "module_id": "headache-sah",
-   "registry_primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
-   "registry_status": "green",
-   "bullets": 5,
-   "dose_statements": 1,
-   "cited": 0,
+   "registry_primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
+   "registry_status": "yellow",
+   "bullets": 11,
+   "dose_statements": 6,
+   "cited": 4,
    "pending_evidence_fields": [
-    "Use a validated SAH pathway and document time from onset to CT. In a neurologically intact patient scanned within 6 hours, a technically adequate modern noncontrast CT interpreted by an appropriately experienced reader m"
+    "Use a validated SAH pathway and document time from onset to CT. In a neurologically intact patient scanned within 6 hours, a technically adequate modern noncontrast CT interpreted by an appropriately experienced reader m",
+    "**Nimodipine route by jurisdiction and product label (no universal \"enteral only, never IV\" claim):** **United States** labeling covers enteral formulations only (**nimodipine 30 mg** capsules, DailyMed `e65d5108`; **Nym"
    ],
    "field_support": "module_primary_source_only"
   },

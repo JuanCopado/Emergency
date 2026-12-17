@@ -2498,11 +2498,12 @@
     },
     "headache-sah": {
       "priority": "high",
-      "primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
+      "primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
       "primary_source_url": "https://doi.org/10.1161/STR.0000000000000436",
-      "stored_version": "AHA/ASA SAH 2023; ACEP; NICE NG228 corroboration",
+      "stored_version": "AHA/ASA SAH 2023; ACEP 2019; NICE NG228 (2022) corroboration; ESO/EANS/ESMINT aneurysmal SAH guideline 2026 (Eur Stroke J 2026;11(5):aakag043; doi:10.1093/esj/aakag043; published 2026-05-06) registered 2026-12-17, pending reconciliation",
       "last_checked": "2026-12-13",
-      "status": "green",
+      "status": "yellow",
+      "note": "Owner decision 2026-12-17 (U-01): ESO/EANS/ESMINT 2026 aneurysmal SAH guideline (Vergouwen, Ramos-Pachon, Terecoasa... Etminan et al., Eur Stroke J 2026;11(5):aakag043, published 2026-05-06, doi:10.1093/esj/aakag043) registered as source; module placed in pending review (yellow) until full reconciliation is completed. Prior focused review (2026-11-13) and bibliographic check (2026-12-13) covered the pre-ESO stored scope only.",
       "focused_review": {
         "date": "2026-11-13",
         "outcome": "green",
