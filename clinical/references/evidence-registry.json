@@ -451,10 +451,10 @@
     "cardiogenic-shock": {
       "priority": "high",
       "primary_source": "ACC Expert Consensus Statement on Evaluation and Management of Cardiogenic Shock",
-      "stored_version": "ACC cardiogenic shock consensus 2025; ACC 2026 review corroboration",
+      "stored_version": "ACC cardiogenic shock consensus 2025; ACC 2026 review corroboration; ESC heart-failure guidelines 2026 (doi:10.1093/eurheartj/ehag100) and SCAI SHOCK stage classification update 2022 (doi:10.1016/j.jacc.2022.01.018) added as sources 2026-12-17",
       "last_checked": "2026-12-13",
       "status": "green",
-      "note": "Uses SCAI staging, serial perfusion assessment, rapid cause control and shock-team escalation. Vasoactive concentrations are pump-ready examples that still require local formulation and ceiling verification; temporary MCS is phenotype- and destination-dependent, not automatic.",
+      "note": "Uses SCAI staging, serial perfusion assessment, rapid cause control and shock-team escalation. Vasoactive concentrations are pump-ready examples that still require local formulation and ceiling verification; temporary MCS is phenotype- and destination-dependent, not automatic. Owner decision 2026-12-17: ESC HF 2026 (Table of Recommendations 10 cited as referral reference, no device protocol) and SCAI 2022 added as sources; primary source and green status unchanged; vasoactive preparations are referred to vasoactive-inotrope-infusions as the single source.",
       "primary_source_url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.02.018",
       "focused_review": {
         "date": "2026-11-13",
@@ -3421,10 +3421,10 @@
       "priority": "high",
       "primary_source": "ERC 2025 resuscitation guidance and cause-specific authoritative pathways indexed in router",
       "primary_source_url": "https://www.erc.edu/science-research/guidelines/guidelines-2025/",
-      "stored_version": "Focused shock phenotype and routing audit 2026-09-28; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
+      "stored_version": "Focused shock phenotype and routing audit 2026-09-28; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14); ESICM circulatory shock and hemodynamic monitoring consensus 2014 (doi:10.1007/s00134-014-3525-z; 2014, older consensus) added as supporting source 2026-12-17",
       "last_checked": "2026-12-15",
       "status": "green",
-      "note": "Phenotype/source-control and dynamic reassessment framework reconciled with current SSC2026 and existing cause-specific routes; no universal sepsis volume/pressor order for undifferentiated shock. Owner requested review/validation2026-11-14; reference GREEN does not certify local products, competency, specialist/pharmacy signatures or prospective clinical release.",
+      "note": "Phenotype/source-control and dynamic reassessment framework reconciled with current SSC2026 and existing cause-specific routes; no universal sepsis volume/pressor order for undifferentiated shock. Owner requested review/validation2026-11-14; reference GREEN does not certify local products, competency, specialist/pharmacy signatures or prospective clinical release. Owner decision 2026-12-17: ESICM 2014 added as supporting source (older consensus, not an updated guideline); statements without located guideline support are marked as practice in the module; status unchanged.",
       "review_2026_11_14": {
         "scope": "selected_reference_framework",
         "report": "qa/TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14.json",

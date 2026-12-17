@@ -774,7 +774,9 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "scai-shock"
+    ],
     "formulas": [
      "map"
     ]
@@ -784,7 +786,6 @@
    ],
    "reachable_by_tests": [],
    "drugs_named": [
-    "dobutamine",
     "dopamine",
     "epinephrine",
     "milrinone",

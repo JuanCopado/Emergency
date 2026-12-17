@@ -202,11 +202,23 @@ class ModularCoreTests(unittest.TestCase):
         aorta = ' '.join(load(ROOT, 'acute-aortic-syndrome').split())
         tamponade = ' '.join(load(
             ROOT, 'cardiac-tamponade-pericardial-emergency').split())
-        for invariant in ('SCAI stage', '8 mg to a final volume of 100 mL = 80 micrograms/mL',
-                          '250 mg/100 mL = 2,500 micrograms/mL',
-                          'Do not give automatic large fluid boluses',
-                          'temporary mechanical circulatory support reflexively'):
+        for invariant in ('SCAI stage', 'Do not give automatic large fluid boluses',
+                          'temporary mechanical circulatory support reflexively',
+                          'use `vasoactive-inotrope-infusions` as the single source'):
             self.assertIn(invariant, shock)
+        # Owner decision D3 (2026-12-17): the duplicated norepinephrine/dobutamine recipes live only in the infusion module.
+        for retired in ('8 mg to a final volume of 100 mL = 80 micrograms/mL',
+                        '250 mg/100 mL = 2,500 micrograms/mL', 'Pump rate = dose'):
+            self.assertNotIn(retired, shock)
+        infusions = ' '.join(load(ROOT, 'vasoactive-inotrope-infusions').split())
+        for source in ('8 mg/100 mL = 80 micrograms/mL', '250 mg to a final volume of 100 mL = 2,500 micrograms/mL'):
+            self.assertIn(source, infusions)
+        # Owner decisions D5/D6 (2026-12-17): local 100 micrograms/mL stays blocked; epinephrine infusion off-label in Spain.
+        self.assertIn('stays BLOCKED for pump use until the INFARMED', infusions)
+        self.assertIn('Off-label in Spain', infusions)
+        # D2: ESC HF 2026 Table 10 cited for referral only, without turning class IIa/III into indications or prohibitions.
+        for cited in ('Table of Recommendations 10', 'class IIa, level B1', 'class III, level B1', 'no device selection'):
+            self.assertIn(cited, shock)
         for invariant in ('ESC 2024 anti-impulse targets: HR at most 60/min', 'SBP below 120 mm Hg',
                           '2 g to a final volume of 100 mL = 20 mg/mL',
                           'Never start a pure vasodilator before impulse control',
