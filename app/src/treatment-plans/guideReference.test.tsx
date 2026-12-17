@@ -2,16 +2,24 @@ import {describe,it,expect,afterEach,vi} from 'vitest';
 import {MemoryRouter} from 'react-router-dom';
 import {cleanup,render,screen,fireEvent,within,waitFor} from '@testing-library/react';
 import {guideKeys,guideReference} from './guideReference';
+import type {GuideKey} from '../clinical-guides/guidePlanKeys';
 import {planDocumentText} from './planDocument';
 import {guideAlternatives} from './guideCase';
 import {getProcedureSheet} from '../clinical-guides/procedureSheets';
-import {translationCatalog,translationCatalogReady} from '../clinical-guides/guideLanguage';
+import {translationCatalogReady} from '../clinical-guides/guideLanguage';
 import GuidePlans from './GuidePlans';
 import i18n from '../i18n';
 import titles from '../clinical-guides/titles.json';
 import paths from '../clinical-guides/decisionPaths.json';
 
 const clear={blocking:false,conflicts:[],needsReview:[]};
+// Explicit per key (audit m-4), never derived from the catalogue: the six earlier guides keep their drafts,
+// the two shock guides have no translation file and stay pending with the notice and the voluntary original.
+const expectedReason:Record<GuideKey,'draft'|'no_translation'>={
+  'potassium-emergencies':'draft','hypertensive-emergencies':'draft','cns-infection':'draft','upper-gi-bleeding':'draft',
+  'cardiac-tamponade-pericardial-emergency':'draft','tension-pneumothorax':'draft',
+  'undifferentiated-shock':'no_translation','cardiogenic-shock':'no_translation',
+};
 afterEach(()=>{cleanup();vi.restoreAllMocks();document.body.classList.remove('print-plan-document');});
 describe('IMP-12 · consulta inicial sin prescripción',()=>{
   it.each(['hypertensive-emergencies','cns-infection'] as const)('J1 · jurisdicción explícita para %s',async id=>{
@@ -134,7 +142,7 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
         expect(branch).toHaveTextContent(text);
     }
     expect(ref).not.toHaveTextContent('Fuente pendiente de verificación');
-    expect(screen.getByTestId('guide-locale-treatment')).toHaveAttribute('data-reason',translationCatalog[id]?'draft':'no_translation');
+    expect(screen.getByTestId('guide-locale-treatment')).toHaveAttribute('data-reason',expectedReason[id]);
     if(id==='potassium-emergencies')expect(ref.querySelectorAll('[data-step]')).toHaveLength(12);
     if(id==='cns-infection'){
       expect(ref.querySelector('[data-focus="cns"]')).toHaveTextContent('Ceftriaxona');
