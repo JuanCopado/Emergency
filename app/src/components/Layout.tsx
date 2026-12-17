@@ -15,6 +15,8 @@ import { ToolSearchDialog } from './ToolSearchDialog';
 import { ToolSearchContext } from './toolSearchContext';
 import { ValidationStrip } from './ValidationStrip';
 import { FAVORITE_ROUTES, type Favorite } from '../lib/favorites';
+import { useApplyTheme } from '../design-system/themes';
+import '../design-system/index.css';
 
 /** Primary navigation. Everything else lives in the "More" menu and the global search. */
 const NAV: { to: string; key: string; icon: IconName; end?: boolean }[] = [
@@ -27,6 +29,7 @@ const NAV: { to: string; key: string; icon: IconName; end?: boolean }[] = [
 export function Layout() {
   const { t } = useTranslation();
   const location = useLocation();
+  useApplyTheme();
   const routeFavorite: Favorite | null = (FAVORITE_ROUTES as readonly string[]).includes(location.pathname) ? ({ kind: 'route', id: location.pathname } as Favorite) : null;
   const mainRef = useRef<HTMLElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -78,16 +81,16 @@ export function Layout() {
       >
         {t('a11y.skip')}
       </a>
-      <header className="sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:h-16 sm:gap-3 sm:px-6">
-          <Link to="/" className="flex min-h-11 min-w-11 shrink-0 items-center gap-2.5 rounded-lg" aria-label={`${BRAND.name} — ${t('nav.home')}`}>
+      <header className="ux-header sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
+        <div className="ux-header-bar mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:h-16 sm:gap-3 sm:px-6">
+          <Link to="/" className="ux-logo flex min-h-11 min-w-11 shrink-0 items-center gap-2.5 rounded-lg" aria-label={`${BRAND.name} — ${t('nav.home')}`}>
             <LogoMark size={34} />
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="text-base font-extrabold tracking-tight">{BRAND.name}</span>
               <span className="hidden whitespace-nowrap text-[11px] font-medium text-muted 2xl:block">{t('brand.tagline')}</span>
             </span>
           </Link>
-          <nav aria-label={t('a11y.mainNav')} className="ms-2 hidden min-w-0 flex-1 lg:block">
+          <nav aria-label={t('a11y.mainNav')} className="ux-nav ms-2 hidden min-w-0 flex-1 lg:block">
             <ul className="flex items-center gap-1">
               {NAV.map((n) => (
                 <li key={n.to}>
@@ -95,7 +98,7 @@ export function Layout() {
                     to={n.to}
                     end={n.end}
                     className={({ isActive }) =>
-                      `inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors ${isActive ? 'bg-surface-2 text-fg' : 'text-muted hover:text-fg'}`
+                      `ux-nav-link inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors ${isActive ? 'bg-surface-2 text-fg' : 'text-muted hover:text-fg'}`
                     }
                   >
                     {t(n.key)}
@@ -125,7 +128,7 @@ export function Layout() {
         <ToolSearchContext.Provider value={{ open: () => setSearchOpen(true) }}><Outlet /></ToolSearchContext.Provider>
       </main>
 
-      <footer className="mx-auto hidden max-w-6xl border-t border-border px-6 py-6 text-xs text-muted lg:block">
+      <footer className="ux-footer mx-auto hidden max-w-6xl border-t border-border px-6 py-6 text-xs text-muted lg:block">
         <p>
           {BRAND.name} {BRAND.appVersion} · <BuildIdentity /> · {t('footer.adultContent', { version: BRAND.contentVersion })} · {t('footer.disclaimer')}{' '}
           <Link to="/about" className="underline underline-offset-2 hover:text-fg">
@@ -136,7 +139,7 @@ export function Layout() {
 
       <nav
         aria-label={t('a11y.mainNav')}
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="ux-tabbar fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
       >
         <ul className="mx-auto grid max-w-lg grid-cols-5">
           {NAV.map((n) => (
@@ -145,7 +148,7 @@ export function Layout() {
                 to={n.to}
                 end={n.end}
                 className={({ isActive }) =>
-                  `flex min-h-[60px] flex-col items-center justify-center gap-1 text-[10px] font-semibold sm:text-[11px] ${isActive ? 'text-primary' : 'text-muted'}`
+                  `ux-tab flex min-h-[60px] flex-col items-center justify-center gap-1 text-[10px] font-semibold sm:text-[11px] ${isActive ? 'text-primary' : 'text-muted'}`
                 }
               >
                 <Icon name={n.icon} size={22} />

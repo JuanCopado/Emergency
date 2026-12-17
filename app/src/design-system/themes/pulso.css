@@ -1,0 +1,82 @@
+/* Theme · Pulso (direction «02 · Pulso» of the design canvas). Token values, self-hosted fonts (OFL, Latin scripts) and
+   a short block of rules that tokens cannot express. The theme red (--ds-accent) is decorative and is used only by the
+   cover composition of Home: on controls and messages red keeps its single meaning (danger). */
+@font-face { font-family: 'Archivo Variable'; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 62% 125%;
+  src: url('../assets/fonts/archivo-latin-ext-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Archivo Variable'; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 62% 125%;
+  src: url('../assets/fonts/archivo-latin-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-display: swap; font-weight: 400;
+  src: url('../assets/fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-display: swap; font-weight: 400;
+  src: url('../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-display: swap; font-weight: 700;
+  src: url('../assets/fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-display: swap; font-weight: 700;
+  src: url('../assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+@media screen {
+  [data-ds='pulso'] {
+    --c-bg: 255 255 255;
+    --c-surface: 255 255 255;
+    --c-surface-2: 242 244 247;
+    --c-border: 201 206 214;
+    --c-fg: 17 20 24;
+    --c-muted: 74 82 96;
+    --c-primary: 17 20 24;
+    --c-primary-fg: 255 255 255;
+    --ds-control-border: 122 130 143;
+    --ds-ghost-border: var(--c-fg);
+    --ds-ghost-border-hover: var(--c-fg);
+    --ds-primary-strong: 52 58 68;
+    --ds-primary-tint: 236 239 243;
+    --ds-accent: 217 45 32;
+    --ds-font-body: 'Atkinson Hyperlegible', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans Devanagari', 'Nirmala UI', 'Noto Sans Arabic', Tahoma, sans-serif;
+    --ds-font-display: 'Archivo Variable', 'Arial Narrow', 'Roboto Condensed', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans Devanagari', 'Nirmala UI', 'Noto Sans Arabic', Tahoma, sans-serif;
+    --ds-weight-action: 700;
+    --ds-weight-nav: 700;
+    --ds-tracking-label: 0.12em;
+    --ds-radius-card: 4px;
+    --ds-radius-control: 3px;
+    --ds-border-w-control: 1.5px;
+    --ds-icon-stroke: 2.1;
+    --ds-focus-color: var(--c-fg);
+    --ds-header-bg: rgb(var(--c-bg));
+    --ds-header-rule: rgb(var(--c-fg) / 0.16);
+    --ds-footer-rule: 2px solid rgb(var(--c-fg));
+    --ds-nav-radius: 0px;
+    --ds-nav-active-bg: transparent;
+    --ds-nav-indicator: rgb(var(--c-fg));
+  }
+  .dark[data-ds='pulso'],
+  .dark [data-ds='pulso'] {
+    --c-bg: 14 17 22;
+    --c-surface: 20 24 31;
+    --c-surface-2: 33 39 49;
+    --c-border: 60 68 82;
+    --c-fg: 242 244 247;
+    --c-muted: 178 186 198;
+    --c-primary: 242 244 247;
+    --c-primary-fg: 14 17 22;
+    --ds-control-border: 128 138 154;
+    --ds-primary-strong: 255 255 255;
+    --ds-primary-tint: 38 45 57;
+    --ds-accent: 255 110 96;
+  }
+
+  /* Rules outside the token contract: condensed display headings (Latin-script languages only). */
+  [data-ds='pulso']:is(:lang(es), :lang(pt), :lang(en), :lang(de), :lang(fr), :lang(it), :lang(tr), :lang(id)) :is(h1, h2, h3, .ux-display) {
+    font-family: var(--ds-font-display);
+    font-stretch: 80%;
+    font-weight: 800;
+    letter-spacing: -0.005em;
+    line-height: 1.12;
+  }
+  [data-ds='pulso'] .section-title { font-weight: 700; }
+  [data-ds='pulso'] .ux-tab:is([aria-current='page'], .ux-active) { color: rgb(var(--c-fg)); }
+}

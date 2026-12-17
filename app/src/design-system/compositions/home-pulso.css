@@ -1,0 +1,122 @@
+/* «02 · Pulso» · Home. Presentation only, scoped to [data-ds='pulso']. DOM order, links, texts and test ids of
+   Home are untouched; the cover is composed with CSS grid. Brand red (--ds-accent) appears only in this cover scene. */
+@keyframes pul-run { 0% { transform: translateX(-16cqw); } 50%, 58% { transform: translateX(var(--d)); } 100% { transform: translateX(114cqw); } }
+@keyframes pul-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes pul-beat { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+
+@media screen {
+  [data-ds='pulso'] .ux-home { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  [data-ds='pulso'] .ux-home > * { margin-top: 0; grid-column: 1 / -1; min-width: 0; }
+  [data-ds='pulso'] :is(.ux-intro, .ux-intro-grid, .pul-scene) { display: contents; }
+
+  /* Cover */
+  [data-ds='pulso'] .ux-intro-head { grid-row: 1; padding-top: 1.5rem; }
+  [data-ds='pulso'] .ux-intro .section-title { display: flex; align-items: center; gap: 0.75rem; font-size: max(0.75rem, 12px); letter-spacing: 0.14em; color: rgb(var(--c-muted)); }
+  [data-ds='pulso'] .ux-intro .section-title::before { content: ''; flex: none; width: 2rem; height: 3px; background: rgb(var(--ds-accent)); }
+  [data-ds='pulso'] .ux-intro h1 { margin-top: 0.75rem; font-size: clamp(2.25rem, 9.5vw, 3.25rem); line-height: 0.96; font-stretch: 72%; letter-spacing: -0.015em; text-wrap: balance; }
+  [data-ds='pulso'] .ux-intro-sub { margin-top: 1rem; font-size: 1rem; line-height: 1.55; max-width: 50ch; }
+  [data-ds='pulso'] .ux-search { grid-row: 2; margin-top: 1.5rem; min-height: 3.75rem; border: 2px solid rgb(var(--c-fg)); border-radius: var(--ds-radius-card); box-shadow: 5px 5px 0 rgb(var(--c-fg) / 0.12); color: rgb(var(--c-fg)); font-weight: 700; }
+  [data-ds='pulso'] .ux-search svg:first-child { color: rgb(var(--c-fg)); }
+  [data-ds='pulso'] .pul-photo { grid-row: 3; justify-self: center; position: relative; width: min(72%, 19rem); margin-top: 1.75rem; aspect-ratio: 5 / 6; }
+  [data-ds='pulso'] .pul-photo::before { content: ''; position: absolute; inset: -10px 10px 0 -10px; border: 1.5px solid rgb(var(--ds-accent)); border-bottom: 0; border-radius: 999px 999px 0 0; }
+  [data-ds='pulso'] .pul-photo img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; border-radius: 999px 999px 0 0; background: rgb(238 234 228); }
+  [data-ds='pulso'] .pul-band { grid-row: 3; align-self: end; position: relative; z-index: 1; height: clamp(8.5rem, 30vw, 12rem); container-type: inline-size; overflow: hidden; --d: 26cqw; pointer-events: none; }
+  [data-ds='pulso'] .pul-ecg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  [data-ds='pulso'] .pul-ecg path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  [data-ds='pulso'] .pul-ecg-base { stroke: rgb(var(--c-border)); stroke-width: 2; }
+  [data-ds='pulso'] .pul-ecg-beat { stroke: rgb(var(--ds-accent)); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 150 850; animation: pul-beat 3s linear infinite; }
+  [data-ds='pulso'] .pul-ag { position: absolute; left: 0; bottom: 34%; animation: pul-run 26s linear infinite; animation-delay: calc(var(--i) * -4.33s); }
+  [data-ds='pulso'] .pul-bob { animation: pul-bob 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.7s); }
+  [data-ds='pulso'] .pul-robot { display: block; width: clamp(3.75rem, 17cqw, 5.75rem); height: auto; overflow: visible; }
+  [data-ds='pulso'] .pul-ink-stroke { fill: none; stroke: rgb(17 20 24); stroke-width: 3; stroke-linecap: round; }
+  [data-ds='pulso'] .pul-ink-fill { fill: rgb(17 20 24); }
+  [data-ds='pulso'] .pul-body { fill: rgb(255 255 255); stroke: rgb(17 20 24); stroke-width: 3; }
+  [data-ds='pulso'] .pul-eye { fill: rgb(255 255 255); }
+  [data-ds='pulso'] .pul-pulse-fill { fill: rgb(217 45 32); }
+  [data-ds='pulso'] .pul-mouth, [data-ds='pulso'] .pul-item { fill: none; stroke: rgb(217 45 32); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  [data-ds='pulso'] .pul-tag { position: absolute; top: calc(100% + 0.5rem); left: 0; display: inline-flex; gap: 0.3rem; padding: 0.0625rem 0.375rem; white-space: nowrap; background: rgb(var(--c-bg)); color: rgb(var(--c-fg)); font-size: max(0.75rem, 12px); font-weight: 700; line-height: 1.5; }
+  [data-ds='pulso'] .pul-tag::before { content: attr(data-n); color: rgb(var(--ds-accent)); }
+  [data-ds='pulso'] .pul-tag::after { content: attr(data-label); }
+  [data-ds='pulso'] .pul-lema { grid-row: 4; margin: 0; padding: 1rem 0 0; border-top: 1px solid rgb(var(--c-fg)); font-family: var(--ds-font-display); font-stretch: 78%; font-weight: 800; font-size: clamp(1.25rem, 5.2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.005em; }
+
+  /* Tasks: numbered rows instead of tiles */
+  [data-ds='pulso'] .ux-tasks-block { grid-row: 5; margin-top: 3rem; }
+  [data-ds='pulso'] .ux-home h2 { font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1; font-stretch: 74%; }
+  [data-ds='pulso'] .ux-tasks { counter-reset: pul-task; gap: 0 1.5rem; margin-top: 1rem; }
+  [data-ds='pulso'] .ux-task { counter-increment: pul-task; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.875rem; min-height: 5rem; padding: 0.75rem 0; border: 0; border-top: 2px solid rgb(var(--c-fg)); border-radius: 0; background: transparent; color: rgb(var(--c-fg)); }
+  [data-ds='pulso'] .ux-task::before { content: counter(pul-task, decimal-leading-zero); flex: none; min-width: 2ch; font-family: var(--ds-font-display); font-stretch: 68%; font-weight: 800; font-size: 2.25rem; line-height: 1; color: rgb(var(--c-muted) / 0.75); }
+  [data-ds='pulso'] .ux-task:hover { background: rgb(var(--ds-primary-tint)); border-color: rgb(var(--c-fg)); }
+  [data-ds='pulso'] .ux-task-icon { display: none; }
+  [data-ds='pulso'] .ux-task-label { font-family: var(--ds-font-display); font-stretch: 82%; font-weight: 800; font-size: 1.0625rem; hyphens: manual; }
+  [data-ds='pulso'] :is(.ux-task--primary, .ux-task--dark) { min-height: 6rem; border-top-width: 3px; padding-inline: 0; }
+  [data-ds='pulso'] :is(.ux-task--primary, .ux-task--dark)::before { font-size: 3.5rem; color: rgb(var(--ds-accent)); }
+  [data-ds='pulso'] :is(.ux-task--primary, .ux-task--dark) .ux-task-label { font-size: 1.375rem; }
+  [data-ds='pulso'] :is(.ux-task--primary, .ux-task--dark) .ux-task-hint { color: rgb(var(--c-muted)); }
+  [data-ds='pulso'] .ux-more { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgb(var(--c-border)); }
+  [data-ds='pulso'] .ux-chip { border: 0; border-bottom: 2px solid rgb(var(--c-fg)); border-radius: 0; padding: 0 0.125rem; background: transparent; font-weight: 700; }
+  [data-ds='pulso'] .ux-chip:hover:not(:disabled) { background: rgb(var(--ds-primary-tint)); }
+
+  /* Drug search and categories */
+  [data-ds='pulso'] .ux-intro .ux-intro-search { grid-row: 6; margin-top: 3rem; }
+  [data-ds='pulso'] .ux-cats { grid-row: 7; margin-top: 2rem; }
+  [data-ds='pulso'] .ux-cat { border: 0; border-top: 1px solid rgb(var(--c-fg)); border-radius: 0; background: transparent; padding-inline: 0; }
+  [data-ds='pulso'] .ux-cat:hover { background: rgb(var(--ds-primary-tint)); }
+  [data-ds='pulso'] .ux-cat-icon { display: none; }
+
+  /* Shift flow: band with numbered steps */
+  [data-ds='pulso'] .ux-flow-block { grid-row: 8; margin: 3rem -1rem 0; padding: 2rem 1rem; background: rgb(var(--c-surface-2)); border-block: 1px solid rgb(var(--c-fg) / 0.5); }
+  [data-ds='pulso'] .ux-flow { gap: 0 1.5rem; }
+  [data-ds='pulso'] .ux-flow > li::after { display: none; }
+  [data-ds='pulso'] .ux-step { border: 0; border-top: 2px solid rgb(var(--c-fg)); border-radius: 0; background: transparent; padding: 0.75rem 0 1rem; }
+  [data-ds='pulso'] .ux-step:hover { background: rgb(var(--c-surface)); }
+  [data-ds='pulso'] .ux-step-num { width: auto; height: auto; border: 0; border-radius: 0; background: transparent; color: rgb(var(--c-fg)); font-family: var(--ds-font-display); font-stretch: 68%; font-weight: 800; font-size: 2.25rem; line-height: 1; }
+  [data-ds='pulso'] .ux-step-title { font-family: var(--ds-font-display); font-stretch: 82%; font-weight: 800; font-size: 1.125rem; }
+  [data-ds='pulso'] .ux-status { border: 0; padding: 0; background: transparent; color: rgb(var(--c-fg)); font-size: max(0.8125rem, 12px); }
+
+  /* References: ruled list */
+  [data-ds='pulso'] .ux-refs { grid-row: 9; margin-top: 3rem; }
+  [data-ds='pulso'] .ux-ref-list { gap: 0 2rem; border-top: 2px solid rgb(var(--c-fg)); }
+  [data-ds='pulso'] .ux-ref { border: 0; border-bottom: 1px solid rgb(var(--c-border)); border-radius: 0; background: transparent; padding-inline: 0; min-height: 4.25rem; }
+  [data-ds='pulso'] .ux-ref:hover { background: rgb(var(--ds-primary-tint)); }
+  [data-ds='pulso'] .ux-ref-title { font-weight: 700; }
+  [data-ds='pulso'] .ux-ref-open { color: rgb(var(--c-fg)); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (min-width: 640px) {
+    [data-ds='pulso'] .ux-flow-block { margin-inline: -1.5rem; padding-inline: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    [data-ds='pulso'] .ux-home { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; }
+    [data-ds='pulso'] .ux-intro-head { grid-column: 1 / 8; padding-top: 2.5rem; }
+    [data-ds='pulso'] .ux-intro h1 { font-size: clamp(3.25rem, 5.6vw, 5.25rem); line-height: 0.93; }
+    [data-ds='pulso'] .ux-intro-sub { font-size: 1.125rem; }
+    [data-ds='pulso'] .ux-search { grid-column: 1 / 8; align-self: start; max-width: 34rem; }
+    [data-ds='pulso'] .pul-photo { grid-column: 8 / 13; grid-row: 1 / 4; align-self: end; justify-self: stretch; width: auto; margin-top: 2rem; }
+    [data-ds='pulso'] .pul-band { grid-column: 1 / 13; height: clamp(9.5rem, 15vw, 13rem); --d: 55cqw; margin-top: 1.5rem; }
+    [data-ds='pulso'] .pul-robot { width: clamp(4.125rem, 7cqw, 5.875rem); }
+    [data-ds='pulso'] .pul-lema { font-size: 1.875rem; }
+    [data-ds='pulso'] .ux-tasks-block { margin-top: 4rem; }
+    [data-ds='pulso'] .ux-intro .ux-intro-search { grid-column: 1 / 7; grid-row: 6; margin-top: 4rem; }
+    [data-ds='pulso'] .ux-cats { grid-column: 7 / 13; grid-row: 6; margin-top: 4rem; }
+    [data-ds='pulso'] .ux-flow-block { grid-row: 7; margin-top: 4rem; padding-block: 3rem; }
+    [data-ds='pulso'] .ux-refs { grid-row: 8; margin-top: 4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-ds='pulso'] .pul-ag { animation: none; transform: translateX(calc(4cqw + var(--i) * 16cqw)); }
+    [data-ds='pulso'] :is(.pul-bob, .pul-ecg-beat) { animation: none; }
+  }
+  .dark[data-ds='pulso'] .pul-photo img { filter: none; }
+}
+@media screen and (max-width: 639px) {
+  [data-ds='pulso'] .ux-tasks > li:nth-child(-n + 2) { grid-column: 1 / -1; }
+  [data-ds='pulso'] :is(.ux-task--primary, .ux-task--dark)::before { font-size: 2.75rem; }
+  [data-ds='pulso'] .ux-task-label { overflow-wrap: break-word; }
+  [data-ds='pulso'] .pul-band { margin-top: -5.5rem; grid-row: 4; align-self: start; }
+  [data-ds='pulso'] .pul-ag:nth-child(n + 5) { display: none; }
+  [data-ds='pulso'] .pul-ag { animation-delay: calc(var(--i) * -8.66s); }
+  [data-ds='pulso'] .pul-lema { grid-row: 5; }
+  [data-ds='pulso'] .ux-tasks-block { grid-row: 6; }
+  [data-ds='pulso'] .ux-intro .ux-intro-search { grid-row: 7; }
+  [data-ds='pulso'] .ux-cats { grid-row: 8; }
+  [data-ds='pulso'] .ux-flow-block { grid-row: 9; }
+  [data-ds='pulso'] .ux-refs { grid-row: 10; }
+}

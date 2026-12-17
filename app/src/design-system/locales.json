@@ -1,0 +1,6 @@
+{
+  "es": { "title": "Diseño (evaluación)", "note": "Cambia solo la presentación. Cálculos, datos, avisos y textos son los mismos en todos los diseños. Se conserva durante esta sesión del navegador.", "classic": "Clásico", "minimal": "Clinical Minimal", "dense": "Alta densidad", "pulso": "Pulso" },
+  "pt": { "title": "Design (avaliação)", "note": "Altera apenas a apresentação. Cálculos, dados, avisos e textos são os mesmos em todos os designs. Mantém-se durante esta sessão do navegador.", "classic": "Clássico", "minimal": "Clinical Minimal", "dense": "Alta densidade", "pulso": "Pulso" },
+  "en": { "title": "Design (evaluation)", "note": "Changes presentation only. Calculations, data, warnings and texts are the same in every design. Kept for this browser session.", "classic": "Classic", "minimal": "Clinical Minimal", "dense": "High density", "pulso": "Pulso" },
+  "zh": { "title": "界面设计（评估）", "note": "仅改变显示样式。所有设计中的计算、数据、警示和文字完全相同。仅在本次浏览器会话中保留。", "classic": "经典", "minimal": "Clinical Minimal", "dense": "高密度", "pulso": "Pulso" }
+}

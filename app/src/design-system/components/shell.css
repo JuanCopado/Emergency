@@ -1,0 +1,89 @@
+/* Design system · header, navigation, mobile bottom bar and footer.
+   Presentation only. Every rule lives inside @media screen and under [data-ds], so other routes,
+   `?ux=classic` and print stay exactly as before. Hooks (.ux-*) are added in Layout, MoreMenu and ValidationStrip. */
+@media screen {
+  /* Header: solid surface, thin rule, no blur. */
+  [data-ds] .ux-header {
+    background: var(--ds-header-bg);
+    backdrop-filter: none;
+    border-bottom: 1px solid var(--ds-header-rule);
+  }
+  [data-ds] .ux-logo { border-radius: var(--ds-radius-control); }
+  [data-ds] .ux-logo .text-base { font-size: 1.0625rem; }
+  [data-ds] .ux-logo [class*='text-[11px]'] { font-size: max(0.75rem, 12px); }
+
+  /* Desktop navigation: the active section gets an underline and heavier weight in addition to colour.
+     aria-current="page" comes from NavLink; MoreMenu adds .ux-active for its own state. */
+  [data-ds] .ux-nav-link {
+    position: relative;
+    border-radius: var(--ds-nav-radius);
+    font-size: 0.9375rem;
+    font-weight: var(--ds-weight-nav);
+    transition: color var(--ds-motion), background-color var(--ds-motion), box-shadow var(--ds-motion);
+  }
+  [data-ds] .ux-nav-link:hover { background: rgb(var(--c-surface-2)); color: rgb(var(--c-fg)); }
+  [data-ds] .ux-nav-link[aria-current='page'],
+  [data-ds] .ux-nav-link.ux-active {
+    background: var(--ds-nav-active-bg);
+    color: rgb(var(--c-fg));
+    font-weight: 700;
+    box-shadow: inset 0 -3px 0 var(--ds-nav-indicator);
+  }
+
+  /* Validation strip: always visible, same warn colours, larger legible type. */
+  [data-ds] .ux-strip { border-top-width: 1px; }
+  [data-ds] .ux-strip-inner {
+    font-size: max(0.75rem, 12px); /* 12 px keeps status + legal link on one line at 360-390 px */
+    line-height: 1.35;
+    padding-block: 0.375rem;
+    column-gap: 0.375rem;
+    letter-spacing: -0.01em;
+  }
+  @media (min-width: 640px) {
+    [data-ds] .ux-strip-inner { font-size: 0.875rem; column-gap: 0.5rem; letter-spacing: 0; }
+    [data-ds] .ux-strip-inner svg { width: 16px; height: 16px; }
+  }
+
+  /* Mobile bottom bar: >= 12 px labels (13 px from 400 px), active tab marked by a top bar and heavier weight. */
+  [data-ds] .ux-tabbar {
+    background: var(--ds-header-bg);
+    backdrop-filter: none;
+    border-top: 1px solid var(--ds-header-rule);
+  }
+  [data-ds] .ux-tab {
+    position: relative;
+    gap: 0.25rem;
+    padding-inline: 0.125rem;
+    font-size: max(0.75rem, 12px);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    transition: color var(--ds-motion), background-color var(--ds-motion);
+  }
+  [data-ds] .ux-tab > span { overflow-wrap: anywhere; }
+  @media (min-width: 400px) {
+    [data-ds] .ux-tab { font-size: max(0.8125rem, 12px); }
+  }
+  [data-ds] .ux-tab::before {
+    content: '';
+    position: absolute;
+    inset-inline: 22%;
+    top: 0;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: transparent;
+    transition: background-color var(--ds-motion);
+  }
+  [data-ds] .ux-tab[aria-current='page'],
+  [data-ds] .ux-tab.ux-active {
+    color: rgb(var(--c-primary));
+    font-weight: 700;
+  }
+  [data-ds] .ux-tab[aria-current='page']::before,
+  [data-ds] .ux-tab.ux-active::before { background: var(--ds-nav-indicator); }
+
+  /* <main> receives programmatic focus on route change (skip-link target); it is not a control, so no ring. */
+  [data-ds] #main:focus,
+  [data-ds] #main:focus-visible { outline: none; }
+
+  [data-ds] .ux-footer { font-size: max(0.8125rem, 12px); border-top: var(--ds-footer-rule); }
+}
