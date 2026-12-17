@@ -494,7 +494,17 @@
         "pt-PT",
         "es-ES",
         "en",
-        "zh"
+        "zh",
+        "fr",
+        "de",
+        "it",
+        "ru",
+        "ja",
+        "ko",
+        "hi",
+        "tr",
+        "id",
+        "ar"
       ]
     },
     "discharge": {
@@ -546,7 +556,8 @@
             "enum": [
               "frequent",
               "acute",
-              "fourPlan"
+              "fourPlan",
+              "guide"
             ]
           },
           "id": {

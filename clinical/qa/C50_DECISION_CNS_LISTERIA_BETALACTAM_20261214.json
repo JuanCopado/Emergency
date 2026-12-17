@@ -1,0 +1,24 @@
+{
+  "scope": "cns-infection canonical text: Listeria monocytogenes risk-based coverage and beta-lactam allergy",
+  "decided_on": "2026-12-14",
+  "decided_by": "Dr. Juan Copado Ceballos (owner)",
+  "question": "Add Listeria and beta-lactam allergy to the cns-infection canon (WHO 2025, B.2.2)?",
+  "answer": "yes",
+  "excluded_from_this_decision": ["hearing loss and sequelae follow-up (WHO 2025, section C/C.4): not added to the canon"],
+  "source": {
+    "title": "WHO guidelines on meningitis diagnosis, treatment and care (2025), Recommendations, section B.2.2",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK614844/",
+    "read_on": "2026-12-14",
+    "registered_for_module": "evidence-registry cns-infection stored_version lists WHO meningitis 2025",
+    "verbatim": [
+      "In the presence of one or more risk factors for Listeria monocytogenes infection (i.e. age over 60 years, pregnancy, immunocompromised state), intravenous ampicillin or amoxicillin should be administered in addition to the initial antimicrobial regimen. Strong recommendation. Very low certainty of evidence.",
+      "Remarks: risk factors - age over 60 years, pregnancy, immunosuppressive therapy, organ transplantation, malignancy, advanced HIV disease, diabetes mellitus, end-stage kidney disease, liver cirrhosis, alcohol use disease.",
+      "Cephalosporins can be safely used in most cases of non-severe penicillin allergy, and vice versa. In cases of previous life-threatening reactions caused by the exposure to beta-lactams, any use of beta-lactams should be avoided."
+    ]
+  },
+  "canon_change": "clinical/modules/neurologic.md#cns-infection: two bullets added; no dose, no automatic age threshold, no inferred alternative for severe allergy",
+  "not_changed": ["doses", "evidence-registry last_checked/status", "review_policy", "thresholds", "IMP12-SNC-01 remains blocked for automatic selection in the app"],
+  "clinical": "CLINICALLY_PENDING",
+  "release": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false
+}

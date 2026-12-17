@@ -132,6 +132,22 @@ from core_scores_block13_toxicology import evaluate_rumack_matthew, evaluate_hun
 
 
 class ModularCoreTests(unittest.TestCase):
+    def test_utc_evidence_dates_keep_future_and_overdue_guards(self):
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        import check_evidence_registry as checks
+        instant = datetime(2026, 12, 15, 3, 1, tzinfo=timezone.utc)
+        with patch("audit_evidence_coverage.datetime", wraps=datetime) as clock:
+            clock.now.return_value = instant
+            self.assertEqual(audit_evidence_coverage(ROOT)["audit_date"], "2026-12-15")
+            clock.now.assert_called_once_with(timezone.utc)
+        with patch.object(checks, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = instant
+            self.assertEqual(checks.days_since("2026-12-15"), 0)
+            clock.now.assert_called_once_with(timezone.utc)
+            self.assertEqual(checks.days_since("2026-12-16"), -1)
+            self.assertEqual(checks.days_since("2026-11-14"), 31)
+
     def test_all_declared_high_risk_modules_have_evidence_records(self):
         result = audit_evidence_coverage(ROOT)
         self.assertEqual(result['errors'], [])
@@ -395,7 +411,7 @@ class ModularCoreTests(unittest.TestCase):
                           '10 mmol/L in the first 24 hours', 'relowering strategy'):
             self.assertIn(invariant, sodium)
         for invariant in ('calcium gluconate 10% 30 mL',
-                          'soluble insulin 10 units IV plus glucose 25 g',
+                          'soluble insulin 10 units in glucose 25 g by IV infusion',
                           '50 mL/h for 5 hours', 'Never IV-push potassium'):
             self.assertIn(invariant, potassium)
         self.assertIn('8 mmol IV over 10 min', calcium)
@@ -1429,7 +1445,7 @@ class ModularCoreTests(unittest.TestCase):
             'replace the water deficit **over 48 h**',
             '<=0.5 mmol/L/h',
             '2.7% sodium chloride 2 mL/kg, max 100 mL, over 10--15 min',
-            '0.9% saline 10--20 mL/kg over 20--30 min',
+            '0.9% sodium chloride 10--20 mL/kg over 20--30 min',
             '24--48 h',
             '100/50/20 mL/kg/day',
             '50--80% of calculated maintenance'
@@ -1670,23 +1686,35 @@ class ModularCoreTests(unittest.TestCase):
     def test_v136_pediatric_dka_core_safety(self):
         module = ' '.join(load(ROOT, 'pediatric-dka').split())
         for invariant in (
-            '10 mL/kg 0.9% sodium chloride over 30 min',
-            '1 h of IV rehydration',
-            '0.1 units/kg/h',
-            '0.05 units/kg/h',
-            '40 mmol/L KCl',
-            '10% glucose 2 mL/kg IV',
-            'mannitol 20% 0.5 g/kg IV over 20 min',
-            '3% sodium chloride 3 mL/kg IV over 15 min'
+            '10.1159/hrp/adaag078', 'Do not use the adult DKA/HHS pathway',
+            '0.9% sodium chloride 10--20 mL/kg over 20--30 min', '20 mL/kg** if peripheral perfusion is poor',
+            'Track shock volume separately', '5% (mild), 7% (moderate), 10% (severe)',
+            '24--48 h', 'no earlier than 1 h', '0.1 units/kg/h', '0.05 units/kg/h',
+            '40 mmol/L', '0.5 mmol/kg/h', 'absolute maximum 40 mmol/h',
+            'K >5.5', 'urine output is documented', 'defer insulin until K >=3.5 mmol/L',
+            'withhold insulin if K falls <3.0 mmol/L', '17 mmol/L', '>5 mmol/L/h',
+            'pH <6.9', '10% glucose 2 mL/kg IV', 'RCH (July 2025)',
+            'mannitol 20% 0.5--1 g/kg IV over 10--15 min', '3% sodium chloride 2.5--5 mL/kg IV over 10--15 min',
+            '15--30 min', 'Do not use ketonuria', 'BOHB <1 mmol/L', 'normal anion gap',
         ): self.assertIn(invariant, module)
 
     def test_v136_pediatric_dka_calculator(self):
-        self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 25), 137.8)
+        self.assertEqual(pediatric_dka_corrected_sodium(130, 5.6), 130)
+        self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 11.2), 131.6)
+        self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 25), 135.54285714285714)
+        self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 30), 136.97142857142856)
         self.assertAlmostEqual(pediatric_dka_insulin_ml_h(20, 0.1, 1.0), 2.0)
         self.assertAlmostEqual(pediatric_dka_insulin_ml_h(20, 0.1, 0.1), 20.0)
-        rescue = pediatric_dka_cerebral_rescue(20)
-        self.assertAlmostEqual(rescue['mannitol_20_percent_ml'], 50.0)
-        self.assertAlmostEqual(rescue['hypertonic_3_percent_ml'], 60.0)
+        for weight in (2.5, 20, 37):
+            rescue = pediatric_dka_cerebral_rescue(weight)
+            self.assertEqual(rescue, {
+                'mannitol_20_percent_ml': {'min': 2.5 * weight, 'max': 5 * weight},
+                'hypertonic_3_percent_ml': {'min': 2.5 * weight, 'max': 5 * weight},
+                'duration_min': {'min': 10, 'max': 15},
+            })
+        for invalid in (0, -1, True, None, '20', float('nan'), float('inf'), 1e308):
+            with self.assertRaises(ValueError):
+                pediatric_dka_cerebral_rescue(invalid)
 
     def test_v136_pediatric_burns_core(self):
         module = ' '.join(load(ROOT, 'pediatric-burns').split())
@@ -2871,6 +2899,25 @@ class ModularCoreTests(unittest.TestCase):
             self.assertEqual(item['implementation_status'], 'dedicated_source_encoded_v1')
             self.assertIn('source_url', item)
 
+    def test_nihss_un_only_where_ninds_permits_it(self):
+        from clinical_scores_api import FORMS
+        from core_scores_block1 import NIHSS_ITEM_MAX, calculate_nihss
+        allowed = {"5a_left_arm", "5b_right_arm", "6a_left_leg", "6b_right_leg", "7_limb_ataxia", "10_dysarthria"}
+        self.assertEqual(len(FORMS["nihss"]), 15)
+        for field in FORMS["nihss"]:
+            name = field["key"].split(".")[1]
+            with self.subTest(item=name):
+                self.assertEqual("UN" in [o["value"] for o in field["options"]], name in allowed)
+                items = dict.fromkeys(NIHSS_ITEM_MAX, 0)
+                items[name] = " un "
+                if name in allowed:
+                    result = calculate_nihss({"items": items})
+                    self.assertIsNone(result["total"])
+                    self.assertEqual(result["status"], "untestable_item_present")
+                else:
+                    with self.assertRaises(ValueError):
+                        calculate_nihss({"items": items})
+
     def test_v137_heart_source_encoded_boundaries(self):
         low = calculate_heart({
             'history':'slightly_suspicious','ecg':'normal','age':40,
@@ -2880,13 +2927,17 @@ class ModularCoreTests(unittest.TestCase):
         self.assertEqual(low['total'],0)
         self.assertEqual(low['risk_band'],'low_0_3')
 
-        high = calculate_heart({
-            'history':'highly_suspicious','ecg':'significant_st_depression','age':70,
-            'risk_factor_count':3,'known_atherosclerotic_disease':False,
-            'troponin_multiple_uln':3.0
-        })
-        self.assertEqual(high['total'],10)
-        self.assertEqual(high['risk_band'],'high_7_10')
+        # N1: Backus et al. 2013, Table 1, p. 2154 (troponin component).
+        for ratio, points in [(0.99, 0), (1.0, 0), (1.01, 1), (2.99, 1), (3.0, 2), (3.01, 2)]:
+            with self.subTest(troponin_multiple_uln=ratio):
+                high = calculate_heart({
+                    'history':'highly_suspicious','ecg':'significant_st_depression','age':70,
+                    'risk_factor_count':3,'known_atherosclerotic_disease':False,
+                    'troponin_multiple_uln':ratio
+                })
+                self.assertEqual(high['components']['troponin'],points)
+                self.assertEqual(high['total'],8+points)
+                self.assertEqual(high['risk_band'],'high_7_10')
 
     def test_v137_grace2_routes_to_official_calculator_without_fake_probability(self):
         result = prepare_grace2({
@@ -4578,7 +4629,8 @@ class ModularCoreTests(unittest.TestCase):
             selected_duration_days=2,
         )
         self.assertAlmostEqual(liquid['volume_per_dose']['exact_ml'], 21.875)
-        self.assertEqual(liquid['volume_per_dose']['rounded_0_1_ml'], 21.9)
+        self.assertNotIn('rounded_0_1_ml', liquid['volume_per_dose'])
+        self.assertIn('exceeds', liquid['volume_per_dose']['warning'])
 
         with self.assertRaisesRegex(ValueError, 'ideal_weight_kg'):
             calculate_pediatric_outpatient(
@@ -4621,7 +4673,7 @@ class ModularCoreTests(unittest.TestCase):
             'ibuprofen-pain-fever-home',
             {
                 'age_months':72,'actual_weight_kg':20,
-                'dehydrated':False,'significant_renal_impairment':False,
+                'ibuprofen_age_weight_product_checked':True,'dehydrated':False,'significant_renal_impairment':False,
                 'nsaid_hypersensitivity':False,'active_or_recurrent_peptic_ulcer_bleeding':False
             },
             {'concentration_mg_per_ml':20},
@@ -4637,7 +4689,7 @@ class ModularCoreTests(unittest.TestCase):
                 'ibuprofen-pain-fever-home',
                 {
                     'age_months':72,'actual_weight_kg':20,
-                    'dehydrated':True,'significant_renal_impairment':False,
+                    'ibuprofen_age_weight_product_checked':True,'dehydrated':True,'significant_renal_impairment':False,
                     'nsaid_hypersensitivity':False,'active_or_recurrent_peptic_ulcer_bleeding':False
                 },
                 selected_duration_days=1,
@@ -4645,7 +4697,7 @@ class ModularCoreTests(unittest.TestCase):
 
     def test_v138_pediatric_outpatient_nitrofurantoin_preserves_source_variants_and_gates(self):
         patient={
-            'age_months':120,'actual_weight_kg':20,'egfr_mL_min':90,
+            'age_months':120,'actual_weight_kg':20,'egfr_mL_min':90,'uncomplicated_lower_uti_confirmed':True,
             'g6pd_deficiency':False,'acute_porphyria':False,'suspected_pyelonephritis':False,'urine_sample_obtained_before_antibiotic':True
         }
         nice = calculate_pediatric_outpatient(
@@ -4787,7 +4839,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v138_blockA_montelukast_is_controller_not_reliever(self):
         result=calculate_pediatric_outpatient(
             'montelukast-controller-preschool',
-            {'age_months':48,'actual_weight_kg':18,'sight_threatening_red_eye_excluded':True}
+            {'age_months':48,'actual_weight_kg':18,'montelukast_product_role_confirmed':True}
         )
         self.assertEqual(result['dose_mg'],4)
         self.assertEqual(result['doses_per_day'],1)
@@ -4805,7 +4857,7 @@ class ModularCoreTests(unittest.TestCase):
             'permethrin5-scabies',
             {'age_months':84,'actual_weight_kg':25}
         )
-        self.assertIn('8 hours',scabies['instructions'])
+        self.assertIn('8–14 hours',scabies['instructions'])
         self.assertIn('7 days',scabies['frequency'])
 
         tinea=calculate_pediatric_outpatient(
@@ -4813,7 +4865,8 @@ class ModularCoreTests(unittest.TestCase):
             {'age_months':120,'actual_weight_kg':30,'secondary_headache_red_flags_excluded':True}
         )
         self.assertIn('2-3 times daily',tinea['instructions'])
-        self.assertEqual(tinea['duration_days'],28)
+        self.assertIsNone(tinea['duration_days'])
+        self.assertIn('at least 1 month',tinea['instructions'])
 
     def test_v138_blockB_ors_weight_volume_and_gate(self):
         ors=calculate_pediatric_outpatient(
@@ -4910,7 +4963,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v138_blockC_acyclovir_volume_and_renal_gate(self):
         v40=calculate_pediatric_outpatient(
             'acyclovir-varicella-standard-renal',
-            {'age_months':84,'actual_weight_kg':20,'renal_adjustment_required':False,'varicella_oral_antiviral_indication_confirmed':True,'severe_or_disseminated_varicella':False},
+            {'age_months':84,'actual_weight_kg':20,'renal_adjustment_required':False,'varicella_oral_antiviral_indication_confirmed':True,'immunocompetent_varicella_confirmed':True,'severe_or_disseminated_varicella':False},
             {'concentration_mg_per_ml':40}
         )
         self.assertEqual(v40['dose_mg'],400)
@@ -4919,7 +4972,7 @@ class ModularCoreTests(unittest.TestCase):
 
         v80=calculate_pediatric_outpatient(
             'acyclovir-varicella-standard-renal',
-            {'age_months':84,'actual_weight_kg':20,'renal_adjustment_required':False,'varicella_oral_antiviral_indication_confirmed':True,'severe_or_disseminated_varicella':False},
+            {'age_months':84,'actual_weight_kg':20,'renal_adjustment_required':False,'varicella_oral_antiviral_indication_confirmed':True,'immunocompetent_varicella_confirmed':True,'severe_or_disseminated_varicella':False},
             {'concentration_mg_per_ml':80}
         )
         self.assertEqual(v80['volume_per_dose']['exact_ml'],5)
@@ -4934,7 +4987,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v138_blockC_ent_eye_regimens(self):
         eye=calculate_pediatric_outpatient(
             'chloramphenicol05-bacterial-conjunctivitis',
-            {'age_months':72,'actual_weight_kg':20,'sight_threatening_red_eye_excluded':True},
+            {'age_months':72,'actual_weight_kg':20,'sight_threatening_red_eye_excluded':True,'chloramphenicol_blood_risks_excluded':True},
             selected_duration_days=5
         )
         self.assertEqual(eye['drops_per_dose'],1)
@@ -5108,7 +5161,7 @@ class ModularCoreTests(unittest.TestCase):
                 'age_months':84,'actual_weight_kg':20,
                 'low_resistance_risk_or_susceptible':True,
                 'suspected_pyelonephritis':False,
-                'urine_sample_obtained_before_antibiotic':True
+                'uncomplicated_lower_uti_confirmed':True,'urine_sample_obtained_before_antibiotic':True
             },
             {'concentration_mg_per_ml':10}
         )
@@ -5123,7 +5176,7 @@ class ModularCoreTests(unittest.TestCase):
                     'age_months':84,'actual_weight_kg':20,
                     'low_resistance_risk_or_susceptible':False,
                     'suspected_pyelonephritis':False,
-                    'urine_sample_obtained_before_antibiotic':True
+                    'uncomplicated_lower_uti_confirmed':True,'urine_sample_obtained_before_antibiotic':True
                 }
             )
         with self.assertRaisesRegex(ValueError,'pyelonephritis'):
@@ -5133,7 +5186,7 @@ class ModularCoreTests(unittest.TestCase):
                     'age_months':84,'actual_weight_kg':20,
                     'low_resistance_risk_or_susceptible':True,
                     'suspected_pyelonephritis':True,
-                    'urine_sample_obtained_before_antibiotic':True
+                    'uncomplicated_lower_uti_confirmed':True,'urine_sample_obtained_before_antibiotic':True
                 }
             )
 
@@ -5279,7 +5332,8 @@ class ModularCoreTests(unittest.TestCase):
         )
         self.assertEqual(result['dose_mg'],200)
         self.assertAlmostEqual(result['volume_per_dose']['exact_ml'],13.333333333333334)
-        self.assertEqual(result['total_doses'],20)
+        self.assertEqual(result['doses_per_day'],3)
+        self.assertEqual(result['total_doses'],15)
 
     def test_v138_pharmacy_review_fexofenadine_pediatric_organ_gate(self):
         with self.assertRaisesRegex(ValueError,'renal impairment'):
@@ -5358,7 +5412,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v138_alert_ibuprofen_anticoagulant_and_dehydration(self):
         risk=evaluate_pediatric_alerts(
             'ibuprofen-pain-fever-home',
-            {'age_months':120,'actual_weight_kg':30,'dehydrated':False},
+            {'age_months':120,'actual_weight_kg':30,'ibuprofen_age_weight_product_checked':True,'dehydrated':False},
             active_medications=['warfarin','enalapril','furosemide']
         )
         self.assertFalse(risk['blocked'])
@@ -5366,7 +5420,7 @@ class ModularCoreTests(unittest.TestCase):
 
         dry=evaluate_pediatric_alerts(
             'ibuprofen-pain-fever-home',
-            {'age_months':120,'actual_weight_kg':30,'dehydrated':True}
+            {'age_months':120,'actual_weight_kg':30,'ibuprofen_age_weight_product_checked':True,'dehydrated':True}
         )
         self.assertTrue(dry['blocked'])
 
@@ -5385,9 +5439,9 @@ class ModularCoreTests(unittest.TestCase):
             {'age_months':180,'actual_weight_kg':50,'secondary_headache_red_flags_excluded':True},
             active_medications=['propranolol']
         )
-        self.assertFalse(result['blocked'])
-        self.assertEqual(result['highest_severity'],'ALERT')
-        self.assertTrue(any('5 mg' in x['action'] for x in result['alerts']))
+        self.assertTrue(result['blocked'])
+        self.assertEqual(result['highest_severity'],'STOP')
+        self.assertTrue(any('Do not use the standard band with propranolol' in x['action'] for x in result['alerts']))
 
         blocked=evaluate_pediatric_alerts(
             'rizatriptan-migraine-rch',
@@ -5399,7 +5453,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v138_alert_duplicate_ingredient_and_class(self):
         duplicate=evaluate_pediatric_alerts(
             'ibuprofen-pain-fever-home',
-            {'age_months':120,'actual_weight_kg':30,'secondary_headache_red_flags_excluded':True},
+            {'age_months':120,'actual_weight_kg':30,'ibuprofen_age_weight_product_checked':True},
             active_medications=[{'name':'ibuprofen','classes':['nsaid']}]
         )
         self.assertFalse(duplicate['blocked'])
@@ -5496,10 +5550,13 @@ class ModularCoreTests(unittest.TestCase):
         ok=calculate_pediatric_outpatient(
             'amox-clav-preseptal-stepdown',
             {'age_months':120,'actual_weight_kg':30,'allergies':[],'active_medications':[],'orbital_cellulitis_stepdown_after_iv_confirmed':True},
-            {'concentration_mg_per_ml':80},
-            selected_duration_days=10
+            {'concentration_mg_per_ml':80}
         )
         self.assertEqual(ok['dose_mg'],675)
+        self.assertTrue(ok['oral_course_reconciliation_required'])
+        self.assertIsNone(ok['duration_days'])
+        self.assertNotIn('total_doses',ok)
+        self.assertNotIn('estimated_total_course_ml',ok)
 
     def test_v138_pediatric_clinical_pyelo_high_dose_stepdown_gate(self):
         with self.assertRaises(MedicationSafetyStop):
@@ -5512,10 +5569,13 @@ class ModularCoreTests(unittest.TestCase):
         ok=calculate_pediatric_outpatient(
             'cefalexin-pyelonephritis-ge12mo',
             {'age_months':120,'actual_weight_kg':25,'allergies':[],'active_medications':[],'rch_pyelo_high_dose_stepdown_confirmed':True,'urine_sample_obtained_before_antibiotic':True},
-            {'concentration_mg_per_ml':50},
-            selected_duration_days=7
+            {'concentration_mg_per_ml':50}
         )
         self.assertEqual(ok['dose_mg'],1125)
+        self.assertTrue(ok['oral_course_reconciliation_required'])
+        self.assertIsNone(ok['duration_days'])
+        self.assertNotIn('total_doses',ok)
+        self.assertNotIn('estimated_total_course_ml',ok)
 
     def test_v138_pediatric_clinical_ors_nice_under5_scope(self):
         ok=calculate_pediatric_outpatient(
@@ -5530,7 +5590,7 @@ class ModularCoreTests(unittest.TestCase):
             )
 
     def test_v138_pediatric_clinical_varicella_requires_indication(self):
-        patient={'age_months':156,'actual_weight_kg':45,'allergies':[],'active_medications':[],'renal_adjustment_required':False,'severe_or_disseminated_varicella':False}
+        patient={'age_months':156,'actual_weight_kg':45,'allergies':[],'active_medications':[],'renal_adjustment_required':False,'severe_or_disseminated_varicella':False,'immunocompetent_varicella_confirmed':True}
         with self.assertRaises(MedicationSafetyStop):
             calculate_pediatric_outpatient(
                 'acyclovir-varicella-standard-renal',patient,{'concentration_mg_per_ml':40}
@@ -5563,7 +5623,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v138_pediatric_clinical_uti_requires_urine_sample(self):
         base={
             'age_months':84,'actual_weight_kg':20,'allergies':[],'active_medications':[],
-            'low_resistance_risk_or_susceptible':True,'suspected_pyelonephritis':False
+            'low_resistance_risk_or_susceptible':True,'suspected_pyelonephritis':False,'uncomplicated_lower_uti_confirmed':True
         }
         with self.assertRaises(MedicationSafetyStop):
             calculate_pediatric_outpatient(

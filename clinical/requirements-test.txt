@@ -2,6 +2,8 @@
 -r requirements-multimodal.txt
 # Extract actual PDF text in regression tests; not a runtime dependency.
 pypdf==6.21.4
+# Read DOCX XML in the synthetic guide export verifier only.
+defusedxml==0.7.1
 # Parse GitHub Actions configuration in coverage regressions.
 PyYAML==6.0.3
 # Validate migrated procedure artifacts against JSON Schema 2020-12.

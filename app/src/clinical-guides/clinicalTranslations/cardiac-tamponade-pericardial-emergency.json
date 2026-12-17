@@ -1,0 +1,580 @@
+{
+ "guideId": "cardiac-tamponade-pericardial-emergency",
+ "sourcePath": "clinical/modules/cardiovascular.md",
+ "sourceLanguage": "en",
+ "note": "IMP-12 · Traducción de evaluación, sin validación clínica. Conservar el original y sus límites.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Codex + Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "Valorar el taponamiento como shock obstructivo determinado por la presión, la rapidez de acumulación y la interacción ventricular. El tamaño del derrame, por sí solo, no lo determina. Puede haber hipotensión, presión venosa elevada, taquicardia, pulso paradójico, presión diferencial estrecha o actividad eléctrica sin pulso. La tríada clásica tiene baja sensibilidad y una presión normal no excluye taponamiento compensado."
+    },
+    {
+     "source": "3477171b",
+     "text": "Realizar ecografía cardiaca focal inmediata mientras continúa la reanimación. Valorar distribución del derrame, colapso sistólico auricular derecho y diastólico ventricular derecho, variación respiratoria de flujos de entrada, vena cava inferior y congestión venosa, tamaño y función ventriculares y otras causas del shock. La ecografía a pie de cama apoya la valoración fisiológica, pero por sí sola no determina la causa ni excluye taponamiento loculado o posoperatorio. Obtener ecocardiografía experta si no retrasa el drenaje."
+    },
+    {
+     "source": "042f36c2",
+     "text": "Avisar a cardiología y cirugía cardiotorácica y preparar drenaje definitivo inmediato ante compromiso hemodinámico. Para derrame médico accesible se prefiere pericardiocentesis guiada por ecografía o fluoroscopia con drenaje por catéter. Se favorece el drenaje quirúrgico ante trauma, hemopericardio o coágulo, sospecha de disección tipo A o rotura de pared libre, colecciones posoperatorias o loculadas, enfermedad purulenta o acceso percutáneo fallido o inseguro."
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "Solo mientras se organiza el drenaje, mantener decúbito supino si se tolera, dar oxígeno si hay hipoxemia y considerar bolos de 250 mL de cristaloide isotónico únicamente ante hipotensión sin congestión pulmonar. Reevaluar tras cada bolo. La noradrenalina puede apoyar la perfusión según la preparación y el cálculo de `cardiogenic-shock`. Ni fluidos ni vasoactivos deben retrasar la descompresión."
+    },
+    {
+     "source": "abe2f830",
+     "text": "Evitar nitratos, diuréticos y otras medidas que reduzcan la precarga. Evitar en lo posible sedación, inducción y ventilación con presión positiva porque la pérdida del tono simpático y el aumento de presión intratorácica pueden precipitar parada. Si es inevitable intervenir en la vía aérea, recurrir al operador más experimentado, preparar previamente drenaje y reanimación, preservar ventilación espontánea cuando sea factible y disponer de apoyo vasopresor inmediato."
+    },
+    {
+     "source": "be248493",
+     "text": "Para drenaje percutáneo emplear monitorización continua, técnica estéril e imagen en tiempo real para elegir el trayecto seguro más corto al líquido. Aspirar de forma gradual, dejar drenaje cuando proceda y confirmar respuesta hemodinámica y ecográfica. Detenerse y escalar ante arritmia, lesión miocárdica o coronaria, sangrado, neumotórax, aspiración fallida o shock persistente. Enviar muestras según sospecha infecciosa, neoplásica o inflamatoria sin demorar la estabilización."
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) Valorar pericardiocentesis inmediata con >6 puntos de al menos 2 categorías (Fig. 12). No esperar la puntuación en taponamiento inestable (§11.8.3). Evacuar lentamente por etapas hasta aliviar el compromiso, habitualmente <500 mL al inicio si es posible. No superar 1 L (1000 mL) inicialmente ni considerarlo un objetivo seguro. Se ha descrito síndrome de descompresión pericárdica (PDS) incluso con 450 mL (PMID 25178691). Ante disnea aguda, edema pulmonar o hipotensión tras el drenaje, detener la evacuación, dar soporte circulatorio, oxígeno si hipoxemia y realizar ecocardiografía urgente para evaluar complicaciones. Valorar con cardiología la retirada del catéter con débito <30 mL/24 h según hemodinámica e imagen de control. Sin retirada automática."
+    },
+    {
+     "source": "bf31562b",
+     "text": "Ante sospecha de disección tipo A con taponamiento, evitar el drenaje pericárdico completo de rutina. La descompresión incontrolada puede aumentar el sangrado aórtico. La cirugía inmediata es definitiva. Solo considerar un puente controlado de pequeño volumen dirigido por expertos ante colapso en periparada por lo demás mortal si el traslado inmediato a quirófano resulta imposible."
+    },
+    {
+     "source": "6703fdd8",
+     "text": "Reevaluar inmediatamente tras el drenaje la presión arterial y diferencial, presión venosa, estado mental, relleno capilar, diuresis y fisiología ecográfica. Si persiste el shock, investigar reacumulación, coágulo o loculación, hemorragia activa, fallo ventricular, neumotórax a tensión u otro diagnóstico. Ingresar en cuidados críticos con monitorización y tratar la causa."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "Tratar o tamponamento como choque obstrutivo causado pela pressão, velocidade de acumulação de líquido e interação ventricular, e não apenas pela dimensão do derrame. Podem ocorrer hipotensão, pressão venosa elevada, taquicardia, pulso paradoxal, pressão de pulso estreita ou atividade elétrica sem pulso (AESP), mas a tríade clássica tem baixa sensibilidade e uma pressão arterial normal não exclui tamponamento compensado."
+    },
+    {
+     "source": "3477171b",
+     "text": "Realizar ecografia cardíaca focal imediata enquanto a reanimação prossegue: avaliar distribuição do derrame, colapso sistólico da aurícula direita e diastólico do ventrículo direito, variação respiratória dos fluxos de entrada, veia cava inferior e congestão venosa, dimensão e função ventriculares e causas alternativas de choque. A ecografia à cabeceira (POCUS) apoia a fisiologia, mas não determina por si só a causa nem exclui tamponamento loculado ou pós-operatório; obter ecocardiografia especializada quando não atrasar a drenagem."
+    },
+    {
+     "source": "042f36c2",
+     "text": "Contactar cardiologia e cirurgia cardiotorácica e preparar drenagem definitiva imediata perante compromisso hemodinâmico. Para derrame médico acessível prefere-se pericardiocentese guiada por ecografia ou fluoroscopia com drenagem por cateter. A drenagem cirúrgica é preferida em trauma, hemopericárdio ou coágulo, suspeita de dissecção tipo A ou rotura da parede livre, coleções pós-operatórias ou loculadas, doença purulenta ou acesso percutâneo falhado ou inseguro."
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "Atuar como ponte apenas enquanto se organiza a drenagem: manter o doente em decúbito dorsal se tolerado, administrar oxigénio na hipoxemia e considerar bólus de 250 mL de cristaloide isotónico apenas para hipotensão sem congestão pulmonar, com reavaliação após cada bólus. A noradrenalina pode apoiar a perfusão utilizando a preparação e o cálculo de `cardiogenic-shock`, mas fluidos e fármacos vasoativos não devem atrasar a descompressão."
+    },
+    {
+     "source": "abe2f830",
+     "text": "Evitar nitratos, diuréticos e outras medidas que reduzam a pré-carga. Evitar sedação, indução e ventilação com pressão positiva sempre que possível, pois a perda do tónus simpático e o aumento da pressão intratorácica podem precipitar paragem cardíaca. Se a intervenção na via aérea for inevitável, recorrer ao operador mais experiente, pré-posicionar capacidade de drenagem e reanimação, preservar a ventilação espontânea quando exequível e preparar suporte vasopressor imediato."
+    },
+    {
+     "source": "be248493",
+     "text": "Para drenagem percutânea, utilizar monitorização contínua, técnica estéril e imagem em tempo real para selecionar o trajeto seguro mais curto até ao líquido; aspirar gradualmente, deixar dreno quando apropriado e confirmar resposta hemodinâmica e ecográfica. Parar e escalar perante arritmia, lesão miocárdica ou coronária, hemorragia, pneumotórax, aspiração falhada ou choque persistente. Enviar estudos do líquido direcionados à suspeita infeciosa, neoplásica ou inflamatória sem atrasar a estabilização."
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) Considerar pericardiocentese imediata com >6 pontos de pelo menos 2 categorias (Fig. 12). Não aguardar pela pontuação em tamponamento instável (§11.8.3). Drenar lentamente por etapas para aliviar o compromisso, habitualmente <500 mL inicialmente quando exequível. Não ultrapassar 1 L (1000 mL) inicialmente nem considerar esse valor como alvo seguro. Foi descrita síndrome de descompressão pericárdica (PDS) mesmo após 450 mL (PMID 25178691). Perante dispneia aguda, edema pulmonar ou hipotensão após a drenagem, interromper a evacuação, suportar a perfusão, administrar oxigénio na hipoxemia e obter ecocardiografia urgente para avaliar complicações. Rever a remoção do cateter com cardiologia quando o débito for <30 mL/24 h, considerando hemodinâmica e imagem de controlo. Não remover automaticamente."
+    },
+    {
+     "source": "bf31562b",
+     "text": "Na suspeita de dissecção tipo A com tamponamento, não realizar drenagem pericárdica completa de rotina: a descompressão descontrolada pode aumentar a hemorragia aórtica. A cirurgia imediata é definitiva; apenas uma ponte controlada de pequeno volume dirigida por especialistas é considerada perante colapso em periparagem de outro modo fatal quando a transferência imediata para bloco operatório não é exequível."
+    },
+    {
+     "source": "6703fdd8",
+     "text": "Reavaliar imediatamente após a drenagem pressão arterial e pressão de pulso, pressão venosa, estado mental, preenchimento capilar, débito urinário e fisiologia ecográfica. O choque persistente exige avaliação para reacumulação, coágulo ou loculação, hemorragia ativa, falência ventricular, pneumotórax hipertensivo ou outro diagnóstico. Admitir em unidade de cuidados intensivos monitorizada e tratar a causa."
+    }
+   ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "应将心脏压塞视为由心包内压力、积液蓄积速度及心室相互作用引起的梗阻性休克，而不仅由积液量决定。可出现低血压、静脉压升高、心动过速、奇脉、脉压变窄或无脉性电活动（PEA），但经典三联征敏感度低，血压正常并不能排除代偿期心脏压塞。"
+    },
+    {
+     "source": "3477171b",
+     "text": "在持续复苏的同时立即行聚焦心脏超声：评估积液分布、右心房收缩期及右心室舒张期塌陷、跨瓣血流呼吸变异、下腔静脉（IVC）/静脉淤血、心室大小与功能及其他休克原因。床旁超声（POCUS）可支持病理生理判断，但本身不能确定病因或排除包裹性/术后心脏压塞；在不延误引流的前提下获取专科超声心动图。"
+    },
+    {
+     "source": "042f36c2",
+     "text": "出现血流动力学受损时立即呼叫心内科/心胸外科并准备确定性引流。对于可及的内科性心包积液，首选超声或透视引导下心包穿刺置管引流。创伤/血心包或血凝块、疑似A型主动脉夹层或游离壁破裂、术后/包裹性积液、化脓性病变或经皮入路失败/不安全时，优先选择外科引流。"
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "仅在准备引流期间进行过渡处理：如患者耐受则保持仰卧位，低氧血症时给氧，仅在低血压且无肺淤血时考虑每次 250 mL 等渗晶体液分次补液，每次补液后重新评估。去甲肾上腺素可按 `cardiogenic-shock` 的配制与计算方案支持灌注，但补液与血管活性药物不得延误减压。"
+    },
+    {
+     "source": "abe2f830",
+     "text": "避免使用硝酸酯类、利尿剂及其他降低前负荷的措施。尽可能避免镇静、诱导及正压通气，因为交感张力丧失和胸腔内压升高可能诱发心脏骤停。若气道干预不可避免，应由最有经验的操作者实施，预先就位引流与复苏能力，可行时保留自主呼吸，并准备即刻血管加压药支持。"
+    },
+    {
+     "source": "be248493",
+     "text": "经皮引流时采用持续监护、无菌技术及实时影像引导以选择最短安全穿刺路径；分次缓慢抽吸，适当时留置引流管并确认血流动力学与超声改善。出现心律失常、心肌/冠状动脉损伤、出血、气胸、抽吸失败或持续休克时立即停止并升级处理。在不延误稳定的前提下，针对疑似感染、肿瘤或炎症病因送检心包液。"
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) 来自至少 2 个类别的总分 >6 分时考虑立即行心包穿刺术（Fig. 12）。不稳定型心脏压塞切勿等待评分（§11.8.3）。分阶段缓慢引流以缓解血流动力学受损，可行时初始通常 <500 mL。初始切勿超过 1 L (1000 mL)，也不得将其视为安全目标。即便引流 450 mL 后也曾发生心包减压综合征（PDS）（PMID 25178691）。若引流后出现急性呼吸困难、肺水肿或低血压，应停止抽液、支持灌注、低氧血症时给氧并行紧急超声心动图评估并发症。引流量 <30 mL/24 h 时结合血流动力学与复查影像与心内科共同评估拔管，切勿自动拔除。"
+    },
+    {
+     "source": "bf31562b",
+     "text": "疑似A型夹层合并心脏压塞时，切勿行常规完全心包引流：不受控的减压可加重主动脉出血。立即外科手术为确定性治疗；仅在无法立即转运手术且面临致命性围骤停循环衰竭时，由专家主导谨慎考虑小容量受控引流过渡。"
+    },
+    {
+     "source": "6703fdd8",
+     "text": "引流后立即复查血压/脉压、静脉压、意识状态、毛细血管再充盈、尿量及超声生理表现。持续休克需排查积液再蓄积、血凝块/包裹、活动性出血、心室衰竭、张力性气胸或其他诊断。收治入有监护的重症监护病房并针对病因治疗。"
+    }
+   ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "Traiter la tamponnade comme un choc obstructif dû à la pression, à la rapidité d'accumulation du liquide et à l'interaction ventriculaire, et non au seul volume de l'épanchement. Hypotension, élévation de la pression veineuse, tachycardie, pouls paradoxal, pression pulsée pincée ou activité électrique sans pouls (AESP) peuvent survenir, mais la triade classique est peu sensible et une pression artérielle normale n'exclut pas une tamponnade compensée."
+    },
+    {
+     "source": "3477171b",
+     "text": "Réaliser immédiatement une échographie cardiaque ciblée tout en poursuivant la réanimation : évaluer la répartition de l'épanchement, le collapsus systolique de l'oreillette droite et diastolique du ventricule droit, la variation respiratoire des flux de remplissage, la veine cave inférieure et la congestion veineuse, la taille et la fonction ventriculaires ainsi que les causes alternatives de choc. L'échographie au lit du patient (POCUS) étaye la physiologie mais ne détermine pas à elle seule la cause et n'exclut pas une tamponnade cloisonnée ou postopératoire ; obtenir une échocardiographie experte si cela ne retarde pas le drainage."
+    },
+    {
+     "source": "042f36c2",
+     "text": "Appeler la cardiologie et la chirurgie cardiothoracique et préparer immédiatement un drainage définitif en cas de retentissement hémodynamique. La péricardiocentèse guidée par échographie ou fluoroscopie avec drainage par cathéter est privilégiée pour un épanchement médical accessible. Le drainage chirurgical est préféré en cas de traumatisme, d'hémopéricarde ou de caillot, de suspicion de dissection de type A ou de rupture de paroi libre, de collections postopératoires ou cloisonnées, d'atteinte purulente ou d'accès percutané échoué ou non sécurisé."
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "Uniquement comme mesure de pont pendant la mise en place du drainage : maintenir le patient en décubitus dorsal s'il le tolère, administrer de l'oxygène en cas d'hypoxémie et envisager des bolus de 250 mL de cristalloïde isotonique uniquement en cas d'hypotension sans congestion pulmonaire, avec réévaluation après chaque bolus. La noradrénaline peut soutenir la perfusion selon la préparation et le calcul de `cardiogenic-shock`, mais les solutés et les médicaments vasoactifs ne doivent pas retarder la décompression."
+    },
+    {
+     "source": "abe2f830",
+     "text": "Éviter les dérivés nitrés, les diurétiques et toute autre réduction de la précharge. Éviter autant que possible la sédation, l'induction et la ventilation en pression positive car la perte du tonus sympathique et l'augmentation de la pression intrathoracique peuvent précipiter un arrêt cardiaque. Si une intervention sur les voies aériennes est inévitable, recourir à l'opérateur le plus expérimenté, prépositionner la capacité de drainage et de réanimation, préserver la ventilation spontanée lorsque cela est réalisable et préparer un soutien vasopresseur immédiat."
+    },
+    {
+     "source": "be248493",
+     "text": "Pour le drainage percutané, utiliser une surveillance continue, une technique stérile et une imagerie en temps réel afin de choisir le trajet sûr le plus court vers le liquide ; aspirer progressivement, laisser un drain lorsque cela est approprié et confirmer la réponse hémodynamique et échographique. Arrêter et escalader en cas d'arythmie, de lésion myocardique ou coronaire, de saignement, de pneumothorax, d'échec d'aspiration ou de choc persistant. Envoyer des analyses du liquide ciblées sur une cause infectieuse, néoplasique ou inflammatoire suspectée sans retarder la stabilisation."
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) Envisager une péricardiocentèse immédiate en cas de score >6 points issus d'au moins 2 catégories (Fig. 12). Ne pas attendre le calcul du score en cas de tamponnade instable (§11.8.3). Drainer lentement par étapes pour lever le retentissement, habituellement <500 mL initialement lorsque c'est réalisable. Ne pas dépasser 1 L (1000 mL) initialement et ne pas considérer ce volume comme un objectif sûr. Un syndrome de décompression péricardique (PDS) a été rapporté même après 450 mL (PMID 25178691). En cas de dyspnée aiguë, d'œdème pulmonaire ou d'hypotension après drainage, arrêter l'évacuation, soutenir la perfusion, donner de l'oxygène en cas d'hypoxémie et réaliser une échocardiographie en urgence pour rechercher des complications. Réévaluer le retrait du cathéter avec la cardiologie lorsque le débit est <30 mL/24 h, en tenant compte de l'hémodynamique et de l'imagerie de contrôle. Ne pas retirer automatiquement."
+    },
+    {
+     "source": "bf31562b",
+     "text": "En cas de suspicion de dissection de type A avec tamponnade, ne pas pratiquer de drainage péricardique complet de routine : une décompression non contrôlée peut majorer le saignement aortique. La chirurgie immédiate est définitive ; seul un pont contrôlé de petit volume dirigé par un expert est envisagé en cas de collapsus péri-arrêt autrement fatal lorsque le transfert immédiat au bloc opératoire est impossible."
+    },
+    {
+     "source": "6703fdd8",
+     "text": "Réévaluer immédiatement après le drainage la pression artérielle et la pression pulsée, la pression veineuse, l'état de conscience, le temps de recoloration capillaire, la diurèse et la physiologie échographique. Un choc persistant impose de rechercher une réaccumulation, un caillot ou un cloisonnement, une hémorragie active, une défaillance ventriculaire, un pneumothorax compressif ou un autre diagnostic. Admettre dans un service de soins critiques monitoré et traiter la cause."
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "Die Tamponade als obstruktiven Schock behandeln, der durch Druck, Geschwindigkeit der Flüssigkeitsansammlung und ventrikuläre Interaktion verursacht wird, nicht allein durch die Ergussgröße. Hypotonie, erhöhter Venendruck, Tachykardie, Pulsus paradoxus, enge Blutdruckamplitude oder PEA können auftreten, jedoch ist die klassische Trias wenig sensitiv und ein normaler Blutdruck schließt eine kompensierte Tamponade nicht aus."
+    },
+    {
+     "source": "3477171b",
+     "text": "Sofortige fokussierte kardiale Sonografie durchführen, während die Reanimation weiterläuft: Ergussverteilung, systolischen Kollaps des rechten Vorhofs und diastolischen Kollaps des rechten Ventrikels, atemabhängige Einflussvariation, Vena cava inferior/venöse Stauung, Ventrikelgröße/-funktion und alternative Schockursachen beurteilen. POCUS unterstützt die physiologische Einschätzung, bestimmt jedoch allein weder die Ursache noch schließt es eine gekammerte/postoperative Tamponade aus; fachkundige Echokardiografie einholen, sofern sie die Drainage nicht verzögert."
+    },
+    {
+     "source": "042f36c2",
+     "text": "Bei hämodynamischer Beeinträchtigung sofort Kardiologie/Herz-Thorax-Chirurgie hinzuziehen und definitive Drainage vorbereiten. Bei zugänglichem internistischem Erguss wird eine echo- oder durchleuchtungsgesteuerte Perikardiozentese mit Katheterdrainage bevorzugt. Chirurgische Drainage ist zu bevorzugen bei Trauma/Hämoperikard oder Koagel, Verdacht auf Typ-A-Dissektion oder freie Wandruptur, postoperativen/gekammerten Ergüssen, purulenter Erkrankung oder fehlgeschlagenem/unsicherem perkutanem Zugang."
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "Nur als Überbrückung während die Drainage vorbereitet wird: Patienten bei Verträglichkeit flach lagern, bei Hypoxämie Sauerstoff geben und 250 mL isotone Kristalloid-Boli nur bei Hypotonie ohne Lungenstauung erwägen, mit Neubewertung nach jedem Bolus. Noradrenalin kann die Perfusion gemäß der Zubereitung und Berechnung von `cardiogenic-shock` unterstützen, jedoch dürfen Flüssigkeit und vasoaktive Medikamente die Dekompression nicht verzögern."
+    },
+    {
+     "source": "abe2f830",
+     "text": "Nitrate, Diuretika und andere Vorlastsenkungen vermeiden. Sedierung, Narkoseeinleitung und Überdruckbeatmung möglichst vermeiden, da der Verlust des Sympathikotonus und der Anstieg des intrathorakalen Drucks einen Herzstillstand auslösen können. Ist eine Atemwegssicherung unvermeidbar, den erfahrensten Anwender einsetzen, Drainage- und Reanimationsbereitschaft vorab bereitstellen, Spontanatmung nach Möglichkeit erhalten und sofortige Vasopressorunterstützung vorbereiten."
+    },
+    {
+     "source": "be248493",
+     "text": "Für die perkutane Drainage kontinuierliches Monitoring, sterile Technik und Echtzeitbildgebung nutzen, um den kürzesten sicheren Weg zur Flüssigkeit zu wählen; schrittweise aspirieren, bei Bedarf eine Drainage belassen und hämodynamisches/echokardiografisches Ansprechen bestätigen. Bei Arrhythmie, Myokard-/Koronarverletzung, Blutung, Pneumothorax, erfolgloser Aspiration oder persistierendem Schock abbrechen und eskalieren. Flüssigkeitsanalysen gezielt auf vermutete Infektion, Malignität oder entzündliche Ursache einsenden, ohne die Stabilisierung zu verzögern."
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) Sofortige Perikardiozentese bei >6 Punkten aus mindestens 2 Kategorien erwägen (Fig. 12). Bei instabiler Tamponade nicht auf die Punktebewertung warten (§11.8.3). Langsam und schrittweise drainieren, um die Beeinträchtigung zu entlasten, initial meist <500 mL sofern machbar. Initial 1 L (1000 mL) nicht überschreiten und nicht als sicheres Ziel betrachten. Ein Perikard-Dekompressionssyndrom (PDS) trat selbst nach 450 mL auf (PMID 25178691). Bei akuter Dyspnoe, Lungenödem oder Hypotonie nach Drainage die Entlastung stoppen, Perfusion unterstützen, bei Hypoxämie Sauerstoff geben und eine dringliche Echokardiografie zur Beurteilung von Komplikationen durchführen. Katheterentfernung mit der Kardiologie prüfen, wenn die Fördermenge <30 mL/24 h beträgt, unter Berücksichtigung von Hämodynamik und Kontrollbildgebung. Nicht automatisch entfernen."
+    },
+    {
+     "source": "bf31562b",
+     "text": "Bei Verdacht auf Typ-A-Dissektion mit Tamponade keine routinemäßige vollständige Perikarddrainage durchführen: Unkontrollierte Dekompression kann die aortale Blutung verstärken. Sofortige Operation ist definitiv; nur eine fachkundig geführte, kontrollierte kleinvolumige Überbrückung wird bei sonst tödlichem Peri-Arrest-Kollaps erwogen, wenn ein sofortiger OP-Transfer nicht erreichbar ist."
+    },
+    {
+     "source": "6703fdd8",
+     "text": "Unmittelbar nach Drainage Blutdruck/Pulsdruck, Venendruck, Bewusstseinslage, Rekapillarisierungszeit, Urinausscheidung und echokardiografische Physiologie neu beurteilen. Persistierender Schock erfordert die Abklärung von Wiederansammlung, Koagel/Kammerung, anhaltender Blutung, Ventrikelversagen, Spannungspneumothorax oder einer anderen Diagnose. Aufnahme auf eine überwachte Intensivstation und Behandlung der Ursache."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "Trattare il tamponamento come uno shock ostruttivo causato dalla pressione, dalla velocità di accumulo del liquido e dall'interazione ventricolare, non dalle sole dimensioni del versamento. Possono manifestarsi ipotensione, pressione venosa elevata, tachicardia, polso paradosso, pressione differenziale ridotta o PEA, ma la triade classica ha bassa sensibilità e una pressione arteriosa normale non esclude un tamponamento compensato."
+    },
+    {
+     "source": "3477171b",
+     "text": "Eseguire immediatamente un'ecografia cardiaca focalizzata mentre prosegue la rianimazione: valutare distribuzione del versamento, collasso sistolico atriale destro e diastolico ventricolare destro, variazione respiratoria dei flussi di riempimento, vena cava inferiore/congestione venosa, dimensioni/funzione ventricolare e cause alternative di shock. La POCUS supporta la fisiologia ma da sola non determina la causa né esclude un tamponamento loculato o postoperatorio; ottenere un'ecocardiografia esperta quando non ritardi il drenaggio."
+    },
+    {
+     "source": "042f36c2",
+     "text": "Allertare cardiologia e cardiochirurgia e preparare immediatamente il drenaggio definitivo in caso di compromissione emodinamica. La pericardiocentesi ecoguidata o fluoroguidata con drenaggio mediante catetere è preferita per i versamenti medici accessibili. Il drenaggio chirurgico è favorito in caso di trauma, emopericardio o coagulo, sospetta dissezione di tipo A o rottura di parete libera, raccolte postoperatorie o loculate, malattia purulenta o accesso percutaneo fallito o non sicuro."
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "Solo come ponte mentre si organizza il drenaggio: mantenere il paziente supino se tollerato, somministrare ossigeno per ipossiemia e considerare boli da 250 mL di cristalloide isotonico solo per ipotensione senza congestione polmonare, con rivalutazione dopo ogni bolo. La noradrenalina può supportare la perfusione utilizzando preparazione e calcolo di `cardiogenic-shock`, ma liquidi e farmaci vasoattivi non devono ritardare la decompressione."
+    },
+    {
+     "source": "abe2f830",
+     "text": "Evitare nitrati, diuretici e ogni altra riduzione del precarico. Evitare se possibile sedazione, induzione e ventilazione a pressione positiva poiché la perdita del tono simpatico e l'aumento della pressione intratoracica possono precipitare l'arresto. Se l'intervento sulle vie aeree è inevitabile, affidarsi all'operatore più esperto, predisporre preventivamente drenaggio e rianimazione, preservare la ventilazione spontanea quando fattibile e preparare un supporto vasopressore immediato."
+    },
+    {
+     "source": "be248493",
+     "text": "Per il drenaggio percutaneo utilizzare monitoraggio continuo, tecnica sterile e imaging in tempo reale per selezionare il tragitto sicuro più breve verso il liquido; aspirare gradualmente, lasciare un drenaggio quando appropriato e confermare la risposta emodinamica ed ecografica. Fermarsi ed escalare in caso di aritmia, lesione miocardica o coronarica, sanguinamento, pneumotorace, aspirazione fallita o shock persistente. Inviare analisi del liquido mirate a sospetta causa infettiva, neoplastica o infiammatoria senza ritardare la stabilizzazione."
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) Considerare pericardiocentesi immediata con >6 punti provenienti da almeno 2 categorie (Fig. 12). Non attendere il punteggio nel tamponamento instabile (§11.8.3). Drenare lentamente per fasi per alleviare la compromissione, di norma <500 mL inizialmente quando fattibile. Non superare 1 L (1000 mL) inizialmente né considerarlo un obiettivo sicuro. La sindrome da decompressione pericardica (PDS) si è verificata anche dopo 450 mL (PMID 25178691). In caso di dispnea acuta, edema polmonare o ipotensione dopo il drenaggio, interrompere l'evacuazione, supportare la perfusione, somministrare ossigeno per ipossiemia ed eseguire un'ecocardiografia urgente per valutare complicanze. Rivalutare la rimozione del catetere con la cardiologia quando il drenaggio è <30 mL/24 h, considerando emodinamica e imaging di controllo. Non rimuovere automaticamente."
+    },
+    {
+     "source": "bf31562b",
+     "text": "Nel sospetto di dissezione di tipo A con tamponamento, non eseguire un drenaggio pericardico completo di routine: una decompressione incontrollata può aumentare il sanguinamento aortico. La chirurgia immediata è definitiva; solo un ponte controllato di piccolo volume guidato da esperti è considerato in caso di collasso peri-arresto altrimenti fatale quando il trasferimento immediato in sala operatoria non è attuabile."
+    },
+    {
+     "source": "6703fdd8",
+     "text": "Rivalutare immediatamente dopo il drenaggio pressione arteriosa e pressione differenziale, pressione venosa, stato mentale, riempimento capillare, diuresi e fisiologia ecografica. Lo shock persistente richiede valutazione per riaccumulo, coagulo/loculazione, emorragia in corso, insufficienza ventricolare, pneumotorace iperteso o altra diagnosi. Ricoverare in area critica monitorata e trattare la causa."
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "Рассматривайте тампонаду как обструктивный шок, обусловленный давлением, скоростью накопления жидкости и межжелудочковым взаимодействием, а не одним лишь объёмом выпота. Возможны гипотензия, повышение венозного давления, тахикардия, парадоксальный пульс, узкое пульсовое давление или беспульсовая электрическая активность (PEA), однако классическая триада малочувствительна, а нормальное АД не исключает компенсированную тампонаду."
+    },
+    {
+     "source": "3477171b",
+     "text": "Выполните немедленную фокусную эхокардиографию на фоне продолжающейся реанимации: оцените распределение выпота, систолический коллапс правого предсердия и диастолический коллапс правого желудочка, дыхательную вариабельность притока, нижнюю полую вену/венозный застой, размеры/функцию желудочков и альтернативные причины шока. POCUS подтверждает физиологию, но само по себе не устанавливает причину и не исключает осумкованную/послеоперационную тампонаду; выполните экспертную эхокардиографию, если это не задерживает дренирование."
+    },
+    {
+     "source": "042f36c2",
+     "text": "При гемодинамических нарушениях немедленно вызовите кардиолога и кардиоторакального хирурга и подготовьте окончательное дренирование. При доступном нехирургическом выпоте предпочтителен перикардиоцентез под контролем УЗИ или флюороскопии с катетерным дренированием. Хирургическое дренирование предпочтительно при травме, гемоперикарде или сгустках, подозрении на расслоение типа A или разрыв свободной стенки, послеоперационных или осумкованных скоплениях, гнойном процессе либо неудачном или небезопасном чрескожном доступе."
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "Используйте поддерживающие меры лишь как мост на время подготовки дренирования: удерживайте пациента в положении лёжа на спине при переносимости, обеспечьте кислород при гипоксемии и рассмотрите болюсы по 250 mL изотонического кристаллоида только при гипотензии без застоя в лёгких, с повторной оценкой после каждого болюса. Норадреналин может поддерживать перфузию по схеме приготовления и расчёта `cardiogenic-shock`, но инфузия и вазоактивные препараты не должны задерживать декомпрессию."
+    },
+    {
+     "source": "abe2f830",
+     "text": "Избегайте нитратов, диуретиков и других мер, снижающих преднагрузку. По возможности избегайте седации, индукции и вентиляции с положительным давлением, поскольку потеря симпатического тонуса и рост внутригрудного давления могут спровоцировать остановку сердца. Если вмешательство на дыхательных путях неизбежно, привлеките наиболее опытного специалиста, заранее подготовьте возможности дренирования и реанимации, сохраняйте спонтанное дыхание по возможности и подготовьте немедленную вазопрессорную поддержку."
+    },
+    {
+     "source": "be248493",
+     "text": "При чрескожном дренировании применяйте непрерывный мониторинг, стерильную технику и визуализацию в реальном времени для выбора кратчайшего безопасного пути к жидкости; аспирируйте поэтапно, оставьте дренаж при показаниях и подтвердите гемодинамический и эхокардиографический ответ. Остановитесь и эскалируйте при аритмии, повреждении миокарда или коронарных сосудов, кровотечении, пневмотораксе, неудачной аспирации или сохраняющемся шоке. Направьте жидкость на исследования по подозреваемой инфекционной, опухолевой или воспалительной причине без задержки стабилизации."
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) Рассмотрите немедленный перикардиоцентез при >6 баллах минимум из 2 категорий (Fig. 12). Не ожидайте подсчёта баллов при нестабильной тампонаде (§11.8.3). Дренируйте медленно, поэтапно до снятия гемодинамического компромисса, обычно <500 mL на начальном этапе, если это осуществимо. Не превышайте 1 L (1000 mL) на начальном этапе и не рассматривайте этот объём как безопасную цель. Синдром декомпрессии перикарда (PDS) развивался даже после 450 mL (PMID 25178691). При острой одышке, отёке лёгких или гипотензии после дренирования прекратите эвакуацию, поддержите перфузию, дайте кислород при гипоксемии и выполните срочную эхокардиографию для оценки осложнений. Обсудите удаление катетера с кардиологом при дебите <30 mL/24 h с учётом гемодинамики и контрольной визуализации. Не удаляйте автоматически."
+    },
+    {
+     "source": "bf31562b",
+     "text": "При подозрении на расслоение типа A с тампонадой не выполняйте рутинное полное дренирование перикарда: неконтролируемая декомпрессия может усилить аортальное кровотечение. Немедленная операция является окончательным лечением; лишь контролируемый экспертом мост малым объёмом рассматривается при иначе фатальном предаррестном коллапсе, когда немедленный перевод в операционную невозможен."
+    },
+    {
+     "source": "6703fdd8",
+     "text": "Немедленно после дренирования повторно оцените АД и пульсовое давление, венозное давление, психический статус, время наполнения капилляров, диурез и эхокардиографическую физиологию. Сохраняющийся шок требует оценки на предмет повторного накопления, сгустков/осумкования, продолжающегося кровотечения, желудочковой недостаточности, напряжённого пневмоторакса или иного диагноза. Госпитализируйте в отделение реанимации с мониторингом и лечите причину."
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "心タンポナーデは貯留量のみではなく、心嚢内圧、液貯留速度および心室間相互作用によって生じる閉塞性ショックとして扱う。低血圧、静脈圧上昇、頻脈、奇脈、脈圧狭小化または無脈性電気活動（PEA）を呈しうるが、古典的三徴の感度は低く、血圧が正常であっても代償期心タンポナーデを除外できない。"
+    },
+    {
+     "source": "3477171b",
+     "text": "蘇生を継続しながら即時にフォーカス心エコーを実施する。心嚢液の分布、右房収縮期虚脱および右室拡張期虚脱、流入血流の呼吸性変動、下大静脈（IVC）/静脈うっ血、心室径・機能および他のショック原因を評価する。POCUSは生理学的評価を支持するが、それ単独で原因を特定せず、限局性または術後タンポナーデも除外しない。ドレナージを遅らせない場合に専門心エコーを取得する。"
+    },
+    {
+     "source": "042f36c2",
+     "text": "血行動態の破綻がある場合は直ちに循環器内科・心臓血管外科を要請し、確定的ドレナージを準備する。穿刺可能な内科的心嚢液貯留にはエコーまたは透視ガイド下のカテーテル留置を伴う心嚢穿刺が優先される。外傷、血心嚢または血腫、A型大動脈解離または自由壁破裂の疑い、術後/限局性貯留、化膿性病変、経皮的アプローチの失敗または不安全な場合には外科的ドレナージが優先される。"
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "ドレナージ準備中の橋渡しとしてのみ実施する：耐えられる場合は仰臥位を維持し、低酸素血症に酸素を投与し、肺うっ血のない低血圧に限って等張晶質液 250 mL の分割投与を検討し、毎回再評価する。ノルアドレナリンは `cardiogenic-shock` の調製・計算に従って灌流補助に用いうるが、輸液および血管作動薬は減圧を遅らせてはならない。"
+    },
+    {
+     "source": "abe2f830",
+     "text": "硝酸薬、利尿薬およびその他の前負荷減少処置を避ける。交感神経緊張の消失と胸腔内圧上昇が心停止を誘発しうるため、可能な限り鎮静、麻酔導入および陽圧換気を避ける。気道介入が不可避な場合は最も熟練した術者が担当し、事前にドレナージと蘇生体制を整え、可能であれば自発呼吸を維持し、即時の昇圧薬支援を準備する。"
+    },
+    {
+     "source": "be248493",
+     "text": "経皮的ドレナージでは持続モニタリング、無菌手技およびリアルタイム画像を用い、心嚢液への最短かつ安全な経路を選択する。段階的に吸引し、適応があればドレーンを留置して血行動態およびエコー上の改善を確認する。不整脈、心筋・冠動脈損傷、出血、気胸、吸引不能または持続性ショックがあれば中止してエスカレーションする。安定化を遅らせずに、疑われる感染、悪性腫瘍または炎症性原因に向けた液検査を提出する。"
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) 少なくとも 2 カテゴリーから >6 点の場合は即時心嚢穿刺を検討する（Fig. 12）。不安定な心タンポナーデではスコア算出を待ってはならない（§11.8.3）。血行動態障害を解除するため段階的に緩徐に排液し、可能であれば初期は通常 <500 mL とする。初期に 1 L (1000 mL) を超えてはならず、これを安全な目標とみなしてはならない。心嚢減圧症候群（PDS）は 450 mL 後でも発生している（PMID 25178691）。排液後に急性呼吸困難、肺水腫または低血圧が生じた場合は排液を中止し、灌流を補助し、低酸素血症に酸素を投与し、合併症評価のため緊急心エコーを実施する。排液量が <30 mL/24 h の場合、血行動態と再検画像を考慮して循環器内科とカテーテル抜去を検討する。自動で抜去してはならない。"
+    },
+    {
+     "source": "bf31562b",
+     "text": "A型解離に伴う心タンポナーデが疑われる場合、ルーチンの完全心嚢ドレナージを行ってはならない。制御されない減圧は大動脈出血を増加させうる。即時手術が確定的治療であり、即時の手術室搬送が不可能で致死的な心停止切迫虚脱に陥っている場合に限り、専門家主導の制御された少量橋渡し排液を検討する。"
+    },
+    {
+     "source": "6703fdd8",
+     "text": "ドレナージ直後に血圧/脈圧、静脈圧、意識状態、毛細血管再充満、尿量およびエコー上の生理所見を再評価する。ショックが持続する場合は再貯留、血栓/限局化、持続出血、心室不全、緊張性気胸または他の診断を評価する。監視下の集中治療部門へ入院させ、原因治療を行う。"
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "심장압전은 삼출액의 크기만이 아니라 압력, 액체 축적 속도 및 심실 상호작용으로 유발되는 폐쇄성 쇼크로 다룬다. 저혈압, 정맥압 상승, 빈맥, 기이맥, 좁은 맥압 또는 무맥성 전기활동(PEA)이 나타날 수 있으나 고전적 삼징후는 민감도가 낮고 정상 혈압이 보상된 심장압전을 배제하지는 않는다."
+    },
+    {
+     "source": "3477171b",
+     "text": "소생을 지속하면서 즉각적인 집중 심장초음파를 시행한다. 삼출액 분포, 우심방 수축기 및 우심실 이완기 허탈, 호흡성 유입 혈류 변동, 하대정맥(IVC)/정맥 울혈, 심실 크기 및 기능, 기타 쇼크 원인을 평가한다. POCUS는 생리적 판단을 지지하지만 그 자체로 원인을 규명하거나 국소화/수술 후 심장압전을 배제하지는 못한다. 배액을 지연시키지 않는 경우 전문 심장초음파를 시행한다."
+    },
+    {
+     "source": "042f36c2",
+     "text": "혈역학적 장애가 있으면 즉시 순환기내과 및 흉부외과를 호출하고 확정적 배액을 준비한다. 접근 가능한 내과적 삼출에는 초음파 또는 투시 유도 하 카테터 배액을 동반한 심낭천자가 우선된다. 외상/혈심낭 또는 혈전, A형 대동맥 박리 또는 자유벽 파열 의심, 수술 후/국소화 저류, 화농성 질환, 경피적 접근 실패 또는 불안전한 경우에는 수술적 배액이 우선된다."
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "배액이 준비되는 동안의 가교로만 시행한다: 환자가 견딜 수 있으면 앙와위를 유지하고 저산소혈증에 산소를 투여하며 폐울혈이 없는 저혈압에 한해 등장성 정질액 250 mL 분할 투여를 고려하고 매 투여 후 재평가한다. 노르에피네프린은 `cardiogenic-shock`의 조제 및 계산을 사용하여 관류를 보조할 수 있으나 수액과 혈관작용제는 감압을 지연시켜서는 안 된다."
+    },
+    {
+     "source": "abe2f830",
+     "text": "질산염, 이뇨제 및 기타 전부하 감소 조치를 피한다. 교감신경 긴장 소실과 흉강 내압 상승이 심정지를 유발할 수 있으므로 가능하면 진정, 유도 및 양압 환기를 피한다. 기도 중재가 불가피하면 가장 숙련된 시술자가 맡고, 배액 및 소생 역량을 사전에 배치하며, 가능할 때 자발 호흡을 보존하고 즉각적인 승압제 지원을 준비한다."
+    },
+    {
+     "source": "be248493",
+     "text": "경피적 배액 시 지속 감시, 무균 술기 및 실시간 영상을 사용하여 액체까지의 가장 짧고 안전한 경로를 선택한다. 점진적으로 흡인하고 적절할 때 배액관을 거치하며 혈역학적 및 초음파 반응을 확인한다. 부정맥, 심근/관상동맥 손상, 출혈, 기흉, 흡인 실패 또는 지속 쇼크 발생 시 중단하고 상급 조치를 취한다. 안정화를 지연시키지 않으면서 의심되는 감염, 악성종양 또는 염증성 원인에 맞춘 체액 검사를 의뢰한다."
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) 최소 2개 범주에서 >6점인 경우 즉각적 심낭천자를 고려한다(Fig. 12). 불안정한 심장압전에서는 점수 산정을 기다리지 않는다(§11.8.3). 혈역학적 장애를 해소하기 위해 단계적으로 천천히 배액하며, 가능할 때 초기에는 보통 <500 mL로 한다. 초기에 1 L (1000 mL)를 초과하지 않으며 이를 안전한 목표로 간주하지 않는다. 심낭 감압 증후군(PDS)은 450 mL 후에도 발생하였다(PMID 25178691). 배액 후 급성 호흡곤란, 폐부종 또는 저혈압이 발생하면 배액을 중단하고 관류를 보조하며 저산소혈증에 산소를 투여하고 합병증 평가를 위해 응급 심장초음파를 시행한다. 배액량이 <30 mL/24 h일 때 혈역학 및 추적 영상을 고려하여 순환기내과와 카테터 제거를 검토한다. 자동으로 제거하지 않는다."
+    },
+    {
+     "source": "bf31562b",
+     "text": "심장압전을 동반한 A형 박리가 의심될 때는 일상적인 완전 심낭 배액을 시행하지 않는다. 통제되지 않은 감압은 대동맥 출혈을 증가시킬 수 있다. 즉각적인 수술이 확정 치료이며, 즉각적인 수술실 이송이 불가능한 치명적 심정지 임박 허탈에 한해 전문가가 주도하는 소량 통제 가교 배액만 고려한다."
+    },
+    {
+     "source": "6703fdd8",
+     "text": "배액 직후 혈압/맥압, 정맥압, 의식 상태, 모세혈관 재충만, 소변량 및 초음파 생리 소견을 재평가한다. 쇼크가 지속되면 재축적, 혈전/국소화, 지속 출혈, 심실 부전, 긴장성 기흉 또는 다른 진단을 평가한다. 감시가 가능한 중환자 치료 부서에 입원시키고 원인을 치료한다."
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "Tamponadı yalnızca efüzyon boyutuna göre değil, basınç, sıvı birikim hızı ve ventriküler etkileşime bağlı obstrüktif şok olarak değerlendirin. Hipotansiyon, yüksek venöz basınç, taşikardi, pulsus paradoksus, dar nabız basıncı veya PEA görülebilir; ancak klasik triadın duyarlılığı düşüktür ve normal kan basıncı kompanse tamponadı dışlamaz."
+    },
+    {
+     "source": "3477171b",
+     "text": "Resüsitasyon sürerken derhal odaklanmış kardiyak ultrason yapın: efüzyon dağılımı, sağ atriyal sistolik ve sağ ventriküler diyastolik kollaps, solunumsal doluş varyasyonu, IVC/venöz konjesyon, ventrikül boyutu/fonksiyonu ve şokun alternatif nedenlerini değerlendirin. POCUS fizyolojiyi destekler ancak tek başına nedeni belirlemez veya loküle/postoperatif tamponadı dışlamaz; drenajı geciktirmeyecekse uzman ekokardiyografi edinin."
+    },
+    {
+     "source": "042f36c2",
+     "text": "Hemodinamik bozulmada kardiyoloji/kalp-damar cerrahisini çağırın ve derhal kesin drenaja hazırlanın. Erişilebilir medikal efüzyon için kateter drenajlı eko- veya floroskopi kılavuzlu perikardiyosentez tercih edilir. Travma/hemoperikardiyum veya pıhtı, şüpheli tip A diseksiyon veya serbest duvar rüptürü, postoperatif/loküle koleksiyonlar, pürülan hastalık ya da başarısız/güvensiz perkütan erişim durumlarında cerrahi drenaj tercih edilir."
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "Yalnızca drenaj hazırlanırken köprü tedavi uygulayın: tolere ediliyorsa hastayı sırtüstü tutun, hipoksemi için oksijen verin ve yalnızca akciğer konjesyonu olmayan hipotansiyonda her bolustan sonra yeniden değerlendirerek 250 mL izotonik kristalloid boluslarını düşünün. Noradrenalin `cardiogenic-shock` hazırlık ve hesaplaması kullanılarak perfüzyonu destekleyebilir, ancak sıvılar ve vazoaktif ilaçlar dekompresyonu geciktirmemelidir."
+    },
+    {
+     "source": "abe2f830",
+     "text": "Nitratlar, diüretikler ve diğer önyük azaltıcı uygulamalardan kaçının. Sempatik tonus kaybı ve artan intratorasik basınç arresti tetikleyebileceğinden mümkünse sedasyon, indüksiyon ve pozitif basınçlı ventilasyondan kaçının. Havayolu girişimi kaçınılmazsa en deneyimli uygulayıcıyı görevlendirin, drenaj/resüsitasyon hazırlığını önceden konumlandırın, mümkün olduğunda spontan solunumu koruyun ve acil vazopresör desteği hazırlayın."
+    },
+    {
+     "source": "be248493",
+     "text": "Perkütan drenaj için sürekli monitörizasyon, steril teknik ve sıvıya en kısa güvenli yolu seçmek üzere gerçek zamanlı görüntüleme kullanın; kademeli aspire edin, uygun olduğunda dren bırakın ve hemodinamik/eko yanıtı doğrulayın. Aritmi, miyokardiyal/koroner yaralanma, kanama, pnömotoraks, başarısız aspirasyon veya süren şok durumunda durun ve üst basamağa geçin. Stabilizasyonu geciktirmeden şüpheli enfeksiyon, malignite veya inflamatuvar nedene yönelik sıvı incelemeleri gönderin."
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) En az 2 kategoriden >6 puan varlığında acil perikardiyosentez düşünün (Fig. 12). İnstabil tamponadda skorlamayı beklemeyin (§11.8.3). Bozulmayı gidermek için aşamalı ve yavaş drene edin, mümkün olduğunda başlangıçta genellikle <500 mL. Başlangıçta 1 L (1000 mL) sınırını aşmayın ve bunu güvenli bir hedef olarak görmeyin. Perikardiyal dekompresyon sendromu (PDS) 450 mL sonrasında bile görülmüştür (PMID 25178691). Drenaj sonrası akut dispne, akciğer ödemi veya hipotansiyon gelişirse boşaltmayı durdurun, perfüzyonu destekleyin, hipoksemi için oksijen verin ve komplikasyonları değerlendirmek için acil ekokardiyografi yapın. Drenaj <30 mL/24 h olduğunda hemodinami ve kontrol görüntülemeyi dikkate alarak kateter çekilmesini kardiyoloji ile değerlendirin. Otomatik olarak çekmeyin."
+    },
+    {
+     "source": "bf31562b",
+     "text": "Tamponadlı şüpheli tip A diseksiyonda rutin tam perikardiyal drenaj yapmayın: kontrolsüz dekompresyon aortik kanamayı artırabilir. Acil cerrahi kesin tedavidir; yalnızca ameliyathaneye anında naklin mümkün olmadığı, aksi halde ölümcül peri-arrest kollaps durumunda uzman yönetiminde kontrollü küçük hacimli köprü drenaj düşünülür."
+    },
+    {
+     "source": "6703fdd8",
+     "text": "Drenajdan hemen sonra kan basıncı/nabız basıncı, venöz basınç, mental durum, kapiller dolum, idrar çıkışı ve eko fizyolojisini yeniden değerlendirin. Süren şok; yeniden birikim, pıhtı/lokülasyon, süren kanama, ventrikül yetmezliği, tansiyon pnömotoraks veya başka bir tanı açısından değerlendirme gerektirir. Monitörize yoğun bakım ünitesine yatırın ve nedeni tedavi edin."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "Tangani tamponade sebagai syok obstruktif yang disebabkan oleh tekanan, laju akumulasi cairan, dan interaksi ventrikel, bukan semata-mata oleh ukuran efusi. Hipotensi, peningkatan tekanan vena, takikardia, pulsus paradoksus, tekanan nadi sempit, atau PEA dapat terjadi, tetapi trias klasik tidak sensitif dan tekanan darah normal tidak menyingkirkan tamponade terkompensasi."
+    },
+    {
+     "source": "3477171b",
+     "text": "Lakukan ultrasonografi jantung terfokus segera sementara resusitasi berlanjut: nilai distribusi efusi, kolaps sistolik atrium kanan dan diastolik ventrikel kanan, variasi aliran masuk respiratorik, IVC/kongesti vena, ukuran/fungsi ventrikel, serta penyebab syok alternatif. POCUS mendukung fisiologi tetapi tidak dengan sendirinya menentukan penyebab atau menyingkirkan tamponade terlokulasi/pascaoperasi; dapatkan ekokardiografi ahli bila tidak menunda drainase."
+    },
+    {
+     "source": "042f36c2",
+     "text": "Hubungi kardiologi/bedah kardiotoraks dan siapkan drainase definitif segera pada gangguan hemodinamik. Perikardiosentesis berpemandu eko atau fluoroskopi dengan drainase kateter lebih dipilih untuk efusi medis yang dapat diakses. Drainase bedah lebih dipilih pada trauma/hemoperikardium atau bekuan, dugaan diseksi tipe A atau ruptur dinding bebas, koleksi pascaoperasi/terlokulasi, penyakit purulen, atau akses perkutan yang gagal/tidak aman."
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "Lakukan tindakan jembatan hanya saat drainase sedang disiapkan: pertahankan pasien terlentang bila ditoleransi, berikan oksigen untuk hipoksemia, dan pertimbangkan bolus kristaloid isotonik 250 mL hanya untuk hipotensi tanpa kongesti paru, dengan penilaian ulang setelah setiap bolus. Norepinefrin dapat mendukung perfusi menggunakan persiapan dan perhitungan `cardiogenic-shock`, tetapi cairan dan obat vasoaktif tidak boleh menunda dekompresi."
+    },
+    {
+     "source": "abe2f830",
+     "text": "Hindari nitrat, diuretik, dan penurunan preload lainnya. Hindari sedasi, induksi, dan ventilasi tekanan positif jika memungkinkan karena hilangnya tonus simpatis dan peningkatan tekanan intratoraks dapat memicu henti jantung. Jika intervensi jalan napas tidak dapat dihindari, gunakan operator paling berpengalaman, siapkan kemampuan drainase/resusitasi sebelumnya, pertahankan ventilasi spontan bila memungkinkan, dan siapkan dukungan vasopresor segera."
+    },
+    {
+     "source": "be248493",
+     "text": "Untuk drainase perkutan, gunakan pemantauan kontinu, teknik steril, dan pencitraan waktu nyata untuk memilih jalur aman terpendek menuju cairan; aspirasi bertahap, tinggalkan drain bila sesuai, dan konfirmasi respons hemodinamik/eko. Hentikan dan eskalasi bila terjadi aritmia, cedera miokard/koroner, perdarahan, pneumotoraks, aspirasi gagal, atau syok persisten. Kirim pemeriksaan cairan yang ditargetkan pada dugaan infeksi, keganasan, atau penyebab inflamasi tanpa menunda stabilisasi."
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) Pertimbangkan perikardiosentesis segera dengan >6 poin dari setidaknya 2 kategori (Fig. 12). Jangan menunggu penghitungan skor pada tamponade tidak stabil (§11.8.3). Drainase perlahan secara bertahap untuk meredakan gangguan, biasanya <500 mL pada awalnya bila memungkinkan. Jangan melebihi 1 L (1000 mL) pada awalnya atau menganggapnya sebagai target aman. Sindrom dekompresi perikardial (PDS) pernah terjadi bahkan setelah 450 mL (PMID 25178691). Untuk dispnea akut, edema paru, atau hipotensi setelah drainase, hentikan evakuasi, dukung perfusi, berikan oksigen untuk hipoksemia, dan lakukan ekokardiografi segera untuk menilai komplikasi. Tinjau pencabutan kateter bersama kardiologi bila drainase <30 mL/24 h, dengan mempertimbangkan hemodinamik dan pencitraan ulang. Jangan mencabut secara otomatis."
+    },
+    {
+     "source": "bf31562b",
+     "text": "Pada dugaan diseksi tipe A dengan tamponade, jangan melakukan drainase perikardial lengkap secara rutin: dekompresi tak terkendali dapat meningkatkan perdarahan aorta. Pembedahan segera bersifat definitif; hanya drainase jembatan volume kecil yang terkendali dan dipimpin ahli yang dipertimbangkan pada kolaps peri-henti jantung yang jika tidak ditangani akan fatal ketika transfer operasi segera tidak dapat dicapai."
+    },
+    {
+     "source": "6703fdd8",
+     "text": "Nilai ulang tekanan darah/tekanan nadi, tekanan vena, status mental, pengisian kapiler, keluaran urine, dan fisiologi eko segera setelah drainase. Syok persisten memerlukan evaluasi re-akumulasi, bekuan/lokulasi, perdarahan berkelanjutan, gagal ventrikel, pneumotoraks tension, atau diagnosis lain. Rawat di layanan perawatan kritis terpantau dan tangani penyebabnya."
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "تعامل مع الاندحاس القلبي بوصفه صدمة انسدادية ناجمة عن الضغط ومعدل تراكم السائل والتفاعل البطيني، وليس عن حجم الانصباب وحده. قد يحدث هبوط ضغط الدم أو ارتفاع الضغط الوريدي أو تسرع القلب أو النبض التناقضي أو ضيق ضغط النبض أو النشاط الكهربائي عديم النبض (PEA)، لكن الثلاثي الكلاسيكي قليل الحساسية ولا ينفي ضغط الدم الطبيعي الاندحاس المعاوَض."
+    },
+    {
+     "source": "3477171b",
+     "text": "أجرِ فورًا تصويرًا قلبيًا موجّهًا بالموجات فوق الصوتية مع استمرار الإنعاش: قيّم توزّع الانصباب، والانخماص الانقباضي للأذين الأيمن والانبساطي للبطين الأيمن، والتغير التنفسي لتدفق الامتلاء، والوريد الأجوف السفلي/الاحتقان الوريدي، وحجم البطينين ووظيفتهما والأسباب البديلة للصدمة. يدعم التصوير بجانب السرير (POCUS) التقييم الفيزيولوجي لكنه لا يحدد السبب وحده ولا ينفي الاندحاس المحجّز أو التالي للجراحة؛ اطلب تخطيط صدى قلب خبير عندما لا يؤخر التصريف."
+    },
+    {
+     "source": "042f36c2",
+     "text": "استدعِ طب القلب وجراحة القلب والصدر وهيّئ لتصريف نهائي فوري عند وجود اضطراب ديناميكي دموي. يُفضّل بزل التامور الموجّه بتخطيط صدى القلب أو التنظير التألقي مع تصريف بقسطرة للانصباب الطبي القابل للوصول. يُرجّح التصريف الجراحي في الرضّ أو تدمي التامور أو الخثرة، أو الاشتباه بتسلّخ الأبهر من النمط A أو تمزق الجدار الحر، أو التجمعات التالية للجراحة أو المحجّزة، أو الداء القيحي، أو فشل الوصول عبر الجلد أو عدم أمانه."
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "استخدم الإجراءات الجسرية فقط ريثما يُجهّز التصريف: أبقِ المريض مستلقيًا على ظهره إذا تحمّل ذلك، وأعطِ الأكسجين لنقص الأكسجة، وفكّر بجرعات 250 mL من المحلول البلوري متساوي التوتر فقط لهبوط الضغط دون احتقان رئوي، مع إعادة التقييم بعد كل جرعة. قد يدعم النورإبينفرين التروية باستخدام تحضير وحساب `cardiogenic-shock`، لكن يجب ألا تؤخّر السوائل أو الأدوية الفعالة في الأوعية إزالة الضغط."
+    },
+    {
+     "source": "abe2f830",
+     "text": "تجنّب النترات ومدرّات البول وغيرها من وسائل خفض الطليعة. تجنّب التهدئة والتحريض والتهوية بالضغط الإيجابي قدر الإمكان لأن فقدان التوتر الودي وارتفاع الضغط داخل الصدر قد يسببان توقف القلب. إذا كان التدخل على مجرى الهواء حتميًا، فاستعن بالمشغّل الأكثر خبرة، وجهّز مسبقًا إمكانية التصريف والإنعاش، وحافظ على التهوية التلقائية متى أمكن، وهيّئ دعمًا فوريًا برافعات الضغط."
+    },
+    {
+     "source": "be248493",
+     "text": "للتصريف عبر الجلد، استخدم المراقبة المستمرة والتقنية العقيمة والتصوير بالزمن الحقيقي لاختيار أقصر مسار آمن نحو السائل؛ اسحب تدريجيًا، واترك مفجّرًا عند الاقتضاء، وأكّد الاستجابة الديناميكية الدموية والصدوية. توقّف وصعّد التدخل عند حدوث اضطراب نظم أو أذية عضلية قلبية أو إكليلية أو نزف أو استرواح صدر أو فشل سحب أو صدمة مستمرة. أرسل عينات السائل الموجّهة وفق الاشتباه الخمجي أو الورمي أو الالتهابي دون تأخير الاستقرار."
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) فكّر ببزل التامور الفوري عند إحراز >6 نقاط من فئتين (2) على الأقل (Fig. 12). لا تنتظر حساب النقاط في الاندحاس غير المستقر (§11.8.3). صرّف ببطء على مراحل لتخفيف الاضطراب، عادةً <500 mL مبدئيًا متى أمكن. لا تتجاوز 1 L (1000 mL) مبدئيًا ولا تعتبره هدفًا آمنًا. سُجّلت متلازمة إزالة ضغط التامور (PDS) حتى بعد 450 mL (PMID 25178691). عند حدوث ضيق تنفس حاد أو وذمة رئوية أو هبوط ضغط بعد التصريف، أوقف الإفراغ وادعم التروية وأعطِ الأكسجين لنقص الأكسجة وأجرِ تخطيط صدى قلب عاجل لتقييم المضاعفات. راجع إزالة القسطرة مع طب القلب عندما يكون التصريف <30 mL/24 h مع مراعاة الديناميكا الدموية والتصوير المتكرر. لا تُزِلها تلقائيًا."
+    },
+    {
+     "source": "bf31562b",
+     "text": "عند الاشتباه بتسلّخ النمط A مع اندحاس قلبي، لا تُجرِ تصريفًا تاموريًا كاملًا روتينيًا: قد تزيد إزالة الضغط غير المضبوطة من النزف الأبهري. الجراحة الفورية هي العلاج النهائي؛ ولا يُنظر إلا في تصريف جسري مضبوط قليل الحجم بقيادة خبير في حالة وهط ما حول توقف القلب القاتل لولاه عندما يتعذّر النقل الفوري إلى غرفة العمليات."
+    },
+    {
+     "source": "6703fdd8",
+     "text": "أعد فورًا بعد التصريف تقييم ضغط الدم وضغط النبض والضغط الوريدي والحالة الذهنية وامتلاء الشعيرات ونتاج البول والفيزيولوجيا الصدوية. تتطلب الصدمة المستمرة تقييم إعادة التراكم أو الخثرة/التحجّز أو النزف المستمر أو فشل البطين أو استرواح الصدر الضاغط أو تشخيص آخر. أدخِل المريض إلى قسم عناية حرجة مراقَب وعالج السبب."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "5b25df64",
+     "text": "टैम्पोनेड को केवल इफ्यूजन के आकार से नहीं, बल्कि दबाव, तरल संचय की दर और वेंट्रिकुलर इंटरैक्शन से उत्पन्न ऑब्सट्रक्टिव शॉक के रूप में मानें। हाइपोटेंशन, बढ़ा हुआ शिरापरक दबाव, टैकीकार्डिया, पल्सस पैराडॉक्सस, संकीर्ण पल्स प्रेशर या PEA हो सकता है, लेकिन क्लासिक ट्रायड की संवेदनशीलता कम है और सामान्य BP कम्पेनसेटेड टैम्पोनेड को बाहर नहीं करता।"
+    },
+    {
+     "source": "3477171b",
+     "text": "पुनर्जीवन जारी रखते हुए तुरंत केंद्रित कार्डियक अल्ट्रासाउंड करें: इफ्यूजन का वितरण, दाएं आलिंद का सिस्टोलिक और दाएं निलय का डायस्टोलिक कोलैप्स, श्वसन के साथ इनफ्लो परिवर्तन, IVC/शिरापरक कंजेशन, निलय का आकार/कार्य और शॉक के वैकल्पिक कारणों का मूल्यांकन करें। POCUS फिजियोलॉजी का समर्थन करता है लेकिन अकेले कारण निर्धारित नहीं करता और न ही लोकुलेटेड/पोस्टऑपरेटिव टैम्पोनेड को बाहर करता है; ड्रेनेज में देरी न होने पर विशेषज्ञ इको कराएं।"
+    },
+    {
+     "source": "042f36c2",
+     "text": "हेमोडायनामिक अस्थिरता होने पर तुरंत कार्डियोलॉजी/कार्डियोथोरेसिक सर्जरी को बुलाएं और निश्चित ड्रेनेज की तैयारी करें। सुलभ मेडिकल इफ्यूजन के लिए इको- या फ्लोरोस्कोपी-गाइडेड पेरीकार्डियोसेंटेसिस और कैथेटर ड्रेनेज को प्राथमिकता दी जाती है। आघात/हीमोपेरीकार्डियम या थक्का, संदिग्ध टाइप A डिसेक्शन या फ्री-वॉल रप्चर, पोस्टऑपरेटिव/लोकुलेटेड कलेक्शन, प्यूरुलेंट रोग या विफल/असुरक्षित परक्यूटेनियस पहुंच में सर्जिकल ड्रेनेज को प्राथमिकता दी जाती है।"
+    },
+    {
+     "source": "1ae1b4c0",
+     "text": "केवल ड्रेनेज की तैयारी के दौरान सेतु उपाय करें: सहन होने पर रोगी को पीठ के बल लिटाए रखें, हाइपोक्सीमिया के लिए ऑक्सीजन दें और केवल बिना पल्मोनरी कंजेशन वाले हाइपोटेंशन में 250 mL आइसोटोनिक क्रिस्टलॉइड के बोलस पर विचार करें, हर बोलस के बाद पुनर्मूल्यांकन के साथ। नॉरएपिनेफ्रीन `cardiogenic-shock` की तैयारी और गणना के अनुसार परफ्यूजन में सहायता कर सकती है, लेकिन तरल पदार्थ और वैसोएक्टिव दवाएं डीकम्प्रेशन में देरी न करें।"
+    },
+    {
+     "source": "abe2f830",
+     "text": "नाइट्रेट्स, डाइयूरेटिक्स और प्रीलोड कम करने वाले अन्य उपायों से बचें। संभव हो तो सिडेशन, इंडक्शन और पॉजिटिव-प्रेशर वेंटिलेशन से बचें क्योंकि सिम्पैथेटिक टोन की हानि और इंट्राथोरेसिक दबाव में वृद्धि कार्डियक अरेस्ट को प्रेरित कर सकती है। यदि एयरवे हस्तक्षेप अपरिहार्य हो, तो सबसे अनुभवी ऑपरेटर को लगाएं, ड्रेनेज/पुनर्जीवन क्षमता पहले से तैयार रखें, संभव होने पर स्वतः श्वसन बनाए रखें और तत्काल वैसोप्रेसर सहायता तैयार रखें।"
+    },
+    {
+     "source": "be248493",
+     "text": "परक्यूटेनियस ड्रेनेज के लिए निरंतर निगरानी, स्टेरिल तकनीक और रीयल-टाइम इमेजिंग का उपयोग करके तरल तक का सबसे छोटा सुरक्षित मार्ग चुनें; धीरे-धीरे एस्पिरेट करें, उपयुक्त होने पर ड्रेन छोड़ें और हेमोडायनामिक/इको प्रतिक्रिया की पुष्टि करें। अतालता, मायोकार्डियल/कोरोनरी चोट, रक्तस्राव, न्यूमोथोरैक्स, विफल एस्पिरेशन या लगातार शॉक होने पर रुकें और एस्केलेट करें। स्थिरीकरण में देरी किए बिना संदिग्ध संक्रमण, कैंसर या सूजन संबंधी कारण के लिए लक्षित द्रव जांच भेजें।"
+    },
+    {
+     "source": "a0765b0f",
+     "text": "[ESC 2025 §6.3.2.1](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) कम से कम 2 श्रेणियों से >6 अंक होने पर तत्काल पेरीकार्डियोसेंटेसिस पर विचार करें (Fig. 12)। अस्थिर टैम्पोनेड में स्कोरिंग की प्रतीक्षा न करें (§11.8.3)। संकट कम करने के लिए चरणों में धीरे-धीरे ड्रेन करें, संभव होने पर प्रारंभ में आमतौर पर <500 mL। प्रारंभ में 1 L (1000 mL) से अधिक न निकालें और इसे सुरक्षित लक्ष्य न मानें। पेरीकार्डियल डीकम्प्रेशन सिंड्रोम (PDS) 450 mL के बाद भी हुआ है (PMID 25178691)। ड्रेनेज के बाद तीव्र श्वास कष्ट, पल्मोनरी एडीमा या हाइपोटेंशन होने पर निकासी रोकें, परफ्यूजन का समर्थन करें, हाइपोक्सीमिया के लिए ऑक्सीजन दें और जटिलताओं के आकलन हेतु तत्काल इकोकार्डियोग्राफी कराएं। जब ड्रेनेज <30 mL/24 h हो, तो हेमोडायनामिक्स और दोहराई गई इमेजिंग को देखते हुए कार्डियोलॉजी के साथ कैथेटर हटाने की समीक्षा करें। स्वतः न हटाएं।"
+    },
+    {
+     "source": "bf31562b",
+     "text": "टैम्पोनेड के साथ संदिग्ध टाइप A डिसेक्शन में नियमित पूर्ण पेरीकार्डियल ड्रेनेज न करें: अनियंत्रित डीकम्प्रेशन महाधमनी रक्तस्राव को बढ़ा सकता है। तत्काल सर्जरी ही निश्चित उपचार है; जब तत्काल ऑपरेशन थियेटर स्थानांतरण संभव न हो, तो अन्यथा घातक पेरी-अरेस्ट कोलैप्स में ही विशेषज्ञ-निर्देशित नियंत्रित अल्प-आयतन सेतु ड्रेनेज पर विचार किया जाता है।"
+    },
+    {
+     "source": "6703fdd8",
+     "text": "ड्रेनेज के तुरंत बाद BP/पल्स प्रेशर, शिरापरक दबाव, मानसिक स्थिति, कैपिलरी रिफिल, मूत्र उत्पादन और इको फिजियोलॉजी का पुनर्मूल्यांकन करें। लगातार शॉक के लिए पुनः संचय, थक्का/लोकुलेशन, जारी रक्तस्राव, वेंट्रिकुलर विफलता, तनाव न्यूमोथोरैक्स या अन्य निदान का मूल्यांकन आवश्यक है। निगरानीयुक्त क्रिटिकल-केयर सेवा में भर्ती करें और कारण का उपचार करें।"
+    }
+   ]
+  }
+ }
+}

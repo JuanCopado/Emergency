@@ -4,7 +4,8 @@ import json
 import tempfile
 from copy import deepcopy
 from pathlib import Path
-from pediatric_catalog import build_catalog, ROOT
+from pediatric_outpatient_calculator import resolve_profile
+from pediatric_catalog import build_catalog, ROOT, reference_decisions
 from clinical_note_exporter import export_sections_docx, export_sections_pdf
 
 
@@ -21,6 +22,7 @@ def lines(value, prefix=''):
 def build_report(payload, result):
     catalog = build_catalog()
     regimen = next(r for r in catalog['regimens'] if r['id'] == payload['regimen_id'])
+    regimen = resolve_profile(regimen, payload["patient"])
     evidence = json.loads((ROOT/'references/evidence-registry.json').read_text(encoding='utf-8'))['modules']['pediatric-outpatient-medications']
     snapshot = {
         'clinical_status': 'CLINICALLY_PENDING',
@@ -33,10 +35,28 @@ def build_report(payload, result):
         'source': catalog['source'],
         'evidence': evidence,
     }
+    limits = ['CLINICALLY_PENDING', 'Estado de las referencias: ' + evidence['status'].upper()]
+    for decision in reference_decisions(evidence, catalog['regimens']):
+        limits.append(f"{decision['id']} · Aceptación médica de {decision['count']} cambios en "
+                      f"{decision['commit'][:8]}. La decisión excluye cambios posteriores y el uso asistencial.")
+        if decision["source_revision"] != catalog["source_revision"]:
+            limits.append("La versión del catálogo de este informe difiere de la revisada en esa decisión.")
+            limits.append("La aceptación no cubre los cambios del motor de cálculo y alertas posteriores a la revisión.")
+            if regimen['id'] in decision['changed_after_review']:
+                limits.append(f"Ficha modificada tras la revisión: {regimen['id']}.")
+    for key, review in evidence.items():
+        if (key.startswith('focused_recheck_') and isinstance(review, dict)
+                and review.get('status') == 'candidate_pending_clinical_review'
+                and review.get('human_review_required') and review.get('finding_id')):
+            limits.append(f"Cambios {review['finding_id']} pendientes de aceptación médica. La revisión anterior no los cubre.")
+    limits.append('QA técnico ≠ validación clínica prospectiva. El cálculo no confirma indicación ni criterios de alta.')
+    alert_lines = lines(snapshot['safety'])
+    if snapshot['safety'].get('alerts'):
+        alert_lines.insert(0, 'Alertas originales en inglés [en]. Traducción clínica pendiente.')
     sections = [
         ['Resultado pediátrico — apoyo aritmético', []],
-        ['Estado y límites', ['CLINICALLY_PENDING', evidence['status'].upper(), 'QA técnico ≠ validación clínica prospectiva. El cálculo no confirma indicación ni criterios de alta.']],
-        ['Alertas y revisión', lines(snapshot['safety'])],
+        ['Estado y límites', limits],
+        ['Alertas y revisión', alert_lines],
         ['Datos utilizados', lines(snapshot['inputs'])],
         ['Resultado canónico', lines(snapshot['result'])],
         ['Ficha canónica: indicación, instrucciones y precauciones', lines(regimen)],

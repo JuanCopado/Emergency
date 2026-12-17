@@ -3,7 +3,7 @@
 
 import json
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from validate_modules import validate as validate_modules
@@ -43,7 +43,7 @@ def _review_days(priority: str, policy: dict) -> int:
 
 
 def audit(root: Path, today: date | None = None):
-    today = today or date.today()
+    today = today or datetime.now(timezone.utc).date()
     manifest, module_errors = validate_modules(root)
     registry_doc = json.loads(
         (root / "references/evidence-registry.json").read_text(encoding="utf-8")

@@ -277,6 +277,10 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
   .plan-print-root, .plan-print-root * { visibility: visible; }
   body.print-plan-document > .plan-print-root { display: block !important; color: #000; background: #fff; font-size: 10.5pt; }
   body.print-plan-document .plan-print-root a { color: #000; text-decoration: none; }
+  /* Keep the eligibility condition and the treatment it qualifies on one page. */
+  :is(.plan-print-root, [data-quick-reference]) :is([data-alternative="bacterial-lp"], [data-alternative="bacterial-defer"]) li {
+    break-inside: avoid;
+  }
   body.print-plan-document .plan-doc-card, body.print-plan-document [data-plan-banner] { break-inside: avoid; }
   body.print-plan-document .plan-doc-section h3, body.print-plan-document .plan-doc-section h4 { break-after: avoid; }
   body.print-plan-document .plan-print-frame { width: 100%; border-collapse: collapse; }
@@ -284,4 +288,56 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
   body.print-plan-document [data-print-running-notice] { font-size: 8.5pt; font-weight: 700; border-bottom: 1px solid #000; padding: 0 0 2mm; text-align: start; }
   body.print-plan-document .plan-print-frame tbody td { padding-top: 2mm; }
   body.print-plan-document .plan-print-translation { border: 2px solid #000; padding: 2mm; font-weight: 700; margin-bottom: 3mm; }
+}
+
+/* Browser print of a selected reference. Dedicated document portals take precedence. */
+@media print {
+  body:not(:has(.plan-print-root, .acute-print-sheet, .pediatric-print-sheet)):has([data-quick-reference]) {
+    page: plan-document;
+    & :has([data-quick-reference]) {
+      display: block !important;
+      height: auto !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    & [data-hda-reference] { break-after: page; }
+    & :is([data-quick-reference], [data-quick-reference] *) { visibility: visible; }
+    & [data-reference-header] { display: table-header-group !important; break-inside: avoid; }
+    & [data-reference-header] > div { display: table-cell; padding-bottom: 0; font-size: 9pt; }
+    & [data-reference-body] { display: table-cell; min-width: 0; }
+    & [data-quick-reference] { display: table !important; width: 100%; table-layout: fixed; color: black; background: white; font-size: 10pt; overflow-wrap: anywhere; }
+    & [data-quick-reference] :is(button, input, select, textarea) { display: none !important; }
+    & > :not(:has([data-quick-reference])),
+    & :has([data-quick-reference]) > :not([data-quick-reference]):not(:has([data-quick-reference])) {
+      display: none !important;
+    }
+  }
+}
+
+@media print {
+  [data-quick-reference="potassium-emergencies"] [data-testid="potassium-check"] {
+    break-inside: avoid;
+    margin-bottom: 0;
+  }
+}
+
+.heart-print-sheet { display: none; }
+@media print {
+  body:has(> .heart-print-sheet) > :not(.heart-print-sheet) { display: none !important; }
+  .heart-print-sheet, .heart-print-sheet * { visibility: visible; }
+  .heart-print-sheet {
+    display: block;
+    background: white;
+    color: black;
+    font-size: 10pt;
+    overflow-wrap: anywhere;
+    font-variant-ligatures: none;
+  }
+  .heart-print-sheet h1 { font-size: 16pt; font-weight: 700; }
+  .heart-print-sheet dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; }
+  .heart-print-sheet dl > div:has(dl) { grid-column: 1 / -1; }
+  .heart-print-sheet dl > div, .heart-print-sheet ul > li { margin: 0 !important; }
+  .heart-print-sheet dl dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .heart-print-sheet dl > div { break-inside: avoid; }
 }

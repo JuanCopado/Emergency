@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 import load_module
-from canonical_references import CATALOG_FILES, ROOT as REPO_ROOT, resolve as resolve_evidence
+from canonical_references import catalog_path, ROOT as REPO_ROOT, resolve as resolve_evidence
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -291,7 +291,7 @@ def catalog_source_refs(evidence_refs) -> list[dict]:
     """
     return [{
         "module_id": f'{item["catalog"]}/{item["id"]}',
-        "path": CATALOG_FILES[item["catalog"]].relative_to(REPO_ROOT).as_posix(),
+        "path": catalog_path(item["catalog"], item["id"]).relative_to(REPO_ROOT).as_posix(),
         "sha256": item["sha256"],
         "language": SOURCE_LANGUAGE,
     } for item in resolve_evidence(evidence_refs if isinstance(evidence_refs, list) else []) if item["status"] == "verified"]

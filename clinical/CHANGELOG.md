@@ -1,3 +1,35 @@
+16/12/2026 UTC · PR267 · [SNC-B B1/B2/D1](qa/IMP12_SNCB_RESIDUAL_20261216.md). Corregidos aviso de interacción, cierre con alergia discrepante y detección focal de contradicciones de embarazo/TRR. Sin cambios de dosis, redondeo, tope, mantenimiento ni criterios del propietario. Cierre técnico por SHA pendiente de auditoría/CI en recibos externos.
+
+16/12/2026 UTC · PR267 · [C-1](https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7757410726) · HDA EN/ES. La condición de ambas endoscopias no diagnósticas se limita a la sospecha de sangrado de intestino delgado. No se exige para estudiar un origen bajo. Sin cambios de pautas, umbrales ni estado clínico.
+
+15/12/2026 UTC · PR267 · [CAD pediátrica](CURRENT_STATE.md) · O-CAD-1b. Atribución de la escalada a RCH en la fuente y los borradores ES/PT. Sin cambios de dosis, algoritmo ni estados clínicos.
+
+15/12/2026 UTC · [PR267](CURRENT_STATE.md) · Potasio, CAD y avisos de procedencia en el informe pediátrico. Sin cambios en inventario, autorizaciones o cálculos.
+
+15/12/2026 UTC · [PR267](CURRENT_STATE.md) · Se corrige la procedencia del error de OCR en CAD pediátrica y se precisa la perfusión de insulina soluble con glucosa en cuatro borradores de potasio. Sin cambios de pauta, vigencia ni autorización clínica.
+
+14/12/2026 Bogotá · [Medicación pediátrica ambulatoria](qa/PED_AMB_20261214.md) · [PED-AMB-20261214](qa/PEDIATRIC_OUTPATIENT_OWNER_ACCEPTANCE_2026-12-14.json). El propietario respondió «SI» a las 39 modificaciones de 87f6aeb1. Se mantienen la aceptación previa del 14/11, las variantes y los bloqueos. Esta decisión excluye cambios posteriores y el uso asistencial. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+14/12/2026 Bogotá · [IMP-12 PR267 · O1 y F1](qa/IMP12_REFERENCIAS_P21.md). Braun ES 60354 §4.3 y trazabilidad de potassium-emergencies (UKKA 2026 §§18.1–18.3, 19.6), cns-infection (OMS 2025 A.1, A.2.4, B.2.1) y upper-gi-bleeding (Baveno VII §6.20). Borradores pendientes de revisión. Sin cambio de vigencia, dosis ni autorización. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+14/12/2026 UTC · IMP-12 · cns-infection · D1 del dictamen independiente de `90e574d5`: el borrador ES/PT del bloque Listeria (OMS 2025, B.2.2) enumera los factores de riesgo como independientes, igual que el canon, sin presentar diabetes, enfermedad renal terminal, cirrosis ni alcohol como formas de inmunodepresión. Sin cambio de canon, dosis ni vigencia; borradores sin revisión. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+14/12/2026 Bogotá · IMP-12 PR267 · cns-infection. Conciliación de [B.2.2](qa/C50_DECISION_CNS_LISTERIA_BETALACTAM_20261214.json) y [C.4](qa/C50_DECISION_CNS_HEARING_20261214.json) con R4. Sin automatizar por edad ni modificar vigencia o dosis. ES/PT pendientes de revisión. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+14/12/2026 Bogotá · [IMP-12 R4](qa/IMP12_REFERENCIAS_P21.md) · cns-infection, OMS 2025 B.2.2 y C.4. Canon EN, borradores ES/PT y seguimiento audiológico en las dos ramas de meningitis. Sin selección automática, cambios de vigencia ni liberación clínica.
+
+14/12/2026 Bogotá · [Vigencia y selección · IMP-12](qa/IMP12_REFERENCIAS_P21.md). Cotejo R1–R4 de taponamiento y SNC. Propuestas parciales de adulto, revisión manual y bloqueo al vencer las fuentes. Sin cambio de vigencias ni aceptaciones. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+13/12/2026 Bogotá · [IMP-12](qa/IMP12_REFERENCIAS_P21.md) añade consulta de alternativas, cuatro fichas técnicas de procedimientos, cotejo opcional de potasio, fuentes de producto y traducciones ES pendientes. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+14/12/2026 UTC · [Conciliación C50](qa/C50_CONCILIACION_20261214.json). Se conservan los 15 cotejos bibliográficos de PR264 y se vinculan 12 decisiones de alcance de PR265, incluidas P18 y P19 con lectura íntegra del 14/12. Corrección documental P13 y referencias especializadas P14–P16 en tormenta tiroidea y coma mixedematoso. Sin automatismos, cambios de estado ni fechas de vigencia. IMP-12 bloqueada hasta integración acreditada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+Corte histórico de Claude en PR265, anterior a la conciliación con PR264 y las decisiones posteriores de Juan — 14/12/2026 · C50 P18–P19. El propietario responde SÍ y se renuevan acute-heart-failure y pulmonary-embolism a la fecha de la lectura íntegra de su fuente primaria almacenada (14/12), sin cambios de canon, dosis, planes ni estado. Siguen vencidos thyroid-storm, myxedema-coma y urologic-emergencies (P12–P17).
+
+14/12/2026 · C50 sobre 0490db2d. [Decisiones de vigencia](qa/C50_DECISIONES_VIGENCIA_20261214.json): el propietario responde SÍ a P1–P11 y se renuevan 10 comprobaciones focales a la fecha del cotejo C49 (13/12), sin cambios de canon, dosis, planes ni estado. Siguen vencidos thyroid-storm, myxedema-coma, urologic-emergencies, pulmonary-embolism y acute-heart-failure: lecturas hechas y nuevas preguntas P12–P19 abiertas.
+
+13/12/2026 Bogotá · C49 EV-01 sobre 0c66629b, corte UTC 14/12. [Adenda bibliográfica](qa/C49_EV01_ADENDA_20261214.json) de 15 módulos dentro del alcance previo. Aviso documental de contraindicaciones respiratorias por ficha junto al selector de labetalol IV, sin modificar owner_guard. Se preservan las 37 comprobaciones originales, la advertencia de imagen y los límites de cada acta. Sin cambios de pauta, estado o autorización. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 13/12/2026 · C49 sobre 73ed3ebd. [Matriz bibliográfica](qa/C49_VIGENCIA_20261213.json) con 37 comprobaciones focales renovadas, 15 abiertas al corte UTC del 14/12 e imagen YELLOW separada. Metadatos de MCP y RAG sincronizados, sin ampliar permisos. [Seis diagramas C48 en borrador](qa/C49_P1_SEIS_RECORRIDOS.md). Sin cambios de pauta, módulos, decisiones ni estados. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 13/12 · C47 candidato compuesto (PR253 + corrección PR257 + delta documental PR256, rama claude/c47-abcf-implementacion): tras «Plan», las observaciones escritas de SpO₂ con calificador temporal (B1 y B2, con o sin prefijo de caso y con separador final) pasan a la sección 6 con su literal y procedencia; las instrucciones de plan anteriores o posteriores en la misma línea siguen en el plan. Una SpO₂ escrita por encima del 100 % queda como texto por clasificar, con temporalidad incierta, y nunca se usa como valor actual ni como basal en el plan (aviso visible). Sin cambios de dosis ni de guardas; CLINICALLY_PENDING · runtime_allowed=false.

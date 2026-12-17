@@ -83,5 +83,61 @@ def build_catalog():
     }
 
 
+def _entry_digest(regimen):
+    # drug_id belongs to the UI projection, not the registry entry hashed in the receipt.
+    entry = {key: value for key, value in regimen.items() if key != 'drug_id'}
+    payload = json.dumps(entry, sort_keys=True, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    return hashlib.sha256(payload.encode('utf-8')).hexdigest()
+
+
+def _changed_sheets(review, regimens):
+    """Use only the per-ID comparison tied to this decision, never a whole-catalog hash."""
+    receipt = ROOT / 'qa/PEDIATRIC_OUTPATIENT_OWNER_ACCEPTANCE_2026-12-14.json'
+    if review.get('owner_acceptance_record') != receipt.relative_to(ROOT).as_posix():
+        return []
+    record = json.loads(receipt.read_bytes())
+    if (review['finding_id'], review['accepted_commit'], review['accepted_source_revision']) != (
+            record['finding_id'], record['accepted_commit'], record['source_revision']):
+        raise ValueError('Pediatric sheet comparison does not match the owner decision')
+    comparison = json.loads((ROOT / 'qa/pediatric-outpatient-comparison-87f6aeb1.json').read_bytes())
+    accepted = record['accepted_entry_sha256']
+    other = comparison['comparison_only_sha256']
+    if (comparison['commit'] != record['accepted_commit']
+            or len(accepted) != record['accepted_regimen_count']
+            or len(accepted) != review['changes_in_regimen_records']
+            or accepted.keys() & other.keys()
+            or len(accepted) + len(other) != record['regimens_screened']):
+        raise ValueError('Incomplete or inconsistent pediatric comparison baseline')
+    baseline = accepted | other
+    return sorted(row['id'] for row in regimens if baseline.get(row['id']) != _entry_digest(row))
+
+
+def reference_decisions(evidence, regimens=None):
+    """Project version-specific owner decisions without affecting calculations or release."""
+    decisions = []
+    for key, review in evidence.items():
+        if not key.startswith('focused_recheck_') or not isinstance(review, dict):
+            continue
+        if (review.get('status') != 'owner_accepted_reference_applied_release_pending'
+                or review.get('owner_response') != 'SI' or review.get('human_review_required') is not False
+                or review.get('runtime_allowed') is not False):
+            continue
+        commit = review.get('accepted_commit')
+        revision = review.get('accepted_source_revision')
+        count = review.get('changes_in_regimen_records')
+        if (not re.fullmatch('[0-9a-f]{40}', str(commit)) or not re.fullmatch('[0-9a-f]{64}', str(revision))
+                or type(count) is not int or count < 1 or not review.get('finding_id')):
+            continue
+        if regimens is None:
+            regimens = build_catalog()['regimens']
+        decisions.append({'id': review['finding_id'], 'commit': commit, 'source_revision': revision, 'count': count,
+                          'changed_after_review': _changed_sheets(review, regimens)})
+    return decisions
+
+
 def serialize_catalog():
-    return json.dumps(build_catalog(), indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+    catalog = build_catalog()
+    evidence = json.loads((ROOT / 'references/evidence-registry.json').read_text(encoding='utf-8'))
+    catalog['reference_decisions'] = reference_decisions(
+        evidence['modules']['pediatric-outpatient-medications'], catalog['regimens'])
+    return json.dumps(catalog, indent=2, ensure_ascii=False, allow_nan=False) + '\n'

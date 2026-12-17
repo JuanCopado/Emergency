@@ -1,0 +1,27 @@
+{
+  "scope": "cns-infection canonical text: audiological screening and follow-up of hearing loss after acute meningitis",
+  "decided_on": "2026-12-14",
+  "decided_by": "Dr. Juan Copado Ceballos (owner)",
+  "question": "Add hearing sequelae follow-up (WHO 2025, C.4) to the cns-infection canon?",
+  "answer": "yes",
+  "supersedes_exclusion_in": "clinical/qa/C50_DECISION_CNS_LISTERIA_BETALACTAM_20261214.json (excluded_from_this_decision kept as historical record)",
+  "source": {
+    "title": "WHO guidelines on meningitis diagnosis, treatment and care (2025), section C.4 Hearing loss",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK614844/",
+    "read_on": "2026-12-14",
+    "registered_for_module": "evidence-registry cns-infection stored_version lists WHO meningitis 2025",
+    "verbatim": [
+      "In children and adults with acute meningitis from any cause, formal audiological screening should be conducted before discharge.",
+      "If audiological screening is not possible before discharge, it should be conducted within four weeks of discharge.",
+      "Strong recommendation. Very low certainty of evidence.",
+      "When hearing loss is detected, urgent referral for hearing rehabilitation or evaluation for cochlear implantation should be arranged.",
+      "Individuals screened before discharge and found to have no hearing loss should undergo a second formal audiological screening test, as a small number may still develop hearing loss at a later stage.",
+      "When formal audiological screening cannot be conducted before discharge, details about the follow-up appointment (including place and time) within four weeks should be provided before the person leaves the health-care facility."
+    ]
+  },
+  "canon_change": "clinical/modules/neurologic.md#cns-infection: one bullet added; no test type, no timing for the second screen and no local pathway invented",
+  "not_changed": ["doses", "evidence-registry last_checked/status", "review_policy", "thresholds", "app runtime behaviour"],
+  "clinical": "CLINICALLY_PENDING",
+  "release": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false
+}

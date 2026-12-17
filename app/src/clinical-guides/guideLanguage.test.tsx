@@ -7,6 +7,9 @@ import copyTable from './guideLanguageCopy.json';
 import { getCanonicalGuide, type CanonicalGuide } from './canonical';
 import { blockHash, canonicalBlocks, guideLanguageState, protectedTokens, translationCatalog, translationCatalogReady } from './guideLanguage';
 import { GuideReader } from './GuideReader';
+import ClinicalGuides from '../pages/ClinicalGuides';
+import { renderAt } from '../test/render';
+import decisionPaths from './decisionPaths.json';
 
 // Issue #209 · first P1 batch: the six existing canonical modules named by the owner.
 const P1 = ['pediatric-blood-transfusion-major-hemorrhage', 'pediatric-shock', 'pediatric-dehydration-shock', 'pediatric-major-trauma', 'potassium-emergencies', 'pediatric-electrolyte-emergencies'];
@@ -16,7 +19,8 @@ const BATCH2 = ['pediatric-cardiac-arrest', 'pediatric-status-epilepticus', 'ped
 const BATCH3 = ['anaphylaxis', 'pediatric-dka', 'pediatric-acute-asthma', 'pediatric-procedural-sedation'];
 // Issue #209 · batch 4 (risk order): paediatric reference and time-critical therapeutic guides.
 const BATCH4 = ['pediatric-emergency-medications', 'pediatric-iv-fluid-therapy', 'pediatric-arrhythmias', 'pediatric-adrenal-crisis', 'pediatric-toxicology', 'pediatric-burns'];
-const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4];
+const IMP12_ES = ['hypertensive-emergencies','tension-pneumothorax','cardiac-tamponade-pericardial-emergency','upper-gi-bleeding'];
+const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4, ...IMP12_ES, 'cns-infection'];
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const DRAFTED = ['es', 'pt'];
 // Owner decision DEC-209-A (07/12/2026): further languages in phases, as unreviewed drafts. Phase 1: Simplified Chinese for the P1 batch.
@@ -27,7 +31,16 @@ const PHASE2_K = ['potassium-emergencies', 'pediatric-electrolyte-emergencies'];
 // Batch 2 (08/12/2026): paediatric cardiac arrest, status epilepticus and sepsis — remaining manifest languages plus Simplified Chinese.
 const PHASE2 = [...P1, ...BATCH2];
 const PHASE2_LANGS = ['fr', 'de', 'it', 'ru', 'tr', 'id', 'ja', 'ko', 'hi', 'ar'];
-const draftedFor = (id: string) => [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])];
+// PR267 v34. Keep affected locales out until their findings are resolved.
+const ALL_DRAFTS = LANGUAGES.map(({code})=>code).filter(code=>code!=='en');
+const IMP12_DRAFTS: Record<string, string[]> = {
+  'tension-pneumothorax': ALL_DRAFTS,
+  'cardiac-tamponade-pericardial-emergency': ALL_DRAFTS,
+  'upper-gi-bleeding': ALL_DRAFTS,
+  'hypertensive-emergencies': ALL_DRAFTS,
+  'cns-infection': ALL_DRAFTS,
+};
+const draftedFor = (id: string) => IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 
 describe('issue #209 · treatment coverage in the active language', () => {
   it('drafts load as lazy chunks; a guide whose file is not loaded fails safe (pending, no text, never complete)', async () => {
@@ -60,6 +73,16 @@ describe('issue #209 · treatment coverage in the active language', () => {
       expect(locale.blocks.map((b) => b.source)).toEqual(source.map(blockHash));
       locale.blocks.forEach((b, i) => expect(protectedTokens(b.text), `${code}#${i}`).toBe(protectedTokens(source[i]!)));
     }
+  });
+
+  it('C-1 limits the two nondiagnostic examinations to suspected small-bowel bleeding', () => {
+    const id = 'upper-gi-bleeding';
+    const blocks = canonicalBlocks(guide(id).sectionBody);
+    const index = blocks.findIndex(text => text.includes('For lower-source evaluation'));
+    expect(blocks[index]).toContain('For lower-source evaluation, and for suspected small-bowel bleeding after nondiagnostic upper and lower endoscopy, use');
+    const es = translationCatalog[id]!.locales.es!.blocks[index]!;
+    expect(es.source).toBe(blockHash(blocks[index]!));
+    expect(es.text).toContain('Para estudiar un origen bajo, o ante sospecha de sangrado del intestino delgado tras endoscopia alta y baja no diagnósticas,');
   });
 
   it('blocks a draft when the canonical source changes or a number is altered', () => {
@@ -115,6 +138,31 @@ describe('issue #209 · treatment coverage in the active language', () => {
     expect(protectedTokens('do not give 5 mg')).toBe(protectedTokens('give 5 mg'));
   });
 
+  it.each(['blank block', 'changed link', 'blank reviewer'] as const)('rejects invalid draft metadata or content: %s', issue => {
+    const base = guide('cns-infection');
+    const locales = translationCatalog[base.id]!.locales;
+    const original = locales.es!;
+    const entry = structuredClone(original);
+    locales.es = entry;
+    try {
+      if (issue === 'blank reviewer') {
+        entry.review = 'clinically_reviewed';
+        entry.reviewedBy = '   ';
+        expect(guideLanguageState(base, 'es')).toMatchObject({ coverage: 'pending', reason: 'draft' });
+        return;
+      }
+      if (issue === 'blank block') entry.blocks[0]!.text = '   ';
+      else {
+        const block = entry.blocks[1]!;
+        expect(block.text).toContain('www.ncbi.nlm.nih.gov');
+        block.text = block.text.replace('www.ncbi.nlm.nih.gov', 'example.invalid');
+      }
+      const state = guideLanguageState(base, 'es');
+      expect(state.coverage).toBe('blocked');
+      expect(state.blocks).toBeUndefined();
+    } finally { locales.es = original; }
+  });
+
   it('a draft is never reported complete without a recorded clinical reviewer', () => {
     const entry = translationCatalog['pediatric-shock']!.locales.pt!;
     const saved = { review: entry.review, reviewedBy: entry.reviewedBy };
@@ -128,6 +176,111 @@ describe('issue #209 · treatment coverage in the active language', () => {
 describe('issue #209 · GuideReader in the browser DOM', () => {
   beforeEach(() => { localStorage.clear(); });
   const view = (id: string, lang: string) => render(<MemoryRouter><I18nextProvider i18n={i18n}><GuideReader guide={guide(id)} lang={lang} /></I18nextProvider></MemoryRouter>);
+
+  it.each(Object.keys(IMP12_DRAFTS).flatMap(id => LANGUAGES.map(({code}) => [id, code] as const)))(
+    'IMP-12 · %s in %s exposes only aligned draft content or the explicit source', (id, code) => {
+      view(id, code);
+      const panel = screen.getByTestId('guide-locale-treatment');
+      if (code === 'en') {
+        expect(panel.dataset.reason).toBe('source_language');
+        return;
+      }
+      expect(panel.dataset.coverage).toBe('pending');
+      expect(screen.getByTestId('guide-locale-switch')).toBeVisible();
+      expect(screen.queryByTestId('guide-locale-source')).toBeNull();
+      const blocks = screen.queryByTestId('guide-locale-blocks');
+      if (!IMP12_DRAFTS[id]!.includes(code)) {
+        expect(panel.dataset.reason).toBe('no_translation');
+        expect(blocks).toBeNull();
+        return;
+      }
+      expect(panel.dataset.reason).toBe('draft');
+      expect(screen.getByTestId('guide-locale-notice')).toHaveTextContent(copyTable[code as keyof typeof copyTable].pendingDraft);
+      expect(within(blocks!).getAllByRole('listitem')).toHaveLength(canonicalBlocks(guide(id).sectionBody).length);
+      expect(blocks!.closest('.no-print')).toBeNull();
+    },
+  );
+
+  it.each(LANGUAGES)('C50 · CNS reference scope and safety in $code', ({code}) => {
+    const {container}=view('cns-infection', code);
+    const box=screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe(code==='en'?'complete':'pending');
+    expect(box.querySelector('input:checked')).toBeNull();
+    if(code==='en'||code==='es'||code==='pt'){
+      const terms=code==='en'?['life-threatening','and beta-lactams are appropriate','liver cirrhosis','cochlear-implant','very low certainty']:
+        code==='es'?['evitar toda la clase','cirrosis','implante coclear','certeza muy baja','lugar y hora']:
+        ['evitar toda a classe','cirrose','implante coclear','certeza muito baixa','local e hora'];
+      for(const term of terms)expect(code==='en'?container:box).toHaveTextContent(term);
+      expect(code==='en'?container:box).not.toHaveTextContent(/(?:ampicilina|ampicillin|ceftriaxona|ceftriaxone)\s*\d+\s*(?:g|mg)/i);
+    }else{
+      expect(guideLanguageState(guide('cns-infection'),code).reason).not.toBe('source_language');
+      expect(box).not.toHaveTextContent('and beta-lactams are appropriate');
+    }
+  });
+
+  it.each([
+    ['es', 'embarazo, tratamiento inmunosupresor, trasplante de órgano', 'evitar toda la clase', '4 semanas siguientes al alta'],
+    ['pt', 'gravidez, terapêutica imunossupressora, transplante de órgão', 'evitar toda a classe', '4 semanas seguintes à alta'],
+  ])('R4 · %s keeps allergy, Listeria and follow-up together without selecting therapy', (lang, risk, allergy, hearing) => {
+    view('cns-infection', lang);
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('pending');
+    expect(box.closest('details')).toBeNull();
+    for (const text of ['>60', risk, allergy, hearing, 'B.2.2', 'C.4']) expect(box).toHaveTextContent(text);
+    expect(box).toHaveTextContent(lang === 'es'
+      ? 'y se pueden usar betalactámicos, añadir ampicilina o amoxicilina IV a la pauta empírica inicial'
+      : 'e for possível usar betalactâmicos, associar ampicilina ou amoxicilina IV ao esquema empírico inicial');
+    // D1: diabetes, end-stage kidney disease, cirrhosis and alcohol are independent WHO risk factors, not forms of immunosuppression.
+    expect(box.textContent).not.toMatch(/inmunodepresión, incluidos|imunodepressão, incluindo/);
+    expect(box).toHaveTextContent(lang === 'es'
+      ? 'diabetes mellitus, enfermedad renal terminal, cirrosis hepática o trastorno por consumo de alcohol'
+      : 'diabetes mellitus, doença renal terminal, cirrose hepática ou perturbação por consumo de álcool');
+    expect(box).not.toHaveTextContent('life-threatening reaction');
+    expect(box.querySelector('input:checked')).toBeNull();
+  });
+
+  it.each([
+    ['en', 'discuss suspected cerebral injury immediately with a senior doctor. Involve the consultant on call and discuss transfer with intensive care or the paediatric retrieval service.', 'discuss suspected injury with intensive care immediately.'],
+    ['es', 'comentar de inmediato la sospecha de lesión cerebral con un médico sénior. Consultar al especialista de guardia y valorar el traslado con cuidados intensivos o con el servicio de transporte pediátrico.', 'consultar inmediatamente con cuidados intensivos.'],
+    ['pt', 'discutir de imediato a suspeita de lesão cerebral com um médico sénior. Consultar o especialista de serviço e avaliar a transferência com os cuidados intensivos ou com a equipa de transporte pediátrico.', 'contactar imediatamente os cuidados intensivos.'],
+  ] as const)('%s · RCH distinguishes immediate senior review from transfer coordination', (lang, advice, conflated) => {
+    view('pediatric-dka', lang);
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe(lang === 'en' ? 'complete' : 'pending');
+    const text = lang === 'en' ? document.querySelector('.canonical-body')?.textContent : box.textContent;
+    expect(text).toContain(advice);
+    expect(text).not.toContain(conflated);
+  });
+
+  it('UKKA 16.3 · specifies one combined IV infusion in the original', () => {
+    const text = guide('potassium-emergencies').sectionBody;
+    expect(text).toContain('soluble insulin 10 units in glucose 25 g by IV infusion over 15--30 minutes');
+    expect(text).not.toContain('10 units IV plus glucose');
+  });
+
+  it.each([
+    ['de', '10 Einheiten lösliches Insulin in 25 g Glucose als gemeinsame IV-Infusion über 15--30 Minuten', 'Anhang 4b', 'IV plus Glucose'],
+    ['it', '10 unità di insulina solubile in 25 g di glucosio in un’unica infusione EV di 15--30 minuti', 'Appendice 4b', 'EV più glucosio'],
+    ['ru', '10 единиц растворимого инсулина в 25 g глюкозы в виде единой в/в инфузии за 15--30 минут', 'Приложение 4b', 'в/в плюс глюкоза'],
+    ['tr', '10 ünite çözünür insülini 25 g glukoz içinde tek bir IV infüzyonla 15--30 dakikada verin', 'Ek 4b', 'IV artı glukoz'],
+    ['id', '10 unit insulin larut dalam 25 g glukosa melalui satu infus IV selama 15--30 menit', 'Lampiran 4b', 'IV ditambah glukosa'],
+    ['ja', '可溶性インスリン 10 単位をブドウ糖 25 g に混合し、15--30 分かけて一緒に点滴静注する', '付録 4b', '単位静注にブドウ糖'],
+    ['ko', '수용성 인슐린 10 단위를 포도당 25 g에 섞어 15--30 분에 걸쳐 함께 정맥 주입한다', '부록 4b', '정맥 투여와 포도당'],
+    ['hi', 'घुलनशील इंसुलिन 10 यूनिट को ग्लूकोज 25 g में मिलाकर एक ही IV इन्फ्यूजन में 15--30 मिनट में दें', 'परिशिष्ट 4b', 'IV के साथ ग्लूकोज'],
+    ['ar', 'إنسولين ذوّاب 10 وحدات في 25 g من الغلوكوز ضمن تسريب وريدي واحد خلال 15--30 دقيقة', 'الملحق المنفصل 4b', 'وحدات وريديًا مع غلوكوز'],
+    ['es', 'insulina soluble 10 unidades y glucosa 25 g en perfusión IV conjunta durante 15–30 minutos', 'anexo 4b', 'insulina rápida'],
+    ['pt', 'insulina solúvel 10 unidades e glicose 25 g em perfusão IV conjunta durante 15–30 minutos', 'anexo 4b', 'insulina rápida'],
+    ['fr', 'insuline soluble 10 unités et glucose 25 g en perfusion IV conjointe sur 15--30 minutes', 'annexe 4b', 'insuline rapide'],
+    ['zh', '可溶性胰岛素 10 单位与葡萄糖 25 g 一同静脉输注，用时 15--30 分钟', '附录 4b', '胰岛素 10 单位静脉注射'],
+  ])('%s · keeps soluble insulin and glucose in one infusion, distinct from appendix 4b', (code, infusion, appendix, ambiguous) => {
+    view('potassium-emergencies', code);
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('pending');
+    const text = box.textContent ?? '';
+    expect(text).toContain(infusion);
+    expect(text).not.toContain(ambiguous);
+    expect(text.indexOf(appendix)).toBeGreaterThan(text.indexOf(infusion));
+  });
 
   it('Spanish shows the complete K treatment visibly, labelled as an unreviewed draft', () => {
     view('potassium-emergencies', 'es');
@@ -216,4 +369,38 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(screen.getByTestId('guide-locale-treatment').dataset.coverage).toBe('complete');
     expect(document.body.textContent).toContain('15--20 mg/kg IV, max 1 g over 10 min');
   });
+});
+
+it.each(['pediatric-dka', 'pediatric-iv-fluid-therapy'] as const)(
+  'prints the specific review date in the English header of %s without an ES/PT decision path', async id => {
+    const { container } = await renderAt('/guides/' + id, [{ path: '/guides/:id', element: <ClinicalGuides /> }], 'en');
+    const header = container.querySelector('.clinical-guide-sheet > header');
+    expect(header).toHaveTextContent(decisionPaths[id].checked);
+    if (id === 'pediatric-dka') expect(header).toHaveTextContent('ISPAD 2026 · MD');
+    expect(container.querySelector('[data-testid="source-audit"]')).toBeNull();
+  },
+);
+
+it.each(['pediatric-dka', 'pediatric-iv-fluid-therapy'] as const)(
+  'lets the reader print the original explicitly opened in the French source panel of %s', async id => {
+    const { container } = await renderAt('/guides/' + id, [{ path: '/guides/:id', element: <ClinicalGuides /> }], 'fr');
+    const panel = container.querySelector<HTMLDetailsElement>('details.guide-source')!;
+    expect(panel.open).toBe(false);
+    fireEvent.click(within(panel).getByText(/Consulter la source originale/));
+    expect(panel.open).toBe(true);
+    const original = panel.querySelector('.canonical-body')!;
+    expect(original).toHaveTextContent('ISPAD');
+    expect(original.closest('.no-print')).toBeNull();
+    expect(screen.getByTestId('guide-locale-treatment')).toHaveAttribute('data-coverage', 'pending');
+  },
+);
+
+it.each([
+  ['tension-pneumothorax','ee8e524e','No trasladar a TC a un paciente inestable. Si la probabilidad clínica de neumotórax a tensión es alta, no esperar la radiografía de tórax.'],
+  ['cardiac-tamponade-pericardial-emergency','5b25df64','El tamaño del derrame, por sí solo, no lo determina.'],
+] as const)('preserves the scope of the Spanish draft for %s', async (id,source,expected)=>{
+  const {default:translation}=await import(`./clinicalTranslations/${id}.json`);
+  const {review,blocks}=translation.locales.es;
+  expect(review).toBe('machine_draft_unreviewed');
+  expect(blocks.find((block:{source:string})=>block.source===source)?.text).toContain(expected);
 });

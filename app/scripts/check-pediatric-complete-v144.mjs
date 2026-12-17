@@ -106,7 +106,7 @@ await withClinicalApp(async ({page, base, browser}) => {
             if (typeof expected === 'number') assert.ok(typeof value === 'number' && Math.abs(value-expected)<1e-8*Math.max(1,Math.abs(expected)), `${path}: ${value} != ${expected}`);
             else assert.deepEqual(value, expected, path);
           }
-          for (const [path, label] of Object.entries({dose_mg:'Dosis por toma (mg)', dose_mg_per_kg:'Dosis (mg/kg)', 'volume_per_dose.exact_ml':'Volumen exacto (mL)', total_rehydration_ml:'total rehydration ml', dose_unit:'dose unit'})) {
+          for (const [path, label] of Object.entries({dose_mg:'Dosis por toma (mg)', dose_mg_per_kg:'Dosis (mg/kg)', 'volume_per_dose.exact_ml':'Volumen exacto (mL)', total_rehydration_ml:'Volumen total de rehidratación (mL)', dose_unit:'dose unit'})) {
             if (path in c.expect) assert.ok(visible.includes(label), `Missing visible unit label ${label}`);
           }
           const reference = norm(await page.getByRole('region', {name:'Ficha canónica'}).innerText());

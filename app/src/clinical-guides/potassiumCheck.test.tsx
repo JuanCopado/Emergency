@@ -239,7 +239,7 @@ describe('issue #209 · K value check in the guide DOM', () => {
     const items = within(within(result).getByTestId('potassium-blocks')).getAllByRole('listitem').map((li) => li.textContent);
     expect(items).toHaveLength(2);
     expect(items[1]).toContain('10 mmol/h');
-    const expected = draftBlocks('potassium-emergencies', 'es', [0, 4]);
+    const expected = draftBlocks('potassium-emergencies', 'es', [0, 5]);
     expect(items[1]!.replace(/\s+/g, ' ')).toBe(expected[1]!.replace(/\*\*|`/g, '').replace(/\s+/g, ' '));
     for (const i of POTASSIUM_BLOCKS.adult.hyper) expect(result.textContent).not.toContain(translationCatalog['potassium-emergencies']!.locales.es!.blocks[i]!.text.slice(0, 40));
     expect(screen.getByTestId('potassium-no-order')).toHaveTextContent('No se calcula dosis');
@@ -255,6 +255,19 @@ describe('issue #209 · K value check in the guide DOM', () => {
     enter({ weight: '18' });
     expect(screen.queryByTestId('potassium-no-weight')).toBeNull();
     expect(screen.queryByTestId('potassium-ukka')).toBeNull();
+  });
+
+  it.each(LANGUAGES.map(l=>l.code))('%s · adult dialysis reference belongs only to the hyperkalaemia branch', async code=>{
+    await act(async()=>{await i18n.changeLanguage(code);});
+    view('potassium-emergencies',code);
+    enter({value:'6.8',lower:'3.5',upper:'5.1'});
+    const blocks=()=>screen.getByTestId('potassium-blocks');
+    expect(blocks()).toHaveTextContent('18.1–18.3, 19.6');
+    expect(within(blocks()).getByRole('link',{name:'UKKA 2026'})).toHaveAttribute('href',expect.stringContaining('#page=15'));
+    enter({value:'1.2'});
+    expect(blocks()).not.toHaveTextContent('19.6');
+    expect(blocks()).toHaveTextContent('10 mmol/h');
+    expect(blocks()).toHaveTextContent('20 mmol/h');
   });
 
   it('negative controls in the DOM: normal, wrong unit, missing interval, doubtful', async () => {
@@ -336,14 +349,14 @@ describe('issue #209 · K value check in the guide DOM', () => {
   it('a draft whose numbers no longer match is withdrawn: K 1.2 paragraphs fall back to the pending notice, never to English', async () => {
     await act(async () => { await i18n.changeLanguage('ru'); });
     const entry = translationCatalog['potassium-emergencies']!.locales.ru!;
-    const original = entry.blocks[4]!.text;
+    const original = entry.blocks[POTASSIUM_BLOCKS.adult.hypo[0]!]!.text;
     try {
-      entry.blocks[4]!.text = original.replace('10 mmol/h', '20 mmol/h');
+      entry.blocks[POTASSIUM_BLOCKS.adult.hypo[0]!]!.text = original.replace('10 mmol/h', '20 mmol/h');
       view('potassium-emergencies', 'ru');
       enter({ value: '1.2', lower: '3.5', upper: '5.1' });
       expect(screen.getByTestId('potassium-blocks-pending')).toBeInTheDocument();
       expect(screen.getByTestId('potassium-check').textContent).not.toContain('For hypokalemia');
-    } finally { entry.blocks[4]!.text = original; }
+    } finally { entry.blocks[POTASSIUM_BLOCKS.adult.hypo[0]!]!.text = original; }
   });
 
   const adultSteps = protocol.adult.map((st) => st.id), childSteps = protocol.pediatric.map((st) => st.id);

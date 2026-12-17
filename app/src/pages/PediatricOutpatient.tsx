@@ -10,8 +10,10 @@ import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import { useTranslation } from 'react-i18next';
 import errorCopy from './pediatricError.locales.json';
+import reviewLabels from './pediatricReview.locales.json';
 import labelsEsFile from '../pediatrics/labels.es.json';
-import { calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog, regimensForDrug,
+import { MrsaProfile } from '../pediatrics/MrsaProfile';
+import { displayedRegimen, calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog, regimensForDrug,
   type Calculation, type Fields, type Gate, type Regimen, type Value } from '../pediatrics/catalog';
 
 const labels: Record<string, string> = {
@@ -28,6 +30,12 @@ const labels: Record<string, string> = {
   volume_per_dose: 'Volumen por toma', exact_ml: 'Volumen exacto (mL)', rounded_0_1_ml: 'Volumen redondeado (mL)',
   concentration_mg_per_ml: 'Concentración (mg/mL)', estimated_total_course_ml: 'Volumen total del curso (mL)',
   renal_adjustment: 'Función renal', hepatic_adjustment: 'Función hepática', source: 'Fuente', source_url: 'Enlace de la fuente',
+  instructions: 'Instrucciones', drops_per_dose: 'Gotas por toma', doses_per_day_range: 'Intervalo de tomas por día',
+  volume_per_administration_ml: 'Volumen por aplicación (mL)', applications_per_day: 'Aplicaciones por día',
+  sachets_per_day: 'Sobres al día', sachet_schedule: 'Pauta de sobres por día', day: 'Día', sachets: 'Sobres',
+  total_rehydration_ml: 'Volumen total de rehidratación (mL)', administration_hours: 'Duración (horas)',
+  target_ml_per_hour: 'Volumen por hora (mL/h)', min_age_months_exclusive: 'Edad que debe superarse (meses)',
+  oral_course_reconciliation_required: 'Es necesario descontar el tratamiento IV y confirmar las tomas orales pendientes',
   bands: 'Bandas de edad/peso y pauta', schedule: 'Pauta por fases', topical_instructions: 'Instrucciones tópicas',
   device: 'Dispositivo', puffs: 'Inhalaciones (puffs)', matched_band: 'Banda aplicable', dosing_instructions: 'Instrucciones',
   required_patient_flags: 'Criterios clínicos necesarios', excluded_patient_flags: 'Exclusiones clínicas',
@@ -41,9 +49,7 @@ const omitted = new Set(['id', 'drug_id', 'drug', 'diagnosis', 'dose_model', 'li
 
 const familyLabels: Record<string, string> = {
   mode: 'Tipo de ajuste', minimum_egfr: 'Filtrado renal mínimo (mL/min)', message: 'Condición de la ficha',
-  detail: 'Nota de la fuente', block_if_severe: 'Bloqueo si el deterioro es grave', instructions: 'Instrucciones',
-  drops_per_dose: 'Gotas por toma', doses_per_day_range: 'Intervalo de tomas por día',
-  volume_per_administration_ml: 'Volumen por aplicación (mL)', applications_per_day: 'Aplicaciones por día',
+  detail: 'Nota de la fuente', block_if_severe: 'Bloqueo si el deterioro es grave',
   repeat_after_days: 'Repetición después de (días)', min_weight_kg: 'Peso inferior excluido (kg)',
   min_weight_kg_inclusive: 'Peso mínimo incluido (kg)', max_weight_kg: 'Peso máximo (kg)',
   mg_per_drop: 'Cantidad por gota (mg)', drops_per_ml: 'Gotas por mL', exact_product_name: 'Nombre del producto exacto',
@@ -143,7 +149,9 @@ function RegimenPicker({ drug, onPick, onDrug }: { drug: string; onPick: (id: st
 const summaryKeys = ['puffs', 'dose_mg', 'volume_per_dose', 'dosing_weight_kg', 'weight_basis', 'concentration_mg_per_ml',
   'route', 'frequency', 'doses_per_day', 'total_doses', 'duration_days', 'max_mg_per_dose', 'adult_max_daily_mg',
   'daily_max_mg_per_kg', 'estimated_total_course_ml', 'device', 'schedule', 'topical_instructions', 'dosing_instructions',
-  'administration'];
+  'instructions', 'drops_per_dose', 'volume_per_administration_ml', 'doses_per_day_range', 'applications_per_day',
+  'sachets_per_day', 'sachet_schedule', 'total_rehydration_ml', 'administration_hours', 'target_ml_per_hour',
+  'oral_course_reconciliation_required', 'administration'];
 const isEmpty = (v: Value | undefined) => v == null || (Array.isArray(v) && v.length === 0);
 
 function ResultSummary({ result, regimen, maximumIfNeeded = false, family, print }: PlanSummaryProps) {
@@ -165,7 +173,7 @@ function ResultSummary({ result, regimen, maximumIfNeeded = false, family, print
   }
   if (!['actual', 'ideal', 'adjusted'].includes(String(merged.weight_basis))) delete merged.weight_basis;
   if (typeof merged.route === 'string' && routeWords[merged.route]) merged.route = ui(routeWords[merged.route]!);
-  if (!family) for (const key of ['frequency', 'administration'] as const)
+  if (!family) for (const key of ['frequency', 'administration', 'instructions'] as const)
     if (typeof merged[key] === 'string') merged[key] = text.text(merged[key]);
   const primary = summaryKeys.filter((key) => !isEmpty(merged[key]));
   const detail = Object.entries(result).filter(([key]) => flattened.has(key) || !primary.includes(key));
@@ -209,7 +217,7 @@ function Flag({ field, title, values, change }: { field: string; title: string; 
     <span>{title}</span></label>;
 }
 
-function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValues?: Record<string, string> }) {
+function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; initialValues?: Record<string, string> }) {
   const ui = useClinicalUi();
   const text = useRegimenText();
   const episodeAge = useEpisodeAgeMonths();
@@ -226,6 +234,7 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
     ...(fromEpisode.has('age_months') && episodeAge !== null ? { age_months: episodeAge } : {}),
     ...(fromEpisode.has('actual_weight_kg') && episodeWeight !== null ? { actual_weight_kg: episodeWeight } : {}),
   });
+  const regimen = displayedRegimen(original, values.mrsa_profile);
   const [response, setResponse] = useState<Calculation>();
   const [calculation, setCalculation] = useState<Fields>();
   const [error, setError] = useState('');
@@ -242,7 +251,7 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
   const revision = useRef(0);
   const change = (field: string, value: string) => {
     revision.current += 1;
-    setValues((old) => ({ ...old, ...(field==='concentration'?{product_verified:'',external_verified:''}:{}), [field]: value }));
+    setValues((old) => ({ ...old, ...(field==='concentration'||field==='mrsa_profile'?{product_verified:'',external_verified:''}:{}), [field]: value }));
     setFromEpisode((old) => { if (!old.has(field)) return old; const next = new Set(old); next.delete(field); return next; });
     setResponse(undefined); setError(''); setBusy(false);
   };
@@ -335,8 +344,8 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
     <section id="pediatric-reference" className="card p-4 space-y-2" aria-label={ui("Ficha canónica")}>
       <h2 className="text-xl font-bold">{text.drug(regimen)}</h2>
       <p>{text.diagnosis(regimen)}</p>
-      <p className="text-sm text-muted">{ui("YELLOW · pendiente de revisión clínica")}</p>
       <TranslationNotice translated={text.translated} />
+      <SheetScope id={regimen.id} />
       <details>
         <summary className="min-h-11 cursor-pointer font-semibold">{ui("Ficha completa de la pauta y fuente")}</summary>
         <div className="mt-2 space-y-2">
@@ -360,6 +369,7 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
           <a className="underline" href="https://www.guia-abe.es/generalidades-antivirales-de-uso-en-pediatr%C3%ADa" target="_blank" rel="noreferrer">Guía-ABE · {tr('Antivirales pediátricos (España)','Antivirais pediátricos (Espanha)')}</a>
         </> : <p>{tr('La ficha general utiliza tramos de edad. Para gingivoestomatitis, selecciona la simulación por peso.','A ficha geral utiliza grupos etários. Para gengivoestomatite, selecione a simulação por peso.')}</p>}
       </fieldset>}
+      <MrsaProfile regimen={regimen} values={values} change={change} label={ui("Fuente")} />
       {requiredNumbers.some((f) => fromEpisode.has(f)) && <p className="text-sm text-muted" role="note" data-testid="episode-prefill-note">{ui("Edad o peso tomados del episodio actual; compruébelos con este paciente.")}</p>}
       {requiredNumbers.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{requiredNumbers.map((f) => input(f, ui(label(f))))}</div>}
       {(regimen.dose_mg_per_kg_range || durationRange || regimen.dose_model === 'fixed_volume_band') && <div className="grid gap-3 sm:grid-cols-2">
@@ -437,6 +447,36 @@ function RegimenForm({ regimen, initialValues }: { regimen: Regimen; initialValu
   </div>;
 }
 
+function SheetScope({ id }: { id: string }) {
+  const { i18n } = useTranslation();
+  const language = i18n.resolvedLanguage?.split('-')[0] ?? 'en';
+  const copy = reviewLabels[language as keyof typeof reviewLabels] ?? reviewLabels.en;
+  return pediatricCatalog.reference_decisions.map(review => {
+    if (review.source_revision === pediatricCatalog.source_revision) return null;
+    const changed = review.changed_after_review.includes(id);
+    return <p key={review.id} data-testid="pediatric-sheet-scope" className="text-sm">
+      <bdi>{id}</bdi> · <bdi>{review.id} / {review.commit.slice(0, 8)}</bdi>{' '}
+      {changed && <strong>{copy.sheet} {copy.different} </strong>}
+      {copy.engine}
+    </p>;
+  });
+}
+
+function ReviewScope() {
+  const ui = useClinicalUi();
+  const { i18n } = useTranslation();
+  const language = i18n.resolvedLanguage?.split('-')[0] ?? 'en';
+  const copy = reviewLabels[language as keyof typeof reviewLabels] ?? reviewLabels.en;
+  return <div className="text-sm text-muted" data-testid="pediatric-reference-scope">
+    <p>{pediatricCatalog.inventory.regimens} {ui("regímenes ·")} {pediatricCatalog.inventory.drug_groups} {ui("fármacos o combinaciones ·")} {pediatricCatalog.inventory.diagnoses} {copy.diagnoses}</p>
+    {pediatricCatalog.reference_decisions.map(review => <p key={review.id}>
+      <bdi>{review.id}</bdi> · {copy.scope.replace('{count}', String(review.count)).replace('{version}', review.commit.slice(0, 8))}
+      {review.source_revision !== pediatricCatalog.source_revision && <> {copy.different}</>}
+    </p>)}
+    <p className="font-semibold">{copy.warning}</p>
+  </div>;
+}
+
 export default function PediatricOutpatient({ drugId, embedded = false, initialPatient }: { drugId?: string; embedded?: boolean; initialPatient?: Record<string, string> } = {}) {
   const ui = useClinicalUi();
   const [params, setParams] = useScopedSearchParams(embedded, drugId ? { drug: drugId } : {});
@@ -472,7 +512,7 @@ export default function PediatricOutpatient({ drugId, embedded = false, initialP
   };
   return <div className="space-y-4">
     <header>{embedded ? <h2 className="text-xl font-bold">{ui("Pediatría ambulatoria")}</h2> : <h1 className="text-2xl font-bold">{ui("Pediatría ambulatoria")}</h1>}
-      <p className="text-sm text-muted">{pediatricCatalog.inventory.regimens} {ui("regímenes ·")} {pediatricCatalog.inventory.drug_groups} {ui("fármacos o combinaciones ·")} {pediatricCatalog.inventory.diagnoses} {ui("diagnósticos. YELLOW: revisión pediátrica/farmacéutica pendiente.")}</p>
+      <ReviewScope />
     </header>
     {planAvailable && <button type="button" className="btn-primary" onClick={togglePlan}>{planOpen ? ui('Volver al catálogo') : ui('Plan pediátrico por patología · simulación')}</button>}
     {planOpen && <p><Link className="btn-ghost" to="/treatment-plans">{ui('Planes por patología · urgencias del adulto')}</Link></p>}

@@ -13,6 +13,7 @@ type Provenance = {value:string; literal:string; document:string; date:string|nu
   origin?:'edit'; original?:string};
 export type EpisodePlanFacts = {
   caseText:string;
+  reviewLiterals?:{text:string;document:string}[];
   values:Partial<Record<Field,string>>;
   facts:Partial<Record<Field,Provenance[]>>;
   conflicts:Field[];
@@ -480,7 +481,9 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   if(spo2Now!==undefined&&spo2Baselines.some(value=>value!==spo2Now))
     notices.unshift(`SpO₂ actual ${spo2Now} % frente a basal ${spo2Baselines.join(' / ')} %: discrepancia con la basal; conciliar en la historia. «Basal» no equivale a aire ambiente ni a una FiO₂ conocida.`);
   const usableText=source.workspaceText===source.integration.excludedPaste||source.integration.docs.some(doc=>doc.id==='paste'&&doc.scope==='prior')?'':source.workspaceText;
-  return {caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
+  const reviewLiterals=current.map(item=>({text:item.text,
+    document:source.integration.docs.find(doc=>doc.id===item.docId)?.name??'Texto del episodio'}));
+  return {reviewLiterals,caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
     blocking,allergies,meds,reconciliation,needsReview,baselines,notices};
 }
 

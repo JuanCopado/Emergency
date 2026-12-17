@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import type { CanonicalGuide } from './canonical';
+import { sourceTargets } from './inlineSourceParts';
 
 /**
  * Issue #209 (owner, 07/12/2026): the treatment of a guide follows the ACTIVE language of Emergency.
@@ -80,8 +81,18 @@ export function guideLanguageState(guide: Pick<CanonicalGuide, 'id' | 'sectionBo
   if (!entry) return { coverage: 'pending', reason: 'no_translation', sourceLanguage };
   const source = canonicalBlocks(guide.sectionBody);
   if (source.length !== entry.blocks.length || source.some((block, i) => blockHash(block) !== entry.blocks[i]?.source)) return { coverage: 'blocked', reason: 'source_changed', sourceLanguage };
-  if (source.some((block, i) => protectedTokens(block) !== protectedTokens(entry.blocks[i]?.text ?? ''))) return { coverage: 'blocked', reason: 'protected_tokens_mismatch', sourceLanguage };
+  for (const [i, block] of source.entries()) {
+    const text = entry.blocks[i]?.text;
+    if (typeof text !== 'string' || !text.trim() || protectedTokens(block) !== protectedTokens(text)) {
+      return { coverage: 'blocked', reason: 'protected_tokens_mismatch', sourceLanguage };
+    }
+    const expected = sourceTargets(block);
+    const actual = sourceTargets(text);
+    if (expected.length !== actual.length || expected.some((url, j) => url !== actual[j])) {
+      return { coverage: 'blocked', reason: 'protected_tokens_mismatch', sourceLanguage };
+    }
+  }
   const blocks = entry.blocks.map((block) => block.text);
-  if (entry.review === 'clinically_reviewed' && entry.reviewedBy) return { coverage: 'complete', reason: 'reviewed', blocks, date: entry.date, sourceLanguage };
+  if (entry.review === 'clinically_reviewed' && typeof entry.reviewedBy === 'string' && entry.reviewedBy.trim()) return { coverage: 'complete', reason: 'reviewed', blocks, date: entry.date, sourceLanguage };
   return { coverage: 'pending', reason: 'draft', blocks, date: entry.date, sourceLanguage };
 }

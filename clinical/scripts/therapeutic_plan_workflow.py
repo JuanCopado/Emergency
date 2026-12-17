@@ -203,7 +203,9 @@ def _check_draft(note):
             issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
     try:
         reference = build_reference(plan["diagnosis"]["module_id"], plan["population"], note.get("evidence_refs"))
-        if any(plan[key] != reference[key] for key in ("source_revision", "source_refs", "reference_text")):
+        from canonical_references import guide_sources_current
+        if (any(plan[key] != reference[key] for key in ("source_revision", "source_refs", "reference_text"))
+                or not guide_sources_current(plan["source_refs"])):
             issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
     except (ValueError, KeyError, OSError, RuntimeError):
         issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
@@ -313,6 +315,12 @@ def export_sections(note):
     labels = [word[position] for word in words]
     if not review_current:
         labels[0] = ("BORRADOR: tratamiento pendiente de revisión", "RASCUNHO: tratamento por rever", "DRAFT: treatment awaiting review", "草稿：治疗方案尚待复核")[position]
+    from clinical_note_export_labels import DOCUMENT_COPY, DRAFT_LANGUAGES
+    if note.get("language") in DRAFT_LANGUAGES:
+        copy = DOCUMENT_COPY[note["language"]]
+        labels = list(copy["therapy"])
+        if not review_current:
+            labels[0] = copy["draft"]
     sections = [(labels[0], [plan["diagnosis"]["label"], f'{plan["population"]} | {review.get("reviewed_at", "")} | {review.get("mode", "pending")}'])]
     sections.extend((labels[index + 1], [plan["sections"][key]]) for index, key in enumerate(SECTION_KEYS))
     if plan.get("flow", {}).get("alerts"):

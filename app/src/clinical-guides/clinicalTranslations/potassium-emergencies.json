@@ -19,12 +19,16 @@
      "text": "Ante toxicidad ECG por hiperpotasemia fuera de la parada cardiaca, administrar gluconato cálcico al 10 % 30 mL IV en 10 minutos; en parada o periparada, cloruro cálcico al 10 % 10 mL IV en 5 minutos. Reevaluar el ECG y repetir el calcio según la respuesta/protocolo. El calcio estabiliza el miocardio pero no reduce el potasio. UKKA julio 2026 mantiene estas dosis/contextos pero rebaja la recomendación de dosis de calcio a 2C; no presentar su evidencia como de alta certeza."
     },
     {
-     "source": "7e011728",
-     "text": "En la hiperpotasemia grave (K al menos 6,5 mmol/L), usar el algoritmo hospitalario UKKA julio 2026: insulina rápida 10 unidades IV más glucosa 25 g en perfusión durante 15–30 minutos; valorar la misma pauta con K 6,0–6,4 según el contexto. El anexo 4b, separado, describe una inyección de 5–15 minutos en vena gruesa específicamente con 50 mL de glucosa al 50 %; no generalizar ese tiempo de inyección a todas las formulaciones de glucosa ni cambiar en silencio el modo de administración. Usar el algoritmo hospitalario en perfusión como opción por defecto de este módulo y verificar la preparación/acceso locales. Indicar la concentración y el volumen de glucosa disponibles: 50 mL al 50 %, 125 mL al 20 % o 250 mL al 10 % aportan cada uno 25 g. Si la glucosa previa es inferior a 7 mmol/L, UKKA recomienda glucosa al 10 % a 50 mL/h durante 5 horas tras la pauta inicial. Comprobar la glucosa basal y a los 30, 60, 90, 120, 180, 240, 300 y 360 minutos tras la insulina-glucosa; vigilar más tiempo si el riesgo clínico lo requiere. Comprobar el potasio al menos a las 1, 2, 4, 6 y 24 horas tras la identificación/tratamiento para detectar rebote."
+     "source": "2daa7b47",
+     "text": "En la hiperpotasemia grave (K al menos 6,5 mmol/L), usar el algoritmo hospitalario UKKA julio 2026: insulina soluble 10 unidades y glucosa 25 g en perfusión IV conjunta durante 15–30 minutos; valorar la misma pauta con K 6,0–6,4 según el contexto. El anexo 4b, separado, describe una inyección de 5–15 minutos en vena gruesa específicamente con 50 mL de glucosa al 50 %; no generalizar ese tiempo de inyección a todas las formulaciones de glucosa ni cambiar en silencio el modo de administración. Usar el algoritmo hospitalario en perfusión como opción por defecto de este módulo y verificar la preparación/acceso locales. Indicar la concentración y el volumen de glucosa disponibles: 50 mL al 50 %, 125 mL al 20 % o 250 mL al 10 % aportan cada uno 25 g. Si la glucosa previa es inferior a 7 mmol/L, UKKA recomienda glucosa al 10 % a 50 mL/h durante 5 horas tras la pauta inicial. Comprobar la glucosa basal y a los 30, 60, 90, 120, 180, 240, 300 y 360 minutos tras la insulina-glucosa; vigilar más tiempo si el riesgo clínico lo requiere. Comprobar el potasio al menos a las 1, 2, 4, 6 y 24 horas tras la identificación/tratamiento para detectar rebote."
     },
     {
      "source": "dcb7961b",
      "text": "Añadir salbutamol nebulizado 10–20 mg en la hiperpotasemia moderada/grave, pero nunca como monoterapia. Eliminar potasio con diálisis cuando esté indicada; valorar ciclosilicato de sodio y circonio en la hiperpotasemia aguda grave y un quelante de potasio vigente según la vía local verificada. Los quelantes no sustituyen la cardioprotección inmediata, la terapia de redistribución ni la diálisis indicada. No usar de rutina resinas cálcicas (calcium resonium); el bicarbonato no es rutinario salvo indicación ácido-base separada."
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. En hemodiálisis con potasio sérico ≥ 6.5 mmol/L, coordinar diálisis urgente. Ante toxicidad en el ECG, administrar calcio IV aunque la diálisis sea inmediata. Si se retrasa, iniciar sin demora tratamiento médico para bajar el potasio. Ante hiperpotasemia con riesgo vital inicial o refractaria al tratamiento inicial, nefrología o cuidados críticos deben decidir con urgencia la necesidad, el momento y la modalidad de terapia renal sustitutiva."
     },
     {
      "source": "6ecbed08",
@@ -47,12 +51,16 @@
      "text": "Perante toxicidade no ECG por hipercaliemia fora da paragem cardíaca, administrar gluconato de cálcio a 10 % 30 mL IV em 10 minutos; na paragem ou peri-paragem, cloreto de cálcio a 10 % 10 mL IV em 5 minutos. Reavaliar o ECG e repetir o cálcio conforme a resposta/protocolo. O cálcio estabiliza o miocárdio mas não baixa o potássio. A UKKA de julho de 2026 mantém estas doses/contextos mas desce a recomendação da dose de cálcio para 2C; não apresentar a sua evidência como de elevada certeza."
     },
     {
-     "source": "7e011728",
-     "text": "Na hipercaliemia grave (K pelo menos 6,5 mmol/L), usar o algoritmo hospitalar UKKA de julho de 2026: insulina rápida 10 unidades IV mais glicose 25 g em perfusão durante 15–30 minutos; ponderar o mesmo esquema com K 6,0–6,4 conforme o contexto. O anexo 4b, separado, descreve uma injeção de 5–15 minutos em veia de grande calibre especificamente com 50 mL de glicose a 50 %; não generalizar esse tempo de injeção a todas as formulações de glicose nem mudar silenciosamente o modo de administração. Usar o algoritmo hospitalar em perfusão como opção por defeito deste módulo e verificar a preparação/acesso locais. Indicar a concentração e o volume de glicose disponíveis: 50 mL a 50 %, 125 mL a 20 % ou 250 mL a 10 % fornecem cada um 25 g. Se a glicemia prévia for inferior a 7 mmol/L, a UKKA recomenda glicose a 10 % a 50 mL/h durante 5 horas após o esquema inicial. Verificar a glicemia basal e aos 30, 60, 90, 120, 180, 240, 300 e 360 minutos após insulina-glicose; vigiar mais tempo quando o risco clínico o exige. Verificar o potássio pelo menos às 1, 2, 4, 6 e 24 horas após identificação/tratamento para detetar rebound."
+     "source": "2daa7b47",
+     "text": "Na hipercaliemia grave (K pelo menos 6,5 mmol/L), usar o algoritmo hospitalar UKKA de julho de 2026: insulina solúvel 10 unidades e glicose 25 g em perfusão IV conjunta durante 15–30 minutos; ponderar o mesmo esquema com K 6,0–6,4 conforme o contexto. O anexo 4b, separado, descreve uma injeção de 5–15 minutos em veia de grande calibre especificamente com 50 mL de glicose a 50 %; não generalizar esse tempo de injeção a todas as formulações de glicose nem mudar silenciosamente o modo de administração. Usar o algoritmo hospitalar em perfusão como opção por defeito deste módulo e verificar a preparação/acesso locais. Indicar a concentração e o volume de glicose disponíveis: 50 mL a 50 %, 125 mL a 20 % ou 250 mL a 10 % fornecem cada um 25 g. Se a glicemia prévia for inferior a 7 mmol/L, a UKKA recomenda glicose a 10 % a 50 mL/h durante 5 horas após o esquema inicial. Verificar a glicemia basal e aos 30, 60, 90, 120, 180, 240, 300 e 360 minutos após insulina-glicose; vigiar mais tempo quando o risco clínico o exige. Verificar o potássio pelo menos às 1, 2, 4, 6 e 24 horas após identificação/tratamento para detetar rebound."
     },
     {
      "source": "dcb7961b",
      "text": "Associar salbutamol nebulizado 10–20 mg na hipercaliemia moderada/grave, mas nunca em monoterapia. Remover potássio com diálise quando indicada; ponderar ciclossilicato de zircónio e sódio na hipercaliemia aguda grave e um quelante de potássio atual segundo a via local verificada. Os quelantes não substituem a cardioproteção imediata, a terapêutica de redistribuição nem a diálise indicada. Não usar por rotina resinas de cálcio (calcium resonium); o bicarbonato não é de rotina salvo indicação ácido-base separada."
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. Em hemodiálise com potássio sérico ≥ 6.5 mmol/L, organizar diálise urgente. Perante toxicidade no ECG, administrar cálcio IV mesmo com diálise imediata. Se a diálise atrasar, iniciar de imediato tratamento médico para baixar o potássio. Na hipercaliemia com risco de vida inicial ou refratária ao tratamento inicial, nefrologia ou cuidados intensivos devem decidir urgentemente a necessidade, o momento e a modalidade de substituição renal."
     },
     {
      "source": "6ecbed08",
@@ -75,12 +83,16 @@
      "text": "心脏骤停以外出现高钾血症心电图毒性时，给予 10% 葡萄糖酸钙 30 mL 静脉注射，用时 10 分钟；心脏骤停或濒临骤停时，给予 10% 氯化钙 10 mL 静脉注射，用时 5 分钟。复评心电图，并根据反应或方案重复给钙。钙剂可稳定心肌，但不降低血钾。UKKA July 2026 保留这些剂量和适用情形，但将钙剂剂量推荐降级为 2C；不要把其证据描述为高确定性。"
     },
     {
-     "source": "7e011728",
-     "text": "严重高钾血症（K 至少 6.5 mmol/L）时，采用 UKKA July 2026 医院流程：可溶性胰岛素 10 单位静脉注射，加葡萄糖 25 g 静脉输注，用时 15--30 分钟；K 6.0--6.4 时可根据情况考虑同一方案。独立的附录 4b 描述的是专门使用 50 mL 50% 葡萄糖、经大静脉 5--15 分钟注射；不要把该注射时间推广到所有葡萄糖制剂，也不要在不说明的情况下改变给药方式。本模块默认采用医院输注流程，并核实本地配制和静脉通路。写明可用葡萄糖的浓度和容量：50 mL 的 50%、125 mL 的 20% 或 250 mL 的 10%，各含 25 g。若治疗前血糖低于 7 mmol/L，UKKA 建议在初始方案后以 50 mL/h 输注 10% 葡萄糖，持续 5 小时。在胰岛素-葡萄糖治疗前及治疗后 30、60、90、120、180、240、300 和 360 分钟检测血糖；临床风险需要时延长监测。在发现或治疗后至少 1、2、4、6 和 24 小时检测血钾，以发现反跳。"
+     "source": "2daa7b47",
+     "text": "严重高钾血症（K 至少 6.5 mmol/L）时，采用 UKKA July 2026 医院流程：可溶性胰岛素 10 单位与葡萄糖 25 g 一同静脉输注，用时 15--30 分钟；K 6.0--6.4 时可根据情况考虑同一方案。独立的附录 4b 描述的是专门使用 50 mL 50% 葡萄糖、经大静脉 5--15 分钟注射；不要把该注射时间推广到所有葡萄糖制剂，也不要在不说明的情况下改变给药方式。本模块默认采用医院输注流程，并核实本地配制和静脉通路。写明可用葡萄糖的浓度和容量：50 mL 的 50%、125 mL 的 20% 或 250 mL 的 10%，各含 25 g。若治疗前血糖低于 7 mmol/L，UKKA 建议在初始方案后以 50 mL/h 输注 10% 葡萄糖，持续 5 小时。在胰岛素-葡萄糖治疗前及治疗后 30、60、90、120、180、240、300 和 360 分钟检测血糖；临床风险需要时延长监测。在发现或治疗后至少 1、2、4、6 和 24 小时检测血钾，以发现反跳。"
     },
     {
      "source": "dcb7961b",
      "text": "中度或重度高钾血症时加用雾化沙丁胺醇 10--20 mg，但绝不可单用。有指征时以透析清除钾；急性严重高钾血症可考虑环硅酸锆钠，并按经核实的本地路径使用现行钾结合剂。结合剂不能替代即时心肌保护、转移治疗或有指征的透析。不常规使用聚苯乙烯磺酸钙；除非另有酸碱指征，碳酸氢盐不属常规治疗。"
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. 血液透析患者血钾 ≥ 6.5 mmol/L 时安排紧急透析。如心电图出现毒性改变，即使能立即透析也应静脉给予钙剂（IV）。若透析延迟，应立即开始药物降钾治疗。对起始即危及生命或初始治疗无效的高钾血症，应由肾内科或重症医学科紧急决定是否进行肾脏替代治疗、时机和方式。"
     },
     {
      "source": "6ecbed08",
@@ -103,12 +115,16 @@
      "text": "En cas de toxicité ECG hyperkaliémique en dehors de l'arrêt cardiaque, administrer du gluconate de calcium 10% 30 mL IV en 10 minutes ; en arrêt cardiaque/péri-arrêt, administrer du chlorure de calcium 10% 10 mL IV en 5 minutes. Réévaluer l'ECG et répéter le calcium selon la réponse/le protocole. Le calcium stabilise le myocarde mais ne fait pas baisser le potassium. UKKA juillet 2026 conserve ces doses/conditions mais rétrograde la recommandation sur la dose de calcium à 2C ; ne pas présenter ses preuves comme de certitude élevée."
     },
     {
-     "source": "7e011728",
-     "text": "En cas d'hyperkaliémie grave (K d'au moins 6.5 mmol/L), utiliser l'algorithme hospitalier UKKA juillet 2026 : insuline rapide 10 unités IV plus glucose 25 g en perfusion sur 15--30 minutes ; envisager le même schéma pour K 6.0--6.4 selon le contexte. L'annexe 4b distincte décrit une injection en 5--15 minutes dans une grosse veine spécifiquement avec 50 mL de glucose 50% ; ne pas généraliser ce délai d'injection à toutes les formulations de glucose ni changer en silence de mode d'administration. Utiliser l'algorithme de perfusion hospitalier comme schéma par défaut de ce module et vérifier la préparation/l'accès locaux. Indiquer la concentration et le volume de glucose disponibles : 50 mL à 50%, 125 mL à 20% ou 250 mL à 10% apportent chacun 25 g. Si la glycémie avant traitement est inférieure à 7 mmol/L, UKKA recommande du glucose 10% à 50 mL/h pendant 5 heures après le schéma initial. Contrôler la glycémie au départ puis 30, 60, 90, 120, 180, 240, 300 et 360 minutes après l'insuline-glucose ; surveiller plus longtemps si le risque clinique l'exige. Contrôler le potassium au moins à 1, 2, 4, 6 et 24 heures après l'identification/le traitement pour détecter un rebond."
+     "source": "2daa7b47",
+     "text": "En cas d'hyperkaliémie grave (K d'au moins 6.5 mmol/L), utiliser l'algorithme hospitalier UKKA juillet 2026 : insuline soluble 10 unités et glucose 25 g en perfusion IV conjointe sur 15--30 minutes ; envisager le même schéma pour K 6.0--6.4 selon le contexte. L'annexe 4b distincte décrit une injection en 5--15 minutes dans une grosse veine spécifiquement avec 50 mL de glucose 50% ; ne pas généraliser ce délai d'injection à toutes les formulations de glucose ni changer en silence de mode d'administration. Utiliser l'algorithme de perfusion hospitalier comme schéma par défaut de ce module et vérifier la préparation/l'accès locaux. Indiquer la concentration et le volume de glucose disponibles : 50 mL à 50%, 125 mL à 20% ou 250 mL à 10% apportent chacun 25 g. Si la glycémie avant traitement est inférieure à 7 mmol/L, UKKA recommande du glucose 10% à 50 mL/h pendant 5 heures après le schéma initial. Contrôler la glycémie au départ puis 30, 60, 90, 120, 180, 240, 300 et 360 minutes après l'insuline-glucose ; surveiller plus longtemps si le risque clinique l'exige. Contrôler le potassium au moins à 1, 2, 4, 6 et 24 heures après l'identification/le traitement pour détecter un rebond."
     },
     {
      "source": "dcb7961b",
      "text": "Ajouter du salbutamol nébulisé 10--20 mg en cas d'hyperkaliémie modérée/grave, mais ne jamais l'utiliser en monothérapie. Éliminer le potassium par dialyse si indiquée ; envisager le cyclosilicate de zirconium sodique pour l'hyperkaliémie aiguë grave et un chélateur du potassium actuel selon le circuit local vérifié. Les chélateurs ne remplacent pas la cardioprotection immédiate, le traitement de transfert ni la dialyse indiquée. Ne pas utiliser en routine le Calcium Resonium ; le bicarbonate n'est pas systématique sauf indication acido-basique distincte."
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. Chez les patients hémodialysés avec potassium sérique ≥ 6.5 mmol/L, organiser une dialyse urgente. Administrer du calcium IV en cas de toxicité à l’ECG même si la dialyse est immédiate. Si elle tarde, instaurer sans attendre le traitement médical hypokaliémiant. En cas d’hyperkaliémie menaçant le pronostic vital dès le début ou réfractaire au traitement initial, solliciter en urgence la néphrologie ou la réanimation pour décider de l’indication, du moment et du type de suppléance rénale."
     },
     {
      "source": "6ecbed08",
@@ -131,12 +147,16 @@
      "text": "Bei hyperkaliämischer EKG-Toxizität außerhalb eines Kreislaufstillstands Calciumgluconat 10% 30 mL IV über 10 Minuten geben; im Kreislaufstillstand/Peri-Arrest Calciumchlorid 10% 10 mL IV über 5 Minuten geben. EKG neu beurteilen und Calcium nach Ansprechen/Protokoll wiederholen. Calcium stabilisiert das Myokard, senkt das Kalium aber nicht. UKKA Juli 2026 behält diese Dosen/Vorgaben bei, stuft die Empfehlung zur Calciumdosis jedoch auf 2C herab; die Evidenz nicht als hochgradig sicher darstellen."
     },
     {
-     "source": "7e011728",
-     "text": "Bei schwerer Hyperkaliämie (K mindestens 6.5 mmol/L) den UKKA-Klinikalgorithmus Juli 2026 anwenden: Altinsulin 10 Einheiten IV plus Glucose 25 g als Infusion über 15--30 Minuten; dasselbe Schema bei K 6.0--6.4 je nach Kontext erwägen. Der gesonderte Anhang 4b beschreibt eine Injektion über 5--15 Minuten in eine große Vene speziell mit 50 mL Glucose 50%; diesen Injektionszeitraum nicht auf alle Glucosezubereitungen verallgemeinern und die Applikationsart nicht stillschweigend wechseln. Den Klinik-Infusionsalgorithmus als Standard dieses Moduls verwenden und die lokale Zubereitung/den Zugang prüfen. Verfügbare Glucosekonzentration und -menge angeben: 50 mL zu 50%, 125 mL zu 20% oder 250 mL zu 10% liefern jeweils 25 g. Liegt die Glucose vor Behandlung unter 7 mmol/L, empfiehlt UKKA nach dem Initialschema Glucose 10% mit 50 mL/h für 5 Stunden. Glucose zu Beginn sowie 30, 60, 90, 120, 180, 240, 300 und 360 Minuten nach Insulin-Glucose kontrollieren; bei entsprechendem klinischem Risiko länger überwachen. Kalium mindestens 1, 2, 4, 6 und 24 Stunden nach Feststellung/Behandlung kontrollieren, um einen Rebound zu erkennen."
+     "source": "2daa7b47",
+     "text": "Bei schwerer Hyperkaliämie (K mindestens 6.5 mmol/L) den UKKA-Klinikalgorithmus Juli 2026 anwenden: 10 Einheiten lösliches Insulin in 25 g Glucose als gemeinsame IV-Infusion über 15--30 Minuten; dasselbe Schema bei K 6.0--6.4 je nach Kontext erwägen. Der gesonderte Anhang 4b beschreibt eine Injektion über 5--15 Minuten in eine große Vene speziell mit 50 mL Glucose 50%; diesen Injektionszeitraum nicht auf alle Glucosezubereitungen verallgemeinern und die Applikationsart nicht stillschweigend wechseln. Den Klinik-Infusionsalgorithmus als Standard dieses Moduls verwenden und die lokale Zubereitung/den Zugang prüfen. Verfügbare Glucosekonzentration und -menge angeben: 50 mL zu 50%, 125 mL zu 20% oder 250 mL zu 10% liefern jeweils 25 g. Liegt die Glucose vor Behandlung unter 7 mmol/L, empfiehlt UKKA nach dem Initialschema Glucose 10% mit 50 mL/h für 5 Stunden. Glucose zu Beginn sowie 30, 60, 90, 120, 180, 240, 300 und 360 Minuten nach Insulin-Glucose kontrollieren; bei entsprechendem klinischem Risiko länger überwachen. Kalium mindestens 1, 2, 4, 6 und 24 Stunden nach Feststellung/Behandlung kontrollieren, um einen Rebound zu erkennen."
     },
     {
      "source": "dcb7961b",
      "text": "Bei mittelschwerer/schwerer Hyperkaliämie vernebeltes Salbutamol 10--20 mg ergänzen, aber nie als Monotherapie einsetzen. Kalium bei Indikation per Dialyse entfernen; bei akuter schwerer Hyperkaliämie Natrium-Zirkonium-Cyclosilicat und einen aktuellen Kaliumbinder gemäß dem geprüften lokalen Pfad erwägen. Binder ersetzen weder sofortige Kardioprotektion noch Verschiebungstherapie noch eine indizierte Dialyse. Calcium Resonium nicht routinemäßig verwenden; Bicarbonat ist nicht routinemäßig, außer bei eigenständiger Säure-Basen-Indikation."
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. Bei Hämodialyse und Serumkalium ≥ 6.5 mmol/L dringende Dialyse veranlassen. Bei toxischen EKG-Veränderungen auch bei sofortiger Dialyse Kalzium IV geben. Bei Verzögerung unverzüglich medikamentös Kalium senken. Bei initial lebensbedrohlicher oder auf die Ersttherapie nicht ansprechender Hyperkaliämie muss die Nephrologie oder Intensivmedizin dringend über Indikation, Zeitpunkt und Art der Nierenersatztherapie entscheiden."
     },
     {
      "source": "6ecbed08",
@@ -159,12 +179,16 @@
      "text": "In caso di tossicità ECG da iperkaliemia al di fuori dell'arresto cardiaco, somministrare calcio gluconato 10% 30 mL EV in 10 minuti; in arresto cardiaco/peri-arresto, somministrare calcio cloruro 10% 10 mL EV in 5 minuti. Rivalutare l'ECG e ripetere il calcio in base alla risposta/al protocollo. Il calcio stabilizza il miocardio ma non abbassa il potassio. UKKA luglio 2026 mantiene queste dosi/impostazioni ma declassa la raccomandazione sulla dose di calcio a 2C; non presentarne le prove come di alta certezza."
     },
     {
-     "source": "7e011728",
-     "text": "In caso di iperkaliemia grave (K almeno 6.5 mmol/L), usare l'algoritmo ospedaliero UKKA luglio 2026: insulina regolare 10 unità EV più glucosio 25 g in infusione in 15--30 minuti; considerare lo stesso schema per K 6.0--6.4 in base al contesto. L'Appendice 4b, separata, descrive un'iniezione in 5--15 minuti in una vena di grosso calibro specificamente con 50 mL di glucosio 50%; non generalizzare questo tempo di iniezione a tutte le formulazioni di glucosio né cambiare in silenzio la modalità di somministrazione. Usare l'algoritmo di infusione ospedaliero come impostazione predefinita di questo modulo e verificare preparazione/accesso locali. Indicare concentrazione e volume di glucosio disponibili: 50 mL al 50%, 125 mL al 20% o 250 mL al 10% forniscono ciascuno 25 g. Se la glicemia prima del trattamento è inferiore a 7 mmol/L, UKKA raccomanda glucosio 10% a 50 mL/h per 5 ore dopo lo schema iniziale. Controllare la glicemia al basale e a 30, 60, 90, 120, 180, 240, 300 e 360 minuti dopo insulina-glucosio; monitorare più a lungo se il rischio clinico lo richiede. Controllare il potassio almeno a 1, 2, 4, 6 e 24 ore dopo l'identificazione/il trattamento per rilevare un rebound."
+     "source": "2daa7b47",
+     "text": "In caso di iperkaliemia grave (K almeno 6.5 mmol/L), usare l'algoritmo ospedaliero UKKA luglio 2026: 10 unità di insulina solubile in 25 g di glucosio in un’unica infusione EV di 15--30 minuti; considerare lo stesso schema per K 6.0--6.4 in base al contesto. L'Appendice 4b, separata, descrive un'iniezione in 5--15 minuti in una vena di grosso calibro specificamente con 50 mL di glucosio 50%; non generalizzare questo tempo di iniezione a tutte le formulazioni di glucosio né cambiare in silenzio la modalità di somministrazione. Usare l'algoritmo di infusione ospedaliero come impostazione predefinita di questo modulo e verificare preparazione/accesso locali. Indicare concentrazione e volume di glucosio disponibili: 50 mL al 50%, 125 mL al 20% o 250 mL al 10% forniscono ciascuno 25 g. Se la glicemia prima del trattamento è inferiore a 7 mmol/L, UKKA raccomanda glucosio 10% a 50 mL/h per 5 ore dopo lo schema iniziale. Controllare la glicemia al basale e a 30, 60, 90, 120, 180, 240, 300 e 360 minuti dopo insulina-glucosio; monitorare più a lungo se il rischio clinico lo richiede. Controllare il potassio almeno a 1, 2, 4, 6 e 24 ore dopo l'identificazione/il trattamento per rilevare un rebound."
     },
     {
      "source": "dcb7961b",
      "text": "Aggiungere salbutamolo nebulizzato 10--20 mg nell'iperkaliemia moderata/grave, ma non usarlo mai in monoterapia. Rimuovere il potassio con la dialisi quando indicata; considerare il sodio zirconio ciclosilicato per l'iperkaliemia acuta grave e un chelante del potassio attuale secondo il percorso locale verificato. I chelanti non sostituiscono la cardioprotezione immediata, la terapia di spostamento né la dialisi indicata. Non usare di routine il Calcium Resonium; il bicarbonato non è di routine salvo una distinta indicazione acido-base."
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. Nei pazienti in emodialisi con potassio sierico ≥ 6.5 mmol/L predisporre dialisi urgente. In caso di tossicità all’ECG somministrare calcio IV anche se la dialisi è immediata. Se ritarda iniziare subito la terapia medica per abbassare il potassio. Per iperkaliemia inizialmente pericolosa per la vita o refrattaria alla terapia iniziale, nefrologia o terapia intensiva devono decidere urgentemente necessità, tempi e modalità della terapia renale sostitutiva."
     },
     {
      "source": "6ecbed08",
@@ -187,12 +211,16 @@
      "text": "При ЭКГ-токсичности гиперкалиемии вне остановки сердца ввести кальция глюконат 10% 30 mL в/в за 10 минут; при остановке сердца/периарестном состоянии ввести кальция хлорид 10% 10 mL в/в за 5 минут. Повторно оценить ЭКГ и повторить кальций по ответу/протоколу. Кальций стабилизирует миокард, но не снижает калий. UKKA июль 2026 сохраняет эти дозы/условия, но понижает рекомендацию по дозе кальция до 2C; не представлять её доказательства как высокодостоверные."
     },
     {
-     "source": "7e011728",
-     "text": "При тяжёлой гиперкалиемии (K не менее 6.5 mmol/L) использовать больничный алгоритм UKKA июль 2026: растворимый инсулин 10 единиц в/в плюс глюкоза 25 g инфузией за 15--30 минут; рассмотреть ту же схему при K 6.0--6.4 в зависимости от контекста. Отдельное Приложение 4b описывает введение за 5--15 минут в крупную вену именно 50 mL глюкозы 50%; не распространять это время введения на все формы глюкозы и не менять способ введения без явного указания. Использовать больничный инфузионный алгоритм как схему по умолчанию этого модуля и проверить местное приготовление/доступ. Указать доступную концентрацию и объём глюкозы: 50 mL 50%, 125 mL 20% или 250 mL 10% содержат по 25 g. Если глюкоза до лечения ниже 7 mmol/L, UKKA рекомендует глюкозу 10% со скоростью 50 mL/h в течение 5 часов после начальной схемы. Контролировать глюкозу исходно и через 30, 60, 90, 120, 180, 240, 300 и 360 минут после инсулина-глюкозы; при клиническом риске наблюдать дольше. Контролировать калий как минимум через 1, 2, 4, 6 и 24 часа после выявления/лечения для выявления рикошета."
+     "source": "2daa7b47",
+     "text": "При тяжёлой гиперкалиемии (K не менее 6.5 mmol/L) использовать больничный алгоритм UKKA июль 2026: 10 единиц растворимого инсулина в 25 g глюкозы в виде единой в/в инфузии за 15--30 минут; рассмотреть ту же схему при K 6.0--6.4 в зависимости от контекста. Отдельное Приложение 4b описывает введение за 5--15 минут в крупную вену именно 50 mL глюкозы 50%; не распространять это время введения на все формы глюкозы и не менять способ введения без явного указания. Использовать больничный инфузионный алгоритм как схему по умолчанию этого модуля и проверить местное приготовление/доступ. Указать доступную концентрацию и объём глюкозы: 50 mL 50%, 125 mL 20% или 250 mL 10% содержат по 25 g. Если глюкоза до лечения ниже 7 mmol/L, UKKA рекомендует глюкозу 10% со скоростью 50 mL/h в течение 5 часов после начальной схемы. Контролировать глюкозу исходно и через 30, 60, 90, 120, 180, 240, 300 и 360 минут после инсулина-глюкозы; при клиническом риске наблюдать дольше. Контролировать калий как минимум через 1, 2, 4, 6 и 24 часа после выявления/лечения для выявления рикошета."
     },
     {
      "source": "dcb7961b",
      "text": "При умеренной/тяжёлой гиперкалиемии добавить небулизированный сальбутамол 10--20 mg, но никогда не использовать его в монотерапии. Удалять калий диализом при наличии показаний; рассмотреть натрия циркония циклосиликат при острой тяжёлой гиперкалиемии и современный связывающий калий препарат согласно проверенному местному маршруту. Связывающие препараты не заменяют немедленную кардиопротекцию, перераспределяющую терапию или показанный диализ. Не применять рутинно Calcium Resonium; бикарбонат не является рутинным, если нет отдельного кислотно-основного показания."
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. У пациентов на гемодиализе с калием сыворотки ≥ 6.5 mmol/L организовать срочный диализ. При токсических изменениях ЭКГ ввести кальций внутривенно (IV) даже при немедленной доступности диализа. При задержке сразу начать медикаментозное снижение калия. При исходно угрожающей жизни или устойчивой к начальному лечению гиперкалиемии нефролог или реаниматолог должен срочно определить необходимость, сроки и метод заместительной почечной терапии."
     },
     {
      "source": "6ecbed08",
@@ -215,12 +243,16 @@
      "text": "Kardiyak arrest dışında hiperkalemik EKG toksisitesinde 10% kalsiyum glukonat 30 mL IV'yi 10 dakikada verin; kardiyak arrest/arrest öncesi durumda 10% kalsiyum klorür 10 mL IV'yi 5 dakikada verin. EKG'yi yeniden değerlendirin ve kalsiyumu yanıta/protokole göre tekrarlayın. Kalsiyum miyokardı stabilize eder ancak potasyumu düşürmez. UKKA Temmuz 2026 bu dozları/ayarları korur ancak kalsiyum dozu önerisini 2C'ye düşürür; kanıtını yüksek kesinlikte gibi sunmayın."
     },
     {
-     "source": "7e011728",
-     "text": "Ağır hiperkalemide (K en az 6.5 mmol/L) UKKA Temmuz 2026 hastane algoritmasını kullanın: çözünür insülin 10 ünite IV artı glukoz 25 g, 15--30 dakikada infüzyonla; K 6.0--6.4 için bağlama göre aynı rejimi düşünün. Ayrı Ek 4b, özellikle 50 mL glukoz 50% ile büyük bir vene 5--15 dakikalık enjeksiyonu tanımlar; bu enjeksiyon süresini tüm glukoz formülasyonlarına genellemeyin veya uygulama yöntemini sessizce değiştirmeyin. Bu modülün varsayılanı olarak hastane infüzyon algoritmasını kullanın ve yerel hazırlamayı/erişimi doğrulayın. Mevcut glukoz konsantrasyonunu ve hacmini belirtin: 50% 50 mL, 20% 125 mL veya 10% 250 mL her biri 25 g sağlar. Tedavi öncesi glukoz 7 mmol/L altındaysa UKKA, başlangıç rejiminden sonra 5 saat boyunca 50 mL/h hızında glukoz 10% önerir. Glukozu başlangıçta ve insülin-glukozdan sonra 30, 60, 90, 120, 180, 240, 300 ve 360 dakikalarda kontrol edin; klinik risk gerektirdiğinde daha uzun izleyin. Rebound'u saptamak için potasyumu tanı/tedaviden sonra en az 1, 2, 4, 6 ve 24 saatte kontrol edin."
+     "source": "2daa7b47",
+     "text": "Ağır hiperkalemide (K en az 6.5 mmol/L) UKKA Temmuz 2026 hastane algoritmasını kullanın: 10 ünite çözünür insülini 25 g glukoz içinde tek bir IV infüzyonla 15--30 dakikada verin; K 6.0--6.4 için bağlama göre aynı rejimi düşünün. Ayrı Ek 4b, özellikle 50 mL glukoz 50% ile büyük bir vene 5--15 dakikalık enjeksiyonu tanımlar; bu enjeksiyon süresini tüm glukoz formülasyonlarına genellemeyin veya uygulama yöntemini sessizce değiştirmeyin. Bu modülün varsayılanı olarak hastane infüzyon algoritmasını kullanın ve yerel hazırlamayı/erişimi doğrulayın. Mevcut glukoz konsantrasyonunu ve hacmini belirtin: 50% 50 mL, 20% 125 mL veya 10% 250 mL her biri 25 g sağlar. Tedavi öncesi glukoz 7 mmol/L altındaysa UKKA, başlangıç rejiminden sonra 5 saat boyunca 50 mL/h hızında glukoz 10% önerir. Glukozu başlangıçta ve insülin-glukozdan sonra 30, 60, 90, 120, 180, 240, 300 ve 360 dakikalarda kontrol edin; klinik risk gerektirdiğinde daha uzun izleyin. Rebound'u saptamak için potasyumu tanı/tedaviden sonra en az 1, 2, 4, 6 ve 24 saatte kontrol edin."
     },
     {
      "source": "dcb7961b",
      "text": "Orta/ağır hiperkalemide nebülize salbutamol 10--20 mg ekleyin, ancak asla monoterapi olarak kullanmayın. Endikasyon varsa potasyumu diyalizle uzaklaştırın; akut ağır hiperkalemide sodyum zirkonyum siklosilikatı ve doğrulanmış yerel yola göre güncel bir potasyum bağlayıcıyı düşünün. Bağlayıcılar acil kardiyoproteksiyonun, hücre içine kaydırma tedavisinin veya endike diyalizin yerini tutmaz. Calcium Resonium'u rutin olarak kullanmayın; ayrı bir asit-baz endikasyonu yoksa bikarbonat rutin değildir."
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. Hemodiyaliz hastasında serum potasyumu ≥ 6.5 mmol/L ise acil diyaliz düzenleyin. EKG’de toksik değişiklik varsa diyaliz hemen yapılabilse bile IV kalsiyum verin. Diyaliz gecikirse potasyum düşürücü ilaç tedavisine hemen başlayın. Baştan hayatı tehdit eden veya ilk tedaviye dirençli hiperkalemide nefroloji veya yoğun bakım ekibi böbrek replasman tedavisinin gerekliliği, zamanı ve yöntemine acilen karar vermelidir."
     },
     {
      "source": "6ecbed08",
@@ -243,12 +275,16 @@
      "text": "Untuk toksisitas EKG akibat hiperkalemia di luar henti jantung, berikan kalsium glukonat 10% 30 mL IV selama 10 menit; pada henti jantung/peri-henti, berikan kalsium klorida 10% 10 mL IV selama 5 menit. Nilai ulang EKG dan ulangi kalsium sesuai respons/protokol. Kalsium menstabilkan miokardium tetapi tidak menurunkan kalium. UKKA Juli 2026 mempertahankan dosis/pengaturan ini tetapi menurunkan rekomendasi dosis kalsium menjadi 2C; jangan sajikan buktinya sebagai berkepastian tinggi."
     },
     {
-     "source": "7e011728",
-     "text": "Untuk hiperkalemia berat (K setidaknya 6.5 mmol/L), gunakan algoritma rumah sakit UKKA Juli 2026: insulin larut 10 unit IV ditambah glukosa 25 g melalui infus selama 15--30 menit; pertimbangkan regimen yang sama untuk K 6.0--6.4 sesuai konteks. Lampiran 4b yang terpisah menjelaskan injeksi 5--15 menit melalui vena besar khusus dengan 50 mL glukosa 50%; jangan menggeneralisasi waktu injeksi itu ke semua formulasi glukosa atau mengganti cara pemberian secara diam-diam. Gunakan algoritma infus rumah sakit sebagai baku modul ini dan verifikasi penyiapan/akses lokal. Sebutkan konsentrasi dan volume glukosa yang tersedia: 50 mL 50%, 125 mL 20%, atau 250 mL 10% masing-masing memberikan 25 g. Jika glukosa sebelum terapi di bawah 7 mmol/L, UKKA merekomendasikan glukosa 10% 50 mL/h selama 5 jam setelah regimen awal. Periksa glukosa pada awal dan 30, 60, 90, 120, 180, 240, 300 dan 360 menit setelah insulin-glukosa; pantau lebih lama bila risiko klinis memerlukannya. Periksa kalium setidaknya pada 1, 2, 4, 6 dan 24 jam setelah identifikasi/terapi untuk mendeteksi rebound."
+     "source": "2daa7b47",
+     "text": "Untuk hiperkalemia berat (K setidaknya 6.5 mmol/L), gunakan algoritma rumah sakit UKKA Juli 2026: 10 unit insulin larut dalam 25 g glukosa melalui satu infus IV selama 15--30 menit; pertimbangkan regimen yang sama untuk K 6.0--6.4 sesuai konteks. Lampiran 4b yang terpisah menjelaskan injeksi 5--15 menit melalui vena besar khusus dengan 50 mL glukosa 50%; jangan menggeneralisasi waktu injeksi itu ke semua formulasi glukosa atau mengganti cara pemberian secara diam-diam. Gunakan algoritma infus rumah sakit sebagai baku modul ini dan verifikasi penyiapan/akses lokal. Sebutkan konsentrasi dan volume glukosa yang tersedia: 50 mL 50%, 125 mL 20%, atau 250 mL 10% masing-masing memberikan 25 g. Jika glukosa sebelum terapi di bawah 7 mmol/L, UKKA merekomendasikan glukosa 10% 50 mL/h selama 5 jam setelah regimen awal. Periksa glukosa pada awal dan 30, 60, 90, 120, 180, 240, 300 dan 360 menit setelah insulin-glukosa; pantau lebih lama bila risiko klinis memerlukannya. Periksa kalium setidaknya pada 1, 2, 4, 6 dan 24 jam setelah identifikasi/terapi untuk mendeteksi rebound."
     },
     {
      "source": "dcb7961b",
      "text": "Tambahkan salbutamol nebulisasi 10--20 mg untuk hiperkalemia sedang/berat, tetapi jangan pernah digunakan sebagai monoterapi. Keluarkan kalium dengan dialisis bila ada indikasi; pertimbangkan natrium zirkonium siklosilikat untuk hiperkalemia akut berat dan pengikat kalium terkini sesuai jalur lokal yang terverifikasi. Pengikat tidak menggantikan kardioproteksi segera, terapi pergeseran, atau dialisis yang diindikasikan. Jangan rutin menggunakan Calcium Resonium; bikarbonat tidak rutin kecuali ada indikasi asam-basa tersendiri."
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. Pada pasien hemodialisis dengan kalium serum ≥ 6.5 mmol/L, siapkan dialisis segera. Bila ada perubahan EKG toksik, berikan kalsium IV meski dialisis langsung tersedia. Jika dialisis tertunda, segera mulai terapi medis penurun kalium. Pada hiperkalemia yang sejak awal mengancam nyawa atau refrakter terhadap terapi awal, tim nefrologi atau perawatan intensif harus segera memutuskan kebutuhan, waktu dan metode terapi pengganti ginjal."
     },
     {
      "source": "6ecbed08",
@@ -271,12 +307,16 @@
      "text": "心停止以外の高カリウム血症による心電図毒性には、10% グルコン酸カルシウム 30 mL を 10 分かけて静注する。心停止/心停止前の状態では、10% 塩化カルシウム 10 mL を 5 分かけて静注する。心電図を再評価し、反応/プロトコルに応じてカルシウムを反復する。カルシウムは心筋を安定化させるが、カリウムを低下させない。UKKA 2026 年七月版はこれらの用量/状況を維持しているが、カルシウム用量の推奨度を 2C に引き下げている。そのエビデンスを高い確実性があるかのように示さないこと。"
     },
     {
-     "source": "7e011728",
-     "text": "重度の高カリウム血症（K 6.5 mmol/L 以上）には、UKKA 2026 年七月版の院内アルゴリズムを用いる：速効型インスリン 10 単位静注にブドウ糖 25 g を 15--30 分かけて点滴で併用する。K 6.0--6.4 では状況に応じて同じレジメンを検討する。別の付録 4b は、50% ブドウ糖 50 mL に限定した太い静脈からの 5--15 分の注射を記載している。この注射時間をすべてのブドウ糖製剤に一般化したり、投与方法を黙って置き換えたりしないこと。本モジュールの既定として院内点滴アルゴリズムを用い、施設の調製方法/投与経路を確認する。利用可能なブドウ糖の濃度と容量を明記する：50% 50 mL、20% 125 mL、10% 250 mL はいずれも 25 g に相当する。治療前の血糖が 7 mmol/L 未満の場合、UKKA は初回レジメンの後に 10% ブドウ糖を 50 mL/h で 5 時間投与することを推奨している。インスリン-ブドウ糖投与前と投与後 30、60、90、120、180、240、300、360 分に血糖を測定し、臨床的リスクに応じてより長く観察する。リバウンドを検出するため、判明/治療後少なくとも 1、2、4、6、24 時間にカリウムを測定する。"
+     "source": "2daa7b47",
+     "text": "重度の高カリウム血症（K 6.5 mmol/L 以上）には、UKKA 2026 年七月版の院内アルゴリズムを用いる：可溶性インスリン 10 単位をブドウ糖 25 g に混合し、15--30 分かけて一緒に点滴静注する。K 6.0--6.4 では状況に応じて同じレジメンを検討する。別の付録 4b は、50% ブドウ糖 50 mL に限定した太い静脈からの 5--15 分の注射を記載している。この注射時間をすべてのブドウ糖製剤に一般化したり、投与方法を黙って置き換えたりしないこと。本モジュールの既定として院内点滴アルゴリズムを用い、施設の調製方法/投与経路を確認する。利用可能なブドウ糖の濃度と容量を明記する：50% 50 mL、20% 125 mL、10% 250 mL はいずれも 25 g に相当する。治療前の血糖が 7 mmol/L 未満の場合、UKKA は初回レジメンの後に 10% ブドウ糖を 50 mL/h で 5 時間投与することを推奨している。インスリン-ブドウ糖投与前と投与後 30、60、90、120、180、240、300、360 分に血糖を測定し、臨床的リスクに応じてより長く観察する。リバウンドを検出するため、判明/治療後少なくとも 1、2、4、6、24 時間にカリウムを測定する。"
     },
     {
      "source": "dcb7961b",
      "text": "中等度/重度の高カリウム血症ではネブライザーによるサルブタモール 10--20 mg を追加するが、決して単独療法として用いない。適応があれば透析でカリウムを除去する。急性の重度高カリウム血症ではジルコニウムシクロケイ酸ナトリウムを、また確認済みの施設の経路に従って最新のカリウム吸着薬を検討する。吸着薬は、即時の心筋保護、細胞内移行療法、適応のある透析の代わりにはならない。Calcium Resonium を常用しないこと。別個の酸塩基上の適応がない限り、重炭酸塩は常用しない。"
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. 血液透析患者で血清カリウム ≥ 6.5 mmol/L の場合は緊急透析を手配する。心電図に毒性所見があれば、直ちに透析可能でもカルシウムを静注（IV）する。透析が遅れる場合は直ちに薬物によるカリウム低下療法を開始する。発症時から生命を脅かす、または初期治療に抵抗性の高カリウム血症では、腎臓科または集中治療科が腎代替療法の要否、時期、方法を緊急に判断する。"
     },
     {
      "source": "6ecbed08",
@@ -299,12 +339,16 @@
      "text": "심정지가 아닌 고칼륨혈증의 심전도 독성에는 10% 글루콘산칼슘 30 mL를 10 분에 걸쳐 정맥 투여하고, 심정지/심정지 임박 상태에서는 10% 염화칼슘 10 mL를 5 분에 걸쳐 정맥 투여한다. 심전도를 재평가하고 반응/프로토콜에 따라 칼슘을 반복한다. 칼슘은 심근을 안정화하지만 칼륨을 낮추지는 않는다. UKKA 2026년 칠월판은 이 용량/상황을 유지하지만 칼슘 용량 권고 등급을 2C로 낮추었으므로, 그 근거를 높은 확실성인 것처럼 제시하지 않는다."
     },
     {
-     "source": "7e011728",
-     "text": "중증 고칼륨혈증(K 6.5 mmol/L 이상)에는 UKKA 2026년 칠월판 병원 알고리즘을 사용한다: 속효성 인슐린 10 단위 정맥 투여와 포도당 25 g을 15--30 분에 걸쳐 주입한다. K 6.0--6.4에서는 상황에 따라 같은 요법을 고려한다. 별도의 부록 4b는 50% 포도당 50 mL에 한정하여 큰 정맥으로 5--15 분간 주사하는 방법을 기술한다. 이 주사 시간을 모든 포도당 제형에 일반화하거나 투여 방법을 임의로 바꾸지 않는다. 이 모듈의 기본값으로 병원 주입 알고리즘을 사용하고 기관의 조제/투여 경로를 확인한다. 사용 가능한 포도당 농도와 용량을 명시한다: 50% 50 mL, 20% 125 mL 또는 10% 250 mL는 각각 25 g에 해당한다. 치료 전 혈당이 7 mmol/L 미만이면 UKKA는 초기 요법 후 10% 포도당을 50 mL/h로 5 시간 투여할 것을 권고한다. 인슐린-포도당 투여 전과 투여 후 30, 60, 90, 120, 180, 240, 300, 360 분에 혈당을 확인하고, 임상적 위험이 있으면 더 오래 관찰한다. 반동을 발견하기 위해 확인/치료 후 최소 1, 2, 4, 6, 24 시간에 칼륨을 확인한다."
+     "source": "2daa7b47",
+     "text": "중증 고칼륨혈증(K 6.5 mmol/L 이상)에는 UKKA 2026년 칠월판 병원 알고리즘을 사용한다: 수용성 인슐린 10 단위를 포도당 25 g에 섞어 15--30 분에 걸쳐 함께 정맥 주입한다. K 6.0--6.4에서는 상황에 따라 같은 요법을 고려한다. 별도의 부록 4b는 50% 포도당 50 mL에 한정하여 큰 정맥으로 5--15 분간 주사하는 방법을 기술한다. 이 주사 시간을 모든 포도당 제형에 일반화하거나 투여 방법을 임의로 바꾸지 않는다. 이 모듈의 기본값으로 병원 주입 알고리즘을 사용하고 기관의 조제/투여 경로를 확인한다. 사용 가능한 포도당 농도와 용량을 명시한다: 50% 50 mL, 20% 125 mL 또는 10% 250 mL는 각각 25 g에 해당한다. 치료 전 혈당이 7 mmol/L 미만이면 UKKA는 초기 요법 후 10% 포도당을 50 mL/h로 5 시간 투여할 것을 권고한다. 인슐린-포도당 투여 전과 투여 후 30, 60, 90, 120, 180, 240, 300, 360 분에 혈당을 확인하고, 임상적 위험이 있으면 더 오래 관찰한다. 반동을 발견하기 위해 확인/치료 후 최소 1, 2, 4, 6, 24 시간에 칼륨을 확인한다."
     },
     {
      "source": "dcb7961b",
      "text": "중등도/중증 고칼륨혈증에는 분무 살부타몰 10--20 mg을 추가하되, 절대 단독 요법으로 사용하지 않는다. 적응증이 있으면 투석으로 칼륨을 제거한다. 급성 중증 고칼륨혈증에는 지르코늄 사이클로규산 나트륨을, 그리고 검증된 기관 경로에 따라 최신 칼륨 결합제를 고려한다. 결합제는 즉각적인 심장 보호, 세포 내 이동 치료 또는 적응증이 있는 투석을 대체하지 않는다. Calcium Resonium을 일상적으로 사용하지 않는다. 별도의 산염기 적응증이 없으면 중탄산염은 일상적으로 사용하지 않는다."
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. 혈액투석 환자의 혈청 칼륨이 ≥ 6.5 mmol/L 이면 응급 투석을 준비한다. 심전도상 독성 변화가 있으면 즉시 투석이 가능해도 칼슘을 정맥 투여(IV)한다. 투석이 지연되면 즉시 칼륨을 낮추는 약물 치료를 시작한다. 처음부터 생명을 위협하거나 초기 치료에 반응하지 않는 고칼륨혈증에서는 신장내과 또는 중환자의학과가 신대체요법의 필요성, 시기 및 방식을 긴급히 결정한다."
     },
     {
      "source": "6ecbed08",
@@ -327,12 +371,16 @@
      "text": "कार्डियक अरेस्ट के बाहर हाइपरकेलेमिक ईसीजी विषाक्तता में 10% कैल्शियम ग्लूकोनेट 30 mL IV 10 मिनट में दें; कार्डियक अरेस्ट/अरेस्ट-पूर्व स्थिति में 10% कैल्शियम क्लोराइड 10 mL IV 5 मिनट में दें। ईसीजी का पुनर्मूल्यांकन करें और प्रतिक्रिया/प्रोटोकॉल के अनुसार कैल्शियम दोहराएँ। कैल्शियम मायोकार्डियम को स्थिर करता है लेकिन पोटैशियम कम नहीं करता। UKKA जुलाई 2026 इन खुराकों/परिस्थितियों को बनाए रखता है लेकिन कैल्शियम खुराक की सिफारिश को 2C तक घटाता है; इसके साक्ष्य को उच्च निश्चितता वाला न बताएँ।"
     },
     {
-     "source": "7e011728",
-     "text": "गंभीर हाइपरकेलेमिया (K कम से कम 6.5 mmol/L) के लिए UKKA जुलाई 2026 अस्पताल एल्गोरिद्म का उपयोग करें: घुलनशील इंसुलिन 10 यूनिट IV के साथ ग्लूकोज 25 g इन्फ्यूजन द्वारा 15--30 मिनट में; K 6.0--6.4 के लिए संदर्भ के अनुसार वही रेजिमेन विचार करें। अलग परिशिष्ट 4b विशेष रूप से 50 mL ग्लूकोज 50% के साथ बड़ी नस में 5--15 मिनट के इंजेक्शन का वर्णन करता है; इस इंजेक्शन समय को सभी ग्लूकोज फॉर्मूलेशन पर सामान्यीकृत न करें या प्रशासन विधि को चुपचाप न बदलें। इस मॉड्यूल के डिफ़ॉल्ट के रूप में अस्पताल इन्फ्यूजन एल्गोरिद्म का उपयोग करें और स्थानीय तैयारी/पहुँच की पुष्टि करें। उपलब्ध ग्लूकोज सांद्रता और मात्रा बताएँ: 50% 50 mL, 20% 125 mL या 10% 250 mL प्रत्येक 25 g देते हैं। यदि उपचार-पूर्व ग्लूकोज 7 mmol/L से कम है, तो UKKA प्रारंभिक रेजिमेन के बाद 5 घंटे तक 50 mL/h पर ग्लूकोज 10% की सिफारिश करता है। इंसुलिन-ग्लूकोज से पहले और उसके बाद 30, 60, 90, 120, 180, 240, 300 और 360 मिनट पर ग्लूकोज जाँचें; जब नैदानिक जोखिम हो तो अधिक समय तक निगरानी करें। रिबाउंड का पता लगाने के लिए पहचान/उपचार के बाद कम से कम 1, 2, 4, 6 और 24 घंटे पर पोटैशियम जाँचें।"
+     "source": "2daa7b47",
+     "text": "गंभीर हाइपरकेलेमिया (K कम से कम 6.5 mmol/L) के लिए UKKA जुलाई 2026 अस्पताल एल्गोरिद्म का उपयोग करें: घुलनशील इंसुलिन 10 यूनिट को ग्लूकोज 25 g में मिलाकर एक ही IV इन्फ्यूजन में 15--30 मिनट में दें; K 6.0--6.4 के लिए संदर्भ के अनुसार वही रेजिमेन विचार करें। अलग परिशिष्ट 4b विशेष रूप से 50 mL ग्लूकोज 50% के साथ बड़ी नस में 5--15 मिनट के इंजेक्शन का वर्णन करता है; इस इंजेक्शन समय को सभी ग्लूकोज फॉर्मूलेशन पर सामान्यीकृत न करें या प्रशासन विधि को चुपचाप न बदलें। इस मॉड्यूल के डिफ़ॉल्ट के रूप में अस्पताल इन्फ्यूजन एल्गोरिद्म का उपयोग करें और स्थानीय तैयारी/पहुँच की पुष्टि करें। उपलब्ध ग्लूकोज सांद्रता और मात्रा बताएँ: 50% 50 mL, 20% 125 mL या 10% 250 mL प्रत्येक 25 g देते हैं। यदि उपचार-पूर्व ग्लूकोज 7 mmol/L से कम है, तो UKKA प्रारंभिक रेजिमेन के बाद 5 घंटे तक 50 mL/h पर ग्लूकोज 10% की सिफारिश करता है। इंसुलिन-ग्लूकोज से पहले और उसके बाद 30, 60, 90, 120, 180, 240, 300 और 360 मिनट पर ग्लूकोज जाँचें; जब नैदानिक जोखिम हो तो अधिक समय तक निगरानी करें। रिबाउंड का पता लगाने के लिए पहचान/उपचार के बाद कम से कम 1, 2, 4, 6 और 24 घंटे पर पोटैशियम जाँचें।"
     },
     {
      "source": "dcb7961b",
      "text": "मध्यम/गंभीर हाइपरकेलेमिया में नेबुलाइज़्ड सालबुटामोल 10--20 mg जोड़ें, लेकिन इसे कभी भी एकल चिकित्सा के रूप में उपयोग न करें। संकेत होने पर डायलिसिस द्वारा पोटैशियम हटाएँ; तीव्र गंभीर हाइपरकेलेमिया के लिए सोडियम ज़िरकोनियम साइक्लोसिलिकेट और सत्यापित स्थानीय मार्ग के अनुसार आधुनिक पोटैशियम बाइंडर पर विचार करें। बाइंडर तत्काल कार्डियोप्रोटेक्शन, शिफ्टिंग चिकित्सा या संकेतित डायलिसिस का स्थान नहीं लेते। Calcium Resonium का नियमित उपयोग न करें; अलग अम्ल-क्षार संकेत न होने पर बाइकार्बोनेट नियमित नहीं है।"
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. हीमोडायलिसिस पर रोगी में सीरम पोटैशियम ≥ 6.5 mmol/L होने पर तत्काल डायलिसिस की व्यवस्था करें। ईसीजी में विषाक्त बदलाव होने पर डायलिसिस तुरंत उपलब्ध हो तब भी कैल्शियम IV दें। डायलिसिस में देरी हो तो पोटैशियम घटाने का औषधीय उपचार तुरंत शुरू करें। शुरुआत से ही जानलेवा या प्रारंभिक उपचार से न सुधरने वाले हाइपरकलीमिया में नेफ्रोलॉजी या गहन चिकित्सा दल गुर्दा प्रतिस्थापन चिकित्सा की आवश्यकता, समय और विधि पर तत्काल निर्णय ले।"
     },
     {
      "source": "6ecbed08",
@@ -355,12 +403,16 @@
      "text": "لسمّية تخطيط القلب الناتجة عن فرط بوتاسيوم الدم خارج توقف القلب، أعطِ غلوكونات الكالسيوم 10% بمقدار 30 mL وريديًا خلال 10 دقائق؛ وفي توقف القلب/ما قبل التوقف، أعطِ كلوريد الكالسيوم 10% بمقدار 10 mL وريديًا خلال 5 دقائق. أعد تقييم تخطيط القلب وكرر الكالسيوم حسب الاستجابة/البروتوكول. الكالسيوم يثبّت عضلة القلب لكنه لا يخفض البوتاسيوم. تحافظ UKKA يوليو 2026 على هذه الجرعات/الحالات لكنها تخفض توصية جرعة الكالسيوم إلى 2C؛ لا تعرض أدلتها على أنها عالية اليقين."
     },
     {
-     "source": "7e011728",
-     "text": "لفرط بوتاسيوم الدم الشديد (K لا يقل عن 6.5 mmol/L)، استخدم خوارزمية المستشفى لـ UKKA يوليو 2026: إنسولين ذوّاب 10 وحدات وريديًا مع غلوكوز 25 g بالتسريب خلال 15--30 دقيقة؛ وفكّر في النظام نفسه عند K 6.0--6.4 حسب السياق. يصف الملحق المنفصل 4b حقنًا خلال 5--15 دقيقة في وريد كبير تحديدًا بـ 50 mL من غلوكوز 50%؛ لا تعمّم زمن الحقن هذا على جميع مستحضرات الغلوكوز ولا تستبدل طريقة الإعطاء دون إعلان. استخدم خوارزمية التسريب في المستشفى كإعداد افتراضي لهذه الوحدة وتحقق من التحضير/المدخل المحلي. حدّد تركيز الغلوكوز المتاح وحجمه: 50% 50 mL أو 20% 125 mL أو 10% 250 mL، وكل منها يوفر 25 g. إذا كان الغلوكوز قبل العلاج أقل من 7 mmol/L، توصي UKKA بغلوكوز 10% بمعدل 50 mL/h لمدة 5 ساعات بعد النظام الأولي. افحص الغلوكوز عند البدء وبعد 30 و60 و90 و120 و180 و240 و300 و360 دقيقة من الإنسولين-الغلوكوز؛ وراقب مدة أطول عندما يتطلب الخطر السريري ذلك. افحص البوتاسيوم على الأقل بعد 1 و2 و4 و6 و24 ساعة من التحديد/العلاج لكشف الارتداد."
+     "source": "2daa7b47",
+     "text": "لفرط بوتاسيوم الدم الشديد (K لا يقل عن 6.5 mmol/L)، استخدم خوارزمية المستشفى لـ UKKA يوليو 2026: إنسولين ذوّاب 10 وحدات في 25 g من الغلوكوز ضمن تسريب وريدي واحد خلال 15--30 دقيقة؛ وفكّر في النظام نفسه عند K 6.0--6.4 حسب السياق. يصف الملحق المنفصل 4b حقنًا خلال 5--15 دقيقة في وريد كبير تحديدًا بـ 50 mL من غلوكوز 50%؛ لا تعمّم زمن الحقن هذا على جميع مستحضرات الغلوكوز ولا تستبدل طريقة الإعطاء دون إعلان. استخدم خوارزمية التسريب في المستشفى كإعداد افتراضي لهذه الوحدة وتحقق من التحضير/المدخل المحلي. حدّد تركيز الغلوكوز المتاح وحجمه: 50% 50 mL أو 20% 125 mL أو 10% 250 mL، وكل منها يوفر 25 g. إذا كان الغلوكوز قبل العلاج أقل من 7 mmol/L، توصي UKKA بغلوكوز 10% بمعدل 50 mL/h لمدة 5 ساعات بعد النظام الأولي. افحص الغلوكوز عند البدء وبعد 30 و60 و90 و120 و180 و240 و300 و360 دقيقة من الإنسولين-الغلوكوز؛ وراقب مدة أطول عندما يتطلب الخطر السريري ذلك. افحص البوتاسيوم على الأقل بعد 1 و2 و4 و6 و24 ساعة من التحديد/العلاج لكشف الارتداد."
     },
     {
      "source": "dcb7961b",
      "text": "أضف السالبوتامول بالرذاذ 10--20 mg لفرط بوتاسيوم الدم المتوسط/الشديد، لكن لا تستخدمه أبدًا كعلاج منفرد. أزل البوتاسيوم بالديال عند وجود استطباب؛ وفكّر في سيكلوسيليكات الزركونيوم الصوديومية لفرط بوتاسيوم الدم الحاد الشديد وفي رابط بوتاسيوم حديث وفق المسار المحلي المتحقق منه. لا تحلّ الروابط محل الحماية القلبية الفورية أو العلاج المُزيح أو الديال المستطب. لا تستخدم Calcium Resonium روتينيًا؛ والبيكربونات ليست روتينية ما لم يوجد استطباب حمضي-قاعدي مستقل."
+    },
+    {
+     "source": "af523a68",
+     "text": "[UKKA 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15) §§18.1–18.3, 19.6. لدى مرضى الديال الدموي مع بوتاسيوم المصل ≥ 6.5 mmol/L رتّب الديال العاجل. عند ظهور تغيرات سمية في تخطيط القلب أعط الكالسيوم وريدياً (IV) حتى إن توفر الديال فوراً. إذا تأخر الديال ابدأ العلاج الدوائي لخفض البوتاسيوم دون انتظار. في فرط بوتاسيوم الدم المهدد للحياة منذ البداية أو المقاوم للعلاج الأولي، يجب أن يقرر فريق أمراض الكلى أو العناية الحرجة بشكل عاجل الحاجة إلى العلاج البديل الكلوي وتوقيته وطريقته."
     },
     {
      "source": "6ecbed08",

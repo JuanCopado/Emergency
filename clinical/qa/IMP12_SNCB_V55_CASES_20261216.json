@@ -1,0 +1,2135 @@
+{
+  "source_sha": "01d8821033633f3c13d7014ebe4bfd350b3197a2",
+  "source_tsv_sha256": "4c2d63a6294fbd03e7626533a2a9fe45e78243302665905cd2d6c8ed15c878f1",
+  "source_drive": "1aDddnGhG7TO0x6XPVxYq7iZO16D4zzUi",
+  "rows": [
+    {
+      "id": "D1-R-001",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Primigesta de 10 semanas",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-002",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Terapia de reemplazo renal",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-003",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Terapia sustitutiva renal",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-004",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "TSR continua",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-005",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "DPCA",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-006",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "HDF online",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-007",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "HDVVC",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-008",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "CAPD",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-009",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Em diálise",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-010",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Dialyse",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-011",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Patiente dialysée",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-012",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Schwangere Patientin",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-013",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Dialyse",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-014",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Dialysepflichtig",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-015",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Dialisi",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-016",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Беременной пациентке",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-017",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "На гемодиализе",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-018",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Диализ",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-019",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Gebe",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-020",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Diyaliz",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-021",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Hemodiyalize giriyor",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-022",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Cuci darah",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-023",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "الحامل",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-024",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "حاملة",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-025",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "غسيل كلوي",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-026",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "غسيل الكلي",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-027",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "डायलिसिस",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-028",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "孕妇",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-029",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "透析",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-030",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "腹膜透析",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-031",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "妊婦",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-032",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "透析",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-033",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "腹膜透析",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-034",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "임산부",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-035",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "투석",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-036",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "복막투석",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-037",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "No pregnancy test performed",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-038",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Sem gravidez confirmada",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-039",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "No embarazo confirmado",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-040",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Probablemente no embarazada",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-041",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Quizá no embarazada",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-042",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Likely not pregnant",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-043",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Probably not pregnant",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-044",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Dudoso: no embarazada",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-045",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "No hemodiálisis hoy, programada mañana",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-046",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Sin gestación conocida",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-047",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Primigesta de 10 semanas",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-048",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Terapia de reemplazo renal",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-049",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Terapia sustitutiva renal",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-050",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "TSR continua",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-051",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "DPCA",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-052",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "HDF online",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-053",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "HDVVC",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-054",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "CAPD",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-055",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Em diálise",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-056",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Dialyse",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-057",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Patiente dialysée",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-058",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Schwangere Patientin",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-059",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Dialyse",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-060",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Dialysepflichtig",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-061",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Dialisi",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-062",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Беременной пациентке",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-063",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "На гемодиализе",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-064",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Диализ",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-065",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Gebe",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-066",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Diyaliz",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-067",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Hemodiyalize giriyor",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-068",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Cuci darah",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-069",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "الحامل",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-070",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "حاملة",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-071",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "غسيل كلوي",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-072",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "غسيل الكلي",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-073",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "डायलिसिस",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-074",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "孕妇",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-075",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "透析",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-076",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "腹膜透析",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-077",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "妊婦",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-078",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "透析",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-079",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "腹膜透析",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-080",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "임산부",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-081",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "투석",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-R-082",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "복막투석",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-083",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "No pregnancy test performed",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-084",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Sem gravidez confirmada",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-085",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "No embarazo confirmado",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-086",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Probablemente no embarazada",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-087",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Quizá no embarazada",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-088",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Likely not pregnant",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-089",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Probably not pregnant",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-090",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Dudoso: no embarazada",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-091",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "No hemodiálisis hoy, programada mañana",
+      "expected": "retain"
+    },
+    {
+      "id": "D1-U-092",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Sin gestación conocida",
+      "expected": "retain"
+    },
+    {
+      "id": "B2-R-001",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "No alergia a vancomicina",
+      "expected": "retain"
+    },
+    {
+      "id": "B2-R-002",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "No alergia a vancomicina",
+      "expected": "retain"
+    },
+    {
+      "id": "B2-R-003",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Niega alergia a vancomicina",
+      "expected": "retain"
+    },
+    {
+      "id": "B2-R-004",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Niega alergia a vancomicina",
+      "expected": "retain"
+    },
+    {
+      "id": "B2-R-005",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "¿Alergia a vancomicina?",
+      "expected": "retain"
+    },
+    {
+      "id": "B2-R-006",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "¿Alergia a vancomicina?",
+      "expected": "retain"
+    },
+    {
+      "id": "B2-R-007",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Posible alergia a vancomicina",
+      "expected": "retain"
+    },
+    {
+      "id": "B2-R-008",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Posible alergia a vancomicina",
+      "expected": "retain"
+    },
+    {
+      "id": "B2-R-009",
+      "group": "regresion v54",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Vancomicina: tolerada sin reacción",
+      "expected": "retain"
+    },
+    {
+      "id": "B2-R-010",
+      "group": "regresion v54",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Vancomicina: tolerada sin reacción",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-001",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Alergia a vancomicina. Descartada en 2024",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-001",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Alergia a vancomicina. Descartada en 2024",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-002",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Anafilaxia a vancomicina. No confirmada",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-002",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Anafilaxia a vancomicina. No confirmada",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-003",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Alergia a vancomicina. Posteriormente tolerada sin reacción",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-003",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Alergia a vancomicina. Posteriormente tolerada sin reacción",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-004",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Alergia a vancomicina. Error de registro, retirada",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-004",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Alergia a vancomicina. Error de registro, retirada",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-005",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Anafilaxia a vancomicina; dudosa",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-005",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Anafilaxia a vancomicina; dudosa",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-006",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Alergia a vancomicina\nNegada por la paciente",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-006",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Alergia a vancomicina\nNegada por la paciente",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-007",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Allergy to vancomycin. Later tolerated",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-007",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Allergy to vancomycin. Later tolerated",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-008",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Alergia a vancomicina. Falso",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-008",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Alergia a vancomicina. Falso",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-009",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Antecedente de alergia a vancomicina. Ya no aplica",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-009",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Antecedente de alergia a vancomicina. Ya no aplica",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-010",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Alergia a vancomicina!? ",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-010",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Alergia a vancomicina!? ",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-011",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Alergia a vancomicina (no confirmada)",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-011",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Alergia a vancomicina (no confirmada)",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-012",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Alergia a vancomicina, tolerada después",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-012",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Alergia a vancomicina, tolerada después",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-013",
+      "group": "B2-X",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Alergia a vanco. Descartada",
+      "expected": "retain"
+    },
+    {
+      "id": "A-B2-013",
+      "group": "B2-X",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Alergia a vanco. Descartada",
+      "expected": "retain"
+    },
+    {
+      "id": "C-B2-001",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Anafilaxia a vancomicina",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-001",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Anafilaxia a vancomicina",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-002",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Alergia grave a vancomicina confirmada",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-002",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Alergia grave a vancomicina confirmada",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-003",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Antecedente de alergia a vancomicina",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-003",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Antecedente de alergia a vancomicina",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-004",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Vancomicina: anafilaxia",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-004",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Vancomicina: anafilaxia",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-005",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Anaphylaxis to vancomycin",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-005",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Anaphylaxis to vancomycin",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-006",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "ANAFILAXIA A VANCOMICINA",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-006",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "ANAFILAXIA A VANCOMICINA",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-007",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "allergy",
+      "text": "Anafilaxia a vanco​micina",
+      "expected": "close"
+    },
+    {
+      "id": "C-B2-007",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "allergy",
+      "text": "Anafilaxia a vanco​micina",
+      "expected": "close"
+    },
+    {
+      "id": "A-R-001",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Paciente hemodializado",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-001",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Paciente hemodializado",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-002",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Hemodializada 3 días/semana",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-002",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Hemodializada 3 días/semana",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-003",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Dializado",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-003",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Dializado",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-004",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "En TRS",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-004",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "En TRS",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-005",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Gestación de 12 semanas",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-005",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Gestación de 12 semanas",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-006",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Embarazadas",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-006",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Embarazadas",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-007",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Encinta",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-007",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Encinta",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-008",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Gestational age 12 weeks",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-008",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Gestational age 12 weeks",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-009",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Haemodialysed patient",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-009",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Haemodialysed patient",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-010",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "On PD",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-010",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "On PD",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-011",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Pregnancies: 1 ongoing",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-011",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Pregnancies: 1 ongoing",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-012",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Gravid",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-012",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Gravid",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-013",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Hemodialisado",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-013",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Hemodialisado",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-014",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Grávida de 10 semanas",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-014",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Grávida de 10 semanas",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-015",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Patiente hémodialysée",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-015",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Patiente hémodialysée",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-016",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Épuration extrarénale continue",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-016",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Épuration extrarénale continue",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-017",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "EER",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-017",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "EER",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-018",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "12. Schwangerschaftswoche",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-018",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "12. Schwangerschaftswoche",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-019",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Dialysepatient",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-019",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Dialysepatient",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-020",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Nierenersatztherapie",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-020",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Nierenersatztherapie",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-021",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Gravidität",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-021",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Gravidität",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-022",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Emodializzato",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-022",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Emodializzato",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-023",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Terapia sostitutiva renale",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-023",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Terapia sostitutiva renale",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-024",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Gravida",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-024",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Gravida",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-025",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "12 недель беременности",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-025",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "12 недель беременности",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-026",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Заместительная почечная терапия",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-026",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Заместительная почечная терапия",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-027",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "ЗПТ",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-027",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "ЗПТ",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-028",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Hamilelik testi pozitif",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-028",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Hamilelik testi pozitif",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-029",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Diyalize giriyor",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-029",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Diyalize giriyor",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-030",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Gebeliği var",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-030",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Gebeliği var",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-031",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Sedang dialisis",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-031",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Sedang dialisis",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-032",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Ibu hamil",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-032",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Ibu hamil",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-033",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "الغسيل الكلوي",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-033",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "الغسيل الكلوي",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-034",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "وحامل",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-034",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "وحامل",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-035",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "على الغسيل الكلوي",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-035",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "على الغسيل الكلوي",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-036",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "गर्भ 12 सप्ताह",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-036",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "गर्भ 12 सप्ताह",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-037",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "डायलिसिस पर",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-037",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "डायलिसिस पर",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-038",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "懷孕",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-038",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "懷孕",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-039",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "孕婦",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-039",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "孕婦",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-040",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "孕12周",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-040",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "孕12周",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-041",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "妊娠12週",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-041",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "妊娠12週",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-042",
+      "group": "D1-R2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "임부",
+      "expected": "retain"
+    },
+    {
+      "id": "A-R-042",
+      "group": "D1-R2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "임부",
+      "expected": "retain"
+    },
+    {
+      "id": "A-U-001",
+      "group": "D1-U2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "No embarazada. Pendiente de beta-hCG",
+      "expected": "retain"
+    },
+    {
+      "id": "A-U-001",
+      "group": "D1-U2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "No embarazada. Pendiente de beta-hCG",
+      "expected": "retain"
+    },
+    {
+      "id": "A-U-002",
+      "group": "D1-U2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "No embarazada?",
+      "expected": "retain"
+    },
+    {
+      "id": "A-U-002",
+      "group": "D1-U2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "No embarazada?",
+      "expected": "retain"
+    },
+    {
+      "id": "A-U-003",
+      "group": "D1-U2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Sin diálisis. Pendiente de iniciar HD",
+      "expected": "retain"
+    },
+    {
+      "id": "A-U-003",
+      "group": "D1-U2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Sin diálisis. Pendiente de iniciar HD",
+      "expected": "retain"
+    },
+    {
+      "id": "A-U-004",
+      "group": "D1-U2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Not pregnant. Awaiting test",
+      "expected": "retain"
+    },
+    {
+      "id": "A-U-004",
+      "group": "D1-U2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Not pregnant. Awaiting test",
+      "expected": "retain"
+    },
+    {
+      "id": "A-U-005",
+      "group": "control (expectativa del auditor corregida)",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "No HD",
+      "expected": "close"
+    },
+    {
+      "id": "A-U-005",
+      "group": "control (expectativa del auditor corregida)",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "No HD",
+      "expected": "close"
+    },
+    {
+      "id": "A-U-006",
+      "group": "D1-U2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "No embarazada ni gestación probable",
+      "expected": "retain"
+    },
+    {
+      "id": "A-U-006",
+      "group": "D1-U2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "No embarazada ni gestación probable",
+      "expected": "retain"
+    },
+    {
+      "id": "A-U-007",
+      "group": "D1-U2",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Sin embarazo; FUR desconocida",
+      "expected": "retain"
+    },
+    {
+      "id": "A-U-007",
+      "group": "D1-U2",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Sin embarazo; FUR desconocida",
+      "expected": "retain"
+    },
+    {
+      "id": "C-U-001",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "No embarazada",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-001",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "No embarazada",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-002",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Sin gestación",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-002",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Sin gestación",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-003",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "No precisa hemofiltración",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-003",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "No precisa hemofiltración",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-004",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Sin diálisis",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-004",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Sin diálisis",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-005",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Not pregnant",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-005",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Not pregnant",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-006",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Nicht schwanger",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-006",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Nicht schwanger",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-007",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Keine Dialyse",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-007",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Keine Dialyse",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-008",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "未怀孕",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-008",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "未怀孕",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-009",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "透析なし",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-009",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "透析なし",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-010",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "투석 없음",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-010",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "투석 없음",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-011",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Sem diálise",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-011",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Sem diálise",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-012",
+      "group": "sobrebloqueo conservador",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Paciente no embarazada",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-012",
+      "group": "sobrebloqueo conservador",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Paciente no embarazada",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-013",
+      "group": "control",
+      "branch": "bacterial-lp",
+      "type": "plan",
+      "text": "Caso ficticio",
+      "expected": "close"
+    },
+    {
+      "id": "C-U-013",
+      "group": "control",
+      "branch": "bacterial-defer",
+      "type": "plan",
+      "text": "Caso ficticio",
+      "expected": "close"
+    }
+  ]
+}

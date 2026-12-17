@@ -2,6 +2,28 @@
   "schema_version": "1.1",
   "pending_updates": [
     {
+      "module": "pediatric-outpatient-medications",
+      "identified_on": "2026-12-14",
+      "finding_id": "PED-AMB-20261214",
+      "clinical_impact": "HIGH",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "action": "Scoped acceptance recorded for the 39 changes in 87f6aeb1. Keep the independent technical and clinical release checks. Do not extend this decision to subsequent changes.",
+      "human_review_required": false,
+      "runtime_allowed": false,
+      "owner_response": "SI",
+      "owner_response_literal": "SI",
+      "owner_response_date": "2026-12-14",
+      "owner_response_scope": "Las 39 modificaciones documentadas en 87f6aeb1, con sus variantes por fuente y bloqueos de seguridad. Se mantienen la revisión individual del paciente y del producto y los controles de liberación.",
+      "owner_acceptance_record": "qa/PEDIATRIC_OUTPATIENT_OWNER_ACCEPTANCE_2026-12-14.json",
+      "accepted_commit": "87f6aeb172c78d4a52f86b91b07cb0efa64f1537",
+      "accepted_source_revision": "81e921ccddf2afbbe69bc5c3e23e4a6dfce5e52a0180be3d205b3726b5995761",
+      "clinical_release_status": "CLINICALLY_PENDING",
+      "report": "qa/PED_AMB_20261214.md",
+      "clinical_content_activated": false,
+      "evidence_status_changed": false,
+      "clinical_review_date_changed": false
+    },
+    {
       "module": "blood-gas-image",
       "identified_on": "2026-11-20",
       "review_id": "GAS-REF-20261120",

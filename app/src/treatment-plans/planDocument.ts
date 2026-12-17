@@ -35,7 +35,7 @@ export type DocTreatment={
   reasons:string[];sources:string[];
 };
 export type PlanDocument={
-  mode:'REFERENCIA'|'PLAN_INDIVIDUAL';family:PlanFamily;key:string;title:string;revision:string;scope:string;
+  mode:'REFERENCIA'|'PLAN_INDIVIDUAL';family:PlanFamily|'guide';key:string;title:string;revision:string;scope:string;
   /** Etiquetas contextuales del alcance (scopeContext.ts); no modifican `scope` ni las pautas. */
   scopeNotes:string[];
   banner:string[];provenance:{label:string;value:string}[];
@@ -107,7 +107,10 @@ const BANNER_REFERENCE=['BORRADOR NO VALIDADO · DOCUMENTO DE REFERENCIA','No es
 
 /** REFERENCIA: algorithm + all alternatives reachable through the form selectors, with an empty case. */
 export function referenceDocument(d:PlanDescriptor):PlanDocument{
-  const vs=variants(d);
+  return composeReference(d,variants(d));
+}
+
+export function composeReference(d:Omit<PlanDescriptor,'family'>&{family:PlanDocument['family']},vs:Variant[]):PlanDocument{
   const treatments=new Map<string,DocTreatment>();
   for(const v of vs)for(const l of v.plan.lines){
     const k=l.id+'\u0000'+l.dose+'\u0000'+l.timing;const t=treatments.get(k);
@@ -162,7 +165,7 @@ export function projectIndividual(d:PlanDescriptor,plan:PlanSnapshot,provenance:
 export function planDocumentText(doc:PlanDocument):string{
   const sec=(title:string,lines:readonly string[])=>lines.length?[`## ${title}`,...lines.map(l=>'- '+l)].join('\n'):'';
   return [
-    `# PLAN CLÍNICO COMPLETO · ${doc.title}`,...doc.banner,
+    `# ${doc.family==='guide'?'PLAN DE REFERENCIA':'PLAN CLÍNICO COMPLETO'} · ${doc.title}`,...doc.banner,
     sec('Datos y procedencia',doc.provenance.map(p=>`${p.label}: ${p.value}`)),
     sec('Problema y alcance',[...doc.scopeNotes,doc.scope]),
     sec('Algoritmo · decisiones',doc.decisions.map(x=>`${x.title}: ${x.detail}${x.branches.length?` [${x.branches.join(' | ')}]`:''}`)),

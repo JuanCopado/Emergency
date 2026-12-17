@@ -39,6 +39,6 @@ export function ReviewResult({data,lang,use}:{data:Record<string,unknown>;lang:s
  {typeof external==='string'&&external.startsWith('https://')&&<a className="btn-primary" href={external} target="_blank" rel="noreferrer">{t('Abrir instrumento oficial','Abrir instrumento oficial','Open official instrument','打开官方量表')}</a>}
  {!scalars.length&&<p>{t('Sin puntuación calculada. Revisa las condiciones y el instrumento oficial.','Sem pontuação calculada. Reveja as condições e o instrumento oficial.','No score calculated. Check prerequisites and the official tool.','未计算评分。请核对条件和官方工具。')}</p>}
  <p>{t('No aplicar umbrales de otra versión o población. Verifica el resultado y las advertencias en la fuente.','Não aplicar limiares de outra versão ou população. Verifique o resultado e os avisos na fonte.','Do not apply thresholds from other versions or populations. Check results and warnings against the source.','请勿套用其他版本或人群的阈值。请核对原始资料中的结果与警告。')}</p>
- <details><summary>{t('Resultado original y desglose','Resultado original e detalhes','Original result and breakdown','原始结果和明细')}</summary><ClinicalValue value={data} sourceLanguage="es"/></details>
+ <details><summary>{t('Resultado original y desglose','Resultado original e detalhes','Original result and breakdown','原始结果和明细')}</summary><ClinicalValue value={data} sourceLanguage={data.id==='heart'?'en':'es'}/></details>
  </div>
 }

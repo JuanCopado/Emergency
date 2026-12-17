@@ -1,3 +1,4 @@
+import {guideLabels} from './guideLabels';
 import {useMemo,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {useTranslation} from 'react-i18next';
@@ -16,7 +17,7 @@ export function PlanDocumentBody({doc}:{doc:PlanDocument}) {
     ['EXCLUIDO','Excluido para este caso']] as const;
   return <article lang="es" className="plan-document space-y-4 [overflow-wrap:anywhere]" data-plan-document={doc.mode} data-plan-key={doc.key}>
     <header className="space-y-1 border-b border-border pb-2">
-      <h2 className="text-xl font-bold">PLAN CLÍNICO COMPLETO · {clinicalText(doc.title)}</h2>
+      <h2 className="text-xl font-bold">{doc.family==='guide'?'PLAN DE REFERENCIA':'PLAN CLÍNICO COMPLETO'} · {clinicalText(doc.title)}</h2>
       <div role="note" className="rounded-xl border-2 border-danger p-3 font-semibold" data-plan-banner>
         {doc.banner.map(line=><p key={line}>{line}</p>)}
       </div>
@@ -25,7 +26,7 @@ export function PlanDocumentBody({doc}:{doc:PlanDocument}) {
       <dl className="grid gap-1">{doc.provenance.map(p=><div key={p.label}><dt className="inline font-semibold">{p.label}: </dt><dd className="inline">{p.value}</dd></div>)}</dl></section>
     <Section title="Problema y alcance" items={[...doc.scopeNotes,doc.scope]}/>
     {doc.decisions.length>0&&<section className="plan-doc-section"><h3 className="font-bold">Algoritmo · decisiones y bifurcaciones</h3>
-      <ol className="list-decimal space-y-1 ps-5">{doc.decisions.map(d=><li key={d.title+d.detail}><strong>{clinicalText(d.title)}.</strong> {clinicalText(d.detail)}
+      <ol className="list-decimal space-y-1 ps-5">{doc.decisions.map(d=><li key={d.title+d.detail}><strong>{clinicalText(d.title)}{d.title.endsWith('?')?'':'.'}</strong> {clinicalText(d.detail)}
         {d.branches.length>0&&<span className="block text-sm">Ramas: {d.branches.join(' | ')}</span>}</li>)}</ol></section>}
     <Section title="Algoritmo · actuación inicial, pruebas y soporte" items={doc.algorithm}/>
     <section className="plan-doc-section space-y-3"><h3 className="font-bold">Tratamiento farmacológico y alternativas</h3>
@@ -43,7 +44,7 @@ export function PlanDocumentBody({doc}:{doc:PlanDocument}) {
             {t.branches.length>0&&<p className="text-sm">Rama(s): {t.branches.join(' | ')}</p>}
             <p className="text-sm">Fuente(s): {t.sources.join(', ')}</p>
           </div>)}</div>;})}
-      {!doc.treatments.length&&<p>Sin pauta farmacológica generable sin datos del caso.</p>}
+      {!doc.treatments.length&&<p>{doc.family==='guide'?'Las pautas disponibles son de consulta. No se genera una orden farmacológica.':'Sin pauta farmacológica generable sin datos del caso.'}</p>}
     </section>
     <Section title="Vigilancia, enfermería y reevaluación" items={doc.monitoring}/>
     <Section title="Escalada, destino y seguimiento" items={doc.destination}/>
@@ -64,10 +65,17 @@ export const TRANSLATION_PRINT_NOTE='TRADUCCIÓN CLÍNICA PENDIENTE · CLINICAL 
 
 export default function ReferencePlanDocument({family,planKey,title}:{family:PlanFamily;planKey:string;title?:string}) {
   const doc=useMemo(()=>referenceDocument(planDescriptor(family,planKey,title)),[family,planKey,title]);
+  return <ReferencePreview doc={doc}/>;
+}
+
+export function ReferencePreview({doc,children}:{doc:PlanDocument;children?:React.ReactNode}) {
   const [printing,setPrinting]=useState(false);
   const {i18n}=useTranslation();
   // The clinical content of these plans exists only in Spanish: in any other language it is flagged, never passed off as a translation.
   const untranslated=!(i18n.resolvedLanguage??'es').startsWith('es');
+  const lang=(i18n.resolvedLanguage??'es').split('-')[0]||'es';
+  const labels=doc.family==='guide'&&untranslated?guideLabels(lang):null;
+  if(doc.mode!=='REFERENCIA')return null;
   const print=()=>{
     setPrinting(true);
     document.body.classList.add('print-plan-document');
@@ -76,21 +84,21 @@ export default function ReferencePlanDocument({family,planKey,title}:{family:Pla
     window.setTimeout(()=>{window.print();},0);
   };
   const algorithm=doc.decisions.length+doc.algorithm.length;
-  const runningNotice=`BORRADOR NO VALIDADO · DOCUMENTO DE REFERENCIA · no ejecutable · ${doc.title}${untranslated?' · ORIGINAL EN ESPAÑOL SIN TRADUCIR · UNTRANSLATED SPANISH ORIGINAL':''}`;
-  return <section className="card space-y-3 p-4" aria-label="Documento clínico de referencia" data-testid="reference-plan-document">
+  const runningNotice=`BORRADOR NO VALIDADO · DOCUMENTO DE REFERENCIA · no ejecutable · ${doc.title}${doc.family==='guide'?' · TRADUCCIÓN CLÍNICA PENDIENTE':''}${untranslated?' · ORIGINAL EN ESPAÑOL SIN TRADUCIR · UNTRANSLATED SPANISH ORIGINAL':''}`;
+  return <section lang="es" dir="ltr" className="card space-y-3 p-4" aria-label="Documento clínico de referencia" data-testid="reference-plan-document">
     <h2 className="text-lg font-bold">Documento de referencia · algoritmo y alternativas</h2>
     <p className="font-semibold">BORRADOR NO VALIDADO · consultable sin rellenar el formulario · no es una orden médica ni un plan individual.</p>
     {untranslated&&<p role="note" lang="es" className="font-semibold text-warn" data-translation-status="pending">TRADUCCIÓN CLÍNICA PENDIENTE · CLINICAL TRANSLATION PENDING: este documento clínico solo está disponible en su original en español; no es una traducción verificada.</p>}
-    <p className="text-sm">{algorithm} pasos de algoritmo · {doc.treatments.length} pautas de referencia · {doc.sources.length} fuentes · {doc.gaps.length} limitaciones declaradas.</p>
+    <p className="text-sm">{algorithm} pasos de algoritmo · {doc.family==='guide'?'consulta sin prescripción':doc.treatments.length+' pautas de referencia'} · {doc.sources.length} fuentes · {doc.gaps.length} limitaciones declaradas.</p>
     <div className="flex flex-wrap gap-2">
-      <button type="button" className="btn-ghost min-h-9 px-3" data-print-reference onClick={print}>{untranslated?'Imprimir el original en español, sin traducir (A4) · Print the untranslated Spanish original (A4)':'Imprimir / guardar PDF (A4)'}</button>
+      <button type="button" className="btn-ghost min-h-9 px-3" data-print-reference onClick={print} lang={labels?lang:'es'} dir="auto">{labels?.printAction??(untranslated?'Imprimir el original en español, sin traducir (A4) · Print the untranslated Spanish original (A4)':'Imprimir / guardar PDF (A4)')}</button>
     </div>
-    <details data-reference-details><summary className="cursor-pointer underline">Ver el documento completo</summary>
-      <div className="mt-3"><PlanDocumentBody doc={doc}/></div></details>
-    {printing&&createPortal(<div className="plan-print-root" data-print-document>
+    <details open={doc.family==='guide'&&!untranslated?true:undefined} data-reference-details><summary className="cursor-pointer underline">Ver el documento completo</summary>
+      <div className="mt-3"><PlanDocumentBody doc={doc}/>{children}</div></details>
+    {printing&&createPortal(<div className="plan-print-root" lang="es" dir="ltr" data-print-document>
       {/* The thead repeats on every printed page: the draft status (and, outside Spanish, the untranslated-original label) is never lost on page 2+. */}
-      <table className="plan-print-frame"><thead><tr><td data-print-running-notice>{runningNotice}</td></tr></thead>
-        <tbody><tr><td>{untranslated&&<p role="note" className="plan-print-translation" data-translation-status="pending">{TRANSLATION_PRINT_NOTE}</p>}<PlanDocumentBody doc={doc}/></td></tr></tbody></table>
+      <table className="plan-print-frame"><thead><tr><td data-print-running-notice>{runningNotice}{labels&&<div lang={lang} dir="auto">{labels.original}</div>}</td></tr></thead>
+        <tbody><tr><td>{untranslated&&<p role="note" className="plan-print-translation" data-translation-status="pending">{TRANSLATION_PRINT_NOTE}</p>}<PlanDocumentBody doc={doc}/>{children}</td></tr></tbody></table>
     </div>,document.body)}
   </section>;
 }

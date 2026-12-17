@@ -1,0 +1,203 @@
+{
+  "scope": "Aplicación de decisiones del propietario a los 15 módulos GREEN no renovados en C49. Registro bibliográfico; no constituye validación clínica, liberación ni autorización de uso.",
+  "decided_on": "2026-12-14",
+  "decided_by": "Dr. Juan Copado Ceballos (propietario clínico), respuesta SÍ a P1–P11 en sesión",
+  "questions_source": "CLAUDE_REVISION_FUENTES_15_VENCIDOS_0490db2d_v1.md (Drive 03_GEMINI, id 1ODDayXmmhltfALM8z5idErIOb5Vi7Zq4, sha256 215c9cf5f69fd333d53345aa394042ecadf866271b084fbdb9e8404d3ae22efb)",
+  "readings": "CLAUDE_LECTURA_FUENTES_EAU_PMC_0490db2d_v1.md (Drive id 1b75J9XGfAd5i4SgZH_xSGPD5oooEkLwE, sha256 78e28ed6fd04d9be13312e16012dd528d39324a21fbba7a7988ee515702c037b)",
+  "base": "0490db2d300333ba8d2026fa194db6ff760452ca",
+  "source_check_record": "qa/C49_VIGENCIA_20261213.json",
+  "source_check_date": "2026-12-13",
+  "clinical": "CLINICALLY_PENDING",
+  "release": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "rule": "last_checked = fecha del cotejo bibliográfico C49 (2026-12-13), no la fecha de la decisión. Sin cambios de canon, dosis, planes, umbrales, review_policy ni estado. Excepción documentada: acute-heart-failure (P18) y pulmonary-embolism (P19) toman 2026-12-14, fecha de la lectura íntegra de su fuente primaria almacenada.",
+  "renewed": {
+    "hypertensive-emergencies": {
+      "question": "P3",
+      "answer": "SÍ",
+      "decision": "Selección por órgano diana sin fármaco IV único por defecto; la disponibilidad local es adaptador nacional, no núcleo. Se rechaza MED-HTA-01.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-13",
+      "c49_classification": "D",
+      "c49_finding": "Daño agudo, no cifra aislada. Las metas difieren en HIC y aorta. Mantener CARDIO04. Las fuentes no autorizan un único fármaco en todos los perfiles.",
+      "consulted": [
+        "https://academic.oup.com/eurheartj/article/45/38/3912/7741010?login=false",
+        "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline/top-things-to-know?trk=article-ssr-frontend-pulse_little-text-block",
+        "https://academic.oup.com/esj/article/10/4/1007/8377192",
+        "https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2022/11/01/12/21/2022-guideline-on-aortic-disease-2-gl-ad"
+      ]
+    },
+    "iv-antihypertensive-selection": {
+      "question": "P3",
+      "answer": "SÍ",
+      "decision": "Igual que hypertensive-emergencies: sin fármaco IV único por defecto; disponibilidad local como adaptador.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-13",
+      "c49_classification": "D",
+      "c49_finding": "La guía ESC depende del órgano diana. Una ficha de producto no establece preferencia institucional ni disponibilidad. Mismo expediente que hipertensión.",
+      "consulted": [
+        "https://academic.oup.com/eurheartj/article/45/38/3912/7741010?login=false",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019734s036lbl.pdf#page=2"
+      ]
+    },
+    "cardiac-tamponade-pericardial-emergency": {
+      "question": "P4",
+      "answer": "SÍ",
+      "decision": "Renovar sin exigir la puntuación ESC. «>6 puntos de ≥2 categorías» (ESC 2025) solo como triaje de derrames médicos estables; se rechaza «≥6». No se usa para atender inestabilidad ni elimina el puente excepcional del canon.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-13",
+      "c49_classification": "D",
+      "c49_finding": "ESC 2025, figura de triaje. Más de seis puntos de al menos dos categorías, no seis o más. No usar como requisito para atender inestabilidad ni eliminar el puente excepcional descrito en el canon.",
+      "consulted": [
+        "https://academic.oup.com/eurheartj/article/46/40/3952/8234483"
+      ]
+    },
+    "anticoagulation-reversal": {
+      "question": "P5",
+      "answer": "SÍ",
+      "decision": "Se mantiene el CCP genérico y el circuito ya aceptados; andexanet solo como referencia de ficha EMA/FDA, sin inferir disponibilidad.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-13",
+      "c49_classification": "A+D",
+      "c49_finding": "PCC genérico y circuito de activación ya aceptados. EMA y FDA no tienen el mismo alcance. No inferir disponibilidad de andexanet ni reemplazar la decisión vigente con una opción indiferenciada.",
+      "consulted": [
+        "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf#page=26",
+        "https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa",
+        "https://www.ema.europa.eu/fr/media/75190#page=59",
+        "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2020/07/10/11/26/2020-acc-expert-consensus-decision-pathway-on-bleeding"
+      ]
+    },
+    "empiric-antibiotics": {
+      "question": "P6",
+      "answer": "SÍ",
+      "decision": "Se renueva el núcleo internacional (SSC 2026, IDSA cUTI 2025, NICE NG253 ≥16 años y NG254 <16 años); el selector empírico queda ligado a aprobación y resistencias locales como adaptador pendiente.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-13",
+      "c49_classification": "A+D",
+      "c49_finding": "Se corrige el cruce de población de Gemini. NG253 para 16 o más, NG254 para menores de 16. No trasplantar NEWS2 a SSC ni omitir sensibilidad local y cUTI IDSA.",
+      "consulted": [
+        "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+        "https://www.nice.org.uk/guidance/ng253/chapter/Managing-suspected-sepsis",
+        "https://www.nice.org.uk/guidance/NG254/chapter/managing-suspected-sepsis",
+        "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections"
+      ]
+    },
+    "medication-selection-safety": {
+      "question": "P7",
+      "answer": "SÍ",
+      "decision": "Renovación limitada a las barreras verificadas (alto riesgo y vía del ácido tranexámico). Quedan fuera la brecha de idioma #209 y las fichas MED-* pendientes.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-13",
+      "c49_classification": "D",
+      "c49_finding": "OMS y FDA confirman barreras para medicamentos de alto riesgo y vía de TXA. No resuelven la totalidad de alertas ISMP, alergias, ajuste renal ni la brecha lingüística. Sin cambios de guardas.",
+      "consulted": [
+        "https://www.who.int/publications/i/item/9789240062764/",
+        "https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations",
+        "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-alerts-healthcare-professionals-about-risk-medication-errors-tranexamic-acid-injection-resulting",
+        "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2022-i6-Tranexamic-Acid-Spinal-Anesthesia.pdf#page=2"
+      ]
+    },
+    "tension-pneumothorax": {
+      "question": "P8",
+      "answer": "SÍ",
+      "decision": "Canon neutral en sitio y técnica; NICE NG39 1.4.1/1.4.2 como referencia de trauma (descompresión antes de imagen solo con inestabilidad o compromiso respiratorio grave; toracostomía abierta seguida de drenaje). Sin sitio adulto por defecto; se rechaza MED-NTX-01.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-13",
+      "c49_classification": "D",
+      "c49_finding": "NICE NG39 condiciona la intervención antes de imagen a inestabilidad o compromiso respiratorio grave en trauma. Separar parada traumática, técnica y disponibilidad. Pendiente decisión de perfil.",
+      "consulted": [
+        "https://www.nice.org.uk/guidance/ng39/chapter/Recommendations",
+        "https://www.resus.org.uk/sites/default/files/2025-10/Traumatic%20cardiac%20arrest%20algorithm%202025.pdf#page=1",
+        "https://pubmed.ncbi.nlm.nih.gov/40383767/"
+      ]
+    },
+    "potassium-emergencies": {
+      "question": "P9",
+      "answer": "SÍ",
+      "decision": "Núcleo: insulina soluble 10 UI (UKKA julio 2026). 8 UI o 5 UI solo como adaptador local con protocolo verificado; no se adoptan.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-13",
+      "c49_classification": "D",
+      "c49_finding": "UKKA julio 2026 ya rige la referencia. C48 aporta 8 UI locales, C49 añade 5 UI sin protocolo. No unir poblaciones, formulaciones ni límites de KCl. Pendiente decisión K.",
+      "consulted": [
+        "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=97",
+        "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=15",
+        "https://guidelines.ukkidney.org/hyperkalaemia/6-summary-of-clinical-practice-guideline-for-hyperkalaemia/6-2-section-ii-hospital/",
+        "https://www.rightdecisions.scot.nhs.uk/media/1784/inpatient-hyperkalaemia.pdf#page=1",
+        "https://pubmed.ncbi.nlm.nih.gov/28976587/",
+        "https://sps.nhs.uk/articles/hypokalaemia/",
+        "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines"
+      ]
+    },
+    "cns-infection": {
+      "question": "P10",
+      "answer": "SÍ",
+      "decision": "Se mantiene «mayores de 60 años» (OMS 2025) para cubrir Listeria. Los «>50 años» de profile-candidates-p1-batch2 y closure-pack-20261130 quedan registrados como discrepancia no adoptada; NICE NG240 1.6.6 no fija edad.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-13",
+      "c49_classification": "A+D",
+      "c49_finding": "NICE NG240 apoya el circuito sin demorar antimicrobianos. OMS 2025 contempla edad superior a 60 entre los riesgos de Listeria. El corte de 50 no se justifica con la misma cita. Encefalitis conserva fuente distinta.",
+      "consulted": [
+        "https://www.nice.org.uk/guidance/NG240/chapter/recommendations",
+        "https://www.who.int/publications/i/item/9789240108042",
+        "https://iris.who.int/bitstream/handle/10665/381006/9789240108042-eng.pdf?sequence=1#page=18",
+        "https://pubmed.ncbi.nlm.nih.gov/42854782/"
+      ]
+    },
+    "rhabdomyolysis": {
+      "question": "P11",
+      "answer": "SÍ",
+      "decision": "Criterio clínico de ingreso sin umbral aislado de CK ni de la razón mioglobina/CK.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-13",
+      "c49_classification": "D",
+      "c49_finding": "AAST desaconseja prevención farmacológica rutinaria. El rendimiento pronóstico observacional de la razón mioglobina/CK no establece una regla de ingreso. No activar corte aislado.",
+      "consulted": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/",
+        "https://pubmed.ncbi.nlm.nih.gov/41605622/"
+      ]
+    },
+    "acute-heart-failure": {
+      "question": "P18",
+      "answer": "SÍ",
+      "decision": "Renovar con la lectura íntegra de ESC HF 2026 Recommendation Table 9 y §7.5, sin cambiar el canon.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-14",
+      "basis": "Lectura íntegra de la fuente primaria almacenada el 2026-12-14 (no cotejo C49); por eso la fecha es la de la lectura.",
+      "reading": "Lectura íntegra de la Recommendation Table 9 y §7.5 de ESC HF 2026 (academic.oup.com/eurheartj/article/47/38/5346/8766302), hecha el 2026-12-14. Sin divergencia con el canon ni con el plan de EAP (nitroglicerina bloqueada con PAS ≤110; sin morfina rutinaria).",
+      "consulted": [
+        "https://academic.oup.com/eurheartj/article/47/38/5346/8766302"
+      ]
+    },
+    "pulmonary-embolism": {
+      "question": "P19",
+      "answer": "SÍ",
+      "decision": "Renovar con la lectura íntegra de AHA/ACC 2026 (CIR.0000000000001415), sin cambiar el canon ni el plan.",
+      "previous_last_checked": "2026-11-13",
+      "new_last_checked": "2026-12-14",
+      "basis": "Lectura íntegra de la fuente primaria almacenada el 2026-12-14 (no cotejo C49); por eso la fecha es la de la lectura.",
+      "reading": "Texto completo de AHA/ACC 2026 (ahajournals.org/doi/10.1161/CIR.0000000000001415), hecho el 2026-12-14: A, alta desde urgencias; B, alta precoz; C–E, ingreso; Hestia/PESI/sPESI (§4.1.1). §4.4.1: sin evidencia de calidad sobre la dosis de trombolítico. El plan aplica la ficha Actilyse (<65 kg: máximo 1,5 mg/kg). Sin divergencia.",
+      "consulted": [
+        "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001415"
+      ]
+    }
+  },
+  "not_renewed": {
+    "thyroid-storm": {
+      "decision_or_reading": "P1 SÍ (yodo ≥1 h tras tionamida; simultaneidad JTA como discrepancia no adoptada). Lectura íntegra de PMC13506520 hecha el 2026-12-14.",
+      "reason": "No se renueva: la lectura íntegra abre P13 (la opción «200 mg/24 h con jeringa» atribuida al consenso de tormenta procede del consenso de coma mixedematoso) y P14 (carbimazol 80–100 mg/día ausente del canon).",
+      "last_checked": "2026-11-13"
+    },
+    "myxedema-coma": {
+      "decision_or_reading": "P2 SÍ (LT4 IV de referencia; LT3 solo especializada; sin dosis de carga nueva). Lectura íntegra de PMC13452032 hecha el 2026-12-14, salvo la Figura 1 (bloqueo de red).",
+      "reason": "No se renueva: la lectura íntegra abre P16 (antibióticos empíricos de amplio espectro hasta descartar infección, ausentes del canon) y P15 (carga reducida 100–200 µg no explícita).",
+      "last_checked": "2026-11-13"
+    },
+    "urologic-emergencies": {
+      "decision_or_reading": "Lectura de EAU Urolithiasis, Urological Infections y Paediatric Urology 2026 hecha el 2026-12-14.",
+      "reason": "No se renueva: abre P12 (cefalexina NG111 en pielonefritis frente a EAU 2026, que prefiere fluoroquinolona y no la lista) y P17 (desdoblar «EAU guidelines» en 3 fuentes con URL).",
+      "last_checked": "2026-09-14"
+    }
+  },
+  "tension_pneumothorax_url_check": "La URL primaria apunta al PDF ERC 2025 de circunstancias especiales. La página RCUK 2025 equivalente (resus.org.uk/…/special-circumstances-guidelines, consultada 2026-12-14) solo enumera el neumotórax a tensión entre causas reversibles; el detalle está en el PDF ERC. Se mantiene la URL."
+}

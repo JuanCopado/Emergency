@@ -1,0 +1,28 @@
+{
+  "id": "IMP12-F-VAN-03b-OWNER-20261216",
+  "version": 1,
+  "owner": "Dr. Juan Copado Ceballos",
+  "response": "SI",
+  "literal_response": "Sí respaldo conservador",
+  "scope": "Simulación IMP-12; solo vancomycinReviewIssue compartido por interfaz y constructor. Exigir conciliación de texto de alergias no latino no reconocido ni negado mediante el contrato canónico; conservar propuesta base.",
+  "documented_at_utc": "2026-12-16T18:30:33Z",
+  "source": {
+    "github": "https://github.com/JuanCopado/Emergency/pull/267#issuecomment-7781435556",
+    "claude_code_session": "https://claude.ai/epitaxy/session_01VWLTZ76GUpiUH9pf6GcAYc",
+    "original_user_message_observed_in_ui": true
+  },
+  "unrecognized_non_latin_negations": "Retenidas para conciliación; no tratadas como ausencia de alergias. Probar zh/ja/ko/hi/ru/ar.",
+  "not_authorized": [
+    "Inferir alergia o reacción cruzada",
+    "Inventar dosis o pautas",
+    "Cerrar SNC-B sin protocolo individual validado",
+    "Integrar, desplegar o modificar main"
+  ],
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "codex_confirmation": {
+    "literal_response": "Sí, autorizar el respaldo conservador",
+    "source": "Respuesta explícita del usuario en este chat de Codex, 16/12/2026"
+  }
+}
