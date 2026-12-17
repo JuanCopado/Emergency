@@ -88,15 +88,48 @@ describe('IMP-12 2A · D1 · cardiogénico · fuentes ESC 2026 y SCAI 2022 sin p
   it('el alcance parcial ya no habla de ejemplos de preparación del canon: preparación y velocidad viven en el módulo de perfusiones y la calculadora',()=>{
     const scope=pendingScope['cardiogenic-shock'];
     expect(scope).not.toContain('ejemplos de preparación y velocidad del canon');
-    expect(scope).not.toContain('borrador');
-    expect(scope).toContain('vasoactive-inotrope-infusions');
+    expect(scope).not.toMatch(/viven solo/);
+    expect(scope).toContain('fuente única en vasoactive-inotrope-infusions');
+    expect(scope).toContain('borrador sin revisión clínica');
+    expect(scope).toContain('preparaciones sin contrato de bomba habilitado');
+    expect(scope).toContain('pendientes de decisión del propietario');
     expect(scope).toMatch(/calculadora de perfusiones/);
     expect(scope).toMatch(/No acredita/);
     expect(scope).toContain('soporte circulatorio mecánico temporal de forma refleja');
     expect(scope).not.toMatch(DOSE_FIGURE);
   });
-  it('el indiferenciado no cambia de contenido clínico por D4',()=>{
-    expect(planDocumentText(guideReference('undifferentiated-shock'))).not.toMatch(/ESICM|ESC 2026/);
+  it('COR1 · M-1 · la referencia no afirma que preparación y velocidad vivan solo en el módulo y conserva la advertencia de borrador',()=>{
+    expect(text()).not.toMatch(/viven solo/);
+    expect(text()).toContain('fuente única en vasoactive-inotrope-infusions');
+    expect(text()).toContain('borrador sin revisión clínica');
+    expect(text()).toContain('preparaciones sin contrato de bomba habilitado');
+    expect(text()).not.toMatch(DOSE_FIGURE);
+  });
+  it('COR1 · m-2 y m-7 · la clase III se enuncia como recomendación en contra por riesgo de daño y B1/B2 consta como no verificado',()=>{
+    expect(text()).toContain('clase III, nivel B1; recomendación en contra de su uso por riesgo de daño');
+    expect(text()).not.toContain('con riesgo de daño (clase III');
+    expect(text()).toContain('La definición de los niveles B1 y B2 de la ESC 2026 no está verificada');
+  });
+  it('COR1 · m-3 · el indiferenciado muestra la marca «práctica» y el ESICM 2014 solo como apoyo antiguo; sin cifras',()=>{
+    const text=planDocumentText(guideReference('undifferentiated-shock'));
+    expect(text).toContain('Práctica sin respaldo de guía localizado');
+    expect(text).toContain('consenso ESICM 2014');
+    expect(text).toContain('no es una guía actualizada');
+    expect(text).toContain('una ecografía dirigida negativa no excluye shock');
+    expect(text).toContain('el shock neurogénico se considera solo tras abordar la hemorragia y otras causas');
+    expect(text).not.toMatch(/ESC 2026/);
+    expect(text).not.toMatch(DOSE_FIGURE);
+  });
+  it('COR1 · B-1 · las pantallas de inotrópico no afirman que el canon cite un ejemplo de preparación y no usan «ejemplos de preparación»',()=>{
+    const inotrope=guideChoices('cs-low-output').find(c=>c.id==='inotrope')!.detail;
+    expect(inotrope).toContain('El canon nombra la dobutamina solo en un rango de inicio y un ejemplo aritmético provisionales');
+    expect(inotrope).not.toContain('como ejemplo');
+    for(const id of ['norepinephrine','inotrope']){
+      const detail=guideChoices(id==='norepinephrine'?'cs-hypotension':'cs-low-output').find(c=>c.id===id)!.detail;
+      expect(detail).toContain('borrador sin revisión clínica');
+      expect(detail).not.toContain('Los ejemplos de preparación del canon');
+      expect(detail).not.toMatch(DOSE_FIGURE);
+    }
   });
 });
 
