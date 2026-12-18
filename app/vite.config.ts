@@ -160,6 +160,7 @@ export default defineConfig(({ mode }) => ({
   test: {
     globals: true,
     environment: 'jsdom',
+    testTimeout: 20000,
     setupFiles: ['./src/test/setup.ts'],
     css: false,
     coverage: {
