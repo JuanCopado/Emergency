@@ -12,6 +12,10 @@ import paths from '../clinical-guides/decisionPaths.json';
 const clear={blocking:false,conflicts:[],needsReview:[]};
 const KEYS=['headache-sah','trauma-major-hemorrhage'] as const;
 const optionsCount=(key:typeof KEYS[number])=>guideBranches(key).reduce((n,b)=>n+guideChoices(b.id).length,0);
+// Detector de velocidad IV de nimodipino (mismo patrón que traumaSahPlans.test.ts).
+const RATE_FIGURE_SOURCE=String.raw`\d+(?:[.,]\d+)?\s*(?:ml|mg|µg|μg|mcg|ug|microgramos?)\s*(?:\/\s*kg\s*|por\s+kg\s*)?(?:\/\s*|por\s+)(?:h|horas?|min|minutos?)\b`;
+const NIMODIPINE_RATE=new RegExp(
+  String.raw`(?:nimodipino[^.;\n]{0,160}`+RATE_FIGURE_SOURCE+String.raw`|`+RATE_FIGURE_SOURCE+String.raw`[^.;\n]{0,160}nimodipino)`,'i');
 
 afterEach(()=>{cleanup();vi.restoreAllMocks();document.body.classList.remove('print-plan-document');});
 
@@ -36,7 +40,7 @@ describe('IMP-12 2B · HSA · consulta de referencia sin formulario',()=>{
     const text=ref.textContent??'';
     expect(text).not.toMatch(/migra[ñn]a|tript[áa]n|sumatript[áa]n/i);
     expect(text).not.toMatch(/mL\s*\/\s*h|mg\s*\/\s*h/i);
-    expect(text).not.toMatch(/nimodipino[^.]{0,120}\d+(?:[.,]\d+)?\s*(?:mL|mg|µg|μg|microgramos?)\s*\/\s*(?:h|hora)/i);
+    expect(text).not.toMatch(NIMODIPINE_RATE);
     expect(text).not.toMatch(/YELLOW|GREEN/);
     expect(text).not.toMatch(/PLAN CLÍNICO COMPLETO/);
   });
@@ -99,6 +103,7 @@ describe('IMP-12 2B · hemorragia mayor traumática · consulta de referencia si
     expect(text).not.toMatch(/preferir andexanet|andexanet (?:como|de) primera|primera (?:línea|elección)[^.]*andexanet/i);
     expect(text).not.toMatch(/migra[ñn]a|tript[áa]n|sumatript[áa]n/i);
     expect(text).not.toMatch(/mL\s*\/\s*h|mg\s*\/\s*h/i);
+    expect(text).not.toMatch(NIMODIPINE_RATE);
     expect(text).not.toMatch(/PLAN CLÍNICO COMPLETO/);
   });
 
@@ -124,6 +129,28 @@ describe('IMP-12 2B · hemorragia mayor traumática · consulta de referencia si
   });
 });
 
+describe('IMP-12 2B · bloques regulatorios plegados sin controles y estables tras rerender',()=>{
+  it.each(KEYS)('%s · sin input/select/button/textarea y cerrados tras rerender',async id=>{
+    await i18n.changeLanguage('es');
+    const ui=()=> <MemoryRouter><GuidePlans episode={clear} requested={id}/></MemoryRouter>;
+    const {rerender}=render(ui());
+    const block=()=>screen.getByTestId('reference-plan-document')
+      .querySelector(`details[data-regulatory-block="${id}"]`) as HTMLDetailsElement|null;
+    const initial=block();
+    expect(initial).not.toBeNull();
+    expect(initial!.open).toBe(false);
+    expect(initial!.hasAttribute('open')).toBe(false);
+    expect(initial!.querySelectorAll('input,select,button,textarea')).toHaveLength(0);
+    rerender(ui());
+    const after=block();
+    expect(after).not.toBeNull();
+    expect(after!.open).toBe(false);
+    expect(after!.hasAttribute('open')).toBe(false);
+    expect(after!.querySelectorAll('input,select,button,textarea')).toHaveLength(0);
+    expect(after).toHaveTextContent('Bloques regulatorios');
+  });
+});
+
 describe('IMP-12 2B · impresión A4 de la referencia',()=>{
   it.each(KEYS)('%s · impresión A4: ramas, aviso de traducción, sin estados promovidos y sin mL/h',async id=>{
     await i18n.changeLanguage('es');
@@ -139,5 +166,6 @@ describe('IMP-12 2B · impresión A4 de la referencia',()=>{
     expect(root).not.toHaveTextContent(/plan clínico completo/i);
     expect(root.textContent).not.toMatch(/YELLOW|GREEN/);
     expect(root.textContent).not.toMatch(/mL\s*\/\s*h|mg\s*\/\s*h/i);
+    expect(root.textContent).not.toMatch(NIMODIPINE_RATE);
   });
 });

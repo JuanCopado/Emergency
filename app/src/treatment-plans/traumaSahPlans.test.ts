@@ -64,6 +64,12 @@ const normalize=(text:string)=>text
 
 // Cifras con unidad física o clínica: mg, g, mL, mmol, mEq, mm Hg, %, tiempos y ratios por paciente/año.
 const UNIT_FIGURE=/(?:\d+(?:[.,]\d+)?(?:\s?-\s?\d+(?:[.,]\d+)?)?)\s?(?:x 10\^9\/l|mg\/kg\/h|mg\/kg|mg\/ml|g\/l|mmol\/l|meq\/l|ml\/min|mm hg|mmhg|mg|g|ml|mmol|meq|%|h|min|\d*d\b|times)/g;
+// Detector de velocidad de perfusión IV de nimodipino: masa o volumen seguido de separador temporal
+// (h, hora(s), min, minuto(s)), con o sin /kg intermedio, cerca de «nimodipino» en cualquier orden.
+const RATE_FIGURE_SOURCE=String.raw`\d+(?:[.,]\d+)?\s*(?:ml|mg|µg|μg|mcg|ug|microgramos?)\s*(?:\/\s*kg\s*|por\s+kg\s*)?(?:\/\s*|por\s+)(?:h|horas?|min|minutos?)\b`;
+const RATE_FIGURE=new RegExp(RATE_FIGURE_SOURCE,'i');
+const NIMODIPINE_RATE=new RegExp(
+  String.raw`(?:nimodipino[^.;\n]{0,160}`+RATE_FIGURE_SOURCE+String.raw`|`+RATE_FIGURE_SOURCE+String.raw`[^.;\n]{0,160}nimodipino)`,'i');
 
 describe('IMP-12 2B · registro, referencia y estado clínico pendiente',()=>{
   it('añade los dos cuadros al final del registro de guías y conserva los ocho previos',()=>{
@@ -177,9 +183,8 @@ describe('IMP-12 2B · fidelidad al canon y cifras con unidad',()=>{
   it('HSA · no hay velocidad de perfusión intravenosa de nimodipino en el núcleo internacional',()=>{
     const text=allGuideText('headache-sah');
     expect(text).toContain('No se define una velocidad de perfusión intravenosa de nimodipino en el núcleo internacional');
-    expect(text).not.toMatch(/mL\s*\/\s*h/i);
-    expect(text).not.toMatch(/\d+(?:[.,]\d+)?\s*(?:mL|mg|µg|μg|microgramos?)\s*(?:\/|por)\s*h\b/i);
-    expect(text).not.toMatch(/nimodipino[^.]{0,120}\d+(?:[.,]\d+)?\s*(?:mL|mg|µg|μg|microgramos?)\s*\//i);
+    expect(text).not.toMatch(RATE_FIGURE);
+    expect(text).not.toMatch(NIMODIPINE_RATE);
   });
   it('HSA · nimodipino enteral u oral preferido, IV solo especializado y nunca cápsulas por vía parenteral',()=>{
     expect(guideChoices('sah-confirmed-nimodipine').map(c=>c.id)).toEqual(['sah-nimodipine-enteral','sah-nimodipine-iv-specialist']);
@@ -270,5 +275,82 @@ describe('IMP-12 2B · fidelidad al canon y cifras con unidad',()=>{
     expect(text).toContain('Prevenir/tratar activamente la hipotermia');
     expect(text).toContain('no es primera línea');
     expect(text).toContain('no apoyado en hemorragia intracraneal traumática aislada');
+  });
+});
+
+describe('IMP-12 2B · detector de velocidad de perfusión intravenosa de nimodipino',()=>{
+  it('detecta las variantes sintéticas positivas con unidades y tiempos',()=>{
+    const positives=[
+      'Nimodipino IV 1 mg/hora',
+      'Nimodipino IV 1 mL/hora',
+      'Nimodipino IV 1 ml/hora',
+      'Nimodipino IV 1 mg por hora',
+      'Nimodipino IV 0.1 mcg/kg/min',
+      'Nimodipino IV 0.1 ug/kg/h',
+      'Nimodipino IV 0.2 microgramos/kg/min',
+      'Nimodipino IV 1 mg/h',
+      '1 mg/hora de nimodipino',
+    ];
+    for(const text of positives)expect(NIMODIPINE_RATE.test(text),text).toBe(true);
+  });
+  it('no detecta nada en el texto real de la guía ni en dosis o concentraciones sin tiempo',()=>{
+    expect(allGuideText('headache-sah')).not.toMatch(NIMODIPINE_RATE);
+    expect(allGuideText('headache-sah')).not.toMatch(RATE_FIGURE);
+    for(const text of ['Nimodipino 0.2 mg/mL','Nimodipino 30 mg por vía oral',
+      'No se define una velocidad de perfusión intravenosa de nimodipino en el núcleo internacional'])
+      expect(NIMODIPINE_RATE.test(text),text).toBe(false);
+  });
+});
+
+// Lista explícita por guía tomada de la sección canónica; cada cifra ya aparece hoy en la guía.
+const CANON_REVERSE_FIGURES:Record<Key,readonly string[]>={
+  'headache-sah':['6 h','12 h','24 h','<24 h','160-180 mm hg','~160 mm hg','map <65 mm hg','<=10%','2 h',
+    '<=7 d','>7 d','>=70','>=35','>30'],
+  'trauma-major-hemorrhage':['80-90 mm hg','50-60 mm hg','gcs <=8','>=80 mm hg','70-90 g/l','0.9%',
+    'ffp:prbc','1:2','1.5 g/l','3-4 g','1.1-1.3 mmol/l','>50 x 10^9/l','>100 x 10^9/l','5-10 mg',
+    '1 g','10 min','8 h','3 h','0.5-1 g','2-3 times','6-8 h','15 mg/kg','1 ml/min','25-50 mg/kg','2-4 g','<72 h'],
+};
+
+describe('IMP-12 2B · cobertura inversa de cifras canónicas críticas',()=>{
+  it.each(KEYS)('%s · cada cifra crítica listada aparece en canon y guía',key=>{
+    const canon=normalize(getCanonicalGuide(key)!.body);
+    const own=normalize(allGuideText(key));
+    const figures=CANON_REVERSE_FIGURES[key];
+    expect(figures.length).toBeGreaterThanOrEqual(10);
+    for(const figure of figures){
+      expect(canon,`cifra ausente del canon: ${figure}`).toContain(figure);
+      expect(own,`cifra canónica ausente de la guía: ${figure}`).toContain(figure);
+    }
+  });
+  it('trauma · ácido tranexámico conserva la secuencia canónica de 1 g en 10 min + 1 g en 8 h dentro de 3 h',()=>{
+    const own=normalize(allGuideText('trauma-major-hemorrhage'));
+    const canon=normalize(getCanonicalGuide('trauma-major-hemorrhage')!.body);
+    expect(own).toContain('1 g iv en 10 min seguido de 1 g iv en 8 h, lo antes posible y dentro de las 3 h del traumatismo');
+    expect(canon).toContain('1 g iv over 10 min, followed by 1 g iv over 8 h');
+    expect(canon).toContain('within 3 h of injury');
+  });
+});
+
+describe('IMP-12 2B · contrato de selección de alternativas',()=>{
+  it.each(KEYS)('%s · una opción sin confirmar no entra en la propuesta',key=>{
+    for(const branch of guideBranches(key)){
+      const choice=guideChoices(branch.id)[0]!;
+      const plan=build(key,branch.id,{option:choice.id});
+      expect(plan.missing).toContain('Confirmar indicación y exclusiones de la alternativa elegida.');
+      expect(plan.actions.some(a=>a.title.startsWith('Propuesta parcial'))).toBe(false);
+      expect(plan.lines).toEqual([]);
+    }
+  });
+  it.each(KEYS)('%s · una opción de otra rama se rechaza con el mensaje existente',key=>{
+    const all=guideBranches(key).flatMap(b=>guideChoices(b.id).map(c=>({branch:b.id,choice:c})));
+    for(const branch of guideBranches(key)){
+      const own=guideChoices(branch.id);
+      const foreign=all.find(item=>item.branch!==branch.id&&!own.some(c=>c.id===item.choice.id))!;
+      expect(foreign).toBeDefined();
+      const plan=build(key,branch.id,{option:foreign.choice.id,confirmed:true});
+      expect(plan.missing).toContain('Revisar la alternativa. No corresponde a esta rama.');
+      expect(plan.actions.some(a=>a.title.startsWith('Propuesta parcial'))).toBe(false);
+      expect(plan.lines).toEqual([]);
+    }
   });
 });
