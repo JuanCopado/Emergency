@@ -6,12 +6,12 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 82,
-  "dose_statements": 399,
-  "cited": 68,
+  "dose_statements": 403,
+  "cited": 72,
   "pending_fields": 331,
   "by_support": {
-   "all_cited_in_bullet": 2,
-   "module_primary_source_only": 80,
+   "all_cited_in_bullet": 3,
+   "module_primary_source_only": 79,
    "no_dose_statements": 49,
    "no_module_text": 1
   }
@@ -219,13 +219,11 @@
    "module_id": "adult-arrhythmias",
    "registry_primary_source": "ERC/RCUK adult advanced life support",
    "registry_status": "green",
-   "bullets": 10,
+   "bullets": 13,
    "dose_statements": 2,
-   "cited": 1,
-   "pending_evidence_fields": [
-    "**Bradycardia with adverse signs:** atropine 500 micrograms IV, repeat every 3--5 min to a maximum of 3 mg. Do **not** give atropine in high-degree AV block with a wide QRS because it is ineffective and may worsen the bl"
-   ],
-   "field_support": "module_primary_source_only"
+   "cited": 2,
+   "pending_evidence_fields": [],
+   "field_support": "all_cited_in_bullet"
   },
   {
    "module_id": "adult-cardiac-arrest",
@@ -1242,11 +1240,12 @@
    "module_id": "adrenal-crisis",
    "registry_primary_source": "Society for Endocrinology adrenal crisis guidance",
    "registry_status": "green",
-   "bullets": 4,
-   "dose_statements": 1,
-   "cited": 0,
+   "bullets": 7,
+   "dose_statements": 5,
+   "cited": 3,
    "pending_evidence_fields": [
-    "Adult treatment: hydrocortisone 100 mg IV immediately (IM if IV access is delayed), then 200 mg over 24 hours or 50 mg IV/IM every 6 hours. If pharmacy confirms the product/diluent and stability, 200 mg to a final 100 mL"
+    "**Jurisdiction-specific product notice (Spain; do not extrapolate to other countries):** **Actocortina 75 mg** (Spain, CIMA reg. 28824, text revised August 2025, Sec. 2) contains **74.53 mg of hydrocortisone** per vial (",
+    "**Fludrocortisone (mineralocorticoid):** do **not** give fludrocortisone in glucocorticoid-induced or secondary/tertiary adrenal insufficiency (**ESE/Endocrine Society 2024, R 2.12**, strong recommendation against), and "
    ],
    "field_support": "module_primary_source_only"
   },
