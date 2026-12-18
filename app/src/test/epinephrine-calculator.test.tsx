@@ -151,6 +151,17 @@ describe('IMP-12 2A D3 · excepción aprobada del aviso de adrenalina en producc
     expect([...cautions.querySelectorAll('[lang="en"]')].some((n) => n.textContent?.includes('Off-label in Spain (IV infusion in shock)'))).toBe(true);
     expect([...cautions.querySelectorAll('[lang="es"]')]).toHaveLength(0);
   });
+
+  it('ZH sigue mostrando en producción el aviso maestro EN con lang="en"', async () => {
+    vi.stubEnv('DEV', false);
+    await renderAt('/calculator?drug=epinephrine', at, 'zh');
+    // zh es idioma de interfaz revisado: no lleva aviso de estado de idioma; el texto clínico sigue en EN.
+    const cautions = screen.getByTestId('calc-cautions');
+    expect(cautions.textContent).toContain('Off-label in Spain (IV infusion in shock)');
+    expect(cautions.textContent).not.toContain('Uso fuera de ficha');
+    expect([...cautions.querySelectorAll('[lang="en"]')].some((n) => n.textContent?.includes('Off-label in Spain (IV infusion in shock)'))).toBe(true);
+    expect([...cautions.querySelectorAll('[lang="es"]')]).toHaveLength(0);
+  });
 });
 
 describe('IMP-12 2A D3 · bloque de precauciones de la calculadora para todos los fármacos', () => {

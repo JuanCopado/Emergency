@@ -336,23 +336,26 @@ const branches:Record<GuideKey,Branch[]>={
 };
 
 const pregnancyReferral='Si hay gestación o una causa relacionada con el embarazo, seguir la guía obstétrica obstetric-emergencies.';
+const pregnancyMinorReminder='Si puede haber gestación, confirmar con test de embarazo y, si es positivo, seguir también la guía obstétrica.';
 const scope='He confirmado que se trata de un adulto no gestante y he revisado alergias, medicación e interacciones del episodio.';
-// Same explicit textual exclusions as the SNC B pregnancy check (accent-folded), plus the negated forms below;
-// free text never turns a risk into an exclusion unless it is written as such, and an age/gender assumption is never made.
-// Limitación: la gestación se detecta solo por texto libre (historia y literales revisados); no sustituye la
-// valoración clínica. Ante texto ambiguo o no concluyente prevalece remitir a ambas guías (pediatric-shock y
-// obstetric-emergencies). Un antecedente de embarazo no es gestación actual y no dispara por sí solo la remisión obstétrica.
-const pregnancyRiskText=/\b(?:embarazada|gestante|primigesta|multigesta|gestacion|embarazo|pregnant|pregnancy|gestation|gravida|gravidez|gestacao)\b/u;
-const pregnancyExclusionText=/\b(?:no (?:gestante|embarazada|gravida|embarazo|gestacion)|sin (?:embarazo|gestacion)|embarazo descartado|gestacion descartada|not pregnant|no pregnancy|pregnancy (?:excluded|ruled out)|sem gravidez|nao gravida|niega (?:embarazo|gestacion)|test de embarazo negativo|prueba de embarazo negativa|embarazo negativo|descarta(?:do)? embarazo|negative pregnancy test|denies pregnancy|teste de gravidez negativo|nega gravidez)\b/u;
-// Afirmaciones de incertidumbre: "no se descarta embarazo" no es una exclusión explícita.
-const pregnancyUncertainText=/\bno se (?:ha )?(?:descartado|descarta|excluido|excluye)\b[^.;\n]{0,40}\b(?:embarazo|gestacion)\b/u;
-// Antecedentes obstétricos: embarazo previo no equivale a gestación actual.
-const pregnancyHistoryText=/\b(?:embarazo previo|antecedente de embarazo|historia de embarazo)\b/gu;
+// Explicit textual exclusions and obstetric-history phrases are removed from the normalized free text.
+// Any remaining risk term (including postpartum/puerperium) or an uncertainty phrase always counts as
+// gestation; uncertainty phrases are never cancelled by a negation. "Retraso menstrual" and "amenorrea"
+// are neither risk nor uncertainty terms. Age and sex are never used to infer gestation. Detection is
+// limited to free text (history and reviewed literals) and does not replace clinical assessment;
+// ambiguous or inconclusive text always refers to both guides (pediatric-shock and obstetric-emergencies).
+const pregnancyRiskText=/\b(?:embarazada|gestante|primigesta|multigesta|gestacion|embarazo|pregnant|pregnancy|gestation|gravida|gravidez|gestacao|puerperio|puerpera|posparto|postparto|post-parto|pos-parto|postpartum)\b/u;
+const pregnancyExclusionText=/\b(?:no (?:gestante|embarazada|gravida|embarazo|gestacion)|sin (?:embarazo|gestacion)|embarazo descartado|gestacion descartada|not pregnant|no pregnancy|pregnancy (?:excluded|ruled out)|sem gravidez|nao gravida|niega (?:embarazo|gestacion)|test de embarazo negativo|prueba de embarazo negativa|embarazo negativo|descarta(?:do)? embarazo|negative pregnancy test|denies pregnancy|teste de gravidez negativo|nega gravidez)\b/gu;
+// Afirmaciones de incertidumbre: cuentan siempre como riesgo y no pueden ser eliminadas por una negación.
+const pregnancyUncertainText=/\b(?:no se (?:ha )?(?:descartado|descarta|excluido|excluye)\b[^.;\n]{0,40}\b(?:embarazo|gestacion)|sospecha de embarazo|posible embarazo|probable embarazo|embarazo no confirmado)\b/u;
+// Antecedentes obstétricos: embarazo previo no equivale a gestación actual y solo se eliminan como frase.
+const pregnancyHistoryText=/\b(?:embarazo ectopico hace|embarazos previos|gestaciones previas|gesta previa|aborto previo|embarazo previo|antecedente de embarazo|historia de embarazo)\b/gu;
 function pregnancyStated(episode:EpisodePlanFacts){
   const text=[episode.caseText,...(episode.reviewLiterals??[]).map(item=>item.text)].join('\n')
     .normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
-  if(!pregnancyUncertainText.test(text)&&pregnancyExclusionText.test(text))return false;
-  return pregnancyRiskText.test(text.replace(pregnancyHistoryText,' '));
+  if(pregnancyUncertainText.test(text))return true;
+  const rest=text.replace(pregnancyExclusionText,' ').replace(pregnancyHistoryText,' ');
+  return pregnancyRiskText.test(rest);
 }
 
 /** Browse without satisfying checks or creating episode actions. */
@@ -415,11 +418,13 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   if(!branch)hold('*','Seleccionar una rama clínica de esta guía.');
   if(!age||!/^\d+(?:\.\d+)?$/u.test(age)||Number(age)>120)hold('*','Registrar una edad válida en años en la historia.');
   else if(Number(age)<18){
-    const pediatric=key==='undifferentiated-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Neonatos y quemados requieren sus vías específicas.':key==='cardiogenic-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.':'Fuera del alcance de adulto.';
-    const both=key==='undifferentiated-shock'||key==='cardiogenic-shock';
-    if(both&&pregnancyStated(episode))
-      exclude(id,'Menor gestante: fuera del alcance de adulto. Cargar la guía pediatric-shock y la guía obstétrica obstetric-emergencies.','NO INDICADO');
-    else exclude(id,pediatric,'NO INDICADO');
+    if(key==='undifferentiated-shock'||key==='cardiogenic-shock'){
+      const pediatric=key==='undifferentiated-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Neonatos y quemados requieren sus vías específicas.':'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.';
+      if(pregnancyStated(episode))
+        exclude(id,'Menor gestante: fuera del alcance de adulto. Cargar la guía pediatric-shock y la guía obstétrica obstetric-emergencies. '+pregnancyMinorReminder,'NO INDICADO');
+      else exclude(id,pediatric+' '+pregnancyMinorReminder,'NO INDICADO');
+    }
+    else exclude(id,'Fuera del alcance de adulto.','NO INDICADO');
   }
   if(episode.blocking||episode.conflicts.length||episode.needsReview.length)
     hold('*','Resolver los bloqueos, discrepancias y datos pendientes de revisión en la historia.');

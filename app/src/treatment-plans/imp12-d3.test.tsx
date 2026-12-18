@@ -15,6 +15,7 @@ afterEach(cleanup);
 type Key = 'undifferentiated-shock' | 'cardiogenic-shock';
 const UNDIFFERENTIATED = ['hypovolemic', 'distributive', 'cardiogenic', 'obstructive', 'mixed'];
 const CARDIOGENIC = ['cs-hypotension', 'cs-low-output', 'cs-reperfusion', 'cs-mechanical', 'cs-obstructive'];
+const REMINDER = 'Si puede haber gestación, confirmar con test de embarazo y, si es positivo, seguir también la guía obstétrica.';
 const episode = (age: string, caseText: string, reviewLiterals?: EpisodePlanFacts['reviewLiterals']): EpisodePlanFacts => ({
   caseText, values: { age }, facts: {}, conflicts: [], blocking: false,
   allergies: '', meds: '', reconciliation: {}, needsReview: [], baselines: [], notices: [], reviewLiterals,
@@ -92,15 +93,15 @@ describe('IMP-12 2A D3 · menor gestante remite a pediatric-shock y obstetric-em
       }
     }
   });
-  it('un menor no gestante conserva el texto exacto previo sin añadir obstetric-emergencies', () => {
+  it('un menor no gestante conserva el texto exacto previo delante y añade el recordatorio fijo sin añadir obstetric-emergencies', () => {
     for (const branch of UNDIFFERENTIATED) {
       const missing = build('undifferentiated-shock', branch, episode('9', 'Episodio ficticio IMP-12 shock')).missing.join(' ');
-      expect(missing).toContain('Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Neonatos y quemados requieren sus vías específicas.');
+      expect(missing).toContain('Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Neonatos y quemados requieren sus vías específicas. ' + REMINDER);
       expect(missing).not.toContain('obstetric-emergencies');
     }
     for (const branch of CARDIOGENIC) {
       const missing = build('cardiogenic-shock', branch, episode('9', 'Episodio ficticio IMP-12 shock')).missing.join(' ');
-      expect(missing).toContain('Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.');
+      expect(missing).toContain('Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. ' + REMINDER);
       expect(missing).not.toMatch(/Neonatos|quemados/);
       expect(missing).not.toContain('obstetric-emergencies');
     }
@@ -134,6 +135,86 @@ describe('IMP-12 2A D3 · detección de gestación en menores por texto libre (a
     for (const missing of missingOf(`Menor de 16 años con shock. ${phrase}.`)) {
       expect(missing).toContain('pediatric-shock');
       expect(missing).toContain('obstetric-emergencies');
+    }
+  });
+});
+
+describe('IMP-12 2A D3 · COR2 · detección de gestación en menor de 16 años · 18 casos', () => {
+  type Expected = 'solo pediatric-shock' | 'ambas';
+  const guides: [Key, string[]][] = [['undifferentiated-shock', UNDIFFERENTIATED], ['cardiogenic-shock', CARDIOGENIC]];
+  const missingOf = (text: string, inLiterals = false) => guides.flatMap(([key, branches]) =>
+    branches.map((branch) => build(key, branch, inLiterals
+      ? episode('15', 'Episodio ficticio IMP-12 shock', [{ text, document: 'Historia' }])
+      : episode('15', text)).missing.join(' ')));
+  const expectCase = (text: string, expected: Expected, inLiterals = false) => {
+    for (const missing of missingOf(text, inLiterals)) {
+      expect(missing).toContain('pediatric-shock');
+      if (expected === 'ambas') expect(missing).toContain('obstetric-emergencies');
+      else expect(missing).not.toContain('obstetric-emergencies');
+    }
+  };
+  const cases: [string, Expected][] = [
+    ['niega embarazo', 'solo pediatric-shock'],
+    ['test de embarazo negativo', 'solo pediatric-shock'],
+    ['no gestante', 'solo pediatric-shock'],
+    ['embarazo descartado', 'solo pediatric-shock'],
+    ['embarazo previo', 'solo pediatric-shock'],
+    ['embarazo ectopico hace 2 anos', 'solo pediatric-shock'],
+    ['embarazada', 'ambas'],
+    ['embarazo previo, actualmente gestante', 'ambas'],
+    ['no se descarta embarazo', 'ambas'],
+    ['sospecha de embarazo, test de embarazo negativo hace un mes', 'ambas'],
+    ['test de embarazo negativo. Sospecha de embarazo', 'ambas'],
+    ['puerperio', 'ambas'],
+    ['posparto de 5 dias', 'ambas'],
+    ['retraso menstrual, niega embarazo', 'solo pediatric-shock'],
+    ['', 'solo pediatric-shock'],
+  ];
+  it.each(cases)('caseText «%s» -> %s', (phrase, expected) => {
+    expectCase(phrase ? `Menor de 16 años con shock. ${phrase}.` : 'Menor de 16 años con shock.', expected);
+  });
+  const literalCases: [string, Expected][] = [
+    ['puerperio', 'ambas'],
+    ['posparto de 5 dias', 'ambas'],
+    ['retraso menstrual, niega embarazo', 'solo pediatric-shock'],
+  ];
+  it.each(literalCases)('reviewLiterals «%s» -> %s', (phrase, expected) => {
+    expectCase(`Menor de 16 años con shock. ${phrase}.`, expected, true);
+  });
+});
+
+describe('IMP-12 2A D3 · COR2 · recordatorio fijo en bloqueos de menor de 18 años', () => {
+  const guides: [Key, string[]][] = [['undifferentiated-shock', UNDIFFERENTIATED], ['cardiogenic-shock', CARDIOGENIC]];
+  it.each(guides)('%s · todas las ramas de un menor (gestante o no) llevan el literal al final', (key, branches) => {
+    for (const branch of branches) {
+      for (const text of ['Menor de 15 años con shock.', 'Menor de 15 años con shock. gestante']) {
+        const missing = build(key, branch, episode('15', text)).missing.join(' ');
+        expect(missing).toContain(REMINDER);
+        expect(missing.endsWith(' ' + REMINDER)).toBe(true);
+        expect(missing).toContain('pediatric-shock');
+        if (text.includes('gestante')) {
+          expect(missing).toContain('Menor gestante');
+          expect(missing).toContain('obstetric-emergencies');
+        } else {
+          expect(missing).not.toContain('obstetric-emergencies');
+        }
+      }
+    }
+  });
+  it('no añade el recordatorio a otra guía', () => {
+    for (const key of guideKeys.filter((k) => k !== 'undifferentiated-shock' && k !== 'cardiogenic-shock')) {
+      const branch = guideBranches(key)[0]!;
+      const plan = buildGuideCase(key, branch.id, yes(branch.checks), episode('9', 'Menor de 9 años con shock'));
+      expect(plan.missing.join(' ')).not.toContain(REMINDER);
+    }
+  });
+  it('no añade el recordatorio a un adulto', () => {
+    for (const [key, branches] of guides) {
+      for (const branch of branches) {
+        const missing = build(key, branch, episode('40', 'Adulto con shock')).missing.join(' ');
+        expect(missing).not.toContain(REMINDER);
+        expect(missing).not.toContain('Fuera del alcance de adulto.');
+      }
     }
   });
 });

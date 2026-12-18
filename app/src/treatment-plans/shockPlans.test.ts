@@ -476,14 +476,14 @@ describe('IMP-12 2A · D1 · menor de edad',()=>{
   it('undifferentiated-shock · el bloqueo remite a pediatric-shock y a las vías de neonatos y quemados (frase del canon)',()=>{
     for(const branch of UNDIFFERENTIATED){
       const plan=build('undifferentiated-shock',branch,{},episode('9'));
-      expect(plan.missing.join(' ')).toContain('Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Neonatos y quemados requieren sus vías específicas.');
+      expect(plan.missing.join(' ')).toContain('Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Neonatos y quemados requieren sus vías específicas. Si puede haber gestación, confirmar con test de embarazo y, si es positivo, seguir también la guía obstétrica.');
       expect(plan.actions[0]!.status).toBe('NO INDICADO');
     }
   });
   it('cardiogenic-shock · P4: el bloqueo remite a pediatric-shock con su línea mínima de canon, sin neonatos ni quemados',()=>{
     for(const branch of CARDIOGENIC.filter(b=>b!=='cs-obstructive')){
       const plan=build('cardiogenic-shock',branch,{},episode('9'));
-      expect(plan.missing).toContain('Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.');
+      expect(plan.missing).toContain('Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Si puede haber gestación, confirmar con test de embarazo y, si es positivo, seguir también la guía obstétrica.');
       expect(plan.missing.join(' ')).not.toMatch(/Neonatos|quemados/);
       expect(plan.actions[0]!.status).toBe('NO INDICADO');
     }
