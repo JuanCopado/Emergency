@@ -36,12 +36,12 @@
       "bytes_lf": 43359
     },
     "clinical/modules/neurologic.md": {
-      "sha256_lf": "13e553da550e861d4ae97e52c87b67fbc152a2183e210e15d3e8a9c7dc31249e",
-      "bytes_lf": 34445
+      "sha256_lf": "3c1f842abce50b4c777cc1ee05765d8a54f17cc461207d62dd7befbd3b2d5833",
+      "bytes_lf": 42346
     },
     "clinical/modules/procedures-pharmacology.md": {
-      "sha256_lf": "600e37e3bf2780d9eaee225777fdeb8719bbbc2abee85909c2d17fdb8575ad95",
-      "bytes_lf": 52549
+      "sha256_lf": "31c27cfbaffe62a7f4999c7c038241449a0fbc799094cc2824bdeeae5c8cd8f7",
+      "bytes_lf": 53702
     },
     "clinical/modules/renal-metabolic.md": {
       "sha256_lf": "f996345dfb8cd946273bc5eeb359d6f60fdeef68818dfc9b2bcd649664135831",
@@ -52,8 +52,8 @@
       "bytes_lf": 148115
     },
     "clinical/modules/trauma-surgical.md": {
-      "sha256_lf": "64d7e8f587755a61cdf7295a33bd7a9a3a25b667e0f60d5a76cb9c3c639eeb6e",
-      "bytes_lf": 41541
+      "sha256_lf": "f441308d10e3d56a38e30f77728d9988892061c34494817cf632e21b72a4df6f",
+      "bytes_lf": 47537
     },
     "clinical/pharmacology/corticosteroids.json": {
       "sha256_lf": "48a87025fcf2484dd5c8b4d2d4a701ab107b2042671e4a031770faa6c2ffe499",
@@ -80,12 +80,12 @@
       "bytes_lf": 2248
     },
     "clinical/references/evidence-registry.json": {
-      "sha256_lf": "5419fa367600d4fe4335d48aa14e372b385cefe09521d1f4df73d52af4acc230",
-      "bytes_lf": 290358
+      "sha256_lf": "ef82ed3a4126821186ca27c694e38634ce3df3c0db2fead01ebac23453d3c0a0",
+      "bytes_lf": 291061
     },
     "clinical/references/evidence-sources.json": {
-      "sha256_lf": "c8b7655b38a35b8951190d87596ba067c184cfe92cbd901721fe632387187c7e",
-      "bytes_lf": 250310
+      "sha256_lf": "49ebceff8e893ed7ce72610c2b569f889f4b8e724249152b6fb2cada8bcb64f4",
+      "bytes_lf": 250565
     },
     "clinical/references/module-index.md": {
       "sha256_lf": "1e06e639bb7e89487b4ac6dfbdc4ea534ef1f2cf59f161eb75f937657ac52301",

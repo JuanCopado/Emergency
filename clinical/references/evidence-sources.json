@@ -1572,6 +1572,25 @@
       ]
     },
     {
+      "source_id": "src-9ee047e2",
+      "title": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1161/STR.0000000000000436",
+      "persistent_id": "doi:10.1161/STR.0000000000000436",
+      "version": "AHA/ASA SAH 2023; ACEP 2019; NICE NG228 (2022) corroboration; ESO/EANS/ESMINT aneurysmal SAH guideline 2026 (Eur Stroke J 2026;11(5):aakag043; doi:10.1093/esj/aakag043; published 2026-05-06) registered 2026-12-17, pending reconciliation",
+      "publication_date": null,
+      "last_verified": "2026-12-13",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "headache-sah"
+      ]
+    },
+    {
       "source_id": "src-a191e195",
       "title": "RCH/PIC Adrenal crisis and acute adrenal insufficiency current + Starship Stress Steroid Management 2024",
       "organization": null,
@@ -2010,25 +2029,6 @@
       "compound_identity": false,
       "modules": [
         "acute-spinal-cord-compression"
-      ]
-    },
-    {
-      "source_id": "src-ae867283",
-      "title": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
-      "organization": "AHA/ASA",
-      "source_type": "guideline",
-      "url": "https://doi.org/10.1161/STR.0000000000000436",
-      "persistent_id": "doi:10.1161/STR.0000000000000436",
-      "version": "AHA/ASA SAH 2023; ACEP; NICE NG228 corroboration",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "headache-sah"
       ]
     },
     {
@@ -5851,7 +5851,7 @@
     ],
     "headache-sah": [
       {
-        "source_id": "src-ae867283",
+        "source_id": "src-9ee047e2",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }

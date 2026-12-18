@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 82,
-  "dose_statements": 389,
-  "cited": 64,
-  "pending_fields": 325,
+  "dose_statements": 399,
+  "cited": 68,
+  "pending_fields": 331,
   "by_support": {
    "all_cited_in_bullet": 2,
    "module_primary_source_only": 80,
@@ -872,13 +872,17 @@
    "module_id": "trauma-major-hemorrhage",
    "registry_primary_source": "European trauma sixth edition2023; DGS011/2013 updated2017",
    "registry_status": "green",
-   "bullets": 13,
-   "dose_statements": 3,
+   "bullets": 17,
+   "dose_statements": 7,
    "cited": 0,
    "pending_evidence_fields": [
+    "**Haemodynamic, fluid and haemoglobin targets (2023 European trauma guideline):** in the initial phase following trauma **without brain injury**, target a restrictive volume-replacement / permissive hypotension strategy ",
     "**Tranexamic acid:** in a trauma patient who is bleeding or at risk of significant bleeding, give as soon as possible and within 3 hours of injury: **1 g IV over 10 min, followed by 1 g IV over 8 h**. Do not substitute t",
+    "**Tranexamic acid product labeling and contraindications (off-label in trauma):** trauma use of tranexamic acid is **off-label** relative to national product labeling; Spanish product information (**Amchafibrin 500 mg** ",
     "**Fibrinogen:** treat major bleeding with hypofibrinogenaemia when Clauss fibrinogen is **<=1.5 g/L** or VEM shows functional fibrinogen deficit. The 2023 European guideline suggests an initial **3--4 g fibrinogen concen",
-    "**Calcium:** monitor ionised calcium during major trauma/massive transfusion and maintain it in the normal range (approximately **1.1--1.3 mmol/L**). Correct hypocalcaemia promptly; the European guideline prefers calcium"
+    "**Calcium:** monitor ionised calcium during major trauma/massive transfusion and maintain it in the normal range (approximately **1.1--1.3 mmol/L**). Correct hypocalcaemia promptly; the European guideline prefers calcium",
+    "Reverse anticoagulation using the dedicated `anticoagulation-reversal` pathway. PCC for VKA/DOAC-related bleeding must follow the agent-specific pathway rather than the historical blanket DGS ROTEM/PCC algorithm. For ble",
+    "**Direct oral factor-Xa inhibitors and andexanet alfa (availability and regulatory status):** although the 2023 European trauma guideline (**Rec 34, Grade 2C**, pre-ANNEXA-I) suggested **andexanet alfa** for life-threate"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1085,13 +1089,14 @@
   },
   {
    "module_id": "headache-sah",
-   "registry_primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
-   "registry_status": "green",
-   "bullets": 5,
-   "dose_statements": 1,
-   "cited": 0,
+   "registry_primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
+   "registry_status": "yellow",
+   "bullets": 11,
+   "dose_statements": 6,
+   "cited": 4,
    "pending_evidence_fields": [
-    "Use a validated SAH pathway and document time from onset to CT. In a neurologically intact patient scanned within 6 hours, a technically adequate modern noncontrast CT interpreted by an appropriately experienced reader m"
+    "Use a validated SAH pathway and document time from onset to CT. In a neurologically intact patient scanned within 6 hours, a technically adequate modern noncontrast CT interpreted by an appropriately experienced reader m",
+    "**Nimodipine route by jurisdiction and product label (no universal \"enteral only, never IV\" claim):** **United States** labeling covers enteral formulations only: **nimodipine 30 mg** capsules (DailyMed `e65d5108`) carry"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1369,12 +1374,13 @@
    "registry_primary_source": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
    "registry_status": "green",
    "bullets": 49,
-   "dose_statements": 18,
+   "dose_statements": 19,
    "cited": 4,
    "pending_evidence_fields": [
     "Hemorragia no vital o INR supraterapéutico sin sangrado: no aplicar automáticamente 10 mg IV + PCC; seguir protocolo específico por INR, riesgo y necesidad de procedimiento.",
     "Antídoto específico: **idarucizumab 5 g IV**, administrado como **2 × 2.5 g consecutivos** para hemorragia vital/no controlada o cirugía urgente indicada.",
     "Rebote de dabigatrán puede ocurrir en carga alta o IRA; repetir pruebas/clínica. Según Praxbind 4.2, una **segunda tanda de 5 g** puede considerarse tras una primera completa si hay reaparición de sangrado clínicamente r",
+    "Antídoto específico con indicación en la ficha EMA para hemorragia vital/no controlada: **andexanet alfa (Ondexxya)**. La FDA comunicó el18/12/2025 que el riesgo tromboembólico grave hacía desfavorable su balance benefic",
     "**Baja dosis:** bolo **400 mg IV** (objetivo ~30 mg/min), luego **4 mg/min durante 120 min** = 480 mg.",
     "**Alta dosis:** bolo **800 mg IV**, luego **8 mg/min durante 120 min** = 960 mg.",
     "apixabán ≤5 mg y última dosis <8 h: baja; >5 mg y <8 h: alta; ≥8 h: baja;",
