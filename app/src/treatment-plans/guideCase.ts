@@ -347,7 +347,7 @@ const scope='He confirmado que se trata de un adulto no gestante y he revisado a
 const pregnancyRiskText=/\b(?:embarazada|gestante|primigesta|multigesta|gestacion|embarazo|pregnant|pregnancy|gestation|gravida|gravidez|gestacao|puerperio|puerpera|posparto|postparto|post-parto|pos-parto|postpartum)\b/u;
 const pregnancyExclusionText=/\b(?:no (?:gestante|embarazada|gravida|embarazo|gestacion)|sin (?:embarazo|gestacion)|embarazo descartado|gestacion descartada|not pregnant|no pregnancy|pregnancy (?:excluded|ruled out)|sem gravidez|nao gravida|niega (?:embarazo|gestacion)|test de embarazo negativo|prueba de embarazo negativa|embarazo negativo|descarta(?:do)? embarazo|negative pregnancy test|denies pregnancy|teste de gravidez negativo|nega gravidez)\b/gu;
 // Afirmaciones de incertidumbre: cuentan siempre como riesgo y no pueden ser eliminadas por una negación.
-const pregnancyUncertainText=/\b(?:no se (?:ha )?(?:descartado|descarta|excluido|excluye)\b[^.;\n]{0,40}\b(?:embarazo|gestacion)|sospecha de embarazo|posible embarazo|probable embarazo|embarazo no confirmado)\b/u;
+const pregnancyUncertainText=/\b(?:no (?:se )?(?:ha )?(?:descartado|descarta|excluido|excluye)\b[^.;\n]{0,40}\b(?:embarazo|gestacion)|sospecha de embarazo|posible embarazo|probable embarazo|embarazo no confirmado)\b/u;
 // Antecedentes obstétricos: embarazo previo no equivale a gestación actual y solo se eliminan como frase.
 const pregnancyHistoryText=/\b(?:embarazo ectopico hace|embarazos previos|gestaciones previas|gesta previa|aborto previo|embarazo previo|antecedente de embarazo|historia de embarazo)\b/gu;
 function pregnancyStated(episode:EpisodePlanFacts){

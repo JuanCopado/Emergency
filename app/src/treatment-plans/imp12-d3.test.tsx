@@ -167,6 +167,11 @@ describe('IMP-12 2A D3 · COR2 · detección de gestación en menor de 16 años 
     ['test de embarazo negativo. Sospecha de embarazo', 'ambas'],
     ['puerperio', 'ambas'],
     ['posparto de 5 dias', 'ambas'],
+    ['no descarta embarazo', 'ambas'],
+    ['no ha descartado embarazo', 'ambas'],
+    ['no embarazada pero puerpera', 'ambas'],
+    ['gestante de 20 semanas, niega embarazo previo', 'ambas'],
+    ['descarta embarazo', 'solo pediatric-shock'],
     ['retraso menstrual, niega embarazo', 'solo pediatric-shock'],
     ['', 'solo pediatric-shock'],
   ];
