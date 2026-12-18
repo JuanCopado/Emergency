@@ -14,11 +14,13 @@ import paths from '../clinical-guides/decisionPaths.json';
 
 const clear={blocking:false,conflicts:[],needsReview:[]};
 // Explicit per key (audit m-4), never derived from the catalogue: the six earlier guides keep their drafts,
-// the two shock guides have no translation file and stay pending with the notice and the voluntary original.
+// the four later guides (two shock, SAH, major trauma haemorrhage) have no translation file and stay pending
+// with the notice and the voluntary original.
 const expectedReason:Record<GuideKey,'draft'|'no_translation'>={
   'potassium-emergencies':'draft','hypertensive-emergencies':'draft','cns-infection':'draft','upper-gi-bleeding':'draft',
   'cardiac-tamponade-pericardial-emergency':'draft','tension-pneumothorax':'draft',
   'undifferentiated-shock':'no_translation','cardiogenic-shock':'no_translation',
+  'headache-sah':'no_translation','trauma-major-hemorrhage':'no_translation',
 };
 afterEach(()=>{cleanup();vi.restoreAllMocks();document.body.classList.remove('print-plan-document');});
 describe('IMP-12 · consulta inicial sin prescripción',()=>{
@@ -182,7 +184,7 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     await i18n.changeLanguage('es');
     const view=(version:number)=><MemoryRouter><GuidePlans key={version} episode={{...clear,blocking:true}}/></MemoryRouter>;
     const {rerender}=render(view(1));
-    expect(guideKeys).toHaveLength(8);
+    expect(guideKeys).toHaveLength(10);
     const print=vi.spyOn(window,'print').mockImplementation(()=>{});
     for(const id of guideKeys){
       fireEvent.click(screen.getByRole('button',{name:titles[id][0]!}));

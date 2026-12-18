@@ -139,6 +139,81 @@ const options:Record<string,Choice[]>={
       confirm:'He confirmado hipoperfusión persistente por bajo gasto y he corregido antes la presión, el ritmo, la precarga y la causa reversible. He revisado taquiarritmia, isquemia e hipotensión.',
       detail:'Añadir un inotrópico solo ante hipoperfusión persistente por bajo gasto, tras corregir presión, ritmo, precarga y causa reversible. Titular según perfusión y gasto cardiaco. Detener o reducir ante taquiarritmia, isquemia o hipotensión que empeora. La milrinona no sustituye por defecto a otro inotrópico en hipotensión o insuficiencia renal. Sin dosis, concentración ni velocidad en esta propuesta. Dosis, rango de inicio, preparación, concentración y velocidad: fuente única en vasoactive-inotrope-infusions y en la calculadora de perfusiones, que siguen pendientes de revisión clínica y sujetas a producto y protocolo local. Consultar el módulo de perfusiones de vasoactivos e inotrópicos y la calculadora de perfusiones.'},
     csVolume],
+  'sah-ct-negative-lp':[
+    {id:'sah-lp-conditional',label:'Punción lumbar condicional tras TC negativa >6 h',source:'6171c0c204afde',
+      confirm:'He confirmado TC sin contraste negativa con >6 horas desde el inicio o déficit neurológico nuevo y he valorado el momento permitido (al menos 12 horas desde el inicio) y el riesgo residual.',
+      detail:'Punción lumbar condicional · NICE NG228 1.1.12–1.1.13: si la TC negativa se realizó >6 horas tras el inicio, considerar punción lumbar, permitiendo al menos 12 horas (≥12 h) desde el inicio antes de realizarla. ACEP 2019 (nivel C, citado vía AHA/ASA 2023 §4): si persiste riesgo residual significativo tras una TC negativa, puede plantearse punción lumbar o CTA según experiencia local y decisión compartida; no equiparar CTA con punción lumbar bajo criterios AHA clase 1.'},
+    {id:'sah-cta-shared',label:'CTA condicional tras TC negativa si persiste riesgo residual',source:'6171c0c204afde',
+      confirm:'He valorado riesgo residual significativo, experiencia local y decisión compartida; sé que CTA no equivale a punción lumbar bajo criterios AHA clase 1.',
+      detail:'CTA condicional · ACEP 2019 (nivel C, citado vía AHA/ASA 2023 §4): si persiste riesgo residual significativo tras una TC negativa, puede plantearse punción lumbar o CTA según experiencia local y decisión compartida; explicar el distinto balance de falsos positivos/aneurismas incidentales y del procedimiento. No equiparar CTA con punción lumbar bajo criterios AHA clase 1.'},
+  ],
+  'sah-ct-negative-under6h':[
+    {id:'sah-local-ct-pathway',label:'Vía local de descarte con TC moderna antes de 6 h',
+      confirm:'He confirmado paciente neurológicamente íntegro, TC dentro de las 6 horas, estudio moderno técnicamente adecuado interpretado por lector experimentado o neurorradiólogo y ausencia de déficit neurológico nuevo.',
+      detail:'En un paciente neurológicamente íntegro explorado dentro de las 6 horas, una TC sin contraste moderna, técnicamente adecuada e interpretada por un lector experimentado puede completar la vía de descarte según la guía local; no generalizar a estudios tardíos, de mala calidad o clínicamente discordantes.'},
+  ],
+  'sah-confirmed-nimodipine':[
+    {id:'sah-nimodipine-enteral',label:'Nimodipino enteral u oral preferido',
+      confirm:'He confirmado HSA aneurismática y he revisado la vía enteral u oral, la función hepática y que el nimodipino no retrasa la imagen ni el cierre del aneurisma.',
+      detail:'Las guías prefieren la vía enteral u oral para reducir la isquemia cerebral tardía: AHA/ASA 2023 §8.3 rec 1: nimodipino enteral precoz (COR 1, LOE A); ESO/EANS/ESMINT 2026: nimodipino oral (recomendación fuerte, evidencia de alta certeza); NICE NG228 1.2.1: considerar nimodipino enteral. No usar como tratamiento genérico de cefalea ni hipertensión y no retrasar imagen ni cierre.'},
+    {id:'sah-nimodipine-iv-specialist',label:'Nimodipino IV solo en contexto especializado si el enteral no es adecuado',
+      confirm:'He confirmado HSA aneurismática, que el tratamiento enteral no es adecuado y que existe contexto especializado; he revisado el bloque regulatorio por jurisdicción y no hay velocidad de perfusión intravenosa de nimodipino definida en el núcleo internacional.',
+      detail:'NICE NG228 1.2.2: usar nimodipino IV solo en un contexto especializado cuando el tratamiento enteral no sea adecuado. Nunca inyectar ni administrar por vía parenteral el contenido de cápsulas de nimodipino ni de solución oral (se han notificado muertes). No se define una velocidad de perfusión intravenosa de nimodipino en el núcleo internacional; consultar adaptadores nacionales verificados y la disponibilidad por jurisdicción en el bloque regulatorio.'},
+  ],
+  'sah-bp-before-securing':[
+    {id:'sah-consensus-lowering',label:'Descenso cauteloso de presión por consenso de expertos ESO 2026',
+      confirm:'He confirmado HSA aneurismática antes del cierre y PAS persistentemente >160–180 mm Hg tras analgesia; sé que es consenso de expertos (11/13) de certeza muy baja y no una recomendación basada en evidencia, no conciliado con AHA como objetivo único.',
+      detail:'ESO/EANS/ESMINT 2026 PICO 1b, por consenso de expertos (11/13): si la PAS permanece persistentemente >160–180 mm Hg tras analgesia, nimodipino oral y cateterismo urinario cuando sea necesario; un descenso cauteloso hacia PAS ~160 mm Hg puede considerarse mediante perfusión continua de acción corta (p. ej., labetalol, evitando diuréticos) con reducción de MAP ≤10% en 2 horas. Solo consenso, no conciliado con AHA como un único objetivo.'},
+  ],
+  'sah-euvolemia-seizures':[
+    {id:'sah-eeg-continuous',label:'Monitorización EEG continua · solo con alguna de las siete condiciones de AHA/ASA §8.5 rec 1',
+      confirm:'He confirmado HSA aneurismática y al menos una de las siete condiciones de AHA/ASA 2023 §8.5 rec 1; he valorado la monitorización EEG continua como razonable.',
+      detail:'AHA/ASA 2023 §8.5 rec 1 (COR 2a, LOE B-NR): la monitorización con EEG continuo para detectar crisis es razonable en pacientes con HSA aneurismática y al menos uno de: exploración neurológica fluctuante, estado mental deprimido, aneurisma roto de la arteria cerebral media, HSA de alto grado, hemorragia intracerebral, hidrocefalia o infarto cortical; no se extiende a la HSA de bajo grado con exploración neurológica normal y estable (decisión clínica del proyecto, Dr. Juan Copado Ceballos, 17/12/2026). ESO/EANS/ESMINT 2026 no contiene recomendación PICO sobre profilaxis anticrisis.'},
+    {id:'sah-prophylaxis-high-risk',label:'Profilaxis anticrisis solo con rasgos de alto riesgo',
+      confirm:'He confirmado HSA aneurismática, rasgos de alto riesgo y que la profilaxis anticrisis solo puede ser razonable en ese contexto; he evitado fenitoína.',
+      detail:'AHA/ASA 2023 §8.5 rec 2 (COR 2b, LOE B-NR): la profilaxis anticrisis puede ser razonable solo con rasgos de alto riesgo. La profilaxis rutinaria sin rasgos de alto riesgo no es beneficiosa (§8.5 rec 3: COR 3: No Benefit, LOE B-R). La fenitoína para prevención de crisis debe evitarse (§8.5 rec 4: COR 3: Harm, LOE B-NR).'},
+  ],
+  'sah-transfer-high-volume':[
+    {id:'sah-transfer-high-volume-referral',label:'Traslado precoz a centro de alto volumen con unidad neurocrítica',
+      confirm:'He confirmado HSA aneurismática en hospital de bajo volumen o sin unidad neurocrítica y he revisado recursos de traslado y centro receptor.',
+      detail:'Trasladar precozmente desde hospitales de bajo volumen a un centro de alto volumen (AHA/ASA 2023 §5: COR 1, LOE B-NR), con manejo en unidad neurocrítica dedicada (AHA/ASA 2023 §5: COR 1, LOE B-NR; NICE NG228 1.1.16: discusión urgente de traslado a un centro neuroquirúrgico especialista).'},
+  ],
+  'trauma-bleeding-control':[
+    {id:'trauma-massive-protocol',label:'Activación del protocolo local de hemorragia masiva',
+      confirm:'He confirmado sangrado crítico o sospecha fuerte y he activado pronto el protocolo local de hemorragia masiva.',
+      detail:'Activar pronto el protocolo local de hemorragia masiva cuando exista sangrado crítico o sospecha fuerte; controlar de inmediato el sangrado externo y perseguir la hemostasia definitiva operativa o intervencionista sin demora.'},
+  ],
+  'trauma-fluid-targets':[
+    {id:'trauma-restrictive-target',label:'Estrategia restrictiva con objetivos de presión según lesión cerebral',
+      confirm:'He confirmado ausencia de lesión cerebral o TCE grave (GCS ≤8), he fijado el objetivo de presión correspondiente y he revisado perfusión y respuesta a líquidos.',
+      detail:'En trauma sin lesión cerebral, estrategia restrictiva de reposición de volumen/hipotensión permisiva con PAS 80–90 mm Hg (PAM 50–60 mm Hg) hasta controlar el sangrado mayor (Grado 1B, Rec 13); en TCE grave (GCS ≤8), mantener PAM ≥80 mm Hg (Grado 1C, Rec 13). Iniciar con 0.9% cloruro sódico o cristaloide balanceado; evitar soluciones hipotónicas como lactato de Ringer en trauma craneal grave y restringir coloides.'},
+  ],
+  'trauma-blood-components':[
+    {id:'trauma-fibrinogen',label:'Repleción de fibrinógeno si Clauss ≤1.5 g/L o déficit funcional por VEM',
+      confirm:'He confirmado hemorragia mayor con hipofibrinogenemia (Clauss ≤1.5 g/L o déficit funcional por VEM) y he revisado la repetición guiada por VEM/laboratorio.',
+      detail:'Fibrinógeno · Tratar hemorragia mayor con hipofibrinogenemia cuando el fibrinógeno de Clauss sea ≤1.5 g/L o el VEM muestre déficit funcional de fibrinógeno: concentrado de fibrinógeno inicial 3–4 g (o crioprecipitado equivalente), con repetición guiada por VEM/laboratorio. El marco histórico/local DGS 25–50 mg por kg / 2–4 g no es el único objetivo actual.'},
+    {id:'trauma-calcium',label:'Cloruro cálcico preferido; no sustituir volúmenes iguales de gluconato',
+      confirm:'He revisado calcio ionizado y riesgo de hipocalcemia; sé que la guía europea prefiere cloruro cálcico y que no se sustituyen volúmenes iguales de cloruro cálcico y gluconato cálcico.',
+      detail:'Calcio ionizado · Monitorizar calcio ionizado durante trauma mayor/transfusión masiva y mantenerlo en el rango normal (aproximadamente 1.1–1.3 mmol/L). Corregir la hipocalcemia pronto; la guía europea prefiere cloruro cálcico. Recordar que 10 mL de cloruro cálcico al 10% contiene sustancialmente más calcio elemental que 10 mL de gluconato cálcico al 10%; no sustituir volúmenes iguales.'},
+  ],
+  'trauma-txa':[
+    {id:'trauma-txa-guideline',label:'Ácido tranexámico · pauta de guía en trauma (off-label)',source:'305cc1d7d8cd28',
+      confirm:'He confirmado trauma con hemorragia o riesgo de hemorragia significativa dentro de las 3 horas, he revisado contraindicaciones y sé que el uso en trauma es off-label; no espero ROTEM/TEG.',
+      detail:'Pauta de guía (Guía europea de trauma 2023): ácido tranexámico 1 g IV en 10 min seguido de 1 g IV en 8 h, lo antes posible y dentro de las 3 horas del traumatismo. No esperar ROTEM/TEG. Uso en trauma off-label respecto a la ficha nacional; pauta de ficha distinta (CIMA 53939 §4.2): fibrinólisis local 0.5–1 g IV 2–3 veces al día; fibrinólisis general 1 g IV cada 6–8 h (aprox. 15 mg por kg) en inyección IV lenta (máximo 1 mL/min, §4.4). No usar el texto DGS inconsistente (1 mg por kg y hora o 1 g cada 8 h) como régimen CRASH-2 estándar.'},
+  ],
+  'trauma-reversal':[
+    {id:'trauma-vka-pcc',label:'VKA: PCC precoz más fitomenadiona (vitamina K1) 5–10 mg IV',
+      confirm:'He confirmado hemorragia traumática en tratamiento con antagonistas de vitamina K y he revisado la reversión emergente con PCC precoz más fitomenadiona (vitamina K1).',
+      detail:'La Guía europea de trauma 2023 recomienda reversión emergente con concentrado de complejo protrombínico (PCC) precoz más fitomenadiona (vitamina K1) 5–10 mg IV (Grado 1A, Rec 33).'},
+    {id:'trauma-andexanet-conditional',label:'Andexanet alfa · opción condicionada por disponibilidad, sin preferencia sobre PCC',
+      confirm:'He confirmado hemorragia mortal o no controlada con apixabán o rivaroxabán, disponibilidad del producto y ausencia de cirugía urgente; he revisado edoxabán/enoxaparina excluidos y la advertencia de riesgo trombótico mayor; no lo propongo con preferencia sobre PCC.',
+      detail:'Aunque la Guía europea de trauma 2023 (Rec 34, Grado 2C, pre-ANNEXA-I) sugería andexanet alfa para hemorragia mortal o no controlada con apixabán o rivaroxabán, andexanet alfa es solo una opción condicionada por disponibilidad con advertencia de riesgo trombótico mayor y sin preferencia sobre PCC (ruta anticoagulation-reversal). EMA Ondexxya: indicado solo en adultos con apixabán o rivaroxabán que requieren reversión por hemorragia mortal o no controlada (§4.1); advierte eventos trombóticos arteriales y venosos a menudo <72 h (§4.4), no es adecuado antes de cirugía urgente y no se recomienda para edoxabán o enoxaparina.'},
+  ],
+  'trauma-rfvii-rescue':[
+    {id:'trauma-rfvii-rescue-conditional',label:'rFVIIa de rescate off-label solo tras medidas y control definitivo',
+      confirm:'He confirmado hemorragia mayor y coagulopatía traumática persistentes pese a control definitivo, hemoderivados/fibrinógeno, antifibrinolítico y corrección de hipotermia, hipocalcemia y acidosis grave; no es hemorragia intracraneal traumática aislada; he revisado riesgo trombótico y decisión especializada.',
+      detail:'No usar rFVIIa recombinante activado como primera línea. Considerar rescate off-label solo si persisten hemorragia mayor y coagulopatía traumática pese al control definitivo de la hemorragia, hemoderivados/fibrinógeno, terapia antifibrinolítica y corrección de hipotermia, hipocalcemia y acidosis grave. No está apoyado para hemorragia intracraneal traumática aislada.'},
+  ],
 };
 
 export const isVaricealFocus=(id:string)=>id==='esophageal'||id==='gastric';
