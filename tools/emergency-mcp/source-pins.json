@@ -36,12 +36,12 @@
       "bytes_lf": 43359
     },
     "clinical/modules/neurologic.md": {
-      "sha256_lf": "78276c8249e743562c9ef13d7ae1ec9e33d18478bc8dc4b13666460929a78420",
-      "bytes_lf": 42029
+      "sha256_lf": "828a17ff4da45b3aeaab7d4fcd46865f8f16aa2c9eb53f495343566a0a2af042",
+      "bytes_lf": 42331
     },
     "clinical/modules/procedures-pharmacology.md": {
-      "sha256_lf": "c41761a9d119d4e42829d09398ea9abf4c0fe796981b0a61e67503a4ced1d80e",
-      "bytes_lf": 53435
+      "sha256_lf": "31c27cfbaffe62a7f4999c7c038241449a0fbc799094cc2824bdeeae5c8cd8f7",
+      "bytes_lf": 53702
     },
     "clinical/modules/renal-metabolic.md": {
       "sha256_lf": "f996345dfb8cd946273bc5eeb359d6f60fdeef68818dfc9b2bcd649664135831",
