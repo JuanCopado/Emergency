@@ -36,8 +36,8 @@
       "bytes_lf": 43359
     },
     "clinical/modules/neurologic.md": {
-      "sha256_lf": "3bfcc3ee2bb51464045be3ed981865575f1cbaa97c1b5953cdfb9625aae11922",
-      "bytes_lf": 41527
+      "sha256_lf": "4306c0d923f0daa56689e87b6d8fcc2f1c74305a2186998d60d76887faa442cb",
+      "bytes_lf": 41509
     },
     "clinical/modules/procedures-pharmacology.md": {
       "sha256_lf": "600e37e3bf2780d9eaee225777fdeb8719bbbc2abee85909c2d17fdb8575ad95",
@@ -52,8 +52,8 @@
       "bytes_lf": 148115
     },
     "clinical/modules/trauma-surgical.md": {
-      "sha256_lf": "1a1a361753190d67e9e4eaf668e1fd967918b6cb701ea54acfb2912a1909290b",
-      "bytes_lf": 47450
+      "sha256_lf": "6408d3fe070122869ac658518c1477c8b62521a17607d2fba317699a8e1e0bfb",
+      "bytes_lf": 47517
     },
     "clinical/pharmacology/corticosteroids.json": {
       "sha256_lf": "48a87025fcf2484dd5c8b4d2d4a701ab107b2042671e4a031770faa6c2ffe499",
