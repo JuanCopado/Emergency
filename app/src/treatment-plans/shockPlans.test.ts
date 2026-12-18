@@ -85,7 +85,7 @@ describe('IMP-12 2A · D1 · cardiogénico · fuentes ESC 2026 y SCAI 2022 sin p
     expect(text()).not.toMatch(NUMERIC_ORDER);
     for(const token of ['IIa','III','B1'])expect(DOSE_FIGURE.test(token)).toBe(false);
   });
-  it('el alcance parcial ya no habla de ejemplos de preparación del canon: preparación y velocidad viven en el módulo de perfusiones y la calculadora',()=>{
+  it('el alcance parcial nombra el módulo como fuente única y no la calculadora: preparación y velocidad viven en el módulo de perfusiones',()=>{
     const scope=pendingScope['cardiogenic-shock'];
     expect(scope).not.toContain('ejemplos de preparación y velocidad del canon');
     expect(scope).not.toMatch(/viven solo/);
@@ -95,6 +95,9 @@ describe('IMP-12 2A · D1 · cardiogénico · fuentes ESC 2026 y SCAI 2022 sin p
     expect(scope).toContain('Esta guía no lleva cifras de fármaco');
     expect(scope).not.toMatch(/ejemplo aritmético|rango de inicio y un ejemplo|pendientes de decisión del propietario/);
     expect(scope).toMatch(/calculadora de perfusiones/);
+    expect(scope).toContain('La calculadora de perfusiones solo es una herramienta de cálculo');
+    expect(scope).not.toMatch(/fuente única[^.]*calculadora/);
+    expect(scope).not.toMatch(/y en la calculadora de perfusiones|Consultar el módulo y la calculadora/);
     expect(scope).toMatch(/No acredita/);
     expect(scope).toContain('soporte circulatorio mecánico temporal de forma refleja');
     expect(scope).not.toMatch(DOSE_FIGURE);
