@@ -107,14 +107,48 @@ describe('IMP-12 2A D3 · menor gestante remite a pediatric-shock y obstetric-em
   });
 });
 
+describe('IMP-12 2A D3 · detección de gestación en menores por texto libre (auditoría)', () => {
+  const cases: [Key, string[]][] = [['undifferentiated-shock', UNDIFFERENTIATED], ['cardiogenic-shock', CARDIOGENIC]];
+  const missingOf = (text: string) => cases.flatMap(([key, branches]) =>
+    branches.map((branch) => build(key, branch, episode('16', text)).missing.join(' ')));
+  const exclusions = [
+    'niega embarazo', 'niega gestación', 'test de embarazo negativo', 'prueba de embarazo negativa',
+    'embarazo negativo', 'descarta embarazo', 'descartado embarazo', 'embarazo descartado',
+    'negative pregnancy test', 'denies pregnancy', 'teste de gravidez negativo', 'nega gravidez',
+  ];
+  it.each(exclusions)('exclusión explícita «%s»: solo pediatric-shock, sin remisión obstétrica', (phrase) => {
+    for (const missing of missingOf(`Menor de 16 años con shock. ${phrase}.`)) {
+      expect(missing).toContain('pediatric-shock');
+      expect(missing).not.toContain('obstetric-emergencies');
+    }
+  });
+  const history = ['embarazo previo', 'antecedente de embarazo', 'historia de embarazo'];
+  it.each(history)('antecedente «%s» no es gestación actual: solo pediatric-shock', (phrase) => {
+    for (const missing of missingOf(`Menor de 16 años con shock. ${phrase}.`)) {
+      expect(missing).toContain('pediatric-shock');
+      expect(missing).not.toContain('obstetric-emergencies');
+    }
+  });
+  const ambiguous = ['no se descarta embarazo', 'embarazo no confirmado', 'no consta embarazo'];
+  it.each(ambiguous)('texto ambiguo «%s»: remite a ambas guías', (phrase) => {
+    for (const missing of missingOf(`Menor de 16 años con shock. ${phrase}.`)) {
+      expect(missing).toContain('pediatric-shock');
+      expect(missing).toContain('obstetric-emergencies');
+    }
+  });
+});
+
 describe('IMP-12 2A D3 · bolo de 250 mL etiquetado como ejemplo local sin respaldo de guía localizado', () => {
-  it('conserva la cifra de 250 mL y la etiqueta en detalle, administración y condición', () => {
+  it('conserva la cifra de 250 mL y la etiqueta una sola vez, en el detalle', () => {
+    const label = 'La cifra de 250 mL es un ejemplo local sin respaldo de guía localizado.';
     for (const branch of ['percutaneous', 'surgical']) {
       const choice = guideChoices(branch).find((c) => c.id === 'volume')!;
       expect(choice.line?.dose).toBe('250 mL');
       expect(choice.line?.name).toBe('Cristaloide isotónico');
-      for (const text of [choice.detail, choice.line?.administration, choice.line?.condition])
-        expect(text).toContain('La cifra de 250 mL es un ejemplo local sin respaldo de guía localizado.');
+      expect(choice.detail).toContain(label);
+      expect(choice.line?.administration).not.toContain(label);
+      expect(choice.line?.condition).not.toContain(label);
+      expect([choice.detail, choice.line?.administration, choice.line?.condition].join(' ').split(label)).toHaveLength(2);
     }
   });
   it('la ficha de taponamiento mantiene la cifra y muestra la etiqueta', async () => {
