@@ -287,7 +287,7 @@ const branches:Record<GuideKey,Branch[]>={
       checks:[csPump+' Hay hipotensión que amenaza la perfusión.',csObstructive],
       initial:csInitial,
       steps:[['Tratar la causa','Activar la reperfusión en el infarto agudo, corregir la arritmia inestable y buscar tratamiento estructural o cardiotorácico urgente ante rotura del músculo papilar, septal o de pared libre o catástrofe valvular.'],
-        ['Primero la presión','Con hipotensión que amenaza la perfusión, la noradrenalina es un primer inopresor razonable mientras se trata la causa. Titular a un objetivo individualizado de presión y perfusión, con registro de ritmo, perfusión de las extremidades, diuresis y lactato. Esta propuesta no fija dosis, concentración ni velocidad. Consultar el módulo de perfusiones de vasoactivos e inotrópicos y la calculadora de perfusiones, sujetos a producto y protocolo local.','bfd0b6b2c71ce2'],
+        ['Primero la presión','Con hipotensión que amenaza la perfusión, la noradrenalina es un primer inopresor razonable mientras se trata la causa. Titular a un objetivo individualizado de presión y perfusión, con registro de ritmo, perfusión de las extremidades, diuresis y lactato. Esta propuesta no fija dosis, concentración ni velocidad. Consultar el módulo de perfusiones de vasoactivos e inotrópicos como fuente única, sujeto a producto y protocolo local; la calculadora de perfusiones solo es una herramienta de cálculo.','bfd0b6b2c71ce2'],
         ['Oxígeno, ventilación y volumen',csOxygen+' Sin bolos grandes automáticos. Si es plausible una hipovolemia verdadera o un shock derecho dependiente de precarga, solo una prueba de volumen pequeña con reevaluación inmediata de pulmón, congestión venosa y perfusión. Detener si empeora la congestión o no mejora la perfusión.','c7afbb59e77492'],
         ['Escalada sin automatismos',csReflex]],
       monitor:csMonitor,destination:csDestination,
@@ -337,6 +337,16 @@ const branches:Record<GuideKey,Branch[]>={
 
 const pregnancyReferral='Si hay gestación o una causa relacionada con el embarazo, seguir la guía obstétrica obstetric-emergencies.';
 const scope='He confirmado que se trata de un adulto no gestante y he revisado alergias, medicación e interacciones del episodio.';
+// Same explicit textual exclusions as the SNC B pregnancy check (accent-folded); free text never turns a risk
+// into an exclusion unless it is written as such, and an age/gender assumption is never made.
+const pregnancyRiskText=/\b(?:embarazada|gestante|primigesta|multigesta|gestacion|embarazo|pregnant|pregnancy|gestation|gravida|gravidez|gestacao)\b/u;
+const pregnancyExclusionText=/\b(?:no (?:gestante|embarazada|gravida|embarazo|gestacion)|sin (?:embarazo|gestacion)|embarazo descartado|gestacion descartada|not pregnant|no pregnancy|pregnancy (?:excluded|ruled out)|sem gravidez|nao gravida)\b/u;
+function pregnancyStated(episode:EpisodePlanFacts){
+  const text=[episode.caseText,...(episode.reviewLiterals??[]).map(item=>item.text)].join('\n')
+    .normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+  if(pregnancyExclusionText.test(text))return false;
+  return pregnancyRiskText.test(text);
+}
 
 /** Browse without satisfying checks or creating episode actions. */
 export function guideAlternatives(key:GuideKey):readonly Readonly<Branch>[] {
@@ -368,7 +378,7 @@ export const pendingScope:Record<GuideKey,string>={
   'cardiac-tamponade-pericardial-emergency':'La propuesta no valida la técnica, el volumen de drenaje ni el soporte definitivo.',
   'tension-pneumothorax':'Técnica y material previstos sujetos a comprobación. No acredita descompresión ni drenaje realizados.',
   'undifferentiated-shock':'Clasificación de fenotipo y derivación a la guía de la causa. Sin líquido, vasopresor ni tratamiento de sepsis o cardiogénico seleccionados de forma automática. Sin pautas de hemoderivados ni de perfusión. No acredita reanimación realizada.',
-  'cardiogenic-shock':'Sin pauta individual de vasopresor ni de inotrópico. Dosis, rango de inicio, preparación, concentración y fórmula de bomba: fuente única en vasoactive-inotrope-infusions y en la calculadora de perfusiones, que siguen pendientes de revisión clínica y sujetas a producto y protocolo local. Esta guía no lleva cifras de fármaco. Consultar el módulo y la calculadora de perfusiones. No usar adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja. No acredita reperfusión ni soporte realizados.',
+  'cardiogenic-shock':'Sin pauta individual de vasopresor ni de inotrópico. Dosis, rango de inicio, preparación, concentración y fórmula de bomba: fuente única en vasoactive-inotrope-infusions, cuyas pautas siguen pendientes de revisión clínica y sujetas a producto y protocolo local. La calculadora de perfusiones solo es una herramienta de cálculo. Esta guía no lleva cifras de fármaco. No usar adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja. No acredita reperfusión ni soporte realizados.',
 };
 
 // Detect explicit conflicts only. Free text cannot establish anatomical suitability.
@@ -397,7 +407,13 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const age=episode.values.age;
   if(!branch)hold('*','Seleccionar una rama clínica de esta guía.');
   if(!age||!/^\d+(?:\.\d+)?$/u.test(age)||Number(age)>120)hold('*','Registrar una edad válida en años en la historia.');
-  else if(Number(age)<18)exclude(id,key==='undifferentiated-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Neonatos y quemados requieren sus vías específicas.':key==='cardiogenic-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.':'Fuera del alcance de adulto.','NO INDICADO');
+  else if(Number(age)<18){
+    const pediatric=key==='undifferentiated-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Neonatos y quemados requieren sus vías específicas.':key==='cardiogenic-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.':'Fuera del alcance de adulto.';
+    const both=key==='undifferentiated-shock'||key==='cardiogenic-shock';
+    if(both&&pregnancyStated(episode))
+      exclude(id,'Menor gestante: fuera del alcance de adulto. Cargar la guía pediatric-shock y la guía obstétrica obstetric-emergencies.','NO INDICADO');
+    else exclude(id,pediatric,'NO INDICADO');
+  }
   if(episode.blocking||episode.conflicts.length||episode.needsReview.length)
     hold('*','Resolver los bloqueos, discrepancias y datos pendientes de revisión en la historia.');
   if(!branch)return {missing,blocks,actions:[],initial:[],lines:[],monitoring:[],destination:[],warnings:[],sourceIds:[]};
