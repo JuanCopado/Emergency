@@ -4,7 +4,7 @@
   "profiles": {
     "acute-heart-failure": {
       "source_module": "acute-heart-failure",
-      "source_file_sha256": "aad54cc49dd0b4cadce6af4eec6bb3730e99cd4ba283ffaf99132b5bd210817a",
+      "source_file_sha256": "9622361ab159dc73d33b173a24e98186393e62787c0c4bdca097d29540e15da2",
       "populations": [
         "adult"
       ],
@@ -110,7 +110,7 @@
     },
     "acute-coronary-syndrome": {
       "source_module": "acute-coronary-syndrome",
-      "source_file_sha256": "aad54cc49dd0b4cadce6af4eec6bb3730e99cd4ba283ffaf99132b5bd210817a",
+      "source_file_sha256": "9622361ab159dc73d33b173a24e98186393e62787c0c4bdca097d29540e15da2",
       "populations": [
         "adult"
       ],
@@ -223,7 +223,7 @@
     },
     "adult-arrhythmias": {
       "source_module": "adult-arrhythmias",
-      "source_file_sha256": "aad54cc49dd0b4cadce6af4eec6bb3730e99cd4ba283ffaf99132b5bd210817a",
+      "source_file_sha256": "9622361ab159dc73d33b173a24e98186393e62787c0c4bdca097d29540e15da2",
       "populations": [
         "adult"
       ],
@@ -231,28 +231,28 @@
       "entries": {
         "p0": {
           "paragraph_index": 0,
-          "paragraph_sha256": "9e0b0713147c5226ec6a159b0b0e132fa0863630162205f869c6c5d150f604a3",
+          "paragraph_sha256": "76fca0898c8df1fa7043d95dee761083dbceaef6dbc0fc2f9d77a6a8fb937f4b",
           "localizer": "## adult-arrhythmias; paragraph 0"
         },
         "p4": {
-          "paragraph_index": 4,
-          "paragraph_sha256": "77b7c9edefaabc3a378613f8cc12f42f65a0a63cbaed7140c22a8337ba841140",
-          "localizer": "## adult-arrhythmias; paragraph 4"
+          "paragraph_index": 6,
+          "paragraph_sha256": "175cf1c16fb4c3de1adf845bde7dcc28b1a690fe763845e20dc0feb835e134ef",
+          "localizer": "## adult-arrhythmias; paragraph 6"
         },
         "p5": {
-          "paragraph_index": 5,
-          "paragraph_sha256": "9e31bd9753ee5f5379fdc71e12bbc5ed37d4efd0d1cabb6c5d8bc9625d27bcd5",
-          "localizer": "## adult-arrhythmias; paragraph 5"
-        },
-        "p7": {
           "paragraph_index": 7,
-          "paragraph_sha256": "85f6ea901d7d26b8f591ba161c1819d70fbe7cdc7badcfec7a6e9d004387cb3c",
+          "paragraph_sha256": "f8e5d51995911cd42d95bc9c473ee33c896ed3206d25fb6dfa7ca0e0fcab3bfa",
           "localizer": "## adult-arrhythmias; paragraph 7"
         },
+        "p7": {
+          "paragraph_index": 10,
+          "paragraph_sha256": "85f6ea901d7d26b8f591ba161c1819d70fbe7cdc7badcfec7a6e9d004387cb3c",
+          "localizer": "## adult-arrhythmias; paragraph 10"
+        },
         "p9": {
-          "paragraph_index": 9,
+          "paragraph_index": 12,
           "paragraph_sha256": "68c99dc3c9ec88f47c8e84df0392a33c6ba198ee0b226967ea8002e0a6b62259",
-          "localizer": "## adult-arrhythmias; paragraph 9"
+          "localizer": "## adult-arrhythmias; paragraph 12"
         }
       },
       "sections": {
