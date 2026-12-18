@@ -335,7 +335,7 @@ const branches:Record<GuideKey,Branch[]>={
   ],
   'headache-sah':[
     {
-      id:'sah-ct-negative-lp',label:'Cefalea aguda grave · TC sin contraste negativa y punción lumbar diferida',
+      id:'sah-ct-negative-lp',label:'Cefalea aguda grave · TC sin contraste negativa tras más de 6 horas desde el inicio',
       checks:['He documentado el tiempo desde el inicio de los síntomas y la realización de la TC sin contraste.','Hay más de 6 horas desde el inicio o existe un déficit neurológico nuevo, y la TC sin contraste es negativa.',
         'He revisado inicio en trueno, meningismo, esfuerzo, embarazo o posparto, inmunosupresión, cáncer y anticoagulación para valorar el riesgo residual.'],
       initial:'Identificar inicio en trueno, déficit neurológico, meningismo, inicio con esfuerzo, estado de embarazo o posparto, inmunosupresión, cáncer y anticoagulación. Usar una vía validada de HSA y documentar el tiempo desde el inicio hasta la TC. En cefalea aguda grave con TC sin contraste negativa y >6 horas desde el inicio o déficit neurológico nuevo, plantear punción lumbar.',
