@@ -6,8 +6,8 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 82,
-  "dose_statements": 389,
-  "cited": 64,
+  "dose_statements": 390,
+  "cited": 65,
   "pending_fields": 325,
   "by_support": {
    "all_cited_in_bullet": 2,
@@ -244,7 +244,7 @@
    "module_id": "undifferentiated-shock",
    "registry_primary_source": "ERC 2025 resuscitation guidance and cause-specific authoritative pathways indexed in router",
    "registry_status": "green",
-   "bullets": 7,
+   "bullets": 8,
    "dose_statements": 0,
    "cited": 0,
    "pending_evidence_fields": [],
@@ -1584,11 +1584,10 @@
    "module_id": "cardiogenic-shock",
    "registry_primary_source": "ACC Expert Consensus Statement on Evaluation and Management of Cardiogenic Shock",
    "registry_status": "green",
-   "bullets": 11,
+   "bullets": 12,
    "dose_statements": 2,
-   "cited": 0,
+   "cited": 1,
    "pending_evidence_fields": [
-    "Give oxygen only for hypoxemia and choose ventilatory support cautiously because induction and positive pressure can precipitate collapse. Do not give automatic large fluid boluses. If true hypovolemia or preload-depende",
     "When hypotension threatens perfusion, norepinephrine is a reasonable first inopressor while the cause is treated. Preparation, concentration, starting dose range and the pump-rate formula: use `vasoactive-inotrope-infusi"
    ],
    "field_support": "module_primary_source_only"
@@ -1597,8 +1596,8 @@
    "module_id": "vasoactive-inotrope-infusions",
    "registry_primary_source": "Surviving Sepsis Campaign 2026 (Crit Care Med 2026, doi:10.1097/CCM.0000000000007075); SSC 2021; US product labels (norepinephrine, Vasostrict, epinephrine, dopamine, dobutamine, milrinone, phenylephrine, Giapreza); EU/UK SmPC (noradrenaline, Simdax)",
    "registry_status": "green",
-   "bullets": 23,
-   "dose_statements": 14,
+   "bullets": 24,
+   "dose_statements": 15,
    "cited": 7,
    "pending_evidence_fields": [
     "Extravasation of a catecholamine vasopressor: stop the infusion at that site, restart via another line without interrupting support, and per US norepinephrine/dopamine labelling infiltrate phentolamine 5--10 mg in 10--15",
@@ -1607,7 +1606,8 @@
     "**Phenylephrine**, position: pure alpha-agonist with limited role; not a first-line shock vasopressor in SSC; may be considered when tachyarrhythmia limits beta-agonists or for dynamic outflow obstruction under specialis",
     "**Product sheets1--9 follow-up:** the owner reports norepinephrine stock **0.5 mg base/mL =1 mg bitartrate/mL** (10mL contains5mg base;50mL contains25mg base); this is not universal across products. The later uploaded PN",
     "**Uploaded PNT and owner follow-up:** noradrenaline 25 mg BASE to 250 mL gives 100 micrograms base/mL, distinct from earlier 40/80 examples. Recalculate from the actual concentration. Empressin now selects the local 1 un",
-    "**Current closure14/11/2026 — GREEN (documentary/local scope):** seven-point reconciliation and owner acceptance now recorded in `qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md`; this supersedes the earlier YELLOW disposi"
+    "**Current closure14/11/2026 — GREEN (documentary/local scope):** seven-point reconciliation and owner acceptance now recorded in `qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md`; this supersedes the earlier YELLOW disposi",
+    "**Local epinephrine 40 micrograms/mL — blocked (owner decision 2026-12-18):** the local 4 mg/100 mL (40 micrograms/mL) preparation stays BLOCKED for pump use pending pharmacy validation; it has no product-label support ("
    ],
    "field_support": "module_primary_source_only"
   },
