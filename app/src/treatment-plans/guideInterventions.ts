@@ -166,9 +166,9 @@ const options:Record<string,Choice[]>={
       detail:'ESO/EANS/ESMINT 2026 PICO 1b, por consenso de expertos (11/13): si la PAS permanece persistentemente >160–180 mm Hg tras analgesia, nimodipino oral y cateterismo urinario cuando sea necesario; un descenso cauteloso hacia PAS ~160 mm Hg puede considerarse mediante perfusión continua de acción corta (p. ej., labetalol, evitando diuréticos) con reducción de MAP ≤10% en 2 horas. Solo consenso, no conciliado con AHA como un único objetivo.'},
   ],
   'sah-euvolemia-seizures':[
-    {id:'sah-eeg-continuous',label:'Monitorización EEG continua en paciente sin crisis',
-      confirm:'He confirmado HSA aneurismática y ausencia de crisis; he valorado la monitorización EEG continua como razonable según AHA/ASA 2023 §8.5 rec 1.',
-      detail:'AHA/ASA 2023 §8.5 rec 1 (COR 2a, LOE B-NR): en pacientes sin crisis, la monitorización con EEG continuo es razonable. ESO/EANS/ESMINT 2026 no contiene recomendación PICO sobre profilaxis anticrisis.'},
+    {id:'sah-eeg-continuous',label:'Monitorización EEG continua · solo con alguna de las siete condiciones de AHA/ASA §8.5 rec 1',
+      confirm:'He confirmado HSA aneurismática y al menos una de las siete condiciones de AHA/ASA 2023 §8.5 rec 1; he valorado la monitorización EEG continua como razonable.',
+      detail:'AHA/ASA 2023 §8.5 rec 1 (COR 2a, LOE B-NR): la monitorización con EEG continuo para detectar crisis es razonable en pacientes con HSA aneurismática y al menos uno de: exploración neurológica fluctuante, estado mental deprimido, aneurisma roto de la arteria cerebral media, HSA de alto grado, hemorragia intracerebral, hidrocefalia o infarto cortical; no se extiende a la HSA de bajo grado con exploración neurológica normal y estable (decisión clínica del proyecto, 17/12/2026). ESO/EANS/ESMINT 2026 no contiene recomendación PICO sobre profilaxis anticrisis.'},
     {id:'sah-prophylaxis-high-risk',label:'Profilaxis anticrisis solo con rasgos de alto riesgo',
       confirm:'He confirmado HSA aneurismática, rasgos de alto riesgo y que la profilaxis anticrisis solo puede ser razonable en ese contexto; he evitado fenitoína.',
       detail:'AHA/ASA 2023 §8.5 rec 2 (COR 2b, LOE B-NR): la profilaxis anticrisis puede ser razonable solo con rasgos de alto riesgo. La profilaxis rutinaria sin rasgos de alto riesgo no es beneficiosa (§8.5 rec 3: COR 3: No Benefit, LOE B-R). La fenitoína para prevención de crisis debe evitarse (§8.5 rec 4: COR 3: Harm, LOE B-NR).'},
