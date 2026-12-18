@@ -337,15 +337,22 @@ const branches:Record<GuideKey,Branch[]>={
 
 const pregnancyReferral='Si hay gestación o una causa relacionada con el embarazo, seguir la guía obstétrica obstetric-emergencies.';
 const scope='He confirmado que se trata de un adulto no gestante y he revisado alergias, medicación e interacciones del episodio.';
-// Same explicit textual exclusions as the SNC B pregnancy check (accent-folded); free text never turns a risk
-// into an exclusion unless it is written as such, and an age/gender assumption is never made.
+// Same explicit textual exclusions as the SNC B pregnancy check (accent-folded), plus the negated forms below;
+// free text never turns a risk into an exclusion unless it is written as such, and an age/gender assumption is never made.
+// Limitación: la gestación se detecta solo por texto libre (historia y literales revisados); no sustituye la
+// valoración clínica. Ante texto ambiguo o no concluyente prevalece remitir a ambas guías (pediatric-shock y
+// obstetric-emergencies). Un antecedente de embarazo no es gestación actual y no dispara por sí solo la remisión obstétrica.
 const pregnancyRiskText=/\b(?:embarazada|gestante|primigesta|multigesta|gestacion|embarazo|pregnant|pregnancy|gestation|gravida|gravidez|gestacao)\b/u;
-const pregnancyExclusionText=/\b(?:no (?:gestante|embarazada|gravida|embarazo|gestacion)|sin (?:embarazo|gestacion)|embarazo descartado|gestacion descartada|not pregnant|no pregnancy|pregnancy (?:excluded|ruled out)|sem gravidez|nao gravida)\b/u;
+const pregnancyExclusionText=/\b(?:no (?:gestante|embarazada|gravida|embarazo|gestacion)|sin (?:embarazo|gestacion)|embarazo descartado|gestacion descartada|not pregnant|no pregnancy|pregnancy (?:excluded|ruled out)|sem gravidez|nao gravida|niega (?:embarazo|gestacion)|test de embarazo negativo|prueba de embarazo negativa|embarazo negativo|descarta(?:do)? embarazo|negative pregnancy test|denies pregnancy|teste de gravidez negativo|nega gravidez)\b/u;
+// Afirmaciones de incertidumbre: "no se descarta embarazo" no es una exclusión explícita.
+const pregnancyUncertainText=/\bno se (?:ha )?(?:descartado|descarta|excluido|excluye)\b[^.;\n]{0,40}\b(?:embarazo|gestacion)\b/u;
+// Antecedentes obstétricos: embarazo previo no equivale a gestación actual.
+const pregnancyHistoryText=/\b(?:embarazo previo|antecedente de embarazo|historia de embarazo)\b/gu;
 function pregnancyStated(episode:EpisodePlanFacts){
   const text=[episode.caseText,...(episode.reviewLiterals??[]).map(item=>item.text)].join('\n')
     .normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
-  if(pregnancyExclusionText.test(text))return false;
-  return pregnancyRiskText.test(text);
+  if(!pregnancyUncertainText.test(text)&&pregnancyExclusionText.test(text))return false;
+  return pregnancyRiskText.test(text.replace(pregnancyHistoryText,' '));
 }
 
 /** Browse without satisfying checks or creating episode actions. */

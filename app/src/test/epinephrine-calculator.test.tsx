@@ -1,11 +1,28 @@
-import { cleanup, fireEvent, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import Calculator from '../pages/Calculator';
+import { ClinicalText } from '../components/ClinicalText';
 import { getDrug } from '../data';
+import references from '../i18n/infusionReferences.json';
+import i18n from '../i18n';
 import { doseToRate } from '../lib/infusion';
 import { renderAt } from './render';
 
-afterEach(cleanup);
+vi.mock('../data', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../data')>();
+  const noCautions = {
+    ...actual.getDrug('norepinephrine')!,
+    id: 'synthetic-no-cautions',
+    name: 'Fármaco sintético sin precauciones',
+    cautions: [],
+  };
+  return {
+    ...actual,
+    getDrug: (id?: string | null) => id === noCautions.id ? noCautions : actual.getDrug(id),
+  };
+});
+
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
 const at = [{ path: '/calculator', element: <Calculator /> }];
 
 // Approved owner texts (18/12/2026). Do not paraphrase: they are the visible notice.
@@ -86,5 +103,64 @@ describe('IMP-12 2A D3 · invariantes numéricos de adrenalina', () => {
     expect(result).toContain('0,05 mcg/kg/min × 70 kg = 3,5 mcg/min');
     expect(result).toContain('3,5 mcg/min × 60 min/h = 210 mcg/h');
     expect(result).toContain('210 mcg/h ÷ 40 mcg/mL = 5,25 mL/h');
+  });
+});
+
+const ADRENALINE_KEY = 'Off-label in Spain (IV infusion in shock): the label of Adrenalina B. Braun 1 mg/mL (CIMA 68552) contains no continuous intravenous infusion regimen; for Adrenalina Basi 1 mg/mL (CIMA 89175) only the indications section was reviewed, and it does not include infusion in shock. Use as a vasopressor/inotropic infusion requires explicit physician indication, an institutional protocol and continuous hemodynamic monitoring. In Portugal and other jurisdictions the regulatory status is pending verification in the local product label (do not extrapolate).';
+
+describe('IMP-12 2A D3 · excepción aprobada del aviso de adrenalina en producción', () => {
+  it('ES muestra en producción el literal aprobado sin marca de no revisado', async () => {
+    vi.stubEnv('DEV', false);
+    await renderAt('/calculator?drug=epinephrine', at, 'es');
+    const cautions = screen.getByTestId('calc-cautions');
+    expect(cautions.textContent).toContain(ES);
+    expect([...cautions.querySelectorAll('[lang="es"]')].map((n) => n.textContent)).toContain(ES);
+    expect(screen.queryByTestId('language-status-notice')).not.toBeInTheDocument();
+  });
+
+  it('PT muestra en producción el literal aprobado sin marca de no revisado', async () => {
+    vi.stubEnv('DEV', false);
+    await renderAt('/calculator?drug=epinephrine', at, 'pt');
+    const cautions = screen.getByTestId('calc-cautions');
+    expect(cautions.textContent).toContain(PT);
+    expect([...cautions.querySelectorAll('[lang="pt"]')].map((n) => n.textContent)).toContain(PT);
+    expect(screen.queryByTestId('language-status-notice')).not.toBeInTheDocument();
+  });
+
+  it('en producción el resto de textos clínicos sigue mostrándose en inglés con lang="en"', async () => {
+    vi.stubEnv('DEV', false);
+    const refs = references as Record<string, string[]>;
+    const entry = Object.entries(refs).find(([k, v]) => k !== ADRENALINE_KEY && v[0] && v[0] !== k && !k.includes('`'));
+    expect(entry).toBeDefined();
+    const [otherKey, translations] = entry!;
+    await i18n.changeLanguage('es');
+    const { container } = render(<ClinicalText text={otherKey} />);
+    const span = container.querySelector('span');
+    expect(span).toHaveAttribute('lang', 'en');
+    expect(span?.textContent).toBe(otherKey);
+    expect(span?.textContent).not.toBe(translations[0]);
+  });
+
+  it('FR sigue mostrando en producción el aviso maestro EN con lang="en" y marca de estado', async () => {
+    vi.stubEnv('DEV', false);
+    await renderAt('/calculator?drug=epinephrine', at, 'fr');
+    expect(screen.getByTestId('language-status-notice')).toBeInTheDocument();
+    const cautions = screen.getByTestId('calc-cautions');
+    expect(cautions.textContent).toContain('Off-label in Spain (IV infusion in shock)');
+    expect(cautions.textContent).not.toContain('Uso fuera de ficha');
+    expect([...cautions.querySelectorAll('[lang="en"]')].some((n) => n.textContent?.includes('Off-label in Spain (IV infusion in shock)'))).toBe(true);
+    expect([...cautions.querySelectorAll('[lang="es"]')]).toHaveLength(0);
+  });
+});
+
+describe('IMP-12 2A D3 · bloque de precauciones de la calculadora para todos los fármacos', () => {
+  it('un fármaco distinto de adrenalina con cautions muestra el bloque con sus precauciones', async () => {
+    await renderAt('/calculator?drug=norepinephrine', at, 'en');
+    expect(screen.getByTestId('calc-cautions')).toHaveTextContent('Critical check: 8 mg of tartrate salt contains about 4 mg base');
+  });
+
+  it('un fármaco sin cautions no muestra el bloque', async () => {
+    await renderAt('/calculator?drug=synthetic-no-cautions', at, 'en');
+    expect(screen.queryByTestId('calc-cautions')).not.toBeInTheDocument();
   });
 });
