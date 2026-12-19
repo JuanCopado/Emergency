@@ -18,7 +18,7 @@ const bridge:Choice={
   detail:'Reevaluar perfusión y congestión tras cada aporte. Evitar sobrecarga, diuréticos y nitratos. El soporte no sustituye ni retrasa el drenaje.',
   line:{name:'Cristaloide isotónico',dose:'250 mL',route:'IV',timing:'Un aporte como puente, sin repetición automática.',
     administration:'Verificar la solución isotónica y el acceso. Reevaluar de inmediato PA, perfusión y congestión.',
-    condition:'Solo en hipotensión con hipovolemia sin congestión. Interrumpir ante deterioro.'},
+    condition:'Solo en hipotensión con hipovolemia sin congestión. Interrumpir ante deterioro. La cifra es un ejemplo local sin respaldo de guía localizado (decisión del propietario 2026-12-19).'},
 };
 const bacterial:Choice[]=[
   {id:'steroid',label:'Adyuvante en sospecha bacteriana',
