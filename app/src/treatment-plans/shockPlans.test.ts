@@ -29,11 +29,11 @@ const CAUSES=['sepsis-shock','cardiogenic-shock','trauma-major-hemorrhage','anap
 const NUMERIC_ORDER=/mL\/h|micro?gramos?|mcg|µg|\bmg\b|unidades\/min|\/kg\/min|\d+\s?mL de/i;
 
 describe('IMP-12 2A · registro y algoritmo consultable sin formulario',()=>{
-  it('registra ambos cuadros con sus ramas y mantiene los seis previos',()=>{
-    expect(guideKeys).toHaveLength(8);
+  it('registra ambos cuadros con sus ramas y mantiene los ocho previos',()=>{
+    expect(guideKeys).toHaveLength(12);
     expect(guideKeys.slice(0,6)).toEqual(['potassium-emergencies','hypertensive-emergencies','cns-infection',
       'upper-gi-bleeding','cardiac-tamponade-pericardial-emergency','tension-pneumothorax']);
-    expect(guideKeys.slice(6)).toEqual(['undifferentiated-shock','cardiogenic-shock']);
+    expect(guideKeys.slice(6)).toEqual(['undifferentiated-shock','cardiogenic-shock','headache-sah','trauma-major-hemorrhage','adult-arrhythmias','adrenal-crisis']);
     expect(guideBranches('undifferentiated-shock').map(b=>b.id)).toEqual(UNDIFFERENTIATED);
     expect(guideBranches('cardiogenic-shock').map(b=>b.id)).toEqual(CARDIOGENIC);
   });

@@ -2282,5 +2282,25 @@
       "Ficha europea de rivaroxabán. Fase inicial, cambio después del día 21 y administración con alimentos.",
       "Resumo europeu do rivaroxabano. Fase inicial, mudança após o dia 21 e administração com alimentos."
     ]
+  ],
+  "adrenal-crisis": [
+    [
+      "a1b2c3d4e5f6a7",
+      "https://cima.aemps.es/cima/dochtml/ft/90505/FT_90505.html",
+      "España · CIMA 90505 · Hidrocortisona Normon, apartados 6.3 y 6.6.",
+      "Espanha · CIMA 90505 · Hidrocortisona Normon 100 mg, secções 6.3 e 6.6."
+    ],
+    [
+      "b2c3d4e5f6a7b8",
+      "https://cima.aemps.es/cima/dochtml/ft/28824/FT_28824.html",
+      "España · CIMA 28824 · Actocortina, apartado 2 y 6.3.",
+      "Espanha · CIMA 28824 · Actocortina 75 mg, secções 2 e 6.3."
+    ],
+    [
+      "c3d4e5f6a7b8c9",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm",
+      "EE. UU. · DailyMed/FDA SPL · Solu-Cortef (hidrocortisona sosa succinato), HOW SUPPLIED · Storage Conditions.",
+      "EUA · DailyMed/FDA SPL · Solu-Cortef (succinato de hidrocortisona sosa), HOW SUPPLIED · Storage Conditions."
+    ]
   ]
 }

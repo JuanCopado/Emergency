@@ -42,7 +42,11 @@
       "cardiac-tamponade-pericardial-emergency": "Cardiac tamponade and pericardial emergencies",
       "tension-pneumothorax": "Tension pneumothorax",
       "undifferentiated-shock": "Undifferentiated shock",
-      "cardiogenic-shock": "Cardiogenic shock"
+      "cardiogenic-shock": "Cardiogenic shock",
+      "headache-sah": "Headache and subarachnoid haemorrhage",
+      "trauma-major-hemorrhage": "Major traumatic haemorrhage",
+      "adult-arrhythmias": "Adult arrhythmias",
+      "adrenal-crisis": "Adrenal crisis"
     },
     "back": "Back to conditions",
     "openEs": "Open Spanish reference and simulation",
@@ -65,7 +69,11 @@
       "cardiac-tamponade-pericardial-emergency": "Tamponnade cardiaque et urgences péricardiques",
       "tension-pneumothorax": "Pneumothorax sous tension",
       "undifferentiated-shock": "Choc indifférencié",
-      "cardiogenic-shock": "Choc cardiogénique"
+      "cardiogenic-shock": "Choc cardiogénique",
+      "headache-sah": "Céphalée et hémorragie sous-arachnoïdienne",
+      "trauma-major-hemorrhage": "Traumatisme et saignements sévères",
+      "adult-arrhythmias": "Arythmies de l'adulte",
+      "adrenal-crisis": "Crise surrénalienne"
     },
     "back": "Retour aux pathologies",
     "openEs": "Ouvrir la référence et la simulation en espagnol",
@@ -88,7 +96,11 @@
       "cardiac-tamponade-pericardial-emergency": "Herztamponade und perikardiale Notfälle",
       "tension-pneumothorax": "Spannungspneumothorax",
       "undifferentiated-shock": "Undifferenzierter Schock",
-      "cardiogenic-shock": "Kardiogener Schock"
+      "cardiogenic-shock": "Kardiogener Schock",
+      "headache-sah": "Kopfschmerz und Subarachnoidalblutung",
+      "trauma-major-hemorrhage": "Trauma und schwere Blutung",
+      "adult-arrhythmias": "Arrhythmien des Erwachsenen",
+      "adrenal-crisis": "Nebennierenkrise"
     },
     "back": "Zurück zu den Krankheitsbildern",
     "openEs": "Referenz und Simulation auf Spanisch öffnen",
@@ -111,7 +123,11 @@
       "cardiac-tamponade-pericardial-emergency": "Tamponamento cardiaco ed emergenze pericardiche",
       "tension-pneumothorax": "Pneumotorace iperteso",
       "undifferentiated-shock": "Shock indifferenziato",
-      "cardiogenic-shock": "Shock cardiogeno"
+      "cardiogenic-shock": "Shock cardiogeno",
+      "headache-sah": "Cefalea ed emorragia subaracnoidea",
+      "trauma-major-hemorrhage": "Trauma e emorragia grave",
+      "adult-arrhythmias": "Aritmie dell'adulto",
+      "adrenal-crisis": "Crisi surrenale"
     },
     "back": "Torna alle patologie",
     "openEs": "Apri il riferimento e la simulazione in spagnolo",
@@ -134,7 +150,11 @@
       "cardiac-tamponade-pericardial-emergency": "Тампонада сердца и неотложные заболевания перикарда",
       "tension-pneumothorax": "Напряжённый пневмоторакс",
       "undifferentiated-shock": "Недифференцированный шок",
-      "cardiogenic-shock": "Кардиогенный шок"
+      "cardiogenic-shock": "Кардиогенный шок",
+      "headache-sah": "Головная боль и субарахноидальное кровоизлияние",
+      "trauma-major-hemorrhage": "Травма и тяжёлое кровотечение",
+      "adult-arrhythmias": "Аритмии у взрослых",
+      "adrenal-crisis": "Адреналовый криз"
     },
     "back": "К списку заболеваний",
     "openEs": "Открыть справку и симуляцию на испанском языке",
@@ -157,7 +177,11 @@
       "cardiac-tamponade-pericardial-emergency": "心脏压塞与心包急症",
       "tension-pneumothorax": "张力性气胸",
       "undifferentiated-shock": "未分化休克",
-      "cardiogenic-shock": "心源性休克"
+      "cardiogenic-shock": "心源性休克",
+      "headache-sah": "头痛与蛛网膜下腔出血",
+      "trauma-major-hemorrhage": "创伤与大出血",
+      "adult-arrhythmias": "成人心律失常",
+      "adrenal-crisis": "肾上腺危象"
     },
     "back": "返回疾病列表",
     "openEs": "打开西班牙语参考资料和模拟",
@@ -180,7 +204,11 @@
       "cardiac-tamponade-pericardial-emergency": "心タンポナーデと心膜救急疾患",
       "tension-pneumothorax": "緊張性気胸",
       "undifferentiated-shock": "原因不明のショック",
-      "cardiogenic-shock": "心原性ショック"
+      "cardiogenic-shock": "心原性ショック",
+      "headache-sah": "頭痛とくも膜下出血",
+      "trauma-major-hemorrhage": "外傷と大量出血",
+      "adult-arrhythmias": "成人不整脈",
+      "adrenal-crisis": "副腎危機"
     },
     "back": "疾患一覧に戻る",
     "openEs": "スペイン語の参考資料とシミュレーションを開く",
@@ -203,7 +231,11 @@
       "cardiac-tamponade-pericardial-emergency": "심장압전 및 심낭 응급상황",
       "tension-pneumothorax": "긴장성 기흉",
       "undifferentiated-shock": "감별되지 않은 쇼크",
-      "cardiogenic-shock": "심인성 쇼크"
+      "cardiogenic-shock": "심인성 쇼크",
+      "headache-sah": "두통 및 지주막하출혈",
+      "trauma-major-hemorrhage": "외상 및 대량출혈",
+      "adult-arrhythmias": "성인 부정맥",
+      "adrenal-crisis": "부신 위기"
     },
     "back": "질환 목록으로 돌아가기",
     "openEs": "스페인어 참고 자료 및 시뮬레이션 열기",
@@ -226,7 +258,11 @@
       "cardiac-tamponade-pericardial-emergency": "कार्डियक टैम्पोनाड और पेरिकार्डियल आपात स्थितियाँ",
       "tension-pneumothorax": "टेंशन न्यूमोथोरैक्स",
       "undifferentiated-shock": "अविभेदित शॉक",
-      "cardiogenic-shock": "कार्डियोजेनिक शॉक"
+      "cardiogenic-shock": "कार्डियोजेनिक शॉक",
+      "headache-sah": "सिरदर्द और सबअरैकनॉइड रक्तस्राव",
+      "trauma-major-hemorrhage": "आघात और गंभीर रक्तस्राव",
+      "adult-arrhythmias": "वयस्क अरिथमिया",
+      "adrenal-crisis": "एड्रेनल संकट"
     },
     "back": "रोग सूची पर लौटें",
     "openEs": "स्पेनी संदर्भ और सिमुलेशन खोलें",
@@ -249,7 +285,11 @@
       "cardiac-tamponade-pericardial-emergency": "Kardiyak tamponad ve perikardiyal aciller",
       "tension-pneumothorax": "Tansiyon pnömotoraks",
       "undifferentiated-shock": "Ayrımı yapılmamış şok",
-      "cardiogenic-shock": "Kardiyojenik şok"
+      "cardiogenic-shock": "Kardiyojenik şok",
+      "headache-sah": "Baş ağrısı ve subaraknoid kanama",
+      "trauma-major-hemorrhage": "Travma ve majör kanama",
+      "adult-arrhythmias": "Yetişkin aritmi",
+      "adrenal-crisis": "Adrenalin krizi"
     },
     "back": "Hastalıklara dön",
     "openEs": "İspanyolca kaynağı ve simülasyonu aç",
@@ -272,7 +312,11 @@
       "cardiac-tamponade-pericardial-emergency": "Tamponade jantung dan kedaruratan perikardium",
       "tension-pneumothorax": "Pneumotoraks tensi",
       "undifferentiated-shock": "Syok tak terdiferensiasi",
-      "cardiogenic-shock": "Syok kardiogenik"
+      "cardiogenic-shock": "Syok kardiogenik",
+      "headache-sah": "Sakit kepala dan perdarahan subaraknoid",
+      "trauma-major-hemorrhage": "Trauma dan perdarahan mayor",
+      "adult-arrhythmias": "Aritmia dewasa",
+      "adrenal-crisis": "Krisis adrenal"
     },
     "back": "Kembali ke daftar penyakit",
     "openEs": "Buka referensi dan simulasi berbahasa Spanyol",
@@ -295,7 +339,11 @@
       "cardiac-tamponade-pericardial-emergency": "اندحاس القلب وطوارئ التامور",
       "tension-pneumothorax": "استرواح الصدر الضاغط",
       "undifferentiated-shock": "صدمة غير متمايزة",
-      "cardiogenic-shock": "صدمة قلبية المنشأ"
+      "cardiogenic-shock": "صدمة قلبية المنشأ",
+      "headache-sah": "الصداع والنزف تحت العنكبوتية",
+      "trauma-major-hemorrhage": "الرضح والنزف الشديد",
+      "adult-arrhythmias": "اضطرابات النظم لدى البالغين",
+      "adrenal-crisis": "أزمة كظرية"
     },
     "back": "العودة إلى قائمة الأمراض",
     "openEs": "فتح المرجع والمحاكاة بالإسبانية",
