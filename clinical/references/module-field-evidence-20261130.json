@@ -6,8 +6,8 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 82,
-  "dose_statements": 403,
-  "cited": 72,
+  "dose_statements": 406,
+  "cited": 75,
   "pending_fields": 331,
   "by_support": {
    "all_cited_in_bullet": 3,
@@ -219,9 +219,9 @@
    "module_id": "adult-arrhythmias",
    "registry_primary_source": "ERC/RCUK adult advanced life support",
    "registry_status": "green",
-   "bullets": 13,
-   "dose_statements": 2,
-   "cited": 2,
+   "bullets": 16,
+   "dose_statements": 5,
+   "cited": 5,
    "pending_evidence_fields": [],
    "field_support": "all_cited_in_bullet"
   },
