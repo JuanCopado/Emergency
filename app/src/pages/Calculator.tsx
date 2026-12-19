@@ -317,6 +317,21 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
         <p className="mt-1 text-muted">{t('calc.subtitle')}</p>
       </header>}
 
+      {(!review||!panel)&&drug.cautions.length>0&&<section className="card space-y-2 p-4 sm:p-5" aria-label={t('drug.cautions')} data-testid="calc-cautions">
+        <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-warn">
+          <Icon name="alert" size={16} className="shrink-0" />
+          {t('drug.cautions')}
+        </h3>
+        <ul className="space-y-2 text-sm">
+          {drug.cautions.map((c, i) => (
+            <li key={i} className="flex gap-2">
+              <Icon name="alert" size={16} className="mt-0.5 shrink-0 text-warn" />
+              <ClinicalText text={c} />
+            </li>
+          ))}
+        </ul>
+      </section>}
+
       {(!review||!panel)&&<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* ------- Inputs ------- */}
         <form className="card space-y-5 p-4 sm:p-5" onSubmit={(e) => e.preventDefault()} aria-label={t('calc.inputs')}>
