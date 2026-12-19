@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 82,
-  "dose_statements": 400,
-  "cited": 69,
-  "pending_fields": 331,
+  "dose_statements": 402,
+  "cited": 70,
+  "pending_fields": 332,
   "by_support": {
    "all_cited_in_bullet": 2,
    "module_primary_source_only": 80,
@@ -873,10 +873,11 @@
    "registry_primary_source": "European trauma sixth edition2023; DGS011/2013 updated2017",
    "registry_status": "green",
    "bullets": 17,
-   "dose_statements": 7,
+   "dose_statements": 8,
    "cited": 0,
    "pending_evidence_fields": [
     "**Haemodynamic, fluid and haemoglobin targets (2023 European trauma guideline):** in the initial phase following trauma **without brain injury**, target a restrictive volume-replacement / permissive hypotension strategy ",
+    "**Blood-component strategy:** do not hard-code the older DGS pack `4 CE + 4 PFC + 1 CPP` as a universal requirement. The 2023 European trauma guideline supports either (a) fibrinogen concentrate/cryoprecipitate with pRBC",
     "**Tranexamic acid:** in a trauma patient who is bleeding or at risk of significant bleeding, give as soon as possible and within 3 hours of injury: **1 g IV over 10 min, followed by 1 g IV over 8 h**. Do not substitute t",
     "**Tranexamic acid product labeling and contraindications (off-label in trauma):** trauma use of tranexamic acid is **off-label** relative to national product labeling; Spanish product information (**Amchafibrin 500 mg** ",
     "**Fibrinogen:** treat major bleeding with hypofibrinogenaemia when Clauss fibrinogen is **<=1.5 g/L** or VEM shows functional fibrinogen deficit. The 2023 European guideline suggests an initial **3--4 g fibrinogen concen",
@@ -1092,8 +1093,8 @@
    "registry_primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
    "registry_status": "yellow",
    "bullets": 11,
-   "dose_statements": 6,
-   "cited": 4,
+   "dose_statements": 7,
+   "cited": 5,
    "pending_evidence_fields": [
     "Use a validated SAH pathway and document time from onset to CT. In a neurologically intact patient scanned within 6 hours, a technically adequate modern noncontrast CT interpreted by an appropriately experienced reader m",
     "**Nimodipine route by jurisdiction and product label (no universal \"enteral only, never IV\" claim):** **United States** labeling covers enteral formulations only: **nimodipine 30 mg** capsules (DailyMed `e65d5108`) carry"
