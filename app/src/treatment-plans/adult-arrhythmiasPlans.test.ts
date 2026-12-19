@@ -179,7 +179,6 @@ describe('IMP-12 2C · fidelidad al canon y puntos no decididos',()=>{
     expect(pend.steps.some(s=>s[0].includes('anticoagulación'))).toBe(true);
     expect(pend.steps.some(s=>s[0].includes('Procainamida'))).toBe(true);
     expect(pend.steps.some(s=>s[0].includes('Adenosina'))).toBe(true);
-    const all=allGuideText('adult-arrhythmias');
     for(const step of pend.steps){
       expect(step[1]).toContain('no se presenta como recomendación clínica');
     }

@@ -7,11 +7,11 @@ import {guideChoices} from './guideInterventions';
 import GuidePlans from './GuidePlans';
 import i18n from '../i18n';
 import paths from '../clinical-guides/decisionPaths.json';
+import type {GuideKey} from '../clinical-guides/guidePlanKeys';
 
 // IMP-12 2C · crisis suprarrenal: guía siempre visible, bloques plegados.
 const clear={blocking:false,conflicts:[],needsReview:[]};
-const optionsCount=(key:string)=>guideBranches(key as any).reduce((n,b)=>n+guideChoices(b.id).length,0);
-const RATE_FIGURE_SOURCE=String.raw`\d+(?:[.,]\d+)?\s*(?:ml|mg|µg|μg|mcg|ug|microgramos?)\s*(?:\/\s*kg\s*|por\s+kg\s*)?(?:\/\s*|por\s+)(?:h|horas?|min|minutos?)\b`;
+const optionsCount=(key:GuideKey)=>guideBranches(key).reduce((n,b)=>n+guideChoices(b.id).length,0);
 
 afterEach(()=>{cleanup();vi.restoreAllMocks();document.body.classList.remove('print-plan-document');});
 
@@ -20,14 +20,14 @@ describe('IMP-12 2C · adrenal-crisis · consulta de referencia sin formulario',
     await i18n.changeLanguage('es');
     render(<MemoryRouter><GuidePlans episode={clear} requested="adrenal-crisis"/></MemoryRouter>);
     const ref=screen.getByTestId('reference-plan-document');
-    expect(ref.querySelectorAll('[data-alternative]')).toHaveLength(guideAlternatives('adrenal-crisis' as any).length);
+    expect(ref.querySelectorAll('[data-alternative]')).toHaveLength(guideAlternatives('adrenal-crisis').length);
     expect(ref.querySelectorAll('[data-alternative]')).toHaveLength(5);
     expect(ref.querySelector('input,select,textarea')).toBeNull();
     expect(screen.getByRole('button',{name:'Imprimir / guardar PDF (A4)'})).toBeVisible();
     const branch=ref.querySelector('[data-alternative="recognition-and-triggers"]')!;
     expect(branch).toBeVisible();
     expect(branch).toHaveTextContent('crisis suprarrenal');
-    expect(ref.querySelectorAll('[data-option-ref]')).toHaveLength(optionsCount('adrenal-crisis' as any));
+    expect(ref.querySelectorAll('[data-option-ref]')).toHaveLength(optionsCount('adrenal-crisis'));
     for(const option of ref.querySelectorAll('[data-option-ref]')){expect(option).toHaveTextContent('referencia sin seleccionar');expect(option).toHaveTextContent('Criterio por confirmar');}
     const text=ref.textContent??'';
     expect(text).not.toMatch(/mL\s*\/\s*h|mg\s*\/\s*h/i);
