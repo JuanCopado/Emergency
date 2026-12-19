@@ -21,6 +21,8 @@ import {episodePlanDocumentsCurrent} from './episodePlanDocuments';
 
 import {EpisodePlanExportNotice,EpisodePlanInNote} from './EpisodePlanConnection';
 import paths from '../clinical-guides/decisionPaths.json';
+// These jsdom integration tests exceed the default per-test timeout; the limit applies only to this file.
+vi.setConfig({ testTimeout: 20000 });
 let current:Draft;
 
 function Episode(){

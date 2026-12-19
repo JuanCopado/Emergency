@@ -32,7 +32,7 @@ const bacterial:Choice[]=[
 // Shock phenotype and cardiogenic-shock references. These are references, never
 // preselected orders: they carry no dose, concentration, rate or volume line. The
 // numeric vasoactive examples of the canon are draft, without clinical review and stay in their own
-// infusion module and calculator.
+// infusion module, which is the single source; the calculator is only a calculation tool.
 const shockAliquots:Choice={
   id:'aliquots',label:'Líquido en alícuotas pequeñas con reevaluación dinámica',
   confirm:'He valorado probable respuesta a volumen y descartado congestión, y la hemorragia no es la causa dominante. Reevaluaré de forma dinámica tras cada alícuota.',
@@ -132,12 +132,12 @@ const options:Record<string,Choice[]>={
   'cs-hypotension':[
     {id:'norepinephrine',label:'Noradrenalina como primer inopresor · referencia sin pauta',source:'bfd0b6b2c71ce2',
       confirm:'He confirmado hipotensión que amenaza la perfusión mientras se trata la causa. Producto, concentración, vía y límites se fijan con el protocolo local. Esta propuesta no calcula la pauta.',
-      detail:'Con hipotensión que amenaza la perfusión, la noradrenalina es un primer inopresor razonable mientras se trata la causa. Titular a un objetivo individualizado de presión y perfusión, con registro de ritmo, perfusión de las extremidades, diuresis y lactato. Sin dosis, concentración ni velocidad en esta propuesta. Dosis, rango de inicio, preparación, concentración y velocidad: fuente única en vasoactive-inotrope-infusions y en la calculadora de perfusiones, que siguen pendientes de revisión clínica y sujetas a producto y protocolo local. Consultar el módulo de perfusiones de vasoactivos e inotrópicos y la calculadora de perfusiones.'},
+      detail:'Con hipotensión que amenaza la perfusión, la noradrenalina es un primer inopresor razonable mientras se trata la causa. Titular a un objetivo individualizado de presión y perfusión, con registro de ritmo, perfusión de las extremidades, diuresis y lactato. Sin dosis, concentración ni velocidad en esta propuesta. Dosis, rango de inicio, preparación, concentración y velocidad: fuente única en vasoactive-inotrope-infusions, cuyas pautas siguen pendientes de revisión clínica y sujetas a producto y protocolo local. La calculadora de perfusiones solo es una herramienta de cálculo.'},
     csVolume],
   'cs-low-output':[
     {id:'inotrope',label:'Inotrópico selectivo por bajo gasto · referencia sin pauta',source:'214315df20135c',
       confirm:'He confirmado hipoperfusión persistente por bajo gasto y he corregido antes la presión, el ritmo, la precarga y la causa reversible. He revisado taquiarritmia, isquemia e hipotensión.',
-      detail:'Añadir un inotrópico solo ante hipoperfusión persistente por bajo gasto, tras corregir presión, ritmo, precarga y causa reversible. Titular según perfusión y gasto cardiaco. Detener o reducir ante taquiarritmia, isquemia o hipotensión que empeora. La milrinona no sustituye por defecto a otro inotrópico en hipotensión o insuficiencia renal. Sin dosis, concentración ni velocidad en esta propuesta. Dosis, rango de inicio, preparación, concentración y velocidad: fuente única en vasoactive-inotrope-infusions y en la calculadora de perfusiones, que siguen pendientes de revisión clínica y sujetas a producto y protocolo local. Consultar el módulo de perfusiones de vasoactivos e inotrópicos y la calculadora de perfusiones.'},
+      detail:'Añadir un inotrópico solo ante hipoperfusión persistente por bajo gasto, tras corregir presión, ritmo, precarga y causa reversible. Titular según perfusión y gasto cardiaco. Detener o reducir ante taquiarritmia, isquemia o hipotensión que empeora. La milrinona no sustituye por defecto a otro inotrópico en hipotensión o insuficiencia renal. Sin dosis, concentración ni velocidad en esta propuesta. Dosis, rango de inicio, preparación, concentración y velocidad: fuente única en vasoactive-inotrope-infusions, cuyas pautas siguen pendientes de revisión clínica y sujetas a producto y protocolo local. La calculadora de perfusiones solo es una herramienta de cálculo.'},
     csVolume],
   'sah-ct-negative-lp':[
     {id:'sah-lp-conditional',label:'Punción lumbar condicional tras TC negativa >6 h',source:'6171c0c204afde',

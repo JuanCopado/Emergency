@@ -1,10 +1,13 @@
 import {act,fireEvent,render,screen,within} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
-import {describe,it,expect} from 'vitest';
+import {describe,it,expect,vi} from 'vitest';
 import {ClinicalNoteDraftProvider,useClinicalNoteDraft} from '../clinical-note/draft';
 import {makeDoc,upsertDoc} from '../clinical-note/integration/engine';
 import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
 import {EpisodePlanInNote} from './EpisodePlanConnection';
+
+// These jsdom integration tests exceed the default per-test timeout; the limit applies only to this file.
+vi.setConfig({ testTimeout: 20000 });
 
 const note='Paciente de 35 años. Peso actual 70 kg.\nAlergias: Sin alergias medicamentosas conocidas\nMedicación habitual: Ninguna';
 function Episode(){
