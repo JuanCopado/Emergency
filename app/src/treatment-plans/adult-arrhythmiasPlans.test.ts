@@ -7,6 +7,8 @@ import {planDocumentText} from './planDocument';
 import type {EpisodePlanFacts} from './episodePlanFacts';
 import {getCanonicalGuide} from '../clinical-guides/canonical';
 import paths from '../clinical-guides/decisionPaths.json';
+import evidenceLinks from '../clinical-guides/evidenceLinks.json';
+import {adultSourceFor,bradycardiaText} from './adultPlanModel';
 
 // IMP-12 2C · arritmias del adulto y crisis suprarrenal. Casos sintéticos, sin paciente.
 // Guía siempre visible, sin propuesta individual con dosis calculada ni mL/h ni julios.
@@ -46,6 +48,11 @@ const normalize=(text:string)=>text
   .replace(/\b(\d+(?:[.,]\d+)?(?:\s?-\s?\d+(?:[.,]\d+)?)?)\s+horas?\b/gi,'$1 h')
   .replace(/\bhoras?\b/gi,'h')
   .replace(/\bminutos?\b/gi,'min')
+  .replace(/\blitros?\b/gi,'l')
+  .replace(/\bmililitros?\b/gi,'ml')
+  .replace(/\bmiligramos?\b/gi,'mg')
+  .replace(/\bmicrogramos?\b/gi,'mcg')
+  .replace(/\bjulios?\b/gi,'j')
   .replace(/\bdías?\b/gi,'d')
   .replace(/\bdays?\b/gi,'d')
   .replace(/\bhours?\b/gi,'h')
@@ -56,10 +63,26 @@ const normalize=(text:string)=>text
   .replace(/\s+/g,' ')
   .toLowerCase();
 
-// Cifras con unidad física o clínica: mg, microgramos, mcg, µg, mL, mL/h, mg/h, mcg/kg/min, J, L, mg/hora, mL/hora.
-const UNIT_FIGURE=/(?:\d+(?:[.,]\d+)?(?:\s?-\s?\d+(?:[.,]\d+)?)?)\s?(?:mg\/kg\/h|mg\/kg|mg\/ml|g\/l|mmol\/l|meq\/l|ml\/min|mm hg|mmhg|mg|g|ml|mmol|meq|%|h|min|j|\d*d\b|times|microgramos|mcg|µg|mL\/hora|mg\/hora)/gi;
-const RATE_FIGURE_SOURCE=String.raw`\d+(?:[.,]\d+)?\s*(?:ml|mg|µg|μg|mcg|ug|microgramos?)\s*(?:\/\s*kg\s*|por\s+kg\s*)?(?:\/\s*|por\s+)(?:h|horas?|min|minutos?)\b`;
+// Cifras con unidad física o clínica: mg, microgramos, mcg, µg, mL, litros (L), mL/h, mg/h,
+// mcg/kg/min, J, mg/kg/h, mmol/L, meq/L, mmHg, %, h, min y días.
+const UNIT_FIGURE=/(?:\d+(?:[.,]\d+)?(?:\s?-\s?\d+(?:[.,]\d+)?)?)\s?(?:mcg\/kg\/min|mg\/kg\/h|mg\/kg\/min|mg\/kg|mg\/ml|g\/l|mmol\/l|meq\/l|ml\/h|ml\/min|mg\/h|mcg\/min|mm hg|mmhg|ml|mg|mcg|µg|μg|ug|j|l|g|mmol|meq|%|h|min|d|times|microgramos)(?![a-záéíóúñ])/gi;
+const RATE_FIGURE_SOURCE=String.raw`\d+(?:[.,]\d+)?\s*(?:ml|mg|µg|μg|mcg|ug|microgramos?|l)\s*(?:\/\s*kg\s*|por\s+kg\s*)?(?:\/\s*|por\s+)(?:h|horas?|min|minutos?)\b`;
 const RATE_FIGURE=new RegExp(RATE_FIGURE_SOURCE,'i');
+
+// Lista blanca EXPLÍCITA y comentada (decisión del propietario 2026-12-18): solo las cifras
+// de TIEMPO de las recomendaciones y el nombre de la solución «0,9 %». Cualquier otra cifra
+// con unidad (mg, mL, J, L, mcg, mL/h, mcg/kg/min, %...) sigue prohibida: no ampliar esta
+// lista; si el detector la encuentra, se anota como hallazgo para el coordinador.
+const ALLOWED_FIGURES:readonly RegExp[]=[
+  /\b24 h\b/g,            // 24 h
+  /\b48 h\b/g,            // 48 h
+  /\b12 h\b/g,            // 12 horas (normalizado a «12 h»)
+  /\b3 semanas\b/g,       // 3 semanas
+  /\b4 semanas\b/g,       // 4 semanas
+  /\bmenos de 1 year\b/g, // menos de 1 año (normalizado a «menos de 1 year»)
+  /\b0,9 %/g,             // nombre de la solución «0,9 %»
+];
+const stripAllowed=(text:string)=>ALLOWED_FIGURES.reduce((out,pattern)=>out.replace(pattern,' '),text);
 
 describe('IMP-12 2C · registro, referencia y estado clínico pendiente',()=>{
   it('añade los dos cuadros al final del registro de guías y conserva los diez previos',()=>{
@@ -114,11 +137,15 @@ describe('IMP-12 2C · registro, referencia y estado clínico pendiente',()=>{
       expect(plan.actions.some(a=>a.title==='Propuesta parcial · '+choice.label)).toBe(true);
     }
   });
-  it.each(KEYS)('%s · detector de cifras con unidad: cero coincidencias en guía y opciones',key=>{
+  it.each(KEYS)('%s · detector de cifras con unidad: solo lista blanca de tiempo y «0,9 %» en guía, opciones y evidenceLinks',key=>{
     const own=normalize(allGuideText(key));
-    const figures=own.match(UNIT_FIGURE);
-    expect(figures??[],'cifras con unidad encontradas en '+key).toEqual([]);
-    expect(own).not.toMatch(RATE_FIGURE);
+    const figures=stripAllowed(own).match(UNIT_FIGURE);
+    expect(figures??[],'cifras con unidad fuera de la lista blanca encontradas en '+key).toEqual([]);
+    expect(stripAllowed(own)).not.toMatch(RATE_FIGURE);
+    const linkText=stripAllowed(normalize(JSON.stringify(evidenceLinks[key])));
+    const linkFigures=linkText.match(UNIT_FIGURE);
+    expect(linkFigures??[],'cifras con unidad fuera de la lista blanca en evidenceLinks.json de '+key).toEqual([]);
+    expect(linkText).not.toMatch(RATE_FIGURE);
   });
   it.each(KEYS)('%s · datos desconocidos quedan pendientes y una negativa excluye la rama',key=>{
     for(const branch of guideBranches(key)){
@@ -166,19 +193,33 @@ describe('IMP-12 2C · fidelidad al canon y puntos no decididos',()=>{
     expect(canon).toContain('nice ng243');
     expect(canon).toContain('society for endocrinology 2016');
     expect(own).toContain('nice ng243');
-    expect(own).toContain('endocrine society 2016');
+    expect(own).toContain('society for endocrinology 2016');
   });
-  it('adult-arrhythmias · los tres puntos no decididos solo aparecen en el bloque pendiente',()=>{
+  it('adult-arrhythmias · bloque decidido por el propietario: dos guías en tres escenarios, franja 24-48 h y sin dosis',()=>{
     const pend=guideAlternatives('adult-arrhythmias').find(b=>b.id==='pending-clinical-decision')!;
-    expect(pend.label).toBe('Pendiente de decisión clínica');
-    expect(pend.steps.some(s=>s[0].includes('anticoagulación'))).toBe(true);
-    expect(pend.steps.some(s=>s[0].includes('Procainamida'))).toBe(true);
-    expect(pend.steps.some(s=>s[0].includes('Adenosina'))).toBe(true);
-    for(const step of pend.steps){
-      expect(step[1]).toContain('no se presenta como recomendación clínica');
-    }
-    const text=pend.steps.map(s=>s[1]).join(' ');
-    expect(text).toContain('no se presenta como recomendación clínica');
+    expect(pend.label).toBe('Dos guías, sin umbral único (decisión del propietario 2026-12-18)');
+    const raw=[pend.label,pend.initial,pend.monitor,pend.destination,pend.warning,...pend.checks,...pend.steps.flatMap(s=>[s[0],s[1]])].join(' | ');
+    const text=normalize(raw);
+    // (2) ambas guías en los tres puntos decididos.
+    expect(text).toContain('esc/eacts 2024');
+    expect(text).toContain('acc/aha/accp/hrs 2023');
+    expect(text).toContain('esc 2022');
+    expect(text).toContain('aha 2025');
+    expect(text).toContain('esc 2019');
+    expect(text).toContain('adenocor, cima 60375');
+    expect(text).toContain('se muestran las tres fuentes');
+    // (3) aviso de la franja de 24 a 48 h.
+    expect(text).toContain('franja de 24 a 48 h');
+    // (5) sin cifras de dosis en el bloque.
+    expect(text).toContain('sin cifras de dosis');
+    expect(stripAllowed(text)).not.toMatch(UNIT_FIGURE);
+    expect(raw).not.toMatch(/\b\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ml|g|j)\b/i);
+  });
+  it('adrenal-crisis · bloque sin puntos pendientes decidido por el propietario',()=>{
+    const pend=guideAlternatives('adrenal-crisis').find(b=>b.id==='pending-clinical-decision')!;
+    expect(pend.label).toBe('Sin puntos pendientes de decisión clínica');
+    expect(pend.initial).toContain('Sin puntos pendientes de decisión clínica en este cuadro.');
+    expect(pend.steps).toEqual([['Sin puntos pendientes','Sin puntos pendientes de decisión clínica en este cuadro.']]);
   });
   it('adrenal-crisis · bloqueo de edad y embarazo según el canon',()=>{
     const plan=build('adrenal-crisis','recognition-and-triggers',{},episode('12'));
@@ -192,8 +233,19 @@ describe('IMP-12 2C · fidelidad al canon y puntos no decididos',()=>{
     expect(canon).toContain('bradycardia');
     const own=normalize(allGuideText('adult-arrhythmias'));
     expect(own).toContain('atropina');
-    expect(own).toContain('marca paso');
-    // El plan de bradicardia no se duplica: no hay una guía separada de bradicardia en el registro.
+    expect(own).toContain('marcapasos');
+    expect(own).toContain('fist pacing');
+    // El plan de bradicardia vive en el modelo adulto (adultPlanModel.ts), no como guía separada en el registro.
+    const bradycardia=adultSourceFor('bradicardia');
+    expect(bradycardia).toBeDefined();
+    expect(bradycardia!.runtimeAllowed).toBe(false);
+    const erc=bradycardiaText(bradycardia!,'erc');
+    expect(erc.length).toBeGreaterThan(0);
+    expect(normalize(JSON.stringify(erc))).toContain('atropine');
+    expect(normalize(JSON.stringify(erc))).toContain('pacing');
+    const aha=bradycardiaText(bradycardia!,'aha');
+    expect(aha.length).toBeGreaterThan(0);
+    expect(normalize(JSON.stringify(aha))).toContain('atropina');
     expect(guideKeys).not.toContain('adult-bradycardia');
     expect(guideKeys).not.toContain('bradycardia-adult');
   });

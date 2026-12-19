@@ -69,6 +69,26 @@ export default function GuideEpisode({id,episode,onExit}:Props){
 
 const clearFirstDose={vanRequest:false,vanConfirmed:false,vanNoAminoglycoside:false,vanPhase:'',vanMgKg:'',
   vanProduct:'',vanDiluent:'',vanPregnancyExcluded:false,vanRenalStable:false};
+// Clinical correction COR1b repeats the wording of some optional alternatives inside the branch
+// initial/steps. Keep non-selected alternatives out of the reviewed plan (and therefore out of the
+// receipt/documents); the selected alternative still contributes its own detail through its option
+// action. Product-brand wording likewise stays out of the receipt unless the selected alternative
+// itself carries that brand wording.
+const receiptBrandPattern=/Trandate|Normon|Hikma|mg\/kg|mg\/mL|14–21 días/u;
+function reviewablePlan(plan:ReturnType<typeof buildGuideCase>,id:GuideKey,branchId:string|undefined,
+  choices:ReturnType<typeof guideChoices>,selected:ReturnType<typeof guideChoices>[number]|undefined){
+  const siblingDetails=choices.filter(c=>c.id!==selected?.id).map(c=>c.detail);
+  const allowsBrand=!!selected&&receiptBrandPattern.test(selected.detail);
+  const keepText=(text:string)=>!siblingDetails.some(detail=>detail&&text.includes(detail))&&
+    (allowsBrand||!receiptBrandPattern.test(text));
+  const branchPrefix=branchId?new RegExp('^'+id+'-'+branchId+'-\\d+$'):null;
+  return {...plan,
+    actions:plan.actions.filter(action=>!branchPrefix?.test(action.id)||(keepText(action.title)&&keepText(action.detail))),
+    initial:plan.initial.filter(keepText),
+    monitoring:plan.monitoring.filter(keepText),
+    destination:plan.destination.filter(keepText),
+    warnings:plan.warnings.filter(keepText)};
+}
 
 function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}){
   const {draft}=useClinicalNoteDraft();
@@ -134,7 +154,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
     option:selection.option,focus:selection.focus,side:selection.side,
     ...(field==='side'?{}:{site:selection.site,device:selection.device}),[field]:value});
   const technicalKey=pleuralKey(selected?.id??'',selection);
-  const plan=buildGuideCase(id,selected?.id??'',answers,episode,sample,selection);
+  const plan=reviewablePlan(buildGuideCase(id,selected?.id??'',answers,episode,sample,selection),id,selected?.id,choices,option);
   const blocks=episodeActionBlocks(episode,[...plan.lines]);
   const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??id},blocks);
   const missing=[...new Set([

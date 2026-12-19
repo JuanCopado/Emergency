@@ -29,7 +29,7 @@ describe('IMP-12 2C · adult-arrhythmias · consulta de referencia sin formulari
     expect(screen.getByRole('button',{name:'Imprimir / guardar PDF (A4)'})).toBeVisible();
     const branch=ref.querySelector('[data-alternative="pending-clinical-decision"]')!;
     expect(branch).toBeVisible();
-    expect(branch).toHaveTextContent('Pendiente de decisión clínica');
+    expect(branch).toHaveTextContent('Dos guías, sin umbral único (decisión del propietario 2026-12-18)');
     expect(ref.querySelectorAll('[data-option-ref]')).toHaveLength(optionsCount('adult-arrhythmias'));
     for(const option of ref.querySelectorAll('[data-option-ref]')){expect(option).toHaveTextContent('referencia sin seleccionar');expect(option).toHaveTextContent('Criterio por confirmar');}
     const text=ref.textContent??'';
@@ -39,7 +39,7 @@ describe('IMP-12 2C · adult-arrhythmias · consulta de referencia sin formulari
     expect(text).not.toMatch(/YELLOW|GREEN/);
   });
 
-  it('bloque pendiente de decisión clínica cerrado por defecto',async()=>{
+  it('bloque de decisión del propietario cerrado por defecto con ambas guías, franja 24-48 h y sin dosis',async()=>{
     await i18n.changeLanguage('es');
     render(<MemoryRouter><GuidePlans episode={clear} requested="adult-arrhythmias"/></MemoryRouter>);
     const ref=screen.getByTestId('reference-plan-document');
@@ -47,11 +47,36 @@ describe('IMP-12 2C · adult-arrhythmias · consulta de referencia sin formulari
     expect(details).not.toBeNull();
     expect(details.open).toBe(false);
     expect(details.hasAttribute('open')).toBe(false);
-    expect(details.querySelector('summary')).toHaveTextContent('Pendiente de decisión clínica');
-    expect(details).toHaveTextContent('anticoagulación');
-    expect(details).toHaveTextContent('Procainamida');
-    expect(details).toHaveTextContent('Adenosina');
-    expect(details).toHaveTextContent('no se presenta como recomendación clínica');
+    expect(details.querySelector('summary')).toHaveTextContent('Dos guías, sin umbral único (decisión del propietario 2026-12-18)');
+    // (2) ambas guías en los tres puntos decididos.
+    expect(details).toHaveTextContent('ESC/EACTS 2024');
+    expect(details).toHaveTextContent('ACC/AHA/ACCP/HRS 2023');
+    expect(details).toHaveTextContent('ESC 2022');
+    expect(details).toHaveTextContent('AHA 2025');
+    expect(details).toHaveTextContent('ESC 2019');
+    expect(details).toHaveTextContent('Adenocor, CIMA 60375');
+    // (3) aviso de la franja de 24 a 48 h.
+    expect(details).toHaveTextContent('franja de 24 a 48 h');
+    // (5) ninguna dosis (ni cifras de dosis) en el bloque.
+    expect(details).toHaveTextContent('sin cifra de dosis');
+    expect(details.textContent??'').not.toMatch(/\b\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ml|g|j)\b/i);
+  });
+
+  it('aviso de ficha técnica de adenosina visible fuera del bloque cerrado sin abrir nada',async()=>{
+    await i18n.changeLanguage('es');
+    render(<MemoryRouter><GuidePlans episode={clear} requested="adult-arrhythmias"/></MemoryRouter>);
+    const ref=screen.getByTestId('reference-plan-document');
+    const block=ref.querySelector('details[data-pending-decision-block="adult-arrhythmias"]') as HTMLDetailsElement;
+    expect(block).not.toBeNull();
+    expect(block.open).toBe(false);
+    const notice=ref.querySelector('[data-adenosine-label-notice="adult-arrhythmias"]') as HTMLElement;
+    expect(notice).not.toBeNull();
+    expect(block.contains(notice)).toBe(false);
+    expect(notice).toBeVisible();
+    expect(notice).toHaveTextContent('Adenosina en trasplante cardíaco');
+    expect(notice).toHaveTextContent('Adenocor, CIMA 60375');
+    expect(notice).toHaveTextContent('sección 4.4');
+    expect(notice).toHaveTextContent('menos de un año');
   });
 
   it('impresión A4: ramas, aviso de traducción, sin estados promovidos y sin cifras con unidad',async()=>{

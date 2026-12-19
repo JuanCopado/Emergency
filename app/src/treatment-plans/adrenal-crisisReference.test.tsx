@@ -37,7 +37,7 @@ describe('IMP-12 2C · adrenal-crisis · consulta de referencia sin formulario',
     expect(text).not.toMatch(/YELLOW|GREEN/);
   });
 
-  it('bloque pendiente de decisión clínica cerrado por defecto',async()=>{
+  it('bloque sin puntos pendientes de decisión clínica cerrado por defecto',async()=>{
     await i18n.changeLanguage('es');
     render(<MemoryRouter><GuidePlans episode={clear} requested="adrenal-crisis"/></MemoryRouter>);
     const ref=screen.getByTestId('reference-plan-document');
@@ -45,7 +45,8 @@ describe('IMP-12 2C · adrenal-crisis · consulta de referencia sin formulario',
     expect(details).not.toBeNull();
     expect(details.open).toBe(false);
     expect(details.hasAttribute('open')).toBe(false);
-    expect(details.querySelector('summary')).toHaveTextContent('Pendiente de decisión clínica');
+    expect(details.querySelector('summary')).toHaveTextContent('Sin puntos pendientes de decisión clínica');
+    expect(details).toHaveTextContent('Sin puntos pendientes de decisión clínica en este cuadro.');
   });
 
   it('impresión A4: ramas, aviso de traducción, sin estados promovidos y sin cifras con unidad',async()=>{
