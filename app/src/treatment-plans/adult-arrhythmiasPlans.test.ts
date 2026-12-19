@@ -117,12 +117,7 @@ describe('IMP-12 2C · registro, referencia y estado clínico pendiente',()=>{
   it.each(KEYS)('%s · detector de cifras con unidad: cero coincidencias en guía y opciones',key=>{
     const own=normalize(allGuideText(key));
     const figures=own.match(UNIT_FIGURE);
-    if (figures?.length) {
-      const idx = own.indexOf(figures[0]);
-      console.log('DEBUG figures for', key, ':', figures);
-      console.log('DEBUG context:', JSON.stringify(own.substring(Math.max(0,idx-100), idx+100)));
-    }
-    expect(figures?.length??0).toBe(0,'cifras con unidad encontradas en '+key+': '+JSON.stringify(figures));
+    expect(figures??[],'cifras con unidad encontradas en '+key).toEqual([]);
     expect(own).not.toMatch(RATE_FIGURE);
   });
   it.each(KEYS)('%s · datos desconocidos quedan pendientes y una negativa excluye la rama',key=>{
