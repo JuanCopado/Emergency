@@ -15,7 +15,7 @@ export type Selection={trandateAirway?:string;trandateCardiac?:string;moderate?:
 const bridge:Choice={
   id:'volume',label:'Expansión limitada como puente',source:'9525d2f8dec99e',
   confirm:'He confirmado hipotensión con hipovolemia, sin congestión pulmonar, mientras se prepara el drenaje.',
-  detail:'Reevaluar perfusión y congestión tras cada aporte. Evitar sobrecarga, diuréticos y nitratos. El soporte no sustituye ni retrasa el drenaje. La cifra de 250 mL es un ejemplo local sin respaldo de guía localizado.',
+  detail:'Reevaluar perfusión y congestión tras cada aporte. Evitar sobrecarga, diuréticos y nitratos. El soporte no sustituye ni retrasa el drenaje.',
   line:{name:'Cristaloide isotónico',dose:'250 mL',route:'IV',timing:'Un aporte como puente, sin repetición automática.',
     administration:'Verificar la solución isotónica y el acceso. Reevaluar de inmediato PA, perfusión y congestión.',
     condition:'Solo en hipotensión con hipovolemia sin congestión. Interrumpir ante deterioro.'},

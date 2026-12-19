@@ -224,27 +224,27 @@ describe('IMP-12 2A D3 · COR2 · recordatorio fijo en bloqueos de menor de 18 a
   });
 });
 
-describe('IMP-12 2A D3 · bolo de 250 mL etiquetado como ejemplo local sin respaldo de guía localizado', () => {
-  it('conserva la cifra de 250 mL y la etiqueta una sola vez, en el detalle', () => {
-    const label = 'La cifra de 250 mL es un ejemplo local sin respaldo de guía localizado.';
+describe('IMP-12 2A D3 · puente de taponamiento: la cifra de 250 mL se conserva y no hereda el rótulo del bolo de prueba cardiogénico', () => {
+  // La decisión del propietario de 2026-12-18 ("ejemplo local sin respaldo de guía localizado") se refiere al bolo de
+  // prueba de cardiogenic-shock (ESC HF 2026, ACC 2025, ESICM 2014). No se ha contrastado ninguna fuente para la cifra
+  // del puente de taponamiento, así que ese rótulo no puede trasladarse a esta patología.
+  const label = 'ejemplo local sin respaldo de guía localizado';
+  it('conserva la cifra y no afirma nada sobre su respaldo', () => {
     for (const branch of ['percutaneous', 'surgical']) {
       const choice = guideChoices(branch).find((c) => c.id === 'volume')!;
       expect(choice.line?.dose).toBe('250 mL');
       expect(choice.line?.name).toBe('Cristaloide isotónico');
-      expect(choice.detail).toContain(label);
-      expect(choice.line?.administration).not.toContain(label);
-      expect(choice.line?.condition).not.toContain(label);
-      expect([choice.detail, choice.line?.administration, choice.line?.condition].join(' ').split(label)).toHaveLength(2);
+      expect([choice.detail, choice.line?.administration, choice.line?.condition].join(' ')).not.toContain(label);
     }
   });
-  it('la ficha de taponamiento mantiene la cifra y muestra la etiqueta', async () => {
+  it('la ficha de taponamiento mantiene la cifra sin el rótulo', async () => {
     await i18n.changeLanguage('es');
     render(<MemoryRouter><GuidePlans episode={clear} requested="cardiac-tamponade-pericardial-emergency" /></MemoryRouter>);
     const support = document.querySelectorAll('[data-option-ref="volume"]');
     expect(support).toHaveLength(2);
     for (const item of support) {
       expect(item).toHaveTextContent('Cristaloide isotónico · 250 mL');
-      expect(item).toHaveTextContent('La cifra de 250 mL es un ejemplo local sin respaldo de guía localizado.');
+      expect(item).not.toHaveTextContent(label);
     }
   });
 });
