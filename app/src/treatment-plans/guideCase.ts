@@ -68,7 +68,10 @@ const pregnancyReferral='Si hay gestación o una causa relacionada con el embara
 const scope='He confirmado que se trata de un adulto no gestante y he revisado alergias, medicación e interacciones del episodio.';
 const adultScope='He confirmado que se trata de un adulto y he revisado alergias, medicación e interacciones del episodio.';
 const pregnancyBranches=new Set(['pregnancy-special-disposition','alternatives-disposition-pregnancy']);
-const branchChecks=(branch:Pick<Option,'id'|'checks'>)=>[pregnancyBranches.has(branch.id)?adultScope:scope,...branch.checks];
+// H-3 (2026-12-19): en adult-arrhythmias y adrenal-crisis el criterio de alcance es neutro en todas las ramas.
+const branchChecks=(key:GuideKey,branch:Pick<Option,'id'|'checks'>)=>[
+  key==='adult-arrhythmias'||key==='adrenal-crisis'||pregnancyBranches.has(branch.id)?adultScope:scope,
+  ...branch.checks];
 
 const branches:Record<GuideKey,Branch[]>={
   'potassium-emergencies':[
@@ -648,7 +651,7 @@ export function guideAlternatives(key:GuideKey):readonly Readonly<Branch>[] {
 }
 
 export function guideBranches(key:GuideKey):readonly Option[]{
-  return branches[key].map(({id,label,checks})=>({id,label,checks:branchChecks({id,checks})}));
+  return branches[key].map(({id,label,checks})=>({id,label,checks:branchChecks(key,{id,checks})}));
 }
 
 // Only reasons explicitly recorded by the reviewer belong in the episode.
@@ -807,7 +810,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
     ...(snc?.line?.sources??[])])];
   if(sourceIds.some(s=>!doc.sources.some(ref=>ref.id===s&&ref.url.startsWith('https://'))))
     hold('*','Falta una fuente verificable para esta rama.');
-  for(const check of branchChecks(branch)){
+  for(const check of branchChecks(key,branch)){
     const answer=answers[check];
     if(answer==='no')exclude(id,'Criterio no cumplido. '+check+(check===scope&&(key==='undifferentiated-shock'||key==='cardiogenic-shock')?' '+pregnancyReferral:''),'NO INDICADO');
     else if(answer!=='yes')hold('*','Pendiente de confirmar. '+check);

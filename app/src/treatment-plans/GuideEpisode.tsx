@@ -69,10 +69,6 @@ export default function GuideEpisode({id,episode,onExit}:Props){
 
 const clearFirstDose={vanRequest:false,vanConfirmed:false,vanNoAminoglycoside:false,vanPhase:'',vanMgKg:'',
   vanProduct:'',vanDiluent:'',vanPregnancyExcluded:false,vanRenalStable:false};
-const pregnancyScopeBranches:Partial<Record<GuideKey,string>>={
-  'adult-arrhythmias':'pregnancy-special-disposition',
-  'adrenal-crisis':'alternatives-disposition-pregnancy',
-};
 const neutralScopeReview='He revisado el alcance del cuadro, alergias, medicación, interacciones, función renal, contraindicaciones y datos actuales del caso simulado.';
 const genericScopeReview='He revisado el alcance de adulto no gestante, alergias, medicación, interacciones, función renal, contraindicaciones y datos actuales del caso simulado.';
 
@@ -86,6 +82,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
   const branches=guideBranches(id);
   const selected=branches.find(b=>b.id===fields.branch);
   const checks=selected?.checks??[];
+  const neutralScopeGuide=id==='adult-arrhythmias'||id==='adrenal-crisis';
   const answers:Answers={};
   checks.forEach((check,i)=>{
     const answer=fields['check'+i];
@@ -379,7 +376,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
       </label>)}
       {selected&&<label className="flex min-h-11 items-center gap-2">
         <input type="checkbox" checked={fields.safety===true} onChange={e=>write({...fields,safety:e.target.checked})}/>
-        {pregnancyScopeBranches[id]===selected.id?neutralScopeReview:genericScopeReview}
+        {neutralScopeGuide?neutralScopeReview:genericScopeReview}
       </label>}
     </section>
     <PlanActions actions={items.filter(a=>a.id.startsWith('decision:'))} sources={sources} review={review}/>
