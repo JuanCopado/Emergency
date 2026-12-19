@@ -12,9 +12,7 @@ import type {GuideKey} from '../clinical-guides/guidePlanKeys';
 // IMP-12 2C · arritmias del adulto: guía siempre visible, bloques regulatorios plegados.
 const clear={blocking:false,conflicts:[],needsReview:[]};
 const optionsCount=(key:GuideKey)=>guideBranches(key).reduce((n,b)=>n+guideChoices(b.id).length,0);
-const RATE_FIGURE_SOURCE=String.raw`\d+(?:[.,]\d+)?\s*(?:ml|mg|µg|μg|mcg|ug|microgramos?)\s*(?:\/\s*kg\s*|por\s+kg\s*)?(?:\/\s*|por\s+)(?:h|horas?|min|minutos?)\b`;
-const NIMODIPINE_RATE=new RegExp(
-  String.raw`(?:nimodipino[^.;\n]{0,160}`+RATE_FIGURE_SOURCE+String.raw`|`+RATE_FIGURE_SOURCE+String.raw`[^.;\n]{0,160}nimodipino)`,'i');
+const DOSE_OR_ENERGY=/\b\d+(?:[.,]\d+)?\s*(?:julios?|j|mg|mcg|µg|μg|ml)\b/i;
 
 afterEach(()=>{cleanup();vi.restoreAllMocks();document.body.classList.remove('print-plan-document');});
 
@@ -27,14 +25,15 @@ describe('IMP-12 2C · adult-arrhythmias · consulta de referencia sin formulari
     expect(ref.querySelectorAll('[data-alternative]')).toHaveLength(6);
     expect(ref.querySelector('input,select,textarea')).toBeNull();
     expect(screen.getByRole('button',{name:'Imprimir / guardar PDF (A4)'})).toBeVisible();
-    const branch=ref.querySelector('[data-alternative="pending-clinical-decision"]')!;
+    const branch=ref.querySelector('[data-alternative="arrhythmias-pending-decision"]')!;
     expect(branch).toBeVisible();
     expect(branch).toHaveTextContent('Dos guías, sin umbral único (decisión del propietario 2026-12-18)');
     expect(ref.querySelectorAll('[data-option-ref]')).toHaveLength(optionsCount('adult-arrhythmias'));
     for(const option of ref.querySelectorAll('[data-option-ref]')){expect(option).toHaveTextContent('referencia sin seleccionar');expect(option).toHaveTextContent('Criterio por confirmar');}
     const text=ref.textContent??'';
     expect(text).not.toMatch(/mL\s*\/\s*h|mg\s*\/\s*h/i);
-    expect(text).not.toMatch(NIMODIPINE_RATE);
+    expect(text).not.toMatch(DOSE_OR_ENERGY);
+    expect(text).not.toContain('bloque de producto');
     expect(text).not.toMatch(/PLAN CLÍNICO COMPLETO/);
     expect(text).not.toMatch(/YELLOW|GREEN/);
   });
@@ -93,6 +92,22 @@ describe('IMP-12 2C · adult-arrhythmias · consulta de referencia sin formulari
     expect(root).not.toHaveTextContent(/plan clínico completo/i);
     expect(root.textContent).not.toMatch(/YELLOW|GREEN/);
     expect(root.textContent).not.toMatch(/mL\s*\/\s*h|mg\s*\/\s*h/i);
-    expect(root.textContent).not.toMatch(NIMODIPINE_RATE);
+    expect(root.textContent).not.toMatch(DOSE_OR_ENERGY);
+  });
+
+  it('la rama de decisiones no mezcla texto de crisis suprarrenal y apunta a bloques visibles',async()=>{
+    await i18n.changeLanguage('es');
+    render(<MemoryRouter><GuidePlans episode={clear} requested="adult-arrhythmias"/></MemoryRouter>);
+    const ref=screen.getByTestId('reference-plan-document');
+    const branch=ref.querySelector('[data-alternative="arrhythmias-pending-decision"]')!;
+    expect(branch).toHaveTextContent('tres escenarios decididos');
+    expect(branch).toHaveTextContent('Aviso visible de ficha técnica · Adenosina en trasplante cardíaco');
+    expect(branch).not.toHaveTextContent(/crisis suprarrenal|Sin puntos pendientes de decisión clínica en este cuadro/i);
+    const option=ref.querySelector('[data-option-ref="arrhythmias-decisions-review"]')!;
+    expect(option).not.toBeNull();
+    expect(option).toHaveTextContent('En arritmias del adulto se muestran los tres escenarios decididos');
+    expect(option).not.toHaveTextContent(/crisis suprarrenal|Sin puntos pendientes de decisión clínica en este cuadro/i);
+    expect(ref.querySelector('[data-pending-decision-block="adult-arrhythmias"] summary')).toHaveTextContent('Dos guías, sin umbral único');
+    expect(ref.textContent).not.toContain('bloque de producto');
   });
 });

@@ -70,4 +70,17 @@ describe('IMP-12 2C · alcance neutral en adult-arrhythmias y adrenal-crisis',()
     expect(label).toHaveTextContent(/no gestante/);
     expect(branch.checks[0]).toBe(GENERIC_SCOPE_CHECK);
   });
+
+  it.each(['adult-arrhythmias','adrenal-crisis'] as const)('%s · un criterio respondido «No» muestra «Criterio no cumplido» con alcance neutral',id=>{
+    const select=renderGuide(id);
+    const branch=guideBranches(id)[0]!;
+    fireEvent.change(select,{target:{value:branch.id}});
+    const check=screen.getByTestId('guide-case-form').querySelector<HTMLSelectElement>('[data-guide-check="0"]')!;
+    expect(check).not.toBeNull();
+    fireEvent.change(check,{target:{value:'no'}});
+    const pending=screen.getByTestId('guide-case-form').querySelector('#pendientes-del-plan')!;
+    expect(pending).toHaveTextContent('Criterio no cumplido. '+NEUTRAL_SCOPE_CHECK);
+    expect(pending).toHaveTextContent(NEUTRAL_SCOPE_CHECK);
+    expect(pending).not.toHaveTextContent(/no gestante/);
+  });
 });

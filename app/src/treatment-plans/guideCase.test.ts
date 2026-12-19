@@ -5,7 +5,8 @@ import {getCanonicalGuide} from '../clinical-guides/canonical';
 import {describe,expect,it} from 'vitest';
 import {applicability,reviewProjection} from './actionReview';
 import type {EpisodePlanFacts} from './episodePlanFacts';
-import {buildGuideCase,guideBranches} from './guideCase';
+import {buildGuideCase,guideBranches,otherAlternatives} from './guideCase';
+import {guideChoices} from './guideInterventions';
 import {guideKeys,guideReference} from './guideReference';
 import type {PlanSnapshot} from './planDocument';
 
@@ -77,8 +78,9 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
       expect(plan.warnings.join(' ')).not.toContain('NO seleccionadas');
     }
   });
-  it('cubre las diez guías con identificadores únicos y sin rama predeterminada',()=>{
+  it('cubre las doce guías con identificadores únicos y sin rama predeterminada',()=>{
     expect(options).toHaveLength(48);
+    expect(new Set(options.map(b=>b.id)).size).toBe(options.length);
     for(const key of guideKeys){
       const list=guideBranches(key);
       expect(list.length).toBeGreaterThan(1);
@@ -87,6 +89,29 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
         const plan=buildGuideCase(key,invalid,{},adult);
         expectHeld(plan);
         expect(plan.actions).toEqual([]);
+      }
+    }
+  });
+  it('ramas y opciones tienen identificadores propios y las alternativas no elegidas no ocultan',()=>{
+    const twoC=['adult-arrhythmias','adrenal-crisis'] as const;
+    const pairs=guideKeys.flatMap(key=>guideBranches(key).flatMap(branch=>guideChoices(branch.id).map(choice=>({key,branch,choice}))));
+    const twoCPairs=pairs.filter(p=>twoC.includes(p.key as typeof twoC[number]));
+    const ids=twoCPairs.map(({choice})=>choice.id);
+    const branchIds=new Set(guideKeys.flatMap(key=>guideBranches(key).map(branch=>branch.id)));
+    expect(new Set(ids).size).toBe(ids.length);
+    for(const {key,branch,choice} of pairs){
+      expect(choice.id).not.toBe(branch.id);
+      expect(new Set(guideChoices(branch.id).map(c=>c.id)).size).toBe(guideChoices(branch.id).length);
+      const alternatives=otherAlternatives(key,branch.id,choice.id);
+      expect(alternatives.some(a=>a.id===choice.id)).toBe(false);
+      for(const sibling of guideChoices(branch.id).filter(c=>c.id!==choice.id))
+        expect(alternatives).toContainEqual({id:sibling.id,label:sibling.label});
+    }
+    for(const id of ids)expect(branchIds.has(id)).toBe(false);
+    for(const key of twoC){
+      for(const branch of guideBranches(key)){
+        const choice=guideChoices(branch.id)[0]!;
+        expect(otherAlternatives(key,branch.id)).toContainEqual({id:choice.id,label:choice.label});
       }
     }
   });

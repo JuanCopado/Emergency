@@ -14,8 +14,8 @@ import {adultSourceFor,bradycardiaText} from './adultPlanModel';
 // Guía siempre visible, sin propuesta individual con dosis calculada ni mL/h ni julios.
 type Key='adult-arrhythmias'|'adrenal-crisis';
 const KEYS:Key[]=['adult-arrhythmias','adrenal-crisis'];
-const ARRHYTHMIA_BRANCHES=['unstable-tachy-arrhythmia','cardioversion-and-energy','stable-tachycardia-and-wpw','bradycardia-and-pacing','pregnancy-special-disposition','pending-clinical-decision'];
-const ADRENAL_BRANCHES=['recognition-and-triggers','hydrocortisone-treatment','fluids-and-monitoring','alternatives-disposition-pregnancy','pending-clinical-decision'];
+const ARRHYTHMIA_BRANCHES=['unstable-tachy-arrhythmia','cardioversion-and-energy','stable-tachycardia-and-wpw','bradycardia-and-pacing','pregnancy-special-disposition','arrhythmias-pending-decision'];
+const ADRENAL_BRANCHES=['recognition-and-triggers','hydrocortisone-treatment','fluids-and-monitoring','alternatives-disposition-pregnancy','adrenal-pending-decision'];
 
 const episode=(age:string|undefined):EpisodePlanFacts=>({caseText:'Episodio ficticio IMP-12 arritmias y crisis suprarrenal',values:age===undefined?{}:{age},facts:{},conflicts:[],blocking:false,allergies:'',meds:'',reconciliation:{},needsReview:[],baselines:[],notices:[]});
 const adult=episode('52');
@@ -103,9 +103,7 @@ describe('IMP-12 2C · registro, referencia y estado clínico pendiente',()=>{
     expect(doc.sources.some(s=>s.url===paths[key].reference)).toBe(true);
     for(const branch of guideAlternatives(key))expect(branch.steps.length).toBeGreaterThan(0);
     for(const branch of guideBranches(key)){
-      const c=guideChoices(branch.id);
-      if(c.length===0)console.log('DEBUG no options for', key, branch.id);
-      expect(c.length).toBeGreaterThan(0);
+      expect(guideChoices(branch.id).length).toBeGreaterThan(0);
     }
   });
   it('cada rama proyecta solo actuaciones condicionales, sin líneas ni selección automática',()=>{
@@ -196,7 +194,7 @@ describe('IMP-12 2C · fidelidad al canon y puntos no decididos',()=>{
     expect(own).toContain('society for endocrinology 2016');
   });
   it('adult-arrhythmias · bloque decidido por el propietario: dos guías en tres escenarios, franja 24-48 h y sin dosis',()=>{
-    const pend=guideAlternatives('adult-arrhythmias').find(b=>b.id==='pending-clinical-decision')!;
+    const pend=guideAlternatives('adult-arrhythmias').find(b=>b.id==='arrhythmias-pending-decision')!;
     expect(pend.label).toBe('Dos guías, sin umbral único (decisión del propietario 2026-12-18)');
     const raw=[pend.label,pend.initial,pend.monitor,pend.destination,pend.warning,...pend.checks,...pend.steps.flatMap(s=>[s[0],s[1]])].join(' | ');
     const text=normalize(raw);
@@ -216,10 +214,43 @@ describe('IMP-12 2C · fidelidad al canon y puntos no decididos',()=>{
     expect(raw).not.toMatch(/\b\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ml|g|j)\b/i);
   });
   it('adrenal-crisis · bloque sin puntos pendientes decidido por el propietario',()=>{
-    const pend=guideAlternatives('adrenal-crisis').find(b=>b.id==='pending-clinical-decision')!;
+    const pend=guideAlternatives('adrenal-crisis').find(b=>b.id==='adrenal-pending-decision')!;
     expect(pend.label).toBe('Sin puntos pendientes de decisión clínica');
     expect(pend.initial).toContain('Sin puntos pendientes de decisión clínica en este cuadro.');
     expect(pend.steps).toEqual([['Sin puntos pendientes','Sin puntos pendientes de decisión clínica en este cuadro.']]);
+  });
+  it('separa las opciones de decisiones de arritmias y crisis suprarrenal sin cruzar texto',()=>{
+    const arrhythmia=guideChoices('arrhythmias-pending-decision');
+    const adrenal=guideChoices('adrenal-pending-decision');
+    expect(arrhythmia).toHaveLength(1);
+    expect(adrenal).toHaveLength(1);
+    expect(arrhythmia[0]!.id).toBe('arrhythmias-decisions-review');
+    expect(adrenal[0]!.id).toBe('adrenal-decisions-review');
+    const a=[arrhythmia[0]!.label,arrhythmia[0]!.confirm,arrhythmia[0]!.detail].join(' ');
+    const b=[adrenal[0]!.label,adrenal[0]!.confirm,adrenal[0]!.detail].join(' ');
+    expect(a).toContain('En arritmias del adulto se muestran los tres escenarios decididos');
+    expect(a).toContain('Aviso visible de ficha técnica · Adenosina en trasplante cardíaco');
+    expect(a).not.toContain('crisis suprarrenal');
+    expect(a).not.toContain('Sin puntos pendientes');
+    expect(b).toContain('Sin puntos pendientes de decisión clínica en este cuadro.');
+    expect(b).not.toContain('arritmias');
+    expect(b).not.toContain('adenosina');
+    expect(b).not.toContain('tres escenarios');
+    const choiceText=(key:Key)=>guideBranches(key).flatMap(branch=>guideChoices(branch.id))
+      .map(choice=>[choice.label,choice.confirm,choice.detail,choice.line?.name,choice.line?.dose,choice.line?.condition].filter(Boolean).join(' '))
+      .join(' | ');
+    expect(choiceText('adult-arrhythmias')).not.toMatch(/suprarrenal/i);
+    expect(choiceText('adrenal-crisis')).not.toMatch(/arritmia|adenosina/i);
+  });
+  it.each(KEYS)('%s · las referencias apuntan a bloques visibles, no a un bloque de producto inexistente',key=>{
+    const text=allGuideText(key);
+    expect(text).not.toContain('bloque de producto');
+    if(key==='adult-arrhythmias'){
+      expect(text).toContain('Aviso visible de ficha técnica · Adenosina en trasplante cardíaco');
+      expect(text).toContain('Dos guías, sin umbral único (decisión del propietario 2026-12-18)');
+    }else{
+      expect(text).toContain('Bloques regulatorios · fichas técnicas de hidrocortisona y estabilidad tras reconstitución/dilución');
+    }
   });
   it('adrenal-crisis · bloqueo de edad y embarazo según el canon',()=>{
     const plan=build('adrenal-crisis','recognition-and-triggers',{},episode('12'));
