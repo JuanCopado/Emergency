@@ -64,6 +64,9 @@ const csOxygen='Oxígeno solo ante hipoxemia. Elegir con cautela el soporte vent
 // Selected branches of the canonical adult modules. Never infer a drug, device,
 // dose or diagnosis from the presenting text. Checks gate the simulated document,
 // not time-critical care. Dose-bearing lines require a separately verified profile.
+const pregnancyReferral='Si hay gestación o una causa relacionada con el embarazo, seguir la guía obstétrica obstetric-emergencies.';
+const scope='He confirmado que se trata de un adulto no gestante y he revisado alergias, medicación e interacciones del episodio.';
+
 const branches:Record<GuideKey,Branch[]>={
   'potassium-emergencies':[
     {
@@ -499,10 +502,117 @@ const branches:Record<GuideKey,Branch[]>={
       primary:'trauma-major-hemorrhage',
     },
   ],
+  'adult-arrhythmias':[
+    {
+      id:'unstable-tachy-arrhythmia',label:'Taquiarritmia inestable con pulso (o tras ROSC)',
+      checks:[scope,'Arritmia con pulso que provoca choque, síncope, isquemia o insuficiencia cardíaca grave.','He confirmado que el paciente es un adulto y no está en parada cardiaca.'],
+      initial:'Confirmar pulso, compromiso de la vía aérea/respiración/circulación y características que pongan en peligro la vida (choque con hipotensión o mal perfusión, síncope, isquemia miocárdica, insuficiencia cardíaca/edema pulmonar), así como arritmia inmediatamente post-ROSC (Resuscitation Council UK 2025, Peri-arrest arrhythmias, ungraded); conectar monitor/desfibrilador, obtener acceso venoso y ECG si esto no retrasa el tratamiento. Corregir hipoxia, isquemia, alteración electrolítica/temperatural y causas toxicológicas.',
+      steps:[['Cardioversión sincronizada','En taquiarritmia inestable con pulso (o inmediatamente post-ROSC), la cardioversión sincronizada es el tratamiento preferido. Sedar/anestesiar al paciente consciente si es factible sin retrasar el tratamiento, reconociendo que la sedación puede empeorar la hemodinámica. Sincronizar con la onda R; si la sincronización no se puede lograr en una VT inestable, usar choques no sincronizados en lugar de prolongar la demora (pre-existing statement, not verified in the open Resuscitation Council UK 2025 text). Si el paciente se vuelve sin pulso, cambiar inmediatamente a adult-cardiac-arrest.']],
+      monitor:'Reevaluar ritmo, presión, perfusión y estado neurológico tras cada intento. Verificar la forma de onda y la salida máxima del desfibrilador y la sincronización tras cada intento; la sedación y la preparación IV no deben retrasar el rescate.',
+      destination:'Unidad monitorizada con soporte de reanimación y cardiología. Tras la conversión, documentar ritmo, causa, riesgo de recurrencia y destino; buscar opinión de cardiología ante arritmia nueva, recurrente, de amplio complejo o asociada a cardiopatía estructural.',
+      warning:'No tratar un ritmo irregular de complejo ancho de forma refleja; la FA pre-excitada sospechada necesita cuidado específico del ritmo. Evitar adenosina refleja o bloqueo AV-nodal.',
+      primary:'adult-arrhythmias',
+    },
+    {
+      id:'cardioversion-and-energy',label:'Cardioversión y energía según el ritmo',
+      checks:[scope,'Se confirma arritmia con pulso que requiere cardioversión eléctrica.','Se ha estabilizado lo posible antes del choque y se dispone de monitor/desfibrilador.'],
+      initial:'La cardioversión sincronizada es el tratamiento de la taquiarritmia inestable con pulso. Para la fibrilación auricular, un choque sincronizado inicial a la salida máxima del desfibrilador es una estrategia razonable (Resuscitation Council UK 2025, Peri-arrest arrhythmias: Tachyarrhythmias, ungraded). La fibrilación auricular con inestabilidad y fracción de eyección muy reducida se maneja con cardioversión eléctrica inmediata como manejo primario (ACC/AHA/ACCP/HRS 2023 AF).',
+      steps:[['Energía de cardioversión · fibrilación auricular','Energía inicial con escalado sucesivo, según ERC/RCUK 2025. Consultar el módulo canonico para las energías exactes. Esta rama no selecciona energía automáticamente.'],['Energía de cardioversión · aleteo auricular y SVT paroxística','Para aleteo auricular y SVT paroxística, energía inicial con escalado sucesivo, según ERC/RCUK 2025. Consultar el módulo canonico para las cifras exactas. Esta rama no selecciona energía automáticamente.'],['Energía de cardioversión · taquicardia ventricular con pulso','Para taquicardia ventricular con pulso, energía inicial con escalado sucesivo, según ERC/RCUK 2025. Consultar el módulo canonico para las cifras exactas. Esta rama no selecciona energía automáticamente.'],['Fármaco tras cardioversión fallida','Tras el fracaso de la cardioversión, considerar procainamida o amiodarona según disponibilidad local/protocolo, y reintentar la cardioversión; el amiodarona puede ir seguido de dosis adicional según el canon. Ambas opciones son del canon; consultar el módulo canonico para las cifras. Esta rama no selecciona fármaco automáticamente.']],
+      monitor:'Reevaluar ritmo, presión y perfusión tras cada choque. Si la inestabilidad persiste tras el fracaso de la cardioversión, reintentar tras el fármaco según protocolo local.',
+      destination:'Unidad monitorizada con cardiología y soporte de reanimación disponible.',
+      warning:'ACC/AHA/ACCP/HRS 2023 y ERC/RCUK 2025 presentan referencias de energía distintas para la cardioversión de la fibrilación auricular; ambas se indican con su fuente, sin elegir y sin cifras en esta guía. La afirmación de choque no sincronizado en VT inestable no está verificada en el texto abierto de RCUK 2025 y no se presenta como recomendación.',
+      primary:'adult-arrhythmias',
+    },
+    {
+      id:'stable-tachycardia-and-wpw',label:'Taquicardia estable y fibrilación auricular pre-excitada (WPW)',
+      checks:[scope,'Taquicardia regular de complejo estrecho estable, o fibrilación auricular pre-excitada (WPW) estable o inestable.','Se ha descartado una taquiarritmia inestable que requiera cardioversión inmediata.'],
+      initial:'En taquicardia regular de complejo estrecho estable o fibrilación auricular pre-excitada estable o inestable, valorar maniobras vagales, adenosina o cardioversión eléctrica según estabilidad y tipo de ritmo. Evitar bloqueadores AV-nodales en FA pre-excitada. Esta rama no selecciona tratamiento automáticamente.',
+      steps:[['FA pre-excitada inestable','En pacientes hemodinámicamente inestables con FA pre-excitada, realizar cardioversión eléctrica inmediata (ACC/AHA/ACCP/HRS 2023 AF, Sec. 10.6).'],['FA pre-excitada estable','En pacientes hemodinámicamente estables, opciones farmacológicas según disponibilidad (ACC/AHA/ACCP/HRS 2023 AF, Sec. 10.6; no se indican dosis en esta guía, tablas de dosificación no verificadas). Los bloqueadores AV-nodales — verapamilo, diltiazem, amiodarona, digoxina, adenosina y betabloqueadores — están contraindicados por riesgo de fibrilación ventricular o deterioro hemodinámico. Esta rama no selecciona fármaco automáticamente.']],
+      monitor:'Reevaluar ritmo y estabilidad hemodinámica tras cada intervención. En FA pre-excitada estable, monitorizar respuesta al fármaco y signos de deterioro.',
+      destination:'Unidad monitorizada con cardiología. Revisión experta para taquicardia ventricular monomórfica estable con cardiopatía estructural.',
+      warning:'Los bloqueadores AV-nodales (verapamilo, diltiazem, amiodarona, digoxina, adenosina, betabloqueadores) están contraindicados en FA pre-excitada. No usar adenosina de forma refleja en complejo ancho irregular.',
+      primary:'adult-arrhythmias',
+    },
+    {
+      id:'bradycardia-and-pacing',label:'Bradicardia con signos adversos y marca paso',
+      checks:[scope,'Bradicardia con signos adversos (shock, síncope, isquemia, insuficiencia cardíaca) o bradicardia refractaria al tratamiento farmacológico.','Se ha descartado una causa obstructiva de shock que requiera otra guía.'],
+      initial:'Valorar bradicardia con signos adversos (shock, síncope, isquemia, insuficiencia cardíaca) o bradicardia refractaria al tratamiento farmacológico. Usar atropina según el protocolo, excluido bloqueo AV de alto grado con QRS ancho y trasplante cardíaco. Si es ineficaz, considerar isoprenalina o adrenalina mientras se organiza el marca paso. En pacientes trasplantados cardíacos, usar aminofilina; considerarla también en lesión medular. Esta rama no selecciona tratamiento automáticamente.',
+      steps:[['Marca paso','Establecer marca paso transvenoso precoz en bradicardia sintomática inestable refractaria al tratamiento farmacológico; el marca paso transcutáneo es puente o alternativa cuando el transvenoso no está disponible inmediatamente. Si no está disponible ninguno y la atropina falla, el marcaje por puño puede intentarse como puente extremo mientras se espera el equipo de marca paso, y buscar ondas P en aparente asistolia (Resuscitation Council UK 2025, Peri-arrest arrhythmias: Bradycardia, ungraded). No retrasar el marca paso por dosis fármacológicas repetidas e ineficaces en un paciente que deteriora.']],
+      monitor:'Reevaluar presión, perfusión, conciencia y estado neurológico. Monitorizar ECG continuo durante el marca paso.',
+      destination:'Unidad de cuidados intensivos o cardiología para marca paso definitivo y tratamiento de la causa.',
+      warning:'Cualquier variante de bradicardia de AHA 2025 Part 9 Adult ALS (incluida dosificación alternativa de atropina o dopamina) es no verificada en el texto primario y no se incluyen cifras de AHA. No se presentan como recomendación.',
+      primary:'adult-arrhythmias',
+    },
+    {
+      id:'pregnancy-special-disposition',label:'Embarazo, ritmos especiales y destino',
+      checks:[scope,'Embarazo o arritmia especial (torsades/long-QT, ritmo toxicológico o relacionado con dispositivo).','Se ha confirmado el estado de gestación y el tipo de arritmia.'],
+      initial:'En embarazo o arritmia especial (torsades/long-QT, ritmo toxicológico o relacionado con dispositivo), se ha confirmado el estado de gestación y el tipo de arritmia. La cardioversión eléctrica sincronizada es segura para madre y feto con sedación apropiada y monitorización fetal durante y después del procedimiento (ACC/AHA/ACCP/HRS 2023 AF, Sec. 10.13). Los DOAC están contraindicados en embarazo y lactancia, y la amiodarona debe evitarse a menos que la arritmia ponga en peligro la vida por toxicidad fetal. Para torsades/long-QT, ritmos toxicológicos o relacionados con dispositivo, usar la vía de circunstancias especiales y verificar detalles contra el protocolo ERC/local actual. Esta rama no selecciona tratamiento automáticamente.',
+      steps:[['Embarazo y arritmia','Cardioversión eléctrica sincronizada segura para madre y feto con sedación y monitorización fetal. DOAC contraindicados en embarazo y lactancia. Amiodarona evitar salvo arritmia que ponga en peligro la vida por toxicidad fetal.'],['Ritmos especiales','Torsades/long-QT, ritmos toxicológicos o relacionados con dispositivo: usar la vía de circunstancias especiales correspondiente y verificar detalles contra protocolo ERC/local. No usar esta guía para esos ritmos sin la vía especializada.'],['Después de la conversión','Documentar ritmo, causa, riesgo de recurrencia y destino. Buscar opinión de cardiología para arritmia nueva, recurrente, de amplio complejo o asociada a cardiopatía estructural. Reconocer si el ritmo es taquicardia sinusal compensatoria, SVT regular, FA/flutter o VT antes de aplicar la rama correspondiente. Evaluar inicio/duración de la FA y riesgo tromboembólico alrededor de la cardioversión sin retrasar el tratamiento de la inestabilidad que pone en peligro la vida.']],
+      monitor:'Reevaluar ritmo, causa, riesgo de recurrencia y destino tras la conversión. Monitorización fetal durante y después de la cardioversión en embarazo.',
+      destination:'Unidad monitorizada con cardiología y, en embarazo, equipo obstétrico/neonatal según proceda.',
+      warning:'No declarar revisión clínica. Atribución de decisiones: Dr. Juan Copado Ceballos. Estado clínico pendiente; esta guía no acredita tratamiento realizado.',
+      primary:'adult-arrhythmias',
+    },
+    {
+      id:'pending-clinical-decision',label:'Pendiente de decisión clínica',
+      checks:[scope],
+      initial:'Puntos no decididos por el propietario, mostrados sin cifras ni recomendación:',
+      steps:[['Ventana de anticoagulación antes de cardioversión en fibrilación auricular','El canon no resuelve esta ventana; no se presenta como recomendación clínica.'],['Procainamida frente a amiodarona en taquicardia ventricular estable','El canon no elige entre ambas opciones; no se presenta como recomendación clínica.'],['Adenosina en receptor de trasplante cardíaco','El canon no da recomendación para este escenario; no se presenta como recomendación clínica.']],
+      monitor:'Revisar el estado de cada punto pendiente antes de actuar.','destination':'Esperar decisión del propietario antes de aplicar la rama correspondiente.','warning':'Ninguno de estos puntos se presenta como recomendación clínica.',
+      primary:'adult-arrhythmias',
+    },
+  ],
+  'adrenal-crisis':[
+    {
+      id:'recognition-and-triggers',label:'Reconocimiento y desencadenantes',
+      checks:[scope,'Shock o hipotensión inexplicables, vómitos, debilidad, hipoglucemia, hiponatremia o hiperpigmentación.','Se conoce enfermedad suprarrenal/hipofisaria, interrupción brusca de glucocorticoides, exposición actual o reciente a glucocorticoides por cualquier vía, o inicio de inductores potentes de CYP3A4.'],
+      initial:'Sospechar crisis suprarrenal con shock o hipotensión inexplicables, vómitos, debilidad, hipoglucemia, hiponatremia o hiperpigmentación (insuficiencia suprarrenal primaria; Endocrine Society 2016; NICE NG243 2024; vómitos y debilidad: Society for Endocrinology 2016), especialmente con enfermedad suprarrenal/hipofisaria conocida, interrupción brusca de glucocorticoides, exposición actual o reciente a glucocorticoides por cualquier vía (incluida inhalada, tópica o intra-articular; Society for Endocrinology 2016, sin calificar; ESE/Endocrine Society 2024, R 3.2, buena práctica clínica) o inicio de inductores potentes de CYP3A4 (p. ej. rifampicina, carbamazepina, fenitoína, fenobarbital, mitotano; ESE/Endocrine Society 2024, Tabla 9, buena práctica clínica). La hiperkalemia puede estar ausente en insuficiencia suprarrenal secundaria.',
+      steps:[['Muestra y nunca retrasar','Sacar cortisol sérico y ACTH plasmática emparejadas si es inmediatamente factible, pero nunca retrasar el tratamiento por la toma o los resultados (Society for Endocrinology 2016, Investigaciones, sin calificar; Endocrine Society 2016, Rec. 1.3; ESE/Endocrine Society 2024, Rationale R 3.2; NICE NG243 2024, 1.6--1.7).']],
+      monitor:'Monitorizar presión arterial, frecuencia cardíaca, electrolitos (incluido sodio y potasio), glucemia, diuresis y perfusión de forma frecuente.',
+      destination:'Ingreso hospitalario. Coordinar con endocrinología durante el ingreso y derivar a endocrinología tras la recuperación.',
+      warning:'No retrasar el tratamiento de la crisis suprarrenal sospechada para confirmación de laboratorio. La hiperkalemia puede estar ausente en insuficiencia suprarrenal secundaria.',
+      primary:'adrenal-crisis',
+    },
+    {
+      id:'hydrocortisone-treatment',label:'Tratamiento con hidrocortisona en el adulto',
+      checks:[scope,'Crisis suprarrenal del adulto confirmada o muy sospechada.','Se dispone de acceso venoso o intramuscular para glucocorticoide parenteral.'],
+      initial:'Administrar hidrocortisona inmediatamente, seguida de una dosis de mantenimiento por perfusión continua IV o dosis varias veces al día (Society for Endocrinology 2016; Endocrine Society 2016; ESE/Endocrine Society 2024; NICE NG243 2024). La perfusión continua IV está estrictamente condicionada a la etiqueta oficial del producto específico: seguir la etiqueta del producto para dilución e intervalo de reemplazo de la bolsa y nunca asumir estabilidad a temperatura ambiente; no se retiene dilución genérica de infusión ni cálculo de velocidad de bomba.',
+      steps:[['Hidrocortisona inmediata y mantenimiento','Hidrocortisona IV o IM inmediatamente, seguida de una dosis de mantenimiento por perfusión continua IV o dosis varias veces al día (Sociedad de Endocrinología 2016; Endocrine Society 2016; ESE/Endocrine Society 2024; NICE NG243 2024). Las cifras exactas y el régimen se indican en el módulo canonico, no en esta guía.'],['Notificación del producto por jurisdicción','Actocortina (España, CIMA reg. 28824) contiene una cantidad de hidrocortisona por vial distinta a la que indica su nombre; siempre verificar el contenido de base activa y los límites de almacenamiento contra la etiqueta del producto local. Los SmPC de hidro cortisona de Infomed/INFARMED de Portugal no están verificados y no deben inferirse de las etiquetas española o estadounidense.']],
+      monitor:'Monitorizar presión arterial, frecuencia cardíaca, electrolitos, glucemia, diuresis y perfusión de forma frecuente.',
+      destination:'Ingreso hospitalario. Coordinar con endocrinología durante el ingreso y derivar a endocrinología tras la recuperación.',
+      warning:'No sustituir miligramo por miligramo ni asumir efecto mineralocorticoide equivalente si falta la hidrocortisona. Obtener con urgencia un glucocorticoide parenteral alternativo verificado por endocrinología/farmacia.',
+      primary:'adrenal-crisis',
+    },
+    {
+      id:'fluids-and-monitoring',label:'Líquidos, hipoglucemia y monitorización',
+      checks:[scope,'Adulto en crisis suprarrenal sin riesgo de sobrecarga de líquidos.','Se ha iniciado el tratamiento con glucocorticoide.'],
+      initial:'En adultos sin riesgo de sobrecarga de líquidos, administrar cloruro sódico IV guiado por parámetros hemodinámicos y electrolitos hasta estabilidad hemodinámica, usando alícuotas más pequeñas valoradas de nuevo y monitorizando de cerca por sobrecarga de líquidos en cardiopatía/enfermedad renal o adultos mayores (NICE NG243 2024, Society for Endocrinology 2016).',
+      steps:[['Líquidos IV','Cloruro sódico IV guiado por parámetros hemodinámicos y electrolitos hasta estabilidad. Las cifras están en el módulo canonico.'],['Hipoglucemia y precipitante','Tratar la hipoglucemia rápidamente, mantener monitorización frecuente de presión arterial, frecuencia cardíaca, electrolitos, glucemia, diuresis y perfusión, e identificar y tratar el precipitante (NICE NG243 2024). No hay límite de velocidad de corrección del sodio específico para crisis suprarrenal en las guías revisadas.']],
+      monitor:'Monitorización frecuente de presión arterial, frecuencia cardíaca, electrolitos (sodio y potasio), glucemia, diuresis y perfusión.',
+      destination:'Ingreso hospitalario. Coordinar con endocrinología durante el ingreso y derivar a endocrinología tras la recuperación.',
+      warning:'Usar alícuotas más pequeñas valoradas de nuevo y monitorizar de cerca por sobrecarga de líquidos en cardiopatía, enfermedad renal o adultos mayores.',
+      primary:'adrenal-crisis',
+    },
+    {
+      id:'alternatives-disposition-pregnancy',label:'Alternativas sin hidrocortisona, fludrocortisona, paso a oral, embarazo y destino',
+      checks:[scope,'Crisis suprarrenal del adulto con hidrocortisona no disponible, o en fase de paso a terapia oral, o embarazada.','Se ha revisado la disponibilidad de productos y el estado de embarazo.'],
+      initial:'Si la hidrocortisona no está disponible, obtener con urgencia un glucocorticoide parenteral alternativo verificado por endocrinología/farmacia; no sustituir miligramo por miligramo ni asumir efecto mineralocorticoide equivalente. Endocrine Society 2016 sugiere prednisolona como alternativa y afirma que la dexametasona es la menos preferida y solo debe administrarse si no hay otro glucocorticoide disponible; ESE/Endocrine Society 2024 señala que algunos centros usan dosis parenterales equivalentes de otros glucocorticoides como metilprednisolona o dexametasona, mientras faltan estudios comparativos directos. No se indican dosis parenterales alternativas aquí (no verificadas en los textos primarios revisados).',
+      steps:[['Alternativa si falta hidrocortisona','Regimen intermitente de hidrocortisona como alternativa cuando no hay bomba de perfusión. Si falta la hidrocortisona, obtener glucocorticoide parenteral alternativo verificado; Endocrine Society 2016 sugiere prednisolona, desaconseja dexametasona salvo que no haya otra opción; ESE/Endocrine Society 2024 menciona metilprednisolona o dexametasona en algunos centros sin estudios comparativos directos. Sin dosis parenterales alternativas indicadas aquí.'],['Fludrocortisona','En insuficiencia suprarrenal primaria, iniciar fludrocortisona oral una vez al día cuando la hidrocortisona diaria caiga por debajo del umbral del canon; dosis inicial según el módulo canonico. Las cifras están en el módulo canonico. No administrar fludrocortisona en insuficiencia suprarrenal inducida por glucocorticoides o secundaria/terciaria (ESE/Endocrine Society 2024, recomendación en contra), y no añadirla durante la fase aguda de la crisis mientras la hidrocortisona diaria sea igual o superior al umbral del canon (Society for Endocrinology 2016). Esta rama no selecciona fludrocortisona automáticamente.'],['Paso a oral, embarazo y destino','Una vez estable hemodinámicamente y capaz de tomar por vía oral, ofrecer hidrocortisona oral o prednisolona oral en dosis divididas hasta estabilidad clínica (NICE NG243 2024; ESE/Endocrine Society 2024). Embarazo: la hidrocortisona es el glucocorticoide de elección; se desaconseja la dexametasona. Ingresar, derivar a endocrinología durante el ingreso (NICE NG243 2024), reducir tras la recuperación con endocrinología y proporcionar educación de días de enfermo, kit de inyección IM de emergencia de hidrocortisona y tarjeta de alerta de esteroides/emergencia médica. Esta rama no selecciona destino automáticamente.']],
+      monitor:'Monitorizar respuesta al tratamiento, presión arterial, electrolitos, glucemia y signos de sobrecarga de líquidos.',
+      destination:'Ingreso hospitalario. Derivar a endocrinología durante el ingreso y tras la recuperación. Proporcionar educación de días de enfermo, kit de inyección IM de emergencia y tarjeta de alerta.',
+      warning:'La dexametasona es la alternativa menos preferida y solo si no hay otro glucocorticoide disponible. No se declaran revisiones clínicas; atribución de decisiones: Dr. Juan Copado Ceballos.',
+      primary:'adrenal-crisis',
+    },
+    {
+      id:'pending-clinical-decision',label:'Pendiente de decisión clínica',
+      checks:[scope],
+      initial:'Puntos no decididos por el propietario, mostrados sin cifras ni recomendación:',
+      steps:[['Sin puntos pendientes','Esta guía no tiene puntos no decididos adicionales registrados en esta versión.']],
+      monitor:'Revisar el estado de cada punto pendiente antes de actuar.','destination':'Esperar decisión del propietario antes de aplicar la rama correspondiente.','warning':'Ninguno de estos puntos se presenta como recomendación clínica.',
+      primary:'adrenal-crisis',
+    },
+  ],
 };
-
-const pregnancyReferral='Si hay gestación o una causa relacionada con el embarazo, seguir la guía obstétrica obstetric-emergencies.';
-const scope='He confirmado que se trata de un adulto no gestante y he revisado alergias, medicación e interacciones del episodio.';
 
 /** Browse without satisfying checks or creating episode actions. */
 export function guideAlternatives(key:GuideKey):readonly Readonly<Branch>[] {
@@ -522,7 +632,7 @@ export const reviewReasons=['No corresponde al contexto actual','Precaución o c
 export function otherAlternatives(key:GuideKey,branchId:string,option?:string,focus?:string){
   return [
     ...branches[key].filter(b=>b.id!==branchId).map(b=>({id:b.id,label:b.label})),
-    ...guideChoices(branchId).filter(c=>c.id!==option&&c.id!==focus).map(c=>({id:c.id,label:c.label})),
+    ...guideChoices(branchId).filter(c=>c.id!==option&&c.id!==focus&&c.id!==branchId).map(c=>({id:c.id,label:c.label})),
   ];
 }
 
@@ -537,6 +647,8 @@ export const pendingScope:Record<GuideKey,string>={
   'cardiogenic-shock':'Sin pauta individual de vasopresor ni de inotrópico. Dosis, rango de inicio, preparación, concentración y fórmula de bomba: fuente única en vasoactive-inotrope-infusions y en la calculadora de perfusiones, que siguen pendientes de revisión clínica y sujetas a producto y protocolo local. Esta guía no lleva cifras de fármaco. Consultar el módulo y la calculadora de perfusiones. No usar adrenalina, dopamina, doble inotrópico ni soporte circulatorio mecánico temporal de forma refleja. No acredita reperfusión ni soporte realizados.',
   'headache-sah':'Sin pauta individual de nimodipino ni de otros fármacos, sin dosis calculada y sin velocidad de perfusión intravenosa de nimodipino en el núcleo internacional. La vía y el producto de nimodipino se consultan por jurisdicción en el bloque regulatorio; no administrar por vía parenteral el contenido de cápsulas o solución oral. Sin antifibrinolítico rutinario. No acredita diagnóstico de HSA, cierre del aneurisma ni tratamiento realizado.',
   'trauma-major-hemorrhage':'Sin paquete fijo de hemoderivados ni pauta individual de componentes, volumen o velocidad. No fijar el paquete antiguo DGS 4 CE + 4 PFC + 1 CPP como requisito universal. La pauta de guía de ácido tranexámico y la pauta de ficha se muestran separadas, con aviso de off-label; no usar el texto DGS inconsistente como régimen estándar. Andexanet alfa solo como opción condicionada por disponibilidad, con advertencia trombótica y sin preferencia sobre PCC. No acredita hemostasia ni transfusión realizadas.',
+  'adult-arrhythmias':'Sin dosis, concentraciones, energías de choque ni velocidades de perfusión en esta guía; todas las cifras remiten al módulo canonico cardiovascular.md. Sin anticoagulación, cardioversión ni marca paso seleccionados automáticamente. Los tres puntos no decididos (ventana de anticoagulación antes de cardioversión en FA, procainamida frente a amiodarona en TV estable, adenosina en trasplante cardíaco) no se presentan como recomendación. No acredita diagnóstico de arritmia ni tratamiento realizado.',
+  'adrenal-crisis':'Sin dosis, concentraciones, volúmenes de líquido ni velocidades de perfusión en esta guía; todas las cifras remiten al módulo canonico renal-metabolic.md. Sin glucocorticoide, fludrocortisona ni destino seleccionados automáticamente. No acredita diagnóstico de crisis suprarrenal ni tratamiento realizado.',
 };
 
 // Detect explicit conflicts only. Free text cannot establish anatomical suitability.

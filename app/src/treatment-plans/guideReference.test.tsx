@@ -21,6 +21,7 @@ const expectedReason:Record<GuideKey,'draft'|'no_translation'>={
   'cardiac-tamponade-pericardial-emergency':'draft','tension-pneumothorax':'draft',
   'undifferentiated-shock':'no_translation','cardiogenic-shock':'no_translation',
   'headache-sah':'no_translation','trauma-major-hemorrhage':'no_translation',
+  'adult-arrhythmias':'no_translation','adrenal-crisis':'no_translation',
 };
 afterEach(()=>{cleanup();vi.restoreAllMocks();document.body.classList.remove('print-plan-document');});
 describe('IMP-12 · consulta inicial sin prescripción',()=>{
@@ -184,7 +185,7 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     await i18n.changeLanguage('es');
     const view=(version:number)=><MemoryRouter><GuidePlans key={version} episode={{...clear,blocking:true}}/></MemoryRouter>;
     const {rerender}=render(view(1));
-    expect(guideKeys).toHaveLength(10);
+    expect(guideKeys).toHaveLength(12);
     const print=vi.spyOn(window,'print').mockImplementation(()=>{});
     for(const id of guideKeys){
       fireEvent.click(screen.getByRole('button',{name:titles[id][0]!}));

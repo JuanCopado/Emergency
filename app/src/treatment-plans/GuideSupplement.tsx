@@ -210,6 +210,20 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
         <p>{cite('trauma-major-hemorrhage')} · {cite('305cc1d7d8cd28')} · {cite('41403f3a8f9768')} · {cite('6b4ba378acf4dc')}</p>
       </div>
     </details>}
+    {id==='adult-arrhythmias'&&<details className="rounded-xl border p-3" data-pending-decision-block="adult-arrhythmias">
+      <summary className="cursor-pointer font-semibold">Pendiente de decisión clínica</summary>
+      <div className="mt-3 space-y-2">
+        <p><strong>Ventana de anticoagulación antes de cardioversión en fibrilación auricular:</strong> el canon no resuelve esta ventana; no se presenta como recomendación clínica.</p>
+        <p><strong>Procainamida frente a amiodarona en taquicardia ventricular estable:</strong> el canon no elige entre ambas opciones; no se presenta como recomendación clínica.</p>
+        <p><strong>Adenosina en receptor de trasplante cardíaco:</strong> el canon no da recomendación para este escenario; no se presenta como recomendación clínica.</p>
+      </div>
+    </details>}
+    {id==='adrenal-crisis'&&<details className="rounded-xl border p-3" data-pending-decision-block="adrenal-crisis">
+      <summary className="cursor-pointer font-semibold">Pendiente de decisión clínica</summary>
+      <div className="mt-3 space-y-2">
+        <p>No hay puntos no decididos adicionales para esta guía en esta versión.</p>
+      </div>
+    </details>}
     <GuideReader guide={guide} lang="es" planReference/>
     {id==='hypertensive-emergencies'&&<>
       <section data-international className="space-y-2">
