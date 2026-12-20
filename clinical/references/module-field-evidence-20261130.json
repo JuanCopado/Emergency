@@ -6,8 +6,8 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 85,
-  "dose_statements": 522,
-  "cited": 164,
+  "dose_statements": 521,
+  "cited": 163,
   "pending_fields": 358,
   "by_support": {
    "all_cited_in_bullet": 6,
@@ -1683,8 +1683,8 @@
    "registry_primary_source": "ESC Guidelines for the management of endocarditis",
    "registry_status": "green",
    "bullets": 51,
-   "dose_statements": 36,
-   "cited": 36,
+   "dose_statements": 35,
+   "cited": 35,
    "pending_evidence_fields": [],
    "field_support": "all_cited_in_bullet"
   },
