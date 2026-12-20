@@ -15,7 +15,7 @@ export function CardiovascularSupplement({id}:{id:CardiovascularKey}){
   const [original,showOriginal]=useState(false);
   const guide=getCanonicalGuide(id);
   const country=loadContext().value.countryCode;
-  const availability=acsNationalAvailability.filter(row=>!country||row.country===country);
+  const availability=acsNationalAvailability.filter(row=>row.country===country);
   return <section data-cardiovascular-notices={id} className="space-y-4">
     <p data-testid="guide-locale-treatment" data-reason="no_translation" data-coverage="partial" data-translation-status="machine_draft_unreviewed" className="border-s-4 border-warn ps-2">
       TRADUCCIÓN CLÍNICA PENDIENTE · Síntesis en español sin equivalencia clínica verificada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
