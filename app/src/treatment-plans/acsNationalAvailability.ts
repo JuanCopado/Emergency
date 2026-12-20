@@ -1,4 +1,4 @@
-/** National reference only; single reading recorded on 20/12/2026 in
+/** National reference only; single reading recorded on 20/12/2026
  * from CIMA (AEMPS) and Infomed (INFARMED). Never selects a treatment. */
 export const acsNationalAvailability = [
   {country:'ES',group:'fibrinolysis',text:'Reteplasa · España · autorización revocada el 21/10/2024, no comercializada · CIMA · consultado el 20/12/2026 · lectura única'},
