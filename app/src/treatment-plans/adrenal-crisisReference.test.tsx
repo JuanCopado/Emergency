@@ -66,4 +66,20 @@ describe('IMP-12 2C · adrenal-crisis · consulta de referencia sin formulario',
     expect(root.textContent).not.toMatch(/\b\d+\s*mg\b/i);
     expect(root.textContent).not.toMatch(/\b\d+\s*mL\b/i);
   });
+
+  it('la rama de decisiones no mezcla texto de arritmias y conserva sus referencias propias',async()=>{
+    await i18n.changeLanguage('es');
+    render(<MemoryRouter><GuidePlans episode={clear} requested="adrenal-crisis"/></MemoryRouter>);
+    const ref=screen.getByTestId('reference-plan-document');
+    const branch=ref.querySelector('[data-alternative="adrenal-pending-decision"]')!;
+    expect(branch).not.toBeNull();
+    expect(branch).toHaveTextContent('Sin puntos pendientes de decisión clínica');
+    expect(branch).not.toHaveTextContent(/arritmias|adenosina/i);
+    const option=ref.querySelector('[data-option-ref="adrenal-decisions-review"]')!;
+    expect(option).not.toBeNull();
+    expect(option).toHaveTextContent('Sin puntos pendientes de decisión clínica');
+    expect(option).not.toHaveTextContent(/arritmias|adenosina/i);
+    expect(ref.textContent).not.toMatch(/arritmias|adenosina/i);
+    expect(ref.textContent).not.toContain('bloque de producto');
+  });
 });

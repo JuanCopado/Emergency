@@ -233,11 +233,11 @@
    "dose_statements": 12,
    "cited": 7,
    "pending_evidence_fields": [
-    "**Epinephrine, United States:** A9, Vasopressor Management, recommendations 1–4, L788–802: use is recommended (COR 1, LOE B-R); 1 mg every 3–5 minutes is reasonable (COR 2a, LOE B-R). Give as soon as feasible for a non-s",
-    "**Physiology-guided exception, Europe:** E, Physiology-guided CPR, L442–447: in adults with continuous intra-arterial pressure monitoring, initially give adrenaline in small increments rather than the standard bolus; if ",
-    "**Lidocaine alternative, Europe:** E, Antiarrhythmic drugs, L411–414: lidocaine 100 mg IV may replace amiodarone if it is unavailable or a local decision selects lidocaine instead; an additional 50 mg bolus may be given ",
-    "**Post-ROSC prognostic components, United States, always combined:** A11, Clinical Examination, L2235–2253: bilaterally absent pupillary/corneal reflexes at least 72 h after arrest; Electrophysiology, L2461–2472: bilater",
-    "**Termination warnings and ETCO2:** United States, A9, L1455–1467: in intubated adults, failure to exceed ETCO2 10 mmHg after 20 minutes of ALS may be one component of multimodal assessment (COR 2b, LOE C-LD); **in non-i"
+    "**Epinephrine, United States:** A9, Vasopressor Management, recommendations 1–4, p. S548 (PDF p. 11): use is recommended (COR 1, LOE B-R); 1 mg every 3–5 minutes is reasonable (COR 2a, LOE B-R). Give as soon as feasible ",
+    "**Physiology-guided exception, Europe:** E, Physiology-guided CPR, pp. 8–9: in adults with continuous intra-arterial pressure monitoring, initially give adrenaline in small increments rather than the standard bolus; if a",
+    "**Lidocaine alternative, Europe:** E, Antiarrhythmic drugs, p. 8: lidocaine 100 mg IV may replace amiodarone if it is unavailable or a local decision selects lidocaine instead; an additional 50 mg bolus may be given afte",
+    "**Post-ROSC prognostic components, United States, always combined:** A11, Clinical Examination, p. S701 (PDF p. 29): bilaterally absent pupillary/corneal reflexes at least 72 h after arrest; Electrophysiology, p. S704 (P",
+    "**Termination warnings and ETCO2:** United States, A9, Termination of Resuscitation, recommendation table, p. S557 (PDF p. 20): in intubated adults, failure to exceed ETCO2 10 mmHg after 20 minutes of ALS may be one comp"
    ],
    "field_support": "module_primary_source_only"
   },
