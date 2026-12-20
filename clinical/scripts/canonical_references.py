@@ -30,6 +30,8 @@ GUIDE_TITLES = {
     "upper-gi-bleeding": "ESGE · hemorragia por úlcera péptica 2026",
     "cardiac-tamponade-pericardial-emergency": "ESC · enfermedades pericárdicas 2025",
     "tension-pneumothorax": "ERC · circunstancias especiales 2025",
+    "undifferentiated-shock": "ERC · reanimación 2025 y vías específicas por causa",
+    "cardiogenic-shock": "ACC · consenso de expertos sobre shock cardiogénico 2025",
 }
 
 

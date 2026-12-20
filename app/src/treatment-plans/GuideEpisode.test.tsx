@@ -8,7 +8,8 @@ import {MemoryRouter} from 'react-router-dom';
 import {ClinicalNoteDraftProvider,useClinicalNoteDraft} from '../clinical-note/draft';
 import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
 import {guideKeys,type GuideKey} from '../clinical-guides/guidePlanKeys';
-import {guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
+import {DOSE_FIGURE} from './shockDoseFigure';
+import {guideAlternatives,guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
 import {guideChoices} from './guideInterventions';
 import titles from '../clinical-guides/titles.json';
 import i18n,{LANGUAGES} from '../i18n';
@@ -20,6 +21,8 @@ import {episodePlanDocumentsCurrent} from './episodePlanDocuments';
 
 import {EpisodePlanExportNotice,EpisodePlanInNote} from './EpisodePlanConnection';
 import paths from '../clinical-guides/decisionPaths.json';
+// These jsdom integration tests exceed the default per-test timeout; the limit applies only to this file.
+vi.setConfig({ testTimeout: 20000 });
 let current:Draft;
 
 function Episode(){
@@ -158,7 +161,7 @@ it.each([
   expect(current.adultPlanReview).toBeFalsy();
 });
 
-async function prepareCase(id:GuideKey,branch:string,conflict=false){
+async function prepareCase(id:GuideKey,branch:string,conflict=false,option?:string){
   mount(id);
   if(conflict)fireEvent.click(screen.getByText('Cargar discrepancia'));
   const ui=await enter();
@@ -169,6 +172,11 @@ async function prepareCase(id:GuideKey,branch:string,conflict=false){
     fireEvent.click(ui.getByLabelText('Informe de laboratorio'));
     fireEvent.change(ui.getByLabelText('Fecha de muestra'),{target:{value:'2026-12-13'}});
     fireEvent.change(ui.getByLabelText('Hora de muestra'),{target:{value:'15:10'}});
+  }
+  if(option){
+    const choice=guideChoices(branch).find(c=>c.id===option)!;
+    fireEvent.click(ui.getByLabelText(choice.label));
+    fireEvent.click(ui.getByLabelText(choice.confirm));
   }
   for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
   fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
@@ -537,7 +545,7 @@ describe('IMP-12 · circuito sintético',()=>{
   it.each(guideKeys.flatMap(id=>guideBranches(id).flatMap(branch=>{
     const choices=guideChoices(branch.id);
     return (choices.length?choices:[undefined]).flatMap(choice=>['antes','después'].map(order=>({id,branch,choice,order})));
-  })))('$id / $branch.id · $choice.id · intervención manual y retirada · descarte $order',async({id,branch,choice,order})=>{
+  }).filter(({id,choice})=>choice||id==='tension-pneumothorax')))('$id / $branch.id · $choice.id · intervención manual y retirada · descarte $order',async({id,branch,choice,order})=>{
     mount(id);
     const ui=await enter();
     const change=(label:string,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
@@ -1196,3 +1204,103 @@ it.each(LANGUAGES.flatMap(({code})=>['bacterial-lp','bacterial-defer'].map(branc
   expect(episodePlanDocumentsCurrent(current)).toBe(false);
   expect(()=>candidateExportProjection(note,current,{})).toThrow(/revisión/);
 });
+
+// IMP-12 · grupo 2A · shock indiferenciado y shock cardiogénico. Datos sintéticos, sin paciente.
+const SHOCK_ORDER=DOSE_FIGURE;
+describe('IMP-12 2A · shock · ramas de derivación sin alternativa propia',()=>{
+  it.each([['undifferentiated-shock','cardiogenic'],['undifferentiated-shock','obstructive'],['cardiogenic-shock','cs-reperfusion'],
+    ['cardiogenic-shock','cs-mechanical'],['cardiogenic-shock','cs-obstructive']] as const)('%s / %s · vincula la derivación, conserva el descarte y se invalida al editar',async(id,branchId)=>{
+    mount(id);
+    const ui=await enter();
+    fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:branchId}});
+    expect(guideChoices(branchId)).toEqual([]);
+    expect(screen.getByTestId('guide-case-form').querySelector('[data-guide-options]')).toBeNull();
+    const discarded=otherAlternatives(id,branchId)[0]!;
+    fireEvent.click(ui.getByText(/Otras alternativas valoradas/));
+    fireEvent.click(within(ui.getByRole('group',{name:'No seleccionada · '+discarded.label})).getByLabelText(reviewReasons[2]));
+    for(const el of ui.getAllByRole('combobox').filter(el=>el.hasAttribute('data-guide-check')))fireEvent.change(el,{target:{value:'yes'}});
+    fireEvent.click(ui.getByRole('checkbox',{name:/He revisado el alcance/}));
+    for(const el of ui.getAllByText('Revisar actuación'))fireEvent.click(el);
+    fireEvent.click(ui.getByText('Vincular actuaciones revisadas'));
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    const step=guideAlternatives(id).find(b=>b.id===branchId)!.steps[0]!;
+    for(const doc of [current.workspaceFinal,current.discharge.report]){
+      expect(doc).toContain(step[1]);
+      expect(doc).toContain(discarded.label+' — '+reviewReasons[2]);
+      expect(doc).toContain(pendingScope[id]);
+      expect(doc).toContain('Criterios de selección confirmados');
+      expect(doc).not.toMatch(SHOCK_ORDER);
+    }
+    fireEvent.click(screen.getByText('Modificar edad'));
+    expect(episodePlanDocumentsCurrent(current)).toBe(false);
+  },15000);
+});
+it.each(LANGUAGES.flatMap(({code})=>[['undifferentiated-shock','hypovolemic'],['undifferentiated-shock','mixed'],
+  ['cardiogenic-shock','cs-hypotension'],['cardiogenic-shock','cs-low-output']].map(([id,branch])=>({code,id:id as GuideKey,branch:branch!}))))(
+  'shock · $id / $branch · $code · idioma del documento, sin pauta numérica e invalidación tras edición',async({code,id,branch})=>{
+  fireEvent.click(await prepareCase(id,branch));
+  fireEvent.click(screen.getByText('Vincular actuaciones revisadas'));
+  const original=current.workspaceFinal;
+  await act(async()=>{await i18n.changeLanguage(code);});
+  expect(i18n.resolvedLanguage).toBe(code);
+  expect(episodePlanDocumentsCurrent(current)).toBe(true);
+  expect(current.workspaceFinal).toBe(original);
+  const notice=screen.getByTestId('export-notice');
+  const warning=notice.querySelector('[data-translation-status="pending"]');
+  if(code==='es')expect(warning).toBeNull();
+  else {expect(warning).toHaveAttribute('lang',code);expect(warning).toBeVisible();}
+  const note=structuredClone(rawNote) as ClinicalNotePayload;
+  note.encounter.encounter_id=current.encounter;
+  note.language=documentLanguage(code);
+  note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+  note.evidence_refs=current.adultPlanReview!.evidenceRefs;
+  Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
+    source_metadata_checked:true,burned_in_identifiers_checked:true});
+  Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+  const output=candidateExportProjection(note,current,{});
+  const target=note.language.split('-')[0]!;
+  const marker=code==='es'?'Propuesta parcial original en español [es].':'Original: ES | Translation: pending';
+  for(const field of [output.sections.medications,output.note.discharge!.report,output.sections.initial_actions]){
+    expect(field).toContain(marker);
+    if(code!=='es'){
+      expect(field).toContain('Target: '+target);
+      expect(field).toContain(languageNotice[target]);
+    }else expect(field).not.toContain('Translation: pending');
+    expect(field).not.toMatch(SHOCK_ORDER);
+  }
+  for(const field of [output.sections.medications,output.note.discharge!.report])expect(field).toContain(current.adultPlanReview!.text);
+  expect(current.adultPlanReview!.evidenceRefs?.every(ref=>ref.catalog==='guide')).toBe(true);
+  expect(current.adultPlanReview!.evidenceRefs?.map(ref=>ref.id)).toContain(id);
+  fireEvent.click(screen.getByText('Modificar edad'));
+  expect(episodePlanDocumentsCurrent(current)).toBe(false);
+  expect(within(notice).getByRole('alert')).toBeVisible();
+  expect(()=>candidateExportProjection(structuredClone(rawNote) as ClinicalNotePayload,current,{})).toThrow(/revisión/);
+},20000);
+
+// Audit B-1: with an alternative confirmed, the exported documents carry no figure with a dose, volume or rate unit.
+it.each(LANGUAGES.flatMap(({code})=>[['cs-hypotension','volume-test'],['cs-hypotension','norepinephrine'],
+  ['cs-low-output','volume-test'],['cs-low-output','inotrope']].map(([branch,option])=>({code,branch:branch!,option:option!}))))(
+  'shock cardiogénico · $branch · $option confirmado · $code · la exportación no proyecta cifras con unidad',async({code,branch,option})=>{
+  fireEvent.click(await prepareCase('cardiogenic-shock',branch,false,option));
+  fireEvent.click(screen.getByText('Vincular actuaciones revisadas'));
+  expect(episodePlanDocumentsCurrent(current)).toBe(true);
+  await act(async()=>{await i18n.changeLanguage(code);});
+  const note=structuredClone(rawNote) as ClinicalNotePayload;
+  note.encounter.encounter_id=current.encounter;
+  note.language=documentLanguage(code);
+  note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+  note.evidence_refs=current.adultPlanReview!.evidenceRefs;
+  Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
+    source_metadata_checked:true,burned_in_identifiers_checked:true});
+  Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+  const output=candidateExportProjection(note,current,{});
+  const exported=[current.workspaceFinal,current.discharge.report,current.plan,output.note.discharge!.report,
+    ...Object.values(output.sections)].filter((x):x is string=>typeof x==='string');
+  expect(current.workspaceFinal).toContain('Propuesta parcial');
+  for(const text of exported){
+    expect(text).not.toMatch(SHOCK_ORDER);
+    expect(text).not.toMatch(/\d+\s?mL\b/);
+    expect(text).not.toContain('no se proyecta como línea');
+  }
+  expect(JSON.stringify(output.note)).not.toMatch(/\d+\s?mL\b/);
+},20000);

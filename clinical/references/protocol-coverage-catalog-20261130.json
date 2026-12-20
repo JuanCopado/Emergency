@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 36,
+  "reachable_by_fast": 39,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -414,10 +414,14 @@
     "tx-acute-adrenal-crisis-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -441,6 +445,8 @@
    ],
    "calculators_named": {
     "scales": [
+     "cha2ds2-va",
+     "cha2ds2-vasc",
      "heart"
     ],
     "formulas": []
@@ -449,7 +455,9 @@
     "heart"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "dopamine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -774,17 +782,20 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart",
+     "scai-shock"
+    ],
     "formulas": [
      "map"
     ]
    },
    "reachable_by_fast": [
+    "heart",
     "map"
    ],
    "reachable_by_tests": [],
    "drugs_named": [
-    "dobutamine",
     "dopamine",
     "epinephrine",
     "milrinone",
@@ -1568,9 +1579,13 @@
    ],
    "calculators_named": {
     "scales": [],
-    "formulas": []
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -3393,11 +3408,18 @@
    ],
    "calculators_named": {
     "scales": [],
-    "formulas": []
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "map"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "dobutamine",
+    "norepinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },

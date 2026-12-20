@@ -2530,6 +2530,63 @@
       "modules": [
         "sodium-emergencies"
       ]
+    },
+    {
+      "source_id": "src-esc-hf-2026",
+      "title": "2026 ESC Guidelines for the management of heart failure",
+      "organization": "ESC",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1093/eurheartj/ehag100",
+      "persistent_id": "doi:10.1093/eurheartj/ehag100",
+      "version": "2026 (Eur Heart J 2026;47(38):5346-5457)",
+      "publication_date": "2026",
+      "last_verified": "2026-12-17",
+      "language": "en",
+      "jurisdiction": "Europe",
+      "license_status": "unknown",
+      "provenance": "verified_primary_source",
+      "compound_identity": false,
+      "modules": [
+        "cardiogenic-shock"
+      ]
+    },
+    {
+      "source_id": "src-scai-shock-stage-2022",
+      "title": "SCAI SHOCK Stage Classification Expert Consensus Update (Naidu et al.), endorsed December 2021",
+      "organization": "SCAI",
+      "source_type": "consensus",
+      "url": "https://doi.org/10.1016/j.jacc.2022.01.018",
+      "persistent_id": "doi:10.1016/j.jacc.2022.01.018",
+      "version": "2022 (J Am Coll Cardiol 2022;79(9):933-946)",
+      "publication_date": "2022",
+      "last_verified": "2026-12-17",
+      "language": "en",
+      "jurisdiction": "international",
+      "license_status": "unknown",
+      "provenance": "verified_primary_source",
+      "compound_identity": false,
+      "modules": [
+        "cardiogenic-shock"
+      ]
+    },
+    {
+      "source_id": "src-esicm-shock-2014",
+      "title": "Consensus on circulatory shock and hemodynamic monitoring (Cecconi et al.), Task Force of the ESICM; 2014, older consensus",
+      "organization": "ESICM",
+      "source_type": "consensus",
+      "url": "https://doi.org/10.1007/s00134-014-3525-z",
+      "persistent_id": "doi:10.1007/s00134-014-3525-z",
+      "version": "2014 (Intensive Care Med 2014;40(12):1795-1815)",
+      "publication_date": "2014",
+      "last_verified": "2026-12-17",
+      "language": "en",
+      "jurisdiction": "international",
+      "license_status": "unknown",
+      "provenance": "verified_primary_source",
+      "compound_identity": false,
+      "modules": [
+        "undifferentiated-shock"
+      ]
     }
   ],
   "module_sources": {
@@ -3414,6 +3471,25 @@
         "source_id": "src-hypernatremia-correction-meta-2026",
         "role": "focused_review_20261114",
         "claim_scope": "original synthesis of observational studies; indexed primary abstract; no uniform causal correction target"
+      }
+    ],
+    "cardiogenic-shock": [
+      {
+        "source_id": "src-esc-hf-2026",
+        "role": "guideline",
+        "claim_scope": "recommendations on shock team and temporary mechanical circulatory support (Table of Recommendations 10), cited for referral only"
+      },
+      {
+        "source_id": "src-scai-shock-stage-2022",
+        "role": "consensus",
+        "claim_scope": "SCAI shock stage classification"
+      }
+    ],
+    "undifferentiated-shock": [
+      {
+        "source_id": "src-esicm-shock-2014",
+        "role": "consensus",
+        "claim_scope": "supporting consensus on shock typing, lactate, dynamic reassessment and volume testing (2014, older)"
       }
     ]
   }

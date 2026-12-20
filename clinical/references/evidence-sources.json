@@ -374,6 +374,25 @@
       ]
     },
     {
+      "source_id": "src-17f7f4e0",
+      "title": "ERC 2025 resuscitation guidance and cause-specific authoritative pathways indexed in router",
+      "organization": "ERC",
+      "source_type": "guideline",
+      "url": "https://www.erc.edu/science-research/guidelines/guidelines-2025/",
+      "persistent_id": null,
+      "version": "Focused shock phenotype and routing audit 2026-09-28; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14); ESICM circulatory shock and hemodynamic monitoring consensus 2014 (doi:10.1007/s00134-014-3525-z; 2014, older consensus) added as supporting source 2026-12-17",
+      "publication_date": null,
+      "last_verified": "2026-12-15",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "undifferentiated-shock"
+      ]
+    },
+    {
       "source_id": "src-1d2a4dba",
       "title": "NICE Self-harm: assessment, management and preventing recurrence",
       "organization": "NICE",
@@ -1077,25 +1096,6 @@
       ]
     },
     {
-      "source_id": "src-6cc7b077",
-      "title": "ERC 2025 resuscitation guidance and cause-specific authoritative pathways indexed in router",
-      "organization": "ERC",
-      "source_type": "guideline",
-      "url": "https://www.erc.edu/science-research/guidelines/guidelines-2025/",
-      "persistent_id": null,
-      "version": "Focused shock phenotype and routing audit 2026-09-28; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
-      "publication_date": null,
-      "last_verified": "2026-12-15",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "undifferentiated-shock"
-      ]
-    },
-    {
       "source_id": "src-6f3600f7",
       "title": "SSC2026; IDSA cUTI2025",
       "organization": "IDSA",
@@ -1265,6 +1265,25 @@
       "compound_identity": false,
       "modules": [
         "tension-pneumothorax"
+      ]
+    },
+    {
+      "source_id": "src-832f2989",
+      "title": "ACC Expert Consensus Statement on Evaluation and Management of Cardiogenic Shock",
+      "organization": null,
+      "source_type": "consensus",
+      "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.02.018",
+      "persistent_id": null,
+      "version": "ACC cardiogenic shock consensus 2025; ACC 2026 review corroboration; ESC heart-failure guidelines 2026 (doi:10.1093/eurheartj/ehag100) and SCAI SHOCK stage classification update 2022 (doi:10.1016/j.jacc.2022.01.018) added as sources 2026-12-17",
+      "publication_date": null,
+      "last_verified": "2026-12-13",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "cardiogenic-shock"
       ]
     },
     {
@@ -1550,6 +1569,25 @@
       "compound_identity": true,
       "modules": [
         "pediatric-drowning-hypothermia"
+      ]
+    },
+    {
+      "source_id": "src-9ee047e2",
+      "title": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1161/STR.0000000000000436",
+      "persistent_id": "doi:10.1161/STR.0000000000000436",
+      "version": "AHA/ASA SAH 2023; ACEP 2019; NICE NG228 (2022) corroboration; ESO/EANS/ESMINT aneurysmal SAH guideline 2026 (Eur Stroke J 2026;11(5):aakag043; doi:10.1093/esj/aakag043; published 2026-05-06) registered 2026-12-17, pending reconciliation",
+      "publication_date": null,
+      "last_verified": "2026-12-13",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "headache-sah"
       ]
     },
     {
@@ -1991,25 +2029,6 @@
       "compound_identity": false,
       "modules": [
         "acute-spinal-cord-compression"
-      ]
-    },
-    {
-      "source_id": "src-ae867283",
-      "title": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
-      "organization": "AHA/ASA",
-      "source_type": "guideline",
-      "url": "https://doi.org/10.1161/STR.0000000000000436",
-      "persistent_id": "doi:10.1161/STR.0000000000000436",
-      "version": "AHA/ASA SAH 2023; ACEP; NICE NG228 corroboration",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "headache-sah"
       ]
     },
     {
@@ -2469,25 +2488,6 @@
       "compound_identity": true,
       "modules": [
         "observation-discharge"
-      ]
-    },
-    {
-      "source_id": "src-c824d077",
-      "title": "ACC Expert Consensus Statement on Evaluation and Management of Cardiogenic Shock",
-      "organization": null,
-      "source_type": "consensus",
-      "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.02.018",
-      "persistent_id": null,
-      "version": "ACC cardiogenic shock consensus 2025; ACC 2026 review corroboration",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "cardiogenic-shock"
       ]
     },
     {
@@ -3296,6 +3296,25 @@
       ]
     },
     {
+      "source_id": "src-esc-hf-2026",
+      "title": "2026 ESC Guidelines for the management of heart failure",
+      "organization": "ESC",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1093/eurheartj/ehag100",
+      "persistent_id": "doi:10.1093/eurheartj/ehag100",
+      "version": "2026 (Eur Heart J 2026;47(38):5346-5457)",
+      "publication_date": "2026",
+      "last_verified": "2026-12-17",
+      "language": "en",
+      "jurisdiction": "Europe",
+      "license_status": "unknown",
+      "provenance": "verified_primary_source",
+      "compound_identity": false,
+      "modules": [
+        "cardiogenic-shock"
+      ]
+    },
+    {
       "source_id": "src-esc-hypertension-2024",
       "title": "2024 ESC Guidelines for the management of elevated blood pressure and hypertension",
       "organization": "ESC",
@@ -3409,6 +3428,25 @@
       "compound_identity": false,
       "modules": [
         "lower-gi-bleeding"
+      ]
+    },
+    {
+      "source_id": "src-esicm-shock-2014",
+      "title": "Consensus on circulatory shock and hemodynamic monitoring (Cecconi et al.), Task Force of the ESICM; 2014, older consensus",
+      "organization": "ESICM",
+      "source_type": "consensus",
+      "url": "https://doi.org/10.1007/s00134-014-3525-z",
+      "persistent_id": "doi:10.1007/s00134-014-3525-z",
+      "version": "2014 (Intensive Care Med 2014;40(12):1795-1815)",
+      "publication_date": "2014",
+      "last_verified": "2026-12-17",
+      "language": "en",
+      "jurisdiction": "international",
+      "license_status": "unknown",
+      "provenance": "verified_primary_source",
+      "compound_identity": false,
+      "modules": [
+        "undifferentiated-shock"
       ]
     },
     {
@@ -4661,6 +4699,25 @@
       ]
     },
     {
+      "source_id": "src-scai-shock-stage-2022",
+      "title": "SCAI SHOCK Stage Classification Expert Consensus Update (Naidu et al.), endorsed December 2021",
+      "organization": "SCAI",
+      "source_type": "consensus",
+      "url": "https://doi.org/10.1016/j.jacc.2022.01.018",
+      "persistent_id": "doi:10.1016/j.jacc.2022.01.018",
+      "version": "2022 (J Am Coll Cardiol 2022;79(9):933-946)",
+      "publication_date": "2022",
+      "last_verified": "2026-12-17",
+      "language": "en",
+      "jurisdiction": "international",
+      "license_status": "unknown",
+      "provenance": "verified_primary_source",
+      "compound_identity": false,
+      "modules": [
+        "cardiogenic-shock"
+      ]
+    },
+    {
       "source_id": "src-sccm-padis-2018",
       "title": "SCCM Clinical Practice Guidelines for the Prevention and Management of Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU",
       "organization": "SCCM",
@@ -5098,9 +5155,19 @@
     ],
     "cardiogenic-shock": [
       {
-        "source_id": "src-c824d077",
+        "source_id": "src-832f2989",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
+      },
+      {
+        "source_id": "src-esc-hf-2026",
+        "role": "historical_component_pending_reconciliation",
+        "claim_scope": "recommendations on shock team and temporary mechanical circulatory support (Table of Recommendations 10), cited for referral only"
+      },
+      {
+        "source_id": "src-scai-shock-stage-2022",
+        "role": "historical_component_pending_reconciliation",
+        "claim_scope": "SCAI shock stage classification"
       }
     ],
     "acute-aortic-syndrome": [
@@ -5784,7 +5851,7 @@
     ],
     "headache-sah": [
       {
-        "source_id": "src-ae867283",
+        "source_id": "src-9ee047e2",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -6123,9 +6190,14 @@
     ],
     "undifferentiated-shock": [
       {
-        "source_id": "src-6cc7b077",
+        "source_id": "src-17f7f4e0",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
+      },
+      {
+        "source_id": "src-esicm-shock-2014",
+        "role": "historical_component_pending_reconciliation",
+        "claim_scope": "supporting consensus on shock typing, lactate, dynamic reassessment and volume testing (2014, older)"
       }
     ],
     "pediatric-shock": [

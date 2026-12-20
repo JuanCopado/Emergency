@@ -6,12 +6,12 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 82,
-  "dose_statements": 390,
-  "cited": 64,
-  "pending_fields": 326,
+  "dose_statements": 409,
+  "cited": 77,
+  "pending_fields": 332,
   "by_support": {
-   "all_cited_in_bullet": 2,
-   "module_primary_source_only": 80,
+   "all_cited_in_bullet": 3,
+   "module_primary_source_only": 79,
    "no_dose_statements": 49,
    "no_module_text": 1
   }
@@ -219,13 +219,11 @@
    "module_id": "adult-arrhythmias",
    "registry_primary_source": "ERC/RCUK adult advanced life support",
    "registry_status": "green",
-   "bullets": 10,
-   "dose_statements": 2,
-   "cited": 1,
-   "pending_evidence_fields": [
-    "**Bradycardia with adverse signs:** atropine 500 micrograms IV, repeat every 3--5 min to a maximum of 3 mg. Do **not** give atropine in high-degree AV block with a wide QRS because it is ineffective and may worsen the bl"
-   ],
-   "field_support": "module_primary_source_only"
+   "bullets": 16,
+   "dose_statements": 5,
+   "cited": 5,
+   "pending_evidence_fields": [],
+   "field_support": "all_cited_in_bullet"
   },
   {
    "module_id": "adult-cardiac-arrest",
@@ -244,7 +242,7 @@
    "module_id": "undifferentiated-shock",
    "registry_primary_source": "ERC 2025 resuscitation guidance and cause-specific authoritative pathways indexed in router",
    "registry_status": "green",
-   "bullets": 6,
+   "bullets": 8,
    "dose_statements": 0,
    "cited": 0,
    "pending_evidence_fields": [],
@@ -872,13 +870,18 @@
    "module_id": "trauma-major-hemorrhage",
    "registry_primary_source": "European trauma sixth edition2023; DGS011/2013 updated2017",
    "registry_status": "green",
-   "bullets": 13,
-   "dose_statements": 3,
+   "bullets": 17,
+   "dose_statements": 8,
    "cited": 0,
    "pending_evidence_fields": [
+    "**Haemodynamic, fluid and haemoglobin targets (2023 European trauma guideline):** in the initial phase following trauma **without brain injury**, target a restrictive volume-replacement / permissive hypotension strategy ",
+    "**Blood-component strategy:** do not hard-code the older DGS pack `4 CE + 4 PFC + 1 CPP` as a universal requirement. The 2023 European trauma guideline supports either (a) fibrinogen concentrate/cryoprecipitate with pRBC",
     "**Tranexamic acid:** in a trauma patient who is bleeding or at risk of significant bleeding, give as soon as possible and within 3 hours of injury: **1 g IV over 10 min, followed by 1 g IV over 8 h**. Do not substitute t",
+    "**Tranexamic acid product labeling and contraindications (off-label in trauma):** trauma use of tranexamic acid is **off-label** relative to national product labeling; Spanish product information (**Amchafibrin 500 mg** ",
     "**Fibrinogen:** treat major bleeding with hypofibrinogenaemia when Clauss fibrinogen is **<=1.5 g/L** or VEM shows functional fibrinogen deficit. The 2023 European guideline suggests an initial **3--4 g fibrinogen concen",
-    "**Calcium:** monitor ionised calcium during major trauma/massive transfusion and maintain it in the normal range (approximately **1.1--1.3 mmol/L**). Correct hypocalcaemia promptly; the European guideline prefers calcium"
+    "**Calcium:** monitor ionised calcium during major trauma/massive transfusion and maintain it in the normal range (approximately **1.1--1.3 mmol/L**). Correct hypocalcaemia promptly; the European guideline prefers calcium",
+    "Reverse anticoagulation using the dedicated `anticoagulation-reversal` pathway. PCC for VKA/DOAC-related bleeding must follow the agent-specific pathway rather than the historical blanket DGS ROTEM/PCC algorithm. For ble",
+    "**Direct oral factor-Xa inhibitors and andexanet alfa (availability and regulatory status):** although the 2023 European trauma guideline (**Rec 34, Grade 2C**, pre-ANNEXA-I) suggested **andexanet alfa** for life-threate"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1085,13 +1088,14 @@
   },
   {
    "module_id": "headache-sah",
-   "registry_primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
-   "registry_status": "green",
-   "bullets": 5,
-   "dose_statements": 1,
-   "cited": 0,
+   "registry_primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
+   "registry_status": "yellow",
+   "bullets": 11,
+   "dose_statements": 7,
+   "cited": 5,
    "pending_evidence_fields": [
-    "Use a validated SAH pathway and document time from onset to CT. In a neurologically intact patient scanned within 6 hours, a technically adequate modern noncontrast CT interpreted by an appropriately experienced reader m"
+    "Use a validated SAH pathway and document time from onset to CT. In a neurologically intact patient scanned within 6 hours, a technically adequate modern noncontrast CT interpreted by an appropriately experienced reader m",
+    "**Nimodipine route by jurisdiction and product label (no universal \"enteral only, never IV\" claim):** **United States** labeling covers enteral formulations only: **nimodipine 30 mg** capsules (DailyMed `e65d5108`) carry"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1237,11 +1241,12 @@
    "module_id": "adrenal-crisis",
    "registry_primary_source": "Society for Endocrinology adrenal crisis guidance",
    "registry_status": "green",
-   "bullets": 4,
-   "dose_statements": 1,
-   "cited": 0,
+   "bullets": 7,
+   "dose_statements": 5,
+   "cited": 3,
    "pending_evidence_fields": [
-    "Adult treatment: hydrocortisone 100 mg IV immediately (IM if IV access is delayed), then 200 mg over 24 hours or 50 mg IV/IM every 6 hours. If pharmacy confirms the product/diluent and stability, 200 mg to a final 100 mL"
+    "**Jurisdiction-specific product notice (Spain; do not extrapolate to other countries):** **Actocortina 75 mg** (Spain, CIMA reg. 28824, text revised August 2025, Sec. 2) contains **74.53 mg of hydrocortisone** per vial (",
+    "**Fludrocortisone (mineralocorticoid):** do **not** give fludrocortisone in glucocorticoid-induced or secondary/tertiary adrenal insufficiency (**ESE/Endocrine Society 2024, R 2.12**, strong recommendation against), and "
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1369,12 +1374,13 @@
    "registry_primary_source": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
    "registry_status": "green",
    "bullets": 49,
-   "dose_statements": 18,
+   "dose_statements": 19,
    "cited": 4,
    "pending_evidence_fields": [
     "Hemorragia no vital o INR supraterapéutico sin sangrado: no aplicar automáticamente 10 mg IV + PCC; seguir protocolo específico por INR, riesgo y necesidad de procedimiento.",
     "Antídoto específico: **idarucizumab 5 g IV**, administrado como **2 × 2.5 g consecutivos** para hemorragia vital/no controlada o cirugía urgente indicada.",
     "Rebote de dabigatrán puede ocurrir en carga alta o IRA; repetir pruebas/clínica. Según Praxbind 4.2, una **segunda tanda de 5 g** puede considerarse tras una primera completa si hay reaparición de sangrado clínicamente r",
+    "Antídoto específico con indicación en la ficha EMA para hemorragia vital/no controlada: **andexanet alfa (Ondexxya)**. La FDA comunicó el18/12/2025 que el riesgo tromboembólico grave hacía desfavorable su balance benefic",
     "**Baja dosis:** bolo **400 mg IV** (objetivo ~30 mg/min), luego **4 mg/min durante 120 min** = 480 mg.",
     "**Alta dosis:** bolo **800 mg IV**, luego **8 mg/min durante 120 min** = 960 mg.",
     "apixabán ≤5 mg y última dosis <8 h: baja; >5 mg y <8 h: alta; ≥8 h: baja;",
@@ -1584,13 +1590,11 @@
    "module_id": "cardiogenic-shock",
    "registry_primary_source": "ACC Expert Consensus Statement on Evaluation and Management of Cardiogenic Shock",
    "registry_status": "green",
-   "bullets": 8,
-   "dose_statements": 3,
-   "cited": 0,
+   "bullets": 12,
+   "dose_statements": 2,
+   "cited": 1,
    "pending_evidence_fields": [
-    "Give oxygen only for hypoxemia and choose ventilatory support cautiously because induction and positive pressure can precipitate collapse. Do not give automatic large fluid boluses. If true hypovolemia or preload-depende",
-    "When hypotension threatens perfusion, norepinephrine is a reasonable first inopressor while the cause is treated. Example preparation: norepinephrine 8 mg to a final volume of 100 mL = 80 micrograms/mL (or 8 mg/200 mL = ",
-    "Add an inotrope only for persistent low-output hypoperfusion after pressure, rhythm, preload and reversible cause have been addressed. Example dobutamine: 250 mg/100 mL = 2,500 micrograms/mL (or 250 mg/200 mL = 1,250 mic"
+    "When hypotension threatens perfusion, norepinephrine is a reasonable first inopressor while the cause is treated. Preparation, concentration, starting dose range and the pump-rate formula: use `vasoactive-inotrope-infusi"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1598,8 +1602,8 @@
    "module_id": "vasoactive-inotrope-infusions",
    "registry_primary_source": "Surviving Sepsis Campaign 2026 (Crit Care Med 2026, doi:10.1097/CCM.0000000000007075); SSC 2021; US product labels (norepinephrine, Vasostrict, epinephrine, dopamine, dobutamine, milrinone, phenylephrine, Giapreza); EU/UK SmPC (noradrenaline, Simdax)",
    "registry_status": "green",
-   "bullets": 21,
-   "dose_statements": 14,
+   "bullets": 24,
+   "dose_statements": 15,
    "cited": 7,
    "pending_evidence_fields": [
     "Extravasation of a catecholamine vasopressor: stop the infusion at that site, restart via another line without interrupting support, and per US norepinephrine/dopamine labelling infiltrate phentolamine 5--10 mg in 10--15",
@@ -1608,7 +1612,8 @@
     "**Phenylephrine**, position: pure alpha-agonist with limited role; not a first-line shock vasopressor in SSC; may be considered when tachyarrhythmia limits beta-agonists or for dynamic outflow obstruction under specialis",
     "**Product sheets1--9 follow-up:** the owner reports norepinephrine stock **0.5 mg base/mL =1 mg bitartrate/mL** (10mL contains5mg base;50mL contains25mg base); this is not universal across products. The later uploaded PN",
     "**Uploaded PNT and owner follow-up:** noradrenaline 25 mg BASE to 250 mL gives 100 micrograms base/mL, distinct from earlier 40/80 examples. Recalculate from the actual concentration. Empressin now selects the local 1 un",
-    "**Current closure14/11/2026 — GREEN (documentary/local scope):** seven-point reconciliation and owner acceptance now recorded in `qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md`; this supersedes the earlier YELLOW disposi"
+    "**Current closure14/11/2026 — GREEN (documentary/local scope):** seven-point reconciliation and owner acceptance now recorded in `qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md`; this supersedes the earlier YELLOW disposi",
+    "**Local epinephrine 40 micrograms/mL — blocked (owner decision 2026-12-18):** the local 4 mg/100 mL (40 micrograms/mL) preparation stays BLOCKED for pump use pending pharmacy validation; it has no product-label support ("
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1633,7 +1638,7 @@
    "dose_statements": 2,
    "cited": 1,
    "pending_evidence_fields": [
-    "Bridge only while drainage is being assembled: keep the patient supine if tolerated, give oxygen for hypoxemia and consider 250 mL isotonic crystalloid aliquots only for hypotension without pulmonary congestion, with rea"
+    "Bridge only while drainage is being assembled: keep the patient supine if tolerated, give oxygen for hypoxemia and consider 250 mL isotonic crystalloid aliquots (local example without located guideline support; owner dec"
    ],
    "field_support": "module_primary_source_only"
   },

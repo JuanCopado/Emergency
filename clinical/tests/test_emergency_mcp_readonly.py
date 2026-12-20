@@ -16,7 +16,7 @@ class MCPReadOnlyTests(unittest.TestCase):
     def test_canonical_module_count_graph_and_clinical_scope(self):
         result = self.store.get_project_state()
         self.assertEqual(result["result"]["module_count"], 131)
-        self.assertEqual(result["result"]["knowledge_graph"]["node_count"], 397)
+        self.assertEqual(result["result"]["knowledge_graph"]["node_count"], 400)
         self.assertEqual(result["clinical"], "CLINICALLY_PENDING")
         self.assertFalse(result["prescribing_authorized"])
         self.assertFalse(result["network_used"])
