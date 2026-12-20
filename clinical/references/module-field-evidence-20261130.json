@@ -6,8 +6,8 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 83,
-  "dose_statements": 449,
-  "cited": 114,
+  "dose_statements": 455,
+  "cited": 120,
   "pending_fields": 335,
   "by_support": {
    "all_cited_in_bullet": 4,
@@ -148,9 +148,9 @@
    "module_id": "acute-coronary-syndrome",
    "registry_primary_source": "ESC acute coronary syndromes guideline",
    "registry_status": "green",
-   "bullets": 54,
-   "dose_statements": 31,
-   "cited": 31,
+   "bullets": 61,
+   "dose_statements": 37,
+   "cited": 37,
    "pending_evidence_fields": [],
    "field_support": "all_cited_in_bullet"
   },
