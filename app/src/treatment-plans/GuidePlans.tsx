@@ -1,4 +1,6 @@
 import {kclProducts} from './kclReview';
+import {isCardiovascularGuide} from './cardiovascularGuides';
+import {CardiovascularLanguageGate} from './CardiovascularSupplement';
 import {guideReference} from './guideReference';
 import {HdaReference} from './HdaReference';
 import {useState} from 'react';
@@ -42,7 +44,7 @@ export default function GuidePlans({episode,requested,onApply}:{requested?:Guide
               </a>)}
           </aside>}
         {key==='upper-gi-bleeding'&&(lang==='pt'||lang==='en')&&<HdaReference lang={lang}/>}
-        {lang==='es'?<GuidePreview key={key} id={key}/>:<GuideReader guide={guide} lang={lang} planReference/>}
+        {lang==='es'?<GuidePreview key={key} id={key}/>:isCardiovascularGuide(key)?<CardiovascularLanguageGate key={key+lang} id={key} lang={lang}/>:<GuideReader guide={guide} lang={lang} planReference/>}
         </div>
       </div>
       {lang!=='es'&&<details key={lang}><summary>{labels.original}</summary>

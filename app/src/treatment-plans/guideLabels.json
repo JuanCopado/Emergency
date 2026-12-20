@@ -46,7 +46,9 @@
       "headache-sah": "Headache and subarachnoid haemorrhage",
       "trauma-major-hemorrhage": "Major traumatic haemorrhage",
       "adult-arrhythmias": "Adult arrhythmias",
-      "adrenal-crisis": "Adrenal crisis"
+      "adrenal-crisis": "Adrenal crisis",
+      "acute-coronary-syndrome": "Síndrome coronario agudo · ES",
+      "adult-cardiac-arrest": "Parada cardiaca del adulto · ES"
     },
     "back": "Back to conditions",
     "openEs": "Open Spanish reference and simulation",
@@ -73,7 +75,9 @@
       "headache-sah": "Céphalée et hémorragie sous-arachnoïdienne",
       "trauma-major-hemorrhage": "Traumatisme et saignements sévères",
       "adult-arrhythmias": "Arythmies de l'adulte",
-      "adrenal-crisis": "Crise surrénalienne"
+      "adrenal-crisis": "Crise surrénalienne",
+      "acute-coronary-syndrome": "Síndrome coronario agudo · ES",
+      "adult-cardiac-arrest": "Parada cardiaca del adulto · ES"
     },
     "back": "Retour aux pathologies",
     "openEs": "Ouvrir la référence et la simulation en espagnol",
@@ -100,7 +104,9 @@
       "headache-sah": "Kopfschmerz und Subarachnoidalblutung",
       "trauma-major-hemorrhage": "Trauma und schwere Blutung",
       "adult-arrhythmias": "Arrhythmien des Erwachsenen",
-      "adrenal-crisis": "Nebennierenkrise"
+      "adrenal-crisis": "Nebennierenkrise",
+      "acute-coronary-syndrome": "Síndrome coronario agudo · ES",
+      "adult-cardiac-arrest": "Parada cardiaca del adulto · ES"
     },
     "back": "Zurück zu den Krankheitsbildern",
     "openEs": "Referenz und Simulation auf Spanisch öffnen",
@@ -127,7 +133,9 @@
       "headache-sah": "Cefalea ed emorragia subaracnoidea",
       "trauma-major-hemorrhage": "Trauma e emorragia grave",
       "adult-arrhythmias": "Aritmie dell'adulto",
-      "adrenal-crisis": "Crisi surrenale"
+      "adrenal-crisis": "Crisi surrenale",
+      "acute-coronary-syndrome": "Síndrome coronario agudo · ES",
+      "adult-cardiac-arrest": "Parada cardiaca del adulto · ES"
     },
     "back": "Torna alle patologie",
     "openEs": "Apri il riferimento e la simulazione in spagnolo",
@@ -154,7 +162,9 @@
       "headache-sah": "Головная боль и субарахноидальное кровоизлияние",
       "trauma-major-hemorrhage": "Травма и тяжёлое кровотечение",
       "adult-arrhythmias": "Аритмии у взрослых",
-      "adrenal-crisis": "Адреналовый криз"
+      "adrenal-crisis": "Адреналовый криз",
+      "acute-coronary-syndrome": "Síndrome coronario agudo · ES",
+      "adult-cardiac-arrest": "Parada cardiaca del adulto · ES"
     },
     "back": "К списку заболеваний",
     "openEs": "Открыть справку и симуляцию на испанском языке",
@@ -181,7 +191,9 @@
       "headache-sah": "头痛与蛛网膜下腔出血",
       "trauma-major-hemorrhage": "创伤与大出血",
       "adult-arrhythmias": "成人心律失常",
-      "adrenal-crisis": "肾上腺危象"
+      "adrenal-crisis": "肾上腺危象",
+      "acute-coronary-syndrome": "Síndrome coronario agudo · ES",
+      "adult-cardiac-arrest": "Parada cardiaca del adulto · ES"
     },
     "back": "返回疾病列表",
     "openEs": "打开西班牙语参考资料和模拟",
@@ -208,7 +220,9 @@
       "headache-sah": "頭痛とくも膜下出血",
       "trauma-major-hemorrhage": "外傷と大量出血",
       "adult-arrhythmias": "成人不整脈",
-      "adrenal-crisis": "副腎危機"
+      "adrenal-crisis": "副腎危機",
+      "acute-coronary-syndrome": "Síndrome coronario agudo · ES",
+      "adult-cardiac-arrest": "Parada cardiaca del adulto · ES"
     },
     "back": "疾患一覧に戻る",
     "openEs": "スペイン語の参考資料とシミュレーションを開く",
@@ -235,7 +249,9 @@
       "headache-sah": "두통 및 지주막하출혈",
       "trauma-major-hemorrhage": "외상 및 대량출혈",
       "adult-arrhythmias": "성인 부정맥",
-      "adrenal-crisis": "부신 위기"
+      "adrenal-crisis": "부신 위기",
+      "acute-coronary-syndrome": "Síndrome coronario agudo · ES",
+      "adult-cardiac-arrest": "Parada cardiaca del adulto · ES"
     },
     "back": "질환 목록으로 돌아가기",
     "openEs": "스페인어 참고 자료 및 시뮬레이션 열기",
@@ -262,7 +278,9 @@
       "headache-sah": "सिरदर्द और सबअरैकनॉइड रक्तस्राव",
       "trauma-major-hemorrhage": "आघात और गंभीर रक्तस्राव",
       "adult-arrhythmias": "वयस्क अरिथमिया",
-      "adrenal-crisis": "एड्रेनल संकट"
+      "adrenal-crisis": "एड्रेनल संकट",
+      "acute-coronary-syndrome": "Síndrome coronario agudo · ES",
+      "adult-cardiac-arrest": "Parada cardiaca del adulto · ES"
     },
     "back": "रोग सूची पर लौटें",
     "openEs": "स्पेनी संदर्भ और सिमुलेशन खोलें",
@@ -289,7 +307,9 @@
       "headache-sah": "Baş ağrısı ve subaraknoid kanama",
       "trauma-major-hemorrhage": "Travma ve majör kanama",
       "adult-arrhythmias": "Yetişkin aritmi",
-      "adrenal-crisis": "Adrenal kriz"
+      "adrenal-crisis": "Adrenal kriz",
+      "acute-coronary-syndrome": "Síndrome coronario agudo · ES",
+      "adult-cardiac-arrest": "Parada cardiaca del adulto · ES"
     },
     "back": "Hastalıklara dön",
     "openEs": "İspanyolca kaynağı ve simülasyonu aç",
@@ -316,7 +336,9 @@
       "headache-sah": "Sakit kepala dan perdarahan subaraknoid",
       "trauma-major-hemorrhage": "Trauma dan perdarahan mayor",
       "adult-arrhythmias": "Aritmia dewasa",
-      "adrenal-crisis": "Krisis adrenal"
+      "adrenal-crisis": "Krisis adrenal",
+      "acute-coronary-syndrome": "Síndrome coronario agudo · ES",
+      "adult-cardiac-arrest": "Parada cardiaca del adulto · ES"
     },
     "back": "Kembali ke daftar penyakit",
     "openEs": "Buka referensi dan simulasi berbahasa Spanyol",
@@ -343,7 +365,9 @@
       "headache-sah": "الصداع والنزف تحت العنكبوتية",
       "trauma-major-hemorrhage": "الرضح والنزف الشديد",
       "adult-arrhythmias": "اضطرابات النظم لدى البالغين",
-      "adrenal-crisis": "أزمة كظرية"
+      "adrenal-crisis": "أزمة كظرية",
+      "acute-coronary-syndrome": "Síndrome coronario agudo · ES",
+      "adult-cardiac-arrest": "Parada cardiaca del adulto · ES"
     },
     "back": "العودة إلى قائمة الأمراض",
     "openEs": "فتح المرجع والمحاكاة بالإسبانية",

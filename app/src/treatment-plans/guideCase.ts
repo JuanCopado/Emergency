@@ -1,3 +1,4 @@
+import {cardiovascularBranches,isCardiovascularGuide} from './cardiovascularGuides';
 import {vancomycinReviewIssue,trandateIssue,needsBetaLactamReview,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis,preparationSafety} from './guideRegimens';
 import {checkPeripheralKcl,checkKclReview} from './kclReview';
 import {choiceIssue,guideChoices,isVaricealFocus,type Selection} from './guideInterventions';
@@ -10,9 +11,10 @@ import {guideReference,type GuideKey} from './guideReference';
 import {evaluateSncB,sncBAllergyNote,sncBAllergyHistoryKey,type SncBSelection} from './sncB';
 
 type Option = {id:string;label:string;checks:string[]};
-type Branch = Option & {
+export type Branch = Option & {
   initial:string;
   steps:[title:string,detail:string,source?:string,betaLactamReview?:string,vancomycinBase?:string][];
+  episodeSteps?:Branch['steps'];
   monitor:string;
   destination:string;
   warning:string;
@@ -69,10 +71,11 @@ const scope='He confirmado que se trata de un adulto no gestante y he revisado a
 const adultScope='He confirmado que se trata de un adulto y he revisado alergias, medicación e interacciones del episodio.';
 // H-3 (2026-12-19): en adult-arrhythmias y adrenal-crisis el criterio de alcance es neutro en todas las ramas.
 const branchChecks=(key:GuideKey,branch:Pick<Option,'id'|'checks'>)=>[
-  key==='adult-arrhythmias'||key==='adrenal-crisis'?adultScope:scope,
+  key==='adult-arrhythmias'||key==='adrenal-crisis'||isCardiovascularGuide(key)?adultScope:scope,
   ...branch.checks];
 
 const branches:Record<GuideKey,Branch[]>={
+  ...cardiovascularBranches,
   'potassium-emergencies':[
     {
       id:'hyper-ecg',label:'Hiperpotasemia con toxicidad eléctrica',primary:'42e6cd67a52a73',
@@ -667,6 +670,8 @@ export function otherAlternatives(key:GuideKey,branchId:string,option?:string,fo
 }
 
 export const pendingScope:Record<GuideKey,string>={
+  'acute-coronary-syndrome':'Sin dosis, preparaciones ni elección automática de estrategia o fuente. Cifras solo en cardiovascular.md. No acredita diagnóstico, reperfusión ni tratamiento realizados. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.',
+  'adult-cardiac-arrest':'Adultos, incluidas gestación y posparada; sin régimen pediátrico ni cifras terapéuticas. Cifras solo en cardiovascular.md. No acredita RCP, recuperación ni tratamiento realizados. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.',
   'potassium-emergencies':'Sin cálculo de reposición IV total. La transcripción manual no autoriza ajuste renal ni rescate automático.',
   'hypertensive-emergencies':'Sin titulación automática. Verificar objetivo, exposición acumulada y tolerancia antes de cada ajuste.',
   'cns-infection':'Cobertura adicional según OMS B.2.2. Sin selección automática por edad. IMP12-SNC-01 · selección manual aprobada en simulación. Vancomicina solo como primera dosis manual en simulación si se confirma por separado. Sin mantenimiento. Cobertura adicional, ajustes y duración requieren conciliación con el protocolo.',
@@ -802,7 +807,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const selectedProfiles=[...extra,...(adjunct?[adjunct]:[]),...(profile?[profile]:[]),...(selection.prophylaxis===true&&branchId==='variceal'?[prophylaxis]:[])];
   const citation=choice?.source??source;
   const safety=branchId==='percutaneous'||branchId==='catheter'||branchId==='open'?preparationSafety[branchId]:undefined;
-  const steps:Branch['steps']=[...branch.steps];
+  const steps:Branch['steps']=[...(branch.episodeSteps??branch.steps)];
   if(safety&&profile?.id!==safety.regimen)steps.push([safety.title,safety.detail,safety.source]);
   const sourceIds=[...new Set([source,...steps.map(step=>step[2]??source),citation,
     ...selectedProfiles.flatMap(p=>p.extra?[p.source,p.extra]:[p.source]),...(product?.source?[product.source]:[]),
