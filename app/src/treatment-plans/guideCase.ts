@@ -67,10 +67,9 @@ const csOxygen='Oxígeno solo ante hipoxemia. Elegir con cautela el soporte vent
 const pregnancyReferral='Si hay gestación o una causa relacionada con el embarazo, seguir la guía obstétrica obstetric-emergencies.';
 const scope='He confirmado que se trata de un adulto no gestante y he revisado alergias, medicación e interacciones del episodio.';
 const adultScope='He confirmado que se trata de un adulto y he revisado alergias, medicación e interacciones del episodio.';
-const pregnancyBranches=new Set(['pregnancy-special-disposition','alternatives-disposition-pregnancy']);
 // H-3 (2026-12-19): en adult-arrhythmias y adrenal-crisis el criterio de alcance es neutro en todas las ramas.
 const branchChecks=(key:GuideKey,branch:Pick<Option,'id'|'checks'>)=>[
-  key==='adult-arrhythmias'||key==='adrenal-crisis'||pregnancyBranches.has(branch.id)?adultScope:scope,
+  key==='adult-arrhythmias'||key==='adrenal-crisis'?adultScope:scope,
   ...branch.checks];
 
 const branches:Record<GuideKey,Branch[]>={

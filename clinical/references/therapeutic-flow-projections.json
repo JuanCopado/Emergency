@@ -4,7 +4,7 @@
   "profiles": {
     "acute-heart-failure": {
       "source_module": "acute-heart-failure",
-      "source_file_sha256": "4c0268fb17a23211b113e15d79095e0213a661ab20696ddc800cebf865f006e5",
+      "source_file_sha256": "87e7bd03c73bf781389120414c2fa170fa6de7141108003a50d4a8c34f249d0f",
       "populations": [
         "adult"
       ],
@@ -110,7 +110,7 @@
     },
     "acute-coronary-syndrome": {
       "source_module": "acute-coronary-syndrome",
-      "source_file_sha256": "4c0268fb17a23211b113e15d79095e0213a661ab20696ddc800cebf865f006e5",
+      "source_file_sha256": "87e7bd03c73bf781389120414c2fa170fa6de7141108003a50d4a8c34f249d0f",
       "populations": [
         "adult"
       ],
@@ -223,7 +223,7 @@
     },
     "adult-arrhythmias": {
       "source_module": "adult-arrhythmias",
-      "source_file_sha256": "4c0268fb17a23211b113e15d79095e0213a661ab20696ddc800cebf865f006e5",
+      "source_file_sha256": "87e7bd03c73bf781389120414c2fa170fa6de7141108003a50d4a8c34f249d0f",
       "populations": [
         "adult"
       ],
