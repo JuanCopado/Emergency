@@ -8,8 +8,8 @@ import frequent from './frequentEvidence.json';
 import { fourSources } from './verifiedFourPlan';
 
 describe('F2 · identificadores canónicos en lugar de título · URL', () => {
-  it('admite solo los doce módulos IMP-12 y sus enlaces con identificadores válidos', () => {
-    expect(guideKeys).toHaveLength(12);
+  it('admite solo los catorce módulos IMP-12 y sus enlaces con identificadores válidos', () => {
+    expect(guideKeys).toHaveLength(14);
     for (const key of guideKeys) {
       const ids = guideReference(key).sources.map(s=>s.id);
       expect(ids).toContain(key);

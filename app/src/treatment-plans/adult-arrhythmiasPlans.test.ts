@@ -88,7 +88,7 @@ describe('IMP-12 2C · registro, referencia y estado clínico pendiente',()=>{
   it('añade los dos cuadros al final del registro de guías y conserva los diez previos',()=>{
     expect(guideKeys).toEqual(['potassium-emergencies','hypertensive-emergencies','cns-infection',
       'upper-gi-bleeding','cardiac-tamponade-pericardial-emergency','tension-pneumothorax',
-      'undifferentiated-shock','cardiogenic-shock','headache-sah','trauma-major-hemorrhage','adult-arrhythmias','adrenal-crisis']);
+      'undifferentiated-shock','cardiogenic-shock','headache-sah','trauma-major-hemorrhage','adult-arrhythmias','adrenal-crisis','acute-coronary-syndrome','adult-cardiac-arrest']);
     expect(guideBranches('adult-arrhythmias').map(b=>b.id)).toEqual(ARRHYTHMIA_BRANCHES);
     expect(guideBranches('adrenal-crisis').map(b=>b.id)).toEqual(ADRENAL_BRANCHES);
   });

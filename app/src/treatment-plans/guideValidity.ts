@@ -1,6 +1,6 @@
 import {useEffect,useReducer} from 'react';
 import {isGuideKey} from '../clinical-guides/guidePlanKeys';
-import paths from '../clinical-guides/decisionPaths.json';
+import paths from './guideReferencePaths';
 
 export function guideDeadline(id:string|undefined){
   if(!id||!isGuideKey(id))return Infinity;

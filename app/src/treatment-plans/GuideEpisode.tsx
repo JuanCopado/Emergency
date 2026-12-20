@@ -1,3 +1,4 @@
+import {isCardiovascularGuide} from './cardiovascularGuides';
 import {sncBAllergyHistoryKey} from './sncB';
 import {vancomycinReviewIssue,trandateChecks,trandateIssue,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {SncBControls} from './SncBControls';
@@ -82,7 +83,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
   const branches=guideBranches(id);
   const selected=branches.find(b=>b.id===fields.branch);
   const checks=selected?.checks??[];
-  const neutralScopeGuide=id==='adult-arrhythmias'||id==='adrenal-crisis';
+  const neutralScopeGuide=id==='adult-arrhythmias'||id==='adrenal-crisis'||isCardiovascularGuide(id);
   const answers:Answers={};
   checks.forEach((check,i)=>{
     const answer=fields['check'+i];
