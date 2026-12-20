@@ -1,3 +1,5 @@
+import {isCardiovascularGuide} from './cardiovascularGuides';
+import {CardiovascularSupplement} from './CardiovascularSupplement';
 import {sncBProducts} from './sncB';
 import {cnsComparison,oralContinuation,additionalCoverage,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {RegimenDetails} from './RegimenDetails';
@@ -119,7 +121,7 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
       : <strong>Fuente pendiente de verificación</strong>;
   };
   return <section className="plan-document space-y-4 [overflow-wrap:anywhere]" lang="es">
-    <p className="font-semibold">Guía de consulta · Simulación en {id==='adult-arrhythmias'||id==='adrenal-crisis'?'adultos (incluye consideraciones específicas en gestación)':'adultos no gestantes'}. La propuesta de episodio es parcial, no acredita tratamiento realizado ni alta.</p>
+    <p className="font-semibold">Guía de consulta · Simulación en {id==='adult-arrhythmias'||id==='adrenal-crisis'||isCardiovascularGuide(id)?'adultos (incluye consideraciones específicas en gestación)':'adultos no gestantes'}. La propuesta de episodio es parcial, no acredita tratamiento realizado ni alta.</p>
     {id==='tension-pneumothorax'&&<aside className="border-s-4 border-warn ps-2">
       <strong>Parada traumática · circuito separado</strong>
       <p>Activar de inmediato el protocolo de parada traumática. El equipo competente con material disponible debe valorar y realizar la descompresión bilateral mediante toracostomías según el protocolo de reanimación. Si faltan competencia o instrumental, recurrir a la alternativa con aguja según el protocolo. La selección unilateral del episodio no representa este circuito.</p>
@@ -237,7 +239,7 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
         <p>Sin puntos pendientes de decisión clínica en este cuadro.</p>
       </div>
     </details>}
-    <GuideReader guide={guide} lang="es" planReference/>
+    {isCardiovascularGuide(id)?<CardiovascularSupplement id={id}/>:<GuideReader guide={guide} lang="es" planReference/>}
     {id==='hypertensive-emergencies'&&<>
       <section data-international className="space-y-2">
         <h3 className="font-bold">Antihipertensivos IV · núcleo internacional · sin selección</h3>

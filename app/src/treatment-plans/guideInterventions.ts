@@ -1,3 +1,4 @@
+import {cardiovascularChoices} from './cardiovascularGuides';
 import type {TreatmentLine} from './actionReview';
 import {checkPotassium} from '../clinical-guides/potassiumCheck';
 import type {Sample} from './guidePotassium';
@@ -249,7 +250,7 @@ const options:Record<string,Choice[]>={
 
 export const isVaricealFocus=(id:string)=>id==='esophageal'||id==='gastric';
 
-export const guideChoices=(branch:string):readonly Choice[]=>Object.hasOwn(options,branch)?options[branch]!:[];
+export const guideChoices=(branch:string):readonly Choice[]=>Object.hasOwn(cardiovascularChoices,branch)?cardiovascularChoices[branch]!:Object.hasOwn(options,branch)?options[branch]!:[];
 
 export function choiceIssue(option:Choice,sample?:Sample){
   if(!['gluconate','chloride','shift','pump','oral-mild','oral-moderate'].includes(option.id))return '';

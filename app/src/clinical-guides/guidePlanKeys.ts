@@ -12,6 +12,8 @@ export const guideKeys = [
   'trauma-major-hemorrhage',
   'adult-arrhythmias',
   'adrenal-crisis',
+  'acute-coronary-syndrome',
+  'adult-cardiac-arrest',
 ] as const;
 
 export type GuideKey = typeof guideKeys[number];
