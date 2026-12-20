@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 import {isAllergyStatusUncertainty,isStrictGeneralAllergyNegation} from '../clinical-note/allergyStatus';
 import {classesOf} from '../clinical-note/integration/drugClasses';
 import {products} from './guideProductData';
@@ -21,7 +22,7 @@ const [lab]=products['hypertensive-emergencies'];
 const [cef,acic]=products['cns-infection'];
 const shift=guideChoices('hyper-severe').find(c=>c.id==='shift')!;
 const bacterial=['bacterial-lp','bacterial-defer'];
-const numeric=(s?:string)=>s&&/^\d+(?:[.,]\d+)?$/u.test(s)?Number(s.replace(',','.')):NaN;
+const numeric=(s?:string)=>s&&/^\d+(?:\.\d+)?$/u.test(s)?(parseDecimal(s)??NaN):NaN;
 // Manual review only. A missing history or an unrecorded heart rate cannot establish eligibility.
 export const trandateChecks=[
   ['trandateAirway','Asma, EPOC, antecedente de obstrucción respiratoria o broncoespasmo'],
@@ -281,7 +282,7 @@ const ampPrecautions='mononucleosis infecciosa, infección por citomegalovirus o
 const ampAdministration='Inyección IV lenta en al menos 5–10 min o perfusión de 20–30 min. Confirmar preparación y compatibilidad con farmacia. Evitar Noridem en caso de '+ampPrecautions+' por mayor frecuencia de reacciones cutáneas (ficha 91126 §4.4).';
 export function noridem(facts:EpisodePlanFacts,s:Selection):{issue:string;line?:Regimen['line']}{
   const cl=numeric(facts.values.crcl);
-  const grams=(v?:string)=>v&&/^\d{1,2}(?:[.,]\d{1,3})?$/u.test(v)?Math.round(numeric(v)*1000):NaN;
+  const grams=(v?:string)=>v&&/^\d{1,2}(?:\.\d{1,3})?$/u.test(v)?Math.round(numeric(v)*1000):NaN;
   const base=grams(s.ampBase);
   const count=s.ampCount;
   const daily=cl>30?base:grams(s.ampDaily);

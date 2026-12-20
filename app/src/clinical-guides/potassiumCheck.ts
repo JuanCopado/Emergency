@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 /**
  * Issue #209 · K value check (adult `potassium-emergencies`, pediatric `pediatric-electrolyte-emergencies`).
  * Owner order 07/12/2026 16:19 UTC: K 1.2 mmol/L must show the hypokalaemia alert and the complete pathway at once,
@@ -48,11 +49,11 @@ export const pediatricWeightUnusual = (weight: number | undefined): boolean =>
 
 /** Single positive-number parser for K, interval and weight, shared by the logic and the panel (Work retest 7494872663). */
 export const parsePositive = (raw: string | undefined): number | undefined => {
-  const text = (raw ?? '').trim().replace(',', '.');
+  const text = (raw ?? '').trim();
   if (!/^\d+(?:\.\d+)?$/.test(text)) return undefined;
-  const value = Number(text);
+  const value = parseDecimal(text);
   // Work retest 07/12: a 310-digit entry overflows to Infinity; non-finite values are rejected (K, weight, interval).
-  return Number.isFinite(value) && value > 0 ? value : undefined;
+  return value !== null && value > 0 ? value : undefined;
 };
 
 export function checkPotassium(input: PotassiumInput): PotassiumResult {

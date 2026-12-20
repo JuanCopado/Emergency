@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 /**
  * MED-EPOC-O2-VNI-GUARD-20261205 v2.2 C21 · evaluación de VNI en exacerbación de EPOC.
  * Umbrales de cada guía con su signo y unidad, sin conversión ni sustitución de «>» por «≥»:
@@ -32,9 +33,9 @@ export type NivAssessment = {state: NivState; criteriaMet: boolean | null; reaso
 
 const decimal = (raw: string, min: number, max: number) => {
   const text = raw.trim();
-  if (!/^\d+(?:[.,]\d+)?$/.test(text)) return null;
-  const value = Number(text.replace(',', '.'));
-  return Number.isFinite(value) && value >= min && value <= max ? value : null;
+  if (!/^\d+(?:\.\d+)?$/.test(text)) return null;
+  const value = parseDecimal(text);
+  return value !== null && value >= min && value <= max ? value : null;
 };
 
 export function copdNivAssessment(i: NivInput): NivAssessment {

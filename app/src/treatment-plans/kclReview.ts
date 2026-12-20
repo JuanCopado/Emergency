@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 import type {Selection} from './guideInterventions';
 
 // AEMPS 60354 §4.3. These are in addition to the two independent renal checks.
@@ -51,7 +52,7 @@ export function checkPeripheralKcl(s:Selection){
   if(product.issue||!product.product?.source)return {issue:product.issue};
   const [amount,diluent,volume,concentration,rate,total]=peripheralFields.map(([field])=>{
     const text=s[field]??'';
-    return /^\d{1,4}(?:[.,]\d{1,2})?$/u.test(text)?Number(text.replace(',','.')):NaN;
+    return /^\d{1,4}(?:\.\d{1,2})?$/u.test(text)?(parseDecimal(text)??NaN):NaN;
   }) as [number,number,number,number,number,number];
   if(![amount,diluent,volume,concentration,rate,total].every(n=>n>0))
     return {issue:'Transcribir seis cantidades positivas sin unidades añadidas y con hasta dos decimales. No se calcula la dosis.'};

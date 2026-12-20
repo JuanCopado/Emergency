@@ -1,3 +1,4 @@
+import { parseFiniteDecimal } from '../lib/format';
 import { applicable } from './scoreReviewRules';
 import { scoreLabel, wording } from './scoreLanguage';
 import { ReviewResult, ReviewNotice } from './ScoreReview';
@@ -83,7 +84,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
       for (const f of score.fields) {
         if(extended&&!applicable(score.id,f.key,values))continue;
         const entry = values[f.key]?.trim() || '';
-        const raw = f.type === 'number' ? entry.replace(',', '.') : entry;
+        const raw = entry;
         if (!raw) { if(f.optional)continue;throw new Error(`${local(f.label)}: ${t('scores.fieldRequired')}`); }
         if (f.type==='choice') {
           const option=f.options?.find(o=>JSON.stringify(o.value)===raw);
@@ -91,7 +92,8 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
           inputs[f.key]=option.value;
         } else {
           if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw))throw new Error(`${local(f.label)}: ${t('scores.invalidNumber')}`);
-          const n=Number(raw);
+          const n=parseFiniteDecimal(raw,f.integer);
+          if(n===null)throw new Error(`${local(f.label)}: ${t('scores.invalidNumber')}`);
           if(!Number.isFinite(n)||(f.integer&&!Number.isInteger(n))||(f.minimum!=null&&n<f.minimum)||(f.maximum!=null&&n>f.maximum))throw new Error(`${local(f.label)}: ${t('scores.outOfRange')}`);
           inputs[f.key]=n;
         }

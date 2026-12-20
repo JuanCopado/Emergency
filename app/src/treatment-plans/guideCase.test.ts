@@ -155,10 +155,10 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
     expect(buildGuideCase(key,id,answers,{...adult,values:{age:'18'}}).missing).toEqual([]);
   });
   it.each([
-    ['hypo-oral','1,2','mmol/L','',''],['hypo-iv','6.8','mmol/L','',''],
-    ['hyper-severe','2.4','mEq/L','',''],['hyper-ecg','3,9','mmol/L','3.5','5'],
+    ['hypo-oral','1.2','mmol/L','',''],['hypo-iv','6.8','mmol/L','',''],
+    ['hyper-severe','2.4','mEq/L','',''],['hyper-ecg','3.9','mmol/L','3.5','5'],
     ['hyper-severe','5.8','mmol/L','3.5','5'],['hyper-severe','6.8','mg','',''],
-    ['hyper-severe','6,8','mmol/L','7','8'],['hypo-iv','2,4','','',''],
+    ['hyper-severe','6.8','mmol/L','7','8'],['hypo-iv','2.4','','',''],
     ['hypo-iv','','mEq/L','',''],['hypo-oral','3.2','mmol/L','3.5',''],
   ] as const)('retiene %s con cotejo discordante %s %s %s %s',(branch,value,unit,lower,upper)=>{
     const key='potassium-emergencies';
@@ -169,7 +169,7 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
     {origin:'otro'},{origin:'   '},{date:'2026-02-29'},{date:'2026-04-31'},{date:'2026-2-1'},{date:'0000-01-01'},{date:'2026-13-01'},{time:'24:00'},{time:'20:61'},
   ])('no acepta una muestra de potasio con procedencia imposible %j',invalid=>{
     const b=options.find(row=>row.id==='hypo-oral')!;
-    const sample={value:'3,2',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2024-02-29',time:'00:00'};
+    const sample={value:'3.2',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2024-02-29',time:'00:00'};
     const build=(s:typeof sample)=>buildGuideCase(b.key,b.id,confirm(b.checks),adult,s,{option:'oral-mild',confirmed:true});
     expectHeld(build({...sample,...invalid}));
     expect(build(sample).lines).toHaveLength(1);
@@ -177,7 +177,7 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
   it('retiene transcripciones incompletas, ramas ajenas y gravedad oral discordante',()=>{
     const key='potassium-emergencies';
     const oral=confirm(guideBranches(key).find(b=>b.id==='hypo-oral')!.checks);
-    const sample={value:'3,2',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
+    const sample={value:'3.2',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
     for(const [option,s] of [['shift',sample],['oral-moderate',sample],['oral-mild',{...sample,time:''}]] as const){
       const result=buildGuideCase(key,'hypo-oral',oral,adult,s,{option,confirmed:true});
       expect(result.lines).toEqual([]);
@@ -190,7 +190,7 @@ describe('IMP-12 · episodios sintéticos, sin órdenes farmacológicas',()=>{
   it.each(['K⁺','K＋','K +','K\u00a0⁺','K+','K'])('coteja %s sin perder el literal ni la procedencia',label=>{
     const key='potassium-emergencies';
     const answers=confirm(guideBranches(key).find(b=>b.id==='hypo-oral')!.checks);
-    const sample={value:'3,2',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
+    const sample={value:'3.2',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
     const selection={option:'oral-mild',confirmed:true};
     const first={document:'Analítica',text:'K+ 3,2 mmol/L'};
     const literal=label+' 6,8 mmol/L';
@@ -334,7 +334,7 @@ it.each(guideBranches('potassium-emergencies'))('rescate renal condicionado · $
 
 describe('KCl IV · producto y revisión renal independientes de la interfaz',()=>{
   const b=options.find(o=>o.id==='hypo-iv')!;
-  const sample={value:'2,4',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
+  const sample={value:'2.4',unit:'mmol/L',lower:'',upper:'',origin:'lab',date:'2026-12-13',time:'15:10'};
   const build=(kclProduct:string,kclRenal:string,kclDiuresis='',kclReviewedProduct=kclProduct,braunReview='')=>buildGuideCase(b.key,b.id,confirm(b.checks),adult,sample,
     {option:'pump',confirmed:true,kclProduct,kclRenal,kclDiuresis,kclReviewedProduct,braunReview});
   it('O1 · Braun no hereda la revisión renal como comprobación del resto de la ficha',()=>{
@@ -409,8 +409,8 @@ it.each([
 });
 describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   const cases=options.flatMap(b=>regimens(b.id).map(p=>({b,p,id:p.id})));
-  function simulate({b,p}:typeof cases[number],override:Selection={},weight='70',cl='85',k='6,8',age='47',allergies='',meds=''){
-    const sample={value:b.id==='hypo-iv'?'2,4':k,unit:'mmol/L',lower:'3,5',upper:'5,1',origin:'lab',date:'2026-12-13',time:'15:10'};
+  function simulate({b,p}:typeof cases[number],override:Selection={},weight='70',cl='85',k='6.8',age='47',allergies='',meds=''){
+    const sample={value:b.id==='hypo-iv'?'2.4':k,unit:'mmol/L',lower:'3.5',upper:'5.1',origin:'lab',date:'2026-12-13',time:'15:10'};
     return buildGuideCase(b.key,b.id,confirm(b.checks),{...adult,allergies,meds,values:{...adult.values,age,weight,crcl:cl}},sample,{
       option:p.option,confirmed:true,regimen:p.id,reviewedRegimen:p.id,
       ...(p.trandate?{trandateAirway:'excluded',trandateCardiac:'excluded'}:{}),
@@ -435,8 +435,8 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expectHeld(simulate(row,{reviewedRegimen:''},w,cl));
     expectHeld(simulate(row,{reviewedRegimen:'otra'},w,cl));
     if(p.option)expectHeld(simulate(row,{confirmed:false},w,cl));
-    if(p.id.startsWith('vasonase-'))expectHeld(simulate(row,{},w,cl,'6,8','65'));
-    else if(p.eligible)expectHeld(simulate(row,{},'','','5,9'));
+    if(p.id.startsWith('vasonase-'))expectHeld(simulate(row,{},w,cl,'6.8','65'));
+    else if(p.eligible)expectHeld(simulate(row,{},'','','5.9'));
     if(p.product)expectHeld(simulate(row,{kclRenal:'impaired'}));
   });
   it.each(['catheter-rescue','open-drain'].flatMap(id=>
@@ -477,20 +477,20 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   });
   it.each(['braun-peripheral','meinsol-peripheral'])('%s · no calcular ni permitir valores incoherentes',pid=>{
     const row=cases.find(c=>c.id===pid)!;
-    for(const invalid of [{kDiluent:''},{kDiluent:'500'},{kDiluent:'489,99'},{kDiluent:'490 mL'},{kDiluent:'0'},{kVolume:'499'},{kVolume:'0'},{kRate:'10,01'},{kRate:'1e1'},{kAmount:'0'},{kDaily:'19'},{kDaily:'151'},{kConcentration:'40.1'},{kRate:''},{kAmount:'10 mg'}])
+    for(const invalid of [{kDiluent:''},{kDiluent:'500'},{kDiluent:'489.99'},{kDiluent:'490 mL'},{kDiluent:'0'},{kVolume:'499'},{kVolume:'0'},{kRate:'10.01'},{kRate:'1e1'},{kAmount:'0'},{kDaily:'19'},{kDaily:'151'},{kConcentration:'40.1'},{kRate:''},{kAmount:'10 mg'}])
       expectHeld(simulate(row,invalid));
     expect(simulate(row,{kDiluent:'245',kAmount:'10',kVolume:'250'}).missing).toEqual([]);
     expectHeld(simulate(row,{kDiluent:'490',kAmount:'10',kVolume:'250'}));
-    expect(JSON.stringify(simulate(row,{kRate:'7,5'}).actions)).toContain('(mmol/h) = 7,5');
+    expect(JSON.stringify(simulate(row,{kRate:'7.5'}).actions)).toContain('(mmol/h) = 7.5');
   });
   it.each(['shift-chloride','shift-gluconate'])('%s · K de 6,0 a 6,4 exige revisión adicional y no acepta el complemento de la rama grave',pid=>{
     const row=cases.find(c=>c.id===pid)!;
-    for(const k of ['6','6,4']){
+    for(const k of ['6','6.4']){
       expectHeld(simulate(row,{},'70','85',k));
       expect(simulate(row,{moderate:true},'70','85',k).lines).toHaveLength(2);
       expectHeld(simulate(row,{moderate:true,adjunct:'adjunct-salbutamol'},'70','85',k));
     }
-    expectHeld(simulate(row,{moderate:true},'70','85','5,9'));
+    expectHeld(simulate(row,{moderate:true},'70','85','5.9'));
   });
   const histories=[
     // F-VAN-03f: also cover ZWJ inside oritavancina; retain the prior ZWSP variant too.
@@ -559,10 +559,10 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     for(const history of [name+control+'grave','x'+control+name+control+'grave',
       'x'+control+name.slice(0,2)+control+name.slice(2)+control+'grave']){
       expect(vancomycinReviewIssue(history)).toContain('antecedente de glucopéptidos');
-      const base=simulate(row,{},'70','85','6,8','47',history);
+      const base=simulate(row,{},'70','85','6.8','47',history);
       expect(base.missing).toEqual([]);
       expect(JSON.stringify(base.actions)).not.toContain('Valorar añadir vancomicina');
-      const forced=simulate(row,{resistance:true},'70','85','6,8','47',history);
+      const forced=simulate(row,{resistance:true},'70','85','6.8','47',history);
       expect(forced.missing).toContain('Conciliar el antecedente de glucopéptidos antes de considerar vancomicina.');
       expect(project(forced).filter(a=>applicability(a)==='APLICABLE').map(a=>JSON.stringify(a)).join(' '))
         .not.toContain('Cobertura adicional de neumococo resistente');
@@ -571,11 +571,11 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   });
   it.each(cases.filter(row=>row.id==='normon-meningitis').flatMap(row=>
     histories.map(history=>({row,history}))))('SNC/G4 $row.b.id · $history',({row,history})=>{
-    const plan=simulate(row,{resistance:true},'70','85','6,8','47',history);
+    const plan=simulate(row,{resistance:true},'70','85','6.8','47',history);
     expect(project(plan).filter(a=>applicability(a)==='APLICABLE').map(a=>JSON.stringify(a)).join(' '))
       .not.toContain('Cobertura adicional de neumococo resistente');
     expect(JSON.stringify(plan.lines)).not.toMatch(/vancomicina/i);
-    expect(simulate(row,{},'70','85','6,8','47',history).missing).toEqual(
+    expect(simulate(row,{},'70','85','6.8','47',history).missing).toEqual(
       history==='Penicilina\u00advancomicina'?['Conciliar alergia a betalactámicos con infecciosas antes de proponer esta cobertura.']:[]);
   });
   it.each(cases.filter(row=>row.id==='normon-meningitis').flatMap(row=>
@@ -584,10 +584,10 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
       'ori\u034ftavancine\u034fgrave','x\u200dori\u034ftavancine\u2060grave',
       'dalbavancina\ufe0fgrave','x\u180bdalba\u180bvancina\u{e0100}grave','télavancine\ufe00grave']
       .map(history=>({row,history}))))('F-VAN-03g $row.b.id · $history',({row,history})=>{
-    const forced=simulate(row,{resistance:true},'70','85','6,8','47',history);
+    const forced=simulate(row,{resistance:true},'70','85','6.8','47',history);
     expect(forced.missing).toContain('Conciliar el antecedente de glucopéptidos antes de considerar vancomicina.');
     expect(vancomycinReviewIssue(history)).toContain('antecedente de glucopéptidos');
-    expect(simulate(row,{},'70','85','6,8','47',history).missing).toEqual([]);
+    expect(simulate(row,{},'70','85','6.8','47',history).missing).toEqual([]);
     expect(project(forced).filter(a=>applicability(a)==='APLICABLE').map(a=>JSON.stringify(a)).join(' '))
       .not.toContain('Cobertura adicional de neumococo resistente');
     expect(JSON.stringify(forced.lines)).not.toMatch(/vancomicina/i);
@@ -607,7 +607,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   });
   it.each(cases.filter(row=>row.id==='normon-meningitis'))('SNC-B42 $b.id',row=>{
     const visible=(allergies:string,resistance:boolean)=>{
-      const plan=simulate(row,{resistance},'70','85','6,8','47',allergies);
+      const plan=simulate(row,{resistance},'70','85','6.8','47',allergies);
       expect(JSON.stringify(plan.lines)).not.toMatch(/vancomicina/i);
       return project(plan).some(a=>applicability(a)==='APLICABLE' &&
         JSON.stringify(a).includes('Cobertura adicional de neumococo resistente'));
@@ -617,7 +617,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     expect(visible('Alergia a penicilina',true)).toBe(false);
     for(const allergy of ['Anafilaxia a vancomicina','Vancomycin','VANCOMICINA Normon','glucopéptidos','Teicoplanina','Sin alergias salvo vancomicina','No consta','']){
       expect(visible(allergy,true)).toBe(false);
-      const base=simulate(row,{},'70','85','6,8','47',allergy);
+      const base=simulate(row,{},'70','85','6.8','47',allergy);
       expect(base.missing).toEqual([]);
       expect(JSON.stringify(base.actions)).not.toContain('Valorar añadir vancomicina');
     }
@@ -628,7 +628,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;
     expect(simulate(row).actions.map(a=>a.title).join(' ')).not.toContain('Cobertura adicional');
     const both={listeria:true,resistance:true,ampBase:'12',ampCount:'4'};
-    expect(simulate(row,both,'70','85','6,8','47','Sin alergias conocidas').actions.filter(a=>a.title.includes('Cobertura adicional'))).toHaveLength(2);
+    expect(simulate(row,both,'70','85','6.8','47','Sin alergias conocidas').actions.filter(a=>a.title.includes('Cobertura adicional'))).toHaveLength(2);
     expectHeld(simulate(cases.find(c=>c.id==='severe-allergy')!,both));
   });
   it.each(['ppi-IV','ppi-oral'])('%s · la ficha de otra fase no prescribe IBP intermitente',id=>{
@@ -712,9 +712,9 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
       expect(simulate(row,{},'70','85').lines.some(l=>l.administration.includes('mononucleosis'))).toBe(false);
     }
   });
-  it.each(['20','20,1','25','29.9','30'])('S-2 · límite de simulación a ClCr %s',cl=>{
+  it.each(['20','20.1','25','29.9','30'])('S-2 · límite de simulación a ClCr %s',cl=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;
-    for(const [ampBase,ampDaily,ampCount] of [['8','3','3'],['9','6','3'],['12','8','4'],['16','10,667','4']]){
+    for(const [ampBase,ampDaily,ampCount] of [['8','3','3'],['9','6','3'],['12','8','4'],['16','10.667','4']]){
       const held=simulate(row,{listeria:true,ampBase,ampCount,ampDaily},'70',cl);
       expectHeld(held);
       expect(held.missing.join(' ')).toContain('1 g cada 8 h');
@@ -724,7 +724,7 @@ describe('IMP-12 · modalidades manuales por producto y fase',()=>{
   it('D-SNC · solo dosis transcritas compatibles con base, ClCr y límites',()=>{
     const row=cases.find(c=>c.id==='normon-meningitis')!;
     const selection={listeria:true,ampBase:'12',ampCount:'4'};
-    for(const [cl,ampBase,ampCount,ampDaily] of [['30,1','8','3',''],['19,9','9','3','3'],['31','8','3',''],['85','16','4',''],['19','9','3','3'],['10','9','3','3']]){
+    for(const [cl,ampBase,ampCount,ampDaily] of [['30.1','8','3',''],['19.9','9','3','3'],['31','8','3',''],['85','16','4',''],['19','9','3','3'],['10','9','3','3']]){
       const plan=simulate(row,{listeria:true,ampBase,ampCount,ampDaily},'70',cl);
       expect(plan.lines.find(l=>l.name==='Ampicilina Noridem')).toMatchObject({dose:(ampDaily||ampBase)+' g/día',sources:expect.arrayContaining(['97cbd2d339f072'])});
     }

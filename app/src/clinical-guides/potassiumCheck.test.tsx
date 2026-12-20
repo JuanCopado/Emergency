@@ -17,7 +17,7 @@ describe('issue #209 · K value check (logic)', () => {
   it('K 1.2 mmol/L is hypokalaemia in adults and children, never hyperkalaemia', () => {
     expect(checkPotassium(base)).toMatchObject({ kind: 'hypo', k: 1.2 });
     expect(checkPotassium({ ...base, population: 'pediatric', weightKg: '18' })).toMatchObject({ kind: 'hypo', k: 1.2 });
-    expect(checkPotassium({ ...base, value: '1,2', unit: 'mEq/L' })).toMatchObject({ kind: 'hypo', k: 1.2 });
+    expect(checkPotassium({ ...base, value: '1.2', unit: 'mEq/L' })).toMatchObject({ kind: 'hypo', k: 1.2 });
   });
   it('adult and paediatric safety data differ; paediatrics without weight keeps weight missing', () => {
     const adult = checkPotassium(base);
@@ -59,7 +59,7 @@ describe('issue #209 · K value check (logic)', () => {
 
   it('Work retest 07/12 (7492670599): a valid but contradictory interval never inverts a literal-threshold alert; it is flagged', () => {
     // Adult UKKA K ≥6.5: an interval placing K below its lower limit must not turn hyperkalaemia into hypokalaemia.
-    for (const [value, lower, upper] of [['6.5', '7', '8'], ['7', '7.1', '8'], ['6,5', '6,6', '9']] as [string, string, string][]) {
+    for (const [value, lower, upper] of [['6.5', '7', '8'], ['7', '7.1', '8'], ['6.5', '6.6', '9']] as [string, string, string][]) {
       const r = checkPotassium({ ...base, value, lower, upper });
       expect(r, `${value}|${lower}|${upper}`).toMatchObject({ kind: 'hyper', ukkaSevere: true, intervalConflict: true });
       expect(r).not.toHaveProperty('intervalInvalid');
@@ -83,12 +83,12 @@ describe('issue #209 · K value check (logic)', () => {
   });
   it('DEC-209-E3 · paediatric weight outside 1–150 kg: warned, still accepted (never blocks), adults unaffected', () => {
     const ped = { ...base, population: 'pediatric' as const, value: '1.2', ageGroup: 'child' as const };
-    for (const weightKg of ['0.0001', '0,5', '0.99', '150.01', '181']) {
+    for (const weightKg of ['0.0001', '0.5', '0.99', '150.01', '181']) {
       const r = checkPotassium({ ...ped, weightKg });
       expect(r, weightKg).toMatchObject({ kind: 'hypo', severity: 'critical', weightUnusual: true });
       expect((r as { missing: string[] }).missing, weightKg).not.toContain('weight');
     }
-    for (const weightKg of ['1', '18', '18,5', '150']) expect(checkPotassium({ ...ped, weightKg }), weightKg).not.toHaveProperty('weightUnusual');
+    for (const weightKg of ['1', '18', '18.5', '150']) expect(checkPotassium({ ...ped, weightKg }), weightKg).not.toHaveProperty('weightUnusual');
     // Invalid weights stay missing and are not reported as unusual (Work retest 7494872663 unchanged).
     for (const weightKg of ['9'.repeat(310), '0', 'abc', '']) {
       const r = checkPotassium({ ...ped, weightKg });
@@ -105,7 +105,7 @@ describe('issue #209 · K value check (logic)', () => {
     expect(checkPotassium({ ...ped, value: '3.8', lower: '4.1', upper: '5.3' })).toEqual({ kind: 'needs_interval', k: 3.8, intervalImplausible: true });
     // Literal RCH thresholds still classify; the flag is kept.
     expect(checkPotassium({ ...ped, value: '2.4', lower: '3.6', upper: '5' })).toMatchObject({ kind: 'hypo', severity: 'severe', immediate: true, intervalImplausible: true });
-    expect(checkPotassium({ ...ped, value: '1,2', lower: '3,6', upper: '5' })).toMatchObject({ kind: 'hypo', severity: 'critical', intervalImplausible: true });
+    expect(checkPotassium({ ...ped, value: '1.2', lower: '3.6', upper: '5' })).toMatchObject({ kind: 'hypo', severity: 'critical', intervalImplausible: true });
     // Boundary: a lower limit of exactly 3.5 mmol/L is plausible.
     for (const [value, kind] of [['3.4', 'hypo'], ['4', 'normal'], ['5.5', 'hyper']] as const) {
       const r = checkPotassium({ ...ped, value, lower: '3.5', upper: '5' });
@@ -129,7 +129,7 @@ describe('issue #209 · K value check (logic)', () => {
     for (const value of ['Infinity', 'NaN', '1e3', '0x10']) expect(checkPotassium({ ...base, value })).toEqual({ kind: 'invalid', issue: 'value' });
   });
   it('K 1.2 without interval, weight or forms: severe (adult, SPS) and critical (child, RCH), immediate in both', () => {
-    const adult = checkPotassium({ population: 'adult', value: '1,2', unit: 'mmol/L', lower: '', upper: '', doubtful: false });
+    const adult = checkPotassium({ population: 'adult', value: '1.2', unit: 'mmol/L', lower: '', upper: '', doubtful: false });
     const child = checkPotassium({ population: 'pediatric', value: '1.2', unit: 'mmol/L', lower: '', upper: '', doubtful: false });
     expect(adult).toMatchObject({ kind: 'hypo', severity: 'severe', immediate: true });
     expect(child).toMatchObject({ kind: 'hypo', severity: 'critical', immediate: true });
@@ -139,7 +139,7 @@ describe('issue #209 · K value check (logic)', () => {
     expect([3.4, 3.0, 2.9, 2.5, 2.4].map((k) => hypoSeverity('adult', k))).toEqual(['mild', 'mild', 'moderate', 'moderate', 'severe']);
     expect([3.4, 3.1, 3.0, 2.99, 2.5, 2.4, 2.0, 1.9].map((k) => hypoSeverity('pediatric', k))).toEqual(['mild', 'mild', 'mild', 'moderate', 'moderate', 'severe', 'severe', 'critical']);
     // DEC-209-B4: RCH lists 3.0 in both mild and moderate; exactly 3.0 is mild, moderate is 2.5 to <3.0 (adult SPS unchanged).
-    expect(checkPotassium({ ...base, population: 'pediatric', ageGroup: 'child', value: '3,0' })).toMatchObject({ kind: 'hypo', severity: 'mild', immediate: false });
+    expect(checkPotassium({ ...base, population: 'pediatric', ageGroup: 'child', value: '3.0' })).toMatchObject({ kind: 'hypo', severity: 'mild', immediate: false });
     expect(hypoSeverity('adult', 3.5)).toBeUndefined();
     expect(checkPotassium({ ...base, value: '3.6', lower: '3.7', upper: '5.1' })).toMatchObject({ kind: 'hypo', severity: 'below_interval', immediate: false });
   });
@@ -230,7 +230,7 @@ describe('issue #209 · K value check in the guide DOM', () => {
     view('potassium-emergencies', 'es');
     expect(screen.getByTestId('potassium-check')).toHaveAttribute('data-population', 'adult');
     expect(screen.queryByTestId('potassium-weight')).toBeNull();
-    enter({ value: '1,2', lower: '3,5', upper: '5,1' });
+    enter({ value: '1.2', lower: '3.5', upper: '5.1' });
     const result = screen.getByTestId('potassium-result');
     expect(result).toHaveAttribute('data-kind', 'hypo');
     expect(within(result).getByTestId('potassium-direction')).toHaveTextContent('HIPOPOTASEMIA');
@@ -248,7 +248,7 @@ describe('issue #209 · K value check in the guide DOM', () => {
   it('ES paediatric · K 1,2 without weight → hypokalaemia plus explicit no-weight block', async () => {
     await act(async () => { await i18n.changeLanguage('es'); });
     view('pediatric-electrolyte-emergencies', 'es');
-    enter({ value: '1,2', lower: '3,5', upper: '5,0' });
+    enter({ value: '1.2', lower: '3.5', upper: '5.0' });
     expect(screen.getByTestId('potassium-result')).toHaveAttribute('data-kind', 'hypo');
     expect(screen.getByTestId('potassium-no-weight')).toBeInTheDocument();
     expect(within(screen.getByTestId('potassium-blocks')).getAllByRole('listitem')).toHaveLength(3);
@@ -365,7 +365,7 @@ describe('issue #209 · K value check in the guide DOM', () => {
   it.each(['en', 'es'])('%s adult · K 1.2 with no interval: immediate alert, full algorithm, order blocked until gate, still not released', async (code) => {
     await act(async () => { await i18n.changeLanguage(code); });
     view('potassium-emergencies', code);
-    enter({ value: code === 'es' ? '1,2' : '1.2' });
+    enter({ value: '1.2' });
     const result = screen.getByTestId('potassium-result');
     expect(result).toHaveAttribute('data-kind', 'hypo');
     expect(screen.getByTestId('potassium-severity')).toHaveAttribute('data-severity', 'severe');
@@ -409,7 +409,7 @@ describe('issue #209 · K value check in the guide DOM', () => {
   it('paediatric · K 1.2 with no interval and no weight: critical alert, paediatric algorithm only, age and weight block the order; neonate out of scope', async () => {
     await act(async () => { await i18n.changeLanguage('es'); });
     view('pediatric-electrolyte-emergencies', 'es');
-    enter({ value: '1,2' });
+    enter({ value: '1.2' });
     expect(screen.getByTestId('potassium-severity')).toHaveAttribute('data-severity', 'critical');
     expect(screen.getByTestId('potassium-severity')).toHaveTextContent('RCH');
     expect(screen.getByRole('alert')).toBeInTheDocument();
@@ -479,7 +479,7 @@ describe('issue #209 · K value check in the guide DOM', () => {
       enter({ weight: bad });
       expect(screen.getByTestId('potassium-order-blocked').getAttribute('data-missing'), bad).toBe('weight');
     }
-    enter({ weight: '18,5' });
+    enter({ weight: '18.5' });
     expect(screen.queryByTestId('potassium-order-blocked')).toBeNull();
     expect(screen.queryByTestId('potassium-no-weight')).toBeNull();
     expect(screen.getByTestId('potassium-order-pending')).toHaveTextContent('CLINICALLY_PENDING');
@@ -495,7 +495,7 @@ describe('issue #209 · K value check in the guide DOM', () => {
     expect(screen.queryByTestId('potassium-protocol')).toBeNull();
     expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.queryByTestId('potassium-order')).toBeNull();
-    enter({ value: '2,8', lower: '3.5', upper: '5.1' });
+    enter({ value: '2.8', lower: '3.5', upper: '5.1' });
     expect(screen.getByTestId('potassium-severity')).toHaveAttribute('data-severity', 'moderate');
     expect(screen.queryByRole('alert')).toBeNull();
     expect(stepIds()).toEqual(adultSteps);
@@ -507,7 +507,7 @@ describe('issue #209 · K value check in the guide DOM', () => {
     cleanup();
     await act(async () => { await i18n.changeLanguage('pt'); });
     view('pediatric-electrolyte-emergencies', 'pt');
-    enter({ value: '1,2' });
+    enter({ value: '1.2' });
     const steps = within(screen.getByTestId('potassium-protocol')).getAllByRole('listitem').filter((li) => li.hasAttribute('data-step'));
     expect(steps[0]!.textContent).toContain((protocol.pediatric[0]!.text as Record<string, string>).pt);
   });

@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
 import {findDate, findDateTime, findDemographics, hasMultipleDates, integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState, type Item} from '../clinical-note/integration/engine';
@@ -238,9 +239,11 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const current=note.items.filter(item=>item.scope==='current'&&!item.superseded&&!item.resolved);
   const replaced=new Set(note.replaced.map(r=>[r.itemKey,r.factKey].join('/')));
   const episodeField={document:'Dato revisado en el episodio',date:null,time:null};
-  const age=Number(source.age.replace(',','.'))/(source.ageUnit==='months'?12:1);
-  if(/^\d+(?:[.,]\d+)?$/u.test(source.age)&&age>=0&&age<=120)add('age',String(age),{...episodeField,literal:source.age});
-  if(/^\d+(?:[.,]\d+)?$/u.test(source.therapyWeight))add('weight',String(Number(source.therapyWeight.replace(',','.'))),{...episodeField,literal:source.therapyWeight});
+  const rawAge=/^\d+(?:\.\d+)?$/u.test(source.age)?parseDecimal(source.age):null;
+  const age=rawAge===null?null:rawAge/(source.ageUnit==='months'?12:1);
+  const manualWeight=/^\d+(?:\.\d+)?$/u.test(source.therapyWeight)?parseDecimal(source.therapyWeight):null;
+  if(age!==null&&age>=0&&age<=120)add('age',String(age),{...episodeField,literal:source.age});
+  if(manualWeight!==null)add('weight',String(manualWeight),{...episodeField,literal:source.therapyWeight});
   const baselines:BaselineTrace[]=[],notices:string[]=[];
   // An impossible written baseline (SpO₂ outside 0-100 %) is not kept as a baseline trace; only a notice remains.
   const addBaseline=(trace:BaselineTrace)=>{
@@ -410,7 +413,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   // or incompatible critical value is withheld (no calculation) until a clinician confirms it; only the confirmed value
   // is then used, and any later change invalidates the confirmation. The superseded value is never used.
   const reconSources:ReconSource[]=[];
-  if(/^\d+(?:[.,]\d+)?$/u.test(source.therapyWeight))reconSources.push({id:'form-weight',text:source.therapyWeight,docId:'episode',order:0,field:'weight'});
+  if(manualWeight!==null)reconSources.push({id:'form-weight',text:source.therapyWeight,docId:'episode',order:0,field:'weight'});
   const staleItems=new Set(note.flags.filter(flag=>flag.code==='outdated').flatMap(flag=>flag.itemKeys));
   current.filter(item=>{const date=effectiveDate(item);return !staleItems.has(item.key)&&(!note.referenceDate||date===null||date===note.referenceDate);})
     .forEach((item,index)=>reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,order:index+1}));

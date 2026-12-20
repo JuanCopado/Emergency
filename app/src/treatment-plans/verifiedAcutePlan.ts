@@ -1,3 +1,4 @@
+import {formatNumber,parseDecimal} from '../lib/format';
 import {actionChecks,type ActionBlock} from './actionReview';
 import type {ActionStatus, PlanAction} from './planAction';
 import evidence from './acuteEvidence.json';
@@ -26,9 +27,11 @@ export const sepsisFoci = [
   ['lung','Pulmonar · NAC, no neumonía hospitalaria'],['urine','Urinario complicado'],['abdomen','Intraabdominal complicado'],
   ['unknown','Foco todavía no identificado · selección empírica amplia'],
 ] as const;
-const number = (raw:string,min:number,max:number) => /^\d+(?:[.,]\d+)?$/.test(raw.trim()) && Number.isFinite(Number(raw.replace(',','.')))
-  && Number(raw.replace(',','.'))>=min && Number(raw.replace(',','.'))<=max ? Number(raw.replace(',','.')) : null;
-const fmt = (n:number) => new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}).format(n);
+const number=(raw:string,min:number,max:number)=>{
+  const value=/^\d+(?:\.\d+)?$/.test(raw.trim())?parseDecimal(raw):null;
+  return value!==null&&value>=min&&value<=max?value:null;
+};
+const fmt = (n:number) => formatNumber(n,'es-ES',2);
 export const nitrateConfirmation = (sbp:string) => `confirmed:${sbp}`;
 
 export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):VerifiedAcutePlan {

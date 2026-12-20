@@ -1,3 +1,4 @@
+import {formatNumber,parseDecimal} from '../lib/format';
 import {actionChecks,type ActionBlock} from './actionReview';
 import type {PlanAction} from './planAction';
 import fourEvidence from './fourPlanEvidence.json';
@@ -16,8 +17,11 @@ export type FourContext=AcuteContext & {
 export const emptyFourContext:FourContext={...emptyAcuteContext,branch:'',option:'',bleeding:'',recentAnticoagulant:'',hit:'',riskReviewed:false,lyticClear:false,framework:'',advancedBlock:'',atropineGiven:'',secondary:'',ischaemia:'',imaging:'',onsetMinutes:'',dbp:'',glucose:'',glucoseUnit:'',nihss:'',disabling:'',swallow:'',priorIVTHours:'',controlImaging:'',cardioembolic:'',steroid:'',steroidContra:'',capConfirmed:false,contraBP:'',evtStatus:'',evtHours:'',bpTarget:'',bpIndication:'',antihypertensive:'',insulinIntensive:''};
 export type FourLine=Omit<AcuteLine,'sources'>&{sources:string[]};
 export type FourPlan={condition:FourCondition;revision:string;lines:FourLine[];initial:string[];monitoring:string[];destination:string[];warnings:string[];actions:PlanAction[];blocks:ActionBlock[];missing:string[];sourceIds:string[];runtimeAllowed:false;context:FourContext};
-const n=(raw:string,min=0,max=10000)=>/^\d+(?:[.,]\d+)?$/.test(raw.trim())&&Number.isFinite(Number(raw.replace(',','.')))&&Number(raw.replace(',','.'))>=min&&Number(raw.replace(',','.'))<=max?Number(raw.replace(',','.')):null;
-const f=(value:number)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}).format(value);
+const n=(raw:string,min=0,max=10000)=>{
+  const value=/^\d+(?:\.\d+)?$/.test(raw.trim())?parseDecimal(raw):null;
+  return value!==null&&value>=min&&value<=max?value:null;
+};
+const f=(value:number)=>formatNumber(value,'es-ES',2);
 export function metalyseStrokeBand(weight:number):number{return weight<60?15:weight<70?17.5:weight<80?20:weight<90?22.5:25;}
 
 export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan{

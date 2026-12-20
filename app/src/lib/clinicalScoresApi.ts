@@ -1,3 +1,4 @@
+import { parseFiniteDecimal } from './format';
 import { localRevisionHeaders } from './individualTransport';
 
 export type ScoreField = { key: string; label: string; type: 'number' | 'choice'; unit?: string | null; minimum?: number | null; maximum?: number | null; integer?: boolean; optional?: boolean; nonzero?: boolean; options?: { value: string | number | boolean; label: string }[] };
@@ -35,9 +36,9 @@ export function scoreInputs(fields: ScoreField[], values: Record<string, string>
       inputs[field.key] = option.value;
       continue;
     }
-    const raw = entry.replace(',', '.');
-    const n = Number(raw);
-    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw) || !Number.isFinite(n) || (field.integer && !Number.isInteger(n)) || (field.minimum != null && n < field.minimum) || (field.maximum != null && n > field.maximum) || (field.nonzero && n === 0)) { invalid.push(field.key); continue; }
+    const raw = entry;
+    const n = parseFiniteDecimal(raw, field.integer);
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw) || n === null || (field.integer && !Number.isInteger(n)) || (field.minimum != null && n < field.minimum) || (field.maximum != null && n > field.maximum) || (field.nonzero && n === 0)) { invalid.push(field.key); continue; }
     inputs[field.key] = n;
   }
   return { inputs, missing, invalid };

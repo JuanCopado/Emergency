@@ -33,7 +33,7 @@ describe('TEP · fondaparinux', () => {
     expect(plan.lines).not.toContainEqual(expect.objectContaining({id:'fondaparinux'}));
     expect(plan.missing).toContainEqual(expect.stringContaining('valoración individual'));
   });
-  it.each([['100','40','7,5'],['110','50,1','10'],['110','55','10']])(
+  it.each([['100','40','7,5'],['110','50.1','10'],['110','55','10']])(
     'keeps the accepted dose at %s kg and ClCr %s', (weight, crcl, dose) => {
       expect(pe(weight,crcl).lines).toContainEqual(expect.objectContaining({id:'fondaparinux',dose:`${dose} mg por dosis`}));
     },
@@ -54,7 +54,7 @@ describe('Sepsis · reconcile hypotension', () => {
     expect(plan.lines.filter(line=>line.id!=='oxygen')).toEqual(sepsis('120').lines.filter(line=>line.id!=='oxygen'));
     expect(plan.lines).not.toContainEqual(expect.objectContaining({id:'noradrenaline'}));
   });
-  it.each(['90,1','120'])('does not add the discordance alert at PAS %s', sbp => {
+  it.each(['90.1','120'])('does not add the discordance alert at PAS %s', sbp => {
     expect(sepsis(sbp).missing.join(' ')).not.toContain('conciliar el perfil');
   });
   it('retains the separately selected shock route', () => {

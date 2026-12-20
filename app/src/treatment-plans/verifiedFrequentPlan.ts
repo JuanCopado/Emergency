@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 import {actionChecks} from './actionReview';
 import type {PlanAction} from './planAction';
 import {frequentAssessment} from './frequentAssessment';
@@ -77,7 +78,10 @@ export function frequentFields(key:string,c:FrequentContext):PlanField[]{
  if(key==='gastroenteritis-adulto'){field('option','Tratamiento sintomático de diarrea',[['ors','Solo rehidratación oral'],['loperamide','SRO + loperamida si apto']]);if(c.option==='loperamide'){field('diarrheaRisk','Fiebre, sangre, colitis, C.difficile, infección invasiva o íleo',yesNo);field('jurisdiction','Jurisdicción del producto',loperamideJurisdictions);const opts=loperamideProductOptions[c.jurisdiction as LoperamideJurisdiction];if(opts?.length)field('loperamideProduct','Medicamento/formulación y modalidad (OTC/Rx)',opts);}}
  return fields;
 }
-const num=(s:string,min=0,max=10000)=>/^\d+(?:[.,]\d+)?$/.test(s.trim())&&Number.isFinite(Number(s.replace(',','.')))&&Number(s.replace(',','.'))>=min&&Number(s.replace(',','.'))<=max?Number(s.replace(',','.')):null;
+const num=(s:string,min=0,max=10000)=>{
+  const value=/^\d+(?:\.\d+)?$/.test(s.trim())?parseDecimal(s):null;
+  return value!==null&&value>=min&&value<=max?value:null;
+};
 export function verifiedFrequentPlan(key:string,c:FrequentContext){
  const catalogDefinition=frequentCatalog.find(d=>d.key===key);if(!catalogDefinition)throw new Error('Unknown condition');
  const definition=utiBranchDefinition(key,c.sex,catalogDefinition,c.maleProfile);

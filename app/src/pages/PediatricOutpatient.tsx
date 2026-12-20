@@ -2,7 +2,7 @@ import FamilyPlan, { type PlanSummaryProps } from '../pediatrics/FamilyPlan';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { useEpisodeAgeMonths, useEpisodeWeight } from '../clinical-note/draft';
 import { useFormat } from '../lib/useFormat';
-import { formatCanonicalNumber } from '../lib/format';
+import { formatCanonicalNumber, formatNumber } from '../lib/format';
 import { MAX_PATIENT_WEIGHT_KG, MIN_PATIENT_WEIGHT_KG, parsePatientWeight } from '../lib/patientWeight';
 import PediatricExport from '../pediatrics/PediatricExport';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -413,7 +413,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
       {regimen.liquid_capable === true && <details className="rounded-xl border border-border p-3" open={Boolean(values.concentration)}>
         <summary className="min-h-11 cursor-pointer font-bold">{ui("Calcular volumen (mL) con la presentación exacta")}</summary>
         <div className="mt-2 space-y-2">
-          {concentrations.length>0&&<p className="text-sm">{tr('Concentraciones del registro','Concentrações do registo')} · {concentrations.map(n=>n.toLocaleString(pt?'pt-PT':'es-ES',{maximumFractionDigits:12})+' mg/mL').join(' · ')}</p>}
+          {concentrations.length>0&&<p className="text-sm">{tr('Concentraciones del registro','Concentrações do registo')} · {concentrations.map(n=>formatNumber(n,pt?'pt-PT':'es-ES',12)+' mg/mL').join(' · ')}</p>}
           {external&&<p className="text-warn font-semibold">{tr('Concentración fuera del registro. Comprobar el envase y la ficha exacta. No cambiar la cifra para desbloquear el cálculo.','Concentração fora do registo. Confirmar a embalagem e o RCM exato. Não alterar o valor para desbloquear o cálculo.')}</p>}
           {input('concentration', ui("Concentración verificada (mg/mL)"))}
           <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={values.product_verified === 'yes'} onChange={(e) => change('product_verified', e.target.checked ? 'yes' : '')} />{ui("He verificado la concentración del producto exacto")}</label>
@@ -522,11 +522,11 @@ export default function PediatricOutpatient({ drugId, embedded = false, initialP
   </div>;
 }
 
-function WeightSimulation({kg,concentration,pt}:{kg:number;concentration?:number;pt:boolean}) {
+export function WeightSimulation({kg,concentration,pt}:{kg:number;concentration?:number;pt:boolean}) {
   // Guía-ABE, gingivoestomatitis herpética. Never reuse the age-band result or export.
   if (!Number.isFinite(kg) || kg <= 0) return null;
   const mg = Math.min(60 * kg / 4, 200);
-  const fmt = (n:number)=>n.toLocaleString(pt?'pt-PT':'es-ES',{maximumFractionDigits:6});
+  const fmt = (n:number)=>formatNumber(n,pt?'pt-PT':'es-ES',6);
   return <aside className="space-y-2 rounded-xl border border-warn p-4">
     <h3 className="font-bold">{pt?'Simulação por peso · não administrar':'Simulación por peso · no administrar'}</h3>
     <p>{pt?'Gengivoestomatite herpética':'Gingivoestomatitis herpética'} · {fmt(kg)} kg · 60 mg/kg/{pt?'dia':'día'} ÷ 4 · {pt?'máximo por toma':'máximo por toma'} 200 mg</p>

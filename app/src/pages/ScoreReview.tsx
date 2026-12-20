@@ -23,7 +23,7 @@ export function ReviewNotice({id,lang}:{id:string;lang:string}){
 const suppress=new Set(['id','status','registry_id','unit','version','formula','formula_alias','official_url','official_resource','official_calculator','warning','description','source','linear_predictor','age_years','age_days','hours']);
 export function ReviewResult({data,lang,use}:{data:Record<string,unknown>;lang:string;use:string}){
  const t=wording(lang),local=(x:string)=>scoreLabel(x.replaceAll('_',' '),lang);
- const fmt=(v:unknown)=>typeof v==='number'?new Intl.NumberFormat(lang,{maximumSignificantDigits:8}).format(v):typeof v==='boolean'?(v?t('Sí','Sim','Yes','是'):t('No','Não','No','否')):local(String(v));
+ const fmt=(v:unknown)=>typeof v==='number'?new Intl.NumberFormat(lang,{maximumSignificantDigits:8,useGrouping:false,numberingSystem:'latn'}).format(v):typeof v==='boolean'?(v?t('Sí','Sim','Yes','是'):t('No','Não','No','否')):local(String(v));
  const scalars=Object.entries(data).sort(([a],[b])=>Number(['value','total','score'].includes(b))-Number(['value','total','score'].includes(a))).filter(([k,v])=>!suppress.has(k)&&['number','string','boolean'].includes(typeof v));
  const range=Array.isArray(data.range)?data.range:null;
  const unit=String(data.unit??'').replace('age*',t('edad × ','idade × ','age × ','年龄 × ')).replace('mmHg (expected ±2)','mmHg (±2)').replace('mL/day',t('mL/día','mL/dia','mL/day','mL/日')).replace('mL/24h starting estimate','mL/24 h').replace(' (legacy MELD-Na; not current OPTN MELD 3.0)',' · MELD-Na').replace('percent','%').replace('ratio',t('cociente','razão','ratio','比值')).replace('points',t('puntos','pontos','points','分'));
