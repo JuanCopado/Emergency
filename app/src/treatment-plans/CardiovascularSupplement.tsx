@@ -6,12 +6,16 @@ import {InlineSource} from '../clinical-guides/InlineSource';
 import {languageEntry} from '../i18n';
 import languageCopy from '../clinical-guides/guideLanguageCopy.json';
 import {cardiovascularText,type CardiovascularKey} from './cardiovascularGuides';
+import {loadContext} from '../context/reference-context';
+import {acsNationalAvailability} from './acsNationalAvailability';
 
 /** Reference-only notices: never offered as branch or option selections. */
 export function CardiovascularSupplement({id}:{id:CardiovascularKey}){
   const data=cardiovascularText[id];
   const [original,showOriginal]=useState(false);
   const guide=getCanonicalGuide(id);
+  const country=loadContext().value.countryCode;
+  const availability=acsNationalAvailability.filter(row=>!country||row.country===country);
   return <section data-cardiovascular-notices={id} className="space-y-4">
     <p data-testid="guide-locale-treatment" data-reason="no_translation" data-coverage="partial" data-translation-status="machine_draft_unreviewed" className="border-s-4 border-warn ps-2">
       TRADUCCIÓN CLÍNICA PENDIENTE · Síntesis en español sin equivalencia clínica verificada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
@@ -36,9 +40,16 @@ export function CardiovascularSupplement({id}:{id:CardiovascularKey}){
         <p className="text-xs">cardiovascular.md · líneas {row.lines}</p>
       </section>)}
     </details>
-    <details data-regulatory-block={id} className="rounded-xl border p-3">
+    <details key={country} data-regulatory-block={id} className="rounded-xl border p-3">
       <summary className="cursor-pointer font-semibold">Bloques regulatorios y de producto · consultar</summary>
       {data.regulatory.map(row=><section key={row.id} className="mt-3"><h4>{row.title}</h4><p>{row.text}</p></section>)}
+      {id==='acute-coronary-syndrome'&&availability.length>0&&<section data-national-availability className="mt-3 space-y-2">
+        <h4 className="font-semibold">Disponibilidad por país · lectura única</h4>
+        {(['fibrinolysis','cangrelor'] as const).map(group=><section key={group}>
+          <h5>{group==='fibrinolysis'?'Fibrinólisis':'Cangrelor'}</h5>
+          <ul>{availability.filter(row=>row.group===group).map(row=><li key={row.text} data-availability-country={row.country}>{row.text}</li>)}</ul>
+        </section>)}
+      </section>}
     </details>
     <nav className="no-print flex flex-wrap gap-3" aria-label="Herramientas existentes · sin selección">
       <Link className="underline" to="/guides/arrhythmias-cardiac-arrest">Circuitos de reanimación existentes</Link>
