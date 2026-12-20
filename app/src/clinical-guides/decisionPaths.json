@@ -2832,29 +2832,5 @@
     "checked": "2026-11-20",
     "days": 30,
     "pending": 0
-  },
-  "adult-cardiac-arrest": {
-    "es": [
-      "¿El ritmo es desfibrilable (FV o TV sin pulso)?",
-      "Desfibrilar y reanudar inmediatamente RCP; continuar la secuencia por ritmo y tratar causas reversibles.",
-      "Continuar RCP no desfibrilable con adrenalina/epinefrina lo antes posible según ámbito y tratar causas reversibles."
-    ],
-    "pt": [
-      "Tradução clínica pendente: consulte voluntariamente o original identificado.",
-      "Sem equivalência clínica verificada para esta projeção.",
-      "Sem proposta individual nem seleção automática."
-    ],
-    "scores": [],
-    "related": [
-      "adult-arrhythmias",
-      "acute-coronary-syndrome",
-      "obstetric-emergencies"
-    ],
-    "reference": "https://doi.org/10.1016/j.resuscitation.2025.110769",
-    "extra": null,
-    "access": "document",
-    "checked": "2026-12-19",
-    "days": 30,
-    "pending": 1
   }
 }

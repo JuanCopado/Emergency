@@ -10,7 +10,7 @@ import {translationCatalogReady} from '../clinical-guides/guideLanguage';
 import GuidePlans from './GuidePlans';
 import i18n from '../i18n';
 import titles from '../clinical-guides/titles.json';
-import paths from '../clinical-guides/decisionPaths.json';
+import paths from './guideReferencePaths';
 
 const clear={blocking:false,conflicts:[],needsReview:[]};
 // Explicit per key (audit m-4), never derived from the catalogue: the six earlier guides keep their drafts,

@@ -1,4 +1,4 @@
-// Canonical source: cardiovascular.md, lines 31–32 at base 480bda88.
+// Canonical source: cardiovascular.md, lines 31–32 at revision 99f8d3e9.
 export const fibrinolysisContraindications={
   europe:{
     source:'Europa · ESC 2023, suplemento tablas S10–S11',
@@ -10,7 +10,7 @@ export const fibrinolysisContraindications={
       'Sangrado gastrointestinal en el mes previo.',
       'Trastorno hemorrágico conocido, excluida menstruación.',
       'Disección aórtica.',
-      'Punción no compresible en las 24 horas previas, como biopsia hepática o punción lumbar.',
+      'Punción no compresible reciente, como biopsia hepática o punción lumbar; ventana exacta en el canon.',
     ],
     relative:[
       'Ataque isquémico transitorio en los 6 meses previos.',
@@ -30,7 +30,7 @@ export const fibrinolysisContraindications={
       'Cualquier hemorragia intracraneal previa.',
       'Lesión vascular cerebral estructural conocida, como malformación arteriovenosa.',
       'Neoplasia intracraneal maligna conocida, primaria o metastásica.',
-      'Ictus isquémico en los 3 meses previos, salvo ictus isquémico agudo en su ventana específica de 4,5 horas.',
+      'Ictus isquémico en los 3 meses previos, salvo ictus isquémico agudo en su ventana específica; consultar esa ventana en el canon.',
       'Sospecha de disección aórtica.',
       'Sangrado activo o diátesis hemorrágica, excluida menstruación.',
       'Trauma craneal cerrado o facial significativo en los 3 meses previos.',
@@ -43,7 +43,7 @@ export const fibrinolysisContraindications={
       'Ictus isquémico previo de más de 3 meses.',
       'Demencia.',
       'Patología intracraneal conocida no incluida entre las absolutas.',
-      'RCP traumática o prolongada más de 10 minutos.',
+      'RCP traumática o prolongada por encima del límite temporal del canon.',
       'Cirugía mayor en menos de 3 semanas.',
       'Sangrado interno reciente, entre 2 y 4 semanas.',
       'Punción vascular no compresible.',

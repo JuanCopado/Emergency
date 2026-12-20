@@ -1,12 +1,15 @@
 import {afterEach,describe,expect,it,vi} from 'vitest';
+import canonicalText from '../../../clinical/modules/cardiovascular.md?raw';
 import {act,cleanup,fireEvent,render,screen,waitFor,within} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import i18n,{LANGUAGES} from '../i18n';
 import {guideKeys,isGuideKey} from '../clinical-guides/guidePlanKeys';
-import paths from '../clinical-guides/decisionPaths.json';
+import paths from './guideReferencePaths';
+import evidenceLinks from '../clinical-guides/evidenceLinks.json';
 import {buildGuideCase,guideAlternatives,guideBranches,pendingScope} from './guideCase';
 import {guideChoices} from './guideInterventions';
 import {guideReference} from './guideReference';
+import {guideDeadline,guideExpired} from './guideValidity';
 import {planDocumentText} from './planDocument';
 import {cardiovascularText,type CardiovascularKey} from './cardiovascularGuides';
 import {fibrinolysisContraindications} from './cardiovascularContraindications';
@@ -21,15 +24,36 @@ const episode=(age='52',caseText='Episodio sintético cardiovascular'):EpisodePl
   caseText,values:{age},facts:{},conflicts:[],blocking:false,allergies:'',meds:'',reconciliation:{},needsReview:[],baselines:[],notices:[],
 });
 const yes=(checks:string[])=>Object.fromEntries(checks.map(c=>[c,'yes' as const]));
-// Superset of the 2C detector: mass, volumes, rates, activity and electrical energy.
-const DOSE_OR_ENERGY=/\b\d+(?:[.,]\d+)?\s*(?:mg|microgramos?|mcg|µg|μg|ug|ml|ui|u\s*\/\s*kg|julios?|j|l)\b/i;
-const RATE=/\b\d+(?:[.,]\d+)?\s*(?:mg|microgramos?|mcg|µg|μg|ug|ml|ui|u)(?:\s*\/\s*kg)?\s*(?:\/|por)\s*(?:h|hora|min|minuto)/i;
-const doseFree=(text:string)=>{expect(text).not.toMatch(DOSE_OR_ENERGY);expect(text).not.toMatch(RATE);};
+// Includes the full 2C unit family, pressures, temperature, activity, lengths
+// and numerical time intervals (even outside a regimen, to fail conservatively).
+const FIGURE_WITH_UNIT=/(?<![\p{L}\p{N}])\d+(?:[.,]\d+)?\s*(?:%|°\s*c\b|grados?\s+(?:celsius\b|por\s+hora\b)|(?:mm\s*hg|kpa|mg|miligramos?|g|gramos?|microgramos?|mcg|µg|μg|ug|ml|mililitros?|l|litros?|mmol|meq|ui|u|unidades?|julios?|j|cm|h|horas?|min|minutos?)\b)/giu;
+// Sole owner-mandated numerical exception: the visible late-STEMI conflict
+// window (canonical line 24). No drug/rate/temperature/pressure is whitelisted.
+const LATE_STEMI_WINDOW='24 a 48 horas';
+const figures=(text:string)=>text.match(FIGURE_WITH_UNIT)??[];
+const doseFree=(text:string)=>expect(figures(text.replaceAll(LATE_STEMI_WINDOW,''))).toEqual([]);
+const canonicalLines=canonicalText.split(/\r?\n/);
+const expandLines=(locator:string)=>locator.split(',').flatMap(part=>{
+  const [start,end]=part.split('–').map(Number);
+  return Array.from({length:(end??start!)-start!+1},(_,i)=>start!+i);
+});
 const mount=(key:CardiovascularKey)=><MemoryRouter><GuidePlans requested={key} episode={clear}/></MemoryRouter>;
 
 afterEach(()=>{cleanup();vi.restoreAllMocks();document.body.classList.remove('print-plan-document');});
 
 describe('IMP-12 2D · registro, ramas y cifras prohibidas',()=>{
+  it('parada con flujo propio conserva referencia y caducidad en el mismo metadato',()=>{
+    const key='adult-cardiac-arrest';
+    const doc=guideReference(key);
+    expect(doc.decisions.map(d=>d.detail)).toEqual(paths[key].es.slice(1));
+    expect(doc.sources.some(s=>s.url===paths[key].reference)).toBe(true);
+    const deadline=Date.parse(paths[key].checked+'T00:00:00Z')+paths[key].days*86400000;
+    expect(guideDeadline(key)).toBe(deadline);
+    expect(doc.revision).toBe(paths[key].checked);
+    expect(guideExpired(key,deadline-1)).toBe(false);
+    expect(guideExpired(key,deadline)).toBe(true);
+    expect(guideReference(key,deadline).pending.join(' ')).toContain('vencida');
+  });
   it('registra ambas claves y ocho ramas propias por guía sin alias ni duplicados',()=>{
     expect(guideKeys.slice(-2)).toEqual(keys);
     const all=guideKeys.flatMap(key=>guideBranches(key).map(b=>b.id));
@@ -48,13 +72,31 @@ describe('IMP-12 2D · registro, ramas y cifras prohibidas',()=>{
       }
     }
   });
-  it.each(['2 mg','2 microgramos','2 mcg','2 ug','2 µg','2 μg','2 mL','2 mL/h','2 mg/h','2 mcg/kg/min','2 UI','2 U/kg','2 J','2 julios','2 L'])('el detector detecta el positivo sintético %s',text=>{
-    expect(DOSE_OR_ENERGY.test(text)||RATE.test(text)).toBe(true);
+  it.each([
+    '2 mg','2 microgramos','2 mcg','2 ug','2 µg','2 μg','2 mL','2 mL/h','2 mg/h','2 mcg/kg/min','2 UI','2 U/kg','2 J','2 julios','2 L',
+    '65 mmHg','65 mm Hg','94%','94 %','4,7 kPa','37.5 °C','0,5 °C/h','0,5 grados por hora','37 grados Celsius',
+    '25 g','25 g/L','50 mmol','7 mmol/L','5 cm','10 U','10 unidades','2 miligramos','2 mililitros','2 litros','2 mEq','2 mEq/L',
+    'repetir cada 5 minutos','perfusión durante 5 horas','2 min','36 h','2 mg por hora','0.25 mL/kg/min','1–2 mg',
+  ])('el detector detecta el positivo sintético %s',text=>{
+    expect(figures(text).length).toBeGreaterThan(0);
+    expect(figures(text.replaceAll(LATE_STEMI_WINDOW,'')).length).toBeGreaterThan(0);
+  });
+  it('la única excepción temporal se limita al aviso tardío del propietario',()=>{
+    expect(figures(LATE_STEMI_WINDOW)).toEqual(['48 horas']);
+    doseFree(LATE_STEMI_WINDOW);
+    const data=cardiovascularText['acute-coronary-syndrome'];
+    expect(data.warnings.filter(row=>(row.title+row.text).includes(LATE_STEMI_WINDOW)).map(row=>row.id)).toEqual(['acs-late-warning']);
+    expect(JSON.stringify(data.groups)).not.toContain(LATE_STEMI_WINDOW);
+    expect(JSON.stringify(cardiovascularText['adult-cardiac-arrest'])).not.toContain(LATE_STEMI_WINDOW);
+    for(const text of ['24 a 49 horas','24 a 48 mg','24 a 48 horas y 2 mg']){
+      expect(figures(text.replaceAll(LATE_STEMI_WINDOW,'')).length).toBeGreaterThan(0);
+    }
   });
   it.each(keys)('%s · cero cifras terapéuticas en datos, opciones, referencia y propuesta',key=>{
     doseFree(JSON.stringify(cardiovascularText[key]));
     doseFree(pendingScope[key]);
     doseFree(planDocumentText(guideReference(key)));
+    doseFree(JSON.stringify(evidenceLinks[key]));
     if(key==='acute-coronary-syndrome')doseFree(JSON.stringify(fibrinolysisContraindications));
     for(const b of guideBranches(key)){
       const plan=buildGuideCase(key,b.id,yes(b.checks),episode());
@@ -111,6 +153,42 @@ describe('IMP-12 2D · registro, ramas y cifras prohibidas',()=>{
       expect(guideBranches(key).flatMap(b=>guideChoices(b.id)).some(c=>c.id===row.id)).toBe(false);
     }
     expect(selectable).not.toMatch(/0\.24|12 U\/kg|Wellens.*sin dolor|negative stress/);
+  });
+  it.each(keys)('%s · el aviso cuenta los bloques pendientes reales sin renovar revisión',key=>{
+    const doc=guideReference(key);
+    expect(doc.pending).toContain(cardiovascularText[key].pending.length+' campos de evidencia pendientes en la guía.');
+    expect(doc.revision).toBe(paths[key].checked);
+  });
+  it('parada · pendientes exactamente conciliados con los límites del canon actual',()=>{
+    const pending=cardiovascularText['adult-cardiac-arrest'].pending;
+    expect(pending.map(row=>row.id)).toEqual([
+      'arrest-pending-grades','arrest-pending-pregnancy','arrest-pending-targets',
+      'arrest-pending-bls-uk','arrest-pending-naloxone-uk','arrest-pending-oxygen-europe',
+    ]);
+    const text=pending.map(row=>row.text).join(' ');
+    for(const term of ['máximo numérico de pausa para dos respiraciones','régimen específico de naloxona','fracción inspirada inicial de oxígeno'])expect(text).toContain(term);
+    expect(text).not.toMatch(/objetivos numéricos europeos posparada|protocolo EEG europeo separado/);
+    for(const line of [126,137,145,158,161,163,167,168,172,175])expect(canonicalLines[line-1]).toMatch(/not transcribed/);
+  });
+  it.each(keys)('%s · todos los localizadores existen en su sección o en el preámbulo compartido',key=>{
+    const start=canonicalLines.indexOf('## '+key);
+    const next=canonicalLines.findIndex((line,index)=>index>start&&line.startsWith('## '));
+    expect(start).toBeGreaterThan(0);
+    const data=cardiovascularText[key];
+    for(const row of [...data.groups.flatMap(group=>group.passages),...data.warnings,...data.pending,...data.regulatory]){
+      expect(row.lines).toMatch(/^\d+(?:–\d+)?(?:,\d+(?:–\d+)?)*$/);
+      for(const line of expandLines(row.lines)){
+        expect(line,row.id).toBeGreaterThan(0);
+        expect(canonicalLines[line-1]?.trim(),row.id+' · '+line).toBeTruthy();
+        expect((line>=3&&line<=6)||(line>start+1&&(next<0||line<=next)),row.id+' · '+line).toBe(true);
+      }
+    }
+  });
+  it('SCA · traslado, rescate y angiografía conservan sus grados estadounidenses propios',()=>{
+    const row=cardiovascularText['acute-coronary-syndrome'].groups.flatMap(g=>g.passages).find(r=>r.id==='acs-ppci-us')!;
+    expect(row.text).toContain('traslado inmediato a centro con angioplastia (COR 1/A)');
+    expect(row.text).toMatch(/Rescate.*?\(COR 1\/B-R\); angiografía.*?\(COR 1\/B-R\)/);
+    expect(canonicalLines[21]).toMatch(/transfer immediately.*?COR 1, LOE A.*?rescue PCI.*?COR 1, LOE B-R.*?routine angiography.*?COR 1, LOE B-R/);
   });
   it('no copia contenido específico entre las dos guías ni desde arritmias con pulso',()=>{
     const texts=Object.fromEntries([...keys,'adult-arrhythmias' as const].map(key=>[key,JSON.stringify(guideAlternatives(key))+JSON.stringify(guideBranches(key).flatMap(b=>guideChoices(b.id)))]));
@@ -173,6 +251,85 @@ describe('IMP-12 2D · referencia visible e impresión',()=>{
     expect(ref).toHaveTextContent('ILCOR CoSTR 2025');
     expect(within(ref).getByRole('link',{name:'Circuitos de reanimación existentes'})).toHaveAttribute('href','/guides/arrhythmias-cardiac-arrest');
     expect(within(ref).getByRole('link',{name:'Calculadora de medicación aguda existente'})).toHaveAttribute('href','/acute-medications');
+  });
+  it('parada · terminación ERC, RCUK y AHA visible, sin combinación ni intervalo numérico',async()=>{
+    await changeLanguage('es');render(mount('adult-cardiac-arrest'));
+    const ref=screen.getByTestId('reference-plan-document');
+    const us=ref.querySelector('[data-option-ref="arrest-tor-option"]')!;
+    const eu=ref.querySelector('[data-option-ref="arrest-tor-europe-option"]')!;
+    const uk=ref.querySelector('[data-option-ref="arrest-tor-uk-option"]')!;
+    for(const node of [us,eu,uk]){expect(node).toBeVisible();doseFree(node.textContent??'');}
+    expect(us).toHaveTextContent('AHA Part 9');expect(us).toHaveTextContent('TODOS los criterios');
+    // The shared source footer names the whole module; the clinical passage
+    // itself must remain the US rule without the European asystole conditions.
+    const usPassage=cardiovascularText['adult-cardiac-arrest'].groups.flatMap(g=>g.passages).find(row=>row.id==='arrest-tor')!;
+    expect(usPassage.text).not.toMatch(/ERC|RCUK|asistolia persistente/);
+    expect(us).not.toHaveTextContent('asistolia persistente');
+    expect(eu).toHaveTextContent('ERC 2025 Ethics');expect(eu).toHaveTextContent('sin causa reversible ni otro factor clínico en contra');
+    expect(eu).toHaveTextContent('no es regla temporal automática');
+    expect(uk).toHaveTextContent('RCUK 2025 Ethics');expect(uk).toHaveTextContent('asistolia persistente desde la confirmación');
+    expect(uk).toHaveTextContent('sin causa reversible ni factor clínico favorable a continuar');
+    expect(uk).toHaveTextContent('empieza desde la confirmación');
+    expect(canonicalLines[199]).toMatch(/ERC clinical condition.*?20 minutes/);
+    expect(canonicalLines[200]).toMatch(/RCUK clinical condition.*?since confirmation.*?at least 45 minutes/);
+    for(const id of ['arrest-tor-rules-europe-option','arrest-tor-rules-uk-option']){
+      const node=ref.querySelector('[data-option-ref="'+id+'"]')!;
+      expect(node).toBeVisible();expect(node).toHaveTextContent('validadas localmente');
+      expect(node).toHaveTextContent('no usar');expect(node).toHaveTextContent('intrahospitalaria');
+    }
+    const limits=ref.querySelector('[data-clinical-warning="arrest-tor-team-warning"]')!;
+    for(const term of ['equipo','valores y preferencias','ecografía cardiaca, gasometrías y reactividad pupilar','documentada y auditoría'])expect(limits).toHaveTextContent(term);
+    expect(limits.querySelector('input,select,button')).toBeNull();
+  });
+  it('parada · localizadores mostrados apuntan a los pasajes actuales, no a la base antigua',async()=>{
+    const expected:Record<string,[string,string]>={
+      'arrest-cor3':['127,131,138,145,165','Ventilation before an advanced airway'],
+      'arrest-rosc-cor3':['183,185,187','Post-ROSC coronary pathway'],
+      'arrest-cold-fluid-warning':['186','Post-ROSC temperature, Europe'],
+      'arrest-seizure-prophylaxis-warning':['187–188','Post-ROSC EEG and seizures'],
+      'arrest-tor-team-warning':['202','TOR decision and common limits'],
+      'arrest-etco2-warning':['202–206','TOR decision and common limits'],
+      'arrest-pending-grades':['115,145,158,163','Scope, sources and evidence limits'],
+      'arrest-pending-pregnancy':['167–168,172','Pregnancy branch'],
+      'arrest-pending-targets':['115,137,207','Scope, sources and evidence limits'],
+      'arrest-pending-bls-uk':['126','BLS compression and ventilation, United Kingdom'],
+      'arrest-pending-naloxone-uk':['161','Opioid-associated established arrest'],
+      'arrest-pending-oxygen-europe':['175,207','Post-ROSC oxygenation, Europe'],
+    };
+    await changeLanguage('es');render(mount('adult-cardiac-arrest'));
+    const ref=screen.getByTestId('reference-plan-document');
+    const blocks=ref.querySelectorAll('[data-clinical-warning],[data-pending-point]');
+    expect(blocks).toHaveLength(Object.keys(expected).length);
+    for(const block of blocks){
+      const id=(block.getAttribute('data-clinical-warning')??block.getAttribute('data-pending-point'))!;
+      const [locator,heading]=expected[id]!;
+      const printed=block.lastElementChild?.textContent??'';
+      expect(printed).toContain('cardiovascular.md · líneas '+locator);
+      const actual=printed.match(/líneas ([\d–,]+)/)![1]!;
+      for(const line of expandLines(actual))expect(canonicalLines[line-1]?.trim(),id+' · '+line).toBeTruthy();
+      expect(canonicalLines[expandLines(actual)[0]!-1]).toContain(heading);
+    }
+  });
+  it('parada · añadidos ERC/RCUK y correcciones presentes con fuentes del canon',async()=>{
+    await changeLanguage('es');render(mount('adult-cardiac-arrest'));
+    const ref=screen.getByTestId('reference-plan-document');
+    for(const id of ['arrest-bls-europe','arrest-bls-uk','arrest-hyperkalemia-europe','arrest-hyperkalemia-uk','arrest-pe-europe','arrest-pe-uk','arrest-hypothermia-europe','arrest-hypothermia-transport-europe','arrest-hypothermia-uk','arrest-last-europe','arrest-last-uk','arrest-pregnancy-europe','arrest-pregnancy-uk','arrest-rosc-europe','arrest-rosc-uk','arrest-diagnosis-europe','arrest-diagnosis-uk','arrest-temperature-europe','arrest-temperature-uk','arrest-seizures-europe','arrest-seizures-uk','arrest-prognosis-europe','arrest-prognosis-favourable-europe','arrest-prognosis-uk']){
+      expect(ref.querySelector('[data-option-ref="'+id+'-option"]'),id).toBeVisible();
+    }
+    const cold=ref.querySelector('[data-clinical-warning="arrest-cold-fluid-warning"]')!;
+    expect(cold).toBeVisible();expect(cold).toHaveTextContent('recomendación fuerte, certeza moderada');
+    expect(cold.querySelector('input,select,button')).toBeNull();
+    const sourceText=JSON.stringify(guideReference('adult-cardiac-arrest').sources);
+    for(const code of ['111313','111314','111315']){
+      expect(ref).toHaveTextContent('10.1016/j.resuscitation.2026.'+code);
+      expect(sourceText).toContain('10.1016/j.resuscitation.2026.'+code);
+    }
+    for(const [,url] of evidenceLinks['adult-cardiac-arrest']){
+      // New links are literal canonical PDFs or DOI identifiers. The inherited
+      // RCUK society-site links are documented by name/domain in the canon.
+      if(!url!.includes('/professional-library/'))expect(canonicalText.includes(url!.replace('https://doi.org/','')),url).toBe(true);
+      expect(sourceText).toContain(url!);
+    }
   });
   it.each(keys)('%s · A4 conserva ramas, fuentes, advertencias y estado sin episodio',async key=>{
     await changeLanguage('es');const print=vi.spyOn(window,'print').mockImplementation(()=>{});render(mount(key));

@@ -1,7 +1,7 @@
-import {cardiovascularProfiles,isCardiovascularGuide} from './cardiovascularGuides';
+import {cardiovascularProfiles,cardiovascularText,isCardiovascularGuide} from './cardiovascularGuides';
 import {guideExpired} from './guideValidity';
 import type {GuideKey} from '../clinical-guides/guidePlanKeys';
-import paths from '../clinical-guides/decisionPaths.json';
+import paths from './guideReferencePaths';
 import titles from '../clinical-guides/titles.json';
 import links from '../clinical-guides/evidenceLinks.json';
 import {composeReference,type PlanSnapshot,type Sources} from './planDocument';
@@ -130,8 +130,11 @@ export function guideReference(key:GuideKey,now=Date.now()){
   const doc=composeReference({family:'guide',key,title,revision:path.checked,
     scope:(key==='adult-arrhythmias'||key==='adrenal-crisis'||isCardiovascularGuide(key)?'Adultos (incluye consideraciones específicas en gestación). ':'Adultos no gestantes. ')+'Simulación sin paciente. Ambas ramas son alternativas sin seleccionar.',sources},vs);
   doc.gaps=['Se muestran opciones generales sin dosis calculadas. Revisar la guía y las fuentes de cada intervención. La ficha de referencia no permite prescribir.'];
+  // The new projection has its own explicit gaps; old fallback-path counts do
+  // not certify it. Keep bibliography dates unchanged by this editorial repair.
+  const pending=isCardiovascularGuide(key)?cardiovascularText[key].pending.length:path.pending;
   doc.pending=['Comprobar datos críticos y exclusiones antes de individualizar. Sin transferencia a la nota ni prescripción.',
-    ...(path.pending?[String(path.pending)+' campos de evidencia pendientes en la guía.']:[]),
+    ...(pending?[String(pending)+' campos de evidencia pendientes en la guía.']:[]),
     ...(expired?['Revisión bibliográfica vencida. Consultar las fuentes antes de continuar.']:[])];
   return doc;
 }
