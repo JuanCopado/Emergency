@@ -32,7 +32,7 @@
       "path": "clinical/modules/cardiovascular.md",
       "source_class": "project_clinical_synthesis",
       "version": "git:630c08219ed74953b650e0bd023214f01ca8d5cc",
-      "sha256": "4c0268fb17a23211b113e15d79095e0213a661ab20696ddc800cebf865f006e5",
+      "sha256": "2baf854a8f4409ea0805df49d43498b7df1315827762ba33b70cd89b80a2c191",
       "copy_state": "current",
       "valid_through": "2026-12-04",
       "spans": [
@@ -45,9 +45,9 @@
           "stance": "not-exclusion"
         },
         {
-          "start": 10,
+          "start": 11,
           "end": 11,
-          "sha256": "e27cf5fa558cd368ce0271a5b713e6718e6ab0afb1c03d2d8ee797fdd811fb61",
+          "sha256": "e07d4e54d7040a2a6503686086d0a6684f74dab9b041ff864c99d340097ef858",
           "topic": "acs-assessment",
           "claim_key": "initial-assessment",
           "stance": "serial-assessment"

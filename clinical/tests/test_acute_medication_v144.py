@@ -179,7 +179,12 @@ class HumanReportC22v4(unittest.TestCase):
         self.assertIn(REPORT_RUNNING_HEADER, self.docx_header)
 
     def test_pdf_and_docx_carry_every_report_line(self):
-        pdf = ''.join(''.join(self.pdf_pages).split())
+        # A paragraph may cross a page break: drop each page's running header and page number first.
+        import re
+        from acute_medication_api import REPORT_RUNNING_HEADER
+        bodies = [re.sub(r'^\s*\d+\s*', '', p[len(REPORT_RUNNING_HEADER):]) if p.startswith(REPORT_RUNNING_HEADER) else p
+                  for p in self.pdf_pages]
+        pdf = ''.join(''.join(bodies).split())
         for line in self.lines:
             for piece in line.split('\n'):
                 if piece.strip():
