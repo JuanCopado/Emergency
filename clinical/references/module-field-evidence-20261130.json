@@ -5,14 +5,14 @@
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
   "modules": 132,
-  "with_dose_statements": 83,
-  "dose_statements": 478,
-  "cited": 120,
+  "with_dose_statements": 85,
+  "dose_statements": 522,
+  "cited": 164,
   "pending_fields": 358,
   "by_support": {
-   "all_cited_in_bullet": 4,
+   "all_cited_in_bullet": 6,
    "module_primary_source_only": 79,
-   "no_dose_statements": 48,
+   "no_dose_statements": 46,
    "no_module_text": 1
   }
  },
@@ -1672,21 +1672,21 @@
    "module_id": "critical-valvular-disease",
    "registry_primary_source": "ESC/EACTS valvular heart disease2025",
    "registry_status": "green",
-   "bullets": 9,
-   "dose_statements": 0,
-   "cited": 0,
+   "bullets": 26,
+   "dose_statements": 8,
+   "cited": 8,
    "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "field_support": "all_cited_in_bullet"
   },
   {
    "module_id": "infective-endocarditis",
    "registry_primary_source": "ESC Guidelines for the management of endocarditis",
    "registry_status": "green",
-   "bullets": 5,
-   "dose_statements": 0,
-   "cited": 0,
+   "bullets": 51,
+   "dose_statements": 36,
+   "cited": 36,
    "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "field_support": "all_cited_in_bullet"
   },
   {
    "module_id": "dvt",
