@@ -77,7 +77,7 @@ export const cardiovascularText:Record<CardiovascularKey,{
       p('acs-pending-ufh','Perfusión de heparina impresa sin unidad temporal','ESC, suplemento S10: la perfusión de heparina asociada a fibrinólisis está impresa sin unidad temporal en una expresión. No completar la unidad ni reconstruir una pauta.','43'),
       p('acs-pending-outpatient','Contenido no transcrito','Pendientes de fuente: vías ambulatorias estadounidenses completas de duración/desescalada de doble antiagregación; prevención secundaria y rehabilitación cardiaca; farmacología gestacional ESC ampliada; criterios NICE NG185 §1.1.9 para shock de presentación tardía. La reanudación P2Y12 tras cirugía está descrita en una nota de tabla sin graduación propia y no se presenta como recomendación en esta guía.','36,62,65,70'),
     ],
-    regulatory:[p('acs-product','Producto y preparación','El canon no establece preparaciones o diluciones no verificadas. Consultar regímenes, ajustes, discrepancias internas y correcciones oficiales en el módulo canónico; verificar el producto y el contexto antes de cualquier preparación. La disponibilidad nacional no se decide en esta entrega.','10,26,34,37,43–48')],
+    regulatory:[p('acs-product','Producto y preparación','El canon no establece preparaciones o diluciones no verificadas. Consultar regímenes, ajustes, discrepancias internas y correcciones oficiales en el módulo canónico; verificar el producto y el contexto antes de cualquier preparación.','10,26,34,37,43–48')],
   },
   'adult-cardiac-arrest':{
     initial:'Reconocer inconsciencia con respiración ausente o anormal, activar reanimación, iniciar RCP de calidad y conectar desfibrilador. No retrasar compresiones por monitor, acceso vascular o vía aérea.',

@@ -16,6 +16,7 @@ import {fibrinolysisContraindications} from './cardiovascularContraindications';
 import {guideLabels} from './guideLabels';
 import GuidePlans from './GuidePlans';
 import type {EpisodePlanFacts} from './episodePlanFacts';
+import {contextStorageKey,defaultContext} from '../context/reference-context';
 
 const keys:CardiovascularKey[]=['acute-coronary-syndrome','adult-cardiac-arrest'];
 const clear={blocking:false,conflicts:[],needsReview:[]};
@@ -39,7 +40,87 @@ const expandLines=(locator:string)=>locator.split(',').flatMap(part=>{
 });
 const mount=(key:CardiovascularKey)=><MemoryRouter><GuidePlans requested={key} episode={clear}/></MemoryRouter>;
 
-afterEach(()=>{cleanup();vi.restoreAllMocks();document.body.classList.remove('print-plan-document');});
+afterEach(()=>{cleanup();vi.restoreAllMocks();localStorage.removeItem(contextStorageKey);document.body.classList.remove('print-plan-document');});
+
+const availabilityLines=[
+  'Reteplasa · España · autorización revocada el 21/10/2024, no comercializada · CIMA · consultado el 20/12/2026 · lectura única',
+  'Reteplasa · Portugal · revocada el 26/01/2024, no comercializada · Infomed · consultado el 20/12/2026 · lectura única',
+  'Estreptoquinasa · España · sin presentación sistémica comercializada localizada · CIMA · consultado el 20/12/2026 · lectura única',
+  'Estreptoquinasa · Portugal · Streptase revocada el 16/06/2014, no comercializada · Infomed · consultado el 20/12/2026 · lectura única',
+  'Cangrelor · España · comercializado · CIMA · consultado el 20/12/2026 · lectura única',
+  'Cangrelor · Portugal · autorizado, no comercializado · Infomed · consultado el 20/12/2026 · lectura única',
+];
+const checkAvailability=(root:Element,expected:string[]=[])=>{
+  const block=root.querySelector<HTMLDetailsElement>('details[data-regulatory-block="acute-coronary-syndrome"]')!;
+  expect(block.open).toBe(false);expect(block).not.toHaveAttribute('open');
+  expect(Array.from(block.querySelectorAll('[data-availability-country]'),row=>row.textContent)).toEqual(expected);
+  if(!expected.length)expect(block.querySelector('[data-national-availability]')).toBeNull();
+  const outside=root.cloneNode(true) as Element;
+  outside.querySelector('[data-regulatory-block]')!.remove();
+  for(const line of availabilityLines)expect(outside.textContent).not.toContain(line);
+  doseFree(root.textContent??'');
+};
+
+describe('IMP-12 2D · disponibilidad nacional de lectura única',()=>{
+  it('sin perfil nacional no muestra ninguna línea de disponibilidad, tampoco al abrir el bloque',async()=>{
+    await changeLanguage('es');render(mount('acute-coronary-syndrome'));
+    const ref=screen.getByTestId('reference-plan-document');
+    checkAvailability(ref);
+    const block=ref.querySelector<HTMLDetailsElement>('[data-regulatory-block]')!;
+    fireEvent.click(block.querySelector('summary')!);
+    expect(block.querySelector('[data-national-availability],[data-availability-country]')).toBeNull();
+    for(const line of availabilityLines)expect(ref.textContent).not.toContain(line);
+    expect(block.querySelector('button,input,select,textarea')).toBeNull();
+  });
+  it('con perfil ES contiene solo sus tres líneas exactas, ocultas hasta abrir el bloque',async()=>{
+    localStorage.setItem(contextStorageKey,JSON.stringify({...defaultContext,mode:'declared',countryCode:'ES'}));
+    await changeLanguage('es');render(mount('acute-coronary-syndrome'));
+    const ref=screen.getByTestId('reference-plan-document');
+    const own=availabilityLines.filter(line=>line.includes(' · España · '));
+    expect(own).toHaveLength(3);checkAvailability(ref,own);
+    const block=ref.querySelector<HTMLDetailsElement>('[data-regulatory-block]')!;
+    for(const line of own)expect(within(block).getByText(line)).not.toBeVisible();
+    fireEvent.click(block.querySelector('summary')!);
+    for(const line of own)expect(within(block).getByText(line)).toBeVisible();
+    expect(block.querySelector('button,input,select,textarea')).toBeNull();
+  });
+  it.each([null,'ES','PT','JP'])('perfil %s usa el contexto existente y conserva las opciones internacionales',async countryCode=>{
+    if(countryCode)localStorage.setItem(contextStorageKey,JSON.stringify({...defaultContext,mode:'declared',countryCode}));
+    await changeLanguage('es');render(mount('acute-coronary-syndrome'));
+    const ref=screen.getByTestId('reference-plan-document');
+    const expected=countryCode?availabilityLines.filter(line=>line.includes(countryCode==='ES'?' · España · ':countryCode==='PT'?' · Portugal · ':' · Japón · ')):[];
+    expect(Array.from(ref.querySelectorAll('[data-availability-country]'),row=>row.textContent)).toEqual(expected);
+    const lytic=ref.querySelector('[data-option-ref="acs-lytic-agents-option"]')!;
+    const antiplatelet=ref.querySelector('[data-option-ref="acs-p2y12-safety-option"]')!;
+    expect(lytic).toBeVisible();expect(lytic).toHaveTextContent(/reteplasa/i);expect(lytic).toHaveTextContent(/estreptoquinasa/i);
+    expect(antiplatelet).toBeVisible();expect(antiplatelet).toHaveTextContent('Cangrelor');
+    for(const option of [lytic,antiplatelet]){
+      expect(option).toHaveTextContent('referencia sin seleccionar');
+      for(const line of availabilityLines)expect(option).not.toHaveTextContent(line);
+    }
+    doseFree(ref.textContent??'');
+  });
+  it('cambiar de perfil cierra el bloque y no arrastra el país anterior ni otra guía',async()=>{
+    await changeLanguage('es');const {rerender}=render(mount('acute-coronary-syndrome'));
+    const block=()=>screen.getByTestId('reference-plan-document').querySelector<HTMLDetailsElement>('[data-regulatory-block]')!;
+    fireEvent.click(block().querySelector('summary')!);expect(block().open).toBe(true);
+    for(const countryCode of ['PT','ES']){
+      localStorage.setItem(contextStorageKey,JSON.stringify({...defaultContext,mode:'declared',countryCode}));
+      rerender(mount('acute-coronary-syndrome'));
+      expect(block().open).toBe(false);
+      expect(Array.from(block().querySelectorAll('[data-availability-country]'),row=>row.getAttribute('data-availability-country'))).toEqual([countryCode,countryCode,countryCode]);
+    }
+    cleanup();render(mount('adult-cardiac-arrest'));
+    expect(document.querySelector('[data-national-availability]')).toBeNull();
+  });
+  it('fechas dd/mm/aaaa no requieren excepción y no ocultan cifras terapéuticas adyacentes',()=>{
+    for(const date of ['21/10/2024','26/01/2024','16/06/2014','20/12/2026']){
+      expect(figures(date)).toEqual([]);
+      for(const dose of ['2 mg','2 U','5 minutos'])expect(figures(date+' · '+dose)).toEqual([dose]);
+    }
+    for(const line of availabilityLines)expect(figures(line)).toEqual([]);
+  });
+});
 
 describe('IMP-12 2D · registro, ramas y cifras prohibidas',()=>{
   it('parada con flujo propio conserva referencia y caducidad en el mismo metadato',()=>{
@@ -389,12 +470,14 @@ describe('IMP-12 2D · idiomas activos y cambios de episodio',()=>{
       // The explicitly opened Spanish draft is the only printable new reference.
       const ref=screen.getByTestId('reference-plan-document');
       expect(ref).toBeVisible();
+      if(key==='acute-coronary-syndrome')checkAvailability(ref);
       fireEvent.click(within(ref).getByRole('button',{name:guideLabels(code).printAction}));
       await waitFor(()=>expect(print).toHaveBeenCalledTimes(key===keys[0]?1:2));
       const printed=document.querySelector('[data-print-document]')!;
       expect(printed).toHaveTextContent('TRADUCCIÓN CLÍNICA PENDIENTE');
       expect(printed).toHaveTextContent('runtime_allowed=false');
       expect(printed).not.toHaveTextContent('Episodio sintético');
+      if(key==='acute-coronary-syndrome')checkAvailability(printed);
       doseFree(printed.textContent??'');
       if(code!=='es'){
         await changeLanguage('es');await changeLanguage(code);
