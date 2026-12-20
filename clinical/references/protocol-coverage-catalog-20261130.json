@@ -482,15 +482,12 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [
-     "heart"
-    ],
+    "scales": [],
     "formulas": [
      "map"
     ]
    },
    "reachable_by_fast": [
-    "heart",
     "map"
    ],
    "reachable_by_tests": [],

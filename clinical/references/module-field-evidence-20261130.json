@@ -229,7 +229,7 @@
    "module_id": "adult-cardiac-arrest",
    "registry_primary_source": "ERC/RCUK adult advanced life support",
    "registry_status": "green",
-   "bullets": 47,
+   "bullets": 48,
    "dose_statements": 12,
    "cited": 7,
    "pending_evidence_fields": [
