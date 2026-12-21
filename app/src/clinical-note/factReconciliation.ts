@@ -1,4 +1,4 @@
-import {parseDecimal} from '../lib/format';
+import {parseDecimal,parseMatchedDecimal} from '../lib/format';
 /**
  * HC-PLAN-01 (issue #208/#207): reconciliation of critical facts written in free text before any dependent calculation.
  *
@@ -88,13 +88,13 @@ const SHARED_PREVIOUS = /(?<![\d.,/])(\d{1,4}(?:[.,]\d+)?)(?:\s*(?:-|–|→|->|
 
 type Pattern = { field: ReconField; re: RegExp; context?: RegExp; unit: string | null; value: (match: RegExpMatchArray) => string };
 const PATTERNS: Pattern[] = [
-  { field: 'weight', re: /(?<![a-z\d.,])(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:kg|kgs|quilos?|kilos?)\b/g, unit: 'kg', value: m => num(m[1] ?? '') },
-  { field: 'age', re: /(?<![a-z\d.,])(\d{1,3})\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/g, context: /\b(?:edad|idade|age|paciente|doente|varon|hombre|mujer|homem|mulher|male|female|anos de edad)\b/, unit: 'years', value: m => num(m[1] ?? '') },
-  { field: 'bp', re: /(?<![a-z\d.,])(\d{2,3})\s*\/\s*(\d{2,3})(?:\s*mm\s*hg)?/g, context: /\b(?:pa|ta|tension|presion|pressao|bp|mm\s*hg)\b/, unit: 'mmHg', value: m => `${m[1]}/${m[2]}` },
-  { field: 'glucose', re: /(?<![a-z\d.,])(\d{1,4}(?:[.,]\d+)?)\s*(mg\s*\/\s*dl|mmol\s*\/\s*l)\b/g, context: /\b(?:glucemia|glicemia|glucosa|glicose|glucose|glu|bmtest|dextro)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '')}` },
-  { field: 'crcl', re: /(?<![a-z\d.,])(\d{1,3}(?:[.,]\d+)?)\s*ml\s*\/\s*min\b(?!\s*(?:\/|por)\s*1)/g, context: /\b(?:clcr|crcl|aclaramiento|depuracao|clearance)\b/, unit: 'mL/min', value: m => num(m[1] ?? '') },
-  { field: 'creatinine', re: /(?<![a-z\d.,])(\d{1,2}(?:[.,]\d+)?)\s*(mg\s*\/\s*dl|[µu]mol\s*\/\s*l)\b/g, context: /\b(?:creatinina|creatinine|cr)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '').replace('µ', 'u')}` },
-  { field: 'onsetMinutes', re: /(?<![a-z\d.,])(\d{1,4})\s*min(?:utos?)?\b/g, context: /\b(?:ultima vez|last known well|inicio|comienzo|onset)\b/, unit: 'min', value: m => num(m[1] ?? '') },
+  { field: 'weight', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:kg|kgs|quilos?|kilos?)\b/g, unit: 'kg', value: m => num(m[1] ?? '') },
+  { field: 'age', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/g, context: /\b(?:edad|idade|age|paciente|doente|varon|hombre|mujer|homem|mulher|male|female|anos de edad)\b/, unit: 'years', value: m => num(m[1] ?? '') },
+  { field: 'bp', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*\/\s*([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))(?:\s*mm\s*hg)?/g, context: /\b(?:pa|ta|tension|presion|pressao|bp|mm\s*hg)\b/, unit: 'mmHg', value: m => `${m[1]}/${m[2]}` },
+  { field: 'glucose', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(mg\s*\/\s*dl|mmol\s*\/\s*l)\b/g, context: /\b(?:glucemia|glicemia|glucosa|glicose|glucose|glu|bmtest|dextro)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '')}` },
+  { field: 'crcl', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*ml\s*\/\s*min\b(?!\s*(?:\/|por)\s*1)/g, context: /\b(?:clcr|crcl|aclaramiento|depuracao|clearance)\b/, unit: 'mL/min', value: m => num(m[1] ?? '') },
+  { field: 'creatinine', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(mg\s*\/\s*dl|[µu]mol\s*\/\s*l)\b/g, context: /\b(?:creatinina|creatinine|cr)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '').replace('µ', 'u')}` },
+  { field: 'onsetMinutes', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*min(?:utos?)?\b/g, context: /\b(?:ultima vez|last known well|inicio|comienzo|onset)\b/, unit: 'min', value: m => num(m[1] ?? '') },
 ];
 const MENTIONS: [ReconField, RegExp][] = [
   ['allergy', /\b(?:alergi\w*|alerg\w*|allerg\w*)\b/],
@@ -164,6 +164,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       if (!groupNamed && !named(at)) continue;
       const before = folded.slice(Math.max(0, at - 24), at);
       const malformedSign=/[+\u2212\uff0b\uff0d-]$/.test(before) && !/\d-$/.test(before);
+      const numeric=/\d-$/.test(before)?parseDecimal(match[1]??''):parseMatchedDecimal(folded,match);
       const insideNegatedParen = /\(\s*(?:no|nao|not)\b[^)]*$/.test(folded.slice(0, at));
       const corrected = correction && correctionAt(at);
       if (pattern.field === 'weight' && !corrected && (NOT_CURRENT_WEIGHT.test(folded) || NEGATED_LINE.test(folded))) continue;
@@ -175,7 +176,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       // written after the last value, so labels and choices never show a bare «28».
       const literal = source.text.slice(at, at + match[0].length).trim();
       out.push({ ...base, field: pattern.field, value: pattern.value(match), unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
-        ...(malformedSign||parseDecimal(match[1]??'')===null||pattern.field==='bp'&&parseDecimal(match[2]??'')===null?{numericInvalid:true as const}:{}),
+        ...(malformedSign||numeric===null||pattern.field==='bp'&&(parseMatchedDecimal(folded,match,2)===null||!Number.isInteger(parseDecimal(match[1]??''))||!Number.isInteger(parseDecimal(match[2]??'')))?{numericInvalid:true as const}:{}),
         written: match === found ? literal : `${literal} ${sharedUnit}`.trim() });
       }
     }

@@ -53,7 +53,7 @@ it.each(['80,5','80.5','80e3','80E-3'])('never truncates a blood-pressure compon
   expect(out.values.systolic_bp_mmHg).toBeUndefined();
   expect(out.values.diastolic_bp_mmHg).toBeUndefined();
 });
-it.each([['Peso 70 kg; peso 70,5 kg','weight'],['Peso 70 kg; peso −70 kg','weight'],['Peso 70 kg; peso -70 kg','weight'],['ClCr 80 mL/min; ClCr 8,5 mL/min','crcl']] as const)('invalid numeric observations cannot disappear: %s',(text,field)=>{
+it.each([['Peso 70 kg; peso 70,5 kg','weight'],['Peso 70 kg; peso 1.000 kg','weight'],['Peso 70 kg; peso 1e3 kg','weight'],['Peso 70 kg; peso NaN kg','weight'],['Peso 70 kg; peso Infinity kg','weight'],['Peso 70 kg; peso 1 000 kg','weight'],['Peso 70 kg; peso −70 kg','weight'],['Peso 70 kg; peso -70 kg','weight'],['ClCr 80 mL/min; ClCr 8,5 mL/min','crcl']] as const)('invalid numeric observations cannot disappear: %s',(text,field)=>{
   const state=reconcile([{id:'SYNTHETIC',docId:'synthetic',order:1,text}])[field];
   expect(state.calcAllowed).toBe(false);
   expect(state.value).toBeNull();
