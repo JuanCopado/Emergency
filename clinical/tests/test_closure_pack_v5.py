@@ -227,7 +227,8 @@ class CanonContrast(unittest.TestCase):
         for rule_id, item in self.CONTRAST["alerts"].items():
             self.assertEqual(item["status"], "label_evidence_only_not_canon_backed", rule_id)
         self.assertIn("benzalkonium", self.CONTRAST["alerts"]["ALR-SALBUTAMOL-BENZALKONIUM-HYPOKALEMIA"]["tokens_missing_in_canon"])
-        self.assertIn("levofloxacin", self.CONTRAST["alerts"]["ALR-LEVOFLOXACIN-TENDON-EPILEPSY-RENAL-MYOCLONUS"]["tokens_missing_in_canon"])
+        levofloxacin = self.CONTRAST["alerts"]["ALR-LEVOFLOXACIN-TENDON-EPILEPSY-RENAL-MYOCLONUS"]
+        self.assertEqual((levofloxacin["tokens_missing_in_canon"], levofloxacin["files_with_all_tokens"]), ([], []))  # IMP-12 2H names levofloxacin in the endocarditis section; the alert's content is still in no canon file
         ipratropium = self.CONTRAST["alerts"]["ALR-IPRATROPIUM-GLAUCOMA-AND-MONOTHERAPY"]
         self.assertEqual((ipratropium["tokens_missing_in_canon"], ipratropium["files_with_all_tokens"]), ([], []))  # the words exist, in unrelated modules
 
