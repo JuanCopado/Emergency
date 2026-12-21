@@ -1,3 +1,4 @@
+import { clinicalNumber, decimalBoundary, type ClinicalDecimal, type NumericEntry } from './clinicalNumber';
 import { parseFiniteDecimal } from './format';
 import { localRevisionHeaders } from './individualTransport';
 
@@ -19,11 +20,11 @@ async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promi
 }
 
 export const fetchScoreCatalog = (source: AnswerSource = 'score', signal?: AbortSignal) => post<ScoreCatalog>(`${prefix(source)}catalog`, {}, signal);
-export const calculateScore = (scoreId: string, revision: string, values: Record<string, string | number | boolean>, signal?: AbortSignal, source: AnswerSource = 'score') =>
+export const calculateScore = (scoreId: string, revision: string, values: Record<string, string | number | boolean | ClinicalDecimal>, signal?: AbortSignal, source: AnswerSource = 'score') =>
   post<ScoreCalculation>(`${prefix(source)}calculate`, { score_id: scoreId, revision, values }, signal);
 
 /** The same validation the full score screen applies; an invalid field is never sent to the engine. */
-export function scoreInputs(fields: ScoreField[], values: Record<string, string>): { inputs: Record<string, string | number | boolean>; missing: string[]; invalid: string[] } {
+export function scoreInputs(fields: ScoreField[], values: Record<string, string>, numericEntry?: (field:string,raw:string,unit:string)=>NumericEntry): { inputs: Record<string, string | number | boolean>; missing: string[]; invalid: string[] } {
   const inputs: Record<string, string | number | boolean> = {};
   const missing: string[] = [];
   const invalid: string[] = [];
@@ -37,7 +38,7 @@ export function scoreInputs(fields: ScoreField[], values: Record<string, string>
       continue;
     }
     const raw = entry;
-    const n = parseFiniteDecimal(raw, field.integer);
+    const n = numericEntry?clinicalNumber(numericEntry(field.key,raw,field.unit??''),{unit:field.unit??'',integer:field.integer,...(field.minimum!=null?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!=null?{maximum:decimalBoundary(field.maximum)}:{})}):parseFiniteDecimal(raw, field.integer);
     if (n === null || (field.integer && !Number.isInteger(n)) || (field.minimum != null && n < field.minimum) || (field.maximum != null && n > field.maximum) || (field.nonzero && n === 0)) { invalid.push(field.key); continue; }
     inputs[field.key] = n;
   }

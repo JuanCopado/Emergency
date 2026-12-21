@@ -1,0 +1,16 @@
+{
+  "es": ["Decimal", "Elige la cantidad", "Cancelar", "Valor no válido para este campo", "Traducción pendiente de revisión", "Parte fraccionaria"],
+  "en": ["Decimal", "Choose the quantity", "Cancel", "Invalid value for this field", "Translation pending review", "Fractional part"],
+  "pt": ["Decimal", "Escolha a quantidade", "Cancelar", "Valor inválido para este campo", "Tradução pendente de revisão", "Parte fracionária"],
+  "zh": ["小数", "选择数值", "取消", "此字段的数值无效", "翻译待审核", "小数部分"],
+  "fr": ["Décimale", "Choisissez la quantité", "Annuler", "Valeur non valide pour ce champ", "Traduction en attente de révision", "Partie décimale"],
+  "de": ["Dezimal", "Menge auswählen", "Abbrechen", "Ungültiger Wert für dieses Feld", "Übersetzung noch nicht geprüft", "Nachkommateil"],
+  "it": ["Decimale", "Scegli la quantità", "Annulla", "Valore non valido per questo campo", "Traduzione in attesa di revisione", "Parte decimale"],
+  "ru": ["Десятичная часть", "Выберите величину", "Отмена", "Недопустимое значение для этого поля", "Перевод ожидает проверки", "Дробная часть"],
+  "ja": ["小数", "数値を選択", "キャンセル", "この項目では無効な値です", "翻訳は確認待ちです", "小数部分"],
+  "ko": ["소수", "수량 선택", "취소", "이 필드에 유효하지 않은 값", "번역 검토 대기 중", "소수 부분"],
+  "hi": ["दशमलव", "मात्रा चुनें", "रद्द करें", "इस फ़ील्ड के लिए अमान्य मान", "अनुवाद की समीक्षा लंबित है", "भिन्नात्मक भाग"],
+  "tr": ["Ondalık", "Miktarı seçin", "İptal", "Bu alan için geçersiz değer", "Çeviri inceleme bekliyor", "Ondalık kısım"],
+  "id": ["Desimal", "Pilih jumlah", "Batal", "Nilai tidak valid untuk bidang ini", "Terjemahan menunggu peninjauan", "Bagian pecahan"],
+  "ar": ["عشري", "اختر الكمية", "إلغاء", "قيمة غير صالحة لهذا الحقل", "الترجمة بانتظار المراجعة", "الجزء الكسري"]
+}

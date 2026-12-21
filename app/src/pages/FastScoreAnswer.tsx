@@ -1,3 +1,6 @@
+import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
+import { decimalBoundary, numericText, type NumericEntry } from '../lib/clinicalNumber';
+import { useNumericEntries } from '../lib/useNumericEntries';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import copy from './fastScoreAnswer.locales.json';
@@ -26,6 +29,8 @@ const loadCatalog = (source: AnswerSource) => (catalogs[source] ??= fetchScoreCa
  */
 export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { scoreId: string; text: string; source?: AnswerSource }) {
   const { i18n } = useTranslation();
+  const inputContext=useMemo(()=>({text,id:crypto.randomUUID()}),[text]);
+  const {entry:numericEntry,remember:rememberNumeric} = useNumericEntries(`fast-score:${source}:${scoreId}:${inputContext.id}`);
   const copyLang = i18n.resolvedLanguage as keyof typeof COPY;
   const c = COPY[copyLang] ?? COPY.en;
   const prefix = useId();
@@ -47,7 +52,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
   }, [source]);
 
   const score = catalog?.scores.find(s => s.id === scoreId);
-  const checked = useMemo(() => (score ? scoreInputs(score.fields, values) : null), [score, values]);
+  const checked = useMemo(() => (score ? scoreInputs(score.fields, values,numericEntry) : null), [score, values,numericEntry]);
   const ready = checked !== null && checked.missing.length === 0 && checked.invalid.length === 0;
 
   useEffect(() => {
@@ -56,14 +61,14 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
     const controller = new AbortController();
     setBusy(true); setError('');
     const timer = window.setTimeout(() => {
-      calculateScore(score.id, catalog.revision, checked.inputs, controller.signal, source).then(response => {
+      calculateScore(score.id, catalog.revision, Object.fromEntries(Object.entries(checked.inputs).map(([key,value])=>{const field=score.fields.find(f=>f.key===key);const entry=numericEntry(key,values[key]??'',field?.unit??'');return [key,field?.type==='number'&&typeof entry==='object'?entry:value];})), controller.signal, source).then(response => {
         if (version !== serial.current) return;
         if (response.score_id !== score.id || response.revision !== catalog.revision) throw new Error('wrong result');
         setResult(response); setBusy(false);
       }).catch(e => { if (version === serial.current && !controller.signal.aborted) { setResult(null); setBusy(false); setError(e instanceof Error ? e.message : String(e)); } });
     }, 200);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [catalog, score, checked, ready, source]);
+  }, [catalog, score, checked, ready, source,numericEntry,values]);
 
   useEffect(() => { if (result) resultRef.current?.focus(); }, [result]);
   const [, bump] = useState(0);
@@ -86,7 +91,9 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
     if (score.id === 'glasgow-coma' && (copyLang === 'es' || copyLang === 'pt')) return scoreLabel(fallback, copyLang);
     return fallback;
   };
-  const edit = (key: string, value: string) => {
+  const edit = (key: string, entered: NumericEntry) => {
+    rememberNumeric(key,entered);
+    const value=numericText(entered);
     forgetCalculation(source, scoreId);
     setValues(current => ({ ...current, [key]: value }));
     setFromText(current => { const next = new Set(current); next.delete(key); return next; });
@@ -136,7 +143,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
                   })}
                 </select>
               ) : (
-                <input id={id} data-testid={`fast-score-field-${field.key}`} className="input w-full" inputMode="decimal" value={values[field.key] ?? ''} onChange={e => edit(field.key, e.target.value)} aria-invalid={checked.invalid.includes(field.key) || (blocked.has(field.key) && !values[field.key])} />
+                <ClinicalNumericInput id={id} data-testid={`fast-score-field-${field.key}`} className="input w-full" contract={{unit:field.unit??'',integer:field.integer,...(field.minimum!=null?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!=null?{maximum:decimalBoundary(field.maximum)}:{})}} scope={`fast-score:${source}:${scoreId}:${field.key}:${inputContext.id}`} value={numericEntry(field.key,values[field.key]??'',field.unit??'')} onChange={value=>edit(field.key,value)} aria-invalid={checked.invalid.includes(field.key) || (blocked.has(field.key) && !values[field.key])} />
               )}
               {field.key === 'temperature_c' && extraction.unitNotes.includes('temperature_c') && fromText.has('temperature_c') && <p className="text-xs text-warn">{c.unitAssumed}</p>}
             </div>

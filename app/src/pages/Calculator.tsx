@@ -1,3 +1,4 @@
+import { clinicalNumber, numericText, type NumericEntry } from '../lib/clinicalNumber';
 import UrgentPicker from './UrgentPicker';
 import {DobutamineReview} from '../components/EvidenceReview';
 import {IvReference} from '../components/IvReference';
@@ -11,7 +12,7 @@ import { Icon } from '../components/Icon';
 import { NumberField } from '../components/NumberField';
 import { defaultPreparation, drugs, getDrug } from '../data';
 import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation } from '../data/schema';
-import { formatCanonicalNumber, parseDecimal } from '../lib/format';
+import { formatCanonicalNumber } from '../lib/format';
 import { numericInputReason } from '../lib/inputReason';
 import { prepLabel } from '../lib/prepLabel';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -65,25 +66,25 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
 
   const initialPrep = drug.preparations.find((p) => p.id === params.get('prep'))?.id ?? defaultPreparation(drug).id;
   const [prepId, setPrepId] = useState<string>(initialPrep);
-  const [customAmount, setCustomAmount] = useState('');
+  const [customAmount, setCustomAmount] = useState<NumericEntry>('');
   const [customAmountUnit, setCustomAmountUnit] = useState<AmountUnit>(drug.doseUnit.startsWith('units') ? 'units' : 'mg');
-  const [customVolume, setCustomVolume] = useState('');
+  const [customVolume, setCustomVolume] = useState<NumericEntry>('');
   // Weight already written in the current episode pre-fills an empty field (never over a handed-over or typed weight);
   // it stays editable, is shown as taken from the episode, and typing drops that mark.
   const episodeWeight = useEpisodeWeight();
   const [weightFromEpisode, setWeightFromEpisode] = useState(() => !embedded && !params.get('weight') && episodeWeight !== null);
-  const [weight, setWeightValue] = useState(params.get('weight') ?? (!embedded && episodeWeight ? episodeWeight : ''));
-  const setWeight = (value: string) => { setWeightFromEpisode(false); setWeightValue(value); };
+  const [weight, setWeightValue] = useState<NumericEntry>(params.get('weight') ?? (!embedded && episodeWeight ? episodeWeight : ''));
+  const setWeight = (value: NumericEntry) => { setWeightFromEpisode(false); setWeightValue(value); };
   const [direction, setDirection] = useState<Direction>('forward');
-  const [dose, setDose] = useState(params.get('dose') ?? initialDose(drug));
+  const [dose, setDose] = useState<NumericEntry>(params.get('dose') ?? initialDose(drug));
   const [doseUnit, setDoseUnit] = useState<DoseUnit>(drug.doseUnit);
-  const [rate, setRate] = useState('');
-  const [bolusCheck, setBolusCheck] = useState('');
+  const [rate, setRate] = useState<NumericEntry>('');
+  const [bolusCheck, setBolusCheck] = useState<NumericEntry>('');
 
   const defaults = titrationDefaults(drug);
-  const [tFrom, setTFrom] = useState(String(defaults.from));
-  const [tTo, setTTo] = useState(String(defaults.to));
-  const [tStep, setTStep] = useState(String(defaults.step));
+  const [tFrom, setTFrom] = useState<NumericEntry>(String(defaults.from));
+  const [tTo, setTTo] = useState<NumericEntry>(String(defaults.to));
+  const [tStep, setTStep] = useState<NumericEntry>(String(defaults.step));
 
   // The URL keeps only the drug and the preparation; the weight and the dose typed for a patient stay in this screen's
   // state (a legacy link that still carries them is read once and rewritten without them).
@@ -115,8 +116,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   // Resolve concentration (standard or custom amount/volume)
   const concResult = useMemo((): { conc: Concentration | null; error: string | null } => {
     if (preparation) return { conc: preparation.concentration, error: null };
-    const a = parseDecimal(customAmount);
-    const v = parseDecimal(customVolume);
+    const a = clinicalNumber(customAmount, {unit:customAmountUnit});
+    const v = clinicalNumber(customVolume, {unit:'mL'});
     if (a === null || v === null) return { conc: null, error: null };
     try {
       return { conc: concentrationFromAmount(a, customAmountUnit, v), error: null };
@@ -130,16 +131,16 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const effectiveDoseUnit = unitOptions.includes(doseUnit) ? doseUnit : drug.doseUnit;
 
   const weightNum = parsePatientWeight(weight);
-  const reasonText = (v: string) => { const r = numericInputReason(v); return r ? ` ${t(`calc.errors.reason.${r}`)}` : ''; };
+  const reasonText = (v: NumericEntry) => { const r = numericInputReason(numericText(v)); return r ? ` ${t(`calc.errors.reason.${r}`)}` : ''; };
   const weightError = weight && weightNum === null ? `${t('calc.errors.weight')}${reasonText(weight)}` : null;
   const weightKg = weightNum !== null && !weightError ? weightNum : null;
   const needsWeight = isWeightBasedUnit(effectiveDoseUnit);
   let weightHint = needsWeight ? t('calc.weightRequired') : t('calc.weightNotNeeded');
   if (weightFromEpisode) weightHint = t('calc.weightFromEpisode');
 
-  const doseNum = parseDecimal(dose);
+  const doseNum = clinicalNumber(dose, {unit:effectiveDoseUnit});
   const doseError = dose && (doseNum === null || doseNum <= 0) ? `${t('calc.errors.dose')}${reasonText(dose)}` : null;
-  const rateNum = parseDecimal(rate);
+  const rateNum = clinicalNumber(rate, {unit:'mL/h'});
   const rateError = rate && (rateNum === null || rateNum <= 0) ? `${t('calc.errors.rate')}${reasonText(rate)}` : null;
 
   const forward = useMemo(() => {
@@ -239,9 +240,9 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   }
 
   const table = useMemo(() => {
-    const from = parseDecimal(tFrom);
-    const to = parseDecimal(tTo);
-    const step = parseDecimal(tStep);
+    const from = clinicalNumber(tFrom, {unit:drug.doseUnit});
+    const to = clinicalNumber(tTo, {unit:drug.doseUnit});
+    const step = clinicalNumber(tStep, {unit:drug.doseUnit});
     if (!conc || from === null || to === null || step === null) return [];
     try {
       return buildTitrationTable({ from, to, step, doseUnit: drug.doseUnit, concentration: conc, weightKg });
@@ -250,9 +251,9 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     }
   }, [tFrom, tTo, tStep, conc, drug.doseUnit, weightKg]);
 
-  const titrationRange = assessTitrationRange(drug, parseDecimal(tFrom), parseDecimal(tTo));
+  const titrationRange = assessTitrationRange(drug, clinicalNumber(tFrom, {unit:drug.doseUnit}), clinicalNumber(tTo, {unit:drug.doseUnit}));
   const titrationItems: Array<{ key: string; level: PlausLevel; text: string }> = [];
-  for (const [key, end, raw] of [['from', titrationRange.from, parseDecimal(tFrom)], ['to', titrationRange.to, parseDecimal(tTo)]] as const) {
+  for (const [key, end, raw] of [['from', titrationRange.from, clinicalNumber(tFrom, {unit:drug.doseUnit})], ['to', titrationRange.to, clinicalNumber(tTo, {unit:drug.doseUnit})]] as const) {
     const message = doseMessage(end);
     if (message && raw !== null) titrationItems.push({ key, level: message.level, text: `${t('calc.plaus.titrationEnd', { value: f.num(raw, 4), unit: f.unit(drug.doseUnit) })} ${message.text}` });
   }
@@ -273,7 +274,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
       return null;
     }
   }, [loading, weightKg, conc]);
-  const bolusDose = parseDecimal(bolusCheck);
+  const bolusDose = clinicalNumber(bolusCheck, {unit:drug.dosing.loading?.unit ?? drug.doseUnit});
   const bolusPlaus = loading ? assessBolus(drug, bolusDose, loading.unit) : ({ kind: 'no-reference' } as const);
   const bolusMessage = ((): { level: PlausLevel; text: string } | null => {
     if (bolusPlaus.kind === 'above' && bolusPlaus.level !== 'plain') {
@@ -394,7 +395,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             </div>
             {prepId === CUSTOM && (
               <div className="mt-3 grid grid-cols-2 gap-3 rounded-xl bg-surface-2 p-3">
-                <NumberField label={t('prep.amount')} value={customAmount} onChange={setCustomAmount} testId="custom-amount" />
+                <NumberField label={t('prep.amount')} contract={{unit:customAmountUnit}} scope={`calculator:customAmount`} value={customAmount} onChange={setCustomAmount} testId="custom-amount" />
                 <div>
                   <label htmlFor="custom-unit" className="label">
                     {t('calc.amountUnit')}
@@ -408,7 +409,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                   </select>
                 </div>
                 <div className="col-span-2">
-                  <NumberField label={t('prep.finalVolume')} value={customVolume} onChange={setCustomVolume} suffix="mL" error={concResult.error} testId="custom-volume" />
+                  <NumberField label={t('prep.finalVolume')} contract={{unit:'mL'}} scope={`calculator:customVolume`} value={customVolume} onChange={setCustomVolume} suffix="mL" error={concResult.error} testId="custom-volume" />
                 </div>
                 <p className="col-span-2 text-xs text-muted">
                   {conc ? (
@@ -425,7 +426,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
 
           <NumberField
             label={t('calc.weight')}
-            value={weight}
+            contract={{unit:'kg',minimum:'1',maximum:'180'}} scope={`calculator:weight`} value={weight}
             onChange={setWeight}
             suffix="kg"
             error={weightError}
@@ -451,12 +452,12 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
 
           {direction === 'forward' ? (
             <div className="grid grid-cols-[1fr_auto] items-end gap-2">
-              <NumberField label={t('calc.dose')} value={dose} onChange={setDose} error={doseError} testId="calc-dose" large />
+              <NumberField key="dose" label={t('calc.dose')} contract={{unit:effectiveDoseUnit}} scope={`calculator:dose`} value={dose} onChange={setDose} error={doseError} testId="calc-dose" large />
               <DoseUnitSelect options={unitOptions} value={effectiveDoseUnit} onChange={setDoseUnit} />
             </div>
           ) : (
             <div className="space-y-3">
-              <NumberField label={t('calc.rate')} value={rate} onChange={setRate} suffix="mL/h" error={rateError} testId="calc-rate" large />
+              <NumberField key="rate" label={t('calc.rate')} contract={{unit:'mL/h'}} scope={`calculator:rate`} value={rate} onChange={setRate} suffix="mL/h" error={rateError} testId="calc-rate" large />
               <DoseUnitSelect options={unitOptions} value={effectiveDoseUnit} onChange={setDoseUnit} label={t('calc.outputUnit')} />
             </div>
           )}
@@ -601,14 +602,14 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                       ? preparation.amount
                         ? `${f.num(preparation.amount.value)} ${f.unit(preparation.amount.unit)}`
                         : '—'
-                      : `${formatCanonicalNumber(parseDecimal(customAmount) ?? Number.NaN, f.locale)} ${f.unit(customAmountUnit)}`}
+                      : `${formatCanonicalNumber(clinicalNumber(customAmount, {unit:customAmountUnit}) ?? Number.NaN, f.locale)} ${f.unit(customAmountUnit)}`}
                   </dd>
                 </div>
                 
                 <div className="rounded-xl bg-surface-2 p-3">
                   <dt className="text-xs text-muted">{t('prep.finalVolume')}</dt>
                   <dd className="num font-bold">
-                    {preparation ? (preparation.finalVolumeMl ? `${f.num(preparation.finalVolumeMl)} mL` : '—') : `${formatCanonicalNumber(parseDecimal(customVolume) ?? Number.NaN, f.locale)} mL`}
+                    {preparation ? (preparation.finalVolumeMl ? `${f.num(preparation.finalVolumeMl)} mL` : '—') : `${formatCanonicalNumber(clinicalNumber(customVolume, {unit:'mL'}) ?? Number.NaN, f.locale)} mL`}
                   </dd>
                 </div>
                 <div className="rounded-xl bg-surface-2 p-3">
@@ -667,7 +668,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                 <p className="mt-3 text-sm text-muted">{t('calc.weightRequired')}</p>
               )}
               <div className="mt-3">
-                <NumberField label={t('bolus.check', { unit: f.unit(loading.unit) })} value={bolusCheck} onChange={setBolusCheck} hint={t('bolus.checkHint')} testId="bolus-check" />
+                <NumberField label={t('bolus.check', { unit: f.unit(loading.unit) })} contract={{unit:drug.dosing.loading?.unit ?? drug.doseUnit}} scope={`calculator:bolusCheck`} value={bolusCheck} onChange={setBolusCheck} hint={t('bolus.checkHint')} testId="bolus-check" />
                 {bolusMessage && (
                   <p role={bolusMessage.level === 'info' ? 'note' : 'alert'} data-level={bolusMessage.level} data-testid="bolus-plausibility"
                     className={bolusMessage.level === 'strong' ? 'mt-2 flex gap-2 rounded-lg border-2 border-warn bg-warn-bg p-3 text-sm font-bold text-warn' : bolusMessage.level === 'warn' ? 'mt-2 flex gap-2 rounded-lg bg-warn-bg p-3 text-sm font-semibold text-warn' : 'mt-2 text-sm text-muted'}>
@@ -687,9 +688,9 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             </h2>
             <p className="mt-1 text-xs text-muted">{t('titration.note')}</p>
             <div className="mt-3 grid grid-cols-3 gap-2">
-              <NumberField label={t('titration.from')} value={tFrom} onChange={setTFrom} />
-              <NumberField label={t('titration.to')} value={tTo} onChange={setTTo} />
-              <NumberField label={t('titration.step')} value={tStep} onChange={setTStep} />
+              <NumberField label={t('titration.from')} contract={{unit:drug.doseUnit}} scope={`calculator:tFrom`} value={tFrom} onChange={setTFrom} />
+              <NumberField label={t('titration.to')} contract={{unit:drug.doseUnit}} scope={`calculator:tTo`} value={tTo} onChange={setTTo} />
+              <NumberField label={t('titration.step')} contract={{unit:drug.doseUnit}} scope={`calculator:tStep`} value={tStep} onChange={setTStep} />
             </div>
             {titrationItems.map((it) => (
               <p key={it.key} role="alert" data-level={it.level} data-testid={`titration-plausibility-${it.key}`}

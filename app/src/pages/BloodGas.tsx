@@ -1,3 +1,5 @@
+import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
+import { clinicalNumber, optionIndex, type NumericEntry } from '../lib/clinicalNumber';
 import {parseDecimal} from '../lib/format';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
@@ -59,6 +61,8 @@ export default function BloodGas() {
   const [result,setResult] = useState<ReviewResult|null>(null);
   const [regions,setRegions] = useState<Region[]>([]);
   const [box,setBox] = useState<Box>([0,0,100,100]);
+  const [boxInputs,setBoxInputs]=useState<(NumericEntry|undefined)[]>([]);
+  const boxValid=boxInputs.every(value=>value===undefined||clinicalNumber(value,{unit:'px',minimum:'0',integer:true})!==null);
   const [focus,setFocus] = useState<number|null>(null);
   const [areaDirty,setAreaDirty] = useState(false);
   const revision = useRef(0);
@@ -108,6 +112,8 @@ export default function BloodGas() {
   }
   function invalidate(){ revision.current++; setResult(null); setError(''); setOne(false); setMedical(false); setArea(false); }
   function select(next:Document, idx:number){
+    if (!Number.isSafeInteger(idx) || idx < 0 || idx >= next.pages.length) {invalidate();setRows([]);setMetadata([]);return;}
+    setBoxInputs([]);
     invalidate(); setIndex(idx); setRows(next.pages[idx]!.fields.map(f=>({...f,review:'pending',visualReviewed:false,transcribed:false})));
     setMetadata(next.pages[idx]!.metadata.map(m=>({...m,review:'pending',reason:'',applies_to_sample:undefined})));
     setSample(''); setBox([...next.pages[idx]!.region]); setFocus(null); setAreaDirty(false);
@@ -161,7 +167,7 @@ export default function BloodGas() {
   }
   const fio2Edited=(f:Field,i:number)=>f.name==='FiO2' &&
     (f.number!==page!.fields[i]!.number || f.unit!==page!.fields[i]!.unit);
-  const ready=!!sample && !!page && !page.blocked && !areaDirty && regions.length===0 && rows.length>0 && one && medical && area &&
+  const ready=!!sample && !!page && !page.blocked && !areaDirty && boxValid && regions.length===0 && rows.length>0 && one && medical && area &&
     metadata.every((m,i)=>(m.value.trim() || m.kind==='sample_type' || m.review==='rejected') &&
       (m.review==='confirmed' || (m.review==='rejected' && m.reason.trim())) &&
       (m.scope!=='unassigned' || (typeof m.applies_to_sample==='boolean' && (m.applies_to_sample || m.reason.trim()))) &&
@@ -189,7 +195,7 @@ export default function BloodGas() {
     {error && <p role="alert" className="card border-red-500 p-3">{error}</p>}
     {doc && page && <fieldset disabled={busy} className="space-y-4">
       <label className="block">Página / muestra
-        <select className="input mt-1" aria-label="Página y muestra" value={index} onChange={e=>select(doc,Number(e.target.value))}>
+        <select className="input mt-1" aria-label="Página y muestra" value={index} onChange={e=>{const index=optionIndex(e.target.value,doc.pages.length);if(index===null){invalidate();setRows([]);setMetadata([]);}else select(doc,index);}}>
           {doc.pages.map((p,i)=><option value={i} key={i}>Página {p.source_page} · {p.sample_label || 'sin identificar'} · {i+1}</option>)}
         </select>
       </label>
@@ -199,18 +205,18 @@ export default function BloodGas() {
           <p className="text-sm">Arrastre sobre el original para seleccionar una muestra, o introduzca las coordenadas debajo. Azul: área propuesta. Rojo: campo seleccionado.</p>
           <svg role="img" aria-label="Original con áreas de muestra" viewBox={`0 0 ${page.width} ${page.height}`} className="w-full touch-none border border-border bg-white"
             onPointerDown={e=>{drag.current=point(e);e.currentTarget.setPointerCapture(e.pointerId);invalidate();setAreaDirty(true);}}
-            onPointerMove={e=>{if(drag.current){const p=point(e),a=drag.current;setBox([Math.min(a[0],p[0]),Math.min(a[1],p[1]),Math.max(a[0],p[0]),Math.max(a[1],p[1])]);}}}
+            onPointerMove={e=>{if(drag.current){setBoxInputs([]);const p=point(e),a=drag.current;setBox([Math.min(a[0],p[0]),Math.min(a[1],p[1]),Math.max(a[0],p[0]),Math.max(a[1],p[1])]);}}}
             onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}}>
             <image href={'data:image/png;base64,'+page.preview} width={page.width} height={page.height}/>
             <rect x={box[0]} y={box[1]} width={box[2]-box[0]} height={box[3]-box[1]} fill="none" stroke="#2563eb" strokeWidth={3}/>
             {focus!==null && rows[focus]?.bbox && <rect x={rows[focus].bbox![0]} y={rows[focus].bbox![1]} width={rows[focus].bbox![2]-rows[focus].bbox![0]} height={rows[focus].bbox![3]-rows[focus].bbox![1]} fill="none" stroke="#dc2626" strokeWidth={3}/>}
           </svg>
-          <div className="grid grid-cols-2 gap-2">{['Izquierda','Arriba','Derecha','Abajo'].map((label,i)=><label key={label}>{label} (px)<input aria-label={label+' del área'} className="input" type="number" min="0" value={Math.round(box[i]!)} onChange={e=>{invalidate();setAreaDirty(true);setBox(old=>old.map((v,j)=>j===i?Number(e.target.value):v) as Box);}}/></label>)}</div>
-          <button type="button" className="btn-ghost" disabled={regions.length>=16 || box[2]-box[0]<8 || box[3]-box[1]<8} onClick={()=>{invalidate();setAreaDirty(true);setRegions(old=>[...old,{page:page.source_page,bbox:[...box],label:'Área '+(old.length+1)}]);}}>Añadir área de muestra</button>
+          <div className="grid grid-cols-2 gap-2">{['Izquierda','Arriba','Derecha','Abajo'].map((label,i)=><label key={label}>{label} (px)<ClinicalNumericInput aria-label={label+' del área'} className="input" contract={{unit:'px',minimum:'0',integer:true}} scope={`blood-gas:${doc.ticket}:${index}:box:${i}`} value={boxInputs[i]??String(Math.round(box[i]!))} onChange={value=>{invalidate();setAreaDirty(true);setBoxInputs(old=>{const next=[...old];next[i]=value;return next;});const number=clinicalNumber(value,{unit:'px',minimum:'0',integer:true});if(number!==null)setBox(old=>old.map((v,j)=>j===i?number:v) as Box);}}/></label>)}</div>
+          <button type="button" className="btn-ghost" disabled={!boxValid || regions.length>=16 || box[2]-box[0]<8 || box[3]-box[1]<8} onClick={()=>{invalidate();setAreaDirty(true);setRegions(old=>[...old,{page:page.source_page,bbox:[...box],label:'Área '+(old.length+1)}]);}}>Añadir área de muestra</button>
           <ul className="space-y-2">{regions.map((r,i)=><li key={i}>{r.label} · página {r.page} · {r.bbox.map(Math.round).join(', ')} <button type="button" className="underline" onClick={()=>{invalidate();setRegions(old=>old.filter((_,j)=>i!==j));}}>Quitar área {i+1}</button></li>)}</ul>
-          <button type="button" className="btn-ghost" onClick={()=>{invalidate();setRegions([]);setBox([...page.region]);setAreaDirty(false);}}>Descartar selección de áreas</button>
+          <button type="button" className="btn-ghost" onClick={()=>{invalidate();setRegions([]);setBoxInputs([]);setBox([...page.region]);setAreaDirty(false);}}>Descartar selección de áreas</button>
           {areaDirty && <p role="status">Área pendiente: añádala y extraiga las áreas para revisar esta muestra, o descarte la selección.</p>}
-          <button type="button" className="btn-primary" disabled={!regions.length} onClick={()=>void applyRegions()}>Extraer las áreas seleccionadas</button>
+          <button type="button" className="btn-primary" disabled={!boxValid || !regions.length} onClick={()=>void applyRegions()}>Extraer las áreas seleccionadas</button>
           <p className="text-xs text-muted">Coordenadas en píxeles del original renderizado, origen superior izquierdo, tras orientación EXIF. No se reconstruyen píxeles.</p>
         </section>
         <section className="min-w-0 space-y-3" aria-label="Campos y confirmación">

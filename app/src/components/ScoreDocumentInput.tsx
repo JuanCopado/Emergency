@@ -1,3 +1,4 @@
+import { optionIndex } from '../lib/clinicalNumber';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useRef, useState } from 'react';
 import { candidates, samples, type Field, type Sample } from '../lib/score-document';
@@ -16,7 +17,8 @@ export default function ScoreDocumentInput({fields,onPick,onValues}:Props) {
 
   function select(items:Sample[], index:string) {
     setSelected(index);
-    const block = index === '' ? undefined : items[Number(index)];
+    const parsed=optionIndex(index,items.length);
+    const block = parsed===null ? undefined : items[parsed];
     const matches = candidates(fields,block?.lines ?? []);
     const values:Record<string,string> = {};
     for (const [key,items] of Object.entries(matches)) {
@@ -46,7 +48,8 @@ export default function ScoreDocumentInput({fields,onPick,onValues}:Props) {
       if (!controller.signal.aborted) setNote('readError');
     }
   }
-  const block = selected === '' ? undefined : blocks[Number(selected)];
+  const parsed=optionIndex(selected,blocks.length);
+  const block=parsed===null?undefined:blocks[parsed];
   const matches = candidates(fields,block?.lines ?? []);
   return <section className="card p-4 space-y-3" aria-label={t('scoreDoc.title')}>
     <label className="block">{t('scoreDoc.file')}<input ref={fileInput} type="file" className="input" accept=".pdf,.txt" onChange={e=>void read(e.target.files?.[0])}/></label>
@@ -64,7 +67,7 @@ export default function ScoreDocumentInput({fields,onPick,onValues}:Props) {
       {fields.filter(f=>matches[f.key]).map(f=><div key={f.key}><strong lang="es">{f.label}</strong>
         {matches[f.key]!.length===1 ? <p>{t('scoreDoc.origin')} · {matches[f.key]![0]!.source}</p>
           : <label>{t('scoreDoc.ambiguous')}
-            <select className="input" value="" onChange={e=>{const item=matches[f.key]?.[Number(e.target.value)];if(item)onPick(f.key,item.value);}}>
+            <select className="input" value="" onChange={e=>{const index=optionIndex(e.target.value,matches[f.key]?.length??0);const item=index===null?undefined:matches[f.key]?.[index];if(item)onPick(f.key,item.value);}}>
               <option value="" disabled>{t('scoreDoc.chooseLine')}</option>{matches[f.key]!.map((c,i)=><option key={i} value={i}>{c.source}</option>)}
             </select></label>}
       </div>)}</>}

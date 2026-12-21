@@ -1,0 +1,66 @@
+import copy
+import unittest
+import json
+from pathlib import Path
+
+from clinical_numeric_input import structured_number
+
+
+class ClinicalNumericInputTest(unittest.TestCase):
+    def setUp(self):
+        self.value = dict(schema='clinical-decimal/v1', whole='70', fraction='125', unit='kg',
+                          origin=dict(kind='explicit_choice', raw='70.125', interpretation='decimal'))
+
+    def test_exact_round_trip_and_unit(self):
+        self.assertEqual(structured_number(self.value, unit='kg', minimum=1, maximum=180), 70.125)
+        with self.assertRaises(ValueError):
+            structured_number(self.value, unit='mg')
+
+    def test_no_flag_or_unstructured_api_bypass(self):
+        for value in ['70.125', '1.000', '1e3', {'validated': True, 'value': 70.125}]:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                structured_number(value, unit='kg')
+
+    def test_choice_and_parts_must_match(self):
+        altered = copy.deepcopy(self.value)
+        altered['whole'] = '71'
+        with self.assertRaises(ValueError):
+            structured_number(altered, unit='kg')
+
+    def test_exact_boundary_before_float_rounding(self):
+        value = dict(schema='clinical-decimal/v1', whole='180', fraction='00000000000000001',
+                     unit='kg', origin=dict(kind='decimal_control'))
+        with self.assertRaises(ValueError):
+            structured_number(value, unit='kg', maximum=180)
+
+    def test_no_unrequested_integer_precision_or_underflow(self):
+        with self.assertRaises(ValueError):
+            structured_number(self.value, unit='kg', integer=True)
+        tiny = dict(schema='clinical-decimal/v1', whole='0', fraction='0' * 400 + '1',
+                    unit='kg', origin=dict(kind='decimal_control'))
+        with self.assertRaises(ValueError):
+            structured_number(tiny, unit='kg')
+
+    def test_real_scores_adapter_revalidates_and_preserves_provenance(self):
+        from clinical_scores_api import calculate_request, catalog, FORMS
+        cases = json.loads((Path(__file__).parents[1] / 'qa/V1.44_SCORE_CASES.json').read_text(encoding='utf-8'))['cases']
+        case = next(c for c in cases if c['id'] == 'glasgow-blatchford')
+        values = dict(case['normal'])
+        revision = catalog()['revision']
+        original = calculate_request(dict(score_id=case['id'], revision=revision, values=values))
+        field = next(f for f in FORMS[case['id']] if f['type'] == 'number')
+        key = field['key']
+        text = str(values[key])
+        whole, _, fraction = text.partition('.')
+        encoded = dict(schema='clinical-decimal/v1', whole=whole, fraction=fraction.rstrip('0'),
+                       unit=field.get('unit') or '', origin=dict(kind='decimal_control'))
+        values[key] = encoded
+        result = calculate_request(dict(score_id=case['id'], revision=revision, values=values))
+        self.assertEqual(result['result'], original['result'])
+        self.assertEqual(result['numeric_provenance'][key], encoded)
+        encoded['unit'] = 'WRONG_UNIT'
+        with self.assertRaises(ValueError):
+            calculate_request(dict(score_id=case['id'], revision=revision, values=values))
+        values[key] = '1.000'
+        with self.assertRaises(ValueError):
+            calculate_request(dict(score_id=case['id'], revision=revision, values=values))

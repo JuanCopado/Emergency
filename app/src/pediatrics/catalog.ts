@@ -1,3 +1,4 @@
+import { clinicalNumber, type NumericEntry } from '../lib/clinicalNumber';
 import i18n from '../i18n';
 import { localRevisionHeaders } from '../lib/individualTransport';
 import { parseFiniteDecimal } from '../lib/format';
@@ -48,6 +49,7 @@ export function displayedRegimen(regimen: Regimen, profile?: string): Regimen {
 export function calculationBody(
   regimen: Regimen, patient: Fields, values: Record<string, string>,
   labels: { dose: string; duration: string; volume: string; concentration: string; confirmProduct: string },
+  entries: Record<string,NumericEntry> = {},
 ): Fields {
   const body: Fields = { regimen_id: regimen.id, patient };
   if (regimen.id === 'tmp-smx-mrsa-skin') {
@@ -56,20 +58,20 @@ export function calculationBody(
   for (const [field, label] of [
     ['selected_dose_per_kg', labels.dose], ['selected_duration_days', labels.duration], ['selected_volume_ml', labels.volume],
   ] as const) {
-    if (values[field]?.trim()) body[field] = numericInput(values[field], label);
+    if (values[field]?.trim()) body[field] = numericInput(entries[field]??values[field], label, false,field==='selected_dose_per_kg'?'mg/kg':field==='selected_duration_days'?'days':'mL');
   }
   if (values.concentration?.trim()) {
     if (values.product_verified !== 'yes') throw new Error(labels.confirmProduct);
     body.product = {
-      concentration_mg_per_ml: numericInput(values.concentration, labels.concentration),
+      concentration_mg_per_ml: numericInput(entries.concentration??values.concentration, labels.concentration,false,'mg/mL'),
       external_concentration_verified: values.external_verified === 'yes',
     };
   }
   return body;
 }
 
-export function numericInput(text: string, label: string, allowZero = false): number {
-  const n = parseFiniteDecimal(text);
+export function numericInput(text: NumericEntry, label: string, allowZero = false, unit?:string): number {
+  const n = typeof text==='object'?(unit===undefined?null:clinicalNumber(text,{unit})):parseFiniteDecimal(text);
   if (n === null || (allowZero ? n < 0 : n <= 0)) {
     throw new Error(i18n.t(allowZero ? '{{label}}: introduce un número finito mayor o igual que cero.' : '{{label}}: introduce un número finito mayor que cero.', {ns:'clinicalUi',keySeparator:false,nsSeparator:false,label}));
   }

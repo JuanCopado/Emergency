@@ -1,4 +1,6 @@
-import { parseFiniteDecimal } from '../lib/format';
+import { clinicalNumber, decimalBoundary, numericText, type NumericEntry } from '../lib/clinicalNumber';
+import { useNumericEntries } from '../lib/useNumericEntries';
+import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
 import { applicable } from './scoreReviewRules';
 import { scoreLabel, wording } from './scoreLanguage';
 import { ReviewResult, ReviewNotice } from './ScoreReview';
@@ -52,6 +54,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
   const serial = useRef(0);
   const resultRef = useRef<HTMLElement>(null);
   const id = params.get('score') || 'news2';
+  const numeric = useNumericEntries(`scores:${id}:${mode}`);
   const ui = useClinicalUi();
   const heartNotice = id === 'heart' && <p role="note" data-translation-status="pending">
     <bdi>HEART · EN ({new Intl.DisplayNames([lang], { type: 'language' }).of('en')})</bdi>
@@ -69,7 +72,9 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
   },[]);
   useEffect(()=>{serial.current++;setValues({});setResult(undefined);setError('');setBusy(false);},[id]);
   useEffect(()=>{if(result)resultRef.current?.focus();},[result]);
-  function edit(key:string,value:string) {
+  function edit(key:string,entry:NumericEntry) {
+    numeric.remember(key,entry);
+    const value=numericText(entry);
     serial.current++;
     setValues(v=>({...v,[key]:value}));
     setResult(undefined);setError('');setBusy(false);
@@ -80,7 +85,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
     const version = ++serial.current;
     setResult(undefined);setError('');
     try {
-      const inputs:Record<string,string|number|boolean> = {};
+      const inputs:Record<string,unknown> = {};
       for (const f of score.fields) {
         if(extended&&!applicable(score.id,f.key,values))continue;
         const entry = values[f.key] || '';
@@ -91,10 +96,11 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
           if(!option)throw new Error(`${local(f.label)}: ${t('scores.invalidOption')}`);
           inputs[f.key]=option.value;
         } else {
-          const n=parseFiniteDecimal(raw,f.integer);
+          const n=clinicalNumber(numeric.entry(f.key,raw,f.unit??''),{unit:f.unit??'',integer:f.integer,...(f.minimum!=null?{minimum:decimalBoundary(f.minimum)}:{}),...(f.maximum!=null?{maximum:decimalBoundary(f.maximum)}:{})});
           if(n===null)throw new Error(`${local(f.label)}: ${t('scores.invalidNumber')}`);
           if(!Number.isFinite(n)||(f.integer&&!Number.isInteger(n))||(f.minimum!=null&&n<f.minimum)||(f.maximum!=null&&n>f.maximum))throw new Error(`${local(f.label)}: ${t('scores.outOfRange')}`);
-          inputs[f.key]=n;
+          const selected=numeric.entry(f.key,raw,f.unit??'');
+          inputs[f.key]=typeof selected==='object'?selected:n;
         }
       }
       setBusy(true);
@@ -122,7 +128,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
         <fieldset className="card p-4"><legend>{t('scores.entry')}</legend>
           {(['manual','document'] as const).map(m=><label key={m} className="me-4 inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="entry" checked={mode===m} onChange={()=>{clear();setMode(m);}}/> {t(m==='manual'?'scores.manual':'scores.document')}</label>)}
         </fieldset>
-        {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={withPresentedOptionLabels(score.id,score.fields)} onPick={edit} onValues={v=>{serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
+        {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={withPresentedOptionLabels(score.id,score.fields)} onPick={edit} onValues={v=>{numeric.clear();serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
         {extended&&id==='cssrs'?<a className="btn-primary" href={score.source_url} target="_blank" rel="noreferrer">{tr("Abrir C-SSRS oficial","Abrir C-SSRS oficial","Open official C-SSRS","打开官方 C-SSRS")}</a>:<form noValidate onSubmit={e=>void calculate(e)} className="card p-4 space-y-4">
           <p>{t('scores.instructions')}</p>
           {score.id === 'glasgow-blatchford' && score.bands && <GbsBands lang={lang} bands={score.bands} />}
@@ -136,7 +142,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
             {f.type==='choice'?<select data-field={f.key} className="input" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}><option value="">{t('scores.unrecorded')}</option>{visibleScoreOptions(f.options).map(o=>{
               const explanation = news2SpO2ScaleLabel(score.id, f.key, o.value);
               return <option key={JSON.stringify(o.value)} value={JSON.stringify(o.value)} lang={explanation ? 'es' : textLang(o.label)}>{explanation ?? local(o.label)}</option>;
-            })}</select>:<input data-field={f.key} className="input" inputMode="decimal" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}/>}
+            })}</select>:<ClinicalNumericInput data-field={f.key} className="input" contract={{unit:f.unit??'',integer:f.integer,...(f.minimum!=null?{minimum:decimalBoundary(f.minimum)}:{}),...(f.maximum!=null?{maximum:decimalBoundary(f.maximum)}:{})}} scope={`scores:${id}:${mode}:${f.key}`} value={numeric.entry(f.key,values[f.key]??'',f.unit??'')} onChange={value=>edit(f.key,value)}/>}
             <span className="text-xs text-muted">{t(f.optional?'scores.optional':'scores.required')}{f.type==='number'?` · ${t(f.integer?'scores.integer':'scores.finite')}${f.minimum!=null?` ≥ ${f.minimum}`:''}${f.maximum!=null?` ≤ ${f.maximum}`:''}`:''}</span>
           </label>})}</div>
           <div className="flex gap-2"><button className="btn-primary" disabled={busy} type="submit">{t(busy?'scores.calculating':id==='grace-2'?'scores.validateGrace':'scores.calculate')}</button><button className="btn-ghost" type="button" onClick={clear}>{t('scores.reset')}</button></div>
