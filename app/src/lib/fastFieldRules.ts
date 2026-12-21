@@ -100,7 +100,12 @@ function ageRule(rule: AgeRule, text: string, out: Extraction) {
 }
 
 export function extractByRules(rules: Rule[], input: string): Extraction {
-  const text = spokenUnits(normalizeFast(input));
+  let text = spokenUnits(normalizeFast(input));
+  // A comma before an explicit NIHSS item label is list punctuation, not a
+  // decimal separator. Do not alter commas inside the item's numeric token.
+  if (rules.some(rule => rule.key === 'items.1a_loc')) {
+    text = text.replace(/,(?=\s*(?:1[abc]|[56][ab])\s)/gu, ';');
+  }
   const out: Extraction = { values: {}, ambiguities: [], unitNotes: [] };
   for (const rule of rules) {
     if (rule.kind === 'number') numberRule(rule, text, out);

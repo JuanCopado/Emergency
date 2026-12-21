@@ -15,6 +15,18 @@ import en from '../i18n/locales/en.json';
 import zh from '../i18n/locales/zh.json';
 
 const invalid = ['0,5','1.000','1,000','8.000','1.234','1 000',' 0.5','0.5 ','\t0.5','1e3','1E-3','-1','-0','+1','Infinity','NaN','0x10','1\u00a0000'];
+it.each([',', '，', ';'])('preserves explicit NIHSS list punctuation %s without interpreting it as a decimal', separator => {
+  const text = ['1a 0', '1b 1', '1c 0', '凝视 1', '视野 2', '面瘫 1', '左上肢 0', '右上肢 3', '左下肢 0', '右下肢 2', '共济失调 0', '感觉 1', '语言 1', '构音障碍 1', '消退 0'].join(separator);
+  const out = extractByRules(SCORE_RULES.nihss!, text);
+  expect(out.ambiguities).toEqual([]);
+  expect(Object.keys(out.values)).toHaveLength(15);
+  expect(Object.values(out.values).reduce((total,value)=>total+Number(value),0)).toBe(13);
+});
+it.each(['0,5','1.000','1,000','1 000','1e3','-1','+1','NaN','Infinity'])('NIHSS item labels do not rescue malformed values: %s', raw => {
+  const out=extractByRules(SCORE_RULES.nihss!,`1a ${raw}，1b 1，1c 0`);
+  expect(out.values['items.1a_loc']).toBeUndefined();
+  expect(out.ambiguities).toContainEqual(expect.objectContaining({field:'items.1a_loc'}));
+});
 it.each(invalid)('rejects the same token in every shared manual engine: %s', raw => {
   expect(parseDecimal(raw)).toBeNull();
   expect(parseFiniteDecimal(raw)).toBeNull();
