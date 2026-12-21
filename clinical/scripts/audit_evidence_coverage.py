@@ -71,6 +71,25 @@ def _owner_extension_until(extension, checked: date, max_age: int) -> date | Non
     return until
 
 
+def _load_extensions(root: Path) -> dict:
+    path = root / "references/evidence-review-extensions.json"
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get("extensions", {})
+
+
+def _record_overdue_green(message, extension, checked, max_age, today, errors, warnings):
+    until = _owner_extension_until(extension, checked, max_age)
+    if until is not None and today <= until:
+        warnings.append(
+            message
+            + f"; green kept by owner extension until {until.isoformat()}"
+            + " (evidence NOT re-reviewed; last_checked unchanged)"
+        )
+    else:
+        errors.append(message + "; green cannot remain current past its review window")
+
+
 def audit(root: Path, today: date | None = None):
     today = today or datetime.now(timezone.utc).date()
     manifest, module_errors = validate_modules(root)
@@ -82,12 +101,7 @@ def audit(root: Path, today: date | None = None):
     )
     registry = registry_doc.get("modules", {})
     policy = registry_doc.get("review_policy", {})
-    extensions_path = root / "references/evidence-review-extensions.json"
-    extensions = (
-        json.loads(extensions_path.read_text(encoding="utf-8")).get("extensions", {})
-        if extensions_path.is_file()
-        else {}
-    )
+    extensions = _load_extensions(root)
     source_items = source_doc.get("sources", [])
     sources = {item.get("source_id"): item for item in source_items}
     module_sources = source_doc.get("module_sources", {})
@@ -168,15 +182,9 @@ def audit(root: Path, today: date | None = None):
                 f"({age_days} days; limit {max_age}; status {status})"
             )
             if status == "green":
-                until = _owner_extension_until(extensions.get(module_id), checked, max_age)
-                if until is not None and today <= until:
-                    warnings.append(
-                        message
-                        + f"; green kept by owner extension until {until.isoformat()}"
-                        + " (evidence NOT re-reviewed; last_checked unchanged)"
-                    )
-                else:
-                    errors.append(message + "; green cannot remain current past its review window")
+                _record_overdue_green(
+                    message, extensions.get(module_id), checked, max_age, today, errors, warnings
+                )
             else:
                 warnings.append(message)
 
