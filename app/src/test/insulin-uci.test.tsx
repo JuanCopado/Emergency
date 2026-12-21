@@ -13,7 +13,7 @@ describe('Selected local insulin protocol UI',()=>{
   ['en','Selected local preparation'], ['zh','所选本地配制方案'],
  ])('labels the unchanged ICU preparation as local in %s',async(lang,label)=>{
   await renderAt('/insulin-uci',[{path:'/insulin-uci',element:<InsulinUci/>}],lang);
-  const section=screen.getByRole('region',{name:'Preparación seleccionada'});
+  const section=screen.getByRole('region',{name:label});
   expect(section).toHaveTextContent(label);
   expect(section).toHaveTextContent('100 UI de insulina humana regular hasta 100 mL finales');
   expect(section).toHaveTextContent('1 UI/mL');

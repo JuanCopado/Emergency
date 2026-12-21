@@ -89,6 +89,17 @@ def contract(rid, label, group, group_label, drug, bundle, module, anchors, fiel
             'administration': '', 'limitations': ['Revisión clínica y conciliación local pendientes.'], **values}
 
 
+JBDS02_DOSE_ADVICE = (
+    'JBDS 02 (March 2023), p.14, original in English: >150 kg; INSULIN DOSE PER HOUR (units): '
+    '"15 (any dose higher than this should be on the advice of the Diabetes Specialist Team)". '
+    'Source condition shown as a warning by owner decision (2026-12-21); no automatic dose cap.',
+    'JBDS 02 (March 2023), p.49, example management chart, original in English: '
+    '"Maximum 15ml/hour (starting dose)". '
+    'Source condition shown as a warning by owner decision (2026-12-21); no automatic dose cap.',
+)
+JBDS02_ADVICE_PREFIX = '- **JBDS 02 source condition; warning by owner decision, not an executable cap:** '
+
+
 def insulin_regimens():
     rows = []
     for suffix, label, key, extra in [
@@ -106,7 +117,7 @@ def insulin_regimens():
             [field('weight_kg', 'Peso verificado (kg)', 'number', positive=True),
              field('potassium_mmol_l', 'Potasio previo a insulina (mmol/L)', 'number', exclusive_minimum=3.5),
              field('concentration', 'Concentración final verificada (units/mL)', 'number', expected=1),
-             field('preparation_verified', 'JBDS: 50 unidades hasta 50 mL con NaCl 0,9%; 1 unidad/mL (JBDS 02 p.14; JBDS 06 p.38); producto y cebado local verificados', expected=True)] + extra,
+             field('preparation_verified', 'JBDS: 50 unidades hasta 50 mL con NaCl 0,9% (JBDS 02 p.27; JBDS 06 p.38); 1 unidad/mL (JBDS 02 p.14; JBDS 06 p.38); producto y cebado local verificados', expected=True)] + extra,
             model='insulin', insulin_key=key, dose_unit='units/h',
             concentration={'value': 1, 'unit': 'units/mL', 'role': 'final'},
             preparation='JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.',

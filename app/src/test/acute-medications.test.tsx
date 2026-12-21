@@ -3,7 +3,8 @@ import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
-import { intlLocale, LANGUAGES } from '../i18n';
+import i18n, { intlLocale, LANGUAGES } from '../i18n';
+import { acuteText } from '../i18n/acuteText';
 import AcuteMedications from '../pages/AcuteMedications';
 import { renderAt } from './render';
 
@@ -28,7 +29,7 @@ let liveInsulin: { catalog: unknown; cases: {
 }[] };
 beforeAll(() => {
   // Exercise real backend contracts/results across the HTTP rendering boundary.
-  // The only inputs are the synthetic, observed pre-edit regression fixtures.
+  // Synthetic pre-edit fixtures plus the owner-requested boundary weights.
   const script = [
     'import json,sys', 'from pathlib import Path',
     'sys.path.insert(0,"clinical/scripts")',
@@ -36,11 +37,12 @@ beforeAll(() => {
     'c=catalog();c["regimens"]=[r for r in c["regimens"] if r["model"]=="insulin"]',
     'b=json.loads(Path("clinical/tests/fixtures/insulin_preparation_5112817a.json").read_text())',
     'cases=[next(x for x in b["cases"] if x["regimen_id"]==r["id"]) for r in c["regimens"]]',
+    'cases=cases+[{**x,"inputs":{**x["inputs"],"weight_kg":w}} for x in cases for w in (150,150.5,180)]',
     'print(json.dumps({"catalog":c,"cases":[{"id":x["regimen_id"],"inputs":x["inputs"],"outcome":calculate_request({"regimen_id":x["regimen_id"],"inputs":x["inputs"],"source_revision":c["source_revision"]})} for x in cases]}))',
   ].join('\n');
   liveInsulin = JSON.parse(execFileSync('python', ['-c', script], {
     cwd: resolve(process.cwd(), '..'), encoding: 'utf8',
-    env: { ...process.env, PYTHONIOENCODING: 'utf-8' }, maxBuffer: 5 * 1024 * 1024,
+    env: { ...process.env, PYTHONIOENCODING: 'utf-8' }, maxBuffer: 32 * 1024 * 1024,
   }));
 });
 
@@ -73,6 +75,52 @@ it.each(LANGUAGES.flatMap(language =>
     'Do not routinely give an insulin bolus when the infusion can start promptly.',
   ]) expect(backend.result.monitoring_and_warnings).toContain(sentence);
   if (lang!=='en') expect(document.querySelector('[data-translation-status="pending"]')).not.toBeNull();
+});
+
+it.each(LANGUAGES.flatMap(language =>
+  ['insulin-dka','insulin-mixed','insulin-hhs','insulin-dextrose'].flatMap(id =>
+    [150,150.5,180].map(weight => [language.code,id,weight] as const)),
+))('renders conditional dose advice, original and unchanged pump in %s / %s / %s kg', async (lang, id, weight) => {
+  const synthetic = liveInsulin.cases.find(c => c.id === id && c.inputs.weight_kg === weight)!;
+  const backend = synthetic.outcome as { blocked: boolean; result: { dose: number; pump_ml_h: number; warnings?: string[] } };
+  vi.spyOn(globalThis,'fetch').mockResolvedValueOnce(response(liveInsulin.catalog))
+    .mockResolvedValueOnce(response(synthetic.outcome));
+  await renderAt('/acute-medications',[{path:'/acute-medications',element:<AcuteMedications initialRegimen={id}/>}],lang);
+  await waitFor(() => expect(document.querySelector('[data-selected-regimen]')).toHaveAttribute('data-selected-regimen',id));
+  for (const [key,value] of Object.entries(synthetic.inputs)) {
+    fireEvent.change(document.querySelector(`[data-field="${key}"]`)!,{target:{value:typeof value==='boolean'?(value?'yes':'no'):String(value)}});
+  }
+  fireEvent.submit(screen.getByTestId('acute-form'));
+  await waitFor(() => expect(document.querySelector('[data-result="pump_ml_h"]')).not.toBeNull());
+  const applicable = (id==='insulin-dka'||id==='insulin-mixed') && weight>150;
+  expect(backend.blocked).toBe(false);
+  expect(screen.queryAllByTestId('acute-dose-advice')).toHaveLength(applicable?2:0);
+  expect(document.querySelector('[data-result="dose"]')).toHaveTextContent(new Intl.NumberFormat(intlLocale(lang)).format(backend.result.dose));
+  expect(document.querySelector('[data-result="pump_ml_h"]')).toHaveTextContent(new Intl.NumberFormat(intlLocale(lang)).format(backend.result.pump_ml_h));
+  for (const [index,warning] of (backend.result.warnings??[]).entries()) {
+    const shown=screen.getAllByTestId('acute-dose-advice')[index];
+    expect(shown).toHaveTextContent(warning);
+    expect(shown).toHaveTextContent(acuteText(warning,lang));
+    expect(warning).toContain('original in English');
+    if(lang==='es') expect(shown).toHaveTextContent('Condición de la fuente');
+    if(lang==='pt') expect(shown).toHaveTextContent('Condição da fonte');
+  }
+  fireEvent.click(screen.getByRole('checkbox'));
+  expect(document.querySelector('.acute-print-sheet')).not.toBeNull();
+  for(const warning of backend.result.warnings??[]) expect(document.querySelector('.acute-print-sheet')).toHaveTextContent(warning);
+  const alternate=lang==='es'?'pt':'es';
+  for(const language of [alternate,lang]) {
+    await act(async()=>{await i18n.changeLanguage(language);});
+    expect(screen.queryAllByTestId('acute-dose-advice')).toHaveLength(applicable?2:0);
+    for(const [index,warning] of (backend.result.warnings??[]).entries()) {
+      expect(screen.getAllByTestId('acute-dose-advice')[index]).toHaveTextContent(acuteText(warning,language));
+      expect(document.querySelector('.acute-print-sheet')).toHaveTextContent(warning);
+    }
+    expect(document.querySelector('[data-result="pump_ml_h"]')).toHaveTextContent(new Intl.NumberFormat(intlLocale(language)).format(backend.result.pump_ml_h));
+  }
+  fireEvent.change(document.querySelector('[data-field="weight_kg"]')!,{target:{value:weight===150?'151':'150'}});
+  expect(screen.queryAllByTestId('acute-dose-advice')).toHaveLength(0);
+  expect(document.querySelector('.acute-print-sheet')).toBeNull();
 });
 });
 

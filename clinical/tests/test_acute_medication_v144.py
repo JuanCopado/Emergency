@@ -56,10 +56,22 @@ class InsulinJbdsPreparationRegression(unittest.TestCase):
                 self.assertEqual(data['result']['pump_ml_h'], case['pump_ml_h'])
                 self.assertEqual(data['result']['concentration']['value'], 1)
 
-    def test_icu_and_python_calculation_engines_are_unchanged(self):
+    def test_icu_unchanged_and_python_explicit_concentration_preserves_numbers(self):
         import hashlib
+        from acid_base_hyperglycemia import calculate
         for name, expected in self.baseline['unchanged_files_sha256_lf'].items():
             with self.subTest(path=name):
+                if name.endswith('/acid_base_hyperglycemia.py'):
+                    # The authorized missing-concentration correction changes
+                    # this file; preserve every old numerical expectation with
+                    # the formerly implicit concentration supplied explicitly.
+                    for case in self.baseline['cases']:
+                        reference = calculate({'weight_kg': case['inputs']['weight_kg'],
+                                               'insulin_concentration_units_ml': 1})['insulin_infusion_reference']
+                        row = next(r for r in catalog()['regimens'] if r['id'] == case['regimen_id'])
+                        self.assertEqual(reference[row['insulin_key'] + '_units_h'], case['dose'])
+                        self.assertEqual(reference[row['insulin_key'] + '_ml_h'], case['pump_ml_h'])
+                    continue
                 raw = (self.root / name).read_bytes().replace(b'\r\n', b'\n')
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
 
@@ -148,6 +160,7 @@ class InsulinJbdsPreparationRegression(unittest.TestCase):
                 self.assert_retained_safety_sentences(row['source']['body'])
                 field = next(field for field in row['fields'] if field['key'] == 'preparation_verified')
                 self.assertIn('JBDS 02 p.14; JBDS 06 p.38', field['label'])
+                self.assertIn('hasta 50 mL con NaCl 0,9% (JBDS 02 p.27; JBDS 06 p.38)', field['label'])
                 case = next(case for case in self.baseline['cases'] if case['regimen_id'] == row['id'])
                 payload = self.payload(case, current['source_revision'])
                 data = calculate_request(payload)

@@ -8,7 +8,7 @@ from acid_base_hyperglycemia import calculate as hyperglycemia_calculate
 from copy import deepcopy
 from pathlib import Path
 
-from acute_medication_contracts import regimens
+from acute_medication_contracts import regimens, JBDS02_DOSE_ADVICE, JBDS02_ADVICE_PREFIX
 from clinical_note_exporter import export_sections_pdf, export_sections_docx
 from pediatric_numbers import finite_tree, finite_number, finite_result
 import acute_reviewed_status
@@ -81,12 +81,34 @@ def _insulin_source_projection(body):
     }
 
 
+def _insulin_advice_reference(body):
+    """Bind both source conditions; render them only in the applicable result.
+
+    The projection's full-body hash still binds the complete canonical section.
+    Neither the reference lines nor their unit discrepancy are dose algorithms.
+    """
+    lines = body.splitlines()
+    for advice in JBDS02_DOSE_ADVICE:
+        line = JBDS02_ADVICE_PREFIX + advice
+        if lines.count(line) != 1:
+            raise ValueError('Canonical JBDS 02 dose advice changed; reconcile contract')
+        lines.remove(line)
+    return '\n'.join(lines)
+
+
+def _insulin_dose_warnings(row, dose):
+    if row['id'] in ('insulin-dka', 'insulin-mixed') and dose > 15:
+        return {'warnings': list(JBDS02_DOSE_ADVICE)}
+    return {}
+
+
 def _contract_source(row):
     """Canonical section for a contract; insulin contracts get the projection."""
     preamble, body = _section(row['bundle'], row['module'])
     if row['model'] != 'insulin':
         return preamble, body, {}
     body, projection = _insulin_source_projection(body)
+    body = _insulin_advice_reference(body)
     return preamble, body, {'projection': projection}
 
 
@@ -269,7 +291,7 @@ def _calculate(row, inputs):
     duration = row.get('duration_min', inputs.get('duration_min'))
     concentration = row.get('concentration')
     withdrawal = dose / concentration['value'] if concentration and concentration['role'] == 'stock' else None
-    return {'indication': row['label'], 'drug': row['drug'], 'route': row['route'],
+    result = {'indication': row['label'], 'drug': row['drug'], 'route': row['route'],
             'dose': dose, 'dose_unit': row['dose_unit'], 'concentration': concentration, 'components': components,
             'withdrawal_ml': withdrawal, 'administration_volume_ml': dose if row['model'] in ('volume', 'weight_volume') else dose / 1000 / concentration['value'] if row['model'] == 'adrenaline_im' else None, 'pump_ml_h': pump,
             'duration_min': duration, 'amount_per_hour': dose * 60 / duration if duration else None,
@@ -281,6 +303,8 @@ def _calculate(row, inputs):
             'monitoring_and_warnings': row['source']['body'],
             'limitations': row['limitations'], 'clinical_status': 'CLINICALLY_PENDING',
             'review_status': 'CLINICAL_REVIEW_REQUIRED', 'source': row['source']}
+    result.update(_insulin_dose_warnings(row, dose))
+    return result
 
 
 _SOURCE_PROSE = {'monitoring_and_warnings', 'source.body', 'source.preamble', 'source.contract_review.body'}
@@ -509,6 +533,8 @@ def _human_report(row, inputs, result, source_revision, snapshot):
     missing = [label for k, label in fields if _empty(result.get(k)) and not (decision and k in ('drug', 'route'))]
     sections = [[heading, []], ['Estado del documento', status], ['Caso confirmado (datos introducidos)', case],
                 ['Orientación clínica' if decision else 'Resultado', outcome]]
+    if result.get('warnings'):
+        sections.append(['Avisos del resultado · original en inglés', result['warnings']])
     if result.get('next_actions'):
         sections.append(['Siguientes pasos', [_value('next_actions', a, result) for a in result['next_actions']]])
     if result.get('limitations'):
