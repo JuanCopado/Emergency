@@ -17,6 +17,7 @@ from acute_medication_api import (
 )
 from acute_medication_contracts import (
     JBDS02_DOSE_ADVICE, JBDS06_WEIGHT_ADVICE, JBDS06_ADVICE_PREFIX,
+    JBDS06_BAND_ADVICE, JBDS06_BAND_PREFIX, JBDS06_BAND_CONDITION,
 )
 
 
@@ -25,6 +26,7 @@ class InsulinHHSAdviceTests(unittest.TestCase):
     def setUpClass(cls):
         cls.fixture = json.loads((Path(__file__).parent / 'fixtures/insulin_hhs_c5c3262d.json').read_text(encoding='utf-8'))
         cls.current = catalog()
+        cls.band_fixture = json.loads((Path(__file__).parent / 'fixtures/insulin_hhs_band_dad093dd.json').read_text(encoding='utf-8'))
 
     def payload(self, case):
         return {'regimen_id': case['regimen_id'], 'inputs': copy.deepcopy(case['inputs']),
@@ -32,6 +34,8 @@ class InsulinHHSAdviceTests(unittest.TestCase):
 
     def expected_warnings(self, case):
         rid, weight = case['regimen_id'], case['inputs']['weight_kg']
+        if rid == 'insulin-hhs' and 50 <= weight < 60:
+            return list(JBDS06_BAND_ADVICE)
         if rid == 'insulin-hhs' and (weight < 50 or weight > 140):
             return list(JBDS06_WEIGHT_ADVICE)
         return case['result'].get('warnings', [])
@@ -55,14 +59,27 @@ class InsulinHHSAdviceTests(unittest.TestCase):
 
     def test_boundaries_minimum_and_cross_regimen_isolation_in_report_json_pdf_docx(self):
         from pypdf import PdfReader
-        # Last 36 entries cover all four contracts at nine distinct weights.
-        for case in self.fixture['cases'][24:]:
+        self.assertEqual(self.band_fixture['base'], 'dad093ddd6e33391302f144a81ce3591b6595780')
+        self.assertEqual(len(self.band_fixture['cases']), 44)
+        weights = {1, 49.5, 50, 55, 59, 59.5, 60, 100, 140, 140.5, 180}
+        for rid in ('insulin-hhs', 'insulin-dextrose', 'insulin-dka', 'insulin-mixed'):
+            self.assertEqual({c['inputs']['weight_kg'] for c in self.band_fixture['cases'] if c['regimen_id'] == rid}, weights)
+        for case in self.band_fixture['cases']:
             payload = self.payload(case)
             outcome = calculate_request(payload)
             expected = self.expected_warnings(case)
             with self.subTest(regimen=case['regimen_id'], weight=case['inputs']['weight_kg']):
+                self.assertEqual(outcome['blocked'], case['blocked'])
+                self.assertEqual(outcome['alerts'], case['alerts'])
+                actual = copy.deepcopy(outcome['result'])
+                actual.pop('source')
+                self.assertEqual(actual.pop('warnings', []), expected)
+                self.assertEqual(hashlib.sha256(actual.pop('monitoring_and_warnings').encode()).hexdigest(), case['monitoring_sha256'])
+                prior = copy.deepcopy(case['result'])
+                prior.pop('warnings', None)
+                self.assertEqual(actual, prior)
                 report = '\n'.join(line for _, lines in outcome['report']['sections'] for line in lines)
-                for advice in (*JBDS02_DOSE_ADVICE, *JBDS06_WEIGHT_ADVICE):
+                for advice in (*JBDS02_DOSE_ADVICE, *JBDS06_WEIGHT_ADVICE, *JBDS06_BAND_ADVICE):
                     self.assertEqual(advice in report, advice in expected)
                 for fmt in ('json', 'pdf', 'docx'):
                     exported = export_request({'format': fmt, 'calculation': payload,
@@ -79,26 +96,29 @@ class InsulinHHSAdviceTests(unittest.TestCase):
                         self.assertEqual(document['snapshot']['result'], outcome['result'])
                         text = '\n'.join(line for _, lines in document['sections'] for line in lines)
                     compact = ''.join(text.split())
-                    for advice in (*JBDS02_DOSE_ADVICE, *JBDS06_WEIGHT_ADVICE):
+                    for advice in (*JBDS02_DOSE_ADVICE, *JBDS06_WEIGHT_ADVICE, *JBDS06_BAND_ADVICE):
                         with self.subTest(format=fmt):
                             self.assertEqual(''.join(advice.split()) in compact, advice in expected)
 
     def test_exact_unique_source_binding_missing_reworded_duplicate_fail_closed(self):
-        line = JBDS06_ADVICE_PREFIX + JBDS06_WEIGHT_ADVICE[0]
-        self.assertEqual(_insulin_hhs_advice_reference(line), '')
-        for changed in ('', line.replace('<50 kg', '<=50 kg'), line + '\n' + line):
-            with self.subTest(source=changed):
-                with self.assertRaises(ValueError):
-                    _insulin_hhs_advice_reference(changed)
-                preamble, body = _section('renal-metabolic.md', 'diabetic-ketoacidosis-hhs')
-                altered = body.replace(line, changed)
-                def source(bundle, module):
-                    if module == 'diabetic-ketoacidosis-hhs':
-                        return preamble, altered
-                    return _section(bundle, module)
-                with patch('acute_medication_api._section', side_effect=source):
-                    with self.assertRaisesRegex(ValueError, 'Canonical JBDS 06'):
-                        catalog()
+        bindings = [JBDS06_ADVICE_PREFIX + JBDS06_WEIGHT_ADVICE[0],
+                    JBDS06_BAND_PREFIX + JBDS06_BAND_ADVICE[0], JBDS06_BAND_CONDITION]
+        bound = '\n'.join(bindings)
+        self.assertEqual(_insulin_hhs_advice_reference(bound), '')
+        for line in bindings:
+            for changed in ('', line.replace('kg', 'kilograms'), line + '\n' + line):
+                with self.subTest(source=changed):
+                    with self.assertRaises(ValueError):
+                        _insulin_hhs_advice_reference(bound.replace(line, changed))
+                    preamble, body = _section('renal-metabolic.md', 'diabetic-ketoacidosis-hhs')
+                    altered = body.replace(line, changed)
+                    def source(bundle, module):
+                        if module == 'diabetic-ketoacidosis-hhs':
+                            return preamble, altered
+                        return _section(bundle, module)
+                    with patch('acute_medication_api._section', side_effect=source):
+                        with self.assertRaisesRegex(ValueError, 'Canonical JBDS 06'):
+                            catalog()
 
     def test_unconditional_projection_excludes_both_source_conditions_keeps_full_hash(self):
         _, full_body = _section('renal-metabolic.md', 'diabetic-ketoacidosis-hhs')
@@ -106,7 +126,7 @@ class InsulinHHSAdviceTests(unittest.TestCase):
             if row['model'] != 'insulin':
                 continue
             with self.subTest(regimen=row['id']):
-                for advice in (*JBDS02_DOSE_ADVICE, *JBDS06_WEIGHT_ADVICE):
+                for advice in (*JBDS02_DOSE_ADVICE, *JBDS06_WEIGHT_ADVICE, *JBDS06_BAND_ADVICE, JBDS06_BAND_CONDITION):
                     self.assertNotIn(advice, row['source']['body'])
                 self.assertEqual(row['source']['projection']['full_body_sha256'],
                                  hashlib.sha256(full_body.encode()).hexdigest())

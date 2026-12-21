@@ -10,6 +10,7 @@ from pathlib import Path
 
 from acute_medication_contracts import (
     regimens, JBDS02_DOSE_ADVICE, JBDS02_ADVICE_PREFIX, JBDS06_WEIGHT_ADVICE, JBDS06_ADVICE_PREFIX,
+    JBDS06_BAND_ADVICE, JBDS06_BAND_PREFIX, JBDS06_BAND_CONDITION,
 )
 from clinical_note_exporter import export_sections_pdf, export_sections_docx
 from pediatric_numbers import finite_tree, finite_number, finite_result
@@ -99,21 +100,32 @@ def _insulin_advice_reference(body):
 
 
 def _insulin_hhs_advice_reference(body):
-    """Bind the HHS-only condition, excluding it from unconditional insulin prose."""
+    """Bind both HHS source grounds and activation, outside unconditional prose."""
     lines = body.splitlines()
-    for advice in JBDS06_WEIGHT_ADVICE:
-        line = JBDS06_ADVICE_PREFIX + advice
+    bindings = ([JBDS06_ADVICE_PREFIX + advice for advice in JBDS06_WEIGHT_ADVICE]
+                + [JBDS06_BAND_PREFIX + advice for advice in JBDS06_BAND_ADVICE]
+                + [JBDS06_BAND_CONDITION])
+    for line in bindings:
         if lines.count(line) != 1:
             raise ValueError('Canonical JBDS 06 weight advice changed; reconcile contract')
         lines.remove(line)
     return '\n'.join(lines)
 
 
+def _insulin_hhs_weight_warnings(weight):
+    """Continuous boundary below the next printed, unstarred band (60-69)."""
+    if 50 <= weight < 60:
+        return {'warnings': list(JBDS06_BAND_ADVICE)}
+    if weight < 50 or weight > 140:
+        return {'warnings': list(JBDS06_WEIGHT_ADVICE)}
+    return {}
+
+
 def _insulin_dose_warnings(row, dose, inputs):
     if row['id'] in ('insulin-dka', 'insulin-mixed') and dose > 15:
         return {'warnings': list(JBDS02_DOSE_ADVICE)}
-    if row['id'] == 'insulin-hhs' and (inputs['weight_kg'] < 50 or inputs['weight_kg'] > 140):
-        return {'warnings': list(JBDS06_WEIGHT_ADVICE)}
+    if row['id'] == 'insulin-hhs':
+        return _insulin_hhs_weight_warnings(inputs['weight_kg'])
     return {}
 
 
