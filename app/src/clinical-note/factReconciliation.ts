@@ -31,6 +31,7 @@ export type ReconObservation = {
   field: ReconField; value: string; unit: string | null; literal: string; sourceId: string; docId: string; order: number; offset: number; role: ReconRole;
   /** The value exactly as written («1,6 mg/dL», «80 kg»). */
   written: string;
+  numericInvalid?: true;
 };
 export type ReconStatus = 'absent' | 'single' | 'correction_pending_review' | 'conflicted' | 'reconciled';
 export type ReconFieldState = {
@@ -57,7 +58,7 @@ export function replacedValues(entry: ReconFieldState): string[] {
 }
 
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-const num = (value: string) => String(parseDecimal(value));
+const num = (value: string) => {const n=parseDecimal(value);return n===null?value:String(n);};
 
 function fnv(text: string): string {
   let hash = 0x811c9dc5;
@@ -106,7 +107,8 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
   const base = { sourceId: source.id, docId: source.docId, order: source.order, literal: source.text };
   if (source.field) {
     const value = source.text.trim();
-    return value && (!(source.field==='weight'||source.field==='age') || parseDecimal(value)!==null) ? [{ ...base, field: source.field, value: source.field === 'weight' || source.field === 'age' ? num(value) : value, unit: null, offset, role: 'stated', written: value }] : [];
+    return value ? [{ ...base, field: source.field, value: source.field === 'weight' || source.field === 'age' ? num(value) : value, unit: null, offset, role: 'stated', written: value,
+      ...((source.field==='weight'||source.field==='age')&&parseDecimal(value)===null?{numericInvalid:true as const}:{}) }] : [];
   }
   const folded = fold(source.text);
   // A correction cue applies only to its own sentence: «Corrección: la creatinina es 1,6 mg/dL. Peso 62 kg.» corrects creatinine only.
@@ -158,11 +160,10 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
         && (historicalAt(first) || historicalAt(last)) && !chain.some(match => clauseAt(match, CURRENT_VALUE));
       if (groupHistorical) continue;
       for (const match of chain) {
-      if(parseDecimal(match[1]??'')===null)continue;
       const at = match.index ?? 0;
       if (!groupNamed && !named(at)) continue;
       const before = folded.slice(Math.max(0, at - 24), at);
-      if(/[+-]$/.test(before) && !/\d-$/.test(before))continue;
+      const malformedSign=/[+\u2212\uff0b\uff0d-]$/.test(before) && !/\d-$/.test(before);
       const insideNegatedParen = /\(\s*(?:no|nao|not)\b[^)]*$/.test(folded.slice(0, at));
       const corrected = correction && correctionAt(at);
       if (pattern.field === 'weight' && !corrected && (NOT_CURRENT_WEIGHT.test(folded) || NEGATED_LINE.test(folded))) continue;
@@ -174,6 +175,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       // written after the last value, so labels and choices never show a bare «28».
       const literal = source.text.slice(at, at + match[0].length).trim();
       out.push({ ...base, field: pattern.field, value: pattern.value(match), unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
+        ...(malformedSign||parseDecimal(match[1]??'')===null||pattern.field==='bp'&&parseDecimal(match[2]??'')===null?{numericInvalid:true as const}:{}),
         written: match === found ? literal : `${literal} ${sharedUnit}`.trim() });
       }
     }
@@ -197,6 +199,12 @@ function stateOf(field: ReconField, observations: ReconObservation[], receipts: 
   for (const entry of observations) written[entry.value] ??= entry.written;
   const empty = { field, observations, fingerprint, written, superseded: [] as ReconObservation[] };
   if (!observations.length) return { ...empty, status: 'absent', value: null, candidate: null, options: [], calcAllowed: false, needsReview: false };
+  // A malformed observation is not absence. A receipt selecting another value
+  // cannot silently erase it; require an explicit, later canonical correction.
+  const invalid=observations.filter(entry=>entry.numericInvalid&&entry.role!=='correction_old'
+    && !observations.some(next=>!next.numericInvalid&&next.role==='correction_new'
+      && (next.order>entry.order||next.order===entry.order&&next.offset>entry.offset)));
+  if(invalid.length)return {...empty,status:'conflicted',value:null,candidate:null,options:[],calcAllowed:false,needsReview:true};
   const corrections = observations.filter(entry => entry.role === 'correction_new' || entry.role === 'correction_mention');
   if (corrections.length) {
     const latestOrder = Math.max(...corrections.map(entry => entry.order));

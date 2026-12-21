@@ -226,6 +226,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const note=projectedNote(source);
   const blocking=note.blocking||note.needsReference||Boolean(source.integration.inputLanguage&&note.unsupported)||note.quarantined.length>0;
   const facts:EpisodePlanFacts['facts']={};
+  const held=new Set<Field>();
   // A written saturation outside 0-100 % is impossible: it is never a usable value, and the field is withheld with a notice.
   const impossible=new Map<Field,Set<string>>();
   const add=(key:Field,value:string,provenance:Omit<Provenance,'value'>)=>{
@@ -242,6 +243,8 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const rawAge=/^\d+(?:\.\d+)?$/u.test(source.age)?parseDecimal(source.age):null;
   const age=rawAge===null?null:rawAge/(source.ageUnit==='months'?12:1);
   const manualWeight=/^\d+(?:\.\d+)?$/u.test(source.therapyWeight)?parseDecimal(source.therapyWeight):null;
+  if(source.age!==''&&rawAge===null)held.add('age');
+  if(source.therapyWeight!==''&&manualWeight===null)held.add('weight');
   if(age!==null&&age>=0&&age<=120)add('age',String(age),{...episodeField,literal:source.age});
   if(manualWeight!==null)add('weight',String(manualWeight),{...episodeField,literal:source.therapyWeight});
   const baselines:BaselineTrace[]=[],notices:string[]=[];
@@ -295,7 +298,6 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     if(!date||source.integration.episodeDate)return;
     const seen=dates.get(key)??new Set<string>();seen.add(date);dates.set(key,seen);
   };
-  const held=new Set<Field>();
   const ambiguousBaseline=new Set<Field>();
   // F-A01 (PR235): written observations are kept until the date of each field is known, so an ambiguous field keeps
   // every observation with value, date, literal and document while it stays withheld.

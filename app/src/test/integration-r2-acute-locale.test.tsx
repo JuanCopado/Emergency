@@ -15,7 +15,7 @@ const catalog = { source_revision: 'r2-synthetic', regimens: [{
   ],
 }] };
 
-it.each([['es', ','], ['pt', ','], ['en', '.'], ['zh', '.']])('preserves PR20 modes, numeric JSON and invalidation in %s', async (lang, decimal) => {
+it.each([['es', '.'], ['pt', '.'], ['en', '.'], ['zh', '.']])('preserves PR20 modes, numeric JSON and invalidation in %s', async (lang, decimal) => {
   const calculation = { result_kind: 'calculation', dose: .1, dose_unit: 'mg', components: { sample: 1000.5 },
     review_status: 'OWNER_VALIDATED_2026_11_16', monitoring_and_warnings: 'Canonical STOP: do not administer together.' };
   const decision = { result_kind: 'decision_support', dose: null, dose_unit: null,

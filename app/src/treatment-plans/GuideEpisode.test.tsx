@@ -42,8 +42,8 @@ function Episode(){
     <output data-testid="report">{draft.discharge.report}</output>
     <output data-testid="plan">{draft.plan}</output>
     <output data-testid="refs">{JSON.stringify(draft.adultPlanReview?.evidenceRefs)}</output>
-    <button onClick={()=>setDraft(d=>({...d,workspaceText:'Potasio actual 6,8 mmol/L.'}))}>Cargar valor concordante</button>
-    <button onClick={()=>setDraft(d=>({...d,workspaceText:'Potasio actual 2,4 mmol/L.'}))}>Cargar discrepancia</button>
+    <button onClick={()=>setDraft(d=>({...d,workspaceText:'Potasio actual 6.8 mmol/L.'}))}>Cargar valor concordante</button>
+    <button onClick={()=>setDraft(d=>({...d,workspaceText:'Potasio actual 2.4 mmol/L.'}))}>Cargar discrepancia</button>
     <EpisodePlanInNote/>
     {draft.adultPlanReview&&<div data-testid="export-notice"><EpisodePlanExportNotice pending={!episodePlanDocumentsCurrent(draft)} ready={episodePlanDocumentsCurrent(draft)}/></div>}
     <AdultTreatmentPlans/>
@@ -257,7 +257,7 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
   checkLanguage();
   expect(()=>candidateExportProjection(structuredClone(rawNote) as ClinicalNotePayload,current,{})).toThrow(/revisión/);
 });
-it('K1 · historia de 2,4 frente a 6,8 en una rama grave',async()=>{
+it('K1 · historia de 2.4 frente a 6.8 en una rama grave',async()=>{
   const close=await prepareCase('potassium-emergencies','hyper-severe',true);
   expect(close).toBeDisabled();
   expect(screen.getByTestId('guide-case-form')).toHaveTextContent(/2,4 mmol/);

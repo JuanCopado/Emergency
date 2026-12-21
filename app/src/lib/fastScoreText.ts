@@ -65,7 +65,8 @@ export function bloodPressure(text: string, out: Extraction, sysKey = 'systolic_
   const pairs = new Map<string, [string, string]>();
   for (const pattern of [BP_LABEL, BP_UNIT]) {
     for (const match of live(text, pattern)) {
-      const systolic = num(match[1] ?? ''), diastolic = num(match[2] ?? '');
+      const systolic = parseMatchedDecimal(text,match,1), diastolic = parseMatchedDecimal(text,match,2);
+      if(systolic===null||diastolic===null){out.ambiguities.push({field:sysKey,reason:'conflict'});return;}
       if (systolic >= 50 && systolic <= 300 && diastolic >= 20 && diastolic <= 200 && systolic > diastolic) pairs.set(`${systolic}/${diastolic}`, [String(systolic), String(diastolic)]);
     }
   }

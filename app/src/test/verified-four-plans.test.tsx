@@ -14,7 +14,7 @@ describe('four complete initial proposals, source-specific and case-gated',()=>{
  });
  it('uses one PE anticoagulant, preserves the acute DOAC schedule and excludes unstable oral use',()=>{
   const p=pe({branch:'low',option:'apixaban'});expect(p.missing).toEqual([]);expect(p.lines.map(l=>l.id)).toEqual(['apixaban']);
-  expect(p.lines[0]?.dose).toContain('10 mg');expect(p.lines[0]?.dose).toContain('7 días');expect(p.lines[0]?.administration).toContain('FA2,5');
+  expect(p.lines[0]?.dose).toContain('10 mg');expect(p.lines[0]?.dose).toContain('7 días');expect(p.lines[0]?.administration).toContain('FA2.5');
   expect(pe({branch:'incipient',option:'apixaban'}).missing.join(' ')).toContain('bajo riesgo');
   expect(pe({branch:'low',option:'rivaroxaban',crcl:'29'}).missing.join(' ')).toContain('ClCr≥30');
   expect(pe({sbp:'80'}).missing.join(' ')).toContain('incompatible');
@@ -29,7 +29,7 @@ describe('four complete initial proposals, source-specific and case-gated',()=>{
   expect(pe({hit:'yes'}).missing.join(' ')).toContain('TIH');
  });
  it.each([[49,5],[50,7.5],[100,7.5],[101,10]])('uses the exact fondaparinux weight band%s',(weight,dose)=>{
-  const p=pe({option:'fondaparinux',weight:String(weight)});expect(p.missing).toEqual([]);expect(p.lines[0]?.dose).toBe(`${new Intl.NumberFormat('es-ES').format(dose)} mg por dosis`);
+  const p=pe({option:'fondaparinux',weight:String(weight)});expect(p.missing).toEqual([]);expect(p.lines[0]?.dose).toBe(`${dose} mg por dosis`);
  });
  it('keeps stable UFH and the postlysis phase separate',()=>{
   const p=pe({option:'ufh'});expect(p.lines[0]?.dose).toContain('5600 U');expect(p.lines[0]?.dose).toContain('1260 U/h');
@@ -41,7 +41,7 @@ describe('four complete initial proposals, source-specific and case-gated',()=>{
  });
  it('keeps PE alteplase lower-weight total distinct from stroke and does not produce negative doses from invalid weights',()=>{
   expect(pe({branch:'shock',option:'alteplase',lyticClear:true,weight:'60'}).lines.find(l=>l.id==='pe-alteplase')?.dose).toBe('90 mg TOTALES:10 mg bolo y 80 mg de perfusión');
-  expect(stroke({option:'alteplase',weight:'60'}).lines[0]?.dose).toBe('54 mg TOTAL: 5,4 mg bolo + 48,6 mg perfusión');
+  expect(stroke({option:'alteplase',weight:'60'}).lines[0]?.dose).toBe('54 mg TOTAL: 5.4 mg bolo + 48.6 mg perfusión');
   const bad=pe({branch:'shock',option:'alteplase',lyticClear:true,weight:'2'});expect(bad.missing.join(' ')).toContain('intervalo operativo');
   expect(bad.lines.find(l=>l.id==='pe-alteplase')?.dose).toBe('Peso pendiente');
  });
@@ -63,7 +63,7 @@ describe('four complete initial proposals, source-specific and case-gated',()=>{
   expect(p.missing).toEqual([]);expect(p.lines.find(l=>l.id==='meropenem')?.dose).toContain('500 mg');expect(p.lines.some(l=>l.id==='ceftriaxone')).toBe(false);
  });
  it('never mixes ERC and AHA atropine boluses and retains the accumulated total',()=>{
-  expect(brady().lines.find(l=>l.id==='atropine')?.dose).toBe('0,5 mg (500 microgramos) por bolo');
+  expect(brady().lines.find(l=>l.id==='atropine')?.dose).toBe('0.5 mg (500 microgramos) por bolo');
   expect(brady({framework:'aha'}).lines.find(l=>l.id==='atropine')?.dose).toBe('1 mg (1000 microgramos) por bolo');
   expect(brady({atropineGiven:'3'}).lines.some(l=>l.id==='atropine')).toBe(false);
   expect(brady({framework:'aha',atropineGiven:'0.5'}).missing.join(' ')).toContain('coherencia');

@@ -66,7 +66,7 @@ const brady=(patch:Partial<FourContext>={})=>verifiedFourPlan('bradicardia',{...
 describe('Bradicardia sintomática',()=>{
  it('inestable sin bloqueo avanzado: atropina APLICABLE con la dosis del marco',()=>{
   const a=item(brady(),'atropine')!;expect(applicability(a)).toBe('APLICABLE');
-  expect(reviewedActionsText(items(brady()),fourSources)).toContain('0,5 mg (500 microgramos) por bolo');
+  expect(reviewedActionsText(items(brady()),fourSources)).toContain('0.5 mg (500 microgramos) por bolo');
  });
  it('bloqueo de alto grado QRS ancho/trasplante: atropina visible como NO INDICADO con motivo, sin pauta trasladada y sin bloquear el plan',()=>{
   const p=brady({advancedBlock:'yes'});const a=item(p,'atropine')!;
@@ -74,7 +74,7 @@ describe('Bradicardia sintomática',()=>{
   expect(a.reasons).toEqual([]);expect(allowActionReview(a)).toBe(true);
   expect(p.missing.join(' ')).not.toContain('NO INDICADA');
   const t=reviewedActionsText(items(p),fourSources);
-  expect(t).toContain('Atropina · ERC/RCUK · NO INDICADO');expect(t).not.toContain('0,5 mg (500 microgramos)');
+  expect(t).toContain('Atropina · ERC/RCUK · NO INDICADO');expect(t).not.toContain('0.5 mg (500 microgramos)');
   ui(p);const card=document.querySelector('[data-medication="atropine"]')!;
   expect(card.getAttribute('data-applicability')).toBe('EXCLUIDO');expect(card.querySelector('details')?.hasAttribute('open')).toBe(false);
  });

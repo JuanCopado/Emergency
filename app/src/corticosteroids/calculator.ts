@@ -38,7 +38,9 @@ export interface ComparisonResult {
 /** Parse the shared point-decimal/no-grouping contract without accepting JS coercions. */
 export function parseCorticosteroidDose(raw: unknown): number {
   if (typeof raw !== 'string') throw new CorticosteroidCalculationError('invalid_dose');
-  if (raw.length > 64) {
+  // Allow finite canonical expansions previously expressible only as exponents;
+  // keep the overflow/underflow guards in the unchanged calculation below.
+  if (raw.length > 4096) {
     throw new CorticosteroidCalculationError('invalid_dose');
   }
   const dose = parseDecimal(raw);

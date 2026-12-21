@@ -44,7 +44,7 @@ describe('source-bound complete initial acute proposals',()=>{
    expect(sepsis().lines.some(l=>['crystalloid','noradrenaline','hydrocortisone'].includes(l.id))).toBe(false);
    const shock=sepsis({phenotype:'shock',obesity:'no'});
    expect(shock.lines.find(l=>l.id==='crystalloid')?.dose).toContain('2100');
-   expect(shock.lines.find(l=>l.id==='noradrenaline')?.administration).toContain('2,63–7,88 mL/h');
+   expect(shock.lines.find(l=>l.id==='noradrenaline')?.administration).toContain('2.63–7.88 mL/h');
    expect(shock.lines.some(l=>l.id==='hydrocortisone')).toBe(false);
    const obese=sepsis({phenotype:'shock',weight:'150',obesity:'yes',resuscitationWeight:'70'});
    expect(obese.lines.find(l=>l.id==='crystalloid')?.dose).toContain('2100');
@@ -54,7 +54,7 @@ describe('source-bound complete initial acute proposals',()=>{
    expect(sepsis({phenotype:'shock',weight:'50',obesity:'no'}).missing.join(' ')).toContain('>50 kg');
    const p=sepsis({hydrocortisone:true,vasopressin:true});expect(p.lines.some(l=>['hydrocortisone','vasopressin'].includes(l.id))).toBe(false);
    const q=sepsis({phenotype:'shock',obesity:'no',hydrocortisone:true,vasopressin:true});
-   expect(q.lines.find(l=>l.id==='vasopressin')?.dose).toContain('0,03 unidades/min');
+   expect(q.lines.find(l=>l.id==='vasopressin')?.dose).toContain('0.03 unidades/min');
    expect(q.lines.find(l=>l.id==='hydrocortisone')?.dose).toContain('200 mg/día');
  });
  it('caps MRSA loading and enforces infusion time without fabricating fixed maintenance',()=>{

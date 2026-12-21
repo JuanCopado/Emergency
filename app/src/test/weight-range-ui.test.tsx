@@ -47,7 +47,7 @@ it('keeps fractional counts that round to integers out of the request and confir
     {key:'prior_bzd_doses', label:'Dosis previas', kind:'number', integer:true}))).mockResolvedValue(response(result));
   await mountAcute(id);
   const count = screen.getByLabelText('Dosis previas');
-  fireEvent.change(count, {target:{value:'10e-1'}});
+  fireEvent.change(count, {target:{value:'1'}});
   calculate();
   fireEvent.click(await screen.findByRole('checkbox'));
   expect(screen.getByRole('button',{name:'Exportar JSON'})).toBeEnabled();

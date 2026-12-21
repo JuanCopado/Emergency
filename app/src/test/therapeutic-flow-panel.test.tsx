@@ -237,8 +237,8 @@ describe('therapeutic flow result', () => {
   });
 
   it.each([
-    ['es', '1,234567 mg en 123,456789 mL de'],
-    ['pt', '1,234567 mg em 123,456789 mL de'],
+    ['es', '1.234567 mg en 123.456789 mL de'],
+    ['pt', '1.234567 mg em 123.456789 mL de'],
     ['en', '1.234567 mg in 123.456789 mL of'],
     ['zh', '1.234567 mg，123.456789 mL'],
   ] as const)('shows the returned preparation recipe and its full precision in %s', async (language, recipe) => {
