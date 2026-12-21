@@ -101,24 +101,25 @@ function common(text: string, out: Extraction) {
 
 function pulse(text: string, out: Extraction) {
   const values = new Set<string>();
-  for (const pattern of [PULSE_LABEL, PULSE_UNIT]) for (const match of live(text, pattern)) { const n = num(match[1] ?? ''); if (n >= 20 && n <= 300) values.add(String(n)); }
+  for (const pattern of [PULSE_LABEL, PULSE_UNIT]) for (const match of live(text, pattern)) { const n = parseMatchedDecimal(text,match); if(n===null){out.ambiguities.push({field:'pulse_bpm',reason:'conflict'});return;} if (n >= 20 && n <= 300) values.add(String(n)); }
   put(out, 'pulse_bpm', { value: values.size === 1 ? [...values][0] ?? null : null, conflict: values.size > 1 });
 }
 
 function age(text: string, out: Extraction) {
   const values = new Set<string>();
-  for (const match of live(text, AGE)) { const n = num(match[1] ?? match[2] ?? ''); if (n >= 0 && n <= 120) values.add(String(n)); }
+  for (const match of live(text, AGE)) { const n = parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null){out.ambiguities.push({field:'age',reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
   put(out, 'age', { value: values.size === 1 ? [...values][0] ?? null : null, conflict: values.size > 1 });
 }
 
 function urea(text: string, out: Extraction) {
   const hits = live(text, UREA);
   if (!hits.length) return;
-  const read = hits.map(m => ({ value: num(m[1] ?? ''), unit: (m[2] ?? '').replace('mmol/l', 'mmol'), bun: /bun|nitrogeno/.test(m[0]) }));
+  const read = hits.map(m => ({ value: parseMatchedDecimal(text,m), unit: (m[2] ?? '').replace('mmol/l', 'mmol'), bun: /bun|nitrogeno/.test(m[0]) }));
   const distinct = new Set(read.map(r => `${r.value}${r.unit}${r.bun}`));
   if (distinct.size > 1) { out.ambiguities.push({ field: 'urea_mmol_L', reason: 'conflict' }); return; }
   const first = read[0];
   if (!first) return;
+  if(first.value===null){out.ambiguities.push({field:'urea_mmol_L',reason:'conflict'});return;}
   if (first.unit === 'mmol' && !first.bun) out.values['urea_mmol_L'] = String(first.value);
   else out.ambiguities.push({ field: 'urea_mmol_L', reason: 'unit_urea' });
 }

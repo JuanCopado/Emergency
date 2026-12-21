@@ -62,7 +62,7 @@ export function parseMatchedDecimal(text: string, match: RegExpMatchArray, group
   const offset = (match.index ?? 0) + match[0].lastIndexOf(raw);
   const before = text.slice(0, offset);
   const after = text.slice(offset + raw.length);
-  if (/(?:[\d.,+\u2212\uff0b\uff0d-]|(?<![\p{L}\d])\d+[ \t\u00a0\u202f]+)$/u.test(before)
+  if (/(?:[\d.+\u2212\uff0b\uff0d-]|\d,|(?<![\p{L}\d])\d+[ \t\u00a0\u202f]+)$/u.test(before)
       || /^(?:\d|[.,]\d|e[+-]?\d)/i.test(after)) return null;
   return parseDecimal(raw);
 }

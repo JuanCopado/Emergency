@@ -3,8 +3,10 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import i18n from '../../i18n';
 import ClinicalHistoryWorkspace from './ClinicalHistoryWorkspace';
 import { hasLocalIdentifierLabel } from '../privacy';
-import { HC02_BATCHES, P1_FULL_BATCHES } from './__fixtures__/hcCase';
+import { HC02_BATCHES as ORIGINAL_HC02, P1_FULL_BATCHES as ORIGINAL_P1 } from './__fixtures__/hcCase';
 
+const canonicalFixture=(text:string)=>text.replace(/(\d),(?=\d)/g,'$1.');
+const HC02_BATCHES=ORIGINAL_HC02.map(canonicalFixture),P1_FULL_BATCHES=ORIGINAL_P1.map(canonicalFixture);
 beforeAll(async () => { await i18n.changeLanguage('es'); });
 const addBatch = (text: string) => {
   fireEvent.change(screen.getByTestId('hc-input'), { target: { value: text } });
@@ -29,7 +31,7 @@ describe('ClinicalHistoryWorkspace (HC-LIBRE)', () => {
     expect(screen.getAllByTestId('hc-batch')).toHaveLength(3);
     expect(screen.getAllByTestId('hc-original')[0]?.textContent).toBe(HC02_BATCHES[0]);
     expect(within(screen.getByTestId('hc-section-chief')).getByText(/Mujer de 79 años traída por fiebre/)).toBeTruthy();
-    expect(screen.getByTestId('hc-section-tests').textContent).toContain('Creatinina: 1,9 mg/dL');
+    expect(screen.getByTestId('hc-section-tests').textContent).toContain('Creatinina: 1.9 mg/dL');
     // Provenance of an entry is shown on demand.
     const chief = within(screen.getByTestId('hc-section-chief'));
     fireEvent.click(chief.getByText('Fuente'));
@@ -48,7 +50,7 @@ describe('ClinicalHistoryWorkspace (HC-LIBRE)', () => {
     expect(onUseAsReport).toHaveBeenCalledTimes(1);
     const sent = onUseAsReport.mock.calls[0]?.[0] ?? '';
     expect(sent).toContain('1. DATOS IDENTIFICATIVOS Y DEMOGRÁFICOS');
-    expect(sent).toContain('Creatinina: 1,9 mg/dL (ref. aportada 0,7–1,2)');
+    expect(sent).toContain('Creatinina: 1.9 mg/dL (ref. aportada 0.7–1.2; por encima del intervalo aportado)');
     // A new batch changes the version: the review is invalidated, naming only the sections that changed.
     addBatch('Plan: ingreso en medicina interna.');
     expect(screen.getByTestId('hc-review-invalid').textContent).toContain('Plan, interconsultas y destino documentado');

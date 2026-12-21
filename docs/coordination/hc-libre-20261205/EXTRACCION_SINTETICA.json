@@ -984,6 +984,24 @@
         "aportacion-1"
       ],
       "material": true
+    },
+    {
+      "code": "fact_reconciliation",
+      "severity": "alert",
+      "material": true,
+      "params": {
+        "field": "creatinine",
+        "status": "conflicted",
+        "candidate": "",
+        "options": "",
+        "superseded": ""
+      },
+      "itemKeys": [
+        "aportacion-1:labs:95b801d1"
+      ],
+      "docIds": [
+        "aportacion-1"
+      ]
     }
   ],
   "contrato_planes": {
@@ -998,7 +1016,7 @@
     "history_schema": "emergency.hc-libre.structured-history/0.1.0",
     "history_version": "hc-5ca75839",
     "episode": "episode-local",
-    "review_hash": "rv-728f4926",
+    "review_hash": "rv-b3564956",
     "clinical_status": "CLINICALLY_PENDING",
     "release": "NO_GO_CLINICAL_RELEASE",
     "demographics": {
@@ -2039,6 +2057,17 @@
         "fact_ids": [],
         "superseded_fact_ids": [],
         "calc_allowed_by_history": true
+      },
+      {
+        "field": "creatinine",
+        "state": "conflicted",
+        "value": null,
+        "candidate": null,
+        "options": [],
+        "fingerprint": "creatinine-b681391a",
+        "fact_ids": [],
+        "superseded_fact_ids": [],
+        "calc_allowed_by_history": false
       }
     ],
     "open_conflicts": [
@@ -2066,6 +2095,11 @@
         "code": "number_ambiguous",
         "material": true,
         "fact_ids": []
+      },
+      {
+        "code": "fact_reconciliation",
+        "material": true,
+        "fact_ids": []
       }
     ],
     "receipt": {
@@ -2076,6 +2110,6 @@
       "reviewer_role": null,
       "rejection": null
     },
-    "content_hash": "eb6019ad"
+    "content_hash": "6cf3e8d7"
   }
 }

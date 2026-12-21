@@ -7,6 +7,7 @@ import { parseNumber as insulinNumber } from '../insulin/protocol';
 import { resolveFast } from '../lib/fastResolver';
 import { candidates } from '../lib/score-document';
 import { extractParams } from '../lib/fastScoreText';
+import { extractByRules } from '../lib/fastFieldRules';
 import { reconcile } from '../clinical-note/factReconciliation';
 import es from '../i18n/locales/es.json';
 import pt from '../i18n/locales/pt.json';
@@ -52,6 +53,14 @@ it.each(['80,5','80.5','80e3','80E-3'])('never truncates a blood-pressure compon
   const out=extractParams('news2',`TA 120/${raw}`);
   expect(out.values.systolic_bp_mmHg).toBeUndefined();
   expect(out.values.diastolic_bp_mmHg).toBeUndefined();
+});
+it.each(['120.5','120,5','120e3','−120','-120'])('never truncates a pulse reading: %s',raw=>{
+  const out=extractParams('news2',`${raw} bpm`);
+  expect(out.values.pulse_bpm).toBeUndefined();
+});
+it.each(['0,5','1.000','1e3','-70','NaN'])('table-driven numeric extraction rejects %s',raw=>{
+  const out=extractByRules([{kind:'number',key:'weight',labels:'weight',units:['kg'],bare:false}],`weight ${raw} kg`);
+  expect(out.values.weight).toBeUndefined();
 });
 it.each([['Peso 70 kg; peso 70,5 kg','weight'],['Peso 70 kg; peso 1.000 kg','weight'],['Peso 70 kg; peso 1e3 kg','weight'],['Peso 70 kg; peso NaN kg','weight'],['Peso 70 kg; peso Infinity kg','weight'],['Peso 70 kg; peso 1 000 kg','weight'],['Peso 70 kg; peso −70 kg','weight'],['Peso 70 kg; peso -70 kg','weight'],['ClCr 80 mL/min; ClCr 8,5 mL/min','crcl']] as const)('invalid numeric observations cannot disappear: %s',(text,field)=>{
   const state=reconcile([{id:'SYNTHETIC',docId:'synthetic',order:1,text}])[field];

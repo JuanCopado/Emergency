@@ -1,7 +1,8 @@
+import {parseMatchedDecimal} from './format';
 // Table-driven reading of values written in natural language, for admitted scores and the formulas already connected to TESTS.
 // A rule only extracts what is written, with the unit written beside it. A missing value is asked for, never assumed;
 // a unit other than the contract unit is reported, never converted; a negated finding is "no", an absent one is unknown.
-import { AGE, bloodPressure, live, negatedAt, num, type Ambiguity, type Extraction } from './fastScoreText';
+import { AGE, bloodPressure, live, negatedAt, type Ambiguity, type Extraction } from './fastScoreText';
 import { normalizeFast } from './fastResolver';
 import { spokenUnits } from './fastSpoken';
 
@@ -31,8 +32,8 @@ function numberRule(rule: NumberRule, text: string, out: Extraction) {
   const values = new Set<string>();
   let problem: Ambiguity['reason'] | null = null;
   for (const match of live(text, pattern)) {
-    const value = num(match[1] ?? '');
-    if (!Number.isFinite(value)) continue;
+    const value = parseMatchedDecimal(text,match);
+    if(value===null){out.ambiguities.push({field:rule.key,reason:'conflict'});return;}
     if (rule.pattern === undefined && !rule.before) {
       const token = unitKey(match[2] ?? '');
       if (token && rule.units.includes(token)) { /* the contract unit as written */ }
@@ -61,7 +62,7 @@ function romanRule(rule: RomanRule, text: string, out: Extraction) {
   const values = new Set<number>();
   for (const match of live(text, rule.pattern)) {
     const raw = match[1] ?? '';
-    const value = ROMAN[raw] ?? Number(raw);
+    const value = ROMAN[raw] ?? (parseMatchedDecimal(text,match)??NaN);
     if (Number.isInteger(value) && value >= 1 && value <= rule.max) values.add(value);
   }
   if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
@@ -74,7 +75,7 @@ function itemRule(rule: ItemRule, text: string, out: Extraction) {
   for (const match of live(text, `(?:${rule.labels})\\s*(?:de|:|=|es|is|\\()?\\s*(un|[0-9])(?![\\p{N}])`)) {
     const raw = match[1] ?? '';
     if (raw === 'un') values.add('"UN"');
-    else if (Number(raw) <= rule.max) values.add(raw);
+    else if ((parseMatchedDecimal(text,match)??NaN) <= rule.max) values.add(raw);
     else outOfRange = true;
   }
   if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
@@ -91,7 +92,7 @@ function choiceRule(rule: ChoiceRule, text: string, out: Extraction) {
 
 function ageRule(rule: AgeRule, text: string, out: Extraction) {
   const values = new Set<string>();
-  for (const match of live(text, AGE)) { const n = num(match[1] ?? match[2] ?? ''); if (n >= 0 && n <= 120) values.add(String(n)); }
+  for (const match of live(text, AGE)) { const n = parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null){out.ambiguities.push({field:rule.key,reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
   if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
   else if (values.size === 1) out.values[rule.key] = [...values][0] ?? '';
 }
