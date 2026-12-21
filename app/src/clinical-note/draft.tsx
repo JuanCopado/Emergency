@@ -139,7 +139,7 @@ export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
     const reportChanged=next.discharge.report!==current.discharge.report;
     const sourceEdited=sourceChanged||reportChanged||relevant.some(key=>next[key]!==current[key]);
     if(!sourceEdited&&next.planFactReceipts===current.planFactReceipts)return synchronizeEpisodePlanDocuments(current,next);
-    const slots=Object.fromEntries(Object.entries(next.adultPlanDrafts).map(([id,slot])=>[id,{...slot,review:null,version:slot.version+1,context:Object.fromEntries(Object.entries(slot.context).map(([key,value])=>[key,['weight','age','sbp','dbp','spo2','glucose','glucoseUnit','crcl','egfr','onsetMinutes','nihss','allergy','recentAnticoagulant','priorIVTHours','priorDose','resuscitationWeight','nitrateHemodynamics',
+    const slots=Object.fromEntries(Object.entries(next.adultPlanDrafts).map(([id,slot])=>[id,{...slot,review:null,version:slot.version+1,context:Object.fromEntries(Object.entries(slot.context).map(([key,value])=>[key,key==='numericEntries'?{}:['weight','age','sbp','dbp','spo2','glucose','glucoseUnit','crcl','egfr','onsetMinutes','nihss','allergy','recentAnticoagulant','priorIVTHours','priorDose','resuscitationWeight','nitrateHemodynamics',
       // Work 7667246111: an explicit allergy reconciliation belongs to the source revision it was made on.
       // allergyTextSeen is deliberately kept: allergens already seen in the episode stay remembered.
       'allergyTextResolution'].includes(key)?'':typeof value==='boolean'?false:value]))}]));

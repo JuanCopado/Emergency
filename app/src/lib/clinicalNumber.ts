@@ -77,8 +77,9 @@ export function decimalCandidates(raw: string): readonly [string, string] | null
   return [canonicalDecimal(raw)!, canonicalDecimal(raw.replace('.', ''))!];
 }
 
-export function numericText(value: NumericEntry | number | undefined): string {
-  if (value === undefined) return '';
+export function numericText(value: NumericEntry | number | null | undefined): string {
+  if (value == null) return '';
+  if (typeof value === 'object' && (typeof value.whole !== 'string' || typeof value.fraction !== 'string')) return '';
   if (typeof value !== 'object') return String(value);
   return value.whole + (value.fraction ? '.' + value.fraction : '');
 }

@@ -1,4 +1,4 @@
-import {parseDecimal} from '../lib/format';
+import {readPlanNumber,type PlanNumericContext} from './planNumeric';
 import {actionChecks} from './actionReview';
 import type {PlanAction} from './planAction';
 import {frequentAssessment} from './frequentAssessment';
@@ -9,8 +9,8 @@ import {loperamideJurisdictions,loperamideProductOptions,resolveLoperamide,type 
 import {copdNivAssessment,type NivState} from './copdNiv';
 import {allergyTextConflict,confirmedAbsence} from './allergyTextConflict';
 export {evidence as frequentEvidence};
-export type FrequentContext={caseText:string;age:string;weight:string;scope:string;allergy:string;branch:string;option:string;spo2:string;pef:string;careSetting:string;ipratropium:string;crcl:string;egfr:string;support:string;antiemetic:string;steroid:string;antibiotic:string;purulence:string;nsaidSafe:string;triptanSafe:string;metoclopSafe:string;sex:string;glucose:string;glucoseUnit:string;swallow:string;glucagonSuitable:string;previousIM:string;elapsedIM:string;shock:string;redFlags:string;diarrheaRisk:string;nivGuideline:string;gasPh:string;gasCo2:string;gasCo2Unit:string;optimalTreatment:string;respRate:string;gcs:string;vomiting:string;airway:string;haemodynamic:string;arrest:string;nivFailure:string;expertTeam:string;jurisdiction:string;loperamideProduct:string;thiamineRisk:string;hypoDischarge:string;postGlucose:string;postGlucoseUnit:string;hypoRecovered:string;wernickeSuspected:string;thiamineProduct:string;wernickeReadiness:string;thiamineProductRef:string;maleProfile:string;urineCulture:string;tmpSafety:string;tmpProduct:string;allergyTextResolution:string;allergyTextSeen:string;reviewed:boolean;products:boolean;criteria:boolean};
-export const emptyFrequentContext:FrequentContext={caseText:'',age:'',weight:'',scope:'',allergy:'',branch:'',option:'',spo2:'',pef:'',careSetting:'',ipratropium:'',crcl:'',egfr:'',support:'',antiemetic:'',steroid:'',antibiotic:'',purulence:'',nsaidSafe:'',triptanSafe:'',metoclopSafe:'',sex:'',glucose:'',glucoseUnit:'',swallow:'',glucagonSuitable:'',previousIM:'',elapsedIM:'',shock:'',redFlags:'',diarrheaRisk:'',nivGuideline:'',gasPh:'',gasCo2:'',gasCo2Unit:'',optimalTreatment:'',respRate:'',gcs:'',vomiting:'',airway:'',haemodynamic:'',arrest:'',nivFailure:'',expertTeam:'',jurisdiction:'',loperamideProduct:'',thiamineRisk:'',hypoDischarge:'',postGlucose:'',postGlucoseUnit:'',hypoRecovered:'',wernickeSuspected:'',thiamineProduct:'',wernickeReadiness:'',thiamineProductRef:'',maleProfile:'',urineCulture:'',tmpSafety:'',tmpProduct:'',allergyTextResolution:'',allergyTextSeen:'',reviewed:false,products:false,criteria:false};
+export type FrequentContext=PlanNumericContext & {caseText:string;age:string;weight:string;scope:string;allergy:string;branch:string;option:string;spo2:string;pef:string;careSetting:string;ipratropium:string;crcl:string;egfr:string;support:string;antiemetic:string;steroid:string;antibiotic:string;purulence:string;nsaidSafe:string;triptanSafe:string;metoclopSafe:string;sex:string;glucose:string;glucoseUnit:string;swallow:string;glucagonSuitable:string;previousIM:string;elapsedIM:string;shock:string;redFlags:string;diarrheaRisk:string;nivGuideline:string;gasPh:string;gasCo2:string;gasCo2Unit:string;optimalTreatment:string;respRate:string;gcs:string;vomiting:string;airway:string;haemodynamic:string;arrest:string;nivFailure:string;expertTeam:string;jurisdiction:string;loperamideProduct:string;thiamineRisk:string;hypoDischarge:string;postGlucose:string;postGlucoseUnit:string;hypoRecovered:string;wernickeSuspected:string;thiamineProduct:string;wernickeReadiness:string;thiamineProductRef:string;maleProfile:string;urineCulture:string;tmpSafety:string;tmpProduct:string;allergyTextResolution:string;allergyTextSeen:string;reviewed:boolean;products:boolean;criteria:boolean};
+export const emptyFrequentContext:FrequentContext={numericEntries:{},caseText:'',age:'',weight:'',scope:'',allergy:'',branch:'',option:'',spo2:'',pef:'',careSetting:'',ipratropium:'',crcl:'',egfr:'',support:'',antiemetic:'',steroid:'',antibiotic:'',purulence:'',nsaidSafe:'',triptanSafe:'',metoclopSafe:'',sex:'',glucose:'',glucoseUnit:'',swallow:'',glucagonSuitable:'',previousIM:'',elapsedIM:'',shock:'',redFlags:'',diarrheaRisk:'',nivGuideline:'',gasPh:'',gasCo2:'',gasCo2Unit:'',optimalTreatment:'',respRate:'',gcs:'',vomiting:'',airway:'',haemodynamic:'',arrest:'',nivFailure:'',expertTeam:'',jurisdiction:'',loperamideProduct:'',thiamineRisk:'',hypoDischarge:'',postGlucose:'',postGlucoseUnit:'',hypoRecovered:'',wernickeSuspected:'',thiamineProduct:'',wernickeReadiness:'',thiamineProductRef:'',maleProfile:'',urineCulture:'',tmpSafety:'',tmpProduct:'',allergyTextResolution:'',allergyTextSeen:'',reviewed:false,products:false,criteria:false};
 export type FrequentLine={id:string;name:string;dose:string;route:string;timing:string;administration:string;condition:string;sources:string[]};
 export type PlanField={key:keyof FrequentContext;label:string;options?:readonly(readonly[string,string])[]};
 const yesNo=[['no','No, tras revisión'],['yes','Sí · revisar estrategia']] as const;
@@ -78,17 +78,13 @@ export function frequentFields(key:string,c:FrequentContext):PlanField[]{
  if(key==='gastroenteritis-adulto'){field('option','Tratamiento sintomático de diarrea',[['ors','Solo rehidratación oral'],['loperamide','SRO + loperamida si apto']]);if(c.option==='loperamide'){field('diarrheaRisk','Fiebre, sangre, colitis, C.difficile, infección invasiva o íleo',yesNo);field('jurisdiction','Jurisdicción del producto',loperamideJurisdictions);const opts=loperamideProductOptions[c.jurisdiction as LoperamideJurisdiction];if(opts?.length)field('loperamideProduct','Medicamento/formulación y modalidad (OTC/Rx)',opts);}}
  return fields;
 }
-const num=(s:string,min=0,max=10000)=>{
-  const value=/^\d+(?:\.\d+)?$/.test(s.trim())?parseDecimal(s):null;
-  return value!==null&&value>=min&&value<=max?value:null;
-};
 export function verifiedFrequentPlan(key:string,c:FrequentContext){
  const catalogDefinition=frequentCatalog.find(d=>d.key===key);if(!catalogDefinition)throw new Error('Unknown condition');
  const definition=utiBranchDefinition(key,c.sex,catalogDefinition,c.maleProfile);
  const {missing,blocks,hold}=actionChecks();
  const warnings:string[]=[],lines:FrequentLine[]=[];
- const rawAge=num(c.age,0,120),adultScopeOut=key==='gastroenteritis-adulto'&&rawAge!==null&&rawAge<18;
- const age=num(c.age,18,120),weight=num(c.weight,1,500),crcl=num(c.crcl,0,300),egfr=num(c.egfr,0,300);
+ const rawAge=readPlanNumber(c,'age',0,120),adultScopeOut=key==='gastroenteritis-adulto'&&rawAge!==null&&rawAge<18;
+ const age=readPlanNumber(c,'age',18,120),weight=readPlanNumber(c,'weight',1,500),crcl=readPlanNumber(c,'crcl',0,300),egfr=readPlanNumber(c,'egfr',0,300);
  if(!c.caseText.trim())hold('treatments','Añadir caso sintético concreto.');if(age===null)hold('treatments','Edad adulta válida obligatoria.');
  if(c.scope!=='standard')hold('treatments','Confirmar alcance: adulto no gestante, sin AKI/diálisis/hepatopatía grave ni situación que requiera otra pauta.');
  if(c.allergy!=='none'&&key!=='anafilaxia-adulto')hold('treatments','Aclarar alergia a los fármacos seleccionados; si existe, elegir estrategia apta fuera de este candidato.');
@@ -110,7 +106,7 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
  const paracetamol=()=>{if(weight===null||weight<50)hold('paracetamol','Paracetamol1 g requiere peso≥50 kg y perfil hepático/nutricional apto; individualizar fuera.');add('paracetamol','Paracetamol','1 g por toma','Oral','Cada6–8 h si dolor/fiebre; máximo4 g/24 h sumando TODOS los productos.','Comprobar concentración si solución; no convertir a mL desde un nombre comercial. Menor límite en hepatopatía, alcohol/desnutrición o fragilidad: este perfil no lo automatiza.','Solo si precisa; no tratar síntomas ausentes.',['paracetamol']);};
  const ibuprofen=()=>{if(c.nsaidSafe!=='no')hold('ibuprofen','El perfil AINE requiere ausencia revisada de contraindicaciones/riesgo que necesite otra estrategia o gastroprotección.');add('ibuprofen','Ibuprofeno','400 mg por toma','Oral','Cada8 h si precisa; máximo1200 mg/24 h; mínimo tiempo, revisar si persiste48–72 h.','Con agua/comida si precisa; no combinar con otro AINE. Revisar GI/renal/CV, anticoagulación, AERD y deshidratación.','No pauta indefinida ni escalada automática.',['ibuprofen']);};
  if(key==='asma-adulto'){
-  const saturation=num(c.spo2,1,100),pef=num(c.pef,1,150),severe=c.branch==='severe';
+  const saturation=readPlanNumber(c,'spo2',1,100),pef=readPlanNumber(c,'pef',1,150),severe=c.branch==='severe';
   if(!['moderate','severe'].includes(c.branch))hold(['salbutamol','ipratropium','prednisolone','controller','asthma-ipratropium'],'Elegir rama moderada/grave.');if(saturation===null)hold('oxygen','Falta SpO₂ válida; tratar urgencia sin esperar al formulario.');
   if(c.swallow!=='safe')hold('prednisolone','Prednisolona oral solo con vía segura y tolerada; si no, seleccionar equivalencia/vía supervisada fuera de este perfil, sin retrasar rescate.');
   if(pef===null&&c.pef!=='no-posible')hold(['salbutamol','ipratropium','controller','asthma-ipratropium','destination'],'Indicar PEF válido o no-posible; no inferir una obstrucción leve por no medirlo.');
@@ -140,7 +136,7 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
   add('controller','Budesonida/formoterol · fase POSTERIOR a estabilización','160/4.5 microgramos emitidos:2 inhalaciones cada12 h','Inhalada · MART variante paso4','Más1 inhalación si precisa; máximo12 inhalaciones TOTALES/24 h incluyendo mantenimiento/rescate; reevaluar si necesita más.','Equivale a200/6 dosificados, no a160/4.5 dosificados. No duplicar otro CI/LABA; comprobar dispositivo, autorización de producto y técnica.','Plan candidato postexacerbación GINA; no declara alta ni sustituye SABA inicial durante la fase grave.',['gina']);
   warnings.push('Rescate con magnesio/ventilación y causas de mala respuesta: seguir módulo canónico y experto; este perfil no inventa pautas de UCI.');
  }else if(key==='epoc-agudizado'){
-  const saturation=num(c.spo2,1,100);if(saturation===null)hold('oxygen','Falta SpO₂ válida.');if(c.branch!=='stable')hold(['salbutamol','ipratropium','prednisolone','amoxicillin','doxycycline','destination'],'Acidosis/agotamiento o perfil sin aclarar requiere soporte y otra vía, no validar como exacerbación estable.');
+  const saturation=readPlanNumber(c,'spo2',1,100);if(saturation===null)hold('oxygen','Falta SpO₂ válida.');if(c.branch!=='stable')hold(['salbutamol','ipratropium','prednisolone','amoxicillin','doxycycline','destination'],'Acidosis/agotamiento o perfil sin aclarar requiere soporte y otra vía, no validar como exacerbación estable.');
   add('salbutamol','Salbutamol nebulizado · producto1 mg/mL','2.5 mg (2.5 mL del producto verificado)','Nebulizada','Dosis inicial; si responde, hasta4 veces/día (referencia cada6 h).','No repetir ciclo de asma por copia; necesidades más frecuentes o fracaso requieren ajuste monitorizado experto. En retenedorCO₂, nebulizador con aire y oxígeno controlado separado.','SABA inicial de ficha, no broncodilatación de UCI ilimitada.',['salbutamol','gold']);
   add('ipratropium','Ipratropio nebulizado','500 microgramos (2 mL de250 microgramos/mL)','Nebulizada','Cada6–8 h si precisa; reevaluar, no exceder2 mg/día sin supervisión.','No duplicar anticolinérgicos sin revisar mantenimiento; vigilar ojos y retención urinaria.','Combinación seleccionada SABA/SAMA en exacerbación.',['ipratropium','gold']);
   if(!['include','omit'].includes(c.steroid))hold('prednisolone','Decidir corticoide explícitamente.');
@@ -155,7 +151,7 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
   }
   const nivFields=[c.nivGuideline,c.gasPh,c.gasCo2,c.gasCo2Unit,c.optimalTreatment,c.respRate,c.gcs,c.vomiting,c.airway,c.haemodynamic,c.arrest,c.nivFailure,c.expertTeam];
   if(c.branch==='failure'||nivFields.some(value=>value!=='')){
-   const niv=copdNivAssessment({guideline:c.nivGuideline,ph:c.gasPh,co2:c.gasCo2,co2Unit:c.gasCo2Unit,optimalTreatment:c.optimalTreatment,respRate:c.respRate,gcs:c.gcs,vomiting:c.vomiting,airway:c.airway,haemodynamic:c.haemodynamic,arrest:c.arrest,nivFailure:c.nivFailure,expertTeam:c.expertTeam});
+   const niv=copdNivAssessment({numericEntries:Object.fromEntries(Object.entries(c.numericEntries??{}).filter(([key])=>['gasPh','gasCo2','gcs','respRate'].includes(key)).map(([key,value])=>[key==='gasPh'?'ph':key==='gasCo2'?'co2':key,value])),guideline:c.nivGuideline,ph:c.gasPh,co2:c.gasCo2,co2Unit:c.gasCo2Unit,optimalTreatment:c.optimalTreatment,respRate:c.respRate,gcs:c.gcs,vomiting:c.vomiting,airway:c.airway,haemodynamic:c.haemodynamic,arrest:c.arrest,nivFailure:c.nivFailure,expertTeam:c.expertTeam});
    nivState=niv.state;const nivSource=c.nivGuideline==='bts-ics'?'btsNiv':'ersAtsNiv',detail=[niv.state,...niv.reasons].join(' ');
    if(niv.state==='PENDIENTE_DE_DATOS'){actions.push({id:'copd-niv',title:'VNI · datos insuficientes',source:nivSource,status:'PENDIENTE DE DATOS',detail});hold('copd-niv',niv.reasons.join(' '));}
    if(niv.state==='ESTADO_1_RECOMENDACION_VNI')actions.push({id:'copd-niv',title:'Estado 1 · Recomendación de VNI',source:nivSource,status:'CONDICIONAL',detail:detail+' Sin contraindicaciones ni compromiso de vía aérea registrados; ajustar y reevaluar gasometría tras el inicio.'});
@@ -234,14 +230,14 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
   if(egfr===null||egfr<60)hold('cetirizine','Este perfil cetirizina10 mg requiere función renal≥60; no usa automáticamente tabla antigua ni ajuste aquí.');
   add('cetirizine','Cetirizina','10 mg','Oral','Cada24 h mientras síntomas; reevaluar48–72 h, no curso indefinido.','Puede sedar; revisar conducción, alcohol y otros antihistamínicos. Ajuste renal si corresponde fuera de este perfil.','Urticaria sin anafilaxia, no tratamiento de compromiso ABC.',['urticaria','cetirizine']);
  }else if(key==='anafilaxia-adulto'){
-  const count=num(c.previousIM,0,20),elapsed=num(c.elapsedIM,0,1440);if(count===null||!Number.isInteger(count))hold('adrenaline-im','Registrar número válido de dosis IM previas sin reiniciar contador.');
+  const count=readPlanNumber(c,'previousIM',0,20),elapsed=readPlanNumber(c,'elapsedIM',0,1440);if(count===null||!Number.isInteger(count))hold('adrenaline-im','Registrar número válido de dosis IM previas sin reiniciar contador.');
   if(count!==null&&count>=1&&(elapsed===null||elapsed<5))hold('adrenaline-im','Repetición IM calculable solo tras≥5 min; persistencia/deterioro requiere experto sin esperar al formulario.');
   if(count!==null&&count>=2)hold('adrenaline-im','Compromiso tras2 dosis: circuito refractario experto del canon; este registro inicial no sustituye su revisión.');
   if(!['yes','no'].includes(c.shock))hold('crystalloid','Valorar hipoperfusión/shock para fluidos.');
   add('adrenaline-im','Adrenalina IM · primera línea','500 microgramos =0.5 mg =0.5 mL de1 mg/mL','IM muslo anterolateral','Administrar de inmediato si ABC comprometido; repetir a5 min si persiste.','NO diluir a0.1 mg/mL ni usar bolo IV. Alergias/riesgos relativos no deben retrasar este tratamiento vital.','Dosis del contrato ya aceptado, no nueva aprobación de ese contrato.',['anaphylaxis']);
   if(c.shock==='yes')add('crystalloid','Cristaloide isotónico','500 mL inicial, reevaluar hacia500–1000 mL según respuesta','IV','Bolo rápido en shock; reevaluar perfusión/congestión antes de repetir.','No sustituye adrenalina ni impone litros acumulados a todo paciente.','Solo hipoperfusión, producto y vía revisados.',['anaphylaxis']);
  }else if(key==='hipoglucemia-adulto'){
-  const raw=num(c.glucose,0.1,1000),glucose=raw===null?null:c.glucoseUnit==='mgdl'?raw/18:c.glucoseUnit==='mmol'?raw:null;
+  const raw=readPlanNumber(c,'glucose',0.1,1000),glucose=raw===null?null:c.glucoseUnit==='mgdl'?raw/18:c.glucoseUnit==='mmol'?raw:null;
   if(glucose===null||glucose>=4)hold(['oral-glucose','iv-glucose','glucagon'],'Este tratamiento corrector requiere glucemia medida<4 mmol/L (72 mg/dL) y unidad explícita; no tratar una cifra normal.');
   if(!['safe','unsafe'].includes(c.swallow))hold(['oral-glucose','iv-glucose','glucagon'],'Aclarar deglución/consciencia.');if(!['oral','iv10','iv20','glucagon'].includes(c.option))hold(['oral-glucose','iv-glucose','glucagon'],'Elegir UNA vía de corrección.');
   // B2 · MED-HIPOGLUCEMIA-RECUR-DESTINO-20261205 v2 (aprobada): guardas sin dosis nuevas.
@@ -258,7 +254,7 @@ export function verifiedFrequentPlan(key:string,c:FrequentContext){
    }
   }
   {// P1-3: guarda real en unidad nativa, sin conversión: ≥4,0 mmol/L o ≥72 mg/dL. PR228 7542791393: 70–71 mg/dL se redondea operativamente a 72 conservando el valor medido.
-   const post=c.postGlucoseUnit==='mmol'?num(c.postGlucose,0.1,60):c.postGlucoseUnit==='mgdl'?num(c.postGlucose,1,1000):null;
+   const post=c.postGlucoseUnit==='mmol'?readPlanNumber(c,'postGlucose',0.1,60):c.postGlucoseUnit==='mgdl'?readPlanNumber(c,'postGlucose',1,1000):null;
    const band=c.postGlucoseUnit==='mgdl'&&post!==null&&post>=70&&post<72;
    const reached=post!==null&&(c.postGlucoseUnit==='mmol'?post>=4.0:post>=72||band);
    const rounding=band?`Recontrol medido ${c.postGlucose.trim()} mg/dL (valor original conservado) · redondeo operativo a 72 mg/dL por decisión del propietario (PR228 7542791393). `:'';

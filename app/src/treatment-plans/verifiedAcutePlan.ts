@@ -1,11 +1,12 @@
-import {formatNumber,parseDecimal} from '../lib/format';
+import {readPlanNumber,type PlanNumericContext} from './planNumeric';
+import {formatNumber} from '../lib/format';
 import {actionChecks,type ActionBlock} from './actionReview';
 import type {ActionStatus, PlanAction} from './planAction';
 import evidence from './acuteEvidence.json';
 
 export const acuteEvidence = evidence;
 export type AcuteCondition = 'sepsis-shock' | 'edema-agudo-pulmon';
-export type AcuteContext = {
+export type AcuteContext = PlanNumericContext & {
   caseText: string; weight: string; crcl: string; sbp: string; spo2: string;
   allergy: string; scope: string; phenotype: string; focus: string; resistance: string; mrsa: string;
   fluid: boolean; obesity: string; resuscitationWeight: string; respiratoryRisk: string;
@@ -14,7 +15,7 @@ export type AcuteContext = {
   contextReviewed: boolean; betaMode:string; betaReason:string; loopFactor:string;
 };
 export const emptyAcuteContext: AcuteContext = {
-  caseText:'',weight:'',crcl:'',sbp:'',spo2:'',allergy:'',scope:'',phenotype:'',focus:'',resistance:'',mrsa:'',
+  numericEntries:{},caseText:'',weight:'',crcl:'',sbp:'',spo2:'',allergy:'',scope:'',phenotype:'',focus:'',resistance:'',mrsa:'',
   fluid:false,obesity:'',resuscitationWeight:'',respiratoryRisk:'',nitrateContra:'',nitrateHemodynamics:'',priorLoop:'',priorDose:'',
   furoDose:'',congestion:false,vasopressin:false,hydrocortisone:false,dobutamine:false,
   preparationVerified:false,contextReviewed:false,betaMode:'',betaReason:'',loopFactor:'',
@@ -27,10 +28,6 @@ export const sepsisFoci = [
   ['lung','Pulmonar · NAC, no neumonía hospitalaria'],['urine','Urinario complicado'],['abdomen','Intraabdominal complicado'],
   ['unknown','Foco todavía no identificado · selección empírica amplia'],
 ] as const;
-const number=(raw:string,min:number,max:number)=>{
-  const value=/^\d+(?:\.\d+)?$/.test(raw.trim())?parseDecimal(raw):null;
-  return value!==null&&value>=min&&value<=max?value:null;
-};
 const fmt = (n:number) => formatNumber(n,'es-ES',2);
 export const nitrateConfirmation = (sbp:string) => `confirmed:${sbp}`;
 
@@ -38,7 +35,7 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
   const actions:PlanAction[]=[];
   const {missing,blocks,hold}=actionChecks();
  const warnings:string[]=[],lines:AcuteLine[]=[];
-  const weight=number(c.weight,1,500),crcl=number(c.crcl,0,300),sbp=number(c.sbp,20,300),spo2=number(c.spo2,1,100);
+  const weight=readPlanNumber(c,'weight',1,500),crcl=readPlanNumber(c,'crcl',0,300),sbp=readPlanNumber(c,'sbp',20,300),spo2=readPlanNumber(c,'spo2',1,100);
   const initial:string[]=[],monitoring:string[]=[],destination:string[]=[];
   const add=(line:AcuteLine)=>lines.push(line);
   if(!c.caseText.trim())hold('treatments','Añade el caso sintético que se está revisando.');
@@ -104,7 +101,7 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
       if(weight===null)hold('vancomycin','Falta peso real para la carga de vancomicina.');
     }
     if(c.fluid||c.phenotype==='shock'){
-      const basis=c.obesity==='no'?weight:c.obesity==='yes'?number(c.resuscitationWeight,1,500):null;
+      const basis=c.obesity==='no'?weight:c.obesity==='yes'?readPlanNumber(c,'resuscitationWeight',1,500):null;
       if(basis===null)hold('crystalloid','Para fluidos: aclarar obesidad y peso de reanimación. Si IMC>30, indicar peso ideal/ajustado revisado; no usar automáticamente el real.');
       add({id:'crystalloid',name:'Cristaloide IV · preferentemente equilibrado',dose:basis===null?'Peso de reanimación pendiente':`Referencia inicial 30 mL/kg = ${fmt(30*basis)} mL en las primeras 3 h`,route:'IV',timing:'Fraccionar y reevaluar tras cada aporte; no es un bolo único automático ni una orden de completar volumen pese a sobrecarga.',administration:'Individualizar volumen/ritmo y respuesta dinámica; vigilar edema pulmonar, congestión y perfusión. Si shock inestable, soporte vasoactivo concurrente puede ser necesario.',condition:'Hipoperfusión inducida por sepsis o shock, no toda sepsis normoperfundida.',sources:['ssc2026']});
     }
@@ -129,11 +126,11 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
     const giveDiuretic=c.phenotype!=='shock'||c.congestion;
     if(giveDiuretic){
       if(!['no','yes'].includes(c.priorLoop))hold('furosemide','Aclarar uso previo de diurético de asa.');
-      const prior=number(c.priorDose,1,1500),factor=number(c.loopFactor,1,2.5);
+      const prior=readPlanNumber(c,'priorDose',1,1500),factor=readPlanNumber(c,'loopFactor',1,2.5);
       const validFactor=[1,2,2.5].includes(factor??0);
       const daily=prior!==null&&validFactor?prior*factor!:null;
       const validDaily=daily!==null&&daily<=1500;
-      const dose=c.priorLoop==='yes'?(validDaily?daily/2:null):number(c.furoDose,20,40);
+      const dose=c.priorLoop==='yes'?(validDaily?daily/2:null):readPlanNumber(c,'furoDose',20,40);
       if(c.priorLoop==='no'&&![20,40].includes(dose??0))hold('furosemide','Elegir inicio20 o40 mg IV de la ficha para paciente sin diurético previo.');
       if(c.priorLoop==='yes'&&(!validDaily||prior===null))hold('furosemide','Falta equivalente oral DIARIO de furosemida y factor1/2/2.5 elegido; el total IV diario no puede exceder1500 mg. No se usa un máximo diario como dosis inicial.');
       add({id:'furosemide',name:'Furosemida · congestión confirmada',dose:dose===null?'Dosis inicial pendiente':c.priorLoop==='yes'?`${fmt(dose)} mg por administración; ${fmt(daily!)} mg/24 h en total`:`${fmt(dose)} mg iniciales`,route:'IV lenta',timing:c.priorLoop==='yes'?'Candidato fraccionado cada12 h; reevaluar respuesta antes de mantener o escalar, no administrar el total diario en un bolo.':'Reevaluar diuresis a30–60 min; repetición/aumento solo tras revisar respuesta y perfusión.',administration:'No exceder4 mg/min; en insuficiencia renal avanzada descrita en ficha, no exceder2.5 mg/min. Volumen en mL solo tras verificar producto exacto.',condition:c.priorLoop==='yes'?`Equivalente oral previo revisado: ${c.priorDose} mg/24 h; factor elegido: ${c.loopFactor}. Perfil ACC2024 fraccionado, no pauta ESC ni conversión automática de otros diuréticos.`:'Congestión; referencia inicial20–40 mg IV de la ficha. Considerar edad, función renal, respuesta y estado de volumen.',sources:['furo','nice',...(c.priorLoop==='yes'?['accLoop' as const,'accLoopExample' as const]:[])]});

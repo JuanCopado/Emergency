@@ -1,4 +1,5 @@
-import {formatNumber,parseDecimal} from '../lib/format';
+import {readPlanNumber} from './planNumeric';
+import {formatNumber} from '../lib/format';
 import {actionChecks,type ActionBlock} from './actionReview';
 import type {PlanAction} from './planAction';
 import fourEvidence from './fourPlanEvidence.json';
@@ -17,10 +18,6 @@ export type FourContext=AcuteContext & {
 export const emptyFourContext:FourContext={...emptyAcuteContext,branch:'',option:'',bleeding:'',recentAnticoagulant:'',hit:'',riskReviewed:false,lyticClear:false,framework:'',advancedBlock:'',atropineGiven:'',secondary:'',ischaemia:'',imaging:'',onsetMinutes:'',dbp:'',glucose:'',glucoseUnit:'',nihss:'',disabling:'',swallow:'',priorIVTHours:'',controlImaging:'',cardioembolic:'',steroid:'',steroidContra:'',capConfirmed:false,contraBP:'',evtStatus:'',evtHours:'',bpTarget:'',bpIndication:'',antihypertensive:'',insulinIntensive:''};
 export type FourLine=Omit<AcuteLine,'sources'>&{sources:string[]};
 export type FourPlan={condition:FourCondition;revision:string;lines:FourLine[];initial:string[];monitoring:string[];destination:string[];warnings:string[];actions:PlanAction[];blocks:ActionBlock[];missing:string[];sourceIds:string[];runtimeAllowed:false;context:FourContext};
-const n=(raw:string,min=0,max=10000)=>{
-  const value=/^\d+(?:\.\d+)?$/.test(raw.trim())?parseDecimal(raw):null;
-  return value!==null&&value>=min&&value<=max?value:null;
-};
 const f=(value:number)=>formatNumber(value,'es-ES',2);
 export function metalyseStrokeBand(weight:number):number{return weight<60?15:weight<70?17.5:weight<80?20:weight<90?22.5:25;}
 
@@ -29,7 +26,7 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
  const initial:string[]=[],monitoring:string[]=[],destination:string[]=[],warnings:string[]=[];
  const actions:PlanAction[]=[];
  let lines:FourLine[]=[];
- const weight=n(c.weight,20,300),crcl=n(c.crcl,0,300),sbp=n(c.sbp,20,300),spo2=n(c.spo2,1,100),add=(line:FourLine)=>lines.push(line);
+ const weight=readPlanNumber(c,'weight',20,300),crcl=readPlanNumber(c,'crcl',0,300),sbp=readPlanNumber(c,'sbp',20,300),spo2=readPlanNumber(c,'spo2',1,100),add=(line:FourLine)=>lines.push(line);
  if(c.weight.trim()&&weight===null)hold(['noradrenaline','pe-alteplase','enoxaparin','ufh','fondaparinux','dopamine','stroke-ivt','stroke-tenecteplase','stroke-alteplase'],'Peso fuera del intervalo operativo20–300 kg o no numérico: verificar dato/individualizar, no calcular automáticamente. No es una contraindicación clínica por peso.');
  if(!c.caseText.trim())hold('treatments','Añadir el caso sintético concreto.');
  if(c.scope!=='standard')hold('treatments','Este candidato cubre adulto no gestante, sin diálisis, lesión renal aguda ni hepatopatía grave; individualizar fuera de ese alcance.');
@@ -131,7 +128,7 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
      'Con shock, síncope, isquemia o IC grave: preparar estimulación transcutánea y ayuda experta. Confirmar captura MECÁNICA/pulso, no solo espiga/captura eléctrica. Analgesia/sedación titulada por equipo competente sin retrasar estimulación; su dosis no se inventa aquí.');
    if(c.branch==='unstable'){
      if(c.advancedBlock==='no'){
-       const dose=c.framework==='aha'?1:0.5,received=n(c.atropineGiven,0,3);
+       const dose=c.framework==='aha'?1:0.5,received=readPlanNumber(c,'atropineGiven',0,3);
        if(received===null||Math.abs(received/dose-Math.round(received/dose))>1e-8)hold('atropine','Aclarar atropina acumulada y coherencia con el marco elegido; no fabricar una dosis parcial ni reiniciar el contador.');
        if(received!==null&&received<=3-dose)add({id:'atropine',name:`Atropina · ${c.framework==='aha'?'AHA':'ERC/RCUK'}`,dose:`${f(dose)} mg (${f(dose*1000)} microgramos) por bolo`,route:'IV',timing:`Repetir cada3–5 min si precisa; máximo acumulado3 mg. Declarado previo: ${f(received)} mg; restante hasta máximo: ${f(3-received)} mg.`,administration:'No reiniciar la dosis acumulada al cambiar el formulario; repetir solo tras valorar respuesta. Revisar presentación exacta.',condition:'Bradicardia con compromiso; no retrasar estimulación si respuesta inadecuada.',sources:[c.framework==='aha'?'ahaBrady2025':'erc2025']});
        else if(received===3)warnings.push('Atropina acumulada3 mg: no proponer otro bolo; valorar estimulación/puente.');
@@ -159,9 +156,9 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
    monitoring.push('ECG y pulso/perfusión continuos, presión frecuente, corrección de causa reversible. Si intoxicación, seguir el protocolo específico sin extrapolar esta pauta general.');
    destination.push(c.branch==='stable'?'Observación y valoración de riesgo de asistolia; MobitzII/bloqueo completo/QRS ancho requieren ayuda experta aunque la presión sea normal.':'Ayuda experta y entorno monitorizado; estimulación transvenosa si necesaria, sin retrasarla por dosis repetidas ineficaces.');
  }else{
-   const dbp=n(c.dbp,10,200),minutes=n(c.onsetMinutes,0,10080),nihss=n(c.nihss,0,42);
+   const dbp=readPlanNumber(c,'dbp',10,200),minutes=readPlanNumber(c,'onsetMinutes',0,10080),nihss=readPlanNumber(c,'nihss',0,42);
    const mmol=c.glucoseUnit==='mmol';
-   const glucose=n(c.glucose,mmol?0.1:1,mmol?80:1000);
+   const glucose=readPlanNumber(c,'glucose',mmol?0.1:1,mmol?80:1000);
    const lowGlucose=glucose!==null&&glucose<(mmol?60/18:60);
    if(c.imaging!=='no-bleed')hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','aspirin','clopidogrel','nicardipine'],'Neuroimagen debe excluir HIC antes de tratar como ictus isquémico; una hemorragia exige otro protocolo.');
    if(dbp===null||glucose===null||minutes===null)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','nicardipine'],'Faltan diastólica, glucemia y minutos desde última vez bien; no inferirlos del texto.');
@@ -190,7 +187,7 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
      {id:'stroke-monitor',title:'Vigilancia y destino',status:'INDICADO',source:'stroke2026',detail:'Unidad de ictus o traslado al centro adecuado. Monitorizar neurología, PA, ritmo, SpO₂, temperatura y glucemia. Deterioro neurológico: valoración y neuroimagen urgente. Aplicar la frecuencia de vigilancia específica si se reperfunde.'},
    );
    // MED-ICTUS-DISFAGIA-PA-20261205 v2.1 C21 · AHA/ASA 2026 §4.3 y §4.5. Solo evaluación; no habilita objetivos intensivos.
-   const evtHours=n(c.evtHours,0,720),evtSuccess=c.evtStatus==='success-anterior',postIVT=c.branch==='post-ivt';
+   const evtHours=readPlanNumber(c,'evtHours',0,720),evtSuccess=c.evtStatus==='success-anterior',postIVT=c.branch==='post-ivt';
    if(c.bpTarget==='intensive-lt140'){
      const separate=c.bpIndication==='documented';
      if(evtSuccess&&evtHours===null){
@@ -247,7 +244,7 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
    }
    if(c.branch==='post-ivt'){
      if(c.controlImaging==='bleed')hold(['stroke-monitor','monitoring','destination'],'Hemorragia en imagen de control: activar protocolo hemorrágico y valoración urgente a cualquier hora, no validar vigilancia isquémica rutinaria.');
-     const hours=n(c.priorIVTHours,0,720);
+     const hours=readPlanNumber(c,'priorIVTHours',0,720);
      if(hours===null)hold(['monitoring','destination'],'Indicar horas transcurridas desde IVT para esta fase.');
      if(hours!==null&&hours<24)warnings.push('Antes de24 h postIVT: no se incluye AAS/P2Y12/anticoagulante; vigilancia y neuroimagen urgente si deterioro.');
      if(hours!==null&&hours>=24&&c.controlImaging==='no-bleed')warnings.push('Ya≥24 h e imagen de control sin hemorragia: decidir antitrombótico según etiología y equipo. Esta fase no agrega automáticamente AAS ni anticoagulación.');

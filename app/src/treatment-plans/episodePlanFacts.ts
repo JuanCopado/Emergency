@@ -1,3 +1,4 @@
+import type {PlanContextValue} from './planNumeric';
 import {parseDecimal,parseMatchedDecimal} from '../lib/format';
 import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
@@ -493,8 +494,10 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
 }
 
 /** Apply episode restrictions after merging so persisted manual values cannot reappear at calculation time. */
-export function contextForPlan<T extends Record<string,string|boolean>>(local:T,episode:EpisodePlanFacts):T {
-  const merged:Record<string,string|boolean>={...local,...episode.values,caseText:episode.caseText||local.caseText};
+export function contextForPlan<T extends Record<string,PlanContextValue>>(local:T,episode:EpisodePlanFacts):T {
+  const merged:Record<string,PlanContextValue>={...local,...episode.values,caseText:episode.caseText||local.caseText};
+  const entries=local.numericEntries;
+  if(Object.hasOwn(local,'numericEntries'))merged.numericEntries=entries&&typeof entries==='object'&&!Array.isArray(entries)&&(!episode.caseText||episode.caseText===local.caseText)?Object.fromEntries(Object.entries(entries).filter(([key])=>!Object.hasOwn(episode.values,key)&&!episode.conflicts.includes(key as Field))):{};
   for(const key of episode.conflicts)merged[key]='';
   if(episode.conflicts.includes('weight'))merged.resuscitationWeight='';
   if(episode.conflicts.includes('age')){merged.age='';merged.scope='';merged.weight='';}
@@ -503,7 +506,7 @@ export function contextForPlan<T extends Record<string,string|boolean>>(local:T,
   if(episode.needsReview.includes('anticoagulation'))merged.recentAnticoagulant='';
   if(episode.needsReview.includes('creatinine')){merged.crcl='';merged.egfr='';}
   if(episode.blocking || (episode.values.age!==undefined && Number(episode.values.age)<18)){
-    for(const key of Object.keys(merged))if(key!=='caseText')merged[key]=typeof merged[key]==='boolean'?false:'';
+    for(const key of Object.keys(merged))if(key!=='caseText')merged[key]=key==='numericEntries'?{}:typeof merged[key]==='boolean'?false:'';
   }
   return merged as T;
 }
