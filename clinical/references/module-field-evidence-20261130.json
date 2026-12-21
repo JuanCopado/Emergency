@@ -982,7 +982,7 @@
    "module_id": "acute-respiratory-failure",
    "registry_primary_source": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
    "registry_status": "green",
-   "bullets": 101,
+   "bullets": 99,
    "dose_statements": 25,
    "cited": 3,
    "pending_evidence_fields": [
