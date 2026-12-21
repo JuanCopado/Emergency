@@ -3251,12 +3251,15 @@
    ],
    "calculators_named": {
     "scales": [
-     "heart"
+     "heart",
+     "ich-score",
+     "nihss"
     ],
     "formulas": []
    },
    "reachable_by_fast": [
-    "heart"
+    "heart",
+    "nihss"
    ],
    "reachable_by_tests": [],
    "drugs_named": [],
@@ -3480,16 +3483,21 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": [
      "map"
     ]
    },
    "reachable_by_fast": [
+    "heart",
     "map"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "propofol"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
