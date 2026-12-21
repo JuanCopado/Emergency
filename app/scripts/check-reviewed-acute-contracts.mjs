@@ -128,10 +128,10 @@ function expectedDisplay(value, nested = false) {
   if (Array.isArray(value)) return {kind: 'array', items: value.map(item => expectedDisplay(item, true))};
   // La concentración {value, unit, role} se presenta en una sola línea compacta (F-10), con el valor íntegro.
   if (typeof value === 'object' && typeof value.value === 'number' && typeof value.unit === 'string' && Object.keys(value).every(k => ['value', 'unit', 'role'].includes(k))) {
-    return {kind: 'scalar', text: norm(`${String(value.value).replace('.', ',')} ${value.unit}${value.role ? ` · ${value.role}` : ''}`)};
+    return {kind: 'scalar', text: norm(`${String(value.value)} ${value.unit}${value.role ? ` · ${value.role}` : ''}`)};
   }
   if (typeof value === 'object') return {kind: 'object', entries: Object.entries(value).map(([key, item]) => ({key: key.replaceAll('_', ' '), value: expectedDisplay(item, true)}))};
-  const text = typeof value === 'number' ? Number.isFinite(value) ? String(value).replace('.', ',') : '—'
+  const text = typeof value === 'number' ? Number.isFinite(value) ? String(value) : '—'
     : typeof value === 'boolean' ? value ? 'Sí' : 'No' : String(value).replace(/\*\*/g, '').replace(/^\s*(?:[-*]|#{1,6})\s+/gm, '');
   return {kind: 'scalar', text: norm(text)};
 }

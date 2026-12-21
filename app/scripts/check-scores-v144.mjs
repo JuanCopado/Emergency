@@ -33,7 +33,7 @@ await withClinicalApp(async({page,base,browser})=>{
           return;
         }
         let expected = String(value);
-        if (typeof value === 'number') expected = expected.replace('.', ',');
+        if (typeof value === 'number') expected = String(value);
         if (typeof value === 'boolean') expected = value ? 'Sí' : 'No';
         assert(visible.includes(expected), `UI omitted ${expected}`);
       }

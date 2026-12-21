@@ -113,7 +113,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await cg.getByTestId('fast-score-field-sex').selectOption('"male"');
   const cgShown = await cg.getByTestId('fast-formula-value').innerText();
   const cgExpected = await engineFormula(page, 'cockcroft-gault', { Scr: 1.2, age: 70, weight_kg: 80, sex: 'male' });
-  assert.ok(cgShown.includes(String(cgExpected).replace('.', ',')), `Cockcroft-Gault shows the engine value ${cgExpected}: ${cgShown}`);
+  assert.ok(cgShown.includes(String(cgExpected)), `Cockcroft-Gault shows the engine value ${cgExpected}: ${cgShown}`);
   assert.match(cgShown, /mL\/min/);
   const ckd = page.getByTestId('fast-score-answer-ckd-epi-2021');
   await ckd.getByTestId('fast-score-field-sex').selectOption('"male"');
@@ -178,7 +178,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
     await openFast(page, base, language, text);
     const shown = await page.getByTestId('fast-score-answer-bmi').getByTestId('fast-formula-value').innerText();
     const digits = String(Math.round(bmiExpected * 100) / 100);
-    assert.ok(shown.replace(',', '.').includes(digits.slice(0, 4)) && /kg\/m2/.test(shown), `${language}: BMI ${bmiExpected} with unit, got ${shown}`);
+    assert.ok(shown.includes(digits.slice(0, 4)) && /kg\/m2/.test(shown), `${language}: BMI ${bmiExpected} with unit, got ${shown}`);
     report.journeys.push({ id: `bmi-${language}`, value: bmiExpected });
   }
 
@@ -191,8 +191,8 @@ await withClinicalApp(async ({ page, base, browser }) => {
   assert.equal(await page.getByTestId('fast-score-answer-anion-gap').count(), 0);
   const winterExpected = await engineFormula(page, 'winter-pco2', { HCO3: 14, sample_type: 'arterial' });
   const cao2Expected = await engineFormula(page, 'cao2', { Hb: 14, SaO2: 98, PaO2: 80, sample_type: 'arterial' });
-  assert.ok(winterShown.replace(',', '.').includes(String(winterExpected)), `Winter ${winterExpected}: ${winterShown}`);
-  assert.ok(cao2Shown.replace(',', '.').includes(String(cao2Expected).slice(0, 6)), `CaO2 ${cao2Expected}: ${cao2Shown}`);
+  assert.ok(winterShown.includes(String(winterExpected)), `Winter ${winterExpected}: ${winterShown}`);
+  assert.ok(cao2Shown.includes(String(cao2Expected).slice(0, 6)), `CaO2 ${cao2Expected}: ${cao2Shown}`);
   report.journeys.push({ id: 'blood-gas-es', winter: winterExpected, cao2: cao2Expected });
 
   // Respiratory and haemodynamic formulas in the four languages: the shown value equals the engine for the values written.
@@ -207,7 +207,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
     await openFast(page, base, language, text);
     const rox = page.getByTestId('fast-score-answer-rox');
     const shown = await rox.getByTestId('fast-formula-value').innerText();
-    assert.ok(shown.replace(',', '.').includes(String(Math.round(roxExpected * 100) / 100).slice(0, 5)), `${language}: ROX ${roxExpected}, got ${shown}`);
+    assert.ok(shown.includes(String(Math.round(roxExpected * 100) / 100).slice(0, 5)), `${language}: ROX ${roxExpected}, got ${shown}`);
     report.journeys.push({ id: `rox-${language}`, value: roxExpected });
   }
   await openFast(page, base, 'es', 'resistencia vascular sistémica: PAM 70 mmHg, PVC 5 mmHg, gasto cardíaco 5 L/min');
