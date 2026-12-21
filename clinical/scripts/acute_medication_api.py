@@ -8,7 +8,9 @@ from acid_base_hyperglycemia import calculate as hyperglycemia_calculate
 from copy import deepcopy
 from pathlib import Path
 
-from acute_medication_contracts import regimens
+from acute_medication_contracts import (
+    regimens, JBDS02_DOSE_ADVICE, JBDS02_ADVICE_PREFIX, JBDS06_WEIGHT_ADVICE, JBDS06_ADVICE_PREFIX,
+)
 from clinical_note_exporter import export_sections_pdf, export_sections_docx
 from pediatric_numbers import finite_tree, finite_number, finite_result
 import acute_reviewed_status
@@ -33,6 +35,99 @@ def _section(bundle, module):
     return preamble, body
 
 
+def _insulin_source_projection(body):
+    """Replace superseded preparation with verbatim canonical safety extracts.
+
+    The complete module stays unchanged on disk. Bind omitted paragraphs by hash
+    so an edit there also invalidates prior calculations and confirmed exports.
+    """
+    bindings = (
+        ('- For DKA or mixed DKA/HHS, use soluble/regular insulin IV',
+         '- **Retained from the pre-existing DKA insulin line (preparation sentence excluded; wording otherwise verbatim):**',
+         'A practical pump preparation is 100 units in a final volume of 100 mL compatible 0.9% saline = 1 unit/mL: the numeric units/h equals mL/h. '),
+        ('- **Execution-isolation discrepancy (pending coordinator action):**',
+         '- **Retained execution-isolation warning (wording verbatim):**', None),
+        ('- **Source discrepancy (pre-existing line unchanged; owner decision required):** **Insulin — preserved unverified pump example:**',
+         '- **Retained from the unverified pump example (preparation sentence excluded; wording otherwise verbatim):**', None),
+    )
+    lines = body.splitlines()
+    omitted = []
+    replacements = {}
+    for old_prefix, retained_prefix, excluded_sentence in bindings:
+        old = [line for line in lines if line.startswith(old_prefix)]
+        retained = [line for line in lines if line.startswith(retained_prefix)]
+        if len(old) != 1 or len(retained) != 1:
+            raise ValueError('Canonical insulin preparation changed; reconcile source projection')
+        if excluded_sentence is not None:
+            if old[0].count(excluded_sentence) != 1:
+                raise ValueError('Canonical insulin preparation sentence changed; reconcile source projection')
+            expected = old[0][2:].replace(excluded_sentence, '', 1)
+        elif old_prefix.startswith('- **Execution-isolation'):
+            expected = old[0].rsplit('. ', 1)[1]
+        else:
+            expected = old[0].split('. ', 1)[1]
+        if retained[0] != retained_prefix + ' ' + expected:
+            raise ValueError('Canonical retained insulin wording changed; reconcile source projection')
+        omitted.append(old[0])
+        replacements[old[0]] = retained[0]
+    verification_label = '**preparation not verified for execution**'
+    label_line = '- **Retained verification label from the unverified pump example (wording verbatim):** ' + verification_label
+    if verification_label not in omitted[-1] or lines.count(label_line) != 1:
+        raise ValueError('Canonical insulin verification label changed; reconcile source projection')
+    projected = [replacements.get(line, line) for line in lines if line not in replacements.values()]
+    return '\n'.join(projected), {
+        'kind': 'canonical_excerpts',
+        'reason': 'Owner decision 2026-12-21: JBDS preparation; superseded preparation and governance remain in the canonical file; safety extracts replace them verbatim. Mixed JBDS and C24 paragraphs remain visible in full.',
+        'full_body_sha256': hashlib.sha256(body.encode('utf-8')).hexdigest(),
+        'omitted_paragraph_sha256': [hashlib.sha256(line.encode('utf-8')).hexdigest() for line in omitted],
+    }
+
+
+def _insulin_advice_reference(body):
+    """Bind both source conditions; render them only in the applicable result.
+
+    The projection's full-body hash still binds the complete canonical section.
+    Neither the reference lines nor their unit discrepancy are dose algorithms.
+    """
+    lines = body.splitlines()
+    for advice in JBDS02_DOSE_ADVICE:
+        line = JBDS02_ADVICE_PREFIX + advice
+        if lines.count(line) != 1:
+            raise ValueError('Canonical JBDS 02 dose advice changed; reconcile contract')
+        lines.remove(line)
+    return '\n'.join(lines)
+
+
+def _insulin_hhs_advice_reference(body):
+    """Bind the HHS-only condition, excluding it from unconditional insulin prose."""
+    lines = body.splitlines()
+    for advice in JBDS06_WEIGHT_ADVICE:
+        line = JBDS06_ADVICE_PREFIX + advice
+        if lines.count(line) != 1:
+            raise ValueError('Canonical JBDS 06 weight advice changed; reconcile contract')
+        lines.remove(line)
+    return '\n'.join(lines)
+
+
+def _insulin_dose_warnings(row, dose, inputs):
+    if row['id'] in ('insulin-dka', 'insulin-mixed') and dose > 15:
+        return {'warnings': list(JBDS02_DOSE_ADVICE)}
+    if row['id'] == 'insulin-hhs' and (inputs['weight_kg'] < 50 or inputs['weight_kg'] > 140):
+        return {'warnings': list(JBDS06_WEIGHT_ADVICE)}
+    return {}
+
+
+def _contract_source(row):
+    """Canonical section for a contract; insulin contracts get the projection."""
+    preamble, body = _section(row['bundle'], row['module'])
+    if row['model'] != 'insulin':
+        return preamble, body, {}
+    body, projection = _insulin_source_projection(body)
+    body = _insulin_advice_reference(body)
+    body = _insulin_hhs_advice_reference(body)
+    return preamble, body, {'projection': projection}
+
+
 def catalog():
     evidence = json.loads((ROOT / 'references/evidence-registry.json').read_text(encoding='utf-8'))['modules']
     localization = json.loads((ROOT / 'qa/localization-portugal-azores.json').read_text(encoding='utf-8'))['items']
@@ -55,7 +150,7 @@ def catalog():
                         or condition.get('equals') not in driver['options']
                         or set(condition) != {'key', 'equals'}):
                     raise ValueError('Invalid conditional input in contract: ' + row['id'])
-        preamble, body = _section(row['bundle'], row['module'])
+        preamble, body, projected = _contract_source(row)
         for anchor in row['anchors']:
             if anchor not in body:
                 raise ValueError('Canonical source changed; reconcile contract: ' + row['id'])
@@ -64,6 +159,7 @@ def catalog():
             raise ValueError('Canonical product reference changed; reconcile contract: ' + row['id'])
         source = {'module': row['module'], 'path': 'clinical/modules/' + row['bundle'],
                   'preamble': preamble, 'body': body, 'evidence': evidence[row['module']], 'localization': local}
+        source.update(projected)
         if row.get('reviewed_workflow'):
             if row['reviewed_workflow'] not in REVIEWED_WORKFLOWS:
                 raise ValueError('Unknown reviewed workflow')
@@ -211,7 +307,7 @@ def _calculate(row, inputs):
     duration = row.get('duration_min', inputs.get('duration_min'))
     concentration = row.get('concentration')
     withdrawal = dose / concentration['value'] if concentration and concentration['role'] == 'stock' else None
-    return {'indication': row['label'], 'drug': row['drug'], 'route': row['route'],
+    result = {'indication': row['label'], 'drug': row['drug'], 'route': row['route'],
             'dose': dose, 'dose_unit': row['dose_unit'], 'concentration': concentration, 'components': components,
             'withdrawal_ml': withdrawal, 'administration_volume_ml': dose if row['model'] in ('volume', 'weight_volume') else dose / 1000 / concentration['value'] if row['model'] == 'adrenaline_im' else None, 'pump_ml_h': pump,
             'duration_min': duration, 'amount_per_hour': dose * 60 / duration if duration else None,
@@ -223,6 +319,8 @@ def _calculate(row, inputs):
             'monitoring_and_warnings': row['source']['body'],
             'limitations': row['limitations'], 'clinical_status': 'CLINICALLY_PENDING',
             'review_status': 'CLINICAL_REVIEW_REQUIRED', 'source': row['source']}
+    result.update(_insulin_dose_warnings(row, dose, inputs))
+    return result
 
 
 _SOURCE_PROSE = {'monitoring_and_warnings', 'source.body', 'source.preamble', 'source.contract_review.body'}
@@ -418,6 +516,10 @@ def _report_audit(row, source, source_revision, snapshot):
              f'Huella SHA-256 del registro íntegro (entradas, resultado y fuente): {fingerprint}',
              'El registro íntegro, con todos los campos internos y la evidencia completa, está en la exportación JSON.',
              'El cuerpo de la fuente canónica es el texto de «Vigilancia y advertencias»; no se repite aquí.']
+    if source.get('projection'):
+        audit.append('Fuente presentada como extractos canónicos: la receta histórica sustituida y el metatexto de gobernanza se excluyen por la decisión del propietario del 21/12/2026; '
+                     'las frases de seguridad se conservan literalmente y los párrafos mixtos JBDS/C24 permanecen íntegros. '
+                     f"El archivo canónico {source['path']} los conserva; la proyección y sus huellas constan en el JSON.")
     if source.get('preamble'):
         audit.append('Preámbulo de la fuente (original en inglés):\n' + _report_prose(source['preamble']))
     review = source.get('contract_review') or {}
@@ -447,6 +549,8 @@ def _human_report(row, inputs, result, source_revision, snapshot):
     missing = [label for k, label in fields if _empty(result.get(k)) and not (decision and k in ('drug', 'route'))]
     sections = [[heading, []], ['Estado del documento', status], ['Caso confirmado (datos introducidos)', case],
                 ['Orientación clínica' if decision else 'Resultado', outcome]]
+    if result.get('warnings'):
+        sections.append(['Avisos del resultado · original en inglés', result['warnings']])
     if result.get('next_actions'):
         sections.append(['Siguientes pasos', [_value('next_actions', a, result) for a in result['next_actions']]])
     if result.get('limitations'):

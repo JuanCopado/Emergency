@@ -50,6 +50,27 @@ def _urea_mmol(data):
     return value
 
 
+def _insulin_reference(weight, concentration):
+    dka_units_h = 0.1 * weight
+    lower_units_h = 0.05 * weight
+    reference = {
+        "dka_or_mixed_initial_units_h": dka_units_h,
+        "dka_after_glucose_below_250_units_h": lower_units_h,
+        "hhs_without_significant_ketosis_units_h": lower_units_h,
+        "safety": "Do not start insulin while potassium is below 3.5 mmol/L."}
+    if concentration is None:
+        reference["concentration_note"] = (
+            "Explicit insulin_concentration_units_ml is required to calculate "
+            "insulin pump rates in mL/h; no concentration is assumed.")
+    else:
+        reference.update({
+            "concentration_units_ml": concentration,
+            "dka_or_mixed_initial_ml_h": dka_units_h / concentration,
+            "dka_after_glucose_below_250_ml_h": lower_units_h / concentration,
+            "hhs_without_significant_ketosis_ml_h": lower_units_h / concentration})
+    return reference
+
+
 def calculate(data):
     ph = _number("ph", data.get("ph"))
     pco2 = _one_unit(data, "pco2_mm_hg", "pco2_kpa", MMHG_PER_KPA)
@@ -98,10 +119,9 @@ def calculate(data):
     insulin_concentration = _number(
         "insulin_concentration_units_ml",
         data.get("insulin_concentration_units_ml"))
-    if insulin_concentration is None:
-        insulin_concentration = 1.0
-    if insulin_concentration <= 0:
-        raise ValueError("insulin_concentration_units_ml must be positive")
+    if insulin_concentration is not None:
+        if insulin_concentration <= 0:
+            raise ValueError("insulin_concentration_units_ml must be positive")
 
     result = {}
     if ph is not None:
@@ -234,17 +254,7 @@ def calculate(data):
         result["hhs_criteria"] = hhs
 
     if weight is not None:
-        dka_units_h = 0.1 * weight
-        lower_units_h = 0.05 * weight
-        result["insulin_infusion_reference"] = {
-            "concentration_units_ml": insulin_concentration,
-            "dka_or_mixed_initial_units_h": dka_units_h,
-            "dka_or_mixed_initial_ml_h": dka_units_h / insulin_concentration,
-            "dka_after_glucose_below_250_units_h": lower_units_h,
-            "dka_after_glucose_below_250_ml_h": lower_units_h / insulin_concentration,
-            "hhs_without_significant_ketosis_units_h": lower_units_h,
-            "hhs_without_significant_ketosis_ml_h": lower_units_h / insulin_concentration,
-            "safety": "Do not start insulin while potassium is below 3.5 mmol/L."}
+        result["insulin_infusion_reference"] = _insulin_reference(weight, insulin_concentration)
 
     return result
 

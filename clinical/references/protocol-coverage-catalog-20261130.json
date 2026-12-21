@@ -241,17 +241,24 @@
    ],
    "calculators_named": {
     "scales": [
-     "nihss"
+     "abcd2",
+     "aspects",
+     "nihss",
+     "pc-aspects"
     ],
     "formulas": [
+     "map",
      "mgkg-dose"
     ]
    },
    "reachable_by_fast": [
-    "nihss"
+    "nihss",
+    "map"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1253,7 +1260,9 @@
     "anion-gap",
     "effective-osmolality"
    ],
-   "drugs_named": [],
+   "drugs_named": [
+    "angiotensin-ii"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },

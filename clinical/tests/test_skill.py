@@ -537,9 +537,11 @@ class ModularCoreTests(unittest.TestCase):
         self.assertTrue(result['dka_criteria']['all_present'])
         self.assertAlmostEqual(result['effective_serum_osmolality_mosm_kg'], 295)
         self.assertAlmostEqual(
-            result['insulin_infusion_reference']['dka_or_mixed_initial_ml_h'], 7)
+            result['insulin_infusion_reference']['dka_or_mixed_initial_units_h'], 7)
         self.assertAlmostEqual(
-            result['insulin_infusion_reference']['dka_after_glucose_below_250_ml_h'], 3.5)
+            result['insulin_infusion_reference']['dka_after_glucose_below_250_units_h'], 3.5)
+        self.assertFalse(any(key.endswith('_ml_h') for key in result['insulin_infusion_reference']))
+        self.assertIn('required', result['insulin_infusion_reference']['concentration_note'])
 
     def test_hhs_calculator_uses_all_four_domains(self):
         result = acid_base_hyperglycemia({
