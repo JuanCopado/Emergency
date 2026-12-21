@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 41,
+  "reachable_by_fast": 43,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -241,17 +241,24 @@
    ],
    "calculators_named": {
     "scales": [
-     "nihss"
+     "abcd2",
+     "aspects",
+     "nihss",
+     "pc-aspects"
     ],
     "formulas": [
+     "map",
      "mgkg-dose"
     ]
    },
    "reachable_by_fast": [
-    "nihss"
+    "nihss",
+    "map"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -340,12 +347,23 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "bmi",
+     "do2"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "bmi",
+    "do2"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -1077,7 +1095,9 @@
     "heart"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "angiotensin-ii"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1240,7 +1260,9 @@
     "anion-gap",
     "effective-osmolality"
    ],
-   "drugs_named": [],
+   "drugs_named": [
+    "angiotensin-ii"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1748,12 +1770,14 @@
    ],
    "calculators_named": {
     "scales": [
-     "heart"
+     "heart",
+     "nihss"
     ],
     "formulas": []
    },
    "reachable_by_fast": [
-    "heart"
+    "heart",
+    "nihss"
    ],
    "reachable_by_tests": [],
    "drugs_named": [],
@@ -1972,12 +1996,21 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "do2"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "do2"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "morphine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -3227,12 +3260,15 @@
    ],
    "calculators_named": {
     "scales": [
-     "heart"
+     "heart",
+     "ich-score",
+     "nihss"
     ],
     "formulas": []
    },
    "reachable_by_fast": [
-    "heart"
+    "heart",
+    "nihss"
    ],
    "reachable_by_tests": [],
    "drugs_named": [],
@@ -3261,6 +3297,7 @@
    "reachable_by_fast": [],
    "reachable_by_tests": [],
    "drugs_named": [
+    "ketamine",
     "midazolam",
     "propofol"
    ],
@@ -3455,16 +3492,21 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": [
      "map"
     ]
    },
    "reachable_by_fast": [
+    "heart",
     "map"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "propofol"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
