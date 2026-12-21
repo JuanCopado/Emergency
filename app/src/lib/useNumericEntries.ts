@@ -19,5 +19,6 @@ export function useNumericEntries(scope: string) {
     return saved?.context === context && saved.value.unit === unit && numericText(saved.value) === raw ? saved.value : raw;
   }, [context, entries]);
   const clear=useCallback(()=>setEntries({}),[]);
-  return { remember, entry, clear };
+  const forgetPrefix=useCallback((prefix:string)=>setEntries(old=>Object.fromEntries(Object.entries(old).filter(([key])=>!key.startsWith(prefix)))),[]);
+  return { remember, entry, clear, forgetPrefix };
 }

@@ -1,5 +1,5 @@
+import {clinicalNumber,type NumericEntry} from '../lib/clinicalNumber';
 import { parsePatientWeight } from '../lib/patientWeight';
-import { parseFiniteDecimal } from '../lib/format';
 import { carePathway, pathwaySelectionError, sequentialPair } from './conditionPlans';
 import { displayedRegimen, calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog,
   type Calculation, type Fields, type Gate, type Regimen } from './catalog';
@@ -47,7 +47,10 @@ const nonsteroidalPainRegimen = 'ibuprofen-pain-fever-home';
 export const historyFields = ['allergies', 'active_medications'] as const;
 export type HistoryField = typeof historyFields[number];
 export type Answers = Record<string, string>;
-export type Line = { regimen: Regimen; values: Answers; indicated: boolean };
+export type NumericReader=(field:string,raw:string,unit:string)=>NumericEntry;
+export const familyNumericUnits:Record<string,string>={age_months:'months',actual_weight_kg:'kg',ideal_weight_kg:'kg',adjusted_weight_kg:'kg',egfr_mL_min:'mL/min',selected_dose_per_kg:'mg/kg',selected_duration_days:'days',selected_volume_ml:'mL',concentration:'mg/mL'};
+const readNumber=(values:Answers,field:string,reader?:NumericReader)=>reader?.(field,values[field]??'',familyNumericUnits[field]??'')??values[field]??'';
+export type Line = { numeric?:NumericReader; regimen: Regimen; values: Answers; indicated: boolean };
 type GatedFact = Gate & { equals: boolean; required: boolean };
 export type RequestLine = { regimen: Regimen; body: Fields; productVerified: boolean; readyForReview: boolean; stage?: string };
 export type PlanResult = RequestLine & ({ response: Calculation; error?: never } | { response?: never; error: string });
@@ -126,9 +129,9 @@ export function preferredExternalConcentration(regimen: Regimen) {
 export const isExternalProduct = (selection: string | undefined) =>
   selection === 'external' || selection === 'preferred-external';
 
-export function externalProductConcentration(values: Answers) {
+export function externalProductConcentration(values: Answers, reader?:NumericReader) {
   if (!isExternalProduct(values.product_selection)) return undefined;
-  const concentration = parseFiniteDecimal(values.concentration ?? '');
+  const concentration = clinicalNumber(readNumber(values,'concentration',reader),{unit:'mg/mL'});
   return concentration !== null && concentration > 0 ? concentration : undefined;
 }
 
@@ -158,8 +161,8 @@ export function patientNumberFields(regimen: Regimen, values: Answers) {
   ])];
 }
 
-export function parsePlanAge(input = '') {
-  const age = parseFiniteDecimal(input);
+export function parsePlanAge(input:NumericEntry = '') {
+  const age = clinicalNumber(input,{unit:'months',minimum:'0',maximum:'216',exclusiveMaximum:true});
   return age !== null && age >= 0 && age < 216 ? age : null;
 }
 
@@ -235,7 +238,7 @@ export function contextNeedsAttention(lines: Line[], proposed: Answers) {
 }
 
 export function confirmedBatch(lines: Line[], values: Answers, confirmed: boolean, text: (s: string) => string,
-  externalReviewed = false, pathwayKey?: string): RequestLine[] {
+  externalReviewed = false, pathwayKey?: string, reader?:NumericReader): RequestLine[] {
   if (!confirmed) throw new Error(text('Confirma los criterios, antecedentes e indicaciones antes de calcular.'));
   const proposed = proposedContext(lines, values);
   if (contextNeedsAttention(lines, proposed))
@@ -244,12 +247,12 @@ export function confirmedBatch(lines: Line[], values: Answers, confirmed: boolea
     ...line, indicated: true, values: {
       ...line.values, product_verified: line.regimen.liquid_capable === true ? (line.values.concentration ? 'yes' : '') :
         line.values.product_selection === 'topical' ? 'yes' : '',
-      external_verified: externalReviewed && externalProductConcentration(line.values) !== undefined ? 'yes' : '',
+      external_verified: externalReviewed && externalProductConcentration(line.values,line.numeric) !== undefined ? 'yes' : '',
     },
-  })), { ...proposed, weight_reviewed: 'yes' }, text, pathwayKey);
+  })), { ...proposed, weight_reviewed: 'yes' }, text, pathwayKey,reader);
 }
 
-export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) => string, pathwayKey?: string): RequestLine[] {
+export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) => string, pathwayKey?: string, reader?:NumericReader): RequestLine[] {
   const ids = lines.map(line => line.regimen.id);
   if (pathwayKey) {
     const error = pathwaySelectionError(pathwayKey, ids);
@@ -263,13 +266,13 @@ export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) =
     throw new Error(text('Elige una sola pauta principal. Puedes cotejar las alternativas analgésicas por separado.'));
   const restriction = combinationRestriction(ids);
   if (restriction) throw new Error(text(restriction));
-  const age = parsePlanAge(values.age_months);
-  const weight = parsePatientWeight(values.actual_weight_kg ?? '');
+  const age = parsePlanAge(readNumber(values,'age_months',reader));
+  const weight = parsePatientWeight(readNumber(values,'actual_weight_kg',reader));
   if (age === null || weight === null) throw new Error(text('Comprueba la edad en meses y el peso real (1–180 kg).'));
   const allergies = checkedHistory(values, 'allergies');
   const medications = checkedHistory(values, 'active_medications');
   if (!allergies || !medications) throw new Error(text('Documenta alergias y medicación actual por separado.'));
-  return lines.map(({ regimen, values: local, indicated }) => {
+  return lines.map(({ regimen, values: local, indicated, numeric }) => {
     const restriction = ageRestriction(regimen, age);
     if (restriction) throw new Error(text(restriction));
     if (!indicated) throw new Error(text('Confirma expresamente la indicación de cada pauta elegida.'));
@@ -279,7 +282,7 @@ export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) =
         !sequentialPair(pathwayKey, regimen.id, other.regimen.id)).map(other => other.regimen.drug))],
     };
     if (regimen.weight_basis === 'ideal') {
-      const ideal = parsePatientWeight(values.ideal_weight_kg ?? '');
+      const ideal = parsePatientWeight(readNumber(values,'ideal_weight_kg',reader));
       if (ideal === null) throw new Error(text('Introduce el peso ideal explícito (1–180 kg) para la pauta que lo requiere.'));
       if (ideal !== weight && values.weight_reviewed !== 'yes')
         throw new Error(text('Coteja el peso real y el ideal antes de calcular.'));
@@ -290,8 +293,8 @@ export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) =
       if (values[fact.field] === 'yes' || values[fact.field] === 'no') patient[fact.field] = values[fact.field] === 'yes';
     }
     for (const field of patientNumberFields(regimen, values)) {
-      if (values[field]?.trim()) patient[field] = numericInput(values[field],
-        text(field === 'egfr_mL_min' ? 'Filtrado renal (mL/min)' : field.replaceAll('_', ' ')), true);
+      if (values[field]?.trim()) patient[field] = numericInput(readNumber(values,field,reader),
+        text(field === 'egfr_mL_min' ? 'Filtrado renal (mL/min)' : field.replaceAll('_', ' ')), true,familyNumericUnits[field]);
     }
     if (values.known_hepatic_impairment === 'yes' && values.hepatic_severity) patient.hepatic_severity = values.hepatic_severity;
     const list = concentrationsFor(regimen);
@@ -303,7 +306,7 @@ export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) =
     }, {
       dose: text('Dosis elegida'), duration: text('Duración elegida'), volume: text('Volumen elegido'),
       concentration: text('Concentración'), confirmProduct: text('Confirma la presentación exacta antes de calcular mL'),
-    });
+    }, Object.fromEntries(['selected_dose_per_kg','selected_duration_days','selected_volume_ml','concentration'].map(field=>[field,readNumber(local,field,numeric)])));
     const productVerified = regimen.liquid_capable === true ? Boolean(body.product) : local.product_verified === 'yes';
     const stage = pathwayKey ? carePathway(pathwayKey)?.slots.find(slot => slot.ids.includes(regimen.id))?.stage ?? undefined : undefined;
     return { regimen: displayedRegimen(regimen, local.mrsa_profile), body, productVerified, stage, readyForReview: productVerified &&

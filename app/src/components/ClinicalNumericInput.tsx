@@ -42,6 +42,14 @@ export function ClinicalNumericInput({ value, onChange, contract, scope, ...prop
       <input {...props} type="text" inputMode="decimal" lang="en" dir="ltr" autoComplete="off" spellCheck={false}
         aria-invalid={props['aria-invalid'] || (text && accepted === null ? true : undefined)} value={fraction === null ? text : whole.current} onChange={event => {
           setFraction(null); onChange(event.target.value);
+        }} onPaste={event=>{
+          props.onPaste?.(event);
+          if(event.defaultPrevented)return;
+          event.preventDefault();
+          const input=event.currentTarget;
+          const start=input.selectionStart??0,end=input.selectionEnd??input.value.length;
+          const raw=input.value.slice(0,start)+event.clipboardData.getData('text/plain')+input.value.slice(end);
+          setFraction(null);onChange(raw);
         }} />
       <button type="button" className="btn-ghost" disabled={props.disabled || !/^[0-9]+$/.test(text)}
         onClick={() => { whole.current = text; setFraction(''); onChange(''); requestAnimationFrame(() => fractionInput.current?.focus()); }}>

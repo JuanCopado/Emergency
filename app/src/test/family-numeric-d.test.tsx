@@ -1,0 +1,40 @@
+import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { afterEach, expect, it } from 'vitest';
+import PediatricOutpatient from '../pages/PediatricOutpatient';
+import { findRegimen } from '../pediatrics/catalog';
+import { snapshotPlan, type Answers, type NumericReader } from '../pediatrics/batchPlan';
+import { structuredDecimal, type NumericEntry } from '../lib/clinicalNumber';
+import { LANGUAGES } from '../i18n';
+import { renderAt } from './render';
+
+afterEach(cleanup);
+const patient: Answers = { age_months:'60',actual_weight_kg:'70.125',allergies_status:'none',active_medications_status:'none' };
+const line = { regimen:findRegimen('amoxicillin-aom')!,values:{},indicated:true };
+it('projects only the explicitly resolved weight and revalidates its unit and 1–180 kg boundary', () => {
+  expect(()=>snapshotPlan([line],patient,s=>s)).toThrow();
+  const chosen=structuredDecimal('70.125','kg',{kind:'explicit_choice',raw:'70.125',interpretation:'decimal'})!;
+  let entry:NumericEntry=chosen;
+  const read:NumericReader=(field,raw)=>field==='actual_weight_kg'?entry:raw;
+  expect(snapshotPlan([line],patient,s=>s,undefined,read)[0]?.body.patient).toMatchObject({actual_weight_kg:70.125});
+  entry={...chosen,unit:'mg'};
+  expect(()=>snapshotPlan([line],patient,s=>s,undefined,read)).toThrow();
+  entry=structuredDecimal('70125','kg',{kind:'explicit_choice',raw:'70.125',interpretation:'integer'})!;
+  expect(()=>snapshotPlan([line],patient,s=>s,undefined,read)).toThrow();
+});
+it.each(LANGUAGES)('$code · FamilyPlan shows two readings without implicitly choosing the in-range weight',async({code})=>{
+  await renderAt('/pediatrics?plan=otitis',[{path:'/pediatrics',element:<PediatricOutpatient/>}],code);
+  const input=document.querySelector('[data-field="actual_weight_kg"]') as HTMLInputElement;
+  expect(input).not.toBeNull();
+  fireEvent.change(input,{target:{value:'70.125'}});
+  expect(screen.getByRole('button',{name:'70125 kg'})).toBeDisabled();
+  const decimal=screen.getByRole('button',{name:'70.125 kg'});
+  expect(decimal).toBeEnabled();
+  fireEvent.keyDown(input,{key:'Enter'});fireEvent.blur(input);
+  expect(decimal).toBeInTheDocument();
+  fireEvent.click(decimal);
+  expect(input).toHaveValue('70.125');
+  expect(screen.queryByRole('button',{name:'70.125 kg'})).toBeNull();
+  input.setSelectionRange(0,input.value.length);
+  fireEvent.paste(input,{clipboardData:{getData:()=> '70.125'}});
+  expect(screen.getByRole('button',{name:'70.125 kg'})).toBeInTheDocument();
+});
