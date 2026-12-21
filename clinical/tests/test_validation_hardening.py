@@ -42,6 +42,36 @@ class ValidationHardeningTests(unittest.TestCase):
             )
         )
 
+    def test_owner_extension_keeps_green_only_inside_its_recorded_window(self):
+        extended = ('blood-gas-image', 'ct-mri-screenshot', 'ecg-image', 'ecg-pocus-integration',
+                    'ophthalmology-image', 'pocus-image', 'final-human-review-gate')
+
+        def stale(day):
+            result = AUDIT.audit(CLINICAL_ROOT, today=day)
+            hits = lambda items, text: {i.split(':')[0] for i in items if text in i}
+            return (hits(result["errors"], "green cannot remain current past its review window"),
+                    hits(result["warnings"], "green kept by owner extension until 2027-01-19"))
+
+        errors, warnings = stale(date(2026, 12, 21))
+        self.assertFalse(errors & set(extended))
+        self.assertEqual(warnings, set(extended))
+        errors, warnings = stale(date(2027, 1, 19))
+        self.assertFalse(errors & set(extended))
+        errors, warnings = stale(date(2027, 1, 20))
+        self.assertTrue(set(extended) <= errors)
+        self.assertEqual(warnings, set())
+
+    def test_owner_extension_is_rejected_unless_explicit_bounded_and_not_a_review(self):
+        checked, until = date(2026, 11, 20), date(2027, 1, 19)
+        good = {"granted_by": "owner", "granted_on": "2026-12-20", "until": "2027-01-19",
+                "owner_response_literal": "x", "evidence_reviewed": False, "record": "r", "limitations": "l"}
+        self.assertEqual(AUDIT._owner_extension_until(good, checked, 30), until)
+        for bad in (None, {}, {**good, "evidence_reviewed": True}, {**good, "owner_response_literal": " "},
+                    {**good, "until": "2027-02-28"}, {**good, "until": "2026-12-01"},
+                    {**good, "granted_on": "2027-03-01", "until": "2027-03-20"}, {**good, "until": "soon"},
+                    {k: v for k, v in good.items() if k != "evidence_reviewed"}):
+            self.assertIsNone(AUDIT._owner_extension_until(bad, checked, 30), bad)
+
     def test_v144_high_risk_expansions_are_retained(self):
         for module_id in ('pediatric-emergency-medications', 'pediatric-iv-fluid-therapy',
                           'pediatric-sepsis', 'pediatric-major-trauma',
