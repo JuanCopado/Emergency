@@ -8,7 +8,9 @@ from acid_base_hyperglycemia import calculate as hyperglycemia_calculate
 from copy import deepcopy
 from pathlib import Path
 
-from acute_medication_contracts import regimens, JBDS02_DOSE_ADVICE, JBDS02_ADVICE_PREFIX
+from acute_medication_contracts import (
+    regimens, JBDS02_DOSE_ADVICE, JBDS02_ADVICE_PREFIX, JBDS06_WEIGHT_ADVICE, JBDS06_ADVICE_PREFIX,
+)
 from clinical_note_exporter import export_sections_pdf, export_sections_docx
 from pediatric_numbers import finite_tree, finite_number, finite_result
 import acute_reviewed_status
@@ -96,9 +98,22 @@ def _insulin_advice_reference(body):
     return '\n'.join(lines)
 
 
-def _insulin_dose_warnings(row, dose):
+def _insulin_hhs_advice_reference(body):
+    """Bind the HHS-only condition, excluding it from unconditional insulin prose."""
+    lines = body.splitlines()
+    for advice in JBDS06_WEIGHT_ADVICE:
+        line = JBDS06_ADVICE_PREFIX + advice
+        if lines.count(line) != 1:
+            raise ValueError('Canonical JBDS 06 weight advice changed; reconcile contract')
+        lines.remove(line)
+    return '\n'.join(lines)
+
+
+def _insulin_dose_warnings(row, dose, inputs):
     if row['id'] in ('insulin-dka', 'insulin-mixed') and dose > 15:
         return {'warnings': list(JBDS02_DOSE_ADVICE)}
+    if row['id'] == 'insulin-hhs' and (inputs['weight_kg'] < 50 or inputs['weight_kg'] > 140):
+        return {'warnings': list(JBDS06_WEIGHT_ADVICE)}
     return {}
 
 
@@ -109,6 +124,7 @@ def _contract_source(row):
         return preamble, body, {}
     body, projection = _insulin_source_projection(body)
     body = _insulin_advice_reference(body)
+    body = _insulin_hhs_advice_reference(body)
     return preamble, body, {'projection': projection}
 
 
@@ -303,7 +319,7 @@ def _calculate(row, inputs):
             'monitoring_and_warnings': row['source']['body'],
             'limitations': row['limitations'], 'clinical_status': 'CLINICALLY_PENDING',
             'review_status': 'CLINICAL_REVIEW_REQUIRED', 'source': row['source']}
-    result.update(_insulin_dose_warnings(row, dose))
+    result.update(_insulin_dose_warnings(row, dose, inputs))
     return result
 
 

@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from acute_medication_api import catalog, calculate_request, export_request, _insulin_advice_reference
-from acute_medication_contracts import JBDS02_DOSE_ADVICE, JBDS02_ADVICE_PREFIX
+from acute_medication_contracts import JBDS02_DOSE_ADVICE, JBDS02_ADVICE_PREFIX, JBDS06_WEIGHT_ADVICE
 from acid_base_hyperglycemia import calculate
 from blood_gas_review import interpret
 
@@ -44,7 +44,8 @@ class InsulinAdviceTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(monitoring.encode()).hexdigest(), case['monitoring_sha256'])
                 self.assertEqual(result, case['result'])
                 expected = case['regimen_id'] in ('insulin-dka', 'insulin-mixed') and case['dose'] > 15
-                self.assertEqual(advice, list(JBDS02_DOSE_ADVICE) if expected else [])
+                hhs = case['regimen_id'] == 'insulin-hhs' and not 50 <= case['inputs']['weight_kg'] <= 140
+                self.assertEqual(advice, list(JBDS02_DOSE_ADVICE) if expected else list(JBDS06_WEIGHT_ADVICE) if hhs else [])
 
     def test_150_150_5_180_result_report_and_all_exports_are_conditional(self):
         from pypdf import PdfReader
@@ -60,7 +61,7 @@ class InsulinAdviceTests(unittest.TestCase):
                     key = next(r['insulin_key'] for r in self.current['regimens'] if r['id'] == rid)
                     self.assertEqual(outcome['result']['dose'], reference[key + '_units_h'])
                     self.assertEqual(outcome['result']['pump_ml_h'], reference[key + '_ml_h'])
-                    self.assertEqual(outcome['result'].get('warnings', []), list(JBDS02_DOSE_ADVICE) if expected else [])
+                    self.assertEqual(outcome['result'].get('warnings', []), list(JBDS02_DOSE_ADVICE) if expected else list(JBDS06_WEIGHT_ADVICE) if rid == 'insulin-hhs' else [])
                     report = '\n'.join(line for _, lines in outcome['report']['sections'] for line in lines)
                     for advice in JBDS02_DOSE_ADVICE:
                         self.assertEqual(advice in report, expected)

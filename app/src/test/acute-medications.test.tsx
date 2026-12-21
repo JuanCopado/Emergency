@@ -37,7 +37,7 @@ beforeAll(() => {
     'c=catalog();c["regimens"]=[r for r in c["regimens"] if r["model"]=="insulin"]',
     'b=json.loads(Path("clinical/tests/fixtures/insulin_preparation_5112817a.json").read_text())',
     'cases=[next(x for x in b["cases"] if x["regimen_id"]==r["id"]) for r in c["regimens"]]',
-    'cases=cases+[{**x,"inputs":{**x["inputs"],"weight_kg":w}} for x in cases for w in (150,150.5,180)]',
+    'cases=cases+[{**x,"inputs":{**x["inputs"],"weight_kg":w}} for x in cases for w in (1,49.5,50,59,140,140.5,150,150.5,180)]',
     'print(json.dumps({"catalog":c,"cases":[{"id":x["regimen_id"],"inputs":x["inputs"],"outcome":calculate_request({"regimen_id":x["regimen_id"],"inputs":x["inputs"],"source_revision":c["source_revision"]})} for x in cases]}))',
   ].join('\n');
   liveInsulin = JSON.parse(execFileSync('python', ['-c', script], {
@@ -79,7 +79,7 @@ it.each(LANGUAGES.flatMap(language =>
 
 it.each(LANGUAGES.flatMap(language =>
   ['insulin-dka','insulin-mixed','insulin-hhs','insulin-dextrose'].flatMap(id =>
-    [150,150.5,180].map(weight => [language.code,id,weight] as const)),
+    [1,49.5,50,59,140,140.5,150,150.5,180].map(weight => [language.code,id,weight] as const)),
 ))('renders conditional dose advice, original and unchanged pump in %s / %s / %s kg', async (lang, id, weight) => {
   const synthetic = liveInsulin.cases.find(c => c.id === id && c.inputs.weight_kg === weight)!;
   const backend = synthetic.outcome as { blocked: boolean; result: { dose: number; pump_ml_h: number; warnings?: string[] } };
@@ -93,8 +93,14 @@ it.each(LANGUAGES.flatMap(language =>
   fireEvent.submit(screen.getByTestId('acute-form'));
   await waitFor(() => expect(document.querySelector('[data-result="pump_ml_h"]')).not.toBeNull());
   const applicable = (id==='insulin-dka'||id==='insulin-mixed') && weight>150;
+  const hhsApplicable = id==='insulin-hhs' && (weight<50||weight>140);
+  const warningCount = applicable?2:hhsApplicable?1:0;
   expect(backend.blocked).toBe(false);
-  expect(screen.queryAllByTestId('acute-dose-advice')).toHaveLength(applicable?2:0);
+  expect(screen.queryAllByTestId('acute-dose-advice')).toHaveLength(warningCount);
+  for (const warning of backend.result.warnings??[]) {
+    expect(warning).toContain(hhsApplicable?'JBDS 06':'JBDS 02');
+    expect(warning).not.toContain(hhsApplicable?'JBDS 02':'JBDS 06');
+  }
   expect(document.querySelector('[data-result="dose"]')).toHaveTextContent(new Intl.NumberFormat(intlLocale(lang)).format(backend.result.dose));
   expect(document.querySelector('[data-result="pump_ml_h"]')).toHaveTextContent(new Intl.NumberFormat(intlLocale(lang)).format(backend.result.pump_ml_h));
   for (const [index,warning] of (backend.result.warnings??[]).entries()) {
@@ -111,7 +117,7 @@ it.each(LANGUAGES.flatMap(language =>
   const alternate=lang==='es'?'pt':'es';
   for(const language of [alternate,lang]) {
     await act(async()=>{await i18n.changeLanguage(language);});
-    expect(screen.queryAllByTestId('acute-dose-advice')).toHaveLength(applicable?2:0);
+    expect(screen.queryAllByTestId('acute-dose-advice')).toHaveLength(warningCount);
     for(const [index,warning] of (backend.result.warnings??[]).entries()) {
       expect(screen.getAllByTestId('acute-dose-advice')[index]).toHaveTextContent(acuteText(warning,language));
       expect(document.querySelector('.acute-print-sheet')).toHaveTextContent(warning);

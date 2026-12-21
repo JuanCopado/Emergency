@@ -99,6 +99,13 @@ JBDS02_DOSE_ADVICE = (
 )
 JBDS02_ADVICE_PREFIX = '- **JBDS 02 source condition; warning by owner decision, not an executable cap:** '
 
+JBDS06_WEIGHT_ADVICE = (
+    'JBDS 06 (February 2022), printed/PDF p.38, Appendix 1 Action 3 (0.05 units/kg), original in English: '
+    '"*<50 kg or >140 kg: seek senior advice or advice from the Diabetes Specialist Team". '
+    'Source condition shown as a warning by owner decision (2026-12-21); no automatic dose cap or block.',
+)
+JBDS06_ADVICE_PREFIX = '- **JBDS 06 source condition; warning by owner decision, not an executable cap or block:** '
+
 
 def insulin_regimens():
     rows = []
