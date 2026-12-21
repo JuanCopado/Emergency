@@ -7,7 +7,7 @@ import { parseNumber as insulinNumber } from '../insulin/protocol';
 import { resolveFast } from '../lib/fastResolver';
 import { candidates } from '../lib/score-document';
 import { extractParams } from '../lib/fastScoreText';
-import { extractByRules } from '../lib/fastFieldRules';
+import { extractByRules, SCORE_RULES, FORMULA_RULES } from '../lib/fastFieldRules';
 import { reconcile } from '../clinical-note/factReconciliation';
 import es from '../i18n/locales/es.json';
 import pt from '../i18n/locales/pt.json';
@@ -62,6 +62,16 @@ it.each(['0,5','1.000','1e3','-70','NaN'])('table-driven numeric extraction reje
   const out=extractByRules([{kind:'number',key:'weight',labels:'weight',units:['kg'],bare:false}],`weight ${raw} kg`);
   expect(out.values.weight).toBeUndefined();
 });
+it.each(['4.5','4,5','4e3','-4','−4','NaN','Infinity','1.000'])('malformed Killip cannot leave another class selected: %s',raw=>{
+  const out=extractByRules(SCORE_RULES['grace-2']!,`Killip I; Killip ${raw}`);
+  expect(out.values.killip_class).toBeUndefined();
+  expect(out.ambiguities.some(a=>a.field==='killip_class')).toBe(true);
+});
+it.each(['1.5','1,5','1e3','-1','−1','NaN','Infinity','1.000'])('malformed count cannot leave another count selected: %s',raw=>{
+  const out=extractByRules([{kind:'item',key:'count',labels:'count',max:4}],`count 1; count ${raw}`);
+  expect(out.values.count).toBeUndefined();
+  expect(out.ambiguities.some(a=>a.field==='count')).toBe(true);
+});
 it.each([['Peso 70 kg; peso 70,5 kg','weight'],['Peso 70 kg; peso 1.000 kg','weight'],['Peso 70 kg; peso 1e3 kg','weight'],['Peso 70 kg; peso NaN kg','weight'],['Peso 70 kg; peso Infinity kg','weight'],['Peso 70 kg; peso 1 000 kg','weight'],['Peso 70 kg; peso −70 kg','weight'],['Peso 70 kg; peso -70 kg','weight'],['ClCr 80 mL/min; ClCr 8,5 mL/min','crcl']] as const)('invalid numeric observations cannot disappear: %s',(text,field)=>{
   const state=reconcile([{id:'SYNTHETIC',docId:'synthetic',order:1,text}])[field];
   expect(state.calcAllowed).toBe(false);
@@ -70,4 +80,28 @@ it.each([['Peso 70 kg; peso 70,5 kg','weight'],['Peso 70 kg; peso 1.000 kg','wei
   expect(state.observations.some(o=>o.numericInvalid)).toBe(true);
   const retried=reconcile([{id:'SYNTHETIC',docId:'synthetic',order:1,text}],[{field,value:field==='weight'?'70':'80',fingerprint:state.fingerprint}])[field];
   expect(retried.calcAllowed).toBe(false);
+});
+
+type MatrixPath={name:string;key:string;phrase:(raw:string)=>string;run:(text:string)=>{values:Record<string,string>}};
+const matrixPaths:MatrixPath[]=[
+  {name:'pulse',key:'pulse_bpm',phrase:n=>`FC ${n}`,run:t=>extractParams('news2',t)},
+  {name:'age',key:'age',phrase:n=>`${n} years`,run:t=>extractParams('curb65',t)},
+  {name:'urea',key:'urea_mmol_L',phrase:n=>`urea ${n} mmol/L`,run:t=>extractParams('curb65',t)},
+  {name:'weight',key:'weight_kg',phrase:n=>`peso ${n} kg`,run:t=>extractByRules(FORMULA_RULES.bmi!,t)},
+  {name:'roman',key:'killip_class',phrase:n=>`Killip ${n}`,run:t=>extractByRules(SCORE_RULES['grace-2']!,t)},
+  {name:'bp',key:'systolic_bp_mmHg',phrase:n=>`TA 120/${n}`,run:t=>extractParams('news2',t)},
+  {name:'item',key:'count',phrase:n=>`count ${n}`,run:t=>extractByRules([{kind:'item',key:'count',labels:'count',max:99}],t)},
+];
+for(const [key,phrase] of [
+  ['weight',(n:string)=>`Peso ${n} kg`],['age',(n:string)=>`Edad ${n} years`],
+  ['crcl',(n:string)=>`ClCr ${n} mL/min`],['bp',(n:string)=>`TA 120/${n} mmHg`],
+] as const)matrixPaths.push({name:`note_${key}`,key,phrase,run:text=>{
+  const state=reconcile([{id:'synthetic',docId:'synthetic',order:1,text}])[key];
+  return {values:state.calcAllowed&&state.value!==null?{[key]:state.value}:{}};
+}});
+it.each(matrixPaths)('$name · no valid value survives another malformed token, in either order',({name,key,phrase,run})=>{
+  for(const raw of ['0,5','1.000','1,000','1e3','-70','−70','+70','NaN','Infinity','1 000']){
+    const valid=phrase(name==='roman'?'I':'70'),bad=phrase(raw);
+    for(const text of [`${valid}; ${bad}`,`${bad}; ${valid}`])expect(run(text).values[key],text).toBeUndefined();
+  }
 });

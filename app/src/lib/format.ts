@@ -55,6 +55,11 @@ export function parseDecimal(input: string): number | null {
   return parseFiniteDecimal(input);
 }
 
+/** Lexical recognition is deliberately wider than acceptance: extract the whole
+ * numeric-looking token, then reject it through parseDecimal. Never rescue a
+ * valid prefix or silently omit a malformed observation beside a valid one. */
+export const NUMERIC_TOKEN_PATTERN = String.raw`[+\u2212\uff0b\uff0d-]?(?:\d+(?:(?:[.,]|[ \t\u00a0\u202f]+(?=\d))\d+)*(?:e[+-]?\d+)?|nan|infinity)`;
+
 /** A free-text extractor must reject the whole numeric token, never its suffix. */
 export function parseMatchedDecimal(text: string, match: RegExpMatchArray, group = 1): number | null {
   const raw = match[group];

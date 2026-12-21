@@ -1,4 +1,4 @@
-import { parseDecimal, parseMatchedDecimal } from './format';
+import { parseDecimal, parseMatchedDecimal, NUMERIC_TOKEN_PATTERN } from './format';
 // Natural-language reading of the text typed or dictated in FAST for three admitted scores whose inputs can be
 // read without guessing: NEWS2, CURB-65 and the Glasgow Coma Scale. It only extracts what is written, with its unit.
 // It never converts a unit, never fills a value that is absent and never decides a score: the canonical engine
@@ -43,18 +43,18 @@ function put(out: Extraction, key: string, read: Read) {
   else if (read.value !== null) out.values[key] = read.value;
 }
 
-const RR = labelled('fr|rr|frecuencia respiratoria|freq(?:uencia)? respiratoria|respiratory rate|resp rate|呼吸频率|呼吸', String.raw`(\d{1,2}(?:[.,]\d+)?)(?![\d/])`);
-const PULSE_LABEL = labelled('fc|hr|pulso|pulse|frecuencia cardiaca|freq(?:uencia)? cardiaca|heart rate|心率|脉搏', String.raw`(\d{2,3})(?![\d/])`);
-const PULSE_UNIT = String.raw`(?<![\d/.,])(\d{2,3})\s*(?:lpm|bpm)(?![\p{L}])`;
-const SPO2 = labelled('spo2|sao2|sat o2|o2 sat|saturacion(?: de)?(?: oxigeno| o2)?|saturacao(?: de oxigenio)?|oxygen saturation|sat|血氧(?:饱和度)?|氧饱和度', String.raw`(\d{2,3}(?:[.,]\d+)?)\s*%?`);
-const BP_LABEL = labelled('ta|pa|tension arterial|presion arterial|blood pressure|bp|pressao arterial|血压', String.raw`(\d{2,3})\s*/\s*(\d{2,3})(?![\d/])`);
-const BP_UNIT = String.raw`(?<![\d/.,])(\d{2,3})\s*/\s*(\d{2,3})\s*mmhg`;
-const SBP = labelled('tas|pas|sbp|sistolica|systolic|收缩压', String.raw`(\d{2,3})(?![\d/])`);
+const RR = labelled('fr|rr|frecuencia respiratoria|freq(?:uencia)? respiratoria|respiratory rate|resp rate|呼吸频率|呼吸', String.raw`(${NUMERIC_TOKEN_PATTERN})(?![\d/])`);
+const PULSE_LABEL = labelled('fc|hr|pulso|pulse|frecuencia cardiaca|freq(?:uencia)? cardiaca|heart rate|心率|脉搏', String.raw`(${NUMERIC_TOKEN_PATTERN})(?![\d/])`);
+const PULSE_UNIT = String.raw`(?<![\d/.,])(${NUMERIC_TOKEN_PATTERN})\s*(?:lpm|bpm)(?![\p{L}])`;
+const SPO2 = labelled('spo2|sao2|sat o2|o2 sat|saturacion(?: de)?(?: oxigeno| o2)?|saturacao(?: de oxigenio)?|oxygen saturation|sat|血氧(?:饱和度)?|氧饱和度', String.raw`(${NUMERIC_TOKEN_PATTERN})\s*%?`);
+const BP_LABEL = labelled('ta|pa|tension arterial|presion arterial|blood pressure|bp|pressao arterial|血压', String.raw`(${NUMERIC_TOKEN_PATTERN})\s*/\s*(${NUMERIC_TOKEN_PATTERN})(?![\d/])`);
+const BP_UNIT = String.raw`(?<![\d/.,])(${NUMERIC_TOKEN_PATTERN})\s*/\s*(${NUMERIC_TOKEN_PATTERN})\s*mmhg`;
+const SBP = labelled('tas|pas|sbp|sistolica|systolic|收缩压', String.raw`(${NUMERIC_TOKEN_PATTERN})(?![\d/])`);
 // C47 (Codex CHANGES_REQUIRED): a number followed by a time unit («Temperatura de 38 días») is a duration, never a temperature.
-const TEMP_LABEL = labelled('temperatura|temp|temperature|体温', String.raw`(\d{2,3}(?:[.,]\d)?)\s*(?:°|º|o)?\s*([cf])?(?![\p{L}\p{N}])(?![.,]\d)(?!\s*(?:dias?|d|horas?|h|hs|hrs?|semanas?|sem|mes(?:es)?|anos?|minutos?|min|segundos?|seg|days?|hours?|weeks?|months?|years?)(?![\p{L}]))`);
-const TEMP_UNIT = String.raw`(?<![\d/.,])(\d{2,3}(?:[.,]\d)?)\s*(?:°|º|o)\s*([cf])(?![\p{L}])`;
-export const AGE = String.raw`(?<![\p{L}\p{N}])(?<![\p{N}][.,])(\d{1,3})[\s-]*(?:anos|ano|years?|yrs?|岁)(?![\p{L}])|(?<![\p{L}\p{N}])(?<![\p{N}][.,])(\d{1,3})\s*(?:y/o|yo)(?![\p{L}])`;
-const UREA = labelled('urea|ureia|尿素|bun|nitrogeno ureico', String.raw`(\d+(?:[.,]\d+)?)\s*(mmol/l|mmol|mg/dl)?`);
+const TEMP_LABEL = labelled('temperatura|temp|temperature|体温', String.raw`(${NUMERIC_TOKEN_PATTERN})\s*(?:°|º|o)?\s*([cf])?(?![\p{L}\p{N}])(?![.,]\d)(?!\s*(?:dias?|d|horas?|h|hs|hrs?|semanas?|sem|mes(?:es)?|anos?|minutos?|min|segundos?|seg|days?|hours?|weeks?|months?|years?)(?![\p{L}]))`);
+const TEMP_UNIT = String.raw`(?<![\d/.,])(${NUMERIC_TOKEN_PATTERN})\s*(?:°|º|o)\s*([cf])(?![\p{L}])`;
+export const AGE = String.raw`(?<![\p{L}\p{N}])(?<![\p{N}][.,])(${NUMERIC_TOKEN_PATTERN})[\s-]*(?:anos|ano|years?|yrs?|岁)(?![\p{L}])|(?<![\p{L}\p{N}])(?<![\p{N}][.,])(${NUMERIC_TOKEN_PATTERN})\s*(?:y/o|yo)(?![\p{L}])`;
+const UREA = labelled('urea|ureia|尿素|bun|nitrogeno ureico', String.raw`(${NUMERIC_TOKEN_PATTERN})\s*(mmol/l|mmol|mg/dl)?`);
 
 const CONFUSION = String.raw`${LETTER}(?:confusion|confuso|confusa|desorientad[oa]|disorientation|disoriented|confused|confusao|意识模糊|意识混乱|定向障碍|神志不清)`;
 const NEW_MARK = /(?:nuev[oa]|new|nov[oa]|aguda?|acute|新发|急性)/u;
@@ -66,7 +66,7 @@ export function bloodPressure(text: string, out: Extraction, sysKey = 'systolic_
   for (const pattern of [BP_LABEL, BP_UNIT]) {
     for (const match of live(text, pattern)) {
       const systolic = parseMatchedDecimal(text,match,1), diastolic = parseMatchedDecimal(text,match,2);
-      if(systolic===null||diastolic===null){out.ambiguities.push({field:sysKey,reason:'conflict'});return;}
+      if(systolic===null||diastolic===null||!Number.isInteger(systolic)||!Number.isInteger(diastolic)){out.ambiguities.push({field:sysKey,reason:'conflict'});return;}
       if (systolic >= 50 && systolic <= 300 && diastolic >= 20 && diastolic <= 200 && systolic > diastolic) pairs.set(`${systolic}/${diastolic}`, [String(systolic), String(diastolic)]);
     }
   }
@@ -101,13 +101,13 @@ function common(text: string, out: Extraction) {
 
 function pulse(text: string, out: Extraction) {
   const values = new Set<string>();
-  for (const pattern of [PULSE_LABEL, PULSE_UNIT]) for (const match of live(text, pattern)) { const n = parseMatchedDecimal(text,match); if(n===null){out.ambiguities.push({field:'pulse_bpm',reason:'conflict'});return;} if (n >= 20 && n <= 300) values.add(String(n)); }
+  for (const pattern of [PULSE_LABEL, PULSE_UNIT]) for (const match of live(text, pattern)) { const n = parseMatchedDecimal(text,match); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:'pulse_bpm',reason:'conflict'});return;} if (n >= 20 && n <= 300) values.add(String(n)); }
   put(out, 'pulse_bpm', { value: values.size === 1 ? [...values][0] ?? null : null, conflict: values.size > 1 });
 }
 
 function age(text: string, out: Extraction) {
   const values = new Set<string>();
-  for (const match of live(text, AGE)) { const n = parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null){out.ambiguities.push({field:'age',reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
+  for (const match of live(text, AGE)) { const n = parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:'age',reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
   put(out, 'age', { value: values.size === 1 ? [...values][0] ?? null : null, conflict: values.size > 1 });
 }
 
@@ -157,7 +157,7 @@ function consciousness(text: string, out: Extraction) {
 function glasgow(text: string, out: Extraction) {
   const compact = text.match(/(?<![\p{L}\p{N}])e\s*([1-4])\s*[,; ]?\s*v\s*([1-5])\s*[,; ]?\s*m\s*([1-6])(?![\p{L}\p{N}])/u);
   if (compact) { out.values['eye'] = compact[1] ?? ''; out.values['verbal'] = compact[2] ?? ''; out.values['motor'] = compact[3] ?? ''; return; }
-  const part = (labels: string, max: number) => readOne(text, labelled(labels, String.raw`([1-${max}])(?![\d])`));
+  const part = (labels: string, max: number) => readOne(text, labelled(labels, String.raw`(${NUMERIC_TOKEN_PATTERN})(?![\d])`),1,n=>Number.isInteger(n)&&n>=1&&n<=max);
   put(out, 'eye', part('ocular|apertura ocular|abertura ocular|eye|eyes|睁眼', 4));
   put(out, 'verbal', part('verbal|言语', 5));
   put(out, 'motor', part('motor|motora|resposta motora|运动', 6));

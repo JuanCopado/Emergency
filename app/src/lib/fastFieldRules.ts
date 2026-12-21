@@ -1,4 +1,4 @@
-import {parseMatchedDecimal} from './format';
+import {parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from './format';
 // Table-driven reading of values written in natural language, for admitted scores and the formulas already connected to TESTS.
 // A rule only extracts what is written, with the unit written beside it. A missing value is asked for, never assumed;
 // a unit other than the contract unit is reported, never converted; a negated finding is "no", an absent one is unknown.
@@ -22,7 +22,7 @@ export type Rule = NumberRule | FlagRule | ChoiceRule | AgeRule | RomanRule | Bp
 const OTHER_UNITS = new Set(['ng/mlddu', 'ug/l', 'mcg/l', 'mg/l', 'mg/dl', 'mmol/l', 'umol/l', 'g/dl', 'g/l', 'meq/l', '%', 'mmhg', 'kpa', 'kg', 'g', 'lb', 'ml', 'l', 'ms', 's', 'bpm', 'lpm', '/min', 'cm', 'mcg/kg/min', 'ug/kg/min', 'mg/kg/h', 'ng/ml', '°f', 'f', 'ml/dia', 'ml/day', 'ml/h']);
 const unitKey = (token: string) => token.toLowerCase().replace(/[µμ]/g, 'u').replace(/\s+/g, '');
 
-const NUMBER = String.raw`(\d{1,6}(?:[.,]\d+)?)(?![\d/])`;
+const NUMBER = String.raw`(${NUMERIC_TOKEN_PATTERN})(?![\d/])`;
 const JOIN = String.raw`\s*(?:de|del|of|es|is|:|=|a|en)?\s*`;
 
 function numberRule(rule: NumberRule, text: string, out: Extraction) {
@@ -63,7 +63,8 @@ function romanRule(rule: RomanRule, text: string, out: Extraction) {
   for (const match of live(text, rule.pattern)) {
     const raw = match[1] ?? '';
     const value = ROMAN[raw] ?? (parseMatchedDecimal(text,match)??NaN);
-    if (Number.isInteger(value) && value >= 1 && value <= rule.max) values.add(value);
+    if (!Number.isInteger(value) || value < 1 || value > rule.max) {out.ambiguities.push({field:rule.key,reason:'conflict'});return;}
+    values.add(value);
   }
   if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
   else if (values.size === 1) out.values[rule.key] = String([...values][0]);
@@ -71,16 +72,17 @@ function romanRule(rule: RomanRule, text: string, out: Extraction) {
 
 function itemRule(rule: ItemRule, text: string, out: Extraction) {
   const values = new Set<string>();
-  let outOfRange = false;
-  for (const match of live(text, `(?:${rule.labels})\\s*(?:de|:|=|es|is|\\()?\\s*(un|[0-9])(?![\\p{N}])`)) {
+  for (const match of live(text, `(?:${rule.labels})\\s*(?:de|:|=|es|is|\\()?\\s*(un(?![\\p{L}\\p{N}])|${NUMERIC_TOKEN_PATTERN})(?![\\p{N}])`)) {
     const raw = match[1] ?? '';
     if (raw === 'un') values.add('"UN"');
-    else if ((parseMatchedDecimal(text,match)??NaN) <= rule.max) values.add(raw);
-    else outOfRange = true;
+    else {
+      const value=parseMatchedDecimal(text,match);
+      if(value===null||!Number.isInteger(value)||value<0||value>rule.max){out.ambiguities.push({field:rule.key,reason:value===null?'conflict':'out_of_range'});return;}
+      values.add(String(value));
+    }
   }
   if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
   else if (values.size === 1) out.values[rule.key] = [...values][0] ?? '';
-  else if (outOfRange) out.ambiguities.push({ field: rule.key, reason: 'out_of_range' });
   else if (rule.absentZero && [...text.matchAll(new RegExp(`(?:${rule.labels})`, 'gu'))].some(match => negatedAt(text, match.index ?? 0))) out.values[rule.key] = '0';
 }
 
@@ -92,7 +94,7 @@ function choiceRule(rule: ChoiceRule, text: string, out: Extraction) {
 
 function ageRule(rule: AgeRule, text: string, out: Extraction) {
   const values = new Set<string>();
-  for (const match of live(text, AGE)) { const n = parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null){out.ambiguities.push({field:rule.key,reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
+  for (const match of live(text, AGE)) { const n = parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:rule.key,reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
   if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
   else if (values.size === 1) out.values[rule.key] = [...values][0] ?? '';
 }
@@ -149,7 +151,7 @@ export const SCORE_RULES: Record<string, Rule[]> = {
     { kind: 'age', key: 'age' },
     num1('risk_factor_count', any(L('factores de riesgo', 'factores de riesgo cardiovascular', 'risk factors', 'fatores de risco'), H('危险因素')), [], { before: true, min: 0, max: 20, integer: true }),
     flag('known_atherosclerotic_disease', any(L('enfermedad aterosclerotica', 'aterosclerosis conocida', 'atherosclerotic disease', 'doenca aterosclerotica', 'infarto previo', 'iam previo', 'stent previo', 'bypass previo', 'revascularizacion previa'), H('动脉粥样硬化'))),
-    num1('troponin_multiple_uln', any(L('troponina', 'troponin'), H('肌钙蛋白')), [], { pattern: String.raw`(?:${any(L('troponina', 'troponin'), H('肌钙蛋白'))})\s*(?:de|of|:|=)?\s*(\d{1,4}(?:[.,]\d+)?)\s*(?:x|×|veces|times|vezes|倍)\s*(?:el\s*|o\s*|the\s*)?(?:uln|lsn|lse|p99|limite superior|upper limit|上限)` }),
+    num1('troponin_multiple_uln', any(L('troponina', 'troponin'), H('肌钙蛋白')), [], { pattern: String.raw`(?:${any(L('troponina', 'troponin'), H('肌钙蛋白'))})\s*(?:de|of|:|=)?\s*(${NUMERIC_TOKEN_PATTERN})\s*(?:x|×|veces|times|vezes|倍)\s*(?:el\s*|o\s*|the\s*)?(?:uln|lsn|lse|p99|limite superior|upper limit|上限)` }),
   ],
   'wells-pe': [
     flag('clinical_signs_dvt', any(L('signos de tvp', 'signos clinicos de tvp', 'clinical signs of dvt', 'dvt signs', 'sinais de tvp'), H('深静脉血栓体征'))),
@@ -188,7 +190,7 @@ const GRACE_RULES: Rule[] = [
   num1('heart_rate_bpm', HR_LABELS, ['lpm', 'bpm', '/min'], { bare: true, min: 20, max: 300 }),
   { kind: 'bp', key: 'systolic_bp_mmHg' },
   num1('creatinine_mg_dL', any(L('creatinina', 'creatinine', 'cr'), H('肌酐')), ['mg/dl']),
-  { kind: 'roman', key: 'killip_class', max: 4, pattern: String.raw`(?<![\p{L}\p{N}])killip(?:\s*(?:class|clase|classe|grado|grade))?\s*(?:de|:|=)?\s*(iv|iii|ii|i|[1-4])(?![a-z0-9])` },
+  { kind: 'roman', key: 'killip_class', max: 4, pattern: String.raw`(?<![\p{L}\p{N}])killip(?:\s*(?:class|clase|classe|grado|grade))?\s*(?:de|:|=)?\s*([ivxlcdm]+|${NUMERIC_TOKEN_PATTERN})(?![a-z0-9])` },
   flag('cardiac_arrest_at_admission', any(L('parada cardiaca al ingreso', 'paro cardiaco al ingreso', 'parada cardiorrespiratoria al ingreso', 'cardiac arrest at admission', 'paragem cardiaca na admissao'), H('入院时心脏骤停'))),
   flag('st_segment_deviation', any(L('desviacion del st', 'elevacion del st', 'descenso del st', 'depresion del st', 'st deviation', 'st elevation', 'st depression', 'desvio do st', 'supradesnivel do st', 'infradesnivel do st'), H('ST段偏移', 'ST段抬高', 'ST段压低'))),
   flag('elevated_cardiac_biomarkers', any(L('troponina elevada', 'troponina positiva', 'biomarcadores elevados', 'elevated troponin', 'troponin elevated', 'elevated cardiac biomarkers', 'troponina aumentada'), H('肌钙蛋白升高')),
@@ -242,7 +244,7 @@ const ELECTROLYTES = (): Rule[] => [
 const ALBUMIN = num1('albumin', any(L('albumina', 'albumin', 'alb'), H('白蛋白')), ['g/dl']);
 const GLUCOSE = num1('glucose', any(L('glucosa', 'glucemia', 'glicemia', 'glicose', 'glucose'), H('血糖')), ['mg/dl']);
 const SCR = num1('Scr', any(L('creatinina', 'creatinine', 'cr', 'scr'), H('肌酐')), ['mg/dl']);
-const WEIGHT: NumberRule = { kind: 'number', key: 'weight_kg', labels: '', units: [], bare: false, min: 1, max: 400, pattern: String.raw`(?<![\p{L}\p{N}])(?<![\p{N}][.,])(\d{1,3}(?:[.,]\d+)?)\s*(?:kg(?![\p{L}\p{N}])|公斤)` };
+const WEIGHT: NumberRule = { kind: 'number', key: 'weight_kg', labels: '', units: [], bare: false, min: 1, max: 400, pattern: String.raw`(?<![\p{L}\p{N}])(?<![\p{N}][.,])(${NUMERIC_TOKEN_PATTERN})\s*(?:kg(?![\p{L}\p{N}])|公斤)` };
 const SEX: ChoiceRule = { kind: 'choice', key: 'sex', options: [
   ['female', any(L('mujer', 'femenina', 'female', 'woman', 'feminino', 'mulher'), H('女性', '女'))],
   ['male', any(L('varon', 'hombre', 'masculino', 'male', 'man', 'homem'), H('男性', '男'))]] };
