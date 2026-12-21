@@ -48,7 +48,7 @@ describe('FAST resolver (routing only)', () => {
   });
 
   it('does not confuse the decimal separator or lookalike units with the weight', () => {
-    expect(resolveFast(`7,5 kg ${name} perfusión`).weightKg).toBe(7.5);
+    expect(resolveFast(`7.5 kg ${name} perfusión`).weightKg).toBe(7.5);
     expect(resolveFast(`70 kgs ${name} perfusión`).weightKg).toBeNull();
   });
 

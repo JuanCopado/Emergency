@@ -1,3 +1,4 @@
+import {parseDecimal} from '../../lib/format';
 /**
  * HC-LIBRE-CENTRAL-P1-20261205 (issue #208): free clinical text -> structured clinical history.
  *
@@ -213,7 +214,7 @@ function demographicsOf(items: Item[], state: IntegrationState, batches: Map<str
 /* ---------- laboratory ---------- */
 const NUM = String.raw`(-?\d+(?:[.,]\d+)?)`;
 const REF_RE = new RegExp(String.raw`^\s*\(\s*(?:vr|v\.r\.|ref\.?|referencia|n|normal|rango|intervalo|ir)?\s*[:=]?\s*${NUM}\s*[-–]\s*${NUM}\s*\)`, 'iu');
-const toNumber = (value: string) => Number(value.replace(',', '.'));
+const toNumber = (value: string) => parseDecimal(value) ?? NaN;
 /** Laboratory parameters that the fact reconciliation also tracks. */
 const LAB_RECON: Partial<Record<string, ReconField>> = { clcr: 'crcl', creat: 'creatinine', glu: 'glucose' };
 const analyteOf = (key: string) => ANALYTES.find(analyte => analyte.key === key);
@@ -274,7 +275,7 @@ function labsOf(note: IntegratedNote, state: IntegrationState, batches: Map<stri
     const active = row.values.filter(value => !value.replaced);
     const units = new Set(active.map(value => value.unit));
     if (active.length < 2 || units.size !== 1) { row.unordered = active.length >= 2; continue; }
-    const hours = (value: LabValue) => (value.relative ? Number.parseFloat(value.relative.replace(',', '.')) : NaN);
+    const hours = (value: LabValue) => (value.relative ? (parseDecimal(value.relative.replace(/\s*h$/u,'')) ?? NaN) : NaN);
     const stamp = (value: LabValue) => (value.date ? `${value.date}T${value.time ?? '99:99'}` : '');
     let ordered: LabValue[] | null = null;
     if (active.every(value => value.date) && new Set(active.map(stamp)).size === active.length) ordered = [...active].sort((a, b) => stamp(a).localeCompare(stamp(b)));
@@ -376,7 +377,7 @@ function hcConflicts(note: IntegratedNote, demographics: ClinicalHistory['demogr
   }
   for (const [key, list] of vitals) {
     const untimed = list.filter(entry => !entry.time);
-    const values = new Set(untimed.map(entry => entry.value.replace(',', '.')));
+    const values = new Set(untimed.map(entry => entry.value));
     if (values.size > 1 && new Set(untimed.map(entry => entry.date ?? '')).size === 1) {
       out.push({ code: 'vital_value_conflict', severity: key === 'weight' ? 'alert' : 'warn', params: { parameter: key, values: [...new Set(untimed.map(entry => entry.value))].join(' / ') },
         itemKeys: untimed.map(entry => entry.key), docIds: [...new Set(untimed.map(entry => entry.docId))], material: key === 'weight' });

@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 import type {PlanFactReceipt} from '../treatment-plans/episodePlanFacts';
 import type { OcrSession } from './ocr/session';
 import { parsePatientWeight } from '../lib/patientWeight';
@@ -189,9 +190,9 @@ export function useEpisodeWeight():string|null {
 // eslint-disable-next-line react-refresh/only-export-components
 export function useEpisodeAgeMonths():string|null {
   const session = useContext(DraftContext);
-  const raw = (session?.draft.age ?? '').trim().replace(',','.');
-  if (!/^\d+(\.\d+)?$/.test(raw)) return null;
-  const months = Math.round(Number(raw) * (session?.draft.ageUnit==='months' ? 1 : 12));
+  const raw = session?.draft.age ?? '';
+  const value=parseDecimal(raw);if(value===null)return null;
+  const months = Math.round(value * (session?.draft.ageUnit==='months' ? 1 : 12));
   return Number.isFinite(months) && months>=0 && months<=1440 ? String(months) : null;
 }
 

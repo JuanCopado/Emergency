@@ -35,7 +35,7 @@ it('keeps sample boundaries and requires choosing duplicated values',()=>{
 });
 it('clears previous values on empty, unsupported, oversize and unreadable reports',async()=>{
   const {file,onValues}=open();
-  file('test.txt',{text:async()=>'Urea: 6,5 mmol/L'});
+  file('test.txt',{text:async()=>'Urea: 6.5 mmol/L'});
   await waitFor(()=>expect(onValues).toHaveBeenLastCalledWith({urea:'6.5'}));
   file('test.bad');
   expect(screen.getByRole('status')).toHaveTextContent('Sin texto');

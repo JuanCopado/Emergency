@@ -33,7 +33,7 @@ describe('TEP · fondaparinux', () => {
     expect(plan.lines).not.toContainEqual(expect.objectContaining({id:'fondaparinux'}));
     expect(plan.missing).toContainEqual(expect.stringContaining('valoración individual'));
   });
-  it.each([['100','40','7,5'],['110','50.1','10'],['110','55','10']])(
+  it.each([['100','40','7.5'],['110','50.1','10'],['110','55','10']])(
     'keeps the accepted dose at %s kg and ClCr %s', (weight, crcl, dose) => {
       expect(pe(weight,crcl).lines).toContainEqual(expect.objectContaining({id:'fondaparinux',dose:`${dose} mg por dosis`}));
     },

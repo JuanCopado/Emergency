@@ -1,3 +1,4 @@
+import { parseDecimal, parseMatchedDecimal } from './format';
 // Natural-language reading of the text typed or dictated in FAST for three admitted scores whose inputs can be
 // read without guessing: NEWS2, CURB-65 and the Glasgow Coma Scale. It only extracts what is written, with its unit.
 // It never converts a unit, never fills a value that is absent and never decides a score: the canonical engine
@@ -22,7 +23,7 @@ export function live(text: string, pattern: string): RegExpMatchArray[] {
   return [...text.matchAll(new RegExp(pattern, 'gu'))].filter(match => !negatedAt(text, match.index ?? 0));
 }
 
-export const num = (raw: string) => Number(raw.replace(',', '.'));
+export const num = (raw: string) => parseDecimal(raw) ?? NaN;
 const labelled = (labels: string, value: string) => `${LETTER}(?:${labels})\\s*(?:de|del|of|es|is|:|=|a)?\\s*${value}`;
 
 type Read = { value: string | null; conflict: boolean };
@@ -31,9 +32,10 @@ function readOne(text: string, pattern: string, group = 1, accept: (n: number) =
   const values = new Set<string>();
   for (const match of live(text, pattern)) {
     const raw = match[group];
-    if (raw !== undefined && accept(num(raw))) values.add(String(num(raw)));
+    const n=parseMatchedDecimal(text,match,group);
+    if (raw !== undefined && n!==null && accept(n)) values.add(String(n));
   }
-  return { value: values.size === 1 ? [...values][0] ?? null : null, conflict: values.size > 1 };
+  return { value: values.size === 1 ? [...values][0] ?? null : null, conflict: values.size > 1 || live(text,pattern).some(m=>parseMatchedDecimal(text,m,group)===null) };
 }
 
 function put(out: Extraction, key: string, read: Read) {
@@ -77,7 +79,7 @@ function temperature(text: string, out: Extraction) {
   const found = new Map<string, { value: number; unit: string }>();
   for (const pattern of [TEMP_LABEL, TEMP_UNIT]) {
     for (const match of live(text, pattern)) {
-      const value = num(match[1] ?? ''), unit = (match[2] ?? '').toLowerCase();
+      const value = parseMatchedDecimal(text,match) ?? NaN, unit = (match[2] ?? '').toLowerCase();
       found.set(`${value}${unit}`, { value, unit });
     }
   }

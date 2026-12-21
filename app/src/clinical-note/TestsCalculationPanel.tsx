@@ -57,7 +57,7 @@ export function resolveTestValues(candidate: TestCalculationCandidate, values: P
     // Canonical finite decimal: an explicit 0 is a value; an empty entry is missing, never coerced to 0.
     if (text !== undefined && text.trim() !== '') {
       explicit = true;
-      const value = parseFiniteDecimal(text.trim());
+      const value = parseFiniteDecimal(text);
       if (value === null) invalid.push(key);
       else resolved[key] = { value, unit };
       continue;

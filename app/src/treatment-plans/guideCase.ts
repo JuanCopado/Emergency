@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 import {cardiovascularBranches,isCardiovascularGuide} from './cardiovascularGuides';
 import {vancomycinReviewIssue,trandateIssue,needsBetaLactamReview,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis,preparationSafety} from './guideRegimens';
 import {checkPeripheralKcl,checkKclReview} from './kclReview';
@@ -802,7 +803,7 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   if(extra.length&&profile?.id!=='normon-meningitis')hold('*','La cobertura adicional exige confirmar la pauta de base compatible. Revisar alergias y riesgo.');
   const adjunct=selection.adjunct?adjunctFor(branchId,selection):undefined;
   if(selection.adjunct&&(!adjunct||selection.adjunct!==adjunct.id||!choice||choiceIssue(choice,sample)||
-    key==='potassium-emergencies'&&!(Number(sample?.value.replace(',','.'))>=6.5)))
+    key==='potassium-emergencies'&&!((parseDecimal(sample?.value??'')??NaN)>=6.5)))
     hold('*','El adyuvante requiere la fase principal y sus criterios confirmados.');
   const selectedProfiles=[...extra,...(adjunct?[adjunct]:[]),...(profile?[profile]:[]),...(selection.prophylaxis===true&&branchId==='variceal'?[prophylaxis]:[])];
   const citation=choice?.source??source;

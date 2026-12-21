@@ -28,7 +28,7 @@ export function scoreInputs(fields: ScoreField[], values: Record<string, string>
   const missing: string[] = [];
   const invalid: string[] = [];
   for (const field of fields) {
-    const entry = (values[field.key] ?? '').trim();
+    const entry = values[field.key] ?? '';
     if (!entry) { if (!field.optional) missing.push(field.key); continue; }
     if (field.type === 'choice') {
       const option = field.options?.find(o => JSON.stringify(o.value) === entry);
@@ -38,7 +38,7 @@ export function scoreInputs(fields: ScoreField[], values: Record<string, string>
     }
     const raw = entry;
     const n = parseFiniteDecimal(raw, field.integer);
-    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw) || n === null || (field.integer && !Number.isInteger(n)) || (field.minimum != null && n < field.minimum) || (field.maximum != null && n > field.maximum) || (field.nonzero && n === 0)) { invalid.push(field.key); continue; }
+    if (n === null || (field.integer && !Number.isInteger(n)) || (field.minimum != null && n < field.minimum) || (field.maximum != null && n > field.maximum) || (field.nonzero && n === 0)) { invalid.push(field.key); continue; }
     inputs[field.key] = n;
   }
   return { inputs, missing, invalid };

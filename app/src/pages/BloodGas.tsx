@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -16,14 +17,15 @@ function typeDecision(m:Metadata, original:SourceMetadata, sample:string) {
     (!original.normalized_sample_type || original.normalized_sample_type!==sample || m.value!==original.value || original.type_discrepancy===true);
 }
 function fio2Fraction(f:Field) {
-  if (!/^[+-]?\d+(?:[.,]\d+)?$/.test(f.number) || !['%','fraction','fracción','fraccion'].includes(f.unit)) return null;
-  const value=Number(f.number.replace(',','.'));
+  if (!['%','fraction','fracción','fraccion'].includes(f.unit)) return null;
+  const value=parseDecimal(f.number);
+  if(value===null)return null;
   return Number.isFinite(value) ? (f.unit==='%' ? value/100 : value) : null;
 }
 function fio2Admissible(f:Field) {
   if (fio2Fraction(f)===null) return false;
   // Compare the decimal input exactly so rounding cannot admit a value outside a boundary.
-  const [whole,decimals='']=f.number.replace(',','.').split('.');
+  const [whole,decimals='']=f.number.split('.');
   const scale=BigInt(10)**BigInt(decimals.length);
   const digits=BigInt(whole!+decimals);
   return f.unit==='%' ? digits>=BigInt(21)*scale && digits<=BigInt(100)*scale

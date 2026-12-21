@@ -194,7 +194,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
       </aside>}
       {guided&&regimen.administration&&regimen.id!=='status-diazepam'&&<aside className="card space-y-2 p-3" data-testid="acute-reference">
         <strong>{acuteLabel(regimen.drug)} · {regimen.route&&acuteLabel(regimen.route)}</strong>
-        {regimen.model==='weight'&&regimen.dose!=null&&regimen.maximum&&<p className="text-xl font-bold">{String(regimen.dose).replace('.',',')} {regimen.dose_unit}/kg · {tr('máximo','máximo')} {regimen.maximum.value} {regimen.dose_unit}</p>}
+        {regimen.model==='weight'&&regimen.dose!=null&&regimen.maximum&&<p className="text-xl font-bold">{String(regimen.dose)} {regimen.dose_unit}/kg · {tr('máximo','máximo')} {regimen.maximum.value} {regimen.dose_unit}</p>}
         {regimen.model==='adrenaline_im'&&regimen.dose!=null&&regimen.id!=='anaphylaxis-over12'&&<p className="text-xl font-bold">{regimen.dose} {tr('microgramos','microgramas')} IM · 1 mg/mL</p>}
         {regimen.group==='insulin'&&<strong className="block">{tr('Antes de iniciar o reanudar, comprobar potasio >3,5 mmol/L.','Antes de iniciar ou retomar, verificar potássio >3,5 mmol/L.')}</strong>}
         {regimen.id.startsWith('amiodarone-arrest')&&<p>{tr('Contar choques del algoritmo. La serie inicial de descargas consecutivas en la excepción monitorizada cuenta como un choque.','Contar choques do algoritmo. A série inicial de choques consecutivos na exceção monitorizada conta como um choque.')}</p>}

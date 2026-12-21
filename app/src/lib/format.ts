@@ -1,20 +1,22 @@
 /** Presentation only: never add grouping separators to clinical values. */
-export function formatNumber(value: number, locale: string, maxDecimals = 3): string {
+export function formatNumber(value: number, _locale: string, maxDecimals = 3): string {
+  void _locale;
   if (!Number.isFinite(value)) return '—';
-  return new Intl.NumberFormat(locale, { useGrouping: false, numberingSystem: 'latn', maximumFractionDigits: maxDecimals, minimumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat('en-US', { useGrouping: false, numberingSystem: 'latn', maximumFractionDigits: maxDecimals, minimumFractionDigits: 0 }).format(value);
 }
 
 /** Fixed 1-decimal mL/h display (pump setting); arithmetic precision is unchanged. */
-export function formatRate(value: number, locale: string): string {
+export function formatRate(value: number, _locale: string): string {
+  void _locale;
   if (!Number.isFinite(value)) return '—';
-  return new Intl.NumberFormat(locale, { useGrouping: false, numberingSystem: 'latn', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
+  return new Intl.NumberFormat('en-US', { useGrouping: false, numberingSystem: 'latn', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
 }
 
-/** Localize a canonical numeric result without rounding or reparsing its display. */
-export function formatCanonicalNumber(value: number, locale: string): string {
+/** Display a canonical numeric result without rounding or reparsing its display. */
+export function formatCanonicalNumber(value: number, _locale: string): string {
+  void _locale;
   if (!Number.isFinite(value)) return '—';
-  const decimal = new Intl.NumberFormat(locale, { numberingSystem: 'latn' }).formatToParts(1.1).find(p => p.type === 'decimal')?.value ?? '.';
-  return String(value).replace('.', decimal);
+  return String(value);
 }
 
 export function unitLabel(unit: string, micro: 'mcg' | 'µg'): string {
@@ -32,10 +34,13 @@ function decimalMagnitude(text: string): string {
   return digits.slice(0, end) + 'e' + (digits.length - fraction.length + Number(exponent));
 }
 
-/** Canonical finite input: decimal point, optional sign/exponent, no grouping. */
+/** Manual clinical input: nonnegative point decimal, no sign, whitespace or exponent.
+ * A thousands-shaped token (1.000, 12.345) is ambiguous and must be re-entered
+ * without grouping/trailing zeros. Source quotations are never parsed here. */
 export function parseFiniteDecimal(input: string, preserveInteger = false): number | null {
-  const text = input.trim();
-  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) return null;
+  const text = input;
+  if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(text)
+      || /^[1-9]\d{0,2}\.\d{3}$/.test(text)) return null;
   const value = Number(text);
   // A nonzero mantissa may underflow to zero before case-specific validation.
   if (value === 0 && /[1-9]/.test(text.split(/e/i)[0] ?? '')) return null;
@@ -47,7 +52,17 @@ export function parseFiniteDecimal(input: string, preserveInteger = false): numb
 
 /** Non-negative infusion input. A comma is rejected, never silently reinterpreted. */
 export function parseDecimal(input: string): number | null {
-  const text = input.trim();
-  if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return null;
-  return parseFiniteDecimal(text);
+  return parseFiniteDecimal(input);
+}
+
+/** A free-text extractor must reject the whole numeric token, never its suffix. */
+export function parseMatchedDecimal(text: string, match: RegExpMatchArray, group = 1): number | null {
+  const raw = match[group];
+  if (raw === undefined) return null;
+  const offset = (match.index ?? 0) + match[0].lastIndexOf(raw);
+  const before = text.slice(0, offset);
+  const after = text.slice(offset + raw.length);
+  if (/(?:[\d.,+-]|(?<![\p{L}\d])\d+[ \t\u00a0\u202f]+)$/u.test(before)
+      || /^(?:\d|[.,]\d|e[+-]?\d)/i.test(after)) return null;
+  return parseDecimal(raw);
 }

@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 /**
  * HC-PLAN-01 (issue #208/#207): reconciliation of critical facts written in free text before any dependent calculation.
  *
@@ -56,7 +57,7 @@ export function replacedValues(entry: ReconFieldState): string[] {
 }
 
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-const num = (value: string) => String(Number(value.replace(',', '.')));
+const num = (value: string) => String(parseDecimal(value));
 
 function fnv(text: string): string {
   let hash = 0x811c9dc5;
@@ -86,13 +87,13 @@ const SHARED_PREVIOUS = /(?<![\d.,/])(\d{1,4}(?:[.,]\d+)?)(?:\s*(?:-|–|→|->|
 
 type Pattern = { field: ReconField; re: RegExp; context?: RegExp; unit: string | null; value: (match: RegExpMatchArray) => string };
 const PATTERNS: Pattern[] = [
-  { field: 'weight', re: /(?<![\d.,])(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:kg|kgs|quilos?|kilos?)\b/g, unit: 'kg', value: m => num(m[1] ?? '') },
-  { field: 'age', re: /(?<![\d.,])(\d{1,3})\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/g, context: /\b(?:edad|idade|age|paciente|doente|varon|hombre|mujer|homem|mulher|male|female|anos de edad)\b/, unit: 'years', value: m => num(m[1] ?? '') },
-  { field: 'bp', re: /(?<![\d.,])(\d{2,3})\s*\/\s*(\d{2,3})(?:\s*mm\s*hg)?/g, context: /\b(?:pa|ta|tension|presion|pressao|bp|mm\s*hg)\b/, unit: 'mmHg', value: m => `${m[1]}/${m[2]}` },
-  { field: 'glucose', re: /(?<![\d.,])(\d{1,4}(?:[.,]\d+)?)\s*(mg\s*\/\s*dl|mmol\s*\/\s*l)\b/g, context: /\b(?:glucemia|glicemia|glucosa|glicose|glucose|glu|bmtest|dextro)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '')}` },
-  { field: 'crcl', re: /(?<![\d.,])(\d{1,3}(?:[.,]\d+)?)\s*ml\s*\/\s*min\b(?!\s*(?:\/|por)\s*1)/g, context: /\b(?:clcr|crcl|aclaramiento|depuracao|clearance)\b/, unit: 'mL/min', value: m => num(m[1] ?? '') },
-  { field: 'creatinine', re: /(?<![\d.,])(\d{1,2}(?:[.,]\d+)?)\s*(mg\s*\/\s*dl|[µu]mol\s*\/\s*l)\b/g, context: /\b(?:creatinina|creatinine|cr)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '').replace('µ', 'u')}` },
-  { field: 'onsetMinutes', re: /(?<![\d.,])(\d{1,4})\s*min(?:utos?)?\b/g, context: /\b(?:ultima vez|last known well|inicio|comienzo|onset)\b/, unit: 'min', value: m => num(m[1] ?? '') },
+  { field: 'weight', re: /(?<![a-z\d.,])(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:kg|kgs|quilos?|kilos?)\b/g, unit: 'kg', value: m => num(m[1] ?? '') },
+  { field: 'age', re: /(?<![a-z\d.,])(\d{1,3})\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/g, context: /\b(?:edad|idade|age|paciente|doente|varon|hombre|mujer|homem|mulher|male|female|anos de edad)\b/, unit: 'years', value: m => num(m[1] ?? '') },
+  { field: 'bp', re: /(?<![a-z\d.,])(\d{2,3})\s*\/\s*(\d{2,3})(?:\s*mm\s*hg)?/g, context: /\b(?:pa|ta|tension|presion|pressao|bp|mm\s*hg)\b/, unit: 'mmHg', value: m => `${m[1]}/${m[2]}` },
+  { field: 'glucose', re: /(?<![a-z\d.,])(\d{1,4}(?:[.,]\d+)?)\s*(mg\s*\/\s*dl|mmol\s*\/\s*l)\b/g, context: /\b(?:glucemia|glicemia|glucosa|glicose|glucose|glu|bmtest|dextro)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '')}` },
+  { field: 'crcl', re: /(?<![a-z\d.,])(\d{1,3}(?:[.,]\d+)?)\s*ml\s*\/\s*min\b(?!\s*(?:\/|por)\s*1)/g, context: /\b(?:clcr|crcl|aclaramiento|depuracao|clearance)\b/, unit: 'mL/min', value: m => num(m[1] ?? '') },
+  { field: 'creatinine', re: /(?<![a-z\d.,])(\d{1,2}(?:[.,]\d+)?)\s*(mg\s*\/\s*dl|[µu]mol\s*\/\s*l)\b/g, context: /\b(?:creatinina|creatinine|cr)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '').replace('µ', 'u')}` },
+  { field: 'onsetMinutes', re: /(?<![a-z\d.,])(\d{1,4})\s*min(?:utos?)?\b/g, context: /\b(?:ultima vez|last known well|inicio|comienzo|onset)\b/, unit: 'min', value: m => num(m[1] ?? '') },
 ];
 const MENTIONS: [ReconField, RegExp][] = [
   ['allergy', /\b(?:alergi\w*|alerg\w*|allerg\w*)\b/],
@@ -105,7 +106,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
   const base = { sourceId: source.id, docId: source.docId, order: source.order, literal: source.text };
   if (source.field) {
     const value = source.text.trim();
-    return value ? [{ ...base, field: source.field, value: source.field === 'weight' || source.field === 'age' ? num(value) : value, unit: null, offset, role: 'stated', written: value }] : [];
+    return value && (!(source.field==='weight'||source.field==='age') || parseDecimal(value)!==null) ? [{ ...base, field: source.field, value: source.field === 'weight' || source.field === 'age' ? num(value) : value, unit: null, offset, role: 'stated', written: value }] : [];
   }
   const folded = fold(source.text);
   // A correction cue applies only to its own sentence: «Corrección: la creatinina es 1,6 mg/dL. Peso 62 kg.» corrects creatinine only.
@@ -157,9 +158,11 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
         && (historicalAt(first) || historicalAt(last)) && !chain.some(match => clauseAt(match, CURRENT_VALUE));
       if (groupHistorical) continue;
       for (const match of chain) {
+      if(parseDecimal(match[1]??'')===null)continue;
       const at = match.index ?? 0;
       if (!groupNamed && !named(at)) continue;
       const before = folded.slice(Math.max(0, at - 24), at);
+      if(/[+-]$/.test(before) && !/\d-$/.test(before))continue;
       const insideNegatedParen = /\(\s*(?:no|nao|not)\b[^)]*$/.test(folded.slice(0, at));
       const corrected = correction && correctionAt(at);
       if (pattern.field === 'weight' && !corrected && (NOT_CURRENT_WEIGHT.test(folded) || NEGATED_LINE.test(folded))) continue;

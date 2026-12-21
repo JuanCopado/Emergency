@@ -48,7 +48,7 @@ describe('ClinicalHistoryWorkspace (HC-LIBRE)', () => {
     expect(onUseAsReport).toHaveBeenCalledTimes(1);
     const sent = onUseAsReport.mock.calls[0]?.[0] ?? '';
     expect(sent).toContain('1. DATOS IDENTIFICATIVOS Y DEMOGRÁFICOS');
-    expect(sent).toContain('Creatinina: 1,9 mg/dL (ref. aportada 0,7–1,2; por encima del intervalo aportado)');
+    expect(sent).toContain('Creatinina: 1,9 mg/dL (ref. aportada 0,7–1,2)');
     // A new batch changes the version: the review is invalidated, naming only the sections that changed.
     addBatch('Plan: ingreso en medicina interna.');
     expect(screen.getByTestId('hc-review-invalid').textContent).toContain('Plan, interconsultas y destino documentado');

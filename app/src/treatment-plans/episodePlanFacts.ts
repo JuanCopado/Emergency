@@ -1,4 +1,4 @@
-import {parseDecimal} from '../lib/format';
+import {parseDecimal,parseMatchedDecimal} from '../lib/format';
 import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
 import {findDate, findDateTime, findDemographics, hasMultipleDates, integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState, type Item} from '../clinical-note/integration/engine';
@@ -106,15 +106,15 @@ function nearestLabel(before:string):'spo2'|'other'|null {
 function qualifiedMeasures(text:string):Partial<Record<QualifiedField,QualifiedResult>> {
   const found:{field:QualifiedField;value:string;at:number}[]=[];
   if(weightLabel.test(text)&&!/\b(?:hace|havia|ha)\s+\d/iu.test(text))
-    for(const m of text.matchAll(/(?<![\d.,])(\d{1,3}(?:[.,]\d+)?)\s*kg(?![\p{L}/])/giu))found.push({field:'weight',value:String(Number(m[1]!.replace(',','.'))),at:m.index!});
-  for(const m of text.matchAll(/(?<![\d.,])(\d{2,3})\s*%/gu))if(nearestLabel(text.slice(0,m.index!))==='spo2')found.push({field:'spo2',value:String(Number(m[1])),at:m.index!});
+    for(const m of text.matchAll(/(?<![\p{L}\d.,+-])(\d{1,3}(?:[.,]\d+)?)\s*kg(?![\p{L}/])/giu)){const n=parseMatchedDecimal(text,m);if(n!==null)found.push({field:'weight',value:String(n),at:m.index!});}
+  for(const m of text.matchAll(/(?<![\p{L}\d.,+-])(\d{2,3})\s*%/gu))if(nearestLabel(text.slice(0,m.index!))==='spo2')found.push({field:'spo2',value:String(Number(m[1])),at:m.index!});
   const result:Partial<Record<QualifiedField,QualifiedResult>>={};
   const ranges=segmentRanges(text);
   // F3 safeguard kept: a current value whose number is also written in a «basal» segment for another datum stays ambiguous.
   const basalNumbers:{value:string;field:QualifiedField|null}[]=[];
   for(const [s,e] of ranges)if(basalWord.test(text.slice(s,e)))for(const m of text.slice(s,e).matchAll(/\d+(?:[.,]\d+)?/gu)){
     const at=s+m.index!;
-    basalNumbers.push({value:String(Number(m[0].replace(',','.'))),field:found.find(f=>f.at===at)?.field??null});
+    const n=parseDecimal(m[0]);if(n!==null)basalNumbers.push({value:String(n),field:found.find(f=>f.at===at)?.field??null});
   }
   for(const field of ['weight','spo2'] as const){
     const own=found.filter(f=>f.field===field);
@@ -354,7 +354,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     if(subscript?.[1])addText('spo2',String(Number(subscript[1])));
     for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][]){
       for(const match of explicitScopes(item.text).flatMap(text=>[...text.matchAll(pattern)])){
-        if(match[1])addText(field,String(Number(match[1].replace(',','.'))),basalOnly?undefined:match.index!+match[0].length);
+        const n=parseDecimal(match[1]??'');if(n===null)held.add(field);if(n!==null)addText(field,String(n),basalOnly?undefined:match.index!+match[0].length);
       }
     }
     if(!activeDate)continue;

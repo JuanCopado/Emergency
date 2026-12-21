@@ -55,7 +55,7 @@ describe('FAST alias map', () => {
 describe('FAST written dose candidate', () => {
   it('extracts one rate dose with its unit and nothing else', () => {
     expect(resolveFast('norepinephrine 0.1 mcg/kg/min 70 kg').dose).toEqual({ value: 0.1, unit: 'mcg/kg/min' });
-    expect(resolveFast('noradrenalina 0,2 µg/kg/min').dose).toEqual({ value: 0.2, unit: 'mcg/kg/min' });
+    expect(resolveFast('noradrenalina 0.2 µg/kg/min').dose).toEqual({ value: 0.2, unit: 'mcg/kg/min' });
     expect(resolveFast('vasopressin 0.03 ui/min').dose).toEqual({ value: 0.03, unit: 'units/min' });
     expect(resolveFast('morphine 2 mg/hora').dose).toEqual({ value: 2, unit: 'mg/h' });
   });
@@ -84,9 +84,9 @@ describe('FAST age in months', () => {
 
 describe('dictated unit words', () => {
   const cases: [string, number | null, string | null][] = [
-    ['noradrenalina 70 quilos 0,1 microgramas por quilo por minuto', 70, 'mcg/kg/min'],
+    ['noradrenalina 70 quilos 0.1 microgramas por quilo por minuto', 70, 'mcg/kg/min'],
     ['noradrenaline 70 kilos 0.1 micrograms per kilogram per minute', 70, 'mcg/kg/min'],
-    ['perfusión de noradrenalina 70 kilogramos 0,1 microgramos por kilo por minuto', 70, 'mcg/kg/min'],
+    ['perfusión de noradrenalina 70 kilogramos 0.1 microgramos por kilo por minuto', 70, 'mcg/kg/min'],
     ['去甲肾上腺素 70公斤 0.1微克/公斤/分钟', 70, 'mcg/kg/min'],
     ['adrenalina 2 miligramos por hora 80 kg', 80, 'mg/h'],
   ];
@@ -96,7 +96,7 @@ describe('dictated unit words', () => {
     expect(result.dose?.unit ?? null).toBe(unit);
   });
   it('does not turn an unspoken or different unit into a dose', () => {
-    expect(resolveFast('noradrenalina 70 quilos 0,1 microgramas').dose).toBeNull();
+    expect(resolveFast('noradrenalina 70 quilos 0.1 microgramas').dose).toBeNull();
     expect(resolveFast('noradrenalina 5 mililitros por hora').dose).toBeNull();
   });
 });
@@ -116,7 +116,7 @@ describe('age shorthand and allergy mentions', () => {
 
 describe('new synthetic emergency cases, text and dictation', () => {
   it.each([
-    ['varón de 70 años 80 kilos noradrenalina 0,1 microgramos por kilo por minuto', 'norepinephrine', 80, 70, 'mcg/kg/min'],
+    ['varón de 70 años 80 kilos noradrenalina 0.1 microgramos por kilo por minuto', 'norepinephrine', 80, 70, 'mcg/kg/min'],
     ['mulher de 45 anos, 60 quilos, adrenalina 2 miligramas por hora', 'epinephrine', 60, 45, 'mg/h'],
     ['70-year-old male, 75 kg, norepinephrine 0.05 mcg/kg/min, allergic to latex', 'norepinephrine', 75, 70, 'mcg/kg/min'],
     ['患者 65 岁 70公斤 去甲肾上腺素 0.1 微克/公斤/分钟', 'norepinephrine', 70, 65, 'mcg/kg/min'],

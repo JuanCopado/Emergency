@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 import type {TreatmentLine} from './actionReview';
 import type {EpisodePlanFacts} from './episodePlanFacts';
 import {isStrictGeneralAllergyNegation,isAllergyStatusUncertainty} from '../clinical-note/allergyStatus';
@@ -53,7 +54,7 @@ export function sncBAllergyHistoryKey(history:string,allergyIssue:string){
 }
 
 const phaseRanges = {ordinary:[15,20], loading:[25,30]} as const;
-const number = (s?:string) => s && /^\d{1,3}(?:[.,]\d{1,3})?$/u.test(s) ? Number(s.replace(',','.')) : NaN;
+const number = (s?:string) => parseDecimal(s ?? '') ?? NaN;
 const aminoglycoside = /\b(?:iv|ev|im|inh)?(?:amino(?:(?:glu|gli|gly)[ck]o[sz]id|side)|ami[ck]a[cs]in|gentam[yi][cs]in|tobram[yi][cs]in|neom[yi]cin|e?streptom[yi]cin|kanam[yi]cin|plazomicin|netilmicin|paromom[yi]cin|arbekacin|sisomicin)/iu;
 const plain=(value:string)=>value.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu,'').toLowerCase();
 // Additional class and substance signals for reconciliation only. Normalize
@@ -233,8 +234,8 @@ export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyI
     timing:'Primera dosis manual única en simulación. Sin mantenimiento programado.',
     administration:'Uso inmediato. '+diluent+' · volumen final mínimo '+volume+' mL · concentración ≤5 mg/mL. Perfusión de al menos '+time+' min y no superar 10 mg/min. Lavar la vía con SF 0,9% antes y después frente a betalactámicos. '+sncBInteractionNote,
     condition:sncBOffLabel+' Resistencia neumocócica local alta confirmada. Solo añadida a la cobertura de base. Vigilar función renal, niveles y reacción a la perfusión. · '+(s.vanPhase==='loading'?'Carga en paciente grave':'Inicial ordinaria')+
-      ' · TBW '+String(weight).replace('.',',')+' kg × '+String(mgKg).replace('.',',')+' mg/kg = '+String(units/1_000_000).replace('.',',')+' mg · redondeo a 250 mg'+(rounded>2000?' · aplicado tope conservador de 2.000 mg':'')+
-      ' · Dosis efectiva tras redondeo/tope: '+(dose/weight).toFixed(2).replace('.',',')+' mg/kg'+
+      ' · TBW '+String(weight)+' kg × '+String(mgKg)+' mg/kg = '+String(units/1_000_000)+' mg · redondeo a 250 mg'+(rounded>2000?' · aplicado tope conservador de 2000 mg':'')+
+      ' · Dosis efectiva tras redondeo/tope: '+(dose/weight).toFixed(2)+' mg/kg'+
       ' · ClCr '+clcr+' mL/min. '+followUp,
     sources:[product.source,'cns-infection'],
   };

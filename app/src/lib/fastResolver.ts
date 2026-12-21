@@ -1,3 +1,4 @@
+import { parseMatchedDecimal } from './format';
 // Single FAST resolver (text now, voice later feeds the same function).
 // It only routes: it detects the intent and the entities the physician wrote, lists what is missing and
 // offers destinations. It never computes a dose, never picks a product or a concentration, and never
@@ -58,8 +59,9 @@ function positive(text: string, pattern: RegExp): RegExpMatchArray[] {
 function singleNumber(text: string, pattern: RegExp): { value: number | null; conflict: boolean; negated: boolean } {
   const all = [...text.matchAll(new RegExp(pattern.source, 'gu'))];
   const live = all.filter(m => !negatedAt(text, m.index ?? 0));
-  const values = new Set(live.map(m => Number((m[1] ?? '').replace(',', '.'))));
-  return { value: values.size === 1 ? [...values][0] ?? null : null, conflict: values.size > 1, negated: all.length > live.length };
+  const values = new Set(live.map(m => parseMatchedDecimal(text,m)).filter((n): n is number => n !== null));
+  const invalid = live.some(m=>parseMatchedDecimal(text,m)===null);
+  return { value: values.size === 1 && !invalid ? [...values][0] ?? null : null, conflict: values.size > 1 || invalid, negated: all.length > live.length };
 }
 
 function escapeRe(value: string): string {
@@ -91,14 +93,15 @@ const INFUSION = /\b(?:perfusion|perfusao|infusion|infusao|ml\/h)\b|输注|泵�
 const THERAPY = /\b(?:eap|edema agudo (?:de )?pulmon|pulmonary edema|acute heart failure|stemi|iamcest|iam (?:con )?elevacion|bav completo|bloqueo av completo|complete (?:av|heart) block|isoprenalina|isoprenaline|isoproterenol|aleudrina)\b/;
 const DOSE = /\d{1,6}(?:[.,]\d{1,6})?\s{0,3}(?:(?:mcg|µg|μg|mg)\b|(?:ug|g|ml|ui|u)\s{0,3}\/\s{0,3}(?:kg|min|hora|h)\b)/;
 
-const RATE_DOSE = /(?<![\p{L}\p{N}.,])(\d{1,6}(?:[.,]\d{1,6})?)\s{0,3}(mcg|µg|μg|ug|mg|ng|units?|ui|u)\s{0,3}\/\s{0,3}((?:kg\s{0,3}\/\s{0,3})?(?:min|h|hora|hr))(?![\p{L}\p{N}])/u;
+const RATE_DOSE = /(?<![\p{L}\p{N}.,+-])(\d{1,6}(?:[.,]\d{1,6})?)\s{0,3}(mcg|µg|μg|ug|mg|ng|units?|ui|u)\s{0,3}\/\s{0,3}((?:kg\s{0,3}\/\s{0,3})?(?:min|h|hora|hr))(?![\p{L}\p{N}])/u;
 
 /** One rate dose with value and unit, or none; two different doses are a conflict and none is proposed. */
 function singleDose(text: string): { dose: FastDose | null; conflict: boolean } {
   const live = positive(text, RATE_DOSE);
+  if(live.some(m=>parseMatchedDecimal(text,m)===null))return {dose:null,conflict:true};
   const doses = new Map<string, FastDose>();
   for (const m of live) {
-    const value = Number((m[1] ?? '').replace(',', '.'));
+    const value = parseMatchedDecimal(text,m) ?? NaN;
     const amount = /^(?:units?|ui|u)$/.test(m[2] ?? '') ? 'units' : (m[2] === 'ng' ? 'ng' : m[2] === 'mg' ? 'mg' : 'mcg');
     const per = (m[3] ?? '').replace(/\s+/g, '').replace(/(?:hora|hr)$/, 'h');
     if (Number.isFinite(value) && value > 0) doses.set(`${value}|${amount}/${per}`, { value, unit: `${amount}/${per}` });
@@ -129,9 +132,9 @@ export function resolveFast(input: string): FastResolution {
   if (!text) return base;
 
   const negated: string[] = [];
-  const weight = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,3}(?:[.,]\d+)?)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])|公斤)/u);
-  const age = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,3}(?:[.,]\d+)?)(?:[\s-]*(?:anos|years?|yrs?|岁)|\s*y\/o(?![\p{L}\p{N}])|\s*yo(?![\p{L}\p{N}])|a(?![\p{L}\p{N}]))/u);
-  const ageMonthsRead = singleNumber(text, /(?<![\p{L}\p{N}.,])(\d{1,4}(?:[.,]\d+)?)[\s-]*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
+  const weight = singleNumber(text, /(?<![\p{L}\p{N}.,+-])(\d{1,3}(?:[.,]\d+)?)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])|公斤)/u);
+  const age = singleNumber(text, /(?<![\p{L}\p{N}.,+-])(\d{1,3}(?:[.,]\d+)?)(?:[\s-]*(?:anos|years?|yrs?|岁)|\s*y\/o(?![\p{L}\p{N}])|\s*yo(?![\p{L}\p{N}])|a(?![\p{L}\p{N}]))/u);
+  const ageMonthsRead = singleNumber(text, /(?<![\p{L}\p{N}.,+-])(\d{1,4}(?:[.,]\d+)?)[\s-]*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
   const ageMonthsValue = ageMonthsRead.value !== null && ageMonthsRead.value >= 0 && ageMonthsRead.value <= 1560 && !ageMonthsRead.conflict ? ageMonthsRead.value : null;
   const ageValue = age.value !== null && age.value >= 0 && age.value <= 130 ? age.value : null;
   const weightValue = weight.value !== null && weight.value > 0 && weight.value <= 1000 ? weight.value : null;

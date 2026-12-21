@@ -5,7 +5,7 @@ import { scoreInputs, type ScoreField } from '../lib/clinicalScoresApi';
 import ClinicalScores from '../pages/ClinicalScores';
 import { renderAt } from './render';
 
-const rejected = ['1,000', '0,1', '1.000,5', '1 000'];
+const rejected = ['0,5', '1,000', '1.000', '8.000', '0,1', '1.000,5', '1 000', ' 0.5 ', '0.5 ', ' 0.5', '\t0.5', '1e3', '-0.5', '+0.5', 'Infinity', 'NaN'];
 const accepted = [['1000', 1000], ['0.1', 0.1], ['1000.5', 1000.5]] as const;
 const fields: ScoreField[] = [{ key: 'value', label: 'SYNTHETIC', type: 'number', minimum: 0 }];
 const catalog = { revision: 'synthetic', scores: [{ id: 'news2', name: 'SYNTHETIC', use: 'SYNTHETIC', measures: 'SYNTHETIC', source_url: 'https://example.org', fields }], total_scales: 1, total_formulas: 0, evidence: { status: 'yellow' } };

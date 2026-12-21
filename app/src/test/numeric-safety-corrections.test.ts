@@ -1,0 +1,48 @@
+import { expect, it } from 'vitest';
+import { parseDecimal, parseFiniteDecimal, formatNumber, formatRate } from '../lib/format';
+import { scoreInputs } from '../lib/clinicalScoresApi';
+import { parseCorticosteroidDose } from '../corticosteroids/calculator';
+import { numericInput } from '../pediatrics/catalog';
+import { parseNumber as insulinNumber } from '../insulin/protocol';
+import { resolveFast } from '../lib/fastResolver';
+import { candidates } from '../lib/score-document';
+import es from '../i18n/locales/es.json';
+import pt from '../i18n/locales/pt.json';
+import en from '../i18n/locales/en.json';
+import zh from '../i18n/locales/zh.json';
+
+const invalid = ['0,5','1.000','1,000','8.000','1.234','1 000',' 0.5','0.5 ','\t0.5','1e3','1E-3','-1','-0','+1','Infinity','NaN','0x10','1\u00a0000'];
+it.each(invalid)('rejects the same token in every shared manual engine: %s', raw => {
+  expect(parseDecimal(raw)).toBeNull();
+  expect(parseFiniteDecimal(raw)).toBeNull();
+  expect(scoreInputs([{key:'n',label:'SYNTHETIC',type:'number'}],{n:raw}).invalid).toEqual(['n']);
+  expect(()=>parseCorticosteroidDose(raw)).toThrow();
+  expect(()=>numericInput(raw,'SYNTHETIC')).toThrow();
+  expect(()=>insulinNumber(raw,'SYNTHETIC')).toThrow();
+});
+it.each(['0.5','70.5','1000','1000.5','0.125'])('preserves valid values and arithmetic: %s', raw => {
+  const expected=Number(raw);
+  expect(parseDecimal(raw)).toBe(expected);
+  expect(parseCorticosteroidDose(raw)*2).toBe(expected*2);
+  expect(numericInput(raw,'SYNTHETIC')).toBe(expected);
+  expect(insulinNumber(raw,'SYNTHETIC')).toBe(expected);
+});
+it.each([['es',es],['pt',pt],['en',en],['zh',zh]] as const)('%s rejection tells the reader what to enter', (_,catalog) => {
+  expect(catalog.scores.invalidNumber).toContain('0.5');
+  expect(catalog.scores.invalidNumber).toContain('1000');
+  expect(catalog.scores.invalidNumber).toMatch(/escriba|escreva|enter|输入/);
+});
+it.each(['0,5','1.000','1,000','-70','1e3','1 000'])('never rescues an invalid weight from a free-text suffix: %s', raw => {
+  const result=resolveFast(`SYNTHETIC peso ${raw} kg`);
+  expect(result.weightKg).toBeNull();
+});
+it('does not propose the remaining valid weight when the same query has an invalid weight',()=>{
+  expect(resolveFast('SYNTHETIC peso 70 kg, peso 70,5 kg').weightKg).toBeNull();
+});
+it.each(['0,5','1.000','-0.5','1e3'])('document scale input does not normalize %s', raw=>{
+  expect(candidates([{key:'n',label:'SYNTHETIC',type:'number',optional:false,unit:'kg'}],[`SYNTHETIC: ${raw} kg`])).toEqual({});
+});
+it.each(['es','pt','en','zh'])('%s uses dot decimals without thousands separators',lang=>{
+  expect(formatNumber(12345.5,lang)).toBe('12345.5');
+  expect(formatRate(12345.5,lang)).toBe('12345.5');
+});

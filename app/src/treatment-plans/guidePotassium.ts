@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 import {checkPotassium} from '../clinical-guides/potassiumCheck';
 
 export type Sample = {value:string;unit:string;lower:string;upper:string;origin?:string;date?:string;time?:string};
@@ -8,9 +9,9 @@ export function compareSample(history:{text:string;document:string}[],sample:Sam
   for(const {text,document} of history){
     const pattern=/(?:^|[^\p{L}\d])((?:potasio|potássio|potassium|k(?:[\p{Zs}\t]*[+⁺＋])?)(?:\s+(?:sérico|plasmático|actual|atual|current|de|es|hoy|serum)){0,3}\s*[:=]?\s*([0-9]+(?:[.,][0-9]+)?)\s*(mmol\s*\/\s*l|meq\s*\/\s*l)?)(?![\p{L}\d])/giu;
     for(const m of text.matchAll(pattern)){
-      const value=Number(m[2]!.replace(',','.'));
+      const value=parseDecimal(m[2]!);
       const unit=m[3]?.replace(/\s/g,'').toLowerCase();
-      const discrepancy=!unit||unit!==sample.unit.toLowerCase()||value!==Number(sample.value.replace(',','.'));
+      const discrepancy=!unit||unit!==sample.unit.toLowerCase()||value===null||value!==parseDecimal(sample.value);
       found.push({document,literal:m[1]!.trim(),discrepancy});
     }
   }

@@ -87,4 +87,18 @@ Diagnósticos:
 - traslado a hemodinámica para angioplastia primaria. ⟨aportación 3⟩
 - Ingreso en unidad coronaria. ⟨aportación 3⟩
 
+DATOS DISCORDANTES (se conservan todas las versiones)
+- Hb: la cifra «13,2» admite dos lecturas (separador de miles o decimal); se conserva tal como está escrita
+- Leucocitos: la cifra «11,4» admite dos lecturas (separador de miles o decimal); se conserva tal como está escrita
+- K: la cifra «4,9» admite dos lecturas (separador de miles o decimal); se conserva tal como está escrita
+- Creatinina: la cifra «1,3» admite dos lecturas (separador de miles o decimal); se conserva tal como está escrita
+- INR: la cifra «1,1» admite dos lecturas (separador de miles o decimal); se conserva tal como está escrita
+
+ACLARACIONES QUE APORTAN VALOR CLÍNICO
+- ¿Qué cifra exacta tiene Hb («13,2»)?
+- ¿Qué cifra exacta tiene Leucocitos («11,4»)?
+- ¿Qué cifra exacta tiene K («4,9»)?
+- ¿Qué cifra exacta tiene Creatinina («1,3»)?
+- ¿Qué cifra exacta tiene INR («1,1»)?
+
 Esta historia contiene solo información documentada. Las propuestas de módulos de ayuda o planes se presentan aparte y no forman parte de ella.

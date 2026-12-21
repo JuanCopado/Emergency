@@ -860,7 +860,7 @@ function ClinicalNoteEditor(){
    finally{if(requestId===therapyRequestId.current)setTherapyBusy(null);}
  }
  const draftSpo2=numberOrNull(vitalDraft.spo2);
- const spo2OutOfRange=draftSpo2!==null&&(draftSpo2<0||draftSpo2>100);
+ const spo2OutOfRange=vitalDraft.spo2!==''&&(draftSpo2===null||draftSpo2<0||draftSpo2>100);
  function addVital(){
    if(spo2OutOfRange)return;
    for (const key of ['hr','rr','spo2','temp'] as const) {

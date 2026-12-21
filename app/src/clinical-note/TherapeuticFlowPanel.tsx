@@ -192,7 +192,7 @@ export function InfusionProposal({ proposal, c, locale, busy, onChange }: { prop
   const [amountText, setAmountText] = useState<string | null>(null);
   const [doseText, setDoseText] = useState<string | null>(null);
   const [volumeText, setVolumeText] = useState<string | null>(null);
-  const positive = (text: string) => { const value = parseFiniteDecimal(text.trim()); return value !== null && value > 0 ? value : null; };
+  const positive = (text: string) => { const value = parseFiniteDecimal(text); return value !== null && value > 0 ? value : null; };
   const amountShown = amountText ?? String(proposal.amount_mg);
   const doseShown = doseText ?? String(proposal.dose_mcg_min);
   const amountValid = positive(amountShown) !== null;

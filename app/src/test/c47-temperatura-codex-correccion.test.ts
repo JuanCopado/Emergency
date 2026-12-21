@@ -64,10 +64,10 @@ describe('Codex 2 · NEWS2 se abstiene ante una duración', () => {
     expect(out.unitNotes).not.toContain('temperature_c');
   });
   it('control: temperatura con y sin unidad se sigue leyendo', () => {
-    expect(news2('Temperatura 38,5').values['temperature_c']).toBe('38.5');
-    expect(news2('Temperatura 38,5').unitNotes).toContain('temperature_c');
-    expect(news2('Temperatura 38,5 ºC').values['temperature_c']).toBe('38.5');
-    expect(news2('Temperatura 38,5 ºC').unitNotes).toEqual([]);
+    expect(news2('Temperatura 38.5').values['temperature_c']).toBe('38.5');
+    expect(news2('Temperatura 38.5').unitNotes).toContain('temperature_c');
+    expect(news2('Temperatura 38.5 ºC').values['temperature_c']).toBe('38.5');
+    expect(news2('Temperatura 38.5 ºC').unitNotes).toEqual([]);
   });
 });
 

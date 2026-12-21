@@ -49,7 +49,7 @@ export const pediatricWeightUnusual = (weight: number | undefined): boolean =>
 
 /** Single positive-number parser for K, interval and weight, shared by the logic and the panel (Work retest 7494872663). */
 export const parsePositive = (raw: string | undefined): number | undefined => {
-  const text = (raw ?? '').trim();
+  const text = (raw ?? '');
   if (!/^\d+(?:\.\d+)?$/.test(text)) return undefined;
   const value = parseDecimal(text);
   // Work retest 07/12: a 310-digit entry overflows to Infinity; non-finite values are rejected (K, weight, interval).

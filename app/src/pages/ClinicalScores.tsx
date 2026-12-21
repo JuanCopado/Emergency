@@ -83,7 +83,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
       const inputs:Record<string,string|number|boolean> = {};
       for (const f of score.fields) {
         if(extended&&!applicable(score.id,f.key,values))continue;
-        const entry = values[f.key]?.trim() || '';
+        const entry = values[f.key] || '';
         const raw = entry;
         if (!raw) { if(f.optional)continue;throw new Error(`${local(f.label)}: ${t('scores.fieldRequired')}`); }
         if (f.type==='choice') {
@@ -91,7 +91,6 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
           if(!option)throw new Error(`${local(f.label)}: ${t('scores.invalidOption')}`);
           inputs[f.key]=option.value;
         } else {
-          if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw))throw new Error(`${local(f.label)}: ${t('scores.invalidNumber')}`);
           const n=parseFiniteDecimal(raw,f.integer);
           if(n===null)throw new Error(`${local(f.label)}: ${t('scores.invalidNumber')}`);
           if(!Number.isFinite(n)||(f.integer&&!Number.isInteger(n))||(f.minimum!=null&&n<f.minimum)||(f.maximum!=null&&n>f.maximum))throw new Error(`${local(f.label)}: ${t('scores.outOfRange')}`);

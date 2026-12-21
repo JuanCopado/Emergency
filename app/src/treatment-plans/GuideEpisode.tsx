@@ -1,3 +1,4 @@
+import {parseDecimal} from '../lib/format';
 import {isCardiovascularGuide} from './cardiovascularGuides';
 import {sncBAllergyHistoryKey} from './sncB';
 import {vancomycinReviewIssue,trandateChecks,trandateIssue,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
@@ -322,7 +323,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
         {p.id==='listeria'&&<>
           {([['ampBase','Noridem · pauta habitual antes del ajuste (g/día)'],['ampCount','Noridem · número de dosis al día'],
             ['ampDaily','Noridem · pauta ajustada confirmada (g/día)']] as const).map(([field,label])=>
-            field==='ampDaily'&&Number(episode.values.crcl?.replace(',','.'))>30?null:
+            field==='ampDaily'&&(parseDecimal(episode.values.crcl??'')??NaN)>30?null:
               <label key={field} className="block">{label}<input className="input" inputMode="decimal"
                 disabled={!selection.reviewedRegimen} value={selection[field]} onChange={e=>write({...fields,
                   ...(field==='ampBase'?{ampDaily:''}:{}),[field]:e.target.value,listeria:false,safety:false})}/></label>)}

@@ -5,8 +5,8 @@ const urea:Field={key:'urea_mmol_L',label:'Urea',type:'number',unit:'mmol/L',min
 const confusion:Field={key:'confusion',label:'Confusión',type:'choice',optional:false,options:[{label:'Sí',value:true},{label:'No',value:false}]};
 
 it('retains original lines and all duplicate values for review',()=>{
-  const found=candidates([urea],['Urea: 6,5 mmol/L','Urea: 8 mmol/L']);
-  expect(found[urea.key]).toEqual([{value:'6.5',source:'Urea: 6,5 mmol/L'},{value:'8',source:'Urea: 8 mmol/L'}]);
+  const found=candidates([urea],['Urea: 6.5 mmol/L','Urea: 8 mmol/L']);
+  expect(found[urea.key]).toEqual([{value:'6.5',source:'Urea: 6.5 mmol/L'},{value:'8',source:'Urea: 8 mmol/L'}]);
 });
 it('keeps uncertain units, thresholds, reference ranges and absent observations blank',()=>{
   expect(candidates([urea,confusion],['BUN: 6 mmol/L','Urea: 8 mg/dL','Urea: 8 Mmol/L','Urea: <6 mmol/L','Urea: 1,234 mmol/L','Urea: 3-8 mmol/L','Sin datos de confusión'])).toEqual({});

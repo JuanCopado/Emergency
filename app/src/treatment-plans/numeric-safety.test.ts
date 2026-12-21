@@ -10,7 +10,7 @@ import { checkPeripheralKcl } from './kclReview';
 import { noridem, regimens } from './guideRegimens';
 import { episodePlanFacts, type EpisodePlanFacts } from './episodePlanFacts';
 
-const rejected = ['1,000', '0,1', '1.000,5', '1 000'];
+const rejected = ['0,5', '1,000', '1.000', '8.000', '0,1', '1.000,5', '1 000', ' 0.5 ', '0.5 ', ' 0.5', '\t0.5', '1e3', '-0.5', '+0.5', 'Infinity', 'NaN'];
 const accepted = [['1000', 1000], ['0.1', 0.1], ['1000.5', 1000.5]] as const;
 const blank = { workspaceText: '', integration: emptyState(), age: '', ageUnit: 'years' as const, therapyWeight: '', allergies: '', meds: '' };
 const facts = (weight: string): EpisodePlanFacts => episodePlanFacts({ ...blank, therapyWeight: weight });
@@ -49,11 +49,11 @@ it('preserves existing domain limits, fractional values and KCl hundredths compa
   }
   for (const raw of ['1000', '1000.5']) {
     const plan = verifiedAcutePlan('edema-agudo-pulmon', { ...emptyAcuteContext, priorLoop: 'yes', priorDose: raw, loopFactor: '1', congestion: true });
-    expect(plan.lines.find(l => l.id === 'furosemide')!.dose).toContain(raw === '1000' ? '500 mg' : '500,25 mg');
+    expect(plan.lines.find(l => l.id === 'furosemide')!.dose).toContain(raw === '1000' ? '500 mg' : '500.25 mg');
   }
   expect(checkPeripheralKcl(kcl).issue).toBe('');
   expect(checkPeripheralKcl({ ...kcl, kRate: '0.1' }).issue).toBe('');
   expect(copdNivAssessment(niv).criteriaMet).toBe(true);
-  expect(noridem({ ...facts('70'), values: { crcl: '80' } }, { ampBase: '8.000', ampCount: '4' }).issue).toBe('');
+  expect(noridem({ ...facts('70'), values: { crcl: '80' } }, { ampBase: '8', ampCount: '4' }).issue).toBe('');
   expect(verifiedAcutePlan('sepsis-shock', { ...emptyAcuteContext, crcl: '1000.5' }).missing.join(' ')).toContain('Aclarar ClCr');
 });

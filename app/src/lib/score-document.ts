@@ -1,3 +1,4 @@
+import {parseFiniteDecimal} from './format';
 export type Field = { key:string; label:string; type:'number'|'choice'; unit?:string; minimum?:number|null; maximum?:number|null; integer?:boolean; optional:boolean; options?:{value:string|number|boolean;label:string;aliases?:string[]}[] };
 export type Candidate = { value:string; source:string };
 export type Sample = { label:string; lines:string[]; blockNumber:number; pageNumber?:number };
@@ -27,8 +28,9 @@ export function candidates(fields:Field[], lines:string[]) {
         if (!match || !canonicalMicro(source).trimEnd().endsWith(canonicalMicro(field.unit ?? '')) || raw.slice(match[0].length).trim() !== fold(field.unit ?? '')) continue;
         // A single separator followed by three digits can be decimal or thousands.
         if (/^[1-9]\d*[.,]\d{3}$/.test(match[0])) continue;
-        value = match[0].replace(',', '.');
-        const n = Number(value);
+        const n = parseFiniteDecimal(match[0], field.integer);
+        if(n===null)continue;
+        value = String(n);
         if (!Number.isFinite(n) || (field.integer && !Number.isInteger(n)) ||
             (field.minimum != null && n < field.minimum) || (field.maximum != null && n > field.maximum)) continue;
       }

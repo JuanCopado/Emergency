@@ -106,7 +106,7 @@ describe('FAST direct formula answers', () => {
   it('asks only for the missing sex and never converts a different unit', async () => {
     posted.length = 0; stubFetch();
     const user = userEvent.setup();
-    await open('es', 'Cockcroft: 70 años, 80 kg, creatinina 1,2 mg/dL');
+    await open('es', 'Cockcroft: 70 años, 80 kg, creatinina 1.2 mg/dL');
     const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
     expect((await within(answer).findByTestId('fast-score-missing')).textContent).toBe('Falta: Sexo');
     expect(posted).toHaveLength(0);
@@ -127,7 +127,7 @@ describe('FAST direct formula answers', () => {
 });
 
 const BMI_CASES: [string, string][] = [
-  ['es', 'IMC: 80 kg, talla 1,75 m'], ['pt', 'IMC: 80 kg, altura 1,75 m'], ['en', 'BMI: 80 kg, height 1.75 m'], ['zh', '体重指数：80公斤，身高 1.75 m'],
+  ['es', 'IMC: 80 kg, talla 1.75 m'], ['pt', 'IMC: 80 kg, altura 1.75 m'], ['en', 'BMI: 80 kg, height 1.75 m'], ['zh', '体重指数：80公斤，身高 1.75 m'],
 ];
 
 describe('FAST bedside formulas, blood gas and the carried result', () => {

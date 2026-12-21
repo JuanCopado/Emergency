@@ -29,7 +29,7 @@ function checked(n:number):number {
   return n;
 }
 export function parseNumber(raw:string|number|undefined,label:string,zero=false):number {
-  const text=String(raw??'').trim();const n=parseFiniteDecimal(text);
+  const text=String(raw??'');const n=parseFiniteDecimal(text);
   if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)||n===null||n>Number.MAX_SAFE_INTEGER||(zero?n<0:n<=0)) {
     throw new Error(`${label}: introduce un número finito ${zero?'mayor o igual a cero':'mayor que cero'}.`);
   }

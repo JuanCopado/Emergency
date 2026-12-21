@@ -22,7 +22,7 @@ export default function SingleDose({id,name,lang,initialWeight}:{id:string;name:
  const w=parseDecimal(weight),d=parseDecimal(dose),v=parseDecimal(conc);
  const invalid=!!((dose&&(!d||d<=0||(induction&&(d<1||d>4.5))))||(byWeight&&weight&&(!w||w<1||w>180))||(conc&&(!v||v<=0)));
  const amount=mode&&confirmed&&!invalid&&d&&d>0?(byWeight?w?computeBolus({dosePerKg:d,unit:unit==='mg'?'mg/kg':'mcg/kg',weightKg:w}).amount:null:d):null;
- const fmt=(n:number)=>new Intl.NumberFormat(lang,{maximumSignificantDigits:10,useGrouping:false}).format(n);
+ const fmt=(n:number)=>new Intl.NumberFormat('en-US',{maximumSignificantDigits:10,useGrouping:false}).format(n);
  function reset(next:string){setMode(next);setBasis('weight');setDose('');setConc('');setConfirmed(false);if(!next)setWeight('')}
  function field(title:string,value:string,change:(s:string)=>void){
   return <label className="block text-sm font-semibold">{title}<input className="input mt-1 w-full" inputMode="decimal" value={value} onChange={e=>{change(e.target.value);setConfirmed(false)}}/></label>

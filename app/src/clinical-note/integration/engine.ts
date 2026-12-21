@@ -1,3 +1,4 @@
+import {parseDecimal} from '../../lib/format';
 /**
  * Local, deterministic, EXTRACTIVE integration of clinical documents into one traceable note.
  *
@@ -345,7 +346,7 @@ const VITAL_PATTERNS: { key: string; name: string; re: RegExp; unit: string | nu
   { key: 'weight', name: 'Peso', re: new RegExp(`(?<![\\p{L}\\p{N}])(?:peso|weight)(?:\\s+(?:na|en la|en|no|in)\\s+(?:consulta|visita|ingreso)\\s+(?:de|del|of)\\s+${DATE_TOKEN})?\\s*(?:hoy|hoje|actual|today)?\\s*[:=]?\\s*(\\d{1,3}(?:[.,]\\d{1,2})?)\\s*(kg)\\b`, 'giu'), unit: 'kg' },
 ];
 const WEIGHT_NOT_MEASURED = /(?<![\p{L}\p{N}])(?:peso|weight)\s*(?:hoy|hoje|actual|today)?\s*[:=]?\s*(nao medido|no medido|no disponible|nao disponivel|not measured)/giu;
-const toNumber = (value: string) => Number(value.replace(',', '.'));
+const toNumber = (value: string) => parseDecimal(value);
 const ambiguousNumber = (value: string) => /^[1-9]\d*[.,]\d{3}$/.test(value);
 const toIso = (raw: string): string | null => findDate(raw);
 
@@ -416,10 +417,9 @@ function parseLabs(folded: string, ctx: Ctx, gasOnly?: boolean): Fact[] {
       if (analyte.key === 'creat' && /(?:aclaramiento|depuracion|depuracao|clearance)\s+(?:de\s+)?$/.test(folded.slice(0, match.index ?? 0))) continue;
       const tail = COLLECTION_AFTER.exec(unitMatch ? after.slice(unitMatch[0].length) : after);
       const own = match[1] ? toIso(match[1]) : null;
-      const thousands = known !== null && /^\/µl$/.test(known) && /^\d{1,3}(?:\.\d{3})+$/.test(value);
       facts.push({
         kind: analyte.gas ? 'gas' : 'lab', key: analyte.key, name: analyte.label, value: `${match[4] ?? ''}${value}`, unit: known,
-        numeric: thousands ? Number(value.replace(/\./g, '')) : ambiguousNumber(value) ? null : toNumber(value),
+        numeric: ambiguousNumber(value) ? null : toNumber(value),
         date: own ?? (tail?.[1] ? toIso(tail[1]) : null) ?? ctx.date, time: match[2] ? match[2].padStart(5, '0') : tail?.[2] ?? (own ? null : ctx.time),
         sample: analyte.gas ? sample : null, relative: match[3] ? match[3].replace(/\s+/g, ' ') : null, unitImplied: null,
       });
