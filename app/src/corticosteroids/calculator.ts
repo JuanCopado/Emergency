@@ -1,3 +1,4 @@
+import { clinicalNumber, type NumericEntry } from '../lib/clinicalNumber';
 import generated from './catalog.generated.json';
 import { parseDecimal } from '../lib/format';
 import type { CorticosteroidCatalog, CorticosteroidLocale, DoseBasis, SystemicRoute } from './types';
@@ -13,7 +14,7 @@ export class CorticosteroidCalculationError extends Error {
 export interface ComparisonRequest {
   tableId: string;
   sourceDrugId: string;
-  doseMg: string;
+  doseMg: NumericEntry;
   route: string;
   doseBasis: string;
 }
@@ -37,6 +38,11 @@ export interface ComparisonResult {
 
 /** Parse the shared point-decimal/no-grouping contract without accepting JS coercions. */
 export function parseCorticosteroidDose(raw: unknown): number {
+  if (raw && typeof raw === 'object') {
+    const number=clinicalNumber(raw as NumericEntry,{unit:'mg',minimum:'0',exclusiveMinimum:true});
+    if(number===null)throw new CorticosteroidCalculationError('invalid_dose');
+    return number;
+  }
   if (typeof raw !== 'string') throw new CorticosteroidCalculationError('invalid_dose');
   // Allow finite canonical expansions previously expressible only as exponents;
   // keep the overflow/underflow guards in the unchanged calculation below.

@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
-import i18n, { intlLocale, LANGUAGES } from '../i18n';
+import i18n, { LANGUAGES } from '../i18n';
 import { acuteText } from '../i18n/acuteText';
 import AcuteMedications from '../pages/AcuteMedications';
 import { renderAt } from './render';
@@ -63,7 +63,7 @@ it.each(LANGUAGES.flatMap(language =>
   await waitFor(() => expect(document.querySelector('[data-result="preparation"]')).toHaveTextContent('JBDS 02 (marzo 2023, p.27)'));
   expect(document.querySelector('[data-result="preparation"]')).toHaveTextContent('50 unidades');
   expect(document.querySelector('[data-result="preparation"]')).toHaveTextContent('JBDS 06 (febrero 2022, p.38)');
-  const expectedPump = new Intl.NumberFormat(intlLocale(lang)).format(id==='insulin-dka'||id==='insulin-mixed'?0.1:0.05);
+  const expectedPump = new Intl.NumberFormat('en-US',{useGrouping:false,numberingSystem:'latn'}).format(id==='insulin-dka'||id==='insulin-mixed'?0.1:0.05);
   expect(document.querySelector('[data-result="pump_ml_h"]')).toHaveTextContent(expectedPump);
   const preparation = document.querySelector('[data-result="preparation"]')?.textContent ?? '';
   expect(preparation.replace(/\s+/g,'')).not.toMatch(/100-?(?:units?|unidades|UI).{0,100}?100-?mL/i);
@@ -108,8 +108,8 @@ it.each(LANGUAGES.flatMap(language =>
       expect(warning).toContain('owner decision (2026-12-21); no automatic dose cap or block');
     }
   }
-  expect(document.querySelector('[data-result="dose"]')).toHaveTextContent(new Intl.NumberFormat(intlLocale(lang)).format(backend.result.dose));
-  expect(document.querySelector('[data-result="pump_ml_h"]')).toHaveTextContent(new Intl.NumberFormat(intlLocale(lang)).format(backend.result.pump_ml_h));
+  expect(document.querySelector('[data-result="dose"]')).toHaveTextContent(new Intl.NumberFormat('en-US',{useGrouping:false,numberingSystem:'latn'}).format(backend.result.dose));
+  expect(document.querySelector('[data-result="pump_ml_h"]')).toHaveTextContent(new Intl.NumberFormat('en-US',{useGrouping:false,numberingSystem:'latn'}).format(backend.result.pump_ml_h));
   for (const [index,warning] of (backend.result.warnings??[]).entries()) {
     const shown=screen.getAllByTestId('acute-dose-advice')[index];
     expect(shown).toHaveTextContent(warning);
@@ -129,7 +129,7 @@ it.each(LANGUAGES.flatMap(language =>
       expect(screen.getAllByTestId('acute-dose-advice')[index]).toHaveTextContent(acuteText(warning,language));
       expect(document.querySelector('.acute-print-sheet')).toHaveTextContent(warning);
     }
-    expect(document.querySelector('[data-result="pump_ml_h"]')).toHaveTextContent(new Intl.NumberFormat(intlLocale(language)).format(backend.result.pump_ml_h));
+    expect(document.querySelector('[data-result="pump_ml_h"]')).toHaveTextContent(new Intl.NumberFormat('en-US',{useGrouping:false,numberingSystem:'latn'}).format(backend.result.pump_ml_h));
   }
   fireEvent.change(document.querySelector('[data-field="weight_kg"]')!,{target:{value:weight===150?'151':'150'}});
   expect(screen.queryAllByTestId('acute-dose-advice')).toHaveLength(0);

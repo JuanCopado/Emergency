@@ -59,9 +59,9 @@ export function ClinicalNumericInput({ value, onChange, contract, scope, ...prop
         }} />
       <button type="button" className="btn-ghost" onClick={cancel}>{copy[2]}</button>
     </span>}
-    <output className="block text-sm num" dir="ltr" aria-live="polite" aria-label={copy[1]}>
+    <span className="block text-sm num" dir="ltr" aria-live="polite" aria-label={copy[1]}>
       {accepted === null ? '—' : typeof value === 'object' ? numericText(value) : canonicalDecimal(text)} {contract.unit}
-    </output>
+    </span>
     {text && accepted === null && !candidates && fraction === null && <span role="status">{copy[3]}</span>}
     {candidates && <span role="group" aria-labelledby={id} className="block border border-warn p-2">
       <span id={id}>{copy[1]}</span>

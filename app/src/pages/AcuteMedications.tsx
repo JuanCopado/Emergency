@@ -5,7 +5,9 @@ import CountryReferences from '../components/CountryReferences';
 import { localRevisionHeaders } from '../lib/individualTransport';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import ClinicalValue from '../components/ClinicalValue';
-import { parseFiniteDecimal } from '../lib/format';
+import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
+import {clinicalNumber,decimalBoundary,numericText,type NumericEntry,type NumericContract} from '../lib/clinicalNumber';
+import {useNumericEntries} from '../lib/useNumericEntries';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useEpisodeWeight } from '../clinical-note/draft';
@@ -32,12 +34,20 @@ const calculationFields = {indication:'Indicación', drug:'Fármaco', route:'Ví
 const decisionFields = {indication:'Situación evaluada', decision_support:'Orientación clínica', next_actions:'Siguientes pasos', limitations:'Alcance y límites'};
 const fieldActive = (field:Field, values:Record<string,string>) => !field.required_if || values[field.required_if.key] === field.required_if.equals;
 
+const numericUnit=(field:Field)=>field.key==='weight_kg'?'kg':field.label.match(/\(([^()]*)\)$/)?.[1]??'';
+const numericContract=(field:Field):NumericContract=>({unit:numericUnit(field),integer:field.integer===true||(typeof field.expected==='number'&&Number.isInteger(field.expected)),
+  ...(field.minimum!==undefined?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!==undefined?{maximum:decimalBoundary(field.maximum)}:{}),
+  ...(field.exclusive_minimum!==undefined?{minimum:decimalBoundary(field.exclusive_minimum),exclusiveMinimum:true}:{}),
+  ...(field.exclusive_maximum!==undefined?{maximum:decimalBoundary(field.exclusive_maximum),exclusiveMaximum:true}:{}),
+  ...(field.key==='weight_kg'?{minimum:decimalBoundary(Math.max(1,field.minimum??1)),maximum:decimalBoundary(Math.min(180,field.maximum??180))}:{})});
+
 export default function AcuteMedications({initialRegimen, embedded = false, initialValues}:{initialRegimen?:string; embedded?:boolean; initialValues?:Record<string,string>} = {}) {
   const ui = useClinicalUi();
   const display = (value: unknown) => value == null ? ui("No especificado en la fuente; requiere verificación profesional") : <ClinicalValue value={typeof value==='string'?acuteLabel(value):value} />;
   const [catalog, setCatalog] = useState<Catalog>();
   const [group, setGroup] = useState('');
   const [id, setId] = useState('');
+  const numeric=useNumericEntries(`acute:${id}`);
   const [values, setValues] = useState<Record<string,string>>({});
   const episodeWeight = useEpisodeWeight();
   const [weightFromEpisode, setWeightFromEpisode] = useState(false);
@@ -87,9 +97,9 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
         if (!value) throw new Error(ui("{{label}}: dato obligatorio sin documentar.", {label:f.label}));
         if (f.kind === 'number') {
           const integerGate = f.integer === true || (typeof f.expected === 'number' && Number.isInteger(f.expected));
-          const parsed = parseFiniteDecimal(value, integerGate);
+          const parsed = clinicalNumber(numeric.entry(f.key,value,numericUnit(f)),{...numericContract(f),integer:integerGate});
           if (parsed === null) throw new Error(`${acuteLabel(f.label)}: ${t('scores.invalidNumber')}`);
-          const number = f.key === 'weight_kg' ? parsePatientWeight(value) : parsed;
+          const number = f.key === 'weight_kg' ? parsePatientWeight(numeric.entry(f.key,value,numericUnit(f))) : parsed;
           if (f.key === 'weight_kg') {
             if (number === null) throw new Error(ui("El peso debe estar entre 1 y 180 kg, ambos incluidos."));
             if ((f.minimum !== undefined && number < f.minimum) || (f.maximum !== undefined && number > f.maximum)
@@ -134,8 +144,8 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     reversal:tr('Hemorragia y reversión de antitrombóticos','Hemorragia e reversão de antitrombóticos')
   };
   const guided=import.meta.env.DEV&&(pt||i18n.resolvedLanguage==='es')&&groups.length>0&&groups.every(([key])=>!!problems[key]);
-  const chooseGroup=(key:string)=>{clear();setGroup(key);setId('');setValues({});setWeightFromEpisode(false)};
-  const chooseRegimen=(key:string)=>{clear();setId(key);setValues({});setWeightFromEpisode(false)};
+  const chooseGroup=(key:string)=>{clear();numeric.clear();setGroup(key);setId('');setValues({});setWeightFromEpisode(false)};
+  const chooseRegimen=(key:string)=>{clear();numeric.clear();setId(key);setValues({});setWeightFromEpisode(false)};
   const options=catalog?.regimens.filter(r=>r.group===group)??[];
   const visible=regimen?.fields.filter(f=>fieldActive(f,values))??[];
   const pending=visible.filter(f=>!values[f.key]?.trim());
@@ -217,7 +227,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
         {sections.filter(section=>section.fields.length).map(section=><fieldset className="min-w-0" key={section.name}>
           {guided&&<legend className="mb-2 font-semibold">{section.name}</legend>}
           <div className={guided?'grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-3':'space-y-3'}>
-        {section.fields.map(f => <label className="block min-w-0 text-sm" key={f.key}>{acuteLabel(f.label)}{f.kind === 'number' ? <input className="input" aria-label={acuteLabel(f.label)} data-field={f.key} inputMode="decimal" lang="en" aria-describedby="acute-number-policy" value={values[f.key] || ''} onChange={e => {clear(); if (f.key === 'weight_kg') setWeightFromEpisode(false); setValues(v => ({...v,[f.key]:e.target.value}));}} /> : <select className="input" aria-label={acuteLabel(f.label)} data-field={f.key} value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}}><option value="">{ui("Sin documentar")}</option>{(f.kind === 'boolean' ? ['yes','no'] : f.options || []).map(v => <option key={v} value={v}>{v === 'yes' ? ui("Sí") : v === 'no' ? ui("No") : acuteLabel(f.option_labels?.[v] || v)}</option>)}</select>}</label>)}
+        {section.fields.map(f => <label className="block min-w-0 text-sm" key={f.key}>{acuteLabel(f.label)}{f.kind === 'number' ? <ClinicalNumericInput className="input" aria-label={acuteLabel(f.label)} data-field={f.key} contract={numericContract(f)} scope={`acute:${id}:${f.key}`} aria-describedby="acute-number-policy" value={numeric.entry(f.key,values[f.key]??'',numericUnit(f))} onChange={(value:NumericEntry) => {clear();numeric.remember(f.key,value); if (f.key === 'weight_kg') setWeightFromEpisode(false); setValues(v => ({...v,[f.key]:numericText(value)}));}} /> : <select className="input" aria-label={acuteLabel(f.label)} data-field={f.key} value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}}><option value="">{ui("Sin documentar")}</option>{(f.kind === 'boolean' ? ['yes','no'] : f.options || []).map(v => <option key={v} value={v}>{v === 'yes' ? ui("Sí") : v === 'no' ? ui("No") : acuteLabel(f.option_labels?.[v] || v)}</option>)}</select>}</label>)}
           </div>
         </fieldset>)}
         {guided&&pending[0]&&<button type="button" className="text-start text-sm underline" onClick={e=>{

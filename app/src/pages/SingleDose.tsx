@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {computeBolus} from '../lib/infusion';
-import {parseDecimal} from '../lib/format';
+import {clinicalNumber,type NumericEntry} from '../lib/clinicalNumber';
+import {ClinicalNumericInput} from '../components/ClinicalNumericInput';
 
 const labels={
  es:['Dosis única IV · adulto','Simulación. Verifica indicación, prescripción, concentración final y monitorización. La carga de una perfusión no se aplica aquí.','Indicación','Inducción de anestesia general · Ketolar, España','Otra indicación · dosis ya prescrita','Peso confirmado (kg)','Dosis prescrita','Concentración final verificada','Caso ficticio adulto. He verificado dosis, unidades, vía y presentación.','Cantidad por administración','Volumen de la dosis','Solo para inducción anestésica. La ficha indica 1–4,5 mg/kg IV en al menos 60 segundos. Requiere personal especializado, vigilancia y medios de reanimación. Riesgo de apnea y aumento de presión arterial. No extrapolar a analgesia ni sedación de procedimientos.','Fuera del intervalo de la ficha o peso incompatible con el cálculo.','Comprobación aritmética sin validación de indicación, límites ni velocidad. Sin concentración no se calcula el volumen.','Usa punto decimal. No uses separadores de miles.','Borrar','Dosis fija','Según peso'],
@@ -12,20 +13,20 @@ export default function SingleDose({id,name,lang,initialWeight}:{id:string;name:
  const c=labels[lang as keyof typeof labels]??labels.en;
  const [mode,setMode]=useState('');
  const [basis,setBasis]=useState('weight');
- const [weight,setWeight]=useState(initialWeight);
- const [dose,setDose]=useState('');
- const [conc,setConc]=useState('');
+ const [weight,setWeight]=useState<NumericEntry>(initialWeight);
+ const [dose,setDose]=useState<NumericEntry>('');
+ const [conc,setConc]=useState<NumericEntry>('');
  const [confirmed,setConfirmed]=useState(false);
  const induction=mode==='induction';
  const unit=id==='fentanyl'?'mcg':'mg';
  const byWeight=induction||basis==='weight';
- const w=parseDecimal(weight),d=parseDecimal(dose),v=parseDecimal(conc);
+ const w=clinicalNumber(weight,{unit:'kg',minimum:'1',maximum:'180'}),d=clinicalNumber(dose,{unit:unit+(byWeight?'/kg':'')}),v=clinicalNumber(conc,{unit:unit+'/mL'});
  const invalid=!!((dose&&(!d||d<=0||(induction&&(d<1||d>4.5))))||(byWeight&&weight&&(!w||w<1||w>180))||(conc&&(!v||v<=0)));
  const amount=mode&&confirmed&&!invalid&&d&&d>0?(byWeight?w?computeBolus({dosePerKg:d,unit:unit==='mg'?'mg/kg':'mcg/kg',weightKg:w}).amount:null:d):null;
  const fmt=(n:number)=>new Intl.NumberFormat('en-US',{maximumSignificantDigits:10,useGrouping:false}).format(n);
  function reset(next:string){setMode(next);setBasis('weight');setDose('');setConc('');setConfirmed(false);if(!next)setWeight('')}
- function field(title:string,value:string,change:(s:string)=>void){
-  return <label className="block text-sm font-semibold">{title}<input className="input mt-1 w-full" inputMode="decimal" value={value} onChange={e=>{change(e.target.value);setConfirmed(false)}}/></label>
+ function field(title:string,value:NumericEntry,change:(s:NumericEntry)=>void,unitName:string){
+  return <label className="block text-sm font-semibold">{title}<ClinicalNumericInput aria-label={title} className="input mt-1 w-full" contract={{unit:unitName,...(unitName==='kg'?{minimum:'1',maximum:'180'}:{minimum:'0',exclusiveMinimum:true})}} scope={`single:${id}:${title}`} value={value} onChange={value=>{change(value);setConfirmed(false)}}/></label>
  }
  return <section className="card space-y-3 p-4" data-testid="fast-single-dose">
   <h2 className="text-lg font-bold">{name} · {c[0]}</h2>
@@ -38,9 +39,9 @@ export default function SingleDose({id,name,lang,initialWeight}:{id:string;name:
     <select className="input" aria-label={c[6]} value={basis} onChange={e=>{setBasis(e.target.value);setDose('');setConfirmed(false)}}><option value="weight">{c[17]}</option><option value="fixed">{c[16]}</option></select>}
    <p className="text-sm">{c[13]} {c[14]}</p>
    <div className="grid gap-3 sm:grid-cols-3">
-    {byWeight&&field(c[5]!,weight,setWeight)}
-    {field(c[6]+' ('+unit+(byWeight?'/kg':'')+')',dose,setDose)}
-    {field(c[7]+' ('+unit+'/mL)',conc,setConc)}
+    {byWeight&&field(c[5]!,weight,setWeight,'kg')}
+    {field(c[6]+' ('+unit+(byWeight?'/kg':'')+')',dose,setDose,unit+(byWeight?'/kg':''))}
+    {field(c[7]+' ('+unit+'/mL)',conc,setConc,unit+'/mL')}
    </div>
    {invalid&&<p role="alert">{c[12]} {c[14]}</p>}
    <label className="flex gap-2"><input type="checkbox" checked={confirmed} disabled={invalid||!dose||(byWeight&&!weight)} onChange={e=>setConfirmed(e.target.checked)}/>{c[8]}</label>
