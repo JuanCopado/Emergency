@@ -48,7 +48,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
   const [error, setError] = useState('');
   const revision = useRef(0);
   const [searchParams] = useSearchParams();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const acuteLabel=(v:string)=>acuteText(v,i18n.resolvedLanguage);
   const unavailable = unavailableCopy[i18n.resolvedLanguage as keyof typeof unavailableCopy] ?? unavailableCopy.en;
   useEffect(() => {
@@ -83,11 +83,13 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
       const inputs:Record<string,unknown> = {};
       for (const f of regimen.fields) {
         if (!fieldActive(f, values)) continue;
-        const value = values[f.key]?.trim();
+        const value = f.kind === 'number' ? values[f.key] : values[f.key]?.trim();
         if (!value) throw new Error(ui("{{label}}: dato obligatorio sin documentar.", {label:f.label}));
         if (f.kind === 'number') {
           const integerGate = f.integer === true || (typeof f.expected === 'number' && Number.isInteger(f.expected));
-          const number = f.key === 'weight_kg' ? parsePatientWeight(value) : parseFiniteDecimal(value, integerGate);
+          const parsed = parseFiniteDecimal(value, integerGate);
+          if (parsed === null) throw new Error(`${acuteLabel(f.label)}: ${t('scores.invalidNumber')}`);
+          const number = f.key === 'weight_kg' ? parsePatientWeight(value) : parsed;
           if (f.key === 'weight_kg') {
             if (number === null) throw new Error(ui("El peso debe estar entre 1 y 180 kg, ambos incluidos."));
             if ((f.minimum !== undefined && number < f.minimum) || (f.maximum !== undefined && number > f.maximum)

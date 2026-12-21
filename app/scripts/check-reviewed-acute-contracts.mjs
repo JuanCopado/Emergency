@@ -280,7 +280,11 @@ async function verifyUnderflow(page, fixture, row, inputs, revision, calculation
   const fieldKey = underflowInputs.get(id);
   if (!fieldKey) return;
   const field = row.fields.find(item => item.key === fieldKey);
-  await setControl(page, field, Number.MIN_VALUE);
+  // The UI rejects exponent syntax. Exercise the SAME underflow magnitude using
+  // its canonical point-decimal expansion; keep the direct numeric API probe.
+  const minimumDecimal = '0.' + '0'.repeat(323) + '5';
+  assert.equal(Number(minimumDecimal), Number.MIN_VALUE);
+  await setControl(page, field, minimumDecimal);
   await assertInvalidated(page);
   let response;
   if (fieldKey === 'weight_kg') {

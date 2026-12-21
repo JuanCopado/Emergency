@@ -33,6 +33,14 @@ it.each([['es', '.'], ['pt', '.'], ['en', '.'], ['zh', '.']])('preserves PR20 mo
   const input = screen.getByLabelText('Synthetic value');
   expect(input).toHaveAttribute('lang', 'en');
   expect(input).toHaveAccessibleDescription(/0\.1/);
+  for (const raw of ['0,5', '1.000', '1,000', ' 0.5 ', '1 000', '1e3', '-0.5', '+0.5', 'NaN', 'Infinity']) {
+    fireEvent.change(input, { target: { value: raw } });
+    fireEvent.submit(screen.getByTestId('acute-form'));
+    expect(await screen.findByRole('alert')).toHaveTextContent('0.5');
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(document.querySelector('[data-result]')).toBeNull();
+    expect(screen.queryByTestId('acute-export')).not.toBeInTheDocument();
+  }
   fireEvent.change(input, { target: { value: '0.1' } });
   fireEvent.submit(screen.getByTestId('acute-form'));
   await screen.findByTestId('owner-validation');
