@@ -81,6 +81,15 @@ def _insulin_source_projection(body):
     }
 
 
+def _contract_source(row):
+    """Canonical section for a contract; insulin contracts get the projection."""
+    preamble, body = _section(row['bundle'], row['module'])
+    if row['model'] != 'insulin':
+        return preamble, body, {}
+    body, projection = _insulin_source_projection(body)
+    return preamble, body, {'projection': projection}
+
+
 def catalog():
     evidence = json.loads((ROOT / 'references/evidence-registry.json').read_text(encoding='utf-8'))['modules']
     localization = json.loads((ROOT / 'qa/localization-portugal-azores.json').read_text(encoding='utf-8'))['items']
@@ -103,10 +112,7 @@ def catalog():
                         or condition.get('equals') not in driver['options']
                         or set(condition) != {'key', 'equals'}):
                     raise ValueError('Invalid conditional input in contract: ' + row['id'])
-        preamble, body = _section(row['bundle'], row['module'])
-        projection = None
-        if row['model'] == 'insulin':
-            body, projection = _insulin_source_projection(body)
+        preamble, body, projected = _contract_source(row)
         for anchor in row['anchors']:
             if anchor not in body:
                 raise ValueError('Canonical source changed; reconcile contract: ' + row['id'])
@@ -115,8 +121,7 @@ def catalog():
             raise ValueError('Canonical product reference changed; reconcile contract: ' + row['id'])
         source = {'module': row['module'], 'path': 'clinical/modules/' + row['bundle'],
                   'preamble': preamble, 'body': body, 'evidence': evidence[row['module']], 'localization': local}
-        if projection:
-            source['projection'] = projection
+        source.update(projected)
         if row.get('reviewed_workflow'):
             if row['reviewed_workflow'] not in REVIEWED_WORKFLOWS:
                 raise ValueError('Unknown reviewed workflow')
