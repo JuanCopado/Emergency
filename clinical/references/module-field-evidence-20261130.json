@@ -6,8 +6,8 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 85,
-  "dose_statements": 521,
-  "cited": 163,
+  "dose_statements": 522,
+  "cited": 164,
   "pending_fields": 358,
   "by_support": {
    "all_cited_in_bullet": 6,
@@ -1672,7 +1672,7 @@
    "module_id": "critical-valvular-disease",
    "registry_primary_source": "ESC/EACTS valvular heart disease2025",
    "registry_status": "green",
-   "bullets": 26,
+   "bullets": 25,
    "dose_statements": 8,
    "cited": 8,
    "pending_evidence_fields": [],
@@ -1682,9 +1682,9 @@
    "module_id": "infective-endocarditis",
    "registry_primary_source": "ESC Guidelines for the management of endocarditis",
    "registry_status": "green",
-   "bullets": 51,
-   "dose_statements": 35,
-   "cited": 35,
+   "bullets": 52,
+   "dose_statements": 36,
+   "cited": 36,
    "pending_evidence_fields": [],
    "field_support": "all_cited_in_bullet"
   },
