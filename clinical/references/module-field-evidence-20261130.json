@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 86,
-  "dose_statements": 741,
+  "dose_statements": 742,
   "cited": 184,
-  "pending_fields": 557,
+  "pending_fields": 558,
   "by_support": {
    "all_cited_in_bullet": 5,
    "module_primary_source_only": 81,
@@ -1432,8 +1432,8 @@
    "module_id": "diabetic-ketoacidosis-hhs",
    "registry_primary_source": "ADA Standards2026 section16; joint adult hyperglycemic crises consensus2024",
    "registry_status": "green",
-   "bullets": 115,
-   "dose_statements": 90,
+   "bullets": 117,
+   "dose_statements": 91,
    "cited": 3,
    "pending_evidence_fields": [
     "**Source key for deposited product/safety comparisons:** **B/M:** Spain, AEMPS product information 60354, Braun 2 mEq/ml (text revision March 2015), and 61371, Meinsol 2 mEq/ml (text revision 15 January 2015). **I:** Spa",
@@ -1482,6 +1482,7 @@
     "**JBDS 02 example-chart wording retained separately:** Action 6, printed/PDF p. 49 (image): \"Prescribe 50 units of Actrapid in 49.5ml 0.9%NaCl (1unit/ml)\". This is separately attributed from Action 4 p. 27; no volume add",
     "**JBDS 02 source condition; warning by owner decision, not an executable cap:** JBDS 02 (March 2023), p.49, example management chart, original in English: \"Maximum 15ml/hour (starting dose)\". Source condition shown as a ",
     "**JBDS 06 source condition; warning by owner decision, not an executable cap or block:** JBDS 06 (February 2022), printed/PDF p.38, Appendix 1 Action 3 (0.05 units/kg), original in English: \"*<50 kg or >140 kg: seek seni",
+    "**Source discrepancy (as printed; internal discrepancy between table row and footnote; owner decision recorded):** JBDS 06 (February 2022), printed/PDF p.38, Appendix 1 Action 3, original in English: row \"50-59*\" (2.5 un",
     "**Retained from the pre-existing DKA insulin line (preparation sentence excluded; wording otherwise verbatim):** For DKA or mixed DKA/HHS, use soluble/regular insulin IV at 0.1 units/kg/h after the potassium safety gate.",
     "**Other guideline position (not selected over the preceding line):** **Insulin IV — DKA or mixed DKA/HHS:** soluble/regular short-acting IV insulin 0.1 units/kg/h after the potassium safety gate (C24 §4, Insulin/Potassiu",
     "**Other guideline position (not selected over the preceding line):** **Additional insulin alternatives — C24, distinct from the ADA figure:** C24 §4 Insulin, PDF p. 11 (NG), describes an initial 0.1 units/kg bolus IV or ",

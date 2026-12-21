@@ -105,6 +105,22 @@ JBDS06_WEIGHT_ADVICE = (
     'Source condition shown as a warning by owner decision (2026-12-21); no automatic dose cap or block.',
 )
 JBDS06_ADVICE_PREFIX = '- **JBDS 06 source condition; warning by owner decision, not an executable cap or block:** '
+JBDS06_BAND_ADVICE = (
+    'JBDS 06 (February 2022), printed/PDF p.38, Appendix 1 Action 3, original in English: '
+    'row "50-59*" (2.5 units/hr). Its asterisk refers to the footnote '
+    '"*<50 kg or >140 kg: seek senior advice or advice from the Diabetes Specialist Team", '
+    'whose printed lower threshold is <50 kg. This is an internal source discrepancy. '
+    'Source condition shown as a warning by owner decision (2026-12-21); no automatic dose cap or block.',
+)
+JBDS06_BAND_PREFIX = '- **Source discrepancy (as printed; internal discrepancy between table row and footnote; owner decision recorded):** '
+JBDS06_BAND_CONDITION = (
+    '- **JBDS 06 HHS warning activation; owner decision 2026-12-21:** '
+    'Only insulin-hhs: weight <60 kg or >140 kg; <50 and >140 use the footnote warning, '
+    '50 <= weight <60 uses the starred-row discrepancy warning. The next unstarred printed band is 60-69 kg. '
+    'Extending the warning to intermediate weights below 60 kg (e.g. 59.5) is an implementation decision '
+    'confirmed by the owner (issue #209, comment 7926192544), not printed guidance. '
+    'Weight 140 kg has no warning. Other insulin contracts unchanged.'
+)
 
 
 def insulin_regimens():
