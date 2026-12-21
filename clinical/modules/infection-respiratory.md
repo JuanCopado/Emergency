@@ -69,8 +69,6 @@ delay stabilization for diagnostic certainty.
 
 #### COPD exacerbation: assessment and destination
 
-- For COPD exacerbation, hospital-treatment factors include SaO2 <90%, arterial pH <7.35 or PaO2 <7 kPa, acute confusion, significant comorbidity, rapid onset, radiographic changes and inability to cope at home. The table’s home-side gas values are pH ≥7.35 and PaO2 ≥7 kPa; these are disposition factors, not oxygen targets or sufficient discharge criteria. [NICE NG115 (2018; updated 2019); Table 7 / 1.3.1; PDF 65; Recommendation [2004]; no individual GRADE/SIGN grade printed]
-- Use the full COPD hospital-treatment assessment: severe breathlessness, poor/deteriorating general condition, poor activity or being confined to bed, cyanosis, worsening peripheral edema, impaired consciousness and existing long-term oxygen therapy favor hospital care; include social circumstances and support. [NICE NG115 (2018; updated 2019); 1.3.1; PDF 64; Recommendation [2004]; no individual GRADE/SIGN grade printed]
 - In primary-care COPD exacerbations, do not routinely culture sputum; pulse oximetry is useful when severe features are present. [NICE NG115 (2018; updated 2019); 1.3.2; PDF 65; Recommendation [2004]; no individual GRADE/SIGN grade printed]
 - For a COPD exacerbation presenting to hospital, obtain chest radiography, arterial blood gases with inspired oxygen concentration, ECG, full blood count, urea/electrolytes, theophylline level if already taking it, sputum microscopy/culture if purulent, and blood cultures if febrile. [NICE NG115 (2018; updated 2019); 1.3.3; PDF 66; Recommendation [2004, amended 2018]; no individual GRADE/SIGN grade printed]
 
@@ -448,7 +446,7 @@ delay stabilization for diagnostic certainty.
 
 - Before weaning invasive ventilation for AHRF, treat the precipitant, normalize pH, correct chronic hypercapnia and address fluid overload. [BTS/ICS 2016; Recommendation 59, printed ii4; PDF 10; SIGN Grade D]
 - With known left-ventricular dysfunction, consider a BNP-guided fluid-management strategy; no BNP cutoff or diuretic dose is specified here. [BTS/ICS 2016; Recommendation 60, printed ii4; PDF 10; SIGN Grade B]
-- Assess readiness for invasive-ventilation weaning daily. Grade C is the concordant summary grade on PDF 10; the separate body-grade discrepancy is not adjudicated by this supplement. [BTS/ICS 2016; Recommendation 61, printed ii4; PDF 10; SIGN Grade C]
+- Other guideline position (not selected over the preceding line): Assess readiness for invasive-ventilation weaning daily. BTS/ICS 2016 recommendation 61 prints Grade C in the summary (printed ii4; PDF 10) and Grade B in the body (printed ii24; PDF 30). Both source attributions are retained; neither grade is selected as correct and the discrepancy remains unresolved. [BTS/ICS 2016; Recommendation 61; summary PDF 10, SIGN Grade C; body PDF 30, SIGN Grade B]
 - Change from controlled to assisted invasive ventilation as soon as recovery permits. [BTS/ICS 2016; Recommendation 62, printed ii4; PDF 10; SIGN Grade C]
 - Document a weaning plan for each invasively ventilated patient. [BTS/ICS 2016; Recommendation 63, printed ii5; PDF 11; SIGN Grade B]
 - Use a 30 min spontaneous breathing trial to assess suitability for extubation. [BTS/ICS 2016; Recommendation 64, printed ii5; PDF 11; SIGN Grade B]
