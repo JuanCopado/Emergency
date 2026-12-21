@@ -89,6 +89,24 @@ def contract(rid, label, group, group_label, drug, bundle, module, anchors, fiel
             'administration': '', 'limitations': ['Revisión clínica y conciliación local pendientes.'], **values}
 
 
+JBDS02_DOSE_ADVICE = (
+    'JBDS 02 (March 2023), p.14, original in English: >150 kg; INSULIN DOSE PER HOUR (units): '
+    '"15 (any dose higher than this should be on the advice of the Diabetes Specialist Team)". '
+    'Source condition shown as a warning by owner decision (2026-12-21); no automatic dose cap.',
+    'JBDS 02 (March 2023), p.49, example management chart, original in English: '
+    '"Maximum 15ml/hour (starting dose)". '
+    'Source condition shown as a warning by owner decision (2026-12-21); no automatic dose cap.',
+)
+JBDS02_ADVICE_PREFIX = '- **JBDS 02 source condition; warning by owner decision, not an executable cap:** '
+
+JBDS06_WEIGHT_ADVICE = (
+    'JBDS 06 (February 2022), printed/PDF p.38, Appendix 1 Action 3 (0.05 units/kg), original in English: '
+    '"*<50 kg or >140 kg: seek senior advice or advice from the Diabetes Specialist Team". '
+    'Source condition shown as a warning by owner decision (2026-12-21); no automatic dose cap or block.',
+)
+JBDS06_ADVICE_PREFIX = '- **JBDS 06 source condition; warning by owner decision, not an executable cap or block:** '
+
+
 def insulin_regimens():
     rows = []
     for suffix, label, key, extra in [
@@ -99,14 +117,17 @@ def insulin_regimens():
     ]:
         rows.append(contract('insulin-' + suffix, label, 'insulin', 'Insulina / DKA', 'Insulina soluble/regular',
             'renal-metabolic.md', 'diabetic-ketoacidosis-hhs',
-            ['0.1 units/kg/h', '0.05 units/kg/h', '100 units in a final volume of 100 mL', 'potassium is above 3.5 mmol/L'],
+            ['0.1 units/kg/h', '0.05 units/kg/h',
+             '50 units of human soluble insulin (Actrapid or Humulin S); "made up to 50 ml with 0.9% sodium chloride solution"',
+             'Actrapid, dose "50 UNITS"; volume "Made up to 50 ml with NaCl 0.9% (1 unit per mL)"; route IV',
+             'potassium is above 3.5 mmol/L'],
             [field('weight_kg', 'Peso verificado (kg)', 'number', positive=True),
              field('potassium_mmol_l', 'Potasio previo a insulina (mmol/L)', 'number', exclusive_minimum=3.5),
              field('concentration', 'Concentración final verificada (units/mL)', 'number', expected=1),
-             field('preparation_verified', '100 unidades en volumen FINAL de 100 mL de NaCl 0,9%; producto y cebado local verificados', expected=True)] + extra,
+             field('preparation_verified', 'JBDS: 50 unidades hasta 50 mL con NaCl 0,9% (JBDS 02 p.27; JBDS 06 p.38); 1 unidad/mL (JBDS 02 p.14; JBDS 06 p.38); producto y cebado local verificados', expected=True)] + extra,
             model='insulin', insulin_key=key, dose_unit='units/h',
             concentration={'value': 1, 'unit': 'units/mL', 'role': 'final'},
-            preparation='Insulina soluble/regular: 100 unidades en volumen FINAL de 100 mL de NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.',
+            preparation='JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.',
             administration='Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.',
             limitations=['K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.',
                          'No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.',
