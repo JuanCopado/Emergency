@@ -3,6 +3,7 @@ the inputs come from therapeutic_test_calculations.SPECS and the arithmetic from
 
 The physician types the values and sees them before the engine is asked; a result is always a derived arithmetic value.
 """
+from clinical_numeric_input import structured_number
 import hashlib
 import json
 import math
@@ -107,6 +108,12 @@ def catalog():
     return {"revision": digest.hexdigest(), "scores": scores, "clinical_status": "CLINICALLY_PENDING"}
 
 
+def _numeric_transport(row, value):
+    if not isinstance(value, dict):
+        return value
+    return structured_number(value, unit=row['unit'])
+
+
 def calculate_request(payload):
     if not isinstance(payload, dict):
         raise ValueError("request must be an object")
@@ -128,6 +135,7 @@ def calculate_request(payload):
                 raise ValueError(f"{key} must be one of: " + ", ".join(row["options"]))
             inputs[key] = value
             continue
+        value = _numeric_transport(row, value)
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise ValueError(f"{key}: finite number required")
         inputs[key] = finite_number(key, value)

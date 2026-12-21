@@ -61,6 +61,19 @@ class ClinicalNumericInputTest(unittest.TestCase):
         encoded['unit'] = 'WRONG_UNIT'
         with self.assertRaises(ValueError):
             calculate_request(dict(score_id=case['id'], revision=revision, values=values))
+
         values[key] = '1.000'
         with self.assertRaises(ValueError):
             calculate_request(dict(score_id=case['id'], revision=revision, values=values))
+
+    def test_real_formula_adapter_revalidates_an_explicit_choice(self):
+        from clinical_formulas_api import calculate_request, catalog, SPECS
+        unit = SPECS['anion-gap']['by_key']['Na']['unit']
+        chosen = dict(schema='clinical-decimal/v1', whole='140', fraction='', unit=unit,
+                      origin=dict(kind='explicit_choice', raw='140.000', interpretation='decimal'))
+        payload = dict(score_id='anion-gap', revision=catalog()['revision'],
+                       values=dict(Na=chosen, Cl=100, HCO3=20))
+        self.assertEqual(calculate_request(payload)['result']['value'], 20)
+        chosen['unit'] = 'WRONG_UNIT'
+        with self.assertRaises(ValueError):
+            calculate_request(payload)
