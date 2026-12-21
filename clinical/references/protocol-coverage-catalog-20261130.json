@@ -1088,7 +1088,9 @@
     "heart"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "angiotensin-ii"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1759,12 +1761,14 @@
    ],
    "calculators_named": {
     "scales": [
-     "heart"
+     "heart",
+     "nihss"
     ],
     "formulas": []
    },
    "reachable_by_fast": [
-    "heart"
+    "heart",
+    "nihss"
    ],
    "reachable_by_tests": [],
    "drugs_named": [],
