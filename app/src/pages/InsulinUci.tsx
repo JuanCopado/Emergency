@@ -85,7 +85,7 @@ export default function InsulinUci(){
      <ul className="list-disc ps-5 space-y-2">{result.notes.map(n=><li key={n}>{n}</li>)}</ul>
     </section>}
     {result?.crisisRegimen&&<AcuteMedications embedded initialRegimen={result.crisisRegimen} initialValues={{glucose_mg_dl:String(values.glucose),potassium_mmol_l:String(values.potassium)}}/>}
-    <section className="card p-5 space-y-2" aria-label="Preparación seleccionada"><h2 className="font-bold">{ui('Preparación seleccionada')}</h2>
+    <section className="card p-5 space-y-2" aria-label="Preparación seleccionada"><h2 className="font-bold">{ui('Preparación local seleccionada')}</h2>
      <p>{PROTOCOL.totalUnits} UI de insulina humana regular hasta {PROTOCOL.finalVolumeMl} mL finales con NaCl 0,9%: <strong>1 UI/mL</strong>.</p>
      <p>Con vial U-100: 1 mL de insulina + 99 mL de SF. Cebado elegido: 20 mL antes de conectar, nunca al paciente.</p>
      <p>Recambio elegido: 24 h bajo condiciones documentadas de producto, envase y asepsia; no es garantía microbiológica universal.</p>

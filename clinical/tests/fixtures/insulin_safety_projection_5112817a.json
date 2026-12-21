@@ -1,0 +1,83 @@
+{
+  "base": "5112817a908066ee96700710d56ef954b49b5581",
+  "paragraphs": [
+    {
+      "index": 1,
+      "original": "- For DKA or mixed DKA/HHS, use soluble/regular insulin IV at 0.1 units/kg/h after the potassium safety gate. A practical pump preparation is 100 units in a final volume of 100 mL compatible 0.9% saline = 1 unit/mL: the numeric units/h equals mL/h. Prime tubing according to local protocol. Do not routinely give an insulin bolus when the infusion can start promptly.",
+      "original_sha256": "9231a6f42193fcd4842e1eff8382f6f6804d65a2f37a37e462ed61fdfaa2f9c3",
+      "visible_sentences": [
+        "For DKA or mixed DKA/HHS, use soluble/regular insulin IV at 0.1 units/kg/h after the potassium safety gate.",
+        "Prime tubing according to local protocol.",
+        "Do not routinely give an insulin bolus when the infusion can start promptly."
+      ],
+      "preserved_in_full": false
+    },
+    {
+      "index": 2,
+      "original": "- Local preparation, not verified against a primary source for this exact volume; an existing insulin contract uses a 1 unit/mL reference concentration (see clinical/scripts/acute_medication_contracts.py); owner decision required; no new calculation is enabled by this line.",
+      "original_sha256": "5487c28733dae7ee559021df821731c3a0130ab701ec2f5888c4c4cc3f3b77fa",
+      "visible_sentences": [
+        "Local preparation, not verified against a primary source for this exact volume; an existing insulin contract uses a 1 unit/mL reference concentration (see clinical/scripts/acute_medication_contracts.py); owner decision required; no new calculation is enabled by this line."
+      ],
+      "preserved_in_full": true
+    },
+    {
+      "index": 3,
+      "original": "- **Other guideline position (not selected over the preceding line):** **Fixed-rate IV insulin preparation and dose — JBDS 02:** J02 March 2023, Insulin therapy p. 14 (NG), prints 50 units of soluble human insulin in 49.5 ml 0.9% sodium chloride solution and explicitly states 1 unit/ml. Action 4 p. 27 separately describes 50 units of human soluble insulin (Actrapid or Humulin S) made up to 50 ml with 0.9% sodium chloride, via an infusion pump, at 0.1 unit/kg/hr. Page 14 specifies the 0.1 units/kg/hour table for glucose ≥14 mmol/L and consideration of 0.05 units/kg/hr when glucose <14 mmol/L with 10% dextrose. These are attributed printed source statements, not proof of equivalence to the local 100-unit/100-mL preparation; no volume, concentration or pump-rate calculation is performed or enabled here.",
+      "original_sha256": "d0053c08496e8ed82621bef6849dc598ddc5fdb7890cdac53c5bc3a090b821a9",
+      "visible_sentences": [
+        "**Other guideline position (not selected over the preceding line):** **Fixed-rate IV insulin preparation and dose — JBDS 02:** J02 March 2023, Insulin therapy p. 14 (NG), prints 50 units of soluble human insulin in 49.5 ml 0.9% sodium chloride solution and explicitly states 1 unit/ml.",
+        "Action 4 p. 27 separately describes 50 units of human soluble insulin (Actrapid or Humulin S) made up to 50 ml with 0.9% sodium chloride, via an infusion pump, at 0.1 unit/kg/hr.",
+        "Page 14 specifies the 0.1 units/kg/hour table for glucose ≥14 mmol/L and consideration of 0.05 units/kg/hr when glucose <14 mmol/L with 10% dextrose.",
+        "These are attributed printed source statements, not proof of equivalence to the local 100-unit/100-mL preparation; no volume, concentration or pump-rate calculation is performed or enabled here."
+      ],
+      "preserved_in_full": true
+    },
+    {
+      "index": 4,
+      "original": "- **Other guideline position (not selected over the preceding line):** **Fixed-rate IV insulin preparation and dose — JBDS 06:** Appendix 1 Action 3 prescription table, PDF p. 38, prints Actrapid 50 UNITS made up to 50 ml with NaCl 0.9%, explicitly “1 unit per mL”, route IV; the HHS FRIII dose is 0.05 units/kg body weight per hour. The same page requires drawing up insulin with an insulin syringe, never an IV syringe; Appendix 4 PDF p. 44 repeats the preparation-syringe requirement. Insulin Dose and Timing, PDF p. 29, also prints 0.05 units/kg/hr, while its mixed DKA/HHS branch uses 0.1 units/kg/hr. These source statements do not verify equivalence to the local 100-unit/100-mL example, product availability, stability or tubing priming. No quantity/volume, pump-rate or weight-band calculation is performed.",
+      "original_sha256": "f1d81be1ea86daf2c5c2e082de6169f90a595ec1c95bc78cf3e7dc424b1278e5",
+      "visible_sentences": [
+        "**Other guideline position (not selected over the preceding line):** **Fixed-rate IV insulin preparation and dose — JBDS 06:** Appendix 1 Action 3 prescription table, PDF p. 38, prints Actrapid 50 UNITS made up to 50 ml with NaCl 0.9%, explicitly “1 unit per mL”, route IV; the HHS FRIII dose is 0.05 units/kg body weight per hour.",
+        "The same page requires drawing up insulin with an insulin syringe, never an IV syringe; Appendix 4 PDF p. 44 repeats the preparation-syringe requirement.",
+        "Insulin Dose and Timing, PDF p. 29, also prints 0.05 units/kg/hr, while its mixed DKA/HHS branch uses 0.1 units/kg/hr.",
+        "These source statements do not verify equivalence to the local 100-unit/100-mL example, product availability, stability or tubing priming.",
+        "No quantity/volume, pump-rate or weight-band calculation is performed."
+      ],
+      "preserved_in_full": true
+    },
+    {
+      "index": 5,
+      "original": "- **Other guideline position (not selected over the preceding line):** **Insulin preparation/concentration — C24 verification limit:** §4 Insulin, deposited PDF p. 11, and figure 4 PDF p. 10 specify short-acting IV insulin at 0.1 units/kg/h for the DKA branch and 0.05 units/kg/h for the source-defined HHS branch; narrative PDF p. 11 gives the mixed-crisis criteria separately. Neither prints an insulin quantity/diluent/final-volume recipe or an insulin units/mL concentration; no such infusion preparation was found in the full 25-page deposited report. This is a documented absence, not permission to reconstruct a concentration from a dose, import J02/J06 preparation, or declare the local 100-unit/100-mL example equivalent. Exact local preparation, compatibility, stability and priming remain unverified.",
+      "original_sha256": "f92321dd8f6c426de568b5d082ac6e775176669d872af0df2d4caf6b85a4e59c",
+      "visible_sentences": [
+        "**Other guideline position (not selected over the preceding line):** **Insulin preparation/concentration — C24 verification limit:** §4 Insulin, deposited PDF p. 11, and figure 4 PDF p. 10 specify short-acting IV insulin at 0.1 units/kg/h for the DKA branch and 0.05 units/kg/h for the source-defined HHS branch; narrative PDF p. 11 gives the mixed-crisis criteria separately.",
+        "Neither prints an insulin quantity/diluent/final-volume recipe or an insulin units/mL concentration; no such infusion preparation was found in the full 25-page deposited report.",
+        "This is a documented absence, not permission to reconstruct a concentration from a dose, import J02/J06 preparation, or declare the local 100-unit/100-mL example equivalent.",
+        "Exact local preparation, compatibility, stability and priming remain unverified."
+      ],
+      "preserved_in_full": true
+    },
+    {
+      "index": 6,
+      "original": "- **Execution-isolation discrepancy (pending coordinator action):** the preceding label states the owner-required restriction for this retained local example. Existing insulin contracts in `scripts/acute_medication_contracts.py` still embed the 100-unit/100-mL preparation, and `scripts/acid_base_hyperglycemia.py` still defaults to a 1-unit/mL reference concentration. Those consumers are outside this canon-only dispatch and are unchanged; exclusion from every calculator is not established by this label. Do not treat this reference edit as runtime isolation or clinical release.",
+      "original_sha256": "5a52df3d8097d98d3ea4cdffde6eab5949e6585d0674646ae45758ab1cf0e716",
+      "visible_sentences": [
+        "Do not treat this reference edit as runtime isolation or clinical release."
+      ],
+      "preserved_in_full": false
+    },
+    {
+      "index": 7,
+      "visible_labels": ["preparation not verified for execution"],
+      "original": "- **Source discrepancy (pre-existing line unchanged; owner decision required):** **Insulin — preserved unverified pump example:** the previous example, 100 units in a final volume of 100 mL compatible 0.9% saline = 1 unit/mL, with numeric units/h equal to mL/h, is retained as **preparation not verified for execution**. The supplied evidence does not verify that exact product/container/diluent preparation, compatibility, stability or tubing priming. “Prime tubing according to local protocol” remains a pending operational dependency, not a verified instruction or a new priming volume. Do not convert other doses into new pump rates from this example.",
+      "original_sha256": "0080f0b7f13c8214d9d3ff2ffefb35ea9bb82b8d5b734b61a47f2c3099551a67",
+      "visible_sentences": [
+        "The supplied evidence does not verify that exact product/container/diluent preparation, compatibility, stability or tubing priming.",
+        "“Prime tubing according to local protocol” remains a pending operational dependency, not a verified instruction or a new priming volume.",
+        "Do not convert other doses into new pump rates from this example."
+      ],
+      "preserved_in_full": false
+    }
+  ]
+}

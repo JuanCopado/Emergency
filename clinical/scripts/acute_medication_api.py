@@ -33,6 +33,54 @@ def _section(bundle, module):
     return preamble, body
 
 
+def _insulin_source_projection(body):
+    """Replace superseded preparation with verbatim canonical safety extracts.
+
+    The complete module stays unchanged on disk. Bind omitted paragraphs by hash
+    so an edit there also invalidates prior calculations and confirmed exports.
+    """
+    bindings = (
+        ('- For DKA or mixed DKA/HHS, use soluble/regular insulin IV',
+         '- **Retained from the pre-existing DKA insulin line (preparation sentence excluded; wording otherwise verbatim):**',
+         'A practical pump preparation is 100 units in a final volume of 100 mL compatible 0.9% saline = 1 unit/mL: the numeric units/h equals mL/h. '),
+        ('- **Execution-isolation discrepancy (pending coordinator action):**',
+         '- **Retained execution-isolation warning (wording verbatim):**', None),
+        ('- **Source discrepancy (pre-existing line unchanged; owner decision required):** **Insulin — preserved unverified pump example:**',
+         '- **Retained from the unverified pump example (preparation sentence excluded; wording otherwise verbatim):**', None),
+    )
+    lines = body.splitlines()
+    omitted = []
+    replacements = {}
+    for old_prefix, retained_prefix, excluded_sentence in bindings:
+        old = [line for line in lines if line.startswith(old_prefix)]
+        retained = [line for line in lines if line.startswith(retained_prefix)]
+        if len(old) != 1 or len(retained) != 1:
+            raise ValueError('Canonical insulin preparation changed; reconcile source projection')
+        if excluded_sentence is not None:
+            if old[0].count(excluded_sentence) != 1:
+                raise ValueError('Canonical insulin preparation sentence changed; reconcile source projection')
+            expected = old[0][2:].replace(excluded_sentence, '', 1)
+        elif old_prefix.startswith('- **Execution-isolation'):
+            expected = old[0].rsplit('. ', 1)[1]
+        else:
+            expected = old[0].split('. ', 1)[1]
+        if retained[0] != retained_prefix + ' ' + expected:
+            raise ValueError('Canonical retained insulin wording changed; reconcile source projection')
+        omitted.append(old[0])
+        replacements[old[0]] = retained[0]
+    verification_label = '**preparation not verified for execution**'
+    label_line = '- **Retained verification label from the unverified pump example (wording verbatim):** ' + verification_label
+    if verification_label not in omitted[-1] or lines.count(label_line) != 1:
+        raise ValueError('Canonical insulin verification label changed; reconcile source projection')
+    projected = [replacements.get(line, line) for line in lines if line not in replacements.values()]
+    return '\n'.join(projected), {
+        'kind': 'canonical_excerpts',
+        'reason': 'Owner decision 2026-12-21: JBDS preparation; superseded preparation and governance remain in the canonical file; safety extracts replace them verbatim. Mixed JBDS and C24 paragraphs remain visible in full.',
+        'full_body_sha256': hashlib.sha256(body.encode('utf-8')).hexdigest(),
+        'omitted_paragraph_sha256': [hashlib.sha256(line.encode('utf-8')).hexdigest() for line in omitted],
+    }
+
+
 def catalog():
     evidence = json.loads((ROOT / 'references/evidence-registry.json').read_text(encoding='utf-8'))['modules']
     localization = json.loads((ROOT / 'qa/localization-portugal-azores.json').read_text(encoding='utf-8'))['items']
@@ -56,6 +104,9 @@ def catalog():
                         or set(condition) != {'key', 'equals'}):
                     raise ValueError('Invalid conditional input in contract: ' + row['id'])
         preamble, body = _section(row['bundle'], row['module'])
+        projection = None
+        if row['model'] == 'insulin':
+            body, projection = _insulin_source_projection(body)
         for anchor in row['anchors']:
             if anchor not in body:
                 raise ValueError('Canonical source changed; reconcile contract: ' + row['id'])
@@ -64,6 +115,8 @@ def catalog():
             raise ValueError('Canonical product reference changed; reconcile contract: ' + row['id'])
         source = {'module': row['module'], 'path': 'clinical/modules/' + row['bundle'],
                   'preamble': preamble, 'body': body, 'evidence': evidence[row['module']], 'localization': local}
+        if projection:
+            source['projection'] = projection
         if row.get('reviewed_workflow'):
             if row['reviewed_workflow'] not in REVIEWED_WORKFLOWS:
                 raise ValueError('Unknown reviewed workflow')
@@ -418,6 +471,10 @@ def _report_audit(row, source, source_revision, snapshot):
              f'Huella SHA-256 del registro íntegro (entradas, resultado y fuente): {fingerprint}',
              'El registro íntegro, con todos los campos internos y la evidencia completa, está en la exportación JSON.',
              'El cuerpo de la fuente canónica es el texto de «Vigilancia y advertencias»; no se repite aquí.']
+    if source.get('projection'):
+        audit.append('Fuente presentada como extractos canónicos: la receta histórica sustituida y el metatexto de gobernanza se excluyen por la decisión del propietario del 21/12/2026; '
+                     'las frases de seguridad se conservan literalmente y los párrafos mixtos JBDS/C24 permanecen íntegros. '
+                     f"El archivo canónico {source['path']} los conserva; la proyección y sus huellas constan en el JSON.")
     if source.get('preamble'):
         audit.append('Preámbulo de la fuente (original en inglés):\n' + _report_prose(source['preamble']))
     review = source.get('contract_review') or {}
