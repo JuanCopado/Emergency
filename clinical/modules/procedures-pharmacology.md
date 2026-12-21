@@ -18,6 +18,20 @@ Apply [international clinical context](../references/international-context.md): 
 - Confirm tracheal placement with continuous waveform capnography, then reassess depth, bilateral ventilation, BP and complications. Start analgesia/sedation immediately, set lung-protective ventilation, obtain blood gas/appropriate imaging and document the airway plan.
 
 
+### IMP-12 2E - adult documentary reference additions (2026-12-20)
+
+**REFERENCE / NOT SELECTED. CLINICALLY_PENDING - NO_GO_CLINICAL_RELEASE - runtime_allowed=false.** These source-bound, cell-level excerpts are not complete executable regimens, prescriptions, administrations or a new preferred pathway. They preserve separate societies, years, evidence systems and page contexts. Existing accepted project choices remain unchanged; no source is selected over another here. Missing route, weight basis, maximum, interval, preparation or safeguard is not inferred. No pediatric block is applied to adults. Translation equivalence and UI/print/export acceptance for these additions remain pending in every active language.
+
+Other guideline position (not selected over the preceding line): [DAS 2025, United Kingdom](https://doi.org/10.1016/j.bja.2025.10.006), table 1 p.296 / PDF14: `Head-up position`, `≥30 degrees`, in the RSI considerations table; the separate Obesity section on that page also prints the angle. The table row is not restricted to obesity. Grade: no individual grade printed beside this table row; no Oxford grade is imported from the unreviewed supplement. [IMP-12 2E: B1-035]
+
+Other guideline position (not selected over the preceding line): [DAS/ICS/FICM/RCoA 2018, United Kingdom; consensus text, no individual dose grade](https://doi.org/10.1016/j.bja.2017.10.021), p.337 / PDF15, Peri-intubation haemodynamic management: `Ketamine (1–2 mg kg⁻¹)`, in a comparison of cardiovascular instability with propofol or thiopentone. The numeric dose is printed here, rather than in Induction drug choices. This excerpt does not independently establish a route, weight type, speed, maximum or repeat instruction. [IMP-12 2E: B2-013]
+
+Other guideline position (not selected over the preceding line): [DAS/ICS/FICM/RCoA 2018, United Kingdom; consensus algorithm, no individual graded limit](https://doi.org/10.1016/j.bja.2017.10.021): fig.3 is at p.330 / PDF8, with Plan A `Maximum 3 attempts`. A fourth attempt may be considered by a suitable expert in the text at p.333 / PDF11 and the algorithm side panel; it is conditional, not an automatic allowance for every operator. [IMP-12 2E: B2-014]
+
+Other guideline position (not selected over the preceding line): [SCCM 2023, United States / international society](https://doi.org/10.1097/CCM.0000000000006000): source locator `Positioning`, `Question 1:` begins at p.1412 / PDF2 and is summarized in table 1 p.1413 / PDF3. The associated positioning recommendation is conditional with very low quality of evidence; this resolved locator cell introduces no drug dose and is not moved to Questions 1–2 at pp.1414–1416. [IMP-12 2E: B3-045]
+
+Other guideline position (not selected over the preceding line): [ESAIC 2023, European/international, adult peri-operative scope; study result, no individual GRADE for this dose](https://doi.org/10.1097/EJA.0000000000001769), table 5 p.90 / PDF9, ref.100, TOF-count 4: neostigmine `70 µg kg⁻¹`; 20 min after neostigmine, 25% of patients still had TOF-ratio <0.9. The image prints µg, 25% and <0.9. This is an observed reversal-study outcome, not an emergency reversal prescription or evidence that reversal resolves a failed airway. [IMP-12 2E: B4-161]
+
 ## pediatric-airway-rsi
 
 - Scope: emergency tracheal intubation in infants/children beyond newborn resuscitation. Use a pediatric airway lead, weight in kg, age/size-appropriate equipment and a challenge-response checklist. Prepare post-intubation analgesia/sedation before giving neuromuscular blockade.
