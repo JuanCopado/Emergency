@@ -106,7 +106,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   }
 
   // Renal function: the missing sex is the only question, then both equations answer from the same inputs.
-  await openFast(page, base, 'es', 'función renal: 70 años, 80 kg, creatinina 1,2 mg/dL');
+  await openFast(page, base, 'es', 'función renal: 70 años, 80 kg, creatinina 1.2 mg/dL');
   const cg = page.getByTestId('fast-score-answer-cockcroft-gault');
   assert.match(await cg.getByTestId('fast-score-missing').innerText(), /Sexo/);
   assert.equal(await cg.getByTestId('fast-formula-value').count(), 0, 'no result before the sex is chosen');
@@ -137,7 +137,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   report.journeys.push({ id: 'sofa-en', total: sofaExpected });
 
   // GRACE, YEARS, Glasgow-Blatchford and NIHSS: the four admitted scores that had no direct answer.
-  await openFast(page, base, 'es', 'GRACE: 70 años, FC 90, TA 130/80, creatinina 1,1 mg/dL, Killip II, sin parada cardíaca al ingreso, desviación del ST, troponina elevada');
+  await openFast(page, base, 'es', 'GRACE: 70 años, FC 90, TA 130/80, creatinina 1.1 mg/dL, Killip II, sin parada cardíaca al ingreso, desviación del ST, troponina elevada');
   const grace = page.getByTestId('fast-score-answer-grace-2');
   await grace.getByTestId('fast-score-official').waitFor();
   assert.match(await grace.getByTestId('fast-score-official').innerText(), /calculadora oficial/);
@@ -172,7 +172,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   report.journeys.push({ id: 'nihss-zh', total: strokeExpected });
 
   // Bedside formula in the four languages: value and unit from the same engine.
-  const BMI = [['es', 'IMC: 80 kg, talla 1,75 m'], ['pt', 'IMC: 80 kg, altura 1,75 m'], ['en', 'BMI: 80 kg, height 1.75 m'], ['zh', '体重指数：80公斤，身高 1.75 m']];
+  const BMI = [['es', 'IMC: 80 kg, talla 1.75 m'], ['pt', 'IMC: 80 kg, altura 1.75 m'], ['en', 'BMI: 80 kg, height 1.75 m'], ['zh', '体重指数：80公斤，身高 1.75 m']];
   const bmiExpected = await engineFormula(page, 'bmi', { weight_kg: 80, height_m: 1.75 });
   for (const [language, text] of BMI) {
     await openFast(page, base, language, text);
@@ -197,8 +197,8 @@ await withClinicalApp(async ({ page, base, browser }) => {
 
   // Respiratory and haemodynamic formulas in the four languages: the shown value equals the engine for the values written.
   const RESP = [
-    ['es', 'índice ROX: SpO2 94 %, FiO2 0,4, FR 22 rpm'],
-    ['pt', 'índice ROX: SpO2 94 %, FiO2 0,4, frequência respiratória 22 /min'],
+    ['es', 'índice ROX: SpO2 94 %, FiO2 0.4, FR 22 rpm'],
+    ['pt', 'índice ROX: SpO2 94 %, FiO2 0.4, frequência respiratória 22 /min'],
     ['en', 'ROX index: SpO2 94 %, FiO2 0.4, respiratory rate 22 /min'],
     ['zh', 'ROX指数：血氧饱和度 94 %，吸入氧浓度 0.4，呼吸频率 22'],
   ];
@@ -221,7 +221,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   report.journeys.push({ id: 'minute-ventilation-ml-not-converted' });
 
   // Transfer: an explicit action carries the result to the note (memory only), where it is listed and can be removed.
-  await openFast(page, base, 'es', 'función renal: varón, 70 años, 80 kg, creatinina 1,2 mg/dL');
+  await openFast(page, base, 'es', 'función renal: varón, 70 años, 80 kg, creatinina 1.2 mg/dL');
   const renal = page.getByTestId('fast-score-answer-cockcroft-gault');
   await renal.getByTestId('fast-formula-value').waitFor();
   await renal.getByTestId('fast-score-carry').click();

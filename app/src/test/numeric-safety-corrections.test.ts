@@ -105,3 +105,22 @@ it.each(matrixPaths)('$name · no valid value survives another malformed token, 
     for(const text of [`${valid}; ${bad}`,`${bad}; ${valid}`])expect(run(text).values[key],text).toBeUndefined();
   }
 });
+it.each([0,1,2])('compact GCS component %s rejects the whole malformed token in either order',position=>{
+  for(const raw of ['4.5','4,5','4e3','-4','−4','+4','NaN','Infinity','1.000','1 000']){
+    const parts=['4','5','6'];parts[position]=raw;
+    const bad=`E${parts[0]}V${parts[1]}M${parts[2]}`;
+    for(const text of [`E4V5M6; ${bad}`,`${bad}; E4V5M6`]){
+      const out=extractParams('glasgow-coma',text);
+      expect(out.values,text).toEqual({});
+      expect(out.ambiguities.length,text).toBeGreaterThan(0);
+    }
+  }
+});
+it('keeps canonical compact GCS, deduplicates equal triples and rejects contradictory triples',()=>{
+  const expected={eye:'4',verbal:'5',motor:'6'};
+  expect(extractParams('glasgow-coma','E4V5M6').values).toEqual(expected);
+  expect(extractParams('glasgow-coma','E4V5M6; E4V5M6').values).toEqual(expected);
+  const conflict=extractParams('glasgow-coma','E4V5M6; E3V4M5');
+  expect(conflict.values).toEqual({});
+  expect(conflict.ambiguities).toContainEqual({field:'eye',reason:'conflict'});
+});

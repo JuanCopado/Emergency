@@ -155,8 +155,18 @@ function consciousness(text: string, out: Extraction) {
 }
 
 function glasgow(text: string, out: Extraction) {
-  const compact = text.match(/(?<![\p{L}\p{N}])e\s*([1-4])\s*[,; ]?\s*v\s*([1-5])\s*[,; ]?\s*m\s*([1-6])(?![\p{L}\p{N}])/u);
-  if (compact) { out.values['eye'] = compact[1] ?? ''; out.values['verbal'] = compact[2] ?? ''; out.values['motor'] = compact[3] ?? ''; return; }
+  const compact = live(text,String.raw`(?<![\p{L}\p{N}])e\s*(${NUMERIC_TOKEN_PATTERN})\s*[,; ]?\s*v\s*(${NUMERIC_TOKEN_PATTERN})\s*[,; ]?\s*m\s*(${NUMERIC_TOKEN_PATTERN})(?![\p{L}\p{N}])`);
+  const triples=new Map<string,number[]>();
+  for(const match of compact){
+    const values=[1,2,3].map(group=>parseMatchedDecimal(text,match,group));
+    if(values.some((value,index)=>value===null||!Number.isInteger(value)||value<1||value>[4,5,6][index]!)){
+      out.ambiguities.push({field:'eye',reason:'conflict'});return;
+    }
+    const valid=values as number[];triples.set(valid.join('/'),valid);
+  }
+  if(triples.size>1){out.ambiguities.push({field:'eye',reason:'conflict'});return;}
+  const only=[...triples.values()][0];
+  if(only){out.values.eye=String(only[0]);out.values.verbal=String(only[1]);out.values.motor=String(only[2]);return;}
   const part = (labels: string, max: number) => readOne(text, labelled(labels, String.raw`(${NUMERIC_TOKEN_PATTERN})(?![\d])`),1,n=>Number.isInteger(n)&&n>=1&&n<=max);
   put(out, 'eye', part('ocular|apertura ocular|abertura ocular|eye|eyes|睁眼', 4));
   put(out, 'verbal', part('verbal|言语', 5));

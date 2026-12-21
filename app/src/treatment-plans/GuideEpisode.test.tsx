@@ -260,7 +260,7 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
 it('K1 · historia de 2.4 frente a 6.8 en una rama grave',async()=>{
   const close=await prepareCase('potassium-emergencies','hyper-severe',true);
   expect(close).toBeDisabled();
-  expect(screen.getByTestId('guide-case-form')).toHaveTextContent(/2,4 mmol/);
+  expect(screen.getByTestId('guide-case-form')).toHaveTextContent(/2\.4 mmol/);
   expect(current.adultPlanReview).toBeFalsy();
 });
 it('V1 · cruzar la ventana sin editar invalida solo la nueva exportación',async()=>{
