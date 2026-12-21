@@ -42,6 +42,54 @@ def _review_days(priority: str, policy: dict) -> int:
     return int(policy.get("low_change_days", 180))
 
 
+def _owner_extension_until(extension, checked: date, max_age: int) -> date | None:
+    """Return the end date of a valid owner extension of a GREEN review window.
+
+    An extension is an explicit, recorded owner decision. It never counts as an
+    evidence review (``evidence_reviewed`` must be literally ``False``), it may
+    not run longer than one further review window, and it must have been granted
+    no later than one window after the original one expired.
+    """
+    if not isinstance(extension, dict):
+        return None
+    if extension.get("evidence_reviewed") is not False:
+        return None
+    if not all(
+        str(extension.get(key, "")).strip()
+        for key in ("granted_by", "owner_response_literal", "record", "limitations")
+    ):
+        return None
+    try:
+        granted = date.fromisoformat(extension.get("granted_on", ""))
+        until = date.fromisoformat(extension.get("until", ""))
+    except (TypeError, ValueError):
+        return None
+    if until < granted or (until - granted).days > max_age:
+        return None
+    if (granted - checked).days > 2 * max_age:
+        return None
+    return until
+
+
+def _load_extensions(root: Path) -> dict:
+    path = root / "references/evidence-review-extensions.json"
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get("extensions", {})
+
+
+def _record_overdue_green(message, extension, checked, max_age, today, errors, warnings):
+    until = _owner_extension_until(extension, checked, max_age)
+    if until is not None and today <= until:
+        warnings.append(
+            message
+            + f"; green kept by owner extension until {until.isoformat()}"
+            + " (evidence NOT re-reviewed; last_checked unchanged)"
+        )
+    else:
+        errors.append(message + "; green cannot remain current past its review window")
+
+
 def audit(root: Path, today: date | None = None):
     today = today or datetime.now(timezone.utc).date()
     manifest, module_errors = validate_modules(root)
@@ -53,6 +101,7 @@ def audit(root: Path, today: date | None = None):
     )
     registry = registry_doc.get("modules", {})
     policy = registry_doc.get("review_policy", {})
+    extensions = _load_extensions(root)
     source_items = source_doc.get("sources", [])
     sources = {item.get("source_id"): item for item in source_items}
     module_sources = source_doc.get("module_sources", {})
@@ -133,7 +182,9 @@ def audit(root: Path, today: date | None = None):
                 f"({age_days} days; limit {max_age}; status {status})"
             )
             if status == "green":
-                errors.append(message + "; green cannot remain current past its review window")
+                _record_overdue_green(
+                    message, extensions.get(module_id), checked, max_age, today, errors, warnings
+                )
             else:
                 warnings.append(message)
 
