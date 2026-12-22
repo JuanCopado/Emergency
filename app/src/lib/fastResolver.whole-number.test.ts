@@ -62,7 +62,7 @@ describe('a complete measurement does not swallow the number after it (shared wi
   });
   it.each(cases.dose)('dose · %s', (text, expected) => {
     const r = resolveFast(text);
-    expect(r.dose).toEqual(expected === 'refused' ? null : { value: expected, unit: 'mcg/min' });
+    expect(r.dose).toEqual(typeof expected === 'number' ? { value: expected, unit: 'mcg/min' } : null);
     expect(r.ambiguities.includes('dose')).toBe(expected === 'refused');
   });
   it('compares the written weight exactly with its limit', () => {

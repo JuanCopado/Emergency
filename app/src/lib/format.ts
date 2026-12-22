@@ -1,3 +1,6 @@
+import { DETACHED_REMAINDER, LIST_DASH_CONTEXT } from './closedMeasurements';
+const DETACHED_BEFORE = new RegExp(DETACHED_REMAINDER, 'u');
+const LIST_BEFORE = new RegExp(LIST_DASH_CONTEXT, 'u');
 /** Presentation only: never add grouping separators to clinical values. */
 export function formatNumber(value: number, _locale: string, maxDecimals = 3): string {
   void _locale;
@@ -66,10 +69,9 @@ export function isDetachedRemainder(text: string, offset: number): boolean {
   const before = text.slice(0, offset);
   // A spaced dash is not permission to discard a sign. Only an explicit list
   // boundary, a subject label or an already complete age permits a list dash.
-  const dash = /[-\u2010-\u2015]\s+$/.exec(before);
-  if(dash&&!/(?:[;\n]|\b(?:varon|hombre|mujer|homem|mulher|male|female|patient|paciente|doente)|\d\s*(?:anos|years?|yrs?|meses|months?))\s*$/.test(before.slice(0,dash.index)))return true;
-  return /\d\s*[.,'\u2019\u2018`\u00b7\u066b\u066c/\u2010-\u2015-][\s.,'\u2019\u2018`\u00b7\u066b\u066c/\u2010-\u2015-]*$/u.test(before) || /[+\u2212\uff0b\uff0d]\s*$/u.test(before)
-    || /(?:peso|pesa|weight|weighs|perdida|perda|perdido|perdio|perdeu|loss|lost)\s*[:=]?\s*[-\u2010-\u2015][\s.,\u2010-\u2015-]*$/u.test(before);
+  const dash = /[-\u2010-\u2015]\s*$/.exec(before);
+  if(dash && !LIST_BEFORE.test(before.slice(0,dash.index)))return true;
+  return DETACHED_BEFORE.test(before);
 }
 
 /** A free-text extractor must reject the whole numeric token, never its suffix. */

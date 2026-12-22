@@ -1,4 +1,4 @@
-import {canonicalDecimal,AMBIGUOUS_DECIMAL} from './clinicalNumber';
+import {canonicalDecimal,compareDecimals,AMBIGUOUS_DECIMAL} from './clinicalNumber';
 import { separateMeasurements } from './closedMeasurements';
 import {isDetachedRemainder,parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from './format';
 // Table-driven reading of values written in natural language, for admitted scores and the formulas already connected to TESTS.
@@ -44,7 +44,7 @@ function numberRule(rule: NumberRule, input: string, out: Extraction) {
       else if (token && OTHER_UNITS.has(token)) { problem = 'unit_unsupported'; continue; }
       else if (!rule.bare) { problem = 'unit_missing'; continue; }
     }
-    if ((rule.min !== undefined && value < rule.min) || (rule.max !== undefined && value > rule.max) || (rule.integer && !Number.isInteger(value))) { problem = 'out_of_range'; continue; }
+    if ((rule.min !== undefined && compareDecimals(match[1]??'',String(rule.min)) < 0) || (rule.max !== undefined && compareDecimals(match[1]??'',String(rule.max)) > 0) || (rule.integer && !Number.isInteger(value))) { problem = 'out_of_range'; continue; }
     values.set(canonicalDecimal(match[1]??'')!,match[1]??String(value));
   }
   if(problem)out.ambiguities.push({field:rule.key,reason:problem});

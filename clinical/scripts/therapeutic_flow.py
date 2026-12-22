@@ -48,47 +48,36 @@ class NarrativeNumberError(ValueError):
 
 # The whole written span before a unit is one token. Starting at its last digit
 # group would turn "72 , 5 kg" into 5 kg and "1 000 mcg/min" into 0.
-_DASHES = r"\-\u2212\u2010-\u2015"
+_DASHES = r"\-\u2212\u2010-\u2015\ufe63\u207b\uff0d"
 _JOINERS = r".,'\u2019\u2018`\u00b7\u066b\u066c/"
 _NUMBER_SPAN = r"(?<!\w)([\d+\s" + _DASHES + _JOINERS + r"]*\d)\s*"
 # U+2212 is a minus sign, so it is never dropped as list punctuation.
 _LEADING_SEPARATOR = re.compile(r"^(?:\s+|[\-\u2010-\u2015" + _JOINERS + r"]+\s+)+")
-_LINE_BREAK_BETWEEN_FIGURES = re.compile(r"(\d)[ \t]*[\r\n]+(?=\s*[" + _DASHES + _JOINERS + r"+]?\s*\d)")
-_DIGIT_BEFORE = re.compile(r"\d[\s+" + _DASHES + _JOINERS + r"]*$")
 # "peso - 5 kg" may be a loss of 5 kg.
 _WEIGHT_WORD_BEFORE = re.compile(r"(?:peso|pesa|weight|weighs|perdida|perda|perdido|perdio|perdeu|loss|lost)\s*[:=]?\s*$")
 # Same list contexts as isDetachedRemainder; a spaced sign elsewhere is unresolved.
-_LIST_DASH_BEFORE = re.compile(r"(?:[;\n]|\b(?:varon|hombre|mujer|homem|mulher|male|female|patient|paciente|doente)|\d\s*(?:anos|years?|yrs?|meses|months?))\s*$")
+_LIST_DASH_BEFORE = re.compile(r"(?:;|\b(?:varon|hombre|mujer|homem|mulher|male|female|patient|paciente|doente)|\d\s*(?:kg|anos|years?|yrs?|meses|months?))\s*$", re.ASCII)
 
 # A measurement that is already complete ("TA 120/80", "FC 90", "DM2") cannot be
 # the start of the weight, age or dose written after it, so the comma, dash or
 # space between them only separates two entries. Mirror of
 # app/src/lib/closedMeasurements.ts; both are held to the same case table.
 _CLOSED_MEASUREMENTS = tuple(re.compile(pattern, re.ASCII) for pattern in (
-    # labelled pressure or scale
-    r"(?<![a-z0-9])((?:t\.?a\.?|p\.?a\.?|b\.?p\.?|rr|nibp|tension(?: arterial| arterielle)?|pressao(?: arterial)?|presion(?: arterial)?|pressione(?: arteriosa)?|blutdruck|blood pressure|血压|glasgow|gcs|ecg|eva|evn|nrs|vas|dolor|dor|pain)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,3}\/\d{1,3})(?![\d\/])(\s*[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)",
-    # pressure without a label; see the pressure check below
-    r"(?<![a-z0-9.,\/])((?:[4-9]\d|[12]\d\d)\/(?:[2-9]\d|1\d\d))(?![\d\/])(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d\d)",
-    # whole labelled value
-    r"(?<![a-z0-9])((?:f\.?c\.?|f\.?r\.?|hr|rr|frecuencia (?:cardiaca|respiratoria)|frequencia (?:cardiaca|respiratoria)|heart rate|respiratory rate|sp?o2|sato2|sat|saturacion|saturacao|saturation|pam|map|tas|tad|sbp|dbp|glasgow|gcs|nyha|killip|news2?|qsofa|sofa|nihss|temp|t\u00aa|temperatura|temperature|fio2|glucemia|glicemia|creatinina|creatinine|hemoglobina|hemoglobin|hb|inr)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,4})(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)",
-    # range or decimal value: "Hb 12,72, 5 kg" stays unread, so two digits must follow
-    r"(?<![a-z0-9])((?:(?:f\.?c\.?|f\.?r\.?|hr|rr|frecuencia (?:cardiaca|respiratoria)|frequencia (?:cardiaca|respiratoria)|heart rate|respiratory rate|sp?o2|sato2|sat|saturacion|saturacao|saturation|pam|map|tas|tad|sbp|dbp|glasgow|gcs|nyha|killip|news2?|qsofa|sofa|nihss|temp|t\u00aa|temperatura|temperature|fio2|glucemia|glicemia|creatinina|creatinine|hemoglobina|hemoglobin|hb|inr)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,4}[-\u2010-\u2015]\d{1,3}|(?:temp|t\u00aa|temperatura|temperature|fio2|glucemia|glicemia|creatinina|creatinine|hemoglobina|hemoglobin|hb|inr)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,4}[.,]\d{1,2}))(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d\d)",
-    # analytes that are also infused: "glucosa 2, 5 mg/kg/min" may be 2.5
-    r"(?<![a-z0-9])((?:glucosa|glucose|lactato|lactate|potasio|potassio|potassium|sodio|sodium)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,4})(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d{1,3}(?:\.\d+)?\s*(?:kg(?![a-z0-9\/])|anos|years?|yrs?|meses|months?))",
-    # the same with decimals
-    r"(?<![a-z0-9])((?:glucosa|glucose|lactato|lactate|potasio|potassio|potassium|sodio|sodium)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,4}[.,]\d{1,2})(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d\d)(?=\d{1,3}(?:\.\d+)?\s*(?:kg(?![a-z0-9\/])|anos|years?|yrs?|meses|months?))",
-    # body-mass index shares kg: "IMC 28, 5 kg m2" is 28.5
-    r"(?<![a-z0-9])((?:imc|bmi)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,2}(?:[.,]\d{1,2})?)(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d\d)(?=\d{1,3}(?:\.\d+)?\s*(?:kg(?![a-z0-9\/])|anos|years?|yrs?|meses|months?))",
-    # height
-    r"(?<![a-z0-9])((?:talla|altura|estatura|height)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{2,3})(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)",
-    # height in metres
-    r"(?<![a-z0-9])((?:talla|altura|estatura|height)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d[.,]\d{1,2})(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d\d)",
-    # age, only before kg
-    r"(?<![a-z0-9])((?:edad|idade|age)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,3})(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d{1,3}(?:\.\d+)?\s*kg(?![a-z0-9\/]))",
-    # names that end in a figure
-    r"(?<![a-z0-9])((?:(?:dm|diabetes(?: mellitus)?)\s*(?:tipo|type)?\s*[12]|covid\s?-?\s?19|h\d{1,2}n\d{1,2}|(?:tipo|type|grado|grau|grade|estadio|stage|clase|class)\s\d|[clst]\d{1,2}|v[1-9]|vih\s?[12]|hiv\s?[12]|vh[bc]\s?\d|b12|c?o2|c?m[23]))(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)",
-    # clock time
-    r"(?<![\d:])((?:[01]?\d|2[0-3]):[0-5]\d)(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)",
+    r"(?<![a-z0-9])((?:t\.?a\.?|p\.?a\.?|b\.?p\.?|rr|nibp|tension(?: arterial| arterielle)?|pressao(?: arterial)?|presion(?: arterial)?|pressione(?: arteriosa)?|blutdruck|blood pressure|血压|glasgow|gcs|ecg|eva|evn|nrs|vas|dolor|dor|pain)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d{1,3}\/\d{1,3})(?![\d\/])([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+(?:y|e|and)[ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d)",
+    r"(?<![a-z0-9.,\/])((?:[4-9]\d|[12]\d\d)\/(?:[2-9]\d|1\d\d))(?![\d\/])([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d\d)",
+    r"(?<![a-z0-9])((?:f\.?c\.?|f\.?r\.?|hr|rr|frecuencia (?:cardiaca|respiratoria)|frequencia (?:cardiaca|respiratoria)|heart rate|respiratory rate|sp?o[2\u2082]|sato[2\u2082]|sat|saturacion|saturacao|saturation|pam|map|tas|tad|sbp|dbp|glasgow|gcs|nyha|killip|news2?|qsofa|sofa|nihss|temp|t\u00aa|temperatura|temperature|fio2|creatinina|creatinine|hemoglobina|hemoglobin|hb|inr|apgar|t|pcr|crp|eva|evn|vas|habitacion|room|box|quarto)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d{1,4})([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+(?:y|e|and)[ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d)",
+    r"(?<![a-z0-9])((?:f\.?c\.?|f\.?r\.?|hr|rr|frecuencia (?:cardiaca|respiratoria)|frequencia (?:cardiaca|respiratoria)|heart rate|respiratory rate|sp?o[2\u2082]|sato[2\u2082]|sat|saturacion|saturacao|saturation|pam|map|tas|tad|sbp|dbp|glasgow|gcs|nyha|killip|news2?|qsofa|sofa|nihss|temp|t\u00aa|temperatura|temperature|fio2|creatinina|creatinine|hemoglobina|hemoglobin|hb|inr|apgar|t|pcr|crp|eva|evn|vas)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d{1,4}\.\d+)([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+(?:y|e|and)[ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d)",
+    r"(?<![a-z0-9])((?:(?:f\.?c\.?|f\.?r\.?|hr|rr|frecuencia (?:cardiaca|respiratoria)|frequencia (?:cardiaca|respiratoria)|heart rate|respiratory rate|sp?o[2\u2082]|sato[2\u2082]|sat|saturacion|saturacao|saturation|pam|map|tas|tad|sbp|dbp|glasgow|gcs|nyha|killip|news2?|qsofa|sofa|nihss|temp|t\u00aa|temperatura|temperature|fio2|creatinina|creatinine|hemoglobina|hemoglobin|hb|inr|apgar|t|pcr|crp|eva|evn|vas)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d{1,4}[-\u2010-\u2015]\d{1,3}|(?:temp|t\u00aa|temperatura|temperature|fio2|creatinina|creatinine|hemoglobina|hemoglobin|hb|inr|apgar|t|pcr|crp|eva|evn|vas)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d{1,4}[.,]\d{1,2}))([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+)(?=\d\d)",
+    r"(?<![a-z0-9])((?:glucosa|glucose|glucemia|glicemia|lactato|lactate|potasio|potassio|potassium|sodio|sodium|na|k|urea|ureia)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d{1,4})([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+(?:y|e|and)[ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d{1,3}(?:\.\d+)?[ \t\r\n\f\v]*(?:kg(?![a-z0-9\/])|anos|years?|yrs?|meses|months?))",
+    r"(?<![a-z0-9])((?:glucosa|glucose|glucemia|glicemia|lactato|lactate|potasio|potassio|potassium|sodio|sodium|na|k|urea|ureia)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d{1,4}[.,]\d{1,2})([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+)(?=\d\d)(?=\d{1,3}(?:\.\d+)?[ \t\r\n\f\v]*(?:kg(?![a-z0-9\/])|anos|years?|yrs?|meses|months?))",
+    r"(?<![a-z0-9])((?:glucosa|glucose|glucemia|glicemia|lactato|lactate|potasio|potassio|potassium|sodio|sodium|na|k|urea|ureia)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d{1,4}\.\d+)([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+(?:y|e|and)[ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d{1,3}(?:\.\d+)?[ \t\r\n\f\v]*(?:kg(?![a-z0-9\/])|anos|years?|yrs?|meses|months?))",
+    r"(?<![a-z0-9])((?:imc|bmi)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d{1,2}(?:[.,]\d{1,2})?)([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d\d)(?=\d{1,3}(?:\.\d+)?[ \t\r\n\f\v]*(?:kg(?![a-z0-9\/])|anos|years?|yrs?|meses|months?))",
+    r"(?<![a-z0-9])((?:talla|altura|estatura|height)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d{2,3})([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+(?:y|e|and)[ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d)",
+    r"(?<![a-z0-9])((?:talla|altura|estatura|height)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d[.,]\d{1,2})([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+)(?=\d\d)",
+    r"(?<![a-z0-9])((?:edad|idade|age)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d{1,3})([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+(?:y|e|and)[ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d{1,3}(?:\.\d+)?[ \t\r\n\f\v]*kg(?![a-z0-9\/]))",
+    r"(?<![a-z0-9])((?:(?:dm|diabetes(?: mellitus)?)[ \t\r\n\f\v]*(?:tipo|type)?[ \t\r\n\f\v]*[12]|covid[ \t\r\n\f\v]?-?[ \t\r\n\f\v]?19|h\d{1,2}n\d{1,2}|(?:tipo|type|grado|grau|grade|estadio|stage|clase|class)[ \t\r\n\f\v]\d|[clst]\d{1,2}|v[1-9]|vih[ \t\r\n\f\v]?[12]|hiv[ \t\r\n\f\v]?[12]|vh[bc][ \t\r\n\f\v]?\d|b12|c?o2|c?m[23]))([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+(?:y|e|and)[ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d)",
+    r"(?<![\d:])((?:[01]?\d|2[0-3]):[0-5]\d)([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+(?:y|e|and)[ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d)",
+    r"(?<![a-z0-9])(\d{1,3}(?:\.\d+)?[ \t\r\n\f\v]*(?:anos|years?|yrs?|meses|months?))([ \t\r\n\f\v]+(?:y|e|and)[ \t\r\n\f\v]+)(?=\d)",
 ))
 # "peso 90/72, 50 kg" is a pair of weights, not a blood pressure.
 _WEIGHT_PAIR_BEFORE = re.compile(r"(?:peso|pesa|weight|weighs)[^\d;]{0,40}$")
@@ -96,7 +85,7 @@ _WEIGHT_PAIR_BEFORE = re.compile(r"(?:peso|pesa|weight|weighs)[^\d;]{0,40}$")
 
 def _closed(match):
     pressure = re.fullmatch(r"(\d+)/(\d+)", match[1])
-    if pressure and (int(pressure[1]) - int(pressure[2]) < 10
+    if (re.fullmatch(r"\d+(?:/\d+|:\d+)", match[1]) and _WEIGHT_PAIR_BEFORE.search(match.string[max(0, match.start() - 60):match.start()])) or pressure and (int(pressure[1]) - int(pressure[2]) < 10
                      or _WEIGHT_PAIR_BEFORE.search(match.string[max(0, match.start() - 60):match.start()])):
         return match[0]
     return match[1] + ";".ljust(len(match[2]))
@@ -104,9 +93,13 @@ def _closed(match):
 
 def separate_measurements(text):
     """Same length as `text`: only the separator after a complete measurement becomes ";"."""
+    text = text.replace("\u00a0", " ").replace("\u202f", " ")
     for pattern in _CLOSED_MEASUREMENTS:
         text = pattern.sub(_closed, text)
     return text
+
+
+_DETACHED_BEFORE = re.compile(r"(?:\d[\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c-]*|[+\u2212\uff0b\uff0d\ufe63\u207b]\s*|\b(?:a|hasta|ate|to|y|e|and|entre|between)\s*)$", re.ASCII)
 
 
 def _number_entity(text, unit_pattern, unit):
@@ -120,7 +113,7 @@ def _number_entity(text, unit_pattern, unit):
         # ",5 kg" glued to a word may be a decimal remainder, never a whole 5.
         glued = start > 0 and re.match("[" + _DASHES + _JOINERS + "]", text[start - 1]) and text[start - 1] != "/"
         # "peso72, 5 kg": the digits glued to the word still belong to this number.
-        partial = glued or _DIGIT_BEFORE.search(text[:start])
+        partial = glued or _DETACHED_BEFORE.search(text[:start])
         loss = unit == "kg" and separator and re.search("[" + _DASHES + "]", separator[0]) and _WEIGHT_WORD_BEFORE.search(text[:match.start(1)])
         signed = separator and re.search("[" + _DASHES + "]", separator[0]) and not _LIST_DASH_BEFORE.search(text[:match.start(1)])
         entry = None if partial or loss or signed else unambiguous_entry(raw, unit)
@@ -144,9 +137,9 @@ def recognize(query):
     """Explicit finite vocabulary: never fall back from unknown drug to another."""
     if not isinstance(query, str) or len(query) > 2000:
         raise ValueError("query must be a bounded string")
-    # A line break after a figure ends it: "TA 120/80\n72 kg" are two entries.
+    # Only a complete measurement closes a figure, including across a line break.
     # "Tª" is a temperature; without its ordinal mark it would read as "TA".
-    text = _normal(_LINE_BREAK_BETWEEN_FIGURES.sub(r"\1; ", re.sub(r"\b[Tt]ª", "temp ", query)))
+    text = _normal(re.sub(r"\b[Tt]ª", "temp ", query))
     numbers = separate_measurements(text)
     age_years, age_conflict = _number_entity(numbers, r"(?:anos|years?|yrs?|岁)\b", "years")
     # "28 kg/m2" and "28 kg m2" are a body-mass index, not a weight.

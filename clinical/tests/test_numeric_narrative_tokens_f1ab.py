@@ -70,7 +70,9 @@ class CompleteMeasurements(unittest.TestCase):
 
     def read(self, text, field):
         try:
-            return recognize(text)[field]
+            result = recognize(text)
+            name = {'weight_kg':'weight','age_years':'age','requested_dose_mcg_min':'dose'}[field]
+            return 'refused' if name in result['ambiguities'] else result[field]
         except NarrativeNumberError:
             return 'refused'
 

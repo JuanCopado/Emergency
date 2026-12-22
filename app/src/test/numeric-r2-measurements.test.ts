@@ -1,0 +1,86 @@
+import { execFileSync } from 'node:child_process';
+import { performance } from 'node:perf_hooks';
+import { describe, expect, it } from 'vitest';
+import table from '../../../clinical/tests/fixtures/narrative-measurement-cases.json';
+import { resolveFast, normalizeFast } from '../lib/fastResolver';
+import { extractByRules, FORMULA_RULES, SCORE_RULES } from '../lib/fastFieldRules';
+import { separateMeasurements } from '../lib/closedMeasurements';
+import { reconcile } from '../clinical-note/factReconciliation';
+import { buildClinicalHistory } from '../clinical-note/history/clinicalHistory';
+import { emptyState, makeDoc, upsertDoc } from '../clinical-note/integration/engine';
+import { episodePlanFacts } from '../treatment-plans/episodePlanFacts';
+
+const history = (text: string) => buildClinicalHistory(upsertDoc(emptyState(), makeDoc({id:'d',name:'Synthetic',kind:'paste',text}))).reconciliation;
+const episode = (text: string) => episodePlanFacts({workspaceText:text,integration:emptyState(),age:'',ageUnit:'years',therapyWeight:'',meds:'',allergies:''});
+
+describe('shared table through every weight reader', () => {
+  it.each(table.weight as [string, number | null | 'refused'][])('%s', (text, expected) => {
+    const valid = typeof expected === 'number' ? expected : null;
+    const direct = reconcile([{id:'s',docId:'d',order:1,text}]).weight;
+    expect(direct.calcAllowed ? Number(direct.value) : null).toBe(valid);
+    const h = history(text).weight;
+    expect(h.calcAllowed ? Number(h.value) : null).toBe(valid);
+    const e = episode(text);
+    expect(e.values.weight === undefined ? null : Number(e.values.weight)).toBe(valid);
+    const extracted = extractByRules(FORMULA_RULES['cockcroft-gault']!, text);
+    // The existing 400 kg extraction bound is deliberately preserved; reviewed calculations have a later 180 kg gate.
+    if (!/180\.0000000000000001|181 kg/.test(text)) expect(extracted.ambiguities.some(a=>a.field==='weight_kg') || extracted.values.weight_kg===undefined ? null : Number(extracted.values.weight_kg)).toBe(valid);
+  });
+});
+
+it('H8 keeps BP review and independently fills the unique weight', () => {
+  for (const text of ['TA 120/80, 72 kg', 'TA 120/80, 72 kg.', 'TA 120/80, 72 kg, FC 90']) {
+    const e = episode(text);
+    expect(e.values.weight).toBe('72');
+    expect(e.values.sbp).toBeUndefined();
+    expect(e.values.dbp).toBeUndefined();
+    expect(e.conflicts).toEqual(expect.arrayContaining(['sbp','dbp']));
+    expect(e.needsReview).toContain('bp');
+  }
+  expect(episode('TA 120/80 mmHg, 72 kg').values).toMatchObject({sbp:'120',dbp:'80',weight:'72'});
+});
+
+it('preserves the prior Cockcroft extraction maximum of 400 and compares its written bounds exactly', () => {
+  const read = (text:string) => extractByRules(FORMULA_RULES['cockcroft-gault']!, text);
+  expect(read('400 kg').values.weight_kg).toBe('400');
+  expect(read('401 kg').values.weight_kg).toBeUndefined();
+  expect(read('400.0000000000000001 kg').values.weight_kg).toBeUndefined();
+  expect(read('0.99999999999999999 kg').values.weight_kg).toBeUndefined();
+  expect(read('180.0000000000000001 kg').values.weight_kg).toBe('180.0000000000000001');
+});
+
+it('fixed-seed grammar agrees with the real Python service and never returns a suffix', () => {
+  const started = performance.now();
+  type Case = {text:string;field:'weight'|'age'|'dose';unit:string;expected:number|null;server:(number|null)[];separated:string};
+  const cases = JSON.parse(execFileSync('python', ['../clinical/tests/narrative_generated_cases.py'], {
+    env:{...process.env,PYTHONPATH:'../clinical/scripts;../clinical/tests'},encoding:'utf8',timeout:15000,
+  })) as Case[];
+  expect(cases).toHaveLength(480);
+  for (const c of cases) {
+    const r = resolveFast(c.text), index = {weight:0,age:1,dose:2}[c.field];
+    const value = c.field==='weight'?r.weightKg:c.field==='age'?r.ageYears:r.dose?.value??null;
+    expect(value, c.text).toBe(c.expected);
+    if(c.unit!=='mg/kg/min') expect(value, c.text).toBe(c.server[index]);
+    expect(separateMeasurements(normalizeFast(c.text)), c.text).toBe(c.separated);
+    const direct = reconcile([{id:'s',docId:'d',order:1,text:'Paciente: '+c.text}]);
+    const h = history('Paciente: '+c.text), e = episode('Paciente: '+c.text);
+    if(c.field!=='dose') {
+      for(const state of [direct[c.field],h[c.field]]) if(state.calcAllowed) expect(Number(state.value),c.text).toBe(c.expected);
+      if(e.values[c.field]!==undefined) expect(Number(e.values[c.field]),c.text).toBe(c.expected);
+      const rule = c.field==='weight'?FORMULA_RULES['cockcroft-gault']!:SCORE_RULES.heart!;
+      const key = c.field==='weight'?'weight_kg':'age';
+      const x = extractByRules(rule,c.text);
+      expect(x.values[key]===undefined?null:Number(x.values[key]),c.text).toBe(c.expected);
+    }
+  }
+  expect(performance.now()-started).toBeLessThan(20000);
+}, 20000);
+
+it('2000 hostile characters stay below one second per shared boundary check', () => {
+  for(const text of ['9'.repeat(2000),' '.repeat(2000),'fc 9, '.repeat(334).slice(0,2000),'1 - '.repeat(500),'70 hasta '.repeat(223).slice(0,2000)]) {
+    const started=performance.now();
+    separateMeasurements(text);
+    resolveFast(text);
+    expect(performance.now()-started).toBeLessThan(1000);
+  }
+});

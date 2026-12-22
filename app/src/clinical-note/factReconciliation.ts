@@ -73,11 +73,11 @@ export function replacedValues(entry: ReconFieldState): string[] {
 
 /** «Peso 72⏎5 kg»: the figure after «peso» has no unit of its own, so the line break does not end it. */
 const UNFINISHED_WEIGHT = /\b(?:peso|pesa|weight|weighs)\s*[:=]?\s*\d[\d.,]*\s*[\r\n]\s*$/i;
-/** What the document says right before an unedited fragment. Any other line break after a figure ends that figure. */
+/** Keep the preceding written context: a line break alone never completes a figure. */
 export function textBefore(docs: readonly { id: string; text: string }[], item: { docId: string; start: number; edited: boolean; manual: boolean }): string {
   if (item.edited || item.manual) return '';
   const lead = (docs.find(doc => doc.id === item.docId)?.text ?? '').slice(Math.max(0, item.start - 60), item.start).normalize('NFC');
-  return /\d[ \t]*[\r\n]\s*$/.test(lead) && !UNFINISHED_WEIGHT.test(lead) ? '' : lead;
+  return lead;
 }
 
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -103,14 +103,13 @@ const HISTORICAL_VALUE = /\b(?:hace|ha) (?:\d+|un|una|uno|unos|unas|dos|tres|var
 const CURRENT_VALUE = /\b(?:actual(?:es|mente)?|ahora|hoy|current(?:ly)?|now|today|atual(?:mente)?|agora|hoje)\b/;
 const DATED_FIELDS: ReadonlySet<ReconField> = new Set<ReconField>(['creatinine', 'crcl', 'glucose']);
 const NOT_CURRENT_WEIGHT = /\b(?:previ[oa]|anterior|habitual|basal|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo|hace \d|ha \d|havia)\b/;
-const NEGATED_LINE = /^\s*(?:no|nao|sin|sem|niega|nega)\b/;
 /** Fields whose unit may be written once after several values («28 vs 45 mL/min», «78 ou 80 kg», «0,9-1,6 mg/dL»). */
 const SHARED_UNIT: ReadonlySet<ReconField> = new Set<ReconField>(['weight', 'crcl', 'glucose', 'creatinine']);
 /** A bare value right before a value with unit, joined by a comparison, alternative, range word or slash (folded text): «78/80 kg», «110/310 mg/dL». Blood pressure is not a shared-unit field, so «120/80» never reaches this rule. */
 const SHARED_PREVIOUS = /(?<![\d.,/])(\d{1,4}(?:[.,]\d+)?)(?:\s*(?:-|–|→|->|\/)\s*|\s+(?:vs\.?|versus|frente a|face a|o|u|ou|or|y|e|and|a|ate|to)\s+)$/;
 
-/** A full date or a clock time ends its own figures: «Glucemia 22/12/2026, 110 mg/dL». */
-const CLOSED_DATE = /(?<![\d/.:-])((?:\d{1,2}[/.-]\d{1,2}[/.-](?:19|20)\d{2}|(?:19|20)\d{2}-\d{2}-\d{2}|(?:[01]?\d|2[0-3]):[0-5]\d))(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)/g;
+/** A full date ends its own figures. Clock times use the shared measurement rule and its weight-pair guard. */
+const CLOSED_DATE = /(?<![\d/.:-])((?:\d{1,2}[/.-]\d{1,2}[/.-](?:19|20)\d{2}|(?:19|20)\d{2}-\d{2}-\d{2}))(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)/g;
 /** «Tª 36.5» closes like any labelled value; «hb» is a label of the same length that the shared rule already knows. */
 const TEMPERATURE_MARK = /(?<![\p{L}\d])t\u00aa/gu;
 /** Same length as `folded`. Weight and age follow the rule shared with FAST and the server; a laboratory name never closes its
@@ -123,7 +122,7 @@ const DETACHED_HEAD = /(?:\d[\d\s.,'\u2019\u2018`\u00b7\u066b\u066c/\u2010-\u201
 type Pattern = { field: ReconField; re: RegExp; context?: RegExp; unit: string | null; value: (match: RegExpMatchArray) => string };
 const PATTERNS: Pattern[] = [
   // «28 kg/m2» and «28 kg m²» are a body-mass index, not a weight.
-  { field: 'weight', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:kg|kgs|quilos?|kilos?)\b(?!\s*(?:[/.*\u00b7]\s*)?m\s?\^?\s?[-\u2212]?\s?[2\u00b2])/g, unit: 'kg', value: m => num(m[1] ?? '') },
+  { field: 'weight', re: /(?<![a-z\d])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:kg|kgs|quilos?|kilos?)\b(?!\s*(?:[/.*\u00b7]\s*)?m\s?\^?\s?[-\u2212]?\s?[2\u00b2])/g, unit: 'kg', value: m => num(m[1] ?? '') },
   { field: 'age', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/g, context: /\b(?:edad|idade|age|paciente|doente|varon|hombre|mujer|homem|mulher|male|female|anos de edad)\b/, unit: 'years', value: m => num(m[1] ?? '') },
   { field: 'bp', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*\/\s*([+\u2212\uff0b\uff0d-]?(?:\d(?:[\d.,]*\d)?(?:e[+-]?\d+)?|infinity|nan))(?:\s*mm\s*hg)?/g, context: /\b(?:pa|ta|tension|presion|pressao|bp|mm\s*hg)\b/, unit: 'mmHg', value: m => `${m[1]}/${m[2]}` },
   { field: 'glucose', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(mg\s*\/\s*dl|mmol\s*\/\s*l)\b/g, context: /\b(?:glucemia|glicemia|glucosa|glicose|glucose|glu|bmtest|dextro)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '')}` },
@@ -138,6 +137,11 @@ const MENTIONS: [ReconField, RegExp][] = [
 
 /** Observations of critical fields written in one fragment, with their role (stated value, corrected value, replaced value). */
 export function observationsOf(source: ReconSource): ReconObservation[] {
+  // The engine may split a number from its own unit at a newline. Rejoin that written span, never invent a digit.
+  if (!source.field && /^\s*(?:kg|anos|years?)\b/i.test(source.text) && source.before) {
+    const head = /[^\n;!?]*\d[ \t]*[\r\n]\s*$/.exec(source.before);
+    if (head) return observationsOf({...source,text:head[0]+source.text,before:source.before.slice(0,head.index),offset:(source.offset??0)-head[0].length});
+  }
   const offset = source.offset ?? 0;
   const base = { sourceId: source.id, docId: source.docId, order: source.order, literal: source.text };
   if(source.field==='age'&&source.ageMonths){
@@ -225,7 +229,10 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
         (compareDecimals(match[1]??'','1')<0||compareDecimals(match[1]??'','180')>0);
       const insideNegatedParen = /\(\s*(?:no|nao|not)\b[^)]*$/.test(folded.slice(0, at));
       const corrected = correction && correctionAt(at);
-      if (pattern.field === 'weight' && !corrected && (NOT_CURRENT_WEIGHT.test(folded) || NEGATED_LINE.test(folded))) continue;
+      const numericPrefix = whole.slice(0, upTo).split(/[,;.\n]|\bsino\b/).pop() ?? '';
+      const negatedQuantity = /\b(?:no|sin|sem|nao|not|without|niega|denies|deny)(?:\s+\w+){0,3}\s*$/.test(numericPrefix);
+      if (wholeOnly && !corrected && negatedQuantity) continue;
+      if (pattern.field === 'weight' && !corrected && NOT_CURRENT_WEIGHT.test(folded)) continue;
       // REG-CONC-03B: «435 mg/dL (24,1 mmol/L)» is one value written in two units, not two discordant values.
       if ((pattern.field === 'glucose' || pattern.field === 'creatinine') && /\d\s*(?:mg\s*\/\s*dl|[µu]?mol\s*\/\s*l)\s*\(\s*(?:=|~|≈)?\s*$/.test(folded.slice(Math.max(0, at - 24), at))) continue;
       if (DATED_FIELDS.has(pattern.field) && !corrected && historicalAt(match)) continue;

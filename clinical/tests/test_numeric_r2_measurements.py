@@ -1,0 +1,59 @@
+"""Independent annex plus fixed-seed whole-number properties. Synthetic only."""
+import json
+from pathlib import Path
+import re
+import time
+import unittest
+
+from therapeutic_flow import recognize, NarrativeNumberError, _CLOSED_MEASUREMENTS, _DETACHED_BEFORE, _LIST_DASH_BEFORE, separate_measurements
+from narrative_generated_cases import outcomes
+
+ROOT = Path(__file__).resolve().parents[2]
+TABLE = json.loads((Path(__file__).parent / 'fixtures/narrative-measurement-cases.json').read_text(encoding='utf-8'))
+
+
+class RoundTwoMeasurements(unittest.TestCase):
+    def test_all_288_independent_annex_inputs(self):
+        for case in TABLE['audit']:
+            with self.subTest(n=case['n'], text=case['text']):
+                expected = case['expected_server']
+                if expected['error']:
+                    with self.assertRaises(NarrativeNumberError):
+                        recognize(case['text'])
+                else:
+                    got = recognize(case['text'])
+                    self.assertEqual([got['weight_kg'], got['age_years'], got['requested_dose_mcg_min']],
+                                     [expected['weight'], expected['age'], expected['dose']])
+
+    def test_seeded_grammar_reads_the_written_figure_or_none(self):
+        started = time.perf_counter()
+        for case in outcomes():
+            # The server does not expose mg/kg/min: its dose projection is intentionally absent.
+            index = {'weight': 0, 'age': 1, 'dose': 2}[case['field']]
+            expected = None if case['unit'] == 'mg/kg/min' else case['expected']
+            with self.subTest(case=case['id'], text=case['text']):
+                self.assertEqual(case['server'][index], expected)
+        self.assertLess(time.perf_counter() - started, 20)
+
+    def test_patterns_and_remainder_guards_are_identical_and_ascii(self):
+        source = (ROOT / 'app/src/lib/closedMeasurements.ts').read_text(encoding='utf-8')
+        self.assertEqual(re.findall(r'String\.raw`(.+)`,', source), [p.pattern for p in _CLOSED_MEASUREMENTS])
+        for name, pattern in [('DETACHED_REMAINDER', _DETACHED_BEFORE), ('LIST_DASH_CONTEXT', _LIST_DASH_BEFORE)]:
+            self.assertEqual(re.search('export const ' + name + r' = String.raw`(.+)`;', source)[1], pattern.pattern)
+            self.assertTrue(pattern.flags & re.ASCII)
+        self.assertTrue(all(p.flags & re.ASCII for p in _CLOSED_MEASUREMENTS))
+        for blank in [' ', '\u00a0', '\u202f', '\n']:
+            self.assertIn(';', separate_measurements('fc 90' + blank + '72 kg'))
+
+    def test_hostile_2000_character_inputs_under_one_second(self):
+        for text in ['9' * 2000, ' ' * 2000, ('fc 9, ' * 334)[:2000], ('1 - ' * 500), ('70 hasta ' * 223)[:2000]]:
+            started = time.perf_counter()
+            try:
+                recognize(text)
+            except ValueError:
+                pass
+            self.assertLess(time.perf_counter() - started, 1)
+
+
+if __name__ == '__main__':
+    unittest.main()

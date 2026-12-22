@@ -2,7 +2,7 @@ import {episodeNumber} from './episodeNumeric';
 import type {PlanContextValue} from './planNumeric';
 import {AMBIGUOUS_DECIMAL,clinicalNumber,numericText,numericTransport,type ClinicalDecimal} from '../lib/clinicalNumber';
 import {separateMeasurementsInPlace} from '../lib/closedMeasurements';
-import {isDetachedRemainder,parseDecimal,parseMatchedDecimal} from '../lib/format';
+import {parseDecimal} from '../lib/format';
 import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
 import {findDate, findDateTime, findDemographics, hasMultipleDates, integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState, type Item} from '../clinical-note/integration/engine';
@@ -113,8 +113,12 @@ function nearestLabel(before:string):'spo2'|'other'|null {
 function qualifiedMeasures(text:string):Partial<Record<QualifiedField,QualifiedResult>> {
   const found:{field:QualifiedField;value:string;at:number}[]=[];
   const numbers=separateMeasurementsInPlace(text);
+  let invalidWeight=false;
   if(weightLabel.test(text)&&!/\b(?:hace|havia|ha)\s+\d/iu.test(text))
-    for(const m of numbers.matchAll(/(?<![\p{L}\d.,+-])(\d{1,3}(?:[.,]\d+)?)\s*kg(?![\p{L}/])/giu)){const n=isDetachedRemainder(numbers,m.index!)?null:parseMatchedDecimal(numbers,m);if(n!==null)found.push({field:'weight',value:String(n),at:m.index!});}
+    for(const m of numbers.matchAll(/(?<![\p{L}\d.,+-])(\d{1,3}(?:[.,]\d+)?)\s*kg(?![\p{L}/])(?!\s*(?:[/.*\u00b7]\s*)?m\s?\^?\s?[-\u2212]?\s?[2\u00b2])/giu)){
+      const weight=reconcile([{id:'qualified-weight',docId:'episode',order:1,text:m[0],before:numbers.slice(0,m.index!)}]).weight;
+      if(weight.calcAllowed&&weight.value!==null)found.push({field:'weight',value:weight.value,at:m.index!});else invalidWeight=true;
+    }
   for(const m of text.matchAll(/(?<![\p{L}\d.,+-])(\d{2,3})\s*%/gu))if(nearestLabel(text.slice(0,m.index!))==='spo2')found.push({field:'spo2',value:String(Number(m[1])),at:m.index!});
   const result:Partial<Record<QualifiedField,QualifiedResult>>={};
   const ranges=segmentRanges(text);
@@ -126,8 +130,8 @@ function qualifiedMeasures(text:string):Partial<Record<QualifiedField,QualifiedR
   }
   for(const field of ['weight','spo2'] as const){
     const own=found.filter(f=>f.field===field);
-    if(!own.length)continue;
-    const entry:QualifiedResult={baselines:[],ambiguous:false,literal:text};
+    if(!own.length&&!(field==='weight'&&invalidWeight))continue;
+    const entry:QualifiedResult={baselines:[],ambiguous:field==='weight'&&invalidWeight,literal:text};
     const current=new Set<string>();
     for(const [s,e] of ranges){
       const inside=own.filter(f=>f.at>=s&&f.at<e);
@@ -388,17 +392,22 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
         if(placement==='ambiguous')(FACT_FIELDS[fact.key]??[]).forEach(key=>ambiguousBaseline.add(key));
         if(placement!=='current')continue;
       }
-      if(fact.key==='bp'&&(fact.unit??fact.unitImplied)!=='mmHg'){
+      if(fact.key==='bp'&&fact.unit!=='mmHg'){
         held.add('sbp');held.add('dbp');continue;
       }
       const measured={...provenance,date:fact.date,time:fact.time};
-      if(fact.key==='bp'&&/^\d{2,3}\/\d{2,3}$/u.test(fact.value)&&(fact.unit??fact.unitImplied)==='mmHg'){
+      if(fact.key==='bp'&&/^\d{2,3}\/\d{2,3}$/u.test(fact.value)&&fact.unit==='mmHg'){
         const [sbp='',dbp='']=fact.value.split('/');
         add('sbp',sbp,measured);
         add('dbp',dbp,measured);
       }
       if(fact.numeric===null)continue;
-      if(fact.key==='weight'&&fact.unit==='kg'&&!/\b(?:hace|havia|ha)\s+\d/iu.test(item.text))add('weight',String(fact.numeric),measured);
+      if(fact.key==='weight'&&fact.unit==='kg'&&!/\b(?:hace|havia|ha)\s+\d/iu.test(item.text)){
+        // The engine's rounded numeric projection cannot bypass the shared lexical/unit/range guards.
+        const weight = reconcile([{id:item.key,docId:item.docId,order:1,text:item.text,
+          before:textBefore(source.integration.docs,item)}]).weight;
+        if(weight.calcAllowed&&weight.value!==null&&Number(weight.value)===fact.numeric)add('weight',weight.value,measured);
+      }
       if(fact.key==='spo2'&&(fact.unit??fact.unitImplied)==='%')add('spo2',String(fact.numeric),measured);
       if(fact.key==='glu'&&['mg/dl','mmol/l'].includes(fact.unit?.toLowerCase()??'')&&/^\d+(?:[.,]\d+)?$/u.test(fact.value)){
         add('glucose',String(fact.numeric),measured);
@@ -449,6 +458,18 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
       const targets=(RECON_TO_FIELDS[state.field]??[]).filter(key=>key!=='glucoseUnit');
       targets.forEach((key,index)=>{const quantity=observation?.quantities?.[index];if(quantity)numericEntries[key]=quantity;});
     }
+    // Owner H8: a unique, usable weight with its unit also fills an unlabelled episode value.
+    // Blood-pressure unit review remains independent and never erases this weight.
+    const currentWeightSources=state.observations.every(observation=>{
+      if(observation.sourceId==='form-weight')return true;
+      const item=current.find(item=>item.key===observation.sourceId);
+      return item&&item.section!=='pmh_family'&&eligibleText(item.text)&&!basalWord.test(item.text);
+    });
+    if(state.field==='weight'&&state.status==='single'&&state.calcAllowed&&state.value&&values.weight===undefined&&currentWeightSources&&!blocking&&!conflicts.includes('weight')&&!ambiguousBaseline.has('weight')){
+      values.weight=state.value;
+      if(!facts.weight)facts.weight=state.observations.map(observation=>({value:state.value!,literal:observation.written,
+        document:source.integration.docs.find(doc=>doc.id===observation.docId)?.name??'Texto del episodio',date:null,time:null}));
+    }
     if(state.status==='absent'||state.status==='single')continue;
     reconciliation[state.field]=state;
     const targets=RECON_TO_FIELDS[state.field]??[];
@@ -493,6 +514,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   // dates for one field cannot select the older observation or restore a cached value.
   for(const [key,seen] of dates)if(seen.size>1)unavailable(key);
   held.forEach(unavailable);
+  if((held.has('sbp')||held.has('dbp'))&&!needsReview.includes('bp'))needsReview.push('bp');
   if(allergyConflict)unavailable('allergy');
   if(note.flags.some(f=>f.code==='med_dose_discrepancy'&&current.some(i=>f.itemKeys.includes(i.key)&&/anticoagul|apixab|rivaroxab|heparin|warfarin/iu.test(i.text))))unavailable('recentAnticoagulant');
   if(conflicts.includes('glucoseUnit')||conflicts.includes('glucose')){

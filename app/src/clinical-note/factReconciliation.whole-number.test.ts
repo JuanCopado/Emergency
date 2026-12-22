@@ -86,8 +86,8 @@ describe('whole route: pasted history, reconciliation and plan', () => {
   });
   it.each(['Varón de 70 años. Peso 72.5 kg. TA 120/80 mmHg.', 'Varón de 70 años. TA 120/80, 72.5 kg.', 'Varón de 70 años. DM2. 72.5 kg.', 'Ingreso 22/12/2026. 72.5 kg.', 'Habitación 12\n72.5 kg'])('%j still gives 72.5 kg', text => {
     expect(buildClinicalHistory(pasted(text)).reconciliation.weight).toMatchObject({ value: '72.5', calcAllowed: true });
-    // The plan itself takes only a labelled weight; the others must not be reported as pending either.
-    expect(plan(text).values.weight).toBe(/Peso/.test(text) ? '72.5' : undefined);
+    // Owner H8: a unique weight with kg now fills the episode even without a weight label.
+    expect(plan(text).values.weight).toBe('72.5');
     expect(plan(text).needsReview).not.toContain('weight');
   });
   it('the clinician resolves a split fragment by editing it', () => {
