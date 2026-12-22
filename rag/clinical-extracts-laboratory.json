@@ -68,8 +68,8 @@
       "valid_through": "2026-12-04",
       "spans": [
         {
-          "start": 186,
-          "end": 186,
+          "start": 257,
+          "end": 257,
           "sha256": "42d8bbe675b17f688adbe162059dc204608dd8ce90d1cdc2151e73fcb2f5c066",
           "topic": "adrenal-recognition",
           "claim_key": "potassium-absence",
