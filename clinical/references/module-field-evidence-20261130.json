@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 86,
-  "dose_statements": 742,
+  "dose_statements": 757,
   "cited": 184,
-  "pending_fields": 558,
+  "pending_fields": 573,
   "by_support": {
    "all_cited_in_bullet": 5,
    "module_primary_source_only": 81,
@@ -1285,13 +1285,24 @@
    "module_id": "acute-spinal-cord-compression",
    "registry_primary_source": "NICE NG234 spinal metastases/MSCC plus 2024 acute traumatic spinal cord injury hemodynamic guideline",
    "registry_status": "green",
-   "bullets": 8,
-   "dose_statements": 3,
+   "bullets": 29,
+   "dose_statements": 14,
    "cited": 0,
    "pending_evidence_fields": [
     "Distinguish the likely mechanism because immediate treatment differs: trauma/instability, malignant spinal cord compression, epidural abscess, epidural hematoma, acute disc/degenerative compression or vascular disease. O",
     "With neurologic signs or symptoms of malignant spinal cord compression, give dexamethasone 16 mg PO or equivalent parenteral dose as soon as possible, then continue 16 mg/day while awaiting surgery or radiotherapy and ta",
-    "In acute traumatic spinal cord injury, avoid hypotension and hypoxemia. Current guideline suggestions use a MAP lower limit of 75--80 mm Hg while avoiding active augmentation beyond an upper limit of 90--95 mm Hg for 3--"
+    "In acute traumatic spinal cord injury, avoid hypotension and hypoxemia. Current guideline suggestions use a MAP lower limit of 75--80 mm Hg while avoiding active augmentation beyond an upper limit of 90--95 mm Hg for 3--",
+    "**2O-SC02 · Malignant compression imaging:** NICE NG234 (2023), recommendation 1.5.2 [2023], printed p.22 / PDF p.22, says to offer MRI for suspected MSCC as soon as possible and always within 24 hours, at the local hosp",
+    "**2O-SC03 · Malignant compression dexamethasone:** NICE NG234 (2023), recommendation 1.8.1 [2023], printed p.29 / PDF p.29, says to offer 16 mg of oral dexamethasone (or equivalent parenteral dose) as soon as possible fo",
+    "**2O-SC04 · Confirmed hematological malignancy:** NICE NG234 (2023), recommendation 1.8.5 [2023], printed p.30 / PDF p.30, says to offer 16 mg of oral dexamethasone (or equivalent parenteral dose) as soon as possible in ",
+    "Other guideline position (not selected over the preceding line): **2O-SC08 · AO Spine MPSS after 8 hours:** AO Spine MPSS guideline (2017), Summary of Recommendations, printed p.204S / PDF p.2, and Recommendation 1, prin",
+    "Other guideline position (not selected over the preceding line): **2O-SC09 · AO Spine MPSS within 8 hours:** AO Spine MPSS guideline (2017), Summary of Recommendations, printed p.204S / PDF p.2, and Recommendation 2, pri",
+    "**2O-SC11 · Traumatic SCI decompression:** AO Spine/Praxis decompression guideline (2024), Summary of Recommendations and abstract, printed p.175S / PDF p.2: offer early surgery as an option for adults with acute SCI reg",
+    "**2O-SC13 · Traumatic SCI MAP, 2024:** AO Spine/Praxis hemodynamic guideline (2024), MAP Recommendation 1, printed p.200S / PDF p.14, also printed p.209S / PDF p.23: suggests augmenting mean arterial blood pressure to a ",
+    "**2O-SC14 · Traumatic SCI MAP duration, 2024:** AO Spine/Praxis hemodynamic guideline (2024), duration discussion and recommendation, printed pp.204S–205S / PDF pp.18–19, also printed p.209S / PDF p.23: suggests MAP augm",
+    "**2O-SC15 · AO Spine 2026 MAP summary:** AO Spine Knowledge Forum SCI, Adjunctive Medical Therapies review (2026; June correction identifies article type as Review), printed pp.1700–1701 / PDF pp.1–2 and Table 1, printed",
+    "Other guideline position (not selected over the preceding line): **2O-SC18 · WHO intraoperative context:** WHO, Minimum technical standards and recommendations for spinal cord injury management in emergencies (printed ed",
+    "Other guideline position (not selected over the preceding line): **2O-SC19 · WHO nonoperative documentary note; not executable:** WHO, Minimum technical standards and recommendations for spinal cord injury management in "
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1299,12 +1310,16 @@
    "module_id": "cauda-equina-conus-emergency",
    "registry_primary_source": "UK National Suspected Cauda Equina Syndrome Pathway",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 2,
+   "bullets": 16,
+   "dose_statements": 6,
    "cited": 0,
    "pending_evidence_fields": [
     "Document lower-limb power/reflexes/sensation, perineal sensation and sacral function as clinically appropriate. Measure and record pre-void and post-void residual (PVR) when this does not delay MRI; catheterize retention",
-    "Request emergency MRI of the lumbosacral spine as soon as possible. The 2026 UK national pathway target is certainly within 4 hours of the radiology request; use the faster local emergency standard when available. Clinic"
+    "Request emergency MRI of the lumbosacral spine as soon as possible. The 2026 UK national pathway target is certainly within 4 hours of the radiology request; use the faster local emergency standard when available. Clinic",
+    "**2O-CE01 · Emergency suspicion/referral:** GIRFT/NHS England, National Suspected CES Pathway (March 2026), diagram and Symptoms, printed pp.5–7 / PDF pp.5–7 (national pathway/consensus, no individual GRADE strength/qual",
+    "**2O-CE02 · Bladder assessment is adjunctive:** GIRFT/NHS England CES Pathway (March 2026), Bladder scan, printed p.9 / PDF p.9 (national pathway/consensus, no individual GRADE strength/quality): do not use bladder scans",
+    "**2O-CE03 · MRI clock:** GIRFT/NHS England CES Pathway (March 2026), Imaging, printed p.9 / PDF p.9 (national pathway/consensus, no individual GRADE strength/quality): emergency MRI for suspected CES as soon as possible,",
+    "**2O-CE06 · Surgical clocks:** GIRFT/NHS England CES Pathway (March 2026), Surgical timing, printed p.12 / PDF p.12 (national pathway/consensus, no individual GRADE strength/quality): incomplete CES (CESI) surgery as qui"
    ],
    "field_support": "module_primary_source_only"
   },
