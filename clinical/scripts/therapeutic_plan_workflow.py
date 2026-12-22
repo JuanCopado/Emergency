@@ -188,6 +188,8 @@ def _check_draft(note):
         return [_issue(note, "THERAPY_REQUIRED")]
     if validate_contract(plan, {"$ref": "#/$defs/therapeutic_plan"}):
         return [_issue(note, "THERAPY_DRAFT_INVALID")]
+    if not valid_therapy_context(plan['context']):
+        return [_issue(note, "THERAPY_DRAFT_INVALID")]
     token = plan.get("generation_token", "")
     if not _valid_signature(token, _sign("therapy-draft-v1", _metadata(plan))):
         return [_issue(note, "THERAPY_DRAFT_INVALID")]
@@ -334,7 +336,8 @@ def export_sections(note):
     if not review_current:
         scope = ("Borrador: no constituye una pauta validada.", "Rascunho: não constitui um plano validado.", "Draft: this is not a validated treatment plan.", "草稿：这不是已验证的治疗方案。")[position]
     source_lines = [f'{source["module_id"]} | {source["path"]} | SHA-256 {source["sha256"]}' for source in plan["source_refs"]]
-    source_lines.extend(numeric_trace(plan.get("context",{}),plan.get("context",{}),{"weight_kg":"kg"}))
+    if valid_therapy_context(plan.get('context')):
+        source_lines.extend(numeric_trace(plan['context'],plan['context'],{'weight_kg':'kg'},note.get('language')))
     source_lines.extend(f"[{update['state']}] {update['message']}" for update in plan.get("flow", {}).get("source_updates", []))
     sections.append((labels[6], [scope, f'Plan: {plan["plan_id"]}', f'SHA-256: {review.get("plan_digest", "not-reviewed")}', f'Source revision: {plan["source_revision"]}', *source_lines]))
     return sections

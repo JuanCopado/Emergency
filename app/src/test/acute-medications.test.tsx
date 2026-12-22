@@ -54,12 +54,16 @@ it.each(LANGUAGES.flatMap(language =>
     .mockResolvedValueOnce(response(synthetic.outcome));
   await renderAt('/acute-medications',[{path:'/acute-medications',element:<AcuteMedications initialRegimen={id}/>}],lang);
   await waitFor(() => expect(document.querySelector('[data-selected-regimen]')).toHaveAttribute('data-selected-regimen',id));
+  // The catalog renders the selected row before its initial-value effect has
+  // settled. Drain that async React turn before synthesizing input events;
+  // keep every clinical preparation/pump oracle below unchanged.
+  await act(async()=>{});
   for (const [key, value] of Object.entries(synthetic.inputs)) {
     const control = document.querySelector(`[data-field="${key}"]`);
     expect(control,key).not.toBeNull();
     fireEvent.change(control!,{target:{value:typeof value==='boolean'?(value?'yes':'no'):String(value)}});
   }
-  fireEvent.submit(screen.getByTestId('acute-form'));
+  await act(async()=>{fireEvent.submit(screen.getByTestId('acute-form'));});
   await waitFor(() => expect(document.querySelector('[data-result="preparation"]')).toHaveTextContent('JBDS 02 (marzo 2023, p.27)'));
   expect(document.querySelector('[data-result="preparation"]')).toHaveTextContent('50 unidades');
   expect(document.querySelector('[data-result="preparation"]')).toHaveTextContent('JBDS 06 (febrero 2022, p.38)');

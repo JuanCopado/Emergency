@@ -112,7 +112,10 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
           const integerGate = f.integer === true || (typeof f.expected === 'number' && Number.isInteger(f.expected));
           const parsed = clinicalNumber(numeric.entry(f.key,value,numericUnit(f)),{...numericContract(f),integer:integerGate});
           if (parsed === null) {
-            if(f.key==='weight_kg'&&parsePatientWeight(numeric.entry(f.key,value,numericUnit(f)))!==null)throw new Error(ui("El peso no cumple los límites específicos de esta pauta."));
+            if(f.key==='weight_kg'&&clinicalNumber(numeric.entry(f.key,value,numericUnit(f)),{unit:'kg'})!==null){
+              if(parsePatientWeight(numeric.entry(f.key,value,numericUnit(f)))===null)throw new Error(ui("El peso debe estar entre 1 y 180 kg, ambos incluidos."));
+              throw new Error(ui("El peso no cumple los límites específicos de esta pauta."));
+            }
             throw new Error(`${acuteLabel(f.label)}: ${t('scores.invalidNumber')}`);
           }
           const number = f.key === 'weight_kg' ? parsePatientWeight(numeric.entry(f.key,value,numericUnit(f))) : parsed;

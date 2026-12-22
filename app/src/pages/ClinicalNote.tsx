@@ -883,8 +883,8 @@ function ClinicalNoteEditor(){
  function addVital(){
    if(spo2OutOfRange)return;
    for (const key of ['hr','rr','spo2','temp','gcs'] as const) {
-     if (vitalDraft[key].trim() && vitalNumber(key)===null) {
-       setApiError(ui('{{label}}: introduce un número finito con punto decimal.', {label:ui(({hr:'FC',rr:'FR',spo2:'SpO₂',temp:'T °C',gcs:'GCS'} as const)[key])}));
+     if (vitalDraft[key]!=='' && vitalNumber(key)===null) {
+       setApiError(key==='gcs'?`GCS: ${t('scores.invalidNumber')} (3–15)`:ui('{{label}}: introduce un número finito con punto decimal.', {label:ui(({hr:'FC',rr:'FR',spo2:'SpO₂',temp:'T °C',gcs:'GCS'} as const)[key])}));
        return;
      }
    }
@@ -892,7 +892,7 @@ function ClinicalNoteEditor(){
    const item:ClinicalNotePayload['exam']['vitals'][number]={
      time_label:vitalDraft.time||null,bp:vitalDraft.bp||null,hr:vitalNumber('hr'),rr:vitalNumber('rr'),
      spo2:draftSpo2,oxygen:vitalDraft.oxygen||null,temperature_c:vitalNumber('temp'),
-     gcs:vitalDraft.gcs||null,source:'clinician_entry',numeric_provenance:Object.fromEntries(Object.keys(vitalUnits).filter(key=>vitalDraft[key as keyof typeof vitalDraft]&&vitalNumber(key as keyof typeof vitalDraft)!==null).map(key=>[key==='temp'?'temperature_c':key,numericTransport(noteEntry('vital.'+key,vitalDraft[key as keyof typeof vitalDraft],vitalUnits[key]!),{unit:vitalUnits[key]!})!])),
+     gcs:vitalDraft.gcs===''?null:String(vitalNumber('gcs')),source:'clinician_entry',numeric_provenance:Object.fromEntries(Object.keys(vitalUnits).filter(key=>vitalDraft[key as keyof typeof vitalDraft]&&vitalNumber(key as keyof typeof vitalDraft)!==null).map(key=>[key==='temp'?'temperature_c':key,numericTransport(noteEntry('vital.'+key,vitalDraft[key as keyof typeof vitalDraft],vitalUnits[key]!),{unit:vitalUnits[key]!})!])),
    };
    setVitalSets(v=>[...v,item]);
    setTimeline(v=>[...v,{time_label:item.time_label||'Constantes',event:`Constantes: TA ${item.bp||'—'} · FC ${item.hr??'—'} · FR ${item.rr??'—'} · SpO₂ ${item.spo2??'—'}%`,source:'clinician_entry'}]);

@@ -1,5 +1,5 @@
 import {wireValues} from './numeric-transport-oracle';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -57,9 +57,10 @@ const stubFetch = () => vi.spyOn(globalThis, 'fetch').mockImplementation(async (
   const url = String(input);
   if (url.includes('clinical-scores/formulas/catalog')) return json(formulaCatalog);
   if (url.includes('clinical-scores/formulas/calculate')) {
-    const body = wireValues(JSON.parse(String(init?.body))) as { score_id: string; revision: string; values: Record<string, unknown> };
+    const raw=JSON.parse(String(init?.body));
+    const body = wireValues(raw) as { score_id: string; revision: string; values: Record<string, unknown> };
     posted.push(body.values);
-    return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: body.score_id, status: 'complete', value: (FORMULA_RESULTS[body.score_id] ?? [20, 'mmol/L'])[0], unit: (FORMULA_RESULTS[body.score_id] ?? [20, 'mmol/L'])[1], intermediate: 'Na - (Cl + HCO3)' }, clinical_status: 'CLINICALLY_PENDING' });
+    return json({ score_id: body.score_id, revision: body.revision, inputs: body.values,numeric_provenance:Object.fromEntries(Object.entries(raw.values).filter(([,v])=>v&&typeof v==='object'&&'schema' in v)), result: { id: body.score_id, status: 'complete', value: (FORMULA_RESULTS[body.score_id] ?? [20, 'mmol/L'])[0], unit: (FORMULA_RESULTS[body.score_id] ?? [20, 'mmol/L'])[1], intermediate: 'Na - (Cl + HCO3)' }, clinical_status: 'CLINICALLY_PENDING' });
   }
   if (url.includes('clinical-scores/catalog')) return json({ ...catalog, scores: [...catalog.scores, formulaCatalog.scores.find(entry => entry.id === 'wells-pe'), graceEntry] });
   if (url.includes('clinical-scores/calculate')) {
@@ -92,6 +93,15 @@ const FORMULA_CASES: [string, string][] = [
 ];
 
 describe('FAST direct formula answers', () => {
+  it('C5: formula source quantities are in the live printable result and disappear when input becomes unresolved',async()=>{
+    posted.length=0;stubFetch();await open('en','anion gap: sodium 140 mmol/L, chloride 100 mmol/L, bicarbonate 20 mmol/L');
+    const answer=await screen.findByTestId('fast-score-answer-anion-gap');const result=await within(answer).findByTestId('fast-score-result');
+    await waitFor(()=>expect(result.querySelector('[data-numeric-provenance]')).toHaveTextContent('Na: 140 → 140 mmol/L'));
+    expect(result).toHaveAttribute('aria-live','polite');
+    fireEvent.change(within(answer).getByTestId('fast-score-field-Na'),{target:{value:'140.000'}});
+    await waitFor(()=>expect(within(answer).queryByTestId('fast-score-result')).not.toBeInTheDocument());
+    expect(answer.querySelector('[data-numeric-provenance]')).toBeNull();
+  });
   for (const [language, text] of FORMULA_CASES) {
     it(`answers the anion gap from natural ${language} text with value, unit and intermediate step`, async () => {
       posted.length = 0; stubFetch();

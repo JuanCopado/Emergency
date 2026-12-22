@@ -456,7 +456,7 @@ def _encounter_context(encounter, language, report=False):
     for key, label in context_fields:
         if encounter.get(key):
             context.append(f"{export_label(language, label)}: {encounter[key]}")
-    context.extend(numeric_trace(encounter,age,{'years':'years','months':'months'}))
+    context.extend(numeric_trace(encounter,age,{'years':'years','months':'months'},language))
     return context
 
 
@@ -534,7 +534,7 @@ def _exam_sections(ex, L, X, language):
     for vital in ex.get("vitals",[]):
         displayed={key:value for key,value in vital.items() if key not in {'numeric_provenance','numeric_review_pending'}}
         vital_lines.append("- "+_txt(displayed))
-        vital_lines.extend(numeric_trace(vital,vital,{'hr':'bpm','rr':'breaths/min','spo2':'%','temperature_c':'°C','gcs':''}))
+        vital_lines.extend(numeric_trace(vital,vital,{'hr':'bpm','rr':'breaths/min','spo2':'%','temperature_c':'°C','gcs':''},language))
     if vital_lines:
         sections.append((X["vitals"], vital_lines))
 

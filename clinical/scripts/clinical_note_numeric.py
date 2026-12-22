@@ -1,6 +1,8 @@
 """Revalidate numeric representations against effective note/context fields."""
 import math
 import re
+import json
+from pathlib import Path
 from clinical_numeric_input import structured_number
 
 
@@ -48,14 +50,21 @@ def numeric_note_issues(note):
 
 
 
-def numeric_trace(owner, values, units):
+def numeric_trace(owner, values, units, language=None):
     """Human-readable source representation, after matching the effective fields."""
     provenance=owner.get('numeric_provenance',{})
     if not provenance_matches(provenance,values,units):
         raise ValueError('Numeric provenance mismatch at document rendering')
-    lines=[]
+    copy=None
+    if language:
+        labels=json.loads((Path(__file__).resolve().parents[1]/'qa'/'numeric-provenance-labels.json').read_text(encoding='utf-8'))
+        copy=labels.get(language.split('-')[0])
+        if not copy:
+            raise ValueError('Numeric provenance language is not supported')
+    lines=[copy['title']+' · '+copy['pending']] if copy and provenance else []
     for field,entry in provenance.items():
         effective=entry['whole']+('.'+entry['fraction'] if entry['fraction'] else '')
         raw=entry['origin'].get('raw',effective)
-        lines.append(f"{field}: {raw} → {effective} {entry['unit']}")
+        label=' · '+copy['fields'][field] if copy and field in copy['fields'] else ''
+        lines.append(f"{field}: {raw} → {effective} {entry['unit']}"+label)
     return lines

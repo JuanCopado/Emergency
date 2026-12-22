@@ -165,6 +165,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
           {intermediate && <p className="text-sm" data-testid="fast-formula-intermediate">{c.intermediateLabel}: {intermediate}</p>}
           {officialUrl && <p data-testid="fast-score-official" className="text-sm font-semibold">{c.officialNote} <a className="btn-primary" href={officialUrl} target="_blank" rel="noreferrer">{c.officialOpen}</a></p>}
           <ClinicalValue value={result.result} sourceLanguage="es" />
+          <NumericProvenance entries={result.numeric_provenance}/>
           {(typeof total === 'number' || formulaValue !== null) && catalog && (
             <button type="button" className="btn-ghost min-h-[44px]" data-testid="fast-score-carry" aria-pressed={carried}
               onClick={() => {
@@ -182,7 +183,6 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
           <p className="text-sm">{result.clinical_status}</p>
         </section>
       )}
-      <NumericProvenance entries={result?.numeric_provenance}/>
   </section>
   );
 }
