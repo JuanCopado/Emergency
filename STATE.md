@@ -5,7 +5,7 @@ Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-inter
 
 ## IMP-12 · canon por lotes
 - **En el tronco:** 2A, 2B, 2C, 2D, 2E (#296), 2F (#290, #297), 2H (#291), 2K (#294), 2L oxigenoterapia (#295), 2N (#292), 2O compresión medular y cola de caballo (#298 y segunda tanda), 2P fallo hepático, abstinencia alcohólica y alteración de conciencia, primera tanda (#303).
-- **2I, 2J:** canon escrito; integración en la sesión paralela (reparto #209/7935484775).
+- **2I vasoactivos y antihipertensivos IV, 2J arritmias, parada y dispositivos:** canon en borrador sobre el tronco `22645928`; pendiente de auditoría independiente en imagen (ChatGPT fue lector de 2I: no puede auditarlo).
 - **2P, segunda tanda:** filas de un solo lector, sin incorporar.
 - **2G síndrome aórtico agudo y aneurisma aórtico abdominal:** canon incorporado con esta entrega, tras auditoría y relectura del delta. **2Q sodio, calcio y magnesio, 2R ácido-base:** primera tanda incorporada con esta entrega, tras auditoría y segunda lectura; las filas restantes (2Q v4/v5, 2R v3) ya tienen dos lectores. **2M:** canon de la primera tanda escrito, pendiente de auditoría. **DAS 2025:** por conciliar. **2S–2W:** dictamen de fuentes hecho y alcance aprobado (#209/7958962952); faltan PDF. **3A–4F:** sin empezar.
 
