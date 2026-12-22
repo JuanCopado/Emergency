@@ -58,7 +58,7 @@ describe('a change of weight is not the weight', () => {
   it('two current weights still conflict', () => {
     expect(history('Peso 72 kg. Peso 80 kg. Ha perdido 5 kg.')).toMatchObject({ status: 'conflicted', calcAllowed: false });
   });
-  it.each(['peso 72 kg', 'perdida de conocimiento, 72 kg', 'paciente de 72 kg que ha perdido peso', 'sin perdida de peso, 72 kg'])('finds no change at the figure of «%s»', text => {
+  it.each(['diarrea desde hace 3 dias, 72 kg', 'nino 72 kg hace 3 dias fiebre', 'infarto anterior, peso 72 kg', 'bomba de noradrenalina, paciente de 72 kg', 'peso 72 kg', 'perdida de conocimiento, 72 kg', 'paciente de 72 kg que ha perdido peso', 'sin perdida de peso, 72 kg'])('finds no change at the figure of «%s»', text => {
     const at = text.indexOf('72');
     expect(weightChange(text, at, at + 5)).toBeNull();
   });

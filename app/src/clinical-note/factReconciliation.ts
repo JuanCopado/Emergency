@@ -105,7 +105,7 @@ const HISTORICAL_VALUE = /\b(?:hace|ha) (?:\d+|un|una|uno|unos|unas|dos|tres|var
 /** A value explicitly written as the current one. */
 const CURRENT_VALUE = /\b(?:actual(?:es|mente)?|ahora|hoy|current(?:ly)?|now|today|atual(?:mente)?|agora|hoje)\b/;
 const DATED_FIELDS: ReadonlySet<ReconField> = new Set<ReconField>(['creatinine', 'crcl', 'glucose']);
-const NOT_CURRENT_WEIGHT = /\b(?:previ[oa]|anterior|habitual|basal|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo|hace \d|ha \d|havia)\b/;
+const NOT_CURRENT_WEIGHT = /\b(?:previ[oa]|anterior|habitual|basal|ontem|ayer|estimad[oa]|peso seco|ideal|ajustad[oa]|objetivo|hace \d|ha \d|havia|(?:estimated|previous|prior|usual|dry|ideal|adjusted|target|birth|discharge) (?:body )?weight|weight at birth|al nacer|ao nascer|peso (?:al|na|a la|ao) alta|estimated(?=\s*\)))\b/;
 /** Fields whose unit may be written once after several values («28 vs 45 mL/min», «78 ou 80 kg», «0,9-1,6 mg/dL»). */
 const SHARED_UNIT: ReadonlySet<ReconField> = new Set<ReconField>(['weight', 'crcl', 'glucose', 'creatinine']);
 /** A bare value right before a value with unit, joined by a comparison, alternative, range word or slash (folded text): «78/80 kg», «110/310 mg/dL». Blood pressure is not a shared-unit field, so «120/80» never reaches this rule. */

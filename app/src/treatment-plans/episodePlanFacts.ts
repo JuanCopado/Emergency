@@ -4,6 +4,7 @@ import {AMBIGUOUS_DECIMAL,clinicalNumber,numericText,numericTransport,type Clini
 import {separateMeasurementsInPlace} from '../lib/closedMeasurements';
 import {parseDecimal} from '../lib/format';
 import {weightChangeAt} from '../lib/weightChange';
+import {isPatientWeight} from './patientWeight';
 import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
 import {findDate, findDateTime, findDemographics, hasMultipleDates, integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState, type Item} from '../clinical-note/integration/engine';
@@ -11,7 +12,7 @@ import type {ClinicalNotePayload} from '../clinical-note/types';
 import {reviewNoteMedication} from '../clinical-note/medicationReview';
 import {isStrictGeneralAllergyNegation} from '../clinical-note/allergyStatus';
 import {resolveFast} from '../lib/fastResolver';
-import {reconcile, textBefore, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
+import {reconcile, textBefore, type ReconField, type ReconFieldState, type ReconObservation, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
 
 type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'onsetMinutes'|'nihss'|'careSetting'|'allergy'|'recentAnticoagulant'|'egfr';
 type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null;
@@ -452,6 +453,14 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     if(manualBaselineLabel.test(vital.time_label??''))continue;
     if(vital.bp)reconSources.unshift({id:'vital-'+index,text:vital.bp.replace(/\s*(?:mmHg)?\s*$/iu,'').replace(/\s/g,''),docId:'episode',order:0,field:'bp'});
   }
+  // The whole sentence, also when the note split it: «Peso estimado, TA 118/76, 67 kg» is not a current weight.
+  const ownWeight=(item:Item,observation:ReconObservation)=>{
+    const whole=item.edited||item.manual?undefined:written.find(doc=>doc.id===item.docId)?.text;
+    const text=whole??item.text,at=observation.offset-(whole===undefined?item.start:0);
+    const figure=text.slice(at).search(/\d/u);
+    const unit=/kg|kilos?|quilos?/iu.exec(text.slice(at));
+    return figure>=0&&unit!==null&&isPatientWeight(text,at+figure,at+unit.index+unit[0].length);
+  };
   const reconciliation:EpisodePlanFacts['reconciliation']={};
   const numericEntries:Record<string,ClinicalDecimal>={};
   const needsReview:ReconField[]=[];
@@ -468,7 +477,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     const currentWeightSources=state.observations.every(observation=>{
       if(observation.sourceId==='form-weight')return true;
       const item=current.find(item=>item.key===observation.sourceId);
-      return item&&item.section!=='pmh_family'&&eligibleText(item.text)&&!basalWord.test(item.text);
+      return item&&item.section!=='pmh_family'&&eligibleText(item.text)&&!basalWord.test(item.text)&&ownWeight(item,observation);
     });
     if(state.field==='weight'&&state.status==='single'&&state.calcAllowed&&state.value&&values.weight===undefined&&currentWeightSources&&!blocking&&!conflicts.includes('weight')&&!ambiguousBaseline.has('weight')){
       values.weight=state.value;

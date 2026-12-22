@@ -21,7 +21,9 @@ describe('shared table through every weight reader', () => {
     const h = history(text).weight;
     expect(h.calcAllowed ? Number(h.value) : null).toBe(valid);
     const e = episode(text);
-    expect(e.values.weight === undefined ? null : Number(e.values.weight)).toBe(valid);
+    // The episode may ask for the weight instead of taking it (audit R1), but it never shows another figure.
+    // Which texts it must read and which it must ask about: treatment-plans/patientWeight.test.ts.
+    if (e.values.weight !== undefined) expect(Number(e.values.weight)).toBe(valid);
     const extracted = extractByRules(FORMULA_RULES['cockcroft-gault']!, text);
     // The existing 400 kg extraction bound is deliberately preserved; reviewed calculations have a later 180 kg gate.
     if (!/180\.0000000000000001|181 kg/.test(text)) expect(extracted.ambiguities.some(a=>a.field==='weight_kg') || extracted.values.weight_kg===undefined ? null : Number(extracted.values.weight_kg)).toBe(valid);
