@@ -146,25 +146,6 @@
       ]
     },
     {
-      "source_id": "src-0b3aad2b",
-      "title": "American College of Gastroenterology guideline on acute pancreatitis",
-      "organization": "ACG",
-      "source_type": "guideline",
-      "url": "https://journals.lww.com/ajg/fulltext/2024/03000/american_college_of_gastroenterology_guidelines_.14.aspx",
-      "persistent_id": null,
-      "version": "ACG 2024",
-      "publication_date": null,
-      "last_verified": "2026-09-27",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "pancreatitis"
-      ]
-    },
-    {
       "source_id": "src-0c79c241",
       "title": "ERC/RCUK special circumstances in resuscitation; Wilderness Medical Society heat illness guideline",
       "organization": "ERC",
@@ -2832,6 +2813,25 @@
       "compound_identity": false,
       "modules": [
         "final-human-review-gate"
+      ]
+    },
+    {
+      "source_id": "src-d5e3e521",
+      "title": "IAP/APA/EPC/IPC/JPS acute pancreatitis guideline 2025; ACG 2024; iLATAM-AP 2026",
+      "organization": "IAP/APA/EPC/IPC/JPS",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1016/j.pan.2025.04.020",
+      "persistent_id": "doi:10.1016/j.pan.2025.04.020",
+      "version": "IAP/APA/EPC/IPC/JPS 2025; ACG 2024; iLATAM-AP 2026",
+      "publication_date": null,
+      "last_verified": "2026-12-22",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "pancreatitis"
       ]
     },
     {
@@ -5956,7 +5956,7 @@
     ],
     "pancreatitis": [
       {
-        "source_id": "src-0b3aad2b",
+        "source_id": "src-d5e3e521",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }

@@ -1,14 +1,14 @@
 # Cotejo de `pancreatitis` · 22/12/2026
 
 ID: PANCREATITIS-COTEJO-20261222 v1 · Módulo: `clinical/modules/trauma-surgical.md`, sección `pancreatitis` · Base: `be19dd0d`
-Estado: candidato, **decisión del propietario pendiente**. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+Estado: **aceptado por el propietario el 22/12/2026** y aplicado como referencia de adulto. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 ## Resultado
 
 - Ninguna de las cinco líneas existentes contradice la fuente registrada (ACG 2024).
 - Existe una guía internacional posterior y más amplia: IAP/APA/EPC/IPC/JPS 2025. Según `references/update-policy.md`, el módulo no puede renovarse en verde sin conciliarla.
 - Faltan dos excepciones de seguridad: hipercalcemia (no usar Ringer lactato) e hipertrigliceridemia (ayuno 48 h).
-- `last_checked` sigue en 2026-09-27 y el estado no se ha modificado. La auditoría dará error desde el 27/12/2026 si no hay decisión.
+- Tras la aceptación, `last_checked` pasa de 2026-09-27 a 2026-12-22, fecha en que se leyeron las fuentes; el estado sigue en verde. Con la ventana de 90 días, próxima revisión: 22/03/2027.
 
 ## Fuentes leídas
 
@@ -21,7 +21,7 @@ Estado: candidato, **decisión del propietario pendiente**. CLINICALLY_PENDING �
 Referencias bibliográficas obtenidas de PubMed. La [guía europea de dolor en pancreatitis aguda 2026](https://doi.org/10.1002/ueg2.70230) solo se ha leído en resumen y no sustenta ninguna línea.
 El corrigendum enlazado en la página de la ACG lleva fecha de febrero de 2014; **inferencia**: corresponde a la guía de 2013. No se halló corrección de las tres guías; búsqueda no exhaustiva.
 
-## Cambio propuesto
+## Cambio aplicado
 
 Diez líneas añadidas (PA-01 a PA-10), con localizador y grado de cada fuente. No se modifica ninguna línea previa.
 
@@ -61,3 +61,10 @@ Diez líneas añadidas (PA-01 a PA-10), con localizador y grado de cada fuente. 
 
 - **SÍ:** se retira el rótulo de candidato y se renueva el registro en esta misma PR.
 - **NO:** no se añaden las líneas y el módulo pasa a amarillo antes del 27/12/2026.
+
+## Decisión del propietario
+
+Fecha: 22/12/2026. Respuesta literal: «SÍ a PA-01 a PA-10».
+
+- Alcance: la pregunta anterior completa, es decir, las diez líneas como referencia de adulto, las fuentes y la fecha.
+- No autoriza la liberación clínica, dosis no incluidas, el perfil `v3`, uso pediátrico ni la fusión de la PR.

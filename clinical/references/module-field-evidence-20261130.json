@@ -1748,7 +1748,7 @@
   },
   {
    "module_id": "pancreatitis",
-   "registry_primary_source": "American College of Gastroenterology guideline on acute pancreatitis",
+   "registry_primary_source": "IAP/APA/EPC/IPC/JPS acute pancreatitis guideline 2025; ACG 2024; iLATAM-AP 2026",
    "registry_status": "green",
    "bullets": 15,
    "dose_statements": 8,
