@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 46,
+  "reachable_by_fast": 50,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -66,9 +66,13 @@
    "candidate_profile_ids": [],
    "calculators_named": {
     "scales": [],
-    "formulas": []
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -88,7 +92,9 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "sofa"
+    ],
     "formulas": [
      "anion-gap",
      "delta-ratio",
@@ -97,6 +103,7 @@
     ]
    },
    "reachable_by_fast": [
+    "sofa",
     "anion-gap",
     "delta-ratio",
     "do2",
@@ -151,12 +158,22 @@
     "tx-hypertensive-emergency-and-aortic-dissection-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "angiotensin-ii",
+    "morphine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -780,10 +797,14 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -3231,10 +3252,14 @@
     "tx-severe-symptomatic-hyponatremia-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "glasgow-coma"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "glasgow-coma"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
