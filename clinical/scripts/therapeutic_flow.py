@@ -12,7 +12,7 @@ import re
 import unicodedata
 
 from infusion_calculator import fixed_dose_ml_h
-from pediatric_numbers import positive,nonnegative,patient_weight
+from pediatric_numbers import positive,nonnegative,patient_weight,MIN_PATIENT_WEIGHT_KG,MAX_PATIENT_WEIGHT_KG
 from therapeutic_flow_profiles import compile_profile, registry_revision,REGISTRY,coverage_status
 from acute_medication_contracts import regimens
 from therapeutic_source_events import read_events, review_revision
@@ -49,7 +49,11 @@ def _number_entity(text, pattern, unit=None):
             entry = unambiguous_entry(match[1], unit)
             if entry is None:
                 raise ValueError("weight requires explicit numeric reconciliation; supported range 1–180 kg")
-            values.add(structured_number(entry, unit=unit))
+            try:
+                value = structured_number(entry, unit=unit, minimum=MIN_PATIENT_WEIGHT_KG, maximum=MAX_PATIENT_WEIGHT_KG)
+            except ValueError:
+                raise ValueError("weight_kg must be between 1 and 180 kg inclusive") from None
+            values.add(value)
     return (next(iter(values)) if len(values) == 1 else None), len(values) > 1
 
 
@@ -59,7 +63,7 @@ def recognize(query):
         raise ValueError("query must be a bounded string")
     text = _normal(query)
     age_years, age_conflict = _number_entity(text, r"\b(\d{1,3}(?:[.,]\d+)?)\s*(?:anos|years?|yrs?|岁)\b")
-    weight_kg, weight_conflict = _number_entity(text, r"(?<![\w.,+-])([+-]?[0-9]+(?:[.,][0-9]+)?)\s*kg\b", unit="kg")
+    weight_kg, weight_conflict = _number_entity(text, r"(?<![\w.,+\-\u2212\u2010-\u2015])([+\-\u2212]?[0-9]+(?:[.,][0-9]+)?(?:\s*[-\u2010-\u2015\u2212]\s*[+\-\u2212]?[0-9]+(?:[.,][0-9]+)?)?)\s*kg\b", unit="kg")
     if age_years is not None and not 0 <= age_years <= 130:
         raise ValueError("age outside supported range")
     if weight_kg is not None:

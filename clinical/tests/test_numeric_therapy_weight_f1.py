@@ -85,6 +85,22 @@ class NoteWeightF1(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'reconciliation'):
             recognize('SYNTHETIC weight 1.250 kg')
 
+    def test_exact_query_boundaries_are_checked_before_float_rounding(self):
+        for raw in ['180.0000000000000001', '0.99999999999999999']:
+            with self.subTest(raw=raw):
+                status, result = self.post(body(None, 'SYNTHETIC weight '+raw+' kg'))
+                self.assertEqual(status, 422, {'status': status, 'blocked': result.get('blocked'),
+                                              'weight': (result.get('plan') or {}).get('context', {}).get('weight_kg')})
+                self.assertIsNone(result.get('plan'))
+
+    def test_unicode_minus_and_weight_interval_never_become_a_positive_suffix(self):
+        for raw in ['−70', '70–80']:
+            with self.subTest(raw=raw):
+                status, result = self.post(body(None, 'SYNTHETIC weight '+raw+' kg'))
+                self.assertEqual(status, 422, {'status': status, 'blocked': result.get('blocked'),
+                                              'weight': (result.get('plan') or {}).get('context', {}).get('weight_kg')})
+                self.assertIsNone(result.get('plan'))
+
 
 if __name__ == '__main__':
     unittest.main()
