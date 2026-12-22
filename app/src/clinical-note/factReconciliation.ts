@@ -3,6 +3,7 @@ import {ageFromMonths} from '../treatment-plans/convertedAge';
 import {clinicalNumber,compareDecimals,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
 import { separateMeasurementsInPlace } from '../lib/closedMeasurements';
 import { isDetachedRemainder, parseDecimal, parseMatchedDecimal } from '../lib/format';
+import { weightChange } from '../lib/weightChange';
 /**
  * HC-PLAN-01 (issue #208/#207): reconciliation of critical facts written in free text before any dependent calculation.
  *
@@ -42,6 +43,8 @@ export type ReconObservation = {
   numericInvalid?: true;
   /** The figure beside the unit is only the tail of a longer or signed number («72 , 5 kg»): `value` and `written` keep it whole. */
   numericDetached?: true;
+  /** The figure may be a change of weight or the weight itself: used only after an explicit choice. */
+  weightUnclear?: true;
   originalValue?:string;
   numericResolution?:NumericChoices;
   quantities?:ClinicalDecimal[];
@@ -213,6 +216,10 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       const groupHistorical = chain.length > 1 && DATED_FIELDS.has(pattern.field) && !!first && !!last && !(correction && correctionAt(first.index ?? 0))
         && (historicalAt(first) || historicalAt(last)) && !chain.some(match => clauseAt(match, CURRENT_VALUE));
       if (groupHistorical) continue;
+      // «Ha perdido 5 kg» says nothing about the weight; «ha bajado de 77 a 72 kg» may, so it needs an explicit choice.
+      const change = pattern.field === 'weight' && first && last
+        ? weightChange(fold(source.before ?? '') + folded, lead.length + (first.index ?? 0), lead.length + (found.index ?? 0) + found[0].length) : null;
+      if (change === 'change') continue;
       for (const match of chain) {
       const at = match.index ?? 0;
       if (!groupNamed && !named(at)) continue;
@@ -248,6 +255,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
         ...(quantity&&(pattern.field!=='bp'||second)?{quantities:second?[quantity,second]:[quantity]}:{}),
         ...(malformedSign||outsideWeight||numeric===null||pattern.field==='bp'&&(parseMatchedDecimal(folded,match,2)===null||!Number.isInteger(parseDecimal(match[1]??''))||!Number.isInteger(parseDecimal(match[2]??'')))?{numericInvalid:true as const}:{}),
         ...(head?{numericDetached:true as const}:{}),
+        ...(change?{weightUnclear:true as const}:{}),
         written: match === found ? literal : `${literal} ${sharedUnit}`.trim() });
       }
     }
@@ -304,7 +312,7 @@ function stateOf(field: ReconField, observations: ReconObservation[], receipts: 
     return { ...empty, superseded, status: confirmed ? 'reconciled' : 'correction_pending_review', value: confirmed ? candidate : null, candidate, options, calcAllowed: confirmed, needsReview: !confirmed };
   }
   const options = [...new Set(observations.map(entry => entry.value))];
-  if (options.length > 1) {
+  if (options.length > 1 || observations.some(entry => entry.weightUnclear)) {
     const chosen = receipt && options.includes(receipt.value) ? receipt.value : null;
     return { ...empty, status: chosen ? 'reconciled' : 'conflicted', value: chosen, candidate: chosen, options, calcAllowed: Boolean(chosen), needsReview: !chosen };
   }

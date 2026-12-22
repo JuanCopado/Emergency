@@ -1,5 +1,6 @@
 import {canonicalDecimal,compareDecimals,AMBIGUOUS_DECIMAL} from './clinicalNumber';
 import { separateMeasurements } from './closedMeasurements';
+import { weightChange } from './weightChange';
 import {isDetachedRemainder,parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from './format';
 // Table-driven reading of values written in natural language, for admitted scores and the formulas already connected to TESTS.
 // A rule only extracts what is written, with the unit written beside it. A missing value is asked for, never assumed;
@@ -12,7 +13,7 @@ const L = (...words: string[]) => `(?<![\\p{L}\\p{N}])(?:${words.join('|')})(?![
 const H = (...words: string[]) => `(?:${words.join('|')})`;
 const any = (...parts: string[]) => parts.join('|');
 
-export type NumberRule = { kind: 'number'; key: string; labels: string; units: string[]; bare: boolean; min?: number; max?: number; integer?: boolean; pattern?: string; before?: boolean };
+export type NumberRule = { kind: 'number'; key: string; labels: string; units: string[]; bare: boolean; min?: number; max?: number; integer?: boolean; pattern?: string; before?: boolean; weight?: boolean };
 export type FlagRule = { kind: 'flag'; key: string; terms: string; no?: string };
 export type RomanRule = { kind: 'roman'; key: string; pattern: string; max: number };
 export type BpRule = { kind: 'bp'; key: string; diaKey?: string };
@@ -34,10 +35,14 @@ function numberRule(rule: NumberRule, input: string, out: Extraction) {
     : `(?:${rule.labels})${JOIN}${NUMBER}(?:\\s*(%|[^\\s,;()0-9][^\\s,;()]{0,15}(?:\\s+(?:feu|ddu))?))?`);
   const values = new Map<string,string>();
   let problem: Ambiguity['reason'] | null = null;
-  for (const match of live(text, pattern)) {
+  // «ha perdido 5 kg» is a change of weight, not a weight.
+  const meaning = (match: RegExpMatchArray) => rule.weight ? weightChange(text, match.index ?? 0, (match.index ?? 0) + match[0].length) : null;
+  const matches = live(text, pattern).filter(match => meaning(match) !== 'change');
+  for (const match of matches) {
+    if (meaning(match) === 'unclear') { out.ambiguities.push({ field: rule.key, reason: 'conflict' }); return; }
     // A leading-number pattern ("72 kg") must not accept the tail of a longer written number.
     const value = match[0].startsWith(match[1]??'\0')&&isDetachedRemainder(text,match.index??0)?null:parseMatchedDecimal(text,match);
-    if(value===null){if(live(text,pattern).length===1&&AMBIGUOUS_DECIMAL.test(match[1]??''))out.values[rule.key]=match[1]!;out.ambiguities.push({field:rule.key,reason:'conflict'});return;}
+    if(value===null){if(matches.length===1&&AMBIGUOUS_DECIMAL.test(match[1]??''))out.values[rule.key]=match[1]!;out.ambiguities.push({field:rule.key,reason:'conflict'});return;}
     if (rule.pattern === undefined && !rule.before) {
       const token = unitKey(match[2] ?? '');
       if (token && rule.units.includes(token)) { /* the contract unit as written */ }
@@ -254,7 +259,7 @@ const ELECTROLYTES = (): Rule[] => [
 const ALBUMIN = num1('albumin', any(L('albumina', 'albumin', 'alb'), H('白蛋白')), ['g/dl']);
 const GLUCOSE = num1('glucose', any(L('glucosa', 'glucemia', 'glicemia', 'glicose', 'glucose'), H('血糖')), ['mg/dl']);
 const SCR = num1('Scr', any(L('creatinina', 'creatinine', 'cr', 'scr'), H('肌酐')), ['mg/dl']);
-const WEIGHT: NumberRule = { kind: 'number', key: 'weight_kg', labels: '', units: [], bare: false, min: 1, max: 400, pattern: String.raw`(?<![\p{L}\p{N}])(?<![\p{N}][.,])(${NUMERIC_TOKEN_PATTERN})\s*(?:kg(?![\p{L}\p{N}])(?!\s*(?:/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)` };
+const WEIGHT: NumberRule = { kind: 'number', weight: true, key: 'weight_kg', labels: '', units: [], bare: false, min: 1, max: 400, pattern: String.raw`(?<![\p{L}\p{N}])(?<![\p{N}][.,])(${NUMERIC_TOKEN_PATTERN})\s*(?:kg(?![\p{L}\p{N}])(?!\s*(?:/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)` };
 const SEX: ChoiceRule = { kind: 'choice', key: 'sex', options: [
   ['female', any(L('mujer', 'femenina', 'female', 'woman', 'feminino', 'mulher'), H('女性', '女'))],
   ['male', any(L('varon', 'hombre', 'masculino', 'male', 'man', 'homem'), H('男性', '男'))]] };

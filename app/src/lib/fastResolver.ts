@@ -1,6 +1,7 @@
 import {canonicalDecimal,compareDecimals,numericTransport,type ClinicalDecimal} from './clinicalNumber';
 import { isDetachedRemainder, parseMatchedDecimal } from './format';
 import { endFiguresAtLineBreaks, separateMeasurements } from './closedMeasurements';
+import { weightChange } from './weightChange';
 // Single FAST resolver (text now, voice later feeds the same function).
 // It only routes: it detects the intent and the entities the physician wrote, lists what is missing and
 // offers destinations. It never computes a dose, never picks a product or a concentration, and never
@@ -66,12 +67,16 @@ function quantity(text: string, match: RegExpMatchArray): number | null {
   return /[.,+-]$/.test(text.slice(0, start)) || isDetachedRemainder(text, start) ? null : parseMatchedDecimal(text, match);
 }
 
-function singleNumber(text: string, pattern: RegExp): { value: number | null; conflict: boolean; negated: boolean; raw?:string } {
-  const all = [...text.matchAll(new RegExp(pattern.source, 'gu'))];
+type Meaning = 'change' | 'unclear' | null;
+/** `meaning` tells a change of weight («ha perdido 5 kg») from a weight: the first is not a mention, an unclear one is refused. */
+function singleNumber(text: string, pattern: RegExp, meaning: (text: string, start: number, end: number) => Meaning = () => null): { value: number | null; conflict: boolean; negated: boolean; raw?:string } {
+  const of = (m: RegExpMatchArray) => meaning(text, m.index ?? 0, (m.index ?? 0) + m[0].length);
+  const all = [...text.matchAll(new RegExp(pattern.source, 'gu'))].filter(m => of(m) !== 'change');
   const live = all.filter(m => !negatedAt(text, m.index ?? 0));
+  const read = (m: RegExpMatchArray) => of(m) === 'unclear' ? null : quantity(text,m);
   // Distinct written decimals must not collapse into the same floating-point value.
-  const values = new Set(live.filter(m => quantity(text,m)!==null).map(m => canonicalDecimal(m[1]!)!));
-  const invalid = live.some(m=>quantity(text,m)===null);
+  const values = new Set(live.filter(m => read(m) !== null).map(m => canonicalDecimal(m[1]!)!));
+  const invalid = live.some(m => read(m) === null);
   return {raw:values.size===1&&!invalid?live[0]?.[1]:undefined, value: values.size === 1 && !invalid ? Number([...values][0]) : null, conflict: values.size > 1 || invalid, negated: all.length > live.length };
 }
 
@@ -144,7 +149,7 @@ export function resolveFast(input: string): FastResolution {
 
   const negated: string[] = [];
   const numbers = separateMeasurements(text);
-  const weight = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,3}(?:[.,]\d+)?)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])(?!\s*(?:\/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)/u);
+  const weight = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,3}(?:[.,]\d+)?)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])(?!\s*(?:\/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)/u, weightChange);
   const age = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,3}(?:[.,]\d+)?)(?:[\s-]*(?:anos|years?|yrs?|岁)|\s*y\/o(?![\p{L}\p{N}])|\s*yo(?![\p{L}\p{N}])|a(?![\p{L}\p{N}]))/u);
   const ageMonthsRead = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,4}(?:[.,]\d+)?)[\s-]*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
   const ageMonthsValue = ageMonthsRead.value !== null && ageMonthsRead.value >= 0 && ageMonthsRead.value <= 1560 && !ageMonthsRead.conflict ? ageMonthsRead.value : null;

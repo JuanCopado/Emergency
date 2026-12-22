@@ -1,4 +1,5 @@
 import {parseDecimal,NUMERIC_TOKEN_PATTERN} from '../../lib/format';
+import { weightChange } from '../../lib/weightChange';
 /**
  * Local, deterministic, EXTRACTIVE integration of clinical documents into one traceable note.
  *
@@ -363,6 +364,9 @@ function parseVitals(folded: string, ctx: Ctx): Fact[] {
   for (const pattern of VITAL_PATTERNS) {
     for (const match of folded.matchAll(pattern.re)) {
       if (pattern.key === 'weight') {
+        // «Pérdida de peso: 5 kg» is a change of weight, not a weight.
+        const end = match.index! + match[0].length;
+        if (weightChange(folded, folded.lastIndexOf(match[2] ?? '', end), end)) continue;
         facts.push({ kind: 'vital', key: 'weight', name: pattern.name, value: match[2] ?? '', unit: 'kg', numeric: toNumber(match[2] ?? ''),
           date: match[1] ? toIso(match[1]) : ctx.date, time: match[1] ? null : ctx.time, unitImplied: null, ...base });
         continue;

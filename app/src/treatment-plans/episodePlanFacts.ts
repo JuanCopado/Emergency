@@ -3,6 +3,7 @@ import type {PlanContextValue} from './planNumeric';
 import {AMBIGUOUS_DECIMAL,clinicalNumber,numericText,numericTransport,type ClinicalDecimal} from '../lib/clinicalNumber';
 import {separateMeasurementsInPlace} from '../lib/closedMeasurements';
 import {parseDecimal} from '../lib/format';
+import {weightChange} from '../lib/weightChange';
 import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
 import {findDate, findDateTime, findDemographics, hasMultipleDates, integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState, type Item} from '../clinical-note/integration/engine';
@@ -116,6 +117,10 @@ function qualifiedMeasures(text:string):Partial<Record<QualifiedField,QualifiedR
   let invalidWeight=false;
   if(weightLabel.test(text)&&!/\b(?:hace|havia|ha)\s+\d/iu.test(text))
     for(const m of numbers.matchAll(/(?<![\p{L}\d.,+-])(\d{1,3}(?:[.,]\d+)?)\s*kg(?![\p{L}/])(?!\s*(?:[/.*\u00b7]\s*)?m\s?\^?\s?[-\u2212]?\s?[2\u00b2])/giu)){
+      // «Peso 72 kg, ha perdido 5 kg»: the 5 is a change of weight. An unclear figure needs review.
+      const change=weightChange(numbers,m.index!,m.index!+m[0].length);
+      if(change==='change')continue;
+      if(change){invalidWeight=true;continue;}
       const weight=reconcile([{id:'qualified-weight',docId:'episode',order:1,text:m[0],before:numbers.slice(0,m.index!)}]).weight;
       if(weight.calcAllowed&&weight.value!==null)found.push({field:'weight',value:weight.value,at:m.index!});else invalidWeight=true;
     }

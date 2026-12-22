@@ -1,0 +1,55 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { WEIGHT_CHANGE_PATTERNS, weightChange } from './weightChange';
+import { extractByRules, FORMULA_RULES } from './fastFieldRules';
+import { emptyState, integrate, makeDoc, upsertDoc } from '../clinical-note/integration/engine';
+import { buildClinicalHistory } from '../clinical-note/history/clinicalHistory';
+import { episodePlanFacts } from '../treatment-plans/episodePlanFacts';
+
+// The cases shared with the server, FAST and the reconciliation live in narrative-measurement-cases.json.
+const LOSSES = ['Pérdida de 5 kg en 2 meses.', 'Ha perdido 5 kg.', 'Pérdida de peso de 5 kg.', 'Pérdida de peso: 5 kg.', 'Perda de peso de 5 kg.', 'Weight loss: 5 kg.', '5 kg menos que hace un mes.', 'Ha ganado 5 kg.'];
+const UNCLEAR = ['Pérdida de peso, 5 kg en 2 meses.', 'Ha bajado de 77 a 72 kg.', 'Ha perdido peso, 72 kg.'];
+const state = (text: string) => upsertDoc(emptyState(), makeDoc({ id: 'b1', name: 'a', kind: 'paste', text }));
+const history = (text: string) => buildClinicalHistory(state(text)).reconciliation.weight;
+const plan = (text: string) => episodePlanFacts({ episodeId: 's', sourceRevision: 1, workspaceText: text, integration: emptyState(), age: '', ageUnit: 'years', therapyWeight: '', allergies: '', meds: '' });
+
+describe('a change of weight is not the weight', () => {
+  it('keeps the same patterns as the server', () => {
+    const server = readFileSync('../clinical/scripts/therapeutic_flow.py', 'utf8');
+    const block = server.slice(server.indexOf('_WEIGHT_CHANGE_PATTERNS = {'), server.indexOf('_WEIGHT_CHANGE = {'));
+    expect(Object.fromEntries([...block.matchAll(/^ {4}"([A-Z_]+)": r"(.*)",$/gm)].map(m => [m[1], m[2]]))).toEqual(WEIGHT_CHANGE_PATTERNS);
+  });
+  it.each(LOSSES)('no reader takes a weight from «%s»', text => {
+    expect(history(text)).toMatchObject({ status: 'absent', value: null, calcAllowed: false });
+    expect(plan(text).values.weight).toBeUndefined();
+    expect(JSON.stringify(integrate(state(text)))).not.toContain('"key":"weight"');
+    for (const tool of ['cockcroft-gault', 'bmi', 'bsa-mosteller']) expect(extractByRules(FORMULA_RULES[tool]!, text).values.weight_kg).toBeUndefined();
+  });
+  it.each(UNCLEAR)('leaves «%s» for review, without calculation', text => {
+    expect(history(text)).toMatchObject({ status: 'conflicted', value: null, calcAllowed: false, needsReview: true });
+    expect(plan(text).values.weight).toBeUndefined();
+    expect(extractByRules(FORMULA_RULES['cockcroft-gault']!, text)).toMatchObject({ values: {}, ambiguities: [{ field: 'weight_kg', reason: 'conflict' }] });
+  });
+  it.each([
+    ['Ha bajado de 77 a 72 kg.', ['77', '72'], '72'],
+    ['Ha perdido peso, 72 kg.', ['72'], '72'],
+    ['Peso 72 kg. Pérdida de peso, 5 kg en 2 meses.', ['72', '5'], '72'],
+  ])('offers the written figures of «%s» and uses one only after it is chosen', (text, options, value) => {
+    const open = history(text);
+    expect(open).toMatchObject({ status: 'conflicted', value: null, options, calcAllowed: false });
+    const chosen = buildClinicalHistory(state(text), [{ field: 'weight', value, fingerprint: open.fingerprint }] as never).reconciliation.weight;
+    expect(chosen).toMatchObject({ status: 'reconciled', value, calcAllowed: true });
+  });
+  it.each(['Peso 72 kg, ha perdido 5 kg.', 'Ha perdido 5 kg. Peso 72 kg.', 'Peso 72 kg tras perder 5 kg.', 'Peso 72 kg.\nPérdida de peso de 5 kg.'])('still reads 72 kg in «%s»', text => {
+    expect(history(text)).toMatchObject({ status: 'single', value: '72', calcAllowed: true });
+    expect(plan(text).values.weight).toBe('72');
+    expect(extractByRules(FORMULA_RULES['cockcroft-gault']!, text).values.weight_kg).toBe('72');
+  });
+  it('two current weights still conflict', () => {
+    expect(history('Peso 72 kg. Peso 80 kg. Ha perdido 5 kg.')).toMatchObject({ status: 'conflicted', calcAllowed: false });
+  });
+  it.each(['peso 72 kg', 'perdida de conocimiento, 72 kg', 'paciente de 72 kg que ha perdido peso', 'sin perdida de peso, 72 kg'])('finds no change at the figure of «%s»', text => {
+    const at = text.indexOf('72');
+    expect(weightChange(text, at, at + 5)).toBeNull();
+  });
+});
