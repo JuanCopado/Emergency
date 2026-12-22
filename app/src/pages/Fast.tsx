@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import copy from './fastCopy.locales.json';
 import { FAST_MAX_LENGTH, resolveFast } from '../lib/fastResolver';
+import { pasteLossLines } from '../lib/pasteLossLines';
 import { dictateOnce, localSpeechAvailable, type DictationOutcome } from '../lib/localSpeech';
 import { fastFlowRequest } from '../lib/fastDirect';
 import AcuteMedications from './AcuteMedications';
@@ -145,7 +146,7 @@ export default function Fast() {
       <form onSubmit={onSubmit} className="flex max-w-2xl gap-2" role="search" aria-label={c.title}>
         <label className="flex-1">
           <span className="sr-only">{c.label}</span>
-          <input className="input w-full" value={draft} maxLength={FAST_MAX_LENGTH} placeholder={c.placeholder} onChange={e => setDraft(e.target.value)} data-testid="fast-input" />
+          <input className="input w-full" value={draft} maxLength={FAST_MAX_LENGTH} placeholder={c.placeholder} onChange={e => setDraft(e.target.value)} onPaste={e => pasteLossLines(e, setDraft)} data-testid="fast-input" />
         </label>
         {speechAvailable && (
           <button type="button" className="btn min-h-[44px] px-4" aria-pressed={listening} onClick={() => void dictate()} data-testid="fast-dictate">

@@ -1,7 +1,7 @@
 import {canonicalDecimal,compareDecimals,numericTransport,type ClinicalDecimal} from './clinicalNumber';
 import { isDetachedRemainder, parseMatchedDecimal } from './format';
 import { endFiguresAtLineBreaks, separateMeasurements } from './closedMeasurements';
-import { foldAccents, weightChange } from './weightChange';
+import { endLossLines, foldAccents, weightChange } from './weightChange';
 // Single FAST resolver (text now, voice later feeds the same function).
 // It only routes: it detects the intent and the entities the physician wrote, lists what is missing and
 // offers destinations. It never computes a dose, never picks a product or a concentration, and never
@@ -46,7 +46,7 @@ const PROCEDURES: ProcedureRow[] = procedures;
 
 export function normalizeFast(value: string): string {
   // "Tª" is a temperature; without its ordinal mark it would read as "TA".
-  return foldAccents(value.replace(/(?<![\p{L}\p{N}])[Tt]ª/gu, 'temp ')).replace(/\s+/g, ' ').trim();
+  return endLossLines(foldAccents(value.replace(/(?<![\p{L}\p{N}])[Tt]ª/gu, 'temp '))).replace(/\s+/g, ' ').trim();
 }
 
 const NEGATION = /\b(?:no|sin|sem|nao|not|without|niega|denies|deny)(?:\s+\w+){0,3}\s*$|(?:不|无|没有|未|否认)\p{Script=Han}{0,6}\s*$/u;

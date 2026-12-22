@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { foldAccents, WEIGHT_CHANGE_PATTERNS, weightChange, weightChangeAt } from './weightChange';
+import { endLossLines, foldAccents, keepLossLines, WEIGHT_CHANGE_PATTERNS, weightChange, weightChangeAt } from './weightChange';
 import { extractByRules, FORMULA_RULES } from './fastFieldRules';
 import { emptyState, integrate, makeDoc, upsertDoc } from '../clinical-note/integration/engine';
 import { buildClinicalHistory } from '../clinical-note/history/clinicalHistory';
@@ -61,5 +61,21 @@ describe('a change of weight is not the weight', () => {
   it.each(['diarrea desde hace 3 dias, 72 kg', 'nino 72 kg hace 3 dias fiebre', 'infarto anterior, peso 72 kg', 'bomba de noradrenalina, paciente de 72 kg', 'peso 72 kg', 'perdida de conocimiento, 72 kg', 'paciente de 72 kg que ha perdido peso', 'sin perdida de peso, 72 kg'])('finds no change at the figure of «%s»', text => {
     const at = text.indexOf('72');
     expect(weightChange(text, at, at + 5)).toBeNull();
+  });
+  it.each(['Pérdida de peso\n72 kg', 'Pérdida de peso\r\n72 kg', 'Pérdida de peso\n\n72 kg', 'Pérdida de peso en 2 meses \n- unos 72 kg', 'Pérdida de peso\n• 72 kg', 'Pérdida de peso\n(72 kg)', 'Pérdida de peso\nTotal 72 kg', 'Pérdida de peso, 72 kg'])('a weight under a loss that closes its line is unclear: %j', text => {
+    const at = text.indexOf('72');
+    expect(weightChangeAt(text, at, at + 5)).toBe('unclear');
+  });
+  it.each([['Pérdida de peso 72 kg', 'change'], ['Pérdida de peso:\n72 kg', 'change'], ['Pérdida de peso:\n• 72 kg', 'change'], ['Pérdida de peso\nde 72 kg', 'change'], ['Ha perdido\n72 kg', 'change'], ['La madre con pérdida de peso\n72 kg', 'change'], ['Sin pérdida de peso\n72 kg', null], ['Pérdida de peso\nPeso 72 kg', null]] as const)('%j is %s', (text, expected) => {
+    const at = text.indexOf('72');
+    expect(weightChangeAt(text, at, at + 5)).toBe(expected);
+  });
+  it('only marks the end of a line that has a weight under it', () => {
+    expect(endLossLines('perdida de peso\n72 kg')).toBe('perdida de peso,\n72 kg');
+    for (const text of ['perdida de peso\n72 anos', 'perdida de peso\nastenia', 'perdida de peso 72 kg', 'la madre sin perdida de peso\n64 kg']) expect(endLossLines(text)).toBe(text);
+  });
+  it('keeps the end of the line in text pasted into a one-line box', () => {
+    expect(keepLossLines('Bajó la TA\r\nPérdida de peso \r\n72 kg\r\nFiebre')).toBe('Bajó la TA\nPérdida de peso,\n72 kg\nFiebre');
+    expect(keepLossLines('Fiebre\n72 kg')).toBe('Fiebre\n72 kg');
   });
 });

@@ -1,6 +1,7 @@
 import {ClinicalNumericInput} from '../components/ClinicalNumericInput';
 import {clinicalNumber,numericTransport,type NumericEntry} from '../lib/clinicalNumber';
 import type { FlowAlert, FlowFacts, FlowInfusionPreparation, FlowReconciliation, FlowReconciliationRule, TherapeuticFlow, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticPlan, TherapySelection } from './types';
+import { pasteLossLines } from '../lib/pasteLossLines';
 import { useTherapyCopy } from './therapyCopy';
 import { alertActionContext, alertSeverityText, alertTitle, localizedAlertText, testKindText, testProvenanceText } from './therapyPresentation';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
@@ -312,7 +313,7 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
   return <section aria-labelledby="flow-title" className="space-y-3 rounded-xl border border-border p-3" data-testid="therapy-flow">
     <h3 id="flow-title" className="font-semibold">{c.flowTitle}</h3>
     <form className="flex flex-wrap items-end gap-2" onSubmit={event => { event.preventDefault(); if (props.canRun && !props.busy) props.onRun(); }}>
-      <label className="block min-w-0 flex-1"><span className="label">{c.flowQuery}</span><input className="input" value={props.query} placeholder={c.flowPlaceholder} onChange={event => props.onQuery(event.target.value)}/></label>
+      <label className="block min-w-0 flex-1"><span className="label">{c.flowQuery}</span><input className="input" value={props.query} placeholder={c.flowPlaceholder} onChange={event => props.onQuery(event.target.value)} onPaste={event => pasteLossLines(event, props.onQuery)}/></label>
       <button type="submit" className="btn-primary" disabled={!props.canRun || props.busy}>{props.busy ? c.preparing : c.flowRun}</button>
     </form>
     {props.onCoexisting && <label className="block text-sm"><span className="label">{c.coexistingLabel}</span><textarea className="input min-h-20" value={props.coexisting ?? ''} onChange={event => props.onCoexisting?.(event.target.value)} data-testid="flow-coexisting"/><span className="block text-xs text-muted">{c.coexistingHint}</span></label>}
