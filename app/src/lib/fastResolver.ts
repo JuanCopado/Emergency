@@ -1,6 +1,6 @@
-import {numericTransport,type ClinicalDecimal} from './clinicalNumber';
+import {compareDecimals,numericTransport,type ClinicalDecimal} from './clinicalNumber';
 import { isDetachedRemainder, parseMatchedDecimal } from './format';
-import { separateMeasurements } from './closedMeasurements';
+import { endFiguresAtLineBreaks, separateMeasurements } from './closedMeasurements';
 // Single FAST resolver (text now, voice later feeds the same function).
 // It only routes: it detects the intent and the entities the physician wrote, lists what is missing and
 // offers destinations. It never computes a dose, never picks a product or a concentration, and never
@@ -137,8 +137,7 @@ function procedureMatches(text: string): ProcedureRow[] {
 
 export function resolveFast(input: string): FastResolution {
   const query = input.trim().slice(0, FAST_MAX_LENGTH);
-  // A line break after a figure ends it: "TA 120/80\n72 kg" are two entries.
-  const text = spokenUnits(normalizeFast(query.replace(/(\d)[ \t]*[\r\n]+(?=\s*[-+\u2212\u2010-\u2015.,'\u2019\u2018`\u00b7\u066b\u066c/]?\s*\d)/g, '$1; ')));
+  const text = spokenUnits(normalizeFast(endFiguresAtLineBreaks(query)));
   const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, ageYears: null, ageMonths: null, doseMentioned: false, dose: null, allergyMentions: [], negated: [], ambiguities: [], missing: [], destinations: [] };
   if (!text) return base;
 
@@ -149,7 +148,9 @@ export function resolveFast(input: string): FastResolution {
   const ageMonthsRead = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,4}(?:[.,]\d+)?)[\s-]*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
   const ageMonthsValue = ageMonthsRead.value !== null && ageMonthsRead.value >= 0 && ageMonthsRead.value <= 1560 && !ageMonthsRead.conflict ? ageMonthsRead.value : null;
   const ageValue = age.value !== null && age.value >= 0 && age.value <= 130 ? age.value : null;
-  const weightValue = weight.value !== null && weight.value >= 1 && weight.value <= 180 ? weight.value : null;
+  // The written figure is compared exactly: 180.0000000000000001 kg is out of range, not 180.
+  const aboveRange = weight.raw !== undefined && compareDecimals(weight.raw, '180') > 0;
+  const weightValue = weight.value !== null && weight.value >= 1 && weight.value <= 180 && !aboveRange ? weight.value : null;
   const numericEntries:Record<string,ClinicalDecimal>={};
   for(const [key,raw,unit] of [['weight',weight.raw,'kg'],['age',ageMonthsValue!==null?ageMonthsRead.raw:age.raw,ageMonthsValue!==null?'months':'years']] as const){
     const entry=raw?numericTransport(raw,{unit}):null;if(entry)numericEntries[key]=entry;

@@ -60,6 +60,10 @@ describe('a complete measurement does not swallow the number after it (shared wi
     expect(r.dose).toEqual(expected === 'refused' ? null : { value: expected, unit: 'mcg/min' });
     expect(r.ambiguities.includes('dose')).toBe(expected === 'refused');
   });
+  it('compares the written weight exactly with its limit', () => {
+    expect(resolveFast('180 kg').weightKg).toBe(180);
+    expect(resolveFast('180.0000000000000001 kg').weightKg).toBeNull();
+  });
   it('reads Chinese text without spaces', () => {
     expect(resolveFast('血压120/80，72公斤').weightKg).toBe(72);
   });

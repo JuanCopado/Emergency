@@ -1,4 +1,5 @@
 import { AMBIGUOUS_DECIMAL, clinicalNumber, numericText, structuredDecimal, type ClinicalDecimal, type NumericContract } from '../lib/clinicalNumber';
+import { separateMeasurementsInPlace } from '../lib/closedMeasurements';
 import { parseDecimal } from '../lib/format';
 import type { ReconObservation } from './factReconciliation';
 
@@ -20,8 +21,11 @@ export function numericCells(observation:ReconObservation):NumericCell[] {
   const writtenAt=observation.literal.indexOf(observation.written);
   const at=writtenAt>=0?writtenAt:observation.literal.indexOf(observation.value.split(/[ /]/)[0]??'');
   if(at<0)return [];
-  const before=observation.literal.slice(0,at),after=observation.literal.slice(at+(writtenAt>=0?observation.written.length:observation.value.split(/[ /]/)[0]!.length));
+  const wholeOnly=observation.field==='weight'||observation.field==='age';
+  const before=(wholeOnly?separateMeasurementsInPlace(observation.literal):observation.literal).slice(0,at),after=observation.literal.slice(at+(writtenAt>=0?observation.written.length:observation.value.split(/[ /]/)[0]!.length));
   if((/[+\u2212\uff0b\uff0d-]\s*$/.test(before)&&!/[0-9][-–]\s*$/.test(before))
+      // The tail of «72, 5.125 kg» is not a number to interpret.
+      ||wholeOnly&&/[0-9]\s*[.,'\u2019\u2018`\u00b7]\s*$/.test(before)
       ||/[0-9][ \t\u00a0\u202f]+$/.test(before)||/^(?:[.,/]\s*[0-9]|e[+-]?[0-9])/i.test(after))return [];
   if(observation.field==='bp') {
     const pieces=observation.value.split('/');

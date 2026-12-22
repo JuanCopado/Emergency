@@ -1,4 +1,4 @@
-import {cleanup, fireEvent, screen, within} from '@testing-library/react';
+import {act, cleanup, fireEvent, screen, waitFor, within} from '@testing-library/react';
 import {afterEach, expect, it, vi} from 'vitest';
 import AcuteMedications from '../pages/AcuteMedications';
 import {LANGUAGES} from '../i18n';
@@ -19,7 +19,9 @@ async function mount(code: string) {
   const {container} = await renderAt('/acute-medications', [{path: '/acute-medications', element: <AcuteMedications initialRegimen="f2"/>}], code);
   await screen.findByRole('option', {name: 'SYNTHETIC GROUP'});
   const input = (key: string) => container.querySelector<HTMLInputElement>(`input[data-field="${key}"]`)!;
-  await vi.waitFor(() => expect(input('elapsed_min')).toBeTruthy());
+  await waitFor(() => expect(input('elapsed_min')).toBeTruthy());
+  // The contract effect resets the values once after the fields appear.
+  await act(async () => {});
   const echo = (key: string) => input(key).closest('label')!.querySelector('[aria-live="polite"][aria-atomic="true"]')!.textContent!.trim();
   return {fetcher, input, echo};
 }

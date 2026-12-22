@@ -1,7 +1,8 @@
 import {observationIdentity,resolveNumericObservation,validNumericChoices,unambiguousQuantity,type NumericChoices} from './numericReconciliation';
 import {ageFromMonths} from '../treatment-plans/convertedAge';
 import {clinicalNumber,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
-import {parseDecimal,parseMatchedDecimal} from '../lib/format';
+import { separateMeasurementsInPlace } from '../lib/closedMeasurements';
+import { isDetachedRemainder, parseDecimal, parseMatchedDecimal } from '../lib/format';
 /**
  * HC-PLAN-01 (issue #208/#207): reconciliation of critical facts written in free text before any dependent calculation.
  *
@@ -97,7 +98,8 @@ const SHARED_PREVIOUS = /(?<![\d.,/])(\d{1,4}(?:[.,]\d+)?)(?:\s*(?:-|–|→|->|
 
 type Pattern = { field: ReconField; re: RegExp; context?: RegExp; unit: string | null; value: (match: RegExpMatchArray) => string };
 const PATTERNS: Pattern[] = [
-  { field: 'weight', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:kg|kgs|quilos?|kilos?)\b/g, unit: 'kg', value: m => num(m[1] ?? '') },
+  // «28 kg/m2» and «28 kg m²» are a body-mass index, not a weight.
+  { field: 'weight', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:kg|kgs|quilos?|kilos?)\b(?!\s*[/.*\u00b7]?\s*m\s?[-\u2212^]?\s?[2\u00b2])/g, unit: 'kg', value: m => num(m[1] ?? '') },
   { field: 'age', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/g, context: /\b(?:edad|idade|age|paciente|doente|varon|hombre|mujer|homem|mulher|male|female|anos de edad)\b/, unit: 'years', value: m => num(m[1] ?? '') },
   { field: 'bp', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*\/\s*([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))(?:\s*mm\s*hg)?/g, context: /\b(?:pa|ta|tension|presion|pressao|bp|mm\s*hg)\b/, unit: 'mmHg', value: m => `${m[1]}/${m[2]}` },
   { field: 'glucose', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(mg\s*\/\s*dl|mmol\s*\/\s*l)\b/g, context: /\b(?:glucemia|glicemia|glucosa|glicose|glucose|glu|bmtest|dextro)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '')}` },
@@ -138,8 +140,12 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
   const correctionAt = (at: number) => sentences.some(([a, b]) => at >= a && at < b && CORRECTION.test(folded.slice(a, b)));
   const correction = CORRECTION.test(folded);
   const out: ReconObservation[] = [];
+  const separated = separateMeasurementsInPlace(folded);
   for (const pattern of PATTERNS) {
-    for (const found of folded.matchAll(pattern.re)) {
+    // «TA 120/80, 72 kg»: a complete measurement written before the weight or the age is not part of it. Same offsets as `folded`.
+    const wholeOnly = pattern.field === 'weight' || pattern.field === 'age';
+    const numbers = wholeOnly ? separated : folded;
+    for (const found of numbers.matchAll(pattern.re)) {
       // HC-PR221-CLN-01 (Gemini ADV-06; not the identity ADV-06 of engine.defects): «ClCr 28 vs 45 mL/min», «Peso 78 vs 80 kg», «28-45 mL/min»: every value that shares the unit
       // written after the last one is read too, with that unit, so both reach the reconciliation (conflict) instead of only the last.
       const chain: RegExpMatchArray[] = [found];
@@ -148,7 +154,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
         let end = found.index ?? 0;
         for (let step = 0; step < 4; step += 1) {
           const from = Math.max(0, end - 40);
-          const prev = SHARED_PREVIOUS.exec(folded.slice(from, end));
+          const prev = SHARED_PREVIOUS.exec(numbers.slice(from, end));
           if (!prev) break;
           const start = from + (prev.index ?? 0);
           const bare = Object.assign([prev[1] ?? '', prev[1] ?? '', found[2] ?? ''], { index: start }) as unknown as RegExpMatchArray;
@@ -185,7 +191,9 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       if (!groupNamed && !named(at)) continue;
       const before = folded.slice(Math.max(0, at - 24), at);
       const malformedSign=/[+\u2212\uff0b\uff0d-]$/.test(before) && !/\d-$/.test(before);
-      const numeric=/\d-$/.test(before)?parseDecimal(match[1]??''):parseMatchedDecimal(folded,match);
+      // «72, 5 kg» or «peso − 5 kg»: the first value of the group must not be the tail of a longer or signed number.
+      const detached=wholeOnly&&match===first&&isDetachedRemainder(numbers,at);
+      const numeric=detached?null:/\d-$/.test(before)?parseDecimal(match[1]??''):parseMatchedDecimal(numbers,match);
       const insideNegatedParen = /\(\s*(?:no|nao|not)\b[^)]*$/.test(folded.slice(0, at));
       const corrected = correction && correctionAt(at);
       if (pattern.field === 'weight' && !corrected && (NOT_CURRENT_WEIGHT.test(folded) || NEGATED_LINE.test(folded))) continue;
