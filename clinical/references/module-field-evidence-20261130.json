@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 90,
-  "dose_statements": 1140,
-  "cited": 291,
-  "pending_fields": 849,
+  "dose_statements": 1106,
+  "cited": 289,
+  "pending_fields": 817,
   "by_support": {
    "all_cited_in_bullet": 6,
    "module_primary_source_only": 84,
@@ -348,8 +348,8 @@
    "module_id": "sodium-emergencies",
    "registry_primary_source": "Society for Endocrinology hyponatraemia emergency guidance; European hyponatraemia clinical practice guideline; Evaluation and management of hypernatremia in adults: clinical perspectives; Adult hypernatremia correction systematic review; ESE/ERA hyponatraemia candidate guideline; ERA guideline collaboration directory; ESE published guideline directory entry;Pattamin2026 hypernatraemia target-trial emulation;You et al6Nov2026 correction meta-analysis",
    "registry_status": "green",
-   "bullets": 69,
-   "dose_statements": 50,
+   "bullets": 52,
+   "dose_statements": 37,
    "cited": 0,
    "pending_evidence_fields": [
     "**Severe or moderately severe neurologic symptoms attributable to hyponatraemia:** The published Society for Endocrinology 2022 approach supports **150 mL sodium chloride 3% IV over 20 min**, then reassess symptoms and s",
@@ -388,20 +388,7 @@
     "**2Q-NA31 | Society for Endocrinology 2022 | United Kingdom | adult hyponatraemia | classification for the purposes of this guidance, ungraded; assessment recommendation 1 ⊕⊕; treatment recommendation 1 ⊕⊕ | no printed f",
     "**2Q-NA33 | ESICM/ESE/ERA-EDTA 2014 | Europe | adult severe symptomatic hyponatraemia, no improvement | rationale ungraded | printed G31-G32 / PDF pp. 31-32:** The group believes sodium should not rise >10 mmol/L during ",
     "**2Q-NA34 | ESICM/ESE/ERA-EDTA 2014 | Europe | adult ACUTE hyponatraemia (documented <48 h) without severe or moderately severe symptoms | 7.3.1.3-4, 1D; 7.3.1.5-6, 2D; 7.3.1.1-2 not graded; rationale ungraded | printed ",
-    "**2Q-NA35 | Verbalis et al. expert panel 2013 | United States expert consensus | adult hyponatraemia | narrative, no individual grade | printed S20 / PDF p. 20:** Hyponatraemia from volume depletion, cortisol deficiency,",
-    "**2Q-NA36 | Society for Endocrinology 2018 | United Kingdom | adults with ESTABLISHED central diabetes insipidus (CDI), decompensated or significantly unwell | recommend; no individual grade | printed G10-G11 / PDF pp. 3",
-    "**2Q-NA39 | Society for Endocrinology 2018 | United Kingdom | adults with established CDI and NORMAL sodium | recommend monitoring; suggest safe oral/NG water; Table 1 ungraded | printed G10 / PDF p. 3:** When conscious ",
-    "**2Q-NA40 | Society for Endocrinology 2018 | United Kingdom | adults with established CDI and hypernatraemia | recommend; no individual grade | printed G11 / PDF p. 4:** For SYMPTOMATIC hypernatraemia developed WITHIN 48",
-    "**2Q-NA41 | ESICM/ESE/ERA-EDTA 2014 | Europe | adult hypotonic hyponatraemia, etiological assessment | 6.3.1.1-3, 1D; 6.3.1.4-6, 2D; clinical advice ungraded | printed G22 / PDF p. 22:** First interpret spot urine osmola",
-    "**2Q-NA42 | ESICM/ESE/ERA-EDTA 2014 | Europe | adult CHRONIC hyponatraemia WITHOUT severe/moderately severe symptoms | 7.4.1.5, 2D; 7.4.1.6 and urine-output advice not graded | printed G33-G34 / PDF pp. 33-34:** The addi",
-    "**2Q-NA43 | Verbalis et al. expert panel 2013 | United States expert consensus | adults with hyponatraemia and suspected glucocorticoid deficiency in the primary-adrenal/mineralocorticoid-deficiency discussion | no indiv",
-    "**2Q-NA44 | Verbalis et al. expert panel 2013 | United States expert consensus | adult exercise-associated hyponatraemia (EAH) | boxed recommendation and narrative, no individual grade | printed S31-S32 / PDF pp. 31-32:*",
-    "**2Q-NA45 | Verbalis et al. expert panel 2013 | United States expert consensus | adult hyponatraemia | Table 1 and diagnostic narrative, no individual grade | printed S10 / PDF p. 10:** Table 1 classifies plasma osmolali",
-    "**2Q-NA46 | Verbalis et al. expert panel 2013 | United States expert consensus | adult hypotonic hyponatraemia with equivocal volume status | diagnostic narrative, no individual grade; S11 fragment only | printed S11 / P",
-    "**2Q-NA47 | Yun et al. 2023 | South Korea | adult ACUTE SYMPTOMATIC hypernatraemia WITHIN 48 h due to SODIUM LOADING | narrative review, not a society guideline; no individual grade | printed p. 297 / PDF p. 8:** The rev",
-    "**2Q-NA48 | Yun et al. 2023 | South Korea | adult hypernatraemia >48 h OR unknown duration | narrative review and Figure 2, not a society guideline; no individual grade | printed p. 297 / PDF p. 8:** Narrative correction",
-    "**2Q-NA49 | Yun et al. 2023 | South Korea | adult hypernatraemia fluid replacement | narrative review, not a society guideline; no individual grade | printed p. 298 / PDF p. 9:** The review describes ALTERNATIVE initial ",
-    "**2Q-NA52 | Verbalis et al. expert panel 2013 | United States expert consensus | adults with euvolaemic hyponatraemia and possible glucocorticoid deficiency | expert-panel recommendation, no individual grade | printed S3"
+    "**2Q-NA35 | Verbalis et al. expert panel 2013 | United States expert consensus | adult hyponatraemia | narrative, no individual grade | printed S20 / PDF p. 20:** Hyponatraemia from volume depletion, cortisol deficiency,"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -424,9 +411,9 @@
    "module_id": "calcium-magnesium-emergencies",
    "registry_primary_source": "SfE acute hypocalcaemia emergency guidance; SfE acute hypercalcaemia emergency guidance; ERC special circumstances; RCUK adult tachyarrhythmia algorithm; ERC ALS; CIMA calcium gluconate69465; CIMA calcium chloride49072; CIMA magnesium sulfate heptahydrate89749; CIMA magnesium sulfate heptahydrate23622",
    "registry_status": "green",
-   "bullets": 60,
-   "dose_statements": 44,
-   "cited": 2,
+   "bullets": 41,
+   "dose_statements": 31,
+   "cited": 0,
    "pending_evidence_fields": [
     "**Severe/symptomatic hypocalcaemia:** endocrine emergency guidance supports **10--20 mL of 10% calcium gluconate IV**, diluted in **50--100 mL** glucose 5% or sodium chloride 0.9%, over about **10 min** with ECG monitori",
     "**Elemental-calcium equivalence is product-specific:** the common resuscitation reference **10 mL 10% calcium chloride ≈ 6.8 mmol Ca2+** assumes the dihydrate formulation; **10 mL 10% calcium gluconate ≈ 2.26 mmol Ca2+**",
@@ -458,18 +445,7 @@
     "**2Q-CM25 | Resuscitation Council UK 2025 algorithm, updated March 2026 | United Kingdom | adult tachyarrhythmia | diagram, no individual grade | no printed folio / PDF p. 1:** In the STABLE branch with broad irregular Q",
     "**2Q-CM28 | AEMPS/CIMA | Spain product information; not an international standard | 23622 Sulmetin section 4.4, printed p. 4 of 8 / PDF p. 4; 89749 Basi sections 4.2 and 4.4, printed pp. 2-4 of 11 / PDF pp. 2-4:** Sulmet",
     "**2Q-CM29 | AEMPS/CIMA | Spain product information; not an international standard | 69465 Suplecal Mini-Plasco | section 4.2 adults | printed p. 1 of 10 / PDF p. 1:** Usual initial adult dose 10 mL, printed as 2.25 mmol ",
-    "**2Q-CM30 | AEMPS/CIMA | Spain product information; not an international standard | adult hypomagnesaemia, section 4.2 | 23622 Sulmetin printed p. 2 of 8 / PDF p. 2; 89749 Basi printed pp. 1-3 of 11 / PDF pp. 1-3:** Sulm",
-    "**2Q-CM31 | ERC Special Circumstances 2025 | Europe | adults with hypermagnesaemia | Table 2, no individual grade | printed p. 19 / PDF p. 19:** Consider treatment when magnesium >1.75 mmol/L: calcium gluconate 10%, 10-3",
-    "**2Q-CM32 | ERC Special Circumstances 2025 | Europe | adult hypocalcaemia, calcium <2.1 mmol/L | Table 2, no individual grade | printed p. 19 / PDF p. 19:** The table prints calcium gluconate 10%, 10-20 mL bolus over 5-1",
-    "**2Q-CM33 | ERC Special Circumstances 2025 | Europe | adult hypomagnesaemia, magnesium <0.6 mmol/L | Table 2, no individual grade | printed p. 19 / PDF p. 19:** The additional SEIZURE branch prints magnesium sulfate 50%,",
-    "**2Q-CM35 | ERC Special Circumstances 2025 | Europe | adult hypercalcaemia, calcium >2.6 mmol/L | Table 2, no individual grade | printed p. 19 / PDF p. 19:** Treatment is guided by the underlying cause; the table lists I",
-    "**2Q-CM37 | Endocrine Society 2023 | international guideline | ADULT HCM | Table 1, no individual dose grade; Table 2 UGPS 1 ungraded | printed pp. 510, 514 / PDF pp. 4, 8:** Isotonic-saline hydration: bolus 1-2 L then 2",
-    "**2Q-CM38 | Endocrine Society 2023 | international guideline | ADULT HCM | Table 1 and footnote, no individual grade | printed pp. 510-511 / PDF pp. 4-5:** Furosemide is printed as 160 mg/d to 100 mg/h intravenously, or ",
-    "**2Q-CM39 | Endocrine Society 2023 | international guideline | ADULT HCM | Table 1 doses ungraded; Table 2 UGPS 4-5 ungraded | printed pp. 510, 514 / PDF pp. 4, 8:** Pamidronate 60-90 mg IV over 2-24 h OR zoledronic acid",
-    "**2Q-CM40 | Endocrine Society 2023 | international guideline | ADULT HCM | Table 1, no individual dose grade | printed p. 510 / PDF p. 4:** Salmon calcitonin dose detail is 4-8 units/kg IM OR SQ every 6-12 h for 48-72 h;",
-    "**2Q-CM41 | Endocrine Society 2023 | international guideline | ADULT HCM requiring antiresorptive treatment | Table 1, no individual dose grade | printed pp. 510-511 / PDF pp. 4-5:** The initial denosumab dose printed is",
-    "**2Q-CM42 | Endocrine Society 2023 | international guideline | ADULT HCM rescue and calcitriol-associated HCM | R4/R5 conditional 2⊕○○○, very-low certainty; Table 1 dose ungraded | printed pp. 508, 510 / PDF pp. 2, 4:** ",
-    "**2Q-CM45 | AEMPS/CIMA PDF deposited 2026 | Spain product information; not an international standard | adults, 49072 Cloruro de Calcio Braun 100 mg/mL | sections 4.2/4.4 and 6.6 ungraded; revision date not printed on the"
+    "**2Q-CM30 | AEMPS/CIMA | Spain product information; not an international standard | adult hypomagnesaemia, section 4.2 | 23622 Sulmetin printed p. 2 of 8 / PDF p. 2; 89749 Basi printed pp. 1-3 of 11 / PDF pp. 1-3:** Sulm"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1700,8 +1676,8 @@
    "module_id": "acid-base-emergencies",
    "registry_primary_source": "SRLF/SFMU metabolic acidosis recommendations; ATS Interpretation of ABGs; MSD primary changes and compensation table; NIST units table; BICARICU-2 randomized clinical trial",
    "registry_status": "green",
-   "bullets": 33,
-   "dose_statements": 16,
+   "bullets": 25,
+   "dose_statements": 14,
    "cited": 0,
    "pending_evidence_fields": [
     "**Units and gap convention:** gas pressures must be explicitly mmHg or kPa; 1 kPa is approximately 7.50062 mmHg. Electrolytes/bicarbonate are mmol/L. Albumin g/L must be divided by 10 before using a g/dL formula; hemoglo",
@@ -1717,9 +1693,7 @@
     "**2R-AB13 | Jung et al. BICARICU-2, JAMA 2025;334:2000-2010 | France, 43 ICUs | study data, not a recommendation; no individual grade | printed pp. 2000, 2002, 2006, 2007, 2009 / PDF pp. 1, 3, 7, 8, 10:** The abstract re",
     "**2R-AB14 | SRLF-SFMU 2019 | France | mechanically ventilated patients with metabolic acidosis | R3.14 EXPERT OPINION, no GRADE number; rationale ungraded | printed pp. 13-14 / PDF pp. 13-14:** Experts suggest compensati",
     "**2R-AB15 | SRLF-SFMU 2019 | France | salicylate poisoning | R3.9, R3.13 EXPERT OPINION, no GRADE number; rationale ungraded | printed pp. 11-13 / PDF pp. 11-13:** Experts suggest sodium bicarbonate WHATEVER the pH, with",
-    "**2R-AB16 | SRLF-SFMU 2019 | France | toxic metabolic acidosis | R3.11, R3.12 EXPERT OPINION, no GRADE number | printed pp. 12-13 / PDF pp. 12-13:** Lactic acidosis suggestive of metformin poisoning: suggest EARLY renal ",
-    "**2R-AB19 | SRLF-SFMU 2019 | France | adults with metabolic acidosis | R1.4/R1.5 and Figure 1 EXPERT OPINION, no GRADE number | printed pp. 4-6 / PDF pp. 4-6:** First apply Henderson-Hasselbalch with albumin-corrected pl",
-    "**2R-AB22 | SRLF-SFMU 2019 | France | adults evaluated for ketoacidosis | R1.11 GRADE 1+, STRONG AGREEMENT | printed pp. 4, 8-9 / PDF pp. 4, 8-9:** Measure CAPILLARY BLOOD ketones rather than urine ketones to diagnose ke"
+    "**2R-AB16 | SRLF-SFMU 2019 | France | toxic metabolic acidosis | R3.11, R3.12 EXPERT OPINION, no GRADE number | printed pp. 12-13 / PDF pp. 12-13:** Lactic acidosis suggestive of metformin poisoning: suggest EARLY renal "
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1751,8 +1725,8 @@
    "module_id": "acute-liver-failure",
    "registry_primary_source": "ACG Acute Liver Failure2023; AASLD current educational review; historical AASLD position2011",
    "registry_status": "green",
-   "bullets": 92,
-   "dose_statements": 35,
+   "bullets": 66,
+   "dose_statements": 22,
    "cited": 0,
    "pending_evidence_fields": [
     "**2P-LF11 | ACG 2023 | United States | Table 10; no individual GRADE | printed p. 1139 / PDF p. 12:** Adult APAP IV NAC reference, not selected: total 300 mg/kg; first bag 150 mg/kg IV over 1 hour, second bag 50 mg/kg ov",
@@ -1776,32 +1750,26 @@
     "**2P-LF34 | SCCM Part I 2020 | United States | Conditional recommendation / moderate-quality evidence | printed p. e177 / PDF p. 5:** The source jointly addresses adult ALF OR ACLF and suggests MAP 65 mm Hg WITH concomit",
     "**2P-LF35 | SCCM Part I 2020 | United States | Conditional recommendation / low-quality evidence | printed p. e179 / PDF p. 7:** For critically ill adult ALF OR ACLF jointly, the source suggests a transfusion threshold o",
     "**2P-LF38 | SCCM Part II 2023 | United States | Conditional recommendation / low quality of evidence; rationale ungraded | printed p. 661 / PDF p. 5:** SCCM suggests hypertonic saline in critically ill adult ALF at risk ",
-    "**2P-LF61 | SCCM Part I 2020 | United States | Conditional recommendation / very low-quality evidence | printed pp. e183-e184 / PDF pp. 11-12:** SCCM suggests using RRT EARLY in patients with ALF AND AKI. Early means BEF",
-    "**2P-LF66 | AASLD 2011 historical Position Paper | United States | adult ALF | hyperventilation narrative, no individual grade | printed p. 11 / PDF p. 15:** There is no role for prophylactic hyperventilation, and sponta",
-    "**2P-LF67 | AASLD 2011 historical Position Paper | United States | adult ALF with known/suspected HSV or VZV cause | Recommendation 15, III; duration narrative ungraded | printed p. 5 / PDF p. 9:** These patients SHOULD ",
-    "**2P-LF68 | AASLD 2011 historical Position Paper | United States | adult known/suspected APAP overdose | Recommendation 4, I; dose/timing narrative ungraded | printed p. 3 / PDF p. 7:** For known/suspected overdose withi",
-    "**2P-LF69 | AASLD 2011 historical Position Paper | United States | adult ALF due to known/suspected mushroom poisoning | Recommendations 7-8, III; dose narrative ungraded | printed p. 4 / PDF p. 8:** Recommendation 7 say",
-    "**2P-LF70 | AASLD 2011 historical Position Paper | United States | adult autoimmune-hepatitis ALF with coagulopathy and MILD encephalopathy | Recommendations 19-20, III; narrative ungraded | printed p. 6 / PDF p. 10:** P",
-    "**2P-LF73 | AASLD 2011 historical Position Paper | United States | adult ALF | coagulopathy narrative and Table 4, no individual grade | printed pp. 8, 13 / PDF pp. 12, 17:** Vitamin K 5-10 mg subcutaneously should be ad",
-    "**2P-LF74 | AASLD 2011 historical Position Paper | United States | hypotensive adult ALF with acidosis | haemodynamic narrative, no individual grade | printed p. 14 / PDF p. 18:** After initial normal-saline resuscitatio",
-    "**2P-LF77 | EASL 2017 | Europe | adult ALF requiring ventilatory support | respiratory narrative ungraded; recommendations II-3 / 1 and III / 1 | printed p. 1060 / PDF p. 14:** Protective tidal volume is 6 ml/kg/ideal bo",
-    "**2P-LF78 | EASL 2017 | Europe | adult ALF nutrition | evidence level III / recommendation grade 1 for NG avoidance and ammonia; lipid narrative ungraded | printed p. 1061 / PDF p. 15:** Avoid nasogastric feeding in prog",
-    "**2P-LF80 | EASL 2017 | Europe | adult ALF haemostasis | haemoglobin evidence level II-2 / recommendation grade 1; bleeding narrative ungraded | printed p. 1063 / PDF p. 17:** The transfusion haemoglobin target is 7 g/dl",
-    "**2P-LF82 | SCCM Part I 2020 | United States | adults with ALF OR ACLF jointly | strong / moderate-quality evidence | printed p. e184 / PDF p. 12:** Recommend a serum blood-glucose target of 110-180 mg/dL. The external 1",
-    "**2P-LF83 | SCCM Part I 2020 | United States | adults with ALF OR ACLF jointly | conditional / very low-quality evidence | printed p. e185 / PDF p. 13:** Suggest against a low-protein goal; instead target 1.2-2.0 g prote",
-    "**2P-LF88 | EASL 2017 | Europe | adult ALF, standard care at admission | Table 9, no individual grade | printed p. 1056 / PDF p. 10:** Table 9 lists glucose infusions (10-20%) with glycaemic target ± 140 mg/dl. No volume"
+    "**2P-LF61 | SCCM Part I 2020 | United States | Conditional recommendation / very low-quality evidence | printed pp. e183-e184 / PDF pp. 11-12:** SCCM suggests using RRT EARLY in patients with ALF AND AKI. Early means BEF"
    ],
    "field_support": "module_primary_source_only"
   },
   {
    "module_id": "pancreatitis",
-   "registry_primary_source": "American College of Gastroenterology guideline on acute pancreatitis",
+   "registry_primary_source": "IAP/APA/EPC/IPC/JPS acute pancreatitis guideline 2025; ACG 2024; iLATAM-AP 2026",
    "registry_status": "green",
-   "bullets": 5,
-   "dose_statements": 1,
+   "bullets": 15,
+   "dose_statements": 8,
    "cited": 0,
    "pending_evidence_fields": [
-    "In mild disease, begin low-fat oral feeding within 24--48 hours as tolerated rather than waiting for enzyme normalization. Use enteral rather than parenteral nutrition when oral intake is not possible."
+    "In mild disease, begin low-fat oral feeding within 24--48 hours as tolerated rather than waiting for enzyme normalization. Use enteral rather than parenteral nutrition when oral intake is not possible.",
+    "**PA-01 | Diagnosis | IAP Q1, strong / low; iLATAM 3.1.2, strong / moderate:** At least two of three criteria: compatible acute upper abdominal pain, serum lipase or amylase >3 times the upper limit of normal, characteri",
+    "**PA-02 | Fluid rate | IAP Q10-Q11, strong / moderate; iLATAM 3.1.8, rate strong / high; ACG R3, conditional / low:** Lactated Ringer's at 1.5 mL/kg/h. Add a bolus only with hypovolemia or hypotension: 10 mL/kg (ACG text",
+    "**PA-03 | Fluid reassessment | IAP Q12, good practice statement:** Reasonable targets: mean arterial pressure 65-85 mmHg, urine output >=0.5 mL/kg/h, BUN <20 mg/dL (7.1 mmol/L, converted) and hematocrit <44%. Repeat labo",
+    "**PA-04 | SAFETY EXCEPTION TO LACTATED RINGER'S | IAP Q63, good practice statement; pancreatitis related to primary hyperparathyroidism:** If serum calcium is >14 mg/dL (3.5 mmol/L, converted), or hypercalcemia coexists ",
+    "**PA-05 | EXCEPTION TO EARLY FEEDING, hypertriglyceridemia | IAP Q64-Q66; iLATAM 3.1.5:** Measure triglycerides at admission; >1000 mg/dL (11.3 mmol/L, converted) supports causality. Fast for the first 48 h, then a low-f",
+    "**PA-07 | Biliary disease:** Ultrasound in all patients (ACG R1, conditional / very low; IAP Q2). With cholangitis, ERCP within 24 h (iLATAM 3.1.13, strong / high; ACG KC13; IAP Q28 allows up to 72 h). Bile duct stone wi",
+    "**PA-10 | Destination:** ICU for modified Marshall organ failure grade >=2 (IAP Q15, good practice statement), organ failure unresponsive to initial resuscitation or lasting >48 h, or infected necrosis with systemic comp"
    ],
    "field_support": "module_primary_source_only"
   },

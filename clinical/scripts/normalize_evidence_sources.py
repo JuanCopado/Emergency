@@ -34,6 +34,7 @@ ORG_PATTERNS = [
     (re.compile(r"\bKDIGO\b", re.I), "KDIGO"),
     (re.compile(r"\bABA\b|American Burn Association", re.I), "American Burn Association"),
     (re.compile(r"\bACEP\b", re.I), "ACEP"),
+    (re.compile(r"\bIAP/APA\b", re.I), "IAP/APA/EPC/IPC/JPS"),
     (re.compile(r"\bACG\b|American College of Gastroenterology", re.I), "ACG"),
     (re.compile(r"\bESGE\b", re.I), "ESGE"),
     (re.compile(r"\bESVS\b", re.I), "ESVS"),
