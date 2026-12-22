@@ -86,4 +86,10 @@ RED:
 - High-risk modules: every 30 days.
 - Standard modules: every 90 days.
 - Lower-change modules: every 180 days.
+- Stable references: every 120 days, only for the modules listed in
+  `review_policy.stable_reference_modules` of the evidence registry (owner decision
+  2026-12-22, `qa/REVIEW_WINDOW_POLICY_20261222.json`). A listed module is a framework or
+  stable reference without dose statements or critical decisions. Any module with a dose or
+  a critical decision keeps its priority window (30 days when high risk). Adding a module
+  requires a new owner decision; the list never renews `last_checked`.
 - Immediate re-check whenever the user asks for a protocol-level recommendation in a high-risk area.
