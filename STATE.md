@@ -5,9 +5,9 @@ Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-inter
 
 ## IMP-12 · canon por lotes
 - **En el tronco:** 2A, 2B, 2C, 2D, 2E (#296), 2F (#290, #297), 2H (#291), 2K (#294), 2L oxigenoterapia (#295), 2N (#292), 2O compresión medular y cola de caballo (#298 y segunda tanda), 2P fallo hepático, abstinencia alcohólica y alteración de conciencia, primera tanda (#303).
-- **2I vasoactivos y antihipertensivos IV, 2J arritmias, parada y dispositivos:** canon en borrador sobre el tronco `4dddd704`; auditado en imagen y corregido (`clinical/qa/IMP12_2IJ_AUDITORIA_20261222.md`); falta lectura independiente de las correcciones y decisión sobre 10 discrepancias (ChatGPT fue segundo lector de 2I y 2J).
+- **2I vasoactivos y antihipertensivos IV, 2J arritmias, parada y dispositivos:** canon en borrador sobre el tronco `31605d47`; auditado en imagen y corregido (`clinical/qa/IMP12_2IJ_AUDITORIA_20261222.md`); falta lectura independiente de las correcciones y decisión sobre 10 discrepancias (ChatGPT fue segundo lector de 2I y 2J).
 - **2P, segunda tanda:** filas de un solo lector, sin incorporar.
-- **2G síndrome aórtico agudo y aneurisma aórtico abdominal:** canon incorporado con esta entrega, tras auditoría y relectura del delta. **2Q sodio, calcio y magnesio, 2R ácido-base:** primera tanda incorporada con esta entrega, tras auditoría y segunda lectura; las filas restantes (2Q v4/v5, 2R v3) ya tienen dos lectores. **2M:** canon de la primera tanda escrito, pendiente de auditoría. **DAS 2025:** por conciliar. **2S–2W:** dictamen de fuentes hecho y alcance aprobado (#209/7958962952); faltan PDF. **3A–4F:** sin empezar.
+- **2G síndrome aórtico agudo y aneurisma aórtico abdominal:** canon incorporado con esta entrega, tras auditoría y relectura del delta. **2Q sodio, calcio y magnesio, 2R ácido-base:** primera tanda incorporada con esta entrega, tras auditoría y segunda lectura; las filas restantes (2Q v4/v5, 2R v3) ya tienen dos lectores. **2M hemoptisis amenazante y reversión de anticoagulantes:** incorporado con esta entrega, tras dos auditorías y segunda lectura. **DAS 2025:** por conciliar. **2S–2W:** dictamen de fuentes hecho y alcance aprobado (#209/7958962952); faltan PDF. **3A–4F:** sin empezar.
 
 ## Seguridad numérica
 - #289 (NUM-01 alternativa D, NUM-02), borrador: producto auditado FAVORABLE CON SALVEDADES. Aviso de peso 1–180 kg y límite decimal exacto resueltos en `f3bc6f3a`. Abierto: peso con espacios o guion y unidad explícita por campo (propuesta en #302).
@@ -17,7 +17,7 @@ Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-inter
 - Avisos medios y bajos de dependencias (`semver`, `terser`, `minimatch`): sin actualizar.
 
 ## Abierto
-- `pancreatitis`: PA-01 a PA-10 aceptadas por el propietario y registro renovado (22/12/2026; próxima revisión 22/03/2027). Falta la redacción en los demás idiomas y una versión nueva del perfil terapéutico v3.
+- `pancreatitis`: PA-01 a PA-10 aceptadas por el propietario y registro renovado (22/12/2026; próxima revisión 22/03/2027). Falta la redacción en los demás idiomas. Perfil terapéutico v4 aceptado por el propietario como referencia de adulto, sin activar (22/12/2026; `clinical/qa/PANCREATITIS_PROFILE_V4_20261222.md`).
 - Ventanas de revisión: 120 días en cinco marcos o referencias estables; las demás no cambian (`clinical/qa/REVIEW_WINDOW_POLICY_20261222.json`).
 - Antes del 19/01/2027: revisar la evidencia de `blood-gas-image`, `ct-mri-screenshot`, `ecg-image` y `ophthalmology-image`, prorrogados, o bajarlos a amarillo.
 - Vía de ceftriaxona en endocarditis (ESC 2023, IV frente a IV/IM): decisión del propietario.
