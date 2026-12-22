@@ -51,7 +51,60 @@ class NarrativeNumberError(ValueError):
 _DASHES = r"\-\u2212\u2010-\u2015"
 _JOINERS = r".,'\u2019\u2018`\u00b7\u066b\u066c/"
 _NUMBER_SPAN = r"(?<!\w)([\d+\s" + _DASHES + _JOINERS + r"]*\d)\s*"
-_LEADING_SEPARATOR = re.compile(r"^(?:\s+|[" + _DASHES + _JOINERS + r"]+\s+)+")
+# U+2212 is a minus sign, so it is never dropped as list punctuation.
+_LEADING_SEPARATOR = re.compile(r"^(?:\s+|[\-\u2010-\u2015" + _JOINERS + r"]+\s+)+")
+_LINE_BREAK_BETWEEN_FIGURES = re.compile(r"(\d)[ \t]*[\r\n]+(?=\s*[" + _DASHES + _JOINERS + r"+]?\s*\d)")
+_DIGIT_BEFORE = re.compile(r"\d[\s+" + _DASHES + _JOINERS + r"]*$")
+# "peso - 5 kg" may be a loss of 5 kg.
+_WEIGHT_WORD_BEFORE = re.compile(r"(?:peso|pesa|weight|weighs|perdida|perda|perdido|perdio|perdeu|loss|lost)\s*[:=]?\s*$")
+
+# A measurement that is already complete ("TA 120/80", "FC 90", "DM2") cannot be
+# the start of the weight, age or dose written after it, so the comma, dash or
+# space between them only separates two entries. Mirror of
+# app/src/lib/closedMeasurements.ts; both are held to the same case table.
+_CLOSED_MEASUREMENTS = tuple(re.compile(pattern, re.ASCII) for pattern in (
+    # labelled pressure or scale
+    r"(?<![a-z0-9])((?:t\.?a\.?|p\.?a\.?|b\.?p\.?|rr|nibp|tension(?: arterial| arterielle)?|pressao(?: arterial)?|presion(?: arterial)?|pressione(?: arteriosa)?|blutdruck|blood pressure|血压|glasgow|gcs|ecg|eva|evn|nrs|vas|dolor|dor|pain)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,3}\/\d{1,3})(?![\d\/])(\s*[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)",
+    # pressure without a label; see the pressure check below
+    r"(?<![a-z0-9.,\/])((?:[4-9]\d|[12]\d\d)\/(?:[2-9]\d|1\d\d))(?![\d\/])(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d\d)",
+    # whole labelled value
+    r"(?<![a-z0-9])((?:f\.?c\.?|f\.?r\.?|hr|rr|frecuencia (?:cardiaca|respiratoria)|frequencia (?:cardiaca|respiratoria)|heart rate|respiratory rate|sp?o2|sato2|sat|saturacion|saturacao|saturation|pam|map|tas|tad|sbp|dbp|glasgow|gcs|nyha|killip|news2?|qsofa|sofa|nihss|temp|temperatura|temperature|fio2|glucemia|glicemia|creatinina|creatinine|hemoglobina|hemoglobin|hb|inr)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,4})(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)",
+    # range or decimal value: "Hb 12,72, 5 kg" stays unread, so two digits must follow
+    r"(?<![a-z0-9])((?:(?:f\.?c\.?|f\.?r\.?|hr|rr|frecuencia (?:cardiaca|respiratoria)|frequencia (?:cardiaca|respiratoria)|heart rate|respiratory rate|sp?o2|sato2|sat|saturacion|saturacao|saturation|pam|map|tas|tad|sbp|dbp|glasgow|gcs|nyha|killip|news2?|qsofa|sofa|nihss|temp|temperatura|temperature|fio2|glucemia|glicemia|creatinina|creatinine|hemoglobina|hemoglobin|hb|inr)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,4}[-\u2010-\u2015]\d{1,3}|(?:temp|temperatura|temperature|fio2|glucemia|glicemia|creatinina|creatinine|hemoglobina|hemoglobin|hb|inr)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,4}[.,]\d{1,2}))(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d\d)",
+    # analytes that are also infused: "glucosa 2, 5 mg/kg/min" may be 2.5
+    r"(?<![a-z0-9])((?:glucosa|glucose|lactato|lactate|potasio|potassio|potassium|sodio|sodium)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,4})(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d{1,3}(?:\.\d+)?\s*(?:kg(?![a-z0-9\/])|anos|years?|yrs?|meses|months?))",
+    # the same with decimals
+    r"(?<![a-z0-9])((?:glucosa|glucose|lactato|lactate|potasio|potassio|potassium|sodio|sodium)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,4}[.,]\d{1,2})(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d\d)(?=\d{1,3}(?:\.\d+)?\s*(?:kg(?![a-z0-9\/])|anos|years?|yrs?|meses|months?))",
+    # body-mass index shares kg: "IMC 28, 5 kg m2" is 28.5
+    r"(?<![a-z0-9])((?:imc|bmi)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,2}(?:[.,]\d{1,2})?)(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d\d)(?=\d{1,3}(?:\.\d+)?\s*(?:kg(?![a-z0-9\/])|anos|years?|yrs?|meses|months?))",
+    # height
+    r"(?<![a-z0-9])((?:talla|altura|estatura|height)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{2,3})(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)",
+    # height in metres
+    r"(?<![a-z0-9])((?:talla|altura|estatura|height)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d[.,]\d{1,2})(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d\d)",
+    # age, only before kg
+    r"(?<![a-z0-9])((?:edad|idade|age)\s*(?:[:=]\s*|(?:de|em|en|a|of|at)\s+)?\d{1,3})(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d{1,3}(?:\.\d+)?\s*kg(?![a-z0-9\/]))",
+    # names that end in a figure
+    r"(?<![a-z0-9])((?:(?:dm|diabetes(?: mellitus)?)\s*(?:tipo|type)?\s*[12]|covid\s?-?\s?19|h\d{1,2}n\d{1,2}|(?:tipo|type|grado|grau|grade|estadio|stage|clase|class)\s\d|[clst]\d{1,2}|v[1-9]|vih\s?[12]|hiv\s?[12]|vh[bc]\s?\d|b12|c?o2|c?m[23]))(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)",
+    # clock time
+    r"(?<![\d:])((?:[01]?\d|2[0-3]):[0-5]\d)(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)",
+))
+# "peso 90/72, 50 kg" is a pair of weights, not a blood pressure.
+_WEIGHT_PAIR_BEFORE = re.compile(r"(?:peso|pesa|weight|weighs)[^\d;]{0,40}$")
+
+
+def _closed(match):
+    pressure = re.fullmatch(r"(\d+)/(\d+)", match[1])
+    if pressure and (int(pressure[1]) - int(pressure[2]) < 10
+                     or _WEIGHT_PAIR_BEFORE.search(match.string[max(0, match.start() - 60):match.start()])):
+        return match[0]
+    return match[1] + ";".ljust(len(match[2]))
+
+
+def separate_measurements(text):
+    """Same length as `text`: only the separator after a complete measurement becomes ";"."""
+    for pattern in _CLOSED_MEASUREMENTS:
+        text = pattern.sub(_closed, text)
+    return text
 
 
 def _number_entity(text, unit_pattern, unit):
@@ -64,7 +117,10 @@ def _number_entity(text, unit_pattern, unit):
             continue
         # ",5 kg" glued to a word may be a decimal remainder, never a whole 5.
         glued = start > 0 and re.match("[" + _DASHES + _JOINERS + "]", text[start - 1]) and text[start - 1] != "/"
-        entry = None if glued else unambiguous_entry(raw, unit)
+        # "peso72, 5 kg": the digits glued to the word still belong to this number.
+        partial = glued or _DIGIT_BEFORE.search(text[:start])
+        loss = unit == "kg" and separator and re.search("[" + _DASHES + "]", separator[0]) and _WEIGHT_WORD_BEFORE.search(text[:match.start(1)])
+        entry = None if partial or loss else unambiguous_entry(raw, unit)
         if entry is None:
             raise NarrativeNumberError("NARRATIVE_NUMBER_UNRESOLVED",
                                        "free-text number requires explicit numeric reconciliation; "
@@ -86,10 +142,12 @@ def recognize(query):
     if not isinstance(query, str) or len(query) > 2000:
         raise ValueError("query must be a bounded string")
     # A line break after a figure ends it: "TA 120/80\n72 kg" are two entries.
-    text = _normal(re.sub(r"(\d)[ \t]*[\r\n]+", r"\1; ", query))
-    age_years, age_conflict = _number_entity(text, r"(?:anos|years?|yrs?|岁)\b", "years")
-    # "28 kg/m2" is a body-mass index, not a weight.
-    weight_kg, weight_conflict = _number_entity(text, r"kg\b(?!\s*/)", "kg")
+    # "Tª" is a temperature; without its ordinal mark it would read as "TA".
+    text = _normal(_LINE_BREAK_BETWEEN_FIGURES.sub(r"\1; ", re.sub(r"\b[Tt]ª", "temp ", query)))
+    numbers = separate_measurements(text)
+    age_years, age_conflict = _number_entity(numbers, r"(?:anos|years?|yrs?|岁)\b", "years")
+    # "28 kg/m2" and "28 kg m2" are a body-mass index, not a weight.
+    weight_kg, weight_conflict = _number_entity(numbers, r"kg\b(?!\s*(?:/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))", "kg")
     if age_years is not None and not 0 <= age_years <= 130:
         raise ValueError("age outside supported range")
     if weight_kg is not None:
@@ -117,7 +175,7 @@ def recognize(query):
     drug_request = bool(re.search(r"\b(?:perfusion|infusion|dose|dosis)\b", text))
     weighted_pattern=r"(?:\d{1,12}(?:[.,]\d{1,12})?\s{0,3})?(?:mcg|[uμ]g|micrograms?|microgramos?)\s{0,3}(?:/|per\s|por\s)\s{0,3}(?:kg|kilograms?|kilogramos?)\b|(?:dosis\s{1,3})?(?:por\s{1,3}peso|basada\s{1,3}en\s{1,3}peso|weight[- ]based)"
     weight_based=any(not _negated(text,m.start()) for m in re.finditer(weighted_pattern,text))
-    requested_dose,dose_conflict=_number_entity(text,r"(?:mcg|[uμ]g|micrograms?|microgramos?)\s*/\s*min\b","mcg/min")
+    requested_dose,dose_conflict=_number_entity(numbers,r"(?:mcg|[uμ]g|micrograms?|microgramos?)\s*/\s*min\b","mcg/min")
     if dose_conflict:ambiguities.append("dose")
     return {"query": query, "drug": drug, "age_years": age_years,
             "weight_kg": weight_kg, "diagnosis": diagnosis,

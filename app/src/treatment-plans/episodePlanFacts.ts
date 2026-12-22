@@ -1,6 +1,7 @@
 import {episodeNumber} from './episodeNumeric';
 import type {PlanContextValue} from './planNumeric';
 import {AMBIGUOUS_DECIMAL,clinicalNumber,numericText,numericTransport,type ClinicalDecimal} from '../lib/clinicalNumber';
+import {separateMeasurementsInPlace} from '../lib/closedMeasurements';
 import {isDetachedRemainder,parseDecimal,parseMatchedDecimal} from '../lib/format';
 import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
@@ -111,8 +112,9 @@ function nearestLabel(before:string):'spo2'|'other'|null {
  *  qualifiers or two values, is ambiguous. */
 function qualifiedMeasures(text:string):Partial<Record<QualifiedField,QualifiedResult>> {
   const found:{field:QualifiedField;value:string;at:number}[]=[];
+  const numbers=separateMeasurementsInPlace(text);
   if(weightLabel.test(text)&&!/\b(?:hace|havia|ha)\s+\d/iu.test(text))
-    for(const m of text.matchAll(/(?<![\p{L}\d.,+-])(\d{1,3}(?:[.,]\d+)?)\s*kg(?![\p{L}/])/giu)){const n=isDetachedRemainder(text,m.index!)?null:parseMatchedDecimal(text,m);if(n!==null)found.push({field:'weight',value:String(n),at:m.index!});}
+    for(const m of numbers.matchAll(/(?<![\p{L}\d.,+-])(\d{1,3}(?:[.,]\d+)?)\s*kg(?![\p{L}/])/giu)){const n=isDetachedRemainder(numbers,m.index!)?null:parseMatchedDecimal(numbers,m);if(n!==null)found.push({field:'weight',value:String(n),at:m.index!});}
   for(const m of text.matchAll(/(?<![\p{L}\d.,+-])(\d{2,3})\s*%/gu))if(nearestLabel(text.slice(0,m.index!))==='spo2')found.push({field:'spo2',value:String(Number(m[1])),at:m.index!});
   const result:Partial<Record<QualifiedField,QualifiedResult>>={};
   const ranges=segmentRanges(text);

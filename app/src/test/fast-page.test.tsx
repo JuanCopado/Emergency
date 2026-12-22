@@ -26,6 +26,16 @@ describe('FAST page', () => {
     expect(link.getAttribute('href')).not.toContain('dose=');
   });
 
+  it.each([['TA 120/80, 72 kg', '72 kg'], ['FC 90. 9.5 kg', '9.5 kg'], ['TA 120/80, FC 90, 72.5 kg', '72.5 kg']])('shows the weight written after another measurement: %s', async (written, shown) => {
+    await open(`${written}, perfusión de ${weightBased.name}`);
+    expect(within(screen.getByTestId('fast-result')).getByText(shown)).toBeTruthy();
+  });
+
+  it.each(['TA 120/80, 72, 5 kg', 'FC 90,72 - 5 kg', 'IMC 28, 5 kg', 'peso - 5 kg', 'peso − 5 kg', '72 - 5 kg', '70 – 80 kg'])('never shows part of a split weight: %s', async written => {
+    await open(`${written}, perfusión de ${weightBased.name}`);
+    expect(within(screen.getByTestId('fast-result')).queryByText(/^[\d.,]+ kg$/)).toBeNull();
+  });
+
   it('lists the missing weight instead of inventing one', async () => {
     await open(`perfusión de ${weightBased.name}`);
     expect(screen.getByText(/Peso en kg/)).toBeTruthy();

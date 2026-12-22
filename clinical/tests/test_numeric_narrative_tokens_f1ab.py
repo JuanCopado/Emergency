@@ -1,10 +1,13 @@
 """F1-a/F1-b: a free-text number is read whole or refused; its last digit group is never a value."""
 import json
+from pathlib import Path
+import re
+import time
 import unittest
 
 import clinical_note_api
 import test_numeric_therapy_weight_f1 as note_http
-from therapeutic_flow import NarrativeNumberError, recognize
+from therapeutic_flow import _CLOSED_MEASUREMENTS, NarrativeNumberError, recognize, separate_measurements
 
 REFUSED = [
     '72 , 5 kg', '72, 5 kg', '72. 5 kg', '72 .5 kg', '72 ,5 kg', '72,5 kg', "72'5 kg", '72’5 kg', '72´5 kg', '72·5 kg',
@@ -58,11 +61,73 @@ class WholeNarrativeNumbers(unittest.TestCase):
                     self.assertEqual(recognize(f'peso {whole}.{tenth} kg')['weight_kg'], whole + tenth / 10)
 
 
+ROOT = Path(__file__).resolve().parents[2]
+CASES = json.loads((ROOT / 'clinical/tests/fixtures/narrative-measurement-cases.json').read_text(encoding='utf-8'))
+
+
+class CompleteMeasurements(unittest.TestCase):
+    """Owner decision 22/12/2026: "TA 120/80, 72 kg" is read, not refused."""
+
+    def read(self, text, field):
+        try:
+            return recognize(text)[field]
+        except NarrativeNumberError:
+            return 'refused'
+
+    def test_shared_case_table(self):
+        for group, field in [('weight', 'weight_kg'), ('age', 'age_years'), ('dose', 'requested_dose_mcg_min')]:
+            for text, expected in CASES[group]:
+                with self.subTest(text=text):
+                    self.assertEqual(self.read(text, field), expected)
+
+    def test_every_weight_after_a_complete_measurement_is_read_whole(self):
+        for before in ['TA 120/80', 'FC 90', 'SpO2 98', 'Glasgow 15/15', 'DM2']:
+            for joint in [', ', '. ', ' ', ' - ', '; ']:
+                for weight in ['1', '5', '9.5', '10', '72', '72.5', '180']:
+                    with self.subTest(before=before, joint=joint, weight=weight):
+                        self.assertEqual(self.read(before + joint + weight + ' kg', 'weight_kg'), float(weight))
+
+    def test_a_split_weight_stays_refused_after_a_complete_measurement(self):
+        for before in ['TA 120/80', 'FC 90', 'SpO2 98', 'DM2', 'varón', 'peso']:
+            for split in ['72, 5', '72 , 5', '72. 5', '72 5', "72'5", '72 - 5', '72,5']:
+                with self.subTest(before=before, split=split):
+                    self.assertEqual(self.read(before + ', ' + split + ' kg', 'weight_kg'), 'refused')
+
+    def test_separation_keeps_length_and_every_digit(self):
+        for text in [row[0].casefold() for group in ('weight', 'age', 'dose') for row in CASES[group]]:
+            with self.subTest(text=text):
+                got = separate_measurements(text)
+                self.assertEqual(len(got), len(text))
+                self.assertEqual(re.sub(r'\D', '', got), re.sub(r'\D', '', text))
+
+    def test_browser_reader_uses_the_same_patterns(self):
+        source = (ROOT / 'app/src/lib/closedMeasurements.ts').read_text(encoding='utf-8')
+        self.assertEqual(re.findall(r'String\.raw`(.+)`,', source), [pattern.pattern for pattern in _CLOSED_MEASUREMENTS])
+
+    def test_long_hostile_text_stays_fast(self):
+        for text in ['fc ' * 660, 'ta 1' * 500, '1 ' * 1000, 'fc 9, ' * 330, '- , ' * 500, '120/80,' * 280, 'tipo ' * 400, ' ' * 2000]:
+            started = time.perf_counter()
+            self.read(text, 'weight_kg')
+            self.assertLess(time.perf_counter() - started, 1)
+
+
 class NarrativeHTTP(unittest.TestCase):
     """Real loopback server, reusing the existing synthetic note and transport."""
 
     setUpClass = classmethod(note_http.NoteWeightF1.setUpClass.__func__)
     post = note_http.NoteWeightF1.post
+
+    def test_http_reads_the_weight_written_after_blood_pressure(self):
+        status, result = self.post(note_http.body(None, 'SYNTHETIC isoprenalina, TA 120/80, 72 kg'))
+        self.assertEqual(status, 200)
+        self.assertNotIn('error', result)
+
+    def test_http_refuses_split_ranged_and_signed_weights(self):
+        for text in ['72 - 5 kg', '70 – 80 kg', 'peso - 5 kg', 'peso − 5 kg', 'TA 120/80, 72, 5 kg', 'IMC 28, 5 kg']:
+            with self.subTest(text=text):
+                status, result = self.post(note_http.body(None, 'SYNTHETIC isoprenalina, ' + text))
+                self.assertEqual(status, 422)
+                self.assertEqual(result['error_code'], 'NARRATIVE_NUMBER_UNRESOLVED')
 
     def test_http_returns_code_without_echoing_the_text(self):
         for text, code in [('SYNTHETIC 72 , 5 kg', 'NARRATIVE_NUMBER_UNRESOLVED'), ('SYNTHETIC 250 kg', 'NARRATIVE_WEIGHT_RANGE')]:

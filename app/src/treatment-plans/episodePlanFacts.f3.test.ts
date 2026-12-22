@@ -51,4 +51,8 @@ describe('F3 · «basal» califica solo su propio hecho', () => {
     expect(f.facts.sbp).toBeUndefined();
     expect(f.facts.weight).toBeUndefined();
   });
+  it('el peso escrito tras la TA en la misma línea se lee entero; un peso partido no se lee', () => {
+    expect(facts('Peso y TA hoy: TA 120/80, 72 kg.').values.weight).toBe('72');
+    for(const split of ['TA 120/80, 72, 5 kg','FC 90,72 - 5 kg','IMC 28, 5 kg'])expect(facts(`Peso y constantes hoy: ${split}.`).values.weight).toBeUndefined();
+  });
 });

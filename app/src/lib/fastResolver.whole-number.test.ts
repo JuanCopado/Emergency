@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { resolveFast } from './fastResolver';
 import { extractByRules, type Rule } from './fastFieldRules';
 import { isDetachedRemainder } from './format';
+import { separateMeasurements, separateMeasurementsInPlace } from './closedMeasurements';
 import { narrativeNumberMessage } from '../clinical-note/narrativeNumberError';
 import { ClinicalApiResponseError } from '../clinical-note/api';
 import { LANGUAGES } from '../i18n';
@@ -36,6 +38,43 @@ describe('FAST reads a written number whole or not at all', () => {
   it('recognises a detached tail', () => {
     expect(isDetachedRemainder('72 , 5', 5)).toBe(true);
     expect(isDetachedRemainder('años, 5', 6)).toBe(false);
+  });
+});
+
+type Case = [string, number | null | 'refused'];
+const cases = JSON.parse(readFileSync('../clinical/tests/fixtures/narrative-measurement-cases.json', 'utf8')) as Record<'weight' | 'age' | 'dose', Case[]>;
+
+describe('a complete measurement does not swallow the number after it (shared with the service)', () => {
+  it.each(cases.weight)('weight · %s', (text, expected) => {
+    const r = resolveFast(text);
+    expect(r.weightKg).toBe(expected === 'refused' ? null : expected);
+    expect(r.ambiguities.includes('weight')).toBe(expected === 'refused');
+  });
+  it.each(cases.age)('age · %s', (text, expected) => {
+    const r = resolveFast(text);
+    expect(r.ageYears).toBe(expected === 'refused' ? null : expected);
+    expect(r.ambiguities.includes('age')).toBe(expected === 'refused');
+  });
+  it.each(cases.dose)('dose · %s', (text, expected) => {
+    const r = resolveFast(text);
+    expect(r.dose).toEqual(expected === 'refused' ? null : { value: expected, unit: 'mcg/min' });
+    expect(r.ambiguities.includes('dose')).toBe(expected === 'refused');
+  });
+  it('reads Chinese text without spaces', () => {
+    expect(resolveFast('血压120/80，72公斤').weightKg).toBe(72);
+  });
+  it('score fields read the weight and the age too', () => {
+    const weight: Rule = { kind: 'number', key: 'w', labels: '', units: [], bare: false, pattern: String.raw`(?<![\p{L}\p{N}])(\d+)\s*kg` };
+    expect(extractByRules([weight], 'TA 120/80, 72 kg').values.w).toBe('72');
+    expect(extractByRules([{ kind: 'age', key: 'a' } as Rule], 'TA 120/80, 80 años').values.a).toBe('80');
+  });
+  it('keeps length and digits, also over accented text', () => {
+    for (const [text] of cases.weight) {
+      const folded = separateMeasurementsInPlace(text);
+      expect(folded).toHaveLength(text.length);
+      expect(folded.replace(/\D/g, '')).toBe(text.replace(/\D/g, ''));
+    }
+    expect(separateMeasurements('ta 120/80, 72 kg')).toBe('ta 120/80; 72 kg');
   });
 });
 

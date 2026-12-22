@@ -1,5 +1,6 @@
 import {numericTransport,type ClinicalDecimal} from './clinicalNumber';
 import { isDetachedRemainder, parseMatchedDecimal } from './format';
+import { separateMeasurements } from './closedMeasurements';
 // Single FAST resolver (text now, voice later feeds the same function).
 // It only routes: it detects the intent and the entities the physician wrote, lists what is missing and
 // offers destinations. It never computes a dose, never picks a product or a concentration, and never
@@ -43,7 +44,8 @@ type ProcedureRow = { id: string; name: string; aliases?: string[] };
 const PROCEDURES: ProcedureRow[] = procedures;
 
 export function normalizeFast(value: string): string {
-  return value.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim();
+  // "Tª" is a temperature; without its ordinal mark it would read as "TA".
+  return value.replace(/(?<![\p{L}\p{N}])[Tt]ª/gu, 'temp ').normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim();
 }
 
 const NEGATION = /\b(?:no|sin|sem|nao|not|without|niega|denies|deny)(?:\s+\w+){0,3}\s*$|(?:不|无|没有|未|否认)\p{Script=Han}{0,6}\s*$/u;
@@ -59,7 +61,9 @@ function positive(text: string, pattern: RegExp): RegExpMatchArray[] {
 
 /** The written quantity, or null when it cannot be read as one whole number. */
 function quantity(text: string, match: RegExpMatchArray): number | null {
-  return isDetachedRemainder(text, match.index ?? 0) ? null : parseMatchedDecimal(text, match);
+  const start = match.index ?? 0;
+  // A sign or a mark glued to the figure ("-5", ",5") is flagged, not silently skipped.
+  return /[.,+-]$/.test(text.slice(0, start)) || isDetachedRemainder(text, start) ? null : parseMatchedDecimal(text, match);
 }
 
 function singleNumber(text: string, pattern: RegExp): { value: number | null; conflict: boolean; negated: boolean; raw?:string } {
@@ -99,7 +103,7 @@ const INFUSION = /\b(?:perfusion|perfusao|infusion|infusao|ml\/h)\b|输注|泵�
 const THERAPY = /\b(?:eap|edema agudo (?:de )?pulmon|pulmonary edema|acute heart failure|stemi|iamcest|iam (?:con )?elevacion|bav completo|bloqueo av completo|complete (?:av|heart) block|isoprenalina|isoprenaline|isoproterenol|aleudrina)\b/;
 const DOSE = /\d{1,6}(?:[.,]\d{1,6})?\s{0,3}(?:(?:mcg|µg|μg|mg)\b|(?:ug|g|ml|ui|u)\s{0,3}\/\s{0,3}(?:kg|min|hora|h)\b)/;
 
-const RATE_DOSE = /(?<![\p{L}\p{N}.,+-])(\d{1,6}(?:[.,]\d{1,6})?)\s{0,3}(mcg|µg|μg|ug|mg|ng|units?|ui|u)\s{0,3}\/\s{0,3}((?:kg\s{0,3}\/\s{0,3})?(?:min|h|hora|hr))(?![\p{L}\p{N}])/u;
+const RATE_DOSE = /(?<![\p{L}\p{N}])(\d{1,6}(?:[.,]\d{1,6})?)\s{0,3}(mcg|µg|μg|ug|mg|ng|units?|ui|u)\s{0,3}\/\s{0,3}((?:kg\s{0,3}\/\s{0,3})?(?:min|h|hora|hr))(?![\p{L}\p{N}])/u;
 
 /** One rate dose with value and unit, or none; two different doses are a conflict and none is proposed. */
 function singleDose(text: string): { dose: FastDose | null; conflict: boolean } {
@@ -133,14 +137,16 @@ function procedureMatches(text: string): ProcedureRow[] {
 
 export function resolveFast(input: string): FastResolution {
   const query = input.trim().slice(0, FAST_MAX_LENGTH);
-  const text = spokenUnits(normalizeFast(query));
+  // A line break after a figure ends it: "TA 120/80\n72 kg" are two entries.
+  const text = spokenUnits(normalizeFast(query.replace(/(\d)[ \t]*[\r\n]+(?=\s*[-+\u2212\u2010-\u2015.,'\u2019\u2018`\u00b7\u066b\u066c/]?\s*\d)/g, '$1; ')));
   const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, ageYears: null, ageMonths: null, doseMentioned: false, dose: null, allergyMentions: [], negated: [], ambiguities: [], missing: [], destinations: [] };
   if (!text) return base;
 
   const negated: string[] = [];
-  const weight = singleNumber(text, /(?<![\p{L}\p{N}.,+-])(\d{1,3}(?:[.,]\d+)?)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])(?!\s*\/)|公斤)/u);
-  const age = singleNumber(text, /(?<![\p{L}\p{N}.,+-])(\d{1,3}(?:[.,]\d+)?)(?:[\s-]*(?:anos|years?|yrs?|岁)|\s*y\/o(?![\p{L}\p{N}])|\s*yo(?![\p{L}\p{N}])|a(?![\p{L}\p{N}]))/u);
-  const ageMonthsRead = singleNumber(text, /(?<![\p{L}\p{N}.,+-])(\d{1,4}(?:[.,]\d+)?)[\s-]*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
+  const numbers = separateMeasurements(text);
+  const weight = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,3}(?:[.,]\d+)?)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])(?!\s*(?:\/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)/u);
+  const age = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,3}(?:[.,]\d+)?)(?:[\s-]*(?:anos|years?|yrs?|岁)|\s*y\/o(?![\p{L}\p{N}])|\s*yo(?![\p{L}\p{N}])|a(?![\p{L}\p{N}]))/u);
+  const ageMonthsRead = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,4}(?:[.,]\d+)?)[\s-]*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
   const ageMonthsValue = ageMonthsRead.value !== null && ageMonthsRead.value >= 0 && ageMonthsRead.value <= 1560 && !ageMonthsRead.conflict ? ageMonthsRead.value : null;
   const ageValue = age.value !== null && age.value >= 0 && age.value <= 130 ? age.value : null;
   const weightValue = weight.value !== null && weight.value >= 1 && weight.value <= 180 ? weight.value : null;
@@ -158,7 +164,7 @@ export function resolveFast(input: string): FastResolution {
   if (matched.length > 1) ambiguities.push('drug');
   const drug = matched.length === 1 ? matched[0]?.drug ?? null : null;
   const doseMentioned = DOSE.test(text);
-  const doseCandidate = singleDose(text);
+  const doseCandidate = singleDose(numbers);
   if (doseCandidate.conflict) ambiguities.push('dose');
   const destinations: FastDestination[] = [];
   const missing: FastMissing[] = [];

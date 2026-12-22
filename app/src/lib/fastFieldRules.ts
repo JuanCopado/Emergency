@@ -1,4 +1,5 @@
 import {canonicalDecimal,AMBIGUOUS_DECIMAL} from './clinicalNumber';
+import { separateMeasurements } from './closedMeasurements';
 import {isDetachedRemainder,parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from './format';
 // Table-driven reading of values written in natural language, for admitted scores and the formulas already connected to TESTS.
 // A rule only extracts what is written, with the unit written beside it. A missing value is asked for, never assumed;
@@ -26,7 +27,8 @@ const unitKey = (token: string) => token.toLowerCase().replace(/[µμ]/g, 'u').r
 const NUMBER = String.raw`(${NUMERIC_TOKEN_PATTERN})(?![\d/])`;
 const JOIN = String.raw`\s*(?:de|del|of|es|is|:|=|a|en)?\s*`;
 
-function numberRule(rule: NumberRule, text: string, out: Extraction) {
+function numberRule(rule: NumberRule, input: string, out: Extraction) {
+  const text = rule.pattern === undefined ? input : separateMeasurements(input);
   const pattern = rule.pattern ?? (rule.before
     ? `${NUMBER}\\s*(?:${rule.labels})`
     : `(?:${rule.labels})${JOIN}${NUMBER}(?:\\s*(%|[^\\s,;()0-9][^\\s,;()]{0,15}(?:\\s+(?:feu|ddu))?))?`);
@@ -94,7 +96,8 @@ function choiceRule(rule: ChoiceRule, text: string, out: Extraction) {
   else if (hits.length > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
 }
 
-function ageRule(rule: AgeRule, text: string, out: Extraction) {
+function ageRule(rule: AgeRule, input: string, out: Extraction) {
+  const text = separateMeasurements(input);
   const values = new Set<string>();
   for (const match of live(text, AGE)) { const n = parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:rule.key,reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
   if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
