@@ -17,7 +17,7 @@ Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-inter
 - Avisos medios y bajos de dependencias (`semver`, `terser`, `minimatch`): sin actualizar.
 
 ## Abierto
-- `pancreatitis`: PA-01 a PA-10 aceptadas por el propietario y registro renovado (22/12/2026; próxima revisión 22/03/2027). Falta la redacción en los demás idiomas. Perfil terapéutico v4 aceptado por el propietario como referencia de adulto, sin activar (22/12/2026; `clinical/qa/PANCREATITIS_PROFILE_V4_20261222.md`).
+- `pancreatitis`: PA-01 a PA-10 aceptadas por el propietario y registro renovado (22/12/2026; próxima revisión 22/03/2027). Traducida a los 13 idiomas restantes como borrador sin revisión médica (`clinical/qa/PANCREATITIS_TRADUCCIONES_20261222.md`). Perfil terapéutico v4 aceptado por el propietario como referencia de adulto, sin activar (22/12/2026; `clinical/qa/PANCREATITIS_PROFILE_V4_20261222.md`).
 - Ventanas de revisión: 120 días en cinco marcos o referencias estables; las demás no cambian (`clinical/qa/REVIEW_WINDOW_POLICY_20261222.json`).
 - Antes del 19/01/2027: revisar la evidencia de `blood-gas-image`, `ct-mri-screenshot`, `ecg-image` y `ophthalmology-image`, prorrogados, o bajarlos a amarillo.
 - Vía de ceftriaxona en endocarditis (ESC 2023, IV frente a IV/IM): decisión del propietario.

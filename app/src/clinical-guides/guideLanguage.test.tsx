@@ -20,7 +20,7 @@ const BATCH3 = ['anaphylaxis', 'pediatric-dka', 'pediatric-acute-asthma', 'pedia
 // Issue #209 · batch 4 (risk order): paediatric reference and time-critical therapeutic guides.
 const BATCH4 = ['pediatric-emergency-medications', 'pediatric-iv-fluid-therapy', 'pediatric-arrhythmias', 'pediatric-adrenal-crisis', 'pediatric-toxicology', 'pediatric-burns'];
 const IMP12_ES = ['hypertensive-emergencies','tension-pneumothorax','cardiac-tamponade-pericardial-emergency','upper-gi-bleeding'];
-const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4, ...IMP12_ES, 'cns-infection'];
+const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4, ...IMP12_ES, 'cns-infection', 'pancreatitis'];
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const DRAFTED = ['es', 'pt'];
 // Owner decision DEC-209-A (07/12/2026): further languages in phases, as unreviewed drafts. Phase 1: Simplified Chinese for the P1 batch.
@@ -39,6 +39,7 @@ const IMP12_DRAFTS: Record<string, string[]> = {
   'upper-gi-bleeding': ALL_DRAFTS,
   'hypertensive-emergencies': ALL_DRAFTS,
   'cns-infection': ALL_DRAFTS,
+  pancreatitis: ALL_DRAFTS,
 };
 const draftedFor = (id: string) => IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 
@@ -237,6 +238,45 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
       : 'diabetes mellitus, doença renal terminal, cirrose hepática ou perturbação por consumo de álcool');
     expect(box).not.toHaveTextContent('life-threatening reaction');
     expect(box.querySelector('input:checked')).toBeNull();
+  });
+
+  // PA-01 to PA-10 (22/12/2026): negations and exceptions are outside the automatic token control, so they are pinned per language.
+  it.each([
+    ['es', 'salino isotónico, NO con Ringer lactato', 'Ayuno durante las primeras 48 h', 'POR SÍ SOLA no justifica iniciar antibióticos', 'no es una regla de alta'],
+    ['pt', 'soro salino isotónico, NÃO com lactato de Ringer', 'Jejum durante as primeiras 48 h', 'ISOLADAMENTE não justifica iniciar antibióticos', 'não é uma regra de alta'],
+    ['zh', '使用等渗盐水扩容，不得使用乳酸林格液', '最初 48 h 禁食', '不得启动抗生素', '并非出院规则'],
+    ['fr', 'soluté salé isotonique, PAS par Ringer lactate', 'Jeûne pendant les premières 48 h', 'À ELLE SEULE ne justifie pas de débuter des antibiotiques', "n'est pas une règle de sortie"],
+    ['de', 'isotoner Kochsalzlösung auffüllen, NICHT mit Ringer-Laktat', 'Nüchtern in den ersten 48 h', 'ALLEIN sind kein Grund für den Beginn von Antibiotika', 'ist keine Entlassungsregel'],
+    ['it', 'soluzione salina isotonica, NON con Ringer lattato', 'Digiuno per le prime 48 h', 'DA SOLO non giustifica di iniziare antibiotici', 'non è una regola di dimissione'],
+    ['ru', 'изотоническим раствором натрия хлорида, НЕ лактатом Рингера', 'Голод в течение первых 48 h', 'САМО ПО СЕБЕ не является основанием для начала антибиотиков', 'не является правилом выписки'],
+    ['ja', '等張食塩液で容量を補充する。乳酸リンゲル液は使用しない', '最初の 48 h は絶食', 'のみでは抗菌薬を開始しない', '退院基準ではない'],
+    ['ko', '등장성 식염수로 용적을 보충한다. 젖산 링거액은 사용하지 않는다', '처음 48 h 동안 금식', '상승만으로는 항생제를 시작하지 않는다', '퇴원 기준이 아니다'],
+    ['hi', 'आइसोटोनिक सलाइन से आयतन बढ़ाएँ, रिंगर लैक्टेट से नहीं', 'पहले 48 h उपवास रखें', 'बढ़ने पर एंटीबायोटिक शुरू न करें', 'छुट्टी का नियम नहीं है'],
+    ['tr', 'izotonik salin ile genişletin, Ringer laktat ile DEĞİL', 'İlk 48 h aç bırakın', 'TEK BAŞINA antibiyotik başlama gerekçesi değildir', 'taburculuk kuralı değildir'],
+    ['id', 'salin isotonik, BUKAN Ringer laktat', 'Puasakan selama 48 h pertama', 'SAJA bukan alasan untuk memulai antibiotik', 'bukan aturan pemulangan'],
+    ['ar', 'بمحلول ملحي متساوي التوتر، وليس برينغر لاكتات', 'صيام خلال أول \u200e48 h', 'وحده لا يبرر بدء المضادات الحيوية', 'ليس قاعدة للخروج'],
+  ])('%s · pancreatitis keeps the PA-04, PA-05, PA-06 and PA-10 safety wording in their own lines', (code, saline, fasting, markers, discharge) => {
+    view('pancreatitis', code);
+    const lines = within(screen.getByTestId('guide-locale-blocks')).getAllByRole('listitem').map((item) => item.textContent ?? '');
+    const line = (n: string) => lines.find((text) => text.startsWith(`PA-${n} |`))!;
+    expect(lines.filter((text) => /^PA-\d\d \|/.test(text)).map((text) => text.slice(3, 5))).toEqual(['01', '02', '03', '04', '05', '06', '07', '08', '09', '10']);
+    expect(line('04')).toContain(saline);
+    expect(line('05')).toContain(fasting);
+    expect(line('06')).toContain(markers);
+    expect(line('10')).toContain(discharge);
+  });
+
+  it('Arabic pancreatitis draft marks every operator and range left-to-right so 24-48 and >14 mg/dL cannot appear reversed', () => {
+    const text = translationCatalog.pancreatitis!.locales.ar!.blocks.map((b) => b.text).join('\n');
+    const loose = [...text.matchAll(/(?<![\u200e\d.-])(?:[<>≤≥]\d|\d+-\d+ (?:h|mmHg|ساعة))/g)].map((m) => m[0]);
+    expect(loose).toEqual([]);
+    expect(text).not.toMatch(/\d(?:--|–)\d/);
+  });
+
+  it('Arabic blocks that open with a Latin identifier keep the right-to-left direction of the draft', () => {
+    view('pancreatitis', 'ar');
+    expect(screen.getByTestId('guide-locale-treatment')).toHaveAttribute('dir', 'rtl');
+    for (const item of within(screen.getByTestId('guide-locale-blocks')).getAllByRole('listitem')) expect(item.getAttribute('style')).toContain('unicode-bidi: isolate');
   });
 
   it.each([
