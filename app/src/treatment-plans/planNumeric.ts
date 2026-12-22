@@ -1,3 +1,4 @@
+import {ageFromMonths} from './convertedAge';
 import { clinicalNumber, numericText, type ClinicalDecimal } from '../lib/clinicalNumber';
 import { parseDecimal } from '../lib/format';
 
@@ -16,6 +17,7 @@ export function readPlanNumber(context:Record<string,PlanContextValue>,field:str
   const raw=context[field];
   if(typeof raw!=='string')return null;
   const entries=context.numericEntries;
+  if(field==='age'&&entries&&typeof entries==='object'&&!Array.isArray(entries)&&entries.ageMonths){const years=ageFromMonths(entries.ageMonths,raw);return years!==null&&years>=min&&years<=max?years:null;}
   const saved=entries&&typeof entries==='object'&&!Array.isArray(entries)?entries[field]:undefined;
   const unit=planNumericUnit(context,field);
   if(['glucose','postGlucose','gasCo2'].includes(field)&&!unit)return null;

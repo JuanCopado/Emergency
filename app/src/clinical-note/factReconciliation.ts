@@ -1,4 +1,5 @@
 import {observationIdentity,resolveNumericObservation,validNumericChoices,unambiguousQuantity,type NumericChoices} from './numericReconciliation';
+import {ageFromMonths} from '../treatment-plans/convertedAge';
 import {clinicalNumber,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
 import {parseDecimal,parseMatchedDecimal} from '../lib/format';
 /**
@@ -22,6 +23,7 @@ export const RECON_FIELDS: readonly ReconField[] = ['weight', 'age', 'bp', 'gluc
 export type ReconSource = {
   id: string; text: string; docId: string;
   quantity?:ClinicalDecimal;
+  ageMonths?:ClinicalDecimal;
   /** Written order of the fragment across batches (batch first, then offset). */
   order: number;
   /** Offset of the fragment inside its document, when known. */
@@ -112,6 +114,11 @@ const MENTIONS: [ReconField, RegExp][] = [
 export function observationsOf(source: ReconSource): ReconObservation[] {
   const offset = source.offset ?? 0;
   const base = { sourceId: source.id, docId: source.docId, order: source.order, literal: source.text };
+  if(source.field==='age'&&source.ageMonths){
+    const years=ageFromMonths(source.ageMonths);
+    const raw=source.ageMonths.origin.kind==='decimal_control'?numericText(source.ageMonths):source.ageMonths.origin.raw;
+    if(years!==null&&source.text===raw+' months')return [{...base,field:'age',value:String(years),unit:'years',offset,role:'stated',written:source.text}];
+  }
   if (source.field) {
     const value = source.text.trim();
     const unit=source.field==='weight'?'kg':'years';

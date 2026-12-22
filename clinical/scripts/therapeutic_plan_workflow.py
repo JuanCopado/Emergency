@@ -12,7 +12,7 @@ import hashlib
 import hmac
 import json
 import math
-from clinical_note_numeric import valid_therapy_context
+from clinical_note_numeric import valid_therapy_context,numeric_trace
 import os
 from pathlib import Path
 import re
@@ -334,6 +334,7 @@ def export_sections(note):
     if not review_current:
         scope = ("Borrador: no constituye una pauta validada.", "Rascunho: não constitui um plano validado.", "Draft: this is not a validated treatment plan.", "草稿：这不是已验证的治疗方案。")[position]
     source_lines = [f'{source["module_id"]} | {source["path"]} | SHA-256 {source["sha256"]}' for source in plan["source_refs"]]
+    source_lines.extend(numeric_trace(plan.get("context",{}),plan.get("context",{}),{"weight_kg":"kg"}))
     source_lines.extend(f"[{update['state']}] {update['message']}" for update in plan.get("flow", {}).get("source_updates", []))
     sections.append((labels[6], [scope, f'Plan: {plan["plan_id"]}', f'SHA-256: {review.get("plan_digest", "not-reviewed")}', f'Source revision: {plan["source_revision"]}', *source_lines]))
     return sections

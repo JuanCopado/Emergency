@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {useTranslation} from 'react-i18next';
 import { numericText, type ClinicalDecimal, type NumericEntry } from './clinicalNumber';
 
@@ -8,6 +8,7 @@ export function useNumericEntries(scope: string) {
   const {i18n}=useTranslation();
   const context = `${scope}\u0000${i18n.resolvedLanguage}`;
   const [entries, setEntries] = useState<Record<string, { context: string; value: ClinicalDecimal }>>({});
+  useEffect(()=>setEntries(old=>Object.fromEntries(Object.entries(old).map(([key,saved])=>[key,saved.context===context?saved:{...saved,context:saved.context+'\u0000expired'}]))),[context]);
   const remember = useCallback((field: string, value: NumericEntry) => setEntries(old => {
     const next = { ...old };
     if (typeof value === 'object') next[field] = { context, value };

@@ -269,7 +269,8 @@ function ClinicalNoteEditor(){
  };
  const ageNumber=clinicalNumber(noteEntry('age',age,ageUnit),{unit:ageUnit,minimum:'0'});
  const vitalUnits:Record<string,string>={hr:'bpm',rr:'breaths/min',spo2:'%',temp:'°C',gcs:''};
- const vitalNumber=(field:keyof typeof vitalDraft)=>clinicalNumber(noteEntry('vital.'+field,vitalDraft[field],vitalUnits[field]??''),{unit:vitalUnits[field]??''});
+ const vitalContract=(field:keyof typeof vitalDraft)=>({unit:vitalUnits[field]??'',...(field==='gcs'?{integer:true,minimum:'3',maximum:'15'}:{})});
+ const vitalNumber=(field:keyof typeof vitalDraft)=>clinicalNumber(noteEntry('vital.'+field,vitalDraft[field],vitalUnits[field]??''),vitalContract(field));
 
  const [therapyAllergiesReviewed,setTherapyAllergiesReviewed]=useNoteDraftField('therapyAllergiesReviewed');
  const [therapeuticPlan,setTherapeuticPlan]=useNoteDraftField('therapeuticPlan');
@@ -881,9 +882,9 @@ function ClinicalNoteEditor(){
  const spo2OutOfRange=vitalDraft.spo2!==''&&(draftSpo2===null||draftSpo2<0||draftSpo2>100);
  function addVital(){
    if(spo2OutOfRange)return;
-   for (const key of ['hr','rr','spo2','temp'] as const) {
+   for (const key of ['hr','rr','spo2','temp','gcs'] as const) {
      if (vitalDraft[key].trim() && vitalNumber(key)===null) {
-       setApiError(ui('{{label}}: introduce un número finito con punto decimal.', {label:ui(({hr:'FC',rr:'FR',spo2:'SpO₂',temp:'T °C'} as const)[key])}));
+       setApiError(ui('{{label}}: introduce un número finito con punto decimal.', {label:ui(({hr:'FC',rr:'FR',spo2:'SpO₂',temp:'T °C',gcs:'GCS'} as const)[key])}));
        return;
      }
    }
@@ -896,6 +897,7 @@ function ClinicalNoteEditor(){
    setVitalSets(v=>[...v,item]);
    setTimeline(v=>[...v,{time_label:item.time_label||'Constantes',event:`Constantes: TA ${item.bp||'—'} · FC ${item.hr??'—'} · FR ${item.rr??'—'} · SpO₂ ${item.spo2??'—'}%`,source:'clinician_entry'}]);
    setVitalDraft({time:'',bp:'',hr:'',rr:'',spo2:'',oxygen:'',temp:'',gcs:''});
+   draftSession.setDraft(current=>({...current,noteNumericEntries:Object.fromEntries(Object.entries(current.noteNumericEntries??{}).filter(([key])=>!key.startsWith('vital.')))}));
    touch();
  }
  function removePersisted(card:McdtCard){
@@ -1115,7 +1117,7 @@ function ClinicalNoteEditor(){
    {tab==='exam'&&<section className="space-y-4">
     <EpisodeHistoryProjection sections={['exam']} onOpenHistory={()=>setTab('text')}/>
     <div className={card}><h2 className="text-lg font-bold">{ui("Constantes seriadas")}</h2><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {([['time',ui("Hora")],['bp',ui("TA")],['hr',ui("FC")],['rr',ui("FR")],['spo2','SpO₂'],['oxygen',ui("O₂ / dispositivo")],['temp',ui("T °C")],['gcs','GCS']] as const).map(([key,label])=><label key={key}><span className="label">{label}</span>{key in vitalUnits?<ClinicalNumericInput className="input" aria-label={label} scope={`note:${encounter}:vital:${key}`} contract={{unit:vitalUnits[key]??''}} value={noteEntry('vital.'+key,vitalDraft[key],vitalUnits[key]??'')} onChange={value=>setNoteNumber('vital.'+key,value,vitalUnits[key]??'')}/>:<input className="input" value={vitalDraft[key]} onChange={e=>setVitalDraft(v=>({...v,[key]:e.target.value}))}/>}</label>)}
+      {([['time',ui("Hora")],['bp',ui("TA")],['hr',ui("FC")],['rr',ui("FR")],['spo2','SpO₂'],['oxygen',ui("O₂ / dispositivo")],['temp',ui("T °C")],['gcs','GCS']] as const).map(([key,label])=><label key={key}><span className="label">{label}</span>{key in vitalUnits?<ClinicalNumericInput className="input" aria-label={label} scope={`note:${encounter}:vital:${key}`} contract={vitalContract(key)} value={noteEntry('vital.'+key,vitalDraft[key],vitalUnits[key]??'')} onChange={value=>setNoteNumber('vital.'+key,value,vitalUnits[key]??'')}/>:<input className="input" value={vitalDraft[key]} onChange={e=>setVitalDraft(v=>({...v,[key]:e.target.value}))}/>}</label>)}
     </div>
     {spo2OutOfRange&&<p role="alert" className="text-danger">SpO₂: 0–100 %</p>}
     <button type="button" className="btn-primary mt-3" disabled={spo2OutOfRange} onClick={addVital}>{ui("Adicionar constantes")}</button>

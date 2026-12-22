@@ -276,6 +276,12 @@ const proposal = {
 } as unknown as NonNullable<TherapeuticFlow['infusion_proposal']>;
 
 describe('infusion proposal and recorded tests', () => {
+  it('N6: explicit zero dose reaches the unchanged nonnegative server contract, while negative remains blocked',()=>{
+    const changes:unknown[]=[];render(<InfusionProposal proposal={proposal} c={c} locale="es" busy={false} onChange={patch=>changes.push(patch)}/>);
+    fireEvent.change(screen.getByLabelText(c.infusionDoseInput),{target:{value:'0'}});expect(screen.getByRole('button',{name:c.infusionApplyInputs})).toBeEnabled();fireEvent.click(screen.getByRole('button',{name:c.infusionApplyInputs}));expect(wireValues(changes)[0]).toMatchObject({dose_mcg_min:0});
+    fireEvent.change(screen.getByLabelText(c.infusionDoseInput),{target:{value:'-1'}});expect(screen.getByRole('button',{name:c.infusionApplyInputs})).toBeDisabled();
+  });
+
   it('shows the service values without computing a rate and asks for a volume', () => {
     const changes: unknown[] = [];
     render(<InfusionProposal proposal={proposal} c={c} locale="es" busy={false} onChange={patch => changes.push(patch)} />);
@@ -301,11 +307,11 @@ describe('infusion proposal and recorded tests', () => {
     expect(mergeInfusionPatch({ final_volume_ml: 100, base_amount_mg: 1, concentration_multiplier: 2 }, { dose_mcg_min: 6 })).toEqual({ final_volume_ml: 100, base_amount_mg: 1, concentration_multiplier: 2, dose_mcg_min: 6 });
   });
 
-  it('blocks a non-positive or non-numeric dose, amount or custom volume', () => {
+  it('blocks a negative or non-numeric dose, amount or custom volume', () => {
     const changes: unknown[] = [];
     render(<InfusionProposal proposal={proposal} c={c} locale="es" busy={false} onChange={patch => changes.push(patch)} />);
     const [dose, amount, custom] = screen.getAllByRole('textbox') as HTMLInputElement[];
-    fireEvent.change(dose as HTMLInputElement, { target: { value: '0' } });
+    fireEvent.change(dose as HTMLInputElement, { target: { value: '-1' } });
     fireEvent.change(amount as HTMLInputElement, { target: { value: 'x' } });
     fireEvent.change(custom as HTMLInputElement, { target: { value: '-3' } });
     expect(screen.getAllByRole('alert').length).toBeGreaterThanOrEqual(3);

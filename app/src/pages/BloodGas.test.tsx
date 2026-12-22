@@ -270,3 +270,10 @@ describe('BloodGas medical review',()=>{
     expect(screen.queryByRole('region',{name:'Resultado revisable'})).toBeNull();
   });
 });
+
+it('a new source page retains its fresh literal values and never inherits the previous review or decimal intent',async()=>{
+ vi.stubGlobal('fetch',vi.fn(async(route:string)=>({ok:true,json:async()=>route.endsWith('/session')?{token:'synthetic-session',synthetic_only:true,extraction_available:true,required_platform:'win32'}:{ticket:'two-pages',pages:[{...structuredClone(page),fields:[{...row,number:'7.280'}]},{...structuredClone(page),source_page:2,fields:[{...row,number:'7.30',raw:'pH 7.30'}]}]}})));
+ const user=await open('arterial');await user.click(screen.getByRole('button',{name:'7.28'}));await user.selectOptions(screen.getByLabelText('Página y muestra'),'1');
+ expect(screen.getByLabelText('pH cifra')).toHaveValue('7.30');expect(screen.getByLabelText('Revisión de pH')).toHaveValue('pending');expect(screen.getByLabelText('Cotejo visual de pH')).not.toBeChecked();
+ await user.selectOptions(screen.getByLabelText('Página y muestra'),'0');expect(screen.getByLabelText('pH cifra')).toHaveValue('7.280');expect(screen.getByRole('button',{name:'7.28'})).toBeEnabled();
+});

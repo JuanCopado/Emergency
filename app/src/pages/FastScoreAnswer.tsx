@@ -1,3 +1,4 @@
+import {NumericProvenance} from '../components/NumericProvenance';
 import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
 import { decimalBoundary, numericText, numericTransport, type NumericEntry } from '../lib/clinicalNumber';
 import { useNumericEntries } from '../lib/useNumericEntries';
@@ -144,7 +145,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
                   })}
                 </select>
               ) : (
-                <ClinicalNumericInput id={id} data-testid={`fast-score-field-${field.key}`} className="input w-full" contract={{unit:field.unit??'',integer:field.integer,...(field.minimum!=null?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!=null?{maximum:decimalBoundary(field.maximum)}:{})}} scope={`fast-score:${source}:${scoreId}:${field.key}:${inputContext.id}`} value={numericEntry(field.key,values[field.key]??'',field.unit??'')} onChange={value=>edit(field.key,value)} aria-invalid={checked.invalid.includes(field.key) || (blocked.has(field.key) && !values[field.key])} />
+                <ClinicalNumericInput aria-label={label(field.key,field.label)} id={id} data-testid={`fast-score-field-${field.key}`} className="input w-full" contract={{unit:field.unit??'',integer:field.integer,...(field.minimum!=null?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!=null?{maximum:decimalBoundary(field.maximum)}:{})}} scope={`fast-score:${source}:${scoreId}:${field.key}:${inputContext.id}`} value={numericEntry(field.key,values[field.key]??'',field.unit??'')} onChange={value=>edit(field.key,value)} aria-invalid={checked.invalid.includes(field.key) || (blocked.has(field.key) && !values[field.key])} />
               )}
               {field.key === 'temperature_c' && extraction.unitNotes.includes('temperature_c') && fromText.has('temperature_c') && <p className="text-xs text-warn">{c.unitAssumed}</p>}
             </div>
@@ -181,6 +182,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
           <p className="text-sm">{result.clinical_status}</p>
         </section>
       )}
-    </section>
+      <NumericProvenance entries={result?.numeric_provenance}/>
+  </section>
   );
 }

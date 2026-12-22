@@ -1,6 +1,6 @@
 import {episodeNumber} from './episodeNumeric';
 import type {PlanContextValue} from './planNumeric';
-import {AMBIGUOUS_DECIMAL,clinicalNumber,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
+import {AMBIGUOUS_DECIMAL,clinicalNumber,numericText,numericTransport,type ClinicalDecimal} from '../lib/clinicalNumber';
 import {parseDecimal,parseMatchedDecimal} from '../lib/format';
 import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
@@ -249,6 +249,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const ageEntry=source.noteNumericEntries?.age;
   const rawAge=ageEntry&&numericText(ageEntry)===source.age?clinicalNumber(ageEntry,{unit:source.ageUnit}):/^\d+(?:\.\d+)?$/u.test(source.age)?parseDecimal(source.age):null;
   const age=rawAge===null?null:rawAge/(source.ageUnit==='months'?12:1);
+  const ageMonths=source.ageUnit==='months'?(ageEntry&&numericText(ageEntry)===source.age?ageEntry:numericTransport(source.age,{unit:'months'})):undefined;
   const weightEntry=source.noteNumericEntries?.therapyWeight;
   const manualWeight=weightEntry&&numericText(weightEntry)===source.therapyWeight?clinicalNumber(weightEntry,{unit:'kg',minimum:'1',maximum:'180'}):/^\d+(?:\.\d+)?$/u.test(source.therapyWeight)?parseDecimal(source.therapyWeight):null;
   if(source.age!==''&&rawAge===null&&!(source.ageUnit==='years'&&AMBIGUOUS_DECIMAL.test(source.age)))held.add('age');
@@ -428,7 +429,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   current.filter(item=>{const date=effectiveDate(item);return !staleItems.has(item.key)&&(!note.referenceDate||date===null||date===note.referenceDate);})
     .forEach((item,index)=>reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,order:index+1}));
   // Include independently entered demographics and measured vitals in the same review footprint.
-  if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:String(age),...(source.ageUnit==='years'?{quantity:ageEntry}:{}),docId:'episode',order:0,field:'age'});
+  if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:source.ageUnit==='months'?(ageMonths?.origin.kind==='decimal_control'?numericText(ageMonths):ageMonths?.origin.raw??source.age)+' months':String(age),...(source.ageUnit==='years'?{quantity:ageEntry}:{ageMonths:ageMonths??undefined}),docId:'episode',order:0,field:'age'});
   else if(source.age!==''&&source.ageUnit==='years')reconSources.unshift({id:'form-age',text:source.age,quantity:ageEntry,docId:'episode',order:0,field:'age'});
   for(const [index,vital] of (source.vitalSets??[]).entries()){
     if(manualBaselineLabel.test(vital.time_label??''))continue;
@@ -506,6 +507,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   // Carry only quantities supported by the final, unrestricted effective value.
   // Temporal/conflict guards below reconciliation remain authoritative.
   for(const [key,entry] of Object.entries(numericEntries))if(values[key as Field]!==numericText(entry)||conflicts.includes(key as Field))delete numericEntries[key];
+  if(ageMonths&&values.age===String(age)&&!conflicts.includes('age'))numericEntries.ageMonths=ageMonths;
   return {reviewLiterals,...(Object.keys(numericEntries).length?{numericEntries}:{}),caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
     blocking,allergies,meds,reconciliation,needsReview,baselines,notices};
 }
@@ -517,6 +519,7 @@ export function contextForPlan<T extends Record<string,PlanContextValue>>(local:
   if(Object.hasOwn(local,'numericEntries'))merged.numericEntries=entries&&typeof entries==='object'&&!Array.isArray(entries)&&(!episode.caseText||episode.caseText===local.caseText)?Object.fromEntries(Object.entries(entries).filter(([key])=>!Object.hasOwn(episode.values,key)&&!episode.conflicts.includes(key as Field))):{};
   const episodeEntries=Object.fromEntries(Object.entries(episode.numericEntries??{}).filter(([key,entry])=>
     episode.values[key as Field]===numericText(entry)&&!episode.conflicts.includes(key as Field)&&clinicalNumber(entry,{unit:entry.unit})!==null));
+  if(episode.numericEntries?.ageMonths&&episode.values.age&&!episode.conflicts.includes('age'))episodeEntries.ageMonths=episode.numericEntries.ageMonths;
   if(Object.keys(episodeEntries).length)merged.numericEntries={...(typeof merged.numericEntries==='object'?merged.numericEntries:{}),...episodeEntries};
   for(const key of episode.conflicts)merged[key]='';
   if(episode.conflicts.includes('weight'))merged.resuscitationWeight='';

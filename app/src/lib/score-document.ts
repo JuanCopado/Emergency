@@ -1,5 +1,4 @@
 import {AMBIGUOUS_DECIMAL,clinicalNumber,numericText,structuredDecimal,decimalBoundary,type ClinicalDecimal} from './clinicalNumber';
-import {NUMERIC_TOKEN_PATTERN} from './format';
 export type Field = { key:string; label:string; type:'number'|'choice'; unit?:string; minimum?:number|null; maximum?:number|null; integer?:boolean; optional:boolean; options?:{value:string|number|boolean;label:string;aliases?:string[]}[] };
 export type Candidate = { value:string; source:string; numeric?:ClinicalDecimal; unresolved?:'ambiguous'|'invalid' };
 export type Sample = { label:string; lines:string[]; blockNumber:number; pageNumber?:number };
@@ -27,13 +26,12 @@ export function candidates(fields:Field[], lines:string[]) {
         if (!option) continue;
         value = JSON.stringify(option.value);
       } else {
-        const match = new RegExp('^'+NUMERIC_TOKEN_PATTERN,'iu').exec(raw);
-        if (!match || !canonicalMicro(source).trimEnd().endsWith(canonicalMicro(field.unit ?? '')) || raw.slice(match[0].length).trim() !== fold(field.unit ?? '')) {
-          // A rejected observation is evidence, not absence. Do not allow its
-          // numeric prefix to become a valid value under the requested unit.
+        const unit=field.unit??'',suffix=fold(unit);
+        const rawNumber=(suffix?raw.slice(0,-suffix.length):raw).trimEnd();
+        if (!canonicalMicro(source).trimEnd().endsWith(canonicalMicro(unit)) || suffix&&!raw.endsWith(suffix)) {
+          // Keep rejected observations visible; a valid sibling never replaces them.
           (found[field.key]??=[]).push({value:source,source,unresolved:'invalid'});continue;
         }
-        const rawNumber=match[0],unit=field.unit??'';
         const n=clinicalNumber(rawNumber,{unit,integer:field.integer,...(field.minimum!=null?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!=null?{maximum:decimalBoundary(field.maximum)}:{})});
         if(n===null){value=rawNumber;unresolved=AMBIGUOUS_DECIMAL.test(rawNumber)?'ambiguous':'invalid';}
         else {numeric=structuredDecimal(rawNumber,unit,{kind:'validated_text',raw:rawNumber})??undefined;value=numeric?numericText(numeric):rawNumber;}

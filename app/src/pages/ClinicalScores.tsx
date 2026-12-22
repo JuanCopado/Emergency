@@ -1,4 +1,5 @@
-import { clinicalNumber, numericTransport, decimalBoundary, numericText, type NumericEntry } from '../lib/clinicalNumber';
+import {NumericProvenance} from '../components/NumericProvenance';
+import { clinicalNumber, numericTransport, decimalBoundary, numericText, type NumericEntry,type ClinicalDecimal } from '../lib/clinicalNumber';
 import { useNumericEntries } from '../lib/useNumericEntries';
 import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
 import { applicable } from './scoreReviewRules';
@@ -25,7 +26,7 @@ import type { Field } from '../lib/score-document';
 
 type Score = {id:string;name:string;use:string;measures:string;version?:string;formula?:string;execution_note?:string;source_url:string;bands?:string[];fields:Field[]};
 type Catalog = {revision:string;scores:Score[];total_scales:number;total_formulas:number;evidence:{status:string}};
-type Response = {score_id:string;revision:string;inputs?:Record<string,unknown>;result:Record<string,unknown>;clinical_status:string};
+type Response = {numeric_provenance?:Record<string,ClinicalDecimal>;score_id:string;revision:string;inputs?:Record<string,unknown>;result:Record<string,unknown>;clinical_status:string};
 class ScoreServiceError extends Error {}
 const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/,'');
 async function post<T>(path:string, body:unknown, signal?:AbortSignal):Promise<T> {
@@ -142,7 +143,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
             {f.type==='choice'?<select data-field={f.key} className="input" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}><option value="">{t('scores.unrecorded')}</option>{visibleScoreOptions(f.options).map(o=>{
               const explanation = news2SpO2ScaleLabel(score.id, f.key, o.value);
               return <option key={JSON.stringify(o.value)} value={JSON.stringify(o.value)} lang={explanation ? 'es' : textLang(o.label)}>{explanation ?? local(o.label)}</option>;
-            })}</select>:<ClinicalNumericInput data-field={f.key} className="input" contract={{unit:f.unit??'',integer:f.integer,...(f.minimum!=null?{minimum:decimalBoundary(f.minimum)}:{}),...(f.maximum!=null?{maximum:decimalBoundary(f.maximum)}:{})}} scope={`scores:${id}:${mode}:${f.key}`} value={numeric.entry(f.key,values[f.key]??'',f.unit??'')} onChange={value=>edit(f.key,value)}/>}
+            })}</select>:<ClinicalNumericInput aria-label={local(f.label)+(f.unit?` (${f.unit})`:'')} data-field={f.key} className="input" contract={{unit:f.unit??'',integer:f.integer,...(f.minimum!=null?{minimum:decimalBoundary(f.minimum)}:{}),...(f.maximum!=null?{maximum:decimalBoundary(f.maximum)}:{})}} scope={`scores:${id}:${mode}:${f.key}`} value={numeric.entry(f.key,values[f.key]??'',f.unit??'')} onChange={value=>edit(f.key,value)}/>}
             <span className="text-xs text-muted">{t(f.optional?'scores.optional':'scores.required')}{f.type==='number'?` · ${t(f.integer?'scores.integer':'scores.finite')}${f.minimum!=null?` ≥ ${f.minimum}`:''}${f.maximum!=null?` ≤ ${f.maximum}`:''}`:''}</span>
           </label>})}</div>
           <div className="flex gap-2"><button className="btn-primary" disabled={busy} type="submit">{t(busy?'scores.calculating':id==='grace-2'?'scores.validateGrace':'scores.calculate')}</button><button className="btn-ghost" type="button" onClick={clear}>{t('scores.reset')}</button></div>
@@ -156,11 +157,12 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
               <div lang="en" dir="ltr">
                 <ClinicalValue value={result.inputs} sourceLanguage="en" />
                 <ClinicalValue value={result.result} sourceLanguage="en" />
-                <small>{result.revision}</small>
+                <NumericProvenance entries={result.numeric_provenance}/><small>{result.revision}</small>
               </div>
             </article>, document.body)}
         {result&&<section ref={resultRef} tabIndex={-1} aria-label={t('scores.result')} aria-live="polite" className="card p-4 space-y-3">
           <h2 className="text-xl font-bold">{t('scores.result')}</h2>
+          <NumericProvenance entries={result.numeric_provenance}/>
           {extended&&id!=='news2'?<ReviewResult data={result.result} lang={lang} use={local(score.use)}/>:<>
           {result.result.total!=null&&<p className="text-3xl font-bold">{t('scores.points',{value:String(result.result.total)})}</p>}
           {typeof result.result.official_calculator==='string'&&<a className="btn-primary" href={result.result.official_calculator} target="_blank" rel="noreferrer">{t('scores.officialGrace')}</a>}

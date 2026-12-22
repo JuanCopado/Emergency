@@ -215,7 +215,7 @@ export default function BloodGas() {
             <rect x={box[0]} y={box[1]} width={box[2]-box[0]} height={box[3]-box[1]} fill="none" stroke="#2563eb" strokeWidth={3}/>
             {focus!==null && rows[focus]?.bbox && <rect x={rows[focus].bbox![0]} y={rows[focus].bbox![1]} width={rows[focus].bbox![2]-rows[focus].bbox![0]} height={rows[focus].bbox![3]-rows[focus].bbox![1]} fill="none" stroke="#dc2626" strokeWidth={3}/>}
           </svg>
-          <div className="grid grid-cols-2 gap-2">{['Izquierda','Arriba','Derecha','Abajo'].map((label,i)=><label key={label}>{label} (px)<ClinicalNumericInput aria-label={label+' del área'} className="input" contract={{unit:'px',minimum:'0',integer:true}} scope={`blood-gas:${doc.ticket}:${index}:box:${i}`} value={boxInputs[i]??String(Math.round(box[i]!))} onChange={value=>{invalidate();setAreaDirty(true);setBoxInputs(old=>{const next=[...old];next[i]=value;return next;});const number=clinicalNumber(value,{unit:'px',minimum:'0',integer:true});if(number!==null)setBox(old=>old.map((v,j)=>j===i?number:v) as Box);}}/></label>)}</div>
+          <div className="grid grid-cols-2 gap-2">{['Izquierda','Arriba','Derecha','Abajo'].map((label,i)=><label key={label}>{label} (px)<ClinicalNumericInput key={`${doc.ticket}:${index}:${i}`} aria-label={label+' del área'} className="input" contract={{unit:'px',minimum:'0',integer:true}} scope={`blood-gas:${doc.ticket}:${index}:box:${i}`} value={boxInputs[i]??String(Math.round(box[i]!))} onChange={value=>{invalidate();setAreaDirty(true);setBoxInputs(old=>{const next=[...old];next[i]=value;return next;});const number=clinicalNumber(value,{unit:'px',minimum:'0',integer:true});if(number!==null)setBox(old=>old.map((v,j)=>j===i?number:v) as Box);}}/></label>)}</div>
           <button type="button" className="btn-ghost" disabled={!boxValid || regions.length>=16 || box[2]-box[0]<8 || box[3]-box[1]<8} onClick={()=>{invalidate();setAreaDirty(true);setRegions(old=>[...old,{page:page.source_page,bbox:[...box],label:'Área '+(old.length+1)}]);}}>Añadir área de muestra</button>
           <ul className="space-y-2">{regions.map((r,i)=><li key={i}>{r.label} · página {r.page} · {r.bbox.map(Math.round).join(', ')} <button type="button" className="underline" onClick={()=>{invalidate();setRegions(old=>old.filter((_,j)=>i!==j));}}>Quitar área {i+1}</button></li>)}</ul>
           <button type="button" className="btn-ghost" onClick={()=>{invalidate();setRegions([]);setBoxInputs([]);setBox([...page.region]);setAreaDirty(false);}}>Descartar selección de áreas</button>
@@ -254,7 +254,7 @@ export default function BloodGas() {
                 onChange={e=>{invalidate();setMetadata(old=>old.map((v,j)=>i===j?{...v,reason:e.target.value}:v));}}/></label>}
             </article>)}
           </section>}
-          {rows.map((f,i)=><article className="card space-y-2 p-3" key={i}>
+          {rows.map((f,i)=><article className="card space-y-2 p-3" key={`${doc.ticket}:${index}:${i}`}>
             <button type="button" className="font-bold underline" onClick={()=>setFocus(i)}>Localizar {f.name}</button>
             <p className="text-sm">Lectura literal: {f.raw} · Origen: {f.origin} · Cotejo: {f.visual_check}</p>
             {f.warning && <p className="text-sm" role="note">{f.warning}</p>}

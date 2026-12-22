@@ -195,7 +195,7 @@ export function InfusionProposal({ proposal, c, locale, busy, onChange,onNumeric
   const [amountText, setAmountText] = useState<NumericEntry | null>(null);
   const [doseText, setDoseText] = useState<NumericEntry | null>(null);
   const [volumeText, setVolumeText] = useState<NumericEntry | null>(null);
-  const positive = (text:NumericEntry,unit:string) => clinicalNumber(text,{unit,minimum:'0',exclusiveMinimum:true});
+  const positive = (text:NumericEntry,unit:string) => clinicalNumber(text,{unit,minimum:'0',exclusiveMinimum:unit!=='mcg/min'});
   const amountShown = amountText ?? String(proposal.amount_mg);
   const doseShown = doseText ?? String(proposal.dose_mcg_min);
   const amountValid = positive(amountShown,'mg') !== null;
@@ -206,7 +206,7 @@ export function InfusionProposal({ proposal, c, locale, busy, onChange,onNumeric
     <p className="font-semibold">{c.infusionProposalTitle}</p>
     <p>{c.infusionDose}: <strong>{formatCanonicalNumber(proposal.dose_mcg_min, locale)} mcg/min</strong> · {c.infusionInitialDose}: {formatCanonicalNumber(proposal.initial_dose_mcg_min, locale)} mcg/min · {c.infusionNoWeight}</p>
     <div className="grid gap-2 sm:grid-cols-2">
-      <label><span className="label">{c.infusionDoseInput}</span><ClinicalNumericInput className="input" aria-label={c.infusionDoseInput} scope="flow:infusion:dose" contract={{unit:'mcg/min',minimum:'0',exclusiveMinimum:true}} aria-invalid={!doseValid || undefined} value={doseShown} disabled={busy} onChange={value=>{setDoseText(value);onNumericEdit?.();}}/>{!doseValid && <span role="alert" className="mt-1 block text-danger">{c.prepInvalid}</span>}</label>
+      <label><span className="label">{c.infusionDoseInput}</span><ClinicalNumericInput className="input" aria-label={c.infusionDoseInput} scope="flow:infusion:dose" contract={{unit:'mcg/min',minimum:'0'}} aria-invalid={!doseValid || undefined} value={doseShown} disabled={busy} onChange={value=>{setDoseText(value);onNumericEdit?.();}}/>{!doseValid && <span role="alert" className="mt-1 block text-danger">{c.prepInvalid}</span>}</label>
       <label><span className="label">{c.infusionAmountInput}</span><ClinicalNumericInput className="input" aria-label={c.infusionAmountInput} scope="flow:infusion:amount" contract={{unit:'mg',minimum:'0',exclusiveMinimum:true}} aria-invalid={!amountValid || undefined} value={amountShown} disabled={busy} onChange={value=>{setAmountText(value);onNumericEdit?.();}}/>{!amountValid && <span role="alert" className="mt-1 block text-danger">{c.prepInvalid}</span>}</label>
     </div>
     <button type="button" className="btn-ghost" disabled={busy || !amountValid || !doseValid} onClick={() => { const amount = positive(amountShown,'mg'); const dose = positive(doseShown,'mcg/min'); if (amount !== null && dose !== null) { setAmountText(null); setDoseText(null); choose({ amount_mg: numericTransport(amountShown,{unit:'mg'})!, dose_mcg_min: numericTransport(doseShown,{unit:'mcg/min'})! }); } }}>{c.infusionApplyInputs}</button>

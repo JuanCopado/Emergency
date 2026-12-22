@@ -89,6 +89,17 @@ class NumericNoteRoutes(unittest.TestCase):
             numeric_provenance={'spo2':selected('1.000','1','%')})]
         self.assertIn('NUMERIC_PROVENANCE_MISMATCH',[issue['code'] for issue in validate_for_analysis(note)])
 
+    def test_N6_zero_dose_preserves_the_existing_nonnegative_infusion_contract(self):
+        body=request('adult-arrhythmias')
+        body['intent']['query']='Isoprenalina, BAV completo, 80 años'
+        body['facts']={'infusion_proposal':{'dose_mcg_min':dict(schema='clinical-decimal/v1',whole='0',fraction='',unit='mcg/min',origin={'kind':'validated_text','raw':'0'})}}
+        result=generate(body)
+        self.assertFalse(result['blocked'],result)
+        self.assertEqual(result['flow']['infusion_proposal']['dose_mcg_min'],0)
+        body['facts']['infusion_proposal']['dose_mcg_min']['whole']='-1'
+        with self.assertRaises(ValueError):
+            generate(body)
+
     def test_H11_skipped_extended_fields_are_neither_interpreted_nor_echoed_as_validated(self):
         forms=json.loads((Path(__file__).resolve().parents[1]/'calculators/review-fields.json').read_text(encoding='utf-8'))
         fields=forms['pecarn-head-injury']

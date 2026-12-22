@@ -52,3 +52,10 @@ it('H8 H10: choosing a unit preserves original text and withdraws the old struct
  function Unit(){const [unit,setUnit]=useState('mmol/L');const [value,setValue]=useState<NumericEntry>('1.000');return <><button onClick={()=>setUnit('mg/dL')}>unit</button><ClinicalNumericInput retainSourceTextOnUnitChange aria-label="value" scope="sample" contract={{unit}} value={value} onChange={setValue}/><output data-testid="unit-engine">{clinicalNumber(value,{unit})??'BLOCKED'}</output></>;}
  render(<Unit/>);fireEvent.click(screen.getByRole('button',{name:'1 mmol/L'}));expect(screen.getByTestId('unit-engine')).toHaveTextContent('1');fireEvent.click(screen.getByRole('button',{name:'unit'}));expect(screen.getByRole('textbox',{name:'value'})).toHaveValue('1.000');expect(screen.getByTestId('unit-engine')).toHaveTextContent('BLOCKED');
 });
+
+it('H1: a choice expires while its control is hidden and cannot revive in the original language',async()=>{
+ await act(()=>i18n.changeLanguage('es'));
+ function Hidden(){const [show,setShow]=useState(true),[raw,setRaw]=useState('');const n=useNumericEntries('hidden');const value=n.entry('value',raw,'kg');return <><button onClick={()=>setShow(v=>!v)}>toggle</button>{show&&<ClinicalNumericInput aria-label="hidden-weight" scope="hidden" contract={{unit:'kg'}} value={value} onChange={v=>{n.remember('value',v);setRaw(numericText(v));}}/>}<output data-testid="hidden-engine">{clinicalNumber(value,{unit:'kg'})??'BLOCKED'}</output></>;}
+ render(<Hidden/>);fireEvent.change(screen.getByRole('textbox'),{target:{value:'1.000'}});fireEvent.click(screen.getByRole('button',{name:'1 kg'}));fireEvent.click(screen.getByRole('button',{name:'toggle'}));
+ await act(()=>i18n.changeLanguage('en'));expect(screen.getByTestId('hidden-engine')).toHaveTextContent('BLOCKED');await act(()=>i18n.changeLanguage('es'));expect(screen.getByTestId('hidden-engine')).toHaveTextContent('BLOCKED');fireEvent.click(screen.getByRole('button',{name:'toggle'}));expect(screen.getByRole('button',{name:'1 kg'})).toBeEnabled();
+});

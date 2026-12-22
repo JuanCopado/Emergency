@@ -26,3 +26,10 @@ describe('H4/H5 · document observations never disappear or lose numeric provena
     expect(clinicalNumber(result[0]!.value,{unit:'mg/dL'})).toBeNull();
   });
 });
+
+it('a unit beginning with digits is peeled as a unit, without absorbing it into the quantity or accepting grouped numbers',()=>{
+ const field={key:'platelets',label:'Plaquetas',type:'number' as const,optional:false,unit:'10³/µL'};
+ const valid=candidates([field],['Plaquetas: 200 10³/μL']).platelets!;
+ expect(valid[0]?.numeric?.origin).toEqual({kind:'validated_text',raw:'200'});expect(valid[0]?.numeric?.unit).toBe('10³/µL');
+ const grouped=candidates([field],['Plaquetas: 1 000 10³/μL']).platelets!;expect(grouped[0]?.unresolved).toBe('invalid');expect(grouped[0]?.numeric).toBeUndefined();
+});
