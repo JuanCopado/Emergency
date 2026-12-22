@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 90,
-  "dose_statements": 1220,
+  "dose_statements": 1221,
   "cited": 291,
-  "pending_fields": 929,
+  "pending_fields": 930,
   "by_support": {
    "all_cited_in_bullet": 6,
    "module_primary_source_only": 84,
@@ -244,11 +244,12 @@
    "module_id": "airway-rsi",
    "registry_primary_source": "Difficult Airway Society adult intubation guideline and SCCM rapid sequence intubation guideline",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 1,
+   "bullets": 42,
+   "dose_statements": 2,
    "cited": 0,
    "pending_evidence_fields": [
-    "Use both an induction drug and neuromuscular blocker unless a specific contraindication exists. Common adult reference doses are ketamine 1--2 mg/kg IV, etomidate 0.2--0.3 mg/kg IV, or propofol 0.5--1.5 mg/kg IV selected"
+    "Use both an induction drug and neuromuscular blocker unless a specific contraindication exists. Common adult reference doses are ketamine 1--2 mg/kg IV, etomidate 0.2--0.3 mg/kg IV, or propofol 0.5--1.5 mg/kg IV selected",
+    "**2E-DA28 | DAS 2025 | United Kingdom | adults, unanticipated difficult tracheal intubation: RSI considerations | Table 1 and narrative text, outside the bulleted recommendations; no grade printed | printed pp. 295-297 /"
    ],
    "field_support": "module_primary_source_only"
   },
