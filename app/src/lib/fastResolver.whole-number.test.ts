@@ -55,6 +55,11 @@ describe('a complete measurement does not swallow the number after it (shared wi
     expect(r.ageYears).toBe(expected === 'refused' ? null : expected);
     expect(r.ambiguities.includes('age')).toBe(expected === 'refused');
   });
+  it.each(cases.age)('score age · %s', (text, expected) => {
+    const extracted=extractByRules([{kind:'age',key:'age'}],text);
+    expect(extracted.values.age).toBe(expected==='refused'?undefined:String(expected));
+    expect(extracted.ambiguities.some(entry=>entry.field==='age')).toBe(expected==='refused');
+  });
   it.each(cases.dose)('dose · %s', (text, expected) => {
     const r = resolveFast(text);
     expect(r.dose).toEqual(expected === 'refused' ? null : { value: expected, unit: 'mcg/min' });

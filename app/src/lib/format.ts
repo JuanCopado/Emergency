@@ -64,6 +64,10 @@ export const NUMERIC_TOKEN_PATTERN = String.raw`[+\u2212\uff0b\uff0d-]?(?:\d+(?:
  * "peso - 5 kg" may be a loss of 5 kg. Used beside weight, age and dose units. */
 export function isDetachedRemainder(text: string, offset: number): boolean {
   const before = text.slice(0, offset);
+  // A spaced dash is not permission to discard a sign. Only an explicit list
+  // boundary, a subject label or an already complete age permits a list dash.
+  const dash = /[-\u2010-\u2015]\s+$/.exec(before);
+  if(dash&&!/(?:[;\n]|\b(?:varon|hombre|mujer|homem|mulher|male|female|patient|paciente|doente)|\d\s*(?:anos|years?|yrs?|meses|months?))\s*$/.test(before.slice(0,dash.index)))return true;
   return /\d\s*[.,'\u2019\u2018`\u00b7\u066b\u066c/\u2010-\u2015-][\s.,'\u2019\u2018`\u00b7\u066b\u066c/\u2010-\u2015-]*$/u.test(before) || /[+\u2212\uff0b\uff0d]\s*$/u.test(before)
     || /(?:peso|pesa|weight|weighs|perdida|perda|perdido|perdio|perdeu|loss|lost)\s*[:=]?\s*[-\u2010-\u2015][\s.,\u2010-\u2015-]*$/u.test(before);
 }

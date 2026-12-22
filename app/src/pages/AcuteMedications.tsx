@@ -1,6 +1,7 @@
 import administrationPT from '../i18n/acuteAdministration.json';
 import AcuteDirectory from './AcuteDirectory';
 import {acuteText} from '../i18n/acuteText';
+import {numericUnitPresentation} from '../i18n/numericUnits';
 import CountryReferences from '../components/CountryReferences';
 import { localRevisionHeaders } from '../lib/individualTransport';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -247,7 +248,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
         {sections.filter(section=>section.fields.length).map(section=><fieldset className="min-w-0" key={section.name}>
           {guided&&<legend className="mb-2 font-semibold">{section.name}</legend>}
           <div className={guided?'grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-3':'space-y-3'}>
-        {section.fields.map(f => <label className="block min-w-0 text-sm" key={f.key}>{acuteLabel(f.label)}{f.kind === 'number' ? <ClinicalNumericInput className="input" aria-label={acuteLabel(f.label)} data-field={f.key} contract={numericContract(f)} scope={`acute:${id}:${f.key}`} aria-describedby="acute-number-policy" value={numeric.entry(f.key,values[f.key]??'',numericUnit(f))} onChange={(value:NumericEntry) => {clear();numeric.remember(f.key,value); if (f.key === 'weight_kg') setWeightFromEpisode(false); setValues(v => ({...v,[f.key]:numericText(value)}));}} /> : <select className="input" aria-label={acuteLabel(f.label)} data-field={f.key} value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}}><option value="">{ui("Sin documentar")}</option>{(f.kind === 'boolean' ? ['yes','no'] : f.options || []).map(v => <option key={v} value={v}>{v === 'yes' ? ui("Sí") : v === 'no' ? ui("No") : acuteLabel(f.option_labels?.[v] || v)}</option>)}</select>}</label>)}
+        {section.fields.map(f => <label className="block min-w-0 text-sm" key={f.key}>{acuteLabel(f.label)}{f.kind === 'number' ? <ClinicalNumericInput className="input" aria-label={acuteLabel(f.label)} data-field={f.key} contract={numericContract(f)} unitPresentation={numericUnitPresentation(numericUnit(f),i18n.resolvedLanguage)} scope={`acute:${id}:${f.key}`} aria-describedby="acute-number-policy" value={numeric.entry(f.key,values[f.key]??'',numericUnit(f))} onChange={(value:NumericEntry) => {clear();numeric.remember(f.key,value); if (f.key === 'weight_kg') setWeightFromEpisode(false); setValues(v => ({...v,[f.key]:numericText(value)}));}} /> : <select className="input" aria-label={acuteLabel(f.label)} data-field={f.key} value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}}><option value="">{ui("Sin documentar")}</option>{(f.kind === 'boolean' ? ['yes','no'] : f.options || []).map(v => <option key={v} value={v}>{v === 'yes' ? ui("Sí") : v === 'no' ? ui("No") : acuteLabel(f.option_labels?.[v] || v)}</option>)}</select>}</label>)}
           </div>
         </fieldset>)}
         {guided&&pending[0]&&<button type="button" className="text-start text-sm underline" onClick={e=>{

@@ -55,4 +55,15 @@ describe('F3 · «basal» califica solo su propio hecho', () => {
     expect(facts('Peso y TA hoy: TA 120/80, 72 kg.').values.weight).toBe('72');
     for(const split of ['TA 120/80, 72, 5 kg','FC 90,72 - 5 kg','IMC 28, 5 kg'])expect(facts(`Peso y constantes hoy: ${split}.`).values.weight).toBeUndefined();
   });
+  it.each(['72 - 5 kg', '72 – 5 kg', '72 — 5 kg', '70 - 80 kg', '70 – 80 kg', '70 — 80 kg', 'peso - 5 kg', 'peso − 5 kg'])('no usa el resto de un peso o rango: %s', text => {
+    const f=facts(`Peso y constantes hoy: ${text}.`);
+    expect(f.values.weight).toBeUndefined();
+    expect(f.numericEntries?.weight).toBeUndefined();
+  });
+  it('no habilita el cálculo de un peso por redondearlo al límite', () => {
+    const f=facts('Peso actual 180.0000000000000001 kg.');
+    expect(f.values.weight).toBeUndefined();
+    expect(f.numericEntries?.weight).toBeUndefined();
+    expect(f.needsReview).toContain('weight');
+  });
 });

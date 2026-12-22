@@ -1,4 +1,4 @@
-import {compareDecimals,numericTransport,type ClinicalDecimal} from './clinicalNumber';
+import {canonicalDecimal,compareDecimals,numericTransport,type ClinicalDecimal} from './clinicalNumber';
 import { isDetachedRemainder, parseMatchedDecimal } from './format';
 import { endFiguresAtLineBreaks, separateMeasurements } from './closedMeasurements';
 // Single FAST resolver (text now, voice later feeds the same function).
@@ -69,9 +69,10 @@ function quantity(text: string, match: RegExpMatchArray): number | null {
 function singleNumber(text: string, pattern: RegExp): { value: number | null; conflict: boolean; negated: boolean; raw?:string } {
   const all = [...text.matchAll(new RegExp(pattern.source, 'gu'))];
   const live = all.filter(m => !negatedAt(text, m.index ?? 0));
-  const values = new Set(live.map(m => quantity(text,m)).filter((n): n is number => n !== null));
+  // Distinct written decimals must not collapse into the same floating-point value.
+  const values = new Set(live.filter(m => quantity(text,m)!==null).map(m => canonicalDecimal(m[1]!)!));
   const invalid = live.some(m=>quantity(text,m)===null);
-  return {raw:values.size===1&&!invalid?live[0]?.[1]:undefined, value: values.size === 1 && !invalid ? [...values][0] ?? null : null, conflict: values.size > 1 || invalid, negated: all.length > live.length };
+  return {raw:values.size===1&&!invalid?live[0]?.[1]:undefined, value: values.size === 1 && !invalid ? Number([...values][0]) : null, conflict: values.size > 1 || invalid, negated: all.length > live.length };
 }
 
 function escapeRe(value: string): string {
@@ -149,8 +150,8 @@ export function resolveFast(input: string): FastResolution {
   const ageMonthsValue = ageMonthsRead.value !== null && ageMonthsRead.value >= 0 && ageMonthsRead.value <= 1560 && !ageMonthsRead.conflict ? ageMonthsRead.value : null;
   const ageValue = age.value !== null && age.value >= 0 && age.value <= 130 ? age.value : null;
   // The written figure is compared exactly: 180.0000000000000001 kg is out of range, not 180.
-  const aboveRange = weight.raw !== undefined && compareDecimals(weight.raw, '180') > 0;
-  const weightValue = weight.value !== null && weight.value >= 1 && weight.value <= 180 && !aboveRange ? weight.value : null;
+  const outsideRange = weight.raw !== undefined && (compareDecimals(weight.raw, '1') < 0 || compareDecimals(weight.raw, '180') > 0);
+  const weightValue = weight.value !== null && weight.value >= 1 && weight.value <= 180 && !outsideRange ? weight.value : null;
   const numericEntries:Record<string,ClinicalDecimal>={};
   for(const [key,raw,unit] of [['weight',weight.raw,'kg'],['age',ageMonthsValue!==null?ageMonthsRead.raw:age.raw,ageMonthsValue!==null?'months':'years']] as const){
     const entry=raw?numericTransport(raw,{unit}):null;if(entry)numericEntries[key]=entry;
@@ -158,7 +159,7 @@ export function resolveFast(input: string): FastResolution {
   if (weight.negated) negated.push('weight');
   if (age.negated) negated.push('age');
   const ambiguities: FastAmbiguity[] = [];
-  if (weight.conflict) ambiguities.push('weight');
+  if (weight.conflict || outsideRange) ambiguities.push('weight');
   if (age.conflict || ageMonthsRead.conflict) ambiguities.push('age');
 
   const matched = findDrugs(text);

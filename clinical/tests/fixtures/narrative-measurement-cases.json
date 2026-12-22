@@ -63,6 +63,9 @@
     ["TA 120/80, 90, 72 kg", "refused"],
     ["glucemia 1 200, 72 kg", "refused"],
     ["72 - 5 kg", "refused"],
+    ["72 — 5 kg", "refused"],
+    ["70 - 80 kg", "refused"],
+    ["70 — 80 kg", "refused"],
     ["70 – 80 kg", "refused"],
     ["72 − 5 kg", "refused"],
     ["peso - 5 kg", "refused"],
@@ -71,6 +74,8 @@
     ["− 5 kg", "refused"],
     ["+ 5 kg", "refused"],
     ["-5 kg", "refused"],
+    ["- 5 kg", "refused"],
+    ["peso — 5 kg", "refused"],
     ["72'5 kg", "refused"],
     ["1/2 kg", "refused"],
     ["IMC 28, 5 kg m2", null],
@@ -111,7 +116,14 @@
     ["temp 36,7 72.5 kg", 72.5],
     ["FC 90-100, 72 kg", 72],
     ["INR 2-3, 72 kg", 72],
-    ["talla 1,72, 72 kg", 72]
+    ["talla 1,72, 72 kg", 72],
+    ["180.0000000000000001 kg", "refused"],
+    ["TA 120/80, 180.0000000000000001 kg", "refused"],
+    ["179.9999999999999999 kg, 180.0000000000000001 kg", "refused"],
+    ["0.99999999999999999 kg", "refused"],
+    ["180 kg", 180],
+    ["179.9999999999999999 kg", 180],
+    ["1 kg", 1]
   ],
   "age": [
     ["TA 120/80, 80 años", 80],
@@ -120,7 +132,10 @@
     ["DM2, 80 años", 80],
     ["edad 80, 5 años", "refused"],
     ["80, 5 años", "refused"],
-    ["80 - 85 años", "refused"]
+    ["80 - 85 años", "refused"],
+    ["edad - 5 años", "refused"],
+    ["age - 5 years", "refused"],
+    ["edad − 5 años", "refused"]
   ],
   "dose": [
     ["isoprenalina, TA 80/40, 5 mcg/min", 5],
@@ -130,6 +145,8 @@
     ["isoprenalina 5 - 10 mcg/min", "refused"],
     ["isoprenalina, FC 40, 2, 5 mcg/min", "refused"],
     ["isoprenalina − 5 mcg/min", "refused"],
+    ["isoprenalina - 5 mcg/min", "refused"],
+    ["isoprenalina — 5 mcg/min", "refused"],
     ["isoprenalina TA 80/40, 5 mcg/min", 5],
     ["potasio 2, 5 mcg/min", "refused"],
     ["glucosa 2, 5 mcg/min", "refused"],

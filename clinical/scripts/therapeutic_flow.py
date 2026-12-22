@@ -57,6 +57,8 @@ _LINE_BREAK_BETWEEN_FIGURES = re.compile(r"(\d)[ \t]*[\r\n]+(?=\s*[" + _DASHES +
 _DIGIT_BEFORE = re.compile(r"\d[\s+" + _DASHES + _JOINERS + r"]*$")
 # "peso - 5 kg" may be a loss of 5 kg.
 _WEIGHT_WORD_BEFORE = re.compile(r"(?:peso|pesa|weight|weighs|perdida|perda|perdido|perdio|perdeu|loss|lost)\s*[:=]?\s*$")
+# Same list contexts as isDetachedRemainder; a spaced sign elsewhere is unresolved.
+_LIST_DASH_BEFORE = re.compile(r"(?:[;\n]|\b(?:varon|hombre|mujer|homem|mulher|male|female|patient|paciente|doente)|\d\s*(?:anos|years?|yrs?|meses|months?))\s*$")
 
 # A measurement that is already complete ("TA 120/80", "FC 90", "DM2") cannot be
 # the start of the weight, age or dose written after it, so the comma, dash or
@@ -120,7 +122,8 @@ def _number_entity(text, unit_pattern, unit):
         # "peso72, 5 kg": the digits glued to the word still belong to this number.
         partial = glued or _DIGIT_BEFORE.search(text[:start])
         loss = unit == "kg" and separator and re.search("[" + _DASHES + "]", separator[0]) and _WEIGHT_WORD_BEFORE.search(text[:match.start(1)])
-        entry = None if partial or loss else unambiguous_entry(raw, unit)
+        signed = separator and re.search("[" + _DASHES + "]", separator[0]) and not _LIST_DASH_BEFORE.search(text[:match.start(1)])
+        entry = None if partial or loss or signed else unambiguous_entry(raw, unit)
         if entry is None:
             raise NarrativeNumberError("NARRATIVE_NUMBER_UNRESOLVED",
                                        "free-text number requires explicit numeric reconciliation; "

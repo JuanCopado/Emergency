@@ -11,14 +11,17 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 
   scope: string;
   /** OCR source text may stay visible on a unit edit; a structured choice never does. */
   retainSourceTextOnUnitChange?:boolean;
+  /** Localised visible unit; never used to parse, validate or send a quantity. */
+  unitPresentation?:{label:string;notice:string};
 };
 
 /** A reusable boundary between untrusted text and an explicit decimal intent.
  * Enter, blur and elapsed time never choose a candidate. */
-export function ClinicalNumericInput({ value, onChange, contract, scope, retainSourceTextOnUnitChange=false, ...props }: Props) {
+export function ClinicalNumericInput({ value, onChange, contract, scope, retainSourceTextOnUnitChange=false, unitPresentation, ...props }: Props) {
   const { i18n } = useTranslation();
   const language = (i18n.resolvedLanguage ?? 'es').split('-')[0]!;
   const copy = messages[language as keyof typeof messages] ?? messages.en;
+  const displayUnit=unitPresentation?.label??contract.unit;
   const id = useId();
   const [fraction, setFraction] = useState<string | null>(null);
   const boundary = `${scope}\u0000${contract.unit}\u0000${language}`;
@@ -89,9 +92,9 @@ export function ClinicalNumericInput({ value, onChange, contract, scope, retainS
       {accepted===null&&<span id={`${id}-invalid`} role="status">{copy[3]}</span>}
     </span>}
     <span className="block text-sm num" dir="ltr" aria-live="polite" aria-atomic="true">
-      {accepted === null ? '—' : typeof value === 'object' ? numericText(value) : (text.startsWith('-')&&accepted!==0?'-':'')+canonicalDecimal(text.replace(/^-/,''))} {contract.unit}
+      {accepted === null ? '—' : typeof value === 'object' ? numericText(value) : (text.startsWith('-')&&accepted!==0?'-':'')+canonicalDecimal(text.replace(/^-/,''))} {displayUnit}
     </span>
-    {typeof value==='object'&&accepted!==null&&value.origin.kind!=='decimal_control'&&<span className="block text-xs num" dir="ltr" data-numeric-origin>{value.origin.raw} → {numericText(value)} {contract.unit}</span>}
+    {typeof value==='object'&&accepted!==null&&value.origin.kind!=='decimal_control'&&<span className="block text-xs num" dir="ltr" data-numeric-origin>{value.origin.raw} → {numericText(value)} {displayUnit}</span>}
     {text && accepted === null && !candidates && fraction === null && <span role="status">{copy[3]}</span>}
     {candidates && <span role="group" aria-labelledby={id} aria-live="polite" className="block border border-warn p-2">
       <span id={id}>{copy[1]}</span>
@@ -101,12 +104,13 @@ export function ClinicalNumericInput({ value, onChange, contract, scope, retainS
         const valid = selected && validateClinicalDecimal(selected, contract) !== null;
         return <span key={interpretation} className="block">
           <button type="button" className="btn-ghost num" dir="ltr" disabled={!valid || props.disabled} aria-describedby={`${id}-field${!valid?` ${id}-${interpretation}-reason`:''}`}
-            onClick={() => choose(candidate, interpretation)}>{candidate} {contract.unit}</button>
+            onClick={() => choose(candidate, interpretation)}>{candidate} {displayUnit}</button>
           {!valid && <span id={`${id}-${interpretation}-reason`} role="note">{copy[3]}</span>}
         </span>;
       })}
       <button type="button" className="btn-ghost" aria-describedby={`${id}-field`} onClick={cancel}>{copy[2]}</button>
     </span>}
+    {unitPresentation&&<span className="block text-xs text-muted" role="note" data-unit-translation-status="machine_draft_unreviewed">{unitPresentation.notice}</span>}
     <span className="block text-xs text-muted" role="note">{copy[4]}</span>
   </span>;
 }

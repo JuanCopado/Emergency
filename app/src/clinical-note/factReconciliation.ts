@@ -1,6 +1,6 @@
 import {observationIdentity,resolveNumericObservation,validNumericChoices,unambiguousQuantity,type NumericChoices} from './numericReconciliation';
 import {ageFromMonths} from '../treatment-plans/convertedAge';
-import {clinicalNumber,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
+import {clinicalNumber,compareDecimals,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
 import { separateMeasurementsInPlace } from '../lib/closedMeasurements';
 import { isDetachedRemainder, parseDecimal, parseMatchedDecimal } from '../lib/format';
 /**
@@ -194,6 +194,9 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       // «72, 5 kg» or «peso − 5 kg»: the first value of the group must not be the tail of a longer or signed number.
       const detached=wholeOnly&&match===first&&isDetachedRemainder(numbers,at);
       const numeric=detached?null:/\d-$/.test(before)?parseDecimal(match[1]??''):parseMatchedDecimal(numbers,match);
+      // Compare the written decimal before Number can round it onto either boundary.
+      const outsideWeight=pattern.field==='weight'&&numeric!==null&&
+        (compareDecimals(match[1]??'','1')<0||compareDecimals(match[1]??'','180')>0);
       const insideNegatedParen = /\(\s*(?:no|nao|not)\b[^)]*$/.test(folded.slice(0, at));
       const corrected = correction && correctionAt(at);
       if (pattern.field === 'weight' && !corrected && (NOT_CURRENT_WEIGHT.test(folded) || NEGATED_LINE.test(folded))) continue;
@@ -206,11 +209,11 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       const literal = source.text.slice(at, at + match[0].length).trim();
       const unit=pattern.unit??(pattern.field==='glucose'||pattern.field==='creatinine'?
         fold(match[2]??'').replace(/\s/g,'').replace('µ','u')==='mg/dl'?'mg/dL':pattern.field==='glucose'?'mmol/L':'µmol/L':'');
-      const quantity=!malformedSign&&numeric!==null?unambiguousQuantity(match[1]??'',unit):null;
+      const quantity=!malformedSign&&!outsideWeight&&numeric!==null?unambiguousQuantity(match[1]??'',unit):null;
       const second=pattern.field==='bp'&&parseMatchedDecimal(folded,match,2)!==null?unambiguousQuantity(match[2]??'',unit):null;
-      out.push({ ...base, field: pattern.field, value: pattern.value(match), unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
+      out.push({ ...base, field: pattern.field, value: outsideWeight?match[1]??'':pattern.value(match), unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
         ...(quantity&&(pattern.field!=='bp'||second)?{quantities:second?[quantity,second]:[quantity]}:{}),
-        ...(malformedSign||numeric===null||pattern.field==='bp'&&(parseMatchedDecimal(folded,match,2)===null||!Number.isInteger(parseDecimal(match[1]??''))||!Number.isInteger(parseDecimal(match[2]??'')))?{numericInvalid:true as const}:{}),
+        ...(malformedSign||outsideWeight||numeric===null||pattern.field==='bp'&&(parseMatchedDecimal(folded,match,2)===null||!Number.isInteger(parseDecimal(match[1]??''))||!Number.isInteger(parseDecimal(match[2]??'')))?{numericInvalid:true as const}:{}),
         written: match === found ? literal : `${literal} ${sharedUnit}`.trim() });
       }
     }
