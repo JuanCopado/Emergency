@@ -70,6 +70,7 @@ import {
   validateTherapeuticPlan,
   ClinicalApiResponseError,
 } from '../clinical-note/api';
+import { narrativeNumberMessage } from '../clinical-note/narrativeNumberError';
 import { demographicsProvenanceFor, type DemographicFill } from '../clinical-note/integration/demographicFill';
 import type {
   ClinicalAssessment,
@@ -822,7 +823,7 @@ function ClinicalNoteEditor(){
      // With a plan, the proposal waits for an explicit «Usar esta propuesta» and shows its differences first.
      setFlowResult(pending);
      if(!therapeuticPlan&&!response.blocked&&response.plan) applyFlowResult(pending);
-   }catch(error){if(isCurrent())setApiError(connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorSuggest));}
+   }catch(error){if(isCurrent())setApiError(connectionErrorMessage(error,ui)??narrativeNumberMessage(error,i18n.resolvedLanguage)??(error instanceof Error?error.message:therapyCopy.errorSuggest));}
    finally{if(requestId===therapyRequestId.current)setTherapyBusy(null);}
  }
  function requestTherapy(selection:TherapySelection=therapySelection){return runFlow('',selection);}

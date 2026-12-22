@@ -21,6 +21,7 @@ import { detectAnswers } from '../lib/fastAnswers';
 import FastScoreAnswer from './FastScoreAnswer';
 import { fetchAcuteCatalog, matchAcuteRegimens, type AcuteCatalogRef } from '../lib/fastAcute';
 import { generateTherapeuticFlow } from '../clinical-note/api';
+import { narrativeNumberMessage } from '../clinical-note/narrativeNumberError';
 import { FlowAlertList } from '../clinical-note/TherapeuticFlowPanel';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
 import { drugs } from '../data';
@@ -47,7 +48,7 @@ export default function Fast() {
   const [doseConfirmed, setDoseConfirmed] = useState(false);
   const [privacyAck, setPrivacyAck] = useState(false);
   const [engineBusy, setEngineBusy] = useState(false);
-  const [engineError, setEngineError] = useState(false);
+  const [engineError, setEngineError] = useState<string | null>(null);
   const [engine, setEngine] = useState<{ query: string; response: TherapeuticFlowResponse } | null>(null);
   // The text written or dictated stays in memory: it is never put in the address bar (browser history).
   const [params, setParams] = useSearchParams();
@@ -105,12 +106,12 @@ export default function Fast() {
   const answers = useMemo(() => detectAnswers(submitted), [submitted]);
   const askEngine = async () => {
     const query = submitted;
-    setEngineBusy(true); setEngineError(false);
+    setEngineBusy(true); setEngineError(null);
     try {
       const request = fastFlowRequest(query, resolution.ageYears, resolution.weightKg, i18n.resolvedLanguage ?? 'es', privacyAck);
       const response = await generateTherapeuticFlow(request);
       setEngine({ query, response });
-    } catch { setEngine(null); setEngineError(true); }
+    } catch (error) { setEngine(null); setEngineError(narrativeNumberMessage(error, i18n.resolvedLanguage) ?? c.engineError); }
     finally { setEngineBusy(false); }
   };
   const drugEntry = resolution.drug ? drugs.find(d => d.id === resolution.drug?.id) : undefined;
@@ -253,7 +254,7 @@ export default function Fast() {
             <p className="text-sm">{c.engineLead}</p>
             <label className="flex min-h-[44px] items-center gap-2 text-sm"><input type="checkbox" checked={privacyAck} onChange={e => setPrivacyAck(e.target.checked)} data-testid="fast-privacy" /><span>{c.privacyAck}</span></label>
             <button type="button" className="btn-primary min-h-[44px] px-4" disabled={!privacyAck || engineBusy || (fromVoice && !voiceConfirmed)} onClick={() => void askEngine()} data-testid="fast-engine-run">{engineBusy ? c.engineRunning : c.engineRun}</button>
-            {engineError && <p className="text-sm font-semibold" role="alert">{c.engineError}</p>}
+            {engineError && <p className="text-sm font-semibold" role="alert">{engineError}</p>}
             {engine && engine.query === submitted && <EngineResult response={engine.response} c={c} therapyCopy={therapyCopy} locale={i18n.resolvedLanguage ?? 'es'} query={submitted} />}
           </section>
           <section aria-labelledby="fast-destinations">

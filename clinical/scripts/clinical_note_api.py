@@ -77,6 +77,10 @@ TEXT_MIME_TYPES = {
 }
 
 
+# Static codes only: the interface explains them; the clinician's text is never echoed.
+NARRATIVE_NUMBER_CODES = frozenset({"NARRATIVE_NUMBER_UNRESOLVED", "NARRATIVE_WEIGHT_RANGE"})
+
+
 class TextUploadTooLarge(ValueError):
     """A text upload must be rejected whole rather than silently shortened."""
 
@@ -759,7 +763,10 @@ class ClinicalNoteHandler(DeadlineRequestHandler):
             elif (self.path in ("/api/pediatric-outpatient/calculate", "/api/pediatric-outpatient/export")
                     and exc.args == (ZERO_ROUNDED_VOLUME_ERROR,)):
                 public_error = ZERO_ROUNDED_VOLUME_ERROR
-            self._send(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": public_error})
+            body = {"error": public_error}
+            if getattr(exc, "code", None) in NARRATIVE_NUMBER_CODES:
+                body["error_code"] = exc.code
+            self._send(HTTPStatus.UNPROCESSABLE_ENTITY, body)
         except Exception:
             # Preserve the HTTP contract without echoing exception text or PHI.
             self._send(HTTPStatus.INTERNAL_SERVER_ERROR, {

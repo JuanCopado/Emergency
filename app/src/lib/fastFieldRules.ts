@@ -1,5 +1,5 @@
 import {canonicalDecimal,AMBIGUOUS_DECIMAL} from './clinicalNumber';
-import {parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from './format';
+import {isDetachedRemainder,parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from './format';
 // Table-driven reading of values written in natural language, for admitted scores and the formulas already connected to TESTS.
 // A rule only extracts what is written, with the unit written beside it. A missing value is asked for, never assumed;
 // a unit other than the contract unit is reported, never converted; a negated finding is "no", an absent one is unknown.
@@ -33,7 +33,8 @@ function numberRule(rule: NumberRule, text: string, out: Extraction) {
   const values = new Map<string,string>();
   let problem: Ambiguity['reason'] | null = null;
   for (const match of live(text, pattern)) {
-    const value = parseMatchedDecimal(text,match);
+    // A leading-number pattern ("72 kg") must not accept the tail of a longer written number.
+    const value = match[0].startsWith(match[1]??'\0')&&isDetachedRemainder(text,match.index??0)?null:parseMatchedDecimal(text,match);
     if(value===null){if(live(text,pattern).length===1&&AMBIGUOUS_DECIMAL.test(match[1]??''))out.values[rule.key]=match[1]!;out.ambiguities.push({field:rule.key,reason:'conflict'});return;}
     if (rule.pattern === undefined && !rule.before) {
       const token = unitKey(match[2] ?? '');
@@ -250,7 +251,7 @@ const ELECTROLYTES = (): Rule[] => [
 const ALBUMIN = num1('albumin', any(L('albumina', 'albumin', 'alb'), H('白蛋白')), ['g/dl']);
 const GLUCOSE = num1('glucose', any(L('glucosa', 'glucemia', 'glicemia', 'glicose', 'glucose'), H('血糖')), ['mg/dl']);
 const SCR = num1('Scr', any(L('creatinina', 'creatinine', 'cr', 'scr'), H('肌酐')), ['mg/dl']);
-const WEIGHT: NumberRule = { kind: 'number', key: 'weight_kg', labels: '', units: [], bare: false, min: 1, max: 400, pattern: String.raw`(?<![\p{L}\p{N}])(?<![\p{N}][.,])(${NUMERIC_TOKEN_PATTERN})\s*(?:kg(?![\p{L}\p{N}])|公斤)` };
+const WEIGHT: NumberRule = { kind: 'number', key: 'weight_kg', labels: '', units: [], bare: false, min: 1, max: 400, pattern: String.raw`(?<![\p{L}\p{N}])(?<![\p{N}][.,])(${NUMERIC_TOKEN_PATTERN})\s*(?:kg(?![\p{L}\p{N}])(?!\s*/)|公斤)` };
 const SEX: ChoiceRule = { kind: 'choice', key: 'sex', options: [
   ['female', any(L('mujer', 'femenina', 'female', 'woman', 'feminino', 'mulher'), H('女性', '女'))],
   ['male', any(L('varon', 'hombre', 'masculino', 'male', 'man', 'homem'), H('男性', '男'))]] };

@@ -60,6 +60,11 @@ export function parseDecimal(input: string): number | null {
  * valid prefix or silently omit a malformed observation beside a valid one. */
 export const NUMERIC_TOKEN_PATTERN = String.raw`[+\u2212\uff0b\uff0d-]?(?:\d+(?:(?:[.,]|[ \t\u00a0\u202f]+(?=\d))\d+)*(?:e[+-]?\d+)?|nan|infinity)`;
 
+/** True when a number is only the tail of a longer written one: "72 , 5", "72'5", "1/2". Used beside weight, age and dose units. */
+export function isDetachedRemainder(text: string, offset: number): boolean {
+  return /\d\s*(?:[.,]\s*|['\u2019\u2018`\u00b7\u066b\u066c/]\s*)$/u.test(text.slice(0, offset));
+}
+
 /** A free-text extractor must reject the whole numeric token, never its suffix. */
 export function parseMatchedDecimal(text: string, match: RegExpMatchArray, group = 1): number | null {
   const raw = match[group];

@@ -38,22 +38,46 @@ def _negated(text, start):
     return re.search(r"\b(?:no|sin|sem|nao|not|without|niega|denies|deny)(?:\s+\w+){0,3}\s*$", prefix) is not None
 
 
-def _number_entity(text, pattern, unit=None):
+class NarrativeNumberError(ValueError):
+    """A free-text number that cannot be used; `code` is static and carries no query text."""
+
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
+
+
+# The whole written span before a unit is one token. Starting at its last digit
+# group would turn "72 , 5 kg" into 5 kg and "1 000 mcg/min" into 0.
+_DASHES = r"\-\u2212\u2010-\u2015"
+_JOINERS = r".,'\u2019\u2018`\u00b7\u066b\u066c/"
+_NUMBER_SPAN = r"(?<!\w)([\d+\s" + _DASHES + _JOINERS + r"]*\d)\s*"
+_LEADING_SEPARATOR = re.compile(r"^(?:\s+|[" + _DASHES + _JOINERS + r"]+\s+)+")
+
+
+def _number_entity(text, unit_pattern, unit):
     values = set()
-    for match in re.finditer(pattern, text):
-        if _negated(text, match.start()):
+    for match in re.finditer(_NUMBER_SPAN + unit_pattern, text):
+        separator = _LEADING_SEPARATOR.match(match[1])
+        raw = match[1][separator.end():] if separator else match[1]
+        start = match.start(1) + (separator.end() if separator else 0)
+        if _negated(text, start):
             continue
-        if unit is None:
-            values.add(float(match[1].replace(",", ".")))
-        else:
-            entry = unambiguous_entry(match[1], unit)
-            if entry is None:
-                raise ValueError("weight requires explicit numeric reconciliation; supported range 1–180 kg")
+        # ",5 kg" glued to a word may be a decimal remainder, never a whole 5.
+        glued = start > 0 and re.match("[" + _DASHES + _JOINERS + "]", text[start - 1]) and text[start - 1] != "/"
+        entry = None if glued else unambiguous_entry(raw, unit)
+        if entry is None:
+            raise NarrativeNumberError("NARRATIVE_NUMBER_UNRESOLVED",
+                                       "free-text number requires explicit numeric reconciliation; "
+                                       "supported weight range 1–180 kg")
+        if unit == "kg":
             try:
                 value = structured_number(entry, unit=unit, minimum=MIN_PATIENT_WEIGHT_KG, maximum=MAX_PATIENT_WEIGHT_KG)
             except ValueError:
-                raise ValueError("weight_kg must be between 1 and 180 kg inclusive") from None
-            values.add(value)
+                raise NarrativeNumberError("NARRATIVE_WEIGHT_RANGE",
+                                           "weight_kg must be between 1 and 180 kg inclusive") from None
+        else:
+            value = structured_number(entry, unit=unit)
+        values.add(value)
     return (next(iter(values)) if len(values) == 1 else None), len(values) > 1
 
 
@@ -61,9 +85,11 @@ def recognize(query):
     """Explicit finite vocabulary: never fall back from unknown drug to another."""
     if not isinstance(query, str) or len(query) > 2000:
         raise ValueError("query must be a bounded string")
-    text = _normal(query)
-    age_years, age_conflict = _number_entity(text, r"\b(\d{1,3}(?:[.,]\d+)?)\s*(?:anos|years?|yrs?|岁)\b")
-    weight_kg, weight_conflict = _number_entity(text, r"(?<![\w.,+\-\u2212\u2010-\u2015])([+\-\u2212]?[0-9]+(?:[.,][0-9]+)?(?:\s*[-\u2010-\u2015\u2212]\s*[+\-\u2212]?[0-9]+(?:[.,][0-9]+)?)?)\s*kg\b", unit="kg")
+    # A line break after a figure ends it: "TA 120/80\n72 kg" are two entries.
+    text = _normal(re.sub(r"(\d)[ \t]*[\r\n]+", r"\1; ", query))
+    age_years, age_conflict = _number_entity(text, r"(?:anos|years?|yrs?|岁)\b", "years")
+    # "28 kg/m2" is a body-mass index, not a weight.
+    weight_kg, weight_conflict = _number_entity(text, r"kg\b(?!\s*/)", "kg")
     if age_years is not None and not 0 <= age_years <= 130:
         raise ValueError("age outside supported range")
     if weight_kg is not None:
@@ -91,7 +117,7 @@ def recognize(query):
     drug_request = bool(re.search(r"\b(?:perfusion|infusion|dose|dosis)\b", text))
     weighted_pattern=r"(?:\d{1,12}(?:[.,]\d{1,12})?\s{0,3})?(?:mcg|[uμ]g|micrograms?|microgramos?)\s{0,3}(?:/|per\s|por\s)\s{0,3}(?:kg|kilograms?|kilogramos?)\b|(?:dosis\s{1,3})?(?:por\s{1,3}peso|basada\s{1,3}en\s{1,3}peso|weight[- ]based)"
     weight_based=any(not _negated(text,m.start()) for m in re.finditer(weighted_pattern,text))
-    requested_dose,dose_conflict=_number_entity(text,r"\b(\d+(?:[.,]\d+)?)\s*(?:mcg|[uμ]g|micrograms?|microgramos?)\s*/\s*min\b")
+    requested_dose,dose_conflict=_number_entity(text,r"(?:mcg|[uμ]g|micrograms?|microgramos?)\s*/\s*min\b","mcg/min")
     if dose_conflict:ambiguities.append("dose")
     return {"query": query, "drug": drug, "age_years": age_years,
             "weight_kg": weight_kg, "diagnosis": diagnosis,
