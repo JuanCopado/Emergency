@@ -306,6 +306,7 @@
    "reachable_by_tests": [],
    "drugs_named": [
     "norepinephrine",
+    "propofol",
     "vasopressin"
    ],
    "discharge_template_in_repo": false,
@@ -812,7 +813,9 @@
     "heart"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -3274,7 +3277,9 @@
     "glasgow-coma"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "vasopressin"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
