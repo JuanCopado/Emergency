@@ -35,14 +35,6 @@
     "Ajustar cada 10–15 minutos en incrementos de 0,05–0,2 microgramos/kg/min.",
     "Ajustar a cada 10–15 minutos em incrementos de 0,05–0,2 microgramas/kg/min."
   ],
-  "4 mg to a final volume of 100 mL = 40 micrograms/mL. US label uses glucose 5% and a 1 microgram/mL dilution, so confirm local diluent/concentration.": [
-    "4 mg hasta un volumen final de 100 ml = 40 microgramos/ml. La ficha estadounidense emplea glucosa al 5 % y dilución de 1 microgramo/ml. Confirmar diluyente y concentración locales.",
-    "4 mg até ao volume final de 100 ml = 40 microgramas/ml. A ficha dos EUA utiliza glucose a 5 % e diluição de 1 micrograma/ml. Confirmar diluente e concentração locais."
-  ],
-  "Or 8 mg/200 mL; confirm local diluent/concentration.": [
-    "Otra opción, 8 mg/200 ml. Confirmar diluyente y concentración locales.",
-    "Outra opção, 8 mg/200 ml. Confirmar diluente e concentração locais."
-  ],
   "Titrate in 5-10 micrograms/kg/min steps to response.": [
     "Ajustar según respuesta en incrementos de 5–10 microgramos/kg/min.",
     "Ajustar conforme a resposta em incrementos de 5–10 microgramas/kg/min."
@@ -322,10 +314,6 @@
   "Label: 0.05-2 micrograms/kg/min.": [
     "Ficha técnica, 0,05–2 µg/kg/min.",
     "Ficha técnica, 0,05–2 µg/kg/min."
-  ],
-  "After stability wean incrementally, e.g. every 30 minutes over 12-24 hours.": [
-    "Tras estabilización, reducir por etapas, por ejemplo cada 30 min durante 12–24 h.",
-    "Após estabilização, reduzir por etapas, por exemplo a cada 30 min durante 12–24 h."
   ],
   "Into a large vein.": [
     "Por vena de gran calibre.",
@@ -774,5 +762,41 @@
   "Off-label in Spain (IV infusion in shock): the label of Adrenalina B. Braun 1 mg/mL (CIMA 68552) contains no continuous intravenous infusion regimen; for Adrenalina Basi 1 mg/mL (CIMA 89175) only the indications section was reviewed, and it does not include infusion in shock. Use as a vasopressor/inotropic infusion requires explicit physician indication, an institutional protocol and continuous hemodynamic monitoring. In Portugal and other jurisdictions the regulatory status is pending verification in the local product label (do not extrapolate).": [
     "Uso fuera de ficha técnica en España (perfusión IV en shock): la ficha de Adrenalina B. Braun 1 mg/mL (CIMA 68552) no recoge ninguna pauta de perfusión intravenosa continua; en Adrenalina Basi 1 mg/mL (CIMA 89175) solo se revisó la sección de indicaciones, que no recoge la perfusión en shock. Su empleo en perfusión vasopresora/inotrópica exige indicación médica expresa, protocolo institucional y monitorización hemodinámica continua. En Portugal y otras jurisdicciones, el estado regulatorio está pendiente de verificación en RCM local (no extrapolar).",
     "Utilização fora da indicação aprovada em Espanha (perfusão IV no choque): o RCM de Adrenalina B. Braun 1 mg/mL (CIMA 68552) não inclui qualquer esquema de perfusão intravenosa contínua; em Adrenalina Basi 1 mg/mL (CIMA 89175) apenas foi revista a secção de indicações, que não inclui a perfusão no choque. A sua utilização em perfusão vasopressora/inotrópica requer indicação médica expressa, protocolo institucional e monitorização hemodinâmica contínua. Em Portugal e noutras jurisdições, o estado regulamentar aguarda verificação no RCM local (não extrapolar)."
+  ],
+  "After hemodynamic stabilization, wean incrementally. The US label gives as an example a dose decrease every 10 minutes and does not fix a step size or a total duration.": [
+    "Tras la estabilización hemodinámica, reducir de forma gradual. La ficha de EE. UU. pone como ejemplo un descenso cada 10 minutos y no fija el tamaño del paso ni la duración total.",
+    "Após a estabilização hemodinâmica, reduzir de forma gradual. O RCM dos EUA dá como exemplo uma redução a cada 10 minutos e não fixa o tamanho do passo nem a duração total."
+  ],
+  "4 ampoules of 1 mg/1 mL (4 mg) to a final volume of 100 mL = 40 micrograms/mL of epinephrine base (NSW Health CEC, 2026). Same concentration as the US premixed bag (DailyMed 61b0e2a2) and one of the two ASHP adult standards (20 and 40 micrograms/mL).": [
+    "4 ampollas de 1 mg/1 ml (4 mg) hasta un volumen final de 100 ml = 40 microgramos/ml de adrenalina base (NSW Health CEC, 2026). Es la concentración de la bolsa premezclada de EE. UU. (DailyMed 61b0e2a2) y una de las dos estándar de ASHP para adultos (20 y 40 microgramos/ml).",
+    "4 ampolas de 1 mg/1 ml (4 mg) até ao volume final de 100 ml = 40 microgramas/ml de adrenalina base (NSW Health CEC, 2026). É a concentração do saco pré-misturado dos EUA (DailyMed 61b0e2a2) e uma das duas concentrações padrão da ASHP para adultos (20 e 40 microgramas/ml)."
+  ],
+  "8 ampoules of 1 mg/1 mL (8 mg) to a final volume of 200 mL = 40 micrograms/mL of epinephrine base: twice the amount and volume of the 100 mL preparation. Not printed in the NSW Health table.": [
+    "8 ampollas de 1 mg/1 ml (8 mg) hasta un volumen final de 200 ml = 40 microgramos/ml de adrenalina base: el doble de cantidad y de volumen que la preparación de 100 ml. No figura en la tabla de NSW Health.",
+    "8 ampolas de 1 mg/1 ml (8 mg) até ao volume final de 200 ml = 40 microgramas/ml de adrenalina base: o dobro da quantidade e do volume da preparação de 100 ml. Não consta da tabela da NSW Health."
+  ],
+  "Glucose 5% or sodium chloride 0.9% (Galway University Hospitals). The US 1 mg/mL vial label does not recommend saline alone.": [
+    "Glucosa al 5 % o cloruro sódico al 0,9 % (Galway University Hospitals). La ficha del vial de 1 mg/ml de EE. UU. no recomienda el suero salino solo.",
+    "Glucose a 5 % ou cloreto de sódio a 0,9 % (Galway University Hospitals). O RCM do frasco de 1 mg/ml dos EUA não recomenda o soro fisiológico isolado."
+  ],
+  "Check that the ampoule is 1 mg/mL before counting ampoules: 1 mL ampoules with other amounts exist (the Portuguese Labesfal label lists 0.1, 0.25, 1 and 2 mg). Check whether your ampoule is labelled as base or as salt.": [
+    "Compruebe que la ampolla es de 1 mg/ml antes de contar ampollas: existen ampollas de 1 ml con otra cantidad (la ficha portuguesa de Labesfal recoge 0,1, 0,25, 1 y 2 mg). Compruebe si su ampolla está rotulada en base o en sal.",
+    "Confirme que a ampola é de 1 mg/ml antes de contar ampolas: existem ampolas de 1 ml com outra quantidade (o RCM português da Labesfal inclui 0,1, 0,25, 1 e 2 mg). Confirme se a sua ampola está rotulada em base ou em sal."
+  ],
+  "Use immediately after dilution (AEMPS labels 68552 and 85059) and protect from light. No beyond-use time in hours was located for this mixture; the 24-hour limit of the US premixed bag does not apply to it.": [
+    "Usar de inmediato tras diluir (fichas AEMPS 68552 y 85059) y proteger de la luz. No se localizó un plazo de uso en horas para esta mezcla; las 24 horas de la bolsa premezclada de EE. UU. no se le aplican.",
+    "Utilizar imediatamente após a diluição (fichas AEMPS 68552 e 85059) e proteger da luz. Não foi localizado um prazo de utilização em horas para esta mistura; as 24 horas do saco pré-misturado dos EUA não se lhe aplicam."
+  ],
+  "Epinephrine and norepinephrine have the same default concentration here, 40 micrograms/mL. Check the drug name on the syringe or bag and on the pump.": [
+    "Adrenalina y noradrenalina tienen aquí la misma concentración predeterminada, 40 microgramos/ml. Compruebe el nombre del fármaco en la jeringa o bolsa y en la bomba.",
+    "A adrenalina e a noradrenalina têm aqui a mesma concentração predefinida, 40 microgramas/ml. Confirme o nome do fármaco na seringa ou saco e na bomba."
+  ],
+  "Loading dose: the 2026 ESC heart-failure guidelines (Supplementary Table S15) do not recommend a bolus because of hypotension and arrhythmias. The SmPC loading dose is shown as label information.": [
+    "Dosis de carga: las guías ESC 2026 de insuficiencia cardíaca (tabla suplementaria S15) no recomiendan el bolo, por hipotensión y arritmias. La carga de la ficha técnica se muestra como información de la ficha.",
+    "Dose de carga: as recomendações ESC 2026 de insuficiência cardíaca (tabela suplementar S15) não recomendam o bólus, por hipotensão e arritmias. A dose de carga do RCM é apresentada como informação do RCM."
+  ],
+  "Cardiogenic shock: the ACC 2025 expert consensus (Table 2) gives 0.125-0.5 micrograms/kg/min; the label and ESC 2026 give 0.375-0.75 micrograms/kg/min. Both are shown without choosing between them. The out-of-range notice in the calculator uses the label range.": [
+    "Shock cardiogénico: el consenso de expertos ACC 2025 (tabla 2) da 0,125–0,5 microgramos/kg/min; la ficha y ESC 2026 dan 0,375–0,75 microgramos/kg/min. Se muestran los dos sin elegir. El aviso de dosis fuera de intervalo de la calculadora usa el de la ficha.",
+    "Choque cardiogénico: o consenso de peritos ACC 2025 (tabela 2) indica 0,125–0,5 microgramas/kg/min; o RCM e a ESC 2026 indicam 0,375–0,75 microgramas/kg/min. Apresentam-se os dois sem escolher. O aviso de dose fora do intervalo da calculadora usa o do RCM."
   ]
 }
