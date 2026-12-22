@@ -3,7 +3,7 @@ import {ageFromMonths} from '../treatment-plans/convertedAge';
 import {clinicalNumber,compareDecimals,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
 import { separateMeasurementsInPlace } from '../lib/closedMeasurements';
 import { isDetachedRemainder, parseDecimal, parseMatchedDecimal } from '../lib/format';
-import { weightChange } from '../lib/weightChange';
+import { weightChangeAt } from '../lib/weightChange';
 /**
  * HC-PLAN-01 (issue #208/#207): reconciliation of critical facts written in free text before any dependent calculation.
  *
@@ -218,7 +218,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       if (groupHistorical) continue;
       // «Ha perdido 5 kg» says nothing about the weight; «ha bajado de 77 a 72 kg» may, so it needs an explicit choice.
       const change = pattern.field === 'weight' && first && last
-        ? weightChange(fold(source.before ?? '') + folded, lead.length + (first.index ?? 0), lead.length + (found.index ?? 0) + found[0].length) : null;
+        ? weightChangeAt((source.before ?? '').normalize('NFC') + source.text.normalize('NFC'), lead.length + (first.index ?? 0), lead.length + (found.index ?? 0) + found[0].length) : null;
       if (change === 'change') continue;
       for (const match of chain) {
       const at = match.index ?? 0;

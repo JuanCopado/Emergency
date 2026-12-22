@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { WEIGHT_CHANGE_PATTERNS, weightChange } from './weightChange';
+import { foldAccents, WEIGHT_CHANGE_PATTERNS, weightChange, weightChangeAt } from './weightChange';
 import { extractByRules, FORMULA_RULES } from './fastFieldRules';
 import { emptyState, integrate, makeDoc, upsertDoc } from '../clinical-note/integration/engine';
 import { buildClinicalHistory } from '../clinical-note/history/clinicalHistory';
 import { episodePlanFacts } from '../treatment-plans/episodePlanFacts';
 
 // The cases shared with the server, FAST and the reconciliation live in narrative-measurement-cases.json.
-const LOSSES = ['Pérdida de 5 kg en 2 meses.', 'Ha perdido 5 kg.', 'Pérdida de peso de 5 kg.', 'Pérdida de peso: 5 kg.', 'Perda de peso de 5 kg.', 'Weight loss: 5 kg.', '5 kg menos que hace un mes.', 'Ha ganado 5 kg.'];
-const UNCLEAR = ['Pérdida de peso, 5 kg en 2 meses.', 'Ha bajado de 77 a 72 kg.', 'Ha perdido peso, 72 kg.'];
+const LOSSES = ['Pérdida de 5 kg en 2 meses.', 'Ha perdido 5 kg.', 'Pérdida de peso de 5 kg.', 'Pérdida de peso: 5 kg.', 'Perda de peso de 5 kg.', 'Weight loss: 5 kg.', '5 kg menos que hace un mes.', 'Ha ganado 5 kg.', 'El peso bajó 5 kg.', 'El peso descendió 5 kg.'];
+const UNCLEAR = ['Pérdida de peso, 5 kg en 2 meses.', 'Ha bajado de 77 a 72 kg.', 'Ha perdido peso, 72 kg.', 'El peso bajo 5 kg.', 'Sodio bajo 72 kg.'];
 const state = (text: string) => upsertDoc(emptyState(), makeDoc({ id: 'b1', name: 'a', kind: 'paste', text }));
 const history = (text: string) => buildClinicalHistory(state(text)).reconciliation.weight;
 const plan = (text: string) => episodePlanFacts({ episodeId: 's', sourceRevision: 1, workspaceText: text, integration: emptyState(), age: '', ageUnit: 'years', therapyWeight: '', allergies: '', meds: '' });
@@ -40,10 +40,20 @@ describe('a change of weight is not the weight', () => {
     const chosen = buildClinicalHistory(state(text), [{ field: 'weight', value, fingerprint: open.fingerprint }] as never).reconciliation.weight;
     expect(chosen).toMatchObject({ status: 'reconciled', value, calcAllowed: true });
   });
-  it.each(['Peso 72 kg, ha perdido 5 kg.', 'Ha perdido 5 kg. Peso 72 kg.', 'Peso 72 kg tras perder 5 kg.', 'Peso 72 kg.\nPérdida de peso de 5 kg.'])('still reads 72 kg in «%s»', text => {
+  it.each(['Peso 72 kg, ha perdido 5 kg.', 'Ha perdido 5 kg. Peso 72 kg.', 'Peso 72 kg tras perder 5 kg.', 'Peso 72 kg.\nPérdida de peso de 5 kg.', 'Gasto bajo 72 kg.', 'Gasto cardíaco bajo 72 kg, bajó 5 kg.'])('still reads 72 kg in «%s»', text => {
     expect(history(text)).toMatchObject({ status: 'single', value: '72', calcAllowed: true });
     expect(plan(text).values.weight).toBe('72');
     expect(extractByRules(FORMULA_RULES['cockcroft-gault']!, text).values.weight_kg).toBe('72');
+  });
+  it('reads the accent of «bajó» in either Unicode form and never confuses it with «bajo»', () => {
+    for (const form of ['NFC', 'NFD'] as const) {
+      expect(foldAccents('El peso BAJÓ 5 kg'.normalize(form))).toBe('el peso bajado 5 kg');
+      expect(foldAccents('Trabajó con gasto bajo'.normalize(form))).toBe('trabajo con gasto bajo');
+      const text = 'Con buen gasto urinario bajó 5 kg'.normalize(form), at = text.indexOf('5');
+      expect(weightChangeAt(text, at, at + 4)).toBe('change');
+    }
+    expect(weightChangeAt('Gasto bajo 72 kg', 11, 16)).toBeNull();
+    expect(weightChangeAt('El peso bajo 5 kg', 13, 17)).toBe('unclear');
   });
   it('two current weights still conflict', () => {
     expect(history('Peso 72 kg. Peso 80 kg. Ha perdido 5 kg.')).toMatchObject({ status: 'conflicted', calcAllowed: false });
