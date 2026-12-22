@@ -16,7 +16,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import unavailableCopy from './acuteUnavailable.locales.json';
 
-type Field = {key:string; label:string; kind:'number'|'boolean'|'choice'; integer?:boolean; expected?:unknown; options?:string[]; option_labels?:Record<string,string>; required_if?:{key:string; equals:string}; minimum?:number; maximum?:number; exclusive_minimum?:number; exclusive_maximum?:number};
+type Field = {key:string; label:string; kind:'number'|'boolean'|'choice'; unit?:string; integer?:boolean; expected?:unknown; options?:string[]; option_labels?:Record<string,string>; required_if?:{key:string; equals:string}; minimum?:number; maximum?:number; exclusive_minimum?:number; exclusive_maximum?:number};
 type Regimen = {administration?:string; model?:string; dose?:number|null; maximum?:{value:number}|null;id:string; label:string; group:string; group_label:string; drug:string; route:string|null; dose_unit:string|null; fields:Field[]; source:{module?:string;body:string; preamble:string; contract_review?:{body:string}}; limitations:string[]};
 type Catalog = {source_revision:string; regimens:Regimen[]};
 type Result = Record<string, unknown>;
@@ -34,7 +34,8 @@ const calculationFields = {indication:'Indicación', drug:'Fármaco', route:'Ví
 const decisionFields = {indication:'Situación evaluada', decision_support:'Orientación clínica', next_actions:'Siguientes pasos', limitations:'Alcance y límites'};
 const fieldActive = (field:Field, values:Record<string,string>) => !field.required_if || values[field.required_if.key] === field.required_if.equals;
 
-const numericUnit=(field:Field)=>field.key==='weight_kg'?'kg':field.label.match(/\(([^()]*)\)$/)?.[1]??'';
+// Contract data from the server. Never parse it out of the visible label.
+const numericUnit=(field:Field)=>field.key==='weight_kg'?'kg':field.unit??'';
 const numericContract=(field:Field):NumericContract=>({unit:numericUnit(field),integer:field.integer===true||(typeof field.expected==='number'&&Number.isInteger(field.expected)),
   ...(field.minimum!==undefined?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!==undefined?{maximum:decimalBoundary(field.maximum)}:{}),
   ...(field.exclusive_minimum!==undefined?{minimum:decimalBoundary(field.exclusive_minimum),exclusiveMinimum:true}:{}),

@@ -588,8 +588,7 @@ def _numeric_field_contract(field):
     upper += [(180, False)] if weight else []
     lows, highs = [v for v, _ in lower if v is not None], [v for v, _ in upper if v is not None]
     low, high = max(lows) if lows else None, min(highs) if highs else None
-    match = re.search(r'\(([^()]*)\)$', field['label'])
-    return dict(unit='kg' if weight else match[1] if match else '',
+    return dict(unit=field['unit'],
                 minimum=low, maximum=high, signed=low is not None and low < 0,
                 exclusive_minimum=any(strict and value == low for value, strict in lower),
                 exclusive_maximum=any(strict and value == high for value, strict in upper),
@@ -624,7 +623,7 @@ def _numeric_provenance_lines(row, provenance):
             detail = 'Original: ' + origin['raw']
         if origin['kind'] == 'explicit_choice':
             detail += ' · lectura elegida: ' + ('decimal' if origin['interpretation'] == 'decimal' else 'entera')
-        lines.append(labels[key] + ': ' + canonical + ' ' + entry['unit'] + ' · ' + detail)
+        lines.append(labels[key] + ': ' + (canonical + ' ' + entry['unit']).strip() + ' · ' + detail)
     return lines
 
 
