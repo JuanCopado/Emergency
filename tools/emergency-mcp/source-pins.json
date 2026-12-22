@@ -4,12 +4,12 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "621ff4bfd597740308a4ce8b1bfed827dfd40c048aa7bdf2f194556f927d97d0",
-      "bytes_lf": 2067
+      "sha256_lf": "2ee3f5209c5966a50d31ca73e5a8b9e2b32f8ea5b00d1f9f5bea938bf870d550",
+      "bytes_lf": 2212
     },
     "clinical/modules/cardiovascular.md": {
-      "sha256_lf": "050b48299f1d4a90898b1a5e5a220336f5ac1cc7cfd79b7fdf92949ecf292cac",
-      "bytes_lf": 270475
+      "sha256_lf": "f3d3743dd555394e42e798badeee4c8df7fce697cb46bfad3e82287c7eb36bbc",
+      "bytes_lf": 335886
     },
     "clinical/modules/clinical-images.md": {
       "sha256_lf": "ec1e12141ee3cdc864f1c2e1071a1877dd859634ac1157bf882448db1167780a",
@@ -36,24 +36,24 @@
       "bytes_lf": 163637
     },
     "clinical/modules/neurologic.md": {
-      "sha256_lf": "c8f9bce12be5fb13d3c9021247c469ad46e79be9c7a6d848628a510623d8f79f",
-      "bytes_lf": 216398
+      "sha256_lf": "27593da2e448c2944626e37f17626c0b327f8623455df160738956cbeef2a033",
+      "bytes_lf": 267231
     },
     "clinical/modules/procedures-pharmacology.md": {
       "sha256_lf": "6793731a035cebb282210c892cfb9e8ce4407e1d75aedbceed1e5bcb7e11e600",
       "bytes_lf": 56970
     },
     "clinical/modules/renal-metabolic.md": {
-      "sha256_lf": "0eb1355313c76848acb8cde9a0017c312ad6526ac4d27027ff9f1ccd577fe27a",
-      "bytes_lf": 213856
+      "sha256_lf": "c81915c2eaaf56c8b84ca636934841677dff0dea9ac53082f61446a26a02fc3a",
+      "bytes_lf": 216584
     },
     "clinical/modules/special-populations.md": {
       "sha256_lf": "f37d5346c45b72cd97e7160d8338e72f7443ea3be0299cfdd7f9573d91dbcdab",
       "bytes_lf": 148115
     },
     "clinical/modules/trauma-surgical.md": {
-      "sha256_lf": "2b526662ae33b2060132f13e228b2ee68575a01ffaf75296d5f28408f34c9e41",
-      "bytes_lf": 51595
+      "sha256_lf": "dc280daf4f9c57a63522b8b8fad2ff07c2a12f379df3ce114d9064819984c043",
+      "bytes_lf": 77511
     },
     "clinical/pharmacology/corticosteroids.json": {
       "sha256_lf": "48a87025fcf2484dd5c8b4d2d4a701ab107b2042671e4a031770faa6c2ffe499",

@@ -4,11 +4,10 @@
 Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-interpretation`, `headache-sah`, `clinical-note-diagnostic-support`) / 0 RED; el estado GREEN es de referencia, no asistencial.
 
 ## IMP-12 · canon por lotes
-- **En el tronco:** 2A, 2B, 2C, 2D, 2E (#296), 2F (#290, #297), 2H (#291), 2K (#294), 2L oxigenoterapia (#295), 2N (#292), 2O compresión medular y cola de caballo (#298), 2P fallo hepático, abstinencia alcohólica y alteración de conciencia, primera tanda (#303).
-- **2O, segunda tanda:** escrita y auditada en `claude/imp12-2o-tanda2`; sin integrar.
+- **En el tronco:** 2A, 2B, 2C, 2D, 2E (#296), 2F (#290, #297), 2H (#291), 2K (#294), 2L oxigenoterapia (#295), 2N (#292), 2O compresión medular y cola de caballo (#298 y segunda tanda), 2P fallo hepático, abstinencia alcohólica y alteración de conciencia, primera tanda (#303).
 - **2I, 2J:** canon escrito; integración en la sesión paralela (reparto #209/7935484775).
-- **2P, segunda tanda:** filas de un solo lector y dos residuales de completitud (ASAM VI.6; SCCM 2023, hipotermia), sin incorporar.
-- **2Q, 2R:** solo lector 1. **2M y DAS 2025:** por conciliar. **2G, 2S–2W, 3A–4F:** sin empezar.
+- **2P, segunda tanda:** filas de un solo lector, sin incorporar.
+- **2G síndrome aórtico agudo y aneurisma aórtico abdominal:** canon incorporado con esta entrega, tras auditoría y relectura del delta. **2Q, 2R:** canon de la primera tanda escrito, en auditoría. **2M:** en conciliación y escritura. **DAS 2025:** por conciliar. **2S–2W:** dictamen de fuentes hecho y alcance aprobado (#209/7958962952); faltan PDF. **3A–4F:** sin empezar.
 
 ## Seguridad numérica
 - #289 (NUM-01 alternativa D, NUM-02), borrador: producto auditado FAVORABLE CON SALVEDADES. Aviso de peso 1–180 kg y límite decimal exacto resueltos en `f3bc6f3a`. Abierto: peso con espacios o guion y unidad explícita por campo (propuesta en #302).
