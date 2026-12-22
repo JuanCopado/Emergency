@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 58,
+  "reachable_by_fast": 60,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -1477,10 +1477,17 @@
     "tx-cap-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1704,12 +1711,25 @@
     "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "bishop",
+     "cisne",
+     "heart",
+     "mascc",
+     "qsofa",
+     "sirs"
+    ],
+    "formulas": [
+     "mgkg-dose"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "angiotensin-ii"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },

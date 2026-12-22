@@ -5,14 +5,14 @@
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
   "modules": 132,
-  "with_dose_statements": 91,
-  "dose_statements": 1288,
-  "cited": 296,
-  "pending_fields": 992,
+  "with_dose_statements": 92,
+  "dose_statements": 1336,
+  "cited": 327,
+  "pending_fields": 1009,
   "by_support": {
    "all_cited_in_bullet": 6,
-   "module_primary_source_only": 85,
-   "no_dose_statements": 40,
+   "module_primary_source_only": 86,
+   "no_dose_statements": 39,
    "no_module_text": 1
   }
  },
@@ -512,9 +512,9 @@
    "module_id": "empiric-antibiotics",
    "registry_primary_source": "SSC2026; IDSA cUTI2025",
    "registry_status": "green",
-   "bullets": 11,
-   "dose_statements": 3,
-   "cited": 2,
+   "bullets": 57,
+   "dose_statements": 24,
+   "cited": 23,
    "pending_evidence_fields": [
     "Review at 24--48 h (or earlier when cultures return): confirm infection, narrow/stop unnecessary agents, optimize route/dose, document duration and source-control status. Procalcitonin should not replace clinical assessm"
    ],
@@ -1114,7 +1114,7 @@
    "dose_statements": 14,
    "cited": 0,
    "pending_evidence_fields": [
-    "For adults with at least 20% TBSA burns, the ABA 2024 guideline recommends an initial estimate of 2 mL/kg/%TBSA over the first 24 hours. Use lactated Ringer's/balanced crystalloid and the burn-center protocol. In a modif",
+    "For adults with at least 20% TBSA burns, the ABA 2024 guideline recommends that clinicians consider starting with an initial estimate of 2 mL/kg/%TBSA over the first 24 hours. Use lactated Ringer's/balanced crystalloid a",
     "Example only: 80 kg, 30% TBSA, immediately after injury: 2 x 80 x 30 = 4,800 mL/24 h; 2,400/8 = 300 mL/h initially and 2,400/16 = 150 mL/h subsequently, subject to hourly titration. This is an initial estimate, not a fix",
     "Monitor hourly urine output (usual adult target about 0.5 mL/kg/h), perfusion, lactate trend, renal function, electrolytes and cumulative balance. Check catheter patency and other causes of oliguria before escalating flu",
     "**2U-BU01 | ABA 2023 online / 2024 publication | United States; acute burn resuscitation | adults | panel recommendation; no individual numeric grade printed | printed p. 581 / PDF p. 17; 2U_U01_ABA_BURN_SHOCK_2023.pdf:*",
@@ -1938,11 +1938,29 @@
    "module_id": "hematology-oncology",
    "registry_primary_source": "NICE CG151 neutropenic sepsis recommendations; BSH updated tumour lysis syndrome guideline; EMA Fasturtec Portuguese product information; ATS Scholar management of leukostasis in AML",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 0,
-   "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "bullets": 54,
+   "dose_statements": 27,
+   "cited": 10,
+   "pending_evidence_fields": [
+    "**2W-HO08 | AGIHO 2025 (2024 update; Germany) | risk class and admission | febrile neutropenia in adult cancer patients | narrative AIItr; table 2 prints A/I, B/II and A/I (grade discrepancy) | printed p. 6 / PDF p. 6; 2",
+    "**2W-HO09 | AGIHO 2025 (2024 update; Germany) | MASCC, CISNE and qSOFA | febrile neutropenia; CISNE for apparently stable patients | AIIu (MASCC, procalcitonin, CISNE); DIIu (qSOFA) | printed p. 3, 6, 8-9 / PDF p. 3, 6, ",
+    "**2W-HO10 | AGIHO 2025 (2024 update; Germany) | oral or outpatient management: all conditions required | standard-risk febrile neutropenia | AI (feasibility when all criteria of clinical standard risk are met); MASCC thr",
+    "**2W-HO11 | AGIHO 2025 (2024 update; Germany) | oral regimen, monitoring and return | standard-risk patients meeting all oral/outpatient conditions | AI for feasibility; regimen and follow-up statements ungraded | printe",
+    "**2W-HO12 | AGIHO 2025 (2024 update; Germany) | first-line empirical antibacterial therapy | high-risk patients (neutropenia >7 days, or ≤7 days plus risk factors); timing and antipseudomonal activity also for standard r",
+    "**2W-HO14 | AGIHO 2025 (2024 update; Germany) | reported penicillin or beta-lactam allergy | febrile neutropenia | AIItu (history review); BIItu (oral challenge; specialised referral at 3 or more points) | printed p. 2, ",
+    "**2W-HO29 | BSH 2025 (United Kingdom) | laboratory and clinical TLS definitions (Cairo-Bishop, reproduced) | patients with cancer or undergoing cancer treatment; adult phosphate threshold | definition table; no grade | p",
+    "**2W-HO34 | BSH 2025 (United Kingdom) | allopurinol and febuxostat prophylaxis | adults at low or intermediate TLS risk | 2C (low-risk course; intermediate-risk approach); doses from table 3 and narrative, ungraded | pri",
+    "**2W-HO35 | BSH 2025 (United Kingdom) | rasburicase PREVENTION, fixed dose | adults at high risk, or at intermediate risk unable to take xanthine oxidase inhibitors, or needing immediate therapy with high pre-existing ur",
+    "**2W-HO36 | BSH 2025 (United Kingdom) | rasburicase TREATMENT, weight-based dose | adults with established TLS (laboratory or clinical) | 1B (dose and duration); 2C (allopurinol; treating before G6PD result) | printed p.",
+    "**2W-HO37 | BSH 2025 (United Kingdom) | established TLS: team, setting and hydration | adults with established TLS | 1B (hydration); 2C (fluid reassessment); team and setting narrative ungraded | printed p. 1253-1255 / P",
+    "**2W-HO39 | BSH 2025 (United Kingdom) | established TLS: monitoring and kidney replacement | adults with established TLS | 2C (monitoring); 1B (KRT threshold) | printed p. 1253-1255 / PDF p. 6-8; 2W_W02_BSH_TLS_2025.pdf:",
+    "**2W-HO40 | BSH 2025 (United Kingdom) | rasburicase access and time-critical safety | organisations treating patients at risk of TLS | 1B (availability, 1 h, escalation, transfers); 2C (specialist oversight, handover); 2",
+    "**2W-HO41 | Fasturtec product information (EU/EEA label, not a guideline; current revision date not verified) | labelled indication, dose and administration | adults with haematological malignancy, high tumour burden and",
+    "**2W-HO42 | Fasturtec product information (EU/EEA label, not a guideline; current revision date not verified) | urate sample in the cold (companion to 2W-HO41) | patients on Fasturtec whose uric acid is monitored | produ",
+    "**2W-HO44 | Fasturtec product information (EU/EEA label, not a guideline; current revision date not verified) | reconstitution, dilution, compatibility and storage | this product and its 1.5 mg and 7.5 mg vials only | pr",
+    "**2W-HO48 | AGIHO 2025 (2024 update; Germany) | persistent or recurrent fever and deterioration on empirical therapy | febrile neutropenia on antibacterial treatment | AIIrt (modification); DIIr (duration alone); figure "
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "anticoagulation-reversal",
