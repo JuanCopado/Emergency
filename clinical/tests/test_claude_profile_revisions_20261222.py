@@ -196,20 +196,23 @@ class PancreatitisProfile(unittest.TestCase):
         _strata(new)[NECROSIS]["medications"][0]["regimen"] = texts[0]
         self.assertEqual(old, new)
 
-    def test_v7_option_c_carries_the_label_limits_and_awaits_the_owner(self):
+    def test_v7_option_c_carries_the_label_limits_and_the_owner_answer(self):
         regimen = _strata(CURRENT)[NECROSIS]["medications"][0]["regimen"]
         self.assertEqual(400 / 2, 200)
         for needle in ("`400 mg` = `200 mL` en **`60 min`** (`200 mL/h`)", "**BLOQUEADO con tizanidina o hipersensibilidad a quinolonas**", "ClCr `30–60 mL/min` `200–400 mg` cada `12 h`",
-                       "`< 30` o diálisis, `200–400 mg` cada `24 h`", "US: ClCr `5–29 mL/min`, `200–400 mg` cada `18–24 h`", "**No cubre bien grampositivos:**", "NEC-09 y NEC-10"):
+                       "`< 30` o diálisis, `200–400 mg` cada `24 h`", "US: ClCr `5–29 mL/min`, `200–400 mg` cada `18–24 h`", "**No cubre bien grampositivos:**", "NEC-09 y NEC-10, aceptadas por el propietario"):
             self.assertIn(needle, regimen)
         cases = _cases(CURRENT)
         self.assertIn(TIZANIDINE, cases["PANC-NEG-12"]["expected"])
         self.assertIn("cada `24 h`", cases["PANC-BND-04"]["expected"])
         self.assertIn("grampositivos", cases["PANC-BND-05"]["expected"])
-        self.assertEqual((CURRENT["pending_owner_medical_decisions"], ROW["pending_owner_decisions"], REVISION["decisions_pending"]), (["NEC-09", "NEC-10"],) * 3)
-        self.assertTrue(REVISION["owner_clinical_acceptance"].startswith("PENDING_OWNER_DECISION_NEC-09_AND_NEC-10"))
+        self.assertEqual((CURRENT["pending_owner_medical_decisions"], ROW["pending_owner_decisions"]), ([], []))
+        self.assertNotIn("decisions_pending", REVISION)
+        self.assertNotIn("pendiente del propietario", json.dumps(CURRENT, ensure_ascii=False))
+        self.assertEqual((REVISION["owner_response_literal"], CURRENT["claude_code_revision"]["owner_response_literal_v7"]), ("Si",) * 2)
+        self.assertTrue(REVISION["owner_clinical_acceptance"].startswith("NEC-01_TO_NEC-10_ACCEPTED"))
         record = (ROOT.parent / REVISION["record"]).read_text(encoding="utf-8")
-        for needle in ("NEC-09", "NEC-10", REVISION["owner_request_literal"]):
+        for needle in ("NEC-09", "NEC-10", REVISION["owner_request_literal"], "«Si»"):
             self.assertIn(needle, record)
 
 

@@ -17,10 +17,7 @@
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
   "self_review_disclosure": "Perfil P1 Lote 5 estructurado y contrastado con fuentes primarias (ACG 2024 Acute Pancreatitis, WATERFALL NEJM 2022, Tokyo Guidelines TG18, CIMA 71601/68080/59662/62224/62635) por Gemini; NO constituye validación clínica independiente humana. Las versiones v4, v5, v6 y v7 son revisiones técnicas de Claude Code derivadas de v3 (ver `claude_code_revision`): no son una entrega de Gemini ni validación clínica independiente humana.",
-  "pending_owner_medical_decisions": [
-    "NEC-09",
-    "NEC-10"
-  ],
+  "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
     {
@@ -192,7 +189,7 @@
         "medications": [
           {
             "drug": "empiric_iv_antibiotics_infected_necrosis",
-            "regimen": "Hemocultivos + antibiótico IV de amplio espectro cuanto antes (IAP 2025 Q32, fuerte/baja, y Q33, buena práctica y comentario); si sepsis o shock séptico, primera dosis completa en `<= 1 h` (`CONF-06`). Elegir UNA opción: **(A) Sin shock séptico ni riesgo BLEE/multirresistencia: Piperacilina/tazobactam `4 g/0,5 g` IV cada `6 h`** en `30 min` (guía noruega; `CIMA 71601/68080`). **(B) Shock séptico o riesgo o infección por BLEE/multirresistentes: Meropenem `1 g` IV cada `8 h`** en `15–30 min` (guía noruega; `CIMA 76308/72611`; **BLOQUEADO con valproato**, `ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM`). **(C) Reacción inmediata grave o SCAR por betalactámicos (`ALR-ALLERGY-BETALACTAM-R1`): Ciprofloxacino `400 mg` IV cada `12 h`** (guía noruega) **+ Metronidazol `500 mg` IV cada `8 h`** en `20–60 min` (`CIMA 59662/62224`). Opción C según ficha nacional (PROPUESTA pendiente del propietario: NEC-09 y NEC-10): ciprofloxacino `2 mg/mL` listo para usar, `400 mg` = `200 mL` en **`60 min`** (`200 mL/h`), en vena de gran calibre y siempre por separado de otros fármacos (ES `CIMA 68095/67554/62646`; PT Infomed 29430; US ANDA078252). **BLOQUEADO con tizanidina o hipersensibilidad a quinolonas** (`CONTRA-CIPROFLOXACIN-TIZANIDINE-DAIRY`); evitar en miastenia gravis (`ALR-MG-DRUG-EXACERBATION-AND-NO-SUCCINYLCHOLINE-GBS`) y tras reacción grave previa a quinolonas; precaución con QT largo, aneurisma o disección aórticos, corticoides sistémicos y epilepsia. Función renal, ES y PT: ClCr `30–60 mL/min` `200–400 mg` cada `12 h`; `< 30` o diálisis, `200–400 mg` cada `24 h` (tras la hemodiálisis); US: ClCr `5–29 mL/min`, `200–400 mg` cada `18–24 h`. **No cubre bien grampositivos:** la ficha no lo considera idóneo en monoterapia para infecciones graves o por grampositivos o anaerobios, ni lo recomienda en estreptococos; el metronidazol solo añade anaerobios. En shock séptico o con sospecha o cultivo de grampositivos, decidir de inmediato con Enfermedades Infecciosas qué cobertura añadir (fármaco y dosis: **No verificado** en este perfil). Ajustar a cultivos y sensibilidad local. Mantenimiento según función renal con la ficha nacional; en PT, piperacilina/tazobactam: ClCr `20–40 mL/min` máximo `4 g/0,5 g` cada `8 h`, `< 20` cada `12 h` (Infomed 47071); meropenem: ClCr `26–50` una dosis cada `12 h`, `10–25` media dosis cada `12 h`, `< 10` media dosis cada `24 h` (Infomed 666965). Duración: IAP 2025, iLATAM-AP 2026 y ACG 2024 no la fijan; la guía noruega indica `10 días` si la evolución no es complicada y admite prolongarlo hasta el drenaje. Revisar según evolución y cultivos."
+            "regimen": "Hemocultivos + antibiótico IV de amplio espectro cuanto antes (IAP 2025 Q32, fuerte/baja, y Q33, buena práctica y comentario); si sepsis o shock séptico, primera dosis completa en `<= 1 h` (`CONF-06`). Elegir UNA opción: **(A) Sin shock séptico ni riesgo BLEE/multirresistencia: Piperacilina/tazobactam `4 g/0,5 g` IV cada `6 h`** en `30 min` (guía noruega; `CIMA 71601/68080`). **(B) Shock séptico o riesgo o infección por BLEE/multirresistentes: Meropenem `1 g` IV cada `8 h`** en `15–30 min` (guía noruega; `CIMA 76308/72611`; **BLOQUEADO con valproato**, `ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM`). **(C) Reacción inmediata grave o SCAR por betalactámicos (`ALR-ALLERGY-BETALACTAM-R1`): Ciprofloxacino `400 mg` IV cada `12 h`** (guía noruega) **+ Metronidazol `500 mg` IV cada `8 h`** en `20–60 min` (`CIMA 59662/62224`). Opción C según ficha nacional (NEC-09 y NEC-10, aceptadas por el propietario): ciprofloxacino `2 mg/mL` listo para usar, `400 mg` = `200 mL` en **`60 min`** (`200 mL/h`), en vena de gran calibre y siempre por separado de otros fármacos (ES `CIMA 68095/67554/62646`; PT Infomed 29430; US ANDA078252). **BLOQUEADO con tizanidina o hipersensibilidad a quinolonas** (`CONTRA-CIPROFLOXACIN-TIZANIDINE-DAIRY`); evitar en miastenia gravis (`ALR-MG-DRUG-EXACERBATION-AND-NO-SUCCINYLCHOLINE-GBS`) y tras reacción grave previa a quinolonas; precaución con QT largo, aneurisma o disección aórticos, corticoides sistémicos y epilepsia. Función renal, ES y PT: ClCr `30–60 mL/min` `200–400 mg` cada `12 h`; `< 30` o diálisis, `200–400 mg` cada `24 h` (tras la hemodiálisis); US: ClCr `5–29 mL/min`, `200–400 mg` cada `18–24 h`. **No cubre bien grampositivos:** la ficha no lo considera idóneo en monoterapia para infecciones graves o por grampositivos o anaerobios, ni lo recomienda en estreptococos; el metronidazol solo añade anaerobios. En shock séptico o con sospecha o cultivo de grampositivos, decidir de inmediato con Enfermedades Infecciosas qué cobertura añadir (fármaco y dosis: **No verificado** en este perfil). Ajustar a cultivos y sensibilidad local. Mantenimiento según función renal con la ficha nacional; en PT, piperacilina/tazobactam: ClCr `20–40 mL/min` máximo `4 g/0,5 g` cada `8 h`, `< 20` cada `12 h` (Infomed 47071); meropenem: ClCr `26–50` una dosis cada `12 h`, `10–25` media dosis cada `12 h`, `< 10` media dosis cada `24 h` (Infomed 666965). Duración: IAP 2025, iLATAM-AP 2026 y ACG 2024 no la fijan; la guía noruega indica `10 días` si la evolución no es complicada y admite prolongarlo hasta el drenaje. Revisar según evolución y cultivos."
           },
           {
             "drug": "conservative_first_support_and_nutrition",
@@ -660,7 +657,8 @@
       "PANCREATITIS-COTEJO-20261222: líneas PA-01, PA-03, PA-04, PA-05, PA-06 y PA-07 (SÍ, 22/12/2026)",
       "PANCREATITIS-PROFILE-V4-20261222, preguntas 1 y 2: perfil v4 como referencia de adulto y plazos de drenaje por grado según la redacción de TG18 (SÍ a las dos, 22/12/2026)",
       "PANCREATITIS-PROFILE-V5-20261222: plazo de reevaluación en colangitis de 12–24 h a 24 h, solo en Grado I, con la CPRE en 24 h de PA-07 («Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h», 22/12/2026)",
-      "PANCREATITIS-PROFILE-V6-20261222: líneas NEC-01 a NEC-08, estrato de necrosis pancreática infectada («SÍ a NEC-01 a NEC-08», 22/12/2026)"
+      "PANCREATITIS-PROFILE-V6-20261222: líneas NEC-01 a NEC-08, estrato de necrosis pancreática infectada («SÍ a NEC-01 a NEC-08», 22/12/2026)",
+      "PANCREATITIS-PROFILE-V7-20261222: líneas NEC-09 y NEC-10, ficha nacional de ciprofloxacino IV («Si», 22/12/2026)"
     ],
     "evidence": [
       "IAP/APA/EPC/IPC/JPS 2025, doi:10.1016/j.pan.2025.04.020: Q1, Q10–Q11, Q17, Q19, Q22, Q28, Q61, Q63, Q66",
@@ -689,7 +687,10 @@
       "Los otros dos estratos excluyen la sospecha fundada de necrosis infectada, para que solo se aplique uno.",
       "Bloqueo valproato–meropenem en todo el perfil: la opción de meropenem en colangitis existía desde v3 sin ese aviso.",
       "Alerta contra la necrosectomía de entrada; vigilancia, reevaluación, destino y ocho casos de prueba.",
-      "Productos de meropenem ES y US, ya verificados en otro perfil del repositorio."
+      "Productos de meropenem ES y US, ya verificados en otro perfil del repositorio.",
+      "Opción C de necrosis infectada (NEC-04): deja de estar bloqueada por falta de ficha; se añaden preparación, tiempo de perfusión, bloqueos, precauciones y ajuste renal (NEC-09).",
+      "Aviso de cobertura insuficiente de grampositivos con la opción C (NEC-10).",
+      "Bloqueo ciprofloxacino–tizanidina y aviso en miastenia gravis en todo el perfil, con identificadores ya existentes en el repositorio; productos ES, PT y US; tres casos de prueba."
     ],
     "inferences": [
       "Sustituir el Ringer Lactato ya en curso es consecuencia operativa de la excepción; la fuente no lo redacta así.",
@@ -707,7 +708,7 @@
       "Ajuste renal ES y US de piperacilina/tazobactam y meropenem: tramos no transcritos; consultar la ficha nacional."
     ],
     "unchanged": "Dosis, productos, interacciones y alertas previas de v6; se añaden, no se modifican.",
-    "owner_clinical_acceptance": "PENDING_OWNER_DECISION_NEC-09_AND_NEC-10; NEC-01_TO_NEC-08_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+    "owner_clinical_acceptance": "NEC-01_TO_NEC-10_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
     "owner_response_literal": "Sí a las dos decisiones",
     "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
     "runtime_allowed": false,
@@ -716,11 +717,7 @@
     "owner_response_literal_v5": "Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h",
     "owner_request_literal_v6": "Añadir el estrato de necrosis pancreática infectada",
     "owner_response_literal_v6": "SÍ a NEC-01 a NEC-08",
-    "changes_proposed_pending_owner_decision": [
-      "Opción C de necrosis infectada (NEC-04): deja de estar bloqueada por falta de ficha; se añaden preparación, tiempo de perfusión, bloqueos, precauciones y ajuste renal (NEC-09).",
-      "Aviso de cobertura insuficiente de grampositivos con la opción C (NEC-10).",
-      "Bloqueo ciprofloxacino–tizanidina y aviso en miastenia gravis en todo el perfil, con identificadores ya existentes en el repositorio; productos ES, PT y US; tres casos de prueba."
-    ],
-    "owner_request_literal_v7": "ficha nacional de ciprofloxacino IV."
+    "owner_request_literal_v7": "ficha nacional de ciprofloxacino IV.",
+    "owner_response_literal_v7": "Si"
   }
 }

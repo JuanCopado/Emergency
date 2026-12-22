@@ -1,7 +1,7 @@
 # Perfil de pancreatitis y colangitis, versión v7 · 22/12/2026
 
-ID: PANCREATITIS-PROFILE-V7-20261222 v1 · Perfil: `tx-acute-pancreatitis-and-cholangitis-adult` · Deriva de v6 (SHA-256 `dba35876…`), que se conserva byte a byte.
-Petición literal del propietario, 22/12/2026: «ficha nacional de ciprofloxacino IV.» **Propuesta pendiente de decisión.** No activada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+ID: PANCREATITIS-PROFILE-V7-20261222 v2 · Perfil: `tx-acute-pancreatitis-and-cholangitis-adult` · Deriva de v6 (SHA-256 `dba35876…`), que se conserva byte a byte.
+Petición literal del propietario, 22/12/2026: «ficha nacional de ciprofloxacino IV.» Respuesta literal a NEC-09 y NEC-10, 22/12/2026: «Si». No activada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 ## Resultado
 
@@ -16,7 +16,7 @@ La ficha nacional de ciprofloxacino IV está comprobada en España, Portugal y E
 | Contraindicado | Tizanidina; hipersensibilidad a quinolonas | Igual | Igual |
 | Miastenia gravis | Precaución | Precaución | Evitar (recuadro de advertencia) |
 
-## Decisiones: una respuesta SÍ/NO por línea
+## Decisiones aceptadas: SÍ a las dos
 
 | ID | Propuesta | Fuente |
 | --- | --- | --- |
@@ -28,6 +28,11 @@ La ficha nacional de ciprofloxacino IV está comprobada en España, Portugal y E
 - El bloqueo con tizanidina y el aviso en miastenia gravis valen para todo el perfil. Usan identificadores que ya existían en el repositorio.
 - Productos de los tres países, tres casos de prueba y una entrada previa sobre tizanidina, quinolonas y miastenia.
 - Sin cambios: dosis, productos y alertas previas. Una prueba lo comprueba frente a v6.
+
+## Alcance de la respuesta
+
+- Cubre NEC-09 y NEC-10. NEC-04 deja de estar bloqueada por falta de ficha, con las condiciones de NEC-09 y el aviso de NEC-10.
+- No autoriza la activación, la liberación clínica ni la fusión de la PR.
 
 ## Límites
 
