@@ -32,8 +32,8 @@
       "bytes_lf": 16337
     },
     "clinical/modules/infection-respiratory.md": {
-      "sha256_lf": "30bfe9175169bada611d72fa619380d3c7ffeaeb501a30b67eb7818a08a8262f",
-      "bytes_lf": 157126
+      "sha256_lf": "3c9775cae34c25652ea2be232f062c5cd2702070168091e63155bbc2a7d8097c",
+      "bytes_lf": 162874
     },
     "clinical/modules/neurologic.md": {
       "sha256_lf": "8170f83845bc12aa13ffc0496fb5c6ccc50646f7f942e49d57cd7cf3293da59c",
@@ -44,8 +44,8 @@
       "bytes_lf": 56970
     },
     "clinical/modules/renal-metabolic.md": {
-      "sha256_lf": "e6a58eb3a174244f27336d6ade54c1a716d913420830f22e1ea33756b3c16d25",
-      "bytes_lf": 151688
+      "sha256_lf": "20d6fe29cd93d99fc4f4264e92298301e960412dbe0742f79f25f2e8ce6a34de",
+      "bytes_lf": 152718
     },
     "clinical/modules/special-populations.md": {
       "sha256_lf": "f37d5346c45b72cd97e7160d8338e72f7443ea3be0299cfdd7f9573d91dbcdab",

@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from acute_medication_api import catalog, calculate_request, export_request, _insulin_advice_reference
-from acute_medication_contracts import JBDS02_DOSE_ADVICE, JBDS02_ADVICE_PREFIX, JBDS06_WEIGHT_ADVICE
+from acute_medication_contracts import JBDS02_DOSE_ADVICE, JBDS02_ADVICE_PREFIX, JBDS06_WEIGHT_ADVICE, JBDS06_BAND_ADVICE
 from acid_base_hyperglycemia import calculate
 from blood_gas_review import interpret
 
@@ -45,7 +45,8 @@ class InsulinAdviceTests(unittest.TestCase):
                 self.assertEqual(result, case['result'])
                 expected = case['regimen_id'] in ('insulin-dka', 'insulin-mixed') and case['dose'] > 15
                 hhs = case['regimen_id'] == 'insulin-hhs' and not 50 <= case['inputs']['weight_kg'] <= 140
-                self.assertEqual(advice, list(JBDS02_DOSE_ADVICE) if expected else list(JBDS06_WEIGHT_ADVICE) if hhs else [])
+                band = case['regimen_id'] == 'insulin-hhs' and 50 <= case['inputs']['weight_kg'] < 60
+                self.assertEqual(advice, list(JBDS02_DOSE_ADVICE) if expected else list(JBDS06_WEIGHT_ADVICE) if hhs else list(JBDS06_BAND_ADVICE) if band else [])
 
     def test_150_150_5_180_result_report_and_all_exports_are_conditional(self):
         from pypdf import PdfReader
