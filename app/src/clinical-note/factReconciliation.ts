@@ -29,6 +29,8 @@ export type ReconSource = {
   order: number;
   /** Offset of the fragment inside its document, when known. */
   offset?: number;
+  /** Document text right before the fragment: «Peso 72. 5 kg» may arrive split as «Peso 72.» and «5 kg». See `textBefore`. */
+  before?: string;
   /** Structured value typed by the clinician in a form field (already in the field unit). */
   field?: ReconField;
 };
@@ -38,6 +40,8 @@ export type ReconObservation = {
   /** The value exactly as written («1,6 mg/dL», «80 kg»). */
   written: string;
   numericInvalid?: true;
+  /** The figure beside the unit is only the tail of a longer or signed number («72 , 5 kg»): `value` and `written` keep it whole. */
+  numericDetached?: true;
   originalValue?:string;
   numericResolution?:NumericChoices;
   quantities?:ClinicalDecimal[];
@@ -65,6 +69,15 @@ export type Reconciliation = Record<ReconField, ReconFieldState>;
 export function replacedValues(entry: ReconFieldState): string[] {
   const values = [...new Set([...entry.superseded.map(observation => observation.value), ...(entry.status === 'reconciled' ? entry.options : [])])];
   return values.filter(value => (entry.status === 'reconciled' ? value !== entry.value : !entry.options.includes(value)));
+}
+
+/** «Peso 72⏎5 kg»: the figure after «peso» has no unit of its own, so the line break does not end it. */
+const UNFINISHED_WEIGHT = /\b(?:peso|pesa|weight|weighs)\s*[:=]?\s*\d[\d.,]*\s*[\r\n]\s*$/i;
+/** What the document says right before an unedited fragment. Any other line break after a figure ends that figure. */
+export function textBefore(docs: readonly { id: string; text: string }[], item: { docId: string; start: number; edited: boolean; manual: boolean }): string {
+  if (item.edited || item.manual) return '';
+  const lead = (docs.find(doc => doc.id === item.docId)?.text ?? '').slice(Math.max(0, item.start - 60), item.start).normalize('NFC');
+  return /\d[ \t]*[\r\n]\s*$/.test(lead) && !UNFINISHED_WEIGHT.test(lead) ? '' : lead;
 }
 
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -96,12 +109,23 @@ const SHARED_UNIT: ReadonlySet<ReconField> = new Set<ReconField>(['weight', 'crc
 /** A bare value right before a value with unit, joined by a comparison, alternative, range word or slash (folded text): «78/80 kg», «110/310 mg/dL». Blood pressure is not a shared-unit field, so «120/80» never reaches this rule. */
 const SHARED_PREVIOUS = /(?<![\d.,/])(\d{1,4}(?:[.,]\d+)?)(?:\s*(?:-|–|→|->|\/)\s*|\s+(?:vs\.?|versus|frente a|face a|o|u|ou|or|y|e|and|a|ate|to)\s+)$/;
 
+/** A full date or a clock time ends its own figures: «Glucemia 22/12/2026, 110 mg/dL». */
+const CLOSED_DATE = /(?<![\d/.:-])((?:\d{1,2}[/.-]\d{1,2}[/.-](?:19|20)\d{2}|(?:19|20)\d{2}-\d{2}-\d{2}|(?:[01]?\d|2[0-3]):[0-5]\d))(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)/g;
+/** «Tª 36.5» closes like any labelled value; «hb» is a label of the same length that the shared rule already knows. */
+const TEMPERATURE_MARK = /(?<![\p{L}\d])t\u00aa/gu;
+/** Same length as `folded`. Weight and age follow the rule shared with FAST and the server; a laboratory name never closes its
+ * own first value, or «Glucemia 110 - 310 mg/dL» would lose the 110. */
+const closedText = (folded: string, field: ReconField) =>
+  (field === 'weight' || field === 'age' ? separateMeasurementsInPlace(folded.replace(TEMPERATURE_MARK, 'hb')) : folded).replace(CLOSED_DATE, (_, date: string, gap: string) => date + ';'.padEnd(gap.length));
+/** The whole figure, sign included, that ends right before the tail. */
+const DETACHED_HEAD = /(?:\d[\d\s.,'\u2019\u2018`\u00b7\u066b\u066c/\u2010-\u2015\u2212-]*|[+\u2212\uff0b\uff0d\u2010-\u2015-][\s.,\u2010-\u2015-]*)$/u;
+
 type Pattern = { field: ReconField; re: RegExp; context?: RegExp; unit: string | null; value: (match: RegExpMatchArray) => string };
 const PATTERNS: Pattern[] = [
   // «28 kg/m2» and «28 kg m²» are a body-mass index, not a weight.
-  { field: 'weight', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:kg|kgs|quilos?|kilos?)\b(?!\s*[/.*\u00b7]?\s*m\s?[-\u2212^]?\s?[2\u00b2])/g, unit: 'kg', value: m => num(m[1] ?? '') },
+  { field: 'weight', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:kg|kgs|quilos?|kilos?)\b(?!\s*(?:[/.*\u00b7]\s*)?m\s?\^?\s?[-\u2212]?\s?[2\u00b2])/g, unit: 'kg', value: m => num(m[1] ?? '') },
   { field: 'age', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/g, context: /\b(?:edad|idade|age|paciente|doente|varon|hombre|mujer|homem|mulher|male|female|anos de edad)\b/, unit: 'years', value: m => num(m[1] ?? '') },
-  { field: 'bp', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*\/\s*([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))(?:\s*mm\s*hg)?/g, context: /\b(?:pa|ta|tension|presion|pressao|bp|mm\s*hg)\b/, unit: 'mmHg', value: m => `${m[1]}/${m[2]}` },
+  { field: 'bp', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*\/\s*([+\u2212\uff0b\uff0d-]?(?:\d(?:[\d.,]*\d)?(?:e[+-]?\d+)?|infinity|nan))(?:\s*mm\s*hg)?/g, context: /\b(?:pa|ta|tension|presion|pressao|bp|mm\s*hg)\b/, unit: 'mmHg', value: m => `${m[1]}/${m[2]}` },
   { field: 'glucose', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(mg\s*\/\s*dl|mmol\s*\/\s*l)\b/g, context: /\b(?:glucemia|glicemia|glucosa|glicose|glucose|glu|bmtest|dextro)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '')}` },
   { field: 'crcl', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*ml\s*\/\s*min\b(?!\s*(?:\/|por)\s*1)/g, context: /\b(?:clcr|crcl|aclaramiento|depuracao|clearance)\b/, unit: 'mL/min', value: m => num(m[1] ?? '') },
   { field: 'creatinine', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(mg\s*\/\s*dl|[µu]mol\s*\/\s*l)\b/g, context: /\b(?:creatinina|creatinine|cr)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '').replace('µ', 'u')}` },
@@ -140,12 +164,11 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
   const correctionAt = (at: number) => sentences.some(([a, b]) => at >= a && at < b && CORRECTION.test(folded.slice(a, b)));
   const correction = CORRECTION.test(folded);
   const out: ReconObservation[] = [];
-  const separated = separateMeasurementsInPlace(folded);
   for (const pattern of PATTERNS) {
-    // «TA 120/80, 72 kg»: a complete measurement written before the weight or the age is not part of it. Same offsets as `folded`.
-    const wholeOnly = pattern.field === 'weight' || pattern.field === 'age';
-    const numbers = wholeOnly ? separated : folded;
-    for (const found of numbers.matchAll(pattern.re)) {
+    const closed = closedText(folded, pattern.field);
+    const lead = source.before ?? '';
+    const whole = lead ? closedText(fold(lead) + folded, pattern.field) : closed;
+    for (const found of closed.matchAll(pattern.re)) {
       // HC-PR221-CLN-01 (Gemini ADV-06; not the identity ADV-06 of engine.defects): «ClCr 28 vs 45 mL/min», «Peso 78 vs 80 kg», «28-45 mL/min»: every value that shares the unit
       // written after the last one is read too, with that unit, so both reach the reconciliation (conflict) instead of only the last.
       const chain: RegExpMatchArray[] = [found];
@@ -154,7 +177,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
         let end = found.index ?? 0;
         for (let step = 0; step < 4; step += 1) {
           const from = Math.max(0, end - 40);
-          const prev = SHARED_PREVIOUS.exec(numbers.slice(from, end));
+          const prev = SHARED_PREVIOUS.exec(closed.slice(from, end));
           if (!prev) break;
           const start = from + (prev.index ?? 0);
           const bare = Object.assign([prev[1] ?? '', prev[1] ?? '', found[2] ?? ''], { index: start }) as unknown as RegExpMatchArray;
@@ -191,9 +214,11 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       if (!groupNamed && !named(at)) continue;
       const before = folded.slice(Math.max(0, at - 24), at);
       const malformedSign=/[+\u2212\uff0b\uff0d-]$/.test(before) && !/\d-$/.test(before);
-      // «72, 5 kg» or «peso − 5 kg»: the first value of the group must not be the tail of a longer or signed number.
-      const detached=wholeOnly&&match===first&&isDetachedRemainder(numbers,at);
-      const numeric=detached?null:/\d-$/.test(before)?parseDecimal(match[1]??''):parseMatchedDecimal(numbers,match);
+      // Values joined to an earlier one by their shared unit stay separate options; any other tail refuses the whole number.
+      const upTo = lead.length + at, asWritten = (fold(lead) + folded).slice(0, upTo);
+      const headText = pattern.field === 'bp' || match !== first ? null : pattern.field === 'weight' && UNFINISHED_WEIGHT.test(asWritten) ? asWritten : isDetachedRemainder(whole, upTo) ? whole.slice(0, upTo) : null;
+      const head = headText === null ? null : DETACHED_HEAD.exec(headText) ?? { 0: '', index: upTo };
+      const numeric=head?null:/\d-$/.test(before)?parseDecimal(match[1]??''):parseMatchedDecimal(closed,match);
       const insideNegatedParen = /\(\s*(?:no|nao|not)\b[^)]*$/.test(folded.slice(0, at));
       const corrected = correction && correctionAt(at);
       if (pattern.field === 'weight' && !corrected && (NOT_CURRENT_WEIGHT.test(folded) || NEGATED_LINE.test(folded))) continue;
@@ -203,14 +228,15 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       const old = corrected && (OLD_MARK.test(before) || insideNegatedParen);
       // Gemini 07/12 (W01C4-GEM-03): a value read before the shared unit («28» of «28 vs 45 mL/min») is shown with that unit as
       // written after the last value, so labels and choices never show a bare «28».
-      const literal = source.text.slice(at, at + match[0].length).trim();
+      const literal = (lead + source.text).slice(head ? head.index : upTo, upTo + match[0].length).trim();
       const unit=pattern.unit??(pattern.field==='glucose'||pattern.field==='creatinine'?
         fold(match[2]??'').replace(/\s/g,'').replace('µ','u')==='mg/dl'?'mg/dL':pattern.field==='glucose'?'mmol/L':'µmol/L':'');
       const quantity=!malformedSign&&numeric!==null?unambiguousQuantity(match[1]??'',unit):null;
       const second=pattern.field==='bp'&&parseMatchedDecimal(folded,match,2)!==null?unambiguousQuantity(match[2]??'',unit):null;
-      out.push({ ...base, field: pattern.field, value: pattern.value(match), unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
+      out.push({ ...base, field: pattern.field, value: head ? head[0] + pattern.value(match) : pattern.value(match), unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
         ...(quantity&&(pattern.field!=='bp'||second)?{quantities:second?[quantity,second]:[quantity]}:{}),
         ...(malformedSign||numeric===null||pattern.field==='bp'&&(parseMatchedDecimal(folded,match,2)===null||!Number.isInteger(parseDecimal(match[1]??''))||!Number.isInteger(parseDecimal(match[2]??'')))?{numericInvalid:true as const}:{}),
+        ...(head?{numericDetached:true as const}:{}),
         written: match === found ? literal : `${literal} ${sharedUnit}`.trim() });
       }
     }

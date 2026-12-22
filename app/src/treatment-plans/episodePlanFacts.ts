@@ -10,7 +10,7 @@ import type {ClinicalNotePayload} from '../clinical-note/types';
 import {reviewNoteMedication} from '../clinical-note/medicationReview';
 import {isStrictGeneralAllergyNegation} from '../clinical-note/allergyStatus';
 import {resolveFast} from '../lib/fastResolver';
-import {reconcile, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
+import {reconcile, textBefore, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
 
 type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'onsetMinutes'|'nihss'|'careSetting'|'allergy'|'recentAnticoagulant'|'egfr';
 type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null;
@@ -427,9 +427,10 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   // is then used, and any later change invalidates the confirmation. The superseded value is never used.
   const reconSources:ReconSource[]=[];
   if(source.therapyWeight!=='')reconSources.push({id:'form-weight',text:source.therapyWeight,quantity:weightEntry,docId:'episode',order:0,field:'weight'});
+  const written=[...source.integration.docs.filter(doc=>doc.id!=='paste'),...['paste','plan-paste'].map(id=>({id,text:source.workspaceText}))];
   const staleItems=new Set(note.flags.filter(flag=>flag.code==='outdated').flatMap(flag=>flag.itemKeys));
   current.filter(item=>{const date=effectiveDate(item);return !staleItems.has(item.key)&&(!note.referenceDate||date===null||date===note.referenceDate);})
-    .forEach((item,index)=>reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,order:index+1}));
+    .forEach((item,index)=>reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,before:textBefore(written,item),order:index+1}));
   // Include independently entered demographics and measured vitals in the same review footprint.
   if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:source.ageUnit==='months'?(ageMonths?.origin.kind==='decimal_control'?numericText(ageMonths):ageMonths?.origin.raw??source.age)+' months':String(age),...(source.ageUnit==='years'?{quantity:ageEntry}:{ageMonths:ageMonths??undefined}),docId:'episode',order:0,field:'age'});
   else if(source.age!==''&&source.ageUnit==='years')reconSources.unshift({id:'form-age',text:source.age,quantity:ageEntry,docId:'episode',order:0,field:'age'});

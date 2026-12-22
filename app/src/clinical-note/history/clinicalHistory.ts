@@ -1,4 +1,5 @@
 import {parseDecimal,parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from '../../lib/format';
+import {isSplitAge} from '../integration/identity';
 import {numericText,type ClinicalDecimal} from '../../lib/clinicalNumber';
 /**
  * HC-LIBRE-CENTRAL-P1-20261205 (issue #208): free clinical text -> structured clinical history.
@@ -21,7 +22,7 @@ import {numericText,type ClinicalDecimal} from '../../lib/clinicalNumber';
 import { ALLERGY_UNKNOWN, LAB_CORRECTION, NOT_EXCLUDED, hashText, integrate, type Flag, type IntegratedNote, type IntegrationState, type Item } from '../integration/engine';
 import { fold } from '../textStructuring';
 import { ANALYTES, type Section } from '../integration/terms';
-import { reconcile, type ReconField, type ReconObservation, type ReconReceipt, type Reconciliation } from '../factReconciliation';
+import { reconcile, textBefore, type ReconField, type ReconObservation, type ReconReceipt, type Reconciliation } from '../factReconciliation';
 import { NOT_DONE, studyStatus, type StudyStatus } from './studyStatus';
 const PENDING_STATUSES: ReadonlySet<StudyStatus> = new Set<StudyStatus>(['pending', 'not_performed_pending']);
 
@@ -210,7 +211,7 @@ function demographicsOf(items: Item[], state: IntegrationState, batches: Map<str
     }
     for (const re of AGE_PATTERNS) {
       const match = re.exec(folded);
-      const value=match?parseMatchedDecimal(folded,match):null;
+      const value=match&&!isSplitAge(folded,match)?parseMatchedDecimal(folded,match):null;
       if (value!==null&&Number.isInteger(value)&&value<=120) { age.push({ value: String(value), provenance }); break; }
     }
   }
@@ -436,8 +437,8 @@ function medMentionsOf(items: Item[], state: IntegrationState, batches: Map<stri
 }
 
 /* ---------- HC-PLAN-01: reconciliation of critical values ---------- */
-function reconciliationOf(items: Item[], batches: Map<string, number>, receipts: ReconReceipt[],numericLanguage?:string): Reconciliation {
-  return reconcile(items.map(item => ({ id: item.key, text: item.text, docId: item.docId, order: (batches.get(item.docId) ?? 0) * 1e7 + item.start, offset: item.start })), receipts,numericLanguage);
+function reconciliationOf(items: Item[], docs: IntegrationState['docs'], batches: Map<string, number>, receipts: ReconReceipt[],numericLanguage?:string): Reconciliation {
+  return reconcile(items.map(item => ({ id: item.key, text: item.text, docId: item.docId, order: (batches.get(item.docId) ?? 0) * 1e7 + item.start, offset: item.start, before: textBefore(docs, item) })), receipts,numericLanguage);
 }
 
 export function historyVersion(state: IntegrationState): string {
@@ -449,7 +450,7 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
   const note = integrate(state, { narrative: true });
   const batches = batchOf(state);
   const visible = note.items.filter(item => item.text.trim());
-  const reconciliation = reconciliationOf(visible, batches, receipts,numericLanguage);
+  const reconciliation = reconciliationOf(visible, state.docs, batches, receipts,numericLanguage);
   const roles = new Map<string, NonNullable<Entry['reconciliation']>>();
   for (const field of Object.values(reconciliation)) {
     if (field.status === 'absent' || field.status === 'single') continue;
@@ -509,7 +510,7 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
     // laboratory fragment is shown in its row with its source, so the confirmed one and each discarded one carry their own mark.
     for (const observation of field.observations) {
       const quantity=observation.numericResolution?observation.quantities?.[0]:undefined;
-      const originalNumber=observation.written.match(/\d+(?:[.,]\d+)?/)?.[0]??observation.originalValue;
+      const originalNumber=observation.numericDetached?observation.written.replace(/\s*[^\d\s]*\s*\/?\s*[^\d\s]*$/u,''):observation.written.match(/\d+(?:[.,]\d+)?/)?.[0]??observation.originalValue;
       const existing=quantity?row.values.find(value=>value.provenance.docId===observation.docId&&value.provenance.start+value.position===observation.offset&&value.value===originalNumber):undefined;
       if(existing&&quantity){existing.originalValue=existing.value;existing.value=numericText(quantity);existing.numericResolution=quantity;continue;}
       if (observation.role === 'correction_mention' || row.values.some(value => toNumber(value.value) === toNumber(observation.value))) continue;
