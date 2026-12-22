@@ -4,7 +4,15 @@
   "review_policy": {
     "high_risk_days": 30,
     "standard_days": 90,
-    "low_change_days": 180
+    "low_change_days": 180,
+    "stable_reference_days": 120,
+    "stable_reference_modules": [
+      "ecg-pocus-integration",
+      "final-human-review-gate",
+      "other-clinical-image",
+      "pocus",
+      "pocus-image"
+    ]
   },
   "modules": {
     "adrenal-crisis": {

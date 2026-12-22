@@ -76,7 +76,7 @@
     "extra": null,
     "access": "document",
     "checked": "2026-11-20",
-    "days": 30,
+    "days": 120,
     "pending": 0
   },
   "ecg-image": {
@@ -204,7 +204,7 @@
     "extra": null,
     "access": "document",
     "checked": "2026-11-20",
-    "days": 90,
+    "days": 120,
     "pending": 0
   },
   "spontaneous-intracerebral-hemorrhage": {
@@ -2730,7 +2730,7 @@
     "extra": null,
     "access": "match",
     "checked": "2026-11-20",
-    "days": 30,
+    "days": 120,
     "pending": 0
   },
   "pocus": {
@@ -2752,7 +2752,7 @@
     "extra": null,
     "access": "document",
     "checked": "2026-12-15",
-    "days": 30,
+    "days": 120,
     "pending": 0
   },
   "clinical-scores-calculators": {
@@ -2830,7 +2830,7 @@
     "extra": null,
     "access": "document",
     "checked": "2026-11-20",
-    "days": 30,
+    "days": 120,
     "pending": 0
   }
 }
