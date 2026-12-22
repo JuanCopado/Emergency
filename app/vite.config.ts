@@ -151,6 +151,8 @@ export default defineConfig(({ mode }) => ({
         skipWaiting: !individualInstallation,
         sourcemap: auditBuild,
         globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'],
+        // The canonical clinical text is one bundle and must stay available offline. The build fails (never skips a file) above this limit.
+        maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: '/index.html',
         // A navigation to an API path must fail or reach the server; it must never be answered with the app shell.
         navigateFallbackDenylist: [individualInstallation ? /^\/api(?:\/|$)/ : /^\/api\//, ...(individualInstallation ? [/^\/__local_release__(?:$|\?)/] : [])],
