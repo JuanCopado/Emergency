@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 87,
-  "dose_statements": 773,
+  "dose_statements": 774,
   "cited": 184,
-  "pending_fields": 589,
+  "pending_fields": 590,
   "by_support": {
    "all_cited_in_bullet": 5,
    "module_primary_source_only": 82,
@@ -1118,7 +1118,7 @@
    "registry_primary_source": "British Thoracic Society emergency oxygen guidance; Resuscitation Council UK ABCDE and adult emergency handbook; device-specific NHS oxygen policies",
    "registry_status": "green",
    "bullets": 76,
-   "dose_statements": 24,
+   "dose_statements": 25,
    "cited": 0,
    "pending_evidence_fields": [
     "Other guideline position (not selected over the preceding line): **O52 correction of the retained \"after oxygen changes\" generalization.** BTS 2017 (UK) W14, PDF p.21/i13 (SIGN grade D), specifies repeat gases 30--60 min",
@@ -1129,6 +1129,7 @@
     "[SRLF-27; SRLF-28] **SRLF/SFMU 2024 (France) section 1.2, PDF p.4 (ungraded narrative):** conventional-mask FiO2 may be estimated by the printed Coudroy equation `FiO2(%) = 21 + QO2(L/min) x 3`; the variable appears as `",
     "[SRLF-30] **SRLF/SFMU 2024 (France) section 1.1, PDF p.3 (ungraded definitions):** hypoxemia means PaO2 <60 mmHg or SpO2 <90% on ambient air, or needing oxygen to attain PaO2 >=60 mmHg or SpO2 >=90%; do not stop necessar",
     "[TSANZ-24] **TSANZ 2022 (Australia/New Zealand) B.1.II practice point, PDF p.4/265 (ungraded):** venous PCO2 <40 mm Hg makes hypercapnia unlikely but does **not** exclude it; clinically relevant exclusion requires ABG. V",
+    "[BTS-14-F15] **BTS 2017 (UK) Table 3, PDF p.12/i4 (table, no independent grade):** respiratory-depressant poisoning -> give an antidote if available (printed example: naloxone for opiates; no dose supplied) and check blo",
     "[BTS-19] **BTS 2017 (UK) Chart 1, PDF p.11/i3 (figure, no independent grade), sequence 2:** upper red respiratory-acidosis box prints pH <7.35 or `[H+] >45 nmol/L`, and PCO2 >6.0 kPa -> immediate senior review, consider ",
     "[BTS-19] **BTS 2017 (UK) Chart 1, PDF p.11/i3 (figure, no independent grade), sequence 3:** PCO2 <=6.0 kPa -> target 94--98%, repeat gases 30--60 min, senior review if target not achieved; if PCO2 rises >6.0 kPa, known h",
     "[BTS-19] **BTS 2017 (UK) Chart 1 caption, PDF p.11/i3 (figure, no independent grade):** after any increase in FiO2, repeat gases within 1 hour, sooner if consciousness deteriorates. pH <7.35 ([H+] >45 nmol/L) with normal",
