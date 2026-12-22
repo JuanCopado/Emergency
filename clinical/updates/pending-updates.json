@@ -2337,6 +2337,19 @@
       "owner_response_literal": "Sí a las dos decisiones",
       "owner_response_date": "2026-12-22",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-22",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "PANCREATITIS-PROFILE-V5-20261222",
+      "current_source": "Profile tx-acute-pancreatitis-and-cholangitis-adult v4 (Claude Code revision of 2026-12-22)",
+      "new_source": "TG18, DOI 10.1002/jhbp.509, table 5",
+      "action": "Review-only profile v5 prepared by Claude Code at the owner's request; v4 kept byte for byte. Single change: Grade I cholangitis without response is reassessed at 24 h instead of 12-24 h (TG18, table 5); Grades II and III do not wait for that window, and ERCP within 24 h applies to biliary pancreatitis with cholangitis, Grade I included (PA-07). No dose, product or drainage window changed. See qa/PANCREATITIS_PROFILE_V5_20261222.md.",
+      "human_review_required": false,
+      "owner_response_literal": "Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h",
+      "owner_response_date": "2026-12-22",
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }
