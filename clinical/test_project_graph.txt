@@ -1,5 +1,0 @@
-{"module_count": 131, "source_count": 257, "compound_source_count": 102, "node_count": 400, "edge_count": 420, "evidence_status_counts": {"yellow": 3, "green": 128}, "clinical_inference_performed": false}
-----------------------------------------------------------------------
-Ran 15 tests in 0.056s
-
-OK
