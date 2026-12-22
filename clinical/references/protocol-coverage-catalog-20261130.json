@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 53,
+  "reachable_by_fast": 54,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -306,6 +306,7 @@
    "reachable_by_tests": [],
    "drugs_named": [
     "norepinephrine",
+    "propofol",
     "vasopressin"
    ],
    "discharge_template_in_repo": false,
@@ -327,10 +328,17 @@
     "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -812,7 +820,9 @@
     "heart"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1890,7 +1900,9 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "oakland"
+    ],
     "formulas": []
    },
    "reachable_by_fast": [],
@@ -3281,7 +3293,9 @@
     "glasgow-coma"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "vasopressin"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -3501,16 +3515,28 @@
    "calculators_named": {
     "scales": [],
     "formulas": [
-     "anion-gap"
+     "anion-gap",
+     "do2"
     ]
    },
    "reachable_by_fast": [
-    "anion-gap"
+    "anion-gap",
+    "do2"
    ],
    "reachable_by_tests": [
     "anion-gap"
    ],
-   "drugs_named": [],
+   "drugs_named": [
+    "dobutamine",
+    "dopamine",
+    "epinephrine",
+    "fentanyl",
+    "ketamine",
+    "midazolam",
+    "norepinephrine",
+    "propofol",
+    "vasopressin"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
