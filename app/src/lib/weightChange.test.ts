@@ -70,6 +70,10 @@ describe('a change of weight is not the weight', () => {
     const at = text.indexOf('72');
     expect(weightChangeAt(text, at, at + 5)).toBe(expected);
   });
+  it.each([['Ha perdido\n• 72 kg', 'unclear'], ['Ha perdido\n- unos 72 kg', 'unclear'], ['Bajó\n* 72 kg', 'unclear'], ['Pérdida de\n• 72 kg', 'unclear'], ['Ha perdido:\n• 72 kg', 'change'], ['Ha perdido el conocimiento\n• 72 kg', null], ['Gasto bajo\n• 72 kg', null], ['Ha perdido\n• Peso 72 kg', null]] as const)('a list item under an open phrase: %j is %s', (text, expected) => {
+    const at = text.indexOf('72');
+    expect(weightChangeAt(text, at, at + 5)).toBe(expected);
+  });
   it('only marks the end of a line that has a weight under it', () => {
     expect(endLossLines('perdida de peso\n72 kg')).toBe('perdida de peso,\n72 kg');
     for (const text of ['perdida de peso\n72 anos', 'perdida de peso\nastenia', 'perdida de peso 72 kg', 'la madre sin perdida de peso\n64 kg']) expect(endLossLines(text)).toBe(text);
