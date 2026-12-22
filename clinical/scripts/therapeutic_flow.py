@@ -506,7 +506,10 @@ def generate(payload):
     if any(i.get("severity") == "STOP" for i in note_issues):
         return {"blocked": True, "issues": note_issues, "plan": None,
                 "flow": {"recognized": entities, "completeness": "missing_data"}}
-    if entities["ambiguities"]:
+    # A weight written in the request is a candidate. Only the weight the clinician confirmed, carried in the context,
+    # is used; that confirmation also settles which one applies when the text names several.
+    weight_confirmed = isinstance(context, dict) and context.get("weight_kg") is not None
+    if [name for name in entities["ambiguities"] if not (name == "weight" and weight_confirmed)]:
         return {"blocked": True, "issues": [{"code": "FLOW_ENTITIES_AMBIGUOUS", "severity": "REVIEW", "message": "Clarify conflicting age, weight or medicine entities before using this request."}], "plan": None, "flow": {"recognized": entities, "completeness": "missing_data"}}
     if entities["drug"]=="isoprenaline" and entities["weight_based_request"]:
         return {"blocked":True,"issues":[{"code":"ISOPRENALINE_FIXED_ONLY","severity":"REVIEW","message":"Emergency uses fixed micrograms/min for isoprenaline, initially 5 micrograms/min. A weight-based request is not applied; age is never used as weight."}],"plan":None,"flow":{"recognized":entities,"completeness":"reference"}}
@@ -540,10 +543,8 @@ def generate(payload):
     if not isinstance(context, dict):
         raise ValueError("invalid context")
     context = deepcopy(context)
-    if entities["weight_kg"] is not None:
-        if context.get("weight_kg") not in (None, entities["weight_kg"]):
-            raise ValueError("query weight conflicts with verified weight")
-        context["weight_kg"] = entities["weight_kg"]
+    if entities["weight_kg"] is not None and context.get("weight_kg") not in (None, entities["weight_kg"]):
+        raise ValueError("query weight conflicts with verified weight")
     selection = {"label": diagnosis["label"], "module_id": diagnosis["module_id"], "selection": "manual"}
     result = suggest({"note": note, "selection": selection, "context": context})
     if result["blocked"]:

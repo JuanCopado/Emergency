@@ -24,7 +24,14 @@ export type FastResolution = {
   query: string;
   empty: boolean;
   drug: { id: string; name: string } | null;
+  /** The weight the physician confirmed as the patient's current one. A weight read from the text is never used by itself. */
   weightKg: number | null;
+  /** Weights written in the text that may be the patient's (1–180 kg, canonical decimals), offered for confirmation. */
+  weightOptions: string[];
+  /** For each option, the words written around it, so that «madre» or «en 2019» is seen before confirming. */
+  weightQuotes: Record<string, string>;
+  /** A single written weight outside 1–180 kg: it is not offered; it must be typed where it is needed. */
+  weightOutOfRange: boolean;
   ageYears: number | null;
   /** Age written in months ("6 meses"); never derived from years. */
   ageMonths: number | null;
@@ -69,7 +76,7 @@ function quantity(text: string, match: RegExpMatchArray): number | null {
 
 type Meaning = 'change' | 'unclear' | null;
 /** `meaning` tells a change of weight («ha perdido 5 kg») from a weight: the first is not a mention, an unclear one is refused. */
-function singleNumber(text: string, pattern: RegExp, meaning: (text: string, start: number, end: number) => Meaning = () => null): { value: number | null; conflict: boolean; negated: boolean; raw?:string } {
+function singleNumber(text: string, pattern: RegExp, meaning: (text: string, start: number, end: number) => Meaning = () => null): { value: number | null; conflict: boolean; negated: boolean; raw?:string; written: Map<string, string> } {
   const of = (m: RegExpMatchArray) => meaning(text, m.index ?? 0, (m.index ?? 0) + m[0].length);
   const all = [...text.matchAll(new RegExp(pattern.source, 'gu'))].filter(m => of(m) !== 'change');
   const live = all.filter(m => !negatedAt(text, m.index ?? 0));
@@ -77,7 +84,9 @@ function singleNumber(text: string, pattern: RegExp, meaning: (text: string, sta
   // Distinct written decimals must not collapse into the same floating-point value.
   const values = new Set(live.filter(m => read(m) !== null).map(m => canonicalDecimal(m[1]!)!));
   const invalid = live.some(m => read(m) === null);
-  return {raw:values.size===1&&!invalid?live[0]?.[1]:undefined, value: values.size === 1 && !invalid ? Number([...values][0]) : null, conflict: values.size > 1 || invalid, negated: all.length > live.length };
+  // Each distinct figure as written. An unreadable one refuses them all: nothing is offered by elimination.
+  const written = new Map(invalid ? [] : live.map(m => [canonicalDecimal(m[1]!)!, m[1]!] as const));
+  return {written, raw:values.size===1&&!invalid?live[0]?.[1]:undefined, value: values.size === 1 && !invalid ? Number([...values][0]) : null, conflict: values.size > 1 || invalid, negated: all.length > live.length };
 }
 
 function escapeRe(value: string): string {
@@ -141,10 +150,24 @@ function procedureMatches(text: string): ProcedureRow[] {
   }).slice(0, 5);
 }
 
-export function resolveFast(input: string): FastResolution {
+/** The written words around every mention of a weight (up to 60 characters before and 30 after it). */
+function quoteWeight(query: string, raw: string): string {
+  const text = query.normalize('NFC').replace(/\s+/gu, ' ');
+  const figure = new RegExp(`(?<![\\p{N}.,])${escapeRe(raw)}(?![\\p{N}]|[.,]\\p{N})\\s*(?=kg|kilo|quilo|公斤)`, 'giu');
+  const spans: [number, number][] = [];
+  for (const mention of text.matchAll(figure)) {
+    const from = Math.max(0, mention.index! - 60), to = Math.min(text.length, mention.index! + mention[0].length + 30), last = spans.at(-1);
+    if (last && from <= last[1]) last[1] = to; else spans.push([from, to]);
+  }
+  if (!spans.length) spans.push([0, Math.min(text.length, 90)]);
+  return spans.map(([from, to]) => `${from > 0 ? '…' : ''}${text.slice(from, to).trim()}${to < text.length ? '…' : ''}`).join(' ');
+}
+
+/** `confirmedWeight`: the entry of `weightOptions` the physician confirmed. Any other value is ignored. */
+export function resolveFast(input: string, confirmedWeight: string | null = null): FastResolution {
   const query = input.trim().slice(0, FAST_MAX_LENGTH);
   const text = spokenUnits(normalizeFast(endFiguresAtLineBreaks(query)));
-  const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, ageYears: null, ageMonths: null, doseMentioned: false, dose: null, allergyMentions: [], negated: [], ambiguities: [], missing: [], destinations: [] };
+  const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, weightOptions: [], weightQuotes: {}, weightOutOfRange: false, ageYears: null, ageMonths: null, doseMentioned: false, dose: null, allergyMentions: [], negated: [], ambiguities: [], missing: [], destinations: [] };
   if (!text) return base;
 
   const negated: string[] = [];
@@ -156,15 +179,18 @@ export function resolveFast(input: string): FastResolution {
   const ageValue = age.value !== null && age.value >= 0 && age.value <= 130 ? age.value : null;
   // The written figure is compared exactly: 180.0000000000000001 kg is out of range, not 180.
   const outsideRange = weight.raw !== undefined && (compareDecimals(weight.raw, '1') < 0 || compareDecimals(weight.raw, '180') > 0);
-  const weightValue = weight.value !== null && weight.value >= 1 && weight.value <= 180 && !outsideRange ? weight.value : null;
+  const weightOptions = [...weight.written.keys()].filter(value => compareDecimals(value, '1') >= 0 && compareDecimals(value, '180') <= 0);
+  const weightQuotes = Object.fromEntries(weightOptions.map(value => [value, quoteWeight(query, weight.written.get(value)!)]));
+  const confirmed = confirmedWeight !== null && weightOptions.includes(confirmedWeight) ? confirmedWeight : null;
+  const weightValue = confirmed === null ? null : Number(confirmed);
   const numericEntries:Record<string,ClinicalDecimal>={};
-  for(const [key,raw,unit] of [['weight',weight.raw,'kg'],['age',ageMonthsValue!==null?ageMonthsRead.raw:age.raw,ageMonthsValue!==null?'months':'years']] as const){
+  for(const [key,raw,unit] of [['weight',confirmed===null?undefined:weight.written.get(confirmed),'kg'],['age',ageMonthsValue!==null?ageMonthsRead.raw:age.raw,ageMonthsValue!==null?'months':'years']] as const){
     const entry=raw?numericTransport(raw,{unit}):null;if(entry)numericEntries[key]=entry;
   }
-  if (weight.negated) negated.push('weight');
+  if (weight.negated && confirmed === null) negated.push('weight');
   if (age.negated) negated.push('age');
   const ambiguities: FastAmbiguity[] = [];
-  if (weight.conflict || outsideRange) ambiguities.push('weight');
+  if ((weight.conflict || outsideRange) && confirmed === null) ambiguities.push('weight');
   if (age.conflict || ageMonthsRead.conflict) ambiguities.push('age');
 
   const matched = findDrugs(text);
@@ -196,5 +222,5 @@ export function resolveFast(input: string): FastResolution {
   }
   for (const row of procedureMatches(text)) destinations.push({ kind: 'procedure', to: `/procedures/${row.id}`, label: row.name });
   if (!destinations.length) destinations.push({ kind: 'search', to: '/drugs', label: query, handoff: { target: 'drugs', query } });
-  return { ...base, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, ageYears: ageValue, ageMonths: ageMonthsValue, doseMentioned, dose: doseCandidate.dose, allergyMentions: allergens(text), negated, ambiguities, missing, destinations };
+  return { ...base, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, weightOptions, weightQuotes, weightOutOfRange: outsideRange, ageYears: ageValue, ageMonths: ageMonthsValue, doseMentioned, dose: doseCandidate.dose, allergyMentions: allergens(text), negated, ambiguities, missing, destinations };
 }

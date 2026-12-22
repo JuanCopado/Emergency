@@ -33,7 +33,8 @@ from http_transport import (
 )
 from clinical_http_boundary import configure_local_server, require_local_request
 from pediatric_outpatient_calculator import ZERO_ROUNDED_VOLUME_ERROR
-from patient_weight_request import parse_medication_request
+from pediatric_numbers import PATIENT_WEIGHT_RANGE_ERROR
+from patient_weight_request import COCKCROFT_GAULT_PATHS, parse_medication_request
 
 from clinical_note_diagnostic_engine import analyze
 from clinical_note_exporter import DISCHARGE_DOCUMENTS, PROFESSIONAL_REPORT_PDF, export_docx, export_json, export_pdf
@@ -763,6 +764,8 @@ class ClinicalNoteHandler(DeadlineRequestHandler):
             elif (self.path in ("/api/pediatric-outpatient/calculate", "/api/pediatric-outpatient/export")
                     and exc.args == (ZERO_ROUNDED_VOLUME_ERROR,)):
                 public_error = ZERO_ROUNDED_VOLUME_ERROR
+            elif self.path in COCKCROFT_GAULT_PATHS and exc.args == (PATIENT_WEIGHT_RANGE_ERROR,):
+                public_error = PATIENT_WEIGHT_RANGE_ERROR
             body = {"error": public_error}
             if getattr(exc, "code", None) in NARRATIVE_NUMBER_CODES:
                 body["error_code"] = exc.code

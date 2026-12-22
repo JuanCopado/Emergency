@@ -7,11 +7,13 @@ import { separateMeasurements, separateMeasurementsInPlace } from './closedMeasu
 import { narrativeNumberMessage } from '../clinical-note/narrativeNumberError';
 import { ClinicalApiResponseError } from '../clinical-note/api';
 import { LANGUAGES } from '../i18n';
+import { offeredFastWeight } from '../test/writtenWeight';
 
 describe('FAST reads a written number whole or not at all', () => {
   it.each(['72 , 5 kg', '72, 5 kg', '72. 5 kg', "72'5 kg", '72·5 kg', '1/2 kg', '1 80 kg', '72,5 kg'])('refuses %s', text => {
     const r = resolveFast(text);
-    expect(r.weightKg).toBeNull();
+    expect(offeredFastWeight(r)).toBeNull();
+    expect(r.weightOptions).toEqual([]);
     expect(r.ambiguities).toContain('weight');
   });
   it.each(['noradrenalina 2 , 5 mcg/min', "noradrenalina 2'5 mcg/min", 'noradrenalina 1 000 mcg/min'])('refuses the dose in %s', text => {
@@ -20,14 +22,14 @@ describe('FAST reads a written number whole or not at all', () => {
     expect(r.ambiguities).toContain('dose');
   });
   it('does not take a body-mass index as weight', () => {
-    expect(resolveFast('IMC 28 kg/m2').weightKg).toBeNull();
+    expect(offeredFastWeight(resolveFast('IMC 28 kg/m2'))).toBeNull();
     const both = resolveFast('IMC 28 kg/m2, peso 72 kg');
-    expect(both.weightKg).toBe(72);
+    expect(offeredFastWeight(both)).toBe(72);
     expect(both.ambiguities).toEqual([]);
   });
   it('keeps plainly written data', () => {
     const r = resolveFast('72 kg, 80 años, noradrenalina 5 mcg/min');
-    expect([r.weightKg, r.ageYears, r.dose]).toEqual([72, 80, { value: 5, unit: 'mcg/min' }]);
+    expect([offeredFastWeight(r), r.ageYears, r.dose]).toEqual([72, 80, { value: 5, unit: 'mcg/min' }]);
   });
   it('score rules refuse the tail but accept a list comma before a labelled number', () => {
     const labelled: Rule = { kind: 'number', key: 'x', labels: '', units: [], bare: false, pattern: String.raw`troponina\s*(\d+)` };
@@ -47,7 +49,8 @@ const cases = JSON.parse(readFileSync('../clinical/tests/fixtures/narrative-meas
 describe('a complete measurement does not swallow the number after it (shared with the service)', () => {
   it.each(cases.weight)('weight · %s', (text, expected) => {
     const r = resolveFast(text);
-    expect(r.weightKg).toBe(expected === 'refused' ? null : expected);
+    expect(offeredFastWeight(r)).toBe(expected === 'refused' ? null : expected);
+    if (typeof expected === 'number') expect(resolveFast(text, r.weightOptions[0]).weightKg).toBe(expected);
     expect(r.ambiguities.includes('weight')).toBe(expected === 'refused');
   });
   it.each(cases.age)('age · %s', (text, expected) => {
@@ -66,11 +69,11 @@ describe('a complete measurement does not swallow the number after it (shared wi
     expect(r.ambiguities.includes('dose')).toBe(expected === 'refused');
   });
   it('compares the written weight exactly with its limit', () => {
-    expect(resolveFast('180 kg').weightKg).toBe(180);
-    expect(resolveFast('180.0000000000000001 kg').weightKg).toBeNull();
+    expect(resolveFast('180 kg')).toMatchObject({ weightOptions: ['180'], weightOutOfRange: false });
+    expect(resolveFast('180.0000000000000001 kg')).toMatchObject({ weightOptions: [], weightOutOfRange: true });
   });
   it('reads Chinese text without spaces', () => {
-    expect(resolveFast('血压120/80，72公斤').weightKg).toBe(72);
+    expect(offeredFastWeight(resolveFast('血压120/80，72公斤'))).toBe(72);
   });
   it('score fields read the weight and the age too', () => {
     const weight: Rule = { kind: 'number', key: 'w', labels: '', units: [], bare: false, pattern: String.raw`(?<![\p{L}\p{N}])(\d+)\s*kg` };

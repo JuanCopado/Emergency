@@ -15,7 +15,7 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
         <dt className="font-semibold">{episodeFactNames[name as keyof typeof episodeFactNames]}</dt>
         {observations.map((fact,i)=><dd key={i} className="text-sm">
           {(name==='weight'||name==='spo2')&&episode.baselines.some(b=>b.field===name&&b.literal===fact.literal)
-            ?<span data-testid={'plan-current-'+name}>Actual (usado en el cálculo): {fact.value} {name==='weight'?'kg':'%'} · procedencia: «{fact.literal}»</span>
+            ?<span data-testid={'plan-current-'+name}>Actual ({episode.values[name]===undefined?'no se usa en el cálculo':'usado en el cálculo'}): {fact.value} {name==='weight'?'kg':'%'} · procedencia: «{fact.literal}»</span>
             :fact.literal} · {fact.document}{fact.date?(' · '+fact.date):''}{fact.time?(' '+fact.time):''}
           {fact.origin==='edit'&&<span> · edición del usuario (original: {fact.original})</span>}
         </dd>)}
@@ -26,11 +26,13 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
     {Object.values(episode.reconciliation).map(state=><div key={state.field} data-testid={'plan-recon-'+state.field}>
       {state.observations.map((obs,i)=><p key={i}>{state.superseded.includes(obs)?<del>{obs.written} (sustituido)</del>:obs.written} · {obs.docId} · {obs.literal}</p>)}
       {state.needsReview&&<p>Dato pendiente de conciliación.</p>}
+      {state.unconfirmed&&<div role="note" data-testid="plan-weight-confirm"><p>Peso leído del texto: no se usa en ningún cálculo hasta confirmar que es el actual del paciente. Si no lo es, escribe el correcto.</p>
+        {episode.weightContext&&<p className="text-sm">En el texto: «{episode.weightContext}»</p>}</div>}
       {!episode.blocking&&<NumericReconciliationChoices state={state} onChange={(numericChoices,numericLanguage)=>setDraft(prev=>prev.encounter!==draft.encounter||prev.adultPlanRevision!==draft.adultPlanRevision?prev:{...prev,planFactReceipts:[...prev.planFactReceipts.filter(r=>r.field!==state.field),{field:state.field,value:'',fingerprint:state.fingerprint,numericSourceFingerprint:state.numericSourceFingerprint,numericChoices,numericLanguage,episodeId:prev.encounter,sourceRevision:prev.planFactSourceRevision}]})}/>}
-      {state.needsReview && !episode.blocking && state.options.map(value=><button key={value} className="btn-ghost" type="button"
+      {(state.needsReview||state.unconfirmed&&!episode.conflicts.includes('weight')) && !episode.blocking && state.options.map(value=><button key={value} className="btn-ghost" type="button"
         onClick={()=>setDraft(prev=>prev.encounter!==draft.encounter||prev.adultPlanRevision!==draft.adultPlanRevision?prev:
           {...prev,planFactReceipts:[...prev.planFactReceipts.filter(r=>r.field!==state.field),{field:state.field,value,fingerprint:state.fingerprint,numericSourceFingerprint:state.numericSourceFingerprint,numericChoices:state.numericChoices,numericLanguage:state.numericLanguage,episodeId:prev.encounter,sourceRevision:prev.planFactSourceRevision}]})}>
-          Confirmar {state.observations.some(o=>o.value===value&&o.numericResolution)?`${value} ${state.observations.find(o=>o.value===value)?.unit??''} ← `:''}{state.written[value]??value}</button>)}
+          {state.unconfirmed?'Es el peso actual del paciente:':'Confirmar'} {state.observations.some(o=>o.value===value&&o.numericResolution)?`${value} ${state.observations.find(o=>o.value===value)?.unit??''} ← `:''}{state.written[value]??value}</button>)}
       {state.status==='reconciled'&&<p>Vigente confirmado · {state.written[state.value!]??state.value}</p>}
     </div>)}
     {episode.baselines.map((b,i)=><p key={'basal-'+i} className="text-sm" data-testid={'plan-baseline-'+b.field}>

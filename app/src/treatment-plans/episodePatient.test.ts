@@ -1,6 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {emptyState,makeDoc,upsertDoc} from '../clinical-note/integration/engine';
 import {episodePlanFacts} from './episodePlanFacts';
+import {confirmEpisodeWeight} from '../test/writtenWeight';
 
 const blank={age:'',ageUnit:'years' as const,therapyWeight:'',meds:'',allergies:'',workspaceText:'',integration:emptyState()};
 describe('structured facts for the current episode',()=>{
@@ -8,7 +9,8 @@ describe('structured facts for the current episode',()=>{
     const workspaceText='Paciente de 35 años. Peso actual 70 kg.\nAlergias: Penicilina\nMedicación habitual: Metformina 500 mg cada 12 h';
     const facts=episodePlanFacts({...blank,workspaceText});
     expect(facts.caseText).toBe(workspaceText);
-    expect(facts.values).toEqual({age:'35',weight:'70'});
+    expect(facts.values).toEqual({age:'35'});
+    expect(confirmEpisodeWeight({...blank,workspaceText}).values).toEqual({age:'35',weight:'70'});
     expect(facts.facts.weight?.[0]?.literal).toContain('70 kg');
     expect(facts.allergies).toContain('Penicilina');
     expect(facts.meds).toContain('Metformina');
@@ -17,7 +19,8 @@ describe('structured facts for the current episode',()=>{
   it('recognizes a documented negative allergy statement',()=>{
     const workspaceText='Edad: 48 años\nPeso: 80 kg\nAlergias: Sin alergias medicamentosas conocidas\nMedicación habitual: Ninguna';
     const facts=episodePlanFacts({...blank,workspaceText});
-    expect(facts.values).toEqual({age:'48',weight:'80',allergy:'none'});
+    expect(facts.values).toEqual({age:'48',allergy:'none'});
+    expect(confirmEpisodeWeight({...blank,workspaceText}).values).toEqual({age:'48',weight:'80',allergy:'none'});
   });
   it('detects conflicts with structured fields and late in a long note',()=>{
     const first='Edad: 35 años\nPeso: 70 kg\n';

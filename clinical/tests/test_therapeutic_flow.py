@@ -23,6 +23,26 @@ def request(module="acute-heart-failure", origin="direct", status="established")
 
 
 class TherapeuticFlowTests(unittest.TestCase):
+    def test_weight_written_in_the_request_is_used_only_when_confirmed_in_the_context(self):
+        def run(query, weight=None):
+            payload = request()
+            payload["intent"]["query"] = query
+            payload["context"]["weight_kg"] = weight
+            return generate(payload)
+        for query in ("EAP, 72 kg", "EAP. La madre pesa 64 kg. Desfibrilador, peso 6 kg", "EAP. Peso 78 kg en 2019"):
+            result = run(query)
+            self.assertFalse(result["blocked"], query)
+            self.assertIsNotNone(result["flow"]["recognized"]["weight_kg"], query)
+            self.assertIsNone(result["plan"]["context"]["weight_kg"], query)
+        self.assertEqual(run("EAP, 72 kg", 72)["plan"]["context"]["weight_kg"], 72)
+        with self.assertRaises(ValueError):
+            run("EAP, 72 kg", 27)
+        # Several written weights: blocked until the clinician says which one is the patient's.
+        two = "EAP. Peso 70 kg. Peso 80 kg"
+        self.assertEqual(run(two)["issues"][0]["code"], "FLOW_ENTITIES_AMBIGUOUS")
+        self.assertEqual(run(two, 80)["plan"]["context"]["weight_kg"], 80)
+        self.assertEqual(run("EAP, 60 años y 70 años. Peso 70 kg. Peso 80 kg", 80)["issues"][0]["code"], "FLOW_ENTITIES_AMBIGUOUS")
+
     def test_fast_does_not_turn_age_into_weight_or_select_unknown_drug(self):
         entities = recognize("perfusión de isoprenalina, BAV completo, 80 años")
         self.assertEqual(entities["drug"], "isoprenaline")

@@ -30,7 +30,8 @@ function matchesGuideReview(note:ClinicalNotePayload,draft:Draft){
 export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,labels:Partial<Record<SectionField,string>>){
   if(!episodePlanDocumentsCurrent(draft)||note.therapeutic_plan)throw new Error('El plan conjunto necesita nueva revisión o ya existe otro plan estructurado.');
   if(!note.clinician_validation.reviewed||!note.privacy.direct_identifiers_removed||!note.privacy.free_text_screened)throw new Error('Completa revisión médica y privacidad antes de exportar.');
-  const patient=episodePlanFacts(draft),review=draft.adultPlanReview!,docs=draft.adultPlanDocuments!;
+  // The same episode the clinician reviewed, with its confirmations: without them a confirmed weight would be lost here.
+  const patient=episodePlanFacts({...draft,episodeId:draft.encounter,sourceRevision:draft.planFactSourceRevision,reconciliationReceipts:draft.planFactReceipts}),review=draft.adultPlanReview!,docs=draft.adultPlanDocuments!;
   const partial=isGuideKey(review.condition);
   if(partial&&!matchesGuideReview(note,draft))
     throw new Error('El episodio, el alta o las fuentes no coinciden con la revisión de la propuesta. Vuelve a revisar la nota.');

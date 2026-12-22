@@ -3,15 +3,16 @@ import { buildNoteHandoff } from './fastHandoff';
 import { clearCaseHandoff, peekCaseHandoff, setCaseHandoff } from './caseMemory';
 import { resolveFast } from './fastResolver';
 
-const handoffFor = (text: string) => {
-  const read = resolveFast(text);
+const handoffFor = (text: string, confirmed?: string) => {
+  const read = resolveFast(text, confirmed);
   return { read, handoff: buildNoteHandoff(text, { ageYears: read.ageYears, ageMonths: read.ageMonths, weightKg: read.weightKg, allergens: read.allergyMentions, ambiguities: read.ambiguities, negated: read.negated }) };
 };
 
 describe('FAST to note hand-off (memory only)', () => {
   afterEach(() => clearCaseHandoff());
-  it('carries age, weight and the allergen the physician wrote, nothing else', () => {
-    const { handoff } = handoffFor('paciente de 82 años 70 kg alérgico a penicilina noradrenalina');
+  it('carries age, the confirmed weight and the allergen the physician wrote, nothing else', () => {
+    expect(handoffFor('paciente de 82 años 70 kg alérgico a penicilina noradrenalina').handoff).not.toHaveProperty('weightKg');
+    const { handoff } = handoffFor('paciente de 82 años 70 kg alérgico a penicilina noradrenalina', '70');
     expect(handoff).toEqual({ target: 'note', query: 'paciente de 82 años 70 kg alérgico a penicilina noradrenalina', age: { value: 82, unit: 'years' }, weightKg: 70, allergens: ['penicilina'] });
   });
   it('keeps months as months and never converts years to months', () => {

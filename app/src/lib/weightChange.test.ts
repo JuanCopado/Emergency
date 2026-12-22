@@ -5,6 +5,7 @@ import { extractByRules, FORMULA_RULES } from './fastFieldRules';
 import { emptyState, integrate, makeDoc, upsertDoc } from '../clinical-note/integration/engine';
 import { buildClinicalHistory } from '../clinical-note/history/clinicalHistory';
 import { episodePlanFacts } from '../treatment-plans/episodePlanFacts';
+import { offeredWeight } from '../test/writtenWeight';
 
 // The cases shared with the server, FAST and the reconciliation live in narrative-measurement-cases.json.
 const LOSSES = ['Pérdida de 5 kg en 2 meses.', 'Ha perdido 5 kg.', 'Pérdida de peso de 5 kg.', 'Pérdida de peso: 5 kg.', 'Perda de peso de 5 kg.', 'Weight loss: 5 kg.', '5 kg menos que hace un mes.', 'Ha ganado 5 kg.', 'El peso bajó 5 kg.', 'El peso descendió 5 kg.', 'Gasto bajo 5 kg en un mes.'];
@@ -41,8 +42,8 @@ describe('a change of weight is not the weight', () => {
     expect(chosen).toMatchObject({ status: 'reconciled', value, calcAllowed: true });
   });
   it.each(['Peso 72 kg, ha perdido 5 kg.', 'Ha perdido 5 kg. Peso 72 kg.', 'Peso 72 kg tras perder 5 kg.', 'Peso 72 kg.\nPérdida de peso de 5 kg.', 'Gasto bajo 72 kg.', 'Fibrinógeno bajo 72 kg.', 'Gasto cardíaco bajo 72 kg, bajó 5 kg.'])('still reads 72 kg in «%s»', text => {
-    expect(history(text)).toMatchObject({ status: 'single', value: '72', calcAllowed: true });
-    expect(plan(text).values.weight).toBe('72');
+    expect(offeredWeight(history(text))).toBe(72);
+    expect(offeredWeight(plan(text).reconciliation.weight!)).toBe(72);
     expect(extractByRules(FORMULA_RULES['cockcroft-gault']!, text).values.weight_kg).toBe('72');
   });
   it('reads the accent of «bajó» in either Unicode form and never confuses it with «bajo»', () => {

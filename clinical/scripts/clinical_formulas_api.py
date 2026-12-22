@@ -11,7 +11,7 @@ from pathlib import Path
 
 from clinical_calculator import calculate as canonical_calculate, load_registry
 from pediatric_numbers import finite_number
-from therapeutic_test_calculations import SPECS as TESTS_SPECS, _f, revision as tests_revision
+from therapeutic_test_calculations import SPECS as TESTS_SPECS, _f, check_limits, revision as tests_revision
 
 def _bad(message):
     raise ValueError(message)
@@ -92,7 +92,7 @@ def _field(row):
     if row["kind"] == "choice":
         return {"key": row["key"], "label": row["key"], "type": "choice", "optional": False,
                 "options": [{"value": option, "label": option} for option in row["options"]]}
-    return {"key": row["key"], "label": row["key"], "type": "number", "unit": row["unit"], "minimum": None, "maximum": None,
+    return {"key": row["key"], "label": row["key"], "type": "number", "unit": row["unit"], "minimum": row["minimum"], "maximum": row["maximum"],
             "integer": False, "optional": False, "nonzero": bool(row["nonzero"])}
 
 
@@ -135,10 +135,11 @@ def calculate_request(payload):
                 raise ValueError(f"{key} must be one of: " + ", ".join(row["options"]))
             inputs[key] = value
             continue
-        value = _numeric_transport(row, value)
+        written, value = value, _numeric_transport(row, value)
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise ValueError(f"{key}: finite number required")
         inputs[key] = finite_number(key, value)
+        check_limits(row, written)
         if row["nonzero"] and inputs[key] == 0:
             raise ValueError(f"{key} must not be zero")
     if spec.get("validate"):

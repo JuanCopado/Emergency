@@ -21,24 +21,31 @@ type Copy = typeof copy.es;
 const COPY: Record<'es' | 'en' | 'pt' | 'zh', Copy> = copy;
 const fill = (template: string, values: Record<string, string | number>) => template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => String(values[key] ?? ''));
 
+const WEIGHT = 'weight_kg';
 const catalogs: Partial<Record<AnswerSource, Promise<ScoreCatalog>>> = {};
 const loadCatalog = (source: AnswerSource) => (catalogs[source] ??= fetchScoreCatalog(source).catch(error => { delete catalogs[source]; throw error; }));
 
 /**
  * Direct answer for a score named or described in FAST. Values read from the text are only proposals: each one is
  * shown with its unit, can be edited, and the canonical engine is asked only when every required value is valid.
+ * A body weight is stricter: the text never fills it; `weight` is the one the physician confirmed in FAST.
  */
-export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { scoreId: string; text: string; source?: AnswerSource }) {
+export default function FastScoreAnswer({ scoreId, text, source = 'score', weight = null }: { scoreId: string; text: string; source?: AnswerSource; weight?: string | null }) {
   const { i18n } = useTranslation();
   const inputContext=useMemo(()=>({text,id:crypto.randomUUID()}),[text]);
   const {entry:numericEntry,remember:rememberNumeric} = useNumericEntries(`fast-score:${source}:${scoreId}:${inputContext.id}`);
   const copyLang = i18n.resolvedLanguage as keyof typeof COPY;
   const c = COPY[copyLang] ?? COPY.en;
   const prefix = useId();
-  const extraction = useMemo(() => extractAnswer({ kind: source, id: scoreId }, text), [source, scoreId, text]);
+  const extraction = useMemo(() => {
+    const read = extractAnswer({ kind: source, id: scoreId }, text);
+    return { ...read, values: Object.fromEntries(Object.entries(read.values).filter(([key]) => key !== WEIGHT)) };
+  }, [source, scoreId, text]);
   const [catalog, setCatalog] = useState<ScoreCatalog | null>(null);
   const [loadError, setLoadError] = useState('');
-  const [values, setValues] = useState<Record<string, string>>(extraction.values);
+  const [entered, setValues] = useState<Record<string, string>>(extraction.values);
+  const weightFromText = weight !== null && entered[WEIGHT] === undefined;
+  const values = useMemo(() => (weightFromText ? { ...entered, [WEIGHT]: weight } : entered), [entered, weight, weightFromText]);
   const [fromText, setFromText] = useState<Set<string>>(new Set(Object.keys(extraction.values)));
   const [result, setResult] = useState<ScoreCalculation | null>(null);
   const [error, setError] = useState('');
@@ -100,7 +107,8 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
     setValues(current => ({ ...current, [key]: value }));
     setFromText(current => { const next = new Set(current); next.delete(key); return next; });
   };
-  const blocked = new Set(extraction.ambiguities.map(a => a.field));
+  const ambiguities = extraction.ambiguities.filter(item => item.field !== WEIGHT || values[WEIGHT] === undefined);
+  const blocked = new Set(ambiguities.map(a => a.field));
   const total = result?.result.total;
   const formulaValue = typeof result?.result.value === 'number' ? result.result.value : null;
   const formulaUnit = typeof result?.result.unit === 'string' ? result.result.unit : '';
@@ -112,7 +120,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
   return (
     <section className="card p-4 space-y-3" data-testid={`fast-score-answer-${scoreId}`} aria-label={`${c.title}: ${score.name}`}>
       <h2 className="text-lg font-bold">{c.title}: {score.name}</h2>
-      {extraction.ambiguities.map(item => (
+      {ambiguities.map(item => (
         <p key={`${item.field}:${item.reason}`} role="note" className="text-sm text-warn" data-testid={`fast-score-ambiguity-${item.reason}`}>
           {fill((c.amb as Record<string, string>)[item.reason] ?? item.reason, { field: label(item.field, item.field) })}
         </p>
@@ -122,7 +130,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
         {score.fields.map(field => {
           const id = `${prefix}-${field.key}`;
           const unit = field.unit ? ` (${field.unit})` : '';
-          const note = fromText.has(field.key) ? ` · ${c.fromText}` : '';
+          const note = fromText.has(field.key) || field.key === WEIGHT && weightFromText ? ` · ${c.fromText}` : '';
           const help = field.type === 'choice' ? nihssHelpFor(score.id, field.key) : undefined;
           if (help) {
             const title = label(field.key, field.label);
@@ -154,7 +162,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
       </div>
       <p className="text-sm">{c.editHint}</p>
       {checked.missing.length > 0 && <p data-testid="fast-score-missing" role="status">{fill(c.missing, { items: checked.missing.map(key => label(key, key)).join(', ') })}</p>}
-      {checked.invalid.length > 0 && <p role="alert">{fill(c.invalid, { items: checked.invalid.map(key => label(key, key)).join(', ') })}</p>}
+      {checked.invalid.length > 0 && <p role="alert">{fill(c.invalid, { items: checked.invalid.map(key => label(key, key)).join(', ') })}{checked.invalid.includes(WEIGHT) && score.fields.some(f => f.key === WEIGHT && f.maximum != null) && <span className="block" data-testid="fast-score-weight-range">{c.weightRange}</span>}</p>}
       {busy && <p role="status">{c.calculating}</p>}
       {error && <p role="alert">{fill(c.error, { message: error })}</p>}
       {result && (

@@ -62,6 +62,9 @@ describe('TESTS connected calculators', () => {
     expect(wireValues(typed.resolved)).toEqual({ Scr: { value: 1.2, unit: 'mg/dL' }, age: { value: 60, unit: 'years' }, weight_kg: { value: 70, unit: 'kg' }, sex: { value: 'male', unit: null } });
     expect(typed.missing).toEqual([]);
     expect(resolveTestValues(renal(), { age: '60', weight_kg: '70', sex: 'M' }).missing).toEqual(['sex']);
+    for (const outside of ['0.99999999999999999', '180.0000000000000001', '181', '400']) {
+      expect(resolveTestValues(renal(), { age: '60', weight_kg: outside, sex: 'male' }).invalid).toEqual(['weight_kg']);
+    }
     expect(resolveTestValues(renal(), { age: 'abc' }).invalid).toEqual(['age']);
     // A literal zero typed by the physician is a value for the service to judge, never "missing".
     expect(wireValues(resolveTestValues(renal(), { age: '0' }).resolved.age)).toEqual({ value: 0, unit: 'years' });

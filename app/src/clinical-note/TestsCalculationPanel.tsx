@@ -138,7 +138,7 @@ export default function TestsCalculationPanel(props: TestsCalcProps) {
               <option value="">{f.choices['']}</option>{(field.options ?? []).map(option => <option key={option} value={option}>{(f.choices as Record<string, string>)[option] ?? option}</option>)}</select>
             : <span className="flex items-center gap-2"><ClinicalNumericInput className="input" aria-label={fieldName(key,c,f)} scope={`tests:${token}:${key}`} contract={{unit:fieldUnit(field)??'',...(key==='weight_kg'?{minimum:'1',maximum:'180'}:{})}} aria-invalid={invalid || undefined} value={shown} onChange={value => {props.onNumericEdit?.();patch(base => ({ ...base, values: { ...base.values, [key]: value }, confirmed: false }));}}/><span className="text-sm text-muted">{fieldUnit(field)}</span></span>}
             {field.matches.length === 0 && field.state === 'missing' && (field.kind !== undefined) && <span className="mt-1 block text-xs text-muted">{f.reviewerOnly}</span>}
-            {invalid && <span role="alert" className="mt-1 block text-sm text-danger">{c.prepInvalid}</span>}
+            {invalid && <span role="alert" className="mt-1 block text-sm text-danger">{c.prepInvalid}{key==='weight_kg'&&` ${c.testsCalcWeightRange}`}</span>}
           </label>
           {field.matches.length > 0 && <ul className="space-y-1 text-sm">{field.matches.map((match: TestCandidateMatch, index) => <li key={index} className="flex flex-wrap items-center gap-2">
             <span>“{match.raw}” → {!finiteMatch(match.value) ? '—' : formatCanonicalNumber(match.value, locale)} {match.unit ?? ''}</span>

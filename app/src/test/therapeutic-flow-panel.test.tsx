@@ -1,5 +1,5 @@
 import {wireValues} from './numeric-transport-oracle';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import TherapeuticFlowPanel, { EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, ReconciliationRules, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts, type FlowResult } from '../clinical-note/TherapeuticFlowPanel';
@@ -205,11 +205,11 @@ const recognized: TherapeuticFlow['recognized'] = {
   query: '', drug: null, age_years: null, weight_kg: null, diagnosis: null, unknown_drug_request: false,
 };
 
-async function renderFlowResult(response: TherapeuticFlowResponse, language: keyof typeof THERAPY_COPY) {
+async function renderFlowResult(response: TherapeuticFlowResponse, language: keyof typeof THERAPY_COPY, weight_kg: number | null = null) {
   await i18n.changeLanguage(language);
   const result: FlowResult = {
     query: '', queryInput: '', response,
-    request: { note: {} as FlowResult['request']['note'], intent: {}, context: { weight_kg: null, allergies_reviewed: false } },
+    request: { note: {} as FlowResult['request']['note'], intent: {}, context: { weight_kg, allergies_reviewed: false } },
     snapshot: 'synthetic', selection: { label: '', module_id: null, selection: 'manual' },
   };
   const noop = () => {};
@@ -220,6 +220,15 @@ async function renderFlowResult(response: TherapeuticFlowResponse, language: key
 }
 
 describe('therapeutic flow result', () => {
+  it.each(['es', 'en', 'pt', 'zh'] as const)('says in %s that a weight read from the text is not used until it is entered', async language => {
+    const response: TherapeuticFlowResponse = { blocked: false, issues: [], plan: null, flow: { completeness: 'missing_data', recognized: { ...recognized, weight_kg: 72 } } };
+    const read = await renderFlowResult(response, language);
+    expect(read.getByTestId('flow-recognized')).toHaveTextContent(`72 (${THERAPY_COPY[language].flowWeightNotUsed})`);
+    cleanup();
+    const entered = await renderFlowResult(response, language, 72);
+    expect(entered.getByTestId('flow-recognized')).not.toHaveTextContent(THERAPY_COPY[language].flowWeightNotUsed);
+  });
+
   it('announces a blocked result once and retains the original issues with their direction', async () => {
     const messages = ['ملاحظة اختبار رقم 12.\nراجع المرجع رقم 45.', 'Synthetic server issue: X-45.'];
     const flow = await renderFlowResult({

@@ -44,8 +44,8 @@ describe('HC-PLAN-01 · reconciliation of the corrected weight', () => {
     expect(state).toMatchObject({ status: 'conflicted', value: null, calcAllowed: false, options: ['78', '80'] });
   });
 
-  it('a single uncontested weight keeps working (no unnecessary block)', () => {
-    expect(reconcile([FIRST]).weight).toMatchObject({ status: 'single', value: '78', calcAllowed: true });
+  it('a single uncontested weight is offered: used once confirmed, without blocking anything else', () => {
+    expect(reconcile([FIRST]).weight).toMatchObject({ status: 'single', candidate: '78', value: null, calcAllowed: false, needsReview: false, unconfirmed: true });
     expect(blockedFields(reconcile([FIRST]))).toEqual([]);
   });
 
@@ -55,7 +55,7 @@ describe('HC-PLAN-01 · reconciliation of the corrected weight', () => {
   });
 
   it('previous, usual, ideal or estimated weights are not current measured weights', () => {
-    expect(reconcile([src('a', 'Peso habitual 90 kg.', 1), FIRST]).weight).toMatchObject({ status: 'single', value: '78' });
+    expect(reconcile([src('a', 'Peso habitual 90 kg.', 1), FIRST]).weight).toMatchObject({ status: 'single', candidate: '78', value: null });
   });
 });
 
@@ -117,7 +117,7 @@ describe('HC-PR221-CLN-01 · Gemini ADV-06 · values sharing one unit', () => {
       ['Depuração de creatinina 28 ou 45 mL/min.', 'crcl', ['28', '45']]] as const) {
       expect(reconcile([src('a', text, 1)])[field], text).toMatchObject({ status: 'conflicted', value: null, options, calcAllowed: false });
     }
-    expect(reconcile([src('a', 'TA 120/80 mmHg; peso 80 kg.', 1)])).toMatchObject({ weight: { status: 'single', value: '80' }, bp: { status: 'single', value: '120/80' } });
+    expect(reconcile([src('a', 'TA 120/80 mmHg; peso 80 kg.', 1)])).toMatchObject({ weight: { status: 'single', candidate: '80', value: null }, bp: { status: 'single', value: '120/80' } });
   });
 
   it('the dot of «vs.» ends no clause and chained values share one name: ClCr, glucose and creatinine stay conflicted (Work 07/12 on 4545eae3)', () => {
@@ -150,8 +150,8 @@ describe('HC-PR221-CLN-01 · Gemini ADV-06 · values sharing one unit', () => {
     const all = reconcile([src('a', 'TEP; ClCr 28 vs. 45 mL/min; glucemia 110 vs. 310 mg/dL; creatinina 0.9 vs. 1.6 mg/dL; peso 78 vs. 80 kg.', 1)]);
     expect(blockedFields(all)).toEqual(['weight', 'glucose', 'crcl', 'creatinine']);
     // Negative controls: a capitalised «Vs.» after a real sentence end, or a «vs.» between people, joins no values.
-    expect(reconcile([src('a', 'ClCr 28 vs. 45 mL/min; peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', value: '80', calcAllowed: true });
-    expect(reconcile([src('a', 'Paciente vs. familiar: peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', value: '80' });
+    expect(reconcile([src('a', 'ClCr 28 vs. 45 mL/min; peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', candidate: '80', value: null, calcAllowed: false });
+    expect(reconcile([src('a', 'Paciente vs. familiar: peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', candidate: '80', value: null, calcAllowed: false });
     expect(reconcile([src('a', 'Glucemia 110 mg/dL. Vs. ClCr 45 mL/min.', 1)])).toMatchObject({ glucose: { status: 'single', value: '110 mg/dl' }, crcl: { status: 'single', value: '45' } });
   });
 
@@ -167,10 +167,10 @@ describe('HC-PR221-CLN-01 · Gemini ADV-06 · values sharing one unit', () => {
   });
 
   it('negative controls: one value, other parameters, blood pressure and dual units stay single', () => {
-    expect(reconcile([src('a', 'Peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', value: '80', calcAllowed: true });
-    expect(reconcile([src('a', 'Varón de 82 años y 48 kg.', 1)]).weight).toMatchObject({ status: 'single', value: '48' });
-    expect(reconcile([src('a', 'TA 120/85 y 80 kg.', 1)]).weight).toMatchObject({ status: 'single', value: '80' });
-    expect(reconcile([src('a', 'Peso 80 kg y talla 170 cm.', 1)]).weight).toMatchObject({ status: 'single', value: '80' });
+    expect(reconcile([src('a', 'Peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', candidate: '80', value: null, calcAllowed: false });
+    expect(reconcile([src('a', 'Varón de 82 años y 48 kg.', 1)]).weight).toMatchObject({ status: 'single', candidate: '48', value: null, calcAllowed: false });
+    expect(reconcile([src('a', 'TA 120/85 y 80 kg.', 1)]).weight).toMatchObject({ status: 'single', candidate: '80', value: null, calcAllowed: false });
+    expect(reconcile([src('a', 'Peso 80 kg y talla 170 cm.', 1)]).weight).toMatchObject({ status: 'single', candidate: '80', value: null, calcAllowed: false });
     expect(reconcile([src('a', 'Glucemia 435 mg/dL (24.1 mmol/L).', 1)]).glucose).toMatchObject({ status: 'single', value: '435 mg/dl' });
   });
 

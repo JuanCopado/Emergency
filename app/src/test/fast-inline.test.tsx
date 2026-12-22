@@ -54,12 +54,14 @@ describe('FAST inline existing calculators', () => {
     expect(screen.getByTestId('where').textContent).not.toContain('drug=');
   });
 
-  it('opens the infusion calculator with the detected drug and weight but no dose from the text', async () => {
+  it('opens the infusion calculator with the detected drug, the weight once confirmed and no dose from the text', async () => {
     stubFetch();
     const user = userEvent.setup();
     await open('perfusión de norepinephrine 70 kg 5 mcg/min');
     const button = await screen.findByTestId('fast-inline-calc:norepinephrine');
     await user.click(button);
+    expect(within(await screen.findByTestId('fast-inline-open')).getAllByRole('textbox').some(el => (el as HTMLInputElement).value === '70')).toBe(false);
+    await user.click(screen.getByTestId('fast-weight-confirm-70'));
     const opened = await screen.findByTestId('fast-inline-open');
     expect(within(opened).queryByRole('heading', { level: 1 })).toBeNull();
     const weight = within(opened).getAllByRole('textbox').find(el => (el as HTMLInputElement).value === '70');
@@ -83,6 +85,7 @@ describe('FAST inline existing calculators', () => {
     let opened = await screen.findByTestId('fast-inline-open');
     expect(within(opened).getAllByRole('textbox').some(el => (el as HTMLInputElement).value === '0.1')).toBe(false);
     await user.click(screen.getByTestId('fast-dose-confirm'));
+    await user.click(screen.getByTestId('fast-weight-confirm-70'));
     opened = await screen.findByTestId('fast-inline-open');
     await waitFor(() => expect(within(opened).getAllByRole('textbox').some(el => (el as HTMLInputElement).value === '0.1')).toBe(true));
     expect(within(opened).getByTestId('rate-display').textContent).toMatch(/\d/);
@@ -100,6 +103,7 @@ describe('FAST inline existing calculators', () => {
     stubFetch();
     const user = userEvent.setup();
     await open('amoxicilina 18 meses 11 kg');
+    await user.click(screen.getByTestId('fast-weight-confirm-11'));
     await user.click(await screen.findByTestId('fast-inline-ped:amoxicillin'));
     const opened = await screen.findByTestId('fast-inline-open');
     expect(screen.getByTestId('fast-prefill-note')).toBeTruthy();

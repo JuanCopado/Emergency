@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { reconcile, type ReconSource } from './factReconciliation';
 import { numericCells } from './numericReconciliation';
+import { offeredWeight } from '../test/writtenWeight';
 
 type Case = [string, number | null | 'refused'];
 const cases = JSON.parse(readFileSync('../clinical/tests/fixtures/narrative-measurement-cases.json', 'utf8')) as Record<'weight' | 'age', Case[]>;
@@ -11,7 +12,7 @@ const read = (text: string) => reconcile([{ id: 'synthetic', docId: 'episode', o
 describe('clinical history · a complete measurement does not swallow the weight after it', () => {
   it.each(cases.weight)('weight · %s', (text, expected) => {
     const { weight } = read(text);
-    expect(weight.calcAllowed ? Number(weight.value) : null).toBe(expected === 'refused' ? null : expected);
+    expect(offeredWeight(weight)).toBe(expected === 'refused' ? null : expected);
     if (expected === null) expect(weight.status).toBe('absent');
     if (expected === 'refused') expect(weight.needsReview).toBe(true);
   });

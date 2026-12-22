@@ -9,46 +9,47 @@ import { reconcile } from '../clinical-note/factReconciliation';
 import { buildClinicalHistory } from '../clinical-note/history/clinicalHistory';
 import { emptyState, makeDoc, upsertDoc } from '../clinical-note/integration/engine';
 import { episodePlanFacts } from '../treatment-plans/episodePlanFacts';
+import { confirmEpisodeWeight, offeredFastWeight, offeredWeight } from './writtenWeight';
 
 const history = (text: string) => buildClinicalHistory(upsertDoc(emptyState(), makeDoc({id:'d',name:'Synthetic',kind:'paste',text}))).reconciliation;
-const episode = (text: string) => episodePlanFacts({workspaceText:text,integration:emptyState(),age:'',ageUnit:'years',therapyWeight:'',meds:'',allergies:''});
+const source = (text: string) => ({workspaceText:text,integration:emptyState(),age:'',ageUnit:'years' as const,therapyWeight:'',meds:'',allergies:''});
+const episode = (text: string) => episodePlanFacts(source(text));
 
 describe('shared table through every weight reader', () => {
   it.each(table.weight as [string, number | null | 'refused'][])('%s', (text, expected) => {
     const valid = typeof expected === 'number' ? expected : null;
     const direct = reconcile([{id:'s',docId:'d',order:1,text}]).weight;
-    expect(direct.calcAllowed ? Number(direct.value) : null).toBe(valid);
+    expect(offeredWeight(direct)).toBe(valid);
     const h = history(text).weight;
-    expect(h.calcAllowed ? Number(h.value) : null).toBe(valid);
+    expect(offeredWeight(h)).toBe(valid);
     const e = episode(text);
-    // The episode may ask for the weight instead of taking it (audit R1), but it never shows another figure.
-    // Which texts it must read and which it must ask about: treatment-plans/patientWeight.test.ts.
-    if (e.values.weight !== undefined) expect(Number(e.values.weight)).toBe(valid);
+    // The episode offers the same figure as every other reader, and uses it only once confirmed (audit R1, R2).
+    expect(e.values.weight).toBeUndefined();
+    expect(e.reconciliation.weight?.unconfirmed ? offeredWeight(e.reconciliation.weight) : null).toBe(valid);
+    if (valid !== null) expect(Number(confirmEpisodeWeight(source(text)).values.weight)).toBe(valid);
     const extracted = extractByRules(FORMULA_RULES['cockcroft-gault']!, text);
-    // The existing 400 kg extraction bound is deliberately preserved; reviewed calculations have a later 180 kg gate.
-    if (!/180\.0000000000000001|181 kg/.test(text)) expect(extracted.ambiguities.some(a=>a.field==='weight_kg') || extracted.values.weight_kg===undefined ? null : Number(extracted.values.weight_kg)).toBe(valid);
+    expect(extracted.ambiguities.some(a=>a.field==='weight_kg') || extracted.values.weight_kg===undefined ? null : Number(extracted.values.weight_kg)).toBe(valid);
   });
 });
 
-it('H8 keeps BP review and independently fills the unique weight', () => {
+it('H8 keeps BP review and independently offers the unique weight', () => {
   for (const text of ['TA 120/80, 72 kg', 'TA 120/80, 72 kg.', 'TA 120/80, 72 kg, FC 90']) {
     const e = episode(text);
-    expect(e.values.weight).toBe('72');
+    expect(offeredWeight(e.reconciliation.weight!)).toBe(72);
+    expect(confirmEpisodeWeight(source(text)).values.weight).toBe('72');
     expect(e.values.sbp).toBeUndefined();
     expect(e.values.dbp).toBeUndefined();
     expect(e.conflicts).toEqual(expect.arrayContaining(['sbp','dbp']));
     expect(e.needsReview).toContain('bp');
   }
-  expect(episode('TA 120/80 mmHg, 72 kg').values).toMatchObject({sbp:'120',dbp:'80',weight:'72'});
+  expect(confirmEpisodeWeight(source('TA 120/80 mmHg, 72 kg')).values).toMatchObject({sbp:'120',dbp:'80',weight:'72'});
 });
 
-it('preserves the prior Cockcroft extraction maximum of 400 and compares its written bounds exactly', () => {
+it('takes no weight above 180 kg from the text and compares the written bounds exactly', () => {
   const read = (text:string) => extractByRules(FORMULA_RULES['cockcroft-gault']!, text);
-  expect(read('400 kg').values.weight_kg).toBe('400');
-  expect(read('401 kg').values.weight_kg).toBeUndefined();
-  expect(read('400.0000000000000001 kg').values.weight_kg).toBeUndefined();
+  expect(read('180 kg').values.weight_kg).toBe('180');
+  for (const text of ['181 kg', '187 kg', '400 kg', '180.0000000000000001 kg']) expect(read(text)).toMatchObject({ values: {}, ambiguities: [{ field: 'weight_kg', reason: 'out_of_range' }] });
   expect(read('0.99999999999999999 kg').values.weight_kg).toBeUndefined();
-  expect(read('180.0000000000000001 kg').values.weight_kg).toBe('180.0000000000000001');
 });
 
 it('fixed-seed grammar agrees with the real Python service and never returns a suffix', () => {
@@ -60,14 +61,14 @@ it('fixed-seed grammar agrees with the real Python service and never returns a s
   expect(cases).toHaveLength(480);
   for (const c of cases) {
     const r = resolveFast(c.text), index = {weight:0,age:1,dose:2}[c.field];
-    const value = c.field==='weight'?r.weightKg:c.field==='age'?r.ageYears:r.dose?.value??null;
+    const value = c.field==='weight'?offeredFastWeight(r):c.field==='age'?r.ageYears:r.dose?.value??null;
     expect(value, c.text).toBe(c.expected);
     if(c.unit!=='mg/kg/min') expect(value, c.text).toBe(c.server[index]);
     expect(separateMeasurements(normalizeFast(c.text)), c.text).toBe(c.separated);
     const direct = reconcile([{id:'s',docId:'d',order:1,text:'Paciente: '+c.text}]);
     const h = history('Paciente: '+c.text), e = episode('Paciente: '+c.text);
     if(c.field!=='dose') {
-      for(const state of [direct[c.field],h[c.field]]) if(state.calcAllowed) expect(Number(state.value),c.text).toBe(c.expected);
+      for(const state of [direct[c.field],h[c.field]]) if(state.calcAllowed||state.unconfirmed) expect(Number(state.candidate),c.text).toBe(c.expected);
       if(e.values[c.field]!==undefined) expect(Number(e.values[c.field]),c.text).toBe(c.expected);
       const rule = c.field==='weight'?FORMULA_RULES['cockcroft-gault']!:SCORE_RULES.heart!;
       const key = c.field==='weight'?'weight_kg':'age';

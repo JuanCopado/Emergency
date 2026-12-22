@@ -30,6 +30,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.goto(`${base}/fast`);
   await page.getByTestId('fast-input').fill('70 años 80 kg alérgico a penicilina perfusión de isoprenalina bloqueo av completo');
   await page.getByTestId('fast-input').press('Enter');
+  await page.getByTestId('fast-weight-confirm-80').check();
   await page.getByRole('checkbox', { name: /no contiene datos identificativos/ }).check();
   await page.getByTestId('fast-engine-run').click();
   await page.getByTestId('fast-engine-continue').waitFor().catch(async () => { console.log((await page.locator('main').innerText()).slice(0, 1200)); throw new Error('no continue link'); });
@@ -39,7 +40,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   assert.equal(await page.getByLabel(copy.flowQuery).inputValue(), '70 años 80 kg alérgico a penicilina perfusión de isoprenalina bloqueo av completo', 'FAST text reaches the note without retyping');
 
   // 2. NOTE: demographics and history typed by the physician are kept through every later step.
-  // Data written in FAST is not typed again: age, weight and the named allergen arrive in the empty fields.
+  // Data written in FAST is not typed again: age, confirmed weight and the named allergen arrive in the empty fields.
   assert.equal(await page.getByLabel('Peso (kg)', { exact: true }).inputValue(), '80', 'weight handed over from FAST');
   await page.getByTestId('note-tab-history').click();
   assert.equal(await page.getByLabel('Edad', { exact: true }).first().inputValue(), '70', 'age handed over from FAST');
@@ -157,6 +158,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.goto(`${base}/fast`);
   await page.getByTestId('fast-input').fill('shock séptico 62 años 72 kg alérgico a penicilina');
   await page.getByTestId('fast-input').press('Enter');
+  await page.getByTestId('fast-weight-confirm-72').check();
   await page.getByRole('checkbox', { name: /no contiene datos identificativos/ }).check();
   await page.getByTestId('fast-engine-run').click();
   await page.getByTestId('fast-engine-blocked').waitFor();

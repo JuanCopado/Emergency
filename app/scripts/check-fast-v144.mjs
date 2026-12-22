@@ -3,7 +3,7 @@ import { withClinicalApp } from './functional-harness.mjs';
 
 // Real browser journeys of the FAST screen against the real clinical backend (synthetic text only):
 // the existing calculators named by the text open inline, detected data pre-fills only numeric boxes,
-// a written dose reaches the calculator only after explicit confirmation, and no screen touches the FAST URL.
+// a written dose or weight reaches the calculator only after explicit confirmation, and no screen touches the FAST URL.
 const report = { journeys: [], errors: [] };
 // The text is typed into the box, as a physician would: it never goes through the address bar.
 const openFast = async (page, base, text) => {
@@ -16,33 +16,38 @@ await withClinicalApp(async ({ page, base, browser }) => {
   report.browser = browser.version();
   page.on('pageerror', error => report.errors.push(error.message));
 
-  // 1. Infusion calculator: drug and weight from the text, dose only after confirmation, result from the engine.
+  // 1. Infusion calculator: drug from the text, weight and dose only after confirmation, result from the engine.
   await openFast(page, base, 'perfusion de noradrenalina 70 kg 0.1 mcg/kg/min');
   await page.getByTestId('fast-dose').waitFor();
   await page.getByTestId('fast-inline-calc:norepinephrine').click();
   const calculator = page.getByTestId('fast-inline-open');
   await calculator.waitFor();
-  assert.equal(await calculator.locator('input[value="70"]').count() > 0, true, 'weight 70 pre-filled');
+  assert.equal(await calculator.locator('input[value="70"]').count(), 0, 'weight not applied before confirmation');
+  await page.getByTestId('fast-weight-confirm-70').check();
+  await calculator.locator('input[value="70"]').first().waitFor();
   assert.equal(await calculator.locator('input[value="0.1"]').count(), 0, 'dose not applied before confirmation');
   await page.getByTestId('fast-dose-confirm').check();
   await calculator.locator('input[value="0.1"]').first().waitFor();
   const rate = await calculator.getByTestId('rate-display').innerText();
   assert.match(rate, /\d/);
   assert.equal(new URL(page.url()).search, '', 'the address bar carries no case data');
-  report.journeys.push({ id: 'infusion-calculator', dose_confirmed: 'PASS', rate });
+  report.journeys.push({ id: 'infusion-calculator', weight_confirmed: 'PASS', dose_confirmed: 'PASS', rate });
 
-  // 2. Accepted acute contract opened inline with the detected weight; confirmations stay unset.
+  // 2. Accepted acute contract opened inline: the detected weight enters once confirmed; confirmations stay unset.
   await openFast(page, base, 'cetoacidosis 70 kg');
   await page.getByTestId('fast-acute').waitFor();
   await page.getByTestId('fast-acute-insulin-dka').click();
   const acute = page.getByTestId('fast-acute-inline');
   await acute.waitFor();
   await acute.locator('[data-field="weight_kg"]').waitFor();
+  assert.equal(await acute.locator('[data-field="weight_kg"]').inputValue(), '', 'weight not applied before confirmation');
+  await page.getByTestId('fast-weight-confirm-70').check();
+  await acute.locator('[data-field="weight_kg"][value="70"]').waitFor();
   const weight = await acute.locator('[data-field="weight_kg"]').inputValue();
   assert.equal(weight, '70');
   const confirmations = await acute.locator('select[data-field]').evaluateAll(fields => fields.map(field => field.value));
   assert.equal(confirmations.every(value => value === ''), true, 'no confirmation pre-filled');
-  report.journeys.push({ id: 'acute-contract', weight_prefilled: 'PASS', confirmations_unset: 'PASS' });
+  report.journeys.push({ id: 'acute-contract', weight_after_confirmation: 'PASS', confirmations_unset: 'PASS' });
 
   // 3. Clinical score opened inline from the real catalogue.
   await openFast(page, base, 'calcular CURB-65');
@@ -53,8 +58,9 @@ await withClinicalApp(async ({ page, base, browser }) => {
   assert.equal(new URL(page.url()).search, '', 'host URL untouched');
   report.journeys.push({ id: 'clinical-score', inline: 'PASS' });
 
-  // 4. Pediatric catalogue: drug chosen from the text, age in months and weight pre-filled after the physician picks the regimen.
+  // 4. Pediatric catalogue: drug chosen from the text, age in months and confirmed weight pre-filled after the physician picks the regimen.
   await openFast(page, base, 'amoxicilina 18 meses 11 kg');
+  await page.getByTestId('fast-weight-confirm-11').check();
   await page.getByTestId('fast-inline-ped:amoxicillin').click();
   const pediatric = page.getByTestId('fast-inline-open');
   const firstRegimen = pediatric.locator('[data-regimen-id]').first();

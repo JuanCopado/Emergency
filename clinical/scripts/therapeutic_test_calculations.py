@@ -17,7 +17,7 @@ import re
 
 from clinical_calculator import calculate as canonical_calculate
 from clinical_note_support import validate_for_analysis,add_report
-from pediatric_numbers import finite_number
+from pediatric_numbers import PATIENT_WEIGHT_RANGE_ERROR,finite_number
 from clinical_numeric_input import structured_number,unambiguous_entry
 from therapeutic_plan_workflow import context_digest,_digest,_sign,_valid_signature
 
@@ -31,9 +31,19 @@ _UNIT_ALIASES={"%":"%","mmol/l":"mmol/L","mg/dl":"mg/dL","g/dl":"g/dL","ms":"ms"
 SEXES=("female","male");SAMPLES=("arterial","venous")
 
 
-def _f(key,unit=None,kind="number",options=None,nonzero=False,pattern=True):
+def _f(key,unit=None,kind="number",options=None,nonzero=False,pattern=True,minimum=None,maximum=None):
     """One input of a connected calculator. pattern=False: entered only by the reviewing physician."""
-    return {"key":key,"unit":unit,"kind":kind,"options":options,"nonzero":nonzero,"pattern":pattern}
+    return {"key":key,"unit":unit,"kind":kind,"options":options,"nonzero":nonzero,"pattern":pattern,"minimum":minimum,"maximum":maximum}
+
+
+def check_limits(row,value):
+    """Limits a field declares, decided on the digits written. Outside them there is no result, never a clipped value."""
+    if row["minimum"] is None:return
+    if isinstance(value,dict):
+        try:structured_number(value,unit=row["unit"],minimum=row["minimum"],maximum=row["maximum"]);return
+        except ValueError:pass
+    elif row["minimum"]<=value<=row["maximum"]:return
+    raise ValueError(PATIENT_WEIGHT_RANGE_ERROR)
 
 
 def _ag(x):return canonical_calculate("anion-gap",{"Na":x["Na"],"Cl":x["Cl"],"HCO3":x["HCO3"]})[0]
@@ -55,7 +65,7 @@ SPECS={
     "notes":["BUN nitrogen in mg/dL only; urea values are not accepted as BUN."]},
  "winter-pco2":{"fields":[_f("HCO3","mmol/L"),_f("sample_type",kind="choice",options=SAMPLES,pattern=False)],"compute":lambda x:canonical_calculate("winter-pco2",{"HCO3":x["HCO3"]}),
     "notes":["Expected PaCO2 for metabolic acidosis; the sample type is recorded as entered and a venous sample is never converted into an arterial one. FiO2 is not required."]},
- "cockcroft-gault":{"fields":[_f("Scr","mg/dL",nonzero=True),_f("age","years",nonzero=True,pattern=False),_f("weight_kg","kg",nonzero=True,pattern=False),_f("sex",kind="choice",options=SEXES,pattern=False)],
+ "cockcroft-gault":{"fields":[_f("Scr","mg/dL",nonzero=True),_f("age","years",nonzero=True,pattern=False),_f("weight_kg","kg",nonzero=True,pattern=False,minimum=1,maximum=180),_f("sex",kind="choice",options=SEXES,pattern=False)],
     "compute":lambda x:canonical_calculate("cockcroft-gault",{"age":x["age"],"weight_kg":x["weight_kg"],"Scr_mg_dL":x["Scr"],"sex":x["sex"]}),"notes":[_NOTE_RENAL]},
  "ckd-epi-2021":{"fields":[_f("Scr","mg/dL",nonzero=True),_f("age","years",nonzero=True,pattern=False),_f("sex",kind="choice",options=SEXES,pattern=False)],
     "compute":lambda x:canonical_calculate("ckd-epi-2021",{"age":x["age"],"Scr_mg_dL":x["Scr"],"sex":x["sex"]}),"notes":[_NOTE_RENAL]},
@@ -215,8 +225,10 @@ def trusted_calculation(report):
 
 def _reviewed_number(key,spec,value):
     if isinstance(value,dict):
-        return structured_number(value,unit=spec['unit'],minimum=1 if key=='weight_kg' else None,maximum=180 if key=='weight_kg' else None),{key:deepcopy(value)}
-    return finite_number(key,value),{}
+        number=structured_number(value,unit=spec['unit']);check_limits(spec,value)
+        return number,{key:deepcopy(value)}
+    number=finite_number(key,value);check_limits(spec,number)
+    return number,{}
 
 
 def calculate(payload):

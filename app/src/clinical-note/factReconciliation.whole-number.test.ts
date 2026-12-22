@@ -6,12 +6,14 @@ import { identityOf } from './integration/identity';
 import { buildClinicalHistory } from './history/clinicalHistory';
 import { episodePlanFacts } from '../treatment-plans/episodePlanFacts';
 import { numericCells } from './numericReconciliation';
+import { offeredWeight } from '../test/writtenWeight';
 
 // Synthetic text only. The history must read a whole written number or none, like FAST and the server.
 const source = (text: string, order = 1): ReconSource => ({ id: `s${order}`, text, docId: 'd', order, offset: 0 });
 const state = (text: string, field: ReconField) => reconcile([source(text)])[field];
 const outcome = (text: string, field: ReconField) => {
   const entry = state(text, field);
+  if (field === 'weight') return offeredWeight(entry) ?? (entry.status === 'absent' ? null : 'refused');
   return entry.calcAllowed ? Number(entry.value) : entry.status === 'absent' ? null : 'refused';
 };
 
@@ -84,15 +86,17 @@ describe('whole route: pasted history, reconciliation and plan', () => {
     expect(facts.values.weight).toBeUndefined();
     expect(facts.needsReview).toContain('weight');
   });
-  it.each(['Varón de 70 años. Peso 72.5 kg. TA 120/80 mmHg.', 'Varón de 70 años. TA 120/80, 72.5 kg.', 'Varón de 70 años. DM2. 72.5 kg.', 'Ingreso 22/12/2026. 72.5 kg.', 'Habitación 12\n72.5 kg'])('%j still gives 72.5 kg', text => {
-    expect(buildClinicalHistory(pasted(text)).reconciliation.weight).toMatchObject({ value: '72.5', calcAllowed: true });
-    // Owner H8: a unique weight with kg now fills the episode even without a weight label.
-    expect(plan(text).values.weight).toBe('72.5');
+  it.each(['Varón de 70 años. Peso 72.5 kg. TA 120/80 mmHg.', 'Varón de 70 años. TA 120/80, 72.5 kg.', 'Varón de 70 años. DM2. 72.5 kg.', 'Ingreso 22/12/2026. 72.5 kg.', 'Habitación 12\n72.5 kg'])('%j still offers 72.5 kg', text => {
+    expect(offeredWeight(buildClinicalHistory(pasted(text)).reconciliation.weight)).toBe(72.5);
+    // The episode offers it too, with or without a weight label, and holds nothing else meanwhile.
+    expect(offeredWeight(plan(text).reconciliation.weight!)).toBe(72.5);
+    expect(plan(text).values.weight).toBeUndefined();
+    expect(plan(text).conflicts).not.toContain('weight');
     expect(plan(text).needsReview).not.toContain('weight');
   });
   it('the clinician resolves a split fragment by editing it', () => {
     const state = pasted('Varón de 70 años. Peso 72. 5 kg. TA 120/80 mmHg.');
     const key = buildClinicalHistory(state).reconciliation.weight.observations[0]!.sourceId;
-    expect(buildClinicalHistory(setOverride(state, key, { text: 'Peso 72.5 kg.' })).reconciliation.weight).toMatchObject({ value: '72.5', calcAllowed: true });
+    expect(offeredWeight(buildClinicalHistory(setOverride(state, key, { text: 'Peso 72.5 kg.' })).reconciliation.weight)).toBe(72.5);
   });
 });

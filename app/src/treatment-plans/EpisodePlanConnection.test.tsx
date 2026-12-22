@@ -98,6 +98,7 @@ describe('reviewed adult episode → note and professional report',()=>{
 
   it('reads the same age and weight for all eighteen plans and withholds complete review of incomplete actions',()=>{
     setup();
+    fireEvent.click(screen.getByRole('button',{name:/^Es el peso actual del paciente: 70 kg/}));
     const picker=screen.getByLabelText('Patología del adulto') as HTMLSelectElement;
     const ids=Array.from(picker.options).map(option=>option.value).filter(Boolean);
     expect(ids).toHaveLength(18);

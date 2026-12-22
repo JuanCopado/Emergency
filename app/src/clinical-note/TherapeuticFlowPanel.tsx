@@ -268,12 +268,12 @@ function InfusionPreparationRecipe({ preparation, c, locale }: { preparation: Fl
   });
 }
 
-function FlowSummary({ flow, c, sources, locale, busy, hasBlockingIssues, onInfusion,onNumericEdit }: { flow: TherapeuticFlow; c: Copy; sources: string[]; locale: string; busy: boolean; hasBlockingIssues: boolean; onInfusion: (patch: InfusionPatch) => void;onNumericEdit?:()=>void }) {
+function FlowSummary({ flow, weightUsed, c, sources, locale, busy, hasBlockingIssues, onInfusion,onNumericEdit }: { flow: TherapeuticFlow; weightUsed: boolean; c: Copy; sources: string[]; locale: string; busy: boolean; hasBlockingIssues: boolean; onInfusion: (patch: InfusionPatch) => void;onNumericEdit?:()=>void }) {
   const { recognized } = flow;
   const infusion = flow.infusion;
   return <div className="space-y-2 text-sm">
     <p className="font-semibold" data-testid="flow-completeness" data-completeness={flow.completeness}>{completenessText(flow, c)}</p>
-    <p data-testid="flow-recognized">{c.flowRecognized}: {c.flowDrug} <strong>{recognized.drug ?? c.flowNone}</strong> · {c.flowAge} {recognized.age_years ?? '—'}{recognized.age_years !== null ? ` ${c.years}` : ''} · {c.weight} {recognized.weight_kg ?? '—'}</p>
+    <p data-testid="flow-recognized">{c.flowRecognized}: {c.flowDrug} <strong>{recognized.drug ?? c.flowNone}</strong> · {c.flowAge} {recognized.age_years ?? '—'}{recognized.age_years !== null ? ` ${c.years}` : ''} · {c.weight} {recognized.weight_kg ?? '—'}{recognized.weight_kg !== null && !weightUsed && ` (${c.flowWeightNotUsed})`}</p>
     {recognized.unknown_drug_request && <p role={hasBlockingIssues ? undefined : 'alert'} className="font-semibold text-danger">{c.flowUnknownDrug}</p>}
     {infusion && <div className="space-y-1 rounded-xl border border-border p-3" data-testid="flow-infusion">
       <p className="font-semibold">{c.infusionTitle}</p>
@@ -336,7 +336,7 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
     {props.stale && <p role="status" className="rounded-xl border border-warn p-3 text-sm font-semibold text-warn">{c.flowStale}</p>}
     {result && <div className="space-y-3" data-testid="flow-result">
       <FlowBlockingIssues issues={blockedIssues} c={c}/>
-      <FlowSummary flow={result.response.flow} c={c} locale={locale} busy={props.busy} hasBlockingIssues={blockedIssues.length > 0} onInfusion={props.onInfusion} onNumericEdit={props.onNumericEdit} sources={(result.response.plan?.source_refs ?? []).map(source => source.module_id)}/>
+      <FlowSummary flow={result.response.flow} weightUsed={result.request.context.weight_kg !== null} c={c} locale={locale} busy={props.busy} hasBlockingIssues={blockedIssues.length > 0} onInfusion={props.onInfusion} onNumericEdit={props.onNumericEdit} sources={(result.response.plan?.source_refs ?? []).map(source => source.module_id)}/>
       <FlowAlertList alerts={result.response.flow.alerts ?? []} c={c} stale={props.stale}/>
       <FlowTests tests={result.response.flow.tests ?? []} c={c}/>
       {result.response.plan && !result.response.blocked && <div className="space-y-2 rounded-xl border border-border p-3 text-sm">

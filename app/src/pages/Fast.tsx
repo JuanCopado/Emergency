@@ -56,7 +56,9 @@ export default function Fast() {
   const [submitted, setSubmitted] = useState(() => recallFastText());
   const [draft, setDraft] = useState(submitted);
   useEffect(() => { if (params.size > 0) setParams({}, { replace: true }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const resolution = useMemo(() => resolveFast(submitted), [submitted]);
+  // A weight read from the text is only offered: no calculation, engine request or note receives it until it is confirmed here.
+  const [weight, setWeight] = useState<string | null>(null);
+  const resolution = useMemo(() => resolveFast(submitted, weight), [submitted, weight]);
   const fill = (template: string, values: Record<string, string | number>) => template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => String(values[key] ?? ''));
   const items = (keys: string[]) => keys.map(key => c.fields[key as keyof Copy['fields']] ?? key).join(', ');
   const speechAvailable = useMemo(() => localSpeechAvailable(), []);
@@ -80,6 +82,8 @@ export default function Fast() {
     setFromVoice(true);
     setVoiceConfirmed(false);
   };
+  // A confirmation belongs to the text it was given for: any edit withdraws it and every result that used it.
+  const edit = (text: string) => { setDraft(text); setWeight(null); };
   const canSubmit = !fromVoice || voiceConfirmed;
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -87,6 +91,7 @@ export default function Fast() {
     setOpenRegimen(null);
     setOpenInline(null);
     setDoseConfirmed(false);
+    setWeight(null);
     const text = draft.trim();
     rememberFastText(text);
     setSubmitted(text);
@@ -146,7 +151,7 @@ export default function Fast() {
       <form onSubmit={onSubmit} className="flex max-w-2xl gap-2" role="search" aria-label={c.title}>
         <label className="flex-1">
           <span className="sr-only">{c.label}</span>
-          <input className="input w-full" value={draft} maxLength={FAST_MAX_LENGTH} placeholder={c.placeholder} onChange={e => setDraft(e.target.value)} onPaste={e => pasteLossLines(e, setDraft)} data-testid="fast-input" />
+          <input className="input w-full" value={draft} maxLength={FAST_MAX_LENGTH} placeholder={c.placeholder} onChange={e => edit(e.target.value)} onPaste={e => pasteLossLines(e, edit)} data-testid="fast-input" />
         </label>
         {speechAvailable && (
           <button type="button" className="btn min-h-[44px] px-4" aria-pressed={listening} onClick={() => void dictate()} data-testid="fast-dictate">
@@ -169,8 +174,8 @@ export default function Fast() {
       {!resolution.empty && (
         <div className="space-y-4" data-testid="fast-result" aria-live="polite">
           {submitted.length > FAST_MAX_LENGTH && <p className="text-sm">{fill(c.tooLong, { max: FAST_MAX_LENGTH })}</p>}
-          {showSingle && resolution.drug && <SingleDose key={'single:'+submitted} id={resolution.drug.id} name={drugLabel} lang={language} initialWeight={prefill.acute.weight_kg??''}/>}
-          {import.meta.env.DEV && draft.trim()===submitted && !fromVoice && <QuickPlan key={submitted} text={submitted} lang={i18n.resolvedLanguage??'es'}/>}
+          {showSingle && resolution.drug && <SingleDose key={'single:'+submitted+':'+weight} id={resolution.drug.id} name={drugLabel} lang={language} initialWeight={prefill.acute.weight_kg??''}/>}
+          {import.meta.env.DEV && draft.trim()===submitted && !fromVoice && <QuickPlan key={submitted} text={submitted} lang={i18n.resolvedLanguage??'es'} weight={weight}/>}
           <section aria-labelledby="fast-detected" className="rounded-2xl border border-border bg-surface-2 p-4">
             <h2 id="fast-detected" className="text-sm font-bold uppercase text-muted">{c.detected}</h2>
             {detected.length ? (
@@ -186,11 +191,20 @@ export default function Fast() {
                 <label className="mt-2 flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={doseConfirmed} onChange={e => setDoseConfirmed(e.target.checked)} data-testid="fast-dose-confirm" /><span>{fill(c.doseConfirm, { value: resolution.dose.value, unit: resolution.dose.unit })}</span></label>
               </div>
             ) : <p className="mt-3 text-sm font-semibold" role="note" data-testid="fast-dose-mismatch">{fill(c.doseUnitMismatch, { unit: resolution.dose.unit, expected: drugEntry?.doseUnit ?? '' })}</p>)}
+            {resolution.weightOptions.length > 0 && (
+              <div className="mt-3 rounded-xl border border-border p-3 text-sm" data-testid="fast-weight">
+                <p role="note">{c.weightNotApplied}</p>
+                {resolution.weightOptions.map(value => (
+                  <label key={value} className="mt-2 flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={weight === value} onChange={e => setWeight(e.target.checked ? value : null)} data-testid={`fast-weight-confirm-${value}`} /><span>{fill(c.weightConfirm, { value })}<span className="block text-xs text-muted" data-testid={`fast-weight-quote-${value}`}>«{resolution.weightQuotes[value]}»</span></span></label>
+                ))}
+              </div>
+            )}
+            {resolution.weightOutOfRange && <p className="mt-3 text-sm font-semibold" role="note" data-testid="fast-weight-range">{c.weightOutOfRange}</p>}
             {resolution.allergyMentions.length > 0 && <p className="mt-2 text-sm font-semibold" role="alert" data-testid="fast-allergy-mention">{fill(c.allergyMention, { items: resolution.allergyMentions.join(', ') })}</p>}
             {resolution.negated.length > 0 && <p className="mt-2 text-sm" role="note">{fill(c.negated, { items: items(resolution.negated) })}</p>}
             {resolution.ambiguities.length > 0 && <p className="mt-2 text-sm font-semibold" role="alert">{fill(c.ambiguous, { items: items(resolution.ambiguities) })}</p>}
           </section>
-          {answers.map(ref => <FastScoreAnswer key={`${ref.kind}:${ref.id}:${submitted}`} source={ref.kind} scoreId={ref.id} text={submitted} />)}
+          {answers.map(ref => <FastScoreAnswer key={`${ref.kind}:${ref.id}:${submitted}`} source={ref.kind} scoreId={ref.id} text={submitted} weight={weight} />)}
           {resolution.missing.length > 0 && (
             <section aria-labelledby="fast-missing" className="rounded-2xl border border-border p-4">
               <h2 id="fast-missing" className="text-sm font-bold uppercase text-muted">{c.missingTitle}</h2>
@@ -214,7 +228,7 @@ export default function Fast() {
                   </div>
                 </li>))}
               </ul>
-              {openRegimen && <div data-testid="fast-acute-inline"><AcuteMedications key={openRegimen} initialRegimen={openRegimen} initialValues={prefill.acute} embedded /></div>}
+              {openRegimen && <div data-testid="fast-acute-inline"><AcuteMedications key={`${openRegimen}:${weight}`} initialRegimen={openRegimen} initialValues={prefill.acute} embedded /></div>}
             </section>
           )}
           {inlineItems.length > 0 && (
@@ -232,8 +246,8 @@ export default function Fast() {
               {openInline && (
                 <div data-testid="fast-inline-open">
                   {openInline.startsWith('score:') && <ClinicalScores key={openInline} scoreId={openInline.slice(6)} embedded />}
-                  {openInline.startsWith('ped:') && <PediatricOutpatient key={openInline} drugId={openInline.slice(4)} initialPatient={prefill.pediatric} embedded />}
-                  {openInline.startsWith('calc:') && <Calculator key={`${openInline}:${doseConfirmed && doseUsable}`} initial={{ drug: openInline.slice(5), ...(resolution.weightKg !== null && !resolution.ambiguities.includes('weight') ? { weight: String(resolution.weightKg) } : {}), ...(doseConfirmed && doseUsable && resolution.dose ? { dose: String(resolution.dose.value) } : {}) }} embedded />}
+                  {openInline.startsWith('ped:') && <PediatricOutpatient key={`${openInline}:${weight}`} drugId={openInline.slice(4)} initialPatient={prefill.pediatric} embedded />}
+                  {openInline.startsWith('calc:') && <Calculator key={`${openInline}:${doseConfirmed && doseUsable}:${weight}`} initial={{ drug: openInline.slice(5), ...(resolution.weightKg !== null && !resolution.ambiguities.includes('weight') ? { weight: String(resolution.weightKg) } : {}), ...(doseConfirmed && doseUsable && resolution.dose ? { dose: String(resolution.dose.value) } : {}) }} embedded />}
                 </div>
               )}
             </section>
@@ -256,7 +270,7 @@ export default function Fast() {
             <label className="flex min-h-[44px] items-center gap-2 text-sm"><input type="checkbox" checked={privacyAck} onChange={e => setPrivacyAck(e.target.checked)} data-testid="fast-privacy" /><span>{c.privacyAck}</span></label>
             <button type="button" className="btn-primary min-h-[44px] px-4" disabled={!privacyAck || engineBusy || (fromVoice && !voiceConfirmed)} onClick={() => void askEngine()} data-testid="fast-engine-run">{engineBusy ? c.engineRunning : c.engineRun}</button>
             {engineError && <p className="text-sm font-semibold" role="alert">{engineError}</p>}
-            {engine && engine.query === submitted && <EngineResult response={engine.response} c={c} therapyCopy={therapyCopy} locale={i18n.resolvedLanguage ?? 'es'} query={submitted} />}
+            {engine && engine.query === submitted && <EngineResult response={engine.response} c={c} therapyCopy={therapyCopy} locale={i18n.resolvedLanguage ?? 'es'} query={submitted} weight={weight} />}
           </section>
           <section aria-labelledby="fast-destinations">
             <h2 id="fast-destinations" className="text-sm font-bold uppercase text-muted">{c.destinations}</h2>
@@ -279,7 +293,7 @@ export default function Fast() {
   );
 }
 
-function EngineResult({ response, c, therapyCopy, locale, query }: { response: TherapeuticFlowResponse; c: Copy; therapyCopy: ReturnType<typeof useTherapyCopy>; locale: string; query: string }) {
+function EngineResult({ response, c, therapyCopy, locale, query, weight }: { response: TherapeuticFlowResponse; c: Copy; therapyCopy: ReturnType<typeof useTherapyCopy>; locale: string; query: string; weight: string | null }) {
   const { flow } = response;
   const proposal = flow.infusion_proposal;
   return (
@@ -307,8 +321,8 @@ function EngineResult({ response, c, therapyCopy, locale, query }: { response: T
       {(flow.missing?.length ?? 0) > 0 && (<div><p className="font-semibold">{c.engineMissing}</p><ul className="list-disc ps-5">{flow.missing?.map(item => <li key={`${item.code}-${item.field}`}>{item.message}</li>)}</ul></div>)}
       {(flow.alerts?.length ?? 0) > 0 && (<div><p className="font-semibold">{c.engineAlerts}</p><FlowAlertList alerts={flow.alerts ?? []} c={therapyCopy} /></div>)}
       <p className="text-xs text-muted">{c.engineTesting}</p>
-      {!response.blocked && <Link to="/clinical-note?tab=plan" onClick={() => { const read = resolveFast(query); setCaseHandoff(buildNoteHandoff(query, { ageYears: read.ageYears, ageMonths: read.ageMonths, weightKg: read.weightKg, allergens: read.allergyMentions, ambiguities: read.ambiguities, negated: read.negated })); }} className="inline-flex min-h-[44px] items-center underline" data-testid="fast-engine-continue">{c.engineContinue}</Link>}
-      {response.blocked && <Link to="/clinical-note?tab=plan" onClick={() => { const read = resolveFast(query); setCaseHandoff(buildNoteHandoff(query, { ageYears: read.ageYears, ageMonths: read.ageMonths, weightKg: read.weightKg, allergens: read.allergyMentions, ambiguities: read.ambiguities, negated: read.negated })); }} className="inline-flex min-h-[44px] items-center underline" data-testid="fast-engine-open-note">{c.engineOpenNote}</Link>}
+      {!response.blocked && <Link to="/clinical-note?tab=plan" onClick={() => { const read = resolveFast(query, weight); setCaseHandoff(buildNoteHandoff(query, { ageYears: read.ageYears, ageMonths: read.ageMonths, weightKg: read.weightKg, allergens: read.allergyMentions, ambiguities: read.ambiguities, negated: read.negated })); }} className="inline-flex min-h-[44px] items-center underline" data-testid="fast-engine-continue">{c.engineContinue}</Link>}
+      {response.blocked && <Link to="/clinical-note?tab=plan" onClick={() => { const read = resolveFast(query, weight); setCaseHandoff(buildNoteHandoff(query, { ageYears: read.ageYears, ageMonths: read.ageMonths, weightKg: read.weightKg, allergens: read.allergyMentions, ambiguities: read.ambiguities, negated: read.negated })); }} className="inline-flex min-h-[44px] items-center underline" data-testid="fast-engine-open-note">{c.engineOpenNote}</Link>}
     </div>
   );
 }

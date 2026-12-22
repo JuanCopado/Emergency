@@ -1,3 +1,4 @@
+import {confirmEpisodeWeight} from '../test/writtenWeight';
 import {describe,it,expect} from 'vitest';
 import {emptyState} from '../clinical-note/integration/engine';
 import {episodePlanFacts,contextForPlan,type PlanFactReceipt} from './episodePlanFacts';
@@ -25,7 +26,7 @@ describe('NUM D · source to confirmed fact to existing plan',()=>{
     }
   });
   it('keeps a validated unambiguous token through canonical normalization and JSON restoration',()=>{
-    const facts=episodePlanFacts({...blank,workspaceText:'Mujer 64 años. Peso 70.1250 kg.'});
+    const facts=confirmEpisodeWeight({...blank,workspaceText:'Mujer 64 años. Peso 70.1250 kg.'});
     expect(facts.numericEntries?.weight?.origin).toEqual({kind:'validated_text',raw:'70.1250'});
     const restored=JSON.parse(JSON.stringify(facts));
     expect(readPlanNumber(contextForPlan({weight:'',caseText:''},restored),'weight')).toBe(70.125);

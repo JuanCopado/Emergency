@@ -24,7 +24,7 @@ it('H3: a single ambiguous FAST token is pending and exposes both readings; a co
 });
 it('H5: handoff keeps representation and unit; H1 language change invalidates quantities permanently while retaining the destination',async()=>{
  await i18n.changeLanguage('es');
- const destination=resolveFast('perfusión de noradrenalina. Peso 70.1250 kg').destinations.find(d=>d.handoff?.target==='calculator');
+ const destination=resolveFast('perfusión de noradrenalina. Peso 70.1250 kg',resolveFast('perfusión de noradrenalina. Peso 70.1250 kg').weightOptions[0]).destinations.find(d=>d.handoff?.target==='calculator');
  expect(destination?.handoff?.target).toBe('calculator');
  if(destination?.handoff?.target!=='calculator')throw new Error('Missing handoff');
  expect(destination.handoff.numericEntries?.weight?.origin).toEqual({kind:'validated_text',raw:'70.1250'});

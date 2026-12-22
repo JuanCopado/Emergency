@@ -4,6 +4,7 @@ import { pediatricCatalog } from '../pediatrics/catalog';
 import { ACUTE_DRUG_ALIASES, ADULT_DRUG_ALIASES, PEDIATRIC_ALIASES } from './fastAliases';
 import { matchAcuteRegimens, type AcuteRegimenRef } from './fastAcute';
 import { matchPediatricDrugs } from './fastInline';
+import { offeredFastWeight } from '../test/writtenWeight';
 import { resolveFast } from './fastResolver';
 
 const drugOf = (q: string) => resolveFast(q).drug?.id ?? null;
@@ -33,7 +34,7 @@ describe('FAST alias map', () => {
 
   it('reads a Chinese weight and still ignores a dose written in the text', () => {
     const r = resolveFast('70公斤 去甲肾上腺素输注 5 mcg/kg/min');
-    expect(r.weightKg).toBe(70);
+    expect(offeredFastWeight(r)).toBe(70);
     expect(r.doseMentioned).toBe(true);
     expect(r.drug?.id).toBe('norepinephrine');
   });
@@ -70,7 +71,7 @@ describe('FAST written dose candidate', () => {
 
 describe('FAST age in months', () => {
   it('reads an age written in months without deriving it from years', () => {
-    expect(resolveFast('amoxicilina 18 meses 11 kg')).toMatchObject({ ageMonths: 18, ageYears: null, weightKg: 11 });
+    expect(resolveFast('amoxicilina 18 meses 11 kg')).toMatchObject({ ageMonths: 18, ageYears: null, weightKg: null, weightOptions: ['11'] });
     expect(resolveFast('amoxicillin 18 months').ageMonths).toBe(18);
     expect(resolveFast('布洛芬 6个月').ageMonths).toBe(6);
     expect(resolveFast('amoxicilina 3 años').ageMonths).toBeNull();
@@ -92,7 +93,7 @@ describe('dictated unit words', () => {
   ];
   it.each(cases)('reads %s', (text, weight, unit) => {
     const result = resolveFast(text);
-    expect(result.weightKg).toBe(weight);
+    expect(offeredFastWeight(result)).toBe(weight);
     expect(result.dose?.unit ?? null).toBe(unit);
   });
   it('does not turn an unspoken or different unit into a dose', () => {
@@ -123,7 +124,7 @@ describe('new synthetic emergency cases, text and dictation', () => {
     ['72 y/o, 80 kg, dobutamine 5 mcg/kg/min', 'dobutamine', 80, 72, 'mcg/kg/min'],
   ])('reads %s', (text, drug, weight, age, unit) => {
     const result = resolveFast(text);
-    expect([result.drug?.id, result.weightKg, result.ageYears, result.dose?.unit]).toEqual([drug, weight, age, unit]);
+    expect([result.drug?.id, offeredFastWeight(result), result.ageYears, result.dose?.unit]).toEqual([drug, weight, age, unit]);
   });
   it('reads a toddler age in months with a hyphenated English phrase', () => {
     expect(resolveFast('18-month-old, 11 kg, anaphylaxis').ageMonths).toBe(18);
@@ -133,6 +134,6 @@ describe('new synthetic emergency cases, text and dictation', () => {
     expect(resolveFast('adulto 70 kg o 80 kg noradrenalina').ambiguities).toContain('weight');
     expect(resolveFast('no alérgico a penicilina, 70 años').allergyMentions).toEqual([]);
     expect(resolveFast('sin alergias conocidas, 70 años').allergyMentions).toEqual([]);
-    expect(resolveFast('setenta kilos noradrenalina').weightKg).toBeNull();
+    expect(resolveFast('setenta kilos noradrenalina').weightOptions).toEqual([]);
   });
 });

@@ -1,4 +1,5 @@
 // HC-PLAN-01 / HC-PT-01 on the legacy plan adapter (order CIERRE EJECUTIVO P1, 06/12/2026). Synthetic data only.
+import {confirmEpisodeWeight,offeredWeight} from '../test/writtenWeight';
 import {describe, expect, it} from 'vitest';
 import {contextForPlan, episodeActionBlocks, episodePlanFacts} from './episodePlanFacts';
 import {emptyState, makeDoc, upsertDoc} from '../clinical-note/integration/engine';
@@ -48,10 +49,46 @@ describe('HC-PLAN-01 · the corrected weight never feeds a calculation before re
     expect(changed.conflicts).toContain('weight');
   });
 
-  it('negative: a single uncontested weight still works', () => {
-    const facts=episodePlanFacts({...blank,workspaceText:'Mulher 64 anos. Peso 78 kg.'});
-    expect(facts.values.weight).toBe('78');
+  it.each([
+    ['Peso previo, TA 118/76, 69 kg','Peso previo'],['Madre\nPeso: 63 kg','Madre'],['La madre pesa 64 kg. Desfibrilador, peso 6 kg','Desfibrilador'],
+    ['Peso 78 kg en 2019','en 2019'],['Sobrino, peso 41 kg','Sobrino'],['Peso 41 kg del sobrino','del sobrino'],
+  ])('«%s» is never used by itself and the clinician sees what is written around it', (workspaceText,around) => {
+    for(const form of ['NFC','NFD'] as const){
+      const facts=episodePlanFacts({...blank,workspaceText:workspaceText.normalize(form)});
+      expect(facts.values.weight).toBeUndefined();
+      expect(contextForPlan({weight:'',caseText:''},facts).weight).toBe('');
+      if(facts.reconciliation.weight)expect(facts.weightContext).toContain(around);
+    }
+  });
+
+  it('a confirmation belongs to its sentence, episode and revision; a weight typed in the plan is kept meanwhile', () => {
+    const source={...blank,workspaceText:'Peso 72 kg.'};
+    const offered=episodePlanFacts(source).reconciliation.weight!;
+    const receipt={field:'weight' as const,value:'72',fingerprint:offered.fingerprint,numericSourceFingerprint:offered.numericSourceFingerprint!,episodeId:source.episodeId,sourceRevision:source.sourceRevision};
+    const read=(patch:object)=>episodePlanFacts({...source,reconciliationReceipts:[receipt],...patch}).values.weight;
+    expect(read({})).toBe('72');
+    expect(read({sourceRevision:source.sourceRevision+1})).toBeUndefined();
+    expect(read({episodeId:'another'})).toBeUndefined();
+    expect(read({workspaceText:'Peso 72 kg (madre de la paciente).'})).toBeUndefined();
+    expect(read({reconciliationReceipts:[{...receipt,value:'73'}]})).toBeUndefined();
+    expect(read({reconciliationReceipts:[{...receipt,numericSourceFingerprint:undefined}]})).toBeUndefined();
+    expect(contextForPlan({weight:'70',caseText:''},episodePlanFacts(source)).weight).toBe('70');
+    expect(episodePlanFacts({...source,therapyWeight:'72'}).values.weight).toBe('72');
+    expect(episodePlanFacts({...source,therapyWeight:'70'})).toMatchObject({conflicts:['weight'],needsReview:['weight']});
+  });
+
+  it('reads the same in both Unicode forms', () => {
+    for(const form of ['NFC','NFD'] as const)expect(offeredWeight(episodePlanFacts({...blank,workspaceText:'Bajó 3 kg, peso actual 70 kg'.normalize(form)}).reconciliation.weight!)).toBe(70);
+  });
+
+  it('a single uncontested weight is offered, holds nothing else and is used once confirmed', () => {
+    const source={...blank,workspaceText:'Mulher 64 anos. Peso 78 kg.'};
+    const facts=episodePlanFacts(source);
+    expect(offeredWeight(facts.reconciliation.weight!)).toBe(78);
+    expect(facts.values.weight).toBeUndefined();
     expect(facts.needsReview).toEqual([]);
+    expect(facts.conflicts).toEqual([]);
+    expect(confirmEpisodeWeight(source).values.weight).toBe('78');
   });
 
   it('a corrected creatinine clearance is withheld as well (ClCr, not indexed eGFR)', () => {

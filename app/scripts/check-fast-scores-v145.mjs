@@ -105,10 +105,13 @@ await withClinicalApp(async ({ page, base, browser }) => {
     report.journeys.push({ id: `anion-gap-${language}`, value: expected });
   }
 
-  // Renal function: the missing sex is the only question, then both equations answer from the same inputs.
+  // Renal function: the written weight is confirmed, the missing sex is the only question, then both equations answer.
   await openFast(page, base, 'es', 'función renal: 70 años, 80 kg, creatinina 1.2 mg/dL');
   const cg = page.getByTestId('fast-score-answer-cockcroft-gault');
+  assert.match(await cg.getByTestId('fast-score-missing').innerText(), /Peso/, 'a written weight is asked for until it is confirmed');
+  await page.getByTestId('fast-weight-confirm-80').check();
   assert.match(await cg.getByTestId('fast-score-missing').innerText(), /Sexo/);
+  assert.doesNotMatch(await cg.getByTestId('fast-score-missing').innerText(), /Peso/);
   assert.equal(await cg.getByTestId('fast-formula-value').count(), 0, 'no result before the sex is chosen');
   await cg.getByTestId('fast-score-field-sex').selectOption('"male"');
   const cgShown = await cg.getByTestId('fast-formula-value').innerText();
@@ -176,6 +179,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   const bmiExpected = await engineFormula(page, 'bmi', { weight_kg: 80, height_m: 1.75 });
   for (const [language, text] of BMI) {
     await openFast(page, base, language, text);
+    await page.getByTestId('fast-weight-confirm-80').check();
     const shown = await page.getByTestId('fast-score-answer-bmi').getByTestId('fast-formula-value').innerText();
     const digits = String(Math.round(bmiExpected * 100) / 100);
     assert.ok(shown.includes(digits.slice(0, 4)) && /kg\/m2/.test(shown), `${language}: BMI ${bmiExpected} with unit, got ${shown}`);
@@ -222,6 +226,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
 
   // Transfer: an explicit action carries the result to the note (memory only), where it is listed and can be removed.
   await openFast(page, base, 'es', 'función renal: varón, 70 años, 80 kg, creatinina 1.2 mg/dL');
+  await page.getByTestId('fast-weight-confirm-80').check();
   const renal = page.getByTestId('fast-score-answer-cockcroft-gault');
   await renal.getByTestId('fast-formula-value').waitFor();
   await renal.getByTestId('fast-score-carry').click();

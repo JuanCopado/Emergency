@@ -34,7 +34,7 @@ const formulaCatalog = {
   revision: 'rev-formulas', clinical_status: 'CLINICALLY_PENDING',
   scores: [
     { id: 'anion-gap', name: 'Anion Gap', measures: 'm', use: 'u', source_url: 'https://example.invalid/', fields: [fnum('Na', 'mmol/L'), fnum('Cl', 'mmol/L'), fnum('HCO3', 'mmol/L')] },
-    { id: 'cockcroft-gault', name: 'Cockcroft-Gault CrCl', measures: 'm', use: 'u', source_url: 'https://example.invalid/', fields: [fnum('Scr', 'mg/dL'), fnum('age', 'years'), fnum('weight_kg', 'kg'),
+    { id: 'cockcroft-gault', name: 'Cockcroft-Gault CrCl', measures: 'm', use: 'u', source_url: 'https://example.invalid/', fields: [fnum('Scr', 'mg/dL'), fnum('age', 'years'), { ...fnum('weight_kg', 'kg'), minimum: 1, maximum: 180 },
       { key: 'sex', label: 'sex', type: 'choice', optional: false, options: [{ value: 'female', label: 'female' }, { value: 'male', label: 'male' }] }] },
     { id: 'bmi', name: 'Body Mass Index', measures: 'm', use: 'u', source_url: 'https://example.invalid/', fields: [fnum('weight_kg', 'kg'), fnum('height_m', 'm')] },
     { id: 'cao2', name: 'Arterial Oxygen Content', measures: 'm', use: 'u', source_url: 'https://example.invalid/', fields: [fnum('Hb', 'g/dL'), fnum('SaO2', '%'), fnum('PaO2', 'mmHg'),
@@ -119,11 +119,51 @@ describe('FAST direct formula answers', () => {
     const user = userEvent.setup();
     await open('es', 'Cockcroft: 70 años, 80 kg, creatinina 1.2 mg/dL');
     const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
+    expect((await within(answer).findByTestId('fast-score-missing')).textContent).toMatch(/^Falta: .*Sexo/);
+    expect((within(answer).getByTestId('fast-score-field-weight_kg') as HTMLInputElement).value).toBe('');
+    await user.click(screen.getByTestId('fast-weight-confirm-80'));
     expect((await within(answer).findByTestId('fast-score-missing')).textContent).toBe('Falta: Sexo');
+    expect((within(answer).getByTestId('fast-score-field-weight_kg') as HTMLInputElement).value).toBe('80');
     expect(posted).toHaveLength(0);
     await user.selectOptions(within(answer).getByTestId('fast-score-field-sex'), '"male"');
     await within(answer).findByTestId('fast-formula-value');
     expect(posted[0]).toEqual({ Scr: 1.2, age: 70, weight_kg: 80, sex: 'male' });
+  });
+
+  it('gives no Cockcroft-Gault result outside 1–180 kg, read or typed, and says why', async () => {
+    posted.length = 0; stubFetch();
+    const user = userEvent.setup();
+    await open('es', 'Cockcroft: varón de 56 años, 187 kg, creatinina 1.2 mg/dL');
+    const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
+    const field = await within(answer).findByTestId('fast-score-field-weight_kg') as HTMLInputElement;
+    expect(field.value).toBe('');
+    expect(within(answer).getByTestId('fast-score-ambiguity-out_of_range')).toBeTruthy();
+    expect(screen.queryByTestId('fast-weight')).toBeNull();
+    expect(posted).toHaveLength(0);
+    for (const outside of ['187', '180.0000000000000001', '0.99999999999999999']) {
+      await user.clear(field);
+      await user.type(field, outside);
+      expect((await within(answer).findByTestId('fast-score-weight-range')).textContent).toBe('El peso admitido es de 1 a 180 kg. Fuera de ese intervalo la aplicación no da el resultado: calcúlalo aparte.');
+      expect(within(answer).queryByTestId('fast-formula-value')).toBeNull();
+    }
+    expect(posted).toHaveLength(0);
+    await user.clear(field);
+    await user.type(field, '180');
+    await within(answer).findByTestId('fast-formula-value');
+    expect(within(answer).queryByTestId('fast-score-weight-range')).toBeNull();
+    expect(posted.at(-1)).toEqual({ Scr: 1.2, age: 56, weight_kg: 180, sex: 'male' });
+  });
+
+  it('unticking the weight withdraws it and its result', async () => {
+    posted.length = 0; stubFetch();
+    const user = userEvent.setup();
+    await open('es', 'Cockcroft: varón de 56 años, 80 kg, creatinina 1.2 mg/dL');
+    const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
+    await user.click(screen.getByTestId('fast-weight-confirm-80'));
+    await within(answer).findByTestId('fast-formula-value');
+    await user.click(screen.getByTestId('fast-weight-confirm-80'));
+    expect((within(answer).getByTestId('fast-score-field-weight_kg') as HTMLInputElement).value).toBe('');
+    expect(within(answer).queryByTestId('fast-formula-value')).toBeNull();
   });
 
   it('holds back a creatinine written in umol/L', async () => {
@@ -147,6 +187,9 @@ describe('FAST bedside formulas, blood gas and the carried result', () => {
       posted.length = 0; stubFetch();
       await open(language, text);
       const answer = await screen.findByTestId('fast-score-answer-bmi');
+      await within(answer).findByTestId('fast-score-missing');
+      expect(posted).toHaveLength(0);
+      await userEvent.setup().click(screen.getByTestId('fast-weight-confirm-80'));
       const value = await within(answer).findByTestId('fast-formula-value');
       expect(value.textContent).toMatch(/26.*kg\/m2/);
       expect(posted[0]).toEqual({ weight_kg: 80, height_m: 1.75 });

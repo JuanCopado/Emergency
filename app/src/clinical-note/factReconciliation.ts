@@ -14,6 +14,8 @@ import { weightChangeAt } from '../lib/weightChange';
  *    clinician receipt bound to the exact fingerprint of the observations of that field.
  *  - Two different values without a correction are CONFLICTED: no calculation until the clinician reconciles one of them.
  *  - Any later change of the observations of a field changes its fingerprint: earlier receipts stop applying.
+ *  - A weight read from free text is only offered: no wording proves whose weight it is or that it is current. It becomes
+ *    usable when the clinician types it in the form or confirms it with a receipt. Everything else keeps its rules.
  *  - Corrections touching allergies, anticoagulation or other critical data are flagged for review in the same way.
  * It does not decide doses, does not modify clinical rules and does not promote any clinical state.
  */
@@ -34,6 +36,8 @@ export type ReconSource = {
   before?: string;
   /** Structured value typed by the clinician in a form field (already in the field unit). */
   field?: ReconField;
+  /** Read only this field from the fragment. */
+  only?: ReconField;
 };
 export type ReconRole = 'stated' | 'correction_new' | 'correction_old' | 'correction_mention';
 export type ReconObservation = {
@@ -45,6 +49,8 @@ export type ReconObservation = {
   numericDetached?: true;
   /** The figure may be a change of weight or the weight itself: used only after an explicit choice. */
   weightUnclear?: true;
+  /** Typed by the clinician in the form field, not read from a text. */
+  entered?: true;
   originalValue?:string;
   numericResolution?:NumericChoices;
   quantities?:ClinicalDecimal[];
@@ -62,6 +68,8 @@ export type ReconFieldState = {
   written: Record<string, string>;
   superseded: ReconObservation[]; observations: ReconObservation[];
   calcAllowed: boolean; needsReview: boolean; fingerprint: string;
+  /** A single weight read from the text and not confirmed yet: `candidate` is shown, nothing is calculated with it. */
+  unconfirmed?: true;
   numericSourceFingerprint?:string;numericChoices?:NumericChoices;numericLanguage?:string;
 };
 /** Clinician receipt: valid only for the exact fingerprint and value it names. */
@@ -139,7 +147,9 @@ const MENTIONS: [ReconField, RegExp][] = [
 ];
 
 /** Observations of critical fields written in one fragment, with their role (stated value, corrected value, replaced value). */
-export function observationsOf(source: ReconSource): ReconObservation[] {
+export function observationsOf(written: ReconSource): ReconObservation[] {
+  // «bajó» may arrive as two characters: every position below is counted on the composed text.
+  const source: ReconSource = { ...written, text: written.text.normalize('NFC'), ...(written.before === undefined ? {} : { before: written.before.normalize('NFC') }) };
   // The engine may split a number from its own unit at a newline. Rejoin that written span, never invent a digit.
   if (!source.field && /^\s*(?:kg|anos|years?)\b/i.test(source.text) && source.before) {
     const head = /[^\n;!?]*\d[ \t]*[\r\n]\s*$/.exec(source.before);
@@ -160,7 +170,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       (numericText(supplied)===source.text||supplied.origin.kind!=='decimal_control'&&supplied.origin.raw===source.text);
     const candidate=validSupplied?supplied:!supplied&&(source.field==='weight'||source.field==='age')&&source.text===value?unambiguousQuantity(value,unit):null;
     const quantity=candidate&&clinicalNumber(candidate,{unit,...(source.field==='weight'?{minimum:'1',maximum:'180'}:{minimum:'0',maximum:'120'})})!==null?candidate:null;
-    return value ? [{ ...base, field: source.field, value:quantity?numericText(quantity):source.field === 'weight' || source.field === 'age' ? num(value) : value, unit: null, offset, role: 'stated', written: value,
+    return value ? [{ ...base, field: source.field, value:quantity?numericText(quantity):source.field === 'weight' || source.field === 'age' ? num(value) : value, unit: null, offset, role: 'stated', written: value, entered: true as const,
       ...(quantity?{quantities:[quantity]}:{}),
       ...((source.field==='weight'||source.field==='age')&&!quantity?{numericInvalid:true as const}:{}) }] : [];
   }
@@ -172,6 +182,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
   const correction = CORRECTION.test(folded);
   const out: ReconObservation[] = [];
   for (const pattern of PATTERNS) {
+    if (source.only && pattern.field !== source.only) continue;
     const closed = closedText(folded, pattern.field);
     const lead = source.before ?? '';
     const whole = lead ? closedText(fold(lead) + folded, pattern.field) : closed;
@@ -218,7 +229,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       if (groupHistorical) continue;
       // «Ha perdido 5 kg» says nothing about the weight; «ha bajado de 77 a 72 kg» may, so it needs an explicit choice.
       const change = pattern.field === 'weight' && first && last
-        ? weightChangeAt((source.before ?? '').normalize('NFC') + source.text.normalize('NFC'), lead.length + (first.index ?? 0), lead.length + (found.index ?? 0) + found[0].length) : null;
+        ? weightChangeAt(lead + source.text, lead.length + (first.index ?? 0), lead.length + (found.index ?? 0) + found[0].length) : null;
       if (change === 'change') continue;
       for (const match of chain) {
       const at = match.index ?? 0;
@@ -260,7 +271,7 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       }
     }
   }
-  if (correction) {
+  if (correction && !source.only) {
     for (const [field, re] of MENTIONS) {
       const sentence = sentences.find(([a, b]) => CORRECTION.test(folded.slice(a, b)) && re.test(folded.slice(a, b)));
       if (sentence) { const text = source.text.slice(...sentence).trim(); out.push({ ...base, field, value: text, unit: null, offset: offset + sentence[0], role: 'correction_mention', written: text }); }
@@ -317,6 +328,12 @@ function stateOf(field: ReconField, observations: ReconObservation[], receipts: 
     return { ...empty, status: chosen ? 'reconciled' : 'conflicted', value: chosen, candidate: chosen, options, calcAllowed: Boolean(chosen), needsReview: !chosen };
   }
   if(resolved){const chosen=receipt&&receipt.value===options[0]?receipt.value:null;return {...empty,status:chosen?'reconciled':'correction_pending_review',value:chosen,candidate:options[0]??null,options,calcAllowed:Boolean(chosen),needsReview:!chosen};}
+  if (field === 'weight' && !observations.some(entry => entry.entered)) {
+    // The receipt names the exact fragment as well: the same figure in another sentence is another statement.
+    const confirmed = receipt?.value === options[0] && receipt?.numericSourceFingerprint === numericSourceFingerprint;
+    return confirmed ? { ...empty, status: 'reconciled', value: options[0]!, candidate: options[0]!, options, calcAllowed: true, needsReview: false }
+      : { ...empty, status: 'single', value: null, candidate: options[0]!, options, calcAllowed: false, needsReview: false, unconfirmed: true };
+  }
   return { ...empty, status: 'single', value: options[0] ?? null, candidate: options[0] ?? null, options, calcAllowed: true, needsReview: false };
 }
 
