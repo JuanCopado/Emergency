@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 52,
+  "reachable_by_fast": 51,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -697,16 +697,10 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [
-     "heart",
-     "nihss"
-    ],
+    "scales": [],
     "formulas": []
    },
-   "reachable_by_fast": [
-    "heart",
-    "nihss"
-   ],
+   "reachable_by_fast": [],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1860,17 +1854,10 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [
-     "heart"
-    ],
-    "formulas": [
-     "map"
-    ]
+    "scales": [],
+    "formulas": []
    },
-   "reachable_by_fast": [
-    "heart",
-    "map"
-   ],
+   "reachable_by_fast": [],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -2258,10 +2245,17 @@
     "tx-acute-pancreatitis-and-cholangitis-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "bisap",
+     "sirs"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
