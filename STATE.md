@@ -5,7 +5,7 @@ Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-inter
 
 ## IMP-12 · canon por lotes
 - **En el tronco:** 2A, 2B, 2C, 2D, 2E (#296), 2F (#290, #297), 2H (#291), 2K (#294), 2L oxigenoterapia (#295), 2N (#292), 2O compresión medular y cola de caballo (#298 y segunda tanda), 2P fallo hepático, abstinencia alcohólica y alteración de conciencia, primera tanda (#303).
-- **2I vasoactivos y antihipertensivos IV, 2J arritmias, parada y dispositivos:** canon en borrador sobre el tronco `22645928`; pendiente de auditoría independiente en imagen (ChatGPT fue lector de 2I: no puede auditarlo).
+- **2I vasoactivos y antihipertensivos IV, 2J arritmias, parada y dispositivos:** canon en borrador sobre el tronco `4dddd704`; pendiente de auditoría independiente en imagen (ChatGPT fue lector de 2I: no puede auditarlo).
 - **2P, segunda tanda:** filas de un solo lector, sin incorporar.
 - **2G síndrome aórtico agudo y aneurisma aórtico abdominal:** canon incorporado con esta entrega, tras auditoría y relectura del delta. **2Q sodio, calcio y magnesio, 2R ácido-base:** primera tanda incorporada con esta entrega, tras auditoría y segunda lectura; las filas restantes (2Q v4/v5, 2R v3) ya tienen dos lectores. **2M:** canon de la primera tanda escrito, pendiente de auditoría. **DAS 2025:** por conciliar. **2S–2W:** dictamen de fuentes hecho y alcance aprobado (#209/7958962952); faltan PDF. **3A–4F:** sin empezar.
 
@@ -17,7 +17,9 @@ Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-inter
 - Avisos medios y bajos de dependencias (`semver`, `terser`, `minimatch`): sin actualizar.
 
 ## Abierto
-- Antes del 19/01/2027: revisar la evidencia de los siete módulos prorrogados o bajarlos a amarillo.
+- `pancreatitis`: PA-01 a PA-10 aceptadas por el propietario y registro renovado (22/12/2026; próxima revisión 22/03/2027). Falta la redacción en los demás idiomas y una versión nueva del perfil terapéutico v3.
+- Ventanas de revisión: 120 días en cinco marcos o referencias estables; las demás no cambian (`clinical/qa/REVIEW_WINDOW_POLICY_20261222.json`).
+- Antes del 19/01/2027: revisar la evidencia de `blood-gas-image`, `ct-mri-screenshot`, `ecg-image` y `ophthalmology-image`, prorrogados, o bajarlos a amarillo.
 - Vía de ceftriaxona en endocarditis (ESC 2023, IV frente a IV/IM): decisión del propietario.
 - R5-1, R5-2 y G05 siguen abiertos según el histórico; estado no recomprobado en este corte.
 

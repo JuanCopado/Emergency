@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import sys
 import tempfile
 import unittest
@@ -43,8 +44,8 @@ class ValidationHardeningTests(unittest.TestCase):
         )
 
     def test_owner_extension_keeps_green_only_inside_its_recorded_window(self):
-        extended = ('blood-gas-image', 'ct-mri-screenshot', 'ecg-image', 'ecg-pocus-integration',
-                    'ophthalmology-image', 'pocus-image', 'final-human-review-gate')
+        # The other three extended modules follow the 120-day stable reference window since 2026-12-22.
+        extended = ('blood-gas-image', 'ct-mri-screenshot', 'ecg-image', 'ophthalmology-image')
 
         def stale(day):
             result = AUDIT.audit(CLINICAL_ROOT, today=day)
@@ -60,6 +61,36 @@ class ValidationHardeningTests(unittest.TestCase):
         errors, warnings = stale(date(2027, 1, 20))
         self.assertTrue(set(extended) <= errors)
         self.assertEqual(warnings, set())
+
+    def test_stable_reference_window_is_120_days_and_only_for_the_listed_modules(self):
+        policy = json.loads((CLINICAL_ROOT / "references/evidence-registry.json").read_text(encoding="utf-8"))["review_policy"]
+        self.assertEqual((policy["high_risk_days"], policy["standard_days"], policy["low_change_days"],
+                          policy["stable_reference_days"]), (30, 90, 180, 120))
+        stable = {"ecg-pocus-integration", "final-human-review-gate", "other-clinical-image", "pocus", "pocus-image"}
+        self.assertEqual(set(policy["stable_reference_modules"]), stable)
+        self.assertFalse(stable & AUDIT.HIGH_RISK)
+        self.assertEqual(AUDIT._review_days("high", policy, "pocus"), 120)
+        self.assertEqual(AUDIT._review_days("high", policy, "ecg-image"), 30)
+        self.assertEqual(AUDIT._review_days("standard", policy, "pancreatitis"), 90)
+        self.assertEqual(AUDIT._review_days("high", {"stable_reference_modules": ["pocus"]}, "pocus"), 30)
+        self.assertEqual(AUDIT._unknown_stable_references(policy, dict.fromkeys(stable)), [])
+        self.assertEqual(AUDIT._unknown_stable_references({"stable_reference_modules": ["no-such-module"]}, {}),
+                         ["stable reference list has unknown modules: ['no-such-module']"])
+
+        def expired(day):
+            return {i.split(":")[0] for i in AUDIT.audit(CLINICAL_ROOT, today=day)["errors"]
+                    if "green cannot remain current past its review window" in i}
+
+        since_november = stable - {"pocus"}
+        self.assertFalse(expired(date(2027, 3, 20)) & since_november)
+        self.assertTrue(since_november <= expired(date(2027, 3, 21)))
+
+    def test_stable_references_state_no_dose(self):
+        fields = load_script("module_field_evidence")
+        for module_id in json.loads((CLINICAL_ROOT / "references/evidence-registry.json").read_text(
+                encoding="utf-8"))["review_policy"]["stable_reference_modules"]:
+            text = fields.load_module.load(CLINICAL_ROOT, module_id)
+            self.assertIsNone(fields.DOSE.search(text), module_id)
 
     def test_owner_extension_is_rejected_unless_explicit_bounded_and_not_a_review(self):
         checked, until = date(2026, 11, 20), date(2027, 1, 19)
