@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 89,
-  "dose_statements": 841,
+  "dose_statements": 854,
   "cited": 186,
-  "pending_fields": 655,
+  "pending_fields": 668,
   "by_support": {
    "all_cited_in_bullet": 6,
    "module_primary_source_only": 83,
@@ -1318,8 +1318,8 @@
    "module_id": "acute-spinal-cord-compression",
    "registry_primary_source": "NICE NG234 spinal metastases/MSCC plus 2024 acute traumatic spinal cord injury hemodynamic guideline",
    "registry_status": "green",
-   "bullets": 29,
-   "dose_statements": 14,
+   "bullets": 94,
+   "dose_statements": 26,
    "cited": 0,
    "pending_evidence_fields": [
     "Distinguish the likely mechanism because immediate treatment differs: trauma/instability, malignant spinal cord compression, epidural abscess, epidural hematoma, acute disc/degenerative compression or vascular disease. O",
@@ -1335,7 +1335,19 @@
     "**2O-SC14 · Traumatic SCI MAP duration, 2024:** AO Spine/Praxis hemodynamic guideline (2024), duration discussion and recommendation, printed pp.204S–205S / PDF pp.18–19, also printed p.209S / PDF p.23: suggests MAP augm",
     "**2O-SC15 · AO Spine 2026 MAP summary:** AO Spine Knowledge Forum SCI, Adjunctive Medical Therapies review (2026; June correction identifies article type as Review), printed pp.1700–1701 / PDF pp.1–2 and Table 1, printed",
     "Other guideline position (not selected over 2O-SC13 to 2O-SC15, nor those over this line): **2O-SC18 · WHO intraoperative context:** WHO, Minimum technical standards and recommendations for spinal cord injury management ",
-    "Other guideline position (not selected over the preceding line): **2O-SC19 · WHO nonoperative documentary note; not executable:** WHO, Minimum technical standards and recommendations for spinal cord injury management in "
+    "Other guideline position (not selected over the preceding line): **2O-SC19 · WHO nonoperative documentary note; not executable:** WHO, Minimum technical standards and recommendations for spinal cord injury management in ",
+    "**2O-SC28 · Local urgent MSCC MRI provision:** NICE NG234 (2023), recommendation 1.1.19 [2023], printed p.13 / PDF p.13 (no individual GRADE strength/quality): MSCC services should ensure local access to urgent MRI withi",
+    "**2O-SC36 · Cancer with metastatic-pattern pain referral:** NICE NG234 (2023), recommendation 1.3.3 and Box 1 [2023], printed pp.19–20 / PDF pp.19–20 (no individual GRADE strength/quality): seek advice through the MSCC c",
+    "**2O-SC39 · Early stability advice during immobilization:** NICE NG234 (2023), recommendation 1.4.4 [2023], printed p.21 / PDF p.21 (no individual GRADE strength/quality): seek early advice within 24 hours from an expert",
+    "**2O-SC41 · Urgent MSCC radiotherapy service:** NICE NG234 (2023), recommendation 1.1.21 [2023], printed p.13 / PDF p.13 (no individual GRADE strength/quality): MSCC services should ensure radiotherapy and simulator faci",
+    "**2O-SC57 · Urinary catheter for SCI surgery:** WHO, Minimum technical standards and recommendations for spinal cord injury management in emergencies (printed edition 2024; local filename labeled 2025), section 5.8.3 Ana",
+    "**2O-SC59 · Mobilization of stable nonoperative fractures:** WHO, Minimum technical standards and recommendations for spinal cord injury management in emergencies (printed edition 2024; local filename labeled 2025), sect",
+    "**2O-SC61 · Closed reduction expertise and window:** WHO, Minimum technical standards and recommendations for spinal cord injury management in emergencies (printed edition 2024; local filename labeled 2025), section 5.8.",
+    "**2O-SC62 · Pressure-area surveillance and repositioning:** WHO, Minimum technical standards and recommendations for spinal cord injury management in emergencies (printed edition 2024; local filename labeled 2025), secti",
+    "**2O-SC64 · Later clean intermittent self-catheterization:** WHO, Minimum technical standards and recommendations for spinal cord injury management in emergencies (printed edition 2024; local filename labeled 2025), sect",
+    "**2O-SC68 · Continuous MSCC coordination:** NICE NG234 (2023), recommendation 1.1.7 [2023], printed p.9 / PDF p.9 (no individual GRADE strength/quality): MSCC services should ensure the coordinator role is covered at all",
+    "**2O-SC72 · Urgent radiotherapy for MSCC:** NICE NG234 (2023), recommendation 1.10.4 [2023], printed pp.32–33 / PDF pp.32–33 (no individual GRADE strength/quality): offer URGENT radiotherapy (to be given as soon as possi",
+    "**2O-SC82 · Suxamethonium and laryngoscopy hazards:** WHO, Minimum technical standards and recommendations for spinal cord injury management in emergencies (printed edition 2024; local filename labeled 2025), section 5.8"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1343,8 +1355,8 @@
    "module_id": "cauda-equina-conus-emergency",
    "registry_primary_source": "UK National Suspected Cauda Equina Syndrome Pathway",
    "registry_status": "green",
-   "bullets": 16,
-   "dose_statements": 6,
+   "bullets": 30,
+   "dose_statements": 7,
    "cited": 0,
    "pending_evidence_fields": [
     "Document lower-limb power/reflexes/sensation, perineal sensation and sacral function as clinically appropriate. Measure and record pre-void and post-void residual (PVR) when this does not delay MRI; catheterize retention",
@@ -1352,7 +1364,8 @@
     "**2O-CE01 · Emergency suspicion/referral:** GIRFT/NHS England, National Suspected CES Pathway (March 2026), diagram and Symptoms, printed pp.5–8 / PDF pp.5–8 (United Kingdom national pathway, not an international standar",
     "**2O-CE02 · Bladder assessment is adjunctive:** GIRFT/NHS England CES Pathway (March 2026), Bladder scan, printed p.9 / PDF p.9 (United Kingdom national pathway, not an international standard; consensus, no individual GR",
     "**2O-CE03 · MRI clock:** GIRFT/NHS England CES Pathway (March 2026), Imaging, printed p.9 / PDF p.9 (United Kingdom national pathway, not an international standard; consensus, no individual GRADE strength/quality): emerg",
-    "**2O-CE06 · Surgical clocks:** GIRFT/NHS England CES Pathway (March 2026), Surgical timing, printed p.12 / PDF p.12 (United Kingdom national pathway, not an international standard; consensus, no individual GRADE strength"
+    "**2O-CE06 · Surgical clocks:** GIRFT/NHS England CES Pathway (March 2026), Surgical timing, printed p.12 / PDF p.12 (United Kingdom national pathway, not an international standard; consensus, no individual GRADE strength",
+    "**2O-CE20 · Postoperative trial without catheter:** GIRFT/NHS England, National Suspected CES Pathway (March 2026), printed pp.13–14 / PDF pp.13–14 (United Kingdom national pathway, not an international standard; consens"
    ],
    "field_support": "module_primary_source_only"
   },
