@@ -1,4 +1,4 @@
-"""Claude Code revision of the pancreatitis profile (2026-12-22): review-only, derived from the Gemini v3 file, which stays byte for byte."""
+"""Claude Code revisions of the pancreatitis profile (2026-12-22, v4 and v5): review-only, derived from the Gemini v3 file, which stays byte for byte."""
 import hashlib
 import json
 import sys
@@ -12,7 +12,7 @@ import closure_review as closure  # noqa: E402
 PID = "tx-acute-pancreatitis-and-cholangitis-adult"
 ALERT = "ALR-PANCREATITIS-HYPERCALCEMIA-NO-LACTATED-RINGER"
 MANIFEST = json.loads((ROOT / "references/claude-profile-revisions-20261222.json").read_text(encoding="utf-8"))
-REVISION = MANIFEST["revisions"][0]
+PREVIOUS, REVISION = MANIFEST["revisions"]
 DIRECTORY = ROOT / "references" / REVISION["dir"]
 ROW = next(r for r in closure.p1_batches_report(batches=(5,))["profiles"] if r["profile_id"] == PID)
 
@@ -32,14 +32,14 @@ def _strata(profile):
     return {s["stratum_id"]: s for s in profile["treatment_and_pharmacological_preparation"]["regimen_strata_mutually_exclusive"]}
 
 
-class PancreatitisProfileV4(unittest.TestCase):
+class PancreatitisProfile(unittest.TestCase):
     def test_revision_is_hash_pinned_review_only_and_keeps_its_base(self):
         self.assertIs(MANIFEST["runtime_allowed"], False)
         self.assertIn("NOT Gemini deliveries", MANIFEST["provenance"])
         self.assertEqual(ROW["file"], REVISION["file"])
         self.assertEqual(ROW["structural_problems"], [])
         self.assertEqual(ROW["material_blockers"], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"])
-        for name, digest in ((REVISION["file"], REVISION["sha256"]), (REVISION["base_file"], REVISION["base_sha256"])):
+        for name, digest in ((REVISION["file"], REVISION["sha256"]), (PREVIOUS["file"], PREVIOUS["sha256"]), (REVISION["base_file"], REVISION["base_sha256"])):
             self.assertEqual(hashlib.sha256((DIRECTORY / name).read_bytes()).hexdigest(), digest, name)
         note = CURRENT["claude_code_revision"]
         self.assertIn("NOT a Gemini delivery", note["authored_by"])
@@ -79,6 +79,23 @@ class PancreatitisProfileV4(unittest.TestCase):
         for needle in ("**pancreatitis biliar con colangitis**, CPRE en **`<= 24 h`**", "**lo antes posible**", "**temprano**", "**Grado I**, la mayoría no lo precisa"):
             self.assertIn(needle, drainage)
         self.assertIn("ACCEPTED", REVISION["owner_clinical_acceptance"])
+
+    def test_v5_changes_only_the_cholangitis_reassessment_window(self):
+        self.assertEqual((PREVIOUS["superseded_by_file"], REVISION["supersedes_file"], REVISION["supersedes_sha256"]),
+                         (REVISION["file"], PREVIOUS["file"], PREVIOUS["sha256"]))
+        old, new = (json.loads(json.dumps(p)) for p in (_load(PREVIOUS["file"]), CURRENT))
+        for profile in (old, new):
+            for key in ("profile_version", "claude_code_revision"):
+                profile.pop(key)
+        lines = [p["monitoring_reassessment_and_disposition"]["reassessment"] for p in (old, new)]
+        before, after = "en colangitis sin respuesta en 12–24 h -> acelerar CPRE urgente.", (
+            "en colangitis Grado I sin respuesta en 24 h -> acelerar CPRE urgente; en Grado II y III no se espera ese plazo: aplicar el drenaje biliar según grado; "
+            "en pancreatitis biliar con colangitis rige la CPRE en 24 h, también en Grado I.")
+        self.assertEqual(lines[0][0].replace(before, after), lines[1][0])
+        self.assertIn(after, lines[1][0])
+        self.assertNotIn("12–24 h", json.dumps(new, ensure_ascii=False))
+        lines[0][0] = lines[1][0]
+        self.assertEqual(old, new)
 
     def test_doses_products_and_previous_alerts_are_unchanged(self):
         self.assertEqual(CURRENT["national_pharmacological_and_regulatory_adapters"], BASE["national_pharmacological_and_regulatory_adapters"])
