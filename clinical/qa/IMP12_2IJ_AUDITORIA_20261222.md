@@ -19,7 +19,7 @@ Ninguna dosis, unidad ni signo mal transcritos. Una línea con el sentido invert
 | 6 | Menor | H155 | T26 y T27 de la misma guía difieren sobre nitroprusiato en el embarazo | Discrepancia declarada |
 | 7 | Menor | H178 | Faltaba la recomendación 1 del paquete de HIC (clase 1, B-R) | Añadida |
 | 8 | Menor | H177 | Faltaba «desde el inicio de los síntomas» | Añadido |
-| 9 | Menor | H136 | Faltaban taquicardia y cefalea con nifedipino | Añadido |
+| 9 | Menor | H136 | Faltaban taquicardia y cefalea con nifedipino | Añadido; completado en la segunda lectura |
 | 10 | Menor | H036 y H126 | Rótulo de unidad anómala en una anomalía de nombre | Rótulo corregido |
 | 11 | Menor | Regla general 2I | Faltaba el título impreso «Preferred Drug(s)» | Añadido |
 | 12 | Menor | Energías de cardioversión | Faltaba: energía del equipo o, si se desconoce, la máxima (AHA 2025 Fig. 6) | Añadido |
@@ -28,6 +28,17 @@ Ninguna dosis, unidad ni signo mal transcritos. Una línea con el sentido invert
 | 15 | Menor | `STATE.md` | ChatGPT fue lector de 2I y de 2J | Corregido |
 
 La capa de texto de dos PDF cambia μg por mg (ESH 2023 T25; ERC 2025 p. 40). El canon coincide con la imagen.
+
+## Lectura independiente de las correcciones
+
+ChatGPT leyó contra los PDF las 16 líneas corregidas en `e5d3cf65` (informe `WORK_LECTURA_PR312_16_LINEAS_e5d3cf65_2026-12-22.md`, carpeta común): 12 fieles y 4 con faltas. Las 4, comprobadas en imagen y corregidas:
+
+| Línea | Falta | Corrección |
+|---|---|---|
+| FA y anticoagulación, ACC/AHA 2023 p. 69 R6 | Faltaba «fuera del contexto de cirugía cardíaca» en FA <48 h | Añadido |
+| Conversión de FA, ERC 2025 p. 36, ibutilida | El canon conservaba el texto original y decía que la corrección 111313 no estaba depositada; sí lo está | Consta la corrección de la editorial (p. 1): <60 kg, 0,01 mg/kg i.v. en 10 min; ≥60 kg, 1 mg i.v. en 10 min; repetible a los 10 min si no es eficaz. El original (0,6 mg/kg) queda como incorrecto y sustituido. Referencia documental, no ejecutable |
+| H136, nifedipino, AHA/ACC 2025 T22 p. 62 | Faltaba reservar la liberación inmediata para PA grave de elevación aguda en pacientes hospitalizadas | Añadido |
+| H178, CODE-ICH, AHA/ASA 2026 | Las métricas se atribuían a la figura 1 (p. 8), que no las contiene | Atribuidas a R2 p. 15, con apoyo en p. 17; ≤25 min es la métrica de los códigos ictus genéricos |
 
 ## Celdas retenidas, ya con segunda lectura
 
@@ -38,7 +49,7 @@ No se insertan aquí: quien las leyó no debe ser su único control.
 
 ## Pendiente
 
-- Lectura independiente de estas correcciones: su autor es el auditor.
+- Lectura independiente de las 4 líneas de la segunda tanda: su autor es el auditor.
 - Decisión del propietario sobre las 10 discrepancias con texto previo (2I-H002, H003, V002–V009).
 
 CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
