@@ -2363,6 +2363,17 @@
       "owner_response_literal": "SÍ a NEC-01 a NEC-08",
       "owner_response_date": "2026-12-22",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-22",
+      "status": "prepared_review_only_owner_decision_pending",
+      "finding_id": "PANCREATITIS-PROFILE-V7-20261222",
+      "current_source": "Profile tx-acute-pancreatitis-and-cholangitis-adult v6 (Claude Code revision of 2026-12-22)",
+      "new_source": "Intravenous ciprofloxacin labels: AEMPS CIMA 68095 (03/2025), 67554 (12/2025), 62646 (09/2026); INFARMED Infomed 29430, 35373 (05/2026), 707224; FDA ANDA078252 (Hospira 2025-11-04, Sagent 2026-08-04)",
+      "action": "Review-only profile v7 prepared by Claude Code at the owner's request; v6 kept byte for byte. The labels of the three countries support 400 mg IV every 12 h with metronidazole for intra-abdominal infection. Adds infusion time, renal tiers, the tizanidine block, the myasthenia warning and the limited Gram-positive cover to option C (NEC-04). Two yes/no decisions, NEC-09 and NEC-10, await the owner. See qa/PANCREATITIS_PROFILE_V7_20261222.md.",
+      "human_review_required": true,
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }
