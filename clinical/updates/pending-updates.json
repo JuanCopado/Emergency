@@ -2319,7 +2319,7 @@
       "finding_id": "PANCREATITIS-COTEJO-20261222",
       "current_source": "ACG 2024",
       "new_source": "IAP/APA/EPC/IPC/JPS 2025, DOI 10.1016/j.pan.2025.04.020; iLATAM-AP 2026, DOI 10.1002/ueg2.70190",
-      "action": "Decision recorded and applied: ten additive adult-reference lines (PA-01 to PA-10), including two missing safety exceptions: isotonic saline instead of lactated Ringer's in severe hypercalcemia and 48 h fasting in hypertriglyceridemia. No previous line changed; last_checked renewed to 2026-12-22. Pending: other active languages. The profile revision is tracked as PANCREATITIS-PROFILE-V4-20261222. See qa/PANCREATITIS_COTEJO_20261222.md.",
+      "action": "Decision recorded and applied: ten additive adult-reference lines (PA-01 to PA-10), including two missing safety exceptions: isotonic saline instead of lactated Ringer's in severe hypercalcemia and 48 h fasting in hypertriglyceridemia. No previous line changed; last_checked renewed to 2026-12-22. The other 13 active languages have unreviewed machine drafts (qa/PANCREATITIS_TRADUCCIONES_20261222.md); pending: medical review of each one. The profile revision is tracked as PANCREATITIS-PROFILE-V4-20261222. See qa/PANCREATITIS_COTEJO_20261222.md.",
       "human_review_required": false,
       "owner_response_literal": "SÍ a PA-01 a PA-10",
       "owner_response_date": "2026-12-22",
