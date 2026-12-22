@@ -7,13 +7,13 @@ Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-inter
 - **En el tronco:** 2A, 2B, 2C, 2D, 2E (#296), 2F (#290, #297), 2H (#291), 2K (#294), 2L oxigenoterapia (#295), 2N (#292), 2O compresión medular y cola de caballo (#298 y segunda tanda), 2P fallo hepático, abstinencia alcohólica y alteración de conciencia, primera tanda (#303).
 - **2I, 2J:** canon escrito; integración en la sesión paralela (reparto #209/7935484775).
 - **2P (fallo hepático), 2Q y 2R, segunda tanda:** incorporada con esta entrega, tras auditoría. Siguen fuera las filas de un solo lector y las de hiperpotasemia (Lote 1, cerrado).
-- **2G síndrome aórtico agudo y aneurisma aórtico abdominal:** canon incorporado con esta entrega, tras auditoría y relectura del delta. **2Q sodio, calcio y magnesio, 2R ácido-base:** primera tanda incorporada con esta entrega, tras auditoría y segunda lectura. **2M hemoptisis amenazante y reversión de anticoagulantes:** incorporado con esta entrega, tras dos auditorías y segunda lectura. **2T toxicología, tanda 1, y 2V hemorragia digestiva baja e isquemia mesentérica, primera tanda:** incorporadas con esta entrega, tras auditoría y segunda lectura; 2V sigue con ACG 2023, ASGE 2026 y ESVS 2025 (PDF recibidos). **2E, vía aérea difícil (DAS 2025):** incorporada con esta entrega, tras auditoría y segunda lectura. **2S tiroides:** PDF recibidos; primera lectura en curso. **2U, 2W y 2T tanda 2:** alcance aprobado (#209/7958962952); faltan PDF. **3A–4F:** sin empezar.
+- **2G síndrome aórtico agudo y aneurisma aórtico abdominal:** canon incorporado con esta entrega, tras auditoría y relectura del delta. **2Q sodio, calcio y magnesio, 2R ácido-base:** primera tanda incorporada con esta entrega, tras auditoría y segunda lectura. **2M hemoptisis amenazante y reversión de anticoagulantes:** incorporado con esta entrega, tras dos auditorías y segunda lectura. **2T toxicología, tanda 1, y 2V hemorragia digestiva baja e isquemia mesentérica, primera tanda:** incorporadas con esta entrega, tras auditoría y segunda lectura. **2V, segunda tanda (ACG 2023, ASGE 2026, ESVS 2025), y 2S tormenta tiroidea y coma mixedematoso:** incorporadas con esta entrega, tras auditoría y segunda lectura. **2E, vía aérea difícil (DAS 2025):** incorporada con esta entrega, tras auditoría y segunda lectura. **2U, 2W y 2T tanda 2:** alcance aprobado (#209/7958962952); faltan PDF. **3A–4F:** sin empezar.
 
 ## Seguridad numérica
 - #289 (NUM-01 alternativa D, NUM-02), borrador: producto auditado FAVORABLE CON SALVEDADES. Aviso de peso 1–180 kg y límite decimal exacto resueltos en `f3bc6f3a`. Abierto: peso con espacios o guion y unidad explícita por campo (propuesta en #302).
 
 ## Infraestructura
-- #299: `parse5` 8.1.1. #300: `real-test-coverage` con límite de 45 min.
+- #299: `parse5` 8.1.1. #300: `real-test-coverage` con límite de 45 min. #311: límite de precarga por archivo de la app sin conexión, 6 MiB.
 - Avisos medios y bajos de dependencias (`semver`, `terser`, `minimatch`): sin actualizar.
 
 ## Abierto
