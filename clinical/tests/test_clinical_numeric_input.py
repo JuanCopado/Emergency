@@ -27,6 +27,15 @@ class ClinicalNumericInputTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             structured_number(altered, unit='kg')
 
+    def test_unambiguous_source_survives_canonical_round_trip_without_fabricating_a_choice(self):
+        value = copy.deepcopy(self.value)
+        value['origin'] = dict(kind='validated_text', raw='70.1250')
+        self.assertEqual(structured_number(value, unit='kg'), 70.125)
+        for raw in ['70.125', '70,1250', '+70.1250', '70.1250e0', ' 70.1250', '71.1250']:
+            value['origin']['raw'] = raw
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                structured_number(value, unit='kg')
+
     def test_exact_boundary_before_float_rounding(self):
         value = dict(schema='clinical-decimal/v1', whole='180', fraction='00000000000000001',
                      unit='kg', origin=dict(kind='decimal_control'))
@@ -73,7 +82,9 @@ class ClinicalNumericInputTest(unittest.TestCase):
                       origin=dict(kind='explicit_choice', raw='140.000', interpretation='decimal'))
         payload = dict(score_id='anion-gap', revision=catalog()['revision'],
                        values=dict(Na=chosen, Cl=100, HCO3=20))
-        self.assertEqual(calculate_request(payload)['result']['value'], 20)
+        result = calculate_request(payload)
+        self.assertEqual(result['result']['value'], 20)
+        self.assertEqual(result['numeric_provenance']['Na'], chosen)
         chosen['unit'] = 'WRONG_UNIT'
         with self.assertRaises(ValueError):
             calculate_request(payload)

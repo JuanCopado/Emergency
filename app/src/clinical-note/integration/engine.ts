@@ -1,4 +1,4 @@
-import {parseDecimal} from '../../lib/format';
+import {parseDecimal,NUMERIC_TOKEN_PATTERN} from '../../lib/format';
 /**
  * Local, deterministic, EXTRACTIVE integration of clinical documents into one traceable note.
  *
@@ -343,7 +343,7 @@ const VITAL_PATTERNS: { key: string; name: string; re: RegExp; unit: string | nu
   { key: 'qtc', name: 'QTc', re: /(?<![\p{L}\p{N}])qtc(?:\s*\(\s*[\p{L}]+\s*\))?\s*[:=]?\s*(\d{3})\s*(ms)\b/giu, unit: 'ms' },
   { key: 'st', name: 'ST', re: /(?<![\p{L}\p{N}])(descenso|infradesnivel\p{L}*|supradesnivel\p{L}*|elevacion|depresion)\s+(?:del\s+)?st\b[^.]{0,40}?(\d+(?:[.,]\d+)?)\s*(mm)/giu, unit: 'mm' },
   { key: 'gcs', name: 'GCS', re: /(?<![\p{L}\p{N}])(?:glasgow|gcs)\s*[:=]?\s*(\d{1,2})(?:\s*\/\s*15)?/giu, unit: null },
-  { key: 'weight', name: 'Peso', re: new RegExp(`(?<![\\p{L}\\p{N}])(?:peso|weight)(?:\\s+(?:na|en la|en|no|in)\\s+(?:consulta|visita|ingreso)\\s+(?:de|del|of)\\s+${DATE_TOKEN})?\\s*(?:hoy|hoje|actual|today)?\\s*[:=]?\\s*(\\d{1,3}(?:[.,]\\d{1,2})?)\\s*(kg)\\b`, 'giu'), unit: 'kg' },
+  { key: 'weight', name: 'Peso', re: new RegExp(`(?<![\\p{L}\\p{N}])(?:peso|weight)(?:\\s+(?:na|en la|en|no|in)\\s+(?:consulta|visita|ingreso)\\s+(?:de|del|of)\\s+${DATE_TOKEN})?\\s*(?:hoy|hoje|actual|today)?\\s*[:=]?\\s*(${NUMERIC_TOKEN_PATTERN})\\s*(kg)\\b`, 'giu'), unit: 'kg' },
 ];
 const WEIGHT_NOT_MEASURED = /(?<![\p{L}\p{N}])(?:peso|weight)\s*(?:hoy|hoje|actual|today)?\s*[:=]?\s*(nao medido|no medido|no disponible|nao disponivel|not measured)/giu;
 const toNumber = (value: string) => parseDecimal(value);

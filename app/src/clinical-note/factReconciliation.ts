@@ -1,3 +1,5 @@
+import {observationIdentity,resolveNumericObservation,validNumericChoices,unambiguousQuantity,type NumericChoices} from './numericReconciliation';
+import type {ClinicalDecimal} from '../lib/clinicalNumber';
 import {parseDecimal,parseMatchedDecimal} from '../lib/format';
 /**
  * HC-PLAN-01 (issue #208/#207): reconciliation of critical facts written in free text before any dependent calculation.
@@ -32,6 +34,9 @@ export type ReconObservation = {
   /** The value exactly as written («1,6 mg/dL», «80 kg»). */
   written: string;
   numericInvalid?: true;
+  originalValue?:string;
+  numericResolution?:NumericChoices;
+  quantities?:ClinicalDecimal[];
 };
 export type ReconStatus = 'absent' | 'single' | 'correction_pending_review' | 'conflicted' | 'reconciled';
 export type ReconFieldState = {
@@ -46,9 +51,10 @@ export type ReconFieldState = {
   written: Record<string, string>;
   superseded: ReconObservation[]; observations: ReconObservation[];
   calcAllowed: boolean; needsReview: boolean; fingerprint: string;
+  numericSourceFingerprint?:string;numericChoices?:NumericChoices;
 };
 /** Clinician receipt: valid only for the exact fingerprint and value it names. */
-export type ReconReceipt = { field: ReconField; value: string; fingerprint: string };
+export type ReconReceipt = { field: ReconField; value: string; fingerprint: string; numericSourceFingerprint?:string; numericChoices?:NumericChoices };
 export type Reconciliation = Record<ReconField, ReconFieldState>;
 
 /** Values no longer current: those replaced by a correction and, once the clinician confirms one, every other value written. */
@@ -107,7 +113,9 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
   const base = { sourceId: source.id, docId: source.docId, order: source.order, literal: source.text };
   if (source.field) {
     const value = source.text.trim();
+    const quantity=(source.field==='weight'||source.field==='age')&&source.text===value?unambiguousQuantity(value,source.field==='weight'?'kg':'years'):null;
     return value ? [{ ...base, field: source.field, value: source.field === 'weight' || source.field === 'age' ? num(value) : value, unit: null, offset, role: 'stated', written: value,
+      ...(quantity?{quantities:[quantity]}:{}),
       ...((source.field==='weight'||source.field==='age')&&parseDecimal(value)===null?{numericInvalid:true as const}:{}) }] : [];
   }
   const folded = fold(source.text);
@@ -175,7 +183,12 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
       // Gemini 07/12 (W01C4-GEM-03): a value read before the shared unit («28» of «28 vs 45 mL/min») is shown with that unit as
       // written after the last value, so labels and choices never show a bare «28».
       const literal = source.text.slice(at, at + match[0].length).trim();
+      const unit=pattern.unit??(pattern.field==='glucose'||pattern.field==='creatinine'?
+        fold(match[2]??'').replace(/\s/g,'').replace('µ','u')==='mg/dl'?'mg/dL':pattern.field==='glucose'?'mmol/L':'µmol/L':'');
+      const quantity=!malformedSign&&numeric!==null?unambiguousQuantity(match[1]??'',unit):null;
+      const second=pattern.field==='bp'&&parseMatchedDecimal(folded,match,2)!==null?unambiguousQuantity(match[2]??'',unit):null;
       out.push({ ...base, field: pattern.field, value: pattern.value(match), unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
+        ...(quantity&&(pattern.field!=='bp'||second)?{quantities:second?[quantity,second]:[quantity]}:{}),
         ...(malformedSign||numeric===null||pattern.field==='bp'&&(parseMatchedDecimal(folded,match,2)===null||!Number.isInteger(parseDecimal(match[1]??''))||!Number.isInteger(parseDecimal(match[2]??'')))?{numericInvalid:true as const}:{}),
         written: match === found ? literal : `${literal} ${sharedUnit}`.trim() });
       }
@@ -194,11 +207,18 @@ const fingerprintOf = (observations: ReconObservation[]) =>
   `${observations[0]?.field ?? 'none'}-${fnv(JSON.stringify(observations.map(entry => [entry.value, entry.role, entry.docId, entry.offset, entry.sourceId])))}`;
 
 function stateOf(field: ReconField, observations: ReconObservation[], receipts: ReconReceipt[]): ReconFieldState {
-  const fingerprint = fingerprintOf(observations);
+  const originalFingerprint=fingerprintOf(observations);
+  const numericSourceFingerprint=JSON.stringify(observations.map(observationIdentity));
+  const numericChoices:NumericChoices=Object.assign({},...receipts.filter(entry=>entry.field===field&&entry.numericSourceFingerprint===numericSourceFingerprint).map(entry=>entry.numericChoices??{}));
+  const acceptedChoices=validNumericChoices(observations,numericChoices);
+  observations=observations.map(entry=>resolveNumericObservation(entry,acceptedChoices));
+  const effectiveChoices=acceptedChoices;
+  const resolved=observations.some(entry=>entry.numericResolution!==undefined);
+  const fingerprint=resolved?originalFingerprint+'~numeric:'+fnv(JSON.stringify(effectiveChoices)):originalFingerprint;
   const receipt = [...receipts].reverse().find(entry => entry.field === field && entry.fingerprint === fingerprint);
   const written: Record<string, string> = {};
   for (const entry of observations) written[entry.value] ??= entry.written;
-  const empty = { field, observations, fingerprint, written, superseded: [] as ReconObservation[] };
+  const empty = { field, observations, fingerprint, numericSourceFingerprint,numericChoices:effectiveChoices, written, superseded: [] as ReconObservation[] };
   if (!observations.length) return { ...empty, status: 'absent', value: null, candidate: null, options: [], calcAllowed: false, needsReview: false };
   // A malformed observation is not absence. A receipt selecting another value
   // cannot silently erase it; require an explicit, later canonical correction.
@@ -230,6 +250,7 @@ function stateOf(field: ReconField, observations: ReconObservation[], receipts: 
     const chosen = receipt && options.includes(receipt.value) ? receipt.value : null;
     return { ...empty, status: chosen ? 'reconciled' : 'conflicted', value: chosen, candidate: chosen, options, calcAllowed: Boolean(chosen), needsReview: !chosen };
   }
+  if(resolved){const chosen=receipt&&receipt.value===options[0]?receipt.value:null;return {...empty,status:chosen?'reconciled':'correction_pending_review',value:chosen,candidate:options[0]??null,options,calcAllowed:Boolean(chosen),needsReview:!chosen};}
   return { ...empty, status: 'single', value: options[0] ?? null, candidate: options[0] ?? null, options, calcAllowed: true, needsReview: false };
 }
 

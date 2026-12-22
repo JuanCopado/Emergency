@@ -149,4 +149,8 @@ def calculate_request(payload):
     if spec.get("intermediate"):
         result["intermediate"] = spec["intermediate"](inputs)
     json.dumps(result, allow_nan=False)
-    return {"score_id": name, "inputs": inputs, "result": result, "revision": current["revision"], "clinical_status": "CLINICALLY_PENDING"}
+    response = {"score_id": name, "inputs": inputs, "result": result, "revision": current["revision"], "clinical_status": "CLINICALLY_PENDING"}
+    provenance = {key: value for key, value in values.items() if isinstance(value, dict)}
+    if provenance:
+        response['numeric_provenance'] = provenance
+    return response

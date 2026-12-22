@@ -2,6 +2,7 @@
  * Keep decimal digits intact until the existing clinical engine boundary. */
 export type DecimalOrigin =
   | { kind: 'decimal_control' }
+  | { kind: 'validated_text'; raw: string }
   | { kind: 'explicit_choice'; raw: string; interpretation: 'decimal' | 'integer' };
 export type ClinicalDecimal = {
   schema: 'clinical-decimal/v1';
@@ -104,6 +105,9 @@ export function validateClinicalDecimal(value: unknown, contract: NumericContrac
     const pair = decimalCandidates(v.origin.raw);
     const index = v.origin.interpretation === 'decimal' ? 0 : v.origin.interpretation === 'integer' ? 1 : -1;
     if (!pair || index < 0 || (index === 0 ? pair[0] : pair[1]) !== text) return null;
+  } else if(v.origin.kind==='validated_text') {
+    if(Object.keys(v.origin).sort().join(',')!=='kind,raw'||typeof v.origin.raw!=='string'
+      ||AMBIGUOUS_DECIMAL.test(v.origin.raw)||canonicalDecimal(v.origin.raw)!==text)return null;
   } else if (v.origin.kind !== 'decimal_control' || Object.keys(v.origin).join(',') !== 'kind') return null;
   if (contract.integer && v.fraction) return null;
   if (contract.precision !== undefined && v.fraction.length > contract.precision) return null;

@@ -1,3 +1,4 @@
+import NumericReconciliationChoices from '../clinical-note/NumericReconciliationChoices';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {Link} from 'react-router-dom';
 import {episodeFactNames,type EpisodePlanFacts} from './episodePlanFacts';
@@ -25,10 +26,11 @@ export default function EpisodeFactsPanel({episode}:{episode:EpisodePlanFacts}){
     {Object.values(episode.reconciliation).map(state=><div key={state.field} data-testid={'plan-recon-'+state.field}>
       {state.observations.map((obs,i)=><p key={i}>{state.superseded.includes(obs)?<del>{obs.written} (sustituido)</del>:obs.written} · {obs.docId} · {obs.literal}</p>)}
       {state.needsReview&&<p>Dato pendiente de conciliación.</p>}
+      {!episode.blocking&&<NumericReconciliationChoices state={state} onChange={numericChoices=>setDraft(prev=>prev.encounter!==draft.encounter||prev.adultPlanRevision!==draft.adultPlanRevision?prev:{...prev,planFactReceipts:[...prev.planFactReceipts.filter(r=>r.field!==state.field),{field:state.field,value:'',fingerprint:state.fingerprint,numericSourceFingerprint:state.numericSourceFingerprint,numericChoices,episodeId:prev.encounter,sourceRevision:prev.planFactSourceRevision}]})}/>}
       {state.needsReview && !episode.blocking && state.options.map(value=><button key={value} className="btn-ghost" type="button"
         onClick={()=>setDraft(prev=>prev.encounter!==draft.encounter||prev.adultPlanRevision!==draft.adultPlanRevision?prev:
-          {...prev,planFactReceipts:[...prev.planFactReceipts.filter(r=>r.field!==state.field),{field:state.field,value,fingerprint:state.fingerprint,episodeId:prev.encounter,sourceRevision:prev.planFactSourceRevision}]})}>
-        Confirmar {state.written[value]??value}</button>)}
+          {...prev,planFactReceipts:[...prev.planFactReceipts.filter(r=>r.field!==state.field),{field:state.field,value,fingerprint:state.fingerprint,numericSourceFingerprint:state.numericSourceFingerprint,numericChoices:state.numericChoices,episodeId:prev.encounter,sourceRevision:prev.planFactSourceRevision}]})}>
+          Confirmar {state.observations.some(o=>o.value===value&&o.numericResolution)?`${value} ${state.observations.find(o=>o.value===value)?.unit??''} ← `:''}{state.written[value]??value}</button>)}
       {state.status==='reconciled'&&<p>Vigente confirmado · {state.written[state.value!]??state.value}</p>}
     </div>)}
     {episode.baselines.map((b,i)=><p key={'basal-'+i} className="text-sm" data-testid={'plan-baseline-'+b.field}>

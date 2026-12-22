@@ -13,7 +13,7 @@ AMBIGUOUS = re.compile(r'[1-9][0-9]{0,2}\.[0-9]{3}', re.ASCII)
 
 
 def _canonical(text):
-    if not isinstance(text, str) or not re.fullmatch(r'[0-9]+(?:\.[0-9]+)?', text, re.ASCII):
+    if not isinstance(text, str) or not re.fullmatch(r'(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)', text, re.ASCII):
         raise ValueError('invalid decimal digits')
     whole, _, fraction = text.partition('.')
     whole = whole.lstrip('0') or '0'
@@ -42,6 +42,10 @@ def _validate_origin(origin, text):
         raise ValueError('decimal provenance required')
     if origin == {'kind': 'decimal_control'}:
         pass
+    elif set(origin) == {'kind', 'raw'} and origin['kind'] == 'validated_text':
+        raw = origin['raw']
+        if not isinstance(raw, str) or AMBIGUOUS.fullmatch(raw) or _canonical(raw) != text:
+            raise ValueError('invalid unambiguous original')
     elif set(origin) == {'kind', 'raw', 'interpretation'} and origin['kind'] == 'explicit_choice':
         raw = origin['raw']
         if not isinstance(raw, str) or not AMBIGUOUS.fullmatch(raw):

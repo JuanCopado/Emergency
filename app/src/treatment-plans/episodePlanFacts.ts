@@ -1,4 +1,5 @@
 import type {PlanContextValue} from './planNumeric';
+import {AMBIGUOUS_DECIMAL,clinicalNumber,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
 import {parseDecimal,parseMatchedDecimal} from '../lib/format';
 import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
@@ -17,6 +18,7 @@ export type EpisodePlanFacts = {
   caseText:string;
   reviewLiterals?:{text:string;document:string}[];
   values:Partial<Record<Field,string>>;
+  numericEntries?:Record<string,ClinicalDecimal>;
   facts:Partial<Record<Field,Provenance[]>>;
   conflicts:Field[];
   blocking:boolean;
@@ -244,8 +246,8 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const rawAge=/^\d+(?:\.\d+)?$/u.test(source.age)?parseDecimal(source.age):null;
   const age=rawAge===null?null:rawAge/(source.ageUnit==='months'?12:1);
   const manualWeight=/^\d+(?:\.\d+)?$/u.test(source.therapyWeight)?parseDecimal(source.therapyWeight):null;
-  if(source.age!==''&&rawAge===null)held.add('age');
-  if(source.therapyWeight!==''&&manualWeight===null)held.add('weight');
+  if(source.age!==''&&rawAge===null&&!(source.ageUnit==='years'&&AMBIGUOUS_DECIMAL.test(source.age)))held.add('age');
+  if(source.therapyWeight!==''&&manualWeight===null&&!AMBIGUOUS_DECIMAL.test(source.therapyWeight))held.add('weight');
   if(age!==null&&age>=0&&age<=120)add('age',String(age),{...episodeField,literal:source.age});
   if(manualWeight!==null)add('weight',String(manualWeight),{...episodeField,literal:source.therapyWeight});
   const baselines:BaselineTrace[]=[],notices:string[]=[];
@@ -416,21 +418,28 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   // or incompatible critical value is withheld (no calculation) until a clinician confirms it; only the confirmed value
   // is then used, and any later change invalidates the confirmation. The superseded value is never used.
   const reconSources:ReconSource[]=[];
-  if(manualWeight!==null)reconSources.push({id:'form-weight',text:source.therapyWeight,docId:'episode',order:0,field:'weight'});
+  if(source.therapyWeight!=='')reconSources.push({id:'form-weight',text:source.therapyWeight,docId:'episode',order:0,field:'weight'});
   const staleItems=new Set(note.flags.filter(flag=>flag.code==='outdated').flatMap(flag=>flag.itemKeys));
   current.filter(item=>{const date=effectiveDate(item);return !staleItems.has(item.key)&&(!note.referenceDate||date===null||date===note.referenceDate);})
     .forEach((item,index)=>reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,order:index+1}));
   // Include independently entered demographics and measured vitals in the same review footprint.
   if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:String(age),docId:'episode',order:0,field:'age'});
+  else if(source.age!==''&&source.ageUnit==='years')reconSources.unshift({id:'form-age',text:source.age,docId:'episode',order:0,field:'age'});
   for(const [index,vital] of (source.vitalSets??[]).entries()){
     if(manualBaselineLabel.test(vital.time_label??''))continue;
     if(vital.bp)reconSources.unshift({id:'vital-'+index,text:vital.bp.replace(/\s*(?:mmHg)?\s*$/iu,'').replace(/\s/g,''),docId:'episode',order:0,field:'bp'});
   }
   const reconciliation:EpisodePlanFacts['reconciliation']={};
+  const numericEntries:Record<string,ClinicalDecimal>={};
   const needsReview:ReconField[]=[];
   const receipts=(source.reconciliationReceipts??[]).filter(r=>Boolean(source.episodeId)&&Number.isSafeInteger(source.sourceRevision)&&
     r.episodeId===source.episodeId&&r.sourceRevision===source.sourceRevision);
   for(const state of Object.values(reconcile(reconSources,receipts))){
+    if(state.calcAllowed&&state.value){
+      const observation=state.observations.find(entry=>entry.value===state.value&&entry.quantities);
+      const targets=(RECON_TO_FIELDS[state.field]??[]).filter(key=>key!=='glucoseUnit');
+      targets.forEach((key,index)=>{const quantity=observation?.quantities?.[index];if(quantity)numericEntries[key]=quantity;});
+    }
     if(state.status==='absent'||state.status==='single')continue;
     reconciliation[state.field]=state;
     const targets=RECON_TO_FIELDS[state.field]??[];
@@ -489,7 +498,10 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const usableText=source.workspaceText===source.integration.excludedPaste||source.integration.docs.some(doc=>doc.id==='paste'&&doc.scope==='prior')?'':source.workspaceText;
   const reviewLiterals=current.map(item=>({text:item.text,
     document:source.integration.docs.find(doc=>doc.id===item.docId)?.name??'Texto del episodio'}));
-  return {reviewLiterals,caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
+  // Carry only quantities supported by the final, unrestricted effective value.
+  // Temporal/conflict guards below reconciliation remain authoritative.
+  for(const [key,entry] of Object.entries(numericEntries))if(values[key as Field]!==numericText(entry)||conflicts.includes(key as Field))delete numericEntries[key];
+  return {reviewLiterals,...(Object.keys(numericEntries).length?{numericEntries}:{}),caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
     blocking,allergies,meds,reconciliation,needsReview,baselines,notices};
 }
 
@@ -498,6 +510,9 @@ export function contextForPlan<T extends Record<string,PlanContextValue>>(local:
   const merged:Record<string,PlanContextValue>={...local,...episode.values,caseText:episode.caseText||local.caseText};
   const entries=local.numericEntries;
   if(Object.hasOwn(local,'numericEntries'))merged.numericEntries=entries&&typeof entries==='object'&&!Array.isArray(entries)&&(!episode.caseText||episode.caseText===local.caseText)?Object.fromEntries(Object.entries(entries).filter(([key])=>!Object.hasOwn(episode.values,key)&&!episode.conflicts.includes(key as Field))):{};
+  const episodeEntries=Object.fromEntries(Object.entries(episode.numericEntries??{}).filter(([key,entry])=>
+    episode.values[key as Field]===numericText(entry)&&!episode.conflicts.includes(key as Field)&&clinicalNumber(entry,{unit:entry.unit})!==null));
+  if(Object.keys(episodeEntries).length)merged.numericEntries={...(typeof merged.numericEntries==='object'?merged.numericEntries:{}),...episodeEntries};
   for(const key of episode.conflicts)merged[key]='';
   if(episode.conflicts.includes('weight'))merged.resuscitationWeight='';
   if(episode.conflicts.includes('age')){merged.age='';merged.scope='';merged.weight='';}
