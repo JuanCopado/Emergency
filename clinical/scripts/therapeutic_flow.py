@@ -4,7 +4,7 @@ This module does not invent doses, approve a product, or replace the existing
 therapy review/export gates. Missing clinical coverage is an explicit result.
 """
 from copy import deepcopy
-from clinical_numeric_input import structured_number
+from clinical_numeric_input import structured_number,unambiguous_entry
 import hashlib
 import json
 from pathlib import Path
@@ -12,7 +12,7 @@ import re
 import unicodedata
 
 from infusion_calculator import fixed_dose_ml_h
-from pediatric_numbers import positive,nonnegative
+from pediatric_numbers import positive,nonnegative,patient_weight
 from therapeutic_flow_profiles import compile_profile, registry_revision,REGISTRY,coverage_status
 from acute_medication_contracts import regimens
 from therapeutic_source_events import read_events, review_revision
@@ -38,8 +38,18 @@ def _negated(text, start):
     return re.search(r"\b(?:no|sin|sem|nao|not|without|niega|denies|deny)(?:\s+\w+){0,3}\s*$", prefix) is not None
 
 
-def _number_entity(text, pattern):
-    values = {float(m[1].replace(",", ".")) for m in re.finditer(pattern, text) if not _negated(text, m.start())}
+def _number_entity(text, pattern, unit=None):
+    values = set()
+    for match in re.finditer(pattern, text):
+        if _negated(text, match.start()):
+            continue
+        if unit is None:
+            values.add(float(match[1].replace(",", ".")))
+        else:
+            entry = unambiguous_entry(match[1], unit)
+            if entry is None:
+                raise ValueError("weight requires explicit numeric reconciliation; supported range 1–180 kg")
+            values.add(structured_number(entry, unit=unit))
     return (next(iter(values)) if len(values) == 1 else None), len(values) > 1
 
 
@@ -49,11 +59,11 @@ def recognize(query):
         raise ValueError("query must be a bounded string")
     text = _normal(query)
     age_years, age_conflict = _number_entity(text, r"\b(\d{1,3}(?:[.,]\d+)?)\s*(?:anos|years?|yrs?|岁)\b")
-    weight_kg, weight_conflict = _number_entity(text, r"\b(\d{1,3}(?:[.,]\d+)?)\s*kg\b")
+    weight_kg, weight_conflict = _number_entity(text, r"(?<![\w.,+-])([+-]?[0-9]+(?:[.,][0-9]+)?)\s*kg\b", unit="kg")
     if age_years is not None and not 0 <= age_years <= 130:
         raise ValueError("age outside supported range")
-    if weight_kg is not None and not 0 < weight_kg <= 1000:
-        raise ValueError("weight outside supported range")
+    if weight_kg is not None:
+        patient_weight("weight_kg", weight_kg)
     drug_patterns = {"isoprenaline":r"\b(?:isoprenalina|isoprenaline|isoproterenol|aleudrina)\b",
                      "adrenaline":r"\b(?:adrenalina|adrenaline|epinephrine)\b",
                      "noradrenaline":r"\b(?:noradrenalina|noradrenaline|norepinephrine)\b"}
