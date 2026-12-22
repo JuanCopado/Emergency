@@ -17,16 +17,7 @@
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
   "self_review_disclosure": "Perfil P1 Lote 5 estructurado y contrastado con fuentes primarias (ACG 2024 Acute Pancreatitis, WATERFALL NEJM 2022, Tokyo Guidelines TG18, CIMA 71601/68080/59662/62224/62635) por Gemini; NO constituye validación clínica independiente humana. Las versiones v4, v5 y v6 son revisiones técnicas de Claude Code derivadas de v3 (ver `claude_code_revision`): no son una entrega de Gemini ni validación clínica independiente humana.",
-  "pending_owner_medical_decisions": [
-    "NEC-01",
-    "NEC-02",
-    "NEC-03",
-    "NEC-04",
-    "NEC-05",
-    "NEC-06",
-    "NEC-07",
-    "NEC-08"
-  ],
+  "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
     {
@@ -522,7 +513,7 @@
           "US_AGA_2020": "Carbapenémicos, quinolonas y metronidazol como ejemplos (consejo 3) (doi:10.1053/j.gastro.2019.07.064).",
           "INTL_WSES_2019": "Carbapenémicos solo en pacientes muy graves; quinolonas solo con alergia a betalactámicos; piperacilina/tazobactam, penetración intermedia y cobertura de grampositivos y anaerobios (doi:10.1186/s13017-019-0247-0)."
         },
-        "evidence_based_resolution": "PROPUESTA pendiente del propietario (NEC-02 a NEC-05): piperacilina/tazobactam si no hay shock ni riesgo BLEE y meropenem en caso contrario. Sigue a la guía noruega y a WSES 2019; iLATAM-AP 2026 y AGA 2020 citan carbapenémicos y no piperacilina/tazobactam. Las guías leídas no aportan ensayos comparativos entre ambos en esta indicación."
+        "evidence_based_resolution": "Aceptado por el propietario el 22/12/2026 (NEC-02 a NEC-05): piperacilina/tazobactam si no hay shock ni riesgo BLEE y meropenem en caso contrario. Sigue a la guía noruega y a WSES 2019; iLATAM-AP 2026 y AGA 2020 citan carbapenémicos y no piperacilina/tazobactam. Las guías leídas no aportan ensayos comparativos entre ambos en esta indicación."
       },
       {
         "topic": "Momento y vía de drenaje en necrosis pancreática infectada",
@@ -532,7 +523,7 @@
           "US_ACG_2024": "Antibiótico para retrasar el drenaje más de 4 semanas (KC16); en paciente estable, aplazar cualquier intervención, preferiblemente 4 semanas (KC23).",
           "US_AGA_2020": "Evitar el desbridamiento en las 2 primeras semanas y aplazarlo 4 semanas (consejo 6); percutáneo en la fase precoz, < 2 semanas (consejo 8)."
         },
-        "evidence_based_resolution": "PROPUESTA pendiente del propietario (NEC-07): abordaje escalonado y aplazado, con excepción por deterioro. Las guías coinciden en lo esencial; difieren en la vía preferida."
+        "evidence_based_resolution": "Aceptado por el propietario el 22/12/2026 (NEC-07): abordaje escalonado y aplazado, con excepción por deterioro. Las guías coinciden en lo esencial; difieren en la vía preferida."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -602,7 +593,8 @@
     "decisions_applied": [
       "PANCREATITIS-COTEJO-20261222: líneas PA-01, PA-03, PA-04, PA-05, PA-06 y PA-07 (SÍ, 22/12/2026)",
       "PANCREATITIS-PROFILE-V4-20261222, preguntas 1 y 2: perfil v4 como referencia de adulto y plazos de drenaje por grado según la redacción de TG18 (SÍ a las dos, 22/12/2026)",
-      "PANCREATITIS-PROFILE-V5-20261222: plazo de reevaluación en colangitis de 12–24 h a 24 h, solo en Grado I, con la CPRE en 24 h de PA-07 («Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h», 22/12/2026)"
+      "PANCREATITIS-PROFILE-V5-20261222: plazo de reevaluación en colangitis de 12–24 h a 24 h, solo en Grado I, con la CPRE en 24 h de PA-07 («Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h», 22/12/2026)",
+      "PANCREATITIS-PROFILE-V6-20261222: líneas NEC-01 a NEC-08, estrato de necrosis pancreática infectada («SÍ a NEC-01 a NEC-08», 22/12/2026)"
     ],
     "evidence": [
       "IAP/APA/EPC/IPC/JPS 2025, doi:10.1016/j.pan.2025.04.020: Q1, Q10–Q11, Q17, Q19, Q22, Q28, Q61, Q63, Q66",
@@ -625,7 +617,12 @@
     ],
     "changes_after_owner_decision": [
       "Retirados los plazos de drenaje en horas por grado TG18 (12–24 h y 24–48 h), sin localizador en ACG 2024 ni TG18; sustituidos por la redacción de TG18.",
-      "Reevaluación en colangitis sin respuesta: 24 h en lugar de 12–24 h, solo en Grado I; en Grado II y III no se espera ese plazo; en pancreatitis biliar con colangitis rige la CPRE en 24 h, también en Grado I (PA-07)."
+      "Reevaluación en colangitis sin respuesta: 24 h en lugar de 12–24 h, solo en Grado I; en Grado II y III no se espera ese plazo; en pancreatitis biliar con colangitis rige la CPRE en 24 h, también en Grado I (PA-07).",
+      "Estrato `infected-pancreatic-necrosis`: criterio de entrada, antibiótico, soporte, drenaje escalonado y antifúngicos.",
+      "Los otros dos estratos excluyen la sospecha fundada de necrosis infectada, para que solo se aplique uno.",
+      "Bloqueo valproato–meropenem en todo el perfil: la opción de meropenem en colangitis existía desde v3 sin ese aviso.",
+      "Alerta contra la necrosectomía de entrada; vigilancia, reevaluación, destino y ocho casos de prueba.",
+      "Productos de meropenem ES y US, ya verificados en otro perfil del repositorio."
     ],
     "inferences": [
       "Sustituir el Ringer Lactato ya en curso es consecuencia operativa de la excepción; la fuente no lo redacta así.",
@@ -635,26 +632,20 @@
       "«Sin otro foco» y la regla de un solo estrato si coexisten colangitis y necrosis infectada son criterios operativos, no texto de guía."
     ],
     "unresolved": [
-      "Ciprofloxacino IV: sin producto nacional verificado en ES, PT ni US; la opción C queda bloqueada hasta comprobarlo.",
+      "Ciprofloxacino IV: sin producto nacional verificado en ES, PT ni US; la opción C (NEC-04), aceptada por el propietario, sigue bloqueada hasta comprobarlo.",
       "Antifúngico: fármaco y dosis no verificados.",
       "Cefalosporinas de 3.ª–4.ª generación e imipenem, citados por guías: sin dosis verificada para esta indicación; no se incluyen como opción.",
       "Ajuste renal ES y US: tramos no transcritos; consultar la ficha nacional."
     ],
     "unchanged": "Dosis, productos, interacciones y alertas previas de v5; se añaden, no se modifican.",
-    "owner_clinical_acceptance": "PENDING_OWNER_DECISION_NEC-01_TO_NEC-08 (v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22)",
+    "owner_clinical_acceptance": "NEC-01_TO_NEC-08_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
     "owner_response_literal": "Sí a las dos decisiones",
     "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
     "runtime_allowed": false,
     "supersedes_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v5_claude.json",
     "supersedes_sha256": "7878a4ae38f882ac82e605944a99549ef08da39eba92bfc4748d5d7b8f7736f9",
     "owner_response_literal_v5": "Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h",
-    "changes_proposed_pending_owner_decision": [
-      "Estrato `infected-pancreatic-necrosis`: criterio de entrada, antibiótico, soporte, drenaje escalonado y antifúngicos.",
-      "Los otros dos estratos excluyen la sospecha fundada de necrosis infectada, para que solo se aplique uno.",
-      "Bloqueo valproato–meropenem en todo el perfil: la opción de meropenem en colangitis existía desde v3 sin ese aviso.",
-      "Alerta contra la necrosectomía de entrada; vigilancia, reevaluación, destino y ocho casos de prueba.",
-      "Productos de meropenem ES y US, ya verificados en otro perfil del repositorio."
-    ],
-    "owner_request_literal_v6": "Añadir el estrato de necrosis pancreática infectada"
+    "owner_request_literal_v6": "Añadir el estrato de necrosis pancreática infectada",
+    "owner_response_literal_v6": "SÍ a NEC-01 a NEC-08"
   }
 }

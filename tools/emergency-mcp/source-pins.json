@@ -4,8 +4,8 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "e22c0ccbbff87462afc1fc0b1fe02a55477331dccf29773a0680c40cb6618417",
-      "bytes_lf": 3833
+      "sha256_lf": "126331c39333fb24c1c26b984978406e2a1f5edcedfffde01299aa9c1e0a0472",
+      "bytes_lf": 3878
     },
     "clinical/modules/cardiovascular.md": {
       "sha256_lf": "f3d3743dd555394e42e798badeee4c8df7fce697cb46bfad3e82287c7eb36bbc",

@@ -1,9 +1,9 @@
 # Perfil de pancreatitis y colangitis, versión v6 · 22/12/2026
 
-ID: PANCREATITIS-PROFILE-V6-20261222 v1 · Perfil: `tx-acute-pancreatitis-and-cholangitis-adult` · Deriva de v5 (SHA-256 `7878a4ae…`), que se conserva byte a byte.
-Petición literal del propietario, 22/12/2026: «Añadir el estrato de necrosis pancreática infectada». **Propuesta pendiente de decisión.** No activada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+ID: PANCREATITIS-PROFILE-V6-20261222 v2 · Perfil: `tx-acute-pancreatitis-and-cholangitis-adult` · Deriva de v5 (SHA-256 `7878a4ae…`), que se conserva byte a byte.
+Petición literal del propietario, 22/12/2026: «Añadir el estrato de necrosis pancreática infectada». Respuesta literal, 22/12/2026: «SÍ a NEC-01 a NEC-08». No activada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
-## Decisiones: una respuesta SÍ/NO por línea
+## Decisiones aceptadas: SÍ a las ocho
 
 | ID | Propuesta | Fuente y grado |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Petición literal del propietario, 22/12/2026: «Añadir el estrato de necrosis 
 | NEC-07 | Drenaje escalonado, aplazado si es posible hasta unas 4 semanas. Antes, solo si fracasa el tratamiento médico y hay encapsulación al menos parcial. Sin necrosectomía de entrada | IAP 2025 Q37 (fuerte/baja), Q38 (condicional/baja) y Q40 (fuerte/alta); iLATAM-AP 2026 3.1.16 (fuerte/alta) |
 | NEC-08 | Ingreso siempre; UCI o intermedios si hay sepsis, fallo orgánico, hemorragia o fístula; traslado si no hay experiencia local | IAP 2025 Q15 y Q6 (buena práctica); AGA 2020, consejo 1 |
 
-## Discrepancia que decide NEC-02 y NEC-03
+## Discrepancia entre guías en NEC-02 y NEC-03
 
 - A favor de piperacilina/tazobactam de entrada: la guía noruega la elige, IAP 2025 incluye las ureidopenicilinas y WSES 2019 reserva los carbapenémicos.
 - En contra: iLATAM-AP 2026 y AGA 2020 citan carbapenémicos y no piperacilina/tazobactam. WSES 2019 describe su penetración pancreática como intermedia.
@@ -29,9 +29,14 @@ Petición literal del propietario, 22/12/2026: «Añadir el estrato de necrosis 
 - Alerta contra la necrosectomía de entrada, ocho casos de prueba y los productos de meropenem de España y Estados Unidos, tomados de otro perfil del repositorio.
 - Sin cambios: dosis, productos y alertas previas. Una prueba lo comprueba frente a v5.
 
+## Alcance de la respuesta
+
+- Cubre NEC-01 a NEC-08. Los cambios del apartado anterior se comunicaron junto con la pregunta y no tienen línea propia.
+- No autoriza la activación, la liberación clínica ni la fusión de la PR.
+
 ## Límites
 
-- **No verificado:** producto nacional de ciprofloxacino IV en ES, PT y US. NEC-04 queda bloqueada en el perfil hasta comprobar la ficha.
+- **No verificado:** producto nacional de ciprofloxacino IV en ES, PT y US. NEC-04 está aceptada, pero sigue bloqueada en el perfil hasta comprobar la ficha.
 - **No verificado:** fármaco y dosis de antifúngico; ajuste renal de España y Estados Unidos. El de Portugal procede de los RCM ya registrados.
 - Las fichas CIMA de meropenem no se han releído hoy. De AGA 2020 se leyó solo el resumen, que incluye los 15 consejos.
 - Imipenem y cefalosporinas de 3.ª–4.ª generación figuran en guías, pero sin dosis verificada para esta indicación. No se incluyen como opción.

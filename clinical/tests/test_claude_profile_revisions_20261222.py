@@ -133,14 +133,15 @@ class PancreatitisProfile(unittest.TestCase):
         for dose in ("`10 mL/kg`", "`1,5 mL/kg/h`", "`20 mL/kg` + `3 mL/kg/h`"):
             self.assertIn(dose, fluids)
 
-    def test_infected_necrosis_stratum_awaits_the_owner_and_names_its_sources(self):
-        pending = [f"NEC-0{i}" for i in range(1, 9)]
-        self.assertEqual((CURRENT["pending_owner_medical_decisions"], REVISION["decisions_pending"], ROW["pending_owner_decisions"]), (pending,) * 3)
-        self.assertEqual(REVISION["decisions_applied"], [])
-        self.assertTrue(REVISION["owner_clinical_acceptance"].startswith("PENDING_OWNER_DECISION"))
+    def test_infected_necrosis_stratum_records_the_owner_answer_and_its_sources(self):
+        self.assertEqual((CURRENT["pending_owner_medical_decisions"], ROW["pending_owner_decisions"]), ([], []))
+        self.assertNotIn("decisions_pending", REVISION)
+        self.assertTrue(REVISION["owner_clinical_acceptance"].startswith("NEC-01_TO_NEC-08_ACCEPTED"))
+        self.assertEqual((REVISION["owner_response_literal"], CURRENT["claude_code_revision"]["owner_response_literal_v6"]), ("SÍ a NEC-01 a NEC-08",) * 2)
+        self.assertNotIn("pendiente del propietario", json.dumps(CURRENT, ensure_ascii=False))
         record = (ROOT.parent / REVISION["record"]).read_text(encoding="utf-8")
-        for decision in pending:
-            self.assertIn(decision, record)
+        for number in range(1, 9):
+            self.assertIn(f"NEC-0{number}", record)
         sources = {s["id"] for s in CURRENT["primary_sources"]}
         self.assertLessEqual({"HELSEDIREKTORATET-NO-PANCREATITIS-INFECTED-NECROSIS", "WSES-2019-SEVERE-ACUTE-PANCREATITIS", "AGA-2020-PANCREATIC-NECROSIS", "CIMA-76308-72611-MEROPENEM"}, sources)
 
