@@ -73,6 +73,9 @@ class ValidationHardeningTests(unittest.TestCase):
         self.assertEqual(AUDIT._review_days("high", policy, "ecg-image"), 30)
         self.assertEqual(AUDIT._review_days("standard", policy, "pancreatitis"), 90)
         self.assertEqual(AUDIT._review_days("high", {"stable_reference_modules": ["pocus"]}, "pocus"), 30)
+        self.assertEqual(AUDIT._unknown_stable_references(policy, dict.fromkeys(stable)), [])
+        self.assertEqual(AUDIT._unknown_stable_references({"stable_reference_modules": ["no-such-module"]}, {}),
+                         ["stable reference list has unknown modules: ['no-such-module']"])
 
         def expired(day):
             return {i.split(":")[0] for i in AUDIT.audit(CLINICAL_ROOT, today=day)["errors"]

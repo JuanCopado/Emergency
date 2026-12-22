@@ -45,6 +45,11 @@ def _review_days(priority: str, policy: dict, module_id: str = "") -> int:
     return int(policy.get("low_change_days", 180))
 
 
+def _unknown_stable_references(policy: dict, registry: dict) -> list[str]:
+    unknown = sorted(set(policy.get("stable_reference_modules", [])) - set(registry))
+    return [f"stable reference list has unknown modules: {unknown}"] if unknown else []
+
+
 def _owner_extension_until(extension, checked: date, max_age: int) -> date | None:
     """Return the end date of a valid owner extension of a GREEN review window.
 
@@ -104,7 +109,6 @@ def audit(root: Path, today: date | None = None):
     )
     registry = registry_doc.get("modules", {})
     policy = registry_doc.get("review_policy", {})
-    stable_modules = policy.get("stable_reference_modules", [])
     extensions = _load_extensions(root)
     source_items = source_doc.get("sources", [])
     sources = {item.get("source_id"): item for item in source_items}
@@ -118,9 +122,7 @@ def audit(root: Path, today: date | None = None):
     unknown = sorted(set(registry) - set(manifest))
     if unknown:
         errors.append(f"registry has unknown modules: {unknown}")
-    unknown_stable = sorted(set(stable_modules) - set(registry))
-    if unknown_stable:
-        errors.append(f"stable reference list has unknown modules: {unknown_stable}")
+    errors.extend(_unknown_stable_references(policy, registry))
     missing_high_risk = sorted(HIGH_RISK - set(registry))
     if missing_high_risk:
         errors.append(f"high-risk modules missing evidence records: {missing_high_risk}")
