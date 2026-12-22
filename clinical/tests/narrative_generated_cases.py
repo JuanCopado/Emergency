@@ -1,5 +1,10 @@
 """Fixed-seed grammar, shared with the browser test through the real Python reader."""
 import json
+import sys
+from pathlib import Path
+
+# Also runs as a script from the app tests, where PYTHONPATH is not set.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from therapeutic_flow import NarrativeNumberError, recognize, separate_measurements, _normal
 
 SEED = 302289
