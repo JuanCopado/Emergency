@@ -4,7 +4,15 @@
   "review_policy": {
     "high_risk_days": 30,
     "standard_days": 90,
-    "low_change_days": 180
+    "low_change_days": 180,
+    "stable_reference_days": 120,
+    "stable_reference_modules": [
+      "ecg-pocus-integration",
+      "final-human-review-gate",
+      "other-clinical-image",
+      "pocus",
+      "pocus-image"
+    ]
   },
   "modules": {
     "adrenal-crisis": {
@@ -2858,11 +2866,17 @@
     },
     "pancreatitis": {
       "priority": "standard",
-      "primary_source": "American College of Gastroenterology guideline on acute pancreatitis",
-      "primary_source_url": "https://journals.lww.com/ajg/fulltext/2024/03000/american_college_of_gastroenterology_guidelines_.14.aspx",
-      "stored_version": "ACG 2024",
-      "last_checked": "2026-09-27",
-      "status": "green"
+      "primary_source": "IAP/APA/EPC/IPC/JPS acute pancreatitis guideline 2025; ACG 2024; iLATAM-AP 2026",
+      "primary_source_url": "https://doi.org/10.1016/j.pan.2025.04.020",
+      "stored_version": "IAP/APA/EPC/IPC/JPS 2025; ACG 2024; iLATAM-AP 2026",
+      "last_checked": "2026-12-22",
+      "status": "green",
+      "focused_review": {
+        "date": "2026-12-22",
+        "outcome": "green",
+        "report": "qa/PANCREATITIS_COTEJO_20261222.md",
+        "limitations": "Adult reference accepted by the clinical owner on 2026-12-22 (PA-01 to PA-10). No analgesic, antibiotic, insulin or anticoagulant agent or dose selected; no local protocol approval or clinical release."
+      }
     },
     "pocus": {
       "priority": "high",
