@@ -721,6 +721,8 @@
    "candidate_profile_ids": [],
    "calculators_named": {
     "scales": [
+     "cha2ds2-va",
+     "cha2ds2-vasc",
      "heart"
     ],
     "formulas": []
