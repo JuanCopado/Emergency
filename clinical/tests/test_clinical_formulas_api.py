@@ -147,6 +147,14 @@ class Boundaries(unittest.TestCase):
 
 
 class Routes(unittest.TestCase):
+    def test_only_audited_messages_reach_the_client(self):
+        import clinical_note_api as server
+        weight, formula = "patient weight must be between 1 and 180 kg inclusive", "/api/clinical-scores/formulas/calculate"
+        self.assertEqual(server._public_error(formula, ValueError(weight)), weight)
+        for path, error in ((formula, ValueError("synthetic free text")), (formula, ValueError(weight, "x")), (formula, ValueError()),
+                            ("/api/clinical-note/new", ValueError(weight)), (formula, ValueError(["unhashable"]))):
+            self.assertEqual(server._public_error(path, error), "invalid clinical request")
+
     def test_the_dispatcher_serves_both_routes(self):
         import clinical_note_api as server
         status, catalog = server.dispatch("/api/clinical-scores/formulas/catalog", {})

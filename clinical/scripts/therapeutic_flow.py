@@ -543,8 +543,9 @@ def generate(payload):
     if not isinstance(context, dict):
         raise ValueError("invalid context")
     context = deepcopy(context)
-    if entities["weight_kg"] is not None and context.get("weight_kg") not in (None, entities["weight_kg"]):
-        raise ValueError("query weight conflicts with verified weight")
+    if entities["weight_kg"] is not None:
+        if context.get("weight_kg") not in (None, entities["weight_kg"]):
+            raise ValueError("query weight conflicts with verified weight")
     selection = {"label": diagnosis["label"], "module_id": diagnosis["module_id"], "selection": "manual"}
     result = suggest({"note": note, "selection": selection, "context": context})
     if result["blocked"]:
