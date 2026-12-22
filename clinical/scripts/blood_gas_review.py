@@ -135,7 +135,7 @@ def parse(text, page):
             name = NAMES[match[1].casefold()]
             number = finite_decimal_number(match[2])
             fields.append(dict(name=name, raw=raw, number=match[2], unit=match[3],
-                               numeric_value=number,
+                               numeric_value=None if ',' in match[2] or AMBIGUOUS.fullmatch(match[2].removeprefix('-')) else number,
                                normalized_unit=match[3] if match[3] in FIELDS[name] else None,
                                legibility="unverified" if match[3] in FIELDS[name] else "unit_unreadable",
                                page=page,line=row,review="pending",origin=origin))

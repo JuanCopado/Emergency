@@ -54,7 +54,7 @@ export type HcPlanInput = {
   clinical_status: 'CLINICALLY_PENDING'; release: 'NO_GO_CLINICAL_RELEASE';
   demographics: { age: { value: string; fact_id: string; source: PlanFact['source'] }[]; sex: { value: string; fact_id: string; source: PlanFact['source'] }[] };
   facts: PlanFact[];
-  labs: { fact_id: string; key: string; panel: string; value: string; unit: string | null; relative: string | null; date: string | null; time: string | null; reference: string | null; state: FactState; source: PlanFact['source'] }[];
+  labs: { fact_id: string; key: string; panel: string; value: string; unit: string | null; relative: string | null; date: string | null; time: string | null; reference: string | null; state: FactState; source: PlanFact['source']; original_value?:string;numeric_quantity?:ClinicalDecimal }[];
   studies: { fact_id: string; modality: string; label: string | null; text: string; pending: boolean; origin: 'report_text'; source: PlanFact['source'] }[];
   critical: CriticalValue[];
   open_conflicts: { code: string; material: boolean; fact_ids: string[] }[];
@@ -119,7 +119,8 @@ export function toPlanInput(history: ClinicalHistory, review: ReviewReceiptInput
     },
     facts,
     labs: history.labs.flatMap(row => row.values.map(value => ({ fact_id: idOf('lab', [value.provenance], `${row.key}:${value.position}`), key: row.key, panel: row.panel, value: value.value, unit: value.unit,
-      relative: value.relative, date: value.date, time: value.time, reference: value.reference, state: value.replaced ? 'superseded' as const : 'documented' as const, source: sourceOf([value.provenance]) }))),
+      relative: value.relative, date: value.date, time: value.time, reference: value.reference, state: value.replaced ? 'superseded' as const : 'documented' as const, source: sourceOf([value.provenance]),
+      ...(value.numericResolution?{original_value:value.originalValue,numeric_quantity:value.numericResolution}:{}) }))),
     studies: history.studies.map(study => ({ fact_id: idOf('study', [study.provenance]), modality: study.modality, label: study.label, text: study.text, pending: study.pending, origin: 'report_text' as const, source: sourceOf([study.provenance]) })),
     critical: Object.values(history.reconciliation).filter(field => field.status !== 'absent').map(field => ({
       field: field.field, state: field.status, value: field.value, candidate: field.candidate, options: field.options, fingerprint: field.fingerprint,
