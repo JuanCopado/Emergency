@@ -40,12 +40,12 @@
       "bytes_lf": 267231
     },
     "clinical/modules/procedures-pharmacology.md": {
-      "sha256_lf": "65ea57f358358019da4b93a0cf1f067633e42c81e48afc420182190f8a92c57f",
-      "bytes_lf": 141127
+      "sha256_lf": "6b32f3382451bfca11f09026607d2548a60e06cef9f9e8c4aa8b26599eba7606",
+      "bytes_lf": 141019
     },
     "clinical/modules/renal-metabolic.md": {
-      "sha256_lf": "8b92516aa74fa6c137e843351e6373813fc483709c32d8257644c7ac7ceedae6",
-      "bytes_lf": 331891
+      "sha256_lf": "c343c46705fe7f7e37cfa4531dd19fb10957365ca86b9944375777ee5e8e4d78",
+      "bytes_lf": 332646
     },
     "clinical/modules/special-populations.md": {
       "sha256_lf": "f37d5346c45b72cd97e7160d8338e72f7443ea3be0299cfdd7f9573d91dbcdab",
