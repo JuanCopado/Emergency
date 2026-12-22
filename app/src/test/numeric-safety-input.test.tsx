@@ -1,3 +1,4 @@
+import {clinicalNumber} from '../lib/clinicalNumber';
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import i18n, { LANGUAGES } from '../i18n';
@@ -22,7 +23,7 @@ it.each(accepted)('shared score validation preserves %s = %s', (raw, expected) =
 it.each(LANGUAGES)('$code · manual score input rejects grouping and commas, preserves canonical values and clears stale results', async ({ code }) => {
   const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
     const body = JSON.parse(String(init?.body));
-    return reply(body.score_id ? { score_id: 'news2', revision: 'synthetic', clinical_status: 'CLINICALLY_PENDING', result: { value: body.values.value } } : catalog);
+    return reply(body.score_id ? { score_id: 'news2', revision: 'synthetic', clinical_status: 'CLINICALLY_PENDING', result: { value: clinicalNumber(body.values.value,{unit:''}) } } : catalog);
   });
   await renderAt('/scores', [{ path: '/scores', element: <ClinicalScores /> }], code);
   const input = await screen.findByLabelText(/^SYNTHETIC/);
@@ -36,7 +37,8 @@ it.each(LANGUAGES)('$code · manual score input rejects grouping and commas, pre
     fireEvent.change(input, { target: { value: raw } }); submit();
     await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(2 + accepted.findIndex(v => v[0] === raw)));
     const request = JSON.parse(String(fetcher.mock.calls.at(-1)![1]!.body));
-    expect(request.values).toEqual({ value: expected });
+    expect(request.values.value).toEqual(expect.objectContaining({schema:'clinical-decimal/v1',unit:'',origin:{kind:'validated_text',raw}}));
+    expect(clinicalNumber(request.values.value,{unit:''})).toBe(expected);
     await screen.findByRole('region', { name: i18n.t('scores.result') });
   }
   await act(async () => { await i18n.changeLanguage(code === 'en' ? 'es' : 'en'); });

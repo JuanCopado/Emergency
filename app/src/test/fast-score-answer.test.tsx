@@ -1,3 +1,4 @@
+import {wireValues} from './numeric-transport-oracle';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -56,13 +57,13 @@ const stubFetch = () => vi.spyOn(globalThis, 'fetch').mockImplementation(async (
   const url = String(input);
   if (url.includes('clinical-scores/formulas/catalog')) return json(formulaCatalog);
   if (url.includes('clinical-scores/formulas/calculate')) {
-    const body = JSON.parse(String(init?.body)) as { score_id: string; revision: string; values: Record<string, unknown> };
+    const body = wireValues(JSON.parse(String(init?.body))) as { score_id: string; revision: string; values: Record<string, unknown> };
     posted.push(body.values);
     return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: body.score_id, status: 'complete', value: (FORMULA_RESULTS[body.score_id] ?? [20, 'mmol/L'])[0], unit: (FORMULA_RESULTS[body.score_id] ?? [20, 'mmol/L'])[1], intermediate: 'Na - (Cl + HCO3)' }, clinical_status: 'CLINICALLY_PENDING' });
   }
   if (url.includes('clinical-scores/catalog')) return json({ ...catalog, scores: [...catalog.scores, formulaCatalog.scores.find(entry => entry.id === 'wells-pe'), graceEntry] });
   if (url.includes('clinical-scores/calculate')) {
-    const body = JSON.parse(String(init?.body)) as { score_id: string; revision: string; values: Record<string, unknown> };
+    const body = wireValues(JSON.parse(String(init?.body))) as { score_id: string; revision: string; values: Record<string, unknown> };
     posted.push(body.values);
     if (body.score_id === 'grace-2') return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: 'grace-2', status: 'official_external_calculator_required', official_calculator: 'https://www.gracescore.org/website.html' }, clinical_status: 'CLINICALLY_PENDING' });
     return json({ score_id: body.score_id, revision: body.revision, inputs: body.values, result: { id: body.score_id, status: 'complete', total: 3, warning: 'engine warning', source: { authority: 'Authority X', version: 'v1', url: 'https://example.invalid/x' } }, clinical_status: 'CLINICALLY_PENDING' });

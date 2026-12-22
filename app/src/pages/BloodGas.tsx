@@ -132,7 +132,7 @@ export default function BloodGas() {
   }
   function edit(idx:number, changes:Partial<Field>, reset=false){
     invalidate(); setRows(old=>old.map((f,i)=>i===idx?{...f,...changes,
-      ...(changes.unit!==undefined?{numeric_entry:undefined}:{}),
+      ...(changes.unit!==undefined?{numeric_entry:undefined,number:f.numeric_entry?.origin.kind==='explicit_choice'?f.numeric_entry.origin.raw:f.numeric_entry?'':f.number}:{}),
       ...(f.name==='FiO2' && changes.visualReviewed!==undefined
         ? {fio2_attestation:changes.visualReviewed?[f.number,f.unit] as [string,string]:undefined} : {}),
       ...(reset?{review:'pending',visualReviewed:false,transcribed:false,correction_reason:'',fio2_attestation:undefined}:{})}:f));

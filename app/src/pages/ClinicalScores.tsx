@@ -1,4 +1,4 @@
-import { clinicalNumber, decimalBoundary, numericText, type NumericEntry } from '../lib/clinicalNumber';
+import { clinicalNumber, numericTransport, decimalBoundary, numericText, type NumericEntry } from '../lib/clinicalNumber';
 import { useNumericEntries } from '../lib/useNumericEntries';
 import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
 import { applicable } from './scoreReviewRules';
@@ -100,7 +100,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
           if(n===null)throw new Error(`${local(f.label)}: ${t('scores.invalidNumber')}`);
           if(!Number.isFinite(n)||(f.integer&&!Number.isInteger(n))||(f.minimum!=null&&n<f.minimum)||(f.maximum!=null&&n>f.maximum))throw new Error(`${local(f.label)}: ${t('scores.outOfRange')}`);
           const selected=numeric.entry(f.key,raw,f.unit??'');
-          inputs[f.key]=typeof selected==='object'?selected:n;
+          inputs[f.key]=numericTransport(selected,{unit:f.unit??'',integer:f.integer,...(f.minimum!=null?{minimum:decimalBoundary(f.minimum)}:{}),...(f.maximum!=null?{maximum:decimalBoundary(f.maximum)}:{})});
         }
       }
       setBusy(true);
@@ -128,7 +128,7 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
         <fieldset className="card p-4"><legend>{t('scores.entry')}</legend>
           {(['manual','document'] as const).map(m=><label key={m} className="me-4 inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="entry" checked={mode===m} onChange={()=>{clear();setMode(m);}}/> {t(m==='manual'?'scores.manual':'scores.document')}</label>)}
         </fieldset>
-        {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={withPresentedOptionLabels(score.id,score.fields)} onPick={edit} onValues={v=>{numeric.clear();serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
+        {mode==='document'&&<ScoreDocumentInput key={id+resetId} fields={withPresentedOptionLabels(score.id,score.fields)} onPick={edit} onValues={(v,entries)=>{numeric.clear();for(const [key,entry]of Object.entries(entries??{}))numeric.remember(key,entry);serial.current++;setValues(v);setResult(undefined);setError('');setBusy(false);}}/>}
         {extended&&id==='cssrs'?<a className="btn-primary" href={score.source_url} target="_blank" rel="noreferrer">{tr("Abrir C-SSRS oficial","Abrir C-SSRS oficial","Open official C-SSRS","打开官方 C-SSRS")}</a>:<form noValidate onSubmit={e=>void calculate(e)} className="card p-4 space-y-4">
           <p>{t('scores.instructions')}</p>
           {score.id === 'glasgow-blatchford' && score.bands && <GbsBands lang={lang} bands={score.bands} />}

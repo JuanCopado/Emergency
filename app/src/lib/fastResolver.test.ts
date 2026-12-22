@@ -20,7 +20,7 @@ describe('FAST resolver (routing only)', () => {
     expect(r.destinations[0]?.to).toContain(`drug=${weightBased?.id}`);
     expect(r.destinations[0]?.to).toBe('/calculator?drug=norepinephrine');
     expect(r.destinations[0]?.to).not.toContain('weight');
-    expect(r.destinations[0]?.handoff).toEqual({ target: 'calculator', drug: 'norepinephrine', weightKg: 80 });
+    expect(r.destinations[0]?.handoff).toEqual({ target: 'calculator', drug: 'norepinephrine', weightKg: 80, numericEntries:{weight:{schema:'clinical-decimal/v1',whole:'80',fraction:'',unit:'kg',origin:{kind:'validated_text',raw:'80'}},age:{schema:'clinical-decimal/v1',whole:'80',fraction:'',unit:'years',origin:{kind:'validated_text',raw:'80'}}} });
     expect(r.destinations[0]?.to).not.toContain('dose=');
   });
 

@@ -55,7 +55,9 @@ it('does not propose the remaining valid weight when the same query has an inval
   expect(resolveFast('SYNTHETIC peso 70 kg, peso 70,5 kg').weightKg).toBeNull();
 });
 it.each(['0,5','1.000','-0.5','1e3'])('document scale input does not normalize %s', raw=>{
-  expect(candidates([{key:'n',label:'SYNTHETIC',type:'number',optional:false,unit:'kg'}],[`SYNTHETIC: ${raw} kg`])).toEqual({});
+  const found=candidates([{key:'n',label:'SYNTHETIC',type:'number',optional:false,unit:'kg'}],[`SYNTHETIC: ${raw} kg`]);
+  expect(found.n).toHaveLength(1);expect(found.n![0]!.unresolved).toBe(raw==='1.000'?'ambiguous':'invalid');
+  expect(found.n![0]!.numeric).toBeUndefined();expect(found.n![0]!.source).toBe(`SYNTHETIC: ${raw} kg`);
 });
 it.each(['es','pt','en','zh'])('%s uses dot decimals without thousands separators',lang=>{
   expect(formatNumber(12345.5,lang)).toBe('12345.5');
@@ -72,7 +74,8 @@ it.each(['120.5','120,5','120e3','−120','-120'])('never truncates a pulse read
 });
 it.each(['0,5','1.000','1e3','-70','NaN'])('table-driven numeric extraction rejects %s',raw=>{
   const out=extractByRules([{kind:'number',key:'weight',labels:'weight',units:['kg'],bare:false}],`weight ${raw} kg`);
-  expect(out.values.weight).toBeUndefined();
+  expect(out.values.weight).toBe(raw==='1.000'?raw:undefined);
+  expect(out.ambiguities.some(a=>a.field==='weight')).toBe(true);
 });
 it.each(['4.5','4,5','4e3','-4','−4','NaN','Infinity','1.000'])('malformed Killip cannot leave another class selected: %s',raw=>{
   const out=extractByRules(SCORE_RULES['grace-2']!,`Killip I; Killip ${raw}`);

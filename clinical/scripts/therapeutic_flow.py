@@ -4,6 +4,7 @@ This module does not invent doses, approve a product, or replace the existing
 therapy review/export gates. Missing clinical coverage is an explicit result.
 """
 from copy import deepcopy
+from clinical_numeric_input import structured_number
 import hashlib
 import json
 from pathlib import Path
@@ -258,6 +259,29 @@ def evaluate_alerts(note, plan, facts):
     return alerts
 
 
+def _numeric_infusion_facts(facts):
+    checked, provenance = deepcopy(facts), {}
+    units={'amount_mg':'mg','base_amount_mg':'mg','final_volume_ml':'mL','dose_mcg_min':'mcg/min'}
+    for section in ('infusion_preparation','infusion_proposal'):
+        values=checked.get(section)
+        if not isinstance(values,dict):
+            continue
+        for field,unit in units.items():
+            value=values.get(field)
+            if isinstance(value,str):
+                raise ValueError('infusion numeric text requires structured decimal')
+            if isinstance(value,dict):
+                values[field]=structured_number(value,unit=unit,minimum=0,exclusive_minimum=field!='dose_mcg_min')
+                provenance[section+'.'+field]=deepcopy(value)
+    return checked,provenance
+
+
+def _attach_numeric_provenance(plan,flow,numeric_provenance):
+    if numeric_provenance:
+        flow['numeric_provenance']=numeric_provenance
+        plan['sections']['medications'] += ' Numeric representations: '+'; '.join(k+' = '+v['whole']+('.'+v['fraction'] if v['fraction'] else '')+' '+v['unit']+' (original '+v['origin'].get('raw','decimal control')+')' for k,v in numeric_provenance.items())
+
+
 def generate(payload):
     from therapeutic_plan_workflow import suggest, _sign, _metadata, _digest
     from clinical_note_support import validate_for_analysis
@@ -269,6 +293,7 @@ def generate(payload):
     facts = payload.get("facts", {})
     if not isinstance(facts, dict) or set(facts) - {"allergy_status", "medication_status", "coexisting_diagnoses", "infusion_preparation", "infusion_proposal", "parameters"}:
         raise ValueError("invalid facts")
+    facts,numeric_provenance=_numeric_infusion_facts(facts)
     for field in ("allergy_status", "medication_status"):
         if not isinstance(facts.get(field, "unknown"), str) or facts.get(field, "unknown") not in {"unknown", "reviewed_none", "documented"}:
             raise ValueError("invalid confirmed/unknown fact state")
@@ -399,6 +424,7 @@ def generate(payload):
             "Review the actual presentation, amount basis, diluent, line, monitoring and relevant patient risks. Physician validation applies to this version only.",sources=plan["source_refs"]))
     if missing and flow["completeness"] == "complete_for_scope":
         flow["completeness"] = "missing_data"
+    _attach_numeric_provenance(plan,flow,numeric_provenance)
     plan["flow"] = flow
     plan["suggested_content_digest"] = _digest(plan["sections"])
     plan["generation_token"] = _sign("therapy-draft-v1", _metadata(plan))

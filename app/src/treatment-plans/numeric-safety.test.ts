@@ -34,12 +34,12 @@ it('rejects a comma in a gram amount rather than normalizing it to an eligible r
   expect(noridem({ ...facts('70'), values: { crcl: '80' } }, { ampBase: '8,000', ampCount: '4' }).issue).toContain('Transcribir');
 });
 
-it.each(accepted)('preserves canonical parser and unrestricted manual weight %s = %s', (raw, expected) => {
+it.each(accepted)('preserves canonical parsers while enforcing the approved patient-weight domain %s = %s', (raw, expected) => {
   expect(parseDecimal(raw)).toBe(expected);
   expect(parsePositive(raw)).toBe(expected);
-  expect(facts(raw).values.weight).toBe(String(expected));
+  expect(facts(raw).values.weight).toBe(expected>=1&&expected<=180?String(expected):undefined);
   const e = { ...facts('70'), values: { weight: raw, crcl: '80' } };
-  expect(regimens('hsv').find(p => p.id === 'hikma-dialysis')!.eligible!(e)).toBe(true);
+  expect(regimens('hsv').find(p => p.id === 'hikma-dialysis')!.eligible!(e)).toBe(expected>=1&&expected<=180);
 });
 
 it('preserves existing domain limits, fractional values and KCl hundredths comparisons', () => {

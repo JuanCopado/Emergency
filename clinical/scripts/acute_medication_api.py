@@ -7,6 +7,7 @@ import tempfile
 from acid_base_hyperglycemia import calculate as hyperglycemia_calculate
 from copy import deepcopy
 from pathlib import Path
+from clinical_numeric_input import structured_number
 
 from acute_medication_contracts import (
     regimens, JBDS02_DOSE_ADVICE, JBDS02_ADVICE_PREFIX, JBDS06_WEIGHT_ADVICE, JBDS06_ADVICE_PREFIX,
@@ -579,6 +580,54 @@ def _human_report(row, inputs, result, source_revision, snapshot):
     return sections
 
 
+def _numeric_field_contract(field):
+    weight = field['key'] == 'weight_kg'
+    lower = [(field.get('minimum'), False), (field.get('exclusive_minimum'), True)]
+    upper = [(field.get('maximum'), False), (field.get('exclusive_maximum'), True)]
+    lower += [(1, False)] if weight else ([(0, True)] if field.get('positive') else [])
+    upper += [(180, False)] if weight else []
+    lows, highs = [v for v, _ in lower if v is not None], [v for v, _ in upper if v is not None]
+    low, high = max(lows) if lows else None, min(highs) if highs else None
+    match = re.search(r'\(([^()]*)\)$', field['label'])
+    return dict(unit='kg' if weight else match[1] if match else '',
+                minimum=low, maximum=high, signed=low is not None and low < 0,
+                exclusive_minimum=any(strict and value == low for value, strict in lower),
+                exclusive_maximum=any(strict and value == high for value, strict in upper),
+                integer=field.get('integer', False))
+
+
+def _numeric_inputs(row, inputs):
+    if not isinstance(inputs, dict):
+        raise ValueError('inputs must be an object')
+    normalized, provenance = deepcopy(inputs), {}
+    for field in row['fields']:
+        key = field['key']
+        if field['kind'] != 'number' or key not in inputs:
+            continue
+        value = inputs[key]
+        if isinstance(value, dict):
+            normalized[key] = structured_number(value, **_numeric_field_contract(field))
+            provenance[key] = deepcopy(value)
+        elif isinstance(value, str):
+            raise ValueError('Numeric text requires validated structured transport')
+    return normalized, provenance
+
+
+def _numeric_provenance_lines(row, provenance):
+    labels = {field['key']: field['label'] for field in row['fields']}
+    lines = []
+    for key, entry in provenance.items():
+        canonical = entry['whole'] + ('.' + entry['fraction'] if entry['fraction'] else '')
+        origin = entry['origin']
+        detail = 'Introducción estructurada de parte entera y fraccionaria'
+        if 'raw' in origin:
+            detail = 'Original: ' + origin['raw']
+        if origin['kind'] == 'explicit_choice':
+            detail += ' · lectura elegida: ' + ('decimal' if origin['interpretation'] == 'decimal' else 'entera')
+        lines.append(labels[key] + ': ' + canonical + ' ' + entry['unit'] + ' · ' + detail)
+    return lines
+
+
 def calculate_request(payload):
     if not isinstance(payload, dict) or set(payload) != {'regimen_id', 'source_revision', 'inputs'}:
         raise ValueError('Required contract: regimen_id, source_revision, inputs')
@@ -588,15 +637,21 @@ def calculate_request(payload):
     row = next((r for r in current['regimens'] if r['id'] == payload['regimen_id']), None)
     if row is None:
         raise ValueError('Unsupported indication/regimen')
-    alerts = _validate(row, payload['inputs'])
+    inputs, provenance = _numeric_inputs(row, payload['inputs'])
+    alerts = _validate(row, inputs)
     if alerts:
         return {'blocked': True, 'alerts': alerts, 'clinical_status': 'CLINICALLY_PENDING'}
-    result = _calculate(row, payload['inputs'])
+    result = _calculate(row, inputs)
+    if provenance:
+        result['numeric_input_revision'] = hashlib.sha256(json.dumps(provenance, sort_keys=True, allow_nan=False).encode()).hexdigest()
     finite_tree(result)
     snapshot = {'clinical_status': 'CLINICALLY_PENDING', 'regimen_id': row['id'],
-                'source_revision': current['source_revision'], 'inputs': deepcopy(payload['inputs']), 'result': result}
-    report = {'snapshot': snapshot, 'sections': _human_report(row, payload['inputs'], result, current['source_revision'], snapshot),
+                'source_revision': current['source_revision'], 'inputs': inputs, 'result': result,
+                **({'numeric_provenance': provenance} if provenance else {})}
+    report = {'snapshot': snapshot, 'sections': _human_report(row, inputs, result, current['source_revision'], snapshot),
               'running_header': REPORT_RUNNING_HEADER}
+    if provenance:
+        report['sections'].insert(3, ['Procedencia de las cantidades', _numeric_provenance_lines(row, provenance)])
     return {'blocked': False, 'alerts': [], 'result': result, 'report': report}
 
 

@@ -114,7 +114,8 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
   const [editing, setEditing] = useState<{ key: string; text: string } | null>(null);
   const [message, setMessage] = useState('');
 
-  const history = useMemo(() => buildClinicalHistory(state, receipts), [state, receipts]);
+  const numericLanguage=i18n.resolvedLanguage??'es';
+  const history = useMemo(() => buildClinicalHistory(state, receipts,numericLanguage), [state, receipts,numericLanguage]);
   const generated = useMemo(() => renderHistory(history, { language }), [history, language]);
   const currentHash = useMemo(() => reviewHash(history), [history]);
   const reconFields = Object.values(history.reconciliation).filter((entry: ReconFieldState) => entry.needsReview || entry.status === 'reconciled');
@@ -140,7 +141,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
   // HC-WITHDRAW-01: the restored batch returns to its original position (same batch number, value, provenance and time);
   // like any change of the batches, it invalidates the review and the confirmed reconciliation receipts.
   const restore = (doc: SourceDoc) => { setWithdrawn((list: SourceDoc[]) => list.filter(entry => entry.id !== doc.id)); setState((current: IntegrationState) => restoreInOrder(current, slot.order ?? [], doc)); };
-  const confirmValue = (entry: ReconFieldState, value: string) => setReceipts(list => [...list, { field: entry.field, value, fingerprint: entry.fingerprint,numericChoices:entry.numericChoices,numericSourceFingerprint:entry.numericSourceFingerprint }]);
+    const confirmValue = (entry: ReconFieldState, value: string) => setReceipts(list => [...list, { field: entry.field, value, fingerprint: entry.fingerprint,numericChoices:entry.numericChoices,numericSourceFingerprint:entry.numericSourceFingerprint,numericLanguage }]);
   const regenerate = () => { setFinalText(generated); setFinalSeed({ version: history.version, hashes: history.sectionHashes }); };
 
   // The panel shows the same status marks as the document: stopped medication, unconfirmed, ruled out, unknown.
@@ -240,7 +241,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
                     {entry.status === 'reconciled' && entry.value
                       ? <span data-testid="hc-recon-confirmed">{show(entry, entry.value)} ({copy.confirmed})</span>
                       : <span>({entry.status === 'conflicted' ? copy.conflicted : copy.pending}) </span>}
-                    <NumericReconciliationChoices state={entry} onChange={numericChoices=>setSlot(current=>({...current,review:current.review?{...current.review,stale:true}:null,receipts:[...current.receipts.filter(receipt=>receipt.field!==entry.field),{field:entry.field,value:'',fingerprint:entry.fingerprint,numericSourceFingerprint:entry.numericSourceFingerprint,numericChoices}]}))}/>
+                    <NumericReconciliationChoices state={entry} onChange={(numericChoices,numericLanguage)=>setSlot(current=>({...current,review:current.review?{...current.review,stale:true}:null,receipts:[...current.receipts.filter(receipt=>receipt.field!==entry.field),{field:entry.field,value:'',fingerprint:entry.fingerprint,numericSourceFingerprint:entry.numericSourceFingerprint,numericChoices,numericLanguage}]}))}/>
                     {entry.needsReview && (entry.status === 'conflicted' ? entry.options : entry.candidate ? [entry.candidate] : []).map(value => (
                       <button key={value} type="button" className="btn-ghost ml-1 min-h-[44px]" data-testid={`hc-recon-confirm-${entry.field}`}
                         onClick={() => confirmValue(entry, value)}>{entry.status === 'conflicted' ? copy.use(show(entry, value)) : copy.confirm(entry.field === 'allergy' || entry.field === 'anticoagulation' ? '' : show(entry, value)).trim()}</button>

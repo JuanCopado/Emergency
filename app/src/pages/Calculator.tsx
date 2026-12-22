@@ -73,7 +73,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   // it stays editable, is shown as taken from the episode, and typing drops that mark.
   const episodeWeight = useEpisodeWeight();
   const [weightFromEpisode, setWeightFromEpisode] = useState(() => !embedded && !params.get('weight') && episodeWeight !== null);
-  const [weight, setWeightValue] = useState<NumericEntry>(params.get('weight') ?? (!embedded && episodeWeight ? episodeWeight : ''));
+  const [weight, setWeightValue] = useState<NumericEntry>(handoff?.numericEntries?.weight??params.get('weight') ?? (!embedded && episodeWeight ? episodeWeight : ''));
   const setWeight = (value: NumericEntry) => { setWeightFromEpisode(false); setWeightValue(value); };
   const [direction, setDirection] = useState<Direction>('forward');
   const [dose, setDose] = useState<NumericEntry>(params.get('dose') ?? initialDose(drug));
@@ -452,12 +452,12 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
 
           {direction === 'forward' ? (
             <div className="grid grid-cols-[1fr_auto] items-end gap-2">
-              <NumberField key="dose" label={t('calc.dose')} contract={{unit:effectiveDoseUnit}} scope={`calculator:dose`} value={dose} onChange={setDose} error={doseError} testId="calc-dose" large />
+              <NumberField key={drugId+':dose'} label={t('calc.dose')} contract={{unit:effectiveDoseUnit}} scope={`calculator:dose`} value={dose} onChange={setDose} error={doseError} testId="calc-dose" large />
               <DoseUnitSelect options={unitOptions} value={effectiveDoseUnit} onChange={setDoseUnit} />
             </div>
           ) : (
             <div className="space-y-3">
-              <NumberField key="rate" label={t('calc.rate')} contract={{unit:'mL/h'}} scope={`calculator:rate`} value={rate} onChange={setRate} suffix="mL/h" error={rateError} testId="calc-rate" large />
+              <NumberField key={drugId+':rate'} label={t('calc.rate')} contract={{unit:'mL/h'}} scope={`calculator:rate`} value={rate} onChange={setRate} suffix="mL/h" error={rateError} testId="calc-rate" large />
               <DoseUnitSelect options={unitOptions} value={effectiveDoseUnit} onChange={setDoseUnit} label={t('calc.outputUnit')} />
             </div>
           )}

@@ -12,6 +12,7 @@ import hashlib
 import hmac
 import json
 import math
+from clinical_note_numeric import valid_therapy_context
 import os
 from pathlib import Path
 import re
@@ -150,9 +151,7 @@ def suggest(payload):
     context = payload.get("context")
     if not isinstance(selection, dict) or set(selection) != {"label", "module_id", "selection"} or not isinstance(selection.get("label"), str) or not 0 < len(selection["label"].strip()) <= 200 or selection.get("selection") not in {"diagnostic", "manual"} or not (selection.get("module_id") is None or isinstance(selection.get("module_id"), str)):
         issues.append(_issue(note, "THERAPY_SELECTION_INVALID"))
-    if not isinstance(context, dict) or set(context) != {"weight_kg", "allergies_reviewed"} or type(context.get("allergies_reviewed")) is not bool:
-        issues.append(_issue(note, "THERAPY_CONTEXT_INVALID"))
-    elif context["weight_kg"] is not None and (type(context["weight_kg"]) not in (int, float) or not math.isfinite(context["weight_kg"]) or not 0 < context["weight_kg"] <= 1000):
+    if not valid_therapy_context(context):
         issues.append(_issue(note, "THERAPY_CONTEXT_INVALID"))
     if any(x.get("severity") == "STOP" for x in issues):
         return {"blocked": True, "issues": issues, "plan": None}

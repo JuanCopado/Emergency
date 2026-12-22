@@ -1738,7 +1738,7 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
     for (const fact of item.facts) {
       if (fact.kind === 'vital') {
         if (fact.key === 'weight') continue;
-        const checks: [string, number | null][] = fact.key === 'bp' ? [['sbp', Number(fact.value.split('/')[0])], ['dbp', Number(fact.value.split('/')[1])]] : [[fact.key, fact.numeric]];
+        const checks: [string, number | null][] = fact.key === 'bp' ? [['sbp', parseDecimal(fact.value.split('/')[0]??'')], ['dbp', parseDecimal(fact.value.split('/')[1]??'')]] : [[fact.key, fact.numeric]];
         for (const [name, value] of checks) {
           const range = VITAL_RANGES[name];
           if (range && value !== null && (value < range[0] || value > range[1])) addFlag('value_implausible', 'warn', [item.key], [item.docId], { name: fact.name, value: fact.value });

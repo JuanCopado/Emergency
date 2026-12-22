@@ -6,7 +6,7 @@ import { localRevisionHeaders } from '../lib/individualTransport';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import ClinicalValue from '../components/ClinicalValue';
 import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
-import {clinicalNumber,decimalBoundary,numericText,type NumericEntry,type NumericContract} from '../lib/clinicalNumber';
+import {clinicalNumber, numericTransport,decimalBoundary,numericText,type NumericEntry,type NumericContract} from '../lib/clinicalNumber';
 import {useNumericEntries} from '../lib/useNumericEntries';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -39,14 +39,16 @@ const numericContract=(field:Field):NumericContract=>({unit:numericUnit(field),i
   ...(field.minimum!==undefined?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!==undefined?{maximum:decimalBoundary(field.maximum)}:{}),
   ...(field.exclusive_minimum!==undefined?{minimum:decimalBoundary(field.exclusive_minimum),exclusiveMinimum:true}:{}),
   ...(field.exclusive_maximum!==undefined?{maximum:decimalBoundary(field.exclusive_maximum),exclusiveMaximum:true}:{}),
-  ...(field.key==='weight_kg'?{minimum:decimalBoundary(Math.max(1,field.minimum??1)),maximum:decimalBoundary(Math.min(180,field.maximum??180))}:{})});
+  ...(field.key==='weight_kg'?{minimum:decimalBoundary(Math.max(1,field.minimum??1,field.exclusive_minimum??1)),maximum:decimalBoundary(Math.min(180,field.maximum??180,field.exclusive_maximum??180)),
+    exclusiveMinimum:field.exclusive_minimum!==undefined&&field.exclusive_minimum>=Math.max(1,field.minimum??1),
+    exclusiveMaximum:field.exclusive_maximum!==undefined&&field.exclusive_maximum<=Math.min(180,field.maximum??180)}:{})});
 
-export default function AcuteMedications({initialRegimen, embedded = false, initialValues}:{initialRegimen?:string; embedded?:boolean; initialValues?:Record<string,string>} = {}) {
+export default function AcuteMedications({initialRegimen, embedded = false, initialValues}:{initialRegimen?:string; embedded?:boolean; initialValues?:Record<string,NumericEntry>} = {}) {
   const ui = useClinicalUi();
   const display = (value: unknown) => value == null ? ui("No especificado en la fuente; requiere verificación profesional") : <ClinicalValue value={typeof value==='string'?acuteLabel(value):value} />;
   const [catalog, setCatalog] = useState<Catalog>();
   const [group, setGroup] = useState('');
-  const [id, setId] = useState('');
+  const [id, setId] = useState(initialRegimen??'');
   const numeric=useNumericEntries(`acute:${id}`);
   const [values, setValues] = useState<Record<string,string>>({});
   const episodeWeight = useEpisodeWeight();
@@ -74,17 +76,28 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     setGroup(match.group); setId(match.id);
     // Detected data only fills the numeric inputs this contract defines; every confirmation stays unchecked.
     const keys = new Set(match.fields.filter(f => f.kind === 'number').map(f => f.key));
-    setValues(Object.fromEntries(Object.entries(initialValues ?? {}).filter(([key]) => keys.has(key))));
+    setValues(Object.fromEntries(Object.entries(initialValues ?? {}).filter(([key]) => keys.has(key)).map(([key,value])=>[key,numericText(value)])));
   }, [catalog, requested]); // eslint-disable-line react-hooks/exhaustive-deps
+  const initialNumericSeed=useRef('');
+  const rememberInitial=numeric.remember;
+  useEffect(()=>{
+    const identity=`${catalog?.source_revision}:${id}`;
+    if(!id||id!==requested||!catalog||initialNumericSeed.current===identity)return;
+    initialNumericSeed.current=identity;
+    const row=catalog.regimens.find(r=>r.id===id);
+    for(const field of row?.fields??[])if(field.kind==='number'&&typeof initialValues?.[field.key]==='object')rememberInitial(field.key,initialValues[field.key]!);
+  },[catalog,id,requested,initialValues,rememberInitial]);
   const clear = () => {revision.current++; setOutcome(undefined); setConfirmed(false); setCalculation(undefined); setError(''); setBusy(false);};
   const regimen = catalog?.regimens.find(r => r.id === id);
   // Episode continuity: weight already written in the note pre-fills an empty field (read-only, editable, flagged).
   const hasWeightField = !!regimen?.fields.some(f => f.key === 'weight_kg');
+  const {remember:rememberNumeric}=numeric;
   useEffect(() => {
     if (embedded || !hasWeightField || episodeWeight === null) return;
-    setValues(v => v.weight_kg ? v : {...v, weight_kg: episodeWeight});
+    rememberNumeric('weight_kg',episodeWeight);
+    setValues(v => v.weight_kg ? v : {...v, weight_kg: numericText(episodeWeight)});
     setWeightFromEpisode(true);
-  }, [id, hasWeightField, episodeWeight, embedded]);
+  }, [id, hasWeightField, episodeWeight, embedded,rememberNumeric]);
   async function calculate(event:FormEvent) {
     event.preventDefault(); clear();
     if (!catalog || !regimen) return;
@@ -98,7 +111,10 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
         if (f.kind === 'number') {
           const integerGate = f.integer === true || (typeof f.expected === 'number' && Number.isInteger(f.expected));
           const parsed = clinicalNumber(numeric.entry(f.key,value,numericUnit(f)),{...numericContract(f),integer:integerGate});
-          if (parsed === null) throw new Error(`${acuteLabel(f.label)}: ${t('scores.invalidNumber')}`);
+          if (parsed === null) {
+            if(f.key==='weight_kg'&&parsePatientWeight(numeric.entry(f.key,value,numericUnit(f)))!==null)throw new Error(ui("El peso no cumple los límites específicos de esta pauta."));
+            throw new Error(`${acuteLabel(f.label)}: ${t('scores.invalidNumber')}`);
+          }
           const number = f.key === 'weight_kg' ? parsePatientWeight(numeric.entry(f.key,value,numericUnit(f))) : parsed;
           if (f.key === 'weight_kg') {
             if (number === null) throw new Error(ui("El peso debe estar entre 1 y 180 kg, ambos incluidos."));
@@ -109,7 +125,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
             }
           }
           if (number === null) throw new Error(ui("{{label}}: introduce un número finito con punto decimal.", {label:f.label}));
-          inputs[f.key] = number;
+          inputs[f.key] = numericTransport(numeric.entry(f.key,value,numericUnit(f)),{...numericContract(f),integer:integerGate});
         } else inputs[f.key] = f.kind === 'boolean' ? value === 'yes' : value;
       }
       const body = {regimen_id:id, source_revision:catalog.source_revision, inputs};
@@ -234,7 +250,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
           const control=Array.from(e.currentTarget.form?.querySelectorAll<HTMLElement>('[data-field]')??[]).find(x=>x.dataset.field===pending[0]?.key);
           control?.focus();
         }}>{tr('Ir al primer dato pendiente','Ir para o primeiro dado em falta')} · {acuteLabel(pending[0].label)}</button>}
-        {weightFromEpisode && values.weight_kg === episodeWeight && <p className="text-sm text-muted" role="note" data-testid="episode-prefill-note">{ui("Peso tomado del episodio actual; compruébelo con este paciente.")}</p>}
+        {weightFromEpisode && values.weight_kg === (episodeWeight===null?null:numericText(episodeWeight)) && <p className="text-sm text-muted" role="note" data-testid="episode-prefill-note">{ui("Peso tomado del episodio actual; compruébelo con este paciente.")}</p>}
         <button type="submit" className="btn-primary" disabled={busy}>{ui("Comprobar y calcular")}</button>
       </form></details>
     </>}

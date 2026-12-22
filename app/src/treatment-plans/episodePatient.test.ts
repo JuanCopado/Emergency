@@ -30,11 +30,13 @@ describe('structured facts for the current episode',()=>{
     const workspaceText='Madre de 35 años 70 kg\nPeso ideal: 60 kg\nPaciente: peso previo 80 kg hace 2 años';
     expect(episodePlanFacts({...blank,workspaceText}).values).toEqual({});
   });
-  it('supports explicit months and heavy adult weights while excluding malformed values',()=>{
+  it('supports explicit months and the approved patient-weight domain while retaining excluded observations',()=>{
     expect(episodePlanFacts({...blank,age:'12',ageUnit:'months'}).values.age).toBe('1');
     expect(episodePlanFacts({...blank,age:'216',ageUnit:'months'}).values.age).toBe('18');
     expect(episodePlanFacts({...blank,age:'35abc',therapyWeight:'7e1'}).values).toEqual({});
-    expect(episodePlanFacts({...blank,age:'35',therapyWeight:'200'}).values.weight).toBe('200');
+    const outside=episodePlanFacts({...blank,age:'35',therapyWeight:'200'});
+    expect(outside.values.weight).toBeUndefined();expect(outside.conflicts).toContain('weight');expect(outside.facts.weight?.some(o=>o.literal==='200')).toBe(true);
+    expect(episodePlanFacts({...blank,age:'35',therapyWeight:'180'}).values.weight).toBe('180');
   });
   it('excludes a prior or discarded source',()=>{
     const workspaceText='Paciente de 35 años. Peso actual 70 kg.\nAlergias: Penicilina\nMedicación habitual: Metformina';

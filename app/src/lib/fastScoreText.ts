@@ -1,3 +1,4 @@
+import {canonicalDecimal,AMBIGUOUS_DECIMAL} from './clinicalNumber';
 import { parseDecimal, parseMatchedDecimal, NUMERIC_TOKEN_PATTERN } from './format';
 // Natural-language reading of the text typed or dictated in FAST for three admitted scores whose inputs can be
 // read without guessing: NEWS2, CURB-65 and the Glasgow Coma Scale. It only extracts what is written, with its unit.
@@ -26,20 +27,22 @@ export function live(text: string, pattern: string): RegExpMatchArray[] {
 export const num = (raw: string) => parseDecimal(raw) ?? NaN;
 const labelled = (labels: string, value: string) => `${LETTER}(?:${labels})\\s*(?:de|del|of|es|is|:|=|a)?\\s*${value}`;
 
-type Read = { value: string | null; conflict: boolean };
+type Read = { value: string | null; conflict: boolean;pending?:string };
 
 function readOne(text: string, pattern: string, group = 1, accept: (n: number) => boolean = () => true): Read {
-  const values = new Set<string>();
+  const values = new Map<string,string>();
   for (const match of live(text, pattern)) {
     const raw = match[group];
     const n=parseMatchedDecimal(text,match,group);
-    if (raw !== undefined && n!==null && accept(n)) values.add(String(n));
+    if (raw !== undefined && n!==null && accept(n)) values.set(canonicalDecimal(raw)!,raw);
   }
-  return { value: values.size === 1 ? [...values][0] ?? null : null, conflict: values.size > 1 || live(text,pattern).some(m=>parseMatchedDecimal(text,m,group)===null) };
+  const only=live(text,pattern);
+  const pending=only.length===1&&AMBIGUOUS_DECIMAL.test(only[0]?.[group]??'')?only[0]?.[group]:undefined;
+  return {pending, value: values.size === 1 ? [...values.values()][0] ?? null : null, conflict: values.size > 1 || live(text,pattern).some(m=>parseMatchedDecimal(text,m,group)===null) };
 }
 
 function put(out: Extraction, key: string, read: Read) {
-  if (read.conflict) out.ambiguities.push({ field: key, reason: 'conflict' });
+  if (read.conflict) {if(read.pending)out.values[key]=read.pending;out.ambiguities.push({ field: key, reason: 'conflict' });}
   else if (read.value !== null) out.values[key] = read.value;
 }
 

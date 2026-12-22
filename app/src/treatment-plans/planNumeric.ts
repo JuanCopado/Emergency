@@ -18,6 +18,7 @@ export function readPlanNumber(context:Record<string,PlanContextValue>,field:str
   const entries=context.numericEntries;
   const saved=entries&&typeof entries==='object'&&!Array.isArray(entries)?entries[field]:undefined;
   const unit=planNumericUnit(context,field);
+  if(['glucose','postGlucose','gasCo2'].includes(field)&&!unit)return null;
   const low=field==='weight'||field==='resuscitationWeight'?Math.max(1,min):min;
   const high=field==='weight'||field==='resuscitationWeight'?Math.min(180,max):max;
   const value=saved&&numericText(saved)===raw?clinicalNumber(saved,{unit,minimum:String(low),maximum:String(high)}):/^\d+(?:\.\d+)?$/.test(raw)?parseDecimal(raw):null;

@@ -35,6 +35,7 @@ export function NumberField({ label, value, onChange, suffix, hint, error, id, t
       </label>
       <div className="flex items-stretch">
         <ClinicalNumericInput
+          aria-label={label}
           contract={contract}
           scope={scope ?? inputId}
           id={inputId}

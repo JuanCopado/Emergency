@@ -1,4 +1,4 @@
-import {parseDecimal} from '../../lib/format';
+import {parseDecimal,parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from '../../lib/format';
 import {numericText,type ClinicalDecimal} from '../../lib/clinicalNumber';
 /**
  * HC-LIBRE-CENTRAL-P1-20261205 (issue #208): free clinical text -> structured clinical history.
@@ -187,9 +187,12 @@ const SEX_PATTERNS = [
   /\bdo sexo (masculino|feminino)\b/,
 ];
 const AGE_PATTERNS = [
-  /\b(?:varon|hombre|mujer|homem|mulher|paciente|doente|utente|masculino|femenino|feminino|male|female|nino|nina|crianca)\b[^.;]{0,30}?\b(?:de|con|com|,)?\s*(\d{1,3})\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/,
-  /\bedad\s*[:=]?\s*(\d{1,3})\b/, /\bidade\s*[:=]?\s*(\d{1,3})\b/, /\b(\d{1,3})\s*(?:anos|years?) de (?:edad|idade)\b/, /\b(\d{1,3})-year-old\b/,
-];
+  new RegExp("\\b(?:varon|hombre|mujer|homem|mulher|paciente|doente|utente|masculino|femenino|feminino|male|female|nino|nina|crianca)\\b[^.;]{0,30}?\\b(?:de|con|com|,)?\\s*(__NUMERIC__)\\s*(?:anos|a\\.|years?)\\b(?!\\s*(?:de evolucion|de evolucao|atras|ago))".replace('__NUMERIC__',NUMERIC_TOKEN_PATTERN)),
+  new RegExp("\\bedad\\s*[:=]?\\s*(__NUMERIC__)\\b".replace('__NUMERIC__',NUMERIC_TOKEN_PATTERN)),
+  new RegExp("\\bidade\\s*[:=]?\\s*(__NUMERIC__)\\b".replace('__NUMERIC__',NUMERIC_TOKEN_PATTERN)),
+  new RegExp("\\b(__NUMERIC__)\\s*(?:anos|years?) de (?:edad|idade)\\b".replace('__NUMERIC__',NUMERIC_TOKEN_PATTERN)),
+  new RegExp("\\b(__NUMERIC__)-year-old\\b".replace('__NUMERIC__',NUMERIC_TOKEN_PATTERN)),
+ ];
 
 const DEMOGRAPHIC_ONLY = /^(?:(?:el |la |o |a )?(?:paciente|doente|utente)\s+)?(?:varon|hombre|mujer|homem|mulher|male|female|paciente|doente)?[\s,]*(?:de\s+|com\s+|con\s+)?\d{1,3}\s*(?:anos|a\.|years?)(?:\s+de\s+(?:edad|idade))?\.?$/;
 
@@ -207,7 +210,8 @@ function demographicsOf(items: Item[], state: IntegrationState, batches: Map<str
     }
     for (const re of AGE_PATTERNS) {
       const match = re.exec(folded);
-      if (match && Number(match[1]) <= 120) { age.push({ value: String(Number(match[1])), provenance }); break; }
+      const value=match?parseMatchedDecimal(folded,match):null;
+      if (value!==null&&Number.isInteger(value)&&value<=120) { age.push({ value: String(value), provenance }); break; }
     }
   }
   return { age, sex };
@@ -432,8 +436,8 @@ function medMentionsOf(items: Item[], state: IntegrationState, batches: Map<stri
 }
 
 /* ---------- HC-PLAN-01: reconciliation of critical values ---------- */
-function reconciliationOf(items: Item[], batches: Map<string, number>, receipts: ReconReceipt[]): Reconciliation {
-  return reconcile(items.map(item => ({ id: item.key, text: item.text, docId: item.docId, order: (batches.get(item.docId) ?? 0) * 1e7 + item.start, offset: item.start })), receipts);
+function reconciliationOf(items: Item[], batches: Map<string, number>, receipts: ReconReceipt[],numericLanguage?:string): Reconciliation {
+  return reconcile(items.map(item => ({ id: item.key, text: item.text, docId: item.docId, order: (batches.get(item.docId) ?? 0) * 1e7 + item.start, offset: item.start })), receipts,numericLanguage);
 }
 
 export function historyVersion(state: IntegrationState): string {
@@ -441,11 +445,11 @@ export function historyVersion(state: IntegrationState): string {
 }
 
 /** Build the structured clinical history from all batches entered so far (any order, any number of batches). */
-export function buildClinicalHistory(state: IntegrationState, receipts: ReconReceipt[] = []): ClinicalHistory {
+export function buildClinicalHistory(state: IntegrationState, receipts: ReconReceipt[] = [],numericLanguage?:string): ClinicalHistory {
   const note = integrate(state, { narrative: true });
   const batches = batchOf(state);
   const visible = note.items.filter(item => item.text.trim());
-  const reconciliation = reconciliationOf(visible, batches, receipts);
+  const reconciliation = reconciliationOf(visible, batches, receipts,numericLanguage);
   const roles = new Map<string, NonNullable<Entry['reconciliation']>>();
   for (const field of Object.values(reconciliation)) {
     if (field.status === 'absent' || field.status === 'single') continue;

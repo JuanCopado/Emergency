@@ -98,3 +98,17 @@ def structured_number(value, *, unit, minimum=None, maximum=None, integer=False,
     if precision is not None and len(fraction) > precision:
         raise ValueError('decimal precision exceeded')
     return _engine_number(text, minimum, maximum, exclusive_minimum, exclusive_maximum, integer)
+
+
+def unambiguous_entry(raw, unit):
+    """Source token evidence, not an interpretation or source authentication."""
+    if not isinstance(raw, str) or AMBIGUOUS.fullmatch(raw):
+        return None
+    try:
+        whole, _, fraction = _canonical(raw).partition('.')
+        entry = dict(schema=SCHEMA, whole=whole, fraction=fraction, unit=unit,
+                     origin=dict(kind='validated_text', raw=raw))
+        structured_number(entry, unit=unit)
+        return entry
+    except (ValueError, TypeError):
+        return None

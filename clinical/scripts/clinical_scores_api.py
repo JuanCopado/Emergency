@@ -166,12 +166,13 @@ def calculate_request(payload):
     if set(values)-known:
         raise ValueError('Unknown input field')
     inputs = {}
-    provenance = _numeric_provenance(values)
+    provenance = {}
     for f in FORMS[sid]:
         field = f['key']
         if _skip_extended_field(sid, field, inputs):
             continue
         value = values.get(field)
+        original_value = value
         if value is None:
             if f['optional']:
                 continue
@@ -181,6 +182,7 @@ def calculate_request(payload):
             _validate_numeric_field(f, value)
         elif not any(type(value) is type(o['value']) and value==o['value'] for o in f['options']):
             raise ValueError(f"{f['label']}: unsupported value")
+        provenance.update(_numeric_provenance({field: original_value}))
         parts = f['key'].split('.')
         target = inputs
         for part in parts[:-1]:

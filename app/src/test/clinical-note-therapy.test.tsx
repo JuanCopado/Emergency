@@ -1,3 +1,4 @@
+import {clinicalNumber} from '../lib/clinicalNumber';
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -318,7 +319,7 @@ describe('Exact therapeutic plan review', () => {
     const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
     change(THERAPY_COPY.es.flowQuery, 'SYNTHETIC_UNRELATED_QUERY');
     expect(request.note.encounter.age).toEqual({ years: null, months: 8 });
-    expect(request.context).toEqual({ weight_kg: 8.2, allergies_reviewed: true });
+    expect(request.context).toEqual({ weight_kg:8.2,allergies_reviewed:true,numeric_provenance:{weight_kg:expect.objectContaining({schema:'clinical-decimal/v1',unit:'kg',origin:{kind:'validated_text',raw:'8.2'}})}});
     // Only what the physician recorded: reviewed allergies with none listed, medication not recorded (never a negative).
     expect(request.facts).toMatchObject({ allergy_status: 'reviewed_none', medication_status: 'unknown' });
     expect(screen.getByText('Pediatría')).toBeInTheDocument();
@@ -616,10 +617,10 @@ describe('Exact therapeutic plan review', () => {
     change('Cantidad (mg)', '2,5');
     expect(screen.getByText(THERAPY_COPY.es.prepInvalid)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Consultar' }));
-    await waitFor(() => expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(1));
-    const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
-    expect(request.facts?.infusion_preparation).toBeUndefined();
-    expect(request.intent.query).toBe('perfusión de isoprenalina, BAV completo, 80 años');
+    await waitFor(() => expect(screen.getAllByRole('alert').some(el=>el.textContent?.includes(THERAPY_COPY.es.prepInvalid))).toBe(true));
+    expect(api.generateTherapeuticFlow).not.toHaveBeenCalled();
+    expect(screen.getByLabelText('Cantidad (mg)')).toHaveValue('2,5');
+    expect(screen.getByLabelText('Consulta o petición')).toHaveValue('perfusión de isoprenalina, BAV completo, 80 años');
   });
 
   it('sends a manual label without a catalogue module as the canonical query, with the explicit status and origin', async () => {
@@ -809,7 +810,8 @@ describe('Exact therapeutic plan review', () => {
     };
     vi.mocked(api.generateTherapeuticFlow).mockImplementation(async request => {
       const response = flowResponse(request);
-      const volume = request.facts?.infusion_proposal?.final_volume_ml ?? null;
+      const rawVolume = request.facts?.infusion_proposal?.final_volume_ml;
+      const volume = typeof rawVolume==='object'?clinicalNumber(rawVolume,{unit:'mL'}):rawVolume??null;
       const flow: TherapeuticFlow = { ...response.flow, infusion_proposal: { ...proposal, selected_final_volume_ml: volume } };
       if (response.plan) response.plan.flow = flow;
       return { ...response, flow };

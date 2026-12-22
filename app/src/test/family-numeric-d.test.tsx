@@ -15,7 +15,7 @@ it('projects only the explicitly resolved weight and revalidates its unit and 1â
   const chosen=structuredDecimal('70.125','kg',{kind:'explicit_choice',raw:'70.125',interpretation:'decimal'})!;
   let entry:NumericEntry=chosen;
   const read:NumericReader=(field,raw)=>field==='actual_weight_kg'?entry:raw;
-  expect(snapshotPlan([line],patient,s=>s,undefined,read)[0]?.body.patient).toMatchObject({actual_weight_kg:70.125});
+  expect(snapshotPlan([line],patient,s=>s,undefined,read)[0]?.body.patient).toMatchObject({actual_weight_kg:chosen});
   entry={...chosen,unit:'mg'};
   expect(()=>snapshotPlan([line],patient,s=>s,undefined,read)).toThrow();
   entry=structuredDecimal('70125','kg',{kind:'explicit_choice',raw:'70.125',interpretation:'integer'})!;

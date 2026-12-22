@@ -1,5 +1,5 @@
 import {observationIdentity,resolveNumericObservation,validNumericChoices,unambiguousQuantity,type NumericChoices} from './numericReconciliation';
-import type {ClinicalDecimal} from '../lib/clinicalNumber';
+import {clinicalNumber,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
 import {parseDecimal,parseMatchedDecimal} from '../lib/format';
 /**
  * HC-PLAN-01 (issue #208/#207): reconciliation of critical facts written in free text before any dependent calculation.
@@ -21,6 +21,7 @@ export const RECON_FIELDS: readonly ReconField[] = ['weight', 'age', 'bp', 'gluc
 /** One written fragment (an engine item, a line or a value typed in a form field). */
 export type ReconSource = {
   id: string; text: string; docId: string;
+  quantity?:ClinicalDecimal;
   /** Written order of the fragment across batches (batch first, then offset). */
   order: number;
   /** Offset of the fragment inside its document, when known. */
@@ -51,10 +52,10 @@ export type ReconFieldState = {
   written: Record<string, string>;
   superseded: ReconObservation[]; observations: ReconObservation[];
   calcAllowed: boolean; needsReview: boolean; fingerprint: string;
-  numericSourceFingerprint?:string;numericChoices?:NumericChoices;
+  numericSourceFingerprint?:string;numericChoices?:NumericChoices;numericLanguage?:string;
 };
 /** Clinician receipt: valid only for the exact fingerprint and value it names. */
-export type ReconReceipt = { field: ReconField; value: string; fingerprint: string; numericSourceFingerprint?:string; numericChoices?:NumericChoices };
+export type ReconReceipt = { field: ReconField; value: string; fingerprint: string; numericSourceFingerprint?:string; numericChoices?:NumericChoices;numericLanguage?:string };
 export type Reconciliation = Record<ReconField, ReconFieldState>;
 
 /** Values no longer current: those replaced by a correction and, once the clinician confirms one, every other value written. */
@@ -113,10 +114,15 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
   const base = { sourceId: source.id, docId: source.docId, order: source.order, literal: source.text };
   if (source.field) {
     const value = source.text.trim();
-    const quantity=(source.field==='weight'||source.field==='age')&&source.text===value?unambiguousQuantity(value,source.field==='weight'?'kg':'years'):null;
-    return value ? [{ ...base, field: source.field, value: source.field === 'weight' || source.field === 'age' ? num(value) : value, unit: null, offset, role: 'stated', written: value,
+    const unit=source.field==='weight'?'kg':'years';
+    const supplied=source.quantity;
+    const validSupplied=(source.field==='weight'||source.field==='age')&&supplied&&clinicalNumber(supplied,{unit,...(source.field==='weight'?{minimum:'1',maximum:'180'}:{})})!==null&&
+      (numericText(supplied)===source.text||supplied.origin.kind!=='decimal_control'&&supplied.origin.raw===source.text);
+    const candidate=validSupplied?supplied:!supplied&&(source.field==='weight'||source.field==='age')&&source.text===value?unambiguousQuantity(value,unit):null;
+    const quantity=candidate&&clinicalNumber(candidate,{unit,...(source.field==='weight'?{minimum:'1',maximum:'180'}:{minimum:'0',maximum:'120'})})!==null?candidate:null;
+    return value ? [{ ...base, field: source.field, value:quantity?numericText(quantity):source.field === 'weight' || source.field === 'age' ? num(value) : value, unit: null, offset, role: 'stated', written: value,
       ...(quantity?{quantities:[quantity]}:{}),
-      ...((source.field==='weight'||source.field==='age')&&parseDecimal(value)===null?{numericInvalid:true as const}:{}) }] : [];
+      ...((source.field==='weight'||source.field==='age')&&!quantity?{numericInvalid:true as const}:{}) }] : [];
   }
   const folded = fold(source.text);
   // A correction cue applies only to its own sentence: «Corrección: la creatinina es 1,6 mg/dL. Peso 62 kg.» corrects creatinine only.
@@ -206,10 +212,10 @@ export function observationsOf(source: ReconSource): ReconObservation[] {
 const fingerprintOf = (observations: ReconObservation[]) =>
   `${observations[0]?.field ?? 'none'}-${fnv(JSON.stringify(observations.map(entry => [entry.value, entry.role, entry.docId, entry.offset, entry.sourceId])))}`;
 
-function stateOf(field: ReconField, observations: ReconObservation[], receipts: ReconReceipt[]): ReconFieldState {
+function stateOf(field: ReconField, observations: ReconObservation[], receipts: ReconReceipt[],numericLanguage?:string): ReconFieldState {
   const originalFingerprint=fingerprintOf(observations);
   const numericSourceFingerprint=JSON.stringify(observations.map(observationIdentity));
-  const numericChoices:NumericChoices=Object.assign({},...receipts.filter(entry=>entry.field===field&&entry.numericSourceFingerprint===numericSourceFingerprint).map(entry=>entry.numericChoices??{}));
+  const numericChoices:NumericChoices=Object.assign({},...receipts.filter(entry=>entry.field===field&&entry.numericSourceFingerprint===numericSourceFingerprint&&(!numericLanguage||entry.numericLanguage===numericLanguage)).map(entry=>entry.numericChoices??{}));
   const acceptedChoices=validNumericChoices(observations,numericChoices);
   observations=observations.map(entry=>resolveNumericObservation(entry,acceptedChoices));
   const effectiveChoices=acceptedChoices;
@@ -218,7 +224,7 @@ function stateOf(field: ReconField, observations: ReconObservation[], receipts: 
   const receipt = [...receipts].reverse().find(entry => entry.field === field && entry.fingerprint === fingerprint);
   const written: Record<string, string> = {};
   for (const entry of observations) written[entry.value] ??= entry.written;
-  const empty = { field, observations, fingerprint, numericSourceFingerprint,numericChoices:effectiveChoices, written, superseded: [] as ReconObservation[] };
+  const empty = { field, observations, fingerprint, numericSourceFingerprint,numericChoices:effectiveChoices,...(numericLanguage?{numericLanguage}:{}), written, superseded: [] as ReconObservation[] };
   if (!observations.length) return { ...empty, status: 'absent', value: null, candidate: null, options: [], calcAllowed: false, needsReview: false };
   // A malformed observation is not absence. A receipt selecting another value
   // cannot silently erase it; require an explicit, later canonical correction.
@@ -255,9 +261,9 @@ function stateOf(field: ReconField, observations: ReconObservation[], receipts: 
 }
 
 /** Reconcile every critical field from the written fragments of one episode. */
-export function reconcile(sources: ReconSource[], receipts: ReconReceipt[] = []): Reconciliation {
+export function reconcile(sources: ReconSource[], receipts: ReconReceipt[] = [],numericLanguage?:string): Reconciliation {
   const all = [...sources].sort((a, b) => a.order - b.order || (a.offset ?? 0) - (b.offset ?? 0)).flatMap(observationsOf);
-  return Object.fromEntries(RECON_FIELDS.map(field => [field, stateOf(field, all.filter(entry => entry.field === field), receipts)])) as Reconciliation;
+  return Object.fromEntries(RECON_FIELDS.map(field => [field, stateOf(field, all.filter(entry => entry.field === field), receipts,numericLanguage)])) as Reconciliation;
 }
 
 /** Fields whose dependent calculations must stay blocked (pending correction review or unresolved conflict). */

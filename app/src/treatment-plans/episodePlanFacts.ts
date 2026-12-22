@@ -1,3 +1,4 @@
+import {episodeNumber} from './episodeNumeric';
 import type {PlanContextValue} from './planNumeric';
 import {AMBIGUOUS_DECIMAL,clinicalNumber,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
 import {parseDecimal,parseMatchedDecimal} from '../lib/format';
@@ -43,6 +44,8 @@ export {names as episodeFactNames};
 
 export type PlanFactReceipt = ReconReceipt & {episodeId:string;sourceRevision:number};
 type ContextSource = {
+  numericLanguage?:string;
+  noteNumericEntries?:Record<string,ClinicalDecimal>;
   episodeId?:string;sourceRevision?:number;
   workspaceText:string;
   integration:IntegrationState;
@@ -243,9 +246,11 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const current=note.items.filter(item=>item.scope==='current'&&!item.superseded&&!item.resolved);
   const replaced=new Set(note.replaced.map(r=>[r.itemKey,r.factKey].join('/')));
   const episodeField={document:'Dato revisado en el episodio',date:null,time:null};
-  const rawAge=/^\d+(?:\.\d+)?$/u.test(source.age)?parseDecimal(source.age):null;
+  const ageEntry=source.noteNumericEntries?.age;
+  const rawAge=ageEntry&&numericText(ageEntry)===source.age?clinicalNumber(ageEntry,{unit:source.ageUnit}):/^\d+(?:\.\d+)?$/u.test(source.age)?parseDecimal(source.age):null;
   const age=rawAge===null?null:rawAge/(source.ageUnit==='months'?12:1);
-  const manualWeight=/^\d+(?:\.\d+)?$/u.test(source.therapyWeight)?parseDecimal(source.therapyWeight):null;
+  const weightEntry=source.noteNumericEntries?.therapyWeight;
+  const manualWeight=weightEntry&&numericText(weightEntry)===source.therapyWeight?clinicalNumber(weightEntry,{unit:'kg',minimum:'1',maximum:'180'}):/^\d+(?:\.\d+)?$/u.test(source.therapyWeight)?parseDecimal(source.therapyWeight):null;
   if(source.age!==''&&rawAge===null&&!(source.ageUnit==='years'&&AMBIGUOUS_DECIMAL.test(source.age)))held.add('age');
   if(source.therapyWeight!==''&&manualWeight===null&&!AMBIGUOUS_DECIMAL.test(source.therapyWeight))held.add('weight');
   if(age!==null&&age>=0&&age<=120)add('age',String(age),{...episodeField,literal:source.age});
@@ -418,13 +423,13 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   // or incompatible critical value is withheld (no calculation) until a clinician confirms it; only the confirmed value
   // is then used, and any later change invalidates the confirmation. The superseded value is never used.
   const reconSources:ReconSource[]=[];
-  if(source.therapyWeight!=='')reconSources.push({id:'form-weight',text:source.therapyWeight,docId:'episode',order:0,field:'weight'});
+  if(source.therapyWeight!=='')reconSources.push({id:'form-weight',text:source.therapyWeight,quantity:weightEntry,docId:'episode',order:0,field:'weight'});
   const staleItems=new Set(note.flags.filter(flag=>flag.code==='outdated').flatMap(flag=>flag.itemKeys));
   current.filter(item=>{const date=effectiveDate(item);return !staleItems.has(item.key)&&(!note.referenceDate||date===null||date===note.referenceDate);})
     .forEach((item,index)=>reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,order:index+1}));
   // Include independently entered demographics and measured vitals in the same review footprint.
-  if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:String(age),docId:'episode',order:0,field:'age'});
-  else if(source.age!==''&&source.ageUnit==='years')reconSources.unshift({id:'form-age',text:source.age,docId:'episode',order:0,field:'age'});
+  if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:String(age),...(source.ageUnit==='years'?{quantity:ageEntry}:{}),docId:'episode',order:0,field:'age'});
+  else if(source.age!==''&&source.ageUnit==='years')reconSources.unshift({id:'form-age',text:source.age,quantity:ageEntry,docId:'episode',order:0,field:'age'});
   for(const [index,vital] of (source.vitalSets??[]).entries()){
     if(manualBaselineLabel.test(vital.time_label??''))continue;
     if(vital.bp)reconSources.unshift({id:'vital-'+index,text:vital.bp.replace(/\s*(?:mmHg)?\s*$/iu,'').replace(/\s/g,''),docId:'episode',order:0,field:'bp'});
@@ -434,7 +439,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const needsReview:ReconField[]=[];
   const receipts=(source.reconciliationReceipts??[]).filter(r=>Boolean(source.episodeId)&&Number.isSafeInteger(source.sourceRevision)&&
     r.episodeId===source.episodeId&&r.sourceRevision===source.sourceRevision);
-  for(const state of Object.values(reconcile(reconSources,receipts))){
+  for(const state of Object.values(reconcile(reconSources,receipts,source.numericLanguage))){
     if(state.calcAllowed&&state.value){
       const observation=state.observations.find(entry=>entry.value===state.value&&entry.quantities);
       const targets=(RECON_TO_FIELDS[state.field]??[]).filter(key=>key!=='glucoseUnit');
@@ -520,7 +525,7 @@ export function contextForPlan<T extends Record<string,PlanContextValue>>(local:
   if(episode.conflicts.includes('recentAnticoagulant'))merged.lyticClear=false;
   if(episode.needsReview.includes('anticoagulation'))merged.recentAnticoagulant='';
   if(episode.needsReview.includes('creatinine')){merged.crcl='';merged.egfr='';}
-  if(episode.blocking || (episode.values.age!==undefined && Number(episode.values.age)<18)){
+  if(episode.blocking || (episode.values.age!==undefined && !(episodeNumber(episode,'age')>=18))){
     for(const key of Object.keys(merged))if(key!=='caseText')merged[key]=key==='numericEntries'?{}:typeof merged[key]==='boolean'?false:'';
   }
   return merged as T;
@@ -533,7 +538,7 @@ export function isEpisodeField(facts:EpisodePlanFacts,key:string){
 
 export function episodeActionBlocks(episode:EpisodePlanFacts, lines:{id:string;name:string;dose:string;route:string;timing:string}[]):ActionBlock[] {
   const blocked:ActionBlock[]=[];
-  if(episode.blocking||episode.values.age!==undefined&&Number(episode.values.age)<18){
+  if(episode.blocking||episode.values.age!==undefined&&!(episodeNumber(episode,'age')>=18)){
     blocked.push({targets:['*'],reason:'Conciliar datos de la historia y confirmar el alcance de adulto antes de validar.'});
   }
   if(episode.conflicts.length){

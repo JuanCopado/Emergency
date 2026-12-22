@@ -1,4 +1,7 @@
+import {ClinicalNumericInput} from '../components/ClinicalNumericInput';
+import {clinicalNumber,numericText,numericTransport,type NumericEntry} from '../lib/clinicalNumber';
 import {structuredAllergies} from '../clinical-note/allergyStatus';
+import {parsePatientWeight} from '../lib/patientWeight';
 import {createCandidateExportBridge} from '../treatment-plans/candidatePlanExport';
 import {episodePlanDocumentsCurrent} from '../treatment-plans/episodePlanDocuments';
 import {useGuideExpiry} from '../treatment-plans/guideValidity';
@@ -11,7 +14,7 @@ import { useClinicalUi } from '../i18n/useClinicalUi';
 import ModalityEntry from '../clinical-note/ModalityEntry';
 import { r51PrototypeEnabled } from '../clinical-note/r51Prototype';
 import { hasLocalIdentifierLabel } from '../clinical-note/privacy';
-import { parseFiniteDecimal, formatCanonicalNumber } from '../lib/format';
+import { formatCanonicalNumber } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
 import MedicationReviewCard from '../clinical-note/MedicationReviewCard';
 import TherapeuticPlanPanel from '../clinical-note/TherapeuticPlanPanel';
@@ -19,7 +22,7 @@ import GuidelineLifecycle from '../clinical-note/GuidelineLifecycle';
 import { ReassessmentPanel } from '../clinical-note/ReassessmentPanel';
 import { reassessmentLabels, useReassessmentCopy } from '../clinical-note/reassessmentCopy';
 import { formatReassessmentLine } from '../clinical-note/reassessment';
-import { clearCaseHandoff, forgetCalculation, peekCaseHandoff, recallCalculations } from '../lib/caseMemory';
+import { clearCaseHandoff, clearCalculations, forgetCalculation, peekCaseHandoff, recallCalculations } from '../lib/caseMemory';
 import { fastCalculationLine, fastFlowParameters } from '../clinical-note/fastCalculationFacts';
 import FastCalculationsPanel from '../clinical-note/FastCalculationsPanel';
 import { EMPTY_FLOW_PREP, flowPrepCheck, type FlowDiagnosisStatus, type FlowPrep, type FlowResult, type InfusionPatch, mergeInfusionPatch } from '../clinical-note/TherapeuticFlowPanel';
@@ -143,10 +146,7 @@ const allergyEntry=(text:string)=>{
   const match=/^(.+?)\s*\(([^()]+)\)\s*\.?$/.exec(text);
   return match?{substance:match[1]!.trim(),reaction:match[2]!.trim()}:{substance:text,reaction:null};
 };
-const numberOrNull=(value:string)=>{
-  if(!value.trim()) return null;
-  return parseFiniteDecimal(value);
-};
+
 
 type PreviewRequest = { revision: number; snapshot: string };
 // UX-PR220-01: wording of the collapsed classical note tools under the single episode history entry.
@@ -218,8 +218,8 @@ function ClinicalNoteEditor(){
    const handoff=peekCaseHandoff('note');
    if(handoff){
      changeFlowQuery(handoff.query.slice(0,400));
-     if(handoff.age&&!age.trim()){setAge(String(handoff.age.value));setAgeUnit(handoff.age.unit);}
-     if(handoff.weightKg!==undefined&&!therapyWeight.trim()) setTherapyWeight(String(handoff.weightKg));
+     if(handoff.age&&!age.trim()){setAgeUnit(handoff.age.unit);setNoteNumber('age',handoff.numericEntries?.age??String(handoff.age.value),handoff.age.unit);}
+     if(handoff.weightKg!==undefined&&!therapyWeight.trim()) setNoteNumber('therapyWeight',handoff.numericEntries?.weight??String(handoff.weightKg),'kg');
      if(handoff.allergens.length&&!allergies.trim()) setAllergies(handoff.allergens.map((allergen:string)=>`${allergen} [?]`).join('\n'));
      clearCaseHandoff();
    }
@@ -234,6 +234,8 @@ function ClinicalNoteEditor(){
  const [workspaceCollectionsUndo,setWorkspaceCollectionsUndo]=useNoteDraftField('workspaceCollectionsUndo');
  const [,setWorkspaceUndo]=useNoteDraftField('workspaceUndo');
  const [fastCalcs,setFastCalcs]=useState(()=>recallCalculations());
+ const previousFastLanguage=useRef(i18n.resolvedLanguage);
+ useEffect(()=>{if(previousFastLanguage.current!==i18n.resolvedLanguage){previousFastLanguage.current=i18n.resolvedLanguage;clearCalculations();setFastCalcs([]);}},[i18n.resolvedLanguage]);
  const [age,setAge]=useNoteDraftField('age'); const [sex,setSex]=useNoteDraftField('sex');
  const [ageUnit,setAgeUnit]=useNoteDraftField('ageUnit');
  const [demographicsProvenance,setDemographicsProvenance]=useNoteDraftField('demographicsProvenance');
@@ -254,7 +256,21 @@ function ClinicalNoteEditor(){
  const [clinicianReviewed,setClinicianReviewed]=useNoteDraftField('clinicianReviewed');
  const [draftLanguage,setDraftLanguage]=useNoteDraftField('language');
  const [therapySelection,setTherapySelection]=useNoteDraftField('therapySelection');
- const [therapyWeight,setTherapyWeight]=useNoteDraftField('therapyWeight');
+ const [therapyWeight]=useNoteDraftField('therapyWeight');
+ const noteEntries=draftSession.draft.noteNumericEntries??{};
+ const noteEntry=(field:string,raw:string,unit:string):NumericEntry=>noteEntries[field]?.unit===unit&&numericText(noteEntries[field]!)===raw?noteEntries[field]!:raw;
+ const setNoteNumber=(field:string,value:NumericEntry,unit:string)=>{
+   draftSession.setDraft(current=>{
+     const entries={...current.noteNumericEntries},entry=numericTransport(value,{unit});
+     if(entry)entries[field]=entry;else delete entries[field];
+     const raw=numericText(value);
+     return field.startsWith('vital.')?{...current,noteNumericEntries:entries,vitalDraft:{...current.vitalDraft,[field.slice(6)]:raw}}:{...current,noteNumericEntries:entries,[field]:raw};
+   });touch();
+ };
+ const ageNumber=clinicalNumber(noteEntry('age',age,ageUnit),{unit:ageUnit,minimum:'0'});
+ const vitalUnits:Record<string,string>={hr:'bpm',rr:'breaths/min',spo2:'%',temp:'°C',gcs:''};
+ const vitalNumber=(field:keyof typeof vitalDraft)=>clinicalNumber(noteEntry('vital.'+field,vitalDraft[field],vitalUnits[field]??''),{unit:vitalUnits[field]??''});
+
  const [therapyAllergiesReviewed,setTherapyAllergiesReviewed]=useNoteDraftField('therapyAllergiesReviewed');
  const [therapeuticPlan,setTherapeuticPlan]=useNoteDraftField('therapeuticPlan');
  const [therapeuticReview,setTherapeuticReview]=useNoteDraftField('therapeuticReview');
@@ -383,7 +399,7 @@ function ClinicalNoteEditor(){
  const privacyStop=hasLocalIdentifierLabel(freeText);
  const pending=mcdt.filter(x=>x.state==='pending').length;
  const busy=apiBusy||diagnosticBusy||therapyBusy!==null;
- const numericStop=Boolean(age.trim()) && (numberOrNull(age)===null || (numberOrNull(age) ?? 0)<0);
+ const numericStop=Boolean(age.trim()) && (ageNumber===null || (ageNumber ?? 0)<0);
  const assessmentLanguageChanged=Boolean(assessment&&assessmentLanguage!==noteLanguage);
  const hcReconOpen=episodeHistory?Object.values(episodeHistory.history.reconciliation).filter(field=>field.needsReview).length:0;
  // HC-EXPORT-SERVER (Work retest C1): once the report is the reviewed history with no open reconciliation and no pending or
@@ -402,9 +418,9 @@ function ClinicalNoteEditor(){
  },[hcAttestKey]);
  const hcAttestationToken=hcAttestation&&hcAttestation.key===hcAttestKey?hcAttestation.token:null;
  const baseExportBlocked=hcReconOpen>0||Boolean(hcReportStale)||Boolean(hcAddendumPending)||hcAddendumConflicts.length>0||numericStop||privacyStop||!privacyAck||!clinicianReviewed||pending>0||busy||assessmentLanguageChanged||Boolean(hcAttestKey&&!hcAttestationToken);
- const weightNumber=numberOrNull(therapyWeight);
+ const weightNumber=parsePatientWeight(noteEntry('therapyWeight',therapyWeight,'kg'));
  const therapyWeightInvalid=Boolean(therapyWeight.trim())&&(weightNumber===null||weightNumber<=0);
- const therapyContext:TherapyContext={weight_kg:weightNumber,allergies_reviewed:therapyAllergiesReviewed};
+ const therapyContext:TherapyContext={weight_kg:weightNumber,...(weightNumber!==null?{numeric_provenance:{weight_kg:numericTransport(noteEntry('therapyWeight',therapyWeight,'kg'),{unit:'kg',minimum:'1',maximum:'180'})!}}:{}),allergies_reviewed:therapyAllergiesReviewed};
  const therapyCaseSnapshot=therapeuticPlan&&!numericStop?therapyContextSnapshot(buildNote(),therapySelection,therapyContext,lines(flowCoexisting).map(x=>x.slice(0,200)).slice(0,20)):null;
  const therapyCaseCurrent=therapyCaseSnapshot!==null&&therapyGeneratedContext===therapyCaseSnapshot;
  const therapyReviewValid=Boolean(therapyCaseCurrent&&hasTherapeuticReceipt(therapeuticReview)&&therapyValidatedSnapshot===therapyReviewSnapshot(buildNote()));
@@ -571,13 +587,13 @@ function ClinicalNoteEditor(){
      active_problems:lines(problems),
      treatment_suggestions:!therapeuticPlan&&plan.trim()?[{action:plan.trim(),priority:'routine',rationale:'Plano introduzido pelo médico.',source_modules:['clinician-entry']}]:[],
    };
-   const years=numberOrNull(age);
+   const years=ageNumber;
    return {
      schema_version:'1.0',language:noteLanguage,
      // F2: canonical source identifiers of the current reviewed plan; the server resolves and renders the citations.
      ...(draftSession.draft.adultPlanReview&&!draftSession.draft.adultPlanReview.stale&&draftSession.draft.adultPlanReview.evidenceRefs?.length?{evidence_refs:draftSession.draft.adultPlanReview.evidenceRefs}:{}),
      ...(Object.values(discharge).some(value=>value.trim())?{discharge:{report:discharge.report,instructions:discharge.instructions,treatment:discharge.treatment,follow_up:discharge.followUp,warning_signs:discharge.warningSigns}}:{}),
-     encounter:{encounter_id:encounter,age:{years:ageUnit==='years'?years:null,months:ageUnit==='months'?years:null},sex,origin:origin||null,transfer_status:null,functional_status:null,cognitive_status:null,living_context:null,...demographicsProvenanceFor(demographicsProvenance,ageUnit==='years'?years:null,sex)},
+     encounter:{encounter_id:encounter,age:{years:ageUnit==='years'?years:null,months:ageUnit==='months'?years:null},...(years!==null?{numeric_provenance:{[ageUnit]:numericTransport(noteEntry('age',age,ageUnit),{unit:ageUnit,minimum:'0'})!}}:{}),sex,origin:origin||null,transfer_status:null,functional_status:null,cognitive_status:null,living_context:null,...demographicsProvenanceFor(demographicsProvenance,ageUnit==='years'?years:null,sex)},
      history:{
        chief_complaint:chief||null,present_illness:hpi||null,past_medical_history:lines(pmh),past_surgical_history:[],
        chronic_medications:listLines(meds).map(name=>({name,dose:null,schedule:null,source:'clinician_entry'})),
@@ -662,7 +678,9 @@ function ClinicalNoteEditor(){
  function buildFlowRequest(query:string,selection:TherapySelection=therapySelection,infusion:InfusionPatch=infusionInputs):TherapeuticFlowRequest{
    // A diagnosis is sent only with its catalogue module; a free label alone is not a referenced diagnosis.
    const diagnosis:FlowDiagnosis|undefined=selection.label.trim()&&selection.module_id?{label:selection.label.trim(),module_id:selection.module_id,status:flowDiagnosisStatus,origin:selection.selection==='diagnostic'?'episode':'direct'}:undefined;
-   const prepFacts=prepVisibleFor(query)?flowPrepCheck(flowPrep).facts:undefined;
+   const checkedPrep=flowPrepCheck(flowPrep);
+   if(prepVisibleFor(query)&&(checkedPrep.invalid.amount||checkedPrep.invalid.volume))throw new Error(therapyCopy.prepInvalid);
+   const prepFacts=prepVisibleFor(query)?checkedPrep.facts:undefined;
    // A reviewed TESTS result of this note goes to the treatment flow as a confirmed, sourced parameter (no retyping).
    const testsParameters=testsFlowParameters(testsResult,Boolean(testsResult&&testsResultRevision===noteRevision.current));
    // Calculations the physician carried from FAST (values written and shown on screen) travel apart from TESTS results.
@@ -859,21 +877,21 @@ function ClinicalNoteEditor(){
    }catch(error){if(isCurrent())setApiError(connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate));}
    finally{if(requestId===therapyRequestId.current)setTherapyBusy(null);}
  }
- const draftSpo2=numberOrNull(vitalDraft.spo2);
+ const draftSpo2=vitalNumber('spo2');
  const spo2OutOfRange=vitalDraft.spo2!==''&&(draftSpo2===null||draftSpo2<0||draftSpo2>100);
  function addVital(){
    if(spo2OutOfRange)return;
    for (const key of ['hr','rr','spo2','temp'] as const) {
-     if (vitalDraft[key].trim() && numberOrNull(vitalDraft[key])===null) {
+     if (vitalDraft[key].trim() && vitalNumber(key)===null) {
        setApiError(ui('{{label}}: introduce un número finito con punto decimal.', {label:ui(({hr:'FC',rr:'FR',spo2:'SpO₂',temp:'T °C'} as const)[key])}));
        return;
      }
    }
    if(!Object.values(vitalDraft).some(Boolean)) return;
    const item:ClinicalNotePayload['exam']['vitals'][number]={
-     time_label:vitalDraft.time||null,bp:vitalDraft.bp||null,hr:numberOrNull(vitalDraft.hr),rr:numberOrNull(vitalDraft.rr),
-     spo2:draftSpo2,oxygen:vitalDraft.oxygen||null,temperature_c:numberOrNull(vitalDraft.temp),
-     gcs:vitalDraft.gcs||null,source:'clinician_entry',
+     time_label:vitalDraft.time||null,bp:vitalDraft.bp||null,hr:vitalNumber('hr'),rr:vitalNumber('rr'),
+     spo2:draftSpo2,oxygen:vitalDraft.oxygen||null,temperature_c:vitalNumber('temp'),
+     gcs:vitalDraft.gcs||null,source:'clinician_entry',numeric_provenance:Object.fromEntries(Object.keys(vitalUnits).filter(key=>vitalDraft[key as keyof typeof vitalDraft]&&vitalNumber(key as keyof typeof vitalDraft)!==null).map(key=>[key==='temp'?'temperature_c':key,numericTransport(noteEntry('vital.'+key,vitalDraft[key as keyof typeof vitalDraft],vitalUnits[key]!),{unit:vitalUnits[key]!})!])),
    };
    setVitalSets(v=>[...v,item]);
    setTimeline(v=>[...v,{time_label:item.time_label||'Constantes',event:`Constantes: TA ${item.bp||'—'} · FC ${item.hr??'—'} · FR ${item.rr??'—'} · SpO₂ ${item.spo2??'—'}%`,source:'clinician_entry'}]);
@@ -1097,11 +1115,15 @@ function ClinicalNoteEditor(){
    {tab==='exam'&&<section className="space-y-4">
     <EpisodeHistoryProjection sections={['exam']} onOpenHistory={()=>setTab('text')}/>
     <div className={card}><h2 className="text-lg font-bold">{ui("Constantes seriadas")}</h2><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {([['time',ui("Hora")],['bp',ui("TA")],['hr',ui("FC")],['rr',ui("FR")],['spo2','SpO₂'],['oxygen',ui("O₂ / dispositivo")],['temp',ui("T °C")],['gcs','GCS']] as const).map(([key,label])=><label key={key}><span className="label">{label}</span><input className="input" value={vitalDraft[key]} onChange={e=>setVitalDraft(v=>({...v,[key]:e.target.value}))}/></label>)}
+      {([['time',ui("Hora")],['bp',ui("TA")],['hr',ui("FC")],['rr',ui("FR")],['spo2','SpO₂'],['oxygen',ui("O₂ / dispositivo")],['temp',ui("T °C")],['gcs','GCS']] as const).map(([key,label])=><label key={key}><span className="label">{label}</span>{key in vitalUnits?<ClinicalNumericInput className="input" aria-label={label} scope={`note:${encounter}:vital:${key}`} contract={{unit:vitalUnits[key]??''}} value={noteEntry('vital.'+key,vitalDraft[key],vitalUnits[key]??'')} onChange={value=>setNoteNumber('vital.'+key,value,vitalUnits[key]??'')}/>:<input className="input" value={vitalDraft[key]} onChange={e=>setVitalDraft(v=>({...v,[key]:e.target.value}))}/>}</label>)}
     </div>
     {spo2OutOfRange&&<p role="alert" className="text-danger">SpO₂: 0–100 %</p>}
     <button type="button" className="btn-primary mt-3" disabled={spo2OutOfRange} onClick={addVital}>{ui("Adicionar constantes")}</button>
-    {vitalSets.length>0&&<div className="mt-4 space-y-2 text-sm">{vitalSets.map((v,i)=><div key={i} className="rounded-xl border border-border p-3">{v.time_label||'—'} · {ui("TA")} {v.bp||'—'} · {ui("FC")} {v.hr == null ? '—' : formatCanonicalNumber(v.hr, f.locale)} · {ui("FR")} {v.rr == null ? '—' : formatCanonicalNumber(v.rr, f.locale)} · SpO₂ {v.spo2 == null ? '—' : formatCanonicalNumber(v.spo2, f.locale)}% · {v.oxygen||ui("sem O₂ registado")}</div>)}</div>}
+    {vitalSets.length>0&&<div className="mt-4 space-y-2 text-sm">{vitalSets.map((v,i)=><div key={i} className="rounded-xl border border-border p-3">{v.time_label||'—'} · {ui("TA")} {v.bp||'—'} · {ui("FC")} {v.hr == null ? '—' : formatCanonicalNumber(v.hr, f.locale)} · {ui("FR")} {v.rr == null ? '—' : formatCanonicalNumber(v.rr, f.locale)} · SpO₂ {v.spo2 == null ? '—' : formatCanonicalNumber(v.spo2, f.locale)}% · {v.oxygen||ui("sem O₂ registado")}{v.numeric_review_pending&&<div role="alert">{ui("Revisar")}: {Object.entries(v.numeric_provenance??{}).map(([field,entry])=>`${field}: ${entry.origin.kind==='decimal_control'?numericText(entry):entry.origin.raw} ${entry.unit}`).join(' · ')}<button type="button" className="btn-ghost" onClick={()=>{
+      const raw=(field:string)=>{const entry=v.numeric_provenance?.[field];return entry?entry.origin.kind==='decimal_control'?numericText(entry):entry.origin.raw:'';};
+      setVitalDraft({time:v.time_label??'',bp:v.bp??'',hr:raw('hr'),rr:raw('rr'),spo2:raw('spo2'),temp:raw('temperature_c'),gcs:raw('gcs'),oxygen:v.oxygen??''});
+      setVitalSets(rows=>rows.filter((_,index)=>index!==i));touch();
+    }}>{ui("Revisar")}</button></div>}</div>)}</div>}
     </div>
     <div className={card}><h2 className="text-lg font-bold">{ui("Exploração")}</h2><p className="mt-1 text-sm text-muted">{ui("Registe nova observação sem apagar a avaliação inicial.")}</p><textarea className="input mt-4 min-h-40" aria-label={ui("Exploração")} value={exam} onChange={e=>{setExam(e.target.value);touch()}} placeholder={ui("Geral · Neuro · Respiratório · CV · Abdómen · Pele · Extremidades")}/></div>
    </section>}
@@ -1113,7 +1135,7 @@ function ClinicalNoteEditor(){
     <TestsCalculationPanel reports={reports} selected={testsSelected} onSelect={report=>void prepareTests(report)} calculator={testsCalculator}
       onCalculatorChange={id=>{setTestsCalculator(id);setTestsCandidate(null);setTestsResult(null);setTestsIssues([]);setTestsError(null);if(testsSelected)void prepareTests(testsSelected,id);}}
       state={testsCandidate} stateCurrent={testsCandidateCurrent} busy={testsBusy} issues={testsIssues} error={testsError}
-      onCalculate={values=>void calculateTests(values)} result={testsResult} resultCurrent={testsResultCurrent}/>
+      onNumericEdit={touch} onCalculate={values=>void calculateTests(values)} result={testsResult} resultCurrent={testsResultCurrent}/>
     <div className={card}><h2 className="font-bold">{ui("Pruebas desde documento")}</h2><p className="mt-1 text-sm text-muted">{ui("Entrada textual PDF/TXT existente en Escalas. Los valores extraídos son candidatos que debe revisar antes de usarlos.")}</p><Link className="btn-ghost mt-3 inline-flex" to="/scores?mode=document">{ui("Abrir entrada de documento")}</Link></div>
     <div className={card}><h2 className="text-lg font-bold">{ui("Adicionar MCDT")}</h2><div className="mt-3 flex flex-wrap gap-2">{mcdtKinds.map(k=><button key={k} aria-pressed={draftKind===k} className={`btn ${draftKind===k?'btn-primary':'btn-ghost'}`} onClick={()=>setDraftKind(k)}>+ {ui(k)}</button>)}</div>
       <div className="mt-4 grid gap-3">
@@ -1190,16 +1212,16 @@ function ClinicalNoteEditor(){
     <TherapeuticPlanPanel
       flow={{testsFacts:testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[],query:flowQuery,onQuery:changeFlowQuery,coexisting:flowCoexisting,onCoexisting:setFlowCoexisting,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
         diagnosisStatus:flowDiagnosisStatus,onDiagnosisStatus:status=>{setFlowDiagnosisStatus(status);touch();},
-        prep:flowPrep,onPrep:setFlowPrep,prepVisible:prepVisibleFor(flowQuery),
+        onNumericEdit:touch,prep:flowPrep,onPrep:next=>{setFlowPrep(next);touch();},prepVisible:prepVisibleFor(flowQuery),
         onInfusion:patch=>{const next=mergeInfusionPatch(infusionInputs,patch);setInfusionInputs(next);void runFlow(flowQuery,therapySelection,next);},
         result:flowResult,stale:flowStale,currentPlan:therapeuticPlan,canApply:flowCanApply,applyReplaces:Boolean(therapeuticPlan),
         onApply:()=>{if(flowResult)applyFlowResult(flowResult);}}}
-      contractPrefill={{...(weightNumber!==null&&!therapyWeightInvalid?{weight_kg:String(weightNumber)}:{}),...(numberOrNull(age)!==null?(ageUnit==='years'?{age_years:String(numberOrNull(age))}:{age_months:String(numberOrNull(age))}):{})}}
+      contractPrefill={{...(weightNumber!==null&&!therapyWeightInvalid?{weight_kg:String(weightNumber)}:{}),...(ageNumber!==null?(ageUnit==='years'?{age_years:String(ageNumber)}:{age_months:String(ageNumber)}):{})}}
       alertStaleness={therapyAlertStaleness} alertsEdited={therapyAlertsEdited}
       preview={therapyPreview} previewCurrent={previewCurrent} previewLoading={previewLoading} previewError={previewError} onPreview={()=>void previewExport()}
       selection={therapySelection} catalog={therapyCatalog} catalogError={therapyCatalogError}
-      onSelection={changeTherapySelection} weight={therapyWeight} weightInvalid={therapyWeightInvalid}
-      onWeight={value=>{setTherapyWeight(value);touch();}} allergiesReviewed={therapyAllergiesReviewed}
+      onSelection={changeTherapySelection} weight={noteEntry('therapyWeight',therapyWeight,'kg')} weightInvalid={therapyWeightInvalid}
+      onWeight={value=>setNoteNumber('therapyWeight',value,'kg')} allergiesReviewed={therapyAllergiesReviewed}
       onAllergiesReviewed={checked=>{setTherapyAllergiesReviewed(checked);touch();}} recordedAllergies={allergies}
       privacyReviewed={privacyAck} onPrivacyReviewed={changePrivacy}
       canSuggest={regenerateFromFlowQuery?flowCanRun&&Boolean(flowQuery.trim()):canSuggestTherapy&&Boolean(therapySelection.label.trim())}
@@ -1257,7 +1279,7 @@ function ClinicalNoteEditor(){
  </>;
 
  const encounterFields=<div className="mt-4 grid gap-3 sm:grid-cols-3">
-      <div className="grid grid-cols-2 gap-2"><label><span className="label">{ui("Idade")}</span><input aria-label={ui("Idade")} className="input" inputMode="decimal" lang="en" aria-invalid={numericStop || undefined} aria-describedby="note-number-policy" value={age} onChange={e=>{setAge(e.target.value);touch()}} placeholder={ageUnit==='years'?therapyCopy.years:therapyCopy.months}/></label><label><span className="label">{therapyCopy.ageUnit}</span><select className="input" value={ageUnit} onChange={e=>{setAgeUnit(e.target.value as 'years'|'months');setAge('');touch();}}><option value="years">{therapyCopy.years}</option><option value="months">{therapyCopy.months}</option></select></label></div>
+      <div className="grid grid-cols-2 gap-2"><label><span className="label">{ui("Idade")}</span><ClinicalNumericInput aria-label={ui("Idade")} className="input" scope={`note:${encounter}:age`} contract={{unit:ageUnit,minimum:'0'}} aria-invalid={numericStop || undefined} aria-describedby="note-number-policy" value={noteEntry('age',age,ageUnit)} onChange={value=>setNoteNumber('age',value,ageUnit)} placeholder={ageUnit==='years'?therapyCopy.years:therapyCopy.months}/></label><label><span className="label">{therapyCopy.ageUnit}</span><select className="input" value={ageUnit} onChange={e=>{setAgeUnit(e.target.value as 'years'|'months');setAge('');touch();}}><option value="years">{therapyCopy.years}</option><option value="months">{therapyCopy.months}</option></select></label></div>
       <label><span className="label">{ui("Sexo")}</span><select aria-label={ui("Sexo")} className="input" value={sex} onChange={e=>{setSex(e.target.value as ClinicalNotePayload['encounter']['sex']);touch()}}><option value="unknown">{ui("Não registado")}</option><option value="female">{ui("Feminino")}</option><option value="male">{ui("Masculino")}</option><option value="intersex">{ui("Intersexo")}</option></select></label>
       <label><span className="label">{ui("Origem / transferência")}</span><input data-testid="note-origin" aria-label={ui("Origem")} className="input" value={origin} onChange={e=>{setOrigin(e.target.value);touch()}} placeholder={ui("Sem identificadores diretos")}/></label>
  </div>;

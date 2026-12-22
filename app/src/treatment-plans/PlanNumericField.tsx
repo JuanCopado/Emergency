@@ -11,7 +11,7 @@ export default function PlanNumericField({context,field,label,scope,onChange}:{
   const unit=planNumericUnit(context,field);
   const saved=entries[field];
   const value=saved&&numericText(saved)===raw?saved:raw;
-  return <ClinicalNumericInput className="input" aria-label={label} scope={scope+':'+field}
+  return <ClinicalNumericInput retainSourceTextOnUnitChange className="input" aria-label={label} scope={scope+':'+field}
     contract={{unit,...(field==='weight'||field==='resuscitationWeight'?{minimum:'1',maximum:'180'}:{})}}
     value={value} onChange={value=>{
       const next={...entries};

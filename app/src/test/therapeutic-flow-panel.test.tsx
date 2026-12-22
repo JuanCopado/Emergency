@@ -1,3 +1,4 @@
+import {wireValues} from './numeric-transport-oracle';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
@@ -196,7 +197,7 @@ describe('therapeutic flow panel helpers', () => {
     expect(partial.facts).toBeUndefined();
     expect(partial.invalid).toEqual({ amount: false, volume: false });
     const full = flowPrepCheck({ ...EMPTY_FLOW_PREP, amount_mg: '1', final_volume_ml: '100', diluent: 'glucose 5%', product_reference: 'synthetic product' });
-    expect(full.facts?.infusion_preparation).toMatchObject({ drug: 'isoprenaline', amount_mg: 1, final_volume_ml: 100, product_verified: false });
+    expect(wireValues(full.facts?.infusion_preparation)).toMatchObject({ drug: 'isoprenaline', amount_mg: 1, final_volume_ml: 100, product_verified: false });
   });
 });
 
@@ -282,7 +283,7 @@ describe('infusion proposal and recorded tests', () => {
     expect(screen.getByTestId('flow-infusion-not-evaluable')).toBeTruthy();
     expect(screen.getByText(c.infusionChooseVolume)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /^100 mL/ }));
-    expect(changes).toEqual([{ final_volume_ml: 100 }]);
+    expect(wireValues(changes)).toEqual([{ final_volume_ml: 100 }]);
   });
 
   it('offers x1, x2 and x4 from an explicit base amount and never sends a computed amount', () => {
@@ -291,7 +292,7 @@ describe('infusion proposal and recorded tests', () => {
     const group = screen.getByTestId('flow-infusion-multiplier');
     expect(within(group).getAllByRole('button').map(b => b.textContent)).toEqual(['×1', '×2', '×4']);
     fireEvent.click(within(group).getByRole('button', { name: '×4' }));
-    expect(changes).toEqual([{ base_amount_mg: 1, concentration_multiplier: 4 }]);
+    expect(wireValues(changes)).toEqual([{ base_amount_mg: 1, concentration_multiplier: 4 }]);
   });
 
   it('merges multiplier and explicit amount patches without conflicting fields', () => {
@@ -309,10 +310,10 @@ describe('infusion proposal and recorded tests', () => {
     fireEvent.change(custom as HTMLInputElement, { target: { value: '-3' } });
     expect(screen.getAllByRole('alert').length).toBeGreaterThanOrEqual(3);
     expect(screen.getByRole('button', { name: c.infusionUseCustom }).hasAttribute('disabled')).toBe(true);
-    expect(changes).toEqual([]);
+    expect(wireValues(changes)).toEqual([]);
     fireEvent.change(custom as HTMLInputElement, { target: { value: '150' } });
     fireEvent.click(screen.getByRole('button', { name: c.infusionUseCustom }));
-    expect(changes).toEqual([{ final_volume_ml: 150 }]);
+    expect(wireValues(changes)).toEqual([{ final_volume_ml: 150 }]);
   });
 
   it('renders registered tests as recorded, without reinterpretation', () => {

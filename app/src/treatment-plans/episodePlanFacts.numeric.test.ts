@@ -43,3 +43,15 @@ describe('NUM D · source to confirmed fact to existing plan',()=>{
     expect(readPlanNumber(contextForPlan({weight:'',caseText:''},confirmed),'weight')).toBe(70.125);
   });
 });
+
+it('preserves a manual form quantity into episode facts without reinterpreting canonical display text, while narrative conflicts still block',()=>{
+ const quantity=structuredDecimal('70.125','kg',{kind:'explicit_choice',raw:'70.125',interpretation:'decimal'})!;
+ const source={...blank,workspaceText:'Mujer 64 años.',therapyWeight:'70.125',noteNumericEntries:{therapyWeight:quantity}};
+ const facts=episodePlanFacts(source);
+ expect(facts.values.weight).toBe('70.125');expect(facts.numericEntries?.weight).toEqual(quantity);
+ expect(readPlanNumber(contextForPlan({weight:'',caseText:''},facts),'weight')).toBe(70.125);
+ const conflict=episodePlanFacts({...source,workspaceText:'Mujer 64 años. Peso 80 kg.'});
+ expect(conflict.values.weight).toBeUndefined();expect(conflict.conflicts).toContain('weight');
+ const tampered=episodePlanFacts({...source,noteNumericEntries:{therapyWeight:{...quantity,unit:'mg'}}});
+ expect(tampered.values.weight).toBeUndefined();
+});

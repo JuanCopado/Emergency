@@ -1,7 +1,8 @@
+import {numericField,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
 import {parseDecimal} from '../lib/format';
 import {checkPotassium} from '../clinical-guides/potassiumCheck';
 
-export type Sample = {value:string;unit:string;lower:string;upper:string;origin?:string;date?:string;time?:string};
+export type Sample = {numericEntries?:Record<string,ClinicalDecimal>;value:string;unit:string;lower:string;upper:string;origin?:string;date?:string;time?:string};
 
 // Compare explicit literals only. No inferred values or treatment selection.
 export function compareSample(history:{text:string;document:string}[],sample:Sample){
@@ -11,7 +12,7 @@ export function compareSample(history:{text:string;document:string}[],sample:Sam
     for(const m of text.matchAll(pattern)){
       const value=parseDecimal(m[2]!);
       const unit=m[3]?.replace(/\s/g,'').toLowerCase();
-      const discrepancy=!unit||unit!==sample.unit.toLowerCase()||value===null||value!==parseDecimal(sample.value);
+      const discrepancy=!unit||unit!==sample.unit.toLowerCase()||value===null||value!==numericField(sample,'value',{unit:sample.unit,minimum:'0',exclusiveMinimum:true});
       found.push({document,literal:m[1]!.trim(),discrepancy});
     }
   }
@@ -36,7 +37,8 @@ export function sampleSource(sample:Sample){
 export function checkGuideSample(branch:string, sample:Sample) {
   const {value,unit,lower,upper}=sample;
   if(!value&&!unit&&!lower&&!upper&&!sample.origin&&!sample.date&&!sample.time)return {receipt:'',reason:''};
-  const result=checkPotassium({population:'adult',value,lower,upper,doubtful:false,
+  const quantity=(field:'value'|'lower'|'upper')=>{const entry=sample.numericEntries?.[field];return entry?.unit===unit&&numericText(entry)===sample[field]?entry:sample[field];};
+  const result=checkPotassium({population:'adult',value:quantity('value'),lower:quantity('lower'),upper:quantity('upper'),doubtful:false,
     unit:unit==='mmol/L'||unit==='mEq/L'?unit:'other'});
   const reject=(reason:string)=>({receipt:'',reason});
   if(sample.origin&&!sampleOrigins.some(([id])=>id===sample.origin)||

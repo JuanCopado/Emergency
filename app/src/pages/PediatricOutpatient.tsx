@@ -16,7 +16,7 @@ import errorCopy from './pediatricError.locales.json';
 import reviewLabels from './pediatricReview.locales.json';
 import labelsEsFile from '../pediatrics/labels.es.json';
 import { MrsaProfile } from '../pediatrics/MrsaProfile';
-import { displayedRegimen, calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog, regimensForDrug,
+import { displayedRegimen, calculationBody, calculatePediatric, findRegimen, numericPayload, pediatricCatalog, regimensForDrug,
   type Calculation, type Fields, type Gate, type Regimen, type Value } from '../pediatrics/catalog';
 
 const labels: Record<string, string> = {
@@ -224,7 +224,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
   const ui = useClinicalUi();
   const numeric = useNumericEntries(`pediatric:${original.id}`);
   const units:Record<string,string>={age_months:"months",actual_weight_kg:"kg",ideal_weight_kg:"kg",adjusted_weight_kg:"kg",egfr_mL_min:"mL/min",selected_dose_per_kg:"mg/kg",selected_duration_days:"days",selected_volume_ml:"mL",concentration:"mg/mL"};
-  const read=(field:string)=>numeric.entry(field,values[field]??"",units[field]??"");
+  const read=(field:string)=>field==='actual_weight_kg'&&fromEpisode.has(field)&&episodeWeight!==null?episodeWeight:numeric.entry(field,values[field]??"",units[field]??"");
   const text = useRegimenText();
   const episodeAge = useEpisodeAgeMonths();
   const episodeWeight = useEpisodeWeight();
@@ -238,7 +238,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
   });
   const [values, setValues] = useState<Record<string, string>>(() => initialValues ?? {
     ...(fromEpisode.has('age_months') && episodeAge !== null ? { age_months: episodeAge } : {}),
-    ...(fromEpisode.has('actual_weight_kg') && episodeWeight !== null ? { actual_weight_kg: episodeWeight } : {}),
+    ...(fromEpisode.has('actual_weight_kg') && episodeWeight !== null ? { actual_weight_kg: numericText(episodeWeight) } : {}),
   });
   const regimen = displayedRegimen(original, values.mrsa_profile);
   const [response, setResponse] = useState<Calculation>();
@@ -313,8 +313,8 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
           if (weight === null) throw new Error(ui("{{label}}: introduce un peso finito entre {{minimum}} y {{maximum}} kg, ambos incluidos.", {
             label: ui(label(field)), minimum: MIN_PATIENT_WEIGHT_KG, maximum: MAX_PATIENT_WEIGHT_KG,
           }));
-          patient[field] = weight;
-        } else patient[field] = numericInput(read(field), ui(label(field)), !field.includes('weight'),units[field]);
+          patient[field] = numericPayload(read(field),ui(label(field)),false,'kg',true);
+        } else patient[field] = numericPayload(read(field), ui(label(field)), !field.includes('weight'),units[field]??'');
       }
       for (const gate of [...required, ...redFlags]) if (values[gate.field]) patient[gate.field] = values[gate.field] === 'yes';
       if (values.hepatic_severity && values.known_hepatic_impairment === 'yes') patient.hepatic_severity = values.hepatic_severity;

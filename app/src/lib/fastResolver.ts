@@ -1,3 +1,4 @@
+import {numericTransport,type ClinicalDecimal} from './clinicalNumber';
 import { parseMatchedDecimal } from './format';
 // Single FAST resolver (text now, voice later feeds the same function).
 // It only routes: it detects the intent and the entities the physician wrote, lists what is missing and
@@ -56,12 +57,12 @@ function positive(text: string, pattern: RegExp): RegExpMatchArray[] {
   return [...text.matchAll(new RegExp(pattern.source, 'gu'))].filter(m => !negatedAt(text, m.index ?? 0));
 }
 
-function singleNumber(text: string, pattern: RegExp): { value: number | null; conflict: boolean; negated: boolean } {
+function singleNumber(text: string, pattern: RegExp): { value: number | null; conflict: boolean; negated: boolean; raw?:string } {
   const all = [...text.matchAll(new RegExp(pattern.source, 'gu'))];
   const live = all.filter(m => !negatedAt(text, m.index ?? 0));
   const values = new Set(live.map(m => parseMatchedDecimal(text,m)).filter((n): n is number => n !== null));
   const invalid = live.some(m=>parseMatchedDecimal(text,m)===null);
-  return { value: values.size === 1 && !invalid ? [...values][0] ?? null : null, conflict: values.size > 1 || invalid, negated: all.length > live.length };
+  return {raw:values.size===1&&!invalid?live[0]?.[1]:undefined, value: values.size === 1 && !invalid ? [...values][0] ?? null : null, conflict: values.size > 1 || invalid, negated: all.length > live.length };
 }
 
 function escapeRe(value: string): string {
@@ -137,7 +138,11 @@ export function resolveFast(input: string): FastResolution {
   const ageMonthsRead = singleNumber(text, /(?<![\p{L}\p{N}.,+-])(\d{1,4}(?:[.,]\d+)?)[\s-]*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
   const ageMonthsValue = ageMonthsRead.value !== null && ageMonthsRead.value >= 0 && ageMonthsRead.value <= 1560 && !ageMonthsRead.conflict ? ageMonthsRead.value : null;
   const ageValue = age.value !== null && age.value >= 0 && age.value <= 130 ? age.value : null;
-  const weightValue = weight.value !== null && weight.value > 0 && weight.value <= 1000 ? weight.value : null;
+  const weightValue = weight.value !== null && weight.value >= 1 && weight.value <= 180 ? weight.value : null;
+  const numericEntries:Record<string,ClinicalDecimal>={};
+  for(const [key,raw,unit] of [['weight',weight.raw,'kg'],['age',ageMonthsValue!==null?ageMonthsRead.raw:age.raw,ageMonthsValue!==null?'months':'years']] as const){
+    const entry=raw?numericTransport(raw,{unit}):null;if(entry)numericEntries[key]=entry;
+  }
   if (weight.negated) negated.push('weight');
   if (age.negated) negated.push('age');
   const ambiguities: FastAmbiguity[] = [];
@@ -157,10 +162,10 @@ export function resolveFast(input: string): FastResolution {
   if (TESTS.test(text)) destinations.push({ kind: 'tests', to: '/clinical-note?tab=mcdt', label: 'anion-gap' });
   if (THERAPY.test(text) && positive(text, THERAPY).length > 0) {
     // Patient data never goes in the address bar: the destination carries only the tab and the data travels in memory.
-    destinations.push({ kind: 'therapy', to: '/clinical-note?tab=plan', label: 'therapy', handoff: buildNoteHandoff(query, { ageYears: ageValue, ageMonths: ageMonthsValue, weightKg: weightValue, allergens: allergens(text), ambiguities, negated }) });
+    destinations.push({ kind: 'therapy', to: '/clinical-note?tab=plan', label: 'therapy', handoff: buildNoteHandoff(query, { ageYears: ageValue, ageMonths: ageMonthsValue, weightKg: weightValue, allergens: allergens(text), ambiguities, negated,numericEntries }) });
   }
   if (drug) {
-    const calcHandoff: CaseHandoff = { target: 'calculator', drug: drug.id, ...(weightValue !== null && !ambiguities.includes('weight') && !negated.includes('weight') ? { weightKg: weightValue } : {}) };
+    const calcHandoff: CaseHandoff = { target: 'calculator', drug: drug.id, ...(weightValue !== null && !ambiguities.includes('weight') && !negated.includes('weight') ? { weightKg: weightValue,numericEntries } : {}) };
     if (wantsInfusion) {
       destinations.unshift({ kind: 'infusion', to: `/calculator?drug=${encodeURIComponent(drug.id)}`, label: drug.name, handoff: calcHandoff });
       if (isWeightBased(drug) && (weightValue === null || ambiguities.includes('weight'))) missing.push('weight');

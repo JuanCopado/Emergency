@@ -1,5 +1,5 @@
 import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
-import { decimalBoundary, numericText, type NumericEntry } from '../lib/clinicalNumber';
+import { decimalBoundary, numericText, numericTransport, type NumericEntry } from '../lib/clinicalNumber';
 import { useNumericEntries } from '../lib/useNumericEntries';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -61,7 +61,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
     const controller = new AbortController();
     setBusy(true); setError('');
     const timer = window.setTimeout(() => {
-      calculateScore(score.id, catalog.revision, Object.fromEntries(Object.entries(checked.inputs).map(([key,value])=>{const field=score.fields.find(f=>f.key===key);const entry=numericEntry(key,values[key]??'',field?.unit??'');return [key,field?.type==='number'&&typeof entry==='object'?entry:value];})), controller.signal, source).then(response => {
+      calculateScore(score.id, catalog.revision, Object.fromEntries(Object.entries(checked.inputs).map(([key,value])=>{const field=score.fields.find(f=>f.key===key);const entry=numericEntry(key,values[key]??'',field?.unit??'');const transported=field?.type==='number'?numericTransport(entry,{unit:field.unit??'',integer:field.integer,...(field.minimum!=null?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!=null?{maximum:decimalBoundary(field.maximum)}:{})}):value;if(transported===null)throw new Error('Invalid numeric transport');return [key,transported];})), controller.signal, source).then(response => {
         if (version !== serial.current) return;
         if (response.score_id !== score.id || response.revision !== catalog.revision) throw new Error('wrong result');
         setResult(response); setBusy(false);
@@ -77,7 +77,8 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
   const stored = recallCalculations().find(item => item.source === source && item.id === scoreId);
   const carried = Boolean(stored && checked && sameInputs(stored.inputs, checked.inputs));
   // A carried calculation that no longer matches the values on screen is dropped, never sent on.
-  useEffect(() => { if (stored && checked && ready && !sameInputs(stored.inputs, checked.inputs)) { forgetCalculation(source, scoreId); bump(n => n + 1); } });
+  const invalidStored=Boolean(stored&&checked&&ready&&!sameInputs(stored.inputs,checked.inputs));
+  useEffect(() => { if (invalidStored) { forgetCalculation(source, scoreId); bump(n => n + 1); } },[invalidStored,source,scoreId]);
 
   if (loadError) return <section className="card p-4" data-testid={`fast-score-answer-${scoreId}`}><p role="alert">{fill(c.error, { message: loadError })}</p></section>;
   if (!score || !checked) return <section className="card p-4" data-testid={`fast-score-answer-${scoreId}`}><p>{c.calculating}</p></section>;
@@ -167,7 +168,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
             <button type="button" className="btn-ghost min-h-[44px]" data-testid="fast-score-carry" aria-pressed={carried}
               onClick={() => {
                 if (carried) forgetCalculation(source, scoreId);
-                else rememberCalculation({ source, id: scoreId, name: score.name, value: formulaValue ?? (total as number), unit: formulaValue !== null ? formulaUnit : null, inputs: checked.inputs, revision: catalog.revision });
+                else rememberCalculation({ source, id: scoreId, name: score.name, value: formulaValue ?? (total as number), unit: formulaValue !== null ? formulaUnit : null, inputs: checked.inputs,...(result.numeric_provenance?{numeric_provenance:result.numeric_provenance}:{}), revision: catalog.revision });
                 bump(n => n + 1);
               }}>{carried ? c.removeFromNote : c.useInNote}</button>
           )}

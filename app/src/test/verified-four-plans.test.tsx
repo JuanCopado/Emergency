@@ -4,7 +4,7 @@ const patient=(patch:Partial<FourContext>={}):FourContext=>({...emptyFourContext
 const pe=(patch:Partial<FourContext>={})=>verifiedFourPlan('embolia-pulmonar',patient({branch:'intermediate',option:'enoxaparin',...patch}));
 const cap=(patch:Partial<FourContext>={})=>verifiedFourPlan('neumonia-grave',patient({branch:'severe',capConfirmed:true,resistance:'low',mrsa:'no',steroid:'include',steroidContra:'no',...patch}));
 const brady=(patch:Partial<FourContext>={})=>verifiedFourPlan('bradicardia',patient({branch:'unstable',framework:'erc',advancedBlock:'no',atropineGiven:'0',secondary:'none',...patch}));
-const stroke=(patch:Partial<FourContext>={})=>verifiedFourPlan('ictus-isquemico',patient({branch:'ivt',option:'tenecteplase',imaging:'no-bleed',onsetMinutes:'120',dbp:'80',glucose:'100',nihss:'6',disabling:'yes',lyticClear:true,...patch}));
+const stroke=(patch:Partial<FourContext>={})=>verifiedFourPlan('ictus-isquemico',patient({branch:'ivt',option:'tenecteplase',imaging:'no-bleed',onsetMinutes:'120',dbp:'80',glucose:'100',glucoseUnit:'mgdl',nihss:'6',disabling:'yes',lyticClear:true,...patch}));
 describe('four complete initial proposals, source-specific and case-gated',()=>{
  it('retains shared candidate gates and requires a reviewed actual scenario',()=>{
   for(const key of ['embolia-pulmonar','neumonia-grave','bradicardia','ictus-isquemico'] as FourCondition[]){

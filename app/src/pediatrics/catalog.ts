@@ -1,4 +1,4 @@
-import { clinicalNumber, type NumericEntry } from '../lib/clinicalNumber';
+import { clinicalNumber, numericTransport, type NumericEntry } from '../lib/clinicalNumber';
 import i18n from '../i18n';
 import { localRevisionHeaders } from '../lib/individualTransport';
 import { parseFiniteDecimal } from '../lib/format';
@@ -58,12 +58,12 @@ export function calculationBody(
   for (const [field, label] of [
     ['selected_dose_per_kg', labels.dose], ['selected_duration_days', labels.duration], ['selected_volume_ml', labels.volume],
   ] as const) {
-    if (values[field]?.trim()) body[field] = numericInput(entries[field]??values[field], label, false,field==='selected_dose_per_kg'?'mg/kg':field==='selected_duration_days'?'days':'mL');
+    if (values[field]?.trim()) body[field] = numericPayload(entries[field]??values[field],label,false,field==='selected_dose_per_kg'?'mg/kg':field==='selected_duration_days'?'days':'mL');
   }
   if (values.concentration?.trim()) {
     if (values.product_verified !== 'yes') throw new Error(labels.confirmProduct);
     body.product = {
-      concentration_mg_per_ml: numericInput(entries.concentration??values.concentration, labels.concentration,false,'mg/mL'),
+      concentration_mg_per_ml: numericPayload(entries.concentration??values.concentration, labels.concentration,false,'mg/mL'),
       external_concentration_verified: values.external_verified === 'yes',
     };
   }
@@ -76,4 +76,12 @@ export function numericInput(text: NumericEntry, label: string, allowZero = fals
     throw new Error(i18n.t(allowZero ? '{{label}}: introduce un número finito mayor o igual que cero.' : '{{label}}: introduce un número finito mayor que cero.', {ns:'clinicalUi',keySeparator:false,nsSeparator:false,label}));
   }
   return n;
+}
+
+/** Keep the representation at the HTTP boundary; the server repeats validation. */
+export function numericPayload(value:NumericEntry,label:string,allowZero:boolean,unit:string,weight=false):Fields {
+  numericInput(value,label,allowZero,unit);
+  const entry=numericTransport(value,{unit,minimum:weight?'1':'0',exclusiveMinimum:!weight&&!allowZero,...(weight?{maximum:'180'}:{})});
+  if(!entry)throw new Error(label);
+  return entry as unknown as Fields;
 }

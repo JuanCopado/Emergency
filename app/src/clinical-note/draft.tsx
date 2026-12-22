@@ -1,4 +1,5 @@
-import {parseDecimal} from '../lib/format';
+import {clinicalNumber,numericText,type NumericEntry,type ClinicalDecimal} from '../lib/clinicalNumber';
+import {useTranslation} from 'react-i18next';
 import type {PlanFactReceipt} from '../treatment-plans/episodePlanFacts';
 import type { OcrSession } from './ocr/session';
 import { parsePatientWeight } from '../lib/patientWeight';
@@ -45,6 +46,7 @@ export type HcReportAddendum = {
   reviewed?: { report: string; version: string; hash: string } | null;
 };
 export type Draft = {
+  noteNumericEntries?:Record<string,ClinicalDecimal>;
   planFactReceipts:PlanFactReceipt[];planFactSourceRevision:number;
   adultPlanCondition:string; adultPlanDrafts:Record<string,EpisodePlanSlot>;
   adultPlanRevision:number; adultPlanReview:EpisodePlanReview|null;
@@ -128,12 +130,51 @@ function treatmentSources(state:IntegrationState){
 // A single episode stays only in this mounted application tree. No browser storage,
 // global patient store or server persistence is used; closing the page destroys it.
 export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
+  const {i18n}=useTranslation();
+  const numericLanguage=i18n.resolvedLanguage??'es';
+  const previousNumericLanguage=useRef(numericLanguage);
   const [draft,storeDraft] = useState(emptyDraft);
+  useEffect(()=>{
+    if(previousNumericLanguage.current===numericLanguage)return;
+    previousNumericLanguage.current=numericLanguage;
+    storeDraft(current=>{
+      const numericReceipts=[...current.planFactReceipts,...current.hcLibre.receipts].some(receipt=>Object.keys(receipt.numericChoices??{}).length>0);
+      const numericSlots=Object.entries(current.adultPlanDrafts).filter(([,slot])=>slot.context.numericEntries&&typeof slot.context.numericEntries==='object'&&Object.keys(slot.context.numericEntries).length>0).map(([id])=>id);
+      const storedVitals=current.vitalSets.some(row=>Object.keys(row.numeric_provenance??{}).length>0);
+      const hasNoteIntent=Object.keys(current.noteNumericEntries??{}).length>0||storedVitals;
+      if(!numericReceipts&&!numericSlots.length&&!hasNoteIntent)return current;
+      const slots=Object.fromEntries(Object.entries(current.adultPlanDrafts).map(([id,slot])=>{
+        if(!numericReceipts&&!hasNoteIntent&&!numericSlots.includes(id))return [id,slot];
+        const context={...slot.context},entries=context.numericEntries;
+        if(entries&&typeof entries==='object')for(const [key,value]of Object.entries(entries))context[key]=value?.origin&&(value.origin.kind==='explicit_choice'||value.origin.kind==='validated_text')&&typeof value.origin.raw==='string'?value.origin.raw:'';
+        if(entries)context.numericEntries={};
+        return [id,{...slot,context,review:null,version:slot.version+1}];
+      }));
+      const noteEntries=current.noteNumericEntries??{};
+      const restored:Partial<Draft>={};const vitalDraft={...current.vitalDraft};
+      for(const [key,value] of Object.entries(noteEntries)){
+        const raw=value?.origin&&(value.origin.kind==='explicit_choice'||value.origin.kind==='validated_text')?value.origin.raw:'';
+        if(key==='age'||key==='therapyWeight')restored[key]=raw;
+        if(key.startsWith('vital.')){const field=key.slice(6) as keyof Draft['vitalDraft'];if(field in vitalDraft)vitalDraft[field]=raw;}
+      }
+      const vitalSets=current.vitalSets.map(row=>{
+        if(!Object.keys(row.numeric_provenance??{}).length)return row;
+        const next={...row,numeric_review_pending:true};
+        for(const field of Object.keys(row.numeric_provenance??{}))if(field in next)(next as Record<string,unknown>)[field]=null;
+        return next;
+      });
+      const next={...current,...restored,noteNumericEntries:{},vitalDraft,vitalSets,clinicianReviewed:false,therapeuticReview:null,adultPlanDrafts:slots,adultPlanRevision:current.adultPlanRevision+1,
+        adultPlanReview:current.adultPlanReview?{...current.adultPlanReview,stale:true}:null,
+        planFactReceipts:current.planFactReceipts.filter(receipt=>!Object.keys(receipt.numericChoices??{}).length),
+        hcLibre:{...current.hcLibre,receipts:current.hcLibre.receipts.filter(receipt=>!Object.keys(receipt.numericChoices??{}).length),review:current.hcLibre.review?{...current.hcLibre.review,stale:true}:null}};
+      return synchronizeEpisodePlanDocuments(current,next);
+    });
+  },[numericLanguage]);
   const setDraft:Dispatch<SetStateAction<Draft>>=useCallback(action=>storeDraft(current=>{
     let next=typeof action==='function'?action(current):action;
     if(next.encounter!==current.encounter)return next;
     // Every actual edit invalidates, including A -> B -> A. Reviews never revive by matching text.
-    const relevant: (keyof Draft)[]=['age','ageUnit','sex','therapyWeight','allergies','meds','chief','hpi','pmh','exam','problems','plan','therapeuticPlan','workspaceText','workspaceFinal','vitalDraft','vitalSets','reports','mcdt','hcLibre'];
+    const relevant: (keyof Draft)[]=['noteNumericEntries','age','ageUnit','sex','therapyWeight','allergies','meds','chief','hpi','pmh','exam','problems','plan','therapeuticPlan','workspaceText','workspaceFinal','vitalDraft','vitalSets','reports','mcdt','hcLibre'];
     const sourceChanged=next.integration!==current.integration&&treatmentSources(next.integration)!==treatmentSources(current.integration);
     if(sourceChanged||next.workspaceText!==current.workspaceText)next={...next,demographicsProvenance:null};
     const reportChanged=next.discharge.report!==current.discharge.report;
@@ -180,10 +221,12 @@ export function useClinicalNoteDraft() {
 
 /** Weight the physician already wrote in the current episode (null outside an episode or if invalid). Read-only: other tools never write into the episode. */
 // eslint-disable-next-line react-refresh/only-export-components
-export function useEpisodeWeight():string|null {
+export function useEpisodeWeight():NumericEntry|null {
   const session = useContext(DraftContext);
   const text = session?.draft.therapyWeight ?? '';
-  return parsePatientWeight(text)!==null ? text.trim() : null;
+  const saved=session?.draft.noteNumericEntries?.therapyWeight;
+  const value=saved&&numericText(saved)===text?saved:text;
+  return parsePatientWeight(value)!==null?value:null;
 }
 
 /** Age (whole months) the physician already wrote in the current episode; null if absent or implausible. Read-only. */
@@ -191,7 +234,8 @@ export function useEpisodeWeight():string|null {
 export function useEpisodeAgeMonths():string|null {
   const session = useContext(DraftContext);
   const raw = session?.draft.age ?? '';
-  const value=parseDecimal(raw);if(value===null)return null;
+  const saved=session?.draft.noteNumericEntries?.age;
+  const value=clinicalNumber(saved&&numericText(saved)===raw?saved:raw,{unit:session?.draft.ageUnit??'years',minimum:'0'});if(value===null)return null;
   const months = Math.round(value * (session?.draft.ageUnit==='months' ? 1 : 12));
   return Number.isFinite(months) && months>=0 && months<=1440 ? String(months) : null;
 }

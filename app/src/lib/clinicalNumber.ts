@@ -151,3 +151,26 @@ export function clinicalNumber(value: NumericEntry, contract: NumericContract): 
   const checked = validateClinicalDecimal(value, contract);
   return checked === null ? null : Number(checked);
 }
+
+/** Transport also preserves an unambiguous token's original representation.
+ * Creating this evidence is distinct from selecting an ambiguous quantity. */
+export function numericTransport(value:NumericEntry,contract:NumericContract):ClinicalDecimal|null {
+  let entry:ClinicalDecimal;
+  if(typeof value==='string'){
+    if(AMBIGUOUS_DECIMAL.test(value.replace(/^-/,'')))return null;
+    const canonical=canonicalSigned(value,Boolean(contract.signed));if(canonical===null)return null;
+    const [whole='',fraction='']=canonical.split('.');
+    entry={schema:'clinical-decimal/v1',whole,fraction,unit:contract.unit,origin:{kind:'validated_text',raw:value}};
+  }else entry=value;
+  return validateClinicalDecimal(entry,contract)===null?null:entry;
+}
+
+/** Legacy records keep visible text and the matching quantity separately. A
+ * restored sidecar is untrusted and must satisfy the current field contract. */
+export function numericField(context:object,field:string,contract:NumericContract):number|null {
+  const record=context as Record<string,unknown>,raw=record[field];
+  if(typeof raw!=='string')return null;
+  const entries=record.numericEntries;
+  const saved=entries&&typeof entries==='object'&&!Array.isArray(entries)?(entries as Record<string,unknown>)[field]:undefined;
+  return clinicalNumber(saved&&typeof saved==='object'&&numericText(saved as ClinicalDecimal)===raw?saved as ClinicalDecimal:raw,contract);
+}

@@ -1,4 +1,5 @@
 import {parseDecimal} from '../lib/format';
+import {episodeNumber} from './episodeNumeric';
 import {cardiovascularBranches,isCardiovascularGuide} from './cardiovascularGuides';
 import {vancomycinReviewIssue,trandateIssue,needsBetaLactamReview,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis,preparationSafety} from './guideRegimens';
 import {checkPeripheralKcl,checkKclReview} from './kclReview';
@@ -710,10 +711,10 @@ export function buildGuideCase(key:GuideKey,branchId:string,answers:Answers,epis
   const {hold,exclude,blocks,missing}=actionChecks();
   const branch=branches[key].find(b=>b.id===branchId);
   const id=key+'-'+branchId;
-  const age=episode.values.age;
+  const age=episodeNumber(episode,'age');
   if(!branch)hold('*','Seleccionar una rama clínica de esta guía.');
-  if(!age||!/^\d+(?:\.\d+)?$/u.test(age)||Number(age)>120)hold('*','Registrar una edad válida en años en la historia.');
-  else if(Number(age)<18){
+  if(!Number.isFinite(age)||age>120)hold('*','Registrar una edad válida en años en la historia.');
+  else if(age<18){
     if(key==='undifferentiated-shock'||key==='cardiogenic-shock'){
       const pediatric=key==='undifferentiated-shock'?'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock. Neonatos y quemados requieren sus vías específicas.':'Fuera del alcance de adulto. En niños, cargar la guía pediatric-shock.';
       if(pregnancyStated(episode))

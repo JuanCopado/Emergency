@@ -1,7 +1,7 @@
 import {clinicalNumber,type NumericEntry} from '../lib/clinicalNumber';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { carePathway, pathwaySelectionError, sequentialPair } from './conditionPlans';
-import { displayedRegimen, calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog,
+import { displayedRegimen, calculationBody, calculatePediatric, findRegimen, numericPayload, pediatricCatalog,
   type Calculation, type Fields, type Gate, type Regimen } from './catalog';
 
 export const curatedPlanGroups = [
@@ -277,7 +277,7 @@ export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) =
     if (restriction) throw new Error(text(restriction));
     if (!indicated) throw new Error(text('Confirma expresamente la indicación de cada pauta elegida.'));
     const patient: Fields = {
-      age_months: age, actual_weight_kg: weight, allergies,
+      age_months:numericPayload(readNumber(values,'age_months',reader),text('Edad en meses'),true,'months'), actual_weight_kg:numericPayload(readNumber(values,'actual_weight_kg',reader),text('Peso real'),false,'kg',true),allergies,
       active_medications: [...medications, ...new Set(lines.filter(other => other.regimen.id !== regimen.id &&
         !sequentialPair(pathwayKey, regimen.id, other.regimen.id)).map(other => other.regimen.drug))],
     };
@@ -286,15 +286,15 @@ export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) =
       if (ideal === null) throw new Error(text('Introduce el peso ideal explícito (1–180 kg) para la pauta que lo requiere.'));
       if (ideal !== weight && values.weight_reviewed !== 'yes')
         throw new Error(text('Coteja el peso real y el ideal antes de calcular.'));
-      patient.ideal_weight_kg = ideal;
+      patient.ideal_weight_kg = numericPayload(readNumber(values,'ideal_weight_kg',reader),text('Peso ideal'),false,'kg',true);
     }
     const facts = factsFor(regimen);
     for (const fact of facts) {
       if (values[fact.field] === 'yes' || values[fact.field] === 'no') patient[fact.field] = values[fact.field] === 'yes';
     }
     for (const field of patientNumberFields(regimen, values)) {
-      if (values[field]?.trim()) patient[field] = numericInput(readNumber(values,field,reader),
-        text(field === 'egfr_mL_min' ? 'Filtrado renal (mL/min)' : field.replaceAll('_', ' ')), true,familyNumericUnits[field]);
+      if (values[field]?.trim()) patient[field] = numericPayload(readNumber(values,field,reader),
+        text(field === 'egfr_mL_min' ? 'Filtrado renal (mL/min)' : field.replaceAll('_', ' ')), true,familyNumericUnits[field]??'');
     }
     if (values.known_hepatic_impairment === 'yes' && values.hepatic_severity) patient.hepatic_severity = values.hepatic_severity;
     const list = concentrationsFor(regimen);
@@ -316,9 +316,10 @@ export function snapshotPlan(lines: Line[], values: Answers, text: (s: string) =
 
 export function verifiedPresentation(row: RequestLine) {
   const product = row.body.product;
-  if (!product || typeof product !== 'object' || Array.isArray(product) ||
-      typeof product.concentration_mg_per_ml !== 'number') return undefined;
-  const concentration = product.concentration_mg_per_ml;
+  if (!product || typeof product !== 'object' || Array.isArray(product)) return undefined;
+  const raw=product.concentration_mg_per_ml;
+  const concentration=typeof raw==='number'&&Number.isFinite(raw)?raw:raw&&typeof raw==='object'&&!Array.isArray(raw)?clinicalNumber(raw as unknown as NumericEntry,{unit:'mg/mL',minimum:'0',exclusiveMinimum:true}):null;
+  if(concentration===null||concentration<=0)return undefined;
   const label = product.external_concentration_verified === true ? undefined
     : concentrationsFor(row.regimen).find(preset => preset.concentration === concentration)?.label;
   return { concentration, label };
@@ -405,7 +406,7 @@ export function planReviewable(rows: PlanResult[]) {
     const presentation = verifiedPresentation(row);
     const checkedVolume = (value: unknown) => !!presentation && !!value && typeof value === 'object' &&
       !Array.isArray(value) && (value as Fields).concentration_mg_per_ml === presentation.concentration &&
-      typeof (value as Fields).exact_ml === 'number' && Number.isFinite((value as Fields).exact_ml) && Number((value as Fields).exact_ml) > 0;
+      typeof (value as Fields).exact_ml === 'number' && Number.isFinite((value as Fields).exact_ml) && (value as {exact_ml:number}).exact_ml > 0;
     if (Array.isArray(row.response?.result?.schedule)) return row.response.result.schedule.length > 0 &&
       row.response.result.schedule.every(phase => phase && typeof phase === 'object' && !Array.isArray(phase) && checkedVolume(phase.volume_per_dose));
     return checkedVolume(volume);

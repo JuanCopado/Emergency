@@ -6,8 +6,9 @@ import type {ReconFieldState} from './factReconciliation';
 
 /** Resolves only the interpretation of a token already present in the source.
  * It neither edits that source nor performs the separate medical confirmation. */
-export default function NumericReconciliationChoices({state,onChange}:{state:ReconFieldState;onChange:(choices:NumericChoices)=>void}){
+export default function NumericReconciliationChoices({state,onChange}:{state:ReconFieldState;onChange:(choices:NumericChoices,language:string)=>void}){
   const {i18n}=useTranslation();
+  const language=i18n.resolvedLanguage??'es';
   const labels=copy[(i18n.resolvedLanguage??'es').split('-')[0] as keyof typeof copy]??copy.en;
   return <>{state.observations.flatMap(observation=>{
     const original=observation.originalValue!==undefined?{...observation,value:observation.originalValue,numericInvalid:true as const}:observation;
@@ -22,10 +23,10 @@ export default function NumericReconciliationChoices({state,onChange}:{state:Rec
           const valid=value&&clinicalNumber(value,cell.contract)!==null;
           return <span key={at} className="block"><button type="button" className="btn-ghost" data-testid={`numeric-recon-${state.field}-${index}-${at}`}
             disabled={!valid} aria-pressed={Boolean(current&&value&&numericText(current)===numericText(value))}
-            onClick={()=>{if(value&&valid)onChange({...state.numericChoices,[cell.key]:value});}}><bdi>{quantity} {cell.contract.unit}</bdi></button>
+            onClick={()=>{if(value&&valid)onChange({...state.numericChoices,[cell.key]:value},language);}}><bdi>{quantity} {cell.contract.unit}</bdi></button>
             {!valid&&<span>{labels[3]}</span>}</span>;
         })}
-        <button type="button" className="btn-ghost" onClick={()=>{const next={...state.numericChoices};delete next[cell.key];onChange(next);}}>{labels[2]}</button>
+        <button type="button" className="btn-ghost" onClick={()=>{const next={...state.numericChoices};delete next[cell.key];onChange(next,language);}}>{labels[2]}</button>
         <span className="block text-xs">{labels[4]}</span>
       </span>];
     });

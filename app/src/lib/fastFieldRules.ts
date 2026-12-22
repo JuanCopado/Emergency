@@ -1,3 +1,4 @@
+import {canonicalDecimal,AMBIGUOUS_DECIMAL} from './clinicalNumber';
 import {parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from './format';
 // Table-driven reading of values written in natural language, for admitted scores and the formulas already connected to TESTS.
 // A rule only extracts what is written, with the unit written beside it. A missing value is asked for, never assumed;
@@ -29,11 +30,11 @@ function numberRule(rule: NumberRule, text: string, out: Extraction) {
   const pattern = rule.pattern ?? (rule.before
     ? `${NUMBER}\\s*(?:${rule.labels})`
     : `(?:${rule.labels})${JOIN}${NUMBER}(?:\\s*(%|[^\\s,;()0-9][^\\s,;()]{0,15}(?:\\s+(?:feu|ddu))?))?`);
-  const values = new Set<string>();
+  const values = new Map<string,string>();
   let problem: Ambiguity['reason'] | null = null;
   for (const match of live(text, pattern)) {
     const value = parseMatchedDecimal(text,match);
-    if(value===null){out.ambiguities.push({field:rule.key,reason:'conflict'});return;}
+    if(value===null){if(live(text,pattern).length===1&&AMBIGUOUS_DECIMAL.test(match[1]??''))out.values[rule.key]=match[1]!;out.ambiguities.push({field:rule.key,reason:'conflict'});return;}
     if (rule.pattern === undefined && !rule.before) {
       const token = unitKey(match[2] ?? '');
       if (token && rule.units.includes(token)) { /* the contract unit as written */ }
@@ -41,11 +42,11 @@ function numberRule(rule: NumberRule, text: string, out: Extraction) {
       else if (!rule.bare) { problem = 'unit_missing'; continue; }
     }
     if ((rule.min !== undefined && value < rule.min) || (rule.max !== undefined && value > rule.max) || (rule.integer && !Number.isInteger(value))) { problem = 'out_of_range'; continue; }
-    values.add(String(value));
+    values.set(canonicalDecimal(match[1]??'')!,match[1]??String(value));
   }
-  if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
-  else if (values.size === 1) out.values[rule.key] = [...values][0] ?? '';
-  else if (problem) out.ambiguities.push({ field: rule.key, reason: problem });
+  if(problem)out.ambiguities.push({field:rule.key,reason:problem});
+  else if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
+  else if (values.size === 1) out.values[rule.key] = [...values.values()][0] ?? '';
 }
 
 function flagRule(rule: FlagRule, text: string, out: Extraction) {

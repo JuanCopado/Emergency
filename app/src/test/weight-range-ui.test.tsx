@@ -1,3 +1,4 @@
+import {wireValues} from './numeric-transport-oracle';
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import AcuteMedications from '../pages/AcuteMedications';
@@ -33,7 +34,7 @@ it.each(regimens)('%s rejects absent/outside literal weight and clears earlier e
   for (const value of ['1', '180']) {
     fireEvent.change(weight,{target:{value}}); calculate();
     await screen.findByRole('checkbox');
-    expect(JSON.parse(String(fetcher.mock.calls.at(-1)?.[1]?.body)).inputs.weight_kg).toBe(Number(value));
+    expect(wireValues(JSON.parse(String(fetcher.mock.calls.at(-1)?.[1]?.body))).inputs.weight_kg).toBe(Number(value));
   }
   fireEvent.click(screen.getByRole('checkbox'));
   expect(screen.getByRole('button',{name:'Exportar JSON'})).toBeEnabled();
@@ -78,7 +79,7 @@ it('does not apply kg limits to anticoagulant units', async () => {
   await mountAcute('reversal-ufh');
   fireEvent.change(screen.getByLabelText('UFH reciente (U)'),{target:{value:'0.5'}}); calculate();
   await screen.findByRole('checkbox');
-  expect(JSON.parse(String(fetcher.mock.calls[1]?.[1]?.body)).inputs).toEqual({recent_ufh_units:.5});
+  expect(wireValues(JSON.parse(String(fetcher.mock.calls[1]?.[1]?.body))).inputs).toEqual({recent_ufh_units:.5});
 });
 
 it.each(['0.99999999999999999999','180.000000000000000001'])('Calculator blocks out-of-range URL weight %s before rounding', async weight => {
@@ -91,4 +92,12 @@ it.each(['1','180'])('Calculator retains an exact permitted weight %s', async we
   renderAt(`/calculator?drug=norepinephrine&weight=${weight}&dose=0.05`,[{path:'/calculator',element:<Calculator/>}]);
   expect(await screen.findByTestId('rate-display')).toBeVisible();
   expect(screen.getByTestId('calc-weight')).toHaveValue(weight);
+});
+
+it('H2: an embedded proposal keeps the explicitly selected source representation at the real request boundary',async()=>{
+ const chosen={schema:'clinical-decimal/v1' as const,whole:'70',fraction:'125',unit:'kg',origin:{kind:'explicit_choice' as const,raw:'70.125',interpretation:'decimal' as const}};
+ const fetcher=vi.spyOn(globalThis,'fetch').mockResolvedValueOnce(response(makeCatalog('status-lorazepam'))).mockResolvedValue(response(result));
+ await renderAt('/acute',[{path:'/acute',element:<AcuteMedications embedded initialRegimen="status-lorazepam" initialValues={{weight_kg:chosen}}/>}],'es');
+ await screen.findByLabelText('Peso verificado (kg)');calculate();await screen.findByRole('checkbox');
+ const payload=JSON.parse(String(fetcher.mock.calls.at(-1)?.[1]?.body));expect(payload.inputs.weight_kg).toEqual(chosen);
 });

@@ -24,19 +24,20 @@ it('keeps sample boundaries and requires choosing duplicated values',()=>{
   paste('Muestra: A\nUrea: 5 mmol/L\nMuestra: B\nUrea: 7 mmol/L\nUrea: 9 mmol/L\nConfusión: No');
   expect(onValues).toHaveBeenLastCalledWith({});
   fireEvent.change(screen.getByLabelText(/Seleccione la página/),{target:{value:'0'}});
-  expect(onValues).toHaveBeenLastCalledWith({urea:'5'});
+  expect(onValues).toHaveBeenLastCalledWith({urea:'5'},expect.objectContaining({urea:expect.objectContaining({unit:'mmol/L',origin:{kind:'validated_text',raw:'5'}})}));
   expect(screen.getByText(/Sin identificar/)).toHaveTextContent('Confusión');
   fireEvent.change(screen.getByLabelText(/Seleccione la página/),{target:{value:'1'}});
   expect(onValues).toHaveBeenLastCalledWith({confusion:'false'});
   fireEvent.change(screen.getByLabelText(/Varios resultados/),{target:{value:'1'}});
-  expect(onPick).toHaveBeenCalledWith('urea','9');
+  expect(onPick).toHaveBeenCalledWith('urea',expect.objectContaining({unit:'mmol/L',whole:'9',origin:{kind:'validated_text',raw:'9'}}));
   paste('Urea: 5 mg/dL');
-  expect(screen.getByText(/Sin coincidencias/)).toBeVisible();
+  expect(onValues).toHaveBeenLastCalledWith({urea:'Urea: 5 mg/dL'});
+  expect(screen.getByText(/Origen/)).toHaveTextContent('Urea: 5 mg/dL');
 });
 it('clears previous values on empty, unsupported, oversize and unreadable reports',async()=>{
   const {file,onValues}=open();
   file('test.txt',{text:async()=>'Urea: 6.5 mmol/L'});
-  await waitFor(()=>expect(onValues).toHaveBeenLastCalledWith({urea:'6.5'}));
+  await waitFor(()=>expect(onValues).toHaveBeenLastCalledWith({urea:'6.5'},expect.objectContaining({urea:expect.objectContaining({unit:'mmol/L',origin:{kind:'validated_text',raw:'6.5'}})})));
   file('test.bad');
   expect(screen.getByRole('status')).toHaveTextContent('Sin texto');
   vi.mocked(readPdf).mockResolvedValueOnce([]);
@@ -62,6 +63,6 @@ it('discards late extraction after pasting a replacement report',async()=>{
   paste('Urea: 3 mmol/L');
   finish();
   await Promise.resolve();
-  expect(onValues).toHaveBeenLastCalledWith({urea:'3'});
+  expect(onValues).toHaveBeenLastCalledWith({urea:'3'},expect.objectContaining({urea:expect.objectContaining({unit:'mmol/L',origin:{kind:'validated_text',raw:'3'}})}));
 });
 

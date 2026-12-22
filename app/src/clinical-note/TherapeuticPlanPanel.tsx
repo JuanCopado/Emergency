@@ -1,3 +1,5 @@
+import {ClinicalNumericInput} from '../components/ClinicalNumericInput';
+import {numericText,type NumericEntry} from '../lib/clinicalNumber';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
@@ -20,7 +22,7 @@ type Props = {
   preview: TherapyPreview | null; previewCurrent: boolean; previewLoading: boolean; previewError: string | null; onPreview: () => void;
   selection: TherapySelection; catalog: TherapyCatalogEntry[]; catalogError: boolean;
   onSelection: (selection: TherapySelection) => void;
-  weight: string; weightInvalid: boolean; onWeight: (value: string) => void;
+  weight: NumericEntry; weightInvalid: boolean; onWeight: (value: NumericEntry) => void;
   allergiesReviewed: boolean; onAllergiesReviewed: (checked: boolean) => void;
   /** Allergies already written in the note (History), shown beside the review checkbox so the physician reviews what is recorded. */
   recordedAllergies: string;
@@ -128,7 +130,7 @@ export default function TherapeuticPlanPanel(props: Props) {
       <p data-testid="therapy-mode" className="font-semibold">{props.selection.selection === 'diagnostic' ? c.modeEpisode : c.modeIsolated}</p>
       <p>{props.plan ? c.summaryPlan : c.summaryReference}</p>
       <p>{c.summarySelection}</p>
-      <p data-testid="therapy-data-used" className="text-sm">{c.dataUsed}: {props.selection.label.trim() || '—'} · {props.selection.selection === 'diagnostic' ? c.originDiagnostic : c.originManual} · {c.weight} {props.weight.trim() || '—'} · {props.allergiesReviewed ? c.allergiesReviewed : c.allergiesNotReviewed}</p>
+      <p data-testid="therapy-data-used" className="text-sm">{c.dataUsed}: {props.selection.label.trim() || '—'} · {props.selection.selection === 'diagnostic' ? c.originDiagnostic : c.originManual} · {c.weight} {numericText(props.weight).trim() || '—'} · {props.allergiesReviewed ? c.allergiesReviewed : c.allergiesNotReviewed}</p>
       {props.plan && <p data-testid="therapy-section-progress">{c.summarySections.replace('{count}', String(completedSections))}</p>}
       <p className="text-muted">{c.summarySafety}</p>
       {plan && <details className="text-xs text-muted" data-testid="therapy-source-revision">
@@ -143,7 +145,7 @@ export default function TherapeuticPlanPanel(props: Props) {
         props.onSelection({ label: props.selection.label.trim() || module?.title || '', module_id: module?.id ?? null, selection: 'manual' });
       }}><option value="">{c.chooseModule}</option>{props.selection.module_id && !currentModuleKnown && <option value={props.selection.module_id}>{props.selection.module_id}</option>}{props.catalog.map(entry => <option key={entry.id} value={entry.id}>{entry.title}</option>)}</select></label>
       <div>
-        <label><span className="label">{c.weight}</span><input className="input" inputMode="decimal" lang="en" aria-invalid={props.weightInvalid || undefined} aria-describedby={props.weightInvalid ? 'therapy-weight-error' : undefined} value={props.weight} onChange={event => props.onWeight(event.target.value)}/></label>
+        <label><span className="label">{c.weight}</span><ClinicalNumericInput className="input" aria-label={c.weight} scope="note:therapy-weight" contract={{unit:'kg',minimum:'1',maximum:'180'}} aria-invalid={props.weightInvalid || undefined} aria-describedby={props.weightInvalid ? 'therapy-weight-error' : undefined} value={props.weight} onChange={props.onWeight}/></label>
         {props.weightInvalid && <p id="therapy-weight-error" role="alert" className="mt-1 text-sm text-danger">{c.weightInvalid}</p>}
       </div>
       <label className="flex min-h-[44px] items-center gap-3 text-sm"><input type="checkbox" checked={props.allergiesReviewed} onChange={event => props.onAllergiesReviewed(event.target.checked)}/>{c.allergies}</label>

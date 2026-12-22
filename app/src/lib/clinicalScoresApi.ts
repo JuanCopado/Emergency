@@ -5,7 +5,7 @@ import { localRevisionHeaders } from './individualTransport';
 export type ScoreField = { key: string; label: string; type: 'number' | 'choice'; unit?: string | null; minimum?: number | null; maximum?: number | null; integer?: boolean; optional?: boolean; nonzero?: boolean; options?: { value: string | number | boolean; label: string }[] };
 export type ScoreEntry = { id: string; name: string; use: string; measures: string; execution_note?: string; source_url: string; fields: ScoreField[] };
 export type ScoreCatalog = { revision: string; scores: ScoreEntry[] };
-export type ScoreCalculation = { score_id: string; revision: string; result: Record<string, unknown>; clinical_status: string };
+export type ScoreCalculation = { numeric_provenance?:Record<string,ClinicalDecimal>; score_id: string; revision: string; result: Record<string, unknown>; clinical_status: string };
 
 const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/, '');
 

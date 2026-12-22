@@ -1,4 +1,5 @@
-import {parseDecimal} from '../lib/format';
+import {numericField} from '../lib/clinicalNumber';
+import {episodeNumber} from './episodeNumeric';
 import {isAllergyStatusUncertainty,isStrictGeneralAllergyNegation} from '../clinical-note/allergyStatus';
 import {classesOf} from '../clinical-note/integration/drugClasses';
 import {products} from './guideProductData';
@@ -22,7 +23,6 @@ const [lab]=products['hypertensive-emergencies'];
 const [cef,acic]=products['cns-infection'];
 const shift=guideChoices('hyper-severe').find(c=>c.id==='shift')!;
 const bacterial=['bacterial-lp','bacterial-defer'];
-const numeric=(s?:string)=>s&&/^\d+(?:\.\d+)?$/u.test(s)?(parseDecimal(s)??NaN):NaN;
 // Manual review only. A missing history or an unrecorded heart rate cannot establish eligibility.
 export const trandateChecks=[
   ['trandateAirway','Asma, EPOC, antecedente de obstrucción respiratoria o broncoespasmo'],
@@ -60,7 +60,7 @@ const profiles:Regimen[]=[
     id:'shift-'+option,option,branches:['hyper-ecg'],label:'Redistribución tras protección cardíaca · K ≥ 6,0 mmol/L según contexto',
     source:'b7f77d8a0d0075',detail:shift.detail,check:shift.confirm+' He confirmado el contexto fuera de parada y el plan de eliminación.',
     line:{...shift.line!,condition:'Hiperpotasemia grave o moderada con indicación contextual confirmada. Vigilar glucemia y rebote. No sustituye la eliminación.'},
-    eligible:(_:EpisodePlanFacts,s?:Sample)=>numeric(s?.value)>=6,
+    eligible:(_:EpisodePlanFacts,s?:Sample)=>(s?numericField(s,'value',{unit:s.unit})??NaN:NaN)>=6,
   })),
   {id:'braun-peripheral',branches:['hypo-iv'],option:'pump',product:'es-60354',source:'ea5f6a90441f24',
     label:'Braun 60354 · comprobación de la reposición periférica',
@@ -85,7 +85,7 @@ const profiles:Regimen[]=[
   ...(['aorta','neuro'] as const).map(option=>({
     id:'vasonase-'+option,option,branches:['organ-injury'],source:'60d6ffca1461da',
     label:'España · Vasonase 1 mg/mL · '+(option==='aorta'?'disección tras control del impulso':'encefalopatía hipertensiva · consulta sin dosis'),
-    eligible:(e:EpisodePlanFacts)=>numeric(e.values.age)<65,
+    eligible:(e:EpisodePlanFacts)=>episodeNumber(e,'age')<65,
     check:(option==='aorta'?'He confirmado disección y presión persistente por encima del objetivo tras control del impulso con betabloqueante. Mantener el control de frecuencia.':'He confirmado encefalopatía hipertensiva, sin aplicar esta pauta a un ictus.')+
       ' He comprobado objetivo específico, sin insuficiencia renal o hepática, estenosis aórtica grave, hipertensión compensatoria, angina inestable, infarto en los últimos 8 días ni hipersensibilidad.',
     detail:'Hospital con vigilancia continua. Comprobar interacciones CYP3A4. Revisar presión y frecuencia al menos cada 5 minutos durante la perfusión y continuar hasta estabilización, al menos 12 horas tras finalizar. Ante hipotensión o taquicardia refleja reevaluar de inmediato y valorar reducir a la mitad o suspender.',
@@ -105,7 +105,7 @@ const profiles:Regimen[]=[
       condition:'Insuficiencia ventricular izquierda aguda con edema pulmonar. Confirmar tolerancia y pauta concreta bajo vigilancia.'}},
   {id:'normon-meningitis',branches:bacterial,source:'e1baa425d5e771',extra:'0e8b5a9b94b387',label:'España · '+cef.name+' · cobertura empírica de base',
     detail:cefSafety+' Revisar por separado la cobertura de Listeria y neumococo resistente. No constituye por sí sola el esquema completo.',
-    eligible:e=>numeric(e.values.weight)>=50&&numeric(e.values.crcl)>=10,
+    eligible:e=>episodeNumber(e,'weight')>=50&&episodeNumber(e,'crcl')>=10,
     check:'He confirmado peso actual ≥50 kg y ClCr ≥10 mL/min en la historia, sin diálisis, hipersensibilidad ni conflicto con calcio. He conciliado riesgo de Listeria, resistencias y cobertura adicional con el protocolo.',
     line:{name:cef.name,dose:'2 g',route:'IV',timing:'Cada 12 horas, máximo 4 g/día.',administration:cef.preparation,condition:'Adulto sin contraindicación. Revisar microbiología y cobertura adicional de inmediato.'}},
   {id:'severe-allergy',branches:bacterial,source:'a834fa234876c2',label:'Alergia grave · consulta inmediata con infecciosas',
@@ -120,13 +120,13 @@ const profiles:Regimen[]=[
     id:'hikma-'+id,branches:['hsv'],option:'renal',label:'España · '+acic.name+' · '+band,source:'df183fdac2172b',
     detail:acic.limits+' '+acic.monitor,check:'He confirmado '+band+', peso de dosificación, hidratación, ausencia de diálisis y de contraindicaciones. No uso filtrado indexado.',
     eligible:(e:EpisodePlanFacts)=>{
-      const cl=numeric(e.values.crcl);
-      return numeric(e.values.weight)>0&&cl>min&&(max===50?cl<=max:cl<max);
+      const cl=episodeNumber(e,'crcl');
+      return episodeNumber(e,'weight')>0&&cl>min&&(max===50?cl<=max:cl<max);
     },
     line:{name:acic.name,dose:id==='very-low'?'5 mg/kg':'10 mg/kg',route:'IV',timing:'Cada '+h+' horas.',administration:acic.preparation,condition:band+'. Sin cálculo automático. Reevaluar si cambia la función renal.'},
   })),
   {id:'hikma-dialysis',branches:['hsv'],option:'renal',label:'España · '+acic.name+' · hemodiálisis intermitente',source:'df183fdac2172b',
-    detail:acic.limits+' '+acic.monitor,eligible:e=>numeric(e.values.weight)>0,
+    detail:acic.limits+' '+acic.monitor,eligible:e=>episodeNumber(e,'weight')>0,
     check:'He confirmado hemodiálisis intermitente, sesión, horario posterior, peso de dosificación, hidratación y ausencia de contraindicaciones. No extrapolar a otras modalidades.',
     line:{name:acic.name,dose:'5 mg/kg',route:'IV',timing:'Cada 24 horas tras la hemodiálisis.',administration:acic.preparation,condition:'Hemodiálisis confirmada. Conciliar el horario con nefrología.'}},
   {id:'eso-continuous',branches:['peptic'],option:'ppi-continuous',label:'España · Esomeprazol Normon 40 mg · tras endoscopia terapéutica',source:'5532f05be537e4',extra:'516d234b76f6be',
@@ -147,7 +147,7 @@ const profiles:Regimen[]=[
     label:'España · Glypressin · acetato de terlipresina · '+['menos de 50 kg','50–70 kg','más de 70 kg'][i],
     check:'He confirmado hemorragia por varices esofagogástricas y peso actual. He descartado cardiopatía isquémica, vasculopatía periférica grave, hiponatremia grave y demás contraindicaciones.',
     eligible:(e:EpisodePlanFacts)=>{
-      const w=numeric(e.values.weight);
+      const w=episodeNumber(e,'weight');
       return w>0&&(band==='under'?w<50:band==='middle'?w>=50&&w<=70:w>70);
     },
     detail:'Vigilar PA, ECG, QT, oxigenación, isquemia, sodio y balance. Ante reacción adversa reevaluar de inmediato. Si procede continuar, la ficha permite reducir las dosis posteriores a 1 mg IV cada 4 horas. Sin cambio automático. Prevalece el máximo de esta presentación sobre el intervalo general de la guía.',
@@ -159,7 +159,7 @@ const profiles:Regimen[]=[
     detail:'Revisar frecuencia, conducción cardiaca, glucemia y tratamientos hipoglucemiantes. Reevaluar respuesta y duración con hepatología.',
     line:{name:'Octreótido · Sandostatin',dose:'25 microgramos/h',route:'IV',timing:'Perfusión continua durante 5 días.',administration:'Admite dilución en suero salino fisiológico. Verificar bomba.',condition:'Asociado a tratamiento específico de las varices.'}},
   {id:'gp-pharm',branches:['variceal'],option:'somatostatin',source:'e07c9fa27fb87b',label:'España · Somatostatina GP Pharm 3 mg · origen esofágico',
-    eligible:e=>numeric(e.values.crcl)>30&&numeric(e.values.weight)>0,
+    eligible:e=>episodeNumber(e,'crcl')>30&&episodeNumber(e,'weight')>0,
     check:'He confirmado origen esofágico, peso, ClCr superior a 30 mL/min y ausencia de contraindicaciones. He conciliado la carga con el protocolo.',
     detail:'Monitorizar PA durante la carga y controlar glucemia y frecuencia. No aplicar a insuficiencia renal grave.',
     line:{name:'Somatostatina · GP Pharm',dose:'250 microgramos de carga IV en unos 3 minutos',route:'IV',timing:'Inmediatamente después, perfusión continua de 3,5 microgramos/kg/h durante 48–120 horas.',
@@ -190,7 +190,7 @@ export function regimens(branch:string,s?:Selection){
     (!p.option||p.option===s.option)&&(!p.product||p.product===s.kclProduct))));
 }
 export const moderateCheck='He confirmado K de 6,0 a menos de 6,5 mmol/L con toxicidad ECG e indicación contextual de redistribución según protocolo, tras ponderar el riesgo de hipoglucemia.';
-export const isModerate=(s?:Sample)=>numeric(s?.value)>=6&&numeric(s?.value)<6.5;
+export const isModerate=(s?:Sample)=>(s?numericField(s,'value',{unit:s.unit})??NaN:NaN)>=6&&(s?numericField(s,'value',{unit:s.unit})??NaN:NaN)<6.5;
 export function vancomycinReviewIssue(allergies:string){
   const normalizedAllergies=allergies.normalize('NFKC');
   // Split ignorable marks (CGJ/variation selectors) before accent removal erases boundaries.
@@ -281,11 +281,11 @@ function betaLactamSignal(literal:string){
 const ampPrecautions='mononucleosis infecciosa, infección por citomegalovirus o leucemia linfática';
 const ampAdministration='Inyección IV lenta en al menos 5–10 min o perfusión de 20–30 min. Confirmar preparación y compatibilidad con farmacia. Evitar Noridem en caso de '+ampPrecautions+' por mayor frecuencia de reacciones cutáneas (ficha 91126 §4.4).';
 export function noridem(facts:EpisodePlanFacts,s:Selection):{issue:string;line?:Regimen['line']}{
-  const cl=numeric(facts.values.crcl);
-  const grams=(v?:string)=>v&&/^\d{1,2}(?:\.\d{1,3})?$/u.test(v)?Math.round(numeric(v)*1000):NaN;
-  const base=grams(s.ampBase);
+  const cl=episodeNumber(facts,'crcl');
+  const grams=(field:'ampBase'|'ampDaily')=>{const v=s[field];return v&&/^\d{1,2}(?:\.\d{1,3})?$/u.test(v)?Math.round((numericField(s,field,{unit:'g/day',precision:3})??NaN)*1000):NaN;};
+  const base=grams('ampBase');
   const count=s.ampCount;
-  const daily=cl>30?base:grams(s.ampDaily);
+  const daily=cl>30?base:grams('ampDaily');
   if(!Number.isFinite(cl)||cl<10)return {issue:'ClCr ausente o incompatible con esta distribución. Conciliar con farmacia.'};
   // S-2, owner decision 2: extend the ceiling to the entire 20–30 band in simulation.
   // Even two thirds of the lowest usual adult daily amount exceed that ceiling.

@@ -1,3 +1,4 @@
+import {NUMERIC_TOKEN_PATTERN,parseMatchedDecimal} from '../../lib/format';
 /**
  * Identity cross-check between the documents of one episode. Identifiers are compared locally and are NEVER shown or
  * stored: only the reason of a mismatch ("identifier", "birth", "name", "sex", "age") leaves this module.
@@ -31,7 +32,8 @@ export function identityOf(text: string): Identity {
   const folded = fold(text);
   const male = /\b(varon|hombre|masculino|male|homem)\b/.test(folded);
   const female = /\b(mujer|femenino|female|femenina|mulher)\b/.test(folded);
-  const age = /\b(\d{1,3})\s*(?:anos|years?|y\/o)\b|\bedad\s*[:=]?\s*(\d{1,3})\b/.exec(folded);
+  const age = new RegExp(String.raw`\b(${NUMERIC_TOKEN_PATTERN})\s*(?:anos|years?|y/o)\b|\bedad\s*[:=]?\s*(${NUMERIC_TOKEN_PATTERN})(?![\d.,])`).exec(folded);
+  const ageValue=age?parseMatchedDecimal(folded,age,age[1]===undefined?2:1):null;
   const numbers = [...new Set([...folded.matchAll(NUMBER_RE)].map(match => (match[1] ?? '').toUpperCase()))];
   const aliases = [...new Set([...folded.matchAll(ALIAS_RE)].map(match => match[0].toUpperCase()))];
   const birth = [...folded.matchAll(BIRTH_RE)].map(match => isoDate(match[1] ?? '')).find(Boolean) ?? null;
@@ -45,7 +47,7 @@ export function identityOf(text: string): Identity {
     if (!/^(?:documento|datos|laboratorio|informe|nota|alta)\b/i.test(candidate) && nameTokens(candidate).length >= 2) names.add(nameTokens(candidate).join(' '));
   }
   return {
-    sex: male === female ? null : male ? 'M' : 'F', age: age ? Number(age[1] ?? age[2]) : null, birth,
+    sex: male === female ? null : male ? 'M' : 'F', age: ageValue!==null&&Number.isInteger(ageValue)?ageValue:null, birth,
     numbers, aliases, names: [...names].filter(Boolean),
   };
 }
