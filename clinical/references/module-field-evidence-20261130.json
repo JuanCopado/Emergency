@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 90,
-  "dose_statements": 1036,
+  "dose_statements": 1043,
   "cited": 262,
-  "pending_fields": 774,
+  "pending_fields": 781,
   "by_support": {
    "all_cited_in_bullet": 6,
    "module_primary_source_only": 84,
@@ -1748,13 +1748,20 @@
   },
   {
    "module_id": "pancreatitis",
-   "registry_primary_source": "American College of Gastroenterology guideline on acute pancreatitis",
+   "registry_primary_source": "IAP/APA/EPC/IPC/JPS acute pancreatitis guideline 2025; ACG 2024; iLATAM-AP 2026",
    "registry_status": "green",
-   "bullets": 5,
-   "dose_statements": 1,
+   "bullets": 15,
+   "dose_statements": 8,
    "cited": 0,
    "pending_evidence_fields": [
-    "In mild disease, begin low-fat oral feeding within 24--48 hours as tolerated rather than waiting for enzyme normalization. Use enteral rather than parenteral nutrition when oral intake is not possible."
+    "In mild disease, begin low-fat oral feeding within 24--48 hours as tolerated rather than waiting for enzyme normalization. Use enteral rather than parenteral nutrition when oral intake is not possible.",
+    "**PA-01 | Diagnosis | IAP Q1, strong / low; iLATAM 3.1.2, strong / moderate:** At least two of three criteria: compatible acute upper abdominal pain, serum lipase or amylase >3 times the upper limit of normal, characteri",
+    "**PA-02 | Fluid rate | IAP Q10-Q11, strong / moderate; iLATAM 3.1.8, rate strong / high; ACG R3, conditional / low:** Lactated Ringer's at 1.5 mL/kg/h. Add a bolus only with hypovolemia or hypotension: 10 mL/kg (ACG text",
+    "**PA-03 | Fluid reassessment | IAP Q12, good practice statement:** Reasonable targets: mean arterial pressure 65-85 mmHg, urine output >=0.5 mL/kg/h, BUN <20 mg/dL (7.1 mmol/L, converted) and hematocrit <44%. Repeat labo",
+    "**PA-04 | SAFETY EXCEPTION TO LACTATED RINGER'S | IAP Q63, good practice statement; pancreatitis related to primary hyperparathyroidism:** If serum calcium is >14 mg/dL (3.5 mmol/L, converted), or hypercalcemia coexists ",
+    "**PA-05 | EXCEPTION TO EARLY FEEDING, hypertriglyceridemia | IAP Q64-Q66; iLATAM 3.1.5:** Measure triglycerides at admission; >1000 mg/dL (11.3 mmol/L, converted) supports causality. Fast for the first 48 h, then a low-f",
+    "**PA-07 | Biliary disease:** Ultrasound in all patients (ACG R1, conditional / very low; IAP Q2). With cholangitis, ERCP within 24 h (iLATAM 3.1.13, strong / high; ACG KC13; IAP Q28 allows up to 72 h). Bile duct stone wi",
+    "**PA-10 | Destination:** ICU for modified Marshall organ failure grade >=2 (IAP Q15, good practice statement), organ failure unresponsive to initial resuscitation or lasting >48 h, or infected necrosis with systemic comp"
    ],
    "field_support": "module_primary_source_only"
   },
