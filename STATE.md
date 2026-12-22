@@ -17,7 +17,9 @@ Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-inter
 - Avisos medios y bajos de dependencias (`semver`, `terser`, `minimatch`): sin actualizar.
 
 ## Abierto
-- Antes del 19/01/2027: revisar la evidencia de los siete módulos prorrogados o bajarlos a amarillo.
+- Antes del 27/12/2026: decisión del propietario sobre `pancreatitis` (diez líneas candidatas PA-01 a PA-10 de IAP 2025, iLATAM-AP 2026 y ACG 2024). Sin decisión, la auditoría de evidencia da error.
+- Ventanas de revisión: 120 días en cinco marcos o referencias estables; las demás no cambian (`clinical/qa/REVIEW_WINDOW_POLICY_20261222.json`).
+- Antes del 19/01/2027: revisar la evidencia de `blood-gas-image`, `ct-mri-screenshot`, `ecg-image` y `ophthalmology-image`, prorrogados, o bajarlos a amarillo.
 - Vía de ceftriaxona en endocarditis (ESC 2023, IV frente a IV/IM): decisión del propietario.
 - R5-1, R5-2 y G05 siguen abiertos según el histórico; estado no recomprobado en este corte.
 
