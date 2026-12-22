@@ -1630,7 +1630,7 @@
    "module_id": "acute-liver-failure",
    "registry_primary_source": "ACG Acute Liver Failure2023; AASLD current educational review; historical AASLD position2011",
    "registry_status": "green",
-   "bullets": 65,
+   "bullets": 66,
    "dose_statements": 22,
    "cited": 0,
    "pending_evidence_fields": [
@@ -1849,7 +1849,7 @@
    "module_id": "alcohol-withdrawal",
    "registry_primary_source": "ASAM alcohol withdrawal management; UK DHSC alcohol treatment chapter10; UK DHSC alcohol treatment chapter16",
    "registry_status": "green",
-   "bullets": 47,
+   "bullets": 48,
    "dose_statements": 30,
    "cited": 0,
    "pending_evidence_fields": [
