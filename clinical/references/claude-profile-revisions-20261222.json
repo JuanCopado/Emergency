@@ -44,7 +44,49 @@
       ],
       "owner_clinical_acceptance": "ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
       "record": "clinical/qa/PANCREATITIS_PROFILE_V5_20261222.md",
-      "owner_response_literal": "Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h"
+      "owner_response_literal": "Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h",
+      "superseded_by_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v6_claude.json"
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "tier": "P1-lote5",
+      "dir": "profile-candidates-p1-batch5",
+      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v6_claude.json",
+      "version": "v6",
+      "sha256": "dba35876481ef0c514e4d55ff7928527c2ba970574088d214f1585108192b098",
+      "bytes": 51393,
+      "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
+      "base_sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
+      "supersedes_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v5_claude.json",
+      "supersedes_sha256": "7878a4ae38f882ac82e605944a99549ef08da39eba92bfc4748d5d7b8f7736f9",
+      "decisions_applied": [
+        "PANCREATITIS-PROFILE-V6-20261222: líneas NEC-01 a NEC-08, estrato de necrosis pancreática infectada («SÍ a NEC-01 a NEC-08», 22/12/2026)"
+      ],
+      "owner_clinical_acceptance": "NEC-01_TO_NEC-08_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+      "record": "clinical/qa/PANCREATITIS_PROFILE_V6_20261222.md",
+      "owner_request_literal": "Añadir el estrato de necrosis pancreática infectada",
+      "owner_response_literal": "SÍ a NEC-01 a NEC-08",
+      "superseded_by_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v7_claude.json"
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "tier": "P1-lote5",
+      "dir": "profile-candidates-p1-batch5",
+      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v7_claude.json",
+      "version": "v7",
+      "sha256": "909bc7a07acacbd1554a413dc38c82267e461f4a60edd2d2c54cca73bed820d7",
+      "bytes": 58617,
+      "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
+      "base_sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
+      "supersedes_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v6_claude.json",
+      "supersedes_sha256": "dba35876481ef0c514e4d55ff7928527c2ba970574088d214f1585108192b098",
+      "decisions_applied": [
+        "PANCREATITIS-PROFILE-V7-20261222: líneas NEC-09 y NEC-10, ficha nacional de ciprofloxacino IV («Si», 22/12/2026)"
+      ],
+      "owner_clinical_acceptance": "NEC-01_TO_NEC-10_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+      "record": "clinical/qa/PANCREATITIS_PROFILE_V7_20261222.md",
+      "owner_request_literal": "ficha nacional de ciprofloxacino IV.",
+      "owner_response_literal": "Si"
     }
   ]
 }
