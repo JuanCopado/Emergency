@@ -7,8 +7,8 @@ import { buildClinicalHistory } from '../clinical-note/history/clinicalHistory';
 import { episodePlanFacts } from '../treatment-plans/episodePlanFacts';
 
 // The cases shared with the server, FAST and the reconciliation live in narrative-measurement-cases.json.
-const LOSSES = ['Pérdida de 5 kg en 2 meses.', 'Ha perdido 5 kg.', 'Pérdida de peso de 5 kg.', 'Pérdida de peso: 5 kg.', 'Perda de peso de 5 kg.', 'Weight loss: 5 kg.', '5 kg menos que hace un mes.', 'Ha ganado 5 kg.', 'El peso bajó 5 kg.', 'El peso descendió 5 kg.'];
-const UNCLEAR = ['Pérdida de peso, 5 kg en 2 meses.', 'Ha bajado de 77 a 72 kg.', 'Ha perdido peso, 72 kg.', 'El peso bajo 5 kg.', 'Sodio bajo 72 kg.'];
+const LOSSES = ['Pérdida de 5 kg en 2 meses.', 'Ha perdido 5 kg.', 'Pérdida de peso de 5 kg.', 'Pérdida de peso: 5 kg.', 'Perda de peso de 5 kg.', 'Weight loss: 5 kg.', '5 kg menos que hace un mes.', 'Ha ganado 5 kg.', 'El peso bajó 5 kg.', 'El peso descendió 5 kg.', 'Gasto bajo 5 kg en un mes.'];
+const UNCLEAR = ['Pérdida de peso, 5 kg en 2 meses.', 'Ha bajado de 77 a 72 kg.', 'Ha perdido peso, 72 kg.', 'El peso bajo 5 kg.', 'Sodio bajo 72 kg.', 'Dolor abdominal bajo 72 kg.'];
 const state = (text: string) => upsertDoc(emptyState(), makeDoc({ id: 'b1', name: 'a', kind: 'paste', text }));
 const history = (text: string) => buildClinicalHistory(state(text)).reconciliation.weight;
 const plan = (text: string) => episodePlanFacts({ episodeId: 's', sourceRevision: 1, workspaceText: text, integration: emptyState(), age: '', ageUnit: 'years', therapyWeight: '', allergies: '', meds: '' });
@@ -40,7 +40,7 @@ describe('a change of weight is not the weight', () => {
     const chosen = buildClinicalHistory(state(text), [{ field: 'weight', value, fingerprint: open.fingerprint }] as never).reconciliation.weight;
     expect(chosen).toMatchObject({ status: 'reconciled', value, calcAllowed: true });
   });
-  it.each(['Peso 72 kg, ha perdido 5 kg.', 'Ha perdido 5 kg. Peso 72 kg.', 'Peso 72 kg tras perder 5 kg.', 'Peso 72 kg.\nPérdida de peso de 5 kg.', 'Gasto bajo 72 kg.', 'Gasto cardíaco bajo 72 kg, bajó 5 kg.'])('still reads 72 kg in «%s»', text => {
+  it.each(['Peso 72 kg, ha perdido 5 kg.', 'Ha perdido 5 kg. Peso 72 kg.', 'Peso 72 kg tras perder 5 kg.', 'Peso 72 kg.\nPérdida de peso de 5 kg.', 'Gasto bajo 72 kg.', 'Fibrinógeno bajo 72 kg.', 'Gasto cardíaco bajo 72 kg, bajó 5 kg.'])('still reads 72 kg in «%s»', text => {
     expect(history(text)).toMatchObject({ status: 'single', value: '72', calcAllowed: true });
     expect(plan(text).values.weight).toBe('72');
     expect(extractByRules(FORMULA_RULES['cockcroft-gault']!, text).values.weight_kg).toBe('72');

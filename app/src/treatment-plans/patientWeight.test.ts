@@ -11,7 +11,7 @@ describe('the episode takes a written weight only when it is the patient’s cur
     ['Varón de 56 años, TA 120/80, 72 kg', '72'], ['Varón de 56 años. 72 kg.', '72'], ['Lactante de 7 meses, 6 kg', '6'], ['HTA, DM2, 72 kg', '72'], ['FC 90\n- 72 kg', '72'],
     ['Peso 72 kg', '72'], ['Dolor torácico, peso 72 kg', '72'], ['Peso actual 72 kg, pesaba 80 kg', '72'], ['72 kg', '72'], ['Habitación 12\n72.5 kg', '72.5'], ['Ingreso 22/12/2026. 72.5 kg.', '72.5'], ['a las 10:30, 72 kg', '72'],
     ['Paciente de 72 kg que ha perdido el conocimiento', '72'], ['Paciente de 72 kg que ha perdido 5 kg', '72'], ['Varón 72 kg perdidas hemáticas', '72'],
-    ['Madre: 64 kg. Peso actual: 71 kg', '71'], ['Bolsa de suero: 3 kg. Peso actual: 71 kg', '71'], ['Gasto cardíaco bajo, 72 kg', '72'], ['Previous weight: 69 kg. Current weight: 71 kg', '71'],
+    ['Madre: 64 kg. Peso actual: 71 kg', '71'], ['Bolsa de suero: 3 kg. Peso actual: 71 kg', '71'], ['Gasto cardíaco bajo, 72 kg', '72'], ['Fibrinógeno bajo 72 kg', '72'], ['Previous weight: 69 kg. Current weight: 71 kg', '71'],
   ])('reads %j', (text, weight) => expect(plan(text)).toBe(weight));
 
   it.each([
@@ -20,7 +20,7 @@ describe('the episode takes a written weight only when it is the patient’s cur
     'Hace dos años pesaba 74 kg', 'Last year he weighed 86 kg', 'Peso previo, TA 118/76, 69 kg', 'Peso estimado, TA 118/76, 67 kg', 'Peso ideal, TA 118/76, 61 kg', 'Estimated weight: 67 kg', '72 kg, estimado',
     'Peso al nacer: 3 kg', 'Birth weight, BP 118/76, 3 kg', 'Last discharge weight: 75 kg', 'Peso descartado, TA 118/76, 43 kg', 'Pérdida de peso, TA 118/76, 6 kg',
     'No pesa: 82 kg', 'Não pesa: 82 kg', 'Does not weigh: 82 kg', 'No pesa, TA 118/76, 82 kg',
-    'Hb 12,72, 50 kg', 'FC 90-72, 50 kg', 'Una palabra desconocida, 72 kg', 'El peso bajó 5 kg', 'TA 120/80, bajó 5 kg', 'Peso bajo 5 kg', 'La madre con gasto bajo, 64 kg',
+    'Hb 12,72, 50 kg', 'FC 90-72, 50 kg', 'Una palabra desconocida, 72 kg', 'El peso bajó 5 kg', 'TA 120/80, bajó 5 kg', 'Peso bajo 5 kg', 'La madre con gasto bajo, 64 kg', 'La madre con fibrinógeno bajo 64 kg', 'Fibrinógeno bajó 5 kg', 'Dolor abdominal bajo 72 kg', 'Dolor abdominal bajo 5 kg', 'Gasto bajo 5 kg en un mes',
   ])('asks for the weight after %j', text => expect(plan(text)).toBeUndefined());
 
   it('two current weights still conflict', () => expect(plan('Peso actual: 74 kg. Peso actual: 71 kg')).toBeUndefined());
