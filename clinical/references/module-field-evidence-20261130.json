@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 90,
-  "dose_statements": 1220,
+  "dose_statements": 1258,
   "cited": 291,
-  "pending_fields": 929,
+  "pending_fields": 967,
   "by_support": {
    "all_cited_in_bullet": 6,
    "module_primary_source_only": 84,
@@ -244,11 +244,12 @@
    "module_id": "airway-rsi",
    "registry_primary_source": "Difficult Airway Society adult intubation guideline and SCCM rapid sequence intubation guideline",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 1,
+   "bullets": 42,
+   "dose_statements": 2,
    "cited": 0,
    "pending_evidence_fields": [
-    "Use both an induction drug and neuromuscular blocker unless a specific contraindication exists. Common adult reference doses are ketamine 1--2 mg/kg IV, etomidate 0.2--0.3 mg/kg IV, or propofol 0.5--1.5 mg/kg IV selected"
+    "Use both an induction drug and neuromuscular blocker unless a specific contraindication exists. Common adult reference doses are ketamine 1--2 mg/kg IV, etomidate 0.2--0.3 mg/kg IV, or propofol 0.5--1.5 mg/kg IV selected",
+    "**2E-DA28 | DAS 2025 | United Kingdom | adults, unanticipated difficult tracheal intubation: RSI considerations | Table 1 and narrative text, outside the bulleted recommendations; no grade printed | printed pp. 295-297 /"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1529,8 +1530,8 @@
    "module_id": "lower-gi-bleeding",
    "registry_primary_source": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
    "registry_status": "green",
-   "bullets": 35,
-   "dose_statements": 14,
+   "bullets": 60,
+   "dose_statements": 21,
    "cited": 1,
    "pending_evidence_fields": [
     "In stable adults without cardiovascular disease, use a restrictive transfusion threshold around 7 g/dL. Individualize for cardiovascular ischemia or major ongoing hemorrhage; an initially normal hemoglobin does not exclu",
@@ -1545,7 +1546,14 @@
     "**2V-LG20 | ACG-CAG guideline 2022; United States/Canada | adults with major clinically overt/apparent GI bleeding; severity definition | no individual grade (narrative) | printed p. 4 / PDF p. 4, Guideline statements: a",
     "**2V-LG21 | ESGE LGIB guideline 2021; Europe | adults with acute LGIB undergoing lower-GI endoscopy | section 5.3: Strong recommendation, low quality evidence; section 5.5: Strong recommendation, moderate quality evidenc",
     "**2V-LG22 | ESGE small-bowel guideline Update 2022; Europe | adults in the existing acute overt suspected-small-bowel-bleeding scenario after adequate negative upper/lower endoscopy | alternative when capsule unavailable",
-    "**2V-LG25 | ESGE LGIB guideline 2021; Europe | adults with LGIB on DAPT at high ischemic risk | no individual grade (narrative) | printed pp. 863-864 / PDF pp. 14-15, section 7.3 narrative; 2V_V01_2021.pdf:** Discontinui"
+    "**2V-LG25 | ESGE LGIB guideline 2021; Europe | adults with LGIB on DAPT at high ischemic risk | no individual grade (narrative) | printed pp. 863-864 / PDF pp. 14-15, section 7.3 narrative; 2V_V01_2021.pdf:** Discontinui",
+    "**2V-LG28 | ACG 2023; United States | adults with LGIB; stable transfusion recommendation and separate shock/cardiac narrative | R2: Conditional recommendation, low-quality evidence; cardiac narrative/Fig. 1: ungraded | ",
+    "**2V-LG31 | ACG 2023; United States | adults with life-threatening LGIB while taking a DOAC | R4: Conditional recommendation, very low-quality evidence; laboratory narrative: ungraded | printed pp. 209, 215 / PDF pp. 2, ",
+    "**2V-LG33 | ACG 2023; United States | adults with LGIB taking secondary-prevention aspirin or nonaspirin antiplatelets | Key concept 6 and narrative; no individual GRADE | printed pp. 210, 215 / PDF pp. 3, 8; 2V_ACG_LGIB",
+    "**2V-LG39 | ACG 2023; United States | hospitalized adults with LGIB requiring colonoscopy | R9: Strong recommendation, moderate-quality evidence; selected urgent cases: ungraded narrative | printed pp. 209, 218, 219 / PD",
+    "**2V-LG40 | ACG 2023; United States | adults undergoing inpatient colonoscopy for LGIB | Key concept 8 and preparation narrative/Fig. 1; no individual GRADE | printed pp. 210, 220, 224 / PDF pp. 3, 13, 17; 2V_ACG_LGIB_20",
+    "**2V-LG43 | ACG 2023; United States | adults planning medication resumption after LGIB; diverticular hemorrhage for R11 | R11a/d: Strong, low-quality evidence; R11b/c: Conditional, low-quality evidence; R12: Strong, mode",
+    "**2V-LG44 | ASGE 2026 (Epub; issue January 2027); United States | adults with acute LGIB; unstable resuscitation and separate transfusion narrative | narrative; no individual GRADE | printed p. 22 / PDF p. 3; 2V_ASGE_LGI"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1553,8 +1561,8 @@
    "module_id": "acute-mesenteric-ischemia",
    "registry_primary_source": "ESVS mesenteric/renal arteries and veins2025; WSES2022",
    "registry_status": "green",
-   "bullets": 51,
-   "dose_statements": 8,
+   "bullets": 74,
+   "dose_statements": 11,
    "cited": 0,
    "pending_evidence_fields": [
     "Neither ESVS 2025 nor WSES 2022 provides a universal UFH loading dose, infusion rate or monitoring nomogram for this emergency pathway. Use the institution's therapeutic weight-based protocol, actual patient weight, base",
@@ -1564,7 +1572,10 @@
     "**2V-MI26 | International multidisciplinary AMI consensus, November 2026, Article in Press | adults with CTA abnormalities being assessed for AMI severity | no individual grade (consensus algorithm) | printed unnumbered ",
     "**2V-MI32 | International multidisciplinary AMI consensus, November 2026, Article in Press | adults with arterial AMI or NOMI requiring damage control or reassessment | no individual grade (consensus algorithm) | printed",
     "**2V-MI38 | CIRSE Standards of Practice 2025; Europe | adults with acute arterial mesenteric ischemia | no formal recommendation grade (Standards of Practice) | printed pp. 1093, 1097 / PDF pp. 3, 7, Table 1 and acute pr",
-    "**2V-MI42 | International multidisciplinary AMI consensus, November 2026, Article in Press | adults with confirmed AMI | no individual grade (consensus algorithm) | printed unnumbered / PDF pp. 13-14, Fig. 5 B002; Fig. 6"
+    "**2V-MI42 | International multidisciplinary AMI consensus, November 2026, Article in Press | adults with confirmed AMI | no individual grade (consensus algorithm) | printed unnumbered / PDF pp. 13-14, Fig. 5 B002; Fig. 6",
+    "**2V-MI49 | ESVS 2025; Europe | selected adults without peritonitis, with incomplete SMA aspiration embolectomy or distal embolization | section 5.5.3 specialist technical narrative; no individual class | printed p. 181 ",
+    "**2V-MI54 | ESVS 2025; Europe | adults with suspected NOMI AND concurrent abdominal compartment syndrome | R44: Class I, Level C; IAP discussion: ungraded narrative citing external consensus | printed p. 185 / PDF p. 33;",
+    "**2V-MI55 | ESVS 2025; Europe | selected adults with NOMI receiving specialist catheter-directed SMA vasodilator treatment | R45: Class IIb, Level C; drug regimen and complication discussion: ungraded narrative | printed"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1646,14 +1657,36 @@
    "module_id": "thyroid-storm",
    "registry_primary_source": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2016 comparison",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 4,
+   "bullets": 49,
+   "dose_statements": 26,
    "cited": 0,
    "pending_evidence_fields": [
     "Control hormone synthesis when due to hyperfunction: ATA adult reference regimens are propylthiouracil 500--1,000 mg enteral loading then 250 mg every 4 hours, OR methimazole/thiamazole 60--80 mg/day in divided enteral d",
     "Both ATA 2016 and the 2026 joint thyroid-storm consensus specify iodine at least 1 hour after the thionamide. Verify iodine concentration and formulation before converting to drops; products are not interchangeable. Othe",
     "Give stress-dose glucocorticoid using one verified storm protocol. The 2026 ETA/BTA/Society for Endocrinology/Welsh Endocrine and Diabetes Society consensus proposes hydrocortisone 100 mg IV once, then 50 mg IV every 6 h",
-    "If significant hepatic dysfunction is present (e.g. transaminases around >3 times the upper limit of normal or rising bilirubin), the 2026 consensus favours considering methimazole/carbimazole over PTU because of PTU hep"
+    "If significant hepatic dysfunction is present (e.g. transaminases around >3 times the upper limit of normal or rising bilirubin), the 2026 consensus favours considering methimazole/carbimazole over PTU because of PTU hep",
+    "**2S-TS02 | ETA/BTA/SfE/WEDS 2026 | joint European/UK consensus; thyroid storm | adults | expert consensus; no formal grade | unnumbered (ETJ260043) / PDF p. 3; 2S_ETA_THYROID_STORM_2026.pdf:** Table 2 JTA/JES criteria r",
+    "**2S-TS04 | ETA/BTA/SfE/WEDS 2026 | joint European/UK consensus; thyroid storm | adults | expert consensus; no formal grade | unnumbered (ETJ260043) / PDF p. 5; 2S_ETA_THYROID_STORM_2026.pdf:** Chlorpromazine 50–100 mg I",
+    "**2S-TS05 | ETA/BTA/SfE/WEDS 2026 | joint European/UK consensus; thyroid storm | adults | expert consensus; no formal grade | unnumbered (ETJ260043) / PDF p. 6; 2S_ETA_THYROID_STORM_2026.pdf:** Propranolol 60–80 mg every",
+    "**2S-TS06 | ETA/BTA/SfE/WEDS 2026 | joint European/UK consensus; thyroid storm | adults | expert consensus; no formal grade | unnumbered (ETJ260043) / PDF p. 6; 2S_ETA_THYROID_STORM_2026.pdf:** Box 2 possible IV regimen:",
+    "**2S-TS07 | ETA/BTA/SfE/WEDS 2026 | joint European/UK consensus; thyroid storm | adults | expert consensus; no formal grade | unnumbered (ETJ260043) / PDF p. 6; 2S_ETA_THYROID_STORM_2026.pdf:** Diltiazem may be of benefi",
+    "**2S-TS08 | ETA/BTA/SfE/WEDS 2026 | joint European/UK consensus; thyroid storm | adults | expert consensus; no formal grade | unnumbered (ETJ260043) / PDF p. 6; 2S_ETA_THYROID_STORM_2026.pdf:** For storm-dose methimazole",
+    "**2S-TS10 | ETA/BTA/SfE/WEDS 2026 | joint European/UK consensus; thyroid storm | adults | expert consensus; no formal grade | unnumbered (ETJ260043) / PDF p. 7; 2S_ETA_THYROID_STORM_2026.pdf:** The storm regimen is IV hy",
+    "**2S-TS11 | ETA/BTA/SfE/WEDS 2026 | joint European/UK consensus; thyroid storm | adults | expert consensus; no formal grade | unnumbered (ETJ260043) / PDF p. 7; 2S_ETA_THYROID_STORM_2026.pdf:** Iodine is most effective i",
+    "**2S-TS12 | ETA/BTA/SfE/WEDS 2026 | joint European/UK consensus; thyroid storm | adults | expert consensus; no formal grade | unnumbered (ETJ260043) / PDF p. 7–8; 2S_ETA_THYROID_STORM_2026.pdf:** Follow resolution of hyp",
+    "**2S-TS16 | ATA 2016 | United States; thyroid storm/ATD safety | adults | narrative/table; no separate grade | printed p. 1357–1358, 1363 / PDF p. 15–16, 21; 2S_ATA_THYROTOXICOSIS_2016.pdf:** Table 7 PTU: 500–1000 mg loa",
+    "**2S-TS17 | ATA 2016 | United States; thyroid storm/ATD safety | adults | narrative/table; no separate grade | printed p. 1363 / PDF p. 21; 2S_ATA_THYROTOXICOSIS_2016.pdf:** Table 7 methimazole: 60–80 mg/d. Route and dos",
+    "**2S-TS18 | ATA 2016 | United States; thyroid storm/ATD safety | adults | narrative/table; no separate grade | printed p. 1350–1351, 1363 / PDF p. 8–9, 21; 2S_ATA_THYROTOXICOSIS_2016.pdf:** Table 7 propranolol: 60–80 mg ",
+    "**2S-TS19 | ATA 2016 | United States; thyroid storm/ATD safety | adults | narrative/table; no separate grade | printed p. 1363 / PDF p. 21; 2S_ATA_THYROTOXICOSIS_2016.pdf:** Table 7 SSKI: 5 drops (\"0.25 mL or 250 mg\") or",
+    "**2S-TS26 | JTA/JES 2016 | Japan; thyroid storm | adults | commentary/Figure 7; no separate grade | printed p. 1030–1031, 1051 / PDF p. 6–7, 27; 2S_S05_2016.pdf:** Commentary, for storm caused by Graves disease, with ATD",
+    "**2S-TS27 | JTA/JES 2016 | Japan; thyroid storm | adults | R3: strength high, quality moderate; dosing/comments/figure ungraded | printed p. 1031–1032, 1051 / PDF p. 7–8, 27; 2S_S05_2016.pdf:** Recommendation 3: inorgani",
+    "**2S-TS28 | JTA/JES 2016 | Japan; thyroid storm | adults | R4: strength high, quality moderate; commentary/figures ungraded | printed p. 1032, 1050–1051 / PDF p. 8, 26–27; 2S_S05_2016.pdf:** Recommendation 4: corticoster",
+    "**2S-TS29 | JTA/JES 2016 | Japan; thyroid storm | adults | R5.1: strength high, quality low; R5.2: strength high, quality moderate; numerical doses/comments ungraded | printed p. 1032–1033, 1051 / PDF p. 8–9, 27; 2S_S05_",
+    "**2S-TS30 | JTA/JES 2016 | Japan; thyroid storm | adults | R6: strength weak, quality low; secondary apheresis criteria/figures ungraded | printed p. 1033–1034, 1043, 1049, 1054–1055 / PDF p. 9–10, 19, 25, 30–31; 2S_S05_",
+    "**2S-TS32 | JTA/JES 2016 | Japan; thyroid storm | adults | R8.1: strength high, quality low; printed p. 1049 narrative/Figure 11 ungraded | printed p. 1038, 1049, 1053 / PDF p. 14, 25, 29; 2S_S05_2016.pdf:** Recommendati",
+    "**2S-TS33 | JTA/JES 2016 | Japan; thyroid storm | adults | R8.1: strength high, quality low; Figure 11 ungraded | printed p. 1038, 1053 / PDF p. 14, 29; 2S_S05_2016.pdf:** R8.1 doses: landiolol initially 1 micrograms/kg/",
+    "**2S-TS35 | JTA/JES 2016 | Japan; thyroid storm | adults | R10.1–R10.3: strength strong, quality low; Figure 13 ungraded | printed p. 1042–1043, 1054 / PDF p. 18–19, 30; 2S_S05_2016.pdf:** Recommendation 10.1: treat gast",
+    "**2S-TS38 | JTA/JES 2016 | Japan; thyroid storm | adults | commentary; no separate grade | printed p. 1031–1032 / PDF p. 7–8; 2S_S05_2016.pdf:** Commentary: cholestyramine can be an adjunct when ATDs cannot be used becau"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1661,12 +1694,17 @@
    "module_id": "myxedema-coma",
    "registry_primary_source": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2014 comparison",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 2,
+   "bullets": 25,
+   "dose_statements": 7,
    "cited": 0,
    "pending_evidence_fields": [
     "Give empiric stress-dose hydrocortisone BEFORE thyroid hormone while adrenal insufficiency is being excluded; the adrenal-crisis module supplies 100 mg IV followed by 200 mg/24 h or 50 mg every 6 hours. Reconcile ongoing",
-    "The 2026 ETA/BTA/Society for Endocrinology/Welsh Endocrine and Diabetes Society joint consensus supports IV levothyroxine loading at 200–400 micrograms, with a reduced IV loading dose of 100–200 micrograms to be consider"
+    "The 2026 ETA/BTA/Society for Endocrinology/Welsh Endocrine and Diabetes Society joint consensus supports IV levothyroxine loading at 200–400 micrograms, with a reduced IV loading dose of 100–200 micrograms to be consider",
+    "**2S-MX06 | ETA/BTA/SfE/WEDS 2026 | joint European/UK consensus; myxoedema coma | adults | expert consensus; no formal grade | unnumbered (ETJ260044) / PDF p. 3; 2S_ETA_MYXOEDEMA_COMA_2026.pdf:** A pragmatic approach may",
+    "**2S-MX07 | ETA/BTA/SfE/WEDS 2026 | joint European/UK consensus; myxoedema coma | adults | expert consensus; no formal grade | unnumbered (ETJ260044) / PDF p. 3; 2S_ETA_MYXOEDEMA_COMA_2026.pdf:** A separate strategy desc",
+    "**2S-MX08 | ETA/BTA/SfE/WEDS 2026 | joint European/UK consensus; myxoedema coma | adults | expert consensus; no formal grade | unnumbered (ETJ260044) / PDF p. 3–4; 2S_ETA_MYXOEDEMA_COMA_2026.pdf:** Text: hydrocortisone I",
+    "**2S-MX15 | ATA 2014 | United States; myxedema coma | adults | Recommendation 21c: weak recommendation, low-quality evidence | printed p. 1721–1722 / PDF p. 52–53; 2S_ATA_HYPOTHYROIDISM_2014.pdf:** IV liothyronine may be",
+    "**2S-MX16 | ATA 2014 | United States; myxedema coma | adults | Recommendation 21d: weak recommendation, low-quality evidence; additional discussion ungraded | printed p. 1721–1722 / PDF p. 52–53; 2S_ATA_HYPOTHYROIDISM_20"
    ],
    "field_support": "module_primary_source_only"
   },

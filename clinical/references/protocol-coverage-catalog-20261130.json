@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 54,
+  "reachable_by_fast": 56,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -569,9 +569,13 @@
    "candidate_profile_ids": [],
    "calculators_named": {
     "scales": [],
-    "formulas": []
+    "formulas": [
+     "do2"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "do2"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [
     "ketamine",
@@ -1901,13 +1905,18 @@
    "candidate_profile_ids": [],
    "calculators_named": {
     "scales": [
+     "heart",
      "oakland"
     ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -3484,15 +3493,23 @@
    ],
    "calculators_named": {
     "scales": [
+     "apache2",
+     "cha2ds2-va",
+     "cha2ds2-vasc",
      "heart"
     ],
-    "formulas": []
+    "formulas": [
+     "cardiac-index"
+    ]
    },
    "reachable_by_fast": [
-    "heart"
+    "heart",
+    "cardiac-index"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "dopamine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
