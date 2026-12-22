@@ -6,8 +6,8 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 90,
-  "dose_statements": 969,
-  "cited": 261,
+  "dose_statements": 970,
+  "cited": 262,
   "pending_fields": 708,
   "by_support": {
    "all_cited_in_bullet": 6,
@@ -1982,9 +1982,9 @@
    "module_id": "acute-aortic-syndrome",
    "registry_primary_source": "ESC PAAD 2024, section9.3.1.4.1/Table45; ACC/AHA2022 comparison",
    "registry_status": "green",
-   "bullets": 86,
-   "dose_statements": 81,
-   "cited": 59,
+   "bullets": 87,
+   "dose_statements": 82,
+   "cited": 60,
    "pending_evidence_fields": [
     "Esmolol reference preparation: 2 g to a final volume of 100 mL = 20 mg/mL. A cautious infusion may start at 50 micrograms/kg/min and be titrated every 4--5 minutes; a 500 micrograms/kg loading dose over 1 minute is optio",
     "Labetalol alternative when appropriate: 10--20 mg IV over 2 minutes, repeated according to response, or the labelled 200 mg/200 mL = 1 mg/mL infused at 0.5--2 mg/min = 30--120 mL/h. Avoid in bradycardia, high-grade block",
