@@ -40,6 +40,15 @@ ChatGPT leyó contra los PDF las 16 líneas corregidas en `e5d3cf65` (informe `W
 | H136, nifedipino, AHA/ACC 2025 T22 p. 62 | Faltaba reservar la liberación inmediata para PA grave de elevación aguda en pacientes hospitalizadas | Añadido |
 | H178, CODE-ICH, AHA/ASA 2026 | Las métricas se atribuían a la figura 1 (p. 8), que no las contiene | Atribuidas a R2 p. 15, con apoyo en p. 17; ≤25 min es la métrica de los códigos ictus genéricos |
 
+### Relectura de las 4 líneas
+
+OpenCode con MiMo V2.6 Flash, en el equipo del propietario, sobre el texto de `980da3a2` (idéntico en este documento): **las 4 líneas, FIEL**. ChatGPT no tenía cuota.
+
+- **Primera pasada:** una sesión con siete páginas. Solo abrió cuatro; dio por fiel la línea de FA <48 h y señaló «>60 kg» en la ibutilida.
+- **Segunda pasada:** una imagen ampliada por sesión para ibutilida, H136 y H178. Transcribió «≥60 kg» y dio las tres por fieles. El signo se comprobó además en la página ampliada (Claude): es «≥».
+- **Control:** la segunda pasada incluía 15 afirmaciones, 9 de ellas falsas a propósito. Detectó las 9 y no rechazó ninguna correcta.
+- **Límite:** es un modelo gratuito que falló un signo en la primera pasada; la segunda lo hizo con la imagen ampliada. Es lectura de fidelidad, no validación clínica.
+
 ## Celdas retenidas, ya con segunda lectura
 
 No se insertan aquí: quien las leyó no debe ser su único control.
@@ -49,7 +58,6 @@ No se insertan aquí: quien las leyó no debe ser su único control.
 
 ## Pendiente
 
-- Lectura independiente de las 4 líneas de la segunda tanda: su autor es el auditor.
-- Decisión del propietario sobre las 10 discrepancias con texto previo (2I-H002, H003, V002–V009).
+- Aplicar D1–D7, aceptadas por el propietario el 22/12/2026 (#209, comentario 7970272436), sobre las 10 discrepancias con texto previo (2I-H002, H003, V002–V009). Faltan los PDF de ocho fichas técnicas y dos lecturas en imagen.
 
 CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
