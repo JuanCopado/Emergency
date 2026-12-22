@@ -1,0 +1,84 @@
+======================================================================
+ERROR: test_drafts_keep_identity_and_notice (test_document_languages.DocumentLanguages.test_drafts_keep_identity_and_notice) (language='ar')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/Emergency/clinical/tests/test_document_languages.py", line 61, in test_drafts_keep_identity_and_notice
+    export_sections_pdf(report, target, report_body=True, language=code)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/clinical_note_exporter.py", line 1018, in export_sections_pdf
+    story.extend(_pdf_line_flowables(text.splitlines() or [""], markup, style, frame_height, _lang_key(language),
+                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                     kind not in {"title", "heading"}))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/clinical_note_exporter.py", line 956, in _pdf_line_flowables
+    block.extend(shaped_lines(line, style, _pdf_fonts))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/clinical_note_shaping.py", line 98, in shaped_lines
+    trial = list(_runs(pending + token, rtl, bold, size, fonts))
+  File "/home/user/Emergency/clinical/scripts/clinical_note_shaping.py", line 58, in _runs
+    raise ValueError("PDF shaping requires HarfBuzz")
+ValueError: PDF shaping requires HarfBuzz
+
+======================================================================
+ERROR: test_drafts_keep_identity_and_notice (test_document_languages.DocumentLanguages.test_drafts_keep_identity_and_notice) (language='hi')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/Emergency/clinical/tests/test_document_languages.py", line 61, in test_drafts_keep_identity_and_notice
+    export_sections_pdf(report, target, report_body=True, language=code)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/clinical_note_exporter.py", line 1018, in export_sections_pdf
+    story.extend(_pdf_line_flowables(text.splitlines() or [""], markup, style, frame_height, _lang_key(language),
+                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                     kind not in {"title", "heading"}))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/clinical_note_exporter.py", line 956, in _pdf_line_flowables
+    block.extend(shaped_lines(line, style, _pdf_fonts))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/clinical_note_shaping.py", line 98, in shaped_lines
+    trial = list(_runs(pending + token, rtl, bold, size, fonts))
+  File "/home/user/Emergency/clinical/scripts/clinical_note_shaping.py", line 58, in _runs
+    raise ValueError("PDF shaping requires HarfBuzz")
+ValueError: PDF shaping requires HarfBuzz
+
+======================================================================
+ERROR: test_fonts_and_layout (test_document_languages.DocumentLanguages.test_fonts_and_layout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/Emergency/clinical/tests/test_document_languages.py", line 85, in test_fonts_and_layout
+    self.assertNotEqual(render("चिकित्सा"), "चिकित्सा")
+                        ~~~~~~^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/tests/test_document_languages.py", line 83, in render
+    return "".join(run for _, run, _ in _runs(text, rtl, bold, 12, _pdf_fonts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/tests/test_document_languages.py", line 83, in <genexpr>
+    return "".join(run for _, run, _ in _runs(text, rtl, bold, 12, _pdf_fonts))
+                                        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/clinical_note_shaping.py", line 58, in _runs
+    raise ValueError("PDF shaping requires HarfBuzz")
+ValueError: PDF shaping requires HarfBuzz
+
+======================================================================
+ERROR: test_mixed_script_in_spanish_document (test_document_languages.DocumentLanguages.test_mixed_script_in_spanish_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/Emergency/clinical/tests/test_document_languages.py", line 72, in test_mixed_script_in_spanish_document
+    export_sections_pdf(note_to_sections(note), target, language="es-ES")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/clinical_note_exporter.py", line 1018, in export_sections_pdf
+    story.extend(_pdf_line_flowables(text.splitlines() or [""], markup, style, frame_height, _lang_key(language),
+                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                     kind not in {"title", "heading"}))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/clinical_note_exporter.py", line 956, in _pdf_line_flowables
+    block.extend(shaped_lines(line, style, _pdf_fonts))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/clinical_note_shaping.py", line 98, in shaped_lines
+    trial = list(_runs(pending + token, rtl, bold, size, fonts))
+  File "/home/user/Emergency/clinical/scripts/clinical_note_shaping.py", line 58, in _runs
+    raise ValueError("PDF shaping requires HarfBuzz")
+ValueError: PDF shaping requires HarfBuzz
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.462s
+
+FAILED (errors=4)

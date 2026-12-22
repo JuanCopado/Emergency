@@ -1,0 +1,7 @@
+Generated corticosteroid reference: 2 attributed tables; adult and pediatric scopes separate.
+Corticosteroid projection matches its canonical source.
+Corticosteroid projection is stale; run clinical/scripts/build_corticosteroid_catalog.py
+----------------------------------------------------------------------
+Ran 3 tests in 0.026s
+
+OK

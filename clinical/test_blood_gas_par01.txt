@@ -1,0 +1,61 @@
+======================================================================
+ERROR: setUpClass (test_blood_gas_par01.DirectReviewHTTP)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/Emergency/clinical/tests/test_blood_gas_par01.py", line 144, in setUpClass
+    cls.extracted = extract(cls.data)
+                    ~~~~~~~^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/blood_gas_review.py", line 359, in extract
+    append(bitmap.to_pil(), pdf_lines(page, bitmap))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/blood_gas_review.py", line 277, in append
+    visual, angle = ocr_lines(image.crop(box))
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/blood_gas_review.py", line 99, in ocr_lines
+    result = ocr_once(image if angle == 0 else image.rotate(angle, expand=True))
+  File "/home/user/Emergency/clinical/scripts/blood_gas_review.py", line 91, in ocr_once
+    raise ValueError("Configure el modelo OCR local verificado")
+ValueError: Configure el modelo OCR local verificado
+
+======================================================================
+ERROR: test_pdf_raster_specimen_and_conflicting_text_layer_retain_provenance (test_blood_gas_par01.SampleSegmentation.test_pdf_raster_specimen_and_conflicting_text_layer_retain_provenance) (native='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/Emergency/clinical/tests/test_blood_gas_par01.py", line 73, in test_pdf_raster_specimen_and_conflicting_text_layer_retain_provenance
+    page,=extract(buf.getvalue())
+          ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/blood_gas_review.py", line 359, in extract
+    append(bitmap.to_pil(), pdf_lines(page, bitmap))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/blood_gas_review.py", line 277, in append
+    visual, angle = ocr_lines(image.crop(box))
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/blood_gas_review.py", line 99, in ocr_lines
+    result = ocr_once(image if angle == 0 else image.rotate(angle, expand=True))
+  File "/home/user/Emergency/clinical/scripts/blood_gas_review.py", line 91, in ocr_once
+    raise ValueError("Configure el modelo OCR local verificado")
+ValueError: Configure el modelo OCR local verificado
+
+======================================================================
+ERROR: test_pdf_raster_specimen_and_conflicting_text_layer_retain_provenance (test_blood_gas_par01.SampleSegmentation.test_pdf_raster_specimen_and_conflicting_text_layer_retain_provenance) (native='Muestra: venosa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/Emergency/clinical/tests/test_blood_gas_par01.py", line 73, in test_pdf_raster_specimen_and_conflicting_text_layer_retain_provenance
+    page,=extract(buf.getvalue())
+          ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/blood_gas_review.py", line 359, in extract
+    append(bitmap.to_pil(), pdf_lines(page, bitmap))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/blood_gas_review.py", line 277, in append
+    visual, angle = ocr_lines(image.crop(box))
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/Emergency/clinical/scripts/blood_gas_review.py", line 99, in ocr_lines
+    result = ocr_once(image if angle == 0 else image.rotate(angle, expand=True))
+  File "/home/user/Emergency/clinical/scripts/blood_gas_review.py", line 91, in ocr_once
+    raise ValueError("Configure el modelo OCR local verificado")
+ValueError: Configure el modelo OCR local verificado
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.186s
+
+FAILED (errors=3)

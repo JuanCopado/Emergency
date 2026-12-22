@@ -2319,10 +2319,21 @@
       "finding_id": "PANCREATITIS-COTEJO-20261222",
       "current_source": "ACG 2024",
       "new_source": "IAP/APA/EPC/IPC/JPS 2025, DOI 10.1016/j.pan.2025.04.020; iLATAM-AP 2026, DOI 10.1002/ueg2.70190",
-      "action": "Decision recorded and applied: ten additive adult-reference lines (PA-01 to PA-10), including two missing safety exceptions: isotonic saline instead of lactated Ringer's in severe hypercalcemia and 48 h fasting in hypertriglyceridemia. No previous line changed; last_checked renewed to 2026-12-22. Pending: other active languages and a new version of the tx_acute_pancreatitis_and_cholangitis_adult_v3 profile. See qa/PANCREATITIS_COTEJO_20261222.md.",
+      "action": "Decision recorded and applied: ten additive adult-reference lines (PA-01 to PA-10), including two missing safety exceptions: isotonic saline instead of lactated Ringer's in severe hypercalcemia and 48 h fasting in hypertriglyceridemia. No previous line changed; last_checked renewed to 2026-12-22. Pending: other active languages. The profile revision is tracked as PANCREATITIS-PROFILE-V4-20261222. See qa/PANCREATITIS_COTEJO_20261222.md.",
       "human_review_required": false,
       "owner_response_literal": "SÍ a PA-01 a PA-10",
       "owner_response_date": "2026-12-22",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-22",
+      "status": "candidate_owner_decision_pending",
+      "finding_id": "PANCREATITIS-PROFILE-V4-20261222",
+      "current_source": "Profile tx-acute-pancreatitis-and-cholangitis-adult v3 (Gemini V14-V15)",
+      "new_source": "IAP/APA/EPC/IPC/JPS 2025, DOI 10.1016/j.pan.2025.04.020; iLATAM-AP 2026, DOI 10.1002/ueg2.70190; ACG 2024, DOI 10.14309/ajg.0000000000002645; TG18, DOI 10.1002/jhbp.509",
+      "action": "Review-only profile v4 prepared by Claude Code; v3 kept byte for byte. Adds the severe-hypercalcemia exception to lactated Ringer's (PA-04), attributes each grade to its own guideline and aligns five points with accepted lines PA-01, PA-03, PA-05, PA-06 and PA-07. No dose or national product changed. Open: drainage windows in hours by TG18 grade have no locator in ACG 2024 or TG18. See qa/PANCREATITIS_PROFILE_V4_20261222.md.",
+      "human_review_required": true,
       "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
