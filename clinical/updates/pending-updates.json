@@ -2350,6 +2350,19 @@
       "owner_response_literal": "Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h",
       "owner_response_date": "2026-12-22",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-22",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "PANCREATITIS-PROFILE-V6-20261222",
+      "current_source": "Profile tx-acute-pancreatitis-and-cholangitis-adult v5 (Claude Code revision of 2026-12-22)",
+      "new_source": "IAP/APA/EPC/IPC/JPS 2025, DOI 10.1016/j.pan.2025.04.020; iLATAM-AP 2026, DOI 10.1002/ueg2.70190; ACG 2024, DOI 10.14309/ajg.0000000000002645; WSES 2019, DOI 10.1186/s13017-019-0247-0; AGA 2020 (abstract), DOI 10.1053/j.gastro.2019.07.064; Helsedirektoratet (Norway), infected pancreatic necrosis, last changed 2022-03-01",
+      "action": "Review-only profile v6 prepared by Claude Code at the owner's request; v5 kept byte for byte. Adds an infected pancreatic necrosis stratum (entry criteria, empiric antibiotic, support, step-up drainage, antifungals), the valproate-meropenem block and a step-up alert. Doses come from the Norwegian guideline and the labels already registered; intravenous ciprofloxacin has no verified national product, so NEC-04 is accepted but stays blocked until a label is checked. The owner accepted NEC-01 to NEC-08. See qa/PANCREATITIS_PROFILE_V6_20261222.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a NEC-01 a NEC-08",
+      "owner_response_date": "2026-12-22",
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }
