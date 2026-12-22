@@ -107,7 +107,7 @@ export function validateClinicalDecimal(value: unknown, contract: NumericContrac
     if (!pair || index < 0 || (index === 0 ? pair[0] : pair[1]) !== text) return null;
   } else if(v.origin.kind==='validated_text') {
     if(Object.keys(v.origin).sort().join(',')!=='kind,raw'||typeof v.origin.raw!=='string'
-      ||AMBIGUOUS_DECIMAL.test(v.origin.raw)||canonicalDecimal(v.origin.raw)!==text)return null;
+      ||AMBIGUOUS_DECIMAL.test(v.origin.raw.replace(/^-/,''))||canonicalSigned(v.origin.raw,Boolean(contract.signed))!==text)return null;
   } else if (v.origin.kind !== 'decimal_control' || Object.keys(v.origin).join(',') !== 'kind') return null;
   if (contract.integer && v.fraction) return null;
   if (contract.precision !== undefined && v.fraction.length > contract.precision) return null;
@@ -125,19 +125,25 @@ export function validateClinicalDecimal(value: unknown, contract: NumericContrac
   return text;
 }
 
-export function structuredDecimal(raw: string, unit: string, origin: DecimalOrigin): ClinicalDecimal | null {
-  const canonical = canonicalDecimal(raw);
+function canonicalSigned(raw:string,signed:boolean):string|null {
+  const negative=raw.startsWith('-');
+  if(negative&&!signed)return null;
+  const canonical=canonicalDecimal(negative?raw.slice(1):raw);
+  return canonical===null?null:(negative&&canonical!=='0'?'-':'')+canonical;
+}
+export function structuredDecimal(raw: string, unit: string, origin: DecimalOrigin,signed=false): ClinicalDecimal | null {
+  const canonical = canonicalSigned(raw,signed);
   if (canonical === null) return null;
   const [whole = '', fraction = ''] = canonical.split('.');
   const result: ClinicalDecimal = { schema: 'clinical-decimal/v1', whole, fraction, unit, origin };
-  return validateClinicalDecimal(result, { unit }) === null ? null : result;
+  return validateClinicalDecimal(result, { unit,signed }) === null ? null : result;
 }
 
 export function clinicalNumber(value: NumericEntry, contract: NumericContract): number | null {
   if (typeof value === 'string') {
     // This route is unstructured; it must never silently resolve either reading.
-    if (AMBIGUOUS_DECIMAL.test(value)) return null;
-    const structured = structuredDecimal(value, contract.unit, { kind: 'decimal_control' });
+    if (AMBIGUOUS_DECIMAL.test(value.replace(/^-/,''))) return null;
+    const structured = structuredDecimal(value, contract.unit, { kind: 'decimal_control' },contract.signed);
     if (!structured) return null;
     const checked = validateClinicalDecimal(structured, contract);
     return checked === null ? null : Number(checked);

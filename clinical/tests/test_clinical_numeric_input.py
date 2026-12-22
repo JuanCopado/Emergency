@@ -50,6 +50,13 @@ class ClinicalNumericInputTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             structured_number(tiny, unit='kg')
 
+    def test_signed_values_need_the_current_fields_signed_contract(self):
+        value = dict(schema='clinical-decimal/v1', whole='-1', fraction='25', unit='mmol/L',
+                     origin=dict(kind='decimal_control'))
+        self.assertEqual(structured_number(value, unit='mmol/L', signed=True), -1.25)
+        with self.assertRaises(ValueError):
+            structured_number(value, unit='mmol/L')
+
     def test_real_scores_adapter_revalidates_and_preserves_provenance(self):
         from clinical_scores_api import calculate_request, catalog, FORMS
         cases = json.loads((Path(__file__).parents[1] / 'qa/V1.44_SCORE_CASES.json').read_text(encoding='utf-8'))['cases']

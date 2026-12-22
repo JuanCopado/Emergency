@@ -10,9 +10,9 @@ import { renderAt } from './render';
 import { SettingsProvider } from '../state/settings';
 
 afterEach(cleanup);
-const quantity = (text: string, decimal: string) => {
-  expect(text).toContain(`12345${decimal}5`);
-  expect(text).not.toMatch(/12[.,\s\u00a0\u202f]345/);
+const quantity = (text: string, decimal: string,whole='12345') => {
+  expect(text).toContain(`${whole}${decimal}5`);
+  expect(text).not.toMatch(whole==='12345'?/12[.,\s\u00a0\u202f]345/:/5[.,\s\u00a0\u202f]107/);
 };
 
 it.each(LANGUAGES)('$code · scalar and range retain eight significant digits without grouping', ({ code, intl }) => {
@@ -51,7 +51,11 @@ it.each(LANGUAGES)('$code · acute quantities preserve point decimals in every l
     weight: String(12345.5 / 30), crcl: '80', sbp: '120', spo2: '96', scope: 'standard', allergy: 'none',
     contextReviewed: true, preparationVerified: true, phenotype: 'sepsis', focus: 'urine', resistance: 'low',
     mrsa: 'no', respiratoryRisk: 'no', fluid: true, obesity: 'no', betaMode: 'smpc', betaReason: 'SYNTHETIC' });
-  quantity(acute.lines.find(l => l.id === 'crystalloid')!.dose, '.');
+  // NUM-D domain 1–180 kg: retain the original out-of-range fixture as a negative.
+  expect(acute.lines.find(l => l.id === 'crystalloid')!.dose).toBe('Peso de reanimación pendiente');
+  const eligible=verifiedAcutePlan('sepsis-shock',{...emptyAcuteContext,caseText:'SYNTHETIC',weight:'170.25',crcl:'80',sbp:'120',spo2:'96',scope:'standard',allergy:'none',
+    contextReviewed:true,preparationVerified:true,phenotype:'sepsis',focus:'urine',resistance:'low',mrsa:'no',respiratoryRisk:'no',fluid:true,obesity:'no',betaMode:'smpc',betaReason:'SYNTHETIC'});
+  quantity(eligible.lines.find(l=>l.id==='crystalloid')!.dose,'.','5107');
 });
 
 it.each(LANGUAGES)('$code · four-plan quantities preserve point decimals in every locale', async ({ code }) => {

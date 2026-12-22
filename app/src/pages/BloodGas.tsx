@@ -1,18 +1,25 @@
 import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
-import { clinicalNumber, optionIndex, type NumericEntry } from '../lib/clinicalNumber';
-import {parseDecimal} from '../lib/format';
+import { clinicalNumber, numericText, optionIndex, type ClinicalDecimal, type NumericContract, type NumericEntry } from '../lib/clinicalNumber';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 
 type Box = [number, number, number, number];
 type Field = {name:string; raw:string; number:string; unit:string; review:string; origin:string;
+  numeric_entry?:ClinicalDecimal;
   legibility:string; warning?:string; bbox:Box|null; crop?:string; confidence:number|null;
   visual_check:string; visualReviewed?:boolean; transcribed?:boolean; correction_reason?:string; fio2_attestation?:[string,string]};
 type SourceMetadata = {label:string;value:string;scope?:string;kind?:string;raw?:string;page?:number;
   line?:number;source_layer?:string;type_discrepancy?:boolean;source_sample_label?:string|null;normalized_sample_type?:string|null};
 type Metadata = SourceMetadata & {review:string;reason:string;applies_to_sample?:boolean;resolved_sample_type?:string};
 type ReviewResult = Record<string,unknown> & {fio2_trace?:{normalized_fraction:number;used_fraction:number|null}};
+/** Existing acid_base_hyperglycemia mathematical intake limits, not reference ranges. */
+function fieldContract(f:Field):NumericContract {
+  if(f.name==='FiO2')return {unit:f.unit,minimum:f.unit==='%'?'21':'0.21',maximum:f.unit==='%'?'100':'1'};
+  if(f.name==='pH')return {unit:f.unit,minimum:'0',maximum:'14',exclusiveMinimum:true,exclusiveMaximum:true};
+  if(f.name==='pCO2'||f.name==='Na')return {unit:f.unit,minimum:'0',exclusiveMinimum:true};
+  return {unit:f.unit,signed:f.name==='BE'};
+}
 function typeDecision(m:Metadata, original:SourceMetadata, sample:string) {
   return original.kind==='sample_type' && m.review==='confirmed' &&
     (original.scope!=='unassigned' || m.applies_to_sample===true) &&
@@ -20,18 +27,13 @@ function typeDecision(m:Metadata, original:SourceMetadata, sample:string) {
 }
 function fio2Fraction(f:Field) {
   if (!['%','fraction','fracción','fraccion'].includes(f.unit)) return null;
-  const value=parseDecimal(f.number);
+  const value=clinicalNumber(f.numeric_entry??f.number,{unit:f.unit});
   if(value===null)return null;
   return Number.isFinite(value) ? (f.unit==='%' ? value/100 : value) : null;
 }
 function fio2Admissible(f:Field) {
   if (fio2Fraction(f)===null) return false;
-  // Compare the decimal input exactly so rounding cannot admit a value outside a boundary.
-  const [whole,decimals='']=f.number.split('.');
-  const scale=BigInt(10)**BigInt(decimals.length);
-  const digits=BigInt(whole!+decimals);
-  return f.unit==='%' ? digits>=BigInt(21)*scale && digits<=BigInt(100)*scale
-    : BigInt(100)*digits>=BigInt(21)*scale && digits<=scale;
+  return clinicalNumber(f.numeric_entry??f.number,{unit:f.unit,minimum:f.unit==='%'?'21':'0.21',maximum:f.unit==='%'?'100':'1'})!==null;
 }
 
 type Page = {fields:Field[]; preview:string; source_page:number; sample_label:string|null;
@@ -130,6 +132,7 @@ export default function BloodGas() {
   }
   function edit(idx:number, changes:Partial<Field>, reset=false){
     invalidate(); setRows(old=>old.map((f,i)=>i===idx?{...f,...changes,
+      ...(changes.unit!==undefined?{numeric_entry:undefined}:{}),
       ...(f.name==='FiO2' && changes.visualReviewed!==undefined
         ? {fio2_attestation:changes.visualReviewed?[f.number,f.unit] as [string,string]:undefined} : {}),
       ...(reset?{review:'pending',visualReviewed:false,transcribed:false,correction_reason:'',fio2_attestation:undefined}:{})}:f));
@@ -173,6 +176,7 @@ export default function BloodGas() {
       (m.scope!=='unassigned' || (typeof m.applies_to_sample==='boolean' && (m.applies_to_sample || m.reason.trim()))) &&
       (!typeDecision(m,page.metadata[i]!,sample) || (m.resolved_sample_type===sample && m.reason.trim()))) &&
     rows.every((f,i)=>f.review==='rejected' || (f.review==='confirmed' && f.visualReviewed &&
+      (!f.numeric_entry||numericText(f.numeric_entry)===f.number)&&clinicalNumber(f.numeric_entry??f.number,fieldContract(f))!==null &&
       (!needsTranscription(f) || f.transcribed) && (f.name!=='FiO2' ||
         (fio2Admissible(f) && (!fio2Edited(f,i) || f.correction_reason?.trim()))))) &&
     rows.some(f=>f.review==='confirmed');
@@ -255,7 +259,9 @@ export default function BloodGas() {
             <p className="text-sm">Lectura literal: {f.raw} · Origen: {f.origin} · Cotejo: {f.visual_check}</p>
             {f.warning && <p className="text-sm" role="note">{f.warning}</p>}
             {f.crop ? <img src={'data:image/png;base64,'+f.crop} alt={'Recorte original de '+f.name} className="max-h-28 max-w-full bg-white"/>:<p>Sin localización fiable; transcriba desde el original o rechace.</p>}
-            <div className="grid grid-cols-2 gap-2"><label>Cifra<input aria-label={f.name+' cifra'} className="input" value={f.number} onChange={e=>edit(i,{number:e.target.value},true)}/></label><label>Unidad<input aria-label={f.name+' unidad'} className="input" value={f.unit} onChange={e=>edit(i,{unit:e.target.value},true)}/></label></div>
+            <div className="grid grid-cols-2 gap-2"><label>Cifra<ClinicalNumericInput aria-label={f.name+' cifra'} className="input" value={f.numeric_entry??f.number} retainSourceTextOnUnitChange
+              scope={`blood-gas:${doc?.ticket}:${index}:${i}`} contract={fieldContract(f)}
+              onChange={value=>edit(i,{number:numericText(value),numeric_entry:typeof value==='object'?value:undefined},true)}/></label><label>Unidad<input aria-label={f.name+' unidad'} className="input" value={f.unit} onChange={e=>edit(i,{unit:e.target.value},true)}/></label></div>
             {f.name==='FiO2' && <div>
               <p>FiO₂ original: {page.fields[i]!.number} {page.fields[i]!.unit || '(sin unidad)'}</p>
               <p>Fracción según la unidad revisada: {fio2Fraction(f) ?? 'pendiente de cifra y unidad explícitas (% o fracción)'}</p>

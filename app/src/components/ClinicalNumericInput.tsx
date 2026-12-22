@@ -9,26 +9,30 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 
   contract: NumericContract;
   /** Patient/episode/field identity. Changing it drops every pending choice. */
   scope: string;
+  /** OCR source text may stay visible on a unit edit; a structured choice never does. */
+  retainSourceTextOnUnitChange?:boolean;
 };
 
 /** A reusable boundary between untrusted text and an explicit decimal intent.
  * Enter, blur and elapsed time never choose a candidate. */
-export function ClinicalNumericInput({ value, onChange, contract, scope, ...props }: Props) {
+export function ClinicalNumericInput({ value, onChange, contract, scope, retainSourceTextOnUnitChange=false, ...props }: Props) {
   const { i18n } = useTranslation();
   const language = (i18n.resolvedLanguage ?? 'es').split('-')[0]!;
   const copy = messages[language as keyof typeof messages] ?? messages.en;
   const id = useId();
   const [fraction, setFraction] = useState<string | null>(null);
-  const boundary = `${scope}\u0000${contract.unit}\u0000${language}`;
+  const boundary = `${scope}\u0000${contract.unit}`;
   const previousBoundary = useRef(boundary);
   const fractionInput = useRef<HTMLInputElement>(null);
   const whole = useRef('');
   useEffect(() => {
     if (previousBoundary.current === boundary) return;
+    const [oldScope]=previousBoundary.current.split('\u0000');
     previousBoundary.current = boundary;
     setFraction(null);
+    if(retainSourceTextOnUnitChange&&oldScope===scope&&typeof value==='string')return;
     onChange('');
-  }, [boundary, onChange]);
+  }, [boundary, onChange,retainSourceTextOnUnitChange,scope,value]);
   const text = numericText(value);
   const accepted = clinicalNumber(value, contract);
   const candidates = typeof value === 'string' && fraction === null ? decimalCandidates(value) : null;
@@ -51,7 +55,7 @@ export function ClinicalNumericInput({ value, onChange, contract, scope, ...prop
           const raw=input.value.slice(0,start)+event.clipboardData.getData('text/plain')+input.value.slice(end);
           setFraction(null);onChange(raw);
         }} />
-      <button type="button" className="btn-ghost" disabled={props.disabled || !/^[0-9]+$/.test(text)}
+      <button type="button" className="btn-ghost" disabled={props.disabled || !(contract.signed?/^-?[0-9]+$/:/^[0-9]+$/).test(text)}
         onClick={() => { whole.current = text; setFraction(''); onChange(''); requestAnimationFrame(() => fractionInput.current?.focus()); }}>
         {copy[0]}
       </button>
@@ -62,13 +66,13 @@ export function ClinicalNumericInput({ value, onChange, contract, scope, ...prop
         onChange={event => {
           const digits = event.target.value;
           setFraction(digits);
-          const selected = structuredDecimal(whole.current + '.' + digits, contract.unit, { kind: 'decimal_control' });
+          const selected = structuredDecimal(whole.current + '.' + digits, contract.unit, { kind: 'decimal_control' },contract.signed);
           onChange(selected && validateClinicalDecimal(selected, contract) !== null ? selected : '');
         }} />
       <button type="button" className="btn-ghost" onClick={cancel}>{copy[2]}</button>
     </span>}
     <span className="block text-sm num" dir="ltr" aria-live="polite" aria-label={copy[1]}>
-      {accepted === null ? '—' : typeof value === 'object' ? numericText(value) : canonicalDecimal(text)} {contract.unit}
+      {accepted === null ? '—' : typeof value === 'object' ? numericText(value) : (text.startsWith('-')&&accepted!==0?'-':'')+canonicalDecimal(text.replace(/^-/,''))} {contract.unit}
     </span>
     {text && accepted === null && !candidates && fraction === null && <span role="status">{copy[3]}</span>}
     {candidates && <span role="group" aria-labelledby={id} className="block border border-warn p-2">

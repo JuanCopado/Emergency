@@ -43,6 +43,12 @@ class NumericSafety(unittest.TestCase):
             rows = parse('pH 7.28\nBE ' + literal + ' mmol/L\nHCO3 0 mmol/L', 1)
             for row in rows:
                 row['review'] = 'confirmed'
+            if ',' in literal:
+                # NUM-D: source quotation remains intact; a comma is not executable input.
+                self.assertEqual(rows[1]['number'], literal)
+                with self.assertRaisesRegex(ValueError, 'ambiguo'):
+                    interpret(rows, 'arterial')
+                continue
             result = interpret(rows, 'arterial')
             self.assertEqual(result['confirmed_values'][1]['number'], 0)
             self.assertEqual(result['confirmed_values'][2]['number'], 0)

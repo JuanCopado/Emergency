@@ -35,6 +35,13 @@ describe('NUM-01 D exact decimal contract', () => {
     expect(compareDecimals('180.00000000000000001', '180')).toBe(1);
     expect(canonicalDecimal('70.1250')).toBe('70.125');
   });
+  it('allows signed quantities only in an explicitly signed field and keeps negative ambiguity blocked',()=>{
+    const value=structuredDecimal('-1.25','mmol/L',{kind:'decimal_control'},true)!;
+    expect(clinicalNumber(value,{unit:'mmol/L',signed:true})).toBe(-1.25);
+    expect(clinicalNumber(value,{unit:'mmol/L'})).toBeNull();
+    expect(clinicalNumber('-1.000',{unit:'mmol/L',signed:true})).toBeNull();
+    expect(clinicalNumber('-1.25',{unit:'mmol/L',signed:true})).toBe(-1.25);
+  });
   it.each(['1,000','1 000','1e3','0x10','NaN','Infinity','-1','+1','1.2.3','1mg',' 1','1 ','.',''])('rejects malformed %s', raw => {
     expect(clinicalNumber(raw, { unit: 'kg' })).toBeNull();
   });

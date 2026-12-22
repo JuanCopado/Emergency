@@ -13,24 +13,29 @@ AMBIGUOUS = re.compile(r'[1-9][0-9]{0,2}\.[0-9]{3}', re.ASCII)
 
 
 def _canonical(text):
-    if not isinstance(text, str) or not re.fullmatch(r'(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)', text, re.ASCII):
+    if not isinstance(text, str) or not re.fullmatch(r'-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)', text, re.ASCII):
         raise ValueError('invalid decimal digits')
+    negative = text.startswith('-')
+    text = text.removeprefix('-')
     whole, _, fraction = text.partition('.')
     whole = whole.lstrip('0') or '0'
     fraction = fraction.rstrip('0')
-    return whole + ('.' + fraction if fraction else '')
+    canonical = whole + ('.' + fraction if fraction else '')
+    return ('-' if negative and canonical != '0' else '') + canonical
 
 
-def _decimal_parts(value, unit):
+def _decimal_parts(value, unit, signed):
     if not isinstance(value, dict) or set(value) != {'schema', 'whole', 'fraction', 'unit', 'origin'}:
         raise ValueError('structured decimal object required')
     if value['schema'] != SCHEMA or value['unit'] != unit:
         raise ValueError('decimal schema or unit mismatch')
     whole, fraction = value['whole'], value['fraction']
-    if (not isinstance(whole, str) or not re.fullmatch(r'0|[1-9][0-9]*', whole, re.ASCII)
+    if (not isinstance(whole, str) or not re.fullmatch(r'-?(?:0|[1-9][0-9]*)', whole, re.ASCII)
             or not isinstance(fraction, str) or not re.fullmatch(r'[0-9]*', fraction, re.ASCII)):
         raise ValueError('invalid decimal parts')
     text = whole + ('.' + fraction if fraction else '')
+    if whole.startswith('-') and not signed:
+        raise ValueError('signed quantity not allowed')
     if _canonical(text) != text:
         raise ValueError('noncanonical decimal parts')
     return text, fraction
@@ -44,7 +49,7 @@ def _validate_origin(origin, text):
         pass
     elif set(origin) == {'kind', 'raw'} and origin['kind'] == 'validated_text':
         raw = origin['raw']
-        if not isinstance(raw, str) or AMBIGUOUS.fullmatch(raw) or _canonical(raw) != text:
+        if not isinstance(raw, str) or AMBIGUOUS.fullmatch(raw.removeprefix('-')) or _canonical(raw) != text:
             raise ValueError('invalid unambiguous original')
     elif set(origin) == {'kind', 'raw', 'interpretation'} and origin['kind'] == 'explicit_choice':
         raw = origin['raw']
@@ -84,9 +89,9 @@ def _engine_number(text, minimum, maximum, exclusive_minimum, exclusive_maximum,
 
 
 def structured_number(value, *, unit, minimum=None, maximum=None, integer=False,
-                      exclusive_minimum=False, exclusive_maximum=False, precision=None):
+                      exclusive_minimum=False, exclusive_maximum=False, precision=None, signed=False):
     """Revalidate every part before conversion to the existing engine number."""
-    text, fraction = _decimal_parts(value, unit)
+    text, fraction = _decimal_parts(value, unit, signed)
     _validate_origin(value['origin'], text)
     if integer and fraction:
         raise ValueError('integer required')
