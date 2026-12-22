@@ -30,8 +30,8 @@
     {
       "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
       "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v4_claude.json",
-      "sha256": "8498e6707ca543bdab85b668760dc5dfc17ba227f27b39ecba00ffca2861c47b",
-      "bytes": 31992,
+      "sha256": "921f3a778387ea8cf08c4b8c1c1b52b41c06807358d226af21c82d2d04784da6",
+      "bytes": 32619,
       "profile_version_declared": "v4",
       "owner_questions_pending": [],
       "ready_for_activation": false,

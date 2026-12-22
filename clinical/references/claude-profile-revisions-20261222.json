@@ -14,15 +14,17 @@
       "dir": "profile-candidates-p1-batch5",
       "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v4_claude.json",
       "version": "v4",
-      "sha256": "8498e6707ca543bdab85b668760dc5dfc17ba227f27b39ecba00ffca2861c47b",
-      "bytes": 31992,
+      "sha256": "921f3a778387ea8cf08c4b8c1c1b52b41c06807358d226af21c82d2d04784da6",
+      "bytes": 32619,
       "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
       "base_sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
       "decisions_applied": [
-        "PANCREATITIS-COTEJO-20261222: líneas PA-01, PA-03, PA-04, PA-05, PA-06 y PA-07 (SÍ, 22/12/2026)"
+        "PANCREATITIS-COTEJO-20261222: líneas PA-01, PA-03, PA-04, PA-05, PA-06 y PA-07 (SÍ, 22/12/2026)",
+        "PANCREATITIS-PROFILE-V4-20261222, preguntas 1 y 2: perfil v4 como referencia de adulto y plazos de drenaje por grado según la redacción de TG18 (SÍ a las dos, 22/12/2026)"
       ],
-      "owner_clinical_acceptance": "PENDING",
-      "record": "clinical/qa/PANCREATITIS_PROFILE_V4_20261222.md"
+      "owner_clinical_acceptance": "ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+      "record": "clinical/qa/PANCREATITIS_PROFILE_V4_20261222.md",
+      "owner_response_literal": "Sí a las dos decisiones"
     }
   ]
 }

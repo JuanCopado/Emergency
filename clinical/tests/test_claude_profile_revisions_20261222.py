@@ -71,6 +71,15 @@ class PancreatitisProfileV4(unittest.TestCase):
         self.assertNotIn("cada `12 h`", text)
         self.assertNotIn(">= 3×", text)
 
+    def test_biliary_drainage_follows_tg18_wording_without_unsourced_hour_windows(self):
+        drainage = _strata(CURRENT)["acute-cholangitis-or-infected-biliary-pancreatitis-tg18"]["medications"][1]["regimen"]
+        for window in ("12–24 h", "24–48 h"):
+            self.assertNotIn(window, drainage)
+            self.assertNotIn(window, _cases(CURRENT)["PANC-POS-02"]["expected"])
+        for needle in ("**pancreatitis biliar con colangitis**, CPRE en **`<= 24 h`**", "**lo antes posible**", "**temprano**", "**Grado I**, la mayoría no lo precisa"):
+            self.assertIn(needle, drainage)
+        self.assertIn("ACCEPTED", REVISION["owner_clinical_acceptance"])
+
     def test_doses_products_and_previous_alerts_are_unchanged(self):
         self.assertEqual(CURRENT["national_pharmacological_and_regulatory_adapters"], BASE["national_pharmacological_and_regulatory_adapters"])
         biliary = "acute-cholangitis-or-infected-biliary-pancreatitis-tg18"

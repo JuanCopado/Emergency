@@ -1,7 +1,7 @@
 # Perfil de pancreatitis y colangitis, versión v4 · 22/12/2026
 
 ID: PANCREATITIS-PROFILE-V4-20261222 v1 · Perfil: `tx-acute-pancreatitis-and-cholangitis-adult` · Base: `4dddd704`
-Estado: **candidato, pendiente de decisión del propietario**. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+Estado: **aceptado por el propietario el 22/12/2026** como referencia de adulto; no activado. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 ## Resultado
 
@@ -25,7 +25,7 @@ Estado: **candidato, pendiente de decisión del propietario**. CLINICALLY_PENDIN
 | PA-05 | Dieta precoz sin excepción | Hipertrigliceridemia: ayuno 48 h y después dieta blanda baja en grasas |
 | PA-01 | Lipasa ≥3 × LSN | Dos de tres criterios; lipasa o amilasa >3 × LSN |
 | PA-06 | La regla de profilaxis solo exceptuaba infección demostrada | También exceptúa la sospecha fundada de necrosis infectada |
-| PA-07 | CPRE solo según grado TG18 | Pancreatitis biliar con colangitis: CPRE en 24 h; IAP admite 24-72 h |
+| PA-07 | CPRE solo por gravedad de la colangitis | Pancreatitis biliar con colangitis: CPRE en 24 h; IAP admite 24-72 h |
 
 Casos de prueba: de 7 a 11. Nuevos: tres de calcio (14,6; 12,4 con alteración del sensorio; 14,0 exacto) y uno de hipertrigliceridemia.
 
@@ -35,7 +35,8 @@ Las tres guías de pancreatitis son las del [cotejo](PANCREATITIS_COTEJO_2026122
 
 ## Discrepancias y límites
 
-- **Plazos de drenaje por grado TG18 (12-24 h en Grado III; 24-48 h en Grado II).** v3 los atribuye a «ACG 2024 / TG18». Ninguna de las dos los contiene: TG18 dice «lo antes posible» tras estabilizar en Grado III y drenaje «temprano» en Grado II. Se conservan en v4 rotulados **No verificado**.
+- **Plazos de drenaje por grado TG18 (12-24 h en Grado III; 24-48 h en Grado II).** v3 los atribuye a «ACG 2024 / TG18». Ninguna de las dos los contiene: TG18 dice «lo antes posible» tras estabilizar en Grado III y drenaje «temprano» en Grado II. El propietario aprobó retirarlos: v4 usa la redacción de TG18 y mantiene las 24 h en pancreatitis biliar con colangitis.
+- **Reevaluación en colangitis:** v3 acelera la CPRE si no hay respuesta en 12-24 h; TG18 (tabla 5) usa 24 h. No formaba parte de la pregunta y se conserva sin cambio.
 - **Umbral de calcio:** IAP no aclara si es calcio total o corregido, ni da volumen o velocidad de salino. La recomendación se formula para hiperparatiroidismo primario. No se añade ninguna cifra.
 - **Inferencia:** sustituir el Ringer lactato ya en curso es consecuencia de la excepción; la fuente no lo redacta así.
 - El perfil no tiene estrato de tratamiento para necrosis pancreática infectada. No se añade antibiótico ni dosis.
@@ -52,4 +53,8 @@ Las tres guías de pancreatitis son las del [cotejo](PANCREATITIS_COTEJO_2026122
 
 ## Decisión del propietario
 
-Pendiente.
+Fecha: 22/12/2026. Respuesta literal: «Sí a las dos decisiones».
+
+- Pregunta 1: perfil v4 aceptado como referencia de adulto, en sustitución de v3, sin activarlo.
+- Pregunta 2: plazos en horas por grado sustituidos por la redacción de TG18, aplicado en esta misma PR.
+- No autoriza la activación, la liberación clínica, el uso pediátrico, dosis no incluidas ni la fusión de la PR.
