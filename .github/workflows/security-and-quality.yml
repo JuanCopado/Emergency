@@ -135,9 +135,9 @@ jobs:
       BG_TEST_FONT: ${{ github.workspace }}/clinical/assets/fonts/DejaVuSans.ttf
       NODE_PATH: ${{ github.workspace }}/tools/blood-gas-ocr/node_modules
     runs-on: ubuntu-24.04
-    # R39: the measured work of this job (locked dependencies, Python tests with coverage, frontend tests) takes about 17.7 min on a hosted runner,
-    # so the former 20 min limit left ~2 min of margin before any variability. 30 min = measured work + the 12 min cap of the FFmpeg step below.
-    timeout-minutes: 30
+    # PR289: run 50966114932 exhausted 30m during frontend coverage after Python passed.
+    # Keep the complete suites and the 12m FFmpeg step cap; bound this growing combined job at 45m.
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
