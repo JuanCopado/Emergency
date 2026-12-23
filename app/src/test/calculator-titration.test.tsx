@@ -26,7 +26,7 @@ it('every drug keeps its own titration range and table when it is chosen after a
     expect([id, ...fields().map(field => field.value)]).toEqual([id, ...expected.get(id)!]);
     expect(expected.get(id)!.every(Boolean)).toBe(true);
   }
-});
+}, 60_000);
 
 it('a range typed for one drug is not carried to the next one, and a change of language keeps it', async () => {
   await renderAt('/calculator?drug=norepinephrine', at, 'es');

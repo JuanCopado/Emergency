@@ -164,6 +164,13 @@ _LIST_NUMBER = re.compile(r"(?:^|[.:;,-])[ \t\r\n\f\v]{0,3}\d{1,2}(?:\)|\.-?)[ \
 # A rate this reader does not know ("2 gammas", "2 microg/min"), and the hour ("5 mcg/min a las 10").
 _RATE_UNKNOWN = re.compile(r"\d[ \t\r\n\f\v]{0,3}(?:gammas?|gamas?|(?:mic|micro|microg|mcgrs?|mcgs)[ \t\r\n\f\v]{0,3}(?:\/|por|per)[ \t\r\n\f\v]{0,3}min)(?![a-z])", re.ASCII)
 _RATE_HOUR = re.compile(r"(?:(?<![a-z])(?:(?:a|desde|hasta|sobre)[ \t\r\n\f\v]{1,3}las?|as)[ \t\r\n\f\v]{1,3}|(?<![a-z])(?:bav|qtc?|qrs|pr|mp|vvi|ddd|cama|dia|day|troponina|k|na|hb|cr|creatinina|fevi|killip|nyha|grado|estadio|tipo)[ \t\r\n\f\v]{0,3}[:=]?[ \t\r\n\f\v]{1,3}|[a-z][ \t\r\n\f\v]{0,3}[<>\u2264\u2265]=?[ \t\r\n\f\v]{0,3}$)", re.ASCII)
+# Atropine and the salts are ordinary words ("tras 3 dosis de atropina, 5 mcg/min") unless the rate is written as theirs.
+_RATE_SUBSTANCE = re.compile(r"(?<![a-z])(?:atropin[ae]|potasi[ou]|potassium|sodi[ou]m?|bicarbonat[oe]|calci[ou]m?|magnesi[ou]m?)(?![a-z])", re.ASCII)
+_RATE_SUBSTANCE_FIRST = re.compile(r"^[^a-z0-9]*(?:atropin[ae]|potasi[ou]|potassium|sodi[ou]m?|bicarbonat[oe]|calci[ou]m?|magnesi[ou]m?)(?![a-z])", re.ASCII)
+_RATE_SUBSTANCE_AFTER = re.compile(r"[ \t\r\n\f\v]{0,3}\(?(?:(?:iv|ev|por|en|via|by|la|el|una|bomba|pump|perfusion|infusion|perfusao|infusao|continua|linea|line|central|periferica|cvc|vvp|luz|distal|proximal|medial)[ \t\r\n\f\v]{1,3}){0,6}(?:(?:de|del|of|da|do)[ \t\r\n\f\v]{1,3}(?:(?:la|el|the)[ \t\r\n\f\v]{1,3})?(?:(?:atropin[ae]|potasi[ou]|potassium|sodi[ou]m?|bicarbonat[oe]|calci[ou]m?|magnesi[ou]m?)|suero|soro|salin[oae]|fisiologico|glucosado|cristaloides|crystalloids|oxigeno|oxigenio|oxygen|marcapasos|marcapasso|pacemaker)|(?:atropin[ae]|potasi[ou]|potassium|sodi[ou]m?|bicarbonat[oe]|calci[ou]m?|magnesi[ou]m?))(?![a-z])", re.ASCII)
+# "5 mcg/min. Si no responde 10": the rate that follows is another one, also in the next sentence.
+_RATE_FLUID = re.compile(r"(?<![a-z])(?:suero|soro|salin[oae]|fisiologico|glucosado|cristaloides|crystalloids|oxigeno|oxigenio|oxygen|marcapasos|marcapasso|pacemaker)(?![a-z])", re.ASCII)
+_RATE_ESCALATION = re.compile(r"(?<![a-z])(?:(?:si|if|se|caso|quando|cuando|when)[ \t\r\n\f\v]{1,3}(?:(?:de|que|bradicardia|bradycardia)[ \t\r\n\f\v]{1,3})?(?:no|not|nao|sin|sem|without|persist[a-z]{0,3}|sigue|continua|falta|falla|falha|fracasa|fails?|precisa|necesita|insuficiente)|no[ \t\r\n\f\v]{1,3}response|sin[ \t\r\n\f\v]{1,3}(?:respuesta|mejoria)|sem[ \t\r\n\f\v]{1,3}resposta|subir|subiendo|aumentar|aumentando|incrementar|increase|increasing|titrate|titular|maxim[oa]|maximum|max)(?![a-z])", re.ASCII)
 # The other option or the end of a range, written after the unit: "60 anos o 65", "5 mcg/min a 10".
 _ALTERNATIVE_AFTER = re.compile(r"[ \t\r\n\f\v]{0,3}(?:de (?:edad|peso)|of age|de idade)?[ \t\r\n\f\v]{0,3}\([ \t\r\n\f\v]{0,3}\d{1,3}(?:[.,]\d{1,3})?[ \t\r\n\f\v]{0,3}\)|[ \t\r\n\f\v]{0,3}(?:de (?:edad|peso)|of age|de idade)?[ \t\r\n\f\v]{0,10},?[ \t\r\n\f\v]{0,3}\(?(?:o|u|ou|or)[ \t\r\n\f\v]{1,10}(?:cero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|ciento|cento|doscient[oa]s|duzent[oa]s|hundred|mil|thousand)(?:[ \t\r\n\f\v]{1,3}(?:y|e)[ \t\r\n\f\v]{1,3}(?:cero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|ciento|cento|doscient[oa]s|duzent[oa]s|hundred|mil|thousand))?[ \t\r\n\f\v]{0,3}(?:$|[;,.)\n]|anos|kg|mcg)|[ \t\r\n\f\v]{0,3}(?:de (?:edad|peso)|of age|de idade)?[ \t\r\n\f\v]{0,10},?[ \t\r\n\f\v]{0,3}\(?(?:o|u|ou|or|oder|vs\.?|versus|a|to|hasta|ate)[ \t\r\n\f\v]{1,10}(?:(?:bien|casi|mejor|mas bien|quizas?|tal vez|talvez|incluso|maybe|perhaps|cerca de|about|unos|unas|uns|umas)[ \t\r\n\f\v]{1,10})?\d[\d.,]{0,12}(?![\d.,:\/\ufffd]|[ \t\r\n\f\v]{0,3}(?:(?:mcg|[u\u00b5\u03bc]g|ng|ui|u|l|micro[a-z]{1,12}|unidades|units|min|minutos?|minutes?|seg|km|metros?|met(?:er|re)s?|pisos?|lbs?|libras?|pounds?|am|pm|semanas?|weeks?|ml|cc|mg|g|kgs?|anos?|years?|yrs?|meses|mes|months?|dias?|days?|horas?|hours?|h|%|mmhg|mm|cm|m2?|lpm|bpm|ppm|rpm|mmol|meq|viales?|ampollas?|ampolas?|(?:de[ \t\r\n\f\v]{1,3})?(?:ssf|sf|sg5?|g5|suero|soro)|\u5c81|\u516c\u65a4)(?![a-z])|[\/\u00b0\u00ba\u00aa]))|[ \t\r\n\f\v]{0,10}(?:y|e|and)[ \t\r\n\f\v]{1,3}(?:medi[oa]|mei[oa]|pico|cuarto|a half|half)(?![a-z])|(?:(?<=anos)|(?<=years))[ \t\r\n\f\v]{0,3}(?:[-=]{0,2}>|\u2192|[-\u2013\/]|(?:y|e|and)(?![a-z]))[ \t\r\n\f\v]{0,3}[1-9]\d(?!\d|[.,:\/]\d|[ \t\r\n\f\v]{0,3}(?:[a-z%\u00b0\u00ba]))|(?<=kg)[ \t\r\n\f\v]{0,3},?[ \t\r\n\f\v]{0,3}(?:(?:y|e|con|com|and)[ \t\r\n\f\v]{1,3})?\d{2,3}[ \t\r\n\f\v]{0,3}g(?:r|ramos?)?(?![a-z0-9\/]|[ \t\r\n\f\v]{1,3}(?:de|of|/))", re.ASCII)
 _RATE_AT = re.compile(r"(?<![a-z])a\s*$")
@@ -325,6 +332,10 @@ def _second_rate(text, start, end):
     again = [drug for drug in before if drug[0][:5] == before[-1][0][:5]]
     if len(again) > 1 and _loose_figure(text[again[0].end():again[-1].start()]):
         return True
+    # The next sentences too, where the text itself announces another rate.
+    for step in _RATE_ESCALATION.finditer(text, end):
+        if _loose_figure(re.split(r"[;\n]|\.\s", text[step.end():step.end() + 80])[0]):
+            return True
     of = _RATE_OF.match(text, end)
     after = [drug for drug in _RATE_DRUG.finditer(text, end) if drug.start() != (of.end() if of else end)]
     rest = _LIST_NUMBER.sub(", ", re.sub(r"\.{2,}|\u2026", " ", text[end:after[0].start() if after else len(text)]))
@@ -361,6 +372,21 @@ def _named_after(text, linked):
     return False
 
 
+def _substance_rate(before, after, own):
+    """"atropina 10 mcg/min; isoprenalina", "isoprenalina con 10 mcg/min de atropina". before: from the last isoprenaline, if any."""
+    if _RATE_SUBSTANCE_AFTER.match(after):
+        return True
+    adjacent = not own and _RATE_ADJACENT.match(after) is not None and re.match(r"\s*\n", after) is None
+    if adjacent and _RATE_OF.match(after):
+        return False
+    # "isoprenalina 1 mg en suero a 5 mcg/min" is one preparation; "suero a 10 mcg/min; isoprenalina" is not.
+    parts = re.split(r"[;,\n]|\.\s", before)
+    fluid = _RATE_FLUID.search(parts[-1])
+    return (_RATE_SUBSTANCE.search(parts[-1]) is not None
+            or not adjacent and fluid is not None and (not own or len(parts) > 1 and re.search("[a-z0-9]", parts[-1][:fluid.start()]) is None)
+            or not adjacent and _RATE_SUBSTANCE_FIRST.search(_last_words(before)) is not None)
+
+
 def _other_drug_rate(text, start, end):
     """"nitroglicerina 10 mcg/min, iniciar isoprenalina": a rate is the one of isoprenaline only where the text says so."""
     asked = [drug for drug in _RATE_DRUG.finditer(text) if _RATE_ASKED.match(drug[0])]
@@ -368,6 +394,8 @@ def _other_drug_rate(text, start, end):
         return False
     before, after = text[:start], text[end:]
     own = [drug.end() for drug in asked if drug.end() <= start]
+    if _substance_rate(before[own[-1]:] if own else before, after, bool(own)):
+        return True
     if not own:
         if _RATE_ADJACENT.match(after) and _RATE_OF.match(after) and re.match(r"\s*\n", after) is None:
             return _RATE_OTHER_WORD.search(_last_words(before)) is not None and _RATE_DRUG.search(_last_words(before)) is not None
