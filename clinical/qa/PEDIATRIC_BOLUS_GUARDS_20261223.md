@@ -6,7 +6,7 @@
 
 Autorizado por el Dr. Juan Copado Ceballos el 23/12/2026 como PR en borrador: «si a los bolos pediátricos y a los módulos de imagen». Esa respuesta no aceptaba los límites ni autorizaba la fusión.
 
-**Decisión sobre los límites:** versión examinada `134cfd5` del PR #347. A tres preguntas numeradas, la primera sobre PED-BOL-01 a 03, el propietario respondió el 23/12/2026 en la sesión de trabajo: «1 2 3 si». Se registra como SÍ a los tres. No cambia el estado clínico ni autoriza la fusión.
+**Decisión sobre los límites:** versión examinada `134cfd5` del PR #347. A tres preguntas numeradas, la primera sobre PED-BOL-01 a 03, el propietario respondió el 23/12/2026 en la sesión de trabajo: «1 2 3 si». Se registra como SÍ a los tres. No cambia el estado clínico ni autoriza la fusión, que se autorizó aparte el mismo día: «si, fusiona el 347 y el 348».
 
 | ID | Entradas | Límite exigido | Texto de la entrada | Respuesta |
 |---|---|---|---|---|
