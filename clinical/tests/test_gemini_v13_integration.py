@@ -11,6 +11,7 @@ import profile_integration_readiness as readiness  # noqa: E402
 
 PACK = ROOT / "references/closure-pack-20261130"
 PT = ROOT / "references/pt-infomed-v13"
+CLAUDE_REVISIONS = ROOT / "references/claude-profile-revisions-20261223.json"
 
 
 class GeminiV13(unittest.TestCase):
@@ -19,12 +20,14 @@ class GeminiV13(unittest.TestCase):
         self.assertIs(manifest["runtime_allowed"], False)
         self.assertEqual(len(manifest["reemitted_profiles"]), 8)
         rows = {r["profile_id"]: r for r in closure.p1_batches_report()["profiles"]}
+        # A registered Claude Code revision may replace a Gemini file as current candidate only if it derives from that exact file.
+        revised = {r["base_sha256"]: r["file"] for r in json.loads(CLAUDE_REVISIONS.read_text(encoding="utf-8"))["revisions"]}
         for item in manifest["reemitted_profiles"]:
             raw = (ROOT.parent / item["new_repo_rel_path"]).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), item["new_sha256"], item["new_repo_rel_path"])
             self.assertEqual(len(raw), item["new_bytes"])
             self.assertTrue((ROOT.parent / item["old_repo_rel_path"]).is_file(), "previous version kept as history")
-            self.assertEqual(rows[item["profile_id"]]["file"], item["new_repo_rel_path"].rsplit("/", 1)[1])
+            self.assertEqual(rows[item["profile_id"]]["file"], revised.get(item["new_sha256"], item["new_repo_rel_path"].rsplit("/", 1)[1]))
             self.assertEqual(rows[item["profile_id"]]["material_blockers"], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"])
             self.assertEqual(rows[item["profile_id"]]["structural_problems"], [])
 
