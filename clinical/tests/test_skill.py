@@ -1434,7 +1434,7 @@ class ModularCoreTests(unittest.TestCase):
         sepsis = pediatric_antibiotic_calculate('sepsis-community-ceftriaxone', 20, context=context)
         self.assertAlmostEqual(sepsis['dose'], 1600.0)
         self.assertEqual(sepsis['frequency'], 'once daily')
-        pyelo = pediatric_antibiotic_calculate('pyelonephritis-ceftriaxone', 20)
+        pyelo = pediatric_antibiotic_calculate('pyelonephritis-ceftriaxone', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(pyelo['dose_range'], [1000.0, 1600.0])
         gent = pediatric_antibiotic_calculate('pyelonephritis-gentamicin-initial', 20)
         self.assertAlmostEqual(gent['dose'], 140.0)
@@ -1723,7 +1723,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v136_pediatric_meningitis_antibiotic_registry(self):
         c = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20)
         self.assertAlmostEqual(c['dose'], 2000.0)
-        v = pediatric_antibiotic_calculate('meningitis-vancomycin-pneumococcal-risk', 60)
+        v = pediatric_antibiotic_calculate('meningitis-vancomycin-pneumococcal-risk', 60, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(v['dose'], 750.0)
 
     def test_v136_croup_current_rch_maximum(self):
@@ -1989,7 +1989,7 @@ class ModularCoreTests(unittest.TestCase):
         self.assertAlmostEqual(cap['dose'], 600.0)
         uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 20)
         self.assertAlmostEqual(uti['dose'], 80.0)
-        pyelo = pediatric_antibiotic_calculate('pyelonephritis-ceftriaxone', 20)
+        pyelo = pediatric_antibiotic_calculate('pyelonephritis-ceftriaxone', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(pyelo['dose_range'], [1000.0, 1600.0])
         cellulitis = pediatric_antibiotic_calculate('cellulitis-flucloxacillin-iv', 20)
         self.assertEqual(cellulitis['dose_range'], [250.0, 500.0])

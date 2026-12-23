@@ -259,7 +259,6 @@ class CeftriaxoneSepsisSafetyTests(unittest.TestCase):
         self.assertEqual(before["dose_per_kg_unit"], "mg/kg")
         self.assertNotIn("clinical_status", before)
         self.assertEqual(before, calculate("lower-uti-trimethoprim", 20, context={"unrelated": True}))
-        self.assertEqual(calculate("pyelonephritis-ceftriaxone", 20)["dose_range"], [1000, 1600])
 
     def test_injected_concentration_cannot_create_an_administration_volume(self):
         for registry in REGISTRIES:
