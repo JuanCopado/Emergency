@@ -216,6 +216,15 @@ class ModularCoreTests(unittest.TestCase):
         # Owner decisions D5/D6 (2026-12-17): local 100 micrograms/mL stays blocked; epinephrine infusion off-label in Spain.
         self.assertIn('stays BLOCKED for pump use until the INFARMED', infusions)
         self.assertIn('Off-label in Spain', infusions)
+        # Owner decision of 22/12/2026 (#209, comments 7970351916 and 7970624607): the epinephrine 40 micrograms/mL block is lifted, with its limits.
+        for lifted in ('Local epinephrine 40 micrograms/mL — block lifted (owner decision 2026-12-22)',
+                       'which approves neither a dose nor clinical use',
+                       'no beyond-use time in hours was located for this mixture',
+                       'epinephrine in solution deteriorates rapidly on contact with air or light (US premixed bag label, DailyMed 61b0e2a2, section 11)',
+                       'The local norepinephrine 100 micrograms/mL preparation remains blocked'):
+            self.assertIn(lifted, infusions)
+        for retired in ('BLOCKED pending pharmacy', 'owner-blocked epinephrine', 'at the blocked 40 micrograms/mL'):
+            self.assertNotIn(retired, infusions)
         # D2: ESC HF 2026 Table 10 cited for referral only, without turning class IIa/III into indications or prohibitions.
         for cited in ('Table of Recommendations 10', 'class IIa, level B1', 'class III, level B1', 'no device selection'):
             self.assertIn(cited, shock)

@@ -76,7 +76,7 @@ describe('IMP-12 2A D3 · invariantes numéricos de adrenalina', () => {
   it('conserva rango, concentración y ejemplo trabajado sin cambios', () => {
     const epi = getDrug('epinephrine')!;
     expect(epi.dosing.range).toMatchObject({ min: 0.05, max: 2 });
-    expect(epi.dosing.weaning).toBe('After stability wean incrementally, e.g. every 30 minutes over 12-24 hours.');
+    expect(epi.dosing.weaning).toBe('After hemodynamic stabilization, wean incrementally. The US label gives as an example a dose decrease every 10 minutes and does not fix a step size or a total duration.');
     expect(epi.preparations.find((p) => p.id === 'epi-4mg-100ml')!.concentration).toMatchObject({ value: 40, unit: 'mcg/mL' });
     expect(epi.preparations.find((p) => p.id === 'epi-8mg-200ml')!.concentration).toMatchObject({ value: 40, unit: 'mcg/mL' });
     expect(epi.workedExamples[0]).toMatchObject({ weightKg: 70, dose: 0.05, expectedMlH: 5.25 });
