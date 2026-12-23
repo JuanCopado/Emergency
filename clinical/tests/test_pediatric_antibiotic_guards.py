@@ -1,8 +1,9 @@
-"""Synthetic boundary tests for four weight-based pediatric antibiotic guards."""
+"""Synthetic boundary tests for the weight-based pediatric antibiotic guards."""
 
 from datetime import date, timedelta
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -10,13 +11,14 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from pediatric_antibiotic_calculator import calculate
+from pediatric_antibiotic_calculator import calculate, load_registry
 
 NEWBORN = "sepsis-newborn-community-ceftriaxone"
 PYELO = "pyelonephritis-ceftriaxone"
 PYELO_BY_SYNDROME = "pyelonephritis-ceftriaxone-3m-11y"
 VANCOMYCIN = "meningitis-vancomycin-pneumococcal-risk"
 NEUTROPENIA = "febrile-neutropenia-vancomycin-severe-allergy"
+CANONICAL = ROOT / "qa/pediatric-antibiotics.json"
 BY_SYNDROME = ROOT / "qa/pediatric-antibiotics-by-syndrome.json"
 TODAY = date(2026, 11, 15)
 
@@ -156,6 +158,71 @@ class FebrileNeutropeniaVancomycin(GuardCase):
 
     def test_companion_regimens_keep_their_arithmetic(self):
         self.assertEqual(calculate("febrile-neutropenia-piptazo", 20)["dose"], 2000)
+
+
+# TODAY is 2026-11-15. Each band: youngest and oldest eligible birth dates, then the first ones outside.
+FROM_2_MONTHS = ("2026-09-15", None, "2026-09-16", None)
+MONTHS_1_TO_2 = ("2026-10-15", "2026-08-16", "2026-10-16", "2026-08-15")
+MONTH_1_TO_YEAR_11 = ("2026-10-15", "2014-11-16", "2026-10-16", "2014-11-15")
+MONTH_3_TO_YEAR_11 = ("2026-08-15", "2014-11-16", "2026-08-16", "2014-11-15")
+MONTH_3_TO_YEAR_17 = ("2026-08-15", "2008-11-16", "2026-08-16", "2008-11-15")
+DECLARED_BANDS = (  # entry, registry, band, dose for 10 kg
+    ("meningitis-ceftriaxone-ge2mo", CANONICAL, FROM_2_MONTHS, 1000),
+    ("meningitis-cefotaxime-ge2mo", CANONICAL, FROM_2_MONTHS, 500),
+    ("meningitis-dexamethasone-ge2mo", CANONICAL, FROM_2_MONTHS, 1.5),
+    ("cap-severe-coamoxiclav-iv-1to2mo", CANONICAL, MONTHS_1_TO_2, 300),
+    ("cap-severe-coamoxiclav-iv-ge3mo", CANONICAL, MONTH_3_TO_YEAR_17, 300),
+    ("cap-severe-clarithromycin-iv-1mto11y", CANONICAL, MONTH_1_TO_YEAR_11, 75),
+    ("cap-severe-coamoxiclav-iv-3m-17y", BY_SYNDROME, MONTH_3_TO_YEAR_17, 300),
+    ("cap-severe-clarithromycin-iv-1m-11y", BY_SYNDROME, MONTH_1_TO_YEAR_11, 75),
+    ("cellulitis-coamoxiclav-iv-3m-17y", BY_SYNDROME, MONTH_3_TO_YEAR_17, 300),
+    ("lower-uti-trimethoprim-3m-11y", BY_SYNDROME, MONTH_3_TO_YEAR_11, 40),
+    ("lower-uti-nitrofurantoin-3m-11y", BY_SYNDROME, MONTH_3_TO_YEAR_11, 7.5),
+    ("lower-uti-cefalexin-3m-11y", BY_SYNDROME, MONTH_3_TO_YEAR_11, 125),
+    ("pyelonephritis-cefalexin-3m-11y", BY_SYNDROME, MONTH_3_TO_YEAR_11, 125),
+)
+
+
+class DeclaredAgeBands(GuardCase):
+    def test_weight_alone_never_returns_a_dose(self):
+        for entry, registry, _band, _dose in DECLARED_BANDS:
+            for context in (None, [], "context"):
+                with self.subTest(entry=entry, context=context):
+                    self.reject("CONTEXT_REQUIRED", entry, 10, context, path=registry)
+            with self.subTest(entry=entry, context="no dates"):
+                self.reject("AGE_CONTEXT_REQUIRED", entry, 10, {}, path=registry)
+
+    def test_eligible_boundaries_keep_the_original_dose(self):
+        for entry, registry, (youngest, oldest, _young, _old), dose in DECLARED_BANDS:
+            for birth in filter(None, (youngest, oldest)):
+                with self.subTest(entry=entry, birth=birth):
+                    result = calculate(entry, 10, registry, context=born(birth))
+                    self.assertAlmostEqual(result["dose"], dose)
+                    self.assertEqual(result["clinical_status"], "CLINICAL_REVIEW_REQUIRED")
+                    self.assertNotIn(birth, json.dumps(result))
+
+    def test_one_day_outside_the_declared_band_is_rejected(self):
+        for entry, registry, (_youngest, _oldest, too_young, too_old), _dose in DECLARED_BANDS:
+            for birth in filter(None, (TODAY.isoformat(), too_young, too_old)):
+                with self.subTest(entry=entry, birth=birth):
+                    self.reject("OUTSIDE_VERIFIED_AGE_SCOPE", entry, 10, born(birth), path=registry)
+
+    def test_month_end_births_use_the_last_day_of_a_shorter_month(self):
+        def on(birth, assessed):
+            return {"birth_date": birth, "assessment_date": assessed}
+        entry = "cap-severe-coamoxiclav-iv-1to2mo"
+        self.reject("OUTSIDE_VERIFIED_AGE_SCOPE", entry, 4, on("2026-01-31", "2026-02-27"))
+        self.assertEqual(calculate(entry, 4, context=on("2026-01-31", "2026-02-28"))["dose"], 120)
+
+    def test_every_calculable_entry_with_an_age_in_its_identifier_is_guarded(self):
+        found = set()
+        for registry in (CANONICAL, BY_SYNDROME):
+            for entry, item in load_registry(registry).items():
+                if re.search(r"\d+(m|mo|y)(?![a-z])|\d+mto", entry) and ("dose_per_kg" in item or "dose_per_kg_min" in item):
+                    found.add(entry)
+                    with self.subTest(entry=entry):
+                        self.reject("CONTEXT_REQUIRED", entry, 10, None, path=registry)
+        self.assertEqual(found, {row[0] for row in DECLARED_BANDS} | {PYELO_BY_SYNDROME})
 
 
 class CommandLine(unittest.TestCase):
