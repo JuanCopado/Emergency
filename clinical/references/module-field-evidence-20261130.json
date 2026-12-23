@@ -5,14 +5,14 @@
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
   "modules": 132,
-  "with_dose_statements": 94,
-  "dose_statements": 1664,
+  "with_dose_statements": 95,
+  "dose_statements": 1675,
   "cited": 483,
-  "pending_fields": 1181,
+  "pending_fields": 1192,
   "by_support": {
    "all_cited_in_bullet": 6,
-   "module_primary_source_only": 88,
-   "no_dose_statements": 37,
+   "module_primary_source_only": 89,
+   "no_dose_statements": 36,
    "no_module_text": 1
   }
  },
@@ -1999,8 +1999,8 @@
    "module_id": "rhabdomyolysis",
    "registry_primary_source": "AAST Critical Care Committee Clinical Consensus Document on Rhabdomyolysis",
    "registry_status": "green",
-   "bullets": 17,
-   "dose_statements": 8,
+   "bullets": 30,
+   "dose_statements": 12,
    "cited": 0,
    "pending_evidence_fields": [
     "Give goal-directed isotonic crystalloid while tracking urine output, perfusion and congestion; the AAST 2022 urine-output goal is 1--3 mL/kg/h, and up to 300 mL/h, but stop escalating fluid if oliguria persists with over",
@@ -2010,7 +2010,11 @@
     "**2Y-RH06 | AAST consensus 2022 | US; urine output goal and failure to respond | surgical/trauma critical care scope | ungraded | printed pp. 2-3 / PDF pp. 2-3; 2Y_Y03_AAST_RHABDO_2022.pdf:** Goal urine output 1 mL/kg/ho",
     "**2Y-RH08 | AAST consensus 2022 | US; potassium | surgical/trauma critical care scope | ungraded | printed p. 4 / PDF p. 4; 2Y_Y03_AAST_RHABDO_2022.pdf:** Hyperkalemia requires timely correction to reduce arrhythmia risk",
     "**2Y-RH12 | AAST consensus 2022 | US; complications and compartment syndrome | surgical/trauma critical care scope | ungraded | printed pp. 2, 4-5 / PDF pp. 2, 4-5; 2Y_Y03_AAST_RHABDO_2022.pdf:** Monitor for hyperkalemia",
-    "**2Y-RH13 | AAST consensus 2022 | US; admission risk estimate | surgical/trauma critical care scope | ungraded | printed p. 5 / PDF p. 5; 2Y_Y03_AAST_RHABDO_2022.pdf:** Admission demographic, clinical and laboratory vari"
+    "**2Y-RH13 | AAST consensus 2022 | US; admission risk estimate | surgical/trauma critical care scope | ungraded | printed p. 5 / PDF p. 5; 2Y_Y03_AAST_RHABDO_2022.pdf:** Admission demographic, clinical and laboratory vari",
+    "**2Y-RH14 | ENMC workshop consensus 2025 | international; diagnostic CK thresholds | rhabdomyolysis; neuromuscular scope | ungraded; workshop consensus | printed pp. 1, 3, 7 / PDF pp. 1, 3, 7; 2Y_Y04_ENMC_RHABDO_2025.pdf",
+    "**2Y-RH15 | ENMC workshop consensus 2025 | international; CK kinetics, baseline and physiological rise | rhabdomyolysis; neuromuscular scope | ungraded; workshop consensus | printed pp. 2, 7 / PDF pp. 2, 7; 2Y_Y04_ENMC_R",
+    "**2Y-RH19 | ENMC workshop consensus 2025 | international; whether to treat aggressively | rhabdomyolysis; neuromuscular scope | ungraded; workshop consensus | printed pp. 1, 6-7 / PDF pp. 1, 6-7; 2Y_Y04_ENMC_RHABDO_2025.",
+    "**2Y-RH20 | ENMC workshop consensus 2025 | international; when to start treatment in neuromuscular disease | neuromuscular disease without comorbidities | ungraded; workshop consensus | printed pp. 6-7 / PDF pp. 6-7; 2Y_"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -2379,11 +2383,14 @@
    "module_id": "non-coronary-chest-pain",
    "registry_primary_source": "AHA/ACC chest pain evaluation guideline; ACC ED acute chest pain expert consensus decision pathway; ESC myocarditis/pericarditis guideline",
    "registry_status": "green",
-   "bullets": 7,
-   "dose_statements": 0,
+   "bullets": 44,
+   "dose_statements": 2,
    "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "pending_evidence_fields": [
+    "**2X-CP29 | WSES 2019 esophageal emergencies guideline | International; esophageal perforation, surgery | adults with esophageal perforation | Grade 1C | printed p. 8 / PDF p. 8; 2X_X05_WSES_ESOPHAGEAL_2019.pdf:** All pa",
+    "**2X-CP30 | WSES 2019 esophageal emergencies guideline | International; esophageal perforation, non-operative route | stable patients, early presentation, contained disruption, minimal contamination, expert surveillance "
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "acute-heart-failure",
@@ -2497,8 +2504,8 @@
    "module_id": "dvt",
    "registry_primary_source": "NICE NG158; ESVS2021/CHEST2021; ASH2020; EMA adult apixaban/rivaroxaban product information",
    "registry_status": "green",
-   "bullets": 58,
-   "dose_statements": 36,
+   "bullets": 93,
+   "dose_statements": 41,
    "cited": 10,
    "pending_evidence_fields": [
     "**NICE diagnostic route:** two-level leg Wells: **>=2 likely; <=1 unlikely**. Likely: offer proximal ultrasound with the result within **4 h if possible**; if negative, offer D-dimer. If the scan result cannot be obtaine",
@@ -2526,7 +2533,12 @@
     "**2X-DV36 | EMA Lixiana label | EU; regimen and dose reduction | adults, acute DVT/PE | ungraded | printed p. 3 / PDF p. 3; 2X_X14_EMA_LIXIANA.pdf:** 60 mg once daily following initial use of a parenteral anticoagulant f",
     "**2X-DV37 | EMA Lixiana label | EU; switching, renal, hepatic, contraindications | adults, acute DVT/PE | ungraded | printed p. 4, 6-8 / PDF p. 4, 6-8; 2X_X14_EMA_LIXIANA.pdf:** From a VKA: stop it and start when INR is ",
     "**2X-DV40 | US Eliquis label rev. 8/2026 | US; active bleeding, bleeding-risk medicines, prosthetic valves | adults, acute DVT/PE | ungraded | printed p. not shown / PDF p. 10-11; 2X_X15_US_ELIQUIS.pdf:** Discontinue in ",
-    "**2X-DV43 | EMA Lixiana label | EU; switching from edoxaban to a VKA or other oral anticoagulant | adults, acute DVT/PE | ungraded | printed p. 5 / PDF p. 5; 2X_X14_EMA_LIXIANA.pdf:** Ensure continuous adequate anticoagu"
+    "**2X-DV43 | EMA Lixiana label | EU; switching from edoxaban to a VKA or other oral anticoagulant | adults, acute DVT/PE | ungraded | printed p. 5 / PDF p. 5; 2X_X14_EMA_LIXIANA.pdf:** Ensure continuous adequate anticoagu",
+    "**2X-DV57 | ASH 2020 | US, international; anticoagulant choice and concomitant aspirin | patients without cancer with DVT and/or PE | Rec 3 conditional, moderate certainty; Rec 4 and Rec 26 conditional, very low certaint",
+    "**2X-DV66 | ESVS 2021 | Europe; compression | patients with proximal DVT | Rec 31 I A; Rec 32 IIa A; Rec 33 I A; contraindications ungraded | printed p. 39, 41 / PDF p. 31, 33; 2X_X07_ESVS_VENOUS_THROMBOSIS_2021.pdf:** E",
+    "**2X-DV72 | ESVS 2021 | Europe; superficial vein thrombosis, treatment | patients with lower limb superficial vein thrombosis | Rec 45 I B; Rec 46 IIa B; Rec 47 I B; Rec 48 I C; Rec 49 IIb C | printed p. 54 / PDF p. 46; ",
+    "**2X-DV73 | CHEST 2021 (with 2022 correction) | US, international; superficial vein thrombosis | patients with superficial venous thrombosis of the lower limb | Rec 18 weak, moderate certainty; Recs 19-20 weak, low certa",
+    "**2X-DV80 | ESVS 2021 | Europe; repeat and alternative imaging | patients with suspected DVT | Rec 4 IIa C; Rec 5 IIa C; Rec 6 I C | printed p. 18 / PDF p. 10; 2X_X07_ESVS_VENOUS_THROMBOSIS_2021.pdf:** Likely pre-test pr"
    ],
    "field_support": "module_primary_source_only"
   },
