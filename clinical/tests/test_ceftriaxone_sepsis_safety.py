@@ -253,12 +253,14 @@ class CeftriaxoneSepsisSafetyTests(unittest.TestCase):
                     self.reject("DOSE_GUARD_POLICY_MISMATCH", synthetic_context(), registry=path)
 
     def test_other_entries_keep_arithmetic_and_ignore_unrelated_context(self):
-        before = calculate("lower-uti-trimethoprim", 20)
+        dates = {"birth_date": "2018-11-15", "assessment_date": "2026-11-15"}
+        before = calculate("lower-uti-trimethoprim", 20, context=dates)
         self.assertEqual(before["dose"], 80)
         self.assertEqual(before["dose_unit"], "mg")
         self.assertEqual(before["dose_per_kg_unit"], "mg/kg")
-        self.assertNotIn("clinical_status", before)
-        self.assertEqual(before, calculate("lower-uti-trimethoprim", 20, context={"unrelated": True}))
+        for ceftriaxone_only in ("population", "source_refs", "safety_notes", "dose_guard_policy"):
+            self.assertNotIn(ceftriaxone_only, before)
+        self.assertEqual(before, calculate("lower-uti-trimethoprim", 20, context={**dates, "unrelated": True}))
 
     def test_injected_concentration_cannot_create_an_administration_volume(self):
         for registry in REGISTRIES:
