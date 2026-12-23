@@ -87,7 +87,7 @@ O1 a O6 son las claves E1 a E6 del expediente de noviembre.
 
 ## Decisiones del propietario
 
-Versión examinada: `722f4a6` del PR #348. A tres preguntas numeradas (1, límites PED-BOL-01 a 03 del PR #347; 2, renovar la referencia de los cuatro módulos; 3, pasar su ventana de 30 a 90 días), el Dr. Juan Copado Ceballos respondió el 23/12/2026 en la sesión de trabajo: «1 2 3 si». Se registra como SÍ a las cinco decisiones de esta tabla. No cambia el estado clínico ni autoriza la fusión.
+Versión examinada: `722f4a6` del PR #348. A tres preguntas numeradas (1, límites PED-BOL-01 a 03 del PR #347; 2, renovar la referencia de los cuatro módulos; 3, pasar su ventana de 30 a 90 días), el Dr. Juan Copado Ceballos respondió el 23/12/2026 en la sesión de trabajo: «1 2 3 si». Se registra como SÍ a las cinco decisiones de esta tabla. No cambia el estado clínico ni autoriza la fusión, que se autorizó aparte el mismo día: «si, fusiona el 347 y el 348».
 
 | ID | Pregunta | Respuesta |
 |---|---|---|
