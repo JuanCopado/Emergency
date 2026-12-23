@@ -150,19 +150,19 @@ _RATE_FIGURE_UNIT = re.compile(r"(?:[ \t\r\n\f\v]{0,3}(?:ml[ \t\r\n\f\v]{0,2}\/[
 _RATE_DRUG = re.compile(r"(?<![a-z])(?:isoprenalin[ae]|isoproterenol|aleudrina|noradrenalin[ae]|norepinefrina|norepinephrine|adrenalin[ae]|epinefrina|epinephrine|vasopress?in[ae]?|argipress?in[ae]?|dopamin[ae]|dobutamin[ae]|milrinon[ae]|levosimendano?|fenilefrina|phenylephrine|angiotensina?(?: ii)?|(?:remi)?fentanil[oa]?|(?:remi)?fentanyl|morfina|morphine|hidromorfona|hydromorphone|propofol|dexmedetomidin[ae]|midazolam|[ck]etamin[ae]|nicardipin[aeo]|clevidipin[aeo]|labetalol|esmolol|landiolol|urapidilo?|nitroglicerina|nitroglycerine?|nitroprus?siato|nitroprusside|amiodaron[ae]|lidocain[ae]|procainamid[ae]|diltiazem|insulina?|heparina?|furosemid[ae]|ntg|nitro|trinitrina|dinitrato|solinitrina|nad|verapamil[oa]?|nimodipin[oae]|salbutamol|terbutalin[ae]|aminofilin[ae]|teofilin[ae]|adenosin[ae]|hidralazin[ae]|fenoldopam|nora|norepi|dobuta|dopa|octreotid[ae]|somatostatina|terlipressina|terlipresina|tirofiban|eptifibatid[ae]|naloxon[ae]|cisatracuri[ou]m?|rocuroni[ou]m?|epoprostenol|treprostinil)(?![a-z])", re.ASCII)
 _RATE_OF = re.compile(r"[ \t\r\n\f\v]{0,3}(?:de|of|da|do|di)[ \t\r\n\f\v]{1,3}(?:(?:la|the)[ \t\r\n\f\v]{1,3})?(?:(?:perfusion|infusion|perfusao|infusao)[ \t\r\n\f\v]{1,3}(?:de|of)[ \t\r\n\f\v]{1,3})?", re.ASCII)
 _RATE_ASKED = re.compile(r"[ \t\r\n\f\v]{0,3}(?:isoprenalin[ae]|isoproterenol|aleudrina)(?![a-z])", re.ASCII)
-# Whose rate it is. Nothing but a word of this list may stand right before the figure, or the rate may be another drug's.
-_RATE_OWN = re.compile(r"(?:^|[^a-z \t\r\n\f\v]|(?<![a-z])(?:(?:isoprenalin[ae]|isoproterenol|aleudrina)|a|at|to|de|of|en|in|con|iv|ev|bomba|bic|perfusion|infusion|perfusao|infusao|continu[ao]|dosis|dose|ritmo|rate|velocidad|inicial|initial|inicio|iniciar|inicio|iniciamos|inicia|empezar|empezamos|comenzar|comecar|start|starting|subir|subimos|aumentar|bajar|reducir|mantener|continuar|titular|poner|pautar|administrar|give|run|ml|cc|mg|ssf|sf|suero|soro))[ \t\r\n\f\v]{0,3}$", re.ASCII)
+# Whose rate it is: a word that is not of this list, near the rate, may be another drug.
+_RATE_OTHER_WORD = re.compile(r"(?<![a-z0-9])(?!(?:al|la|el|los|las|lo|de|del|en|con|sin|por|para|que|si|se|es|ha|tras|hace|desde|hasta|durante|cada|como|mas|menos|ya|no|the|of|at|to|for|in|on|with|and|after|before|by|is|com|sem|apos|do|da|dos|das|iniciar|inicio|inicia|iniciamos|iniciando|iniciada|empezar|empezamos|empiezo|empieza|comenzar|comenzamos|comienzo|comienza|comecar|poner|pongo|pone|ponemos|pautar|pauta|pautamos|pauto|pautada|administrar|administro|administra|administramos|dar|damos|doy|mantener|mantenemos|mantengo|mantiene|continuar|continuamos|subir|subo|sube|subimos|aumentar|aumentamos|bajar|bajo|bajamos|reducir|reducimos|titular|ajustar|ajustamos|ajustada|programar|programada|infundir|pasa|pasar|pasando|pasamos|recibe|lleva|indicar|indicada|start|started|starting|begin|run|running|give|given|increase|decrease|maintain|continue|set|administrado|administrada|ahora|actualmente|hoy|luego|inicial|inicialmente|initial|dosis|dose|ritmo|rate|velocidad|velocidade|perfusion|infusion|perfusao|infusao|continua|continuo|bomba|bic|iv|ev|intravenosa|intravenoso|vvp|cvc|via|central|periferica|entrada|mantenimiento|base|primera|primeras|primer|segunda|segundo|tercer|linea|grado|bav|bloqueo|av|completo|completa|complete|heart|block|bradicardia|bradycardia|sintomatica|sintomatico|extrema|grave|severa|sinusal|refractaria|refractario|sincope|sincopes|shock|cardiogenico|hipotension|torsades|marcapasos|pacemaker|transitorio|transcutaneo|parada|pcr|asistolia|mobitz|tipo|uci|ucic|monitorizar|monitorizacion|hemodinamica|objetivo|respuesta|responde|mejoria|paciente|varon|mujer|hombre|male|female|patient|anos|ano|meses|years|year|old|kg|kilos|peso|pesa|edad|fc|ta|tas|tad|pa|pam|lpm|hr|bp|spo2|sat|fr|temp|ecg|qrs|qt|qtc|pr|ms|seg|min|minutos|minuto|hora|horas|dias|dia|ml|mg|mcg|ug|cc|amp|ampollas|ampolla|viales|vial|atropina|episodio|episodios|vez|veces|tres|suero|fisiologico|salino|glucosado|ssf|sf|sg|cristaloides|crystalloids|litros|sc|imc|bmi|actual|buena|bien|tolerada|sigue|seguir|seguimos|responder|estable|solucion|diluida|diluir|concentracion|total|volumen|isoprenalina|isoprenaline|isoproterenol|aleudrina)(?![a-z]))[a-z\u0370-\u1fff\u3041-\ud7a3]{2,}", re.ASCII)
+_RATE_OF_THE = re.compile(r"[ \t\r\n\f\v]{0,3}\(?(?:(?:iv|ev)[ \t\r\n\f\v]{1,3})?(?:(?:de|of|da|do|di|la|el|the|del)[ \t\r\n\f\v]{1,3}){1,3}(?:(?:perfusion|infusion|perfusao|infusao|bomba|dosis)[ \t\r\n\f\v]{1,3}(?:de|of)[ \t\r\n\f\v]{1,3})?", re.ASCII)
 _RATE_ADJACENT = re.compile(r"[ \t\r\n\f\v]{0,3}(?:(?:iv|ev|en[ \t\r\n\f\v]{1,3}(?:perfusion|bomba)(?:[ \t\r\n\f\v]{1,3}continua)?)[ \t\r\n\f\v]{1,3})?(?:(?:de|of|da|do|di)[ \t\r\n\f\v]{1,3}(?:(?:la|the)[ \t\r\n\f\v]{1,3})?)?(?:(?:perfusion|infusion|perfusao|infusao)[ \t\r\n\f\v]{1,3}(?:de|of)[ \t\r\n\f\v]{1,3})?(?:isoprenalin[ae]|isoproterenol|aleudrina)(?![a-z])", re.ASCII)
-_RATE_PAIR = re.compile(_RATE_DRUG.pattern + r"[ \t\r\n\f\v]{0,3}(?:y|e|and|\+|\/|&|con|com|with)[ \t\r\n\f\v]{1,3}$", re.ASCII)
-_RATE_NAMED = re.compile(_RATE_DRUG.pattern + r"[ \t\r\n\f\v]{0,3}[:,]?[ \t\r\n\f\v]{0,3}(?:a[ \t\r\n\f\v]{1,3})?$", re.ASCII)
+_RATE_PAIR = re.compile("(?:" + _RATE_DRUG.pattern + "|" + _RATE_OTHER_WORD.pattern + r")[ \t\r\n\f\v]{0,3}(?:y|e|and|\+|\/|&)[ \t\r\n\f\v]{1,3}$", re.ASCII)
 _RATE_NEXT = re.compile(r"[ \t\r\n\f\v]{0,3}\(?(?:(?!(?:y|e|and|con|com|with)(?![a-z]))[a-z]{1,12}[ \t\r\n\f\v]{1,3}){0,3}" + _RATE_DRUG.pattern, re.ASCII)
 # "2. Marcapasos", "Plan: 1) UCI": the number of a list item.
 _LIST_NUMBER = re.compile(r"(?:^|[.:;,-])[ \t\r\n\f\v]{0,3}\d{1,2}(?:\)|\.-?)[ \t\r\n\f\v]{1,3}(?=[a-z])", re.ASCII)
 # A rate this reader does not know ("2 gammas", "2 microg/min"), and the hour ("5 mcg/min a las 10").
 _RATE_UNKNOWN = re.compile(r"\d[ \t\r\n\f\v]{0,3}(?:gammas?|gamas?|(?:mic|micro|microg|mcgrs?|mcgs)[ \t\r\n\f\v]{0,3}(?:\/|por|per)[ \t\r\n\f\v]{0,3}min)(?![a-z])", re.ASCII)
-_RATE_HOUR = re.compile(r"(?:(?<![a-z])(?:(?:a|desde|hasta|sobre)[ \t\r\n\f\v]{1,3}las?|as)[ \t\r\n\f\v]{1,3}|(?<![a-z])(?:bav|qtc?|qrs|pr|mp|vvi|ddd|cama|dia|day|troponina|k|na|hb|cr|creatinina|fevi|killip|nyha|grado|estadio|tipo)[ \t\r\n\f\v]{0,3}[:=]?[ \t\r\n\f\v]{1,3}|[<>=\u2264\u2265][ \t\r\n\f\v]{0,3}$)", re.ASCII)
+_RATE_HOUR = re.compile(r"(?:(?<![a-z])(?:(?:a|desde|hasta|sobre)[ \t\r\n\f\v]{1,3}las?|as)[ \t\r\n\f\v]{1,3}|(?<![a-z])(?:bav|qtc?|qrs|pr|mp|vvi|ddd|cama|dia|day|troponina|k|na|hb|cr|creatinina|fevi|killip|nyha|grado|estadio|tipo)[ \t\r\n\f\v]{0,3}[:=]?[ \t\r\n\f\v]{1,3}|[a-z][ \t\r\n\f\v]{0,3}[<>\u2264\u2265]=?[ \t\r\n\f\v]{0,3}$)", re.ASCII)
 # The other option or the end of a range, written after the unit: "60 anos o 65", "5 mcg/min a 10".
-_ALTERNATIVE_AFTER = re.compile(r"[ \t\r\n\f\v]{0,3}(?:de (?:edad|peso)|of age|de idade)?[ \t\r\n\f\v]{0,3}\([ \t\r\n\f\v]{0,3}\d{1,3}(?:[.,]\d{1,3})?[ \t\r\n\f\v]{0,3}\)|[ \t\r\n\f\v]{0,3}(?:de (?:edad|peso)|of age|de idade)?[ \t\r\n\f\v]{0,10},?[ \t\r\n\f\v]{0,3}\(?(?:o|u|ou|or)[ \t\r\n\f\v]{1,10}(?:cero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|ciento|cento|doscient[oa]s|duzent[oa]s|hundred|mil|thousand)(?:[ \t\r\n\f\v]{1,3}(?:y|e)[ \t\r\n\f\v]{1,3}(?:cero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|ciento|cento|doscient[oa]s|duzent[oa]s|hundred|mil|thousand))?[ \t\r\n\f\v]{0,3}(?:$|[;,.)\n]|anos|kg|mcg)|[ \t\r\n\f\v]{0,3}(?:de (?:edad|peso)|of age|de idade)?[ \t\r\n\f\v]{0,10},?[ \t\r\n\f\v]{0,3}\(?(?:o|u|ou|or|oder|vs\.?|versus|a|to|hasta|ate)[ \t\r\n\f\v]{1,10}(?:(?:bien|casi|mejor|mas bien|quizas?|tal vez|talvez|incluso|maybe|perhaps|cerca de|about|unos|unas|uns|umas)[ \t\r\n\f\v]{1,10})?\d[\d.,]{0,12}(?![\d.,:\/\ufffd]|[ \t\r\n\f\v]{0,3}(?:(?:mcg|[u\u00b5\u03bc]g|ng|ui|u|l|micro[a-z]{1,12}|unidades|units|min|minutos?|minutes?|seg|km|metros?|met(?:er|re)s?|pisos?|lbs?|libras?|pounds?|am|pm|semanas?|weeks?|ml|cc|mg|g|kgs?|anos?|years?|yrs?|meses|mes|months?|dias?|days?|horas?|hours?|h|%|mmhg|mm|cm|m2?|lpm|bpm|ppm|rpm|mmol|meq|viales?|ampollas?|ampolas?|(?:de[ \t\r\n\f\v]{1,3})?(?:ssf|sf|sg5?|g5|suero|soro)|\u5c81|\u516c\u65a4)(?![a-z])|[\/\u00b0\u00ba\u00aa]))|[ \t\r\n\f\v]{0,10}(?:y|e|and)[ \t\r\n\f\v]{1,3}(?:medi[oa]|mei[oa]|pico|cuarto|a half|half)(?![a-z])|(?:(?<=anos)|(?<=years))[ \t\r\n\f\v]{0,3}(?:[-\u2013\/]|(?:y|e|and)(?![a-z]))[ \t\r\n\f\v]{0,3}[1-9]\d(?![\d.,:\/]|[ \t\r\n\f\v]{0,3}(?:[a-z%\u00b0\u00ba]))|(?<=kg)[ \t\r\n\f\v]{0,3},?[ \t\r\n\f\v]{0,3}(?:(?:y|e|con|com|and)[ \t\r\n\f\v]{1,3})?\d{2,3}[ \t\r\n\f\v]{0,3}g(?:r|ramos?)?(?![a-z0-9\/]|[ \t\r\n\f\v]{1,3}(?:de|of|/))", re.ASCII)
+_ALTERNATIVE_AFTER = re.compile(r"[ \t\r\n\f\v]{0,3}(?:de (?:edad|peso)|of age|de idade)?[ \t\r\n\f\v]{0,3}\([ \t\r\n\f\v]{0,3}\d{1,3}(?:[.,]\d{1,3})?[ \t\r\n\f\v]{0,3}\)|[ \t\r\n\f\v]{0,3}(?:de (?:edad|peso)|of age|de idade)?[ \t\r\n\f\v]{0,10},?[ \t\r\n\f\v]{0,3}\(?(?:o|u|ou|or)[ \t\r\n\f\v]{1,10}(?:cero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|ciento|cento|doscient[oa]s|duzent[oa]s|hundred|mil|thousand)(?:[ \t\r\n\f\v]{1,3}(?:y|e)[ \t\r\n\f\v]{1,3}(?:cero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|ciento|cento|doscient[oa]s|duzent[oa]s|hundred|mil|thousand))?[ \t\r\n\f\v]{0,3}(?:$|[;,.)\n]|anos|kg|mcg)|[ \t\r\n\f\v]{0,3}(?:de (?:edad|peso)|of age|de idade)?[ \t\r\n\f\v]{0,10},?[ \t\r\n\f\v]{0,3}\(?(?:o|u|ou|or|oder|vs\.?|versus|a|to|hasta|ate)[ \t\r\n\f\v]{1,10}(?:(?:bien|casi|mejor|mas bien|quizas?|tal vez|talvez|incluso|maybe|perhaps|cerca de|about|unos|unas|uns|umas)[ \t\r\n\f\v]{1,10})?\d[\d.,]{0,12}(?![\d.,:\/\ufffd]|[ \t\r\n\f\v]{0,3}(?:(?:mcg|[u\u00b5\u03bc]g|ng|ui|u|l|micro[a-z]{1,12}|unidades|units|min|minutos?|minutes?|seg|km|metros?|met(?:er|re)s?|pisos?|lbs?|libras?|pounds?|am|pm|semanas?|weeks?|ml|cc|mg|g|kgs?|anos?|years?|yrs?|meses|mes|months?|dias?|days?|horas?|hours?|h|%|mmhg|mm|cm|m2?|lpm|bpm|ppm|rpm|mmol|meq|viales?|ampollas?|ampolas?|(?:de[ \t\r\n\f\v]{1,3})?(?:ssf|sf|sg5?|g5|suero|soro)|\u5c81|\u516c\u65a4)(?![a-z])|[\/\u00b0\u00ba\u00aa]))|[ \t\r\n\f\v]{0,10}(?:y|e|and)[ \t\r\n\f\v]{1,3}(?:medi[oa]|mei[oa]|pico|cuarto|a half|half)(?![a-z])|(?:(?<=anos)|(?<=years))[ \t\r\n\f\v]{0,3}(?:[-\u2013\/]|(?:y|e|and)(?![a-z]))[ \t\r\n\f\v]{0,3}[1-9]\d(?!\d|[.,:\/]\d|[ \t\r\n\f\v]{0,3}(?:[a-z%\u00b0\u00ba]))|(?<=kg)[ \t\r\n\f\v]{0,3},?[ \t\r\n\f\v]{0,3}(?:(?:y|e|con|com|and)[ \t\r\n\f\v]{1,3})?\d{2,3}[ \t\r\n\f\v]{0,3}g(?:r|ramos?)?(?![a-z0-9\/]|[ \t\r\n\f\v]{1,3}(?:de|of|/))", re.ASCII)
 _RATE_AT = re.compile(r"(?<![a-z])a\s*$")
 
 
@@ -324,25 +324,41 @@ def _second_rate(text, start, end):
         return True
     of = _RATE_OF.match(text, end)
     after = [drug for drug in _RATE_DRUG.finditer(text, end) if drug.start() != (of.end() if of else end)]
-    rest = _LIST_NUMBER.sub(", ", text[end:after[0].start() if after else len(text)])
+    rest = _LIST_NUMBER.sub(", ", re.sub(r"\.{2,}|\u2026", " ", text[end:after[0].start() if after else len(text)]))
     return _loose_figure(re.split(r"[;,\n]|\.\s", rest)[0])
+
+
+def _last_words(text):
+    """The part of the text next to the rate: the last one between commas or stops that has a word."""
+    parts = re.split(r"[;,\n]|\.\s", text)
+    return next((part for part in reversed(parts) if re.search("[a-z]{2}", part)), "")
+
+
+def _named_after(text, separated):
+    """"10 mcg/min de nitroglicerina", "isoprenalina, 10 mcg/min dopamina": the name after the rate is of another drug."""
+    rest = re.split(r"[;,\n]|\.\s", text)[0]
+    of = _RATE_OF_THE.match(rest)
+    word = _RATE_OTHER_WORD.search(rest)
+    return bool(word and (of or separated) and re.search("[a-z]{2}", rest[of.end() if of else 0:word.start()]) is None)
 
 
 def _other_drug_rate(text, start, end):
     """"nitroglicerina 10 mcg/min, iniciar isoprenalina": a rate is the one of isoprenaline only where the text says so."""
     asked = [drug for drug in _RATE_DRUG.finditer(text) if _RATE_ASKED.match(drug[0])]
-    if not asked or _RATE_ADJACENT.match(text, end) and not _RATE_NAMED.search(text[:start]):
+    if not asked:
         return False
-    own = [drug for drug in asked if drug.end() <= start]
+    before, after = text[:start], text[end:]
+    own = [drug.end() for drug in asked if drug.end() <= start]
     if not own:
-        return re.match(r"\s*[,;.]\s*", text[end:]) is None or _RATE_ADJACENT.match(text[end:].lstrip(" \t\r\n\f\v,;.")) is None or _RATE_OWN.search(text[:start]) is None
-    between = text[own[-1].end():start]
-    clear = _RATE_OWN.search(text[:start]) is not None
-    if _RATE_DRUG.search(between) or _RATE_PAIR.search(text[:own[-1].start()]):
-        return True
-    if re.search(r"[;,\n]|\.\s", between):
-        return not clear or _RATE_NEXT.match(text, end) is not None
-    return not clear and re.search(r"(?<![a-z])(?:y|e|and|con|com|with)\s", between) is not None
+        if _RATE_ADJACENT.match(after) and _RATE_OF.match(after):
+            return _RATE_OTHER_WORD.search(_last_words(before)) is not None and _RATE_DRUG.search(_last_words(before)) is not None
+        return (_RATE_ADJACENT.match(after.lstrip(" \t\r\n\f\v,;.")) is None or _RATE_DRUG.search(before) is not None
+                or _RATE_OTHER_WORD.search(_last_words(before)) is not None)
+    between = before[own[-1]:]
+    separated = re.search(r"[;,\n]|\.\s", between) is not None
+    return (_RATE_DRUG.search(between) is not None or _RATE_PAIR.search(before[:asked[len(own) - 1].start()]) is not None
+            or _RATE_OTHER_WORD.search(_last_words(between)) is not None or _named_after(after, separated)
+            or separated and _RATE_NEXT.match(after) is not None)
 
 
 def _alternatives(text, start, unit):

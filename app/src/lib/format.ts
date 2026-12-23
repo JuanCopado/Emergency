@@ -1,12 +1,12 @@
-import { ALTERNATIVE_AFTER, ALTERNATIVE_FIGURE, DETACHED_REMAINDER, LIST_DASH_CONTEXT, LIST_NUMBER, RATE_ADJACENT, RATE_ASKED, RATE_DRUG, RATE_FIGURE, RATE_FIGURE_UNIT, RATE_HOUR, RATE_NAMED, RATE_NEXT, RATE_OF, RATE_OWN, RATE_PAIR, RATE_START, RATE_UNKNOWN, endsMeasurement } from './closedMeasurements';
+import { ALTERNATIVE_AFTER, ALTERNATIVE_FIGURE, DETACHED_REMAINDER, LIST_DASH_CONTEXT, LIST_NUMBER, RATE_ADJACENT, RATE_ASKED, RATE_DRUG, RATE_FIGURE, RATE_FIGURE_UNIT, RATE_HOUR, RATE_NEXT, RATE_OF, RATE_OF_THE, RATE_OTHER_WORD, RATE_PAIR, RATE_START, RATE_UNKNOWN, endsMeasurement } from './closedMeasurements';
 const DETACHED_BEFORE = new RegExp(DETACHED_REMAINDER, 'u');
 const LIST_BEFORE = new RegExp(LIST_DASH_CONTEXT, 'u');
 const RATE_BEFORE = new RegExp(RATE_START, 'u');
 const FIGURES = new RegExp(RATE_FIGURE, 'gu');
 const DRUGS = new RegExp(RATE_DRUG, 'gu'), HOUR = new RegExp(RATE_HOUR, 'u'), UNKNOWN_RATE = new RegExp(RATE_UNKNOWN, 'u');
 const OF = new RegExp(`^(?:${RATE_OF})`, 'u'), ASKED = new RegExp(`^(?:${RATE_ASKED})`, 'u');
-const ITEM_NUMBER = new RegExp(LIST_NUMBER, 'gu'), DRUG = new RegExp(RATE_DRUG, 'u'), ADJACENT = new RegExp(`^(?:${RATE_ADJACENT})`, 'u'), NAMED = new RegExp(RATE_NAMED, 'u');
-const OWN = new RegExp(RATE_OWN, 'u'), PAIR = new RegExp(RATE_PAIR, 'u'), NEXT = new RegExp(`^(?:${RATE_NEXT})`, 'u');
+const ITEM_NUMBER = new RegExp(LIST_NUMBER, 'gu'), DRUG = new RegExp(RATE_DRUG, 'u'), ADJACENT = new RegExp(`^(?:${RATE_ADJACENT})`, 'u'), PAIR = new RegExp(RATE_PAIR, 'u');
+const OTHER_WORD = new RegExp(RATE_OTHER_WORD, 'u'), OF_THE = new RegExp(`^(?:${RATE_OF_THE})`, 'u'), NEXT = new RegExp(`^(?:${RATE_NEXT})`, 'u');
 // Sticky: it starts where the unit ends and can still look back at it.
 const OTHER_AFTER = new RegExp(ALTERNATIVE_AFTER, 'uy');
 const FIGURE_UNIT = new RegExp('^' + RATE_FIGURE_UNIT, 'u');
@@ -113,20 +113,31 @@ export function hasSecondRate(text: string, match: RegExpMatchArray): boolean {
   if (again.length > 1 && hasLooseFigure(text.slice(again[0]!.end, again.at(-1)!.start))) return true;
   const own = end + (OF.exec(text.slice(end, end + 60))?.[0].length ?? 0);
   const next = drugs.find(drug => drug.start >= end && drug.start !== own);
-  return hasLooseFigure(text.slice(end, next?.start).replace(ITEM_NUMBER, ', ').split(/[;,\n]|\.\s/)[0]!);
+  return hasLooseFigure(text.slice(end, next?.start).replace(/\.{2,}|\u2026/g, ' ').replace(ITEM_NUMBER, ', ').split(/[;,\n]|\.\s/)[0]!);
+}
+
+const PARTS = /[;,\n]|\.\s/;
+/** The part of the text next to the rate: the last one between commas or stops that has a word. */
+const lastWords = (text: string) => text.split(PARTS).filter(part => /[a-z]{2}/.test(part)).at(-1) ?? '';
+/** «10 mcg/min de nitroglicerina», «isoprenalina, 10 mcg/min dopamina»: the name after the rate is of another drug. */
+function namedAfter(text: string, separated: boolean): boolean {
+  const rest = text.split(PARTS)[0]!, of = OF_THE.exec(rest), word = OTHER_WORD.exec(rest);
+  return !!word && (!!of || separated) && !/[a-z]{2}/.test(rest.slice(of?.[0].length ?? 0, word.index));
 }
 
 /** «nitroglicerina 10 mcg/min, iniciar isoprenalina»: a rate is the one of isoprenaline only where the text says so. */
 export function isOtherDrugRate(text: string, match: RegExpMatchArray): boolean {
   const start = match.index ?? 0, before = text.slice(0, start), after = text.slice(start + match[0].length);
   const asked = [...text.matchAll(DRUGS)].filter(drug => ASKED.test(drug[0]));
-  if (!asked.length || ADJACENT.test(after) && !NAMED.test(before)) return false;
-  const own = asked.filter(drug => drug.index + drug[0].length <= start).at(-1), clear = OWN.test(before);
-  if (!own) return !/^\s*[,;.]\s*/.test(after) || !ADJACENT.test(after.replace(/^[ \t\r\n\f\v,;.]+/, '')) || !clear;
-  const between = before.slice(own.index + own[0].length);
-  if (DRUG.test(between) || PAIR.test(before.slice(0, own.index))) return true;
-  if (/[;,\n]|\.\s/.test(between)) return !clear || NEXT.test(after);
-  return !clear && /(?<![a-z])(?:y|e|and|con|com|with)\s/.test(between);
+  if (!asked.length) return false;
+  const own = asked.filter(drug => drug.index + drug[0].length <= start).at(-1), near = lastWords(before);
+  if (!own) {
+    if (ADJACENT.test(after) && OF.test(after)) return OTHER_WORD.test(near) && DRUG.test(near);
+    return !ADJACENT.test(after.replace(/^[ \t\r\n\f\v,;.]+/, '')) || DRUG.test(before) || OTHER_WORD.test(near);
+  }
+  const between = before.slice(own.index + own[0].length), separated = PARTS.test(between);
+  return DRUG.test(between) || PAIR.test(before.slice(0, own.index)) || OTHER_WORD.test(lastWords(between))
+    || namedAfter(after, separated) || separated && NEXT.test(after);
 }
 
 /** «60 años o 65», «5 mcg/min a 10»: the figure is only one of two. */

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { reconcile } from '../clinical-note/factReconciliation';
 import { identityOf } from '../clinical-note/integration/identity';
@@ -49,6 +50,11 @@ describe('a figure written in pieces is refused whole', () => {
   it.each(['noradrenalina 0.05 gammas a 0.5 mcg/kg/min', 'noradrenalina 0.05 microg/kg/min a 0.5 mcg/kg/min', 'noradrenalina 0.1 mcg/kg/min o 0.2', 'noradrenalina 0 komma 1 mcg/kg/min'])('FAST refuses the range or split dose «%s»', text => {
     expect(resolveFast(text)).toMatchObject({ dose: null, ambiguities: ['dose'] });
   });
+  it('a rate written for another drug is never the one of isoprenaline', () => {
+    const table = JSON.parse(readFileSync('../clinical/tests/fixtures/other-drug-rate-cases.json', 'utf8')) as Record<'drugs' | 'rates' | 'phrases' | 'after', string[]>;
+    const texts = table.drugs.flatMap(drug => [...table.phrases.flatMap(phrase => table.rates.map(rate => phrase.replace('{d}', drug).replace('{n}', rate))), ...table.after.map(phrase => phrase.replace('{d}', drug))]);
+    expect(texts.filter(text => { const read = resolveFast(text); return read.dose?.unit === 'mcg/min' && !/noradrenalina/.test(text) && !read.ambiguities.includes('dose'); })).toEqual([]);
+  }, 60_000);
   it('a score reads its counts as before and refuses a split figure', () => {
     expect(extractAnswer({ kind: 'score', id: 'sofa' }, 'SOFA: plaquetas 150 x10^9/L, Glasgow 14').values).toEqual({ platelets_10e3_uL: '150', gcs: '14' });
     const rate = extractAnswer({ kind: 'score', id: 'curb65' }, 'CURB-65 72 años, confusión, urea 8 mmol/L, FR 32½, TA 85/60');
