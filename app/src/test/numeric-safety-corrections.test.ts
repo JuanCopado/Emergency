@@ -87,7 +87,7 @@ it.each(['1.5','1,5','1e3','-1','−1','NaN','Infinity','1.000'])('malformed cou
   expect(out.values.count).toBeUndefined();
   expect(out.ambiguities.some(a=>a.field==='count')).toBe(true);
 });
-it.each([['Peso 70 kg; peso 70,5 kg','weight'],['Peso 70 kg; peso 1.000 kg','weight'],['Peso 70 kg; peso 1e3 kg','weight'],['Peso 70 kg; peso NaN kg','weight'],['Peso 70 kg; peso Infinity kg','weight'],['Peso 70 kg; peso 1 000 kg','weight'],['Peso 70 kg; peso −70 kg','weight'],['Peso 70 kg; peso -70 kg','weight'],['ClCr 80 mL/min; ClCr 8,5 mL/min','crcl']] as const)('invalid numeric observations cannot disappear: %s',(text,field)=>{
+it.each([['Peso 70 kg; peso 70,500 kg','weight'],['Peso 70 kg; 70,5 kg','weight'],['Peso 70 kg; peso 1.000 kg','weight'],['Peso 70 kg; peso 1e3 kg','weight'],['Peso 70 kg; peso NaN kg','weight'],['Peso 70 kg; peso Infinity kg','weight'],['Peso 70 kg; peso 1 000 kg','weight'],['Peso 70 kg; peso −70 kg','weight'],['Peso 70 kg; peso -70 kg','weight'],['ClCr 80 mL/min; ClCr 8,5 mL/min','crcl']] as const)('invalid numeric observations cannot disappear: %s',(text,field)=>{
   const state=reconcile([{id:'SYNTHETIC',docId:'synthetic',order:1,text}])[field];
   expect(state.calcAllowed).toBe(false);
   expect(state.value).toBeNull();

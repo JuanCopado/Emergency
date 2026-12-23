@@ -7,7 +7,10 @@ import { separateMeasurements, separateMeasurementsInPlace } from './closedMeasu
 import { narrativeNumberMessage } from '../clinical-note/narrativeNumberError';
 import { ClinicalApiResponseError } from '../clinical-note/api';
 import { LANGUAGES } from '../i18n';
-import { offeredFastWeight } from '../test/writtenWeight';
+import { reconcile } from '../clinical-note/factReconciliation';
+import { episodePlanFacts } from '../treatment-plans/episodePlanFacts';
+import { emptyState } from '../clinical-note/integration/engine';
+import { offeredFastWeight, offeredWeight } from '../test/writtenWeight';
 
 describe('FAST reads a written number whole or not at all', () => {
   it.each(['72 , 5 kg', '72, 5 kg', '72. 5 kg', "72'5 kg", '72·5 kg', '1/2 kg', '1 80 kg', '72,5 kg'])('refuses %s', text => {
@@ -15,6 +18,40 @@ describe('FAST reads a written number whole or not at all', () => {
     expect(offeredFastWeight(r)).toBeNull();
     expect(r.weightOptions).toEqual([]);
     expect(r.ambiguities).toContain('weight');
+  });
+  // Owner request 23/12/2026: offered like any weight read from the text, never used by itself.
+  it.each([['Peso 72,5 kg', '72.5'], ['Peso: 72,50 kg', '72.5'], ['noradrenalina, peso actual 3,12 kg', '3.12'], ['Peso 1,0 kg', '1'], ['Peso 180,0 kg', '180']])('offers the decimal comma of %s', (text, value) => {
+    const r = resolveFast(text);
+    expect(r).toMatchObject({ weightKg: null, weightOptions: [value], ambiguities: [], weightOutOfRange: false });
+    expect(r.weightQuotes[value]).toBe(text);
+    expect(resolveFast(text, value).weightKg).toBe(Number(value));
+  });
+  it.each(['Peso 0,5 kg', 'Peso 0,99 kg', 'Peso 180,1 kg'])('says that %s is out of range and offers nothing', text => {
+    expect(resolveFast(text)).toMatchObject({ weightKg: null, weightOptions: [], weightOutOfRange: true });
+  });
+  it('reads a decimal comma like the point or refuses it, in FAST, the history and the plan', () => {
+    const befores = ['Peso ', 'pesa: ', 'TA 120/80, peso ', 'Pérdida de peso ', 'La madre pesa ', 'Peso previo ', '', 'FC ', 'Edad ', 'Varón de ', 'Peso 90/', 'Peso 1.', 'Peso -', 'Peso 70 kg, peso '];
+    let offered = 0;
+    for (const before of befores) for (const whole of ['0', '3', '72', '180', '181']) for (const tail of ['5', '0', '12', '125']) for (const after of ['', '/m2', '. Ha perdido 5 kg', '. Peso 80 kg']) {
+      const [comma, point] = [',', '.'].map(mark => {
+        const text = `${before}${whole}${mark}${tail} kg${after}`;
+        const plan = episodePlanFacts({ episodeId: 'synthetic', sourceRevision: 1, workspaceText: text, integration: emptyState(), age: '', ageUnit: 'years', therapyWeight: '', allergies: '', meds: '' }).reconciliation.weight;
+        return [resolveFast(text).weightOptions.join(), offeredWeight(reconcile([{ id: 's', docId: 'episode', order: 1, text }]).weight), plan ? offeredWeight(plan) : null];
+      }) as [unknown[], unknown[]];
+      comma.forEach((value, reader) => {
+        if (value === '' || value === null) return;
+        offered += 1;
+        expect([before, whole, tail, after, reader, value]).toEqual([before, whole, tail, after, reader, point[reader]]);
+      });
+    }
+    expect(offered).toBeGreaterThan(60);
+  }, 30_000);
+  it('shows the comma figure in its own sentence', () => {
+    const text = `La madre refiere tos seca de tres días de evolución sin fiebre, sin disnea y sin dolor torácico. Peso 72,5 kg. ${'Sin otros datos de interés. '.repeat(3)}`;
+    expect(resolveFast(text).weightQuotes['72.5']).toContain('Peso 72,5 kg');
+  });
+  it('offers both figures of two different weights', () => {
+    expect(resolveFast('Peso 70 kg, peso 70,5 kg')).toMatchObject({ weightKg: null, weightOptions: ['70', '70.5'] });
   });
   it.each(['noradrenalina 2 , 5 mcg/min', "noradrenalina 2'5 mcg/min", 'noradrenalina 1 000 mcg/min'])('refuses the dose in %s', text => {
     const r = resolveFast(text);

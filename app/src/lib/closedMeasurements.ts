@@ -25,6 +25,10 @@ export const DETACHED_REMAINDER = String.raw`(?:\d[\s.,:'\u2019\u2018\x60\u00b7\
 export const LIST_DASH_CONTEXT = String.raw`(?:;|\b(?:varon|hombre|mujer|homem|mulher|male|female|patient|paciente|doente)|\d\s*(?:kg|anos|years?|yrs?|meses|months?))\s*$`;
 /** "72 o 80 kg", seen from the 80: the unit is written once for both, so the first figure is an alternative and never dropped. */
 export const ALTERNATIVE_FIGURE = String.raw`(?<![a-z0-9.,\/])(\d{1,6}(?:[.,]\d{1,6})?)(?:\s{0,10},?\s{1,10}(?:o|u|ou|or|oder|vs\.?|versus)\s{1,10}(?:(?:quizas?|tal vez|talvez|acaso|incluso|maybe|perhaps|cerca de|about|unos|unas|uns|umas)\s{1,10})?|\s{0,10}\u6216\u8005?\s{0,10})$`;
+/** "Peso 72,5 kg": right after the word for weight, a comma with one or two decimals and its unit has a single reading, so it is
+ * offered like "72.5" (owner request 23/12/2026). "72,500", "FC 90,72 kg" and every other comma stay refused. */
+export const DECIMAL_COMMA_WEIGHT = String.raw`(?<![a-z0-9])((?:peso|pesa|weight|weighs)[ \t\r\n\f\v]*(?:(?:corporal|actual|atual|real|current)[ \t\r\n\f\v]*)?(?:[:=][ \t\r\n\f\v]*|(?:de|es|e|is|of)[ \t\r\n\f\v]+)?\d{1,3}),(?=\d{1,2}[ \t\r\n\f\v]*(?:kgs?|kilos?|quilos?|kilogramos?|quilogramas?)(?![a-z0-9]))`;
+const DECIMAL_COMMA = new RegExp(DECIMAL_COMMA_WEIGHT, 'gu');
 /** "peso 90/72, 50 kg" is a pair of weights, not a blood pressure. */
 const WEIGHT_PAIR_BEFORE = /(?:peso|pesa|weight|weighs)[^\d;]{0,40}$/u;
 
@@ -33,11 +37,11 @@ function isPressure(measurement: string, before: string): boolean {
   return !(/^\d+(?:\/\d+|:\d+)$/.test(measurement) && WEIGHT_PAIR_BEFORE.test(before)) && (!pressure || Number(pressure[1]) - Number(pressure[2]) >= 10);
 }
 
-/** Same length as `text`: only the separator after a complete measurement becomes ";". */
+/** Same length as `text`: the separator after a complete measurement becomes ";" and the decimal comma of a weight becomes ".". */
 export function separateMeasurements(text: string): string {
   text = text.replace(/[\u00a0\u202f]/g, ' ');
   return COMPILED.reduce((current, pattern) => current.replace(pattern, (whole: string, measurement: string, separator: string, offset: number) =>
-    isPressure(measurement, current.slice(Math.max(0, offset - 60), offset)) ? measurement + ';'.padEnd(separator.length) : whole), text);
+    isPressure(measurement, current.slice(Math.max(0, offset - 60), offset)) ? measurement + ';'.padEnd(separator.length) : whole), text).replace(DECIMAL_COMMA, '$1.');
 }
 
 /** Line breaks are whitespace until a complete measurement closes them. */

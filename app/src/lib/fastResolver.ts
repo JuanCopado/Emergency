@@ -155,8 +155,8 @@ function procedureMatches(text: string): ProcedureRow[] {
 /** The written words around every mention of a weight (up to 60 characters before and 30 after it). */
 function quoteWeight(query: string, raw: string): string {
   const text = query.normalize('NFC').replace(/\s+/gu, ' ');
-  // The first figure of "72 o 80 kg" has no unit of its own.
-  const figure = new RegExp(`(?<![\\p{N}.,])${escapeRe(raw)}(?![\\p{N}]|[.,]\\p{N})\\s*(?=kg|kilo|quilo|公斤|(?:, ?)?(?:o|ó|u|ou|or|oder|vs\\.?|versus) [^.;\\d]{0,20}\\d|或)`, 'giu');
+  // The first figure of "72 o 80 kg" has no unit of its own. "72,5" was read as 72.5 and is quoted as written.
+  const figure = new RegExp(`(?<![\\p{N}.,])${escapeRe(raw).replace('\\.', '[.,]')}(?![\\p{N}]|[.,]\\p{N})\\s*(?=kg|kilo|quilo|公斤|(?:, ?)?(?:o|ó|u|ou|or|oder|vs\\.?|versus) [^.;\\d]{0,20}\\d|或)`, 'giu');
   const spans: [number, number][] = [];
   for (const mention of text.matchAll(figure)) {
     const from = Math.max(0, mention.index! - 60), to = Math.min(text.length, mention.index! + mention[0].length + 30), last = spans.at(-1);

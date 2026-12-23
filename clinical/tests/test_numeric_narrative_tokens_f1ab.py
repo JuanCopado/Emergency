@@ -7,7 +7,7 @@ import unittest
 
 import clinical_note_api
 import test_numeric_therapy_weight_f1 as note_http
-from therapeutic_flow import _CLOSED_MEASUREMENTS, NarrativeNumberError, recognize, separate_measurements
+from therapeutic_flow import _CLOSED_MEASUREMENTS, _DECIMAL_COMMA_WEIGHT, NarrativeNumberError, recognize, separate_measurements
 
 REFUSED = [
     '72 , 5 kg', '72, 5 kg', '72. 5 kg', '72 .5 kg', '72 ,5 kg', '72,5 kg', "72'5 kg", '72’5 kg', '72´5 kg', '72·5 kg',
@@ -95,6 +95,22 @@ class CompleteMeasurements(unittest.TestCase):
                 with self.subTest(before=before, split=split):
                     self.assertEqual(self.read(before + ', ' + split + ' kg', 'weight_kg'), 'refused')
 
+    def test_a_decimal_comma_reads_like_the_point_or_is_refused(self):
+        read = 0
+        for before in ['peso ', 'Peso: ', 'pesa ', 'peso actual ', 'weight: ', 'TA 120/80, peso ', 'FC 90 peso ', 'pérdida de peso ', 'ha perdido peso ', 'la madre pesa ',
+                       '', 'FC ', 'edad ', 'varón de ', 'TA 120/80, ', 'peso previo ', 'peso 90/', 'peso 1 ', 'peso 1.', 'peso -', 'peso, ']:
+            for whole in ['0', '1', '3', '28', '72', '100', '179', '180', '181']:
+                for tail in ['5', '0', '05', '12', '50', '99', '125', '000']:
+                    for unit in [' kg', 'kg', ' kg/m2', ' kg. Ha perdido 5 kg', ' o 80 kg']:
+                        comma = self.read(f'{before}{whole},{tail}{unit}', 'weight_kg')
+                        point = self.read(f'{before}{whole}.{tail}{unit}', 'weight_kg')
+                        with self.subTest(before=before, whole=whole, tail=tail, unit=unit):
+                            self.assertIn(comma, (point, 'refused', None) if point is None else (point, 'refused'))
+                            if len(tail) == 3 or not re.search('pes|weight', before.casefold()):
+                                self.assertNotEqual(comma, float(f'{whole}.{tail}'))
+                        read += comma not in ('refused', None)
+        self.assertGreater(read, 500)
+
     def test_separation_keeps_length_and_every_digit(self):
         for text in [row[0].casefold() for group in ('weight', 'age', 'dose') for row in CASES[group]]:
             with self.subTest(text=text):
@@ -105,9 +121,11 @@ class CompleteMeasurements(unittest.TestCase):
     def test_browser_reader_uses_the_same_patterns(self):
         source = (ROOT / 'app/src/lib/closedMeasurements.ts').read_text(encoding='utf-8')
         self.assertEqual(re.findall(r'String\.raw`(.+)`,', source), [pattern.pattern for pattern in _CLOSED_MEASUREMENTS])
+        self.assertEqual(re.search('export const DECIMAL_COMMA_WEIGHT = String.raw`(.+)`;', source)[1], _DECIMAL_COMMA_WEIGHT.pattern)
+        self.assertTrue(_DECIMAL_COMMA_WEIGHT.flags & re.ASCII)
 
     def test_long_hostile_text_stays_fast(self):
-        for text in ['fc ' * 660, 'ta 1' * 500, '1 ' * 1000, 'fc 9, ' * 330, '- , ' * 500, '120/80,' * 280, 'tipo ' * 400, ' ' * 2000]:
+        for text in ['fc ' * 660, 'ta 1' * 500, '1 ' * 1000, 'fc 9, ' * 330, '- , ' * 500, '120/80,' * 280, 'peso ' * 400, 'peso' + ' ' * 1990, 'peso 72,' * 250, 'tipo ' * 400, ' ' * 2000]:
             started = time.perf_counter()
             self.read(text, 'weight_kg')
             self.assertLess(time.perf_counter() - started, 1)

@@ -16,6 +16,16 @@ describe('clinical history · a complete measurement does not swallow the weight
     if (expected === null) expect(weight.status).toBe('absent');
     if (expected === 'refused') expect(weight.needsReview).toBe(true);
   });
+  it('offers «Peso 72,5 kg» as written, and uses it only once confirmed', () => {
+    const source = [{ id: 'synthetic', docId: 'episode', order: 1, text: 'Peso 72,5 kg' } as ReconSource];
+    const { weight } = reconcile(source);
+    expect(weight).toMatchObject({ value: null, calcAllowed: false, unconfirmed: true, candidate: '72.5' });
+    expect(weight.observations[0]).toMatchObject({ literal: 'Peso 72,5 kg', written: '72,5 kg' });
+    const receipt = (value: string) => [{ field: 'weight' as const, value, fingerprint: weight.fingerprint, numericSourceFingerprint: weight.numericSourceFingerprint }];
+    expect(reconcile(source, receipt('72.5')).weight).toMatchObject({ value: '72.5', calcAllowed: true });
+    expect(reconcile(source, receipt('72')).weight.calcAllowed).toBe(false);
+    expect(reconcile([{ ...source[0]!, text: 'Peso 73,5 kg' }], receipt('72.5')).weight.calcAllowed).toBe(false);
+  });
   it.each(cases.age)('age · never a different figure · %s', (text, expected) => {
     const { age } = read(`Paciente: ${text}`);
     if (age.calcAllowed) expect(Number(age.value)).toBe(expected);
