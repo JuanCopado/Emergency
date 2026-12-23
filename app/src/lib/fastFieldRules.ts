@@ -1,7 +1,7 @@
 import {canonicalDecimal,compareDecimals,AMBIGUOUS_DECIMAL} from './clinicalNumber';
 import { separateMeasurements } from './closedMeasurements';
 import { weightChange } from './weightChange';
-import {alternativesBefore,isDetachedRemainder,parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from './format';
+import {alternativesBefore,hasAlternativeAfter,isDetachedRemainder,parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from './format';
 // Table-driven reading of values written in natural language, for admitted scores and the formulas already connected to TESTS.
 // A rule only extracts what is written, with the unit written beside it. A missing value is asked for, never assumed;
 // a unit other than the contract unit is reported, never converted; a negated finding is "no", an absent one is unknown.
@@ -41,7 +41,7 @@ function numberRule(rule: NumberRule, input: string, out: Extraction) {
   for (const match of matches) {
     if (meaning(match) === 'unclear') { out.ambiguities.push({ field: rule.key, reason: 'conflict' }); return; }
     // A leading-number pattern ("72 kg") must not accept the tail of a longer written number.
-    const value = match[0].startsWith(match[1]??'\0')&&(isDetachedRemainder(text,match.index??0)||alternativesBefore(text,match.index??0).length>0)?null:parseMatchedDecimal(text,match);
+    const value = match[0].startsWith(match[1]??'\0')&&(isDetachedRemainder(text,match.index??0)||hasAlternativeAfter(text,match)||alternativesBefore(text,match.index??0).length>0)?null:parseMatchedDecimal(text,match);
     if(value===null){if(matches.length===1&&AMBIGUOUS_DECIMAL.test(match[1]??''))out.values[rule.key]=match[1]!;out.ambiguities.push({field:rule.key,reason:'conflict'});return;}
     if (rule.pattern === undefined && !rule.before) {
       const token = unitKey(match[2] ?? '');
@@ -104,7 +104,7 @@ function choiceRule(rule: ChoiceRule, text: string, out: Extraction) {
 function ageRule(rule: AgeRule, input: string, out: Extraction) {
   const text = separateMeasurements(input);
   const values = new Set<string>();
-  for (const match of live(text, AGE)) { const n = isDetachedRemainder(text,match.index??0)||alternativesBefore(text,match.index??0).length?null:parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:rule.key,reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
+  for (const match of live(text, AGE)) { const n = isDetachedRemainder(text,match.index??0)||hasAlternativeAfter(text,match)||alternativesBefore(text,match.index??0).length?null:parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:rule.key,reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
   if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
   else if (values.size === 1) out.values[rule.key] = [...values][0] ?? '';
 }

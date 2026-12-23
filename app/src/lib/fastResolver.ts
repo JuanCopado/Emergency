@@ -1,5 +1,5 @@
 import {canonicalDecimal,compareDecimals,numericTransport,type ClinicalDecimal} from './clinicalNumber';
-import { alternativesBefore, isDetachedRate, isDetachedRemainder, parseMatchedDecimal } from './format';
+import { alternativesBefore, hasAlternativeAfter, isDetachedRate, isDetachedRemainder, parseMatchedDecimal } from './format';
 import { endFiguresAtLineBreaks, separateMeasurements } from './closedMeasurements';
 import { endLossLines, foldAccents, weightChange } from './weightChange';
 // Single FAST resolver (text now, voice later feeds the same function).
@@ -71,7 +71,7 @@ function positive(text: string, pattern: RegExp): RegExpMatchArray[] {
 function quantity(text: string, match: RegExpMatchArray, rate?: string): number | null {
   const start = match.index ?? 0;
   // A sign or a mark glued to the figure ("-5", ",5") is flagged, not silently skipped.
-  return /[.,+-]$/.test(text.slice(0, start)) || (rate ? isDetachedRate(text, start, rate) : isDetachedRemainder(text, start)) ? null : parseMatchedDecimal(text, match);
+  return /[.,+-]$/.test(text.slice(0, start)) || (rate ? isDetachedRate(text, start) : isDetachedRemainder(text, start)) || hasAlternativeAfter(text, match) ? null : parseMatchedDecimal(text, match);
 }
 
 type Meaning = 'change' | 'unclear' | null;

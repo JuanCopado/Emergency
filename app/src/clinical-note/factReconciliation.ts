@@ -2,7 +2,7 @@ import {observationIdentity,resolveNumericObservation,validNumericChoices,unambi
 import {ageFromMonths} from '../treatment-plans/convertedAge';
 import {clinicalNumber,compareDecimals,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
 import { ALTERNATIVE_FIGURE, separateMeasurementsInPlace, UNREADABLE } from '../lib/closedMeasurements';
-import { isDetachedRemainder, parseDecimal, parseMatchedDecimal } from '../lib/format';
+import { hasAlternativeAfter, isDetachedRemainder, parseDecimal, parseMatchedDecimal } from '../lib/format';
 import { weightChangeAt } from '../lib/weightChange';
 /**
  * HC-PLAN-01 (issue #208/#207): reconciliation of critical facts written in free text before any dependent calculation.
@@ -130,7 +130,7 @@ const TEMPERATURE_MARK = /(?<![\p{L}\d])t\u00aa/gu;
 const closedText = (folded: string, field: ReconField) =>
   (field === 'weight' || field === 'age' ? separateMeasurementsInPlace(folded.replace(TEMPERATURE_MARK, 'hb')) : folded).replace(CLOSED_DATE, (_, date: string, gap: string) => date + ';'.padEnd(gap.length));
 /** The whole figure, sign included, that ends right before the tail. */
-const DETACHED_HEAD = /(?:[\d\ufffd][\d\s.,'\u2019\u2018`\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufffd-]*|[+\u2212\uff0b\uff0d\u2010-\u2015-][\s.,\u2010-\u2015-]*)$/u;
+const DETACHED_HEAD = /(?:[\d\ufffd][\d\s.,'\u2019\u2018`\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufffd\uff0c\uff0e-]*|[+\u2212\uff0b\uff0d\u2010-\u2015-][\s.,\u2010-\u2015-]*)$/u;
 
 type Pattern = { field: ReconField; re: RegExp; context?: RegExp; unit: string | null; value: (match: RegExpMatchArray) => string };
 const PATTERNS: Pattern[] = [
@@ -237,13 +237,14 @@ export function observationsOf(written: ReconSource): ReconObservation[] {
       const at = match.index ?? 0;
       if (!groupNamed && !named(at)) continue;
       const before = folded.slice(Math.max(0, at - 24), at);
-      const malformedSign=/[+\u2212\uff0b\uff0d-]$/.test(before) && !/\d-$/.test(before);
+      const wholeOnly = pattern.field === 'weight' || pattern.field === 'age';
+      // «Peso ,5 kg», «Peso 7O,5 kg»: the figure is only the end of another one.
+      const malformedSign=/[+\u2212\uff0b\uff0d-]$/.test(before) && !/\d-$/.test(before) || wholeOnly && /(?:(?:^|\s)|\d[ol])[.,\uff0c\uff0e]$/.test(before);
       // Values joined to an earlier one by their shared unit stay separate options; any other tail refuses the whole number.
       const upTo = lead.length + at, asWritten = (fold(lead) + folded).slice(0, upTo);
-      const wholeOnly = pattern.field === 'weight' || pattern.field === 'age';
       const headText = pattern.field === 'bp' || match !== first ? null : pattern.field === 'weight' && UNFINISHED_WEIGHT.test(asWritten) ? asWritten : isDetachedRemainder(whole, upTo) && (wholeOnly || !/[a-z]\s+[-\u2010-\u2015]\s+$/.test(asWritten)) ? whole.slice(0, upTo) : null;
       const head = headText === null ? null : DETACHED_HEAD.exec(headText) ?? { 0: '', index: upTo };
-      const numeric=head?null:/\d-$/.test(before)?parseDecimal(match[1]??''):parseMatchedDecimal(closed,match);
+      const numeric=head||wholeOnly&&match===found&&hasAlternativeAfter(closed,match)?null:/\d-$/.test(before)?parseDecimal(match[1]??''):parseMatchedDecimal(closed,match);
       // Compare the written decimal before Number can round it onto either boundary.
       const outsideWeight=pattern.field==='weight'&&numeric!==null&&
         (compareDecimals(match[1]??'','1')<0||compareDecimals(match[1]??'','180')>0);

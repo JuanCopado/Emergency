@@ -3,6 +3,7 @@ import {useTranslation} from 'react-i18next';
 import type {PlanFactReceipt} from '../treatment-plans/episodePlanFacts';
 import type { OcrSession } from './ocr/session';
 import { parsePatientWeight } from '../lib/patientWeight';
+import { parseDecimal } from '../lib/format';
 import type {EpisodePlanSlot,EpisodePlanReview} from '../treatment-plans/episodePatient';
 import {synchronizeEpisodePlanDocuments,type EpisodePlanDocuments} from '../treatment-plans/episodePlanDocuments';
 import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
@@ -141,17 +142,18 @@ export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
       const receipts=[...current.planFactReceipts,...current.hcLibre.receipts];
       // The confirmation of a weight read from the text is withdrawn too: it was given to a sentence shown in the previous language.
       const withdrawn=(receipt:{field:string;numericChoices?:object})=>receipt.field==='weight'||Object.keys(receipt.numericChoices??{}).length>0;
-      const numericReceipts=receipts.some(withdrawn),weightReceipts=receipts.some(receipt=>receipt.field==='weight');
+      const numericReceipts=receipts.some(withdrawn),confirmedWeights=receipts.filter(receipt=>receipt.field==='weight').map(receipt=>parseDecimal(receipt.value)).filter(value=>value!==null);
       const numericSlots=Object.entries(current.adultPlanDrafts).filter(([,slot])=>slot.context.numericEntries&&typeof slot.context.numericEntries==='object'&&Object.keys(slot.context.numericEntries).length>0).map(([id])=>id);
       const storedVitals=current.vitalSets.some(row=>Object.keys(row.numeric_provenance??{}).length>0);
       const hasNoteIntent=Object.keys(current.noteNumericEntries??{}).length>0||storedVitals;
       if(!numericReceipts&&!numericSlots.length&&!hasNoteIntent)return current;
       const slots=Object.fromEntries(Object.entries(current.adultPlanDrafts).map(([id,slot])=>{
         if(!numericReceipts&&!hasNoteIntent&&!numericSlots.includes(id))return [id,slot];
-        const context={...slot.context},entries=context.numericEntries;
+        const context={...slot.context},entries=context.numericEntries,planWeight=typeof context.weight==='string'?parseDecimal(context.weight):null;
         if(entries&&typeof entries==='object')for(const [key,value]of Object.entries(entries))context[key]=value?.origin&&(value.origin.kind==='explicit_choice'||value.origin.kind==='validated_text')&&typeof value.origin.raw==='string'?value.origin.raw:'';
         if(entries)context.numericEntries={};
-        if(weightReceipts)for(const key of ['weight','resuscitationWeight'])if(key in context)context[key]='';
+        // A weight typed by hand in the plan stays; only the one that came from the withdrawn confirmation goes.
+        if(planWeight!==null&&confirmedWeights.includes(planWeight))context.weight='';
         return [id,{...slot,context,review:null,version:slot.version+1}];
       }));
       const noteEntries=current.noteNumericEntries??{};

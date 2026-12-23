@@ -58,3 +58,12 @@ it('withdraws it from the clinical history and from the plan that used it, and l
   expect(api.draft.adultPlanDrafts.x).toMatchObject({ context: { weight: '', phenotype: 'shock' }, review: null, version: 2 });
   expect(api.draft.therapyWeight).toBe('71');
 });
+
+it('keeps the weights typed by hand in the plan when the confirmation of another one is withdrawn', async () => {
+  await start('Paciente de 70 años. Peso 72 kg. TA 120/80.');
+  confirm();
+  act(() => api.setDraft(d => ({ ...d, adultPlanDrafts: { x: { context: { weight: '75', resuscitationWeight: '70' }, review: null, version: 1 } } } as unknown as typeof d)));
+  await language('pt');
+  expect(api.draft.planFactReceipts).toEqual([]);
+  expect(api.draft.adultPlanDrafts.x).toMatchObject({ context: { weight: '75', resuscitationWeight: '70' } });
+});

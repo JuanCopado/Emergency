@@ -1,7 +1,11 @@
-import { ALTERNATIVE_FIGURE, DETACHED_REMAINDER, LIST_DASH_CONTEXT, RANGE_START } from './closedMeasurements';
+import { ALTERNATIVE_AFTER, ALTERNATIVE_FIGURE, DETACHED_REMAINDER, LIST_DASH_CONTEXT, RATE_DRUG, RATE_FIGURE, RATE_FIGURE_UNIT, RATE_START, endsMeasurement } from './closedMeasurements';
 const DETACHED_BEFORE = new RegExp(DETACHED_REMAINDER, 'u');
 const LIST_BEFORE = new RegExp(LIST_DASH_CONTEXT, 'u');
-const RANGE_BEFORE = new RegExp(RANGE_START, 'u');
+const RATE_BEFORE = new RegExp(RATE_START, 'u');
+const FIGURES = new RegExp(RATE_FIGURE, 'gu');
+const DRUGS = new RegExp(RATE_DRUG, 'gu');
+const OTHER_AFTER = new RegExp('^(?:' + ALTERNATIVE_AFTER + ')', 'u');
+const FIGURE_UNIT = new RegExp('^' + RATE_FIGURE_UNIT, 'u');
 /** Presentation only: never add grouping separators to clinical values. */
 export function formatNumber(value: number, _locale: string, maxDecimals = 3): string {
   void _locale;
@@ -76,14 +80,26 @@ export function isDetachedRemainder(text: string, offset: number): boolean {
   return DETACHED_BEFORE.test(before);
 }
 
-/** The same for a rate of `unit` (mcg, mg, ng or units). «a 5 mcg/min» is a range only after another rate, or after a figure with its unit or none. */
-export function isDetachedRate(text: string, offset: number, unit: string): boolean {
-  const at = /(?<![a-z0-9])a\s*$/.exec(text.slice(0, offset));
-  if (!at) return isDetachedRemainder(text, offset);
-  const first = RANGE_BEFORE.exec(text.slice(0, at.index));
-  return first !== null && (first[1] === undefined || first[2] !== undefined || amountUnit(first[1]) === amountUnit(unit));
+/** The same for a rate: «a 5 mcg/min» is a dose only where nothing else fits, and no loose figure may stand between the drug and it. */
+export function isDetachedRate(text: string, offset: number): boolean {
+  const at = /(?<![a-z])a\s*$/.exec(text.slice(0, offset));
+  let before = text.slice(0, at ? at.index : offset);
+  if (at ? !RATE_BEFORE.test(before) : isDetachedRemainder(text, offset)) return true;
+  const drugs = [...before.matchAll(DRUGS)].map(drug => drug.index + drug[0].length), last = drugs.at(-1);
+  // «FC 35, isoprenalina a 5 mcg/min»: what is written before the drug is not a dose, unless «de 2 isoprenalina a 5».
+  if (last !== undefined && !(at && /^[ \t\r\n\f\v,:]*$/.test(before.slice(last)))) before = before.slice(last);
+  else if (last !== undefined || !at) before = before.replace(/[ \t\r\n\f\v,:]+$/, '').split(/[;,\n]/).at(-1)!;
+  return [...before.matchAll(FIGURES)].reverse().some(figure => {
+    const end = figure.index + figure[0].length;
+    return !FIGURE_UNIT.test(before.slice(end, end + 40)) && !endsMeasurement(before.slice(0, end), '40 kg');
+  });
 }
-const amountUnit = (unit: string) => /^(?:ui|u$|unit)/.test(unit) ? 'units' : /^(?:ng|mg)$/.test(unit) ? unit : 'mcg';
+
+/** «60 años o 65», «5 mcg/min a 10»: the figure is only one of two. */
+export function hasAlternativeAfter(text: string, match: RegExpMatchArray): boolean {
+  const end = (match.index ?? 0) + match[0].length;
+  return OTHER_AFTER.test(text.slice(end, end + 90));
+}
 
 const ALTERNATIVE_BEFORE = new RegExp(ALTERNATIVE_FIGURE, 'u');
 /** The figures that share the unit of the one at `offset`, in the order written: 72 in "72 o 80 kg". `whole` is false for the tail of another number. */

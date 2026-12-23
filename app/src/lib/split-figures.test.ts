@@ -36,12 +36,18 @@ describe('a figure written in pieces is refused whole', () => {
     expect(resolveFast(`Varón de ${written} años`)).toMatchObject({ ageYears: null, ambiguities: ['age'] });
   });
   it('the history shows the refused weight as it was written, never the internal mark', () => {
-    for (const [text, shown] of [['Peso 72½ kg.', '72½ kg'], ['Peso 72 coma 5 kg.', '72 coma 5 kg'], ['Peso 72;5 kg.', '72;5 kg']] as const) {
+    for (const [text, shown] of [['Peso 72½ kg.', '72½ kg'], ['Peso 72 coma 5 kg.', '72 coma 5 kg'], ['Peso 72;5 kg.', '72;5 kg'], ['Peso 72 con 5 kg.', '72 con 5 kg'], ['Peso 72 virgule 5 kg.', '72 virgule 5 kg']] as const) {
       const weight = reconcile([{ id: 'a', docId: 'd', order: 1, text }]).weight;
       expect(weight).toMatchObject({ status: 'conflicted', value: null, candidate: null, needsReview: true, calcAllowed: false });
       expect(JSON.stringify(weight)).not.toContain('\ufffd');
       expect(weight.observations[0]!.written).toBe(shown);
     }
+  });
+  it.each(['Peso ,5 kg.', 'Peso 7O,5 kg.', 'Peso 72 kg o 80.'])('the history offers no weight in «%s»', text => {
+    expect(reconcile([{ id: 'a', docId: 'd', order: 1, text }]).weight).toMatchObject({ status: 'conflicted', value: null, candidate: null, calcAllowed: false });
+  });
+  it.each(['noradrenalina 0.05 gammas a 0.5 mcg/kg/min', 'noradrenalina 0.05 microg/kg/min a 0.5 mcg/kg/min', 'noradrenalina 0.1 mcg/kg/min o 0.2', 'noradrenalina 0 komma 1 mcg/kg/min'])('FAST refuses the range or split dose «%s»', text => {
+    expect(resolveFast(text)).toMatchObject({ dose: null, ambiguities: ['dose'] });
   });
   it('a score reads its counts as before and refuses a split figure', () => {
     expect(extractAnswer({ kind: 'score', id: 'sofa' }, 'SOFA: plaquetas 150 x10^9/L, Glasgow 14').values).toEqual({ platelets_10e3_uL: '150', gcs: '14' });

@@ -29,6 +29,15 @@ def revision():
 _UNREADABLE = "\ufffd"
 
 
+def _code_points(kinds, start, end=0x10000, skip=r"(?!)"):
+    return re.escape("".join(letter for letter in map(chr, range(start, end)) if unicodedata.category(letter)[0] in kinds and not re.match(skip, letter)))
+
+
+# A combining mark after a figure ("2\u03015" would fold to 25), and the signs of other scripts between two figures.
+_BETWEEN_FIGURES = re.compile("(?<=[0-9\ufffd])[" + _code_points("M", 0x300) + "]+|(?<=[0-9])["
+                              + _code_points("PS", 0x370, skip="[\u060c\u061b\u066b\u066c\u2000-\u2bff\u3001-\u3020\u30fb\ufe10-\ufe6f\uff00-\uffff]") + "]+(?=[0-9])")
+
+
 def _belongs_to_word(text, start, end):
     before = text[max(0, start - 2):start]
     before = before[:-1] if before[-1:] in ("\u207a", "\u207b") else before
@@ -42,6 +51,7 @@ def _mark_unreadable(text):
     or to a count ("10⁹/L"), and an invisible character inside a number is not nothing. Mirror of markUnreadable in app/src/lib/closedMeasurements.ts."""
     if text.isascii():
         return text
+    text = _BETWEEN_FIGURES.sub(lambda run: _UNREADABLE * len(run[0]), text)
     for kind in ("No", "Cf"):
         out, start = [], 0
         while start < len(text):
@@ -130,10 +140,17 @@ _WEIGHT_PAIR_BEFORE = re.compile(r"(?:peso|pesa|weight|weighs)[^\d;]{0,40}$")
 
 # Two figures joined by a sign or a word are one written expression: its last figure is never read alone. Group 1 ends the first
 # figure, group 2 is what joins them. Not applied after a complete measurement ("FC 90;72 kg", "FC 90 → 72 kg").
-_SPLIT_FIGURE = re.compile(r"(\d|(?<![a-z])(?:cero|un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|uma?|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety))([ \t\r\n\f\v]+(?:coma|punto|virgula|ponto|comma|point|dot|decimal|x|por|times|vezes|mas|mais|plus|menos|minus)(?:[ \t\r\n\f\v]*[\/]?[ \t\r\n\f\v]*(?:o[ \t\r\n\f\v]+)?(?:menos|minus))?[ \t\r\n\f\v]+|(?<=\d)x(?=\d)|[ \t\r\n\f\v]*(?:[*\u00d7\u2715\u2a2f\u00b1\u00f7=^<>\u2264\u2265\u2248&\u2044\u2215\u2190-\u21ff\u27f0-\u27ff\u2794-\u27be]|-+>)(?:[ \t\r\n\f\v]*(?:[*\u00d7\u2715\u2a2f\u00b1\u00f7=^<>\u2264\u2265\u2248&\u2044\u2215\u2190-\u21ff\u27f0-\u27ff\u2794-\u27be]|-+>))*[ \t\r\n\f\v]*|[.,:'\u2019\u2018\x60\u00b7\u066b\u066c\/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\-]*(?:[^a-zA-Z0-9_\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c\/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\-%\u2030\u00b0\u00ba)\]}\u2026\u00aa\u0370-\u1fff\u3001-\ufffd]|[_\u060c\u061b\uff1b])(?:[^a-zA-Z0-9\s%\u2030\u00b0\u00ba)\]}\u2026\u0370-\u1fff\u3001-\ufffd]|[_\u060c\u061b\uff1b])*)(?=\d[\d.,]{0,12}\ufffd*[ \t\r\n\f\v]{0,3}(?:(?:(?:kgs?|kilos?|quilos?|kilogramos?|quilogramas?|kilograms?|anos|years?|yrs?|y\/o|yo|a|meses|mes|months?|mos?|mcg|[u\u00b5\u03bc]g|mg|ng|ui|u|units?|micrograms?|microgram[oa]s?)(?![a-z0-9])|\u516c\u65a4|\u5c81|\u4e2a\u6708)|,?[ \t\r\n\f\v]{1,3}(?:o|u|ou|or|oder|vs|versus|a|to|hasta|ate)(?![a-z])|[-\u2010-\u2015][ \t\r\n\f\v]*\d))", re.ASCII)
-# "2 a 5 mcg/min", seen from the "a": a range. "isoprenalina 1 mg en 100 mL a 5 mcg/min" is one dose. Group 1: the unit of the first figure; group 2: its rate.
-_RANGE_START = re.compile(r"(?:[\d\ufffd]|(?<![a-z])(?:cero|un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|uma?|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety))\s*(?:(mcg|[u\u00b5\u03bc]g|mg|ng|units?|ui|u|micrograms?|microgram[oa]s?)(?![a-z0-9])(?:\s*(?:\/|por|per)\s*(?:kg|kilos?|quilos?)(?![a-z]))?(\s*(?:\/|por|per)\s*(?:min|h|hora|hour|hr|minut)(?:[a-z]{0,2})(?![a-z]))?\s*)?,?\s*$", re.ASCII)
-_RATE_AT = re.compile(r"(?<![a-z0-9])a\s*$")
+_SPLIT_FIGURE = re.compile(r"(\d|(?<![a-z])(?:cero|un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|uma?|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|ciento|cento|doscient[oa]s|duzent[oa]s|hundred|mil|thousand))([ \t\r\n\f\v]+(?:(?:coma|punto|pto\.?|virgul[ae]?|virgola|ponto|comma|kom?ma|punkt|point|dot|decimal|\u0437\u0430\u043f\u044f\u0442\u0430\u044f|\u0442\u043e\u0447\u043a\u0430|\u0641\u0627\u0635\u0644\u0629|\u0926\u0936\u092e\u0932\u0935)(?:[ \t\r\n\f\v]+(?:cero|zero|null|nul))*|(?:con|com|with)(?=[ \t\r\n\f\v]+\d(?!\d))|x|por|times|vezes|mas|mais|plus|menos|minus)(?:[ \t\r\n\f\v]*[\/]?[ \t\r\n\f\v]*(?:o[ \t\r\n\f\v]+)?(?:menos|minus))?[ \t\r\n\f\v]+|(?<=\d)x(?=\d)|(?<=\d)e(?=[ \t\r\n\f\v])[ \t\r\n\f\v]+|(?<=\d)[%\u2030\u00b0\u00ba\u00aa)\]}\u2026]+(?=\d)|(?:(?<=[a-z]nta)|(?<=veinte)|(?<=vinte)|(?<=cien)|(?<=ciento)|(?<=cento)|(?<=cem)|(?<=ent[oa]s)|(?<=[a-z]nty)|(?<=[a-z]rty)|(?<=fifty)|(?<=sixty)|(?<=ighty)|(?<=inety)|(?<=hundred)|(?<=mil)|(?<=thousand))[ \t\r\n\f\v]+|[ \t\r\n\f\v]*(?:[*\u00d7\u2715\u2a2f\u00b1\u00f7=^<>&\\\u2044\u2190-\u2211\u2213-\u22ff\u27f0-\u27ff\u2794-\u27be]|-+>)(?:[ \t\r\n\f\v]*(?:[*\u00d7\u2715\u2a2f\u00b1\u00f7=^<>&\\\u2044\u2190-\u2211\u2213-\u22ff\u27f0-\u27ff\u2794-\u27be]|-+>))*[ \t\r\n\f\v]*|[.,:'\u2019\u2018\x60\u00b7\u066b\u066c\/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\-]*(?:[^a-zA-Z0-9_\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c\/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\-%\u2030\u00b0\u00ba)\]}\u2026\u00aa\u0370-\u1fff\u3001-\ufffd]|[_\u060c\u061b\uff1b\u3001-\u3003\u3008-\u3020\u30fb\u70b9\u9ede\uc810])(?:[^a-zA-Z0-9\s%\u2030\u00b0\u00ba)\]}\u2026\u0370-\u1fff\u3001-\ufffd]|[_\u060c\u061b\uff1b\u3001-\u3003\u3008-\u3020\u30fb\u70b9\u9ede\uc810])*)(?=\d[\d.,]{0,12}\ufffd*[ \t\r\n\f\v]{0,3}(?:(?:(?:kgs?|kilos?|quilos?|kilogramos?|quilogramas?|kilograms?|anos|years?|yrs?|y\/o|yo|a|meses|mes|months?|mos?|mcg|[u\u00b5\u03bc]g|mg|ng|ui|u|units?|micrograms?|microgram[oa]s?)(?![a-z0-9])|\u516c\u65a4|\u5c81|\u4e2a\u6708)|,?[ \t\r\n\f\v]{1,3}(?:o|u|ou|or|oder|vs|versus|a|to|hasta|ate)(?![a-z])|[-\u2010-\u2015][ \t\r\n\f\v]*\d))", re.ASCII)
+# "isoprenalina a 5 mcg/min" is one dose, "2 a 5", "2 hasta a 5" or "maximo a 5" are not. The "a" before a rate is accepted only
+# right after the drug, the infusion or its volume, and with no other figure than complete data ("80 kg", "100 mL", "FC 40").
+_RATE_START = re.compile(r"(?:^|(?<![a-z])(?:isoprenalin[ae]|isoproterenol|aleudrina|noradrenalin[ae]|norepinefrina|norepinephrine|adrenalin[ae]|epinefrina|epinephrine|vasopress?in[ae]?|argipress?in[ae]?|dopamin[ae]|dobutamin[ae]|milrinon[ae]|levosimendano?|fenilefrina|phenylephrine|angiotensina?(?: ii)?|(?:remi)?fentanil[oa]?|(?:remi)?fentanyl|morfina|morphine|hidromorfona|hydromorphone|propofol|dexmedetomidin[ae]|midazolam|[ck]etamin[ae]|nicardipin[aeo]|clevidipin[aeo]|labetalol|esmolol|landiolol|urapidilo?|nitroglicerina|nitroglycerine?|nitroprus?siato|nitroprusside|amiodaron[ae]|lidocain[ae]|procainamid[ae]|diltiazem|insulina?|heparina?|furosemid[ae]|(?:perfusion|infusion|perfusao|infusao)(?:[ \t\r\n\f\v]{1,3}(?:continu[ao]|iv|ev))?|continu[ao]|bomba|bic|iv|ev|ml|cc|ssf|sf|suero|soro|(?:suero|soro|salino) fisiologico|iniciar|empezar|comenzar|comecar)|(?<=\d)(?:ml|cc))[ \t\r\n\f\v]{0,3}[,:]?[ \t\r\n\f\v]{0,3}$", re.ASCII)
+_RATE_FIGURE = re.compile(r"(?<![a-z0-9.,:\/\ufffd])(?:[\d\ufffd](?:[\d.,:\/\ufffd]{0,30}[\d\ufffd])?|(?:cero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|ciento|cento|doscient[oa]s|duzent[oa]s|hundred|mil|thousand)(?![a-z]))", re.ASCII)
+_RATE_FIGURE_UNIT = re.compile(r"[ \t\r\n\f\v]{0,3}(?:ml|cc|mg|g|kgs?|kilos?|quilos?|kilogramos?|quilogramas?|anos?|years?|yrs?|meses|mes|months?|dias?|days?|horas?|hours?|h|%|mmhg|mm|cm|m2?|lpm|bpm|ppm|rpm|mmol|meq|viales?|ampollas?|ampolas?|(?:de[ \t\r\n\f\v]{1,3})?(?:ssf|sf|sg5?|g5|suero|soro)|\u5c81|\u516c\u65a4)(?![a-z0-9])(?![ \t\r\n\f\v]{0,3}(?:\/|por|per)[ \t\r\n\f\v]{0,3}(?:kg|min|h|d))", re.ASCII)
+# The drug the rate belongs to: a loose figure between both ("2 komma 5") leaves the rate unread.
+_RATE_DRUG = re.compile(r"(?<![a-z])(?:isoprenalin[ae]|isoproterenol|aleudrina|noradrenalin[ae]|norepinefrina|norepinephrine|adrenalin[ae]|epinefrina|epinephrine|vasopress?in[ae]?|argipress?in[ae]?|dopamin[ae]|dobutamin[ae]|milrinon[ae]|levosimendano?|fenilefrina|phenylephrine|angiotensina?(?: ii)?|(?:remi)?fentanil[oa]?|(?:remi)?fentanyl|morfina|morphine|hidromorfona|hydromorphone|propofol|dexmedetomidin[ae]|midazolam|[ck]etamin[ae]|nicardipin[aeo]|clevidipin[aeo]|labetalol|esmolol|landiolol|urapidilo?|nitroglicerina|nitroglycerine?|nitroprus?siato|nitroprusside|amiodaron[ae]|lidocain[ae]|procainamid[ae]|diltiazem|insulina?|heparina?|furosemid[ae])(?![a-z])", re.ASCII)
+# The other option or the end of a range, written after the unit: "60 anos o 65", "5 mcg/min a 10".
+_ALTERNATIVE_AFTER = re.compile(r"[ \t\r\n\f\v]{0,10},?[ \t\r\n\f\v]{0,3}(?:(?:o|u|ou|or|oder|vs\.?|versus|a|to|hasta|ate)[ \t\r\n\f\v]{1,10}(?:(?:quizas?|tal vez|talvez|incluso|maybe|perhaps|cerca de|about|unos|unas|uns|umas|los|las|os|as|aos)[ \t\r\n\f\v]{1,10})?\d[\d.,]{0,12}(?![\d.,:\/\ufffd]|[ \t\r\n\f\v]{0,3}(?:(?:mcg|[u\u00b5\u03bc]g|ng|ui|u|l|micro[a-z]{1,12}|unidades|units|ml|cc|mg|g|kgs?|kilos?|quilos?|kilogramos?|quilogramas?|anos?|years?|yrs?|meses|mes|months?|dias?|days?|horas?|hours?|h|%|mmhg|mm|cm|m2?|lpm|bpm|ppm|rpm|mmol|meq|viales?|ampollas?|ampolas?|(?:de[ \t\r\n\f\v]{1,3})?(?:ssf|sf|sg5?|g5|suero|soro)|\u5c81|\u516c\u65a4)(?![a-z])|[\/\u00b0\u00ba\u00aa]))|[-\u2010-\u2015][ \t\r\n\f\v]{0,3}\d[\d.,]{0,12}[ \t\r\n\f\v]{0,3}(?:$|[;)\n]|,[ \t\r\n\f\v]))", re.ASCII)
+_RATE_AT = re.compile(r"(?<![a-z])a\s*$")
 
 
 def _closed(match):
@@ -155,10 +172,15 @@ def _close(text):
     return text
 
 
+def _ends_measurement(before, after):
+    """The figure that closes `before` ends a complete measurement: what follows is then another datum, as after ", "."""
+    before = before[-60:]
+    return _close(before + ", " + after)[len(before)] == ";"
+
+
 def _split(match):
-    """The first figure of a split one may end a complete measurement: what follows is then another datum, as after ", "."""
-    before, after = match.string[max(0, match.end(1) - 60):match.end(1)], match.string[match.end():match.end() + 40]
-    return match[0] if _close(before + ", " + after)[len(before)] == ";" else match[1] + _UNREADABLE * len(match[2])
+    whole = _ends_measurement(match.string[:match.end(1)], match.string[match.end():match.end() + 40])
+    return match[0] if whole else match[1] + _UNREADABLE * len(match[2])
 
 
 def separate_measurements(text):
@@ -168,10 +190,10 @@ def separate_measurements(text):
     return _DECIMAL_COMMA_WEIGHT.sub(_decimal_comma, _close(text))
 
 
-_DETACHED_BEFORE = re.compile(r"(?:[\d\ufffd][\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\ufffd-]*|[+\u2212\uff0b\uff0d\ufe63\u207b]\s*|\b(?:a|hasta|ate|to|y|e|and|entre|between)\s*)$", re.ASCII)
+_DETACHED_BEFORE = re.compile(r"(?:[\d\ufffd][\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\ufffd\uff0c\uff0e-]*|[+\u2212\uff0b\uff0d\ufe63\u207b]\s*|\b(?:a|hasta|ate|to|y|e|and|entre|between)\s*|\b(?:hasta|ate|y|e|entre)\s+(?:l?[oa]s|aos)\s+|\d(?:hasta|ate|to|e|and)\s*)$", re.ASCII)
 
 # "72 o 80 kg", seen from the 80: the unit is written once for both, so the first figure is an alternative and never dropped.
-_ALTERNATIVE_BEFORE = re.compile(r"(?<![a-z0-9.,\/])(\d{1,6}(?:[.,]\d{1,6})?\ufffd*|\ufffd+)(?:\s{0,10},?\s{1,10}(?:o|u|ou|or|oder|vs\.?|versus)\s{1,10}(?:(?:quizas?|tal vez|talvez|acaso|incluso|maybe|perhaps|cerca de|about|unos|unas|uns|umas)\s{1,10})?|\s{0,10}\u6216\u8005?\s{0,10})$", re.ASCII)
+_ALTERNATIVE_BEFORE = re.compile(r"(?<![a-z0-9.,\/])([a-z0-9.,\/]{0,20}\ufffd[\d.,\ufffd]{0,12}|(?:peso|pesa|weight|weighs|edad|idade|age|dosis|dose)?\d(?:[\d.,\/]{0,12}\d|[.\/])?|(?:cero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|ciento|cento|doscient[oa]s|duzent[oa]s|hundred|mil|thousand))(?:\s{0,10},?\s{1,10}(?:o|u|ou|or|oder|vs\.?|versus)\s{1,10}(?:(?:quizas?|tal vez|talvez|acaso|incluso|maybe|perhaps|cerca de|about|unos|unas|uns|umas)\s{1,10})?|\s{0,10}\u6216\u8005?\s{0,10})$", re.ASCII)
 
 
 # A change of weight ("ha perdido 5 kg") is not the patient's weight. Mirror of app/src/lib/weightChange.ts: the
@@ -257,13 +279,20 @@ def _weight_change(text, start, end):
 
 
 def _detached(before, unit):
-    """The figure is only the tail of a longer number, or the end of a range. "a 5 mcg/min" is a range only after
-    another rate, or after a figure with its unit or none."""
-    at = _RATE_AT.search(before) if unit == "mcg/min" else None
-    if at is None:
+    """The figure is only the tail of a longer number, or the end of a range. "a 5 mcg/min" is a dose only where nothing else fits."""
+    if unit != "mcg/min":
         return _DETACHED_BEFORE.search(before) is not None
-    first = _RANGE_START.search(before[:at.start()])
-    return first is not None and (first[1] is None or first[2] is not None or re.match(r"mcg|[u\u03bc]g|micro", first[1]) is not None)
+    at = _RATE_AT.search(before)
+    if at is None and _DETACHED_BEFORE.search(before) or at and _RATE_START.search(before[:at.start()]) is None:
+        return True
+    before = before[:at.start()] if at else before
+    drugs = [match.end() for match in _RATE_DRUG.finditer(before)]
+    # "FC 35, isoprenalina a 5 mcg/min": what is written before the drug is not a dose, unless "de 2 isoprenalina a 5".
+    named = drugs and not (at and before[drugs[-1]:].strip(" \t\r\n\f\v,:") == "")
+    before = before[drugs[-1]:] if named else re.split("[;,\n]", before.rstrip(" \t\r\n\f\v,:"))[-1] if drugs or not at else before
+    return any(
+        _RATE_FIGURE_UNIT.match(before, figure.end()) is None and not _ends_measurement(before[:figure.end()], "40 kg")
+        for figure in reversed(list(_RATE_FIGURE.finditer(before))))
 
 
 def _alternatives(text, start, unit):
@@ -299,7 +328,7 @@ def _number_values(text, unit_pattern, unit):
         # ",5 kg" glued to a word may be a decimal remainder, never a whole 5.
         glued = start > 0 and re.match("[" + _DASHES + _JOINERS + "]", text[start - 1]) and text[start - 1] != "/"
         # "peso72, 5 kg": the digits glued to the word still belong to this number.
-        partial = glued or _detached(text[:start], unit)
+        partial = glued or _detached(text[:start], unit) or _ALTERNATIVE_AFTER.match(text, match.end())
         loss = unit == "kg" and separator and re.search("[" + _DASHES + "]", separator[0]) and _WEIGHT_WORD_BEFORE.search(text[:match.start(1)])
         signed = separator and re.search("[" + _DASHES + "]", separator[0]) and not _LIST_DASH_BEFORE.search(text[:match.start(1)])
         entry = None if partial or loss or signed or change else unambiguous_entry(raw, unit)

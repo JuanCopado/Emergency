@@ -217,7 +217,22 @@ describe('FAST direct formula answers', () => {
     expect(recallCalculations()).toEqual([]);
   });
 
-  it.each(['60 o 65 años', 'entre 60 y 65 años', '64½ años', '64 coma 5 años', '64;5 años'])('CURB-65 is not calculated with an age written as «%s»', async age => {
+  it('while the new weight is being calculated the previous result is neither shown nor offered to the note', async () => {
+    const { user, answer, tick } = await cockcroft('Cockcroft: varón de 56 años, 80 kg, creatinina 1.2 mg/dL');
+    await tick('80');
+    await within(answer).findByTestId('fast-formula-value');
+    const field = within(answer).getByTestId('fast-score-field-weight_kg');
+    await user.clear(field);
+    fireEvent.change(field, { target: { value: '60' } });
+    expect(within(answer).queryByTestId('fast-formula-value')).toBeNull();
+    expect(within(answer).queryByTestId('fast-score-carry')).toBeNull();
+    await within(answer).findByTestId('fast-formula-value');
+    expect(posted.at(-1)).toMatchObject({ weight_kg: 60 });
+    await user.click(within(answer).getByTestId('fast-score-carry'));
+    expect(recallCalculations()).toMatchObject([{ inputs: { weight_kg: 60 } }]);
+  });
+
+  it.each(['60 o 65 años', 'entre 60 y 65 años', '60 años o 65', 'entre los 60 y los 65 años', '64 con 5 años', '64½ años', '64 coma 5 años', '64;5 años'])('CURB-65 is not calculated with an age written as «%s»', async age => {
     posted.length = 0; stubFetch();
     await open('es', `CURB-65 ${age}, confusión, urea 8 mmol/L, FR 32, TA 85/60`);
     const answer = await screen.findByTestId('fast-score-answer-curb65');

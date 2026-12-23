@@ -53,7 +53,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score', weigh
   }
   const values = useMemo(() => (weightFromText ? { ...entered, [WEIGHT]: weight } : entered), [entered, weight, weightFromText]);
   const [fromText, setFromText] = useState<Set<string>>(new Set(Object.keys(extraction.values)));
-  const [result, setResult] = useState<ScoreCalculation | null>(null);
+  const [answer, setAnswer] = useState<{ checked: ReturnType<typeof scoreInputs>; response: ScoreCalculation } | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const serial = useRef(0);
@@ -67,10 +67,12 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score', weigh
 
   const score = catalog?.scores.find(s => s.id === scoreId);
   const checked = useMemo(() => (score ? scoreInputs(score.fields, values,numericEntry) : null), [score, values,numericEntry]);
+  // The result of other values is never shown nor offered to the note while the new one is calculated.
+  const result = answer !== null && answer.checked === checked ? answer.response : null;
   const ready = checked !== null && checked.missing.length === 0 && checked.invalid.length === 0;
 
   useEffect(() => {
-    if (!catalog || !score || !checked || !ready) { setResult(null); setBusy(false); return; }
+    if (!catalog || !score || !checked || !ready) { setAnswer(null); setBusy(false); return; }
     const version = ++serial.current;
     const controller = new AbortController();
     setBusy(true); setError('');
@@ -78,8 +80,8 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score', weigh
       calculateScore(score.id, catalog.revision, Object.fromEntries(Object.entries(checked.inputs).map(([key,value])=>{const field=score.fields.find(f=>f.key===key);const entry=numericEntry(key,values[key]??'',field?.unit??'');const transported=field?.type==='number'?numericTransport(entry,{unit:field.unit??'',integer:field.integer,...(field.minimum!=null?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!=null?{maximum:decimalBoundary(field.maximum)}:{})}):value;if(transported===null)throw new Error('Invalid numeric transport');return [key,transported];})), controller.signal, source).then(response => {
         if (version !== serial.current) return;
         if (response.score_id !== score.id || response.revision !== catalog.revision) throw new Error('wrong result');
-        setResult(response); setBusy(false);
-      }).catch(e => { if (version === serial.current && !controller.signal.aborted) { setResult(null); setBusy(false); setError(e instanceof Error ? e.message : String(e)); } });
+        setAnswer({ checked, response }); setBusy(false);
+      }).catch(e => { if (version === serial.current && !controller.signal.aborted) { setAnswer(null); setBusy(false); setError(e instanceof Error ? e.message : String(e)); } });
     }, 200);
     return () => { window.clearTimeout(timer); controller.abort(); };
   }, [catalog, score, checked, ready, source,numericEntry,values]);
