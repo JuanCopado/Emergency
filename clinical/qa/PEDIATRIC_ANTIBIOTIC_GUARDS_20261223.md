@@ -14,7 +14,7 @@ Respuesta literal del Dr. Juan Copado Ceballos, 23/12/2026, en la sesión de tra
 | PED-ABX-02 | ¿Aceptas que en pielonefritis solo se calcule la banda por peso? | `pyelonephritis-ceftriaxone` y `pyelonephritis-ceftriaxone-3m-11y`: 3 meses a 11 años y hasta 50 kg; a los 9–11 años, 50 kg exactos pide revisión. La banda fija de 1–2 g no se añade | SÍ |
 | PED-ABX-03 | ¿Aceptas el corte de más de 90 días para vancomicina? | `meningitis-vancomycin-pneumococcal-risk`: >90 días | SÍ |
 
-La aceptación se limita a estos bloqueos. No aprueba otras pautas, no autoriza la fusión y no cambia el estado clínico.
+La aceptación se limita a estos bloqueos. No aprueba otras pautas y no cambia el estado clínico. El propietario autorizó aparte, el mismo día, fusionar el PR #338 en `work/c49-ev01-evidencia-0c66629b`.
 
 ## Evidencia
 
