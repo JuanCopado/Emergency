@@ -98,8 +98,8 @@
     "reference": "https://doi.org/10.36660/abc.20220623",
     "extra": null,
     "access": "match",
-    "checked": "2026-11-20",
-    "days": 30,
+    "checked": "2026-12-23",
+    "days": 90,
     "pending": 0
   },
   "blood-gas-image": {
@@ -120,8 +120,8 @@
     "reference": "https://doi.org/10.4187/respcare.02786",
     "extra": null,
     "access": "document",
-    "checked": "2026-11-20",
-    "days": 30,
+    "checked": "2026-12-23",
+    "days": 90,
     "pending": 0
   },
   "skin-wound-image": {
@@ -163,8 +163,8 @@
     "reference": "https://www.facs.org/media/vgfgjpfk/best-practices-guidelines-traumatic-brain-injury.pdf",
     "extra": null,
     "access": "document",
-    "checked": "2026-11-20",
-    "days": 30,
+    "checked": "2026-12-23",
+    "days": 90,
     "pending": 0
   },
   "ophthalmology-image": {
@@ -183,8 +183,8 @@
     "reference": "https://www.college-optometrists.org/clinical-guidance/guidance/guidance-annexes/annex-4-urgency-of-referrals-table",
     "extra": null,
     "access": "document",
-    "checked": "2026-11-20",
-    "days": 30,
+    "checked": "2026-12-23",
+    "days": 90,
     "pending": 0
   },
   "other-clinical-image": {
