@@ -2525,7 +2525,7 @@
     "**Product sheets1--9 follow-up:** the owner reports norepinephrine stock **0.5 mg base/mL =1 mg bitartrate/mL** (10mL contains5mg base;50mL contains25mg base); this is not universal across products. The later uploaded PN",
     "**Uploaded PNT and owner follow-up:** noradrenaline 25 mg BASE to 250 mL gives 100 micrograms base/mL, distinct from earlier 40/80 examples. Recalculate from the actual concentration. Empressin now selects the local 1 un",
     "**Current closure14/11/2026 — GREEN (documentary/local scope):** seven-point reconciliation and owner acceptance now recorded in `qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md`; this supersedes the earlier YELLOW disposi",
-    "**Local epinephrine 40 micrograms/mL — blocked (owner decision 2026-12-18):** the local 4 mg/100 mL (40 micrograms/mL) preparation stays BLOCKED for pump use pending pharmacy validation; it has no product-label support (",
+    "**Local epinephrine 40 micrograms/mL — block lifted (owner decision 2026-12-22):** replaces the block of 2026-12-18. The 4 mg/100 mL (40 micrograms/mL) preparation is no longer blocked and no longer waits for pharmacy va",
     "**2I-V001** IMP-12 2I adult documentary reference additions, 20 December 2026: REFERENCE / NOT SELECTED; PARCIAL; CLINICALLY_PENDING - NO_GO_CLINICAL_RELEASE - runtime_allowed=false. No guideline position below selects a",
     "**2I-V070** Phentolamine/Regitine for norepinephrine extravasation: within 12 hours give 5-10 mg Regitine subcutaneously in 10 ml physiological saline into the affected area. This is a product-specific printed regimen, s"
    ],
