@@ -76,7 +76,7 @@
     "extra": null,
     "access": "document",
     "checked": "2026-11-20",
-    "days": 30,
+    "days": 120,
     "pending": 0
   },
   "ecg-image": {
@@ -204,7 +204,7 @@
     "extra": null,
     "access": "document",
     "checked": "2026-11-20",
-    "days": 90,
+    "days": 120,
     "pending": 0
   },
   "spontaneous-intracerebral-hemorrhage": {
@@ -2068,10 +2068,10 @@
     "related": [
       "acute-abdomen"
     ],
-    "reference": "https://journals.lww.com/ajg/fulltext/2024/03000/american_college_of_gastroenterology_guidelines_.14.aspx",
+    "reference": "https://doi.org/10.1016/j.pan.2025.04.020",
     "extra": null,
     "access": "match",
-    "checked": "2026-09-27",
+    "checked": "2026-12-22",
     "days": 90,
     "pending": 1
   },
@@ -2730,7 +2730,7 @@
     "extra": null,
     "access": "match",
     "checked": "2026-11-20",
-    "days": 30,
+    "days": 120,
     "pending": 0
   },
   "pocus": {
@@ -2752,7 +2752,7 @@
     "extra": null,
     "access": "document",
     "checked": "2026-12-15",
-    "days": 30,
+    "days": 120,
     "pending": 0
   },
   "clinical-scores-calculators": {
@@ -2830,7 +2830,7 @@
     "extra": null,
     "access": "document",
     "checked": "2026-11-20",
-    "days": 30,
+    "days": 120,
     "pending": 0
   }
 }

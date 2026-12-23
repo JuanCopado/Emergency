@@ -34,7 +34,8 @@ export function ActiveLanguageTreatment({ guide, lang, source, sourceLanguage }:
       {state.blocks && state.coverage !== 'blocked' && <>
         {state.reason === 'draft' && <p className="mt-1 text-xs text-muted" data-testid="guide-locale-draft-meta">{fill(copy.draftMeta, { date: state.date ?? '' })}</p>}
         <ol className="mt-3 space-y-2 text-sm leading-relaxed" data-testid="guide-locale-blocks">
-          {state.blocks.map((block, i) => <li key={i} className="border-s-2 border-sky-200 ps-3"><InlineSource text={block} /></li>)}
+          {/* Every block is in the active language: a line that opens with "PA-01" or "ESGE" must still read right-to-left in Arabic. */}
+          {state.blocks.map((block, i) => <li key={i} className="border-s-2 border-sky-200 ps-3" style={{ unicodeBidi: 'isolate' }}><InlineSource text={block} /></li>)}
         </ol>
       </>}
       {state.coverage !== 'complete' && <div className="no-print mt-3 flex flex-wrap gap-2">

@@ -2311,6 +2311,84 @@
       "finding_id": "THERAPY-20261126",
       "action": "Owner-requested editable therapeutic draft, red/green physician review of exact version, source-bound receipt and gated exports. Canonical reference projection is not universal individualized prescribing. See qa/THERAPEUTIC_PLAN_REVIEW_20261126.md.",
       "human_review_required": true
+    },
+    {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-22",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "PANCREATITIS-COTEJO-20261222",
+      "current_source": "ACG 2024",
+      "new_source": "IAP/APA/EPC/IPC/JPS 2025, DOI 10.1016/j.pan.2025.04.020; iLATAM-AP 2026, DOI 10.1002/ueg2.70190",
+      "action": "Decision recorded and applied: ten additive adult-reference lines (PA-01 to PA-10), including two missing safety exceptions: isotonic saline instead of lactated Ringer's in severe hypercalcemia and 48 h fasting in hypertriglyceridemia. No previous line changed; last_checked renewed to 2026-12-22. The other 13 active languages have unreviewed machine drafts (qa/PANCREATITIS_TRADUCCIONES_20261222.md); pending: medical review of each one. The profile revision is tracked as PANCREATITIS-PROFILE-V4-20261222. See qa/PANCREATITIS_COTEJO_20261222.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a PA-01 a PA-10",
+      "owner_response_date": "2026-12-22",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-22",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "PANCREATITIS-PROFILE-V4-20261222",
+      "current_source": "Profile tx-acute-pancreatitis-and-cholangitis-adult v3 (Gemini V14-V15)",
+      "new_source": "IAP/APA/EPC/IPC/JPS 2025, DOI 10.1016/j.pan.2025.04.020; iLATAM-AP 2026, DOI 10.1002/ueg2.70190; ACG 2024, DOI 10.14309/ajg.0000000000002645; TG18, DOI 10.1002/jhbp.509",
+      "action": "Review-only profile v4 prepared by Claude Code; v3 kept byte for byte. Adds the severe-hypercalcemia exception to lactated Ringer's (PA-04), attributes each grade to its own guideline and aligns five points with accepted lines PA-01, PA-03, PA-05, PA-06 and PA-07. No dose or national product changed. Drainage windows in hours by TG18 grade had no locator in ACG 2024 or TG18 and were replaced by the TG18 wording. See qa/PANCREATITIS_PROFILE_V4_20261222.md.",
+      "human_review_required": false,
+      "owner_response_literal": "Sí a las dos decisiones",
+      "owner_response_date": "2026-12-22",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-22",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "PANCREATITIS-PROFILE-V5-20261222",
+      "current_source": "Profile tx-acute-pancreatitis-and-cholangitis-adult v4 (Claude Code revision of 2026-12-22)",
+      "new_source": "TG18, DOI 10.1002/jhbp.509, table 5",
+      "action": "Review-only profile v5 prepared by Claude Code at the owner's request; v4 kept byte for byte. Single change: Grade I cholangitis without response is reassessed at 24 h instead of 12-24 h (TG18, table 5); Grades II and III do not wait for that window, and ERCP within 24 h applies to biliary pancreatitis with cholangitis, Grade I included (PA-07). No dose, product or drainage window changed. See qa/PANCREATITIS_PROFILE_V5_20261222.md.",
+      "human_review_required": false,
+      "owner_response_literal": "Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h",
+      "owner_response_date": "2026-12-22",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-22",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "PANCREATITIS-PROFILE-V6-20261222",
+      "current_source": "Profile tx-acute-pancreatitis-and-cholangitis-adult v5 (Claude Code revision of 2026-12-22)",
+      "new_source": "IAP/APA/EPC/IPC/JPS 2025, DOI 10.1016/j.pan.2025.04.020; iLATAM-AP 2026, DOI 10.1002/ueg2.70190; ACG 2024, DOI 10.14309/ajg.0000000000002645; WSES 2019, DOI 10.1186/s13017-019-0247-0; AGA 2020 (abstract), DOI 10.1053/j.gastro.2019.07.064; Helsedirektoratet (Norway), infected pancreatic necrosis, last changed 2022-03-01",
+      "action": "Review-only profile v6 prepared by Claude Code at the owner's request; v5 kept byte for byte. Adds an infected pancreatic necrosis stratum (entry criteria, empiric antibiotic, support, step-up drainage, antifungals), the valproate-meropenem block and a step-up alert. Doses come from the Norwegian guideline and the labels already registered; intravenous ciprofloxacin has no verified national product, so NEC-04 is accepted but stays blocked until a label is checked. The owner accepted NEC-01 to NEC-08. See qa/PANCREATITIS_PROFILE_V6_20261222.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a NEC-01 a NEC-08",
+      "owner_response_date": "2026-12-22",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-22",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "PANCREATITIS-PROFILE-V7-20261222",
+      "current_source": "Profile tx-acute-pancreatitis-and-cholangitis-adult v6 (Claude Code revision of 2026-12-22)",
+      "new_source": "Intravenous ciprofloxacin labels: AEMPS CIMA 68095 (03/2025), 67554 (12/2025), 62646 (09/2026); INFARMED Infomed 29430, 35373 (05/2026), 707224; FDA ANDA078252 (Hospira 2025-11-04, Sagent 2026-08-04)",
+      "action": "Review-only profile v7 prepared by Claude Code at the owner's request; v6 kept byte for byte. The labels of the three countries support 400 mg IV every 12 h with metronidazole for intra-abdominal infection. Adds infusion time, renal tiers, the tizanidine block, the myasthenia warning and the limited Gram-positive cover to option C (NEC-04). The owner accepted NEC-09 and NEC-10. See qa/PANCREATITIS_PROFILE_V7_20261222.md.",
+      "human_review_required": false,
+      "owner_response_literal": "Si",
+      "owner_response_date": "2026-12-22",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-22",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "PANCREATITIS-PROFILE-V8-20261222",
+      "current_source": "Profile tx-acute-pancreatitis-and-cholangitis-adult v7 (Claude Code revision of 2026-12-22)",
+      "new_source": "SIS 2017 (doi:10.1089/sur.2016.261) and 2024 (doi:10.1089/sur.2024.137); WSES 2017 and 2021; Norwegian hospital antibiotic guideline; AEMPS notices of 2024-04-12 and 2026-10-14 on aztreonam; labels: AEMPS CIMA 85651, 80679, 79295, 57781; INFARMED Infomed 54829, 31785; FDA ANDA215197, ANDA219558, ANDA204764, NDA050580, ANDA206517",
+      "action": "Review-only profile v8 prepared by Claude Code; v7 kept byte for byte. For severe beta-lactam allergy in infected necrosis: criteria-based vancomycin, linezolid as its alternative (blocked with MAOI), meropenem kept blocked as the labels require, and a warning that ciprofloxacin plus metronidazole has no guideline support in septic shock, naming aztreonam as a substitute to decide with Infectious Diseases. The owner accepted NEC-11 to NEC-14. See qa/PANCREATITIS_PROFILE_V8_20261222.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a NEC-11 a NEC-14",
+      "owner_response_date": "2026-12-22",
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }
