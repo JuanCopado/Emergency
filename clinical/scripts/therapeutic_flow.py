@@ -103,6 +103,9 @@ def separate_measurements(text):
 
 _DETACHED_BEFORE = re.compile(r"(?:\d[\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c-]*|[+\u2212\uff0b\uff0d\ufe63\u207b]\s*|\b(?:a|hasta|ate|to|y|e|and|entre|between)\s*)$", re.ASCII)
 
+# "72 o 80 kg", seen from the 80: the unit is written once for both, so the first figure is an alternative and never dropped.
+_ALTERNATIVE_BEFORE = re.compile(r"(?<![a-z0-9.,\/])(\d{1,6}(?:[.,]\d{1,6})?)(?:\s{0,10},?\s{1,10}(?:o|u|ou|or|oder|vs\.?|versus)\s{1,10}(?:(?:quizas?|tal vez|talvez|acaso|incluso|maybe|perhaps|cerca de|about|unos|unas|uns|umas)\s{1,10})?|\s{0,10}\u6216\u8005?\s{0,10})$", re.ASCII)
+
 
 # A change of weight ("ha perdido 5 kg") is not the patient's weight. Mirror of app/src/lib/weightChange.ts: the
 # patterns are the same strings (a test compares them), so edit both together.
@@ -186,6 +189,25 @@ def _weight_change(text, start, end):
     return "change" if found["CHANGE_AFTER"].search(after) else None
 
 
+def _alternatives(text, start, unit):
+    """The figures that share the unit of the one at `start`: 72 in "72 o 80 kg"."""
+    limits = {"minimum": MIN_PATIENT_WEIGHT_KG, "maximum": MAX_PATIENT_WEIGHT_KG} if unit == "kg" else {}
+    found = set()
+    while match := _ALTERNATIVE_BEFORE.search(text, max(0, start - 90), start):
+        start = match.start(1)
+        entry = None if _DETACHED_BEFORE.search(text[:start]) else unambiguous_entry(match[1], unit)
+        if entry is None:
+            raise NarrativeNumberError("NARRATIVE_NUMBER_UNRESOLVED",
+                                       "free-text number requires explicit numeric reconciliation; "
+                                       "supported weight range 1–180 kg")
+        try:
+            found.add(structured_number(entry, unit=unit, **limits))
+        except ValueError:
+            raise NarrativeNumberError("NARRATIVE_WEIGHT_RANGE",
+                                       "weight_kg must be between 1 and 180 kg inclusive") from None
+    return found
+
+
 def _number_entity(text, unit_pattern, unit):
     values = set()
     for match in re.finditer(_NUMBER_SPAN + unit_pattern, text):
@@ -216,7 +238,7 @@ def _number_entity(text, unit_pattern, unit):
                                            "weight_kg must be between 1 and 180 kg inclusive") from None
         else:
             value = structured_number(entry, unit=unit)
-        values.add(value)
+        values |= {value} | _alternatives(text, start, unit)
     return (next(iter(values)) if len(values) == 1 else None), len(values) > 1
 
 

@@ -1,5 +1,5 @@
 import {canonicalDecimal,compareDecimals,numericTransport,type ClinicalDecimal} from './clinicalNumber';
-import { isDetachedRemainder, parseMatchedDecimal } from './format';
+import { alternativesBefore, isDetachedRemainder, parseMatchedDecimal } from './format';
 import { endFiguresAtLineBreaks, separateMeasurements } from './closedMeasurements';
 import { endLossLines, foldAccents, weightChange } from './weightChange';
 // Single FAST resolver (text now, voice later feeds the same function).
@@ -76,17 +76,18 @@ function quantity(text: string, match: RegExpMatchArray): number | null {
 
 type Meaning = 'change' | 'unclear' | null;
 /** `meaning` tells a change of weight («ha perdido 5 kg») from a weight: the first is not a mention, an unclear one is refused. */
-function singleNumber(text: string, pattern: RegExp, meaning: (text: string, start: number, end: number) => Meaning = () => null): { value: number | null; conflict: boolean; negated: boolean; raw?:string; written: Map<string, string> } {
+function singleNumber(text: string, pattern: RegExp, meaning: (text: string, start: number, end: number) => Meaning = () => null): { value: number | null; conflict: boolean; negated: boolean; raw?:string; written: Map<string, string>; mentioned: string[] } {
   const of = (m: RegExpMatchArray) => meaning(text, m.index ?? 0, (m.index ?? 0) + m[0].length);
   const all = [...text.matchAll(new RegExp(pattern.source, 'gu'))].filter(m => of(m) !== 'change');
   const live = all.filter(m => !negatedAt(text, m.index ?? 0));
-  const read = (m: RegExpMatchArray) => of(m) === 'unclear' ? null : quantity(text,m);
+  // "72 o 80 kg" writes two figures with one unit: both are read, none is dropped.
+  const figures = live.flatMap(m => [...alternativesBefore(text, m.index ?? 0), { raw: m[1]!, whole: of(m) !== 'unclear' && quantity(text, m) !== null }]);
   // Distinct written decimals must not collapse into the same floating-point value.
-  const values = new Set(live.filter(m => read(m) !== null).map(m => canonicalDecimal(m[1]!)!));
-  const invalid = live.some(m => read(m) === null);
+  const values = new Set(figures.filter(figure => figure.whole).map(figure => canonicalDecimal(figure.raw)!));
+  const invalid = figures.some(figure => !figure.whole);
   // Each distinct figure as written. An unreadable one refuses them all: nothing is offered by elimination.
-  const written = new Map(invalid ? [] : live.map(m => [canonicalDecimal(m[1]!)!, m[1]!] as const));
-  return {written, raw:values.size===1&&!invalid?live[0]?.[1]:undefined, value: values.size === 1 && !invalid ? Number([...values][0]) : null, conflict: values.size > 1 || invalid, negated: all.length > live.length };
+  const written = new Map(invalid ? [] : figures.map(({ raw }) => [canonicalDecimal(raw)!, raw] as const));
+  return {written, mentioned: figures.map(figure => canonicalDecimal(figure.raw)).filter(value => value !== null), raw:values.size===1&&!invalid?live[0]?.[1]:undefined, value: values.size === 1 && !invalid ? Number([...values][0]) : null, conflict: values.size > 1 || invalid, negated: all.length > live.length };
 }
 
 function escapeRe(value: string): string {
@@ -123,7 +124,8 @@ const RATE_DOSE = /(?<![\p{L}\p{N}])(\d{1,6}(?:[.,]\d{1,6})?)\s{0,3}(mcg|µg|μg
 /** One rate dose with value and unit, or none; two different doses are a conflict and none is proposed. */
 function singleDose(text: string): { dose: FastDose | null; conflict: boolean } {
   const live = positive(text, RATE_DOSE);
-  if(live.some(m=>quantity(text,m)===null))return {dose:null,conflict:true};
+  // "5 o 10 mcg/min": two doses with one unit are a conflict too.
+  if(live.some(m=>quantity(text,m)===null||alternativesBefore(text,m.index??0).length>0))return {dose:null,conflict:true};
   const doses = new Map<string, FastDose>();
   for (const m of live) {
     const value = quantity(text,m) ?? NaN;
@@ -153,7 +155,8 @@ function procedureMatches(text: string): ProcedureRow[] {
 /** The written words around every mention of a weight (up to 60 characters before and 30 after it). */
 function quoteWeight(query: string, raw: string): string {
   const text = query.normalize('NFC').replace(/\s+/gu, ' ');
-  const figure = new RegExp(`(?<![\\p{N}.,])${escapeRe(raw)}(?![\\p{N}]|[.,]\\p{N})\\s*(?=kg|kilo|quilo|公斤)`, 'giu');
+  // The first figure of "72 o 80 kg" has no unit of its own.
+  const figure = new RegExp(`(?<![\\p{N}.,])${escapeRe(raw)}(?![\\p{N}]|[.,]\\p{N})\\s*(?=kg|kilo|quilo|公斤|(?:, ?)?(?:o|ó|u|ou|or|oder|vs\\.?|versus) [^.;\\d]{0,20}\\d|或)`, 'giu');
   const spans: [number, number][] = [];
   for (const mention of text.matchAll(figure)) {
     const from = Math.max(0, mention.index! - 60), to = Math.min(text.length, mention.index! + mention[0].length + 30), last = spans.at(-1);
@@ -172,14 +175,16 @@ export function resolveFast(input: string, confirmedWeight: string | null = null
 
   const negated: string[] = [];
   const numbers = separateMeasurements(text);
-  const weight = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,3}(?:[.,]\d+)?)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])(?!\s*(?:\/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)/u, weightChange);
+  const weight = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,6}(?:[.,]\d+)?)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])(?!\s*(?:\/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)/u, weightChange);
   const age = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,3}(?:[.,]\d+)?)(?:[\s-]*(?:anos|years?|yrs?|岁)|\s*y\/o(?![\p{L}\p{N}])|\s*yo(?![\p{L}\p{N}])|a(?![\p{L}\p{N}]))/u);
   const ageMonthsRead = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,4}(?:[.,]\d+)?)[\s-]*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
   const ageMonthsValue = ageMonthsRead.value !== null && ageMonthsRead.value >= 0 && ageMonthsRead.value <= 1560 && !ageMonthsRead.conflict ? ageMonthsRead.value : null;
   const ageValue = age.value !== null && age.value >= 0 && age.value <= 130 ? age.value : null;
   // The written figure is compared exactly: 180.0000000000000001 kg is out of range, not 180.
-  const outsideRange = weight.raw !== undefined && (compareDecimals(weight.raw, '1') < 0 || compareDecimals(weight.raw, '180') > 0);
-  const weightOptions = [...weight.written.keys()].filter(value => compareDecimals(value, '1') >= 0 && compareDecimals(value, '180') <= 0);
+  const inRange = (value: string) => compareDecimals(value, '1') >= 0 && compareDecimals(value, '180') <= 0;
+  // Said for any figure out of range, also beside another weight or one that cannot be read.
+  const outsideRange = weight.mentioned.some(value => !inRange(value));
+  const weightOptions = [...weight.written.keys()].filter(inRange);
   const weightQuotes = Object.fromEntries(weightOptions.map(value => [value, quoteWeight(query, weight.written.get(value)!)]));
   const confirmed = confirmedWeight !== null && weightOptions.includes(confirmedWeight) ? confirmedWeight : null;
   const weightValue = confirmed === null ? null : Number(confirmed);

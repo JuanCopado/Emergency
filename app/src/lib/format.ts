@@ -1,4 +1,4 @@
-import { DETACHED_REMAINDER, LIST_DASH_CONTEXT } from './closedMeasurements';
+import { ALTERNATIVE_FIGURE, DETACHED_REMAINDER, LIST_DASH_CONTEXT } from './closedMeasurements';
 const DETACHED_BEFORE = new RegExp(DETACHED_REMAINDER, 'u');
 const LIST_BEFORE = new RegExp(LIST_DASH_CONTEXT, 'u');
 /** Presentation only: never add grouping separators to clinical values. */
@@ -72,6 +72,17 @@ export function isDetachedRemainder(text: string, offset: number): boolean {
   const dash = /[-\u2010-\u2015]\s*$/.exec(before);
   if(dash && !LIST_BEFORE.test(before.slice(0,dash.index)))return true;
   return DETACHED_BEFORE.test(before);
+}
+
+const ALTERNATIVE_BEFORE = new RegExp(ALTERNATIVE_FIGURE, 'u');
+/** The figures that share the unit of the one at `offset`, in the order written: 72 in "72 o 80 kg". `whole` is false for the tail of another number. */
+export function alternativesBefore(text: string, offset: number): { raw: string; whole: boolean }[] {
+  const found: { raw: string; whole: boolean }[] = [];
+  for (let match = ALTERNATIVE_BEFORE.exec(text.slice(0, offset)); match; match = ALTERNATIVE_BEFORE.exec(text.slice(0, offset))) {
+    offset = match.index;
+    found.unshift({ raw: match[1]!, whole: !isDetachedRemainder(text, offset) && parseDecimal(match[1]!) !== null });
+  }
+  return found;
 }
 
 /** A free-text extractor must reject the whole numeric token, never its suffix. */

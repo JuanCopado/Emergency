@@ -5,7 +5,7 @@ import re
 import time
 import unittest
 
-from therapeutic_flow import recognize, NarrativeNumberError, _CLOSED_MEASUREMENTS, _DETACHED_BEFORE, _LIST_DASH_BEFORE, separate_measurements
+from therapeutic_flow import recognize, NarrativeNumberError, _CLOSED_MEASUREMENTS, _DETACHED_BEFORE, _LIST_DASH_BEFORE, _ALTERNATIVE_BEFORE, separate_measurements
 from narrative_generated_cases import outcomes
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,7 +38,7 @@ class RoundTwoMeasurements(unittest.TestCase):
     def test_patterns_and_remainder_guards_are_identical_and_ascii(self):
         source = (ROOT / 'app/src/lib/closedMeasurements.ts').read_text(encoding='utf-8')
         self.assertEqual(re.findall(r'String\.raw`(.+)`,', source), [p.pattern for p in _CLOSED_MEASUREMENTS])
-        for name, pattern in [('DETACHED_REMAINDER', _DETACHED_BEFORE), ('LIST_DASH_CONTEXT', _LIST_DASH_BEFORE)]:
+        for name, pattern in [('DETACHED_REMAINDER', _DETACHED_BEFORE), ('LIST_DASH_CONTEXT', _LIST_DASH_BEFORE), ('ALTERNATIVE_FIGURE', _ALTERNATIVE_BEFORE)]:
             self.assertEqual(re.search('export const ' + name + r' = String.raw`(.+)`;', source)[1], pattern.pattern)
             self.assertTrue(pattern.flags & re.ASCII)
         self.assertTrue(all(p.flags & re.ASCII for p in _CLOSED_MEASUREMENTS))

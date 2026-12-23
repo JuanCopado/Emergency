@@ -72,6 +72,25 @@ describe('a complete measurement does not swallow the number after it (shared wi
     expect(resolveFast('180 kg')).toMatchObject({ weightOptions: ['180'], weightOutOfRange: false });
     expect(resolveFast('180.0000000000000001 kg')).toMatchObject({ weightOptions: [], weightOutOfRange: true });
   });
+  it.each([
+    ['Peso 72 o 80 kg', ['72', '80']], ['Weight 72 or 80 kg', ['72', '80']], ['Peso 72, o quizás 80 kg', ['72', '80']], ['Peso 70 o 75 u 80 kg', ['70', '75', '80']],
+  ] as const)('offers every figure that shares one unit, each with its sentence, and uses only the confirmed one: %s', (text, options) => {
+    const r = resolveFast(text);
+    expect(r).toMatchObject({ weightKg: null, weightOptions: options, weightOutOfRange: false });
+    for (const value of options) {
+      expect(r.weightQuotes[value]).toBe(text);
+      expect(resolveFast(text, value)).toMatchObject({ weightKg: Number(value), ambiguities: [] });
+    }
+  });
+  it.each(['Peso 1000 kg', 'Weight 1000 kg', 'Peso 0.5 kg y 80 kg', 'Peso 72 kg y 200 kg', 'Peso 200 kg, peso 72 kg', 'Peso 72 o 200 kg'])('says that a figure is out of range, also beside another one: %s', text => {
+    const r = resolveFast(text);
+    expect(r).toMatchObject({ weightKg: null, weightOutOfRange: true });
+    expect(r.weightOptions.every(value => Number(value) >= 1 && Number(value) <= 180)).toBe(true);
+    expect(r.ambiguities).toContain('weight');
+  });
+  it('a change of weight out of range is not a weight out of range', () => {
+    expect(resolveFast('Ha perdido 0.5 kg. Peso 72 kg')).toMatchObject({ weightOptions: ['72'], weightOutOfRange: false, ambiguities: [] });
+  });
   it('reads Chinese text without spaces', () => {
     expect(offeredFastWeight(resolveFast('血压120/80，72公斤'))).toBe(72);
   });
