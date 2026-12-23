@@ -126,6 +126,7 @@
       ],
       "cautions": [
         "Critical check: 8 mg of tartrate salt contains about 4 mg base; confirm how the ampoule is labelled.",
+        "Epinephrine and norepinephrine have the same default concentration here, 40 micrograms/mL. Check the drug name on the syringe or bag and on the pump.",
         "Rising requirements should prompt reassessment of cause, volume, cardiac function, adrenal insufficiency and source control."
       ],
       "contraindications": [],
@@ -207,7 +208,7 @@
         "titration": { "stepMin": 0.05, "stepMax": 0.2, "text": "Titrated every 10-15 minutes in steps of 0.05-0.2 micrograms/kg/min." },
         "alternativeDosing": [],
         "loading": null,
-        "weaning": "After stability wean incrementally, e.g. every 30 minutes over 12-24 hours.",
+        "weaning": "After hemodynamic stabilization, wean incrementally. The US label gives as an example a dose decrease every 10 minutes and does not fix a step size or a total duration.",
         "organAdjustment": null
       },
       "preparations": [
@@ -215,24 +216,27 @@
           "id": "epi-4mg-100ml",
           "amount": { "value": 4, "unit": "mg" },
           "finalVolumeMl": 100,
-          "diluent": null,
+          "diluent": "Glucose 5% or sodium chloride 0.9% (Galway University Hospitals). The US 1 mg/mL vial label does not recommend saline alone.",
           "concentration": { "value": 40, "unit": "mcg/mL" },
           "isDefault": true,
           "label": "Standard",
-          "note": "4 mg to a final volume of 100 mL = 40 micrograms/mL. US label uses glucose 5% and a 1 microgram/mL dilution, so confirm local diluent/concentration."
+          "note": "4 ampoules of 1 mg/1 mL (4 mg) to a final volume of 100 mL = 40 micrograms/mL of epinephrine base (NSW Health CEC, 2026; consulted 22/12/2026, public access withdrawn afterwards). Same concentration as the US premixed bag (DailyMed 61b0e2a2) and one of the two ASHP adult standards (20 and 40 micrograms/mL)."
         },
         {
           "id": "epi-8mg-200ml",
           "amount": { "value": 8, "unit": "mg" },
           "finalVolumeMl": 200,
-          "diluent": null,
+          "diluent": "Glucose 5% or sodium chloride 0.9% (Galway University Hospitals). The US 1 mg/mL vial label does not recommend saline alone.",
           "concentration": { "value": 40, "unit": "mcg/mL" },
           "isDefault": false,
           "label": "Standard (200 mL)",
-          "note": "Or 8 mg/200 mL; confirm local diluent/concentration."
+          "note": "8 ampoules of 1 mg/1 mL (8 mg) to a final volume of 200 mL = 40 micrograms/mL of epinephrine base: twice the amount and volume of the 100 mL preparation. Not printed in the NSW Health table (consulted 22/12/2026, public access withdrawn afterwards)."
         }
       ],
       "cautions": [
+        "Check that the ampoule is 1 mg/mL before counting ampoules: 1 mL ampoules with other amounts exist (the Portuguese Labesfal label lists 0.1, 0.25, 1 and 2 mg). Check whether your ampoule is labelled as base or as salt.",
+        "Use immediately after dilution (AEMPS labels 68552 and 85059). Keep the ampoules in their original packaging to protect them from light. Epinephrine in solution deteriorates rapidly on contact with air or light (US premixed bag label, DailyMed 61b0e2a2). No beyond-use time in hours was located for this mixture; the 24-hour limit of the US premixed bag does not apply to it.",
+        "Epinephrine and norepinephrine have the same default concentration here, 40 micrograms/mL. Check the drug name on the syringe or bag and on the pump.",
         "Monitor tachyarrhythmia, myocardial ischemia, hyperglycemia and a beta-2-mediated lactate rise that must not be misread in isolation as worsening perfusion.",
         "Off-label in Spain (IV infusion in shock): the label of Adrenalina B. Braun 1 mg/mL (CIMA 68552) contains no continuous intravenous infusion regimen; for Adrenalina Basi 1 mg/mL (CIMA 89175) only the indications section was reviewed, and it does not include infusion in shock. Use as a vasopressor/inotropic infusion requires explicit physician indication, an institutional protocol and continuous hemodynamic monitoring. In Portugal and other jurisdictions the regulatory status is pending verification in the local product label (do not extrapolate)."
       ],
@@ -366,6 +370,7 @@
         }
       ],
       "cautions": [
+        "Cardiogenic shock: the ACC 2025 expert consensus (Table 2) gives 0.125-0.5 micrograms/kg/min; the label and ESC 2026 give 0.375-0.75 micrograms/kg/min. Both are shown without choosing between them. The out-of-range notice in the calculator uses the label range.",
         "Long half-life: a rate change takes hours to reach steady state; monitor BP, arrhythmia, renal function and platelets."
       ],
       "contraindications": [],
@@ -418,6 +423,7 @@
         }
       ],
       "cautions": [
+        "Loading dose: the 2026 ESC heart-failure guidelines (Supplementary Table S15) do not recommend a bolus because of hypotension and arrhythmias. The SmPC loading dose is shown as label information.",
         "Active metabolites peak about 48 hours after stopping, so monitor for at least 3 days (5 days with mild-moderate renal/hepatic impairment)."
       ],
       "contraindications": [
