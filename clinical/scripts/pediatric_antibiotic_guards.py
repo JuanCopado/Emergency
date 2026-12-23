@@ -1,4 +1,4 @@
-"""Fail-closed eligibility for four weight-based pediatric antibiotic regimens.
+"""Fail-closed eligibility for weight-based pediatric antibiotic regimens.
 
 Each guard only decides whether the stored regimen may be calculated. It never
 selects another drug, dose or route, and passing it is not clinical approval.
@@ -91,12 +91,45 @@ def _intermittent_vancomycin(_weight, context):
     return age_days, "age >90 days"
 
 
+def _declared_age_band(minimum_months, maximum_months_exclusive, label):
+    """Enforce the age band the registry entry already states in its identifier and syndrome text."""
+    def guard(_weight, context):
+        birth, assessed = _dates(context)
+        too_young = assessed < _add_calendar_months(birth, minimum_months)
+        too_old = maximum_months_exclusive is not None and assessed >= _add_calendar_months(birth, maximum_months_exclusive)
+        if too_young or too_old:
+            raise RegimenGuardError("OUTSIDE_VERIFIED_AGE_SCOPE", f"The stored regimen requires {label}; no other band is calculated.")
+        return (assessed - birth).days, label
+    return guard
+
+
+# "2 months", "11 years" and "17 years" include the whole month or year of age.
+# The meningitis entries state no maximum age, so none is added here.
+_FROM_2_MONTHS = _declared_age_band(2, None, "age from 2 months")
+_MONTHS_1_TO_2 = _declared_age_band(1, 3, "age 1 to 2 months")
+_MONTH_1_TO_YEAR_11 = _declared_age_band(1, 12 * 12, "age 1 month to 11 years")
+_MONTH_3_TO_YEAR_11 = _declared_age_band(3, 12 * 12, "age 3 months to 11 years")
+_MONTH_3_TO_YEAR_17 = _declared_age_band(3, 18 * 12, "age 3 months to 17 years")
+
 GUARDS = {
     "sepsis-newborn-community-ceftriaxone": _neonatal_sepsis_ceftriaxone,
     "pyelonephritis-ceftriaxone": _pyelonephritis_ceftriaxone,
     "pyelonephritis-ceftriaxone-3m-11y": _pyelonephritis_ceftriaxone,
     "meningitis-vancomycin-pneumococcal-risk": _intermittent_vancomycin,
     "febrile-neutropenia-vancomycin-severe-allergy": _intermittent_vancomycin,
+    "meningitis-ceftriaxone-ge2mo": _FROM_2_MONTHS,
+    "meningitis-cefotaxime-ge2mo": _FROM_2_MONTHS,
+    "meningitis-dexamethasone-ge2mo": _FROM_2_MONTHS,
+    "cap-severe-coamoxiclav-iv-1to2mo": _MONTHS_1_TO_2,
+    "cap-severe-coamoxiclav-iv-ge3mo": _MONTH_3_TO_YEAR_17,
+    "cap-severe-coamoxiclav-iv-3m-17y": _MONTH_3_TO_YEAR_17,
+    "cap-severe-clarithromycin-iv-1mto11y": _MONTH_1_TO_YEAR_11,
+    "cap-severe-clarithromycin-iv-1m-11y": _MONTH_1_TO_YEAR_11,
+    "cellulitis-coamoxiclav-iv-3m-17y": _MONTH_3_TO_YEAR_17,
+    "lower-uti-trimethoprim-3m-11y": _MONTH_3_TO_YEAR_11,
+    "lower-uti-nitrofurantoin-3m-11y": _MONTH_3_TO_YEAR_11,
+    "lower-uti-cefalexin-3m-11y": _MONTH_3_TO_YEAR_11,
+    "pyelonephritis-cefalexin-3m-11y": _MONTH_3_TO_YEAR_11,
 }
 
 
