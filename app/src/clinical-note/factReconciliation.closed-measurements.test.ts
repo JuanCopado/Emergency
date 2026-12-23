@@ -33,6 +33,14 @@ describe('clinical history · a complete measurement does not swallow the weight
   it.each(['Peso 78/80 kg', 'Peso 78-80 kg', 'Peso 78 vs 80 kg'])('keeps both values of an alternative as a conflict: %s', text => {
     expect(read(text).weight).toMatchObject({ status: 'conflicted', options: ['78', '80'], calcAllowed: false });
   });
+  it.each(['72-5 kg', 'Peso 72/5 kg', 'Peso 72 - 5 kg', 'Peso 80-78 kg', 'Peso 7-25 kg'])('offers neither half of a badly written weight: %s', text => {
+    expect(read(text).weight).toMatchObject({ status: 'conflicted', value: null, candidate: null, options: [], calcAllowed: false, needsReview: true });
+  });
+  it('the years that something has lasted are not the age', () => {
+    expect(read('Paciente con dolor desde hace 2 años').age.status).toBe('absent');
+    expect(read('Paciente con diabetes de 10 años de evolución').age.status).toBe('absent');
+    expect(read('Paciente de 60 años con dolor desde hace 2 años').age).toMatchObject({ candidate: '60', options: ['60'] });
+  });
   it('offers no interpretation for the tail of a split weight, and still offers it for a whole one', () => {
     const cells = (text: string) => read(text).weight.observations.flatMap(numericCells).map(cell => cell.raw);
     expect(cells('Peso 72, 5.125 kg')).toEqual([]);

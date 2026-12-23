@@ -45,6 +45,12 @@ it('H8 keeps BP review and independently offers the unique weight', () => {
   expect(confirmEpisodeWeight(source('TA 120/80 mmHg, 72 kg')).values).toMatchObject({sbp:'120',dbp:'80',weight:'72'});
 });
 
+it.each(['72-5 kg', 'Peso 72/5 kg', 'Peso 72 kg/80 kg, SpO2 basal 92 %, SpO2 98 %', 'Peso 72 kg / 80 kg, SpO2 98 %'])('the plan takes neither half of an unclear weight: %s', text => {
+  const e = episode(text);
+  expect(e.values.weight).toBeUndefined();
+  expect(e.conflicts).toContain('weight');
+});
+
 it('takes no weight above 180 kg from the text and compares the written bounds exactly', () => {
   const read = (text:string) => extractByRules(FORMULA_RULES['cockcroft-gault']!, text);
   expect(read('180 kg').values.weight_kg).toBe('180');

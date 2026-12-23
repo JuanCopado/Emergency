@@ -97,13 +97,20 @@ describe('a complete measurement does not swallow the number after it (shared wi
   });
   it.each(cases.age)('score age · %s', (text, expected) => {
     const extracted=extractByRules([{kind:'age',key:'age'}],text);
-    expect(extracted.values.age).toBe(expected==='refused'?undefined:String(expected));
+    expect(extracted.values.age).toBe(typeof expected==='number'?String(expected):undefined);
     expect(extracted.ambiguities.some(entry=>entry.field==='age')).toBe(expected==='refused');
   });
   it.each(cases.dose)('dose · %s', (text, expected) => {
     const r = resolveFast(text);
     expect(r.dose).toEqual(typeof expected === 'number' ? { value: expected, unit: 'mcg/min' } : null);
     expect(r.ambiguities.includes('dose')).toBe(expected === 'refused');
+  });
+  it.each(['isoprenalina 5 mcg/min/kg', 'isoprenalina 5 mcg/min por kg', 'isoprenalina 5 mcg/min / kg', 'isoprenalina 5 mcg/min por cada kilo', 'isoprenalina 5 mcg/kg/min'])('never drops the «per kg» of a rate: %s', text => {
+    expect(resolveFast(text).dose).toEqual({ value: 5, unit: 'mcg/kg/min' });
+  });
+  it('the months that something has lasted are not an age', () => {
+    expect(resolveFast('fiebre desde hace 2 meses')).toMatchObject({ ageMonths: null, ambiguities: [] });
+    expect(resolveFast('lactante de 6 meses, fiebre desde hace 2 meses')).toMatchObject({ ageMonths: 6, ambiguities: [] });
   });
   it('compares the written weight exactly with its limit', () => {
     expect(resolveFast('180 kg')).toMatchObject({ weightOptions: ['180'], weightOutOfRange: false });

@@ -1,4 +1,4 @@
-import { ALTERNATIVE_AFTER, ALTERNATIVE_FIGURE, DETACHED_REMAINDER, LIST_DASH_CONTEXT, LIST_NUMBER, RATE_ADJACENT, RATE_ASKED, RATE_DRUG, RATE_ESCALATION, RATE_FIGURE, RATE_FIGURE_UNIT, RATE_FLUID, RATE_HOUR, RATE_LINK, RATE_NEXT, RATE_OF, RATE_OTHER_WORD, RATE_PAIR, RATE_START, RATE_STOP, RATE_SUBSTANCE, RATE_SUBSTANCE_AFTER, RATE_SUBSTANCE_FIRST, RATE_UNKNOWN, endsMeasurement } from './closedMeasurements';
+import { ALTERNATIVE_AFTER, ALTERNATIVE_FIGURE, DETACHED_REMAINDER, DURATION_AFTER, DURATION_BEFORE, LIST_DASH_CONTEXT, LIST_NUMBER, RATE_ADJACENT, RATE_ASKED, RATE_DRUG, RATE_ESCALATION, RATE_FIGURE, RATE_FIGURE_UNIT, RATE_FLUID, RATE_HOUR, RATE_LINK, RATE_NEXT, RATE_OF, RATE_OTHER_WORD, RATE_PAIR, RATE_START, RATE_STOP, RATE_SUBSTANCE, RATE_SUBSTANCE_AFTER, RATE_SUBSTANCE_FIRST, RATE_UNKNOWN, endsMeasurement } from './closedMeasurements';
 const DETACHED_BEFORE = new RegExp(DETACHED_REMAINDER, 'u');
 const LIST_BEFORE = new RegExp(LIST_DASH_CONTEXT, 'u');
 const RATE_BEFORE = new RegExp(RATE_START, 'u');
@@ -126,7 +126,7 @@ const LAST = new RegExp(`^\\s*[,;.]\\s*(?:${RATE_DRUG})\\s*(?:[,;.]|$)`, 'u');
 const ROUTE = /^(?:bomba|via|central|periferica|cvc|vvp|linea|luz|perfusion|infusion|pump|line)$/;
 const PARTS = /[;,\n]|\.\s/;
 /** The part of the text next to the rate: the last one between commas or stops that has a word. */
-const lastWords = (text: string) => text.replace(/(?<![a-z0-9])(?:n[./-]\s?a(?![a-z])\.?|t[34](?![a-z0-9]);?)/g, 'noradrenalina ').split(PARTS).filter(part => /[a-z]{2}/.test(part)).at(-1) ?? '';
+const lastWords = (text: string) => text.replace(/(?<![a-z0-9])(?:n[./-]\s?a(?![a-z])\.?|t[34](?![a-z0-9]);?)/g, 'noradrenalina ').replace(/(?<![a-z0-9])b\d{1,2}(?![a-z0-9]);?/g, 'cianocobalamina ').split(PARTS).filter(part => /[a-z]{2}/.test(part)).at(-1) ?? '';
 const matchesAt = (pattern: RegExp, text: string, at: number) => { pattern.lastIndex = at; return pattern.test(text); };
 /** «10 mcg/min iv de nitroglicerina», «isoprenalina con 10 mcg/min dopamina»: the name after the rate is of another drug. */
 function namedAfter(text: string, linked: boolean): boolean {
@@ -179,6 +179,12 @@ export function isOtherDrugRate(text: string, match: RegExpMatchArray): boolean 
 export function hasAlternativeAfter(text: string, match: RegExpMatchArray): boolean {
   OTHER_AFTER.lastIndex = (match.index ?? 0) + match[0].length;
   return OTHER_AFTER.test(text);
+}
+
+const LASTED_BEFORE = new RegExp(DURATION_BEFORE, 'u'), LASTED_AFTER = new RegExp(DURATION_AFTER, 'uy');
+/** «dolor desde hace 2 años», «10 años de evolución»: how long something has lasted, not the age of the patient. */
+export function isDuration(text: string, start: number, end: number): boolean {
+  return !/^\s*old\b/.test(text.slice(end)) && (LASTED_BEFORE.test(text.slice(Math.max(0, start - 90), start)) || matchesAt(LASTED_AFTER, text, end));
 }
 
 const ALTERNATIVE_BEFORE = new RegExp(ALTERNATIVE_FIGURE, 'u');

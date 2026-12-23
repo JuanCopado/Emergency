@@ -1,7 +1,7 @@
 import {canonicalDecimal,compareDecimals,AMBIGUOUS_DECIMAL} from './clinicalNumber';
 import { separateMeasurements } from './closedMeasurements';
 import { weightChange } from './weightChange';
-import {alternativesBefore,hasAlternativeAfter,isDetachedRemainder,parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from './format';
+import {alternativesBefore,hasAlternativeAfter,isDetachedRemainder,isDuration,parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from './format';
 // Table-driven reading of values written in natural language, for admitted scores and the formulas already connected to TESTS.
 // A rule only extracts what is written, with the unit written beside it. A missing value is asked for, never assumed;
 // a unit other than the contract unit is reported, never converted; a negated finding is "no", an absent one is unknown.
@@ -104,7 +104,7 @@ function choiceRule(rule: ChoiceRule, text: string, out: Extraction) {
 function ageRule(rule: AgeRule, input: string, out: Extraction) {
   const text = separateMeasurements(input);
   const values = new Set<string>();
-  for (const match of live(text, AGE)) { const n = isDetachedRemainder(text,match.index??0)||hasAlternativeAfter(text,match)||alternativesBefore(text,match.index??0).length?null:parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:rule.key,reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
+  for (const match of live(text, AGE).filter(({ 0: whole, index = 0 }) => !isDuration(text, index, index + whole.length))) { const n = isDetachedRemainder(text,match.index??0)||hasAlternativeAfter(text,match)||alternativesBefore(text,match.index??0).length?null:parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:rule.key,reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
   if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
   else if (values.size === 1) out.values[rule.key] = [...values][0] ?? '';
 }
@@ -260,7 +260,7 @@ const ALBUMIN = num1('albumin', any(L('albumina', 'albumin', 'alb'), H('白蛋�
 const GLUCOSE = num1('glucose', any(L('glucosa', 'glucemia', 'glicemia', 'glicose', 'glucose'), H('血糖')), ['mg/dl']);
 const SCR = num1('Scr', any(L('creatinina', 'creatinine', 'cr', 'scr'), H('肌酐')), ['mg/dl']);
 // Above 180 kg nothing is filled from the text: the physician types it. The range of the calculator itself does not change.
-const WEIGHT: NumberRule = { kind: 'number', weight: true, key: 'weight_kg', labels: '', units: [], bare: false, min: 1, max: 180, pattern: String.raw`(?<![\p{L}\p{N}])(?<![\p{N}][.,])(${NUMERIC_TOKEN_PATTERN})\s*(?:kg(?![\p{L}\p{N}])(?!\s*(?:/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)` };
+const WEIGHT: NumberRule = { kind: 'number', weight: true, key: 'weight_kg', labels: '', units: [], bare: false, min: 1, max: 180, pattern: String.raw`(?<![\p{L}\p{N}])(?<![\p{N}][.,])(${NUMERIC_TOKEN_PATTERN})\s*(?:kg(?![\p{L}\p{N}])(?!\s*(?:/(?!\s*\d[\d.,]*\s*(?:kg|kilos?|quilos?)(?![\p{L}\p{N}])(?!\s*/))|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)` };
 const SEX: ChoiceRule = { kind: 'choice', key: 'sex', options: [
   ['female', any(L('mujer', 'femenina', 'female', 'woman', 'feminino', 'mulher'), H('女性', '女'))],
   ['male', any(L('varon', 'hombre', 'masculino', 'male', 'man', 'homem'), H('男性', '男'))]] };

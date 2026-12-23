@@ -2,7 +2,7 @@ import {observationIdentity,resolveNumericObservation,validNumericChoices,unambi
 import {ageFromMonths} from '../treatment-plans/convertedAge';
 import {clinicalNumber,compareDecimals,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
 import { ALTERNATIVE_FIGURE, separateMeasurementsInPlace, UNREADABLE } from '../lib/closedMeasurements';
-import { hasAlternativeAfter, isDetachedRemainder, parseDecimal, parseMatchedDecimal } from '../lib/format';
+import { hasAlternativeAfter, isDetachedRemainder, isDuration, parseDecimal, parseMatchedDecimal } from '../lib/format';
 import { weightChangeAt } from '../lib/weightChange';
 /**
  * HC-PLAN-01 (issue #208/#207): reconciliation of critical facts written in free text before any dependent calculation.
@@ -118,6 +118,12 @@ const NOT_CURRENT_WEIGHT = /\b(?:previ[oa]|anterior|habitual|basal|ontem|ayer|es
 const SHARED_UNIT: ReadonlySet<ReconField> = new Set<ReconField>(['weight', 'crcl', 'glucose', 'creatinine']);
 /** A bare value right before a value with unit, joined by a comparison, alternative, range word or slash (folded text): «78/80 kg», «110/310 mg/dL». Blood pressure is not a shared-unit field, so «120/80» never reaches this rule. */
 const SHARED_PREVIOUS = /(?<![\d.,/])(\d{1,4}(?:[.,]\d+)?)(?:\s*(?:-|–|→|->|\/)\s*|\s+(?:vs\.?|versus|frente a|face a|o|u|ou|or|y|e|and|a|ate|to)\s+)$/;
+/** «72-5 kg», «Peso 72/5 kg»: a sign joins two weights only when they can be a range («78/80 kg»); otherwise it is one figure badly
+ * written, and neither half is offered. */
+const isSplitWeight = (prev: RegExpExecArray, next: string) => {
+  const from = parseDecimal(prev[1] ?? ''), to = parseDecimal(/^\d+(?:[.,]\d+)?/.exec(next)?.[0] ?? '');
+  return /[-\u2010-\u2015/]\s*$/.test(prev[0]) && !(from !== null && to !== null && from < to && to < 2 * from);
+};
 /** «72, o quizás 80 kg», «60 o 65 años»: an alternative that shares its unit, in any field whose value is written before its unit. */
 const ALTERNATIVE_PREVIOUS = new RegExp(ALTERNATIVE_FIGURE, 'u');
 
@@ -198,7 +204,7 @@ export function observationsOf(written: ReconSource): ReconObservation[] {
         for (let step = 0; step < 4; step += 1) {
           const from = Math.max(0, end - 40);
           const prev = (SHARED_UNIT.has(pattern.field) ? SHARED_PREVIOUS.exec(closed.slice(from, end)) : null) ?? ALTERNATIVE_PREVIOUS.exec(closed.slice(from, end));
-          if (!prev) break;
+          if (!prev || pattern.field === 'weight' && isSplitWeight(prev, closed.slice(end))) break;
           const start = from + (prev.index ?? 0);
           const bare = Object.assign([prev[1] ?? '', prev[1] ?? '', found[2] ?? ''], { index: start }) as unknown as RegExpMatchArray;
           chain.unshift(bare);
@@ -235,7 +241,7 @@ export function observationsOf(written: ReconSource): ReconObservation[] {
       if (change === 'change') continue;
       for (const match of chain) {
       const at = match.index ?? 0;
-      if (!groupNamed && !named(at)) continue;
+      if (!groupNamed && !named(at) || pattern.field === 'age' && isDuration(closed, at, at + match[0].length)) continue;
       const before = folded.slice(Math.max(0, at - 24), at);
       const wholeOnly = pattern.field === 'weight' || pattern.field === 'age';
       // «Peso ,5 kg», «Peso 7O,5 kg»: the figure is only the end of another one.

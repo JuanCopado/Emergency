@@ -1,5 +1,5 @@
 import {canonicalDecimal,AMBIGUOUS_DECIMAL} from './clinicalNumber';
-import { alternativesBefore, hasAlternativeAfter, isDetachedRemainder, parseDecimal, parseMatchedDecimal, NUMERIC_TOKEN_PATTERN } from './format';
+import { alternativesBefore, hasAlternativeAfter, isDetachedRemainder, isDuration, parseDecimal, parseMatchedDecimal, NUMERIC_TOKEN_PATTERN } from './format';
 import { separateMeasurements } from './closedMeasurements';
 // Natural-language reading of the text typed or dictated in FAST for three admitted scores whose inputs can be
 // read without guessing: NEWS2, CURB-65 and the Glasgow Coma Scale. It only extracts what is written, with its unit.
@@ -113,7 +113,7 @@ function age(input: string, out: Extraction) {
   const text = separateMeasurements(withoutScoreFigure(input));
   const values = new Set<string>();
   // "60 o 65 años" and "entre 60 y 65 años" are not one age: same guard as ageRule in fastFieldRules.ts.
-  for (const match of live(text, AGE)) { const n = isDetachedRemainder(text,match.index??0)||hasAlternativeAfter(text,match)||alternativesBefore(text,match.index??0).length?null:parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:'age',reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
+  for (const match of live(text, AGE).filter(({ 0: whole, index = 0 }) => !isDuration(text, index, index + whole.length))) { const n = isDetachedRemainder(text,match.index??0)||hasAlternativeAfter(text,match)||alternativesBefore(text,match.index??0).length?null:parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:'age',reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
   put(out, 'age', { value: values.size === 1 ? [...values][0] ?? null : null, conflict: values.size > 1 });
 }
 

@@ -118,7 +118,7 @@ function qualifiedMeasures(text:string):Partial<Record<QualifiedField,QualifiedR
   const numbers=separateMeasurementsInPlace(text);
   let invalidWeight=false;
   if(weightLabel.test(text)&&!/\b(?:hace|havia|ha)\s+\d/iu.test(text))
-    for(const m of numbers.matchAll(/(?<![\p{L}\d.,+-])(\d{1,3}(?:[.,]\d+)?)\s*kg(?![\p{L}/])(?!\s*(?:[/.*\u00b7]\s*)?m\s?\^?\s?[-\u2212]?\s?[2\u00b2])/giu)){
+    for(const m of numbers.matchAll(/(?<![\p{L}\d.,+-])(\d{1,3}(?:[.,]\d+)?)\s*kg(?!\p{L}|\/(?!\s*\d[\d.,]*\s*kg(?!\p{L})))(?!\s*(?:[/.*\u00b7]\s*)?m\s?\^?\s?[-\u2212]?\s?[2\u00b2])/giu)){
       // «Peso 72 kg, ha perdido 5 kg»: the 5 is a change of weight. An unclear figure needs review.
       const change=weightChangeAt(text,m.index!,m.index!+m[0].length);
       if(change==='change')continue;
