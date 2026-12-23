@@ -306,8 +306,12 @@ class ModularCoreTests(unittest.TestCase):
         ich = ' '.join(load(ROOT, 'spontaneous-intracerebral-hemorrhage').split())
         cord = ' '.join(load(ROOT, 'acute-spinal-cord-compression').split())
         cauda = ' '.join(load(ROOT, 'cauda-equina-conus-emergency').split())
-        for invariant in ('maintain 130--150 mm Hg',
-                          'lowering below 130 mm Hg can be harmful',
+        self.assertNotIn('maintain 130--150 mm Hg', ich)
+        for invariant in ('presenting with SBP 140--220 mm Hg',
+                          'aim for SBP 130--140 mm Hg within 30--60 minutes of starting treatment',
+                          'Treat 130 mm Hg as the stop-treatment threshold',
+                          'by less than 30% initially (160--180 mm Hg)',
+                          'must not be transferred to traumatic intracranial hemorrhage',
                           '20 mg to a final volume of 100 mL = 0.2 mg/mL',
                           'Do not give platelet transfusion routinely',
                           'Do not use corticosteroids to treat elevated ICP'):
