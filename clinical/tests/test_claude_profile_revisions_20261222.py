@@ -1,4 +1,4 @@
-"""Claude Code revisions of the pancreatitis profile (2026-12-22, v4 to v7): review-only, derived from the Gemini v3 file, which stays byte for byte."""
+"""Claude Code revisions of the pancreatitis profile (2026-12-22, v4 to v8): review-only, derived from the Gemini v3 file, which stays byte for byte."""
 import hashlib
 import json
 import sys
@@ -16,8 +16,11 @@ VALPROATE = "ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM"
 NECROSIS = "infected-pancreatic-necrosis"
 TIZANIDINE = "CONTRA-CIPROFLOXACIN-TIZANIDINE-DAIRY"
 MYASTHENIA = "ALR-MG-DRUG-EXACERBATION-AND-NO-SUCCINYLCHOLINE-GBS"
+ALLERGY = "ALR-ALLERGY-BETALACTAM-R1"
+VANCOMYCIN = "ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN"
+LINEZOLID = "ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB"
 MANIFEST = json.loads((ROOT / "references/claude-profile-revisions-20261222.json").read_text(encoding="utf-8"))
-V4, V5, V6, REVISION = MANIFEST["revisions"]
+V4, V5, V6, V7, REVISION = MANIFEST["revisions"]
 DIRECTORY = ROOT / "references" / REVISION["dir"]
 ROW = next(r for r in closure.p1_batches_report(batches=(5,))["profiles"] if r["profile_id"] == PID)
 
@@ -26,7 +29,7 @@ def _load(name):
     return json.loads((DIRECTORY / name).read_text(encoding="utf-8"))
 
 
-BASE, FIFTH, SIXTH, CURRENT = _load(REVISION["base_file"]), _load(V5["file"]), _load(V6["file"]), _load(ROW["file"])
+BASE, FIFTH, SIXTH, SEVENTH, CURRENT = (_load(name) for name in (REVISION["base_file"], V5["file"], V6["file"], V7["file"], ROW["file"]))
 
 
 def _cases(profile):
@@ -46,7 +49,7 @@ class PancreatitisProfile(unittest.TestCase):
         self.assertEqual(ROW["material_blockers"], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"])
         for name, digest in [(r["file"], r["sha256"]) for r in MANIFEST["revisions"]] + [(REVISION["base_file"], REVISION["base_sha256"])]:
             self.assertEqual(hashlib.sha256((DIRECTORY / name).read_bytes()).hexdigest(), digest, name)
-        for older, newer in ((V4, V5), (V5, V6), (V6, REVISION)):
+        for older, newer in ((V4, V5), (V5, V6), (V6, V7), (V7, REVISION)):
             self.assertEqual((older["superseded_by_file"], newer["supersedes_file"], newer["supersedes_sha256"]), (newer["file"], older["file"], older["sha256"]))
         note = CURRENT["claude_code_revision"]
         self.assertIn("NOT a Gemini delivery", note["authored_by"])
@@ -169,7 +172,7 @@ class PancreatitisProfile(unittest.TestCase):
             self.assertIn(needle, cases[case_id]["expected"])
 
     def test_v7_changes_only_what_the_ciprofloxacin_label_supports(self):
-        old, new = json.loads(json.dumps(SIXTH)), json.loads(json.dumps(CURRENT))
+        old, new = json.loads(json.dumps(SIXTH)), json.loads(json.dumps(SEVENTH))
         for profile in (old, new):
             for key in ("profile_version", "claude_code_revision", "self_review_disclosure", "pending_owner_medical_decisions"):
                 profile.pop(key)
@@ -197,22 +200,101 @@ class PancreatitisProfile(unittest.TestCase):
         self.assertEqual(old, new)
 
     def test_v7_option_c_carries_the_label_limits_and_the_owner_answer(self):
-        regimen = _strata(CURRENT)[NECROSIS]["medications"][0]["regimen"]
+        regimen = _strata(SEVENTH)[NECROSIS]["medications"][0]["regimen"]
         self.assertEqual(400 / 2, 200)
         for needle in ("`400 mg` = `200 mL` en **`60 min`** (`200 mL/h`)", "**BLOQUEADO con tizanidina o hipersensibilidad a quinolonas**", "ClCr `30–60 mL/min` `200–400 mg` cada `12 h`",
                        "`< 30` o diálisis, `200–400 mg` cada `24 h`", "US: ClCr `5–29 mL/min`, `200–400 mg` cada `18–24 h`", "**No cubre bien grampositivos:**", "NEC-09 y NEC-10, aceptadas por el propietario"):
             self.assertIn(needle, regimen)
-        cases = _cases(CURRENT)
+        cases = _cases(SEVENTH)
         self.assertIn(TIZANIDINE, cases["PANC-NEG-12"]["expected"])
         self.assertIn("cada `24 h`", cases["PANC-BND-04"]["expected"])
         self.assertIn("grampositivos", cases["PANC-BND-05"]["expected"])
+        self.assertEqual(SEVENTH["pending_owner_medical_decisions"], [])
+        self.assertNotIn("decisions_pending", V7)
+        self.assertNotIn("pendiente del propietario", json.dumps(SEVENTH, ensure_ascii=False))
+        self.assertEqual((V7["owner_response_literal"], SEVENTH["claude_code_revision"]["owner_response_literal_v7"]), ("Si",) * 2)
+        self.assertTrue(V7["owner_clinical_acceptance"].startswith("NEC-01_TO_NEC-10_ACCEPTED"))
+        record = (ROOT.parent / V7["record"]).read_text(encoding="utf-8")
+        for needle in ("NEC-09", "NEC-10", V7["owner_request_literal"], "«Si»"):
+            self.assertIn(needle, record)
+
+
+    def test_v8_changes_only_the_gram_positive_cover_in_severe_allergy(self):
+        old, new = json.loads(json.dumps(SEVENTH)), json.loads(json.dumps(CURRENT))
+        for profile in (old, new):
+            for key in ("profile_version", "claude_code_revision", "self_review_disclosure"):
+                profile.pop(key)
+        for key, count in (("primary_sources", 18), ("required_inputs", 3)):
+            added = [item for item in new[key] if item not in old[key]]
+            self.assertEqual(len(added), count, key)
+            new[key] = [item for item in new[key] if item not in added]
+        core = "international_clinical_core"
+        matrix = new[core]["guideline_discrepancy_resolution_matrix"]
+        added = [item for item in matrix if item not in old[core]["guideline_discrepancy_resolution_matrix"]]
+        self.assertEqual([item["topic"][:29] for item in added], ["Alergia grave a betalactámicos"[:29]])
+        matrix.remove(added[0])
+        references = [p["contraindications_and_resolved_dependencies"]["resolved_normalized_references"] for p in (old, new)]
+        self.assertEqual([r["id"] for r in references[1][-2:]], [VANCOMYCIN, LINEZOLID])
+        del references[1][-2:]
+        allergy = [next(r for r in rows if r["id"] == ALLERGY) for rows in references]
+        self.assertTrue(allergy[1]["resolution"].startswith(allergy[0]["resolution"]))
+        self.assertIn("BLOQUEO de meropenem en cualquier estrato", allergy[1]["resolution"])
+        allergy[1]["resolution"] = allergy[0]["resolution"]
+        self.assertIn("niveles séricos y función renal", new["monitoring_reassessment_and_disposition"]["monitoring"].pop())
+        adapters = "national_pharmacological_and_regulatory_adapters"
+        for country, count in (("ES", 3), ("PT", 2), ("US", 3)):
+            products = new[adapters][country]["verified_products"]
+            for needle in ("ancom", "600 mg", "ztreonam" if country != "ES" else "Azactam"):
+                self.assertIn(needle, " ".join(products[-count:]), country)
+            del products[-count:]
+        guard = " Vancomicina: la carga de ES y PT no figura en la etiqueta US."
+        self.assertTrue(new[adapters]["ES"]["extrapolation_guard"].endswith(guard))
+        new[adapters]["ES"]["extrapolation_guard"] = new[adapters]["ES"]["extrapolation_guard"].removesuffix(guard)
+        self.assertEqual([c["case_id"] for c in new["test_cases"][-7:]], ["PANC-POS-05", "PANC-NEG-13", "PANC-NEG-14", "PANC-NEG-15", "PANC-BND-06", "PANC-BND-07", "PANC-BND-08"])
+        del new["test_cases"][-7:]
+        _cases(new)["PANC-BND-05"]["expected"] = _cases(old)["PANC-BND-05"]["expected"]
+        texts = [_strata(p)[NECROSIS]["medications"][0]["regimen"] for p in (old, new)]
+        head, tail = texts[0].split("En shock séptico o con sospecha o cultivo de grampositivos, decidir de inmediato con Enfermedades Infecciosas qué cobertura añadir (fármaco y dosis: **No verificado** en este perfil). ")
+        block = "; **BLOQUEADO tras reacción grave a cualquier betalactámico**, `ALR-ALLERGY-BETALACTAM-R1`, NEC-13"
+        self.assertEqual(texts[1].count(block), 1)
+        without_block = texts[1].replace(block, "")
+        self.assertTrue(without_block.startswith(head) and without_block.endswith(tail))
+        _strata(new)[NECROSIS]["medications"][0]["regimen"] = texts[0]
+        self.assertEqual(old, new)
+
+    def test_v8_doses_blocks_and_arithmetic_of_the_gram_positive_cover(self):
+        regimen = _strata(CURRENT)[NECROSIS]["medications"][0]["regimen"]
+        for needle in ("**no de rutina en la primera presentación estable**", "Carga `25–30 mg/kg` y después `15–20 mg/kg` cada `8–12 h`, máximo `2 g` por dosis, con niveles",
+                       "`<= 10 mg/min` y en `>= 60 min`, lo que sea más largo (`1 g` = `100 min`; `2 g` = `200 min`)", "**no reducir la carga**", "**Linezolid `600 mg` IV cada `12 h`** en `30–120 min`, **en lugar de vancomicina**",
+                       "**BLOQUEADO con IMAO o en las 2 semanas siguientes**", "ciprofloxacino + metronidazol no tiene respaldo de guía", "**Aztreonam `2 g` IV cada `6–8 h`** (máximo `8 g/día`)",
+                       "siempre con metronidazol y vancomicina", "tras reacción cutánea grave por otro betalactámico, seguridad **No verificada**", "nunca a la vez por la misma vía", "**ES: suministro restringido**", "**PT: sin aztreonam IV en Infomed**", "uso fuera de ficha en ES y PT"):
+            self.assertIn(needle, regimen)
+        self.assertNotIn("qué cobertura añadir", regimen)
+        self.assertEqual((1000 / 10, 2000 / 10), (100, 200))
+        self.assertLessEqual(2000 * 4, 8000)
+        cases = _cases(CURRENT)
+        weight = cases["PANC-POS-05"]["input"]["weight_kg"]
+        load, following = [min(weight * dose, 2000) for dose in (25, 30)], [min(weight * dose, 2000) for dose in (15, 20)]
+        self.assertIn(f"carga `{load[0]}–{load[1]} mg`", cases["PANC-POS-05"]["expected"])
+        self.assertIn(f"`{load[0] // 10}–{load[1] // 10} min` a `10 mg/min`", cases["PANC-POS-05"]["expected"])
+        self.assertIn(f"`{following[0]}–{following[1]} mg` cada `8–12 h`", cases["PANC-POS-05"]["expected"])
+        for case_id, needle in (("PANC-NEG-13", "sin vancomicina de rutina"), ("PANC-NEG-14", f"BLOQUEO `{LINEZOLID}`"), ("PANC-NEG-15", f"BLOQUEO `{ALLERGY}`"), ("PANC-BND-05", "añadir vancomicina"),
+                                ("PANC-BND-06", "control estrecho de la tensión arterial"), ("PANC-BND-07", "sin reducir"), ("PANC-BND-08", "nunca a la vez que metronidazol")):
+            self.assertIn(needle, cases[case_id]["expected"])
+
+    def test_v8_records_the_owner_answer_the_discrepancies_and_the_limits(self):
+        note = CURRENT["claude_code_revision"]
         self.assertEqual((CURRENT["pending_owner_medical_decisions"], ROW["pending_owner_decisions"]), ([], []))
         self.assertNotIn("decisions_pending", REVISION)
         self.assertNotIn("pendiente del propietario", json.dumps(CURRENT, ensure_ascii=False))
-        self.assertEqual((REVISION["owner_response_literal"], CURRENT["claude_code_revision"]["owner_response_literal_v7"]), ("Si",) * 2)
-        self.assertTrue(REVISION["owner_clinical_acceptance"].startswith("NEC-01_TO_NEC-10_ACCEPTED"))
+        self.assertEqual((REVISION["owner_response_literal"], note["owner_response_literal_v8"]), ("SÍ a NEC-11 a NEC-14",) * 2)
+        self.assertTrue(REVISION["owner_clinical_acceptance"].startswith("NEC-01_TO_NEC-14_ACCEPTED"))
+        matrix = CURRENT["international_clinical_core"]["guideline_discrepancy_resolution_matrix"]
+        entry = next(item for item in matrix if item["topic"].startswith("Alergia grave a betalactámicos"))
+        self.assertLessEqual({"US_SIS_2017", "US_SIS_2024", "NATIONAL_NO_HELSEDIREKTORATET_2022", "NATIONAL_LABELS_ES_PT_US", "ES_AEMPS_PROA_2024"}, set(entry["positions"]))
+        self.assertIn("no añade opciones", entry["evidence_based_resolution"])
         record = (ROOT.parent / REVISION["record"]).read_text(encoding="utf-8")
-        for needle in ("NEC-09", "NEC-10", REVISION["owner_request_literal"], "«Si»"):
+        for needle in ("NEC-11", "NEC-12", "NEC-13", "NEC-14", "«SÍ a NEC-11 a NEC-14»", "No autoriza la activación", "AEMPS"):
             self.assertIn(needle, record)
 
 

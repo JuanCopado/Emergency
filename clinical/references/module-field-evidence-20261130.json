@@ -2436,9 +2436,9 @@
    "dose_statements": 36,
    "cited": 10,
    "pending_evidence_fields": [
-    "**NICE diagnostic route:** two-level leg Wells: **>=2 likely; <=1 unlikely**. Likely: proximal ultrasound within **4 h**; if negative, obtain D-dimer. If imaging is delayed, obtain D-dimer, assess interim therapeutic ant",
-    "**Negative proximal ultrasound + positive D-dimer:** stop interim anticoagulation unless another indication exists and repeat proximal ultrasound in **6--8 days**. Provide urgent return precautions for worsening symptoms",
-    "Use an age-adjusted D-dimer threshold only with the laboratory's validated assay/units; **FEU and DDU are not interchangeable**. Collect baseline CBC/platelets, renal/liver function and PT/APTT; when interim anticoagulat",
+    "**NICE diagnostic route:** two-level leg Wells: **>=2 likely; <=1 unlikely**. Likely: offer proximal ultrasound with the result within **4 h if possible**; if negative, offer D-dimer. If the scan result cannot be obtaine",
+    "**Negative proximal ultrasound + positive D-dimer (NICE NG158):** if DVT was likely (Wells >=2), stop interim anticoagulation unless another indication exists and offer a repeat proximal ultrasound **6--8 days later**. I",
+    "Consider an age-adjusted D-dimer threshold for people aged over 50 (NICE NG158), only with the laboratory's validated assay/units; **FEU and DDU are not interchangeable**. Collect baseline CBC/platelets, renal/liver func",
     "**Adult oral reference, apixaban:** **10 mg orally every 12 h for 7 days, then 5 mg every 12 h**. Do not transfer atrial-fibrillation dose-reduction criteria to acute DVT. The 2.5 mg every 12 h extended-prevention phase ",
     "**Adult oral reference, rivaroxaban:** **15 mg orally every 12 h for 21 days, then 20 mg once daily**; take the 15 mg and 20 mg doses **with food**. Do not substitute the 2.5 mg vascular-prevention regimen for DVT treatm",
     "**2X-DV10 | UKKA 2026 | UK; renal dosing method and CKD stage 4 | adults with advanced kidney disease, acute VTE with eGFR 15-29 ml/min/1.73 m2 | 1A (CrCl method); apixaban 2B, edoxaban 2B, LMWH 2C, VKA route 2B | printe",
