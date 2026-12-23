@@ -186,6 +186,12 @@ _REJECTED = {
 }
 
 
+def extension_notices(note, resolved):
+    """Notices of the guides cited by a note that are current only by an owner extension (PDF, DOCX and JSON)."""
+    guides = {item["id"] for item in resolved if item["status"] == "verified" and item["catalog"] == "guide"}
+    return _extension_notices(guides, note.get("language"), datetime.now(timezone.utc)) if guides else []
+
+
 def reference_section(note):
     """(heading, lines) for the exports, or None when the note carries no identifiers."""
     refs = note.get("evidence_refs")
@@ -204,7 +210,4 @@ def reference_section(note):
             lines.append(f"[{item['catalog']}/{item['id']}] {item['title']}{section} · {item['url']} · {revision} {item['revision']} · SHA-256 {item['sha256'][:12]}")
         else:
             lines.append(f"[{item['catalog']}/{item['id']}] {missing}")
-    guides = {item["id"] for item in resolved if item["status"] == "verified" and item["catalog"] == "guide"}
-    if guides:
-        lines.extend(_extension_notices(guides, language, datetime.now(timezone.utc)))
-    return heading, lines
+    return heading, lines + extension_notices(note, resolved)

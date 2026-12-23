@@ -44,7 +44,18 @@ def note_with(refs, age=45):
     return note
 
 
+def every_guide_current():
+    """One hour before the first guide window ends."""
+    from canonical_references import GUIDE_TITLES
+    return min(guide_due(key) for key in GUIDE_TITLES) - timedelta(hours=1)
+
+
 class ManualPlanCatalogSourceRefs(unittest.TestCase):
+    def setUp(self):
+        clock = guide_clock(every_guide_current())
+        clock.__enter__()
+        self.addCleanup(clock.__exit__, None, None, None)
+
     def test_imp12_expired_after_review(self):
         limit = guide_due("potassium-emergencies")
         for key in ("potassium-emergencies", "link-42e6cd67a52a73"):
@@ -87,11 +98,14 @@ class ManualPlanCatalogSourceRefs(unittest.TestCase):
             with self.subTest(ref=ref), guide_clock(guide_due(key) - timedelta(seconds=1), {key: extension}) as clock:
                 for text in texts(note):
                     self.assertNotIn(expected, text)
+                self.assertNotIn('evidence_extension_notices', json.loads(export_note_bytes(note, 'json')))
                 for moment in (guide_due(key), end - timedelta(seconds=1)):
                     clock.now.return_value = moment
                     self.assertFalse(validate_for_export(note)['blocked'])
                     for text in texts(note):
                         self.assertEqual(text.count(expected), 1)
+                    line, = json.loads(export_note_bytes(note, 'json'))['evidence_extension_notices']
+                    self.assertEqual(''.join(line.split()), expected)
                 clock.now.return_value = end
                 self.assertTrue(validate_for_export(note)['blocked'])
         note = review(complete_draft(add_manual_draft(note_with([{'catalog': 'guide', 'id': key}]))))
@@ -101,6 +115,39 @@ class ManualPlanCatalogSourceRefs(unittest.TestCase):
                 self.assertTrue(validate_for_export(note)['blocked'])
         with guide_clock(guide_due(key), {'cns-infection': extension}):
             self.assertTrue(validate_for_export(note)['blocked'])
+
+    def test_owner_extension_export_in_every_active_language(self):
+        """PDF, DOCX and JSON of a note in each active language: notice in that language, block when it ends."""
+        from io import BytesIO
+        from xml.etree import ElementTree
+        from zipfile import ZipFile
+        from pypdf import PdfReader
+        from canonical_references import EXTENSION_NOTICES, ROOT
+        key = 'tension-pneumothorax'
+        due = guide_due(key)
+        checked, until = (due - timedelta(days=30)).date().isoformat(), (due + timedelta(days=19)).date().isoformat()
+        extension = {**EXTENSION, 'granted_on': (due - timedelta(days=8)).date().isoformat(), 'until': until}
+        notices = json.loads(EXTENSION_NOTICES.read_text(encoding='utf-8'))['notices']
+        for item in json.loads((ROOT / 'app/src/i18n/locales/languages.json').read_text(encoding='utf-8')):
+            code = item['code']
+            draft = note_with([{'catalog': 'guide', 'id': key}])
+            draft['language'] = {'es': 'es-ES', 'pt': 'pt-PT'}.get(code, code)
+            with self.subTest(language=code):
+                note = review(complete_draft(add_manual_draft(draft)))
+                expected = f"[guide/{key}] {notices[code]['text']}".replace('{checked}', checked).replace('{until}', until)
+                with guide_clock(due, {key: extension}) as clock:
+                    self.assertEqual(json.loads(export_note_bytes(note, 'json'))['evidence_extension_notices'], [expected])
+                    with ZipFile(BytesIO(export_note_bytes(note, 'docx'))) as z:
+                        document = ''.join(ElementTree.fromstring(z.read('word/document.xml')).itertext())
+                    self.assertEqual(document.count(expected), 1)
+                    pdf = ''.join(page.extract_text() for page in PdfReader(BytesIO(export_note_bytes(note, 'pdf'))).pages)
+                    # Dates are the figures of the notice: both must survive shaping and right-to-left order.
+                    for day in (checked, until):
+                        self.assertIn(day, ''.join(pdf.split()))
+                    clock.now.return_value = due + timedelta(days=20)
+                    for fmt in ('pdf', 'docx', 'json'):
+                        with self.assertRaises(ValueError):
+                            export_note_bytes(note, fmt)
 
     def test_extension_notice_exists_in_every_active_language(self):
         from canonical_references import EXTENSION_NOTICES, ROOT, _extension_notices

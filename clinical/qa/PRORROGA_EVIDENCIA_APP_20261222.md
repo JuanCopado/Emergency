@@ -15,9 +15,9 @@ CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false. Decisión
 | --- | --- |
 | Regla | Una sola para la auditoría y la exportación (`clinical/scripts/evidence_extensions.py`) y su equivalente en la app (`evidenceExtension.ts`). Las dos leen los mismos casos: `clinical/tests/evidence-extension-cases.json` |
 | Más estricta | Se rechazan los campos nulos o que no son texto, las fechas imposibles y la concesión con fecha futura. Una prórroga sobre un módulo que no está en verde es un error de la auditoría |
-| Sin cambios | 30 días como máximo desde la concesión; `evidence_reviewed` tiene que ser `false` |
+| Sin cambios | Desde la concesión, como máximo una ventana de revisión del propio módulo (30, 90, 120 o 180 días, según el módulo); `evidence_reviewed` tiene que ser `false` |
 | Con prórroga vigente | La guía se puede consultar y cerrar, con un aviso: última revisión real, fin de la prórroga y que hay que consultar las fuentes |
-| Dónde aparece | Guía, propuesta del episodio, nota clínica, referencia impresa, texto vinculado a la nota y al informe, y referencias de los PDF y DOCX |
+| Dónde aparece | Guía, propuesta del episodio, nota clínica, referencia impresa, texto vinculado a la nota y al informe, referencias de los PDF y DOCX, y JSON |
 | Propuesta cerrada antes de la prórroga | Deja de ser válida para exportar y hay que revisarla de nuevo, ya con el aviso |
 | Sin prórroga, o al terminar | Bloqueo, igual que hasta ahora |
 
@@ -25,11 +25,14 @@ El aviso está en los 14 idiomas activos (`clinical/qa/evidence-extension-notice
 
 ## Pruebas independientes del día
 
-Las pruebas citadas usan un reloj fijo, una hora antes de que venza la primera guía, y una lista de prórrogas vacía. El bloqueo al vencer y la prórroga tienen pruebas propias con sus fechas.
+Las pruebas citadas, de la app y del servidor, usan un reloj fijo, una hora antes de que venza la primera guía, y una lista de prórrogas vacía. El bloqueo al vencer y la prórroga tienen pruebas propias con sus fechas.
 
 ## Límites
 
-- La exportación JSON lleva el aviso dentro del texto de la nota, no en un campo propio.
-- El servidor solo controla la vigencia de las ocho guías con cita canónica admitida (`GUIDE_TITLES`). En las demás la controla la app, como antes.
+- En el JSON de la nota, el aviso va en `evidence_extension_notices`, en el idioma de la nota y solo durante la prórroga. En el JSON de consulta de hemorragia digestiva va en `evidenceNotice`.
+- Una nota cerrada antes de la prórroga y exportada directamente por el servidor sale con el aviso (PDF, DOCX y JSON), pero el servidor no exige revisarla de nuevo; la app sí.
+- El documento para el paciente no lleva referencias ni este aviso, como antes.
+- El texto de la propuesta es el original español revisado, con el aviso en español; en pantalla y en las referencias exportadas, el aviso va en el idioma activo o de la nota.
+- El servidor solo admite como cita canónica ocho guías (`GUIDE_TITLES`) y sus enlaces; las demás no pueden citarse en un plan firmado. Su vigencia la controla la app, como antes.
 - `adult-cardiac-arrest` figura revisada el 19/12/2026 en la app y el 15/12/2026 en el registro. Es anterior a esta entrega y no se cambia aquí.
-- Falta auditoría independiente. Quien escribió el cambio no lo audita.
+- Auditoría independiente de `8dc7c1c3` (OpenCode, SubQ Savant 1.4, 23/12/2026): FAVORABLE CON SALVEDADES, sin bloqueantes. Lo corregido después necesita su propia auditoría. Quien escribió el cambio no lo audita.

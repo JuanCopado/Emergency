@@ -23,14 +23,14 @@ def _day(value) -> date | None:
         return None
 
 
-def owner_extension_until(extension, checked: date, max_age: int, today: date | None = None) -> date | None:
+def owner_extension_until(extension, checked: date, max_age: int, today: date) -> date | None:
     """Return the last day of a valid owner extension of a GREEN review window, or None.
 
     An extension is an explicit, recorded owner decision. It never counts as an
     evidence review (``evidence_reviewed`` must be literally ``False``), it may
     not run longer than one further review window, and it must have been granted
-    no later than one window after the original one expired. With ``today``, an
-    extension granted in the future is not valid yet.
+    no later than one window after the original one expired. An extension
+    granted after ``today`` is not valid yet.
     """
     if not isinstance(extension, dict) or extension.get("evidence_reviewed") is not False:
         return None
@@ -41,9 +41,7 @@ def owner_extension_until(extension, checked: date, max_age: int, today: date | 
         return None
     if until < granted or (until - granted).days > max_age or (granted - checked).days > 2 * max_age:
         return None
-    if today is not None and granted > today:
-        return None
-    return until
+    return None if granted > today else until
 
 
 def load_extensions(root: Path) -> dict:

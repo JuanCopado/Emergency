@@ -12,7 +12,8 @@ import {DOSE_FIGURE} from './shockDoseFigure';
 import {guideAlternatives,guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
 import {guideChoices} from './guideInterventions';
 import titles from '../clinical-guides/titles.json';
-import i18n,{LANGUAGES} from '../i18n';
+import i18n,{LANGUAGES,textDirection} from '../i18n';
+import extensionCopy from '../../../clinical/qa/evidence-extension-notice.json';
 import rawNote from '../test/fixtures/candidate-export-note.json';
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import type {Draft} from '../clinical-note/draft';
@@ -192,6 +193,17 @@ async function prepareCase(id:GuideKey,branch:string,conflict=false,option?:stri
   for(const el of ui.queryAllByText('Revisar actuación'))fireEvent.click(el);
   return ui.getByText('Vincular actuaciones revisadas');
 }
+function reviewedNote(code:string){
+  const note=structuredClone(rawNote) as ClinicalNotePayload;
+  note.encounter.encounter_id=current.encounter;
+  note.language=documentLanguage(code);
+  note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+  note.evidence_refs=current.adultPlanReview!.evidenceRefs;
+  Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
+    source_metadata_checked:true,burned_in_identifiers_checked:true});
+  Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+  return note;
+}
 it('T1 · el bloque de historia distingue propuesta parcial y realización',async()=>{
   fireEvent.click(await prepareCase('tension-pneumothorax','catheter'));
   const status=screen.getByTestId('episode-plan-documents-status');
@@ -228,14 +240,7 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
     }
   };
   checkLanguage();
-  const note=structuredClone(rawNote) as ClinicalNotePayload;
-  note.encounter.encounter_id=current.encounter;
-  note.language=documentLanguage(code);
-  note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
-  note.evidence_refs=current.adultPlanReview!.evidenceRefs;
-  Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
-    source_metadata_checked:true,burned_in_identifiers_checked:true});
-  Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+  const note=reviewedNote(code);
   const output=candidateExportProjection(note,current,{});
   if(code!=='es'){
     const {initial_actions,monitoring,reassessment,disposition}=output.sections;
@@ -264,7 +269,7 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
   expect(episodePlanDocumentsCurrent(current)).toBe(false);
   expect(within(notice).getByRole('alert')).toBeVisible();
   checkLanguage();
-  expect(()=>candidateExportProjection(structuredClone(rawNote) as ClinicalNotePayload,current,{})).toThrow(/revisión/);
+  expect(()=>candidateExportProjection(structuredClone(rawNote) as ClinicalNotePayload,current,{})).toThrow('El plan conjunto necesita nueva revisión');
 });
 it('K1 · historia de 2,4 frente a 6,8 en una rama grave',async()=>{
   const close=await prepareCase('potassium-emergencies','hyper-severe',true);
@@ -281,7 +286,7 @@ it('V1 · cruzar la ventana sin editar invalida solo la nueva exportación',asyn
   const original=current.workspaceFinal;
   now.mockReturnValue(limit);
   expect(episodePlanDocumentsCurrent(current)).toBe(false);
-  expect(()=>candidateExportProjection(rawNote as ClinicalNotePayload,current,{})).toThrow(/revisión/);
+  expect(()=>candidateExportProjection(rawNote as ClinicalNotePayload,current,{})).toThrow('El plan conjunto necesita nueva revisión');
   expect(current.workspaceFinal).toBe(original);
 });
 describe('REN-03 · prórroga del propietario',()=>{
@@ -307,16 +312,40 @@ describe('REN-03 · prórroga del propietario',()=>{
     expect(episodePlanDocumentsCurrent(current)).toBe(true);
     for(const text of [current.workspaceFinal,current.discharge.report])expect(text).toContain(notice('es'));
     const panel=screen.getByTestId('episode-plan-documents-status');
-    for(const code of ['es','ar']){
-      await act(async()=>{await i18n.changeLanguage(code);});
-      expect(within(panel).getByRole('note')).toHaveTextContent(notice(code));
-    }
+    expect(within(panel).getByRole('note')).toHaveTextContent(notice('es'));
     at(end-1);
     expect(episodePlanDocumentsCurrent(current)).toBe(true);
     at(end);
     expect(episodePlanDocumentsCurrent(current)).toBe(false);
     expect(within(panel).queryByRole('note')).toBeNull();
-    expect(()=>candidateExportProjection(rawNote as ClinicalNotePayload,current,{})).toThrow(/revisión/);
+    expect(()=>candidateExportProjection(rawNote as ClinicalNotePayload,current,{})).toThrow('El plan conjunto necesita nueva revisión');
+  });
+  // Every active language: note panel, guide, language change during the episode, exported text and block at the end.
+  it.each(LANGUAGES)('$code · cambio de idioma con prórroga: aviso, exportación y bloqueo al terminar',async({code})=>{
+    evidence.extensions={[id]:extension};
+    vi.setSystemTime(due);
+    fireEvent.click(await prepareCase(id,'catheter'));
+    const original=current.workspaceFinal,report=current.discharge.report;
+    await act(async()=>{await i18n.changeLanguage(code);});
+    expect(i18n.resolvedLanguage).toBe(code);
+    const panel=screen.getByTestId('episode-plan-documents-status').querySelector('[data-evidence-extension]');
+    const heading=document.querySelector('[data-testid="guide-episode"] > [data-evidence-extension]');
+    for(const el of [panel,heading]){
+      expect(el).toBeVisible();
+      expect(el).toHaveAttribute('lang',code);
+      expect(el).toHaveAttribute('dir',textDirection(code));
+      expect(el).toHaveTextContent(extensionCopy.notices[code as keyof typeof extensionCopy.notices].text
+        .replace('{checked}',guidePaths[id].checked).replace('{until}',extension.until));
+    }
+    // The language does not rewrite the reviewed documents, reopen the review or lift the block.
+    expect([current.workspaceFinal,current.discharge.report]).toEqual([original,report]);
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    const note=reviewedNote(code),output=candidateExportProjection(note,current,{});
+    for(const field of [output.sections.medications,output.note.discharge!.report])expect(field).toContain(notice('es'));
+    at(end);
+    expect(document.querySelector('[data-evidence-extension]')).toBeNull();
+    expect([current.workspaceFinal,current.discharge.report]).toEqual([original,report]);
+    expect(()=>candidateExportProjection(note,current,{})).toThrow('El plan conjunto necesita nueva revisión');
   });
   it('una propuesta cerrada antes de la prórroga exige una nueva revisión con el aviso',async()=>{
     evidence.extensions={[id]:extension};

@@ -93,18 +93,18 @@ class ValidationHardeningTests(unittest.TestCase):
             self.assertIsNone(fields.DOSE.search(text), module_id)
 
     def test_owner_extension_is_rejected_unless_explicit_bounded_and_not_a_review(self):
-        checked, until = date(2026, 11, 20), date(2027, 1, 19)
+        checked, until, today = date(2026, 11, 20), date(2027, 1, 19), date(2026, 12, 23)
         good = {"granted_by": "owner", "granted_on": "2026-12-20", "until": "2027-01-19",
                 "owner_response_literal": "x", "evidence_reviewed": False, "record": "r", "limitations": "l"}
-        self.assertEqual(AUDIT._owner_extension_until(good, checked, 30), until)
+        self.assertEqual(AUDIT._owner_extension_until(good, checked, 30, today), until)
         for bad in (None, {}, {**good, "evidence_reviewed": True}, {**good, "owner_response_literal": " "},
                     {**good, "until": "2027-02-28"}, {**good, "until": "2026-12-01"},
                     {**good, "granted_on": "2027-03-01", "until": "2027-03-20"}, {**good, "until": "soon"},
                     {k: v for k, v in good.items() if k != "evidence_reviewed"}):
-            self.assertIsNone(AUDIT._owner_extension_until(bad, checked, 30), bad)
+            self.assertIsNone(AUDIT._owner_extension_until(bad, checked, 30, date(2027, 3, 1)), bad)
 
     def test_owner_extension_shared_cases(self):
-        # The app applies the same rule: app/src/treatment-plans/evidenceExtension.test.ts reads this file too.
+        # The app applies the same rule: app/src/treatment-plans/evidenceExtension.test.tsx reads this file too.
         document = json.loads((CLINICAL_ROOT / "tests/evidence-extension-cases.json").read_text(encoding="utf-8"))
         base = document["base"]
         for case in document["cases"]:
