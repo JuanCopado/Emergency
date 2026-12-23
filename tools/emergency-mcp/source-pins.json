@@ -4,12 +4,12 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "fef71178567e0139350819ccf03b8f84ad5eb3c847bcd8786d41f9793d7eb725",
-      "bytes_lf": 4701
+      "sha256_lf": "fe2290ede3703487fdf3f80eca0bb606c1f608ad3978a39a2d2486cd74f0d532",
+      "bytes_lf": 4864
     },
     "clinical/modules/cardiovascular.md": {
-      "sha256_lf": "af1a75d0feeb98487fff4a39dd681b8bc7cf48da2ce721ee5e3bdb8401d97826",
-      "bytes_lf": 369552
+      "sha256_lf": "ad5248959f87b0ee9065a45d157c7b9705b6ae27e9db7f006a73e415cc26f8dc",
+      "bytes_lf": 370124
     },
     "clinical/modules/clinical-images.md": {
       "sha256_lf": "ec1e12141ee3cdc864f1c2e1071a1877dd859634ac1157bf882448db1167780a",
@@ -44,8 +44,8 @@
       "bytes_lf": 219465
     },
     "clinical/modules/renal-metabolic.md": {
-      "sha256_lf": "e21497d47457612a2dcef626893a4ba5c5cab3f4521cbfffbbb649fde7ed7448",
-      "bytes_lf": 568833
+      "sha256_lf": "919c6c3fce23884ef094851d456ac32dded33854cb2a21ab2741fd0d508797f8",
+      "bytes_lf": 569909
     },
     "clinical/modules/special-populations.md": {
       "sha256_lf": "f37d5346c45b72cd97e7160d8338e72f7443ea3be0299cfdd7f9573d91dbcdab",

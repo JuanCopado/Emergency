@@ -6,8 +6,8 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 92,
-  "dose_statements": 1468,
-  "cited": 349,
+  "dose_statements": 1469,
+  "cited": 350,
   "pending_fields": 1119,
   "by_support": {
    "all_cited_in_bullet": 6,
@@ -1932,10 +1932,10 @@
    "registry_primary_source": "KDIGO published AKI2012 + official2026 draft/publication status",
    "registry_status": "green",
    "bullets": 35,
-   "dose_statements": 13,
-   "cited": 12,
+   "dose_statements": 14,
+   "cited": 13,
    "pending_evidence_fields": [
-    "**Recognition:** AKI includes any creatinine rise>=0.3mg/dL (26.5micromol/L) within48h, >=1.5times baseline within7days, or urine output<0.5mL/kg/h for6h. Check trends and the actual baseline; oliguria can precede creati"
+    "Determine baseline, perfusion, obstruction, nephrotoxins, urinalysis findings and complications. Use bladder/renal ultrasound when obstruction is plausible; NICE NG148: offer immediate urinary tract ultrasound (performed"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1947,7 +1947,7 @@
    "dose_statements": 8,
    "cited": 0,
    "pending_evidence_fields": [
-    "Give goal-directed isotonic crystalloid while tracking urine output, perfusion and congestion; a commonly used adult urine-output target is about 1--3 mL/kg/h (up to roughly 300 mL/h), but stop escalating fluid if oligur",
+    "Give goal-directed isotonic crystalloid while tracking urine output, perfusion and congestion; the AAST 2022 urine-output goal is 1--3 mL/kg/h, and up to 300 mL/h, but stop escalating fluid if oliguria persists with over",
     "**2Y-RH03 | AAST consensus 2022 | US; clinical and laboratory diagnosis | surgical/trauma critical care scope | ungraded | printed p. 2 / PDF p. 2; 2Y_Y03_AAST_RHABDO_2022.pdf:** Presentation may be asymptomatic or inclu",
     "**2Y-RH04 | AAST consensus 2022 | US; serial CK | surgical/trauma critical care scope | ungraded | printed p. 2 / PDF p. 2; 2Y_Y03_AAST_RHABDO_2022.pdf:** Follow interval CK until a peak is identified (typically at 24–72",
     "**2Y-RH05 | AAST consensus 2022 | US; crystalloid and starting rate | surgical/trauma critical care scope | ungraded | printed pp. 2-3 / PDF pp. 2-3; 2Y_Y03_AAST_RHABDO_2022.pdf:** Either lactated Ringer’s solution or sa",
@@ -2443,9 +2443,9 @@
    "dose_statements": 36,
    "cited": 10,
    "pending_evidence_fields": [
-    "**NICE diagnostic route:** two-level leg Wells: **>=2 likely; <=1 unlikely**. Likely: proximal ultrasound within **4 h**; if negative, obtain D-dimer. If imaging is delayed, obtain D-dimer, assess interim therapeutic ant",
-    "**Negative proximal ultrasound + positive D-dimer:** stop interim anticoagulation unless another indication exists and repeat proximal ultrasound in **6--8 days**. Provide urgent return precautions for worsening symptoms",
-    "Use an age-adjusted D-dimer threshold only with the laboratory's validated assay/units; **FEU and DDU are not interchangeable**. Collect baseline CBC/platelets, renal/liver function and PT/APTT; when interim anticoagulat",
+    "**NICE diagnostic route:** two-level leg Wells: **>=2 likely; <=1 unlikely**. Likely: offer proximal ultrasound with the result within **4 h if possible**; if negative, offer D-dimer. If the scan result cannot be obtaine",
+    "**Negative proximal ultrasound + positive D-dimer (NICE NG158):** if DVT was likely (Wells >=2), stop interim anticoagulation unless another indication exists and offer a repeat proximal ultrasound **6--8 days later**. I",
+    "Consider an age-adjusted D-dimer threshold for people aged over 50 (NICE NG158), only with the laboratory's validated assay/units; **FEU and DDU are not interchangeable**. Collect baseline CBC/platelets, renal/liver func",
     "**Adult oral reference, apixaban:** **10 mg orally every 12 h for 7 days, then 5 mg every 12 h**. Do not transfer atrial-fibrillation dose-reduction criteria to acute DVT. The 2.5 mg every 12 h extended-prevention phase ",
     "**Adult oral reference, rivaroxaban:** **15 mg orally every 12 h for 21 days, then 20 mg once daily**; take the 15 mg and 20 mg doses **with food**. Do not substitute the 2.5 mg vascular-prevention regimen for DVT treatm",
     "**2X-DV10 | UKKA 2026 | UK; renal dosing method and CKD stage 4 | adults with advanced kidney disease, acute VTE with eGFR 15-29 ml/min/1.73 m2 | 1A (CrCl method); apixaban 2B, edoxaban 2B, LMWH 2C, VKA route 2B | printe",
