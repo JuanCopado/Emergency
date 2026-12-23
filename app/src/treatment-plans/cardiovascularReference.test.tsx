@@ -249,7 +249,7 @@ describe('IMP-12 2D · registro, ramas y cifras prohibidas',()=>{
     const text=pending.map(row=>row.text).join(' ');
     for(const term of ['máximo numérico de pausa para dos respiraciones','régimen específico de naloxona','fracción inspirada inicial de oxígeno'])expect(text).toContain(term);
     expect(text).not.toMatch(/objetivos numéricos europeos posparada|protocolo EEG europeo separado/);
-    for(const line of [126,137,145,158,161,163,167,168,172,175])expect(canonicalLines[line-1]).toMatch(/not transcribed/);
+    for(const line of [160,171,179,192,195,197,201,202,206,209])expect(canonicalLines[line-1]).toMatch(/not transcribed/);
   });
   it.each(keys)('%s · todos los localizadores existen en su sección o en el preámbulo compartido',key=>{
     const start=canonicalLines.indexOf('## '+key);
@@ -351,8 +351,8 @@ describe('IMP-12 2D · referencia visible e impresión',()=>{
     expect(uk).toHaveTextContent('RCUK 2025 Ethics');expect(uk).toHaveTextContent('asistolia persistente desde la confirmación');
     expect(uk).toHaveTextContent('sin causa reversible ni factor clínico favorable a continuar');
     expect(uk).toHaveTextContent('empieza desde la confirmación');
-    expect(canonicalLines[199]).toMatch(/ERC clinical condition.*?20 minutes/);
-    expect(canonicalLines[200]).toMatch(/RCUK clinical condition.*?since confirmation.*?at least 45 minutes/);
+    expect(canonicalLines[233]).toMatch(/ERC clinical condition.*?20 minutes/);
+    expect(canonicalLines[234]).toMatch(/RCUK clinical condition.*?since confirmation.*?at least 45 minutes/);
     for(const id of ['arrest-tor-rules-europe-option','arrest-tor-rules-uk-option']){
       const node=ref.querySelector('[data-option-ref="'+id+'"]')!;
       expect(node).toBeVisible();expect(node).toHaveTextContent('validadas localmente');
@@ -364,18 +364,18 @@ describe('IMP-12 2D · referencia visible e impresión',()=>{
   });
   it('parada · localizadores mostrados apuntan a los pasajes actuales, no a la base antigua',async()=>{
     const expected:Record<string,[string,string]>={
-      'arrest-cor3':['127,131,138,145,165','Ventilation before an advanced airway'],
-      'arrest-rosc-cor3':['183,185,187','Post-ROSC coronary pathway'],
-      'arrest-cold-fluid-warning':['186','Post-ROSC temperature, Europe'],
-      'arrest-seizure-prophylaxis-warning':['187–188','Post-ROSC EEG and seizures'],
-      'arrest-tor-team-warning':['202','TOR decision and common limits'],
-      'arrest-etco2-warning':['202–206','TOR decision and common limits'],
-      'arrest-pending-grades':['115,145,158,163','Scope, sources and evidence limits'],
-      'arrest-pending-pregnancy':['167–168,172','Pregnancy branch'],
-      'arrest-pending-targets':['115,137,207','Scope, sources and evidence limits'],
-      'arrest-pending-bls-uk':['126','BLS compression and ventilation, United Kingdom'],
-      'arrest-pending-naloxone-uk':['161','Opioid-associated established arrest'],
-      'arrest-pending-oxygen-europe':['175,207','Post-ROSC oxygenation, Europe'],
+      'arrest-cor3':['161,165,172,179,199','Ventilation before an advanced airway'],
+      'arrest-rosc-cor3':['217,219,221','Post-ROSC coronary pathway'],
+      'arrest-cold-fluid-warning':['220','Post-ROSC temperature, Europe'],
+      'arrest-seizure-prophylaxis-warning':['221–222','Post-ROSC EEG and seizures'],
+      'arrest-tor-team-warning':['236','TOR decision and common limits'],
+      'arrest-etco2-warning':['236–240','TOR decision and common limits'],
+      'arrest-pending-grades':['149,179,192,197','Scope, sources and evidence limits'],
+      'arrest-pending-pregnancy':['201–202,206','Pregnancy branch'],
+      'arrest-pending-targets':['149,171,241','Scope, sources and evidence limits'],
+      'arrest-pending-bls-uk':['160','BLS compression and ventilation, United Kingdom'],
+      'arrest-pending-naloxone-uk':['195','Opioid-associated established arrest'],
+      'arrest-pending-oxygen-europe':['209,241','Post-ROSC oxygenation, Europe'],
     };
     await changeLanguage('es');render(mount('adult-cardiac-arrest'));
     const ref=screen.getByTestId('reference-plan-document');

@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 56,
+  "reachable_by_fast": 68,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -133,10 +133,18 @@
     "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "qsofa",
+     "sofa"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "sofa",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -598,10 +606,14 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [
     "dopamine"
@@ -738,12 +750,26 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "cha2ds2-va",
+     "cha2ds2-vasc",
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "dexmedetomidine",
+    "dopamine",
+    "epinephrine",
+    "fentanyl",
+    "midazolam",
+    "propofol",
+    "remifentanil"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1271,10 +1297,17 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1335,11 +1368,21 @@
     "tx-pulmonary-embolism-dvt-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "child-pugh",
+     "heart"
+    ],
+    "formulas": [
+     "cockcroft-gault"
+    ]
    },
-   "reachable_by_fast": [],
-   "reachable_by_tests": [],
+   "reachable_by_fast": [
+    "heart",
+    "cockcroft-gault"
+   ],
+   "reachable_by_tests": [
+    "cockcroft-gault"
+   ],
    "drugs_named": [],
    "discharge_template_in_repo": false,
    "protocol_gap": false
@@ -1477,10 +1520,17 @@
     "tx-cap-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1574,10 +1624,14 @@
     "tx-severe-accidental-hypothermia-and-heat-stroke-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1700,12 +1754,25 @@
     "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "bishop",
+     "cisne",
+     "heart",
+     "mascc",
+     "qsofa",
+     "sirs"
+    ],
+    "formulas": [
+     "mgkg-dose"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "angiotensin-ii"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1851,12 +1918,25 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart",
+     "nihss"
+    ],
+    "formulas": [
+     "map",
+     "svr"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "nihss",
+    "map",
+    "svr"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1939,9 +2019,13 @@
     "scales": [
      "lund-browder"
     ],
-    "formulas": []
+    "formulas": [
+     "cardiac-index"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "cardiac-index"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -2040,10 +2124,14 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -3159,12 +3247,19 @@
     "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart",
+     "mcmahon-rhabdo"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "propofol"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -3530,13 +3625,16 @@
     "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": [
      "anion-gap",
      "do2"
     ]
    },
    "reachable_by_fast": [
+    "heart",
     "anion-gap",
     "do2"
    ],
@@ -3550,6 +3648,7 @@
     "fentanyl",
     "ketamine",
     "midazolam",
+    "morphine",
     "norepinephrine",
     "propofol",
     "vasopressin"
@@ -3715,12 +3814,16 @@
      "heart"
     ],
     "formulas": [
-     "map"
+     "cardiac-index",
+     "map",
+     "svr"
     ]
    },
    "reachable_by_fast": [
     "heart",
-    "map"
+    "cardiac-index",
+    "map",
+    "svr"
    ],
    "reachable_by_tests": [],
    "drugs_named": [

@@ -54,7 +54,7 @@ class NextTenSafetyTests(unittest.TestCase):
     def test_aki_draft_is_not_presented_as_final_and_creatinine_is_not_sole_dialysis_gate(self):
         s=body('aki-nephrology')
         self.assertIn('public-review draft',s)
-        self.assertIn('published KDIGO2012 baseline',s)
+        self.assertIn('published KDIGO 2012 baseline',s)
         self.assertIn('without a creatinine-only threshold',s)
         self.assertIn('do not use low-dose dopamine',s)
     def test_dermatology_and_device_require_syndrome_and_device_specific_rescue(self):
