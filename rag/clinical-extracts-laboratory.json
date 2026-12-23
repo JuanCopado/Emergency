@@ -32,7 +32,7 @@
       "path": "clinical/modules/cardiovascular.md",
       "source_class": "project_clinical_synthesis",
       "version": "git:630c08219ed74953b650e0bd023214f01ca8d5cc",
-      "sha256": "8df3075a489c5f10e1b3c0b7b8fc3ce9f0cd1fe06647346a22a1cc708f7bb015",
+      "sha256": "2f55b643363a5b471e7ce08a8a1dc1f2358ab18cbcff184c7989a2243c1d1ae7",
       "copy_state": "current",
       "valid_through": "2026-12-04",
       "spans": [
@@ -63,13 +63,13 @@
       "path": "clinical/modules/renal-metabolic.md",
       "source_class": "project_clinical_synthesis",
       "version": "git:630c08219ed74953b650e0bd023214f01ca8d5cc",
-      "sha256": "633093f401a05c0c7401a3c048fe5d98c6d666074d87b0ed212475cb26b953ee",
+      "sha256": "78a5f62abb8a71104cf568e62ff1af6f5d60ab189673b5db31fb1d066cb68ab5",
       "copy_state": "current",
       "valid_through": "2026-12-04",
       "spans": [
         {
-          "start": 366,
-          "end": 366,
+          "start": 476,
+          "end": 476,
           "sha256": "42d8bbe675b17f688adbe162059dc204608dd8ce90d1cdc2151e73fcb2f5c066",
           "topic": "adrenal-recognition",
           "claim_key": "potassium-absence",
