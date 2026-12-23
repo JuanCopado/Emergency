@@ -1,4 +1,4 @@
-# Carga máxima de vancomicina en meningitis, necrosis pancreática infectada y sepsis · 23/12/2026
+# Carga máxima de vancomicina en meningitis del adulto, necrosis pancreática infectada y sepsis · 23/12/2026
 
 ID: VANCOMYCIN-LOADING-CAP-20261223 v1 · Decisiones VAN-01 a VAN-03. Ninguna dosis cambia; no se modifican los perfiles ni la app.
 Petición del propietario, 23/12/2026: «Si» a «¿Preparo la evidencia para decidir si meningitis y pancreatitis pasan de 2 g a 3 g de carga máxima de vancomicina?». Respuesta literal a VAN-01, VAN-02 y VAN-03, 23/12/2026: «SÍ a VAN-01 a VAN-03». No activa nada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
@@ -7,7 +7,7 @@ Petición del propietario, 23/12/2026: «Si» a «¿Preparo la evidencia para de
 
 | ID | Dónde | Decisión | Origen del límite |
 | --- | --- | --- | --- |
-| VAN-01 | Meningitis: perfil v1 y primera dosis de la app (`app/src/treatment-plans/sncB.ts`) | Mantener 2 g de carga máxima | Perfil: ya figuraba en la entrega de Gemini del 30/11/2026. App: límite conservador del propietario, registrado el 16/12/2026 (P2, [acta](IMP12_SNCB_RESIDUAL_20261216.md)) |
+| VAN-01 | Meningitis del adulto: perfil v1 y primera dosis de la app (`app/src/treatment-plans/sncB.ts`) | Mantener 2 g de carga máxima | Perfil: ya figuraba en la entrega de Gemini del 30/11/2026. App: límite conservador del propietario, registrado el 16/12/2026 (P2, [acta](IMP12_SNCB_RESIDUAL_20261216.md)) |
 | VAN-02 | Necrosis pancreática infectada: perfil v8, NEC-11 | Mantener 2 g de carga máxima | Aceptado el 22/12/2026 ([acta](PANCREATITIS_PROFILE_V8_20261222.md)), entonces como inferencia de ficha |
 | VAN-03 | Sepsis: perfil v5, SEP-VAN-02 | Mantener 3 g de carga máxima solo con alto riesgo de SARM, como hasta ahora, y completar su acta | Aceptado el 23/12/2026 ([acta](SEPSIS_PROFILE_V5_20261223.md)) con evidencia incompleta |
 
@@ -50,12 +50,13 @@ Petición del propietario, 23/12/2026: «Si» a «¿Preparo la evidencia para de
 - Meningitis por SARM: la guía de 2020 la incluye en su alcance (máximo 3 g, sin datos de eficacia) y el perfil de meningitis no nombra el SARM. No se dijo en la pregunta al propietario.
 - Meningitis asociada a la asistencia, a neurocirugía o a derivación: el perfil solo indica cambiar a vancomicina con cefepime o meropenem, sin pauta propia. No se dijo en la pregunta al propietario.
 - Un paciente con necrosis infectada, shock séptico y alto riesgo de SARM cumple los dos perfiles: 2 g por uno y 3 g por el otro.
-- La OMS (2026, tabla 11) limita la vancomicina en meningitis a 4 g/día, o 3 g/día si no se pueden medir niveles. El perfil v1 no recoge un máximo diario. Falta decidir si la carga cuenta en ese total.
+- La OMS (2026, tabla 11) limita la vancomicina en meningitis del adulto a 4 g/día, o 3 g/día si no se pueden medir niveles. El perfil v1 no recoge un máximo diario. Falta decidir si la carga cuenta en ese total.
 - La matriz de discrepancias del perfil de sepsis v5 no cita NICE NG250 ni Payne 2024: el perfil no se ha tocado.
 
 ## Alcance de la respuesta
 
 - Cubre VAN-01 a VAN-03. No autoriza la activación, la liberación clínica ni la fusión de la PR.
+- VAN-01 se aplica solo al adulto, como el perfil y la app. Precisado a petición del propietario, 23/12/2026: «Precisar «del adulto» en la próxima PR» e «Incluirlo en la PR 340». La vancomicina pediátrica tiene sus propios límites ([acta](PEDIATRIC_ANTIBIOTIC_GUARDS_20261223.md)).
 - En la pregunta se presentaron ASHP/IDSA 2020, NICE NG250, OMS 2026, IDSA 2011, SIS 2017, WSES 2017 y 2021, Payne 2024, la cohorte de 2026, Ricard 2007 y Shokouhi 2014. El resto se consultó y se añade aquí.
 
 ## Límites
