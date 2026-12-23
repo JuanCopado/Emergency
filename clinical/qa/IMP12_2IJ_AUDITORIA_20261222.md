@@ -58,6 +58,6 @@ No se insertan aquí: quien las leyó no debe ser su único control.
 
 ## Pendiente
 
-- Aplicar D1–D7, aceptadas por el propietario el 22/12/2026 (#209, comentario 7970272436), sobre las 10 discrepancias con texto previo (2I-H002, H003, V002–V009). Faltan los PDF de ocho fichas técnicas y dos lecturas en imagen.
+- Aplicar D1–D7, aceptadas por el propietario el 22/12/2026 (#209, comentario 7970272436), sobre las 10 discrepancias con texto previo (2I-H002, H003, V002–V009). Aplicadas aparte: [nota de D1–D7](IMP12_2I_D1D7_20261222.md).
 
 CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
