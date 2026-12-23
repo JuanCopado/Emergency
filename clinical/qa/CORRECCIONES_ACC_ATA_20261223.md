@@ -11,6 +11,7 @@ CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
 | VAL-01 | Cerrar sin cambios en el canon diez guías con correcciones publicadas | Ninguno en el texto. No renueva módulos |
 | VAL-02 | Sustituir en 2M-AR14 la selección de andexanet de la ACC por la corregida y ajustar la nota 2M-AR15 | `anticoagulation-reversal` |
 | VAL-03 | Sustituir en 2S-TS14 la tabla 6 de la ATA por la corregida | `thyroid-storm` |
+| VAL-04 | Precisar en 2M-AR15 qué ocurre cuando faltan la dosis y la hora (23/12/2026, 15:35, Bogotá). Hallazgo menor AUD-07 del auditor independiente en la copia de control | `anticoagulation-reversal` |
 
 VAL-01 comprende: Surviving Sepsis 2026, ESC insuficiencia cardiaca 2026, ESC/EACTS valvulopatías 2025, AHA/ACC embolia pulmonar 2026, ESC hipertensión 2024, ACC/AHA síndrome coronario agudo 2025, ESC endocarditis 2023, AHA/ASA hemorragia subaracnoidea 2023, ESGE hemorragia digestiva baja 2021 y AHA/ACC dolor torácico 2021.
 
@@ -19,7 +20,7 @@ VAL-01 comprende: Surviving Sepsis 2026, ESC insuficiencia cardiaca 2026, ESC/EA
 | Línea | Antes | Ahora |
 |---|---|---|
 | 2M-AR14 | Notas de la figura 3 de agosto de 2020: pauta baja o alta solo por la dosis del anticoagulante | Notas corregidas en 2021: por la dosis y la hora de la última toma. Última toma hace ≥8 h: pauta baja (400 mg i.v. en bolo y 4 mg/min hasta 120 minutos, 480 mg). Las cantidades de cada pauta no cambian |
-| 2M-AR15 | La selección de la ACC no sustituye a la de la EMA | Igual, y precisa que coinciden cuando se conocen dosis y hora, y difieren si falta alguna |
+| 2M-AR15 | La selección de la ACC no sustituye a la de la EMA | Igual, y precisa que coinciden cuando se conocen dosis y hora. Si falta una, la ACC imprime regla y la ficha EMA no da una universal; si faltan las dos, ninguna la da |
 | 2S-TS14 | Tabla 6 antigua, conservada como discrepancia no ejecutable | Tabla 6 corregida en 2025: precipitante negativo 0 y positivo 10; tormenta ≥45; inminente 25–44; insuficiencia cardiaca grave 15; frecuencia cardiaca desde 90; temperaturas sin solapamiento |
 
 **No cambian:** las líneas de selección EMA, la tarjeta de reversión de la app, 2M-AR16 (betrixabán y edoxabán; el aviso no la menciona) ni las dosis de tratamiento de la tormenta tiroidea. La app no tiene calculadora de la escala de Burch-Wartofsky.
