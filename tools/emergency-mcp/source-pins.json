@@ -8,8 +8,8 @@
       "bytes_lf": 5226
     },
     "clinical/modules/cardiovascular.md": {
-      "sha256_lf": "08530d297caa64ad4bb1b554046e3b10c9c348bb7a133325f883cd7aae977e2f",
-      "bytes_lf": 544309
+      "sha256_lf": "bc50e9481c4e06698f767a5c5e6201be97b62c4b2a92ff5e38f2f7e1b81408c0",
+      "bytes_lf": 544554
     },
     "clinical/modules/clinical-images.md": {
       "sha256_lf": "ec1e12141ee3cdc864f1c2e1071a1877dd859634ac1157bf882448db1167780a",
@@ -52,8 +52,8 @@
       "bytes_lf": 148115
     },
     "clinical/modules/trauma-surgical.md": {
-      "sha256_lf": "9085ed05dbcc5f78b97f75299907501c48101946698981f09d8b87c7c54c33a5",
-      "bytes_lf": 265791
+      "sha256_lf": "3d3f3ece9254a432ae0dd829e314cb5af96a7360a1f7f0510d70cf711e534ea5",
+      "bytes_lf": 266084
     },
     "clinical/pharmacology/corticosteroids.json": {
       "sha256_lf": "48a87025fcf2484dd5c8b4d2d4a701ab107b2042671e4a031770faa6c2ffe499",
