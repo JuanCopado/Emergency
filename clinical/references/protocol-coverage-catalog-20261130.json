@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 63,
+  "reachable_by_fast": 66,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -742,12 +742,26 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "cha2ds2-va",
+     "cha2ds2-vasc",
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "dexmedetomidine",
+    "dopamine",
+    "epinephrine",
+    "fentanyl",
+    "midazolam",
+    "propofol",
+    "remifentanil"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1275,10 +1289,17 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1889,12 +1910,25 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart",
+     "nihss"
+    ],
+    "formulas": [
+     "map",
+     "svr"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "nihss",
+    "map",
+    "svr"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -3766,12 +3800,16 @@
      "heart"
     ],
     "formulas": [
-     "map"
+     "cardiac-index",
+     "map",
+     "svr"
     ]
    },
    "reachable_by_fast": [
     "heart",
-    "map"
+    "cardiac-index",
+    "map",
+    "svr"
    ],
    "reachable_by_tests": [],
    "drugs_named": [
