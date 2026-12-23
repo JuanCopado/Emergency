@@ -26,7 +26,31 @@
       "record": "clinical/qa/SEPSIS_PROFILE_V5_20261223.md",
       "owner_request_literal": "«Si» a «¿Preparo la corrección del tiempo de vancomicina en el perfil de sepsis?»",
       "owner_question_literal": "¿Aceptas SEP-VAN-01 (tiempo de perfusión) y SEP-VAN-02 (carga máxima de 3 g)?",
-      "owner_response_literal": "Si"
+      "owner_response_literal": "Si",
+      "superseded_by_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v6_claude.json"
+    },
+    {
+      "profile_id": "tx-sepsis-septic-shock-adult",
+      "tier": "P1-lote2",
+      "dir": "profile-candidates-p1-batch2",
+      "file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v6_claude.json",
+      "version": "v6",
+      "sha256": "3e1567e690df1f261ab2bb402c143b849d7b72d1651a45347497aa8dbbff3ec8",
+      "bytes": 37908,
+      "base_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v4.json",
+      "base_sha256": "9effde7dc0454c524c9ac385f7f2881fd4c3f42a5388062f4d64eb3cfc22bd14",
+      "supersedes_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v5_claude.json",
+      "supersedes_sha256": "41c45dfaf31d886f6be1a67dea26ef6f94bec7715ab6250eb5c14de5d8408453",
+      "recorded_on": "2026-12-23",
+      "decisions_applied": [
+        "NSV-01: en necrosis infectada con sepsis o shock y alergia grave a betalactámicos, carga máxima de 3 g en 300 min con alto riesgo de SARM y de 2 g en 200 min por otro motivo («SÍ a NSV-01 y NSV-02», 23/12/2026)",
+        "NSV-02: una sola carga; no sumar las de los dos perfiles, ni repetirla o completarla si ya se administró («SÍ a NSV-01 y NSV-02», 23/12/2026)"
+      ],
+      "owner_clinical_acceptance": "NSV-01_AND_NSV-02_ACCEPTED_2026-12-23; SEP-VAN-01_AND_SEP-VAN-02_ACCEPTED_2026-12-23",
+      "record": "clinical/qa/NECROSIS_SEPSIS_VANCOMYCIN_20261223.md",
+      "owner_request_literal": "Preparar la evidencia de necrosis infectada y sepsis",
+      "owner_question_literal": "¿Aceptas NSV-01 y NSV-02, SÍ o NO a cada una?",
+      "owner_response_literal": "SÍ a NSV-01 y NSV-02"
     }
   ]
 }
