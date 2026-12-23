@@ -97,11 +97,15 @@ def _intermittent_vancomycin(_weight, context):
     return age_days, "age >90 days"
 
 
-def _age_band(minimum_months, maximum_months_exclusive, label):
-    """Calendar-month age band; the source of each limit is noted where the band is defined."""
+def _age_band(minimum_months, maximum_months_exclusive, label, *, strict_minimum=False):
+    """Calendar-month age band; the source of each limit is noted where the band is defined.
+
+    strict_minimum is for sources that say "over N months": the day that age is reached is excluded.
+    """
     def guard(_weight, context):
         birth, assessed = _dates(context)
-        too_young = assessed < _add_calendar_months(birth, minimum_months)
+        youngest = _add_calendar_months(birth, minimum_months)
+        too_young = assessed < youngest or (strict_minimum and assessed == youngest)
         too_old = maximum_months_exclusive is not None and assessed >= _add_calendar_months(birth, maximum_months_exclusive)
         if too_young or too_old:
             raise RegimenGuardError("OUTSIDE_VERIFIED_AGE_SCOPE", f"The stored regimen requires {label}; no other band is calculated.")
@@ -157,11 +161,11 @@ GUARDS = {
 }
 
 
-def validate_regimen(entry_id, weight_kg, context):
+def validate_regimen(entry_id, weight_kg, context, guards=GUARDS):
     """Validate before dose arithmetic; the caller has already checked the weight."""
     if not isinstance(context, dict):
         raise RegimenGuardError("CONTEXT_REQUIRED", "An explicit clinical context JSON object is required for this regimen.")
-    age_days, eligibility = GUARDS[entry_id](weight_kg, context)
+    age_days, eligibility = guards[entry_id](weight_kg, context)
     return {
         "age_days": age_days,
         "eligibility": eligibility,
