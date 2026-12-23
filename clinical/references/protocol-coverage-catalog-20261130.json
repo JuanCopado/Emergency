@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 63,
+  "reachable_by_fast": 64,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -1356,11 +1356,21 @@
     "tx-pulmonary-embolism-dvt-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "child-pugh",
+     "heart"
+    ],
+    "formulas": [
+     "cockcroft-gault"
+    ]
    },
-   "reachable_by_fast": [],
-   "reachable_by_tests": [],
+   "reachable_by_fast": [
+    "heart",
+    "cockcroft-gault"
+   ],
+   "reachable_by_tests": [
+    "cockcroft-gault"
+   ],
    "drugs_named": [],
    "discharge_template_in_repo": false,
    "protocol_gap": false
