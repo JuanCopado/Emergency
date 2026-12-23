@@ -579,6 +579,13 @@ def _attach_numeric_provenance(plan,flow,numeric_provenance):
         plan['sections']['medications'] += ' Numeric representations: '+'; '.join(k+' = '+v['whole']+('.'+v['fraction'] if v['fraction'] else '')+' '+v['unit']+' (original '+v['origin'].get('raw','decimal control')+')' for k,v in numeric_provenance.items())
 
 
+def _seal_medication_text(proposal,plan):
+    """Digest of the complete text: validation compares it with the one that carries the numeric representations."""
+    from therapeutic_plan_workflow import _digest
+    if proposal:
+        proposal["medication_text_digest"]=_digest(plan["sections"]["medications"])
+
+
 def generate(payload):
     from therapeutic_plan_workflow import suggest, _sign, _metadata, _digest
     from clinical_note_support import validate_for_analysis
@@ -723,9 +730,7 @@ def generate(payload):
     if missing and flow["completeness"] == "complete_for_scope":
         flow["completeness"] = "missing_data"
     _attach_numeric_provenance(plan,flow,numeric_provenance)
-    if proposal:
-        # Taken once the text is complete: validation compares it with the text that carries the numeric representations.
-        proposal["medication_text_digest"]=_digest(plan["sections"]["medications"])
+    _seal_medication_text(proposal,plan)
     plan["flow"] = flow
     plan["suggested_content_digest"] = _digest(plan["sections"])
     plan["generation_token"] = _sign("therapy-draft-v1", _metadata(plan))
