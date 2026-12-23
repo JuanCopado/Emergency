@@ -173,6 +173,11 @@
   "{d}/isoprenalina 10 mcg/min",
   "{d} em perfusão a 10 mcg/min, iniciar isoprenalina",
   "isoprenalina; manter {d} a 10 mcg/min",
-  "isoprenalina e manter 10 mcg/min de {d}"
+  "isoprenalina e manter 10 mcg/min de {d}",
+  "isoprenalina; mantener 10 mcg/min por vía central de {d}",
+  "isoprenalina; mantener 10 mcg/min por la bomba de {d}",
+  "isoprenalina y mantener 10 mcg/min por la otra vía de {d}",
+  "{d}, isoprenalina a 10 mcg/min la primera",
+  "isoprenalina; mantener 10 mcg/min por bomba de {d}"
  ]
 }

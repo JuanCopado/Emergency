@@ -788,7 +788,8 @@
     ["60 años - 65, confusión","refused"],
     ["60 años / 65, BAV","refused"],
     ["60 años -> 65","refused"],
-    ["60 años > 65","refused"]
+    ["60 años > 65","refused"],
+    ["60 años → 65","refused"]
   ],
   "dose": [
     ["isoprenalina, TA 80/40, 5 mcg/min",5],
@@ -1178,7 +1179,31 @@
     ["isoprenalina 5 mcg/min, suspender dopamina",5],
     ["isoprenalina, 5 mcg/min, vigilando arritmias",5],
     ["isoprenalina con dosis de 5 mcg/min en perfusión continua",5],
-    ["isoprenalina 5 mcg/min con dopamina",5]
+    ["isoprenalina 5 mcg/min con dopamina",5],
+    ["isoprenalina; mantener 10 mcg/min por vía central de nitroglicerina","refused"],
+    ["isoprenalina; mantener 10 mcg/min por la bomba de clonidina","refused"],
+    ["isoprenalina y mantener 10 mcg/min por la otra vía de dopamina","refused"],
+    ["isoprenalina; mantener 10 mcg/min para PAM 65 de GTN","refused"],
+    ["isoprenalina; bajar 10 mcg/min para la dopamina","refused"],
+    ["isoprenalina dosis máxima 10 mcg/min","refused"],
+    ["isoprenalina, máxima de 10 mcg/min","refused"],
+    ["isoprenalina titulando 1 mcg/min cada 5 min","refused"],
+    ["lleva primera perfusión a 10 mcg/min; isoprenalina preparada","refused"],
+    ["nueva perfusión a 10 mcg/min; isoprenalina si bradicardia","refused"],
+    ["lleva una perfusión, a 10 mcg/min. Isoprenalina si bradicardia","refused"],
+    ["N/A en bomba, ritmo 10 mcg/min; isoprenalina","refused"],
+    ["N-A en bomba, ritmo 10 mcg/min; isoprenalina","refused"],
+    ["nitroglicerina, isoprenalina a 10 mcg/min la primera","refused"],
+    ["isoprenalina 5 mcg/min por fallo de nitroglicerina",5],
+    ["isoprenalina 5 mcg/min por bradicardia tras dopamina",5],
+    ["isoprenalina 5 mcg/min por la bomba libre, sin dopamina",5],
+    ["isoprenalina, 5 mcg/min por bloqueo de rama trifascicular",5],
+    ["isoprenalina, 5 mcg/min por vía central",5],
+    ["isoprenalina, 5 mcg/min hasta marcapasos definitivo",5],
+    ["BAV de tercer grado, isoprenalina 5 mcg/min",5],
+    ["isoprenalina por BAV de segundo grado 5 mcg/min",5],
+    ["isoprenalina con vigilancia de arritmias, 5 mcg/min",5],
+    ["isoprenalina en box vital, 5 mcg/min",5]
   ],
   "contracts": {
     "history_age": "History requires an explicit demographic label in the same clause; a bare age after another measurement may remain absent.",

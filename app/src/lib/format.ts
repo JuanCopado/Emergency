@@ -117,19 +117,24 @@ export function hasSecondRate(text: string, match: RegExpMatchArray): boolean {
 }
 
 const LAST = new RegExp(`^\\s*[,;.]\\s*(?:${RATE_DRUG})\\s*(?:[,;.]|$)`, 'u');
+const ROUTE = /^(?:bomba|via|central|periferica|cvc|vvp|linea|luz|perfusion|infusion|pump|line)$/;
 const PARTS = /[;,\n]|\.\s/;
 /** The part of the text next to the rate: the last one between commas or stops that has a word. */
-const lastWords = (text: string) => text.replace(/(?<![a-z0-9])(?:n\.\s?a(?![a-z])\.?|t[34](?![a-z0-9]);?)/g, 'noradrenalina ').split(PARTS).filter(part => /[a-z]{2}/.test(part)).at(-1) ?? '';
+const lastWords = (text: string) => text.replace(/(?<![a-z0-9])(?:n[./-]\s?a(?![a-z])\.?|t[34](?![a-z0-9]);?)/g, 'noradrenalina ').split(PARTS).filter(part => /[a-z]{2}/.test(part)).at(-1) ?? '';
 const matchesAt = (pattern: RegExp, text: string, at: number) => { pattern.lastIndex = at; return pattern.test(text); };
 /** «10 mcg/min iv de nitroglicerina», «isoprenalina con 10 mcg/min dopamina»: the name after the rate is of another drug. */
 function namedAfter(text: string, linked: boolean): boolean {
   const rest = text.split(PARTS)[0]!;
-  let owner = linked;
+  let owner = linked, soft = false, last = '';
   for (const word of rest.matchAll(/[a-z\u0370-\ud7a3]+/g)) {
-    if (matchesAt(STOP_AT, rest, word.index) || !linked && /^(?:con|com|with)$/.test(word[0])) return false;
+    const reason = /^(?:por|by|para|for|hasta|until)$/.test(word[0]);
+    if (matchesAt(STOP_AT, rest, word.index) || !linked && (reason || /^(?:con|com|with)$/.test(word[0]))) return false;
+    if (/^(?:(?:primer|segund|ultim)[ao]?|first|second)$/.test(word[0])) return true;
     if (matchesAt(DRUG_AT, rest, word.index)) return true;
-    if (matchesAt(OTHER_AT, rest, word.index)) return owner;
-    owner ||= /^(?:de|del|of|do|di)$/.test(word[0]);
+    if (!/^(?:otra|otro|other)$/.test(word[0]) && matchesAt(OTHER_AT, rest, word.index)) return owner;
+    // «por bloqueo de rama» is a reason; «por la bomba de clonidina» is another drug.
+    owner = !reason && (owner || /^(?:de|del|of|do|di)$/.test(word[0]) && (!soft || ROUTE.test(last)));
+    soft ||= reason; last = word[0];
   }
   return false;
 }
