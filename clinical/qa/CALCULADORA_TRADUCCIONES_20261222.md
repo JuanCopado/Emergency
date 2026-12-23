@@ -47,6 +47,8 @@ En árabe, la pantalla ponía la cifra detrás de la unidad: «mcg/mL 40», «mg
 
 La auditoría independiente de la PR #323 cambió tres textos ingleses de adrenalina. Sus 39 traducciones (tres textos en 13 idiomas) se rehicieron en esas frases: fecha de consulta de NSW Health (22/12/2026) y retirada posterior del acceso público, en las dos preparaciones; y protección de la luz referida a las ampollas en su embalaje, no a la mezcla. Un solo traductor, sin segunda lectura. La fecha de borrador que ve el usuario sigue siendo 22/12/2026.
 
+Después de la relectura independiente de esas 39 traducciones se añadió una frase al aviso de uso inmediato, en los 14 idiomas: la adrenalina en solución se deteriora con rapidez con el aire o la luz (DailyMed 61b0e2a2). Esa frase no tiene lectura independiente.
+
 ## Límites
 
 - Un solo lector, el mismo que tradujo. Sin segunda lectura ni revisión por hablante nativo.
