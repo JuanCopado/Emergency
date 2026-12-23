@@ -13,6 +13,9 @@ Unresolved Portuguese or institutional operational checks limit only the depende
 - INFARMED safety and availability information: https://www.infarmed.pt/
 - Relevant regional health authority and receiving hospital protocols for referral, transfer, local formulary and antimicrobial resistance. Do not assume mainland pathways or resources are identical in the Azores.
 
+## National rules kept outside the international core
+- Driving after transient loss of consciousness or syncope (`syncope-falls-frailty`): in Portugal, check the current medical-fitness rules for driving licences at the official source. Text and intervals not verified in this integration; do not state a restriction interval from memory.
+
 ## Reconciliation workflow
 1. Identify the relevant DGS Norma or Orientação and inspect its actual text. Record number, title, original date, revision date, scope, source URL and any supersession/revocation notice. Do not treat an old indexed PDF as proof of current status.
 2. Compare it with current specialty guidance and the local service protocol. Explain clinically material differences, evidence dates and applicability; do not silently replace either source or assume a document is legally mandatory from its title alone.

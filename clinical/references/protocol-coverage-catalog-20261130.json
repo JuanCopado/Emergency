@@ -1246,7 +1246,8 @@
    "calculators_named": {
     "scales": [
      "cam",
-     "cam-icu"
+     "cam-icu",
+     "rass"
     ],
     "formulas": []
    },
@@ -3538,6 +3539,7 @@
    ],
    "calculators_named": {
     "scales": [
+     "clinical-frailty",
      "heart"
     ],
     "formulas": []
