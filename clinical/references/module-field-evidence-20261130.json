@@ -5,14 +5,14 @@
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
   "modules": 132,
-  "with_dose_statements": 101,
-  "dose_statements": 1805,
-  "cited": 523,
-  "pending_fields": 1282,
+  "with_dose_statements": 102,
+  "dose_statements": 1825,
+  "cited": 527,
+  "pending_fields": 1298,
   "by_support": {
    "all_cited_in_bullet": 6,
-   "module_primary_source_only": 95,
-   "no_dose_statements": 30,
+   "module_primary_source_only": 96,
+   "no_dose_statements": 29,
    "no_module_text": 1
   }
  },
@@ -2331,11 +2331,11 @@
    "module_id": "delirium",
    "registry_primary_source": "NICE CG103; 4AT developer user guide; ICU Delirium and Cognitive Impairment Study Group monitoring resources; MHRA haloperidol delirium safety reminder; SCCM PADIS focused update; CIMA haloperidol product contraindications",
    "registry_status": "green",
-   "bullets": 25,
-   "dose_statements": 17,
+   "bullets": 46,
+   "dose_statements": 20,
    "cited": 0,
    "pending_evidence_fields": [
-    "**Medication is conditional:** severe distress or immediate danger after ineffective/inappropriate de-escalation may justify a short course of haloperidol under the selected RCM, lowest appropriate dose and cautious reas",
+    "**Medication is conditional:** NICE CG103 (UK): if a person with delirium is distressed or considered a risk to themselves or others, and verbal and non-verbal de-escalation is ineffective or inappropriate, consider shor",
     "**3D-DE01 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; scope | ED patients 65 years or older with possible delirium | ungraded | printed p. 3-4, 14 of 19 / PDF p. 3-4",
     "**3D-DE02 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; risk stratification, Delirium Risk Score | older adults presenting to the ED | Conditional recommendation, FOR;",
     "**3D-DE03 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; risk stratification, Zucchelli | adults over 65 admitted to the ED observation unit | Conditional recommendatio",
@@ -2351,7 +2351,10 @@
     "**3D-DE13 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; head CT | undifferentiated older ED patient with delirium or altered mental status | Conditional recommendation",
     "**3D-DE14 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; head CT, focal findings | older ED patients with delirium | ungraded (algorithm and evidence text) | printed p.",
     "**3D-DE15 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; head CT, yield and harms | older ED patients with delirium or altered mental status | ungraded | printed p. 12-",
-    "**3D-DE16 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; head CT, limited resources | patient with delirium without an obvious cause at a facility without CT | ungraded"
+    "**3D-DE16 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; head CT, limited resources | patient with delirium without an obvious cause at a facility without CT | ungraded",
+    "**3E-DL06 | APA delirium guideline, 2025, pre-copyediting version | US; contributing factors and tests | patients with delirium or at risk | 1C (review of factors); test list ungraded | printed p. 14, 30-32 / PDF p. 14, ",
+    "**3E-DL07 | NICE CG103 (2010, last updated January 2023) | UK; multicomponent non-drug care | people at risk (prevention package); diagnosed delirium (communication and environment) | ungraded | printed p. 7-10, 14 / PDF",
+    "**3E-DL12 | APA delirium guideline, 2025, pre-copyediting version | US; antipsychotic purpose, ordering and repeat doses | patients with delirium | 1C (not to prevent or hasten resolution); implementation text ungraded |"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -2381,11 +2384,22 @@
    "module_id": "psychiatric-emergencies",
    "registry_primary_source": "ACEP severe agitation clinical policy; ACEP adult psychiatric patient clinical policy; NICE NG10 violence and aggression; NICE NG225 self-harm; EMA olanzapine product information; Portugal Lei35/2023 mental health law",
    "registry_status": "green",
-   "bullets": 8,
-   "dose_statements": 1,
-   "cited": 0,
+   "bullets": 50,
+   "dose_statements": 15,
+   "cited": 3,
    "pending_evidence_fields": [
-    "Product-specific warning: simultaneous IM olanzapine and parenteral benzodiazepine is not recommended. If a parenteral benzodiazepine is needed after IM olanzapine, wait at least 1 hour; if the benzodiazepine came first,"
+    "Product-specific warning: simultaneous IM olanzapine and parenteral benzodiazepine is not recommended. If a parenteral benzodiazepine is needed after IM olanzapine, wait at least 1 hour; if the benzodiazepine came first,",
+    "**3F-PS11 | RCEM ABD, May 2025 | UK; oral sedative dose | adults with ABD, example protocol | ungraded | printed p. 12, 24 / PDF p. 12, 24; 3F_F04_RCEM_ABD_2025.pdf:** Offer oral sedatives in line with local protocols. T",
+    "**3F-PS19 | RCEM ABD, May 2025 | UK; alternative agents and doses | adults with ABD when ketamine and droperidol are unavailable | ungraded | printed p. 14-15, 24 / PDF p. 14-15, 24; 3F_F04_RCEM_ABD_2025.pdf:** Could be ",
+    "**3F-PS21 | BAP/NAPICU 2018 | UK; IM monotherapy | adults; mental-health document, not ED-specific | grades as shown | printed p. 32, 34 / PDF p. 33, 35; 3F_F05_BAP_NAPICU_2018.pdf:** IM lorazepam (Ib; A), aripiprazole (",
+    "**3F-PS23 | BAP/NAPICU 2018 | UK; IM olanzapine and IM benzodiazepine | adults; mental-health document, not ED-specific | Ia; A | printed p. 32 / PDF p. 33; 3F_F05_BAP_NAPICU_2018.pdf:** IM olanzapine should only be give",
+    "**3F-PS25 | BAP/NAPICU 2018 | UK; doses in body text, not graded recommendations | adults; mental-health document, not ED-specific | ungraded | printed p. 11-12, 21 / PDF p. 12-13, 22; 3F_F05_BAP_NAPICU_2018.pdf:** IM ha",
+    "**3F-PS27 | RCEM ABD, May 2025 | UK; maintenance sedation | adults, non-critical care without anaesthetic support; agree with admitting speciality and local policy | ungraded | printed p. 15, 24 / PDF p. 15, 24; 3F_F04_R",
+    "**3F-PS28 | RCEM ABD, May 2025 | UK; toxic and withdrawal causes; contraindications | adults with ABD needing maintenance sedation | ungraded | printed p. 15, 24 / PDF p. 15, 24; 3F_F04_RCEM_ABD_2025.pdf:** Suspected sti",
+    "**3F-PS33 | BAP/NAPICU 2018 | UK; monitoring levels | adults; mental-health document, not ED-specific | S (low); IV; D (IM); S (high, critical, non-contact) | printed p. 30-31, 34 / PDF p. 31-32, 35; 3F_F05_BAP_NAPICU_20",
+    "**3F-PS34 | BAP/NAPICU 2018 | UK; flumazenil, body text Box 2 | adults; mental-health document, not ED-specific | ungraded | printed p. 15 / PDF p. 16; 3F_F05_BAP_NAPICU_2018.pdf:** For benzodiazepine-related respiratory",
+    "**3F-PS35 | RCEM ABD, May 2025 | UK; care after sedation | adults with ABD after rapid tranquilisation | ungraded | printed p. 16, 24 / PDF p. 16, 24; 3F_F04_RCEM_ABD_2025.pdf:** Secure IV access and monitor in a high de",
+    "**3F-PS39 | NICE NG10, 2015 | UK; emergency department disposition | adults with a mental health problem | ungraded | printed p. 45-46 / PDF p. 45-46; 3F_F03_NICE_NG10_2015.pdf:** A full mental health assessment should b"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -2393,11 +2407,14 @@
    "module_id": "suicide-risk",
    "registry_primary_source": "NICE Self-harm: assessment, management and preventing recurrence",
    "registry_status": "green",
-   "bullets": 3,
-   "dose_statements": 0,
-   "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "bullets": 25,
+   "dose_statements": 3,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "Arrange timely psychosocial/specialist assessment, collaborative safety planning, lethal-means restriction and named follow-up. NICE NG225 (UK; after self-harm): carry out the psychosocial assessment at the earliest oppo",
+    "**3F-SU20 | VA/DoD suicide risk CPG 2024 | US (Veterans Affairs/Department of Defense); ketamine and esketamine | patients with suicidal ideation and major depressive disorder | Weak for (ketamine, short-term ideation); "
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "alcohol-withdrawal",
