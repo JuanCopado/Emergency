@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 94,
-  "dose_statements": 1642,
-  "cited": 469,
-  "pending_fields": 1173,
+  "dose_statements": 1662,
+  "cited": 482,
+  "pending_fields": 1180,
   "by_support": {
    "all_cited_in_bullet": 6,
    "module_primary_source_only": 88,
@@ -1986,11 +1986,11 @@
    "module_id": "aki-nephrology",
    "registry_primary_source": "KDIGO published AKI2012 + official2026 draft/publication status",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 1,
-   "cited": 0,
+   "bullets": 35,
+   "dose_statements": 14,
+   "cited": 13,
    "pending_evidence_fields": [
-    "**Recognition:** AKI includes any creatinine rise>=0.3mg/dL (26.5micromol/L) within48h, >=1.5times baseline within7days, or urine output<0.5mL/kg/h for6h. Check trends and the actual baseline; oliguria can precede creati"
+    "Determine baseline, perfusion, obstruction, nephrotoxins, urinalysis findings and complications. Use bladder/renal ultrasound when obstruction is plausible; NICE NG148: offer immediate urinary tract ultrasound (performed"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1998,11 +1998,18 @@
    "module_id": "rhabdomyolysis",
    "registry_primary_source": "AAST Critical Care Committee Clinical Consensus Document on Rhabdomyolysis",
    "registry_status": "green",
-   "bullets": 4,
-   "dose_statements": 1,
+   "bullets": 17,
+   "dose_statements": 8,
    "cited": 0,
    "pending_evidence_fields": [
-    "Give goal-directed isotonic crystalloid while tracking urine output, perfusion and congestion; a commonly used adult urine-output target is about 1--3 mL/kg/h (up to roughly 300 mL/h), but stop escalating fluid if oligur"
+    "Give goal-directed isotonic crystalloid while tracking urine output, perfusion and congestion; the AAST 2022 urine-output goal is 1--3 mL/kg/h, and up to 300 mL/h, but stop escalating fluid if oliguria persists with over",
+    "**2Y-RH03 | AAST consensus 2022 | US; clinical and laboratory diagnosis | surgical/trauma critical care scope | ungraded | printed p. 2 / PDF p. 2; 2Y_Y03_AAST_RHABDO_2022.pdf:** Presentation may be asymptomatic or inclu",
+    "**2Y-RH04 | AAST consensus 2022 | US; serial CK | surgical/trauma critical care scope | ungraded | printed p. 2 / PDF p. 2; 2Y_Y03_AAST_RHABDO_2022.pdf:** Follow interval CK until a peak is identified (typically at 24–72",
+    "**2Y-RH05 | AAST consensus 2022 | US; crystalloid and starting rate | surgical/trauma critical care scope | ungraded | printed pp. 2-3 / PDF pp. 2-3; 2Y_Y03_AAST_RHABDO_2022.pdf:** Either lactated Ringer’s solution or sa",
+    "**2Y-RH06 | AAST consensus 2022 | US; urine output goal and failure to respond | surgical/trauma critical care scope | ungraded | printed pp. 2-3 / PDF pp. 2-3; 2Y_Y03_AAST_RHABDO_2022.pdf:** Goal urine output 1 mL/kg/ho",
+    "**2Y-RH08 | AAST consensus 2022 | US; potassium | surgical/trauma critical care scope | ungraded | printed p. 4 / PDF p. 4; 2Y_Y03_AAST_RHABDO_2022.pdf:** Hyperkalemia requires timely correction to reduce arrhythmia risk",
+    "**2Y-RH12 | AAST consensus 2022 | US; complications and compartment syndrome | surgical/trauma critical care scope | ungraded | printed pp. 2, 4-5 / PDF pp. 2, 4-5; 2Y_Y03_AAST_RHABDO_2022.pdf:** Monitor for hyperkalemia",
+    "**2Y-RH13 | AAST consensus 2022 | US; admission risk estimate | surgical/trauma critical care scope | ungraded | printed p. 5 / PDF p. 5; 2Y_Y03_AAST_RHABDO_2022.pdf:** Admission demographic, clinical and laboratory vari"
    ],
    "field_support": "module_primary_source_only"
   },

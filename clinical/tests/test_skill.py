@@ -346,7 +346,7 @@ class ModularCoreTests(unittest.TestCase):
         self.assertIn('do not perform urgent ERCP routinely', pancreatitis)
         self.assertIn('transplant-capable liver center at first recognition', liver)
         self.assertIn('only when a reliable validated assessment', withdrawal)
-        self.assertIn('Do not use bicarbonate, mannitol or loop diuretics routinely', rhabdo)
+        self.assertIn('Do not use bicarbonate, mannitol or loop diuretics to prevent rhabdomyolysis-associated AKI', rhabdo)
         self.assertIn('Do not use a risk scale', suicide)
 
     def test_every_manifest_module_resolves(self):
