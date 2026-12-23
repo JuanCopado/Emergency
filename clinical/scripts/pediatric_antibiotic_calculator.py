@@ -10,6 +10,7 @@ from pathlib import Path
 from pediatric_numbers import positive, finite_result
 from pediatric_dose_units import total_dose_unit
 from ceftriaxone_sepsis_safety import TARGET_ENTRY_ID, CeftriaxoneSafetyError, validate_context
+from pediatric_antibiotic_guards import GUARDS, validate_regimen
 
 ROOT = Path(__file__).parents[1]
 DEFAULT_REGISTRY = ROOT / "qa" / "pediatric-antibiotics.json"
@@ -34,6 +35,7 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, context=None):
     if item.get("dose_automation") is False or item.get("status") in {"agent_verified_dose_external", "source_verified_selection_dose_external"}:
         raise ValueError(f"{entry_id}: agent is verified but pediatric dose remains delegated to an external dose source")
     guarded_context = validate_context(item, weight, context) if entry_id == TARGET_ENTRY_ID else None
+    eligibility = validate_regimen(entry_id, weight, context) if entry_id in GUARDS else {}
     result = {
         "id": entry_id,
         "syndrome": item.get("syndrome"),
@@ -41,6 +43,7 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, context=None):
         "weight_kg": weight,
         "route": item.get("route"),
         "frequency": item.get("frequency"),
+        **eligibility,
     }
     if guarded_context is not None:
         result.update(guarded_context)

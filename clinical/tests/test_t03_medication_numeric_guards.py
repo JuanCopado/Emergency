@@ -12,6 +12,17 @@ from pediatric_antibiotic_calculator import calculate as antibiotic, load_regist
 from infusion_calculator import infusion_ml_h, fixed_dose_ml_h, weight_per_hour_ml_h
 from clinical_calculator import calculate as central
 
+CHILD = {'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'}
+GUARDED_CONTEXTS = {
+    'pyelonephritis-ceftriaxone': CHILD, 'meningitis-vancomycin-pneumococcal-risk': CHILD,
+    'febrile-neutropenia-vancomycin-severe-allergy': CHILD,
+    'meningitis-ceftriaxone-ge2mo': CHILD, 'meningitis-cefotaxime-ge2mo': CHILD, 'meningitis-dexamethasone-ge2mo': CHILD,
+    'cap-severe-coamoxiclav-iv-ge3mo': CHILD, 'cap-severe-clarithromycin-iv-1mto11y': CHILD,
+    'cap-severe-coamoxiclav-iv-1to2mo': {'birth_date': '2026-09-15', 'assessment_date': '2026-11-15'},
+    'sepsis-newborn-community-ceftriaxone': {
+        'birth_date': '2026-11-05', 'assessment_date': '2026-11-15', 'postmenstrual_age_days': 290,
+        'calcium_iv_mode': 'none', 'neonatal_bilirubin_risk': False},
+}
 BAD = [float('nan'), float('inf'), float('-inf'), True, False, '2', None, {}, [], -1, 10**400]
 
 
@@ -34,7 +45,7 @@ class PediatricTotalDoseUnits(unittest.TestCase):
             if 'dose_per_kg' not in row and 'dose_per_kg_min' not in row:
                 continue
             with self.subTest(regimen=rid):
-                result = antibiotic(rid, 20)
+                result = antibiotic(rid, 20, context=GUARDED_CONTEXTS.get(rid))
                 expected = 'mg piperacillin component' if row['dose_unit'] == 'mg/kg piperacillin component' else 'mg'
                 self.assertEqual(result['dose_unit'], expected)
                 self.assertEqual(result['dose_per_kg_unit'], row['dose_unit'])
