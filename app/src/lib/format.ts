@@ -131,7 +131,11 @@ function namedAfter(text: string, linked: boolean): boolean {
     if (matchesAt(STOP_AT, rest, word.index) || !linked && (reason || /^(?:con|com|with)$/.test(word[0]))) return false;
     if (/^(?:(?:primer|segund|ultim)[ao]?|first|second)$/.test(word[0])) return true;
     if (matchesAt(DRUG_AT, rest, word.index)) return true;
-    if (!/^(?:otra|otro|other)$/.test(word[0]) && matchesAt(OTHER_AT, rest, word.index)) return owner;
+    if (!/^(?:otra|otro|other)$/.test(word[0]) && matchesAt(OTHER_AT, rest, word.index)) {
+      if (owner || !linked) return owner;
+      soft = true; last = word[0];
+      continue;
+    }
     // «por bloqueo de rama» is a reason; «por la bomba de clonidina» is another drug.
     owner = !reason && (owner || /^(?:de|del|of|do|di)$/.test(word[0]) && (!soft || ROUTE.test(last)));
     soft ||= reason; last = word[0];
