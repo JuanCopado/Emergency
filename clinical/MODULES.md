@@ -411,7 +411,7 @@ El estado green/yellow corresponde al registro de evidencia, no a una declaraci√
 | `ophthalmology-image` | `modules/image-modalities.md` | green |
 | `other-clinical-image` | `modules/image-modalities.md` | green |
 | `acute-ischemic-stroke` | `modules/neurologic.md` | green |
-| `spontaneous-intracerebral-hemorrhage` | `modules/neurologic.md` | green |
+| `spontaneous-intracerebral-hemorrhage` | `modules/neurologic.md` | yellow |
 | `acute-coronary-syndrome` | `modules/cardiovascular.md` | green |
 | `pulmonary-embolism` | `modules/cardiovascular.md` | green |
 | `sepsis-shock` | `modules/infection-respiratory.md` | green |

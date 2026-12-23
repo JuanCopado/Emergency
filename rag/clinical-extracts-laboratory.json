@@ -21,7 +21,7 @@
   "date_policy": "Consumer snapshot revalidation, not clinical evidence currency, review date or legal expiry. Fixture states/dates are simulated.",
   "external_source_content_admitted": [],
   "bibliographic_links_not_content_permissions": [
-    "src-66a6ae9d",
+    "src-00e9c71a",
     "src-3538c398"
   ],
   "historical_binding_not_promoted": "src-internal-image-safety-workflow:historical_component_pending_reconciliation",
@@ -32,7 +32,7 @@
       "path": "clinical/modules/cardiovascular.md",
       "source_class": "project_clinical_synthesis",
       "version": "git:630c08219ed74953b650e0bd023214f01ca8d5cc",
-      "sha256": "2f55b643363a5b471e7ce08a8a1dc1f2358ab18cbcff184c7989a2243c1d1ae7",
+      "sha256": "d064972da9e1a191ef88fd1d78588a6a85b28f83db22e32958981d681135b46f",
       "copy_state": "current",
       "valid_through": "2026-12-04",
       "spans": [
@@ -55,7 +55,7 @@
       ],
       "module_id": "acute-coronary-syndrome",
       "module_index_line": 108,
-      "bibliographic_source_id": "src-66a6ae9d",
+      "bibliographic_source_id": "src-00e9c71a",
       "declared_bibliographic_version": "ESC ACS 2023 (2024 correction); ACC/AHA 2025 currency comparison"
     },
     {
