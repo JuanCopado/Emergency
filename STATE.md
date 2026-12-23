@@ -12,7 +12,7 @@ Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-inter
 ## Seguridad numérica
 - #289 (NUM-01 alternativa D, NUM-02), borrador: producto auditado FAVORABLE CON SALVEDADES. Aviso de peso 1–180 kg y límite decimal exacto resueltos en `f3bc6f3a`. Abierto: peso con espacios o guion y unidad explícita por campo (propuesta en #302).
 - Antibióticos pediátricos, en borrador: ceftriaxona neonatal, ceftriaxona en pielonefritis, vancomicina en meningitis y vancomicina en neutropenia febril exigen contexto antes de calcular (`clinical/scripts/pediatric_antibiotic_guards.py`). Límites aceptados por el propietario el 23/12/2026, PED-ABX-01 a 09 (`clinical/qa/PEDIATRIC_ANTIBIOTIC_GUARDS_20261223.md`). #338 fusionado (`e93f3831`). #339 fusionado (`4f49cd54`). #342 fusionado (`05edadc4`). #345 fusionado (`7e63d60b`): ninguna pauta por peso calcula ya sin fechas.
-- Bolos pediátricos, en borrador: las 11 entradas que declaran edad la exigen, y fentanilo intranasal también 10 kg (`clinical/scripts/pediatric_bolus_guards.py`). PED-BOL-01 a 03 pendientes de SÍ/NO; otras 14 no declaran edad y calculan solo con el peso (`clinical/qa/PEDIATRIC_BOLUS_GUARDS_20261223.md`).
+- Bolos pediátricos, en borrador: las 11 entradas que declaran edad la exigen, y fentanilo intranasal también 10 kg (`clinical/scripts/pediatric_bolus_guards.py`). Límites aceptados por el propietario el 23/12/2026, PED-BOL-01 a 03 (#347). Otras 14 no declaran edad y calculan solo con el peso (`clinical/qa/PEDIATRIC_BOLUS_GUARDS_20261223.md`).
 
 ## Infraestructura
 - #299: `parse5` 8.1.1. #300: `real-test-coverage` con límite de 45 min. #311: límite de precarga por archivo de la app sin conexión, 6 MiB.
