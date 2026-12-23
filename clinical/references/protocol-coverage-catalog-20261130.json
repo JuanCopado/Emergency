@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 61,
+  "reachable_by_fast": 63,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -598,10 +598,14 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [
     "dopamine"
@@ -3197,10 +3201,15 @@
     "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart",
+     "mcmahon-rhabdo"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
