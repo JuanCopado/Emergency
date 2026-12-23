@@ -4,8 +4,8 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "2934d7f1776e8dfeabd05de8264ff54d330cc3303e079acbf75ab4bf93fe6f63",
-      "bytes_lf": 5759
+      "sha256_lf": "a7b8cdb998c0d52eef8aae8218b97bcb381da4065a9dd0445def0f12c23f39d8",
+      "bytes_lf": 6142
     },
     "clinical/modules/cardiovascular.md": {
       "sha256_lf": "2f55b643363a5b471e7ce08a8a1dc1f2358ab18cbcff184c7989a2243c1d1ae7",
@@ -32,8 +32,8 @@
       "bytes_lf": 16337
     },
     "clinical/modules/infection-respiratory.md": {
-      "sha256_lf": "454300a3f3a28d76b3b708a007d34056b081507db536fd3e79e3afaa25314c81",
-      "bytes_lf": 212948
+      "sha256_lf": "6d69544fa97ef4b067a7396376226855dfe3aeec7d103b5fd8a7ec0fe5e6b245",
+      "bytes_lf": 214060
     },
     "clinical/modules/neurologic.md": {
       "sha256_lf": "27593da2e448c2944626e37f17626c0b327f8623455df160738956cbeef2a033",
@@ -52,8 +52,8 @@
       "bytes_lf": 148115
     },
     "clinical/modules/trauma-surgical.md": {
-      "sha256_lf": "24d711a2a1cc7f66e5d719b46fd06097d701a52ce28e87e6844cd28808d9c465",
-      "bytes_lf": 290307
+      "sha256_lf": "8e343b411cce78f7c45357f3dd95792395b391937b80a7a333e31ebad8b3ba1c",
+      "bytes_lf": 292221
     },
     "clinical/pharmacology/corticosteroids.json": {
       "sha256_lf": "48a87025fcf2484dd5c8b4d2d4a701ab107b2042671e4a031770faa6c2ffe499",
