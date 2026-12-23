@@ -16,11 +16,18 @@ Respuesta literal del Dr. Juan Copado Ceballos, 23/12/2026, en la sesión de tra
 
 La aceptación se limita a estos bloqueos. No aprueba otras pautas, no autoriza la fusión y no cambia el estado clínico.
 
-## Evidencia y límites conocidos al decidir
+## Evidencia
 
-- **Leído en CIMA, 23/12/2026:** fichas AEMPS 64538 y 83903, sección 4.3 (prematuridad, bilirrubina y calcio IV requerido o previsto).
-- **Solo extractos de buscador, página original no abierta:** NICE NG254 (sepsis neonatal), NICE NG111 (pielonefritis) y guía de vancomicina del RCH. Cotejo con el original pendiente.
-- **Posible discrepancia en RCH:** según el extracto, su página general de antimicrobianos lista 15 mg/kg cada 6 h también en menores de 2 meses. Se aplica la guía de vancomicina, más restrictiva.
+Las guías se cotejaron con la página original el 23/12/2026, después de la respuesta del propietario. Los tres límites se confirman; ninguno cambia.
+
+| Fuente | Versión | Qué confirma |
+|---|---|---|
+| NICE NG254, 1.8.6 | 19/11/2025 | <28 días, sepsis comunitaria: 50 mg/kg cada 24 h si >40 semanas corregidas y sin perfusión IV de calcio en curso; si no, cefotaxima |
+| AEMPS 64538 y 83903, 4.3 | CIMA, leído el 23/12/2026 | Prematuridad, bilirrubina y calcio IV requerido o previsto |
+| NICE NG111, tabla 3 | 31/10/2018 | 3 meses a 11 años (hasta 50 kg), 50–80 mg/kg cada 24 h, máximo 4 g al día; 9–11 años (50 kg o más) y 12–15 años, 1–2 g |
+| RCH, vancomicina | Julio de 2024 | 0–90 días: perfusión continua o dosis individualizada; >90 días: 15 mg/kg cada 6 h, máximo 750 mg. Solo con función renal normal |
+
+- **Discrepancia dentro del RCH, corregida:** la tabla general de antimicrobianos (octubre de 2026) da 15 mg/kg cada 6 h en meningitis a **mayores** de 2 meses; en menores de 2 meses remite a la guía de vancomicina sin dosis. Al propietario se le describió al revés, a partir de un extracto de buscador. Entre los 2 meses y los 90 días las dos páginas no coinciden; se mantiene el corte aceptado, más restrictivo.
 - **Control de coherencia propio, no de guía:** se rechaza una edad posmenstrual que implique nacer después de 44 semanas.
 
 ## Fuera de alcance
