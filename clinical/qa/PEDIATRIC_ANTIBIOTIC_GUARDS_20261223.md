@@ -47,13 +47,15 @@ PR #339, versión examinada `c36df68`. Respuesta literal del Dr. Juan Copado Ceb
 - **Discrepancia:** la tabla general del RCH (octubre de 2026) da 15 mg/kg con máximo de 750 mg en el paciente neutropénico mayor de 2 meses con posible infección de la vía. Se conserva el máximo de 500 mg, como ya fija `special-populations.md`.
 - **Sin evaluar:** función renal. La guía de vancomicina se limita a función renal normal y pide consultar a un especialista en la insuficiencia renal moderada o grave.
 
-## Quinta propuesta: edad que ya declara cada entrada
+## Quinta decisión: edad que ya declara cada entrada
+
+PR #342, versión examinada `59d787e`. Respuesta literal del Dr. Juan Copado Ceballos, 23/12/2026, en la sesión de trabajo, a dos preguntas juntas (PED-ABX-05 y fusión del PR #339): «si si». No autoriza fusionar el PR #342 ni cambia el estado clínico.
 
 El motor calculaba 13 pautas solo con el peso, aunque su identificador y su síndrome declaran una edad. Ahora exigen las fechas de nacimiento y valoración, y solo calculan dentro de esa edad. Dosis, máximos y registros JSON sin cambios.
 
 | ID | Pregunta | Respuesta |
 |---|---|---|
-| PED-ABX-05 | ¿Aceptas que estas 13 pautas solo se calculen dentro de la edad de la tabla? | Pendiente |
+| PED-ABX-05 | ¿Aceptas que estas 13 pautas solo se calculen dentro de la edad de la tabla? | SÍ |
 
 | Edad exigida | Pautas |
 |---|---|
