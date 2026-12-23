@@ -1,6 +1,6 @@
 # IMP-12 2I · Adrenalina 40 microgramos/mL en el canon · 23/12/2026
 
-ID: IMP12-2I-ADRENALINA-40-20261223 v1 · Base: tronco `a8576318`. Escritor: Claude, que no puede auditar este cambio.
+ID: IMP12-2I-ADRENALINA-40-20261223 v1 · Base: tronco `c6314896`. Escritor: Claude, que no puede auditar este cambio.
 Estado: **borrador, sin fusionar**. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 ## Motivo
