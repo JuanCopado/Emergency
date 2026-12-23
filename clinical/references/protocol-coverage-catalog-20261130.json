@@ -3558,13 +3558,16 @@
     "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": [
      "anion-gap",
      "do2"
     ]
    },
    "reachable_by_fast": [
+    "heart",
     "anion-gap",
     "do2"
    ],
@@ -3578,6 +3581,7 @@
     "fentanyl",
     "ketamine",
     "midazolam",
+    "morphine",
     "norepinephrine",
     "propofol",
     "vasopressin"
