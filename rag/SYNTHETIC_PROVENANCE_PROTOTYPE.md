@@ -26,7 +26,7 @@ La salida contiene el commit canónico; SHA256 de catálogo, registro, grafo y c
 
 Para catálogo/registro se comparan los bytes Git LF, tolerando únicamente CRLF del checkout Windows. El grafo externo conserva su hash de bytes exactos. Cambiar valores sigue rechazándose; no se fuerza una configuración global para ejecutar el prototipo.
 
-El ejemplo ACS devuelve `src-66a6ae9d`, `/sources/110`, versión `ESC ACS 2023 (2024 correction); ACC/AHA 2025 currency comparison`. `license_status=unknown` permanece unknown; green es el estado bibliográfico existente. La salida conserva `can_answer_clinical_question=false`, `source_content_retrieved=false`, `clinical_generation_performed=false` y `runtime_activation_authorized=false`.
+El ejemplo ACS devuelve `src-00e9c71a`, `/sources/0`, versión `ESC ACS 2023 (2024 correction); ACC/AHA 2025 currency comparison`. `license_status=unknown` permanece unknown; green es el estado bibliográfico existente. La salida conserva `can_answer_clinical_question=false`, `source_content_retrieved=false`, `clinical_generation_performed=false` y `runtime_activation_authorized=false`.
 
 Se abstiene ante consulta no sintética/campos libres, IDs no vinculados, identidad compuesta, componente histórico no conciliado, versión ausente/distinta, bytes alterados, discrepancia catálogo/registro/grafo o contrato ampliado a textos, generación clínica o consumidores externos. No hace coincidencia aproximada ni sustituye la identidad canónica por un componente histórico. `src-who-meningitis-2025` conserva verified, pero su relación histórica pendiente no se vuelve fuente actual de `cns-infection`.
 

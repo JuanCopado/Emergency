@@ -7,8 +7,8 @@
   "modules": 132,
   "with_dose_statements": 102,
   "dose_statements": 1847,
-  "cited": 526,
-  "pending_fields": 1321,
+  "cited": 527,
+  "pending_fields": 1320,
   "by_support": {
    "all_cited_in_bullet": 6,
    "module_primary_source_only": 96,
@@ -176,12 +176,11 @@
   {
    "module_id": "spontaneous-intracerebral-hemorrhage",
    "registry_primary_source": "ESO/EANS guideline on spontaneous intracerebral haemorrhage plus AHA/ASA spontaneous ICH guideline",
-   "registry_status": "green",
+   "registry_status": "yellow",
    "bullets": 41,
    "dose_statements": 21,
-   "cited": 1,
+   "cited": 2,
    "pending_evidence_fields": [
-    "In adults with mild-to-moderate spontaneous ICH presenting with SBP 150--220 mm Hg, begin smooth, sustained lowering early when no contraindication exists, aim near 140 mm Hg and maintain 130--150 mm Hg. Avoid large fluc",
     "Other guideline position (not selected over the preceding line): ESO/EANS 2025, Eur Stroke J 10(4), p.1017 (PDF p.11), Expert consensus statements (15/15; no independent GRADE): in minor or moderate spontaneous ICH with ",
     "If nicardipine is locally compatible, 20 mg to a final volume of 100 mL = 0.2 mg/mL: 5 mg/h = 25 mL/h; increase by 2.5 mg/h = 12.5 mL/h every 5--15 minutes to a usual maximum 15 mg/h = 75 mL/h. The alternative 20 mg/200 ",
     "Seek immediate neurosurgical/neurocritical input. Cerebellar ICH with neurologic deterioration, brainstem compression, hydrocephalus or volume above about 15 mL requires urgent operative evaluation for evacuation with or",
@@ -2565,7 +2564,7 @@
     "**Product sheets1--9 follow-up:** the owner reports norepinephrine stock **0.5 mg base/mL =1 mg bitartrate/mL** (10mL contains5mg base;50mL contains25mg base); this is not universal across products. The later uploaded PN",
     "**Uploaded PNT and owner follow-up:** noradrenaline 25 mg BASE to 250 mL gives 100 micrograms base/mL, distinct from earlier 40/80 examples. Recalculate from the actual concentration. Empressin now selects the local 1 un",
     "**Current closure14/11/2026 — GREEN (documentary/local scope):** seven-point reconciliation and owner acceptance now recorded in `qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md`; this supersedes the earlier YELLOW disposi",
-    "**Local epinephrine 40 micrograms/mL — blocked (owner decision 2026-12-18):** the local 4 mg/100 mL (40 micrograms/mL) preparation stays BLOCKED for pump use pending pharmacy validation; it has no product-label support (",
+    "**Local epinephrine 40 micrograms/mL — block lifted (owner decision 2026-12-22):** replaces the block of 2026-12-18. The 4 mg/100 mL (40 micrograms/mL) preparation is no longer blocked and no longer waits for pharmacy va",
     "**2I-V001** IMP-12 2I adult documentary reference additions, 20 December 2026: REFERENCE / NOT SELECTED; PARCIAL; CLINICALLY_PENDING - NO_GO_CLINICAL_RELEASE - runtime_allowed=false. No guideline position below selects a",
     "**2I-V070** Phentolamine/Regitine for norepinephrine extravasation: within 12 hours give 5-10 mg Regitine subcutaneously in 10 ml physiological saline into the affected area. This is a product-specific printed regimen, s"
    ],
