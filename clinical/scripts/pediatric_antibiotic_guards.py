@@ -1,4 +1,4 @@
-"""Fail-closed eligibility for four weight-based pediatric antibiotic regimens.
+"""Fail-closed eligibility for weight-based pediatric antibiotic regimens.
 
 Each guard only decides whether the stored regimen may be calculated. It never
 selects another drug, dose or route, and passing it is not clinical approval.
@@ -37,14 +37,20 @@ def _dates(context):
     return birth, assessed
 
 
-def _neonatal_sepsis_ceftriaxone(_weight, context):
-    # NICE NG254: under 28 days, >40 weeks corrected, no IV calcium infusion.
-    # AEMPS SmPC 64538 and 83903, 4.3: contraindicated in premature newborns up to 41 weeks of
-    # postmenstrual age and, through day 28, with bilirubin risk or IV calcium required or expected.
+def _newborn(_weight, context):
+    # NICE NG254 1.8.6: community-acquired sepsis in newborn babies under 28 days.
     birth, assessed = _dates(context)
     age_days = (assessed - birth).days
     if age_days >= 28:
         raise RegimenGuardError("OUTSIDE_VERIFIED_AGE_SCOPE", "This newborn regimen requires age below 28 days.")
+    return age_days, "age <28 days"
+
+
+def _neonatal_sepsis_ceftriaxone(weight, context):
+    # NICE NG254: under 28 days, >40 weeks corrected, no IV calcium infusion.
+    # AEMPS SmPC 64538 and 83903, 4.3: contraindicated in premature newborns up to 41 weeks of
+    # postmenstrual age and, through day 28, with bilirubin risk or IV calcium required or expected.
+    age_days, _ = _newborn(weight, context)
     postmenstrual = context.get("postmenstrual_age_days")
     if type(postmenstrual) is not int:
         raise RegimenGuardError("POSTMENSTRUAL_AGE_REQUIRED", "An integer postmenstrual_age_days is required for this newborn regimen.")
@@ -91,12 +97,63 @@ def _intermittent_vancomycin(_weight, context):
     return age_days, "age >90 days"
 
 
+def _age_band(minimum_months, maximum_months_exclusive, label):
+    """Calendar-month age band; the source of each limit is noted where the band is defined."""
+    def guard(_weight, context):
+        birth, assessed = _dates(context)
+        too_young = assessed < _add_calendar_months(birth, minimum_months)
+        too_old = maximum_months_exclusive is not None and assessed >= _add_calendar_months(birth, maximum_months_exclusive)
+        if too_young or too_old:
+            raise RegimenGuardError("OUTSIDE_VERIFIED_AGE_SCOPE", f"The stored regimen requires {label}; no other band is calculated.")
+        return (assessed - birth).days, label
+    return guard
+
+
+# "2 months", "11 years" and "17 years" include the whole month or year of age.
+# Limits come from the registry entries and their NICE tables unless noted. Meningitis and febrile
+# neutropenia entries state no maximum age, so none is added here.
+_FROM_2_MONTHS = _age_band(2, None, "age from 2 months")
+# RCH antimicrobial table (October 2026): in neutropenia, every 8 h below 6 months, not the stored every 6 h.
+_FROM_6_MONTHS = _age_band(6, None, "age from 6 months")
+# No source states a minimum age for ciprofloxacin; the trial safety data in AEMPS SmPC 67554 start at 1 year.
+_FROM_1_YEAR = _age_band(12, None, "age from 1 year")
+_MONTHS_1_TO_2 = _age_band(1, 3, "age 1 to 2 months")
+_MONTH_1_TO_YEAR_11 = _age_band(1, 12 * 12, "age 1 month to 11 years")
+_MONTH_1_TO_YEAR_17 = _age_band(1, 18 * 12, "age 1 month to 17 years")
+_MONTH_3_TO_YEAR_11 = _age_band(3, 12 * 12, "age 3 months to 11 years")
+# NICE NG111 table 3 covers children from 3 months and people under 16 years.
+_MONTH_3_TO_YEAR_15 = _age_band(3, 16 * 12, "age 3 months to 15 years")
+_MONTH_3_TO_YEAR_17 = _age_band(3, 18 * 12, "age 3 months to 17 years")
+
 GUARDS = {
     "sepsis-newborn-community-ceftriaxone": _neonatal_sepsis_ceftriaxone,
     "pyelonephritis-ceftriaxone": _pyelonephritis_ceftriaxone,
     "pyelonephritis-ceftriaxone-3m-11y": _pyelonephritis_ceftriaxone,
     "meningitis-vancomycin-pneumococcal-risk": _intermittent_vancomycin,
     "febrile-neutropenia-vancomycin-severe-allergy": _intermittent_vancomycin,
+    "meningitis-ceftriaxone-ge2mo": _FROM_2_MONTHS,
+    "meningitis-cefotaxime-ge2mo": _FROM_2_MONTHS,
+    "meningitis-dexamethasone-ge2mo": _FROM_2_MONTHS,
+    "cap-severe-coamoxiclav-iv-1to2mo": _MONTHS_1_TO_2,
+    "cap-severe-coamoxiclav-iv-ge3mo": _MONTH_3_TO_YEAR_17,
+    "cap-severe-coamoxiclav-iv-3m-17y": _MONTH_3_TO_YEAR_17,
+    "cap-severe-clarithromycin-iv-1mto11y": _MONTH_1_TO_YEAR_11,
+    "cap-severe-clarithromycin-iv-1m-11y": _MONTH_1_TO_YEAR_11,
+    "cellulitis-coamoxiclav-iv-3m-17y": _MONTH_3_TO_YEAR_17,
+    "lower-uti-trimethoprim-3m-11y": _MONTH_3_TO_YEAR_11,
+    "lower-uti-nitrofurantoin-3m-11y": _MONTH_3_TO_YEAR_11,
+    "lower-uti-cefalexin-3m-11y": _MONTH_3_TO_YEAR_11,
+    "pyelonephritis-cefalexin-3m-11y": _MONTH_3_TO_YEAR_11,
+    "sepsis-newborn-community-cefotaxime": _newborn,
+    "pyelonephritis-coamoxiclav-iv": _MONTH_3_TO_YEAR_15,
+    "pyelonephritis-gentamicin-initial": _MONTH_3_TO_YEAR_15,
+    "pyelonephritis-amikacin-initial": _MONTH_3_TO_YEAR_15,
+    "lower-uti-trimethoprim": _MONTH_3_TO_YEAR_11,
+    "lower-uti-nitrofurantoin": _MONTH_3_TO_YEAR_11,
+    "cellulitis-flucloxacillin-iv": _MONTH_1_TO_YEAR_17,
+    "febrile-neutropenia-piptazo": _FROM_6_MONTHS,
+    "febrile-neutropenia-cefepime": _FROM_2_MONTHS,
+    "febrile-neutropenia-ciprofloxacin-severe-allergy": _FROM_1_YEAR,
 }
 
 
