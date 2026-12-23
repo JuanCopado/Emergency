@@ -498,7 +498,7 @@
   },
   "languageStatus": {
     "title": "Tradução da interface em rascunho",
-    "body": "A interface foi traduzida automaticamente e não foi revista por um clínico. O conteúdo clínico, as doses, as calculadoras e os alertas são apresentados no idioma revisto (inglês). Verifique a terminologia antes de confiar nela."
+    "body": "A interface foi traduzida automaticamente e não foi revista por um clínico. Os alertas e o conteúdo clínico por traduzir são apresentados em inglês. Os textos clínicos traduzidos são rascunhos sem revisão médica e têm o seu próprio aviso. Verifique a terminologia antes de confiar nela."
   },
   "noteLanguage": {
     "label": "Idioma de saída da nota",

@@ -8,8 +8,8 @@
     "Glucose a 5 %, cloreto de sódio a 0,9 % ou solução glicossalina segundo o RCM britânico. A informação dos EUA utiliza diluentes com dextrose."
   ],
   "8 mg norepinephrine base to a final volume of 200 mL = 40 micrograms/mL (the UK SmPC standard concentration is 40 mg/L base).": [
-    "8 mg de noradrenalina base hasta un volumen final de 200 ml = 40 microgramos/ml. La ficha británica establece 40 mg/l de base como concentración estándar.",
-    "8 mg de noradrenalina base até um volume final de 200 ml = 40 microgramas/ml. A concentração padrão do RCM britânico é de 40 mg/l de base."
+    "8 mg de noradrenalina base hasta un volumen final de 200 ml = 40 microgramos/ml. La ficha británica establece 40 mg/L de base como concentración estándar.",
+    "8 mg de noradrenalina base até um volume final de 200 ml = 40 microgramas/ml. A concentração padrão do RCM britânico é de 40 mg/L de base."
   ],
   "Fluid-restricted alternative 8 mg/100 mL = 80 micrograms/mL.": [
     "Alternativa con restricción de líquidos, 8 mg/100 ml = 80 microgramos/ml.",
@@ -212,16 +212,16 @@
     "Pausar ou suspender e pedir apoio perante arritmia ventricular nova, FA rápida, isquemia miocárdica, digital, mesentérica ou dos membros, extravasamento ou PAM superior ao limite individual. Se aumentar o suporte (p. ex., dois vasopressores ou noradrenalina a partir de cerca de 0,25 µg/kg/min), pedir avaliação sénior/UCI, ecocardiografia e revisão da volemia, controlo do foco, insuficiência suprarrenal e corticoides. Consultar sépsis e crise suprarrenal. No choque cardiogénico, referenciar para avaliação de suporte mecânico. Retirar um agente de cada vez, gradualmente, vigiando PAM e perfusão segundo o RCM."
   ],
   "Surviving Sepsis Campaign 2026 (Crit Care Med 2026, doi:10.1097/CCM.0000000000007075); SSC 2021; US product labels (norepinephrine, Vasostrict, epinephrine, dopamine, dobutamine, milrinone, phenylephrine, Giapreza); EU/UK SmPC (noradrenaline, Simdax)": [
-    "Campaña internacional contra la sepsis 2026 (Crit Care Med, DOI 10.1097/CCM.0000000000007075), SSC 2021, fichas de EE. UU. de noradrenalina, Vasostrict, adrenalina, dopamina, dobutamina, milrinona, fenilefrina y Giapreza, y fichas europeas y británicas de noradrenalina y Simdax.",
-    "Campanha internacional contra a sépsis 2026 (Crit Care Med, DOI 10.1097/CCM.0000000000007075), SSC 2021, fichas dos EUA de noradrenalina, Vasostrict, adrenalina, dopamina, dobutamina, milrinona, fenilefrina e Giapreza e RCM europeus e britânicos de noradrenalina e Simdax."
+    "Campaña internacional contra la sepsis 2026 (Crit Care Med 2026, doi:10.1097/CCM.0000000000007075), SSC 2021, fichas de EE. UU. de noradrenalina, Vasostrict, adrenalina, dopamina, dobutamina, milrinona, fenilefrina y Giapreza, y fichas europeas y británicas de noradrenalina y Simdax.",
+    "Campanha internacional contra a sépsis 2026 (Crit Care Med 2026, doi:10.1097/CCM.0000000000007075), SSC 2021, fichas dos EUA de noradrenalina, Vasostrict, adrenalina, dopamina, dobutamina, milrinona, fenilefrina e Giapreza e RCM europeus e britânicos de noradrenalina e Simdax."
   ],
   "New draft module. SSC 2026 positions and label doses checked via accessible official summaries/labels; SSC 2026 full text (Springer/LWW) and ESC 2021 HF dose table not directly accessible. Vasopressin label start (0.01 units/min) differs from fixed 0.03 units/min practice; norepinephrine base vs tartrate labelling must be verified. Portuguese RCM/INFARMED, local concentrations and human review pending.": [
     "Borrador original basado en resúmenes oficiales de SSC 2026 y fichas técnicas. Sin acceso directo al texto completo de SSC 2026 ni a la tabla de insuficiencia cardíaca ESC 2021. Vasopresina inicial de ficha 0,01 UI/min frente a pauta fija habitual de 0,03 UI/min. Verificar noradrenalina base o tartrato. Pendientes RCM de INFARMED, concentraciones locales y revisión humana.",
     "Versão preliminar baseada em resumos oficiais da SSC 2026 e fichas técnicas. Sem acesso direto ao texto integral da SSC 2026 ou à tabela de insuficiência cardíaca ESC 2021. Vasopressina inicial de ficha 0,01 UI/min face à dose fixa habitual de 0,03 UI/min. Verificar noradrenalina base ou tartarato. Pendentes RCM do INFARMED, concentrações locais e revisão humana."
   ],
   "Analgesia first: assess pain before sedating, using self-report (0-10 NRS) when possible and CPOT or BPS when the patient cannot self-report (PADIS 2018). Use an assessment-driven, protocol-based stepwise approach and multimodal opioid-sparing adjuncts (PADIS 2018, conditional).": [
-    "Analgesia primero. Antes de sedar, valorar el dolor mediante escala numérica de 0 a 10 si puede comunicarlo o CPOT/BPS si no puede. Abordaje escalonado según evaluación y protocolo, con coadyuvantes multimodales para reducir opioides (PADIS 2018, condicional).",
-    "Analgesia primeiro. Antes de sedar, avaliar a dor por escala numérica de 0 a 10 se a pessoa conseguir comunicá-la ou CPOT/BPS se não conseguir. Abordagem gradual segundo avaliação e protocolo, com adjuvantes multimodais para reduzir opioides (PADIS 2018, condicional)."
+    "Analgesia primero. Antes de sedar, valorar el dolor mediante escala numérica 0–10 si puede comunicarlo o CPOT/BPS si no puede (PADIS 2018). Abordaje escalonado según evaluación y protocolo, con coadyuvantes multimodales para reducir opioides (PADIS 2018, condicional).",
+    "Analgesia primeiro. Antes de sedar, avaliar a dor por escala numérica 0–10 se a pessoa conseguir comunicá-la ou CPOT/BPS se não conseguir (PADIS 2018). Abordagem gradual segundo avaliação e protocolo, com adjuvantes multimodais para reduzir opioides (PADIS 2018, condicional)."
   ],
   "Sedation depth: set and document a target at least daily. PADIS 2018 suggests light rather than deep sedation (conditional, low quality; light is about RASS -2 to +1). Either daily sedative interruption or nurse-protocolized targeted sedation can achieve light sedation (ungraded). Coordinate awakening with spontaneous breathing trials when safety screens are met. Deep sedation is reserved for specific indications (e.g. refractory hypoxemia with ventilator dyssynchrony, neuromuscular blockade, raised ICP, status epilepticus) and must be explicitly justified and reassessed.": [
     "Fijar y registrar el objetivo al menos a diario. PADIS 2018 favorece sedación ligera (RASS aproximado −2 a +1, recomendación condicional de baja calidad). Puede lograrse mediante interrupción diaria o protocolo de enfermería por objetivos (sin graduación). Coordinar el despertar con pruebas de respiración espontánea si es seguro. Justificar y reevaluar la sedación profunda, reservada para hipoxemia refractaria con asincronía, bloqueo neuromuscular, hipertensión intracraneal, estado epiléptico u otras indicaciones específicas.",
@@ -244,8 +244,8 @@
     "Pausar ou suspender e reavaliar se o RASS ficar abaixo do objetivo, houver hipotensão atribuível à sedação que exija mais vasopressores, bradicardia ou bloqueio AV com dexmedetomidina, sinais de síndrome de perfusão de propofol ou delirium novo. Rever benzodiazepinas, anticolinérgicos, sono e mobilidade. PADIS 2025 sugere reforçar a mobilização e usar melatonina, sem recomendação a favor ou contra antipsicóticos no delirium. Registar objetivo, RASS e CPOT/BPS em cada avaliação de enfermagem."
   ],
   "SCCM PADIS 2018 (Crit Care Med 2018;46:e825-e873) and PADIS 2025 focused update (Crit Care Med 2025;53:e711-e727); EU/UK SmPC (Dexdor, remifentanil, midazolam, fentanyl, Ketalar); US Diprivan label; KSCCM 2021 PADIS opioid table": [
-    "SCCM PADIS 2018 (Crit Care Med 46:e825–e873) y actualización 2025 (53:e711–e727), fichas europeas y británicas de Dexdor, remifentanilo, midazolam, fentanilo y Ketalar, ficha estadounidense de Diprivan y tabla de opioides KSCCM 2021.",
-    "SCCM PADIS 2018 (Crit Care Med 46:e825–e873) e atualização 2025 (53:e711–e727), RCM europeus e britânicos de Dexdor, remifentanilo, midazolam, fentanilo e Ketalar, ficha dos EUA de Diprivan e tabela de opioides KSCCM 2021."
+    "SCCM PADIS 2018 (Crit Care Med 2018;46:e825-e873) y actualización focalizada PADIS 2025 (Crit Care Med 2025;53:e711-e727), fichas europeas y británicas de Dexdor, remifentanilo, midazolam, fentanilo y Ketalar, ficha estadounidense de Diprivan y tabla de opioides KSCCM 2021.",
+    "SCCM PADIS 2018 (Crit Care Med 2018;46:e825-e873) e atualização focalizada PADIS 2025 (Crit Care Med 2025;53:e711-e727), RCM europeus e britânicos de Dexdor, remifentanilo, midazolam, fentanilo e Ketalar, ficha dos EUA de Diprivan e tabela de opioides KSCCM 2021."
   ],
   "New draft module. PADIS recommendations checked via SCCM official pages and a guideline-author handout; full PADIS texts not opened. Fentanyl/morphine/hydromorphone ICU infusion ranges rely on KSCCM 2021 table (no ICU range in SmPC). Local concentrations, Portuguese RCM and human review pending; pediatric infusions out of scope.": [
     "Borrador basado en páginas oficiales de SCCM y material de un autor, sin consultar PADIS íntegramente. Rangos de fentanilo, morfina e hidromorfona en UCI según KSCCM 2021, ausentes en las fichas consultadas. Pendientes concentraciones locales, RCM portugués y revisión humana. Excluye perfusiones pediátricas.",
@@ -288,8 +288,8 @@
     "Segundo a ficha, rejeitar a solução diluída após 18 h à temperatura ambiente ou 24 h refrigerada."
   ],
   "Add in septic shock on escalating norepinephrine rather than escalating norepinephrine alone (SSC 2026 conditional, moderate certainty; SSC 2021: usually started at norepinephrine 0.25-0.5 micrograms/kg/min). Not first-line. Fixed dose, not weight-based.": [
-    "En choque séptico, asociar si aumenta la necesidad de noradrenalina (SSC 2026, condicional, certeza moderada). SSC 2021 describe inicio habitual con noradrenalina a 0,25–0,5 µg/kg/min. Segunda línea, dosis fija independiente del peso.",
-    "No choque séptico, associar se aumentar a necessidade de noradrenalina (SSC 2026, condicional, certeza moderada). A SSC 2021 descreve início habitual com noradrenalina a 0,25–0,5 µg/kg/min. Segunda linha, dose fixa independente do peso."
+    "En choque séptico, asociar si aumenta la necesidad de noradrenalina (SSC 2026, condicional, certeza moderada). SSC 2021 describe inicio habitual con noradrenalina a 0,25–0,5 µg/kg/min. No es de primera línea. Dosis fija independiente del peso.",
+    "No choque séptico, associar se aumentar a necessidade de noradrenalina (SSC 2026, condicional, certeza moderada). A SSC 2021 descreve início habitual com noradrenalina a 0,25–0,5 µg/kg/min. Não é de primeira linha. Dose fixa independente do peso."
   ],
   "Doses differ: the US Vasostrict label starts septic shock at 0.01 units/min, while guideline practice and trials commonly use a fixed 0.03 units/min (post-cardiotomy start 0.03 units/min).": [
     "En choque séptico la ficha estadounidense de Vasostrict inicia con 0,01 UI/min. Guías y ensayos suelen usar 0,03 UI/min fijas. Tras cardiotomía, inicio de 0,03 UI/min.",
@@ -308,8 +308,8 @@
     "Vigiar taquiarritmia, isquemia miocárdica, hiperglicemia e aumento do lactato por efeito beta-2. Este último isoladamente não indica pior perfusão."
   ],
   "Third agent when MAP is inadequate despite norepinephrine plus vasopressin in septic shock (SSC 2026 conditional, very low certainty); in septic shock with cardiac dysfunction norepinephrine or epinephrine may be first-line (SSC 2026 new, very low certainty), and epinephrine alone is an alternative to norepinephrine plus dobutamine for persistent hypoperfusion. In cardiogenic shock do not use it reflexively (see `cardiogenic-shock`).": [
-    "Tercer agente si la PAM sigue baja con noradrenalina y vasopresina en choque séptico (SSC 2026, condicional, certeza muy baja). Con disfunción cardíaca pueden iniciarse noradrenalina o adrenalina (certeza muy baja). Si persiste la hipoperfusión, adrenalina sola es alternativa a noradrenalina con dobutamina. Evitar su uso reflejo en choque cardiogénico.",
-    "Terceiro agente se a PAM continuar baixa com noradrenalina e vasopressina no choque séptico (SSC 2026, condicional, certeza muito baixa). Com disfunção cardíaca pode iniciar-se noradrenalina ou adrenalina (certeza muito baixa). Se persistir hipoperfusão, adrenalina isolada é alternativa a noradrenalina com dobutamina. Evitar uso automático no choque cardiogénico."
+    "Tercer agente si la PAM sigue baja con noradrenalina y vasopresina en choque séptico (SSC 2026, condicional, certeza muy baja). Con disfunción cardíaca pueden iniciarse noradrenalina o adrenalina (SSC 2026, nueva, certeza muy baja). Si persiste la hipoperfusión, adrenalina sola es alternativa a noradrenalina con dobutamina. Evitar su uso reflejo en choque cardiogénico.",
+    "Terceiro agente se a PAM continuar baixa com noradrenalina e vasopressina no choque séptico (SSC 2026, condicional, certeza muito baixa). Com disfunção cardíaca pode iniciar-se noradrenalina ou adrenalina (SSC 2026, nova, certeza muito baixa). Se persistir hipoperfusão, adrenalina isolada é alternativa a noradrenalina com dobutamina. Evitar uso automático no choque cardiogénico."
   ],
   "Label: 0.05-2 micrograms/kg/min.": [
     "Ficha técnica, 0,05–2 µg/kg/min.",
@@ -372,8 +372,8 @@
     "Manutenção segundo a ficha, 0,375–0,75 µg/kg/min."
   ],
   "Renal adjustment (label, CrCl mL/min/1.73 m2): 50 -> 0.43, 40 -> 0.38, 30 -> 0.33, 20 -> 0.28, 10 -> 0.23, 5 -> 0.2 micrograms/kg/min.": [
-    "Ajuste renal según ficha. Aclaramiento de creatinina (mL/min/1,73 m²) → µg/kg/min. 50 → 0,43 · 40 → 0,38 · 30 → 0,33 · 20 → 0,28 · 10 → 0,23 · 5 → 0,2.",
-    "Ajuste renal segundo a ficha. Depuração da creatinina (mL/min/1,73 m²) → µg/kg/min. 50 → 0,43 · 40 → 0,38 · 30 → 0,33 · 20 → 0,28 · 10 → 0,23 · 5 → 0,2."
+    "Ajuste renal según ficha. Aclaramiento de creatinina (mL/min/1,73 m²) → dosis: 50 → 0,43 · 40 → 0,38 · 30 → 0,33 · 20 → 0,28 · 10 → 0,23 · 5 → 0,2 µg/kg/min.",
+    "Ajuste renal segundo a ficha. Depuração da creatinina (mL/min/1,73 m²) → dose: 50 → 0,43 · 40 → 0,38 · 30 → 0,33 · 20 → 0,28 · 10 → 0,23 · 5 → 0,2 µg/kg/min."
   ],
   "Active metabolites peak about 48 hours after stopping, so monitor for at least 3 days (5 days with mild-moderate renal/hepatic impairment).": [
     "Los metabolitos activos alcanzan su máximo unas 48 h después de suspender. Vigilar al menos 3 días, o 5 días con insuficiencia renal o hepática leve o moderada.",
@@ -424,8 +424,8 @@
     "Associar profilaxia do tromboembolismo venoso pela maior frequência de trombose no ensaio."
   ],
   "Only if authorised, supplied and in local protocol; EU/Portuguese availability not verified here. SSC 2026 suggests norepinephrine over angiotensin II (conditional, very low certainty).": [
-    "Solo con autorización, suministro y protocolo local. Disponibilidad en la UE y Portugal sin verificar. SSC 2026 prefiere noradrenalina a angiotensina II (condicional, certeza muy baja).",
-    "Apenas com autorização, fornecimento e protocolo local. Disponibilidade na UE e em Portugal por verificar. A SSC 2026 prefere noradrenalina à angiotensina II (condicional, certeza muito baixa)."
+    "Solo con autorización, suministro y protocolo local. Disponibilidad en la UE y Portugal sin verificar. SSC 2026 sugiere noradrenalina frente a angiotensina II (condicional, certeza muy baja).",
+    "Apenas com autorização, fornecimento e protocolo local. Disponibilidade na UE e em Portugal por verificar. A SSC 2026 sugere noradrenalina face a angiotensina II (condicional, certeza muito baixa)."
   ],
   "Label (Giapreza): start 20 ng/kg/min.": [
     "Inicio según ficha de Giapreza, 20 ng/kg/min.",
@@ -568,8 +568,8 @@
     "Início segundo o RCM europeu de Dexdor, 0,7 µg/kg/h."
   ],
   "Adjust stepwise within 0.2-1.4 micrograms/kg/h.": [
-    "Ajustar gradualmente entre 0,2 y 1,4 µg/kg/h.",
-    "Ajustar gradualmente entre 0,2 e 1,4 µg/kg/h."
+    "Ajustar gradualmente dentro de 0,2–1,4 µg/kg/h.",
+    "Ajustar gradualmente dentro de 0,2–1,4 µg/kg/h."
   ],
   "Do not exceed 1.4 micrograms/kg/h.": [
     "No superar 1,4 µg/kg/h.",

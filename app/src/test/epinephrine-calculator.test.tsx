@@ -1,10 +1,10 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Calculator from '../pages/Calculator';
 import { ClinicalText } from '../components/ClinicalText';
 import { getDrug } from '../data';
 import references from '../i18n/infusionReferences.json';
-import i18n from '../i18n';
+import i18n, { LANGUAGES } from '../i18n';
 import { doseToRate } from '../lib/infusion';
 import { renderAt } from './render';
 
@@ -45,7 +45,7 @@ describe('IMP-12 2A D3 · aviso de adrenalina fuera de ficha en la calculadora',
     const cautions = screen.getByTestId('calc-cautions');
     expect(cautions).toHaveTextContent('Precauções e segurança');
     expect(cautions.textContent).toContain(PT);
-    expect([...cautions.querySelectorAll('[lang="pt"]')].map((n) => n.textContent)).toContain(PT);
+    expect([...cautions.querySelectorAll('[lang="pt-PT"]')].map((n) => n.textContent)).toContain(PT);
   });
 
   it('el aviso también aparece al abrir directamente ?drug=epinephrine y al elegirla en el selector de urgencias', async () => {
@@ -61,13 +61,14 @@ describe('IMP-12 2A D3 · aviso de adrenalina fuera de ficha en la calculadora',
     expect(screen.getByTestId('calc-cautions').textContent).toContain(ES);
   });
 
-  it('en un idioma activo sin traducción clínica revisada muestra el aviso original en inglés con la marca de borrador y sin declarar revisión', async () => {
+  it('en un idioma con interfaz en borrador muestra el aviso en ese idioma, rotulado como borrador sin revisión médica', async () => {
     await renderAt('/calculator?drug=epinephrine', at, 'fr');
     expect(screen.getByTestId('language-status-notice')).toBeInTheDocument();
     const cautions = screen.getByTestId('calc-cautions');
-    expect(cautions.textContent).toContain('Off-label in Spain (IV infusion in shock)');
+    await waitFor(() => expect(cautions.textContent).toContain('Hors AMM en Espagne (perfusion IV dans le choc)'));
+    expect(cautions.textContent).not.toContain('Off-label in Spain');
     expect(cautions.textContent).not.toContain('Uso fuera de ficha');
-    expect([...cautions.querySelectorAll('[lang="en"]')].some((n) => n.textContent?.includes('Off-label in Spain (IV infusion in shock)'))).toBe(true);
+    expect(screen.getByTestId('clinical-draft-notice')).toHaveTextContent(/sans relecture médicale|sans révision médicale|brouillon/i);
     expect(cautions.textContent).not.toMatch(/revisi[oó]n cl[ií]nica (?:realizada|humana)|clinically reviewed/i);
   });
 });
@@ -108,59 +109,78 @@ describe('IMP-12 2A D3 · invariantes numéricos de adrenalina', () => {
 
 const ADRENALINE_KEY = 'Off-label in Spain (IV infusion in shock): the label of Adrenalina B. Braun 1 mg/mL (CIMA 68552) contains no continuous intravenous infusion regimen; for Adrenalina Basi 1 mg/mL (CIMA 89175) only the indications section was reviewed, and it does not include infusion in shock. Use as a vasopressor/inotropic infusion requires explicit physician indication, an institutional protocol and continuous hemodynamic monitoring. In Portugal and other jurisdictions the regulatory status is pending verification in the local product label (do not extrapolate).';
 
-describe('IMP-12 2A D3 · excepción aprobada del aviso de adrenalina en producción', () => {
-  it('ES muestra en producción el literal aprobado sin marca de no revisado', async () => {
+// Decisión del propietario del 22/12/2026: la calculadora muestra los textos clínicos en todos los idiomas activos, como
+// borrador rotulado. Sustituye la lista cerrada del 18/12/2026, que solo dejaba ver en producción el aviso de adrenalina.
+describe('textos clínicos de la calculadora en producción', () => {
+  it.each([['es', 'es', ES], ['pt', 'pt-PT', PT]])('%s muestra el literal aprobado del aviso de adrenalina', async (lang, htmlLang, literal) => {
     vi.stubEnv('DEV', false);
-    await renderAt('/calculator?drug=epinephrine', at, 'es');
+    await renderAt('/calculator?drug=epinephrine', at, lang);
     const cautions = screen.getByTestId('calc-cautions');
-    expect(cautions.textContent).toContain(ES);
-    expect([...cautions.querySelectorAll('[lang="es"]')].map((n) => n.textContent)).toContain(ES);
+    expect([...cautions.querySelectorAll(`[lang="${htmlLang}"]`)].map((n) => n.textContent)).toContain(literal);
     expect(screen.queryByTestId('language-status-notice')).not.toBeInTheDocument();
   });
 
-  it('PT muestra en producción el literal aprobado sin marca de no revisado', async () => {
+  it.each(LANGUAGES.filter((l) => l.code !== 'en').map((l) => [l.code, l.htmlLang, l.dir] as const))('%s: precauciones en su idioma y dirección, con aviso de borrador y sin inglés no pedido', async (lang, htmlLang, dir) => {
     vi.stubEnv('DEV', false);
-    await renderAt('/calculator?drug=epinephrine', at, 'pt');
+    await renderAt('/calculator?drug=epinephrine', at, lang);
     const cautions = screen.getByTestId('calc-cautions');
-    expect(cautions.textContent).toContain(PT);
-    expect([...cautions.querySelectorAll('[lang="pt"]')].map((n) => n.textContent)).toContain(PT);
-    expect(screen.queryByTestId('language-status-notice')).not.toBeInTheDocument();
+    const total = getDrug('epinephrine')!.cautions.length;
+    await waitFor(() => expect(cautions.querySelectorAll('[data-state="draft"]')).toHaveLength(total));
+    const shown = [...cautions.querySelectorAll(`[lang="${htmlLang}"][dir="${dir}"]`)].map((n) => n.textContent ?? '');
+    expect(shown).toHaveLength(total);
+    expect(cautions.querySelectorAll('[lang="en"]')).toHaveLength(0);
+    for (const caution of getDrug('epinephrine')!.cautions) expect(cautions.textContent).not.toContain(caution);
+    expect(screen.getByTestId('clinical-draft-notice')).toBeInTheDocument();
   });
 
-  it('en producción el resto de textos clínicos sigue mostrándose en inglés con lang="en"', async () => {
+  it('el original inglés aparece junto a la traducción solo al pedirlo, y se retira al volver a pulsar', async () => {
     vi.stubEnv('DEV', false);
-    const refs = references as Record<string, string[]>;
-    const entry = Object.entries(refs).find(([k, v]) => k !== ADRENALINE_KEY && v[0] && v[0] !== k && !k.includes('`'));
-    expect(entry).toBeDefined();
-    const [otherKey, translations] = entry!;
+    await renderAt('/calculator?drug=epinephrine', at, 'ar');
+    const cautions = screen.getByTestId('calc-cautions');
+    await waitFor(() => expect(cautions.querySelector('[data-state="draft"]')).not.toBeNull());
+    const toggle = screen.getByTestId('clinical-source-toggle');
+    fireEvent.click(toggle);
+    const sources = [...cautions.querySelectorAll('[lang="en"][dir="ltr"]')].map((n) => n.textContent);
+    expect(sources).toEqual(getDrug('epinephrine')!.cautions);
+    fireEvent.click(toggle);
+    expect(cautions.querySelectorAll('[lang="en"]')).toHaveLength(0);
+  });
+
+  it('en árabe, la fórmula y la velocidad conservan el orden de izquierda a derecha', async () => {
+    await renderAt('/calculator?drug=epinephrine', at, 'ar');
+    expect(screen.getByTestId('needs-weight').querySelector('[dir="ltr"]')?.textContent).toMatch(/^mL\/h = .*الجرعة.*الوزن.*التركيز/);
+    fireEvent.change(screen.getByTestId('calc-weight'), { target: { value: '70' } });
+    fireEvent.change(screen.getByTestId('calc-dose'), { target: { value: '0.1' } });
+    expect(screen.getByTestId('rate-display').closest('[dir="ltr"]')?.textContent).toBe('10.5mL/h');
+  });
+
+  it('en inglés se muestra el original, sin aviso de borrador', async () => {
+    vi.stubEnv('DEV', false);
+    await renderAt('/calculator?drug=epinephrine', at, 'en');
+    expect(screen.getByTestId('calc-cautions').textContent).toContain(ADRENALINE_KEY);
+    expect(screen.queryByTestId('clinical-draft-notice')).not.toBeInTheDocument();
+  });
+
+  it('un texto sin traducción no se muestra en inglés sin pedirlo: lo dice en el idioma activo y ofrece el original', async () => {
+    vi.stubEnv('DEV', false);
     await i18n.changeLanguage('es');
-    const { container } = render(<ClinicalText text={otherKey} />);
-    const span = container.querySelector('span');
-    expect(span).toHaveAttribute('lang', 'en');
-    expect(span?.textContent).toBe(otherKey);
-    expect(span?.textContent).not.toBe(translations[0]);
+    const { container } = render(<ClinicalText text="Synthetic caution never translated 5 mg" />);
+    expect(container.textContent).toContain('Traducción clínica pendiente');
+    expect(container.textContent).not.toContain('Synthetic caution');
+    fireEvent.click(screen.getByRole('button'));
+    expect(container.querySelector('[lang="en"]')).toHaveTextContent('Synthetic caution never translated 5 mg');
   });
 
-  it('FR sigue mostrando en producción el aviso maestro EN con lang="en" y marca de estado', async () => {
-    vi.stubEnv('DEV', false);
-    await renderAt('/calculator?drug=epinephrine', at, 'fr');
-    expect(screen.getByTestId('language-status-notice')).toBeInTheDocument();
-    const cautions = screen.getByTestId('calc-cautions');
-    expect(cautions.textContent).toContain('Off-label in Spain (IV infusion in shock)');
-    expect(cautions.textContent).not.toContain('Uso fuera de ficha');
-    expect([...cautions.querySelectorAll('[lang="en"]')].some((n) => n.textContent?.includes('Off-label in Spain (IV infusion in shock)'))).toBe(true);
-    expect([...cautions.querySelectorAll('[lang="es"]')]).toHaveLength(0);
-  });
-
-  it('ZH sigue mostrando en producción el aviso maestro EN con lang="en"', async () => {
-    vi.stubEnv('DEV', false);
-    await renderAt('/calculator?drug=epinephrine', at, 'zh');
-    // zh es idioma de interfaz revisado: no lleva aviso de estado de idioma; el texto clínico sigue en EN.
-    const cautions = screen.getByTestId('calc-cautions');
-    expect(cautions.textContent).toContain('Off-label in Spain (IV infusion in shock)');
-    expect(cautions.textContent).not.toContain('Uso fuera de ficha');
-    expect([...cautions.querySelectorAll('[lang="en"]')].some((n) => n.textContent?.includes('Off-label in Spain (IV infusion in shock)'))).toBe(true);
-    expect([...cautions.querySelectorAll('[lang="es"]')]).toHaveLength(0);
+  it('una traducción con otra cifra queda bloqueada', async () => {
+    const key = 'Maximum 40 micrograms/kg/min.';
+    const refs = references as Record<string, string[]>;
+    vi.resetModules();
+    vi.doMock('../i18n/infusionReferences.json', () => ({ default: { ...refs, [key]: ['Máximo de 4,0 µg/kg/min.', refs[key]![1]!] } }));
+    try {
+      const fresh = await import('../i18n/infusionTexts');
+      expect(fresh.infusionText(key, 'es')).toEqual({ state: 'blocked' });
+      expect(fresh.infusionText(key, 'pt').state).toBe('draft');
+    } finally { vi.doUnmock('../i18n/infusionReferences.json'); vi.resetModules(); }
   });
 });
 

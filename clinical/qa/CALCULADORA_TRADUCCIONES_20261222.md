@@ -1,0 +1,51 @@
+# Traducciones de la calculadora de perfusiones · 22/12/2026
+
+ID: CALCULADORA-TRADUCCIONES-20261222 v1 · Base: `bf5eedc1` (PR #323). Decisión del propietario, 22/12/2026, 19:20 (Bogotá): «Si» a traducir los textos clínicos de la calculadora a los 14 idiomas, como borrador rotulado y en PR aparte sin fusionar.
+Estado: **borrador automático sin revisión médica** en los 13 idiomas distintos del inglés. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+## Alcance
+
+- 200 textos de `app/src/data/drugs.json`: precauciones, dosis, preparaciones, ejemplos, reglas de módulo y fuentes de los 17 fármacos. El original inglés no cambia.
+- Nuevos: zh, fr, de, it, ru, ja, ko, hi, tr, id, ar (`app/src/i18n/infusionTexts/`). Español y portugués ya existían y pasan a verse en producción.
+- Sustituye la lista cerrada del 18/12/2026, que en producción solo mostraba traducido el aviso de adrenalina fuera de ficha.
+
+## Qué ve el usuario
+
+- El texto en su idioma, con el aviso de borrador sin revisión médica una vez por pantalla.
+- El original inglés, solo si lo pide, junto a cada traducción.
+- Si el original cambia o una cifra no coincide, la traducción se retira y se dice en el idioma activo.
+
+## Decisiones de redacción que debe conocer quien revise
+
+| Punto | Decisión | Motivo |
+| --- | --- | --- |
+| Miles | Sin separador: 1600, 21000. Español y portugués, con espacio | «1,600» se lee 1,6 en alemán, francés, italiano, ruso, turco e indonesio |
+| Decimales | Coma en fr, de, it, ru, tr, id, es y pt; punto en el resto | Igual que las cifras que calcula la app en cada idioma |
+| Unidades | Símbolo internacional: µg, mg, mL, h, min. «Units», con palabra completa; en árabe, en inglés | Permite el control automático y evita la «U» suelta |
+| Adrenalina y noradrenalina | El aviso de confusión añade «epinephrine» y «norepinephrine» entre paréntesis | En diez idiomas el título de la app sigue en inglés |
+| Ruso, presión arterial media | «среднее АД (MAP)», nunca «САД» | «САД» también significa presión sistólica |
+| Árabe | Marca invisible de dirección antes de cada cifra | Evita que intervalos y signos se vean invertidos |
+
+## Correcciones en español y portugués
+
+Nueve textos por idioma. Siete, para igualar cifras, unidades o fuentes con el original (concentración británica de noradrenalina, ajuste renal de milrinona, intervalo de dexmedetomidina, años de SSC y PADIS, DOI). Dos cambiaban el matiz: vasopresina decía «segunda línea» y el original «no es de primera línea»; angiotensina II decía «prefiere» y el original «sugiere». Las demás traducciones previas son más breves que el original y no se han reescrito.
+
+## Defecto corregido en la app
+
+En árabe, la pantalla ponía la cifra detrás de la unidad: «mcg/mL 40», «mg / 100 mL 4». Corregido en la calculadora y en la ficha del fármaco.
+
+## Comprobaciones
+
+| Comprobación | Resultado |
+| --- | --- |
+| Cifras, unidades y orden de los valores de cada unidad, frente al original | 2600 de 2600 textos |
+| Rechazo de cifra cambiada, valores intercambiados, otra unidad, signo perdido y miles leídos como decimal | Correcto, con casos negativos |
+| Idiomas tomados del registro de la app: un idioma o texto nuevo sin traducir hace fallar la prueba | Correcto |
+| Versión de producción a 390 px, 5 fármacos, calculadora y ficha, 14 idiomas | Sin desbordamiento ni textos clínicos en inglés no pedidos |
+
+## Límites
+
+- Un solo lector, el mismo que tradujo. Sin segunda lectura ni revisión por hablante nativo.
+- El control de cifras no detecta una negación perdida, un fármaco cambiado ni una población equivocada.
+- En los diez idiomas con interfaz parcial siguen en inglés los rótulos y las alertas de la calculadora («Dose», «Patient weight»), y en todos los idiomas distintos del inglés no se han revisado las referencias por país ni la referencia IV de la ficha.
+- Impresión y exportación de estas pantallas, sin comprobar.

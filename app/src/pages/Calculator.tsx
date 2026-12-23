@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
+import { ClinicalDraftNotice } from '../components/ClinicalDraftNotice';
 import { ClinicalText } from '../components/ClinicalText';
 import { Icon } from '../components/Icon';
 import { NumberField } from '../components/NumberField';
@@ -13,7 +14,7 @@ import { defaultPreparation, drugs, getDrug } from '../data';
 import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation } from '../data/schema';
 import { formatCanonicalNumber, parseDecimal } from '../lib/format';
 import { numericInputReason } from '../lib/inputReason';
-import { prepLabel } from '../lib/prepLabel';
+import { infusionLabel, prepLabel } from '../lib/prepLabel';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { assessBolus, assessConcentration, assessDose, assessTitrationRange, assessUnitFamily, PLAUSIBILITY_THRESHOLDS, type DosePlausibility } from '../lib/plausibility';
@@ -317,6 +318,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
         <p className="mt-1 text-muted">{t('calc.subtitle')}</p>
       </header>}
 
+      {(!review||!panel)&&<ClinicalDraftNotice />}
+
       {(!review||!panel)&&drug.cautions.length>0&&<section className="card space-y-2 p-4 sm:p-5" aria-label={t('drug.cautions')} data-testid="calc-cautions">
         <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-warn">
           <Icon name="alert" size={16} className="shrink-0" />
@@ -507,7 +510,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                 <div>
                   <div className="bg-primary/10 p-5">
                     <p className="section-title">{t('calc.pumpRate')}</p>
-                    <p className="mt-1 flex items-baseline gap-2">
+                    <p dir="ltr" className="mt-1 flex items-baseline gap-2 rtl:justify-end">
                       <span className="num text-5xl font-extrabold tracking-tight text-primary" data-testid="rate-display">
                         {f.rate(forward.mlPerHourDisplay)}
                       </span>
@@ -528,7 +531,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             ) : (
               <div className="bg-primary/10 p-5">
                 <p className="section-title">{t('calc.deliveredDose')}</p>
-                <p className="mt-1 flex flex-wrap items-baseline gap-2">
+                <p dir="ltr" className="mt-1 flex flex-wrap items-baseline gap-2 rtl:justify-end">
                   <span className="num text-5xl font-extrabold tracking-tight text-primary" data-testid="dose-display">
                     {f.num(reverse.dose, 3)}
                   </span>
@@ -753,9 +756,8 @@ function DoseUnitSelect({ options, value, onChange, label }: { options: DoseUnit
   );
 }
 
-function translatedFormula(formula:string,lang?:string){
- if(lang!=='es'&&lang!=='pt')return formula;
- return formula.replace(/\bdose\b/g,lang==='pt'?'dose':'dosis').replace(/\bweight\b/g,'peso').replace(/\bconcentration\b/g,lang==='pt'?'concentração':'concentración').replace(/\brate\b/g,lang==='pt'?'débito':'ritmo');
+function translatedFormula(formula: string, lang?: string) {
+  return formula.replace(/\b(?:dose|weight|concentration|rate)\b/g, (term) => infusionLabel(term, lang) ?? term);
 }
 function NeedsWeight({ formula }: { formula: string }) {
   const { t,i18n } = useTranslation();
@@ -766,7 +768,7 @@ function NeedsWeight({ formula }: { formula: string }) {
         <Icon name="alert" size={20} /> {t('calc.noWeightTitle')}
       </p>
       <p className="mt-1 text-sm text-muted">{t('calc.noWeightBody')}</p>
-      <p className="mt-3 rounded-xl bg-surface-2 p-3 font-mono text-sm">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
+      <p dir="ltr" className="mt-3 rounded-xl bg-surface-2 p-3 font-mono text-sm">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
     </div>
   );
 }
@@ -777,7 +779,7 @@ function Steps({ steps, formula, render, label }: { steps: CalcStep[]; formula: 
   return (
     <div className="p-5">
       <p className="section-title">{t('calc.arithmetic')}</p>
-      <p className="mt-2 rounded-lg bg-surface-2 px-3 py-2 font-mono text-xs text-muted">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
+      <p dir="ltr" className="mt-2 rounded-lg bg-surface-2 px-3 py-2 font-mono text-xs text-muted">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
       <ol className="mt-3 space-y-2">
         {steps.map((s, i) => (
           <li key={i} className="flex gap-3 text-sm">

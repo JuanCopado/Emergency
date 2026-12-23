@@ -498,7 +498,7 @@
   },
   "languageStatus": {
     "title": "Traducción de la interfaz en borrador",
-    "body": "La interfaz está traducida automáticamente y no ha sido revisada por un clínico. El contenido clínico, las dosis, las calculadoras y las alertas se muestran en el idioma revisado (inglés). Verifique la terminología antes de fiarse de ella."
+    "body": "La interfaz está traducida automáticamente y no ha sido revisada por un clínico. Las alertas y el contenido clínico sin traducir se muestran en inglés. Los textos clínicos traducidos son borradores sin revisión médica y llevan su propio aviso. Verifique la terminología antes de fiarse de ella."
   },
   "noteLanguage": {
     "label": "Idioma de salida de la nota",

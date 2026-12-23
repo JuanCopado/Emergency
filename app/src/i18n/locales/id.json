@@ -91,7 +91,7 @@
   },
   "languageStatus": {
     "title": "Terjemahan antarmuka berupa draf",
-    "body": "Antarmuka diterjemahkan secara otomatis dan belum ditinjau oleh klinisi. Konten klinis, dosis, kalkulator, dan peringatan tetap ditampilkan dalam bahasa yang sudah ditinjau (Inggris). Verifikasi terminologi sebelum mengandalkannya."
+    "body": "Antarmuka diterjemahkan secara otomatis dan belum ditinjau oleh klinisi. Peringatan dan konten klinis yang belum diterjemahkan ditampilkan dalam bahasa Inggris. Teks klinis yang diterjemahkan adalah draf tanpa tinjauan medis dan memiliki pemberitahuan tersendiri. Verifikasi terminologi sebelum mengandalkannya."
   },
   "list": {
     "title": "Obat",

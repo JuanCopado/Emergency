@@ -95,7 +95,7 @@
   },
   "languageStatus": {
     "title": "Übersetzung der Oberfläche als Entwurf",
-    "body": "Die Oberfläche wurde maschinell übersetzt und nicht von einer klinischen Fachperson geprüft. Klinische Inhalte, Dosen, Rechner und Warnhinweise werden weiterhin in der geprüften Sprache (Englisch) angezeigt. Prüfen Sie die Terminologie, bevor Sie sich darauf verlassen."
+    "body": "Die Oberfläche wurde maschinell übersetzt und nicht von einer klinischen Fachperson geprüft. Warnhinweise und nicht übersetzte klinische Inhalte werden auf Englisch angezeigt. Übersetzte klinische Texte sind Entwürfe ohne ärztliche Prüfung und tragen einen eigenen Hinweis. Prüfen Sie die Terminologie, bevor Sie sich darauf verlassen."
   },
   "list": {
     "title": "Arzneimittel",
