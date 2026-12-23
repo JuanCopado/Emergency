@@ -1,5 +1,5 @@
 import {canonicalDecimal,compareDecimals,numericTransport,type ClinicalDecimal} from './clinicalNumber';
-import { alternativesBefore, hasAlternativeAfter, isDetachedRate, isDetachedRemainder, parseMatchedDecimal } from './format';
+import { alternativesBefore, hasAlternativeAfter, isDetachedRate, isDetachedRemainder, isOtherDrugRate, hasSecondRate, parseMatchedDecimal } from './format';
 import { endFiguresAtLineBreaks, separateMeasurements } from './closedMeasurements';
 import { endLossLines, foldAccents, weightChange } from './weightChange';
 // Single FAST resolver (text now, voice later feeds the same function).
@@ -125,7 +125,7 @@ const RATE_DOSE = /(?<![\p{L}\p{N}])(\ufffd*\d{1,6}(?:[.,]\d{1,6})?\ufffd*|\ufff
 function singleDose(text: string): { dose: FastDose | null; conflict: boolean } {
   const live = positive(text, RATE_DOSE);
   // "5 o 10 mcg/min": two doses with one unit are a conflict too.
-  if(live.some(m=>quantity(text,m,m[2])===null||alternativesBefore(text,m.index??0).length>0))return {dose:null,conflict:true};
+  if(live.some(m=>quantity(text,m,m[2])===null||isOtherDrugRate(text,m)||hasSecondRate(text,m)||alternativesBefore(text,m.index??0).length>0))return {dose:null,conflict:true};
   const doses = new Map<string, FastDose>();
   for (const m of live) {
     const value = quantity(text,m,m[2]) ?? NaN;
