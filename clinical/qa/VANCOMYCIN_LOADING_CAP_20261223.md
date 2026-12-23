@@ -1,6 +1,6 @@
 # Carga máxima de vancomicina en meningitis del adulto, necrosis pancreática infectada y sepsis · 23/12/2026
 
-ID: VANCOMYCIN-LOADING-CAP-20261223 v1 · Decisiones VAN-01 a VAN-03. Ninguna dosis cambia; no se modifican los perfiles ni la app.
+ID: VANCOMYCIN-LOADING-CAP-20261223 v2 (choque entre perfiles precisado y resuelto) · Decisiones VAN-01 a VAN-03. Ninguna dosis cambia; no se modifican los perfiles ni la app.
 Petición del propietario, 23/12/2026: «Si» a «¿Preparo la evidencia para decidir si meningitis y pancreatitis pasan de 2 g a 3 g de carga máxima de vancomicina?». Respuesta literal a VAN-01, VAN-02 y VAN-03, 23/12/2026: «SÍ a VAN-01 a VAN-03». No activa nada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 ## Decisiones aceptadas
@@ -44,12 +44,12 @@ Petición del propietario, 23/12/2026: «Si» a «¿Preparo la evidencia para de
 
 - Al pedir VAN-01 se dijo que el tope de meningitis no venía de Gemini, sino del propietario. Solo es cierto para la app: el del perfil ya estaba en la entrega de Gemini del 30/11/2026.
 - Al pedir SEP-VAN-02 solo se citó la guía de 2020. Faltaban NICE NG250 y Payne 2024; se añaden al acta de sepsis.
+- La v1 de esta acta decía que todo paciente con necrosis infectada, shock séptico y alto riesgo de SARM cumplía los dos perfiles (2 g y 3 g). Impreciso: solo ocurre si además hay reacción inmediata grave o SCAR por betalactámicos, porque sin ella el perfil de pancreatitis no usa vancomicina. Resuelto con NSV-01 y NSV-02 ([acta](NECROSIS_SEPSIS_VANCOMYCIN_20261223.md)).
 
 ## Sin resolver
 
 - Meningitis por SARM: la guía de 2020 la incluye en su alcance (máximo 3 g, sin datos de eficacia) y el perfil de meningitis no nombra el SARM. No se dijo en la pregunta al propietario.
 - Meningitis asociada a la asistencia, a neurocirugía o a derivación: el perfil solo indica cambiar a vancomicina con cefepime o meropenem, sin pauta propia. No se dijo en la pregunta al propietario.
-- Un paciente con necrosis infectada, shock séptico y alto riesgo de SARM cumple los dos perfiles: 2 g por uno y 3 g por el otro.
 - La OMS (2026, tabla 11) limita la vancomicina en meningitis del adulto a 4 g/día, o 3 g/día si no se pueden medir niveles. El perfil v1 no recoge un máximo diario. Falta decidir si la carga cuenta en ese total.
 - La matriz de discrepancias del perfil de sepsis v5 no cita NICE NG250 ni Payne 2024: el perfil no se ha tocado.
 

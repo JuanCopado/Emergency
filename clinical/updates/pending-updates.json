@@ -2404,6 +2404,32 @@
       "clinical_release_status": "CLINICALLY_PENDING"
     },
     {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-23",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "PANCREATITIS-PROFILE-V9-20261223",
+      "current_source": "Profile tx-acute-pancreatitis-and-cholangitis-adult v8 (Claude Code revision of 2026-12-22)",
+      "new_source": "ASHP/IDSA/PIDS/SIDP 2020 (doi:10.1093/ajhp/zxaa036); NICE NG250 (2025-09-02); SSC 2026 (doi:10.1007/s00134-026-08361-1); infected severe pancreatitis series 2014 (abstract, doi:10.1016/j.pan.2014.10.003)",
+      "action": "Review-only profile v9 prepared by Claude Code; v8 kept byte for byte. In infected necrosis with sepsis or shock and severe beta-lactam allergy, the vancomycin loading dose is capped at 3 g (300 min) with high MRSA risk and at 2 g (200 min) for any other reason (NSV-01), and is given once across both profiles (NSV-02, safety inference). The owner accepted NSV-01 and NSV-02. See qa/NECROSIS_SEPSIS_VANCOMYCIN_20261223.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a NSV-01 y NSV-02",
+      "owner_response_date": "2026-12-23",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "sepsis-shock",
+      "identified_on": "2026-12-23",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "SEPSIS-PROFILE-V6-20261223",
+      "current_source": "Profile tx-sepsis-septic-shock-adult v5 (Claude Code revision of 2026-12-23)",
+      "new_source": "ASHP/IDSA/PIDS/SIDP 2020 (doi:10.1093/ajhp/zxaa036); NICE NG250 (2025-09-02); SSC 2026 (doi:10.1007/s00134-026-08361-1); infected severe pancreatitis series 2014 (abstract, doi:10.1016/j.pan.2014.10.003)",
+      "action": "Review-only profile v6 prepared by Claude Code; v5 kept byte for byte. The app copy of the profile follows v6; its calculation does not change. In infected necrosis with sepsis or shock and severe beta-lactam allergy, the vancomycin loading dose is capped at 3 g (300 min) with high MRSA risk and at 2 g (200 min) for any other reason (NSV-01), and is given once across both profiles (NSV-02, safety inference). The owner accepted NSV-01 and NSV-02. See qa/NECROSIS_SEPSIS_VANCOMYCIN_20261223.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a NSV-01 y NSV-02",
+      "owner_response_date": "2026-12-23",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
       "module": "spontaneous-intracerebral-hemorrhage",
       "identified_on": "2026-12-23",
       "status": "owner_accepted_bp_target_applied_reconciliation_and_release_pending",
