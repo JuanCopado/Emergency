@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 59,
+  "reachable_by_fast": 63,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -1498,10 +1498,17 @@
     "tx-cap-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1595,10 +1602,14 @@
     "tx-severe-accidental-hypothermia-and-heat-stroke-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1721,12 +1732,25 @@
     "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "bishop",
+     "cisne",
+     "heart",
+     "mascc",
+     "qsofa",
+     "sirs"
+    ],
+    "formulas": [
+     "mgkg-dose"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "angiotensin-ii"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1973,9 +1997,13 @@
     "scales": [
      "lund-browder"
     ],
-    "formulas": []
+    "formulas": [
+     "cardiac-index"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "cardiac-index"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -3564,13 +3592,16 @@
     "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": [
      "anion-gap",
      "do2"
     ]
    },
    "reachable_by_fast": [
+    "heart",
     "anion-gap",
     "do2"
    ],
@@ -3584,6 +3615,7 @@
     "fentanyl",
     "ketamine",
     "midazolam",
+    "morphine",
     "norepinephrine",
     "propofol",
     "vasopressin"
