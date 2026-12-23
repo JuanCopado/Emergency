@@ -17,10 +17,10 @@ Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-inter
 - Avisos medios y bajos de dependencias (`semver`, `terser`, `minimatch`): sin actualizar.
 
 ## Abierto
-- `pancreatitis`: PA-01 a PA-10 aceptadas por el propietario y registro renovado (22/12/2026; próxima revisión 22/03/2027). Traducida a los 13 idiomas restantes como borrador sin revisión médica (`clinical/qa/PANCREATITIS_TRADUCCIONES_20261222.md`). Perfil terapéutico v4 aceptado por el propietario como referencia de adulto; v5 cambia solo la reevaluación en colangitis: 24 h, solo Grado I, y CPRE en 24 h en pancreatitis biliar; sin activar (22/12/2026; `clinical/qa/PANCREATITIS_PROFILE_V5_20261222.md`). v6 añade el estrato de necrosis pancreática infectada (NEC-01 a NEC-08 aceptadas; NEC-04 bloqueada hasta verificar ciprofloxacino IV; sin activar) (`clinical/qa/PANCREATITIS_PROFILE_V6_20261222.md`).
+- `pancreatitis`: PA-01 a PA-10 aceptadas por el propietario y registro renovado (22/12/2026; próxima revisión 22/03/2027). Traducida a los 13 idiomas restantes como borrador sin revisión médica (`clinical/qa/PANCREATITIS_TRADUCCIONES_20261222.md`). Perfil terapéutico v4 aceptado por el propietario como referencia de adulto; v5 cambia solo la reevaluación en colangitis: 24 h, solo Grado I, y CPRE en 24 h en pancreatitis biliar; sin activar (22/12/2026; `clinical/qa/PANCREATITIS_PROFILE_V5_20261222.md`). v6 añade el estrato de necrosis pancreática infectada (NEC-01 a NEC-08 aceptadas; sin activar) (`clinical/qa/PANCREATITIS_PROFILE_V6_20261222.md`). v7 desbloquea NEC-04 con la ficha de ciprofloxacino IV comprobada en ES, PT y US (NEC-09 y NEC-10 aceptadas; sin activar) (`clinical/qa/PANCREATITIS_PROFILE_V7_20261222.md`).
 - Ventanas de revisión: 120 días en cinco marcos o referencias estables; las demás no cambian (`clinical/qa/REVIEW_WINDOW_POLICY_20261222.json`).
 - Antes del 19/01/2027: revisar la evidencia de `blood-gas-image`, `ct-mri-screenshot`, `ecg-image` y `ophthalmology-image`, prorrogados, o bajarlos a amarillo.
-- Vía de ceftriaxona en endocarditis (ESC 2023, IV frente a IV/IM): decisión del propietario.
+- Vía de ceftriaxona en endocarditis: decidida (IV por defecto; IM solo cita literal no ejecutable, #209/7966670678). Consulta a ESC/OUP rectificada el 22/12/2026, sin respuesta.
 - R5-1, R5-2 y G05 siguen abiertos según el histórico; estado no recomprobado en este corte.
 
 Decisiones del propietario: issue #209. Cambios: `clinical/CHANGELOG.md`. Histórico: `docs/coordination/STATE_HISTORICO_20261222.md`.
