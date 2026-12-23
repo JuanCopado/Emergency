@@ -33,4 +33,16 @@ Las guías se cotejaron con la página original el 23/12/2026, después de la re
 ## Fuera de alcance
 
 - Función renal, alergias, diluyente, cobertura de Listeria y monitorización no se evalúan en estas pautas.
-- `febrile-neutropenia-vancomycin-severe-allergy` sigue calculándose solo con el peso.
+
+## Cuarta decisión: vancomicina en neutropenia febril
+
+PR #339, versión examinada `c36df68`. Respuesta literal del Dr. Juan Copado Ceballos, 23/12/2026, en la sesión de trabajo, a esta pregunta: «si». Se limita a este bloqueo: no autoriza fusionar el PR #339 ni cambia el estado clínico.
+
+| ID | Pregunta | Alcance | Respuesta |
+|---|---|---|---|
+| PED-ABX-04 | ¿Aceptas que la vancomicina en neutropenia febril pediátrica solo se calcule con más de 90 días de edad? | `febrile-neutropenia-vancomycin-severe-allergy`: exige fechas de nacimiento y valoración; >90 días. Se mantienen 15 mg/kg cada 6 h y el máximo de 500 mg | SÍ |
+
+- **Hecho:** la guía de neutropenia febril del RCH, leída el 23/12/2026, da 15 mg/kg (máximo 500 mg) cada 6 h y no indica límite de edad. No se ha localizado su fecha de actualización en el texto leído.
+- **Inferencia:** el corte de 90 días procede de la guía de vancomicina del RCH (julio de 2024), que no trata la neutropenia febril en particular.
+- **Discrepancia:** la tabla general del RCH (octubre de 2026) da 15 mg/kg con máximo de 750 mg en el paciente neutropénico mayor de 2 meses con posible infección de la vía. Se conserva el máximo de 500 mg, como ya fija `special-populations.md`.
+- **Sin evaluar:** función renal. La guía de vancomicina se limita a función renal normal y pide consultar a un especialista en la insuficiencia renal moderada o grave.

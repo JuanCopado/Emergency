@@ -1927,7 +1927,7 @@ class ModularCoreTests(unittest.TestCase):
         self.assertAlmostEqual(p['dose'], 2000.0)
         c = pediatric_antibiotic_calculate('febrile-neutropenia-cefepime', 20)
         self.assertAlmostEqual(c['dose'], 1000.0)
-        v = pediatric_antibiotic_calculate('febrile-neutropenia-vancomycin-severe-allergy', 50)
+        v = pediatric_antibiotic_calculate('febrile-neutropenia-vancomycin-severe-allergy', 50, context={'birth_date': '2014-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(v['dose'], 500.0)
 
 
