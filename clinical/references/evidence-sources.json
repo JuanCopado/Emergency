@@ -146,6 +146,25 @@
       ]
     },
     {
+      "source_id": "src-0a0d9b01",
+      "title": "SBC Guideline on the Analysis and Issuance of Electrocardiographic Reports",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://doi.org/10.36660/abc.20220623",
+      "persistent_id": "doi:10.36660/abc.20220623",
+      "version": "2022; selected ACC/AHA/RCUK and primary ECG sources scoped in ECG-REF-20261223 v1; ECG-PT acceptance preserved",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "ecg-image"
+      ]
+    },
+    {
       "source_id": "src-0c79c241",
       "title": "ERC/RCUK special circumstances in resuscitation; Wilderness Medical Society heat illness guideline",
       "organization": "ERC",
@@ -716,25 +735,6 @@
       ]
     },
     {
-      "source_id": "src-40eb0cd3",
-      "title": "SBC Guideline on the Analysis and Issuance of Electrocardiographic Reports",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://doi.org/10.36660/abc.20220623",
-      "persistent_id": "doi:10.36660/abc.20220623",
-      "version": "2022; selected ACC/AHA/RCUK and primary ECG sources scoped in ECG-REF-20261120 v1; ECG-PT acceptance preserved",
-      "publication_date": null,
-      "last_verified": "2026-11-20",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "ecg-image"
-      ]
-    },
-    {
       "source_id": "src-42315ec5",
       "title": "GINA Strategy Report 2026",
       "organization": null,
@@ -773,6 +773,25 @@
       ]
     },
     {
+      "source_id": "src-4ccf71a8",
+      "title": "College of Optometrists: Annex 4, Urgency of Referrals Table",
+      "organization": null,
+      "source_type": "other",
+      "url": "https://www.college-optometrists.org/clinical-guidance/guidance/guidance-annexes/annex-4-urgency-of-referrals-table",
+      "persistent_id": null,
+      "version": "Online table consulted 2026-12-23; selected 2020-2026 AAO/AHA/College sources scoped in EYE-REF-20261223 v1",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "ophthalmology-image"
+      ]
+    },
+    {
       "source_id": "src-4dcb9b70",
       "title": "ENTUK/BLA adult acute severe sore throat guideline; Oxford University Hospitals serious deep neck space infection guidance; AAO-HNSF clinical practice guideline epistaxis; NICE NG98 adult hearing loss recommendations",
       "organization": "NICE",
@@ -789,6 +808,25 @@
       "compound_identity": true,
       "modules": [
         "ent-emergencies"
+      ]
+    },
+    {
+      "source_id": "src-4fac94bc",
+      "title": "AARC Clinical Practice Guideline: Blood Gas Analysis and Hemoximetry",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://doi.org/10.4187/respcare.02786",
+      "persistent_id": "doi:10.4187/respcare.02786",
+      "version": "2013; AARC capillary sampling 2022, ANZSRS 2024 and Global ARDS 2024 scoped in GAS-REF-20261223 v1",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "blood-gas-image"
       ]
     },
     {
@@ -906,25 +944,6 @@
       ]
     },
     {
-      "source_id": "src-5d90bed6",
-      "title": "AARC Clinical Practice Guideline: Blood Gas Analysis and Hemoximetry",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://doi.org/10.4187/respcare.02786",
-      "persistent_id": "doi:10.4187/respcare.02786",
-      "version": "2013; AARC capillary sampling 2022, ANZSRS 2024 and Global ARDS 2024 scoped in GAS-REF-20261120 v1",
-      "publication_date": null,
-      "last_verified": "2026-11-20",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "blood-gas-image"
-      ]
-    },
-    {
       "source_id": "src-5f663270",
       "title": "HRS lead management/extraction2026; AHA CIED2024; RCUK special circumstances2025",
       "organization": "Resuscitation Council UK",
@@ -960,25 +979,6 @@
       "compound_identity": true,
       "modules": [
         "aki-nephrology"
-      ]
-    },
-    {
-      "source_id": "src-646c2ba0",
-      "title": "ACS Best Practices Guidelines: Management of Traumatic Brain Injury",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://www.facs.org/media/vgfgjpfk/best-practices-guidelines-traumatic-brain-injury.pdf",
-      "persistent_id": null,
-      "version": "2024, Imaging pp. 12-14; ACR head CT 2025 and DICOM PS3.3 2026d scoped in CT-REF-20261120 v1",
-      "publication_date": null,
-      "last_verified": "2026-11-20",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "ct-mri-screenshot"
       ]
     },
     {
@@ -2510,6 +2510,25 @@
       ]
     },
     {
+      "source_id": "src-caecb5b9",
+      "title": "ACS Best Practices Guidelines: Management of Traumatic Brain Injury",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://www.facs.org/media/vgfgjpfk/best-practices-guidelines-traumatic-brain-injury.pdf",
+      "persistent_id": null,
+      "version": "2024, Imaging pp. 12-14; ACR head CT 2025 and DICOM PS3.3 2026e scoped in CT-REF-20261223 v1",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "ct-mri-screenshot"
+      ]
+    },
+    {
       "source_id": "src-cbim-evaluation-2026",
       "title": "CBI-M CENTER-TBI/TRACK-TBI evaluation",
       "organization": "Pisica et al.",
@@ -3003,25 +3022,6 @@
       "compound_identity": true,
       "modules": [
         "endocrine-metabolic"
-      ]
-    },
-    {
-      "source_id": "src-e1c74e04",
-      "title": "College of Optometrists: Annex 4, Urgency of Referrals Table",
-      "organization": null,
-      "source_type": "other",
-      "url": "https://www.college-optometrists.org/clinical-guidance/guidance/guidance-annexes/annex-4-urgency-of-referrals-table",
-      "persistent_id": null,
-      "version": "Online table consulted 2026-11-20; selected 2020-2026 AAO/AHA/College sources scoped in EYE-REF-20261120 v1",
-      "publication_date": null,
-      "last_verified": "2026-11-20",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "ophthalmology-image"
       ]
     },
     {
@@ -5543,7 +5543,7 @@
     ],
     "blood-gas-image": [
       {
-        "source_id": "src-5d90bed6",
+        "source_id": "src-4fac94bc",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5718,7 +5718,7 @@
     ],
     "ct-mri-screenshot": [
       {
-        "source_id": "src-646c2ba0",
+        "source_id": "src-caecb5b9",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5768,7 +5768,7 @@
     ],
     "ecg-image": [
       {
-        "source_id": "src-40eb0cd3",
+        "source_id": "src-0a0d9b01",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5910,7 +5910,7 @@
     ],
     "ophthalmology-image": [
       {
-        "source_id": "src-e1c74e04",
+        "source_id": "src-4ccf71a8",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
