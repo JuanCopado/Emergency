@@ -55,9 +55,9 @@ describe('adrenalina 40 microgramos/mL · receta y fuentes', () => {
 
   it('cada receta declara ampollas de 1 mg/1 mL, su volumen final, el diluyente y la base', () => {
     const [bag100, bag200] = epi.preparations;
-    expect(bag100!.note).toMatch(/^4 ampoules of 1 mg\/1 mL \(4 mg\) to a final volume of 100 mL = 40 micrograms\/mL of epinephrine base \(NSW Health CEC, 2026\)/);
+    expect(bag100!.note).toMatch(/^4 ampoules of 1 mg\/1 mL \(4 mg\) to a final volume of 100 mL = 40 micrograms\/mL of epinephrine base \(NSW Health CEC, 2026; consulted 22\/12\/2026, public access withdrawn afterwards\)/);
     expect(bag200!.note).toMatch(/^8 ampoules of 1 mg\/1 mL \(8 mg\) to a final volume of 200 mL = 40 micrograms\/mL of epinephrine base/);
-    expect(bag200!.note).toContain('Not printed in the NSW Health table');
+    expect(bag200!.note).toContain('Not printed in the NSW Health table (consulted 22/12/2026, public access withdrawn afterwards).');
     for (const p of epi.preparations) expect(p.diluent).toMatch(/^Glucose 5% or sodium chloride 0\.9%.*does not recommend saline alone\.$/);
   });
 
@@ -65,6 +65,27 @@ describe('adrenalina 40 microgramos/mL · receta y fuentes', () => {
     const all = JSON.stringify(epi) + JSON.stringify(refs);
     expect(all).not.toMatch(/every 30 minutes over|12[-–]24 h|cada 30 min|a cada 30 min/);
     expect(JSON.stringify(epi)).not.toMatch(/pharmacy/i);
+  });
+});
+
+// Independent audit of PR #323, 23/12/2026.
+describe('correcciones de la auditoría', () => {
+  it('NSW Health consta con la fecha de consulta y la retirada del acceso, también traducido', () => {
+    const notes = getDrug('epinephrine')!.preparations.map((p) => p.note!);
+    expect(notes).toHaveLength(2);
+    for (const note of notes) {
+      expect(note).toContain('consulted 22/12/2026, public access withdrawn afterwards');
+      expect(refs[note]![0]).toContain('consultada el 22/12/2026, acceso público retirado después');
+      expect(refs[note]![1]).toContain('consultada em 22/12/2026, acesso público retirado depois');
+    }
+  });
+
+  it('la protección de la luz se refiere a las ampollas, no a la mezcla', () => {
+    const text = starts('epinephrine', 'Use immediately after dilution');
+    expect(text).toContain('Keep the ampoules in their original packaging to protect them from light.');
+    expect(text).not.toContain('and protect from light');
+    expect(refs[text]![0]).toContain('Conservar las ampollas en su embalaje original para protegerlas de la luz.');
+    expect(refs[text]![1]).toContain('Conservar as ampolas na embalagem de origem para as proteger da luz.');
   });
 });
 
