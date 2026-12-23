@@ -7,7 +7,7 @@ Petición del propietario, 23/12/2026: «Si» a «¿Preparo la evidencia para de
 
 | ID | Dónde | Decisión | Origen del límite |
 | --- | --- | --- | --- |
-| VAN-01 | Meningitis: perfil v1 y primera dosis de la app (`app/src/treatment-plans/sncB.ts`) | Mantener 2 g de carga máxima | Límite conservador fijado por el propietario el 16/12/2026 (P2, [acta](IMP12_SNCB_RESIDUAL_20261216.md)) |
+| VAN-01 | Meningitis: perfil v1 y primera dosis de la app (`app/src/treatment-plans/sncB.ts`) | Mantener 2 g de carga máxima | Perfil: ya figuraba en la entrega de Gemini del 30/11/2026. App: límite conservador del propietario, registrado el 16/12/2026 (P2, [acta](IMP12_SNCB_RESIDUAL_20261216.md)) |
 | VAN-02 | Necrosis pancreática infectada: perfil v8, NEC-11 | Mantener 2 g de carga máxima | Aceptado el 22/12/2026 ([acta](PANCREATITIS_PROFILE_V8_20261222.md)), entonces como inferencia de ficha |
 | VAN-03 | Sepsis: perfil v5, SEP-VAN-02 | Mantener 3 g de carga máxima solo con alto riesgo de SARM, como hasta ahora, y completar su acta | Aceptado el 23/12/2026 ([acta](SEPSIS_PROFILE_V5_20261223.md)) con evidencia incompleta |
 
@@ -36,18 +36,19 @@ Petición del propietario, 23/12/2026: «Si» a «¿Preparo la evidencia para de
 
 ## Por qué
 
-- Los 3 g solo tienen respaldo directo en SARM grave, que es la condición del perfil de sepsis. El perfil de meningitis usa vancomicina por neumococo resistente y no contempla SARM.
-- Ninguna guía consultada de meningitis o de infección intraabdominal fija 3 g.
+- Los 3 g solo tienen respaldo directo en SARM grave, que es la condición del perfil de sepsis. El perfil de meningitis y la app usan vancomicina por neumococo resistente en la meningitis comunitaria.
+- Ninguna guía consultada de meningitis o de infección intraabdominal fija 3 g de carga.
 - **Inferencias:** el tope de 2 g actúa por encima de 67 kg (a 30 mg/kg) u 80 kg (a 25 mg/kg). Con 100 kg son 20 mg/kg y con 120 kg, el máximo de la app, 16,7 mg/kg. Por encima de 100 kg puede quedarse corto: se recomienda determinar niveles pronto antes que subir la carga.
 
 ## Correcciones a lo dicho antes al propietario
 
-- El tope de meningitis no procede de la entrega de Gemini: lo fijó el propietario el 16/12/2026.
+- Al pedir VAN-01 se dijo que el tope de meningitis no venía de Gemini, sino del propietario. Solo es cierto para la app: el del perfil ya estaba en la entrega de Gemini del 30/11/2026.
 - Al pedir SEP-VAN-02 solo se citó la guía de 2020. Faltaban NICE NG250 y Payne 2024; se añaden al acta de sepsis.
 
 ## Sin resolver
 
-- Meningitis por SARM: la guía de 2020 la incluye en su alcance (máximo 3 g, sin datos de eficacia) y el perfil de meningitis no la contempla. Este matiz no figuraba en la pregunta al propietario.
+- Meningitis por SARM: la guía de 2020 la incluye en su alcance (máximo 3 g, sin datos de eficacia) y el perfil de meningitis no nombra el SARM. No se dijo en la pregunta al propietario.
+- Meningitis asociada a la asistencia, a neurocirugía o a derivación: el perfil solo indica cambiar a vancomicina con cefepime o meropenem, sin pauta propia. No se dijo en la pregunta al propietario.
 - Un paciente con necrosis infectada, shock séptico y alto riesgo de SARM cumple los dos perfiles: 2 g por uno y 3 g por el otro.
 - La OMS (2026, tabla 11) limita la vancomicina en meningitis a 4 g/día, o 3 g/día si no se pueden medir niveles. El perfil v1 no recoge un máximo diario. Falta decidir si la carga cuenta en ese total.
 - La matriz de discrepancias del perfil de sepsis v5 no cita NICE NG250 ni Payne 2024: el perfil no se ha tocado.
