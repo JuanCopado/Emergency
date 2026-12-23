@@ -54,7 +54,9 @@ permissions:
 jobs:
   ui:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 22/12/2026: the job took 19.3 min in PR302 and was cancelled at 20 min in PR330 with no failed check. Steps and checks are unchanged.
+    # Owner authorization: 22/12/2026, 22:24 (Bogota), issue #209, comment 7977824527.
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: app

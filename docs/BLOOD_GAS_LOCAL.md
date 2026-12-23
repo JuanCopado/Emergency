@@ -49,7 +49,7 @@ red del navegador ni del sistema operativo.
 
 Usar un entorno Python virtual compatible con los requisitos clínicos de la
 base. Los requisitos de T05 están fijados en
-`clinical/requirements-blood-gas.txt`: Pillow 13.0.0, pypdf 6.21.4,
+`clinical/requirements-blood-gas.txt`: Pillow 13.0.0, pypdf 7.2.0,
 pypdfium2 5.13.0 y reportlab 5.0.1. El pin de reportlab coincide con PR32.
 
 Desde la raíz del repositorio, con ese entorno activado:
