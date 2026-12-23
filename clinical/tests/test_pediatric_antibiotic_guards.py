@@ -1,4 +1,4 @@
-"""Synthetic boundary tests for three weight-based pediatric antibiotic guards."""
+"""Synthetic boundary tests for four weight-based pediatric antibiotic guards."""
 
 from datetime import date, timedelta
 import json
@@ -16,6 +16,7 @@ NEWBORN = "sepsis-newborn-community-ceftriaxone"
 PYELO = "pyelonephritis-ceftriaxone"
 PYELO_BY_SYNDROME = "pyelonephritis-ceftriaxone-3m-11y"
 VANCOMYCIN = "meningitis-vancomycin-pneumococcal-risk"
+NEUTROPENIA = "febrile-neutropenia-vancomycin-severe-allergy"
 BY_SYNDROME = ROOT / "qa/pediatric-antibiotics-by-syndrome.json"
 TODAY = date(2026, 11, 15)
 
@@ -41,13 +42,13 @@ class GuardCase(unittest.TestCase):
 
 class SharedContract(GuardCase):
     def test_weight_alone_never_returns_a_dose(self):
-        for entry, weight in ((NEWBORN, 3), (PYELO, 4), (VANCOMYCIN, 3.5)):
+        for entry, weight in ((NEWBORN, 3), (PYELO, 4), (VANCOMYCIN, 3.5), (NEUTROPENIA, 3.5)):
             for context in (None, [], "context"):
                 with self.subTest(entry=entry, context=context):
                     self.reject("CONTEXT_REQUIRED", entry, weight, context)
 
     def test_dates_are_explicit_strict_iso_and_ordered(self):
-        for entry in (NEWBORN, PYELO, VANCOMYCIN):
+        for entry in (NEWBORN, PYELO, VANCOMYCIN, NEUTROPENIA):
             for bad in (None, 20261105, "05/11/2026", "20261105", "2026-11-5"):
                 with self.subTest(entry=entry, bad=bad):
                     self.reject("AGE_CONTEXT_REQUIRED", entry, 5, newborn(birth_date=bad))
@@ -55,7 +56,8 @@ class SharedContract(GuardCase):
             self.reject("INVALID_AGE_CONTEXT", entry, 5, newborn(birth_date="2026-11-16"))
 
     def test_result_keeps_pending_status_without_returning_dates(self):
-        for entry, weight, context in ((NEWBORN, 3, newborn()), (PYELO, 20, aged(3000)), (VANCOMYCIN, 20, aged(3000))):
+        for entry, weight, context in ((NEWBORN, 3, newborn()), (PYELO, 20, aged(3000)), (VANCOMYCIN, 20, aged(3000)),
+                                       (NEUTROPENIA, 20, aged(3000))):
             with self.subTest(entry=entry):
                 result = calculate(entry, weight, context=context)
                 self.assertEqual(result["clinical_status"], "CLINICAL_REVIEW_REQUIRED")
@@ -140,6 +142,20 @@ class MeningitisVancomycin(GuardCase):
 
     def test_maximum_dose_is_unchanged(self):
         self.assertEqual(calculate(VANCOMYCIN, 60, context=aged(5000))["dose"], 750)
+
+
+class FebrileNeutropeniaVancomycin(GuardCase):
+    def test_age_must_exceed_ninety_days(self):
+        for days in (0, 89, 90):
+            self.reject("OUTSIDE_VERIFIED_AGE_SCOPE", NEUTROPENIA, 5, aged(days))
+        self.assertEqual(calculate(NEUTROPENIA, 5, context=aged(91))["dose"], 75)
+
+    def test_oncology_maximum_stays_at_500_mg(self):
+        for weight, dose in ((33, 495), (34, 500), (60, 500)):
+            self.assertEqual(calculate(NEUTROPENIA, weight, context=aged(5000))["dose"], dose)
+
+    def test_companion_regimens_keep_their_arithmetic(self):
+        self.assertEqual(calculate("febrile-neutropenia-piptazo", 20)["dose"], 2000)
 
 
 class CommandLine(unittest.TestCase):
