@@ -14,7 +14,7 @@ COMMANDS = [
     ('clinical/qa/run_functional_v144.py', ['--output', 'O']),
     ('clinical/scripts/clinical_note_diagnostic_engine.py', ['I']),
     ('clinical/scripts/pediatric_antibiotic_calculator.py', ['SYNTHETIC', '20', '--registry', 'I', '--context-json', 'I']),
-    ('clinical/scripts/pediatric_bolus_calculator.py', ['SYNTHETIC', '20', '--registry', 'I']),
+    ('clinical/scripts/pediatric_bolus_calculator.py', ['SYNTHETIC', '20', '--registry', 'I', '--context-json', 'I']),
     ('clinical/scripts/pediatric_pump_table.py', ['SYNTHETIC', '20', '--registry', 'I']),
     ('clinical/scripts/pediatric_outpatient_calculator.py', ['SYNTHETIC', 'I', '--product-json', 'I', '--active-medications-json', 'I']),
     ('clinical/scripts/pediatric_outpatient_alert_engine.py', ['SYNTHETIC', 'I', '--product-json', 'I', '--active-medications-json', 'I']),

@@ -5,14 +5,14 @@
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
   "modules": 132,
-  "with_dose_statements": 96,
-  "dose_statements": 1718,
-  "cited": 484,
-  "pending_fields": 1234,
+  "with_dose_statements": 101,
+  "dose_statements": 1805,
+  "cited": 523,
+  "pending_fields": 1282,
   "by_support": {
    "all_cited_in_bullet": 6,
-   "module_primary_source_only": 90,
-   "no_dose_statements": 35,
+   "module_primary_source_only": 95,
+   "no_dose_statements": 30,
    "no_module_text": 1
   }
  },
@@ -176,12 +176,11 @@
   {
    "module_id": "spontaneous-intracerebral-hemorrhage",
    "registry_primary_source": "ESO/EANS guideline on spontaneous intracerebral haemorrhage plus AHA/ASA spontaneous ICH guideline",
-   "registry_status": "green",
+   "registry_status": "yellow",
    "bullets": 41,
    "dose_statements": 21,
-   "cited": 1,
+   "cited": 2,
    "pending_evidence_fields": [
-    "In adults with mild-to-moderate spontaneous ICH presenting with SBP 150--220 mm Hg, begin smooth, sustained lowering early when no contraindication exists, aim near 140 mm Hg and maintain 130--150 mm Hg. Avoid large fluc",
     "Other guideline position (not selected over the preceding line): ESO/EANS 2025, Eur Stroke J 10(4), p.1017 (PDF p.11), Expert consensus statements (15/15; no independent GRADE): in minor or moderate spontaneous ICH with ",
     "If nicardipine is locally compatible, 20 mg to a final volume of 100 mL = 0.2 mg/mL: 5 mg/h = 25 mL/h; increase by 2.5 mg/h = 12.5 mL/h every 5--15 minutes to a usual maximum 15 mg/h = 75 mL/h. The alternative 20 mg/200 ",
     "Seek immediate neurosurgical/neurocritical input. Cerebellar ICH with neurologic deterioration, brainstem compression, hydrocephalus or volume above about 15 mL requires urgent operative evaluation for evacuation with or",
@@ -2258,21 +2257,37 @@
    "module_id": "soft-tissue-infections",
    "registry_primary_source": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
    "registry_status": "green",
-   "bullets": 3,
-   "dose_statements": 0,
+   "bullets": 34,
+   "dose_statements": 9,
    "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "pending_evidence_fields": [
+    "**3A-ST02 | WSES/SIS-E 2018 | WSES; international; LRINEC and its limits | suspected necrotizing infection; age not declared | 1C (severity scores in general); LRINEC data ungraded | printed p. 11, 13 / PDF p. 11, 13; 3A",
+    "**3A-ST07 | WSES/SIS-E 2018 | WSES; international; timing of source control | high suspicion of necrotizing infection; sepsis or septic shock from NSSTI; age not declared | 1B as printed for the paragraph | printed p. 13",
+    "**3A-ST10 | WSES/SIS-E 2018 | WSES; international; anti-MRSA agent in necrotizing infection | clinically suspected necrotizing infection; age not declared | 2C; 1B | printed p. 16-17 / PDF p. 16-17; 3A_A10_WSES_SISE_PART",
+    "**3A-ST15 | WSES/SIS-E 2018 | WSES; international; re-exploration | necrotizing infection; age not declared | 1C; narrative ungraded | printed p. 14 / PDF p. 14; 3A_A10_WSES_SISE_PARTES_BLANDAS_2018.pdf:** Consider plann",
+    "**3A-ST16 | BOA/BAPRAS BOAST, July 2025 | UK; review, failure to improve and unfit patients | necrotising infection (limbs, pectoral or pelvic girdle); age not declared | ungraded | printed p. not numbered / PDF p. 1; 3A",
+    "**3A-ST25 | WSES/SIS-E 2018 | WSES; international; when to cover MRSA; agents | complicated SSTI or SSTI requiring MRSA coverage; age not declared | 1C; oral 1A/1B; IV 1A | printed p. 8-9 / PDF p. 8-9; 3A_A10_WSES_SISE_P",
+    "**3A-ST26 | WSES/SIS-E 2018 | WSES; international; MRSA oral doses as listed | MRSA infection (list on p. 10); age not declared | ungraded | printed p. 10 / PDF p. 10; 3A_A10_WSES_SISE_PARTES_BLANDAS_2018.pdf:** Narrativ",
+    "**3A-ST27 | WSES/SIS-E 2018 | WSES; international; MRSA intravenous doses as listed | MRSA infection (list on p. 10); p. 17 refers back to these paragraphs for MRSA in necrotizing infection; age not declared | list ungra",
+    "**3A-ST29 | WSES/SIS-E 2018 | WSES; international; bite wounds: early antibiotics (expert narrative) | bite wounds; age not declared | ungraded | printed p. 8 / PDF p. 8; 3A_A10_WSES_SISE_PARTES_BLANDAS_2018.pdf:** Despi"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "orthopedic-emergencies",
    "registry_primary_source": "NICE non-complex and complex fracture guidance plus specialty standards",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 0,
-   "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "bullets": 40,
+   "dose_statements": 10,
+   "cited": 5,
+   "pending_evidence_fields": [
+    "**3A-OR07 | BOAST compartment syndrome 2025 | UK; inconclusive signs and pressure measurement | inconclusive signs or incomplete assessment; age not declared | ungraded | printed unnumbered / PDF p. 1; 3A_A03_BOA_COMPART",
+    "**3A-OR14 | BOAST open fractures 2017 | UK; open fracture: antibiotic timing and wound handling | open fractures of long bones, hindfoot or midfoot; age not declared | ungraded | printed unnumbered / PDF p. 1; 3A_A04_BOA",
+    "**3A-OR19 | BOAST open fractures 2017 | UK; timing of debridement, to plan referral and transfer | open fractures of long bones, hindfoot or midfoot; age not declared | ungraded | printed unnumbered / PDF p. 1; 3A_A04_BO",
+    "**3A-OR28 | SANJO (EBJIS) 2023, not peer-reviewed | Europe; samples and priority | suspected native joint septic arthritis; age not declared | B1/B2/C2 | printed pp. 31-32 / PDF pp. 3-4; 3A_A05_SANJO_ARTRITIS_SEPTICA_202",
+    "**3A-OR32 | SANJO (EBJIS) 2023, not peer-reviewed | Europe; joint decompression and surgical timing | native joint septic arthritis; age not declared | B2/D2/C2 | printed pp. 31, 33 / PDF pp. 3, 5; 3A_A05_SANJO_ARTRITIS_"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "acute-musculoskeletal-pain",
@@ -2298,31 +2313,69 @@
    "module_id": "geriatric-emergencies",
    "registry_primary_source": "British Geriatrics Society Silver BookII holistic assessment; NICE NG249 falls assessment/prevention; IDSA asymptomatic bacteriuria guideline",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 0,
+   "bullets": 13,
+   "dose_statements": 7,
    "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "pending_evidence_fields": [
+    "**3D-GE01 | STOPP/START version 3, 2023 (published correction 10.1007/s41999-023-00812-y not available; this PDF prints 'corrected publication 2023', changes not verified) | Europe; scope | older people, particularly wit",
+    "**3D-GE02 | STOPP/START version 3, 2023 (published correction 10.1007/s41999-023-00812-y not available; this PDF prints 'corrected publication 2023', changes not verified) | Europe; limits | older people | ungraded | pri",
+    "**3D-GE03 | AGS Beers Criteria, 2023 (PMC author manuscript, own pagination) | United States; scope | adults 65 years old and older | ungraded | manuscript p. 1 and 3 / PDF p. 1 and 3; 3D_D07_AGS_BEERS_2023.pdf:** Cited ",
+    "**3D-GE04 | AGS Beers Criteria, 2023 (PMC author manuscript, own pagination) | United States; meaning of avoid | adults 65 years old and older | ungraded | manuscript p. 10-11 / PDF p. 10-11; 3D_D07_AGS_BEERS_2023.pdf:**",
+    "**3D-GE05 | AGS Beers Criteria, 2023 (PMC author manuscript, own pagination) | United States; whole regimen | adults 65 years old and older | ungraded | manuscript p. 11 / PDF p. 11; 3D_D07_AGS_BEERS_2023.pdf:** Judge ap",
+    "**3D-GE06 | AGS Beers Criteria, 2023 (PMC author manuscript, own pagination) | United States; behavioral symptoms | older adults with dementia or delirium | narrative ungraded; formal antipsychotic criteria Strong, quali",
+    "**3D-GE07 | AGS Beers Criteria, 2023 (PMC author manuscript, own pagination) | United States; stopping drugs | older adults | ungraded | manuscript p. 11 / PDF p. 11; 3D_D07_AGS_BEERS_2023.pdf:** Deprescribing involves m"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "delirium",
    "registry_primary_source": "NICE CG103; 4AT developer user guide; ICU Delirium and Cognitive Impairment Study Group monitoring resources; MHRA haloperidol delirium safety reminder; SCCM PADIS focused update; CIMA haloperidol product contraindications",
    "registry_status": "green",
-   "bullets": 9,
-   "dose_statements": 0,
+   "bullets": 25,
+   "dose_statements": 17,
    "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "pending_evidence_fields": [
+    "**Medication is conditional:** severe distress or immediate danger after ineffective/inappropriate de-escalation may justify a short course of haloperidol under the selected RCM, lowest appropriate dose and cautious reas",
+    "**3D-DE01 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; scope | ED patients 65 years or older with possible delirium | ungraded | printed p. 3-4, 14 of 19 / PDF p. 3-4",
+    "**3D-DE02 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; risk stratification, Delirium Risk Score | older adults presenting to the ED | Conditional recommendation, FOR;",
+    "**3D-DE03 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; risk stratification, Zucchelli | adults over 65 admitted to the ED observation unit | Conditional recommendatio",
+    "**3D-DE04 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; risk stratification, REDEEM | adults over 75 presenting to the ED; not evaluated in ages 65-74 | Conditional re",
+    "**3D-DE05 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; limits of risk stratification | older ED patients | ungraded | printed p. 7-8 of 19 / PDF p. 7-8; 3D_D05_GED2_D",
+    "**3D-DE06 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; diagnostic tools | older adults in the ED | Conditional recommendation, FOR; very low certainty | printed p. 6-",
+    "**3D-DE07 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; 4AT | older ED patients | ungraded | printed p. 9-10 of 19 / PDF p. 9-10; 3D_D05_GED2_DELIRIUM_2026.pdf:** 4AT ",
+    "**3D-DE08 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; bCAM and mCAM | older ED patients | ungraded | printed p. 10-11 of 19 / PDF p. 10-11; 3D_D05_GED2_DELIRIUM_2026",
+    "**3D-DE09 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; CAM-ICU | older ED patients | ungraded | printed p. 10-11 of 19 / PDF p. 10-11; 3D_D05_GED2_DELIRIUM_2026.pdf:*",
+    "**3D-DE10 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; RASS | older ED patients | ungraded | printed p. 11-12 of 19 / PDF p. 11-12; 3D_D05_GED2_DELIRIUM_2026.pdf:** R",
+    "**3D-DE11 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; Delirium Triage Screen | older adults in the ED | Conditional recommendation, FOR; very low certainty (rule-out",
+    "**3D-DE12 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; applying the tests | older ED patients | ungraded | printed p. 11-12 of 19 / PDF p. 11-12; 3D_D05_GED2_DELIRIUM",
+    "**3D-DE13 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; head CT | undifferentiated older ED patient with delirium or altered mental status | Conditional recommendation",
+    "**3D-DE14 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; head CT, focal findings | older ED patients with delirium | ungraded (algorithm and evidence text) | printed p.",
+    "**3D-DE15 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; head CT, yield and harms | older ED patients with delirium or altered mental status | ungraded | printed p. 12-",
+    "**3D-DE16 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; head CT, limited resources | patient with delirium without an obvious cause at a facility without CT | ungraded"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "syncope-falls-frailty",
    "registry_primary_source": "NICE CG109 transient loss of consciousness over16; ESC syncope guideline; NICE NG249 falls assessment/prevention",
    "registry_status": "green",
-   "bullets": 7,
-   "dose_statements": 0,
-   "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "bullets": 49,
+   "dose_statements": 44,
+   "cited": 33,
+   "pending_evidence_fields": [
+    "Do not order routine broad laboratory panels, EEG or head CT for uncomplicated syncope without findings that indicate them. Continuous monitoring and urgent cardiac assessment are warranted for high-risk ECG, exertional/",
+    "A clear uncomplicated reflex/postural diagnosis may support discharge after stable reassessment, appropriate trigger/medicine advice and reliable follow-up. Any TLoC, including a single episode, without a firm diagnosis ",
+    "**3D-FA07 | World Falls Guidelines 2022 | international; history after a fall | older adults presenting with a fall or related injury | GRADE E | printed p. 8 / PDF p. 8; 3D_D04_WFG_CAIDAS_2022.pdf:** Ask about details o",
+    "**3D-FA08 | World Falls Guidelines 2022 | international; high-risk criteria | older adults with a fall, including emergency department presentations | GRADE E | printed p. 8 / PDF p. 8; 3D_D04_WFG_CAIDAS_2022.pdf:** Rega",
+    "**3D-FA09 | World Falls Guidelines 2022 | international; acute cause and frailty | older adults with a fall | ungraded | printed p. 10 / PDF p. 10; 3D_D04_WFG_CAIDAS_2022.pdf:** A fall may be the presenting feature of an",
+    "**3D-FA10 | World Falls Guidelines 2022 | international; gait and balance stratification | community-dwelling older adults whose fall is not severe | GRADE 1A (gait speed); GRADE 1B (TUG) | printed p. 9 / PDF p. 9; 3D_D0",
+    "**3D-FA11 | World Falls Guidelines 2022 | international; orthostatic blood pressure | older adults in multifactorial falls assessment | ungraded | printed p. 16 / PDF p. 16; 3D_D04_WFG_CAIDAS_2022.pdf:** Measure supine a",
+    "**3D-FA12 | World Falls Guidelines 2022 | international; cardiovascular assessment | older adults in multifactorial falls assessment | GRADE 1B; 1C; 1A | printed p. 15 / PDF p. 15; 3D_D04_WFG_CAIDAS_2022.pdf:** Initially",
+    "**3D-FA13 | World Falls Guidelines 2022 | international; medication | older adults in falls assessment | GRADE 1B; 1C | printed p. 14 / PDF p. 14; 3D_D04_WFG_CAIDAS_2022.pdf:** Assess fall history and fall risk before pr",
+    "**3D-FA14 | World Falls Guidelines 2022 | international; long lie | older adults who lay on the floor | ungraded | printed p. 21 / PDF p. 21; 3D_D04_WFG_CAIDAS_2022.pdf:** A lie of more than 1 hour is associated with deh",
+    "**3D-FA15 | World Falls Guidelines 2022 | international; admitted patients | hospitalised older adults >65 years | GRADE 2B | printed p. 23 / PDF p. 23; 3D_D04_WFG_CAIDAS_2022.pdf:** Conditional: perform a multifactorial"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "psychiatric-emergencies",
@@ -2472,7 +2525,7 @@
     "**Product sheets1--9 follow-up:** the owner reports norepinephrine stock **0.5 mg base/mL =1 mg bitartrate/mL** (10mL contains5mg base;50mL contains25mg base); this is not universal across products. The later uploaded PN",
     "**Uploaded PNT and owner follow-up:** noradrenaline 25 mg BASE to 250 mL gives 100 micrograms base/mL, distinct from earlier 40/80 examples. Recalculate from the actual concentration. Empressin now selects the local 1 un",
     "**Current closure14/11/2026 — GREEN (documentary/local scope):** seven-point reconciliation and owner acceptance now recorded in `qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.md`; this supersedes the earlier YELLOW disposi",
-    "**Local epinephrine 40 micrograms/mL — blocked (owner decision 2026-12-18):** the local 4 mg/100 mL (40 micrograms/mL) preparation stays BLOCKED for pump use pending pharmacy validation; it has no product-label support (",
+    "**Local epinephrine 40 micrograms/mL — block lifted (owner decision 2026-12-22):** replaces the block of 2026-12-18. The 4 mg/100 mL (40 micrograms/mL) preparation is no longer blocked and no longer waits for pharmacy va",
     "**2I-V001** IMP-12 2I adult documentary reference additions, 20 December 2026: REFERENCE / NOT SELECTED; PARCIAL; CLINICALLY_PENDING - NO_GO_CLINICAL_RELEASE - runtime_allowed=false. No guideline position below selects a",
     "**2I-V070** Phentolamine/Regitine for norepinephrine extravasation: within 12 hours give 5-10 mg Regitine subcutaneously in 10 ml physiological saline into the affected area. This is a product-specific printed regimen, s"
    ],
