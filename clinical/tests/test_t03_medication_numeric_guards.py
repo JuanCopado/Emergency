@@ -15,6 +15,7 @@ from clinical_calculator import calculate as central
 CHILD = {'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'}
 GUARDED_CONTEXTS = {
     'pyelonephritis-ceftriaxone': CHILD, 'meningitis-vancomycin-pneumococcal-risk': CHILD,
+    'febrile-neutropenia-vancomycin-severe-allergy': CHILD,
     'sepsis-newborn-community-ceftriaxone': {
         'birth_date': '2026-11-05', 'assessment_date': '2026-11-15', 'postmenstrual_age_days': 290,
         'calcium_iv_mode': 'none', 'neonatal_bilirubin_risk': False},

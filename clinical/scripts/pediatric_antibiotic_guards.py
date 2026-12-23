@@ -1,4 +1,4 @@
-"""Fail-closed eligibility for three weight-based pediatric antibiotic regimens.
+"""Fail-closed eligibility for four weight-based pediatric antibiotic regimens.
 
 Each guard only decides whether the stored regimen may be calculated. It never
 selects another drug, dose or route, and passing it is not clinical approval.
@@ -81,8 +81,9 @@ def _pyelonephritis_ceftriaxone(weight, context):
     return (assessed - birth).days, "age 3 months to 11 years, weight up to 50 kg"
 
 
-def _meningitis_vancomycin(_weight, context):
+def _intermittent_vancomycin(_weight, context):
     # RCH vancomycin guideline: through 90 days dosing is individualised, not 15 mg/kg every 6 h.
+    # The RCH febrile neutropenia guideline states no age limit; this one is applied to it by inference.
     birth, assessed = _dates(context)
     age_days = (assessed - birth).days
     if age_days <= 90:
@@ -94,7 +95,8 @@ GUARDS = {
     "sepsis-newborn-community-ceftriaxone": _neonatal_sepsis_ceftriaxone,
     "pyelonephritis-ceftriaxone": _pyelonephritis_ceftriaxone,
     "pyelonephritis-ceftriaxone-3m-11y": _pyelonephritis_ceftriaxone,
-    "meningitis-vancomycin-pneumococcal-risk": _meningitis_vancomycin,
+    "meningitis-vancomycin-pneumococcal-risk": _intermittent_vancomycin,
+    "febrile-neutropenia-vancomycin-severe-allergy": _intermittent_vancomycin,
 }
 
 
