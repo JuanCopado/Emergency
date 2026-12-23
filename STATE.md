@@ -11,7 +11,7 @@ Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-inter
 
 ## Seguridad numérica
 - #289 (NUM-01 alternativa D, NUM-02), borrador: producto auditado FAVORABLE CON SALVEDADES. Aviso de peso 1–180 kg y límite decimal exacto resueltos en `f3bc6f3a`. Abierto: peso con espacios o guion y unidad explícita por campo (propuesta en #302).
-- Antibióticos pediátricos, en borrador: ceftriaxona neonatal, ceftriaxona en pielonefritis y vancomicina en meningitis exigen contexto antes de calcular (`clinical/scripts/pediatric_antibiotic_guards.py`). Límites pendientes de respuesta SÍ/NO del propietario.
+- Antibióticos pediátricos, en borrador: ceftriaxona neonatal, ceftriaxona en pielonefritis y vancomicina en meningitis exigen contexto antes de calcular (`clinical/scripts/pediatric_antibiotic_guards.py`). Límites aceptados por el propietario el 23/12/2026 (`clinical/qa/PEDIATRIC_ANTIBIOTIC_GUARDS_20261223.md`); PR #338 sin fusionar.
 
 ## Infraestructura
 - #299: `parse5` 8.1.1. #300: `real-test-coverage` con límite de 45 min. #311: límite de precarga por archivo de la app sin conexión, 6 MiB.
