@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from pediatric_numbers import positive, finite_result
 from pediatric_dose_units import total_dose_unit
+from pediatric_bolus_guards import BOLUS_GUARDS, validate_bolus
 
 ROOT = Path(__file__).parents[1]
 DEFAULT_REGISTRY = ROOT / "qa" / "pediatric-bolus-medications.json"
@@ -19,13 +20,14 @@ def load_registry(path=DEFAULT_REGISTRY):
     return {x["id"]: x for x in data["entries"]}
 
 @finite_result
-def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY):
+def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, context=None):
     weight = positive("weight_kg", weight_kg)
     item = load_registry(path).get(entry_id)
     if not item:
         raise ValueError(f"unknown entry: {entry_id}")
 
-    result = {"id": entry_id, "drug": item["drug"], "weight_kg": weight, "route": item.get("route")}
+    eligibility = validate_bolus(entry_id, weight, context) if entry_id in BOLUS_GUARDS else {}
+    result = {"id": entry_id, "drug": item["drug"], "weight_kg": weight, "route": item.get("route"), **eligibility}
 
     if "fixed_dose" in item:
         result["dose"] = positive("fixed_dose", item["fixed_dose"])
@@ -70,7 +72,7 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY):
     raise ValueError(f"{entry_id}: unsupported registry shape")
 
 @finite_result
-def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per_ml, path=DEFAULT_REGISTRY):
+def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per_ml, path=DEFAULT_REGISTRY, *, context=None):
     """Convert a source-verified dose to mL using the actual selected product concentration.
 
     The concentration is supplied at the point of use; this function never assumes
@@ -79,7 +81,7 @@ def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per
     concentration = positive("concentration_per_ml", concentration_per_ml)
     if concentration <= 0:
         raise ValueError("concentration_per_ml must be > 0")
-    result = calculate(entry_id, weight_kg, path)
+    result = calculate(entry_id, weight_kg, path, context=context)
     if "dose" not in result:
         raise ValueError(f"{entry_id}: a single numeric dose is required for mL conversion")
     result = dict(result)
@@ -93,6 +95,7 @@ if __name__ == "__main__":
     p.add_argument("entry_id")
     p.add_argument("weight_kg", type=float)
     p.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY)
+    p.add_argument("--context-json", type=Path, help="Path to an explicit clinical-context JSON object; no environment fallback")
     args = p.parse_args()
     # Validate every supplied path before business processing. The launcher grants the roots.
     try:
@@ -100,6 +103,13 @@ if __name__ == "__main__":
             args.registry = DEFAULT_REGISTRY
         else:
             args.registry = input_file(args.registry)
+        if args.context_json is not None:
+            args.context_json = input_file(args.context_json)
     except argparse.ArgumentTypeError as error:
         p.error(str(error))
-    print(json.dumps(calculate(args.entry_id, args.weight_kg, args.registry), indent=2))
+    context = None
+    if args.context_json is not None:
+        context = json.loads(args.context_json.read_text(encoding="utf-8"))
+        if not isinstance(context, dict):
+            raise ValueError("INVALID_CONTEXT: --context-json must contain a JSON object")
+    print(json.dumps(calculate(args.entry_id, args.weight_kg, args.registry, context=context), indent=2))
