@@ -1,7 +1,7 @@
 import {isAllergyStatusUncertainty,isStrictGeneralAllergyNegation} from '../clinical-note/allergyStatus';
 import {classesOf} from '../clinical-note/integration/drugClasses';
 import {products} from './guideProductData';
-import {mixedBoundaryTerms} from './sncB';
+import {mixedBoundaryTerms,sncBDailyMaximum} from './sncB';
 import {guideChoices,type Choice,type Selection} from './guideInterventions';
 import type {EpisodePlanFacts} from './episodePlanFacts';
 import type {Sample} from './guidePotassium';
@@ -14,7 +14,7 @@ type Regimen={
 // Comparative references only. Never add these to a selected profile, order or episode document.
 export const cnsComparison={
   ampicillin:'OMS · ampicilina 2 g IV cada 4 horas en adultos. Referencia internacional si se confirma por separado riesgo de Listeria y son admisibles los betalactámicos. No trasladar este intervalo a Noridem 91126 ni seleccionar por edad.',
-  vancomycin:'Vancomicina Normon · ficha general adulta, no específica de meningitis. 15–20 mg/kg IV cada 8–12 h, máximo 2 g/dosis. Con ClCr 20–49 mL/min se puede considerar cada 24 h. Con ClCr <20 mL/min o terapia renal sustitutiva, individualizar por niveles, función residual y modalidad. Consultar con infecciosas y farmacia. Sin pauta individual.',
+  vancomycin:'Vancomicina Normon · ficha general adulta, no específica de meningitis. 15–20 mg/kg IV cada 8–12 h, máximo 2 g/dosis. '+sncBDailyMaximum+' Con ClCr 20–49 mL/min se puede considerar cada 24 h. Con ClCr <20 mL/min o terapia renal sustitutiva, individualizar por niveles, función residual y modalidad. Consultar con infecciosas y farmacia. Sin pauta individual.',
 };
 export const oralContinuation='España · solo consulta tras completar la prevención IV del resangrado ulceroso. Esomeprazol Normon 40 mg oral una vez al día durante 4 semanas según ficha 81798. No es la pauta intermitente inicial. Confirmar tolerancia oral, revisar interacciones y no triturar los gránulos. No aplicar esta pauta de 40 mg en insuficiencia hepática grave (máximo de ficha 20 mg), hipersensibilidad a benzimidazoles o uso concomitante de nelfinavir.';
 const [lab]=products['hypertensive-emergencies'];

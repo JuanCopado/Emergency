@@ -2442,6 +2442,19 @@
       "owner_response_literal": "si si  si",
       "owner_response_date": "2026-12-23",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "cns-infection",
+      "identified_on": "2026-12-23",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "MENINGITIS-PROFILE-V2-20261223",
+      "current_source": "Profile tx-acute-bacterial-meningitis-adult v1 (Gemini, 2026-11-30)",
+      "new_source": "WHO practical manual on meningitis 2026, table 11; Lodise 2008 (doi:10.1128/AAC.01602-07); Ricard 2007 (doi:10.1086/510390)",
+      "action": "Review-only profile v2 prepared by Claude Code; v1 kept byte for byte. Vancomycin in adult meningitis is capped at 4 g in 24 h with normal renal function (MDV-01), at 3 g if levels cannot be measured (MDV-02), and the loading dose counts in the first 24 h (MDV-03, safety inference). The app states the same limits in its reference text; its calculation does not change. The owner accepted MDV-01 to MDV-03. See qa/MENINGITIS_VANCOMYCIN_DAILY_MAX_20261223.md.",
+      "human_review_required": false,
+      "owner_response_literal": "Si",
+      "owner_response_date": "2026-12-23",
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }
