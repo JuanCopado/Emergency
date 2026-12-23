@@ -4,8 +4,8 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "95006a12bc535fec7cbba2ae42453ec1c117bc798694e45fa6dba04ced7dcda1",
-      "bytes_lf": 4248
+      "sha256_lf": "4fe856d892fc9970958f5fdbddba7f122d448e132e37a222f98d250c3e67005b",
+      "bytes_lf": 4489
     },
     "clinical/modules/cardiovascular.md": {
       "sha256_lf": "8df3075a489c5f10e1b3c0b7b8fc3ce9f0cd1fe06647346a22a1cc708f7bb015",
@@ -20,8 +20,8 @@
       "bytes_lf": 6020
     },
     "clinical/modules/disposition-crosscutting.md": {
-      "sha256_lf": "966f22446bcffe44b6fe19d76833bd8f42728be5c83fbdc2a52a61155dcf61fd",
-      "bytes_lf": 21984
+      "sha256_lf": "cff0cc78bc8c7991278b1c22d58e864c9bf177db8aa8b520915ac0caf512b3d0",
+      "bytes_lf": 119242
     },
     "clinical/modules/documentation-governance.md": {
       "sha256_lf": "688befc192106a8c0d56a47fe7b6c371c4c9e26a591c39d9b9b02bbc3ea9c733",
@@ -40,20 +40,20 @@
       "bytes_lf": 267231
     },
     "clinical/modules/procedures-pharmacology.md": {
-      "sha256_lf": "5ba07e93edd3e30f9cdf9a60db735c3ddc4eded649591c32fd12522df70d7c5b",
-      "bytes_lf": 174660
+      "sha256_lf": "7b4130c63163a10e323b50284beb2bbf71c1c4c9e3d8800887b1c6710a9311ef",
+      "bytes_lf": 219465
     },
     "clinical/modules/renal-metabolic.md": {
-      "sha256_lf": "633093f401a05c0c7401a3c048fe5d98c6d666074d87b0ed212475cb26b953ee",
-      "bytes_lf": 452421
+      "sha256_lf": "26a754c9f1b2770e73abbe555ef17400e3148caa7ba0c26c74e7e61fd91ddf7b",
+      "bytes_lf": 452519
     },
     "clinical/modules/special-populations.md": {
       "sha256_lf": "f37d5346c45b72cd97e7160d8338e72f7443ea3be0299cfdd7f9573d91dbcdab",
       "bytes_lf": 148115
     },
     "clinical/modules/trauma-surgical.md": {
-      "sha256_lf": "b5525a1c8a6e67874995e4f521c1e1fda7dd4a90ffe6bd0c1a679103eff0f8cd",
-      "bytes_lf": 183848
+      "sha256_lf": "09ee37c249b6c5c8c95b39e153d323a981a305e3915f3788c7968176c4a7f2cd",
+      "bytes_lf": 199519
     },
     "clinical/pharmacology/corticosteroids.json": {
       "sha256_lf": "48a87025fcf2484dd5c8b4d2d4a701ab107b2042671e4a031770faa6c2ffe499",

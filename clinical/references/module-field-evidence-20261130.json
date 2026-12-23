@@ -5,14 +5,14 @@
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
   "modules": 132,
-  "with_dose_statements": 90,
-  "dose_statements": 1258,
-  "cited": 291,
-  "pending_fields": 967,
+  "with_dose_statements": 92,
+  "dose_statements": 1336,
+  "cited": 327,
+  "pending_fields": 1009,
   "by_support": {
    "all_cited_in_bullet": 6,
-   "module_primary_source_only": 84,
-   "no_dose_statements": 41,
+   "module_primary_source_only": 86,
+   "no_dose_statements": 39,
    "no_module_text": 1
   }
  },
@@ -512,9 +512,9 @@
    "module_id": "empiric-antibiotics",
    "registry_primary_source": "SSC2026; IDSA cUTI2025",
    "registry_status": "green",
-   "bullets": 11,
-   "dose_statements": 3,
-   "cited": 2,
+   "bullets": 57,
+   "dose_statements": 24,
+   "cited": 23,
    "pending_evidence_fields": [
     "Review at 24--48 h (or earlier when cultures return): confirm infection, narrow/stop unnecessary agents, optimize route/dose, document duration and source-control status. Procalcitonin should not replace clinical assessm"
    ],
@@ -1110,13 +1110,24 @@
    "module_id": "major-burns",
    "registry_primary_source": "ABA Burn Shock Resuscitation guideline and burn referral guidance",
    "registry_status": "green",
-   "bullets": 9,
-   "dose_statements": 3,
+   "bullets": 30,
+   "dose_statements": 14,
    "cited": 0,
    "pending_evidence_fields": [
-    "For adults with at least 20% TBSA burns, the ABA 2024 guideline recommends an initial estimate of 2 mL/kg/%TBSA over the first 24 hours. Use lactated Ringer's/balanced crystalloid and the burn-center protocol. In a modif",
+    "For adults with at least 20% TBSA burns, the ABA 2024 guideline recommends that clinicians consider starting with an initial estimate of 2 mL/kg/%TBSA over the first 24 hours. Use lactated Ringer's/balanced crystalloid a",
     "Example only: 80 kg, 30% TBSA, immediately after injury: 2 x 80 x 30 = 4,800 mL/24 h; 2,400/8 = 300 mL/h initially and 2,400/16 = 150 mL/h subsequently, subject to hourly titration. This is an initial estimate, not a fix",
-    "Monitor hourly urine output (usual adult target about 0.5 mL/kg/h), perfusion, lactate trend, renal function, electrolytes and cumulative balance. Check catheter patency and other causes of oliguria before escalating flu"
+    "Monitor hourly urine output (usual adult target about 0.5 mL/kg/h), perfusion, lactate trend, renal function, electrolytes and cumulative balance. Check catheter patency and other causes of oliguria before escalating flu",
+    "**2U-BU01 | ABA 2023 online / 2024 publication | United States; acute burn resuscitation | adults | panel recommendation; no individual numeric grade printed | printed p. 581 / PDF p. 17; 2U_U01_ABA_BURN_SHOCK_2023.pdf:*",
+    "**2U-BU02 | ABA 2023 online / 2024 publication | United States; acute burn resuscitation | adults | panel recommendation; no individual numeric grade printed | printed pp. 578, 580 / PDF pp. 14, 16; 2U_U01_ABA_BURN_SHOCK",
+    "**2U-BU05 | ABA 2023 online / 2024 publication | United States; acute burn resuscitation | adults | weak recommendation; no numeric grade printed | printed p. 584 / PDF p. 20; 2U_U01_ABA_BURN_SHOCK_2023.pdf:** For burns ",
+    "**2U-BU06 | ABA 2023 online / 2024 publication | United States; first 48 h burn resuscitation | adults | panel recommendation; no individual numeric grade printed | printed p. 586 / PDF p. 22; 2U_U01_ABA_BURN_SHOCK_2023.",
+    "**2U-BU07 | ABA 2023 online / 2024 publication | United States; burn resuscitation; WSACS guidance cited | adults | narrative citation; no individual grade printed | printed p. 586 / PDF p. 22; 2U_U01_ABA_BURN_SHOCK_2023",
+    "**2U-BU11 | WMS 2025 | remote/wilderness setting, limited resources | adults | Strong recommendation / moderate-quality evidence for irrigation; Weak recommendation / low-quality evidence for hypothermia-risk restriction",
+    "**2U-BU12 | WMS 2025 | remote/wilderness setting, limited resources | adults | Strong recommendation / high-quality evidence for IV; Weak recommendation / moderate-quality evidence for initial estimate | printed pp. 552–",
+    "**2U-BU14 | WMS 2025 | remote/wilderness setting, limited resources | adults | Strong recommendation / moderate-quality evidence for titration; numeric targets are narrative | printed p. 553 / PDF p. 5; 2U_U03_WMS_BURNS_",
+    "**2U-BU16 | WMS 2025 | remote/wilderness setting, limited resources | adults | Weak recommendation / moderate-quality evidence for foam; Strong recommendation / moderate-quality evidence for deep partial-thickness topica",
+    "**2U-BU18 | WMS 2025 | remote/wilderness setting, limited resources | adults | narrative suggestion; no individual grade printed | printed p. 554 / PDF p. 6; 2U_U03_WMS_BURNS_2025.pdf:** Suggest expediting evacuation for",
+    "**2U-BU19 | WMS 2025 | remote/wilderness setting, limited resources | adults | Strong recommendation / moderate-quality evidence for telemedicine; transport details narrative | printed p. 554 / PDF p. 6; 2U_U03_WMS_BURNS"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1661,7 +1672,7 @@
    "dose_statements": 26,
    "cited": 0,
    "pending_evidence_fields": [
-    "Control hormone synthesis when due to hyperfunction: ATA adult reference regimens are propylthiouracil 500--1,000 mg enteral loading then 250 mg every 4 hours, OR methimazole/thiamazole 60--80 mg/day in divided enteral d",
+    "Control hormone synthesis when due to hyperfunction: ATA 2016 (Table 7) adult reference regimens are propylthiouracil 500--1000 mg load then 250 mg every 4 hours, OR methimazole/thiamazole 60--80 mg/day. The table prints",
     "Both ATA 2016 and the 2026 joint thyroid-storm consensus specify iodine at least 1 hour after the thionamide. Verify iodine concentration and formulation before converting to drops; products are not interchangeable. Othe",
     "Give stress-dose glucocorticoid using one verified storm protocol. The 2026 ETA/BTA/Society for Endocrinology/Welsh Endocrine and Diabetes Society consensus proposes hydrocortisone 100 mg IV once, then 50 mg IV every 6 h",
     "If significant hepatic dysfunction is present (e.g. transaminases around >3 times the upper limit of normal or rising bilirubin), the 2026 consensus favours considering methimazole/carbimazole over PTU because of PTU hep",
@@ -1927,11 +1938,29 @@
    "module_id": "hematology-oncology",
    "registry_primary_source": "NICE CG151 neutropenic sepsis recommendations; BSH updated tumour lysis syndrome guideline; EMA Fasturtec Portuguese product information; ATS Scholar management of leukostasis in AML",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 0,
-   "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "bullets": 54,
+   "dose_statements": 27,
+   "cited": 10,
+   "pending_evidence_fields": [
+    "**2W-HO08 | AGIHO 2025 (2024 update; Germany) | risk class and admission | febrile neutropenia in adult cancer patients | narrative AIItr; table 2 prints A/I, B/II and A/I (grade discrepancy) | printed p. 6 / PDF p. 6; 2",
+    "**2W-HO09 | AGIHO 2025 (2024 update; Germany) | MASCC, CISNE and qSOFA | febrile neutropenia; CISNE for apparently stable patients | AIIu (MASCC, procalcitonin, CISNE); DIIu (qSOFA) | printed p. 3, 6, 8-9 / PDF p. 3, 6, ",
+    "**2W-HO10 | AGIHO 2025 (2024 update; Germany) | oral or outpatient management: all conditions required | standard-risk febrile neutropenia | AI (feasibility when all criteria of clinical standard risk are met); MASCC thr",
+    "**2W-HO11 | AGIHO 2025 (2024 update; Germany) | oral regimen, monitoring and return | standard-risk patients meeting all oral/outpatient conditions | AI for feasibility; regimen and follow-up statements ungraded | printe",
+    "**2W-HO12 | AGIHO 2025 (2024 update; Germany) | first-line empirical antibacterial therapy | high-risk patients (neutropenia >7 days, or ≤7 days plus risk factors); timing and antipseudomonal activity also for standard r",
+    "**2W-HO14 | AGIHO 2025 (2024 update; Germany) | reported penicillin or beta-lactam allergy | febrile neutropenia | AIItu (history review); BIItu (oral challenge; specialised referral at 3 or more points) | printed p. 2, ",
+    "**2W-HO29 | BSH 2025 (United Kingdom) | laboratory and clinical TLS definitions (Cairo-Bishop, reproduced) | patients with cancer or undergoing cancer treatment; adult phosphate threshold | definition table; no grade | p",
+    "**2W-HO34 | BSH 2025 (United Kingdom) | allopurinol and febuxostat prophylaxis | adults at low or intermediate TLS risk | 2C (low-risk course; intermediate-risk approach); doses from table 3 and narrative, ungraded | pri",
+    "**2W-HO35 | BSH 2025 (United Kingdom) | rasburicase PREVENTION, fixed dose | adults at high risk, or at intermediate risk unable to take xanthine oxidase inhibitors, or needing immediate therapy with high pre-existing ur",
+    "**2W-HO36 | BSH 2025 (United Kingdom) | rasburicase TREATMENT, weight-based dose | adults with established TLS (laboratory or clinical) | 1B (dose and duration); 2C (allopurinol; treating before G6PD result) | printed p.",
+    "**2W-HO37 | BSH 2025 (United Kingdom) | established TLS: team, setting and hydration | adults with established TLS | 1B (hydration); 2C (fluid reassessment); team and setting narrative ungraded | printed p. 1253-1255 / P",
+    "**2W-HO39 | BSH 2025 (United Kingdom) | established TLS: monitoring and kidney replacement | adults with established TLS | 2C (monitoring); 1B (KRT threshold) | printed p. 1253-1255 / PDF p. 6-8; 2W_W02_BSH_TLS_2025.pdf:",
+    "**2W-HO40 | BSH 2025 (United Kingdom) | rasburicase access and time-critical safety | organisations treating patients at risk of TLS | 1B (availability, 1 h, escalation, transfers); 2C (specialist oversight, handover); 2",
+    "**2W-HO41 | Fasturtec product information (EU/EEA label, not a guideline; current revision date not verified) | labelled indication, dose and administration | adults with haematological malignancy, high tumour burden and",
+    "**2W-HO42 | Fasturtec product information (EU/EEA label, not a guideline; current revision date not verified) | urate sample in the cold (companion to 2W-HO41) | patients on Fasturtec whose uric acid is monitored | produ",
+    "**2W-HO44 | Fasturtec product information (EU/EEA label, not a guideline; current revision date not verified) | reconstitution, dilution, compatibility and storage | this product and its 1.5 mg and 7.5 mg vials only | pr",
+    "**2W-HO48 | AGIHO 2025 (2024 update; Germany) | persistent or recurrent fever and deterioration on empirical therapy | febrile neutropenia on antibacterial treatment | AIIrt (modification); DIIr (duration alone); figure "
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "anticoagulation-reversal",
@@ -2170,11 +2199,26 @@
    "module_id": "environmental-emergencies",
    "registry_primary_source": "ERC/RCUK special circumstances in resuscitation; Wilderness Medical Society heat illness guideline",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 0,
-   "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "bullets": 57,
+   "dose_statements": 19,
+   "cited": 5,
+   "pending_evidence_fields": [
+    "**2U-HT05 | WMS 2024 | remote/wilderness setting, limited resources | adults | Figure 1 algorithm; no individual grade printed | printed pp. 117S–118S / PDF pp. 6–7; 2U_U05_WMS_HEAT_2024.pdf:** For heat illness without C",
+    "**2U-HT10 | WMS 2024 | heat stroke; hospital body-bag method separately identified | adults | Strong recommendation / moderate-quality evidence for target; Table 4 ungraded | printed pp. 121S–122S / PDF pp. 10–11; 2U_U05",
+    "**2U-HT13 | WMS 2024 | remote/wilderness setting, limited resources | adults | Weak recommendation / moderate-quality evidence for EHS self-care; Strong recommendation / moderate-quality evidence for NEHS/comorbidity tra",
+    "**2U-HY08 | WMS 2019 | remote/wilderness setting, limited resources | adults | Evidence grade 1A for insulated shivering; 1C for intake/exercise; 1B for body-to-body warming | printed pp. S51, S56–S57 / PDF pp. 5, 10–11;",
+    "**2U-HY09 | WMS 2019 | remote/wilderness setting, limited resources | adults | Evidence grade 1B for heat sources/placement; 1C for burn prevention; Cold Card ungraded | printed pp. S52, S56–S58 / PDF pp. 6, 10–12; 2U_U0",
+    "**2U-HY12 | WMS 2019 | remote/wilderness setting, limited resources | adults | Evidence grades 1A, 1C, 2C and 1B, assigned below | printed pp. S59–S60 / PDF pp. 13–14; 2U_U07_WMS_HYPOTHERMIA_2019.pdf:** In a severely hyp",
+    "**2U-HY13 | WMS 2019 | remote/wilderness setting, limited resources | adults | Evidence grade 1C | printed p. S60 / PDF p. 14; 2U_U07_WMS_HYPOTHERMIA_2019.pdf:** Perform immediate high-quality CPR for hypothermic arrest.",
+    "**2U-HY14 | WMS 2019 | remote/wilderness setting, limited resources | adults | Evidence grade 1C for initial shock; 2C for waiting; 1C for normothermic schedule; figure ungraded | printed pp. S50, S61 / PDF pp. 4, 15; 2U",
+    "**2U-HY18 | WMS 2019 | remote/wilderness setting, limited resources | adults | Evidence grade 1B for fluid temperature and initial insulin restriction; 1A for hypoglycemia; 1C for boluses/empiric glucose | printed p. S62",
+    "**2U-HY20 | WMS 2019 | remote/wilderness setting, limited resources | adults | Evidence grade 1B for termination; 1C for non-ECLS resuscitation | printed p. S64 / PDF p. 18; 2U_U07_WMS_HYPOTHERMIA_2019.pdf:** For an adul",
+    "**2U-DR08 | WMS 2024 | remote/wilderness setting, limited resources | adults | Strong recommendation / low-quality evidence for the recommendation block; verbs preserved | printed pp. 101S–102S / PDF pp. 8–9; 2U_U06_WMS_",
+    "**2U-DR09 | WMS 2024 | remote/wilderness setting, limited resources | adults | Strong recommendation / low-quality evidence for field disposition block | printed p. 102S / PDF p. 9; 2U_U06_WMS_DROWNING_2024.pdf:** Recomm",
+    "**2U-DR10 | WMS 2024 | emergency department drowning observation | adults | Weak recommendation / low-quality evidence | printed p. 103S / PDF p. 10; 2U_U06_WMS_DROWNING_2024.pdf:** After 4–6 h of ED observation, suggest",
+    "**2U-DR11 | WMS 2024 | remote/wilderness setting, limited resources | adults | Strong recommendation / low-quality evidence for rescue; Strong recommendation / moderate-quality evidence for vehicle escape | printed pp. 9"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "emergency-infectious-diseases",
