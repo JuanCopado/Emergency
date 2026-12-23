@@ -4,12 +4,12 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "3f226bece696dbcb492b790cd31042d6c00c57048d30140131603728da2fe47c",
-      "bytes_lf": 5480
+      "sha256_lf": "872733fd045672733830e5a564e781793c38ea298c2b20aa3eb9c2512a6c4227",
+      "bytes_lf": 5556
     },
     "clinical/modules/cardiovascular.md": {
-      "sha256_lf": "aae2502e3627dce3d83aaf5cc82214dbcf5a06b18549613f7f594797fcbea33e",
-      "bytes_lf": 500308
+      "sha256_lf": "2f55b643363a5b471e7ce08a8a1dc1f2358ab18cbcff184c7989a2243c1d1ae7",
+      "bytes_lf": 549784
     },
     "clinical/modules/clinical-images.md": {
       "sha256_lf": "ec1e12141ee3cdc864f1c2e1071a1877dd859634ac1157bf882448db1167780a",
@@ -40,20 +40,20 @@
       "bytes_lf": 267231
     },
     "clinical/modules/procedures-pharmacology.md": {
-      "sha256_lf": "7b4130c63163a10e323b50284beb2bbf71c1c4c9e3d8800887b1c6710a9311ef",
-      "bytes_lf": 219465
+      "sha256_lf": "35af8bcfae8c522c0b0ac03c49081f7cb558bf5ed75a4364295da6f322695d15",
+      "bytes_lf": 219709
     },
     "clinical/modules/renal-metabolic.md": {
-      "sha256_lf": "919c6c3fce23884ef094851d456ac32dded33854cb2a21ab2741fd0d508797f8",
-      "bytes_lf": 569909
+      "sha256_lf": "78a5f62abb8a71104cf568e62ff1af6f5d60ab189673b5db31fb1d066cb68ab5",
+      "bytes_lf": 580588
     },
     "clinical/modules/special-populations.md": {
       "sha256_lf": "f37d5346c45b72cd97e7160d8338e72f7443ea3be0299cfdd7f9573d91dbcdab",
       "bytes_lf": 148115
     },
     "clinical/modules/trauma-surgical.md": {
-      "sha256_lf": "09ee37c249b6c5c8c95b39e153d323a981a305e3915f3788c7968176c4a7f2cd",
-      "bytes_lf": 199519
+      "sha256_lf": "3d3f3ece9254a432ae0dd829e314cb5af96a7360a1f7f0510d70cf711e534ea5",
+      "bytes_lf": 266084
     },
     "clinical/pharmacology/corticosteroids.json": {
       "sha256_lf": "48a87025fcf2484dd5c8b4d2d4a701ab107b2042671e4a031770faa6c2ffe499",
