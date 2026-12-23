@@ -2,21 +2,21 @@
 
 **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** Verde significa marco de referencia aceptado, no exactitud ni autorización asistencial.
 
-**Fecha:** 23/12/2026. **Estado:** preparado; **sin aceptar**. Trece módulos que vencen el 12 y el 13/01/2027.
+**Fecha:** 23/12/2026. **Estado:** aceptado por el propietario y aplicado; sin fusionar. Trece módulos que vencen el 12 y el 13/01/2027.
 
-Preparación autorizada por el Dr. Juan Copado Ceballos el 23/12/2026, como PR en borrador: «si, empieza con el primer lote». Esa respuesta no acepta el resultado ni autoriza la fusión. No se ha cambiado texto clínico, fecha de revisión, estado ni ventana de ningún módulo.
+Preparación autorizada por el Dr. Juan Copado Ceballos el 23/12/2026, como PR en borrador: «si, empieza con el primer lote». El mismo día respondió «si si  si» a las tres preguntas del final. Ninguna de las dos respuestas autoriza la fusión ni el uso asistencial.
 
 ## Resultado
 
-- **12 módulos:** ninguna fuente consultada obliga a cambiar su texto. Se propone renovarlos sin cambios.
-- **`spontaneous-intracerebral-hemorrhage`: no se puede renovar tal como está.** La guía AHA/ASA 2022 en la que se apoya su objetivo de presión fue reemplazada el 17/12/2026, cuatro días después del último cotejo.
-- **Contradicción interna:** ese módulo elige mantener la presión sistólica en 130–150 mm Hg, y `iv-antihypertensive-selection` ya recoge el objetivo nuevo, 130–140, en `2I-H172` a `2I-H178`.
+- **12 módulos:** ninguna fuente consultada obliga a cambiar su texto. Renovados el 23/12/2026. En `iv-antihypertensive-selection` solo cambian las citas de `2I-H172` a `2I-H179`.
+- **`spontaneous-intracerebral-hemorrhage`: objetivo de presión cambiado y módulo en amarillo.** La guía AHA/ASA 2022 en la que se apoyaba su objetivo de presión fue reemplazada el 17/12/2026, cuatro días después del último cotejo.
+- **Contradicción interna resuelta:** ese módulo elegía mantener la presión sistólica en 130–150 mm Hg, y `iv-antihypertensive-selection` ya recogía el objetivo nuevo, 130–140, en `2I-H172` a `2I-H178`.
 
 ## Hemorragia intracerebral: qué cambia
 
 Fuente: guía AHA/ASA 2026, *Stroke*, en línea el 17/12/2026, [10.1161/STR.0000000000000541](https://doi.org/10.1161/STR.0000000000000541) (PubMed 43202381). Su resumen dice que reemplaza a la de 2022.
 
-| Punto | Módulo hoy | AHA/ASA 2026 | Valoración |
+| Punto | Módulo antes | AHA/ASA 2026 | Valoración |
 |---|---|---|---|
 | Presión sistólica de entrada | 150–220 mm Hg | 140–220 (1/A). La sinopsis de la misma guía dice 150–220 | Discrepancia interna de la guía, también en la versión publicada |
 | Objetivo | cerca de 140, mantener **130–150** | **130–140** en 30–60 min desde el inicio del tratamiento (1/A); 130 es el límite para detener el tratamiento | **Cambia** |
@@ -42,15 +42,21 @@ Fuente: guía AHA/ASA 2026, *Stroke*, en línea el 17/12/2026, [10.1161/STR.0000
 
 **Recomendación:** 130–140. Es la guía más reciente y específica, y usa datos individuales de 11.312 pacientes de los cuatro ensayos INTERACT. **En contra:** ESC 2024 y BIHS 2023 mantienen objetivos más altos, y en ATACH-II las bajadas grandes dieron más daño renal; por eso el texto propuesto conserva el límite de 130 y la bajada más lenta. El protocolo local prevalece.
 
-**Comprobado:** las cifras y grados de `2I-H172` a `2I-H179`, escritos desde la prueba de autor, coinciden con la versión publicada. Solo queda antigua la etiqueta «author proof».
+**Comprobado:** las cifras y grados de `2I-H172` a `2I-H179`, escritos desde la prueba de autor, coinciden con la versión publicada. Se sustituye la etiqueta «author proof» por el DOI y se retiran los números de página, que eran los de la prueba.
 
-### Texto propuesto, sin aplicar
+### Texto aprobado y aplicado
 
-Sustituiría la línea que empieza por «In adults with mild-to-moderate spontaneous ICH presenting with SBP 150--220 mm Hg»:
+Sustituye la línea que empezaba por «In adults with mild-to-moderate spontaneous ICH presenting with SBP 150--220 mm Hg»:
 
 > In adults with spontaneous ICH presenting with SBP 140--220 mm Hg, start lowering as soon as possible, ideally within 6 hours of onset, and aim for SBP 130--140 mm Hg within 30--60 minutes of starting treatment (AHA/ASA 2026 §4.1: COR 1, LOE A); the greatest expected benefit is with NIHSS <20 and hematoma volume <30 mL. Treat 130 mm Hg as the stop-treatment threshold, and keep control smooth and sustained for several days. In mild-to-moderate ICH with SBP >220 mm Hg, lower more slowly toward 130--140 mm Hg, or by less than 30% initially (160--180 mm Hg) (COR 2a, LOE B-NR). With hematoma volume ≥30 mL, NIHSS ≥20 or surgical intervention and SBP 140--220 mm Hg, a 130--140 mm Hg target can be reasonable (COR 2a, LOE C-LD). Prefer reaching the target in more than 1 hour when SBP is >220 mm Hg, onset was >6 hours ago, volume is >30 mL or chronic kidney disease is present (Figure 2, ungraded). Individualize in impending herniation or suspected malperfusion; this target must not be transferred to traumatic intracranial hemorrhage.
 
-También se actualizarían la nota `2N-I28`, que atribuye el objetivo a la guía de 2022, y la cita de `2I-H172` a `2I-H179`. No cambia ninguna dosis, dilución ni velocidad de infusión.
+También se actualizan la nota `2N-I28`, que atribuía el objetivo a la guía de 2022, y la cita de `2I-H172` a `2I-H179`. No cambia ninguna dosis, dilución ni velocidad de infusión. El aviso anterior, «lowering below 130 mm Hg can be harmful», queda sustituido por el límite explícito de 130 mm Hg para detener el tratamiento.
+
+### Pendiente de conciliar, motivo del amarillo
+
+- Plazo de reversión (≤60 min), cirugía supratentorial, límite exacto del cerebelo y límites de tratamiento, según la tabla anterior.
+- Dos enlaces de la app siguen apuntando a la guía de 2022: evacuación cerebelosa y profilaxis de trombosis.
+- `anticoagulation-reversal` cita la guía de 2022 para el concentrado de protrombina según INR (`procedures-pharmacology.md`). Corresponde a su propio lote.
 
 ## Fuentes de los otros doce módulos
 
@@ -86,7 +92,7 @@ No se propone ampliarla. Con 30 días, lo que se renueve hoy vence el **22/01/20
 
 ## Texto revisado
 
-SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `a857631`.
+SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `a857631`, es decir, antes de aplicar los cambios.
 
 | Módulo | SHA-256 |
 |---|---|
@@ -104,6 +110,13 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `a85763
 | `acute-ischemic-stroke` | `33d9cc786346bd5aa034c5e5200732da0acaae0c54a3a379d5748c3af3442d04` |
 | `spontaneous-intracerebral-hemorrhage` | `86ad5cf9ca196378f408fe29c93d1fe85e6a1fc3b8e61c1b6c7bcf42a8d62789` |
 
+Después de aplicarlos cambian dos secciones; las otras once son idénticas:
+
+| Módulo | SHA-256 |
+|---|---|
+| `iv-antihypertensive-selection` | `216cf57030af84198728d7ba9620d53ae7cc987ee9c0c010ecd752071e0261d7` |
+| `spontaneous-intracerebral-hemorrhage` | `d3ab0194e999e5cc4841d3d7c738276335625569558d6fb465c41673e796d67a` |
+
 ## Límites
 
 - Es una revisión de vigencia: qué guía sigue en vigor, qué se ha corregido y si contradice el texto. Las guías ya cotejadas el 13 y el 14/12/2026 no se releyeron completas.
@@ -112,12 +125,14 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `a85763
 - En PubMed se revisaron los títulos de cada búsqueda, no la totalidad de la literatura.
 - No se añade texto de guías ESC, por la decisión sobre su licencia registrada en #209.
 
-## Decisiones del propietario, pendientes
+## Decisiones del propietario, 23/12/2026
 
-| ID | Pregunta | Efecto si es SÍ |
-|---|---|---|
-| `CN1-REF-20261223` | ¿Aceptas la referencia de los doce módulos, sin cambios de texto? | Fecha 23/12/2026; próxima revisión, hasta el 22/01/2027 |
-| `HIC-PA-01` | ¿Sustituyes el objetivo de 130–150 por el texto propuesto (130–140)? | Se cambia esa línea y se actualizan las citas |
-| `HIC-REF-01` | ¿Registras AHA/ASA 2026 en lugar de la de 2022 y dejas el módulo en amarillo hasta conciliar reversión, cirugía y límites de tratamiento? | 127 verdes y 4 amarillos |
+Respuesta literal: «si si  si».
 
-**Sobre `HIC-REF-01`:** se sigue el precedente de `headache-sah` (U-01, 17/12/2026). La [política](../references/update-policy.md) reserva el rojo para una guía nueva que sustituye lo guardado o un umbral que ya no se sostiene. Con `HIC-PA-01` aceptada, el umbral queda corregido y el amarillo describe bien lo pendiente. **Si `HIC-PA-01` se rechaza, el estado que corresponde por esa política es rojo.**
+| ID | Pregunta | Respuesta | Efecto |
+|---|---|---|---|
+| `CN1-REF-20261223` | ¿Aceptas la referencia de los doce módulos, sin cambios de texto? | SÍ | Fecha 23/12/2026; próxima revisión, hasta el 22/01/2027 |
+| `HIC-PA-01` | ¿Sustituyes el objetivo de 130–150 por el texto propuesto (130–140)? | SÍ | Cambia esa línea y se actualizan las citas |
+| `HIC-REF-01` | ¿Registras AHA/ASA 2026 en lugar de la de 2022 y dejas el módulo en amarillo hasta conciliar reversión, cirugía y límites de tratamiento? | SÍ | Queda en 127 verdes y 4 amarillos |
+
+**Sobre `HIC-REF-01`:** se sigue el precedente de `headache-sah` (U-01, 17/12/2026). La [política](../references/update-policy.md) reserva el rojo para una guía nueva que sustituye lo guardado o un umbral que ya no se sostiene. Con `HIC-PA-01` aceptada, el umbral queda corregido y el amarillo describe lo pendiente. La fecha de revisión del módulo no se renueva: sigue en el 13/12/2026.

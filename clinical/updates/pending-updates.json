@@ -2406,12 +2406,15 @@
     {
       "module": "spontaneous-intracerebral-hemorrhage",
       "identified_on": "2026-12-23",
-      "status": "focused_guideline_review_prepared_owner_decision_pending",
+      "status": "owner_accepted_bp_target_applied_reconciliation_and_release_pending",
       "finding_id": "HIC-AHA-2026-20261223",
       "current_source": "ESO/EANS 2025; AHA/ASA 2022 (doi:10.1161/STR.0000000000000407), replaced on 2026-12-17",
       "new_source": "AHA/ASA 2026 spontaneous intracerebral hemorrhage guideline (doi:10.1161/STR.0000000000000541), published online 2026-12-17",
-      "action": "No clinical text, evidence status or review date changed. The selected SBP line (maintain 130-150 mm Hg) rests on the replaced guideline; the new one targets 130-140 mm Hg within 30-60 minutes of starting treatment (COR 1, LOE A). ESC 2024 (140-160) and BIHS 2023 (140-180) differ. Proposed wording and owner questions HIC-PA-01 and HIC-REF-01: see qa/CARDIO_NEURO_REFERENCE_REVIEW_20261223.md.",
+      "action": "HIC-PA-01: the selected SBP line (maintain 130-150 mm Hg) replaced with the AHA/ASA 2026 target, 130-140 mm Hg within 30-60 minutes of starting treatment (COR 1, LOE A); no drug dose changed. HIC-REF-01: 2026 guideline registered in place of 2022 and module set to yellow until reversal timing, surgery, cerebellar threshold and treatment limitations are reconciled. Other guidelines keep different targets. See qa/CARDIO_NEURO_REFERENCE_REVIEW_20261223.md.",
       "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "si si  si",
+      "owner_response_date": "2026-12-23",
       "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
