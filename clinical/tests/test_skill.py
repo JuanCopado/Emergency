@@ -1391,7 +1391,7 @@ class ModularCoreTests(unittest.TestCase):
         self.assertAlmostEqual(ana['volume_ml'], 0.5)
         insulin = pediatric_bolus_calculate('hyperkalemia-arrest-insulin', 150)
         self.assertAlmostEqual(insulin['dose'], 10.0)
-        mg = pediatric_bolus_calculate('acute-asthma-magnesium', 60)
+        mg = pediatric_bolus_calculate('acute-asthma-magnesium', 60, context={'birth_date': '2012-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(mg['dose_range'], [2000.0, 2000.0])
         ipra = pediatric_bolus_calculate('acute-asthma-ipratropium', 18)
         self.assertAlmostEqual(ipra['dose'], 250.0)
@@ -1404,11 +1404,11 @@ class ModularCoreTests(unittest.TestCase):
 
 
     def test_v136_pediatric_analgesia_and_home_dose_registry(self):
-        para = pediatric_bolus_calculate('pain-paracetamol-po', 20)
+        para = pediatric_bolus_calculate('pain-paracetamol-po', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(para['dose'], 300.0)
-        ibu = pediatric_bolus_calculate('pain-ibuprofen-po', 20)
+        ibu = pediatric_bolus_calculate('pain-ibuprofen-po', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ibu['dose'], 200.0)
-        fent = pediatric_bolus_calculate('pain-fentanyl-intranasal', 20)
+        fent = pediatric_bolus_calculate('pain-fentanyl-intranasal', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(fent['dose'], 30.0)
         self.assertAlmostEqual(fent['volume_ml'], 0.6)
         nal = pediatric_bolus_calculate('opioid-toxicity-naloxone-initial', 20)
@@ -1473,11 +1473,11 @@ class ModularCoreTests(unittest.TestCase):
 
 
     def test_v136_pediatric_discharge_home_use_entries(self):
-        sal = pediatric_bolus_calculate('asthma-discharge-salbutamol-pmdi', 18)
+        sal = pediatric_bolus_calculate('asthma-discharge-salbutamol-pmdi', 18, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(sal['dose'], 2.0)
         croup = pediatric_bolus_calculate('croup-dexamethasone-severe', 20)
         self.assertAlmostEqual(croup['dose'], 12.0)
-        ors = pediatric_bolus_calculate('gastroenteritis-ors-rehydration', 12)
+        ors = pediatric_bolus_calculate('gastroenteritis-ors-rehydration', 12, context={'birth_date': '2024-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ors['volume_ml'], 600.0)
 
 
@@ -1587,11 +1587,11 @@ class ModularCoreTests(unittest.TestCase):
             self.assertIn(invariant, module)
 
     def test_v136_pediatric_asthma_steroid_calculations(self):
-        p1 = pediatric_bolus_calculate('asthma-prednisolone-lt2', 8)
+        p1 = pediatric_bolus_calculate('asthma-prednisolone-lt2', 8, context={'birth_date': '2026-02-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(p1['dose_range'], [8.0, 16.0])
-        p2 = pediatric_bolus_calculate('asthma-prednisolone-2to5', 20)
+        p2 = pediatric_bolus_calculate('asthma-prednisolone-2to5', 20, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(p2['dose_range'], [20.0, 30.0])
-        p3 = pediatric_bolus_calculate('asthma-prednisolone-6to11', 30)
+        p3 = pediatric_bolus_calculate('asthma-prednisolone-6to11', 30, context={'birth_date': '2016-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(p3['dose_range'], [30.0, 40.0])
         dex = pediatric_bolus_calculate('asthma-dexamethasone', 20)
         self.assertEqual(dex['dose_range'], [6.0, 12.0])
@@ -1955,11 +1955,11 @@ class ModularCoreTests(unittest.TestCase):
 
 
     def test_v136_pediatric_urticaria_and_gastroenteritis_discharge_entries(self):
-        cet = pediatric_bolus_calculate('urticaria-cetirizine-6to11mo', 8)
+        cet = pediatric_bolus_calculate('urticaria-cetirizine-6to11mo', 8, context={'birth_date': '2026-02-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(cet['dose'], 2.0)
-        ond = pediatric_bolus_calculate('gastroenteritis-ondansetron-single-dose', 20)
+        ond = pediatric_bolus_calculate('gastroenteritis-ondansetron-single-dose', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ond['dose'], 3.0)
-        capped = pediatric_bolus_calculate('gastroenteritis-ondansetron-single-dose', 80)
+        capped = pediatric_bolus_calculate('gastroenteritis-ondansetron-single-dose', 80, context={'birth_date': '2010-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(capped['dose'], 8.0)
 
     def test_v136_pediatric_urticaria_age_bands_are_not_fake_mgkg(self):
@@ -2013,14 +2013,14 @@ class ModularCoreTests(unittest.TestCase):
 
 
     def test_v136_home_liquid_volume_requires_selected_product_concentration(self):
-        para = pediatric_bolus_with_concentration('pain-paracetamol-po', 20, 40)
+        para = pediatric_bolus_with_concentration('pain-paracetamol-po', 20, 40, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(para['dose'], 300.0)
         self.assertAlmostEqual(para['volume_ml'], 7.5)
-        ibu = pediatric_bolus_with_concentration('pain-ibuprofen-po', 20, 20)
+        ibu = pediatric_bolus_with_concentration('pain-ibuprofen-po', 20, 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ibu['dose'], 200.0)
         self.assertAlmostEqual(ibu['volume_ml'], 10.0)
         with self.assertRaises(ValueError):
-            pediatric_bolus_with_concentration('pain-paracetamol-po', 20, 0)
+            pediatric_bolus_with_concentration('pain-paracetamol-po', 20, 0, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
 
 
     def test_v136_blinded_image_dataset_gate_accepts_valid_structure(self):

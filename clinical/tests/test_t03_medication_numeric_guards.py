@@ -21,6 +21,10 @@ YOUNGER_CONTEXTS = {
         **NEWBORN, 'postmenstrual_age_days': 290,
         'calcium_iv_mode': 'none', 'neonatal_bilirubin_risk': False},
 }
+BOLUS_BIRTHS = {
+    'gastroenteritis-ors-rehydration': '2024-11-15', 'asthma-prednisolone-lt2': '2026-02-15',
+    'asthma-prednisolone-2to5': '2021-11-15', 'urticaria-cetirizine-6to11mo': '2026-02-15',
+}
 BAD = [float('nan'), float('inf'), float('-inf'), True, False, '2', None, {}, [], -1, 10**400]
 
 
@@ -32,7 +36,7 @@ class PediatricTotalDoseUnits(unittest.TestCase):
             if 'dose_per_kg' not in row and 'dose_per_kg_min' not in row:
                 continue
             with self.subTest(regimen=rid):
-                result = bolus(rid, 20)
+                result = bolus(rid, 20, context={**CHILD, 'birth_date': BOLUS_BIRTHS.get(rid, CHILD['birth_date'])})
                 self.assertEqual(result['dose_unit'], expected[row['dose_unit']])
                 self.assertEqual(result['dose_per_kg_unit'], row['dose_unit'])
 

@@ -56,6 +56,7 @@
     "final-human-review-gate, ecg-pocus-integration y pocus-image dejan de depender de la prórroga hasta el 19/01/2027; su límite pasa al 20/03/2027. El registro de la prórroga se conserva.",
     "blood-gas-image, ct-mri-screenshot, ecg-image y ophthalmology-image siguen con prórroga hasta el 19/01/2027."
   ],
+  "amended_by": "IMG-VENT-01, 23/12/2026 (qa/IMAGE_REFERENCE_REVIEW_20261223.md): blood-gas-image, ct-mri-screenshot, ecg-image y ophthalmology-image pasan de 30 a 90 días y dejan de depender de la prórroga.",
   "open_point": "No se ha decidido si 120 días sustituyen a los 90 de la prioridad standard; standard_days no cambia.",
   "clinical": "CLINICALLY_PENDING",
   "release": "NO_GO_CLINICAL_RELEASE",
