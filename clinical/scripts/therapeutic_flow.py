@@ -808,10 +808,9 @@ def generate(payload):
     if entities["diagnosis"] and entities["diagnosis"]["module_id"] != diagnosis["module_id"]:
         raise ValueError("query diagnosis conflicts with selected diagnosis")
     # An age written in the request is a candidate too: it is compared with the episode, never written into the note.
-    if entities["age_years"] is not None:
-        existing_age = note.get("encounter", {}).get("age", {})
-        if existing_age.get("years") not in (None, entities["age_years"]) or existing_age.get("months") is not None:
-            raise ValueError("query age conflicts with episode age")
+    existing_age = note.get("encounter", {}).get("age", {})
+    if entities["age_years"] is not None and (existing_age.get("years") not in (None, entities["age_years"]) or existing_age.get("months") is not None):
+        raise ValueError("query age conflicts with episode age")
     if not isinstance(context, dict):
         raise ValueError("invalid context")
     context = deepcopy(context)

@@ -3,7 +3,7 @@ import {clinicalNumber,numericTransport,type NumericEntry} from '../lib/clinical
 import type { FlowAlert, FlowFacts, FlowInfusionPreparation, FlowReconciliation, FlowReconciliationRule, TherapeuticFlow, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticPlan, TherapySelection } from './types';
 import { pasteLossLines } from '../lib/pasteLossLines';
 import { useTherapyCopy } from './therapyCopy';
-import { alertActionContext, alertSeverityText, alertTitle, localizedAlertText, testKindText, testProvenanceText } from './therapyPresentation';
+import { alertActionContext, alertSeverityText, alertTitle, doseToConfirm, localizedAlertText, testKindText, testProvenanceText } from './therapyPresentation';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
 import { formatCanonicalNumber } from '../lib/format';
 import { useState } from 'react';
@@ -266,11 +266,6 @@ function InfusionPreparationRecipe({ preparation, c, locale }: { preparation: Fl
     if (part === '{diluent}') return <span key={index} dir="auto" className="[unicode-bidi:isolate]">{preparation.diluent}</span>;
     return Object.hasOwn(substitutions, part) ? <bdi key={index} dir="ltr">{substitutions[part]}</bdi> : part;
   });
-}
-
-/** The dose of a refused request that only lacks the physician's confirmation; null otherwise. */
-export function doseToConfirm(response: FlowResult['response']): number | null {
-  return response.blocked && response.issues.some(issue => issue.code === 'FLOW_DOSE_CONFIRMATION_REQUIRED') ? response.flow.recognized.requested_dose_mcg_min ?? null : null;
 }
 
 /** A dose read from the text names its drug and waits for the physician: nothing is calculated with it before. */

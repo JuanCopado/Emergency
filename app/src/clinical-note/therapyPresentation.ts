@@ -1,5 +1,5 @@
 import { THERAPY_COPY } from './therapyCopy';
-import type { FlowAlert } from './types';
+import type { FlowAlert, TherapeuticFlowResponse } from './types';
 
 type Copy = typeof THERAPY_COPY.en;
 
@@ -88,4 +88,9 @@ export function testKindText(kind: string, c: Copy): string {
 
 export function testProvenanceText(provenance: string, c: Copy): string {
   return labelFor(provenance, testProvenanceKeys, c);
+}
+
+/** The dose of a refused request that only lacks the physician's confirmation; null otherwise. */
+export function doseToConfirm(response: TherapeuticFlowResponse): number | null {
+  return response.blocked && response.issues.some(issue => issue.code === 'FLOW_DOSE_CONFIRMATION_REQUIRED') ? response.flow.recognized.requested_dose_mcg_min ?? null : null;
 }
