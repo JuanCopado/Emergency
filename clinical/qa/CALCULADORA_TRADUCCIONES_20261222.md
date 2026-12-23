@@ -49,6 +49,12 @@ La auditoría independiente de la PR #323 cambió tres textos ingleses de adrena
 
 Después de la relectura independiente de esas 39 traducciones se añadió una frase al aviso de uso inmediato, en los 14 idiomas: la adrenalina en solución se deteriora con rapidez con el aire o la luz (DailyMed 61b0e2a2). Esa frase no tiene lectura independiente.
 
+### Lectura independiente de los 200 textos, en curso
+
+Dos lecturas por idioma con modelos Gemini distintos (Hydrogen High y Carbon High), del mismo proveedor, con cinco errores de control en cada una. A las 18:46 del 23/12/2026 (Bogotá) se agotó la cuota: 19 de 26 lecturas hechas, todas con sus cinco controles detectados. Con las dos lecturas: es, pt, zh, fr, de e it. Falta la segunda en ru, ja, ko, hi, tr, id y ar.
+
+Correcciones aplicadas en 10 idiomas. Las de más riesgo: en alemán, un umbral de remifentanilo se leía «por debajo de» en vez de «a»; en ruso, la sigla de creatincinasa significaba aclaramiento de creatinina; en francés, «en amont» en una vena señalaba el lado contrario; en portugués, el plazo de uso podía leerse como «al cabo de 4 horas»; en turco y chino, dos frases eran ambiguas. Los textos corregidos necesitan una nueva lectura.
+
 ## Límites
 
 - Un solo lector, el mismo que tradujo. Sin segunda lectura ni revisión por hablante nativo.

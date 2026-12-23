@@ -89,7 +89,7 @@
   ],
   "Preparation (label): 10 mg in 500 mL = 20 micrograms/mL. Diluted solution use within 4 hours at room temperature or 24 hours refrigerated.": [
     "Según ficha, 10 mg en 500 ml = 20 microgramos/ml. Utilizar la solución diluida antes de 4 horas a temperatura ambiente o de 24 horas refrigerada.",
-    "Segundo o RCM, 10 mg em 500 ml = 20 microgramas/ml. Usar a solução diluída em 4 horas à temperatura ambiente ou 24 horas sob refrigeração."
+    "Segundo o RCM, 10 mg em 500 ml = 20 microgramas/ml. Usar a solução diluída no prazo de 4 horas à temperatura ambiente ou de 24 horas sob refrigeração."
   ],
   "Proportionally 2 mg/100 mL gives the same concentration.": [
     "La proporción de 2 mg/100 ml da la misma concentración.",
@@ -188,8 +188,8 @@
     "Ritmo em mL/h = dose (µg/kg/min) × peso (kg) × 60 / concentração (µg/mL). Para doses fixas, dividir a dose horária pela concentração por mL."
   ],
   "Use a dedicated lumen/line, a smart pump with the local drug library, arterial pressure monitoring when escalating, and double-check preparation.": [
-    "Usar una luz exclusiva y una bomba inteligente con biblioteca local. Monitorizar la presión arterial al aumentar el soporte y verificar dos veces la preparación.",
-    "Usar uma via exclusiva e bomba inteligente com biblioteca local. Monitorizar a pressão arterial ao aumentar o suporte e fazer dupla verificação da preparação."
+    "Usar una luz exclusiva y una bomba inteligente con biblioteca local. Monitorizar la presión arterial de forma invasiva al aumentar el soporte y verificar dos veces la preparación.",
+    "Usar uma via exclusiva e bomba inteligente com biblioteca local. Monitorizar a pressão arterial de forma invasiva ao aumentar o suporte e fazer dupla verificação da preparação."
   ],
   "Worked examples use 70 kg and are arithmetic references, not a patient's prescription. Where a local/pharmacy standard concentration exists, it overrides these examples.": [
     "Ejemplos aritméticos para 70 kg, sin valor de prescripción. Prevalece la concentración normalizada del centro o de farmacia.",
@@ -204,8 +204,8 @@
     "Extravasamento de catecolaminas vasopressoras. Parar a perfusão nesse local e mudar de via sem interromper o suporte. As fichas dos EUA de noradrenalina e dopamina indicam infiltrar logo que possível 5–10 mg de fentolamina em 10–15 mL de NaCl a 0,9 % (maior eficácia nas primeiras 12 h). Delimitar a área, ativar o protocolo local ou contactar cirurgia plástica e documentar."
   ],
   "Monitoring for all agents: continuous ECG, arterial pressure when escalating or on more than one agent, SpO2, mental status, capillary refill/skin mottling, urine output, lactate trend, glucose and potassium, limb/digital/mesenteric ischemia, and echocardiographic phenotype when the response is inadequate. Reassess every 5-15 minutes during titration.": [
-    "Vigilar ECG continuo, presión arterial al aumentar el soporte o combinar agentes, SpO₂, consciencia, relleno capilar, moteado, diuresis, evolución del lactato, glucemia, potasio e isquemia digital, de extremidades o mesentérica. Si la respuesta es insuficiente, caracterizar por ecocardiografía. Reevaluar cada 5–15 min durante el ajuste.",
-    "Vigiar ECG contínuo, pressão arterial ao aumentar o suporte ou associar fármacos, SpO₂, consciência, preenchimento capilar, marmoreado, diurese, evolução do lactato, glicemia, potássio e isquemia digital, dos membros ou mesentérica. Se a resposta for insuficiente, caracterizar por ecocardiografia. Reavaliar a cada 5–15 min durante o ajuste."
+    "Vigilar ECG continuo, presión arterial invasiva al aumentar el soporte o combinar agentes, SpO₂, consciencia, relleno capilar, moteado, diuresis, evolución del lactato, glucemia, potasio e isquemia digital, de extremidades o mesentérica. Si la respuesta es insuficiente, caracterizar por ecocardiografía. Reevaluar cada 5–15 min durante el ajuste.",
+    "Vigiar ECG contínuo, pressão arterial invasiva ao aumentar o suporte ou associar fármacos, SpO₂, consciência, preenchimento capilar, marmoreado, diurese, evolução do lactato, glicemia, potássio e isquemia digital, dos membros ou mesentérica. Se a resposta for insuficiente, caracterizar por ecocardiografia. Reavaliar a cada 5–15 min durante o ajuste."
   ],
   "Hold/stop and escalate: new ventricular arrhythmia or rapid AF, myocardial ischemia, digital/mesenteric/limb ischemia, extravasation, or MAP above the individualized upper bound. Escalating requirement (for example two vasopressors, or norepinephrine at or above about 0.25 micrograms/kg/min) requires senior/ICU review, echocardiography, reassessment of volume status, source control, adrenal insufficiency/steroid use (see `sepsis-shock`, `adrenal-crisis`) and mechanical-support referral in cardiogenic shock. Wean one agent at a time in small steps, observing MAP and perfusion; follow the label taper where one exists.": [
     "Pausar o suspender y pedir apoyo ante arritmia ventricular nueva, FA rápida, isquemia miocárdica, digital, mesentérica o de extremidades, extravasación o PAM superior al límite individual. Si aumenta el soporte (p. ej., dos vasopresores o noradrenalina desde unos 0,25 µg/kg/min), solicitar valoración sénior/UCI, ecocardiografía y revisión de volemia, control del foco, insuficiencia suprarrenal y corticoides. Consultar sepsis y crisis suprarrenal. En choque cardiogénico, derivar para valorar soporte mecánico. Retirar un agente cada vez, gradualmente, vigilando PAM y perfusión según ficha técnica.",
@@ -308,8 +308,8 @@
     "Vigiar taquiarritmia, isquemia miocárdica, hiperglicemia e aumento do lactato por efeito beta-2. Este último isoladamente não indica pior perfusão."
   ],
   "Third agent when MAP is inadequate despite norepinephrine plus vasopressin in septic shock (SSC 2026 conditional, very low certainty); in septic shock with cardiac dysfunction norepinephrine or epinephrine may be first-line (SSC 2026 new, very low certainty), and epinephrine alone is an alternative to norepinephrine plus dobutamine for persistent hypoperfusion. In cardiogenic shock do not use it reflexively (see `cardiogenic-shock`).": [
-    "Tercer agente si la PAM sigue baja con noradrenalina y vasopresina en choque séptico (SSC 2026, condicional, certeza muy baja). Con disfunción cardíaca pueden iniciarse noradrenalina o adrenalina (SSC 2026, nueva, certeza muy baja). Si persiste la hipoperfusión, adrenalina sola es alternativa a noradrenalina con dobutamina. Evitar su uso reflejo en choque cardiogénico.",
-    "Terceiro agente se a PAM continuar baixa com noradrenalina e vasopressina no choque séptico (SSC 2026, condicional, certeza muito baixa). Com disfunção cardíaca pode iniciar-se noradrenalina ou adrenalina (SSC 2026, nova, certeza muito baixa). Se persistir hipoperfusão, adrenalina isolada é alternativa a noradrenalina com dobutamina. Evitar uso automático no choque cardiogénico."
+    "Tercer agente si la PAM sigue baja con noradrenalina y vasopresina en choque séptico (SSC 2026, condicional, certeza muy baja). Con disfunción cardíaca pueden iniciarse noradrenalina o adrenalina (SSC 2026, nueva, certeza muy baja). Si persiste la hipoperfusión, adrenalina sola es alternativa a noradrenalina con dobutamina. No usarla de forma refleja en choque cardiogénico.",
+    "Terceiro agente se a PAM continuar baixa com noradrenalina e vasopressina no choque séptico (SSC 2026, condicional, certeza muito baixa). Com disfunção cardíaca pode iniciar-se noradrenalina ou adrenalina (SSC 2026, nova, certeza muito baixa). Se persistir hipoperfusão, adrenalina isolada é alternativa a noradrenalina com dobutamina. Não a utilizar de forma automática no choque cardiogénico."
   ],
   "Label: 0.05-2 micrograms/kg/min.": [
     "Ficha técnica, 0,05–2 µg/kg/min.",
@@ -324,8 +324,8 @@
     "Suspender perante taquiarritmia ou isquemia. Em caso de extravasamento, seguir as medidas anteriores."
   ],
   "Not first-line in septic shock (SSC 2026 recommends norepinephrine over dopamine, strong, high certainty); consider only as an alternative when norepinephrine is unavailable, in selected patients at low tachyarrhythmia risk, or as a chronotropic bridge in bradycardia per the adult bradyarrhythmia pathway. Do not use low-dose dopamine as renal protection.": [
-    "SSC 2026 prefiere noradrenalina en choque séptico (fuerte, certeza alta). Considerar dopamina solo como alternativa si falta noradrenalina, en pacientes seleccionados con bajo riesgo de taquiarritmia o como puente cronotrópico según el algoritmo de bradicardia del adulto. No usar a dosis bajas para protección renal.",
-    "A SSC 2026 prefere noradrenalina no choque séptico (forte, certeza alta). Considerar dopamina apenas como alternativa se faltar noradrenalina, em doentes selecionados com baixo risco de taquiarritmia ou como ponte cronotrópica segundo o algoritmo de bradicardia do adulto. Não usar doses baixas para proteção renal."
+    "No es de primera línea en choque séptico: SSC 2026 recomienda noradrenalina frente a dopamina (fuerte, certeza alta). Considerarla solo como alternativa si falta noradrenalina, en pacientes seleccionados con bajo riesgo de taquiarritmia o como puente cronotrópico según el algoritmo de bradicardia del adulto. No usar a dosis bajas para protección renal.",
+    "Não é de primeira linha no choque séptico: a SSC 2026 recomenda noradrenalina face a dopamina (forte, certeza alta). Considerá-la apenas como alternativa se faltar noradrenalina, em doentes selecionados com baixo risco de taquiarritmia ou como ponte cronotrópica segundo o algoritmo de bradicardia do adulto. Não usar doses baixas para proteção renal."
   ],
   "Label: start 2-5 micrograms/kg/min.": [
     "Inicio según ficha, 2–5 µg/kg/min.",
@@ -364,8 +364,8 @@
     "Semivida longa. Após alterar o ritmo, o equilíbrio demora horas. Vigiar pressão arterial, arritmias, função renal e plaquetas."
   ],
   "PDE-3 inodilator for low-output states, e.g. beta-blocked patients or right-ventricular/pulmonary-vascular load under specialist guidance; not a default substitute in hypotension or renal impairment (vasodilation and renal accumulation).": [
-    "Inodilatador inhibidor de PDE-3 para bajo gasto, por ejemplo con betabloqueantes o sobrecarga ventricular derecha o vascular pulmonar, bajo supervisión especializada. Evitar la sustitución sistemática en hipotensión o insuficiencia renal por vasodilatación y acumulación renal.",
-    "Inodilatador inibidor da PDE-3 para baixo débito, por exemplo com bloqueadores beta ou sobrecarga ventricular direita ou vascular pulmonar, sob orientação especializada. Evitar substituição por rotina na hipotensão ou insuficiência renal por vasodilatação e acumulação renal."
+    "Inodilatador inhibidor de PDE-3 para bajo gasto, por ejemplo con betabloqueantes o sobrecarga ventricular derecha o vascular pulmonar, bajo supervisión especializada. No es un sustituto por defecto en hipotensión o insuficiencia renal (vasodilatación y acumulación renal).",
+    "Inodilatador inibidor da PDE-3 para baixo débito, por exemplo com bloqueadores beta ou sobrecarga ventricular direita ou vascular pulmonar, sob orientação especializada. Não é um substituto por defeito na hipotensão ou insuficiência renal (vasodilatação e acumulação renal)."
   ],
   "Label: maintenance 0.375-0.75 micrograms/kg/min.": [
     "Mantenimiento según ficha, 0,375–0,75 µg/kg/min.",
@@ -384,8 +384,8 @@
     "Contraindicado com hipotensão ou taquicardia graves, depuração da creatinina inferior a 30 mL/min ou insuficiência hepática grave."
   ],
   "Calcium sensitizer for selected low-output heart failure under cardiology/ICU direction; SSC 2026 suggests against it in septic shock with cardiac dysfunction (conditional, low certainty).": [
-    "Sensibilizador al calcio para insuficiencia cardíaca de bajo gasto seleccionada por cardiología/UCI. SSC 2026 desaconseja su uso en choque séptico con disfunción cardíaca (condicional, certeza baja).",
-    "Sensibilizador do cálcio para insuficiência cardíaca de baixo débito selecionada por cardiologia/UCI. A SSC 2026 desaconselha o uso no choque séptico com disfunção cardíaca (condicional, certeza baixa)."
+    "Sensibilizador al calcio para insuficiencia cardíaca de bajo gasto seleccionada, bajo dirección de cardiología/UCI. SSC 2026 sugiere no usarlo en choque séptico con disfunción cardíaca (condicional, certeza baja).",
+    "Sensibilizador do cálcio para insuficiência cardíaca de baixo débito selecionada, sob direção de cardiologia/UCI. A SSC 2026 sugere não o utilizar no choque séptico com disfunção cardíaca (condicional, certeza baixa)."
   ],
   "EU SmPC (Simdax): then 0.1 micrograms/kg/min (range 0.05-0.2) for a recommended 24 hours.": [
     "Ficha europea de Simdax. Después, 0,1 µg/kg/min (0,05–0,2) durante 24 h como duración recomendada.",
@@ -600,8 +600,8 @@
     "Acumulação na insuficiência renal (glucuronídeo ativo), disfunção hepática, obesidade e com inibidores da CYP3A4."
   ],
   "The SmPC warns it is not for long-term use (cystitis, hepatotoxicity reported with prolonged use).": [
-    "La ficha desaconseja el uso prolongado por casos de cistitis y hepatotoxicidad.",
-    "O RCM desaconselha a utilização prolongada por casos de cistite e hepatotoxicidade."
+    "La ficha advierte que no es para uso prolongado (cistitis y hepatotoxicidad notificadas con el uso prolongado).",
+    "O RCM adverte que não se destina a utilização prolongada (cistite e hepatotoxicidade notificadas com o uso prolongado)."
   ],
   "Watch hypertension/tachycardia, emergence phenomena and secretions.": [
     "Vigilar hipertensión, taquicardia, fenómenos al despertar y secreciones.",
@@ -632,8 +632,8 @@
     "0,01 UI/min = 0,6 mL/h"
   ],
   "each 0.005 units/min step = 0.3 mL/h": [
-    "cada incremento de 0,005 UI/min = 0,3 mL/h",
-    "cada incremento de 0,005 UI/min = 0,3 mL/h"
+    "cada paso de 0,005 UI/min = 0,3 mL/h",
+    "cada passo de 0,005 UI/min = 0,3 mL/h"
   ],
   "0.07 units/min = 4.2 mL/h": [
     "0,07 UI/min = 4,2 mL/h",
@@ -696,8 +696,8 @@
     "0,1 × 70 × 60 = 420 µg/h; 420 / 50 = 8,4 mL/h"
   ],
   "each 0.025 step = 2.1 mL/h": [
-    "cada incremento de 0,025 = 2,1 mL/h",
-    "cada incremento de 0,025 = 2,1 mL/h"
+    "cada paso de 0,025 = 2,1 mL/h",
+    "cada passo de 0,025 = 2,1 mL/h"
   ],
   "2 mg/h = 2 mL/h": [
     "2 mg/h = 2 mL/h",
