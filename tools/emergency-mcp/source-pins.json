@@ -4,12 +4,12 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "ff1d9cbe3c1b0ea456466ca241e11ed672bf2911122deccb0a4014d69c697484",
-      "bytes_lf": 4371
+      "sha256_lf": "3ccc4ccf754b10c6eb62d1e1f75fab4a30454f90ca1650585b973bfcd2aadb3d",
+      "bytes_lf": 4553
     },
     "clinical/modules/cardiovascular.md": {
-      "sha256_lf": "8df3075a489c5f10e1b3c0b7b8fc3ce9f0cd1fe06647346a22a1cc708f7bb015",
-      "bytes_lf": 336357
+      "sha256_lf": "af1a75d0feeb98487fff4a39dd681b8bc7cf48da2ce721ee5e3bdb8401d97826",
+      "bytes_lf": 369552
     },
     "clinical/modules/clinical-images.md": {
       "sha256_lf": "ec1e12141ee3cdc864f1c2e1071a1877dd859634ac1157bf882448db1167780a",
