@@ -5,7 +5,7 @@ import { separateMeasurements } from './closedMeasurements';
 // read without guessing: NEWS2, CURB-65 and the Glasgow Coma Scale. It only extracts what is written, with its unit.
 // It never converts a unit, never fills a value that is absent and never decides a score: the canonical engine
 // calculates, through /api/clinical-scores/calculate, from values the physician can see and edit.
-import { normalizeFast } from './fastResolver';
+import { normalizeFast, withoutScoreFigure } from './fastResolver';
 import { spokenUnits } from './fastSpoken';
 
 export type AnswerScoreId = 'news2' | 'curb65' | 'glasgow-coma';
@@ -110,8 +110,7 @@ function pulse(text: string, out: Extraction) {
 }
 
 function age(input: string, out: Extraction) {
-  // The figure in «CURB-65 72 años» belongs to the name of the score.
-  const text = separateMeasurements(input.replace(/(?<![\p{L}\p{N}])(curb[\s-]?)65(?!\p{N})/gu, '$1;;'));
+  const text = separateMeasurements(withoutScoreFigure(input));
   const values = new Set<string>();
   // "60 o 65 años" and "entre 60 y 65 años" are not one age: same guard as ageRule in fastFieldRules.ts.
   for (const match of live(text, AGE)) { const n = isDetachedRemainder(text,match.index??0)||hasAlternativeAfter(text,match)||alternativesBefore(text,match.index??0).length?null:parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:'age',reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }

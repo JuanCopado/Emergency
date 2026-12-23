@@ -64,7 +64,13 @@ describe('HC-PLAN-01 · corrected weight 78 -> 80 kg', () => {
 
   it('the plan contract 0.2.0-draft never opens calculations, even reviewed and reconciled', () => {
     const receipt = { field: 'weight' as const, value: '80', fingerprint: history.reconciliation.weight.fingerprint };
-    const confirmed = buildClinicalHistory(stateOf(AG_BATCH_1, AG_BATCH_2), [receipt]);
+    const age = history.reconciliation.age;
+    // The age of the text is a critical value too: unconfirmed, it keeps its own reason in the gate.
+    expect(age).toMatchObject({ value: null, unconfirmed: true, calcAllowed: false });
+    const onlyWeight = buildClinicalHistory(stateOf(AG_BATCH_1, AG_BATCH_2), [receipt]);
+    expect(planInputGate(toPlanInput(onlyWeight, { episode: 'ep-p1', version: onlyWeight.version, hash: reviewHash(onlyWeight) }, 'ep-p1')).reasons).toEqual(['contract_not_agreed', 'critical_values_unreconciled']);
+    const ageReceipt = { field: 'age' as const, value: age.candidate!, fingerprint: age.fingerprint, ...(age.numericSourceFingerprint ? { numericSourceFingerprint: age.numericSourceFingerprint } : {}) };
+    const confirmed = buildClinicalHistory(stateOf(AG_BATCH_1, AG_BATCH_2), [receipt, ageReceipt]);
     const payload = toPlanInput(confirmed, { episode: 'ep-p1', version: confirmed.version, hash: reviewHash(confirmed) }, 'ep-p1');
     expect(payload.contract).toMatchObject({ version: '0.2.0-draft', runtime_allowed: false });
     expect(payload.receipt.reviewed).toBe(true);

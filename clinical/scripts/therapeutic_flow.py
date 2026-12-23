@@ -618,6 +618,12 @@ def _infusion(proposed, canonical_text, dose=5):
             "scope": "Canonical initial reference plus physician-confirmed preparation; not autonomous administration clearance."}
 
 
+def _dose_confirmed(facts):
+    """The dose read from the text is a candidate: only the one the physician sends as a structured fact is used."""
+    selected=facts.get("infusion_proposal",{})
+    return not isinstance(selected,dict) or "dose_mcg_min" in selected
+
+
 def _isoprenaline_proposal(facts,entities):
     decision=json.loads(REGISTRY.read_text(encoding="utf8"))["owner_decisions"]["OWNER-ISOPRENALINE-FIXED-20261129"]
     scope=decision["scope"]
@@ -801,11 +807,11 @@ def generate(payload):
         raise ValueError("explicit diagnosis confirmation conflicts with selection")
     if entities["diagnosis"] and entities["diagnosis"]["module_id"] != diagnosis["module_id"]:
         raise ValueError("query diagnosis conflicts with selected diagnosis")
+    # An age written in the request is a candidate too: it is compared with the episode, never written into the note.
     if entities["age_years"] is not None:
         existing_age = note.get("encounter", {}).get("age", {})
         if existing_age.get("years") not in (None, entities["age_years"]) or existing_age.get("months") is not None:
             raise ValueError("query age conflicts with episode age")
-        note["encounter"]["age"] = {"years": entities["age_years"], "months": None}
     if not isinstance(context, dict):
         raise ValueError("invalid context")
     context = deepcopy(context)
@@ -824,6 +830,8 @@ def generate(payload):
     if any(selected.values()):
         plan["sections"] = selected
     missing = deepcopy(profile["missing"]) if profile else [{"code": "CLINICAL_PROFILE_INCOMPLETE", "field": "coverage", "message": "No explicit complete source-bound component profile is incorporated for this case."}]
+    if entities["drug"]=="isoprenaline" and entities["requested_dose_mcg_min"] is not None and not _dose_confirmed(facts):
+        return {"blocked":True,"issues":[{"code":"FLOW_DOSE_CONFIRMATION_REQUIRED","severity":"REVIEW","message":f"The request states {entities['requested_dose_mcg_min']:g} micrograms/min. A dose read from the text is not used until the physician confirms it."}],"plan":None,"flow":{"recognized":entities,"completeness":"missing_data"}}
     proposal=_isoprenaline_proposal(facts,entities) if entities["drug"]=="isoprenaline" else None
     infusion=_infusion(facts.get("infusion_preparation"),plan["reference_text"],proposal["dose_mcg_min"]) if proposal else None
     completeness=profile["completeness"] if profile else "partial_coverage"

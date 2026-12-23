@@ -21,16 +21,18 @@ type Copy = typeof copy.es;
 const COPY: Record<'es' | 'en' | 'pt' | 'zh', Copy> = copy;
 const fill = (template: string, values: Record<string, string | number>) => template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => String(values[key] ?? ''));
 
-const WEIGHT = 'weight_kg';
+/** Patient data the text never fills: only the value confirmed in FAST or typed here. */
+const CONFIRMED = ['weight_kg', 'age'] as const;
+const isConfirmed = (key: string): key is typeof CONFIRMED[number] => (CONFIRMED as readonly string[]).includes(key);
 const catalogs: Partial<Record<AnswerSource, Promise<ScoreCatalog>>> = {};
 const loadCatalog = (source: AnswerSource) => (catalogs[source] ??= fetchScoreCatalog(source).catch(error => { delete catalogs[source]; throw error; }));
 
 /**
  * Direct answer for a score named or described in FAST. Values read from the text are only proposals: each one is
  * shown with its unit, can be edited, and the canonical engine is asked only when every required value is valid.
- * A body weight is stricter: the text never fills it; `weight` is the one the physician confirmed in FAST.
+ * Body weight and age are stricter: the text never fills them; `weight` and `age` are the ones the physician confirmed in FAST.
  */
-export default function FastScoreAnswer({ scoreId, text, source = 'score', weight = null }: { scoreId: string; text: string; source?: AnswerSource; weight?: string | null }) {
+export default function FastScoreAnswer({ scoreId, text, source = 'score', weight = null, age = null }: { scoreId: string; text: string; source?: AnswerSource; weight?: string | null; age?: string | null }) {
   const { i18n } = useTranslation();
   const inputContext=useMemo(()=>({text,id:crypto.randomUUID()}),[text]);
   const {entry:numericEntry,remember:rememberNumeric} = useNumericEntries(`fast-score:${source}:${scoreId}:${inputContext.id}`);
@@ -39,19 +41,24 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score', weigh
   const prefix = useId();
   const extraction = useMemo(() => {
     const read = extractAnswer({ kind: source, id: scoreId }, text);
-    return { ...read, values: Object.fromEntries(Object.entries(read.values).filter(([key]) => key !== WEIGHT)) };
+    return { ...read, values: Object.fromEntries(Object.entries(read.values).filter(([key]) => !isConfirmed(key))) };
   }, [source, scoreId, text]);
   const [catalog, setCatalog] = useState<ScoreCatalog | null>(null);
   const [loadError, setLoadError] = useState('');
   const [entered, setValues] = useState<Record<string, string>>(extraction.values);
-  const weightFromText = weight !== null && entered[WEIGHT] === undefined;
-  // A weight confirmed later than one typed here replaces it; withdrawing it never touches a typed one.
-  const [offered, setOffered] = useState(weight);
-  if (offered !== weight) {
-    setOffered(weight);
-    if (weight !== null) setValues(current => Object.fromEntries(Object.entries(current).filter(([key]) => key !== WEIGHT)));
+  const given = useMemo(() => ({ weight_kg: weight, age }), [weight, age]);
+  // A value confirmed later than one typed here replaces it; withdrawing it never touches a typed one.
+  const [offered, setOffered] = useState(given);
+  if (offered !== given) {
+    setOffered(given);
+    const renewed = CONFIRMED.filter(key => given[key] !== null && given[key] !== offered[key]) as string[];
+    if (renewed.length) setValues(current => Object.fromEntries(Object.entries(current).filter(([key]) => !renewed.includes(key))));
   }
-  const values = useMemo(() => (weightFromText ? { ...entered, [WEIGHT]: weight } : entered), [entered, weight, weightFromText]);
+  const values = useMemo(() => {
+    const next = { ...entered };
+    for (const key of CONFIRMED) { const value = given[key]; if (value !== null && next[key] === undefined) next[key] = value; }
+    return next;
+  }, [entered, given]);
   const [fromText, setFromText] = useState<Set<string>>(new Set(Object.keys(extraction.values)));
   const [answer, setAnswer] = useState<{ checked: ReturnType<typeof scoreInputs>; response: ScoreCalculation } | null>(null);
   const [error, setError] = useState('');
@@ -94,14 +101,15 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score', weigh
   const carried = Boolean(stored && checked && sameInputs(stored.inputs, checked.inputs));
   // A carried calculation that no longer matches the values on screen is dropped, never sent on.
   const invalidStored=Boolean(stored&&checked&&ready&&!sameInputs(stored.inputs,checked.inputs));
-  // The same for one calculated with a confirmed weight that is no longer confirmed.
-  const calculatedWith = useRef(weight);
+  // The same for one calculated with a confirmed weight or age that is no longer confirmed.
+  const calculatedWith = useRef(given);
   useEffect(() => {
     const before = calculatedWith.current;
-    calculatedWith.current = weight;
-    if (before === null || before === weight || recallCalculations().find(item => item.source === source && item.id === scoreId)?.inputs[WEIGHT] !== Number(before)) return;
+    calculatedWith.current = given;
+    const inputs = recallCalculations().find(item => item.source === source && item.id === scoreId)?.inputs;
+    if (!CONFIRMED.some(key => before[key] !== null && before[key] !== given[key] && inputs?.[key] === Number(before[key]))) return;
     forgetCalculation(source, scoreId); bump(n => n + 1);
-  }, [weight, source, scoreId]);
+  }, [given, source, scoreId]);
   useEffect(() => { if (invalidStored) { forgetCalculation(source, scoreId); bump(n => n + 1); } },[invalidStored,source,scoreId]);
 
   if (loadError) return <section className="card p-4" data-testid={`fast-score-answer-${scoreId}`}><p role="alert">{fill(c.error, { message: loadError })}</p></section>;
@@ -118,14 +126,14 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score', weigh
   };
   const edit = (key: string, next: NumericEntry) => {
     const value=numericText(next);
-    // The control repeats its content when the language changes: that is not a weight typed by the physician.
-    if (key === WEIGHT && entered[WEIGHT] === undefined && value === (weight ?? '')) return;
+    // The control repeats its content when the language changes: that is not a value typed by the physician.
+    if (isConfirmed(key) && entered[key] === undefined && value === (given[key] ?? '')) return;
     rememberNumeric(key,next);
     forgetCalculation(source, scoreId);
     setValues(current => ({ ...current, [key]: value }));
     setFromText(current => { const next = new Set(current); next.delete(key); return next; });
   };
-  const ambiguities = extraction.ambiguities.filter(item => item.field !== WEIGHT || values[WEIGHT] === undefined);
+  const ambiguities = extraction.ambiguities.filter(item => !isConfirmed(item.field) || values[item.field] === undefined);
   const blocked = new Set(ambiguities.map(a => a.field));
   const total = result?.result.total;
   const formulaValue = typeof result?.result.value === 'number' ? result.result.value : null;
@@ -148,7 +156,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score', weigh
         {score.fields.map(field => {
           const id = `${prefix}-${field.key}`;
           const unit = field.unit ? ` (${field.unit})` : '';
-          const note = fromText.has(field.key) || field.key === WEIGHT && weightFromText ? ` · ${c.fromText}` : '';
+          const note = fromText.has(field.key) || isConfirmed(field.key) && given[field.key] !== null && entered[field.key] === undefined ? ` · ${c.fromText}` : '';
           const help = field.type === 'choice' ? nihssHelpFor(score.id, field.key) : undefined;
           if (help) {
             const title = label(field.key, field.label);
@@ -180,7 +188,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score', weigh
       </div>
       <p className="text-sm">{c.editHint}</p>
       {checked.missing.length > 0 && <p data-testid="fast-score-missing" role="status">{fill(c.missing, { items: checked.missing.map(key => label(key, key)).join(', ') })}</p>}
-      {checked.invalid.length > 0 && <p role="alert">{fill(c.invalid, { items: checked.invalid.map(key => label(key, key)).join(', ') })}{checked.invalid.includes(WEIGHT) && score.fields.some(f => f.key === WEIGHT && f.maximum != null) && <span className="block" data-testid="fast-score-weight-range">{c.weightRange}</span>}</p>}
+      {checked.invalid.length > 0 && <p role="alert">{fill(c.invalid, { items: checked.invalid.map(key => label(key, key)).join(', ') })}{checked.invalid.includes('weight_kg') && score.fields.some(f => f.key === 'weight_kg' && f.maximum != null) && <span className="block" data-testid="fast-score-weight-range">{c.weightRange}</span>}</p>}
       {busy && <p role="status">{c.calculating}</p>}
       {error && <p role="alert">{fill(c.error, { message: error })}</p>}
       {result && (

@@ -1,9 +1,9 @@
 import {wireValues} from './numeric-transport-oracle';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import TherapeuticFlowPanel, { EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, ReconciliationRules, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts, type FlowResult } from '../clinical-note/TherapeuticFlowPanel';
-import { alertKindText } from '../clinical-note/TherapeuticFlowPanel';
+import { alertKindText, type InfusionPatch } from '../clinical-note/TherapeuticFlowPanel';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
 import type { FlowAlert, TherapeuticFlow, TherapeuticFlowResponse, TherapeuticPlan } from '../clinical-note/types';
 import i18n from '../i18n';
@@ -205,17 +205,17 @@ const recognized: TherapeuticFlow['recognized'] = {
   query: '', drug: null, age_years: null, weight_kg: null, diagnosis: null, unknown_drug_request: false,
 };
 
-async function renderFlowResult(response: TherapeuticFlowResponse, language: keyof typeof THERAPY_COPY, weight_kg: number | null = null) {
+async function renderFlowResult(response: TherapeuticFlowResponse, language: keyof typeof THERAPY_COPY, weight_kg: number | null = null, years: number | null = null, onInfusion: (patch: InfusionPatch) => void = () => {}) {
   await i18n.changeLanguage(language);
   const result: FlowResult = {
     query: '', queryInput: '', response,
-    request: { note: {} as FlowResult['request']['note'], intent: {}, context: { weight_kg, allergies_reviewed: false } },
+    request: { note: { encounter: { age: { years, months: null } } } as FlowResult['request']['note'], intent: {}, context: { weight_kg, allergies_reviewed: false } },
     snapshot: 'synthetic', selection: { label: '', module_id: null, selection: 'manual' },
   };
   const noop = () => {};
   render(<SettingsProvider><TherapeuticFlowPanel query="" onQuery={noop} canRun busy={false} onRun={noop}
     diagnosisStatus="established" onDiagnosisStatus={noop} prep={EMPTY_FLOW_PREP} onPrep={noop} prepVisible={false}
-    onInfusion={noop} result={result} stale={false} currentPlan={null} canApply applyReplaces={false} onApply={noop}/></SettingsProvider>);
+    onInfusion={onInfusion} result={result} stale={false} currentPlan={null} canApply applyReplaces={false} onApply={noop}/></SettingsProvider>);
   return within(screen.getByTestId('flow-result'));
 }
 
@@ -227,6 +227,30 @@ describe('therapeutic flow result', () => {
     cleanup();
     const entered = await renderFlowResult(response, language, 72);
     expect(entered.getByTestId('flow-recognized')).not.toHaveTextContent(THERAPY_COPY[language].flowWeightNotUsed);
+  });
+
+  it.each(['es', 'en', 'pt', 'zh'] as const)('says in %s that an age read from the text is not used until it is entered', async language => {
+    const response: TherapeuticFlowResponse = { blocked: false, issues: [], plan: null, flow: { completeness: 'missing_data', recognized: { ...recognized, age_years: 80 } } };
+    const read = await renderFlowResult(response, language);
+    expect(read.getByTestId('flow-recognized')).toHaveTextContent(THERAPY_COPY[language].flowAgeNotUsed);
+    cleanup();
+    const entered = await renderFlowResult(response, language, null, 80);
+    expect(entered.getByTestId('flow-recognized')).not.toHaveTextContent(THERAPY_COPY[language].flowAgeNotUsed);
+  });
+
+  it.each(['es', 'en', 'pt', 'zh'] as const)('offers in %s the dose read from the text and sends it only when the physician confirms it', async language => {
+    const onInfusion = vi.fn();
+    const refused: TherapeuticFlowResponse = { blocked: true, issues: [{ code: 'FLOW_DOSE_CONFIRMATION_REQUIRED', severity: 'REVIEW', message: 'SYNTHETIC' }], plan: null, flow: { completeness: 'missing_data', recognized: { ...recognized, drug: 'isoprenaline', requested_dose_mcg_min: 10 } } };
+    const read = await renderFlowResult(refused, language, null, null, onInfusion);
+    const box = within(read.getByTestId('flow-dose-confirm'));
+    expect(box.getByText(THERAPY_COPY[language].flowDoseNotUsed)).toBeVisible();
+    expect(onInfusion).not.toHaveBeenCalled();
+    fireEvent.click(box.getByRole('button', { name: THERAPY_COPY[language].flowDoseConfirm.replace('{dose}', '10') }));
+    expect(onInfusion).toHaveBeenCalledExactlyOnceWith({ dose_mcg_min: 10 });
+    cleanup();
+    // Any other refusal offers no dose, even with one recognised.
+    const other = await renderFlowResult({ ...refused, issues: [{ code: 'OTHER', severity: 'STOP', message: 'SYNTHETIC' }] }, language);
+    expect(other.queryByTestId('flow-dose-confirm')).toBeNull();
   });
 
   it('announces a blocked result once and retains the original issues with their direction', async () => {

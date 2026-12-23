@@ -29,6 +29,8 @@ function Episode(){
 function setup(){
   render(<MemoryRouter><ClinicalNoteDraftProvider><Episode/></ClinicalNoteDraftProvider></MemoryRouter>);
   fireEvent.click(screen.getByRole('button',{name:'Cargar historia'}));
+  // The age of the text is offered; the plan takes it once the clinician confirms it.
+  fireEvent.click(screen.getByRole('button',{name:/^Es la edad del paciente: 35/}));
 }
 const read=()=>JSON.parse(screen.getByTestId('receiver').textContent!);
 const select=(label:string,value:string)=>fireEvent.change(screen.getByLabelText(label,{exact:true}),{target:{value}});

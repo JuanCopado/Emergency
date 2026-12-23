@@ -32,7 +32,7 @@ export type EpisodePlanFacts = {
   /** Fields whose value is withheld until a clinician confirms it (receipt bound to the exact fingerprint). */
   needsReview:ReconField[];
   /** What is written around the weight that awaits confirmation: a fragment alone («69 kg») may hide «peso previo» or «madre». */
-  weightContext?:string;
+  contexts?:Partial<Record<"weight"|"age",string>>;
   /** Baseline weight, SpO₂ and manual blood pressure are displayed as excluded from calculations. */
   baselines:BaselineTrace[];
   /** Acta A/B/C: visible notices (current SpO₂ against baseline; wording that does not say which value is current). */
@@ -466,7 +466,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const reconciliation:EpisodePlanFacts['reconciliation']={};
   const numericEntries:Record<string,ClinicalDecimal>={};
   const needsReview:ReconField[]=[];
-  let weightContext:string|undefined;
+  const contexts:NonNullable<EpisodePlanFacts['contexts']>={};
   const receipts=(source.reconciliationReceipts??[]).filter(r=>Boolean(source.episodeId)&&Number.isSafeInteger(source.sourceRevision)&&
     r.episodeId===source.episodeId&&r.sourceRevision===source.sourceRevision);
   for(const state of Object.values(reconcile(reconSources,receipts,source.numericLanguage))){
@@ -475,16 +475,17 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
       const targets=(RECON_TO_FIELDS[state.field]??[]).filter(key=>key!=='glucoseUnit');
       targets.forEach((key,index)=>{const quantity=observation?.quantities?.[index];if(quantity)numericEntries[key]=quantity;});
     }
-    // Owner decision (22/12/2026): the weight written in the text is shown with its literal and never fills a value by
-    // itself. It stays outside the conflicts: a plan that does not need the weight is not held.
+    // Owner decisions (22 and 23/12/2026): the weight and the age written in the text are shown with their literal and
+    // never fill a value by themselves. They stay outside the conflicts: a plan that does not need them is not held.
     if(state.unconfirmed){
       reconciliation[state.field]=state;
-      delete values.weight;
+      const confirmable=state.field==='age'?'age':'weight';
+      delete values[confirmable];
       const observation=state.observations[0]!,item=current.find(entry=>entry.key===observation.sourceId);
       const whole=item?.edited||item?.manual?undefined:written.find(doc=>doc.id===observation.docId)?.text;
       const text=(whole??item?.text??observation.literal).normalize('NFC'),at=Math.max(0,observation.offset-(whole===undefined?item?.start??0:0));
       const from=Math.max(0,at-120),to=at+80;
-      weightContext=(from>0?'…':'')+text.slice(from,to).replace(/\s+/gu,' ').trim()+(to<text.length?'…':'');
+      contexts[confirmable]=(from>0?'…':'')+text.slice(from,to).replace(/\s+/gu,' ').trim()+(to<text.length?'…':'');
       continue;
     }
     if(state.status==='absent'||state.status==='single')continue;
@@ -506,7 +507,8 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   }
   // Unknown or unconfirmed observations invalidate competing values. Never substitute an indexed eGFR for ClCr.
   const unavailable=(key:Field)=>{delete values[key];if(!conflicts.includes(key))conflicts.push(key);};
-  // Whatever route read it, a weight without the form field or a confirmation is not usable.
+  // Whatever route read it, a weight or an age without the form field or a confirmation is not usable.
+  if(values.age!==undefined&&age===null&&reconciliation.age?.status!=='reconciled')unavailable('age');
   if(values.weight!==undefined&&manualWeight===null&&reconciliation.weight?.status!=='reconciled')unavailable('weight');
   const uncertainFields:[RegExp,Field[]][]=[
     [/\b(?:peso|weight)\b/iu,['weight']], [/\b(?:edad|idade|age)\b/iu,['age']],
@@ -553,7 +555,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   for(const [key,entry] of Object.entries(numericEntries))if(values[key as Field]!==numericText(entry)||conflicts.includes(key as Field))delete numericEntries[key];
   if(ageMonths&&values.age===String(age)&&!conflicts.includes('age'))numericEntries.ageMonths=ageMonths;
   return {reviewLiterals,...(Object.keys(numericEntries).length?{numericEntries}:{}),caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
-    blocking,allergies,meds,reconciliation,needsReview,...(weightContext?{weightContext}:{}),baselines,notices};
+    blocking,allergies,meds,reconciliation,needsReview,...(Object.keys(contexts).length?{contexts}:{}),baselines,notices};
 }
 
 /** Apply episode restrictions after merging so persisted manual values cannot reappear at calculation time. */

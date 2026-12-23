@@ -104,6 +104,7 @@ describe('FAST inline existing calculators', () => {
     const user = userEvent.setup();
     await open('amoxicilina 18 meses 11 kg');
     await user.click(screen.getByTestId('fast-weight-confirm-11'));
+    await user.click(screen.getByTestId('fast-age-confirm'));
     await user.click(await screen.findByTestId('fast-inline-ped:amoxicillin'));
     const opened = await screen.findByTestId('fast-inline-open');
     expect(screen.getByTestId('fast-prefill-note')).toBeTruthy();

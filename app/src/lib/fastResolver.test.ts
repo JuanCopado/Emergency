@@ -10,6 +10,10 @@ describe('FAST resolver (routing only)', () => {
     expect(resolveFast('   ')).toMatchObject({ empty: true, destinations: [] });
   });
 
+  it.each([['CURB-65 72 años', 72], ['curb65: 72 años', 72], ['curb 65, 72 años', 72], ['CURB-65 60 o 65 años', null]] as [string, number | null][])('the figure of a score name is not an age: %s', (text, years) => {
+    const read = resolveFast(text, null, true);
+    expect([read.ageConfirmed ? read.ageYears : null, read.ambiguities.includes('age')]).toEqual([years, years === null]);
+  });
   it('detects drug, weight and age and routes an infusion to the calculator without a dose', () => {
     const read = resolveFast(`80 años, 80 kg, perfusión de ${name}`);
     // Until it is confirmed the weight is only offered: it is still missing and the calculator does not receive it.
@@ -19,12 +23,16 @@ describe('FAST resolver (routing only)', () => {
     expect(r.drug?.id).toBe(weightBased?.id);
     expect(r.weightKg).toBe(80);
     expect(r.ageYears).toBe(80);
+    expect(r.ageConfirmed).toBe(false);
     expect(r.missing).toEqual([]);
     expect(r.destinations[0]).toMatchObject({ kind: 'infusion' });
     expect(r.destinations[0]?.to).toContain(`drug=${weightBased?.id}`);
     expect(r.destinations[0]?.to).toBe('/calculator?drug=norepinephrine');
     expect(r.destinations[0]?.to).not.toContain('weight');
-    expect(r.destinations[0]?.handoff).toEqual({ target: 'calculator', drug: 'norepinephrine', weightKg: 80, numericEntries:{weight:{schema:'clinical-decimal/v1',whole:'80',fraction:'',unit:'kg',origin:{kind:'validated_text',raw:'80'}},age:{schema:'clinical-decimal/v1',whole:'80',fraction:'',unit:'years',origin:{kind:'validated_text',raw:'80'}}} });
+    expect(r.destinations[0]?.handoff).toEqual({ target: 'calculator', drug: 'norepinephrine', weightKg: 80, numericEntries:{weight:{schema:'clinical-decimal/v1',whole:'80',fraction:'',unit:'kg',origin:{kind:'validated_text',raw:'80'}}} });
+    const age = resolveFast(`80 años, 80 kg, perfusión de ${name}`, '80', true);
+    expect(age.ageConfirmed).toBe(true);
+    expect(age.destinations[0]?.handoff).toMatchObject({ numericEntries: { age: { whole: '80', unit: 'years' }, weight: { whole: '80' } } });
     expect(r.destinations[0]?.to).not.toContain('dose=');
   });
 

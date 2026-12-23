@@ -68,7 +68,7 @@ export type ReconFieldState = {
   written: Record<string, string>;
   superseded: ReconObservation[]; observations: ReconObservation[];
   calcAllowed: boolean; needsReview: boolean; fingerprint: string;
-  /** A single weight read from the text and not confirmed yet: `candidate` is shown, nothing is calculated with it. */
+  /** A single weight or age read from the text and not confirmed yet: `candidate` is shown, nothing is calculated with it. */
   unconfirmed?: true;
   numericSourceFingerprint?:string;numericChoices?:NumericChoices;numericLanguage?:string;
 };
@@ -162,7 +162,7 @@ export function observationsOf(written: ReconSource): ReconObservation[] {
   if(source.field==='age'&&source.ageMonths){
     const years=ageFromMonths(source.ageMonths);
     const raw=source.ageMonths.origin.kind==='decimal_control'?numericText(source.ageMonths):source.ageMonths.origin.raw;
-    if(years!==null&&source.text===raw+' months')return [{...base,field:'age',value:String(years),unit:'years',offset,role:'stated',written:source.text}];
+    if(years!==null&&source.text===raw+' months')return [{...base,field:'age',value:String(years),unit:'years',offset,role:'stated',written:source.text,entered:true}];
   }
   if (source.field) {
     const value = source.text.trim();
@@ -334,7 +334,7 @@ function stateOf(field: ReconField, observations: ReconObservation[], receipts: 
     return { ...empty, status: chosen ? 'reconciled' : 'conflicted', value: chosen, candidate: chosen, options, calcAllowed: Boolean(chosen), needsReview: !chosen };
   }
   if(resolved){const chosen=receipt&&receipt.value===options[0]?receipt.value:null;return {...empty,status:chosen?'reconciled':'correction_pending_review',value:chosen,candidate:options[0]??null,options,calcAllowed:Boolean(chosen),needsReview:!chosen};}
-  if (field === 'weight' && !observations.some(entry => entry.entered)) {
+  if ((field === 'weight' || field === 'age') && !observations.some(entry => entry.entered)) {
     // The receipt names the exact fragment as well: the same figure in another sentence is another statement.
     const confirmed = receipt?.value === options[0] && receipt?.numericSourceFingerprint === numericSourceFingerprint;
     return confirmed ? { ...empty, status: 'reconciled', value: options[0]!, candidate: options[0]!, options, calcAllowed: true, needsReview: false }

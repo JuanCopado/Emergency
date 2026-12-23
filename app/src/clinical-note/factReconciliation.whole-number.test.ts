@@ -13,7 +13,7 @@ const source = (text: string, order = 1): ReconSource => ({ id: `s${order}`, tex
 const state = (text: string, field: ReconField) => reconcile([source(text)])[field];
 const outcome = (text: string, field: ReconField) => {
   const entry = state(text, field);
-  if (field === 'weight') return offeredWeight(entry) ?? (entry.status === 'absent' ? null : 'refused');
+  if (field === 'weight' || field === 'age') return offeredWeight(entry) ?? (entry.status === 'absent' ? null : 'refused');
   return entry.calcAllowed ? Number(entry.value) : entry.status === 'absent' ? null : 'refused';
 };
 

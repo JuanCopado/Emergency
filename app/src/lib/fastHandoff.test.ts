@@ -19,6 +19,14 @@ describe('FAST to note hand-off (memory only)', () => {
     expect(handoffFor('niño de 18 meses 11 kg').handoff.age).toEqual({ value: 18, unit: 'months' });
     expect(handoffFor('niño de 8 años').handoff.age).toEqual({ value: 8, unit: 'years' });
   });
+  it('the destination of the resolver carries the age only once it is confirmed', () => {
+    const carried = (text: string, confirmed: boolean) => resolveFast(text, null, confirmed).destinations.map(entry => entry.handoff).filter(entry => entry?.target === 'note').map(entry => (entry as { age?: unknown }).age);
+    const text = 'paciente de 82 años perfusión de isoprenalina bloqueo av completo';
+    expect(carried(text, false)).toEqual([undefined]);
+    expect(carried(text, true)).toEqual([{ value: 82, unit: 'years' }]);
+    // An age that is ambiguous, denied or absent cannot be confirmed.
+    for (const other of ['paciente de 60 o 65 años perfusión de isoprenalina', 'perfusión de isoprenalina']) expect(resolveFast(other, null, true).ageConfirmed).toBe(false);
+  });
   it('drops a conflicting weight and a negated allergy', () => {
     expect(handoffFor('70 kg o 80 kg noradrenalina').handoff.weightKg).toBeUndefined();
     expect(handoffFor('no alérgico a penicilina').handoff.allergens).toEqual([]);

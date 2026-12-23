@@ -1016,7 +1016,7 @@
     "history_schema": "emergency.hc-libre.structured-history/0.1.0",
     "history_version": "hc-5ca75839",
     "episode": "episode-local",
-    "review_hash": "rv-b3564956",
+    "review_hash": "rv-ec9df44b",
     "clinical_status": "CLINICALLY_PENDING",
     "release": "NO_GO_CLINICAL_RELEASE",
     "demographics": {
@@ -2018,7 +2018,7 @@
       {
         "field": "age",
         "state": "single",
-        "value": "68",
+        "value": null,
         "candidate": "68",
         "options": [
           "68"
@@ -2028,7 +2028,7 @@
           "f-9f3a149e"
         ],
         "superseded_fact_ids": [],
-        "calc_allowed_by_history": true,
+        "calc_allowed_by_history": false,
         "numeric_observations": [
           {
             "value": "68",
@@ -2189,6 +2189,6 @@
       "reviewer_role": null,
       "rejection": null
     },
-    "content_hash": "9fe36540"
+    "content_hash": "5bc70629"
   }
 }

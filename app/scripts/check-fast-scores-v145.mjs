@@ -49,12 +49,15 @@ await withClinicalApp(async ({ page, base, browser }) => {
     await page.getByTestId('fast-input').fill(text);
     await page.getByTestId('fast-input').press('Enter');
     const answer = page.getByTestId('fast-score-answer-curb65');
+    await answer.getByTestId('fast-score-missing').waitFor();
+    assert.equal(await answer.getByTestId('fast-score-total').count(), 0, `${language}: no total before the age is confirmed`);
+    await page.getByTestId('fast-age-confirm').check();
     const total = await answer.getByTestId('fast-score-total').innerText();
     const expected = await engineTotal(page, 'curb65', EXPECTED);
     assert.equal(expected, 5, `engine total for ${language}`);
     assert.match(total, new RegExp(String(expected)), `${language}: displayed total is the engine total`);
     assert.equal(await answer.getByTestId('fast-score-field-urea_mmol_L').inputValue(), '8', `${language}: urea read with its unit`);
-    assert.equal(await answer.getByTestId('fast-score-field-age').inputValue(), '72', `${language}: age read`);
+    assert.equal(await answer.getByTestId('fast-score-field-age').inputValue(), '72', `${language}: age confirmed`);
     assert.equal(await page.getByTestId('fast-score-missing').count(), 0, `${language}: nothing requested`);
     report.journeys.push({ id: `curb65-${language}`, total: expected });
   }
@@ -64,6 +67,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.getByTestId('language-switcher').selectOption('es');
   await page.getByTestId('fast-input').fill(CASES[0][1]);
   await page.getByTestId('fast-input').press('Enter');
+  await page.getByTestId('fast-age-confirm').check();
   const answer = page.getByTestId('fast-score-answer-curb65');
   await answer.getByTestId('fast-score-total').waitFor();
   await answer.getByTestId('fast-score-field-age').fill('60');
@@ -105,10 +109,12 @@ await withClinicalApp(async ({ page, base, browser }) => {
     report.journeys.push({ id: `anion-gap-${language}`, value: expected });
   }
 
-  // Renal function: the written weight is confirmed, the missing sex is the only question, then both equations answer.
+  // Renal function: the written age and weight are confirmed, the missing sex is the only question, then both equations answer.
   await openFast(page, base, 'es', 'función renal: 70 años, 80 kg, creatinina 1.2 mg/dL');
   const cg = page.getByTestId('fast-score-answer-cockcroft-gault');
   assert.match(await cg.getByTestId('fast-score-missing').innerText(), /Peso/, 'a written weight is asked for until it is confirmed');
+  assert.match(await cg.getByTestId('fast-score-missing').innerText(), /Edad/, 'and so is a written age');
+  await page.getByTestId('fast-age-confirm').check();
   await page.getByTestId('fast-weight-confirm-80').check();
   assert.match(await cg.getByTestId('fast-score-missing').innerText(), /Sexo/);
   assert.doesNotMatch(await cg.getByTestId('fast-score-missing').innerText(), /Peso/);
@@ -141,6 +147,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
 
   // GRACE, YEARS, Glasgow-Blatchford and NIHSS: the four admitted scores that had no direct answer.
   await openFast(page, base, 'es', 'GRACE: 70 años, FC 90, TA 130/80, creatinina 1.1 mg/dL, Killip II, sin parada cardíaca al ingreso, desviación del ST, troponina elevada');
+  await page.getByTestId('fast-age-confirm').check();
   const grace = page.getByTestId('fast-score-answer-grace-2');
   await grace.getByTestId('fast-score-official').waitFor();
   assert.match(await grace.getByTestId('fast-score-official').innerText(), /calculadora oficial/);
@@ -227,6 +234,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   // Transfer: an explicit action carries the result to the note (memory only), where it is listed and can be removed.
   await openFast(page, base, 'es', 'función renal: varón, 70 años, 80 kg, creatinina 1.2 mg/dL');
   await page.getByTestId('fast-weight-confirm-80').check();
+  await page.getByTestId('fast-age-confirm').check();
   const renal = page.getByTestId('fast-score-answer-cockcroft-gault');
   await renal.getByTestId('fast-formula-value').waitFor();
   await renal.getByTestId('fast-score-carry').click();
@@ -243,6 +251,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.evaluate(() => localStorage.setItem('emergency.reference-context.v1', JSON.stringify({ version: 1, mode: 'declared', countryCode: 'BR', organization: 'unspecified', environment: 'unspecified', resources: { ultrasound: 'unknown', laboratory: 'unknown', criticalCare: 'unknown' } })));
   for (const [language, text, label] of [['pt', CASES[1][1], /PT/], ['zh', CASES[3][1], /ZH/]]) {
     await openFast(page, base, language, text);
+    await page.getByTestId('fast-age-confirm').check();
     const line = await page.getByTestId('fast-score-answer-curb65').getByTestId('fast-score-context').innerText();
     assert.match(line, label);
     assert.match(line, /Brasil|巴西|Brazil/, `${language}: declared country kept`);

@@ -32,9 +32,11 @@ export type FastResolution = {
   weightQuotes: Record<string, string>;
   /** A single written weight outside 1–180 kg: it is not offered; it must be typed where it is needed. */
   weightOutOfRange: boolean;
+  /** The age read from the text, a candidate until the physician confirms it: only `ageConfirmed` lets a calculation, a request or a note take it. */
   ageYears: number | null;
   /** Age written in months ("6 meses"); never derived from years. */
   ageMonths: number | null;
+  ageConfirmed: boolean;
   /** True when a dose-like quantity is written. It is shown but never applied. */
   doseMentioned: boolean;
   dose: FastDose | null;
@@ -166,17 +168,20 @@ function quoteWeight(query: string, raw: string): string {
   return spans.map(([from, to]) => `${from > 0 ? '…' : ''}${text.slice(from, to).trim()}${to < text.length ? '…' : ''}`).join(' ');
 }
 
-/** `confirmedWeight`: the entry of `weightOptions` the physician confirmed. Any other value is ignored. */
-export function resolveFast(input: string, confirmedWeight: string | null = null): FastResolution {
+/** The figure in «CURB-65 72 años» belongs to the name of the score. Same length, so positions do not move. */
+export const withoutScoreFigure = (text: string) => text.replace(/(?<![\p{L}\p{N}])(curb[\s-]?)65(?!\p{N})/gu, '$1;;');
+
+/** `confirmedWeight`: the entry of `weightOptions` the physician confirmed. Any other value is ignored. `confirmedAge`: the age read is the patient's. */
+export function resolveFast(input: string, confirmedWeight: string | null = null, confirmedAge = false): FastResolution {
   const query = input.trim().slice(0, FAST_MAX_LENGTH);
   const text = spokenUnits(normalizeFast(endFiguresAtLineBreaks(query)));
-  const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, weightOptions: [], weightQuotes: {}, weightOutOfRange: false, ageYears: null, ageMonths: null, doseMentioned: false, dose: null, allergyMentions: [], negated: [], ambiguities: [], missing: [], destinations: [] };
+  const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, weightOptions: [], weightQuotes: {}, weightOutOfRange: false, ageYears: null, ageMonths: null, ageConfirmed: false, doseMentioned: false, dose: null, allergyMentions: [], negated: [], ambiguities: [], missing: [], destinations: [] };
   if (!text) return base;
 
   const negated: string[] = [];
   const numbers = separateMeasurements(text);
   const weight = singleNumber(numbers, /(?<![\p{L}\p{N}])(\ufffd*\d{1,6}(?:[.,]\d+)?\ufffd*|\ufffd+)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])(?!\s*(?:\/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)/u, weightChange);
-  const age = singleNumber(numbers, /(?<![\p{L}\p{N}])(\ufffd*\d{1,3}(?:[.,]\d+)?\ufffd*|\ufffd+)(?:[\s-]*(?:anos|years?|yrs?|岁)|\s*y\/o(?![\p{L}\p{N}])|\s*yo(?![\p{L}\p{N}])|a(?![\p{L}\p{N}]))/u);
+  const age = singleNumber(separateMeasurements(withoutScoreFigure(text)), /(?<![\p{L}\p{N}])(\ufffd*\d{1,3}(?:[.,]\d+)?\ufffd*|\ufffd+)(?:[\s-]*(?:anos|years?|yrs?|岁)|\s*y\/o(?![\p{L}\p{N}])|\s*yo(?![\p{L}\p{N}])|a(?![\p{L}\p{N}]))/u);
   const ageMonthsRead = singleNumber(numbers, /(?<![\p{L}\p{N}])(\ufffd*\d{1,4}(?:[.,]\d+)?\ufffd*|\ufffd+)[\s-]*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
   const ageMonthsValue = ageMonthsRead.value !== null && ageMonthsRead.value >= 0 && ageMonthsRead.value <= 1560 && !ageMonthsRead.conflict ? ageMonthsRead.value : null;
   const ageValue = age.value !== null && age.value >= 0 && age.value <= 130 ? age.value : null;
@@ -195,6 +200,8 @@ export function resolveFast(input: string, confirmedWeight: string | null = null
   if (weight.negated && confirmed === null) negated.push('weight');
   if (age.negated) negated.push('age');
   const ambiguities: FastAmbiguity[] = [];
+  const ageConfirmed = confirmedAge && !age.negated && !age.conflict && !ageMonthsRead.conflict && (ageValue !== null || ageMonthsValue !== null);
+  if (!ageConfirmed) delete numericEntries.age;
   if ((weight.conflict || outsideRange) && confirmed === null) ambiguities.push('weight');
   if (age.conflict || ageMonthsRead.conflict) ambiguities.push('age');
 
@@ -211,7 +218,7 @@ export function resolveFast(input: string, confirmedWeight: string | null = null
   if (TESTS.test(text)) destinations.push({ kind: 'tests', to: '/clinical-note?tab=mcdt', label: 'anion-gap' });
   if (THERAPY.test(text) && positive(text, THERAPY).length > 0) {
     // Patient data never goes in the address bar: the destination carries only the tab and the data travels in memory.
-    destinations.push({ kind: 'therapy', to: '/clinical-note?tab=plan', label: 'therapy', handoff: buildNoteHandoff(query, { ageYears: ageValue, ageMonths: ageMonthsValue, weightKg: weightValue, allergens: allergens(text), ambiguities, negated,numericEntries }) });
+    destinations.push({ kind: 'therapy', to: '/clinical-note?tab=plan', label: 'therapy', handoff: buildNoteHandoff(query, { ageYears: ageConfirmed ? ageValue : null, ageMonths: ageConfirmed ? ageMonthsValue : null, weightKg: weightValue, allergens: allergens(text), ambiguities, negated,numericEntries }) });
   }
   if (drug) {
     const calcHandoff: CaseHandoff = { target: 'calculator', drug: drug.id, ...(weightValue !== null && !ambiguities.includes('weight') && !negated.includes('weight') ? { weightKg: weightValue,numericEntries } : {}) };
@@ -227,5 +234,5 @@ export function resolveFast(input: string, confirmedWeight: string | null = null
   }
   for (const row of procedureMatches(text)) destinations.push({ kind: 'procedure', to: `/procedures/${row.id}`, label: row.name });
   if (!destinations.length) destinations.push({ kind: 'search', to: '/drugs', label: query, handoff: { target: 'drugs', query } });
-  return { ...base, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, weightOptions, weightQuotes, weightOutOfRange: outsideRange, ageYears: ageValue, ageMonths: ageMonthsValue, doseMentioned, dose: doseCandidate.dose, allergyMentions: allergens(text), negated, ambiguities, missing, destinations };
+  return { ...base, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, weightOptions, weightQuotes, weightOutOfRange: outsideRange, ageYears: ageValue, ageMonths: ageMonthsValue, ageConfirmed, doseMentioned, dose: doseCandidate.dose, allergyMentions: allergens(text), negated, ambiguities, missing, destinations };
 }

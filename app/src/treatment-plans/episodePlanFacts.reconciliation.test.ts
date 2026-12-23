@@ -57,7 +57,7 @@ describe('HC-PLAN-01 · the corrected weight never feeds a calculation before re
       const facts=episodePlanFacts({...blank,workspaceText:workspaceText.normalize(form)});
       expect(facts.values.weight).toBeUndefined();
       expect(contextForPlan({weight:'',caseText:''},facts).weight).toBe('');
-      if(facts.reconciliation.weight)expect(facts.weightContext).toContain(around);
+      if(facts.reconciliation.weight)expect(facts.contexts?.weight).toContain(around);
     }
   });
 

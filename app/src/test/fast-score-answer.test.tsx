@@ -72,10 +72,12 @@ const stubFetch = () => vi.spyOn(globalThis, 'fetch').mockImplementation(async (
   return json({ source_revision: 'rev-a', regimens: [] });
 });
 
-async function open(language: string, text: string) {
+/** Opens FAST; with `age`, the physician also confirms the age read. */
+async function open(language: string, text: string, age = false) {
   await i18n.changeLanguage(language);
   rememberFastText(text);
   render(<MemoryRouter initialEntries={['/fast']}><SettingsProvider><Routes><Route path="/fast" element={<Fast />} /><Route path="*" element={<div />} /></Routes></SettingsProvider></MemoryRouter>);
+  if (age) fireEvent.click(await screen.findByTestId('fast-age-confirm'));
 }
 
 const CASES: [string, string, Record<string, unknown>][] = [
@@ -117,7 +119,7 @@ describe('FAST direct formula answers', () => {
   it('asks only for the missing sex and never converts a different unit', async () => {
     posted.length = 0; stubFetch();
     const user = userEvent.setup();
-    await open('es', 'Cockcroft: 70 años, 80 kg, creatinina 1.2 mg/dL');
+    await open('es', 'Cockcroft: 70 años, 80 kg, creatinina 1.2 mg/dL', true);
     const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
     expect((await within(answer).findByTestId('fast-score-missing')).textContent).toMatch(/^Falta: .*Sexo/);
     expect((within(answer).getByTestId('fast-score-field-weight_kg') as HTMLInputElement).value).toBe('');
@@ -133,7 +135,7 @@ describe('FAST direct formula answers', () => {
   it('gives no Cockcroft-Gault result outside 1–180 kg, read or typed, and says why', async () => {
     posted.length = 0; stubFetch();
     const user = userEvent.setup();
-    await open('es', 'Cockcroft: varón de 56 años, 187 kg, creatinina 1.2 mg/dL');
+    await open('es', 'Cockcroft: varón de 56 años, 187 kg, creatinina 1.2 mg/dL', true);
     const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
     const field = await within(answer).findByTestId('fast-score-field-weight_kg') as HTMLInputElement;
     expect(field.value).toBe('');
@@ -157,7 +159,7 @@ describe('FAST direct formula answers', () => {
   it('unticking the weight withdraws it and its result', async () => {
     posted.length = 0; stubFetch();
     const user = userEvent.setup();
-    await open('es', 'Cockcroft: varón de 56 años, 80 kg, creatinina 1.2 mg/dL');
+    await open('es', 'Cockcroft: varón de 56 años, 80 kg, creatinina 1.2 mg/dL', true);
     const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
     await user.click(screen.getByTestId('fast-weight-confirm-80'));
     await within(answer).findByTestId('fast-formula-value');
@@ -169,7 +171,7 @@ describe('FAST direct formula answers', () => {
   const cockcroft = async (text: string) => {
     posted.length = 0; stubFetch();
     const user = userEvent.setup();
-    await open('es', text);
+    await open('es', text, true);
     const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
     await within(answer).findByTestId('fast-score-field-weight_kg');
     return { user, answer, box: () => (within(answer).getByTestId('fast-score-field-weight_kg') as HTMLInputElement).value, tick: (kg: string) => user.click(screen.getByTestId('fast-weight-confirm-' + kg)),
@@ -184,6 +186,9 @@ describe('FAST direct formula answers', () => {
     expect(ticked('72')).toBe(false);
     expect(box()).toBe('');
     expect(within(answer).queryByTestId('fast-formula-value')).toBeNull();
+    // The change withdrew the age as well: it is confirmed again.
+    expect((screen.getByTestId('fast-age-confirm') as HTMLInputElement).checked).toBe(false);
+    await user.click(screen.getByTestId('fast-age-confirm'));
     await tick('80');
     expect(box()).toBe('80');
     await within(answer).findByTestId('fast-formula-value');
@@ -202,6 +207,7 @@ describe('FAST direct formula answers', () => {
     await within(answer).findByTestId('fast-formula-value');
     await act(async () => { await i18n.changeLanguage('pt'); });
     expect(box()).toBe('75');
+    await user.click(screen.getByTestId('fast-age-confirm'));
     await tick('80');
     expect(box()).toBe('80');
     await waitFor(() => expect(posted.at(-1)).toEqual({ Scr: 1.2, age: 56, weight_kg: 80, sex: 'male' }));
@@ -300,14 +306,14 @@ describe('FAST bedside formulas, blood gas and the carried result', () => {
 
   it('shows language, country and provenance as three independent facts', async () => {
     posted.length = 0; stubFetch();
-    await open('zh', '肺炎严重程度：72岁，意识模糊，尿素 8 mmol/L，呼吸频率 32，血压 85/60');
+    await open('zh', '肺炎严重程度：72岁，意识模糊，尿素 8 mmol/L，呼吸频率 32，血压 85/60', true);
     const none = await screen.findByTestId('fast-score-context');
     expect(none.textContent).toContain('ZH');
     expect(none.textContent).toContain('未声明');
     expect(none.textContent).toContain('Authority X · v1');
     cleanup();
     localStorage.setItem('emergency.reference-context.v1', JSON.stringify({ version: 1, mode: 'declared', countryCode: 'BR', organization: 'unspecified', environment: 'unspecified', resources: { ultrasound: 'unknown', laboratory: 'unknown', criticalCare: 'unknown' } }));
-    await open('pt', 'gravidade da pneumonia: 72 anos, confusão, ureia 8 mmol/L, FR 32, PA 85/60');
+    await open('pt', 'gravidade da pneumonia: 72 anos, confusão, ureia 8 mmol/L, FR 32, PA 85/60', true);
     const declared = await screen.findByTestId('fast-score-context');
     expect(declared.textContent).toContain('PT');
     expect(declared.textContent).toMatch(/Brasil|BR/);
@@ -318,7 +324,7 @@ describe('FAST bedside formulas, blood gas and the carried result', () => {
 describe('FAST direct answers for a score the engine hands to the official calculator', () => {
   it('shows the validated data and the official link, and invents no score', async () => {
     posted.length = 0; stubFetch();
-    await open('en', 'GRACE: 70 years, HR 90, BP 130/80, Killip II, ST deviation');
+    await open('en', 'GRACE: 70 years, HR 90, BP 130/80, Killip II, ST deviation', true);
     const answer = await screen.findByTestId('fast-score-answer-grace-2');
     const note = await within(answer).findByTestId('fast-score-official');
     expect(note.textContent).toContain('official calculator');
@@ -346,6 +352,11 @@ describe('FAST direct score answers', () => {
       posted.length = 0; stubFetch();
       await open(language, text);
       const answer = await screen.findByTestId('fast-score-answer-curb65');
+      // The age read is offered; the score is not calculated until the physician confirms it.
+      await within(answer).findByTestId('fast-score-missing');
+      expect((within(answer).getByTestId('fast-score-field-age') as HTMLInputElement).value).toBe('');
+      expect(posted).toHaveLength(0);
+      fireEvent.click(screen.getByTestId('fast-age-confirm'));
       const result = await within(answer).findByTestId('fast-score-result');
       expect(within(result).getByTestId('fast-score-total').textContent).toMatch(/3/);
       expect(posted[0]).toEqual(expected);
@@ -356,7 +367,7 @@ describe('FAST direct score answers', () => {
   it('asks only for what is missing and recalculates after an edit', async () => {
     posted.length = 0; stubFetch();
     const user = userEvent.setup();
-    await open('es', 'curb65 72 años confusión FR 32 TA 85/60');
+    await open('es', 'curb65 72 años confusión FR 32 TA 85/60', true);
     const answer = await screen.findByTestId('fast-score-answer-curb65');
     const missing = await within(answer).findByTestId('fast-score-missing');
     expect(missing.textContent).toContain('Urea');
@@ -368,6 +379,24 @@ describe('FAST direct score answers', () => {
     await user.clear(within(answer).getByTestId('fast-score-field-age'));
     await user.type(within(answer).getByTestId('fast-score-field-age'), '60');
     await waitFor(() => expect(posted.at(-1)).toMatchObject({ age: 60 }));
+  });
+
+  it('unticking the age withdraws it, its result and the one carried to the note; a typed age is kept', async () => {
+    posted.length = 0; stubFetch();
+    const user = userEvent.setup();
+    await open('es', CASES[0]![1], true);
+    const answer = await screen.findByTestId('fast-score-answer-curb65');
+    await within(answer).findByTestId('fast-score-result');
+    await user.click(within(answer).getByTestId('fast-score-carry'));
+    expect(recallCalculations()).toMatchObject([{ id: 'curb65', inputs: { age: 72 } }]);
+    await user.click(screen.getByTestId('fast-age-confirm'));
+    expect((within(answer).getByTestId('fast-score-field-age') as HTMLInputElement).value).toBe('');
+    expect(within(answer).queryByTestId('fast-score-result')).toBeNull();
+    expect(recallCalculations()).toEqual([]);
+    await user.type(within(answer).getByTestId('fast-score-field-age'), '60');
+    await waitFor(() => expect(posted.at(-1)).toMatchObject({ age: 60 }));
+    await act(async () => { await i18n.changeLanguage('pt'); });
+    expect((within(answer).getByTestId('fast-score-field-age') as HTMLInputElement).value).toBe('60');
   });
 
   it('never sends a unit it had to guess: urea in mg/dL stays empty with a warning', async () => {

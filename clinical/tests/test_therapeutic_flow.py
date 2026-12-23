@@ -1,6 +1,7 @@
 """Flow contracts: age/weight, source integrity and exact reviewed content."""
 from copy import deepcopy
 from pathlib import Path
+import json
 import sys
 import unittest
 from unittest.mock import patch
@@ -98,6 +99,42 @@ class TherapeuticFlowTests(unittest.TestCase):
             self.assertEqual(result["flow"]["completeness"],expected)
         r["intent"].pop("diagnosis_status")
         self.assertEqual(generate(r)["flow"]["diagnosis"]["status"],"hypothesis")
+
+    def test_a_dose_read_from_the_text_calculates_nothing_until_it_is_confirmed(self):
+        for text, dose in (("isoprenalina 10 mcg/min, BAV completo", 10), ("isoprenalina, BAV completo, mantener 10 mcg/min por vía central, nitroglicerina", 10),
+                           ("isoprenalina 5 mcg/min, BAV completo", 5)):
+            with self.subTest(text=text):
+                r = request("adult-arrhythmias")
+                r["intent"]["query"] = text
+                result = generate(r)
+                self.assertTrue(result["blocked"])
+                self.assertIsNone(result["plan"])
+                self.assertEqual([x["code"] for x in result["issues"]], ["FLOW_DOSE_CONFIRMATION_REQUIRED"])
+                self.assertEqual(result["flow"]["recognized"]["requested_dose_mcg_min"], dose)
+                self.assertNotIn("infusion_proposal", result["flow"])
+                self.assertNotIn("rate_ml_h", json.dumps(result))
+                # A volume alone does not confirm the dose.
+                r["facts"] = {**r.get("facts", {}), "infusion_proposal": {"final_volume_ml": 100}}
+                self.assertEqual([x["code"] for x in generate(r)["issues"]], ["FLOW_DOSE_CONFIRMATION_REQUIRED"])
+                r["facts"]["infusion_proposal"] = {"dose_mcg_min": dose}
+                confirmed = generate(r)
+                self.assertFalse(confirmed["blocked"], confirmed.get("issues"))
+                self.assertEqual([o["rate_ml_h"] for o in confirmed["flow"]["infusion_proposal"]["options"]], [6 * dose, 15 * dose, 30 * dose])
+                r["facts"]["infusion_proposal"] = {"dose_mcg_min": dose + 1}
+                with self.assertRaisesRegex(ValueError, "conflicts"):
+                    generate(r)
+
+    def test_an_age_read_from_the_text_is_never_written_into_the_note(self):
+        r = request("adult-arrhythmias")
+        r["intent"]["query"] = "perfusión de isoprenalina, BAV completo, 80 años"
+        r["note"]["encounter"]["age"] = {"years": None, "months": None}
+        result = generate(r)
+        self.assertTrue(result["blocked"])
+        self.assertIsNone(result["plan"])
+        self.assertIn("THERAPY_AGE_REQUIRED", [x["code"] for x in result["issues"]])
+        self.assertEqual(result["flow"]["recognized"]["age_years"], 80)
+        r["note"]["encounter"]["age"] = {"years": 80, "months": None}
+        self.assertFalse(generate(r)["blocked"])
 
     def test_isoprenaline_asks_only_decisive_final_volume_without_claiming_stock(self):
         r = request("adult-arrhythmias");r["intent"]["query"] = "perfusión de isoprenalina, BAV completo, 80 años"

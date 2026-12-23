@@ -268,12 +268,25 @@ function InfusionPreparationRecipe({ preparation, c, locale }: { preparation: Fl
   });
 }
 
-function FlowSummary({ flow, weightUsed, c, sources, locale, busy, hasBlockingIssues, onInfusion,onNumericEdit }: { flow: TherapeuticFlow; weightUsed: boolean; c: Copy; sources: string[]; locale: string; busy: boolean; hasBlockingIssues: boolean; onInfusion: (patch: InfusionPatch) => void;onNumericEdit?:()=>void }) {
+/** The dose of a refused request that only lacks the physician's confirmation; null otherwise. */
+export function doseToConfirm(response: FlowResult['response']): number | null {
+  return response.blocked && response.issues.some(issue => issue.code === 'FLOW_DOSE_CONFIRMATION_REQUIRED') ? response.flow.recognized.requested_dose_mcg_min ?? null : null;
+}
+
+/** A dose read from the text names its drug and waits for the physician: nothing is calculated with it before. */
+export function DoseConfirmation({ dose, c, locale, disabled, onConfirm }: { dose: number; c: Copy; locale: string; disabled: boolean; onConfirm: (dose: number) => void }) {
+  return <div role="note" className="space-y-2 rounded-xl border border-warn p-3 text-sm" data-testid="flow-dose-confirm">
+    <p>{c.flowDoseNotUsed}</p>
+    <button type="button" className="btn-primary min-h-[44px]" disabled={disabled} onClick={() => onConfirm(dose)}>{c.flowDoseConfirm.replace('{dose}', formatCanonicalNumber(dose, locale))}</button>
+  </div>;
+}
+
+function FlowSummary({ flow, ageUsed, weightUsed, c, sources, locale, busy, hasBlockingIssues, onInfusion,onNumericEdit }: { flow: TherapeuticFlow; ageUsed: boolean; weightUsed: boolean; c: Copy; sources: string[]; locale: string; busy: boolean; hasBlockingIssues: boolean; onInfusion: (patch: InfusionPatch) => void;onNumericEdit?:()=>void }) {
   const { recognized } = flow;
   const infusion = flow.infusion;
   return <div className="space-y-2 text-sm">
     <p className="font-semibold" data-testid="flow-completeness" data-completeness={flow.completeness}>{completenessText(flow, c)}</p>
-    <p data-testid="flow-recognized">{c.flowRecognized}: {c.flowDrug} <strong>{recognized.drug ?? c.flowNone}</strong> · {c.flowAge} {recognized.age_years ?? '—'}{recognized.age_years !== null ? ` ${c.years}` : ''} · {c.weight} {recognized.weight_kg ?? '—'}{recognized.weight_kg !== null && !weightUsed && ` (${c.flowWeightNotUsed})`}</p>
+    <p data-testid="flow-recognized">{c.flowRecognized}: {c.flowDrug} <strong>{recognized.drug ?? c.flowNone}</strong> · {c.flowAge} {recognized.age_years ?? '—'}{recognized.age_years !== null ? ` ${c.years}` : ''}{recognized.age_years !== null && !ageUsed && ` (${c.flowAgeNotUsed})`} · {c.weight} {recognized.weight_kg ?? '—'}{recognized.weight_kg !== null && !weightUsed && ` (${c.flowWeightNotUsed})`}</p>
     {recognized.unknown_drug_request && <p role={hasBlockingIssues ? undefined : 'alert'} className="font-semibold text-danger">{c.flowUnknownDrug}</p>}
     {infusion && <div className="space-y-1 rounded-xl border border-border p-3" data-testid="flow-infusion">
       <p className="font-semibold">{c.infusionTitle}</p>
@@ -309,6 +322,8 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
   const { locale } = useFormat();
   const result = props.result;
   const blockedIssues = result?.response.blocked ? result.response.issues.map(issue => issue.message) : [];
+  const dose = result ? doseToConfirm(result.response) : null;
+  const sentAge = result?.request.note.encounter.age;
   const prepInvalid = flowPrepCheck(props.prep).invalid;
   return <section aria-labelledby="flow-title" className="space-y-3 rounded-xl border border-border p-3" data-testid="therapy-flow">
     <h3 id="flow-title" className="font-semibold">{c.flowTitle}</h3>
@@ -336,7 +351,8 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
     {props.stale && <p role="status" className="rounded-xl border border-warn p-3 text-sm font-semibold text-warn">{c.flowStale}</p>}
     {result && <div className="space-y-3" data-testid="flow-result">
       <FlowBlockingIssues issues={blockedIssues} c={c}/>
-      <FlowSummary flow={result.response.flow} weightUsed={result.request.context.weight_kg !== null} c={c} locale={locale} busy={props.busy} hasBlockingIssues={blockedIssues.length > 0} onInfusion={props.onInfusion} onNumericEdit={props.onNumericEdit} sources={(result.response.plan?.source_refs ?? []).map(source => source.module_id)}/>
+      {dose !== null && <DoseConfirmation dose={dose} c={c} locale={locale} disabled={props.busy || props.stale} onConfirm={value => props.onInfusion({ dose_mcg_min: value })}/>}
+      <FlowSummary flow={result.response.flow} ageUsed={sentAge?.years != null || sentAge?.months != null} weightUsed={result.request.context.weight_kg !== null} c={c} locale={locale} busy={props.busy} hasBlockingIssues={blockedIssues.length > 0} onInfusion={props.onInfusion} onNumericEdit={props.onNumericEdit} sources={(result.response.plan?.source_refs ?? []).map(source => source.module_id)}/>
       <FlowAlertList alerts={result.response.flow.alerts ?? []} c={c} stale={props.stale}/>
       <FlowTests tests={result.response.flow.tests ?? []} c={c}/>
       {result.response.plan && !result.response.blocked && <div className="space-y-2 rounded-xl border border-border p-3 text-sm">

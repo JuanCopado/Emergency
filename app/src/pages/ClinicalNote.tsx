@@ -236,7 +236,7 @@ function ClinicalNoteEditor(){
  const [,setWorkspaceUndo]=useNoteDraftField('workspaceUndo');
  const [fastCalcs,setFastCalcs]=useState(()=>recallCalculations());
  const previousFastLanguage=useRef(i18n.resolvedLanguage);
- useEffect(()=>{if(previousFastLanguage.current!==i18n.resolvedLanguage){previousFastLanguage.current=i18n.resolvedLanguage;clearCalculations();setFastCalcs([]);}},[i18n.resolvedLanguage]);
+ useEffect(()=>{if(previousFastLanguage.current!==i18n.resolvedLanguage){previousFastLanguage.current=i18n.resolvedLanguage;clearCalculations();setFastCalcs([]);dropFlowDose();}},[i18n.resolvedLanguage]);
  const [age,setAge]=useNoteDraftField('age'); const [sex,setSex]=useNoteDraftField('sex');
  const [ageUnit,setAgeUnit]=useNoteDraftField('ageUnit');
  const [demographicsProvenance,setDemographicsProvenance]=useNoteDraftField('demographicsProvenance');
@@ -289,9 +289,12 @@ function ClinicalNoteEditor(){
  const [flowQuery,setFlowQuery]=useState('');
  const latestFlowQuery=useRef('');
  function changeFlowQuery(value:string){
+   // A dose confirmed for one request is never carried to another.
+   if(latestFlowQuery.current!==value.trim())dropFlowDose();
    latestFlowQuery.current=value.trim();
    setFlowQuery(value);
  }
+ function dropFlowDose(){setInfusionInputs(current=>{const next={...current};delete next.dose_mcg_min;return next;});}
  const [flowCoexisting,setFlowCoexisting]=useState('');
  const [flowDiagnosisStatus,setFlowDiagnosisStatus]=useState<FlowDiagnosisStatus>('hypothesis');
  const [flowResult,setFlowResult]=useState<FlowResult|null>(null);
@@ -829,21 +832,14 @@ function ClinicalNoteEditor(){
  function requestTherapy(selection:TherapySelection=therapySelection){return runFlow('',selection);}
  function applyFlowResult(result:FlowResult){
    if(!flowIsCurrent(result)) return;
-   // The service returns the normalised note. Only encounter.age may differ from what was sent, and only when none was sent.
+   // The service returns the normalised note: nothing of the case may differ from what was sent, the age included.
    const applied=applyFlowProposal(result.request,result.snapshot,result.response);
    if(!applied){setApiError(therapyCopy.flowUnavailable);return;}
    const proposed=applied.therapeutic_plan;
    if(!proposed){setApiError(therapyCopy.errorSuggest);return;}
-   const sentAge=result.request.note.encounter.age;
-   const noAgeSent=sentAge.years===null&&sentAge.months===null;
-   const expected={...result.request.note,encounter:{...result.request.note.encounter,age:noAgeSent?applied.encounter.age:sentAge}};
    const requestCoexisting=result.request.facts?.coexisting_diagnoses??[];
-   if(therapyContextSnapshot(expected,result.selection,result.request.context,requestCoexisting)!==therapyContextSnapshot(applied,result.selection,result.request.context,requestCoexisting)){
+   if(therapyContextSnapshot(result.request.note,result.selection,result.request.context,requestCoexisting)!==therapyContextSnapshot(applied,result.selection,result.request.context,requestCoexisting)){
      setApiError(therapyCopy.flowIncompatible);return;
-   }
-   if(noAgeSent){
-     if(applied.encounter.age.years!==null){setAgeUnit('years');setAge(String(applied.encounter.age.years));}
-     else if(applied.encounter.age.months!==null){setAgeUnit('months');setAge(String(applied.encounter.age.months));}
    }
    const includePrior=!therapeuticPlan&&therapyIncludePrevious&&Boolean(plan.trim());
    const next=includePrior?{...proposed,sections:{...proposed.sections,medications:[proposed.sections.medications,plan.trim()].filter(Boolean).join('\n\n')}}:proposed;

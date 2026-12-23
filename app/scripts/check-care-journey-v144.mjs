@@ -31,6 +31,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.getByTestId('fast-input').fill('70 años 80 kg alérgico a penicilina perfusión de isoprenalina bloqueo av completo');
   await page.getByTestId('fast-input').press('Enter');
   await page.getByTestId('fast-weight-confirm-80').check();
+  await page.getByTestId('fast-age-confirm').check();
   await page.getByRole('checkbox', { name: /no contiene datos identificativos/ }).check();
   await page.getByTestId('fast-engine-run').click();
   await page.getByTestId('fast-engine-continue').waitFor().catch(async () => { console.log((await page.locator('main').innerText()).slice(0, 1200)); throw new Error('no continue link'); });
@@ -40,7 +41,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   assert.equal(await page.getByLabel(copy.flowQuery).inputValue(), '70 años 80 kg alérgico a penicilina perfusión de isoprenalina bloqueo av completo', 'FAST text reaches the note without retyping');
 
   // 2. NOTE: demographics and history typed by the physician are kept through every later step.
-  // Data written in FAST is not typed again: age, confirmed weight and the named allergen arrive in the empty fields.
+  // Data written in FAST is not typed again: confirmed age and weight and the named allergen arrive in the empty fields.
   assert.equal(await page.getByLabel('Peso (kg)', { exact: true }).inputValue(), '80', 'weight handed over from FAST');
   await page.getByTestId('note-tab-history').click();
   assert.equal(await page.getByLabel('Edad', { exact: true }).first().inputValue(), '70', 'age handed over from FAST');
@@ -136,11 +137,12 @@ await withClinicalApp(async ({ page, base, browser }) => {
   for (const marker of [MARK.chief, MARK.rep, MARK.plan]) assert.ok(full.includes(marker), `full document has ${marker}`);
   report.journeys.push({ id: 'export-read-back', json: 'PASS', professional_docx: 'PASS', patient_pdf: 'PASS', full_docx: 'PASS' });
 
-  // Second synthetic case: pediatric anaphylaxis, FAST opens the accepted age-band contract with the written age and weight.
+  // Second synthetic case: pediatric anaphylaxis, FAST opens the accepted age-band contract with the confirmed age.
   await page.goto(`${base}/fast`);
   await page.getByTestId('fast-input').fill('anafilaxia niño de 8 años 26 kg');
   await page.getByTestId('fast-input').press('Enter');
   await page.getByTestId('fast-acute').waitFor();
+  await page.getByTestId('fast-age-confirm').check();
   await page.getByTestId('fast-acute-anaphylaxis-6to12').click();
   const acute = page.getByTestId('fast-acute-inline');
   await acute.locator('[data-field="age_months"]').waitFor();
@@ -159,6 +161,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.getByTestId('fast-input').fill('shock séptico 62 años 72 kg alérgico a penicilina');
   await page.getByTestId('fast-input').press('Enter');
   await page.getByTestId('fast-weight-confirm-72').check();
+  await page.getByTestId('fast-age-confirm').check();
   await page.getByRole('checkbox', { name: /no contiene datos identificativos/ }).check();
   await page.getByTestId('fast-engine-run').click();
   await page.getByTestId('fast-engine-blocked').waitFor();
