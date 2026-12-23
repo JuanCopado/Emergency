@@ -10,6 +10,7 @@ import {getCanonicalGuide} from '../clinical-guides/canonical';
 import type {EpisodePlanFacts} from './episodePlanFacts';
 import {guideKeys,type GuideKey} from './guideReference';
 import {GuidePreview} from './GuideSupplement';
+import {EvidenceExtensionNotice} from './EvidenceExtensionNotice';
 
 
 import {GuideReader} from '../clinical-guides/GuideReader';
@@ -35,6 +36,7 @@ export default function GuidePlans({episode,requested,onApply}:{requested?:Guide
       <div data-quick-reference={key} lang={lang}>
         <div className="hidden font-bold" data-reference-header><div><bdi>{labels.titles[key]}</bdi> · {labels.printNotice}</div></div>
         <div data-reference-body>
+        <EvidenceExtensionNotice id={key}/>
         {key==='potassium-emergencies'&&lang!=='es'&&lang!=='pt'&&
           <aside className="space-y-1 print:space-y-0 print:text-[8pt] print:leading-tight" data-kcl-references>
             <p>{labels.original}</p>

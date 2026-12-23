@@ -6,6 +6,9 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from evidence_extensions import load_extensions as _load_extensions
+from evidence_extensions import owner_extension_until as _owner_extension_until
+from evidence_extensions import scope_errors as _extension_scope_errors
 from validate_modules import validate as validate_modules
 
 
@@ -50,44 +53,8 @@ def _unknown_stable_references(policy: dict, registry: dict) -> list[str]:
     return [f"stable reference list has unknown modules: {unknown}"] if unknown else []
 
 
-def _owner_extension_until(extension, checked: date, max_age: int) -> date | None:
-    """Return the end date of a valid owner extension of a GREEN review window.
-
-    An extension is an explicit, recorded owner decision. It never counts as an
-    evidence review (``evidence_reviewed`` must be literally ``False``), it may
-    not run longer than one further review window, and it must have been granted
-    no later than one window after the original one expired.
-    """
-    if not isinstance(extension, dict):
-        return None
-    if extension.get("evidence_reviewed") is not False:
-        return None
-    if not all(
-        str(extension.get(key, "")).strip()
-        for key in ("granted_by", "owner_response_literal", "record", "limitations")
-    ):
-        return None
-    try:
-        granted = date.fromisoformat(extension.get("granted_on", ""))
-        until = date.fromisoformat(extension.get("until", ""))
-    except (TypeError, ValueError):
-        return None
-    if until < granted or (until - granted).days > max_age:
-        return None
-    if (granted - checked).days > 2 * max_age:
-        return None
-    return until
-
-
-def _load_extensions(root: Path) -> dict:
-    path = root / "references/evidence-review-extensions.json"
-    if not path.is_file():
-        return {}
-    return json.loads(path.read_text(encoding="utf-8")).get("extensions", {})
-
-
 def _record_overdue_green(message, extension, checked, max_age, today, errors, warnings):
-    until = _owner_extension_until(extension, checked, max_age)
+    until = _owner_extension_until(extension, checked, max_age, today)
     if until is not None and today <= until:
         warnings.append(
             message
@@ -123,6 +90,7 @@ def audit(root: Path, today: date | None = None):
     if unknown:
         errors.append(f"registry has unknown modules: {unknown}")
     errors.extend(_unknown_stable_references(policy, registry))
+    errors.extend(_extension_scope_errors(extensions, registry))
     missing_high_risk = sorted(HIGH_RISK - set(registry))
     if missing_high_risk:
         errors.append(f"high-risk modules missing evidence records: {missing_high_risk}")

@@ -1,0 +1,28 @@
+{
+  "purpose": "Shared cases: the evidence audit (Python), the export guard (Python) and the app (TypeScript) must accept and reject the same owner extensions. Synthetic data.",
+  "base": {
+    "checked": "2026-12-13", "days": 30, "today": "2027-01-15",
+    "extension": {"granted_by": "owner", "granted_on": "2027-01-04", "until": "2027-01-31", "owner_response_literal": "x", "evidence_reviewed": false, "record": "r", "limitations": "l"}
+  },
+  "cases": [
+    {"name": "valid extension", "until": "2027-01-31"},
+    {"name": "last day is still covered", "today": "2027-01-31", "until": "2027-01-31"},
+    {"name": "exactly one further window", "patch": {"granted_on": "2027-01-01"}, "until": "2027-01-31"},
+    {"name": "longer than one further window", "patch": {"granted_on": "2026-12-22"}, "until": null},
+    {"name": "granted in the future", "patch": {"granted_on": "2027-01-16"}, "until": null},
+    {"name": "granted today", "patch": {"granted_on": "2027-01-15"}, "until": "2027-01-31"},
+    {"name": "granted too late", "today": "2027-03-10", "patch": {"granted_on": "2027-03-01", "until": "2027-03-20"}, "until": null},
+    {"name": "ends before it was granted", "patch": {"until": "2027-01-03"}, "until": null},
+    {"name": "claims an evidence review", "patch": {"evidence_reviewed": true}, "until": null},
+    {"name": "evidence_reviewed is zero", "patch": {"evidence_reviewed": 0}, "until": null},
+    {"name": "evidence_reviewed is null", "patch": {"evidence_reviewed": null}, "until": null},
+    {"name": "blank owner response", "patch": {"owner_response_literal": " "}, "until": null},
+    {"name": "null owner", "patch": {"granted_by": null}, "until": null},
+    {"name": "null record", "patch": {"record": null}, "until": null},
+    {"name": "limitations is not text", "patch": {"limitations": 1}, "until": null},
+    {"name": "date without separators", "patch": {"until": "20270131"}, "until": null},
+    {"name": "impossible date", "patch": {"until": "2027-01-32"}, "until": null},
+    {"name": "day that does not exist", "today": "2027-02-10", "patch": {"until": "2027-02-30", "granted_on": "2027-02-05"}, "until": null},
+    {"name": "null date", "patch": {"granted_on": null}, "until": null}
+  ]
+}

@@ -103,6 +103,23 @@ class ValidationHardeningTests(unittest.TestCase):
                     {k: v for k, v in good.items() if k != "evidence_reviewed"}):
             self.assertIsNone(AUDIT._owner_extension_until(bad, checked, 30), bad)
 
+    def test_owner_extension_shared_cases(self):
+        # The app applies the same rule: app/src/treatment-plans/evidenceExtension.test.ts reads this file too.
+        document = json.loads((CLINICAL_ROOT / "tests/evidence-extension-cases.json").read_text(encoding="utf-8"))
+        base = document["base"]
+        for case in document["cases"]:
+            with self.subTest(case=case["name"]):
+                until = AUDIT._owner_extension_until(
+                    {**base["extension"], **case.get("patch", {})}, date.fromisoformat(base["checked"]),
+                    base["days"], date.fromisoformat(case.get("today", base["today"])))
+                self.assertEqual(until and until.isoformat(), case["until"])
+
+    def test_owner_extension_only_names_green_modules(self):
+        registry = {"a": {"status": "green"}, "b": {"status": "yellow"}, "c": {"status": "red"}}
+        self.assertEqual(AUDIT._extension_scope_errors({"a": {}}, registry), [])
+        self.assertEqual([e.split(":")[0] for e in AUDIT._extension_scope_errors({"a": {}, "b": {}, "c": {}, "d": {}}, registry)],
+                         ["b", "c", "d"])
+
     def test_v144_high_risk_expansions_are_retained(self):
         for module_id in ('pediatric-emergency-medications', 'pediatric-iv-fluid-therapy',
                           'pediatric-sepsis', 'pediatric-major-trauma',

@@ -21,6 +21,15 @@ import {episodePlanDocumentsCurrent} from './episodePlanDocuments';
 
 import {EpisodePlanExportNotice,EpisodePlanInNote} from './EpisodePlanConnection';
 import paths from '../clinical-guides/decisionPaths.json';
+import guidePaths from './guideReferencePaths';
+import {guideDeadline,guideExtensionNotice} from './guideValidity';
+// The result must not depend on the day the tests run: no recorded extension and a fixed clock, one hour before the
+// first guide window ends. Expiry and extensions have their own tests, with their own dates.
+const evidence=vi.hoisted(()=>({extensions:{} as Record<string,unknown>}));
+vi.mock('../../../clinical/references/evidence-review-extensions.json',()=>({default:evidence}));
+const everyGuideCurrent=Math.min(...guideKeys.map(key=>Date.parse(guidePaths[key].checked+'T00:00:00Z')+guidePaths[key].days*86400000))-3600000;
+beforeEach(()=>{evidence.extensions={};vi.useFakeTimers({now:everyGuideCurrent,toFake:['Date']});});
+afterEach(()=>{vi.useRealTimers();});
 // These jsdom integration tests exceed the default per-test timeout; the limit applies only to this file.
 vi.setConfig({ testTimeout: 20000 });
 let current:Draft;
@@ -274,6 +283,55 @@ it('V1 · cruzar la ventana sin editar invalida solo la nueva exportación',asyn
   expect(episodePlanDocumentsCurrent(current)).toBe(false);
   expect(()=>candidateExportProjection(rawNote as ClinicalNotePayload,current,{})).toThrow(/revisión/);
   expect(current.workspaceFinal).toBe(original);
+});
+describe('REN-03 · prórroga del propietario',()=>{
+  const id='tension-pneumothorax' as const,DAY=86400000;
+  const due=guideDeadline(id,0),end=due+20*DAY;
+  const iso=(time:number)=>new Date(time).toISOString().slice(0,10);
+  const extension={granted_by:'owner',granted_on:iso(due-8*DAY),until:iso(end-DAY),owner_response_literal:'x',
+    evidence_reviewed:false,record:'r',limitations:'l'};
+  const notice=(lang:string)=>guideExtensionNotice(id,lang)!.text;
+  const at=(time:number)=>act(()=>{vi.setSystemTime(time);document.dispatchEvent(new Event('visibilitychange'));});
+
+  it('sin prórroga, la guía vencida no permite vincular la propuesta',async()=>{
+    vi.setSystemTime(due);
+    expect(await prepareCase(id,'catheter')).toBeDisabled();
+    expect(current.adultPlanReview).toBeFalsy();
+  });
+  it('con prórroga permite vincular, avisa en pantalla y en los documentos, y vence al terminar',async()=>{
+    evidence.extensions={[id]:extension};
+    vi.setSystemTime(due);
+    const close=await prepareCase(id,'catheter');
+    expect(close).toBeEnabled();
+    fireEvent.click(close);
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    for(const text of [current.workspaceFinal,current.discharge.report])expect(text).toContain(notice('es'));
+    const panel=screen.getByTestId('episode-plan-documents-status');
+    for(const code of ['es','ar']){
+      await act(async()=>{await i18n.changeLanguage(code);});
+      expect(within(panel).getByRole('note')).toHaveTextContent(notice(code));
+    }
+    at(end-1);
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    at(end);
+    expect(episodePlanDocumentsCurrent(current)).toBe(false);
+    expect(within(panel).queryByRole('note')).toBeNull();
+    expect(()=>candidateExportProjection(rawNote as ClinicalNotePayload,current,{})).toThrow(/revisión/);
+  });
+  it('una propuesta cerrada antes de la prórroga exige una nueva revisión con el aviso',async()=>{
+    evidence.extensions={[id]:extension};
+    vi.setSystemTime(due-1000);
+    fireEvent.click(await prepareCase(id,'catheter'));
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    expect(current.workspaceFinal).not.toContain('prorrogó');
+    at(due);
+    expect(episodePlanDocumentsCurrent(current)).toBe(false);
+    const ui=within(screen.getByTestId('guide-case-form'));
+    for(const el of ui.queryAllByText('Revisar actuación'))fireEvent.click(el);
+    fireEvent.click(ui.getByText('Vincular actuaciones revisadas'));
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    expect(current.workspaceFinal.split(notice('es'))).toHaveLength(2);
+  });
 });
 describe('IMP-12 · circuito sintético',()=>{
   it.each(guideKeys)('accede a %s desde guía, exige revisión y retira al editar el episodio',async id=>{

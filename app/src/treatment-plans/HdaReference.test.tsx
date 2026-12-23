@@ -3,15 +3,19 @@ import labels from './guideLabels.json';
 import {guideKeys} from '../clinical-guides/guidePlanKeys';
 import {act,cleanup,fireEvent,render,screen} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
-import {afterEach,expect,it,vi} from 'vitest';
+import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import i18n,{LANGUAGES} from '../i18n';
 import GuidePlans from './GuidePlans';
-import {guideExpired} from './guideValidity';
+import {guideDeadline,guideExpired,guideExtensionNotice} from './guideValidity';
 import {guideChoices} from './guideInterventions';
 import {hdaReference} from './hdaReferenceData';
 
-afterEach(()=>{cleanup();vi.useRealTimers();});
 const key='upper-gi-bleeding';
+// Fixed clock and no recorded extension: the result must not depend on the day the tests run.
+const evidence=vi.hoisted(()=>({extensions:{} as Record<string,unknown>}));
+vi.mock('../../../clinical/references/evidence-review-extensions.json',()=>({default:evidence}));
+beforeEach(()=>{evidence.extensions={};vi.useFakeTimers({now:guideDeadline(key,0)-3600000,toFake:['Date']});});
+afterEach(()=>{cleanup();vi.useRealTimers();});
 const episode={blocking:true,conflicts:[],needsReview:[]};
 const view=()=>render(<MemoryRouter><GuidePlans requested={key} episode={episode}/></MemoryRouter>);
 const change=async(lang:string)=>act(async()=>{await i18n.changeLanguage(lang);});
@@ -71,6 +75,20 @@ it.each(['en','pt'])('HDA · %s · referencia caducada sin descarga',async lang=
   const {container}=view();
   expect(container.querySelector('[data-hda-reference] [role="alert"]')).toBeVisible();
   expect(container.querySelector('[data-hda-export], [data-hda-choice]')).toBeNull();
+});
+
+it.each(['en','pt'])('HDA · %s · con prórroga se consulta, avisa en pantalla y en la descarga',async lang=>{
+  const due=guideDeadline(key,0),iso=(days:number)=>new Date(due+days*86400000).toISOString().slice(0,10);
+  evidence.extensions={[key]:{granted_by:'owner',granted_on:iso(-8),until:iso(19),owner_response_literal:'x',
+    evidence_reviewed:false,record:'r',limitations:'l'}};
+  await change(lang);
+  vi.setSystemTime(due);
+  const {container}=view(),text=guideExtensionNotice(key,lang)!.text;
+  expect(container.querySelectorAll('[data-hda-choice]')).toHaveLength(8);
+  expect(container.querySelector('[data-quick-reference] [data-evidence-extension]')).toHaveTextContent(text);
+  expect(hdaReference(lang)).toMatchObject({evidence_reviewed:false,evidenceNotice:text,expiresAt:iso(20)+'T00:00:00.000Z'});
+  vi.setSystemTime(due-1);
+  expect(hdaReference(lang)).not.toHaveProperty('evidenceNotice');
 });
 
 it.each(LANGUAGES)('Guías · $code · navegación, aviso e impresión sin aplicar tratamiento',async({code})=>{
