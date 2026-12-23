@@ -719,11 +719,11 @@
     "key": "sepsis-shock",
     "title": "Sepsis y shock séptico",
     "profileId": "tx-sepsis-septic-shock-adult",
-    "profileVersion": "v4",
+    "profileVersion": "v5",
     "source": {
-      "path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v4.json",
-      "sha256": "9effde7dc0454c524c9ac385f7f2881fd4c3f42a5388062f4d64eb3cfc22bd14",
-      "revision": "4eb50cac7b789826b73a8b7dee6a74a859d5e3df"
+      "path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v5_claude.json",
+      "sha256": "41c45dfaf31d886f6be1a67dea26ef6f94bec7715ab6250eb5c14de5d8408453",
+      "revision": "a1b3dfcf2bb6da47565dc579b7d2bcaaddf48341"
     },
     "runtimeAllowed": false,
     "admissionStatus": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -758,7 +758,7 @@
             {
               "drug": "mrsa_coverage_conditional_vancomycin",
               "condition": "Añadir ÚNICAMENTE si alto riesgo de SARM (SSC 2021 Fuerte).",
-              "regimen": "**Vancomicina IV (`CIMA 73785/85651`):** dosis de carga **`25–30 mg/kg`** de peso corporal total en críticos (máx `2 g` por dosis según FT CIMA; perfusión lenta **`<= 10 mg/min`** -> `>= 60 min` para `1 g`, `>= 120–200 min` para `2 g`), seguida de `15–20 mg/kg` c/8–12 h guiada por niveles séricos y `cockcroft-gault`."
+              "regimen": "**Vancomicina IV (`CIMA 73785/85651`):** dosis de carga **`25–30 mg/kg`** de peso corporal total en críticos (máx **`3 g`** para la carga, ASHP/IDSA 2020; perfusión **`<= 10 mg/min`** y **`>= 60 min`**, lo que dure más -> `100 min` para `1 g`, `200 min` para `2 g`, `300 min` para `3 g`), seguida de `15–20 mg/kg` c/8–12 h (máx `2 g` por dosis de mantenimiento según FT CIMA; misma velocidad) guiada por niveles séricos y `cockcroft-gault`."
             }
           ]
         },
@@ -807,7 +807,7 @@
         },
         {
           "id": "ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN",
-          "resolution": "Perfundir vancomicina a `<= 10 mg/min` (`>= 60 min` por gramo) y evitar soluciones alcalinas (`CIMA 73785/85651`)."
+          "resolution": "Perfundir vancomicina a `<= 10 mg/min` y en `>= 60 min`, lo que dure más (`100 min` por gramo a `10 mg/min`), y evitar soluciones alcalinas (`CIMA 73785/85651`)."
         }
       ]
     },
@@ -845,8 +845,16 @@
       },
       {
         "id": "CIMA-73785-85651",
-        "product": "Vancomicina Pfizer (`CIMA 73785`) & Normon (`CIMA 85651`) 1000 mg polvo para concentrado ES — carga 25–30 mg/kg peso total en críticos (<= 2 g/dosis en FT; mant. 15–20 mg/kg c/8–12 h; perfusión lenta <= 10 mg/min; evitar soluciones alcalinas)",
+        "product": "Vancomicina Pfizer (`CIMA 73785`) & Normon (`CIMA 85651`) 1000 mg polvo para concentrado ES — carga 25–30 mg/kg peso total en críticos (FT sin máximo propio para la carga); mant. 15–20 mg/kg c/8–12 h (<= 2 g/dosis en FT); perfusión <= 10 mg/min y >= 60 min, lo que dure más; evitar soluciones alcalinas",
         "url": "https://cima.aemps.es/cima/dochtml/ft/85651/FT_85651.html"
+      },
+      {
+        "id": "ASHP-IDSA-PIDS-SIDP-2020-VANCOMYCIN",
+        "citation": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: a revised consensus guideline and review by ASHP, IDSA, PIDS and SIDP. Am J Health Syst Pharm. 2020;77(11):835-864.",
+        "doi": "10.1093/ajhp/zxaa036",
+        "pmid": "32191793",
+        "url": "https://doi.org/10.1093/ajhp/zxaa036",
+        "verified_locator": "Recomendaciones 10–12 (carga 20–35 mg/kg en críticos y 20–25 mg/kg en obesidad, por peso real, máximo 3.000 mg; B-II) y texto de administración (<= 5 mg/mL; >= 60 min o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos reacciones). Leído el 23/12/2026."
       },
       {
         "id": "CIMA-28824-86292-SOLUCORTEF",
