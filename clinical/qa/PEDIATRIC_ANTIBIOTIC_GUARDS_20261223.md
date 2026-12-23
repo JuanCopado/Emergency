@@ -70,21 +70,23 @@ El motor calculaba 13 pautas solo con el peso, aunque su identificador y su sín
 - **Sin edad máxima en meningitis:** esas tres entradas no la declaran y no se añade ninguna.
 - **Declarado en el registro y sin comprobar:** FGe ≥45 mL/min en `lower-uti-nitrofurantoin-3m-11y`, bajo riesgo de resistencia en trimetoprima y criterios de corticoide en dexametasona.
 - **Sin dosis máxima en el registro:** nitrofurantoína, las dos de cefalexina y amoxicilina-clavulánico de 1 a 2 meses.
-- **Corrección:** la versión anterior de este registro decía que otras 10 pautas «no declaran una edad utilizable». Es inexacto: siete la declaran en su campo `syndrome`, no en su identificador. Se tratan en la sexta propuesta.
+- **Corrección:** la versión anterior de este registro decía que otras 10 pautas «no declaran una edad utilizable». Es inexacto: siete la declaran en su campo `syndrome`, no en su identificador. Se tratan en la sexta decisión.
 
-## Sexta propuesta: las 10 pautas restantes
+## Sexta decisión: las 10 pautas restantes
+
+PR #345, versión examinada `cd99c27`. Respuesta literal del Dr. Juan Copado Ceballos, 23/12/2026, en la sesión de trabajo, a cinco preguntas juntas (PED-ABX-06 a 09 y fusión del PR #345 tras el #342 y con la CI en verde): «Si». Se registra como SÍ a las cinco. No cambia el estado clínico.
 
 Exigen las fechas de nacimiento y valoración. Con ellas, ninguna pauta por peso de los dos registros calcula ya sin contexto. Dosis, máximos y registros JSON sin cambios.
 
 | ID | Pautas | Edad exigida | Origen del límite | Respuesta |
 |---|---|---|---|---|
-| PED-ABX-06 | `sepsis-newborn-community-cefotaxime` | Menos de 28 días | Entrada y NICE NG254, 1.8.6 | Pendiente |
-| PED-ABX-06 | `pyelonephritis-coamoxiclav-iv`, `pyelonephritis-gentamicin-initial`, `pyelonephritis-amikacin-initial` | 3 meses a 15 años (menos de 16) | Mínimo: entrada y NICE NG111. Máximo: NG111, tabla 3 | Pendiente |
-| PED-ABX-06 | `lower-uti-trimethoprim`, `lower-uti-nitrofurantoin` | 3 meses a 11 años (menos de 12) | Entrada y NICE NG109, tabla 4 | Pendiente |
-| PED-ABX-06 | `cellulitis-flucloxacillin-iv` | 1 mes a 17 años (menos de 18) | Entrada y NICE NG141, tabla 2 | Pendiente |
-| PED-ABX-07 | `febrile-neutropenia-piptazo` | Desde 6 meses | RCH, tabla general | Pendiente |
-| PED-ABX-08 | `febrile-neutropenia-cefepime` | Desde 2 meses | Fichas técnicas AEMPS | Pendiente |
-| PED-ABX-09 | `febrile-neutropenia-ciprofloxacin-severe-allergy` | Desde 1 año | Inferencia | Pendiente |
+| PED-ABX-06 | `sepsis-newborn-community-cefotaxime` | Menos de 28 días | Entrada y NICE NG254, 1.8.6 | SÍ |
+| PED-ABX-06 | `pyelonephritis-coamoxiclav-iv`, `pyelonephritis-gentamicin-initial`, `pyelonephritis-amikacin-initial` | 3 meses a 15 años (menos de 16) | Mínimo: entrada y NICE NG111. Máximo: NG111, tabla 3 | SÍ |
+| PED-ABX-06 | `lower-uti-trimethoprim`, `lower-uti-nitrofurantoin` | 3 meses a 11 años (menos de 12) | Entrada y NICE NG109, tabla 4 | SÍ |
+| PED-ABX-06 | `cellulitis-flucloxacillin-iv` | 1 mes a 17 años (menos de 18) | Entrada y NICE NG141, tabla 2 | SÍ |
+| PED-ABX-07 | `febrile-neutropenia-piptazo` | Desde 6 meses | RCH, tabla general | SÍ |
+| PED-ABX-08 | `febrile-neutropenia-cefepime` | Desde 2 meses | Fichas técnicas AEMPS | SÍ |
+| PED-ABX-09 | `febrile-neutropenia-ciprofloxacin-severe-allergy` | Desde 1 año | Inferencia | SÍ |
 
 Fuentes leídas el 23/12/2026:
 
@@ -100,7 +102,7 @@ Fuentes leídas el 23/12/2026:
 | AEMPS 71601 y 89485, piperacilina-tazobactam, 4.2 | 14/04/2026 y 24/02/2025 | Neutropenia febril, 2 a 12 años: 80 mg/kg cada 6 h. Seguridad y eficacia no establecidas en menores de 2 años |
 | AEMPS 67554 y 62646, ciprofloxacino, 4.2 y 4.4 | 16/04/2026 y 01/10/2026 | Sin edad mínima explícita. Ensayos de seguridad de 1 a 17 años. 67554: otras infecciones graves, 10 mg/kg cada 8 h |
 
-- **Discrepancia en piperacilina-tazobactam:** la ficha técnica es más restrictiva en edad (2 años) y en dosis (80 mg/kg) que el RCH (100 mg/kg). Se propone 6 meses porque por debajo la frecuencia guardada, cada 6 h, no coincide con la fuente de la propia entrada. Entre 6 meses y 2 años el uso queda fuera de la ficha técnica.
+- **Discrepancia en piperacilina-tazobactam:** la ficha técnica es más restrictiva en edad (2 años) y en dosis (80 mg/kg) que el RCH (100 mg/kg). Se fija en 6 meses porque por debajo la frecuencia guardada, cada 6 h, no coincide con la fuente de la propia entrada. Entre 6 meses y 2 años el uso queda fuera de la ficha técnica.
 - **Inferencia en ciprofloxacino:** el límite de 1 año no figura en ninguna fuente como edad mínima; es el inicio de los datos de seguridad de los ensayos.
 - **Discrepancia en ciprofloxacino:** el RCH da la dosis cada 12 h y la ficha técnica 67554 cada 8 h en otras infecciones graves. Se conserva la del registro.
 - **Neutropenia febril sin edad máxima:** las entradas no la declaran y no se añade.
