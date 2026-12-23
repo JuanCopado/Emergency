@@ -1,17 +1,22 @@
 """Synthetic boundary tests for the pediatric bolus age and weight guards."""
 
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import date
+import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from pediatric_bolus_calculator import calculate, calculate_with_selected_concentration, load_registry
 from pediatric_bolus_guards import BOLUS_GUARDS
+from pediatric_dose_cli import run
 
 TODAY = date(2026, 11, 15)
 FENTANYL = "pain-fentanyl-intranasal"
@@ -113,6 +118,35 @@ class BolusGuards(unittest.TestCase):
         self.assertNotEqual(wrong.returncode, 0)
         self.assertEqual(wrong.stdout, "")
         self.assertIn("INVALID_CONTEXT", wrong.stderr)
+
+    def test_shared_cli_uses_only_the_files_it_is_given(self):
+        def stored(entry, weight, registry, *, context):
+            return {"entry": entry, "weight": weight, "registry": str(registry), "context": context}
+
+        def output(*options):
+            printed = io.StringIO()
+            with redirect_stdout(printed):
+                run(stored, "stored-registry", ["entry", "10", *options])
+            return json.loads(printed.getvalue())
+
+        with tempfile.TemporaryDirectory() as tmp:
+            allowed = Path(tmp).resolve() / "allowed"
+            allowed.mkdir()
+            chosen, context, outside = allowed / "registry.json", allowed / "context.json", allowed.parent / "outside.json"
+            for path in (chosen, context, outside):
+                path.write_text('{"birth_date": "2025-11-15"}', encoding="utf-8")
+            with patch.dict(os.environ, EMERGENCY_CLI_INPUT_ROOT=str(allowed)):
+                self.assertEqual(output(), {"entry": "entry", "weight": 10, "registry": "stored-registry", "context": None})
+                self.assertEqual(output("--registry", str(chosen))["registry"], str(chosen))
+                self.assertEqual(output("--context-json", str(context))["context"], {"birth_date": "2025-11-15"})
+                for option in ("--registry", "--context-json"):
+                    with self.subTest(option=option), redirect_stderr(io.StringIO()) as shown, self.assertRaises(SystemExit) as stopped:
+                        output(option, str(outside))
+                    self.assertEqual(stopped.exception.code, 2)
+                    self.assertIn("escapes the launcher workspace", shown.getvalue())
+                context.write_text("[]", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "INVALID_CONTEXT"):
+                    output("--context-json", str(context))
 
 
 if __name__ == "__main__":
