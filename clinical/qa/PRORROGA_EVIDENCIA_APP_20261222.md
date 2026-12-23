@@ -27,6 +27,24 @@ El aviso está en los 14 idiomas activos (`clinical/qa/evidence-extension-notice
 
 Las pruebas citadas, de la app y del servidor, usan un reloj fijo, una hora antes de que venza la primera guía, y una lista de prórrogas vacía. El bloqueo al vencer y la prórroga tienen pruebas propias con sus fechas.
 
+## Pruebas por idioma y flujo
+
+No hay una matriz viva por idioma en el repositorio; la de esta entrega es esta tabla. Pruebas ejecutadas en local el 23/12/2026 sobre `bda0073a`. Recorren `LANGUAGES` o `languages.json` (hoy es, en, pt, zh, fr, de, it, ru, ja, ko, hi, tr, id y ar), así que un idioma nuevo entra solo.
+
+| Flujo con prórroga | Idiomas | Resultado | Prueba |
+| --- | --- | --- | --- |
+| Texto del aviso, fechas, dirección y desaparición al terminar | 14 de 14 | Superada | `evidenceExtension.test.tsx` |
+| Propuesta en el episodio: aviso en la guía y en la nota, cambio de idioma, documentos sin reescribir, texto exportado y bloqueo al terminar | 14 de 14 | Superada | `GuideEpisode.test.tsx` (REN-03) |
+| Hoja de consulta e impresión: aviso dentro de la hoja y retirada al terminar | 14 de 14 | Superada | `HdaReference.test.tsx` (Prórroga) |
+| PDF, DOCX y JSON del servidor: aviso en el idioma de la nota y bloqueo al terminar | 14 de 14 | Superada | `test_manual_plan_catalog_source_refs.py` |
+
+Carencias, que mantienen el estado PARCIAL:
+
+- 13 avisos son borrador automático sin revisión humana.
+- El contenido de la propuesta sigue en español, con traducción pendiente rotulada.
+- En el PDF se comprueba por idioma que salen las dos fechas; la frase completa, en DOCX y JSON. No se ha revisado cada PDF a la vista.
+- La impresión se comprueba en la hoja que se imprime, no en papel.
+
 ## Límites
 
 - En el JSON de la nota, el aviso va en `evidence_extension_notices`, en el idioma de la nota y solo durante la prórroga. En el JSON de consulta de hemorragia digestiva va en `evidenceNotice`.
