@@ -84,6 +84,10 @@ describe('correcciones de la auditoría', () => {
     const text = starts('epinephrine', 'Use immediately after dilution');
     expect(text).toContain('Keep the ampoules in their original packaging to protect them from light.');
     expect(text).not.toContain('and protect from light');
+    // Owner decision of 23/12/2026: the solution itself is also light sensitive, attributed to the premixed bag label.
+    expect(text).toContain('Epinephrine in solution deteriorates rapidly on contact with air or light (US premixed bag label, DailyMed 61b0e2a2).');
+    expect(refs[text]![0]).toContain('La adrenalina en solución se deteriora con rapidez en contacto con el aire o la luz');
+    expect(refs[text]![1]).toContain('A adrenalina em solução deteriora-se rapidamente em contacto com o ar ou a luz');
     expect(refs[text]![0]).toContain('Conservar las ampollas en su embalaje original para protegerlas de la luz.');
     expect(refs[text]![1]).toContain('Conservar as ampolas na embalagem de origem para as proteger da luz.');
   });
