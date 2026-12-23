@@ -220,7 +220,7 @@
           "concentration": { "value": 40, "unit": "mcg/mL" },
           "isDefault": true,
           "label": "Standard",
-          "note": "4 ampoules of 1 mg/1 mL (4 mg) to a final volume of 100 mL = 40 micrograms/mL of epinephrine base (NSW Health CEC, 2026). Same concentration as the US premixed bag (DailyMed 61b0e2a2) and one of the two ASHP adult standards (20 and 40 micrograms/mL)."
+          "note": "4 ampoules of 1 mg/1 mL (4 mg) to a final volume of 100 mL = 40 micrograms/mL of epinephrine base (NSW Health CEC, 2026; consulted 22/12/2026, public access withdrawn afterwards). Same concentration as the US premixed bag (DailyMed 61b0e2a2) and one of the two ASHP adult standards (20 and 40 micrograms/mL)."
         },
         {
           "id": "epi-8mg-200ml",
@@ -230,12 +230,12 @@
           "concentration": { "value": 40, "unit": "mcg/mL" },
           "isDefault": false,
           "label": "Standard (200 mL)",
-          "note": "8 ampoules of 1 mg/1 mL (8 mg) to a final volume of 200 mL = 40 micrograms/mL of epinephrine base: twice the amount and volume of the 100 mL preparation. Not printed in the NSW Health table."
+          "note": "8 ampoules of 1 mg/1 mL (8 mg) to a final volume of 200 mL = 40 micrograms/mL of epinephrine base: twice the amount and volume of the 100 mL preparation. Not printed in the NSW Health table (consulted 22/12/2026, public access withdrawn afterwards)."
         }
       ],
       "cautions": [
         "Check that the ampoule is 1 mg/mL before counting ampoules: 1 mL ampoules with other amounts exist (the Portuguese Labesfal label lists 0.1, 0.25, 1 and 2 mg). Check whether your ampoule is labelled as base or as salt.",
-        "Use immediately after dilution (AEMPS labels 68552 and 85059) and protect from light. No beyond-use time in hours was located for this mixture; the 24-hour limit of the US premixed bag does not apply to it.",
+        "Use immediately after dilution (AEMPS labels 68552 and 85059). Keep the ampoules in their original packaging to protect them from light. No beyond-use time in hours was located for this mixture; the 24-hour limit of the US premixed bag does not apply to it.",
         "Epinephrine and norepinephrine have the same default concentration here, 40 micrograms/mL. Check the drug name on the syringe or bag and on the pump.",
         "Monitor tachyarrhythmia, myocardial ischemia, hyperglycemia and a beta-2-mediated lactate rise that must not be misread in isolation as worsening perfusion.",
         "Off-label in Spain (IV infusion in shock): the label of Adrenalina B. Braun 1 mg/mL (CIMA 68552) contains no continuous intravenous infusion regimen; for Adrenalina Basi 1 mg/mL (CIMA 89175) only the indications section was reviewed, and it does not include infusion in shock. Use as a vasopressor/inotropic infusion requires explicit physician indication, an institutional protocol and continuous hemodynamic monitoring. In Portugal and other jurisdictions the regulatory status is pending verification in the local product label (do not extrapolate)."

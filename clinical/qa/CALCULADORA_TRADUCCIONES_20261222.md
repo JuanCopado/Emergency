@@ -43,6 +43,10 @@ En árabe, la pantalla ponía la cifra detrás de la unidad: «mcg/mL 40», «mg
 | Idiomas tomados del registro de la app: un idioma o texto nuevo sin traducir hace fallar la prueba | Correcto |
 | Versión de producción a 390 px, 5 fármacos, calculadora y ficha, 14 idiomas | Sin desbordamiento ni textos clínicos en inglés no pedidos |
 
+## Correcciones del 23/12/2026
+
+La auditoría independiente de la PR #323 cambió tres textos ingleses de adrenalina. Sus 39 traducciones (tres textos en 13 idiomas) se rehicieron en esas frases: fecha de consulta de NSW Health (22/12/2026) y retirada posterior del acceso público, en las dos preparaciones; y protección de la luz referida a las ampollas en su embalaje, no a la mezcla. Un solo traductor, sin segunda lectura. La fecha de borrador que ve el usuario sigue siendo 22/12/2026.
+
 ## Límites
 
 - Un solo lector, el mismo que tradujo. Sin segunda lectura ni revisión por hablante nativo.
