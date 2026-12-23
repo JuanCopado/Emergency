@@ -227,7 +227,7 @@
     "reference": "https://academic.oup.com/esj/article/10/4/1007/8377192",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 4
   },
@@ -1587,7 +1587,7 @@
     "reference": "https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 5
   },
@@ -1612,7 +1612,7 @@
     "reference": "https://doi.org/10.1161/STR.0000000000000436",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 1
   },
@@ -1636,7 +1636,7 @@
     "reference": "https://www.who.int/publications/i/item/9789240108042",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 0
   },
@@ -1682,7 +1682,7 @@
     "reference": "https://www.nice.org.uk/guidance/ng234/resources/metastatic-spinal-cord-compression-initial-assessment-and-management-pdf-13134700768",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 3
   },
@@ -1704,7 +1704,7 @@
     "reference": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 2
   },
@@ -2117,7 +2117,7 @@
     "reference": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 14
   },

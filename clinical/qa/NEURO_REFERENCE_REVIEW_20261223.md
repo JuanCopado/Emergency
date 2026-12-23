@@ -2,22 +2,22 @@
 
 **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** Verde significa marco de referencia aceptado, no exactitud ni autorización asistencial.
 
-**Fecha:** 23/12/2026. **Estado:** preparado, sin aceptar. No cambia ningún texto clínico, fecha, estado ni ventana hasta que el propietario responda a cada pregunta del final.
+**Fecha:** 23/12/2026. **Estado:** aceptado por el propietario y aplicado; sin fusionar. Siete módulos que vencían el 12/01/2027.
 
-Preparación autorizada por el Dr. Juan Copado Ceballos el 23/12/2026: «Si», a la pregunta de empezar el lote 2 en un PR en borrador. No autoriza la fusión ni el uso asistencial.
+Preparación autorizada por el Dr. Juan Copado Ceballos el 23/12/2026: «Si», a la pregunta de empezar el lote 2 en un PR en borrador. El mismo día respondió «sí a todo» a las seis preguntas del final. Ninguna de las dos respuestas autoriza la fusión ni el uso asistencial.
 
 ## Resultado
 
-- **Cuatro módulos sin cambios de texto:** `status-epilepticus`, `cns-infection`, `acute-spinal-cord-compression` y `cauda-equina-conus-emergency`. Ninguna fuente consultada los contradice.
-- **`anticoagulation-reversal`:** las dosis se mantienen. Se propone actualizar una cita de 2022 y añadir un aviso de la ficha de idarucizumab que falta.
-- **`spontaneous-intracerebral-hemorrhage` (amarillo):** AHA/ASA 2026 cambia o añade cuatro puntos. Con ellos, el módulo puede volver a verde.
-- **`headache-sah` (amarillo):** el módulo no dice nada de la hidrocefalia ni del hematoma con efecto masa, dos urgencias en las que las dos guías coinciden. También faltan el tratamiento del aneurisma y la isquemia cerebral diferida.
+- **Cuatro módulos sin cambios de texto:** `status-epilepticus`, `cns-infection`, `acute-spinal-cord-compression` y `cauda-equina-conus-emergency`. Ninguna fuente consultada los contradice. Renovados.
+- **`anticoagulation-reversal`:** las dosis se mantienen. Se actualiza una cita de 2022 y se añade un aviso de la ficha de idarucizumab que faltaba.
+- **`spontaneous-intracerebral-hemorrhage`:** AHA/ASA 2026 cambia o añade cuatro puntos. Con ellos aplicados, el módulo vuelve a verde.
+- **`headache-sah`:** el módulo no decía nada de la hidrocefalia ni del hematoma con efecto masa, dos urgencias en las que las dos guías coinciden. También faltaban el tratamiento del aneurisma y la isquemia cerebral diferida. Con los cuatro añadidos, vuelve a verde.
 
 ## Hemorragia intracerebral
 
 Fuente: AHA/ASA 2026, [10.1161/STR.0000000000000541](https://doi.org/10.1161/STR.0000000000000541), en línea el 17/12/2026. El objetivo de presión ya se cambió en el lote 1 (`HIC-PA-01`).
 
-| Punto | Módulo hoy | AHA/ASA 2026 | Valoración |
+| Punto | Módulo antes | AHA/ASA 2026 | Valoración |
 |---|---|---|---|
 | Reversión | inmediata, sin plazo | lo antes posible (1/C-LD); iniciarla en ≤60 min desde la llegada (2a/C-LD) | Añade un plazo |
 | Cerebelo | volumen «above about 15 mL» | ≥15 mL, deterioro, compresión del tronco o hidrocefalia obstructiva: evacuación urgente (1/B-NR, mortalidad) | **Cambia** el límite |
@@ -33,7 +33,7 @@ Fuente: AHA/ASA 2026, [10.1161/STR.0000000000000541](https://doi.org/10.1161/STR
 - **Límites de tratamiento:** ESO/EANS 2025 pide al menos 24 h, por consenso (`2N-I05`).
 - **Cirugía supratentorial:** AHA da clase 1 y ESO/EANS 2025, una sugerencia débil con certeza baja (`2N-I13`). La propia AHA apoya su clase 1 en un solo ensayo de alta calidad y metaanálisis. El plazo «less than 24–48 h» es ambiguo en el original y se copia igual.
 
-### Texto propuesto, `HIC-02`
+### Texto aprobado y aplicado, `HIC-02`
 
 Se añade al final de la línea que empieza por «Stop antithrombotic drugs and activate agent-specific reversal immediately»:
 
@@ -51,7 +51,7 @@ En `2N-I11`, «the AHA/NCS comparison remains pending» pasa a «AHA/ASA 2026 §
 
 En la app, los dos enlaces que aún llevan a la guía de 2022 (evacuación cerebelosa y profilaxis de trombosis, `app/src/clinical-guides/evidenceLinks.json`) pasan al DOI de la de 2026. La de 2026 mantiene la compresión neumática desde el día del diagnóstico (1/B-R) y la heparina a dosis baja a las 24–48 h (2b/C-LD).
 
-### Texto propuesto, `HIC-CIR-01`
+### Texto aprobado y aplicado, `HIC-CIR-01`
 
 Línea nueva, antes de `2N-I12`:
 
@@ -61,7 +61,7 @@ Línea nueva, antes de `2N-I12`:
 
 Fuentes: ESO/EANS/ESMINT 2026, [10.1093/esj/aakag043](https://doi.org/10.1093/esj/aakag043), y AHA/ASA 2023, [10.1161/STR.0000000000000436](https://doi.org/10.1161/STR.0000000000000436). NICE NG228 (2022) no tiene actualización.
 
-| Punto | Módulo hoy | ESO/EANS/ESMINT 2026 | AHA/ASA 2023 | Valoración |
+| Punto | Módulo antes | ESO/EANS/ESMINT 2026 | AHA/ASA 2023 | Valoración |
 |---|---|---|---|---|
 | Antifibrinolíticos, nimodipino, presión, plazo de 24 h, volumen del centro | recogidos | — | — | Conciliados; sin cambios |
 | Hematoma con efecto masa | **nada** | clipaje y evacuación inmediatos (consenso, 11/13) | evacuación urgente si es recuperable (1/B-R) | **Falta; coinciden** |
@@ -74,7 +74,7 @@ Fuentes: ESO/EANS/ESMINT 2026, [10.1093/esj/aakag043](https://doi.org/10.1093/es
 
 **Profilaxis anticonvulsiva.** Hay una guía nueva de la Neurocritical Care Society, de 2026, que no está en el repositorio: [10.1007/s12028-026-02614-z](https://doi.org/10.1007/s12028-026-02614-z). Admite usarla o no (condicional, certeza baja) y no distingue entre levetiracetam y fenitoína o fosfenitoína (condicional, certeza muy baja). AHA/ASA 2023 desaconseja la fenitoína por daño (3 Harm/B-NR). **Recomendación:** mantener la línea de AHA, que es la más prudente, y mostrar la otra como posición distinta.
 
-### Texto propuesto, `HSA-01`
+### Texto aprobado y aplicado, `HSA-01`
 
 Viñeta nueva, después de «Initial confirmed-aSAH management»:
 
@@ -82,7 +82,7 @@ Viñeta nueva, después de «Initial confirmed-aSAH management»:
 
 La nota entre corchetes es una **inferencia de seguridad**, no una cita: ninguna de las dos guías la imprime así.
 
-### Texto propuesto, `HSA-02`
+### Texto aprobado y aplicado, `HSA-02`
 
 Dos viñetas nuevas a continuación:
 
@@ -110,7 +110,7 @@ En «Fluid status and seizure management» se añade, al final de la comparació
 
 **Coincidencia con otro PR:** el 346, de otra sesión y aún abierto, corrige en este módulo la selección de dosis de andexanet de la ACC (`2M-AR14` y `2M-AR15`). No toca las líneas de este expediente. El que se fusione segundo tendrá que recalcular los hashes.
 
-### Texto propuesto, `REV-01`
+### Texto aprobado y aplicado, `REV-01`
 
 - En la línea «Hemorragia vital/mayor», «Para ICH, AHA/ASA 2022:» pasa a «Para ICH, AHA/ASA 2026 ([10.1161/STR.0000000000000541](https://doi.org/10.1161/STR.0000000000000541)):». El resto queda igual.
 - En la línea de andexanet se corrigen dos espacios: «el18/12/2025» y «desde22/12/2025».
@@ -122,18 +122,18 @@ En «Fluid status and seizure management» se añade, al final de la comparació
 
 | Módulo | Fuente | Comprobado el 23/12/2026 |
 |---|---|---|
-| `status-epilepticus` | [NICE NG217](https://www.nice.org.uk/guidance/ng217) | Actualizada el 05/08/2026 (sultiamo); el estado epiléptico no cambia. El registro pasaría de «Jan2025» a «Aug2026». ACEP 2024: sin edición nueva encontrada, **no verificado** en su web. |
-| `cns-infection` | OMS 2025; EAN/ESCMID 2026, [10.1111/ene.70647](https://doi.org/10.1111/ene.70647) | Sin edición posterior de la OMS; su [manual práctico](https://www.who.int/publications/i/item/9789240121027), del 26/05/2026, desarrolla esa guía. Las recomendaciones de EAN/ESCMID concuerdan; faltaba registrar su DOI. La guía británica de encefalitis del adulto, [10.1016/j.jinf.2026.106873](https://doi.org/10.1016/j.jinf.2026.106873), no lo contradice. |
+| `status-epilepticus` | [NICE NG217](https://www.nice.org.uk/guidance/ng217) | Actualizada el 05/08/2026 (sultiamo); el estado epiléptico no cambia. El registro pasa de «Jan2025» a «Aug2026». ACEP 2024: sin edición nueva encontrada, **no verificado** en su web. |
+| `cns-infection` | OMS 2025; EAN/ESCMID 2026, [10.1111/ene.70647](https://doi.org/10.1111/ene.70647) | Sin edición posterior de la OMS; su [manual práctico](https://www.who.int/publications/i/item/9789240121027), del 26/05/2026, desarrolla esa guía. Las recomendaciones de EAN/ESCMID concuerdan; se registra su DOI, que faltaba. La guía británica de encefalitis del adulto, [10.1016/j.jinf.2026.106873](https://doi.org/10.1016/j.jinf.2026.106873), no lo contradice. |
 | `acute-spinal-cord-compression` | [NICE NG234](https://www.nice.org.uk/guidance/ng234) | Última revisión, 19/03/2026, solo de presentación. RM en ≤24 h, dexametasona 16 mg y 8 Gy coinciden con el módulo. Consenso español de 2026, [10.1007/s12094-026-04345-1](https://doi.org/10.1007/s12094-026-04345-1): no contradice; **solo resumen**. |
 | `cauda-equina-conus-emergency` | GIRFT, marzo de 2026 | Sigue vigente. Consenso Delphi de Estados Unidos, [10.1016/j.wneu.2026.125446](https://doi.org/10.1016/j.wneu.2026.125446): no obliga a cambiar. |
 
 ## Ventana de revisión
 
-Sin cambios: 30 días. Lo que se renueve hoy vence el **22/01/2027**.
+Sin cambios: 30 días. Lo renovado hoy vence el **22/01/2027**.
 
 ## Texto revisado
 
-SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `6155ac5`.
+SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `6155ac5`, es decir, antes de aplicar los cambios.
 
 | Módulo | SHA-256 |
 |---|---|
@@ -145,6 +145,14 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `6155ac
 | `acute-spinal-cord-compression` | `8124e4a7bd37854a7f35c84b049ca1459eb1419178146f3cf8013ea3ec5fbee2` |
 | `cauda-equina-conus-emergency` | `1edf0a1dd925cd7d2b0ba3ed6d3f592b19b7b5617bdd15c4e8045ab442899e1d` |
 
+Después de aplicarlos cambian tres secciones; las otras cuatro son idénticas:
+
+| Módulo | SHA-256 |
+|---|---|
+| `spontaneous-intracerebral-hemorrhage` | `13d2131c2dafd4129b6b8cc8b36e3e8c5198a0f91ac608aa06ae4344eb126a9b` |
+| `headache-sah` | `17a779a9dc24b021969b498c776156e3fb7d4dc6d732ae9665b95e7773a50738` |
+| `anticoagulation-reversal` | `f03c29b69e98ef1eff5a9a8f54817a61e003a4ca9f0a59c6d438942765157767` |
+
 ## Límites
 
 - Un solo lector. Es una revisión de vigencia: qué guía sigue en vigor, qué ha cambiado y si contradice el texto. No es una segunda lectura independiente.
@@ -153,17 +161,22 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `6155ac
 - Los datos de artículos proceden de PubMed. Se revisaron los títulos de cada búsqueda, no toda la literatura.
 - No se añade texto de guías ESC (#209).
 
-## Decisiones del propietario
+## Decisiones del propietario, 23/12/2026
 
-Pendientes. Cada pregunta es independiente.
+Respuesta literal: «sí a todo».
 
-| ID | Pregunta | Recomendación | Efecto de un SÍ |
+| ID | Pregunta | Respuesta | Efecto |
 |---|---|---|---|
 | `N2-REF-20261223` | ¿Renuevas `status-epilepticus`, `cns-infection`, `acute-spinal-cord-compression` y `cauda-equina-conus-emergency` sin cambiar su texto? | SÍ | Fecha 23/12/2026; próxima revisión, hasta el 22/01/2027 |
 | `REV-01` | ¿Actualizas la cita, añades el aviso de fructosa del idarucizumab y renuevas `anticoagulation-reversal`? | SÍ | Ninguna dosis cambia |
-| `HIC-02` | ¿Aceptas el plazo de reversión de 60 min, el cerebelo desde 15 mL inclusive con el aviso sobre el drenaje solo, y aplazar 48 h los límites de tratamiento? | SÍ | Cambia tres puntos y los dos enlaces de la app |
+| `HIC-02` | ¿Aceptas el plazo de reversión de 60 min, el cerebelo desde 15 mL inclusive con el aviso sobre el drenaje solo, y aplazar 48 h los límites de tratamiento? | SÍ | Cambian tres puntos y los dos enlaces de la app |
 | `HIC-CIR-01` | ¿Añades los criterios de cirugía supratentorial de AHA/ASA 2026, como decisión del especialista? | SÍ | Con `HIC-02`, el módulo vuelve a verde |
 | `HSA-01` | ¿Añades la hidrocefalia y el hematoma con efecto masa, con la nota de seguridad sobre la punción lumbar? | SÍ | Cubre dos urgencias ausentes |
 | `HSA-02` | ¿Añades el tratamiento del aneurisma, la isquemia diferida y la posición de la NCS 2026, dejando visibles las discrepancias? | SÍ | Con `HSA-01`, el módulo vuelve a verde |
 
-Si alguna de las dos preguntas de un módulo amarillo recibe un NO, ese módulo sigue en amarillo y su fecha no se renueva.
+El registro queda en 129 verdes, 2 amarillos y 0 rojos.
+
+**Fuera de lo aceptado, sin tocar:**
+
+- La ficha resumida y el plan de `headache-sah` en la app (`guideReference.ts` y `guideCase.ts`, en `app/src/treatment-plans/`) no dicen qué hacer ante la hidrocefalia ni el hematoma con efecto masa. El texto completo del módulo sí aparece en la guía de la app.
+- El perfil candidato `profile_admission_ready_tx_ich_and_sah_adult_v1.json`, sin activar, y la fuente que comparten `hypertensive-emergencies` e `iv-antihypertensive-selection` siguen citando AHA/ASA 2022.
