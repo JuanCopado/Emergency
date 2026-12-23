@@ -16,6 +16,9 @@ CHILD = {'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'}
 GUARDED_CONTEXTS = {
     'pyelonephritis-ceftriaxone': CHILD, 'meningitis-vancomycin-pneumococcal-risk': CHILD,
     'febrile-neutropenia-vancomycin-severe-allergy': CHILD,
+    'meningitis-ceftriaxone-ge2mo': CHILD, 'meningitis-cefotaxime-ge2mo': CHILD, 'meningitis-dexamethasone-ge2mo': CHILD,
+    'cap-severe-coamoxiclav-iv-ge3mo': CHILD, 'cap-severe-clarithromycin-iv-1mto11y': CHILD,
+    'cap-severe-coamoxiclav-iv-1to2mo': {'birth_date': '2026-09-15', 'assessment_date': '2026-11-15'},
     'sepsis-newborn-community-ceftriaxone': {
         'birth_date': '2026-11-05', 'assessment_date': '2026-11-15', 'postmenstrual_age_days': 290,
         'calcium_iv_mode': 'none', 'neonatal_bilirubin_risk': False},

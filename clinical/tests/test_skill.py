@@ -1455,7 +1455,7 @@ class ModularCoreTests(unittest.TestCase):
             pediatric_antibiotic_calculate('sepsis-community-ceftriaxone', 80, context=context)
         uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 80)
         self.assertAlmostEqual(uti['dose'], 200.0)
-        meningitis = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20)
+        meningitis = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(meningitis['dose'], 2000.0)
         self.assertEqual(meningitis['frequency'], 'once daily')
         with self.assertRaises(ValueError):
@@ -1545,11 +1545,11 @@ class ModularCoreTests(unittest.TestCase):
         self.assertAlmostEqual(next(x['ml_h'] for x in k50['rows'] if x['dose'] == 0.2), 2.5)
 
     def test_v136_pediatric_meningitis_doses_are_age_specific(self):
-        cef = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20)
+        cef = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(cef['dose'], 2000.0)
-        cefotax = pediatric_antibiotic_calculate('meningitis-cefotaxime-ge2mo', 20)
+        cefotax = pediatric_antibiotic_calculate('meningitis-cefotaxime-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(cefotax['dose'], 1000.0)
-        dex = pediatric_antibiotic_calculate('meningitis-dexamethasone-ge2mo', 20)
+        dex = pediatric_antibiotic_calculate('meningitis-dexamethasone-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(dex['dose'], 3.0)
         self.assertEqual(dex['frequency'], 'every 6 hours for 4 days')
 
@@ -1721,7 +1721,7 @@ class ModularCoreTests(unittest.TestCase):
             self.assertIn(invariant, module)
 
     def test_v136_pediatric_meningitis_antibiotic_registry(self):
-        c = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20)
+        c = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(c['dose'], 2000.0)
         v = pediatric_antibiotic_calculate('meningitis-vancomycin-pneumococcal-risk', 60, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(v['dose'], 750.0)
@@ -1940,13 +1940,13 @@ class ModularCoreTests(unittest.TestCase):
             pediatric_antibiotic_calculate('cellulitis-clarithromycin-po', 20)
 
     def test_v136_nice_2025_pediatric_pneumonia_antibiotics(self):
-        c1 = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-1to2mo', 5)
+        c1 = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-1to2mo', 5, context={'birth_date': '2026-09-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(c1['dose'], 150.0)
         self.assertEqual(c1['frequency'], 'twice daily')
-        c2 = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 20)
+        c2 = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(c2['dose'], 600.0)
         self.assertEqual(c2['frequency'], 'three times daily')
-        mac = pediatric_antibiotic_calculate('cap-severe-clarithromycin-iv-1mto11y', 20)
+        mac = pediatric_antibiotic_calculate('cap-severe-clarithromycin-iv-1mto11y', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(mac['dose'], 150.0)
         data = json.loads((ROOT / 'qa' / 'pediatric-antibiotics.json').read_text(encoding='utf-8'))
         oral = next(x for x in data['entries'] if x['id'] == 'cap-nonsevere-amoxicillin-age-bands')
@@ -1985,7 +1985,7 @@ class ModularCoreTests(unittest.TestCase):
         }
         sepsis = pediatric_antibiotic_calculate('sepsis-community-ceftriaxone', 20, context=context)
         self.assertAlmostEqual(sepsis['dose'], 1600.0)
-        cap = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 20)
+        cap = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(cap['dose'], 600.0)
         uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 20)
         self.assertAlmostEqual(uti['dose'], 80.0)
@@ -2004,9 +2004,9 @@ class ModularCoreTests(unittest.TestCase):
         }
         with self.assertRaisesRegex(ValueError, '^ADULT_INDICATION_REGIMEN_REQUIRED:'):
             pediatric_antibiotic_calculate('sepsis-community-ceftriaxone', 80, context=context)
-        cap = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 60)
+        cap = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 60, context={'birth_date': '2010-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(cap['dose'], 1200.0)
-        men = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20)
+        men = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(men['dose'], 2000.0)
         with self.assertRaises(ValueError):
             pediatric_antibiotic_calculate('unknown-entry', 20)
