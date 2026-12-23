@@ -2389,6 +2389,19 @@
       "owner_response_literal": "SÍ a NEC-11 a NEC-14",
       "owner_response_date": "2026-12-22",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "sepsis-shock",
+      "identified_on": "2026-12-23",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "SEPSIS-PROFILE-V5-20261223",
+      "current_source": "Profile tx-sepsis-septic-shock-adult v4 (Gemini delivery of 2026-12-01)",
+      "new_source": "ASHP/IDSA/PIDS/SIDP 2020 vancomycin guideline (doi:10.1093/ajhp/zxaa036); labels: AEMPS CIMA 85651, 73785; INFARMED Infomed 54829; 57 US intravenous vancomycin labels in openFDA",
+      "action": "Review-only profile v5 prepared by Claude Code; v4 kept byte for byte. Vancomycin at no more than 10 mg/min and over at least 60 min, whichever is longer (100 min for 1 g, 200 min for 2 g, 300 min for 3 g); v4 allowed 1 g in 60 min and 2 g in 120 min. Loading dose capped at 3 g and each maintenance dose at 2 g. The app copy of the profile follows v5. The owner accepted SEP-VAN-01 and SEP-VAN-02. See qa/SEPSIS_PROFILE_V5_20261223.md.",
+      "human_review_required": false,
+      "owner_response_literal": "Si",
+      "owner_response_date": "2026-12-23",
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }
