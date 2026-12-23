@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 102,
-  "dose_statements": 1844,
+  "dose_statements": 1847,
   "cited": 526,
-  "pending_fields": 1318,
+  "pending_fields": 1321,
   "by_support": {
    "all_cited_in_bullet": 6,
    "module_primary_source_only": 96,
@@ -1495,7 +1495,7 @@
    "module_id": "observation-discharge",
    "registry_primary_source": "ACEP emergency department observation services policy; JACEP Open observation units interim practice update and policy review; Joint Commission closed-loop communication of test results",
    "registry_status": "green",
-   "bullets": 6,
+   "bullets": 7,
    "dose_statements": 0,
    "cited": 0,
    "pending_evidence_fields": [],
@@ -2212,13 +2212,16 @@
    "module_id": "medication-selection-safety",
    "registry_primary_source": "WHO Medication Without Harm2024; ISMP acute-care2024; FDA TXA route alert2025; ISMP Canada incident report2026",
    "registry_status": "green",
-   "bullets": 18,
-   "dose_statements": 3,
+   "bullets": 30,
+   "dose_statements": 6,
    "cited": 0,
    "pending_evidence_fields": [
     "**Unit/concentration safety:** explicitly distinguish mg, micrograms, units and mmol; never silently convert between them. Use a leading zero for doses below 1 (for example 0.5 mg), never a trailing zero, and avoid ambig",
-    "For every continuous infusion, state the total drug amount, compatible diluent, final volume and final concentration. Prefer a 100 mL or 200 mL final volume when clinically appropriate and compatible with the locally ava",
-    "In traumatic intracranial mass effect, treat hypertension as potentially compensatory until perfusion and raised-ICP physiology are assessed. Do not reflexively target SBP 140 mm Hg. Hypertonic saline for an ICP crisis i"
+    "For every continuous infusion, state the total drug amount, compatible diluent, final volume and final concentration. Project convention, not a guideline recommendation: prefer a 100 mL or 200 mL final volume when clinic",
+    "**Alert — traumatic intracranial mass effect:** treat hypertension as potentially compensatory until perfusion and raised-ICP physiology are assessed; do not reflexively target SBP 140 mm Hg. Hypertonic saline for an ICP",
+    "**3C-TX06 | US label CYKLOKAPRON injection, NDA 019281, revised 8/2025 | US; labelled indication and dose for that indication only | patients with hemophilia undergoing tooth extraction | ungraded; product label | printe",
+    "**3C-TX07 | US label CYKLOKAPRON injection, NDA 019281, revised 8/2025 | US; renal impairment, labelled indication only | moderate to severe renal impairment, dosing around tooth extraction | ungraded; product label | pr",
+    "**3C-TX08 | US label CYKLOKAPRON injection, NDA 019281, revised 8/2025 | US; preparation and IV rate | tranexamic acid injection 100 mg/mL | ungraded; product label | printed p. 2, 3 / PDF p. 2, 3; 3C_C07_FDA_TXA_FICHA_2"
    ],
    "field_support": "module_primary_source_only"
   },
