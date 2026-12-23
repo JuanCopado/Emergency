@@ -207,6 +207,17 @@ class TherapeuticFlowTests(unittest.TestCase):
         r["intent"]["query"]="isoprenalina 0.01 mcg/kg/min, BAV completo, 80 años"
         self.assertEqual(generate(r)["issues"][0]["code"],"ISOPRENALINE_FIXED_ONLY")
 
+    def test_an_age_in_the_request_that_differs_from_the_episode_is_refused(self):
+        r = request("adult-arrhythmias")
+        r["intent"]["query"] = "perfusión de isoprenalina, BAV completo, 80 años"
+        self.assertFalse(generate(r)["blocked"])
+        for age in ({"years": 40, "months": None}, {"years": None, "months": 6}):
+            with self.subTest(age=age):
+                other = deepcopy(r)
+                other["note"]["encounter"]["age"] = age
+                with self.assertRaisesRegex(ValueError, "query age conflicts with episode age"):
+                    generate(other)
+
     def test_infusion_edited_with_structured_numbers_is_validated_and_exported(self):
         def entry(whole, fraction, unit):
             return {"schema": "clinical-decimal/v1", "whole": whole, "fraction": fraction, "unit": unit, "origin": {"kind": "decimal_control"}}
