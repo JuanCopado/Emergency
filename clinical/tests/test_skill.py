@@ -1436,11 +1436,11 @@ class ModularCoreTests(unittest.TestCase):
         self.assertEqual(sepsis['frequency'], 'once daily')
         pyelo = pediatric_antibiotic_calculate('pyelonephritis-ceftriaxone', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(pyelo['dose_range'], [1000.0, 1600.0])
-        gent = pediatric_antibiotic_calculate('pyelonephritis-gentamicin-initial', 20)
+        gent = pediatric_antibiotic_calculate('pyelonephritis-gentamicin-initial', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(gent['dose'], 140.0)
-        uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 20)
+        uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(uti['dose'], 80.0)
-        cellulitis = pediatric_antibiotic_calculate('cellulitis-flucloxacillin-iv', 20)
+        cellulitis = pediatric_antibiotic_calculate('cellulitis-flucloxacillin-iv', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(cellulitis['dose_range'], [250.0, 500.0])
 
     def test_v136_pediatric_antibiotic_caps_and_boundaries(self):
@@ -1453,7 +1453,7 @@ class ModularCoreTests(unittest.TestCase):
         }
         with self.assertRaisesRegex(ValueError, '^ADULT_INDICATION_REGIMEN_REQUIRED:'):
             pediatric_antibiotic_calculate('sepsis-community-ceftriaxone', 80, context=context)
-        uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 80)
+        uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 80, context={'birth_date': '2014-11-16', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(uti['dose'], 200.0)
         meningitis = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(meningitis['dose'], 2000.0)
@@ -1915,9 +1915,9 @@ class ModularCoreTests(unittest.TestCase):
         ): self.assertIn(invariant, module)
 
     def test_v136_febrile_neutropenia_antibiotic_registry(self):
-        p = pediatric_antibiotic_calculate('febrile-neutropenia-piptazo', 20)
+        p = pediatric_antibiotic_calculate('febrile-neutropenia-piptazo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(p['dose'], 2000.0)
-        c = pediatric_antibiotic_calculate('febrile-neutropenia-cefepime', 20)
+        c = pediatric_antibiotic_calculate('febrile-neutropenia-cefepime', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(c['dose'], 1000.0)
         v = pediatric_antibiotic_calculate('febrile-neutropenia-vancomycin-severe-allergy', 50, context={'birth_date': '2014-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(v['dose'], 500.0)
@@ -1987,11 +1987,11 @@ class ModularCoreTests(unittest.TestCase):
         self.assertAlmostEqual(sepsis['dose'], 1600.0)
         cap = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(cap['dose'], 600.0)
-        uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 20)
+        uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(uti['dose'], 80.0)
         pyelo = pediatric_antibiotic_calculate('pyelonephritis-ceftriaxone', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(pyelo['dose_range'], [1000.0, 1600.0])
-        cellulitis = pediatric_antibiotic_calculate('cellulitis-flucloxacillin-iv', 20)
+        cellulitis = pediatric_antibiotic_calculate('cellulitis-flucloxacillin-iv', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(cellulitis['dose_range'], [250.0, 500.0])
 
     def test_v136_pediatric_antibiotic_caps_and_external_dose_gate(self):
