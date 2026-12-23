@@ -5,14 +5,14 @@
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
   "modules": 132,
-  "with_dose_statements": 96,
-  "dose_statements": 1718,
-  "cited": 484,
-  "pending_fields": 1234,
+  "with_dose_statements": 98,
+  "dose_statements": 1737,
+  "cited": 489,
+  "pending_fields": 1248,
   "by_support": {
    "all_cited_in_bullet": 6,
-   "module_primary_source_only": 90,
-   "no_dose_statements": 35,
+   "module_primary_source_only": 92,
+   "no_dose_statements": 33,
    "no_module_text": 1
   }
  },
@@ -2258,21 +2258,37 @@
    "module_id": "soft-tissue-infections",
    "registry_primary_source": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
    "registry_status": "green",
-   "bullets": 3,
-   "dose_statements": 0,
+   "bullets": 34,
+   "dose_statements": 9,
    "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "pending_evidence_fields": [
+    "**3A-ST02 | WSES/SIS-E 2018 | WSES; international; LRINEC and its limits | suspected necrotizing infection; age not declared | 1C (severity scores in general); LRINEC data ungraded | printed p. 11, 13 / PDF p. 11, 13; 3A",
+    "**3A-ST07 | WSES/SIS-E 2018 | WSES; international; timing of source control | high suspicion of necrotizing infection; sepsis or septic shock from NSSTI; age not declared | 1B as printed for the paragraph | printed p. 13",
+    "**3A-ST10 | WSES/SIS-E 2018 | WSES; international; anti-MRSA agent in necrotizing infection | clinically suspected necrotizing infection; age not declared | 2C; 1B | printed p. 16-17 / PDF p. 16-17; 3A_A10_WSES_SISE_PART",
+    "**3A-ST15 | WSES/SIS-E 2018 | WSES; international; re-exploration | necrotizing infection; age not declared | 1C; narrative ungraded | printed p. 14 / PDF p. 14; 3A_A10_WSES_SISE_PARTES_BLANDAS_2018.pdf:** Consider plann",
+    "**3A-ST16 | BOA/BAPRAS BOAST, July 2025 | UK; review, failure to improve and unfit patients | necrotising infection (limbs, pectoral or pelvic girdle); age not declared | ungraded | printed p. not numbered / PDF p. 1; 3A",
+    "**3A-ST25 | WSES/SIS-E 2018 | WSES; international; when to cover MRSA; agents | complicated SSTI or SSTI requiring MRSA coverage; age not declared | 1C; oral 1A/1B; IV 1A | printed p. 8-9 / PDF p. 8-9; 3A_A10_WSES_SISE_P",
+    "**3A-ST26 | WSES/SIS-E 2018 | WSES; international; MRSA oral doses as listed | MRSA infection (list on p. 10); age not declared | ungraded | printed p. 10 / PDF p. 10; 3A_A10_WSES_SISE_PARTES_BLANDAS_2018.pdf:** Narrativ",
+    "**3A-ST27 | WSES/SIS-E 2018 | WSES; international; MRSA intravenous doses as listed | MRSA infection (list on p. 10); p. 17 refers back to these paragraphs for MRSA in necrotizing infection; age not declared | list ungra",
+    "**3A-ST29 | WSES/SIS-E 2018 | WSES; international; bite wounds: early antibiotics (expert narrative) | bite wounds; age not declared | ungraded | printed p. 8 / PDF p. 8; 3A_A10_WSES_SISE_PARTES_BLANDAS_2018.pdf:** Despi"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "orthopedic-emergencies",
    "registry_primary_source": "NICE non-complex and complex fracture guidance plus specialty standards",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 0,
-   "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "bullets": 40,
+   "dose_statements": 10,
+   "cited": 5,
+   "pending_evidence_fields": [
+    "**3A-OR07 | BOAST compartment syndrome 2025 | UK; inconclusive signs and pressure measurement | inconclusive signs or incomplete assessment; age not declared | ungraded | printed unnumbered / PDF p. 1; 3A_A03_BOA_COMPART",
+    "**3A-OR14 | BOAST open fractures 2017 | UK; open fracture: antibiotic timing and wound handling | open fractures of long bones, hindfoot or midfoot; age not declared | ungraded | printed unnumbered / PDF p. 1; 3A_A04_BOA",
+    "**3A-OR19 | BOAST open fractures 2017 | UK; timing of debridement, to plan referral and transfer | open fractures of long bones, hindfoot or midfoot; age not declared | ungraded | printed unnumbered / PDF p. 1; 3A_A04_BO",
+    "**3A-OR28 | SANJO (EBJIS) 2023, not peer-reviewed | Europe; samples and priority | suspected native joint septic arthritis; age not declared | B1/B2/C2 | printed pp. 31-32 / PDF pp. 3-4; 3A_A05_SANJO_ARTRITIS_SEPTICA_202",
+    "**3A-OR32 | SANJO (EBJIS) 2023, not peer-reviewed | Europe; joint decompression and surgical timing | native joint septic arthritis; age not declared | B2/D2/C2 | printed pp. 31, 33 / PDF pp. 3, 5; 3A_A05_SANJO_ARTRITIS_"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "acute-musculoskeletal-pain",
