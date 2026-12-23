@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 101,
-  "dose_statements": 1803,
+  "dose_statements": 1805,
   "cited": 522,
-  "pending_fields": 1281,
+  "pending_fields": 1283,
   "by_support": {
    "all_cited_in_bullet": 6,
    "module_primary_source_only": 95,
@@ -2333,9 +2333,10 @@
    "registry_primary_source": "NICE CG103; 4AT developer user guide; ICU Delirium and Cognitive Impairment Study Group monitoring resources; MHRA haloperidol delirium safety reminder; SCCM PADIS focused update; CIMA haloperidol product contraindications",
    "registry_status": "green",
    "bullets": 25,
-   "dose_statements": 16,
+   "dose_statements": 17,
    "cited": 0,
    "pending_evidence_fields": [
+    "**Medication is conditional:** severe distress or immediate danger after ineffective/inappropriate de-escalation may justify a short course of haloperidol under the selected RCM, lowest appropriate dose and cautious reas",
     "**3D-DE01 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; scope | ED patients 65 years or older with possible delirium | ungraded | printed p. 3-4, 14 of 19 / PDF p. 3-4",
     "**3D-DE02 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; risk stratification, Delirium Risk Score | older adults presenting to the ED | Conditional recommendation, FOR;",
     "**3D-DE03 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; risk stratification, Zucchelli | adults over 65 admitted to the ED observation unit | Conditional recommendatio",
@@ -2360,10 +2361,11 @@
    "registry_primary_source": "NICE CG109 transient loss of consciousness over16; ESC syncope guideline; NICE NG249 falls assessment/prevention",
    "registry_status": "green",
    "bullets": 49,
-   "dose_statements": 43,
+   "dose_statements": 44,
    "cited": 33,
    "pending_evidence_fields": [
-    "A clear uncomplicated reflex/postural diagnosis may support discharge after stable reassessment, appropriate trigger/medicine advice and reliable follow-up. Recurrent unexplained or suspected arrhythmic events need appro",
+    "Do not order routine broad laboratory panels, EEG or head CT for uncomplicated syncope without findings that indicate them. Continuous monitoring and urgent cardiac assessment are warranted for high-risk ECG, exertional/",
+    "A clear uncomplicated reflex/postural diagnosis may support discharge after stable reassessment, appropriate trigger/medicine advice and reliable follow-up. Any TLoC, including a single episode, without a firm diagnosis ",
     "**3D-FA07 | World Falls Guidelines 2022 | international; history after a fall | older adults presenting with a fall or related injury | GRADE E | printed p. 8 / PDF p. 8; 3D_D04_WFG_CAIDAS_2022.pdf:** Ask about details o",
     "**3D-FA08 | World Falls Guidelines 2022 | international; high-risk criteria | older adults with a fall, including emergency department presentations | GRADE E | printed p. 8 / PDF p. 8; 3D_D04_WFG_CAIDAS_2022.pdf:** Rega",
     "**3D-FA09 | World Falls Guidelines 2022 | international; acute cause and frailty | older adults with a fall | ungraded | printed p. 10 / PDF p. 10; 3D_D04_WFG_CAIDAS_2022.pdf:** A fall may be the presenting feature of an",
