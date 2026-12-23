@@ -81,7 +81,7 @@ describe('FAST reads a written number whole or not at all', () => {
 });
 
 type Case = [string, number | null | 'refused'];
-const cases = JSON.parse(readFileSync('../clinical/tests/fixtures/narrative-measurement-cases.json', 'utf8')) as Record<'weight' | 'age' | 'dose', Case[]>;
+const cases = JSON.parse(readFileSync('../clinical/tests/fixtures/narrative-measurement-cases.json', 'utf8')) as Record<'weight' | 'age' | 'dose' | 'dose_per_kg', Case[]>;
 
 describe('a complete measurement does not swallow the number after it (shared with the service)', () => {
   it.each(cases.weight)('weight · %s', (text, expected) => {
@@ -105,8 +105,8 @@ describe('a complete measurement does not swallow the number after it (shared wi
     expect(r.dose).toEqual(typeof expected === 'number' ? { value: expected, unit: 'mcg/min' } : null);
     expect(r.ambiguities.includes('dose')).toBe(expected === 'refused');
   });
-  it.each(['isoprenalina 5 mcg/min/kg', 'isoprenalina 5 mcg/min por kg', 'isoprenalina 5 mcg/min / kg', 'isoprenalina 5 mcg/min por cada kilo', 'isoprenalina 5 mcg/kg/min'])('never drops the «per kg» of a rate: %s', text => {
-    expect(resolveFast(text).dose).toEqual({ value: 5, unit: 'mcg/kg/min' });
+  it.each(cases.dose_per_kg)('never drops the «per kg» of a rate · %s', (text, perKg) => {
+    expect(resolveFast(text).dose).toEqual({ value: 5, unit: perKg === null ? 'mcg/min' : 'mcg/kg/min' });
   });
   it('the months that something has lasted are not an age', () => {
     expect(resolveFast('fiebre desde hace 2 meses')).toMatchObject({ ageMonths: null, ambiguities: [] });

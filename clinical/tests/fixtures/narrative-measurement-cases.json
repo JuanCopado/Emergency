@@ -1,5 +1,5 @@
 {
-  "about": "Synthetic free-text cases shared by the Python service and the FAST browser reader. kg: expected weight; null: no weight written, or only a change of weight (ha perdido 5 kg) or a weight that is not the patient's now (la madre pesa 65 kg); \"refused\": must not be read.",
+  "about": "Synthetic free-text cases shared by the Python service and the FAST browser reader. kg: expected weight; null: no weight written, or only a change of weight (ha perdido 5 kg) or a weight that is not the patient's now (la madre pesa 65 kg); \"refused\": must not be read. dose_per_kg: the figure of a rate per minute and per kg, which is never a fixed rate; null: a fixed rate.",
   "weight": [
     ["72-5 kg","refused"],
     ["Peso 72/5 kg","refused"],
@@ -811,6 +811,16 @@
     ["60 años -> 65","refused"],
     ["60 años > 65","refused"],
     ["60 años → 65","refused"]
+  ],
+  "dose_per_kg": [
+    ["isoprenalina 5 mcg/min/kg",5],
+    ["isoprenalina 5 mcg/min por kg",5],
+    ["isoprenalina 5 mcg/min / kg",5],
+    ["isoprenalina 5 µg/min per kg",5],
+    ["isoprenalina 5 mcg/min por cada kilo",5],
+    ["isoprenalina 5 mcg/kg/min",5],
+    ["isoprenalina 5 mcg/min, 72 kg",null],
+    ["isoprenalina 5 mcg/min para 72 kg",null]
   ],
   "dose": [
     ["isoprenalina 5 mcg/min. pasar a 10","refused"],

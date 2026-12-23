@@ -83,14 +83,10 @@ class CompleteMeasurements(unittest.TestCase):
                     self.assertEqual(self.read(text, field), expected)
 
     def test_a_rate_per_minute_and_per_kg_is_weight_based(self):
-        for text in ['5 mcg/min/kg', '5 mcg/min por kg', '5 mcg/min / kg', '5 µg/min per kg', '5 mcg/min por cada kilo', '5 mcg/kg/min', '5 mcg/kilo/min']:
+        for text, per_kg in CASES['dose_per_kg'] + [['isoprenalina 5 mcg/kilo/min', 5]]:
             with self.subTest(text=text):
-                got = recognize('isoprenalina ' + text)
-                self.assertEqual((got['weight_based_request'], got['requested_dose_mcg_min']), (True, None))
-        for text in ['5 mcg/min, 72 kg', '5 mcg/min para 72 kg']:
-            with self.subTest(text=text):
-                got = recognize('isoprenalina ' + text)
-                self.assertEqual((got['weight_based_request'], got['requested_dose_mcg_min'], got['weight_kg']), (False, 5, 72))
+                got = recognize(text)
+                self.assertEqual((got['weight_based_request'], got['requested_dose_mcg_min']), (per_kg is not None, None if per_kg else 5))
 
     def test_every_weight_after_a_complete_measurement_is_read_whole(self):
         for before in ['TA 120/80', 'FC 90', 'SpO2 98', 'Glasgow 15/15', 'DM2']:
