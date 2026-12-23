@@ -11,7 +11,7 @@ Registro de evidencia: 131 módulos, 128 GREEN / 3 YELLOW (`clinical-image-inter
 
 ## Seguridad numérica
 - #289 (NUM-01 alternativa D, NUM-02), borrador: producto auditado FAVORABLE CON SALVEDADES. Aviso de peso 1–180 kg y límite decimal exacto resueltos en `f3bc6f3a`. Abierto: peso con espacios o guion y unidad explícita por campo (propuesta en #302).
-- Antibióticos pediátricos, en borrador: ceftriaxona neonatal, ceftriaxona en pielonefritis, vancomicina en meningitis y vancomicina en neutropenia febril exigen contexto antes de calcular (`clinical/scripts/pediatric_antibiotic_guards.py`). Límites aceptados por el propietario el 23/12/2026, PED-ABX-01 a 05 (`clinical/qa/PEDIATRIC_ANTIBIOTIC_GUARDS_20261223.md`). #338 fusionado (`e93f3831`). #339 (neutropenia febril): fusión autorizada el 23/12/2026. #342 (otras 13 pautas exigen la edad que declara su entrada): sin autorización de fusión. Diez pautas siguen calculando solo con el peso.
+- Antibióticos pediátricos, en borrador: ceftriaxona neonatal, ceftriaxona en pielonefritis, vancomicina en meningitis y vancomicina en neutropenia febril exigen contexto antes de calcular (`clinical/scripts/pediatric_antibiotic_guards.py`). Límites aceptados por el propietario el 23/12/2026, PED-ABX-01 a 09 (`clinical/qa/PEDIATRIC_ANTIBIOTIC_GUARDS_20261223.md`). #338 fusionado (`e93f3831`). #339 fusionado (`4f49cd54`). #342 (otras 13 pautas exigen la edad que declara su entrada): fusión autorizada el 23/12/2026. #345 (las 10 restantes): fusión autorizada el 23/12/2026, tras el #342.
 
 ## Infraestructura
 - #299: `parse5` 8.1.1. #300: `real-test-coverage` con límite de 45 min. #311: límite de precarga por archivo de la app sin conexión, 6 MiB.
