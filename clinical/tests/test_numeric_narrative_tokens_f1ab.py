@@ -7,7 +7,7 @@ import unittest
 
 import clinical_note_api
 import test_numeric_therapy_weight_f1 as note_http
-from therapeutic_flow import _CLOSED_MEASUREMENTS, _DECIMAL_COMMA_WEIGHT, NarrativeNumberError, recognize, separate_measurements
+from therapeutic_flow import _CLOSED_MEASUREMENTS, _DECIMAL_COMMA_WEIGHT, _JOINED_LABEL_BEFORE, NarrativeNumberError, recognize, separate_measurements
 
 REFUSED = [
     '72 , 5 kg', '72, 5 kg', '72. 5 kg', '72 .5 kg', '72 ,5 kg', '72,5 kg', "72'5 kg", '72’5 kg', '72´5 kg', '72·5 kg',
@@ -122,7 +122,8 @@ class CompleteMeasurements(unittest.TestCase):
         source = (ROOT / 'app/src/lib/closedMeasurements.ts').read_text(encoding='utf-8')
         self.assertEqual(re.findall(r'String\.raw`(.+)`,', source), [pattern.pattern for pattern in _CLOSED_MEASUREMENTS])
         self.assertEqual(re.search('export const DECIMAL_COMMA_WEIGHT = String.raw`(.+)`;', source)[1], _DECIMAL_COMMA_WEIGHT.pattern)
-        self.assertTrue(_DECIMAL_COMMA_WEIGHT.flags & re.ASCII)
+        self.assertEqual(re.search('export const JOINED_LABEL_BEFORE = String.raw`(.+)`;', source)[1], _JOINED_LABEL_BEFORE.pattern)
+        self.assertTrue(_DECIMAL_COMMA_WEIGHT.flags & _JOINED_LABEL_BEFORE.flags & re.ASCII)
 
     def test_long_hostile_text_stays_fast(self):
         for text in ['fc ' * 660, 'ta 1' * 500, '1 ' * 1000, 'fc 9, ' * 330, '- , ' * 500, '120/80,' * 280, 'peso ' * 400, 'peso' + ' ' * 1990, 'peso 72,' * 250, 'tipo ' * 400, ' ' * 2000]:

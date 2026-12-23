@@ -84,6 +84,8 @@ _CLOSED_MEASUREMENTS = tuple(re.compile(pattern, re.ASCII) for pattern in (
 # "Peso 72,5 kg": right after the word for weight, a comma with one or two decimals and its unit has a single reading, so it is
 # offered like "72.5" (owner request 23/12/2026). "72,500", "FC 90,72 kg" and every other comma stay refused.
 _DECIMAL_COMMA_WEIGHT = re.compile(r"(?<![a-z0-9])((?:peso|pesa|weight|weighs)[ \t\r\n\f\v]*(?:(?:corporal|actual|atual|real|current)[ \t\r\n\f\v]*)?(?:[:=][ \t\r\n\f\v]*|(?:de|es|e|is|of)[ \t\r\n\f\v]+)?\d{1,3}),(?=\d{1,2}[ \t\r\n\f\v]*(?:kgs?|kilos?|quilos?|kilogramos?|quilogramas?)(?![a-z0-9]))", re.ASCII)
+# "Talla y peso 170,72 kg" names two data and then writes two figures: that comma is a list, not a decimal.
+_JOINED_LABEL_BEFORE = re.compile(r"(?<![a-z0-9])(?<!\d )(?<!anos de )(?<!meses de )(?<!years of )(?<!months of )(?:(?:talla|altura|estatura|height|edad|idade|age|ta|pa|bp|tas|tad|pam|fc|fr|hr|rr|imc|bmi|temp|temperatura|temperature|tension|presion|pressao|pressure|sat|spo2)[ \t\r\n\f\v]*[.,:;&/+()-]?|[a-z]{1,30}\.?[ \t\r\n\f\v]*(?:y|e|and|[&/+]))[ \t\r\n\f\v]*$", re.ASCII)
 # "peso 90/72, 50 kg" is a pair of weights, not a blood pressure.
 _WEIGHT_PAIR_BEFORE = re.compile(r"(?:peso|pesa|weight|weighs)[^\d;]{0,40}$")
 
@@ -96,12 +98,17 @@ def _closed(match):
     return match[1] + ";".ljust(len(match[2]))
 
 
+def _decimal_comma(match):
+    joined = _JOINED_LABEL_BEFORE.search(match.string[max(0, match.start() - 60):match.start()])
+    return match[0] if joined else match[1] + "."
+
+
 def separate_measurements(text):
     """Same length as `text`: the separator after a complete measurement becomes ";" and the decimal comma of a weight becomes "."."""
     text = text.replace("\u00a0", " ").replace("\u202f", " ")
     for pattern in _CLOSED_MEASUREMENTS:
         text = pattern.sub(_closed, text)
-    return _DECIMAL_COMMA_WEIGHT.sub(r"\1.", text)
+    return _DECIMAL_COMMA_WEIGHT.sub(_decimal_comma, text)
 
 
 _DETACHED_BEFORE = re.compile(r"(?:\d[\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c-]*|[+\u2212\uff0b\uff0d\ufe63\u207b]\s*|\b(?:a|hasta|ate|to|y|e|and|entre|between)\s*)$", re.ASCII)

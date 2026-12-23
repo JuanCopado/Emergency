@@ -29,6 +29,9 @@ export const ALTERNATIVE_FIGURE = String.raw`(?<![a-z0-9.,\/])(\d{1,6}(?:[.,]\d{
  * offered like "72.5" (owner request 23/12/2026). "72,500", "FC 90,72 kg" and every other comma stay refused. */
 export const DECIMAL_COMMA_WEIGHT = String.raw`(?<![a-z0-9])((?:peso|pesa|weight|weighs)[ \t\r\n\f\v]*(?:(?:corporal|actual|atual|real|current)[ \t\r\n\f\v]*)?(?:[:=][ \t\r\n\f\v]*|(?:de|es|e|is|of)[ \t\r\n\f\v]+)?\d{1,3}),(?=\d{1,2}[ \t\r\n\f\v]*(?:kgs?|kilos?|quilos?|kilogramos?|quilogramas?)(?![a-z0-9]))`;
 const DECIMAL_COMMA = new RegExp(DECIMAL_COMMA_WEIGHT, 'gu');
+/** "Talla y peso 170,72 kg" names two data and then writes two figures: that comma is a list, not a decimal. */
+export const JOINED_LABEL_BEFORE = String.raw`(?<![a-z0-9])(?<!\d )(?<!anos de )(?<!meses de )(?<!years of )(?<!months of )(?:(?:talla|altura|estatura|height|edad|idade|age|ta|pa|bp|tas|tad|pam|fc|fr|hr|rr|imc|bmi|temp|temperatura|temperature|tension|presion|pressao|pressure|sat|spo2)[ \t\r\n\f\v]*[.,:;&/+()-]?|[a-z]{1,30}\.?[ \t\r\n\f\v]*(?:y|e|and|[&/+]))[ \t\r\n\f\v]*$`;
+const JOINED_LABEL = new RegExp(JOINED_LABEL_BEFORE, 'u');
 /** "peso 90/72, 50 kg" is a pair of weights, not a blood pressure. */
 const WEIGHT_PAIR_BEFORE = /(?:peso|pesa|weight|weighs)[^\d;]{0,40}$/u;
 
@@ -41,7 +44,8 @@ function isPressure(measurement: string, before: string): boolean {
 export function separateMeasurements(text: string): string {
   text = text.replace(/[\u00a0\u202f]/g, ' ');
   return COMPILED.reduce((current, pattern) => current.replace(pattern, (whole: string, measurement: string, separator: string, offset: number) =>
-    isPressure(measurement, current.slice(Math.max(0, offset - 60), offset)) ? measurement + ';'.padEnd(separator.length) : whole), text).replace(DECIMAL_COMMA, '$1.');
+    isPressure(measurement, current.slice(Math.max(0, offset - 60), offset)) ? measurement + ';'.padEnd(separator.length) : whole), text).replace(DECIMAL_COMMA, (whole: string, figure: string, offset: number, all: string) =>
+    JOINED_LABEL.test(all.slice(Math.max(0, offset - 60), offset)) ? whole : figure + '.');
 }
 
 /** Line breaks are whitespace until a complete measurement closes them. */
