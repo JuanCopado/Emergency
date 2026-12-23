@@ -41,6 +41,9 @@ def _review_days(priority: str, policy: dict, module_id: str = "") -> int:
     # Explicit owner-approved list of frameworks/stable references without dose or critical decision.
     if module_id and module_id in policy.get("stable_reference_modules", []):
         return int(policy.get("stable_reference_days", 30))
+    # Explicit owner-approved window for a single module; its priority does not change.
+    if module_id in policy.get("module_days", {}):
+        return int(policy["module_days"][module_id])
     if priority == "high":
         return int(policy.get("high_risk_days", 30))
     if priority == "standard":
@@ -49,8 +52,10 @@ def _review_days(priority: str, policy: dict, module_id: str = "") -> int:
 
 
 def _unknown_stable_references(policy: dict, registry: dict) -> list[str]:
-    unknown = sorted(set(policy.get("stable_reference_modules", [])) - set(registry))
-    return [f"stable reference list has unknown modules: {unknown}"] if unknown else []
+    lists = {"stable reference list": policy.get("stable_reference_modules", []),
+             "module window list": policy.get("module_days", {})}
+    unknown = {name: sorted(set(modules) - set(registry)) for name, modules in lists.items()}
+    return [f"{name} has unknown modules: {modules}" for name, modules in unknown.items() if modules]
 
 
 def _record_overdue_green(message, extension, checked, max_age, today, errors, warnings):

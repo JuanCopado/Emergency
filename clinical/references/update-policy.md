@@ -92,4 +92,8 @@ RED:
   stable reference without dose statements or critical decisions. Any module with a dose or
   a critical decision keeps its priority window (30 days when high risk). Adding a module
   requires a new owner decision; the list never renews `last_checked`.
+- Owner-set window: 90 days for the four modules in `review_policy.module_days`
+  (`blood-gas-image`, `ct-mri-screenshot`, `ecg-image`, `ophthalmology-image`; owner decision
+  IMG-VENT-01 of 2026-12-23, `qa/IMAGE_REFERENCE_REVIEW_20261223.md`). They are the only
+  exception to the rule above and stay high risk. Adding a module requires a new owner decision.
 - Immediate re-check whenever the user asks for a protocol-level recommendation in a high-risk area.
