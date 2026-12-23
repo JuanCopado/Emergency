@@ -138,7 +138,10 @@ export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
     if(previousNumericLanguage.current===numericLanguage)return;
     previousNumericLanguage.current=numericLanguage;
     storeDraft(current=>{
-      const numericReceipts=[...current.planFactReceipts,...current.hcLibre.receipts].some(receipt=>Object.keys(receipt.numericChoices??{}).length>0);
+      const receipts=[...current.planFactReceipts,...current.hcLibre.receipts];
+      // The confirmation of a weight read from the text is withdrawn too: it was given to a sentence shown in the previous language.
+      const withdrawn=(receipt:{field:string;numericChoices?:object})=>receipt.field==='weight'||Object.keys(receipt.numericChoices??{}).length>0;
+      const numericReceipts=receipts.some(withdrawn),weightReceipts=receipts.some(receipt=>receipt.field==='weight');
       const numericSlots=Object.entries(current.adultPlanDrafts).filter(([,slot])=>slot.context.numericEntries&&typeof slot.context.numericEntries==='object'&&Object.keys(slot.context.numericEntries).length>0).map(([id])=>id);
       const storedVitals=current.vitalSets.some(row=>Object.keys(row.numeric_provenance??{}).length>0);
       const hasNoteIntent=Object.keys(current.noteNumericEntries??{}).length>0||storedVitals;
@@ -148,6 +151,7 @@ export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
         const context={...slot.context},entries=context.numericEntries;
         if(entries&&typeof entries==='object')for(const [key,value]of Object.entries(entries))context[key]=value?.origin&&(value.origin.kind==='explicit_choice'||value.origin.kind==='validated_text')&&typeof value.origin.raw==='string'?value.origin.raw:'';
         if(entries)context.numericEntries={};
+        if(weightReceipts)for(const key of ['weight','resuscitationWeight'])if(key in context)context[key]='';
         return [id,{...slot,context,review:null,version:slot.version+1}];
       }));
       const noteEntries=current.noteNumericEntries??{};
@@ -165,8 +169,8 @@ export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
       });
       const next={...current,...restored,noteNumericEntries:{},vitalDraft,vitalSets,clinicianReviewed:false,therapeuticReview:null,adultPlanDrafts:slots,adultPlanRevision:current.adultPlanRevision+1,
         adultPlanReview:current.adultPlanReview?{...current.adultPlanReview,stale:true}:null,
-        planFactReceipts:current.planFactReceipts.filter(receipt=>!Object.keys(receipt.numericChoices??{}).length),
-        hcLibre:{...current.hcLibre,receipts:current.hcLibre.receipts.filter(receipt=>!Object.keys(receipt.numericChoices??{}).length),review:current.hcLibre.review?{...current.hcLibre.review,stale:true}:null}};
+        planFactReceipts:current.planFactReceipts.filter(receipt=>!withdrawn(receipt)),
+        hcLibre:{...current.hcLibre,receipts:current.hcLibre.receipts.filter(receipt=>!withdrawn(receipt)),review:current.hcLibre.review?{...current.hcLibre.review,stale:true}:null}};
       return synchronizeEpisodePlanDocuments(current,next);
     });
   },[numericLanguage]);

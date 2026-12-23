@@ -21,10 +21,18 @@ export const CLOSED_MEASUREMENTS = [
 ];
 const COMPILED = CLOSED_MEASUREMENTS.map(source => new RegExp(source, 'gu'));
 /** Remainder guard, mirrored character for character by the Python service. Applied after complete measurements close. */
-export const DETACHED_REMAINDER = String.raw`(?:\d[\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c-]*|[+\u2212\uff0b\uff0d\ufe63\u207b]\s*|\b(?:a|hasta|ate|to|y|e|and|entre|between)\s*)$`;
+export const DETACHED_REMAINDER = String.raw`(?:[\d\ufffd][\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\ufffd-]*|[+\u2212\uff0b\uff0d\ufe63\u207b]\s*|\b(?:a|hasta|ate|to|y|e|and|entre|between)\s*)$`;
 export const LIST_DASH_CONTEXT = String.raw`(?:;|\b(?:varon|hombre|mujer|homem|mulher|male|female|patient|paciente|doente)|\d\s*(?:kg|anos|years?|yrs?|meses|months?))\s*$`;
 /** "72 o 80 kg", seen from the 80: the unit is written once for both, so the first figure is an alternative and never dropped. */
-export const ALTERNATIVE_FIGURE = String.raw`(?<![a-z0-9.,\/])(\d{1,6}(?:[.,]\d{1,6})?)(?:\s{0,10},?\s{1,10}(?:o|u|ou|or|oder|vs\.?|versus)\s{1,10}(?:(?:quizas?|tal vez|talvez|acaso|incluso|maybe|perhaps|cerca de|about|unos|unas|uns|umas)\s{1,10})?|\s{0,10}\u6216\u8005?\s{0,10})$`;
+export const ALTERNATIVE_FIGURE = String.raw`(?<![a-z0-9.,\/])(\d{1,6}(?:[.,]\d{1,6})?\ufffd*|\ufffd+)(?:\s{0,10},?\s{1,10}(?:o|u|ou|or|oder|vs\.?|versus)\s{1,10}(?:(?:quizas?|tal vez|talvez|acaso|incluso|maybe|perhaps|cerca de|about|unos|unas|uns|umas)\s{1,10})?|\s{0,10}\u6216\u8005?\s{0,10})$`;
+/** Stands for something written inside a number that no reader may skip: «7½», «5×10», «2 coma 5», «2;5», an invisible character. */
+export const UNREADABLE = '\ufffd';
+/** Two figures joined by a sign or a word are one written expression: its last figure is never read alone. Group 1 ends the first
+ * figure, group 2 is what joins them. Not applied after a complete measurement («FC 90;72 kg», «FC 90 → 72 kg»). */
+export const SPLIT_FIGURE = String.raw`(\d|(?<![a-z])(?:cero|un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|uma?|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety))([ \t\r\n\f\v]+(?:coma|punto|virgula|ponto|comma|point|dot|decimal|x|por|times|vezes|mas|mais|plus|menos|minus)(?:[ \t\r\n\f\v]*[\/]?[ \t\r\n\f\v]*(?:o[ \t\r\n\f\v]+)?(?:menos|minus))?[ \t\r\n\f\v]+|(?<=\d)x(?=\d)|[ \t\r\n\f\v]*(?:[*\u00d7\u2715\u2a2f\u00b1\u00f7=^<>\u2264\u2265\u2248&\u2044\u2215\u2190-\u21ff\u27f0-\u27ff\u2794-\u27be]|-+>)(?:[ \t\r\n\f\v]*(?:[*\u00d7\u2715\u2a2f\u00b1\u00f7=^<>\u2264\u2265\u2248&\u2044\u2215\u2190-\u21ff\u27f0-\u27ff\u2794-\u27be]|-+>))*[ \t\r\n\f\v]*|[.,:'\u2019\u2018\x60\u00b7\u066b\u066c\/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\-]*(?:[^a-zA-Z0-9_\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c\/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\-%\u2030\u00b0\u00ba)\]}\u2026\u00aa\u0370-\u1fff\u3001-\ufffd]|[_\u060c\u061b\uff1b])(?:[^a-zA-Z0-9\s%\u2030\u00b0\u00ba)\]}\u2026\u0370-\u1fff\u3001-\ufffd]|[_\u060c\u061b\uff1b])*)(?=\d[\d.,]{0,12}\ufffd*[ \t\r\n\f\v]{0,3}(?:(?:(?:kgs?|kilos?|quilos?|kilogramos?|quilogramas?|kilograms?|anos|years?|yrs?|y\/o|yo|a|meses|mes|months?|mos?|mcg|[u\u00b5\u03bc]g|mg|ng|ui|u|units?|micrograms?|microgram[oa]s?)(?![a-z0-9])|\u516c\u65a4|\u5c81|\u4e2a\u6708)|,?[ \t\r\n\f\v]{1,3}(?:o|u|ou|or|oder|vs|versus|a|to|hasta|ate)(?![a-z])|[-\u2010-\u2015][ \t\r\n\f\v]*\d))`;
+const SPLIT = new RegExp(SPLIT_FIGURE, 'gu');
+/** «2 a 5 mcg/min», seen from the «a»: a range. «isoprenalina 1 mg en 100 mL a 5 mcg/min» is one dose. Group 1: the unit of the first figure; group 2: its rate. */
+export const RANGE_START = String.raw`(?:[\d\ufffd]|(?<![a-z])(?:cero|un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|uma?|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety))\s*(?:(mcg|[u\u00b5\u03bc]g|mg|ng|units?|ui|u|micrograms?|microgram[oa]s?)(?![a-z0-9])(?:\s*(?:\/|por|per)\s*(?:kg|kilos?|quilos?)(?![a-z]))?(\s*(?:\/|por|per)\s*(?:min|h|hora|hour|hr|minut)(?:[a-z]{0,2})(?![a-z]))?\s*)?,?\s*$`;
 /** "Peso 72,5 kg": right after the word for weight, a comma with one or two decimals and its unit has a single reading, so it is
  * offered like "72.5" (owner request 23/12/2026). "72,500", "FC 90,72 kg" and every other comma stay refused. */
 export const DECIMAL_COMMA_WEIGHT = String.raw`(?<![a-z0-9])((?:peso|pesa|weight|weighs)[ \t\r\n\f\v]*(?:(?:corporal|actual|atual|real|current)[ \t\r\n\f\v]*)?(?:[:=][ \t\r\n\f\v]*|(?:de|es|e|is|of)[ \t\r\n\f\v]+)?\d{1,3}),(?=\d{1,2}[ \t\r\n\f\v]*(?:kgs?|kilos?|quilos?|kilogramos?|quilogramas?)(?![a-z0-9]))`;
@@ -40,12 +48,34 @@ function isPressure(measurement: string, before: string): boolean {
   return !(/^\d+(?:\/\d+|:\d+)$/.test(measurement) && WEIGHT_PAIR_BEFORE.test(before)) && (!pressure || Number(pressure[1]) - Number(pressure[2]) >= 10);
 }
 
-/** Same length as `text`: the separator after a complete measurement becomes ";" and the decimal comma of a weight becomes ".". */
+const mark = (whole: string) => UNREADABLE.repeat(whole.length);
+/** Same length as `text`, before any compatibility folding: «½», «²» or «①» is not the digit it folds to, unless it belongs to a
+ * word («m²», «SpO₂») or to a count («10⁹/L»), and an invisible character inside a number is not nothing. */
+export function markUnreadable(text: string): string {
+  return text.replace(/\p{No}+/gu, (run: string, offset: number) =>
+    /^[\u00b2\u00b3\u00b9\u2070-\u209c]+$/u.test(run) && (/[\p{L}\p{M}][\u207a\u207b]?$/u.test(text.slice(Math.max(0, offset - 3), offset))
+      || /(?<!\d)10$/.test(text.slice(Math.max(0, offset - 3), offset)) && /^[ \u00a0\u202f]?\//.test(text.slice(offset + run.length, offset + run.length + 2))) ? run : mark(run),
+  ).replace(/\p{Cf}+/gu, (run: string, offset: number, all: string) => {
+    const around = (all[offset - 1] ?? ' ') + (all[offset + run.length] ?? ' ');
+    return /^[\d.,\ufffd]{2}$/u.test(around) ? mark(run) : /[\d \t\r\n\f\v\u00a0\u202f]/u.test(around) ? ' '.repeat(run.length) : run;
+  });
+}
+
+/** The first figure of a split one ends a complete measurement, so what follows is another datum, as it would be after ", ". */
+const endsMeasurement = (before: string, after: string) => close(before.slice(-60) + ', ' + after.slice(0, 40))[Math.min(60, before.length)] === ';';
+const markSplits = (text: string) => text.replace(SPLIT, (whole: string, figure: string, joint: string, offset: number) =>
+  endsMeasurement(text.slice(0, offset + figure.length), text.slice(offset + whole.length)) ? whole : figure + mark(joint));
+
+/** Same length as `text`: the separator after a complete measurement becomes ";", the decimal comma of a weight becomes "." and
+ * whatever makes a figure unreadable becomes UNREADABLE. */
 export function separateMeasurements(text: string): string {
-  text = text.replace(/[\u00a0\u202f]/g, ' ');
-  return COMPILED.reduce((current, pattern) => current.replace(pattern, (whole: string, measurement: string, separator: string, offset: number) =>
-    isPressure(measurement, current.slice(Math.max(0, offset - 60), offset)) ? measurement + ';'.padEnd(separator.length) : whole), text).replace(DECIMAL_COMMA, (whole: string, figure: string, offset: number, all: string) =>
+  return close(markSplits(markUnreadable(text).replace(/[\u00a0\u202f]/g, ' '))).replace(DECIMAL_COMMA, (whole: string, figure: string, offset: number, all: string) =>
     JOINED_LABEL.test(all.slice(Math.max(0, offset - 60), offset)) ? whole : figure + '.');
+}
+
+function close(text: string): string {
+  return COMPILED.reduce((current, pattern) => current.replace(pattern, (whole: string, measurement: string, separator: string, offset: number) =>
+    isPressure(measurement, current.slice(Math.max(0, offset - 60), offset)) ? measurement + ';'.padEnd(separator.length) : whole), text);
 }
 
 /** Line breaks are whitespace until a complete measurement closes them. */

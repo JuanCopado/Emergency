@@ -25,8 +25,46 @@ def revision():
     return hashlib.sha256(b"\0".join(p.read_bytes() for p in dependencies) + registry_revision().encode() + (Path(__file__).resolve().parents[1] / "references/coexistence-rules.json").read_bytes()).hexdigest()
 
 
+# Stands for something written inside a number that no reader may skip: "7½", "5×10", "2 coma 5", "2;5", an invisible character.
+_UNREADABLE = "\ufffd"
+
+
+def _belongs_to_word(text, start, end):
+    before = text[max(0, start - 2):start]
+    before = before[:-1] if before[-1:] in ("\u207a", "\u207b") else before
+    count = re.search(r"(?<!\d)10$", text[max(0, start - 3):start], re.ASCII) and re.match(r"[ \u00a0\u202f]?/", text[end:end + 2])
+    return (re.fullmatch(r"[\u00b2\u00b3\u00b9\u2070-\u209c]+", text[start:end]) is not None
+            and (bool(count) or before != "" and unicodedata.category(before[-1])[0] in "LM"))
+
+
+def _mark_unreadable(text):
+    """Before any compatibility folding: "½", "²" or "①" is not the digit it folds to, unless it belongs to a word ("m²", "SpO₂")
+    or to a count ("10⁹/L"), and an invisible character inside a number is not nothing. Mirror of markUnreadable in app/src/lib/closedMeasurements.ts."""
+    if text.isascii():
+        return text
+    for kind in ("No", "Cf"):
+        out, start = [], 0
+        while start < len(text):
+            end = start + 1
+            if unicodedata.category(text[start]) == kind:
+                while end < len(text) and unicodedata.category(text[end]) == kind:
+                    end += 1
+                before, after = text[start - 1:start] or " ", text[end:end + 1] or " "
+                if kind == "No":
+                    out.append(text[start:end] if _belongs_to_word(text, start, end) else _UNREADABLE * (end - start))
+                elif re.fullmatch(r"[\d.,\ufffd]{2}", before + after, re.ASCII):
+                    out.append(_UNREADABLE * (end - start))
+                else:
+                    out.append(" " * (end - start) if re.search(r"[\d\s\u00a0\u202f]", before + after, re.ASCII) else text[start:end])
+            else:
+                out.append(text[start])
+            start = end
+        text = "".join(out)
+    return text
+
+
 def _normal(value):
-    text = unicodedata.normalize("NFKD", value).casefold()
+    text = unicodedata.normalize("NFKD", _mark_unreadable(value)).casefold()
     # "bajó" (fell) would read as "bajo" (low) without its accent. Mirror of foldAccents in app/src/lib/weightChange.ts.
     text = re.sub(r"(?<![^\W\d_])bajo\u0301(?![^\W\d_])", "bajado", text)
     return " ".join(_end_loss_lines("".join(c for c in text if not unicodedata.combining(c))).split())
@@ -52,7 +90,7 @@ class NarrativeNumberError(ValueError):
 # group would turn "72 , 5 kg" into 5 kg and "1 000 mcg/min" into 0.
 _DASHES = r"\-\u2212\u2010-\u2015\ufe63\u207b\uff0d"
 _JOINERS = r".,'\u2019\u2018`\u00b7\u066b\u066c/"
-_NUMBER_SPAN = r"(?<!\w)([\d+\s" + _DASHES + _JOINERS + r"]*\d)\s*"
+_NUMBER_SPAN = r"(?:(?<![\w\ufffd])|(?<!\ufffd)(?=\ufffd))([\d+\s\ufffd" + _DASHES + _JOINERS + r"]*[\d\ufffd])\s*"
 # U+2212 is a minus sign, so it is never dropped as list punctuation.
 _LEADING_SEPARATOR = re.compile(r"^(?:\s+|[\-\u2010-\u2015" + _JOINERS + r"]+\s+)+")
 # "peso - 5 kg" may be a loss of 5 kg.
@@ -90,6 +128,14 @@ _JOINED_LABEL_BEFORE = re.compile(r"(?<![a-z0-9])(?<!anos de )(?<!meses de )(?<!
 _WEIGHT_PAIR_BEFORE = re.compile(r"(?:peso|pesa|weight|weighs)[^\d;]{0,40}$")
 
 
+# Two figures joined by a sign or a word are one written expression: its last figure is never read alone. Group 1 ends the first
+# figure, group 2 is what joins them. Not applied after a complete measurement ("FC 90;72 kg", "FC 90 → 72 kg").
+_SPLIT_FIGURE = re.compile(r"(\d|(?<![a-z])(?:cero|un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|uma?|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety))([ \t\r\n\f\v]+(?:coma|punto|virgula|ponto|comma|point|dot|decimal|x|por|times|vezes|mas|mais|plus|menos|minus)(?:[ \t\r\n\f\v]*[\/]?[ \t\r\n\f\v]*(?:o[ \t\r\n\f\v]+)?(?:menos|minus))?[ \t\r\n\f\v]+|(?<=\d)x(?=\d)|[ \t\r\n\f\v]*(?:[*\u00d7\u2715\u2a2f\u00b1\u00f7=^<>\u2264\u2265\u2248&\u2044\u2215\u2190-\u21ff\u27f0-\u27ff\u2794-\u27be]|-+>)(?:[ \t\r\n\f\v]*(?:[*\u00d7\u2715\u2a2f\u00b1\u00f7=^<>\u2264\u2265\u2248&\u2044\u2215\u2190-\u21ff\u27f0-\u27ff\u2794-\u27be]|-+>))*[ \t\r\n\f\v]*|[.,:'\u2019\u2018\x60\u00b7\u066b\u066c\/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\-]*(?:[^a-zA-Z0-9_\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c\/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\-%\u2030\u00b0\u00ba)\]}\u2026\u00aa\u0370-\u1fff\u3001-\ufffd]|[_\u060c\u061b\uff1b])(?:[^a-zA-Z0-9\s%\u2030\u00b0\u00ba)\]}\u2026\u0370-\u1fff\u3001-\ufffd]|[_\u060c\u061b\uff1b])*)(?=\d[\d.,]{0,12}\ufffd*[ \t\r\n\f\v]{0,3}(?:(?:(?:kgs?|kilos?|quilos?|kilogramos?|quilogramas?|kilograms?|anos|years?|yrs?|y\/o|yo|a|meses|mes|months?|mos?|mcg|[u\u00b5\u03bc]g|mg|ng|ui|u|units?|micrograms?|microgram[oa]s?)(?![a-z0-9])|\u516c\u65a4|\u5c81|\u4e2a\u6708)|,?[ \t\r\n\f\v]{1,3}(?:o|u|ou|or|oder|vs|versus|a|to|hasta|ate)(?![a-z])|[-\u2010-\u2015][ \t\r\n\f\v]*\d))", re.ASCII)
+# "2 a 5 mcg/min", seen from the "a": a range. "isoprenalina 1 mg en 100 mL a 5 mcg/min" is one dose. Group 1: the unit of the first figure; group 2: its rate.
+_RANGE_START = re.compile(r"(?:[\d\ufffd]|(?<![a-z])(?:cero|un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|zero|uma?|dois|duas|quatro|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|oitenta|cem|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety))\s*(?:(mcg|[u\u00b5\u03bc]g|mg|ng|units?|ui|u|micrograms?|microgram[oa]s?)(?![a-z0-9])(?:\s*(?:\/|por|per)\s*(?:kg|kilos?|quilos?)(?![a-z]))?(\s*(?:\/|por|per)\s*(?:min|h|hora|hour|hr|minut)(?:[a-z]{0,2})(?![a-z]))?\s*)?,?\s*$", re.ASCII)
+_RATE_AT = re.compile(r"(?<![a-z0-9])a\s*$")
+
+
 def _closed(match):
     pressure = re.fullmatch(r"(\d+)/(\d+)", match[1])
     if (re.fullmatch(r"\d+(?:/\d+|:\d+)", match[1]) and _WEIGHT_PAIR_BEFORE.search(match.string[max(0, match.start() - 60):match.start()])) or pressure and (int(pressure[1]) - int(pressure[2]) < 10
@@ -103,18 +149,29 @@ def _decimal_comma(match):
     return match[0] if joined else match[1] + "."
 
 
-def separate_measurements(text):
-    """Same length as `text`: the separator after a complete measurement becomes ";" and the decimal comma of a weight becomes "."."""
-    text = text.replace("\u00a0", " ").replace("\u202f", " ")
+def _close(text):
     for pattern in _CLOSED_MEASUREMENTS:
         text = pattern.sub(_closed, text)
-    return _DECIMAL_COMMA_WEIGHT.sub(_decimal_comma, text)
+    return text
 
 
-_DETACHED_BEFORE = re.compile(r"(?:\d[\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c-]*|[+\u2212\uff0b\uff0d\ufe63\u207b]\s*|\b(?:a|hasta|ate|to|y|e|and|entre|between)\s*)$", re.ASCII)
+def _split(match):
+    """The first figure of a split one may end a complete measurement: what follows is then another datum, as after ", "."""
+    before, after = match.string[max(0, match.end(1) - 60):match.end(1)], match.string[match.end():match.end() + 40]
+    return match[0] if _close(before + ", " + after)[len(before)] == ";" else match[1] + _UNREADABLE * len(match[2])
+
+
+def separate_measurements(text):
+    """Same length as `text`: the separator after a complete measurement becomes ";", the decimal comma of a weight becomes "." and
+    whatever makes a figure unreadable becomes U+FFFD."""
+    text = _SPLIT_FIGURE.sub(_split, _mark_unreadable(text).replace("\u00a0", " ").replace("\u202f", " "))
+    return _DECIMAL_COMMA_WEIGHT.sub(_decimal_comma, _close(text))
+
+
+_DETACHED_BEFORE = re.compile(r"(?:[\d\ufffd][\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\ufffd-]*|[+\u2212\uff0b\uff0d\ufe63\u207b]\s*|\b(?:a|hasta|ate|to|y|e|and|entre|between)\s*)$", re.ASCII)
 
 # "72 o 80 kg", seen from the 80: the unit is written once for both, so the first figure is an alternative and never dropped.
-_ALTERNATIVE_BEFORE = re.compile(r"(?<![a-z0-9.,\/])(\d{1,6}(?:[.,]\d{1,6})?)(?:\s{0,10},?\s{1,10}(?:o|u|ou|or|oder|vs\.?|versus)\s{1,10}(?:(?:quizas?|tal vez|talvez|acaso|incluso|maybe|perhaps|cerca de|about|unos|unas|uns|umas)\s{1,10})?|\s{0,10}\u6216\u8005?\s{0,10})$", re.ASCII)
+_ALTERNATIVE_BEFORE = re.compile(r"(?<![a-z0-9.,\/])(\d{1,6}(?:[.,]\d{1,6})?\ufffd*|\ufffd+)(?:\s{0,10},?\s{1,10}(?:o|u|ou|or|oder|vs\.?|versus)\s{1,10}(?:(?:quizas?|tal vez|talvez|acaso|incluso|maybe|perhaps|cerca de|about|unos|unas|uns|umas)\s{1,10})?|\s{0,10}\u6216\u8005?\s{0,10})$", re.ASCII)
 
 
 # A change of weight ("ha perdido 5 kg") is not the patient's weight. Mirror of app/src/lib/weightChange.ts: the
@@ -199,13 +256,23 @@ def _weight_change(text, start, end):
     return "change" if found["CHANGE_AFTER"].search(after) else None
 
 
+def _detached(before, unit):
+    """The figure is only the tail of a longer number, or the end of a range. "a 5 mcg/min" is a range only after
+    another rate, or after a figure with its unit or none."""
+    at = _RATE_AT.search(before) if unit == "mcg/min" else None
+    if at is None:
+        return _DETACHED_BEFORE.search(before) is not None
+    first = _RANGE_START.search(before[:at.start()])
+    return first is not None and (first[1] is None or first[2] is not None or re.match(r"mcg|[u\u03bc]g|micro", first[1]) is not None)
+
+
 def _alternatives(text, start, unit):
     """The figures that share the unit of the one at `start`: 72 in "72 o 80 kg"."""
     limits = {"minimum": MIN_PATIENT_WEIGHT_KG, "maximum": MAX_PATIENT_WEIGHT_KG} if unit == "kg" else {}
     found = set()
     while match := _ALTERNATIVE_BEFORE.search(text, max(0, start - 90), start):
         start = match.start(1)
-        entry = None if _DETACHED_BEFORE.search(text[:start]) else unambiguous_entry(match[1], unit)
+        entry = None if _detached(text[:start], unit) else unambiguous_entry(match[1], unit)
         if entry is None:
             raise NarrativeNumberError("NARRATIVE_NUMBER_UNRESOLVED",
                                        "free-text number requires explicit numeric reconciliation; "
@@ -218,7 +285,7 @@ def _alternatives(text, start, unit):
     return found
 
 
-def _number_entity(text, unit_pattern, unit):
+def _number_values(text, unit_pattern, unit):
     values = set()
     for match in re.finditer(_NUMBER_SPAN + unit_pattern, text):
         separator = _LEADING_SEPARATOR.match(match[1])
@@ -232,7 +299,7 @@ def _number_entity(text, unit_pattern, unit):
         # ",5 kg" glued to a word may be a decimal remainder, never a whole 5.
         glued = start > 0 and re.match("[" + _DASHES + _JOINERS + "]", text[start - 1]) and text[start - 1] != "/"
         # "peso72, 5 kg": the digits glued to the word still belong to this number.
-        partial = glued or _DETACHED_BEFORE.search(text[:start])
+        partial = glued or _detached(text[:start], unit)
         loss = unit == "kg" and separator and re.search("[" + _DASHES + "]", separator[0]) and _WEIGHT_WORD_BEFORE.search(text[:match.start(1)])
         signed = separator and re.search("[" + _DASHES + "]", separator[0]) and not _LIST_DASH_BEFORE.search(text[:match.start(1)])
         entry = None if partial or loss or signed or change else unambiguous_entry(raw, unit)
@@ -249,7 +316,26 @@ def _number_entity(text, unit_pattern, unit):
         else:
             value = structured_number(entry, unit=unit)
         values |= {value} | _alternatives(text, start, unit)
+    return values
+
+
+def _number_entity(text, unit_pattern, unit):
+    values = _number_values(text, unit_pattern, unit)
     return (next(iter(values)) if len(values) == 1 else None), len(values) > 1
+
+
+# "28 kg/m2" and "28 kg m2" are a body-mass index, not a weight.
+_WEIGHT_UNIT = r"kg\b(?!\s*(?:/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))"
+
+
+def _readable(query):
+    # "Tª" is a temperature; without its ordinal mark it would read as "TA".
+    return _normal(re.sub(r"\b[Tt]ª", "temp ", query))
+
+
+def written_weights(query):
+    """Every weight written in the request, in kg: the only ones a confirmation can choose between."""
+    return _number_values(separate_measurements(_readable(query)), _WEIGHT_UNIT, "kg")
 
 
 def recognize(query):
@@ -257,12 +343,10 @@ def recognize(query):
     if not isinstance(query, str) or len(query) > 2000:
         raise ValueError("query must be a bounded string")
     # Only a complete measurement closes a figure, including across a line break.
-    # "Tª" is a temperature; without its ordinal mark it would read as "TA".
-    text = _normal(re.sub(r"\b[Tt]ª", "temp ", query))
+    text = _readable(query)
     numbers = separate_measurements(text)
     age_years, age_conflict = _number_entity(numbers, r"(?:anos|years?|yrs?|岁)\b", "years")
-    # "28 kg/m2" and "28 kg m2" are a body-mass index, not a weight.
-    weight_kg, weight_conflict = _number_entity(numbers, r"kg\b(?!\s*(?:/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))", "kg")
+    weight_kg, weight_conflict = _number_entity(numbers, _WEIGHT_UNIT, "kg")
     if age_years is not None and not 0 <= age_years <= 130:
         raise ValueError("age outside supported range")
     if weight_kg is not None:
@@ -539,9 +623,9 @@ def generate(payload):
         return {"blocked": True, "issues": note_issues, "plan": None,
                 "flow": {"recognized": entities, "completeness": "missing_data"}}
     # A weight written in the request is a candidate. Only the weight the clinician confirmed, carried in the context,
-    # is used; that confirmation also settles which one applies when the text names several.
-    weight_confirmed = isinstance(context, dict) and context.get("weight_kg") is not None
-    if [name for name in entities["ambiguities"] if not (name == "weight" and weight_confirmed)]:
+    # is used; that confirmation also settles which one applies when the text names several, but only between those.
+    weight_settled = "weight" in entities["ambiguities"] and isinstance(context, dict) and context.get("weight_kg") in tuple(written_weights(intent.get("query", "")))
+    if [name for name in entities["ambiguities"] if not (name == "weight" and weight_settled)]:
         return {"blocked": True, "issues": [{"code": "FLOW_ENTITIES_AMBIGUOUS", "severity": "REVIEW", "message": "Clarify conflicting age, weight or medicine entities before using this request."}], "plan": None, "flow": {"recognized": entities, "completeness": "missing_data"}}
     if entities["drug"]=="isoprenaline" and entities["weight_based_request"]:
         return {"blocked":True,"issues":[{"code":"ISOPRENALINE_FIXED_ONLY","severity":"REVIEW","message":"Emergency uses fixed micrograms/min for isoprenaline, initially 5 micrograms/min. A weight-based request is not applied; age is never used as weight."}],"plan":None,"flow":{"recognized":entities,"completeness":"reference"}}
@@ -615,7 +699,6 @@ def generate(payload):
         if infusion:
             proposal["operational_preparation_confirmed"]=True
             plan["sections"]["medications"]+=f" Physician-confirmed case preparation: {infusion['preparation']['diluent']}; product reference {infusion['preparation']['product_reference']}."
-        proposal["medication_text_digest"]=_digest(plan["sections"]["medications"])
     flow = {"diagnosis": diagnosis, "recognized": entities, "facts": facts, "flow_revision": revision(),
             "source_review_revision": review_revision(diagnosis["module_id"]),
             "completeness": "reference" if diagnosis["status"] == "hypothesis" else completeness,
@@ -640,6 +723,9 @@ def generate(payload):
     if missing and flow["completeness"] == "complete_for_scope":
         flow["completeness"] = "missing_data"
     _attach_numeric_provenance(plan,flow,numeric_provenance)
+    if proposal:
+        # Taken once the text is complete: validation compares it with the text that carries the numeric representations.
+        proposal["medication_text_digest"]=_digest(plan["sections"]["medications"])
     plan["flow"] = flow
     plan["suggested_content_digest"] = _digest(plan["sections"])
     plan["generation_token"] = _sign("therapy-draft-v1", _metadata(plan))

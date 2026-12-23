@@ -5,7 +5,7 @@ import re
 import time
 import unittest
 
-from therapeutic_flow import recognize, NarrativeNumberError, _CLOSED_MEASUREMENTS, _DETACHED_BEFORE, _LIST_DASH_BEFORE, _ALTERNATIVE_BEFORE, separate_measurements
+from therapeutic_flow import recognize, NarrativeNumberError, _CLOSED_MEASUREMENTS, _DETACHED_BEFORE, _LIST_DASH_BEFORE, _ALTERNATIVE_BEFORE, _RANGE_START, _SPLIT_FIGURE, separate_measurements
 from narrative_generated_cases import outcomes
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,7 +38,8 @@ class RoundTwoMeasurements(unittest.TestCase):
     def test_patterns_and_remainder_guards_are_identical_and_ascii(self):
         source = (ROOT / 'app/src/lib/closedMeasurements.ts').read_text(encoding='utf-8')
         self.assertEqual(re.findall(r'String\.raw`(.+)`,', source), [p.pattern for p in _CLOSED_MEASUREMENTS])
-        for name, pattern in [('DETACHED_REMAINDER', _DETACHED_BEFORE), ('LIST_DASH_CONTEXT', _LIST_DASH_BEFORE), ('ALTERNATIVE_FIGURE', _ALTERNATIVE_BEFORE)]:
+        for name, pattern in [('DETACHED_REMAINDER', _DETACHED_BEFORE), ('LIST_DASH_CONTEXT', _LIST_DASH_BEFORE), ('ALTERNATIVE_FIGURE', _ALTERNATIVE_BEFORE),
+                              ('SPLIT_FIGURE', _SPLIT_FIGURE), ('RANGE_START', _RANGE_START)]:
             self.assertEqual(re.search('export const ' + name + r' = String.raw`(.+)`;', source)[1], pattern.pattern)
             self.assertTrue(pattern.flags & re.ASCII)
         self.assertTrue(all(p.flags & re.ASCII for p in _CLOSED_MEASUREMENTS))
@@ -46,7 +47,8 @@ class RoundTwoMeasurements(unittest.TestCase):
             self.assertIn(';', separate_measurements('fc 90' + blank + '72 kg'))
 
     def test_hostile_2000_character_inputs_under_one_second(self):
-        for text in ['9' * 2000, ' ' * 2000, ('fc 9, ' * 334)[:2000], ('1 - ' * 500), ('70 hasta ' * 223)[:2000]]:
+        for text in ['9' * 2000, ' ' * 2000, ('fc 9, ' * 334)[:2000], ('1 - ' * 500), ('70 hasta ' * 223)[:2000],
+                     '5×' * 1000, '5 × ' * 500, '5 coma ' * 285, '5;' * 1000, '5' + ';' * 1999, '5' + ' ' * 1998 + '×', '½' * 2000, '5\u200b' * 1000, ('5 mcg a ' * 250), '5' + '-' * 1999, 'fc 90;' * 333]:
             started = time.perf_counter()
             try:
                 recognize(text)

@@ -29,10 +29,10 @@ function isoDate(raw: string): string | null {
 const nameTokens = (raw: string): string[] =>
   fold(raw).replace(/[^\p{L} ]/gu, ' ').split(/\s+/).filter(token => token.length >= 2 && !['de', 'da', 'do', 'del', 'dos', 'das', 'la', 'el'].includes(token)).sort();
 
-/** «72 , 5 años» or «72'5 años»: the 5 is not an age. A plain list («box 4, 80 años») still states one. */
+/** «72 , 5 años», «72'5 años» or «72 coma 5 años»: the 5 is not an age. A plain list («box 4, 80 años») still states one. */
 export function isSplitAge(folded: string, match: RegExpMatchArray, group = 1): boolean {
   const at = (match.index ?? 0) + match[0].lastIndexOf(match[group] ?? '');
-  return /\d(?:\s+[.,]\s*|\s*['\u2019\u2018`\u00b7\u066b\u066c/]\s*)$/u.test(separateMeasurementsInPlace(folded).slice(0, at));
+  return /(?:\d(?:\s+[.,]\s*|\s*['\u2019\u2018`\u00b7\u066b\u066c/]\s*)|\ufffd\s*)$/u.test(separateMeasurementsInPlace(folded).slice(0, at));
 }
 
 export function identityOf(text: string): Identity {

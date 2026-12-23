@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { rememberFastText } from '../lib/caseMemory';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -66,6 +66,47 @@ describe('FAST direct engine response', () => {
     expect(screen.queryByTestId('fast-engine-continue')).toBeNull();
     // The age, weight and allergies read from the text are not lost when the engine refuses: the note opens with them, without a proposal.
     expect((screen.getByTestId('fast-engine-open-note') as HTMLAnchorElement).getAttribute('href')).toBe('/clinical-note?tab=plan');
+  });
+
+  const WITH_WEIGHT = 'perfusión de isoprenalina, BAV completo, 80 años, 72 kg';
+  it('withdraws the answer requested with a weight as soon as that weight is withdrawn', async () => {
+    generate.resolves(ok);
+    const user = userEvent.setup();
+    await open(WITH_WEIGHT);
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    await waitFor(() => expect(screen.getByTestId('fast-engine-result')).toBeTruthy());
+    expect(calls[0]!.context.weight_kg).toBe(72);
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
+    await user.click(screen.getByTestId('fast-engine-run'));
+    await waitFor(() => expect(screen.getByTestId('fast-engine-result')).toBeTruthy());
+    expect(calls[1]!.context.weight_kg).toBeNull();
+    // Confirming one afterwards does not present the answer obtained without it as its own.
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
+  });
+
+  it('discards an answer that arrives after its weight was withdrawn, or after a change of language', async () => {
+    let deliver: (value: TherapeuticFlowResponse) => void = () => undefined;
+    behaviour = () => new Promise(resolve => { deliver = resolve; });
+    const user = userEvent.setup();
+    await open(WITH_WEIGHT);
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    await act(async () => { deliver(ok); });
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    await act(async () => { deliver(ok); });
+    expect(screen.getByTestId('fast-engine-result')).toBeTruthy();
+    await act(async () => { await i18n.changeLanguage('pt'); });
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
   });
 
   it('shows no proposal when the service cannot be reached', async () => {

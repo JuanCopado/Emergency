@@ -45,6 +45,12 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score', weigh
   const [loadError, setLoadError] = useState('');
   const [entered, setValues] = useState<Record<string, string>>(extraction.values);
   const weightFromText = weight !== null && entered[WEIGHT] === undefined;
+  // A weight confirmed later than one typed here replaces it; withdrawing it never touches a typed one.
+  const [offered, setOffered] = useState(weight);
+  if (offered !== weight) {
+    setOffered(weight);
+    if (weight !== null) setValues(current => Object.fromEntries(Object.entries(current).filter(([key]) => key !== WEIGHT)));
+  }
   const values = useMemo(() => (weightFromText ? { ...entered, [WEIGHT]: weight } : entered), [entered, weight, weightFromText]);
   const [fromText, setFromText] = useState<Set<string>>(new Set(Object.keys(extraction.values)));
   const [result, setResult] = useState<ScoreCalculation | null>(null);
@@ -86,6 +92,14 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score', weigh
   const carried = Boolean(stored && checked && sameInputs(stored.inputs, checked.inputs));
   // A carried calculation that no longer matches the values on screen is dropped, never sent on.
   const invalidStored=Boolean(stored&&checked&&ready&&!sameInputs(stored.inputs,checked.inputs));
+  // The same for one calculated with a confirmed weight that is no longer confirmed.
+  const calculatedWith = useRef(weight);
+  useEffect(() => {
+    const before = calculatedWith.current;
+    calculatedWith.current = weight;
+    if (before === null || before === weight || recallCalculations().find(item => item.source === source && item.id === scoreId)?.inputs[WEIGHT] !== Number(before)) return;
+    forgetCalculation(source, scoreId); bump(n => n + 1);
+  }, [weight, source, scoreId]);
   useEffect(() => { if (invalidStored) { forgetCalculation(source, scoreId); bump(n => n + 1); } },[invalidStored,source,scoreId]);
 
   if (loadError) return <section className="card p-4" data-testid={`fast-score-answer-${scoreId}`}><p role="alert">{fill(c.error, { message: loadError })}</p></section>;
@@ -100,9 +114,11 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score', weigh
     if (score.id === 'glasgow-coma' && (copyLang === 'es' || copyLang === 'pt')) return scoreLabel(fallback, copyLang);
     return fallback;
   };
-  const edit = (key: string, entered: NumericEntry) => {
-    rememberNumeric(key,entered);
-    const value=numericText(entered);
+  const edit = (key: string, next: NumericEntry) => {
+    const value=numericText(next);
+    // The control repeats its content when the language changes: that is not a weight typed by the physician.
+    if (key === WEIGHT && entered[WEIGHT] === undefined && value === (weight ?? '')) return;
+    rememberNumeric(key,next);
     forgetCalculation(source, scoreId);
     setValues(current => ({ ...current, [key]: value }));
     setFromText(current => { const next = new Set(current); next.delete(key); return next; });

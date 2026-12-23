@@ -1,5 +1,5 @@
 import {canonicalDecimal,compareDecimals,numericTransport,type ClinicalDecimal} from './clinicalNumber';
-import { alternativesBefore, isDetachedRemainder, parseMatchedDecimal } from './format';
+import { alternativesBefore, isDetachedRate, isDetachedRemainder, parseMatchedDecimal } from './format';
 import { endFiguresAtLineBreaks, separateMeasurements } from './closedMeasurements';
 import { endLossLines, foldAccents, weightChange } from './weightChange';
 // Single FAST resolver (text now, voice later feeds the same function).
@@ -67,11 +67,11 @@ function positive(text: string, pattern: RegExp): RegExpMatchArray[] {
   return [...text.matchAll(new RegExp(pattern.source, 'gu'))].filter(m => !negatedAt(text, m.index ?? 0));
 }
 
-/** The written quantity, or null when it cannot be read as one whole number. */
-function quantity(text: string, match: RegExpMatchArray): number | null {
+/** The written quantity, or null when it cannot be read as one whole number. `rate`: the unit of a dose rate. */
+function quantity(text: string, match: RegExpMatchArray, rate?: string): number | null {
   const start = match.index ?? 0;
   // A sign or a mark glued to the figure ("-5", ",5") is flagged, not silently skipped.
-  return /[.,+-]$/.test(text.slice(0, start)) || isDetachedRemainder(text, start) ? null : parseMatchedDecimal(text, match);
+  return /[.,+-]$/.test(text.slice(0, start)) || (rate ? isDetachedRate(text, start, rate) : isDetachedRemainder(text, start)) ? null : parseMatchedDecimal(text, match);
 }
 
 type Meaning = 'change' | 'unclear' | null;
@@ -119,16 +119,16 @@ const INFUSION = /\b(?:perfusion|perfusao|infusion|infusao|ml\/h)\b|输注|泵�
 const THERAPY = /\b(?:eap|edema agudo (?:de )?pulmon|pulmonary edema|acute heart failure|stemi|iamcest|iam (?:con )?elevacion|bav completo|bloqueo av completo|complete (?:av|heart) block|isoprenalina|isoprenaline|isoproterenol|aleudrina)\b/;
 const DOSE = /\d{1,6}(?:[.,]\d{1,6})?\s{0,3}(?:(?:mcg|µg|μg|mg)\b|(?:ug|g|ml|ui|u)\s{0,3}\/\s{0,3}(?:kg|min|hora|h)\b)/;
 
-const RATE_DOSE = /(?<![\p{L}\p{N}])(\d{1,6}(?:[.,]\d{1,6})?)\s{0,3}(mcg|µg|μg|ug|mg|ng|units?|ui|u)\s{0,3}\/\s{0,3}((?:kg\s{0,3}\/\s{0,3})?(?:min|h|hora|hr))(?![\p{L}\p{N}])/u;
+const RATE_DOSE = /(?<![\p{L}\p{N}])(\ufffd*\d{1,6}(?:[.,]\d{1,6})?\ufffd*|\ufffd+)\s{0,3}(mcg|µg|μg|ug|mg|ng|units?|ui|u)\s{0,3}\/\s{0,3}((?:kg\s{0,3}\/\s{0,3})?(?:min|h|hora|hr))(?![\p{L}\p{N}])/u;
 
 /** One rate dose with value and unit, or none; two different doses are a conflict and none is proposed. */
 function singleDose(text: string): { dose: FastDose | null; conflict: boolean } {
   const live = positive(text, RATE_DOSE);
   // "5 o 10 mcg/min": two doses with one unit are a conflict too.
-  if(live.some(m=>quantity(text,m)===null||alternativesBefore(text,m.index??0).length>0))return {dose:null,conflict:true};
+  if(live.some(m=>quantity(text,m,m[2])===null||alternativesBefore(text,m.index??0).length>0))return {dose:null,conflict:true};
   const doses = new Map<string, FastDose>();
   for (const m of live) {
-    const value = quantity(text,m) ?? NaN;
+    const value = quantity(text,m,m[2]) ?? NaN;
     const amount = /^(?:units?|ui|u)$/.test(m[2] ?? '') ? 'units' : (m[2] === 'ng' ? 'ng' : m[2] === 'mg' ? 'mg' : 'mcg');
     const per = (m[3] ?? '').replace(/\s+/g, '').replace(/(?:hora|hr)$/, 'h');
     if (Number.isFinite(value) && value > 0) doses.set(`${value}|${amount}/${per}`, { value, unit: `${amount}/${per}` });
@@ -175,9 +175,9 @@ export function resolveFast(input: string, confirmedWeight: string | null = null
 
   const negated: string[] = [];
   const numbers = separateMeasurements(text);
-  const weight = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,6}(?:[.,]\d+)?)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])(?!\s*(?:\/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)/u, weightChange);
-  const age = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,3}(?:[.,]\d+)?)(?:[\s-]*(?:anos|years?|yrs?|岁)|\s*y\/o(?![\p{L}\p{N}])|\s*yo(?![\p{L}\p{N}])|a(?![\p{L}\p{N}]))/u);
-  const ageMonthsRead = singleNumber(numbers, /(?<![\p{L}\p{N}])(\d{1,4}(?:[.,]\d+)?)[\s-]*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
+  const weight = singleNumber(numbers, /(?<![\p{L}\p{N}])(\ufffd*\d{1,6}(?:[.,]\d+)?\ufffd*|\ufffd+)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])(?!\s*(?:\/|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)/u, weightChange);
+  const age = singleNumber(numbers, /(?<![\p{L}\p{N}])(\ufffd*\d{1,3}(?:[.,]\d+)?\ufffd*|\ufffd+)(?:[\s-]*(?:anos|years?|yrs?|岁)|\s*y\/o(?![\p{L}\p{N}])|\s*yo(?![\p{L}\p{N}])|a(?![\p{L}\p{N}]))/u);
+  const ageMonthsRead = singleNumber(numbers, /(?<![\p{L}\p{N}])(\ufffd*\d{1,4}(?:[.,]\d+)?\ufffd*|\ufffd+)[\s-]*(?:meses|mes|months?|mos?|个月)(?![\p{L}\p{N}])/u);
   const ageMonthsValue = ageMonthsRead.value !== null && ageMonthsRead.value >= 0 && ageMonthsRead.value <= 1560 && !ageMonthsRead.conflict ? ageMonthsRead.value : null;
   const ageValue = age.value !== null && age.value >= 0 && age.value <= 130 ? age.value : null;
   // The written figure is compared exactly: 180.0000000000000001 kg is out of range, not 180.

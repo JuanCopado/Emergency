@@ -1,6 +1,7 @@
-import { ALTERNATIVE_FIGURE, DETACHED_REMAINDER, LIST_DASH_CONTEXT } from './closedMeasurements';
+import { ALTERNATIVE_FIGURE, DETACHED_REMAINDER, LIST_DASH_CONTEXT, RANGE_START } from './closedMeasurements';
 const DETACHED_BEFORE = new RegExp(DETACHED_REMAINDER, 'u');
 const LIST_BEFORE = new RegExp(LIST_DASH_CONTEXT, 'u');
+const RANGE_BEFORE = new RegExp(RANGE_START, 'u');
 /** Presentation only: never add grouping separators to clinical values. */
 export function formatNumber(value: number, _locale: string, maxDecimals = 3): string {
   void _locale;
@@ -60,8 +61,9 @@ export function parseDecimal(input: string): number | null {
 
 /** Lexical recognition is deliberately wider than acceptance: extract the whole
  * numeric-looking token, then reject it through parseDecimal. Never rescue a
- * valid prefix or silently omit a malformed observation beside a valid one. */
-export const NUMERIC_TOKEN_PATTERN = String.raw`[+\u2212\uff0b\uff0d-]?(?:\d+(?:(?:[.,]|[ \t\u00a0\u202f]+(?=\d))\d+)*(?:e[+-]?\d+)?|nan|infinity)`;
+ * valid prefix or silently omit a malformed observation beside a valid one.
+ * U+FFFD is UNREADABLE of closedMeasurements.ts: something written inside the number. */
+export const NUMERIC_TOKEN_PATTERN = String.raw`[+\u2212\uff0b\uff0d-]?(?:\ufffd*\d+(?:(?:[.,]|[ \t\u00a0\u202f]+(?=\d))\d+)*(?:e[+-]?\d+)?\ufffd*|\ufffd+|nan|infinity)`;
 
 /** True when a number is only the tail of a longer or signed one: "72 , 5", "72 - 5", "72'5", "1/2", "+ 5".
  * "peso - 5 kg" may be a loss of 5 kg. Used beside weight, age and dose units. */
@@ -73,6 +75,15 @@ export function isDetachedRemainder(text: string, offset: number): boolean {
   if(dash && !LIST_BEFORE.test(before.slice(0,dash.index)))return true;
   return DETACHED_BEFORE.test(before);
 }
+
+/** The same for a rate of `unit` (mcg, mg, ng or units). «a 5 mcg/min» is a range only after another rate, or after a figure with its unit or none. */
+export function isDetachedRate(text: string, offset: number, unit: string): boolean {
+  const at = /(?<![a-z0-9])a\s*$/.exec(text.slice(0, offset));
+  if (!at) return isDetachedRemainder(text, offset);
+  const first = RANGE_BEFORE.exec(text.slice(0, at.index));
+  return first !== null && (first[1] === undefined || first[2] !== undefined || amountUnit(first[1]) === amountUnit(unit));
+}
+const amountUnit = (unit: string) => /^(?:ui|u$|unit)/.test(unit) ? 'units' : /^(?:ng|mg)$/.test(unit) ? unit : 'mcg';
 
 const ALTERNATIVE_BEFORE = new RegExp(ALTERNATIVE_FIGURE, 'u');
 /** The figures that share the unit of the one at `offset`, in the order written: 72 in "72 o 80 kg". `whole` is false for the tail of another number. */
@@ -93,6 +104,6 @@ export function parseMatchedDecimal(text: string, match: RegExpMatchArray, group
   const before = text.slice(0, offset);
   const after = text.slice(offset + raw.length);
   if (/(?:[\d.+\u2212\uff0b\uff0d-]|\d,|(?<![\p{L}\d])\d+[ \t\u00a0\u202f]+)$/u.test(before)
-      || /^(?:\d|[.,]\d|e[+-]?\d)/i.test(after)) return null;
+      || /^(?:[\d\ufffd]|[.,]\d|e[+-]?\d)/i.test(after)) return null;
   return parseDecimal(raw);
 }

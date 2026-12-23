@@ -688,9 +688,9 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             </h2>
             <p className="mt-1 text-xs text-muted">{t('titration.note')}</p>
             <div className="mt-3 grid grid-cols-3 gap-2">
-              <NumberField label={t('titration.from')} contract={{unit:drug.doseUnit}} scope={`calculator:tFrom`} value={tFrom} onChange={setTFrom} />
-              <NumberField label={t('titration.to')} contract={{unit:drug.doseUnit}} scope={`calculator:tTo`} value={tTo} onChange={setTTo} />
-              <NumberField label={t('titration.step')} contract={{unit:drug.doseUnit}} scope={`calculator:tStep`} value={tStep} onChange={setTStep} />
+              <NumberField key={drugId+':tFrom'} label={t('titration.from')} contract={{unit:drug.doseUnit}} scope={`calculator:tFrom`} value={tFrom} onChange={setTFrom} />
+              <NumberField key={drugId+':tTo'} label={t('titration.to')} contract={{unit:drug.doseUnit}} scope={`calculator:tTo`} value={tTo} onChange={setTTo} />
+              <NumberField key={drugId+':tStep'} label={t('titration.step')} contract={{unit:drug.doseUnit}} scope={`calculator:tStep`} value={tStep} onChange={setTStep} />
             </div>
             {titrationItems.map((it) => (
               <p key={it.key} role="alert" data-level={it.level} data-testid={`titration-plausibility-${it.key}`}

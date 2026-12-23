@@ -42,6 +42,12 @@ class TherapeuticFlowTests(unittest.TestCase):
         self.assertEqual(run(two)["issues"][0]["code"], "FLOW_ENTITIES_AMBIGUOUS")
         self.assertEqual(run(two, 80)["plan"]["context"]["weight_kg"], 80)
         self.assertEqual(run("EAP, 60 años y 70 años. Peso 70 kg. Peso 80 kg", 80)["issues"][0]["code"], "FLOW_ENTITIES_AMBIGUOUS")
+        # The confirmation chooses between the written weights; it never brings in a third one.
+        for query, other in ((two, 75), (two, 5), ("EAP. Peso 72 o 80 kg", 75), ("EAP, 72 kg, 80 kg, 64 kg", 70)):
+            result = run(query, other)
+            self.assertEqual(result["issues"][0]["code"], "FLOW_ENTITIES_AMBIGUOUS", (query, other))
+            self.assertIsNone(result["plan"])
+        self.assertEqual(run("EAP. Peso 72.5 kg. Peso 80 kg", 72.5)["plan"]["context"]["weight_kg"], 72.5)
 
     def test_fast_does_not_turn_age_into_weight_or_select_unknown_drug(self):
         entities = recognize("perfusión de isoprenalina, BAV completo, 80 años")
@@ -163,6 +169,32 @@ class TherapeuticFlowTests(unittest.TestCase):
         self.assertEqual(generate(r)["flow"]["recognized"]["drug"],"isoprenaline")
         r["intent"]["query"]="isoprenalina 0.01 mcg/kg/min, BAV completo, 80 años"
         self.assertEqual(generate(r)["issues"][0]["code"],"ISOPRENALINE_FIXED_ONLY")
+
+    def test_infusion_edited_with_structured_numbers_is_validated_and_exported(self):
+        def entry(whole, fraction, unit):
+            return {"schema": "clinical-decimal/v1", "whole": whole, "fraction": fraction, "unit": unit, "origin": {"kind": "decimal_control"}}
+        edits = ({"dose_mcg_min": entry("2", "5", "mcg/min")}, {"final_volume_ml": entry("100", "", "mL")},
+                 {"dose_mcg_min": entry("2", "5", "mcg/min"), "amount_mg": entry("2", "", "mg"), "final_volume_ml": entry("250", "", "mL")})
+        for edit in edits:
+            with self.subTest(edit=sorted(edit)):
+                r = request("adult-arrhythmias"); r["intent"]["query"] = "perfusión de isoprenalina, BAV completo, 80 años"
+                r["note"]["history"]["chief_complaint"] = "Synthetic"
+                r["facts"] = {"infusion_proposal": {"final_volume_ml": 100, **edit}}
+                result = generate(r)
+                self.assertFalse(result["blocked"], result.get("issues"))
+                self.assertIn("Numeric representations", result["plan"]["sections"]["medications"])
+                note = result["context_note"]; note["therapeutic_plan"] = result["plan"]
+                confirmations = {"individualized": True, "medication_safety_reviewed": True}
+                reviewed = validate({"note": note, "confirmations": confirmations})
+                self.assertFalse(reviewed["blocked"], reviewed.get("issues"))
+                note["therapeutic_review"] = reviewed["review"]; note["clinician_validation"]["reviewed"] = True
+                self.assertTrue(export_note_bytes(note, "docx"))
+                # Any later change of that text, its numeric line included, still requires a new calculation.
+                written = note["therapeutic_plan"]["sections"]["medications"]
+                for changed in (written.replace("Numeric representations", "Numeric representation"), written + " 10"):
+                    edited = deepcopy(note); edited["therapeutic_plan"]["sections"]["medications"] = changed
+                    denied = validate({"note": edited, "confirmations": confirmations})
+                    self.assertIn("THERAPY_INFUSION_RECALCULATION_REQUIRED", [i["code"] for i in denied["issues"]])
 
     def test_concentration_multiplier_uses_explicit_base_without_multiplying_clinical_dose(self):
         r=request("adult-arrhythmias");r["intent"]["query"]="isoprenalina, BAV completo, 80 años"

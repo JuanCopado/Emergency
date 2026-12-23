@@ -1,5 +1,5 @@
 import {wireValues} from './numeric-transport-oracle';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -164,6 +164,67 @@ describe('FAST direct formula answers', () => {
     await user.click(screen.getByTestId('fast-weight-confirm-80'));
     expect((within(answer).getByTestId('fast-score-field-weight_kg') as HTMLInputElement).value).toBe('');
     expect(within(answer).queryByTestId('fast-formula-value')).toBeNull();
+  });
+
+  const cockcroft = async (text: string) => {
+    posted.length = 0; stubFetch();
+    const user = userEvent.setup();
+    await open('es', text);
+    const answer = await screen.findByTestId('fast-score-answer-cockcroft-gault');
+    await within(answer).findByTestId('fast-score-field-weight_kg');
+    return { user, answer, box: () => (within(answer).getByTestId('fast-score-field-weight_kg') as HTMLInputElement).value, tick: (kg: string) => user.click(screen.getByTestId('fast-weight-confirm-' + kg)),
+      ticked: (kg: string) => (screen.getByTestId('fast-weight-confirm-' + kg) as HTMLInputElement).checked };
+  };
+
+  it('a change of language withdraws the confirmed weight, and the next one confirmed is the one used', async () => {
+    const { user, answer, box, tick, ticked } = await cockcroft('Cockcroft: varón de 56 años, 72 kg, 80 kg, creatinina 1.2 mg/dL');
+    await tick('72');
+    await within(answer).findByTestId('fast-formula-value');
+    await act(async () => { await i18n.changeLanguage('pt'); });
+    expect(ticked('72')).toBe(false);
+    expect(box()).toBe('');
+    expect(within(answer).queryByTestId('fast-formula-value')).toBeNull();
+    await tick('80');
+    expect(box()).toBe('80');
+    await within(answer).findByTestId('fast-formula-value');
+    expect(posted.at(-1)).toEqual({ Scr: 1.2, age: 56, weight_kg: 80, sex: 'male' });
+    await user.click(screen.getByTestId('fast-weight-confirm-80'));
+    expect(box()).toBe('');
+    expect(within(answer).queryByTestId('fast-formula-value')).toBeNull();
+    // Returning to the first language revives nothing.
+    await act(async () => { await i18n.changeLanguage('es'); });
+    expect([ticked('72'), ticked('80'), box()]).toEqual([false, false, '']);
+  });
+
+  it('a weight confirmed after typing another one replaces it; the typed one survives a change of language', async () => {
+    const { user, answer, box, tick } = await cockcroft('Cockcroft: varón de 56 años, 72 kg, 80 kg, creatinina 1.2 mg/dL');
+    await user.type(within(answer).getByTestId('fast-score-field-weight_kg'), '75');
+    await within(answer).findByTestId('fast-formula-value');
+    await act(async () => { await i18n.changeLanguage('pt'); });
+    expect(box()).toBe('75');
+    await tick('80');
+    expect(box()).toBe('80');
+    await waitFor(() => expect(posted.at(-1)).toEqual({ Scr: 1.2, age: 56, weight_kg: 80, sex: 'male' }));
+  });
+
+  it('withdrawing the weight also withdraws the result already carried to the note', async () => {
+    const { user, answer, tick } = await cockcroft('Cockcroft: varón de 56 años, 80 kg, creatinina 1.2 mg/dL');
+    await tick('80');
+    await within(answer).findByTestId('fast-formula-value');
+    await user.click(within(answer).getByTestId('fast-score-carry'));
+    expect(recallCalculations()).toMatchObject([{ id: 'cockcroft-gault', inputs: { weight_kg: 80 } }]);
+    await tick('80');
+    expect(recallCalculations()).toEqual([]);
+  });
+
+  it.each(['60 o 65 años', 'entre 60 y 65 años', '64½ años', '64 coma 5 años', '64;5 años'])('CURB-65 is not calculated with an age written as «%s»', async age => {
+    posted.length = 0; stubFetch();
+    await open('es', `CURB-65 ${age}, confusión, urea 8 mmol/L, FR 32, TA 85/60`);
+    const answer = await screen.findByTestId('fast-score-answer-curb65');
+    expect((await within(answer).findByTestId('fast-score-missing')).textContent).toBe('Falta: Edad');
+    expect((within(answer).getByTestId('fast-score-field-age') as HTMLInputElement).value).toBe('');
+    expect(within(answer).getByTestId('fast-score-ambiguity-conflict')).toBeTruthy();
+    expect(posted).toHaveLength(0);
   });
 
   it('holds back a creatinine written in umol/L', async () => {

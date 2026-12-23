@@ -50,7 +50,7 @@ export default function Fast() {
   const [privacyAck, setPrivacyAck] = useState(false);
   const [engineBusy, setEngineBusy] = useState(false);
   const [engineError, setEngineError] = useState<string | null>(null);
-  const [engine, setEngine] = useState<{ query: string; response: TherapeuticFlowResponse } | null>(null);
+  const [engine, setEngine] = useState<{ query: string; weight: string | null; language: string | undefined; response: TherapeuticFlowResponse } | null>(null);
   // The text written or dictated stays in memory: it is never put in the address bar (browser history).
   const [params, setParams] = useSearchParams();
   const [submitted, setSubmitted] = useState(() => recallFastText());
@@ -58,6 +58,9 @@ export default function Fast() {
   useEffect(() => { if (params.size > 0) setParams({}, { replace: true }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // A weight read from the text is only offered: no calculation, engine request or note receives it until it is confirmed here.
   const [weight, setWeight] = useState<string | null>(null);
+  // A confirmation is withdrawn by a change of language, and going back does not revive it.
+  const [weightLanguage, setWeightLanguage] = useState(i18n.resolvedLanguage);
+  if (weightLanguage !== i18n.resolvedLanguage) { setWeightLanguage(i18n.resolvedLanguage); setWeight(null); }
   const resolution = useMemo(() => resolveFast(submitted, weight), [submitted, weight]);
   const fill = (template: string, values: Record<string, string | number>) => template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => String(values[key] ?? ''));
   const items = (keys: string[]) => keys.map(key => c.fields[key as keyof Copy['fields']] ?? key).join(', ');
@@ -116,7 +119,7 @@ export default function Fast() {
     try {
       const request = fastFlowRequest(query, resolution.ageYears, resolution.weightKg, i18n.resolvedLanguage ?? 'es', privacyAck);
       const response = await generateTherapeuticFlow(request);
-      setEngine({ query, response });
+      setEngine({ query, weight, language: i18n.resolvedLanguage, response });
     } catch (error) { setEngine(null); setEngineError(narrativeNumberMessage(error, i18n.resolvedLanguage) ?? c.engineError); }
     finally { setEngineBusy(false); }
   };
@@ -270,7 +273,7 @@ export default function Fast() {
             <label className="flex min-h-[44px] items-center gap-2 text-sm"><input type="checkbox" checked={privacyAck} onChange={e => setPrivacyAck(e.target.checked)} data-testid="fast-privacy" /><span>{c.privacyAck}</span></label>
             <button type="button" className="btn-primary min-h-[44px] px-4" disabled={!privacyAck || engineBusy || (fromVoice && !voiceConfirmed)} onClick={() => void askEngine()} data-testid="fast-engine-run">{engineBusy ? c.engineRunning : c.engineRun}</button>
             {engineError && <p className="text-sm font-semibold" role="alert">{engineError}</p>}
-            {engine && engine.query === submitted && <EngineResult response={engine.response} c={c} therapyCopy={therapyCopy} locale={i18n.resolvedLanguage ?? 'es'} query={submitted} weight={weight} />}
+            {engine && engine.query === submitted && engine.weight === weight && (weight === null || engine.language === i18n.resolvedLanguage) && <EngineResult response={engine.response} c={c} therapyCopy={therapyCopy} locale={i18n.resolvedLanguage ?? 'es'} query={submitted} weight={weight} />}
           </section>
           <section aria-labelledby="fast-destinations">
             <h2 id="fast-destinations" className="text-sm font-bold uppercase text-muted">{c.destinations}</h2>

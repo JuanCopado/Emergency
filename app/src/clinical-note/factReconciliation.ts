@@ -1,7 +1,7 @@
 import {observationIdentity,resolveNumericObservation,validNumericChoices,unambiguousQuantity,type NumericChoices} from './numericReconciliation';
 import {ageFromMonths} from '../treatment-plans/convertedAge';
 import {clinicalNumber,compareDecimals,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
-import { ALTERNATIVE_FIGURE, separateMeasurementsInPlace } from '../lib/closedMeasurements';
+import { ALTERNATIVE_FIGURE, separateMeasurementsInPlace, UNREADABLE } from '../lib/closedMeasurements';
 import { isDetachedRemainder, parseDecimal, parseMatchedDecimal } from '../lib/format';
 import { weightChangeAt } from '../lib/weightChange';
 /**
@@ -130,13 +130,13 @@ const TEMPERATURE_MARK = /(?<![\p{L}\d])t\u00aa/gu;
 const closedText = (folded: string, field: ReconField) =>
   (field === 'weight' || field === 'age' ? separateMeasurementsInPlace(folded.replace(TEMPERATURE_MARK, 'hb')) : folded).replace(CLOSED_DATE, (_, date: string, gap: string) => date + ';'.padEnd(gap.length));
 /** The whole figure, sign included, that ends right before the tail. */
-const DETACHED_HEAD = /(?:\d[\d\s.,'\u2019\u2018`\u00b7\u066b\u066c/\u2010-\u2015\u2212-]*|[+\u2212\uff0b\uff0d\u2010-\u2015-][\s.,\u2010-\u2015-]*)$/u;
+const DETACHED_HEAD = /(?:[\d\ufffd][\d\s.,'\u2019\u2018`\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufffd-]*|[+\u2212\uff0b\uff0d\u2010-\u2015-][\s.,\u2010-\u2015-]*)$/u;
 
 type Pattern = { field: ReconField; re: RegExp; context?: RegExp; unit: string | null; value: (match: RegExpMatchArray) => string };
 const PATTERNS: Pattern[] = [
   // «28 kg/m2» and «28 kg m²» are a body-mass index, not a weight.
-  { field: 'weight', re: /(?<![a-z\d])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:kg|kgs|quilos?|kilos?)\b(?!\s*(?:[/.*\u00b7]\s*)?m\s?\^?\s?[-\u2212]?\s?[2\u00b2])/g, unit: 'kg', value: m => num(m[1] ?? '') },
-  { field: 'age', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/g, context: /\b(?:edad|idade|age|paciente|doente|varon|hombre|mujer|homem|mulher|male|female|anos de edad)\b/, unit: 'years', value: m => num(m[1] ?? '') },
+  { field: 'weight', re: /(?<![a-z\d])([+\u2212\uff0b\uff0d-]?(?:\ufffd*\d[\d.,]*(?:e[+-]?\d+)?\ufffd*|\ufffd+|infinity|nan))\s*(?:kg|kgs|quilos?|kilos?)\b(?!\s*(?:[/.*\u00b7]\s*)?m\s?\^?\s?[-\u2212]?\s?[2\u00b2])/g, unit: 'kg', value: m => num(m[1] ?? '') },
+  { field: 'age', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\ufffd*\d[\d.,]*(?:e[+-]?\d+)?\ufffd*|\ufffd+|infinity|nan))\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/g, context: /\b(?:edad|idade|age|paciente|doente|varon|hombre|mujer|homem|mulher|male|female|anos de edad)\b/, unit: 'years', value: m => num(m[1] ?? '') },
   { field: 'bp', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*\/\s*([+\u2212\uff0b\uff0d-]?(?:\d(?:[\d.,]*\d)?(?:e[+-]?\d+)?|infinity|nan))(?:\s*mm\s*hg)?/g, context: /\b(?:pa|ta|tension|presion|pressao|bp|mm\s*hg)\b/, unit: 'mmHg', value: m => `${m[1]}/${m[2]}` },
   { field: 'glucose', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*(mg\s*\/\s*dl|mmol\s*\/\s*l)\b/g, context: /\b(?:glucemia|glicemia|glucosa|glicose|glucose|glu|bmtest|dextro)\b/, unit: null, value: m => `${num(m[1] ?? '')} ${fold(m[2] ?? '').replace(/\s/g, '')}` },
   { field: 'crcl', re: /(?<![a-z\d.,])([+\u2212\uff0b\uff0d-]?(?:\d[\d.,]*(?:e[+-]?\d+)?|infinity|nan))\s*ml\s*\/\s*min\b(?!\s*(?:\/|por)\s*1)/g, context: /\b(?:clcr|crcl|aclaramiento|depuracao|clearance)\b/, unit: 'mL/min', value: m => num(m[1] ?? '') },
@@ -264,7 +264,10 @@ export function observationsOf(written: ReconSource): ReconObservation[] {
         fold(match[2]??'').replace(/\s/g,'').replace('µ','u')==='mg/dl'?'mg/dL':pattern.field==='glucose'?'mmol/L':'µmol/L':'');
       const quantity=!malformedSign&&!outsideWeight&&numeric!==null?unambiguousQuantity(match[1]??'',unit):null;
       const second=pattern.field==='bp'&&parseMatchedDecimal(folded,match,2)!==null?unambiguousQuantity(match[2]??'',unit):null;
-      out.push({ ...base, field: pattern.field, value: outsideWeight ? match[1]??'' : head ? head[0] + pattern.value(match) : pattern.value(match), unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
+      const read = outsideWeight ? match[1]??'' : head ? head[0] + pattern.value(match) : pattern.value(match);
+      // An unreadable figure is kept as it was written, never with the internal mark.
+      const value = read.includes(UNREADABLE) ? (fold(lead) + folded).slice(head ? head.index : upTo, upTo + (match[1]??'').length) : read;
+      out.push({ ...base, field: pattern.field, value, unit: pattern.unit, offset: offset + at, role: corrected ? (old ? 'correction_old' : 'correction_new') : 'stated',
         ...(quantity&&(pattern.field!=='bp'||second)?{quantities:second?[quantity,second]:[quantity]}:{}),
         ...(malformedSign||outsideWeight||numeric===null||pattern.field==='bp'&&(parseMatchedDecimal(folded,match,2)===null||!Number.isInteger(parseDecimal(match[1]??''))||!Number.isInteger(parseDecimal(match[2]??'')))?{numericInvalid:true as const}:{}),
         ...(head?{numericDetached:true as const}:{}),

@@ -1,5 +1,6 @@
 import {canonicalDecimal,AMBIGUOUS_DECIMAL} from './clinicalNumber';
-import { parseDecimal, parseMatchedDecimal, NUMERIC_TOKEN_PATTERN } from './format';
+import { alternativesBefore, isDetachedRemainder, parseDecimal, parseMatchedDecimal, NUMERIC_TOKEN_PATTERN } from './format';
+import { separateMeasurements } from './closedMeasurements';
 // Natural-language reading of the text typed or dictated in FAST for three admitted scores whose inputs can be
 // read without guessing: NEWS2, CURB-65 and the Glasgow Coma Scale. It only extracts what is written, with its unit.
 // It never converts a unit, never fills a value that is absent and never decides a score: the canonical engine
@@ -108,9 +109,12 @@ function pulse(text: string, out: Extraction) {
   put(out, 'pulse_bpm', { value: values.size === 1 ? [...values][0] ?? null : null, conflict: values.size > 1 });
 }
 
-function age(text: string, out: Extraction) {
+function age(input: string, out: Extraction) {
+  // The figure in «CURB-65 72 años» belongs to the name of the score.
+  const text = separateMeasurements(input.replace(/(?<![\p{L}\p{N}])(curb[\s-]?)65(?!\p{N})/gu, '$1;;'));
   const values = new Set<string>();
-  for (const match of live(text, AGE)) { const n = parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:'age',reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
+  // "60 o 65 años" and "entre 60 y 65 años" are not one age: same guard as ageRule in fastFieldRules.ts.
+  for (const match of live(text, AGE)) { const n = isDetachedRemainder(text,match.index??0)||alternativesBefore(text,match.index??0).length?null:parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:'age',reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
   put(out, 'age', { value: values.size === 1 ? [...values][0] ?? null : null, conflict: values.size > 1 });
 }
 
