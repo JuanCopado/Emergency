@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 67,
+  "reachable_by_fast": 68,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -133,10 +133,18 @@
     "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "qsofa",
+     "sofa"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "sofa",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
