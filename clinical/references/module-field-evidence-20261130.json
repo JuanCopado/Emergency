@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 96,
-  "dose_statements": 1716,
-  "cited": 483,
-  "pending_fields": 1233,
+  "dose_statements": 1718,
+  "cited": 484,
+  "pending_fields": 1234,
   "by_support": {
    "all_cited_in_bullet": 6,
    "module_primary_source_only": 90,
@@ -1264,11 +1264,12 @@
    "module_id": "iv-antihypertensive-selection",
    "registry_primary_source": "2024 ESC hypertension guideline plus syndrome-specific ACC/AHA, AHA/ASA and ACOG guidance and current product labels",
    "registry_status": "green",
-   "bullets": 213,
-   "dose_statements": 120,
-   "cited": 69,
+   "bullets": 215,
+   "dose_statements": 122,
+   "cited": 70,
    "pending_evidence_fields": [
     "**Labetalol** is a practical alternative for many neurologic hypertensive emergencies when bradycardia, high-grade AV block, and decompensated systolic failure are absent. Do not use labetalol in patients with asthma, ac",
+    "**Labetalol, other product labels (reference, not selected; owner decision D1, 22 December 2026).** Separate regimens: do not combine their doses, intervals or ceilings. Spain (Trandate injection, AEMPS/CIMA reg. 55318, ",
     "**Clevidipine** is a short-acting arterial alternative when available. Use the ready-to-use 0.5 mg/mL lipid emulsion without dilution: 1 mg/h = 2 mL/h and 2 mg/h = 4 mL/h. The product label permits initial doubling at 90",
     "**Hypertensive pulmonary edema or ACS:** a titratable nitrate is usually more syndrome-concordant than nicardipine. If a pharmacy-approved concentration is 20 mg/100 mL or 40 mg/200 mL = 200 micrograms/mL, 5 micrograms/m",
     "**2I-H016** Esmolol, general hypertensive emergency: 0.5-1 mg/kg IV bolus; 50-300 μg/kg/min IV infusion; II/III-degree AV block, systolic HF, asthma, bradycardia contraindicated. [ESH 2023 T25, p104; ungraded table.]",
@@ -2460,7 +2461,7 @@
    "module_id": "vasoactive-inotrope-infusions",
    "registry_primary_source": "Surviving Sepsis Campaign 2026 (Crit Care Med 2026, doi:10.1097/CCM.0000000000007075); SSC 2021; US product labels (norepinephrine, Vasostrict, epinephrine, dopamine, dobutamine, milrinone, phenylephrine, Giapreza); EU/UK SmPC (noradrenaline, Simdax)",
    "registry_status": "green",
-   "bullets": 95,
+   "bullets": 96,
    "dose_statements": 56,
    "cited": 46,
    "pending_evidence_fields": [
