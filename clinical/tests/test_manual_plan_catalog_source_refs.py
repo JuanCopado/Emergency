@@ -149,6 +149,20 @@ class ManualPlanCatalogSourceRefs(unittest.TestCase):
                         with self.assertRaises(ValueError):
                             export_note_bytes(note, fmt)
 
+    def test_json_notice_does_not_need_a_structured_plan(self):
+        key = 'tension-pneumothorax'
+        due = guide_due(key)
+        extension = {**EXTENSION, 'granted_on': (due - timedelta(days=8)).date().isoformat(),
+                     'until': (due + timedelta(days=19)).date().isoformat()}
+        note = note_with([{'catalog': 'guide', 'id': key}])
+        self.assertIsNone(note.get('therapeutic_plan'))
+        with guide_clock(due, {key: extension}):
+            line, = therapy.export_payload(note)['evidence_extension_notices']
+            self.assertIn(extension['until'], line)
+            self.assertNotIn('evidence_extension_notices', therapy.export_payload(note_with(REFS)))
+        with guide_clock(due - timedelta(seconds=1), {key: extension}):
+            self.assertNotIn('evidence_extension_notices', therapy.export_payload(note))
+
     def test_extension_notice_exists_in_every_active_language(self):
         from canonical_references import EXTENSION_NOTICES, ROOT, _extension_notices
         languages = [item['code'] for item in json.loads(
