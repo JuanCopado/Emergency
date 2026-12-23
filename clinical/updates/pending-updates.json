@@ -2442,6 +2442,39 @@
       "owner_response_literal": "si si  si",
       "owner_response_date": "2026-12-23",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "spontaneous-intracerebral-hemorrhage",
+      "identified_on": "2026-12-23",
+      "status": "focused_guideline_review_prepared_owner_decision_pending",
+      "finding_id": "HIC-AHA-2026-RECONCILIATION-20261223",
+      "current_source": "ESO/EANS 2025; AHA/ASA 2026 registered, pending reconciliation",
+      "new_source": "AHA/ASA 2026 spontaneous intracerebral hemorrhage guideline (doi:10.1161/STR.0000000000000541)",
+      "action": "HIC-02: reversal started within 60 minutes of arrival, cerebellar threshold of 15 mL or more with a warning on external ventricular drainage alone, and postponement of new treatment limitations for at least 48 hours. HIC-CIR-01: supratentorial surgery criteria as a specialist decision. No drug dose changes. See qa/NEURO_REFERENCE_REVIEW_20261223.md.",
+      "human_review_required": true,
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "headache-sah",
+      "identified_on": "2026-12-23",
+      "status": "focused_guideline_review_prepared_owner_decision_pending",
+      "finding_id": "HSA-ESO-2026-RECONCILIATION-20261223",
+      "current_source": "AHA/ASA 2023; ACEP 2019; NICE NG228 (2022); ESO/EANS/ESMINT 2026 registered, pending reconciliation",
+      "new_source": "ESO/EANS/ESMINT 2026 (doi:10.1093/esj/aakag043); AHA/ASA 2023 (doi:10.1161/STR.0000000000000436); NCS 2026 seizure prophylaxis (doi:10.1007/s12028-026-02614-z)",
+      "action": "HSA-01: add hydrocephalus and space-occupying hematoma, both absent from the module. HSA-02: add aneurysm treatment, delayed cerebral ischemia and the NCS 2026 position, with differences between guidelines kept visible. No drug dose changes. See qa/NEURO_REFERENCE_REVIEW_20261223.md.",
+      "human_review_required": true,
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "anticoagulation-reversal",
+      "identified_on": "2026-12-23",
+      "status": "focused_guideline_review_prepared_owner_decision_pending",
+      "finding_id": "REV-01-20261223",
+      "current_source": "AHA/ASA 2022 citation for PCC by INR; idarucizumab label without the fructose-intolerance warning",
+      "new_source": "AHA/ASA 2026 (doi:10.1161/STR.0000000000000541); Praxbind summary of product characteristics section 4.4 (CIMA 1151056001)",
+      "action": "REV-01: update the citation (same PCC figures) and add the sorbitol and hereditary fructose intolerance warning for idarucizumab. No drug dose changes. See qa/NEURO_REFERENCE_REVIEW_20261223.md.",
+      "human_review_required": true,
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }
