@@ -5,7 +5,7 @@ import re
 import time
 import unittest
 
-from therapeutic_flow import recognize, NarrativeNumberError, _CLOSED_MEASUREMENTS, _DETACHED_BEFORE, _LIST_DASH_BEFORE, _ALTERNATIVE_BEFORE, _RATE_START, _RATE_FIGURE, _RATE_FIGURE_UNIT, _RATE_DRUG, _RATE_OF, _RATE_ASKED, _RATE_UNKNOWN, _RATE_HOUR, _ALTERNATIVE_AFTER, _SPLIT_FIGURE, separate_measurements
+from therapeutic_flow import recognize, NarrativeNumberError, _CLOSED_MEASUREMENTS, _DETACHED_BEFORE, _LIST_DASH_BEFORE, _ALTERNATIVE_BEFORE, _RATE_START, _RATE_FIGURE, _RATE_FIGURE_UNIT, _RATE_DRUG, _RATE_OF, _RATE_ASKED, _RATE_UNKNOWN, _RATE_HOUR, _LIST_NUMBER, _RATE_OWN, _RATE_ADJACENT, _ALTERNATIVE_AFTER, _SPLIT_FIGURE, separate_measurements
 from narrative_generated_cases import outcomes
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,7 +41,8 @@ class RoundTwoMeasurements(unittest.TestCase):
         for name, pattern in [('DETACHED_REMAINDER', _DETACHED_BEFORE), ('LIST_DASH_CONTEXT', _LIST_DASH_BEFORE), ('ALTERNATIVE_FIGURE', _ALTERNATIVE_BEFORE),
                               ('SPLIT_FIGURE', _SPLIT_FIGURE), ('RATE_START', _RATE_START), ('RATE_FIGURE', _RATE_FIGURE), ('RATE_FIGURE_UNIT', _RATE_FIGURE_UNIT),
                               ('RATE_DRUG', _RATE_DRUG), ('RATE_OF', _RATE_OF), ('RATE_ASKED', _RATE_ASKED), ('RATE_UNKNOWN', _RATE_UNKNOWN),
-                              ('RATE_HOUR', _RATE_HOUR), ('ALTERNATIVE_AFTER', _ALTERNATIVE_AFTER)]:
+                              ('RATE_HOUR', _RATE_HOUR), ('RATE_OWN', _RATE_OWN), ('LIST_NUMBER', _LIST_NUMBER),
+                              ('RATE_ADJACENT', _RATE_ADJACENT), ('ALTERNATIVE_AFTER', _ALTERNATIVE_AFTER)]:
             self.assertEqual(re.search('export const ' + name + r' = String.raw`(.+)`;', source)[1], pattern.pattern)
             self.assertTrue(pattern.flags & re.ASCII)
         self.assertTrue(all(p.flags & re.ASCII for p in _CLOSED_MEASUREMENTS))
