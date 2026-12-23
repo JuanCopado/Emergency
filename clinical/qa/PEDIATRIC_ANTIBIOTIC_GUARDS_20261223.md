@@ -14,7 +14,7 @@ Respuesta literal del Dr. Juan Copado Ceballos, 23/12/2026, en la sesión de tra
 | PED-ABX-02 | ¿Aceptas que en pielonefritis solo se calcule la banda por peso? | `pyelonephritis-ceftriaxone` y `pyelonephritis-ceftriaxone-3m-11y`: 3 meses a 11 años y hasta 50 kg; a los 9–11 años, 50 kg exactos pide revisión. La banda fija de 1–2 g no se añade | SÍ |
 | PED-ABX-03 | ¿Aceptas el corte de más de 90 días para vancomicina? | `meningitis-vancomycin-pneumococcal-risk`: >90 días | SÍ |
 
-La aceptación se limita a estos bloqueos. No aprueba otras pautas, no autoriza la fusión y no cambia el estado clínico.
+La aceptación se limita a estos bloqueos. No aprueba otras pautas y no cambia el estado clínico. El propietario autorizó aparte, el mismo día, fusionar el PR #338 en `work/c49-ev01-evidencia-0c66629b`.
 
 ## Evidencia
 
@@ -34,13 +34,13 @@ Las guías se cotejaron con la página original el 23/12/2026, después de la re
 
 - Función renal, alergias, diluyente, cobertura de Listeria y monitorización no se evalúan en estas pautas.
 
-## Propuesta pendiente: vancomicina en neutropenia febril
+## Cuarta decisión: vancomicina en neutropenia febril
 
-Va en un PR aparte. No forma parte de las tres decisiones anteriores.
+PR #339, versión examinada `c36df68`. Respuesta literal del Dr. Juan Copado Ceballos, 23/12/2026, en la sesión de trabajo, a esta pregunta: «si». Se limita a este bloqueo: no autoriza fusionar el PR #339 ni cambia el estado clínico.
 
 | ID | Pregunta | Alcance | Respuesta |
 |---|---|---|---|
-| PED-ABX-04 | ¿Aceptas que la vancomicina en neutropenia febril pediátrica solo se calcule con más de 90 días de edad? | `febrile-neutropenia-vancomycin-severe-allergy`: exige fechas de nacimiento y valoración; >90 días. Se mantienen 15 mg/kg cada 6 h y el máximo de 500 mg | Pendiente |
+| PED-ABX-04 | ¿Aceptas que la vancomicina en neutropenia febril pediátrica solo se calcule con más de 90 días de edad? | `febrile-neutropenia-vancomycin-severe-allergy`: exige fechas de nacimiento y valoración; >90 días. Se mantienen 15 mg/kg cada 6 h y el máximo de 500 mg | SÍ |
 
 - **Hecho:** la guía de neutropenia febril del RCH, leída el 23/12/2026, da 15 mg/kg (máximo 500 mg) cada 6 h y no indica límite de edad. No se ha localizado su fecha de actualización en el texto leído.
 - **Inferencia:** el corte de 90 días procede de la guía de vancomicina del RCH (julio de 2024), que no trata la neutropenia febril en particular.
