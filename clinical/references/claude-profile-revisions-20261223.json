@@ -1,7 +1,7 @@
 {
   "schema": "emergency.claude-code-profile-revisions.v1",
   "recorded_on": "2026-12-23",
-  "authority": "Owner request («Si» a «¿Preparo la corrección del tiempo de vancomicina en el perfil de sepsis?») and acceptance of SEP-VAN-01 and SEP-VAN-02, both of 2026-12-23: Claude Code prepares a corrected version in a draft pull request. Acceptance of MDV-01, MDV-02 and MDV-03 («Si», 2026-12-23) covers the meningitis revision. «SÍ a SRM-01 a SRM-05» (2026-12-24) covers meningitis v3.",
+  "authority": "Owner request («Si» a «¿Preparo la corrección del tiempo de vancomicina en el perfil de sepsis?») and acceptance of SEP-VAN-01 and SEP-VAN-02, both of 2026-12-23: Claude Code prepares a corrected version in a draft pull request. Acceptance of MDV-01, MDV-02 and MDV-03 («Si», 2026-12-23) covers the meningitis revision. «SÍ a SRM-01 a SRM-05» (2026-12-24) covers meningitis v3. «SÍ a FOU-01 a FOU-05» (2026-12-24) covers the necrotizing soft tissue infection revision.",
   "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the Gemini file it was derived from (base_file/base_sha256).",
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
@@ -123,6 +123,30 @@
       "owner_request_literal": "Preparar la evidencia de meningitis por SARM",
       "owner_question_literal": "¿Aceptas SRM-01 a SRM-05 para la meningitis comunitaria por SARM del adulto (SÍ o NO a cada una)?",
       "owner_response_literal": "SÍ a SRM-01 a SRM-05"
+    },
+    {
+      "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+      "tier": "P1-lote8",
+      "dir": "profile-candidates-p1-batch8",
+      "file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v4_claude.json",
+      "version": "v4",
+      "sha256": "e6d87923529da86cffe65a985b813ffe29578467971d7dcc06d21f627d86aff5",
+      "bytes": 32562,
+      "base_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v3.json",
+      "base_sha256": "30cdcfa9d04c621e9039a5bdbf73c5c45313a9bd43ef9f8e23de79567d546040",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "FOU-01: linezolid contraindicado con serotoninérgicos, incluidos ISRS, IRSN y todos los opioides, salvo necesidad absoluta y con vigilancia («SÍ a FOU-01 a FOU-05», 24/12/2026)",
+        "FOU-02: si recibe o va a recibir opioides, vancomicina + clindamicina y, en ese caso, meropenem mejor que piperacilina/tazobactam por el riesgo renal; dosis sin cambios («SÍ a FOU-01 a FOU-05», 24/12/2026)",
+        "FOU-03: linezolid con opioide solo si vancomicina o clindamicina no pueden usarse, decidido con UCI o Infecciosas; evitar tramadol, petidina y metadona; vigilar hipertermia, hiperreflexia, descoordinación y deterioro cognitivo y, si aparecen, valorar suspender uno o ambos («SÍ a FOU-01 a FOU-05», 24/12/2026)",
+        "FOU-04: ficha española de linezolid, CIMA 80679 (Normon) en lugar de CIMA 80027, revocada el 25/01/2023; 600 mg cada 12 h sin cambios («SÍ a FOU-01 a FOU-05», 24/12/2026)",
+        "FOU-05: con noradrenalina u otro vasopresor o dopaminérgico, linezolid solo con control estrecho de la tensión arterial («SÍ a FOU-01 a FOU-05», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "FOU-01_TO_FOU-05_ACCEPTED_2026-12-24",
+      "record": "clinical/qa/FOURNIER_LINEZOLID_OPIOIDS_20261224.md",
+      "owner_request_literal": "Preparar la evidencia",
+      "owner_question_literal": "¿Aceptas FOU-01 a FOU-05 (SÍ o NO a cada una)?",
+      "owner_response_literal": "SÍ a FOU-01 a FOU-05"
     }
   ]
 }
