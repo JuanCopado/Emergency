@@ -12,4 +12,6 @@ Decisión del propietario, 24/12/2026, 17:18 (Bogotá): añadir al canon y a la 
 
 No cambian dosis, preparación, cálculos ni los plazos de vigilancia. En la app es una precaución más, en 14 idiomas, como borrador sin revisión médica.
 
-Auditoría independiente: pendiente. Fusión: no autorizada.
+Auditoría independiente, Gemini Hydrogen High, 24/12/2026, 17:28 (Bogotá), sobre `00b392d9`: **FAVORABLE CON SALVEDADES**, solo menores por este cambio; 13 traducciones fieles y 6 de 6 errores de control detectados. Después solo se integra la rama de trabajo y se actualiza este registro.
+
+Fusión: no autorizada.
