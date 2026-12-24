@@ -11,4 +11,6 @@ Decisión del propietario, 24/12/2026, 16:47 (Bogotá): añadir al canon y a la 
 
 No cambian dosis, intervalo, preparación ni cálculos: 0,05 µg/kg/min ya era el límite inferior del intervalo. En la app es una precaución más, en 14 idiomas, como borrador sin revisión médica. No se añade la subida a 0,2 µg/kg/min del mismo apartado, porque no se pidió.
 
-Auditoría independiente: pendiente. Fusión: no autorizada.
+Auditoría independiente, Gemini Hydrogen High, 24/12/2026, 17:02 (Bogotá), sobre `2c09e369`: **FAVORABLE CON SALVEDADES**, solo menores por este cambio; 13 traducciones fieles y 5 de 5 errores de control detectados. Después solo se integra la PR #371 y se actualiza este registro.
+
+Autorización del propietario, 24/12/2026, 17:07: fusionar en la rama de trabajo después de la #371, con la CI en verde.

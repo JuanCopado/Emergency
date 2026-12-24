@@ -28,4 +28,10 @@ Texto actual (decisión del propietario, 24/12/2026, 16:47): la ficha no respald
 
 Auditoría de ese texto en `e843b835`: favorable con salvedades, una mayor causada por el cambio (la vía `cardiogenic-shock` y el ejemplo de 70 kg no decían a qué uso corresponden). Se corrige: la línea dice que cualquier uso en esa vía queda fuera de la ficha, da la indicación junto a la pauta y rotula el ejemplo como aritmética de la ficha.
 
-Autorización del propietario: fusionar en la rama de trabajo si el texto final tiene auditoría independiente favorable, aunque sea con salvedades menores, y la CI acaba en verde. Auditoría del texto final: pendiente.
+Auditoría en `420a9bb9`: favorable con salvedades, una mayor: faltaban la regla de menor dosis y duración y el efecto hipotensor.
+
+Texto añadido (decisión del propietario, 24/12/2026, 17:07): ACC 2025 (p. 11) aconseja usar los vasoactivos a la menor dosis que mantenga la perfusión y durante el menor tiempo posible; su tabla 2 recoge descenso de la resistencia vascular y de la presión arterial con levosimendán; la ficha lo contraindica con hipotensión grave (4.3).
+
+Auditoría del texto final, Gemini Hydrogen High, 24/12/2026, 17:11 (Bogotá), sobre `b52141b0`: **FAVORABLE CON SALVEDADES**, ninguna bloqueante ni mayor causada por el cambio. Menores: resumir todos los límites de 2I-V044 y la falta de evidencia de superioridad. Previa y sin tocar, clasificada como mayor: la línea no dice que los efectos hemodinámicos duran de 7 a 10 días (4.4); 2I-V054 sí recoge la semivida del metabolito. Después de la auditoría solo cambia este registro.
+
+Autorización del propietario, 24/12/2026, 17:07: fusionar en la rama de trabajo con esta auditoría y la CI en verde.
