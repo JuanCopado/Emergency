@@ -70,6 +70,12 @@ def assessment_date_problem(assessed, today=None):
     return None
 
 
+def _require_current_assessment_date(assessed, today):
+    problem = assessment_date_problem(assessed, today)
+    if problem:
+        _stop(*problem)
+
+
 def _add_calendar_months(value, months):
     month_index = value.year * 12 + value.month - 1 + months
     year, month_zero = divmod(month_index, 12)
@@ -117,9 +123,7 @@ def validate_context(item, weight_kg, context, *, today=None):
     assessed = _iso_date(context, "assessment_date")
     if assessed < birth:
         _stop("INVALID_AGE_CONTEXT", "Assessment cannot precede birth.")
-    problem = assessment_date_problem(assessed, today)
-    if problem:
-        _stop(*problem)
+    _require_current_assessment_date(assessed, today)
     age_days = (assessed - birth).days
     if age_days < 28 or assessed >= _add_calendar_months(birth, 16 * 12):
         _stop("OUTSIDE_VERIFIED_AGE_SCOPE", "This regimen requires age at least 28 days and below 16 years.")
