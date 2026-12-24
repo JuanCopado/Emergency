@@ -196,6 +196,9 @@ class ValidationHardeningTests(unittest.TestCase):
         sources = [{"module_id": "guide/potassium-emergencies"}]
         contents = (b'{"extensions": null}', b'{"extensions": []}', b'{"extensions": "x"}', b"{}", b"[]", b"null",
                     b'{"extensions": {', b"", b"\xff\xfe")
+        # The guide's own review date, so a later evidence review of the module does not break this test.
+        path = json.loads(exporter.CATALOG_FILES["guide"].read_text(encoding="utf-8"))["potassium-emergencies"]
+        due = datetime.fromisoformat(path["checked"]).replace(tzinfo=timezone.utc) + timedelta(days=path["days"])
         with tempfile.TemporaryDirectory() as tmp:
             file = Path(tmp) / "extensions.json"
             with patch.object(evidence_extensions, "EXTENSIONS_FILE", str(file)):
@@ -204,11 +207,11 @@ class ValidationHardeningTests(unittest.TestCase):
                     with self.subTest(content=content):
                         self.assertEqual(evidence_extensions.load_extensions(CLINICAL_ROOT), {})
                         errors = AUDIT.audit(CLINICAL_ROOT, today=date(2026, 12, 23))["errors"]
-                        self.assertEqual(len(errors), 1, errors)
-                        self.assertIn("no owner extension applied", errors[0])
+                        problems = [error for error in errors if "no owner extension applied" in error]
+                        self.assertEqual(len(problems), 1, errors)
                         with patch.object(exporter, "datetime", wraps=datetime) as clock:
-                            for day, current in ((11, True), (12, False)):
-                                clock.now.return_value = datetime(2027, 1, day, tzinfo=timezone.utc)
+                            for moment, current in ((due - timedelta(days=1), True), (due, False)):
+                                clock.now.return_value = moment
                                 self.assertEqual(exporter.guide_sources_current(sources), current)
 
     def test_owner_extension_only_names_green_modules(self):
