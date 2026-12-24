@@ -466,6 +466,23 @@
     "solo formato de cifras, OP-06, #209/8018631813"
    ],
    "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+   "dir": "profile-candidates-p1-batch8",
+   "file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v6_claude.json",
+   "version": "v6",
+   "previous_declared_version": "v5",
+   "sha256": "8ef5d0b541904dba6e3e46f75333bb2101e03895501eb74434f15c569e0072a2",
+   "bytes": 42912,
+   "base_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v5_claude.json",
+   "base_sha256": "36488aec65e0759a4e2c64a34a18ff917eb5674d089c55b8310f8aa69af97f60",
+   "figures_rewritten": 2,
+   "recorded_on": "2026-12-24",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
   }
  ]
 }
