@@ -191,6 +191,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
                   </span>
                   {d.loading.optional && <span className="ms-2 text-xs font-semibold text-muted">({t('bolus.optional')})</span>}
                   <p className="mt-0.5 text-muted"><ClinicalText text={d.loading.text} /></p>
+                  {d.loading.volumeNote && <p className="mt-1 rounded-lg bg-warn-bg p-2 font-semibold text-warn" role="note" data-testid="loading-volume-note"><ClinicalText text={d.loading.volumeNote} /></p>}
                 </Row>
               )}
               {d.weaning && <Row label={t('dosing.weaning')}><ClinicalText text={d.weaning} /></Row>}
