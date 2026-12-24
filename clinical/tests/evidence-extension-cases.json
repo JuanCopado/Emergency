@@ -62,14 +62,15 @@
     {"name": "a non-Latin letter", "patch": {"granted_by": "医"}, "until": "2027-01-31"}
   ],
   "expiry": {
-    "purpose": "Same day in the app, the export guard and the audit: a review is overdue from the start of day checked + days; an extension covers its until day. 'extension' applies base.extension.",
+    "purpose": "Same day in the app, the export guard and the audit: a review is overdue from the start of day checked + days; an extension covers its until day. Days are counted from the guide's own due date (its review date plus its window), so a later evidence review of the module does not break these cases. 'extension' applies base.extension with the dates given by extension_days.",
     "guide": "potassium-emergencies",
+    "extension_days": {"granted_on": -8, "until": 19},
     "moments": [
-      {"today": "2027-01-11", "current": true},
-      {"today": "2027-01-12", "current": false},
-      {"today": "2027-01-12", "extension": true, "current": true},
-      {"today": "2027-01-31", "extension": true, "current": true},
-      {"today": "2027-02-01", "extension": true, "current": false}
+      {"offset": -1, "current": true},
+      {"offset": 0, "current": false},
+      {"offset": 0, "extension": true, "current": true},
+      {"offset": 19, "extension": true, "current": true},
+      {"offset": 20, "extension": true, "current": false}
     ]
   }
 }

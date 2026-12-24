@@ -599,6 +599,25 @@ class ModularCoreTests(unittest.TestCase):
                           'Do not use anion gap or urine ketones alone'):
             self.assertIn(invariant, module)
 
+    def test_january_batch_5_calcium_salt_potassium_binder_and_basal_interval(self):
+        # Owner decisions CA-01, POT-01, POT-02 and CAD-01 (2026-12-24).
+        potassium = ' '.join(load(ROOT, 'potassium-emergencies').split())
+        for invariant in ('give calcium chloride 10% 10 mL IV over 5 minutes',
+                          'the UKKA dose is 6.8 mmol, not only a volume',
+                          '9.13 mEq = 4.565 mmol per 10 mL',
+                          'this line changes no dose and does not authorize a larger volume',
+                          'use sodium zirconium cyclosilicate in the emergency management of severe hyperkalemia (K at least 6.5 mmol/L; UKKA 16.6.1a, 1B)',
+                          'Binders do not replace immediate cardioprotection',
+                          'doi.org/10.1001/jamainternmed.2026.6614',
+                          "It does not change this module's 25 g regimen"):
+            self.assertIn(invariant, potassium)
+        self.assertNotRegex(potassium, r'14\.9 mL|15 mL')
+        dka = ' '.join(load(ROOT, 'diabetic-ketoacidosis-hhs').split())
+        self.assertIn('administer the subcutaneous basal insulin 2 hours before stopping IV insulin (ADA 2027 section 16, S393; the 2026 edition printed 2--4 hours)', dka)
+        self.assertNotIn('2--4 hours before stopping IV insulin (ADA 2026 section 16)', dka)
+        self.assertIn('ADA 2026 §16 DKA/HHS, S349/PDF 355 (NG): administer subcutaneous basal insulin 2--4 hours before stopping IV insulin', dka)
+        self.assertIn('**Adopted source (owner decision CAD-01, 24 December 2026):**', dka)
+
     def test_acid_base_calculator_detects_mixed_dka_physiology(self):
         result = acid_base_hyperglycemia({
             'ph': 7.10, 'pco2_mm_hg': 32, 'hco3_mmol_l': 10,
