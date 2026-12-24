@@ -3,9 +3,10 @@
 **CLINICALLY_PENDING · runtime_allowed=false.** Decisión del propietario OP-06 (#209, comentario 8018631813): los millares no llevan punto ni coma y el original usa punto decimal. **Solo formato: ningún valor ni palabra cambia.** Base del inventario: `5902f40` (tronco integrado).
 
 ## Qué se ha cambiado
-- **Perfiles:** 27 perfiles vigentes (de 51) tienen versión nueva `*_claude` con 124 cifras reescritas. Las versiones anteriores quedan byte a byte. Registro: `clinical/references/claude-profile-revisions-20261223-cifras.json`. Cada versión nueva cambia además `profile_version` y añade `claude_code_format_revision`.
+- **Perfiles:** 28 perfiles vigentes (de 51) tienen versión nueva `*_claude` con 126 cifras reescritas. Las versiones anteriores quedan byte a byte. Registro: `clinical/references/claude-profile-revisions-20261223-cifras.json`. Cada versión nueva cambia además `profile_version` y añade `claude_code_format_revision`.
 - **Meningitis:** el tronco (`5902f40`, PR #357) trajo antes una `v3_claude` con contenido clínico nuevo (SARM); queda byte a byte y el formato es la `v4_claude`, derivada de ella.
-- **Sepsis y pancreatitis (integración del tronco `64b00624`, 24/12/2026):** el tronco trajo una `v7_claude` de sepsis (PR #366) y una `v10_claude` de pancreatitis (PR #364) con contenido clínico nuevo, derivadas de versiones con separador. Quedan byte a byte y el formato pasa a ser la `v8_claude` y la `v11_claude`, derivadas de ellas: las mismas 6 y 3 cifras. El total no cambia.
+- **Sepsis y pancreatitis (integración del tronco `64b00624`, 24/12/2026):** el tronco trajo una `v7_claude` de sepsis (PR #366) y una `v10_claude` de pancreatitis (PR #364) con contenido clínico nuevo, derivadas de versiones con separador. Quedan byte a byte y el formato pasa a ser la `v8_claude` y la `v11_claude`, derivadas de ellas: las mismas 6 y 3 cifras.
+- **Fournier (integración del tronco `17d3cbf3`, 24/12/2026):** el tronco trajo una `v5_claude` del perfil de fascitis necrosante y Fournier (PR #370) con dos cifras con separador (`3.000 mg` y `1.000 mg`). Queda byte a byte y se añade su revisión de formato, la `v6_claude`. El total pasa de 27 perfiles y 124 cifras a 28 y 126.
 - **Punteros:** preparaciones de adjudicación (P1 por lotes y v6), `CANDIDATE_FILES_V6`, matriz de alta `v5_claude` (la v4 queda intacta; solo mueve tres punteros).
 - **App:** `adultPlanSources.json`, 9 cifras; en TEP/TVP, sepsis e ictus cambian también `profileVersion` y `source` (ruta, huella y commit).
 
@@ -38,6 +39,7 @@
 | `tx-stemi-acute-phase-adult` (v5 → v6) | 17 |
 | `tx-atrial-fibrillation-rvr-adult` (v3 → v4) | 1 |
 | `tx-pulmonary-embolism-dvt-adult` (v4 → v5) | 8 |
+| `tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult` (v5 → v6) | 2 |
 
 Las cifras se escriben juntas (`3.000 mg` → `3000 mg`, `1,000 / 5,000 USP units/mL` → `1000 / 5000 USP units/mL`). Incluye tres cantidades en texto inglés o literal de fuente (tiroides, heparina de EE. UU., nombres de producto `25.000 U.I./5 mL`) y los recuentos sin unidad `ANC > 4.000` y `plaquetas < 100.000`.
 
@@ -662,3 +664,10 @@ Cifras de las dos versiones clínicas que trajo el tronco; no entran en los recu
 | `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v10_claude.json` | 111 | 3.000 | `dad, por peso real, máximo 3.000 mg; B-II) y texto de admini` | MILLAR SEGURO | reescrito en `v11` |
 | `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v10_claude.json` | 111 | 1.000 | `o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos rea` | MILLAR SEGURO | reescrito en `v11` |
 | `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v10_claude.json` | 908 | 3.000 | `icos por peso real, máximo 3.000 mg (B-II), en infección gra` | MILLAR SEGURO | reescrito en `v11` |
+
+## Integración del tronco `17d3cbf3` · 24/12/2026
+
+| Archivo | Línea | Cifra | Contexto (60 caracteres) | Clase | Estado |
+|---|---:|---|---|---|---|
+| `profile-candidates-p1-batch8/sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v5_claude.json` | 98 | 3.000 | `dad, por peso real, máximo 3.000 mg; B-II) y texto de admini` | MILLAR SEGURO | reescrito en `v6` |
+| `profile-candidates-p1-batch8/sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v5_claude.json` | 98 | 1.000 | `o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos rea` | MILLAR SEGURO | reescrito en `v6` |
