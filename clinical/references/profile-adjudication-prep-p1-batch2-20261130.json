@@ -11,15 +11,15 @@
   "profiles": [
     {
       "profile_id": "tx-sepsis-septic-shock-adult",
-      "file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v7_claude.json",
-      "sha256": "80863b848ddf641588a4efc6278f0f6ec8a36d75246c6ee97df50d1d3718b307",
-      "bytes": 38844,
-      "profile_version_declared": "v7",
+      "file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v8_claude.json",
+      "sha256": "a1a5d8d4530209029a41376aa38e566426650c4b801590c64f3fc3b3d421b968",
+      "bytes": 47727,
+      "profile_version_declared": "v8",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,
       "intl06_remaining_findings": [],
-      "test_cases_count": 12,
+      "test_cases_count": 18,
       "canonical_calculators_verified": [
         "cockcroft-gault",
         "kdigo-aki",

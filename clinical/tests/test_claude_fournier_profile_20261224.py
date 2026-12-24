@@ -1,4 +1,4 @@
-"""Claude Code revisions v4 and v5 of the necrotizing soft tissue infection profile (2026-12-24): review-only, linezolid with opioids and vancomycin dosing limits; the Gemini v3 file stays byte for byte."""
+"""Claude Code revisions v4 to v6 of the necrotizing soft tissue infection profile (2026-12-24): review-only, linezolid with opioids and vancomycin dosing limits; the Gemini v3 file stays byte for byte."""
 import hashlib
 import json
 import re
@@ -14,10 +14,10 @@ PID = "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"
 ANSWER, ANSWER_V5 = "SÍ a FOU-01 a FOU-05", "SÍ a FOU-06 a FOU-09"
 SEROTONIN = "ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB"
 MANIFEST = json.loads((ROOT / "references/claude-profile-revisions-20261223.json").read_text(encoding="utf-8"))
-V4, REVISION = (r for r in MANIFEST["revisions"] if r["profile_id"] == PID)
+V4, V5, REVISION = (r for r in MANIFEST["revisions"] if r["profile_id"] == PID)
 DIRECTORY = ROOT / "references" / REVISION["dir"]
 ROW = next(r for r in closure.p1_batches_report(batches=(8,))["profiles"] if r["profile_id"] == PID)
-BASE, FOURTH, CURRENT = (json.loads((DIRECTORY / name).read_text(encoding="utf-8")) for name in (REVISION["base_file"], V4["file"], ROW["file"]))
+BASE, FOURTH, FIFTH, CURRENT = (json.loads((DIRECTORY / name).read_text(encoding="utf-8")) for name in (REVISION["base_file"], V4["file"], V5["file"], ROW["file"]))
 RATE = "ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN"
 MAX_RATE_MG_MIN, MAX_MG_ML, HIGH_RISK_CAP_MG, CAP_MG = 10, 5, 3000, 2000
 
@@ -34,14 +34,15 @@ class FournierProfile(unittest.TestCase):
     def test_revision_is_hash_pinned_review_only_and_keeps_its_base(self):
         self.assertIs(MANIFEST["runtime_allowed"], False)
         self.assertEqual((ROW["file"], ROW["structural_problems"], ROW["material_blockers"]), (REVISION["file"], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]))
-        for name, digest in ((REVISION["file"], REVISION["sha256"]), (V4["file"], V4["sha256"]), (REVISION["base_file"], REVISION["base_sha256"])):
+        for name, digest in ((REVISION["file"], REVISION["sha256"]), (V5["file"], V5["sha256"]), (V4["file"], V4["sha256"]), (REVISION["base_file"], REVISION["base_sha256"])):
             self.assertEqual(hashlib.sha256((DIRECTORY / name).read_bytes()).hexdigest(), digest, name)
         note = CURRENT["claude_code_revision"]
         self.assertIn("NOT a Gemini delivery", note["authored_by"])
-        self.assertEqual((V4["superseded_by_file"], REVISION["supersedes_file"], REVISION["supersedes_sha256"]), (REVISION["file"], V4["file"], V4["sha256"]))
+        for older, newer in ((V4, V5), (V5, REVISION)):
+            self.assertEqual((older["superseded_by_file"], newer["supersedes_file"], newer["supersedes_sha256"]), (newer["file"], older["file"], older["sha256"]))
         self.assertEqual((note["owner_response_literal"], V4["owner_response_literal"]), (ANSWER, ANSWER))
-        self.assertEqual((note["owner_response_literal_v5"], REVISION["owner_response_literal"]), (ANSWER_V5, ANSWER_V5))
-        self.assertEqual([d.split(":")[0] for d in note["decisions_applied"]], [f"FOU-0{n}" for n in range(1, 10)])
+        self.assertEqual((note["owner_response_literal_v5"], V5["owner_response_literal"]), (ANSWER_V5, ANSWER_V5))
+        self.assertEqual([d.split(":")[0] for d in note["decisions_applied"]], [f"FOU-0{n}" for n in range(1, 10)] + [f"SRG-0{n}" for n in range(1, 6)])
         self.assertIs(note["runtime_allowed"], False)
         for flag in ("runtime_allowed", "runtime_allowed_in_pr152", "automatic_discharge_allowed", "iv_to_home_promotion_allowed"):
             self.assertIs(CURRENT[flag], False, flag)
@@ -110,7 +111,7 @@ class FournierProfile(unittest.TestCase):
     def test_v5_vancomycin_limits_match_the_arithmetic(self):
         gram_positive = _strata(CURRENT)[1]["medications"][1]["regimen"]
         self.assertNotIn("carga `25–30 mg/kg` `<= 10 mg/min`)", gram_positive)
-        self.assertIn(f"máximo **`{HIGH_RISK_CAP_MG // 1000} g` con alto riesgo de SARM y `{CAP_MG // 1000} g` en el resto**", gram_positive)
+        self.assertIn(f"máximo **`{HIGH_RISK_CAP_MG // 1000} g` con alto riesgo de SARM y `{CAP_MG // 1000} g` en el resto** (FOU-06; `high_mrsa_risk_criteria`, SRG-01 a SRG-05)", gram_positive)
         for grams in (CAP_MG // 1000, HIGH_RISK_CAP_MG // 1000):
             self.assertIn(f"`{grams * 1000 // MAX_RATE_MG_MIN} min` para `{grams} g`", gram_positive)
             self.assertIn(f"`>= {grams * 1000 // MAX_MG_ML} mL` para `{grams} g`", gram_positive)
@@ -132,7 +133,7 @@ class FournierProfile(unittest.TestCase):
         self.assertIn(f"BLOQUEO `{RATE}`", cases["SJS-NEG-07"]["expected"])
 
     def test_v5_changes_only_vancomycin(self):
-        old, new = json.loads(json.dumps(FOURTH)), json.loads(json.dumps(CURRENT))
+        old, new = json.loads(json.dumps(FOURTH)), json.loads(json.dumps(FIFTH))
         before, after = (_strata(p)[1]["medications"][1]["regimen"] for p in (old, new))
         head, tail = before.split("(`CIMA 85651`, carga `25–30 mg/kg` `<= 10 mg/min`) **+ Clindamicina")
         self.assertTrue(after.startswith(head) and after.endswith("**+ Clindamicina" + tail))
@@ -159,8 +160,8 @@ class FournierProfile(unittest.TestCase):
             self.assertIn(shared, sepsis)
 
     def test_v5_record_states_the_question_the_answer_and_the_open_points(self):
-        record = (ROOT.parent / REVISION["record"]).read_text(encoding="utf-8")
-        for needle in (REVISION["owner_request_literal"], REVISION["owner_question_literal"], ANSWER_V5, "**Sin definir:**", "**No verificado:**"):
+        record = (ROOT.parent / V5["record"]).read_text(encoding="utf-8")
+        for needle in (V5["owner_request_literal"], V5["owner_question_literal"], ANSWER_V5, "**Sin definir:**", "**No verificado:**"):
             self.assertIn(needle, record)
 
 

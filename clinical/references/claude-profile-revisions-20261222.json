@@ -1,7 +1,7 @@
 {
   "schema": "emergency.claude-code-profile-revisions.v1",
   "recorded_on": "2026-12-22",
-  "authority": "Owner request of 2026-12-22 («Corregir el perfil v3»): Claude Code prepares a corrected version in a draft pull request.",
+  "authority": "Owner request of 2026-12-22 («Corregir el perfil v3»): Claude Code prepares a corrected version in a draft pull request. «SÍ a SRG-01 a SRG-05» (2026-12-24) covers pancreatitis v11.",
   "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the Gemini file it was derived from (base_file/base_sha256).",
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
@@ -153,7 +153,34 @@
       "owner_clinical_acceptance": "LZD-01_ACCEPTED_2026-12-24; NSV-01_AND_NSV-02_ACCEPTED_2026-12-23; NEC-01_TO_NEC-14_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
       "record": "clinical/qa/PANCREATITIS_LINEZOLID_SEROTONIN_20261224.md",
       "owner_question_literal": "¿añado al perfil de pancreatitis la contraindicación de linezolid con serotoninérgicos y opioides?",
-      "owner_response_literal": "Si"
+      "owner_response_literal": "Si",
+      "superseded_by_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v11_claude.json"
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "tier": "P1-lote5",
+      "dir": "profile-candidates-p1-batch5",
+      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v11_claude.json",
+      "version": "v11",
+      "sha256": "6c3034440bf7be6f7ecead8113dd5155aec7bf6f38bcd8531bb49336e822d009",
+      "bytes": 100806,
+      "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
+      "base_sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
+      "supersedes_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v10_claude.json",
+      "supersedes_sha256": "e883aa2bcd6dbcd1cca014232f077e60a548fc9da70cd591d33890816457160f",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "SRG-01: basta uno de estos dos: (a) SARM aislado, como infección o colonización, en los últimos 12 meses; (b) hospitalización y antibiótico IV en los últimos 90 días («SÍ a SRG-01 a SRG-05», 24/12/2026)",
+        "SRG-02: también hay alto riesgo con dos o más de estos factores: residencia de larga estancia, hemodiálisis, catéter u otro dispositivo invasivo de larga duración, herida crónica o infección cutánea de repetición, uso de drogas inyectadas, contacto domiciliario con SARM, SARM hace más de 12 meses («SÍ a SRG-01 a SRG-05», 24/12/2026)",
+        "SRG-03: una prevalencia local de SARM > 20 % en S. aureus invasivos no basta sola, pero reduce a uno los factores exigidos en SRG-02 («SÍ a SRG-01 a SRG-05», 24/12/2026)",
+        "SRG-04: un cribado nasal negativo no retira la cobertura inicial de SARM si hay alto riesgo; con cultivos negativos, apoya suspenderla a las 48–72 h; en infección necrosante no se usa para suspenderla («SÍ a SRG-01 a SRG-05», 24/12/2026)",
+        "SRG-05: si faltan los antecedentes, registrar «no determinado», nunca «bajo riesgo»; consultar cultivos previos y decide el médico, sin retrasar el resto del antibiótico («SÍ a SRG-01 a SRG-05», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "SRG-01_TO_SRG-05_ACCEPTED_2026-12-24; LZD-01_ACCEPTED_2026-12-24; NSV-01_AND_NSV-02_ACCEPTED_2026-12-23; NEC-01_TO_NEC-14_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+      "record": "clinical/qa/MRSA_HIGH_RISK_CRITERIA_20261224.md",
+      "owner_request_literal": "Preparar la evidencia",
+      "owner_question_literal": "¿Aceptas SRG-01 a SRG-05?",
+      "owner_response_literal": "SÍ a SRG-01 a SRG-05"
     }
   ]
 }
