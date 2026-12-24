@@ -36,6 +36,15 @@ describe('levosimendan: the app says what the accepted canon says', () => {
     expect(canon).toContain('SmPC infusion arithmetic, not a `cardiogenic-shock` regimen, 70 kg at 0.1 micrograms/kg/min: 0.1 x 70 x 60 = 420 micrograms/h; 420 / 25 = 16.8 mL/h');
     expect(drug.cautions.join(' ')).not.toContain('2I-V044');
   });
+  it('gives the section 4.2 response rule in canon and app', () => {
+    const cautions = drug.cautions.join(' ');
+    for (const text of ['minutes of a dose adjustment, and as clinically indicated', 'lower the infusion rate to 0.05 micrograms/kg/min or stop the infusion']) {
+      expect(canon).toContain(text);
+      expect(cautions).toContain(text);
+    }
+    expect(canon).toContain('assess the response with the loading dose or within 30--60 minutes');
+    expect(cautions).toContain('assess the response with the loading dose or within 30-60 minutes');
+  });
   it('keeps the dose', () => {
     expect(drug.dosing.loading).toMatchObject({ doseMin: 6, doseMax: 12, durationMin: 10, optional: true });
     expect(drug.dosing.range).toMatchObject({ min: 0.05, max: 0.2 });
