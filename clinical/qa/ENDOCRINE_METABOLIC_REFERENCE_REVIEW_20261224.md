@@ -119,10 +119,12 @@ El mínimo de 1 U/h, el fosfato y la figura 16.1 de 2027 no se tocan.
 | Módulo | Fuente | Comprobado el 24/12/2026 |
 |---|---|---|
 | `adrenal-crisis` | Society for Endocrinology; NICE NG243 | [NG243](https://www.nice.org.uk/guidance/ng243), de 28/08/2024, sin cambios. Sin edición nueva de la Society en la búsqueda; **no verificado** en su web, que exige una comprobación antirrobots. Un registro noruego de 24 años, [10.1111/joim.70153](https://doi.org/10.1111/joim.70153), no cambia el tratamiento |
-| `thyroid-storm` | Consenso ETA/BTA/SfE/WEDS 2026, [10.1530/ETJ-26-0043](https://doi.org/10.1530/ETJ-26-0043) | Sigue vigente; no se encontró corrección |
+| `thyroid-storm` | Consenso ETA/BTA/SfE/WEDS 2026, [10.1530/ETJ-26-0043](https://doi.org/10.1530/ETJ-26-0043) | Sigue vigente; no se encontró corrección. La ATA 2016, fuente de comparación, sí tiene una; véase abajo |
 | `myxedema-coma` | Consenso ETA/BTA/SfE/WEDS 2026, [10.1530/ETJ-26-0044](https://doi.org/10.1530/ETJ-26-0044) | Sigue vigente; no se encontró corrección |
 | `calcium-magnesium-emergencies` | Society for Endocrinology 2016 y adenda de 2019; ERC 2025; fichas CIMA | Fichas de calcio releídas: coinciden. Sin guía de urgencia posterior en la búsqueda |
 | `rhabdomyolysis` | AAST 2022, [10.1136/tsaco-2021-000836](https://doi.org/10.1136/tsaco-2021-000836); taller ENMC 2025, [10.1016/j.nmd.2025.105344](https://doi.org/10.1016/j.nmd.2025.105344) | Sin guía posterior. Una encuesta de 2026, [10.1177/22143602261493649](https://doi.org/10.1177/22143602261493649), confirma que no hay consenso internacional |
+
+**Corrección que esta revisión no detectó.** La tabla 6 de la ATA 2016, escala de Burch-Wartofsky, tiene una corrección publicada en 2025, [10.1089/thy.2016.0229.correx2](https://doi.org/10.1089/thy.2016.0229.correx2). La aplicó otra entrega, el PR 346, con la decisión `VAL-03` del propietario del 23/12/2026 ([registro](CORRECCIONES_ACC_ATA_20261223.md)). Al integrar el tronco, `thyroid-storm` recibe esa tabla en la línea 2S-TS14; este lote no cambia su texto. Las dosis de tratamiento no varían.
 
 ## Detectado y no tocado
 
@@ -155,6 +157,8 @@ Después de aplicarlos cambian dos secciones; las otras cinco son idénticas:
 |---|---|
 | `potassium-emergencies` | `40ea04119c5fc19140e3791b978171d24f828bdbec76a557e6bf96ca269599be` |
 | `diabetic-ketoacidosis-hhs` | `a9ee5e65ad0957d1fefdfb910c1786148d93f70fa2ef7bb1ce70da5962d511cf` |
+
+Al integrar después el PR 346, `thyroid-storm` pasa a `829409385b0e904e4502f3b75974d83ce0e32b95e4e19aece5367366190f3d78`, solo por la línea 2S-TS14.
 
 ## Límites
 
