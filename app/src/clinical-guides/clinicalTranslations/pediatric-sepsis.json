@@ -3,6 +3,13 @@
  "sourcePath": "clinical/modules/special-populations.md",
  "sourceLanguage": "en",
  "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "retired": [
+  {
+   "source": "40c54cd4",
+   "date": "2026-12-23",
+   "reason": "DGS 014/2018 comparison moved to clinical/references/portugal-context.md; owner decision #209/8013672314"
+  }
+ ],
  "locales": {
   "es": {
    "review": "machine_draft_unreviewed",

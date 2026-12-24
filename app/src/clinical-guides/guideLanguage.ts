@@ -16,7 +16,8 @@ import { sourceTargets } from './inlineSourceParts';
 export type Coverage = 'complete' | 'pending' | 'partial' | 'blocked';
 export type TranslationReview = 'machine_draft_unreviewed' | 'clinically_reviewed';
 type TranslationLocale = { review: TranslationReview; translatedBy: string; date: string; reviewedBy: string | null; blocks: { source: string; text: string }[] };
-export type TranslationFile = { guideId: string; sourcePath: string; sourceLanguage: string; locales: Record<string, TranslationLocale> };
+/** `retired`: translations withdrawn by hand because their source block left the canon; each one keeps its hash, date and reason. */
+export type TranslationFile = { guideId: string; sourcePath: string; sourceLanguage: string; retired?: { source: string; date: string; reason: string }[]; locales: Record<string, TranslationLocale> };
 export type GuideLanguageState = {
   coverage: Coverage;
   reason: 'source_language' | 'reviewed' | 'draft' | 'draft_partial' | 'no_translation' | 'source_changed' | 'protected_tokens_mismatch';
