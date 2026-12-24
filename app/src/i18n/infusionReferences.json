@@ -39,7 +39,7 @@
     "Ajustar según respuesta en incrementos de 5–10 microgramos/kg/min.",
     "Ajustar conforme a resposta em incrementos de 5–10 microgramas/kg/min."
   ],
-  "Premixed 400 mg/250 mL = 1,600 micrograms/mL (labelled premix; 250 mL is the common standard).": [
+  "Premixed 400 mg/250 mL = 1600 micrograms/mL (labelled premix; 250 mL is the common standard).": [
     "Premezcla de 400 mg/250 ml = 1600 microgramos/ml. El volumen estándar habitual es de 250 ml.",
     "Pré-mistura de 400 mg/250 ml = 1600 microgramas/ml. O volume padrão habitual é de 250 ml."
   ],
@@ -47,11 +47,11 @@
     "La ficha no fija el intervalo de ajuste. Usar incrementos pequeños, por ejemplo de 2,5 microgramos/kg/min, y reevaluar la perfusión y el gasto cardiaco según el protocolo local.",
     "O RCM não fixa o intervalo de ajuste. Usar pequenos incrementos, por exemplo de 2,5 microgramas/kg/min, e reavaliar a perfusão e o débito cardíaco segundo o protocolo local."
   ],
-  "250 mg to a final volume of 100 mL = 2,500 micrograms/mL.": [
+  "250 mg to a final volume of 100 mL = 2500 micrograms/mL.": [
     "250 mg hasta un volumen final de 100 ml = 2500 microgramos/ml.",
     "250 mg até ao volume final de 100 ml = 2500 microgramas/ml."
   ],
-  "Or 250 mg/200 mL = 1,250 micrograms/mL.": [
+  "Or 250 mg/200 mL = 1250 micrograms/mL.": [
     "Otra opción, 250 mg/200 ml = 1250 microgramos/ml.",
     "Outra opção, 250 mg/200 ml = 1250 microgramas/ml."
   ],
@@ -103,11 +103,11 @@
     "Cloruro sódico al 0,9 %.",
     "Cloreto de sódio a 0,9 %."
   ],
-  "2.5 mg in 250 mL sodium chloride 0.9% = 10,000 ng/mL.": [
-    "2,5 mg en 250 ml de cloruro sódico al 0,9 % = 10 000 ng/ml.",
-    "2,5 mg em 250 ml de cloreto de sódio a 0,9 % = 10 000 ng/ml."
+  "2.5 mg in 250 mL sodium chloride 0.9% = 10000 ng/mL.": [
+    "2,5 mg en 250 ml de cloruro sódico al 0,9 % = 10000 ng/ml.",
+    "2,5 mg em 250 ml de cloreto de sódio a 0,9 % = 10000 ng/ml."
   ],
-  "Or 2.5 mg/500 mL = 5,000 ng/mL.": [
+  "Or 2.5 mg/500 mL = 5000 ng/mL.": [
     "Otra opción, 2,5 mg/500 ml = 5000 ng/ml.",
     "Outra opção, 2,5 mg/500 ml = 5000 ng/ml."
   ],
@@ -115,7 +115,7 @@
     "Glucosa al 5 % o cloruro sódico al 0,9 % según ficha.",
     "Glucose a 5 % ou cloreto de sódio a 0,9 % segundo o RCM."
   ],
-  "1,000 micrograms (20 mL of 50 micrograms/mL) to a final volume of 100 mL = 10 micrograms/mL.": [
+  "1000 micrograms (20 mL of 50 micrograms/mL) to a final volume of 100 mL = 10 micrograms/mL.": [
     "1000 microgramos (20 ml de 50 microgramos/ml) hasta un volumen final de 100 ml = 10 microgramos/ml.",
     "1000 microgramas (20 ml de 50 microgramas/ml) até ao volume final de 100 ml = 10 microgramas/ml."
   ],
@@ -143,7 +143,7 @@
     "Sin diluir.",
     "Sem diluição."
   ],
-  "Undiluted 10 mg/mL (1%; 1,000 mg in a 100 mL vial).": [
+  "Undiluted 10 mg/mL (1%; 1000 mg in a 100 mL vial).": [
     "Sin diluir, 10 mg/ml (1 %, 1000 mg en un vial de 100 ml).",
     "Sem diluição, 10 mg/ml (1 %, 1000 mg num frasco de 100 ml)."
   ],
@@ -663,17 +663,17 @@
     "0,05 × 70 × 60 = 210 µg/h; 210 / 40 = 5,25 mL/h; cada incremento de 0,05 µg/kg/min = 5,25 mL/h",
     "0,05 × 70 × 60 = 210 µg/h; 210 / 40 = 5,25 mL/h; cada incremento de 0,05 µg/kg/min = 5,25 mL/h"
   ],
-  "5 x 70 x 60 = 21,000 micrograms/h; 21,000 / 1,600 = 13.1 mL/h": [
-    "5 × 70 × 60 = 21 000 µg/h; 21 000 / 1 600 = 13,1 mL/h",
-    "5 × 70 × 60 = 21 000 µg/h; 21 000 / 1 600 = 13,1 mL/h"
+  "5 x 70 x 60 = 21000 micrograms/h; 21000 / 1600 = 13.1 mL/h": [
+    "5 × 70 × 60 = 21000 µg/h; 21000 / 1600 = 13,1 mL/h",
+    "5 × 70 × 60 = 21000 µg/h; 21000 / 1600 = 13,1 mL/h"
   ],
-  "2.5 x 70 x 60 = 10,500 micrograms/h; 10,500 / 2,500 = 4.2 mL/h": [
-    "2,5 × 70 × 60 = 10 500 µg/h; 10 500 / 2 500 = 4,2 mL/h",
-    "2,5 × 70 × 60 = 10 500 µg/h; 10 500 / 2 500 = 4,2 mL/h"
+  "2.5 x 70 x 60 = 10500 micrograms/h; 10500 / 2500 = 4.2 mL/h": [
+    "2,5 × 70 × 60 = 10500 µg/h; 10500 / 2500 = 4,2 mL/h",
+    "2,5 × 70 × 60 = 10500 µg/h; 10500 / 2500 = 4,2 mL/h"
   ],
-  "8.4 mL/h at 1,250 micrograms/mL": [
-    "8,4 mL/h a 1 250 µg/mL",
-    "8,4 mL/h a 1 250 µg/mL"
+  "8.4 mL/h at 1250 micrograms/mL": [
+    "8,4 mL/h a 1250 µg/mL",
+    "8,4 mL/h a 1250 µg/mL"
   ],
   "0.375 x 70 x 60 = 1575 micrograms/h; 1575 / 200 = 7.9 mL/h": [
     "0,375 × 70 × 60 = 1575 µg/h; 1575 / 200 = 7,9 mL/h",
@@ -695,13 +695,13 @@
     "Carga opcional de 6 µg/kg = 420 µg = 16,8 mL en 10 min",
     "Carga opcional de 6 µg/kg = 420 µg = 16,8 mL em 10 min"
   ],
-  "20 micrograms/min x 60 = 1,200 micrograms/h; 1,200 / 20 = 60 mL/h": [
-    "20 µg/min × 60 = 1 200 µg/h; 1 200 / 20 = 60 mL/h",
-    "20 µg/min × 60 = 1 200 µg/h; 1 200 / 20 = 60 mL/h"
+  "20 micrograms/min x 60 = 1200 micrograms/h; 1200 / 20 = 60 mL/h": [
+    "20 µg/min × 60 = 1200 µg/h; 1200 / 20 = 60 mL/h",
+    "20 µg/min × 60 = 1200 µg/h; 1200 / 20 = 60 mL/h"
   ],
-  "20 x 70 x 60 = 84,000 ng/h; 84,000 / 10,000 = 8.4 mL/h": [
-    "20 × 70 × 60 = 84 000 ng/h; 84 000 / 10 000 = 8,4 mL/h",
-    "20 × 70 × 60 = 84 000 ng/h; 84 000 / 10 000 = 8,4 mL/h"
+  "20 x 70 x 60 = 84000 ng/h; 84000 / 10000 = 8.4 mL/h": [
+    "20 × 70 × 60 = 84000 ng/h; 84000 / 10000 = 8,4 mL/h",
+    "20 × 70 × 60 = 84000 ng/h; 84000 / 10000 = 8,4 mL/h"
   ],
   "0.7 x 70 = 49 micrograms/h; 49 / 10 = 4.9 mL/h": [
     "0,7 × 70 = 49 µg/h; 49 / 10 = 4,9 mL/h",
@@ -727,9 +727,9 @@
     "0,5 mg/h = 5 mL/h",
     "0,5 mg/h = 5 mL/h"
   ],
-  "5 x 70 x 60 = 21,000 micrograms/h = 21 mg/h; 21 / 10 = 2.1 mL/h": [
-    "5 × 70 × 60 = 21 000 µg/h = 21 mg/h; 21 / 10 = 2,1 mL/h",
-    "5 × 70 × 60 = 21 000 µg/h = 21 mg/h; 21 / 10 = 2,1 mL/h"
+  "5 x 70 x 60 = 21000 micrograms/h = 21 mg/h; 21 / 10 = 2.1 mL/h": [
+    "5 × 70 × 60 = 21000 µg/h = 21 mg/h; 21 / 10 = 2,1 mL/h",
+    "5 × 70 × 60 = 21000 µg/h = 21 mg/h; 21 / 10 = 2,1 mL/h"
   ],
   "at 25 micrograms/kg/min = 10.5 mL/h": [
     "a 25 µg/kg/min = 10,5 mL/h",
@@ -767,9 +767,9 @@
     "0,2 mg/kg/h = 14 mL/h",
     "0,2 mg/kg/h = 14 mL/h"
   ],
-  "1 x 70 x 60 = 4,200 micrograms/h = 4.2 mg/h = 4.2 mL/h": [
-    "1 × 70 × 60 = 4 200 µg/h = 4,2 mg/h = 4,2 mL/h",
-    "1 × 70 × 60 = 4 200 µg/h = 4,2 mg/h = 4,2 mL/h"
+  "1 x 70 x 60 = 4200 micrograms/h = 4.2 mg/h = 4.2 mL/h": [
+    "1 × 70 × 60 = 4200 µg/h = 4,2 mg/h = 4,2 mL/h",
+    "1 × 70 × 60 = 4200 µg/h = 4,2 mg/h = 4,2 mL/h"
   ],
   "2 micrograms/kg/min = 8.4 mL/h": [
     "2 µg/kg/min = 8,4 mL/h",
