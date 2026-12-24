@@ -2634,6 +2634,19 @@
       "owner_response_literal": "SÍ a FOU-01 a FOU-05",
       "owner_response_date": "2026-12-24",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "soft-tissue-infections",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "FOURNIER-PROFILE-V5-20261224",
+      "current_source": "Profile tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult v4, vancomycin loading dose without a maximum in grams",
+      "new_source": "WSES 2022 pathways, 10.1186/s13017-022-00406-2; SURFAST 2025, 10.1186/s13054-025-05664-5; ASHP/IDSA/PIDS/SIDP 2020, 10.1093/ajhp/zxaa036; NICE NG250; CIMA 85651, sections 4.1 to 4.5",
+      "action": "Review-only profile v5 prepared by Claude Code; v3 and v4 kept byte for byte. Vancomycin loading dose 25-30 mg/kg of actual weight, maximum 3 g with high MRSA risk and 2 g otherwise; no faster than 10 mg/min and no shorter than 60 min, 5 mg/mL at most; a single loading dose; maintenance 15-20 mg/kg every 8-12 h, 2 g per dose at most (FOU-06 to FOU-09). The owner accepted FOU-06 to FOU-09. See qa/FOURNIER_VANCOMYCIN_LOADING_20261224.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a FOU-06 a FOU-09",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }
