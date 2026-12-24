@@ -76,6 +76,9 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
   .section-title { @apply text-xs font-semibold uppercase tracking-wider text-muted; }
   .catalog-title { @apply text-2xl font-extrabold tracking-tight sm:text-3xl; }
   .num { font-variant-numeric: tabular-nums; }
+  /* In Arabic a figure and its unit must keep their order: "4 mg / 100 mL", never "mg / 100 mL 4". */
+  [dir='rtl'] .num:not(.input) { direction: ltr; unicode-bidi: isolate; }
+  :where([dir='rtl'] .num:not(.input)) { text-align: right; }
 }
 
 

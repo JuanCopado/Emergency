@@ -6,6 +6,7 @@ import raw from '../data/drugs.json';
 import references from '../i18n/infusionReferences.json';
 import { defaultPreparation, getDrug } from '../data';
 import { LANGUAGES } from '../i18n';
+import { infusionText, loadInfusionDraft } from '../i18n/infusionTexts';
 import { doseToRate } from '../lib/infusion';
 import { renderAt } from './render';
 
@@ -80,6 +81,16 @@ describe('correcciones de la auditoría', () => {
     }
   });
 
+  it.each(LANGUAGES.map((l) => l.code).filter((c) => c !== 'en'))('%s: los tres textos corregidos tienen traducción utilizable, con la fecha de consulta', async (lang) => {
+    await loadInfusionDraft(lang);
+    const notes = getDrug('epinephrine')!.preparations.map((p) => p.note!);
+    for (const text of [...notes, starts('epinephrine', 'Use immediately after dilution')]) {
+      const draft = infusionText(text, lang);
+      if (draft.state !== 'draft') throw new Error(`${lang}: ${draft.state}: ${text}`);
+      if (notes.includes(text)) expect(draft.text).toContain('22/12/2026');
+    }
+  });
+
   it('la protección de la luz se refiere a las ampollas, no a la mezcla', () => {
     const text = starts('epinephrine', 'Use immediately after dilution');
     expect(text).toContain('Keep the ampoules in their original packaging to protect them from light.');
@@ -107,21 +118,16 @@ describe('avisos nuevos visibles', () => {
     }
   }
 
-  it.each(LANGUAGES.map((l) => l.code).filter((c) => !['es', 'pt'].includes(c)))('%s muestra los avisos en el original inglés, marcado como tal', async (lang) => {
-    for (const { id, text } of NOTICES) {
-      await renderAt(`/calculator?drug=${id}`, calculator, lang);
-      const spans = [...screen.getByTestId('calc-cautions').querySelectorAll('[lang="en"]')].map((n) => n.textContent);
-      expect(spans).toContain(text);
-      cleanup();
-    }
-  });
-
-  it.each(['es', 'pt'])('en producción, %s mantiene el original inglés: la lista de traducciones aprobadas no se amplía', async (lang) => {
+  // Decisión del propietario del 22/12/2026: borrador rotulado en todos los idiomas activos, también en producción.
+  it.each(LANGUAGES.map((l) => l.code).filter((c) => c !== 'en'))('en producción, %s muestra cada aviso en su idioma y no en inglés', async (lang) => {
     vi.stubEnv('DEV', false);
+    await loadInfusionDraft(lang);
     for (const { id, text } of NOTICES) {
+      const draft = infusionText(text, lang);
+      if (draft.state !== 'draft') throw new Error(`${lang}: ${text}`);
       await renderAt(`/calculator?drug=${id}`, calculator, lang);
-      const spans = [...screen.getByTestId('calc-cautions').querySelectorAll('[lang="en"]')].map((n) => n.textContent);
-      expect(spans).toContain(text);
+      expect(screen.getByTestId('calc-cautions').textContent).toContain(draft.text);
+      expect(screen.getByTestId('calc-cautions').textContent).not.toContain(text);
       cleanup();
     }
   });
