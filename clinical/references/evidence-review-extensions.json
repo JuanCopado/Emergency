@@ -2,43 +2,7 @@
   "schema_version": 1,
   "purpose": "Explicit, time-bounded owner extensions of a GREEN evidence review window. An extension is never an evidence review and never changes evidence-registry.json.",
   "extensions": {
-    "blood-gas-image": {
-      "granted_by": "Dr. Juan Copado Ceballos (owner and clinical validator)",
-      "granted_on": "2026-12-20",
-      "until": "2027-01-19",
-      "owner_response_literal": "Déjalos en verde durante 30 días.",
-      "evidence_reviewed": false,
-      "record": "https://github.com/JuanCopado/Emergency/issues/209",
-      "limitations": "Owner extension of the GREEN review window only. No evidence review was performed on this date; last_checked in evidence-registry.json is unchanged. Each module must be re-reviewed or downgraded by the 'until' date. CLINICALLY_PENDING; no GO_RELEASE."
-    },
-    "ct-mri-screenshot": {
-      "granted_by": "Dr. Juan Copado Ceballos (owner and clinical validator)",
-      "granted_on": "2026-12-20",
-      "until": "2027-01-19",
-      "owner_response_literal": "Déjalos en verde durante 30 días.",
-      "evidence_reviewed": false,
-      "record": "https://github.com/JuanCopado/Emergency/issues/209",
-      "limitations": "Owner extension of the GREEN review window only. No evidence review was performed on this date; last_checked in evidence-registry.json is unchanged. Each module must be re-reviewed or downgraded by the 'until' date. CLINICALLY_PENDING; no GO_RELEASE."
-    },
-    "ecg-image": {
-      "granted_by": "Dr. Juan Copado Ceballos (owner and clinical validator)",
-      "granted_on": "2026-12-20",
-      "until": "2027-01-19",
-      "owner_response_literal": "Déjalos en verde durante 30 días.",
-      "evidence_reviewed": false,
-      "record": "https://github.com/JuanCopado/Emergency/issues/209",
-      "limitations": "Owner extension of the GREEN review window only. No evidence review was performed on this date; last_checked in evidence-registry.json is unchanged. Each module must be re-reviewed or downgraded by the 'until' date. CLINICALLY_PENDING; no GO_RELEASE."
-    },
     "ecg-pocus-integration": {
-      "granted_by": "Dr. Juan Copado Ceballos (owner and clinical validator)",
-      "granted_on": "2026-12-20",
-      "until": "2027-01-19",
-      "owner_response_literal": "Déjalos en verde durante 30 días.",
-      "evidence_reviewed": false,
-      "record": "https://github.com/JuanCopado/Emergency/issues/209",
-      "limitations": "Owner extension of the GREEN review window only. No evidence review was performed on this date; last_checked in evidence-registry.json is unchanged. Each module must be re-reviewed or downgraded by the 'until' date. CLINICALLY_PENDING; no GO_RELEASE."
-    },
-    "ophthalmology-image": {
       "granted_by": "Dr. Juan Copado Ceballos (owner and clinical validator)",
       "granted_on": "2026-12-20",
       "until": "2027-01-19",

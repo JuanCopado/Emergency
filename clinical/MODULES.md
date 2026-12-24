@@ -477,7 +477,7 @@ El estado green/yellow corresponde al registro de evidencia, no a una declaraci√
 | `observation-discharge` | `modules/disposition-crosscutting.md` | green |
 | `status-epilepticus` | `modules/neurologic.md` | green |
 | `altered-consciousness` | `modules/neurologic.md` | green |
-| `headache-sah` | `modules/neurologic.md` | yellow |
+| `headache-sah` | `modules/neurologic.md` | green |
 | `cns-infection` | `modules/neurologic.md` | green |
 | `traumatic-intracranial-mass-effect` | `modules/neurologic.md` | green |
 | `acute-spinal-cord-compression` | `modules/neurologic.md` | green |

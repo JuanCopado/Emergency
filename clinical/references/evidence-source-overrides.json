@@ -490,6 +490,25 @@
       ]
     },
     {
+      "source_id": "src-aha-ich-2026",
+      "title": "2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1161/STR.0000000000000541",
+      "persistent_id": "doi:10.1161/STR.0000000000000541",
+      "version": "2026",
+      "publication_date": "2026-12-17",
+      "last_verified": "2026-12-23",
+      "language": "en",
+      "jurisdiction": "US",
+      "license_status": "unknown",
+      "provenance": "verified_official_source",
+      "compound_identity": false,
+      "modules": [
+        "spontaneous-intracerebral-hemorrhage"
+      ]
+    },
+    {
       "source_id": "src-nicardipine-dailymed-2026",
       "title": "Nicardipine Hydrochloride Injection — US prescribing information",
       "organization": "DailyMed/NLM",
@@ -3048,7 +3067,7 @@
         "claim_scope": "European spontaneous ICH management"
       },
       {
-        "source_id": "src-aha-ich-2022",
+        "source_id": "src-aha-ich-2026",
         "role": "guideline",
         "claim_scope": "AHA/ASA spontaneous ICH management"
       }

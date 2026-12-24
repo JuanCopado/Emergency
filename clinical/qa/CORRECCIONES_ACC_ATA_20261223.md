@@ -38,6 +38,25 @@ VAL-01 comprende: Surviving Sepsis 2026, ESC insuficiencia cardiaca 2026, ESC/EA
 | Thyroid 2025;35(9):1097, corrección de Ross 2016 | 10.1089/thy.2016.0229.correx2 | `91582d1ffc64fbf12a9a4ff6d9a1607df5372e0dbcb4ee8d21c31bfaa196c418` |
 | Thyroid 2017;27(11):1462, corrección de Ross 2016 (recomendación 58; no está en el canon) | 10.1089/thy.2016.0229.correx | `552519efd3e33b15df2761fe12e6fee51690576c231d5ed1fc3b3422635b350c` |
 
-Una lectura (Claude): capa de texto e imagen de página en las dos primeras. Falta la auditoría independiente.
+Lectura del escritor (Claude): capa de texto e imagen de página en las dos primeras.
+
+## Auditoría independiente
+
+Antigravity (`agy` 1.6.4, `gemini-4-hydrogen-high`), 24/12/2026, 11:42–11:47 (Bogotá), sobre `1cdc4e30`. Leyó en imagen las ocho páginas de fuente.
+
+- **Copia de control:** 8 de 8 defectos puestos a propósito detectados, los cuatro de la selección de andexanet entre ellos. Informe SHA-256 `09515c5da0b4c565a375d1072985db7c53c8035a955f7613423f7d17a1419e86`.
+- **Copia real: FAVORABLE CON SALVEDADES.** Sin hallazgos bloqueantes ni mayores; cinco menores. Informe SHA-256 `d27beda6da8abb15fbee6d43858d0a2d447e83f2671b2f5b53babe61158b2421`.
+
+| ID | Salvedad menor | Cotejo con la fuente |
+|---|---|---|
+| AUD-01 | 2S-TS14 da las temperaturas solo en °C; la tabla corregida imprime también °F | Cierto. No cambia los puntos. Sin aplicar |
+| AUD-02 | La nota sobre la tabla antigua no menciona que imprimía >45 y no daba el tramo 25–44 | Cierto. La nota ya dice que esa tabla está sustituida y no debe usarse. Sin aplicar |
+| AUD-03 | 2M-AR14 dice «recurrent anti-Xa activity»; la guía habla de aumento de los niveles del fármaco tras la perfusión | Cierto. Frase anterior a este cambio. Sin aplicar |
+| AUD-04 | 2M-AR15 ya no dice «historical» ni cita el DOI de la corrección | Cierto. El DOI consta en 2M-AR14, la línea anterior. Sin aplicar |
+| AUD-05 | El paquete no incluía el cambio de `generatedClinicalGuides.json`, y el CHANGELOG decía «app sin cambios» | Cierto. El texto de las dos guías sí cambia en la app; corregido en el CHANGELOG |
+
+Aplicar AUD-01 a AUD-04 cambiaría líneas ya auditadas y exigiría auditarlas de nuevo.
+
+Límites: Antigravity usa modelos Gemini, la misma familia que el lector 2 de 2M, que no vio estos avisos de corrección. El auditor no comprobó los SHA-256 de los PDF ni VAL-01.
 
 Ninguna fecha `last_checked` cambia. Es fidelidad a la fuente, no validación clínica.

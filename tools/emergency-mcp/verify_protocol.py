@@ -47,7 +47,7 @@ def verify(receipt):
         check(value["write_performed"] is False and value["network_used"] is False)
         check(value["prescribing_authorized"] is False and bool(value["provenance"]))
         values.append(value["result"])
-    check(values[0]["module_count"] == 131 and values[0]["knowledge_graph"]["node_count"] == 400)
+    check(values[0]["module_count"] == 131 and values[0]["knowledge_graph"]["node_count"] == 401)
     check(values[0]["knowledge_graph"]["edge_count"] == 420)
     check(values[1]["module_id"] == MODULE and values[1]["content_returned"] is False)
     check("content" not in values[1])

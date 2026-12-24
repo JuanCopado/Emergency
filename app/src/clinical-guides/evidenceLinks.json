@@ -124,9 +124,9 @@
   "spontaneous-intracerebral-hemorrhage": [
     [
       "f74a2fcf18dc20",
-      "https://www.heart.org/en/-/media/Files/Professional/Quality-Improvement/Hemorrhagic--Stroke/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-ICH-Clinical-Update-Slides.pdf#page=12",
-      "AHA/ASA. Rango de presión sistólica en hemorragia intracerebral espontánea leve o moderada. No extrapolar a casos graves.",
-      "AHA/ASA. Intervalo de pressão sistólica na hemorragia intracerebral espontânea ligeira ou moderada. Não extrapolar para casos graves."
+      "https://doi.org/10.1161/STR.0000000000000541",
+      "AHA/ASA 2026. Objetivo de presión sistólica en hemorragia intracerebral espontánea. Pautas aparte para presión muy alta y casos graves.",
+      "AHA/ASA 2026. Alvo de pressão sistólica na hemorragia intracerebral espontânea. Orientações próprias para pressão muito alta e casos graves."
     ],
     [
       "15991c7d3f2fbe",
@@ -136,15 +136,15 @@
     ],
     [
       "260143d6506991",
-      "https://www.heart.org/-/media/CPR2-Files/Private/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-Intracerebral-Hemorrhage-1.pdf#page=42",
-      "Criterios de evacuación urgente en hemorragia cerebelosa, incluido el volumen.",
-      "Critérios de evacuação urgente na hemorragia cerebelosa, incluindo o volume."
+      "https://doi.org/10.1161/STR.0000000000000541",
+      "AHA/ASA 2026. Criterios de evacuación urgente en hemorragia cerebelosa, incluido el volumen.",
+      "AHA/ASA 2026. Critérios de evacuação urgente na hemorragia cerebelosa, incluindo o volume."
     ],
     [
       "525a6f477d1d57",
-      "https://professional.heart.org/-/media/Files/Professional/Quality-Improvement/Hemorrhagic--Stroke/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-ICH-Clinical-Update-Slides.pdf#page=18",
-      "Compresión neumática desde el diagnóstico y momento de valorar profilaxis farmacológica.",
-      "Compressão pneumática desde o diagnóstico e momento de ponderar profilaxia farmacológica."
+      "https://doi.org/10.1161/STR.0000000000000541",
+      "AHA/ASA 2026. Compresión neumática desde el diagnóstico y momento de valorar profilaxis farmacológica.",
+      "AHA/ASA 2026. Compressão pneumática desde o diagnóstico e momento de ponderar profilaxia farmacológica."
     ]
   ],
   "pulmonary-embolism": [
@@ -1704,21 +1704,21 @@
   "copd-exacerbation": [
     [
       "fda5cc861138a0",
-      "https://goldcopd.org/wp-content/uploads/2025/11/GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV.pdf#page=44",
-      "GOLD. Broncodilatadores de acción corta como tratamiento inicial de la exacerbación.",
-      "GOLD. Broncodilatadores de curta duração como tratamento inicial da exacerbação."
+      "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=125",
+      "GOLD 2027. Broncodilatadores de acción corta como tratamiento inicial de la exacerbación.",
+      "GOLD 2027. Broncodilatadores de curta duração como tratamento inicial da exacerbação."
     ],
     [
       "67f74b1cf1f1ca",
-      "https://goldcopd.org/wp-content/uploads/2026/03/GOLD-2026-guidelines-SPANISH-full-version_Final_WMV.pdf#page=115",
-      "GOLD 2026. Equivalente de prednisona y duración del ciclo en la exacerbación de EPOC.",
-      "GOLD 2026. Equivalente de prednisona e duração do ciclo na exacerbação da DPOC."
+      "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=125",
+      "GOLD 2027. Equivalente de prednisona y duración del ciclo en la exacerbación de EPOC.",
+      "GOLD 2027. Equivalente de prednisona e duração do ciclo na exacerbação da DPOC."
     ],
     [
       "f5afe34069a3fe",
-      "https://goldcopd.org/wp-content/uploads/2025/11/GOLD-REPORT-2026-v1.2-20Nov2025_WMV.pdf#page=115",
-      "GOLD 2026. Combinación de síntomas que incluye esputo purulento para considerar antibiótico. No selecciona el producto local.",
-      "GOLD 2026. Combinação de sintomas incluindo expetoração purulenta para ponderar antibiótico. Não seleciona o produto local."
+      "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=126",
+      "GOLD 2027. Combinación de síntomas que incluye esputo purulento para considerar antibiótico. No selecciona el producto local.",
+      "GOLD 2027. Combinação de sintomas incluindo expetoração purulenta para ponderar antibiótico. Não seleciona o produto local."
     ],
     [
       "f1a0c0f7ccb105",

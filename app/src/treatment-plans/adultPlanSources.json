@@ -719,11 +719,11 @@
     "key": "sepsis-shock",
     "title": "Sepsis y shock séptico",
     "profileId": "tx-sepsis-septic-shock-adult",
-    "profileVersion": "v5",
+    "profileVersion": "v7",
     "source": {
-      "path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v5_claude.json",
-      "sha256": "41c45dfaf31d886f6be1a67dea26ef6f94bec7715ab6250eb5c14de5d8408453",
-      "revision": "a1b3dfcf2bb6da47565dc579b7d2bcaaddf48341"
+      "path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v7_claude.json",
+      "sha256": "80863b848ddf641588a4efc6278f0f6ec8a36d75246c6ee97df50d1d3718b307",
+      "revision": "a8de7b9a127f8f5acaaa31488787ed8e51c379cf"
     },
     "runtimeAllowed": false,
     "admissionStatus": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -734,6 +734,7 @@
       "lactate_mmol_l_and_capillary_refill_time (reevaluar aclaramiento de lactato y relleno capilar)",
       "weight_kg_and_volume_overload_risk (30 mL/kg cristaloides equilibrados en 3 h modulados dinámicamente si IC/ERC/SDRA)",
       "mdr_mrsa_fungal_risk_factors (para decidir cobertura SARM, doble cobertura Gram-negativos o antifúngico empírico)",
+      "infected_pancreatic_necrosis_with_severe_betalactam_allergy_and_prior_vancomycin_loading_dose (si coinciden los dos perfiles: máximo de la carga según el riesgo de SARM y una sola carga)",
       "allergies_with_phenotype (`ALR-ALLERGY-BETALACTAM-R1`)",
       "renal_function_crcl_cockcroft_gault (solo para mantenimiento; NUNCA retrasar/reducir 1.ª dosis `CONF-06`)",
       "vasopressor_dosing_unit_convention (OBLIGATORIO distinguir mg/µg de norepinefrina BASE vs BITARTRATO — factor 2×)"
@@ -742,7 +743,7 @@
       "initial_measures": [
         "**PAQUETE DE 1.ª HORA (SSC 2021):** obtener `>= 2` juegos de hemocultivos (y cultivos del foco) SIN retrasar antibióticos, medir lactato sérico y relleno capilar, iniciar antibiótico IV empírico de amplio espectro en **`<= 1 hora`** ante shock séptico o alta probabilidad de sepsis (si baja probabilidad SIN shock, reevaluación rápida diagnóstica en `<= 3 h`).",
         "**CONTROL DEL FOCO (Best Practice Statement):** identificar y resolver de forma emergente cualquier foco drenable/quirúrgico (obstrucción urinaria `CONF-10`, fascitis necrosante, empiema, colangitis, catéter infectado).",
-        "**FLUIDOTERAPIA (SSC 2021):** sugerir al menos **`30 mL/kg`** de **cristaloides equilibrados** (preferidos sobre NaCl 0,9 %) en las primeras `3 horas` ante hipoperfusión/shock séptico, guiando la fluidoterapia posterior mediante medidas dinámicas de respuesta a volumen (evitar sobrecarga hídrica en IC/SDRA).",
+        "**FLUIDOTERAPIA (SSC 2021):** sugerir al menos **`30 mL/kg`** de **cristaloides equilibrados** (preferidos sobre NaCl 0,9 %) en las primeras `3 horas` ante hipoperfusión/shock séptico, guiando la fluidoterapia posterior mediante medidas dinámicas de respuesta a volumen (evitar sobrecarga hídrica en IC/SDRA). Calcular con el peso real; con el ajustado o ideal si IMC >30 kg/m² (SSC 2026).",
         "**GLUCEMIA Y BICARBONATO:** iniciar insulina IV si glucemia `>= 180 mg/dL` (objetivo `144–180 mg/dL`). NO usar bicarbonato sódico rutinario para acidemia láctica por hipoperfusión (solo considerar si `pH <= 7,2` + AKI estadio 2–3).",
         "**ACTUALIZACIÓN SSC 2026 (`sccm.org`, 23/03/2026):** control anatómico del foco idealmente **`<= 6 horas`** tras el diagnóstico (stmt 24); en shock séptico adulto objetivo inicial **`PAM 65 mmHg`** (Fuerte, certeza moderada), con rango inicial razonable **`60–65 mmHg` en adultos `>= 65 años`** (Condicional, certeza baja); corticoides IV en shock séptico con necesidad continua de vasopresores (**SSC 2026 rec. 79**, Condicional, certeza baja)."
       ],
@@ -758,7 +759,7 @@
             {
               "drug": "mrsa_coverage_conditional_vancomycin",
               "condition": "Añadir ÚNICAMENTE si alto riesgo de SARM (SSC 2021 Fuerte).",
-              "regimen": "**Vancomicina IV (`CIMA 73785/85651`):** dosis de carga **`25–30 mg/kg`** de peso corporal total en críticos (máx **`3 g`** para la carga, ASHP/IDSA 2020; perfusión **`<= 10 mg/min`** y **`>= 60 min`**, lo que dure más -> `100 min` para `1 g`, `200 min` para `2 g`, `300 min` para `3 g`), seguida de `15–20 mg/kg` c/8–12 h (máx `2 g` por dosis de mantenimiento según FT CIMA; misma velocidad) guiada por niveles séricos y `cockcroft-gault`."
+              "regimen": "**Vancomicina IV (`CIMA 73785/85651`):** dosis de carga **`25–30 mg/kg`** de peso corporal total en críticos (máx **`3 g`** para la carga, ASHP/IDSA 2020; perfusión **`<= 10 mg/min`** y **`>= 60 min`**, lo que dure más -> `100 min` para `1 g`, `200 min` para `2 g`, `300 min` para `3 g`), seguida de `15–20 mg/kg` c/8–12 h (máx `2 g` por dosis de mantenimiento según FT CIMA; misma velocidad) guiada por niveles séricos y `cockcroft-gault`. **Necrosis pancreática infectada con alergia grave a betalactámicos** (perfil `tx-acute-pancreatitis-and-cholangitis-adult`): los `3 g` valen solo por el alto riesgo de SARM; por otro motivo (enterococo u otros grampositivos), carga máxima `2 g` en `200 min` (NSV-01). **Una sola carga:** no sumarla a la de ese perfil, ni repetirla o completarla si ya se administró; las dosis siguientes, según niveles y función renal (NSV-02)."
             }
           ]
         },

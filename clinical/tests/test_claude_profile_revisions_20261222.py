@@ -1,6 +1,7 @@
-"""Claude Code revisions of the pancreatitis profile (2026-12-22, v4 to v8): review-only, derived from the Gemini v3 file, which stays byte for byte."""
+"""Claude Code revisions of the pancreatitis profile (2026-12-22 to 2026-12-24, v4 to v10): review-only, derived from the Gemini v3 file, which stays byte for byte."""
 import hashlib
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -20,7 +21,7 @@ ALLERGY = "ALR-ALLERGY-BETALACTAM-R1"
 VANCOMYCIN = "ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN"
 LINEZOLID = "ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB"
 MANIFEST = json.loads((ROOT / "references/claude-profile-revisions-20261222.json").read_text(encoding="utf-8"))
-V4, V5, V6, V7, REVISION = MANIFEST["revisions"]
+V4, V5, V6, V7, V8, V9, REVISION = MANIFEST["revisions"]
 DIRECTORY = ROOT / "references" / REVISION["dir"]
 ROW = next(r for r in closure.p1_batches_report(batches=(5,))["profiles"] if r["profile_id"] == PID)
 
@@ -29,7 +30,7 @@ def _load(name):
     return json.loads((DIRECTORY / name).read_text(encoding="utf-8"))
 
 
-BASE, FIFTH, SIXTH, SEVENTH, CURRENT = (_load(name) for name in (REVISION["base_file"], V5["file"], V6["file"], V7["file"], ROW["file"]))
+BASE, FIFTH, SIXTH, SEVENTH, EIGHTH, NINTH, CURRENT = (_load(name) for name in (REVISION["base_file"], V5["file"], V6["file"], V7["file"], V8["file"], V9["file"], ROW["file"]))
 
 
 def _cases(profile):
@@ -49,7 +50,7 @@ class PancreatitisProfile(unittest.TestCase):
         self.assertEqual(ROW["material_blockers"], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"])
         for name, digest in [(r["file"], r["sha256"]) for r in MANIFEST["revisions"]] + [(REVISION["base_file"], REVISION["base_sha256"])]:
             self.assertEqual(hashlib.sha256((DIRECTORY / name).read_bytes()).hexdigest(), digest, name)
-        for older, newer in ((V4, V5), (V5, V6), (V6, V7), (V7, REVISION)):
+        for older, newer in ((V4, V5), (V5, V6), (V6, V7), (V7, V8), (V8, V9), (V9, REVISION)):
             self.assertEqual((older["superseded_by_file"], newer["supersedes_file"], newer["supersedes_sha256"]), (newer["file"], older["file"], older["sha256"]))
         note = CURRENT["claude_code_revision"]
         self.assertIn("NOT a Gemini delivery", note["authored_by"])
@@ -220,7 +221,7 @@ class PancreatitisProfile(unittest.TestCase):
 
 
     def test_v8_changes_only_the_gram_positive_cover_in_severe_allergy(self):
-        old, new = json.loads(json.dumps(SEVENTH)), json.loads(json.dumps(CURRENT))
+        old, new = json.loads(json.dumps(SEVENTH)), json.loads(json.dumps(EIGHTH))
         for profile in (old, new):
             for key in ("profile_version", "claude_code_revision", "self_review_disclosure"):
                 profile.pop(key)
@@ -263,7 +264,7 @@ class PancreatitisProfile(unittest.TestCase):
         self.assertEqual(old, new)
 
     def test_v8_doses_blocks_and_arithmetic_of_the_gram_positive_cover(self):
-        regimen = _strata(CURRENT)[NECROSIS]["medications"][0]["regimen"]
+        regimen = _strata(EIGHTH)[NECROSIS]["medications"][0]["regimen"]
         for needle in ("**no de rutina en la primera presentación estable**", "Carga `25–30 mg/kg` y después `15–20 mg/kg` cada `8–12 h`, máximo `2 g` por dosis, con niveles",
                        "`<= 10 mg/min` y en `>= 60 min`, lo que sea más largo (`1 g` = `100 min`; `2 g` = `200 min`)", "**no reducir la carga**", "**Linezolid `600 mg` IV cada `12 h`** en `30–120 min`, **en lugar de vancomicina**",
                        "**BLOQUEADO con IMAO o en las 2 semanas siguientes**", "ciprofloxacino + metronidazol no tiene respaldo de guía", "**Aztreonam `2 g` IV cada `6–8 h`** (máximo `8 g/día`)",
@@ -272,7 +273,7 @@ class PancreatitisProfile(unittest.TestCase):
         self.assertNotIn("qué cobertura añadir", regimen)
         self.assertEqual((1000 / 10, 2000 / 10), (100, 200))
         self.assertLessEqual(2000 * 4, 8000)
-        cases = _cases(CURRENT)
+        cases = _cases(EIGHTH)
         weight = cases["PANC-POS-05"]["input"]["weight_kg"]
         load, following = [min(weight * dose, 2000) for dose in (25, 30)], [min(weight * dose, 2000) for dose in (15, 20)]
         self.assertIn(f"carga `{load[0]}–{load[1]} mg`", cases["PANC-POS-05"]["expected"])
@@ -283,18 +284,129 @@ class PancreatitisProfile(unittest.TestCase):
             self.assertIn(needle, cases[case_id]["expected"])
 
     def test_v8_records_the_owner_answer_the_discrepancies_and_the_limits(self):
-        note = CURRENT["claude_code_revision"]
-        self.assertEqual((CURRENT["pending_owner_medical_decisions"], ROW["pending_owner_decisions"]), ([], []))
-        self.assertNotIn("decisions_pending", REVISION)
-        self.assertNotIn("pendiente del propietario", json.dumps(CURRENT, ensure_ascii=False))
-        self.assertEqual((REVISION["owner_response_literal"], note["owner_response_literal_v8"]), ("SÍ a NEC-11 a NEC-14",) * 2)
-        self.assertTrue(REVISION["owner_clinical_acceptance"].startswith("NEC-01_TO_NEC-14_ACCEPTED"))
-        matrix = CURRENT["international_clinical_core"]["guideline_discrepancy_resolution_matrix"]
+        note = EIGHTH["claude_code_revision"]
+        self.assertEqual((EIGHTH["pending_owner_medical_decisions"], ROW["pending_owner_decisions"]), ([], []))
+        self.assertNotIn("decisions_pending", V8)
+        self.assertNotIn("pendiente del propietario", json.dumps(EIGHTH, ensure_ascii=False))
+        self.assertEqual((V8["owner_response_literal"], note["owner_response_literal_v8"]), ("SÍ a NEC-11 a NEC-14",) * 2)
+        self.assertTrue(V8["owner_clinical_acceptance"].startswith("NEC-01_TO_NEC-14_ACCEPTED"))
+        matrix = EIGHTH["international_clinical_core"]["guideline_discrepancy_resolution_matrix"]
         entry = next(item for item in matrix if item["topic"].startswith("Alergia grave a betalactámicos"))
         self.assertLessEqual({"US_SIS_2017", "US_SIS_2024", "NATIONAL_NO_HELSEDIREKTORATET_2022", "NATIONAL_LABELS_ES_PT_US", "ES_AEMPS_PROA_2024"}, set(entry["positions"]))
         self.assertIn("no añade opciones", entry["evidence_based_resolution"])
-        record = (ROOT.parent / REVISION["record"]).read_text(encoding="utf-8")
+        record = (ROOT.parent / V8["record"]).read_text(encoding="utf-8")
         for needle in ("NEC-11", "NEC-12", "NEC-13", "NEC-14", "«SÍ a NEC-11 a NEC-14»", "No autoriza la activación", "AEMPS"):
+            self.assertIn(needle, record)
+
+    def test_v9_changes_only_the_vancomycin_loading_cap_and_the_single_load(self):
+        old, new = json.loads(json.dumps(EIGHTH)), json.loads(json.dumps(NINTH))
+        for profile in (old, new):
+            for key in ("profile_version", "claude_code_revision", "self_review_disclosure"):
+                profile.pop(key)
+        for key, count in (("primary_sources", 4), ("required_inputs", 1)):
+            added = [item for item in new[key] if item not in old[key]]
+            self.assertEqual(len(added), count, key)
+            new[key] = [item for item in new[key] if item not in added]
+        matrix = new["international_clinical_core"]["guideline_discrepancy_resolution_matrix"]
+        added = [item for item in matrix if item not in old["international_clinical_core"]["guideline_discrepancy_resolution_matrix"]]
+        self.assertEqual([item["topic"].split(":")[0] for item in added], ["Vancomicina"])
+        matrix.remove(added[0])
+        self.assertEqual([c["case_id"] for c in new["test_cases"][-3:]], ["PANC-BND-09", "PANC-BND-10", "PANC-NEG-16"])
+        del new["test_cases"][-3:]
+        for case_id in ("PANC-BND-05", "PANC-BND-07"):
+            self.assertIn("`3 g` si alto riesgo de SARM", _cases(new)[case_id]["expected"])
+            _cases(new)[case_id]["expected"] = _cases(old)[case_id]["expected"]
+        medications = [_strata(p)[NECROSIS]["medications"][0] for p in (old, new)]
+        head, tail = medications[0]["regimen"].split("Carga `25–30 mg/kg` y después `15–20 mg/kg` cada `8–12 h`, máximo `2 g` por dosis, con niveles; ")
+        self.assertTrue(medications[1]["regimen"].startswith(head))
+        self.assertTrue(medications[1]["regimen"].endswith(tail.replace("`2 g` = `200 min`)", "`2 g` = `200 min`; `3 g` = `300 min`)")))
+        medications[1]["regimen"] = medications[0]["regimen"]
+        self.assertEqual(old, new)
+
+    def test_v9_loading_cap_depends_on_mrsa_risk_and_is_given_once(self):
+        regimen = _strata(NINTH)[NECROSIS]["medications"][0]["regimen"]
+        for needle in ("Carga `25–30 mg/kg` de peso real, **máximo `2 g`**; con sepsis o shock y **alto riesgo de SARM**", "**máximo `3 g`** (NSV-01", "**Una sola carga:**", "ni repetirla o completarla si ya se administró (NSV-02",
+                       "Después `15–20 mg/kg` cada `8–12 h`, máximo `2 g` por dosis", "`<= 10 mg/min` y en `>= 60 min`", "`3 g` = `300 min`", "**no reducir la carga**"):
+            self.assertIn(needle, regimen)
+        cases = _cases(NINTH)
+        for case_id, cap in (("PANC-BND-09", 3000), ("PANC-BND-10", 2000)):
+            self.assertIs(cases[case_id]["input"]["high_mrsa_risk"], cap == 3000)
+            raw = [cases[case_id]["input"]["weight_kg"] * dose for dose in (25, 30)]
+            doses = sorted({min(value, cap) for value in raw})
+            for needle in (f"`{raw[0]}–{raw[1]} mg`", f"`{'–'.join(map(str, doses))} mg`", f"`{'–'.join(str(d // 10) for d in doses)} min`", f"máximo `{cap // 1000} g`"):
+                self.assertIn(needle, cases[case_id]["expected"])
+        self.assertIn("NO administrar una segunda carga ni completar", cases["PANC-NEG-16"]["expected"])
+
+    def test_v9_records_the_owner_answer_and_the_limits(self):
+        note = NINTH["claude_code_revision"]
+        self.assertEqual((NINTH["pending_owner_medical_decisions"], V9["owner_response_literal"], note["owner_response_literal_v9"]), ([], *("SÍ a NSV-01 y NSV-02",) * 2))
+        self.assertTrue(V9["owner_clinical_acceptance"].startswith("NSV-01_AND_NSV-02_ACCEPTED_2026-12-23; NEC-01_TO_NEC-14_ACCEPTED"))
+        self.assertTrue(any("inferencia de seguridad" in item for item in note["inferences"]))
+        record = (ROOT.parent / V9["record"]).read_text(encoding="utf-8")
+        for needle in ("NSV-01", "NSV-02", "«SÍ a NSV-01 y NSV-02»", "No autoriza la activación", "Inferencia de seguridad", "2 g con 3 g"):
+            self.assertIn(needle, record)
+
+    def test_v10_changes_only_the_serotonergic_contraindication_of_linezolid(self):
+        old, new = json.loads(json.dumps(NINTH)), json.loads(json.dumps(CURRENT))
+        for profile in (old, new):
+            for key in ("profile_version", "claude_code_revision", "self_review_disclosure"):
+                profile.pop(key)
+        self.assertEqual([c["case_id"] for c in new["test_cases"][-3:]], ["PANC-NEG-17", "PANC-NEG-18", "PANC-BND-11"])
+        del new["test_cases"][-3:]
+        changed = []
+
+        def compare(a, b, path):
+            if isinstance(a, dict) and isinstance(b, dict):
+                self.assertEqual(list(a), list(b), path)
+                for key in a:
+                    compare(a[key], b[key], f"{path}/{key}")
+            elif isinstance(a, list) and isinstance(b, list):
+                self.assertEqual(len(a), len(b), path)
+                for index, pair in enumerate(zip(a, b)):
+                    compare(*pair, f"{path}/{index}")
+            elif a != b:
+                changed.append((path.split("/")[1], a, b))
+
+        compare(old, new, "")
+        self.assertEqual([area for area, _, _ in changed], ["required_inputs", "treatment_and_pharmacological_preparation", "treatment_and_pharmacological_preparation",
+                                                            "contraindications_and_resolved_dependencies", "monitoring_reassessment_and_disposition"] + ["national_pharmacological_and_regulatory_adapters"] * 3)
+        for _, before, after in changed:
+            self.assertEqual(*(re.findall(r"\d[\d,.–]*\s?(?:mg|g|mL|mEq|min|h|mmol)\b", text) for text in (before, after)))
+
+    def test_v10_linezolid_is_contraindicated_with_serotonergics_and_opioids_unless_necessary(self):
+        rule = "salvo que sea absolutamente necesario"
+        regimen = _strata(CURRENT)[NECROSIS]["medications"][0]["regimen"]
+        reference = next(r for r in CURRENT["contraindications_and_resolved_dependencies"]["resolved_normalized_references"] if r["id"] == LINEZOLID)["resolution"]
+        for text in (regimen, reference, CURRENT["required_inputs"][11]):
+            self.assertIn("incluidos ISRS y opioides", text)
+            self.assertIn(rule, text)
+        for text in (regimen, reference):
+            self.assertIn("IMAO o en las 2 semanas siguientes", text)
+            self.assertIn("solo con control estrecho de la tensión arterial", text)
+            self.assertNotIn("con serotoninérgicos o vasopresores, solo", text)
+        analgesia = next(m for m in CURRENT["treatment_and_pharmacological_preparation"]["initial_measures"] if "ANALGESIA" in m)
+        self.assertIn("los opioides están contraindicados salvo que sean absolutamente necesarios", analgesia)
+        self.assertIn("síndrome serotoninérgico", CURRENT["monitoring_reassessment_and_disposition"]["monitoring"][2])
+        adapters = CURRENT["national_pharmacological_and_regulatory_adapters"]
+        products = {c: next(p for p in adapters[c]["verified_products"] if "inezolid" in p or "Zyvoxid" in p) for c in ("ES", "PT", "US")}
+        self.assertIn(rule, products["ES"])
+        self.assertIn("salvo cuando sea esencial", products["PT"])
+        self.assertIn("not a labelled contraindication", products["US"])
+        cases = _cases(CURRENT)
+        for case_id, key in (("PANC-NEG-17", "active_opioid_analgesia"), ("PANC-NEG-18", "active_ssri_therapy")):
+            self.assertIs(cases[case_id]["input"][key], True)
+            self.assertIs(cases[case_id]["input"]["coadministration_absolutely_necessary"], False)
+            self.assertTrue(cases[case_id]["expected"].startswith(f"CONTRAINDICADO `{LINEZOLID}`: no administrar linezolid"))
+        self.assertIs(cases["PANC-BND-11"]["input"]["coadministration_absolutely_necessary"], True)
+        self.assertIn("vigilancia de disfunción cognitiva, hiperpirexia, hiperreflexia y descoordinación", cases["PANC-BND-11"]["expected"])
+
+    def test_v10_records_the_owner_answer_and_the_limits(self):
+        note = CURRENT["claude_code_revision"]
+        self.assertEqual((CURRENT["pending_owner_medical_decisions"], REVISION["owner_response_literal"], note["owner_response_literal_v10"]), ([], "Si", "Si"))
+        self.assertEqual(REVISION["owner_question_literal"], note["owner_question_literal_v10"])
+        self.assertTrue(REVISION["owner_clinical_acceptance"].startswith("LZD-01_ACCEPTED_2026-12-24; NSV-01_AND_NSV-02_ACCEPTED"))
+        record = (ROOT.parent / REVISION["record"]).read_text(encoding="utf-8")
+        for needle in ("LZD-01", REVISION["owner_question_literal"], "«Si»", "No autoriza la activación", "Inferencia", "No verificado"):
             self.assertIn(needle, record)
 
 
