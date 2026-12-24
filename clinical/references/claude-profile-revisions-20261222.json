@@ -139,6 +139,7 @@
       "tier": "P1-lote5",
       "dir": "profile-candidates-p1-batch5",
       "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v10_claude.json",
+      "superseded_by_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v11_claude.json",
       "version": "v10",
       "sha256": "e883aa2bcd6dbcd1cca014232f077e60a548fc9da70cd591d33890816457160f",
       "bytes": 92407,

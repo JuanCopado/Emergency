@@ -1,0 +1,30 @@
+{
+ "schema": "emergency.claude-code-profile-revisions.v1",
+ "recorded_on": "2026-12-24",
+ "authority": "Decisión del propietario (médico), R-26, 24/12/2026 10:51 (America/Bogota). Pregunta: «El perfil dice 1656 mg de propilenglicol y 62,8 mg de alcohol bencílico por ampolla de 2 mL; la ficha CIMA 39943 da 828 mg y 31,4 mg. ¿Lo corrijo a las cifras de la ficha?». Respuesta literal: «2 si».",
+ "source": "Ficha técnica CIMA 39943 (Valium 5 mg/ml solución inyectable), §2 y §4.4, leída en HTML el 24/12/2026: https://cima.aemps.es/cima/dochtml/ft/39943/FT_39943.html",
+ "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the file it was derived from (base_file/base_sha256) byte for byte.",
+ "clinical_status": "CLINICALLY_PENDING",
+ "release_status": "NO_GO_CLINICAL_RELEASE",
+ "runtime_allowed": false,
+ "review_status": "Content change (excipient amounts) taken from the official HTML; second reading done on 2026-12-24 (scripted literal extraction, read by an independent model); not independent human clinical validation.",
+ "revisions": [
+  {
+   "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+   "dir": "profile-candidates-p1-batch9",
+   "file": "profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v5_claude.json",
+   "version": "v5",
+   "previous_declared_version": "v4",
+   "sha256": "3633721dd88b941d303879ad6c249eaddb89fae1c4464158cb00501611896054",
+   "bytes": 24604,
+   "base_file": "profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v4_claude.json",
+   "base_sha256": "162dab4e1f73a47e8cc8d6071ce74ea0a4be05def707864c081da8c794da5311",
+   "passages_changed": 4,
+   "recorded_on": "2026-12-24",
+   "decisions_applied": [
+    "R-26: excipientes de la ampolla de diazepam según CIMA 39943 (cambio de contenido, no de formato)"
+   ],
+   "record": "clinical/qa/DIAZEPAM_EXCIPIENTES_20261224.md"
+  }
+ ]
+}
