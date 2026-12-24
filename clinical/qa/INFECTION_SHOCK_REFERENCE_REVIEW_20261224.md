@@ -152,7 +152,7 @@ Al final de la viñeta de ácido tranexámico:
 
 - El plan de sepsis de adultos de la app (`adultPlanSources.json`) sigue rotulando «SSC 2021» en varias líneas, aunque ya añade una actualización de SSC 2026. Pasarlo a 2026 exige cotejar cada línea.
 - El repositorio ya contiene datos anteriores atribuidos a la EAU: `clinical/references/adult-frequent-plans-20261205.md`, `clinical/qa/MED-C21-IMPLEMENTACION-20261208.md` y `clinical/references/closure-pack-20261130/`. No se han tocado. Pedir permiso a la EAU o retirarlos corresponde al propietario.
-- `STATE.md` decía que quedaban 77 módulos por vencer entre el 12 y el 14/01/2027. Son **78**: 23 el día 12 y 55 el 14. Corregido en este envío.
+- `STATE.md` decía que quedaban 77 módulos por vencer entre el 12 y el 14/01/2027. Eran **78**: 23 el día 12 y 55 el 14. Tras renovar este lote quedan 73.
 
 ## Ventana de revisión
 
