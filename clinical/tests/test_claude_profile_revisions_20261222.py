@@ -29,7 +29,7 @@ def _load(name):
     return json.loads((DIRECTORY / name).read_text(encoding="utf-8"))
 
 
-BASE, FIFTH, SIXTH, SEVENTH, EIGHTH, CURRENT = (_load(name) for name in (REVISION["base_file"], V5["file"], V6["file"], V7["file"], V8["file"], ROW["file"]))
+BASE, FIFTH, SIXTH, SEVENTH, EIGHTH, CURRENT = (_load(name) for name in (REVISION["base_file"], V5["file"], V6["file"], V7["file"], V8["file"], REVISION["file"]))
 
 
 def _cases(profile):
@@ -44,7 +44,7 @@ class PancreatitisProfile(unittest.TestCase):
     def test_revision_is_hash_pinned_review_only_and_keeps_its_base(self):
         self.assertIs(MANIFEST["runtime_allowed"], False)
         self.assertIn("NOT Gemini deliveries", MANIFEST["provenance"])
-        self.assertEqual(ROW["file"], REVISION["file"])
+        self.assertEqual(ROW["file"], REVISION["superseded_by_file"])
         self.assertEqual(ROW["structural_problems"], [])
         self.assertEqual(ROW["material_blockers"], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"])
         for name, digest in [(r["file"], r["sha256"]) for r in MANIFEST["revisions"]] + [(REVISION["base_file"], REVISION["base_sha256"])]:

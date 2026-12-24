@@ -184,11 +184,11 @@
     "key": "embolia-pulmonar",
     "title": "Embolia pulmonar",
     "profileId": "tx-pulmonary-embolism-dvt-adult",
-    "profileVersion": "v3",
+    "profileVersion": "v5",
     "source": {
-      "path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
-      "sha256": "cc098e9f9c4bbea9581e9dbc90e4bb38db969962dc0c6e748fc57e6f7a3ddea9",
-      "revision": "4eb50cac7b789826b73a8b7dee6a74a859d5e3df"
+      "path": "clinical/references/profile-candidates-v5/profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v5_claude.json",
+      "sha256": "703b145a5619393ce3652ae075911ee0911ed73f39a5eb8ed14fe850ed16016f",
+      "revision": "8f77ccd29d18b93097c741d318797b27b858b739"
     },
     "runtimeAllowed": false,
     "admissionStatus": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -245,7 +245,7 @@
             {
               "drug": "ufh_iv_vte",
               "condition": "Elección preferente si **`CrCl < 30 mL/min`** (`CONF-14`), obesidad extrema, alto riesgo hemorrágico que requiera reversibilidad rápida (protamina `MED-RES-PROT-01v1`) o probabilidad inminente de trombólisis/procedimiento.",
-              "regimen": "Bolo IV `80 UI/kg` seguido de perfusión `18 UI/kg/h` ajustada a TTPa/anti-Xa institucional (verificar estrictamente vial **1 % `1.000 UI/mL`** vs **5 % `5.000 UI/mL`** — peligro 5×)."
+              "regimen": "Bolo IV `80 UI/kg` seguido de perfusión `18 UI/kg/h` ajustada a TTPa/anti-Xa institucional (verificar estrictamente vial **1 % `1000 UI/mL`** vs **5 % `5000 UI/mL`** — peligro 5×)."
             }
           ],
           "intermediate_risk_hard_guard": "**PROHIBIDA trombólisis sistémica a dosis completa de rutina en TEP de riesgo intermedio hemodinámicamente estable** (solo rescate ante deterioro hemodinámico o evaluación PERT avanzada en D1–D2)."
@@ -289,7 +289,7 @@
         },
         {
           "id": "ALR-UFH-1PCT-VS-5PCT-CONCENTRATION",
-          "resolution": "Doble chequeo obligatorio de viales de heparina sódica `1 %` (`1.000 UI/mL`) vs `5 %` (`5.000 UI/mL`)."
+          "resolution": "Doble chequeo obligatorio de viales de heparina sódica `1 %` (`1000 UI/mL`) vs `5 %` (`5000 UI/mL`)."
         },
         {
           "id": "ALR-ACTILYSE-PE-WEIGHT-AND-ANGIOEDEMA",
@@ -719,11 +719,11 @@
     "key": "sepsis-shock",
     "title": "Sepsis y shock séptico",
     "profileId": "tx-sepsis-septic-shock-adult",
-    "profileVersion": "v6",
+    "profileVersion": "v7",
     "source": {
-      "path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v6_claude.json",
-      "sha256": "3e1567e690df1f261ab2bb402c143b849d7b72d1651a45347497aa8dbbff3ec8",
-      "revision": "3bffd151c64c2d615080cf6266a756b025638db4"
+      "path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v7_claude.json",
+      "sha256": "9b34986b97e1c09da1cbae10c3a757a52309ec0f1aaae8af0ce2528aaf666fe0",
+      "revision": "8f77ccd29d18b93097c741d318797b27b858b739"
     },
     "runtimeAllowed": false,
     "admissionStatus": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -855,7 +855,7 @@
         "doi": "10.1093/ajhp/zxaa036",
         "pmid": "32191793",
         "url": "https://doi.org/10.1093/ajhp/zxaa036",
-        "verified_locator": "Recomendaciones 10–12 (carga 20–35 mg/kg en críticos y 20–25 mg/kg en obesidad, por peso real, máximo 3.000 mg; B-II) y texto de administración (<= 5 mg/mL; >= 60 min o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos reacciones). Leído el 23/12/2026."
+        "verified_locator": "Recomendaciones 10–12 (carga 20–35 mg/kg en críticos y 20–25 mg/kg en obesidad, por peso real, máximo 3000 mg; B-II) y texto de administración (<= 5 mg/mL; >= 60 min o 10–15 mg/min, >= 1 h por 1000 mg; <= 10 mg/min, menos reacciones). Leído el 23/12/2026."
       },
       {
         "id": "CIMA-28824-86292-SOLUCORTEF",
@@ -1056,11 +1056,11 @@
     "key": "ictus-isquemico",
     "title": "Ictus isquémico agudo",
     "profileId": "tx-acute-ischemic-stroke-adult",
-    "profileVersion": "v2",
+    "profileVersion": "v3",
     "source": {
-      "path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_acute_ischemic_stroke_adult_v2.json",
-      "sha256": "0a6165864299bc3d096984d8a3e74d64278fdf022e95ec0f8306e35257f009c0",
-      "revision": "4eb50cac7b789826b73a8b7dee6a74a859d5e3df"
+      "path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_acute_ischemic_stroke_adult_v3_claude.json",
+      "sha256": "1f9099ad305b8dce7e574a07bf30d7602d6d4fabc155e3990181d21bdfea9b58",
+      "revision": "8f77ccd29d18b93097c741d318797b27b858b739"
     },
     "runtimeAllowed": false,
     "admissionStatus": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -1071,7 +1071,7 @@
       "capillary_glucose_mg_dl (OBLIGATORIO antes de IVT: descartar hipoglucemia simuladora `< 60 mg/dL`)",
       "blood_pressure_mmhg (umbral estricto `< 185/110` antes de IVT; `< 180/105` durante 24 h post-IVT; permisiva `< 220/120` sin IVT)",
       "weight_kg (OBLIGATORIO para 0,25 mg/kg TNK máx 25 mg o 0,9 mg/kg alteplasa máx 90 mg)",
-      "anticoagulants_inr_platelets (AVK con INR > 1,7 [o > 1,3 en RCM Actilyse PT §4.3], ACOD últimas 48 h sin ensayo normal, plaquetas < 100.000/µL)",
+      "anticoagulants_inr_platelets (AVK con INR > 1,7 [o > 1,3 en RCM Actilyse PT §4.3], ACOD últimas 48 h sin ensayo normal, plaquetas < 100000/µL)",
       "hemorrhage_contraindications (HIC previa, cirugía intracraneal/espinal < 3 m, sangrado activo, disección aórtica)",
       "lvo_endovascular_thrombectomy_candidacy (no demorar IVT en espera de trombectomía ni retrasar trombectomía por evaluar respuesta a IVT)"
     ],
@@ -1089,7 +1089,7 @@
             {
               "drug": "tenecteplase_ais_0_25_mg_kg",
               "regimen": "**Tenecteplasa `0,25 mg/kg` IV en bolo único de 5–10 s — TECHO MÁXIMO ABSOLUTO `25 mg` (`5 mL`)** (AHA/ASA 2026 / EMA `Metalyse 25 mg` / FDA `TNKase 25 mg` Mar 2025). **PROHIBIDO usar `0,4 mg/kg`** (ensayo NOR-TEST 2A detenido por exceso de HIC sintomática).",
-              "critical_vial_confusion_guard": "**PELIGRO CRÍTICO DE SOBREDOSIS 2× (VIAL `25 mg` ICTUS vs `50 mg` IAMCEST):** utilizar exclusivamente el vial **`25 mg` (`5.000 U`, reconstituido en `5 mL` API = `5 mg/mL`)** para ictus; NUNCA aplicar la tabla de IAMCEST (`30–50 mg`). Incompatible con soluciones glucosadas (`INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY`: lavar vía con NaCl 0,9 %); verificar hipersensibilidad a gentamicina (`ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY`)."
+              "critical_vial_confusion_guard": "**PELIGRO CRÍTICO DE SOBREDOSIS 2× (VIAL `25 mg` ICTUS vs `50 mg` IAMCEST):** utilizar exclusivamente el vial **`25 mg` (`5000 U`, reconstituido en `5 mL` API = `5 mg/mL`)** para ictus; NUNCA aplicar la tabla de IAMCEST (`30–50 mg`). Incompatible con soluciones glucosadas (`INTER-TENECTEPLASE-GLUCOSE-METALYSE-ONLY`: lavar vía con NaCl 0,9 %); verificar hipersensibilidad a gentamicina (`ALR-ALLERGY-GENTAMICIN-METALYSE-ONLY`)."
             },
             {
               "drug": "alteplase_ais_0_9_mg_kg",
@@ -1158,7 +1158,7 @@
       },
       {
         "id": "EMA-METALYSE-25MG-AIS",
-        "product": "Metalyse 25 mg (5.000 U) polvo para solución inyectable (EMA EU/1/00/169 — indicación ictus isquémico agudo <= 4,5 h: 0,25 mg/kg en 5 bandas ponderales, máx 25 mg / 5 mL; reconstituir en 5 mL API; incompatible glucosa; contiene trazas gentamicina)"
+        "product": "Metalyse 25 mg (5000 U) polvo para solución inyectable (EMA EU/1/00/169 — indicación ictus isquémico agudo <= 4,5 h: 0,25 mg/kg en 5 bandas ponderales, máx 25 mg / 5 mL; reconstituir en 5 mL API; incompatible glucosa; contiene trazas gentamicina)"
       },
       {
         "id": "CIMA-59494-PT-ACTILYSE",

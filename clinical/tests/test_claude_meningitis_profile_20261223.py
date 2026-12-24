@@ -14,7 +14,7 @@ MANIFEST = json.loads((ROOT / "references/claude-profile-revisions-20261223.json
 (REVISION,) = (r for r in MANIFEST["revisions"] if r["profile_id"] == PID)
 DIRECTORY = ROOT / "references" / REVISION["dir"]
 ROW = next(r for r in closure.p1_batches_report(batches=(2,))["profiles"] if r["profile_id"] == PID)
-BASE, CURRENT = (json.loads((DIRECTORY / name).read_text(encoding="utf-8")) for name in (REVISION["base_file"], ROW["file"]))
+BASE, CURRENT = (json.loads((DIRECTORY / name).read_text(encoding="utf-8")) for name in (REVISION["base_file"], REVISION["file"]))
 MAX_24H_MG, MAX_24H_WITHOUT_LEVELS_MG = 4000, 3000
 
 
@@ -24,7 +24,7 @@ def _medications(profile):
 
 class MeningitisProfile(unittest.TestCase):
     def test_revision_is_hash_pinned_review_only_and_keeps_its_base(self):
-        self.assertEqual((ROW["file"], ROW["structural_problems"], ROW["material_blockers"]), (REVISION["file"], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]))
+        self.assertEqual((ROW["file"], ROW["structural_problems"], ROW["material_blockers"]), (REVISION["superseded_by_file"], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]))
         for name, digest in ((REVISION["file"], REVISION["sha256"]), (REVISION["base_file"], REVISION["base_sha256"])):
             self.assertEqual(hashlib.sha256((DIRECTORY / name).read_bytes()).hexdigest(), digest, name)
         note = CURRENT["claude_code_revision"]
