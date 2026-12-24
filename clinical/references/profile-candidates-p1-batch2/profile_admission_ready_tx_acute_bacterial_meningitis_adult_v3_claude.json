@@ -16,7 +16,7 @@
   "last_checked_modified": false,
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
-  "self_review_disclosure": "Perfil P1 Lote 2 estructurado y contrastado con fuentes primarias (ESCMID 2016, NICE NG240 2024, CIMA AEMPS) por Gemini; NO constituye validación clínica independiente humana. La versión v2 es una revisión técnica de Claude Code sobre v1 (ver `claude_code_revision`): no es una entrega de Gemini ni validación clínica independiente humana.",
+  "self_review_disclosure": "Perfil P1 Lote 2 estructurado y contrastado con fuentes primarias (ESCMID 2016, NICE NG240 2024, CIMA AEMPS) por Gemini; NO constituye validación clínica independiente humana. La versión v2 es una revisión técnica de Claude Code sobre v1 (ver `claude_code_revision`): no es una entrega de Gemini ni validación clínica independiente humana. La versión v3 añade SRM-01 a SRM-05, también como revisión técnica de Claude Code.",
   "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
@@ -93,6 +93,35 @@
       "id": "RICARD-2007-VANCOMYCIN-CSF",
       "citation": "Ricard JD, et al. Levels of vancomycin in cerebrospinal fluid of adult patients receiving adjunctive corticosteroids to treat pneumococcal meningitis. Clin Infect Dis. 2007.",
       "doi": "10.1086/510390"
+    },
+    {
+      "id": "IDSA-2011-MRSA",
+      "citation": "Liu C, et al. Clinical practice guidelines by the Infectious Diseases Society of America for the treatment of methicillin-resistant Staphylococcus aureus infections in adults and children. Clin Infect Dis. 2011.",
+      "doi": "10.1093/cid/ciq146",
+      "verified_locator": "Rec. 49 y 50: meningitis por SARM, vancomicina 2 semanas (B-II) y alternativas; rec. 61 y 63: carga y valle de 15–20 mg/L."
+    },
+    {
+      "id": "UK-2021-MRSA",
+      "citation": "Guía británica de tratamiento de las infecciones por SARM. JAC Antimicrob Resist. 2021.",
+      "doi": "10.1093/jacamr/dlaa114",
+      "verified_locator": "§4.7.2: vancomicina (fuerte), rifampicina en infección grave (débil) y no usar linezolid (fuerte)."
+    },
+    {
+      "id": "IDSA-2017-HEALTHCARE-ASSOCIATED-VENTRICULITIS-MENINGITIS",
+      "citation": "Tunkel AR, et al. 2017 Infectious Diseases Society of America clinical practice guidelines for healthcare-associated ventriculitis and meningitis. Clin Infect Dis. 2017.",
+      "doi": "10.1093/cid/ciw861",
+      "verified_locator": "Rec. 42, 44, 45 y 60. Población asociada a la asistencia: fuera del alcance de este perfil, solo contraste."
+    },
+    {
+      "id": "S-AUREUS-COMMUNITY-MENINGITIS-COHORT-2023",
+      "citation": "Cohorte de Dinamarca y Países Bajos, 111 episodios de meningitis comunitaria por Staphylococcus aureus. J Infect. 2023.",
+      "doi": "10.1016/j.jinf.2023.01.022",
+      "verified_locator": "Resumen: endocarditis 49 %, espondilodiscitis 39 %, mortalidad 35 %. No separa SARM."
+    },
+    {
+      "id": "CIMA-80679-79295-LINEZOLID-IV",
+      "product": "Linezolid Normon (`CIMA 80679`, 05/2026) & Kabi (`CIMA 79295`, 03/2026) `600 mg/300 mL` ES (`600 mg` c/12 h, `30–120 min`; meningitis no figura en §4.1)",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/80679/FT_80679.html"
     }
   ],
   "required_inputs": [
@@ -105,7 +134,10 @@
     "hsv_encephalitis_suspected (fiebre + alteración conductual/focalidad temporal/crisis -> añadir **Aciclovir `10 mg/kg` IV c/8 h**)",
     "petechial_purpuric_rash_or_meningococcal_suspicion (aislamiento de gotas inmediato + notificación salud pública + quimioprofilaxis contactos)",
     "vancomycin_levels_available (si NO se pueden medir: máximo **`3 g`** en 24 h, MDV-02)",
-    "vancomycin_total_last_24h_mg (todo lo administrado, **incluida la carga**; máximo **`4 g`** en 24 h con función renal normal, MDV-01 y MDV-03)"
+    "vancomycin_total_last_24h_mg (todo lo administrado, **incluida la carga**; máximo **`4 g`** en 24 h con función renal normal, MDV-01 y MDV-03)",
+    "s_aureus_suspected_or_isolated (cocos grampositivos en racimos en LCR o sangre, *S. aureus* en hemocultivos, endocarditis o infección vertebral conocida o sospechada, SARM previo conocido, inyección de drogas o traumatismo craneal penetrante -> **no retirar la vancomicina** hasta conocer la sensibilidad a meticilina, SRM-02)",
+    "mrsa_vancomycin_mic_mg_l (SARM confirmado: CMI de vancomicina **`> 2 mg/L`** -> valorar linezolid con Infecciosas, SRM-03)",
+    "vancomycin_contraindicated_and_maoi_serotonergic_or_vasopressor_therapy (antes de linezolid: IMAO actual o en las `2 semanas` previas lo bloquea, `ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`)"
   ],
   "treatment_and_pharmacological_preparation": {
     "initial_measures": [
@@ -153,6 +185,26 @@
             "regimen": "Sustituir betalactámicos por **Moxifloxacino `400 mg` IV c/24 h** (o cloranfenicol/aztreonam según protocolo local) + **Vancomicina IV** (máximo **`4 g`** en 24 h con función renal normal, o **`3 g`** si no se pueden medir niveles, carga incluida (MDV-01 a MDV-03)) + **Cotrimoxazol IV** (`10–20 mg/kg/d` componente TMP en 3–4 dosis) para cubrir *Listeria* (o **Meropenem `2 g` IV c/8 h** si alergia no-SCAR a penicilinas tolerando carbapenem)."
           }
         ]
+      },
+      {
+        "stratum_id": "meningitis-community-mrsa-confirmed",
+        "eligibility": "Meningitis comunitaria del adulto con **SARM confirmado** en LCR, o en hemocultivos de un paciente con meningitis. NO aplicar a niños ni a meningitis asociada a la asistencia (derivación, drenaje, neurocirugía). *S. aureus* sensible a meticilina: sin pauta en este perfil, decidir con Infecciosas.",
+        "medications": [
+          {
+            "drug": "vancomycin_iv_mrsa",
+            "regimen": "**Vancomicina IV (`CIMA 73785/85651`)** (SRM-01; IDSA 2011, B-II; ESCMID 2016): carga **`25–30 mg/kg`** (máx `2 g/dosis`, `<= 10 mg/min`) si aún no se ha administrado, y `15–20 mg/kg` c/8–12 h (máx `2 g/dosis`) para un **valle de `15–20 mg/L`**. Máximo **`4 g`** en 24 h con función renal normal, o **`3 g`** si no se pueden medir niveles, carga incluida (MDV-01 a MDV-03). **Duración: al menos `14 días`** (consenso de panel, sin estudios comparativos); prolongar con Infecciosas si hay foco (SRM-05)."
+          },
+          {
+            "drug": "linezolid_iv_mrsa_alternative",
+            "condition": "Vancomicina contraindicada, CMI de vancomicina `> 2 mg/L` (ESCMID 2016) o fracaso con vancomicina (inferencia). **Decidir con Infecciosas** (SRM-03).",
+            "regimen": "**Linezolid `600 mg` IV cada `12 h` en lugar de vancomicina** (IDSA 2011, B-II; ESCMID 2016), `300 mL` en `30–120 min` (`CIMA 80679/79295`). **USO FUERA DE FICHA: meningitis no figura en §4.1.** **La guía británica de 2021 recomienda NO usarlo (fuerte): no es bactericida.** **BLOQUEADO con IMAO o en las 2 semanas siguientes** (`ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`); contraindicado con serotoninérgicos, incluidos opioides, salvo que sea absolutamente necesario; con vasopresores, control estrecho de la tensión arterial. No mezclar en la misma vía con ceftriaxona, cotrimoxazol, fenitoína ni diazepam: lavar antes y después (§6.2). Ficha: máximo `28 días`; se han notificado convulsiones e hiponatremia (§4.4)."
+          },
+          {
+            "drug": "rifampicin_cotrimoxazole_or_daptomycin_infectious_diseases_only",
+            "condition": "Solo si lo decide Infecciosas (SRM-04).",
+            "regimen": "**Sin pauta automática en este perfil.** Rifampicina: solo añadida, **NUNCA sola** (ESCMID 2016); reduce un `32 %` la exposición (AUC) a linezolid (`CIMA 80679` §4.5) y tiene interacciones relevantes. Cotrimoxazol y daptomicina: rescate, con evidencia limitada a casos (ESCMID 2016). La dosis la fija Infecciosas: las guías y las fichas no coinciden (ver matriz de discrepancias)."
+          }
+        ]
       }
     ]
   },
@@ -173,6 +225,10 @@
       {
         "id": "ALR-CEFOTAXIME-RAPID-CVC-ARRHYTHMIA",
         "resolution": "Perfundir cefotaxima `2 g` en `20–60 min` (arritmias por inyección rápida en CVC)."
+      },
+      {
+        "id": "ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB",
+        "resolution": "Linezolid es inhibidor reversible de la MAO: contraindicado con IMAO o en las 2 semanas siguientes. Con vasopresores, simpaticomiméticos o dopaminérgicos, y en estado confusional agudo, solo con control estrecho de la tensión arterial (`CIMA 80679/79295` §4.3). Con serotoninérgicos, incluidos ISRS y opioides, contraindicado salvo que sea absolutamente necesario, y entonces con vigilancia del síndrome serotoninérgico (§4.4; Infomed 31785 §4.4)."
       }
     ],
     "resolved_additional_alerts": [
@@ -189,10 +245,13 @@
   "monitoring_reassessment_and_disposition": {
     "monitoring": [
       "Nivel de consciencia (GCS), focalidad, pupilas, crisis, PA/FC, SpO2, lactato, coagulación (CID en meningococemia), Na+ (SIADH) y niveles de vancomicina.",
-      "Vancomicina: sumar todo lo administrado en las últimas 24 h, incluida la carga, antes de cada dosis; vigilar creatinina y diuresis. El riesgo renal ya aumenta con `4 g/día`: el máximo no equivale a una dosis segura."
+      "Vancomicina: sumar todo lo administrado en las últimas 24 h, incluida la carga, antes de cada dosis; vigilar creatinina y diuresis. El riesgo renal ya aumenta con `4 g/día`: el máximo no equivale a una dosis segura.",
+      "SARM: valle de vancomicina de `15–20 mg/L`. Con linezolid: hemograma semanal, sodio si hay riesgo de hiponatremia, tensión arterial estrecha con vasopresores y vigilancia de convulsiones y de síndrome serotoninérgico (`CIMA 80679/79295` §4.4)."
     ],
     "reassessment": [
-      "Ajustar/desescalar antibióticos y decidir continuidad o suspensión de dexametasona (4 días si neumococo/Hib; suspender si Listeria) en cuanto se disponga de Gram/PCR/cultivo de LCR y hemocultivos."
+      "Ajustar/desescalar antibióticos y decidir continuidad o suspensión de dexametasona (4 días si neumococo/Hib; suspender si Listeria) en cuanto se disponga de Gram/PCR/cultivo de LCR y hemocultivos.",
+      "**Sospecha de *S. aureus*** (cocos grampositivos en racimos en LCR o sangre, *S. aureus* en hemocultivos, endocarditis o infección vertebral conocida o sospechada, SARM previo conocido, inyección de drogas o traumatismo craneal penetrante): **no retirar la vancomicina hasta conocer la sensibilidad a meticilina** (SRM-02). Si no se había iniciado, consultar de inmediato con Infecciosas.",
+      "***S. aureus* en LCR**, sensible o resistente a meticilina: repetir hemocultivos, ecocardiograma y consulta a Infecciosas; RM de columna si hay dolor vertebral o déficit neurológico; Neurocirugía si hay colección o déficit; prolongar el tratamiento si hay foco (SRM-05). Suspender dexametasona: es un patógeno distinto de neumococo y Hib."
     ],
     "disposition": {
       "primary_destination": "Ingreso hospitalario en aislamiento de gotas (24 h) o **UCI** si `GCS < 12`, shock séptico, crisis, compromiso respiratorio o púrpura fulminante.",
@@ -332,6 +391,98 @@
         "trough_mg_l": 9
       },
       "expected": "Valle por debajo de `15–20 mg/L` con `4000 mg` en 24 h: el perfil no propone más dosis (MDV-01). Decisión de Infecciosas o UCI."
+    },
+    {
+      "case_id": "MEN-POS-03",
+      "type": "positive_mrsa_confirmed_vancomycin",
+      "input": {
+        "csf_pathogen_confirmed": "Staphylococcus_aureus",
+        "methicillin_resistant": true,
+        "renal_function": "normal",
+        "weight_kg": 70,
+        "vancomycin_levels_available": true,
+        "proposed_mg_per_kg": 15,
+        "interval_h": 12
+      },
+      "expected": "Vancomicina `1050 mg` cada `12 h` = `2100 mg` en 24 h, por debajo de `4000 mg`: permitido. Valle de `15–20 mg/L` y al menos `14 días` (SRM-01)."
+    },
+    {
+      "case_id": "MEN-POS-04",
+      "type": "positive_s_aureus_in_csf_search_for_focus",
+      "input": {
+        "csf_pathogen_confirmed": "Staphylococcus_aureus",
+        "methicillin_resistant": null,
+        "dexamethasone_active": true,
+        "back_pain": true
+      },
+      "expected": "Mantener vancomicina hasta conocer la sensibilidad (SRM-02), suspender dexametasona, repetir hemocultivos, ecocardiograma, RM de columna y consulta a Infecciosas (SRM-05)."
+    },
+    {
+      "case_id": "MEN-NEG-04",
+      "type": "negative_stop_vancomycin_before_methicillin_susceptibility",
+      "input": {
+        "csf_gram": "gram_positive_cocci_in_clusters",
+        "methicillin_susceptibility": "pending",
+        "proposed_action": "stop_vancomycin"
+      },
+      "expected": "BLOQUEO: no retirar la vancomicina hasta conocer la sensibilidad a meticilina (SRM-02)."
+    },
+    {
+      "case_id": "MEN-NEG-05",
+      "type": "negative_linezolid_with_maoi_blocked",
+      "input": {
+        "csf_pathogen_confirmed": "Staphylococcus_aureus",
+        "methicillin_resistant": true,
+        "vancomycin_contraindicated": true,
+        "maoi_active_or_last_14_days": true,
+        "proposed_drug": "linezolid_iv"
+      },
+      "expected": "BLOQUEO `ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`: no administrar linezolid; decidir la alternativa con Infecciosas (SRM-04)."
+    },
+    {
+      "case_id": "MEN-NEG-06",
+      "type": "negative_rifampicin_monotherapy",
+      "input": {
+        "csf_pathogen_confirmed": "Staphylococcus_aureus",
+        "methicillin_resistant": true,
+        "proposed_regimen": "rifampicin_only"
+      },
+      "expected": "BLOQUEO: rifampicina nunca sola y solo si la decide Infecciosas (SRM-04)."
+    },
+    {
+      "case_id": "MEN-BND-06",
+      "type": "boundary_vancomycin_mic_equal_to_threshold",
+      "input": {
+        "csf_pathogen_confirmed": "Staphylococcus_aureus",
+        "methicillin_resistant": true,
+        "vancomycin_mic_mg_l": 2,
+        "vancomycin_contraindicated": false,
+        "vancomycin_failure": false
+      },
+      "expected": "CMI de `2 mg/L`: no supera el umbral (`> 2 mg/L`); mantener vancomicina y consultar con Infecciosas (SRM-01, SRM-03)."
+    },
+    {
+      "case_id": "MEN-BND-07",
+      "type": "boundary_vancomycin_mic_above_threshold",
+      "input": {
+        "csf_pathogen_confirmed": "Staphylococcus_aureus",
+        "methicillin_resistant": true,
+        "vancomycin_mic_mg_l": 4,
+        "maoi_active_or_last_14_days": false
+      },
+      "expected": "CMI de `4 mg/L`: linezolid `600 mg` IV cada `12 h` en lugar de vancomicina, decidido con Infecciosas; mostrar uso fuera de ficha y la recomendación británica en contra (SRM-03)."
+    },
+    {
+      "case_id": "MEN-BND-08",
+      "type": "boundary_linezolid_with_vasopressor",
+      "input": {
+        "csf_pathogen_confirmed": "Staphylococcus_aureus",
+        "methicillin_resistant": true,
+        "vancomycin_contraindicated": true,
+        "maoi_active_or_last_14_days": false,
+        "norepinephrine_infusion": true
+      },
+      "expected": "Linezolid solo con control estrecho de la tensión arterial (`ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`), decidido con Infecciosas."
     }
   ],
   "remaining_external_gates": [
@@ -355,10 +506,33 @@
           "EU_ESCMID_2016": "10–20 mg/kg cada 8–12 h para un valle de 15–20 mg/L, sin máximo diario (doi:10.1016/j.cmi.2016.01.007).",
           "UK_JOINT_SOCIETIES_2016": "15–20 mg/kg cada 12 h, valle de 15–20 mg/L, sin máximo diario (https://www.journalofinfection.com/article/S0163-4453(16)00024-4/fulltext).",
           "US_IDSA_2017_HEALTHCARE_ASSOCIATED": "30–60 mg/kg/día en adultos, sin máximo en gramos; opción de 15 mg/kg de carga y 60 mg/kg/día en perfusión continua. Meningitis asociada a la asistencia (https://academic.oup.com/cid/article/64/6/e34/2996079).",
-          "US_ASHP_IDSA_PIDS_SIDP_2020": "En obesidad, la dosis empírica no suele superar 4500 mg/día (B-II); vigilar pronto y a menudo la AUC, sobre todo por encima de 4000 mg/día (A-II). SARM grave (doi:10.1093/ajhp/zxaa036).",
+          "US_ASHP_IDSA_PIDS_SIDP_2020": "En obesidad, la dosis empírica no suele superar 4.500 mg/día (B-II); vigilar pronto y a menudo la AUC, sobre todo por encima de 4.000 mg/día (A-II). SARM grave (doi:10.1093/ajhp/zxaa036).",
           "NATIONAL_LABELS_ES": "15–20 mg/kg cada 8–12 h, no exceder 2 g por dosis; sin máximo diario intravenoso general para el adulto (CIMA 85651, 73785 y 78672, §4.2)."
         },
         "evidence_based_resolution": "Aceptado por el propietario el 23/12/2026: máximo de 4 g en 24 h con función renal normal (MDV-01), de 3 g si no se pueden medir niveles (MDV-02), y la carga cuenta en las primeras 24 h (MDV-03, inferencia de seguridad). La pauta de 60 mg/kg/día en perfusión continua queda registrada y no se aplica. Ningún estudio encontrado compara máximos diarios en meningitis."
+      },
+      {
+        "topic": "Linezolid en meningitis por SARM del adulto",
+        "positions": {
+          "US_IDSA_2011": "Alternativa a vancomicina: 600 mg cada 12 h (B-II) (doi:10.1093/cid/ciq146, rec. 50).",
+          "EU_ESCMID_2016": "Si la CMI de vancomicina es > 2 mg/L o hay contraindicación (doi:10.1016/j.cmi.2016.01.007).",
+          "UK_2021": "No usar linezolid (fuerte): no es bactericida. Calidad de la evidencia 4 (doi:10.1093/jacamr/dlaa114, §4.7.2).",
+          "US_IDSA_2017_HEALTHCARE_ASSOCIATED": "Si no puede usarse vancomicina (fuerte, baja); alternativa si la CMI es ≥ 1 mg/L. Meningitis asociada a la asistencia (doi:10.1093/cid/ciw861, rec. 42 y 45).",
+          "INTL_WHO_2026": "Sin pauta para S. aureus (manual práctico, tablas 10 y 11).",
+          "NATIONAL_LABELS_ES_PT_US": "Meningitis no figura entre las indicaciones (CIMA 80679 y 79295; Infomed 31785; ANDA219558 y ANDA204764)."
+        },
+        "evidence_based_resolution": "Aceptado por el propietario el 24/12/2026 (SRM-03): linezolid solo si la vancomicina está contraindicada, su CMI es > 2 mg/L o fracasa, decidido con Infecciosas y con la posición británica visible. Los estudios que lo comparan con vancomicina son sobre todo de infección asociada a la asistencia: aplicarlos a la comunitaria es una extrapolación."
+      },
+      {
+        "topic": "Rifampicina, cotrimoxazol, daptomicina y duración en meningitis por SARM del adulto",
+        "positions": {
+          "US_IDSA_2011": "Vancomicina 2 semanas (B-II); algunos expertos añaden rifampicina, 600 mg/día o 300–450 mg cada 12 h (B-III); cotrimoxazol, 5 mg/kg de trimetoprima cada 8–12 h (C-III).",
+          "EU_ESCMID_2016": "Puede considerarse añadir rifampicina, nunca sola; cotrimoxazol o daptomicina de rescate, solo casos; al menos 14 días, sin estudios comparativos.",
+          "UK_2021": "Considerar rifampicina añadida en infección grave (débil).",
+          "US_IDSA_2017_HEALTHCARE_ASSOCIATED": "Puede considerarse rifampicina (débil, baja); daptomicina o cotrimoxazol si no puede usarse vancomicina (fuerte, baja); 10–14 días.",
+          "NATIONAL_LABELS_ES": "Rifampicina IV: 900–1200 mg/día en 2 perfusiones, distinta de IDSA (CIMA 56487). Cotrimoxazol IV: máximo 320 mg de trimetoprima por dosis, menos de 5 mg/kg por encima de 64 kg (CIMA 54920). Meningitis no figura en cotrimoxazol ni en daptomicina (CIMA 85316)."
+        },
+        "evidence_based_resolution": "Aceptado por el propietario el 24/12/2026: solo si lo decide Infecciosas, sin pauta automática y rifampicina nunca sola (SRM-04); al menos 14 días (SRM-01). Las dosis quedan registradas y no se aplican."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -374,7 +548,8 @@
         "Ceftriaxona Normon `1000 mg` (`CIMA 62635`: `2 g` c/12 h, `INTER-CEFTRIAXONE-CALCIUM-IV`) & Cefotaxima (`CIMA 57720`: `2 g` c/4–6 h)",
         "Ampicilina Antibiotice `1 g` (`CIMA 89095`: `2 g` c/4 h en `20–30 min`, `66 mg Na+/g`, alerta convulsiones por inyección rápida)",
         "Vancomicina Pfizer (`CIMA 73785`) & Normon (`CIMA 85651`) `1000 mg` (`<= 10 mg/min`)",
-        "Fortecortín `4 mg/mL` / `40 mg/5 mL` (`CIMA 36225/57036`: `4 mg` fosfato = `3,33 mg` base)"
+        "Fortecortín `4 mg/mL` / `40 mg/5 mL` (`CIMA 36225/57036`: `4 mg` fosfato = `3,33 mg` base)",
+        "Linezolid `600 mg/300 mL`: Normon (`CIMA 80679`, rev. 05/2026) y Kabi (`CIMA 79295`, rev. 03/2026); `600 mg` c/12 h en `30–120 min`; contraindicado con IMAO. Meningitis: no figura en §4.1"
       ],
       "extrapolation_guard": "No extrapolar CIMA ES (`89095`, `85651`) a PT ni FDA US."
     },
@@ -383,7 +558,8 @@
       "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_AMP_VANCO_GUARD",
       "verified_products": [
         "Ceftriaxona `1000 mg` IV (RCM armonizado INFARMED PT, `INTER-CEFTRIAXONE-CALCIUM-IV`)",
-        "Dexametasona Kabi `4 mg/mL` PT (`4 mg` fosfato = `3,33 mg` base)"
+        "Dexametasona Kabi `4 mg/mL` PT (`4 mg` fosfato = `3,33 mg` base)",
+        "Zyvoxid `2 mg/ml` (Infomed 31785): `600 mg` c/12 h; contraindicado con IMAO. Meningitis: no figura en §4.1"
       ],
       "unverified_national_product_ids": "Ampicilina IV y vancomicina IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel de product_id comercial PT; las guardas universales de velocidad y cobertura Listeria permanecen activas).",
       "extrapolation_guard": "No extrapolar CIMA ES (`89095`, `85651`) ni FDA US a Portugal."
@@ -395,7 +571,8 @@
         "Ceftriaxone Sodium for Injection (`NDA 050585`: `2 g IV q12h`; calcium-incompatible)",
         "Vancomycin HCl for Injection (`25–30 mg/kg` load, `15–20 mg/kg q8–12h`, `<= 10 mg/min`)",
         "Ampicillin Sodium for Injection (`2 g IV q4h` in `> 50 y`, pregnancy, or immunocompromised)",
-        "Dexamethasone Sodium Phosphate Injection `4 mg/mL` / `10 mg/mL` (`10 mg IV q6h × 4 d`)"
+        "Dexamethasone Sodium Phosphate Injection `4 mg/mL` / `10 mg/mL` (`10 mg IV q6h × 4 d`)",
+        "Linezolid Injection `600 mg` IV q12h over `30–120 min` (ANDA219558, Caplin; ANDA204764, Hp Halden); contraindicated with MAOI or within two weeks. Meningitis is not a labelled indication"
       ],
       "extrapolation_guard": "No extrapolar presentaciones FDA US a ES/PT."
     },
@@ -405,48 +582,55 @@
     }
   },
   "claude_code_revision": {
-    "authored_by": "Claude Code (owner-authorised 2026-12-23, «Si» a MDV-01, MDV-02 y MDV-03); NOT a Gemini delivery and not in any Gemini registry",
+    "authored_by": "Claude Code (owner-authorised 2026-12-23, «Si» a MDV-01, MDV-02 y MDV-03; 2026-12-24, «SÍ a SRM-01 a SRM-05»); NOT a Gemini delivery and not in any Gemini registry",
     "base_file": "profile_admission_ready_tx_acute_bacterial_meningitis_adult_v1.json",
     "base_sha256": "74b3ada437d1b4648a30c28eac37cb6298c5f33019137df32ad15305c08714e5",
     "decisions_applied": [
       "MDV-01: máximo de 4 g de vancomicina en 24 h con función renal normal; si los niveles quedan bajos con 4 g, el perfil no propone más dosis y deciden Infecciosas o UCI («Si», 23/12/2026)",
       "MDV-02: máximo de 3 g en 24 h si no se pueden medir niveles («Si», 23/12/2026)",
-      "MDV-03: la carga cuenta en el total de las primeras 24 h («Si», 23/12/2026)"
+      "MDV-03: la carga cuenta en el total de las primeras 24 h («Si», 23/12/2026)",
+      "SRM-01: SARM confirmado, vancomicina IV con la pauta y los máximos ya aprobados, valle de 15–20 mg/L y al menos 14 días («SÍ a SRM-01 a SRM-05», 24/12/2026)",
+      "SRM-02: si se sospecha S. aureus, no retirar la vancomicina hasta conocer la sensibilidad a meticilina («SÍ a SRM-01 a SRM-05», 24/12/2026)",
+      "SRM-03: linezolid 600 mg IV cada 12 h en lugar de vancomicina, decidido con Infecciosas, si está contraindicada, su CMI es > 2 mg/L o fracasa; bloqueado con IMAO («SÍ a SRM-01 a SRM-05», 24/12/2026)",
+      "SRM-04: rifampicina, cotrimoxazol y daptomicina solo si lo decide Infecciosas, sin pauta automática; rifampicina nunca sola («SÍ a SRM-01 a SRM-05», 24/12/2026)",
+      "SRM-05: S. aureus en LCR, repetir hemocultivos, ecocardiograma y consulta a Infecciosas; RM de columna si hay dolor vertebral o déficit; Neurocirugía si hay colección o déficit; prolongar si hay foco («SÍ a SRM-01 a SRM-05», 24/12/2026)"
     ],
     "evidence": [
-      "MDV-01 a MDV-03: evidencia en clinical/qa/MENINGITIS_VANCOMYCIN_DAILY_MAX_20261223.md"
+      "MDV-01 a MDV-03: evidencia en clinical/qa/MENINGITIS_VANCOMYCIN_DAILY_MAX_20261223.md",
+      "SRM-01 a SRM-05: evidencia en clinical/qa/MENINGITIS_MRSA_20261224.md"
     ],
     "changes_after_owner_decision": [
-      "Máximo de vancomicina en 24 h en los tres esquemas que la incluyen, dos entradas requeridas, una línea de monitorización, tres fuentes, una entrada de discrepancias y cuatro casos."
+      "Máximo de vancomicina en 24 h en los tres esquemas que la incluyen, dos entradas requeridas, una línea de monitorización, tres fuentes, una entrada de discrepancias y cuatro casos.",
+      "Estrato de SARM confirmado con tres opciones, tres entradas requeridas, una referencia de interacción, una línea de monitorización, dos de reevaluación, cinco fuentes, dos entradas de discrepancias, linezolid en los adaptadores ES, PT y US, y ocho casos."
     ],
     "inferences": [
       "MDV-03 es una inferencia de seguridad: la OMS no propone carga ni aclara si cuenta.",
       "Derivar a Infecciosas o UCI cuando los niveles quedan bajos con 4 g no figura en la OMS.",
-      "Cada 8 h, el máximo de 4 g actúa por encima de unos 67 kg (a 20 mg/kg) u 89 kg (a 15 mg/kg)."
+      "Cada 8 h, el máximo de 4 g actúa por encima de unos 67 kg (a 20 mg/kg) u 89 kg (a 15 mg/kg).",
+      "La lista de criterios de sospecha de S. aureus (SRM-02) es una síntesis: ninguna guía leída la da completa.",
+      "Linezolid tras fracaso de vancomicina (SRM-03) es una inferencia.",
+      "Las pruebas concretas de SRM-05 son una recomendación propia: ESCMID pide buscar otros focos.",
+      "Aplicar la pauta cuando el SARM solo se aísla en hemocultivos de un paciente con meningitis es una inferencia."
     ],
     "unresolved": [
-      "Meningitis por SARM y meningitis asociada a la asistencia, neurocirugía o derivación: el perfil sigue sin pauta propia.",
+      "Meningitis asociada a la asistencia, neurocirugía o derivación: el perfil sigue sin pauta propia.",
       "El adaptador US atribuye 25–30 mg/kg y 15–20 mg/kg al producto; las etiquetas consultadas en openFDA indican 2 g/día como dosis habitual del adulto. Sin modificar.",
-      "Dosis de vancomicina en las guías española (SEIMC) y francesa (SPILF): no verificadas."
+      "Dosis de vancomicina en las guías española (SEIMC) y francesa (SPILF): no verificadas.",
+      "S. aureus sensible a meticilina: sin pauta en el perfil.",
+      "Sospecha de S. aureus sin vancomicina iniciada: SRM-02 solo regula no retirarla.",
+      "Guías alemana y francesa, y proporción de SARM en la meningitis comunitaria: no verificadas."
     ],
-    "unchanged": "Dosis por kg, carga máxima de 2 g (VAN-01), velocidad e intervalos de vancomicina, y el resto de fármacos, productos, interacciones y alertas de v1.",
-    "owner_clinical_acceptance": "MDV-01_MDV-02_AND_MDV-03_ACCEPTED_2026-12-23",
+    "unchanged": "Todas las dosis, máximos, velocidades, productos, interacciones y alertas de v2.",
+    "owner_clinical_acceptance": "SRM-01_TO_SRM-05_ACCEPTED_2026-12-24; MDV-01_MDV-02_AND_MDV-03_ACCEPTED_2026-12-23",
     "owner_request_literal": "«Si» a «¿Preparo la evidencia del máximo diario de vancomicina en meningitis del adulto?»",
     "owner_question_literal": "¿Aceptas MDV-01, MDV-02 y MDV-03 para la vancomicina en meningitis del adulto?",
     "owner_response_literal": "Si",
     "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
-    "runtime_allowed": false
-  },
-  "claude_code_format_revision": {
-    "authored_by": "Claude Code (decisión del propietario OP-06, 23/12/2026); NOT a Gemini delivery and not in any Gemini registry",
-    "base_file": "profile_admission_ready_tx_acute_bacterial_meningitis_adult_v2_claude.json",
-    "base_sha256": "8ed08e56e296477cb9df9a1d28f8c98e0c77ce36e8d588f3b9d6b7bf90d67733",
-    "decisions_applied": [
-      "solo formato de cifras, OP-06, #209/8018631813"
-    ],
-    "figures_rewritten": 2,
-    "clinical_values_changed": false,
     "runtime_allowed": false,
-    "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+    "supersedes_file": "profile_admission_ready_tx_acute_bacterial_meningitis_adult_v2_claude.json",
+    "supersedes_sha256": "8ed08e56e296477cb9df9a1d28f8c98e0c77ce36e8d588f3b9d6b7bf90d67733",
+    "owner_request_literal_v3": "Preparar la evidencia de meningitis por SARM",
+    "owner_question_literal_v3": "¿Aceptas SRM-01 a SRM-05 para la meningitis comunitaria por SARM del adulto (SÍ o NO a cada una)?",
+    "owner_response_literal_v3": "SÍ a SRM-01 a SRM-05"
   }
 }

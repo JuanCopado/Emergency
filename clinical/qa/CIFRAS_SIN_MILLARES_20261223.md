@@ -1,41 +1,42 @@
 # Cifras clínicas sin separador de millares · 23/12/2026
 
-**CLINICALLY_PENDING · runtime_allowed=false.** Decisión del propietario OP-06 (#209, comentario 8018631813): los millares no llevan punto ni coma y el original usa punto decimal. **Solo formato: ningún valor ni palabra cambia.** Base: `69e3ca0`.
+**CLINICALLY_PENDING · runtime_allowed=false.** Decisión del propietario OP-06 (#209, comentario 8018631813): los millares no llevan punto ni coma y el original usa punto decimal. **Solo formato: ningún valor ni palabra cambia.** Base del inventario: `5902f40` (tronco integrado).
 
 ## Qué se ha cambiado
 - **Perfiles:** 27 perfiles vigentes (de 51) tienen versión nueva `*_claude` con 124 cifras reescritas. Las versiones anteriores quedan byte a byte. Registro: `clinical/references/claude-profile-revisions-20261223-cifras.json`. Cada versión nueva cambia además `profile_version` y añade `claude_code_format_revision`.
+- **Meningitis:** el tronco (`5902f40`, PR #357) trajo antes una `v3_claude` con contenido clínico nuevo (SARM); queda byte a byte y el formato es la `v4_claude`, derivada de ella.
 - **Punteros:** preparaciones de adjudicación (P1 por lotes y v6), `CANDIDATE_FILES_V6`, matriz de alta `v5_claude` (la v4 queda intacta; solo mueve tres punteros).
 - **App:** `adultPlanSources.json`, 9 cifras; en TEP/TVP, sepsis e ictus cambian también `profileVersion` y `source` (ruta, huella y commit).
 
 | Perfil (versión anterior → nueva) | Cifras |
 |---|---:|
-| `tx-anaphylaxis-adult-pediatric` (2 → v3) | 1 |
-| `tx-dka-hhs-adult` (3 → v4) | 2 |
-| `tx-sepsis-septic-shock-adult` (6_claude → v7) | 6 |
-| `tx-acute-ischemic-stroke-adult` (2 → v3) | 5 |
-| `tx-status-epilepticus-adult-pediatric` (4 → v5) | 29 |
-| `tx-acute-bacterial-meningitis-adult` (2_claude → v3) | 2 |
-| `tx-nste-acs-adult` (2 → v3) | 3 |
-| `tx-acute-adrenal-crisis-adult` (2 → v3) | 1 |
-| `tx-acetaminophen-and-opioid-overdose-adult` (1 → v2) | 1 |
-| `tx-major-trauma-hemorrhagic-shock-adult` (1 → v2) | 3 |
-| `tx-acute-pancreatitis-and-cholangitis-adult` (9_claude → v10) | 3 |
-| `tx-thyroid-storm-and-myxedema-coma-adult` (4 → v5) | 2 |
-| `tx-pediatric-bronchiolitis-and-febrile-infant-sepsis` (2 → v3) | 1 |
-| `tx-obstetric-emergencies-preeclampsia-eclampsia-pph` (2 → v3) | 3 |
-| `tx-high-risk-acute-headache-gca-and-cvt-adult` (2 → v3) | 3 |
-| `tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult` (3 → v4) | 1 |
-| `tx-major-burns-and-smoke-inhalation-adult` (2 → v3) | 2 |
-| `tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult` (1 → v2) | 1 |
-| `tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric` (2 → v3) | 1 |
-| `tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult` (3 → v4) | 20 |
-| `tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult` (3 → v4) | 1 |
-| `tx-infective-endocarditis-and-septic-arthritis-adult` (3 → v4) | 1 |
-| `tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult` (2 → v3) | 1 |
-| `tx-pediatric-critical-status-epilepticus-dka-and-intussusception` (4 → v5) | 5 |
-| `tx-stemi-acute-phase-adult` (5 → v6) | 17 |
-| `tx-atrial-fibrillation-rvr-adult` (3 → v4) | 1 |
-| `tx-pulmonary-embolism-dvt-adult` (4 → v5) | 8 |
+| `tx-anaphylaxis-adult-pediatric` (v2 → v3) | 1 |
+| `tx-dka-hhs-adult` (v3 → v4) | 2 |
+| `tx-sepsis-septic-shock-adult` (v6 → v7) | 6 |
+| `tx-acute-ischemic-stroke-adult` (v2 → v3) | 5 |
+| `tx-status-epilepticus-adult-pediatric` (v4 → v5) | 29 |
+| `tx-acute-bacterial-meningitis-adult` (v3 → v4) | 2 |
+| `tx-nste-acs-adult` (v2 → v3) | 3 |
+| `tx-acute-adrenal-crisis-adult` (v2 → v3) | 1 |
+| `tx-acetaminophen-and-opioid-overdose-adult` (v1 → v2) | 1 |
+| `tx-major-trauma-hemorrhagic-shock-adult` (v1 → v2) | 3 |
+| `tx-acute-pancreatitis-and-cholangitis-adult` (v9 → v10) | 3 |
+| `tx-thyroid-storm-and-myxedema-coma-adult` (v4 → v5) | 2 |
+| `tx-pediatric-bronchiolitis-and-febrile-infant-sepsis` (v2 → v3) | 1 |
+| `tx-obstetric-emergencies-preeclampsia-eclampsia-pph` (v2 → v3) | 3 |
+| `tx-high-risk-acute-headache-gca-and-cvt-adult` (v2 → v3) | 3 |
+| `tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult` (v3 → v4) | 1 |
+| `tx-major-burns-and-smoke-inhalation-adult` (v2 → v3) | 2 |
+| `tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult` (v1 → v2) | 1 |
+| `tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric` (v2 → v3) | 1 |
+| `tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult` (v3 → v4) | 20 |
+| `tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult` (v3 → v4) | 1 |
+| `tx-infective-endocarditis-and-septic-arthritis-adult` (v3 → v4) | 1 |
+| `tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult` (v2 → v3) | 1 |
+| `tx-pediatric-critical-status-epilepticus-dka-and-intussusception` (v4 → v5) | 5 |
+| `tx-stemi-acute-phase-adult` (v5 → v6) | 17 |
+| `tx-atrial-fibrillation-rvr-adult` (v3 → v4) | 1 |
+| `tx-pulmonary-embolism-dvt-adult` (v4 → v5) | 8 |
 
 Las cifras se escriben juntas (`3.000 mg` → `3000 mg`, `1,000 / 5,000 USP units/mL` → `1000 / 5000 USP units/mL`). Incluye tres cantidades en texto inglés o literal de fuente (tiroides, heparina de EE. UU., nombres de producto `25.000 U.I./5 mL`) y los recuentos sin unidad `ANC > 4.000` y `plaquetas < 100.000`.
 
@@ -51,7 +52,7 @@ Ninguna cifra queda sin clasificar en cuanto a formato. Dos preguntas para el pr
 1. **Diazepam, excipientes (perfil de abstinencia alcohólica).** El perfil dice que cada ampolla de 2 mL contiene `1656 mg` de propilenglicol (antes `1.656 mg`) y `62,8 mg` de alcohol bencílico. La ficha CIMA 39943 (Valium 5 mg/mL), leída el 23/12/2026 en su versión HTML, da **828 mg** y **31,4 mg** por ampolla de 2 mL: la mitad. El formato se ha cambiado; el valor **no**. ¿Se corrige en una decisión aparte?
 2. **Decimales con coma.** Quedan cifras como `0,088 mg`, `106,045 mg` o `2,213 g` (decimales correctos escritos con coma). OP-06 pide punto decimal en el original; este encargo solo trata los millares. ¿Se unifican aparte?
 
-## Recuentos del inventario (base `69e3ca0`)
+## Recuentos del inventario (base `5902f40`)
 Cifras con un grupo de tres dígitos tras punto o coma.
 
 | Archivo | Millar seguro | Decimal legítimo | Páginas |
@@ -77,6 +78,7 @@ Cifras con un grupo de tres dígitos tras punto o coma.
 | `profile-candidates-p1-batch10/pediatric_critical_status_epilepticus_dka_and_intussusception_v3.json` | 5 | 0 | 0 |
 | `profile-candidates-p1-batch10/pediatric_critical_status_epilepticus_dka_and_intussusception_v4.json` | 5 | 0 | 0 |
 | `profile-candidates-p1-batch2/acute_bacterial_meningitis_adult_v2_claude.json` | 2 | 0 | 0 |
+| `profile-candidates-p1-batch2/acute_bacterial_meningitis_adult_v3_claude.json` | 2 | 0 | 0 |
 | `profile-candidates-p1-batch2/acute_ischemic_stroke_adult_v2.json` | 5 | 0 | 0 |
 | `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v5_claude.json` | 5 | 0 | 0 |
 | `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 6 | 0 | 0 |
@@ -135,7 +137,7 @@ Cifras con un grupo de tres dígitos tras punto o coma.
 | `profile-candidates-v5/stemi_adult_v5.json` | 17 | 0 | 0 |
 | `profile-candidates-v5/syncope_ed_adult_v3.json` | 0 | 4 | 0 |
 | `profile-candidates-v5/syncope_ed_adult_v4.json` | 0 | 4 | 0 |
-| **Total** | **379** | **118** | **3** |
+| **Total** | **381** | **118** | **3** |
 
 ## Inventario completo
 
@@ -162,8 +164,10 @@ Cifras con un grupo de tres dígitos tras punto o coma.
 | `profile-candidates-p1-batch10/pediatric_critical_status_epilepticus_dka_and_intussusception_v4.json` | 111 | 3.000 | `' IV** (máximo **'3 g'** ['3.000 mg'], **contraindicado en '` | MILLAR SEGURO | reescrito en `v5` |
 | `profile-candidates-p1-batch10/pediatric_critical_status_epilepticus_dka_and_intussusception_v4.json` | 281 | 4.500 | `tiracetam '60 mg/kg' (máx '4.500 mg'), valproato '40 mg/kg' ` | MILLAR SEGURO | reescrito en `v5` |
 | `profile-candidates-p1-batch10/pediatric_critical_status_epilepticus_dka_and_intussusception_v4.json` | 281 | 3.000 | `valproato '40 mg/kg' (máx '3.000 mg'), fosfenitoína '20 mg P` | MILLAR SEGURO | reescrito en `v5` |
-| `profile-candidates-p1-batch2/acute_bacterial_meningitis_adult_v2_claude.json` | 358 | 4.500 | ` empírica no suele superar 4.500 mg/día (B-II); vigilar pron` | MILLAR SEGURO | reescrito en `v3` |
-| `profile-candidates-p1-batch2/acute_bacterial_meningitis_adult_v2_claude.json` | 358 | 4.000 | `, sobre todo por encima de 4.000 mg/día (A-II). SARM grave (` | MILLAR SEGURO | reescrito en `v3` |
+| `profile-candidates-p1-batch2/acute_bacterial_meningitis_adult_v2_claude.json` | 358 | 4.500 | ` empírica no suele superar 4.500 mg/día (B-II); vigilar pron` | MILLAR SEGURO | histórico: versión superada |
+| `profile-candidates-p1-batch2/acute_bacterial_meningitis_adult_v2_claude.json` | 358 | 4.000 | `, sobre todo por encima de 4.000 mg/día (A-II). SARM grave (` | MILLAR SEGURO | histórico: versión superada |
+| `profile-candidates-p1-batch2/acute_bacterial_meningitis_adult_v3_claude.json` | 509 | 4.500 | ` empírica no suele superar 4.500 mg/día (B-II); vigilar pron` | MILLAR SEGURO | reescrito en `v4` |
+| `profile-candidates-p1-batch2/acute_bacterial_meningitis_adult_v3_claude.json` | 509 | 4.000 | `, sobre todo por encima de 4.000 mg/día (A-II). SARM grave (` | MILLAR SEGURO | reescrito en `v4` |
 | `profile-candidates-p1-batch2/acute_ischemic_stroke_adult_v2.json` | 57 | 5.000 | `product": "Metalyse 25 mg (5.000 U) polvo para solución inye` | MILLAR SEGURO | reescrito en `v3` |
 | `profile-candidates-p1-batch2/acute_ischemic_stroke_adult_v2.json` | 76 | 100.000 | `nsayo normal, plaquetas < 100.000/µL)",` | MILLAR SEGURO | reescrito en `v3` |
 | `profile-candidates-p1-batch2/acute_ischemic_stroke_adult_v2.json` | 94 | 5.000 | `amente el vial **'25 mg' ('5.000 U', reconstituido en '5 mL'` | MILLAR SEGURO | reescrito en `v3` |
