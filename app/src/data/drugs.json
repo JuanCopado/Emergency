@@ -375,10 +375,10 @@
       ],
       "contraindications": [],
       "workedExamples": [
-        { "weightKg": 70, "dose": 0.375, "doseUnit": "mcg/kg/min", "preparationId": "mil-20mg-100ml", "expectedMlH": 7.9, "text": "0.375 x 70 x 60 = 1,575 micrograms/h; 1,575 / 200 = 7.9 mL/h" }
+        { "weightKg": 70, "dose": 0.375, "doseUnit": "mcg/kg/min", "preparationId": "mil-20mg-100ml", "expectedMlH": 7.9, "text": "0.375 x 70 x 60 = 1575 micrograms/h; 1575 / 200 = 7.9 mL/h" }
       ],
       "bolusExamples": [
-        { "weightKg": 70, "dosePerKg": 50, "unit": "mcg/kg", "preparationId": null, "expectedAmount": 3500, "expectedAmountUnit": "mcg", "expectedVolumeMl": 3.5, "durationMin": 10, "text": "loading 50 x 70 = 3,500 micrograms over 10 minutes if used: 3.5 mL of the 1 mg/mL vial (label table)" }
+        { "weightKg": 70, "dosePerKg": 50, "unit": "mcg/kg", "preparationId": null, "expectedAmount": 3500, "expectedAmountUnit": "mcg", "expectedVolumeMl": 3.5, "durationMin": 10, "text": "loading 50 x 70 = 3500 micrograms over 10 minutes if used: 3.5 mL of the 1 mg/mL vial (label table)" }
       ],
       "reviewStatus": "draft-pending-clinical-review"
     },
