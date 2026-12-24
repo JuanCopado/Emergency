@@ -532,12 +532,17 @@ def _dose_unclear(text, numbers):
         return True
     for sentence in _SENTENCE_END.split(allow.DOSE_ION.sub(" ", marked(text))):
         words = re.findall(r"[^\W\d_]+", sentence)
-        if "#" in sentence and (allow.DOSE_FLOW.search(sentence) or allow.DOSE_NAME.search(sentence) is None or not all(allow.DOSE_WORD.match(word) for word in words)):
+        if "#" in sentence and (allow.DOSE_FLOW.search(sentence) or allow.DOSE_DATE.search(sentence) or allow.DOSE_NAME.search(sentence) is None or not all(allow.DOSE_WORD.match(word) for word in words)):
             return True
     return False
 
 
 _YEARS = re.compile(r"(?<![a-z0-9.,])(?:\d{1,3}(?:[.,]\d{1,3})?)\s*(?:anos|years?|yrs?|\u5c81)(?![a-z])", re.ASCII)
+
+
+def _known_clause(before):
+    """Every word written between separators just before a bare «N years» is known: «dialysis, 5 years» is not an age."""
+    return all(allow.AGE_WORD.match(word) for word in re.findall(r"[^\W\d_]+", allow.AGE_CLAUSE.search(before)[0]))
 
 
 def _age_unclear(text, start, end):
@@ -551,8 +556,8 @@ def _age_unclear(text, start, end):
     if allow.AGE_SUBJECT.search(before):
         lasting = mark is None and allow.AGE_LASTING.search(before) and allow.AGE_LASTED.match(rest)
         return bool(lasting) or not (ends or goes_on)
-    alone = allow.AGE_BARE.search(before) or mark and allow.AGE_FOR.search(before)
-    return alone is None or allow.AGE_CHRONIC.search(before) is not None or not (ends or mark is not None and goes_on)
+    alone = allow.AGE_BARE.search(before) and (mark or _known_clause(before)) or mark and allow.AGE_FOR.search(before)
+    return not alone or allow.AGE_CHRONIC.search(before) is not None or not (ends or mark is not None and goes_on)
 
 
 def _written_ages(numbers):
