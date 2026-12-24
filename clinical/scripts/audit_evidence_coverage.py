@@ -8,6 +8,7 @@ from pathlib import Path
 
 from evidence_extensions import load_extensions as _load_extensions
 from evidence_extensions import owner_extension_until as _owner_extension_until
+from evidence_extensions import file_errors as _extension_file_errors
 from evidence_extensions import scope_errors as _extension_scope_errors
 from validate_modules import validate as validate_modules
 
@@ -87,6 +88,7 @@ def audit(root: Path, today: date | None = None):
     module_sources = source_doc.get("module_sources", {})
     errors = list(module_errors)
     warnings = []
+    errors.extend(_extension_file_errors(root))
 
     if len(sources) != len(source_items):
         errors.append("normalized source catalog contains duplicate source_id values")
@@ -158,7 +160,8 @@ def audit(root: Path, today: date | None = None):
 
         max_age = _review_days(record.get("priority", ""), policy, module_id)
         age_days = (today - checked).days
-        if age_days > max_age:
+        # Overdue from the start of day checked + max_age, as in the app and the export guard.
+        if age_days >= max_age:
             message = (
                 f"{module_id}: evidence review overdue "
                 f"({age_days} days; limit {max_age}; status {status})"
