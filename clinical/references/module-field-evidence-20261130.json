@@ -5,14 +5,14 @@
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
   "modules": 132,
-  "with_dose_statements": 102,
-  "dose_statements": 1850,
-  "cited": 530,
-  "pending_fields": 1320,
+  "with_dose_statements": 103,
+  "dose_statements": 1857,
+  "cited": 539,
+  "pending_fields": 1318,
   "by_support": {
-   "all_cited_in_bullet": 6,
+   "all_cited_in_bullet": 7,
    "module_primary_source_only": 96,
-   "no_dose_statements": 29,
+   "no_dose_statements": 28,
    "no_module_text": 1
   }
  },
@@ -181,7 +181,7 @@
    "dose_statements": 23,
    "cited": 5,
    "pending_evidence_fields": [
-    "Other guideline position (not selected over the preceding line): ESO/EANS 2025, Eur Stroke J 10(4), p.1017 (PDF p.11), Expert consensus statements (15/15; no independent GRADE): in minor or moderate spontaneous ICH with ",
+    "Europe (ESO/EANS 2025): ESO/EANS 2025, Eur Stroke J 10(4), p.1017 (PDF p.11), Expert consensus statements (15/15; no independent GRADE): in minor or moderate spontaneous ICH with haematoma volume <30 mL, suggest SBP <140",
     "If nicardipine is locally compatible, 20 mg to a final volume of 100 mL = 0.2 mg/mL: 5 mg/h = 25 mL/h; increase by 2.5 mg/h = 12.5 mL/h every 5--15 minutes to a usual maximum 15 mg/h = 75 mL/h. The alternative 20 mg/200 ",
     "Other guideline position (not selected over the preceding line): **2N-I27 · Strict cerebellar volume position:** ESO/EANS 2025, Eur Stroke J 10(4), p.1043 (PDF p.37), suggests evacuation for haematomas >15 mL (Very low ⊕",
     "Start intermittent pneumatic compression on the day of diagnosis. Consider low-dose UFH/LMWH only after repeat imaging demonstrates stability, commonly 24--48 hours after onset, using the local neurocritical pathway. Per",
@@ -228,12 +228,11 @@
    "module_id": "sepsis-shock",
    "registry_primary_source": "Surviving Sepsis Campaign adult guideline",
    "registry_status": "green",
-   "bullets": 7,
-   "dose_statements": 4,
-   "cited": 1,
+   "bullets": 8,
+   "dose_statements": 5,
+   "cited": 3,
    "pending_evidence_fields": [
     "Give antimicrobials immediately, ideally within 1 hour, for septic shock or probable/definite sepsis. For possible sepsis without shock, complete a rapid time-limited investigation and give antimicrobials within 3 hours ",
-    "For sepsis-induced hypoperfusion or septic shock, consider at least 30 mL/kg IV crystalloid in the first 3 hours, but individualize and reassess after each increment. Use balanced crystalloid, dynamic response measures a",
     "Start norepinephrine first-line for persistent or unstable hypotension, including through a short, well-sited, frequently checked peripheral line rather than delaying for central access. Initially target MAP 65 mm Hg; in"
    ],
    "field_support": "module_primary_source_only"
@@ -242,9 +241,9 @@
    "module_id": "airway-rsi",
    "registry_primary_source": "Difficult Airway Society adult intubation guideline and SCCM rapid sequence intubation guideline",
    "registry_status": "green",
-   "bullets": 42,
-   "dose_statements": 2,
-   "cited": 0,
+   "bullets": 43,
+   "dose_statements": 3,
+   "cited": 1,
    "pending_evidence_fields": [
     "Use both an induction drug and neuromuscular blocker unless a specific contraindication exists. Common adult reference doses are ketamine 1--2 mg/kg IV, etomidate 0.2--0.3 mg/kg IV, or propofol 0.5--1.5 mg/kg IV selected",
     "**2E-DA28 | DAS 2025 | United Kingdom | adults, unanticipated difficult tracheal intubation: RSI considerations | Table 1 and narrative text, outside the bulleted recommendations; no grade printed | printed pp. 295-297 /"
@@ -1178,13 +1177,12 @@
    "module_id": "trauma-major-hemorrhage",
    "registry_primary_source": "European trauma sixth edition2023; DGS011/2013 updated2017",
    "registry_status": "green",
-   "bullets": 17,
-   "dose_statements": 8,
-   "cited": 0,
+   "bullets": 18,
+   "dose_statements": 9,
+   "cited": 2,
    "pending_evidence_fields": [
     "**Haemodynamic, fluid and haemoglobin targets (2023 European trauma guideline):** in the initial phase following trauma **without brain injury**, target a restrictive volume-replacement / permissive hypotension strategy ",
     "**Blood-component strategy:** do not hard-code the older DGS pack `4 CE + 4 PFC + 1 CPP` as a universal requirement. The 2023 European trauma guideline supports either (a) fibrinogen concentrate/cryoprecipitate with pRBC",
-    "**Tranexamic acid:** in a trauma patient who is bleeding or at risk of significant bleeding, give as soon as possible and within 3 hours of injury: **1 g IV over 10 min, followed by 1 g IV over 8 h**. Do not substitute t",
     "**Tranexamic acid product labeling and contraindications (off-label in trauma):** trauma use of tranexamic acid is **off-label** relative to national product labeling; Spanish product information (**Amchafibrin 500 mg** ",
     "**Fibrinogen:** treat major bleeding with hypofibrinogenaemia when Clauss fibrinogen is **<=1.5 g/L** or VEM shows functional fibrinogen deficit. The 2023 European guideline suggests an initial **3--4 g fibrinogen concen",
     "**Calcium:** monitor ionised calcium during major trauma/massive transfusion and maintain it in the normal range (approximately **1.1--1.3 mmol/L**). Correct hypocalcaemia promptly; the European guideline prefers calcium",
@@ -1325,9 +1323,9 @@
    "module_id": "acute-respiratory-failure",
    "registry_primary_source": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
    "registry_status": "green",
-   "bullets": 99,
-   "dose_statements": 25,
-   "cited": 3,
+   "bullets": 101,
+   "dose_statements": 26,
+   "cited": 4,
    "pending_evidence_fields": [
     "NICE offers prednisolone 30 mg orally daily for 5 days. Preserve this separately from the GOLD prednisone-equivalent regimen; neither is selected over the other here. [NICE NG115 (2018; updated 2019); 1.3.16; PDF 68; Rec",
     "Measure theophylline levels within 24 hours of starting and subsequently as the clinical circumstances require; no therapeutic concentration is specified here. [NICE NG115 (2018; updated 2019); 1.3.24; PDF 69; Recommenda",
@@ -1371,13 +1369,13 @@
   },
   {
    "module_id": "copd-exacerbation",
-   "registry_primary_source": "GOLD2026 v1.3, official current download and chapter4",
+   "registry_primary_source": "GOLD 2027 v1.1 (20 Nov 2026), chapter 4",
    "registry_status": "green",
-   "bullets": 8,
+   "bullets": 9,
    "dose_statements": 4,
    "cited": 0,
    "pending_evidence_fields": [
-    "Start a short-acting beta2-agonist with or without a short-acting anticholinergic. GOLD 2026 advises against routine high SABA doses: one nebulized dose hourly for 2--3 doses, or 1--2 puffs by pMDI/spacer hourly for 2--3",
+    "Start a short-acting beta2-agonist with or without a short-acting anticholinergic. GOLD 2027 advises against routine high SABA doses: one nebulized dose hourly for 2--3 doses, or 1--2 puffs by pMDI/spacer hourly for 2--3",
     "Give prednisone/prednisolone 40 mg PO once daily for 5 days; no taper is usually needed for this short course unless the patient is chronically steroid-dependent or at risk of adrenal suppression. If oral therapy is impo",
     "Give antibiotics when increased sputum purulence accompanies at least one of increased dyspnea, fever or sputum volume; also consider prior positive exacerbation sputum culture and invasive/noninvasive mechanical ventila",
     "Use bilevel NIV early for persistent acute or acute-on-chronic hypercapnic respiratory acidosis (generally pH at most 7.35 with elevated PaCO2) despite initial treatment, unless there is an immediate airway indication or"
@@ -1814,11 +1812,11 @@
    "module_id": "urologic-emergencies",
    "registry_primary_source": "EAU guidelines",
    "registry_status": "green",
-   "bullets": 3,
-   "dose_statements": 0,
-   "cited": 0,
+   "bullets": 6,
+   "dose_statements": 2,
+   "cited": 2,
    "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "field_support": "all_cited_in_bullet"
   },
   {
    "module_id": "endocrine-metabolic",
@@ -2260,9 +2258,9 @@
    "module_id": "soft-tissue-infections",
    "registry_primary_source": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
    "registry_status": "green",
-   "bullets": 34,
-   "dose_statements": 9,
-   "cited": 0,
+   "bullets": 35,
+   "dose_statements": 10,
+   "cited": 1,
    "pending_evidence_fields": [
     "**3A-ST02 | WSES/SIS-E 2018 | WSES; international; LRINEC and its limits | suspected necrotizing infection; age not declared | 1C (severity scores in general); LRINEC data ungraded | printed p. 11, 13 / PDF p. 11, 13; 3A",
     "**3A-ST07 | WSES/SIS-E 2018 | WSES; international; timing of source control | high suspicion of necrotizing infection; sepsis or septic shock from NSSTI; age not declared | 1B as printed for the paragraph | printed p. 13",

@@ -1,7 +1,7 @@
-import i18n from '../i18n';
+import i18n, { textDirection } from '../i18n';
+import labels from '../i18n/infusionLabels.json';
 /**
- * Generic structural labels of a preparation ("Standard", "Fluid-restricted"…) and the "Critical check:" prefix are
- * shown in the interface language. Clinical notes, doses, volumes and concentrations are never touched; any label
+ * Generic structural labels of a preparation ("Standard", "Fluid-restricted"…) are shown in the active language. Clinical notes, doses, volumes and concentrations are never touched; any label
  * that is not an exact generic term (optionally followed by a bracketed detail) stays as written in the source.
  */
 const GENERIC: Record<string, string> = {
@@ -14,19 +14,21 @@ const GENERIC: Record<string, string> = {
   Label: 'Según etiqueta',
 };
 
-export function prepLabel(label: string, ui: (source: string) => string): string {
-  if(import.meta.env.DEV && ['es','pt'].includes(i18n.resolvedLanguage??'')){
-    const pt=i18n.resolvedLanguage==='pt';
-    if(label==='SmPC')return pt?'RCM':'Ficha técnica';
-    if(label==='SmPC alternative')return pt?'Alternativa do RCM':'Alternativa de ficha técnica';
-    if(label.endsWith(' undiluted'))return label.replace(' undiluted',pt?' sem diluição':' sin diluir');
-  }
-  const match = /^([A-Za-z -]+?)(\s*\([^)]*\))?$/.exec(label.trim());
-  const key = match?.[1];
-  if (!key || !(key in GENERIC)) return label;
-  return `${ui(GENERIC[key]!)}${match?.[2] ?? ''}`;
+/** Labels of a preparation in the active language; they are part of the calculator drafts (see i18n/infusionTexts). */
+export function infusionLabel(term: string, lang: string | undefined): string | undefined {
+  return (labels as Record<string, Record<string, string>>)[term]?.[lang ?? ''];
 }
 
-export function cautionText(text: string, ui: (source: string) => string): string {
-  return text.startsWith('Critical check:') ? `${ui('Verificación crítica')}:${text.slice('Critical check:'.length)}` : text;
+export function prepLabel(label: string, ui: (source: string) => string): string {
+  const lang = i18n.resolvedLanguage;
+  const undiluted = /^(\S+) undiluted$/.exec(label);
+  const word = undiluted && infusionLabel('undiluted', lang);
+  if (undiluted && word) return `${undiluted[1]} ${word}`;
+  const match = /^([A-Za-z -]+?)(\s*\([^)]*\))?$/.exec(label.trim());
+  const key = match?.[1];
+  if (!key) return label;
+  const translated = infusionLabel(key, lang) ?? (key in GENERIC ? ui(GENERIC[key]!) : undefined);
+  // A left-to-right mark keeps "(200 mL)" in order next to an Arabic label.
+  const detail = textDirection(lang) === 'rtl' ? (match?.[2] ?? '').replace('(', '(\u200e') : match?.[2] ?? '';
+  return translated ? `${translated}${detail}` : label;
 }

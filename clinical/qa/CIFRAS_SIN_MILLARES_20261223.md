@@ -5,6 +5,7 @@
 ## Qué se ha cambiado
 - **Perfiles:** 27 perfiles vigentes (de 51) tienen versión nueva `*_claude` con 124 cifras reescritas. Las versiones anteriores quedan byte a byte. Registro: `clinical/references/claude-profile-revisions-20261223-cifras.json`. Cada versión nueva cambia además `profile_version` y añade `claude_code_format_revision`.
 - **Meningitis:** el tronco (`5902f40`, PR #357) trajo antes una `v3_claude` con contenido clínico nuevo (SARM); queda byte a byte y el formato es la `v4_claude`, derivada de ella.
+- **Sepsis y pancreatitis (integración del tronco `64b00624`, 24/12/2026):** el tronco trajo una `v7_claude` de sepsis (PR #366) y una `v10_claude` de pancreatitis (PR #364) con contenido clínico nuevo, derivadas de versiones con separador. Quedan byte a byte y el formato pasa a ser la `v8_claude` y la `v11_claude`, derivadas de ellas: las mismas 6 y 3 cifras. El total no cambia.
 - **Punteros:** preparaciones de adjudicación (P1 por lotes y v6), `CANDIDATE_FILES_V6`, matriz de alta `v5_claude` (la v4 queda intacta; solo mueve tres punteros).
 - **App:** `adultPlanSources.json`, 9 cifras; en TEP/TVP, sepsis e ictus cambian también `profileVersion` y `source` (ruta, huella y commit).
 
@@ -12,7 +13,7 @@
 |---|---:|
 | `tx-anaphylaxis-adult-pediatric` (v2 → v3) | 1 |
 | `tx-dka-hhs-adult` (v3 → v4) | 2 |
-| `tx-sepsis-septic-shock-adult` (v6 → v7) | 6 |
+| `tx-sepsis-septic-shock-adult` (v7 → v8) | 6 |
 | `tx-acute-ischemic-stroke-adult` (v2 → v3) | 5 |
 | `tx-status-epilepticus-adult-pediatric` (v4 → v5) | 29 |
 | `tx-acute-bacterial-meningitis-adult` (v3 → v4) | 2 |
@@ -20,7 +21,7 @@
 | `tx-acute-adrenal-crisis-adult` (v2 → v3) | 1 |
 | `tx-acetaminophen-and-opioid-overdose-adult` (v1 → v2) | 1 |
 | `tx-major-trauma-hemorrhagic-shock-adult` (v1 → v2) | 3 |
-| `tx-acute-pancreatitis-and-cholangitis-adult` (v9 → v10) | 3 |
+| `tx-acute-pancreatitis-and-cholangitis-adult` (v10 → v11) | 3 |
 | `tx-thyroid-storm-and-myxedema-coma-adult` (v4 → v5) | 2 |
 | `tx-pediatric-bronchiolitis-and-febrile-infant-sepsis` (v2 → v3) | 1 |
 | `tx-obstetric-emergencies-preeclampsia-eclampsia-pph` (v2 → v3) | 3 |
@@ -178,12 +179,12 @@ Cifras con un grupo de tres dígitos tras punto o coma.
 | `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v5_claude.json` | 362 | 1.000 | `o 10–15 mg/min (>= 1 h por 1.000 mg); <= 10 mg/min se asocia` | MILLAR SEGURO | histórico: versión superada |
 | `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v5_claude.json` | 362 | 3.000 | `icos por peso real, máximo 3.000 mg (B-II); en obesidad, 20–` | MILLAR SEGURO | histórico: versión superada |
 | `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v5_claude.json` | 362 | 3.000 | `sidad, 20–25 mg/kg, máximo 3.000 mg (B-II) (doi:10.1093/ajhp` | MILLAR SEGURO | histórico: versión superada |
-| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 99 | 3.000 | `dad, por peso real, máximo 3.000 mg; B-II) y texto de admini` | MILLAR SEGURO | reescrito en `v7` |
-| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 99 | 1.000 | `o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos rea` | MILLAR SEGURO | reescrito en `v7` |
-| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 390 | 1.000 | `o 10–15 mg/min (>= 1 h por 1.000 mg); <= 10 mg/min se asocia` | MILLAR SEGURO | reescrito en `v7` |
-| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 390 | 3.000 | `icos por peso real, máximo 3.000 mg (B-II); en obesidad, 20–` | MILLAR SEGURO | reescrito en `v7` |
-| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 390 | 3.000 | `sidad, 20–25 mg/kg, máximo 3.000 mg (B-II) (doi:10.1093/ajhp` | MILLAR SEGURO | reescrito en `v7` |
-| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 397 | 3.000 | `icos por peso real, máximo 3.000 mg (B-II), en infección gra` | MILLAR SEGURO | reescrito en `v7` |
+| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 99 | 3.000 | `dad, por peso real, máximo 3.000 mg; B-II) y texto de admini` | MILLAR SEGURO | histórico: superada por la `v7` clínica del tronco |
+| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 99 | 1.000 | `o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos rea` | MILLAR SEGURO | histórico: superada por la `v7` clínica del tronco |
+| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 390 | 1.000 | `o 10–15 mg/min (>= 1 h por 1.000 mg); <= 10 mg/min se asocia` | MILLAR SEGURO | histórico: superada por la `v7` clínica del tronco |
+| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 390 | 3.000 | `icos por peso real, máximo 3.000 mg (B-II); en obesidad, 20–` | MILLAR SEGURO | histórico: superada por la `v7` clínica del tronco |
+| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 390 | 3.000 | `sidad, 20–25 mg/kg, máximo 3.000 mg (B-II) (doi:10.1093/ajhp` | MILLAR SEGURO | histórico: superada por la `v7` clínica del tronco |
+| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v6_claude.json` | 397 | 3.000 | `icos por peso real, máximo 3.000 mg (B-II), en infección gra` | MILLAR SEGURO | histórico: superada por la `v7` clínica del tronco |
 | `profile-candidates-p1-batch2/status_epilepticus_adult_pediatric_v2.json` | 123 | 4.500 | `/kg' IV** (techo máximo **'4.500 mg'**) diluido en '>= 100 m` | MILLAR SEGURO | histórico: versión superada |
 | `profile-candidates-p1-batch2/status_epilepticus_adult_pediatric_v2.json` | 127 | 3.000 | `/kg' IV** (techo máximo **'3.000 mg'**) en perfusión durante` | MILLAR SEGURO | histórico: versión superada |
 | `profile-candidates-p1-batch2/status_epilepticus_adult_pediatric_v2.json` | 132 | 1.500 | `0 mg PE/kg' IV** (techo **'1.500 mg PE'**; máx '150 mg PE/mi` | MILLAR SEGURO | histórico: versión superada |
@@ -273,9 +274,9 @@ Cifras con un grupo de tres dígitos tras punto o coma.
 | `profile-candidates-p1-batch4/major_trauma_hemorrhagic_shock_adult_v1.json` | 95 | 50.000 | `–2,0 g/L'**, plaquetas '>= 50.000/µL' o **'>= 100.000/µL' si` | MILLAR SEGURO | reescrito en `v2` |
 | `profile-candidates-p1-batch4/major_trauma_hemorrhagic_shock_adult_v1.json` | 95 | 100.000 | `as '>= 50.000/µL' o **'>= 100.000/µL' si TCE**). Restringir ` | MILLAR SEGURO | reescrito en `v2` |
 | `profile-candidates-p1-batch4/major_trauma_hemorrhagic_shock_adult_v1.json` | 175 | 100.000 | `10 mmHg') + plaquetas '>= 100.000/µL'."` | MILLAR SEGURO | reescrito en `v2` |
-| `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v9_claude.json` | 111 | 3.000 | `dad, por peso real, máximo 3.000 mg; B-II) y texto de admini` | MILLAR SEGURO | reescrito en `v10` |
-| `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v9_claude.json` | 111 | 1.000 | `o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos rea` | MILLAR SEGURO | reescrito en `v10` |
-| `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v9_claude.json` | 863 | 3.000 | `icos por peso real, máximo 3.000 mg (B-II), en infección gra` | MILLAR SEGURO | reescrito en `v10` |
+| `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v9_claude.json` | 111 | 3.000 | `dad, por peso real, máximo 3.000 mg; B-II) y texto de admini` | MILLAR SEGURO | histórico: superada por la `v10` clínica del tronco |
+| `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v9_claude.json` | 111 | 1.000 | `o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos rea` | MILLAR SEGURO | histórico: superada por la `v10` clínica del tronco |
+| `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v9_claude.json` | 863 | 3.000 | `icos por peso real, máximo 3.000 mg (B-II), en infección gra` | MILLAR SEGURO | histórico: superada por la `v10` clínica del tronco |
 | `profile-candidates-p1-batch5/pediatric_bronchiolitis_and_febrile_infant_sepsis_v1.json` | 95 | 4.000 | `0,5' / PCR '> 20' / ANC '> 4.000' -> si alterados: PL + ingr` | MILLAR SEGURO | histórico: versión superada |
 | `profile-candidates-p1-batch5/pediatric_bronchiolitis_and_febrile_infant_sepsis_v2.json` | 106 | 4.000 | `0,5' / PCR '> 20' / ANC '> 4.000' -> si alterados: PL + ingr` | MILLAR SEGURO | reescrito en `v3` |
 | `profile-candidates-p1-batch5/thyroid_storm_and_myxedema_coma_adult_v2.json` | 85 | 1.000 | `piltiouracilo (PTU)** '500–1.000 mg' VO/SNG carga -> '250 mg` | MILLAR SEGURO | histórico: versión superada |
@@ -645,3 +646,19 @@ Cifras con un grupo de tres dígitos tras punto o coma.
 | `clinical/modules/trauma-surgical.md` | 13 | 2,400 | `x 80 x 30 = 4,800 mL/24 h; 2,400/8 = 300 mL/h initially and ` | MILLAR SEGURO | pendiente: canon (exige relectura) |
 | `clinical/modules/trauma-surgical.md` | 13 | 2,400 | `8 = 300 mL/h initially and 2,400/16 = 150 mL/h subsequently,` | MILLAR SEGURO | pendiente: canon (exige relectura) |
 | `clinical/modules/trauma-surgical.md` | 61 | 1,310 | `fication 2026-12-19):** in 1,310 adults (>=18 years) with su` | MILLAR SEGURO | pendiente: canon (exige relectura) |
+
+## Integración del tronco `64b00624` · 24/12/2026
+
+Cifras de las dos versiones clínicas que trajo el tronco; no entran en los recuentos de arriba, que son de la base `5902f40`.
+
+| Archivo | Línea | Cifra | Contexto (60 caracteres) | Clase | Estado |
+|---|---:|---|---|---|---|
+| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v7_claude.json` | 99 | 3.000 | `dad, por peso real, máximo 3.000 mg; B-II) y texto de admini` | MILLAR SEGURO | reescrito en `v8` |
+| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v7_claude.json` | 99 | 1.000 | `o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos rea` | MILLAR SEGURO | reescrito en `v8` |
+| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v7_claude.json` | 390 | 1.000 | `o 10–15 mg/min (>= 1 h por 1.000 mg); <= 10 mg/min se asocia` | MILLAR SEGURO | reescrito en `v8` |
+| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v7_claude.json` | 390 | 3.000 | `icos por peso real, máximo 3.000 mg (B-II); en obesidad, 20–` | MILLAR SEGURO | reescrito en `v8` |
+| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v7_claude.json` | 390 | 3.000 | `sidad, 20–25 mg/kg, máximo 3.000 mg (B-II) (doi:10.1093/ajhp` | MILLAR SEGURO | reescrito en `v8` |
+| `profile-candidates-p1-batch2/sepsis_septic_shock_adult_v7_claude.json` | 397 | 3.000 | `icos por peso real, máximo 3.000 mg (B-II), en infección gra` | MILLAR SEGURO | reescrito en `v8` |
+| `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v10_claude.json` | 111 | 3.000 | `dad, por peso real, máximo 3.000 mg; B-II) y texto de admini` | MILLAR SEGURO | reescrito en `v11` |
+| `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v10_claude.json` | 111 | 1.000 | `o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos rea` | MILLAR SEGURO | reescrito en `v11` |
+| `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v10_claude.json` | 908 | 3.000 | `icos por peso real, máximo 3.000 mg (B-II), en infección gra` | MILLAR SEGURO | reescrito en `v11` |

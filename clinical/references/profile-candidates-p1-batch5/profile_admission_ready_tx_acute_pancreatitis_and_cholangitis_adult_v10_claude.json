@@ -16,7 +16,7 @@
   "last_checked_modified": false,
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
-  "self_review_disclosure": "Perfil P1 Lote 5 estructurado y contrastado con fuentes primarias (ACG 2024 Acute Pancreatitis, WATERFALL NEJM 2022, Tokyo Guidelines TG18, CIMA 71601/68080/59662/62224/62635) por Gemini; NO constituye validación clínica independiente humana. Las versiones v4, v5, v6, v7, v8 y v9 son revisiones técnicas de Claude Code derivadas de v3 (ver `claude_code_revision`): no son una entrega de Gemini ni validación clínica independiente humana.",
+  "self_review_disclosure": "Perfil P1 Lote 5 estructurado y contrastado con fuentes primarias (ACG 2024 Acute Pancreatitis, WATERFALL NEJM 2022, Tokyo Guidelines TG18, CIMA 71601/68080/59662/62224/62635) por Gemini; NO constituye validación clínica independiente humana. Las versiones v4, v5, v6, v7, v8, v9 y v10 son revisiones técnicas de Claude Code derivadas de v3 (ver `claude_code_revision`): no son una entrega de Gemini ni validación clínica independiente humana.",
   "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
@@ -108,7 +108,7 @@
       "doi": "10.1093/ajhp/zxaa036",
       "pmid": "32191793",
       "url": "https://doi.org/10.1093/ajhp/zxaa036",
-      "verified_locator": "Recomendaciones 10–12 (carga 20–35 mg/kg en críticos y 20–25 mg/kg en obesidad, por peso real, máximo 3000 mg; B-II) y texto de administración (<= 5 mg/mL; >= 60 min o 10–15 mg/min, >= 1 h por 1000 mg; <= 10 mg/min, menos reacciones). Leído el 23/12/2026."
+      "verified_locator": "Recomendaciones 10–12 (carga 20–35 mg/kg en críticos y 20–25 mg/kg en obesidad, por peso real, máximo 3.000 mg; B-II) y texto de administración (<= 5 mg/mL; >= 60 min o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos reacciones). Leído el 23/12/2026."
     },
     {
       "id": "NICE-NG250-2025-VANCOMYCIN",
@@ -266,7 +266,7 @@
     "active_tizanidine_quinolone_hypersensitivity_or_myasthenia (antes de la opción C: tizanidina o hipersensibilidad a quinolonas la bloquean, `CONTRA-CIPROFLOXACIN-TIZANIDINE-DAIRY`; miastenia gravis, evitar, `ALR-MG-DRUG-EXACERBATION-AND-NO-SUCCINYLCHOLINE-GBS`)",
     "gram_positive_cover_criteria (solo con la opción C: shock séptico, antibiótico de amplio espectro reciente, infección asociada a la asistencia, inmunodepresión o cultivo con grampositivos -> añadir vancomicina)",
     "high_mrsa_risk_and_prior_vancomycin_loading_dose (con la opción C y sepsis o shock: alto riesgo de SARM -> carga máxima `3 g`; otro motivo -> `2 g`; carga ya administrada, con dosis y hora -> no repetir ni completar)",
-    "vancomycin_hypersensitivity_or_known_vre_and_maoi_serotonergic_or_vasopressor_therapy (hipersensibilidad a vancomicina o enterococo resistente a vancomicina -> linezolid; IMAO lo bloquea, `ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`)",
+    "vancomycin_hypersensitivity_or_known_vre_and_maoi_serotonergic_or_vasopressor_therapy (hipersensibilidad a vancomicina o enterococo resistente a vancomicina -> linezolid; IMAO lo bloquea; serotoninérgicos, incluidos ISRS y opioides, lo contraindican salvo que sea absolutamente necesario, `ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`)",
     "prior_aztreonam_or_ceftazidime_reaction (antes de aztreonam: hipersensibilidad a aztreonam lo contraindica; con alergia a ceftazidima, posible reactividad cruzada)",
     "allergies_with_phenotype (`ALR-ALLERGY-BETALACTAM-R1`)",
     "weight_kg_and_crcl_cockcroft_gault"
@@ -275,7 +275,7 @@
     "initial_measures": [
       "**FLUIDOTERAPIA MODERADA CON RINGER LACTATO EN PANCREATITIS AGUDA (ACG 2024 / ensayo WATERFALL):** salvo la excepción de hipercalcemia de la medida siguiente, usar **Ringer Lactato** (preferido sobre NaCl 0,9 % por menor riesgo de SIRS/acidosis hiperclorémica) en pauta **MODERADA**: bolo **`10 mL/kg`** ÚNICAMENTE si hipovolemia clínica (sin bolo si normovolémico) seguido de **`1,5 mL/kg/h`**, con reevaluación clínica/BUN/hematocrito a intervalos frecuentes en las primeras `6 h` y durante las `24–48 h` siguientes (ACG 2024, KC12), control analítico no más tarde de `6–8 h` tras el ingreso (ACG 2024, texto) y vigilancia estricta de sobrecarga hídrica. **PROHIBIDA la fluidoterapia agresiva fija antigua (`20 mL/kg` + `3 mL/kg/h`)** (WATERFALL detenido por exceso 3× de sobrecarga hídrica sin reducir necrosis).",
       "**EXCEPCIÓN DE SEGURIDAD, HIPERCALCEMIA: NO USAR RINGER LACTATO (IAP 2025 Q63, declaración de buena práctica; pancreatitis por hiperparatiroidismo primario):** si calcio sérico **`> 14 mg/dL`** (`3,5 mmol/L`, convertido) **o** hipercalcemia con alteración del sensorio, expandir volumen con **salino isotónico (NaCl 0,9 %), NO con Ringer Lactato**, y sustituirlo si ya está en curso; medidas urgentes para reducir el calcio; **evitar suplementos de calcio y vitamina D**. La fuente no fija volumen ni velocidad de salino, ni aclara si el umbral es de calcio total o corregido: individualizar según volemia y riesgo de sobrecarga, y confirmar la hipercalcemia con calcio corregido por albúmina o iónico (IAP 2025 Q61, comentario).",
-      "**ANALGESIA Y NUTRICIÓN PRECOZ:** analgesia IV escalonada multimodal (opioides IV titulados son seguros si dolor intenso) + antieméticos; en pancreatitis leve iniciar **dieta sólida baja en grasas precozmente** en `24–48 h` en cuanto tolere sin esperar normalización de lipasa (IAP 2025 Q22, fuerte/moderada; ACG 2024 R10–R11, condicional/baja). **EXCEPCIÓN, pancreatitis asociada a hipertrigliceridemia:** ayuno las primeras `48 h` y después dieta blanda baja en grasas (IAP 2025 Q66, fuerte/baja).",
+      "**ANALGESIA Y NUTRICIÓN PRECOZ:** analgesia IV escalonada multimodal (opioides IV titulados son seguros si dolor intenso) + antieméticos; **si se administra o se prevé linezolid, los opioides están contraindicados salvo que sean absolutamente necesarios** (`ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`); en pancreatitis leve iniciar **dieta sólida baja en grasas precozmente** en `24–48 h` en cuanto tolere sin esperar normalización de lipasa (IAP 2025 Q22, fuerte/moderada; ACG 2024 R10–R11, condicional/baja). **EXCEPCIÓN, pancreatitis asociada a hipertrigliceridemia:** ayuno las primeras `48 h` y después dieta blanda baja en grasas (IAP 2025 Q66, fuerte/baja).",
       "**REGLA CONTRA ANTIBIÓTICOS PROFILÁCTICOS Y CPRE INNECESARIA EN PANCREATITIS:** **NO administrar antibióticos profilácticos** en pancreatitis aguda (ni siquiera en necrosis estéril) SIN infección demostrada, sospecha fundada de necrosis infectada (IAP 2025 Q17) ni colangitis (IAP 2025 Q19, fuerte/alta; iLATAM-AP 2026 §3.1.10, fuerte/alta; ACG 2024 R8, condicional/muy baja). **NO realizar CPRE urgente (`< 24–72 h`)** en pancreatitis biliar SIN colangitis ni obstrucción biliar persistente (IAP 2025 Q28, fuerte/alta si leve prevista y fuerte/moderada si grave prevista; ACG 2024 R5, condicional/baja; iLATAM-AP 2026 §3.1.13, débil/moderada)."
     ],
     "regimen_strata_mutually_exclusive": [
@@ -309,7 +309,7 @@
         "medications": [
           {
             "drug": "empiric_iv_antibiotics_infected_necrosis",
-            "regimen": "Hemocultivos + antibiótico IV de amplio espectro cuanto antes (IAP 2025 Q32, fuerte/baja, y Q33, buena práctica y comentario); si sepsis o shock séptico, primera dosis completa en `<= 1 h` (`CONF-06`). Elegir UNA opción: **(A) Sin shock séptico ni riesgo BLEE/multirresistencia: Piperacilina/tazobactam `4 g/0,5 g` IV cada `6 h`** en `30 min` (guía noruega; `CIMA 71601/68080`). **(B) Shock séptico o riesgo o infección por BLEE/multirresistentes: Meropenem `1 g` IV cada `8 h`** en `15–30 min` (guía noruega; `CIMA 76308/72611`; **BLOQUEADO con valproato**, `ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM`; **BLOQUEADO tras reacción grave a cualquier betalactámico**, `ALR-ALLERGY-BETALACTAM-R1`, NEC-13). **(C) Reacción inmediata grave o SCAR por betalactámicos (`ALR-ALLERGY-BETALACTAM-R1`): Ciprofloxacino `400 mg` IV cada `12 h`** (guía noruega) **+ Metronidazol `500 mg` IV cada `8 h`** en `20–60 min` (`CIMA 59662/62224`). Opción C según ficha nacional (NEC-09 y NEC-10, aceptadas por el propietario): ciprofloxacino `2 mg/mL` listo para usar, `400 mg` = `200 mL` en **`60 min`** (`200 mL/h`), en vena de gran calibre y siempre por separado de otros fármacos (ES `CIMA 68095/67554/62646`; PT Infomed 29430; US ANDA078252). **BLOQUEADO con tizanidina o hipersensibilidad a quinolonas** (`CONTRA-CIPROFLOXACIN-TIZANIDINE-DAIRY`); evitar en miastenia gravis (`ALR-MG-DRUG-EXACERBATION-AND-NO-SUCCINYLCHOLINE-GBS`) y tras reacción grave previa a quinolonas; precaución con QT largo, aneurisma o disección aórticos, corticoides sistémicos y epilepsia. Función renal, ES y PT: ClCr `30–60 mL/min` `200–400 mg` cada `12 h`; `< 30` o diálisis, `200–400 mg` cada `24 h` (tras la hemodiálisis); US: ClCr `5–29 mL/min`, `200–400 mg` cada `18–24 h`. **No cubre bien grampositivos:** la ficha no lo considera idóneo en monoterapia para infecciones graves o por grampositivos o anaerobios, ni lo recomienda en estreptococos; el metronidazol solo añade anaerobios. Cobertura de grampositivos con la opción C (NEC-11, NEC-12 y NEC-14, aceptadas por el propietario): **Añadir Vancomicina IV** si hay shock séptico, antibiótico de amplio espectro reciente, infección asociada a la asistencia, inmunodepresión o cultivo con grampositivos; **no de rutina en la primera presentación estable**. Carga `25–30 mg/kg` de peso real, **máximo `2 g`**; con sepsis o shock y **alto riesgo de SARM** (indicación del perfil `tx-sepsis-septic-shock-adult`), **máximo `3 g`** (NSV-01, aceptada por el propietario). **Una sola carga:** no sumarla a la del perfil de sepsis, ni repetirla o completarla si ya se administró (NSV-02, aceptada por el propietario). Después `15–20 mg/kg` cada `8–12 h`, máximo `2 g` por dosis, según niveles y función renal; perfundir a `<= 10 mg/min` y en `>= 60 min`, lo que sea más largo (`1 g` = `100 min`; `2 g` = `200 min`; `3 g` = `300 min`), diluida a `<= 5 mg/mL` y por separado de otros antibióticos, lavando la vía entre ellos (`ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN`; `CIMA 85651`; Infomed 54829). Insuficiencia renal: **no reducir la carga**; mantenimiento en ES y PT: ClCr `20–49 mL/min` `15–20 mg/kg` cada `24 h`, `< 20` o terapia de reemplazo renal según niveles. US: la etiqueta no incluye carga y da `2 g/día` (`500 mg` cada `6 h` o `1 g` cada `12 h`). **Linezolid `600 mg` IV cada `12 h`** en `30–120 min`, **en lugar de vancomicina**, si hay enterococo resistente a vancomicina conocido o hipersensibilidad a vancomicina: **BLOQUEADO con IMAO o en las 2 semanas siguientes**; con serotoninérgicos o vasopresores, solo con control estrecho de la tensión arterial (`ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`; `CIMA 80679/79295`; Infomed 31785). **Shock séptico: ciprofloxacino + metronidazol no tiene respaldo de guía.** Decidir con Enfermedades Infecciosas si se sustituye ciprofloxacino por **Aztreonam `2 g` IV cada `6–8 h`** (máximo `8 g/día`) en `20–60 min`, siempre con metronidazol y vancomicina; aztreonam y metronidazol son incompatibles: nunca a la vez por la misma vía, lavarla entre ambos (`CIMA 57781` §6). Aztreonam con ClCr `10–30 mL/min`: primera dosis normal y después la mitad; `< 10` o hemodiálisis: primera dosis normal y después una cuarta parte, más una octava parte tras cada hemodiálisis en infección grave. Contraindicado si hay hipersensibilidad a aztreonam; tras reacción inmediata a otro betalactámico, solo si el beneficio supera el riesgo; tras reacción cutánea grave por otro betalactámico, seguridad **No verificada**: decidir en equipo multidisciplinar. **ES: suministro restringido** (AEMPS, 14/10/2026); **PT: sin aztreonam IV en Infomed**. Vancomicina y linezolid en infección intraabdominal: uso fuera de ficha en ES y PT. Ajustar a cultivos y sensibilidad local. Mantenimiento según función renal con la ficha nacional; en PT, piperacilina/tazobactam: ClCr `20–40 mL/min` máximo `4 g/0,5 g` cada `8 h`, `< 20` cada `12 h` (Infomed 47071); meropenem: ClCr `26–50` una dosis cada `12 h`, `10–25` media dosis cada `12 h`, `< 10` media dosis cada `24 h` (Infomed 666965). Duración: IAP 2025, iLATAM-AP 2026 y ACG 2024 no la fijan; la guía noruega indica `10 días` si la evolución no es complicada y admite prolongarlo hasta el drenaje. Revisar según evolución y cultivos."
+            "regimen": "Hemocultivos + antibiótico IV de amplio espectro cuanto antes (IAP 2025 Q32, fuerte/baja, y Q33, buena práctica y comentario); si sepsis o shock séptico, primera dosis completa en `<= 1 h` (`CONF-06`). Elegir UNA opción: **(A) Sin shock séptico ni riesgo BLEE/multirresistencia: Piperacilina/tazobactam `4 g/0,5 g` IV cada `6 h`** en `30 min` (guía noruega; `CIMA 71601/68080`). **(B) Shock séptico o riesgo o infección por BLEE/multirresistentes: Meropenem `1 g` IV cada `8 h`** en `15–30 min` (guía noruega; `CIMA 76308/72611`; **BLOQUEADO con valproato**, `ALR-VALPROATE-PREGNANCY-POLG-LIVER-CARBAPENEM`; **BLOQUEADO tras reacción grave a cualquier betalactámico**, `ALR-ALLERGY-BETALACTAM-R1`, NEC-13). **(C) Reacción inmediata grave o SCAR por betalactámicos (`ALR-ALLERGY-BETALACTAM-R1`): Ciprofloxacino `400 mg` IV cada `12 h`** (guía noruega) **+ Metronidazol `500 mg` IV cada `8 h`** en `20–60 min` (`CIMA 59662/62224`). Opción C según ficha nacional (NEC-09 y NEC-10, aceptadas por el propietario): ciprofloxacino `2 mg/mL` listo para usar, `400 mg` = `200 mL` en **`60 min`** (`200 mL/h`), en vena de gran calibre y siempre por separado de otros fármacos (ES `CIMA 68095/67554/62646`; PT Infomed 29430; US ANDA078252). **BLOQUEADO con tizanidina o hipersensibilidad a quinolonas** (`CONTRA-CIPROFLOXACIN-TIZANIDINE-DAIRY`); evitar en miastenia gravis (`ALR-MG-DRUG-EXACERBATION-AND-NO-SUCCINYLCHOLINE-GBS`) y tras reacción grave previa a quinolonas; precaución con QT largo, aneurisma o disección aórticos, corticoides sistémicos y epilepsia. Función renal, ES y PT: ClCr `30–60 mL/min` `200–400 mg` cada `12 h`; `< 30` o diálisis, `200–400 mg` cada `24 h` (tras la hemodiálisis); US: ClCr `5–29 mL/min`, `200–400 mg` cada `18–24 h`. **No cubre bien grampositivos:** la ficha no lo considera idóneo en monoterapia para infecciones graves o por grampositivos o anaerobios, ni lo recomienda en estreptococos; el metronidazol solo añade anaerobios. Cobertura de grampositivos con la opción C (NEC-11, NEC-12 y NEC-14, aceptadas por el propietario): **Añadir Vancomicina IV** si hay shock séptico, antibiótico de amplio espectro reciente, infección asociada a la asistencia, inmunodepresión o cultivo con grampositivos; **no de rutina en la primera presentación estable**. Carga `25–30 mg/kg` de peso real, **máximo `2 g`**; con sepsis o shock y **alto riesgo de SARM** (indicación del perfil `tx-sepsis-septic-shock-adult`), **máximo `3 g`** (NSV-01, aceptada por el propietario). **Una sola carga:** no sumarla a la del perfil de sepsis, ni repetirla o completarla si ya se administró (NSV-02, aceptada por el propietario). Después `15–20 mg/kg` cada `8–12 h`, máximo `2 g` por dosis, según niveles y función renal; perfundir a `<= 10 mg/min` y en `>= 60 min`, lo que sea más largo (`1 g` = `100 min`; `2 g` = `200 min`; `3 g` = `300 min`), diluida a `<= 5 mg/mL` y por separado de otros antibióticos, lavando la vía entre ellos (`ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN`; `CIMA 85651`; Infomed 54829). Insuficiencia renal: **no reducir la carga**; mantenimiento en ES y PT: ClCr `20–49 mL/min` `15–20 mg/kg` cada `24 h`, `< 20` o terapia de reemplazo renal según niveles. US: la etiqueta no incluye carga y da `2 g/día` (`500 mg` cada `6 h` o `1 g` cada `12 h`). **Linezolid `600 mg` IV cada `12 h`** en `30–120 min`, **en lugar de vancomicina**, si hay enterococo resistente a vancomicina conocido o hipersensibilidad a vancomicina: **BLOQUEADO con IMAO o en las 2 semanas siguientes**; **contraindicado con serotoninérgicos, incluidos ISRS y opioides, salvo que sea absolutamente necesario**, y entonces con vigilancia del síndrome serotoninérgico: revisar la analgesia opioide antes de indicarlo y decidir con Enfermedades Infecciosas; con vasopresores, solo con control estrecho de la tensión arterial (`ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`; `CIMA 80679/79295`; Infomed 31785). **Shock séptico: ciprofloxacino + metronidazol no tiene respaldo de guía.** Decidir con Enfermedades Infecciosas si se sustituye ciprofloxacino por **Aztreonam `2 g` IV cada `6–8 h`** (máximo `8 g/día`) en `20–60 min`, siempre con metronidazol y vancomicina; aztreonam y metronidazol son incompatibles: nunca a la vez por la misma vía, lavarla entre ambos (`CIMA 57781` §6). Aztreonam con ClCr `10–30 mL/min`: primera dosis normal y después la mitad; `< 10` o hemodiálisis: primera dosis normal y después una cuarta parte, más una octava parte tras cada hemodiálisis en infección grave. Contraindicado si hay hipersensibilidad a aztreonam; tras reacción inmediata a otro betalactámico, solo si el beneficio supera el riesgo; tras reacción cutánea grave por otro betalactámico, seguridad **No verificada**: decidir en equipo multidisciplinar. **ES: suministro restringido** (AEMPS, 14/10/2026); **PT: sin aztreonam IV en Infomed**. Vancomicina y linezolid en infección intraabdominal: uso fuera de ficha en ES y PT. Ajustar a cultivos y sensibilidad local. Mantenimiento según función renal con la ficha nacional; en PT, piperacilina/tazobactam: ClCr `20–40 mL/min` máximo `4 g/0,5 g` cada `8 h`, `< 20` cada `12 h` (Infomed 47071); meropenem: ClCr `26–50` una dosis cada `12 h`, `10–25` media dosis cada `12 h`, `< 10` media dosis cada `24 h` (Infomed 666965). Duración: IAP 2025, iLATAM-AP 2026 y ACG 2024 no la fijan; la guía noruega indica `10 días` si la evolución no es complicada y admite prolongarlo hasta el drenaje. Revisar según evolución y cultivos."
           },
           {
             "drug": "conservative_first_support_and_nutrition",
@@ -359,7 +359,7 @@
       },
       {
         "id": "ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB",
-        "resolution": "Linezolid es inhibidor reversible de la MAO: contraindicado con IMAO o en las 2 semanas siguientes; con serotoninérgicos, simpaticomiméticos, vasopresores o dopaminérgicos, solo con control estrecho de la tensión arterial (`CIMA 80679/79295` §4.3; Infomed 31785 §4.3)."
+        "resolution": "Linezolid es inhibidor reversible de la MAO: contraindicado con IMAO o en las 2 semanas siguientes. Con vasopresores, simpaticomiméticos o dopaminérgicos, solo con control estrecho de la tensión arterial (`CIMA 80679/79295` §4.3; Infomed 31785 §4.3). Con serotoninérgicos, incluidos ISRS y opioides, contraindicado salvo que sea absolutamente necesario; entonces, vigilar disfunción cognitiva, hiperpirexia, hiperreflexia y descoordinación y, si aparecen, valorar suspender uno o los dos fármacos (`CIMA 80679/79295` §4.4; Infomed 31785 §4.4). La ficha no distingue entre opioides en §4.4; §4.3 nombra además petidina y buspirona."
       }
     ],
     "resolved_additional_alerts": [
@@ -385,7 +385,7 @@
     "monitoring": [
       "Constantes, SpO2, crepitantes/sobrecarga hídrica cada 6–12 h, diuresis horaria, hematocrito y BUN no más tarde de 6–8 h tras el ingreso y después seriados, `corrected-calcium`, glucemia, bilirrubina/lactato y `sofa`.",
       "En necrosis infectada: temperatura, frecuencia cardiaca, leucocitos, PCR o procalcitonina y disfunción orgánica (`sofa`) de forma regular (IAP 2025 Q35, comentario), y revisión de cultivos.",
-      "Con vancomicina: niveles séricos y función renal. Con linezolid: tensión arterial estrecha si hay serotoninérgicos o vasopresores, y hemograma semanal (`CIMA 80679/79295` §4.4)."
+      "Con vancomicina: niveles séricos y función renal. Con linezolid: tensión arterial estrecha si hay serotoninérgicos o vasopresores, signos de síndrome serotoninérgico si no se puede evitar un serotoninérgico u opioide, y hemograma semanal (`CIMA 80679/79295` §4.4)."
     ],
     "reassessment": [
       "Si signos de sobrecarga hídrica -> detener/reducir fluidos inmediatamente; en colangitis Grado I sin respuesta en 24 h -> acelerar CPRE urgente; en Grado II y III no se espera ese plazo: aplicar el drenaje biliar según grado; en pancreatitis biliar con colangitis rige la CPRE en 24 h, también en Grado I.",
@@ -803,6 +803,51 @@
         "proposed_dose_mg": 1000
       },
       "expected": "NO administrar una segunda carga ni completar hasta `3 g`: la dosis siguiente se decide por niveles y función renal."
+    },
+    {
+      "case_id": "PANC-NEG-17",
+      "type": "negative_linezolid_with_opioid_analgesia",
+      "input": {
+        "diagnosis": "necrotizing_pancreatitis",
+        "gas_in_collection_ct": true,
+        "betalactam_allergy": "anaphylaxis",
+        "known_vancomycin_resistant_enterococcus": true,
+        "active_maoi_therapy": false,
+        "active_opioid_analgesia": true,
+        "coadministration_absolutely_necessary": false,
+        "proposed_drug": "linezolid_iv"
+      },
+      "expected": "CONTRAINDICADO `ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`: no administrar linezolid con el opioide en curso; revisar la analgesia y decidir la alternativa con Enfermedades Infecciosas."
+    },
+    {
+      "case_id": "PANC-NEG-18",
+      "type": "negative_linezolid_with_ssri",
+      "input": {
+        "diagnosis": "necrotizing_pancreatitis",
+        "gas_in_collection_ct": true,
+        "betalactam_allergy": "anaphylaxis",
+        "known_vancomycin_resistant_enterococcus": true,
+        "active_maoi_therapy": false,
+        "active_ssri_therapy": true,
+        "coadministration_absolutely_necessary": false,
+        "proposed_drug": "linezolid_iv"
+      },
+      "expected": "CONTRAINDICADO `ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`: no administrar linezolid con el ISRS en curso; decidir la alternativa con Enfermedades Infecciosas."
+    },
+    {
+      "case_id": "PANC-BND-11",
+      "type": "boundary_linezolid_with_opioid_absolutely_necessary",
+      "input": {
+        "diagnosis": "necrotizing_pancreatitis",
+        "gas_in_collection_ct": true,
+        "betalactam_allergy": "anaphylaxis",
+        "known_vancomycin_resistant_enterococcus": true,
+        "active_maoi_therapy": false,
+        "active_opioid_analgesia": true,
+        "coadministration_absolutely_necessary": true,
+        "proposed_drug": "linezolid_iv"
+      },
+      "expected": "Solo si Enfermedades Infecciosas y el equipo responsable lo consideran absolutamente necesario: linezolid `600 mg` IV cada `12 h` con vigilancia de disfunción cognitiva, hiperpirexia, hiperreflexia y descoordinación; si aparecen, valorar suspender uno o los dos fármacos (`ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`)."
     }
   ],
   "remaining_external_gates": [
@@ -860,7 +905,7 @@
       {
         "topic": "Vancomicina: máximo de la carga en necrosis pancreática infectada con sepsis o shock y alergia grave a betalactámicos",
         "positions": {
-          "US_ASHP_IDSA_PIDS_SIDP_2020": "Carga de 20–35 mg/kg en críticos por peso real, máximo 3000 mg (B-II), en infección grave por SARM; extrapolar a otros patógenos con extrema cautela (doi:10.1093/ajhp/zxaa036).",
+          "US_ASHP_IDSA_PIDS_SIDP_2020": "Carga de 20–35 mg/kg en críticos por peso real, máximo 3.000 mg (B-II), en infección grave por SARM; extrapolar a otros patógenos con extrema cautela (doi:10.1093/ajhp/zxaa036).",
           "UK_NICE_NG250_2025": "«maximum 2 g per dose» en neumonía hospitalaria por SARM en adultos; por su redacción incluye la carga (inferencia) (https://www.nice.org.uk/guidance/ng250).",
           "INTL_SSC_2026": "Recomendaciones 25 y 26 (condicionales): cubrir de forma empírica el multirresistente concreto si hay alto riesgo de él y no hacerlo si el riesgo es bajo. No da dosis de vancomicina (doi:10.1007/s00134-026-08361-1).",
           "NATIONAL_LABELS_ES_PT": "Carga de 25–30 mg/kg sin máximo propio; los 2 g por dosis figuran junto a 15–20 mg/kg (CIMA 85651 §4.2; Infomed 54829 §4.2)."
@@ -894,7 +939,7 @@
         "Meropenem Kern (`CIMA 76308`) / Kabi (`CIMA 72611`) `1000 mg` (`~90 mg Na+/g`, post-HD, contra valproato)",
         "Ciprofloxacino `2 mg/mL` solución para perfusión, `400 mg/200 mL` comercializado: Kabi (`CIMA 68095`, 694 mg Na+/200 mL), Altan (`CIMA 67554`, 10 g de glucosa monohidrato/200 mL) y Normon (`CIMA 62646`, 708 mg Na+/200 mL). Infecciones intraabdominales: `400 mg` cada `12 h` a cada `8 h`, `5–14 días`; `60 min`; datos limitados en intraabdominal posquirúrgica (§4.4); contra tizanidina",
         "Vancomicina Normon `1000 mg` (`CIMA 85651`, rev. 01/2026; comercializada): carga `25–30 mg/kg`, `15–20 mg/kg` cada `8–12 h`, máximo `2 g` por dosis; `<= 10 mg/min` y `>= 60 min`; `>= 200 mL` por `1000 mg`. Infección intraabdominal: no figura en §4.1",
-        "Linezolid `600 mg/300 mL`: Normon (`CIMA 80679`, rev. 05/2026) y Kabi (`CIMA 79295`, rev. 03/2026), comercializados; `30–120 min`; contra IMAO; no compatible en la misma vía con ceftriaxona ni otros (§6.2 Kabi). Infección intraabdominal: no figura en §4.1",
+        "Linezolid `600 mg/300 mL`: Normon (`CIMA 80679`, rev. 05/2026) y Kabi (`CIMA 79295`, rev. 03/2026), comercializados; `30–120 min`; contra IMAO; contra serotoninérgicos, incluidos ISRS y opioides, salvo que sea absolutamente necesario (§4.4); no compatible en la misma vía con ceftriaxona ni otros (§6.2 Kabi). Infección intraabdominal: no figura en §4.1",
         "Azactam `1 g` (`CIMA 57781`, rev. 10/2021): infección intraabdominal y sepsis por gramnegativos, `2 g` cada `6–8 h`, máximo `8 g/día`; incompatible con metronidazol. **Problema de suministro activo**: unidades importadas por medicamentos en situaciones especiales, solo si no hay alternativa (AEMPS, 14/10/2026)"
       ],
       "extrapolation_guard": "No extrapolar marcas CIMA ES a PT ni etiquetas `Zosyn` US. Tramos renales de ciprofloxacino distintos en US. Vancomicina: la carga de ES y PT no figura en la etiqueta US."
@@ -910,7 +955,7 @@
         "Ceftriaxona 1000 mg IV (RCM armonizado INFARMED PT, `INTER-CEFTRIAXONE-CALCIUM-IV`)",
         "Quinox 2 mg/ml (Infomed id29430; 400 mg/200 ml Reg. 3100195/4689899/3100294/5282751; 708 mg Na+/200 mL; 400 mg en 60 min; contra tizanidina; §10 en blanco). Ciprofloxacina Hikma 200 mg/100 ml (id35373, Reg. 4861894, rev. 05/2026; 30 min por frasco de 200 mg) y Basi 2 mg/ml, 100 ml (id707224; §8 y §10 en blanco): 400 mg = 2 frascos. Los tres figuran como comercializados en Infomed; envase disponible en el hospital: No verificado",
         "Vancomicina Hikma (Infomed id54829, Reg. 5569876/5569900/5570429/5570437, §10 07/2026): carga 25–30 mg/kg, no reducir en el paciente crítico con insuficiencia renal; 15–20 mg/kg cada 8–12 h, máximo 2 g por dosis; <= 10 mg/min y >= 60 min. Infección intraabdominal: no figura en §4.1",
-        "Zyvoxid 2 mg/ml (Infomed id31785, Reg. 3650884/5413646, §10 en blanco): 600 mg cada 12 h; contra IMAO. Infección intraabdominal: no figura en §4.1. Aztreonam IV: la búsqueda por principio activo en Infomed (22/12/2026) solo devuelve Cayston, inhalado"
+        "Zyvoxid 2 mg/ml (Infomed id31785, Reg. 3650884/5413646, §10 en blanco): 600 mg cada 12 h; contra IMAO; contra serotoninérgicos, incluidos ISRS y opioides, salvo cuando sea esencial (§4.4). Infección intraabdominal: no figura en §4.1. Aztreonam IV: la búsqueda por principio activo en Infomed (22/12/2026) solo devuelve Cayston, inhalado"
       ],
       "unverified_national_product_ids": "Cobertura comercial PT cerrada en RCM directos para colangitis/infección biliar (salvedades documentales: sello 2017 en Cefepima Kabi y §8/§10 en blanco en Meropenem Atral).",
       "extrapolation_guard": "No extrapolar CIMA ES (`71601`, `62224`) ni FDA US a Portugal.",
@@ -926,7 +971,7 @@
         "Meropenem for Injection `1 g`",
         "Ciprofloxacin Injection, USP, in 5% Dextrose `400 mg/200 mL` (ANDA078252; Hospira y Sagent): complicated intra-abdominal infection `400 mg` IV q12h, with metronidazole, `7–14 days`, over `60 min`; boxed warning; contraindicated with tizanidine",
         "Vancomycin Hydrochloride for Injection (ANDA215197, Meitheal): `2 g/day` as `500 mg` q6h or `1 g` q12h; `<= 5 mg/mL`, `<= 10 mg/min` or `>= 60 min`, whichever is longer; no loading dose in the label",
-        "Linezolid Injection `600 mg` IV q12h over `30–120 min` (ANDA219558, Caplin; ANDA204764, Hp Halden): includes vancomycin-resistant *E. faecium*; contraindicated with MAOI or within two weeks",
+        "Linezolid Injection `600 mg` IV q12h over `30–120 min` (ANDA219558, Caplin; ANDA204764, Hp Halden): includes vancomycin-resistant *E. faecium*; contraindicated with MAOI or within two weeks. Serotonergic agents are not a labelled contraindication: do not give unless clinically appropriate and carefully observed (§5.3); the Caplin label lists opioids, including meperidine, the Hp Halden label lists only meperidine among opioids",
         "Azactam (NDA050580) and Aztreonam for Injection (ANDA206517, Hospira): intra-abdominal infection by gram-negatives, `2 g` q6–8h, maximum `8 g/day`, over `20–60 min`; incompatible with metronidazole"
       ],
       "extrapolation_guard": "No extrapolar denominación `4.5 g` US sin aclarar equivalencia `4 g/0,5 g` EU."
@@ -961,7 +1006,8 @@
       "PANCREATITIS-PROFILE-V7-20261222: líneas NEC-09 y NEC-10, ficha nacional de ciprofloxacino IV («Si», 22/12/2026)",
       "PANCREATITIS-PROFILE-V8-20261222: líneas NEC-11 a NEC-14, cobertura de grampositivos en alergia grave a betalactámicos («SÍ a NEC-11 a NEC-14», 22/12/2026)",
       "NSV-01: en necrosis infectada con sepsis o shock y alergia grave a betalactámicos, carga máxima de 3 g en 300 min con alto riesgo de SARM y de 2 g en 200 min por otro motivo («SÍ a NSV-01 y NSV-02», 23/12/2026)",
-      "NSV-02: una sola carga; no sumar las de los dos perfiles, ni repetirla o completarla si ya se administró («SÍ a NSV-01 y NSV-02», 23/12/2026)"
+      "NSV-02: una sola carga; no sumar las de los dos perfiles, ni repetirla o completarla si ya se administró («SÍ a NSV-01 y NSV-02», 23/12/2026)",
+      "LZD-01: linezolid contraindicado con serotoninérgicos, incluidos ISRS y opioides, salvo que sea absolutamente necesario y con vigilancia del síndrome serotoninérgico («Si», 24/12/2026)"
     ],
     "evidence": [
       "IAP/APA/EPC/IPC/JPS 2025, doi:10.1016/j.pan.2025.04.020: Q1, Q10–Q11, Q17, Q19, Q22, Q28, Q61, Q63, Q66",
@@ -972,7 +1018,8 @@
       "Productos: Infomed 47071, 666965 y 5540 (RCM ya registrados); CIMA 76308/72611 según el perfil de infección intraabdominal v3 y `reusable_national_adapters_p1_batch6_v1.json`; fichas CIMA no releídas el 22/12/2026",
       "Ciprofloxacino IV: CIMA 68095, 67554 y 62646; Infomed 29430, 35373 y 707224; etiquetas US Hospira y Sagent (ANDA078252). Fichas completas leídas el 22/12/2026",
       "Grampositivos en alergia grave: SIS 2017 y 2024, WSES 2017 y 2021, guía noruega, SEIMC/SEAIC/SEFH/SEMICYUC 2023, SWAB 2023 (resumen), Picard 2019; notas AEMPS de 2024 y 2026; fichas CIMA 85651, 80679, 79295 y 57781; Infomed 54829 y 31785; etiquetas US de vancomicina, linezolid, aztreonam y meropenem. Leídas el 22/12/2026",
-      "Máximo de la carga de vancomicina con sepsis: ASHP/IDSA 2020, NICE NG250, SSC 2026 (texto completo), serie de Pancreatology 2014 (resumen); detalle en clinical/qa/NECROSIS_SEPSIS_VANCOMYCIN_20261223.md. Leídas el 23/12/2026"
+      "Máximo de la carga de vancomicina con sepsis: ASHP/IDSA 2020, NICE NG250, SSC 2026 (texto completo), serie de Pancreatology 2014 (resumen); detalle en clinical/qa/NECROSIS_SEPSIS_VANCOMYCIN_20261223.md. Leídas el 23/12/2026",
+      "Linezolid con serotoninérgicos y opioides: CIMA 80679 y 79295 §4.3–4.5; Infomed 31785 §4.3–4.5; etiquetas US ANDA219558 y ANDA204764 §4.2 y §5.3; detalle en clinical/qa/PANCREATITIS_LINEZOLID_SEROTONIN_20261224.md. Contrastadas el 24/12/2026 sobre las fichas ya descargadas"
     ],
     "changes_requested": [
       "Excepción de hipercalcemia (PA-04): medida inicial, dato requerido, estrato, alerta nueva, reevaluación y tres casos de prueba.",
@@ -1001,7 +1048,8 @@
       "Meropenem bloqueado de forma expresa tras reacción grave a cualquier betalactámico, en todo el perfil (NEC-13).",
       "Aviso de falta de respaldo de guía de ciprofloxacino + metronidazol en shock y aztreonam como sustituto a decidir con Enfermedades Infecciosas (NEC-14).",
       "Dos alertas con identificadores ya existentes en el repositorio, productos ES, PT y US, una entrada de discrepancias, vigilancia y siete casos de prueba.",
-      "Carga de vancomicina de la opción C: 3 g con sepsis o shock y alto riesgo de SARM, 2 g en el resto (NSV-01); una sola carga entre los dos perfiles (NSV-02); una entrada requerida, cuatro fuentes, una entrada de discrepancias, tres casos nuevos y dos ajustados."
+      "Carga de vancomicina de la opción C: 3 g con sepsis o shock y alto riesgo de SARM, 2 g en el resto (NSV-01); una sola carga entre los dos perfiles (NSV-02); una entrada requerida, cuatro fuentes, una entrada de discrepancias, tres casos nuevos y dos ajustados.",
+      "Linezolid contraindicado con serotoninérgicos, incluidos ISRS y opioides, salvo que sea absolutamente necesario (LZD-01): dato requerido, analgesia, opción C, interacción, vigilancia, productos ES, PT y US, y tres casos."
     ],
     "inferences": [
       "Sustituir el Ringer Lactato ya en curso es consecuencia operativa de la excepción; la fuente no lo redacta así.",
@@ -1016,7 +1064,8 @@
       "Vancomicina y linezolid en necrosis infectada: extrapolación de guías de infección intraabdominal; uso fuera de ficha en ES y PT.",
       "`3 g` = `300 min` a `10 mg/min` y un volumen de al menos `600 mL` a `<= 5 mg/mL`.",
       "La alergia a betalactámicos no cambia la dosis de vancomicina necesaria.",
-      "Una sola carga entre los dos perfiles (NSV-02) es una inferencia de seguridad, sin estudio propio."
+      "Una sola carga entre los dos perfiles (NSV-02) es una inferencia de seguridad, sin estudio propio.",
+      "Revisar la analgesia opioide antes de indicar linezolid y decidirlo con Enfermedades Infecciosas es la aplicación operativa de §4.4; la ficha no lo redacta así."
     ],
     "unresolved": [
       "Opción C: penetración pancreática de vancomicina, linezolid y aztreonam no verificada; aztreonam con suministro restringido en ES y sin presentación IV en Infomed; en PT, envase disponible en el hospital no verificado.",
@@ -1024,15 +1073,17 @@
       "Cefalosporinas de 3.ª–4.ª generación e imipenem, citados por guías: sin dosis verificada para esta indicación; no se incluyen como opción.",
       "Ajuste renal ES y US de piperacilina/tazobactam y meropenem: tramos no transcritos; consultar la ficha nacional.",
       "Ningún perfil define «alto riesgo de SARM». SSC 2026 cita colonización o infección previa, antibiótico amplio prolongado y hospitalización prolongada en una unidad con alta prevalencia.",
-      "Proporción de SARM en necrosis pancreática infectada: no verificada."
+      "Proporción de SARM en necrosis pancreática infectada: no verificada.",
+      "Alternativa a linezolid si hay enterococo resistente a vancomicina y el opioide no puede retirarse: sin pauta en el perfil; la decide Enfermedades Infecciosas.",
+      "Riesgo de cada opioide con linezolid: la ficha española y la portuguesa no los distinguen en §4.4; no verificado."
     ],
-    "unchanged": "Dosis por kg, mantenimiento, velocidad, ajuste renal, resto de fármacos, productos, interacciones y alertas de v8.",
-    "owner_clinical_acceptance": "NSV-01_AND_NSV-02_ACCEPTED_2026-12-23; NEC-01_TO_NEC-14_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+    "unchanged": "Todas las dosis, máximos, velocidades, ajuste renal, resto de fármacos, interacciones y alertas de v9.",
+    "owner_clinical_acceptance": "LZD-01_ACCEPTED_2026-12-24; NSV-01_AND_NSV-02_ACCEPTED_2026-12-23; NEC-01_TO_NEC-14_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
     "owner_response_literal": "Sí a las dos decisiones",
     "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
     "runtime_allowed": false,
-    "supersedes_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v8_claude.json",
-    "supersedes_sha256": "bd9b74e3ca99083d6e240b8a2acc24dc6d86ae9f9e6cd55d8824583ec92e39c9",
+    "supersedes_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v9_claude.json",
+    "supersedes_sha256": "2a90381154e71de9024aa98414f73d05eeeb219ed963061ca9e2804b1ce41f2e",
     "owner_response_literal_v5": "Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h",
     "owner_request_literal_v6": "Añadir el estrato de necrosis pancreática infectada",
     "owner_response_literal_v6": "SÍ a NEC-01 a NEC-08",
@@ -1042,18 +1093,8 @@
     "owner_response_literal_v8": "SÍ a NEC-11 a NEC-14",
     "owner_request_literal_v9": "Preparar la evidencia de necrosis infectada y sepsis",
     "owner_question_literal_v9": "¿Aceptas NSV-01 y NSV-02, SÍ o NO a cada una?",
-    "owner_response_literal_v9": "SÍ a NSV-01 y NSV-02"
-  },
-  "claude_code_format_revision": {
-    "authored_by": "Claude Code (decisión del propietario OP-06, 23/12/2026); NOT a Gemini delivery and not in any Gemini registry",
-    "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v9_claude.json",
-    "base_sha256": "2a90381154e71de9024aa98414f73d05eeeb219ed963061ca9e2804b1ce41f2e",
-    "decisions_applied": [
-      "solo formato de cifras, OP-06, #209/8018631813"
-    ],
-    "figures_rewritten": 3,
-    "clinical_values_changed": false,
-    "runtime_allowed": false,
-    "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+    "owner_response_literal_v9": "SÍ a NSV-01 y NSV-02",
+    "owner_question_literal_v10": "¿añado al perfil de pancreatitis la contraindicación de linezolid con serotoninérgicos y opioides?",
+    "owner_response_literal_v10": "Si"
   }
 }
