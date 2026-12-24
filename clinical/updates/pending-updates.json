@@ -2499,6 +2499,19 @@
       "clinical_release_status": "CLINICALLY_PENDING"
     },
     {
+      "module": "cns-infection",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "MENINGITIS-PROFILE-V3-20261224",
+      "current_source": "Profile tx-acute-bacterial-meningitis-adult v2 (Claude Code, 2026-12-23)",
+      "new_source": "IDSA MRSA 2011 (doi:10.1093/cid/ciq146); ESCMID 2016 (doi:10.1016/j.cmi.2016.01.007); UK MRSA 2021 (doi:10.1093/jacamr/dlaa114); IDSA 2017 (doi:10.1093/cid/ciw861); CIMA 80679 and 79295",
+      "action": "Review-only profile v3 prepared by Claude Code; v2 and v1 kept byte for byte. Community-acquired MRSA meningitis in adults: vancomycin with the accepted limits, trough 15-20 mg/L, at least 14 days (SRM-01); do not stop vancomycin before methicillin susceptibility is known (SRM-02); linezolid 600 mg every 12 h only with Infectious Diseases, off label, blocked with MAOI, with the UK recommendation against it shown (SRM-03); rifampicin, co-trimoxazole and daptomycin only if Infectious Diseases decides (SRM-04); search for a focus (SRM-05). The app shows the same reference text; no calculation changes. The owner accepted SRM-01 to SRM-05. See qa/MENINGITIS_MRSA_20261224.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a SRM-01 a SRM-05",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
       "module": "copd-exacerbation",
       "identified_on": "2026-12-24",
       "status": "owner_accepted_reference_applied_release_pending",
