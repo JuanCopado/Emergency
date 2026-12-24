@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
+import { ClinicalDraftNotice } from '../components/ClinicalDraftNotice';
 import { ClinicalText } from '../components/ClinicalText';
 import { Icon } from '../components/Icon';
 import { NumberField } from '../components/NumberField';
@@ -14,7 +15,7 @@ import { defaultPreparation, drugs, getDrug } from '../data';
 import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation } from '../data/schema';
 import { formatCanonicalNumber } from '../lib/format';
 import { numericInputReason } from '../lib/inputReason';
-import { prepLabel } from '../lib/prepLabel';
+import { infusionLabel, prepLabel } from '../lib/prepLabel';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { assessBolus, assessConcentration, assessDose, assessTitrationRange, assessUnitFamily, PLAUSIBILITY_THRESHOLDS, type DosePlausibility } from '../lib/plausibility';
@@ -179,6 +180,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   // In right-to-left text a number with its unit is kept as one left-to-right run (bidi isolate) so it reads in order.
   const rtl = i18n.dir() === 'rtl';
   const refParts = (value: number, unit: string, digits?: number) => ({ reference: `${rtl ? '\u2066' : ''}${f.num(value, digits)}`, unit: `${f.unit(unit)}${rtl ? '\u2069' : ''}` });
+  const limitParts = (value: number, unit: string, digits?: number) => { const p = refParts(value, unit, digits); return { value: p.reference, unit: p.unit }; };
   type PlausLevel = 'strong' | 'warn' | 'info';
   const doseMessage = (p: DosePlausibility): { level: PlausLevel; text: string } | null => {
     if (p.kind === 'above' && p.level !== 'over') {
@@ -207,13 +209,13 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     const coveredByMagnitude = dosePlaus.kind === 'above' && magnitudeAlert !== null;
     if (!coveredByMagnitude) {
       if (maxV !== null && currentDoseRef > maxV * (1 + 1e-9))
-        warnings.push(t('calc.warn.aboveMax', { value: f.num(maxV), unit: f.unit(drug.doseUnit) }));
+        warnings.push(t('calc.warn.aboveMax', limitParts(maxV, drug.doseUnit)));
       else if (r?.max !== null && r?.max !== undefined && currentDoseRef > r.max * (1 + 1e-9))
-        warnings.push(t('calc.warn.aboveRange', { value: f.num(r.max), unit: f.unit(drug.doseUnit) }));
+        warnings.push(t('calc.warn.aboveRange', limitParts(r.max, drug.doseUnit)));
     }
     const lower = drug.dosing.range?.min ?? drug.dosing.start?.min ?? null;
     if (lower !== null && currentDoseRef < lower * (1 - 1e-9) && !(dosePlaus.kind === 'below' && magnitudeAlert !== null))
-      warnings.push(t('calc.warn.belowRange', { value: f.num(lower), unit: f.unit(drug.doseUnit) }));
+      warnings.push(t('calc.warn.belowRange', limitParts(lower, drug.doseUnit)));
   }
 
   const plausItems: Array<{ key: string; level: PlausLevel; text: string; quote?: string }> = [];
@@ -255,7 +257,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const titrationItems: Array<{ key: string; level: PlausLevel; text: string }> = [];
   for (const [key, end, raw] of [['from', titrationRange.from, clinicalNumber(tFrom, {unit:drug.doseUnit})], ['to', titrationRange.to, clinicalNumber(tTo, {unit:drug.doseUnit})]] as const) {
     const message = doseMessage(end);
-    if (message && raw !== null) titrationItems.push({ key, level: message.level, text: `${t('calc.plaus.titrationEnd', { value: f.num(raw, 4), unit: f.unit(drug.doseUnit) })} ${message.text}` });
+    if (message && raw !== null) titrationItems.push({ key, level: message.level, text: `${t('calc.plaus.titrationEnd', limitParts(raw, drug.doseUnit, 4))} ${message.text}` });
   }
 
   const loading = drug.dosing.loading;
@@ -283,8 +285,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     if (bolusPlaus.kind === 'below' && bolusPlaus.level !== 'plain') {
       return { level: bolusPlaus.level, text: t(bolusPlaus.level === 'strong' ? 'calc.plaus.bolusLowStrong' : 'calc.plaus.bolusLowWarn', { ratio: ratioText(bolusPlaus.ratio), ...refParts(bolusPlaus.reference, loading?.unit ?? '') }) };
     }
-    if (bolusPlaus.kind === 'above') return { level: 'warn', text: t('calc.warn.aboveRange', { value: f.num(bolusPlaus.reference), unit: f.unit(loading?.unit ?? '') }) };
-    if (bolusPlaus.kind === 'below') return { level: 'warn', text: t('calc.warn.belowRange', { value: f.num(bolusPlaus.reference), unit: f.unit(loading?.unit ?? '') }) };
+    if (bolusPlaus.kind === 'above') return { level: 'warn', text: t('calc.warn.aboveRange', limitParts(bolusPlaus.reference, loading?.unit ?? '')) };
+    if (bolusPlaus.kind === 'below') return { level: 'warn', text: t('calc.warn.belowRange', limitParts(bolusPlaus.reference, loading?.unit ?? '')) };
     if (bolusPlaus.kind === 'within') return { level: 'info', text: t('calc.plaus.ok') };
     return null;
   })();
@@ -317,6 +319,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
         {embedded ? <h2 className="text-xl font-bold">{t('calc.title')}</h2> : <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t('calc.title')}</h1>}
         <p className="mt-1 text-muted">{t('calc.subtitle')}</p>
       </header>}
+
+      {(!review||!panel)&&<ClinicalDraftNotice />}
 
       {(!review||!panel)&&drug.cautions.length>0&&<section className="card space-y-2 p-4 sm:p-5" aria-label={t('drug.cautions')} data-testid="calc-cautions">
         <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-warn">
@@ -508,7 +512,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                 <div>
                   <div className="bg-primary/10 p-5">
                     <p className="section-title">{t('calc.pumpRate')}</p>
-                    <p className="mt-1 flex items-baseline gap-2">
+                    <p dir="ltr" className="mt-1 flex items-baseline gap-2 rtl:justify-end">
                       <span className="num text-5xl font-extrabold tracking-tight text-primary" data-testid="rate-display">
                         {f.rate(forward.mlPerHourDisplay)}
                       </span>
@@ -529,7 +533,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             ) : (
               <div className="bg-primary/10 p-5">
                 <p className="section-title">{t('calc.deliveredDose')}</p>
-                <p className="mt-1 flex flex-wrap items-baseline gap-2">
+                <p dir="ltr" className="mt-1 flex flex-wrap items-baseline gap-2 rtl:justify-end">
                   <span className="num text-5xl font-extrabold tracking-tight text-primary" data-testid="dose-display">
                     {f.num(reverse.dose, 3)}
                   </span>
@@ -570,7 +574,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                     {it.quote !== undefined ? (
                       <span>
                         {it.text.split(QUOTE_MARK)[0]}
-                        <span lang="en" dir="ltr" className="inline-block">{it.quote}</span>
+                        <ClinicalText text={it.quote} />
                         {it.text.split(QUOTE_MARK)[1]}
                       </span>
                     ) : it.text}
@@ -754,9 +758,8 @@ function DoseUnitSelect({ options, value, onChange, label }: { options: DoseUnit
   );
 }
 
-function translatedFormula(formula:string,lang?:string){
- if(lang!=='es'&&lang!=='pt')return formula;
- return formula.replace(/\bdose\b/g,lang==='pt'?'dose':'dosis').replace(/\bweight\b/g,'peso').replace(/\bconcentration\b/g,lang==='pt'?'concentração':'concentración').replace(/\brate\b/g,lang==='pt'?'débito':'ritmo');
+function translatedFormula(formula: string, lang?: string) {
+  return formula.replace(/\b(?:dose|weight|concentration|rate)\b/g, (term) => infusionLabel(term, lang) ?? term);
 }
 function NeedsWeight({ formula }: { formula: string }) {
   const { t,i18n } = useTranslation();
@@ -767,7 +770,7 @@ function NeedsWeight({ formula }: { formula: string }) {
         <Icon name="alert" size={20} /> {t('calc.noWeightTitle')}
       </p>
       <p className="mt-1 text-sm text-muted">{t('calc.noWeightBody')}</p>
-      <p className="mt-3 rounded-xl bg-surface-2 p-3 font-mono text-sm">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
+      <p dir="ltr" className="mt-3 rounded-xl bg-surface-2 p-3 font-mono text-sm">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
     </div>
   );
 }
@@ -778,7 +781,7 @@ function Steps({ steps, formula, render, label }: { steps: CalcStep[]; formula: 
   return (
     <div className="p-5">
       <p className="section-title">{t('calc.arithmetic')}</p>
-      <p className="mt-2 rounded-lg bg-surface-2 px-3 py-2 font-mono text-xs text-muted">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
+      <p dir="ltr" className="mt-2 rounded-lg bg-surface-2 px-3 py-2 font-mono text-xs text-muted">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
       <ol className="mt-3 space-y-2">
         {steps.map((s, i) => (
           <li key={i} className="flex gap-3 text-sm">
