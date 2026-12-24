@@ -53,6 +53,10 @@ describe('IMP-12 · consulta inicial sin prescripción',()=>{
     expect(comparison).toHaveTextContent('15–20 mg/kg IV cada 8–12 h');
     expect(comparison).toHaveTextContent('ClCr 20–49 mL/min');
     expect(comparison?.querySelector('input,select,button')).toBeNull();
+    const mrsa=comparison?.querySelector('[data-cns-mrsa]');
+    expect(mrsa).toHaveTextContent('no retirar la vancomicina hasta conocer la sensibilidad a meticilina');
+    expect(mrsa).toHaveTextContent('Sin pauta individual');
+    expect(mrsa?.querySelectorAll('a')).toHaveLength(4);
     expect(ref.querySelector('[data-option-ref="renal"]')).toHaveTextContent('España · AEMPS');
     for(const id of ['bacterial-lp','bacterial-defer']){
       const branch=ref.querySelector('[data-alternative="'+id+'"]');
