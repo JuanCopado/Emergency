@@ -79,9 +79,9 @@
     "Alternativa de 0,05 mg/ml. La fuente no indica cantidad ni volumen.",
     "Alternativa de 0,05 mg/ml. A fonte não indica quantidade nem volume."
   ],
-  "EU SmPC (Simdax): loading 6-12 micrograms/kg over 10 minutes (6 micrograms/kg or omit when already on IV inotropes/vasodilators or BP is low, per SmPC caution).": [
-    "Ficha europea de Simdax. Carga de 6–12 microgramos/kg en 10 minutos. Si ya recibe inotrópicos o vasodilatadores IV o tiene presión baja, 6 microgramos/kg u omitir la carga según la advertencia de la ficha.",
-    "RCM europeu de Simdax. Carga de 6–12 microgramas/kg em 10 minutos. Se já recebe inotrópicos ou vasodilatadores IV ou tem pressão baixa, 6 microgramas/kg ou omitir a carga conforme a advertência do RCM."
+  "EU SmPC (Simdax): loading 6-12 micrograms/kg over 10 minutes; 6 micrograms/kg when already on IV inotropes/vasodilators (section 4.2); with low baseline blood pressure, a more conservative regimen is advised (section 4.4). Omitting the loading dose is not an SmPC recommendation.": [
+    "Ficha europea de Simdax. Carga de 6–12 µg/kg en 10 min; 6 µg/kg si ya recibe inotrópicos o vasodilatadores IV (apartado 4.2); con presión arterial basal baja se aconseja una pauta más prudente (apartado 4.4). Omitir la carga no es una recomendación de la ficha.",
+    "RCM europeu de Simdax. Carga de 6–12 µg/kg em 10 min; 6 µg/kg se já recebe inotrópicos ou vasodilatadores IV (secção 4.2); com pressão arterial basal baixa aconselha-se um esquema mais prudente (secção 4.4). Omitir a carga não é uma recomendação do RCM."
   ],
   "Titrate to effect.": [
     "Ajustar según el efecto.",
@@ -375,13 +375,17 @@
     "Ajuste renal según ficha. Aclaramiento de creatinina (mL/min/1,73 m²) → dosis: 50 → 0,43 · 40 → 0,38 · 30 → 0,33 · 20 → 0,28 · 10 → 0,23 · 5 → 0,2 µg/kg/min.",
     "Ajuste renal segundo a ficha. Depuração da creatinina (mL/min/1,73 m²) → dose: 50 → 0,43 · 40 → 0,38 · 30 → 0,33 · 20 → 0,28 · 10 → 0,23 · 5 → 0,2 µg/kg/min."
   ],
-  "Active metabolites peak about 48 hours after stopping, so monitor for at least 3 days (5 days with mild-moderate renal/hepatic impairment).": [
-    "Los metabolitos activos alcanzan su máximo unas 48 h después de suspender. Vigilar al menos 3 días, o 5 días con insuficiencia renal o hepática leve o moderada.",
-    "Os metabolitos ativos atingem o máximo cerca de 48 h após suspensão. Vigiar pelo menos 3 dias, ou 5 dias com insuficiência renal ou hepática ligeira a moderada."
+  "Active metabolites peak about 48 hours after stopping (SmPC section 4.4). Monitor for at least 3 days after the end of the infusion or until clinically stable; with mild-moderate renal/hepatic impairment, for at least 5 days (section 4.2).": [
+    "Los metabolitos activos alcanzan su máximo unas 48 h después de suspender (ficha técnica, apartado 4.4). Vigilar al menos 3 días tras el fin de la perfusión o hasta la estabilidad clínica; con insuficiencia renal o hepática leve o moderada, al menos 5 días (apartado 4.2).",
+    "Os metabolitos ativos atingem o máximo cerca de 48 h após a suspensão (RCM, secção 4.4). Vigiar pelo menos 3 dias após o fim da perfusão ou até à estabilidade clínica; com insuficiência renal ou hepática ligeira a moderada, pelo menos 5 dias (secção 4.2)."
   ],
-  "Contraindicated with severe hypotension/tachycardia, CrCl below 30 mL/min or severe hepatic impairment.": [
-    "Contraindicado con hipotensión o taquicardia graves, aclaramiento de creatinina inferior a 30 mL/min o insuficiencia hepática grave.",
-    "Contraindicado com hipotensão ou taquicardia graves, depuração da creatinina inferior a 30 mL/min ou insuficiência hepática grave."
+  "SmPC section 4.4 also advises non-invasive monitoring for at least 4-5 days after the end of the infusion, until the fall in blood pressure has reached its maximum and pressure starts to rise again. It may need more than 5 days with any sign of a persistent fall, may be shorter than 5 days if the patient is clinically stable, and may need to be longer with mild-moderate renal/hepatic impairment.": [
+    "El apartado 4.4 de la ficha técnica aconseja además monitorización no invasiva durante al menos 4–5 días tras el fin de la perfusión, hasta que el descenso de la presión arterial haya llegado a su máximo y la presión empiece a subir de nuevo. Puede necesitar más de 5 días si hay cualquier signo de descenso persistente, puede durar menos de 5 días si el paciente está clínicamente estable y puede tener que prolongarse con insuficiencia renal o hepática leve o moderada.",
+    "A secção 4.4 do RCM aconselha ainda monitorização não invasiva durante pelo menos 4–5 dias após o fim da perfusão, até a descida da pressão arterial ter atingido o máximo e a pressão começar a subir de novo. Pode ser necessária durante mais de 5 dias se houver qualquer sinal de descida persistente, pode durar menos de 5 dias se o doente estiver clinicamente estável e pode ter de ser prolongada na insuficiência renal ou hepática ligeira a moderada."
+  ],
+  "Contraindicated with severe hypotension/tachycardia, significant mechanical obstruction of ventricular filling or emptying, history of torsades de pointes, CrCl below 30 mL/min or severe hepatic impairment.": [
+    "Contraindicado con hipotensión o taquicardia graves, obstrucción mecánica significativa del llenado o del vaciado ventricular, antecedente de torsades de pointes, aclaramiento de creatinina inferior a 30 mL/min o insuficiencia hepática grave.",
+    "Contraindicado com hipotensão ou taquicardia graves, obstrução mecânica significativa do enchimento ou do esvaziamento ventricular, antecedente de torsades de pointes, depuração da creatinina inferior a 30 mL/min ou insuficiência hepática grave."
   ],
   "Calcium sensitizer for selected low-output heart failure under cardiology/ICU direction; SSC 2026 suggests against it in septic shock with cardiac dysfunction (conditional, low certainty).": [
     "Sensibilizador al calcio para insuficiencia cardíaca de bajo gasto seleccionada, bajo dirección de cardiología/UCI. SSC 2026 sugiere no usarlo en choque séptico con disfunción cardíaca (condicional, certeza baja).",
