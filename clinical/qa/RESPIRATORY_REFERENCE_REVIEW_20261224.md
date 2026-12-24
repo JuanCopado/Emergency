@@ -2,23 +2,23 @@
 
 **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** Verde significa marco de referencia aceptado, no exactitud ni autorización asistencial.
 
-**Fecha:** 24/12/2026. **Estado:** preparado, pendiente de respuesta del propietario. No se ha cambiado ningún módulo ni ninguna fecha. Nueve módulos que vencen el 12/01/2027.
+**Fecha:** 24/12/2026. **Estado:** aceptado por el propietario y aplicado; sin fusionar. Nueve módulos que vencían el 12/01/2027.
 
-Preparación autorizada por el Dr. Juan Copado Ceballos el 24/12/2026: «Si», a la pregunta de preparar el lote 3 en un PR nuevo en borrador. Esa respuesta no autoriza cambiar texto clínico, renovar fechas, fusionar ni el uso asistencial.
+Preparación autorizada por el Dr. Juan Copado Ceballos el 24/12/2026: «Si», a la pregunta de preparar el lote 3 en un PR nuevo en borrador. El mismo día respondió «Si a todo» a las cinco preguntas del final. Ninguna de las dos respuestas autoriza la fusión ni el uso asistencial.
 
 ## Resultado
 
-- **Ninguna dosis cambia** en ninguna de las cinco propuestas.
-- **Seis módulos sin contradicciones:** `acute-severe-asthma`, `oxygen-therapy-emergency`, `high-flow-nasal-oxygen`, `noninvasive-ventilation`, `life-threatening-hemoptysis` y `tension-pneumothorax`.
-- **`copd-exacerbation`:** GOLD 2027 ya está publicado. Las pautas coinciden; quedan dos citas antiguas y falta el riesgo cardiovascular tras la agudización.
-- **`airway-rsi`:** no menciona el ensayo RSI, que encontró más colapso cardiovascular con ketamina que con etomidato.
-- **`acute-respiratory-failure`:** el apartado de SDRA solo recoge la guía de 2017. Las de 2023 y 2024 dicen lo contrario sobre las maniobras de reclutamiento.
+- **Ninguna dosis cambia** en ninguna de las cinco decisiones.
+- **Seis módulos sin contradicciones, renovados:** `acute-severe-asthma`, `oxygen-therapy-emergency`, `high-flow-nasal-oxygen`, `noninvasive-ventilation`, `life-threatening-hemoptysis` y `tension-pneumothorax`.
+- **`copd-exacerbation`:** GOLD 2027 ya está publicado. Las pautas coinciden. Se actualizan dos citas y se añade el riesgo cardiovascular tras la agudización, que faltaba.
+- **`airway-rsi`:** no mencionaba el ensayo RSI, que encontró más colapso cardiovascular con ketamina que con etomidato.
+- **`acute-respiratory-failure`:** el apartado de SDRA solo recogía la guía de 2017. Las de 2023 y 2024 dicen lo contrario sobre las maniobras de reclutamiento; se añaden.
 
 ## EPOC
 
 Fuente: GOLD 2027 v1.1, 20/11/2026, [informe](https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf), capítulo 4, y [resumen oficial de cambios](https://goldcopd.org/wp-content/uploads/2026/11/KEY-CHANGES-GOLD-2027-13Nov2026.pdf).
 
-| Punto | Módulo | GOLD 2027 | Valoración |
+| Punto | Módulo antes | GOLD 2027 | Valoración |
 |---|---|---|---|
 | Broncodilatador inicial | acción corta; cada hora 2–3 dosis y luego cada 2–4 h; evitar dosis altas | igual | Coincide |
 | Corticoide | 40 mg/día de prednisona, 5 días | igual | Coincide |
@@ -28,18 +28,18 @@ Fuente: GOLD 2027 v1.1, 20/11/2026, [informe](https://goldcopd.org/wp-content/up
 | VNI en acidosis hipercápnica | inicial; el alto flujo no la sustituye | texto: VNI inicial. Figura 4.7: alto flujo primero si es hipoxémica y VNI si hay hipercapnia | Coincide |
 | Riesgo cardiovascular tras la agudización | busca infarto, arritmia e insuficiencia cardíaca como causas; sin aviso posterior | mayor en la primera semana y hasta un año; puede ser aconsejable medir troponina y péptidos natriuréticos (evidencia «still weak») | **Falta** |
 
-Los suplementos del mismo archivo ya citan GOLD 2027. Solo dos viñetas del núcleo y los enlaces de la app siguen en GOLD 2026.
+Los suplementos del mismo archivo ya citaban GOLD 2027. Solo dos viñetas del núcleo y los enlaces de la app seguían en GOLD 2026.
 
 NICE NG115, citada en los suplementos: actualizada en julio de 2026 para añadir biológicos. No se encontró ningún cambio en agudizaciones; comprobado en resultados de búsqueda de nice.org.uk, sin abrir la guía completa.
 
-### Texto propuesto, `EPOC-01`
+### Texto aprobado y aplicado, `EPOC-01`
 
 - «GOLD 2026 advises against routine high SABA doses» pasa a «GOLD 2027 advises against routine high SABA doses».
 - «at most 5 days recommended for responding outpatients (GOLD 2026)» pasa a «at most 5 days recommended for responding outpatients (GOLD 2027)».
-- En la app, los tres enlaces a GOLD 2026 de `evidenceLinks.json` y el de `decisionPaths.json` pasan al informe de 2027.
+- En la app, los tres enlaces a GOLD 2026 de `evidenceLinks.json` y el de `decisionPaths.json` pasan al informe de 2027. Los tres primeros abren las páginas PDF 125 y 126.
 - El registro pasa de «GOLD2026 v1.3» a «GOLD 2027 v1.1».
 
-### Texto propuesto, `EPOC-02`
+### Texto aprobado y aplicado, `EPOC-02`
 
 Viñeta nueva al final de `copd-exacerbation`:
 
@@ -63,7 +63,7 @@ Las dosis del ensayo, ketamina 1–2 mg/kg y etomidato 0,2–0,3 mg/kg, son las 
 
 **No verificado:** si la guía Surviving Sepsis Campaign 2026 de adultos ([10.1097/CCM.0000000000007075](https://doi.org/10.1097/CCM.0000000000007075)) se pronuncia sobre el inductor. No hay texto abierto. La pediátrica, ya recogida en `pediatric-airway-rsi`, desaconseja el etomidato (condicional, certeza baja); el ensayo RSI no incluyó niños y esa línea no se toca.
 
-### Texto propuesto, `IOT-01`
+### Texto aprobado y aplicado, `IOT-01`
 
 Viñeta nueva en `airway-rsi`, después de la línea de fármacos y dosis:
 
@@ -75,7 +75,7 @@ El soporte no invasivo coincide con ATS 2026, [10.1093/ajrccm/aamag302](https://
 
 El apartado de SDRA cita la guía conjunta de 2017. ESICM 2023, [10.1007/s00134-023-07050-7](https://doi.org/10.1007/s00134-023-07050-7), y ATS 2024, [10.1164/rccm.202311-2011ST](https://doi.org/10.1164/rccm.202311-2011ST), declaran que la actualizan.
 
-| Punto | Módulo (2017) | ATS 2024 | ESICM 2023 | Valoración |
+| Punto | Módulo antes (2017) | ATS 2024 | ESICM 2023 | Valoración |
 |---|---|---|---|---|
 | Maniobras de reclutamiento | las sugiere (condicional) | en contra de las prolongadas (fuerte, moderada) | en contra de las prolongadas, ≥35 cm H2O durante ≥1 min (fuerte, moderada), y de las breves de rutina (débil) | **Contradicción** |
 | ECMO | sin recomendación definitiva | sugerida en casos graves seleccionados (condicional, baja) | recomendada con criterios EOLIA y en centro ECMO (fuerte, moderada) | **Cambia** |
@@ -85,9 +85,9 @@ El apartado de SDRA cita la guía conjunta de 2017. ESICM 2023, [10.1007/s00134-
 | Corticoides | nada | sugeridos (condicional, moderada) | fuera de su alcance | **Falta** |
 | Volumen corriente 4–8 mL/kg de peso predicho | recogido | — | igual (fuerte) | Coincide |
 
-El módulo ya rotula ese apartado como histórico y no seleccionado. Aun así, quien lo lea hoy encuentra una sugerencia que las dos guías posteriores desaconsejan.
+El módulo ya rotulaba ese apartado como histórico y no seleccionado. Aun así, quien lo leyera encontraba una sugerencia que las dos guías posteriores desaconsejan.
 
-### Texto propuesto, `SDRA-01`
+### Texto aprobado y aplicado, `SDRA-01`
 
 Las líneas de 2017 se conservan. Al final de las de reclutamiento y ECMO se añade: «Superseded by ATS 2024 and ESICM 2023, below.» Detrás de la de ECMO, dos viñetas nuevas:
 
@@ -111,11 +111,11 @@ En la línea «Pending evidence», «Current ATS/ESICM updates, cause-specific e
 
 ## Ventana de revisión
 
-Sin cambios: 30 días. Lo que se renueve con fecha 24/12/2026 vencerá el 23/01/2027.
+Sin cambios: 30 días. Los nueve módulos, renovados con fecha 24/12/2026, vencen el **23/01/2027**.
 
 ## Texto revisado
 
-SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `69e3ca0`.
+SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `69e3ca0`, es decir, antes de aplicar los cambios.
 
 | Módulo | SHA-256 |
 |---|---|
@@ -129,6 +129,14 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `69e3ca
 | `life-threatening-hemoptysis` | `78c4de607d31af47e81ba009096f6f003a8c5b5ca1d7eaab314c9c2b3544875b` |
 | `tension-pneumothorax` | `0ca8bb189fc7d843d3e05baba3502c99bdd217794bd6fcacba504388e0acf6c7` |
 
+Después de aplicarlos cambian tres secciones; las otras seis son idénticas:
+
+| Módulo | SHA-256 |
+|---|---|
+| `airway-rsi` | `188e35e39731c9a20587aff470f3990b356b803860c05312566caca1b4de1c9b` |
+| `acute-respiratory-failure` | `dd1a69bdd99cbf46585de8bbb329fd7e53e1e05470268ecef5e1fe25d375c5fa` |
+| `copd-exacerbation` | `f99b0b46f467394b4364c7f3967712c65834fb38beb8954bd8ba6592a233d8a5` |
+
 ## Límites
 
 - Un solo lector. Es una revisión de vigencia: qué guía sigue en vigor, qué ha cambiado y si contradice el texto. No es una segunda lectura independiente.
@@ -137,14 +145,18 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `69e3ca
 - De ATS 2024 y ATS 2026, solo el resumen. De ESICM 2023, sus recomendaciones. Del ensayo RSI, el artículo completo sin el suplemento.
 - Los datos de artículos proceden de PubMed. Se revisaron los títulos y resúmenes de cada búsqueda, no toda la literatura.
 
-## Decisiones pendientes del propietario
+## Decisiones del propietario, 24/12/2026
 
-| ID | Pregunta | Recomendación |
-|---|---|---|
-| `N3-REF-20261224` | ¿Renuevas `acute-severe-asthma`, `oxygen-therapy-emergency`, `high-flow-nasal-oxygen`, `noninvasive-ventilation`, `life-threatening-hemoptysis` y `tension-pneumothorax` sin cambiar su texto? | SÍ |
-| `EPOC-01` | ¿Pasas las citas de GOLD 2026 a GOLD 2027 en el módulo y en la app, sin cambiar ninguna pauta, y renuevas `copd-exacerbation`? | SÍ |
-| `EPOC-02` | ¿Añades el aviso de riesgo cardiovascular tras la agudización, con la sugerencia de GOLD de medir troponina y péptidos natriuréticos? | SÍ |
-| `IOT-01` | ¿Añades el aviso del ensayo RSI sobre ketamina y etomidato, sin elegir fármaco ni cambiar dosis, y renuevas `airway-rsi`? | SÍ |
-| `SDRA-01` | ¿Marcas como superadas las líneas de 2017 sobre reclutamiento y ECMO, añades ATS 2024 y ESICM 2023, y renuevas `acute-respiratory-failure`? | SÍ |
+Respuesta literal: «Si a todo».
 
-Un NO a `EPOC-01`, `IOT-01` o `SDRA-01` deja ese módulo como está, sin renovar, hasta el 12/01/2027.
+| ID | Pregunta | Respuesta | Efecto |
+|---|---|---|---|
+| `N3-REF-20261224` | ¿Renuevas `acute-severe-asthma`, `oxygen-therapy-emergency`, `high-flow-nasal-oxygen`, `noninvasive-ventilation`, `life-threatening-hemoptysis` y `tension-pneumothorax` sin cambiar su texto? | SÍ | Fecha 24/12/2026; vencen el 23/01/2027 |
+| `EPOC-01` | ¿Pasas las citas de GOLD 2026 a GOLD 2027 en el módulo y en la app, sin cambiar ninguna pauta, y renuevas `copd-exacerbation`? | SÍ | Dos citas, cuatro enlaces de la app y el registro |
+| `EPOC-02` | ¿Añades el aviso de riesgo cardiovascular tras la agudización, con la sugerencia de GOLD de medir troponina y péptidos natriuréticos? | SÍ | Una viñeta nueva |
+| `IOT-01` | ¿Añades el aviso del ensayo RSI sobre ketamina y etomidato, sin elegir fármaco ni cambiar dosis, y renuevas `airway-rsi`? | SÍ | Una viñeta nueva |
+| `SDRA-01` | ¿Marcas como superadas las líneas de 2017 sobre reclutamiento y ECMO, añades ATS 2024 y ESICM 2023, y renuevas `acute-respiratory-failure`? | SÍ | Dos líneas marcadas y dos viñetas nuevas |
+
+El registro queda igual: 129 verdes, 2 amarillos y 0 rojos.
+
+**Fuera de lo aceptado, sin tocar:** los perfiles candidatos sin activar y los expedientes antiguos siguen citando GOLD 2026, porque recogen lo que se leyó en su fecha.

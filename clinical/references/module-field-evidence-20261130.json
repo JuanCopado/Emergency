@@ -6,8 +6,8 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 102,
-  "dose_statements": 1850,
-  "cited": 530,
+  "dose_statements": 1852,
+  "cited": 532,
   "pending_fields": 1320,
   "by_support": {
    "all_cited_in_bullet": 6,
@@ -242,9 +242,9 @@
    "module_id": "airway-rsi",
    "registry_primary_source": "Difficult Airway Society adult intubation guideline and SCCM rapid sequence intubation guideline",
    "registry_status": "green",
-   "bullets": 42,
-   "dose_statements": 2,
-   "cited": 0,
+   "bullets": 43,
+   "dose_statements": 3,
+   "cited": 1,
    "pending_evidence_fields": [
     "Use both an induction drug and neuromuscular blocker unless a specific contraindication exists. Common adult reference doses are ketamine 1--2 mg/kg IV, etomidate 0.2--0.3 mg/kg IV, or propofol 0.5--1.5 mg/kg IV selected",
     "**2E-DA28 | DAS 2025 | United Kingdom | adults, unanticipated difficult tracheal intubation: RSI considerations | Table 1 and narrative text, outside the bulleted recommendations; no grade printed | printed pp. 295-297 /"
@@ -1325,9 +1325,9 @@
    "module_id": "acute-respiratory-failure",
    "registry_primary_source": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
    "registry_status": "green",
-   "bullets": 99,
-   "dose_statements": 25,
-   "cited": 3,
+   "bullets": 101,
+   "dose_statements": 26,
+   "cited": 4,
    "pending_evidence_fields": [
     "NICE offers prednisolone 30 mg orally daily for 5 days. Preserve this separately from the GOLD prednisone-equivalent regimen; neither is selected over the other here. [NICE NG115 (2018; updated 2019); 1.3.16; PDF 68; Rec",
     "Measure theophylline levels within 24 hours of starting and subsequently as the clinical circumstances require; no therapeutic concentration is specified here. [NICE NG115 (2018; updated 2019); 1.3.24; PDF 69; Recommenda",
@@ -1371,13 +1371,13 @@
   },
   {
    "module_id": "copd-exacerbation",
-   "registry_primary_source": "GOLD2026 v1.3, official current download and chapter4",
+   "registry_primary_source": "GOLD 2027 v1.1 (20 Nov 2026), chapter 4",
    "registry_status": "green",
-   "bullets": 8,
+   "bullets": 9,
    "dose_statements": 4,
    "cited": 0,
    "pending_evidence_fields": [
-    "Start a short-acting beta2-agonist with or without a short-acting anticholinergic. GOLD 2026 advises against routine high SABA doses: one nebulized dose hourly for 2--3 doses, or 1--2 puffs by pMDI/spacer hourly for 2--3",
+    "Start a short-acting beta2-agonist with or without a short-acting anticholinergic. GOLD 2027 advises against routine high SABA doses: one nebulized dose hourly for 2--3 doses, or 1--2 puffs by pMDI/spacer hourly for 2--3",
     "Give prednisone/prednisolone 40 mg PO once daily for 5 days; no taper is usually needed for this short course unless the patient is chronically steroid-dependent or at risk of adrenal suppression. If oral therapy is impo",
     "Give antibiotics when increased sputum purulence accompanies at least one of increased dyspnea, fever or sputum volume; also consider prior positive exacerbation sputum culture and invasive/noninvasive mechanical ventila",
     "Use bilevel NIV early for persistent acute or acute-on-chronic hypercapnic respiratory acidosis (generally pH at most 7.35 with elevated PaCO2) despite initial treatment, unless there is an immediate airway indication or"
