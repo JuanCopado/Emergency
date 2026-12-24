@@ -22,7 +22,7 @@
   "external_source_content_admitted": [],
   "bibliographic_links_not_content_permissions": [
     "src-00e9c71a",
-    "src-3538c398"
+    "src-d642ff82"
   ],
   "historical_binding_not_promoted": "src-internal-image-safety-workflow:historical_component_pending_reconciliation",
   "conflict_policy": "Compare only pinned, manually curated claim slots; no semantic contradiction inference or automated reconciliation.",
@@ -78,7 +78,7 @@
       ],
       "module_id": "adrenal-crisis",
       "module_index_line": 185,
-      "bibliographic_source_id": "src-3538c398",
+      "bibliographic_source_id": "src-d642ff82",
       "declared_bibliographic_version": "Society for Endocrinology current guidance; ESE/Endocrine Society 2024 corroboration"
     },
     {
