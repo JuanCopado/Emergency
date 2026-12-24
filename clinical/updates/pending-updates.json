@@ -2510,6 +2510,19 @@
       "owner_response_literal": "SÍ a SRM-01 a SRM-05",
       "owner_response_date": "2026-12-24",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "PANCREATITIS-PROFILE-V10-20261224",
+      "current_source": "Profile tx-acute-pancreatitis-and-cholangitis-adult v9 (Claude Code revision of 2026-12-23)",
+      "new_source": "CIMA 80679 and 79295, sections 4.3 to 4.5; Infomed 31785, sections 4.3 to 4.5; US labels ANDA219558 and ANDA204764, sections 4.2 and 5.3",
+      "action": "Review-only profile v10 prepared by Claude Code; v9 kept byte for byte. Linezolid is contraindicated with serotonergic agents, including SSRIs and opioids, unless absolutely necessary and then with monitoring for serotonin syndrome (LZD-01). No dose changes. The owner accepted LZD-01. See qa/PANCREATITIS_LINEZOLID_SEROTONIN_20261224.md.",
+      "human_review_required": false,
+      "owner_response_literal": "Si",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }
