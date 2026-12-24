@@ -2621,6 +2621,74 @@
       "owner_response_literal": "SI",
       "owner_response_date": "2026-12-24",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "soft-tissue-infections",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "FOURNIER-PROFILE-V4-20261224",
+      "current_source": "Profile tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult v3 (Gemini delivery), which cites CIMA 80027 (authorisation revoked on 2023-01-25)",
+      "new_source": "CIMA 80679 and 79295, sections 4.3 to 4.5; Infomed 31785, section 4.4; US labels ANDA219558 and ANDA204764, section 5.3; WSES/SIS-E 2018",
+      "action": "Review-only profile v4 prepared by Claude Code; v3 kept byte for byte. Linezolid is contraindicated with serotonergic agents, including all opioids, unless absolutely necessary; vancomycin plus clindamycin, preferably with meropenem, when opioids are given or planned; revoked product replaced; blood pressure monitoring with vasopressors (FOU-01 to FOU-05). No dose changes. The owner accepted FOU-01 to FOU-05. See qa/FOURNIER_LINEZOLID_OPIOIDS_20261224.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a FOU-01 a FOU-05",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "soft-tissue-infections",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "FOURNIER-PROFILE-V5-20261224",
+      "current_source": "Profile tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult v4, vancomycin loading dose without a maximum in grams",
+      "new_source": "WSES 2022 pathways, 10.1186/s13017-022-00406-2; SURFAST 2025, 10.1186/s13054-025-05664-5; ASHP/IDSA/PIDS/SIDP 2020, 10.1093/ajhp/zxaa036; NICE NG250; CIMA 85651, sections 4.1 to 4.5",
+      "action": "Review-only profile v5 prepared by Claude Code; v3 and v4 kept byte for byte. Vancomycin loading dose 25-30 mg/kg of actual weight, maximum 3 g with high MRSA risk and 2 g otherwise; no faster than 10 mg/min and no shorter than 60 min, 5 mg/mL at most; a single loading dose; maintenance 15-20 mg/kg every 8-12 h, 2 g per dose at most (FOU-06 to FOU-09). The owner accepted FOU-06 to FOU-09. See qa/FOURNIER_VANCOMYCIN_LOADING_20261224.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a FOU-06 a FOU-09",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "potassium-emergencies",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "HYPERK-CALCIUM-SALT-20261224",
+      "current_source": "UKKA July 2026: 10 mL of calcium chloride 10%, without the salt warning; inactive hyperkalemia and major trauma profiles v1 attributed 6.8 mmol to 10 mL of CIMA 49072",
+      "new_source": "UKKA July 2026, 16.2a and Appendix 4A (6.8 mmol); CIMA 49072 (hexahydrate, 9.13 mEq = 4.565 mmol per 10 mL)",
+      "action": "Applied. CA-01: warning in the module and in its app copy. CA-02: v2 of both inactive profiles. Open for the owner with Pharmacy: which volume of CIMA 49072, if any, should replace 10 mL in arrest or peri-arrest. No drug dose changed. See qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "Si",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "potassium-emergencies",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "HYPERK-SZC-SALBUTAMOL-20261224",
+      "current_source": "Module: \"consider\" sodium zirconium cyclosilicate in severe hyperkalemia; no trial of combined shifting therapy",
+      "new_source": "UKKA July 2026, 16.6.1a and 16.6.1b; doi:10.1001/jamainternmed.2026.6614",
+      "action": "Applied. POT-02: \"use\" in severe and \"consider\" in moderate hyperkalemia, subject to local availability and pathway. POT-01: trial line added; the 25 g glucose regimen is unchanged. No drug dose changed. See qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "Si",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "diabetic-ketoacidosis-hhs",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "DKA-ADA2027-TRANSITION-20261224",
+      "current_source": "ADA 2026 section 16 (doi:10.2337/dc26-S016): basal insulin 2-4 h before stopping IV insulin",
+      "new_source": "ADA 2027 section 16 (doi:10.2337/dc27-S016): 2 h",
+      "action": "Applied. CAD-01: transition line, registry source and inactive profile v4; the 2026 lines are kept as history. The 1 unit/h minimum, phosphate and figure 16.1 of 2027 were not changed. No drug dose changed. See qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "Si",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }

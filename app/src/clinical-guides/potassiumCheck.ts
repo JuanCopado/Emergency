@@ -92,7 +92,7 @@ export function checkPotassium(input: PotassiumInput): PotassiumResult {
 
 /** Canonical block indices (0-based, `- ` items of sectionBody) shown for each branch. */
 export const POTASSIUM_BLOCKS: Record<Population, { guide: string; general: number[]; hyper: number[]; hypo: number[] }> = {
-  adult: { guide: 'potassium-emergencies', general: [0], hyper: [1, 2, 3, 4], hypo: [5] },
+  adult: { guide: 'potassium-emergencies', general: [0], hyper: [1, 2, 3, 4, 5, 6], hypo: [7] },
   pediatric: { guide: 'pediatric-electrolyte-emergencies', general: [0], hyper: [1, 2, 3], hypo: [4, 5] },
 };
 

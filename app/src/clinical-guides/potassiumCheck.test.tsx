@@ -198,7 +198,16 @@ describe('issue #209 · K value check (logic)', () => {
     const adult = canonicalBlocks(guide('potassium-emergencies').sectionBody);
     const child = canonicalBlocks(guide('pediatric-electrolyte-emergencies').sectionBody);
     expect(POTASSIUM_BLOCKS.adult.hypo.map((i) => adult[i])).toEqual([expect.stringMatching(/^For hypokalemia/)]);
-    expect(POTASSIUM_BLOCKS.adult.hyper.every((i) => /hyperkal/i.test(adult[i]!))).toBe(true);
+    // Owner decisions CA-01, POT-01 and POT-02 (24/12/2026): the calcium-salt warning and the trial line belong to the hyperkalaemia branch.
+    expect(POTASSIUM_BLOCKS.adult.hyper.map((i) => adult[i])).toEqual([
+      expect.stringMatching(/^For hyperkalemic ECG toxicity/),
+      expect.stringMatching(/^\*\*Check the calcium salt; the UKKA dose is 6\.8 mmol, not only a volume:\*\*/),
+      expect.stringMatching(/^For severe hyperkalemia/),
+      expect.stringMatching(/^Add nebulized salbutamol .* use sodium zirconium cyclosilicate in the emergency management of severe hyperkalemia/),
+      expect.stringMatching(/^\*\*Salbutamol added to insulin-glucose/),
+      expect.stringMatching(/^\[UKKA 2026\].*For haemodialysis patients/),
+    ]);
+    expect([...POTASSIUM_BLOCKS.adult.general, ...POTASSIUM_BLOCKS.adult.hyper, ...POTASSIUM_BLOCKS.adult.hypo]).toEqual(adult.map((_, i) => i));
     expect(POTASSIUM_BLOCKS.pediatric.hypo.map((i) => child[i])).toEqual([expect.stringMatching(/^\*\*Hypokalaemia/), expect.stringMatching(/^\*\*IV potassium is high-risk/)]);
     expect(POTASSIUM_BLOCKS.pediatric.hyper.some((i) => /hypok/i.test(child[i]!))).toBe(false);
   });
@@ -239,7 +248,7 @@ describe('issue #209 · K value check in the guide DOM', () => {
     const items = within(within(result).getByTestId('potassium-blocks')).getAllByRole('listitem').map((li) => li.textContent);
     expect(items).toHaveLength(2);
     expect(items[1]).toContain('10 mmol/h');
-    const expected = draftBlocks('potassium-emergencies', 'es', [0, 5]);
+    const expected = draftBlocks('potassium-emergencies', 'es', [0, 7]);
     expect(items[1]!.replace(/\s+/g, ' ')).toBe(expected[1]!.replace(/\*\*|`/g, '').replace(/\s+/g, ' '));
     for (const i of POTASSIUM_BLOCKS.adult.hyper) expect(result.textContent).not.toContain(translationCatalog['potassium-emergencies']!.locales.es!.blocks[i]!.text.slice(0, 40));
     expect(screen.getByTestId('potassium-no-order')).toHaveTextContent('No se calcula dosis');
