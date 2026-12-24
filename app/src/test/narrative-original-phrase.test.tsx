@@ -13,6 +13,8 @@ import { episodePlanFacts } from '../treatment-plans/episodePlanFacts';
 type Row = [string, number | string | null];
 const table = JSON.parse(readFileSync('../clinical/tests/fixtures/narrative-measurement-cases.json', 'utf8')) as Record<'weight' | 'age' | 'dose', Row[]>;
 const texts = [...new Set([...table.weight, ...table.age, ...table.dose].map(([text]) => text))];
+/** The table in parts, so that no single test has to read it whole. */
+const parts = Array.from({ length: Math.ceil(texts.length / 80) }, (_, index) => [index + 1, texts.slice(index * 80, index * 80 + 80)] as const);
 const flat = (text: string) => text.normalize('NFC').replace(/\s+/gu, ' ').trim();
 const planOf = (workspaceText: string) => episodePlanFacts({ episodeId: 'synthetic', sourceRevision: 1, workspaceText, integration: emptyState(), age: '', ageUnit: 'years', therapyWeight: '', allergies: '', meds: '' });
 /** Every short request is shown whole: nothing written beside the figure is hidden. */
@@ -20,9 +22,11 @@ const whole = (phrase: string, text: string) => expect(flat(text).length > 80 ? 
 
 afterEach(cleanup);
 
+it('the parts cover the whole table', () => expect(parts.flatMap(([, part]) => part)).toEqual(texts));
+
 describe('the original phrase is shown beside every reading that is offered', () => {
-  it('in FAST', () => {
-    for (const text of texts) {
+  it.each(parts)('in FAST (part %i)', (_, part) => {
+    for (const text of part) {
       const read = resolveFast(text);
       for (const value of read.weightOptions) whole(read.weightQuotes[value]!, text);
       if (read.ageYears !== null || read.ageMonths !== null) whole(read.ageQuote, text);
@@ -30,8 +34,8 @@ describe('the original phrase is shown beside every reading that is offered', ()
     }
   });
 
-  it('in the history and in the plan, also when two values are in conflict', () => {
-    for (const text of texts) {
+  it.each(parts)('in the history and in the plan, also when two values are in conflict (part %i)', (_, part) => {
+    for (const text of part) {
       const state = upsertDoc(emptyState(), makeDoc({ id: 'paste', name: 'Synthetic', kind: 'paste', text, scope: 'current' }));
       const { items } = integrate(state, { quickPasteId: 'paste' });
       const read = reconcile(items.map(item => ({ id: item.key, text: item.text, docId: item.docId, order: item.start, offset: item.start, before: textBefore(state.docs, item), after: textAfter(state.docs, item) })));

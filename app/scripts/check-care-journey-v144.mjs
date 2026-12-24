@@ -34,6 +34,12 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.getByTestId('fast-age-confirm').check();
   await page.getByRole('checkbox', { name: /no contiene datos identificativos/ }).check();
   await page.getByTestId('fast-engine-run').click();
+  // The fixed initial dose is confirmed beside the whole request; nothing is calculated before.
+  await page.getByTestId('fast-engine-blocked').waitFor();
+  assert.equal(await page.getByTestId('flow-dose-quote').innerText(), '«70 años 80 kg alérgico a penicilina perfusión de isoprenalina bloqueo av completo»');
+  assert.equal(await page.getByTestId('fast-engine-proposal').count(), 0, 'no infusion before the confirmation');
+  await page.getByRole('button', { name: copy.flowDoseConfirm.replace('{dose}', '5'), exact: true }).click();
+  await page.getByTestId('fast-engine-proposal').waitFor();
   await page.getByTestId('fast-engine-continue').waitFor().catch(async () => { console.log((await page.locator('main').innerText()).slice(0, 1200)); throw new Error('no continue link'); });
   await page.getByTestId('fast-engine-continue').click();
   await page.waitForURL(/clinical-note/);
