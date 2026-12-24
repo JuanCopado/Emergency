@@ -154,6 +154,19 @@ const options:Record<string,Choice[]>={
       confirm:'He confirmado paciente neurológicamente íntegro, TC dentro de las 6 horas, estudio moderno técnicamente adecuado interpretado por lector experimentado o neurorradiólogo y ausencia de déficit neurológico nuevo.',
       detail:'En un paciente neurológicamente íntegro explorado dentro de las 6 horas, una TC sin contraste moderna, técnicamente adecuada e interpretada por un lector experimentado puede completar la vía de descarte según la guía local; no generalizar a estudios tardíos, de mala calidad o clínicamente discordantes.'},
   ],
+  'sah-acute-hydrocephalus':[
+    {id:'sah-external-ventricular-drain',label:'Drenaje ventricular externo por neurocirugía',
+      confirm:'He confirmado HSA aneurismática con hidrocefalia aguda sintomática y he avisado con urgencia a neurocirugía, que decide la técnica.',
+      detail:'En HSA aneurismática con hidrocefalia aguda sintomática, realizar derivación urgente de LCR mediante drenaje ventricular externo, drenaje lumbar o ambos (AHA/ASA 2023 §8.4 rec 1: COR 1, LOE B-NR). ESO/EANS/ESMINT 2026 PICO 7, por consenso de expertos: drenaje ventricular externo si la hidrocefalia es obstructiva (13/13). No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva o hematoma con efecto masa.'},
+    {id:'sah-lumbar-drainage-communicating',label:'Drenaje lumbar o punciones lumbares repetidas · solo si la hidrocefalia es comunicante',
+      confirm:'He confirmado en la imagen hidrocefalia comunicante, sin hematoma con efecto masa, y he avisado con urgencia a neurocirugía, que decide la técnica.',
+      detail:'ESO/EANS/ESMINT 2026 PICO 7, por consenso de expertos (11/13): drenaje lumbar o punciones lumbares repetidas como primera opción si la hidrocefalia es comunicante. No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva o hematoma con efecto masa (nota de seguridad del proyecto; ninguna de las dos guías la imprime así).'},
+  ],
+  'sah-space-occupying-hematoma':[
+    {id:'sah-emergency-hematoma-evacuation',label:'Evacuación urgente del hematoma por neurocirugía',
+      confirm:'He confirmado HSA aneurismática con hematoma con efecto masa y disminución de la conciencia o estado malo o que empeora; neurocirugía ha valorado si el paciente es recuperable y decide la intervención.',
+      detail:'En un paciente recuperable con disminución de la conciencia por un hematoma intraparenquimatoso grande, realizar evacuación urgente del hematoma para reducir la mortalidad (AHA/ASA 2023 §7 rec 5: COR 1, LOE B-R). ESO/EANS/ESMINT 2026, por consenso de expertos (11/13), sugiere pinzado inmediato del aneurisma y evacuación del hematoma cuando el estado malo o que empeora se debe a un hematoma intracerebral o subdural con efecto masa.'},
+  ],
   'sah-confirmed-nimodipine':[
     {id:'sah-nimodipine-enteral',label:'Nimodipino enteral u oral preferido',
       confirm:'He confirmado HSA aneurismática y he revisado la vía enteral u oral, la función hepática y que el nimodipino no retrasa la imagen ni el cierre del aneurisma.',

@@ -178,5 +178,15 @@ El registro queda en 129 verdes, 2 amarillos y 0 rojos.
 
 **Fuera de lo aceptado, sin tocar:**
 
-- La ficha resumida y el plan de `headache-sah` en la app (`guideReference.ts` y `guideCase.ts`, en `app/src/treatment-plans/`) no dicen qué hacer ante la hidrocefalia ni el hematoma con efecto masa. El texto completo del módulo sí aparece en la guía de la app.
 - El perfil candidato `profile_admission_ready_tx_ich_and_sah_adult_v1.json`, sin activar, y la fuente que comparten `hypertensive-emergencies` e `iv-antihypertensive-selection` siguen citando AHA/ASA 2022.
+
+## HSA-APP-01: ficha y plan de la app, 24/12/2026
+
+Pregunta: ¿añadir las dos urgencias de `HSA-01` a la ficha y al plan de `headache-sah` de la app? Respuesta literal del propietario: «sí, añade la hidrocefalia y el hematoma a la app».
+
+- **Plan** (`guideCase.ts` y `guideInterventions.ts`, en `app/src/treatment-plans/`): dos ramas nuevas, `sah-acute-hydrocephalus` y `sah-space-occupying-hematoma`, antes de la de nimodipino. Van separadas porque todos los criterios de una rama se exigen a la vez.
+- **Ficha** (`guideReference.ts`): las dos urgencias, y la nota sobre la vía lumbar al principio de «evitar».
+- **Contenido:** traducción de lo que ya dice el módulo aceptado en `HSA-01`. Sin dosis, sin fármacos nuevos y sin cambios en el módulo clínico.
+- **Aviso a neurocirugía:** es la primera acción, no un criterio. Como criterio, responder «no» marcaría la rama como no indicada.
+- **Fuera de este cambio:** el tratamiento del aneurisma y la isquemia diferida de `HSA-02` siguen solo en el texto completo.
+- **Dónde se ve:** la página de planes, con la ficha y el plan, solo se abre en evaluación local. La app compilada muestra un aviso en su lugar; ahí las dos urgencias aparecen en el texto completo de la guía, en inglés.
