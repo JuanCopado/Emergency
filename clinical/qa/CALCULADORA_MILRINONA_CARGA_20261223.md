@@ -13,6 +13,7 @@ La app calculaba el volumen de la carga con la concentración de la perfusión: 
 - El volumen de carga se calcula con el vial de 1 mg/mL y no depende de la perfusión elegida ni de una concentración personalizada.
 - Aviso visible en la calculadora y en la ficha del fármaco, con el texto del canon: sin diluir, o diluido hasta 10 o 20 mL; no extraer 17,5 mL del vial; la bolsa lista para usar no es para la carga.
 - Dos textos nuevos en los 14 idiomas, como borrador sin revisión médica.
+- Los dos ejemplos de cálculo de milrinona se escriben sin separador de millares (3500, 1575), según OP-06.
 - Solo afecta a la milrinona. Los demás fármacos con carga siguen usando la concentración en pantalla.
 
 ## Comprobaciones
