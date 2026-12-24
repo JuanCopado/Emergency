@@ -2,18 +2,18 @@
 
 **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** Verde significa marco de referencia aceptado, no exactitud ni autorización asistencial.
 
-**Fecha:** 24/12/2026. **Estado:** preparado, pendiente de respuesta del propietario. No se ha cambiado ningún módulo ni ninguna fecha. Los once módulos vencen el 12/01/2027.
+**Fecha:** 24/12/2026. **Estado:** aceptado por el propietario y aplicado; sin fusionar. Los once módulos vencían el 12/01/2027.
 
-Preparación autorizada por el Dr. Juan Copado Ceballos el 24/12/2026: «sí, prepara el lote 6 en un PR en borrador». Esa respuesta no autoriza cambiar texto clínico, renovar fechas, fusionar ni el uso asistencial.
+Preparación autorizada por el Dr. Juan Copado Ceballos el 24/12/2026: «sí, prepara el lote 6 en un PR en borrador». El mismo día respondió «sí a todo» a las seis propuestas del final. Ninguna de las dos respuestas autoriza la fusión ni el uso asistencial.
 
 **Alcance:** los once módulos que quedaban con vencimiento el 12/01/2027. Los 55 del 14/01/2027 quedan para el lote siguiente.
 
 ## Resultado
 
-- **Ninguna propuesta cambia una dosis.**
-- **Quemaduras:** un ensayo de 2026 en JAMA encontró más mortalidad con vitamina C intravenosa a dosis altas. El módulo ya decía que no se puede recomendar; falta el dato de daño.
-- **Toxicología:** las recomendaciones internacionales de 2026 sobre carbón activado amplían el plazo de 1 h a 6 h en muchos tóxicos. El módulo sigue con la postura de 2005.
-- **Contradicción en digoxina y otros glucósidos cardiacos:** el módulo dice que no se recomienda el carbón en dosis múltiples; el consenso de 2026 lo considera apropiado.
+- **Ninguna decisión cambia una dosis.**
+- **Quemaduras:** un ensayo de 2026 en JAMA encontró más mortalidad con vitamina C intravenosa a dosis altas. El módulo ya decía que no se puede recomendar; ahora recoge el dato de daño y avisa de no usarla fuera de un ensayo.
+- **Toxicología:** las recomendaciones internacionales de 2026 sobre carbón activado amplían el plazo de 1 h a 6 h en muchos tóxicos. El módulo conserva la postura de 2005 y añade el plazo de 2026.
+- **Contradicción en digoxina y otros glucósidos cardiacos:** el módulo dice que no se recomienda el carbón en dosis múltiples; el consenso de 2026 lo considera apropiado. Queda anotada, sin pauta.
 - **Correcciones publicadas:** cuatro, dos de ellas en fuentes de este lote. Se han buscado en todas las fuentes de los once módulos, también en las de comparación.
 - **Sin cambios de texto:** los otros nueve módulos.
 
@@ -32,7 +32,7 @@ Las correcciones salen de PubMed. No se encontraron retractaciones, republicacio
 
 [10.1080/15563650.2025.2609807](https://doi.org/10.1080/15563650.2025.2609807), Clinical Toxicology 2026;64(6):419–475, de tres sociedades internacionales de toxicología. Solo se ha podido leer el resumen de PubMed.
 
-| Punto | Módulo hoy (AACT/EAPCCT 2005) | Consenso de 2026 |
+| Punto | Texto anterior del módulo (AACT/EAPCCT 2005) | Consenso de 2026 |
 |---|---|---|
 | Plazo de la dosis única | Hasta 1 h; no se excluye beneficio después | Hasta 6 h en muchos tóxicos, con valoración individual; más tarde si la absorción continúa |
 | Dosis múltiples en glucósidos cardiacos | No recomendadas (2T-TX14) | Apropiadas |
@@ -42,9 +42,9 @@ Las correcciones salen de PubMed. No se encontraron retractaciones, republicacio
 
 - **Calidad de la evidencia:** sobre todo baja o muy baja, según los autores.
 - **Ya coinciden con 2026:** litio, plomo, talio, isoniazida y valproico.
-- **En la app:** la ficha del procedimiento `PROC-SP-008` ya cita el consenso de 2026 y remite al módulo de toxicología para la dosis. El módulo no lo recoge.
+- **En la app:** la ficha del procedimiento `PROC-SP-008` ya cita el consenso de 2026 y remite al módulo de toxicología para la dosis. El módulo ahora también lo recoge.
 
-### Texto propuesto, `TOX-01`
+### Texto aprobado y aplicado, `TOX-01`
 
 Viñeta nueva en `toxicology`, después de «Carbón activado no rutinario»:
 
@@ -54,13 +54,13 @@ En 2T-TX180 se añade al final, sin cambiar lo que hay:
 
 > [Update note, 24/12/2026: this is the 2005 position. The 2026 international consensus extends the window beyond 1 hour for selected poisons; see the 2026 line in the base text. The contraindications above are kept.]
 
-### Texto propuesto, `TOX-02`
+### Texto aprobado y aplicado, `TOX-02`
 
 En 2T-TX14 se añade al final, sin cambiar lo que hay:
 
 > [Update note, 24/12/2026: source conflict. The 2026 international consensus ([10.1080/15563650.2025.2609807](https://doi.org/10.1080/15563650.2025.2609807)) considers multiple-dose activated charcoal appropriate to enhance elimination of cardiac glycosides, and also of carbamazepine, colchicine, dapsone, phenobarbital, phenytoin, thallium and theophylline. Read from the abstract, which prints no dose or interval: not executable as a regimen. Decide with a toxicologist or poison centre. It does not replace or delay digoxin-specific Fab when Fab is indicated.]
 
-### Texto propuesto, `TOX-03`
+### Texto aprobado y aplicado, `TOX-03`
 
 Viñeta nueva en `toxicology`, antes de 2T-TX127:
 
@@ -86,13 +86,13 @@ Los autores concluyen que no reduce el resultado principal y que es posiblemente
 
 **ABRUPT2.** Adultos con al menos un 25 % de superficie quemada y un 20 % de espesor total. Ringer lactato solo, o dos tercios de Ringer lactato y un tercio de albúmina al 5 %. Se paró con 99 pacientes por falta de reclutamiento, y 26 de los 51 del grupo de Ringer (51 %) pasaron a albúmina.
 
-### Texto propuesto, `QUE-01`
+### Texto aprobado y aplicado, `QUE-01`
 
 Viñeta nueva en `major-burns`, después de 2U-BU03:
 
 > - **High-dose IV vitamin C, VICTORY 2026 (double-blind randomized trial, 24 burn centers, 238 adults with deep burns of at least 20% TBSA requiring grafting):** vitamin C 50 mg/kg IV every 6 h for 96 h was compared with placebo and the trial was stopped at the first interim analysis for futility/harm. Mortality at 28 days was 15.0% with vitamin C and 7.6% with placebo (adjusted RR 1.96, 95% CI 1.32--2.90); hospital mortality was 23.3% and 16.1% (adjusted RR 1.44, 95% CI 1.03--2.00). The primary outcome, 28-day death or persistent organ dysfunction, was 40.8% and 29.7% (adjusted RR 1.28, 95% CI 0.99--1.65). The authors conclude that it is possibly harmful ([10.1001/jama.2026.10616](https://doi.org/10.1001/jama.2026.10616)). [Safety note, not a guideline recommendation: do not use high-dose IV vitamin C for burn resuscitation outside a trial. The regimen above is the study intervention, not a prescription.]
 
-### Texto propuesto, `QUE-02`
+### Texto aprobado y aplicado, `QUE-02`
 
 Viñeta nueva en `major-burns`, después de 2U-BU02:
 
@@ -102,7 +102,7 @@ Viñeta nueva en `major-burns`, después de 2U-BU02:
 
 | Módulo | Fuente | Comprobado el 24/12/2026 |
 |---|---|---|
-| `acute-liver-failure` | ACG 2023, [10.14309/ajg.0000000000002340](https://doi.org/10.14309/ajg.0000000000002340) | Sin guía nueva de ACG, AASLD ni EASL en la búsqueda. Dos ensayos pequeños, en «Detectado y no propuesto» |
+| `acute-liver-failure` | ACG 2023, [10.14309/ajg.0000000000002340](https://doi.org/10.14309/ajg.0000000000002340) | Sin guía nueva de ACG, AASLD ni EASL en la búsqueda. Dos ensayos pequeños, en «Detectado y no tocado» |
 | `acute-mesenteric-ischemia` | ESVS 2025, [10.1016/j.ejvs.2025.06.010](https://doi.org/10.1016/j.ejvs.2025.06.010); WSES 2022, [10.1186/s13017-022-00443-x](https://doi.org/10.1186/s13017-022-00443-x) | Siguen vigentes. El consenso internacional de noviembre de 2026 está en el módulo como artículo en prensa; no se encontró la versión definitiva |
 | `lower-gi-bleeding` | ESGE 2021; ACG 2023; ASGE 2026, [10.1016/j.gie.2026.06.046](https://doi.org/10.1016/j.gie.2026.06.046) | Corrección de ESGE sin efecto clínico conocido. El módulo ya cita ASGE con su número de enero de 2027 |
 | `medication-selection-safety` | ISMP 2024; OMS; fichas de ácido tranexámico | Sin lista ISMP posterior a enero de 2024 en la búsqueda. Fichas de la AEMPS y etiqueta de EE. UU.: solo vía intravenosa, igual que el módulo. OMS: **no verificado** |
@@ -114,7 +114,7 @@ Viñeta nueva en `major-burns`, después de 2U-BU02:
 
 **También en `toxicology`:** las 14 publicaciones EXTRIP, sin correcciones. Coinciden las fichas europeas de Cyanokit, Proveblue y Voraxaze. Las etiquetas de EE. UU. nuevas de DigiFab, Nithiodote, Anascorp, BAT y Chemet cambian solo formato, fabricante o dirección.
 
-## Detectado y no propuesto
+## Detectado y no tocado
 
 - **`pediatric-toxicology`** usa el plazo de 1–2 h del Royal Children's Hospital para el carbón activado. Vence el 14/01/2027; se comparará con el consenso de 2026 al revisarlo.
 - **ILCOR 2026**, resumen anual con soporte vital pediátrico, [10.1161/CIR.0000000000001473](https://doi.org/10.1161/CIR.0000000000001473), 05/11/2026. No leído. Se verá con los módulos de parada.
@@ -126,11 +126,11 @@ Viñeta nueva en `major-burns`, después de 2U-BU02:
 
 ## Ventana de revisión
 
-Sin cambios: 30 días en los once. Lo que se renueve con fecha 24/12/2026 vencerá el 23/01/2027.
+Sin cambios: 30 días en los once. Tienen fecha 24/12/2026 y vencen el **23/01/2027**.
 
 ## Texto revisado
 
-SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `8aaf375`.
+SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `8aaf375`, es decir, antes de aplicar los cambios.
 
 | Módulo | SHA-256 |
 |---|---|
@@ -146,6 +146,13 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `8aaf37
 | `suicide-risk` | `725f0490f6f5e6bbc69f15f24cc57b52265a5cc1bd6e8445854ed3b2801df317` |
 | `toxicology` | `e1240da7d2f086b8c7c293519f2cd3f3dbbc185f27815224a5de354a05b895b0` |
 
+Después de aplicarlos cambian dos secciones; las otras nueve son idénticas:
+
+| Módulo | SHA-256 |
+|---|---|
+| `major-burns` | `961fc5608d33f37c8400366b854ba1579321ca23d9787bb44fee1f86b9df1655` |
+| `toxicology` | `dae3f2f4ad54853694d06bc5a4baa65c24e5236f0e822cc0b76fa56a7d4d7b7d` |
+
 ## Límites
 
 - Un solo lector. Es una revisión de vigencia, no una segunda lectura independiente.
@@ -157,15 +164,17 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `8aaf37
 
 **PDF que resolverían lo pendiente:** el consenso de carbón activado y las correcciones de WMS y de las dos guías ERC.
 
-## Decisiones pendientes del propietario
+## Decisiones del propietario, 24/12/2026
 
-| ID | Pregunta | Recomendación |
-|---|---|---|
-| `N6-REF-20261224` | ¿Renuevas sin cambiar su texto los nueve módulos sin cambios, y también `major-burns` y `toxicology`, con lo que aceptes de las demás? | SÍ |
-| `QUE-01` | ¿Añades a `major-burns` el ensayo VICTORY y el aviso de no usar vitamina C intravenosa a dosis altas fuera de un ensayo? | SÍ; es la más importante |
-| `TOX-01` | ¿Añades a `toxicology` el plazo de 2026 para el carbón activado, hasta 6 h en muchos tóxicos, sin dosis nueva? | SÍ |
-| `TOX-02` | ¿Anotas en 2T-TX14 la contradicción sobre dosis múltiples en glucósidos cardiacos, sin pauta y a decidir con Toxicología? | SÍ |
-| `TOX-03` | ¿Avisas de que la guía WMS de víboras americanas tiene una corrección sin leer? | SÍ |
-| `QUE-02` | ¿Añades a `major-burns` el ensayo ABRUPT2 sobre albúmina, sin dosis? | SÍ; es la menos necesaria |
+Pregunta literal: «¿Aceptas las seis propuestas (N6-REF, QUE-01, QUE-02, TOX-01, TOX-02 y TOX-03) para que las aplique en el PR 373, que seguiría en borrador y sin fusionar? Puedes responder «sí a todo» o indicar cuáles no.». Respuesta literal: «sí a todo».
 
-Un NO a `TOX-01` deja `toxicology` como está, sin renovar, hasta el 12/01/2027. Un NO a las demás no impide renovar los módulos.
+| ID | Pregunta | Respuesta | Efecto |
+|---|---|---|---|
+| `N6-REF-20261224` | ¿Renuevas sin cambiar su texto los nueve módulos sin cambios, y también `major-burns` y `toxicology`, con lo que aceptes de las demás? | SÍ | Fecha 24/12/2026 en los once |
+| `QUE-01` | ¿Añades a `major-burns` el ensayo VICTORY y el aviso de no usar vitamina C intravenosa a dosis altas fuera de un ensayo? | SÍ | Una viñeta nueva |
+| `TOX-01` | ¿Añades a `toxicology` el plazo de 2026 para el carbón activado, hasta 6 h en muchos tóxicos, sin dosis nueva? | SÍ | Una viñeta nueva y una nota en 2T-TX180 |
+| `TOX-02` | ¿Anotas en 2T-TX14 la contradicción sobre dosis múltiples en glucósidos cardiacos, sin pauta y a decidir con Toxicología? | SÍ | Una nota en 2T-TX14 |
+| `TOX-03` | ¿Avisas de que la guía WMS de víboras americanas tiene una corrección sin leer? | SÍ | Una viñeta nueva |
+| `QUE-02` | ¿Añades a `major-burns` el ensayo ABRUPT2 sobre albúmina, sin dosis? | SÍ | Una viñeta nueva |
+
+El registro queda igual: 129 verdes, 2 amarillos y 0 rojos. **Sigue abierto:** leer el consenso completo de carbón activado y la corrección de WMS, y comparar con ella las líneas 2T-TX127 a 2T-TX137.

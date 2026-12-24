@@ -63,13 +63,13 @@
       "path": "clinical/modules/renal-metabolic.md",
       "source_class": "project_clinical_synthesis",
       "version": "git:630c08219ed74953b650e0bd023214f01ca8d5cc",
-      "sha256": "b53baafeaeff6f4c840b5d59bd6f5747104da672e1ae08f935d7a003e5556782",
+      "sha256": "ef6d12990243bc8f0e9782948248c5e3e329bf4bed44fc856ffa60107d4de314",
       "copy_state": "current",
       "valid_through": "2026-12-04",
       "spans": [
         {
-          "start": 481,
-          "end": 481,
+          "start": 483,
+          "end": 483,
           "sha256": "42d8bbe675b17f688adbe162059dc204608dd8ce90d1cdc2151e73fcb2f5c066",
           "topic": "adrenal-recognition",
           "claim_key": "potassium-absence",

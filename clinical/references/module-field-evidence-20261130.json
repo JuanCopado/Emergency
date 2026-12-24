@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 103,
-  "dose_statements": 1859,
-  "cited": 540,
-  "pending_fields": 1319,
+  "dose_statements": 1863,
+  "cited": 543,
+  "pending_fields": 1320,
   "by_support": {
    "all_cited_in_bullet": 7,
    "module_primary_source_only": 96,
@@ -542,9 +542,9 @@
    "module_id": "toxicology",
    "registry_primary_source": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
    "registry_status": "green",
-   "bullets": 245,
-   "dose_statements": 157,
-   "cited": 1,
+   "bullets": 247,
+   "dose_statements": 159,
+   "cited": 2,
    "pending_evidence_fields": [
     "**Cocaína / crack:** no existe antídoto específico. Para agitación, hipertermia, hipertensión, taquicardia o convulsiones usar benzodiacepinas tituladas y enfriamiento activo. Tratar síndrome coronario según fisiología; ",
     "**Opioides (heroína, fentanilo y análogos, metadona, oxicodona, etc.):** soporte ventilatorio primero. **Naloxona** titulada para recuperar ventilación eficaz; en dependencia conocida pueden emplearse incrementos IV pequ",
@@ -701,6 +701,7 @@
     "**2T-TX174 | Edetate calcium disodium label (Rising Pharma) 01/2025 | US, product information | adults | label, no guideline grade | printed p. not numbered / PDF p. 3 and 5–7; 2T_TP02_ACTUAL.pdf:** Edetate calcium disod",
     "**2T-TX175 | Edetate calcium disodium label (Rising Pharma) 01/2025 | US, product information | adults with lead nephropathy | label narrative ('has been suggested') | printed p. not numbered / PDF p. 2 and 6; 2T_TP02_AC",
     "**2T-TX178 | Dimaval SmPC (HEYL) Sept 2021 | Germany, product information | adults, mercury (acute or chronic) or chronic lead poisoning | label, no guideline grade | printed p. 1 / PDF p. 1; 2T_TP04_ACTUAL.pdf:** Dimava",
+    "**2T-TX180 | AACT/EAPCCT single-dose activated charcoal 2005 | international position paper | adults with potentially toxic ingestion | position statement, ungraded | printed p. 61–62 / PDF p. 2–3; 2T_T03_2005.pdf:** Sin",
     "**2T-TX181 | AACT/EAPCCT single-dose activated charcoal 2005 | international position paper | adolescents and adults | USP DI 2003 regimen cited by the position paper, not its own recommendation | printed p. 62–63 / PDF "
    ],
    "field_support": "module_primary_source_only"
@@ -1196,9 +1197,9 @@
    "module_id": "major-burns",
    "registry_primary_source": "ABA Burn Shock Resuscitation guideline and burn referral guidance",
    "registry_status": "green",
-   "bullets": 30,
-   "dose_statements": 14,
-   "cited": 0,
+   "bullets": 32,
+   "dose_statements": 16,
+   "cited": 2,
    "pending_evidence_fields": [
     "For adults with at least 20% TBSA burns, the ABA 2024 guideline recommends that clinicians consider starting with an initial estimate of 2 mL/kg/%TBSA over the first 24 hours. Use lactated Ringer's/balanced crystalloid a",
     "Example only: 80 kg, 30% TBSA, immediately after injury: 2 x 80 x 30 = 4,800 mL/24 h; 2,400/8 = 300 mL/h initially and 2,400/16 = 150 mL/h subsequently, subject to hourly titration. This is an initial estimate, not a fix",
