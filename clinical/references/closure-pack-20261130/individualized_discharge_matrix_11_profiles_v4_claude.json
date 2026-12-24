@@ -151,7 +151,7 @@
     },
     {
       "profile_id": "tx-stemi-acute-phase-adult",
-      "profile_file": "profile_admission_ready_tx_stemi_adult_v5.json",
+      "profile_file": "profile_admission_ready_tx_stemi_adult_v6_claude.json",
       "discharge_template_id": "NOT_APPLICABLE_INPATIENT_REPERFUSION_ONLY",
       "direct_ed_discharge_allowed": false,
       "automatic_discharge_allowed": false,
@@ -193,7 +193,7 @@
     },
     {
       "profile_id": "tx-atrial-fibrillation-rvr-adult",
-      "profile_file": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v3.json",
+      "profile_file": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v4_claude.json",
       "discharge_template_id": "disch-atrial-fibrillation-stable",
       "direct_ed_discharge_allowed": true,
       "automatic_discharge_allowed": false,
@@ -280,7 +280,7 @@
     },
     {
       "profile_id": "tx-pulmonary-embolism-dvt-adult",
-      "profile_file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
+      "profile_file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v5_claude.json",
       "discharge_template_id": "disch-low-risk-pe-dvt-outpatient",
       "direct_ed_discharge_allowed": true,
       "automatic_discharge_allowed": false,

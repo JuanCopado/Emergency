@@ -1,0 +1,471 @@
+{
+ "schema": "emergency.claude-code-profile-revisions.v1",
+ "recorded_on": "2026-12-23",
+ "authority": "Decisión del propietario OP-06 (23/12/2026), incidencia #209, comentario 8018631813: solo formato de cifras, OP-06, #209/8018631813.",
+ "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the file it was derived from (base_file/base_sha256) byte for byte.",
+ "clinical_status": "CLINICALLY_PENDING",
+ "release_status": "NO_GO_CLINICAL_RELEASE",
+ "runtime_allowed": false,
+ "review_status": "Format-only change checked by script; not independent human clinical validation.",
+ "revisions": [
+  {
+   "profile_id": "tx-anaphylaxis-adult-pediatric",
+   "dir": "profile-candidates-p1-batch1",
+   "file": "profile_admission_ready_tx_anaphylaxis_adult_pediatric_v3_claude.json",
+   "version": "v3",
+   "previous_declared_version": "v2",
+   "sha256": "65ba7789883e0154bf77da7bf1c6bcf54cecf1a8edfa1819b180a892181eba97",
+   "bytes": 22869,
+   "base_file": "profile_admission_ready_tx_anaphylaxis_adult_pediatric_v2.json",
+   "base_sha256": "c4321dd42df0cc3eb278bd29a693dec805a3cbdbf2cbf697c618a5676bfa41d7",
+   "figures_rewritten": 1,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-dka-hhs-adult",
+   "dir": "profile-candidates-p1-batch1",
+   "file": "profile_admission_ready_tx_dka_hhs_adult_v4_claude.json",
+   "version": "v4",
+   "previous_declared_version": "v3",
+   "sha256": "37b3782aa381fe47a209ca423c8b87a30e0b69cb459e9751ebdba134c772a6e3",
+   "bytes": 26759,
+   "base_file": "profile_admission_ready_tx_dka_hhs_adult_v3.json",
+   "base_sha256": "45678a127ba9d864fb10ae969b4ab41c2e452225fc87438dc757782428d09fc5",
+   "figures_rewritten": 2,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-sepsis-septic-shock-adult",
+   "dir": "profile-candidates-p1-batch2",
+   "file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v7_claude.json",
+   "version": "v7",
+   "previous_declared_version": "v6",
+   "sha256": "9b34986b97e1c09da1cbae10c3a757a52309ec0f1aaae8af0ce2528aaf666fe0",
+   "bytes": 38496,
+   "base_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v6_claude.json",
+   "base_sha256": "3e1567e690df1f261ab2bb402c143b849d7b72d1651a45347497aa8dbbff3ec8",
+   "figures_rewritten": 6,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-acute-ischemic-stroke-adult",
+   "dir": "profile-candidates-p1-batch2",
+   "file": "profile_admission_ready_tx_acute_ischemic_stroke_adult_v3_claude.json",
+   "version": "v3",
+   "previous_declared_version": "v2",
+   "sha256": "1f9099ad305b8dce7e574a07bf30d7602d6d4fabc155e3990181d21bdfea9b58",
+   "bytes": 19699,
+   "base_file": "profile_admission_ready_tx_acute_ischemic_stroke_adult_v2.json",
+   "base_sha256": "0a6165864299bc3d096984d8a3e74d64278fdf022e95ec0f8306e35257f009c0",
+   "figures_rewritten": 5,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-status-epilepticus-adult-pediatric",
+   "dir": "profile-candidates-p1-batch2",
+   "file": "profile_admission_ready_tx_status_epilepticus_adult_pediatric_v5_claude.json",
+   "version": "v5",
+   "previous_declared_version": "v4",
+   "sha256": "9d514fb4bfd225f0f336ed3594c078472af02ecf9d83b788bc82b602c5aaf09a",
+   "bytes": 30424,
+   "base_file": "profile_admission_ready_tx_status_epilepticus_adult_pediatric_v4.json",
+   "base_sha256": "9e123dd5b73f0b26eba213d431273fcc418db205efad78192508ddf9a1e009d0",
+   "figures_rewritten": 29,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-acute-bacterial-meningitis-adult",
+   "dir": "profile-candidates-p1-batch2",
+   "file": "profile_admission_ready_tx_acute_bacterial_meningitis_adult_v3_claude.json",
+   "version": "v3",
+   "previous_declared_version": "v2",
+   "sha256": "6c59b59bf583552a5c0019dbc2c518e0dfe03d919ad03a7df2277dfde0134f8c",
+   "bytes": 28982,
+   "base_file": "profile_admission_ready_tx_acute_bacterial_meningitis_adult_v2_claude.json",
+   "base_sha256": "8ed08e56e296477cb9df9a1d28f8c98e0c77ce36e8d588f3b9d6b7bf90d67733",
+   "figures_rewritten": 2,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-nste-acs-adult",
+   "dir": "profile-candidates-p1-batch3",
+   "file": "profile_admission_ready_tx_nste_acs_adult_v3_claude.json",
+   "version": "v3",
+   "previous_declared_version": "v2",
+   "sha256": "68547f765993da8538c2d4574a1138144f3fb5a1cf8c911adde3f1d2730c01bc",
+   "bytes": 19891,
+   "base_file": "profile_admission_ready_tx_nste_acs_adult_v2.json",
+   "base_sha256": "8315ef03e2825ce33c4e0bffcc05c2112d6557449ea8fe62682334e091fad6ce",
+   "figures_rewritten": 3,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-acute-adrenal-crisis-adult",
+   "dir": "profile-candidates-p1-batch3",
+   "file": "profile_admission_ready_tx_acute_adrenal_crisis_adult_v3_claude.json",
+   "version": "v3",
+   "previous_declared_version": "v2",
+   "sha256": "ebcad278a570607929f1f6ff11549f594678ee7872cd713466a6de5329c31737",
+   "bytes": 17811,
+   "base_file": "profile_admission_ready_tx_acute_adrenal_crisis_adult_v2.json",
+   "base_sha256": "7ac636dcd4bac9ec670035c6518c9a72f6075fc853e75d80f9a6c6d37d4642f7",
+   "figures_rewritten": 1,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-acetaminophen-and-opioid-overdose-adult",
+   "dir": "profile-candidates-p1-batch4",
+   "file": "profile_admission_ready_tx_acetaminophen_and_opioid_overdose_adult_v2_claude.json",
+   "version": "v2",
+   "previous_declared_version": "v1",
+   "sha256": "6e2e08fda404699e711de7cc847abfae019e5cb5b0f2f14ec2da73c50e380c74",
+   "bytes": 18331,
+   "base_file": "profile_admission_ready_tx_acetaminophen_and_opioid_overdose_adult_v1.json",
+   "base_sha256": "a289edc006603f4e622ce7d7824ac7601b1db9c23ac2ed2ada9dd272baa32194",
+   "figures_rewritten": 1,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-major-trauma-hemorrhagic-shock-adult",
+   "dir": "profile-candidates-p1-batch4",
+   "file": "profile_admission_ready_tx_major_trauma_hemorrhagic_shock_adult_v2_claude.json",
+   "version": "v2",
+   "previous_declared_version": "v1",
+   "sha256": "d1c035905e5c4c9a37d10d607f4bfb2b9646a16d7687bddc1a691fed0c3165c4",
+   "bytes": 17434,
+   "base_file": "profile_admission_ready_tx_major_trauma_hemorrhagic_shock_adult_v1.json",
+   "base_sha256": "a5aa8e23c3fbb80f01320a64c6b6d1233f7a2b505e50b1feb8cc10455fe98a24",
+   "figures_rewritten": 3,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+   "dir": "profile-candidates-p1-batch5",
+   "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v10_claude.json",
+   "version": "v10",
+   "previous_declared_version": "v9",
+   "sha256": "8d890ee41741ef87fa3b3e97fb35248e4ca63e86a442db2eaed39f2b2a147f81",
+   "bytes": 88023,
+   "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v9_claude.json",
+   "base_sha256": "2a90381154e71de9024aa98414f73d05eeeb219ed963061ca9e2804b1ce41f2e",
+   "figures_rewritten": 3,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-thyroid-storm-and-myxedema-coma-adult",
+   "dir": "profile-candidates-p1-batch5",
+   "file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v5_claude.json",
+   "version": "v5",
+   "previous_declared_version": "v4",
+   "sha256": "ee46e40873220248f8d0f4b6eabd1afeaf95cb7eb72d5abed175fa7f4293085d",
+   "bytes": 27716,
+   "base_file": "profile_admission_ready_tx_thyroid_storm_and_myxedema_coma_adult_v4.json",
+   "base_sha256": "32befa594420967fdced24e0a0c8b17d5c7376ec5354592e7ad8e33305fa29fd",
+   "figures_rewritten": 2,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-pediatric-bronchiolitis-and-febrile-infant-sepsis",
+   "dir": "profile-candidates-p1-batch5",
+   "file": "profile_admission_ready_tx_pediatric_bronchiolitis_and_febrile_infant_sepsis_v3_claude.json",
+   "version": "v3",
+   "previous_declared_version": "v2",
+   "sha256": "cd01b9f97ec2472d6069cb2d82fb362cfeadfc66dfe82f0ef02e2d3e8c503971",
+   "bytes": 22491,
+   "base_file": "profile_admission_ready_tx_pediatric_bronchiolitis_and_febrile_infant_sepsis_v2.json",
+   "base_sha256": "209072c9c7895bc3607d26efdc8e13e1be3559f7ddfd236d54155828c4951d14",
+   "figures_rewritten": 1,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-obstetric-emergencies-preeclampsia-eclampsia-pph",
+   "dir": "profile-candidates-p1-batch6",
+   "file": "profile_admission_ready_tx_obstetric_emergencies_preeclampsia_eclampsia_pph_v3_claude.json",
+   "version": "v3",
+   "previous_declared_version": "v2",
+   "sha256": "41368f9555e1c6bd7911e6b815f5b01beb3a63e09daac501c6c5bd441641b56b",
+   "bytes": 23774,
+   "base_file": "profile_admission_ready_tx_obstetric_emergencies_preeclampsia_eclampsia_pph_v2.json",
+   "base_sha256": "96b0c054d3358579bd078d1a9552ef124bf7acb7899561e243b8a1a1ca4e6071",
+   "figures_rewritten": 3,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-high-risk-acute-headache-gca-and-cvt-adult",
+   "dir": "profile-candidates-p1-batch6",
+   "file": "profile_admission_ready_tx_high_risk_acute_headache_gca_and_cvt_adult_v3_claude.json",
+   "version": "v3",
+   "previous_declared_version": "v2",
+   "sha256": "c2a8dfc338ac52ba206318607bf7aeab345a8b582c5f7e8549e0157188536ace",
+   "bytes": 18325,
+   "base_file": "profile_admission_ready_tx_high_risk_acute_headache_gca_and_cvt_adult_v2.json",
+   "base_sha256": "62ee94d9c93e996f5729d33ba9184dd42acfaf91eb930bdabe361ae69633fcf8",
+   "figures_rewritten": 3,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-ophthalmic-and-ent-emergencies-aacg-and-severe-epistaxis-adult",
+   "dir": "profile-candidates-p1-batch6",
+   "file": "profile_admission_ready_tx_ophthalmic_and_ent_emergencies_aacg_and_severe_epistaxis_adult_v4_claude.json",
+   "version": "v4",
+   "previous_declared_version": "v3",
+   "sha256": "18d93b89880322d5b23df4d381ab009b72ae7c7168101a58b3aaa8acb21a6ca8",
+   "bytes": 24884,
+   "base_file": "profile_admission_ready_tx_ophthalmic_and_ent_emergencies_aacg_and_severe_epistaxis_adult_v3.json",
+   "base_sha256": "951d6ef055df43709289df2743aa95762b420ba98ce1e00d6ab6c2704b04c0a1",
+   "figures_rewritten": 1,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-major-burns-and-smoke-inhalation-adult",
+   "dir": "profile-candidates-p1-batch7",
+   "file": "profile_admission_ready_tx_major_burns_and_smoke_inhalation_adult_v3_claude.json",
+   "version": "v3",
+   "previous_declared_version": "v2",
+   "sha256": "144074de1c64c0a0d99d4b0ccc4b963e9a9f8c59dda28e431b0e83a7f5dd7fec",
+   "bytes": 17432,
+   "base_file": "profile_admission_ready_tx_major_burns_and_smoke_inhalation_adult_v2.json",
+   "base_sha256": "348f29f12cf6b9383b1ffe5ec8676dafbb1479df21016083823125cbd39d3154",
+   "figures_rewritten": 2,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult",
+   "dir": "profile-candidates-p1-batch7",
+   "file": "profile_admission_ready_tx_rhabdomyolysis_and_hypercalcemia_of_malignancy_adult_v2_claude.json",
+   "version": "v2",
+   "previous_declared_version": "v1",
+   "sha256": "16f4f1153f4eb178b3cdfb00c554a188e175f18363cfb4dc9a4c86760cbd1628",
+   "bytes": 19501,
+   "base_file": "profile_admission_ready_tx_rhabdomyolysis_and_hypercalcemia_of_malignancy_adult_v1.json",
+   "base_sha256": "d48d97e895f76ea508e4d6d89e5bbffdbc6c22b6e049a21873e9f7a21683004a",
+   "figures_rewritten": 1,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric",
+   "dir": "profile-candidates-p1-batch7",
+   "file": "profile_admission_ready_tx_testicular_torsion_and_acute_urinary_retention_adult_pediatric_v3_claude.json",
+   "version": "v3",
+   "previous_declared_version": "v2",
+   "sha256": "8ff795042130746afaa7090c243b7d0945d3a6820695d7c10abff610df95b4a5",
+   "bytes": 19728,
+   "base_file": "profile_admission_ready_tx_testicular_torsion_and_acute_urinary_retention_adult_pediatric_v2.json",
+   "base_sha256": "0d1d5bd022ee00321727b1c3f26207c21320c6167006678e02a44e7eafb8d55d",
+   "figures_rewritten": 1,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult",
+   "dir": "profile-candidates-p1-batch8",
+   "file": "profile_admission_ready_tx_acute_limb_ischemia_and_acute_mesenteric_ischemia_adult_v4_claude.json",
+   "version": "v4",
+   "previous_declared_version": "v3",
+   "sha256": "fc0dcdbdde10588bab7df0d82853bf7e723bd14703def8981ad96f26b3303d40",
+   "bytes": 21060,
+   "base_file": "profile_admission_ready_tx_acute_limb_ischemia_and_acute_mesenteric_ischemia_adult_v3.json",
+   "base_sha256": "f2135bab2e44081bf9cd49cbac95cab96cc361af27c514cc525d308c27acaedb",
+   "figures_rewritten": 20,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
+   "dir": "profile-candidates-p1-batch9",
+   "file": "profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v4_claude.json",
+   "version": "v4",
+   "previous_declared_version": "v3",
+   "sha256": "162dab4e1f73a47e8cc8d6071ce74ea0a4be05def707864c081da8c794da5311",
+   "bytes": 23330,
+   "base_file": "profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v3.json",
+   "base_sha256": "8c8edce6db90bd2c2e91f6938d10115c34b9bcc675d6ef1a6085a501da849511",
+   "figures_rewritten": 1,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-infective-endocarditis-and-septic-arthritis-adult",
+   "dir": "profile-candidates-p1-batch9",
+   "file": "profile_admission_ready_tx_infective_endocarditis_and_septic_arthritis_adult_v4_claude.json",
+   "version": "v4",
+   "previous_declared_version": "v3",
+   "sha256": "83d595eb58ac977b75e244de62d138a40ab0ff954dbd45ecfffab07949bb420c",
+   "bytes": 25157,
+   "base_file": "profile_admission_ready_tx_infective_endocarditis_and_septic_arthritis_adult_v3.json",
+   "base_sha256": "3b479213eb0e7b4756615712352ba3fc4eff5345302377ad8684486449df3a70",
+   "figures_rewritten": 1,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-cardiac-tamponade-tension-pneumothorax-and-fulminant-myocarditis-adult",
+   "dir": "profile-candidates-p1-batch10",
+   "file": "profile_admission_ready_tx_cardiac_tamponade_tension_pneumothorax_and_fulminant_myocarditis_adult_v3_claude.json",
+   "version": "v3",
+   "previous_declared_version": "v2",
+   "sha256": "b32bd7949d40b79f561925caecd5c5b11c3d96c3f8312875d95dc01d3455f59f",
+   "bytes": 20009,
+   "base_file": "profile_admission_ready_tx_cardiac_tamponade_tension_pneumothorax_and_fulminant_myocarditis_adult_v2.json",
+   "base_sha256": "64f9ffe09fc35784452b6333a5fa1eb1e0dbbe750b434f71622c7774eae305a3",
+   "figures_rewritten": 1,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-pediatric-critical-status-epilepticus-dka-and-intussusception",
+   "dir": "profile-candidates-p1-batch10",
+   "file": "profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v5_claude.json",
+   "version": "v5",
+   "previous_declared_version": "v4",
+   "sha256": "d34e1f9a61660e1954d7830fb26888693bbb3cad417124860cb0422c567bbbc2",
+   "bytes": 31054,
+   "base_file": "profile_admission_ready_tx_pediatric_critical_status_epilepticus_dka_and_intussusception_v4.json",
+   "base_sha256": "55e162a822d76459037d59c0cd702e9a5669fceccce5390f5200262dc624cb46",
+   "figures_rewritten": 5,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-stemi-acute-phase-adult",
+   "dir": "profile-candidates-v5",
+   "file": "profile_admission_ready_tx_stemi_adult_v6_claude.json",
+   "version": "v6",
+   "previous_declared_version": "v5",
+   "sha256": "8e72c9e2c663cc0e4247cd92598d48045a3eb6473270a535991fc6776ff06ad2",
+   "bytes": 36040,
+   "base_file": "profile_admission_ready_tx_stemi_adult_v5.json",
+   "base_sha256": "6edd24b18d549ed3b79c2576b6442b8b6f271bb5b55246d06958deeb80dbf05d",
+   "figures_rewritten": 17,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-atrial-fibrillation-rvr-adult",
+   "dir": "profile-candidates-v5",
+   "file": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v4_claude.json",
+   "version": "v4",
+   "previous_declared_version": "v3",
+   "sha256": "568ad8d21f1f62558b9ff8ab0367807bb4fdd1799f49635c1dc860eee07586a5",
+   "bytes": 30087,
+   "base_file": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v3.json",
+   "base_sha256": "bf617be73d6e4e96f8f416b40cb24c901229c966c327e178af30023b2455edec",
+   "figures_rewritten": 1,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  },
+  {
+   "profile_id": "tx-pulmonary-embolism-dvt-adult",
+   "dir": "profile-candidates-v5",
+   "file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v5_claude.json",
+   "version": "v5",
+   "previous_declared_version": "v3",
+   "sha256": "703b145a5619393ce3652ae075911ee0911ed73f39a5eb8ed14fe850ed16016f",
+   "bytes": 28409,
+   "base_file": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v4.json",
+   "base_sha256": "cc098e9f9c4bbea9581e9dbc90e4bb38db969962dc0c6e748fc57e6f7a3ddea9",
+   "figures_rewritten": 8,
+   "recorded_on": "2026-12-23",
+   "decisions_applied": [
+    "solo formato de cifras, OP-06, #209/8018631813"
+   ],
+   "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+  }
+ ]
+}
