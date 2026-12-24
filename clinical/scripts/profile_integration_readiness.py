@@ -288,7 +288,9 @@ CANDIDATE_FILES_V6 = tuple(
         # Gemini registry v9 reissue (31 profiles, manifest old_sha256 -> new_sha256); earlier versions stay in the repository.
         "tx-cap-adult": "profile_admission_ready_tx_cap_adult_v6.json",  # Gemini registry v12 reissue; the Claude Code revision (v6_claude) and Gemini v5 stay as history
         "tx-copd-exacerbation-adult": "profile_admission_ready_tx_copd_exacerbation_adult_v4.json",  # Gemini registry v12 reissue
-        "tx-stemi-acute-phase-adult": "profile_admission_ready_tx_stemi_adult_v5.json",
+        "tx-stemi-acute-phase-adult": "profile_admission_ready_tx_stemi_adult_v6_claude.json",  # Claude Code: number format only (OP-06); Gemini v5 stays as history
+        "tx-atrial-fibrillation-rvr-adult": "profile_admission_ready_tx_atrial_fibrillation_rvr_adult_v4_claude.json",  # idem
+        "tx-pulmonary-embolism-dvt-adult": "profile_admission_ready_tx_pulmonary_embolism_dvt_adult_v5_claude.json",  # idem
     }.get(profile_id, filename)) for profile_id, filename in CANDIDATE_FILES_V5
 )
 
