@@ -6,8 +6,8 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 102,
-  "dose_statements": 1825,
-  "cited": 527,
+  "dose_statements": 1828,
+  "cited": 530,
   "pending_fields": 1298,
   "by_support": {
    "all_cited_in_bullet": 6,
@@ -176,14 +176,13 @@
   {
    "module_id": "spontaneous-intracerebral-hemorrhage",
    "registry_primary_source": "ESO/EANS guideline on spontaneous intracerebral haemorrhage plus AHA/ASA spontaneous ICH guideline",
-   "registry_status": "yellow",
-   "bullets": 41,
-   "dose_statements": 21,
-   "cited": 2,
+   "registry_status": "green",
+   "bullets": 43,
+   "dose_statements": 23,
+   "cited": 5,
    "pending_evidence_fields": [
     "Other guideline position (not selected over the preceding line): ESO/EANS 2025, Eur Stroke J 10(4), p.1017 (PDF p.11), Expert consensus statements (15/15; no independent GRADE): in minor or moderate spontaneous ICH with ",
     "If nicardipine is locally compatible, 20 mg to a final volume of 100 mL = 0.2 mg/mL: 5 mg/h = 25 mL/h; increase by 2.5 mg/h = 12.5 mL/h every 5--15 minutes to a usual maximum 15 mg/h = 75 mL/h. The alternative 20 mg/200 ",
-    "Seek immediate neurosurgical/neurocritical input. Cerebellar ICH with neurologic deterioration, brainstem compression, hydrocephalus or volume above about 15 mL requires urgent operative evaluation for evacuation with or",
     "Other guideline position (not selected over the preceding line): **2N-I27 · Strict cerebellar volume position:** ESO/EANS 2025, Eur Stroke J 10(4), p.1043 (PDF p.37), suggests evacuation for haematomas >15 mL (Very low ⊕",
     "Start intermittent pneumatic compression on the day of diagnosis. Consider low-dose UFH/LMWH only after repeat imaging demonstrates stability, commonly 24--48 hours after onset, using the local neurocritical pathway. Per",
     "Other guideline position (not selected over the preceding line): Start intermittent pneumatic compression on the day of diagnosis. ESO/EANS 2025, Eur Stroke J 10(4), p.1046 (PDF p.40) (Very low ⊕; strength -), reports un",
@@ -1502,7 +1501,7 @@
   },
   {
    "module_id": "status-epilepticus",
-   "registry_primary_source": "NICE NG217 Jan2025; ACEP2024; AES2016; ESETT2019",
+   "registry_primary_source": "NICE NG217 Aug2026; ACEP2024; AES2016; ESETT2019",
    "registry_status": "green",
    "bullets": 14,
    "dose_statements": 5,
@@ -1529,8 +1528,8 @@
   {
    "module_id": "headache-sah",
    "registry_primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
-   "registry_status": "yellow",
-   "bullets": 11,
+   "registry_status": "green",
+   "bullets": 14,
    "dose_statements": 7,
    "cited": 5,
    "pending_evidence_fields": [
@@ -2157,8 +2156,8 @@
    "module_id": "anticoagulation-reversal",
    "registry_primary_source": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
    "registry_status": "green",
-   "bullets": 145,
-   "dose_statements": 73,
+   "bullets": 146,
+   "dose_statements": 74,
    "cited": 30,
    "pending_evidence_fields": [
     "**2M-AR26** [Safety note, not printed on this page: ASH 2018 (US/international VTE guideline; adults) documentary comparison, adults. Prior Heparinas bullets/quick-table rows contain product-specific doses; ASH R20 does ",
@@ -2191,8 +2190,9 @@
     "**2M-AR94** EHRA 2021 final edition (Europe; NOAC in adult AF): Adults with AF on NOAC needing unplanned surgery: sample a full coagulation panel in every branch. Acute emergency (operate within minutes): reverse the NOA",
     "Hemorragia no vital o INR supraterapéutico sin sangrado: no aplicar automáticamente 10 mg IV + PCC; seguir protocolo específico por INR, riesgo y necesidad de procedimiento.",
     "Antídoto específico: **idarucizumab 5 g IV**, administrado como **2 × 2.5 g consecutivos** para hemorragia vital/no controlada o cirugía urgente indicada.",
+    "**Aviso de idarucizumab (Praxbind §4.4):** la dosis de 5 g contiene **4 g de sorbitol**. En la **intolerancia hereditaria a la fructosa**, el sorbitol parenteral se ha asociado a hipoglucemia, hipofosfatemia, acidosis me",
     "Rebote de dabigatrán puede ocurrir en carga alta o IRA; repetir pruebas/clínica. Según Praxbind 4.2, una **segunda tanda de 5 g** puede considerarse tras una primera completa si hay reaparición de sangrado clínicamente r",
-    "Antídoto específico con indicación en la ficha EMA para hemorragia vital/no controlada: **andexanet alfa (Ondexxya)**. La FDA comunicó el18/12/2025 que el riesgo tromboembólico grave hacía desfavorable su balance benefic",
+    "Antídoto específico con indicación en la ficha EMA para hemorragia vital/no controlada: **andexanet alfa (Ondexxya)**. La FDA comunicó el 18/12/2025 que el riesgo tromboembólico grave hacía desfavorable su balance benefi",
     "**Baja dosis:** bolo **400 mg IV** (objetivo ~30 mg/min), luego **4 mg/min durante 120 min** = 480 mg.",
     "**Alta dosis:** bolo **800 mg IV**, luego **8 mg/min durante 120 min** = 960 mg.",
     "apixabán ≤5 mg y última dosis <8 h: baja; >5 mg y <8 h: alta; ≥8 h: baja;",

@@ -184,25 +184,6 @@
       ]
     },
     {
-      "source_id": "src-0ec37d2a",
-      "title": "UK National Suspected Cauda Equina Syndrome Pathway",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
-      "persistent_id": null,
-      "version": "GIRFT March 2026 pathway",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "cauda-equina-conus-emergency"
-      ]
-    },
-    {
       "source_id": "src-0f96a45c",
       "title": "Canonical multi-source registry: current specialty guidelines and original/validated score definitions; key anchors include AHA/ASA stroke, RCP NEWS2, SCCM Phoenix pediatric sepsis, NICE GCS/head injury, ESC PE/ACS and validated original score publications",
       "organization": "AHA/ASA",
@@ -412,6 +393,25 @@
       ]
     },
     {
+      "source_id": "src-24dbe234",
+      "title": "WHO guidelines on meningitis diagnosis, treatment and care plus encephalitis guidance",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://www.who.int/publications/i/item/9789240108042",
+      "persistent_id": null,
+      "version": "WHO meningitis 2025; EAN/ESCMID infectious encephalitis 2026 (doi:10.1111/ene.70647)",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "cns-infection"
+      ]
+    },
+    {
       "source_id": "src-260e7dfd",
       "title": "ESC PAAD 2024, section9.3.1.4.1/Table45; ACC/AHA2022 comparison",
       "organization": "ESC",
@@ -504,25 +504,6 @@
       "compound_identity": true,
       "modules": [
         "oxygen-therapy-emergency"
-      ]
-    },
-    {
-      "source_id": "src-2ca567f8",
-      "title": "WHO guidelines on meningitis diagnosis, treatment and care plus encephalitis guidance",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://www.who.int/publications/i/item/9789240108042",
-      "persistent_id": null,
-      "version": "WHO meningitis 2025; EAN/ESCMID infectious encephalitis 2026",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "cns-infection"
       ]
     },
     {
@@ -659,25 +640,6 @@
       ]
     },
     {
-      "source_id": "src-36200555",
-      "title": "NICE NG217 Jan2025; ACEP2024; AES2016; ESETT2019",
-      "organization": "NICE",
-      "source_type": "other",
-      "url": "https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
-      "persistent_id": null,
-      "version": "NICE NG217 Jan2025; ACEP2024; AES2016; ESETT2019",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "status-epilepticus"
-      ]
-    },
-    {
       "source_id": "src-367570b6",
       "title": "WHO intravascular catheter infection prevention part2 central venous catheters; WHO intravascular catheter infection prevention partI peripheral catheters; Joint Commission Universal Protocol",
       "organization": null,
@@ -751,6 +713,25 @@
       "compound_identity": true,
       "modules": [
         "pediatric-arrhythmias"
+      ]
+    },
+    {
+      "source_id": "src-39a16fe1",
+      "title": "ESO/EANS guideline on spontaneous intracerebral haemorrhage plus AHA/ASA spontaneous ICH guideline",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://academic.oup.com/esj/article/10/4/1007/8377192",
+      "persistent_id": null,
+      "version": "ESO/EANS 2025; AHA/ASA 2026 (doi:10.1161/STR.0000000000000541; published online 2026-12-17) in place of AHA/ASA 2022, reconciled 2026-12-23",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "spontaneous-intracerebral-hemorrhage"
       ]
     },
     {
@@ -846,6 +827,25 @@
       "compound_identity": false,
       "modules": [
         "pediatric-acute-asthma"
+      ]
+    },
+    {
+      "source_id": "src-4474f696",
+      "title": "NICE NG217 Aug2026; ACEP2024; AES2016; ESETT2019",
+      "organization": "NICE",
+      "source_type": "other",
+      "url": "https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
+      "persistent_id": null,
+      "version": "NICE NG217 Aug2026; ACEP2024; AES2016; ESETT2019",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "status-epilepticus"
       ]
     },
     {
@@ -1036,6 +1036,25 @@
       "compound_identity": true,
       "modules": [
         "pediatric-emergencies"
+      ]
+    },
+    {
+      "source_id": "src-5f45acab",
+      "title": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1161/STR.0000000000000436",
+      "persistent_id": "doi:10.1161/STR.0000000000000436",
+      "version": "AHA/ASA SAH 2023; ACEP 2019; NICE NG228 (2022) corroboration; ESO/EANS/ESMINT aneurysmal SAH guideline 2026 (Eur Stroke J 2026;11(5):aakag043; doi:10.1093/esj/aakag043; published 2026-05-06) reconciled 2026-12-23; NCS 2026 seizure prophylaxis in aSAH (doi:10.1007/s12028-026-02614-z) as a different position",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "headache-sah"
       ]
     },
     {
@@ -1477,6 +1496,25 @@
       ]
     },
     {
+      "source_id": "src-99b06ff8",
+      "title": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
+      "organization": "EMA",
+      "source_type": "regulatory_product_info",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
+      "persistent_id": null,
+      "version": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels; AHA/ASA ICH 2026 for PCC by INR in ICH",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "anticoagulation-reversal"
+      ]
+    },
+    {
       "source_id": "src-9a6cb68a",
       "title": "Surviving Sepsis Campaign adult sepsis/shock guideline; CDC core infection prevention and control practices; DGS Sistema Nacional de Vigilancia Epidemiologica; IDSA asymptomatic bacteriuria guideline",
       "organization": "Surviving Sepsis Campaign",
@@ -1534,25 +1572,6 @@
       ]
     },
     {
-      "source_id": "src-9ee047e2",
-      "title": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
-      "organization": "AHA/ASA",
-      "source_type": "guideline",
-      "url": "https://doi.org/10.1161/STR.0000000000000436",
-      "persistent_id": "doi:10.1161/STR.0000000000000436",
-      "version": "AHA/ASA SAH 2023; ACEP 2019; NICE NG228 (2022) corroboration; ESO/EANS/ESMINT aneurysmal SAH guideline 2026 (Eur Stroke J 2026;11(5):aakag043; doi:10.1093/esj/aakag043; published 2026-05-06) registered 2026-12-17, pending reconciliation",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "headache-sah"
-      ]
-    },
-    {
       "source_id": "src-a191e195",
       "title": "RCH/PIC Adrenal crisis and acute adrenal insufficiency current + Starship Stress Steroid Management 2024",
       "organization": null,
@@ -1569,25 +1588,6 @@
       "compound_identity": true,
       "modules": [
         "pediatric-adrenal-crisis"
-      ]
-    },
-    {
-      "source_id": "src-a27e9c3a",
-      "title": "ESO/EANS guideline on spontaneous intracerebral haemorrhage plus AHA/ASA spontaneous ICH guideline",
-      "organization": "AHA/ASA",
-      "source_type": "guideline",
-      "url": "https://academic.oup.com/esj/article/10/4/1007/8377192",
-      "persistent_id": null,
-      "version": "ESO/EANS 2025; AHA/ASA 2026 (doi:10.1161/STR.0000000000000541; published online 2026-12-17) registered 2026-12-23 in place of AHA/ASA 2022, pending reconciliation",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "spontaneous-intracerebral-hemorrhage"
       ]
     },
     {
@@ -2205,6 +2205,25 @@
       ]
     },
     {
+      "source_id": "src-b3e165ad",
+      "title": "UK National Suspected Cauda Equina Syndrome Pathway",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
+      "persistent_id": null,
+      "version": "GIRFT March 2026 pathway",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "cauda-equina-conus-emergency"
+      ]
+    },
+    {
       "source_id": "src-b46867a9",
       "title": "NICE CG151 neutropenic sepsis recommendations; BSH updated tumour lysis syndrome guideline; EMA Fasturtec Portuguese product information; ATS Scholar management of leukostasis in AML",
       "organization": "NICE",
@@ -2278,25 +2297,6 @@
       "compound_identity": true,
       "modules": [
         "iv-antihypertensive-selection"
-      ]
-    },
-    {
-      "source_id": "src-bb7b2448",
-      "title": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
-      "organization": "EMA",
-      "source_type": "regulatory_product_info",
-      "url": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
-      "persistent_id": null,
-      "version": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "anticoagulation-reversal"
       ]
     },
     {
@@ -2546,25 +2546,6 @@
       "modules": [
         "pediatric-head-injury",
         "traumatic-intracranial-mass-effect"
-      ]
-    },
-    {
-      "source_id": "src-cd206196",
-      "title": "NICE NG234 spinal metastases/MSCC plus 2024 acute traumatic spinal cord injury hemodynamic guideline",
-      "organization": "NICE",
-      "source_type": "guideline",
-      "url": "https://www.nice.org.uk/guidance/ng234/resources/metastatic-spinal-cord-compression-initial-assessment-and-management-pdf-13134700768",
-      "persistent_id": null,
-      "version": "NICE NG234 2023; traumatic SCI hemodynamic guideline 2024",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "acute-spinal-cord-compression"
       ]
     },
     {
@@ -2831,6 +2812,25 @@
       "compound_identity": true,
       "modules": [
         "pancreatitis"
+      ]
+    },
+    {
+      "source_id": "src-d6a579f9",
+      "title": "NICE NG234 spinal metastases/MSCC plus 2024 acute traumatic spinal cord injury hemodynamic guideline",
+      "organization": "NICE",
+      "source_type": "guideline",
+      "url": "https://www.nice.org.uk/guidance/ng234/resources/metastatic-spinal-cord-compression-initial-assessment-and-management-pdf-13134700768",
+      "persistent_id": null,
+      "version": "NICE NG234 2023; traumatic SCI hemodynamic guideline 2024",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "acute-spinal-cord-compression"
       ]
     },
     {
@@ -5045,7 +5045,7 @@
     ],
     "spontaneous-intracerebral-hemorrhage": [
       {
-        "source_id": "src-a27e9c3a",
+        "source_id": "src-39a16fe1",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5062,7 +5062,7 @@
     ],
     "acute-spinal-cord-compression": [
       {
-        "source_id": "src-cd206196",
+        "source_id": "src-d6a579f9",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5079,7 +5079,7 @@
     ],
     "cauda-equina-conus-emergency": [
       {
-        "source_id": "src-0ec37d2a",
+        "source_id": "src-b3e165ad",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5238,7 +5238,7 @@
     ],
     "status-epilepticus": [
       {
-        "source_id": "src-36200555",
+        "source_id": "src-4474f696",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5316,7 +5316,7 @@
     ],
     "anticoagulation-reversal": [
       {
-        "source_id": "src-bb7b2448",
+        "source_id": "src-99b06ff8",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5719,7 +5719,7 @@
     ],
     "cns-infection": [
       {
-        "source_id": "src-2ca567f8",
+        "source_id": "src-24dbe234",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5869,7 +5869,7 @@
     ],
     "headache-sah": [
       {
-        "source_id": "src-9ee047e2",
+        "source_id": "src-5f45acab",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
