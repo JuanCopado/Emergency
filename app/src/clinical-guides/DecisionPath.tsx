@@ -2,6 +2,7 @@ import {Burns} from './Burns';
 import assessments from './assessmentLinks.json';
 import {Link} from 'react-router-dom';
 import data from './decisionPaths.json';
+import {evidenceWindow,extensionNotice} from '../treatment-plans/evidenceExtension';
 import titles from './titles.json';
 import axes from './axes.json';
 
@@ -24,8 +25,9 @@ export function DecisionPath({id,pt}:{id:string;pt:boolean}){
  const points=axes[id as keyof typeof axes]?.[pt?1:0];
  const tool=tools[id];
  const references=assessments[id as keyof typeof assessments];
- const due=new Date(entry.checked+'T00:00:00Z').getTime()+entry.days*86400000;
- const overdue=Date.now()>=due;
+ const now=Date.now();
+ const {due,end,until}=evidenceWindow(id,entry.checked,entry.days,now);
+ const overdue=now>=end;
  return <section className="clinical-flow" data-testid="decision-path" lang={pt?'pt':'es'}>
   <p className="mb-3 text-sm font-semibold text-amber-900">{t('Resumen de simulación pendiente de revisión. Consultar el original para criterios completos, excepciones y dosis.','Resumo de simulação por rever. Consultar o original para critérios completos, exceções e doses.')}</p>
   <div className="flow-node start"><h3>01 · {t('Comprobar','Verificar')}</h3><ul className="quick-check">{points?.map((point,i)=><li key={i}>{point}</li>)}</ul></div>
@@ -63,7 +65,7 @@ export function DecisionPath({id,pt}:{id:string;pt:boolean}){
   <div className="mt-4 flex flex-wrap gap-2">{tool&&<Link className="btn-primary" to={tool[0]}>{tool[pt?2:1]}</Link>}{entry.related.map(k=><Link key={k} to={'/guides/'+k} className="btn-ghost whitespace-normal">{titles[k as keyof typeof titles]?.[pt?1:0]} ↗</Link>)}</div>
   <aside className="mt-4 border-t pt-3 text-sm space-y-1" data-testid="source-audit">
    <h3 className="font-bold">{t('Evidencia y límites','Evidência e limites')}</h3>
-   <p>{t('Última revisión del registro','Última revisão do registo')} · {entry.checked} · {overdue?t('Revisión vencida','Revisão em atraso'):t('Revisar antes de','Rever antes de')+' '+new Date(due).toISOString().slice(0,10)}</p>
+   <p>{t('Última revisión del registro','Última revisão do registo')} · {entry.checked} · {until?extensionNotice(pt?'pt':'es',entry.checked,until).text:overdue?t('Revisión vencida','Revisão em atraso'):t('Revisar antes de','Rever antes de')+' '+new Date(due).toISOString().slice(0,10)}</p>
    {entry.access==='owner_reference'
      ? <p>{t('ISPAD 2026 · Cotejo independiente con el documento de referencia aceptado por el propietario. Sin verificación directa del PDF editorial.','ISPAD 2026 · Conferência independente com o documento de referência aceite pelo responsável. Sem verificação direta do PDF da editora.')}</p>
      : <p>{t('Consulta bibliográfica','Consulta bibliográfica')} · 03/12/2026 · {entry.access==='document'?t('Documento localizado','Documento localizado'):entry.access==='match'?t('Enlace localizado en búsqueda','Ligação localizada na pesquisa'):t('Verificación manual pendiente','Verificação manual pendente')}</p>}

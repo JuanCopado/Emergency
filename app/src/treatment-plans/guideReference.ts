@@ -1,5 +1,5 @@
 import {cardiovascularProfiles,cardiovascularText,isCardiovascularGuide} from './cardiovascularGuides';
-import {guideExpired} from './guideValidity';
+import {guideExpired,guideExtensionNotice} from './guideValidity';
 import type {GuideKey} from '../clinical-guides/guidePlanKeys';
 import paths from './guideReferencePaths';
 import titles from '../clinical-guides/titles.json';
@@ -118,6 +118,7 @@ export function guideReference(key:GuideKey,now=Date.now()){
     if(id&&url&&title)sources[id]={title,url};
   }
   const expired=guideExpired(key,now);
+  const extension=guideExtensionNotice(key,'es',now);
   const vs=[yes,no].map((detail,i)=>{
     const plan:PlanSnapshot={
       initial:[p.initial,p.options],lines:[],missing:[],blocks:[],
@@ -135,6 +136,7 @@ export function guideReference(key:GuideKey,now=Date.now()){
   const pending=isCardiovascularGuide(key)?cardiovascularText[key].pending.length:path.pending;
   doc.pending=['Comprobar datos críticos y exclusiones antes de individualizar. Sin transferencia a la nota ni prescripción.',
     ...(pending?[String(pending)+' campos de evidencia pendientes en la guía.']:[]),
+    ...(extension?[extension.text]:[]),
     ...(expired?['Revisión bibliográfica vencida. Consultar las fuentes antes de continuar.']:[])];
   return doc;
 }
