@@ -314,8 +314,15 @@ class ModularCoreTests(unittest.TestCase):
                           'must not be transferred to traumatic intracranial hemorrhage',
                           '20 mg to a final volume of 100 mL = 0.2 mg/mL',
                           'Do not give platelet transfusion routinely',
-                          'Do not use corticosteroids to treat elevated ICP'):
+                          'Do not use corticosteroids to treat elevated ICP',
+                          'within 60 minutes of emergency department arrival (COR 2a, LOE C-LD)',
+                          'or hematoma volume ≥15 mL, obtain urgent neurosurgical evaluation',
+                          'Do not rely on external ventricular drainage alone in cerebellar ICH',
+                          'withdrawal of medical support for at least 48 hours',
+                          'Supratentorial surgery is a specialist decision, never an automatic order',
+                          'lobar ICH of 30--80 mL with GCS 5--14, age <80 years'):
             self.assertIn(invariant, ich)
+        self.assertNotIn('above about 15 mL', ich)
         for invariant in ('dexamethasone 16 mg', 'within 24 hours',
                           '75--80 mm Hg', '90--95 mm Hg', '3--7 days',
                           'Do not use high-dose methylprednisolone routinely'):
@@ -354,6 +361,13 @@ class ModularCoreTests(unittest.TestCase):
         rhabdo = ' '.join(load(ROOT, 'rhabdomyolysis').split())
         suicide = ' '.join(load(ROOT, 'suicide-risk').split())
         self.assertIn('not a generic treatment', sah)
+        for invariant in ('acute symptomatic hydrocephalus, perform urgent CSF diversion',
+                          'Safety note, not printed as such in either guideline: do not use lumbar drainage or lumbar puncture',
+                          'perform emergency clot evacuation to reduce mortality',
+                          'primary coiling is preferred over clipping',
+                          'Do not give statins or intravenous magnesium routinely',
+                          'This does not replace the AHA/ASA 2023 warning above against phenytoin'):
+            self.assertIn(invariant, sah)
         self.assertIn('never allow cultures, lumbar puncture or CT to delay', meningitis)
         self.assertIn('at least three appropriately collected blood-culture sets', endocarditis)
         self.assertIn('do not perform urgent ERCP routinely', pancreatitis)
@@ -988,6 +1002,9 @@ class ModularCoreTests(unittest.TestCase):
             'cualquier médico puede activar',
             'No extender tranexámico de rutina a toda hemorragia digestiva por AOD',
             'idarucizumab 5 g IV',
+            'la dosis de 5 g contiene **4 g de sorbitol**',
+            'intolerancia hereditaria a la fructosa',
+            'Para ICH, AHA/ASA 2026',
             '400 mg IV',
             '4 mg/min durante 120 min',
             '800 mg IV',
