@@ -75,9 +75,36 @@ describe('Calculator', () => {
     const heading = await screen.findByRole('heading', { name: /Loading \/ bolus dose/ });
     const card = heading.closest('section') as HTMLElement;
     expect(within(card).getByText('3500 mcg')).toBeInTheDocument();
-    expect(within(card).getByText('17.5 mL')).toBeInTheDocument();
+    // Label: the load is drawn from the 1 mg/mL vial, not from the 200 micrograms/mL infusion (17.5 mL).
+    expect(within(card).getByText('3.5 mL')).toBeInTheDocument();
+    expect(within(card).getByText('@ 1 mg/mL')).toBeInTheDocument();
+    expect(within(card).queryByText('17.5 mL')).toBeNull();
+    expect(within(card).getByTestId('loading-volume-note')).toHaveTextContent(/Do not draw 17\.5 mL from the 1 mg\/mL vial/);
     expect(within(card).getByText('10 min')).toBeInTheDocument();
     expect(within(card).queryByText(/\d mL\/h/)).not.toBeInTheDocument();
+  });
+
+  it('milrinone: a custom infusion concentration never changes the loading volume', async () => {
+    const user = userEvent.setup();
+    await renderAt('/calculator?drug=milrinone&weight=70&dose=0.375', [{ path: '/calculator', element: <Calculator /> }]);
+    await user.click(screen.getByRole('radio', { name: 'Custom concentration' }));
+    fireEvent.change(screen.getByTestId('custom-amount'), { target: { value: '20' } });
+    fireEvent.change(screen.getByTestId('custom-volume'), { target: { value: '200' } });
+    await waitFor(() => expect(screen.getByTestId('rate-display')).toHaveTextContent('15.8'));
+    const card = (await screen.findByRole('heading', { name: /Loading \/ bolus dose/ })).closest('section') as HTMLElement;
+    expect(within(card).getByText('3.5 mL')).toBeInTheDocument();
+  });
+
+  it('milrinone: the drug page also warns against drawing the infusion volume from the vial', async () => {
+    await renderAt('/drugs/milrinone', [{ path: '/drugs/:id', element: <DrugDetail /> }]);
+    expect(await screen.findByTestId('loading-volume-note')).toHaveTextContent(/Do not draw 17\.5 mL from the 1 mg\/mL vial/);
+  });
+
+  it('levosimendan: a drug without a loading presentation keeps the volume of the infusion on screen', async () => {
+    await renderAt('/calculator?drug=levosimendan&weight=70&dose=0.1', [{ path: '/calculator', element: <Calculator /> }]);
+    const card = (await screen.findByRole('heading', { name: /Loading \/ bolus dose/ })).closest('section') as HTMLElement;
+    expect(within(card).getByText(/^16\.8/)).toBeInTheDocument();
+    expect(within(card).queryByTestId('loading-volume-note')).toBeNull();
   });
 });
 

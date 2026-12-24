@@ -79,6 +79,9 @@ export const drugSchema = z.object({
         durationMin: z.number().positive().nullable(),
         optional: z.boolean(),
         text: z.string(),
+        /** Presentation the loading volume is drawn from, when the label gives one; it is never the infusion bag. */
+        concentration: z.object({ value: z.number().positive(), unit: concentrationUnitSchema }).optional(),
+        volumeNote: z.string().min(1).optional(),
       })
       .nullable(),
     weaning: z.string().nullable(),
