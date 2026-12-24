@@ -1,6 +1,6 @@
 # Carga máxima de vancomicina en meningitis del adulto, necrosis pancreática infectada y sepsis · 23/12/2026
 
-ID: VANCOMYCIN-LOADING-CAP-20261223 v2 (choque entre perfiles precisado y resuelto) · Decisiones VAN-01 a VAN-03. Ninguna dosis cambia; no se modifican los perfiles ni la app.
+ID: VANCOMYCIN-LOADING-CAP-20261223 v3 (máximo en 24 h en meningitis resuelto) · Decisiones VAN-01 a VAN-03. Ninguna dosis cambia; no se modifican los perfiles ni la app.
 Petición del propietario, 23/12/2026: «Si» a «¿Preparo la evidencia para decidir si meningitis y pancreatitis pasan de 2 g a 3 g de carga máxima de vancomicina?». Respuesta literal a VAN-01, VAN-02 y VAN-03, 23/12/2026: «SÍ a VAN-01 a VAN-03». No activa nada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 ## Decisiones aceptadas
@@ -50,7 +50,7 @@ Petición del propietario, 23/12/2026: «Si» a «¿Preparo la evidencia para de
 
 - Meningitis por SARM: la guía de 2020 la incluye en su alcance (máximo 3 g, sin datos de eficacia) y el perfil de meningitis no nombra el SARM. No se dijo en la pregunta al propietario.
 - Meningitis asociada a la asistencia, a neurocirugía o a derivación: el perfil solo indica cambiar a vancomicina con cefepime o meropenem, sin pauta propia. No se dijo en la pregunta al propietario.
-- La OMS (2026, tabla 11) limita la vancomicina en meningitis del adulto a 4 g/día, o 3 g/día si no se pueden medir niveles. El perfil v1 no recoge un máximo diario. Falta decidir si la carga cuenta en ese total.
+- La OMS (2026, tabla 11) limita la vancomicina en meningitis del adulto a 4 g/día, o 3 g/día si no se pueden medir niveles. Resuelto con MDV-01 a MDV-03 ([acta](MENINGITIS_VANCOMYCIN_DAILY_MAX_20261223.md)).
 - La matriz de discrepancias del perfil de sepsis v5 no cita NICE NG250 ni Payne 2024: el perfil no se ha tocado.
 
 ## Alcance de la respuesta

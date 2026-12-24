@@ -91,6 +91,8 @@ describe('dose signature', () => {
     ['a reversed arrow', '50 -> 0.43', '50 ← 0,43'],
     ['a dose added in native digits', 'Monitor for 3 days', 'Monitor for 3 days (٥٠ mg)'],
     ['a number without its leading zero', '5 mg', '.5 mg'],
+    ['an added number without its leading zero', '5 mg', '5 mg (.5 mg)'],
+    ['a dose hidden after doi:', 'Monitor', 'Monitor doi: 50 mg'],
     ['mcg turned into another word', '40 micrograms/mL', '40 días'],
   ])('rejects %s', (_, text, translation) => { expect(same(text, translation)).toBe(false); });
   it('reads mcg and double spaces as the same unit', () => {

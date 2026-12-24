@@ -62,7 +62,9 @@ const UNITS_WORD = /(?<![\p{L}\p{M}])(?:units?|UI|unidade?s?|unités?|Einheit(?:
 export function doseSignature(text: string, language: 'en' | 'draft'): string {
   // Native digits (٥, ५) are never read as numbers here, so a text that has them must not pass as equal.
   if (/(?![0-9])\p{Nd}/u.test(text)) return `native digits: ${text}`;
-  let plain = text.replace(/doi:\s*\S+/gi, ' ').replace(/\u200e/g, '').replace(/[\u00a0\u202f\u2009]/g, ' ').replace(/[–−]/g, '-').replace(/m²/g, 'm2').replace(/μ/g, 'µ').replace(/ {2,}/g, ' ');
+  // A decimal without its leading zero (.5) is easy to misread, so it is never accepted.
+  if (/(?<![\p{L}\p{N}.,])[.,]\d/u.test(text)) return `bare decimal: ${text}`;
+  let plain = text.replace(/doi:[\s\u200e]*10\.\S+/gi, ' ').replace(/\u200e/g, '').replace(/[\u00a0\u202f\u2009]/g, ' ').replace(/[–−]/g, '-').replace(/m²/g, 'm2').replace(/μ/g, 'µ').replace(/ {2,}/g, ' ');
   plain = language === 'en'
     ? plain.replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
     : plain.replace(/(?<![\d.,])(\d{1,3}) (?=\d{3}(?!\d))/g, '$1').replace(/(\d),(?=\d)/g, '$1.');

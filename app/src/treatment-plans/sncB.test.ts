@@ -1,8 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import {buildGuideCase,guideBranches} from './guideCase';
-import {evaluateSncB,sncBAllergyNote,sncBProducts,type SncBSelection} from './sncB';
+import {cnsMrsaReference,evaluateSncB,sncBAllergyNote,sncBDailyMaximum,sncBProducts,type SncBSelection} from './sncB';
 import type {EpisodePlanFacts} from './episodePlanFacts';
-import {vancomycinReviewIssue} from './guideRegimens';
+import {cnsComparison,vancomycinReviewIssue} from './guideRegimens';
 
 const episode:EpisodePlanFacts={
   caseText:'Caso ficticio SNC-B',values:{age:'47',weight:'75',crcl:'85'},facts:{},conflicts:[],blocking:false,
@@ -48,6 +48,22 @@ describe('SNC-B primera dosis manual · simulación',()=>{
       expect(p.lines.some(l=>l.id===lineId)).toBe(false);
       expect(p.missing.length).toBeGreaterThan(0);
     }
+  });
+  it('indica el máximo en 24 h sin cambiar la primera dosis',()=>{
+    expect(sncBDailyMaximum).toContain('función renal normal 4 g, o 3 g si no se pueden medir niveles');
+    expect(cnsComparison.vancomycin).toContain(sncBDailyMaximum);
+    const line=evaluate({vanPhase:'loading',vanMgKg:'30'}).line;
+    expect(line?.dose).toBe('2000 mg');
+    expect(line?.condition).toContain(sncBDailyMaximum);
+    // Con ClCr <50 mL/min no se ofrece la referencia de función renal normal.
+    expect(evaluate({},{...episode,values:{...episode.values,crcl:'45'}}).line?.condition).not.toContain(sncBDailyMaximum);
+  });
+  it('muestra la referencia de SARM sin convertirla en propuesta',()=>{
+    expect(cnsComparison.mrsa).toContain(cnsMrsaReference);
+    for(const text of ['no retirar la vancomicina hasta conocer la sensibilidad a meticilina','valle 15–20 mg/L y al menos 14 días','linezolid 600 mg IV cada 12 h en 30–120 min',
+      'CMI es >2 mg/L','fuera de ficha','la guía británica de 2021 recomienda no usarlo','No administrar con IMAO ni en las 2 semanas siguientes','incluidos opioides, está contraindicado salvo',
+      'Rifampicina nunca sola','suspender dexametasona','No aplicar a niños ni a meningitis asociada a la asistencia'])expect(cnsMrsaReference).toContain(text);
+    for(const b of branches)expect(JSON.stringify(plan(b,{}))).not.toMatch(/linezolid|rifampicina nunca sola/iu);
   });
   it.each(branches)('$id · retiene glucopéptidos, alergia grave y MIP con aminoglucósido',b=>{
     const p=plan(b,{vanSevereAllergy:'yes'});

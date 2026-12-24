@@ -61,6 +61,9 @@ const checkAvailability=(root:Element,expected:string[]=[])=>{
   doseFree(root.textContent??'');
 };
 
+// No recorded extension: these cases check the review window itself (extensions: evidenceExtension.test.tsx).
+vi.mock('../../../clinical/references/evidence-review-extensions.json',()=>({default:{extensions:{}}}));
+
 describe('IMP-12 2D · disponibilidad nacional de lectura única',()=>{
   it('sin perfil nacional no muestra ninguna línea de disponibilidad, tampoco al abrir el bloque',async()=>{
     await changeLanguage('es');render(mount('acute-coronary-syndrome'));

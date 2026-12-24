@@ -15,6 +15,7 @@ Unresolved Portuguese or institutional operational checks limit only the depende
 
 ## National rules kept outside the international core
 - Driving after transient loss of consciousness or syncope (`syncope-falls-frailty`): in Portugal, check the current medical-fitness rules for driving licences at the official source. Text and intervals not verified in this integration; do not state a restriction interval from memory.
+- Compulsory psychiatric assessment or treatment (`psychiatric-emergencies`): in Portugal, apply the current mental-health law (Lei 35/2023) and the local urgent psychiatric/legal pathway, including its necessity, proportionality, physician oversight and documentation requirements; diagnosis or a family request alone does not establish compulsory treatment. Moved from the core on 2026-12-23 with its previous wording; the text of the law was not re-read in this integration, so check the current version at the official source.
 
 ## Reconciliation workflow
 1. Identify the relevant DGS Norma or Orientação and inspect its actual text. Record number, title, original date, revision date, scope, source URL and any supersession/revocation notice. Do not treat an old indexed PDF as proof of current status.

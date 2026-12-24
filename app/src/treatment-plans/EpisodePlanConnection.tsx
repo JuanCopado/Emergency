@@ -1,6 +1,7 @@
 import {languageNotice} from './partialLanguage';
 import {isGuideKey} from '../clinical-guides/guidePlanKeys';
 import {useGuideExpiry} from './guideValidity';
+import {EvidenceExtensionNotice} from './EvidenceExtensionNotice';
 import {useTranslation as useI18n} from 'react-i18next';
 import {Link} from 'react-router-dom';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
@@ -154,6 +155,7 @@ export function EpisodePlanDocumentsStatus(){
   const names=c.names;
   return <aside className="space-y-2 rounded-xl border border-border p-3" data-testid="episode-plan-documents-status">
     <p role="status">{partial&&<PartialLanguageNotice/>}{expired?partial?.[3]:current?partial?.[1]??c.docsCurrent:c.docsPending}</p>
+    <EvidenceExtensionNotice id={draft.adultPlanReview.condition}/>
     {!current&&<Link className="btn-ghost inline-block" to="/treatment-plans">{c.backPlan}</Link>}
     {!!draft.adultPlanDocuments?.conflicts.length&&<p role="alert">{c.conflict}{draft.adultPlanDocuments.conflicts.map(key=>names[key]).join(', ')}{c.conflictEnd}</p>}
     {draft.adultPlanDocuments?.conflicts.map(key=><button type="button" className="btn-ghost" key={key} onClick={()=>{

@@ -22,6 +22,10 @@ La app calculaba el volumen de la carga con la concentración de la perfusión: 
 - Suite completa de la app: 7709 pruebas superadas. Casos nuevos: volumen de 3,5 mL, concentración personalizada que no lo altera y levosimendán sin cambios.
 - Pantalla a 390 px en español y árabe.
 
+## Auditoría independiente
+
+Gemini Hydrogen High, 24/12/2026, sobre `c86202b8`, solo por lectura: **FAVORABLE CON SALVEDADES**. Contenido igual al canon, aritmética correcta para 50, 70 y 100 kg, y dosis, perfusión, límites y alertas sin cambios. En las 26 traducciones nuevas no halló errores y detectó los cuatro de control. Salvedades: no ejecutó pruebas ni vio toda la app. El escritor comprobó después que «17,5 mL» solo queda dentro del aviso, y añadió la prueba de la ficha del fármaco.
+
 ## Pendiente
 
-Auditoría independiente del código y de los dos textos en 13 idiomas. Fusionar después de #326 y con autorización del propietario.
+Fusionar después de #326 y con autorización del propietario. Sin revisión médica de las traducciones.

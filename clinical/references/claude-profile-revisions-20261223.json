@@ -1,7 +1,7 @@
 {
   "schema": "emergency.claude-code-profile-revisions.v1",
   "recorded_on": "2026-12-23",
-  "authority": "Owner request («Si» a «¿Preparo la corrección del tiempo de vancomicina en el perfil de sepsis?») and acceptance of SEP-VAN-01 and SEP-VAN-02, both of 2026-12-23: Claude Code prepares a corrected version in a draft pull request.",
+  "authority": "Owner request («Si» a «¿Preparo la corrección del tiempo de vancomicina en el perfil de sepsis?») and acceptance of SEP-VAN-01 and SEP-VAN-02, both of 2026-12-23: Claude Code prepares a corrected version in a draft pull request. Acceptance of MDV-01, MDV-02 and MDV-03 («Si», 2026-12-23) covers the meningitis revision. «SÍ a SRM-01 a SRM-05» (2026-12-24) covers meningitis v3.",
   "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the Gemini file it was derived from (base_file/base_sha256).",
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
@@ -51,6 +51,55 @@
       "owner_request_literal": "Preparar la evidencia de necrosis infectada y sepsis",
       "owner_question_literal": "¿Aceptas NSV-01 y NSV-02, SÍ o NO a cada una?",
       "owner_response_literal": "SÍ a NSV-01 y NSV-02"
+    },
+    {
+      "profile_id": "tx-acute-bacterial-meningitis-adult",
+      "tier": "P1-lote2",
+      "dir": "profile-candidates-p1-batch2",
+      "file": "profile_admission_ready_tx_acute_bacterial_meningitis_adult_v2_claude.json",
+      "version": "v2",
+      "sha256": "8ed08e56e296477cb9df9a1d28f8c98e0c77ce36e8d588f3b9d6b7bf90d67733",
+      "bytes": 28383,
+      "base_file": "profile_admission_ready_tx_acute_bacterial_meningitis_adult_v1.json",
+      "base_sha256": "74b3ada437d1b4648a30c28eac37cb6298c5f33019137df32ad15305c08714e5",
+      "recorded_on": "2026-12-23",
+      "decisions_applied": [
+        "MDV-01: máximo de 4 g de vancomicina en 24 h con función renal normal; si los niveles quedan bajos con 4 g, el perfil no propone más dosis y deciden Infecciosas o UCI («Si», 23/12/2026)",
+        "MDV-02: máximo de 3 g en 24 h si no se pueden medir niveles («Si», 23/12/2026)",
+        "MDV-03: la carga cuenta en el total de las primeras 24 h («Si», 23/12/2026)"
+      ],
+      "owner_clinical_acceptance": "MDV-01_MDV-02_AND_MDV-03_ACCEPTED_2026-12-23",
+      "record": "clinical/qa/MENINGITIS_VANCOMYCIN_DAILY_MAX_20261223.md",
+      "owner_request_literal": "«Si» a «¿Preparo la evidencia del máximo diario de vancomicina en meningitis del adulto?»",
+      "owner_question_literal": "¿Aceptas MDV-01, MDV-02 y MDV-03 para la vancomicina en meningitis del adulto?",
+      "owner_response_literal": "Si",
+      "superseded_by_file": "profile_admission_ready_tx_acute_bacterial_meningitis_adult_v3_claude.json"
+    },
+    {
+      "profile_id": "tx-acute-bacterial-meningitis-adult",
+      "tier": "P1-lote2",
+      "dir": "profile-candidates-p1-batch2",
+      "file": "profile_admission_ready_tx_acute_bacterial_meningitis_adult_v3_claude.json",
+      "version": "v3",
+      "sha256": "f0a43ed617e59c6cf1cb569b06da72df5f315ff1dc88fed0bf5991a64df41446",
+      "bytes": 44707,
+      "base_file": "profile_admission_ready_tx_acute_bacterial_meningitis_adult_v1.json",
+      "base_sha256": "74b3ada437d1b4648a30c28eac37cb6298c5f33019137df32ad15305c08714e5",
+      "supersedes_file": "profile_admission_ready_tx_acute_bacterial_meningitis_adult_v2_claude.json",
+      "supersedes_sha256": "8ed08e56e296477cb9df9a1d28f8c98e0c77ce36e8d588f3b9d6b7bf90d67733",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "SRM-01: SARM confirmado, vancomicina IV con la pauta y los máximos ya aprobados, valle de 15–20 mg/L y al menos 14 días («SÍ a SRM-01 a SRM-05», 24/12/2026)",
+        "SRM-02: si se sospecha S. aureus, no retirar la vancomicina hasta conocer la sensibilidad a meticilina («SÍ a SRM-01 a SRM-05», 24/12/2026)",
+        "SRM-03: linezolid 600 mg IV cada 12 h en lugar de vancomicina, decidido con Infecciosas, si está contraindicada, su CMI es > 2 mg/L o fracasa; bloqueado con IMAO («SÍ a SRM-01 a SRM-05», 24/12/2026)",
+        "SRM-04: rifampicina, cotrimoxazol y daptomicina solo si lo decide Infecciosas, sin pauta automática; rifampicina nunca sola («SÍ a SRM-01 a SRM-05», 24/12/2026)",
+        "SRM-05: S. aureus en LCR, repetir hemocultivos, ecocardiograma y consulta a Infecciosas; RM de columna si hay dolor vertebral o déficit; Neurocirugía si hay colección o déficit; prolongar si hay foco («SÍ a SRM-01 a SRM-05», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "SRM-01_TO_SRM-05_ACCEPTED_2026-12-24; MDV-01_MDV-02_AND_MDV-03_ACCEPTED_2026-12-23",
+      "record": "clinical/qa/MENINGITIS_MRSA_20261224.md",
+      "owner_request_literal": "Preparar la evidencia de meningitis por SARM",
+      "owner_question_literal": "¿Aceptas SRM-01 a SRM-05 para la meningitis comunitaria por SARM del adulto (SÍ o NO a cada una)?",
+      "owner_response_literal": "SÍ a SRM-01 a SRM-05"
     }
   ]
 }

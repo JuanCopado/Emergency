@@ -248,10 +248,10 @@
       "priority": "high",
       "primary_source": "ESO/EANS guideline on spontaneous intracerebral haemorrhage plus AHA/ASA spontaneous ICH guideline",
       "primary_source_url": "https://academic.oup.com/esj/article/10/4/1007/8377192",
-      "stored_version": "ESO/EANS 2025; AHA/ASA 2026 (doi:10.1161/STR.0000000000000541; published online 2026-12-17) registered 2026-12-23 in place of AHA/ASA 2022, pending reconciliation",
-      "last_checked": "2026-12-13",
-      "status": "yellow",
-      "note": "Owner decision 2026-12-23 (HIC-REF-01): AHA/ASA 2026 spontaneous intracerebral hemorrhage guideline registered in place of the 2022 one, which it replaces; module placed in pending review (yellow) until reversal, surgery and treatment-limitation content is reconciled. HIC-PA-01, same date: acute BP target changed to SBP 130-140 mm Hg. Prior focused review (2026-11-13) and bibliographic check (2026-12-13) covered the AHA/ASA 2022 scope only; last_checked is kept. BP, reversal, surgery, seizure and thromboprophylaxis boundaries cross-checked; prospective clinical validation remains pending.",
+      "stored_version": "ESO/EANS 2025; AHA/ASA 2026 (doi:10.1161/STR.0000000000000541; published online 2026-12-17) in place of AHA/ASA 2022, reconciled 2026-12-23",
+      "last_checked": "2026-12-23",
+      "status": "green",
+      "note": "Owner decisions 2026-12-23. HIC-REF-01: AHA/ASA 2026 spontaneous intracerebral hemorrhage guideline registered in place of the 2022 one, which it replaces. HIC-PA-01: acute BP target changed to SBP 130-140 mm Hg. HIC-02 and HIC-CIR-01: reversal timing, cerebellar threshold, treatment limitations and supratentorial surgery reconciled with AHA/ASA 2026; module back to green. Differences with ESO/EANS 2025 remain visible. AHA/ASA 2026 read up to page 66 of 104 by a single reader; NCS antiplatelet comparison and prospective clinical validation remain pending.",
       "focused_review": {
         "date": "2026-11-13",
         "outcome": "green",
@@ -259,17 +259,17 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
       },
       "owner_reference_decision": {
         "date": "2026-12-23",
-        "record": "qa/CARDIO_NEURO_REFERENCE_REVIEW_20261223.md",
-        "question": "HIC-PA-01 and HIC-REF-01",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "question": "HIC-02 and HIC-CIR-01",
         "answer": "yes",
-        "response_literal": "si si  si",
-        "scope": "BP target line replaced with the approved wording; no drug dose, preparation or pump rate changed."
+        "response_literal": "sí a todo",
+        "scope": "Reversal timing, cerebellar threshold and drainage warning, 48 h postponement of treatment limitations and supratentorial surgery criteria added with the approved wording; module returned to green. No drug dose, preparation or pump rate changed. Earlier decision, same date: HIC-PA-01 and HIC-REF-01, literal response \"si si  si\", recorded in qa/CARDIO_NEURO_REFERENCE_REVIEW_20261223.md."
       }
     },
     "acute-spinal-cord-compression": {
@@ -277,7 +277,7 @@
       "primary_source": "NICE NG234 spinal metastases/MSCC plus 2024 acute traumatic spinal cord injury hemodynamic guideline",
       "primary_source_url": "https://www.nice.org.uk/guidance/ng234/resources/metastatic-spinal-cord-compression-initial-assessment-and-management-pdf-13134700768",
       "stored_version": "NICE NG234 2023; traumatic SCI hemodynamic guideline 2024",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-23",
       "status": "green",
       "note": "Etiology-specific steroid and source-control gates preserved; traumatic MAP recommendation has very-low-certainty evidence.",
       "focused_review": {
@@ -287,9 +287,17 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "question": "N2-REF-20261223",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "cauda-equina-conus-emergency": {
@@ -297,7 +305,7 @@
       "primary_source": "UK National Suspected Cauda Equina Syndrome Pathway",
       "primary_source_url": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
       "stored_version": "GIRFT March 2026 pathway",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-23",
       "status": "green",
       "note": "Emergency MRI timing, PVR limitation and non-delay referral rules cross-checked; prospective outcome validation remains pending.",
       "focused_review": {
@@ -307,9 +315,17 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "question": "N2-REF-20261223",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "acute-coronary-syndrome": {
@@ -641,8 +657,8 @@
     "airway-rsi": {
       "priority": "high",
       "primary_source": "Difficult Airway Society adult intubation guideline and SCCM rapid sequence intubation guideline",
-      "stored_version": "DAS 2025; SCCM RSI 2023",
-      "last_checked": "2026-12-13",
+      "stored_version": "DAS 2025; SCCM RSI 2023; RSI trial 2026 (doi:10.1056/NEJMoa2511420) as a safety warning",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Drug and weight-basis choices remain physiology- and formulary-dependent; continuous waveform capnography and post-intubation sedation are mandatory safety gates.",
       "primary_source_url": "https://das.uk.com/new-das-2025-intubation-guidelines/",
@@ -653,16 +669,24 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "IOT-01",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "RSI trial warning on ketamine and etomidate added with the approved wording; it selects neither drug. No dose, status or review-window change."
       }
     },
     "status-epilepticus": {
       "priority": "high",
-      "primary_source": "NICE NG217 Jan2025; ACEP2024; AES2016; ESETT2019",
-      "stored_version": "NICE NG217 Jan2025; ACEP2024; AES2016; ESETT2019",
-      "last_checked": "2026-12-13",
+      "primary_source": "NICE NG217 Aug2026; ACEP2024; AES2016; ESETT2019",
+      "stored_version": "NICE NG217 Aug2026; ACEP2024; AES2016; ESETT2019",
+      "last_checked": "2026-12-23",
       "status": "green",
       "note": "Owner confirms all requested local requirements, drugs and escalation. Adopted AES single initial IM10mg>40kg adult contract now fixed-dose, preserving >40kg/adult scope and no automatic repeat. Other drug regimens and blocked refractory/phenytoin contracts unchanged; no product concentrations or on-site EEG inferred.",
       "primary_source_url": "https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
@@ -691,9 +715,17 @@
         "limits": "Dose/preparation only within the verified indication, population and product. Specialist decision support is enabled where no universal numerical prescription exists. No prospective validation or deployment implied."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "question": "N2-REF-20261223",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "pediatric-emergencies": {
@@ -787,8 +819,8 @@
     "anticoagulation-reversal": {
       "priority": "high",
       "primary_source": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
-      "stored_version": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
-      "last_checked": "2026-12-13",
+      "stored_version": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels; AHA/ASA ICH 2026 for PCC by INR in ICH",
+      "last_checked": "2026-12-23",
       "status": "green",
       "note": "Owner accepts updated generic4F-PCC algorithm and activation by any physician with on-call Pharmacy. Supplied secondary DOAC review reconciled with primary/regulatory evidence; no universal GI TXA recommendation adopted. Product-specific verification remains at dispensing; no commercial PCC name required for evidence GREEN and no automated PCC contract unlocked.",
       "primary_source_url": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
@@ -836,9 +868,9 @@
         "limits": "Dose/preparation only within the verified indication, population and product. Specialist decision support is enabled where no universal numerical prescription exists. No prospective validation or deployment implied."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
       },
       "owner_scope_decision": {
         "date": "2026-12-14",
@@ -846,6 +878,14 @@
         "question": "P5",
         "answer": "yes",
         "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "question": "REV-01",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "PCC-by-INR citation for ICH updated from AHA/ASA 2022 to 2026 with identical figures; idarucizumab sorbitol/hereditary fructose intolerance warning added; two missing spaces fixed. No dose, status or review-window change."
       }
     },
     "empiric-antibiotics": {
@@ -1093,7 +1133,7 @@
       "priority": "high",
       "primary_source": "Resuscitation Council UK 2025 guidance and BTS Pleural Disease/Procedures guidance 2023",
       "stored_version": "ERC/RCUK resuscitation 2025; BTS 2023; NICE NG39 corroboration",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Immediate decompression is physiology-led when tension is strongly suspected; technique and anatomical site remain context- and protocol-sensitive.",
       "primary_source_url": "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf",
@@ -1104,9 +1144,9 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
       },
       "owner_scope_decision": {
         "date": "2026-12-14",
@@ -1114,6 +1154,14 @@
         "question": "P8",
         "answer": "yes",
         "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "N3-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "traumatic-intracranial-mass-effect": {
@@ -1574,8 +1622,8 @@
     "acute-respiratory-failure": {
       "priority": "high",
       "primary_source": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
-      "stored_version": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
-      "last_checked": "2026-12-13",
+      "stored_version": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017; ARDS: ATS 2024 (doi:10.1164/rccm.202311-2011ST, abstract only) and ESICM 2023 (doi:10.1007/s00134-023-07050-7) next to the historical ATS/ESICM/SCCM 2017",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Update support-selection strength/comparators and conditional mild-hypercapnia exception; preserve failure/escalation gates. Owner explicitly accepts corresponding circuit and requests GREEN. No staffing, on-site resources, transfer guarantee or nominal specialist sign-off inferred.",
       "primary_source_url": "https://doi.org/10.1093/ajrccm/aamag302",
@@ -1587,9 +1635,17 @@
         "limitations": "Official ATS article recommendations indexed in publisher search; direct full fetch failed CDN redirect. ERS primary summary retrieved; no claim entire ATS article read."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "SDRA-01",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "The 2017 lines on recruitment maneuvers and ECMO are marked as superseded; ATS 2024 and ESICM 2023 added with their differences visible. No dose, status or review-window change."
       }
     },
     "acute-severe-asthma": {
@@ -1597,7 +1653,7 @@
       "primary_source": "GINA2026 Strategy, acute-care Box9-6 p186 and treatmentpp185-188",
       "primary_source_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf",
       "stored_version": "GINA2026 Strategy, acute-care Box9-6 p186 and treatmentpp185-188",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "GINA2026 acute-care Box9-6 visually verified. Target92-95 and severity-specific inhaled salbutamol/ipratropium branches adopted. No routine numerical continuous-nebulization default. Adult/adolescent scope; no under6y extrapolation.",
       "focused_review": {
@@ -1607,19 +1663,27 @@
         "limitations": "Bibliographic/content reconciliation, not local clinical release, new human signature or prospective validation. See source-access details and differences in linked report."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "N3-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "copd-exacerbation": {
       "priority": "high",
-      "primary_source": "GOLD2026 v1.3, official current download and chapter4",
-      "primary_source_url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
-      "stored_version": "GOLD2026 v1.3, official current download and chapter4",
-      "last_checked": "2026-12-13",
+      "primary_source": "GOLD 2027 v1.1 (20 Nov 2026), chapter 4",
+      "primary_source_url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf",
+      "stored_version": "GOLD 2027 v1.1 (20 Nov 2026), chapter 4",
+      "last_checked": "2026-12-24",
       "status": "green",
-      "note": "Official GOLD listing and linked2026 v1.3 report confirmed at review; no official2027 report retrieved/adopted. Bronchodilator frequency and outpatient versus inpatient antibiotic duration reconciled. New version requires renewed review when published.",
+      "note": "Owner decisions 2026-12-24. EPOC-01: GOLD 2027 v1.1 replaces GOLD 2026 v1.3; bronchodilator, corticosteroid and antibiotic regimens unchanged. GOLD 2027 is not uniform on antibiotic duration: its text gives 5-7 days and at most 5 days for outpatients, while Figure 4.7 and the key points give 5 days. EPOC-02: cardiovascular risk after an exacerbation added; GOLD describes the evidence for routine troponin and natriuretic peptide testing as still weak. Figures 4.8 to 4.10 were not read. New version requires renewed review when published.",
       "focused_review": {
         "date": "2026-11-13",
         "outcome": "green",
@@ -1627,9 +1691,17 @@
         "limitations": "Bibliographic/content reconciliation, not local clinical release, new human signature or prospective validation. See source-access details and differences in linked report."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "EPOC-01 and EPOC-02",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "GOLD 2026 citations updated to GOLD 2027 v1.1 with the same regimens; cardiovascular risk after an exacerbation added with the approved wording. No dose, status or review-window change."
       }
     },
     "life-threatening-hemoptysis": {
@@ -1637,7 +1709,7 @@
       "primary_source": "SCII consensus2023; CIRSE BAE standards2022 (current official listing checked2026-11-13)",
       "primary_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10289864/",
       "stored_version": "SCII consensus2023; CIRSE BAE standards2022 (current official listing checked2026-11-13)",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Airway-first if unstable, CTA after stabilization and source-specific intervention concordant; clarify non-bleeding lung protection and pulmonary arterial embolization option. Owner explicitly accepts corresponding circuit and requests GREEN. No staffing, on-site resources, transfer guarantee or nominal specialist sign-off inferred.",
       "focused_review": {
@@ -1648,16 +1720,24 @@
         "limitations": "Primary SCII full-text sections and CIRSE standards/catalog retrieved."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "N3-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "oxygen-therapy-emergency": {
       "priority": "high",
       "primary_source": "British Thoracic Society emergency oxygen guidance; Resuscitation Council UK ABCDE and adult emergency handbook; device-specific NHS oxygen policies",
       "stored_version": "BTS approved oxygen guideline 2017, current official listing reviewed 2026-11-13",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Target saturation is primary. Low-flow FiO2 is approximate; Venturi settings must follow the exact device label because colours and source-flow requirements can vary by manufacturer.",
       "primary_source_url": "https://www.brit-thoracic.org.uk/clinical-resources/clinical-information-by-subject/oxygen/",
@@ -1668,16 +1748,24 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "N3-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "high-flow-nasal-oxygen": {
       "priority": "high",
       "primary_source": "ERS clinical practice guideline for HFNC in acute respiratory failure; Roca multicenter ROX validation study",
       "stored_version": "ATS 2026; ERS 2022; ROX validation 2019",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "ROX cutoffs derive from adults with pneumonia and must be used as serial risk signals, not universal intubation thresholds. Clinical deterioration overrides ROX.",
       "primary_source_url": "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
@@ -1688,16 +1776,24 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "N3-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "noninvasive-ventilation": {
       "priority": "high",
       "primary_source": "ATS noninvasive respiratory support guideline; ERS/ATS NIV guideline; BTS/ICS acute hypercapnic respiratory failure guideline; NHS GGC NIV protocol in COPD",
       "stored_version": "ATS2026; ERS/ATS2017; BTS/ICS2016 and BTS quality standards2018; owner-accepted framework",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Owner explicitly accepts indications/settings/interfaces/monitoring/failure framework and requests GREEN. ATS2026 comparators reconciled; patient/device-specific setup still requires verification. No ventilator model or staffing audit inferred.",
       "primary_source_url": "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
@@ -1736,9 +1832,17 @@
         "limitations": "Reference/source reconciliation and owner acceptance; product-specific bedside checks, existing19 blocked medication contracts and CLINICALLY_PENDING global remain distinct."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "N3-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "acute-abdomen": {
@@ -1979,8 +2083,8 @@
       "priority": "high",
       "primary_source": "WHO guidelines on meningitis diagnosis, treatment and care plus encephalitis guidance",
       "primary_source_url": "https://www.who.int/publications/i/item/9789240108042",
-      "stored_version": "WHO meningitis 2025; EAN/ESCMID infectious encephalitis 2026",
-      "last_checked": "2026-12-13",
+      "stored_version": "WHO meningitis 2025; EAN/ESCMID infectious encephalitis 2026 (doi:10.1111/ene.70647)",
+      "last_checked": "2026-12-23",
       "status": "green",
       "note": "Empiric treatment must not be delayed by lumbar puncture or imaging when delay is unsafe.",
       "focused_review": {
@@ -1990,9 +2094,9 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
       },
       "owner_scope_decision": {
         "date": "2026-12-14",
@@ -2000,6 +2104,14 @@
         "question": "P10",
         "answer": "yes",
         "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "question": "N2-REF-20261223",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "ct-mri-screenshot": {
@@ -2610,10 +2722,10 @@
       "priority": "high",
       "primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
       "primary_source_url": "https://doi.org/10.1161/STR.0000000000000436",
-      "stored_version": "AHA/ASA SAH 2023; ACEP 2019; NICE NG228 (2022) corroboration; ESO/EANS/ESMINT aneurysmal SAH guideline 2026 (Eur Stroke J 2026;11(5):aakag043; doi:10.1093/esj/aakag043; published 2026-05-06) registered 2026-12-17, pending reconciliation",
-      "last_checked": "2026-12-13",
-      "status": "yellow",
-      "note": "Owner decision 2026-12-17 (U-01): ESO/EANS/ESMINT 2026 aneurysmal SAH guideline (Vergouwen, Ramos-Pachon, Terecoasa... Etminan et al., Eur Stroke J 2026;11(5):aakag043, published 2026-05-06, doi:10.1093/esj/aakag043) registered as source; module placed in pending review (yellow) until full reconciliation is completed. Prior focused review (2026-11-13) and bibliographic check (2026-12-13) covered the pre-ESO stored scope only.",
+      "stored_version": "AHA/ASA SAH 2023; ACEP 2019; NICE NG228 (2022) corroboration; ESO/EANS/ESMINT aneurysmal SAH guideline 2026 (Eur Stroke J 2026;11(5):aakag043; doi:10.1093/esj/aakag043; published 2026-05-06) reconciled 2026-12-23; NCS 2026 seizure prophylaxis in aSAH (doi:10.1007/s12028-026-02614-z) as a different position",
+      "last_checked": "2026-12-23",
+      "status": "green",
+      "note": "Owner decision 2026-12-17 (U-01): ESO/EANS/ESMINT 2026 aneurysmal SAH guideline (Eur Stroke J 2026;11(5):aakag043, published 2026-05-06, doi:10.1093/esj/aakag043) registered as source and module placed in yellow until reconciliation. Owner decisions 2026-12-23 (HSA-01 and HSA-02): reconciliation with AHA/ASA 2023 completed and applied; module back to green. Differences on transcranial Doppler, continuous EEG and seizure prophylaxis remain visible without choosing between guidelines, except that the AHA/ASA 2023 warning against phenytoin is kept. The caution against lumbar drainage or puncture with obstructive hydrocephalus or a space-occupying hematoma is a labelled safety inference, not a quotation. Single-reader review; prospective clinical validation remains pending.",
       "focused_review": {
         "date": "2026-11-13",
         "outcome": "green",
@@ -2621,9 +2733,17 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-23",
+        "record": "qa/NEURO_REFERENCE_REVIEW_20261223.md",
+        "question": "HSA-01 and HSA-02",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Hydrocephalus, space-occupying hematoma, aneurysm treatment, delayed cerebral ischemia and the NCS 2026 seizure-prophylaxis position added with the approved wording; module returned to green. No drug dose changed."
       }
     },
     "hematology-oncology": {

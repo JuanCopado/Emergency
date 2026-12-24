@@ -108,25 +108,6 @@
       ]
     },
     {
-      "source_id": "src-058e3b3b",
-      "title": "Difficult Airway Society adult intubation guideline and SCCM rapid sequence intubation guideline",
-      "organization": "SCCM",
-      "source_type": "guideline",
-      "url": "https://das.uk.com/new-das-2025-intubation-guidelines/",
-      "persistent_id": null,
-      "version": "DAS 2025; SCCM RSI 2023",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "airway-rsi"
-      ]
-    },
-    {
       "source_id": "src-07d93e62",
       "title": "NICE NG9 bronchiolitis; Australasian Bronchiolitis Guideline/PREDICT; DGS Norma016/2012 bronchiolitis",
       "organization": "NICE",
@@ -181,25 +162,6 @@
       "compound_identity": true,
       "modules": [
         "environmental-emergencies"
-      ]
-    },
-    {
-      "source_id": "src-0ec37d2a",
-      "title": "UK National Suspected Cauda Equina Syndrome Pathway",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
-      "persistent_id": null,
-      "version": "GIRFT March 2026 pathway",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "cauda-equina-conus-emergency"
       ]
     },
     {
@@ -374,6 +336,25 @@
       ]
     },
     {
+      "source_id": "src-18cbc8f1",
+      "title": "GOLD 2027 v1.1 (20 Nov 2026), chapter 4",
+      "organization": null,
+      "source_type": "other",
+      "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf",
+      "persistent_id": null,
+      "version": "GOLD 2027 v1.1 (20 Nov 2026), chapter 4",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "copd-exacerbation"
+      ]
+    },
+    {
       "source_id": "src-1d2a4dba",
       "title": "NICE Self-harm: assessment, management and preventing recurrence",
       "organization": "NICE",
@@ -409,6 +390,25 @@
       "compound_identity": true,
       "modules": [
         "geriatric-emergencies"
+      ]
+    },
+    {
+      "source_id": "src-24dbe234",
+      "title": "WHO guidelines on meningitis diagnosis, treatment and care plus encephalitis guidance",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://www.who.int/publications/i/item/9789240108042",
+      "persistent_id": null,
+      "version": "WHO meningitis 2025; EAN/ESCMID infectious encephalitis 2026 (doi:10.1111/ene.70647)",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "cns-infection"
       ]
     },
     {
@@ -450,25 +450,6 @@
       ]
     },
     {
-      "source_id": "src-28a40815",
-      "title": "SCII consensus2023; CIRSE BAE standards2022 (current official listing checked2026-11-13)",
-      "organization": null,
-      "source_type": "consensus",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10289864/",
-      "persistent_id": null,
-      "version": "SCII consensus2023; CIRSE BAE standards2022 (current official listing checked2026-11-13)",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "life-threatening-hemoptysis"
-      ]
-    },
-    {
       "source_id": "src-29cfea84",
       "title": "RCH/PIC Major paediatric trauma primary/secondary/tertiary survey + cervical spine assessment, current 2026",
       "organization": null,
@@ -488,41 +469,22 @@
       ]
     },
     {
-      "source_id": "src-2a8985a0",
-      "title": "British Thoracic Society emergency oxygen guidance; Resuscitation Council UK ABCDE and adult emergency handbook; device-specific NHS oxygen policies",
-      "organization": "Resuscitation Council UK",
+      "source_id": "src-2bcce0aa",
+      "title": "ATS noninvasive respiratory support guideline; ERS/ATS NIV guideline; BTS/ICS acute hypercapnic respiratory failure guideline; NHS GGC NIV protocol in COPD",
+      "organization": "ERS",
       "source_type": "guideline",
-      "url": "https://www.brit-thoracic.org.uk/clinical-resources/clinical-information-by-subject/oxygen/",
+      "url": "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
       "persistent_id": null,
-      "version": "BTS approved oxygen guideline 2017, current official listing reviewed 2026-11-13",
+      "version": "ATS2026; ERS/ATS2017; BTS/ICS2016 and BTS quality standards2018; owner-accepted framework",
       "publication_date": null,
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-24",
       "language": null,
       "jurisdiction": null,
       "license_status": "unknown",
       "provenance": "legacy_evidence_registry",
       "compound_identity": true,
       "modules": [
-        "oxygen-therapy-emergency"
-      ]
-    },
-    {
-      "source_id": "src-2ca567f8",
-      "title": "WHO guidelines on meningitis diagnosis, treatment and care plus encephalitis guidance",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://www.who.int/publications/i/item/9789240108042",
-      "persistent_id": null,
-      "version": "WHO meningitis 2025; EAN/ESCMID infectious encephalitis 2026",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "cns-infection"
+        "noninvasive-ventilation"
       ]
     },
     {
@@ -659,22 +621,22 @@
       ]
     },
     {
-      "source_id": "src-36200555",
-      "title": "NICE NG217 Jan2025; ACEP2024; AES2016; ESETT2019",
-      "organization": "NICE",
-      "source_type": "other",
-      "url": "https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
+      "source_id": "src-362425b9",
+      "title": "Difficult Airway Society adult intubation guideline and SCCM rapid sequence intubation guideline",
+      "organization": "SCCM",
+      "source_type": "guideline",
+      "url": "https://das.uk.com/new-das-2025-intubation-guidelines/",
       "persistent_id": null,
-      "version": "NICE NG217 Jan2025; ACEP2024; AES2016; ESETT2019",
+      "version": "DAS 2025; SCCM RSI 2023; RSI trial 2026 (doi:10.1056/NEJMoa2511420) as a safety warning",
       "publication_date": null,
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-24",
       "language": null,
       "jurisdiction": null,
       "license_status": "unknown",
       "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
+      "compound_identity": false,
       "modules": [
-        "status-epilepticus"
+        "airway-rsi"
       ]
     },
     {
@@ -751,6 +713,25 @@
       "compound_identity": true,
       "modules": [
         "pediatric-arrhythmias"
+      ]
+    },
+    {
+      "source_id": "src-39a16fe1",
+      "title": "ESO/EANS guideline on spontaneous intracerebral haemorrhage plus AHA/ASA spontaneous ICH guideline",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://academic.oup.com/esj/article/10/4/1007/8377192",
+      "persistent_id": null,
+      "version": "ESO/EANS 2025; AHA/ASA 2026 (doi:10.1161/STR.0000000000000541; published online 2026-12-17) in place of AHA/ASA 2022, reconciled 2026-12-23",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "spontaneous-intracerebral-hemorrhage"
       ]
     },
     {
@@ -846,6 +827,25 @@
       "compound_identity": false,
       "modules": [
         "pediatric-acute-asthma"
+      ]
+    },
+    {
+      "source_id": "src-4474f696",
+      "title": "NICE NG217 Aug2026; ACEP2024; AES2016; ESETT2019",
+      "organization": "NICE",
+      "source_type": "other",
+      "url": "https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
+      "persistent_id": null,
+      "version": "NICE NG217 Aug2026; ACEP2024; AES2016; ESETT2019",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "status-epilepticus"
       ]
     },
     {
@@ -1039,6 +1039,25 @@
       ]
     },
     {
+      "source_id": "src-5f45acab",
+      "title": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1161/STR.0000000000000436",
+      "persistent_id": "doi:10.1161/STR.0000000000000436",
+      "version": "AHA/ASA SAH 2023; ACEP 2019; NICE NG228 (2022) corroboration; ESO/EANS/ESMINT aneurysmal SAH guideline 2026 (Eur Stroke J 2026;11(5):aakag043; doi:10.1093/esj/aakag043; published 2026-05-06) reconciled 2026-12-23; NCS 2026 seizure prophylaxis in aSAH (doi:10.1007/s12028-026-02614-z) as a different position",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "headache-sah"
+      ]
+    },
+    {
       "source_id": "src-5f663270",
       "title": "HRS lead management/extraction2026; AHA CIED2024; RCUK special circumstances2025",
       "organization": "Resuscitation Council UK",
@@ -1058,6 +1077,25 @@
       ]
     },
     {
+      "source_id": "src-62b4ce6a",
+      "title": "British Thoracic Society emergency oxygen guidance; Resuscitation Council UK ABCDE and adult emergency handbook; device-specific NHS oxygen policies",
+      "organization": "Resuscitation Council UK",
+      "source_type": "guideline",
+      "url": "https://www.brit-thoracic.org.uk/clinical-resources/clinical-information-by-subject/oxygen/",
+      "persistent_id": null,
+      "version": "BTS approved oxygen guideline 2017, current official listing reviewed 2026-11-13",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "oxygen-therapy-emergency"
+      ]
+    },
+    {
       "source_id": "src-62dbc933",
       "title": "KDIGO published AKI2012 + official2026 draft/publication status",
       "organization": "KDIGO",
@@ -1074,25 +1112,6 @@
       "compound_identity": true,
       "modules": [
         "aki-nephrology"
-      ]
-    },
-    {
-      "source_id": "src-66404e9a",
-      "title": "ERS clinical practice guideline for HFNC in acute respiratory failure; Roca multicenter ROX validation study",
-      "organization": "ERS",
-      "source_type": "guideline",
-      "url": "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
-      "persistent_id": null,
-      "version": "ATS 2026; ERS 2022; ROX validation 2019",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "high-flow-nasal-oxygen"
       ]
     },
     {
@@ -1287,25 +1306,6 @@
       ]
     },
     {
-      "source_id": "src-81b9956a",
-      "title": "Resuscitation Council UK 2025 guidance and BTS Pleural Disease/Procedures guidance 2023",
-      "organization": "Resuscitation Council UK",
-      "source_type": "guideline",
-      "url": "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf",
-      "persistent_id": null,
-      "version": "ERC/RCUK resuscitation 2025; BTS 2023; NICE NG39 corroboration",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "tension-pneumothorax"
-      ]
-    },
-    {
       "source_id": "src-8378b5f4",
       "title": "ERC/RCUK Paediatric Life Support 2025 + AHA/AAP PALS 2025 + SSC Pediatric Sepsis 2026 + NICE NG29/CG84 + HSE pediatric status 2025 + SCCM PANDEM 2022 + official product information",
       "organization": "ERC",
@@ -1363,25 +1363,6 @@
       ]
     },
     {
-      "source_id": "src-89ec4401",
-      "title": "GINA2026 Strategy, acute-care Box9-6 p186 and treatmentpp185-188",
-      "organization": null,
-      "source_type": "other",
-      "url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf",
-      "persistent_id": null,
-      "version": "GINA2026 Strategy, acute-care Box9-6 p186 and treatmentpp185-188",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "acute-severe-asthma"
-      ]
-    },
-    {
       "source_id": "src-8ac52675",
       "title": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2016 comparison",
       "organization": null,
@@ -1398,25 +1379,6 @@
       "compound_identity": true,
       "modules": [
         "thyroid-storm"
-      ]
-    },
-    {
-      "source_id": "src-8d809de4",
-      "title": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
-      "organization": "ERS",
-      "source_type": "guideline",
-      "url": "https://doi.org/10.1093/ajrccm/aamag302",
-      "persistent_id": "doi:10.1093/ajrccm/aamag302",
-      "version": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "acute-respiratory-failure"
       ]
     },
     {
@@ -1477,6 +1439,25 @@
       ]
     },
     {
+      "source_id": "src-99b06ff8",
+      "title": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
+      "organization": "EMA",
+      "source_type": "regulatory_product_info",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
+      "persistent_id": null,
+      "version": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels; AHA/ASA ICH 2026 for PCC by INR in ICH",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "anticoagulation-reversal"
+      ]
+    },
+    {
       "source_id": "src-9a6cb68a",
       "title": "Surviving Sepsis Campaign adult sepsis/shock guideline; CDC core infection prevention and control practices; DGS Sistema Nacional de Vigilancia Epidemiologica; IDSA asymptomatic bacteriuria guideline",
       "organization": "Surviving Sepsis Campaign",
@@ -1493,6 +1474,25 @@
       "compound_identity": true,
       "modules": [
         "emergency-infectious-diseases"
+      ]
+    },
+    {
+      "source_id": "src-9a78c81c",
+      "title": "ERS clinical practice guideline for HFNC in acute respiratory failure; Roca multicenter ROX validation study",
+      "organization": "ERS",
+      "source_type": "guideline",
+      "url": "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
+      "persistent_id": null,
+      "version": "ATS 2026; ERS 2022; ROX validation 2019",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "high-flow-nasal-oxygen"
       ]
     },
     {
@@ -1534,25 +1534,6 @@
       ]
     },
     {
-      "source_id": "src-9ee047e2",
-      "title": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
-      "organization": "AHA/ASA",
-      "source_type": "guideline",
-      "url": "https://doi.org/10.1161/STR.0000000000000436",
-      "persistent_id": "doi:10.1161/STR.0000000000000436",
-      "version": "AHA/ASA SAH 2023; ACEP 2019; NICE NG228 (2022) corroboration; ESO/EANS/ESMINT aneurysmal SAH guideline 2026 (Eur Stroke J 2026;11(5):aakag043; doi:10.1093/esj/aakag043; published 2026-05-06) registered 2026-12-17, pending reconciliation",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "headache-sah"
-      ]
-    },
-    {
       "source_id": "src-a191e195",
       "title": "RCH/PIC Adrenal crisis and acute adrenal insufficiency current + Starship Stress Steroid Management 2024",
       "organization": null,
@@ -1569,25 +1550,6 @@
       "compound_identity": true,
       "modules": [
         "pediatric-adrenal-crisis"
-      ]
-    },
-    {
-      "source_id": "src-a27e9c3a",
-      "title": "ESO/EANS guideline on spontaneous intracerebral haemorrhage plus AHA/ASA spontaneous ICH guideline",
-      "organization": "AHA/ASA",
-      "source_type": "guideline",
-      "url": "https://academic.oup.com/esj/article/10/4/1007/8377192",
-      "persistent_id": null,
-      "version": "ESO/EANS 2025; AHA/ASA 2026 (doi:10.1161/STR.0000000000000541; published online 2026-12-17) registered 2026-12-23 in place of AHA/ASA 2022, pending reconciliation",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "spontaneous-intracerebral-hemorrhage"
       ]
     },
     {
@@ -2032,6 +1994,25 @@
       ]
     },
     {
+      "source_id": "src-af994a2f",
+      "title": "SCII consensus2023; CIRSE BAE standards2022 (current official listing checked2026-11-13)",
+      "organization": null,
+      "source_type": "consensus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10289864/",
+      "persistent_id": null,
+      "version": "SCII consensus2023; CIRSE BAE standards2022 (current official listing checked2026-11-13)",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "life-threatening-hemoptysis"
+      ]
+    },
+    {
       "source_id": "src-aha-acc-chest-pain-2021",
       "title": "2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain",
       "organization": "AHA/ACC",
@@ -2205,6 +2186,25 @@
       ]
     },
     {
+      "source_id": "src-b3e165ad",
+      "title": "UK National Suspected Cauda Equina Syndrome Pathway",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
+      "persistent_id": null,
+      "version": "GIRFT March 2026 pathway",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "cauda-equina-conus-emergency"
+      ]
+    },
+    {
       "source_id": "src-b46867a9",
       "title": "NICE CG151 neutropenic sepsis recommendations; BSH updated tumour lysis syndrome guideline; EMA Fasturtec Portuguese product information; ATS Scholar management of leukostasis in AML",
       "organization": "NICE",
@@ -2262,6 +2262,25 @@
       ]
     },
     {
+      "source_id": "src-b5f20eec",
+      "title": "Resuscitation Council UK 2025 guidance and BTS Pleural Disease/Procedures guidance 2023",
+      "organization": "Resuscitation Council UK",
+      "source_type": "guideline",
+      "url": "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf",
+      "persistent_id": null,
+      "version": "ERC/RCUK resuscitation 2025; BTS 2023; NICE NG39 corroboration",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "tension-pneumothorax"
+      ]
+    },
+    {
       "source_id": "src-b7894b78",
       "title": "2024 ESC hypertension guideline plus syndrome-specific ACC/AHA, AHA/ASA and ACOG guidance and current product labels",
       "organization": "AHA/ASA",
@@ -2278,25 +2297,6 @@
       "compound_identity": true,
       "modules": [
         "iv-antihypertensive-selection"
-      ]
-    },
-    {
-      "source_id": "src-bb7b2448",
-      "title": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
-      "organization": "EMA",
-      "source_type": "regulatory_product_info",
-      "url": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
-      "persistent_id": null,
-      "version": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "anticoagulation-reversal"
       ]
     },
     {
@@ -2373,25 +2373,6 @@
       "compound_identity": false,
       "modules": [
         "major-burns"
-      ]
-    },
-    {
-      "source_id": "src-c12d4272",
-      "title": "GOLD2026 v1.3, official current download and chapter4",
-      "organization": null,
-      "source_type": "other",
-      "url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
-      "persistent_id": null,
-      "version": "GOLD2026 v1.3, official current download and chapter4",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "copd-exacerbation"
       ]
     },
     {
@@ -2546,25 +2527,6 @@
       "modules": [
         "pediatric-head-injury",
         "traumatic-intracranial-mass-effect"
-      ]
-    },
-    {
-      "source_id": "src-cd206196",
-      "title": "NICE NG234 spinal metastases/MSCC plus 2024 acute traumatic spinal cord injury hemodynamic guideline",
-      "organization": "NICE",
-      "source_type": "guideline",
-      "url": "https://www.nice.org.uk/guidance/ng234/resources/metastatic-spinal-cord-compression-initial-assessment-and-management-pdf-13134700768",
-      "persistent_id": null,
-      "version": "NICE NG234 2023; traumatic SCI hemodynamic guideline 2024",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "acute-spinal-cord-compression"
       ]
     },
     {
@@ -2834,6 +2796,25 @@
       ]
     },
     {
+      "source_id": "src-d6a579f9",
+      "title": "NICE NG234 spinal metastases/MSCC plus 2024 acute traumatic spinal cord injury hemodynamic guideline",
+      "organization": "NICE",
+      "source_type": "guideline",
+      "url": "https://www.nice.org.uk/guidance/ng234/resources/metastatic-spinal-cord-compression-initial-assessment-and-management-pdf-13134700768",
+      "persistent_id": null,
+      "version": "NICE NG234 2023; traumatic SCI hemodynamic guideline 2024",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "acute-spinal-cord-compression"
+      ]
+    },
+    {
       "source_id": "src-d7e6e6f7",
       "title": "AHA/ACC chest pain evaluation guideline; ACC ED acute chest pain expert consensus decision pathway; ESC myocarditis/pericarditis guideline",
       "organization": "ESC",
@@ -3081,6 +3062,25 @@
       ]
     },
     {
+      "source_id": "src-e57cf762",
+      "title": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
+      "organization": "ERS",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1093/ajrccm/aamag302",
+      "persistent_id": "doi:10.1093/ajrccm/aamag302",
+      "version": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017; ARDS: ATS 2024 (doi:10.1164/rccm.202311-2011ST, abstract only) and ESICM 2023 (doi:10.1007/s00134-023-07050-7) next to the historical ATS/ESICM/SCCM 2017",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "acute-respiratory-failure"
+      ]
+    },
+    {
       "source_id": "src-e81f873e",
       "title": "NICE NG29 IV fluid therapy + NICE CG84 gastroenteritis + SSC Pediatric Sepsis 2026 + ISPAD DKA 2026 (DKA paragraph only, see pediatric-dka D5b) + RCH Dehydration/Hypernatraemia 2026",
       "organization": "NICE",
@@ -3097,6 +3097,25 @@
       "compound_identity": true,
       "modules": [
         "pediatric-iv-fluid-therapy"
+      ]
+    },
+    {
+      "source_id": "src-e90c3c73",
+      "title": "GINA2026 Strategy, acute-care Box9-6 p186 and treatmentpp185-188",
+      "organization": null,
+      "source_type": "other",
+      "url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf",
+      "persistent_id": null,
+      "version": "GINA2026 Strategy, acute-care Box9-6 p186 and treatmentpp185-188",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "acute-severe-asthma"
       ]
     },
     {
@@ -3503,25 +3522,6 @@
       "compound_identity": true,
       "modules": [
         "ophthalmology-emergencies"
-      ]
-    },
-    {
-      "source_id": "src-f3a004e0",
-      "title": "ATS noninvasive respiratory support guideline; ERS/ATS NIV guideline; BTS/ICS acute hypercapnic respiratory failure guideline; NHS GGC NIV protocol in COPD",
-      "organization": "ERS",
-      "source_type": "guideline",
-      "url": "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
-      "persistent_id": null,
-      "version": "ATS2026; ERS/ATS2017; BTS/ICS2016 and BTS quality standards2018; owner-accepted framework",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "noninvasive-ventilation"
       ]
     },
     {
@@ -5045,7 +5045,7 @@
     ],
     "spontaneous-intracerebral-hemorrhage": [
       {
-        "source_id": "src-a27e9c3a",
+        "source_id": "src-39a16fe1",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5062,7 +5062,7 @@
     ],
     "acute-spinal-cord-compression": [
       {
-        "source_id": "src-cd206196",
+        "source_id": "src-d6a579f9",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5079,7 +5079,7 @@
     ],
     "cauda-equina-conus-emergency": [
       {
-        "source_id": "src-0ec37d2a",
+        "source_id": "src-b3e165ad",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5221,7 +5221,7 @@
     ],
     "airway-rsi": [
       {
-        "source_id": "src-058e3b3b",
+        "source_id": "src-362425b9",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5238,7 +5238,7 @@
     ],
     "status-epilepticus": [
       {
-        "source_id": "src-36200555",
+        "source_id": "src-4474f696",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5316,7 +5316,7 @@
     ],
     "anticoagulation-reversal": [
       {
-        "source_id": "src-bb7b2448",
+        "source_id": "src-99b06ff8",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5423,7 +5423,7 @@
     ],
     "tension-pneumothorax": [
       {
-        "source_id": "src-81b9956a",
+        "source_id": "src-b5f20eec",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5568,7 +5568,7 @@
     ],
     "acute-respiratory-failure": [
       {
-        "source_id": "src-8d809de4",
+        "source_id": "src-e57cf762",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5585,28 +5585,28 @@
     ],
     "acute-severe-asthma": [
       {
-        "source_id": "src-89ec4401",
+        "source_id": "src-e90c3c73",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "copd-exacerbation": [
       {
-        "source_id": "src-c12d4272",
+        "source_id": "src-18cbc8f1",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "life-threatening-hemoptysis": [
       {
-        "source_id": "src-28a40815",
+        "source_id": "src-af994a2f",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "oxygen-therapy-emergency": [
       {
-        "source_id": "src-2a8985a0",
+        "source_id": "src-62b4ce6a",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5623,7 +5623,7 @@
     ],
     "high-flow-nasal-oxygen": [
       {
-        "source_id": "src-66404e9a",
+        "source_id": "src-9a78c81c",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5640,7 +5640,7 @@
     ],
     "noninvasive-ventilation": [
       {
-        "source_id": "src-f3a004e0",
+        "source_id": "src-2bcce0aa",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5719,7 +5719,7 @@
     ],
     "cns-infection": [
       {
-        "source_id": "src-2ca567f8",
+        "source_id": "src-24dbe234",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5869,7 +5869,7 @@
     ],
     "headache-sah": [
       {
-        "source_id": "src-9ee047e2",
+        "source_id": "src-5f45acab",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }

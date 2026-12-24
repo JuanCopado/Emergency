@@ -95,6 +95,11 @@ describe('Calculator', () => {
     expect(within(card).getByText('3.5 mL')).toBeInTheDocument();
   });
 
+  it('milrinone: the drug page also warns against drawing the infusion volume from the vial', async () => {
+    await renderAt('/drugs/milrinone', [{ path: '/drugs/:id', element: <DrugDetail /> }]);
+    expect(await screen.findByTestId('loading-volume-note')).toHaveTextContent(/Do not draw 17\.5 mL from the 1 mg\/mL vial/);
+  });
+
   it('levosimendan: a drug without a loading presentation keeps the volume of the infusion on screen', async () => {
     await renderAt('/calculator?drug=levosimendan&weight=70&dose=0.1', [{ path: '/calculator', element: <Calculator /> }]);
     const card = (await screen.findByRole('heading', { name: /Loading \/ bolus dose/ })).closest('section') as HTMLElement;

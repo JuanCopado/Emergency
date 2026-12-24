@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 69,
+  "reachable_by_fast": 71,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -1247,14 +1247,18 @@
     "scales": [
      "cam",
      "cam-icu",
+     "heart",
      "rass"
     ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [
-    "dexmedetomidine"
+    "dexmedetomidine",
+    "dopamine"
    ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
@@ -3196,12 +3200,26 @@
     "tx-severe-agitation-serotonin-syndrome-and-nms-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "child-pugh",
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "dexmedetomidine",
+    "dopamine",
+    "epinephrine",
+    "ketamine",
+    "midazolam",
+    "norepinephrine",
+    "phenylephrine",
+    "vasopressin"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -3518,7 +3536,9 @@
    },
    "reachable_by_fast": [],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "ketamine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },

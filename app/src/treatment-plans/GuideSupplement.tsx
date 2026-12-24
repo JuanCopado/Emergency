@@ -1,6 +1,6 @@
 import {isCardiovascularGuide} from './cardiovascularGuides';
 import {CardiovascularSupplement} from './CardiovascularSupplement';
-import {sncBProducts} from './sncB';
+import {cnsMrsaSources,sncBProducts} from './sncB';
 import {cnsComparison,oralContinuation,additionalCoverage,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {RegimenDetails} from './RegimenDetails';
 import {kclProducts} from './kclReview';
@@ -134,6 +134,7 @@ function GuideSupplement({id,profile}: {id:GuideKey;profile:{country:string;drug
       <strong>Contraste de fuentes · solo consulta, sin transferencia al episodio</strong>
       <p>{cnsComparison.ampicillin} {cite('e1baa425d5e771')}</p>
       <p>{cnsComparison.vancomycin} {Object.values(sncBProducts).map(p=><span key={p.source}> {cite(p.source)}</span>)}</p>
+      <p data-cns-mrsa>{cnsComparison.mrsa} {cnsMrsaSources.map(([title,url])=><span key={url}> <a className="underline text-sm" href={url} target="_blank" rel="noreferrer">{title}</a></span>)}</p>
     </aside>}
     <GuideIndex id={id}/>
     <h3 className="font-bold">Alternativas por contexto · solo consulta</h3>
