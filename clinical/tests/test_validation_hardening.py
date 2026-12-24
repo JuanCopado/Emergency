@@ -154,12 +154,14 @@ class ValidationHardeningTests(unittest.TestCase):
         key = expiry["guide"]
         record, policy = REVIEWED[key], AUDIT._review_days
         path = json.loads(exporter.CATALOG_FILES["guide"].read_text(encoding="utf-8"))[key]
-        self.assertEqual((record["last_checked"], path["checked"], path["days"]),
-                         (base["checked"], base["checked"], base["days"]))
-        self.assertEqual(policy(record["priority"], {}, key), base["days"])
+        # Counted from the guide's own due date, so a later evidence review of the module does not break this test.
+        self.assertEqual((record["last_checked"], policy(record["priority"], {}, key)), (path["checked"], path["days"]))
+        expires = datetime.fromisoformat(path["checked"]).replace(tzinfo=timezone.utc) + timedelta(days=path["days"])
+        extension = {**base["extension"], **{field: (expires + timedelta(days=days)).date().isoformat()
+                                             for field, days in expiry["extension_days"].items()}}
         for moment in expiry["moments"]:
-            extensions = {key: base["extension"]} if moment.get("extension") else {}
-            now = datetime.fromisoformat(moment["today"]).replace(tzinfo=timezone.utc)
+            extensions = {key: extension} if moment.get("extension") else {}
+            now = expires + timedelta(days=moment["offset"])
             with self.subTest(**moment):
                 with patch.object(AUDIT, "_load_extensions", return_value=extensions):
                     errors = AUDIT.audit(CLINICAL_ROOT, today=now.date())["errors"]

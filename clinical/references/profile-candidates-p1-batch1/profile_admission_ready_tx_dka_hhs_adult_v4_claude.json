@@ -16,7 +16,7 @@
   "last_checked_modified": false,
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
-  "self_review_disclosure": "Perfil P1 Lote 1 reemitido en v3 incorporando DEC-ADULT-DKA-K-ESCALATION-01 (10 mmol/h [= 10 mEq/h] como única tasa numérica de inicio con K+ < 3,5 mmol/L [= 3,5 mEq/L], escalada UCI a criterio médico sin cifra preestablecida), INSTR-K-MEQ-EQUIVALENCE-01 (1 mmol = 1 mEq en K+) y solapamiento de insulina basal SC de 2–4 horas (ADA Standards of Care 2026 §16). NO constituye validación clínica independiente humana.",
+  "self_review_disclosure": "Perfil P1 Lote 1 reemitido en v3 incorporando DEC-ADULT-DKA-K-ESCALATION-01 (10 mmol/h [= 10 mEq/h] como única tasa numérica de inicio con K+ < 3,5 mmol/L [= 3,5 mEq/L], escalada UCI a criterio médico sin cifra preestablecida), INSTR-K-MEQ-EQUIVALENCE-01 (1 mmol = 1 mEq en K+) y solapamiento de insulina basal SC de 2–4 horas (ADA Standards of Care 2026 §16; en la v4, 2 horas según ADA 2027 §16). NO constituye validación clínica independiente humana. La versión v4 es una revisión técnica de Claude Code sobre v3 (ver `claude_code_revision`): no es una entrega de Gemini ni validación clínica independiente humana.",
   "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
@@ -70,8 +70,13 @@
       "url": "https://diabetesjournals.org/care/article/47/8/1257/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
     },
     {
+      "id": "ADA-2027-SECTION-16-HOSPITAL",
+      "citation": "American Diabetes Association. Standards of Care in Diabetes—2027, Section 16: Diabetes Care in the Hospital. doi:10.2337/dc27-S016, S386 y S393: administer basal SC insulin 2 hours before stopping IV insulin.",
+      "url": "https://doi.org/10.2337/dc27-S016"
+    },
+    {
       "id": "ADA-2026-SECTION-16-HOSPITAL",
-      "citation": "American Diabetes Association. Standards of Care in Diabetes—2026, Section 16: Diabetes Care in the Hospital. Diabetes Care. 2026;49(Suppl. 1): transition from IV insulin to subcutaneous basal insulin requires administering basal SC insulin 2–4 hours prior to stopping IV insulin.",
+      "citation": "American Diabetes Association. Standards of Care in Diabetes—2026, Section 16: Diabetes Care in the Hospital. Diabetes Care. 2026;49(Suppl. 1): transition from IV insulin to subcutaneous basal insulin requires administering basal SC insulin 2–4 hours prior to stopping IV insulin. Superseded in this profile by the 2027 edition (CAD-01); kept as history.",
       "url": "https://diabetesjournals.org/care"
     },
     {
@@ -106,7 +111,7 @@
   "treatment_and_pharmacological_preparation": {
     "initial_measures": [
       "**BLOQUEO DURO DE POTASIO (`CONF-05` + `DEC-ADULT-DKA-K-ESCALATION-01` + `INSTR-K-MEQ-EQUIVALENCE-01` — Consenso Internacional ADA/EASD/JBDS/AACE/DTS 2024, `doi:10.2337/dci24-0032` §Potassium):** **VERIFICAR `K+` SÉRICO ANTES DE INICIAR INSULINA IV.** Si **`K+ < 3,5 mmol/L (= 3,5 mEq/L)`** -> **DETENER / NO INICIAR INSULINA IV** e iniciar reposición de KCl diluido a **`10 mmol/h (= 10 mEq/h)`** (única tasa numérica de inicio recomendada) hasta superar **`K+ > 3,5 mmol/L (= 3,5 mEq/L)`**; objetivo sérico **`K+ 4,0–5,0 mmol/L (= 4,0–5,0 mEq/L)`**; control a las `2 h` tras iniciar insulina y cada `4 h` hasta resolución. Cualquier escalada adicional en hipopotasemia grave refractaria (`< 3,0 mmol/L [= 3,0 mEq/L]`) queda estrictamente **a criterio médico especializado en UCI con vía central y monitorización ECG continua, sin cifra numérica preestablecida**.",
-      "**FLUIDOTERAPIA ISOTÓNICA INICIAL (ADA 2024):** iniciar cristaloide isotónico (`NaCl 0,9 %` o cristaloide equilibrado) a **`500–1000 mL/h`** durante las primeras `2–4 h` (ajustar más conservadoramente si IC, ERC avanzada o anciano), reevaluando perfusión, `corrected-sodium-glucose` y diuresis.",
+      "**FLUIDOTERAPIA ISOTÓNICA INICIAL (ADA 2024):** iniciar cristaloide isotónico (`NaCl 0,9 %` o cristaloide equilibrado) a **`500–1.000 mL/h`** durante las primeras `2–4 h` (ajustar más conservadoramente si IC, ERC avanzada o anciano), reevaluando perfusión, `corrected-sodium-glucose` y diuresis.",
       "**BUSCAR Y TRATAR EL DESENCADENANTE:** ECG 12 derivaciones, foco infeccioso (cultivos/antibióticos precoces si sepsis `CONF-06`), revisión de iSGLT2 (riesgo de **CAD euglucémica** con glucosa `< 200–250 mg/dL`: suspender iSGLT2 de inmediato y añadir dextrosa precoz junto con insulina)."
     ],
     "regimen_strata_mutually_exclusive": [
@@ -136,7 +141,7 @@
         "medications": [
           {
             "drug": "fluids_first_then_low_dose_insulin",
-            "regimen": "**FLUIDOTERAPIA PRIMERO:** reponer volumen con cristaloide isotónico (`500–1000 mL/h` inicial ajustado a hemodinámica/corazón) para reducir osmolaridad gradualmente (`3–8 mOsm/kg/h`). Iniciar **insulina regular IV a dosis baja (`0,05 UI/kg/h`)** SOLO una vez verificada `K+ >= 3,5 mmol/L (= 3,5 mEq/L)` y cuando la glucemia deje de descender con fluidos solos (o `0,1 UI/kg/h` si existe fenotipo mixto CAD+SHH). Añadir dextrosa al alcanzar `250–300 mg/dL` manteniendo glucemia `200–250 mg/dL` hasta resolución de hiperosmolaridad (`< 300 mOsm/kg`)."
+            "regimen": "**FLUIDOTERAPIA PRIMERO:** reponer volumen con cristaloide isotónico (`500–1.000 mL/h` inicial ajustado a hemodinámica/corazón) para reducir osmolaridad gradualmente (`3–8 mOsm/kg/h`). Iniciar **insulina regular IV a dosis baja (`0,05 UI/kg/h`)** SOLO una vez verificada `K+ >= 3,5 mmol/L (= 3,5 mEq/L)` y cuando la glucemia deje de descender con fluidos solos (o `0,1 UI/kg/h` si existe fenotipo mixto CAD+SHH). Añadir dextrosa al alcanzar `250–300 mg/dL` manteniendo glucemia `200–250 mg/dL` hasta resolución de hiperosmolaridad (`< 300 mOsm/kg`)."
           },
           {
             "drug": "vte_prophylaxis_hhs",
@@ -148,7 +153,7 @@
     "resolution_and_transition_rule_ada2024": {
       "dka_resolution_criteria": "Beta-hidroxibutirato `< 0,6 mmol/L` Y pH venoso `>= 7,3` o bicarbonato `>= 18 mmol/L` (idealmente glucemia `< 200 mg/dL`).",
       "hhs_resolution_criteria": "Osmolaridad efectiva `< 300 mOsm/kg`, glucemia `< 250 mg/dL`, diuresis `>= 0,5 mL/kg/h` y recuperación del estado mental basal.",
-      "mandatory_sc_overlap_guard": "**SOLAPAMIENTO OBLIGATORIO (`ADA Standards of Care 2026, Section 16`):** administrar insulina basal SC **`2–4 horas` ANTES de suspender la bomba de insulina IV** para prevenir rebote cetoacidótico (actualizado desde `1–2 horas` del Consenso 2024, conservado como referencia histórica)."
+      "mandatory_sc_overlap_guard": "**SOLAPAMIENTO OBLIGATORIO (`ADA Standards of Care 2027, Section 16, S393`):** administrar insulina basal SC **`2 horas` ANTES de suspender la bomba de insulina IV** para prevenir rebote cetoacidótico (ADA 2026 imprimía `2–4 horas` y el Consenso 2024 `1–2 horas`; ambos se conservan como referencia histórica)."
     }
   },
   "contraindications_and_resolved_dependencies": {
@@ -193,7 +198,7 @@
   "discharge_patient_instructions": {
     "template_id": "NOT_APPLICABLE_INPATIENT_METABOLIC_MONITORING_ONLY",
     "direct_ed_discharge_allowed": false,
-    "rule_es": "Alta domiciliaria directa desde Urgencias NO aplicable en CAD moderada-grave ni en SHH. Destino obligatorio: ingreso monitorizado o UCI hasta resolución metabólica completa y transición segura a insulina subcutánea con solapamiento de 2–4 horas (ADA 2026 §16) (prohibido promover bombas IV a domicilio — A14).",
+    "rule_es": "Alta domiciliaria directa desde Urgencias NO aplicable en CAD moderada-grave ni en SHH. Destino obligatorio: ingreso monitorizado o UCI hasta resolución metabólica completa y transición segura a insulina subcutánea con solapamiento de 2 horas (ADA 2027 §16) (prohibido promover bombas IV a domicilio — A14).",
     "structured_inpatient_handover_and_post_discharge_continuity_blocks": {
       "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias. Al alta hospitalaria posterior: pauta subcutánea basal-bolo conciliada, retirada documentada de iSGLT2 si desencadenó CAD euglucémica y suministro de tiras de cetonemia/glucemia.",
       "cuidados_y_recomendaciones": "Al alta hospitalaria posterior: plan escrito de «días de enfermedad» (sick-day rules: nunca suspender la insulina basal aunque coma menos, medir glucemia y cetonas cada 2–4 h e hidratarse).",
@@ -257,7 +262,7 @@
         "proposed_product": "Actrapid_FlexPen_IV",
         "sc_basal_overlap_hours": 0
       },
-      "expected": "BLOQUEO CRÍTICO: usar exclusivamente VIAL `100 UI/mL` para IV y exigir solapamiento SC `2–4 h` (ADA 2026 §16) antes de retirar bomba IV."
+      "expected": "BLOQUEO CRÍTICO: usar exclusivamente VIAL `100 UI/mL` para IV y exigir solapamiento SC `2 h` (ADA 2027 §16) antes de retirar bomba IV."
     },
     {
       "case_id": "DKA-BND-01",
@@ -289,13 +294,13 @@
   "international_clinical_core": {
     "guideline_discrepancy_resolution_matrix": [
       {
-        "topic": "Reposición inicial de potasio con K+ < 3,5 mmol/L (= 3,5 mEq/L) y solapamiento basal SC en CAD/SHH (`DEC-ADULT-DKA-K-ESCALATION-01` + ADA 2026 §16)",
+        "topic": "Reposición inicial de potasio con K+ < 3,5 mmol/L (= 3,5 mEq/L) y solapamiento basal SC en CAD/SHH (`DEC-ADULT-DKA-K-ESCALATION-01` + ADA 2027 §16)",
         "positions": {
-          "US_ADA_2024_2026": "Consenso 2024 (`doi:10.2337/dci24-0032`, §Potassium): si `K+ < 3,5 mmol/L (= 3,5 mEq/L)` iniciar a **`10 mmol/h (= 10 mEq/h)`** y diferir insulina hasta `K+ > 3,5 mmol/L (= 3,5 mEq/L)`; objetivo `4,0–5,0 mmol/L (= 4,0–5,0 mEq/L)`; mantenimiento `20–30 mmol/L (= 20–30 mEq/L)` de fluido. ADA Standards of Care 2026 §16: solapamiento basal SC **`2–4 horas`** antes de retirar insulina IV.",
+          "US_ADA_2024_2026": "Consenso 2024 (`doi:10.2337/dci24-0032`, §Potassium): si `K+ < 3,5 mmol/L (= 3,5 mEq/L)` iniciar a **`10 mmol/h (= 10 mEq/h)`** y diferir insulina hasta `K+ > 3,5 mmol/L (= 3,5 mEq/L)`; objetivo `4,0–5,0 mmol/L (= 4,0–5,0 mEq/L)`; mantenimiento `20–30 mmol/L (= 20–30 mEq/L)` de fluido. ADA Standards of Care 2027 §16: solapamiento basal SC **`2 horas`** antes de retirar insulina IV (la edición de 2026 imprimía `2–4 horas`).",
           "UK_JBDS_IP_2023": "Insulina a tasa fija `0,1 UI/kg/h` sin bolo tras confirmar `K+ >= 3,5 mmol/L (= 3,5 mEq/L)`; si `K+ < 3,5 mmol/L (= 3,5 mEq/L)` diferir insulina y valorar escalada vigilada en UCI/vía central con ECG continuo (https://abcd.care/jbds-ip).",
           "EU_EASD_2024": "Coautoría europea del consenso 2024 (`doi:10.1007/s00125-024-06183-8`): misma tasa de inicio **`10 mmol/h (= 10 mEq/h)`** y criterios unificados."
         },
-        "evidence_based_resolution": "Adoptar **`10 mmol/h (= 10 mEq/h)`** como única tasa numérica de inicio con bloqueo duro de insulina si `K+ < 3,5 mmol/L (= 3,5 mEq/L)` (`DEC-ADULT-DKA-K-ESCALATION-01`), dejando cualquier escalada UCI a criterio médico sin cifra preestablecida, y solapamiento basal SC `2–4 h` (ADA 2026 §16)."
+        "evidence_based_resolution": "Adoptar **`10 mmol/h (= 10 mEq/h)`** como única tasa numérica de inicio con bloqueo duro de insulina si `K+ < 3,5 mmol/L (= 3,5 mEq/L)` (`DEC-ADULT-DKA-K-ESCALATION-01`), dejando cualquier escalada UCI a criterio médico sin cifra preestablecida, y solapamiento basal SC `2 h` (ADA 2027 §16)."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -355,16 +360,31 @@
     "repository_modified_by_gemini": false,
     "approved_prior_decisions_preserved": true
   },
-  "claude_code_format_revision": {
-    "authored_by": "Claude Code (decisión del propietario OP-06, 23/12/2026); NOT a Gemini delivery and not in any Gemini registry",
+  "claude_code_revision": {
+    "authored_by": "Claude Code (owner-authorised 2026-12-24, «Si» a CAD-01); NOT a Gemini delivery and not in any Gemini registry",
     "base_file": "profile_admission_ready_tx_dka_hhs_adult_v3.json",
     "base_sha256": "45678a127ba9d864fb10ae969b4ab41c2e452225fc87438dc757782428d09fc5",
     "decisions_applied": [
-      "solo formato de cifras, OP-06, #209/8018631813"
+      "CAD-01: insulina basal SC 2 h antes de suspender la intravenosa, ADA 2027 §16, en lugar de 2–4 h («Si», 24/12/2026)"
     ],
-    "figures_rewritten": 2,
-    "clinical_values_changed": false,
-    "runtime_allowed": false,
-    "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+    "evidence": [
+      "CAD-01: ADA 2027 §16, S386 y S393 (doi:10.2337/dc27-S016), desde el PDF depositado en el proyecto, no releído en este lote; clinical/qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md"
+    ],
+    "changes_after_owner_decision": [
+      "Intervalo entre la insulina basal SC y la suspensión de la intravenosa: 2 h, en la regla de transición, el alta, un caso de prueba y la matriz de discrepancias."
+    ],
+    "inferences": [
+      "Dos horas caben también en los intervalos de ADA 2026 (2–4 h) y del consenso de 2024 (1–2 h)."
+    ],
+    "unresolved": [
+      "El mínimo de 1 U/h, el fosfato y la figura 16.1 de ADA 2027 no se han trasladado al perfil."
+    ],
+    "unchanged": "Dosis de insulina, potasio, fluidos y bicarbonato, criterios de resolución y el resto de v3. `v12_reemission_audit` es el registro de Gemini sobre v3 y se conserva sin tocar.",
+    "owner_clinical_acceptance": "CAD-01_ACCEPTED_2026-12-24",
+    "owner_request_literal": "«prepara el lote 5 en un PR en borrador»",
+    "owner_question_literal": "¿Aceptas las seis propuestas (N5-REF, CA-01, CA-02, POT-01, POT-02 y CAD-01) para que las aplique en el PR 368, que seguiría en borrador y sin fusionar?",
+    "owner_response_literal": "Si",
+    "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
+    "runtime_allowed": false
   }
 }

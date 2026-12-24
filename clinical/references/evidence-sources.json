@@ -241,44 +241,6 @@
       ]
     },
     {
-      "source_id": "src-130e4db8",
-      "title": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2014 comparison",
-      "organization": null,
-      "source_type": "consensus",
-      "url": "https://doi.org/10.1530/ETJ-26-0044",
-      "persistent_id": "doi:10.1530/ETJ-26-0044",
-      "version": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2014 comparison",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "myxedema-coma"
-      ]
-    },
-    {
-      "source_id": "src-13787a8a",
-      "title": "AAST Critical Care Committee Clinical Consensus Document on Rhabdomyolysis",
-      "organization": null,
-      "source_type": "consensus",
-      "url": "https://tsaco.bmj.com/content/7/1/e000836",
-      "persistent_id": null,
-      "version": "AAST clinical consensus 2022",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "rhabdomyolysis"
-      ]
-    },
-    {
       "source_id": "src-1564f56a",
       "title": "NICE NG38 non-complex fractures; NICE CG124 hip fracture management; Emergency clinical-image workflow safety specification",
       "organization": "NICE",
@@ -409,6 +371,25 @@
       "compound_identity": true,
       "modules": [
         "cns-infection"
+      ]
+    },
+    {
+      "source_id": "src-24f759ea",
+      "title": "ADA Standards2027 section16; joint adult hyperglycemic crises consensus2024",
+      "organization": null,
+      "source_type": "consensus",
+      "url": "https://doi.org/10.2337/dc27-S016",
+      "persistent_id": "doi:10.2337/dc27-S016",
+      "version": "ADA Standards2027 section16; joint adult hyperglycemic crises consensus2024",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "diabetic-ketoacidosis-hhs"
       ]
     },
     {
@@ -564,25 +545,6 @@
       ]
     },
     {
-      "source_id": "src-3538c398",
-      "title": "Society for Endocrinology adrenal crisis guidance",
-      "organization": "Society for Endocrinology",
-      "source_type": "guideline",
-      "url": "https://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/",
-      "persistent_id": null,
-      "version": "Society for Endocrinology current guidance; ESE/Endocrine Society 2024 corroboration",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "adrenal-crisis"
-      ]
-    },
-    {
       "source_id": "src-3545af24",
       "title": "AHA/ACC multisociety acute PE2026; ESC2019/ACVC2025 comparison; PRAGUE-26 NEJM2026",
       "organization": null,
@@ -732,25 +694,6 @@
       "compound_identity": false,
       "modules": [
         "cardiogenic-shock"
-      ]
-    },
-    {
-      "source_id": "src-3cc34c53",
-      "title": "ADA Standards2026 section16; joint adult hyperglycemic crises consensus2024",
-      "organization": null,
-      "source_type": "consensus",
-      "url": "https://doi.org/10.2337/dc26-S016",
-      "persistent_id": "doi:10.2337/dc26-S016",
-      "version": "ADA Standards2026 section16; joint adult hyperglycemic crises consensus2024",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "diabetic-ketoacidosis-hhs"
       ]
     },
     {
@@ -1134,25 +1077,6 @@
       ]
     },
     {
-      "source_id": "src-6b645301",
-      "title": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7",
-      "organization": null,
-      "source_type": "other",
-      "url": "https://www.ukkidney.org/wp-content/uploads/drupal-archive/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf",
-      "persistent_id": null,
-      "version": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "potassium-emergencies"
-      ]
-    },
-    {
       "source_id": "src-6f58c3a6",
       "title": "ACEP Sonoguide: Lung",
       "organization": "ACEP",
@@ -1268,25 +1192,6 @@
       ]
     },
     {
-      "source_id": "src-7f10c4cf",
-      "title": "SfE acute hypocalcaemia emergency guidance; SfE acute hypercalcaemia emergency guidance; ERC special circumstances; RCUK adult tachyarrhythmia algorithm; ERC ALS; CIMA calcium gluconate69465; CIMA calcium chloride49072; CIMA magnesium sulfate heptahydrate89749; CIMA magnesium sulfate heptahydrate23622",
-      "organization": "ERC",
-      "source_type": "guideline",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117371/",
-      "persistent_id": null,
-      "version": "SfE2016/addendum2019; ERC2025; RCUK tachyarrhythmia V3 March2026; product-specific CIMA calcium/magnesium labels",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "calcium-magnesium-emergencies"
-      ]
-    },
-    {
       "source_id": "src-8378b5f4",
       "title": "ERC/RCUK Paediatric Life Support 2025 + AHA/AAP PALS 2025 + SSC Pediatric Sepsis 2026 + NICE NG29/CG84 + HSE pediatric status 2025 + SCCM PANDEM 2022 + official product information",
       "organization": "ERC",
@@ -1344,22 +1249,22 @@
       ]
     },
     {
-      "source_id": "src-8ac52675",
-      "title": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2016 comparison",
+      "source_id": "src-931a098a",
+      "title": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7",
       "organization": null,
-      "source_type": "consensus",
-      "url": "https://doi.org/10.1530/ETJ-26-0043",
-      "persistent_id": "doi:10.1530/ETJ-26-0043",
-      "version": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2016 comparison",
+      "source_type": "other",
+      "url": "https://www.ukkidney.org/wp-content/uploads/drupal-archive/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf",
+      "persistent_id": null,
+      "version": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7; salbutamol plus insulin-glucose trial 2026 (doi:10.1001/jamainternmed.2026.6614)",
       "publication_date": null,
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-24",
       "language": null,
       "jurisdiction": null,
       "license_status": "unknown",
       "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
+      "compound_identity": false,
       "modules": [
-        "thyroid-storm"
+        "potassium-emergencies"
       ]
     },
     {
@@ -1420,6 +1325,25 @@
       ]
     },
     {
+      "source_id": "src-97dcae41",
+      "title": "SfE acute hypocalcaemia emergency guidance; SfE acute hypercalcaemia emergency guidance; ERC special circumstances; RCUK adult tachyarrhythmia algorithm; ERC ALS; CIMA calcium gluconate69465; CIMA calcium chloride49072; CIMA magnesium sulfate heptahydrate89749; CIMA magnesium sulfate heptahydrate23622",
+      "organization": "ERC",
+      "source_type": "guideline",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117371/",
+      "persistent_id": null,
+      "version": "SfE2016/addendum2019; ERC2025; RCUK tachyarrhythmia V3 March2026; product-specific CIMA calcium/magnesium labels",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "calcium-magnesium-emergencies"
+      ]
+    },
+    {
       "source_id": "src-99b06ff8",
       "title": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
       "organization": "EMA",
@@ -1477,6 +1401,25 @@
       ]
     },
     {
+      "source_id": "src-9e5f300f",
+      "title": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2016 comparison",
+      "organization": null,
+      "source_type": "consensus",
+      "url": "https://doi.org/10.1530/ETJ-26-0043",
+      "persistent_id": "doi:10.1530/ETJ-26-0043",
+      "version": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2016 comparison",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "thyroid-storm"
+      ]
+    },
+    {
       "source_id": "src-9ecb1651",
       "title": "ERC Paediatric Life Support 2025 drowning/hypothermia + RCH/PIC Drowning current",
       "organization": "ERC",
@@ -1531,6 +1474,25 @@
       "compound_identity": true,
       "modules": [
         "clinical-note-diagnostic-support"
+      ]
+    },
+    {
+      "source_id": "src-a8ae9a22",
+      "title": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2014 comparison",
+      "organization": null,
+      "source_type": "consensus",
+      "url": "https://doi.org/10.1530/ETJ-26-0044",
+      "persistent_id": "doi:10.1530/ETJ-26-0044",
+      "version": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2014 comparison",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "myxedema-coma"
       ]
     },
     {
@@ -2796,6 +2758,25 @@
       ]
     },
     {
+      "source_id": "src-d594830c",
+      "title": "AAST Critical Care Committee Clinical Consensus Document on Rhabdomyolysis",
+      "organization": null,
+      "source_type": "consensus",
+      "url": "https://tsaco.bmj.com/content/7/1/e000836",
+      "persistent_id": null,
+      "version": "AAST clinical consensus 2022",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "rhabdomyolysis"
+      ]
+    },
+    {
       "source_id": "src-d5e3e521",
       "title": "IAP/APA/EPC/IPC/JPS acute pancreatitis guideline 2025; ACG 2024; iLATAM-AP 2026",
       "organization": "IAP/APA/EPC/IPC/JPS",
@@ -2812,6 +2793,25 @@
       "compound_identity": true,
       "modules": [
         "pancreatitis"
+      ]
+    },
+    {
+      "source_id": "src-d642ff82",
+      "title": "Society for Endocrinology adrenal crisis guidance",
+      "organization": "Society for Endocrinology",
+      "source_type": "guideline",
+      "url": "https://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/",
+      "persistent_id": null,
+      "version": "Society for Endocrinology current guidance; ESE/Endocrine Society 2024 corroboration",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "adrenal-crisis"
       ]
     },
     {
@@ -4949,14 +4949,14 @@
   "module_sources": {
     "adrenal-crisis": [
       {
-        "source_id": "src-3538c398",
+        "source_id": "src-d642ff82",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "thyroid-storm": [
       {
-        "source_id": "src-8ac52675",
+        "source_id": "src-9e5f300f",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -4973,7 +4973,7 @@
     ],
     "myxedema-coma": [
       {
-        "source_id": "src-130e4db8",
+        "source_id": "src-a8ae9a22",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5509,14 +5509,14 @@
     ],
     "potassium-emergencies": [
       {
-        "source_id": "src-6b645301",
+        "source_id": "src-931a098a",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "calcium-magnesium-emergencies": [
       {
-        "source_id": "src-7f10c4cf",
+        "source_id": "src-97dcae41",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5537,7 +5537,7 @@
     ],
     "diabetic-ketoacidosis-hhs": [
       {
-        "source_id": "src-3cc34c53",
+        "source_id": "src-24f759ea",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -6012,7 +6012,7 @@
     ],
     "rhabdomyolysis": [
       {
-        "source_id": "src-13787a8a",
+        "source_id": "src-d594830c",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }

@@ -106,13 +106,13 @@ describe('issue #209 · treatment coverage in the active language', () => {
   ] as const)('ES potassium draft · %s', (_name, mutate, expected) => {
     const base = guide('potassium-emergencies');
     const entry = translationCatalog['potassium-emergencies']!.locales.es!;
-    const original = entry.blocks[2]!.text;
+    const original = entry.blocks[3]!.text;
     const mutated = mutate(original);
     expect(mutated).not.toBe(original);
     try {
-      entry.blocks[2]!.text = mutated;
+      entry.blocks[3]!.text = mutated;
       expect(guideLanguageState(base, 'es')).toMatchObject(expected === 'blocked' ? { coverage: 'blocked', reason: 'protected_tokens_mismatch' } : { coverage: 'pending', reason: 'draft' });
-    } finally { entry.blocks[2]!.text = original; }
+    } finally { entry.blocks[3]!.text = original; }
   });
 
   it('protected tokens bind values to units, operators and ranges, with ASCII and typographic forms equivalent', () => {
@@ -320,6 +320,16 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(text).toContain(infusion);
     expect(text).not.toContain(ambiguous);
     expect(text.indexOf(appendix)).toBeGreaterThan(text.indexOf(infusion));
+  });
+
+  it.each(LANGUAGES.map((l) => l.code))('%s · the calcium-salt warning follows the calcium dose and authorizes no larger volume (CA-01)', (code) => {
+    const blocks = code === 'en' ? canonicalBlocks(guide('potassium-emergencies').sectionBody) : translationCatalog['potassium-emergencies']!.locales[code]!.blocks.map((b) => b.text);
+    expect(blocks).toHaveLength(8);
+    expect(blocks[1]).toMatch(/10 mL/);
+    const warning = blocks[2]!.replace(/(\d),(\d)/g, '$1.$2');
+    for (const token of ['6.8 mmol', '4.565 mmol', '9.13 mEq', '2.25 mmol', 'CIMA 49072', 'CIMA 69465', '`calcium-magnesium-emergencies`']) expect(warning, token).toContain(token);
+    // The volume that would supply 6.8 mmol with CIMA 49072 is an open owner decision: it must not appear as a figure.
+    expect(warning).not.toMatch(/14\.9|15 mL/);
   });
 
   it('Spanish shows the complete K treatment visibly, labelled as an unreviewed draft', () => {

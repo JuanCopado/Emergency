@@ -1,7 +1,7 @@
 {
   "schema": "emergency.claude-code-profile-revisions.v1",
   "recorded_on": "2026-12-23",
-  "authority": "Owner request («Si» a «¿Preparo la corrección del tiempo de vancomicina en el perfil de sepsis?») and acceptance of SEP-VAN-01 and SEP-VAN-02, both of 2026-12-23: Claude Code prepares a corrected version in a draft pull request. Acceptance of MDV-01, MDV-02 and MDV-03 («Si», 2026-12-23) covers the meningitis revision. «SÍ a SRM-01 a SRM-05» (2026-12-24) covers meningitis v3. «SÍ a FOU-01 a FOU-05» (2026-12-24) covers the necrotizing soft tissue infection revision. «SÍ a FOU-06 a FOU-09» (2026-12-24) covers its v5.",
+  "authority": "Owner request («Si» a «¿Preparo la corrección del tiempo de vancomicina en el perfil de sepsis?») and acceptance of SEP-VAN-01 and SEP-VAN-02, both of 2026-12-23: Claude Code prepares a corrected version in a draft pull request. Acceptance of MDV-01, MDV-02 and MDV-03 («Si», 2026-12-23) covers the meningitis revision. «SÍ a SRM-01 a SRM-05» (2026-12-24) covers meningitis v3. «SÍ a FOU-01 a FOU-05» (2026-12-24) covers the necrotizing soft tissue infection revision. «SÍ a FOU-06 a FOU-09» (2026-12-24) covers its v5. «Si» to CA-02 and CAD-01 (2026-12-24) covers hyperkalemia v2, major trauma v2 and DKA/HHS v4.",
   "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the Gemini file it was derived from (base_file/base_sha256).",
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
@@ -176,6 +176,68 @@
       "owner_request_literal": "Preparar la evidencia del máximo de carga de vancomicina en Fournier",
       "owner_question_literal": "¿Aceptas FOU-06 a FOU-09 para el perfil de Fournier?",
       "owner_response_literal": "SÍ a FOU-06 a FOU-09"
+    },
+    {
+      "profile_id": "tx-severe-hyperkalemia-adult",
+      "tier": "P1-lote3",
+      "dir": "profile-candidates-p1-batch3",
+      "file": "profile_admission_ready_tx_severe_hyperkalemia_adult_v2_claude.json",
+      "version": "v2",
+      "sha256": "fff8af6d12838e5fa15e248631ee7f0e3fb02e52b5df6e25ffc4aeee7c8de53e",
+      "bytes": 23631,
+      "base_file": "profile_admission_ready_tx_severe_hyperkalemia_adult_v1.json",
+      "base_sha256": "7a5ec115cd898a0ee44c4a68dbba8aa43dce643062a55b3f568a8b9b93cabf94",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "CA-02: el cloruro cálcico español (CIMA 49072) es hexahidrato y aporta 4,565 mmol por 10 mL, unos 20 mL de gluconato; no 6,8 mmol ni 30 mL («Si», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "CA-02_ACCEPTED_2026-12-24",
+      "record": "clinical/qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+      "owner_request_literal": "«prepara el lote 5 en un PR en borrador»",
+      "owner_question_literal": "¿Aceptas las seis propuestas (N5-REF, CA-01, CA-02, POT-01, POT-02 y CAD-01) para que las aplique en el PR 368, que seguiría en borrador y sin fusionar?",
+      "owner_response_literal": "Si"
+    },
+    {
+      "profile_id": "tx-major-trauma-hemorrhagic-shock-adult",
+      "tier": "P1-lote4",
+      "dir": "profile-candidates-p1-batch4",
+      "file": "profile_admission_ready_tx_major_trauma_hemorrhagic_shock_adult_v2_claude.json",
+      "superseded_by_file": "profile_admission_ready_tx_major_trauma_hemorrhagic_shock_adult_v3_claude.json",
+      "version": "v2",
+      "sha256": "9eb6673171201eca95ec5480e7b54598e74603cc01cd26e3a24eb4c93d86280b",
+      "bytes": 19806,
+      "base_file": "profile_admission_ready_tx_major_trauma_hemorrhagic_shock_adult_v1.json",
+      "base_sha256": "a5aa8e23c3fbb80f01320a64c6b6d1233f7a2b505e50b1feb8cc10455fe98a24",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "CA-02: el cloruro cálcico español (CIMA 49072) es hexahidrato y aporta 4,565 mmol por 10 mL, unos 20 mL de gluconato; no 6,8 mmol ni 30 mL («Si», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "CA-02_ACCEPTED_2026-12-24",
+      "record": "clinical/qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+      "owner_request_literal": "«prepara el lote 5 en un PR en borrador»",
+      "owner_question_literal": "¿Aceptas las seis propuestas (N5-REF, CA-01, CA-02, POT-01, POT-02 y CAD-01) para que las aplique en el PR 368, que seguiría en borrador y sin fusionar?",
+      "owner_response_literal": "Si"
+    },
+    {
+      "profile_id": "tx-dka-hhs-adult",
+      "tier": "P1-lote1",
+      "dir": "profile-candidates-p1-batch1",
+      "file": "profile_admission_ready_tx_dka_hhs_adult_v4_claude.json",
+      "superseded_by_file": "profile_admission_ready_tx_dka_hhs_adult_v5_claude.json",
+      "version": "v4",
+      "sha256": "964139ee330148de7b971b24409e8fc3a573a89986638aeb47b4eb92450c58e0",
+      "bytes": 28761,
+      "base_file": "profile_admission_ready_tx_dka_hhs_adult_v3.json",
+      "base_sha256": "45678a127ba9d864fb10ae969b4ab41c2e452225fc87438dc757782428d09fc5",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "CAD-01: insulina basal SC 2 h antes de suspender la intravenosa, ADA 2027 §16, en lugar de 2–4 h («Si», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "CAD-01_ACCEPTED_2026-12-24",
+      "record": "clinical/qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+      "owner_request_literal": "«prepara el lote 5 en un PR en borrador»",
+      "owner_question_literal": "¿Aceptas las seis propuestas (N5-REF, CA-01, CA-02, POT-01, POT-02 y CAD-01) para que las aplique en el PR 368, que seguiría en borrador y sin fusionar?",
+      "owner_response_literal": "Si"
     }
   ]
 }

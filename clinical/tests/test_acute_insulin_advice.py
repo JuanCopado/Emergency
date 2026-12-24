@@ -12,10 +12,12 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from acute_medication_api import catalog, calculate_request, export_request, _insulin_advice_reference
 from acute_medication_contracts import JBDS02_DOSE_ADVICE, JBDS02_ADVICE_PREFIX, JBDS06_WEIGHT_ADVICE, JBDS06_BAND_ADVICE
 from acid_base_hyperglycemia import calculate
 from blood_gas_review import interpret
+from insulin_cad01_text import before_cad01
 
 
 class InsulinAdviceTests(unittest.TestCase):
@@ -41,7 +43,7 @@ class InsulinAdviceTests(unittest.TestCase):
                 result.pop('source')  # Full canonical hash intentionally changes.
                 advice = result.pop('warnings', [])
                 monitoring = result.pop('monitoring_and_warnings')
-                self.assertEqual(hashlib.sha256(monitoring.encode()).hexdigest(), case['monitoring_sha256'])
+                self.assertEqual(hashlib.sha256(before_cad01(monitoring).encode()).hexdigest(), case['monitoring_sha256'])
                 self.assertEqual(result, case['result'])
                 expected = case['regimen_id'] in ('insulin-dka', 'insulin-mixed') and case['dose'] > 15
                 hhs = case['regimen_id'] == 'insulin-hhs' and not 50 <= case['inputs']['weight_kg'] <= 140
