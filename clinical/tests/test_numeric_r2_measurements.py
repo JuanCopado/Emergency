@@ -5,6 +5,7 @@ import re
 import time
 import unittest
 
+import narrative_allow_list
 from therapeutic_flow import recognize, NarrativeNumberError, _CLOSED_MEASUREMENTS, _DETACHED_BEFORE, _LIST_DASH_BEFORE, _ALTERNATIVE_BEFORE, _RATE_START, _RATE_FIGURE, _RATE_FIGURE_UNIT, _RATE_DRUG, _RATE_OF, _RATE_ASKED, _RATE_UNKNOWN, _RATE_SUBSTANCE, _RATE_SUBSTANCE_FIRST, _RATE_SUBSTANCE_AFTER, _RATE_ESCALATION, _RATE_FLUID, _RATE_HOUR, _LIST_NUMBER, _RATE_OTHER_WORD, _RATE_STOP, _RATE_LINK, _RATE_ADJACENT, _ALTERNATIVE_AFTER, _DURATION_BEFORE, _DURATION_AFTER, _SPLIT_FIGURE, separate_measurements
 from narrative_generated_cases import outcomes
 
@@ -16,7 +17,9 @@ class RoundTwoMeasurements(unittest.TestCase):
     def test_all_288_independent_annex_inputs(self):
         for case in TABLE['audit']:
             with self.subTest(n=case['n'], text=case['text']):
-                expected = case['expected_server']
+                # The annex is kept as delivered. n 253, «DM2, 80 años»: years written after a chronic condition are not offered as
+                # the age since the owner contract of 24/12/2026 (allow-list).
+                expected = {**case['expected_server'], 'age': None} if case['n'] == 253 else case['expected_server']
                 if expected['error']:
                     with self.assertRaises(NarrativeNumberError):
                         recognize(case['text'])
@@ -58,6 +61,11 @@ class RoundTwoMeasurements(unittest.TestCase):
                               ('RATE_ADJACENT', _RATE_ADJACENT), ('RATE_SUBSTANCE', _RATE_SUBSTANCE), ('RATE_SUBSTANCE_FIRST', _RATE_SUBSTANCE_FIRST), ('RATE_SUBSTANCE_AFTER', _RATE_SUBSTANCE_AFTER), ('RATE_ESCALATION', _RATE_ESCALATION), ('RATE_FLUID', _RATE_FLUID), ('ALTERNATIVE_AFTER', _ALTERNATIVE_AFTER), ('DURATION_BEFORE', _DURATION_BEFORE), ('DURATION_AFTER', _DURATION_AFTER)]:
             self.assertEqual(re.search('export const ' + name + r' = String.raw`(.+)`;', source)[1], pattern.pattern)
             self.assertTrue(pattern.flags & re.ASCII)
+        listed = (ROOT / 'app/src/lib/narrativeAllowPatterns.ts').read_text(encoding='utf-8')
+        mirrored = re.findall('export const ([A-Z_]+) = String.raw`(.+)`;', listed)
+        self.assertEqual({name: source for name, source in mirrored}, {name: p.pattern for name, p in vars(narrative_allow_list).items() if isinstance(p, re.Pattern)})
+        self.assertGreater(len(mirrored), 20)
+        self.assertTrue(all(getattr(narrative_allow_list, name).flags & re.ASCII for name, _ in mirrored))
         self.assertTrue(all(p.flags & re.ASCII for p in _CLOSED_MEASUREMENTS))
         for blank in [' ', '\u00a0', '\u202f', '\n']:
             self.assertIn(';', separate_measurements('fc 90' + blank + '72 kg'))

@@ -8,6 +8,7 @@ import {alternativesBefore,hasAlternativeAfter,isDetachedRemainder,isDuration,pa
 import { AGE, bloodPressure, live, negatedAt, type Ambiguity, type Extraction } from './fastScoreText';
 import { normalizeFast } from './fastResolver';
 import { spokenUnits } from './fastSpoken';
+import { isAgeUnclear } from './narrativeAllowList';
 
 const L = (...words: string[]) => `(?<![\\p{L}\\p{N}])(?:${words.join('|')})(?![\\p{L}\\p{N}])`;
 const H = (...words: string[]) => `(?:${words.join('|')})`;
@@ -104,7 +105,7 @@ function choiceRule(rule: ChoiceRule, text: string, out: Extraction) {
 function ageRule(rule: AgeRule, input: string, out: Extraction) {
   const text = separateMeasurements(input);
   const values = new Set<string>();
-  for (const match of live(text, AGE).filter(({ 0: whole, index = 0 }) => !isDuration(text, index, index + whole.length))) { const n = isDetachedRemainder(text,match.index??0)||hasAlternativeAfter(text,match)||alternativesBefore(text,match.index??0).length?null:parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:rule.key,reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
+  for (const match of live(text, AGE).filter(({ 0: whole, index = 0 }) => !isDuration(text, index, index + whole.length))) { const n = isDetachedRemainder(text,match.index??0)||hasAlternativeAfter(text,match)||alternativesBefore(text,match.index??0).length||isAgeUnclear(text,match.index??0,(match.index??0)+match[0].length)?null:parseMatchedDecimal(text,match,match[1]===undefined?2:1); if(n===null||!Number.isInteger(n)){out.ambiguities.push({field:rule.key,reason:'conflict'});return;} if (n >= 0 && n <= 120) values.add(String(n)); }
   if (values.size > 1) out.ambiguities.push({ field: rule.key, reason: 'conflict' });
   else if (values.size === 1) out.values[rule.key] = [...values][0] ?? '';
 }

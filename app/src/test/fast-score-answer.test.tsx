@@ -367,7 +367,7 @@ describe('FAST direct score answers', () => {
   it('asks only for what is missing and recalculates after an edit', async () => {
     posted.length = 0; stubFetch();
     const user = userEvent.setup();
-    await open('es', 'curb65 72 años confusión FR 32 TA 85/60', true);
+    await open('es', 'curb65 72 años, confusión FR 32 TA 85/60', true);
     const answer = await screen.findByTestId('fast-score-answer-curb65');
     const missing = await within(answer).findByTestId('fast-score-missing');
     expect(missing.textContent).toContain('Urea');

@@ -82,6 +82,18 @@ describe('FAST page', () => {
     expect(screen.queryByText('72 kg')).toBeNull();
   });
 
+  it('shows the words around the age and the dose beside their confirmation', async () => {
+    await open(`Varón de 60 años, 72 kg, perfusión de ${weightBased.name} a 0.1 ${weightBased.doseUnit}`);
+    expect(screen.getByTestId('fast-age-quote').textContent).toMatch(/^«Varón de 60 años, 72 kg.*»$/);
+    expect(screen.getByTestId('fast-dose-quote').textContent).toMatch(/^«.*a 0\.1 .*»$/);
+  });
+
+  it('asks for the dose that is written for isoprenaline and is not understood', async () => {
+    await open('isoprenalina diez mcg/min, BAV completo');
+    expect(screen.queryByTestId('fast-dose-confirm')).toBeNull();
+    expect(screen.getByTestId('fast-dose-rewrite').textContent).toMatch(/Escribe la dosis/);
+  });
+
   it('says that nothing is calculated with a weight above 180 kg', async () => {
     await open(`187 kg, perfusión de ${weightBased.name}`);
     expect(screen.getByTestId('fast-weight-range').textContent).toMatch(/fuera de 1–180 kg/);

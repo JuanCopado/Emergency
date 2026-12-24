@@ -53,6 +53,8 @@ export type Draft = {
   adultPlanRevision:number; adultPlanReview:EpisodePlanReview|null;
   adultPlanDocuments:EpisodePlanDocuments|null;
   encounter: string; tab: NoteTab; language:ClinicalNotePayload['language']|null; outputLanguage:ClinicalNotePayload['language']|'ui'; age: string; ageUnit: 'years'|'months'; sex: ClinicalNotePayload['encounter']['sex'];
+  /** Where the note took its age from: its own text or the request confirmed in FAST. Absent for an age typed by hand. */
+  ageFromText?: 'text'|'fast'|null;
   /** F4: quote and source of an age/sex completed from explicit text; dropped when the value is edited by hand. */
   demographicsProvenance: NonNullable<ClinicalNotePayload['encounter']['demographics_provenance']>|null;
   origin: string; chief: string; hpi: string; pmh: string; meds: string; allergies: string;
@@ -118,6 +120,16 @@ function hasContent(draft: Draft) {
     draft.therapySelection.label.trim()!=='' || draft.therapyWeight!=='' || draft.therapeuticPlan!==null || draft.reassessments.length>0 ||
     draft.integration.docs.length>0 || draft.integration.manual.length>0 || !!draft.adultPlanReview || Object.keys(draft.adultPlanDrafts).length>0 || draft.hcLibre.state.docs.length>0 || draft.hcLibre.draft.trim()!=='';
 }
+/** The age that came from a text is withdrawn with it: it waits for a new confirmation. */
+const withoutTextAge = (draft:Draft):Draft => {
+  const noteNumericEntries={...draft.noteNumericEntries};delete noteNumericEntries.age;
+  return {...draft,noteNumericEntries,age:'',ageFromText:null,demographicsProvenance:draft.demographicsProvenance&&{...draft.demographicsProvenance,age:null}};
+};
+type ConfirmedField = 'weight'|'age';
+/** Every value of the plan that came from a confirmation of what the text says; one typed by hand is not among them. */
+const confirmedValues = (draft:Draft,field:ConfirmedField) => [...[...draft.planFactReceipts,...draft.hcLibre.receipts].filter(receipt=>receipt.field===field).map(receipt=>receipt.value),
+  ...(field==='age'&&draft.ageFromText?[draft.age]:[])].map(parseDecimal).filter(value=>value!==null);
+const cameFrom = (confirmed:number[],value:unknown) => {const read=typeof value==='string'?parseDecimal(value):null;return read!==null&&confirmed.includes(read);};
 type Session = { draft:Draft; setDraft:Dispatch<SetStateAction<Draft>>; reset:()=>void; hasContent:boolean };
 const DraftContext = createContext<Session|null>(null);
 
@@ -140,20 +152,20 @@ export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
     previousNumericLanguage.current=numericLanguage;
     storeDraft(current=>{
       const receipts=[...current.planFactReceipts,...current.hcLibre.receipts];
-      // The confirmation of a weight read from the text is withdrawn too: it was given to a sentence shown in the previous language.
-      const withdrawn=(receipt:{field:string;numericChoices?:object})=>receipt.field==='weight'||Object.keys(receipt.numericChoices??{}).length>0;
-      const numericReceipts=receipts.some(withdrawn),confirmedWeights=receipts.filter(receipt=>receipt.field==='weight').map(receipt=>parseDecimal(receipt.value)).filter(value=>value!==null);
+      // The confirmation of a weight or an age read from the text is withdrawn too: it was given to a sentence shown in the previous language.
+      const withdrawn=(receipt:{field:string;numericChoices?:object})=>receipt.field==='weight'||receipt.field==='age'||Object.keys(receipt.numericChoices??{}).length>0;
+      const numericReceipts=receipts.some(withdrawn)||Boolean(current.ageFromText),confirmed={weight:confirmedValues(current,'weight'),age:confirmedValues(current,'age')};
       const numericSlots=Object.entries(current.adultPlanDrafts).filter(([,slot])=>slot.context.numericEntries&&typeof slot.context.numericEntries==='object'&&Object.keys(slot.context.numericEntries).length>0).map(([id])=>id);
       const storedVitals=current.vitalSets.some(row=>Object.keys(row.numeric_provenance??{}).length>0);
       const hasNoteIntent=Object.keys(current.noteNumericEntries??{}).length>0||storedVitals;
       if(!numericReceipts&&!numericSlots.length&&!hasNoteIntent)return current;
       const slots=Object.fromEntries(Object.entries(current.adultPlanDrafts).map(([id,slot])=>{
         if(!numericReceipts&&!hasNoteIntent&&!numericSlots.includes(id))return [id,slot];
-        const context={...slot.context},entries=context.numericEntries,planWeight=typeof context.weight==='string'?parseDecimal(context.weight):null;
+        const context={...slot.context},entries=context.numericEntries;
         if(entries&&typeof entries==='object')for(const [key,value]of Object.entries(entries))context[key]=value?.origin&&(value.origin.kind==='explicit_choice'||value.origin.kind==='validated_text')&&typeof value.origin.raw==='string'?value.origin.raw:'';
         if(entries)context.numericEntries={};
-        // A weight typed by hand in the plan stays; only the one that came from the withdrawn confirmation goes.
-        if(planWeight!==null&&confirmedWeights.includes(planWeight))context.weight='';
+        // What was typed by hand in the plan stays; only what came from the withdrawn confirmation goes.
+        for(const field of ['weight','age'] as const)if(cameFrom(confirmed[field],slot.context[field]))context[field]='';
         return [id,{...slot,context,review:null,version:slot.version+1}];
       }));
       const noteEntries=current.noteNumericEntries??{};
@@ -173,7 +185,7 @@ export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
         adultPlanReview:current.adultPlanReview?{...current.adultPlanReview,stale:true}:null,
         planFactReceipts:current.planFactReceipts.filter(receipt=>!withdrawn(receipt)),
         hcLibre:{...current.hcLibre,receipts:current.hcLibre.receipts.filter(receipt=>!withdrawn(receipt)),review:current.hcLibre.review?{...current.hcLibre.review,stale:true}:null}};
-      return synchronizeEpisodePlanDocuments(current,next);
+      return synchronizeEpisodePlanDocuments(current,current.ageFromText?withoutTextAge(next):next);
     });
   },[numericLanguage]);
   const setDraft:Dispatch<SetStateAction<Draft>>=useCallback(action=>storeDraft(current=>{
@@ -182,14 +194,21 @@ export function ClinicalNoteDraftProvider({children}:{children:ReactNode}) {
     // Every actual edit invalidates, including A -> B -> A. Reviews never revive by matching text.
     const relevant: (keyof Draft)[]=['noteNumericEntries','age','ageUnit','sex','therapyWeight','allergies','meds','chief','hpi','pmh','exam','problems','plan','therapeuticPlan','workspaceText','workspaceFinal','vitalDraft','vitalSets','reports','mcdt','hcLibre'];
     const sourceChanged=next.integration!==current.integration&&treatmentSources(next.integration)!==treatmentSources(current.integration);
-    if(sourceChanged||next.workspaceText!==current.workspaceText)next={...next,demographicsProvenance:null};
+    const textEdited=sourceChanged||next.workspaceText!==current.workspaceText;
+    if(textEdited)next={...next,demographicsProvenance:null};
+    // The same mark after the age changed, or after its text did, no longer describes the age.
+    const sameAge=next.age===current.age&&next.ageUnit===current.ageUnit,sameMark=next.ageFromText===current.ageFromText;
+    if(!sameAge&&sameMark)next={...next,ageFromText:null};
+    else if(textEdited&&sameMark&&next.ageFromText==='text')next=withoutTextAge(next);
+    const textAges=confirmedValues(next.ageFromText?{...current,ageFromText:null}:current,'age');
+    const typedAge=(key:string,value:unknown)=>key==='age'&&textEdited&&sameAge&&!cameFrom(textAges,value);
     const reportChanged=next.discharge.report!==current.discharge.report;
     const sourceEdited=sourceChanged||reportChanged||relevant.some(key=>next[key]!==current[key]);
     if(!sourceEdited&&next.planFactReceipts===current.planFactReceipts)return synchronizeEpisodePlanDocuments(current,next);
     const slots=Object.fromEntries(Object.entries(next.adultPlanDrafts).map(([id,slot])=>[id,{...slot,review:null,version:slot.version+1,context:Object.fromEntries(Object.entries(slot.context).map(([key,value])=>[key,key==='numericEntries'?{}:['weight','age','sbp','dbp','spo2','glucose','glucoseUnit','crcl','egfr','onsetMinutes','nihss','allergy','recentAnticoagulant','priorIVTHours','priorDose','resuscitationWeight','nitrateHemodynamics',
       // Work 7667246111: an explicit allergy reconciliation belongs to the source revision it was made on.
       // allergyTextSeen is deliberately kept: allergens already seen in the episode stay remembered.
-      'allergyTextResolution'].includes(key)?'':typeof value==='boolean'?false:value]))}]));
+      'allergyTextResolution'].includes(key)&&!typedAge(key,value)?'':typeof value==='boolean'?false:value]))}]));
     next={...next,planFactReceipts:sourceEdited?[]:next.planFactReceipts,planFactSourceRevision:current.planFactSourceRevision+(sourceEdited?1:0),adultPlanRevision:current.adultPlanRevision+1,adultPlanDrafts:slots,adultPlanReview:next.adultPlanReview?{...next.adultPlanReview,stale:true}:null};
     return synchronizeEpisodePlanDocuments(current,next);
   }),[]);

@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import unicodedata
 
+import narrative_allow_list as allow
 from infusion_calculator import fixed_dose_ml_h
 from pediatric_numbers import positive,nonnegative,patient_weight,MIN_PATIENT_WEIGHT_KG,MAX_PATIENT_WEIGHT_KG
 from therapeutic_flow_profiles import compile_profile, registry_revision,REGISTRY,coverage_status
@@ -19,7 +20,7 @@ from therapeutic_source_events import read_events, review_revision
 
 
 def revision():
-    dependencies = [Path(__file__), *(Path(__file__).with_name(name) for name in (
+    dependencies = [Path(__file__), *(Path(__file__).with_name(name) for name in ("narrative_allow_list.py",
         "therapeutic_flow_profiles.py", "infusion_calculator.py", "pediatric_numbers.py",
         "acute_medication_contracts.py", "therapeutic_source_events.py", "therapeutic_test_calculations.py", "therapeutic_coexistence.py"))]
     return hashlib.sha256(b"\0".join(p.read_bytes() for p in dependencies) + registry_revision().encode() + (Path(__file__).resolve().parents[1] / "references/coexistence-rules.json").read_bytes()).hexdigest()
@@ -488,9 +489,79 @@ _PER_MINUTE = r"(?:mcg|[uμ]g|micrograms?|microgramos?)\s*/\s*min\b"
 _PER_WEIGHT = r"\s{0,3}(?:(?:/|[.*x\u00b7]|por|per|y|e|and)\s{0,3})?(?:(?:cada|de)\s{1,3})?(?:kgs?|kilos?|quilos?|kilograms?|kilogramos?|quilogramas?)\b"
 
 
+# "microgramos por minuto" is the whole unit in words, as in app/src/lib/fastSpoken.ts; "mcg por min" is not completed.
+_SPOKEN_RATE = re.compile(r"microgram[a-z]{0,4}\s{1,3}(?:por|per)\s{1,3}min[a-z]{0,5}", re.ASCII)
+_YEAR_OLD = re.compile(r"(?<=\d)-(?=(?:year|yr)s?-old(?![a-z]))", re.ASCII)
+
+
 def _readable(query):
     # "Tª" is a temperature; without its ordinal mark it would read as "TA".
-    return _normal(re.sub(r"\b[Tt]ª", "temp ", query))
+    return _YEAR_OLD.sub(" ", _SPOKEN_RATE.sub("mcg/min", _normal(re.sub(r"\b[Tt]ª", "temp ", query))))
+
+
+_SENTENCE_END = re.compile(r"[;\n\u3002\uff1b]|\.(?=\s|$)")
+_HOUR_BEFORE = re.compile("(?:" + _RATE_HOUR.pattern + ")$", re.ASCII)
+
+
+def _unexplained_figure(text):
+    """A figure, in digits or in words, without a unit, a label or a place in a complete measurement."""
+    return any(
+        _RATE_FIGURE_UNIT.match(text, figure.end()) is None and allow.DOSE_EXPLAINED.match(text[figure.end():figure.end() + 40]) is None
+        and _HOUR_BEFORE.search(text[max(0, figure.start() - 40):figure.start()]) is None
+        and allow.DOSE_LABEL.search(text[max(0, figure.start() - 40):figure.start()]) is None
+        and not _ends_measurement(text[:figure.end()], "40 kg")
+        for figure in allow.FIGURE.finditer(text))
+
+
+def _dose_unclear(text, numbers):
+    """Isoprenaline is named and what is written about its dose is not one plain figure with every nearby word known.
+
+    text: as written; numbers: the same with its complete measurements closed. Mirror of isDoseUnclear in narrativeAllowList.ts.
+    """
+    if all(_negated(text, name.start()) for name in allow.DOSE_NAME.finditer(text)):
+        return False
+    def marked(source):
+        # "# " stands for each rate that is read; the number of a list item is not a figure.
+        return allow.DOSE_LIST.sub("; ", allow.DOSE_READ.sub(" # ", allow.DOSE_PER_WEIGHT.sub(" ", source)))
+    rest = marked(numbers)
+    if allow.DOSE_UNREAD.search(rest) or _unexplained_figure(rest):
+        return True
+    if "#" not in rest:
+        return allow.DOSE_FLOW.search(rest) is not None
+    if allow.DOSE_CHANGE.search(rest):
+        return True
+    for sentence in _SENTENCE_END.split(allow.DOSE_ION.sub(" ", marked(text))):
+        words = re.findall(r"[^\W\d_]+", sentence)
+        if "#" in sentence and (allow.DOSE_FLOW.search(sentence) or allow.DOSE_NAME.search(sentence) is None or not all(allow.DOSE_WORD.match(word) for word in words)):
+            return True
+    return False
+
+
+_YEARS = re.compile(r"(?<![a-z0-9.,])(?:\d{1,3}(?:[.,]\d{1,3})?)\s*(?:anos|years?|yrs?|\u5c81)(?![a-z])", re.ASCII)
+
+
+def _age_unclear(text, start, end):
+    """The years are the age only after a known subject or alone, and before a known continuation. Mirror of isAgeUnclear in narrativeAllowList.ts."""
+    before, after = text[max(0, start - 90):start], text[end:end + 60]
+    if allow.AGE_KIN.search(before) or allow.AGE_FIGURE.search(before):
+        return True
+    mark = allow.AGE_MARK.match(after)
+    rest = after[mark.end():] if mark else after
+    ends, goes_on = allow.AGE_END.match(rest) is not None, allow.AGE_THEN.match(rest) is not None
+    if allow.AGE_SUBJECT.search(before):
+        lasting = mark is None and allow.AGE_LASTING.search(before) and allow.AGE_LASTED.match(rest)
+        return bool(lasting) or not (ends or goes_on)
+    alone = allow.AGE_BARE.search(before) or mark and allow.AGE_FOR.search(before)
+    return alone is None or allow.AGE_CHRONIC.search(before) is not None or not (ends or mark is not None and goes_on)
+
+
+def _written_ages(numbers):
+    """Every mention of years that may be the age: (years or None when it cannot be read as such)."""
+    mentions = []
+    for match in _YEARS.finditer(numbers):
+        if not _negated(numbers, match.start()) and _not_a_datum(numbers, match.start(), match.end(), "years") is None:
+            mentions.append(None if _age_unclear(numbers, match.start(), match.end()) else match)
+    return mentions
 
 
 def written_weights(query):
@@ -509,6 +580,8 @@ def recognize(query):
     weight_kg, weight_conflict = _number_entity(numbers, _WEIGHT_UNIT, "kg")
     if age_years is not None and not 0 <= age_years <= 130:
         raise ValueError("age outside supported range")
+    if None in _written_ages(numbers):
+        age_years, age_conflict = None, True
     if weight_kg is not None:
         patient_weight("weight_kg", weight_kg)
     drug_patterns = {"isoprenaline":r"\b(?:isoprenalina|isoprenaline|isoproterenol|aleudrina)\b",
@@ -535,7 +608,9 @@ def recognize(query):
     weighted_pattern=_PER_MINUTE+_PER_WEIGHT+r"|(?:\d{1,12}(?:[.,]\d{1,12})?\s{0,3})?(?:mcg|[uμ]g|micrograms?|microgramos?)\s{0,3}(?:/|per\s|por\s)\s{0,3}(?:kg|kilos?|kilograms?|kilogramos?)\b|(?:dosis\s{1,3})?(?:por\s{1,3}peso|basada\s{1,3}en\s{1,3}peso|weight[- ]based)"
     weight_based=any(not _negated(text,m.start()) for m in re.finditer(weighted_pattern,text))
     requested_dose,dose_conflict=_number_entity(numbers,_PER_MINUTE+"(?!"+_PER_WEIGHT+")","mcg/min")
-    if dose_conflict:ambiguities.append("dose")
+    if dose_conflict or "isoprenaline" in drugs and _dose_unclear(text, numbers):
+        requested_dose=None
+        ambiguities.append("dose")
     return {"query": query, "drug": drug, "age_years": age_years,
             "weight_kg": weight_kg, "diagnosis": diagnosis,
             "ambiguities": ambiguities,
@@ -752,6 +827,28 @@ def _seal_medication_text(proposal,plan):
         proposal["medication_text_digest"]=_digest(plan["sections"]["medications"])
 
 
+def _unsettled_issues(entities, note, context, query):
+    """What the request leaves unclear and the physician has not already settled."""
+    pending = set(entities["ambiguities"])
+    # A weight written in the request is a candidate. Only the weight the clinician confirmed, carried in the context,
+    # is used; that confirmation also settles which one applies when the text names several, but only between those.
+    if "weight" in pending and isinstance(context, dict) and context.get("weight_kg") in tuple(written_weights(query)):
+        pending.discard("weight")
+    # Years that are not clearly the age are settled by the age typed in the note, never against another age that is.
+    age = (note.get("encounter") or {}).get("age") or {}
+    if "age" in pending and (age.get("years") is not None or age.get("months") is not None):
+        ages = _written_ages(separate_measurements(_readable(query)))
+        if ages and all(mention is None for mention in ages):
+            pending.discard("age")
+    issues = []
+    if "dose" in pending and entities["drug"] == "isoprenaline":
+        pending.discard("dose")
+        issues.append({"code": "FLOW_DOSE_REWRITE_REQUIRED", "severity": "REVIEW", "message": "The dose written for isoprenaline is not understood, so no dose is proposed. Write the dose as a single figure in micrograms/min and calculate again."})
+    if pending:
+        issues.append({"code": "FLOW_ENTITIES_AMBIGUOUS", "severity": "REVIEW", "message": "Clarify conflicting age, weight or medicine entities before using this request."})
+    return issues
+
+
 def generate(payload):
     from therapeutic_plan_workflow import suggest, _sign, _metadata, _digest
     from clinical_note_support import validate_for_analysis
@@ -795,11 +892,9 @@ def generate(payload):
     if any(i.get("severity") == "STOP" for i in note_issues):
         return {"blocked": True, "issues": note_issues, "plan": None,
                 "flow": {"recognized": entities, "completeness": "missing_data"}}
-    # A weight written in the request is a candidate. Only the weight the clinician confirmed, carried in the context,
-    # is used; that confirmation also settles which one applies when the text names several, but only between those.
-    weight_settled = "weight" in entities["ambiguities"] and isinstance(context, dict) and context.get("weight_kg") in tuple(written_weights(intent.get("query", "")))
-    if [name for name in entities["ambiguities"] if not (name == "weight" and weight_settled)]:
-        return {"blocked": True, "issues": [{"code": "FLOW_ENTITIES_AMBIGUOUS", "severity": "REVIEW", "message": "Clarify conflicting age, weight or medicine entities before using this request."}], "plan": None, "flow": {"recognized": entities, "completeness": "missing_data"}}
+    unsettled = _unsettled_issues(entities, note, context, intent.get("query", ""))
+    if unsettled:
+        return {"blocked": True, "issues": unsettled, "plan": None, "flow": {"recognized": entities, "completeness": "missing_data"}}
     if entities["drug"]=="isoprenaline" and entities["weight_based_request"]:
         return {"blocked":True,"issues":[{"code":"ISOPRENALINE_FIXED_ONLY","severity":"REVIEW","message":"Emergency uses fixed micrograms/min for isoprenaline, initially 5 micrograms/min. A weight-based request is not applied; age is never used as weight."}],"plan":None,"flow":{"recognized":entities,"completeness":"reference"}}
     if entities["drug"] and not entities["supported_flow"]:

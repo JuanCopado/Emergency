@@ -90,6 +90,9 @@ export function testProvenanceText(provenance: string, c: Copy): string {
   return labelFor(provenance, testProvenanceKeys, c);
 }
 
+/** An issue as the service words it; the request to write the dose again is said in the language of the screen. */
+export const issueText = (issue: { code: string; message: string }, c: Copy): string => issue.code === 'FLOW_DOSE_REWRITE_REQUIRED' ? c.flowDoseRewrite : issue.message;
+
 /** The dose of a refused request that only lacks the physician's confirmation; null otherwise. */
 export function doseToConfirm(response: TherapeuticFlowResponse): number | null {
   return response.blocked && response.issues.some(issue => issue.code === 'FLOW_DOSE_CONFIRMATION_REQUIRED') ? response.flow.recognized.requested_dose_mcg_min ?? null : null;

@@ -8,7 +8,7 @@ import { recallFastText, rememberFastText, setCaseHandoff } from '../lib/caseMem
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import copy from './fastCopy.locales.json';
-import { FAST_MAX_LENGTH, resolveFast } from '../lib/fastResolver';
+import { FAST_MAX_LENGTH, quoteDose, resolveFast } from '../lib/fastResolver';
 import { pasteLossLines } from '../lib/pasteLossLines';
 import { dictateOnce, localSpeechAvailable, type DictationOutcome } from '../lib/localSpeech';
 import { fastFlowRequest } from '../lib/fastDirect';
@@ -24,7 +24,7 @@ import { fetchAcuteCatalog, matchAcuteRegimens, type AcuteCatalogRef } from '../
 import { generateTherapeuticFlow } from '../clinical-note/api';
 import { narrativeNumberMessage } from '../clinical-note/narrativeNumberError';
 import { DoseConfirmation, FlowAlertList } from '../clinical-note/TherapeuticFlowPanel';
-import { doseToConfirm } from '../clinical-note/therapyPresentation';
+import { doseToConfirm, issueText } from '../clinical-note/therapyPresentation';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
 import { drugs } from '../data';
 import { formatCanonicalNumber } from '../lib/format';
@@ -196,7 +196,7 @@ export default function Fast() {
               <div className="mt-3 rounded-xl border border-border p-3 text-sm" data-testid="fast-dose">
                 <p className="font-semibold">{fill(c.doseCandidate, { value: resolution.dose.value, unit: resolution.dose.unit })}</p>
                 <p role="note">{c.doseNotApplied}</p>
-                <label className="mt-2 flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={doseConfirmed} onChange={e => setDoseConfirmed(e.target.checked)} data-testid="fast-dose-confirm" /><span>{fill(c.doseConfirm, { value: resolution.dose.value, unit: resolution.dose.unit })}</span></label>
+                <label className="mt-2 flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={doseConfirmed} onChange={e => setDoseConfirmed(e.target.checked)} data-testid="fast-dose-confirm" /><span>{fill(c.doseConfirm, { value: resolution.dose.value, unit: resolution.dose.unit })}<span className="block text-xs text-muted" data-testid="fast-dose-quote">«{resolution.doseQuote}»</span></span></label>
               </div>
             ) : <p className="mt-3 text-sm font-semibold" role="note" data-testid="fast-dose-mismatch">{fill(c.doseUnitMismatch, { unit: resolution.dose.unit, expected: drugEntry?.doseUnit ?? '' })}</p>)}
             {resolution.weightOptions.length > 0 && (
@@ -210,9 +210,10 @@ export default function Fast() {
             {ageRead && (
               <div className="mt-3 rounded-xl border border-border p-3 text-sm" data-testid="fast-age">
                 <p role="note">{c.ageNotApplied}</p>
-                <label className="mt-2 flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={ageConfirmed} onChange={e => setAgeConfirmed(e.target.checked)} data-testid="fast-age-confirm" /><span>{fill(ageRead.label, { value: ageRead.value })}</span></label>
+                <label className="mt-2 flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={ageConfirmed} onChange={e => setAgeConfirmed(e.target.checked)} data-testid="fast-age-confirm" /><span>{fill(ageRead.label, { value: ageRead.value })}<span className="block text-xs text-muted" data-testid="fast-age-quote">«{resolution.ageQuote}»</span></span></label>
               </div>
             )}
+            {resolution.doseRewrite && <p className="mt-3 text-sm font-semibold" role="alert" data-testid="fast-dose-rewrite">{therapyCopy.flowDoseRewrite}</p>}
             {resolution.weightOutOfRange && <p className="mt-3 text-sm font-semibold" role="note" data-testid="fast-weight-range">{c.weightOutOfRange}</p>}
             {resolution.allergyMentions.length > 0 && <p className="mt-2 text-sm font-semibold" role="alert" data-testid="fast-allergy-mention">{fill(c.allergyMention, { items: resolution.allergyMentions.join(', ') })}</p>}
             {resolution.negated.length > 0 && <p className="mt-2 text-sm" role="note">{fill(c.negated, { items: items(resolution.negated) })}</p>}
@@ -316,10 +317,10 @@ function EngineResult({ response, c, therapyCopy, locale, query, weight, age, bu
       {response.blocked && (
         <div role="alert" className="rounded-xl border border-warn p-3 font-semibold" data-testid="fast-engine-blocked">
           <p>{c.engineBlocked}</p>
-          <ul className="mt-1 list-disc ps-5 font-normal">{response.issues.map(issue => <li key={issue.code}><code className="text-xs">{issue.code}</code> {issue.message}</li>)}</ul>
+          <ul className="mt-1 list-disc ps-5 font-normal">{response.issues.map(issue => <li key={issue.code}><code className="text-xs">{issue.code}</code> {issueText(issue, therapyCopy)}</li>)}</ul>
         </div>
       )}
-      {dose !== null && <DoseConfirmation dose={dose} c={therapyCopy} locale={locale} disabled={busy} onConfirm={onDose} />}
+      {dose !== null && <DoseConfirmation dose={dose} quote={quoteDose(query, dose)} c={therapyCopy} locale={locale} disabled={busy} onConfirm={onDose} />}
       {proposal && (
         <section className="space-y-2" data-testid="fast-engine-proposal">
           <p className="font-semibold">{c.engineProposal}</p>

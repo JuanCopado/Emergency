@@ -841,6 +841,7 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Consultar' }));
     const confirm = await screen.findByRole('button', { name: 'Confirmo isoprenalina 10 mcg/min' });
     expect(sent()).toBeUndefined();
+    expect(screen.getByTestId('flow-dose-quote').textContent).toBe('«isoprenalina 10 mcg/min, BAV completo»');
     fireEvent.click(confirm);
     await waitFor(() => expect(sent()).toEqual({ dose_mcg_min: 10 }));
     change('Consulta o petición', 'isoprenalina 10 mcg/min, BAV completo, segunda petición');

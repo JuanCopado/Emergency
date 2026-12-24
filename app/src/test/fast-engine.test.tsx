@@ -138,6 +138,7 @@ describe('FAST direct engine response', () => {
     await user.click(screen.getByTestId('fast-engine-run'));
     const confirm = await screen.findByRole('button', { name: 'Confirmo isoprenalina 10 mcg/min' });
     expect(calls[0]!.facts).not.toHaveProperty('infusion_proposal');
+    expect(screen.getByTestId('flow-dose-quote').textContent).toBe('«isoprenalina 10 mcg/min, BAV completo»');
     expect(screen.queryByTestId('fast-engine-proposal')).toBeNull();
     generate.resolves(ok);
     await user.click(confirm);
@@ -148,6 +149,17 @@ describe('FAST direct engine response', () => {
     await user.click(screen.getByTestId('fast-engine-run'));
     await waitFor(() => expect(calls).toHaveLength(3));
     expect(calls[2]!.facts).not.toHaveProperty('infusion_proposal');
+  });
+
+  it('asks in the language of the screen for a dose that the engine does not understand', async () => {
+    generate.resolves({ blocked: true, issues: [{ severity: 'REVIEW', code: 'FLOW_DOSE_REWRITE_REQUIRED', message: 'SYNTHETIC_REWRITE' }], plan: null, flow: { completeness: 'missing_data' } } as unknown as TherapeuticFlowResponse);
+    const user = userEvent.setup();
+    await open('isoprenalina diez mcg/min, BAV completo');
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    expect((await screen.findByTestId('fast-engine-blocked')).textContent).toMatch(/Escribe la dosis/);
+    expect(screen.queryByTestId('flow-dose-confirm')).toBeNull();
+    expect(screen.queryByTestId('fast-engine-proposal')).toBeNull();
   });
 
   it('shows no proposal when the service cannot be reached', async () => {

@@ -2,6 +2,7 @@ import {observationIdentity,resolveNumericObservation,validNumericChoices,unambi
 import {ageFromMonths} from '../treatment-plans/convertedAge';
 import {clinicalNumber,compareDecimals,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
 import { ALTERNATIVE_FIGURE, separateMeasurementsInPlace, UNREADABLE } from '../lib/closedMeasurements';
+import { isAgeUnclear } from '../lib/narrativeAllowList';
 import { hasAlternativeAfter, isDetachedRemainder, isDuration, parseDecimal, parseMatchedDecimal } from '../lib/format';
 import { weightChangeAt } from '../lib/weightChange';
 /**
@@ -34,6 +35,8 @@ export type ReconSource = {
   offset?: number;
   /** Document text right before the fragment: «Peso 72. 5 kg» may arrive split as «Peso 72.» and «5 kg». See `textBefore`. */
   before?: string;
+  /** Document text right after it: «Varón de 60 años» may be the start of «Varón de 60 años, 65». See `textAfter`. */
+  after?: string;
   /** Structured value typed by the clinician in a form field (already in the field unit). */
   field?: ReconField;
   /** Read only this field from the fragment. */
@@ -90,6 +93,10 @@ export function textBefore(docs: readonly { id: string; text: string }[], item: 
   const lead = (docs.find(doc => doc.id === item.docId)?.text ?? '').slice(Math.max(0, item.start - 60), item.start).normalize('NFC');
   return lead;
 }
+export function textAfter(docs: readonly { id: string; text: string }[], item: { docId: string; end: number; edited: boolean; manual: boolean }): string {
+  if (item.edited || item.manual) return '';
+  return (docs.find(doc => doc.id === item.docId)?.text ?? '').slice(item.end, item.end + 60).normalize('NFC');
+}
 
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const num = (value: string) => {const n=parseDecimal(value);return n===null?value:String(n);};
@@ -135,6 +142,11 @@ const TEMPERATURE_MARK = /(?<![\p{L}\d])t\u00aa/gu;
  * own first value, or «Glucemia 110 - 310 mg/dL» would lose the 110. */
 const closedText = (folded: string, field: ReconField) =>
   (field === 'weight' || field === 'age' ? separateMeasurementsInPlace(folded.replace(TEMPERATURE_MARK, 'hb')) : folded).replace(CLOSED_DATE, (_, date: string, gap: string) => date + ';'.padEnd(gap.length));
+/** The years written from `start` to `end` of the document are not clearly the age. */
+export const isWrittenAgeUnclear = (text: string, start: number, end: number): boolean => {
+  const lead = fold(text.slice(0, start)), age = fold(text.slice(start, end));
+  return isAgeUnclear(closedText(lead + age + fold(text.slice(end)), 'age'), lead.length, lead.length + age.length);
+};
 /** The whole figure, sign included, that ends right before the tail. */
 const DETACHED_HEAD = /(?:[\d\ufffd][\d\s.,'\u2019\u2018`\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufffd\uff0c\uff0e-]*|[+\u2212\uff0b\uff0d\u2010-\u2015-][\s.,\u2010-\u2015-]*)$/u;
 
@@ -194,6 +206,7 @@ export function observationsOf(written: ReconSource): ReconObservation[] {
     const closed = closedText(folded, pattern.field);
     const lead = source.before ?? '';
     const whole = lead ? closedText(fold(lead) + folded, pattern.field) : closed;
+    const around = pattern.field === 'age' ? closedText(fold(lead) + folded + fold(source.after ?? ''), 'age') : '';
     for (const found of closed.matchAll(pattern.re)) {
       // HC-PR221-CLN-01 (Gemini ADV-06; not the identity ADV-06 of engine.defects): «ClCr 28 vs 45 mL/min», «Peso 78 vs 80 kg», «28-45 mL/min»: every value that shares the unit
       // written after the last one is read too, with that unit, so both reach the reconciliation (conflict) instead of only the last.
@@ -250,7 +263,7 @@ export function observationsOf(written: ReconSource): ReconObservation[] {
       const upTo = lead.length + at, asWritten = (fold(lead) + folded).slice(0, upTo);
       const headText = pattern.field === 'bp' || match !== first ? null : pattern.field === 'weight' && UNFINISHED_WEIGHT.test(asWritten) ? asWritten : isDetachedRemainder(whole, upTo) && (wholeOnly || !/[a-z]\s+[-\u2010-\u2015]\s+$/.test(asWritten)) ? whole.slice(0, upTo) : null;
       const head = headText === null ? null : DETACHED_HEAD.exec(headText) ?? { 0: '', index: upTo };
-      const numeric=head||wholeOnly&&match===found&&hasAlternativeAfter(closed,match)?null:/\d-$/.test(before)?parseDecimal(match[1]??''):parseMatchedDecimal(closed,match);
+      const numeric=head||wholeOnly&&match===found&&hasAlternativeAfter(closed,match)||pattern.field==='age'&&isAgeUnclear(around,upTo,upTo+match[0].length)?null:/\d-$/.test(before)?parseDecimal(match[1]??''):parseMatchedDecimal(closed,match);
       // Compare the written decimal before Number can round it onto either boundary.
       const outsideWeight=pattern.field==='weight'&&numeric!==null&&
         (compareDecimals(match[1]??'','1')<0||compareDecimals(match[1]??'','180')>0);

@@ -248,6 +248,11 @@ describe('therapeutic flow result', () => {
     fireEvent.click(box.getByRole('button', { name: THERAPY_COPY[language].flowDoseConfirm.replace('{dose}', '10') }));
     expect(onInfusion).toHaveBeenCalledExactlyOnceWith({ dose_mcg_min: 10 });
     cleanup();
+    // A dose that is written and not understood is asked for in the language of the screen, and none is offered.
+    const unread = await renderFlowResult({ ...refused, issues: [{ code: 'FLOW_DOSE_REWRITE_REQUIRED', severity: 'REVIEW', message: 'SYNTHETIC' }], flow: { ...refused.flow, recognized: { ...recognized, drug: 'isoprenaline' } } }, language);
+    expect(unread.getByText(THERAPY_COPY[language].flowDoseRewrite)).toBeVisible();
+    expect(unread.queryByTestId('flow-dose-confirm')).toBeNull();
+    cleanup();
     // Any other refusal offers no dose, even with one recognised.
     const other = await renderFlowResult({ ...refused, issues: [{ code: 'OTHER', severity: 'STOP', message: 'SYNTHETIC' }] }, language);
     expect(other.queryByTestId('flow-dose-confirm')).toBeNull();

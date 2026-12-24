@@ -11,7 +11,9 @@ import { episodePlanFacts } from '../treatment-plans/episodePlanFacts';
 import { offeredFastWeight, offeredWeight } from './writtenWeight';
 
 it('captures all 288 independent audit inputs through real readers', () => {
-  const rows = cases.map(({ n, text, expected_server: expected }) => {
+  const rows = cases.map(({ n, text, expected_server }) => {
+    // n 253, «DM2, 80 años»: years after a chronic condition are not offered as the age (owner contract of 24/12/2026). The annex is kept as delivered.
+    const expected = n === 253 ? { ...expected_server, age: null } : expected_server;
     const fast = resolveFast(text);
     const direct = reconcile([{ id: 'synthetic', docId: 'd', order: 1, text }]);
     const history = buildClinicalHistory(upsertDoc(emptyState(), makeDoc({ id: 'd', name: 'Synthetic', kind: 'paste', text }))).reconciliation;

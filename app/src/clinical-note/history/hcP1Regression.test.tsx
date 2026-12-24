@@ -153,7 +153,8 @@ describe('HC-LIBRE-01 · the history survives tab changes; a new episode starts 
     addBatch(AG_BATCH_1);
     addBatch(AG_BATCH_2);
     fireEvent.change(screen.getByTestId('hc-input'), { target: { value: 'borrador sin añadir' } });
-    // Reconciliation is required before any dependent use, then confirmed explicitly.
+    // Reconciliation is required before any dependent use, then confirmed explicitly, with the sentences it was read from.
+    expect(screen.getByTestId('hc-recon-quote-weight').textContent).toMatch(/«[^»]*78 kg[^»]*».*«[^»]*80 kg[^»]*»/s);
     expect(within(screen.getByTestId('hc-recon-weight')).getByTestId('hc-recon-superseded').textContent).toContain('78 kg');
     fireEvent.click(screen.getByTestId('hc-recon-confirm-weight'));
     expect(screen.getByTestId('hc-recon-confirmed').textContent).toContain('80 kg');

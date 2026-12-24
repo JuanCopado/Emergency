@@ -102,7 +102,7 @@ describe('FAST inline existing calculators', () => {
   it('pre-fills age and weight in the pediatric form without ticking any confirmation', async () => {
     stubFetch();
     const user = userEvent.setup();
-    await open('amoxicilina 18 meses 11 kg');
+    await open('amoxicilina, 18 meses, 11 kg');
     await user.click(screen.getByTestId('fast-weight-confirm-11'));
     await user.click(screen.getByTestId('fast-age-confirm'));
     await user.click(await screen.findByTestId('fast-inline-ped:amoxicillin'));

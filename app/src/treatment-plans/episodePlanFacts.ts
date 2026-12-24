@@ -11,7 +11,7 @@ import type {ClinicalNotePayload} from '../clinical-note/types';
 import {reviewNoteMedication} from '../clinical-note/medicationReview';
 import {isStrictGeneralAllergyNegation} from '../clinical-note/allergyStatus';
 import {resolveFast} from '../lib/fastResolver';
-import {reconcile, textBefore, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
+import {reconcile, textAfter, textBefore, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
 
 type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'onsetMinutes'|'nihss'|'careSetting'|'allergy'|'recentAnticoagulant'|'egfr';
 type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null;
@@ -452,7 +452,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const staleItems=new Set(note.flags.filter(flag=>flag.code==='outdated').flatMap(flag=>flag.itemKeys));
   current.filter(item=>{const date=effectiveDate(item);return !staleItems.has(item.key)&&(!note.referenceDate||date===null||date===note.referenceDate);})
     .forEach((item,index)=>{
-      reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,before:textBefore(written,item),order:index+1});
+      reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,before:textBefore(written,item),after:textAfter(written,item),order:index+1});
       const range=currentSegments.get(item.key);
       if(range)reconSources.push({id:item.key,text:item.text.slice(...range),docId:item.docId,offset:item.start+range[0],order:index+1,only:'weight'});
     });

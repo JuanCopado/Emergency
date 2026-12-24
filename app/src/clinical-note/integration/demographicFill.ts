@@ -4,6 +4,7 @@
  * Nunca sobrescribe, nunca infiere (la demografía del motor solo reconoce palabras de sexo y edades escritas) y no
  * completa nada si hay valores discordantes, si el fragmento está escrito con duda o si procede de antecedentes familiares.
  */
+import { isWrittenAgeUnclear } from '../factReconciliation';
 import { findDemographics, type IntegratedNote, type IntegrationState } from './engine';
 
 /** A clause and every text that follows one of its colons: «Motivo: tos.\nEdad: 15 años» is read as «Edad: 15 años»
@@ -74,17 +75,20 @@ type Candidate<V> = { value: V; quote: string; source: string };
 export function demographicFill(note: IntegratedNote, state: IntegrationState, current: CurrentDemographics): DemographicFill {
   const ages: Candidate<number>[] = [];
   const sexes: Candidate<'male' | 'female'>[] = [];
+  let unclearAge = false;
   for (const item of note.items) {
     if (!item.demographics || item.edited || item.scope !== 'current' || item.superseded || item.resolved || item.uncertain || item.negated) continue;
     const doc = state.docs.find(candidate => candidate.id === item.docId);
     const source = doc?.name ?? item.docId;
     const quoteOf = (start: number, end: number) => (doc?.text.slice(start, end) ?? '').trim();
     const { age, sex } = item.demographics;
+    if (age && doc && isWrittenAgeUnclear(doc.text, age.start, age.end)) unclearAge = true;
     if (age) ages.push({ value: age.value, quote: quoteOf(age.start, age.end) || age.raw, source });
     if (sex) sexes.push({ value: sex.value, quote: quoteOf(sex.start, sex.end) || sex.raw, source });
   }
   const conflicts: DemographicFill['conflicts'] = [];
   const written = writtenValues(state, note);
+  if (unclearAge) written.doubtful.add('age');
   const unique = <V>(field: 'age' | 'sex', list: Candidate<V>[]): Candidate<V> | null => {
     const values = new Set<unknown>([...list.map(entry => entry.value), ...(field === 'age' ? written.ages : written.sexes)]);
     if (written.doubtful.has(field) || values.size > 1) { conflicts.push(field); return null; }

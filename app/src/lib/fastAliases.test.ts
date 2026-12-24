@@ -71,9 +71,11 @@ describe('FAST written dose candidate', () => {
 
 describe('FAST age in months', () => {
   it('reads an age written in months without deriving it from years', () => {
-    expect(resolveFast('amoxicilina 18 meses 11 kg')).toMatchObject({ ageMonths: 18, ageYears: null, weightKg: null, weightOptions: ['11'] });
-    expect(resolveFast('amoxicillin 18 months').ageMonths).toBe(18);
-    expect(resolveFast('布洛芬 6个月').ageMonths).toBe(6);
+    expect(resolveFast('amoxicilina, 18 meses, 11 kg')).toMatchObject({ ageMonths: 18, ageYears: null, weightKg: null, weightOptions: ['11'] });
+    expect(resolveFast('amoxicillin, 18 months').ageMonths).toBe(18);
+    expect(resolveFast('患者 6个月，布洛芬').ageMonths).toBe(6);
+    // Next to a medicine the months may be how long it is given: they are asked for, not offered (contract of 24/12/2026).
+    for (const text of ['amoxicilina 18 meses 11 kg', 'isoniazida 6 meses', 'tos de 3 meses']) expect(resolveFast(text), text).toMatchObject({ ageMonths: null, ambiguities: ['age'] });
     expect(resolveFast('amoxicilina 3 años').ageMonths).toBeNull();
   });
   it('marks two different ages in months as ambiguous', () => {
@@ -104,7 +106,7 @@ describe('dictated unit words', () => {
 
 describe('age shorthand and allergy mentions', () => {
   it('reads "82a" as years only when attached to the number', () => {
-    expect(resolveFast('perf isoproterenol BAV 3er grado 82a').ageYears).toBe(82);
+    expect(resolveFast('perf isoproterenol BAV 3er grado, 82a').ageYears).toBe(82);
     expect(resolveFast('administrar 70 a 80 mg').ageYears).toBeNull();
   });
   it('surfaces a named allergen for review and ignores a negated one', () => {

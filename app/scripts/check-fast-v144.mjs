@@ -59,7 +59,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   report.journeys.push({ id: 'clinical-score', inline: 'PASS' });
 
   // 4. Pediatric catalogue: drug chosen from the text, confirmed age in months and weight pre-filled after the physician picks the regimen.
-  await openFast(page, base, 'amoxicilina 18 meses 11 kg');
+  await openFast(page, base, 'amoxicilina, 18 meses, 11 kg');
   await page.getByTestId('fast-weight-confirm-11').check();
   await page.getByTestId('fast-age-confirm').check();
   await page.getByTestId('fast-inline-ped:amoxicillin').click();

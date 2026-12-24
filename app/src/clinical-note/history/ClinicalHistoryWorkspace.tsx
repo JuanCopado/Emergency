@@ -246,6 +246,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
                       <button key={value} type="button" className="btn-ghost ml-1 min-h-[44px]" data-testid={`hc-recon-confirm-${entry.field}`}
                         onClick={() => confirmValue(entry, value)}>{entry.status === 'conflicted' ? copy.use(show(entry, value)) : copy.confirm(entry.field === 'allergy' || entry.field === 'anticoagulation' ? '' : show(entry, value)).trim()}</button>
                     ))}
+                    {entry.needsReview && (entry.field === 'age' || entry.field === 'weight') && <span className="block text-xs text-muted" data-testid={`hc-recon-quote-${entry.field}`}>{[...new Set(entry.observations.map(observation => observation.literal))].map(literal => <span key={literal} className="block">«{literal}»</span>)}</span>}
                   </li>
                 ))}
               </ul>

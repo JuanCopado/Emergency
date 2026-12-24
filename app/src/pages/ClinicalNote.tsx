@@ -219,7 +219,7 @@ function ClinicalNoteEditor(){
    const handoff=peekCaseHandoff('note');
    if(handoff){
      changeFlowQuery(handoff.query.slice(0,400));
-     if(handoff.age&&!age.trim()){setAgeUnit(handoff.age.unit);setNoteNumber('age',handoff.numericEntries?.age??String(handoff.age.value),handoff.age.unit);}
+     if(handoff.age&&!age.trim()){setAgeUnit(handoff.age.unit);setNoteNumber('age',handoff.numericEntries?.age??String(handoff.age.value),handoff.age.unit);setAgeFromText('fast');}
      if(handoff.weightKg!==undefined&&!therapyWeight.trim()) setNoteNumber('therapyWeight',handoff.numericEntries?.weight??String(handoff.weightKg),'kg');
      if(handoff.allergens.length&&!allergies.trim()) setAllergies(handoff.allergens.map((allergen:string)=>`${allergen} [?]`).join('\n'));
      clearCaseHandoff();
@@ -237,7 +237,7 @@ function ClinicalNoteEditor(){
  const [fastCalcs,setFastCalcs]=useState(()=>recallCalculations());
  const previousFastLanguage=useRef(i18n.resolvedLanguage);
  useEffect(()=>{if(previousFastLanguage.current!==i18n.resolvedLanguage){previousFastLanguage.current=i18n.resolvedLanguage;clearCalculations();setFastCalcs([]);dropFlowDose();}},[i18n.resolvedLanguage]);
- const [age,setAge]=useNoteDraftField('age'); const [sex,setSex]=useNoteDraftField('sex');
+ const [age,setAge]=useNoteDraftField('age'); const [ageFromText,setAgeFromText]=useNoteDraftField('ageFromText'); const [sex,setSex]=useNoteDraftField('sex');
  const [ageUnit,setAgeUnit]=useNoteDraftField('ageUnit');
  const [demographicsProvenance,setDemographicsProvenance]=useNoteDraftField('demographicsProvenance');
  const [origin,setOrigin]=useNoteDraftField('origin'); const [chief,setChief]=useNoteDraftField('chief'); const [hpi,setHpi]=useNoteDraftField('hpi');
@@ -290,7 +290,7 @@ function ClinicalNoteEditor(){
  const latestFlowQuery=useRef('');
  function changeFlowQuery(value:string){
    // A dose confirmed for one request is never carried to another.
-   if(latestFlowQuery.current!==value.trim())dropFlowDose();
+   if(latestFlowQuery.current!==value.trim()){dropFlowDose();if(ageFromText==='fast')setNoteNumber('age','',ageUnit);}
    latestFlowQuery.current=value.trim();
    setFlowQuery(value);
  }
@@ -471,7 +471,7 @@ function ClinicalNoteEditor(){
  // F4: fills only fields that are still empty, with the literal quote kept as provenance; never overwrites.
  function applyDemographics(fill:DemographicFill){
    const next={age:demographicsProvenance?.age??null,sex:demographicsProvenance?.sex??null};
-   if(fill.age&&!age.trim()){setAgeUnit('years');setAge(String(fill.age.value));next.age=fill.age;}
+   if(fill.age&&!age.trim()){setAgeUnit('years');setAge(String(fill.age.value));setAgeFromText('text');next.age=fill.age;}
    if(fill.sex&&(sex==='unknown'||!sex)){setSex(fill.sex.value);next.sex=fill.sex;}
    if(next.age!==(demographicsProvenance?.age??null)||next.sex!==(demographicsProvenance?.sex??null)){setDemographicsProvenance(next);touch();}
  }
