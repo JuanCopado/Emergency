@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 103,
-  "dose_statements": 1857,
-  "cited": 539,
-  "pending_fields": 1318,
+  "dose_statements": 1859,
+  "cited": 540,
+  "pending_fields": 1319,
   "by_support": {
    "all_cited_in_bullet": 7,
    "module_primary_source_only": 96,
@@ -414,13 +414,14 @@
    "module_id": "potassium-emergencies",
    "registry_primary_source": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7",
    "registry_status": "green",
-   "bullets": 6,
-   "dose_statements": 5,
-   "cited": 1,
+   "bullets": 8,
+   "dose_statements": 7,
+   "cited": 2,
    "pending_evidence_fields": [
     "For hyperkalemic ECG toxicity outside cardiac arrest, give calcium gluconate 10% 30 mL IV over 10 minutes; in cardiac arrest/peri-arrest, give calcium chloride 10% 10 mL IV over 5 minutes. Reassess the ECG and repeat cal",
+    "**Check the calcium salt; the UKKA dose is 6.8 mmol, not only a volume:** UKKA July 2026 (16.2a, 2C; Appendix 4A) equates 10 mL of calcium chloride 10% with 30 mL of calcium gluconate 10% because its chloride syringe con",
     "For severe hyperkalemia (K at least 6.5 mmol/L), use the UKKA July 2026 hospital algorithm: soluble insulin 10 units in glucose 25 g by IV infusion over 15--30 minutes; consider the same regimen for K 6.0--6.4 according ",
-    "Add nebulized salbutamol 10--20 mg for moderate/severe hyperkalemia, but never use it as monotherapy. Remove potassium with dialysis when indicated; consider sodium zirconium cyclosilicate for acute severe hyperkalemia a",
+    "Add nebulized salbutamol 10--20 mg for moderate/severe hyperkalemia, but never use it as monotherapy. Remove potassium with dialysis when indicated; use sodium zirconium cyclosilicate in the emergency management of sever",
     "For hypokalemia, identify symptoms, ECG change, magnesium deficiency, renal function and ongoing losses. Prefer oral replacement when safe. For IV potassium, use a ready-prepared solution when possible; a usual monitored"
    ],
    "field_support": "module_primary_source_only"
@@ -1898,7 +1899,7 @@
   },
   {
    "module_id": "diabetic-ketoacidosis-hhs",
-   "registry_primary_source": "ADA Standards2026 section16; joint adult hyperglycemic crises consensus2024",
+   "registry_primary_source": "ADA Standards2027 section16; joint adult hyperglycemic crises consensus2024",
    "registry_status": "green",
    "bullets": 117,
    "dose_statements": 91,
