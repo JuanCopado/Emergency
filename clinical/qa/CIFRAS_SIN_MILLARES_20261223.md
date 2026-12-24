@@ -7,13 +7,14 @@
 - **Meningitis:** el tronco (`5902f40`, PR #357) trajo antes una `v3_claude` con contenido clínico nuevo (SARM); queda byte a byte y el formato es la `v4_claude`, derivada de ella.
 - **Sepsis y pancreatitis (integración del tronco `64b00624`, 24/12/2026):** el tronco trajo una `v7_claude` de sepsis (PR #366) y una `v10_claude` de pancreatitis (PR #364) con contenido clínico nuevo, derivadas de versiones con separador. Quedan byte a byte y el formato pasa a ser la `v8_claude` y la `v11_claude`, derivadas de ellas: las mismas 6 y 3 cifras.
 - **Fournier (integración del tronco `17d3cbf3`, 24/12/2026):** el tronco trajo una `v5_claude` del perfil de fascitis necrosante y Fournier (PR #370) con dos cifras con separador (`3.000 mg` y `1.000 mg`). Queda byte a byte y se añade su revisión de formato, la `v6_claude`. El total pasa de 27 perfiles y 124 cifras a 28 y 126.
+- **Cetoacidosis y trauma grave (integración del tronco `8aaf3759`, 24/12/2026):** el tronco trajo una `v4_claude` de cetoacidosis y una `v2_claude` de trauma grave (PR #368) con contenido clínico nuevo y con el mismo nombre que dos revisiones de formato de esta rama. Quedan byte a byte y el formato se rehace encima: `v5_claude` y `v3_claude`, con las mismas 2 y 3 cifras. El total sigue en 28 perfiles y 126 cifras. `4,565 mmol` (calcio en 10 mL de cloruro cálcico; también en la `v2_claude` de hiperpotasemia) es un decimal con coma: no se toca y la prueba lo reconoce.
 - **Punteros:** preparaciones de adjudicación (P1 por lotes y v6), `CANDIDATE_FILES_V6`, matriz de alta `v5_claude` (la v4 queda intacta; solo mueve tres punteros).
 - **App:** `adultPlanSources.json`, 9 cifras; en TEP/TVP, sepsis e ictus cambian también `profileVersion` y `source` (ruta, huella y commit).
 
 | Perfil (versión anterior → nueva) | Cifras |
 |---|---:|
 | `tx-anaphylaxis-adult-pediatric` (v2 → v3) | 1 |
-| `tx-dka-hhs-adult` (v3 → v4) | 2 |
+| `tx-dka-hhs-adult` (v4 → v5) | 2 |
 | `tx-sepsis-septic-shock-adult` (v7 → v8) | 6 |
 | `tx-acute-ischemic-stroke-adult` (v2 → v3) | 5 |
 | `tx-status-epilepticus-adult-pediatric` (v4 → v5) | 29 |
@@ -21,7 +22,7 @@
 | `tx-nste-acs-adult` (v2 → v3) | 3 |
 | `tx-acute-adrenal-crisis-adult` (v2 → v3) | 1 |
 | `tx-acetaminophen-and-opioid-overdose-adult` (v1 → v2) | 1 |
-| `tx-major-trauma-hemorrhagic-shock-adult` (v1 → v2) | 3 |
+| `tx-major-trauma-hemorrhagic-shock-adult` (v2 → v3) | 3 |
 | `tx-acute-pancreatitis-and-cholangitis-adult` (v10 → v11) | 3 |
 | `tx-thyroid-storm-and-myxedema-coma-adult` (v4 → v5) | 2 |
 | `tx-pediatric-bronchiolitis-and-febrile-infant-sepsis` (v2 → v3) | 1 |
@@ -150,8 +151,8 @@ Cifras con un grupo de tres dígitos tras punto o coma.
 | `profile-candidates-p1-batch1/anaphylaxis_adult_pediatric_v2.json` | 119 | 1.000 | `equilibrado): adultos '500–1.000 mL' (repetible según respue` | MILLAR SEGURO | reescrito en `v3` |
 | `profile-candidates-p1-batch1/dka_hhs_adult_v2.json` | 104 | 1.000 | `oide equilibrado) a **'500–1.000 mL/h'** durante las primera` | MILLAR SEGURO | histórico: versión superada |
 | `profile-candidates-p1-batch1/dka_hhs_adult_v2.json` | 134 | 1.000 | `ristaloide isotónico ('500–1.000 mL/h' inicial ajustado a he` | MILLAR SEGURO | histórico: versión superada |
-| `profile-candidates-p1-batch1/dka_hhs_adult_v3.json` | 109 | 1.000 | `oide equilibrado) a **'500–1.000 mL/h'** durante las primera` | MILLAR SEGURO | reescrito en `v4` |
-| `profile-candidates-p1-batch1/dka_hhs_adult_v3.json` | 139 | 1.000 | `ristaloide isotónico ('500–1.000 mL/h' inicial ajustado a he` | MILLAR SEGURO | reescrito en `v4` |
+| `profile-candidates-p1-batch1/dka_hhs_adult_v3.json` | 109 | 1.000 | `oide equilibrado) a **'500–1.000 mL/h'** durante las primera` | MILLAR SEGURO | histórico: superada por la `v4` clínica del tronco |
+| `profile-candidates-p1-batch1/dka_hhs_adult_v3.json` | 139 | 1.000 | `ristaloide isotónico ('500–1.000 mL/h' inicial ajustado a he` | MILLAR SEGURO | histórico: superada por la `v4` clínica del tronco |
 | `profile-candidates-p1-batch1/dka_hhs_adult_v3_claude.json` | 104 | 1.000 | `oide equilibrado) a **'500–1.000 mL/h'** durante las primera` | MILLAR SEGURO | histórico: versión superada |
 | `profile-candidates-p1-batch1/dka_hhs_adult_v3_claude.json` | 134 | 1.000 | `ristaloide isotónico ('500–1.000 mL/h' inicial ajustado a he` | MILLAR SEGURO | histórico: versión superada |
 | `profile-candidates-p1-batch10/cardiac_tamponade_tension_pneumothorax_and_fulminant_myocarditis_adult_v2.json` | 89 | 1.000 | `r **metilprednisolona '500–1.000 mg/d' IV** precoz en sospec` | MILLAR SEGURO | reescrito en `v3` |
@@ -273,9 +274,9 @@ Cifras con un grupo de tres dígitos tras punto o coma.
 | `profile-candidates-p1-batch3/nste_acs_adult_v2.json` | 113 | 1.000 | `usión '12–15 UI/kg/h' máx '1.000 UI/h'; guarda '5×' vial '1 ` | MILLAR SEGURO | reescrito en `v3` |
 | `profile-candidates-p1-batch3/nste_acs_adult_v2.json` | 281 | 25.000 | `AAS IV) & Heparina Sódica '25.000 U.I./5 mL (5 %)' INFARMED ` | MILLAR SEGURO | reescrito en `v3` |
 | `profile-candidates-p1-batch4/acetaminophen_and_opioid_overdose_adult_v1.json` | 89 | 1.000 | `'4 h', (3) '100 mg/kg' en '1.000 mL' en '16 h'. **Alternativ` | MILLAR SEGURO | reescrito en `v2` |
-| `profile-candidates-p1-batch4/major_trauma_hemorrhagic_shock_adult_v1.json` | 95 | 50.000 | `–2,0 g/L'**, plaquetas '>= 50.000/µL' o **'>= 100.000/µL' si` | MILLAR SEGURO | reescrito en `v2` |
-| `profile-candidates-p1-batch4/major_trauma_hemorrhagic_shock_adult_v1.json` | 95 | 100.000 | `as '>= 50.000/µL' o **'>= 100.000/µL' si TCE**). Restringir ` | MILLAR SEGURO | reescrito en `v2` |
-| `profile-candidates-p1-batch4/major_trauma_hemorrhagic_shock_adult_v1.json` | 175 | 100.000 | `10 mmHg') + plaquetas '>= 100.000/µL'."` | MILLAR SEGURO | reescrito en `v2` |
+| `profile-candidates-p1-batch4/major_trauma_hemorrhagic_shock_adult_v1.json` | 95 | 50.000 | `–2,0 g/L'**, plaquetas '>= 50.000/µL' o **'>= 100.000/µL' si` | MILLAR SEGURO | histórico: superada por la `v2` clínica del tronco |
+| `profile-candidates-p1-batch4/major_trauma_hemorrhagic_shock_adult_v1.json` | 95 | 100.000 | `as '>= 50.000/µL' o **'>= 100.000/µL' si TCE**). Restringir ` | MILLAR SEGURO | histórico: superada por la `v2` clínica del tronco |
+| `profile-candidates-p1-batch4/major_trauma_hemorrhagic_shock_adult_v1.json` | 175 | 100.000 | `10 mmHg') + plaquetas '>= 100.000/µL'."` | MILLAR SEGURO | histórico: superada por la `v2` clínica del tronco |
 | `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v9_claude.json` | 111 | 3.000 | `dad, por peso real, máximo 3.000 mg; B-II) y texto de admini` | MILLAR SEGURO | histórico: superada por la `v10` clínica del tronco |
 | `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v9_claude.json` | 111 | 1.000 | `o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos rea` | MILLAR SEGURO | histórico: superada por la `v10` clínica del tronco |
 | `profile-candidates-p1-batch5/acute_pancreatitis_and_cholangitis_adult_v9_claude.json` | 863 | 3.000 | `icos por peso real, máximo 3.000 mg (B-II), en infección gra` | MILLAR SEGURO | histórico: superada por la `v10` clínica del tronco |
@@ -671,3 +672,13 @@ Cifras de las dos versiones clínicas que trajo el tronco; no entran en los recu
 |---|---:|---|---|---|---|
 | `profile-candidates-p1-batch8/sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v5_claude.json` | 98 | 3.000 | `dad, por peso real, máximo 3.000 mg; B-II) y texto de admini` | MILLAR SEGURO | reescrito en `v6` |
 | `profile-candidates-p1-batch8/sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v5_claude.json` | 98 | 1.000 | `o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos rea` | MILLAR SEGURO | reescrito en `v6` |
+
+## Integración del tronco `8aaf3759` · 24/12/2026
+
+| Archivo | Línea | Cifra | Contexto (60 caracteres) | Clase | Estado |
+|---|---:|---|---|---|---|
+| `profile-candidates-p1-batch1/dka_hhs_adult_v4_claude.json` | 114 | 1.000 | `oide equilibrado) a **'500–1.000 mL/h'** durante las primera` | MILLAR SEGURO | reescrito en `v5` |
+| `profile-candidates-p1-batch1/dka_hhs_adult_v4_claude.json` | 144 | 1.000 | `ristaloide isotónico ('500–1.000 mL/h' inicial ajustado a he` | MILLAR SEGURO | reescrito en `v5` |
+| `profile-candidates-p1-batch4/major_trauma_hemorrhagic_shock_adult_v2_claude.json` | 95 | 50.000 | `–2,0 g/L'**, plaquetas '>= 50.000/µL' o **'>= 100.000/µL' si` | MILLAR SEGURO | reescrito en `v3` |
+| `profile-candidates-p1-batch4/major_trauma_hemorrhagic_shock_adult_v2_claude.json` | 95 | 100.000 | `as '>= 50.000/µL' o **'>= 100.000/µL' si TCE**). Restringir ` | MILLAR SEGURO | reescrito en `v3` |
+| `profile-candidates-p1-batch4/major_trauma_hemorrhagic_shock_adult_v2_claude.json` | 175 | 100.000 | `10 mmHg') + plaquetas '>= 100.000/µL'."` | MILLAR SEGURO | reescrito en `v3` |

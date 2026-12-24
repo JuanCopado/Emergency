@@ -25,6 +25,7 @@ DECIMALS = {
     "106,045",  # mg of doxycycline monohydrate = 100 mg of base
     "161,569",  # mg of sucrose per coated tablet
     "2,213",    # g of sucrose per sachet (fosfomycin)
+    "4,565",    # mmol of calcium in 10 mL of calcium chloride (183 mg; decimal comma)
 }
 
 
@@ -48,7 +49,7 @@ class FiguresWithoutThousandsSeparator(unittest.TestCase):
     def test_the_detector_tells_thousands_from_decimals(self):
         for text in ("máx `3.000 mg`", "`500–1.000 mL/h`", "`1,000 / 5,000 USP units/mL`", "`1,000` vs `5,000 USP units/mL`", "plaquetas `< 100.000/µL`", "ANC `> 4.000`", "25.000 U.I./5 mL"):
             self.assertTrue(offending(text), text)
-        for text in ("máx `3000 mg`", "0.375 micrograms/kg/min", "0,002 mg", "0.125 mg", "106,045 mg", "[p103,104]", "1,5 g"):
+        for text in ("máx `3000 mg`", "0.375 micrograms/kg/min", "0,002 mg", "0.125 mg", "106,045 mg", "4,565 mmol", "[p103,104]", "1,5 g"):
             self.assertEqual(offending(text), [], text)
 
     def test_current_profiles_and_app_copy_have_no_thousands_separator(self):

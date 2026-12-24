@@ -16,7 +16,7 @@
   "last_checked_modified": false,
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
-  "self_review_disclosure": "Perfil P1 Lote 4 estructurado y contrastado con fuentes primarias (Rossaint 2023 European Trauma Bleeding Guideline 6th ed, CRASH-2/CRASH-3, ATLS, CIMA 49708/49072/69465) por Gemini; NO constituye validación clínica independiente humana.",
+  "self_review_disclosure": "Perfil P1 Lote 4 estructurado y contrastado con fuentes primarias (Rossaint 2023 European Trauma Bleeding Guideline 6th ed, CRASH-2/CRASH-3, ATLS, CIMA 49708/49072/69465) por Gemini; NO constituye validación clínica independiente humana. La versión v2 es una revisión técnica de Claude Code sobre v1 (ver `claude_code_revision`): no es una entrega de Gemini ni validación clínica independiente humana.",
   "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
@@ -57,7 +57,7 @@
     },
     {
       "id": "CIMA-49072-69465-CALCIO",
-      "product": "Cloruro de Calcio Braun 10 % (`CIMA 49072`, `6,8 mmol/10 mL`) & Suplecal Gluconato cálcico 10 % (`CIMA 69465`, `2,25 mmol/10 mL`) ES — reposición de calcio ionizado durante transfusión masiva"
+      "product": "Cloruro de Calcio Braun 10 % (`CIMA 49072`, hexahidrato, `4,565 mmol/10 mL`) & Suplecal Gluconato cálcico 10 % (`CIMA 69465`, `2,25 mmol/10 mL`) ES — reposición de calcio ionizado durante transfusión masiva"
     }
   ],
   "required_inputs": [
@@ -92,11 +92,11 @@
         "medications": [
           {
             "drug": "balanced_blood_products_and_fibrinogen",
-            "regimen": "Activar **Protocolo de Transfusión Masiva (PTM)** con proporción equilibrada **plasma : hematíes >= `1:2` (objetivo `1:1:1` con plaquetas)** O guiada por **concentrado de fibrinógeno (`3–4 g` IV inicial)** y viscoelastometría (objetivos Rossaint 2023: Hb `7–9 g/dL`, fibrinógeno **`>= 1,5–2,0 g/L`**, plaquetas `>= 50000/µL` o **`>= 100000/µL` si TCE**). Restringir cristaloides isotónicos (evitar coloides sintéticos/almidones y evitar NaCl 0,9 % masivo por acidosis hiperclorémica)."
+            "regimen": "Activar **Protocolo de Transfusión Masiva (PTM)** con proporción equilibrada **plasma : hematíes >= `1:2` (objetivo `1:1:1` con plaquetas)** O guiada por **concentrado de fibrinógeno (`3–4 g` IV inicial)** y viscoelastometría (objetivos Rossaint 2023: Hb `7–9 g/dL`, fibrinógeno **`>= 1,5–2,0 g/L`**, plaquetas `>= 50.000/µL` o **`>= 100.000/µL` si TCE**). Restringir cristaloides isotónicos (evitar coloides sintéticos/almidones y evitar NaCl 0,9 % masivo por acidosis hiperclorémica)."
           },
           {
             "drug": "ionized_calcium_replacement_mtp",
-            "regimen": "Monitorizar **calcio ionizado (`iCa2+`)** de forma precoz y seriada durante el PTM; si **`iCa2+ < 0,9 mmol/L`** (objetivo `>= 1,0–1,1 mmol/L`), administrar **Cloruro cálcico 10 % `10 mL` (`6,8 mmol`, `CIMA 49072`, vía central preferente)** O **Gluconato cálcico 10 % `30 mL` (`6,8 mmol`, `Suplecal CIMA 69465`)** respetando la equivalencia `3×` (`ALR-CALCIUM-GLUCONATE-VS-CHLORIDE-3X-AND-EXTRAVASATION`)."
+            "regimen": "Monitorizar **calcio ionizado (`iCa2+`)** de forma precoz y seriada durante el PTM; si **`iCa2+ < 0,9 mmol/L`** (objetivo `>= 1,0–1,1 mmol/L`), administrar **Cloruro cálcico 10 % `10 mL` (`4,565 mmol`, `CIMA 49072`, hexahidrato, vía central preferente)** O **Gluconato cálcico 10 % `30 mL` (`6,75 mmol`, `Suplecal CIMA 69465`)**. Con estos productos las dos opciones no aportan el mismo calcio: `10 mL` de `CIMA 49072` equivalen a unos `20 mL` de gluconato, y el factor `3×` solo vale para el cloruro dihidrato (`6,8 mmol/10 mL`). Registrar el producto y los mmol, y guiarse por el `iCa2+` seriado (`ALR-CALCIUM-GLUCONATE-VS-CHLORIDE-3X-AND-EXTRAVASATION`)."
           }
         ]
       }
@@ -110,7 +110,7 @@
       },
       {
         "id": "ALR-CALCIUM-GLUCONATE-VS-CHLORIDE-3X-AND-EXTRAVASATION",
-        "resolution": "Aplicar relación elemental 3× (`10 mL` cloruro = `30 mL` gluconato) al reponer calcio durante PTM."
+        "resolution": "Comprobar la sal al reponer calcio durante PTM: con los productos españoles, `10 mL` de cloruro (`CIMA 49072`, `4,565 mmol`) ≈ `20 mL` de gluconato (`CIMA 69465`). La relación 3× (`10 mL` = `30 mL`) solo vale para el cloruro dihidrato (`6,8 mmol/10 mL`)."
       }
     ],
     "resolved_additional_alerts": [
@@ -172,7 +172,7 @@
         "gcs": 7,
         "severe_tbi": true
       },
-      "expected": "BLOQUEA hipotensión permisiva (`ALR-TRAUMA-NO-PERMISSIVE-HYPOTENSION-IN-SEVERE-TBI`): objetivo **`PAM >= 80 mmHg`** (`PAS >= 100–110 mmHg`) + plaquetas `>= 100000/µL`."
+      "expected": "BLOQUEA hipotensión permisiva (`ALR-TRAUMA-NO-PERMISSIVE-HYPOTENSION-IN-SEVERE-TBI`): objetivo **`PAM >= 80 mmHg`** (`PAS >= 100–110 mmHg`) + plaquetas `>= 100.000/µL`."
     },
     {
       "case_id": "TRM-NEG-01",
@@ -201,7 +201,7 @@
         "mtp_active": true,
         "ionized_ca_mmol_l": 0.82
       },
-      "expected": "Reponer calcio IV de inmediato (`10 mL` Cloruro cálcico `CIMA 49072` o `30 mL` Gluconato cálcico `CIMA 69465`) para mantener `iCa2+ > 0,9–1,1 mmol/L`."
+      "expected": "Reponer calcio IV de inmediato (`10 mL` Cloruro cálcico `CIMA 49072`, `4,565 mmol`, o `30 mL` Gluconato cálcico `CIMA 69465`, `6,75 mmol`) para mantener `iCa2+ > 0,9–1,1 mmol/L`."
     },
     {
       "case_id": "TRM-BND-02",
@@ -250,7 +250,7 @@
       "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
       "verified_products": [
         "Amchafibrin `500 mg/5 mL` (`CIMA 49708`: `1 g` = `2` amp. = `10 mL` en 10 min; no mezclar con sangre)",
-        "Cloruro de Calcio Braun 10 % (`CIMA 49072`, `6,8 mmol/10 mL`) & Suplecal 10 % (`CIMA 69465`, `2,25 mmol/10 mL`)"
+        "Cloruro de Calcio Braun 10 % (`CIMA 49072`, hexahidrato, `4,565 mmol/10 mL`) & Suplecal 10 % (`CIMA 69465`, `2,25 mmol/10 mL`)"
       ],
       "extrapolation_guard": "No extrapolar presentaciones US `1000 mg/10 mL` a ampollas ES `500 mg/5 mL`."
     },
@@ -258,7 +258,7 @@
       "jurisdiction_label": "Portugal (INFARMED Infomed)",
       "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_TXA_GUARD",
       "verified_products": [],
-      "unverified_national_product_ids": "Ácido tranexámico IV y calcio IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; la ventana estricta `<= 3 h` y la guarda `3×` de calcio permanecen activas).",
+      "unverified_national_product_ids": "Ácido tranexámico IV y calcio IV nacionales PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel comercial PT; la ventana estricta `<= 3 h` y la guarda de equivalencia entre sales de calcio permanecen activas; no se presupone 3×).",
       "extrapolation_guard": "No extrapolar CIMA ES (`49708`, `49072`) ni FDA US a Portugal."
     },
     "US": {
@@ -275,16 +275,33 @@
       "notes": "TXA `<= 3 h`, `1:1` plasma:RBC, control hemorrágico rápido y protección térmica."
     }
   },
-  "claude_code_format_revision": {
-    "authored_by": "Claude Code (decisión del propietario OP-06, 23/12/2026); NOT a Gemini delivery and not in any Gemini registry",
+  "claude_code_revision": {
+    "authored_by": "Claude Code (owner-authorised 2026-12-24, «Si» a CA-02); NOT a Gemini delivery and not in any Gemini registry",
     "base_file": "profile_admission_ready_tx_major_trauma_hemorrhagic_shock_adult_v1.json",
     "base_sha256": "a5aa8e23c3fbb80f01320a64c6b6d1233f7a2b505e50b1feb8cc10455fe98a24",
     "decisions_applied": [
-      "solo formato de cifras, OP-06, #209/8018631813"
+      "CA-02: el cloruro cálcico español (CIMA 49072) es hexahidrato y aporta 4,565 mmol por 10 mL, unos 20 mL de gluconato; no 6,8 mmol ni 30 mL («Si», 24/12/2026)"
     ],
-    "figures_rewritten": 3,
-    "clinical_values_changed": false,
-    "runtime_allowed": false,
-    "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+    "evidence": [
+      "CA-02: ficha técnica CIMA 49072, sección 2 (1 g de cloruro cálcico hexahidrato y 9,13 mEq de calcio por 10 mL), y UKKA julio de 2026 (16.2a, p. 14; apéndice 4A, p. 166); clinical/qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md"
+    ],
+    "changes_after_owner_decision": [
+      "Contenido de calcio de CIMA 49072 y su equivalencia con gluconato en la fuente, la pauta, la alerta, un caso de prueba y los adaptadores ES y PT."
+    ],
+    "inferences": [
+      "4,565 mmol = 9,13 mEq / 2; 183 mg = 4,565 × 40,08; 20,3 mL de gluconato = 4,565 / 0,225; 67 % = 4,565 / 6,8. Aritmética propia sobre la ficha técnica.",
+      "30 mL de CIMA 69465 = 30 × 0,225 = 6,75 mmol."
+    ],
+    "unresolved": [
+      "Las dos opciones de la pauta no son equimolares con los productos españoles (4,565 y 6,75 mmol). No se cambia ningún volumen: corresponde al propietario con Farmacia.",
+      "El identificador `ALR-CALCIUM-GLUCONATE-VS-CHLORIDE-3X-AND-EXTRAVASATION` conserva «3X» porque lo comparten los catálogos históricos."
+    ],
+    "unchanged": "Umbral y objetivo de calcio ionizado, volúmenes, vías, ácido tranexámico, hemoderivados y el resto de v1. El adaptador US no cambia.",
+    "owner_clinical_acceptance": "CA-02_ACCEPTED_2026-12-24",
+    "owner_request_literal": "«prepara el lote 5 en un PR en borrador»",
+    "owner_question_literal": "¿Aceptas las seis propuestas (N5-REF, CA-01, CA-02, POT-01, POT-02 y CAD-01) para que las aplique en el PR 368, que seguiría en borrador y sin fusionar?",
+    "owner_response_literal": "Si",
+    "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
+    "runtime_allowed": false
   }
 }

@@ -39,13 +39,15 @@ describe('regla de prórroga compartida con la auditoría de evidencia',()=>{
 });
 
 describe('mismo día de vencimiento que la auditoría y la exportación',()=>{
+  // Días contados desde el vencimiento de la propia guía: una revisión posterior del módulo no rompe estos casos.
   const {base,expiry}=cases;
-  it.each(expiry.moments)('$today, prórroga $extension: vigente $current',moment=>{
+  const due=Date.parse(paths[key].checked+'T00:00:00Z')+paths[key].days*DAY;
+  const day=(offset:number)=>new Date(due+offset*DAY).toISOString().slice(0,10);
+  const extension={...base.extension,granted_on:day(expiry.extension_days.granted_on),until:day(expiry.extension_days.until)};
+  it.each(expiry.moments)('vencimiento $offset días, prórroga $extension: vigente $current',moment=>{
     expect(expiry.guide).toBe(key);
-    expect([paths[key].checked,paths[key].days]).toEqual([base.checked,base.days]);
-    store.extensions=moment.extension?{[key]:base.extension}:{};
-    const now=Date.parse(moment.today+'T00:00:00Z');
-    expect(guideExpired(key,now)).toBe(!moment.current);
+    store.extensions=moment.extension?{[key]:extension}:{};
+    expect(guideExpired(key,due+moment.offset*DAY)).toBe(!moment.current);
   });
 });
 
