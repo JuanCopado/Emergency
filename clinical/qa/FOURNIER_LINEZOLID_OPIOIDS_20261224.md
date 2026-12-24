@@ -65,6 +65,6 @@ Respuesta literal del propietario a «¿Aceptas FOU-01 a FOU-05 (SÍ o NO a cada
 - **Añadido de la ficha:** el bloqueo con IMAO (§4.3), que v3 no recogía. Ya se aplica en pancreatitis y meningitis. La excepción FOU-03 no lo alcanza.
 - **Inferencias:** casi todos estos pacientes reciben opioides, así que linezolid queda como excepción; la sepsis y la anestesia pueden enmascarar o simular el síndrome serotoninérgico.
 - **Coste asumido:** más carbapenémicos y más pacientes expuestos a vancomicina.
-- **Sin pauta:** cuánto esperar para dar un opioide tras linezolid; qué opioide elegir; máximo de la carga de vancomicina en este perfil; alternativa si no pueden usarse vancomicina, clindamicina ni linezolid.
+- **Sin pauta:** cuánto esperar para dar un opioide tras linezolid; qué opioide elegir; máximo de la carga de vancomicina en este perfil (resuelto en v5, [FOU-06](FOURNIER_VANCOMYCIN_LOADING_20261224.md)); alternativa si no pueden usarse vancomicina, clindamicina ni linezolid.
 - **Límite de lectura:** texto completo solo de Mitwally y Dorazio; del resto, el resumen. Casi todos son retrospectivos y pequeños.
 - CIMA 80027 sigue citada en el perfil de agitación y síndrome serotoninérgico, el catálogo de alertas y los adaptadores nacionales (entregas de Gemini). No se han tocado.
