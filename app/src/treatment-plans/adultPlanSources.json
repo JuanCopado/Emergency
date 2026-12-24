@@ -719,11 +719,11 @@
     "key": "sepsis-shock",
     "title": "Sepsis y shock séptico",
     "profileId": "tx-sepsis-septic-shock-adult",
-    "profileVersion": "v6",
+    "profileVersion": "v7",
     "source": {
-      "path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v6_claude.json",
-      "sha256": "3e1567e690df1f261ab2bb402c143b849d7b72d1651a45347497aa8dbbff3ec8",
-      "revision": "3bffd151c64c2d615080cf6266a756b025638db4"
+      "path": "clinical/references/profile-candidates-p1-batch2/profile_admission_ready_tx_sepsis_septic_shock_adult_v7_claude.json",
+      "sha256": "80863b848ddf641588a4efc6278f0f6ec8a36d75246c6ee97df50d1d3718b307",
+      "revision": "a8de7b9a127f8f5acaaa31488787ed8e51c379cf"
     },
     "runtimeAllowed": false,
     "admissionStatus": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
@@ -743,7 +743,7 @@
       "initial_measures": [
         "**PAQUETE DE 1.ª HORA (SSC 2021):** obtener `>= 2` juegos de hemocultivos (y cultivos del foco) SIN retrasar antibióticos, medir lactato sérico y relleno capilar, iniciar antibiótico IV empírico de amplio espectro en **`<= 1 hora`** ante shock séptico o alta probabilidad de sepsis (si baja probabilidad SIN shock, reevaluación rápida diagnóstica en `<= 3 h`).",
         "**CONTROL DEL FOCO (Best Practice Statement):** identificar y resolver de forma emergente cualquier foco drenable/quirúrgico (obstrucción urinaria `CONF-10`, fascitis necrosante, empiema, colangitis, catéter infectado).",
-        "**FLUIDOTERAPIA (SSC 2021):** sugerir al menos **`30 mL/kg`** de **cristaloides equilibrados** (preferidos sobre NaCl 0,9 %) en las primeras `3 horas` ante hipoperfusión/shock séptico, guiando la fluidoterapia posterior mediante medidas dinámicas de respuesta a volumen (evitar sobrecarga hídrica en IC/SDRA).",
+        "**FLUIDOTERAPIA (SSC 2021):** sugerir al menos **`30 mL/kg`** de **cristaloides equilibrados** (preferidos sobre NaCl 0,9 %) en las primeras `3 horas` ante hipoperfusión/shock séptico, guiando la fluidoterapia posterior mediante medidas dinámicas de respuesta a volumen (evitar sobrecarga hídrica en IC/SDRA). Calcular con el peso real; con el ajustado o ideal si IMC >30 kg/m² (SSC 2026).",
         "**GLUCEMIA Y BICARBONATO:** iniciar insulina IV si glucemia `>= 180 mg/dL` (objetivo `144–180 mg/dL`). NO usar bicarbonato sódico rutinario para acidemia láctica por hipoperfusión (solo considerar si `pH <= 7,2` + AKI estadio 2–3).",
         "**ACTUALIZACIÓN SSC 2026 (`sccm.org`, 23/03/2026):** control anatómico del foco idealmente **`<= 6 horas`** tras el diagnóstico (stmt 24); en shock séptico adulto objetivo inicial **`PAM 65 mmHg`** (Fuerte, certeza moderada), con rango inicial razonable **`60–65 mmHg` en adultos `>= 65 años`** (Condicional, certeza baja); corticoides IV en shock séptico con necesidad continua de vasopresores (**SSC 2026 rec. 79**, Condicional, certeza baja)."
       ],

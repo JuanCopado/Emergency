@@ -2565,6 +2565,62 @@
       "owner_response_literal": "Si",
       "owner_response_date": "2026-12-24",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "sepsis-shock",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "SEPSIS-SSC2026-ARISE-20261224",
+      "current_source": "SSC 2026, without its weight basis for the initial volume and without ARISE FLUIDS",
+      "new_source": "SSC 2026 (doi:10.1007/s00134-026-08361-1); ARISE FLUIDS (doi:10.1056/NEJMoa2516225)",
+      "action": "Applied. SEP-01: trial notice, no strategy selected. SEP-02: weight basis, saline with traumatic brain injury, strategy after 30 mL/kg and capillary refill time; the weight basis is also in sepsis profile v7 and its app copy. No drug dose changed. See qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "SI",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "soft-tissue-infections",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "NSTI-WSES-2022-20261224",
+      "current_source": "WSES/SIS-E 2018: source control within 12 h",
+      "new_source": "WSES/GAIS/WSIS/SIS-E/AAST 2022 pathway (doi:10.1186/s13017-022-00406-2): within 6 h",
+      "action": "Applied. PB-01: line 3A-ST32 added and 3A-ST07 points to it. The antibiotic regimens printed in the pathway were not added: they need their own decision. No drug dose changed. See qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "SI",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "urologic-emergencies",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "URO-TIMING-20261224",
+      "current_source": "EAU guidelines 2026, without a link",
+      "new_source": "Observational studies doi:10.56434/j.arch.esp.urol.20267904.76, doi:10.1136/emermed-2025-215067 and doi:10.1186/s12894-026-02119-z; EAU linked only",
+      "action": "Applied. URO-01: imaging must not delay exploration in likely torsion; timing data and related modules added. Not verified: the AUA 2026 statement on infected obstruction. No drug dose changed. See qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "SI",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "trauma-major-hemorrhage",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "TRAUMA-WHOLE-BLOOD-TXA-20261224",
+      "current_source": "European guideline 2023, without the 2026 prehospital whole-blood trials",
+      "new_source": "SWiFT (doi:10.1056/NEJMoa2516043); TOWAR (doi:10.1056/NEJMoa2602167); PATCH-Trauma timing analysis (doi:10.1016/j.annemergmed.2025.06.609)",
+      "action": "Applied. TRA-01: whole-blood trials added. TRA-02: exploratory 90 min analysis added; the 3 h window is unchanged. No drug dose changed. See qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "SI",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }

@@ -5,14 +5,14 @@
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
   "modules": 132,
-  "with_dose_statements": 102,
-  "dose_statements": 1852,
-  "cited": 532,
-  "pending_fields": 1320,
+  "with_dose_statements": 103,
+  "dose_statements": 1857,
+  "cited": 539,
+  "pending_fields": 1318,
   "by_support": {
-   "all_cited_in_bullet": 6,
+   "all_cited_in_bullet": 7,
    "module_primary_source_only": 96,
-   "no_dose_statements": 29,
+   "no_dose_statements": 28,
    "no_module_text": 1
   }
  },
@@ -228,12 +228,11 @@
    "module_id": "sepsis-shock",
    "registry_primary_source": "Surviving Sepsis Campaign adult guideline",
    "registry_status": "green",
-   "bullets": 7,
-   "dose_statements": 4,
-   "cited": 1,
+   "bullets": 8,
+   "dose_statements": 5,
+   "cited": 3,
    "pending_evidence_fields": [
     "Give antimicrobials immediately, ideally within 1 hour, for septic shock or probable/definite sepsis. For possible sepsis without shock, complete a rapid time-limited investigation and give antimicrobials within 3 hours ",
-    "For sepsis-induced hypoperfusion or septic shock, consider at least 30 mL/kg IV crystalloid in the first 3 hours, but individualize and reassess after each increment. Use balanced crystalloid, dynamic response measures a",
     "Start norepinephrine first-line for persistent or unstable hypotension, including through a short, well-sited, frequently checked peripheral line rather than delaying for central access. Initially target MAP 65 mm Hg; in"
    ],
    "field_support": "module_primary_source_only"
@@ -1178,13 +1177,12 @@
    "module_id": "trauma-major-hemorrhage",
    "registry_primary_source": "European trauma sixth edition2023; DGS011/2013 updated2017",
    "registry_status": "green",
-   "bullets": 17,
-   "dose_statements": 8,
-   "cited": 0,
+   "bullets": 18,
+   "dose_statements": 9,
+   "cited": 2,
    "pending_evidence_fields": [
     "**Haemodynamic, fluid and haemoglobin targets (2023 European trauma guideline):** in the initial phase following trauma **without brain injury**, target a restrictive volume-replacement / permissive hypotension strategy ",
     "**Blood-component strategy:** do not hard-code the older DGS pack `4 CE + 4 PFC + 1 CPP` as a universal requirement. The 2023 European trauma guideline supports either (a) fibrinogen concentrate/cryoprecipitate with pRBC",
-    "**Tranexamic acid:** in a trauma patient who is bleeding or at risk of significant bleeding, give as soon as possible and within 3 hours of injury: **1 g IV over 10 min, followed by 1 g IV over 8 h**. Do not substitute t",
     "**Tranexamic acid product labeling and contraindications (off-label in trauma):** trauma use of tranexamic acid is **off-label** relative to national product labeling; Spanish product information (**Amchafibrin 500 mg** ",
     "**Fibrinogen:** treat major bleeding with hypofibrinogenaemia when Clauss fibrinogen is **<=1.5 g/L** or VEM shows functional fibrinogen deficit. The 2023 European guideline suggests an initial **3--4 g fibrinogen concen",
     "**Calcium:** monitor ionised calcium during major trauma/massive transfusion and maintain it in the normal range (approximately **1.1--1.3 mmol/L**). Correct hypocalcaemia promptly; the European guideline prefers calcium",
@@ -1814,11 +1812,11 @@
    "module_id": "urologic-emergencies",
    "registry_primary_source": "EAU guidelines",
    "registry_status": "green",
-   "bullets": 3,
-   "dose_statements": 0,
-   "cited": 0,
+   "bullets": 6,
+   "dose_statements": 2,
+   "cited": 2,
    "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "field_support": "all_cited_in_bullet"
   },
   {
    "module_id": "endocrine-metabolic",
@@ -2260,9 +2258,9 @@
    "module_id": "soft-tissue-infections",
    "registry_primary_source": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
    "registry_status": "green",
-   "bullets": 34,
-   "dose_statements": 9,
-   "cited": 0,
+   "bullets": 35,
+   "dose_statements": 10,
+   "cited": 1,
    "pending_evidence_fields": [
     "**3A-ST02 | WSES/SIS-E 2018 | WSES; international; LRINEC and its limits | suspected necrotizing infection; age not declared | 1C (severity scores in general); LRINEC data ungraded | printed p. 11, 13 / PDF p. 11, 13; 3A",
     "**3A-ST07 | WSES/SIS-E 2018 | WSES; international; timing of source control | high suspicion of necrotizing infection; sepsis or septic shock from NSSTI; age not declared | 1B as printed for the paragraph | printed p. 13",

@@ -3330,10 +3330,12 @@
    "calculators_named": {
     "scales": [],
     "formulas": [
+     "bmi",
      "map"
     ]
    },
    "reachable_by_fast": [
+    "bmi",
     "map"
    ],
    "reachable_by_tests": [],

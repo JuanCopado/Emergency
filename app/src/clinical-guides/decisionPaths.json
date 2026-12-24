@@ -307,7 +307,7 @@
     "reference": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 3
   },
@@ -539,7 +539,7 @@
     "reference": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 1
   },
@@ -1245,7 +1245,7 @@
     "reference": "https://link.springer.com/article/10.1186/s13054-023-04327-7",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 3
   },
@@ -1842,7 +1842,7 @@
     "reference": null,
     "extra": "https://uroweb.org/guidelines/urolithiasis/chapter/guidelines",
     "access": "missing",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 90,
     "pending": 0
   },
@@ -2227,7 +2227,7 @@
     "reference": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 0
   },
