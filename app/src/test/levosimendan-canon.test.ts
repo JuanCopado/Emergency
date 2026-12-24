@@ -7,7 +7,7 @@ const canon = readFileSync(resolve(process.cwd(), '../clinical/modules/cardiovas
 const drug = data.drugs.find((d) => d.id === 'levosimendan')!;
 
 describe('levosimendan: the app says what the accepted canon says', () => {
-  it.each(['severe hypotension/tachycardia', 'significant mechanical obstruction of ventricular filling or emptying', 'history of torsades de pointes', 'CrCl below 30 mL/min', 'severe hepatic impairment'])('contraindication: %s', (text) => {
+  it.each(['hypersensitivity to levosimendan or any of the excipients', 'severe hypotension/tachycardia', 'significant mechanical obstruction of ventricular filling or emptying', 'history of torsades de pointes', 'CrCl below 30 mL/min', 'severe hepatic impairment'])('contraindication: %s', (text) => {
     expect(canon).toContain(text);
     expect(drug.contraindications.join(' ')).toContain(text);
   });
@@ -25,6 +25,17 @@ describe('levosimendan: the app says what the accepted canon says', () => {
     }
     expect(canon).toContain('for at least 4--5 days after the end of the infusion');
     expect(cautions).toContain('for at least 4-5 days after the end of the infusion');
+  });
+  it.each(['correct severe hypovolemia and low serum potassium before the infusion, and monitor serum potassium during treatment', 'use with caution and strict ECG monitoring with ongoing coronary ischemia, a prolonged QT interval of any cause or medicines that prolong it', 'use with caution with atrial fibrillation with rapid ventricular response or potentially life-threatening arrhythmias', 'levosimendan has not been studied in cardiogenic shock'])('section 4.4 precaution: %s', (text) => {
+    expect(canon).toContain(text);
+    expect(drug.cautions.join(' ')).toContain(text);
+  });
+  it('canon only: reconciles cardiogenic-shock use with the SmPC', () => {
+    expect(canon).toContain('levosimendan has not been studied in cardiogenic shock. The SmPC therefore does not support use in cardiogenic shock. ACC 2025 Table 2 (2I-V044; ungraded, descriptive; not FDA approved for clinical use in the United States) lists levosimendan among agents used in cardiogenic shock with a range of 0.05--0.2 micrograms/kg/min, without a loading dose, starting dose or duration; this listing is not a recommendation. The 0.1 micrograms/kg/min and 24 hours above come from SmPC section 4.2, for acutely decompensated severe chronic heart failure, not from ACC 2025 (owner decision 2026-12-24).');
+    expect(canon).toContain('pathway, where any use is outside the SmPC, no loading dose is used. SmPC infusion (section 4.2), for acutely decompensated severe chronic heart failure: 0.1 micrograms/kg/min (range 0.05--0.2) for a recommended 24 hours.');
+    expect(canon).toContain('SmPC infusion arithmetic, not a `cardiogenic-shock` regimen, 70 kg at 0.1 micrograms/kg/min: 0.1 x 70 x 60 = 420 micrograms/h; 420 / 25 = 16.8 mL/h');
+    expect(canon).toContain('ACC 2025 (p. 11) advises using vasoactive medications in cardiogenic shock at the lowest possible dose that supports adequate perfusion and for the shortest possible duration; its Table 2 shows decreased systemic vascular resistance and blood pressure with levosimendan, and the SmPC contraindicates levosimendan in severe hypotension (section 4.3) (owner decision 2026-12-24).');
+    expect(drug.cautions.join(' ')).not.toContain('2I-V044');
   });
   it('keeps the dose', () => {
     expect(drug.dosing.loading).toMatchObject({ doseMin: 6, doseMax: 12, durationMin: 10, optional: true });
