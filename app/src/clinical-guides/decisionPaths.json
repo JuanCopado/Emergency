@@ -330,7 +330,7 @@
     "reference": "https://das.uk.com/new-das-2025-intubation-guidelines/",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 1
   },
@@ -1383,7 +1383,7 @@
     "reference": "https://doi.org/10.1093/ajrccm/aamag302",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 0
   },
@@ -1406,7 +1406,7 @@
     "reference": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 4
   },
@@ -1426,10 +1426,10 @@
       "oxygen-therapy-emergency",
       "noninvasive-ventilation"
     ],
-    "reference": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
+    "reference": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 4
   },
@@ -1451,7 +1451,7 @@
     "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10289864/",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 1
   },
@@ -1473,7 +1473,7 @@
     "reference": "https://www.brit-thoracic.org.uk/clinical-resources/clinical-information-by-subject/oxygen/",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 0
   },
@@ -1496,7 +1496,7 @@
     "reference": "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
     "extra": "https://publications.ersnet.org/lookup/pmid/34649974",
     "access": "pending",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 2
   },
@@ -1519,7 +1519,7 @@
     "reference": "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
     "extra": "https://member.thoracic.org/statements/resources/cc/niv-guidelines.pdf",
     "access": "pending",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 2
   },
@@ -1541,7 +1541,7 @@
     "reference": "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 0
   },
