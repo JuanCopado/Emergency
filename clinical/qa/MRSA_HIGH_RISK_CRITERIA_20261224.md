@@ -1,6 +1,6 @@
 # Definición de «alto riesgo de SARM» en sepsis, pancreatitis y Fournier · 24/12/2026
 
-ID: MRSA-HIGH-RISK-CRITERIA-20261224 v1 · Decisiones SRG-01 a SRG-05 · Perfiles del adulto: sepsis v8, pancreatitis v11 e infección necrosante/Fournier v6. Las versiones anteriores se conservan byte a byte.
+ID: MRSA-HIGH-RISK-CRITERIA-20261224 v1 · Decisiones SRG-01 a SRG-05 · Perfiles del adulto: sepsis v9, pancreatitis v12 e infección necrosante/Fournier v7. Las versiones anteriores se conservan byte a byte.
 Petición del propietario: «Preparar la evidencia». Respuesta literal a «¿Aceptas SRG-01 a SRG-05?», 24/12/2026: «SÍ a SRG-01 a SRG-05». No activa nada. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 ## Qué faltaba
@@ -36,16 +36,18 @@ Los tres perfiles usaban «alto riesgo de SARM» sin definirlo. En sepsis decide
 ## Qué cambia
 
 - El mismo texto en los tres perfiles, como dato requerido `high_mrsa_risk_criteria`, y una entrada de discrepancias común. Ninguna dosis cambia.
-- **Sepsis v8:** la condición de vancomicina remite a los criterios. La recomendación de SSC 2021 figura como buena práctica; antes decía «Fuerte», que no es su grado.
-- **Pancreatitis v11:** SRG-04 no sirve para suspender la vancomicina de la opción C, porque su indicación (NEC-11) incluye enterococo y otros grampositivos. Es una consecuencia del alcance de SRG-04, que solo trata de SARM.
-- **Fournier v6:** la cobertura de SARM sigue siendo para todos; los criterios deciden el máximo de la carga.
+- **Sepsis v9:** la condición de vancomicina remite a los criterios. La recomendación de SSC 2021 figura como buena práctica; antes decía «Fuerte», que no es su grado.
+- **Pancreatitis v12:** SRG-04 no sirve para suspender la vancomicina de la opción C, porque su indicación (NEC-11) incluye enterococo y otros grampositivos. Es una consecuencia del alcance de SRG-04, que solo trata de SARM.
+- **Fournier v7:** la cobertura de SARM sigue siendo para todos; los criterios deciden el máximo de la carga.
 - **App, plan de sepsis:** el campo de cobertura de SARM muestra los criterios como ayuda. No selecciona ni deduce nada. El campo homónimo de neumonía grave no cambia: queda fuera de este alcance.
 
 | Perfil | Archivo | SHA-256 |
 | --- | --- | --- |
-| tx-sepsis-septic-shock-adult v8 | `profile_admission_ready_tx_sepsis_septic_shock_adult_v8_claude.json` | `a1a5d8d4530209029a41376aa38e566426650c4b801590c64f3fc3b3d421b968` |
-| tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult v6 | `profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v6_claude.json` | `0ab9b00d0bef490dcf5b61af58a11d794b5db9adc19e575de3d4549470c85a67` |
-| tx-acute-pancreatitis-and-cholangitis-adult v11 | `profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v11_claude.json` | `6c3034440bf7be6f7ecead8113dd5155aec7bf6f38bcd8531bb49336e822d009` |
+| tx-sepsis-septic-shock-adult v9 | `profile_admission_ready_tx_sepsis_septic_shock_adult_v9_claude.json` | `715cca5736a30e06306ae7d9de4374621a013a6aba29ade5b490dc54d980410f` |
+| tx-acute-pancreatitis-and-cholangitis-adult v12 | `profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v12_claude.json` | `e469be1496a1ae5c84b91b33b3033554c763e23295396b908e978f4f355816af` |
+| tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult v7 | `profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v7_claude.json` | `35b3b9f93fee585ef31dedd02b243285fa4093c3390be89cc314cb96f0ef882a` |
+
+La numeración salta una versión: sepsis v8, pancreatitis v11 y Fournier v6 son revisiones de formato de cifras (OP-06) que entraron antes en el tronco. Estos perfiles parten de ellas; el texto aceptado no cambia. Registro: `clinical/references/claude-profile-revisions-20261224-sarm.json`.
 
 ## Alcance y límites
 

@@ -38,7 +38,7 @@ class CalciumAndDkaProfiles(unittest.TestCase):
             for name, digest in ((revision["file"], revision["sha256"]), (revision["base_file"], revision["base_sha256"])):
                 self.assertEqual(hashlib.sha256((directory / name).read_bytes()).hexdigest(), digest, name)
             row = ROWS[pid]
-            self.assertEqual((row["file"], row["structural_problems"], row["material_blockers"]), (revision["file"], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]), pid)
+            self.assertEqual((row["file"], row["structural_problems"], row["material_blockers"]), (revision.get("superseded_by_file", revision["file"]), [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]), pid)
             current = _load(pid, "file")
             note = current["claude_code_revision"]
             self.assertIn("NOT a Gemini delivery", note["authored_by"])

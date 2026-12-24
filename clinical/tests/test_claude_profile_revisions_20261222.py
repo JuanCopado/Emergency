@@ -1,4 +1,4 @@
-"""Claude Code revisions of the pancreatitis profile (2026-12-22 to 2026-12-24, v4 to v11): review-only, derived from the Gemini v3 file, which stays byte for byte."""
+"""Claude Code revisions of the pancreatitis profile (2026-12-22 to 2026-12-24, v4 to v10): review-only, derived from the Gemini v3 file, which stays byte for byte."""
 import hashlib
 import json
 import re
@@ -21,8 +21,9 @@ ALLERGY = "ALR-ALLERGY-BETALACTAM-R1"
 VANCOMYCIN = "ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN"
 LINEZOLID = "ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB"
 MANIFEST = json.loads((ROOT / "references/claude-profile-revisions-20261222.json").read_text(encoding="utf-8"))
-V4, V5, V6, V7, V8, V9, V10, REVISION = MANIFEST["revisions"]
+V4, V5, V6, V7, V8, V9, REVISION = MANIFEST["revisions"]
 DIRECTORY = ROOT / "references" / REVISION["dir"]
+SRG = {r["supersedes_file"]: r["file"] for r in json.loads((ROOT / "references/claude-profile-revisions-20261224-sarm.json").read_text(encoding="utf-8"))["revisions"]}  # later revision, SRG-01 to SRG-05
 ROW = next(r for r in closure.p1_batches_report(batches=(5,))["profiles"] if r["profile_id"] == PID)
 
 
@@ -30,7 +31,7 @@ def _load(name):
     return json.loads((DIRECTORY / name).read_text(encoding="utf-8"))
 
 
-BASE, FIFTH, SIXTH, SEVENTH, EIGHTH, NINTH, TENTH, CURRENT = (_load(name) for name in (REVISION["base_file"], V5["file"], V6["file"], V7["file"], V8["file"], V9["file"], V10["file"], ROW["file"]))
+BASE, FIFTH, SIXTH, SEVENTH, EIGHTH, NINTH, CURRENT = (_load(name) for name in (REVISION["base_file"], V5["file"], V6["file"], V7["file"], V8["file"], V9["file"], REVISION["file"]))
 
 
 def _cases(profile):
@@ -45,12 +46,12 @@ class PancreatitisProfile(unittest.TestCase):
     def test_revision_is_hash_pinned_review_only_and_keeps_its_base(self):
         self.assertIs(MANIFEST["runtime_allowed"], False)
         self.assertIn("NOT Gemini deliveries", MANIFEST["provenance"])
-        self.assertEqual(ROW["file"], REVISION["file"])
+        self.assertEqual(ROW["file"], SRG[REVISION["superseded_by_file"]])
         self.assertEqual(ROW["structural_problems"], [])
         self.assertEqual(ROW["material_blockers"], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"])
         for name, digest in [(r["file"], r["sha256"]) for r in MANIFEST["revisions"]] + [(REVISION["base_file"], REVISION["base_sha256"])]:
             self.assertEqual(hashlib.sha256((DIRECTORY / name).read_bytes()).hexdigest(), digest, name)
-        for older, newer in ((V4, V5), (V5, V6), (V6, V7), (V7, V8), (V8, V9), (V9, V10), (V10, REVISION)):
+        for older, newer in ((V4, V5), (V5, V6), (V6, V7), (V7, V8), (V8, V9), (V9, REVISION)):
             self.assertEqual((older["superseded_by_file"], newer["supersedes_file"], newer["supersedes_sha256"]), (newer["file"], older["file"], older["sha256"]))
         note = CURRENT["claude_code_revision"]
         self.assertIn("NOT a Gemini delivery", note["authored_by"])
@@ -347,7 +348,7 @@ class PancreatitisProfile(unittest.TestCase):
             self.assertIn(needle, record)
 
     def test_v10_changes_only_the_serotonergic_contraindication_of_linezolid(self):
-        old, new = json.loads(json.dumps(NINTH)), json.loads(json.dumps(TENTH))
+        old, new = json.loads(json.dumps(NINTH)), json.loads(json.dumps(CURRENT))
         for profile in (old, new):
             for key in ("profile_version", "claude_code_revision", "self_review_disclosure"):
                 profile.pop(key)
@@ -402,11 +403,11 @@ class PancreatitisProfile(unittest.TestCase):
 
     def test_v10_records_the_owner_answer_and_the_limits(self):
         note = CURRENT["claude_code_revision"]
-        self.assertEqual((CURRENT["pending_owner_medical_decisions"], V10["owner_response_literal"], note["owner_response_literal_v10"]), ([], "Si", "Si"))
-        self.assertEqual(V10["owner_question_literal"], note["owner_question_literal_v10"])
-        self.assertTrue(V10["owner_clinical_acceptance"].startswith("LZD-01_ACCEPTED_2026-12-24; NSV-01_AND_NSV-02_ACCEPTED"))
-        record = (ROOT.parent / V10["record"]).read_text(encoding="utf-8")
-        for needle in ("LZD-01", V10["owner_question_literal"], "«Si»", "No autoriza la activación", "Inferencia", "No verificado"):
+        self.assertEqual((CURRENT["pending_owner_medical_decisions"], REVISION["owner_response_literal"], note["owner_response_literal_v10"]), ([], "Si", "Si"))
+        self.assertEqual(REVISION["owner_question_literal"], note["owner_question_literal_v10"])
+        self.assertTrue(REVISION["owner_clinical_acceptance"].startswith("LZD-01_ACCEPTED_2026-12-24; NSV-01_AND_NSV-02_ACCEPTED"))
+        record = (ROOT.parent / REVISION["record"]).read_text(encoding="utf-8")
+        for needle in ("LZD-01", REVISION["owner_question_literal"], "«Si»", "No autoriza la activación", "Inferencia", "No verificado"):
             self.assertIn(needle, record)
 
 

@@ -15,7 +15,7 @@ CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false. Decisión
 | --- | --- |
 | Regla | Una sola para la auditoría y la exportación (`clinical/scripts/evidence_extensions.py`) y su equivalente en la app (`evidenceExtension.ts`). Las dos leen los mismos casos: `clinical/tests/evidence-extension-cases.json` |
 | Más estricta | Se rechazan los campos nulos o que no son texto, las fechas imposibles y la concesión con fecha futura. Una prórroga sobre un módulo que no está en verde es un error de la auditoría |
-| Sin cambios | Desde la concesión, como máximo una ventana de revisión del propio módulo (30, 90, 120 o 180 días, según el módulo); `evidence_reviewed` tiene que ser `false` |
+| Topes (desde el 23/12/2026) | Como máximo 30 días desde la concesión y nunca más allá de 30 días tras el vencimiento, sea cual sea la ventana del módulo; `evidence_reviewed` tiene que ser `false` (ver el apartado del 23/12/2026) |
 | Con prórroga vigente | La guía se puede consultar y cerrar, con un aviso: última revisión real, fin de la prórroga y que hay que consultar las fuentes |
 | Dónde aparece | Guía, propuesta del episodio, nota clínica, referencia impresa, texto vinculado a la nota y al informe, referencias de los PDF y DOCX, y JSON |
 | Propuesta cerrada antes de la prórroga | Deja de ser válida para exportar y hay que revisarla de nuevo, ya con el aviso |
@@ -54,3 +54,21 @@ Carencias, que mantienen el estado PARCIAL:
 - El servidor solo admite como cita canónica ocho guías (`GUIDE_TITLES`) y sus enlaces; las demás no pueden citarse en un plan firmado. Su vigencia la controla la app, como antes.
 - `adult-cardiac-arrest` figura revisada el 19/12/2026 en la app y el 15/12/2026 en el registro. Es anterior a esta entrega y no se cambia aquí.
 - Auditoría independiente de `8dc7c1c3` (OpenCode, SubQ Savant 1.4, 23/12/2026): FAVORABLE CON SALVEDADES, sin bloqueantes. Lo corregido después necesita su propia auditoría. Quien escribió el cambio no lo audita.
+
+## 23/12/2026 · Topes de la prórroga (OP-03 y OP-04)
+
+Decisión del propietario: [#209, comentario 8018631813](https://github.com/JuanCopado/Emergency/issues/209#issuecomment-8018631813). Sustituye el límite anterior de «una ventana de revisión del propio módulo». No concede ni retira ninguna prórroga; las tres registradas siguen válidas.
+
+| Regla | Detalle |
+| --- | --- |
+| Tope por concesión (OP-03) | `until - granted_on` ≤ 30 días |
+| Tope total (OP-04) | `until` ≤ vencimiento + 30 días, con vencimiento = `last_checked` + ventana. Una segunda prórroga del mismo vencimiento no lo supera |
+| Condición retirada | «concedida como máximo una ventana después del vencimiento»: con ventanas de 30 días o más, la implican el tope total y `until` ≥ `granted_on` |
+| Día de vencimiento | App, exportación, auditoría y `check_evidence_registry.py`: vencido desde el inicio del día `last_checked` + ventana. Antes la auditoría y el guion lo daban un día después. Con prórroga, `until` es el último día válido |
+| Forma inválida | `extensions` nulo, lista, ausente o de otro tipo, o documento que no es un objeto: la app y la exportación no aplican ninguna prórroga; la auditoría da error |
+| JSON con sintaxis rota | La app no compila (la importación es estática; falla en cerrado). La exportación no aplica ninguna prórroga; la auditoría da error |
+| Textos obligatorios | Al menos una letra o un número |
+
+La app importa el JSON de forma estática y en ejecución solo comprueba su forma.
+
+Casos compartidos por TypeScript y Python: `clinical/tests/evidence-extension-cases.json`.

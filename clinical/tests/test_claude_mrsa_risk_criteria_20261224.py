@@ -1,4 +1,5 @@
-"""Definition of high MRSA risk (SRG-01 to SRG-05, 2026-12-24): one text shared by the sepsis v8, pancreatitis v11 and necrotizing infection v6 profiles; review-only, no dose changes."""
+"""Definition of high MRSA risk (SRG-01 to SRG-05, 2026-12-24): one text shared by the sepsis v9, pancreatitis v12 and necrotizing infection v7 profiles; review-only, no dose changes."""
+import hashlib
 import json
 import re
 import sys
@@ -11,8 +12,9 @@ import closure_review as closure  # noqa: E402
 
 ANSWER = "SÍ a SRG-01 a SRG-05"
 RULES = [f"SRG-0{n}" for n in range(1, 6)]
-PROFILES = {"tx-sepsis-septic-shock-adult": (2, "20261223", 7, 6), "tx-acute-pancreatitis-and-cholangitis-adult": (5, "20261222", 10, 3),
-            "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult": (8, "20261223", 5, 4)}
+PROFILES = {"tx-sepsis-septic-shock-adult": (2, 8, 6), "tx-acute-pancreatitis-and-cholangitis-adult": (5, 11, 3),
+            "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult": (8, 6, 4)}
+MANIFEST = json.loads((ROOT / "references/claude-profile-revisions-20261224-sarm.json").read_text(encoding="utf-8"))
 HIGH, NOT_MET, UNKNOWN = "Alto riesgo de SARM", "Sin criterio de alto riesgo de SARM", "Riesgo de SARM «no determinado», nunca «bajo riesgo»"
 FACTORS = {"long_term_care", "hemodialysis", "long_term_invasive_device", "chronic_wound", "recurrent_skin_infection_or_chronic_wound", "injection_drug_use",
            "household_mrsa_contact", "mrsa_more_than_12_months_ago"}
@@ -30,12 +32,12 @@ def classify(given):
 
 
 def _load(pid):
-    batch, manifest, previous, added = PROFILES[pid]
+    batch, previous, added = PROFILES[pid]
     row = next(r for r in closure.p1_batches_report(batches=(batch,))["profiles"] if r["profile_id"] == pid)
-    revisions = [r for r in json.loads((ROOT / f"references/claude-profile-revisions-{manifest}.json").read_text(encoding="utf-8"))["revisions"] if r["profile_id"] == pid]
-    directory = ROOT / "references" / revisions[-1]["dir"]
-    current, old = (json.loads((directory / name).read_text(encoding="utf-8")) for name in (row["file"], revisions[-2]["file"]))
-    return row, revisions[-1], current, old, previous, added
+    revision = next(r for r in MANIFEST["revisions"] if r["profile_id"] == pid)
+    directory = ROOT / "references" / revision["dir"]
+    current, old = (json.loads((directory / name).read_text(encoding="utf-8")) for name in (row["file"], revision["supersedes_file"]))
+    return row, revision, current, old, previous, added
 
 
 def _strings(node):
@@ -101,9 +103,14 @@ class MrsaRiskCriteria(unittest.TestCase):
         self.assertIn("no se usa para suspender", lines["tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult"])
 
     def test_revisions_are_review_only_and_record_the_literal_answer(self):
+        self.assertIs(MANIFEST["runtime_allowed"], False)
+        self.assertIn("NOT Gemini deliveries", MANIFEST["provenance"])
+        self.assertEqual({r["profile_id"] for r in MANIFEST["revisions"]}, set(PROFILES))
         for pid in PROFILES:
             row, revision, current, _, previous, _ = _load(pid)
             version, note = f"v{previous + 1}", current["claude_code_revision"]
+            for name, digest in ((revision["file"], revision["sha256"]), (revision["supersedes_file"], revision["supersedes_sha256"])):
+                self.assertEqual(hashlib.sha256((ROOT / "references" / revision["dir"] / name).read_bytes()).hexdigest(), digest, name)
             self.assertEqual((row["file"], row["structural_problems"], row["material_blockers"]), (revision["file"], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]))
             self.assertEqual((revision["version"], current["profile_version"], current["runtime_allowed"], note["runtime_allowed"]), (version, version, False, False))
             self.assertEqual((revision["owner_response_literal"], note[f"owner_response_literal_{version}"]), (ANSWER, ANSWER))

@@ -6,10 +6,12 @@ One rule for the evidence audit and for the export guard. The app applies the sa
 
 import json
 import re
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 EXTENSIONS_FILE = "references/evidence-review-extensions.json"
+# Owner decisions OP-03 and OP-04 (2026-12-23, issue #209, comment 8018631813).
+MAX_EXTENSION_DAYS = 30
 _DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 _REQUIRED_TEXT = ("granted_by", "owner_response_literal", "record", "limitations")
 
@@ -27,28 +29,49 @@ def owner_extension_until(extension, checked: date, max_age: int, today: date) -
     """Return the last day of a valid owner extension of a GREEN review window, or None.
 
     An extension is an explicit, recorded owner decision. It never counts as an
-    evidence review (``evidence_reviewed`` must be literally ``False``), it may
-    not run longer than one further review window, and it must have been granted
-    no later than one window after the original one expired. An extension
-    granted after ``today`` is not valid yet.
+    evidence review (``evidence_reviewed`` must be literally ``False``), and its
+    text fields need at least one letter or number. It lasts at most
+    ``MAX_EXTENSION_DAYS`` from the day it was granted (``until - granted``), and
+    never ends later than ``MAX_EXTENSION_DAYS`` after the review fell due
+    (``checked + max_age``), so a further extension of the same review cannot add
+    to that total. An extension granted after ``today`` is not valid yet.
     """
     if not isinstance(extension, dict) or extension.get("evidence_reviewed") is not False:
         return None
-    if not all(isinstance(extension.get(key), str) and extension[key].strip() for key in _REQUIRED_TEXT):
+    if not all(isinstance(extension.get(key), str) and any(ch.isalnum() for ch in extension[key])
+               for key in _REQUIRED_TEXT):
         return None
     granted, until = _day(extension.get("granted_on")), _day(extension.get("until"))
     if granted is None or until is None:
         return None
-    if until < granted or (until - granted).days > max_age or (granted - checked).days > 2 * max_age:
+    due = checked + timedelta(days=max_age)
+    if until < granted or (until - granted).days > MAX_EXTENSION_DAYS or (until - due).days > MAX_EXTENSION_DAYS:
         return None
     return None if granted > today else until
 
 
-def load_extensions(root: Path) -> dict:
+def read_extensions(root: Path) -> tuple[dict, str | None]:
+    """Return ``(extensions, problem)``. A missing file is not a problem; a malformed one grants nothing."""
     path = root / EXTENSIONS_FILE
     if not path.is_file():
-        return {}
-    return json.loads(path.read_text(encoding="utf-8")).get("extensions", {})
+        return {}, None
+    try:
+        document = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        return {}, f"{EXTENSIONS_FILE}: unreadable JSON ({error}); no owner extension applied"
+    extensions = document.get("extensions") if isinstance(document, dict) else None
+    if not isinstance(extensions, dict):
+        return {}, f"{EXTENSIONS_FILE}: 'extensions' must be an object keyed by module id; no owner extension applied"
+    return extensions, None
+
+
+def load_extensions(root: Path) -> dict:
+    return read_extensions(root)[0]
+
+
+def file_errors(root: Path) -> list[str]:
+    """The explicit audit error for a malformed extensions file."""
+    return [problem for problem in (read_extensions(root)[1],) if problem]
 
 
 def scope_errors(extensions: dict, registry: dict) -> list[str]:

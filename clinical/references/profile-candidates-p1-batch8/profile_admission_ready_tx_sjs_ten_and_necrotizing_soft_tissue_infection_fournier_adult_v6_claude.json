@@ -16,7 +16,7 @@
   "last_checked_modified": false,
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
-  "self_review_disclosure": "Perfil P1 Lote 8 estructurado y contrastado con fuentes primarias (BAD 2016 SJS/TEN, WSES/SIS-E 2018 & 2022 SSTI/NSTI, IDSA 2014 SSTI, CIMA 63669/80027/71601/76308/85651) por Gemini; NO constituye validación clínica independiente humana. Las versiones v4, v5 y v6 son revisiones técnicas de Claude Code derivadas de v3 (ver `claude_code_revision`): no son una entrega de Gemini ni validación clínica independiente humana. En v4, la ficha CIMA 80027 (revocada) se sustituye por CIMA 80679.",
+  "self_review_disclosure": "Perfil P1 Lote 8 estructurado y contrastado con fuentes primarias (BAD 2016 SJS/TEN, WSES/SIS-E 2018 & 2022 SSTI/NSTI, IDSA 2014 SSTI, CIMA 63669/80027/71601/76308/85651) por Gemini; NO constituye validación clínica independiente humana. Las versiones v4 y v5 son revisiones técnicas de Claude Code derivadas de v3 (ver `claude_code_revision`): no son una entrega de Gemini ni validación clínica independiente humana. En v4, la ficha CIMA 80027 (revocada) se sustituye por CIMA 80679.",
   "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
@@ -95,7 +95,7 @@
       "doi": "10.1093/ajhp/zxaa036",
       "pmid": "32191793",
       "url": "https://doi.org/10.1093/ajhp/zxaa036",
-      "verified_locator": "Recomendaciones 10–12 (carga 20–35 mg/kg en críticos y 20–25 mg/kg en obesidad, por peso real, máximo 3.000 mg; B-II) y texto de administración (<= 5 mg/mL; >= 60 min o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos reacciones). Leído el 23/12/2026."
+      "verified_locator": "Recomendaciones 10–12 (carga 20–35 mg/kg en críticos y 20–25 mg/kg en obesidad, por peso real, máximo 3000 mg; B-II) y texto de administración (<= 5 mg/mL; >= 60 min o 10–15 mg/min, >= 1 h por 1000 mg; <= 10 mg/min, menos reacciones). Leído el 23/12/2026."
     },
     {
       "id": "WSES-2022-SSTI-PATHWAYS",
@@ -111,27 +111,6 @@
       "doi": "10.1186/s13054-025-05664-5",
       "url": "https://doi.org/10.1186/s13054-025-05664-5",
       "verified_locator": "Carga de vancomicina `30 mg/kg`, sin máximo; cobertura de SARM solo con factores de riesgo o alta endemicidad. Su velocidad (`<= 1 g/h`) supera la de la ficha y no se adopta. Leído el 24/12/2026."
-    },
-    {
-      "id": "SSC-2021-SEPSIS",
-      "citation": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. Intensive Care Med. 2021.",
-      "doi": "10.1007/s00134-021-06506-y",
-      "url": "https://doi.org/10.1007/s00134-021-06506-y",
-      "verified_locator": "Rec. 17 y 18 y texto de factores de riesgo de SARM. Leído el 24/12/2026."
-    },
-    {
-      "id": "ATS-IDSA-2019-CAP",
-      "citation": "ATS/IDSA. Diagnosis and treatment of adults with community-acquired pneumonia. Am J Respir Crit Care Med. 2019.",
-      "doi": "10.1164/rccm.201908-1581ST",
-      "url": "https://doi.org/10.1164/rccm.201908-1581ST",
-      "verified_locator": "Tabla 4 y rec. 11: factores de riesgo de SARM y desescalada a las 48 h. Leído el 24/12/2026."
-    },
-    {
-      "id": "WSES-2018-SSTI",
-      "citation": "WSES/SIS-E consensus conference: recommendations for the management of skin and soft-tissue infections. World J Emerg Surg. 2018.",
-      "doi": "10.1186/s13017-018-0219-9",
-      "url": "https://doi.org/10.1186/s13017-018-0219-9",
-      "verified_locator": "Umbral de prevalencia de SARM > 20 % (1C), abscesos cutáneos. Leído el 24/12/2026."
     }
   ],
   "required_inputs": [
@@ -141,8 +120,7 @@
     "nsti_hard_signs_and_fournier_perineal_exam (dolor desproporcionado, progresión rápida en horas, bullas hemorrágicas, crepitación, necrosis, anestesia cutánea, inestabilidad -> **QUIRÓFANO INMEDIATO sin esperar TC/RM ni LRINEC**)",
     "serotonergic_meds_active (ISRS, IRSN, tramadol o cualquier otro opioide en curso o previsto, incluidas anestesia y analgesia -> `Linezolid` contraindicado salvo que sea absolutamente necesario -> elegir `Vancomicina + Clindamicina`; IMAO en curso o en las 2 semanas previas -> no usar `Linezolid`)",
     "allergies_with_phenotype (`ALR-ALLERGY-BETALACTAM-R1`)",
-    "high_mrsa_risk_weight_renal_function_and_prior_vancomycin_loading_dose (peso real; alto riesgo de SARM -> carga máxima `3 g`; resto -> `2 g`; carga ya administrada, con dosis y hora -> no repetir ni completar)",
-    "high_mrsa_risk_criteria (definición de «alto riesgo de SARM»: cumplir SRG-01 o SRG-02. SRG-01: basta uno de estos dos: (a) SARM aislado, como infección o colonización, en los últimos 12 meses; (b) hospitalización y antibiótico IV en los últimos 90 días. SRG-02: también hay alto riesgo con dos o más de estos factores: residencia de larga estancia, hemodiálisis, catéter u otro dispositivo invasivo de larga duración, herida crónica o infección cutánea de repetición, uso de drogas inyectadas, contacto domiciliario con SARM, SARM hace más de 12 meses. SRG-03: una prevalencia local de SARM > 20 % en S. aureus invasivos no basta sola, pero reduce a uno los factores exigidos en SRG-02. SRG-04: un cribado nasal negativo no retira la cobertura inicial de SARM si hay alto riesgo; con cultivos negativos, apoya suspenderla a las 48–72 h; en infección necrosante no se usa para suspenderla. SRG-05: si faltan los antecedentes, registrar «no determinado», nunca «bajo riesgo»; consultar cultivos previos y decide el médico, sin retrasar el resto del antibiótico)"
+    "high_mrsa_risk_weight_renal_function_and_prior_vancomycin_loading_dose (peso real; alto riesgo de SARM -> carga máxima `3 g`; resto -> `2 g`; carga ya administrada, con dosis y hora -> no repetir ni completar)"
   ],
   "treatment_and_pharmacological_preparation": {
     "initial_measures": [
@@ -170,7 +148,7 @@
           },
           {
             "drug": "mrsa_plus_antitoxin_ribosomal_inhibition",
-            "regimen": "Seleccionar UNA de las dos combinaciones (NO duplicar inhibición ribosómica innecesaria). **Si recibe o va a recibir opioides, incluidas anestesia y analgesia, elegir (A)** (FOU-02). (A) **Vancomicina IV** (`CIMA 85651`): carga `25–30 mg/kg` de peso real, sin reducir por función renal, máximo **`3 g` con alto riesgo de SARM y `2 g` en el resto** (FOU-06; `high_mrsa_risk_criteria`, SRG-01 a SRG-05); perfusión a **`<= 10 mg/min`** y **`>= 60 min`**, lo que dure más (`200 min` para `2 g`, `300 min` para `3 g`), a **`<= 5 mg/mL`** (`>= 400 mL` para `2 g`, `>= 600 mL` para `3 g`), **sin retrasar la cirugía ni el betalactámico**; si coincide con la anestesia, vigilancia cardíaca estrecha (FOU-07). **Una sola carga:** si también se aplica el perfil `tx-sepsis-septic-shock-adult`, no sumarla, repetirla ni completarla (FOU-08). Después, `15–20 mg/kg` c/8–12 h, máximo `2 g` por dosis y a la misma velocidad, según niveles y función renal (FOU-09) **+ Clindamicina `600–900 mg` IV cada 8 horas** (`Clindamicina Normon CIMA 63669`, efecto antitoxina estreptocócica/estafilocócica; contiene `36 mg` alcohol bencílico/vial de `600 mg`), O (B) **Linezolid `600 mg` IV cada 12 horas** (`Linezolid Normon CIMA 80679`, cubre SARM + efecto antitoxina 50S en un solo fármaco y evita nefrotoxicidad piptaz + vancomicina; **CONTRAINDICADO con serotoninérgicos, incluidos ISRS, IRSN y todos los opioides, salvo que sea absolutamente necesario**, por síndrome serotoninérgico, `ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`). **Excepción (FOU-03):** linezolid con opioide solo si vancomicina o clindamicina no pueden usarse, decidido con UCI o Infecciosas; evitar tramadol, petidina y metadona; vigilar hipertermia, hiperreflexia, descoordinación y deterioro cognitivo y, si aparecen, valorar suspender uno o ambos. **Con noradrenalina u otro vasopresor o dopaminérgico, linezolid solo con control estrecho de la tensión arterial (FOU-05)**. En sospecha de *Vibrio*/*Aeromonas* (agua salada/dulce) añadir **Doxiciclina** o **Ciprofloxacino**."
+            "regimen": "Seleccionar UNA de las dos combinaciones (NO duplicar inhibición ribosómica innecesaria). **Si recibe o va a recibir opioides, incluidas anestesia y analgesia, elegir (A)** (FOU-02). (A) **Vancomicina IV** (`CIMA 85651`): carga `25–30 mg/kg` de peso real, sin reducir por función renal, máximo **`3 g` con alto riesgo de SARM y `2 g` en el resto** (FOU-06); perfusión a **`<= 10 mg/min`** y **`>= 60 min`**, lo que dure más (`200 min` para `2 g`, `300 min` para `3 g`), a **`<= 5 mg/mL`** (`>= 400 mL` para `2 g`, `>= 600 mL` para `3 g`), **sin retrasar la cirugía ni el betalactámico**; si coincide con la anestesia, vigilancia cardíaca estrecha (FOU-07). **Una sola carga:** si también se aplica el perfil `tx-sepsis-septic-shock-adult`, no sumarla, repetirla ni completarla (FOU-08). Después, `15–20 mg/kg` c/8–12 h, máximo `2 g` por dosis y a la misma velocidad, según niveles y función renal (FOU-09) **+ Clindamicina `600–900 mg` IV cada 8 horas** (`Clindamicina Normon CIMA 63669`, efecto antitoxina estreptocócica/estafilocócica; contiene `36 mg` alcohol bencílico/vial de `600 mg`), O (B) **Linezolid `600 mg` IV cada 12 horas** (`Linezolid Normon CIMA 80679`, cubre SARM + efecto antitoxina 50S en un solo fármaco y evita nefrotoxicidad piptaz + vancomicina; **CONTRAINDICADO con serotoninérgicos, incluidos ISRS, IRSN y todos los opioides, salvo que sea absolutamente necesario**, por síndrome serotoninérgico, `ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB`). **Excepción (FOU-03):** linezolid con opioide solo si vancomicina o clindamicina no pueden usarse, decidido con UCI o Infecciosas; evitar tramadol, petidina y metadona; vigilar hipertermia, hiperreflexia, descoordinación y deterioro cognitivo y, si aparecen, valorar suspender uno o ambos. **Con noradrenalina u otro vasopresor o dopaminérgico, linezolid solo con control estrecho de la tensión arterial (FOU-05)**. En sospecha de *Vibrio*/*Aeromonas* (agua salada/dulce) añadir **Doxiciclina** o **Ciprofloxacino**."
           }
         ]
       }
@@ -221,8 +199,7 @@
       "Si se administra vancomicina: niveles pronto, sobre todo si el máximo deja la carga por debajo de `25 mg/kg`, y creatinina y diuresis; las dosis siguientes, según niveles y función renal."
     ],
     "reassessment": [
-      "En NSTI el *second-look* quirúrgico en `24 h` es mandatorio hasta tejido completamente viable.",
-      "Un cribado nasal negativo no se usa para suspender la cobertura de SARM en infección necrosante (SRG-04)."
+      "En NSTI el *second-look* quirúrgico en `24 h` es mandatorio hasta tejido completamente viable."
     ],
     "disposition": {
       "primary_destination": "**Unidad de Grandes Quemados / UCI** (SSJ/NET `> 10 % BSA` o `SCORTEN >= 2`) o **Quirófano emergente + UCI** (NSTI / gangrena de Fournier).",
@@ -455,54 +432,6 @@
         "proposed_infusion_min": 60
       },
       "expected": "BLOQUEO `ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN`: `2000 mg` requieren `>= 200 min` (`<= 10 mg/min`); en `60 min` serían `33,3 mg/min`. No retrasar la cirugía ni el betalactámico por la perfusión."
-    },
-    {
-      "case_id": "SJS-BND-08",
-      "type": "boundary_vancomycin_cap_mrsa_risk_two_factors",
-      "input": {
-        "diagnosis": "fournier_gangrene",
-        "drug": "vancomycin",
-        "srg02_factors": [
-          "injection_drug_use",
-          "recurrent_skin_infection_or_chronic_wound"
-        ]
-      },
-      "expected": "Alto riesgo de SARM (SRG-02): carga máxima `3 g`."
-    },
-    {
-      "case_id": "SJS-BND-09",
-      "type": "boundary_vancomycin_cap_mrsa_risk_single_factor",
-      "input": {
-        "diagnosis": "fournier_gangrene",
-        "drug": "vancomycin",
-        "srg02_factors": [
-          "mrsa_more_than_12_months_ago"
-        ],
-        "local_mrsa_prevalence_percent": 15
-      },
-      "expected": "Sin criterio de alto riesgo de SARM: un solo factor (SRG-02). La cobertura de SARM se mantiene, con carga máxima `2 g`."
-    },
-    {
-      "case_id": "SJS-NEG-08",
-      "type": "negative_nasal_screen_not_used_in_necrotizing_infection",
-      "input": {
-        "diagnosis": "fournier_gangrene",
-        "drug": "vancomycin",
-        "mrsa_isolated_last_12_months": true,
-        "nasal_mrsa_screen": "negative",
-        "cultures": "negative_at_72_h"
-      },
-      "expected": "Alto riesgo de SARM (SRG-01 a): NO suspender la cobertura de SARM por el cribado nasal (SRG-04)."
-    },
-    {
-      "case_id": "SJS-NEG-09",
-      "type": "negative_unknown_history_is_not_low_risk",
-      "input": {
-        "diagnosis": "fournier_gangrene",
-        "drug": "vancomycin",
-        "history_available": false
-      },
-      "expected": "Riesgo de SARM «no determinado», nunca «bajo riesgo» (SRG-05): cubrir SARM igualmente; consultar cultivos previos y el médico decide el máximo de la carga, sin retrasar la cirugía ni el betalactámico."
     }
   ],
   "remaining_external_gates": [
@@ -538,17 +467,6 @@
           "ES_AEMPS_CIMA": "CIMA 85651 §4.2: carga `25–30 mg/kg`, sin máximo propio; `15–20 mg/kg` c/8–12 h, máximo `2 g` por dosis."
         },
         "evidence_based_resolution": "Aceptado por el propietario el 24/12/2026: máximo de 3 g con alto riesgo de SARM y de 2 g en el resto (FOU-06), y una sola carga (FOU-08, inferencia de seguridad). Ninguna guía consultada fija un máximo propio para Fournier y ningún estudio encontrado compara 2 g con 3 g."
-      },
-      {
-        "topic": "Definición de «alto riesgo de SARM»",
-        "positions": {
-          "INTL_SSC_2021": "Rec. 17: cubrir SARM con alto riesgo (declaración de buena práctica). Rec. 18: no cubrirlo con bajo riesgo (débil, calidad baja). Cita factores, incluida la gravedad, sin definición cerrada (doi:10.1007/s00134-021-06506-y).",
-          "INTL_SSC_2026": "Rec. 25 y 26, condicionales, para multirresistentes; leídas solo en el resumen de la SCCM (doi:10.1007/s00134-026-08361-1).",
-          "US_ATS_IDSA_2019": "Neumonía grave: SARM previo, o hospitalización con antibiótico parenteral en 90 días y validación local; no hay puntuación validada (tabla 4 y rec. 11; doi:10.1164/rccm.201908-1581ST).",
-          "EU_SURFAST_2025": "Infección necrosante: basta un factor, incluidos SARM en 12 meses, betalactámico o fluoroquinolona en 3 meses e inmunosupresión (doi:10.1186/s13054-025-05664-5).",
-          "EU_WSES_2018_2022": "Umbral de prevalencia > 20 % en abscesos cutáneos (2018, 1C; doi:10.1186/s13017-018-0219-9) y > 10 % en celulitis purulenta (2022); en infección necrosante, cubrir siempre SARM (2022; doi:10.1186/s13017-022-00406-2)."
-        },
-        "evidence_based_resolution": "Aceptado por el propietario el 24/12/2026: SRG-01 a SRG-05. Son inferencia: extender a otros focos el criterio de hospitalización y antibiótico IV, exigir dos factores, combinar factores y prevalencia, y el plazo de 48–72 h. Ninguna guía consultada da una definición cerrada."
       }
     ],
     "cross_jurisdiction_consultation": {
@@ -610,7 +528,7 @@
     "approved_owner_decisions_reopened": false
   },
   "claude_code_revision": {
-    "authored_by": "Claude Code (owner-authorised 2026-12-24, «SÍ a FOU-01 a FOU-05» and «SÍ a FOU-06 a FOU-09»); v6: «SÍ a SRG-01 a SRG-05», 2026-12-24; NOT a Gemini delivery and not in any Gemini registry",
+    "authored_by": "Claude Code (owner-authorised 2026-12-24, «SÍ a FOU-01 a FOU-05» and «SÍ a FOU-06 a FOU-09»); NOT a Gemini delivery and not in any Gemini registry",
     "base_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v3.json",
     "base_sha256": "30cdcfa9d04c621e9039a5bdbf73c5c45313a9bd43ef9f8e23de79567d546040",
     "decisions_applied": [
@@ -622,54 +540,53 @@
       "FOU-06: carga de vancomicina 25–30 mg/kg de peso real, sin reducir por función renal; máximo 3 g con alto riesgo de SARM y 2 g en el resto («SÍ a FOU-06 a FOU-09», 24/12/2026)",
       "FOU-07: perfusión a ≤10 mg/min y ≥60 min, lo que dure más (2 g en 200 min, 3 g en 300 min), a ≤5 mg/mL (≥400 mL y ≥600 mL); sin retrasar la cirugía ni el betalactámico; si coincide con la anestesia, vigilancia cardíaca estrecha («SÍ a FOU-06 a FOU-09», 24/12/2026)",
       "FOU-08: una sola carga si también se aplica el perfil de sepsis; no sumar, repetir ni completar («SÍ a FOU-06 a FOU-09», 24/12/2026)",
-      "FOU-09: mantenimiento 15–20 mg/kg c/8–12 h, máximo 2 g por dosis, ajustado por niveles y función renal («SÍ a FOU-06 a FOU-09», 24/12/2026)",
-      "SRG-01: basta uno de estos dos: (a) SARM aislado, como infección o colonización, en los últimos 12 meses; (b) hospitalización y antibiótico IV en los últimos 90 días («SÍ a SRG-01 a SRG-05», 24/12/2026)",
-      "SRG-02: también hay alto riesgo con dos o más de estos factores: residencia de larga estancia, hemodiálisis, catéter u otro dispositivo invasivo de larga duración, herida crónica o infección cutánea de repetición, uso de drogas inyectadas, contacto domiciliario con SARM, SARM hace más de 12 meses («SÍ a SRG-01 a SRG-05», 24/12/2026)",
-      "SRG-03: una prevalencia local de SARM > 20 % en S. aureus invasivos no basta sola, pero reduce a uno los factores exigidos en SRG-02 («SÍ a SRG-01 a SRG-05», 24/12/2026)",
-      "SRG-04: un cribado nasal negativo no retira la cobertura inicial de SARM si hay alto riesgo; con cultivos negativos, apoya suspenderla a las 48–72 h; en infección necrosante no se usa para suspenderla («SÍ a SRG-01 a SRG-05», 24/12/2026)",
-      "SRG-05: si faltan los antecedentes, registrar «no determinado», nunca «bajo riesgo»; consultar cultivos previos y decide el médico, sin retrasar el resto del antibiótico («SÍ a SRG-01 a SRG-05», 24/12/2026)"
+      "FOU-09: mantenimiento 15–20 mg/kg c/8–12 h, máximo 2 g por dosis, ajustado por niveles y función renal («SÍ a FOU-06 a FOU-09», 24/12/2026)"
     ],
     "evidence": [
       "FOU-01 a FOU-05: evidencia en clinical/qa/FOURNIER_LINEZOLID_OPIOIDS_20261224.md",
       "Fichas de linezolid IV comercializadas en España (CIMA 64106, 80258, 83053, 80350, 87990, 79295 y 80679), consultadas el 24/12/2026: las siete nombran los opioides; CIMA 80350 solo en §4.5",
       "CIMA 80027: autorización revocada el 25/01/2023 según el registro de CIMA",
-      "FOU-06 a FOU-09: evidencia en clinical/qa/FOURNIER_VANCOMYCIN_LOADING_20261224.md",
-      "SRG-01 a SRG-05: evidencia en clinical/qa/MRSA_HIGH_RISK_CRITERIA_20261224.md"
+      "FOU-06 a FOU-09: evidencia en clinical/qa/FOURNIER_VANCOMYCIN_LOADING_20261224.md"
     ],
     "changes_after_owner_decision": [
       "Dato requerido, betalactámico, opciones A y B, interacciones, vigilancia, una entrada de discrepancias, ficha española de linezolid, productos ES, PT y US, dos casos ajustados y cuatro nuevos.",
-      "v5: pauta de vancomicina de la opción A, un dato requerido, cuatro fuentes, una alerta de velocidad, vigilancia, una entrada de discrepancias, producto español y seis casos.",
-      "v6: definición de «alto riesgo de SARM» (SRG-01 a SRG-05): un dato requerido, una entrada de discrepancias, fuentes, una línea de reevaluación, la remisión desde la pauta y 4 casos. Ninguna dosis cambia."
+      "v5: pauta de vancomicina de la opción A, un dato requerido, cuatro fuentes, una alerta de velocidad, vigilancia, una entrada de discrepancias, producto español y seis casos."
     ],
     "inferences": [
       "Casi todos estos pacientes reciben opioides por la anestesia y la analgesia: en la práctica, linezolid queda como excepción.",
       "Que la sepsis y la anestesia pueden enmascarar o simular el síndrome serotoninérgico no figura en la ficha.",
       "La contraindicación con IMAO procede de §4.3 de la ficha y ya se aplica en los perfiles de pancreatitis y meningitis; la excepción FOU-03 no la alcanza.",
-      "Los minutos y volúmenes de cada carga son cálculo sobre 10 mg/min y 5 mg/mL.",
-      "SRG-01 b fuera de la neumonía, exigir dos factores en SRG-02, la regla combinada de SRG-03 y el plazo de SRG-04 no proceden literalmente de una guía."
+      "Los minutos y volúmenes de cada carga son cálculo sobre 10 mg/min y 5 mg/mL."
     ],
     "unresolved": [
       "Cuánto esperar para dar un opioide si ya se administró linezolid: sin pauta.",
       "Qué opioide elegir si linezolid es imprescindible: sin pauta. Dos fichas de morfina (CIMA 37473 y 82748) la contraindican con IMAO y las de fentanilo no coinciden entre sí.",
-      "SRG-02 puede dejar sin clasificar como alto riesgo a un paciente con un solo factor; SURFAST acepta uno.",
-      "Prevalencia actual de SARM en España y Portugal: no verificada; SRG-03 necesita el dato local.",
-      "SSC 2026: leído solo el resumen de la SCCM.",
+      "Qué es «alto riesgo de SARM»: ningún perfil lo define; criterio clínico.",
       "Alternativa si no pueden usarse vancomicina, clindamicina ni linezolid: sin pauta.",
-      "El perfil de sepsis v8 fija la misma carga con alto riesgo de SARM; no nombra este perfil."
+      "El perfil de sepsis v7 fija la misma carga con alto riesgo de SARM; no nombra este perfil y no se ha tocado."
     ],
-    "unchanged": "Todo lo demás de v5: dosis, máximos, velocidades, productos, interacciones y alertas.",
-    "owner_clinical_acceptance": "SRG-01_TO_SRG-05_ACCEPTED_2026-12-24; FOU-06_TO_FOU-09_ACCEPTED_2026-12-24; FOU-01_TO_FOU-05_ACCEPTED_2026-12-24",
+    "unchanged": "Todo lo demás de v4. Respecto a v3: el resto de dosis e intervalos, el estrato SSJ/NET, la cirugía, los destinos y el resto de alertas.",
+    "owner_clinical_acceptance": "FOU-06_TO_FOU-09_ACCEPTED_2026-12-24; FOU-01_TO_FOU-05_ACCEPTED_2026-12-24",
     "owner_request_literal": "Preparar la evidencia",
     "owner_question_literal": "¿Aceptas FOU-01 a FOU-05 (SÍ o NO a cada una)?",
     "owner_response_literal": "SÍ a FOU-01 a FOU-05",
     "runtime_allowed": false,
-    "supersedes_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v5_claude.json",
-    "supersedes_sha256": "36488aec65e0759a4e2c64a34a18ff917eb5674d089c55b8310f8aa69af97f60",
+    "supersedes_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v4_claude.json",
+    "supersedes_sha256": "e6d87923529da86cffe65a985b813ffe29578467971d7dcc06d21f627d86aff5",
     "owner_request_literal_v5": "Preparar la evidencia del máximo de carga de vancomicina en Fournier",
     "owner_question_literal_v5": "¿Aceptas FOU-06 a FOU-09 para el perfil de Fournier?",
-    "owner_response_literal_v5": "SÍ a FOU-06 a FOU-09",
-    "owner_request_literal_v6": "Preparar la evidencia",
-    "owner_question_literal_v6": "¿Aceptas SRG-01 a SRG-05?",
-    "owner_response_literal_v6": "SÍ a SRG-01 a SRG-05"
+    "owner_response_literal_v5": "SÍ a FOU-06 a FOU-09"
+  },
+  "claude_code_format_revision": {
+    "authored_by": "Claude Code (decisión del propietario OP-06, 23/12/2026); NOT a Gemini delivery and not in any Gemini registry",
+    "base_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v5_claude.json",
+    "base_sha256": "36488aec65e0759a4e2c64a34a18ff917eb5674d089c55b8310f8aa69af97f60",
+    "decisions_applied": [
+      "solo formato de cifras, OP-06, #209/8018631813"
+    ],
+    "figures_rewritten": 2,
+    "clinical_values_changed": false,
+    "runtime_allowed": false,
+    "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
   }
 }

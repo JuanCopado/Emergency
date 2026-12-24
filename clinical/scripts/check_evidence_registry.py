@@ -16,7 +16,7 @@ def check_registry(path):
         window = _review_days(priority, data.get("review_policy", {}), module)
         age = days_since(info["last_checked"])
         stored_status = info.get("status", "yellow")
-        due = age < 0 or age > window or stored_status in ("yellow", "red")
+        due = age < 0 or age >= window or stored_status in ("yellow", "red")
         results.append({
             "module": module,
             "priority": priority,
