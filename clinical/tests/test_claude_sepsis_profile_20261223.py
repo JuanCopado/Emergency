@@ -12,7 +12,7 @@ import closure_review as closure  # noqa: E402
 PID = "tx-sepsis-septic-shock-adult"
 RATE = "ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN"
 MANIFEST = json.loads((ROOT / "references/claude-profile-revisions-20261223.json").read_text(encoding="utf-8"))
-V5, REVISION = MANIFEST["revisions"]
+V5, REVISION = (r for r in MANIFEST["revisions"] if r["profile_id"] == PID)
 DIRECTORY = ROOT / "references" / REVISION["dir"]
 ROW = next(r for r in closure.p1_batches_report(batches=(2,))["profiles"] if r["profile_id"] == PID)
 BASE, FIFTH, CURRENT = (json.loads((DIRECTORY / name).read_text(encoding="utf-8")) for name in (REVISION["base_file"], V5["file"], ROW["file"]))
