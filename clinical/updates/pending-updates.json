@@ -2512,6 +2512,48 @@
       "clinical_release_status": "CLINICALLY_PENDING"
     },
     {
+      "module": "copd-exacerbation",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "EPOC-GOLD-2027-20261224",
+      "current_source": "GOLD 2026 v1.3",
+      "new_source": "GOLD 2027 v1.1 (20 Nov 2026), chapter 4: https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf",
+      "action": "Applied. EPOC-01: citations, registry and app links updated with the same regimens. EPOC-02: cardiovascular risk after an exacerbation added, with the evidence for routine troponin and natriuretic peptide testing described as weak. No drug dose changed. See qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "Si a todo",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "airway-rsi",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "IOT-RSI-TRIAL-20261224",
+      "current_source": "DAS 2025; SCCM RSI 2023, without the 2026 RSI trial",
+      "new_source": "RSI trial (doi:10.1056/NEJMoa2511420) and its secondary analysis (doi:10.1093/ajrccm/aamag666)",
+      "action": "Applied. IOT-01: warning on cardiovascular collapse with ketamine and cortisol suppression with etomidate added, without selecting a drug. Not verified whether the adult Surviving Sepsis Campaign 2026 guideline addresses the induction drug. No drug dose changed. See qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "Si a todo",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "acute-respiratory-failure",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "SDRA-ATS-ESICM-20261224",
+      "current_source": "ATS/ESICM/SCCM 2017 only, for ARDS",
+      "new_source": "ATS 2024 (doi:10.1164/rccm.202311-2011ST, abstract only); ESICM 2023 (doi:10.1007/s00134-023-07050-7)",
+      "action": "Applied. SDRA-01: 2017 lines on recruitment maneuvers and ECMO marked as superseded; later guidance added, with differences on neuromuscular blockers and PEEP kept visible. No drug dose changed. See qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "Si a todo",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
       "module": "pancreatitis",
       "identified_on": "2026-12-24",
       "status": "owner_accepted_reference_applied_release_pending",

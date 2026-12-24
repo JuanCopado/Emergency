@@ -333,6 +333,30 @@ class ModularCoreTests(unittest.TestCase):
                           'Do not give dexamethasone routinely'):
             self.assertIn(invariant, cauda)
 
+    def test_respiratory_reference_review_20261224(self):
+        rsi = ' '.join(load(ROOT, 'airway-rsi').split())
+        copd = ' '.join(load(ROOT, 'copd-exacerbation').split())
+        ards = ' '.join(load(ROOT, 'acute-respiratory-failure').split())
+        for invariant in ('ketamine 1--2 mg/kg IV, etomidate 0.2--0.3 mg/kg IV',
+                          'do not assume that ketamine protects blood pressure',
+                          '22.1% versus 17.0%; difference 5.1 percentage points, 95% CI 1.9 to 8.3',
+                          'This line selects neither drug and changes no dose',
+                          'Safety note, not a trial recommendation'):
+            self.assertIn(invariant, rsi)
+        self.assertNotIn('GOLD 2026', copd)
+        for invariant in ('GOLD 2027 advises against routine high SABA doses: one nebulized dose hourly for 2--3 doses',
+                          '40 mg PO once daily for 5 days',
+                          'at most 5 days recommended for responding outpatients (GOLD 2027)',
+                          'describes the supporting evidence as still weak',
+                          'Safety note, not printed as such in GOLD'):
+            self.assertIn(invariant, copd)
+        self.assertEqual(ards.count('Superseded by ATS 2024 and ESICM 2023, below.'), 2)
+        for invariant in ('recommends against prolonged maneuvers in moderate to severe ARDS (strong, moderate certainty)',
+                          'in sessions of 16 consecutive hours or more (strong, high)',
+                          'that meets the EOLIA trial criteria, in an ECMO center',
+                          'Differences shown without choosing between them'):
+            self.assertIn(invariant, ards)
+
     def test_v121_iv_antihypertensive_alternatives(self):
         selection = ' '.join(load(ROOT, 'iv-antihypertensive-selection').split())
         ich = ' '.join(load(ROOT, 'spontaneous-intracerebral-hemorrhage').split())

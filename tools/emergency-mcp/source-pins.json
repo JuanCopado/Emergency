@@ -4,8 +4,8 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "863ae29900520aae445b4076e6e3428991014bf8787cd918d9f4e77ee3897cc0",
-      "bytes_lf": 9245
+      "sha256_lf": "2bb837c8d578ae2db60109adcfb863803dfc8ab2ec1999edf80aa73ad8128fd9",
+      "bytes_lf": 9487
     },
     "clinical/modules/cardiovascular.md": {
       "sha256_lf": "755b2636139264c87a1489f70b20c14a2c00d3131e26d39b922b1602444f95a2",
@@ -32,16 +32,16 @@
       "bytes_lf": 16337
     },
     "clinical/modules/infection-respiratory.md": {
-      "sha256_lf": "6d69544fa97ef4b067a7396376226855dfe3aeec7d103b5fd8a7ec0fe5e6b245",
-      "bytes_lf": 214060
+      "sha256_lf": "4196fd28b8ee8147be95e437d0b7a40721ef286ed7666bfc8da1a9eb998567cf",
+      "bytes_lf": 216747
     },
     "clinical/modules/neurologic.md": {
       "sha256_lf": "fc5db3412ec1cbfdbb60f925e32107b1e6ae2d2563b62708129256bb5c785715",
       "bytes_lf": 274415
     },
     "clinical/modules/procedures-pharmacology.md": {
-      "sha256_lf": "be930df2de5ddb834091d194d4a2ff8b6f7cc20b9f3c34c05515e6bbff860e38",
-      "bytes_lf": 231359
+      "sha256_lf": "a8861b929a05ae68dcd3342f4dda55c8e3e98a3f36c68b0c7c5b6cfbcbfc2135",
+      "bytes_lf": 232378
     },
     "clinical/modules/renal-metabolic.md": {
       "sha256_lf": "78a5f62abb8a71104cf568e62ff1af6f5d60ab189673b5db31fb1d066cb68ab5",
@@ -80,12 +80,12 @@
       "bytes_lf": 2248
     },
     "clinical/references/evidence-registry.json": {
-      "sha256_lf": "5845db127e49df9b3df2292a0d379908c8738d1115e1356190ccdb987bfea2cc",
-      "bytes_lf": 302884
+      "sha256_lf": "e71760d34d28fcde385dc1f58d3588eb97ae0c7e8a3f9b7bbc7e345017957cf7",
+      "bytes_lf": 307812
     },
     "clinical/references/evidence-sources.json": {
-      "sha256_lf": "dcbda92b6189577903842c09426b5e6c77d67d9eb87d2b8b03bad92dba59ad1d",
-      "bytes_lf": 251548
+      "sha256_lf": "14c3dc598d5be0a10fff556fb36b81240b2cd4b7ee0221de1ed17b8d463ab7ed",
+      "bytes_lf": 251745
     },
     "clinical/references/module-index.md": {
       "sha256_lf": "1e06e639bb7e89487b4ac6dfbdc4ea534ef1f2cf59f161eb75f937657ac52301",
