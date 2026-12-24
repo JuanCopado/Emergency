@@ -10,24 +10,27 @@ Preparación autorizada por el Dr. Juan Copado Ceballos el 24/12/2026: «prepara
 
 ## Resultado
 
-- **Ninguna dosis de fármaco cambia** en ninguna de las cinco propuestas. `CAD-01` cambia un intervalo de tiempo.
-- **Error de calcio en dos perfiles inactivos.** Atribuyen 6,8 mmol de calcio a 10 mL del cloruro cálcico español (CIMA 49072). La ficha técnica da 4,565 mmol, un tercio menos. El módulo `calcium-magnesium-emergencies` ya lo dice bien; el de potasio da los 10 mL sin avisarlo.
+- **Ninguna dosis de fármaco cambia** en ninguna de las seis propuestas. `CAD-01` cambia un intervalo de tiempo.
+- **Error de calcio en dos perfiles inactivos.** Atribuyen 6,8 mmol de calcio a 10 mL del cloruro cálcico español (CIMA 49072). La ficha técnica da 4,565 mmol, un tercio menos. UKKA fija la dosis en 6,8 mmol, así que 10 mL de ese producto se quedan cortos. El módulo `calcium-magnesium-emergencies` ya da la cifra correcta; el de potasio da los 10 mL sin avisar.
 - **`diabetic-ketoacidosis-hhs`:** la línea de trabajo cita ADA 2026 para la insulina basal, 2–4 h antes de suspender la intravenosa. ADA 2027 da 2 h.
-- **`potassium-emergencies`:** un ensayo de diciembre de 2026 apoya lo que ya dice el módulo, salbutamol añadido a insulina y glucosa y nunca solo.
+- **`potassium-emergencies`:** coincide con UKKA de julio de 2026 salvo en un matiz: UKKA recomienda el ciclosilicato de sodio y circonio en la hiperpotasemia grave y el módulo dice «considerar». Un ensayo de diciembre de 2026 apoya el salbutamol añadido a insulina y glucosa.
 - **Sin contradicciones ni cambios propuestos:** `adrenal-crisis`, `thyroid-storm`, `myxedema-coma`, `calcium-magnesium-emergencies` y `rhabdomyolysis`.
 
 ## Calcio: la sal cambia la cantidad
 
 | Producto, 10 mL | Sal | Calcio | Fuente |
 |---|---|---|---|
-| Cloruro cálcico 10 %, referencia habitual de reanimación | dihidrato | ≈ 6,8 mmol | `calcium-magnesium-emergencies` |
+| Cloruro cálcico 10 %, jeringa precargada británica | dihidrato (inferencia por la masa) | 6,8 mmol | [UKKA, julio de 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=166), apéndice 4A |
 | Cloruro de Calcio Braun 100 mg/mL | **hexahidrato** | 9,13 mEq / 2 = **4,565 mmol** | [CIMA 49072](https://cima.aemps.es/cima/dochtml/ft/49072/FT_49072.html), revisión de junio de 2015 |
 | Suplecal, gluconato cálcico 10 % | gluconato | 2,25 mmol, con el excipiente | [CIMA 69465](https://cima.aemps.es/cima/dochtml/ft/69465/FT_69465.html), revisión de enero de 2019 |
 
 Comprobación: 1 g de cloruro cálcico hexahidrato (219,08 g/mol) son 4,565 mmol; 1 g de dihidrato (147,01 g/mol) son 6,80 mmol.
 
 - **Equivalencia con gluconato:** 4,565 / 0,225 = 20,3 mL. Son unos 20 mL, no los 30 mL que dan los perfiles.
-- **Sentido del error:** con ese producto se administra menos calcio del que se cree. No produce sobredosis.
+- **Dosis de UKKA:** la recomendación 16.2a fija «an equivalent dose (6.8 mmol)», con 30 mL de gluconato o 10 mL de cloruro (2C). Con 49072, 10 mL aportan el 67 %.
+- **Sentido del error:** se administra menos calcio del que se cree, no una sobredosis. UKKA (p. 78) recoge una revisión de la MHRA de varios casos de hiperpotasemia grave con dosis de gluconato consideradas insuficientes: cinco mortales y uno de desenlace desconocido.
+- **Volumen:** 6,8 mmol de 49072 serían 14,9 mL (6,8 / 0,4565). **No se propone como pauta:** ninguna fuente lo imprime y la ficha da de 2 a 4 mL en reanimación. Corresponde decidirlo al propietario con Farmacia.
+- **Fuera de la parada** el módulo ya usa gluconato: 30 mL de 69465 son 6,75 mmol. El problema se limita a la parada y la periparada.
 - **Alcance en España:** al buscar «cloruro de calcio» por nombre en CIMA el 24/12/2026, 49072 es el único inyectable que aparece.
 
 | Dónde está el 6,8 atribuido a 49072 | Estado |
@@ -42,7 +45,7 @@ Comprobación: 1 g de cloruro cálcico hexahidrato (219,08 g/mol) son 4,565 mmol
 
 Viñeta nueva en `potassium-emergencies`, después de la del calcio, y su traducción en la ficha de la app:
 
-> - **Verify the calcium salt before using these volumes:** calcium chloride 10% 10 mL and calcium gluconate 10% 30 mL deliver a similar amount of calcium only when the chloride is the dihydrate (about 6.8 mmol per 10 mL). The Spanish product CIMA 49072 is the hexahydrate: 9.13 mEq = 4.565 mmol per 10 mL, about one third less, close to 20 mL of gluconate CIMA 69465 (2.25 mmol per 10 mL). [Safety note, calculated from the product labels, not printed in UKKA: this line changes no dose and does not authorize a larger volume. Record the product and the mmol given, and reassess the ECG.] See `calcium-magnesium-emergencies`.
+> - **Check the calcium salt; the UKKA dose is 6.8 mmol, not only a volume:** UKKA July 2026 (16.2a, 2C; Appendix 4A) equates 10 mL of calcium chloride 10% with 30 mL of calcium gluconate 10% because its chloride syringe contains 6.8 mmol per 10 mL. The Spanish product CIMA 49072 is the hexahydrate: 9.13 mEq = 4.565 mmol per 10 mL, about two thirds of that dose and close to 20 mL of gluconate CIMA 69465 (2.25 mmol per 10 mL). [Safety note, calculated from the product labels, not printed in UKKA: this line changes no dose and does not authorize a larger volume. Record the product and the mmol given, reassess the ECG and repeat calcium according to response and protocol.] See `calcium-magnesium-emergencies`.
 
 ### Perfiles, `CA-02`
 
@@ -52,7 +55,7 @@ Versión 2 de los dos perfiles inactivos, con 4,565 mmol y unos 20 mL de glucona
 
 | Fuente | Comprobado el 24/12/2026 |
 |---|---|
-| UKKA, julio de 2026 | Sin enmienda posterior en la búsqueda. **No verificado** en su web, sin acceso desde este entorno |
+| [UKKA, julio de 2026](https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf) | Recomendaciones 14.2 a 18.3 leídas en su web. Coinciden con el módulo en calcio, insulina, glucosa, salbutamol, bicarbonato, resina, controles y diálisis. Diferencia: el ciclosilicato. Sin versión posterior, aunque su fecha de revisión impresa, octubre de 2026, ya ha pasado |
 | [NICE TA1148](https://www.nice.org.uk/guidance/ta1148), 29/04/2026 | Ciclosilicato de sodio y circonio junto al tratamiento habitual en hiperpotasemia aguda con riesgo vital. Compatible con el módulo |
 | Ensayo francés, JAMA Intern Med, 14/12/2026, [10.1001/jamainternmed.2026.6614](https://doi.org/10.1001/jamainternmed.2026.6614) | Apoya el módulo; véase abajo |
 | PLATINUM, patiromer, [10.1136/bmjopen-2025-105103](https://doi.org/10.1136/bmjopen-2025-105103) | 111 pacientes, parado antes de tiempo: sin diferencias a 6 h. Compatible con «los captores no sustituyen» |
@@ -72,6 +75,14 @@ Los autores consideran incierto el beneficio clínico. El ensayo usó 50 g de gl
 Viñeta nueva en `potassium-emergencies`, después de la de salbutamol, y su traducción en la ficha de la app:
 
 > - **Salbutamol added to insulin-glucose (open-label randomized trial, 13 French emergency departments, 398 adults analysed, K at least 5.5 mmol/L):** mean K fall at 60 min was 1.3 mmol/L with nebulized salbutamol 10 mg plus IV insulin 10 units and 500 mL glucose 10%, 1.1 with insulin-glucose alone and 0.8 with salbutamol alone. The combination lowered K by 0.22 mmol/L more than insulin-glucose (95% CI 0.06--0.39) and 0.44 more than salbutamol (95% CI 0.28--0.59); clinical benefit remains uncertain ([10.1001/jamainternmed.2026.6614](https://doi.org/10.1001/jamainternmed.2026.6614)). [Safety note, not a trial recommendation: the trial gave 50 g of glucose over 30 minutes. It does not change this module's 25 g regimen, its glucose checks or the rule against salbutamol monotherapy.]
+
+### Texto propuesto, `POT-02`
+
+En la viñeta de salbutamol de `potassium-emergencies`, y en su traducción en la ficha de la app:
+
+- «consider sodium zirconium cyclosilicate for acute severe hyperkalemia and a current potassium binder according to the verified local pathway» pasa a «use sodium zirconium cyclosilicate in the emergency management of severe hyperkalemia (K at least 6.5 mmol/L; UKKA 16.6.1a, 1B) and consider it at K 6.0--6.4 mmol/L (UKKA 16.6.1b), subject to local availability and the verified local pathway».
+
+La frase siguiente, que los captores no sustituyen la protección cardiaca, la redistribución ni la diálisis indicada, no cambia. No se añade dosis.
 
 ## Cetoacidosis y estado hiperosmolar
 
@@ -105,7 +116,7 @@ El mínimo de 1 U/h, el fosfato y la figura 16.1 de 2027 no se tocan.
 
 | Módulo | Fuente | Comprobado el 24/12/2026 |
 |---|---|---|
-| `adrenal-crisis` | Society for Endocrinology; NICE NG243 | [NG243](https://www.nice.org.uk/guidance/ng243), de 28/08/2024, sin cambios. Sin edición nueva de la Society en la búsqueda; **no verificado** en su web. Un registro noruego de 24 años, [10.1111/joim.70153](https://doi.org/10.1111/joim.70153), no cambia el tratamiento |
+| `adrenal-crisis` | Society for Endocrinology; NICE NG243 | [NG243](https://www.nice.org.uk/guidance/ng243), de 28/08/2024, sin cambios. Sin edición nueva de la Society en la búsqueda; **no verificado** en su web, que exige una comprobación antirrobots. Un registro noruego de 24 años, [10.1111/joim.70153](https://doi.org/10.1111/joim.70153), no cambia el tratamiento |
 | `thyroid-storm` | Consenso ETA/BTA/SfE/WEDS 2026, [10.1530/ETJ-26-0043](https://doi.org/10.1530/ETJ-26-0043) | Sigue vigente; no se encontró corrección |
 | `myxedema-coma` | Consenso ETA/BTA/SfE/WEDS 2026, [10.1530/ETJ-26-0044](https://doi.org/10.1530/ETJ-26-0044) | Sigue vigente; no se encontró corrección |
 | `calcium-magnesium-emergencies` | Society for Endocrinology 2016 y adenda de 2019; ERC 2025; fichas CIMA | Fichas de calcio releídas: coinciden. Sin guía de urgencia posterior en la búsqueda |
@@ -141,17 +152,19 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `9f5f22
 - Un solo lector. Es una revisión de vigencia, no una segunda lectura independiente.
 - Los suplementos largos de los siete módulos no se han vuelto a cotejar línea a línea con sus fuentes.
 - ADA 2027: PubMed no ofrece el texto completo. Las cifras son las ya recogidas en el módulo desde el PDF depositado, no releídas en este lote.
-- UKKA y Society for Endocrinology: webs sin acceso desde este entorno.
+- Society for Endocrinology: su web exige una comprobación antirrobots y no se ha podido leer.
+- UKKA: leídas las recomendaciones 14.2 a 18.3 y las páginas de calcio, no las 181 páginas.
 - De los ensayos, metaanálisis y estudios citados, solo el resumen de PubMed.
 
 ## Decisiones pendientes del propietario
 
 | ID | Pregunta | Recomendación |
 |---|---|---|
-| `N5-REF-20261224` | ¿Renuevas sin cambiar su texto los cinco módulos sin cambios, y también `potassium-emergencies`, con lo que aceptes de `CA-01` y `POT-01`? | SÍ |
+| `N5-REF-20261224` | ¿Renuevas sin cambiar su texto los cinco módulos sin cambios, y también `potassium-emergencies`, con lo que aceptes de `CA-01`, `POT-01` y `POT-02`? | SÍ |
 | `CA-01` | ¿Añades al módulo de potasio y a su ficha de la app el aviso de que el cloruro cálcico español aporta 4,565 mmol por 10 mL, sin cambiar dosis? | SÍ; es la más importante |
 | `CA-02` | ¿Corriges esa cifra con una versión nueva de los perfiles inactivos de hiperpotasemia y de traumatismo grave, sin activarlos? | SÍ |
 | `POT-01` | ¿Añades el ensayo de salbutamol con insulina y glucosa, sin cambiar dosis? | SÍ; es la menos necesaria |
+| `POT-02` | ¿Pasas de «considerar» a «usar» el ciclosilicato en la hiperpotasemia grave, como recomienda UKKA, según disponibilidad y protocolo local, sin añadir dosis? | SÍ |
 | `CAD-01` | ¿Adoptas ADA 2027, con la insulina basal 2 h antes de suspender la intravenosa en lugar de 2–4 h, también en una versión nueva del perfil inactivo, y renuevas `diabetic-ketoacidosis-hhs`? | SÍ |
 
-Un NO a `CAD-01` deja ese módulo como está, sin renovar, hasta el 12/01/2027. Un NO a `CA-01`, `CA-02` o `POT-01` no impide renovar los demás.
+Un NO a `CAD-01` deja ese módulo como está, sin renovar, hasta el 12/01/2027. Un NO a `CA-01`, `CA-02`, `POT-01` o `POT-02` no impide renovar los demás.
