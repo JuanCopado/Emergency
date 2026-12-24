@@ -2804,12 +2804,14 @@
      "heart"
     ],
     "formulas": [
+     "bmi",
      "holliday-segar",
      "mgkg-dose"
     ]
    },
    "reachable_by_fast": [
-    "heart"
+    "heart",
+    "bmi"
    ],
    "reachable_by_tests": [],
    "drugs_named": [
