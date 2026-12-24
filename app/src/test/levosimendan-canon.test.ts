@@ -37,6 +37,15 @@ describe('levosimendan: the app says what the accepted canon says', () => {
     expect(canon).toContain('ACC 2025 (p. 11) advises using vasoactive medications in cardiogenic shock at the lowest possible dose that supports adequate perfusion and for the shortest possible duration; its Table 2 shows decreased systemic vascular resistance and blood pressure with levosimendan, and the SmPC contraindicates levosimendan in severe hypotension (section 4.3) (owner decision 2026-12-24).');
     expect(drug.cautions.join(' ')).not.toContain('2I-V044');
   });
+  it('gives the section 4.2 response rule in canon and app', () => {
+    const cautions = drug.cautions.join(' ');
+    for (const text of ['minutes of a dose adjustment, and as clinically indicated', 'lower the infusion rate to 0.05 micrograms/kg/min or stop the infusion']) {
+      expect(canon).toContain(text);
+      expect(cautions).toContain(text);
+    }
+    expect(canon).toContain('assess the response with the loading dose or within 30--60 minutes');
+    expect(cautions).toContain('assess the response with the loading dose or within 30-60 minutes');
+  });
   it('keeps the dose', () => {
     expect(drug.dosing.loading).toMatchObject({ doseMin: 6, doseMax: 12, durationMin: 10, optional: true });
     expect(drug.dosing.range).toMatchObject({ min: 0.05, max: 0.2 });
