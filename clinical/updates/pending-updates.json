@@ -2621,6 +2621,48 @@
       "owner_response_literal": "SI",
       "owner_response_date": "2026-12-24",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "potassium-emergencies",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "HYPERK-CALCIUM-SALT-20261224",
+      "current_source": "UKKA July 2026: 10 mL of calcium chloride 10%, without the salt warning; inactive hyperkalemia and major trauma profiles v1 attributed 6.8 mmol to 10 mL of CIMA 49072",
+      "new_source": "UKKA July 2026, 16.2a and Appendix 4A (6.8 mmol); CIMA 49072 (hexahydrate, 9.13 mEq = 4.565 mmol per 10 mL)",
+      "action": "Applied. CA-01: warning in the module and in its app copy. CA-02: v2 of both inactive profiles. Open for the owner with Pharmacy: which volume of CIMA 49072, if any, should replace 10 mL in arrest or peri-arrest. No drug dose changed. See qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "Si",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "potassium-emergencies",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "HYPERK-SZC-SALBUTAMOL-20261224",
+      "current_source": "Module: \"consider\" sodium zirconium cyclosilicate in severe hyperkalemia; no trial of combined shifting therapy",
+      "new_source": "UKKA July 2026, 16.6.1a and 16.6.1b; doi:10.1001/jamainternmed.2026.6614",
+      "action": "Applied. POT-02: \"use\" in severe and \"consider\" in moderate hyperkalemia, subject to local availability and pathway. POT-01: trial line added; the 25 g glucose regimen is unchanged. No drug dose changed. See qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "Si",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "diabetic-ketoacidosis-hhs",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "DKA-ADA2027-TRANSITION-20261224",
+      "current_source": "ADA 2026 section 16 (doi:10.2337/dc26-S016): basal insulin 2-4 h before stopping IV insulin",
+      "new_source": "ADA 2027 section 16 (doi:10.2337/dc27-S016): 2 h",
+      "action": "Applied. CAD-01: transition line, registry source and inactive profile v4; the 2026 lines are kept as history. The 1 unit/h minimum, phosphate and figure 16.1 of 2027 were not changed. No drug dose changed. See qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "Si",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }
