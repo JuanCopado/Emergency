@@ -11,10 +11,10 @@
   "profiles": [
     {
       "profile_id": "tx-sepsis-septic-shock-adult",
-      "file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v7_claude.json",
-      "sha256": "9b34986b97e1c09da1cbae10c3a757a52309ec0f1aaae8af0ce2528aaf666fe0",
-      "bytes": 38496,
-      "profile_version_declared": "v7",
+      "file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v8_claude.json",
+      "sha256": "e41fd33e44731c46f5ff99e9297c031e1a65b1e3e06a43085105a3710725fd1a",
+      "bytes": 39432,
+      "profile_version_declared": "v8",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,

@@ -2,6 +2,7 @@ import {act,cleanup,render,screen} from '@testing-library/react';
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import {MemoryRouter} from 'react-router-dom';
 import cases from '../../../clinical/tests/evidence-extension-cases.json';
+import registry from '../../../clinical/references/evidence-registry.json';
 import copy from '../../../clinical/qa/evidence-extension-notice.json';
 import {DecisionPath} from '../clinical-guides/DecisionPath';
 import i18n,{LANGUAGES,textDirection} from '../i18n';
@@ -13,8 +14,8 @@ import {guideDeadline,guideExpired,guideExtensionNotice} from './guideValidity';
 
 const DAY=86400000;
 const key='potassium-emergencies';
-const store=vi.hoisted(()=>({extensions:{} as Record<string,unknown>}));
-vi.mock('../../../clinical/references/evidence-review-extensions.json',()=>({default:store}));
+const store=vi.hoisted(()=>({extensions:{} as Record<string,unknown>,document:undefined as unknown}));
+vi.mock('../../../clinical/references/evidence-review-extensions.json',()=>({get default(){return store.document===undefined?store:store.document;}}));
 
 const start=Date.parse(paths[key].checked+'T00:00:00Z');
 const iso=(time:number)=>new Date(time).toISOString().slice(0,10);
@@ -22,17 +23,49 @@ const due=start+paths[key].days*DAY;
 const until=iso(due+19*DAY),end=due+20*DAY;
 const extension={...cases.base.extension,granted_on:iso(due-8*DAY),until};
 
-beforeEach(async()=>{store.extensions={};await i18n.changeLanguage('es');});
+beforeEach(async()=>{store.extensions={};store.document=undefined;await i18n.changeLanguage('es');});
 afterEach(()=>{cleanup();vi.useRealTimers();});
 
 describe('regla de prórroga compartida con la auditoría de evidencia',()=>{
   it.each(cases.cases.map(c=>[c.name,c] as const))('%s',(_name,c)=>{
     const {base}=cases;
     const now=Date.parse((('today' in c&&c.today)||base.today)+'T00:00:00Z');
-    expect(ownerExtensionUntil({...base.extension,...('patch' in c?c.patch:{})},base.checked,base.days,now)).toBe(c.until);
+    const checked=('checked' in c&&c.checked)||base.checked,days=('days' in c&&c.days)||base.days;
+    expect(ownerExtensionUntil({...base.extension,...('patch' in c?c.patch:{})},checked,days,now)).toBe(c.until);
   });
   it.each([null,undefined,'x',[],{}])('rechaza un registro sin contenido: %s',value=>{
     expect(ownerExtensionUntil(value,'2026-12-13',30,Date.UTC(2027,0,15))).toBeNull();
+  });
+});
+
+describe('mismo día de vencimiento que la auditoría y la exportación',()=>{
+  const {base,expiry}=cases;
+  it.each(expiry.moments)('$today, prórroga $extension: vigente $current',moment=>{
+    expect(expiry.guide).toBe(key);
+    expect([paths[key].checked,paths[key].days]).toEqual([base.checked,base.days]);
+    store.extensions=moment.extension?{[key]:base.extension}:{};
+    const now=Date.parse(moment.today+'T00:00:00Z');
+    expect(guideExpired(key,now)).toBe(!moment.current);
+  });
+});
+
+describe('prórrogas registradas y archivo mal formado',()=>{
+  const ids=['ecg-pocus-integration','pocus-image','final-human-review-gate'] as const;
+  it('las tres registradas siguen siendo válidas',async()=>{
+    const recorded=(await vi.importActual<{default:{extensions:Record<string,unknown>}}>(
+      '../../../clinical/references/evidence-review-extensions.json')).default;
+    expect(Object.keys(recorded.extensions).sort()).toEqual([...ids].sort());
+    for(const id of ids){
+      const {last_checked}=registry.modules[id];
+      expect(ownerExtensionUntil(recorded.extensions[id],last_checked,120,Date.UTC(2026,11,23))).toBe('2027-01-19');
+    }
+  });
+  it.each([{extensions:null},{extensions:[]},{extensions:'x'},{extensions:1},{},[],null,
+  ])('una forma inválida se trata como sin prórrogas: %j',content=>{
+    store.document=content;
+    expect(guideExpired(key,due-1)).toBe(false);
+    expect(guideExpired(key,due)).toBe(true);
+    expect(guideExtensionNotice(key,'es',due)).toBeNull();
   });
 });
 

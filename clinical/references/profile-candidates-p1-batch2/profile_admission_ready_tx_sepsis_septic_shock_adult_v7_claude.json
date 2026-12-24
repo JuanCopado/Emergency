@@ -16,7 +16,7 @@
   "last_checked_modified": false,
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
-  "self_review_disclosure": "Perfil P1 Lote 2 estructurado y contrastado con fuentes primarias (SSC 2021, CIMA AEMPS, FDA) por Gemini; NO constituye validación clínica independiente humana ni activa runtime. Las versiones v5 y v6 son revisiones técnicas de Claude Code derivadas de v4 (ver `claude_code_revision`): no son una entrega de Gemini ni validación clínica independiente humana.",
+  "self_review_disclosure": "Perfil P1 Lote 2 estructurado y contrastado con fuentes primarias (SSC 2021, CIMA AEMPS, FDA) por Gemini; NO constituye validación clínica independiente humana ni activa runtime. Las versiones v5, v6 y v7 son revisiones técnicas de Claude Code derivadas de v4 (ver `claude_code_revision`): no son una entrega de Gemini ni validación clínica independiente humana.",
   "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
@@ -96,7 +96,7 @@
       "doi": "10.1093/ajhp/zxaa036",
       "pmid": "32191793",
       "url": "https://doi.org/10.1093/ajhp/zxaa036",
-      "verified_locator": "Recomendaciones 10–12 (carga 20–35 mg/kg en críticos y 20–25 mg/kg en obesidad, por peso real, máximo 3000 mg; B-II) y texto de administración (<= 5 mg/mL; >= 60 min o 10–15 mg/min, >= 1 h por 1000 mg; <= 10 mg/min, menos reacciones). Leído el 23/12/2026."
+      "verified_locator": "Recomendaciones 10–12 (carga 20–35 mg/kg en críticos y 20–25 mg/kg en obesidad, por peso real, máximo 3.000 mg; B-II) y texto de administración (<= 5 mg/mL; >= 60 min o 10–15 mg/min, >= 1 h por 1.000 mg; <= 10 mg/min, menos reacciones). Leído el 23/12/2026."
     },
     {
       "id": "CIMA-28824-86292-SOLUCORTEF",
@@ -144,7 +144,7 @@
     "initial_measures": [
       "**PAQUETE DE 1.ª HORA (SSC 2021):** obtener `>= 2` juegos de hemocultivos (y cultivos del foco) SIN retrasar antibióticos, medir lactato sérico y relleno capilar, iniciar antibiótico IV empírico de amplio espectro en **`<= 1 hora`** ante shock séptico o alta probabilidad de sepsis (si baja probabilidad SIN shock, reevaluación rápida diagnóstica en `<= 3 h`).",
       "**CONTROL DEL FOCO (Best Practice Statement):** identificar y resolver de forma emergente cualquier foco drenable/quirúrgico (obstrucción urinaria `CONF-10`, fascitis necrosante, empiema, colangitis, catéter infectado).",
-      "**FLUIDOTERAPIA (SSC 2021):** sugerir al menos **`30 mL/kg`** de **cristaloides equilibrados** (preferidos sobre NaCl 0,9 %) en las primeras `3 horas` ante hipoperfusión/shock séptico, guiando la fluidoterapia posterior mediante medidas dinámicas de respuesta a volumen (evitar sobrecarga hídrica en IC/SDRA).",
+      "**FLUIDOTERAPIA (SSC 2021):** sugerir al menos **`30 mL/kg`** de **cristaloides equilibrados** (preferidos sobre NaCl 0,9 %) en las primeras `3 horas` ante hipoperfusión/shock séptico, guiando la fluidoterapia posterior mediante medidas dinámicas de respuesta a volumen (evitar sobrecarga hídrica en IC/SDRA). Calcular con el peso real; con el ajustado o ideal si IMC >30 kg/m² (SSC 2026).",
       "**GLUCEMIA Y BICARBONATO:** iniciar insulina IV si glucemia `>= 180 mg/dL` (objetivo `144–180 mg/dL`). NO usar bicarbonato sódico rutinario para acidemia láctica por hipoperfusión (solo considerar si `pH <= 7,2` + AKI estadio 2–3).",
       "**ACTUALIZACIÓN SSC 2026 (`sccm.org`, 23/03/2026):** control anatómico del foco idealmente **`<= 6 horas`** tras el diagnóstico (stmt 24); en shock séptico adulto objetivo inicial **`PAM 65 mmHg`** (Fuerte, certeza moderada), con rango inicial razonable **`60–65 mmHg` en adultos `>= 65 años`** (Condicional, certeza baja); corticoides IV en shock séptico con necesidad continua de vasopresores (**SSC 2026 rec. 79**, Condicional, certeza baja)."
     ],
@@ -387,14 +387,14 @@
         "positions": {
           "NATIONAL_LABELS_ES_PT": "Al menos 60 min o <= 10 mg/min, lo que sea más prolongado (CIMA 73785/85651 §4.2; Infomed 54829 §4.2). Máximo 2 g por dosis junto a 15–20 mg/kg; la carga de 25–30 mg/kg figura sin máximo propio.",
           "US_FDA_LABELS": "43 de las 57 etiquetas IV de vancomicina consultadas en openFDA (23/12/2026) indican <= 10 mg/min o >= 60 min, lo que dure más.",
-          "US_ASHP_IDSA_PIDS_SIDP_2020": ">= 60 min o 10–15 mg/min (>= 1 h por 1000 mg); <= 10 mg/min se asocia a menos reacciones de perfusión. Carga de 20–35 mg/kg en críticos por peso real, máximo 3000 mg (B-II); en obesidad, 20–25 mg/kg, máximo 3000 mg (B-II) (doi:10.1093/ajhp/zxaa036)."
+          "US_ASHP_IDSA_PIDS_SIDP_2020": ">= 60 min o 10–15 mg/min (>= 1 h por 1.000 mg); <= 10 mg/min se asocia a menos reacciones de perfusión. Carga de 20–35 mg/kg en críticos por peso real, máximo 3.000 mg (B-II); en obesidad, 20–25 mg/kg, máximo 3.000 mg (B-II) (doi:10.1093/ajhp/zxaa036)."
         },
         "evidence_based_resolution": "Aceptado por el propietario el 23/12/2026: <= 10 mg/min y >= 60 min, lo que dure más (SEP-VAN-01), y máximo de 3 g para la carga y de 2 g por dosis de mantenimiento (SEP-VAN-02). El margen de 10–15 mg/min de la guía queda registrado y no se aplica."
       },
       {
         "topic": "Vancomicina: máximo de la carga en necrosis pancreática infectada con sepsis o shock y alergia grave a betalactámicos",
         "positions": {
-          "US_ASHP_IDSA_PIDS_SIDP_2020": "Carga de 20–35 mg/kg en críticos por peso real, máximo 3000 mg (B-II), en infección grave por SARM; extrapolar a otros patógenos con extrema cautela (doi:10.1093/ajhp/zxaa036).",
+          "US_ASHP_IDSA_PIDS_SIDP_2020": "Carga de 20–35 mg/kg en críticos por peso real, máximo 3.000 mg (B-II), en infección grave por SARM; extrapolar a otros patógenos con extrema cautela (doi:10.1093/ajhp/zxaa036).",
           "UK_NICE_NG250_2025": "«maximum 2 g per dose» en neumonía hospitalaria por SARM en adultos; por su redacción incluye la carga (inferencia) (https://www.nice.org.uk/guidance/ng250).",
           "INTL_SSC_2026": "Recomendaciones 25 y 26 (condicionales): cubrir de forma empírica el multirresistente concreto si hay alto riesgo de él y no hacerlo si el riesgo es bajo. No da dosis de vancomicina (doi:10.1007/s00134-026-08361-1).",
           "NATIONAL_LABELS_ES_PT": "Carga de 25–30 mg/kg sin máximo propio; los 2 g por dosis figuran junto a 15–20 mg/kg (CIMA 85651 §4.2; Infomed 54829 §4.2)."
@@ -476,19 +476,22 @@
       "SEP-VAN-01: perfusión a ≤10 mg/min y ≥60 min, lo que dure más: 100 min para 1 g, 200 min para 2 g («Si», 23/12/2026)",
       "SEP-VAN-02: máximo 3 g para la carga, por peso real, y 2 g por dosis de mantenimiento («Si», 23/12/2026)",
       "NSV-01: en necrosis infectada con sepsis o shock y alergia grave a betalactámicos, carga máxima de 3 g en 300 min con alto riesgo de SARM y de 2 g en 200 min por otro motivo («SÍ a NSV-01 y NSV-02», 23/12/2026)",
-      "NSV-02: una sola carga; no sumar las de los dos perfiles, ni repetirla o completarla si ya se administró («SÍ a NSV-01 y NSV-02», 23/12/2026)"
+      "NSV-02: una sola carga; no sumar las de los dos perfiles, ni repetirla o completarla si ya se administró («SÍ a NSV-01 y NSV-02», 23/12/2026)",
+      "SEP-02: peso para calcular los 30 mL/kg de cristaloide: real; ajustado o ideal si IMC >30 kg/m² («SI», 24/12/2026)"
     ],
     "evidence": [
       "CIMA 85651 y 73785, §4.2, e Infomed 54829, §4.2: tiempo de perfusión, carga y máximo por dosis",
       "ASHP/IDSA/PIDS/SIDP 2020, doi:10.1093/ajhp/zxaa036 (PMID 32191793, localizado en PubMed): recomendaciones 10–12 y texto de administración",
       "openFDA: 57 etiquetas IV de vancomicina, 43 con la fórmula «whichever is longer»",
-      "NSV-01 y NSV-02: evidencia en clinical/qa/NECROSIS_SEPSIS_VANCOMYCIN_20261223.md"
+      "NSV-01 y NSV-02: evidencia en clinical/qa/NECROSIS_SEPSIS_VANCOMYCIN_20261223.md",
+      "SEP-02: observación de SSC 2026 sobre el volumen inicial, doi:10.1007/s00134-026-08361-1, leída en la página oficial de SCCM; clinical/qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md"
     ],
     "changes_after_owner_decision": [
       "Tiempo de perfusión corregido: `>= 60 min` para `1 g` y `>= 120–200 min` para `2 g` permitían superar 10 mg/min; ahora 100, 200 y 300 min para 1, 2 y 3 g.",
       "Máximo de la carga: 3 g en lugar de 2 g. El de 2 g queda para cada dosis de mantenimiento.",
       "Alerta de velocidad, fuente ES, una fuente nueva, una entrada de discrepancias y tres casos de prueba alineados con lo anterior.",
-      "Paciente que cumple también el perfil de necrosis pancreática infectada con alergia grave a betalactámicos: máximo de la carga según el riesgo de SARM y una sola carga; una entrada requerida, una entrada de discrepancias y dos casos."
+      "Paciente que cumple también el perfil de necrosis pancreática infectada con alergia grave a betalactámicos: máximo de la carga según el riesgo de SARM y una sola carga; una entrada requerida, una entrada de discrepancias y dos casos.",
+      "Fluidoterapia: una frase con el peso para calcular el volumen. Los 30 mL/kg no cambian."
     ],
     "inferences": [
       "El error de v4 parece venir de mezclar la ficha (10 mg/min) con la guía (10–15 mg/min).",
@@ -501,31 +504,23 @@
       "El máximo de 3 g procede de la guía de 2020; las fichas ES y PT no fijan máximo propio para la carga.",
       "La guía sugiere 20–25 mg/kg en obesidad; el perfil mantiene 25–30 mg/kg para todos.",
       "Ningún perfil define «alto riesgo de SARM»; SSC 2026 cita factores, sin puntuación.",
-      "Los dos catálogos de alertas del closure-pack-20261130 conservan el tiempo de v4: entregas de Gemini, sin modificar."
+      "Los dos catálogos de alertas del closure-pack-20261130 conservan el tiempo de v4: entregas de Gemini, sin modificar.",
+      "SSC 2026 admite el peso ajustado o el ideal si IMC >30 kg/m², sin elegir entre ellos."
     ],
-    "unchanged": "Dosis, máximos, velocidad y criterios de vancomicina fuera de la necrosis pancreática infectada, y el resto de fármacos, productos, interacciones y alertas de v5.",
-    "owner_clinical_acceptance": "NSV-01_AND_NSV-02_ACCEPTED_2026-12-23; SEP-VAN-01_AND_SEP-VAN-02_ACCEPTED_2026-12-23",
+    "unchanged": "Todo lo demás de v6: dosis, máximos, velocidades, criterios, productos, interacciones, alertas y casos de prueba.",
+    "owner_clinical_acceptance": "SEP-02_ACCEPTED_2026-12-24; NSV-01_AND_NSV-02_ACCEPTED_2026-12-23; SEP-VAN-01_AND_SEP-VAN-02_ACCEPTED_2026-12-23",
     "owner_request_literal": "«Si» a «¿Preparo la corrección del tiempo de vancomicina en el perfil de sepsis?»",
     "owner_question_literal": "¿Aceptas SEP-VAN-01 (tiempo de perfusión) y SEP-VAN-02 (carga máxima de 3 g)?",
     "owner_response_literal": "Si",
     "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
     "runtime_allowed": false,
-    "supersedes_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v5_claude.json",
-    "supersedes_sha256": "41c45dfaf31d886f6be1a67dea26ef6f94bec7715ab6250eb5c14de5d8408453",
+    "supersedes_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v6_claude.json",
+    "supersedes_sha256": "3e1567e690df1f261ab2bb402c143b849d7b72d1651a45347497aa8dbbff3ec8",
     "owner_request_literal_v6": "Preparar la evidencia de necrosis infectada y sepsis",
     "owner_question_literal_v6": "¿Aceptas NSV-01 y NSV-02, SÍ o NO a cada una?",
-    "owner_response_literal_v6": "SÍ a NSV-01 y NSV-02"
-  },
-  "claude_code_format_revision": {
-    "authored_by": "Claude Code (decisión del propietario OP-06, 23/12/2026); NOT a Gemini delivery and not in any Gemini registry",
-    "base_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v6_claude.json",
-    "base_sha256": "3e1567e690df1f261ab2bb402c143b849d7b72d1651a45347497aa8dbbff3ec8",
-    "decisions_applied": [
-      "solo formato de cifras, OP-06, #209/8018631813"
-    ],
-    "figures_rewritten": 6,
-    "clinical_values_changed": false,
-    "runtime_allowed": false,
-    "record": "clinical/qa/CIFRAS_SIN_MILLARES_20261223.md"
+    "owner_response_literal_v6": "SÍ a NSV-01 y NSV-02",
+    "owner_request_literal_v7": "«Si» a preparar el lote 4 de evidencia (infección y shock) en un PR en borrador",
+    "owner_question_literal_v7": "¿Aceptas las siete propuestas (N4-REF, PB-01, SEP-01, SEP-02, URO-01, TRA-01 y TRA-02) para que las aplique en el PR 366, que seguiría en borrador y sin fusionar?",
+    "owner_response_literal_v7": "SI"
   }
 }
