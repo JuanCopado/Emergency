@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { isUnreviewedLanguage } from '../i18n';
 
-/** Shown for interface languages whose translation is a machine draft: clinical content stays in the reviewed language. */
+/** Shown for interface languages whose translation is a machine draft: alerts and untranslated clinical content stay in English. */
 export function LanguageStatusNotice() {
   const { t, i18n } = useTranslation();
   if (!isUnreviewedLanguage(i18n.resolvedLanguage ?? i18n.language)) return null;
