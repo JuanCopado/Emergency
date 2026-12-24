@@ -261,9 +261,11 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   }
 
   const loading = drug.dosing.loading;
+  // The label may give the loading dose from another presentation (milrinone: 1 mg/mL vial), not from the infusion on screen.
+  const loadingConc = loading?.concentration ?? conc;
   const bolus = useMemo(() => {
     if (!loading || weightKg === null) return null;
-    const massConc = conc && !conc.unit.startsWith('units') ? conc : null;
+    const massConc = loadingConc && !loadingConc.unit.startsWith('units') ? loadingConc : null;
     try {
       return {
         min: computeBolus({ dosePerKg: loading.doseMin, unit: loading.unit, weightKg, concentration: massConc, durationMin: loading.durationMin }),
@@ -275,7 +277,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     } catch {
       return null;
     }
-  }, [loading, weightKg, conc]);
+  }, [loading, weightKg, loadingConc]);
   const bolusDose = clinicalNumber(bolusCheck, {unit:drug.dosing.loading?.unit ?? drug.doseUnit});
   const bolusPlaus = loading ? assessBolus(drug, bolusDose, loading.unit) : ({ kind: 'no-reference' } as const);
   const bolusMessage = ((): { level: PlausLevel; text: string } | null => {
@@ -661,7 +663,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                     <dd className="num font-bold">
                       {bolus.min.volumeMl !== null ? `${f.num(bolus.min.volumeMl, 2)}${bolus.max?.volumeMl ? `–${f.num(bolus.max.volumeMl, 2)}` : ''} mL` : '—'}
                     </dd>
-                    <dd className="num text-xs text-muted">{conc ? `@ ${f.num(conc.value, 4)} ${f.unit(conc.unit)}` : ''}</dd>
+                    <dd className="num text-xs text-muted">{loadingConc ? `@ ${f.num(loadingConc.value, 4)} ${f.unit(loadingConc.unit)}` : ''}</dd>
                   </div>
                   <div className="rounded-xl bg-surface-2 p-3">
                     <dt className="text-xs text-muted">{t('bolus.time')}</dt>
@@ -683,6 +685,12 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
               <p className="mt-3 text-xs text-muted">
                 <ClinicalText text={loading.text} />
               </p>
+              {loading.volumeNote && (
+                <p className="mt-3 flex gap-2 rounded-lg bg-warn-bg p-3 text-sm font-semibold text-warn" role="note" data-testid="loading-volume-note">
+                  <Icon name="alert" size={18} className="mt-0.5 shrink-0" />
+                  <ClinicalText text={loading.volumeNote} />
+                </p>
+              )}
             </section>
           )}
 
