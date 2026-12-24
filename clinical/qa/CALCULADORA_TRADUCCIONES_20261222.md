@@ -1,6 +1,6 @@
 # Traducciones de la calculadora de perfusiones · 22/12/2026
 
-ID: CALCULADORA-TRADUCCIONES-20261222 v1 · Base: `bf5eedc1` (PR #323). Decisión del propietario, 22/12/2026, 19:20 (Bogotá): «Si» a traducir los textos clínicos de la calculadora a los 14 idiomas, como borrador rotulado y en PR aparte sin fusionar.
+ID: CALCULADORA-TRADUCCIONES-20261222 v1 · Base inicial: `bf5eedc1` (PR #323); base auditada: `3bfe1361`. Decisión del propietario, 22/12/2026, 19:20 (Bogotá): «Si» a traducir los textos clínicos de la calculadora a los 14 idiomas, como borrador rotulado y en PR aparte sin fusionar.
 Estado: **borrador automático sin revisión médica** en los 13 idiomas distintos del inglés. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 ## Alcance
@@ -57,9 +57,27 @@ Primera tanda de correcciones, en 10 idiomas. Las de más riesgo: en alemán, un
 
 Por decisión del propietario del 23/12/2026, el literal aprobado en español del aviso de adrenalina fuera de ficha dice «en la ficha técnica local» en lugar de «en RCM local». El resto del literal no cambia; en portugués se mantiene «RCM».
 
+### Auditoría independiente del código
+
+Gemini Hydrogen High, 23/12/2026, sobre `6f197c12` (base `3bfe1361`), solo por lectura, sin ejecutar pruebas. Dictamen: **DESFAVORABLE**. Cotejo del escritor:
+
+| Hallazgo | Gravedad dada | Resultado |
+| --- | --- | --- |
+| 1. En árabe se invierten signos, ecuaciones y flechas | Bloqueante | **No se confirma.** Medida la posición de cada carácter en Chrome con los 200 textos: 130 de 130 signos, intervalos y operaciones en orden |
+| 2. El control de cifras deja pasar errores | Bloqueante | **En parte.** Ahora rechaza comparaciones y flechas invertidas y cifras en dígitos nativos, y reconoce `mcg`. No compara el orden entre unidades distintas ni las unidades fuera de su lista (días, m²) |
+| 3. Máximo documentado en inglés sin pedirlo (noradrenalina, propofol) | Mayor | Confirmado, anterior a esta PR. Corregido, con prueba |
+| 4. Un idioma nuevo sin avisos propios los vería en inglés | Mayor | Confirmado como riesgo futuro. Una prueba lo impide |
+| 5. El aviso de estado decía que las alertas salen en inglés | Mayor | Confirmado. Corregido en los 14 idiomas; sin lectura independiente |
+| 6. Impresión y exportación sin comprobar; base del registro desfasada | Mayor | Confirmado. Impresión y exportación siguen pendientes; base actualizada |
+| 7. Límites de dosis en árabe sin aislar; `prepLabel` en inglés | Mayor | Lo primero, corregido en la calculadora. Lo segundo no se confirma: la app muestra «Standard» |
+| 8. Reintento de carga y original inglés sin rótulo visible | Menor | Confirmado. Corregido |
+| 9. La prueba de miles no cubría español ni portugués | Menor | Confirmado. Corregido |
+
+El código corregido necesita un segundo dictamen.
+
 ## Límites
 
-- Un solo lector, el mismo que tradujo. Sin segunda lectura ni revisión por hablante nativo.
-- El control de cifras no detecta una negación perdida, un fármaco cambiado ni una población equivocada.
-- En los diez idiomas con interfaz parcial siguen en inglés los rótulos y las alertas de la calculadora («Dose», «Patient weight»), y en todos los idiomas distintos del inglés no se han revisado las referencias por país ni la referencia IV de la ficha.
+- Lecturas hechas por modelos de IA. Sin revisión médica ni de un hablante nativo.
+- El control de cifras no detecta una negación perdida, un fármaco cambiado, una población equivocada ni un cambio de orden entre unidades distintas.
+- En los diez idiomas con interfaz parcial siguen en inglés los rótulos de la calculadora («Dose», «Patient weight»); las alertas de cálculo sí están traducidas, como borrador, y en todos los idiomas distintos del inglés no se han revisado las referencias por país ni la referencia IV de la ficha.
 - Impresión y exportación de estas pantallas, sin comprobar.

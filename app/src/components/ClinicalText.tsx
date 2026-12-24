@@ -13,6 +13,10 @@ function Parts({ text }: { text: string }) {
 const Source = ({ text }: { text: string }) => (
   <span lang="en" dir="ltr" data-testid="clinical-text-source" className="mt-1 block border-s-2 border-border ps-2 text-start text-[0.92em] text-muted"><Parts text={text} /></span>
 );
+/** Visible label of the English original, in the active language, next to every original on screen. */
+const SourceLabel = ({ lang }: { lang: string }) => (
+  <span className="mt-1 block text-xs font-semibold text-muted" data-testid="clinical-text-source-label">{fillCopy(draftCopy(lang).sourceHeading, { language: 'English' })}</span>
+);
 
 /**
  * A clinical text of the calculator or drug sheet in the active language. The page shows ClinicalDraftNotice once.
@@ -31,7 +35,7 @@ export function ClinicalText({ text, className = '' }: { text: string; className
     return (
       <span className={className} data-testid="clinical-text" data-state="draft">
         <span lang={entry?.htmlLang ?? lang} dir={entry?.dir ?? 'ltr'}><Parts text={result.text} /></span>
-        {allSources && <Source text={text} />}
+        {allSources && <><SourceLabel lang={lang} /><Source text={text} /></>}
       </span>
     );
   }
@@ -42,7 +46,7 @@ export function ClinicalText({ text, className = '' }: { text: string; className
     <span className={className} data-testid="clinical-text" data-state={result.state}>
       <span className="font-semibold text-warn">{fillCopy(result.state === 'blocked' ? copy.blocked : copy.pendingMissing, { language: entry?.label ?? lang })}</span>{' '}
       {!allSources && <button type="button" className="min-h-[44px] underline" aria-expanded={visible} onClick={() => setAsked(!asked)}>{visible ? copy.hideSource : fillCopy(copy.showSource, { language: 'English' })}</button>}
-      {visible && <Source text={text} />}
+      {visible && <><SourceLabel lang={lang} /><Source text={text} /></>}
     </span>
   );
 }

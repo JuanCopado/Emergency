@@ -179,6 +179,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   // In right-to-left text a number with its unit is kept as one left-to-right run (bidi isolate) so it reads in order.
   const rtl = i18n.dir() === 'rtl';
   const refParts = (value: number, unit: string, digits?: number) => ({ reference: `${rtl ? '\u2066' : ''}${f.num(value, digits)}`, unit: `${f.unit(unit)}${rtl ? '\u2069' : ''}` });
+  const limitParts = (value: number, unit: string, digits?: number) => { const p = refParts(value, unit, digits); return { value: p.reference, unit: p.unit }; };
   type PlausLevel = 'strong' | 'warn' | 'info';
   const doseMessage = (p: DosePlausibility): { level: PlausLevel; text: string } | null => {
     if (p.kind === 'above' && p.level !== 'over') {
@@ -207,13 +208,13 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     const coveredByMagnitude = dosePlaus.kind === 'above' && magnitudeAlert !== null;
     if (!coveredByMagnitude) {
       if (maxV !== null && currentDoseRef > maxV * (1 + 1e-9))
-        warnings.push(t('calc.warn.aboveMax', { value: f.num(maxV), unit: f.unit(drug.doseUnit) }));
+        warnings.push(t('calc.warn.aboveMax', limitParts(maxV, drug.doseUnit)));
       else if (r?.max !== null && r?.max !== undefined && currentDoseRef > r.max * (1 + 1e-9))
-        warnings.push(t('calc.warn.aboveRange', { value: f.num(r.max), unit: f.unit(drug.doseUnit) }));
+        warnings.push(t('calc.warn.aboveRange', limitParts(r.max, drug.doseUnit)));
     }
     const lower = drug.dosing.range?.min ?? drug.dosing.start?.min ?? null;
     if (lower !== null && currentDoseRef < lower * (1 - 1e-9) && !(dosePlaus.kind === 'below' && magnitudeAlert !== null))
-      warnings.push(t('calc.warn.belowRange', { value: f.num(lower), unit: f.unit(drug.doseUnit) }));
+      warnings.push(t('calc.warn.belowRange', limitParts(lower, drug.doseUnit)));
   }
 
   const plausItems: Array<{ key: string; level: PlausLevel; text: string; quote?: string }> = [];
@@ -255,7 +256,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const titrationItems: Array<{ key: string; level: PlausLevel; text: string }> = [];
   for (const [key, end, raw] of [['from', titrationRange.from, parseDecimal(tFrom)], ['to', titrationRange.to, parseDecimal(tTo)]] as const) {
     const message = doseMessage(end);
-    if (message && raw !== null) titrationItems.push({ key, level: message.level, text: `${t('calc.plaus.titrationEnd', { value: f.num(raw, 4), unit: f.unit(drug.doseUnit) })} ${message.text}` });
+    if (message && raw !== null) titrationItems.push({ key, level: message.level, text: `${t('calc.plaus.titrationEnd', limitParts(raw, drug.doseUnit, 4))} ${message.text}` });
   }
 
   const loading = drug.dosing.loading;
@@ -283,8 +284,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     if (bolusPlaus.kind === 'below' && bolusPlaus.level !== 'plain') {
       return { level: bolusPlaus.level, text: t(bolusPlaus.level === 'strong' ? 'calc.plaus.bolusLowStrong' : 'calc.plaus.bolusLowWarn', { ratio: ratioText(bolusPlaus.ratio), ...refParts(bolusPlaus.reference, loading?.unit ?? '') }) };
     }
-    if (bolusPlaus.kind === 'above') return { level: 'warn', text: t('calc.warn.aboveRange', { value: f.num(bolusPlaus.reference), unit: f.unit(loading?.unit ?? '') }) };
-    if (bolusPlaus.kind === 'below') return { level: 'warn', text: t('calc.warn.belowRange', { value: f.num(bolusPlaus.reference), unit: f.unit(loading?.unit ?? '') }) };
+    if (bolusPlaus.kind === 'above') return { level: 'warn', text: t('calc.warn.aboveRange', limitParts(bolusPlaus.reference, loading?.unit ?? '')) };
+    if (bolusPlaus.kind === 'below') return { level: 'warn', text: t('calc.warn.belowRange', limitParts(bolusPlaus.reference, loading?.unit ?? '')) };
     if (bolusPlaus.kind === 'within') return { level: 'info', text: t('calc.plaus.ok') };
     return null;
   })();
@@ -572,7 +573,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                     {it.quote !== undefined ? (
                       <span>
                         {it.text.split(QUOTE_MARK)[0]}
-                        <span lang="en" dir="ltr" className="inline-block">{it.quote}</span>
+                        <ClinicalText text={it.quote} />
                         {it.text.split(QUOTE_MARK)[1]}
                       </span>
                     ) : it.text}

@@ -99,7 +99,7 @@
   },
   "languageStatus": {
     "title": "Traduction de l’interface en brouillon",
-    "body": "L’interface a été traduite automatiquement et n’a pas été relue par un clinicien. Les alertes et le contenu clinique non traduit restent affichés en anglais. Les textes cliniques traduits sont des brouillons sans relecture médicale et portent leur propre avertissement. Vérifiez la terminologie avant de vous y fier."
+    "body": "L’interface a été traduite automatiquement et n’a pas été relue par un clinicien. Le contenu clinique non traduit reste affiché en anglais. Les textes cliniques traduits sont des brouillons sans relecture médicale et portent leur propre avertissement. Vérifiez la terminologie avant de vous y fier."
   },
   "list": {
     "title": "Médicaments",

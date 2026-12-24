@@ -41,6 +41,7 @@ export function loadInfusionDraft(lang: string): Promise<void> {
   if (files[lang] || !load) return Promise.resolve();
   const running = pendingLoads.get(lang);
   if (running) return running;
+  failed.delete(lang);
   const started = load()
     .then((file) => { files[lang] = file; failed.delete(lang); }, () => { failed.add(lang); })
     .then(() => { pendingLoads.delete(lang); notify(); });
@@ -55,15 +56,18 @@ const UNITS_WORD = /(?<![\p{L}\p{M}])(?:units?|UI|unidade?s?|unités?|Einheit(?:
 
 /**
  * Every number of a text with its unit, in reading order per unit. Two texts with the same result state the same values,
- * with the same units, in the same order. It does not prove clinical equivalence (negation, drug, population).
+ * with the same units, in the same order. It does not prove clinical equivalence (negation, drug, population), and it does
+ * not compare the order between different units, because word order changes with the language: that is for the reader.
  */
 export function doseSignature(text: string, language: 'en' | 'draft'): string {
-  let plain = text.replace(/doi:\S+/gi, ' ').replace(/\u200e/g, '').replace(/[\u00a0\u202f\u2009]/g, ' ').replace(/[–−]/g, '-').replace(/m²/g, 'm2').replace(/μ/g, 'µ');
+  // Native digits (٥, ५) are never read as numbers here, so a text that has them must not pass as equal.
+  if (/(?![0-9])\p{Nd}/u.test(text)) return `native digits: ${text}`;
+  let plain = text.replace(/doi:\s*\S+/gi, ' ').replace(/\u200e/g, '').replace(/[\u00a0\u202f\u2009]/g, ' ').replace(/[–−]/g, '-').replace(/m²/g, 'm2').replace(/μ/g, 'µ').replace(/ {2,}/g, ' ');
   plain = language === 'en'
     ? plain.replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
     : plain.replace(/(?<![\d.,])(\d{1,3}) (?=\d{3}(?!\d))/g, '$1').replace(/(\d),(?=\d)/g, '$1.');
   plain = plain
-    .replace(/\bmicrogram(?:s|os?|as?)?\b/gi, 'µg')
+    .replace(/\b(?:microgram(?:s|os?|as?)?|mcg)\b/gi, 'µg')
     .replace(/(\d)-(?=(?:minutes?|hours?)\b)/g, '$1 ')
     .replace(/\bminut(?:es?|os?)\b/gi, 'min')
     .replace(/\b(?:hours?|horas?)\b/gi, 'h')
@@ -76,6 +80,8 @@ export function doseSignature(text: string, language: 'en' | 'draft'): string {
     const unit = match[2] ?? '';
     values.set(unit, [...(values.get(unit) ?? []), match[1]!]);
   }
+  const comparators = (plain.replace(/->/g, ' ').replace(/<-/g, '←').match(/<=|>=|[<>≤≥←]/g) ?? []).map((sign) => sign.replace('<=', '≤').replace('>=', '≥'));
+  if (comparators.length) values.set('comparators', comparators);
   return [...values.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map(([unit, list]) => `${unit}:${list.join(',')}`).join(' | ');
 }
 

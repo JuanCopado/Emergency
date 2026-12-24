@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import db from '../data/drugs.json';
 import translations from '../i18n/infusionReferences.json';
 import { LANGUAGES } from '../i18n';
+import noticeCopy from '../clinical-guides/guideLanguageCopy.json';
 import { doseSignature, infusionDraftLanguages, infusionText, loadInfusionDraft } from '../i18n/infusionTexts';
 
 const drafts = import.meta.glob<{ review: string; date: string; texts: Record<string, string> }>('../i18n/infusionTexts/*.json', { eager: true, import: 'default' });
@@ -27,6 +28,10 @@ describe('calculator texts in every active language', () => {
 
   it('every active language of the registry has a draft, and no other', () => {
     expect(infusionDraftLanguages()).toEqual([...languages].sort());
+  });
+
+  it('every active language has its own coverage notices, so none falls back to the English ones', () => {
+    expect(Object.keys(noticeCopy)).toEqual(expect.arrayContaining(LANGUAGES.map((l) => l.code)));
   });
 
   it.each(languages)('%s: every text has a draft with the same numbers, units and order', (code) => {
@@ -55,7 +60,7 @@ describe('calculator texts in every active language', () => {
   });
 
   it('thousands never look like decimals: no draft writes 1.600 or 1,600 for 1600', () => {
-    for (const file of Object.values(drafts)) for (const text of Object.values(file.texts)) expect(text.replace(/doi:\S+/g, '')).not.toMatch(/(?<![\d.,])[1-9]\d{0,2}[.,]\d{3}(?!\d)/);
+    for (const text of [...Object.values(drafts).flatMap((file) => Object.values(file.texts)), ...Object.values(translations).flat()]) expect(text.replace(/doi:\S+/g, '')).not.toMatch(/(?<![\d.,])[1-9]\d{0,2}[.,]\d{3}(?!\d)/);
   });
 });
 
@@ -80,5 +85,16 @@ describe('dose signature', () => {
   it('rejects a lost minus sign and a thousand read as a decimal', () => {
     expect(same('RASS 0 to -3', 'RASS 0 a 3')).toBe(false);
     expect(same('1,600 micrograms/mL', '1,600 µg/mL')).toBe(false);
+  });
+  it.each([
+    ['a reversed comparison', 'CrCl < 30 mL/min', 'CrCl > 30 mL/min'],
+    ['a reversed arrow', '50 -> 0.43', '50 ← 0,43'],
+    ['a dose added in native digits', 'Monitor for 3 days', 'Monitor for 3 days (٥٠ mg)'],
+    ['a number without its leading zero', '5 mg', '.5 mg'],
+    ['mcg turned into another word', '40 micrograms/mL', '40 días'],
+  ])('rejects %s', (_, text, translation) => { expect(same(text, translation)).toBe(false); });
+  it('reads mcg and double spaces as the same unit', () => {
+    expect(same('40 micrograms/mL', '40  mcg/mL')).toBe(true);
+    expect(same('50 -> 0.43', '50 → 0,43')).toBe(true);
   });
 });
