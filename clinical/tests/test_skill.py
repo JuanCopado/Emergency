@@ -953,7 +953,8 @@ class ModularCoreTests(unittest.TestCase):
             '1 J/kg',
             '4 J/kg',
             'amiodarone 5 mg/kg',
-            '25--50 mg/kg IV'
+            '**50 mg/kg IV** (max 2 g; infusion time not printed)',
+            'the RCUK V6 sheet prints **25--50 mg/kg** (max 2 g) over 10--15 min'
         ):
             self.assertIn(invariant, rhythm)
         for invariant in (
@@ -1649,7 +1650,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v136_pediatric_transfusion_major_hemorrhage_module(self):
         module = ' '.join(load(ROOT, 'pediatric-blood-transfusion-major-hemorrhage').split())
         for invariant in (
-            'maximum about 20 mL/kg',
+            '**max. 20 mL/kg**',
             'packed red cells **10 mL/kg**',
             '15--20 mg/kg IV, max 1 g over 10 min',
             'RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)',
