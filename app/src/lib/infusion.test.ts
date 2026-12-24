@@ -210,7 +210,7 @@ describe('bolus / loading (dose, volume, time — never mL/h)', () => {
   const bolusCases = drugs.flatMap((d) => d.bolusExamples.map((b) => ({ d, b })));
   it.each(bolusCases.map((c) => [c.d.id, c] as const))('%s module example', (_id, { d, b }) => {
     const prep = b.preparationId ? d.preparations.find((p) => p.id === b.preparationId) : null;
-    const r = computeBolus({ dosePerKg: b.dosePerKg, unit: b.unit, weightKg: b.weightKg, concentration: prep?.concentration ?? null, durationMin: b.durationMin });
+    const r = computeBolus({ dosePerKg: b.dosePerKg, unit: b.unit, weightKg: b.weightKg, concentration: prep?.concentration ?? d.dosing.loading?.concentration ?? null, durationMin: b.durationMin });
     expect(r.amount).toBeCloseTo(b.expectedAmount, 9);
     expect(r.amountUnit).toBe(b.expectedAmountUnit);
     if (b.expectedVolumeMl !== null) expect(r.volumeMl).toBeCloseTo(b.expectedVolumeMl, 9);
