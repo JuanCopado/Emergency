@@ -32,7 +32,8 @@ describe('levosimendan: the app says what the accepted canon says', () => {
   });
   it('canon only: reconciles cardiogenic-shock use with the SmPC', () => {
     expect(canon).toContain('levosimendan has not been studied in cardiogenic shock. The SmPC therefore does not support use in cardiogenic shock. ACC 2025 Table 2 (2I-V044; ungraded, descriptive; not FDA approved for clinical use in the United States) lists levosimendan among agents used in cardiogenic shock with a range of 0.05--0.2 micrograms/kg/min, without a loading dose, starting dose or duration; this listing is not a recommendation. The 0.1 micrograms/kg/min and 24 hours above come from SmPC section 4.2, for acutely decompensated severe chronic heart failure, not from ACC 2025 (owner decision 2026-12-24).');
-    expect(canon).toContain('pathway no loading dose is used. SmPC infusion (section 4.2): 0.1 micrograms/kg/min (range 0.05--0.2) for a recommended 24 hours.');
+    expect(canon).toContain('pathway, where any use is outside the SmPC, no loading dose is used. SmPC infusion (section 4.2), for acutely decompensated severe chronic heart failure: 0.1 micrograms/kg/min (range 0.05--0.2) for a recommended 24 hours.');
+    expect(canon).toContain('SmPC infusion arithmetic, not a `cardiogenic-shock` regimen, 70 kg at 0.1 micrograms/kg/min: 0.1 x 70 x 60 = 420 micrograms/h; 420 / 25 = 16.8 mL/h');
     expect(drug.cautions.join(' ')).not.toContain('2I-V044');
   });
   it('keeps the dose', () => {

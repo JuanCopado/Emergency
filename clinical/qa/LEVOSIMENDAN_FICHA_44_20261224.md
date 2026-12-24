@@ -26,4 +26,6 @@ Primera frase (decisión del propietario, 24/12/2026, 16:39, Bogotá), en `b57a4
 
 Texto actual (decisión del propietario, 24/12/2026, 16:47): la ficha no respalda el uso en shock cardiogénico; la tabla 2 de ACC 2025 (2I-V044) solo lo enumera, sin recomendarlo; los 0,1 µg/kg/min y las 24 h son del apartado 4.2 de la ficha. La pauta de la ficha queda en una oración separada de la vía `cardiogenic-shock`. Solo canon; ninguna cifra cambia.
 
+Auditoría de ese texto en `e843b835`: favorable con salvedades, una mayor causada por el cambio (la vía `cardiogenic-shock` y el ejemplo de 70 kg no decían a qué uso corresponden). Se corrige: la línea dice que cualquier uso en esa vía queda fuera de la ficha, da la indicación junto a la pauta y rotula el ejemplo como aritmética de la ficha.
+
 Autorización del propietario: fusionar en la rama de trabajo si el texto final tiene auditoría independiente favorable, aunque sea con salvedades menores, y la CI acaba en verde. Auditoría del texto final: pendiente.
