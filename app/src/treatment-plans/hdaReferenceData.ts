@@ -1,6 +1,6 @@
 import {guideChoices} from './guideInterventions';
 import {blockHash} from '../clinical-guides/guideLanguage';
-import {guideDeadline} from './guideValidity';
+import {guideDeadline,guideExtensionNotice} from './guideValidity';
 import paths from '../clinical-guides/decisionPaths.json';
 import links from '../clinical-guides/evidenceLinks.json';
 
@@ -64,8 +64,10 @@ export function hdaReference(lang:string){
     return {branch,title,sources,choices};
   });
   if(groups.some(g=>g.choices.some(c=>!c)))return null;
+  const extension=guideExtensionNotice(key,lang);
   return {guide:key,language:lang,sourceVersion,sourceLanguage:'es',population:'nonpregnant_adults',
     expiresAt:new Date(guideDeadline(key)).toISOString(),translation:'machine_draft_unreviewed',runtime_allowed:false,
+    ...(extension?{evidence_reviewed:false,evidenceNotice:extension.text}:{}),
     notice:pt?'Tradução clínica pendente. Referência parcial para simulação em adultos não grávidos. Nenhuma opção selecionada. Não utilizar em doentes.':
       'Clinical translation pending. Partial reference for simulation in nonpregnant adults. No option selected. Do not use for patient care.',groups};
 }

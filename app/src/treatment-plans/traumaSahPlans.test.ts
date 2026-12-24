@@ -12,7 +12,8 @@ import paths from '../clinical-guides/decisionPaths.json';
 // Casos sintéticos, sin paciente. Nivel: guía siempre visible, sin propuesta individual con dosis calculada ni mL/h.
 type Key='headache-sah'|'trauma-major-hemorrhage';
 const KEYS:Key[]=['headache-sah','trauma-major-hemorrhage'];
-const SAH_BRANCHES=['sah-ct-negative-lp','sah-ct-negative-under6h','sah-confirmed-nimodipine',
+const SAH_BRANCHES=['sah-ct-negative-lp','sah-ct-negative-under6h',
+  'sah-acute-hydrocephalus','sah-space-occupying-hematoma','sah-confirmed-nimodipine',
   'sah-bp-before-securing','sah-euvolemia-seizures','sah-transfer-high-volume'];
 const TRAUMA_BRANCHES=['trauma-bleeding-control','trauma-fluid-targets','trauma-blood-components',
   'trauma-txa','trauma-reversal','trauma-rfvii-rescue'];
@@ -91,8 +92,8 @@ describe('IMP-12 2B · registro, referencia y estado clínico pendiente',()=>{
     for(const branch of guideAlternatives(key))expect(branch.steps.length).toBeGreaterThan(0);
     for(const branch of guideBranches(key))expect(guideChoices(branch.id).length).toBeGreaterThan(0);
   });
-  it('HSA conserva el estado amarillo del canon y no se declara validada',()=>{
-    expect(getCanonicalGuide('headache-sah')!.status).toBe('yellow');
+  it('HSA muestra el estado del canon, verde de referencia desde HSA-01 y HSA-02, y no se declara validada',()=>{
+    expect(getCanonicalGuide('headache-sah')!.status).toBe('green');
     expect(pendingScope['headache-sah']).toContain('No acredita diagnóstico de HSA, cierre del aneurisma ni tratamiento realizado.');
     expect(pendingScope['trauma-major-hemorrhage']).toContain('No acredita hemostasia ni transfusión realizadas.');
   });
@@ -211,6 +212,63 @@ describe('IMP-12 2B · fidelidad al canon y cifras con unidad',()=>{
     expect(text).toContain('evitarse el aumento hemodinámico profiláctico');
     expect(text).toContain('anticoagulation-reversal');
     expect(text).toContain('Unidad neurocrítica dedicada en centro de alto volumen');
+  });
+  // HSA-01 (propietario, 23/12/2026): dos urgencias neuroquirúrgicas que faltaban en la ficha y el plan.
+  it('HSA · hidrocefalia aguda: derivación urgente de LCR y consenso ESO con sus votos, fiel al canon',()=>{
+    const canon=getCanonicalGuide('headache-sah')!.body;
+    for(const text of ['**AHA/ASA 2023 §8.4 rec 1: COR 1, LOE B-NR**','**ESO/EANS/ESMINT 2026 (PICO 7)**',
+      'coexists with a decreased level of consciousness (13/13)','when it is obstructive (13/13)',
+      'when it is communicating (11/13)','no drainage when consciousness is normal (12/13)'])expect(canon).toContain(text);
+    const branch=guideAlternatives('headache-sah').find(b=>b.id==='sah-acute-hydrocephalus')!;
+    expect(branch.initial).toContain('Avisar con urgencia a neurocirugía');
+    expect(branch.initial).toContain('derivación urgente de LCR mediante drenaje ventricular externo, drenaje lumbar o ambos (AHA/ASA 2023 §8.4 rec 1: COR 1, LOE B-NR)');
+    const consensus=branch.steps.find(s=>s[0].startsWith('Elección del drenaje'))![1];
+    expect(consensus).toContain('no emite recomendación basada en evidencia (certeza muy baja)');
+    expect(consensus).toContain('disminución del nivel de conciencia (13/13)');
+    expect(consensus).toContain('drenaje ventricular externo si es obstructiva (13/13)');
+    expect(consensus).toContain('primera opción si es comunicante (11/13)');
+    expect(consensus).toContain('no drenar si la conciencia es normal (12/13)');
+    expect(guideChoices(branch.id).map(c=>c.id)).toEqual(['sah-external-ventricular-drain','sah-lumbar-drainage-communicating']);
+    const lumbar=guideChoices(branch.id)[1]!;
+    expect(lumbar.confirm).toContain('comunicante');
+    expect(lumbar.confirm).toContain('sin hematoma con efecto masa');
+  });
+  it('HSA · hematoma con efecto masa: evacuación urgente y pinzado por consenso, fiel al canon',()=>{
+    const canon=getCanonicalGuide('headache-sah')!.body;
+    for(const text of ['In a salvageable patient with depressed consciousness from a large intraparenchymal hematoma, perform emergency clot evacuation to reduce mortality (**AHA/ASA 2023 §7 rec 5: COR 1, LOE B-R**)',
+      'immediate aneurysm clipping and hematoma removal','**expert consensus, 11/13**'])expect(canon).toContain(text);
+    const branch=guideAlternatives('headache-sah').find(b=>b.id==='sah-space-occupying-hematoma')!;
+    const text=branch.steps.map(s=>s[1]).join(' ');
+    expect(branch.initial).toContain('Avisar con urgencia a neurocirugía');
+    expect(text).toContain('paciente recuperable con disminución de la conciencia por un hematoma intraparenquimatoso grande');
+    expect(text).toContain('evacuación urgente del hematoma para reducir la mortalidad (AHA/ASA 2023 §7 rec 5: COR 1, LOE B-R)');
+    expect(text).toContain('pinzado inmediato del aneurisma y evacuación del hematoma');
+    expect(text).toContain('consenso de expertos (11/13)');
+    expect(guideChoices(branch.id).map(c=>c.id)).toEqual(['sah-emergency-hematoma-evacuation']);
+  });
+  it('HSA · la vía lumbar queda excluida con hidrocefalia obstructiva o hematoma con efecto masa, en plan y ficha',()=>{
+    expect(getCanonicalGuide('headache-sah')!.body).toContain('[Safety note, not printed as such in either guideline: do not use lumbar drainage or lumbar puncture with obstructive hydrocephalus or a space-occupying hematoma.]');
+    const rule='No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva o hematoma con efecto masa';
+    for(const id of ['sah-acute-hydrocephalus','sah-space-occupying-hematoma']){
+      const branch=guideAlternatives('headache-sah').find(b=>b.id===id)!;
+      expect(branch.warning).toContain(rule);
+      expect(branch.steps.map(s=>s[1]).join(' ')).toContain('nota de seguridad del proyecto');
+    }
+    const sheet=planDocumentText(guideReference('headache-sah'));
+    expect(sheet).toContain(rule);
+    expect(sheet).toContain('derivación urgente de LCR');
+    expect(sheet).toContain('evacuación urgente del hematoma');
+    expect(pendingScope['headache-sah']).toContain('Sin indicación individual de drenaje ni de cirugía');
+    // La nota acompaña a cada texto que menciona el drenaje lumbar como opción.
+    const hydro=guideAlternatives('headache-sah').find(b=>b.id==='sah-acute-hydrocephalus')!;
+    expect(hydro.initial).toContain(rule);
+    for(const choice of guideChoices(hydro.id))expect(choice.detail).toContain(rule);
+  });
+  it('HSA · no haber avisado aún a neurocirugía no es criterio que excluya la rama urgente',()=>{
+    for(const id of ['sah-acute-hydrocephalus','sah-space-occupying-hematoma']){
+      expect(checksOf('headache-sah',id).join(' ')).not.toMatch(/avisado/i);
+      expect(build('headache-sah',id).initial.join(' ')).toContain('Avisar con urgencia a neurocirugía');
+    }
   });
   it('HSA · no mezcla el plan de migraña ni triptanes',()=>{
     const text=allGuideText('headache-sah');

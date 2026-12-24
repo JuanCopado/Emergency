@@ -411,7 +411,7 @@ El estado green/yellow corresponde al registro de evidencia, no a una declaraci√
 | `ophthalmology-image` | `modules/image-modalities.md` | green |
 | `other-clinical-image` | `modules/image-modalities.md` | green |
 | `acute-ischemic-stroke` | `modules/neurologic.md` | green |
-| `spontaneous-intracerebral-hemorrhage` | `modules/neurologic.md` | yellow |
+| `spontaneous-intracerebral-hemorrhage` | `modules/neurologic.md` | green |
 | `acute-coronary-syndrome` | `modules/cardiovascular.md` | green |
 | `pulmonary-embolism` | `modules/cardiovascular.md` | green |
 | `sepsis-shock` | `modules/infection-respiratory.md` | green |
@@ -477,7 +477,7 @@ El estado green/yellow corresponde al registro de evidencia, no a una declaraci√
 | `observation-discharge` | `modules/disposition-crosscutting.md` | green |
 | `status-epilepticus` | `modules/neurologic.md` | green |
 | `altered-consciousness` | `modules/neurologic.md` | green |
-| `headache-sah` | `modules/neurologic.md` | yellow |
+| `headache-sah` | `modules/neurologic.md` | green |
 | `cns-infection` | `modules/neurologic.md` | green |
 | `traumatic-intracranial-mass-effect` | `modules/neurologic.md` | green |
 | `acute-spinal-cord-compression` | `modules/neurologic.md` | green |

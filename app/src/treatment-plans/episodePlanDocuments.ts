@@ -1,5 +1,5 @@
 import {isGuideKey} from '../clinical-guides/guidePlanKeys';
-import {guideExpired} from './guideValidity';
+import {guideExpired,guideExtensionNotice} from './guideValidity';
 import type {IntegrationState} from '../clinical-note/integration/engine';
 import type {EpisodePlanReview,EpisodePlanSlot} from './episodePatient';
 
@@ -130,9 +130,15 @@ export function synchronizeEpisodePlanDocuments<T extends State>(current:T,reque
   return {...next,adultPlanDocuments:documents,clinicianReviewed:false,therapeuticReview:null,therapyValidatedSnapshot:null};
 }
 
+/** A review closed before an owner extension began does not carry its notice: it has to be reviewed again. */
+function guideReviewCurrent(review:EpisodePlanReview){
+  const extension=guideExtensionNotice(review.condition,'es');
+  return !guideExpired(review.condition)&&(!extension||review.text.includes(extension.text));
+}
+
 export function episodePlanDocumentsCurrent(s:State){
   const {adultPlanReview:review,adultPlanDocuments:docs}=s;
-  return !!review&&!guideExpired(review.condition)&&!review.stale&&review.revision===s.adultPlanRevision&&
+  return !!review&&guideReviewCurrent(review)&&!review.stale&&review.revision===s.adultPlanRevision&&
     !!docs&&!docs.conflicts.length&&
     (['plan','final','report'] as const).every(key=>{
       const part=docs.parts[key];

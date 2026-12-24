@@ -232,6 +232,11 @@ class CanonContrast(unittest.TestCase):
         ipratropium = self.CONTRAST["alerts"]["ALR-IPRATROPIUM-GLAUCOMA-AND-MONOTHERAPY"]
         self.assertEqual((ipratropium["tokens_missing_in_canon"], ipratropium["files_with_all_tokens"]), ([], []))  # the words exist, in unrelated modules
 
+    def test_words_in_two_sections_of_the_same_bundle_are_not_the_rule(self):
+        parts = closure._sections("bundle.md", "# bundle\n## asthma\nipratropium\n## agitation\nglaucoma")
+        self.assertEqual(sorted(parts), ["bundle.md", "bundle.md#agitation", "bundle.md#asthma"])
+        self.assertFalse(any("ipratropium" in text and "glaucoma" in text for text in parts.values()))
+
     def test_coexistence_rules_keep_their_repository_state(self):
         c = self.CONTRAST["coexistence"]
         self.assertEqual(c["CONF-05-DKA-HHS-INSULIN-PLUS-HYPOKALEMIA"]["status"], "already_active_in_repository")
