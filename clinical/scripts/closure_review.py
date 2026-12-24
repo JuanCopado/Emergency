@@ -146,8 +146,15 @@ def _canon_texts():
     texts = {}
     for pattern in _CANON_FILES:
         for path in glob.glob(str(ROOT.parent / pattern)):
-            texts[Path(path).name] = Path(path).read_text(encoding="utf-8", errors="ignore").lower()
+            text = Path(path).read_text(encoding="utf-8", errors="ignore").lower()
+            texts.update(_sections(Path(path).name, text) if path.endswith(".md") else {Path(path).name: text})
     return texts
+
+
+def _sections(name, text):
+    """One entry per `## ` section: a bundle holds many unrelated modules, so sharing a file is not sharing a rule."""
+    head, *rest = text.split("\n## ")
+    return {name: head, **{f"{name}#{part.split(chr(10), 1)[0].strip()}": part for part in rest}}
 
 
 def canon_contrast():
@@ -160,7 +167,7 @@ def canon_contrast():
     for rule_id, tokens in _ALERT_TOKENS.items():
         found = {token: where(token) for token in tokens}
         same_file = set.intersection(*(set(v) for v in found.values())) if all(found.values()) else set()
-        # All the tokens must sit in one canonical file: the same words scattered over unrelated modules are not the rule.
+        # All the tokens must sit in one canonical section: the same words scattered over unrelated modules are not the rule.
         alerts[rule_id] = {"tokens_missing_in_canon": [t for t, v in found.items() if not v], "files_with_all_tokens": sorted(same_file),
                            "status": "canon_backed" if same_file else "label_evidence_only_not_canon_backed"}
     coexistence = {}

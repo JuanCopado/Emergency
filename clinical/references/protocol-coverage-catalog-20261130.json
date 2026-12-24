@@ -1257,7 +1257,8 @@
    ],
    "reachable_by_tests": [],
    "drugs_named": [
-    "dexmedetomidine"
+    "dexmedetomidine",
+    "dopamine"
    ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
@@ -3200,6 +3201,7 @@
    ],
    "calculators_named": {
     "scales": [
+     "child-pugh",
      "heart"
     ],
     "formulas": []
@@ -3210,8 +3212,13 @@
    "reachable_by_tests": [],
    "drugs_named": [
     "dexmedetomidine",
+    "dopamine",
+    "epinephrine",
     "ketamine",
-    "midazolam"
+    "midazolam",
+    "norepinephrine",
+    "phenylephrine",
+    "vasopressin"
    ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
