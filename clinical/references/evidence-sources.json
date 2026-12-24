@@ -507,44 +507,6 @@
       ]
     },
     {
-      "source_id": "src-2f8b55e1",
-      "title": "European trauma sixth edition2023; DGS011/2013 updated2017",
-      "organization": null,
-      "source_type": "other",
-      "url": "https://link.springer.com/article/10.1186/s13054-023-04327-7",
-      "persistent_id": null,
-      "version": "European trauma sixth edition2023; DGS011/2013 updated2017",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "trauma-major-hemorrhage"
-      ]
-    },
-    {
-      "source_id": "src-305332ed",
-      "title": "EAU guidelines",
-      "organization": "EAU",
-      "source_type": "guideline",
-      "url": null,
-      "persistent_id": null,
-      "version": "2026",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "urologic-emergencies"
-      ]
-    },
-    {
       "source_id": "src-318e3031",
       "title": "UK Kidney Association hyperkalaemia guideline; ISMP high-alert medicines in acute care",
       "organization": null,
@@ -561,6 +523,25 @@
       "compound_identity": true,
       "modules": [
         "electrolytes"
+      ]
+    },
+    {
+      "source_id": "src-31b43dd5",
+      "title": "EAU guidelines",
+      "organization": "EAU",
+      "source_type": "guideline",
+      "url": "https://uroweb.org/guidelines",
+      "persistent_id": null,
+      "version": "2026",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "urologic-emergencies"
       ]
     },
     {
@@ -830,6 +811,25 @@
       ]
     },
     {
+      "source_id": "src-43232896",
+      "title": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
+      "organization": "IDSA",
+      "source_type": "other",
+      "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/",
+      "persistent_id": null,
+      "version": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13; WSES/GAIS/WSIS/SIS-E/AAST 2022 pathway (doi:10.1186/s13017-022-00406-2) for the timing of source control",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "soft-tissue-infections"
+      ]
+    },
+    {
       "source_id": "src-4474f696",
       "title": "NICE NG217 Aug2026; ACEP2024; AES2016; ESETT2019",
       "organization": "NICE",
@@ -846,25 +846,6 @@
       "compound_identity": true,
       "modules": [
         "status-epilepticus"
-      ]
-    },
-    {
-      "source_id": "src-48e07d6d",
-      "title": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
-      "organization": "IDSA",
-      "source_type": "other",
-      "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/",
-      "persistent_id": null,
-      "version": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "soft-tissue-infections"
       ]
     },
     {
@@ -1115,6 +1096,25 @@
       ]
     },
     {
+      "source_id": "src-639b1f49",
+      "title": "SSC2026; IDSA cUTI2025",
+      "organization": "IDSA",
+      "source_type": "other",
+      "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+      "persistent_id": null,
+      "version": "SSC2026; IDSA cUTI2025",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "empiric-antibiotics"
+      ]
+    },
+    {
       "source_id": "src-6a3bff57",
       "title": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
       "organization": "ACEP",
@@ -1150,25 +1150,6 @@
       "compound_identity": false,
       "modules": [
         "potassium-emergencies"
-      ]
-    },
-    {
-      "source_id": "src-6f3600f7",
-      "title": "SSC2026; IDSA cUTI2025",
-      "organization": "IDSA",
-      "source_type": "other",
-      "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
-      "persistent_id": null,
-      "version": "SSC2026; IDSA cUTI2025",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "empiric-antibiotics"
       ]
     },
     {
@@ -1496,25 +1477,6 @@
       ]
     },
     {
-      "source_id": "src-9cc1d145",
-      "title": "Surviving Sepsis Campaign adult guideline",
-      "organization": "Surviving Sepsis Campaign",
-      "source_type": "guideline",
-      "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
-      "persistent_id": null,
-      "version": "Surviving Sepsis Campaign 2026",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "sepsis-shock"
-      ]
-    },
-    {
       "source_id": "src-9ecb1651",
       "title": "ERC Paediatric Life Support 2025 drowning/hypothermia + RCH/PIC Drowning current",
       "organization": "ERC",
@@ -1588,6 +1550,25 @@
       "compound_identity": true,
       "modules": [
         "pediatric-toxicology"
+      ]
+    },
+    {
+      "source_id": "src-a9f5d2da",
+      "title": "Surviving Sepsis Campaign adult guideline",
+      "organization": "Surviving Sepsis Campaign",
+      "source_type": "guideline",
+      "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+      "persistent_id": null,
+      "version": "Surviving Sepsis Campaign 2026; ARISE FLUIDS 2026 (doi:10.1056/NEJMoa2516225) as a trial notice",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "sepsis-shock"
       ]
     },
     {
@@ -1683,6 +1664,25 @@
       "compound_identity": true,
       "modules": [
         "medication-selection-safety"
+      ]
+    },
+    {
+      "source_id": "src-abb3ab60",
+      "title": "European trauma sixth edition2023; DGS011/2013 updated2017",
+      "organization": null,
+      "source_type": "other",
+      "url": "https://link.springer.com/article/10.1186/s13054-023-04327-7",
+      "persistent_id": null,
+      "version": "European trauma sixth edition2023; DGS011/2013 updated2017; SWiFT (doi:10.1056/NEJMoa2516043) and TOWAR (doi:10.1056/NEJMoa2602167) 2026; PATCH-Trauma timing analysis (doi:10.1016/j.annemergmed.2025.06.609)",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "trauma-major-hemorrhage"
       ]
     },
     {
@@ -2682,6 +2682,25 @@
       ]
     },
     {
+      "source_id": "src-d05a859d",
+      "title": "RCUK full anaphylaxis 2021 and special circumstances 2025; NICE NG258 2026 observation/discharge",
+      "organization": "Resuscitation Council UK",
+      "source_type": "other",
+      "url": "https://www.resus.org.uk/library/additional-guidance/guidance-anaphylaxis/emergency-treatment-anaphylactic-reactions",
+      "persistent_id": null,
+      "version": "RCUK full anaphylaxis 2021 and special circumstances 2025; NICE NG258 2026 observation/discharge",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "anaphylaxis"
+      ]
+    },
+    {
       "source_id": "src-d2d7f706",
       "title": "SCCM PADIS 2018 (Crit Care Med 2018;46:e825-e873) and PADIS 2025 focused update (Crit Care Med 2025;53:e711-e727); EU/UK SmPC (Dexdor, remifentanil, midazolam, fentanyl, Ketalar); US Diprivan label; KSCCM 2021 PADIS opioid table",
       "organization": "SCCM",
@@ -3522,25 +3541,6 @@
       "compound_identity": true,
       "modules": [
         "ophthalmology-emergencies"
-      ]
-    },
-    {
-      "source_id": "src-f4221563",
-      "title": "RCUK full anaphylaxis 2021 and special circumstances 2025; NICE NG258 2026 observation/discharge",
-      "organization": "Resuscitation Council UK",
-      "source_type": "other",
-      "url": "https://www.resus.org.uk/library/additional-guidance/guidance-anaphylaxis/emergency-treatment-anaphylactic-reactions",
-      "persistent_id": null,
-      "version": "RCUK full anaphylaxis 2021 and special circumstances 2025; NICE NG258 2026 observation/discharge",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "anaphylaxis"
       ]
     },
     {
@@ -5100,7 +5100,7 @@
     ],
     "sepsis-shock": [
       {
-        "source_id": "src-9cc1d145",
+        "source_id": "src-a9f5d2da",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5343,7 +5343,7 @@
     ],
     "empiric-antibiotics": [
       {
-        "source_id": "src-6f3600f7",
+        "source_id": "src-639b1f49",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5371,21 +5371,21 @@
     ],
     "trauma-major-hemorrhage": [
       {
-        "source_id": "src-2f8b55e1",
+        "source_id": "src-abb3ab60",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "anaphylaxis": [
       {
-        "source_id": "src-f4221563",
+        "source_id": "src-d05a859d",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "urologic-emergencies": [
       {
-        "source_id": "src-305332ed",
+        "source_id": "src-31b43dd5",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5399,7 +5399,7 @@
     ],
     "soft-tissue-infections": [
       {
-        "source_id": "src-48e07d6d",
+        "source_id": "src-43232896",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }

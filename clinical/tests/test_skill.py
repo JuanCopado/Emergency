@@ -357,6 +357,34 @@ class ModularCoreTests(unittest.TestCase):
                           'Differences shown without choosing between them'):
             self.assertIn(invariant, ards)
 
+    def test_infection_shock_reference_review_20261224(self):
+        sepsis, soft, uro, trauma = (' '.join(load(ROOT, module).split()) for module in
+                                     ('sepsis-shock', 'soft-tissue-infections', 'urologic-emergencies', 'trauma-major-hemorrhage'))
+        for invariant in ('consider at least 30 mL/kg IV crystalloid in the first 3 hours',
+                          'actual body weight, or with adjusted or ideal body weight when BMI is >30 kg/m2 (SSC 2026)',
+                          'SSC 2026 suggests 0.9% saline when sepsis coexists with traumatic brain injury',
+                          'median difference -1108 mL, 95% CI -1395 to -850',
+                          'This line selects neither strategy',
+                          'does not cancel its suggestion of at least 30 mL/kg'):
+            self.assertIn(invariant, sepsis)
+        for invariant in ('at least within the first 12 h after admission',
+                          'Later pathway from the same societies: 3A-ST32, 6 h.',
+                          '"as soon as possible, but at least within the first 6 h after admission"',
+                          '6 h is an outer limit, not a permitted wait, and replaces the 12 h of 3A-ST07'):
+            self.assertIn(invariant, soft)
+        for invariant in ('prepare exploration; imaging must not delay it',
+                          'use it to grade risk, not to exclude torsion',
+                          'elapsed time alone does not rule out a viable testis',
+                          '24 h is the study cut-off, not a permitted wait'):
+            self.assertIn(invariant, uro)
+        self.assertNotIn('EAU', uro)
+        for invariant in ('within 3 hours of injury: **1 g IV over 10 min, followed by 1 g IV over 8 h**',
+                          'neither showed superiority over blood components',
+                          'adjusted OR 1.24, 95% CI 0.87--1.76',
+                          'exploratory; the guideline window remains 3 h',
+                          'do not withhold it between 90 min and 3 h'):
+            self.assertIn(invariant, trauma)
+
     def test_v121_iv_antihypertensive_alternatives(self):
         selection = ' '.join(load(ROOT, 'iv-antihypertensive-selection').split())
         ich = ' '.join(load(ROOT, 'spontaneous-intracerebral-hemorrhage').split())

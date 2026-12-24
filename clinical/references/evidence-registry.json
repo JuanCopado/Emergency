@@ -404,8 +404,8 @@
     "sepsis-shock": {
       "priority": "high",
       "primary_source": "Surviving Sepsis Campaign adult guideline",
-      "stored_version": "Surviving Sepsis Campaign 2026",
-      "last_checked": "2026-12-13",
+      "stored_version": "Surviving Sepsis Campaign 2026; ARISE FLUIDS 2026 (doi:10.1056/NEJMoa2516225) as a trial notice",
+      "last_checked": "2026-12-24",
       "status": "green",
       "primary_source_url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
       "focused_review": {
@@ -415,9 +415,17 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "question": "SEP-01 and SEP-02",
+        "answer": "yes",
+        "response_literal": "SI",
+        "scope": "ARISE FLUIDS notice added without selecting a strategy; SSC 2026 weight basis, saline with traumatic brain injury, strategy after 30 mL/kg and capillary refill time added with the approved wording. The 30 mL/kg volume is unchanged. No drug dose, status or review-window change."
       }
     },
     "arrhythmias-cardiac-arrest": {
@@ -892,7 +900,7 @@
       "priority": "high",
       "primary_source": "SSC2026; IDSA cUTI2025",
       "stored_version": "SSC2026; IDSA cUTI2025",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "GREEN for adult empirical-selection framework, not a universal regimen or local formulary certification. SSC2026/IDSA2025 concordant. Do not delay time-critical treatment for pending cultures; relevant prior cultures/local resistance may guide initial selection, new susceptibility guides definitive adjustment.",
       "primary_source_url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
@@ -905,9 +913,9 @@
         "limitations": "Official SCCM recommendation page and full IDSA current selection recommendations indexed; no new local professional signature, stock confirmation or prospective validation inferred."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
       },
       "owner_scope_decision": {
         "date": "2026-12-14",
@@ -915,6 +923,14 @@
         "question": "P6",
         "answer": "yes",
         "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "question": "N4-REF-20261224",
+        "answer": "yes",
+        "response_literal": "SI",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "toxicology": {
@@ -1003,8 +1019,8 @@
     "trauma-major-hemorrhage": {
       "priority": "high",
       "primary_source": "European trauma sixth edition2023; DGS011/2013 updated2017",
-      "stored_version": "European trauma sixth edition2023; DGS011/2013 updated2017",
-      "last_checked": "2026-12-13",
+      "stored_version": "European trauma sixth edition2023; DGS011/2013 updated2017; SWiFT (doi:10.1056/NEJMoa2516043) and TOWAR (doi:10.1056/NEJMoa2602167) 2026; PATCH-Trauma timing analysis (doi:10.1016/j.annemergmed.2025.06.609)",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Core stored recommendations concordant with latest European trauma guideline located (sixth2023); DGS official listing remains updated18/07/2017. Owner confirms activation protocol and explicitly authorizes GREEN if current. No invented pack, response time or resource verification.",
       "primary_source_url": "https://link.springer.com/article/10.1186/s13054-023-04327-7",
@@ -1017,16 +1033,24 @@
         "limitations": "Primary European guideline and official DGS listing; no newer complete edition found in scoped search; no new local professional signature, stock confirmation or prospective validation inferred."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "question": "TRA-01 and TRA-02",
+        "answer": "yes",
+        "response_literal": "SI",
+        "scope": "Prehospital whole-blood trials and the exploratory timing analysis of PATCH-Trauma added with the approved wording; the 3 h window for tranexamic acid is unchanged. The DGS 011/2013 page refused access and was not verified again. No drug dose, status or review-window change."
       }
     },
     "anaphylaxis": {
       "priority": "high",
       "primary_source": "RCUK full anaphylaxis 2021 and special circumstances 2025; NICE NG258 2026 observation/discharge",
       "stored_version": "RCUK full anaphylaxis 2021 and special circumstances 2025; NICE NG258 2026 observation/discharge",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Owner explicitly accepts infusion and observation/discharge pathway and requests GREEN on 2026-11-13. Acceptance recorded, not independent certification of stock, preparation stability, pharmacy signature or automated IV calculator release.",
       "primary_source_url": "https://www.resus.org.uk/library/additional-guidance/guidance-anaphylaxis/emergency-treatment-anaphylactic-reactions",
@@ -1055,22 +1079,39 @@
         "limits": "Dose/preparation only within the verified indication, population and product. Specialist decision support is enabled where no universal numerical prescription exists. No prospective validation or deployment implied."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "question": "N4-REF-20261224",
+        "answer": "yes",
+        "response_literal": "SI",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "urologic-emergencies": {
       "priority": "standard",
       "primary_source": "EAU guidelines",
       "stored_version": "2026",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
-      }
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "question": "URO-01",
+        "answer": "yes",
+        "response_literal": "SI",
+        "scope": "Imaging must not delay exploration in likely torsion; observational timing data and links to related modules added with the approved wording. EAU is linked only: its text is neither copied nor summarized. No drug dose, status or review-window change."
+      },
+      "primary_source_url": "https://uroweb.org/guidelines"
     },
     "aki-nephrology": {
       "priority": "standard",
@@ -1102,8 +1143,8 @@
     "soft-tissue-infections": {
       "priority": "high",
       "primary_source": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
-      "stored_version": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
-      "last_checked": "2026-12-13",
+      "stored_version": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13; WSES/GAIS/WSIS/SIS-E/AAST 2022 pathway (doi:10.1186/s13017-022-00406-2) for the timing of source control",
+      "last_checked": "2026-12-24",
       "status": "green",
       "primary_source_url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/",
       "note": "Stored triage/source-control module concordant: necrotizing red flags, urgent surgery without imaging delay, drainage and severity/local-resistance-based antibiotics. No dose table or claim of a new2026 guideline. Remaining: General triage/source-control guidance only; local organism susceptibility and individual antibiotic choice remain required.",
@@ -1116,9 +1157,17 @@
         "limitations": "Official IDSA current primary guideline full recommendations; no new local professional signature, stock confirmation or prospective validation inferred."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "question": "PB-01",
+        "answer": "yes",
+        "response_literal": "SI",
+        "scope": "WSES/GAIS/WSIS/SIS-E/AAST 2022 pathway added: source control within 6 h of admission, next to the 12 h of WSES/SIS-E 2018. The IDSA website could not be reached; no later IDSA guideline was found in PubMed. No drug dose, status or review-window change."
       }
     },
     "clinical-image-interpretation": {

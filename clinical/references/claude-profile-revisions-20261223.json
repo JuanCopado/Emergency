@@ -50,7 +50,30 @@
       "record": "clinical/qa/NECROSIS_SEPSIS_VANCOMYCIN_20261223.md",
       "owner_request_literal": "Preparar la evidencia de necrosis infectada y sepsis",
       "owner_question_literal": "¿Aceptas NSV-01 y NSV-02, SÍ o NO a cada una?",
-      "owner_response_literal": "SÍ a NSV-01 y NSV-02"
+      "owner_response_literal": "SÍ a NSV-01 y NSV-02",
+      "superseded_by_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v7_claude.json"
+    },
+    {
+      "profile_id": "tx-sepsis-septic-shock-adult",
+      "tier": "P1-lote2",
+      "dir": "profile-candidates-p1-batch2",
+      "file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v7_claude.json",
+      "version": "v7",
+      "sha256": "80863b848ddf641588a4efc6278f0f6ec8a36d75246c6ee97df50d1d3718b307",
+      "bytes": 38844,
+      "base_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v4.json",
+      "base_sha256": "9effde7dc0454c524c9ac385f7f2881fd4c3f42a5388062f4d64eb3cfc22bd14",
+      "supersedes_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v6_claude.json",
+      "supersedes_sha256": "3e1567e690df1f261ab2bb402c143b849d7b72d1651a45347497aa8dbbff3ec8",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "SEP-02: peso para calcular los 30 mL/kg de cristaloide: real; ajustado o ideal si IMC >30 kg/m² («SI», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "SEP-02_ACCEPTED_2026-12-24; NSV-01_AND_NSV-02_ACCEPTED_2026-12-23; SEP-VAN-01_AND_SEP-VAN-02_ACCEPTED_2026-12-23",
+      "record": "clinical/qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+      "owner_request_literal": "«Si» a preparar el lote 4 de evidencia (infección y shock) en un PR en borrador",
+      "owner_question_literal": "¿Aceptas las siete propuestas (N4-REF, PB-01, SEP-01, SEP-02, URO-01, TRA-01 y TRA-02) para que las aplique en el PR 366, que seguiría en borrador y sin fusionar?",
+      "owner_response_literal": "SI"
     },
     {
       "profile_id": "tx-acute-bacterial-meningitis-adult",
