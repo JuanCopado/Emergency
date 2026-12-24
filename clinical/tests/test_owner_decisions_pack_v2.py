@@ -1,6 +1,7 @@
 """The received owner dossier advances review candidates without admitting them to runtime."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import sys
 import unittest
@@ -25,7 +26,8 @@ class OwnerDecisionsPackV2Tests(unittest.TestCase):
             profile = json.loads((reference / "profile-candidates-v5" / files[item["profile_id"]]).read_text())
             adapter = profile["national_pharmacological_and_regulatory_adapters"][item["jurisdiction"]]
             self.assertEqual(adapter["contract_status"], item["contract_status"])
-            self.assertEqual(adapter["extrapolation_guard"], item["extrapolation_guard"])
+            # The historical closure pack keeps "1.000 UI/mL"; the current profile writes it without thousands separator (OP-06).
+            self.assertEqual(adapter["extrapolation_guard"], re.sub(r"(?<=\d)\.(?=000 UI)", "", item["extrapolation_guard"]))
         self.assertTrue(all(row["intl06_national_adapters_closed"] for row in prep["profiles"]))
 
     def test_admission_dossiers_are_review_material_and_do_not_clear_content_blockers(self):
