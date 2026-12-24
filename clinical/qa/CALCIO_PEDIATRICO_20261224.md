@@ -1,0 +1,35 @@
+# Calcio intravenoso en pediatría: producto, ritmo y ceftriaxona · 24/12/2026
+
+CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
+
+Módulo: `pediatric-electrolyte-emergencies`. Decisiones del propietario 3L-D2 (15:03) y 3L-D7 (17:09), y aprobación del texto (17:14), 24/12/2026, Bogotá; issue #209, comentarios 8044923055 y 8047872838. **Ninguna dosis anterior cambia.**
+
+## Qué cambia
+
+| Línea | Cambio | Motivo |
+|---|---|---|
+| Hipocalcemia (editada) | La pauta 0,3–0,6 mL/kg en 5–10 min se rotula con su producto: hameln, Reino Unido, eMC 6264, de 28 días a <18 años | El texto decía «licensed pediatric range» sin nombrar el producto |
+| 3L-EL02 (nueva) | Ficha española de B. Braun, CIMA 69465: 2–5 mL de 5,5 a 10 kg; 5–10 mL de 14 a 38 kg; solo diluido; máximo 5 mL/min de una dilución 1:10; nunca IM | Otro producto al 10 %, con ritmo más lento |
+| 3L-EL03 (nueva) | Calcio y ceftriaxona: contraindicados juntos hasta los 28 días; a ninguna edad a la vez, ni por vías distintas; después, uso secuencial con condiciones | Sustituye a «no por la misma vía cuando haya riesgo de precipitación», más débil que la ficha |
+| 3L-EL04 (nueva) | Cloruro cálcico Braun, CIMA 49072: 0,2 mL/kg aportan 0,091 mmol/kg, no 0,14; contraindicado en prematuros, menores de un mes y pacientes con digitálicos | Es hexahidrato: 9,13 mEq = 4,565 mmol por 10 mL, no 6,8 |
+
+«Máximo de 1 a 10 ml» se cita tal como está impreso y queda como no ejecutable.
+
+## Lectura de las fuentes
+
+- Páginas leídas en imagen: CIMA 69465, 2, 3 y 9 (`3L_L10_CIMA_69465_GLUCONATO.pdf`, SHA-256 `f79baa6af9675439bdc9a1620f3d72fd26a21bb454232d8b66eb60ef597a989a`); CIMA 49072, 1 a 3 (`3L_L11_CIMA_49072_CLORURO.pdf`, SHA-256 `d85860788d32fa41c70d80da73aef11f14cb844908a161054bba070e28e44970`).
+- Lector 1: Claude. Lector 2: Antigravity (`gemini-4-hydrogen-high`), aislado, a ciegas, solo con las imágenes. Coinciden 26 de 26 datos. En una copia de control con cifras alteradas a propósito detectó 6 de 6.
+- Un primer intento quedó cortado por el filtro de contenido del modelo al transcribir párrafos; se repitió pidiendo solo datos cortos.
+
+## Pendiente
+
+1. **Ritmo máximo de hameln (0,22 mmol de calcio por minuto):** visto solo en extracción automática. No se escribe hasta leer el original; la línea 3L-EL01 queda reservada. Hasta entonces, «5–10 min» no muestra ese límite.
+2. Hipocalcemia de RCH, julio de 2026 (3L-D3): falta la página original.
+3. Auditoría independiente por un agente que no haya leído ni escrito este cambio.
+4. Las 13 traducciones son borradores automáticos sin revisión médica.
+5. El registro de evidencia no se toca: `last_checked` sigue en 15/12/2026. No es una renovación del módulo.
+6. Las fichas españolas no se aplican a otros países. No verificado si ambos productos se comercializan hoy.
+
+## Efecto en la app
+
+El comprobador de potasio elige los párrafos de la guía **por posición**. Al insertar 3L-EL04, la rama de hipopotasemia pediátrica habría mostrado «redistribuir el potasio al interior celular», que baja más el potasio. Se corrigen los índices (`potassiumCheck.ts`: hiperpotasemia 1–4, hipopotasemia 5 y 6) y la prueba fija ahora el contenido exacto de cada rama.

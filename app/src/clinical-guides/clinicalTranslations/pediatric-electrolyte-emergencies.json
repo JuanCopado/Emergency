@@ -7,7 +7,7 @@
   "es": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -21,6 +21,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**Estabilización de membrana en hiperpotasemia con riesgo vital/cambios en el ECG:** gluconato cálcico al 10 % **0,68 mL/kg (0,15 mmol/kg), máx. 30 mL** IV/IO; o cloruro cálcico al 10 % **0,2 mL/kg (0,14 mmol/kg), máx. 10 mL**. Administrar en **2–5 min si inestable** o **15–20 min si estable**, con monitorización cardiaca continua. El calcio no reduce el potasio sérico."
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL, CIMA 49072, junio de 2015 | información de producto de España; no es un estándar internacional | hiperpotasemia, niños | secciones 2, 4.2-4.5, p. impresa 1-3 de 7 / PDF p. 1-3; 3L_L11_CIMA_49072_CLORURO.pdf:** Cloruro cálcico HEXAHIDRATO, 9,13 mEq de calcio por 10 mL. Niños: 0,2 mL/kg, \"máximo de 1 a 10 ml\" (tal como figura impreso; máximo ambiguo, no ejecutable). IV lenta. No debe administrarse a recién nacidos prematuros ni a lactantes menores de 1 mes, ni a pacientes que reciban glucósidos digitálicos. No aconsejable en acidosis o insuficiencia respiratoria. Otras contraindicaciones: ver 2Q-CM46 en `calcium-magnesium-emergencies`. [Nota de seguridad, calculada: 9,13 mEq = 4,565 mmol por 10 mL, por lo que 0,2 mL/kg aporta 0,091 mmol/kg, NO los 0,14 mmol/kg indicados arriba, que asumen 6,8 mmol por 10 mL. Esta línea no cambia ninguna dosis y no autoriza un volumen mayor. Registrar el producto y los mmol administrados y reevaluar el ECG.]"
     },
     {
      "source": "f9436778",
@@ -39,8 +43,16 @@
      "text": "**Hipomagnesemia:** leve/asintomática -> magnesio oral/enteral cuando sea posible. Guía pediátrica del RCH: **0,1–0,2 mmol/kg VO tres veces al día**, aumentando si es necesario/tolerado; casos sintomáticos graves -> magnesio IV **0,1–0,2 mmol/kg, hasta 0,4 mmol/kg, máx. 8 mmol**, en general en **2–4 h**, más rápido solo en urgencias graves monitorizadas."
     },
     {
-     "source": "ad3c3a63",
-     "text": "**Hipocalcemia sintomática aguda (>28 días):** gluconato cálcico al 10 % **0,3–0,6 mL/kg IV (0,07–0,13 mmol de calcio/kg) en 5–10 min** con monitorización ECG. Como referencia urgente sencilla, **0,5 mL/kg = unos 0,11 mmol/kg** está dentro del intervalo pediátrico autorizado. Evitar la extravasación; usar una vena gruesa/acceso central cuando sea posible. No pasar calcio por la misma vía que ceftriaxona cuando haya riesgo de precipitación."
+     "source": "086cce68",
+     "text": "**Hipocalcemia sintomática aguda (>28 días):** gluconato cálcico al 10 % **0,3–0,6 mL/kg IV (0,07–0,13 mmol de calcio/kg) en 5–10 min** con monitorización ECG. [Dosis específica del producto: ficha de hameln, Reino Unido, eMC 6264, de 28 días a <18 años. Comprobar el producto en mano; para B. Braun ver 3L-EL02.] Como referencia urgente sencilla, **0,5 mL/kg = unos 0,11 mmol/kg** está dentro del intervalo pediátrico de esa ficha de hameln. Evitar la extravasación; usar una vena gruesa/acceso central cuando sea posible. Ceftriaxona: ver 3L-EL03."
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco, gluconato cálcico al 10 %, B. Braun, CIMA 69465, enero de 2019 | información de producto de España; no es un estándar internacional | hipocalcemia, niños | sección 4.2, p. impresa 2 de 10 / PDF p. 2; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Dosis iniciales habituales, dadas como orientación: 3 meses-1 año, 5,5-10 kg, 2-5 mL (0,45-1,13 mmol de calcio); 3-12 años, 14-38 kg, 5-10 mL (1,13-2,25 mmol); mayores de 12 años, más de 38 kg, ver la dosis de adultos. Solo por inyección IV lenta o perfusión IV, ambas tras dilución. Máximo 5 mL/min de una dilución 1:10. Nunca IM en niños. Monitorizar la frecuencia cardiaca o el ECG. [Notas de seguridad, no impresas: la tabla no tiene fila para 1-3 años ni para 10-14 kg, no interpolar; el diluyente no se menciona en esta página. Si 1:10 significa 1 parte en 10, el máximo equivale a 0,5 mL/min de producto sin diluir (unos 0,11 mmol/min).]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465, secciones 4.3-4.4 | información de producto de España | gluconato cálcico y ceftriaxona, todas las edades | p. impresa 3 de 10 / PDF p. 3; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Contraindicados juntos en neonatos de hasta 28 días inclusive, también si se prevé calcio IV. A cualquier edad, no mezclarlos nunca ni administrarlos simultáneamente, ni siquiera por vías o lugares diferentes. En mayores de 28 días pueden administrarse uno tras otro si las vías están en lugares diferentes, se sustituyen las vías o se lava la vía con solución fisiológica entre perfusiones. Evitar las perfusiones secuenciales en hipovolemia."
     },
     {
      "source": "46d54b8e",
@@ -67,7 +79,7 @@
   "pt": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -81,6 +93,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**Estabilização de membrana na hipercaliemia com risco de vida/alterações no ECG:** gluconato de cálcio a 10 % **0,68 mL/kg (0,15 mmol/kg), máx. 30 mL** IV/IO; ou cloreto de cálcio a 10 % **0,2 mL/kg (0,14 mmol/kg), máx. 10 mL**. Administrar em **2–5 min se instável** ou **15–20 min se estável**, com monitorização cardíaca contínua. O cálcio não baixa o potássio sérico."
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL, CIMA 49072, junho de 2015 | informação de produto de Espanha; não é um padrão internacional | hipercaliemia, crianças | secções 2, 4.2-4.5, p. impressa 1-3 de 7 / PDF p. 1-3; 3L_L11_CIMA_49072_CLORURO.pdf:** Cloreto de cálcio HEXA-HIDRATADO, 9,13 mEq de cálcio por 10 mL. Crianças: 0,2 mL/kg, \"máximo de 1 a 10 ml\" (conforme impresso; máximo ambíguo, não executável). IV lenta. Não deve ser administrado a prematuros nem a lactentes com menos de 1 mês, nem a doentes que recebam glicosídeos digitálicos. Não aconselhável em acidose ou insuficiência respiratória. Outras contraindicações: ver 2Q-CM46 em `calcium-magnesium-emergencies`. [Nota de segurança, calculada: 9,13 mEq = 4,565 mmol por 10 mL, pelo que 0,2 mL/kg fornece 0,091 mmol/kg, NÃO os 0,14 mmol/kg acima, que assumem 6,8 mmol por 10 mL. Esta linha não altera nenhuma dose e não autoriza um volume maior. Registar o produto e os mmol administrados e reavaliar o ECG.]"
     },
     {
      "source": "f9436778",
@@ -99,8 +115,16 @@
      "text": "**Hipomagnesemia:** ligeira/assintomática -> magnésio oral/entérico quando possível. Orientação pediátrica do RCH: **0,1–0,2 mmol/kg PO três vezes por dia**, aumentando se necessário/tolerado; casos sintomáticos graves -> magnésio IV **0,1–0,2 mmol/kg, até 0,4 mmol/kg, máx. 8 mmol**, em geral em **2–4 h**, mais rápido apenas em emergências graves monitorizadas."
     },
     {
-     "source": "ad3c3a63",
-     "text": "**Hipocalcemia sintomática aguda (>28 dias):** gluconato de cálcio a 10 % **0,3–0,6 mL/kg IV (0,07–0,13 mmol de cálcio/kg) em 5–10 min** com monitorização ECG. Como referência urgente simples, **0,5 mL/kg = cerca de 0,11 mmol/kg** está dentro do intervalo pediátrico autorizado. Evitar o extravasamento; usar veia de grande calibre/acesso central quando possível. Não administrar cálcio na mesma linha que a ceftriaxona quando houver risco de precipitação."
+     "source": "086cce68",
+     "text": "**Hipocalcemia sintomática aguda (>28 dias):** gluconato de cálcio a 10 % **0,3–0,6 mL/kg IV (0,07–0,13 mmol de cálcio/kg) em 5–10 min** com monitorização ECG. [Dose específica do produto: ficha da hameln, Reino Unido, eMC 6264, 28 dias a <18 anos. Verificar o produto em mão; para B. Braun ver 3L-EL02.] Como referência urgente simples, **0,5 mL/kg = cerca de 0,11 mmol/kg** está dentro do intervalo pediátrico dessa ficha da hameln. Evitar o extravasamento; usar veia de grande calibre/acesso central quando possível. Ceftriaxona: ver 3L-EL03."
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco, gluconato de cálcio a 10 %, B. Braun, CIMA 69465, janeiro de 2019 | informação de produto de Espanha; não é um padrão internacional | hipocalcemia, crianças | secção 4.2, p. impressa 2 de 10 / PDF p. 2; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Doses iniciais habituais, dadas como orientação: 3 meses-1 ano, 5,5-10 kg, 2-5 mL (0,45-1,13 mmol de cálcio); 3-12 anos, 14-38 kg, 5-10 mL (1,13-2,25 mmol); mais de 12 anos, mais de 38 kg, ver a dose para adultos. Apenas por injeção IV lenta ou perfusão IV, ambas após diluição. Máximo 5 mL/min de uma diluição 1:10. Nunca IM em crianças. Monitorizar a frequência cardíaca ou o ECG. [Notas de segurança, não impressas: a tabela não tem linha para 1-3 anos nem para 10-14 kg, não interpolar; o diluente não é indicado nesta página. Se 1:10 significa 1 parte em 10, o máximo equivale a 0,5 mL/min de produto não diluído (cerca de 0,11 mmol/min).]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465, secções 4.3-4.4 | informação de produto de Espanha | gluconato de cálcio e ceftriaxona, todas as idades | p. impressa 3 de 10 / PDF p. 3; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Contraindicados em conjunto em recém-nascidos até aos 28 dias inclusive, também se estiver previsto cálcio IV. Em qualquer idade, nunca os misturar nem administrar simultaneamente, mesmo através de linhas ou locais diferentes. Acima de 28 dias podem ser administrados um após o outro se as linhas estiverem em locais diferentes, se as linhas forem substituídas ou se a linha for lavada com solução fisiológica entre perfusões. Evitar perfusões sequenciais na hipovolemia."
     },
     {
      "source": "46d54b8e",
@@ -127,7 +151,7 @@
   "zh": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -141,6 +165,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**危及生命的高钾血症或心电图改变时稳定细胞膜：**10% 葡萄糖酸钙 **0.68 mL/kg（0.15 mmol/kg），最大 30 mL** 静脉/骨内注射；或 10% 氯化钙 **0.2 mL/kg（0.14 mmol/kg），最大 10 mL**。**不稳定时用时 2--5 min**，**稳定时用时 15--20 min**，并持续心脏监护。钙剂不降低血钾。"
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL，CIMA 49072，2015 年 六月 | 西班牙药品说明书；非国际标准 | 高钾血症，儿童 | 第 2、4.2-4.5 节，印刷版第 1-3 页（共 7 页）/ PDF 第 1-3 页；3L_L11_CIMA_49072_CLORURO.pdf：**六水合氯化钙，每 10 mL 含 9.13 mEq 钙。儿童：0.2 mL/kg，\"máximo de 1 a 10 ml\"（原文如此；上限表述含糊，不可执行）。缓慢静脉注射。不得用于早产儿或 1 个月以下婴儿，也不得用于正在接受洋地黄苷类药物的患者。酸中毒或呼吸衰竭时不宜使用。其他禁忌证：见 `calcium-magnesium-emergencies` 中的 2Q-CM46。[安全提示，计算值：9.13 mEq = 4.565 mmol（每 10 mL），因此 0.2 mL/kg 给予 0.091 mmol/kg，而非上文按每 10 mL 含 6.8 mmol 计算的 0.14 mmol/kg。本行不改变任何剂量，也不授权使用更大体积。记录所用产品及所给 mmol 数，并重新评估心电图。]"
     },
     {
      "source": "f9436778",
@@ -159,8 +187,16 @@
      "text": "**低镁血症：**轻度或无症状 -> 尽可能口服/肠内补镁。RCH 儿科指南：**0.1--0.2 mmol/kg 口服，每日三次**，需要且可耐受时加量；重度有症状病例 -> 静脉镁 **0.1--0.2 mmol/kg，最高 0.4 mmol/kg，最大 8 mmol**，一般用时 **2--4 h**，仅在严重且有监护的急症时加快。"
     },
     {
-     "source": "ad3c3a63",
-     "text": "**急性有症状低钙血症（>28 天）：**10% 葡萄糖酸钙 **0.3--0.6 mL/kg 静脉注射（0.07--0.13 mmol 钙/kg），用时 5--10 min**，同时心电监护。作为简易急救参考，**0.5 mL/kg = 约 0.11 mmol/kg** 在批准的儿科剂量范围内。避免外渗；尽可能使用粗大静脉或中心静脉。存在沉淀风险时，不要与头孢曲松经同一管路输注钙剂。"
+     "source": "086cce68",
+     "text": "**急性有症状低钙血症（>28 天）：**10% 葡萄糖酸钙 **0.3--0.6 mL/kg 静脉注射（0.07--0.13 mmol 钙/kg），用时 5--10 min**，同时心电监护。[特定产品剂量：hameln 说明书，英国，eMC 6264，28 天至 <18 岁。核对手中产品；B. Braun 见 3L-EL02。]作为简易急救参考，**0.5 mL/kg = 约 0.11 mmol/kg** 在该 hameln 说明书的儿科范围内。避免外渗；尽可能使用粗大静脉或中心静脉。头孢曲松：见 3L-EL03。"
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco，10% 葡萄糖酸钙，B. Braun，CIMA 69465，2019 年 一月 | 西班牙药品说明书；非国际标准 | 低钙血症，儿童 | 第 4.2 节，印刷版第 2 页（共 10 页）/ PDF 第 2 页；3L_L10_CIMA_69465_GLUCONATO.pdf：**常规起始剂量，作为参考：3 个月–1 岁，5.5-10 kg，2-5 mL（0.45-1.13 mmol 钙）；3-12 岁，14-38 kg，5-10 mL（1.13-2.25 mmol）；12 岁以上，38 kg 以上，见成人剂量。仅可经缓慢静脉注射或静脉输注给药，两者均须稀释后使用。1:10 稀释液最大速率为 5 mL/min。儿童绝不可肌内注射。监测心率或心电图。[安全提示，未印载：表中没有 1-3 岁或 10-14 kg 的行，请勿内推；本页未列出稀释剂名称。若 1:10 指 10 份中的 1 份，则最大速率相当于未稀释产品 0.5 mL/min（约 0.11 mmol/min）。]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465，第 4.3-4.4 节 | 西班牙药品说明书 | 葡萄糖酸钙与头孢曲松，全年龄段 | 印刷版第 3 页（共 10 页）/ PDF 第 3 页；3L_L10_CIMA_69465_GLUCONATO.pdf：**在出生 28 天及以内的新生儿中禁止联合使用，若预计需静脉使用钙剂时亦禁忌。任何年龄均绝不可将两者混合或同时给药，即使经不同管路或不同部位亦然。超过 28 天时，若管路位于不同部位、更换管路，或在输注之间用生理溶液冲洗管路，则可先后依次给药。低血容量时避免序贯输注。"
     },
     {
      "source": "46d54b8e",
@@ -187,7 +223,7 @@
   "fr": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -201,6 +237,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**Stabilisation membranaire en cas d'hyperkaliémie menaçant le pronostic vital/de modification ECG :** gluconate de calcium 10% **0.68 mL/kg (0.15 mmol/kg), max 30 mL** IV/IO ; ou chlorure de calcium 10% **0.2 mL/kg (0.14 mmol/kg), max 10 mL**. Administrer en **2--5 min si instable** ou en **15--20 min si stable**, sous surveillance cardiaque continue. Le calcium ne fait pas baisser la kaliémie."
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL, CIMA 49072, juin 2015 | information produit d'Espagne ; pas une norme internationale | hyperkaliémie, enfants | sections 2, 4.2-4.5, p. imprimée 1-3 sur 7 / PDF p. 1-3 ; 3L_L11_CIMA_49072_CLORURO.pdf :** Chlorure de calcium HEXAHYDRATÉ, 9.13 mEq de calcium par 10 mL. Enfants : 0.2 mL/kg, \"máximo de 1 a 10 ml\" (tel qu'imprimé ; maximum ambigu, non exécutable). IV lente. Ne doit pas être administré aux prématurés ni aux nourrissons de moins de 1 mois, ni aux patients recevant des glycosides digitaliques. Déconseillé en cas d'acidose ou d'insuffisance respiratoire. Autres contre-indications : voir 2Q-CM46 dans `calcium-magnesium-emergencies`. [Note de sécurité, calculée : 9.13 mEq = 4.565 mmol par 10 mL, donc 0.2 mL/kg donne 0.091 mmol/kg, PAS les 0.14 mmol/kg ci-dessus, qui supposent 6.8 mmol par 10 mL. Cette ligne ne modifie aucune dose et n'autorise pas un volume plus grand. Consigner le produit et les mmol administrés et réévaluer l'ECG.]"
     },
     {
      "source": "f9436778",
@@ -219,8 +259,16 @@
      "text": "**Hypomagnésémie :** légère/asymptomatique -> magnésium oral/entéral si possible. Recommandation pédiatrique RCH : **0.1--0.2 mmol/kg PO trois fois par jour**, à augmenter si nécessaire/toléré ; cas symptomatiques graves -> magnésium IV **0.1--0.2 mmol/kg, jusqu'à 0.4 mmol/kg, max 8 mmol**, généralement en **2--4 h**, plus rapidement seulement pour les urgences graves surveillées."
     },
     {
-     "source": "ad3c3a63",
-     "text": "**Hypocalcémie aiguë symptomatique (>28 jours) :** gluconate de calcium 10% **0.3--0.6 mL/kg IV (0.07--0.13 mmol calcium/kg) en 5--10 min** sous surveillance ECG. Comme référence d'urgence simple, **0.5 mL/kg = environ 0.11 mmol/kg** se situe dans la fourchette pédiatrique autorisée. Éviter l'extravasation ; utiliser si possible une grosse veine/un accès central. Ne pas passer le calcium dans la même ligne que la ceftriaxone lorsqu'un risque de précipitation existe."
+     "source": "086cce68",
+     "text": "**Hypocalcémie aiguë symptomatique (>28 jours) :** gluconate de calcium 10% **0.3--0.6 mL/kg IV (0.07--0.13 mmol calcium/kg) en 5--10 min** sous surveillance ECG. [Dose spécifique au produit : notice hameln, Royaume-Uni, eMC 6264, de 28 jours à <18 ans. Vérifier le produit en main ; pour B. Braun voir 3L-EL02.] Comme référence d'urgence simple, **0.5 mL/kg = environ 0.11 mmol/kg** se situe dans la fourchette pédiatrique de cette notice hameln. Éviter l'extravasation ; utiliser si possible une grosse veine/un accès central. Ceftriaxone : voir 3L-EL03."
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco, gluconate de calcium 10%, B. Braun, CIMA 69465, janvier 2019 | information produit d'Espagne ; pas une norme internationale | hypocalcémie, enfants | section 4.2, p. imprimée 2 sur 10 / PDF p. 2 ; 3L_L10_CIMA_69465_GLUCONATO.pdf :** Doses initiales habituelles, données à titre indicatif : 3 mois-1 an, 5.5-10 kg, 2-5 mL (0.45-1.13 mmol de calcium) ; 3-12 ans, 14-38 kg, 5-10 mL (1.13-2.25 mmol) ; plus de 12 ans, plus de 38 kg, voir la dose adulte. Uniquement par injection IV lente ou perfusion IV, toutes deux après dilution. Maximum 5 mL/min d'une dilution 1:10. Jamais IM chez les enfants. Surveiller la fréquence cardiaque ou l'ECG. [Notes de sécurité, non imprimées : le tableau n'a pas de ligne pour 1-3 ans ni pour 10-14 kg, ne pas interpoler ; le diluant n'est pas nommé sur cette page. Si 1:10 signifie 1 part dans 10, le maximum équivaut à 0.5 mL/min de produit non dilué (environ 0.11 mmol/min).]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465, sections 4.3-4.4 | information produit d'Espagne | gluconate de calcium et ceftriaxone, tous âges | p. imprimée 3 sur 10 / PDF p. 3 ; 3L_L10_CIMA_69465_GLUCONATO.pdf :** Contre-indiqués ensemble chez les nouveau-nés jusqu'à 28 jours inclus, également si du calcium IV est prévu. À tout âge, ne jamais les mélanger ni les administrer simultanément, même par des lignes ou des sites différents. Au-delà de 28 jours, ils peuvent être administrés l'un après l'autre si les lignes sont à des sites différents, si les lignes sont remplacées ou si la ligne est rincée avec une solution physiologique entre les perfusions. Éviter les perfusions séquentielles en cas d'hypovolémie."
     },
     {
      "source": "46d54b8e",
@@ -247,7 +295,7 @@
   "de": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -261,6 +309,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**Membranstabilisierung bei lebensbedrohlicher Hyperkaliämie/EKG-Veränderung:** Calciumgluconat 10% **0.68 mL/kg (0.15 mmol/kg), max. 30 mL** IV/IO; oder Calciumchlorid 10% **0.2 mL/kg (0.14 mmol/kg), max. 10 mL**. Über **2--5 min, wenn instabil**, oder **15--20 min, wenn stabil**, unter kontinuierlichem Herzmonitoring geben. Calcium senkt das Serumkalium nicht."
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL, CIMA 49072, Juni 2015 | Spanische Produktinformation; kein internationaler Standard | Hyperkaliämie, Kinder | Abschnitte 2, 4.2-4.5, gedruckte S. 1-3 von 7 / PDF S. 1-3; 3L_L11_CIMA_49072_CLORURO.pdf:** Calciumchlorid-HEXAHYDRAT, 9.13 mEq Calcium pro 10 mL. Kinder: 0.2 mL/kg, \"máximo de 1 a 10 ml\" (wie gedruckt; mehrdeutiges Maximum, nicht ausführbar). Langsam IV. Darf weder Frühgeborenen oder Säuglingen unter 1 Monat noch Patienten, die Digitalisglykoside erhalten, gegeben werden. Nicht ratsam bei Azidose oder respiratorischer Insuffizienz. Weitere Kontraindikationen: siehe 2Q-CM46 in `calcium-magnesium-emergencies`. [Sicherheitshinweis, berechnet: 9.13 mEq = 4.565 mmol pro 10 mL, daher ergeben 0.2 mL/kg 0.091 mmol/kg, NICHT die obigen 0.14 mmol/kg, die 6.8 mmol pro 10 mL annehmen. Diese Zeile ändert keine Dosis und autorisiert kein größeres Volumen. Produkt und verabreichte mmol dokumentieren und EKG neu beurteilen.]"
     },
     {
      "source": "f9436778",
@@ -279,8 +331,16 @@
      "text": "**Hypomagnesiämie:** leicht/asymptomatisch -> wenn möglich orales/enterales Magnesium. Pädiatrische RCH-Empfehlung: **0.1--0.2 mmol/kg PO dreimal täglich**, bei Bedarf/Verträglichkeit steigern; schwere symptomatische Fälle -> IV-Magnesium **0.1--0.2 mmol/kg, bis 0.4 mmol/kg, max. 8 mmol**, in der Regel über **2--4 h**, schneller nur bei schweren überwachten Notfällen."
     },
     {
-     "source": "ad3c3a63",
-     "text": "**Akute symptomatische Hypokalzämie (>28 Tage):** Calciumgluconat 10% **0.3--0.6 mL/kg IV (0.07--0.13 mmol Calcium/kg) über 5--10 min** unter EKG-Monitoring. Als einfache Notfallreferenz liegt **0.5 mL/kg = etwa 0.11 mmol/kg** im zugelassenen pädiatrischen Bereich. Extravasation vermeiden; nach Möglichkeit große Vene/zentralen Zugang verwenden. Calcium nicht über dieselbe Leitung wie Ceftriaxon geben, wenn Ausfällungsgefahr besteht."
+     "source": "086cce68",
+     "text": "**Akute symptomatische Hypokalzämie (>28 Tage):** Calciumgluconat 10% **0.3--0.6 mL/kg IV (0.07--0.13 mmol Calcium/kg) über 5--10 min** unter EKG-Monitoring. [Produktspezifische Dosis: hameln-Fachinformation, Vereinigtes Königreich, eMC 6264, 28 Tage bis <18 Jahre. Vorliegendes Produkt prüfen; für B. Braun siehe 3L-EL02.] Als einfache Notfallreferenz liegt **0.5 mL/kg = etwa 0.11 mmol/kg** im pädiatrischen Bereich dieser hameln-Fachinformation. Extravasation vermeiden; nach Möglichkeit große Vene/zentralen Zugang verwenden. Ceftriaxon: siehe 3L-EL03."
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco, Calciumgluconat 10%, B. Braun, CIMA 69465, Januar 2019 | Spanische Produktinformation; kein internationaler Standard | Hypokalzämie, Kinder | Abschnitt 4.2, gedruckte S. 2 von 10 / PDF S. 2; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Übliche Initialdosen, als Richtwert angegeben: 3 Monate-1 Jahr, 5.5-10 kg, 2-5 mL (0.45-1.13 mmol Calcium); 3-12 Jahre, 14-38 kg, 5-10 mL (1.13-2.25 mmol); über 12 Jahre, über 38 kg, siehe Erwachsenendosis. Nur durch langsame IV-Injektion oder IV-Infusion, beides nach Verdünnung. Maximal 5 mL/min einer 1:10-Verdünnung. Bei Kindern niemals IM. Herzfrequenz oder EKG überwachen. [Sicherheitshinweise, nicht gedruckt: die Tabelle hat keine Zeile für 1-3 Jahre oder 10-14 kg, nicht interpolieren; das Verdünnungsmittel ist auf dieser Seite nicht genannt. Wenn 1:10 für 1 Teil in 10 steht, entspricht das Maximum 0.5 mL/min des unverdünnten Produkts (etwa 0.11 mmol/min).]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465, Abschnitte 4.3-4.4 | Spanische Produktinformation | Calciumgluconat und Ceftriaxon, alle Altersgruppen | gedruckte S. 3 von 10 / PDF S. 3; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Zusammen kontraindiziert bei Neugeborenen bis einschließlich 28 Tage, auch wenn IV-Calcium zu erwarten ist. In jedem Alter niemals mischen oder gleichzeitig verabreichen, auch nicht über verschiedene Leitungen oder Zugangsstellen. Über 28 Tage dürfen sie nacheinander gegeben werden, wenn die Leitungen an verschiedenen Stellen liegen, die Leitungen gewechselt werden oder die Leitung zwischen den Infusionen mit physiologischer Lösung gespült wird. Sequenzielle Infusionen bei Hypovolämie vermeiden."
     },
     {
      "source": "46d54b8e",
@@ -307,7 +367,7 @@
   "it": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -321,6 +381,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**Stabilizzazione di membrana nell'iperkaliemia pericolosa per la vita/alterazione ECG:** calcio gluconato 10% **0.68 mL/kg (0.15 mmol/kg), max 30 mL** EV/IO; oppure calcio cloruro 10% **0.2 mL/kg (0.14 mmol/kg), max 10 mL**. Somministrare in **2--5 min se instabile** o in **15--20 min se stabile**, con monitoraggio cardiaco continuo. Il calcio non abbassa il potassio sierico."
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL, CIMA 49072, giugno 2015 | informazioni sul prodotto della Spagna; non è uno standard internazionale | iperkaliemia, bambini | sezioni 2, 4.2-4.5, p. stampata 1-3 di 7 / PDF p. 1-3; 3L_L11_CIMA_49072_CLORURO.pdf:** Calcio cloruro ESAIDRATO, 9.13 mEq di calcio per 10 mL. Bambini: 0.2 mL/kg, \"máximo de 1 a 10 ml\" (come stampato; massimo ambiguo, non eseguibile). EV lenta. Non deve essere somministrato a neonati prematuri o lattanti di età inferiore a 1 mese, né a pazienti che ricevono glicosidi digitalici. Non consigliabile in caso di acidosi o insufficienza respiratoria. Altre controindicazioni: vedere 2Q-CM46 in `calcium-magnesium-emergencies`. [Nota di sicurezza, calcolata: 9.13 mEq = 4.565 mmol per 10 mL, quindi 0.2 mL/kg fornisce 0.091 mmol/kg, NON gli 0.14 mmol/kg sopra indicati, che presuppongono 6.8 mmol per 10 mL. Questa riga non modifica alcuna dose e non autorizza un volume maggiore. Registrare il prodotto e i mmol somministrati e rivalutare l'ECG.]"
     },
     {
      "source": "f9436778",
@@ -339,8 +403,16 @@
      "text": "**Ipomagnesiemia:** lieve/asintomatica -> magnesio orale/enterale quando possibile. Indicazione pediatrica RCH: **0.1--0.2 mmol/kg PO tre volte al giorno**, aumentando se necessario/tollerato; casi sintomatici gravi -> magnesio EV **0.1--0.2 mmol/kg, fino a 0.4 mmol/kg, max 8 mmol**, in genere in **2--4 h**, più rapidamente solo per emergenze gravi monitorate."
     },
     {
-     "source": "ad3c3a63",
-     "text": "**Ipocalcemia acuta sintomatica (>28 giorni):** calcio gluconato 10% **0.3--0.6 mL/kg EV (0.07--0.13 mmol calcio/kg) in 5--10 min** con monitoraggio ECG. Come semplice riferimento d'emergenza, **0.5 mL/kg = circa 0.11 mmol/kg** rientra nell'intervallo pediatrico autorizzato. Evitare lo stravaso; usare quando possibile una vena di grosso calibro/accesso centrale. Non infondere il calcio nella stessa linea del ceftriaxone quando c'è rischio di precipitazione."
+     "source": "086cce68",
+     "text": "**Ipocalcemia acuta sintomatica (>28 giorni):** calcio gluconato 10% **0.3--0.6 mL/kg EV (0.07--0.13 mmol calcio/kg) in 5--10 min** con monitoraggio ECG. [Dose specifica per il prodotto: scheda hameln, Regno Unito, eMC 6264, da 28 giorni a <18 anni. Controllare il prodotto in mano; per B. Braun vedere 3L-EL02.] Come semplice riferimento d'emergenza, **0.5 mL/kg = circa 0.11 mmol/kg** rientra nell'intervallo pediatrico di quella scheda hameln. Evitare lo stravaso; usare quando possibile una vena di grosso calibro/accesso centrale. Ceftriaxone: vedere 3L-EL03."
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco, calcio gluconato 10%, B. Braun, CIMA 69465, gennaio 2019 | informazioni sul prodotto della Spagna; non è uno standard internazionale | ipocalcemia, bambini | sezione 4.2, p. stampata 2 di 10 / PDF p. 2; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Dosi iniziali abituali, fornite come orientamento: 3 mesi-1 anno, 5.5-10 kg, 2-5 mL (0.45-1.13 mmol di calcio); 3-12 anni, 14-38 kg, 5-10 mL (1.13-2.25 mmol); oltre 12 anni, oltre 38 kg, vedere la dose per adulti. Solo mediante iniezione EV lenta o infusione EV, entrambe dopo diluizione. Massimo 5 mL/min di una diluizione 1:10. Mai IM nei bambini. Monitorare la frequenza cardiaca o l'ECG. [Note di sicurezza, non stampate: la tabella non ha una riga per 1-3 anni o 10-14 kg, non interpolare; il diluente non è nominato in questa pagina. Se 1:10 significa 1 parte su 10, il massimo equivale a 0.5 mL/min di prodotto non diluito (circa 0.11 mmol/min).]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465, sezioni 4.3-4.4 | informazioni sul prodotto della Spagna | calcio gluconato e ceftriaxone, tutte le età | p. stampata 3 di 10 / PDF p. 3; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Controindicati insieme nei neonati fino a 28 giorni inclusi, anche se è previsto calcio EV. A qualsiasi età, non mescolarli mai né somministrarli contemporaneamente, nemmeno attraverso linee o siti diversi. Oltre i 28 giorni possono essere somministrati uno dopo l'altro se le linee sono in siti diversi, se le linee vengono sostituite o se la linea viene lavata con soluzione fisiologica tra le infusioni. Evitare le infusioni sequenziali in caso di ipovolemia."
     },
     {
      "source": "46d54b8e",
@@ -367,7 +439,7 @@
   "ru": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -381,6 +453,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**Стабилизация мембран при угрожающей жизни гиперкалиемии/изменениях ЭКГ:** кальция глюконат 10% **0.68 mL/kg (0.15 mmol/kg), макс. 30 mL** в/в/в/к; или кальция хлорид 10% **0.2 mL/kg (0.14 mmol/kg), макс. 10 mL**. Вводить за **2--5 min при нестабильности** или за **15--20 min при стабильности**, при непрерывном кардиомониторинге. Кальций не снижает калий сыворотки."
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL, CIMA 49072, июнь 2015 | информация о препарате, Испания; не международный стандарт | гиперкалиемия, дети | разделы 2, 4.2-4.5, печатная с. 1-3 из 7 / PDF с. 1-3; 3L_L11_CIMA_49072_CLORURO.pdf:** кальция хлорид ГЕКСАГИДРАТ, 9.13 mEq кальция на 10 mL. Дети: 0.2 mL/kg, \"máximo de 1 a 10 ml\" (как напечатано; неоднозначный максимум, не подлежит исполнению). Медленно в/в. Нельзя вводить недоношенным новорождённым или младенцам младше 1 месяца, а также пациентам, получающим гликозиды наперстянки. Не рекомендуется при ацидозе или дыхательной недостаточности. Другие противопоказания: см. 2Q-CM46 в `calcium-magnesium-emergencies`. [Примечание по безопасности, расчёт: 9.13 mEq = 4.565 mmol на 10 mL, поэтому 0.2 mL/kg даёт 0.091 mmol/kg, А НЕ указанные выше 0.14 mmol/kg, которые предполагают 6.8 mmol на 10 mL. Эта строка не меняет никакую дозу и не разрешает больший объём. Зафиксируйте препарат и введённые mmol и повторно оцените ЭКГ.]"
     },
     {
      "source": "f9436778",
@@ -399,8 +475,16 @@
      "text": "**Гипомагниемия:** лёгкая/бессимптомная -> по возможности магний перорально/энтерально. Педиатрическая рекомендация RCH: **0.1--0.2 mmol/kg PO три раза в день**, с увеличением при необходимости/переносимости; тяжёлые симптомные случаи -> в/в магний **0.1--0.2 mmol/kg, до 0.4 mmol/kg, макс. 8 mmol**, как правило за **2--4 h**, быстрее только при тяжёлых неотложных состояниях под мониторингом."
     },
     {
-     "source": "ad3c3a63",
-     "text": "**Острая симптомная гипокальциемия (>28 дней):** кальция глюконат 10% **0.3--0.6 mL/kg в/в (0.07--0.13 mmol кальция/kg) за 5--10 min** при ЭКГ-мониторинге. Как простая экстренная справка, **0.5 mL/kg = около 0.11 mmol/kg** находится в разрешённом педиатрическом диапазоне. Избегать экстравазации; по возможности использовать крупную вену/центральный доступ. Не вводить кальций через ту же линию, что и цефтриаксон, при риске преципитации."
+     "source": "086cce68",
+     "text": "**Острая симптомная гипокальциемия (>28 дней):** кальция глюконат 10% **0.3--0.6 mL/kg в/в (0.07--0.13 mmol кальция/kg) за 5--10 min** при ЭКГ-мониторинге. [Доза для конкретного препарата: инструкция hameln, Великобритания, eMC 6264, от 28 дней до <18 лет. Проверьте препарат у вас в руках; для B. Braun см. 3L-EL02.] Как простая экстренная справка, **0.5 mL/kg = около 0.11 mmol/kg** находится в педиатрическом диапазоне этой инструкции hameln. Избегать экстравазации; по возможности использовать крупную вену/центральный доступ. Цефтриаксон: см. 3L-EL03."
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco, кальция глюконат 10%, B. Braun, CIMA 69465, январь 2019 | информация о препарате, Испания; не международный стандарт | гипокальциемия, дети | раздел 4.2, печатная с. 2 из 10 / PDF с. 2; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Обычные начальные дозы, приведённые как ориентир: 3 месяца–1 год, 5.5-10 kg, 2-5 mL (0.45-1.13 mmol кальция); 3-12 лет, 14-38 kg, 5-10 mL (1.13-2.25 mmol); старше 12 лет, свыше 38 kg — см. дозу для взрослых. Только путём медленной в/в инъекции или в/в инфузии, в обоих случаях после разведения. Максимум 5 mL/min при разведении 1:10. Никогда не вводить в/м детям. Контролировать частоту сердечных сокращений или ЭКГ. [Примечания по безопасности, не напечатаны: в таблице нет строки для 1-3 лет или 10-14 kg, не интерполировать; растворитель на этой странице не назван. Если 1:10 означает 1 часть на 10, максимум равен 0.5 mL/min неразведённого препарата (около 0.11 mmol/min).]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465, разделы 4.3-4.4 | информация о препарате, Испания | кальция глюконат и цефтриаксон, все возрасты | печатная с. 3 из 10 / PDF с. 3; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Совместное применение противопоказано у новорождённых до 28 дней включительно, в том числе если ожидается в/в введение кальция. В любом возрасте никогда не смешивать их и не вводить одновременно, даже через разные линии или места введения. Старше 28 дней их можно вводить один за другим, если линии находятся в разных местах, линии заменены или линия промыта физиологическим раствором между инфузиями. Избегать последовательных инфузий при гиповолемии."
     },
     {
      "source": "46d54b8e",
@@ -427,7 +511,7 @@
   "tr": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -441,6 +525,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**Yaşamı tehdit eden hiperkalemi/EKG değişikliğinde membran stabilizasyonu:** 10% kalsiyum glukonat **0.68 mL/kg (0.15 mmol/kg), maks 30 mL** IV/IO; veya 10% kalsiyum klorür **0.2 mL/kg (0.14 mmol/kg), maks 10 mL**. **Stabil değilse 2--5 min** veya **stabilse 15--20 min** içinde, sürekli kardiyak monitörizasyonla verin. Kalsiyum serum potasyumunu düşürmez."
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL, CIMA 49072, Haziran 2015 | İspanya ürün bilgisi; uluslararası bir standart değildir | hiperkalemi, çocuklar | bölümler 2, 4.2-4.5, basılı s. 1-3 / 7 / PDF s. 1-3; 3L_L11_CIMA_49072_CLORURO.pdf:** Kalsiyum klorür HEKSAHİDRAT, 10 mL başına 9.13 mEq kalsiyum. Çocuklar: 0.2 mL/kg, \"máximo de 1 a 10 ml\" (basıldığı şekliyle; belirsiz maksimum, uygulanabilir değil). Yavaş IV. Prematüre bebeklere veya 1 ayın altındaki bebeklere, ayrıca dijital glikozitleri alan hastalara da verilmemelidir. Asidoz veya solunum yetmezliğinde önerilmez. Diğer kontrendikasyonlar: `calcium-magnesium-emergencies` içinde 2Q-CM46'ya bakın. [Güvenlik notu, hesaplanmış: 10 mL başına 9.13 mEq = 4.565 mmol, bu nedenle 0.2 mL/kg ile 0.091 mmol/kg verilir; 10 mL başına 6.8 mmol varsayan yukarıdaki 0.14 mmol/kg DEĞİLDİR. Bu satır hiçbir dozu değiştirmez ve daha büyük bir hacme izin vermez. Ürünü ve verilen mmol miktarını kaydedin ve EKG'yi yeniden değerlendirin.]"
     },
     {
      "source": "f9436778",
@@ -459,8 +547,16 @@
      "text": "**Hipomagnezemi:** hafif/asemptomatik -> mümkünse oral/enteral magnezyum. RCH pediatrik önerisi: **günde üç kez 0.1--0.2 mmol/kg PO**, gerekirse/tolere edilirse artırın; ağır semptomatik olgular -> IV magnezyum **0.1--0.2 mmol/kg, 0.4 mmol/kg'a kadar, maks 8 mmol**, genellikle **2--4 h** içinde; yalnızca izlemli ağır acillerde daha hızlı."
     },
     {
-     "source": "ad3c3a63",
-     "text": "**Akut semptomatik hipokalsemi (>28 gün):** 10% kalsiyum glukonat **0.3--0.6 mL/kg IV (0.07--0.13 mmol kalsiyum/kg) 5--10 min içinde**, EKG monitörizasyonuyla. Basit bir acil referans olarak **0.5 mL/kg = yaklaşık 0.11 mmol/kg** ruhsatlı pediatrik aralıktadır. Ekstravazasyondan kaçının; mümkünse büyük ven/santral erişim kullanın. Çökelme riski varsa kalsiyumu seftriakson ile aynı hattan vermeyin."
+     "source": "086cce68",
+     "text": "**Akut semptomatik hipokalsemi (>28 gün):** 10% kalsiyum glukonat **0.3--0.6 mL/kg IV (0.07--0.13 mmol kalsiyum/kg) 5--10 min içinde**, EKG monitörizasyonuyla. [Ürüne özgü doz: hameln ürün bilgisi, Birleşik Krallık, eMC 6264, 28 gün ile <18 yaş arası. Elinizdeki ürünü kontrol edin; B. Braun için 3L-EL02'ye bakın.] Basit bir acil referans olarak **0.5 mL/kg = yaklaşık 0.11 mmol/kg** bu hameln ürün bilgisinin pediatrik aralığındadır. Ekstravazasyondan kaçının; mümkünse büyük ven/santral erişim kullanın. Seftriakson: 3L-EL03'e bakın."
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco, 10% kalsiyum glukonat, B. Braun, CIMA 69465, Ocak 2019 | İspanya ürün bilgisi; uluslararası bir standart değildir | hipokalsemi, çocuklar | bölüm 4.2, basılı s. 2 / 10 / PDF s. 2; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Yol gösterici olarak verilen olağan başlangıç dozları: 3 ay-1 yıl, 5.5-10 kg, 2-5 mL (0.45-1.13 mmol kalsiyum); 3-12 yaş, 14-38 kg, 5-10 mL (1.13-2.25 mmol); 12 yaş üzeri, 38 kg üzeri, yetişkin dozuna bakın. Yalnızca yavaş IV enjeksiyon veya IV infüzyon yoluyla, her ikisi de seyreltme sonrası. 1:10 seyreltmeden maksimum 5 mL/min. Çocuklarda asla IM. Kalp hızını veya EKG'yi izleyin. [Güvenlik notları, basılı değildir: tabloda 1-3 yaş veya 10-14 kg için satır yoktur, enterpolasyon yapmayın; bu sayfada seyreltici belirtilmemiştir. Eğer 1:10, 10 kısımda 1 kısım anlamına geliyorsa, maksimum değer seyreltilmemiş ürünün 0.5 mL/min dozuna eşittir (yaklaşık 0.11 mmol/min).]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465, bölümler 4.3-4.4 | İspanya ürün bilgisi | kalsiyum glukonat ve seftriakson, tüm yaşlar | basılı s. 3 / 10 / PDF s. 3; 3L_L10_CIMA_69465_GLUCONATO.pdf:** 28 güne kadar (dahil) yenidoğanlarda birlikte kontrendikedir, IV kalsiyum bekleniyorsa da. Herhangi bir yaşta, farklı hatlardan veya bölgelerden bile olsa asla karıştırmayın veya eşzamanlı vermeyin. 28 günün üzerinde, hatlar farklı bölgelerdeyse, hatlar değiştirilirse veya infüzyonlar arasında hat fizyolojik solüsyonla yıkanırsa art arda verilebilirler. Hipovolemide ardışık infüzyonlardan kaçının."
     },
     {
      "source": "46d54b8e",
@@ -487,7 +583,7 @@
   "id": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -501,6 +597,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**Stabilisasi membran pada hiperkalemia/perubahan EKG yang mengancam jiwa:** kalsium glukonat 10% **0.68 mL/kg (0.15 mmol/kg), maks 30 mL** IV/IO; atau kalsium klorida 10% **0.2 mL/kg (0.14 mmol/kg), maks 10 mL**. Berikan selama **2--5 min bila tidak stabil** atau **15--20 min bila stabil**, dengan pemantauan jantung kontinu. Kalsium tidak menurunkan kalium serum."
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL, CIMA 49072, Juni 2015 | informasi produk Spanyol; bukan standar internasional | hiperkalemia, anak-anak | bagian 2, 4.2-4.5, hal. cetak 1-3 dari 7 / PDF hal. 1-3; 3L_L11_CIMA_49072_CLORURO.pdf:** Kalsium klorida HEKSAHIDRAT, 9.13 mEq kalsium per 10 mL. Anak-anak: 0.2 mL/kg, \"máximo de 1 a 10 ml\" (seperti yang tercetak; maksimum ambigu, tidak dapat dieksekusi). IV lambat. Tidak boleh diberikan kepada bayi prematur atau bayi di bawah 1 bulan, maupun kepada pasien yang menerima glikosida digitalis. Tidak dianjurkan pada asidosis atau gagal napas. Kontraindikasi lain: lihat 2Q-CM46 di `calcium-magnesium-emergencies`. [Catatan keselamatan, hasil perhitungan: 9.13 mEq = 4.565 mmol per 10 mL, sehingga 0.2 mL/kg memberikan 0.091 mmol/kg, BUKAN 0.14 mmol/kg di atas, yang mengasumsikan 6.8 mmol per 10 mL. Baris ini tidak mengubah dosis dan tidak mengizinkan volume yang lebih besar. Catat produk dan mmol yang diberikan serta evaluasi ulang EKG.]"
     },
     {
      "source": "f9436778",
@@ -519,8 +619,16 @@
      "text": "**Hipomagnesemia:** ringan/asimtomatik -> magnesium oral/enteral bila memungkinkan. Panduan pediatrik RCH: **0.1--0.2 mmol/kg PO tiga kali sehari**, dinaikkan bila perlu/dapat ditoleransi; kasus simtomatik berat -> magnesium IV **0.1--0.2 mmol/kg, hingga 0.4 mmol/kg, maks 8 mmol**, umumnya selama **2--4 h**, lebih cepat hanya untuk kegawatan berat yang dipantau."
     },
     {
-     "source": "ad3c3a63",
-     "text": "**Hipokalsemia simtomatik akut (>28 hari):** kalsium glukonat 10% **0.3--0.6 mL/kg IV (0.07--0.13 mmol kalsium/kg) selama 5--10 min** dengan pemantauan EKG. Sebagai rujukan darurat sederhana, **0.5 mL/kg = sekitar 0.11 mmol/kg** berada dalam rentang pediatrik berizin. Hindari ekstravasasi; gunakan vena besar/akses sentral bila memungkinkan. Jangan alirkan kalsium melalui jalur yang sama dengan seftriakson bila ada risiko presipitasi."
+     "source": "086cce68",
+     "text": "**Hipokalsemia simtomatik akut (>28 hari):** kalsium glukonat 10% **0.3--0.6 mL/kg IV (0.07--0.13 mmol kalsium/kg) selama 5--10 min** dengan pemantauan EKG. [Dosis spesifik produk: label hameln, Britania Raya, eMC 6264, 28 hari hingga <18 tahun. Periksa produk yang ada di tangan; untuk B. Braun lihat 3L-EL02.] Sebagai rujukan darurat sederhana, **0.5 mL/kg = sekitar 0.11 mmol/kg** berada dalam rentang pediatrik label hameln tersebut. Hindari ekstravasasi; gunakan vena besar/akses sentral bila memungkinkan. Seftriakson: lihat 3L-EL03."
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco, kalsium glukonat 10%, B. Braun, CIMA 69465, Januari 2019 | informasi produk Spanyol; bukan standar internasional | hipokalsemia, anak-anak | bagian 4.2, hal. cetak 2 dari 10 / PDF hal. 2; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Dosis awal lazim, diberikan sebagai panduan: 3 bulan-1 tahun, 5.5-10 kg, 2-5 mL (0.45-1.13 mmol kalsium); 3-12 tahun, 14-38 kg, 5-10 mL (1.13-2.25 mmol); di atas 12 tahun, di atas 38 kg, lihat dosis dewasa. Hanya melalui injeksi IV lambat atau infus IV, keduanya setelah pengenceran. Maksimum 5 mL/min dari pengenceran 1:10. Jangan pernah IM pada anak-anak. Pantau laju jantung atau EKG. [Catatan keselamatan, tidak tercetak: tabel tidak memiliki baris untuk 1-3 tahun atau 10-14 kg, jangan lakukan interpolasi; pengencer tidak disebutkan di halaman ini. Jika 1:10 berarti 1 bagian dalam 10, maksimumnya setara dengan 0.5 mL/min produk tidak diencerkan (sekitar 0.11 mmol/min).]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465, bagian 4.3-4.4 | informasi produk Spanyol | kalsium glukonat dan seftriakson, semua usia | hal. cetak 3 dari 10 / PDF hal. 3; 3L_L10_CIMA_69465_GLUCONATO.pdf:** Dikontraindikasikan bersama pada neonatus hingga dan termasuk 28 hari, juga jika kalsium IV diperkirakan akan diberikan. Pada usia berapa pun, jangan pernah mencampurnya atau memberikannya secara bersamaan, bahkan melalui jalur atau lokasi yang berbeda. Di atas 28 hari, keduanya dapat diberikan satu demi satu jika jalur berada di lokasi berbeda, jalur diganti, atau jalur dibilas dengan larutan fisiologis di antara infus. Hindari infus berurutan pada hipovolemia."
     },
     {
      "source": "46d54b8e",
@@ -547,7 +655,7 @@
   "ja": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -561,6 +669,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**生命を脅かす高カリウム血症/心電図変化に対する膜安定化：** 10% グルコン酸カルシウム **0.68 mL/kg（0.15 mmol/kg）、最大 30 mL** を静注/骨髄内投与、または 10% 塩化カルシウム **0.2 mL/kg（0.14 mmol/kg）、最大 10 mL**。**不安定なら 2--5 min**、**安定なら 15--20 min** かけて、持続心電図モニタリング下で投与する。カルシウムは血清カリウムを低下させない。"
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL、CIMA 49072、2015 年 六月 | スペインの製品情報；国際標準ではない | 高カリウム血症、小児 | セクション 2、4.2-4.5、印刷版 1-3 ページ（全 7 ページ）/ PDF 1-3 ページ；3L_L11_CIMA_49072_CLORURO.pdf：** 塩化カルシウム六水和物、10 mL あたりカルシウム 9.13 mEq。小児：0.2 mL/kg、\"máximo de 1 a 10 ml\"（原文記載どおり；最大量が曖昧であり実行不可）。緩徐に静注。早産児または 1 か月未満の乳児、ならびにジギタリス配糖体を投与中の患者には投与してはならない。アシドーシスまたは呼吸不全では推奨されない。その他の禁忌：`calcium-magnesium-emergencies` の 2Q-CM46 を参照。[安全上の注記（計算値）：9.13 mEq = 4.565 mmol（10 mL あたり）であるため、0.2 mL/kg は 0.091 mmol/kg となり、10 mL あたり 6.8 mmol を仮定した上記の 0.14 mmol/kg ではない。この行はいかなる用量も変更せず、より多い液量を許可するものでもない。製品および投与した mmol 数を記録し、心電図を再評価すること。]"
     },
     {
      "source": "f9436778",
@@ -579,8 +691,16 @@
      "text": "**低マグネシウム血症：** 軽度/無症候性 -> 可能であれば経口/経腸マグネシウム。RCH の小児向け指針：**0.1--0.2 mmol/kg 経口 一日三回**、必要/忍容性に応じて増量。重度の症候性症例 -> マグネシウム静注 **0.1--0.2 mmol/kg、0.4 mmol/kg まで、最大 8 mmol**、一般に **2--4 h** かけて投与し、より速い投与はモニター下の重度の緊急事態に限る。"
     },
     {
-     "source": "ad3c3a63",
-     "text": "**急性症候性低カルシウム血症（>28 日）：** 10% グルコン酸カルシウム **0.3--0.6 mL/kg 静注（0.07--0.13 mmol カルシウム/kg）を 5--10 min かけて**、心電図モニタリング下で投与する。簡易な緊急時の目安として、**0.5 mL/kg = 約 0.11 mmol/kg** は承認された小児用範囲内である。血管外漏出を避け、可能であれば太い静脈/中心静脈路を用いる。沈殿のリスクがある場合、カルシウムをセフトリアキソンと同じラインで投与しないこと。"
+     "source": "086cce68",
+     "text": "**急性症候性低カルシウム血症（>28 日）：** 10% グルコン酸カルシウム **0.3--0.6 mL/kg 静注（0.07--0.13 mmol カルシウム/kg）を 5--10 min かけて**、心電図モニタリング下で投与する。[製品固有の用量：hameln 添付文書、英国、eMC 6264、28 日から <18 歳。手元の製品を確認すること；B. Braun については 3L-EL02 を参照。]簡易な緊急時の目安として、**0.5 mL/kg = 約 0.11 mmol/kg** はその hameln 添付文書の小児用範囲内である。血管外漏出を避け、可能であれば太い静脈/中心静脈路を用いる。セフトリアキソン：3L-EL03 を参照。"
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco、10% グルコン酸カルシウム、B. Braun、CIMA 69465、2019 年 一月 | スペインの製品情報；国際標準ではない | 低カルシウム血症、小児 | セクション 4.2、印刷版 2 ページ（全 10 ページ）/ PDF 2 ページ；3L_L10_CIMA_69465_GLUCONATO.pdf：** 参考として示される通常の初回用量：3 か月–1 歳、5.5-10 kg、2-5 mL（カルシウム 0.45-1.13 mmol）；3-12 歳、14-38 kg、5-10 mL（1.13-2.25 mmol）；12 歳超、38 kg 超は成人用量を参照。いずれも希釈後に、緩徐な静注または静脈内点滴静注のみで投与する。1:10 希釈液で最大 5 mL/min。小児には絶対に筋注しないこと。心拍数または心電図をモニタリングすること。[安全上の注記（未印刷）：表には 1-3 歳または 10-14 kg の行がなく、補間しないこと；このページに希釈液の名称は記載されていない。1:10 が 10 のうち 1 を意味する場合、最大値は未希釈製品の 0.5 mL/min（約 0.11 mmol/min）に相当する。]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465、セクション 4.3-4.4 | スペインの製品情報 | グルコン酸カルシウムおよびセフトリアキソン、全年齢 | 印刷版 3 ページ（全 10 ページ）/ PDF 3 ページ；3L_L10_CIMA_69465_GLUCONATO.pdf：** 生後 28 日までの新生児（当日を含む）では併用禁忌であり、カルシウムの静脈内投与が見込まれる場合も同様である。どの年齢でも、異なるラインや部位を介する場合であっても、決して混合したり同時投与したりしないこと。28 日超では、ラインが異なる部位にある場合、ラインを交換する場合、または注入と注入の間にラインを生理溶液でフラッシュする場合に限り、順次投与してもよい。循環血液量減少では順次注入を避けること。"
     },
     {
      "source": "46d54b8e",
@@ -607,7 +727,7 @@
   "ko": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -621,6 +741,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**생명을 위협하는 고칼륨혈증/심전도 변화에서의 막 안정화:** 10% 글루콘산칼슘 **0.68 mL/kg (0.15 mmol/kg), 최대 30 mL** 정맥/골내 투여, 또는 10% 염화칼슘 **0.2 mL/kg (0.14 mmol/kg), 최대 10 mL**. **불안정하면 2--5 min**, **안정적이면 15--20 min**에 걸쳐 지속 심장 모니터링 하에 투여한다. 칼슘은 혈청 칼륨을 낮추지 않는다."
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL, CIMA 49072, 2015년 유월 | 스페인 제품 정보; 국제 표준 아님 | 고칼륨혈증, 소아 | 섹션 2, 4.2-4.5, 인쇄본 7쪽 중 1-3쪽 / PDF 1-3쪽; 3L_L11_CIMA_49072_CLORURO.pdf:** 염화칼슘 육수화물, 10 mL당 칼슘 9.13 mEq. 소아: 0.2 mL/kg, \"máximo de 1 a 10 ml\" (인쇄본 그대로; 최대량이 모호하여 실행 불가). 천천히 정맥 투여. 미숙아 또는 1개월 미만 영아에게는 투여해서는 안 되며, 디기탈리스 배당체를 투여 중인 환자에게도 투여해서는 안 된다. 산증이나 호흡부전에서는 권장되지 않는다. 기타 금기사항: `calcium-magnesium-emergencies`의 2Q-CM46 참조. [안전 참고사항, 계산값: 10 mL당 9.13 mEq = 4.565 mmol이므로, 0.2 mL/kg은 0.091 mmol/kg이 되며, 10 mL당 6.8 mmol을 가정한 위의 0.14 mmol/kg이 아니다. 이 행은 어떠한 용량도 변경하지 않으며 더 큰 용적을 허용하지 않는다. 투여한 제품과 mmol 수를 기록하고 심전도를 재평가하라.]"
     },
     {
      "source": "f9436778",
@@ -639,8 +763,16 @@
      "text": "**저마그네슘혈증:** 경증/무증상 -> 가능하면 경구/장관 마그네슘. RCH 소아 지침: **0.1--0.2 mmol/kg 경구 하루 세 번**, 필요/내약성에 따라 증량. 중증 증상성 -> 정맥 마그네슘 **0.1--0.2 mmol/kg, 0.4 mmol/kg까지, 최대 8 mmol**, 일반적으로 **2--4 h**에 걸쳐 투여하며, 모니터링 중인 중증 응급에서만 더 빠르게 투여한다."
     },
     {
-     "source": "ad3c3a63",
-     "text": "**급성 증상성 저칼슘혈증(>28 일):** 10% 글루콘산칼슘 **0.3--0.6 mL/kg 정맥 투여(0.07--0.13 mmol 칼슘/kg)를 5--10 min에 걸쳐**, 심전도 모니터링 하에 투여한다. 간단한 응급 참고치로 **0.5 mL/kg = 약 0.11 mmol/kg**은 허가된 소아 범위 내에 있다. 혈관 외 유출을 피하고, 가능하면 큰 정맥/중심 정맥로를 사용한다. 침전 위험이 있으면 칼슘을 세프트리악손과 같은 라인으로 투여하지 않는다."
+     "source": "086cce68",
+     "text": "**급성 증상성 저칼슘혈증(>28 일):** 10% 글루콘산칼슘 **0.3--0.6 mL/kg 정맥 투여(0.07--0.13 mmol 칼슘/kg)를 5--10 min에 걸쳐**, 심전도 모니터링 하에 투여한다. [제품별 용량: hameln 제품설명서, 영국, eMC 6264, 28일에서 <18세까지. 가지고 있는 제품을 확인하라; B. Braun은 3L-EL02 참조.] 간단한 응급 참고치로 **0.5 mL/kg = 약 0.11 mmol/kg**은 해당 hameln 제품설명서의 소아 범위 내에 있다. 혈관 외 유출을 피하고, 가능하면 큰 정맥/중심 정맥로를 사용한다. 세프트리악손: 3L-EL03 참조."
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco, 10% 글루콘산칼슘, B. Braun, CIMA 69465, 2019년 일월 | 스페인 제품 정보; 국제 표준 아님 | 저칼슘혈증, 소아 | 섹션 4.2, 인쇄본 10쪽 중 2쪽 / PDF 2쪽; 3L_L10_CIMA_69465_GLUCONATO.pdf:** 지침으로 제시된 통상 초기 용량: 3개월–1세, 5.5-10 kg, 2-5 mL (칼슘 0.45-1.13 mmol); 3-12세, 14-38 kg, 5-10 mL (1.13-2.25 mmol); 12세 초과, 38 kg 초과는 성인 용량 참조. 두 경우 모두 희석 후 천천히 정맥 주사하거나 정맥 주입으로만 투여한다. 1:10 희석액 최대 5 mL/min. 소아에게는 절대 근육 주사하지 않는다. 심박수 또는 심전도를 모니터링한다. [안전 참고사항, 미인쇄: 표에는 1-3세 또는 10-14 kg에 해당하는 행이 없으므로 보간하지 말라; 이 페이지에는 희석액 이름이 명시되어 있지 않다. 1:10이 10 중 1 비율을 의미한다면, 최대 속도는 원액 제품의 0.5 mL/min(약 0.11 mmol/min)에 해당한다.]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465, 섹션 4.3-4.4 | 스페인 제품 정보 | 글루콘산칼슘과 세프트리악손, 모든 연령 | 인쇄본 10쪽 중 3쪽 / PDF 3쪽; 3L_L10_CIMA_69465_GLUCONATO.pdf:** 생후 28일까지(당일 포함)의 신생아에서는 병용 금기이며, 정맥 칼슘 투여가 예상되는 경우에도 마찬가지이다. 어느 연령에서든 다른 라인이나 부위를 통하더라도 절대 혼합하거나 동시에 투여하지 않는다. 28일 초과에서는 라인이 서로 다른 부위에 있거나, 라인을 교체하거나, 주입 사이에 생리적 용액으로 라인을 세척하는 경우 순차적으로 투여할 수 있다. 저혈량증에서는 순차 주입을 피한다."
     },
     {
      "source": "46d54b8e",
@@ -667,7 +799,7 @@
   "hi": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -681,6 +813,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**जीवन-घातक हाइपरकेलेमिया/ईसीजी परिवर्तन में झिल्ली स्थिरीकरण:** 10% कैल्शियम ग्लूकोनेट **0.68 mL/kg (0.15 mmol/kg), अधिकतम 30 mL** IV/IO; या 10% कैल्शियम क्लोराइड **0.2 mL/kg (0.14 mmol/kg), अधिकतम 10 mL**। **अस्थिर होने पर 2--5 min** या **स्थिर होने पर 15--20 min** में, निरंतर कार्डियक निगरानी के साथ दें। कैल्शियम सीरम पोटैशियम कम नहीं करता।"
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL, CIMA 49072, जून 2015 | स्पेन उत्पाद जानकारी; अंतर्राष्ट्रीय मानक नहीं | हाइपरकेलेमिया, बच्चे | अनुभाग 2, 4.2-4.5, मुद्रित पृ. 1-3, 7 में से / PDF पृ. 1-3; 3L_L11_CIMA_49072_CLORURO.pdf:** कैल्शियम क्लोराइड हेक्साहाइड्रेट, प्रति 10 mL में 9.13 mEq कैल्शियम। बच्चे: 0.2 mL/kg, \"máximo de 1 a 10 ml\" (जैसा मुद्रित है; अस्पष्ट अधिकतम, निष्पादन योग्य नहीं)। धीमा IV। समय से पहले जन्मे शिशुओं या 1 महीने से कम उम्र के शिशुओं को, तथा डिजिटलिस ग्लाइकोसाइड ले रहे रोगियों को नहीं दिया जाना चाहिए। एसिडोसिस या श्वसन विफलता में सलाह नहीं दी जाती। अन्य प्रतिसंकेत: `calcium-magnesium-emergencies` में 2Q-CM46 देखें। [सुरक्षा नोट, परिकलित: 9.13 mEq = 4.565 mmol प्रति 10 mL, इसलिए 0.2 mL/kg से 0.091 mmol/kg मिलता है, न कि ऊपर दिए गए 0.14 mmol/kg, जो प्रति 10 mL में 6.8 mmol मानता है। यह पंक्ति किसी खुराक को नहीं बदलती और अधिक मात्रा को अधिकृत नहीं करती। दिया गया उत्पाद और mmol दर्ज करें और ईसीजी का पुनः मूल्यांकन करें।]"
     },
     {
      "source": "f9436778",
@@ -699,8 +835,16 @@
      "text": "**हाइपोमैग्नीसेमिया:** हल्का/लक्षणहीन -> संभव हो तो मौखिक/एंटरल मैग्नीशियम। RCH बाल चिकित्सा मार्गदर्शन: **0.1--0.2 mmol/kg PO दिन में तीन बार**, आवश्यकता/सहनशीलता के अनुसार बढ़ाएँ; गंभीर लक्षणात्मक मामले -> IV मैग्नीशियम **0.1--0.2 mmol/kg, 0.4 mmol/kg तक, अधिकतम 8 mmol**, सामान्यतः **2--4 h** में, केवल निगरानी वाली गंभीर आपात स्थितियों में तेज़।"
     },
     {
-     "source": "ad3c3a63",
-     "text": "**तीव्र लक्षणात्मक हाइपोकैल्सीमिया (>28 दिन):** 10% कैल्शियम ग्लूकोनेट **0.3--0.6 mL/kg IV (0.07--0.13 mmol कैल्शियम/kg) 5--10 min में**, ईसीजी निगरानी के साथ। एक सरल आपात संदर्भ के रूप में **0.5 mL/kg = लगभग 0.11 mmol/kg** अनुमोदित बाल चिकित्सा सीमा के भीतर है। एक्स्ट्रावेसेशन से बचें; संभव हो तो बड़ी नस/केंद्रीय पहुँच का उपयोग करें। अवक्षेपण का जोखिम होने पर कैल्शियम को सेफ्ट्रिएक्सोन वाली लाइन से न चलाएँ।"
+     "source": "086cce68",
+     "text": "**तीव्र लक्षणात्मक हाइपोकैल्सीमिया (>28 दिन):** 10% कैल्शियम ग्लूकोनेट **0.3--0.6 mL/kg IV (0.07--0.13 mmol कैल्शियम/kg) 5--10 min में**, ईसीजी निगरानी के साथ। [उत्पाद-विशिष्ट खुराक: hameln लेबल, यूके, eMC 6264, 28 दिन से <18 वर्ष। हाथ में मौजूद उत्पाद की जाँच करें; B. Braun के लिए 3L-EL02 देखें।] एक सरल आपात संदर्भ के रूप में **0.5 mL/kg = लगभग 0.11 mmol/kg** उस hameln लेबल की बाल चिकित्सा सीमा के भीतर है। एक्स्ट्रावेसेशन से बचें; संभव हो तो बड़ी नस/केंद्रीय पहुँच का उपयोग करें। सेफ्ट्रिएक्सोन: 3L-EL03 देखें।"
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco, कैल्शियम ग्लूकोनेट 10%, B. Braun, CIMA 69465, जनवरी 2019 | स्पेन उत्पाद जानकारी; अंतर्राष्ट्रीय मानक नहीं | हाइपोकैल्सीमिया, बच्चे | अनुभाग 4.2, मुद्रित पृ. 2, 10 में से / PDF पृ. 2; 3L_L10_CIMA_69465_GLUCONATO.pdf:** मार्गदर्शन के रूप में दी गई सामान्य प्रारंभिक खुराकें: 3 महीने–1 वर्ष, 5.5-10 kg, 2-5 mL (0.45-1.13 mmol कैल्शियम); 3-12 वर्ष, 14-38 kg, 5-10 mL (1.13-2.25 mmol); 12 वर्ष से अधिक, 38 kg से अधिक, वयस्क खुराक देखें। केवल धीमे IV इंजेक्शन या IV इन्फ्यूजन द्वारा, दोनों ही तनुकरण के बाद। 1:10 तनुकरण का अधिकतम 5 mL/min। बच्चों में कभी भी IM न दें। हृदय गति या ईसीजी की निगरानी करें। [सुरक्षा नोट, मुद्रित नहीं: तालिका में 1-3 वर्ष या 10-14 kg के लिए कोई पंक्ति नहीं है, अंतर्वेशन न करें; इस पृष्ठ पर तनुकारक का नाम नहीं दिया गया है। यदि 1:10 का अर्थ 10 में 1 भाग है, तो अधिकतम मान बिना तनु किए उत्पाद के 0.5 mL/min (लगभग 0.11 mmol/min) के बराबर है।]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465, अनुभाग 4.3-4.4 | स्पेन उत्पाद जानकारी | कैल्शियम ग्लूकोनेट और सेफ्ट्रिएक्सोन, सभी उम्र | मुद्रित पृ. 3, 10 में से / PDF पृ. 3; 3L_L10_CIMA_69465_GLUCONATO.pdf:** 28 दिन तक (उस दिन सहित) के नवजात शिशुओं में एक साथ उपयोग निषिद्ध है, तब भी यदि IV कैल्शियम अपेक्षित हो। किसी भी उम्र में, इन्हें कभी भी न मिलाएँ और न ही एक साथ दें, अलग-अलग लाइनों या स्थानों से भी नहीं। 28 दिन से अधिक उम्र में इन्हें एक के बाद एक दिया जा सकता है यदि लाइनें अलग-अलग स्थानों पर हों, लाइनें बदल दी गई हों, या इन्फ्यूजन के बीच लाइन को फिजियोलॉजिकल सॉल्यूशन से फ्लश किया गया हो। हाइपोवोलेमिया में क्रमिक इन्फ्यूजन से बचें।"
     },
     {
      "source": "46d54b8e",
@@ -727,7 +871,7 @@
   "ar": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -741,6 +885,10 @@
     {
      "source": "7cd0ecb0",
      "text": "**تثبيت الغشاء في فرط بوتاسيوم الدم المهدد للحياة/تغيرات تخطيط القلب:** غلوكونات الكالسيوم 10% **0.68 mL/kg (0.15 mmol/kg)، بحد أقصى 30 mL** وريديًا/داخل العظم؛ أو كلوريد الكالسيوم 10% **0.2 mL/kg (0.14 mmol/kg)، بحد أقصى 10 mL**. أعطِه خلال **2--5 min إذا كان غير مستقر** أو **15--20 min إذا كان مستقرًا**، مع مراقبة قلبية مستمرة. لا يخفض الكالسيوم بوتاسيوم المصل."
+    },
+    {
+     "source": "17834ad0",
+     "text": "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL، CIMA 49072، يونيو 2015 | معلومات المنتج في إسبانيا؛ ليس معيارًا دوليًا | فرط بوتاسيوم الدم، الأطفال | الأقسام 2، 4.2-4.5، الصفحة المطبوعة 1-3 من 7 / PDF ص. 1-3؛ 3L_L11_CIMA_49072_CLORURO.pdf:** كلوريد الكالسيوم سداسي الهيدرات، 9.13 mEq كالسيوم لكل 10 mL. الأطفال: 0.2 mL/kg، \"máximo de 1 a 10 ml\" (كما هو مطبوع؛ حدّ أقصى غامض، غير قابل للتنفيذ). وريديًا ببطء. يجب عدم إعطائه للخدّج أو الرضّع دون عمر 1 شهر، ولا للمرضى الذين يتلقّون غليكوزيدات الديجيتال. لا يُنصح به في الحماض أو الفشل التنفسي. موانع الاستعمال الأخرى: راجع 2Q-CM46 في `calcium-magnesium-emergencies`. [ملاحظة سلامة، محسوبة: 9.13 mEq = 4.565 mmol لكل 10 mL، لذا فإن 0.2 mL/kg تعطي 0.091 mmol/kg، وليس 0.14 mmol/kg المذكورة أعلاه، التي تفترض 6.8 mmol لكل 10 mL. لا يغيّر هذا السطر أي جرعة ولا يصرّح بحجم أكبر. سجّل المنتج وكمية mmol المعطاة وأعد تقييم تخطيط القلب.]"
     },
     {
      "source": "f9436778",
@@ -759,8 +907,16 @@
      "text": "**نقص مغنيسيوم الدم:** خفيف/لا عرضي -> مغنيسيوم فموي/معوي عند الإمكان. إرشاد RCH للأطفال: **0.1--0.2 mmol/kg PO ثلاث مرات يوميًا**، مع الزيادة عند الحاجة/التحمل؛ الحالات العرضية الشديدة -> مغنيسيوم وريدي **0.1--0.2 mmol/kg، حتى 0.4 mmol/kg، بحد أقصى 8 mmol**، عمومًا خلال **2--4 h**، وأسرع فقط في الطوارئ الشديدة المراقبة."
     },
     {
-     "source": "ad3c3a63",
-     "text": "**نقص كالسيوم الدم العرضي الحاد (>28 يومًا):** غلوكونات الكالسيوم 10% **0.3--0.6 mL/kg وريديًا (0.07--0.13 mmol كالسيوم/kg) خلال 5--10 min** مع مراقبة تخطيط القلب. كمرجع إسعافي بسيط، **0.5 mL/kg = نحو 0.11 mmol/kg** يقع ضمن النطاق المرخّص للأطفال. تجنّب التسرب خارج الوعاء؛ استخدم وريدًا كبيرًا/مدخلًا مركزيًا عند الإمكان. لا تُعطِ الكالسيوم عبر خط السيفترياكسون نفسه عند وجود خطر الترسّب."
+     "source": "086cce68",
+     "text": "**نقص كالسيوم الدم العرضي الحاد (>28 يومًا):** غلوكونات الكالسيوم 10% **0.3--0.6 mL/kg وريديًا (0.07--0.13 mmol كالسيوم/kg) خلال 5--10 min** مع مراقبة تخطيط القلب. [جرعة خاصة بالمنتج: نشرة hameln، المملكة المتحدة، eMC 6264، من 28 يومًا إلى <18 سنة. تحقّق من المنتج الذي بين يديك؛ وبالنسبة إلى B. Braun راجع 3L-EL02.] كمرجع إسعافي بسيط، **0.5 mL/kg = نحو 0.11 mmol/kg** يقع ضمن نطاق الأطفال في نشرة hameln تلك. تجنّب التسرب خارج الوعاء؛ استخدم وريدًا كبيرًا/مدخلًا مركزيًا عند الإمكان. السيفترياكسون: راجع 3L-EL03."
+    },
+    {
+     "source": "00cc6d1c",
+     "text": "**3L-EL02 | Suplecal Mini-Plasco، غلوكونات الكالسيوم 10%، B. Braun، CIMA 69465، يناير 2019 | معلومات المنتج في إسبانيا؛ ليس معيارًا دوليًا | نقص كالسيوم الدم، الأطفال | القسم 4.2، الصفحة المطبوعة 2 من 10 / PDF ص. 2؛ 3L_L10_CIMA_69465_GLUCONATO.pdf:** الجرعات الابتدائية المعتادة، المُعطاة على سبيل الاسترشاد: 3 أشهر–1 سنة، 5.5-10 kg، 2-5 mL (0.45-1.13 mmol كالسيوم)؛ 3-12 سنة، 14-38 kg، 5-10 mL (1.13-2.25 mmol)؛ أكثر من 12 سنة، أكثر من 38 kg، راجع جرعة البالغين. فقط عن طريق الحقن الوريدي البطيء أو التسريب الوريدي، وكلاهما بعد التخفيف. بحد أقصى 5 mL/min من تخفيف 1:10. لا يُعطى عضليًا أبدًا لدى الأطفال. راقب معدل ضربات القلب أو تخطيط القلب. [ملاحظات سلامة، غير مطبوعة: لا يحتوي الجدول على صف لعمر 1-3 سنوات أو لوزن 10-14 kg، لا تقم بالاستيفاء؛ لم يُسمَّ المُخفِّف في هذه الصفحة. إذا كان 1:10 يعني 1 جزء في 10، فإن الحد الأقصى يساوي 0.5 mL/min من المنتج غير المخفف (نحو 0.11 mmol/min).]"
+    },
+    {
+     "source": "9466d117",
+     "text": "**3L-EL03 | CIMA 69465، القسمان 4.3-4.4 | معلومات المنتج في إسبانيا | غلوكونات الكالسيوم والسيفترياكسون، جميع الأعمار | الصفحة المطبوعة 3 من 10 / PDF ص. 3؛ 3L_L10_CIMA_69465_GLUCONATO.pdf:** يُمنع استخدامهما معًا لدى حديثي الولادة حتى عمر 28 يومًا شاملةً، وكذلك إذا كان يُتوقع إعطاء الكالسيوم وريديًا. في أي عمر، لا تخلطهما أبدًا ولا تُعطهما في الوقت نفسه، حتى عبر خطوط أو مواضع مختلفة. بعد عمر 28 يومًا يمكن إعطاؤهما الواحد تلو الآخر إذا كانت الخطوط في مواضع مختلفة، أو تم استبدال الخطوط، أو تم غسل الخط بمحلول فسيولوجي بين التسريبات. تجنّب التسريبات المتتابعة في حالات نقص حجم الدم."
     },
     {
      "source": "46d54b8e",
