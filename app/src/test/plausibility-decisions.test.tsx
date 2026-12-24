@@ -94,6 +94,15 @@ describe('screen behaviour', () => {
     expect(screen.getByTestId('plausibility-nomax')).toHaveTextContent(/No absolute maximum is documented/);
     expect(screen.getByTestId('plausibility-nomax')).toHaveTextContent(/SSC 2021/);
   });
+  it('norepinephrine: the quoted maximum is in the active language, never in English unasked', async () => {
+    await renderAt('/calculator?drug=norepinephrine', at, 'es');
+    type('calc-weight', '70');
+    type('calc-dose', '10');
+    const note = await screen.findByTestId('plausibility-nomax');
+    expect(note.querySelector('[data-testid="clinical-text"]')).toHaveAttribute('data-state', 'draft');
+    expect(note).not.toHaveTextContent(/labelled maximum/i);
+    expect(note.querySelector('[lang="en"]')).toBeNull();
+  });
   it('titration extremes are flagged on screen', async () => {
     await renderAt('/calculator?drug=norepinephrine', at, 'en');
     type('calc-weight', '70');

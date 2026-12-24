@@ -333,6 +333,58 @@ class ModularCoreTests(unittest.TestCase):
                           'Do not give dexamethasone routinely'):
             self.assertIn(invariant, cauda)
 
+    def test_respiratory_reference_review_20261224(self):
+        rsi = ' '.join(load(ROOT, 'airway-rsi').split())
+        copd = ' '.join(load(ROOT, 'copd-exacerbation').split())
+        ards = ' '.join(load(ROOT, 'acute-respiratory-failure').split())
+        for invariant in ('ketamine 1--2 mg/kg IV, etomidate 0.2--0.3 mg/kg IV',
+                          'do not assume that ketamine protects blood pressure',
+                          '22.1% versus 17.0%; difference 5.1 percentage points, 95% CI 1.9 to 8.3',
+                          'This line selects neither drug and changes no dose',
+                          'Safety note, not a trial recommendation'):
+            self.assertIn(invariant, rsi)
+        self.assertNotIn('GOLD 2026', copd)
+        for invariant in ('GOLD 2027 advises against routine high SABA doses: one nebulized dose hourly for 2--3 doses',
+                          '40 mg PO once daily for 5 days',
+                          'at most 5 days recommended for responding outpatients (GOLD 2027)',
+                          'describes the supporting evidence as still weak',
+                          'Safety note, not printed as such in GOLD'):
+            self.assertIn(invariant, copd)
+        self.assertEqual(ards.count('Superseded by ATS 2024 and ESICM 2023, below.'), 2)
+        for invariant in ('recommends against prolonged maneuvers in moderate to severe ARDS (strong, moderate certainty)',
+                          'in sessions of 16 consecutive hours or more (strong, high)',
+                          'that meets the EOLIA trial criteria, in an ECMO center',
+                          'Differences shown without choosing between them'):
+            self.assertIn(invariant, ards)
+
+    def test_infection_shock_reference_review_20261224(self):
+        sepsis, soft, uro, trauma = (' '.join(load(ROOT, module).split()) for module in
+                                     ('sepsis-shock', 'soft-tissue-infections', 'urologic-emergencies', 'trauma-major-hemorrhage'))
+        for invariant in ('consider at least 30 mL/kg IV crystalloid in the first 3 hours',
+                          'actual body weight, or with adjusted or ideal body weight when BMI is >30 kg/m2 (SSC 2026)',
+                          'SSC 2026 suggests 0.9% saline when sepsis coexists with traumatic brain injury',
+                          'median difference -1108 mL, 95% CI -1395 to -850',
+                          'This line selects neither strategy',
+                          'does not cancel its suggestion of at least 30 mL/kg'):
+            self.assertIn(invariant, sepsis)
+        for invariant in ('at least within the first 12 h after admission',
+                          'Later pathway from the same societies: 3A-ST32, 6 h.',
+                          '"as soon as possible, but at least within the first 6 h after admission"',
+                          '6 h is an outer limit, not a permitted wait, and replaces the 12 h of 3A-ST07'):
+            self.assertIn(invariant, soft)
+        for invariant in ('prepare exploration; imaging must not delay it',
+                          'use it to grade risk, not to exclude torsion',
+                          'elapsed time alone does not rule out a viable testis',
+                          '24 h is the study cut-off, not a permitted wait'):
+            self.assertIn(invariant, uro)
+        self.assertNotIn('EAU', uro)
+        for invariant in ('within 3 hours of injury: **1 g IV over 10 min, followed by 1 g IV over 8 h**',
+                          'neither showed superiority over blood components',
+                          'adjusted OR 1.24, 95% CI 0.87--1.76',
+                          'exploratory; the guideline window remains 3 h',
+                          'do not withhold it between 90 min and 3 h'):
+            self.assertIn(invariant, trauma)
+
     def test_v121_iv_antihypertensive_alternatives(self):
         selection = ' '.join(load(ROOT, 'iv-antihypertensive-selection').split())
         ich = ' '.join(load(ROOT, 'spontaneous-intracerebral-hemorrhage').split())
@@ -546,6 +598,25 @@ class ModularCoreTests(unittest.TestCase):
                           'do not escalate automatically to therapeutic anticoagulation',
                           'Do not use anion gap or urine ketones alone'):
             self.assertIn(invariant, module)
+
+    def test_january_batch_5_calcium_salt_potassium_binder_and_basal_interval(self):
+        # Owner decisions CA-01, POT-01, POT-02 and CAD-01 (2026-12-24).
+        potassium = ' '.join(load(ROOT, 'potassium-emergencies').split())
+        for invariant in ('give calcium chloride 10% 10 mL IV over 5 minutes',
+                          'the UKKA dose is 6.8 mmol, not only a volume',
+                          '9.13 mEq = 4.565 mmol per 10 mL',
+                          'this line changes no dose and does not authorize a larger volume',
+                          'use sodium zirconium cyclosilicate in the emergency management of severe hyperkalemia (K at least 6.5 mmol/L; UKKA 16.6.1a, 1B)',
+                          'Binders do not replace immediate cardioprotection',
+                          'doi.org/10.1001/jamainternmed.2026.6614',
+                          "It does not change this module's 25 g regimen"):
+            self.assertIn(invariant, potassium)
+        self.assertNotRegex(potassium, r'14\.9 mL|15 mL')
+        dka = ' '.join(load(ROOT, 'diabetic-ketoacidosis-hhs').split())
+        self.assertIn('administer the subcutaneous basal insulin 2 hours before stopping IV insulin (ADA 2027 section 16, S393; the 2026 edition printed 2--4 hours)', dka)
+        self.assertNotIn('2--4 hours before stopping IV insulin (ADA 2026 section 16)', dka)
+        self.assertIn('ADA 2026 §16 DKA/HHS, S349/PDF 355 (NG): administer subcutaneous basal insulin 2--4 hours before stopping IV insulin', dka)
+        self.assertIn('**Adopted source (owner decision CAD-01, 24 December 2026):**', dka)
 
     def test_acid_base_calculator_detects_mixed_dka_physiology(self):
         result = acid_base_hyperglycemia({

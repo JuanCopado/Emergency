@@ -1,7 +1,7 @@
 {
   "schema": "emergency.claude-code-profile-revisions.v1",
   "recorded_on": "2026-12-23",
-  "authority": "Owner request («Si» a «¿Preparo la corrección del tiempo de vancomicina en el perfil de sepsis?») and acceptance of SEP-VAN-01 and SEP-VAN-02, both of 2026-12-23: Claude Code prepares a corrected version in a draft pull request. Acceptance of MDV-01, MDV-02 and MDV-03 («Si», 2026-12-23) covers the meningitis revision. «SÍ a SRM-01 a SRM-05» (2026-12-24) covers meningitis v3.",
+  "authority": "Owner request («Si» a «¿Preparo la corrección del tiempo de vancomicina en el perfil de sepsis?») and acceptance of SEP-VAN-01 and SEP-VAN-02, both of 2026-12-23: Claude Code prepares a corrected version in a draft pull request. Acceptance of MDV-01, MDV-02 and MDV-03 («Si», 2026-12-23) covers the meningitis revision. «SÍ a SRM-01 a SRM-05» (2026-12-24) covers meningitis v3. «SÍ a FOU-01 a FOU-05» (2026-12-24) covers the necrotizing soft tissue infection revision. «SÍ a FOU-06 a FOU-09» (2026-12-24) covers its v5. «Si» to CA-02 and CAD-01 (2026-12-24) covers hyperkalemia v2, major trauma v2 and DKA/HHS v4.",
   "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the Gemini file it was derived from (base_file/base_sha256).",
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
@@ -50,7 +50,30 @@
       "record": "clinical/qa/NECROSIS_SEPSIS_VANCOMYCIN_20261223.md",
       "owner_request_literal": "Preparar la evidencia de necrosis infectada y sepsis",
       "owner_question_literal": "¿Aceptas NSV-01 y NSV-02, SÍ o NO a cada una?",
-      "owner_response_literal": "SÍ a NSV-01 y NSV-02"
+      "owner_response_literal": "SÍ a NSV-01 y NSV-02",
+      "superseded_by_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v7_claude.json"
+    },
+    {
+      "profile_id": "tx-sepsis-septic-shock-adult",
+      "tier": "P1-lote2",
+      "dir": "profile-candidates-p1-batch2",
+      "file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v7_claude.json",
+      "version": "v7",
+      "sha256": "80863b848ddf641588a4efc6278f0f6ec8a36d75246c6ee97df50d1d3718b307",
+      "bytes": 38844,
+      "base_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v4.json",
+      "base_sha256": "9effde7dc0454c524c9ac385f7f2881fd4c3f42a5388062f4d64eb3cfc22bd14",
+      "supersedes_file": "profile_admission_ready_tx_sepsis_septic_shock_adult_v6_claude.json",
+      "supersedes_sha256": "3e1567e690df1f261ab2bb402c143b849d7b72d1651a45347497aa8dbbff3ec8",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "SEP-02: peso para calcular los 30 mL/kg de cristaloide: real; ajustado o ideal si IMC >30 kg/m² («SI», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "SEP-02_ACCEPTED_2026-12-24; NSV-01_AND_NSV-02_ACCEPTED_2026-12-23; SEP-VAN-01_AND_SEP-VAN-02_ACCEPTED_2026-12-23",
+      "record": "clinical/qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+      "owner_request_literal": "«Si» a preparar el lote 4 de evidencia (infección y shock) en un PR en borrador",
+      "owner_question_literal": "¿Aceptas las siete propuestas (N4-REF, PB-01, SEP-01, SEP-02, URO-01, TRA-01 y TRA-02) para que las aplique en el PR 366, que seguiría en borrador y sin fusionar?",
+      "owner_response_literal": "SI"
     },
     {
       "profile_id": "tx-acute-bacterial-meningitis-adult",
@@ -100,6 +123,116 @@
       "owner_request_literal": "Preparar la evidencia de meningitis por SARM",
       "owner_question_literal": "¿Aceptas SRM-01 a SRM-05 para la meningitis comunitaria por SARM del adulto (SÍ o NO a cada una)?",
       "owner_response_literal": "SÍ a SRM-01 a SRM-05"
+    },
+    {
+      "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+      "tier": "P1-lote8",
+      "dir": "profile-candidates-p1-batch8",
+      "file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v4_claude.json",
+      "version": "v4",
+      "sha256": "e6d87923529da86cffe65a985b813ffe29578467971d7dcc06d21f627d86aff5",
+      "bytes": 32562,
+      "base_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v3.json",
+      "base_sha256": "30cdcfa9d04c621e9039a5bdbf73c5c45313a9bd43ef9f8e23de79567d546040",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "FOU-01: linezolid contraindicado con serotoninérgicos, incluidos ISRS, IRSN y todos los opioides, salvo necesidad absoluta y con vigilancia («SÍ a FOU-01 a FOU-05», 24/12/2026)",
+        "FOU-02: si recibe o va a recibir opioides, vancomicina + clindamicina y, en ese caso, meropenem mejor que piperacilina/tazobactam por el riesgo renal; dosis sin cambios («SÍ a FOU-01 a FOU-05», 24/12/2026)",
+        "FOU-03: linezolid con opioide solo si vancomicina o clindamicina no pueden usarse, decidido con UCI o Infecciosas; evitar tramadol, petidina y metadona; vigilar hipertermia, hiperreflexia, descoordinación y deterioro cognitivo y, si aparecen, valorar suspender uno o ambos («SÍ a FOU-01 a FOU-05», 24/12/2026)",
+        "FOU-04: ficha española de linezolid, CIMA 80679 (Normon) en lugar de CIMA 80027, revocada el 25/01/2023; 600 mg cada 12 h sin cambios («SÍ a FOU-01 a FOU-05», 24/12/2026)",
+        "FOU-05: con noradrenalina u otro vasopresor o dopaminérgico, linezolid solo con control estrecho de la tensión arterial («SÍ a FOU-01 a FOU-05», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "FOU-01_TO_FOU-05_ACCEPTED_2026-12-24",
+      "record": "clinical/qa/FOURNIER_LINEZOLID_OPIOIDS_20261224.md",
+      "owner_request_literal": "Preparar la evidencia",
+      "owner_question_literal": "¿Aceptas FOU-01 a FOU-05 (SÍ o NO a cada una)?",
+      "owner_response_literal": "SÍ a FOU-01 a FOU-05",
+      "superseded_by_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v5_claude.json"
+    },
+    {
+      "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+      "tier": "P1-lote8",
+      "dir": "profile-candidates-p1-batch8",
+      "file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v5_claude.json",
+      "version": "v5",
+      "sha256": "36488aec65e0759a4e2c64a34a18ff917eb5674d089c55b8310f8aa69af97f60",
+      "bytes": 42285,
+      "base_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v3.json",
+      "base_sha256": "30cdcfa9d04c621e9039a5bdbf73c5c45313a9bd43ef9f8e23de79567d546040",
+      "supersedes_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v4_claude.json",
+      "supersedes_sha256": "e6d87923529da86cffe65a985b813ffe29578467971d7dcc06d21f627d86aff5",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "FOU-06: carga de vancomicina 25–30 mg/kg de peso real, sin reducir por función renal; máximo 3 g con alto riesgo de SARM y 2 g en el resto («SÍ a FOU-06 a FOU-09», 24/12/2026)",
+        "FOU-07: perfusión a ≤10 mg/min y ≥60 min, lo que dure más (2 g en 200 min, 3 g en 300 min), a ≤5 mg/mL (≥400 mL y ≥600 mL); sin retrasar la cirugía ni el betalactámico; si coincide con la anestesia, vigilancia cardíaca estrecha («SÍ a FOU-06 a FOU-09», 24/12/2026)",
+        "FOU-08: una sola carga si también se aplica el perfil de sepsis; no sumar, repetir ni completar («SÍ a FOU-06 a FOU-09», 24/12/2026)",
+        "FOU-09: mantenimiento 15–20 mg/kg c/8–12 h, máximo 2 g por dosis, ajustado por niveles y función renal («SÍ a FOU-06 a FOU-09», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "FOU-06_TO_FOU-09_ACCEPTED_2026-12-24; FOU-01_TO_FOU-05_ACCEPTED_2026-12-24",
+      "record": "clinical/qa/FOURNIER_VANCOMYCIN_LOADING_20261224.md",
+      "owner_request_literal": "Preparar la evidencia del máximo de carga de vancomicina en Fournier",
+      "owner_question_literal": "¿Aceptas FOU-06 a FOU-09 para el perfil de Fournier?",
+      "owner_response_literal": "SÍ a FOU-06 a FOU-09"
+    },
+    {
+      "profile_id": "tx-severe-hyperkalemia-adult",
+      "tier": "P1-lote3",
+      "dir": "profile-candidates-p1-batch3",
+      "file": "profile_admission_ready_tx_severe_hyperkalemia_adult_v2_claude.json",
+      "version": "v2",
+      "sha256": "fff8af6d12838e5fa15e248631ee7f0e3fb02e52b5df6e25ffc4aeee7c8de53e",
+      "bytes": 23631,
+      "base_file": "profile_admission_ready_tx_severe_hyperkalemia_adult_v1.json",
+      "base_sha256": "7a5ec115cd898a0ee44c4a68dbba8aa43dce643062a55b3f568a8b9b93cabf94",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "CA-02: el cloruro cálcico español (CIMA 49072) es hexahidrato y aporta 4,565 mmol por 10 mL, unos 20 mL de gluconato; no 6,8 mmol ni 30 mL («Si», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "CA-02_ACCEPTED_2026-12-24",
+      "record": "clinical/qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+      "owner_request_literal": "«prepara el lote 5 en un PR en borrador»",
+      "owner_question_literal": "¿Aceptas las seis propuestas (N5-REF, CA-01, CA-02, POT-01, POT-02 y CAD-01) para que las aplique en el PR 368, que seguiría en borrador y sin fusionar?",
+      "owner_response_literal": "Si"
+    },
+    {
+      "profile_id": "tx-major-trauma-hemorrhagic-shock-adult",
+      "tier": "P1-lote4",
+      "dir": "profile-candidates-p1-batch4",
+      "file": "profile_admission_ready_tx_major_trauma_hemorrhagic_shock_adult_v2_claude.json",
+      "version": "v2",
+      "sha256": "9eb6673171201eca95ec5480e7b54598e74603cc01cd26e3a24eb4c93d86280b",
+      "bytes": 19806,
+      "base_file": "profile_admission_ready_tx_major_trauma_hemorrhagic_shock_adult_v1.json",
+      "base_sha256": "a5aa8e23c3fbb80f01320a64c6b6d1233f7a2b505e50b1feb8cc10455fe98a24",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "CA-02: el cloruro cálcico español (CIMA 49072) es hexahidrato y aporta 4,565 mmol por 10 mL, unos 20 mL de gluconato; no 6,8 mmol ni 30 mL («Si», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "CA-02_ACCEPTED_2026-12-24",
+      "record": "clinical/qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+      "owner_request_literal": "«prepara el lote 5 en un PR en borrador»",
+      "owner_question_literal": "¿Aceptas las seis propuestas (N5-REF, CA-01, CA-02, POT-01, POT-02 y CAD-01) para que las aplique en el PR 368, que seguiría en borrador y sin fusionar?",
+      "owner_response_literal": "Si"
+    },
+    {
+      "profile_id": "tx-dka-hhs-adult",
+      "tier": "P1-lote1",
+      "dir": "profile-candidates-p1-batch1",
+      "file": "profile_admission_ready_tx_dka_hhs_adult_v4_claude.json",
+      "version": "v4",
+      "sha256": "964139ee330148de7b971b24409e8fc3a573a89986638aeb47b4eb92450c58e0",
+      "bytes": 28761,
+      "base_file": "profile_admission_ready_tx_dka_hhs_adult_v3.json",
+      "base_sha256": "45678a127ba9d864fb10ae969b4ab41c2e452225fc87438dc757782428d09fc5",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "CAD-01: insulina basal SC 2 h antes de suspender la intravenosa, ADA 2027 §16, en lugar de 2–4 h («Si», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "CAD-01_ACCEPTED_2026-12-24",
+      "record": "clinical/qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+      "owner_request_literal": "«prepara el lote 5 en un PR en borrador»",
+      "owner_question_literal": "¿Aceptas las seis propuestas (N5-REF, CA-01, CA-02, POT-01, POT-02 y CAD-01) para que las aplique en el PR 368, que seguiría en borrador y sin fusionar?",
+      "owner_response_literal": "Si"
     }
   ]
 }

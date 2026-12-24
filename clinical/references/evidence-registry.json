@@ -26,7 +26,7 @@
       "primary_source": "Society for Endocrinology adrenal crisis guidance",
       "primary_source_url": "https://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/",
       "stored_version": "Society for Endocrinology current guidance; ESE/Endocrine Society 2024 corroboration",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "focused_review": {
         "date": "2026-11-13",
@@ -35,9 +35,17 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "question": "N5-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line. The Society for Endocrinology website could not be read (automated-access check); no later edition was found by search."
       }
     },
     "thyroid-storm": {
@@ -45,7 +53,7 @@
       "primary_source": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2016 comparison",
       "primary_source_url": "https://doi.org/10.1530/ETJ-26-0043",
       "stored_version": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2016 comparison",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Joint2026 primary consensus reviewed2026-11-13; owner confirms medications validated for hospital use and explicitly requests GREEN for completed work. GREEN for reviewed thyroid-storm guidance. Existing contraindication, formulation and specialist rescue gates remain; no new specialist/pharmacist signature or automatic medication contract clearance inferred.",
       "focused_review": {
@@ -76,9 +84,17 @@
         "scope": "Módulo revisado bibliográficamente con las confirmaciones hospitalarias aportadas; no nueva firma de especialista ni validación prospectiva"
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "question": "N5-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "myxedema-coma": {
@@ -86,7 +102,7 @@
       "primary_source": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2014 comparison",
       "primary_source_url": "https://doi.org/10.1530/ETJ-26-0044",
       "stored_version": "ETA/BTA/SfE/WEDS joint consensus2026; ATA2014 comparison",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Joint2026 IV pathway reviewed2026-11-13; owner confirms IV and enteral levothyroxine available locally and explicitly requests GREEN for completed work. GREEN for reviewed IV pathway with documented enteral contingency limitation. No universal acute enteral loading dose or IV-enteral equivalence is adopted; availability is not such a regimen. No medication contract clearance or prospective release inferred.",
       "focused_review": {
@@ -118,9 +134,17 @@
         "scope": "Módulo revisado bibliográficamente con las confirmaciones hospitalarias aportadas; no nueva firma de especialista ni validación prospectiva"
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "question": "N5-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "lower-gi-bleeding": {
@@ -404,8 +428,8 @@
     "sepsis-shock": {
       "priority": "high",
       "primary_source": "Surviving Sepsis Campaign adult guideline",
-      "stored_version": "Surviving Sepsis Campaign 2026",
-      "last_checked": "2026-12-13",
+      "stored_version": "Surviving Sepsis Campaign 2026; ARISE FLUIDS 2026 (doi:10.1056/NEJMoa2516225) as a trial notice",
+      "last_checked": "2026-12-24",
       "status": "green",
       "primary_source_url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
       "focused_review": {
@@ -415,9 +439,17 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "question": "SEP-01 and SEP-02",
+        "answer": "yes",
+        "response_literal": "SI",
+        "scope": "ARISE FLUIDS notice added without selecting a strategy; SSC 2026 weight basis, saline with traumatic brain injury, strategy after 30 mL/kg and capillary refill time added with the approved wording. The 30 mL/kg volume is unchanged. No drug dose, status or review-window change."
       }
     },
     "arrhythmias-cardiac-arrest": {
@@ -657,8 +689,8 @@
     "airway-rsi": {
       "priority": "high",
       "primary_source": "Difficult Airway Society adult intubation guideline and SCCM rapid sequence intubation guideline",
-      "stored_version": "DAS 2025; SCCM RSI 2023",
-      "last_checked": "2026-12-13",
+      "stored_version": "DAS 2025; SCCM RSI 2023; RSI trial 2026 (doi:10.1056/NEJMoa2511420) as a safety warning",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Drug and weight-basis choices remain physiology- and formulary-dependent; continuous waveform capnography and post-intubation sedation are mandatory safety gates.",
       "primary_source_url": "https://das.uk.com/new-das-2025-intubation-guidelines/",
@@ -669,9 +701,17 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "IOT-01",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "RSI trial warning on ketamine and etomidate added with the approved wording; it selects neither drug. No dose, status or review-window change."
       }
     },
     "status-epilepticus": {
@@ -884,7 +924,7 @@
       "priority": "high",
       "primary_source": "SSC2026; IDSA cUTI2025",
       "stored_version": "SSC2026; IDSA cUTI2025",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "GREEN for adult empirical-selection framework, not a universal regimen or local formulary certification. SSC2026/IDSA2025 concordant. Do not delay time-critical treatment for pending cultures; relevant prior cultures/local resistance may guide initial selection, new susceptibility guides definitive adjustment.",
       "primary_source_url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
@@ -897,9 +937,9 @@
         "limitations": "Official SCCM recommendation page and full IDSA current selection recommendations indexed; no new local professional signature, stock confirmation or prospective validation inferred."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
       },
       "owner_scope_decision": {
         "date": "2026-12-14",
@@ -907,6 +947,14 @@
         "question": "P6",
         "answer": "yes",
         "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "question": "N4-REF-20261224",
+        "answer": "yes",
+        "response_literal": "SI",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "toxicology": {
@@ -995,8 +1043,8 @@
     "trauma-major-hemorrhage": {
       "priority": "high",
       "primary_source": "European trauma sixth edition2023; DGS011/2013 updated2017",
-      "stored_version": "European trauma sixth edition2023; DGS011/2013 updated2017",
-      "last_checked": "2026-12-13",
+      "stored_version": "European trauma sixth edition2023; DGS011/2013 updated2017; SWiFT (doi:10.1056/NEJMoa2516043) and TOWAR (doi:10.1056/NEJMoa2602167) 2026; PATCH-Trauma timing analysis (doi:10.1016/j.annemergmed.2025.06.609)",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Core stored recommendations concordant with latest European trauma guideline located (sixth2023); DGS official listing remains updated18/07/2017. Owner confirms activation protocol and explicitly authorizes GREEN if current. No invented pack, response time or resource verification.",
       "primary_source_url": "https://link.springer.com/article/10.1186/s13054-023-04327-7",
@@ -1009,16 +1057,24 @@
         "limitations": "Primary European guideline and official DGS listing; no newer complete edition found in scoped search; no new local professional signature, stock confirmation or prospective validation inferred."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "question": "TRA-01 and TRA-02",
+        "answer": "yes",
+        "response_literal": "SI",
+        "scope": "Prehospital whole-blood trials and the exploratory timing analysis of PATCH-Trauma added with the approved wording; the 3 h window for tranexamic acid is unchanged. The DGS 011/2013 page refused access and was not verified again. No drug dose, status or review-window change."
       }
     },
     "anaphylaxis": {
       "priority": "high",
       "primary_source": "RCUK full anaphylaxis 2021 and special circumstances 2025; NICE NG258 2026 observation/discharge",
       "stored_version": "RCUK full anaphylaxis 2021 and special circumstances 2025; NICE NG258 2026 observation/discharge",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Owner explicitly accepts infusion and observation/discharge pathway and requests GREEN on 2026-11-13. Acceptance recorded, not independent certification of stock, preparation stability, pharmacy signature or automated IV calculator release.",
       "primary_source_url": "https://www.resus.org.uk/library/additional-guidance/guidance-anaphylaxis/emergency-treatment-anaphylactic-reactions",
@@ -1047,22 +1103,39 @@
         "limits": "Dose/preparation only within the verified indication, population and product. Specialist decision support is enabled where no universal numerical prescription exists. No prospective validation or deployment implied."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "question": "N4-REF-20261224",
+        "answer": "yes",
+        "response_literal": "SI",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "urologic-emergencies": {
       "priority": "standard",
       "primary_source": "EAU guidelines",
       "stored_version": "2026",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
-      }
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "question": "URO-01",
+        "answer": "yes",
+        "response_literal": "SI",
+        "scope": "Imaging must not delay exploration in likely torsion; observational timing data and links to related modules added with the approved wording. EAU is linked only: its text is neither copied nor summarized. No drug dose, status or review-window change."
+      },
+      "primary_source_url": "https://uroweb.org/guidelines"
     },
     "aki-nephrology": {
       "priority": "standard",
@@ -1094,8 +1167,8 @@
     "soft-tissue-infections": {
       "priority": "high",
       "primary_source": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
-      "stored_version": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
-      "last_checked": "2026-12-13",
+      "stored_version": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13; WSES/GAIS/WSIS/SIS-E/AAST 2022 pathway (doi:10.1186/s13017-022-00406-2) for the timing of source control",
+      "last_checked": "2026-12-24",
       "status": "green",
       "primary_source_url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/",
       "note": "Stored triage/source-control module concordant: necrotizing red flags, urgent surgery without imaging delay, drainage and severity/local-resistance-based antibiotics. No dose table or claim of a new2026 guideline. Remaining: General triage/source-control guidance only; local organism susceptibility and individual antibiotic choice remain required.",
@@ -1108,9 +1181,17 @@
         "limitations": "Official IDSA current primary guideline full recommendations; no new local professional signature, stock confirmation or prospective validation inferred."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md",
+        "question": "PB-01",
+        "answer": "yes",
+        "response_literal": "SI",
+        "scope": "WSES/GAIS/WSIS/SIS-E/AAST 2022 pathway added: source control within 6 h of admission, next to the 12 h of WSES/SIS-E 2018. The IDSA website could not be reached; no later IDSA guideline was found in PubMed. No drug dose, status or review-window change."
       }
     },
     "clinical-image-interpretation": {
@@ -1125,7 +1206,7 @@
       "priority": "high",
       "primary_source": "Resuscitation Council UK 2025 guidance and BTS Pleural Disease/Procedures guidance 2023",
       "stored_version": "ERC/RCUK resuscitation 2025; BTS 2023; NICE NG39 corroboration",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Immediate decompression is physiology-led when tension is strongly suspected; technique and anatomical site remain context- and protocol-sensitive.",
       "primary_source_url": "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf",
@@ -1136,9 +1217,9 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
       },
       "owner_scope_decision": {
         "date": "2026-12-14",
@@ -1146,6 +1227,14 @@
         "question": "P8",
         "answer": "yes",
         "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "N3-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "traumatic-intracranial-mass-effect": {
@@ -1387,8 +1476,8 @@
     "potassium-emergencies": {
       "priority": "high",
       "primary_source": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7",
-      "stored_version": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7",
-      "last_checked": "2026-12-13",
+      "stored_version": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7; salbutamol plus insulin-glucose trial 2026 (doi:10.1001/jamainternmed.2026.6614)",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Full July2026 update compared. Hospital infusion algorithm15-30min selected; Appendix4b50%glucose injection5-15min distinguished by formulation/route. Calcium certainty2C and timed glucose/potassium follow-up recorded; local product/access gates retained.",
       "focused_review": {
@@ -1399,9 +1488,9 @@
       },
       "primary_source_url": "https://www.ukkidney.org/wp-content/uploads/drupal-archive/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf",
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
       },
       "owner_scope_decision": {
         "date": "2026-12-14",
@@ -1409,13 +1498,21 @@
         "question": "P9",
         "answer": "yes",
         "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "question": "N5-REF-20261224, CA-01, POT-01 and POT-02",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Calcium-salt warning (UKKA dose 6.8 mmol; CIMA 49072 supplies 4.565 mmol per 10 mL), one trial line and sodium zirconium cyclosilicate from \"consider\" to \"use\" in severe hyperkalemia, all with the approved wording. No drug dose, status or review-window change; no larger calcium volume is authorized."
       }
     },
     "calcium-magnesium-emergencies": {
       "priority": "high",
       "primary_source": "SfE acute hypocalcaemia emergency guidance; SfE acute hypercalcaemia emergency guidance; ERC special circumstances; RCUK adult tachyarrhythmia algorithm; ERC ALS; CIMA calcium gluconate69465; CIMA calcium chloride49072; CIMA magnesium sulfate heptahydrate89749; CIMA magnesium sulfate heptahydrate23622",
       "stored_version": "SfE2016/addendum2019; ERC2025; RCUK tachyarrhythmia V3 March2026; product-specific CIMA calcium/magnesium labels",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Owner requests GREEN for doses/equivalence/preparation/compatibility/monitoring. Product-specific hydrate/calcium content and magnesium indication/timing reconciled. Reviewed reference status, not verification of an unspecified locally dispensed product or maintenance infusion; no new Pharmacy signature.",
       "primary_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117371/",
@@ -1484,9 +1581,17 @@
         "limitations": "Reference/source reconciliation and owner acceptance; product-specific bedside checks, existing19 blocked medication contracts and CLINICALLY_PENDING global remain distinct."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "question": "N5-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "abdominal-aortic-aneurysm": {
@@ -1539,22 +1644,30 @@
     },
     "diabetic-ketoacidosis-hhs": {
       "priority": "high",
-      "primary_source": "ADA Standards2026 section16; joint adult hyperglycemic crises consensus2024",
-      "stored_version": "ADA Standards2026 section16; joint adult hyperglycemic crises consensus2024",
-      "last_checked": "2026-12-13",
+      "primary_source": "ADA Standards2027 section16; joint adult hyperglycemic crises consensus2024",
+      "stored_version": "ADA Standards2027 section16; joint adult hyperglycemic crises consensus2024",
+      "last_checked": "2026-12-24",
       "status": "green",
-      "note": "ADA2026 basal-specific2-4h overlap adopted; older consensus general1-2h wording distinguished. Diagnostic/resolution and potassium gates unchanged. Canonical medication contracts and nonketotic local simulator unchanged.",
+      "note": "ADA2027 basal-specific2h overlap adopted (CAD-01, 2026-12-24; the 2026 edition printed2-4h); older consensus general1-2h wording distinguished. Diagnostic/resolution and potassium gates unchanged. Canonical medication contracts and nonketotic local simulator unchanged.",
       "focused_review": {
         "date": "2026-11-13",
         "outcome": "green",
         "report": "qa/SIX_EVIDENCE_RECONCILIATIONS_2026-11-13.json",
         "limitations": "Bibliographic/content reconciliation, not local clinical release, new human signature or prospective validation. See source-access details and differences in linked report."
       },
-      "primary_source_url": "https://doi.org/10.2337/dc26-S016",
+      "primary_source_url": "https://doi.org/10.2337/dc27-S016",
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "question": "CAD-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "ADA 2027 section 16 adopted for the transition: basal insulin 2 h before stopping IV insulin, instead of 2-4 h. No drug dose, status or review-window change. Figures come from the deposited PDF, not read again in this batch."
       }
     },
     "acid-base-emergencies": {
@@ -1606,8 +1719,8 @@
     "acute-respiratory-failure": {
       "priority": "high",
       "primary_source": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
-      "stored_version": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
-      "last_checked": "2026-12-13",
+      "stored_version": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017; ARDS: ATS 2024 (doi:10.1164/rccm.202311-2011ST, abstract only) and ESICM 2023 (doi:10.1007/s00134-023-07050-7) next to the historical ATS/ESICM/SCCM 2017",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Update support-selection strength/comparators and conditional mild-hypercapnia exception; preserve failure/escalation gates. Owner explicitly accepts corresponding circuit and requests GREEN. No staffing, on-site resources, transfer guarantee or nominal specialist sign-off inferred.",
       "primary_source_url": "https://doi.org/10.1093/ajrccm/aamag302",
@@ -1619,9 +1732,17 @@
         "limitations": "Official ATS article recommendations indexed in publisher search; direct full fetch failed CDN redirect. ERS primary summary retrieved; no claim entire ATS article read."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "SDRA-01",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "The 2017 lines on recruitment maneuvers and ECMO are marked as superseded; ATS 2024 and ESICM 2023 added with their differences visible. No dose, status or review-window change."
       }
     },
     "acute-severe-asthma": {
@@ -1629,7 +1750,7 @@
       "primary_source": "GINA2026 Strategy, acute-care Box9-6 p186 and treatmentpp185-188",
       "primary_source_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf",
       "stored_version": "GINA2026 Strategy, acute-care Box9-6 p186 and treatmentpp185-188",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "GINA2026 acute-care Box9-6 visually verified. Target92-95 and severity-specific inhaled salbutamol/ipratropium branches adopted. No routine numerical continuous-nebulization default. Adult/adolescent scope; no under6y extrapolation.",
       "focused_review": {
@@ -1639,19 +1760,27 @@
         "limitations": "Bibliographic/content reconciliation, not local clinical release, new human signature or prospective validation. See source-access details and differences in linked report."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "N3-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "copd-exacerbation": {
       "priority": "high",
-      "primary_source": "GOLD2026 v1.3, official current download and chapter4",
-      "primary_source_url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
-      "stored_version": "GOLD2026 v1.3, official current download and chapter4",
-      "last_checked": "2026-12-13",
+      "primary_source": "GOLD 2027 v1.1 (20 Nov 2026), chapter 4",
+      "primary_source_url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf",
+      "stored_version": "GOLD 2027 v1.1 (20 Nov 2026), chapter 4",
+      "last_checked": "2026-12-24",
       "status": "green",
-      "note": "Official GOLD listing and linked2026 v1.3 report confirmed at review; no official2027 report retrieved/adopted. Bronchodilator frequency and outpatient versus inpatient antibiotic duration reconciled. New version requires renewed review when published.",
+      "note": "Owner decisions 2026-12-24. EPOC-01: GOLD 2027 v1.1 replaces GOLD 2026 v1.3; bronchodilator, corticosteroid and antibiotic regimens unchanged. GOLD 2027 is not uniform on antibiotic duration: its text gives 5-7 days and at most 5 days for outpatients, while Figure 4.7 and the key points give 5 days. EPOC-02: cardiovascular risk after an exacerbation added; GOLD describes the evidence for routine troponin and natriuretic peptide testing as still weak. Figures 4.8 to 4.10 were not read. New version requires renewed review when published.",
       "focused_review": {
         "date": "2026-11-13",
         "outcome": "green",
@@ -1659,9 +1788,17 @@
         "limitations": "Bibliographic/content reconciliation, not local clinical release, new human signature or prospective validation. See source-access details and differences in linked report."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "EPOC-01 and EPOC-02",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "GOLD 2026 citations updated to GOLD 2027 v1.1 with the same regimens; cardiovascular risk after an exacerbation added with the approved wording. No dose, status or review-window change."
       }
     },
     "life-threatening-hemoptysis": {
@@ -1669,7 +1806,7 @@
       "primary_source": "SCII consensus2023; CIRSE BAE standards2022 (current official listing checked2026-11-13)",
       "primary_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10289864/",
       "stored_version": "SCII consensus2023; CIRSE BAE standards2022 (current official listing checked2026-11-13)",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Airway-first if unstable, CTA after stabilization and source-specific intervention concordant; clarify non-bleeding lung protection and pulmonary arterial embolization option. Owner explicitly accepts corresponding circuit and requests GREEN. No staffing, on-site resources, transfer guarantee or nominal specialist sign-off inferred.",
       "focused_review": {
@@ -1680,16 +1817,24 @@
         "limitations": "Primary SCII full-text sections and CIRSE standards/catalog retrieved."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "N3-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "oxygen-therapy-emergency": {
       "priority": "high",
       "primary_source": "British Thoracic Society emergency oxygen guidance; Resuscitation Council UK ABCDE and adult emergency handbook; device-specific NHS oxygen policies",
       "stored_version": "BTS approved oxygen guideline 2017, current official listing reviewed 2026-11-13",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Target saturation is primary. Low-flow FiO2 is approximate; Venturi settings must follow the exact device label because colours and source-flow requirements can vary by manufacturer.",
       "primary_source_url": "https://www.brit-thoracic.org.uk/clinical-resources/clinical-information-by-subject/oxygen/",
@@ -1700,16 +1845,24 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "N3-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "high-flow-nasal-oxygen": {
       "priority": "high",
       "primary_source": "ERS clinical practice guideline for HFNC in acute respiratory failure; Roca multicenter ROX validation study",
       "stored_version": "ATS 2026; ERS 2022; ROX validation 2019",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "ROX cutoffs derive from adults with pneumonia and must be used as serial risk signals, not universal intubation thresholds. Clinical deterioration overrides ROX.",
       "primary_source_url": "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
@@ -1720,16 +1873,24 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "N3-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "noninvasive-ventilation": {
       "priority": "high",
       "primary_source": "ATS noninvasive respiratory support guideline; ERS/ATS NIV guideline; BTS/ICS acute hypercapnic respiratory failure guideline; NHS GGC NIV protocol in COPD",
       "stored_version": "ATS2026; ERS/ATS2017; BTS/ICS2016 and BTS quality standards2018; owner-accepted framework",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Owner explicitly accepts indications/settings/interfaces/monitoring/failure framework and requests GREEN. ATS2026 comparators reconciled; patient/device-specific setup still requires verification. No ventilator model or staffing audit inferred.",
       "primary_source_url": "https://academic.oup.com/ajrccm/article/212/9/2135/8721554",
@@ -1768,9 +1929,17 @@
         "limitations": "Reference/source reconciliation and owner acceptance; product-specific bedside checks, existing19 blocked medication contracts and CLINICALLY_PENDING global remain distinct."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/RESPIRATORY_REFERENCE_REVIEW_20261224.md",
+        "question": "N3-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
     "acute-abdomen": {
@@ -3182,7 +3351,7 @@
       "primary_source": "AAST Critical Care Committee Clinical Consensus Document on Rhabdomyolysis",
       "primary_source_url": "https://tsaco.bmj.com/content/7/1/e000836",
       "stored_version": "AAST clinical consensus 2022",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "focused_review": {
         "date": "2026-11-13",
@@ -3191,9 +3360,9 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
       },
       "owner_scope_decision": {
         "date": "2026-12-14",
@@ -3201,6 +3370,14 @@
         "question": "P11",
         "answer": "yes",
         "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/ENDOCRINE_METABOLIC_REFERENCE_REVIEW_20261224.md",
+        "question": "N5-REF-20261224",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "skin-wound-image": {

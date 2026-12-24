@@ -12,6 +12,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from acute_medication_api import (
     catalog, calculate_request, export_request, _insulin_hhs_advice_reference, _section,
 )
@@ -19,6 +20,7 @@ from acute_medication_contracts import (
     JBDS02_DOSE_ADVICE, JBDS06_WEIGHT_ADVICE, JBDS06_ADVICE_PREFIX,
     JBDS06_BAND_ADVICE, JBDS06_BAND_PREFIX, JBDS06_BAND_CONDITION,
 )
+from insulin_cad01_text import before_cad01
 
 
 class InsulinHHSAdviceTests(unittest.TestCase):
@@ -52,7 +54,7 @@ class InsulinHHSAdviceTests(unittest.TestCase):
                 actual.pop('source')  # Canonical full-body/revision hash must change.
                 self.assertEqual(actual.pop('warnings', []), self.expected_warnings(case))
                 monitoring = actual.pop('monitoring_and_warnings')
-                self.assertEqual(hashlib.sha256(monitoring.encode()).hexdigest(), case['monitoring_sha256'])
+                self.assertEqual(hashlib.sha256(before_cad01(monitoring).encode()).hexdigest(), case['monitoring_sha256'])
                 expected = copy.deepcopy(case['result'])
                 expected.pop('warnings', None)
                 self.assertEqual(actual, expected)
@@ -74,7 +76,7 @@ class InsulinHHSAdviceTests(unittest.TestCase):
                 actual = copy.deepcopy(outcome['result'])
                 actual.pop('source')
                 self.assertEqual(actual.pop('warnings', []), expected)
-                self.assertEqual(hashlib.sha256(actual.pop('monitoring_and_warnings').encode()).hexdigest(), case['monitoring_sha256'])
+                self.assertEqual(hashlib.sha256(before_cad01(actual.pop('monitoring_and_warnings')).encode()).hexdigest(), case['monitoring_sha256'])
                 prior = copy.deepcopy(case['result'])
                 prior.pop('warnings', None)
                 self.assertEqual(actual, prior)
