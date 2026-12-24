@@ -27,7 +27,7 @@ import {guideDeadline,guideExtensionNotice} from './guideValidity';
 // The result must not depend on the day the tests run: no recorded extension and a fixed clock, one hour before the
 // first guide window ends. Expiry and extensions have their own tests, with their own dates.
 const evidence=vi.hoisted(()=>({extensions:{} as Record<string,unknown>}));
-vi.mock('../../../clinical/references/evidence-review-extensions.json?raw',()=>({get default(){return JSON.stringify(evidence);}}));
+vi.mock('../../../clinical/references/evidence-review-extensions.json',()=>({default:evidence}));
 const everyGuideCurrent=Math.min(...guideKeys.map(key=>Date.parse(guidePaths[key].checked+'T00:00:00Z')+guidePaths[key].days*86400000))-3600000;
 beforeEach(()=>{evidence.extensions={};vi.useFakeTimers({now:everyGuideCurrent,toFake:['Date']});});
 afterEach(()=>{vi.useRealTimers();});

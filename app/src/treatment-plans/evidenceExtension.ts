@@ -1,5 +1,5 @@
-// Read as text so that a malformed file means "no extensions" instead of breaking the app.
-import source from '../../../clinical/references/evidence-review-extensions.json?raw';
+// Static import: a file with broken JSON syntax fails the build (fail closed). Only its shape is checked at run time.
+import document from '../../../clinical/references/evidence-review-extensions.json';
 import copy from '../../../clinical/qa/evidence-extension-notice.json';
 
 // Same rule as clinical/scripts/evidence_extensions.py. Both read clinical/tests/evidence-extension-cases.json.
@@ -8,11 +8,10 @@ const DAY=86400000;
 export const MAX_EXTENSION_DAYS=30;
 const REQUIRED=['granted_by','owner_response_literal','record','limitations'] as const;
 
-function readExtensions(text:string):Record<string,unknown>{
-  try{
-    const extensions=(JSON.parse(text) as {extensions?:unknown}|null)?.extensions;
-    return typeof extensions==='object'&&extensions!==null&&!Array.isArray(extensions)?extensions as Record<string,unknown>:{};
-  }catch{return {};}
+/** A wrong shape (no object, or `extensions` not a plain object) grants nothing. */
+function readExtensions(content:unknown):Record<string,unknown>{
+  const extensions=(content as {extensions?:unknown}|null)?.extensions;
+  return typeof extensions==='object'&&extensions!==null&&!Array.isArray(extensions)?extensions as Record<string,unknown>:{};
 }
 
 function day(value:unknown):number|null{
@@ -40,7 +39,7 @@ export function ownerExtensionUntil(extension:unknown,checked:string,days:number
 /** Limits are midnight UTC. Without a valid extension, `end` is `due`. */
 export function evidenceWindow(id:string,checked:string,days:number,now:number){
   const due=Date.parse(checked+'T00:00:00Z')+days*DAY;
-  const records=readExtensions(source);
+  const records=readExtensions(document);
   const until=Object.hasOwn(records,id)?ownerExtensionUntil(records[id],checked,days,now):null;
   const end=until?Date.parse(until+'T00:00:00Z')+DAY:due;
   const extended=until!==null&&end>due;

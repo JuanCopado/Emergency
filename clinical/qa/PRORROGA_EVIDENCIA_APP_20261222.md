@@ -65,9 +65,10 @@ Decisión del propietario: [#209, comentario 8018631813](https://github.com/Juan
 | Tope total (OP-04) | `until` ≤ vencimiento + 30 días, con vencimiento = `last_checked` + ventana. Una segunda prórroga del mismo vencimiento no lo supera |
 | Condición retirada | «concedida como máximo una ventana después del vencimiento»: con ventanas de 30 días o más, la implican el tope total y `until` ≥ `granted_on` |
 | Día de vencimiento | App, exportación, auditoría y `check_evidence_registry.py`: vencido desde el inicio del día `last_checked` + ventana. Antes la auditoría y el guion lo daban un día después. Con prórroga, `until` es el último día válido |
-| Archivo mal formado | JSON roto, `extensions` nulo, lista o ausente: la app y la exportación no aplican ninguna prórroga; la auditoría da error |
+| Forma inválida | `extensions` nulo, lista, ausente o de otro tipo, o documento que no es un objeto: la app y la exportación no aplican ninguna prórroga; la auditoría da error |
+| JSON con sintaxis rota | La app no compila (la importación es estática; falla en cerrado). La exportación no aplica ninguna prórroga; la auditoría da error |
 | Textos obligatorios | Al menos una letra o un número |
 
-Para leer un JSON roto sin fallar, la app importa el archivo como texto (`?raw`); `app/vite.config.ts` autoriza ese archivo en `server.fs.allow`.
+La app importa el JSON de forma estática y en ejecución solo comprueba su forma.
 
 Casos compartidos por TypeScript y Python: `clinical/tests/evidence-extension-cases.json`.

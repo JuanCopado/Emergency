@@ -56,14 +56,11 @@ export default defineConfig(({ mode }) => ({
         'Content-Security-Policy': `default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ws://127.0.0.1:${reviewPort}; manifest-src 'self'; worker-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`,
       },
     } : {}),
-    fs: { allow: [
+    // Unit fidelity checks read the canonical Markdown without exposing it in dev mode.
+    ...(mode === 'test' ? { fs: { allow: [
       '.',
-      // evidenceExtension.ts imports this one file as text (?raw). Vite checks the path with and without the query.
-      '../clinical/references/evidence-review-extensions.json',
-      '../clinical/references/evidence-review-extensions.json?raw',
-      // Unit fidelity checks read the canonical Markdown without exposing it in dev mode.
-      ...(mode === 'test' ? ['../clinical/modules'] : []),
-    ] },
+      '../clinical/modules',
+    ] } } : {}),
     proxy: {
       '/api/clinical-note': clinicProxy(),
       '/api/pediatric-outpatient': clinicProxy(),
