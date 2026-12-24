@@ -49,11 +49,11 @@ La auditoría independiente de la PR #323 cambió tres textos ingleses de adrena
 
 Después de la relectura independiente de esas 39 traducciones se añadió una frase al aviso de uso inmediato, en los 14 idiomas: la adrenalina en solución se deteriora con rapidez con el aire o la luz (DailyMed 61b0e2a2). Esa frase no tiene lectura independiente.
 
-### Lectura independiente de los 200 textos, en curso
+### Lectura independiente de los 200 textos
 
-Dos lecturas por idioma con modelos Gemini distintos (Hydrogen High y Carbon High), del mismo proveedor, con cinco errores de control en cada una. A las 18:46 del 23/12/2026 (Bogotá) se agotó la cuota: 19 de 26 lecturas hechas, todas con sus cinco controles detectados. Con las dos lecturas: es, pt, zh, fr, de e it. Falta la segunda en ru, ja, ko, hi, tr, id y ar.
+Dos lecturas por idioma con modelos Gemini distintos (Hydrogen High y Carbon High), del mismo proveedor, con cinco errores de control en cada una. Las 26 lecturas se completaron el 23/12/2026 a las 21:56 (Bogotá) sobre `6f197c12` y todas detectaron sus cinco controles.
 
-Correcciones aplicadas en 10 idiomas. Las de más riesgo: en alemán, un umbral de remifentanilo se leía «por debajo de» en vez de «a»; en ruso, la sigla de creatincinasa significaba aclaramiento de creatinina; en francés, «en amont» en una vena señalaba el lado contrario; en portugués, el plazo de uso podía leerse como «al cabo de 4 horas»; en turco y chino, dos frases eran ambiguas. Los textos corregidos necesitan una nueva lectura.
+Primera tanda de correcciones, en 10 idiomas. Las de más riesgo: en alemán, un umbral de remifentanilo se leía «por debajo de» en vez de «a»; en ruso, la sigla de creatincinasa significaba aclaramiento de creatinina; en francés, «en amont» en una vena señalaba el lado contrario; en portugués, el plazo de uso podía leerse como «al cabo de 4 horas»; en turco y chino, dos frases eran ambiguas. La segunda tanda corrigió además ruso (volumen final en las diluciones de morfina e hidromorfona), japonés, coreano («volumen final» se escribía con la palabra que también significa dosis), hindi, turco, indonesio (analgesia alternativa «instaurada», no solo «preparada», antes de suspender remifentanilo) y árabe («por debajo del objetivo RASS» podía leerse «sin objetivo»). Son 67 textos corregidos en los 13 idiomas y necesitan una nueva lectura.
 
 Por decisión del propietario del 23/12/2026, el literal aprobado en español del aviso de adrenalina fuera de ficha dice «en la ficha técnica local» en lugar de «en RCM local». El resto del literal no cambia; en portugués se mantiene «RCM».
 
