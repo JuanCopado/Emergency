@@ -1,7 +1,7 @@
 {
   "schema": "emergency.claude-code-profile-revisions.v1",
   "recorded_on": "2026-12-23",
-  "authority": "Owner request («Si» a «¿Preparo la corrección del tiempo de vancomicina en el perfil de sepsis?») and acceptance of SEP-VAN-01 and SEP-VAN-02, both of 2026-12-23: Claude Code prepares a corrected version in a draft pull request. Acceptance of MDV-01, MDV-02 and MDV-03 («Si», 2026-12-23) covers the meningitis revision. «SÍ a SRM-01 a SRM-05» (2026-12-24) covers meningitis v3. «SÍ a FOU-01 a FOU-05» (2026-12-24) covers the necrotizing soft tissue infection revision. «Si» to CA-02 and CAD-01 (2026-12-24) covers hyperkalemia v2, major trauma v2 and DKA/HHS v4.",
+  "authority": "Owner request («Si» a «¿Preparo la corrección del tiempo de vancomicina en el perfil de sepsis?») and acceptance of SEP-VAN-01 and SEP-VAN-02, both of 2026-12-23: Claude Code prepares a corrected version in a draft pull request. Acceptance of MDV-01, MDV-02 and MDV-03 («Si», 2026-12-23) covers the meningitis revision. «SÍ a SRM-01 a SRM-05» (2026-12-24) covers meningitis v3. «SÍ a FOU-01 a FOU-05» (2026-12-24) covers the necrotizing soft tissue infection revision. «SÍ a FOU-06 a FOU-09» (2026-12-24) covers its v5. «Si» to CA-02 and CAD-01 (2026-12-24) covers hyperkalemia v2, major trauma v2 and DKA/HHS v4.",
   "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the Gemini file it was derived from (base_file/base_sha256).",
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
@@ -146,7 +146,33 @@
       "record": "clinical/qa/FOURNIER_LINEZOLID_OPIOIDS_20261224.md",
       "owner_request_literal": "Preparar la evidencia",
       "owner_question_literal": "¿Aceptas FOU-01 a FOU-05 (SÍ o NO a cada una)?",
-      "owner_response_literal": "SÍ a FOU-01 a FOU-05"
+      "owner_response_literal": "SÍ a FOU-01 a FOU-05",
+      "superseded_by_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v5_claude.json"
+    },
+    {
+      "profile_id": "tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult",
+      "tier": "P1-lote8",
+      "dir": "profile-candidates-p1-batch8",
+      "file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v5_claude.json",
+      "version": "v5",
+      "sha256": "36488aec65e0759a4e2c64a34a18ff917eb5674d089c55b8310f8aa69af97f60",
+      "bytes": 42285,
+      "base_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v3.json",
+      "base_sha256": "30cdcfa9d04c621e9039a5bdbf73c5c45313a9bd43ef9f8e23de79567d546040",
+      "supersedes_file": "profile_admission_ready_tx_sjs_ten_and_necrotizing_soft_tissue_infection_fournier_adult_v4_claude.json",
+      "supersedes_sha256": "e6d87923529da86cffe65a985b813ffe29578467971d7dcc06d21f627d86aff5",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "FOU-06: carga de vancomicina 25–30 mg/kg de peso real, sin reducir por función renal; máximo 3 g con alto riesgo de SARM y 2 g en el resto («SÍ a FOU-06 a FOU-09», 24/12/2026)",
+        "FOU-07: perfusión a ≤10 mg/min y ≥60 min, lo que dure más (2 g en 200 min, 3 g en 300 min), a ≤5 mg/mL (≥400 mL y ≥600 mL); sin retrasar la cirugía ni el betalactámico; si coincide con la anestesia, vigilancia cardíaca estrecha («SÍ a FOU-06 a FOU-09», 24/12/2026)",
+        "FOU-08: una sola carga si también se aplica el perfil de sepsis; no sumar, repetir ni completar («SÍ a FOU-06 a FOU-09», 24/12/2026)",
+        "FOU-09: mantenimiento 15–20 mg/kg c/8–12 h, máximo 2 g por dosis, ajustado por niveles y función renal («SÍ a FOU-06 a FOU-09», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "FOU-06_TO_FOU-09_ACCEPTED_2026-12-24; FOU-01_TO_FOU-05_ACCEPTED_2026-12-24",
+      "record": "clinical/qa/FOURNIER_VANCOMYCIN_LOADING_20261224.md",
+      "owner_request_literal": "Preparar la evidencia del máximo de carga de vancomicina en Fournier",
+      "owner_question_literal": "¿Aceptas FOU-06 a FOU-09 para el perfil de Fournier?",
+      "owner_response_literal": "SÍ a FOU-06 a FOU-09"
     },
     {
       "profile_id": "tx-severe-hyperkalemia-adult",
