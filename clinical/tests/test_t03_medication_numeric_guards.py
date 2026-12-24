@@ -7,11 +7,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'clinical/scripts'))
-from pediatric_bolus_calculator import calculate as bolus, load_registry as bolus_registry
-from pediatric_antibiotic_calculator import calculate as antibiotic, load_registry as antibiotic_registry
+from datetime import date
+from functools import partial
+from pediatric_bolus_calculator import calculate as dated_bolus, load_registry as bolus_registry
+from pediatric_antibiotic_calculator import calculate as dated_antibiotic, load_registry as antibiotic_registry
 from infusion_calculator import infusion_ml_h, fixed_dose_ml_h, weight_per_hour_ml_h
 from clinical_calculator import calculate as central
 
+# The calculators reject an assessment date that is not today's or yesterday's (OP-07).
+# These synthetic cases state their own "today" instead of depending on the real clock.
+TODAY = date(2026, 11, 15)
+bolus = partial(dated_bolus, today=TODAY)
+antibiotic = partial(dated_antibiotic, today=TODAY)
 CHILD = {'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'}
 NEWBORN = {'birth_date': '2026-11-05', 'assessment_date': '2026-11-15'}
 YOUNGER_CONTEXTS = {

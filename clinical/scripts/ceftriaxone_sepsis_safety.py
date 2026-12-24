@@ -6,7 +6,7 @@ Passing it is not clinical approval. No date of birth is returned or logged.
 
 from calendar import monthrange
 from copy import deepcopy
-from datetime import date
+from datetime import date, timedelta
 import re
 
 from pediatric_numbers import finite_number
@@ -51,6 +51,25 @@ def _iso_date(context, key):
         _stop("INVALID_AGE_CONTEXT", f"{key} is not a valid calendar date.")
 
 
+def assessment_date_problem(assessed, today=None):
+    """Return (code, explanation) unless the assessment date is today's or yesterday's.
+
+    Owner decision OP-07 (issue #209, comment 8018631813): a future or older assessment
+    date is rejected, because it changes the derived age and can open another age band.
+    `today` is the calendar date at the point of care; without it, the local date of this
+    machine's clock is used. It is an argument so that callers and tests state it explicitly.
+    """
+    if today is None:
+        today = date.today()
+    elif type(today) is not date:
+        raise TypeError("today must be a datetime.date")
+    if assessed > today:
+        return ("ASSESSMENT_DATE_IN_FUTURE", "assessment_date is later than today; no age is derived from a future date.")
+    if assessed < today - timedelta(days=1):
+        return ("ASSESSMENT_DATE_NOT_CURRENT", "assessment_date must be today's or yesterday's date; enter the date of this assessment.")
+    return None
+
+
 def _add_calendar_months(value, months):
     month_index = value.year * 12 + value.month - 1 + months
     year, month_zero = divmod(month_index, 12)
@@ -84,11 +103,12 @@ def _validate_policy(item):
             _stop("DOSE_GUARD_POLICY_MISMATCH", f"{key} must preserve the documented source and safety information.")
 
 
-def validate_context(item, weight_kg, context):
+def validate_context(item, weight_kg, context, *, today=None):
     """Validate before dose arithmetic; return only derived age and source metadata.
 
-    The caller validates a positive finite weight before invoking this function.
+    The caller validates the entered patient weight before invoking this function.
     Dates are calendar dates; month-end anniversaries use the last valid day.
+    The assessment date must be today's or yesterday's (see assessment_date_problem).
     """
     _validate_policy(item)
     if not isinstance(context, dict):
@@ -97,6 +117,9 @@ def validate_context(item, weight_kg, context):
     assessed = _iso_date(context, "assessment_date")
     if assessed < birth:
         _stop("INVALID_AGE_CONTEXT", "Assessment cannot precede birth.")
+    problem = assessment_date_problem(assessed, today)
+    if problem:
+        _stop(*problem)
     age_days = (assessed - birth).days
     if age_days < 28 or assessed >= _add_calendar_months(birth, 16 * 12):
         _stop("OUTSIDE_VERIFIED_AGE_SCOPE", "This regimen requires age at least 28 days and below 16 years.")
