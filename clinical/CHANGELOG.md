@@ -1,4 +1,4 @@
-24/12/2026 · App, calculadora de perfusiones, borrador (OP-02, #209/8018631813): [levosimendán](qa/CALCULADORA_LEVOSIMENDAN_20261224.md) se alinea con el canon: dos contraindicaciones, la omisión de la carga deja de atribuirse a la ficha y se añade la vigilancia del apartado 4.4, en los 14 idiomas. Sin cambio de dosis. Pendiente de auditoría independiente.
+24/12/2026 · App, calculadora de perfusiones, borrador (OP-02, #209/8018631813): [levosimendán](qa/CALCULADORA_LEVOSIMENDAN_20261224.md) se alinea con el canon: dos contraindicaciones, la omisión de la carga deja de atribuirse a la ficha y se añade la vigilancia del apartado 4.4, en los 14 idiomas. Sin cambio de dosis. Auditoría independiente favorable con salvedades (24/12/2026).
 
 23/12/2026 · App, calculadora de perfusiones, borrador (OP-01, #209/8018631813): el volumen de la [carga de milrinona](qa/CALCULADORA_MILRINONA_CARGA_20261223.md) se calcula con el vial de 1 mg/mL (70 kg: 3,5 mL) y no con la perfusión, con aviso de no extraer 17,5 mL del vial, en los 14 idiomas. Sin cambio de dosis. Auditoría independiente favorable con salvedades (24/12/2026).
 

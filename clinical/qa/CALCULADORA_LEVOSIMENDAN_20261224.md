@@ -18,6 +18,11 @@ No cambian dosis, intervalos, preparación, ejemplos ni cálculos. El aviso de E
 - El contenido procede de la línea de levosimendán de `vasoactive-inotrope-infusions`, leída en imagen contra la ficha (Simdax, AEMPS/CIMA 64154, `efc8a382bcc6`).
 - Prueba nueva de paridad entre canon y app: `levosimendan-canon.test.ts`.
 
+## Auditoría independiente
+
+Gemini Hydrogen High, 24/12/2026, sobre `32c11238`, solo por lectura y con el texto de los apartados 4.2 a 4.4 de la ficha: **FAVORABLE CON SALVEDADES**. Los cuatro textos son fieles a la ficha y al canon, sin cambios de dosis ni texto nuevo de ESC, y las 52 traducciones son correctas; detectó los seis errores de control. Salvedades: la ficha contraindica además la hipersensibilidad, que ni el canon ni la app recogen, y la prueba de paridad era incompleta (ampliada después).
+
 ## Pendiente
 
-Auditoría independiente y autorización del propietario para fusionar.
+- Decisión del propietario sobre lo que la ficha dice y no recogen ni el canon ni la app: hipersensibilidad (4.3); corregir antes la hipovolemia grave y la hipopotasemia; precaución con isquemia coronaria, QT largo y arritmias; no estudiado en shock cardiogénico (4.4).
+- Autorización para fusionar.
