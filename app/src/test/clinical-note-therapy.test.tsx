@@ -833,7 +833,7 @@ describe('Exact therapeutic plan review', () => {
   it('a dose confirmed for one request never travels with another', async () => {
     vi.mocked(api.generateTherapeuticFlow).mockImplementation(async request => request.facts?.infusion_proposal?.dose_mcg_min !== undefined ? flowResponse(request) : {
       blocked: true, issues: [{ code: 'FLOW_DOSE_CONFIRMATION_REQUIRED', severity: 'REVIEW', message: 'SYNTHETIC_DOSE' }], plan: null,
-      flow: { completeness: 'missing_data', recognized: { query: '', drug: 'isoprenaline', age_years: null, weight_kg: null, diagnosis: null, unknown_drug_request: false, requested_dose_mcg_min: 10 } },
+      flow: { completeness: 'missing_data', recognized: { query: '', drug: 'isoprenaline', age_years: null, weight_kg: null, diagnosis: null, unknown_drug_request: false, requested_dose_mcg_min: 10 }, dose_to_confirm: { value: 10, unit: 'microgram/min', origin: 'request_text' } },
     });
     await openPlan();
     const sent = () => vi.mocked(api.generateTherapeuticFlow).mock.calls.at(-1)![0].facts?.infusion_proposal;
@@ -849,6 +849,21 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Consultar' }));
     await waitFor(() => expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(3));
     expect(sent()?.dose_mcg_min).toBeUndefined();
+  });
+
+  it('the initial dose is confirmed beside the request before any infusion, and the confirmation stays with the volume chosen', async () => {
+    vi.mocked(api.generateTherapeuticFlow).mockImplementation(async request => request.facts?.infusion_proposal?.dose_mcg_min !== undefined ? flowResponse(request) : {
+      blocked: true, issues: [{ code: 'FLOW_DOSE_CONFIRMATION_REQUIRED', severity: 'REVIEW', message: 'SYNTHETIC_DOSE' }], plan: null,
+      flow: { completeness: 'missing_data', recognized: { query: '', drug: 'isoprenaline', age_years: null, weight_kg: null, diagnosis: null, unknown_drug_request: false, requested_dose_mcg_min: null }, dose_to_confirm: { value: 5, unit: 'microgram/min', origin: 'emergency_initial' } },
+    });
+    await openPlan();
+    change('Consulta o petición', 'isoprenalina según peso, BAV completo');
+    fireEvent.click(screen.getByRole('button', { name: 'Consultar' }));
+    const confirm = await screen.findByRole('button', { name: 'Confirmo isoprenalina 5 mcg/min' });
+    expect(screen.getByTestId('flow-dose-quote').textContent).toBe('«isoprenalina según peso, BAV completo»');
+    expect(screen.queryByTestId('flow-infusion-proposal')).toBeNull();
+    fireEvent.click(confirm);
+    await waitFor(() => expect(vi.mocked(api.generateTherapeuticFlow).mock.calls.at(-1)![0].facts?.infusion_proposal).toEqual({ dose_mcg_min: 5 }));
   });
 
   it.each(['es','en','pt','zh'] as const)('provides a complete %s interface without changing canonical source text', async lang => {

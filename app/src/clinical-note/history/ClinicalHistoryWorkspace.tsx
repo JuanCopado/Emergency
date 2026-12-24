@@ -3,7 +3,7 @@ import { useId, useMemo, useState, type SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 import { makeDoc, removeDoc, setOverride, upsertDoc, type IntegrationState, type SourceDoc } from '../integration/engine';
 import { emptyHcLibreSlot, useOptionalNoteDraftField, type HcLibreSlot } from '../draft';
-import { replacedValues, type ReconFieldState } from '../factReconciliation';
+import { originalPhrases, replacedValues, type ReconFieldState } from '../factReconciliation';
 import { newDocId } from '../integration/ingest';
 import { buildClinicalHistory, changedSections, HC_SECTIONS, type Entry, type HcSectionId } from './clinicalHistory';
 import { hcLabels, reconMarks, renderHistory, type HcLanguage } from './historyDocument';
@@ -246,7 +246,7 @@ export default function ClinicalHistoryWorkspace({ onUseAsReport, hasIdentifier 
                       <button key={value} type="button" className="btn-ghost ml-1 min-h-[44px]" data-testid={`hc-recon-confirm-${entry.field}`}
                         onClick={() => confirmValue(entry, value)}>{entry.status === 'conflicted' ? copy.use(show(entry, value)) : copy.confirm(entry.field === 'allergy' || entry.field === 'anticoagulation' ? '' : show(entry, value)).trim()}</button>
                     ))}
-                    {entry.needsReview && (entry.field === 'age' || entry.field === 'weight') && <span className="block text-xs text-muted" data-testid={`hc-recon-quote-${entry.field}`}>{[...new Set(entry.observations.map(observation => observation.literal))].map(literal => <span key={literal} className="block">«{literal}»</span>)}</span>}
+                    {entry.needsReview && (entry.field === 'age' || entry.field === 'weight') && <span className="block text-xs text-muted" data-testid={`hc-recon-quote-${entry.field}`}>{originalPhrases(state.docs, history.note.items, entry.observations).map(phrase => <span key={phrase} className="block">«{phrase}»</span>)}</span>}
                   </li>
                 ))}
               </ul>

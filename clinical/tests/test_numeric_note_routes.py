@@ -72,7 +72,7 @@ class NumericNoteRoutes(unittest.TestCase):
     def test_infusion_decodes_units_before_the_existing_engine_and_binds_provenance(self):
         body=request('adult-arrhythmias')
         body['intent']['query']='Isoprenalina, BAV completo, 80 años'
-        body['facts']={'infusion_proposal':{'amount_mg':selected('1.000','1','mg'),'final_volume_ml':50}}
+        body['facts']={'infusion_proposal':{'amount_mg':selected('1.000','1','mg'),'final_volume_ml':50,'dose_mcg_min':5}}
         result=generate(body)
         self.assertFalse(result['blocked'],result)
         self.assertEqual(result['flow']['infusion_proposal']['amount_mg'],1)

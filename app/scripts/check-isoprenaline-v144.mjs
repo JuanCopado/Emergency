@@ -22,6 +22,12 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.getByRole('radio', { name: 'Establecido por el médico', exact: true }).check();
   await page.getByRole('button', { name: copy.flowRun, exact: true }).click();
   const proposal = page.getByTestId('flow-infusion-proposal').first();
+  // The fixed initial dose is offered beside the request; nothing is calculated before it is confirmed.
+  await page.getByTestId('flow-dose-confirm').getByText(copy.flowDoseInitial.replace('{dose}', '5'), { exact: true }).waitFor();
+  assert.equal(await page.getByTestId('flow-dose-quote').innerText(), '«perfusión de isoprenalina bloqueo AV completo»');
+  assert.equal(await proposal.count(), 0, 'no infusion before the confirmation');
+  assert.doesNotMatch(await page.locator('main').innerText(), /\d mL\/h/);
+  await page.getByRole('button', { name: copy.flowDoseConfirm.replace('{dose}', '5'), exact: true }).click();
   await proposal.waitFor();
   const option = async volume => {
     await proposal.getByRole('button', { name: new RegExp(`^${volume} mL`) }).waitFor();

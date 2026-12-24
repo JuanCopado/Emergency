@@ -134,7 +134,7 @@ _CLOSED_MEASUREMENTS = tuple(re.compile(pattern, re.ASCII) for pattern in (
 # offered like "72.5" (owner request 23/12/2026). "72,500", "FC 90,72 kg" and every other comma stay refused.
 _DECIMAL_COMMA_WEIGHT = re.compile(r"(?<![a-z0-9])((?:peso|pesa|weight|weighs)[ \t\r\n\f\v]*(?:(?:corporal|actual|atual|real|current)[ \t\r\n\f\v]*)?(?:[:=][ \t\r\n\f\v]*|(?:de|es|e|is|of)[ \t\r\n\f\v]+)?\d{1,3}),(?=\d{1,2}[ \t\r\n\f\v]*(?:kgs?|kilos?|quilos?|kilogramos?|quilogramas?)(?![a-z0-9]))", re.ASCII)
 # "Talla y peso 170,72 kg" names two data and then writes two figures: that comma is a list, not a decimal.
-_JOINED_LABEL_BEFORE = re.compile(r"(?<![a-z0-9])(?<!anos de )(?<!meses de )(?<!years of )(?<!months of )(?:talla|altura|estatura|height|edad(?: gestacional)?|idade(?: gestacional)?|age|t\.?a|p\.?a|b\.?p|t\.?a\.?s|t\.?a\.?d|p\.?a\.?s|p\.?a\.?d|p\.?a\.?m|f\.?c|f\.?r|h\.?r|r\.?r|(?:tension|presion|pressao)(?: arterial)?|blood pressure|(?:frecuencia|frequencia) (?:cardiaca|respiratoria)|(?:heart|respiratory) rate|pulso|pulse|s(?:p|a|at)?o2|sat|saturacion|saturacao|saturation|temp|temperatura|temperature|imc|bmi|glucemia|glicemia|glucosa|glucose|gcs|glasgow|eva|perimetro(?: cefalico| abdominal)?)(?![a-z0-9:])[ \t\r\n\f\v.,;&/+|\u2010-\u2015-]*(?:\([^()]{1,12}\)[ \t\r\n\f\v.,;&/+|\u2010-\u2015-]*)?(?:(?:y|e|and)[ \t\r\n\f\v]+)?$", re.ASCII)
+_JOINED_LABEL_BEFORE = re.compile(r"(?<![a-z0-9])(?<!anos de )(?<!meses de )(?<!years of )(?<!months of )(?:talla|altura|estatura|height|edad(?: gestacional)?|idade(?: gestacional)?|age|t\.?a|p\.?a|b\.?p|t\.?a\.?s|t\.?a\.?d|p\.?a\.?s|p\.?a\.?d|p\.?a\.?m|f\.?c|f\.?r|h\.?r|r\.?r|(?:tension|presion|pressao)(?: arterial)?|blood pressure|(?:frecuencia|frequencia) (?:cardiaca|respiratoria)|(?:heart|respiratory) rate|pulso|pulse|s(?:p|a|at)?o2|sat|saturacion|saturacao|saturation|temp|temperatura|temperature|imc|bmi|glucemia|glicemia|glucosa|glucose|gcs|glasgow|eva|perimetro(?: cefalico| abdominal)?)(?![a-z0-9:])[ \t\r\n\f\v.,;&/+|\u2010-\u2015-]*(?:\([^()]{1,12}\)[ \t\r\n\f\v.,;&/+|\u2010-\u2015-]*)?(?:(?:y|e|o|u|ou|and|or|con|com|with|tambien|tambem|tb|ademas|also|el|la|lo|los|os|as|del|de|do|da|su|sus|seu|the|his|her)[ \t\r\n\f\v]+){0,4}$", re.ASCII)
 # "peso 90/72, 50 kg" is a pair of weights, not a blood pressure.
 _WEIGHT_PAIR_BEFORE = re.compile(r"(?:peso|pesa|weight|weighs)[^\d;]{0,40}$")
 
@@ -715,17 +715,33 @@ def _infusion(proposed, canonical_text, dose=5):
             "scope": "Canonical initial reference plus physician-confirmed preparation; not autonomous administration clearance."}
 
 
-def _dose_confirmed(facts):
-    """The dose read from the text is a candidate: only the one the physician sends as a structured fact is used."""
-    selected=facts.get("infusion_proposal",{})
-    return not isinstance(selected,dict) or "dose_mcg_min" in selected
-
-
-def _isoprenaline_proposal(facts,entities):
+def _isoprenaline_decision():
     decision=json.loads(REGISTRY.read_text(encoding="utf8"))["owner_decisions"]["OWNER-ISOPRENALINE-FIXED-20261129"]
     scope=decision["scope"]
     if decision["disposition"]!="ACCEPTED_WITH_OWNER_CORRECTION_NOT_A_YES_TO_OLD_2MG_500ML_PROPOSAL" or scope["weight_based_isoprenaline_regimen_in_Emergency"] is not False or scope["dose_unit"]!="microgram/min":
         raise ValueError("fixed-dose owner scope is not incorporated")
+    return decision
+
+
+def _dose_confirmation(entities,facts):
+    """The isoprenaline dose the physician still has to confirm, read from the text or the fixed initial one; None once a dose is sent as
+    a structured fact. Owner decision of 24/12/2026: no dose, rate or preparation is returned before."""
+    selected=facts.get("infusion_proposal",{})
+    if entities["drug"]!="isoprenaline" or not isinstance(selected,dict) or "dose_mcg_min" in selected:
+        return None
+    read=entities["requested_dose_mcg_min"]
+    value=_isoprenaline_decision()["scope"]["initial_dose"] if read is None else read
+    message=(f"The request states no isoprenaline dose that can be read. {value:g} micrograms/min is the fixed initial dose of Emergency, not read from the text. "
+             "It is not used until the physician confirms it." if read is None else
+             f"The request states {value:g} micrograms/min. A dose read from the text is not used until the physician confirms it.")
+    return {"blocked":True,"issues":[{"code":"FLOW_DOSE_CONFIRMATION_REQUIRED","severity":"REVIEW","message":message}],"plan":None,
+            "flow":{"recognized":entities,"completeness":"missing_data",
+                    "dose_to_confirm":{"value":value,"unit":"microgram/min","origin":"emergency_initial" if read is None else "request_text"}}}
+
+
+def _isoprenaline_proposal(facts,entities):
+    decision=_isoprenaline_decision()
+    scope=decision["scope"]
     selected=facts.get("infusion_proposal",{})
     if not isinstance(selected,dict) or set(selected)-{"amount_mg","base_amount_mg","concentration_multiplier","final_volume_ml","dose_mcg_min"}:
         raise ValueError("invalid fixed infusion proposal")
@@ -739,8 +755,8 @@ def _isoprenaline_proposal(facts,entities):
         raise ValueError("effective amount does not match base amount and multiplier")
     volume=selected.get("final_volume_ml",preparation.get("final_volume_ml"))
     if volume is not None:volume=positive("final_volume_ml",volume)
-    dose=nonnegative("dose_mcg_min",selected.get("dose_mcg_min",entities.get("requested_dose_mcg_min") if entities.get("requested_dose_mcg_min") is not None else scope["initial_dose"]))
-    if entities.get("requested_dose_mcg_min") is not None and "dose_mcg_min" in selected and entities["requested_dose_mcg_min"]!=dose:
+    dose=nonnegative("dose_mcg_min",selected.get("dose_mcg_min"))
+    if entities.get("requested_dose_mcg_min") is not None and entities["requested_dose_mcg_min"]!=dose:
         raise ValueError("query dose conflicts with selected fixed dose")
     if preparation and (amount!=preparation.get("amount_mg") or volume!=preparation.get("final_volume_ml")):
         raise ValueError("proposed and operational preparations disagree")
@@ -946,8 +962,9 @@ def generate(payload):
     if any(selected.values()):
         plan["sections"] = selected
     missing = deepcopy(profile["missing"]) if profile else [{"code": "CLINICAL_PROFILE_INCOMPLETE", "field": "coverage", "message": "No explicit complete source-bound component profile is incorporated for this case."}]
-    if entities["drug"]=="isoprenaline" and entities["requested_dose_mcg_min"] is not None and not _dose_confirmed(facts):
-        return {"blocked":True,"issues":[{"code":"FLOW_DOSE_CONFIRMATION_REQUIRED","severity":"REVIEW","message":f"The request states {entities['requested_dose_mcg_min']:g} micrograms/min. A dose read from the text is not used until the physician confirms it."}],"plan":None,"flow":{"recognized":entities,"completeness":"missing_data"}}
+    unconfirmed=_dose_confirmation(entities,facts)
+    if unconfirmed:
+        return unconfirmed
     proposal=_isoprenaline_proposal(facts,entities) if entities["drug"]=="isoprenaline" else None
     infusion=_infusion(facts.get("infusion_preparation"),plan["reference_text"],proposal["dose_mcg_min"]) if proposal else None
     completeness=profile["completeness"] if profile else "partial_coverage"

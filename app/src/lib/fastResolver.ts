@@ -165,17 +165,17 @@ function procedureMatches(text: string): ProcedureRow[] {
 
 const WEIGHT_AFTER = String.raw`kg|kilo|quilo|公斤|(?:, ?)?(?:o|ó|u|ou|or|oder|vs\.?|versus) [^.;\d]{0,20}\d|或`, AGE_AFTER = String.raw`-?\s?(?:a(?:ños?|nos?|ñ)?(?![\p{L}\p{N}])|y(?:ears?|rs?|\/?o)|岁|mes|month|mos?(?![\p{L}\p{N}])|个月)`;
 const DOSE_AFTER = 'mcg|[uµμ]g|microgr|mg|ng|u|微克|毫克';
-/** The written words around every mention of a figure (up to 60 characters before and 30 after it); without one, the start of the text. */
-function quoteFigure(query: string, raw: string, unit: string, start = 90): string {
+/** The written words around every mention of a figure (up to 120 characters before and 80 after it, as in the history and the plan); without one, the whole text. */
+function quoteFigure(query: string, raw: string, unit: string): string {
   const text = query.normalize('NFC').replace(/\s+/gu, ' ');
   // The first figure of "72 o 80 kg" has no unit of its own. "72,5" was read as 72.5 and is quoted as written.
   const figure = new RegExp(`(?<![\\p{N}.,])${escapeRe(raw).replace('\\.', '[.,]')}(?![\\p{N}]|[.,]\\p{N})\\s*(?=${unit})`, 'giu');
   const spans: [number, number][] = [];
   for (const mention of text.matchAll(figure)) {
-    const from = Math.max(0, mention.index! - 60), to = Math.min(text.length, mention.index! + mention[0].length + 30), last = spans.at(-1);
+    const from = Math.max(0, mention.index! - 120), to = Math.min(text.length, mention.index! + mention[0].length + 80), last = spans.at(-1);
     if (last && from <= last[1]) last[1] = to; else spans.push([from, to]);
   }
-  if (!spans.length) spans.push([0, Math.min(text.length, start)]);
+  if (!spans.length) spans.push([0, text.length]);
   return spans.map(([from, to]) => `${from > 0 ? '…' : ''}${text.slice(from, to).trim()}${to < text.length ? '…' : ''}`).join(' ');
 }
 
@@ -183,9 +183,9 @@ function quoteFigure(query: string, raw: string, unit: string, start = 90): stri
 export const withoutScoreFigure = (text: string) => text.replace(/(?<![\p{L}\p{N}])(curb[\s-]?)65(?!\p{N})/gu, '$1;;');
 
 /** `confirmedWeight`: the entry of `weightOptions` the physician confirmed. Any other value is ignored. `confirmedAge`: the age read is the patient's. */
-const quoteAge = (query: string, raw: string | undefined): string => raw ? quoteFigure(query, raw, AGE_AFTER, query.length) : '';
+const quoteAge = (query: string, raw: string | undefined): string => raw ? quoteFigure(query, raw, AGE_AFTER) : '';
 /** The words around a dose of the request, or the whole request where the figure is not written with its digits. */
-export const quoteDose = (query: string, dose: number | string): string => quoteFigure(query, String(dose), DOSE_AFTER, query.length);
+export const quoteDose = (query: string, dose: number | string): string => quoteFigure(query, String(dose), DOSE_AFTER);
 
 export function resolveFast(input: string, confirmedWeight: string | null = null, confirmedAge = false): FastResolution {
   const query = input.trim().slice(0, FAST_MAX_LENGTH);

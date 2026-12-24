@@ -1,8 +1,9 @@
+import { readFileSync } from 'node:fs';
 import {wireValues} from './numeric-transport-oracle';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import TherapeuticFlowPanel, { EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, ReconciliationRules, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts, type FlowResult } from '../clinical-note/TherapeuticFlowPanel';
+import TherapeuticFlowPanel, { DoseConfirmation, EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, ReconciliationRules, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts, type FlowResult } from '../clinical-note/TherapeuticFlowPanel';
 import { alertKindText, type InfusionPatch } from '../clinical-note/TherapeuticFlowPanel';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
 import type { FlowAlert, TherapeuticFlow, TherapeuticFlowResponse, TherapeuticPlan } from '../clinical-note/types';
@@ -201,6 +202,7 @@ describe('therapeutic flow panel helpers', () => {
   });
 });
 
+const INITIAL = (JSON.parse(readFileSync('../clinical/tests/fixtures/narrative-measurement-cases.json', 'utf8')) as { dose_initial: string[] }).dose_initial;
 const recognized: TherapeuticFlow['recognized'] = {
   query: '', drug: null, age_years: null, weight_kg: null, diagnosis: null, unknown_drug_request: false,
 };
@@ -240,7 +242,7 @@ describe('therapeutic flow result', () => {
 
   it.each(['es', 'en', 'pt', 'zh'] as const)('offers in %s the dose read from the text and sends it only when the physician confirms it', async language => {
     const onInfusion = vi.fn();
-    const refused: TherapeuticFlowResponse = { blocked: true, issues: [{ code: 'FLOW_DOSE_CONFIRMATION_REQUIRED', severity: 'REVIEW', message: 'SYNTHETIC' }], plan: null, flow: { completeness: 'missing_data', recognized: { ...recognized, drug: 'isoprenaline', requested_dose_mcg_min: 10 } } };
+    const refused: TherapeuticFlowResponse = { blocked: true, issues: [{ code: 'FLOW_DOSE_CONFIRMATION_REQUIRED', severity: 'REVIEW', message: 'SYNTHETIC' }], plan: null, flow: { completeness: 'missing_data', recognized: { ...recognized, drug: 'isoprenaline', requested_dose_mcg_min: 10 }, dose_to_confirm: { value: 10, unit: 'microgram/min', origin: 'request_text' } } };
     const read = await renderFlowResult(refused, language, null, null, onInfusion);
     const box = within(read.getByTestId('flow-dose-confirm'));
     expect(box.getByText(THERAPY_COPY[language].flowDoseNotUsed)).toBeVisible();
@@ -249,13 +251,29 @@ describe('therapeutic flow result', () => {
     expect(onInfusion).toHaveBeenCalledExactlyOnceWith({ dose_mcg_min: 10 });
     cleanup();
     // A dose that is written and not understood is asked for in the language of the screen, and none is offered.
-    const unread = await renderFlowResult({ ...refused, issues: [{ code: 'FLOW_DOSE_REWRITE_REQUIRED', severity: 'REVIEW', message: 'SYNTHETIC' }], flow: { ...refused.flow, recognized: { ...recognized, drug: 'isoprenaline' } } }, language);
+    const unread = await renderFlowResult({ ...refused, issues: [{ code: 'FLOW_DOSE_REWRITE_REQUIRED', severity: 'REVIEW', message: 'SYNTHETIC' }], flow: { ...refused.flow, dose_to_confirm: undefined, recognized: { ...recognized, drug: 'isoprenaline' } } }, language);
     expect(unread.getByText(THERAPY_COPY[language].flowDoseRewrite)).toBeVisible();
     expect(unread.queryByTestId('flow-dose-confirm')).toBeNull();
     cleanup();
     // Any other refusal offers no dose, even with one recognised.
     const other = await renderFlowResult({ ...refused, issues: [{ code: 'OTHER', severity: 'STOP', message: 'SYNTHETIC' }] }, language);
     expect(other.queryByTestId('flow-dose-confirm')).toBeNull();
+  });
+
+  it.each(['es', 'en', 'pt', 'zh'] as const)('offers in %s the initial dose beside the whole request and says that it was not read from it', async language => {
+    const c = THERAPY_COPY[language];
+    for (const query of INITIAL) {
+      const onInfusion = vi.fn();
+      render(<DoseConfirmation dose={{ value: 5, unit: 'microgram/min', origin: 'emergency_initial' }} query={`${query},\n  BAV completo`} c={c} locale={language} disabled={false} onConfirm={onInfusion}/>);
+      expect(screen.getByTestId('flow-dose-quote').textContent).toBe(`«${query}, BAV completo»`);
+      const box = within(screen.getByTestId('flow-dose-confirm'));
+      expect(box.getByText(c.flowDoseInitial.replace('{dose}', '5'))).toBeVisible();
+      expect(box.queryByText(c.flowDoseNotUsed)).toBeNull();
+      expect(onInfusion).not.toHaveBeenCalled();
+      fireEvent.click(box.getByRole('button', { name: c.flowDoseConfirm.replace('{dose}', '5') }));
+      expect(onInfusion).toHaveBeenCalledExactlyOnceWith(5);
+      cleanup();
+    }
   });
 
   it('announces a blocked result once and retains the original issues with their direction', async () => {

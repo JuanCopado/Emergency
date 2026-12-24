@@ -74,6 +74,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.getByRole('radio', { name: 'Establecido por el médico', exact: true }).check();
   await page.getByRole('button', { name: copy.flowRun, exact: true }).click();
   const proposal = page.getByTestId('flow-infusion-proposal').first();
+  await page.getByRole('button', { name: copy.flowDoseConfirm.replace('{dose}', '5'), exact: true }).click();
   await proposal.waitFor();
   await proposal.getByRole('button', { name: /^250 mL/ }).click();
   await page.waitForFunction(() => /75 mL\/h · 4 mcg\/mL/.test(document.body.innerText));

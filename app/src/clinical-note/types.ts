@@ -117,6 +117,8 @@ export type TherapeuticFlow = {
   flow_revision?:string;
   source_review_revision?:string;
   scope?:string;
+  /** The isoprenaline dose of a refused request that only lacks the physician's confirmation: read from the text, or the fixed initial one. */
+  dose_to_confirm?:{value:number;unit:'microgram/min';origin:'request_text'|'emergency_initial'};
   infusion_proposal?:{drug:'isoprenaline';dose_unit:'microgram/min';initial_dose_mcg_min:number;dose_mcg_min:number;amount_mg:number;base_amount_mg:number;concentration_multiplier:1|2|4;selected_final_volume_ml:number|null;
     options:{final_volume_ml:number;concentration_mcg_ml:number;rate_ml_h:number;base_concentration_mcg_ml:number;base_rate_ml_h:number}[];weight_required:false;stock_assumed:false;operational_preparation_confirmed:boolean;ampoule_message:string;
     owner_decision:{id:string;version:number;path:string;record_digest:string};medication_text_digest:string};

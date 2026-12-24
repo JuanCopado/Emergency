@@ -4,7 +4,7 @@
  * Nunca sobrescribe, nunca infiere (la demografía del motor solo reconoce palabras de sexo y edades escritas) y no
  * completa nada si hay valores discordantes, si el fragmento está escrito con duda o si procede de antecedentes familiares.
  */
-import { isWrittenAgeUnclear } from '../factReconciliation';
+import { isWrittenAgeUnclear, phraseAround } from '../factReconciliation';
 import { findDemographics, type IntegratedNote, type IntegrationState } from './engine';
 
 /** A clause and every text that follows one of its colons: «Motivo: tos.\nEdad: 15 años» is read as «Edad: 15 años»
@@ -65,6 +65,8 @@ export type DemographicProvenance<V> = { value: V; quote: string; source: string
 export type DemographicFill = {
   age: DemographicProvenance<number> | null;
   sex: DemographicProvenance<'male' | 'female'> | null;
+  /** The original phrase of the age offered, for the clinician to read before accepting it; it is not stored. */
+  agePhrase?: string;
   /** Fields with two or more different explicit values: left empty, shown as a conflict. */
   conflicts: ('age' | 'sex')[];
 };
@@ -75,7 +77,7 @@ type Candidate<V> = { value: V; quote: string; source: string };
 export function demographicFill(note: IntegratedNote, state: IntegrationState, current: CurrentDemographics): DemographicFill {
   const ages: Candidate<number>[] = [];
   const sexes: Candidate<'male' | 'female'>[] = [];
-  let unclearAge = false;
+  let unclearAge = false, agePhrase = '';
   for (const item of note.items) {
     if (!item.demographics || item.edited || item.scope !== 'current' || item.superseded || item.resolved || item.uncertain || item.negated) continue;
     const doc = state.docs.find(candidate => candidate.id === item.docId);
@@ -83,6 +85,7 @@ export function demographicFill(note: IntegratedNote, state: IntegrationState, c
     const quoteOf = (start: number, end: number) => (doc?.text.slice(start, end) ?? '').trim();
     const { age, sex } = item.demographics;
     if (age && doc && isWrittenAgeUnclear(doc.text, age.start, age.end)) unclearAge = true;
+    if (age && doc) agePhrase ||= phraseAround(doc.text, age.start);
     if (age) ages.push({ value: age.value, quote: quoteOf(age.start, age.end) || age.raw, source });
     if (sex) sexes.push({ value: sex.value, quote: quoteOf(sex.start, sex.end) || sex.raw, source });
   }
@@ -96,8 +99,10 @@ export function demographicFill(note: IntegratedNote, state: IntegrationState, c
   };
   const age = unique('age', ages);
   const sex = unique('sex', sexes);
+  const offered = !current.age.trim() && age && Number.isFinite(age.value) && age.value >= 0 && age.value <= 130 ? age : null;
   return {
-    age: !current.age.trim() && age && Number.isFinite(age.value) && age.value >= 0 && age.value <= 130 ? age : null,
+    age: offered,
+    ...(offered && agePhrase ? { agePhrase } : {}),
     sex: (current.sex === 'unknown' || !current.sex) && sex ? sex : null,
     conflicts,
   };

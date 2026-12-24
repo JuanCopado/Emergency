@@ -1,5 +1,5 @@
 {
-  "about": "Synthetic free-text cases shared by the Python service and the FAST browser reader. kg: expected weight; null: no weight written, or only a change of weight (ha perdido 5 kg) or a weight that is not the patient's now (la madre pesa 65 kg); \"refused\": must not be read. dose_per_kg: the figure of a rate per minute and per kg, which is never a fixed rate; null: a fixed rate.",
+  "about": "Synthetic free-text cases shared by the Python service and the FAST browser reader. kg: expected weight; null: no weight written, or only a change of weight (ha perdido 5 kg) or a weight that is not the patient's now (la madre pesa 65 kg); \"refused\": must not be read. dose_per_kg: the figure of a rate per minute and per kg, which is never a fixed rate; null: a fixed rate. dose_initial: no dose is read, so the fixed initial dose of Emergency is offered for confirmation and nothing is calculated before.",
   "weight": [
     ["72-5 kg","refused"],
     ["Peso 72/5 kg","refused"],
@@ -710,7 +710,20 @@
     ["80 kg, 100 g de glucosa",80],
     ["Peso 72…80 kg","refused"],
     ["Peso 7…8 kg","refused"],
-    ["72 kg, talla 170",72]
+    ["72 kg, talla 170",72],
+    ["Talla y el peso 170,72 kg","refused"],
+    ["Talla y también peso 170,72 kg","refused"],
+    ["Altura e o peso 170,72 kg","refused"],
+    ["Altura e também o peso 170,72 kg","refused"],
+    ["Talla y además el peso 170,72 kg","refused"],
+    ["Height and the weight 170,72 kg","refused"],
+    ["Talla, el peso 170,72 kg","refused"],
+    ["Talla y el peso actual: 170,72 kg","refused"],
+    ["Edad y el peso 80,72 kg","refused"],
+    ["Peso 72,5 kg",72.5],
+    ["Talla 170 cm y el peso 72,5 kg",72.5],
+    ["Talla baja, el peso 72,5 kg",72.5],
+    ["Peso 72,5 kg y la talla 170 cm",72.5]
   ],
   "age": [
     ["hace 2 años",null],
@@ -1661,7 +1674,31 @@
     ["isoprenaline half an ampoule","refused"],
     ["isoprenaline 5 mcg/min in 2019","refused"],
     ["isoprenalina 5 mcg/min em 2019","refused"],
-    ["isoprenalina 1 ampolla en 250 mL",null]
+    ["isoprenalina 1 ampolla en 250 mL",null],
+    ["isoprenalina por kg",null],
+    ["isoprenalina, dosis por kg",null],
+    ["isoprenalina por kilo",null],
+    ["isoprenalina según peso",null],
+    ["isoprenalina ajustada al peso",null],
+    ["isoprenaline dose per kg",null],
+    ["isoprenalina una ampolla",null],
+    ["perfusión de isoprenalina, BAV completo",null],
+    ["perfusão de isoprenalina, BAV completo",null],
+    ["isoprenaline infusion, complete heart block",null]
+  ],
+  "dose_initial": [
+    "isoprenalina",
+    "isoprenalina por kg",
+    "isoprenalina, dosis por kg",
+    "isoprenalina por kilo",
+    "isoprenalina según peso",
+    "isoprenalina ajustada al peso",
+    "isoprenaline dose per kg",
+    "isoprenalina una ampolla",
+    "isoprenalina 1 ampolla",
+    "perfusión de isoprenalina, BAV completo",
+    "perfusão de isoprenalina, BAV completo",
+    "isoprenaline infusion, complete heart block"
   ],
   "contracts": {
     "history_age": "History requires an explicit demographic label in the same clause; a bare age after another measurement may remain absent.",

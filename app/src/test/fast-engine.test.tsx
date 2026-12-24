@@ -130,7 +130,7 @@ describe('FAST direct engine response', () => {
   });
 
   it('a dose read by the engine is sent only after its button, and is dropped by an edit or a change of language', async () => {
-    const asks = { blocked: true, issues: [{ severity: 'REVIEW', code: 'FLOW_DOSE_CONFIRMATION_REQUIRED', message: 'SYNTHETIC_DOSE' }], plan: null, flow: { completeness: 'missing_data', recognized: { requested_dose_mcg_min: 10 } } } as unknown as TherapeuticFlowResponse;
+    const asks = { blocked: true, issues: [{ severity: 'REVIEW', code: 'FLOW_DOSE_CONFIRMATION_REQUIRED', message: 'SYNTHETIC_DOSE' }], plan: null, flow: { completeness: 'missing_data', recognized: { requested_dose_mcg_min: 10 }, dose_to_confirm: { value: 10, unit: 'microgram/min', origin: 'request_text' } } } as unknown as TherapeuticFlowResponse;
     generate.resolves(asks);
     const user = userEvent.setup();
     await open('isoprenalina 10 mcg/min, BAV completo');
@@ -149,6 +149,23 @@ describe('FAST direct engine response', () => {
     await user.click(screen.getByTestId('fast-engine-run'));
     await waitFor(() => expect(calls).toHaveLength(3));
     expect(calls[2]!.facts).not.toHaveProperty('infusion_proposal');
+  });
+
+  it.each(['isoprenalina por kg, BAV completo', 'isoprenalina según peso, BAV completo', 'isoprenalina una ampolla, BAV completo'])('the initial dose is offered for «%s» and sent only after its button', async text => {
+    generate.resolves({ blocked: true, issues: [{ severity: 'REVIEW', code: 'FLOW_DOSE_CONFIRMATION_REQUIRED', message: 'SYNTHETIC_DOSE' }], plan: null, flow: { completeness: 'missing_data', recognized: { requested_dose_mcg_min: null }, dose_to_confirm: { value: 5, unit: 'microgram/min', origin: 'emergency_initial' } } } as unknown as TherapeuticFlowResponse);
+    const user = userEvent.setup();
+    await open(text);
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    const confirm = await screen.findByRole('button', { name: 'Confirmo isoprenalina 5 mcg/min' });
+    expect(screen.getByTestId('flow-dose-quote').textContent).toBe(`«${text}»`);
+    expect(screen.getByTestId('flow-dose-confirm').textContent).toMatch(/5 mcg\/min es la dosis inicial fija de Emergency, no leída del texto/);
+    expect(screen.queryByTestId('fast-engine-proposal')).toBeNull();
+    expect(calls[0]!.facts).not.toHaveProperty('infusion_proposal');
+    generate.resolves(ok);
+    await user.click(confirm);
+    await waitFor(() => expect(screen.getByTestId('fast-engine-proposal')).toBeTruthy());
+    expect(calls[1]!.facts).toMatchObject({ infusion_proposal: { dose_mcg_min: 5 } });
   });
 
   it('asks in the language of the screen for a dose that the engine does not understand', async () => {

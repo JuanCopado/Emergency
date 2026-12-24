@@ -8,7 +8,7 @@ import { recallFastText, rememberFastText, setCaseHandoff } from '../lib/caseMem
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import copy from './fastCopy.locales.json';
-import { FAST_MAX_LENGTH, quoteDose, resolveFast } from '../lib/fastResolver';
+import { FAST_MAX_LENGTH, resolveFast } from '../lib/fastResolver';
 import { pasteLossLines } from '../lib/pasteLossLines';
 import { dictateOnce, localSpeechAvailable, type DictationOutcome } from '../lib/localSpeech';
 import { fastFlowRequest } from '../lib/fastDirect';
@@ -320,7 +320,7 @@ function EngineResult({ response, c, therapyCopy, locale, query, weight, age, bu
           <ul className="mt-1 list-disc ps-5 font-normal">{response.issues.map(issue => <li key={issue.code}><code className="text-xs">{issue.code}</code> {issueText(issue, therapyCopy)}</li>)}</ul>
         </div>
       )}
-      {dose !== null && <DoseConfirmation dose={dose} quote={quoteDose(query, dose)} c={therapyCopy} locale={locale} disabled={busy} onConfirm={onDose} />}
+      {dose !== null && <DoseConfirmation dose={dose} query={query} c={therapyCopy} locale={locale} disabled={busy} onConfirm={onDose} />}
       {proposal && (
         <section className="space-y-2" data-testid="fast-engine-proposal">
           <p className="font-semibold">{c.engineProposal}</p>

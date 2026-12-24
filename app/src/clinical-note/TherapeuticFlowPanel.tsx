@@ -4,7 +4,7 @@ import type { FlowAlert, FlowFacts, FlowInfusionPreparation, FlowReconciliation,
 import { quoteDose } from '../lib/fastResolver';
 import { pasteLossLines } from '../lib/pasteLossLines';
 import { useTherapyCopy } from './therapyCopy';
-import { alertActionContext, alertSeverityText, alertTitle, doseToConfirm, issueText, localizedAlertText, testKindText, testProvenanceText } from './therapyPresentation';
+import { alertActionContext, alertSeverityText, alertTitle, doseToConfirm, type DoseToConfirm, issueText, localizedAlertText, testKindText, testProvenanceText } from './therapyPresentation';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
 import { formatCanonicalNumber } from '../lib/format';
 import { useState } from 'react';
@@ -269,12 +269,15 @@ function InfusionPreparationRecipe({ preparation, c, locale }: { preparation: Fl
   });
 }
 
-/** A dose read from the text names its drug and waits for the physician: nothing is calculated with it before. */
-export function DoseConfirmation({ dose, quote, c, locale, disabled, onConfirm }: { dose: number; quote: string; c: Copy; locale: string; disabled: boolean; onConfirm: (dose: number) => void }) {
+/** The dose names its drug and waits for the physician beside the original text: nothing is calculated with it before. */
+export function DoseConfirmation({ dose, query, c, locale, disabled, onConfirm }: { dose: DoseToConfirm; query: string; c: Copy; locale: string; disabled: boolean; onConfirm: (dose: number) => void }) {
+  const shown = formatCanonicalNumber(dose.value, locale);
+  // The initial dose is not in the text, so the whole request is shown.
+  const quote = dose.origin === 'emergency_initial' ? query.replace(/\s+/gu, ' ').trim() : quoteDose(query, dose.value);
   return <div role="note" className="space-y-2 rounded-xl border border-warn p-3 text-sm" data-testid="flow-dose-confirm">
-    <p>{c.flowDoseNotUsed}</p>
+    <p>{dose.origin === 'emergency_initial' ? c.flowDoseInitial.replace('{dose}', shown) : c.flowDoseNotUsed}</p>
     <p dir="auto" className="[overflow-wrap:anywhere]" data-testid="flow-dose-quote">«{quote}»</p>
-    <button type="button" className="btn-primary min-h-[44px]" disabled={disabled} onClick={() => onConfirm(dose)}>{c.flowDoseConfirm.replace('{dose}', formatCanonicalNumber(dose, locale))}</button>
+    <button type="button" className="btn-primary min-h-[44px]" disabled={disabled} onClick={() => onConfirm(dose.value)}>{c.flowDoseConfirm.replace('{dose}', shown)}</button>
   </div>;
 }
 
@@ -348,7 +351,7 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
     {props.stale && <p role="status" className="rounded-xl border border-warn p-3 text-sm font-semibold text-warn">{c.flowStale}</p>}
     {result && <div className="space-y-3" data-testid="flow-result">
       <FlowBlockingIssues issues={blockedIssues} c={c}/>
-      {dose !== null && <DoseConfirmation dose={dose} quote={quoteDose(result.request.intent.query ?? '', dose)} c={c} locale={locale} disabled={props.busy || props.stale} onConfirm={value => props.onInfusion({ dose_mcg_min: value })}/>}
+      {dose !== null && <DoseConfirmation dose={dose} query={result.request.intent.query ?? ''} c={c} locale={locale} disabled={props.busy || props.stale} onConfirm={value => props.onInfusion({ dose_mcg_min: value })}/>}
       <FlowSummary flow={result.response.flow} ageUsed={sentAge?.years != null || sentAge?.months != null} weightUsed={result.request.context.weight_kg !== null} c={c} locale={locale} busy={props.busy} hasBlockingIssues={blockedIssues.length > 0} onInfusion={props.onInfusion} onNumericEdit={props.onNumericEdit} sources={(result.response.plan?.source_refs ?? []).map(source => source.module_id)}/>
       <FlowAlertList alerts={result.response.flow.alerts ?? []} c={c} stale={props.stale}/>
       <FlowTests tests={result.response.flow.tests ?? []} c={c}/>

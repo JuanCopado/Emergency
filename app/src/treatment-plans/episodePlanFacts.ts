@@ -11,7 +11,7 @@ import type {ClinicalNotePayload} from '../clinical-note/types';
 import {reviewNoteMedication} from '../clinical-note/medicationReview';
 import {isStrictGeneralAllergyNegation} from '../clinical-note/allergyStatus';
 import {resolveFast} from '../lib/fastResolver';
-import {reconcile, textAfter, textBefore, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
+import {originalPhrases, reconcile, textAfter, textBefore, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
 
 type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'onsetMinutes'|'nihss'|'careSetting'|'allergy'|'recentAnticoagulant'|'egfr';
 type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null;
@@ -31,8 +31,8 @@ export type EpisodePlanFacts = {
   reconciliation:Partial<Record<ReconField,ReconFieldState>>;
   /** Fields whose value is withheld until a clinician confirms it (receipt bound to the exact fingerprint). */
   needsReview:ReconField[];
-  /** What is written around the weight that awaits confirmation: a fragment alone («69 kg») may hide «peso previo» or «madre». */
-  contexts?:Partial<Record<"weight"|"age",string>>;
+  /** The original phrases of a weight or an age that awaits confirmation. */
+  contexts?:Partial<Record<'weight'|'age',string[]>>;
   /** Baseline weight, SpO₂ and manual blood pressure are displayed as excluded from calculations. */
   baselines:BaselineTrace[];
   /** Acta A/B/C: visible notices (current SpO₂ against baseline; wording that does not say which value is current). */
@@ -477,15 +477,12 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     }
     // Owner decisions (22 and 23/12/2026): the weight and the age written in the text are shown with their literal and
     // never fill a value by themselves. They stay outside the conflicts: a plan that does not need them is not held.
+    if((state.field==='weight'||state.field==='age')&&(state.unconfirmed||state.needsReview))
+      contexts[state.field]=originalPhrases(written,current,state.observations.filter(entry=>current.some(item=>item.key===entry.sourceId)));
     if(state.unconfirmed){
       reconciliation[state.field]=state;
       const confirmable=state.field==='age'?'age':'weight';
       delete values[confirmable];
-      const observation=state.observations[0]!,item=current.find(entry=>entry.key===observation.sourceId);
-      const whole=item?.edited||item?.manual?undefined:written.find(doc=>doc.id===observation.docId)?.text;
-      const text=(whole??item?.text??observation.literal).normalize('NFC'),at=Math.max(0,observation.offset-(whole===undefined?item?.start??0:0));
-      const from=Math.max(0,at-120),to=at+80;
-      contexts[confirmable]=(from>0?'…':'')+text.slice(from,to).replace(/\s+/gu,' ').trim()+(to<text.length?'…':'');
       continue;
     }
     if(state.status==='absent'||state.status==='single')continue;

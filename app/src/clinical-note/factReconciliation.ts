@@ -87,6 +87,20 @@ export function replacedValues(entry: ReconFieldState): string[] {
 
 /** «Peso 72⏎5 kg»: the figure after «peso» has no unit of its own, so the line break does not end it. */
 const UNFINISHED_WEIGHT = /\b(?:peso|pesa|weight|weighs)\s*[:=]?\s*\d[\d.,]*\s*[\r\n]\s*$/i;
+/** What is written around a position: a fragment alone («69 kg») may hide «peso previo» or «madre». */
+export function phraseAround(text: string, at: number): string {
+  const from = Math.max(0, at - 120), to = at + 80;
+  return (from > 0 ? '…' : '') + text.slice(from, to).replace(/\s+/gu, ' ').trim() + (to < text.length ? '…' : '');
+}
+/** The original phrases of the readings offered: from the document, or from the text the clinician wrote by hand in its place. */
+export function originalPhrases(docs: readonly { id: string; text: string }[], items: readonly { key: string; text: string; start: number; edited: boolean; manual: boolean }[], observations: readonly ReconObservation[]): string[] {
+  return [...new Set(observations.map(observation => {
+    const item = items.find(entry => entry.key === observation.sourceId);
+    if (!item) return observation.literal;
+    const whole = item.edited || item.manual ? undefined : docs.find(doc => doc.id === observation.docId)?.text;
+    return phraseAround((whole ?? item.text).normalize('NFC'), Math.max(0, observation.offset - (whole === undefined ? item.start : 0)));
+  }))];
+}
 /** Keep the preceding written context: a line break alone never completes a figure. */
 export function textBefore(docs: readonly { id: string; text: string }[], item: { docId: string; start: number; edited: boolean; manual: boolean }): string {
   if (item.edited || item.manual) return '';
