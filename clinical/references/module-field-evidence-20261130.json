@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 102,
-  "dose_statements": 1976,
+  "dose_statements": 1986,
   "cited": 623,
-  "pending_fields": 1353,
+  "pending_fields": 1363,
   "by_support": {
    "all_cited_in_bullet": 6,
    "module_primary_source_only": 96,
@@ -882,12 +882,13 @@
    "module_id": "pediatric-major-trauma",
    "registry_primary_source": "RCH/PIC Major paediatric trauma primary/secondary/tertiary survey + cervical spine assessment, current 2026",
    "registry_status": "green",
-   "bullets": 30,
-   "dose_statements": 7,
+   "bullets": 31,
+   "dose_statements": 8,
    "cited": 5,
    "pending_evidence_fields": [
     "If circulation is inadequate and haemorrhage is not yet established, RCH uses **0.9% sodium chloride 10 mL/kg** while reassessing. With ongoing visible bleeding or suspected occult haemorrhage, give packed red cells **10",
-    "**Tertiary survey:** severe trauma should have a documented tertiary survey within **24 h** to reduce missed injuries. RCH defines severe trauma for this purpose as trauma-team activation, PICU admission, or definitive t"
+    "**Tertiary survey:** severe trauma should have a documented tertiary survey within **24 h** to reduce missed injuries. RCH defines severe trauma for this purpose as trauma-team activation, PICU admission, or definitive t",
+    "**3I-MT16 | RCUK 2025 guideline | UK; tranexamic acid | children requiring transfusion after trauma or with life-threatening haemorrhage | ungraded | printed p. not paginated / PDF p. 41; 3G_G05_RCUK_PLS_2025.pdf:** Give"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -985,8 +986,8 @@
    "module_id": "pediatric-emergency-medications",
    "registry_primary_source": "ERC/RCUK Paediatric Life Support 2025 + AHA/AAP PALS 2025 + SSC Pediatric Sepsis 2026 + NICE NG29/CG84 + HSE pediatric status 2025 + SCCM PANDEM 2022 + official product information",
    "registry_status": "green",
-   "bullets": 46,
-   "dose_statements": 33,
+   "bullets": 47,
+   "dose_statements": 34,
    "cited": 17,
    "pending_evidence_fields": [
     "**Propofol ICU-sedation evidence conflict:** PANDEM 2022 allows short-term continuous propofol (<4 mg/kg/h for <48 h) as a selected PICU strategy, while some European SmPCs prohibit ICU sedation in patients <=16 years. P",
@@ -1004,7 +1005,8 @@
     "**3J-EM16 | RCUK V6, February 2026 | UK; unstable arrhythmia from hyperkalaemia, calcium | children | ungraded | printed p. not paginated / PDF p. 3; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** 10% calcium gluconate 0.5 mL/kg IV ",
     "**3J-EM18 | RCUK V6, February 2026 | UK; drug chart strengths and cross-references | infants and children; chart by age and weight | ungraded | printed p. not paginated / PDF p. 3; PDF p. 6 and 10; 3G_G03_RCUK_ALGORITMOS",
     "**3J-EM20 | RCUK V6, February 2026 | UK; diabetic ketoacidosis, insulin and bicarbonate | children and young people under 18 years | ungraded | printed p. not paginated / PDF p. 13; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** Sta",
-    "**3J-EM23 | RCUK V6, February 2026 | UK; status epilepticus, glucose and sodium | children | ungraded | printed p. not paginated / PDF p. 12; drug chart PDF p. 3; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** Check blood glucose an"
+    "**3J-EM23 | RCUK V6, February 2026 | UK; status epilepticus, glucose and sodium | children | ungraded | printed p. not paginated / PDF p. 12; drug chart PDF p. 3; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** Check blood glucose an",
+    "**3J-EM24 | RCUK 2025 guideline | UK; severe acute asthma, steroids and IV bronchodilators | children with critical asthma syndrome | ungraded | printed p. not paginated / PDF p. 31; 3G_G05_RCUK_PLS_2025.pdf:** Within th"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1152,8 +1154,8 @@
    "module_id": "pediatric-arrhythmias",
    "registry_primary_source": "RCUK pediatric emergency algorithms/resources; ERC pediatric life support detailed guideline; RCUK pediatric life support basic/advanced",
    "registry_status": "green",
-   "bullets": 28,
-   "dose_statements": 24,
+   "bullets": 32,
+   "dose_statements": 28,
    "cited": 12,
    "pending_evidence_fields": [
     "**Bradycardia with poor perfusion:** optimize oxygenation/ventilation first. If the child remains bradycardic with poor perfusion and HR **<60/min despite adequate respiratory support**, start chest compressions. Once CP",
@@ -1167,7 +1169,11 @@
     "**3G-AR14 | RCUK V6 February 2026 | UK; amiodarone before third shock | infants, children and adolescents with SVT or broad-complex tachycardia | ungraded | printed p. 3, 10 / PDF p. 3, 10; 3G_G03_RCUK_ALGORITMOS_2026.pd",
     "**3G-AR16 | RCUK V6 February 2026 | UK; broad-complex tachycardia | infants, children and adolescents | ungraded | printed p. 3, 10 / PDF p. 3, 10; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** It may be VT or SVT; if unsure, treat",
     "**3G-AR18 | RCUK V6 February 2026 | UK; torsades de pointes | infants, children and adolescents | ungraded | printed p. 10 / PDF p. 10; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** Magnesium 25–50 mg/kg (max 2 g) over 10–15 min (r",
-    "**3G-AR20 | RCUK V6 February 2026 | UK; hyperkalaemic unstable arrhythmia | infants, children and adolescents | ungraded | printed p. 3 / PDF p. 3; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** Calcium gluconate 10% 0.5 ml/kg IV ov"
+    "**3G-AR20 | RCUK V6 February 2026 | UK; hyperkalaemic unstable arrhythmia | infants, children and adolescents | ungraded | printed p. 3 / PDF p. 3; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** Calcium gluconate 10% 0.5 ml/kg IV ov",
+    "**3G-AR21 | RCUK 2025 guideline | UK; bradycardia with circulatory failure | infants and children | ungraded | printed p. not paginated / PDF p. 29-30; 3G_G05_RCUK_PLS_2025.pdf:** Seek cardiology advice early; improve ox",
+    "**3G-AR22 | RCUK 2025 guideline | UK; adenosine for SVT | infants and children with narrow-complex SVT, not decompensated | ungraded | printed p. not paginated / PDF p. 30; 3G_G05_RCUK_PLS_2025.pdf:** Vagal manoeuvres, t",
+    "**3G-AR23 | RCUK 2025 guideline | UK; torsades de pointes | infants and children with wide-QRS tachycardia, not decompensated | ungraded | printed p. not paginated / PDF p. 30; 3G_G05_RCUK_PLS_2025.pdf:** In torsades de ",
+    "**3G-AR24 | RCUK 2025 guideline | UK; calcium in severe hyperkalaemia | children with potassium >6.5 mmol/L (>7.0 mmol/L in neonates younger than 96 h) and ECG conduction abnormalities, not in arrest | ungraded | printed"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1175,8 +1181,8 @@
    "module_id": "pediatric-cardiac-arrest",
    "registry_primary_source": "ERC pediatric life support detailed guideline; RCUK pediatric life support basic/advanced; RCUK pediatric emergency algorithms/resources",
    "registry_status": "green",
-   "bullets": 42,
-   "dose_statements": 36,
+   "bullets": 46,
+   "dose_statements": 40,
    "cited": 30,
    "pending_evidence_fields": [
     "**Non-shockable arrest:** obtain IV/IO access and give adrenaline **10 micrograms/kg IV/IO (max 1 mg) as soon as possible**, then repeat **every 4 min** (every other 2-min cycle) unless guided by invasive haemodynamics.",
@@ -1184,7 +1190,11 @@
     "**3G-CA08 | RCUK V6 February 2026 | UK; defibrillation energy | infants, children and adolescents in VF or pulseless VT | ungraded | printed p. 3, 6 / PDF p. 3, 6; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** First shock 4 J/kg (p",
     "**3G-CA12 | RCUK V6 February 2026 | UK; adrenaline and amiodarone | infants, children and adolescents in cardiac arrest | ungraded | printed p. 3, 6 / PDF p. 3, 6; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** Adrenaline 10 µg/kg I",
     "**3G-CA16 | RCUK V6 February 2026 | UK; basic and advanced airway | infants, children and adolescents in cardiac arrest | ungraded | printed p. 4, 5, 6 / PDF p. 4, 5, 6; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** 5 rescue breath",
-    "**3G-CA26 | RCUK V6 February 2026 | UK; after ROSC | infants, children and adolescents after ROSC | ungraded | printed p. 6 / PDF p. 6; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** ABCDE reassessment; SpO2 94–98% and normal PaCO2;"
+    "**3G-CA26 | RCUK V6 February 2026 | UK; after ROSC | infants, children and adolescents after ROSC | ungraded | printed p. 6 / PDF p. 6; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** ABCDE reassessment; SpO2 94–98% and normal PaCO2;",
+    "**3G-CA32 | RCUK 2025 guideline | UK; arrest drugs | infants, children and adolescents in cardiac arrest (not birth resuscitation) | ungraded | printed p. not paginated / PDF p. 22-23; 3G_G05_RCUK_PLS_2025.pdf:** Adrenal",
+    "**3G-CA33 | RCUK 2025 guideline | UK; defibrillation energy | infants and children in VF or pulseless VT | ungraded | printed p. not paginated / PDF p. 23-24; 3G_G05_RCUK_PLS_2025.pdf:** Shocks of 4 J/kg, not above the d",
+    "**3G-CA34 | RCUK 2025 guideline | UK; temperature after ROSC | infants and children after ROSC | ungraded | printed p. not paginated / PDF p. 16, 44-45; 3G_G05_RCUK_PLS_2025.pdf:** Always treat hyperthermia or fever with",
+    "**3G-CA35 | RCUK 2025 guideline | UK; stacked shocks, monitored witnessed shockable rhythm | ECG-monitored child attached to a defibrillator, witnessed shockable rhythm | ungraded | printed p. not paginated / PDF p. 23, "
    ],
    "field_support": "module_primary_source_only"
   },
