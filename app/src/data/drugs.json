@@ -353,7 +353,7 @@
         "max": null,
         "titration": null,
         "alternativeDosing": [],
-        "loading": { "doseMin": 50, "doseMax": 50, "unit": "mcg/kg", "durationMin": 10, "optional": true, "text": "Label: optional loading 50 micrograms/kg over 10 minutes; in shock or hypotension the loading dose is commonly omitted (practice, not label)." },
+        "loading": { "doseMin": 50, "doseMax": 50, "unit": "mcg/kg", "durationMin": 10, "optional": true, "text": "Label: optional loading 50 micrograms/kg over 10 minutes; in shock or hypotension the loading dose is commonly omitted (practice, not label).", "concentration": { "value": 1, "unit": "mg/mL" }, "volumeNote": "Volume of the 1 mg/mL vial (label table; 70 kg: 3.5 mL), given undiluted, or diluted to a total volume of 10 or 20 mL and the whole diluted volume given. Do not draw 17.5 mL from the 1 mg/mL vial: that is 17.5 mg, five times the dose. The label states that the ready-made bag (milrinone in 5% dextrose, 200 micrograms/mL) should not be used for the loading dose." },
         "weaning": null,
         "organAdjustment": "Renal adjustment (label, CrCl mL/min/1.73 m2): 50 -> 0.43, 40 -> 0.38, 30 -> 0.33, 20 -> 0.28, 10 -> 0.23, 5 -> 0.2 micrograms/kg/min."
       },
@@ -378,7 +378,7 @@
         { "weightKg": 70, "dose": 0.375, "doseUnit": "mcg/kg/min", "preparationId": "mil-20mg-100ml", "expectedMlH": 7.9, "text": "0.375 x 70 x 60 = 1,575 micrograms/h; 1,575 / 200 = 7.9 mL/h" }
       ],
       "bolusExamples": [
-        { "weightKg": 70, "dosePerKg": 50, "unit": "mcg/kg", "preparationId": "mil-20mg-100ml", "expectedAmount": 3500, "expectedAmountUnit": "mcg", "expectedVolumeMl": 17.5, "durationMin": 10, "text": "loading 50 x 70 = 3,500 micrograms = 17.5 mL over 10 minutes if used" }
+        { "weightKg": 70, "dosePerKg": 50, "unit": "mcg/kg", "preparationId": null, "expectedAmount": 3500, "expectedAmountUnit": "mcg", "expectedVolumeMl": 3.5, "durationMin": 10, "text": "loading 50 x 70 = 3,500 micrograms over 10 minutes if used: 3.5 mL of the 1 mg/mL vial (label table)" }
       ],
       "reviewStatus": "draft-pending-clinical-review"
     },

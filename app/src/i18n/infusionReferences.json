@@ -663,9 +663,13 @@
     "0,375 × 70 × 60 = 1 575 µg/h; 1 575 / 200 = 7,9 mL/h",
     "0,375 × 70 × 60 = 1 575 µg/h; 1 575 / 200 = 7,9 mL/h"
   ],
-  "loading 50 x 70 = 3,500 micrograms = 17.5 mL over 10 minutes if used": [
-    "carga 50 × 70 = 3 500 µg = 17,5 mL en 10 min si se utiliza",
-    "carga 50 × 70 = 3 500 µg = 17,5 mL em 10 min se utilizada"
+  "loading 50 x 70 = 3,500 micrograms over 10 minutes if used: 3.5 mL of the 1 mg/mL vial (label table)": [
+    "carga 50 × 70 = 3 500 µg en 10 min si se utiliza: 3,5 mL del vial de 1 mg/mL (tabla de la ficha técnica)",
+    "carga 50 × 70 = 3 500 µg em 10 min se utilizada: 3,5 mL do frasco de 1 mg/mL (tabela do RCM)"
+  ],
+  "Volume of the 1 mg/mL vial (label table; 70 kg: 3.5 mL), given undiluted, or diluted to a total volume of 10 or 20 mL and the whole diluted volume given. Do not draw 17.5 mL from the 1 mg/mL vial: that is 17.5 mg, five times the dose. The label states that the ready-made bag (milrinone in 5% dextrose, 200 micrograms/mL) should not be used for the loading dose.": [
+    "Volumen del vial de 1 mg/mL (tabla de la ficha técnica; 70 kg: 3,5 mL), sin diluir, o diluido hasta un volumen total de 10 o 20 mL y administrando todo el volumen diluido. No extraer 17,5 mL del vial de 1 mg/mL: son 17,5 mg, cinco veces la dosis. La ficha técnica indica que la bolsa lista para usar (milrinona en glucosa al 5 %, 200 µg/mL) no debe utilizarse para la dosis de carga.",
+    "Volume do frasco de 1 mg/mL (tabela do RCM; 70 kg: 3,5 mL), sem diluir, ou diluído até um volume total de 10 ou 20 mL e administrando todo o volume diluído. Não retirar 17,5 mL do frasco de 1 mg/mL: são 17,5 mg, cinco vezes a dose. O RCM indica que o saco pronto a usar (milrinona em glucose a 5 %, 200 µg/mL) não deve ser utilizado para a dose de carga."
   ],
   "0.1 x 70 x 60 = 420 micrograms/h; 420 / 25 = 16.8 mL/h": [
     "0,1 × 70 × 60 = 420 µg/h; 420 / 25 = 16,8 mL/h",
