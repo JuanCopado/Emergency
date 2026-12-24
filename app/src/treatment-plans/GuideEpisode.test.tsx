@@ -12,7 +12,8 @@ import {DOSE_FIGURE} from './shockDoseFigure';
 import {guideAlternatives,guideBranches,otherAlternatives,pendingScope,reviewReasons} from './guideCase';
 import {guideChoices} from './guideInterventions';
 import titles from '../clinical-guides/titles.json';
-import i18n,{LANGUAGES} from '../i18n';
+import i18n,{LANGUAGES,textDirection} from '../i18n';
+import extensionCopy from '../../../clinical/qa/evidence-extension-notice.json';
 import rawNote from '../test/fixtures/candidate-export-note.json';
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import type {Draft} from '../clinical-note/draft';
@@ -21,6 +22,15 @@ import {episodePlanDocumentsCurrent} from './episodePlanDocuments';
 
 import {EpisodePlanExportNotice,EpisodePlanInNote} from './EpisodePlanConnection';
 import paths from '../clinical-guides/decisionPaths.json';
+import guidePaths from './guideReferencePaths';
+import {guideDeadline,guideExtensionNotice} from './guideValidity';
+// The result must not depend on the day the tests run: no recorded extension and a fixed clock, one hour before the
+// first guide window ends. Expiry and extensions have their own tests, with their own dates.
+const evidence=vi.hoisted(()=>({extensions:{} as Record<string,unknown>}));
+vi.mock('../../../clinical/references/evidence-review-extensions.json',()=>({default:evidence}));
+const everyGuideCurrent=Math.min(...guideKeys.map(key=>Date.parse(guidePaths[key].checked+'T00:00:00Z')+guidePaths[key].days*86400000))-3600000;
+beforeEach(()=>{evidence.extensions={};vi.useFakeTimers({now:everyGuideCurrent,toFake:['Date']});});
+afterEach(()=>{vi.useRealTimers();});
 // These jsdom integration tests exceed the default per-test timeout; the limit applies only to this file.
 vi.setConfig({ testTimeout: 20000 });
 let current:Draft;
@@ -183,6 +193,17 @@ async function prepareCase(id:GuideKey,branch:string,conflict=false,option?:stri
   for(const el of ui.queryAllByText('Revisar actuación'))fireEvent.click(el);
   return ui.getByText('Vincular actuaciones revisadas');
 }
+function reviewedNote(code:string){
+  const note=structuredClone(rawNote) as ClinicalNotePayload;
+  note.encounter.encounter_id=current.encounter;
+  note.language=documentLanguage(code);
+  note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
+  note.evidence_refs=current.adultPlanReview!.evidenceRefs;
+  Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
+    source_metadata_checked:true,burned_in_identifiers_checked:true});
+  Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+  return note;
+}
 it('T1 · el bloque de historia distingue propuesta parcial y realización',async()=>{
   fireEvent.click(await prepareCase('tension-pneumothorax','catheter'));
   const status=screen.getByTestId('episode-plan-documents-status');
@@ -219,14 +240,7 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
     }
   };
   checkLanguage();
-  const note=structuredClone(rawNote) as ClinicalNotePayload;
-  note.encounter.encounter_id=current.encounter;
-  note.language=documentLanguage(code);
-  note.discharge={report:current.discharge.report,instructions:'',treatment:'',follow_up:'',warning_signs:''};
-  note.evidence_refs=current.adultPlanReview!.evidenceRefs;
-  Object.assign(note.privacy,{direct_identifiers_removed:true,free_text_screened:true,
-    source_metadata_checked:true,burned_in_identifiers_checked:true});
-  Object.assign(note.clinician_validation,{reviewed:true,reviewer_role:'treating_clinician'});
+  const note=reviewedNote(code);
   const output=candidateExportProjection(note,current,{});
   if(code!=='es'){
     const {initial_actions,monitoring,reassessment,disposition}=output.sections;
@@ -255,7 +269,7 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
   expect(episodePlanDocumentsCurrent(current)).toBe(false);
   expect(within(notice).getByRole('alert')).toBeVisible();
   checkLanguage();
-  expect(()=>candidateExportProjection(structuredClone(rawNote) as ClinicalNotePayload,current,{})).toThrow(/revisión/);
+  expect(()=>candidateExportProjection(structuredClone(rawNote) as ClinicalNotePayload,current,{})).toThrow('El plan conjunto necesita nueva revisión');
 });
 it('K1 · historia de 2,4 frente a 6,8 en una rama grave',async()=>{
   const close=await prepareCase('potassium-emergencies','hyper-severe',true);
@@ -272,8 +286,81 @@ it('V1 · cruzar la ventana sin editar invalida solo la nueva exportación',asyn
   const original=current.workspaceFinal;
   now.mockReturnValue(limit);
   expect(episodePlanDocumentsCurrent(current)).toBe(false);
-  expect(()=>candidateExportProjection(rawNote as ClinicalNotePayload,current,{})).toThrow(/revisión/);
+  expect(()=>candidateExportProjection(rawNote as ClinicalNotePayload,current,{})).toThrow('El plan conjunto necesita nueva revisión');
   expect(current.workspaceFinal).toBe(original);
+});
+describe('REN-03 · prórroga del propietario',()=>{
+  const id='tension-pneumothorax' as const,DAY=86400000;
+  const due=guideDeadline(id,0),end=due+20*DAY;
+  const iso=(time:number)=>new Date(time).toISOString().slice(0,10);
+  const extension={granted_by:'owner',granted_on:iso(due-8*DAY),until:iso(end-DAY),owner_response_literal:'x',
+    evidence_reviewed:false,record:'r',limitations:'l'};
+  const notice=(lang:string)=>guideExtensionNotice(id,lang)!.text;
+  const at=(time:number)=>act(()=>{vi.setSystemTime(time);document.dispatchEvent(new Event('visibilitychange'));});
+
+  it('sin prórroga, la guía vencida no permite vincular la propuesta',async()=>{
+    vi.setSystemTime(due);
+    expect(await prepareCase(id,'catheter')).toBeDisabled();
+    expect(current.adultPlanReview).toBeFalsy();
+  });
+  it('con prórroga permite vincular, avisa en pantalla y en los documentos, y vence al terminar',async()=>{
+    evidence.extensions={[id]:extension};
+    vi.setSystemTime(due);
+    const close=await prepareCase(id,'catheter');
+    expect(close).toBeEnabled();
+    fireEvent.click(close);
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    for(const text of [current.workspaceFinal,current.discharge.report])expect(text).toContain(notice('es'));
+    const panel=screen.getByTestId('episode-plan-documents-status');
+    expect(within(panel).getByRole('note')).toHaveTextContent(notice('es'));
+    at(end-1);
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    at(end);
+    expect(episodePlanDocumentsCurrent(current)).toBe(false);
+    expect(within(panel).queryByRole('note')).toBeNull();
+    expect(()=>candidateExportProjection(rawNote as ClinicalNotePayload,current,{})).toThrow('El plan conjunto necesita nueva revisión');
+  });
+  // Every active language: note panel, guide, language change during the episode, exported text and block at the end.
+  it.each(LANGUAGES)('$code · cambio de idioma con prórroga: aviso, exportación y bloqueo al terminar',async({code})=>{
+    evidence.extensions={[id]:extension};
+    vi.setSystemTime(due);
+    fireEvent.click(await prepareCase(id,'catheter'));
+    const original=current.workspaceFinal,report=current.discharge.report;
+    await act(async()=>{await i18n.changeLanguage(code);});
+    expect(i18n.resolvedLanguage).toBe(code);
+    const panel=screen.getByTestId('episode-plan-documents-status').querySelector('[data-evidence-extension]');
+    const heading=document.querySelector('[data-testid="guide-episode"] > [data-evidence-extension]');
+    for(const el of [panel,heading]){
+      expect(el).toBeVisible();
+      expect(el).toHaveAttribute('lang',code);
+      expect(el).toHaveAttribute('dir',textDirection(code));
+      expect(el).toHaveTextContent(extensionCopy.notices[code as keyof typeof extensionCopy.notices].text
+        .replace('{checked}',guidePaths[id].checked).replace('{until}',extension.until));
+    }
+    // The language does not rewrite the reviewed documents, reopen the review or lift the block.
+    expect([current.workspaceFinal,current.discharge.report]).toEqual([original,report]);
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    const note=reviewedNote(code),output=candidateExportProjection(note,current,{});
+    for(const field of [output.sections.medications,output.note.discharge!.report])expect(field).toContain(notice('es'));
+    at(end);
+    expect(document.querySelector('[data-evidence-extension]')).toBeNull();
+    expect([current.workspaceFinal,current.discharge.report]).toEqual([original,report]);
+    expect(()=>candidateExportProjection(note,current,{})).toThrow('El plan conjunto necesita nueva revisión');
+  });
+  it('una propuesta cerrada antes de la prórroga exige una nueva revisión con el aviso',async()=>{
+    evidence.extensions={[id]:extension};
+    vi.setSystemTime(due-1000);
+    fireEvent.click(await prepareCase(id,'catheter'));
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    expect(current.workspaceFinal).not.toContain('prorrogó');
+    at(due);
+    expect(episodePlanDocumentsCurrent(current)).toBe(false);
+    const ui=within(screen.getByTestId('guide-case-form'));
+    for(const el of ui.queryAllByText('Revisar actuación'))fireEvent.click(el);
+    fireEvent.click(ui.getByText('Vincular actuaciones revisadas'));
+    expect(episodePlanDocumentsCurrent(current)).toBe(true);
+    expect(current.workspaceFinal.split(notice('es'))).toHaveLength(2);
+  });
 });
 describe('IMP-12 · circuito sintético',()=>{
   it.each(guideKeys)('accede a %s desde guía, exige revisión y retira al editar el episodio',async id=>{
