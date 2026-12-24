@@ -11,6 +11,7 @@ import paths from '../clinical-guides/decisionPaths.json';
 // IMP-12 2B · HSA y hemorragia mayor traumática: guía siempre visible, bloques regulatorios plegados.
 const clear={blocking:false,conflicts:[],needsReview:[]};
 const KEYS=['headache-sah','trauma-major-hemorrhage'] as const;
+const BRANCH_COUNT={'headache-sah':8,'trauma-major-hemorrhage':6} as const;
 const optionsCount=(key:typeof KEYS[number])=>guideBranches(key).reduce((n,b)=>n+guideChoices(b.id).length,0);
 // Detector de velocidad IV de nimodipino (mismo patrón que traumaSahPlans.test.ts).
 const RATE_FIGURE_SOURCE=String.raw`\d+(?:[.,]\d+)?\s*(?:ml|mg|µg|μg|mcg|ug|microgramos?)\s*(?:\/\s*kg\s*|por\s+kg\s*)?(?:\/\s*|por\s+)(?:h|horas?|min|minutos?)\b`;
@@ -20,12 +21,18 @@ const NIMODIPINE_RATE=new RegExp(
 afterEach(()=>{cleanup();vi.restoreAllMocks();document.body.classList.remove('print-plan-document');});
 
 describe('IMP-12 2B · HSA · consulta de referencia sin formulario',()=>{
-  it('HSA · guía visible, seis alternativas, sin controles y sin mezclar migraña',async()=>{
+  it('HSA · guía visible, ocho alternativas, sin controles y sin mezclar migraña',async()=>{
     await i18n.changeLanguage('es');
     render(<MemoryRouter><GuidePlans episode={clear} requested="headache-sah"/></MemoryRouter>);
     const ref=screen.getByTestId('reference-plan-document');
     expect(ref.querySelectorAll('[data-alternative]')).toHaveLength(guideAlternatives('headache-sah').length);
-    expect(ref.querySelectorAll('[data-alternative]')).toHaveLength(6);
+    expect(ref.querySelectorAll('[data-alternative]')).toHaveLength(8);
+    for(const id of ['sah-acute-hydrocephalus','sah-space-occupying-hematoma']){
+      const urgent=ref.querySelector(`[data-alternative="${id}"]`)!;
+      expect(urgent).toBeVisible();
+      expect(urgent).toHaveTextContent('Avisar con urgencia a neurocirugía');
+      expect(urgent).toHaveTextContent('No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva o hematoma con efecto masa');
+    }
     expect(ref.querySelector('input,select,textarea')).toBeNull();
     expect(screen.getByRole('button',{name:'Imprimir / guardar PDF (A4)'})).toBeVisible();
     const branch=ref.querySelector('[data-alternative="sah-confirmed-nimodipine"]')!;
@@ -160,7 +167,7 @@ describe('IMP-12 2B · impresión A4 de la referencia',()=>{
     await waitFor(()=>expect(print).toHaveBeenCalledOnce());
     const root=document.querySelector('[data-print-document]')!;
     expect(root).toHaveTextContent(paths[id].es[1]!);
-    expect(root.querySelectorAll('[data-alternative]')).toHaveLength(6);
+    expect(root.querySelectorAll('[data-alternative]')).toHaveLength(BRANCH_COUNT[id]);
     expect(root).toHaveTextContent('TRADUCCIÓN CLÍNICA PENDIENTE');
     expect(root.querySelector('[data-guide-check]')).toBeNull();
     expect(root).not.toHaveTextContent(/plan clínico completo/i);
