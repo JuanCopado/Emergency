@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 102,
-  "dose_statements": 1828,
+  "dose_statements": 1850,
   "cited": 530,
-  "pending_fields": 1298,
+  "pending_fields": 1320,
   "by_support": {
    "all_cited_in_bullet": 6,
    "module_primary_source_only": 96,
@@ -1493,7 +1493,7 @@
    "module_id": "observation-discharge",
    "registry_primary_source": "ACEP emergency department observation services policy; JACEP Open observation units interim practice update and policy review; Joint Commission closed-loop communication of test results",
    "registry_status": "green",
-   "bullets": 6,
+   "bullets": 7,
    "dose_statements": 0,
    "cited": 0,
    "pending_evidence_fields": [],
@@ -2211,13 +2211,16 @@
    "module_id": "medication-selection-safety",
    "registry_primary_source": "WHO Medication Without Harm2024; ISMP acute-care2024; FDA TXA route alert2025; ISMP Canada incident report2026",
    "registry_status": "green",
-   "bullets": 18,
-   "dose_statements": 3,
+   "bullets": 30,
+   "dose_statements": 6,
    "cited": 0,
    "pending_evidence_fields": [
     "**Unit/concentration safety:** explicitly distinguish mg, micrograms, units and mmol; never silently convert between them. Use a leading zero for doses below 1 (for example 0.5 mg), never a trailing zero, and avoid ambig",
-    "For every continuous infusion, state the total drug amount, compatible diluent, final volume and final concentration. Prefer a 100 mL or 200 mL final volume when clinically appropriate and compatible with the locally ava",
-    "In traumatic intracranial mass effect, treat hypertension as potentially compensatory until perfusion and raised-ICP physiology are assessed. Do not reflexively target SBP 140 mm Hg. Hypertonic saline for an ICP crisis i"
+    "For every continuous infusion, state the total drug amount, compatible diluent, final volume and final concentration. Project convention, not a guideline recommendation: prefer a 100 mL or 200 mL final volume when clinic",
+    "**Alert — traumatic intracranial mass effect:** treat hypertension as potentially compensatory until perfusion and raised-ICP physiology are assessed; do not reflexively target SBP 140 mm Hg. Hypertonic saline for an ICP",
+    "**3C-TX06 | US label CYKLOKAPRON injection, NDA 019281, revised 8/2025 | US; labelled indication and dose for that indication only | patients with hemophilia undergoing tooth extraction | ungraded; product label | printe",
+    "**3C-TX07 | US label CYKLOKAPRON injection, NDA 019281, revised 8/2025 | US; renal impairment, labelled indication only | moderate to severe renal impairment, dosing around tooth extraction | ungraded; product label | pr",
+    "**3C-TX08 | US label CYKLOKAPRON injection, NDA 019281, revised 8/2025 | US; preparation and IV rate | tranexamic acid injection 100 mg/mL | ungraded; product label | printed p. 2, 3 / PDF p. 2, 3; 3C_C07_FDA_TXA_FICHA_2"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -2331,8 +2334,8 @@
    "module_id": "delirium",
    "registry_primary_source": "NICE CG103; 4AT developer user guide; ICU Delirium and Cognitive Impairment Study Group monitoring resources; MHRA haloperidol delirium safety reminder; SCCM PADIS focused update; CIMA haloperidol product contraindications",
    "registry_status": "green",
-   "bullets": 46,
-   "dose_statements": 20,
+   "bullets": 52,
+   "dose_statements": 22,
    "cited": 0,
    "pending_evidence_fields": [
     "**Medication is conditional:** NICE CG103 (UK): if a person with delirium is distressed or considered a risk to themselves or others, and verbal and non-verbal de-escalation is ineffective or inappropriate, consider shor",
@@ -2354,7 +2357,9 @@
     "**3D-DE16 | GED Guidelines 2.0 delirium (Acad Emerg Med; SAEM), 2026 | US and comparable-resource countries; head CT, limited resources | patient with delirium without an obvious cause at a facility without CT | ungraded",
     "**3E-DL06 | APA delirium guideline, 2025, pre-copyediting version | US; contributing factors and tests | patients with delirium or at risk | 1C (review of factors); test list ungraded | printed p. 14, 30-32 / PDF p. 14, ",
     "**3E-DL07 | NICE CG103 (2010, last updated January 2023) | UK; multicomponent non-drug care | people at risk (prevention package); diagnosed delirium (communication and environment) | ungraded | printed p. 7-10, 14 / PDF",
-    "**3E-DL12 | APA delirium guideline, 2025, pre-copyediting version | US; antipsychotic purpose, ordering and repeat doses | patients with delirium | 1C (not to prevent or hasten resolution); implementation text ungraded |"
+    "**3E-DL12 | APA delirium guideline, 2025, pre-copyediting version | US; antipsychotic purpose, ordering and repeat doses | patients with delirium | 1C (not to prevent or hasten resolution); implementation text ungraded |",
+    "**3E-DF01 | EMA harmonised Haldol product information, Article 30 Annex III, 2017 | EU; oral haloperidol in delirium | adults aged 18 and over | ungraded; product label | printed p. 20, 22, 24 / PDF p. 3, 5, 7; 3F_P01_EM",
+    "**3E-DF02 | EMA harmonised Haldol product information, Article 30 Annex III, 2017 | EU; IM haloperidol (5 mg/ml) in delirium | adults | ungraded; product label | printed p. 40-42 / PDF p. 23-25; 3F_P01_EMA_HALOPERIDOL_AR"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -2384,11 +2389,11 @@
    "module_id": "psychiatric-emergencies",
    "registry_primary_source": "ACEP severe agitation clinical policy; ACEP adult psychiatric patient clinical policy; NICE NG10 violence and aggression; NICE NG225 self-harm; EMA olanzapine product information; Portugal Lei35/2023 mental health law",
    "registry_status": "green",
-   "bullets": 50,
-   "dose_statements": 15,
+   "bullets": 74,
+   "dose_statements": 32,
    "cited": 3,
    "pending_evidence_fields": [
-    "Product-specific warning: simultaneous IM olanzapine and parenteral benzodiazepine is not recommended. If a parenteral benzodiazepine is needed after IM olanzapine, wait at least 1 hour; if the benzodiazepine came first,",
+    "Product-specific warning: simultaneous IM olanzapine and parenteral benzodiazepine is not recommended, in both the EU (3F-PF08) and the US (3F-PF12) product information (the US label words it as concomitant administratio",
     "**3F-PS11 | RCEM ABD, May 2025 | UK; oral sedative dose | adults with ABD, example protocol | ungraded | printed p. 12, 24 / PDF p. 12, 24; 3F_F04_RCEM_ABD_2025.pdf:** Offer oral sedatives in line with local protocols. T",
     "**3F-PS19 | RCEM ABD, May 2025 | UK; alternative agents and doses | adults with ABD when ketamine and droperidol are unavailable | ungraded | printed p. 14-15, 24 / PDF p. 14-15, 24; 3F_F04_RCEM_ABD_2025.pdf:** Could be ",
     "**3F-PS21 | BAP/NAPICU 2018 | UK; IM monotherapy | adults; mental-health document, not ED-specific | grades as shown | printed p. 32, 34 / PDF p. 33, 35; 3F_F05_BAP_NAPICU_2018.pdf:** IM lorazepam (Ib; A), aripiprazole (",
@@ -2399,7 +2404,24 @@
     "**3F-PS33 | BAP/NAPICU 2018 | UK; monitoring levels | adults; mental-health document, not ED-specific | S (low); IV; D (IM); S (high, critical, non-contact) | printed p. 30-31, 34 / PDF p. 31-32, 35; 3F_F05_BAP_NAPICU_20",
     "**3F-PS34 | BAP/NAPICU 2018 | UK; flumazenil, body text Box 2 | adults; mental-health document, not ED-specific | ungraded | printed p. 15 / PDF p. 16; 3F_F05_BAP_NAPICU_2018.pdf:** For benzodiazepine-related respiratory",
     "**3F-PS35 | RCEM ABD, May 2025 | UK; care after sedation | adults with ABD after rapid tranquilisation | ungraded | printed p. 16, 24 / PDF p. 16, 24; 3F_F04_RCEM_ABD_2025.pdf:** Secure IV access and monitor in a high de",
-    "**3F-PS39 | NICE NG10, 2015 | UK; emergency department disposition | adults with a mental health problem | ungraded | printed p. 45-46 / PDF p. 45-46; 3F_F03_NICE_NG10_2015.pdf:** A full mental health assessment should b"
+    "**3F-PS39 | NICE NG10, 2015 | UK; emergency department disposition | adults with a mental health problem | ungraded | printed p. 45-46 / PDF p. 45-46; 3F_F03_NICE_NG10_2015.pdf:** A full mental health assessment should b",
+    "**3F-PF01 | EMA harmonised Haldol product information, Article 30 Annex III, 2017 | EU; IM haloperidol in acute psychomotor agitation | adults with agitation associated with psychotic disorder or manic episodes of bipola",
+    "**3F-PF02 | EMA harmonised Haldol product information, Article 30 Annex III, 2017 | EU; oral haloperidol in acute psychomotor agitation | adults with agitation associated with psychotic disorder or manic episodes of bipo",
+    "**3F-PF03 | US label, haloperidol lactate injection (Fresenius Kabi), revised June 2026 | US; haloperidol injection, agitation | the acutely agitated schizophrenic patient with moderately severe to very severe symptoms |",
+    "**3F-PF05 | EMA Zyprexa product information | EU; IM olanzapine indication and dose | adults with agitation in schizophrenia or manic episode, when oral therapy is not appropriate | ungraded; product label | printed p. 1",
+    "**3F-PF06 | EMA Zyprexa product information | EU; IM olanzapine, dose reduction | elderly over 60 years, renal or hepatic impairment | ungraded; product label | printed p. 20 / PDF p. 20; 3F_P03_EMA_ZYPREXA_OLANZAPINA.pd",
+    "**3F-PF09 | EMA Zyprexa product information | EU; monitoring after IM olanzapine | patients receiving IM olanzapine | ungraded; product label | printed p. 21 / PDF p. 21; 3F_P03_EMA_ZYPREXA_OLANZAPINA.pdf:** Patients sho",
+    "**3F-PF10 | EMA Zyprexa product information | EU; IM olanzapine reconstitution | 10 mg powder for injection | ungraded; product label | printed p. 33-34 / PDF p. 33-34; 3F_P03_EMA_ZYPREXA_OLANZAPINA.pdf:** Reconstitute o",
+    "**3F-PF11 | US label, Zyprexa IntraMuscular, revised 10/2026 | US; IM olanzapine indication and dose | agitated adults with schizophrenia or bipolar I mania | ungraded; product label | printed p. none / PDF p. 2, 7, 10; ",
+    "**3F-PF12 | US label, Zyprexa IntraMuscular, revised 10/2026 | US; IM olanzapine safety, benzodiazepine, monitoring | adults receiving IM olanzapine | ungraded; product label | printed p. none / PDF p. 6, 10, 14, 23, 42;",
+    "**3F-PF13 | US label, Zyprexa IntraMuscular, revised 10/2026 | US; IM olanzapine reconstitution | 10 mg vial | ungraded; product label | printed p. none / PDF p. 11; 3F_P04_US_ZYPREXA_OLANZAPINA.pdf:** Reconstitute only ",
+    "**3F-PF14 | US label, droperidol injection (American Regent), text Rev. 1/09, listing revised 3/2023 | US; droperidol: agitation not a labelled indication | adults considered for droperidol | ungraded; product label | pr",
+    "**3F-PF15 | US label, droperidol injection (American Regent), text Rev. 1/09, listing revised 3/2023 | US; droperidol boxed warning, contraindications, ECG | patients receiving droperidol | ungraded; product label | prin",
+    "**3F-PF17 | US label, midazolam injection (Hospira), text revised 2/2024, listing revised 8/2026 | US; midazolam warnings and monitoring | adults receiving midazolam injection | ungraded; product label | printed p. none ",
+    "**3F-PF19 | US label, Ativan injection (Hikma), text revised January 2023, listing revised 9/2026 | US; lorazepam safety and IV preparation | adults receiving lorazepam injection | ungraded; product label | printed p. no",
+    "**3F-PF20 | US label, Phenergan injection (Hikma), text revised December 2023, listing revised 6/2025 | US; promethazine: agitation not named in indications | adults considered for promethazine injection | ungraded; prod",
+    "**3F-PF21 | US label, Phenergan injection (Hikma), text revised December 2023, listing revised 6/2025 | US; promethazine tissue injury, respiratory and CNS risk, IV route | adults receiving promethazine injection | ungra",
+    "**3F-PF23 | US label, Ketalar (Par), revised 3/2026 | US; ketamine monitoring and interactions | patients receiving ketamine | ungraded; product label | printed p. none / PDF p. 2-4, 6-7; 3F_P09_US_KETAMINA_KETALAR.pdf:*"
    ],
    "field_support": "module_primary_source_only"
   },

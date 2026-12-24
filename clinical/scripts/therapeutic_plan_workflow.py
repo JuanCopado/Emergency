@@ -290,8 +290,11 @@ def export_payload(note):
     result = deepcopy(note)
     if result.get("evidence_refs"):
         # F2: the JSON carries the server-resolved canonical entries next to the identifiers sent by the client.
-        from canonical_references import resolve
+        from canonical_references import extension_notices, resolve
         result["evidence_references_resolved"] = resolve(result["evidence_refs"])
+        notices = extension_notices(result, result["evidence_references_resolved"])
+        if notices:
+            result["evidence_extension_notices"] = notices
     if result.get("therapeutic_plan"):
         for key in ("treatment_suggestions", "disposition", "reassessment"):
             result["assessment"][key] = []
