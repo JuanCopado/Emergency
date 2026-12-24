@@ -20,4 +20,8 @@ No cambian dosis, preparación ni cálculos. En la app, cuatro textos en 14 idio
 
 Gemini Hydrogen High, 24/12/2026, sobre `ee4792f7`, solo por lectura y con el texto de la ficha: **FAVORABLE CON SALVEDADES**. Las adiciones son fieles, no cambia ninguna cifra y las 52 traducciones son correctas; detectó los siete errores de control. Salvedad principal: la misma línea del canon habla de la vía `cardiogenic-shock` y dice que el levosimendán no se ha estudiado en shock cardiogénico, sin conciliar ambas cosas.
 
-Pendiente: decisión del propietario sobre esa conciliación y autorización para fusionar.
+## Conciliación con el shock cardiogénico
+
+Decisión del propietario, 24/12/2026, 16:39 (Bogotá): añadir al canon, y solo al canon, «Any use in cardiogenic shock rests on guideline tables (ACC 2025, 2I-V044), not on the SmPC (owner decision 2026-12-24)». 2I-V044 recoge la tabla 2 de ACC 2025, sin graduar: da un intervalo de infusión, no una pauta. La frase no cambia ninguna cifra ni la app.
+
+El propietario autoriza fusionar en la rama de trabajo si esta frase tiene auditoría independiente favorable y la CI acaba en verde. Auditoría de la frase: pendiente.

@@ -11,10 +11,10 @@
   "profiles": [
     {
       "profile_id": "tx-severe-hyperkalemia-adult",
-      "file": "profile_admission_ready_tx_severe_hyperkalemia_adult_v1.json",
-      "sha256": "7a5ec115cd898a0ee44c4a68dbba8aa43dce643062a55b3f568a8b9b93cabf94",
-      "bytes": 20364,
-      "profile_version_declared": "v1",
+      "file": "profile_admission_ready_tx_severe_hyperkalemia_adult_v2_claude.json",
+      "sha256": "fff8af6d12838e5fa15e248631ee7f0e3fb02e52b5df6e25ffc4aeee7c8de53e",
+      "bytes": 23631,
+      "profile_version_declared": "v2",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,

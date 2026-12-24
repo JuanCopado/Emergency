@@ -30,6 +30,10 @@ describe('levosimendan: the app says what the accepted canon says', () => {
     expect(canon).toContain(text);
     expect(drug.cautions.join(' ')).toContain(text);
   });
+  it('canon only: reconciles cardiogenic-shock use with the SmPC', () => {
+    expect(canon).toContain('levosimendan has not been studied in cardiogenic shock. Any use in cardiogenic shock rests on guideline tables (ACC 2025, 2I-V044), not on the SmPC (owner decision 2026-12-24).');
+    expect(drug.cautions.join(' ')).not.toContain('2I-V044');
+  });
   it('keeps the dose', () => {
     expect(drug.dosing.loading).toMatchObject({ doseMin: 6, doseMax: 12, durationMin: 10, optional: true });
     expect(drug.dosing.range).toMatchObject({ min: 0.05, max: 0.2 });
