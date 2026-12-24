@@ -358,6 +358,7 @@
    "bytes": 23330,
    "base_file": "profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v3.json",
    "base_sha256": "8c8edce6db90bd2c2e91f6938d10115c34b9bcc675d6ef1a6085a501da849511",
+   "superseded_by_file": "profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v5_claude.json",
    "figures_rewritten": 1,
    "recorded_on": "2026-12-23",
    "decisions_applied": [

@@ -11,10 +11,10 @@
   "profiles": [
     {
       "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
-      "file": "profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v4_claude.json",
-      "sha256": "162dab4e1f73a47e8cc8d6071ce74ea0a4be05def707864c081da8c794da5311",
-      "bytes": 23330,
-      "profile_version_declared": "v4",
+      "file": "profile_admission_ready_tx_alcohol_withdrawal_delirium_tremens_and_wernicke_adult_v5_claude.json",
+      "sha256": "3633721dd88b941d303879ad6c249eaddb89fae1c4464158cb00501611896054",
+      "bytes": 24604,
+      "profile_version_declared": "v5",
       "owner_questions_pending": [],
       "ready_for_activation": false,
       "intl06_national_adapters_closed": true,

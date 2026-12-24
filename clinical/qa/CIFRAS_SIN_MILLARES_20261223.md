@@ -53,7 +53,7 @@ Las cifras se escriben juntas (`3.000 mg` → `3000 mg`, `1,000 / 5,000 USP unit
 ## DUDOSOS
 Ninguna cifra queda sin clasificar en cuanto a formato. Dos preguntas para el propietario:
 
-1. **Diazepam, excipientes (perfil de abstinencia alcohólica).** El perfil dice que cada ampolla de 2 mL contiene `1656 mg` de propilenglicol (antes `1.656 mg`) y `62,8 mg` de alcohol bencílico. La ficha CIMA 39943 (Valium 5 mg/mL), leída el 23/12/2026 en su versión HTML, da **828 mg** y **31,4 mg** por ampolla de 2 mL: la mitad. El formato se ha cambiado; el valor **no**. ¿Se corrige en una decisión aparte?
+1. **Diazepam, excipientes (perfil de abstinencia alcohólica).** El perfil dice que cada ampolla de 2 mL contiene `1656 mg` de propilenglicol (antes `1.656 mg`) y `62,8 mg` de alcohol bencílico. La ficha CIMA 39943 (Valium 5 mg/mL), leída el 23/12/2026 en su versión HTML, da **828 mg** y **31,4 mg** por ampolla de 2 mL: la mitad. El formato se ha cambiado; el valor **no**. ¿Se corrige en una decisión aparte? **Resuelta en la rama `claude/diazepam-excipientes-20261224`** (R-26, 24/12/2026): `828 mg` y `31,4 mg` por ampolla en `v5_claude` ([acta](DIAZEPAM_EXCIPIENTES_20261224.md)).
 2. **Decimales con coma.** Quedan cifras como `0,088 mg`, `106,045 mg` o `2,213 g` (decimales correctos escritos con coma). OP-06 pide punto decimal en el original; este encargo solo trata los millares. ¿Se unifican aparte?
 
 ## Recuentos del inventario (base `5902f40`)
