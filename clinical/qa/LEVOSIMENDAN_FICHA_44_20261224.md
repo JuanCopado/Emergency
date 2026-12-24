@@ -16,4 +16,8 @@ El 4.4 pide además precaución con taquicardia, pero el 4.3 la contraindica. El
 
 No cambian dosis, preparación ni cálculos. En la app, cuatro textos en 14 idiomas, como borrador sin revisión médica.
 
-Pendiente: auditoría independiente y autorización para fusionar.
+## Auditoría independiente
+
+Gemini Hydrogen High, 24/12/2026, sobre `ee4792f7`, solo por lectura y con el texto de la ficha: **FAVORABLE CON SALVEDADES**. Las adiciones son fieles, no cambia ninguna cifra y las 52 traducciones son correctas; detectó los siete errores de control. Salvedad principal: la misma línea del canon habla de la vía `cardiogenic-shock` y dice que el levosimendán no se ha estudiado en shock cardiogénico, sin conciliar ambas cosas.
+
+Pendiente: decisión del propietario sobre esa conciliación y autorización para fusionar.
