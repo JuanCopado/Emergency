@@ -459,8 +459,11 @@ IMP-12 first-batch documentary additions (2026-12-22): REFERENCE / NOT SELECTED;
 ## urologic-emergencies
 
 - Threats: infected obstruction, torsion, retention with complications, Fournier gangrene, priapism and major hematuria with clot retention.
-- Obtain urinalysis/culture, renal function, pregnancy test and targeted ultrasound/CT. Analgesia must not delay torsion or source-control pathways.
+- Obtain urinalysis/culture, renal function, pregnancy test and targeted ultrasound/CT. Analgesia must not delay torsion or source-control pathways. If torsion is clinically likely, call urology or the on-call surgeon at once and prepare exploration; imaging must not delay it.
 - Infected obstruction requires antibiotics, resuscitation and urgent drainage consultation; discharge only uncomplicated stable disease with follow-up and return precautions.
+- **Testicular torsion, time and scores (observational data):** in 89 patients the testis was salvaged in 96.8% of those treated within 6 h of symptom onset, 62.1% at 6--12 h and 41.4% after 12 h ([10.56434/j.arch.esp.urol.20267904.76](https://doi.org/10.56434/j.arch.esp.urol.20267904.76)). In 512 patients aged 15 years or younger, the TWIST score had 91% sensitivity: use it to grade risk, not to exclude torsion ([10.1136/emermed-2025-215067](https://doi.org/10.1136/emermed-2025-215067)). [Safety note, not printed in the studies: elapsed time alone does not rule out a viable testis and does not cancel urgent surgical assessment.] In children use `pediatric-abdominal-surgical-emergencies`.
+- **Infected obstruction, timing:** SSC 2026 suggests source control ideally within 6 h of diagnosing sepsis or septic shock that requires it (conditional, very low certainty). In 9,172 adults with sepsis and an obstructing ureteral stone, decompression after 24 h was associated with higher in-hospital mortality than decompression within 24 h (OR 2.17, 95% CI 1.38--3.41; observational) ([10.1186/s12894-026-02119-z](https://doi.org/10.1186/s12894-026-02119-z)). [Safety note: 24 h is the study cut-off, not a permitted wait.]
+- **Related modules:** Fournier gangrene, `soft-tissue-infections`; priapism, `PROC-GU-008`; sepsis, `sepsis-shock`.
 
 ## endocrine-metabolic
 
