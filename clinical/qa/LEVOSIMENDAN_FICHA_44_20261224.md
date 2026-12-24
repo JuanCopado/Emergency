@@ -1,0 +1,19 @@
+# Levosimendán · hipersensibilidad y precauciones del apartado 4.4 · 24/12/2026
+
+ID: LEVOSIMENDAN-FICHA-44-20261224 v1. Decisión del propietario: «2 Si» (24/12/2026, 14:45, Bogotá) a añadir al canon y a la app cuatro puntos de la ficha técnica que faltaban.
+CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+Fuente: Simdax, AEMPS/CIMA 64154, revisión 9/2025, SHA-256 `efc8a382bcc62f80156e3d26c732fd80438e4259a37515754013bcbbf50e142d`, apartados 4.3 y 4.4, cotejados con el texto del PDF.
+
+| Punto | Apartado | Dónde entra |
+| --- | --- | --- |
+| Contraindicado con hipersensibilidad al levosimendán o a los excipientes | 4.3 | Contraindicaciones |
+| Corregir antes la hipovolemia grave y el potasio bajo; vigilar el potasio | 4.4 | Precauciones |
+| Precaución y ECG estricto con isquemia coronaria en curso, QT largo o fármacos que lo prolongan; precaución con FA rápida o arritmias potencialmente mortales | 4.4 | Precauciones |
+| No estudiado en shock cardiogénico | 4.4 | Precauciones |
+
+El 4.4 pide además precaución con taquicardia, pero el 4.3 la contraindica. El canon lo explica; la app la muestra solo como contraindicación, que es lo más restrictivo.
+
+No cambian dosis, preparación ni cálculos. En la app, cuatro textos en 14 idiomas, como borrador sin revisión médica.
+
+Pendiente: auditoría independiente y autorización para fusionar.

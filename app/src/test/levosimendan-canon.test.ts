@@ -7,7 +7,7 @@ const canon = readFileSync(resolve(process.cwd(), '../clinical/modules/cardiovas
 const drug = data.drugs.find((d) => d.id === 'levosimendan')!;
 
 describe('levosimendan: the app says what the accepted canon says', () => {
-  it.each(['severe hypotension/tachycardia', 'significant mechanical obstruction of ventricular filling or emptying', 'history of torsades de pointes', 'CrCl below 30 mL/min', 'severe hepatic impairment'])('contraindication: %s', (text) => {
+  it.each(['hypersensitivity to levosimendan or any of the excipients', 'severe hypotension/tachycardia', 'significant mechanical obstruction of ventricular filling or emptying', 'history of torsades de pointes', 'CrCl below 30 mL/min', 'severe hepatic impairment'])('contraindication: %s', (text) => {
     expect(canon).toContain(text);
     expect(drug.contraindications.join(' ')).toContain(text);
   });
@@ -25,6 +25,10 @@ describe('levosimendan: the app says what the accepted canon says', () => {
     }
     expect(canon).toContain('for at least 4--5 days after the end of the infusion');
     expect(cautions).toContain('for at least 4-5 days after the end of the infusion');
+  });
+  it.each(['correct severe hypovolemia and low serum potassium before the infusion, and monitor serum potassium during treatment', 'use with caution and strict ECG monitoring with ongoing coronary ischemia, a prolonged QT interval of any cause or medicines that prolong it', 'use with caution with atrial fibrillation with rapid ventricular response or potentially life-threatening arrhythmias', 'levosimendan has not been studied in cardiogenic shock'])('section 4.4 precaution: %s', (text) => {
+    expect(canon).toContain(text);
+    expect(drug.cautions.join(' ')).toContain(text);
   });
   it('keeps the dose', () => {
     expect(drug.dosing.loading).toMatchObject({ doseMin: 6, doseMax: 12, durationMin: 10, optional: true });
