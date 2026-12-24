@@ -22,6 +22,8 @@ Gemini Hydrogen High, 24/12/2026, sobre `ee4792f7`, solo por lectura y con el te
 
 ## Conciliación con el shock cardiogénico
 
-Decisión del propietario, 24/12/2026, 16:39 (Bogotá): añadir al canon, y solo al canon, «Any use in cardiogenic shock rests on guideline tables (ACC 2025, 2I-V044), not on the SmPC (owner decision 2026-12-24)». 2I-V044 recoge la tabla 2 de ACC 2025, sin graduar: da un intervalo de infusión, no una pauta. La frase no cambia ninguna cifra ni la app.
+Primera frase (decisión del propietario, 24/12/2026, 16:39, Bogotá), en `b57a45f3`: «Any use in cardiogenic shock rests on guideline tables (ACC 2025, 2I-V044), not on the SmPC». Auditoría de Gemini Hydrogen High: **DESFAVORABLE**. La línea daba para la vía `cardiogenic-shock` 0,1 µg/kg/min y 24 h, que son de la ficha, y «guideline tables» daba más rango del debido a una sola tabla descriptiva y sin graduar. Se retira.
 
-El propietario autoriza fusionar en la rama de trabajo si esta frase tiene auditoría independiente favorable y la CI acaba en verde. Auditoría de la frase: pendiente.
+Texto actual (decisión del propietario, 24/12/2026, 16:47): la ficha no respalda el uso en shock cardiogénico; la tabla 2 de ACC 2025 (2I-V044) solo lo enumera, sin recomendarlo; los 0,1 µg/kg/min y las 24 h son del apartado 4.2 de la ficha. La pauta de la ficha queda en una oración separada de la vía `cardiogenic-shock`. Solo canon; ninguna cifra cambia.
+
+Autorización del propietario: fusionar en la rama de trabajo si el texto final tiene auditoría independiente favorable, aunque sea con salvedades menores, y la CI acaba en verde. Auditoría del texto final: pendiente.
