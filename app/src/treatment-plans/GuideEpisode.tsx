@@ -20,7 +20,8 @@ import {episodeActionBlocks,type EpisodePlanFacts} from './episodePlanFacts';
 import {reviewProjection} from './actionReview';
 import {usePlanContext,usePlanReview} from './usePlanReview';
 import {GuideIndex,GuidePreview} from './GuideSupplement';
-import {useGuideExpiry} from './guideValidity';
+import {guideExtensionNotice,useGuideExpiry} from './guideValidity';
+import {EvidenceExtensionNotice} from './EvidenceExtensionNotice';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
 import PlanActions from './PlanActions';
 import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanReviewSections';
@@ -58,6 +59,7 @@ export default function GuideEpisode({id,episode,onExit}:Props){
     <button type="button" className="btn-ghost min-h-11" onClick={onExit}>
       {labels.back}
     </button>
+    <EvidenceExtensionNotice id={id}/>
     {spanish?content:<section key={lang} lang={lang} dir={lang==='ar'?'rtl':'ltr'} data-translation-status="pending">
       <p role="note" className="rounded-xl border border-warn p-3 font-semibold">
         {labels.original} · {labels.simulation}
@@ -168,9 +170,11 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
     ...(fields.safety!==true?['Revisar seguridad y alcance de la propuesta.']:[]),
     ...doc.pending.filter(reason=>reason.includes('vencida')),
   ])];
+  // The exported text must say that the evidence was not reviewed again.
+  const extension=guideExtensionNotice(id,'es');
   const review=usePlanReview(items,missing,episode,{
     condition:id,title:doc.title+' · '+(selected?.label??'Sin rama'),
-    revision:'IMP-12 · '+doc.revision+' · '+doc.title+' · '+(selected?.label??'Sin rama')+' · propuesta parcial de simulación, sin prescripción ni administración. No acredita un procedimiento realizado · runtime_allowed=false',catalogs:['guide'],
+    revision:'IMP-12 · '+doc.revision+' · '+doc.title+' · '+(selected?.label??'Sin rama')+' · propuesta parcial de simulación, sin prescripción ni administración. No acredita un procedimiento realizado · runtime_allowed=false'+(extension?' · '+extension.text:''),catalogs:['guide'],
   },sources);
   return <div className="space-y-4" data-testid="guide-case-form">
     <section className="card space-y-3 p-4">

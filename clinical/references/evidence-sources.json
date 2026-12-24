@@ -13,6 +13,25 @@
   },
   "sources": [
     {
+      "source_id": "src-00e9c71a",
+      "title": "ESC acute coronary syndromes guideline",
+      "organization": "ESC",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1093/eurheartj/ehad191",
+      "persistent_id": "doi:10.1093/eurheartj/ehad191",
+      "version": "ESC ACS 2023 (2024 correction); ACC/AHA 2025 currency comparison",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "acute-coronary-syndrome"
+      ]
+    },
+    {
       "source_id": "src-02190950",
       "title": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
       "organization": "NICE",
@@ -67,25 +86,6 @@
       "compound_identity": true,
       "modules": [
         "pediatric-procedural-sedation"
-      ]
-    },
-    {
-      "source_id": "src-03a09014",
-      "title": "AHA/ACC BP2025 section6.2; ESC hypertension2024; syndrome-specific guidance",
-      "organization": "ESC",
-      "source_type": "guideline",
-      "url": "https://doi.org/10.1161/CIR.0000000000001356",
-      "persistent_id": "doi:10.1161/CIR.0000000000001356",
-      "version": "AHA/ACC BP2025 section6.2; ESC hypertension2024; syndrome-specific guidance",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "hypertensive-emergencies"
       ]
     },
     {
@@ -181,44 +181,6 @@
       "compound_identity": true,
       "modules": [
         "environmental-emergencies"
-      ]
-    },
-    {
-      "source_id": "src-0e6d4bdc",
-      "title": "ESC HF2026 section7.5/Table9; ACVC/HFA/EUSEM emergency consensus2026",
-      "organization": "ESC",
-      "source_type": "consensus",
-      "url": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
-      "persistent_id": null,
-      "version": "ESC HF2026 section7.5/Table9; ACVC/HFA/EUSEM emergency consensus2026",
-      "publication_date": null,
-      "last_verified": "2026-12-14",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "acute-heart-failure"
-      ]
-    },
-    {
-      "source_id": "src-0ec37d2a",
-      "title": "UK National Suspected Cauda Equina Syndrome Pathway",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
-      "persistent_id": null,
-      "version": "GIRFT March 2026 pathway",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "cauda-equina-conus-emergency"
       ]
     },
     {
@@ -431,6 +393,63 @@
       ]
     },
     {
+      "source_id": "src-24dbe234",
+      "title": "WHO guidelines on meningitis diagnosis, treatment and care plus encephalitis guidance",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://www.who.int/publications/i/item/9789240108042",
+      "persistent_id": null,
+      "version": "WHO meningitis 2025; EAN/ESCMID infectious encephalitis 2026 (doi:10.1111/ene.70647)",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "cns-infection"
+      ]
+    },
+    {
+      "source_id": "src-260e7dfd",
+      "title": "ESC PAAD 2024, section9.3.1.4.1/Table45; ACC/AHA2022 comparison",
+      "organization": "ESC",
+      "source_type": "other",
+      "url": "https://academic.oup.com/eurheartj/article/45/36/3538/7738955",
+      "persistent_id": null,
+      "version": "ESC PAAD 2024, section9.3.1.4.1/Table45; ACC/AHA2022 comparison",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "acute-aortic-syndrome"
+      ]
+    },
+    {
+      "source_id": "src-287a5bbd",
+      "title": "AHA/ASA acute ischemic stroke guideline",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke",
+      "persistent_id": null,
+      "version": "AHA/ASA 2026",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "acute-ischemic-stroke"
+      ]
+    },
+    {
       "source_id": "src-28a40815",
       "title": "SCII consensus2023; CIRSE BAE standards2022 (current official listing checked2026-11-13)",
       "organization": null,
@@ -485,25 +504,6 @@
       "compound_identity": true,
       "modules": [
         "oxygen-therapy-emergency"
-      ]
-    },
-    {
-      "source_id": "src-2ca567f8",
-      "title": "WHO guidelines on meningitis diagnosis, treatment and care plus encephalitis guidance",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://www.who.int/publications/i/item/9789240108042",
-      "persistent_id": null,
-      "version": "WHO meningitis 2025; EAN/ESCMID infectious encephalitis 2026",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "cns-infection"
       ]
     },
     {
@@ -583,6 +583,25 @@
       ]
     },
     {
+      "source_id": "src-3525267b",
+      "title": "AHA/ACC BP2025 section6.2; ESC hypertension2024; syndrome-specific guidance",
+      "organization": "ESC",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1161/CIR.0000000000001356",
+      "persistent_id": "doi:10.1161/CIR.0000000000001356",
+      "version": "AHA/ACC BP2025 section6.2; ESC hypertension2024; syndrome-specific guidance",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "hypertensive-emergencies"
+      ]
+    },
+    {
       "source_id": "src-3538c398",
       "title": "Society for Endocrinology adrenal crisis guidance",
       "organization": "Society for Endocrinology",
@@ -602,22 +621,22 @@
       ]
     },
     {
-      "source_id": "src-36200555",
-      "title": "NICE NG217 Jan2025; ACEP2024; AES2016; ESETT2019",
-      "organization": "NICE",
+      "source_id": "src-3545af24",
+      "title": "AHA/ACC multisociety acute PE2026; ESC2019/ACVC2025 comparison; PRAGUE-26 NEJM2026",
+      "organization": null,
       "source_type": "other",
-      "url": "https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
-      "persistent_id": null,
-      "version": "NICE NG217 Jan2025; ACEP2024; AES2016; ESETT2019",
+      "url": "https://doi.org/10.1016/j.jacc.2025.11.005",
+      "persistent_id": "doi:10.1016/j.jacc.2025.11.005",
+      "version": "AHA/ACC multisociety acute PE2026; ESC2019/ACVC2025 comparison; PRAGUE-26 NEJM2026",
       "publication_date": null,
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-23",
       "language": null,
       "jurisdiction": null,
       "license_status": "unknown",
       "provenance": "legacy_evidence_registry",
       "compound_identity": true,
       "modules": [
-        "status-epilepticus"
+        "pulmonary-embolism"
       ]
     },
     {
@@ -637,6 +656,25 @@
       "compound_identity": true,
       "modules": [
         "emergency-procedures"
+      ]
+    },
+    {
+      "source_id": "src-36df009c",
+      "title": "European Society for Vascular Surgery abdominal aorto-iliac aneurysm guideline",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1078588423008894",
+      "persistent_id": null,
+      "version": "ESVS AAA guideline 2024",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "abdominal-aortic-aneurysm"
       ]
     },
     {
@@ -675,6 +713,44 @@
       "compound_identity": true,
       "modules": [
         "pediatric-arrhythmias"
+      ]
+    },
+    {
+      "source_id": "src-39a16fe1",
+      "title": "ESO/EANS guideline on spontaneous intracerebral haemorrhage plus AHA/ASA spontaneous ICH guideline",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://academic.oup.com/esj/article/10/4/1007/8377192",
+      "persistent_id": null,
+      "version": "ESO/EANS 2025; AHA/ASA 2026 (doi:10.1161/STR.0000000000000541; published online 2026-12-17) in place of AHA/ASA 2022, reconciled 2026-12-23",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "spontaneous-intracerebral-hemorrhage"
+      ]
+    },
+    {
+      "source_id": "src-3a477d26",
+      "title": "ACC Expert Consensus Statement on Evaluation and Management of Cardiogenic Shock",
+      "organization": null,
+      "source_type": "consensus",
+      "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.02.018",
+      "persistent_id": null,
+      "version": "ACC cardiogenic shock consensus 2025; ACC 2026 review corroboration; ESC heart-failure guidelines 2026 (doi:10.1093/eurheartj/ehag100) and SCAI SHOCK stage classification update 2022 (doi:10.1016/j.jacc.2022.01.018) added as sources 2026-12-17",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "cardiogenic-shock"
       ]
     },
     {
@@ -754,6 +830,25 @@
       ]
     },
     {
+      "source_id": "src-4474f696",
+      "title": "NICE NG217 Aug2026; ACEP2024; AES2016; ESETT2019",
+      "organization": "NICE",
+      "source_type": "other",
+      "url": "https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
+      "persistent_id": null,
+      "version": "NICE NG217 Aug2026; ACEP2024; AES2016; ESETT2019",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "status-epilepticus"
+      ]
+    },
+    {
       "source_id": "src-48e07d6d",
       "title": "IDSA SSTI2014, correction2015; current official listing checked2026-11-13",
       "organization": "IDSA",
@@ -808,6 +903,25 @@
       "compound_identity": true,
       "modules": [
         "ent-emergencies"
+      ]
+    },
+    {
+      "source_id": "src-4dde0f16",
+      "title": "ESC Guidelines for the management of endocarditis",
+      "organization": "ESC",
+      "source_type": "guideline",
+      "url": "https://academic.oup.com/eurheartj/article/44/39/3948/7243107",
+      "persistent_id": null,
+      "version": "ESC endocarditis 2023",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "infective-endocarditis"
       ]
     },
     {
@@ -906,25 +1020,6 @@
       ]
     },
     {
-      "source_id": "src-57632779",
-      "title": "ESC Guidelines for the management of endocarditis",
-      "organization": "ESC",
-      "source_type": "guideline",
-      "url": "https://academic.oup.com/eurheartj/article/44/39/3948/7243107",
-      "persistent_id": null,
-      "version": "ESC endocarditis 2023",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "infective-endocarditis"
-      ]
-    },
-    {
       "source_id": "src-5bcef10d",
       "title": "ERC/RCUK PLS2025; RCUK resource folderJan2026",
       "organization": "ERC",
@@ -941,6 +1036,25 @@
       "compound_identity": true,
       "modules": [
         "pediatric-emergencies"
+      ]
+    },
+    {
+      "source_id": "src-5f45acab",
+      "title": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1161/STR.0000000000000436",
+      "persistent_id": "doi:10.1161/STR.0000000000000436",
+      "version": "AHA/ASA SAH 2023; ACEP 2019; NICE NG228 (2022) corroboration; ESO/EANS/ESMINT aneurysmal SAH guideline 2026 (Eur Stroke J 2026;11(5):aakag043; doi:10.1093/esj/aakag043; published 2026-05-06) reconciled 2026-12-23; NCS 2026 seizure prophylaxis in aSAH (doi:10.1007/s12028-026-02614-z) as a different position",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "headache-sah"
       ]
     },
     {
@@ -998,44 +1112,6 @@
       "compound_identity": true,
       "modules": [
         "high-flow-nasal-oxygen"
-      ]
-    },
-    {
-      "source_id": "src-66a6ae9d",
-      "title": "ESC acute coronary syndromes guideline",
-      "organization": "ESC",
-      "source_type": "guideline",
-      "url": "https://doi.org/10.1093/eurheartj/ehad191",
-      "persistent_id": "doi:10.1093/eurheartj/ehad191",
-      "version": "ESC ACS 2023 (2024 correction); ACC/AHA 2025 currency comparison",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "acute-coronary-syndrome"
-      ]
-    },
-    {
-      "source_id": "src-690d185f",
-      "title": "2024 ESC hypertension guideline plus syndrome-specific ACC/AHA, AHA/ASA and ACOG guidance and current product labels",
-      "organization": "AHA/ASA",
-      "source_type": "regulatory_product_info",
-      "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
-      "persistent_id": null,
-      "version": "ESC hypertension 2024; syndrome guidelines; DailyMed labetalol/clevidipine labels checked 2026-11-13",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "iv-antihypertensive-selection"
       ]
     },
     {
@@ -1249,25 +1325,6 @@
       ]
     },
     {
-      "source_id": "src-832f2989",
-      "title": "ACC Expert Consensus Statement on Evaluation and Management of Cardiogenic Shock",
-      "organization": null,
-      "source_type": "consensus",
-      "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.02.018",
-      "persistent_id": null,
-      "version": "ACC cardiogenic shock consensus 2025; ACC 2026 review corroboration; ESC heart-failure guidelines 2026 (doi:10.1093/eurheartj/ehag100) and SCAI SHOCK stage classification update 2022 (doi:10.1016/j.jacc.2022.01.018) added as sources 2026-12-17",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "cardiogenic-shock"
-      ]
-    },
-    {
       "source_id": "src-8378b5f4",
       "title": "ERC/RCUK Paediatric Life Support 2025 + AHA/AAP PALS 2025 + SSC Pediatric Sepsis 2026 + NICE NG29/CG84 + HSE pediatric status 2025 + SCCM PANDEM 2022 + official product information",
       "organization": "ERC",
@@ -1363,44 +1420,6 @@
       ]
     },
     {
-      "source_id": "src-8c08bf56",
-      "title": "2025 ESC Guidelines for myocarditis and pericarditis plus current image-guided pericardiocentesis literature",
-      "organization": "ESC",
-      "source_type": "guideline",
-      "url": "https://doi.org/10.1093/eurheartj/ehaf192",
-      "persistent_id": "doi:10.1093/eurheartj/ehaf192",
-      "version": "ESC myocarditis/pericarditis 2025",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "cardiac-tamponade-pericardial-emergency"
-      ]
-    },
-    {
-      "source_id": "src-8c2afe63",
-      "title": "European Society for Vascular Surgery abdominal aorto-iliac aneurysm guideline",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://www.sciencedirect.com/science/article/pii/S1078588423008894",
-      "persistent_id": null,
-      "version": "ESVS AAA guideline 2024",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "abdominal-aortic-aneurysm"
-      ]
-    },
-    {
       "source_id": "src-8d809de4",
       "title": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
       "organization": "ERS",
@@ -1439,41 +1458,22 @@
       ]
     },
     {
-      "source_id": "src-951e9ab9",
-      "title": "ESO/EANS guideline on spontaneous intracerebral haemorrhage plus AHA/ASA spontaneous ICH guideline",
-      "organization": "AHA/ASA",
+      "source_id": "src-958dd7b9",
+      "title": "2025 ESC Guidelines for myocarditis and pericarditis plus current image-guided pericardiocentesis literature",
+      "organization": "ESC",
       "source_type": "guideline",
-      "url": "https://academic.oup.com/esj/article/10/4/1007/8377192",
-      "persistent_id": null,
-      "version": "ESO/EANS 2025; AHA/ASA 2022",
+      "url": "https://doi.org/10.1093/eurheartj/ehaf192",
+      "persistent_id": "doi:10.1093/eurheartj/ehaf192",
+      "version": "ESC myocarditis/pericarditis 2025",
       "publication_date": null,
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-23",
       "language": null,
       "jurisdiction": null,
       "license_status": "unknown",
       "provenance": "legacy_evidence_registry",
       "compound_identity": true,
       "modules": [
-        "spontaneous-intracerebral-hemorrhage"
-      ]
-    },
-    {
-      "source_id": "src-953aac9c",
-      "title": "ESC/EACTS valvular heart disease2025",
-      "organization": "ESC",
-      "source_type": "other",
-      "url": "https://academic.oup.com/eurheartj/article/46/44/4635/8234488",
-      "persistent_id": null,
-      "version": "ESC/EACTS valvular heart disease2025",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "critical-valvular-disease"
+        "cardiac-tamponade-pericardial-emergency"
       ]
     },
     {
@@ -1493,6 +1493,25 @@
       "compound_identity": true,
       "modules": [
         "smoke-inhalation-toxic-injury"
+      ]
+    },
+    {
+      "source_id": "src-99b06ff8",
+      "title": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
+      "organization": "EMA",
+      "source_type": "regulatory_product_info",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
+      "persistent_id": null,
+      "version": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels; AHA/ASA ICH 2026 for PCC by INR in ICH",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "anticoagulation-reversal"
       ]
     },
     {
@@ -1550,25 +1569,6 @@
       "compound_identity": true,
       "modules": [
         "pediatric-drowning-hypothermia"
-      ]
-    },
-    {
-      "source_id": "src-9ee047e2",
-      "title": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
-      "organization": "AHA/ASA",
-      "source_type": "guideline",
-      "url": "https://doi.org/10.1161/STR.0000000000000436",
-      "persistent_id": "doi:10.1161/STR.0000000000000436",
-      "version": "AHA/ASA SAH 2023; ACEP 2019; NICE NG228 (2022) corroboration; ESO/EANS/ESMINT aneurysmal SAH guideline 2026 (Eur Stroke J 2026;11(5):aakag043; doi:10.1093/esj/aakag043; published 2026-05-06) registered 2026-12-17, pending reconciliation",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "headache-sah"
       ]
     },
     {
@@ -2106,7 +2106,25 @@
       "compound_identity": false,
       "modules": [
         "hypertensive-emergencies",
-        "iv-antihypertensive-selection",
+        "iv-antihypertensive-selection"
+      ]
+    },
+    {
+      "source_id": "src-aha-ich-2026",
+      "title": "2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://doi.org/10.1161/STR.0000000000000541",
+      "persistent_id": "doi:10.1161/STR.0000000000000541",
+      "version": "2026",
+      "publication_date": "2026-12-17",
+      "last_verified": "2026-12-23",
+      "language": "en",
+      "jurisdiction": "US",
+      "license_status": "unknown",
+      "provenance": "verified_official_source",
+      "compound_identity": false,
+      "modules": [
         "spontaneous-intracerebral-hemorrhage"
       ]
     },
@@ -2168,25 +2186,6 @@
       ]
     },
     {
-      "source_id": "src-b21b7cb6",
-      "title": "AHA/ACC multisociety acute PE2026; ESC2019/ACVC2025 comparison; PRAGUE-26 NEJM2026",
-      "organization": null,
-      "source_type": "other",
-      "url": "https://doi.org/10.1016/j.jacc.2025.11.005",
-      "persistent_id": "doi:10.1016/j.jacc.2025.11.005",
-      "version": "AHA/ACC multisociety acute PE2026; ESC2019/ACVC2025 comparison; PRAGUE-26 NEJM2026",
-      "publication_date": null,
-      "last_verified": "2026-12-14",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "pulmonary-embolism"
-      ]
-    },
-    {
       "source_id": "src-b363acc2",
       "title": "CPS well-appearing febrile infants≤90days",
       "organization": "Canadian Paediatric Society",
@@ -2206,22 +2205,22 @@
       ]
     },
     {
-      "source_id": "src-b3ac057a",
-      "title": "ESC PAAD 2024, section9.3.1.4.1/Table45; ACC/AHA2022 comparison",
-      "organization": "ESC",
-      "source_type": "other",
-      "url": "https://academic.oup.com/eurheartj/article/45/36/3538/7738955",
+      "source_id": "src-b3e165ad",
+      "title": "UK National Suspected Cauda Equina Syndrome Pathway",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
       "persistent_id": null,
-      "version": "ESC PAAD 2024, section9.3.1.4.1/Table45; ACC/AHA2022 comparison",
+      "version": "GIRFT March 2026 pathway",
       "publication_date": null,
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-23",
       "language": null,
       "jurisdiction": null,
       "license_status": "unknown",
       "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
+      "compound_identity": false,
       "modules": [
-        "acute-aortic-syndrome"
+        "cauda-equina-conus-emergency"
       ]
     },
     {
@@ -2282,41 +2281,22 @@
       ]
     },
     {
-      "source_id": "src-b616503a",
-      "title": "AHA/ASA acute ischemic stroke guideline",
+      "source_id": "src-b7894b78",
+      "title": "2024 ESC hypertension guideline plus syndrome-specific ACC/AHA, AHA/ASA and ACOG guidance and current product labels",
       "organization": "AHA/ASA",
-      "source_type": "guideline",
-      "url": "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke",
-      "persistent_id": null,
-      "version": "AHA/ASA 2026",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "acute-ischemic-stroke"
-      ]
-    },
-    {
-      "source_id": "src-bb7b2448",
-      "title": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
-      "organization": "EMA",
       "source_type": "regulatory_product_info",
-      "url": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
+      "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
       "persistent_id": null,
-      "version": "EMA PI Nov2025 and PRAC Jun2026; FDA Dec2025; BSH Apr2026; ACC2020 generic PCC; HALT-IT2020; prior idarucizumab/protamine labels",
+      "version": "ESC hypertension 2024; syndrome guidelines; DailyMed labetalol/clevidipine labels checked 2026-11-13",
       "publication_date": null,
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-23",
       "language": null,
       "jurisdiction": null,
       "license_status": "unknown",
       "provenance": "legacy_evidence_registry",
       "compound_identity": true,
       "modules": [
-        "anticoagulation-reversal"
+        "iv-antihypertensive-selection"
       ]
     },
     {
@@ -2566,25 +2546,6 @@
       "modules": [
         "pediatric-head-injury",
         "traumatic-intracranial-mass-effect"
-      ]
-    },
-    {
-      "source_id": "src-cd206196",
-      "title": "NICE NG234 spinal metastases/MSCC plus 2024 acute traumatic spinal cord injury hemodynamic guideline",
-      "organization": "NICE",
-      "source_type": "guideline",
-      "url": "https://www.nice.org.uk/guidance/ng234/resources/metastatic-spinal-cord-compression-initial-assessment-and-management-pdf-13134700768",
-      "persistent_id": null,
-      "version": "NICE NG234 2023; traumatic SCI hemodynamic guideline 2024",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "acute-spinal-cord-compression"
       ]
     },
     {
@@ -2854,6 +2815,25 @@
       ]
     },
     {
+      "source_id": "src-d6a579f9",
+      "title": "NICE NG234 spinal metastases/MSCC plus 2024 acute traumatic spinal cord injury hemodynamic guideline",
+      "organization": "NICE",
+      "source_type": "guideline",
+      "url": "https://www.nice.org.uk/guidance/ng234/resources/metastatic-spinal-cord-compression-initial-assessment-and-management-pdf-13134700768",
+      "persistent_id": null,
+      "version": "NICE NG234 2023; traumatic SCI hemodynamic guideline 2024",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "acute-spinal-cord-compression"
+      ]
+    },
+    {
       "source_id": "src-d7e6e6f7",
       "title": "AHA/ACC chest pain evaluation guideline; ACC ED acute chest pain expert consensus decision pathway; ESC myocarditis/pericarditis guideline",
       "organization": "ESC",
@@ -2870,6 +2850,25 @@
       "compound_identity": true,
       "modules": [
         "non-coronary-chest-pain"
+      ]
+    },
+    {
+      "source_id": "src-da36655a",
+      "title": "ESC HF2026 section7.5/Table9; ACVC/HFA/EUSEM emergency consensus2026",
+      "organization": "ESC",
+      "source_type": "consensus",
+      "url": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
+      "persistent_id": null,
+      "version": "ESC HF2026 section7.5/Table9; ACVC/HFA/EUSEM emergency consensus2026",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "acute-heart-failure"
       ]
     },
     {
@@ -3117,6 +3116,25 @@
       "compound_identity": true,
       "modules": [
         "pediatric-shock"
+      ]
+    },
+    {
+      "source_id": "src-ea86aa63",
+      "title": "ESC/EACTS valvular heart disease2025",
+      "organization": "ESC",
+      "source_type": "other",
+      "url": "https://academic.oup.com/eurheartj/article/46/44/4635/8234488",
+      "persistent_id": null,
+      "version": "ESC/EACTS valvular heart disease2025",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "critical-valvular-disease"
       ]
     },
     {
@@ -5020,14 +5038,14 @@
     ],
     "acute-ischemic-stroke": [
       {
-        "source_id": "src-b616503a",
+        "source_id": "src-287a5bbd",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "spontaneous-intracerebral-hemorrhage": [
       {
-        "source_id": "src-951e9ab9",
+        "source_id": "src-39a16fe1",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5037,14 +5055,14 @@
         "claim_scope": "European spontaneous ICH management"
       },
       {
-        "source_id": "src-aha-ich-2022",
+        "source_id": "src-aha-ich-2026",
         "role": "historical_component_pending_reconciliation",
         "claim_scope": "AHA/ASA spontaneous ICH management"
       }
     ],
     "acute-spinal-cord-compression": [
       {
-        "source_id": "src-cd206196",
+        "source_id": "src-d6a579f9",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5061,21 +5079,21 @@
     ],
     "cauda-equina-conus-emergency": [
       {
-        "source_id": "src-0ec37d2a",
+        "source_id": "src-b3e165ad",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "acute-coronary-syndrome": [
       {
-        "source_id": "src-66a6ae9d",
+        "source_id": "src-00e9c71a",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "pulmonary-embolism": [
       {
-        "source_id": "src-b21b7cb6",
+        "source_id": "src-3545af24",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5111,7 +5129,7 @@
     ],
     "hypertensive-emergencies": [
       {
-        "source_id": "src-03a09014",
+        "source_id": "src-3525267b",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5148,14 +5166,14 @@
     ],
     "acute-heart-failure": [
       {
-        "source_id": "src-0e6d4bdc",
+        "source_id": "src-da36655a",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "cardiogenic-shock": [
       {
-        "source_id": "src-832f2989",
+        "source_id": "src-3a477d26",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5172,14 +5190,14 @@
     ],
     "acute-aortic-syndrome": [
       {
-        "source_id": "src-b3ac057a",
+        "source_id": "src-260e7dfd",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "cardiac-tamponade-pericardial-emergency": [
       {
-        "source_id": "src-8c08bf56",
+        "source_id": "src-958dd7b9",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5196,7 +5214,7 @@
     ],
     "critical-valvular-disease": [
       {
-        "source_id": "src-953aac9c",
+        "source_id": "src-ea86aa63",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5220,7 +5238,7 @@
     ],
     "status-epilepticus": [
       {
-        "source_id": "src-36200555",
+        "source_id": "src-4474f696",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5254,7 +5272,7 @@
     ],
     "iv-antihypertensive-selection": [
       {
-        "source_id": "src-690d185f",
+        "source_id": "src-b7894b78",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5298,7 +5316,7 @@
     ],
     "anticoagulation-reversal": [
       {
-        "source_id": "src-bb7b2448",
+        "source_id": "src-99b06ff8",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5505,7 +5523,7 @@
     ],
     "abdominal-aortic-aneurysm": [
       {
-        "source_id": "src-8c2afe63",
+        "source_id": "src-36df009c",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5701,7 +5719,7 @@
     ],
     "cns-infection": [
       {
-        "source_id": "src-2ca567f8",
+        "source_id": "src-24dbe234",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5851,7 +5869,7 @@
     ],
     "headache-sah": [
       {
-        "source_id": "src-9ee047e2",
+        "source_id": "src-5f45acab",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5865,7 +5883,7 @@
     ],
     "infective-endocarditis": [
       {
-        "source_id": "src-57632779",
+        "source_id": "src-4dde0f16",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }

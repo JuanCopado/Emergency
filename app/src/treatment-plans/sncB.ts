@@ -27,6 +27,8 @@ export type SncBSelection = {
 
 export const sncBOffLabel = 'USO FUERA DE FICHA TÉCNICA EN MENINGITIS (AEMPS §4.1) · COBERTURA EMPÍRICA CONDICIONAL (WHO 2025 B.2.2 / ESCMID 2016).';
 export const sncBAllergyNote = 'Vancomicina bloqueada. En meningitis bacteriana comunitaria, solicitar valoración por Infecciosas/UCI. Solo con baja carga de tuberculosis, valorar rifampicina en combinación con el especialista (OMS B.2.2). Nota informativa sin prescripción.';
+// Adult meningitis only (MDV-01 to MDV-03, owner accepted 2026-12-23). Reference text: it never changes the calculated first dose.
+export const sncBDailyMaximum='Máximo en 24 h en meningitis del adulto con función renal normal 4 g, o 3 g si no se pueden medir niveles (OMS 2026, tabla 11). La carga cuenta en las primeras 24 h (criterio de seguridad del proyecto). Si los niveles quedan bajos con 4 g, decidir con Infecciosas o UCI.';
 export const sncBInteractionNote = 'Aminoglucósidos y otros medicamentos nefrotóxicos u ototóxicos, concomitantes o secuenciales, pueden aumentar la nefrotoxicidad y la ototoxicidad de vancomicina. Revisar necesidad y riesgos con el especialista, monitorizar en serie la función renal e individualizar los niveles séricos y la vigilancia auditiva según situación clínica (AEMPS §§4.4–4.5). La restricción cuantitativa de MIP no se traslada a Normon o Sala.';
 // This is a receipt for the clinician's review of the literal history, not a diagnosis.
 // A missing/negative/uncertain history cannot document a confirmed severe allergy.
@@ -229,7 +231,7 @@ export function evaluateSncB(episode:EpisodePlanFacts, s:SncBSelection, allergyI
   const volume=Math.ceil(dose/5), time=Math.max(60,Math.ceil(dose/10));
   const followUp=clcr<50
     ? 'Referencia no prescriptiva, sin programar mantenimiento. Valorar cada 24 h con Infecciosas/Farmacia según niveles y función renal.'
-    : 'Sin pauta de mantenimiento. Individualizar según situación renal y niveles, sin inferir normalidad por ClCr. Con función renal normal confirmada, solo como referencia no prescriptiva, 15–20 mg/kg cada 8–12 h (máximo 2 g/dosis). Control obligatorio de niveles el día 2 antes de la siguiente dosis. Referencia de valle 10–20 mg/L y 15–20 mg/L si CMI ≥1 mg/L.';
+    : 'Sin pauta de mantenimiento. Individualizar según situación renal y niveles, sin inferir normalidad por ClCr. Con función renal normal confirmada, solo como referencia no prescriptiva, 15–20 mg/kg cada 8–12 h (máximo 2 g/dosis). '+sncBDailyMaximum+' Control obligatorio de niveles el día 2 antes de la siguiente dosis. Referencia de valle 10–20 mg/L y 15–20 mg/L si CMI ≥1 mg/L.';
   const line:TreatmentLine={
     id:'guide-snc-b-first-dose',name:'Vancomicina '+product.name+' · AEMPS '+s.vanProduct,dose:dose+' mg',route:'IV',
     timing:'Primera dosis manual única en simulación. Sin mantenimiento programado.',

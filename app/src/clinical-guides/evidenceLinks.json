@@ -124,9 +124,9 @@
   "spontaneous-intracerebral-hemorrhage": [
     [
       "f74a2fcf18dc20",
-      "https://www.heart.org/en/-/media/Files/Professional/Quality-Improvement/Hemorrhagic--Stroke/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-ICH-Clinical-Update-Slides.pdf#page=12",
-      "AHA/ASA. Rango de presión sistólica en hemorragia intracerebral espontánea leve o moderada. No extrapolar a casos graves.",
-      "AHA/ASA. Intervalo de pressão sistólica na hemorragia intracerebral espontânea ligeira ou moderada. Não extrapolar para casos graves."
+      "https://doi.org/10.1161/STR.0000000000000541",
+      "AHA/ASA 2026. Objetivo de presión sistólica en hemorragia intracerebral espontánea. Pautas aparte para presión muy alta y casos graves.",
+      "AHA/ASA 2026. Alvo de pressão sistólica na hemorragia intracerebral espontânea. Orientações próprias para pressão muito alta e casos graves."
     ],
     [
       "15991c7d3f2fbe",
@@ -136,15 +136,15 @@
     ],
     [
       "260143d6506991",
-      "https://www.heart.org/-/media/CPR2-Files/Private/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-Intracerebral-Hemorrhage-1.pdf#page=42",
-      "Criterios de evacuación urgente en hemorragia cerebelosa, incluido el volumen.",
-      "Critérios de evacuação urgente na hemorragia cerebelosa, incluindo o volume."
+      "https://doi.org/10.1161/STR.0000000000000541",
+      "AHA/ASA 2026. Criterios de evacuación urgente en hemorragia cerebelosa, incluido el volumen.",
+      "AHA/ASA 2026. Critérios de evacuação urgente na hemorragia cerebelosa, incluindo o volume."
     ],
     [
       "525a6f477d1d57",
-      "https://professional.heart.org/-/media/Files/Professional/Quality-Improvement/Hemorrhagic--Stroke/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-ICH-Clinical-Update-Slides.pdf#page=18",
-      "Compresión neumática desde el diagnóstico y momento de valorar profilaxis farmacológica.",
-      "Compressão pneumática desde o diagnóstico e momento de ponderar profilaxia farmacológica."
+      "https://doi.org/10.1161/STR.0000000000000541",
+      "AHA/ASA 2026. Compresión neumática desde el diagnóstico y momento de valorar profilaxis farmacológica.",
+      "AHA/ASA 2026. Compressão pneumática desde o diagnóstico e momento de ponderar profilaxia farmacológica."
     ]
   ],
   "pulmonary-embolism": [

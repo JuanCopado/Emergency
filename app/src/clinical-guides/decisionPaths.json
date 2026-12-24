@@ -227,7 +227,7 @@
     "reference": "https://academic.oup.com/esj/article/10/4/1007/8377192",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 4
   },
@@ -253,7 +253,7 @@
     "reference": "https://doi.org/10.1093/eurheartj/ehad191",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 0
   },
@@ -280,7 +280,7 @@
     "reference": "https://doi.org/10.1016/j.jacc.2025.11.005",
     "extra": "https://professional.heart.org/en/science-news/2026-guideline-for-the-evaluation-and-management-of-acute-pulmonary-embolism",
     "access": "match",
-    "checked": "2026-12-14",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 1
   },
@@ -1335,7 +1335,7 @@
     "reference": "https://doi.org/10.1161/CIR.0000000000001356",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 0
   },
@@ -1357,7 +1357,7 @@
     "reference": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 3
   },
@@ -1587,7 +1587,7 @@
     "reference": "https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 5
   },
@@ -1612,7 +1612,7 @@
     "reference": "https://doi.org/10.1161/STR.0000000000000436",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 1
   },
@@ -1636,7 +1636,7 @@
     "reference": "https://www.who.int/publications/i/item/9789240108042",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 0
   },
@@ -1682,7 +1682,7 @@
     "reference": "https://www.nice.org.uk/guidance/ng234/resources/metastatic-spinal-cord-compression-initial-assessment-and-management-pdf-13134700768",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 3
   },
@@ -1704,7 +1704,7 @@
     "reference": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2026/04/National-Suspected-Cauda-Equina-Pathway-March-2026.pdf",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 2
   },
@@ -1820,7 +1820,7 @@
     "reference": "https://www.sciencedirect.com/science/article/pii/S1078588423008894",
     "extra": "https://esvs.org/guideline/2024-abdominal-aorto-iliac-artery-aneurysms-guidelines/",
     "access": "pending",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 0
   },
@@ -2117,7 +2117,7 @@
     "reference": "https://www.ema.europa.eu/en/documents/product-information/ondexxya-epar-product-information_en.pdf",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 14
   },
@@ -2525,7 +2525,7 @@
     "reference": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
     "extra": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/heart-failure",
     "access": "pending",
-    "checked": "2026-12-14",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 0
   },
@@ -2548,7 +2548,7 @@
     "reference": "https://www.jacc.org/doi/10.1016/j.jacc.2025.02.018",
     "extra": "https://www.acc.org/about-acc/press-releases/2025/03/18/19/19/american-college-of-cardiology-issues-concise-clinical-guidance-on-evaluation-and-management-of-cardiogenic-shock",
     "access": "pending",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 3
   },
@@ -2593,7 +2593,7 @@
     "reference": "https://academic.oup.com/eurheartj/article/45/36/3538/7738955",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 2
   },
@@ -2615,7 +2615,7 @@
     "reference": "https://doi.org/10.1093/eurheartj/ehaf192",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 1
   },
@@ -2637,7 +2637,7 @@
     "reference": "https://academic.oup.com/eurheartj/article/46/44/4635/8234488",
     "extra": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease",
     "access": "pending",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 0
   },
@@ -2659,7 +2659,7 @@
     "reference": "https://academic.oup.com/eurheartj/article/44/39/3948/7243107",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-23",
     "days": 30,
     "pending": 0
   },

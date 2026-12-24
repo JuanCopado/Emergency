@@ -216,6 +216,15 @@ class ModularCoreTests(unittest.TestCase):
         # Owner decisions D5/D6 (2026-12-17): local 100 micrograms/mL stays blocked; epinephrine infusion off-label in Spain.
         self.assertIn('stays BLOCKED for pump use until the INFARMED', infusions)
         self.assertIn('Off-label in Spain', infusions)
+        # Owner decision of 22/12/2026 (#209, comments 7970351916 and 7970624607): the epinephrine 40 micrograms/mL block is lifted, with its limits.
+        for lifted in ('Local epinephrine 40 micrograms/mL — block lifted (owner decision 2026-12-22)',
+                       'which approves neither a dose nor clinical use',
+                       'no beyond-use time in hours was located for this mixture',
+                       'epinephrine in solution deteriorates rapidly on contact with air or light (US premixed bag label, DailyMed 61b0e2a2, section 11)',
+                       'The local norepinephrine 100 micrograms/mL preparation remains blocked'):
+            self.assertIn(lifted, infusions)
+        for retired in ('BLOCKED pending pharmacy', 'owner-blocked epinephrine', 'at the blocked 40 micrograms/mL'):
+            self.assertNotIn(retired, infusions)
         # D2: ESC HF 2026 Table 10 cited for referral only, without turning class IIa/III into indications or prohibitions.
         for cited in ('Table of Recommendations 10', 'class IIa, level B1', 'class III, level B1', 'no device selection'):
             self.assertIn(cited, shock)
@@ -297,12 +306,23 @@ class ModularCoreTests(unittest.TestCase):
         ich = ' '.join(load(ROOT, 'spontaneous-intracerebral-hemorrhage').split())
         cord = ' '.join(load(ROOT, 'acute-spinal-cord-compression').split())
         cauda = ' '.join(load(ROOT, 'cauda-equina-conus-emergency').split())
-        for invariant in ('maintain 130--150 mm Hg',
-                          'lowering below 130 mm Hg can be harmful',
+        self.assertNotIn('maintain 130--150 mm Hg', ich)
+        for invariant in ('presenting with SBP 140--220 mm Hg',
+                          'aim for SBP 130--140 mm Hg within 30--60 minutes of starting treatment',
+                          'Treat 130 mm Hg as the stop-treatment threshold',
+                          'by less than 30% initially (160--180 mm Hg)',
+                          'must not be transferred to traumatic intracranial hemorrhage',
                           '20 mg to a final volume of 100 mL = 0.2 mg/mL',
                           'Do not give platelet transfusion routinely',
-                          'Do not use corticosteroids to treat elevated ICP'):
+                          'Do not use corticosteroids to treat elevated ICP',
+                          'within 60 minutes of emergency department arrival (COR 2a, LOE C-LD)',
+                          'or hematoma volume ≥15 mL, obtain urgent neurosurgical evaluation',
+                          'Do not rely on external ventricular drainage alone in cerebellar ICH',
+                          'withdrawal of medical support for at least 48 hours',
+                          'Supratentorial surgery is a specialist decision, never an automatic order',
+                          'lobar ICH of 30--80 mL with GCS 5--14, age <80 years'):
             self.assertIn(invariant, ich)
+        self.assertNotIn('above about 15 mL', ich)
         for invariant in ('dexamethasone 16 mg', 'within 24 hours',
                           '75--80 mm Hg', '90--95 mm Hg', '3--7 days',
                           'Do not use high-dose methylprednisolone routinely'):
@@ -341,6 +361,13 @@ class ModularCoreTests(unittest.TestCase):
         rhabdo = ' '.join(load(ROOT, 'rhabdomyolysis').split())
         suicide = ' '.join(load(ROOT, 'suicide-risk').split())
         self.assertIn('not a generic treatment', sah)
+        for invariant in ('acute symptomatic hydrocephalus, perform urgent CSF diversion',
+                          'Safety note, not printed as such in either guideline: do not use lumbar drainage or lumbar puncture',
+                          'perform emergency clot evacuation to reduce mortality',
+                          'primary coiling is preferred over clipping',
+                          'Do not give statins or intravenous magnesium routinely',
+                          'This does not replace the AHA/ASA 2023 warning above against phenytoin'):
+            self.assertIn(invariant, sah)
         self.assertIn('never allow cultures, lumbar puncture or CT to delay', meningitis)
         self.assertIn('at least three appropriately collected blood-culture sets', endocarditis)
         self.assertIn('do not perform urgent ERCP routinely', pancreatitis)
@@ -975,6 +1002,9 @@ class ModularCoreTests(unittest.TestCase):
             'cualquier médico puede activar',
             'No extender tranexámico de rutina a toda hemorragia digestiva por AOD',
             'idarucizumab 5 g IV',
+            'la dosis de 5 g contiene **4 g de sorbitol**',
+            'intolerancia hereditaria a la fructosa',
+            'Para ICH, AHA/ASA 2026',
             '400 mg IV',
             '4 mg/min durante 120 min',
             '800 mg IV',

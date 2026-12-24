@@ -1,8 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import {buildGuideCase,guideBranches} from './guideCase';
-import {evaluateSncB,sncBAllergyNote,sncBProducts,type SncBSelection} from './sncB';
+import {evaluateSncB,sncBAllergyNote,sncBDailyMaximum,sncBProducts,type SncBSelection} from './sncB';
 import type {EpisodePlanFacts} from './episodePlanFacts';
-import {vancomycinReviewIssue} from './guideRegimens';
+import {cnsComparison,vancomycinReviewIssue} from './guideRegimens';
 
 const episode:EpisodePlanFacts={
   caseText:'Caso ficticio SNC-B',values:{age:'47',weight:'75',crcl:'85'},facts:{},conflicts:[],blocking:false,
@@ -48,6 +48,15 @@ describe('SNC-B primera dosis manual · simulación',()=>{
       expect(p.lines.some(l=>l.id===lineId)).toBe(false);
       expect(p.missing.length).toBeGreaterThan(0);
     }
+  });
+  it('indica el máximo en 24 h sin cambiar la primera dosis',()=>{
+    expect(sncBDailyMaximum).toContain('función renal normal 4 g, o 3 g si no se pueden medir niveles');
+    expect(cnsComparison.vancomycin).toContain(sncBDailyMaximum);
+    const line=evaluate({vanPhase:'loading',vanMgKg:'30'}).line;
+    expect(line?.dose).toBe('2000 mg');
+    expect(line?.condition).toContain(sncBDailyMaximum);
+    // Con ClCr <50 mL/min no se ofrece la referencia de función renal normal.
+    expect(evaluate({},{...episode,values:{...episode.values,crcl:'45'}}).line?.condition).not.toContain(sncBDailyMaximum);
   });
   it.each(branches)('$id · retiene glucopéptidos, alergia grave y MIP con aminoglucósido',b=>{
     const p=plan(b,{vanSevereAllergy:'yes'});

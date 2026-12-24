@@ -91,8 +91,8 @@ describe('IMP-12 2B · registro, referencia y estado clínico pendiente',()=>{
     for(const branch of guideAlternatives(key))expect(branch.steps.length).toBeGreaterThan(0);
     for(const branch of guideBranches(key))expect(guideChoices(branch.id).length).toBeGreaterThan(0);
   });
-  it('HSA conserva el estado amarillo del canon y no se declara validada',()=>{
-    expect(getCanonicalGuide('headache-sah')!.status).toBe('yellow');
+  it('HSA muestra el estado del canon, verde de referencia desde HSA-01 y HSA-02, y no se declara validada',()=>{
+    expect(getCanonicalGuide('headache-sah')!.status).toBe('green');
     expect(pendingScope['headache-sah']).toContain('No acredita diagnóstico de HSA, cierre del aneurisma ni tratamiento realizado.');
     expect(pendingScope['trauma-major-hemorrhage']).toContain('No acredita hemostasia ni transfusión realizadas.');
   });
