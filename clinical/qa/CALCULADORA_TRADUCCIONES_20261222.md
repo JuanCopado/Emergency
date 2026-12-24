@@ -73,7 +73,13 @@ Gemini Hydrogen High, 23/12/2026, sobre `6f197c12` (base `3bfe1361`), solo por l
 | 8. Reintento de carga y original inglés sin rótulo visible | Menor | Confirmado. Corregido |
 | 9. La prueba de miles no cubría español ni portugués | Menor | Confirmado. Corregido |
 
-El código corregido necesita un segundo dictamen.
+### Segundo dictamen del código y relectura de los textos corregidos
+
+24/12/2026, sobre `e9e4c012`. Gemini Hydrogen High, solo por lectura: **FAVORABLE CON SALVEDADES**, sin defectos bloqueantes ni mayores. Confirma, aplicando UAX #9, que en árabe no se invierte nada. Después se corrigieron dos huecos menores del control de cifras: decimales sin cero inicial añadidos y una dosis escrita tras «doi:».
+
+Dos relecturas (Gemini Hydrogen High y Carbon High) de los 67 textos corregidos y del aviso de estado en 13 idiomas, con seis errores de control cada una: detectaron los seis. Quedaron tres detalles menores (adrenalina en español y portugués; «volumen» en un texto coreano), ya corregidos.
+
+Menores sin corregir: el control no detecta una flecha «→» suprimida; el aviso de estado dice que el contenido sin traducir sale en inglés, y en la calculadora solo sale si se pide; «· UCI» queda fijo en el rótulo de bolo en todos los idiomas; el reintento de carga y el aislamiento en árabe no tienen prueba propia.
 
 ## Límites
 
