@@ -2565,6 +2565,19 @@
       "owner_response_literal": "Si",
       "owner_response_date": "2026-12-24",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "soft-tissue-infections",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "FOURNIER-PROFILE-V4-20261224",
+      "current_source": "Profile tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult v3 (Gemini delivery), which cites CIMA 80027 (authorisation revoked on 2023-01-25)",
+      "new_source": "CIMA 80679 and 79295, sections 4.3 to 4.5; Infomed 31785, section 4.4; US labels ANDA219558 and ANDA204764, section 5.3; WSES/SIS-E 2018",
+      "action": "Review-only profile v4 prepared by Claude Code; v3 kept byte for byte. Linezolid is contraindicated with serotonergic agents, including all opioids, unless absolutely necessary; vancomycin plus clindamycin, preferably with meropenem, when opioids are given or planned; revoked product replaced; blood pressure monitoring with vasopressors (FOU-01 to FOU-05). No dose changes. The owner accepted FOU-01 to FOU-05. See qa/FOURNIER_LINEZOLID_OPIOIDS_20261224.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a FOU-01 a FOU-05",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }
