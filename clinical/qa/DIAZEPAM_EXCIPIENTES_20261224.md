@@ -35,5 +35,10 @@ Ficha técnica CIMA 39943 (Valium 5 mg/ml solución inyectable; cada ampolla de 
   - `p1_batch9_new_clinical_alerts_v1.json` (`828 mg/mL`)
   - `UNIFIED_NON_DUPLICATED_ALERTS_CATALOG_51_PROFILES_20261130_v1.json` (`828 mg/mL`)
 
+## Segunda lectura · 24/12/2026
+- **Extracción literal por guion** de la ficha oficial en HTML, sin transcripción a mano (SHA-256 del HTML: `a67ad8b5260e7b044a3d607b76920522bddb4370125fe46768ddc4a75d82da05`; revisión del texto: septiembre de 2025). Frases con cifra de estos dos excipientes: una en §2 (31,4 mg y 828 mg, tras «Cada ampolla de 2 ml contiene 10 mg de diazepam») y cuatro en §4.4 (31,4 mg en cada ampolla de 2 ml, 15,7 mg/1 ml; 828 mg en cada ampolla de 2 ml, 414 mg/1 ml; «equivalente a 828 mg/ml»; «equivalente a 31.4 mg/ml»).
+- **Lectura independiente** de esas frases y de las líneas del perfil por Antigravity (`agy` 1.6.4, `gemini-4-hydrogen-high`, aislado y sin internet): la ficha se contradice en §4.4; los cuatro pasajes del perfil coinciden con la ficha; la cita incoherente está rotulada NO EJECUTABLE; `1656 mg` y `62,8 mg` solo quedan en el registro de la decisión. Dictamen: conforme con la ficha.
+- **Auditoría del cambio** con la misma herramienta y copia de control: favorable, sin hallazgos; el control detectó los diez defectos puestos a propósito, incluidos los dos de este perfil.
+
 ## Límite
-Ficha leída en HTML por un solo lector (dato recibido con el encargo; no releída al aplicar el cambio). Falta una segunda lectura independiente. No es validación clínica: CLINICALLY_PENDING.
+Leída en HTML, no en el PDF ni en imagen. El lector independiente es un modelo, no una persona. No es validación clínica: CLINICALLY_PENDING.

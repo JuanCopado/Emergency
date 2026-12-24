@@ -7,7 +7,7 @@
  "clinical_status": "CLINICALLY_PENDING",
  "release_status": "NO_GO_CLINICAL_RELEASE",
  "runtime_allowed": false,
- "review_status": "Content change (excipient amounts) taken from one HTML reading by a single reader; second independent reading pending; not independent human clinical validation.",
+ "review_status": "Content change (excipient amounts) taken from the official HTML; second reading done on 2026-12-24 (scripted literal extraction, read by an independent model); not independent human clinical validation.",
  "revisions": [
   {
    "profile_id": "tx-alcohol-withdrawal-delirium-tremens-and-wernicke-adult",
