@@ -15,7 +15,7 @@ import {hdaReference} from './hdaReferenceData';
 const key='upper-gi-bleeding';
 // Fixed clock and no recorded extension: the result must not depend on the day the tests run.
 const evidence=vi.hoisted(()=>({extensions:{} as Record<string,unknown>}));
-vi.mock('../../../clinical/references/evidence-review-extensions.json',()=>({default:evidence}));
+vi.mock('../../../clinical/references/evidence-review-extensions.json?raw',()=>({get default(){return JSON.stringify(evidence);}}));
 beforeEach(()=>{evidence.extensions={};vi.useFakeTimers({now:guideDeadline(key,0)-3600000,toFake:['Date']});});
 afterEach(()=>{cleanup();vi.useRealTimers();});
 const episode={blocking:true,conflicts:[],needsReview:[]};
