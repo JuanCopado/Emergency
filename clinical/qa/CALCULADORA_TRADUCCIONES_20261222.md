@@ -55,6 +55,8 @@ Dos lecturas por idioma con modelos Gemini distintos (Hydrogen High y Carbon Hig
 
 Correcciones aplicadas en 10 idiomas. Las de más riesgo: en alemán, un umbral de remifentanilo se leía «por debajo de» en vez de «a»; en ruso, la sigla de creatincinasa significaba aclaramiento de creatinina; en francés, «en amont» en una vena señalaba el lado contrario; en portugués, el plazo de uso podía leerse como «al cabo de 4 horas»; en turco y chino, dos frases eran ambiguas. Los textos corregidos necesitan una nueva lectura.
 
+Por decisión del propietario del 23/12/2026, el literal aprobado en español del aviso de adrenalina fuera de ficha dice «en la ficha técnica local» en lugar de «en RCM local». El resto del literal no cambia; en portugués se mantiene «RCM».
+
 ## Límites
 
 - Un solo lector, el mismo que tradujo. Sin segunda lectura ni revisión por hablante nativo.
