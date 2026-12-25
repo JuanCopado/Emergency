@@ -27,4 +27,4 @@ Registro de evidencia: 131 módulos, 129 GREEN / 2 YELLOW (`clinical-image-inter
 - Vigilancia semanal de fuentes: su flujo no está en `main` y su estado es desconocido; no cubre la AHA (`clinical/qa/CARDIO_NEURO_REFERENCE_REVIEW_20261223.md`).
 - R5-1, R5-2 y G05 siguen abiertos según el histórico; estado no recomprobado en este corte.
 
-Decisiones del propietario: issue #209. Cambios: `clinical/CHANGELOG.md`. Histórico: `docs/coordination/STATE_HISTORICO_20261222.md`.
+Decisiones del propietario: issue #209. Cambios: `clinical/CHANGELOG.md` (cada entrada una sola vez; una prueba lo exige). Histórico: `docs/coordination/STATE_HISTORICO_20261222.md`.

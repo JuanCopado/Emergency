@@ -27,3 +27,16 @@ Un bloque de entradas del 22 al 24 de diciembre, y dos párrafos de las versione
 `clinical/tests/test_changelog_entries_unique.py` falla si una entrada se repite, y dice cuál. Cuatro casos sintéticos fijan qué cuenta como entrada: línea con fecha repetida dentro de un bloque, párrafo de una línea repetido, líneas iguales dentro de párrafos distintos de varias líneas (permitidas) y dos versiones de una entrada con texto distinto (permitidas).
 
 Quien integre una rama y tenga conflicto en este archivo debe dejar cada línea una sola vez.
+
+## Comprobación independiente
+
+Antigravity (`gemini-4-hydrogen-high`), aislado y sin el repositorio, con una copia de control que llevaba ocho errores puestos a propósito. Dos pasadas.
+
+- Primera, sobre `b85d6649`: control 8 de 8. Las 38 líneas quitadas eran idénticas a la copia que queda. Cuatro hallazgos, ninguno de pérdida de contenido: tres frases de esta acta y tres líneas en blanco seguidas. Corregidos en `83efa469`, junto con un recuento de líneas que el auditor no podía comprobar (1413 por 1412).
+- Segunda, sobre `83efa469`: control 8 de 8. Sin hallazgos. Dictamen favorable.
+
+El auditor no pudo comprobar lo que pide el repositorio entero: que la prueba se ejecuta (en local, 5 casos correctos) y qué más toca el cambio (esta acta, una frase de `STATE.md` y sus huellas).
+
+## Después de la comprobación
+
+Las cifras y los números de línea de esta acta son sobre el tronco `fbc1ee68`. El tronco añadió después una entrada (PR #384), que no es copia de ninguna; con ella el archivo queda en 1365 líneas. Las 38 líneas quitadas son las mismas. `STATE.md` avisa de la regla en su última línea.
