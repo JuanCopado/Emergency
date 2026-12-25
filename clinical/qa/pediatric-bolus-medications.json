@@ -82,11 +82,16 @@
       "dose_per_kg_min": 30,
       "dose_per_kg_max": 50,
       "dose_unit": "mg/kg",
-      "max_dose": null,
+      "max_dose": 2000,
+      "max_dose_unit": "mg",
       "route": "IV",
+      "administration": "over 2-4 h; shorter only with severe symptoms, never faster than 10 mg/kg/min",
+      "cautions": [
+        "renal impairment or hypermagnesaemia: check the product label before giving it"
+      ],
       "source_concentration_per_ml": null,
       "concentration_unit": null,
-      "source": "ERC 2025 PLS: consider magnesium sulfate 30-50 mg/kg IV",
+      "source": "ERC 2025 PLS: consider magnesium sulfate 30-50 mg/kg IV; AEMPS SmPC 78350 and 23622: single maximum 2 g; AEMPS SmPC 89749 and INFARMED RCM Basi: maximum rate; RCH Hypomagnesaemia, November 2021: 2-4 h, maximum 8 mmol (about 2 g)",
       "status": "source_verified_range_only"
     },
     {
@@ -120,25 +125,49 @@
       "id": "rsi-ketamine",
       "drug": "ketamine",
       "indication": "pediatric emergency intubation induction",
-      "dose_per_kg_min": 1,
+      "dose_per_kg_min": 0.5,
       "dose_per_kg_max": 2,
       "dose_unit": "mg/kg",
       "route": "IV",
+      "cautions": [
+        "shock or unstable child: marked dose reduction, lower end of the range; any induction drug can cause acute hypotension"
+      ],
       "source_concentration_per_ml": null,
-      "source": "Malaysia Ministry of Health Paediatric Protocols 5th ed 2025: ketamine 1-2 mg/kg IV",
+      "source": "RCH Emergency airway management, March 2021 (module pediatric-airway-rsi): ketamine 0.5-2 mg/kg",
       "status": "source_verified_range_only"
     },
     {
       "id": "rsi-rocuronium",
       "drug": "rocuronium",
       "indication": "pediatric emergency intubation neuromuscular blockade",
-      "dose_per_kg_min": 1,
-      "dose_per_kg_max": 2,
+      "dose_per_kg_min": 1.2,
+      "dose_per_kg_max": 1.6,
       "dose_unit": "mg/kg",
       "route": "IV",
+      "cautions": [
+        "off-label: the AEMPS, INFARMED and FDA labels do not recommend rocuronium for rapid sequence intubation in children",
+        "paralysis can outlast induction and gives no sedation or analgesia"
+      ],
       "source_concentration_per_ml": null,
-      "source": "Malaysia Ministry of Health Paediatric Protocols 5th ed 2025: rocuronium 1-2 mg/kg IV",
+      "source": "RCH Emergency airway management, March 2021 (module pediatric-airway-rsi): rocuronium 1.2-1.6 mg/kg",
       "status": "source_verified_range_only"
+    },
+    {
+      "id": "rsi-succinylcholine-lt1",
+      "drug": "succinylcholine",
+      "indication": "pediatric emergency intubation neuromuscular blockade when not contraindicated",
+      "dose_per_kg": 2,
+      "dose_unit": "mg/kg",
+      "route": "IV",
+      "cautions": [
+        "undiagnosed myopathy, for example Duchenne, can cause hyperkalaemic cardiac arrest: only for emergency intubation",
+        "contraindicated with hyperkalaemia or risk of potassium release, skeletal myopathy, denervation, or personal or family malignant hyperthermia",
+        "bradycardia or asystole, more often after a second dose",
+        "the pre-filled syringe marketed in Portugal (Aguettant) is not for children under 12 years"
+      ],
+      "source_concentration_per_ml": null,
+      "source": "AEMPS SmPC 84088, May 2025: under 1 year 2 mg/kg IV; FDA Quelicin label: 2 mg/kg in infants",
+      "status": "source_verified_dose_only"
     },
     {
       "id": "rsi-succinylcholine",
@@ -148,9 +177,31 @@
       "dose_per_kg_max": 2,
       "dose_unit": "mg/kg",
       "route": "IV",
+      "cautions": [
+        "undiagnosed myopathy, for example Duchenne, can cause hyperkalaemic cardiac arrest: only for emergency intubation",
+        "contraindicated with hyperkalaemia or risk of potassium release, skeletal myopathy, denervation, or personal or family malignant hyperthermia",
+        "bradycardia or asystole, more often after a second dose",
+        "the pre-filled syringe marketed in Portugal (Aguettant) is not for children under 12 years"
+      ],
       "source_concentration_per_ml": null,
-      "source": "Malaysia Ministry of Health Paediatric Protocols 5th ed 2025: succinylcholine 1-2 mg/kg IV",
+      "source": "AEMPS SmPC 84088, May 2025: 1 to 12 years 1-2 mg/kg IV",
       "status": "source_verified_range_only"
+    },
+    {
+      "id": "rsi-succinylcholine-12to17",
+      "drug": "succinylcholine",
+      "indication": "pediatric emergency intubation neuromuscular blockade when not contraindicated",
+      "dose_per_kg": 1,
+      "dose_unit": "mg/kg",
+      "route": "IV",
+      "cautions": [
+        "undiagnosed myopathy, for example Duchenne, can cause hyperkalaemic cardiac arrest: only for emergency intubation",
+        "contraindicated with hyperkalaemia or risk of potassium release, skeletal myopathy, denervation, or personal or family malignant hyperthermia",
+        "bradycardia or asystole, more often after a second dose"
+      ],
+      "source_concentration_per_ml": null,
+      "source": "AEMPS SmPC 84088, May 2025, and INFARMED RCM Aguettant, 2019: over 12 years 1 mg/kg IV; FDA Quelicin label: 1 mg/kg in adolescents",
+      "status": "source_verified_dose_only"
     },
     {
       "id": "pain-paracetamol-po",

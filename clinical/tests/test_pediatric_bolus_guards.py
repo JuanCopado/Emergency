@@ -48,7 +48,9 @@ AGE_BANDS = (  # entry, band, dose or dose range for 10 kg
     ("urticaria-cetirizine-6to11mo", ("2026-05-15", "2025-11-16", "2026-05-16", "2025-11-15"), 2.5),
     ("gastroenteritis-ondansetron-single-dose", ("2026-05-15", None, "2026-05-16", None), 1.5),
     ("acute-asthma-ipratropium", ("2026-10-15", "2014-11-16", "2026-10-16", "2014-11-15"), 250),
+    ("rsi-succinylcholine-lt1", ("2026-10-15", "2025-11-16", "2026-10-16", "2025-11-15"), 20),
     ("rsi-succinylcholine", ("2025-11-15", "2014-11-16", "2025-11-16", "2014-11-15"), [10, 20]),
+    ("rsi-succinylcholine-12to17", ("2014-11-15", "2008-11-16", "2014-11-16", "2008-11-15"), 10),
     ("croup-dexamethasone-severe", ("2026-05-15", None, "2026-05-16", None), 6),
     ("asthma-dexamethasone", ("2025-11-15", "2014-11-16", "2025-11-16", "2014-11-15"), [3, 6]),
 )
@@ -109,6 +111,51 @@ class BolusGuards(unittest.TestCase):
                 result = calculate(entry, 10)
                 self.assertTrue("dose" in result or "dose_range" in result)
                 self.assertNotIn("eligibility", result)
+
+    def test_succinylcholine_has_exactly_one_dose_at_every_age(self):
+        entries = sorted(entry for entry in load_registry() if entry.startswith("rsi-succinylcholine"))
+        self.assertEqual(len(entries), 3)
+        for months in range(1, 18 * 12):
+            year, month = divmod(2026 * 12 + 10 - months, 12)
+            answers = []
+            for entry in entries:
+                try:
+                    answers.append(calculate(entry, 10, context=born(date(year, month + 1, 15).isoformat())))
+                except ValueError as error:
+                    self.assertIn("OUTSIDE_VERIFIED_AGE_SCOPE", str(error))
+            with self.subTest(months=months):
+                self.assertEqual(len(answers), 1)
+                expected = 20 if months < 12 else 10 if months >= 144 else [10, 20]
+                self.assertEqual(answers[0].get("dose", answers[0].get("dose_range")), expected)
+
+    def test_intubation_ranges_match_the_pediatric_airway_module(self):
+        module = (ROOT / "modules/procedures-pharmacology.md").read_text(encoding="utf-8")
+        airway = module.split("\n## pediatric-airway-rsi\n")[1].split("\n## ")[0]
+        for entry, printed, expected in (
+            ("rsi-ketamine", "ketamine **0.5--2 mg/kg IV**", [5, 20]),
+            ("rsi-rocuronium", "rocuronium **1.2--1.6 mg/kg IV**", [12, 16]),
+        ):
+            with self.subTest(entry=entry):
+                self.assertIn(printed, airway)
+                for shown, dose in zip(calculate(entry, 10)["dose_range"], expected, strict=True):
+                    self.assertAlmostEqual(shown, dose)
+
+    def test_magnesium_for_hypomagnesemia_never_exceeds_two_grams(self):
+        for weight, expected in ((10, [300, 500]), (40, [1200, 2000]), (41, [1230, 2000]), (70, [2000, 2000])):
+            with self.subTest(weight=weight):
+                self.assertEqual(calculate("hypomagnesemia-magnesium", weight)["dose_range"], expected)
+        administration = calculate("hypomagnesemia-magnesium", 10)["administration"]
+        for condition in ("over 2-4 h", "severe symptoms", "10 mg/kg/min"):
+            self.assertIn(condition, administration)
+
+    def test_intubation_drugs_show_their_main_hazard(self):
+        dates = {entry: born(band[0]) for entry, band, _dose in AGE_BANDS}
+        for entry, hazard in (
+            ("rsi-ketamine", "marked dose reduction"), ("rsi-rocuronium", "do not recommend"), ("rsi-succinylcholine-lt1", "hyperkalaemi"),
+            ("rsi-succinylcholine", "hyperkalaemi"), ("rsi-succinylcholine-12to17", "hyperkalaemi"),
+        ):
+            with self.subTest(entry=entry):
+                self.assertIn(hazard, " ".join(calculate(entry, 10, context=dates.get(entry))["cautions"]))
 
     def test_potassium_dose_is_never_shown_without_its_rate_and_indication(self):
         result = calculate("severe-hypokalemia-potassium", 10)

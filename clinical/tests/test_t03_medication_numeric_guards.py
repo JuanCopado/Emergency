@@ -31,6 +31,7 @@ YOUNGER_CONTEXTS = {
 BOLUS_BIRTHS = {
     'gastroenteritis-ors-rehydration': '2024-11-15', 'asthma-prednisolone-lt2': '2026-02-15',
     'asthma-prednisolone-2to5': '2021-11-15', 'urticaria-cetirizine-6to11mo': '2026-02-15',
+    'rsi-succinylcholine-lt1': '2026-02-15', 'rsi-succinylcholine-12to17': '2012-11-15',
 }
 BAD = [float('nan'), float('inf'), float('-inf'), True, False, '2', None, {}, [], -1, 10**400]
 
@@ -64,7 +65,7 @@ class PediatricTotalDoseUnits(unittest.TestCase):
         self.assertEqual((capped['dose'], capped['dose_unit'], capped['volume_ml']), (.5, 'mg', .5))
         fluid = bolus('hypoglycemia-dextrose10', 20)
         self.assertEqual((fluid['dose'], fluid['dose_unit'], fluid['volume_ml']), (4, 'g', 40))
-        self.assertEqual(bolus('rsi-ketamine', 20)['dose_range'], [20, 40])
+        self.assertEqual(bolus('rsi-ketamine', 20)['dose_range'], [10, 40])
         self.assertEqual(bolus('acute-asthma-ipratropium', 18, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})['dose_unit'], 'micrograms nebulized')
 
     def test_cli_json_exposes_total_and_reference_units_separately(self):

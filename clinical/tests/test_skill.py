@@ -1623,7 +1623,7 @@ class ModularCoreTests(unittest.TestCase):
         k = pediatric_bolus_calculate('severe-hypokalemia-potassium', 20)
         self.assertAlmostEqual(k['dose'], 20.0)
         rsi = pediatric_bolus_calculate('rsi-ketamine', 20)
-        self.assertEqual(rsi['dose_range'], [20.0, 40.0])
+        self.assertEqual(rsi['dose_range'], [10.0, 40.0])
 
     def test_v136_pediatric_bolus_caps_and_fixed_doses(self):
         ana = pediatric_bolus_calculate('anaphylaxis-epinephrine-im', 80)
