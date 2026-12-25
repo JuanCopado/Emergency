@@ -7,7 +7,7 @@
   "es": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -15,16 +15,16 @@
      "text": "Alcance: soporte con hemoderivados en niños con hemorragia aguda o traumatismo y prescripción de componentes por peso. Separar la **hemorragia crítica** de la transfusión estable o sin sangrado; no aplicar una velocidad lenta de transfusión rutinaria a la exanguinación."
     },
     {
-     "source": "7e51bc81",
-     "text": "**Hemorragia masiva:** controlar primero el sangrado externo o interno, activar la vía de hemorragia masiva e implicar pronto a cirugía, radiología intervencionista y medicina transfusional. ERC/RCUK 2025: minimizar el cristaloide en el shock hemorrágico (**máximo de unos 20 mL/kg**) y administrar hemoderivados o sangre total en cuanto estén disponibles."
+     "source": "08d04772",
+     "text": "**Hemorragia masiva:** controlar primero el sangrado externo o interno, activar la vía de hemorragia masiva e implicar pronto a cirugía, radiología intervencionista y medicina transfusional. ERC/RCUK 2025: minimizar el cristaloide en el shock hemorrágico (**máx. 20 mL/kg**) y administrar hemoderivados o sangre total en cuanto estén disponibles."
     },
     {
      "source": "349f6017",
      "text": "**Sangre inicial en traumatismo:** la guía de trauma del RCH usa concentrado de hematíes **10 mL/kg** cuando hay sangrado visible persistente o sospecha de sangrado oculto con circulación inadecuada. Tratarlo como referencia precoz en trauma, no como un paquete completo de transfusión masiva."
     },
     {
-     "source": "d7b7fc06",
-     "text": "**TXA (ácido tranexámico):** ERC/RCUK 2025: en traumatismo que requiere transfusión o hemorragia con riesgo vital, administrar **15–20 mg/kg IV, máx. 1 g en 10 min**, seguido de **2 mg/kg/h** durante al menos **8 h o hasta que cese el sangrado**, lo antes posible y dentro de las 3 h desde la lesión. No duplicar otra pauta de TXA procedente de un documento local antiguo de hemorragia masiva."
+     "source": "906b6bd1",
+     "text": "**TXA (ácido tranexámico):** ERC/RCUK 2025: en traumatismo que requiere transfusión o hemorragia con riesgo vital, administrar **15–20 mg/kg IV, máx. 1 g en 10 min**, seguido de **2 mg/kg/h** (la guía RCUK 2025 recoge aquí **máx. 1 g**, sin decir si es por hora o en total, incompleto para ese límite; ERC no indica ese máximo: 3I-MT07, 3I-MT16 en `pediatric-major-trauma`) durante al menos **8 h o hasta que cese el sangrado**, lo antes posible y, como máximo, en las primeras 3 h (no se indica desde cuándo se cuentan). [Nota de seguridad, no impresa en esta página: en el traumatismo contar las 3 h desde la lesión, no desde la llegada.] No duplicar otra pauta de TXA procedente de un documento local antiguo de hemorragia masiva."
     },
     {
      "source": "a19db624",
@@ -67,8 +67,8 @@
      "text": "**Ejemplos resueltos:** paciente traumático de 12 kg -> referencia inicial de hematíes **120 mL**. Niño estable de 10 kg con Hb 60 g/L y Hb deseada 80 g/L -> `10 x 0,5 x 20 = 100 mL de hematíes`; a 5 mL/kg/h = **50 mL/h**, unas 2 h. Niño de 12 kg que requiere PFC 10–20 mL/kg -> **120–240 mL**. Crioprecipitado 5–10 mL/kg -> **60–120 mL**."
     },
     {
-     "source": "b35411b2",
-     "text": "**Aclaración del tope de TXA:** en la referencia ERC 2025 seleccionada, el máximo de 1 g corresponde a la dosis de carga. Esa frase no establece un tope horario ni acumulado de mantenimiento; no inventarlo ni trasladar el tope de carga a la perfusión. Usar una preparación respaldada por la fuente y la duración prescrita; esta revisión de texto no amplía los registros automatizados de fármacos."
+     "source": "bed988cb",
+     "text": "**Aclaración del tope de TXA:** en la referencia ERC 2025, el máximo de 1 g corresponde a la dosis de carga. Esa frase no establece un tope horario ni acumulado de mantenimiento; no inventarlo ni trasladar el tope de carga a la perfusión. La guía RCUK 2025 recoge su propio **máx. 1 g** en la perfusión, sin decir si es por hora o en total (3I-MT16 en `pediatric-major-trauma`); conservar ambas, identificadas. Usar una preparación respaldada por la fuente y la duración prescrita; esta revisión de texto no amplía los registros automatizados de fármacos."
     },
     {
      "source": "df57b259",
@@ -79,7 +79,7 @@
   "pt": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -87,16 +87,16 @@
      "text": "Âmbito: suporte com hemoderivados em crianças com hemorragia aguda ou trauma e prescrição de componentes por peso. Separar a **hemorragia crítica** da transfusão estável ou sem hemorragia; não aplicar uma velocidade de transfusão lenta de rotina à exsanguinação."
     },
     {
-     "source": "7e51bc81",
-     "text": "**Hemorragia maciça:** controlar primeiro a hemorragia externa ou interna, ativar a via de hemorragia maciça e envolver precocemente cirurgia, radiologia de intervenção e medicina transfusional. ERC/RCUK 2025: minimizar o cristaloide no choque hemorrágico (**máximo de cerca de 20 mL/kg**) e administrar hemoderivados ou sangue total logo que disponíveis."
+     "source": "08d04772",
+     "text": "**Hemorragia maciça:** controlar primeiro a hemorragia externa ou interna, ativar a via de hemorragia maciça e envolver precocemente cirurgia, radiologia de intervenção e medicina transfusional. ERC/RCUK 2025: minimizar o cristaloide no choque hemorrágico (**máx. 20 mL/kg**) e administrar hemoderivados ou sangue total logo que disponíveis."
     },
     {
      "source": "349f6017",
      "text": "**Sangue inicial no trauma:** a orientação de trauma do RCH usa concentrado eritrocitário **10 mL/kg** quando há hemorragia visível persistente ou suspeita de hemorragia oculta com circulação inadequada. Tratar como referência precoce no trauma, não como um pacote completo de transfusão maciça."
     },
     {
-     "source": "d7b7fc06",
-     "text": "**TXA (ácido tranexâmico):** ERC/RCUK 2025: no trauma que necessita de transfusão ou hemorragia com risco de vida, administrar **15–20 mg/kg IV, máx. 1 g em 10 min**, seguido de **2 mg/kg/h** durante pelo menos **8 h ou até a hemorragia parar**, o mais cedo possível e nas 3 h após a lesão. Não duplicar outro esquema de TXA de um documento local antigo de hemorragia maciça."
+     "source": "906b6bd1",
+     "text": "**TXA (ácido tranexâmico):** ERC/RCUK 2025: no trauma que necessita de transfusão ou hemorragia com risco de vida, administrar **15–20 mg/kg IV, máx. 1 g em 10 min**, seguido de **2 mg/kg/h** (a orientação RCUK 2025 indica aqui **máx. 1 g**, sem dizer se é por hora ou no total, incompleto quanto a esse limite; o ERC não indica esse máximo: 3I-MT07, 3I-MT16 em `pediatric-major-trauma`) durante pelo menos **8 h ou até a hemorragia parar**, o mais cedo possível e, no máximo, nas primeiras 3 h (ponto de partida não indicado). [Nota de segurança, não impressa nesta página: no trauma contar as 3 h desde a lesão, não desde a chegada.] Não duplicar outro esquema de TXA de um documento local antigo de hemorragia maciça."
     },
     {
      "source": "a19db624",
@@ -139,8 +139,8 @@
      "text": "**Exemplos resolvidos:** doente de trauma com 12 kg -> referência inicial de eritrócitos **120 mL**. Criança estável de 10 kg com Hb 60 g/L e Hb desejada 80 g/L -> `10 x 0,5 x 20 = 100 mL de eritrócitos`; a 5 mL/kg/h = **50 mL/h**, cerca de 2 h. Criança de 12 kg que necessita de PFC 10–20 mL/kg -> **120–240 mL**. Crioprecipitado 5–10 mL/kg -> **60–120 mL**."
     },
     {
-     "source": "b35411b2",
-     "text": "**Esclarecimento do limite de TXA:** na referência ERC 2025 selecionada, o máximo de 1 g está associado à dose de carga. Essa frase não estabelece limite horário nem cumulativo de manutenção; não o inventar nem transferir o limite da carga para a perfusão. Usar uma preparação suportada pela fonte e a duração prescrita; esta revisão de texto não alarga os registos automatizados de fármacos."
+     "source": "bed988cb",
+     "text": "**Esclarecimento do limite de TXA:** na referência ERC 2025, o máximo de 1 g está associado à dose de carga. Essa frase não estabelece limite horário nem cumulativo de manutenção; não o inventar nem transferir o limite da carga para a perfusão. A orientação RCUK 2025 indica o seu próprio **máx. 1 g** na perfusão, sem dizer se é por hora ou no total (3I-MT16 em `pediatric-major-trauma`); manter ambas, identificadas. Usar uma preparação suportada pela fonte e a duração prescrita; esta revisão de texto não alarga os registos automatizados de fármacos."
     },
     {
      "source": "df57b259",
@@ -151,7 +151,7 @@
   "zh": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -159,16 +159,16 @@
      "text": "范围：急性出血/创伤儿童的血制品支持及按体重开具的成分输血。将**危重出血**与稳定/无出血患儿的输血区分开；不要对失血性休克采用常规的慢速输血速度。"
     },
     {
-     "source": "7e51bc81",
-     "text": "**大出血：**首先控制外部/内部出血，启动大出血路径，并尽早联系外科、介入放射科和输血医学科。ERC/RCUK 2025：出血性休克时尽量减少晶体液（**最多约 20 mL/kg**），一旦可用即给予血制品或全血。"
+     "source": "08d04772",
+     "text": "**大出血：**首先控制外部/内部出血，启动大出血路径，并尽早联系外科、介入放射科和输血医学科。ERC/RCUK 2025：出血性休克时尽量减少晶体液（**最多 20 mL/kg**），一旦可用即给予血制品或全血。"
     },
     {
      "source": "349f6017",
      "text": "**创伤初始用血：**RCH 创伤指南在持续可见出血，或怀疑隐匿性出血且循环不足时使用浓缩红细胞 **10 mL/kg**。将其视为早期创伤参考，而非完整的大量输血包。"
     },
     {
-     "source": "d7b7fc06",
-     "text": "**TXA：**ERC/RCUK 2025：需要输血的创伤或危及生命的出血，给予 **15--20 mg/kg 静脉注射，最大 1 g，用时 10 min**，随后 **2 mg/kg/h**，持续至少 **8 h 或直至出血停止**，尽早并在受伤后 3 h 内开始。不要重复使用旧版本地大出血文件中的另一种 TXA 方案。"
+     "source": "906b6bd1",
+     "text": "**TXA：**ERC/RCUK 2025：需要输血的创伤或危及生命的出血，给予 **15--20 mg/kg 静脉注射，最大 1 g，用时 10 min**，随后 **2 mg/kg/h**（RCUK 2025 指南在此载明**最大 1 g**，但未说明是每小时还是总量，该上限信息不完整；ERC 无此上限：`pediatric-major-trauma` 中的 3I-MT07、3I-MT16），持续至少 **8 h 或直至出血停止**，尽早开始，最迟不超过 3 h（起算点未印出）。[安全提示，本页未印出：创伤时 3 h 应从受伤时起算，而非从到院时起算。] 不要重复使用旧版本地大出血文件中的另一种 TXA 方案。"
     },
     {
      "source": "a19db624",
@@ -211,8 +211,8 @@
      "text": "**计算示例：**12 kg 创伤患者 -> 初始红细胞参考量 **120 mL**。稳定的 10 kg 儿童，Hb 60 g/L，期望 Hb 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC`；按 5 mL/kg/h = **50 mL/h**，约 2 h。12 kg 儿童需 FFP 10--20 mL/kg -> **120--240 mL**。冷沉淀 5--10 mL/kg -> **60--120 mL**。"
     },
     {
-     "source": "b35411b2",
-     "text": "**TXA 上限说明：**在所选的 ERC 2025 参考中，1 g 最大量针对的是负荷剂量。该句并未规定每小时或累计维持剂量上限；不要自行设定，也不要把负荷剂量上限套用于持续输注。使用有来源支持的配制和处方疗程；本次文本审核不扩展自动化药物登记库。"
+     "source": "bed988cb",
+     "text": "**TXA 上限说明：**在 ERC 2025 参考中，1 g 最大量针对的是负荷剂量。该句并未规定每小时或累计维持剂量上限；不要自行设定，也不要把负荷剂量上限套用于持续输注。RCUK 2025 指南对持续输注载明了其自身的**最大 1 g**，但未说明是每小时还是总量（`pediatric-major-trauma` 中的 3I-MT16）；两者均保留并标明来源。使用有来源支持的配制和处方疗程；本次文本审核不扩展自动化药物登记库。"
     },
     {
      "source": "df57b259",
@@ -223,7 +223,7 @@
   "fr": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -231,16 +231,16 @@
      "text": "Champ d'application : soutien transfusionnel en produits sanguins chez l'enfant présentant une hémorragie/un traumatisme aigu et prescription des composants en fonction du poids. Distinguer le **saignement critique** de la transfusion chez l'enfant stable/non hémorragique ; ne pas appliquer un débit de transfusion lent habituel à une exsanguination."
     },
     {
-     "source": "7e51bc81",
-     "text": "**Hémorragie massive :** contrôler d'abord le saignement externe/interne, activer le parcours d'hémorragie massive et impliquer précocement la chirurgie/la radiologie interventionnelle/la médecine transfusionnelle. ERC/RCUK 2025 : limiter les cristalloïdes dans le choc hémorragique (**maximum environ 20 mL/kg**) et administrer des produits sanguins ou du sang total dès qu'ils sont disponibles."
+     "source": "08d04772",
+     "text": "**Hémorragie massive :** contrôler d'abord le saignement externe/interne, activer le parcours d'hémorragie massive et impliquer précocement la chirurgie/la radiologie interventionnelle/la médecine transfusionnelle. ERC/RCUK 2025 : réduire au minimum les cristalloïdes dans le choc hémorragique (**max. 20 mL/kg**) et administrer des produits sanguins ou du sang total dès qu'ils sont disponibles."
     },
     {
      "source": "349f6017",
      "text": "**Sang initial en traumatologie :** les recommandations de traumatologie du RCH utilisent des concentrés de globules rouges **10 mL/kg** en cas de saignement visible persistant ou de saignement occulte suspecté avec circulation inadéquate. Considérer ceci comme une référence précoce en traumatologie, et non comme un pack complet de transfusion massive."
     },
     {
-     "source": "d7b7fc06",
-     "text": "**Acide tranexamique (TXA) :** ERC/RCUK 2025 : en cas de traumatisme nécessitant une transfusion ou d'hémorragie menaçant le pronostic vital, administrer **15--20 mg/kg IV, max 1 g en 10 min**, puis **2 mg/kg/h** pendant au moins **8 h ou jusqu'à l'arrêt du saignement**, le plus tôt possible et dans les 3 h suivant la blessure. Ne pas dupliquer un schéma de TXA différent issu d'un document local plus ancien sur l'hémorragie massive."
+     "source": "906b6bd1",
+     "text": "**Acide tranexamique (TXA) :** ERC/RCUK 2025 : en cas de traumatisme nécessitant une transfusion ou d'hémorragie menaçant le pronostic vital, administrer **15--20 mg/kg IV, max 1 g en 10 min**, puis **2 mg/kg/h** (la recommandation RCUK 2025 indique ici **max. 1 g**, sans préciser s'il s'agit d'un maximum par heure ou au total, donc incomplète pour cette limite ; l'ERC n'indique pas ce maximum : 3I-MT07, 3I-MT16 dans `pediatric-major-trauma`) pendant au moins **8 h ou jusqu'à l'arrêt du saignement**, le plus tôt possible et au plus tard dans les 3 h (point de départ non imprimé). [Note de sécurité, non imprimée sur cette page : en traumatologie, compter les 3 h à partir de la blessure, et non de l'arrivée.] Ne pas dupliquer un schéma de TXA différent issu d'un document local plus ancien sur l'hémorragie massive."
     },
     {
      "source": "a19db624",
@@ -283,8 +283,8 @@
      "text": "**Exemples chiffrés :** patient traumatisé de 12 kg -> référence initiale de CGR **120 mL**. Enfant stable de 10 kg avec Hb 60 g/L et Hb souhaitée 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC` ; à 5 mL/kg/h = **50 mL/h**, environ 2 h. Un enfant de 12 kg nécessitant du PFC 10--20 mL/kg -> **120--240 mL**. Cryoprécipité 5--10 mL/kg -> **60--120 mL**."
     },
     {
-     "source": "b35411b2",
-     "text": "**Précision sur le plafond du TXA :** dans la référence ERC 2025 retenue, le maximum de 1 g est associé à la dose de charge. Aucun plafond horaire/cumulé d'entretien n'est établi par cette phrase ; ne pas en inventer un ni transférer le plafond de la dose de charge à la perfusion. Utiliser une préparation étayée par une source et la durée prescrite ; les registres automatisés de médicaments ne sont pas étendus par cette relecture du texte."
+     "source": "bed988cb",
+     "text": "**Précision sur le plafond du TXA :** dans la référence ERC 2025, le maximum de 1 g est associé à la dose de charge. Aucun plafond horaire/cumulé d'entretien n'est établi par cette phrase ; ne pas en inventer un ni transférer le plafond de la dose de charge à la perfusion. La recommandation RCUK 2025 indique son propre **max. 1 g** sur la perfusion, sans préciser s'il s'agit d'un maximum par heure ou au total (3I-MT16 dans `pediatric-major-trauma`) ; conserver les deux, avec leur identification. Utiliser une préparation étayée par une source et la durée prescrite ; les registres automatisés de médicaments ne sont pas étendus par cette relecture du texte."
     },
     {
      "source": "df57b259",
@@ -295,7 +295,7 @@
   "de": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -303,16 +303,16 @@
      "text": "Geltungsbereich: Unterstützung mit Blutprodukten bei Kindern mit akuter Blutung/Trauma und gewichtsbasierte Verordnung von Blutkomponenten. **Kritische Blutung** von stabiler/nicht blutender Transfusion trennen; bei Verbluten keine routinemäßige langsame Transfusionsrate anwenden."
     },
     {
-     "source": "7e51bc81",
-     "text": "**Massivblutung:** zuerst externe/interne Blutung kontrollieren, den Massivblutungspfad aktivieren und frühzeitig Chirurgie/interventionelle Radiologie/Transfusionsmedizin einbeziehen. ERC/RCUK 2025: Kristalloide beim hämorrhagischen Schock minimieren (**maximal etwa 20 mL/kg**) und Blutprodukte oder Vollblut geben, sobald verfügbar."
+     "source": "08d04772",
+     "text": "**Massivblutung:** zuerst externe/interne Blutung kontrollieren, den Massivblutungspfad aktivieren und frühzeitig Chirurgie/interventionelle Radiologie/Transfusionsmedizin einbeziehen. ERC/RCUK 2025: Kristalloide beim hämorrhagischen Schock minimieren (**max. 20 mL/kg**) und Blutprodukte oder Vollblut geben, sobald verfügbar."
     },
     {
      "source": "349f6017",
      "text": "**Initiales Blut beim Trauma:** die RCH-Traumaleitlinie verwendet Erythrozytenkonzentrat **10 mL/kg** bei anhaltender sichtbarer Blutung oder Verdacht auf okkulte Blutung mit unzureichender Zirkulation. Dies als frühe Trauma-Referenz behandeln, nicht als vollständiges Massivtransfusionspaket."
     },
     {
-     "source": "d7b7fc06",
-     "text": "**TXA:** ERC/RCUK 2025: bei Trauma mit Transfusionsbedarf oder lebensbedrohlicher Blutung **15--20 mg/kg IV, max 1 g über 10 min** geben, dann **2 mg/kg/h** für mindestens **8 h oder bis die Blutung stoppt**, so früh wie möglich und innerhalb von 3 h nach der Verletzung. Kein abweichendes TXA-Schema aus einem älteren lokalen Massivblutungsdokument zusätzlich anwenden."
+     "source": "906b6bd1",
+     "text": "**TXA:** ERC/RCUK 2025: bei Trauma mit Transfusionsbedarf oder lebensbedrohlicher Blutung **15--20 mg/kg IV, max 1 g über 10 min** geben, dann **2 mg/kg/h** (die RCUK-2025-Leitlinie nennt hier **max. 1 g**, ohne anzugeben, ob pro Stunde oder insgesamt, und ist für diese Grenze unvollständig; ERC nennt diese nicht: 3I-MT07, 3I-MT16 in `pediatric-major-trauma`) für mindestens **8 h oder bis die Blutung stoppt**, so früh wie möglich und spätestens innerhalb von 3 h (Startpunkt nicht gedruckt). [Sicherheitshinweis, nicht auf dieser Seite gedruckt: beim Trauma die 3 h ab der Verletzung zählen, nicht ab dem Eintreffen.] Kein abweichendes TXA-Schema aus einem älteren lokalen Massivblutungsdokument zusätzlich anwenden."
     },
     {
      "source": "a19db624",
@@ -355,8 +355,8 @@
      "text": "**Rechenbeispiele:** Traumapatient mit 12 kg -> initiale EK-Referenz **120 mL**. Stabiles Kind mit 10 kg, Hb 60 g/L und gewünschtem Hb 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC`; bei 5 mL/kg/h = **50 mL/h**, etwa 2 h. Ein Kind mit 12 kg, das FFP 10--20 mL/kg benötigt -> **120--240 mL**. Kryopräzipitat 5--10 mL/kg -> **60--120 mL**."
     },
     {
-     "source": "b35411b2",
-     "text": "**Klarstellung zur TXA-Obergrenze:** in der gewählten ERC-2025-Referenz bezieht sich das Maximum von 1 g auf die Initialdosis. Durch diesen Satz wird keine stündliche/kumulative Obergrenze für die Erhaltungstherapie festgelegt; keine erfinden und die Obergrenze der Initialdosis nicht auf die Infusion übertragen. Eine quellengestützte Zubereitung und die verordnete Dauer verwenden; die automatisierten Arzneimittelregister werden durch diese Textüberprüfung nicht erweitert."
+     "source": "bed988cb",
+     "text": "**Klarstellung zur TXA-Obergrenze:** in der ERC-2025-Referenz bezieht sich das Maximum von 1 g auf die Initialdosis. Durch diesen Satz wird keine stündliche/kumulative Obergrenze für die Erhaltungstherapie festgelegt; keine erfinden und die Obergrenze der Initialdosis nicht auf die Infusion übertragen. Die RCUK-2025-Leitlinie nennt ihr eigenes **max. 1 g** für die Infusion, ohne anzugeben, ob pro Stunde oder insgesamt (3I-MT16 in `pediatric-major-trauma`); beide gekennzeichnet beibehalten. Eine quellengestützte Zubereitung und die verordnete Dauer verwenden; die automatisierten Arzneimittelregister werden durch diese Textüberprüfung nicht erweitert."
     },
     {
      "source": "df57b259",
@@ -367,7 +367,7 @@
   "it": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -375,16 +375,16 @@
      "text": "Ambito: supporto con emocomponenti per bambini con emorragia acuta/trauma e prescrizione dei componenti in base al peso. Distinguere il **sanguinamento critico** dalla trasfusione stabile/senza sanguinamento; non applicare una velocità di trasfusione lenta di routine all'emorragia esanguinante."
     },
     {
-     "source": "7e51bc81",
-     "text": "**Emorragia massiva:** controllare prima il sanguinamento esterno/interno, attivare il percorso di emorragia massiva e coinvolgere precocemente chirurgia/radiologia interventistica/medicina trasfusionale. ERC/RCUK 2025: ridurre al minimo i cristalloidi nello shock emorragico (**massimo circa 20 mL/kg**) e somministrare emocomponenti o sangue intero non appena disponibili."
+     "source": "08d04772",
+     "text": "**Emorragia massiva:** controllare prima il sanguinamento esterno/interno, attivare il percorso di emorragia massiva e coinvolgere precocemente chirurgia/radiologia interventistica/medicina trasfusionale. ERC/RCUK 2025: ridurre al minimo i cristalloidi nello shock emorragico (**max. 20 mL/kg**) e somministrare emocomponenti o sangue intero non appena disponibili."
     },
     {
      "source": "349f6017",
      "text": "**Sangue iniziale nel trauma:** le indicazioni RCH sul trauma utilizzano emazie concentrate **10 mL/kg** in presenza di sanguinamento visibile in corso o sospetto sanguinamento occulto con circolo inadeguato. Considerarlo un riferimento precoce per il trauma, non un pacchetto completo di trasfusione massiva."
     },
     {
-     "source": "d7b7fc06",
-     "text": "**TXA:** ERC/RCUK 2025: nel trauma che richiede trasfusione o nell'emorragia potenzialmente letale, somministrare **15--20 mg/kg IV, max 1 g in 10 min**, poi **2 mg/kg/h** per almeno **8 h o fino all'arresto del sanguinamento**, il più presto possibile ed entro 3 h dal trauma. Non duplicare un diverso regime di TXA tratto da un documento locale di emorragia massiva più vecchio."
+     "source": "906b6bd1",
+     "text": "**TXA:** ERC/RCUK 2025: nel trauma che richiede trasfusione o nell'emorragia potenzialmente letale, somministrare **15--20 mg/kg IV, max 1 g in 10 min**, poi **2 mg/kg/h** (la linea guida RCUK 2025 riporta qui **max. 1 g**, senza dire se per ora o in totale, ed è incompleta per tale limite; ERC non riporta tale massimo: 3I-MT07, 3I-MT16 in `pediatric-major-trauma`) per almeno **8 h o fino all'arresto del sanguinamento**, il più presto possibile e al più tardi entro 3 h (punto di partenza non stampato). [Nota di sicurezza, non stampata in questa pagina: nel trauma contare le 3 h dal trauma, non dall'arrivo.] Non duplicare un diverso regime di TXA tratto da un documento locale di emorragia massiva più vecchio."
     },
     {
      "source": "a19db624",
@@ -427,8 +427,8 @@
      "text": "**Esempi pratici:** paziente traumatizzato di 12 kg -> riferimento iniziale di emazie **120 mL**. Bambino stabile di 10 kg con Hb 60 g/L e Hb desiderata 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC`; a 5 mL/kg/h = **50 mL/h**, circa 2 h. Un bambino di 12 kg che richiede PFC 10--20 mL/kg -> **120--240 mL**. Crioprecipitato 5--10 mL/kg -> **60--120 mL**."
     },
     {
-     "source": "b35411b2",
-     "text": "**Chiarimento sul limite del TXA:** nel riferimento ERC 2025 selezionato, il massimo di 1 g è associato alla dose di carico. Tale frase non stabilisce alcun limite orario/cumulativo per il mantenimento; non inventarne uno né trasferire il limite della dose di carico all'infusione. Utilizzare una preparazione supportata dalla fonte e la durata prescritta; i registri automatizzati dei farmaci non vengono ampliati da questa revisione del testo."
+     "source": "bed988cb",
+     "text": "**Chiarimento sul limite del TXA:** nel riferimento ERC 2025, il massimo di 1 g è associato alla dose di carico. Tale frase non stabilisce alcun limite orario/cumulativo per il mantenimento; non inventarne uno né trasferire il limite della dose di carico all'infusione. La linea guida RCUK 2025 riporta un proprio **max. 1 g** sull'infusione, senza dire se per ora o in totale (3I-MT16 in `pediatric-major-trauma`); mantenerli entrambi, identificati. Utilizzare una preparazione supportata dalla fonte e la durata prescritta; i registri automatizzati dei farmaci non vengono ampliati da questa revisione del testo."
     },
     {
      "source": "df57b259",
@@ -439,7 +439,7 @@
   "ru": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -447,16 +447,16 @@
      "text": "Область применения: трансфузионная поддержка компонентами крови у детей с острым кровотечением/травмой и назначение компонентов из расчёта на массу тела. Разграничивайте **критическое кровотечение** и трансфузию у стабильных/не кровоточащих пациентов; не применяйте рутинную медленную скорость трансфузии при массивной кровопотере."
     },
     {
-     "source": "7e51bc81",
-     "text": "**Массивное кровотечение:** в первую очередь остановите наружное/внутреннее кровотечение, активируйте протокол массивного кровотечения и рано привлекайте хирургов/интервенционных радиологов/трансфузиологов. ERC/RCUK 2025: минимизируйте кристаллоиды при геморрагическом шоке (**максимум около 20 mL/kg**) и вводите компоненты крови или цельную кровь, как только они станут доступны."
+     "source": "08d04772",
+     "text": "**Массивное кровотечение:** в первую очередь остановите наружное/внутреннее кровотечение, активируйте протокол массивного кровотечения и рано привлекайте хирургов/интервенционных радиологов/трансфузиологов. ERC/RCUK 2025: минимизируйте кристаллоиды при геморрагическом шоке (**макс. 20 mL/kg**) и вводите компоненты крови или цельную кровь, как только они станут доступны."
     },
     {
      "source": "349f6017",
      "text": "**Начальная трансфузия при травме:** рекомендации RCH по травме предусматривают эритроцитарную массу **10 mL/kg** при продолжающемся видимом кровотечении или подозрении на скрытое кровотечение с неадекватным кровообращением. Рассматривайте это как ранний ориентир при травме, а не как полный пакет массивной трансфузии."
     },
     {
-     "source": "d7b7fc06",
-     "text": "**Транексамовая кислота (TXA):** ERC/RCUK 2025: при травме, требующей трансфузии, или жизнеугрожающем кровотечении вводите **15--20 mg/kg в/в, максимум 1 g за 10 min**, затем **2 mg/kg/h** в течение как минимум **8 h или до остановки кровотечения**, как можно раньше и в пределах 3 h после травмы. Не дублируйте другую схему TXA из более старого местного документа по массивному кровотечению."
+     "source": "906b6bd1",
+     "text": "**Транексамовая кислота (TXA):** ERC/RCUK 2025: при травме, требующей трансфузии, или жизнеугрожающем кровотечении вводите **15--20 mg/kg в/в, максимум 1 g за 10 min**, затем **2 mg/kg/h** (руководство RCUK 2025 указывает здесь **макс. 1 g**, не уточняя, в час или суммарно, — сведения об этом ограничении неполные; у ERC его нет: 3I-MT07, 3I-MT16 в `pediatric-major-trauma`) в течение как минимум **8 h или до остановки кровотечения**, как можно раньше и не позднее чем через 3 h (точка отсчёта не напечатана). [Примечание по безопасности, не напечатано на этой странице: при травме отсчитывайте 3 h от момента травмы, а не от поступления.] Не дублируйте другую схему TXA из более старого местного документа по массивному кровотечению."
     },
     {
      "source": "a19db624",
@@ -499,8 +499,8 @@
      "text": "**Разобранные примеры:** пациент с травмой массой 12 kg -> начальный ориентир по эритроцитам **120 mL**. Стабильный ребёнок массой 10 kg с Hb 60 g/L и желаемым Hb 80 g/L -> `10 x 0.5 x 20 = 100 mL эритроцитов`; при 5 mL/kg/h = **50 mL/h**, около 2 h. Ребёнок массой 12 kg, которому требуется СЗП 10--20 mL/kg -> **120--240 mL**. Криопреципитат 5--10 mL/kg -> **60--120 mL**."
     },
     {
-     "source": "b35411b2",
-     "text": "**Уточнение по ограничению дозы TXA:** в выбранном источнике ERC 2025 максимум 1 g относится к нагрузочной дозе. Эта фраза не устанавливает ни почасового, ни суммарного ограничения для поддерживающей инфузии; не придумывайте его и не переносите ограничение нагрузочной дозы на инфузию. Используйте приготовление раствора, подтверждённое источником, и назначенную продолжительность; автоматизированные реестры препаратов в рамках этого текстового пересмотра не расширяются."
+     "source": "bed988cb",
+     "text": "**Уточнение по ограничению дозы TXA:** в источнике ERC 2025 максимум 1 g относится к нагрузочной дозе. Эта фраза не устанавливает ни почасового, ни суммарного ограничения для поддерживающей инфузии; не придумывайте его и не переносите ограничение нагрузочной дозы на инфузию. Руководство RCUK 2025 указывает собственный **макс. 1 g** для инфузии, не уточняя, в час или суммарно (3I-MT16 в `pediatric-major-trauma`); сохраняйте оба с указанием источника. Используйте приготовление раствора, подтверждённое источником, и назначенную продолжительность; автоматизированные реестры препаратов в рамках этого текстового пересмотра не расширяются."
     },
     {
      "source": "df57b259",
@@ -511,7 +511,7 @@
   "tr": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -519,16 +519,16 @@
      "text": "Kapsam: akut kanaması/travması olan çocuklarda kan ürünü desteği ve ağırlığa dayalı bileşen reçetesi. **Kritik kanamayı** stabil/kanamasız transfüzyondan ayırın; eksanguinasyonda rutin yavaş transfüzyon hızı uygulamayın."
     },
     {
-     "source": "7e51bc81",
-     "text": "**Masif kanama:** önce dış/iç kanamayı kontrol edin, masif kanama yolunu aktive edin ve cerrahi/girişimsel radyoloji/transfüzyon tıbbını erken dahil edin. ERC/RCUK 2025: hemorajik şokta kristaloidi en aza indirin (**maksimum yaklaşık 20 mL/kg**) ve kan ürünlerini veya tam kanı mevcut olur olmaz verin."
+     "source": "08d04772",
+     "text": "**Masif kanama:** önce dış/iç kanamayı kontrol edin, masif kanama yolunu aktive edin ve cerrahi/girişimsel radyoloji/transfüzyon tıbbını erken dahil edin. ERC/RCUK 2025: hemorajik şokta kristaloidi en aza indirin (**maks. 20 mL/kg**) ve kan ürünlerini veya tam kanı mevcut olur olmaz verin."
     },
     {
      "source": "349f6017",
      "text": "**İlk travma kanı:** RCH travma kılavuzu, süregelen görünür kanama veya yetersiz dolaşımla birlikte şüpheli gizli kanama olduğunda eritrosit süspansiyonu **10 mL/kg** kullanır. Bunu tam bir masif transfüzyon paketi olarak değil, erken bir travma referansı olarak ele alın."
     },
     {
-     "source": "d7b7fc06",
-     "text": "**TXA:** ERC/RCUK 2025: transfüzyon gerektiren travma veya hayatı tehdit eden kanamada **15--20 mg/kg IV, max 1 g, 10 min içinde** verin, ardından en az **8 h boyunca veya kanama durana kadar** **2 mg/kg/h**, mümkün olduğunca erken ve yaralanmadan sonraki 3 h içinde. Daha eski bir yerel masif kanama belgesinden farklı bir TXA rejimini yinelemeyin."
+     "source": "906b6bd1",
+     "text": "**TXA:** ERC/RCUK 2025: transfüzyon gerektiren travma veya hayatı tehdit eden kanamada **15--20 mg/kg IV, max 1 g, 10 min içinde** verin, ardından en az **8 h boyunca veya kanama durana kadar** **2 mg/kg/h** (RCUK 2025 kılavuzu burada saat başına mı yoksa toplamda mı olduğunu belirtmeden **maks. 1 g** yazar, bu sınır açısından eksiktir; ERC'de yok: `pediatric-major-trauma` içinde 3I-MT07, 3I-MT16) verin, mümkün olduğunca erken ve en geç 3 h içinde (başlangıç noktası basılı değil). [Güvenlik notu, bu sayfada basılı değildir: travmada 3 h süresini varıştan değil, yaralanmadan itibaren sayın.] Daha eski bir yerel masif kanama belgesinde yer alan farklı bir TXA rejimini mükerrer uygulamayın."
     },
     {
      "source": "a19db624",
@@ -571,8 +571,8 @@
      "text": "**Çalışılmış örnekler:** 12 kg travma hastası -> ilk RBC referansı **120 mL**. Hb 60 g/L olan ve hedef Hb 80 g/L olan stabil 10 kg çocuk -> `10 x 0.5 x 20 = 100 mL RBC`; 5 mL/kg/h hızında = **50 mL/h**, yaklaşık 2 h. TDP 10--20 mL/kg gerektiren 12 kg çocuk -> **120--240 mL**. Kriyopresipitat 5--10 mL/kg -> **60--120 mL**."
     },
     {
-     "source": "b35411b2",
-     "text": "**TXA sınırı açıklaması:** seçilen ERC 2025 referansında 1 g maksimum yükleme dozuna bağlıdır. Bu cümle saatlik/kümülatif bir idame sınırı belirlemez; böyle bir sınır uydurmayın veya yükleme sınırını infüzyona aktarmayın. Kaynakça desteklenen bir hazırlama ve reçete edilen süreyi kullanın; otomatik ilaç kayıtları bu metin incelemesiyle genişletilmemiştir."
+     "source": "bed988cb",
+     "text": "**TXA sınırı açıklaması:** ERC 2025 referansında 1 g maksimum yükleme dozuna bağlıdır. Bu cümle saatlik/kümülatif bir idame sınırı belirlemez; böyle bir sınır uydurmayın veya yükleme sınırını infüzyona aktarmayın. RCUK 2025 kılavuzu, saat başına mı yoksa toplamda mı olduğunu belirtmeden infüzyon için kendi **maks. 1 g** değerini yazar (`pediatric-major-trauma` içinde 3I-MT16); ikisini de etiketli olarak koruyun. Kaynakça desteklenen bir hazırlama ve reçete edilen süreyi kullanın; otomatik ilaç kayıtları bu metin incelemesiyle genişletilmemiştir."
     },
     {
      "source": "df57b259",
@@ -583,7 +583,7 @@
   "id": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -591,16 +591,16 @@
      "text": "Cakupan: dukungan produk darah untuk anak dengan perdarahan akut/trauma dan peresepan komponen berdasarkan berat badan. Pisahkan **perdarahan kritis** dari transfusi stabil/tanpa perdarahan; jangan terapkan laju transfusi lambat rutin pada eksanguinasi."
     },
     {
-     "source": "7e51bc81",
-     "text": "**Perdarahan masif:** kendalikan perdarahan eksternal/internal terlebih dahulu, aktifkan jalur perdarahan masif dan libatkan bedah/radiologi intervensi/kedokteran transfusi sejak dini. ERC/RCUK 2025: minimalkan kristaloid pada syok hemoragik (**maksimum sekitar 20 mL/kg**) dan berikan produk darah atau darah utuh segera setelah tersedia."
+     "source": "08d04772",
+     "text": "**Perdarahan masif:** kendalikan perdarahan eksternal/internal terlebih dahulu, aktifkan jalur perdarahan masif dan libatkan bedah/radiologi intervensi/kedokteran transfusi sejak dini. ERC/RCUK 2025: minimalkan kristaloid pada syok hemoragik (**maks. 20 mL/kg**) dan berikan produk darah atau darah utuh segera setelah tersedia."
     },
     {
      "source": "349f6017",
      "text": "**Darah awal trauma:** panduan trauma RCH menggunakan sel darah merah pekat **10 mL/kg** bila terdapat perdarahan nyata yang berlangsung atau dugaan perdarahan tersembunyi dengan sirkulasi tidak adekuat. Perlakukan ini sebagai acuan trauma awal, bukan paket transfusi masif lengkap."
     },
     {
-     "source": "d7b7fc06",
-     "text": "**TXA:** ERC/RCUK 2025: untuk trauma yang memerlukan transfusi atau perdarahan yang mengancam jiwa, berikan **15--20 mg/kg IV, maks 1 g selama 10 min**, kemudian **2 mg/kg/h** selama setidaknya **8 h atau hingga perdarahan berhenti**, sedini mungkin dan dalam 3 h sejak cedera. Jangan menduplikasi regimen TXA yang berbeda dari dokumen perdarahan masif lokal yang lebih lama."
+     "source": "906b6bd1",
+     "text": "**TXA:** ERC/RCUK 2025: untuk trauma yang memerlukan transfusi atau perdarahan yang mengancam jiwa, berikan **15--20 mg/kg IV, maks 1 g selama 10 min**, kemudian **2 mg/kg/h** (pedoman RCUK 2025 mencantumkan **maks. 1 g** di sini, tanpa menyebutkan apakah per jam atau total, sehingga tidak lengkap untuk batas tersebut; ERC tidak mencantumkannya: 3I-MT07, 3I-MT16 dalam `pediatric-major-trauma`) selama setidaknya **8 h atau hingga perdarahan berhenti**, sedini mungkin dan paling lambat dalam 3 h (titik awal tidak tercetak). [Catatan keselamatan, tidak tercetak di halaman ini: pada trauma, hitung 3 h sejak cedera, bukan sejak kedatangan.] Jangan menduplikasi regimen TXA lain yang berasal dari dokumen perdarahan masif lokal yang lebih lama."
     },
     {
      "source": "a19db624",
@@ -643,8 +643,8 @@
      "text": "**Contoh perhitungan:** pasien trauma 12 kg -> acuan SDM awal **120 mL**. Anak stabil 10 kg dengan Hb 60 g/L dan Hb yang diinginkan 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC`; pada 5 mL/kg/h = **50 mL/h**, sekitar 2 h. Anak 12 kg yang memerlukan FFP 10--20 mL/kg -> **120--240 mL**. Kriopresipitat 5--10 mL/kg -> **60--120 mL**."
     },
     {
-     "source": "b35411b2",
-     "text": "**Klarifikasi batas TXA:** dalam acuan ERC 2025 yang dipilih, maksimum 1 g melekat pada dosis muatan. Kalimat tersebut tidak menetapkan batas rumatan per jam/kumulatif; jangan mengarang batas atau memindahkan batas dosis muatan ke infus. Gunakan sediaan yang didukung sumber dan durasi yang diresepkan; registri obat otomatis tidak diperluas oleh telaah teks ini."
+     "source": "bed988cb",
+     "text": "**Klarifikasi batas TXA:** dalam acuan ERC 2025, maksimum 1 g melekat pada dosis muatan. Kalimat tersebut tidak menetapkan batas rumatan per jam/kumulatif; jangan mengarang batas atau memindahkan batas dosis muatan ke infus. Pedoman RCUK 2025 mencantumkan **maks. 1 g** tersendiri pada infus, tanpa menyebutkan apakah per jam atau total (3I-MT16 dalam `pediatric-major-trauma`); pertahankan keduanya, dengan label. Gunakan sediaan yang didukung sumber dan durasi yang diresepkan; registri obat otomatis tidak diperluas oleh telaah teks ini."
     },
     {
      "source": "df57b259",
@@ -655,7 +655,7 @@
   "ja": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -663,16 +663,16 @@
      "text": "対象：急性出血/外傷のある小児に対する血液製剤支援、および体重に基づく成分製剤の処方。**危機的出血**を、安定/非出血時の輸血と区別する。失血死に至るような出血に、ルーチンの緩徐な輸血速度を適用してはならない。"
     },
     {
-     "source": "7e51bc81",
-     "text": "**大量出血：**まず外部/内部の出血をコントロールし、大量出血経路を起動し、早期に外科/インターベンショナルラジオロジー/輸血医学を関与させる。ERC/RCUK 2025：出血性ショックでは晶質液を最小限にとどめ（**最大約 20 mL/kg**）、血液製剤または全血を入手可能になり次第投与する。"
+     "source": "08d04772",
+     "text": "**大量出血：**まず外部/内部の出血をコントロールし、大量出血経路を起動し、早期に外科/インターベンショナルラジオロジー/輸血医学を関与させる。ERC/RCUK 2025：出血性ショックでは晶質液を最小限にとどめ（**最大 20 mL/kg**）、血液製剤または全血を入手可能になり次第投与する。"
     },
     {
      "source": "349f6017",
      "text": "**初期の外傷時輸血：**RCH の外傷ガイダンスでは、目に見える出血が持続している場合、または循環が不十分で潜在性出血が疑われる場合に、濃厚赤血球 **10 mL/kg** を用いる。これは早期の外傷時の参照値として扱い、完全な大量輸血パックとはみなさない。"
     },
     {
-     "source": "d7b7fc06",
-     "text": "**TXA：**ERC/RCUK 2025：輸血を要する外傷または生命を脅かす出血では、**15--20 mg/kg IV、最大 1 g を 10 min かけて**投与し、その後 **2 mg/kg/h** を少なくとも **8 h または出血が止まるまで**、可能な限り早期に、受傷後 3 h 以内に投与する。古い施設の大量出血文書にある別の TXA レジメンと重複させてはならない。"
+     "source": "906b6bd1",
+     "text": "**TXA：**ERC/RCUK 2025：輸血を要する外傷または生命を脅かす出血では、**15--20 mg/kg IV、最大 1 g を 10 min かけて**投与し、その後 **2 mg/kg/h**（RCUK 2025 ガイドラインはここに**最大 1 g** と記載しているが、毎時か総量かは示しておらず、この上限については不完全である。ERC には記載なし：`pediatric-major-trauma` の 3I-MT07、3I-MT16）を少なくとも **8 h または出血が止まるまで**投与する。投与は可能な限り早期に、遅くとも 3 h 以内に行う（起算点は記載されていない）。[安全上の注記、このページには印刷されていない：外傷では 3 h は到着時ではなく受傷時から数える。] 古い施設の大量出血文書にある別の TXA レジメンと重複させてはならない。"
     },
     {
      "source": "a19db624",
@@ -715,8 +715,8 @@
      "text": "**計算例：**12 kg の外傷患者 -> 初期 RBC 参照量 **120 mL**。Hb 60 g/L で目標 Hb 80 g/L の安定した 10 kg の小児 -> `10 x 0.5 x 20 = 100 mL RBC`。5 mL/kg/h では **50 mL/h** で、約 2 h。FFP 10--20 mL/kg を要する 12 kg の小児 -> **120--240 mL**。クリオプレシピテート 5--10 mL/kg -> **60--120 mL**。"
     },
     {
-     "source": "b35411b2",
-     "text": "**TXA 上限の明確化：**選択した ERC 2025 の参照では、1 g の上限は負荷投与量に付されている。この文によって毎時/累積の維持量の上限は設定されていない。上限を新たに作ったり、負荷投与の上限を持続投与に転用したりしてはならない。出典に裏付けられた調製法と処方された投与期間を用いる。自動化された薬剤レジストリは、このテキストレビューによって拡張されない。"
+     "source": "bed988cb",
+     "text": "**TXA 上限の明確化：**ERC 2025 の参照では、1 g の上限は負荷投与量に付されている。この文によって毎時/累積の維持量の上限は設定されていない。上限を新たに作ったり、負荷投与の上限を持続投与に転用したりしてはならない。RCUK 2025 ガイドラインは持続投与に独自の**最大 1 g** を記載しているが、毎時か総量かは示していない（`pediatric-major-trauma` の 3I-MT16）。両者を出典を明示して保持する。出典に裏付けられた調製法と処方された投与期間を用いる。自動化された薬剤レジストリは、このテキストレビューによって拡張されない。"
     },
     {
      "source": "df57b259",
@@ -727,7 +727,7 @@
   "ko": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -735,16 +735,16 @@
      "text": "적용 범위: 급성 출혈/외상이 있는 소아에 대한 혈액제제 지원과 체중 기반 성분 처방. **치명적 출혈**을 안정적/비출혈 수혈과 구분한다. 대량 실혈에 일상적인 느린 수혈 속도를 적용하지 않는다."
     },
     {
-     "source": "7e51bc81",
-     "text": "**대량출혈:** 먼저 외부/내부 출혈을 조절하고, 대량출혈 경로를 활성화하며, 조기에 외과/중재영상의학/수혈의학을 참여시킨다. ERC/RCUK 2025: 출혈성 쇼크에서 정질액을 최소화하고(**최대 약 20 mL/kg**) 가능한 한 빨리 혈액제제 또는 전혈을 투여한다."
+     "source": "08d04772",
+     "text": "**대량출혈:** 먼저 외부/내부 출혈을 조절하고, 대량출혈 경로를 활성화하며, 조기에 외과/중재영상의학/수혈의학을 참여시킨다. ERC/RCUK 2025: 출혈성 쇼크에서 정질액을 최소화하고(**최대 20 mL/kg**) 사용 가능해지는 즉시 혈액제제 또는 전혈을 투여한다."
     },
     {
      "source": "349f6017",
      "text": "**초기 외상 혈액:** RCH 외상 지침은 눈에 보이는 출혈이 지속되거나 순환이 부적절하면서 잠재 출혈이 의심될 때 농축적혈구 **10 mL/kg**을 사용한다. 이것을 완전한 대량수혈 팩이 아니라 조기 외상 참고값으로 취급한다."
     },
     {
-     "source": "d7b7fc06",
-     "text": "**TXA:** ERC/RCUK 2025: 수혈이 필요한 외상 또는 생명을 위협하는 출혈에서 **15--20 mg/kg IV, 최대 1 g, 10 min에 걸쳐** 투여한 후 **2 mg/kg/h**를 최소 **8 h 동안 또는 출혈이 멈출 때까지** 투여하며, 가능한 한 조기에 그리고 손상 후 3 h 이내에 투여한다. 오래된 현지 대량출혈 문서의 다른 TXA 요법을 중복 적용하지 않는다."
+     "source": "906b6bd1",
+     "text": "**TXA:** ERC/RCUK 2025: 수혈이 필요한 외상 또는 생명을 위협하는 출혈에서 **15--20 mg/kg IV, 최대 1 g, 10 min에 걸쳐** 투여한 후 **2 mg/kg/h**(RCUK 2025 가이드라인은 여기에 **최대 1 g**을 인쇄하고 있으나 시간당인지 총량인지 밝히지 않아 해당 상한에 대해서는 불완전하다. ERC에는 없음: `pediatric-major-trauma`의 3I-MT07, 3I-MT16)를 최소 **8 h 동안 또는 출혈이 멈출 때까지** 투여하며, 가능한 한 조기에, 늦어도 3 h 이내에 투여한다(기산 시점은 인쇄되어 있지 않다). [안전 참고, 이 페이지에는 인쇄되지 않음: 외상에서는 3 h를 도착 시점이 아니라 손상 시점부터 계산한다.] 오래된 현지 대량출혈 문서의 다른 TXA 요법을 중복 적용하지 않는다."
     },
     {
      "source": "a19db624",
@@ -787,8 +787,8 @@
      "text": "**계산 예시:** 12 kg 외상 환자 -> 초기 RBC 참고값 **120 mL**. Hb 60 g/L이고 목표 Hb가 80 g/L인 안정적인 10 kg 소아 -> `10 x 0.5 x 20 = 100 mL RBC`; 5 mL/kg/h에서 = **50 mL/h**, 약 2 h. FFP 10--20 mL/kg이 필요한 12 kg 소아 -> **120--240 mL**. 동결침전제제 5--10 mL/kg -> **60--120 mL**."
     },
     {
-     "source": "b35411b2",
-     "text": "**TXA 상한의 명확화:** 선택된 ERC 2025 참고문헌에서 1 g 최대량은 부하 용량에 붙어 있다. 해당 문장은 시간당/누적 유지 상한을 설정하지 않는다. 상한을 만들어내거나 부하 상한을 주입에 옮겨 적용하지 않는다. 출처가 뒷받침하는 조제법과 처방된 기간을 사용한다. 자동화된 약물 등록부는 이 텍스트 검토로 확장되지 않는다."
+     "source": "bed988cb",
+     "text": "**TXA 상한의 명확화:** ERC 2025 참고문헌에서 1 g 최대량은 부하 용량에 붙어 있다. 해당 문장은 시간당/누적 유지 상한을 설정하지 않는다. 상한을 만들어내거나 부하 상한을 주입에 옮겨 적용하지 않는다. RCUK 2025 가이드라인은 주입에 자체적인 **최대 1 g**을 인쇄하고 있으나 시간당인지 총량인지 밝히지 않는다(`pediatric-major-trauma`의 3I-MT16). 둘 다 출처를 표시하여 유지한다. 출처가 뒷받침하는 조제법과 처방된 기간을 사용한다. 자동화된 약물 등록부는 이 텍스트 검토로 확장되지 않는다."
     },
     {
      "source": "df57b259",
@@ -799,7 +799,7 @@
   "hi": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -807,16 +807,16 @@
      "text": "दायरा: तीव्र रक्तस्राव/आघात वाले बच्चों के लिए रक्त-उत्पाद सहायता और वजन-आधारित घटक प्रिस्क्रिप्शन। **गंभीर रक्तस्राव** को स्थिर/बिना रक्तस्राव वाले ट्रांसफ़्यूज़न से अलग करें; एक्सैंग्विनेशन पर नियमित धीमी ट्रांसफ़्यूज़न दर लागू न करें।"
     },
     {
-     "source": "7e51bc81",
-     "text": "**मेजर हेमरेज:** पहले बाहरी/आंतरिक रक्तस्राव नियंत्रित करें, मेजर-हेमरेज मार्ग सक्रिय करें और सर्जरी/इंटरवेंशनल रेडियोलॉजी/ट्रांसफ़्यूज़न मेडिसिन को जल्दी शामिल करें। ERC/RCUK 2025: रक्तस्रावी शॉक में क्रिस्टलॉइड न्यूनतम रखें (**अधिकतम लगभग 20 mL/kg**) और उपलब्ध होते ही रक्त उत्पाद या संपूर्ण रक्त दें।"
+     "source": "08d04772",
+     "text": "**मेजर हेमरेज:** पहले बाहरी/आंतरिक रक्तस्राव नियंत्रित करें, मेजर-हेमरेज मार्ग सक्रिय करें और सर्जरी/इंटरवेंशनल रेडियोलॉजी/ट्रांसफ़्यूज़न मेडिसिन को जल्दी शामिल करें। ERC/RCUK 2025: रक्तस्रावी शॉक में क्रिस्टलॉइड न्यूनतम रखें (**अधिकतम 20 mL/kg**) और उपलब्ध होते ही रक्त उत्पाद या संपूर्ण रक्त दें।"
     },
     {
      "source": "349f6017",
      "text": "**प्रारंभिक आघात रक्त:** RCH आघात मार्गदर्शन में, जब निरंतर दृश्य रक्तस्राव हो या अपर्याप्त परिसंचरण के साथ छिपे रक्तस्राव का संदेह हो, पैक्ड रेड सेल्स **10 mL/kg** का उपयोग किया जाता है। इसे प्रारंभिक आघात संदर्भ मानें, पूर्ण मैसिव-ट्रांसफ़्यूज़न पैक नहीं।"
     },
     {
-     "source": "d7b7fc06",
-     "text": "**TXA:** ERC/RCUK 2025: ट्रांसफ़्यूज़न की आवश्यकता वाले आघात या जानलेवा रक्तस्राव में **15--20 mg/kg IV, अधिकतम 1 g, 10 min में** दें, फिर **2 mg/kg/h** कम से कम **8 h तक या रक्तस्राव रुकने तक**, जितनी जल्दी संभव हो और चोट के 3 h के भीतर। किसी पुराने स्थानीय मेजर-हेमरेज दस्तावेज़ से भिन्न TXA रेजिमेन की नकल न करें।"
+     "source": "906b6bd1",
+     "text": "**TXA:** ERC/RCUK 2025: ट्रांसफ़्यूज़न की आवश्यकता वाले आघात या जानलेवा रक्तस्राव में **15--20 mg/kg IV, अधिकतम 1 g, 10 min में** दें, फिर **2 mg/kg/h** (RCUK 2025 गाइडलाइन यहाँ **अधिकतम 1 g** छापती है, यह बताए बिना कि प्रति घंटा है या कुल, इसलिए उस सीमा के लिए अपूर्ण है; ERC में कोई नहीं: `pediatric-major-trauma` में 3I-MT07, 3I-MT16) कम से कम **8 h तक या रक्तस्राव रुकने तक**, जितनी जल्दी संभव हो और अधिक से अधिक 3 h के भीतर (आरंभ बिंदु मुद्रित नहीं)। [सुरक्षा टिप्पणी, इस पृष्ठ पर मुद्रित नहीं: आघात में 3 h चोट के समय से गिनें, आगमन से नहीं।] किसी पुराने स्थानीय मेजर-हेमरेज दस्तावेज़ में दी गई किसी दूसरी TXA रेजिमेन को दोहराकर न दें।"
     },
     {
      "source": "a19db624",
@@ -859,8 +859,8 @@
      "text": "**हल किए गए उदाहरण:** 12 kg आघात रोगी -> प्रारंभिक RBC संदर्भ **120 mL**। Hb 60 g/L और वांछित Hb 80 g/L वाला स्थिर 10 kg बच्चा -> `10 x 0.5 x 20 = 100 mL RBC`; 5 mL/kg/h पर = **50 mL/h**, लगभग 2 h। FFP 10--20 mL/kg की आवश्यकता वाला 12 kg बच्चा -> **120--240 mL**। क्रायोप्रेसिपिटेट 5--10 mL/kg -> **60--120 mL**।"
     },
     {
-     "source": "b35411b2",
-     "text": "**TXA सीमा स्पष्टीकरण:** चयनित ERC 2025 संदर्भ में, 1 g की अधिकतम सीमा लोडिंग खुराक से जुड़ी है। उस वाक्य से कोई प्रति-घंटा/संचयी रखरखाव सीमा स्थापित नहीं होती; कोई सीमा गढ़ें नहीं और न ही लोडिंग सीमा को इन्फ्यूज़न पर स्थानांतरित करें। स्रोत-समर्थित तैयारी और निर्धारित अवधि का उपयोग करें; इस पाठ समीक्षा से स्वचालित दवा रजिस्ट्रियों का विस्तार नहीं होता।"
+     "source": "bed988cb",
+     "text": "**TXA सीमा स्पष्टीकरण:** ERC 2025 संदर्भ में, 1 g की अधिकतम सीमा लोडिंग खुराक से जुड़ी है। उस वाक्य से कोई प्रति-घंटा/संचयी रखरखाव सीमा स्थापित नहीं होती; कोई सीमा गढ़ें नहीं और न ही लोडिंग सीमा को इन्फ्यूज़न पर स्थानांतरित करें। RCUK 2025 गाइडलाइन इन्फ्यूज़न पर अपनी **अधिकतम 1 g** सीमा छापती है, यह बताए बिना कि प्रति घंटा है या कुल (`pediatric-major-trauma` में 3I-MT16); दोनों को स्रोत-चिह्नित रखें। स्रोत-समर्थित तैयारी और निर्धारित अवधि का उपयोग करें; इस पाठ समीक्षा से स्वचालित दवा रजिस्ट्रियों का विस्तार नहीं होता।"
     },
     {
      "source": "df57b259",
@@ -871,7 +871,7 @@
   "ar": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -879,16 +879,16 @@
      "text": "النطاق: دعم مشتقات الدم للأطفال المصابين بنزف حاد/رضح ووصف المكونات بحسب الوزن. افصل **النزف الحرج** عن نقل الدم في الحالات المستقرة/غير النازفة؛ لا تطبّق معدل نقل بطيئًا روتينيًا على النزف المهدد بالاستنزاف."
     },
     {
-     "source": "7e51bc81",
-     "text": "**النزف الكبير:** سيطر أولًا على النزف الخارجي/الداخلي، وفعّل مسار النزف الكبير، وأشرك الجراحة/الأشعة التداخلية/طب نقل الدم مبكرًا. ERC/RCUK 2025: قلّل المحاليل البلورية إلى أدنى حد في الصدمة النزفية (**الحد الأقصى نحو 20 mL/kg**) وأعطِ مشتقات الدم أو الدم الكامل فور توفرها."
+     "source": "08d04772",
+     "text": "**النزف الكبير:** سيطر أولًا على النزف الخارجي/الداخلي، وفعّل مسار النزف الكبير، وأشرك الجراحة/الأشعة التداخلية/طب نقل الدم مبكرًا. ERC/RCUK 2025: قلّل المحاليل البلورية إلى أدنى حد في الصدمة النزفية (**الحد الأقصى 20 mL/kg**) وأعطِ مشتقات الدم أو الدم الكامل فور توفرها."
     },
     {
      "source": "349f6017",
      "text": "**الدم الأولي في الرضح:** تستخدم إرشادات الرضح في RCH كريات الدم الحمراء المركزة **10 mL/kg** عند وجود نزف مرئي مستمر أو نزف خفي مشتبه به مع دوران غير كافٍ. تعامل مع هذا كمرجع مبكر في الرضح، وليس كحزمة كاملة لنقل الدم الكثيف."
     },
     {
-     "source": "d7b7fc06",
-     "text": "**حمض الترانيكساميك (TXA):** ERC/RCUK 2025: في الرضح الذي يتطلب نقل الدم أو النزف المهدد للحياة، أعطِ **15--20 mg/kg وريديًا، بحد أقصى 1 g خلال 10 min**، ثم **2 mg/kg/h** لمدة **8 h على الأقل أو حتى توقف النزف**، في أبكر وقت ممكن وخلال 3 h من الإصابة. لا تكرر نظامًا مختلفًا من TXA مأخوذًا من وثيقة محلية أقدم للنزف الكبير."
+     "source": "906b6bd1",
+     "text": "**حمض الترانيكساميك (TXA):** ERC/RCUK 2025: في الرضح الذي يتطلب نقل الدم أو النزف المهدد للحياة، أعطِ **15--20 mg/kg وريديًا، بحد أقصى 1 g خلال 10 min**، ثم **2 mg/kg/h** (تطبع إرشادات RCUK 2025 هنا **حداً أقصى 1 g** دون بيان ما إذا كان لكل ساعة أم إجمالياً، فهي غير مكتملة بشأن هذا الحد؛ ولا يذكر ERC هذا الحد: 3I-MT07، 3I-MT16 في `pediatric-major-trauma`) لمدة **8 h على الأقل أو حتى توقف النزف**، في أبكر وقت ممكن وخلال 3 h كحد أقصى (لم تُطبع نقطة بدء الحساب). [ملاحظة أمان، غير مطبوعة في هذه الصفحة: في الرضح احسب 3 h من وقت الإصابة، لا من وقت الوصول.] لا تكرر نظامًا مختلفًا من TXA مأخوذًا من وثيقة محلية أقدم للنزف الكبير."
     },
     {
      "source": "a19db624",
@@ -931,8 +931,8 @@
      "text": "**أمثلة محلولة:** مريض رضح 12 kg -> المرجع الأولي لكريات الدم الحمراء **120 mL**. طفل مستقر 10 kg مع Hb 60 g/L وHb مرغوب 80 g/L -> `10 x 0.5 x 20 = 100 mL RBC`؛ بمعدل 5 mL/kg/h = **50 mL/h**، أي نحو 2 h. طفل 12 kg يحتاج FFP 10--20 mL/kg -> **120--240 mL**. الراسب البارد 5--10 mL/kg -> **60--120 mL**."
     },
     {
-     "source": "b35411b2",
-     "text": "**توضيح سقف TXA:** في مرجع ERC 2025 المختار، يرتبط الحد الأقصى 1 g بجرعة التحميل. ولا تحدد تلك الجملة أي سقف للصيانة كل ساعة/تراكمي؛ لا تخترع سقفًا ولا تنقل سقف التحميل إلى التسريب. استخدم مستحضرًا مدعومًا بالمصدر ومدة موصوفة؛ ولا تُوسَّع سجلات الأدوية الآلية بموجب هذه المراجعة النصية."
+     "source": "bed988cb",
+     "text": "**توضيح سقف TXA:** في مرجع ERC 2025، يرتبط الحد الأقصى 1 g بجرعة التحميل. ولا تحدد تلك الجملة أي سقف للصيانة كل ساعة/تراكمي؛ لا تخترع سقفًا ولا تنقل سقف التحميل إلى التسريب. وتطبع إرشادات RCUK 2025 **حداً أقصى 1 g** خاصاً بها على التسريب، دون بيان ما إذا كان لكل ساعة أم إجمالياً (3I-MT16 في `pediatric-major-trauma`)؛ أبقِ كليهما مع بيان مصدره. استخدم مستحضرًا مدعومًا بالمصدر ومدة موصوفة؛ ولا تُوسَّع سجلات الأدوية الآلية بموجب هذه المراجعة النصية."
     },
     {
      "source": "df57b259",

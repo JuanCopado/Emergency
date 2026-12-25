@@ -6,6 +6,7 @@ import i18n, { LANGUAGES, LANG_STORAGE_KEY } from '../i18n';
 import copyTable from './guideLanguageCopy.json';
 import { getCanonicalGuide, type CanonicalGuide } from './canonical';
 import { blockHash, canonicalBlocks, guideLanguageState, protectedTokens, translationCatalog, translationCatalogReady } from './guideLanguage';
+import { ActiveLanguageTreatment } from './ActiveLanguageTreatment';
 import { GuideReader } from './GuideReader';
 import ClinicalGuides from '../pages/ClinicalGuides';
 import { renderAt } from '../test/render';
@@ -41,6 +42,12 @@ const IMP12_DRAFTS: Record<string, string[]> = {
   'cns-infection': ALL_DRAFTS,
   pancreatitis: ALL_DRAFTS,
 };
+// Owner decision 23/12/2026 (#209/8018410592): a guide whose source only gained blocks shows its draft with the gaps marked.
+// Exact number of untranslated blocks per guide; every later addition or translation must update it on purpose.
+const PARTIAL: Record<string, number> = {
+  'pediatric-cardiac-arrest': 35, 'pediatric-arrhythmias': 24, 'pediatric-shock': 18, 'pediatric-sepsis': 9,
+  'pediatric-major-trauma': 16, 'pediatric-emergency-medications': 24,
+};
 const draftedFor = (id: string) => IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 
 describe('issue #209 · treatment coverage in the active language', () => {
@@ -62,13 +69,20 @@ describe('issue #209 · treatment coverage in the active language', () => {
   it.each(DRAFTED_GUIDES)('%s · classifies all 14 languages as complete, pending or blocked', (id) => {
     const states = Object.fromEntries(LANGUAGES.map((l) => [l.code, guideLanguageState(guide(id), l.code)]));
     expect(states.en).toMatchObject({ coverage: 'complete', reason: 'source_language' });
-    for (const code of draftedFor(id)) expect(states[code]).toMatchObject({ coverage: 'pending', reason: 'draft' });
+    for (const code of draftedFor(id)) {
+      expect(states[code]).toMatchObject(PARTIAL[id] ? { coverage: 'partial', reason: 'draft_partial' } : { coverage: 'pending', reason: 'draft' });
+      expect(states[code]!.partial?.filter((b) => b.text === null).length ?? 0, code).toBe(PARTIAL[id] ?? 0);
+    }
     for (const l of LANGUAGES.filter((l) => !['en', ...draftedFor(id)].includes(l.code))) expect(states[l.code]).toMatchObject({ coverage: 'pending', reason: 'no_translation' });
     expect(Object.keys(translationCatalog[id]!.locales).sort()).toEqual([...draftedFor(id)].sort());
   });
 
   it.each(DRAFTED_GUIDES)('%s · each draft is aligned 1:1 with the canonical blocks and keeps numbers and routes', (id) => {
-    const source = canonicalBlocks(guide(id).sectionBody);
+    const canonical = canonicalBlocks(guide(id).sectionBody);
+    const translated = new Set(Object.values(translationCatalog[id]!.locales)[0]!.blocks.map((b) => b.source));
+    // Only a declared partial guide may hold untranslated blocks, and exactly as many as declared.
+    const source = PARTIAL[id] ? canonical.filter((block) => translated.has(blockHash(block))) : canonical;
+    expect(canonical.length - source.length).toBe(PARTIAL[id] ?? 0);
     for (const [code, locale] of Object.entries(translationCatalog[id]!.locales)) {
       expect(locale.review, code).toBe('machine_draft_unreviewed');
       expect(locale.blocks.map((b) => b.source)).toEqual(source.map(blockHash));
@@ -165,12 +179,131 @@ describe('issue #209 · treatment coverage in the active language', () => {
   });
 
   it('a draft is never reported complete without a recorded clinical reviewer', () => {
-    const entry = translationCatalog['pediatric-shock']!.locales.pt!;
+    const entry = translationCatalog['pediatric-dehydration-shock']!.locales.pt!;
     const saved = { review: entry.review, reviewedBy: entry.reviewedBy };
     try {
       entry.review = 'clinically_reviewed';
-      expect(guideLanguageState(guide('pediatric-shock'), 'pt').coverage).toBe('pending');
+      expect(guideLanguageState(guide('pediatric-dehydration-shock'), 'pt').coverage).toBe('pending');
     } finally { Object.assign(entry, saved); }
+  });
+
+  // Owner decision 23/12/2026 (#209/8018410592). Synthetic source changes over a fully drafted guide.
+  describe('partial drafts', () => {
+    const base = guide('potassium-emergencies');
+    const NEW = '- **NEW-01 | test:** synthetic block, 7 mg/kg IV.';
+    const lines = base.sectionBody.trim().split(/\n(?=- )/);
+    const body = (parts: string[]) => ({ ...base, sectionBody: parts.join('\n') });
+
+    it.each([['start', 0], ['middle', 3], ['end', lines.length]] as const)('a block added at the %s is reported in place and the rest of the draft stays', (_where, at) => {
+      const state = guideLanguageState(body([...lines.slice(0, at), NEW, ...lines.slice(at)]), 'es');
+      expect(state).toMatchObject({ coverage: 'partial', reason: 'draft_partial' });
+      expect(state.blocks).toBeUndefined();
+      expect(state.partial).toHaveLength(lines.length + 1);
+      expect(state.partial![at]).toEqual({ source: NEW.slice(2), text: null });
+      expect(state.partial!.filter((_, i) => i !== at).map((b) => b.text)).toEqual(translationCatalog[base.id]!.locales.es!.blocks.map((b) => b.text));
+    });
+
+    it.each([
+      ['changed', [...lines.slice(0, 2), lines[2]!.replace(/\d/, '9'), ...lines.slice(3), NEW]],
+      ['removed', [...lines.slice(0, 2), ...lines.slice(3), NEW]],
+      ['moved', [lines[1]!, lines[0]!, ...lines.slice(2), NEW]],
+      ['replaced by a new one', [...lines.slice(0, 2), NEW, ...lines.slice(3)]],
+      ['changed in last position', [...lines.slice(0, -1), `${lines.at(-1)} x`, NEW]],
+      ['removed from last position', [...lines.slice(0, -1), NEW]],
+    ] as const)('a translated block that was %s still withdraws the whole draft', (_name, parts) => {
+      const state = guideLanguageState(body([...parts]), 'es');
+      expect(state).toMatchObject({ coverage: 'blocked', reason: 'source_changed' });
+      expect(state.partial).toBeUndefined();
+      expect(state.blocks).toBeUndefined();
+    });
+
+    it('an altered number in any kept block still withdraws the whole draft', () => {
+      const entry = translationCatalog[base.id]!.locales.es!;
+      const original = entry.blocks[1]!.text;
+      try {
+        entry.blocks[1]!.text = original.replace('30 mL', '3 mL');
+        expect(entry.blocks[1]!.text).not.toBe(original);
+        expect(guideLanguageState(body([...lines, NEW]), 'es')).toMatchObject({ coverage: 'blocked', reason: 'protected_tokens_mismatch' });
+      } finally { entry.blocks[1]!.text = original; }
+    });
+
+    it('an empty draft is withdrawn, never shown as a guide with every block missing', () => {
+      const entry = translationCatalog[base.id]!.locales.es!;
+      const saved = entry.blocks;
+      try {
+        entry.blocks = [];
+        expect(guideLanguageState(base, 'es')).toMatchObject({ coverage: 'blocked', reason: 'source_changed' });
+      } finally { entry.blocks = saved; }
+    });
+
+    it('a translation withdrawn by hand is recorded with its reason and its source is really gone', () => {
+      const retired = Object.values(translationCatalog).flatMap((file) => (file.retired ?? []).map((row) => ({ id: file.guideId, ...row })));
+      expect(retired.map((row) => `${row.id}/${row.source}`)).toEqual(['pediatric-sepsis/40c54cd4']);
+      for (const row of retired) {
+        expect(row.reason).toMatch(/#209\/\d+/);
+        expect(row.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(canonicalBlocks(guide(row.id).sectionBody).map(blockHash)).not.toContain(row.source);
+        for (const locale of Object.values(translationCatalog[row.id]!.locales)) expect(locale.blocks.map((b) => b.source)).not.toContain(row.source);
+      }
+    });
+
+    it('shows gaps and translated blocks in canonical order, with their text, also on paper', () => {
+      const plain = (text: string) => text.replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim();
+      const synthetic = { ...base, sectionBody: ['- **3G-CA90 | test:** N1', lines[0]!, '- N2', '- N3', ...lines.slice(1), '- N4'].join('\n') };
+      render(<MemoryRouter><I18nextProvider i18n={i18n}><ActiveLanguageTreatment guide={synthetic} lang="es" /></I18nextProvider></MemoryRouter>);
+      const es = translationCatalog[base.id]!.locales.es!.blocks.map((b) => plain(b.text));
+      const gap = (count: number) => copyTable.es.missingHere.replace('{{count}}', String(count));
+      const rows = [...screen.getByTestId('guide-locale-blocks').children].map((li) => {
+        const printed = li.cloneNode(true) as HTMLElement;
+        printed.querySelectorAll('.no-print, [aria-hidden="true"]').forEach((node) => node.remove());
+        return plain(printed.textContent!);
+      });
+      expect(rows).toEqual([`${gap(1)}3G-CA90`, es[0], gap(2), ...es.slice(1), gap(1)]);
+      for (const el of [screen.getByTestId('guide-locale-notice'), ...screen.getAllByTestId('guide-locale-missing')]) expect(el.closest('.no-print')).toBeNull();
+      expect(screen.getByTestId('guide-locale-draft-meta')).toBeInTheDocument();
+      expect(screen.getByTestId('guide-locale-treatment').className).toContain('border-amber-600');
+    });
+
+    // Fixed per language on purpose: "incomplete", "read it before deciding" and "not validated" can only be reworded together with this table.
+    it.each([
+      ['es', 'TRADUCCIÓN INCOMPLETA', 'antes de decidir', 'No es una versión validada'],
+      ['en', 'INCOMPLETE TRANSLATION', 'before deciding', 'Not a validated version'],
+      ['pt', 'TRADUÇÃO INCOMPLETA', 'antes de decidir', 'Não é uma versão validada'],
+      ['zh', '翻译不完整', '做出决定前', '并非经过验证的版本'],
+      ['fr', 'TRADUCTION INCOMPLÈTE', 'avant de décider', 'Ce n’est pas une version validée'],
+      ['de', 'UNVOLLSTÄNDIGE ÜBERSETZUNG', 'vor einer Entscheidung', 'Keine validierte Fassung'],
+      ['it', 'TRADUZIONE INCOMPLETA', 'prima di decidere', 'Non è una versione validata'],
+      ['ru', 'ПЕРЕВОД НЕПОЛНЫЙ', 'до принятия решения', 'Это не утверждённая версия'],
+      ['ja', '翻訳は未完成です', '判断する前に', '検証済みの版ではありません'],
+      ['ko', '번역이 완료되지 않음', '결정하기 전에', '검증된 버전이 아닙니다'],
+      ['hi', 'अनुवाद अधूरा है', 'निर्णय लेने से पहले', 'यह मान्य संस्करण नहीं है'],
+      ['tr', 'ÇEVİRİ EKSİK', 'karar vermeden önce', 'Doğrulanmış bir sürüm değildir'],
+      ['id', 'TERJEMAHAN BELUM LENGKAP', 'sebelum mengambil keputusan', 'Bukan versi yang tervalidasi'],
+      ['ar', 'الترجمة غير مكتملة', 'قبل اتخاذ القرار', 'وليس نسخة معتمدة'],
+    ] as const)('%s · the partial notice says incomplete, read before deciding and not validated', (code, ...fragments) => {
+      const notice = copyTable[code].partial;
+      let from = 0;
+      for (const fragment of fragments) { const at = notice.indexOf(fragment, from); expect(at, fragment).toBeGreaterThanOrEqual(0); from = at + fragment.length; }
+    });
+
+    it('is never reported complete or pending, not even with a recorded clinical reviewer', () => {
+      const entry = translationCatalog[base.id]!.locales.es!;
+      const saved = { review: entry.review, reviewedBy: entry.reviewedBy };
+      try {
+        Object.assign(entry, { review: 'clinically_reviewed', reviewedBy: 'Synthetic reviewer' });
+        expect(guideLanguageState(base, 'es').coverage).toBe('complete');
+        expect(guideLanguageState(body([...lines, NEW]), 'es').coverage).toBe('partial');
+      } finally { Object.assign(entry, saved); }
+    });
+
+    it('every language has the partial copy with its placeholders', () => {
+      for (const [code, copy] of Object.entries(copyTable)) {
+        for (const slot of ['{{missing}}', '{{total}}', '{{language}}']) expect(copy.partial, code).toContain(slot);
+        expect(copy.missingHere, code).toContain('{{count}}');
+        expect(copy.showMissing, code).toContain('{{language}}');
+        expect(copy.hideMissing.trim(), code).not.toBe('');
+      }
+    });
   });
 });
 
@@ -382,7 +515,70 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(screen.getByTestId('guide-locale-notice').textContent).toContain((copyTable as Record<string, { pendingDraft: string }>)[code]!.pendingDraft);
   });
 
-  it.each(PHASE2.filter((id) => !PHASE2_K.includes(id)).flatMap((id) => [...PHASE2_LANGS, ...(BATCH2.includes(id) ? ['zh'] : [])].map((code) => [id, code] as const)))('%s · %s draft shown in full, labelled unreviewed, no English blocks (DEC-209-A phase 2)', (id, code) => {
+  it.each(Object.keys(PARTIAL).flatMap((id) => draftedFor(id).map((code) => [id, code] as const)))('%s · %s partial draft counts and marks every gap, and shows English only on request', (id, code) => {
+    view(id, code);
+    const copy = copyTable[code as keyof typeof copyTable];
+    const box = screen.getByTestId('guide-locale-treatment');
+    expect(box.dataset.coverage).toBe('partial');
+    expect(box.dataset.reason).toBe('draft_partial');
+    const canonical = canonicalBlocks(guide(id).sectionBody);
+    const drafted = new Set(translationCatalog[id]!.locales[code]!.blocks.map((b) => b.source));
+    const gaps = canonical.filter((b) => !drafted.has(blockHash(b)));
+    expect(gaps).toHaveLength(PARTIAL[id]!);
+    const notice = screen.getByTestId('guide-locale-notice');
+    expect(notice).toHaveAttribute('role', 'status');
+    expect(notice).toHaveTextContent(copy.partial.replace('{{missing}}', String(gaps.length)).replace('{{total}}', String(canonical.length)).replace('{{language}}', 'English'));
+    const ids = gaps.flatMap((b) => b.match(/^\*\*(\d[A-Z]-[A-Z]+\d+) \|/)?.[1] ?? []);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(screen.getAllByTestId('guide-locale-missing-ids').flatMap((p) => p.textContent!.split(', '))).toEqual(ids);
+    const markers = screen.getAllByTestId('guide-locale-missing');
+    expect(markers.reduce((sum, m) => sum + Number(m.dataset.count), 0)).toBe(gaps.length);
+    const list = screen.getByTestId('guide-locale-blocks');
+    expect(list.children).toHaveLength(drafted.size + markers.length);
+    // No silent fallback: neither the panel nor the open page holds an untranslated block before the reader asks for it.
+    const visible = document.body.cloneNode(true) as HTMLElement;
+    visible.querySelectorAll('details').forEach((d) => d.remove());
+    const probe = gaps[0]!.slice(gaps[0]!.indexOf(':** ') + 4).slice(0, 50);
+    expect(visible.textContent).not.toContain(probe);
+    expect(screen.queryByTestId('guide-locale-untranslated')).toBeNull();
+    const toggle = screen.getByTestId('guide-locale-show-untranslated');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(toggle);
+    const shown = screen.getAllByTestId('guide-locale-untranslated');
+    expect(shown.flatMap((s) => [...s.children])).toHaveLength(gaps.length);
+    for (const s of shown) { expect(s).toHaveAttribute('lang', 'en'); expect(s).toHaveAttribute('dir', 'ltr'); }
+    expect(box.textContent).toContain(probe);
+    fireEvent.click(toggle);
+    expect(screen.queryByTestId('guide-locale-untranslated')).toBeNull();
+    // The same choice is offered at the gap itself.
+    fireEvent.click(screen.getAllByTestId('guide-locale-show-here')[0]!);
+    expect(screen.getAllByTestId('guide-locale-untranslated')).toHaveLength(markers.length);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('the choice to read untranslated blocks does not carry over to another language or guide', () => {
+    const ui = (id: string, lang: string) => <MemoryRouter><I18nextProvider i18n={i18n}><GuideReader guide={guide(id)} lang={lang} /></I18nextProvider></MemoryRouter>;
+    const { rerender } = render(ui('pediatric-shock', 'de'));
+    fireEvent.click(screen.getByTestId('guide-locale-show-untranslated'));
+    expect(screen.getAllByTestId('guide-locale-untranslated').length).toBeGreaterThan(0);
+    rerender(ui('pediatric-shock', 'it'));
+    expect(screen.queryByTestId('guide-locale-untranslated')).toBeNull();
+    rerender(ui('pediatric-sepsis', 'de'));
+    expect(screen.queryByTestId('guide-locale-untranslated')).toBeNull();
+  });
+
+  it('the canonical source opened in one language is closed again in another language or guide', () => {
+    const ui = (id: string, lang: string) => <MemoryRouter><I18nextProvider i18n={i18n}><GuideReader guide={guide(id)} lang={lang} /></I18nextProvider></MemoryRouter>;
+    const { rerender } = render(ui('anaphylaxis', 'de'));
+    fireEvent.click(screen.getByTestId('guide-locale-show-source'));
+    expect(screen.getByTestId('guide-locale-source')).toBeInTheDocument();
+    rerender(ui('anaphylaxis', 'it'));
+    expect(screen.queryByTestId('guide-locale-source')).toBeNull();
+    rerender(ui('pediatric-dka', 'de'));
+    expect(screen.queryByTestId('guide-locale-source')).toBeNull();
+  });
+
+  it.each(PHASE2.filter((id) => !PHASE2_K.includes(id) && !PARTIAL[id]).flatMap((id) => [...PHASE2_LANGS, ...(BATCH2.includes(id) ? ['zh'] : [])].map((code) => [id, code] as const)))('%s · %s draft shown in full, labelled unreviewed, no English blocks (DEC-209-A phase 2)', (id, code) => {
     view(id, code);
     const box = screen.getByTestId('guide-locale-treatment');
     expect(box.dataset.coverage).toBe('pending');
