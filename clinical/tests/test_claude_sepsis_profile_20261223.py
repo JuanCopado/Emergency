@@ -14,8 +14,9 @@ RATE = "ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN"
 MANIFEST = json.loads((ROOT / "references/claude-profile-revisions-20261223.json").read_text(encoding="utf-8"))
 V5, V6, REVISION = (r for r in MANIFEST["revisions"] if r["profile_id"] == PID)
 DIRECTORY = ROOT / "references" / REVISION["dir"]
+SRG = {r["supersedes_file"]: r["file"] for r in json.loads((ROOT / "references/claude-profile-revisions-20261224-sarm.json").read_text(encoding="utf-8"))["revisions"]}  # later revision, SRG-01 to SRG-05
 ROW = next(r for r in closure.p1_batches_report(batches=(2,))["profiles"] if r["profile_id"] == PID)
-BASE, FIFTH, SIXTH, CURRENT = (json.loads((DIRECTORY / name).read_text(encoding="utf-8")) for name in (REVISION["base_file"], V5["file"], V6["file"], ROW["file"]))
+BASE, FIFTH, SIXTH, CURRENT = (json.loads((DIRECTORY / name).read_text(encoding="utf-8")) for name in (REVISION["base_file"], V5["file"], V6["file"], REVISION["file"]))
 MAX_RATE_MG_MIN, MIN_MINUTES, LOADING_CAP_MG, MAINTENANCE_CAP_MG = 10, 60, 3000, 2000
 
 
@@ -31,7 +32,7 @@ class SepsisProfile(unittest.TestCase):
     def test_revision_is_hash_pinned_review_only_and_keeps_its_base(self):
         self.assertIs(MANIFEST["runtime_allowed"], False)
         self.assertIn("NOT Gemini deliveries", MANIFEST["provenance"])
-        self.assertEqual((ROW["file"], ROW["structural_problems"], ROW["material_blockers"]), (REVISION["file"], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]))
+        self.assertEqual((ROW["file"], ROW["structural_problems"], ROW["material_blockers"]), (SRG[REVISION["superseded_by_file"]], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]))
         for name, digest in ((REVISION["file"], REVISION["sha256"]), (V6["file"], V6["sha256"]), (V5["file"], V5["sha256"]), (REVISION["base_file"], REVISION["base_sha256"])):
             self.assertEqual(hashlib.sha256((DIRECTORY / name).read_bytes()).hexdigest(), digest, name)
         for older, newer in ((V5, V6), (V6, REVISION)):
@@ -134,18 +135,19 @@ class SepsisProfile(unittest.TestCase):
         batch5 = ROOT / "references/profile-candidates-p1-batch5"
         row = next(r for r in closure.p1_batches_report(batches=(5,))["profiles"] if r["profile_id"] == "tx-acute-pancreatitis-and-cholangitis-adult")
         other = json.loads((batch5 / row["file"]).read_text(encoding="utf-8"))
-        entries = [next(e for e in p["international_clinical_core"]["guideline_discrepancy_resolution_matrix"] if "necrosis pancreática infectada con sepsis" in e["topic"]) for p in (CURRENT, other)]
+        entries = [next(e for e in p["international_clinical_core"]["guideline_discrepancy_resolution_matrix"] if "necrosis pancreática infectada con sepsis" in e["topic"]) for p in (json.loads((DIRECTORY / ROW["file"]).read_text(encoding="utf-8")), other)]
         self.assertEqual(entries[0], entries[1])
 
     def test_the_app_copy_follows_the_current_profile(self):
         entry = next(e for e in json.loads((ROOT.parent / "app/src/treatment-plans/adultPlanSources.json").read_text(encoding="utf-8")) if e["profileId"] == PID)
-        self.assertEqual((entry["profileVersion"], entry["runtimeAllowed"]), ("v7", False))
-        self.assertEqual(entry["source"]["path"], f"clinical/references/{REVISION['dir']}/{REVISION['file']}")
-        self.assertEqual(entry["source"]["sha256"], REVISION["sha256"])
+        self.assertEqual((entry["profileVersion"], entry["runtimeAllowed"]), ("v9", False))
+        self.assertEqual(entry["source"]["path"], f"clinical/references/{REVISION['dir']}/{ROW['file']}")
+        self.assertEqual(entry["source"]["sha256"], hashlib.sha256((DIRECTORY / ROW["file"]).read_bytes()).hexdigest())
+        current = json.loads((DIRECTORY / ROW["file"]).read_text(encoding="utf-8"))
         for copy, original in (("requiredInputs", "required_inputs"), ("treatment", "treatment_and_pharmacological_preparation"),
                                ("contraindications", "contraindications_and_resolved_dependencies"), ("followUp", "monitoring_reassessment_and_disposition"),
                                ("sources", "primary_sources"), ("externalGates", "remaining_external_gates")):
-            self.assertEqual(entry[copy], CURRENT[original], copy)
+            self.assertEqual(entry[copy], current[original], copy)
 
     def test_record_states_the_answer_and_the_limits(self):
         record = (ROOT.parent / V5["record"]).read_text(encoding="utf-8")

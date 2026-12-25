@@ -22,12 +22,19 @@ class GeminiV13(unittest.TestCase):
         rows = {r["profile_id"]: r for r in closure.p1_batches_report()["profiles"]}
         # A registered Claude Code revision may replace a Gemini file as current candidate only if it derives from that exact file.
         revised = {r["base_sha256"]: r["file"] for r in json.loads(CLAUDE_REVISIONS.read_text(encoding="utf-8"))["revisions"]}
+        # Number-format revisions (OP-06) derive from the file that was current, Gemini or Claude Code.
+        cifras = {r["base_file"]: r["file"] for r in json.loads((ROOT / "references/claude-profile-revisions-20261223-cifras.json").read_text(encoding="utf-8"))["revisions"]}
+        # Revisions with new accepted content over a number-format file (SRG-01 to SRG-05).
+        srg = {r["supersedes_file"]: r["file"] for r in json.loads((ROOT / "references/claude-profile-revisions-20261224-sarm.json").read_text(encoding="utf-8"))["revisions"]}
+        # R-26: a later content revision (diazepam excipients) derives from the file that was current.
+        content = {r["base_file"]: r["file"] for r in json.loads((ROOT / "references/claude-profile-revisions-20261224-diazepam.json").read_text(encoding="utf-8"))["revisions"]}
         for item in manifest["reemitted_profiles"]:
             raw = (ROOT.parent / item["new_repo_rel_path"]).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), item["new_sha256"], item["new_repo_rel_path"])
             self.assertEqual(len(raw), item["new_bytes"])
             self.assertTrue((ROOT.parent / item["old_repo_rel_path"]).is_file(), "previous version kept as history")
-            self.assertEqual(rows[item["profile_id"]]["file"], revised.get(item["new_sha256"], item["new_repo_rel_path"].rsplit("/", 1)[1]))
+            expected = cifras.get(current := revised.get(item["new_sha256"], item["new_repo_rel_path"].rsplit("/", 1)[1]), current)
+            self.assertEqual(rows[item["profile_id"]]["file"], {**srg, **content}.get(expected, expected))
             self.assertEqual(rows[item["profile_id"]]["material_blockers"], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"])
             self.assertEqual(rows[item["profile_id"]]["structural_problems"], [])
 

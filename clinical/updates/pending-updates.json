@@ -2689,6 +2689,93 @@
       "owner_response_literal": "Si",
       "owner_response_date": "2026-12-24",
       "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "spontaneous-intracerebral-hemorrhage",
+      "identified_on": "2026-12-23",
+      "status": "open_gap_recorded_human_review_required",
+      "finding_id": "HIC-AHA-2026-PARTIAL-READING-20261223",
+      "current_source": "AHA/ASA 2026 (doi:10.1161/STR.0000000000000541): summary, what is new and recommendations read up to page 66 of 104 by a single reader",
+      "new_source": "AHA/ASA 2026 (doi:10.1161/STR.0000000000000541), pages not yet read and a second independent reader",
+      "action": "Open. Read the remaining pages and obtain a second reader before presenting the guideline as verified; pagination may change (online before its final issue). No module text or figure changes with this record. See qa/CARDIO_NEURO_REFERENCE_REVIEW_20261223.md.",
+      "human_review_required": true,
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "hypertensive-emergencies",
+      "modules": [
+        "hypertensive-emergencies",
+        "iv-antihypertensive-selection"
+      ],
+      "identified_on": "2026-12-23",
+      "status": "open_gap_recorded_human_review_required",
+      "finding_id": "HIC-AHA-2022-STILL-CITED-20261223",
+      "current_source": "AHA/ASA 2022 (doi:10.1161/STR.0000000000000407), source src-aha-ich-2022 in references/evidence-sources.json for hypertensive-emergencies and iv-antihypertensive-selection",
+      "new_source": "AHA/ASA 2026 (doi:10.1161/STR.0000000000000541)",
+      "action": "Open. Reconcile the spontaneous ICH content of both modules with AHA/ASA 2026. No module text, figure or source registration changes with this record.",
+      "human_review_required": true,
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "spontaneous-intracerebral-hemorrhage",
+      "identified_on": "2026-12-23",
+      "status": "open_gap_recorded_human_review_required",
+      "finding_id": "HIC-SAH-PROFILE-V1-2022-20261223",
+      "current_source": "Profile candidate tx-ich-and-sah-adult v1 (references/profile-candidates-p1-batch3): cites AHA/ASA 2022 for ICH and asks for the SBP target in <= 1 hour",
+      "new_source": "AHA/ASA 2026 (doi:10.1161/STR.0000000000000541)",
+      "action": "Open. Prepare a reviewed profile revision; v1 is not modified or activated by this record. See qa/HIC_DOS_POSICIONES_20261223.md.",
+      "human_review_required": true,
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "spontaneous-intracerebral-hemorrhage",
+      "identified_on": "2026-12-23",
+      "status": "open_gap_recorded_human_review_required",
+      "finding_id": "WEEKLY-SURVEILLANCE-UNKNOWN-20261223",
+      "current_source": "Repository weekly source surveillance: its workflow is not on main, GitHub does not register it, no report is stored and its eight-source list does not include the AHA; state of the external surveillance noted on 2026-11-16 unknown",
+      "new_source": "A working weekly source search",
+      "action": "Open. Confirm or restore a working weekly surveillance before deciding the review window. See qa/CARDIO_NEURO_REFERENCE_REVIEW_20261223.md.",
+      "human_review_required": true,
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "sepsis-shock",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "SEPSIS-PROFILE-V9-20261224",
+      "current_source": "Profile tx-sepsis-septic-shock-adult v8, «alto riesgo de SARM» without a definition",
+      "new_source": "SSC 2021, 10.1007/s00134-021-06506-y; ATS/IDSA 2019, 10.1164/rccm.201908-1581ST; WSES 2018, 10.1186/s13017-018-0219-9; WSES 2022, 10.1186/s13017-022-00406-2; SURFAST 2025, 10.1186/s13054-025-05664-5",
+      "action": "Review-only profile v9 prepared by Claude Code; earlier versions kept byte for byte. Defines high MRSA risk (SRG-01 to SRG-05) with the same text in the sepsis, pancreatitis and necrotizing infection profiles; no dose changes. The owner accepted SRG-01 to SRG-05. See qa/MRSA_HIGH_RISK_CRITERIA_20261224.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a SRG-01 a SRG-05",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "pancreatitis",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "PANCREATITIS-PROFILE-V12-20261224",
+      "current_source": "Profile tx-acute-pancreatitis-and-cholangitis-adult v11, «alto riesgo de SARM» without a definition",
+      "new_source": "SSC 2021, 10.1007/s00134-021-06506-y; ATS/IDSA 2019, 10.1164/rccm.201908-1581ST; WSES 2018, 10.1186/s13017-018-0219-9; WSES 2022, 10.1186/s13017-022-00406-2; SURFAST 2025, 10.1186/s13054-025-05664-5",
+      "action": "Review-only profile v12 prepared by Claude Code; earlier versions kept byte for byte. Defines high MRSA risk (SRG-01 to SRG-05) with the same text in the sepsis, pancreatitis and necrotizing infection profiles; no dose changes. The owner accepted SRG-01 to SRG-05. See qa/MRSA_HIGH_RISK_CRITERIA_20261224.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a SRG-01 a SRG-05",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "soft-tissue-infections",
+      "identified_on": "2026-12-24",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "FOURNIER-PROFILE-V7-20261224",
+      "current_source": "Profile tx-sjs-ten-and-necrotizing-soft-tissue-infection-fournier-adult v6, «alto riesgo de SARM» without a definition",
+      "new_source": "SSC 2021, 10.1007/s00134-021-06506-y; ATS/IDSA 2019, 10.1164/rccm.201908-1581ST; WSES 2018, 10.1186/s13017-018-0219-9; WSES 2022, 10.1186/s13017-022-00406-2; SURFAST 2025, 10.1186/s13054-025-05664-5",
+      "action": "Review-only profile v7 prepared by Claude Code; earlier versions kept byte for byte. Defines high MRSA risk (SRG-01 to SRG-05) with the same text in the sepsis, pancreatitis and necrotizing infection profiles; no dose changes. The owner accepted SRG-01 to SRG-05. See qa/MRSA_HIGH_RISK_CRITERIA_20261224.md.",
+      "human_review_required": false,
+      "owner_response_literal": "SÍ a SRG-01 a SRG-05",
+      "owner_response_date": "2026-12-24",
+      "clinical_release_status": "CLINICALLY_PENDING"
     }
   ]
 }
