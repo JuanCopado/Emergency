@@ -7,6 +7,7 @@ import {suggestTherapeuticPlan,validateTherapeuticPlan} from '../clinical-note/a
 import {syntheticTherapeuticPlan,syntheticTherapeuticReview} from '../test/fixtures/therapeuticPlan';
 import {synchronizeEpisodePlanDocuments} from './episodePlanDocuments';
 import {candidateExportProjection,createCandidateExportBridge} from './candidatePlanExport';
+import {numericTransport} from '../lib/clinicalNumber';
 vi.mock('../clinical-note/api',()=>({suggestTherapeuticPlan:vi.fn(),validateTherapeuticPlan:vi.fn()}));
 function fixture(allergyLine='Alergias: Penicilina'){
  const note=structuredClone(rawNote) as ClinicalNotePayload;
@@ -27,6 +28,15 @@ beforeEach(()=>{
  // Unit stubs are explicitly synthetic; the browser test obtains real signed receipts.
  vi.mocked(suggestTherapeuticPlan).mockImplementation(async(n,s,c)=>({blocked:false,issues:[],plan:syntheticTherapeuticPlan(n,s,c)}));
  vi.mocked(validateTherapeuticPlan).mockResolvedValue({blocked:false,issues:[],review:syntheticTherapeuticReview('edited')});
+});
+it.each(['217.5','240'])('C1: retains the original months and matching provenance at manual plan export (%s)',months=>{
+ const {note,draft}=fixture();
+ draft.age=months;draft.ageUnit='months';draft.workspaceText='';
+ const entry=numericTransport(months,{unit:'months'})!;
+ note.encounter.age={years:null,months:Number(months)};note.encounter.numeric_provenance={months:entry};
+ const projected=candidateExportProjection(note,draft,{}).note;
+ expect(projected.encounter.age).toEqual({years:null,months:Number(months)});
+ expect(projected.encounter.numeric_provenance).toEqual({months:entry});
 });
 it('exports the authored final-note fields, exact complete treatment and sources as a manual plan, without inventing canonical source refs',()=>{
  const{note,draft}=fixture();const p=candidateExportProjection(note,draft,{});

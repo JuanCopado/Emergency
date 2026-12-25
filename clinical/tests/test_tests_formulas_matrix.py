@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from clinical_note_support import new_note,add_report
+from clinical_numeric_input import unambiguous_entry
 from therapeutic_test_calculations import SPECS,prepare,calculate
 
 N=lambda v,u:{"value":v,"unit":u}
@@ -116,6 +117,11 @@ class FormulaMatrixTests(unittest.TestCase):
         # Cockcroft-Gault female factor.
         v,_=CASES["cockcroft-gault"]
         self.assertAlmostEqual(run("cockcroft-gault",{**v,"sex":N("female",None)})["result"]["value"],(140-60)*70/(72*1.2)*0.85,places=6)
+        # Its weight is 1 to 180 kg inclusive, decided on the digits written.
+        for weight in (0.99,180.5,187,400,unambiguous_entry("180.0000000000000001","kg"),unambiguous_entry("0.99999999999999999","kg")):
+            with self.assertRaisesRegex(ValueError,"between 1 and 180 kg"):run("cockcroft-gault",{**v,"weight_kg":N(weight,"kg")})
+        for weight in (1,180):
+            self.assertAlmostEqual(run("cockcroft-gault",{**v,"weight_kg":N(weight,"kg")})["result"]["value"],(140-60)*weight/(72*1.2),places=6)
 
 
 if __name__=="__main__":unittest.main()

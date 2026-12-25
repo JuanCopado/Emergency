@@ -1,3 +1,4 @@
+import {episodeNumber} from './episodeNumeric';
 import {languageNotice} from './partialLanguage';
 import {isGuideKey} from '../clinical-guides/guidePlanKeys';
 import type {Draft} from '../clinical-note/draft';
@@ -9,6 +10,7 @@ import {hasTherapeuticReceipt,therapyReviewSnapshot} from '../clinical-note/ther
 import {episodePlanFacts} from './episodePlanFacts';
 import {documentCopy,episodePlanDocumentsCurrent,reportHeading} from './episodePlanDocuments';
 import {structuredAllergies} from '../clinical-note/allergyStatus';
+import {clinicalNumber} from '../lib/clinicalNumber';
 
 // Validate both inputs before replacing the report or looking up a cached receipt.
 function matchesGuideReview(note:ClinicalNotePayload,draft:Draft){
@@ -28,12 +30,21 @@ function matchesGuideReview(note:ClinicalNotePayload,draft:Draft){
 export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,labels:Partial<Record<SectionField,string>>){
   if(!episodePlanDocumentsCurrent(draft)||note.therapeutic_plan)throw new Error('El plan conjunto necesita nueva revisión o ya existe otro plan estructurado.');
   if(!note.clinician_validation.reviewed||!note.privacy.direct_identifiers_removed||!note.privacy.free_text_screened)throw new Error('Completa revisión médica y privacidad antes de exportar.');
-  const patient=episodePlanFacts(draft),review=draft.adultPlanReview!,docs=draft.adultPlanDocuments!;
+  // The same episode the clinician reviewed, with its confirmations: without them a confirmed weight would be lost here.
+  const patient=episodePlanFacts({...draft,episodeId:draft.encounter,sourceRevision:draft.planFactSourceRevision,reconciliationReceipts:draft.planFactReceipts}),review=draft.adultPlanReview!,docs=draft.adultPlanDocuments!;
   const partial=isGuideKey(review.condition);
   if(partial&&!matchesGuideReview(note,draft))
     throw new Error('El episodio, el alta o las fuentes no coinciden con la revisión de la propuesta. Vuelve a revisar la nota.');
   if(!review.medicationSafetyReviewed||!review.reviewedActionIds?.length)throw new Error('Revisa las actuaciones y confirma la seguridad de la medicación del conjunto antes de exportar.');
-  if(!patient.values.age||Number(patient.values.age)<18||patient.blocking||patient.conflicts.length)throw new Error('Datos del episodio sin aclarar.');
+  const ageYears=episodeNumber(patient,'age');
+  if(!patient.values.age||!Number.isFinite(ageYears)||ageYears<18||patient.blocking||patient.conflicts.length)throw new Error('Datos del episodio sin aclarar.');
+  // Preserve the original quantity and unit. The guide's derived years are not
+  // a replacement for the months which were reviewed in the source episode.
+  const ageMonths=patient.numericEntries?.ageMonths;
+  const age=ageMonths?{years:null,months:clinicalNumber(ageMonths,{unit:'months',minimum:'0',maximum:'1440'})}:{years:ageYears,months:null};
+  const {numeric_provenance:previousAgeProvenance,...encounter}=note.encounter;
+  const ageProvenance=ageMonths?{months:ageMonths}:patient.numericEntries?.age?{years:patient.numericEntries.age}:
+    note.encounter.age.years===ageYears&&note.encounter.age.months===null?previousAgeProvenance:undefined;
   const sections=structureFinalText(draft.workspaceFinal,labels);
   const text=(field:SectionField)=>sections.filter(s=>s.field===field).map(s=>s.body.trim()).filter(Boolean).join('\n');
   const copy=documentCopy(note.language);
@@ -53,7 +64,7 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
   const cleanPlan=[docs.parts.plan.base,documented].filter(Boolean).join('\n\n');
   const cleanReport=[docs.parts.report.base,reportHeading(note.language,partial)+'\n'+documented].filter(Boolean).join('\n\n');
   const projected:ClinicalNotePayload={...note,
-    encounter:{...note.encounter,age:{years:Number(patient.values.age),months:null}},
+    encounter:{...encounter,age,...(ageProvenance?{numeric_provenance:ageProvenance}:{})},
     history:{...note.history,chief_complaint:text('chief')||note.history.chief_complaint,present_illness:hpi||null,
       past_medical_history:text('pmh')?list(text('pmh')):note.history.past_medical_history,
       chronic_medications:medications?list(medications).map(name=>({name,dose:null,schedule:null,source:'clinician_entry'})):note.history.chronic_medications,
@@ -63,7 +74,7 @@ export function candidateExportProjection(note:ClinicalNotePayload,draft:Draft,l
     assessment:{...note.assessment,active_problems:text('problems')?list(text('problems')):note.assessment.active_problems},
     ...(note.discharge?{discharge:{...note.discharge,report:cleanReport}}:{})};
   return {note:projected,selection:{label:`${partial?copy.partial:copy.reviewed} · ${review.title}`.slice(0,200),module_id:null,selection:'manual' as const},
-    context:{weight_kg:patient.values.weight?Number(patient.values.weight):null,allergies_reviewed:review.medicationSafetyReviewed},
+    context:{...(patient.numericEntries?.weight?{numeric_provenance:{weight_kg:patient.numericEntries.weight}}:{}),weight_kg:patient.values.weight?episodeNumber(patient,'weight'):null,allergies_reviewed:review.medicationSafetyReviewed},
     confirmations:{individualized:true,medication_safety_reviewed:review.medicationSafetyReviewed},
     sections:{initial_actions:partial?origin+'\n'+copy.projection.simulation:copy.projection.combined,
       medications:cleanPlan,monitoring:copy.projection.monitoring,

@@ -58,10 +58,12 @@ describe('FAST accepted acute contracts and families', () => {
     expect(screen.queryByTestId('fast-acute-inline')).toBeNull();
   });
 
-  it('pre-fills the detected weight in the contract numeric input and leaves every confirmation unchecked', async () => {
+  it('pre-fills the confirmed weight in the contract numeric input and leaves every confirmation unchecked', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(ok(catalog));
     const user = userEvent.setup();
     await open('cetoacidosis 70 kg');
+    expect(screen.queryByTestId('fast-acute-prefill-note')).toBeNull();
+    await user.click(screen.getByTestId('fast-weight-confirm-70'));
     await user.click(await screen.findByTestId('fast-acute-insulin-dka'));
     const inline = await screen.findByTestId('fast-acute-inline');
     await waitFor(() => expect((within(inline).getByLabelText('Peso (kg)') as HTMLInputElement).value).toBe('70'));

@@ -17,7 +17,7 @@ const labels: Record<string, string> = {
 
 export function GbsBands({ lang, bands }: { lang: string; bands: string[] }) {
   const locale = Object.hasOwn(labels, lang) ? lang : 'es';
-  const decimal = new Intl.NumberFormat(locale).formatToParts(1.5).find(p => p.type === 'decimal')?.value ?? '.';
+  const decimal = '.';
   return <aside lang={locale} className="space-y-1">
     <p>{labels[locale]}</p>
     <div dir="ltr">

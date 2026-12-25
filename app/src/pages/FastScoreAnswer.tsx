@@ -1,3 +1,7 @@
+import {NumericProvenance} from '../components/NumericProvenance';
+import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
+import { decimalBoundary, numericText, numericTransport, type NumericEntry } from '../lib/clinicalNumber';
+import { useNumericEntries } from '../lib/useNumericEntries';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import copy from './fastScoreAnswer.locales.json';
@@ -17,24 +21,46 @@ type Copy = typeof copy.es;
 const COPY: Record<'es' | 'en' | 'pt' | 'zh', Copy> = copy;
 const fill = (template: string, values: Record<string, string | number>) => template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => String(values[key] ?? ''));
 
+/** Patient data the text never fills: only the value confirmed in FAST or typed here. */
+const CONFIRMED = ['weight_kg', 'age'] as const;
+const isConfirmed = (key: string): key is typeof CONFIRMED[number] => (CONFIRMED as readonly string[]).includes(key);
 const catalogs: Partial<Record<AnswerSource, Promise<ScoreCatalog>>> = {};
 const loadCatalog = (source: AnswerSource) => (catalogs[source] ??= fetchScoreCatalog(source).catch(error => { delete catalogs[source]; throw error; }));
 
 /**
  * Direct answer for a score named or described in FAST. Values read from the text are only proposals: each one is
  * shown with its unit, can be edited, and the canonical engine is asked only when every required value is valid.
+ * Body weight and age are stricter: the text never fills them; `weight` and `age` are the ones the physician confirmed in FAST.
  */
-export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { scoreId: string; text: string; source?: AnswerSource }) {
+export default function FastScoreAnswer({ scoreId, text, source = 'score', weight = null, age = null }: { scoreId: string; text: string; source?: AnswerSource; weight?: string | null; age?: string | null }) {
   const { i18n } = useTranslation();
+  const inputContext=useMemo(()=>({text,id:crypto.randomUUID()}),[text]);
+  const {entry:numericEntry,remember:rememberNumeric} = useNumericEntries(`fast-score:${source}:${scoreId}:${inputContext.id}`);
   const copyLang = i18n.resolvedLanguage as keyof typeof COPY;
   const c = COPY[copyLang] ?? COPY.en;
   const prefix = useId();
-  const extraction = useMemo(() => extractAnswer({ kind: source, id: scoreId }, text), [source, scoreId, text]);
+  const extraction = useMemo(() => {
+    const read = extractAnswer({ kind: source, id: scoreId }, text);
+    return { ...read, values: Object.fromEntries(Object.entries(read.values).filter(([key]) => !isConfirmed(key))) };
+  }, [source, scoreId, text]);
   const [catalog, setCatalog] = useState<ScoreCatalog | null>(null);
   const [loadError, setLoadError] = useState('');
-  const [values, setValues] = useState<Record<string, string>>(extraction.values);
+  const [entered, setValues] = useState<Record<string, string>>(extraction.values);
+  const given = useMemo(() => ({ weight_kg: weight, age }), [weight, age]);
+  // A value confirmed later than one typed here replaces it; withdrawing it never touches a typed one.
+  const [offered, setOffered] = useState(given);
+  if (offered !== given) {
+    setOffered(given);
+    const renewed = CONFIRMED.filter(key => given[key] !== null && given[key] !== offered[key]) as string[];
+    if (renewed.length) setValues(current => Object.fromEntries(Object.entries(current).filter(([key]) => !renewed.includes(key))));
+  }
+  const values = useMemo(() => {
+    const next = { ...entered };
+    for (const key of CONFIRMED) { const value = given[key]; if (value !== null && next[key] === undefined) next[key] = value; }
+    return next;
+  }, [entered, given]);
   const [fromText, setFromText] = useState<Set<string>>(new Set(Object.keys(extraction.values)));
-  const [result, setResult] = useState<ScoreCalculation | null>(null);
+  const [answer, setAnswer] = useState<{ checked: ReturnType<typeof scoreInputs>; response: ScoreCalculation } | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const serial = useRef(0);
@@ -47,23 +73,25 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
   }, [source]);
 
   const score = catalog?.scores.find(s => s.id === scoreId);
-  const checked = useMemo(() => (score ? scoreInputs(score.fields, values) : null), [score, values]);
+  const checked = useMemo(() => (score ? scoreInputs(score.fields, values,numericEntry) : null), [score, values,numericEntry]);
+  // The result of other values is never shown nor offered to the note while the new one is calculated.
+  const result = answer !== null && answer.checked === checked ? answer.response : null;
   const ready = checked !== null && checked.missing.length === 0 && checked.invalid.length === 0;
 
   useEffect(() => {
-    if (!catalog || !score || !checked || !ready) { setResult(null); setBusy(false); return; }
+    if (!catalog || !score || !checked || !ready) { setAnswer(null); setBusy(false); return; }
     const version = ++serial.current;
     const controller = new AbortController();
     setBusy(true); setError('');
     const timer = window.setTimeout(() => {
-      calculateScore(score.id, catalog.revision, checked.inputs, controller.signal, source).then(response => {
+      calculateScore(score.id, catalog.revision, Object.fromEntries(Object.entries(checked.inputs).map(([key,value])=>{const field=score.fields.find(f=>f.key===key);const entry=numericEntry(key,values[key]??'',field?.unit??'');const transported=field?.type==='number'?numericTransport(entry,{unit:field.unit??'',integer:field.integer,...(field.minimum!=null?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!=null?{maximum:decimalBoundary(field.maximum)}:{})}):value;if(transported===null)throw new Error('Invalid numeric transport');return [key,transported];})), controller.signal, source).then(response => {
         if (version !== serial.current) return;
         if (response.score_id !== score.id || response.revision !== catalog.revision) throw new Error('wrong result');
-        setResult(response); setBusy(false);
-      }).catch(e => { if (version === serial.current && !controller.signal.aborted) { setResult(null); setBusy(false); setError(e instanceof Error ? e.message : String(e)); } });
+        setAnswer({ checked, response }); setBusy(false);
+      }).catch(e => { if (version === serial.current && !controller.signal.aborted) { setAnswer(null); setBusy(false); setError(e instanceof Error ? e.message : String(e)); } });
     }, 200);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [catalog, score, checked, ready, source]);
+  }, [catalog, score, checked, ready, source,numericEntry,values]);
 
   useEffect(() => { if (result) resultRef.current?.focus(); }, [result]);
   const [, bump] = useState(0);
@@ -72,7 +100,17 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
   const stored = recallCalculations().find(item => item.source === source && item.id === scoreId);
   const carried = Boolean(stored && checked && sameInputs(stored.inputs, checked.inputs));
   // A carried calculation that no longer matches the values on screen is dropped, never sent on.
-  useEffect(() => { if (stored && checked && ready && !sameInputs(stored.inputs, checked.inputs)) { forgetCalculation(source, scoreId); bump(n => n + 1); } });
+  const invalidStored=Boolean(stored&&checked&&ready&&!sameInputs(stored.inputs,checked.inputs));
+  // The same for one calculated with a confirmed weight or age that is no longer confirmed.
+  const calculatedWith = useRef(given);
+  useEffect(() => {
+    const before = calculatedWith.current;
+    calculatedWith.current = given;
+    const inputs = recallCalculations().find(item => item.source === source && item.id === scoreId)?.inputs;
+    if (!CONFIRMED.some(key => before[key] !== null && before[key] !== given[key] && inputs?.[key] === Number(before[key]))) return;
+    forgetCalculation(source, scoreId); bump(n => n + 1);
+  }, [given, source, scoreId]);
+  useEffect(() => { if (invalidStored) { forgetCalculation(source, scoreId); bump(n => n + 1); } },[invalidStored,source,scoreId]);
 
   if (loadError) return <section className="card p-4" data-testid={`fast-score-answer-${scoreId}`}><p role="alert">{fill(c.error, { message: loadError })}</p></section>;
   if (!score || !checked) return <section className="card p-4" data-testid={`fast-score-answer-${scoreId}`}><p>{c.calculating}</p></section>;
@@ -86,12 +124,17 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
     if (score.id === 'glasgow-coma' && (copyLang === 'es' || copyLang === 'pt')) return scoreLabel(fallback, copyLang);
     return fallback;
   };
-  const edit = (key: string, value: string) => {
+  const edit = (key: string, next: NumericEntry) => {
+    const value=numericText(next);
+    // The control repeats its content when the language changes: that is not a value typed by the physician.
+    if (isConfirmed(key) && entered[key] === undefined && value === (given[key] ?? '')) return;
+    rememberNumeric(key,next);
     forgetCalculation(source, scoreId);
     setValues(current => ({ ...current, [key]: value }));
     setFromText(current => { const next = new Set(current); next.delete(key); return next; });
   };
-  const blocked = new Set(extraction.ambiguities.map(a => a.field));
+  const ambiguities = extraction.ambiguities.filter(item => !isConfirmed(item.field) || values[item.field] === undefined);
+  const blocked = new Set(ambiguities.map(a => a.field));
   const total = result?.result.total;
   const formulaValue = typeof result?.result.value === 'number' ? result.result.value : null;
   const formulaUnit = typeof result?.result.unit === 'string' ? result.result.unit : '';
@@ -103,7 +146,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
   return (
     <section className="card p-4 space-y-3" data-testid={`fast-score-answer-${scoreId}`} aria-label={`${c.title}: ${score.name}`}>
       <h2 className="text-lg font-bold">{c.title}: {score.name}</h2>
-      {extraction.ambiguities.map(item => (
+      {ambiguities.map(item => (
         <p key={`${item.field}:${item.reason}`} role="note" className="text-sm text-warn" data-testid={`fast-score-ambiguity-${item.reason}`}>
           {fill((c.amb as Record<string, string>)[item.reason] ?? item.reason, { field: label(item.field, item.field) })}
         </p>
@@ -113,7 +156,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
         {score.fields.map(field => {
           const id = `${prefix}-${field.key}`;
           const unit = field.unit ? ` (${field.unit})` : '';
-          const note = fromText.has(field.key) ? ` · ${c.fromText}` : '';
+          const note = fromText.has(field.key) || isConfirmed(field.key) && given[field.key] !== null && entered[field.key] === undefined ? ` · ${c.fromText}` : '';
           const help = field.type === 'choice' ? nihssHelpFor(score.id, field.key) : undefined;
           if (help) {
             const title = label(field.key, field.label);
@@ -136,7 +179,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
                   })}
                 </select>
               ) : (
-                <input id={id} data-testid={`fast-score-field-${field.key}`} className="input w-full" inputMode="decimal" value={values[field.key] ?? ''} onChange={e => edit(field.key, e.target.value)} aria-invalid={checked.invalid.includes(field.key) || (blocked.has(field.key) && !values[field.key])} />
+                <ClinicalNumericInput aria-label={label(field.key,field.label)} id={id} data-testid={`fast-score-field-${field.key}`} className="input w-full" contract={{unit:field.unit??'',integer:field.integer,...(field.minimum!=null?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!=null?{maximum:decimalBoundary(field.maximum)}:{})}} scope={`fast-score:${source}:${scoreId}:${field.key}:${inputContext.id}`} value={numericEntry(field.key,values[field.key]??'',field.unit??'')} onChange={value=>edit(field.key,value)} aria-invalid={checked.invalid.includes(field.key) || (blocked.has(field.key) && !values[field.key])} />
               )}
               {field.key === 'temperature_c' && extraction.unitNotes.includes('temperature_c') && fromText.has('temperature_c') && <p className="text-xs text-warn">{c.unitAssumed}</p>}
             </div>
@@ -145,7 +188,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
       </div>
       <p className="text-sm">{c.editHint}</p>
       {checked.missing.length > 0 && <p data-testid="fast-score-missing" role="status">{fill(c.missing, { items: checked.missing.map(key => label(key, key)).join(', ') })}</p>}
-      {checked.invalid.length > 0 && <p role="alert">{fill(c.invalid, { items: checked.invalid.map(key => label(key, key)).join(', ') })}</p>}
+      {checked.invalid.length > 0 && <p role="alert">{fill(c.invalid, { items: checked.invalid.map(key => label(key, key)).join(', ') })}{checked.invalid.includes('weight_kg') && score.fields.some(f => f.key === 'weight_kg' && f.maximum != null) && <span className="block" data-testid="fast-score-weight-range">{c.weightRange}</span>}</p>}
       {busy && <p role="status">{c.calculating}</p>}
       {error && <p role="alert">{fill(c.error, { message: error })}</p>}
       {result && (
@@ -156,11 +199,12 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
           {intermediate && <p className="text-sm" data-testid="fast-formula-intermediate">{c.intermediateLabel}: {intermediate}</p>}
           {officialUrl && <p data-testid="fast-score-official" className="text-sm font-semibold">{c.officialNote} <a className="btn-primary" href={officialUrl} target="_blank" rel="noreferrer">{c.officialOpen}</a></p>}
           <ClinicalValue value={result.result} sourceLanguage="es" />
+          <NumericProvenance entries={result.numeric_provenance}/>
           {(typeof total === 'number' || formulaValue !== null) && catalog && (
             <button type="button" className="btn-ghost min-h-[44px]" data-testid="fast-score-carry" aria-pressed={carried}
               onClick={() => {
                 if (carried) forgetCalculation(source, scoreId);
-                else rememberCalculation({ source, id: scoreId, name: score.name, value: formulaValue ?? (total as number), unit: formulaValue !== null ? formulaUnit : null, inputs: checked.inputs, revision: catalog.revision });
+                else rememberCalculation({ source, id: scoreId, name: score.name, value: formulaValue ?? (total as number), unit: formulaValue !== null ? formulaUnit : null, inputs: checked.inputs,...(result.numeric_provenance?{numeric_provenance:result.numeric_provenance}:{}), revision: catalog.revision });
                 bump(n => n + 1);
               }}>{carried ? c.removeFromNote : c.useInNote}</button>
           )}
@@ -173,6 +217,6 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score' }: { s
           <p className="text-sm">{result.clinical_status}</p>
         </section>
       )}
-    </section>
+  </section>
   );
 }

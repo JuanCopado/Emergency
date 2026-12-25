@@ -52,7 +52,7 @@ describe('T07 numeric field descriptions', () => {
     const weight = descriptions(screen.getByRole('textbox', { name: 'Weight' }));
     const volume = descriptions(screen.getByRole('textbox', { name: 'Volume' }));
     expect(weight.every(element => !volume.includes(element))).toBe(true);
-    const numericHint = 'Numeric input: use a decimal point (0.1), without thousands separators. Output follows the selected language.';
+    const numericHint = 'Numeric input and output: use a decimal point (0.1) and no thousands separators. Literal quotations retain their original format.';
     expect(screen.getByRole('textbox', { name: 'Weight' })).toHaveAccessibleDescription(`kg ${numericHint}`);
     expect(screen.getByRole('textbox', { name: 'Volume' })).toHaveAccessibleDescription(`mL ${numericHint}`);
     expect(weight.map(element => element?.textContent)).toEqual(['kg', numericHint]);

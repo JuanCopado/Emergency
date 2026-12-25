@@ -1,3 +1,5 @@
+import {useClinicalNoteDraft} from '../clinical-note/draft';
+import PlanNumericField from './PlanNumericField';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
 import ReferencePlanDocument from './PlanDocumentView';
 import {contextForPlan,episodeActionBlocks,isEpisodeField,type EpisodePlanFacts} from './episodePlanFacts';
@@ -11,6 +13,7 @@ import {emptyFourContext,fourEvidence,fourSources,verifiedFourPlan,type FourCond
 type SourceInfo={title:string;url:string;section:string;scope:string};
 const sources:Record<string,SourceInfo>=fourSources;
 export default function CompleteFourPlan({source,episode,caseText,onCaseChange,onConditionChange,catalog=adultSources}:{catalog?:{key:string;title:string}[];source:AdultSource;episode:EpisodePlanFacts;caseText:string;onCaseChange:(text:string)=>void;onConditionChange:(condition:string)=>void}){
+ const {draft}=useClinicalNoteDraft();
  const [local,setContext]=usePlanContext<FourContext>(source.key,{...emptyFourContext,caseText});
  const c:FourContext=contextForPlan(local,episode);
 
@@ -21,7 +24,7 @@ export default function CompleteFourPlan({source,episode,caseText,onCaseChange,o
  const review=usePlanReview(items,plan.missing,episode,{condition:source.key,title:source.title,revision:plan.revision,catalogs:['fourPlan','acute']},sources);
  const update=(patch:Partial<FourContext>)=>{setContext(old=>({...old,...patch,contextReviewed:false}));};
  const select=(key:keyof FourContext,label:string,options:readonly(readonly[string,string])[])=>isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{label}</span><select className="input" aria-label={label} value={String(c[key])} onChange={event=>update({[key]:event.target.value})}><option value="">Por aclarar</option>{options.map(([value,text])=><option key={value} value={value}>{text}</option>)}</select></label>;
- const input=(key:keyof FourContext,label:string)=>isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{label}</span><input className="input" inputMode="decimal" value={String(c[key])} onChange={event=>update({[key]:event.target.value})}/></label>;
+ const input=(key:keyof FourContext,label:string)=>isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{label}</span><PlanNumericField context={c} field={key} label={label} scope={`four:${source.key}:${draft.encounter}:${draft.planFactSourceRevision}`} onChange={(raw,numericEntries)=>update({[key]:raw,numericEntries})}/></label>;
  const check=(key:keyof FourContext,label:string)=><label className="flex min-h-11 items-start gap-2"><input type="checkbox" className="mt-1" checked={c[key]===true} onChange={event=>update({[key]:event.target.checked})}/><span>{label}</span></label>;
  const noYes=[['no','No, tras revisión'],['yes','Sí · revisar la estrategia']] as const;
  const pe=source.key==='embolia-pulmonar',cap=source.key==='neumonia-grave',brady=source.key==='bradicardia',stroke=source.key==='ictus-isquemico';

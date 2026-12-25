@@ -1,4 +1,5 @@
 """Direct formula answers: the contract is the TESTS contract and the arithmetic is the canonical engine."""
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -7,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import clinical_formulas_api as api
 from clinical_calculator import calculate as canonical
+from clinical_numeric_input import unambiguous_entry
+from patient_weight_request import parse_medication_request
 from therapeutic_test_calculations import SPECS as TESTS_SPECS
 
 
@@ -14,7 +17,42 @@ def ask(name, values, revision=None):
     return api.calculate_request({"revision": revision or api.catalog()["revision"], "score_id": name, "values": values})
 
 
+def entry(raw):
+    return unambiguous_entry(raw, "kg")
+
+
 class Contract(unittest.TestCase):
+    def test_cockcroft_gault_accepts_a_weight_from_1_to_180_kg_only(self):
+        values = {"Scr": 1.2, "age": 56, "sex": "male"}
+        for weight in (1, 180):
+            self.assertEqual(ask("cockcroft-gault", {**values, "weight_kg": weight})["result"]["value"],
+                             canonical("cockcroft-gault", {"age": 56, "weight_kg": weight, "Scr_mg_dL": 1.2, "sex": "male"})[0])
+        self.assertAlmostEqual(ask("cockcroft-gault", {**values, "weight_kg": 180})["result"]["value"], 175)
+        for weight in (0.99, 180.1, 181, 187, 400):
+            with self.assertRaisesRegex(ValueError, "between 1 and 180 kg"):
+                ask("cockcroft-gault", {**values, "weight_kg": weight})
+        # The digits written decide, before any rounding to the engine number.
+        for raw in ("0.99999999999999999", "180.0000000000000001", "181"):
+            with self.assertRaisesRegex(ValueError, "between 1 and 180 kg"):
+                ask("cockcroft-gault", {**values, "weight_kg": entry(raw)})
+        self.assertEqual(ask("cockcroft-gault", {**values, "weight_kg": entry("180")})["inputs"]["weight_kg"], 180)
+        field = next(f for s in api.catalog()["scores"] if s["id"] == "cockcroft-gault" for f in s["fields"] if f["key"] == "weight_kg")
+        self.assertEqual((field["minimum"], field["maximum"]), (1, 180))
+        self.assertAlmostEqual(ask("bmi", {"weight_kg": 200, "height_m": 2})["result"]["value"], 50)
+
+    def test_the_http_body_is_compared_before_json_rounds_the_weight(self):
+        formula, tests = "/api/clinical-scores/formulas/calculate", "/api/clinical-note/therapy/tests/calculate"
+        body = {formula: '{"score_id":"%s","values":{"weight_kg":%s}}',
+                tests: '{"candidate":{"calculator":"%s"},"review":{"values":{"weight_kg":{"value":%s,"unit":"kg"}}}}'}
+        for path, text in body.items():
+            for literal in ("0.99999999999999999", "180.0000000000000001"):
+                with self.subTest(path=path, literal=literal):
+                    with self.assertRaisesRegex(ValueError, "between 1 and 180 kg"):
+                        parse_medication_request(text % ("cockcroft-gault", literal), path)
+                    parse_medication_request(text % ("bmi", literal), path)
+            for literal in ("1", "1.0", "72.5", "180", "180.0"):
+                self.assertEqual(parse_medication_request(text % ("cockcroft-gault", literal), path), json.loads(text % ("cockcroft-gault", literal)))
+
     def test_catalog_reuses_the_tests_inputs_and_units(self):
         catalog = api.catalog()
         self.assertEqual([s["id"] for s in catalog["scores"]], list(api.FORMULA_IDS))
@@ -109,6 +147,14 @@ class Boundaries(unittest.TestCase):
 
 
 class Routes(unittest.TestCase):
+    def test_only_audited_messages_reach_the_client(self):
+        import clinical_note_api as server
+        weight, formula = "patient weight must be between 1 and 180 kg inclusive", "/api/clinical-scores/formulas/calculate"
+        self.assertEqual(server._public_error(formula, ValueError(weight)), weight)
+        for path, error in ((formula, ValueError("synthetic free text")), (formula, ValueError(weight, "x")), (formula, ValueError()),
+                            ("/api/clinical-note/new", ValueError(weight)), (formula, ValueError(["unhashable"]))):
+            self.assertEqual(server._public_error(path, error), "invalid clinical request")
+
     def test_the_dispatcher_serves_both_routes(self):
         import clinical_note_api as server
         status, catalog = server.dispatch("/api/clinical-scores/formulas/catalog", {})

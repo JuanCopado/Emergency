@@ -1,9 +1,11 @@
+import {ClinicalNumericInput} from '../components/ClinicalNumericInput';
+import {clinicalNumber,numericText,numericTransport,type NumericEntry} from '../lib/clinicalNumber';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ClinicalNotePayload, ReviewedTestResult, ReviewedTestValues, TestCalculationCandidate, TestCalculatorId, TestCandidateMatch, TestFieldCandidate, TestReportReference } from './types';
 import { useTherapyCopy } from './therapyCopy';
 import fieldCopy from './testsFields.locales.json';
-import { formatCanonicalNumber, parseFiniteDecimal } from '../lib/format';
+import { formatCanonicalNumber } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
 
 /** A prepared candidate bound to the note snapshot it was prepared from. Its metadata is signed: it is never edited here. */
@@ -11,7 +13,7 @@ export type TestsCalcState = { report: TestReportReference; candidate: TestCalcu
 export type TestFieldKey = string;
 export const TEST_CALCULATORS: TestCalculatorId[] = ['anion-gap', 'albumin-corrected-anion-gap', 'delta-ratio', 'corrected-sodium-glucose', 'corrected-calcium', 'effective-osmolality', 'calculated-osmolality', 'winter-pco2', 'cockcroft-gault', 'ckd-epi-2021', 'qtc-bazett', 'qtc-fridericia', 'free-water-deficit', 'bedside-schwartz', 'pao2-fio2', 'maddrey-formula', 'fena', 'feurea', 'aa-gradient', 'cao2', 'meld-na-formula'];
 const FIELD_COPY: Record<'es' | 'en' | 'pt' | 'zh', typeof fieldCopy.es> = fieldCopy;
-type Draft = { token: string; values: Partial<Record<TestFieldKey, string>>; confirmed: boolean };
+type Draft = { token: string; values: Partial<Record<TestFieldKey, NumericEntry>>; confirmed: boolean };
 const fieldUnit = (field: TestFieldCandidate) => field.unit === undefined ? 'mmol/L' : field.unit;
 const isChoice = (field: TestFieldCandidate) => field.kind === 'choice';
 const finiteMatch = (value: number | null): value is number => value !== null && Number.isFinite(value);
@@ -29,6 +31,7 @@ export type TestsCalcProps = {
   busy: boolean;
   issues: string[];
   error: string | null;
+  onNumericEdit?:()=>void;
   onCalculate: (values: ReviewedTestValues | undefined) => void;
   result: ReviewedTestResult | null;
   resultCurrent: boolean;
@@ -39,7 +42,7 @@ export type TestsCalcProps = {
  * chosen silently among several matches. Values are sent only when the physician entered or selected at least one of them.
  * A field the service marks as choice (sex, sample type) accepts only its listed options.
  */
-export function resolveTestValues(candidate: TestCalculationCandidate, values: Partial<Record<TestFieldKey, string>>) {
+export function resolveTestValues(candidate: TestCalculationCandidate, values: Partial<Record<TestFieldKey, NumericEntry>>) {
   const resolved: ReviewedTestValues = {};
   const missing: TestFieldKey[] = [];
   const invalid: TestFieldKey[] = [];
@@ -47,7 +50,7 @@ export function resolveTestValues(candidate: TestCalculationCandidate, values: P
   for (const [key, field] of Object.entries(candidate.fields)) {
     const text = values[key];
     if (isChoice(field)) {
-      const chosen = text !== undefined && (field.options ?? []).includes(text.trim()) ? text.trim() : null;
+      const chosen = typeof text==='string' && (field.options ?? []).includes(text) ? text : null;
       if (text !== undefined) explicit = true;
       if (chosen) resolved[key] = { value: chosen, unit: null };
       else missing.push(key);
@@ -55,16 +58,16 @@ export function resolveTestValues(candidate: TestCalculationCandidate, values: P
     }
     const unit = fieldUnit(field);
     // Canonical finite decimal: an explicit 0 is a value; an empty entry is missing, never coerced to 0.
-    if (text !== undefined && text.trim() !== '') {
+    if (text !== undefined && numericText(text) !== '') {
       explicit = true;
-      const value = parseFiniteDecimal(text.trim());
+      const value = clinicalNumber(text,{unit:unit??'',...(key==='weight_kg'?{minimum:'1',maximum:'180'}:{})});
       if (value === null) invalid.push(key);
-      else resolved[key] = { value, unit };
+      else resolved[key] = { value:numericTransport(text,{unit:unit??'',...(key==='weight_kg'?{minimum:'1',maximum:'180'}:{})})!, unit };
       continue;
     }
     if (text !== undefined) { explicit = true; missing.push(key); continue; }
     const only = field.state === 'single' ? field.matches[0] : undefined;
-    if (only && finiteMatch(only.value) && only.unit === unit) resolved[key] = { value: only.value, unit };
+    if (only && finiteMatch(only.value) && only.unit === unit) resolved[key] = { value: only.numeric_entry??only.value, unit };
     else missing.push(key);
   }
   return { resolved, explicit, missing, invalid };
@@ -127,19 +130,19 @@ export default function TestsCalculationPanel(props: TestsCalcProps) {
       {Object.entries(props.state.candidate.fields).map(([key, field]) => {
         const text = current.values[key];
         const single = field.state === 'single' ? field.matches[0] : undefined;
-        const shown = text ?? (single && finiteMatch(single.value) ? String(single.value) : '');
+        const shown = text ?? (single && finiteMatch(single.value) ? single.numeric_entry??String(single.value) : '');
         const invalid = text !== undefined && resolved?.invalid.includes(key);
         return <div key={key} className="space-y-2">
           <label className="block"><span className="label">{fieldName(key, c, f)} · {fieldStateText(field.state, c)}</span>
-            {isChoice(field) ? <select className="input" value={text ?? ''} onChange={event => patch(base => ({ ...base, values: { ...base.values, [key]: event.target.value }, confirmed: false }))}>
+            {isChoice(field) ? <select className="input" value={typeof text==='string'?text:''} onChange={event => patch(base => ({ ...base, values: { ...base.values, [key]: event.target.value }, confirmed: false }))}>
               <option value="">{f.choices['']}</option>{(field.options ?? []).map(option => <option key={option} value={option}>{(f.choices as Record<string, string>)[option] ?? option}</option>)}</select>
-            : <span className="flex items-center gap-2"><input className="input" inputMode="decimal" lang="en" aria-invalid={invalid || undefined} value={shown} onChange={event => patch(base => ({ ...base, values: { ...base.values, [key]: event.target.value }, confirmed: false }))}/><span className="text-sm text-muted">{fieldUnit(field)}</span></span>}
+            : <span className="flex items-center gap-2"><ClinicalNumericInput className="input" aria-label={fieldName(key,c,f)} scope={`tests:${token}:${key}`} contract={{unit:fieldUnit(field)??'',...(key==='weight_kg'?{minimum:'1',maximum:'180'}:{})}} aria-invalid={invalid || undefined} value={shown} onChange={value => {props.onNumericEdit?.();patch(base => ({ ...base, values: { ...base.values, [key]: value }, confirmed: false }));}}/><span className="text-sm text-muted">{fieldUnit(field)}</span></span>}
             {field.matches.length === 0 && field.state === 'missing' && (field.kind !== undefined) && <span className="mt-1 block text-xs text-muted">{f.reviewerOnly}</span>}
-            {invalid && <span role="alert" className="mt-1 block text-sm text-danger">{c.prepInvalid}</span>}
+            {invalid && <span role="alert" className="mt-1 block text-sm text-danger">{c.prepInvalid}{key==='weight_kg'&&` ${c.testsCalcWeightRange}`}</span>}
           </label>
           {field.matches.length > 0 && <ul className="space-y-1 text-sm">{field.matches.map((match: TestCandidateMatch, index) => <li key={index} className="flex flex-wrap items-center gap-2">
             <span>“{match.raw}” → {!finiteMatch(match.value) ? '—' : formatCanonicalNumber(match.value, locale)} {match.unit ?? ''}</span>
-            {finiteMatch(match.value) && <button type="button" className="btn-ghost" onClick={() => patch(base => ({ ...base, values: { ...base.values, [key]: String(match.value) }, confirmed: false }))}>{c.testsCalcUse}</button>}
+            {finiteMatch(match.value) && <button type="button" className="btn-ghost" onClick={() => patch(base => ({ ...base, values: { ...base.values, [key]: match.numeric_entry??String(match.value) }, confirmed: false }))}>{c.testsCalcUse}</button>}
           </li>)}</ul>}
         </div>;
       })}
@@ -155,7 +158,7 @@ export default function TestsCalculationPanel(props: TestsCalcProps) {
     {props.result && <section className="space-y-1 rounded-xl border border-border p-3 text-sm" data-testid="tests-calc-result">
       <p className="font-semibold">{props.result.calculator === 'anion-gap' ? c.testsCalcResultTitle : `${f.resultTitle} (${(f.calculators as Record<string, string>)[props.result.calculator] ?? props.result.calculator})`}: {formatCanonicalNumber(props.result.value, locale)} {props.result.unit}</p>
       {props.result.calculator === 'anion-gap'
-        ? <p>{c.testsCalcInputs}: Na {formatCanonicalNumber(Number(props.result.inputs.Na), locale)} · Cl {formatCanonicalNumber(Number(props.result.inputs.Cl), locale)} · HCO₃ {formatCanonicalNumber(Number(props.result.inputs.HCO3), locale)} mmol/L</p>
+        ? <p>{c.testsCalcInputs}: Na {formatCanonicalNumber(typeof props.result.inputs.Na==='number'?props.result.inputs.Na:NaN, locale)} · Cl {formatCanonicalNumber(typeof props.result.inputs.Cl==='number'?props.result.inputs.Cl:NaN, locale)} · HCO₃ {formatCanonicalNumber(typeof props.result.inputs.HCO3==='number'?props.result.inputs.HCO3:NaN, locale)} mmol/L</p>
         : <p>{c.testsCalcInputs}: {Object.entries(props.result.inputs).map(([key, value]) => `${fieldName(key, c, f)} ${typeof value === 'number' ? formatCanonicalNumber(value, locale) : ((f.choices as Record<string, string>)[value] ?? value)}`).join(' · ')}</p>}
       <p className="text-muted">{c.testsCalcResultNote}</p>
       <p className="text-xs text-muted">{c.testsCalcCalculator}: {props.result.calculator} · {c.testsCalcRevision}: {props.result.calculator_revision} · {c.testsCalcReviewedAt}: {props.result.reviewed_at}</p>

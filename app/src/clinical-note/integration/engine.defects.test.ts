@@ -259,11 +259,11 @@ describe('N176-08 analytes, blood-gas sample and thousands separators', () => {
   it('NT-proBNP, leucocytes with thousands separator, weight and pt names', () => {
     const note = integrate(stateOf(doc('a', 'Analises 2026-12-02 06:30: Leucocitos 14.500/uL; Plaquetas 98.000/uL; PCR 187 mg/L; Ureia 61 mg/dL; NT-proBNP 4120 pg/mL; Potassio 5,1 mmol/L.\nPeso 72 kg')));
     const facts = note.items.flatMap(item => item.facts);
-    expect(facts.find(fact => fact.key === 'leuc')).toMatchObject({ value: '14.500', unit: '/µl', numeric: 14500 });
+    expect(facts.find(fact => fact.key === 'leuc')).toMatchObject({ value: '14.500', unit: '/µl', numeric: null });
     expect(facts.find(fact => fact.key === 'ntprobnp')).toMatchObject({ value: '4120', unit: 'pg/ml' });
     expect(facts.find(fact => fact.key === 'k')?.value).toBe('5,1');
     expect(facts.find(fact => fact.key === 'weight')).toMatchObject({ value: '72', unit: 'kg' });
-    expect(note.flags.some(flag => flag.code === 'number_ambiguous')).toBe(false);
+    expect(note.flags.some(flag => flag.code === 'number_ambiguous')).toBe(true);
   });
   it('arterial and venous samples are told apart and keep their own FiO2 and time', () => {
     const note = integrate(stateOf(doc('a', 'GASOMETRIAS - SINT-X (NHC AB1234)\nMuestra 1 - ARTERIAL - 2026-11-30 20:12 - FiO2 0,21: pH 7,31 | pCO2 58 mmHg | pO2 54 mmHg\nMuestra 3 - VENOSA - 2026-11-30 22:40: pH 7,36 | pO2 38 mmHg')));

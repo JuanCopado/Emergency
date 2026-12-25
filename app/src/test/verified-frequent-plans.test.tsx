@@ -51,14 +51,14 @@ describe('frequent adult condition plans, initial and source-bound',()=>{
  });
  it('keeps selected migraine combination, product age/interactions and antiemetic boundaries',()=>{
   for(const patch of [{age:'66'},{triptanSafe:'yes'},{metoclopSafe:'yes'},{crcl:'60'},{weight:'19'}])expect(plan('migrana-aguda',patch).missing.length).toBeGreaterThan(0);
-  const p=plan('migrana-aguda');expect(p.lines[0]?.timing).toContain('NO repetir');expect(p.lines[0]?.timing).toContain('300 mg');expect(p.lines[2]?.timing).toContain('0,5 mg/kg');
+  const p=plan('migrana-aguda');expect(p.lines[0]?.timing).toContain('NO repetir');expect(p.lines[0]?.timing).toContain('300 mg');expect(p.lines[2]?.timing).toContain('0.5 mg/kg');
   const q=plan('migrana-aguda',{option:'paracetamol',antiemetic:'none'});expect(q.missing).toEqual([]);expect(q.lines.map(l=>l.id)).toEqual(['paracetamol']);
  });
  it('does not waive current cetirizine renal threshold or mix anaphylaxis with urticaria',()=>{
   expect(plan('urticaria-aguda',{egfr:'59'}).missing.length).toBeGreaterThan(0);expect(plan('urticaria-aguda',{egfr:'60'}).missing).toEqual([]);expect(plan('urticaria-aguda',{redFlags:'yes'}).missing.length).toBeGreaterThan(0);
  });
  it('preserves accepted IM concentration/timing, no absolute adrenaline contraindication and refractory escalation',()=>{
-  const p=plan('anafilaxia-adulto',{allergy:'present'});expect(p.missing).toEqual([]);expect(p.lines[0]?.dose).toBe('500 microgramos =0,5 mg =0,5 mL de1 mg/mL');expect(p.lines.some(l=>l.id==='adrenaline-iv')).toBe(false);
+  const p=plan('anafilaxia-adulto',{allergy:'present'});expect(p.missing).toEqual([]);expect(p.lines[0]?.dose).toBe('500 microgramos =0.5 mg =0.5 mL de1 mg/mL');expect(p.lines.some(l=>l.id==='adrenaline-iv')).toBe(false);
   expect(plan('anafilaxia-adulto',{previousIM:'1',elapsedIM:'4'}).missing.length).toBeGreaterThan(0);expect(plan('anafilaxia-adulto',{previousIM:'1',elapsedIM:'5'}).missing).toEqual([]);
   expect(plan('anafilaxia-adulto',{previousIM:'2',elapsedIM:'6'}).missing.join(' ')).toContain('refractario');
  });

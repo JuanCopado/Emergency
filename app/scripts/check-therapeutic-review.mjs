@@ -144,7 +144,7 @@ try {
   await result.waitFor();
   assert.equal(await result.locator('tbody tr').count(), 8);
   assert.match(await result.innerText(), /Endotext 2018/);
-  assert.equal(await result.getByRole('row').filter({ hasText: 'Dexametasona' }).getByRole('cell').first().innerText(), '0,75');
+  assert.equal(await result.getByRole('row').filter({ hasText: 'Dexametasona' }).getByRole('cell').first().innerText(), '0.75');
   assert.match(await comparator.getByRole('region', { name: 'Adultos', exact: true }).innerText(), /50 mg IV\/IM cada 6 h/);
   assert.match(await comparator.getByRole('region', { name: 'Pediatría · Crisis suprarrenal', exact: true }).innerText(), /No trasladar al niño/);
   await captureAtWidths(comparator, result, 'corticosteroid-comparison');

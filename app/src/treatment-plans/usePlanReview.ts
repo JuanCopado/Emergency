@@ -1,3 +1,4 @@
+import type {PlanContextValue} from './planNumeric';
 import {guideExpired} from './guideValidity';
 import type {Dispatch,SetStateAction} from 'react';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
@@ -14,7 +15,7 @@ function planSlot(slot:EpisodePlanSlot|undefined):EpisodePlanSlot {
   return slot??{context:{},version:0,review:null};
 }
 
-export function usePlanContext<T extends Record<string,string|boolean>>(condition:string,initial:T):[T,Dispatch<SetStateAction<T>>] {
+export function usePlanContext<T extends Record<string,PlanContextValue>>(condition:string,initial:T):[T,Dispatch<SetStateAction<T>>] {
   const {draft,setDraft}=useClinicalNoteDraft();
   const slot=planSlot(draft.adultPlanDrafts[condition]);
   const context={...initial,...slot.context};

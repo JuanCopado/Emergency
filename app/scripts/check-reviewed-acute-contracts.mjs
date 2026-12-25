@@ -119,7 +119,19 @@ async function submit(page, regimenID, expectedInputs) {
   const value = await response.json();
   assert.equal(response.status(), 200, JSON.stringify(value));
   assert.equal(response.request().postDataJSON().regimen_id, regimenID);
-  assert.deepEqual(response.request().postDataJSON().inputs, expectedInputs, `${regimenID}: only active fields submitted`);
+  const transported=response.request().postDataJSON().inputs;
+  assert.deepEqual(Object.keys(transported).sort(),Object.keys(expectedInputs).sort(),`${regimenID}: only active fields submitted`);
+  for(const [key,expected] of Object.entries(expectedInputs)){
+    const entry=transported[key];
+    if(typeof expected!=='number'){assert.deepEqual(entry,expected);continue;}
+    assert.deepEqual(Object.keys(entry).sort(),['schema','whole','fraction','unit','origin'].sort());
+    assert.equal(entry.schema,'clinical-decimal/v1');
+    assert.match(entry.whole,/^(?:0|[1-9][0-9]*)$/);assert.match(entry.fraction,/^[0-9]*$/);
+    assert.equal(typeof entry.unit,'string');
+    assert.deepEqual(entry.origin,{kind:'validated_text',raw:String(expected)});
+    assert.equal(Number(entry.whole+(entry.fraction?'.'+entry.fraction:'')),expected);
+  }
+  if(!value.blocked)assert.deepEqual(value.report.snapshot.inputs,expectedInputs,`${regimenID}: engine receives exactly the same independent clinical values`);
   return value;
 }
 
@@ -128,10 +140,10 @@ function expectedDisplay(value, nested = false) {
   if (Array.isArray(value)) return {kind: 'array', items: value.map(item => expectedDisplay(item, true))};
   // La concentración {value, unit, role} se presenta en una sola línea compacta (F-10), con el valor íntegro.
   if (typeof value === 'object' && typeof value.value === 'number' && typeof value.unit === 'string' && Object.keys(value).every(k => ['value', 'unit', 'role'].includes(k))) {
-    return {kind: 'scalar', text: norm(`${String(value.value).replace('.', ',')} ${value.unit}${value.role ? ` · ${value.role}` : ''}`)};
+    return {kind: 'scalar', text: norm(`${String(value.value)} ${value.unit}${value.role ? ` · ${value.role}` : ''}`)};
   }
   if (typeof value === 'object') return {kind: 'object', entries: Object.entries(value).map(([key, item]) => ({key: key.replaceAll('_', ' '), value: expectedDisplay(item, true)}))};
-  const text = typeof value === 'number' ? Number.isFinite(value) ? String(value).replace('.', ',') : '—'
+  const text = typeof value === 'number' ? Number.isFinite(value) ? String(value) : '—'
     : typeof value === 'boolean' ? value ? 'Sí' : 'No' : String(value).replace(/\*\*/g, '').replace(/^\s*(?:[-*]|#{1,6})\s+/gm, '');
   return {kind: 'scalar', text: norm(text)};
 }
@@ -280,7 +292,11 @@ async function verifyUnderflow(page, fixture, row, inputs, revision, calculation
   const fieldKey = underflowInputs.get(id);
   if (!fieldKey) return;
   const field = row.fields.find(item => item.key === fieldKey);
-  await setControl(page, field, Number.MIN_VALUE);
+  // The UI rejects exponent syntax. Exercise the SAME underflow magnitude using
+  // its canonical point-decimal expansion; keep the direct numeric API probe.
+  const minimumDecimal = '0.' + '0'.repeat(323) + '5';
+  assert.equal(Number(minimumDecimal), Number.MIN_VALUE);
+  await setControl(page, field, minimumDecimal);
   await assertInvalidated(page);
   let response;
   if (fieldKey === 'weight_kg') {
@@ -294,7 +310,10 @@ async function verifyUnderflow(page, fixture, row, inputs, revision, calculation
     const pending = page.waitForResponse(r => r.url().endsWith('/api/acute-medications/calculate'));
     await page.getByRole('button', {name: 'Comprobar y calcular', exact: true}).click();
     response = await pending;
-    assert.equal(response.request().postDataJSON().inputs[fieldKey], Number.MIN_VALUE);
+    const entry=response.request().postDataJSON().inputs[fieldKey];
+    assert.equal(entry.schema,'clinical-decimal/v1');
+    assert.deepEqual(entry.origin,{kind:'validated_text',raw:minimumDecimal});
+    assert.equal(Number(entry.whole+'.'+entry.fraction),Number.MIN_VALUE);
   }
   const value = await response.json();
   assert.equal(response.status() === 422 || (response.status() === 200 && value.blocked === true), true, id);
@@ -313,6 +332,8 @@ async function apiReject(context, base, revision, row, inputs, updates, omitted)
   if (omitted) delete changed[omitted];
   const response = await context.request.post(`${base}/api/acute-medications/calculate`, {data: {regimen_id: row.id, source_revision: revision, inputs: changed}});
   const value = await response.json();
+  const invalidNumericText=row.fields.some(field=>field.kind==='number'&&(typeof changed[field.key]==='string'||changed[field.key]&&typeof changed[field.key]==='object'));
+  if(invalidNumericText){assert.equal(response.status(),422,JSON.stringify(value));assert.equal(value.result,undefined);assert.equal(value.alerts,undefined);return [];}
   assert.equal(response.status(), 200, JSON.stringify(value));
   assert.equal(value.blocked, true, `${row.id}: invalid inputs accepted ${JSON.stringify(updates || {omitted})}`);
   assert.equal(value.result, undefined, `${row.id}: blocked case leaked a result`);
@@ -442,6 +463,13 @@ try {
         if (has(updates, 'weight_kg') && alerts.some(alert => alert.code === 'weight_kg')) {
           await assertWeightRejectedInForm(page, () => browserCalculations);
           rejectedInputs.push({updates, layer: 'UI weight validation and direct API gate', alerts});
+        } else if(await page.locator('input[data-field][aria-invalid="true"]').count()){
+          const before=browserCalculations;
+          await page.getByRole('button',{name:'Comprobar y calcular',exact:true}).click();
+          await page.getByRole('alert').first().waitFor();
+          assert.equal(browserCalculations,before,'Invalid numeric contract must stop before clinical API');
+          await assertInvalidated(page);
+          rejectedInputs.push({updates,layer:'NUM decimal/field contract and direct API gate',alerts});
         } else {
           const blocked = await submit(page, fixture.id, activeCandidate);
           assert.equal(blocked.blocked, true, `${fixture.id}: negative UI fixture accepted ${JSON.stringify(updates)}`);

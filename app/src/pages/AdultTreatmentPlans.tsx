@@ -1,4 +1,5 @@
 import {EpisodeHistoryPlanFacts} from '../clinical-note/history/EpisodeHistoryProjection';
+import {useTranslation} from 'react-i18next';
 import {Link,useInRouterContext,useSearchParams} from 'react-router-dom';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import {ClinicalNoteDraftScope,useClinicalNoteDraft,useNoteDraftField} from '../clinical-note/draft';
@@ -27,10 +28,12 @@ function RoutedEpisode(){
 }
 
 function AdultTreatmentPlanEpisode({requested,dismiss}:{requested?:GuideKey|undefined;dismiss?:()=>void}){
+  const {i18n}=useTranslation();
+  const numericLanguage=i18n.resolvedLanguage??'es';
   const {draft,setDraft,reset}=useClinicalNoteDraft();
-  const {workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,planFactReceipts,encounter,planFactSourceRevision}=draft;
-  const episode=useMemo(()=>episodePlanFacts({workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,episodeId:encounter,sourceRevision:planFactSourceRevision,reconciliationReceipts:planFactReceipts}),
-    [workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,planFactReceipts,encounter,planFactSourceRevision]);
+  const {noteNumericEntries,workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,planFactReceipts,encounter,planFactSourceRevision}=draft;
+  const episode=useMemo(()=>episodePlanFacts({noteNumericEntries,numericLanguage,workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,episodeId:encounter,sourceRevision:planFactSourceRevision,reconciliationReceipts:planFactReceipts}),
+    [noteNumericEntries,numericLanguage,workspaceText,integration,age,ageUnit,therapyWeight,allergies,meds,vitalSets,planFactReceipts,encounter,planFactSourceRevision]);
   const [boundEpisode,setBoundEpisode]=useState(episode);
   const [episodeVersion,setEpisodeVersion]=useState(0);
   if(episode!==boundEpisode){

@@ -12,6 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 from acid_base_hyperglycemia import calculate
 from blood_gas_geometry import bind, in_region, overlaps, pdf_lines, tsv_lines, validate_regions
+from clinical_numeric_input import AMBIGUOUS, structured_number
 
 LIMIT = int(os.getenv("BG_MAX_BYTES", 8 * 1024 * 1024))
 PAGES = int(os.getenv("BG_MAX_PAGES", 8))
@@ -134,7 +135,7 @@ def parse(text, page):
             name = NAMES[match[1].casefold()]
             number = finite_decimal_number(match[2])
             fields.append(dict(name=name, raw=raw, number=match[2], unit=match[3],
-                               numeric_value=number,
+                               numeric_value=None if ',' in match[2] or AMBIGUOUS.fullmatch(match[2].removeprefix('-')) else number,
                                normalized_unit=match[3] if match[3] in FIELDS[name] else None,
                                legibility="unverified" if match[3] in FIELDS[name] else "unit_unreadable",
                                page=page,line=row,review="pending",origin=origin))
@@ -370,6 +371,31 @@ def extract(data, regions=None):
             append(ImageOps.exif_transpose(image))
     return pages
 
+def reviewed_number(row):
+    """Revalidate a reviewed cell without changing its source quotation."""
+    raw, unit = row.get('number'), row.get('unit')
+    if not isinstance(raw, str) or not isinstance(unit, str):
+        raise ValueError('Número ambiguo')
+    entry = row.get('numeric_entry')
+    if entry is not None:
+        limits = {}
+        if row.get('name') == 'FiO2':
+            limits = dict(minimum='21' if unit == '%' else '0.21', maximum='100' if unit == '%' else '1')
+        elif row.get('name') == 'pH':
+            limits = dict(minimum='0', maximum='14', exclusive_minimum=True, exclusive_maximum=True)
+        elif row.get('name') in ('pCO2', 'Na'):
+            limits = dict(minimum='0', exclusive_minimum=True)
+        number = structured_number(entry, unit=unit, signed=row.get('name') == 'BE', **limits)
+        canonical = entry['whole'] + ('.' + entry['fraction'] if entry['fraction'] else '')
+        if canonical != raw:
+            raise ValueError('La cifra y su interpretación no coinciden')
+        return number
+    syntax = r'-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)' if row.get('name') == 'BE' else r'(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)'
+    if not re.fullmatch(syntax, raw, re.ASCII) or AMBIGUOUS.fullmatch(raw.removeprefix('-')):
+        raise ValueError('Número ambiguo: requiere interpretación explícita')
+    return finite_decimal_number(raw)
+
+
 def interpret(rows, sample):
     if sample not in ("arterial","venosa","capilar","desconocida"):
         raise ValueError("Muestra inválida")
@@ -382,15 +408,13 @@ def interpret(rows, sample):
         if row["review"]!="confirmed" or name in seen or unit not in FIELDS[name]:
             raise ValueError("Verifique cada campo, la unidad y una única muestra")
         seen.add(name)
-        if not re.fullmatch(NUMBER,row["number"]):
-            raise ValueError("Número ambiguo")
-        number = finite_decimal_number(row["number"])
+        number = reviewed_number(row)
         key=FIELDS[name][unit]
         if name == "FiO2":
             number = number / 100 if unit == "%" else number
             # Physician-owner decision, 2026-11-19: clinical intake interval.
             # The canonical mathematical engine retains its existing contract.
-            literal = Decimal(row["number"].replace(",", "."))
+            literal = Decimal(row["number"])
             minimum, maximum = (Decimal("21"), Decimal("100")) if unit == "%" else (Decimal("0.21"), Decimal("1"))
             if not minimum <= literal <= maximum:
                 raise ValueError("FiO2 fuera de rango: confirme 21–100 % o fracción 0,21–1")
@@ -405,7 +429,8 @@ def interpret(rows, sample):
     if fio2_trace is not None:
         result["fio2_trace"] = fio2_trace
     result["confirmed_values"] = [
-        dict(name=row["name"],number=finite_decimal_number(row["number"]),unit=row["unit"])
+        dict(name=row["name"],number=reviewed_number(row),unit=row["unit"],
+             **({'numeric_entry': row['numeric_entry']} if row.get('numeric_entry') is not None else {}))
         for row in rows if row["review"] == "confirmed"
     ]
     result["limitations"] = [

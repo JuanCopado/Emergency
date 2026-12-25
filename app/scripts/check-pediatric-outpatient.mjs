@@ -54,7 +54,7 @@ try {
   await page.getByLabel('He verificado la concentración del producto exacto', { exact: true }).check();
   await calculate(); await result().waitFor();
   const text = await result().innerText();
-  assert.match(text, /525/); assert.match(text, /21,875/); assert.doesNotMatch(text, /21,9/); assert.match(text, /175/);
+  assert.match(text, /525/); assert.match(text, /21\.875/); assert.doesNotMatch(text, /21\.9/); assert.match(text, /175/);
   assert.equal(await result().evaluate(el => el === el.ownerDocument.activeElement), true);
   if (process.env.UI_QA_SCREENSHOTS) {
     mkdirSync(process.env.UI_QA_SCREENSHOTS, { recursive: true });
@@ -105,7 +105,7 @@ try {
   await page.getByLabel('Concentración verificada (mg/mL)', { exact: true }).fill('0.4');
   await page.getByLabel('He verificado la concentración del producto exacto', { exact: true }).check();
   await calculate(); await result().waitFor();
-  assert.match(await result().innerText(), /6,7[45]/);
+  assert.match(await result().innerText(), /6\.7[45]/);
   console.log('PASS real API: dexamethasone croup single-dose volume');
   await choose('rizatriptan-migraine-rch');
   await page.getByLabel('Edad (meses)', { exact: true }).fill('120');
@@ -148,7 +148,7 @@ try {
   await field('nice_uncomplicated_cap_age_confirmed').check();
   const cap = (await checkedResult()).result;
   assert.deepEqual([cap.dose_mg, cap.doses_per_day, cap.duration_days, cap.total_doses], [187.5, 2, 3, 6]);
-  assert.match(await result().innerText(), /187,5/);
+  assert.match(await result().innerText(), /187\.5/);
   console.log('PASS clinical criteria and the three-day alternative in eligible non-severe pneumonia');
   await choose('clindamycin-mrsa-skin');
   await field('age_months').fill('120');

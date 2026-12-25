@@ -1,33 +1,39 @@
+import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
+import { clinicalNumber, numericText, optionIndex, type ClinicalDecimal, type NumericContract, type NumericEntry } from '../lib/clinicalNumber';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 
 type Box = [number, number, number, number];
 type Field = {name:string; raw:string; number:string; unit:string; review:string; origin:string;
+  numeric_entry?:ClinicalDecimal;
   legibility:string; warning?:string; bbox:Box|null; crop?:string; confidence:number|null;
   visual_check:string; visualReviewed?:boolean; transcribed?:boolean; correction_reason?:string; fio2_attestation?:[string,string]};
 type SourceMetadata = {label:string;value:string;scope?:string;kind?:string;raw?:string;page?:number;
   line?:number;source_layer?:string;type_discrepancy?:boolean;source_sample_label?:string|null;normalized_sample_type?:string|null};
 type Metadata = SourceMetadata & {review:string;reason:string;applies_to_sample?:boolean;resolved_sample_type?:string};
 type ReviewResult = Record<string,unknown> & {fio2_trace?:{normalized_fraction:number;used_fraction:number|null}};
+/** Existing acid_base_hyperglycemia mathematical intake limits, not reference ranges. */
+function fieldContract(f:Field):NumericContract {
+  if(f.name==='FiO2')return {unit:f.unit,minimum:f.unit==='%'?'21':'0.21',maximum:f.unit==='%'?'100':'1'};
+  if(f.name==='pH')return {unit:f.unit,minimum:'0',maximum:'14',exclusiveMinimum:true,exclusiveMaximum:true};
+  if(f.name==='pCO2'||f.name==='Na')return {unit:f.unit,minimum:'0',exclusiveMinimum:true};
+  return {unit:f.unit,signed:f.name==='BE'};
+}
 function typeDecision(m:Metadata, original:SourceMetadata, sample:string) {
   return original.kind==='sample_type' && m.review==='confirmed' &&
     (original.scope!=='unassigned' || m.applies_to_sample===true) &&
     (!original.normalized_sample_type || original.normalized_sample_type!==sample || m.value!==original.value || original.type_discrepancy===true);
 }
 function fio2Fraction(f:Field) {
-  if (!/^[+-]?\d+(?:[.,]\d+)?$/.test(f.number) || !['%','fraction','fracción','fraccion'].includes(f.unit)) return null;
-  const value=Number(f.number.replace(',','.'));
+  if (!['%','fraction','fracción','fraccion'].includes(f.unit)) return null;
+  const value=clinicalNumber(f.numeric_entry??f.number,{unit:f.unit});
+  if(value===null)return null;
   return Number.isFinite(value) ? (f.unit==='%' ? value/100 : value) : null;
 }
 function fio2Admissible(f:Field) {
   if (fio2Fraction(f)===null) return false;
-  // Compare the decimal input exactly so rounding cannot admit a value outside a boundary.
-  const [whole,decimals='']=f.number.replace(',','.').split('.');
-  const scale=BigInt(10)**BigInt(decimals.length);
-  const digits=BigInt(whole!+decimals);
-  return f.unit==='%' ? digits>=BigInt(21)*scale && digits<=BigInt(100)*scale
-    : BigInt(100)*digits>=BigInt(21)*scale && digits<=scale;
+  return clinicalNumber(f.numeric_entry??f.number,{unit:f.unit,minimum:f.unit==='%'?'21':'0.21',maximum:f.unit==='%'?'100':'1'})!==null;
 }
 
 type Page = {fields:Field[]; preview:string; source_page:number; sample_label:string|null;
@@ -57,6 +63,8 @@ export default function BloodGas() {
   const [result,setResult] = useState<ReviewResult|null>(null);
   const [regions,setRegions] = useState<Region[]>([]);
   const [box,setBox] = useState<Box>([0,0,100,100]);
+  const [boxInputs,setBoxInputs]=useState<(NumericEntry|undefined)[]>([]);
+  const boxValid=boxInputs.every(value=>value===undefined||clinicalNumber(value,{unit:'px',minimum:'0',integer:true})!==null);
   const [focus,setFocus] = useState<number|null>(null);
   const [areaDirty,setAreaDirty] = useState(false);
   const revision = useRef(0);
@@ -106,6 +114,8 @@ export default function BloodGas() {
   }
   function invalidate(){ revision.current++; setResult(null); setError(''); setOne(false); setMedical(false); setArea(false); }
   function select(next:Document, idx:number){
+    if (!Number.isSafeInteger(idx) || idx < 0 || idx >= next.pages.length) {invalidate();setRows([]);setMetadata([]);return;}
+    setBoxInputs([]);
     invalidate(); setIndex(idx); setRows(next.pages[idx]!.fields.map(f=>({...f,review:'pending',visualReviewed:false,transcribed:false})));
     setMetadata(next.pages[idx]!.metadata.map(m=>({...m,review:'pending',reason:'',applies_to_sample:undefined})));
     setSample(''); setBox([...next.pages[idx]!.region]); setFocus(null); setAreaDirty(false);
@@ -122,6 +132,7 @@ export default function BloodGas() {
   }
   function edit(idx:number, changes:Partial<Field>, reset=false){
     invalidate(); setRows(old=>old.map((f,i)=>i===idx?{...f,...changes,
+      ...(changes.unit!==undefined?{numeric_entry:undefined,number:f.numeric_entry?.origin.kind==='explicit_choice'?f.numeric_entry.origin.raw:f.numeric_entry?'':f.number}:{}),
       ...(f.name==='FiO2' && changes.visualReviewed!==undefined
         ? {fio2_attestation:changes.visualReviewed?[f.number,f.unit] as [string,string]:undefined} : {}),
       ...(reset?{review:'pending',visualReviewed:false,transcribed:false,correction_reason:'',fio2_attestation:undefined}:{})}:f));
@@ -159,12 +170,13 @@ export default function BloodGas() {
   }
   const fio2Edited=(f:Field,i:number)=>f.name==='FiO2' &&
     (f.number!==page!.fields[i]!.number || f.unit!==page!.fields[i]!.unit);
-  const ready=!!sample && !!page && !page.blocked && !areaDirty && regions.length===0 && rows.length>0 && one && medical && area &&
+  const ready=!!sample && !!page && !page.blocked && !areaDirty && boxValid && regions.length===0 && rows.length>0 && one && medical && area &&
     metadata.every((m,i)=>(m.value.trim() || m.kind==='sample_type' || m.review==='rejected') &&
       (m.review==='confirmed' || (m.review==='rejected' && m.reason.trim())) &&
       (m.scope!=='unassigned' || (typeof m.applies_to_sample==='boolean' && (m.applies_to_sample || m.reason.trim()))) &&
       (!typeDecision(m,page.metadata[i]!,sample) || (m.resolved_sample_type===sample && m.reason.trim()))) &&
     rows.every((f,i)=>f.review==='rejected' || (f.review==='confirmed' && f.visualReviewed &&
+      (!f.numeric_entry||numericText(f.numeric_entry)===f.number)&&clinicalNumber(f.numeric_entry??f.number,fieldContract(f))!==null &&
       (!needsTranscription(f) || f.transcribed) && (f.name!=='FiO2' ||
         (fio2Admissible(f) && (!fio2Edited(f,i) || f.correction_reason?.trim()))))) &&
     rows.some(f=>f.review==='confirmed');
@@ -187,7 +199,7 @@ export default function BloodGas() {
     {error && <p role="alert" className="card border-red-500 p-3">{error}</p>}
     {doc && page && <fieldset disabled={busy} className="space-y-4">
       <label className="block">Página / muestra
-        <select className="input mt-1" aria-label="Página y muestra" value={index} onChange={e=>select(doc,Number(e.target.value))}>
+        <select className="input mt-1" aria-label="Página y muestra" value={index} onChange={e=>{const index=optionIndex(e.target.value,doc.pages.length);if(index===null){invalidate();setRows([]);setMetadata([]);}else select(doc,index);}}>
           {doc.pages.map((p,i)=><option value={i} key={i}>Página {p.source_page} · {p.sample_label || 'sin identificar'} · {i+1}</option>)}
         </select>
       </label>
@@ -197,18 +209,18 @@ export default function BloodGas() {
           <p className="text-sm">Arrastre sobre el original para seleccionar una muestra, o introduzca las coordenadas debajo. Azul: área propuesta. Rojo: campo seleccionado.</p>
           <svg role="img" aria-label="Original con áreas de muestra" viewBox={`0 0 ${page.width} ${page.height}`} className="w-full touch-none border border-border bg-white"
             onPointerDown={e=>{drag.current=point(e);e.currentTarget.setPointerCapture(e.pointerId);invalidate();setAreaDirty(true);}}
-            onPointerMove={e=>{if(drag.current){const p=point(e),a=drag.current;setBox([Math.min(a[0],p[0]),Math.min(a[1],p[1]),Math.max(a[0],p[0]),Math.max(a[1],p[1])]);}}}
+            onPointerMove={e=>{if(drag.current){setBoxInputs([]);const p=point(e),a=drag.current;setBox([Math.min(a[0],p[0]),Math.min(a[1],p[1]),Math.max(a[0],p[0]),Math.max(a[1],p[1])]);}}}
             onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}}>
             <image href={'data:image/png;base64,'+page.preview} width={page.width} height={page.height}/>
             <rect x={box[0]} y={box[1]} width={box[2]-box[0]} height={box[3]-box[1]} fill="none" stroke="#2563eb" strokeWidth={3}/>
             {focus!==null && rows[focus]?.bbox && <rect x={rows[focus].bbox![0]} y={rows[focus].bbox![1]} width={rows[focus].bbox![2]-rows[focus].bbox![0]} height={rows[focus].bbox![3]-rows[focus].bbox![1]} fill="none" stroke="#dc2626" strokeWidth={3}/>}
           </svg>
-          <div className="grid grid-cols-2 gap-2">{['Izquierda','Arriba','Derecha','Abajo'].map((label,i)=><label key={label}>{label} (px)<input aria-label={label+' del área'} className="input" type="number" min="0" value={Math.round(box[i]!)} onChange={e=>{invalidate();setAreaDirty(true);setBox(old=>old.map((v,j)=>j===i?Number(e.target.value):v) as Box);}}/></label>)}</div>
-          <button type="button" className="btn-ghost" disabled={regions.length>=16 || box[2]-box[0]<8 || box[3]-box[1]<8} onClick={()=>{invalidate();setAreaDirty(true);setRegions(old=>[...old,{page:page.source_page,bbox:[...box],label:'Área '+(old.length+1)}]);}}>Añadir área de muestra</button>
+          <div className="grid grid-cols-2 gap-2">{['Izquierda','Arriba','Derecha','Abajo'].map((label,i)=><label key={label}>{label} (px)<ClinicalNumericInput key={`${doc.ticket}:${index}:${i}`} aria-label={label+' del área'} className="input" contract={{unit:'px',minimum:'0',integer:true}} scope={`blood-gas:${doc.ticket}:${index}:box:${i}`} value={boxInputs[i]??String(Math.round(box[i]!))} onChange={value=>{invalidate();setAreaDirty(true);setBoxInputs(old=>{const next=[...old];next[i]=value;return next;});const number=clinicalNumber(value,{unit:'px',minimum:'0',integer:true});if(number!==null)setBox(old=>old.map((v,j)=>j===i?number:v) as Box);}}/></label>)}</div>
+          <button type="button" className="btn-ghost" disabled={!boxValid || regions.length>=16 || box[2]-box[0]<8 || box[3]-box[1]<8} onClick={()=>{invalidate();setAreaDirty(true);setRegions(old=>[...old,{page:page.source_page,bbox:[...box],label:'Área '+(old.length+1)}]);}}>Añadir área de muestra</button>
           <ul className="space-y-2">{regions.map((r,i)=><li key={i}>{r.label} · página {r.page} · {r.bbox.map(Math.round).join(', ')} <button type="button" className="underline" onClick={()=>{invalidate();setRegions(old=>old.filter((_,j)=>i!==j));}}>Quitar área {i+1}</button></li>)}</ul>
-          <button type="button" className="btn-ghost" onClick={()=>{invalidate();setRegions([]);setBox([...page.region]);setAreaDirty(false);}}>Descartar selección de áreas</button>
+          <button type="button" className="btn-ghost" onClick={()=>{invalidate();setRegions([]);setBoxInputs([]);setBox([...page.region]);setAreaDirty(false);}}>Descartar selección de áreas</button>
           {areaDirty && <p role="status">Área pendiente: añádala y extraiga las áreas para revisar esta muestra, o descarte la selección.</p>}
-          <button type="button" className="btn-primary" disabled={!regions.length} onClick={()=>void applyRegions()}>Extraer las áreas seleccionadas</button>
+          <button type="button" className="btn-primary" disabled={!boxValid || !regions.length} onClick={()=>void applyRegions()}>Extraer las áreas seleccionadas</button>
           <p className="text-xs text-muted">Coordenadas en píxeles del original renderizado, origen superior izquierdo, tras orientación EXIF. No se reconstruyen píxeles.</p>
         </section>
         <section className="min-w-0 space-y-3" aria-label="Campos y confirmación">
@@ -242,12 +254,14 @@ export default function BloodGas() {
                 onChange={e=>{invalidate();setMetadata(old=>old.map((v,j)=>i===j?{...v,reason:e.target.value}:v));}}/></label>}
             </article>)}
           </section>}
-          {rows.map((f,i)=><article className="card space-y-2 p-3" key={i}>
+          {rows.map((f,i)=><article className="card space-y-2 p-3" key={`${doc.ticket}:${index}:${i}`}>
             <button type="button" className="font-bold underline" onClick={()=>setFocus(i)}>Localizar {f.name}</button>
             <p className="text-sm">Lectura literal: {f.raw} · Origen: {f.origin} · Cotejo: {f.visual_check}</p>
             {f.warning && <p className="text-sm" role="note">{f.warning}</p>}
             {f.crop ? <img src={'data:image/png;base64,'+f.crop} alt={'Recorte original de '+f.name} className="max-h-28 max-w-full bg-white"/>:<p>Sin localización fiable; transcriba desde el original o rechace.</p>}
-            <div className="grid grid-cols-2 gap-2"><label>Cifra<input aria-label={f.name+' cifra'} className="input" value={f.number} onChange={e=>edit(i,{number:e.target.value},true)}/></label><label>Unidad<input aria-label={f.name+' unidad'} className="input" value={f.unit} onChange={e=>edit(i,{unit:e.target.value},true)}/></label></div>
+            <div className="grid grid-cols-2 gap-2"><label>Cifra<ClinicalNumericInput aria-label={f.name+' cifra'} className="input" value={f.numeric_entry??f.number} retainSourceTextOnUnitChange
+              scope={`blood-gas:${doc?.ticket}:${index}:${i}`} contract={fieldContract(f)}
+              onChange={value=>edit(i,{number:numericText(value),numeric_entry:typeof value==='object'?value:undefined},true)}/></label><label>Unidad<input aria-label={f.name+' unidad'} className="input" value={f.unit} onChange={e=>edit(i,{unit:e.target.value},true)}/></label></div>
             {f.name==='FiO2' && <div>
               <p>FiO₂ original: {page.fields[i]!.number} {page.fields[i]!.unit || '(sin unidad)'}</p>
               <p>Fracción según la unidad revisada: {fio2Fraction(f) ?? 'pendiente de cifra y unidad explícitas (% o fracción)'}</p>

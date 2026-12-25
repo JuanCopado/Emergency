@@ -128,8 +128,8 @@ def _structured_signals(note):
     if m and age is not None and age>=18:
         sbp=int(m.group(1))
         if sbp<90: signals.append(("hypotension",2,"PAS <90 mmHg"))
-    gcs=str(v.get("gcs") or "").strip()
-    m=re.match(r"(\d+)",gcs)
+    gcs=str(v.get("gcs") or "")
+    m=re.fullmatch(r"([3-9]|1[0-5])",gcs)
     if m:
         gv=int(m.group(1))
         if gv<13: signals.append(("altered_consciousness",2,"GCS <13"))
