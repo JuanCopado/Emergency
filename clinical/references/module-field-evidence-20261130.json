@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 105,
-  "dose_statements": 2133,
+  "dose_statements": 2135,
   "cited": 677,
-  "pending_fields": 1456,
+  "pending_fields": 1458,
   "by_support": {
    "all_cited_in_bullet": 9,
    "module_primary_source_only": 96,
@@ -980,13 +980,15 @@
    "registry_primary_source": "RCH/PIC Burns acute management updated April 2026 + NSW ACI Burn fluid resuscitation Feb 2026",
    "registry_status": "green",
    "bullets": 12,
-   "dose_statements": 4,
+   "dose_statements": 6,
    "cited": 0,
    "pending_evidence_fields": [
     "First aid: cool the burn with **20 min of cool running water within 3 h of injury** when feasible. Remove hot/wet clothing and jewellery. Do not use ice. Prevent hypothermia, especially in infants/young children.",
     "Modified Parkland reference: **3 mL x weight (kg) x %TBSA** Hartmann over the first 24 h. Give **half in the first 8 h from injury** and the other half over the next 16 h. Maintenance fluid is additional in children usin",
     "If presentation is delayed during the first 8 h, the remaining first-half volume must be delivered over the time left until hour 8; do not restart a fresh 8-hour clock at hospital arrival. The calculated formula is only ",
-    "Titrate resuscitation every 1--2 h to physiology and urine output rather than blindly following the formula. Target urine output about **1 mL/kg/h** in children. Electrical injury, inhalation injury and delayed resuscita"
+    "Titrate resuscitation every 1--2 h to physiology and urine output rather than blindly following the formula. Target urine output about **1 mL/kg/h** in children. Electrical injury, inhalation injury and delayed resuscita",
+    "Use pediatric_burn_calculator.py for Modified Parkland and maintenance arithmetic (RCH burns, April 2026; RCH intravenous fluids, January 2026). It requires the hours since the burn, the IV fluid already given and the ag",
+    "**Calculation/transfer boundary (ACI November 2026 corroboration):** reconcile all fluid already administered before setting the remaining first-8-hour rate; delayed presentation is not a mandate for unmonitored catch-up"
    ],
    "field_support": "module_primary_source_only"
   },

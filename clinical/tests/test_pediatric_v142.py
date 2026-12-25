@@ -79,7 +79,7 @@ class PediatricFiniteNumbers(unittest.TestCase):
 
     def test_adjacent_calculators_reject_same_numeric_defect(self):
         calls = [fluids.maintenance_ml_day, blood.trauma_rbc_ml, respiratory.hfno_flow_l_min,
-                 lambda v: burns.burn_plan(v, 10), lambda v: dka.insulin_ml_h(20, 0.1, v),
+                 lambda v: burns.burn_plan(v, 10, hours_since_burn=0, prior_iv_fluid_ml=0, age_months=72), lambda v: dka.insulin_ml_h(20, 0.1, v),
                  lambda v: hypertension.labetalol_ml_h(20, 1, v),
                  lambda v: bolus.calculate(next(iter(bolus.load_registry())), v),
                  lambda v: antibiotics.calculate(next(iter(antibiotics.load_registry())), v),
@@ -91,7 +91,9 @@ class PediatricFiniteNumbers(unittest.TestCase):
 
     def test_age_time_and_divisors_reject_invalid_values(self):
         for value in BAD + [-1]:
-            for call in (lambda: respiratory.ventilation_rate_reference(value), lambda: burns.burn_plan(20, 10, value)):
+            for call in (lambda: respiratory.ventilation_rate_reference(value), lambda: burns.burn_plan(20, 10, hours_since_burn=value, prior_iv_fluid_ml=0, age_months=72),
+                         lambda: burns.burn_plan(20, 10, hours_since_burn=0, prior_iv_fluid_ml=value, age_months=72),
+                         lambda: burns.burn_plan(20, 10, hours_since_burn=0, prior_iv_fluid_ml=0, age_months=value)):
                 with self.subTest(value=value), self.assertRaises(ValueError):
                     call()
         for value in BAD + [0, -1]:
@@ -106,7 +108,7 @@ class PediatricFiniteNumbers(unittest.TestCase):
                  lambda: emergency.infusion_per_kg_hour_ml_h(1e308, 20, 1),
                  lambda: fluids.shock_bolus(1e308), lambda: fluids.symptomatic_hyponatremia_bolus(1e308),
                  lambda: blood.ffp_range_ml(1e308),
-                 lambda: burns.burn_plan(1e308, 10), lambda: dka.cerebral_injury_rescue(1e308),
+                 lambda: burns.burn_plan(1e308, 10, hours_since_burn=0, prior_iv_fluid_ml=0, age_months=72), lambda: dka.cerebral_injury_rescue(1e308),
                  lambda: hypertension.hydralazine_ml_h(1e308, 10)]
         for i, call in enumerate(calls):
             with self.subTest(calculator=i), self.assertRaisesRegex(ValueError, 'finite'):
@@ -116,7 +118,8 @@ class PediatricFiniteNumbers(unittest.TestCase):
         self.assertAlmostEqual(emergency.infusion_per_kg_min_ml_h(0.1, 20, 10), 12)
         self.assertEqual(emergency.weight_based_total(15, 80, 1000), {'total_dose': 1000, 'capped': True})
         self.assertEqual(respiratory.ventilation_rate_reference(0), 25)
-        self.assertEqual(burns.burn_plan(20, 10, 8)['first_phase_rate_ml_h'], 0)
+        # RCH, April 2026: after 7 h count 7 h. A zero rate at hour 8 used to drop the first half.
+        self.assertEqual(burns.burn_plan(20, 10, hours_since_burn=8, prior_iv_fluid_ml=0, age_months=72)['first_phase_rate_ml_h'], 300)
         self.assertTrue(math.isfinite(fluids.maintenance_ml_h(20)))
 
     def test_outpatient_rejects_invalid_weights_selections_and_overflow(self):

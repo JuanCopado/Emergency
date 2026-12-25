@@ -1,0 +1,68 @@
+"""Burn calculator: time cap, prior fluid, maintenance ceiling and neonates (owner decision #209/8078323096)."""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from pediatric_burn_calculator import burn_plan, maintenance_ml_day  # noqa: E402
+
+
+def plan(weight=10, tbsa=20, hours=0, prior=0, age=24):
+    return burn_plan(weight, tbsa, hours_since_burn=hours, prior_iv_fluid_ml=prior, age_months=age)
+
+
+class BurnCalculatorSafety(unittest.TestCase):
+    def test_rate_never_spikes_or_drops_to_zero_around_hour_eight(self):
+        # 10 kg, 20 %: first half 300 mL. Before: 3000 mL/h at 7.9 h and 0 mL/h from 8 h.
+        expected = {0: 37.5, 4: 75.0, 6: 150.0, 7: 300.0, 7.9: 300.0, 7.99: 300.0, 8: 300.0, 9: 300.0, 23.9: 300.0}
+        for hours, rate in expected.items():
+            with self.subTest(hours=hours):
+                self.assertAlmostEqual(plan(hours=hours)['first_phase_rate_ml_h'], rate)
+                self.assertEqual(plan(hours=hours)['elapsed_time_capped'], hours > 7)
+
+    def test_formula_is_unchanged(self):
+        result = plan()
+        self.assertEqual((result['resuscitation_24h_ml'], result['first_half_ml'], result['second_half_ml']), (600, 300, 300))
+        self.assertEqual(result['second_phase_rate_ml_h'], 18.75)
+
+    def test_prior_fluid_is_discounted_from_the_first_half(self):
+        result = plan(hours=2, prior=120)
+        self.assertEqual(result['first_phase_remaining_ml'], 180)
+        self.assertEqual(result['first_phase_rate_ml_h'], 30)
+
+    def test_no_rate_when_prior_fluid_reaches_the_first_half(self):
+        self.assertAlmostEqual(plan(prior=299)['first_phase_rate_ml_h'], 0.125)
+        for prior in (300, 301, 5000):
+            with self.subTest(prior=prior), self.assertRaisesRegex(ValueError, 'consult the burns service'):
+                plan(prior=prior)
+
+    def test_no_rate_from_24_hours(self):
+        for hours in (24, 30):
+            with self.subTest(hours=hours), self.assertRaisesRegex(ValueError, 'first 24 h'):
+                plan(hours=hours)
+
+    def test_time_prior_fluid_and_age_are_never_assumed(self):
+        complete = {'hours_since_burn': 0, 'prior_iv_fluid_ml': 0, 'age_months': 24}
+        for missing in complete:
+            given = {k: v for k, v in complete.items() if k != missing}
+            with self.subTest(missing=missing), self.assertRaises(TypeError):
+                burn_plan(10, 20, **given)
+        with self.assertRaises(TypeError):
+            burn_plan(10, 20, 4)
+
+    def test_maintenance_ceiling(self):
+        self.assertEqual([maintenance_ml_day(w) for w in (10, 20, 25, 65, 70, 100)], [1000, 1500, 1600, 2400, 2400, 2400])
+        self.assertEqual(plan(weight=70, age=180)['maintenance_ml_h'], 100)
+
+    def test_maintenance_is_not_calculated_under_one_month(self):
+        for age in (0, 0.5, 0.99):
+            result = plan(weight=4, age=age)
+            self.assertIsNone(result['maintenance_ml_day'])
+            self.assertIsNone(result['maintenance_ml_h'])
+            self.assertAlmostEqual(result['first_phase_rate_ml_h'], 15)
+        self.assertEqual(plan(weight=4, age=1)['maintenance_ml_day'], 400)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -134,16 +134,17 @@ class TbiPediatricReferenceSafetyTests(unittest.TestCase):
                             else paths[key]['extra'] if line.startswith('- Retained from RCH') else primary)
                 self.assertEqual(fields.get(link_id), expected, line[:60])
 
-    def test_burn_arithmetic_is_an_initial_estimate_not_prior_fluid_accounting(self):
+    def test_burn_arithmetic_is_an_initial_estimate_that_discounts_prior_fluid(self):
         # Independent worked case: 20kg,20% =>1200mL resuscitation,
         #600mL first phase,600mL second phase; maintenance1500mL/day.
-        plan = burn_plan(20, 20, 4)
+        plan = burn_plan(20, 20, hours_since_burn=4, prior_iv_fluid_ml=0, age_months=72)
         self.assertEqual(plan['resuscitation_24h_ml'], 1200)
         self.assertEqual(plan['first_phase_rate_ml_h'], 150)
         self.assertEqual(plan['second_phase_rate_ml_h'], 37.5)
         self.assertEqual(plan['maintenance_ml_h'], 62.5)
         text = module('pediatric-burns')
-        self.assertIn('no prior-fluid input', text)
+        self.assertNotIn('no prior-fluid input', text)
+        self.assertIn('It requires the hours since the burn, the IV fluid already given and the age', text)
         self.assertIn('not an exactly equal calculation', text)
         self.assertNotEqual(plan['maintenance_ml_h'], 4 * 10 + 2 * 10)
 
