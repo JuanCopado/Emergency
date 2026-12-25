@@ -10,7 +10,15 @@ El mismo día respondió «Si» a esta pregunta:
 
 > ¿Leo las guías NICE NG240 y NG232 y preparo esas tres decisiones en un PR nuevo en borrador, sin fusionar, avisando antes en el registro de decisiones (#209) para que la otra sesión no lo duplique? (SÍ/NO)
 
-Reserva: #209/8073510372. La redacción de las líneas no la ha revisado aún el propietario.
+Reserva: #209/8073510372.
+
+### Aceptación de las líneas · NICE-PED-01
+
+El propietario respondió el 25/12/2026 «sí, acepto las cinco líneas y fusiona el 403» a esta pregunta:
+
+> ¿Aceptas las cinco líneas de NICE y me autorizas a quitarle el borrador y fusionarlo en el tronco, después del 389 y con la CI en verde? (SÍ/NO)
+
+Alcance: el texto de 3O-CN18, 3O-CN19 y 3P-HI13 a HI15 tal como está en el PR 403, commit `5729219e`, como referencia en borrador. No autoriza el uso asistencial ni cambia ninguna dosis.
 
 ## Fuentes
 
