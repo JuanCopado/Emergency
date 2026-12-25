@@ -1633,7 +1633,7 @@ class ModularCoreTests(unittest.TestCase):
         self.assertAlmostEqual(insulin['dose'], 10.0)
         mg = pediatric_bolus_calculate('acute-asthma-magnesium', 60, context={'birth_date': '2012-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(mg['dose_range'], [2000.0, 2000.0])
-        ipra = pediatric_bolus_calculate('acute-asthma-ipratropium', 18)
+        ipra = pediatric_bolus_calculate('acute-asthma-ipratropium', 18, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ipra['dose'], 250.0)
 
     def test_v136_pediatric_bolus_calculator_fails_closed(self):
@@ -1715,7 +1715,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v136_pediatric_discharge_home_use_entries(self):
         sal = pediatric_bolus_calculate('asthma-discharge-salbutamol-pmdi', 18, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(sal['dose'], 2.0)
-        croup = pediatric_bolus_calculate('croup-dexamethasone-severe', 20)
+        croup = pediatric_bolus_calculate('croup-dexamethasone-severe', 20, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(croup['dose'], 12.0)
         ors = pediatric_bolus_calculate('gastroenteritis-ors-rehydration', 12, context={'birth_date': '2024-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ors['volume_ml'], 600.0)
@@ -1833,7 +1833,7 @@ class ModularCoreTests(unittest.TestCase):
         self.assertEqual(p2['dose_range'], [20.0, 30.0])
         p3 = pediatric_bolus_calculate('asthma-prednisolone-6to11', 30, context={'birth_date': '2016-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(p3['dose_range'], [30.0, 40.0])
-        dex = pediatric_bolus_calculate('asthma-dexamethasone', 20)
+        dex = pediatric_bolus_calculate('asthma-dexamethasone', 20, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(dex['dose_range'], [6.0, 12.0])
 
 

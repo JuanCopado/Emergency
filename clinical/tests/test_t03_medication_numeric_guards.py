@@ -65,7 +65,7 @@ class PediatricTotalDoseUnits(unittest.TestCase):
         fluid = bolus('hypoglycemia-dextrose10', 20)
         self.assertEqual((fluid['dose'], fluid['dose_unit'], fluid['volume_ml']), (4, 'g', 40))
         self.assertEqual(bolus('rsi-ketamine', 20)['dose_range'], [20, 40])
-        self.assertEqual(bolus('acute-asthma-ipratropium', 18)['dose_unit'], 'micrograms nebulized')
+        self.assertEqual(bolus('acute-asthma-ipratropium', 18, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})['dose_unit'], 'micrograms nebulized')
 
     def test_cli_json_exposes_total_and_reference_units_separately(self):
         result = subprocess.run([sys.executable, str(ROOT/'clinical/scripts/pediatric_bolus_calculator.py'),

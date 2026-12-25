@@ -1,8 +1,9 @@
-"""Fail-closed age and weight eligibility for pediatric bolus entries that declare one.
+"""Fail-closed age and weight eligibility for pediatric bolus entries.
 
-Each limit is the one already written in the entry's `indication`. Entries that
-declare no age are not listed here and keep calculating from weight. Passing a
-guard is not clinical approval, and cautions, organ function and previous doses
+Each limit is the one already written in the entry's `indication`, except the last
+four, whose source is noted beside them. Entries not listed here keep calculating
+from weight: no source reviewed prints an age limit that changes their dose. Passing
+a guard is not clinical approval, and cautions, organ function and previous doses
 are not assessed.
 """
 
@@ -10,6 +11,7 @@ from pediatric_antibiotic_guards import RegimenGuardError, _age_band, validate_r
 
 # "5 years" and "11 months" include the whole year or month of age.
 _from_1_year = _age_band(12, None, "age from 1 year")
+_YEAR_1_TO_YEAR_11 = _age_band(1 * 12, 12 * 12, "age 1 to 11 years")
 
 
 def _intranasal_fentanyl(weight, context):
@@ -31,6 +33,15 @@ BOLUS_GUARDS = {
     "asthma-prednisolone-6to11": _age_band(6 * 12, 12 * 12, "age 6 to 11 years"),
     "urticaria-cetirizine-6to11mo": _age_band(6, 12, "age 6 to 11 months"),
     "gastroenteritis-ondansetron-single-dose": _age_band(6, None, "age from 6 months"),
+    # ERC PLS 2025 p. 9: 125-250 micrograms at 1 month to 5 years, 250 at 6-11 years, 500 at 12-17 years.
+    "acute-asthma-ipratropium": _age_band(1, 12 * 12, "age 1 month to 11 years"),
+    # AEMPS SmPC 84088: 1-2 mg/kg only at 1-12 years; 2 mg/kg below 1 year, 1 mg/kg over 12 years.
+    # At 12 years the two bands meet, so it is left out.
+    "rsi-succinylcholine": _YEAR_1_TO_YEAR_11,
+    # RCH croup 2024: below 6 months consider another diagnosis; same minimum as the outpatient entry.
+    "croup-dexamethasone-severe": _age_band(6, None, "age from 6 months"),
+    # Same ages as the outpatient entry; GINA 2026 gives adolescents prednisolone instead.
+    "asthma-dexamethasone": _YEAR_1_TO_YEAR_11,
 }
 
 
