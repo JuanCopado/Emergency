@@ -2,11 +2,17 @@
 
 **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** Un bloqueo superado no equivale a aprobación clínica.
 
-Encargo del Dr. Juan Copado Ceballos, 25/12/2026: «sigue con los 14 bolos pediátricos sin edad». Continúa `PEDIATRIC_BOLUS_GUARDS_20261223.md`. **Los límites de abajo son una propuesta: el propietario no los ha aceptado aún.** Dosis, máximos, vías y registro JSON sin cambios. La app no usa este motor.
+Encargo del Dr. Juan Copado Ceballos, 25/12/2026: «sigue con los 14 bolos pediátricos sin edad». Continúa `PEDIATRIC_BOLUS_GUARDS_20261223.md`. Dosis, máximos, vías y registro JSON sin cambios. La app no usa este motor.
+
+**Decisión sobre los límites, PED-BOL-04 a 08:** el propietario respondió «Si» el 25/12/2026 en la sesión de trabajo a esta pregunta, sobre la versión `78f4f0e2` del PR #404:
+
+> ¿Aceptas las cinco propuestas, PED-BOL-04 a 08, para el PR 404, que seguiría en borrador y sin fusionar? (SÍ/NO)
+
+No cambia el estado clínico, no autoriza la fusión y no decide las discrepancias PED-BOL-09 a 12.
 
 ## Cuatro pasan a exigir la edad
 
-| ID | Entrada | Límite propuesto | Motivo |
+| ID | Entrada | Límite aceptado | Motivo |
 |---|---|---|---|
 | PED-BOL-04 | `acute-asthma-ipratropium` (250 µg fijos) | 1 mes a 11 años | ERC 2025 (p. 9; 3J-EM06): 125–250 µg de 1 mes a 5 años, 250 µg de 6 a 11 y **500 µg de 12 a 17**. GINA 2026 mantiene 250 µg desde los 6 años (3M-AS05): en adolescentes las fuentes difieren |
 | PED-BOL-05 | `rsi-succinylcholine` (1–2 mg/kg) | 1 a 11 años | La edad cambia la dosis. AEMPS 84088: **menos de 1 año, 2 mg/kg**; de 1 a 12 años, 1–2 mg/kg; **más de 12 años, 1 mg/kg**. FDA (Quelicin): 2 mg/kg en lactantes y niños pequeños, 1 mg/kg en mayores y adolescentes |
