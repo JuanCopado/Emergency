@@ -230,6 +230,7 @@
   },
   "dosing": {
     "loading": "Dose di carico",
+    "loadingIcu": "Dose di carico · terapia intensiva",
     "max": "Massimo",
     "range": "Intervallo",
     "start": "Dose iniziale",
@@ -272,5 +273,12 @@
     "dexmedetomidine": "Dexmedetomidina",
     "midazolam": "Midazolam",
     "ketamine": "Ketamina"
+  },
+  "print": {
+    "action": "Stampa / PDF",
+    "printedAt": "Stampato: {{date}}",
+    "noPatient": "Questo foglio non identifica il paziente: verificare a chi appartiene.",
+    "noRate": "Non viene stampata alcuna velocità: completare o correggere prima i dati.",
+    "unsupported": "Questa schermata non è predisposta per la stampa. Se ha un proprio pulsante di stampa o PDF, usare quello."
   }
 }

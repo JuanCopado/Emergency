@@ -225,6 +225,7 @@
   },
   "dosing": {
     "loading": "Aufsättigungsdosis",
+    "loadingIcu": "Aufsättigungsdosis · Intensivstation",
     "max": "Höchstwert",
     "range": "Bereich",
     "start": "Anfangsdosis",
@@ -267,5 +268,12 @@
     "dexmedetomidine": "Dexmedetomidin",
     "midazolam": "Midazolam",
     "ketamine": "Ketamin"
+  },
+  "print": {
+    "action": "Drucken / PDF",
+    "printedAt": "Gedruckt: {{date}}",
+    "noPatient": "Dieses Blatt identifiziert den Patienten nicht: Zuordnung prüfen.",
+    "noRate": "Es wird keine Infusionsrate gedruckt: zuerst die Daten ergänzen oder korrigieren.",
+    "unsupported": "Diese Ansicht ist nicht zum Drucken eingerichtet. Falls sie eine eigene Druck- oder PDF-Schaltfläche hat, diese verwenden."
   }
 }

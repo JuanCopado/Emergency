@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
+import { CalculatorPrintSheet, type PrintRow } from '../components/CalculatorPrintSheet';
 import { ClinicalDraftNotice } from '../components/ClinicalDraftNotice';
 import { ClinicalText } from '../components/ClinicalText';
 import { Icon } from '../components/Icon';
@@ -35,6 +36,7 @@ import {
 } from '../lib/infusion';
 import { titrationDefaults } from '../lib/titration';
 import { useFormat } from '../lib/useFormat';
+import { usePrintSheet } from '../lib/usePrintSheet';
 
 type Direction = 'forward' | 'reverse';
 const CUSTOM = 'custom';
@@ -106,6 +108,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     setPrepId(defaultPreparation(d).id);
     setDoseUnit(d.doseUnit);
     setDose(initialDose(d));
+    // A new drug always starts from its dose: the reverse mode is never carried over.
+    setDirection('forward');
     setRate('');
     setBolusCheck('');
     // The amount and volume typed for one drug are never offered for another.
@@ -247,6 +251,19 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     plausItems.push({ key: 'ok', level: 'info', text: t('calc.plaus.ok') });
   }
 
+  const plausText = (it: { text: string; quote?: string }) => it.quote !== undefined ? (
+    <span>
+      {it.text.split(QUOTE_MARK)[0]}
+      <ClinicalText text={it.quote} />
+      {it.text.split(QUOTE_MARK)[1]}
+    </span>
+  ) : it.text;
+
+  const plausThresholds = plausItems.some((it) => it.level !== 'info') ? t('calc.plaus.thresholds', {
+    warn: PLAUSIBILITY_THRESHOLDS.highWarn, strong: PLAUSIBILITY_THRESHOLDS.highStrong,
+    lowWarn: PLAUSIBILITY_THRESHOLDS.lowWarn, lowStrong: PLAUSIBILITY_THRESHOLDS.lowStrong, conc: PLAUSIBILITY_THRESHOLDS.concentrationWarn,
+  }) : null;
+
   const table = useMemo(() => {
     const from = clinicalNumber(tFrom, {unit:drug.doseUnit});
     const to = clinicalNumber(tTo, {unit:drug.doseUnit});
@@ -315,6 +332,54 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   };
   const stepLabel = (s: CalcStep) => t(`calc.steps.${s.kind}`);
 
+  const drugName = t(`drugNames.${drug.id}`, { defaultValue: drug.name });
+  const [printedAt, print] = usePrintSheet(!embedded && !(review && panel));
+  const printSheet = () => {
+    if (!printedAt) return null;
+    const ltr = (text: string) => <bdi dir="ltr">{text}</bdi>;
+    const problems = [weightError, doseError && direction === 'forward' ? doseError : null, rateError && direction === 'reverse' ? rateError : null, concResult.error].filter((x): x is string => Boolean(x));
+    const calculated = direction === 'forward' ? forward : reverse;
+    if (calculated?.status === 'needs-weight' && !weightError) problems.push(t('calc.noWeightTitle'));
+    if (!conc && !concResult.error) problems.push(t('calc.needConcentration'));
+    if (!calculated && problems.length === 0) problems.push(t(direction === 'forward' ? 'calc.enterDose' : 'calc.enterRate'));
+    const ready = problems.length === 0;
+    const typed = (value: number | null) => formatCanonicalNumber(Number(value), f.locale);
+    const doseLine = `${typed(doseNum)} ${f.unit(effectiveDoseUnit)}`;
+    let result: { label: string; value: string; exact: string | null } | null = null;
+    if (ready && forward?.status === 'ok') result = { label: t('calc.pumpRate'), value: `${f.rate(forward.mlPerHourDisplay)} mL/h`, exact: `${f.num(forward.mlPerHour, 4)} mL/h` };
+    if (ready && reverse?.status === 'ok') result = { label: t('calc.deliveredDose'), value: `${f.num(reverse.dose, 3)} ${f.unit(effectiveDoseUnit)}`, exact: null };
+    const rows: PrintRow[] = [
+      { label: t('calc.preparation'), value: preparation ? prepLabel(preparation.label, ui) : t('calc.custom') },
+      ...(conc && !preparation ? [{ label: t('prep.amount'), value: ltr(`${typed(clinicalNumber(customAmount, { unit: customAmountUnit }))} ${f.unit(customAmountUnit)}`) }, { label: t('prep.finalVolume'), value: ltr(`${typed(clinicalNumber(customVolume, { unit: 'mL' }))} mL`) }] : []),
+      ...(preparation ? [
+        { label: t('prep.amount'), value: preparation.amount ? ltr(`${f.num(preparation.amount.value)} ${f.unit(preparation.amount.unit)}`) : t('common.amountNotStated') },
+        { label: t('prep.finalVolume'), value: preparation.finalVolumeMl ? ltr(`${f.num(preparation.finalVolumeMl)} mL`) : t('common.volumeNotStated') },
+      ] : []),
+      ...(conc ? [{ label: t('prep.concentration'), value: ltr(`${f.num(conc.value, 4)} ${f.unit(conc.unit)}`) }] : []),
+      { label: t('prep.diluent'), value: preparation?.diluent ? <ClinicalText text={preparation.diluent} /> : t('common.notInSource') },
+      ...(weightKg !== null ? [{ label: t('calc.weight'), value: ltr(`${typed(weightKg)} kg`) }] : []),
+      ...(doseNum !== null && direction === 'forward' ? [{ label: t('calc.dose'), value: ltr(doseLine) }] : []),
+      ...(result && direction === 'reverse' ? [{ label: t('calc.rate'), value: ltr(`${typed(rateNum)} mL/h`) }] : []),
+    ];
+    return (
+      <CalculatorPrintSheet
+        drugName={drugName}
+        printedAt={new Intl.DateTimeFormat(f.locale, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short', numberingSystem: 'latn' }).format(printedAt)}
+        rows={rows}
+        result={result}
+        problems={problems}
+        arithmetic={result && forward?.status === 'ok' ? { formula: f.unit(translatedFormula(forward.formula, i18n.resolvedLanguage)), steps: forward.steps.map((s) => ({ label: stepLabel(s), value: stepText(s) })) }
+          : result && conc && reverse?.status === 'ok' ? { formula: `${typed(rateNum)} mL/h × ${f.num(conc.value, 4)} ${f.unit(conc.unit)} = ${f.num(reverse.amountPerHour, 4)} ${f.unit(reverse.amountUnit)}/h`, steps: [] } : null}
+        alerts={[...warnings.map((w) => <strong>{w}</strong>), ...plausItems.map((it) => it.level === 'info' ? plausText(it) : <strong>{plausText(it)}</strong>)]}
+        thresholds={plausThresholds}
+        notes={preparation?.note ? [preparation.note] : []}
+        contraindications={drug.contraindications}
+        cautions={drug.cautions}
+        cautionGroups={cautionGroups}
+      />
+    );
+  };
+
   const amountUnits: AmountUnit[] = drug.doseUnit.startsWith('units') ? ['units'] : ['mg', 'mcg', 'ng'];
   const currentRowDose = direction === 'forward' ? currentDoseRef : null;
 
@@ -327,6 +392,9 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
         {embedded ? <h2 className="text-xl font-bold">{t('calc.title')}</h2> : <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t('calc.title')}</h1>}
         <p className="mt-1 text-muted">{t('calc.subtitle')}</p>
       </header>}
+
+      {!embedded && (!review || !panel) && <button type="button" className="btn-ghost" onClick={print} data-testid="calc-print">{t('print.action')}</button>}
+      {printSheet()}
 
       {(!review||!panel)&&<ClinicalDraftNotice />}
 
@@ -595,22 +663,13 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                     }
                   >
                     {it.level !== 'info' && <Icon name="alert" size={18} className="shrink-0" />}{' '}
-                    {it.quote !== undefined ? (
-                      <span>
-                        {it.text.split(QUOTE_MARK)[0]}
-                        <ClinicalText text={it.quote} />
-                        {it.text.split(QUOTE_MARK)[1]}
-                      </span>
-                    ) : it.text}
+                    {plausText(it)}
                   </p>
                 ))}
                 <p className="text-xs text-muted">{t('calc.plaus.math')}</p>
-                {plausItems.some((it) => it.level !== 'info') && (
+                {plausThresholds && (
                   <p className="text-xs text-muted" data-testid="plausibility-thresholds">
-                    {t('calc.plaus.thresholds', {
-                      warn: PLAUSIBILITY_THRESHOLDS.highWarn, strong: PLAUSIBILITY_THRESHOLDS.highStrong,
-                      lowWarn: PLAUSIBILITY_THRESHOLDS.lowWarn, lowStrong: PLAUSIBILITY_THRESHOLDS.lowStrong, conc: PLAUSIBILITY_THRESHOLDS.concentrationWarn,
-                    })}
+                    {plausThresholds}
                   </p>
                 )}
               </div>
@@ -674,7 +733,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
           {loading && (
             <section aria-labelledby="bolus-title" className="card p-4 sm:p-5">
               <h2 id="bolus-title" className="flex items-center gap-2 text-base font-bold">
-                <Icon name="syringe" size={18} /> {drug.id==='midazolam' ? t('dosing.loading')+' · UCI' : t('bolus.title')}
+                <Icon name="syringe" size={18} /> {drug.id==='midazolam' ? t('dosing.loadingIcu') : t('bolus.title')}
                 {loading.optional && <span className="text-xs font-semibold text-muted">({t('bolus.optional')})</span>}
               </h2>
               <p className="mt-1 text-xs text-muted">{t('bolus.noRate')}</p>

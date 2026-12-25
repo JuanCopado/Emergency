@@ -7,7 +7,7 @@
   "es": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -45,13 +45,29 @@
     {
      "source": "1e26a1a8",
      "text": "**Identidad de la pauta / monitorización:** seguir el plan individualizado de corticoides de urgencia del niño cuando esté disponible; la tabla anterior es la pauta de crisis seleccionada de RCH, no una mezcla con las franjas de edad distintas de BSPED ni con las tablas perioperatorias de RCH. Recomprobar la glucosa con prontitud tras el rescate y seguir de cerca los electrolitos durante la reposición de fluidos/corticoides. Evitar una corrección del sodio >8 mmol/L en 24 h; escalar la sobrecorrección inminente a la vía pediátrica de sodio."
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | Consenso BSPED 2023 (Reino Unido) | posición de otra guía, mostrada junto a RCH y sin elegirla por encima | niños con crisis suprarrenal | consenso, sin grado | p. impresas 873, 876 / PDF p. 3, 6; 3Q_A01_BSPED_2023.pdf:** Hidrocortisona inicial por edad, IM o IV: menores de 1 año, 25 mg; 1-5 años, 50 mg; 6 años o más, 100 mg. Alternativa por peso, IV: con más de 28 días de edad gestacional corregida, 2 mg/kg (máximo 100 mg) y después el mismo bolo cada 6 h; con menos de 28 días, 4 mg/kg y después cada 6 h. La pauta neonatal se propone también para lactantes muy pequeños para su edad gestacional o con fallo de medro. Estable y mejorando: 1 mg/kg (máximo 50 mg) IV cada 6 h; neonatos, 2 mg/kg cada 6 h. Si tolera la vía oral: 30 mg/m²/día en cuatro dosis. En una primera presentación, extraer antes la sangre (perfil renal, cortisol, renina, aldosterona, ACTH, glucosa) sin retrasar indebidamente el tratamiento. Edades de 16-18 años atendidas por servicios de adultos: guía de adultos. [Notas de seguridad, no impresas: la dosis por edad de BSPED es el doble de la de RCH de arriba a los 1-2 años (50 frente a 25 mg) y a los 6-12 años (100 frente a 50 mg). Usar una sola pauta, no una mezcla; el plan de urgencia propio del niño va primero. El desacuerdo nunca es motivo para retrasar la primera dosis.]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | Consenso BSPED 2023 (Reino Unido) | glucosa y líquidos en la crisis suprarrenal | niños | consenso, sin grado | p. impresa 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** Glucosa por debajo de 3 mmol/L: glucosa al 10 % 2 mL/kg IV; repetir la medición a los 15 min y repetir el bolo si hace falta. Shock o deshidratación moderada a grave: cloruro sódico al 0,9 % 10 mL/kg, repetido si hace falta. Mantenimiento: cloruro sódico al 0,9 % con glucosa al 5 %, 100 mL/kg/día para los primeros 10 kg, 50 mL/kg/día para los segundos 10 kg y 20 mL/kg/día por encima de 20 kg. [Nota de seguridad, no impresa: esta cifra de mantenimiento no incluye el déficit; la línea de RCH de arriba repone déficit más mantenimiento en 24 h. No sumar una a la otra.]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | hueco de edad en los tramos de RCH | nota de seguridad, no es una afirmación de la guía:** Los tramos de RCH de arriba están escritos como «6 semanas--2 años» y «3--12 años». Leídos en años cumplidos, un niño de 2 años entra en el primer tramo (25 mg); leídos por cumpleaños, el año entre el segundo y el tercer cumpleaños no queda cubierto. El original de RCH aún no se ha comprobado: no ejecutable para esa edad hasta que se haga. No retrasar la hidrocortisona: seguir el plan de urgencia del niño o la decisión del médico responsable o de endocrinología. BSPED imprime 50 mg para 1-5 años (3Q-AD01)."
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | comprobación del producto de hidrocortisona | solo España para la cifra del producto (CIMA, registro 28824, tal como consta en el módulo suprarrenal de adultos); no extrapolar a otros países:** Un vial de Actocortina 75 mg contiene 74,53 mg de hidrocortisona, no 100 mg. [Notas de seguridad, calculadas, no impresas: administrar un vial como si fueran 100 mg da alrededor de un 25 % menos de lo previsto. Los volúmenes en mililitros de la figura de BSPED corresponden a un producto del Reino Unido de 100 mg en 1 mL y no se copian aquí. Comprobar el contenido de hidrocortisona en la etiqueta local.]"
     }
    ]
   },
   "pt": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -89,6 +105,682 @@
     {
      "source": "1e26a1a8",
      "text": "**Identidade do regime / monitorização:** seguir o plano individualizado de corticosteroides de emergência da criança quando disponível; a tabela acima é o esquema de crise selecionado do RCH, não uma mistura com os escalões etários diferentes da BSPED nem com as tabelas perioperatórias do RCH. Reverificar a glicose prontamente após o resgate e seguir de perto os eletrólitos durante a reposição de fluidos/corticosteroides. Evitar uma correção do sódio >8 mmol/L em 24 h; escalar a sobrecorreção iminente para a via pediátrica do sódio."
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | Consenso BSPED 2023 (Reino Unido) | posição de outra orientação, mostrada ao lado da RCH e sem a escolher acima dela | crianças com crise suprarrenal | consenso, sem grau | p. impressas 873, 876 / PDF p. 3, 6; 3Q_A01_BSPED_2023.pdf:** Hidrocortisona inicial por idade, IM ou IV: menos de 1 ano, 25 mg; 1-5 anos, 50 mg; 6 anos ou mais, 100 mg. Alternativa por peso, IV: com mais de 28 dias de idade gestacional corrigida, 2 mg/kg (máximo 100 mg) e depois o mesmo bólus a cada 6 h; com menos de 28 dias, 4 mg/kg e depois a cada 6 h. A dose neonatal é também sugerida para lactentes muito pequenos para a idade gestacional ou com má progressão ponderal. Estável e a melhorar: 1 mg/kg (máximo 50 mg) IV a cada 6 h; recém-nascidos, 2 mg/kg a cada 6 h. Se tolerar a via oral: 30 mg/m²/dia em quatro doses. Numa primeira apresentação, colher antes o sangue (perfil renal, cortisol, renina, aldosterona, ACTH, glicose) sem atrasar indevidamente o tratamento. Idades de 16-18 anos seguidas por serviços de adultos: orientação de adultos. [Notas de segurança, não impressas: a dose por idade da BSPED é o dobro da dose da RCH acima aos 1-2 anos (50 face a 25 mg) e aos 6-12 anos (100 face a 50 mg). Usar um só esquema, não uma mistura; o plano de emergência próprio da criança vem primeiro. A discordância nunca é motivo para atrasar a primeira dose.]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | Consenso BSPED 2023 (Reino Unido) | glicose e fluidos na crise suprarrenal | crianças | consenso, sem grau | p. impressa 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** Glicose abaixo de 3 mmol/L: glicose a 10 % 2 mL/kg IV; repetir a medição aos 15 min e repetir o bólus se necessário. Choque ou desidratação moderada a grave: cloreto de sódio a 0,9 % 10 mL/kg, repetido se necessário. Manutenção: cloreto de sódio a 0,9 % com glicose a 5 %, 100 mL/kg/dia para os primeiros 10 kg, 50 mL/kg/dia para os segundos 10 kg e 20 mL/kg/dia acima de 20 kg. [Nota de segurança, não impressa: este valor de manutenção não inclui o défice; a linha da RCH acima repõe défice mais manutenção em 24 h. Não somar uma à outra.]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | lacuna de idade nas faixas da RCH | nota de segurança, não é uma afirmação da orientação:** As faixas da RCH acima estão escritas como «6 semanas--2 anos» e «3--12 anos». Lidas em anos completos, uma criança de 2 anos entra na primeira faixa (25 mg); lidas por aniversários, o ano entre o segundo e o terceiro aniversário não fica coberto. O original da RCH ainda não foi verificado: não executável para essa idade até que o seja. Não atrasar a hidrocortisona: seguir o plano de emergência da criança ou a decisão do médico sénior ou da endocrinologia. A BSPED imprime 50 mg para 1-5 anos (3Q-AD01)."
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | verificação do produto de hidrocortisona | apenas Espanha para o valor do produto (CIMA, registo 28824, tal como consta no módulo suprarrenal de adultos); não extrapolar para outros países:** Um frasco de Actocortina 75 mg contém 74,53 mg de hidrocortisona, não 100 mg. [Notas de segurança, calculadas, não impressas: administrar um frasco como se fossem 100 mg dá cerca de 25 % menos do que o pretendido. Os volumes em mililitros da figura da BSPED pertencem a um produto do Reino Unido de 100 mg em 1 mL e não são copiados aqui. Verificar o teor de hidrocortisona no rótulo local.]"
+    }
+   ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-25",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "对已知肾上腺功能不全/类固醇依赖的儿童，或出现其他原因无法解释的休克、严重脱水、呕吐、低血糖、低钠血症和/或高钾血症的儿童，应怀疑肾上腺危象。仅在**不造成任何延误**时，才在给予类固醇前采集皮质醇/ACTH 及相关内分泌检查。"
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "立即给予应激剂量氢化可的松。RCH 按年龄的 IV/IM 氢化可的松琥珀酸钠初始剂量：**出生--6 周 25 mg；6 周--2 岁 25 mg；3--12 岁 50 mg；>12 岁 100 mg**。"
+    },
+    {
+     "source": "e6944a12",
+     "text": "初始剂量后每 6 h 继续给予氢化可的松：出生--6 周 **5--10 mg q6h**；6 周--2 岁 **10 mg q6h**；3--6 岁 **12.5 mg q6h**；7--12 岁 **25 mg q6h**；>12 岁 **25 mg q6h**。若对类固醇加补液反应差，且上级医师/内分泌科意见支持，可在第一小时内重复初始应激剂量。"
+    },
+    {
+     "source": "5237fd3d",
+     "text": "休克/中重度脱水：给予 **0.9% 氯化钠 10 mL/kg IV**，重新评估，仅在恢复循环所需时重复。随后用 **0.9% 氯化钠 + 5% 葡萄糖**在 **24 h** 内均匀补充剩余缺失量 + 维持量，并根据电解质、血糖和临床状态调整。"
+    },
+    {
+     "source": "c8164591",
+     "text": "立即按儿科低血糖路径治疗低血糖（10% 葡萄糖剂量见 pediatric-emergency-medications）。监测血钾/心电图；严重高钾血症通常随补液和氢化可的松改善，但严重高钾血症**或高钾性心电图改变**需要启动儿科高钾血症急救路径。心电图正常并不表示危急高钾是安全的；不要等到 K >7 和心电图改变同时出现才升级处理。"
+    },
+    {
+     "source": "9878abd4",
+     "text": "在原发性肾上腺功能不全中，应激剂量氢化可的松最初可提供盐皮质激素活性；一旦可行口服治疗，在内分泌科指导下恢复/开始氟氢可的松。"
+    },
+    {
+     "source": "9f4953f3",
+     "text": "若已知肾上腺功能不全的儿童中度不适但能耐受口服治疗，RCH 使用氢化可的松约 **30 mg/m2/天**；轻度疾病可用 **20 mg/m2/天**。持续呕吐意味着口服类固醇吸收不可靠，应视为即将发生危象，给予肠外氢化可的松。"
+    },
+    {
+     "source": "0fdedf88",
+     "text": "识别并治疗诱发的疾病/损伤。仅在血流动力学稳定、血糖/电解质得到控制且口服摄入可靠时，才过渡到口服应激剂量。"
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**方案识别 / 监测：**如有患儿个体化的类固醇应急计划，应遵循该计划；上表是所选的 RCH 危象方案，不是与不同的 BSPED 年龄段或 RCH 围手术期表格的混合。抢救后及时复查血糖，并在补液/类固醇替代期间密切随访电解质。避免血钠纠正 >8 mmol/L 在 24 h 内；若即将过度纠正，升级至儿科钠路径。"
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | BSPED 共识 2023（英国） | 另一指南的立场，与 RCH 并列显示，不优先于 RCH | 肾上腺危象患儿 | 共识，未分级 | 印刷版第 873、876 页 / PDF 第 3、6 页；3Q_A01_BSPED_2023.pdf：**按年龄的氢化可的松初始剂量，IM 或 IV：未满 1 岁 25 mg；1-5 岁 50 mg；6 岁及以上 100 mg。按体重的替代方案，IV：校正胎龄超过 28 天者 2 mg/kg（最大 100 mg），之后每 6 h 给予同样推注；不足 28 天者 4 mg/kg，之后每 6 h 一次。对明显小于胎龄或生长不良的婴儿，也建议采用新生儿剂量。病情稳定并好转：1 mg/kg（最大 50 mg）IV 每 6 h；新生儿 2 mg/kg 每 6 h。能耐受口服：30 mg/m²/天，分四次。首次发病时先采血（肾功能、皮质醇、肾素、醛固酮、ACTH、葡萄糖），但不得过度延误治疗。由成人科室收治的 16-18 岁者：采用成人指南。[安全提示，未印载：BSPED 按年龄的剂量在 1-2 岁（50 对 25 mg）和 6-12 岁（100 对 50 mg）为上文 RCH 剂量的两倍。只用一种方案，不要混用；患儿自己的应急计划优先。两者不一致绝不是推迟首剂的理由。]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | BSPED 共识 2023（英国） | 肾上腺危象的葡萄糖与补液 | 儿童 | 共识，未分级 | 印刷版第 873 页 / PDF 第 3 页；3Q_A01_BSPED_2023.pdf：**血糖低于 3 mmol/L：10% 葡萄糖 2 mL/kg IV；15 min 后复查，必要时重复。休克或中重度脱水：0.9% 氯化钠 10 mL/kg，必要时重复。维持液：0.9% 氯化钠加 5% 葡萄糖，首个 10 kg 为 100 mL/kg/天，第二个 10 kg 为 50 mL/kg/天，超过 20 kg 的部分为 20 mL/kg/天。[安全提示，未印载：该维持量不包括缺失量；上文 RCH 一行在 24 h 内补充缺失量加维持量。不要将两者相加。]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | RCH 年龄段的空缺 | 安全提示，不是指南陈述：**上文 RCH 的年龄段写作“6 周--2 岁”和“3--12 岁”。若按周岁理解，2 岁儿童属于第一个年龄段（25 mg）；若按生日理解，第二个与第三个生日之间的这一年未被覆盖。尚未核对 RCH 原文：核对之前对该年龄不可执行。不要延误氢化可的松：遵循患儿的应急计划，或由上级医师或内分泌科决定。BSPED 对 1-5 岁印载 50 mg（3Q-AD01）。"
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | 氢化可的松产品核对 | 产品数值仅适用于西班牙（CIMA 注册号 28824，如成人肾上腺模块所记录）；不得推及其他国家：**一支 Actocortina 75 mg 含氢化可的松 74.53 mg，而不是 100 mg。[安全提示，为计算所得，未印载：把一支当作 100 mg 给药，会比预期少约 25%。BSPED 图中以毫升表示的体积属于英国的 1 mL 含 100 mg 的产品，此处不予转载。请核对当地标签上的氢化可的松含量。]"
+    }
+   ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-25",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "Évoquer une crise surrénalienne chez un enfant ayant une insuffisance surrénalienne/une dépendance aux stéroïdes connue, ou présentant, sans autre explication, choc, déshydratation sévère, vomissements, hypoglycémie, hyponatrémie et/ou hyperkaliémie. Prélever cortisol/ACTH et les examens endocriniens associés avant les stéroïdes seulement si cela n'entraîne **aucun retard**."
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "Administrer immédiatement l'hydrocortisone à dose de stress. Hydrocortisone (succinate sodique) IV/IM initiale selon l'âge, RCH : **naissance--6 semaines 25 mg ; 6 semaines--2 ans 25 mg ; 3--12 ans 50 mg ; >12 ans 100 mg**."
+    },
+    {
+     "source": "e6944a12",
+     "text": "Poursuivre l'hydrocortisone toutes les 6 h après la dose initiale : naissance--6 semaines **5--10 mg q6h** ; 6 semaines--2 ans **10 mg q6h** ; 3--6 ans **12,5 mg q6h** ; 7--12 ans **25 mg q6h** ; >12 ans **25 mg q6h**. Répéter la dose de stress initiale dans la première heure si la réponse aux stéroïdes + solutés est mauvaise et si l'avis du senior/de l'endocrinologue y est favorable."
+    },
+    {
+     "source": "5237fd3d",
+     "text": "Choc/déshydratation modérée à sévère : administrer **chlorure de sodium 0,9 % 10 mL/kg IV**, réévaluer et répéter seulement si nécessaire pour rétablir la circulation. Compenser ensuite le déficit restant + l'entretien de façon régulière sur **24 h** avec **chlorure de sodium 0,9 % + glucose 5 %**, en adaptant aux électrolytes, à la glycémie et à l'état clinique."
+    },
+    {
+     "source": "c8164591",
+     "text": "Traiter immédiatement l'hypoglycémie selon le protocole pédiatrique d'hypoglycémie (la posologie du glucose 10 % figure dans pediatric-emergency-medications). Surveiller potassium/ECG ; l'hyperkaliémie sévère s'améliore en général avec les solutés et l'hydrocortisone, mais une hyperkaliémie sévère **ou des modifications ECG d'hyperkaliémie** exigent le protocole d'urgence pédiatrique de l'hyperkaliémie. Un ECG normal ne rend pas sûr un potassium dangereusement élevé ; ne pas attendre à la fois K >7 et des modifications ECG pour intensifier la prise en charge."
+    },
+    {
+     "source": "9878abd4",
+     "text": "Dans l'insuffisance surrénalienne primaire, l'hydrocortisone à dose de stress apporte initialement une activité minéralocorticoïde ; reprendre/débuter la fludrocortisone dès que la voie orale est possible, avec l'avis de l'endocrinologue."
+    },
+    {
+     "source": "9f4953f3",
+     "text": "Si un enfant ayant une insuffisance surrénalienne connue est modérément malade mais tolère le traitement oral, RCH utilise l'hydrocortisone à environ **30 mg/m2/jour** ; une maladie légère peut nécessiter **20 mg/m2/jour**. Des vomissements persistants rendent l'absorption orale du stéroïde peu fiable et doivent être traités comme une crise imminente, avec de l'hydrocortisone parentérale."
+    },
+    {
+     "source": "0fdedf88",
+     "text": "Identifier et traiter la maladie/le traumatisme déclenchant. Ne passer à la dose de stress orale que si l'hémodynamique est stable, la glycémie/les électrolytes sont contrôlés et la prise orale est fiable."
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**Identité du schéma / surveillance :** suivre le plan d'urgence stéroïdien individualisé de l'enfant lorsqu'il existe ; le tableau ci-dessus est le schéma de crise RCH retenu, et non un mélange avec les tranches d'âge différentes de la BSPED ou les tableaux périopératoires de RCH. Recontrôler rapidement la glycémie après le traitement de secours et suivre de près les électrolytes pendant l'apport de solutés/stéroïdes. Éviter une correction du sodium >8 mmol/L en 24 h ; en cas de surcorrection imminente, passer au protocole pédiatrique du sodium."
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | Consensus BSPED 2023 (Royaume-Uni) | position d'une autre recommandation, présentée à côté de RCH sans lui être préférée | enfants en crise surrénalienne | consensus, sans grade | p. imprimées 873, 876 / PDF p. 3, 6; 3Q_A01_BSPED_2023.pdf:** Hydrocortisone initiale selon l'âge, IM ou IV : moins de 1 an, 25 mg ; 1-5 ans, 50 mg ; 6 ans et plus, 100 mg. Alternative selon le poids, IV : au-delà de 28 jours d'âge gestationnel corrigé, 2 mg/kg (maximum 100 mg), puis le même bolus toutes les 6 h ; en dessous de 28 jours, 4 mg/kg, puis toutes les 6 h. La posologie néonatale est aussi suggérée pour les nourrissons très petits pour l'âge gestationnel ou en retard de croissance. Stable et en amélioration : 1 mg/kg (maximum 50 mg) IV toutes les 6 h ; nouveau-nés, 2 mg/kg toutes les 6 h. Si la voie orale est tolérée : 30 mg/m²/jour en quatre prises. Lors d'une première présentation, prélever d'abord le sang (bilan rénal, cortisol, rénine, aldostérone, ACTH, glucose) sans retarder indûment le traitement. De 16-18 ans, pris en charge par un service d'adultes : recommandation pour adultes. [Notes de sécurité, non imprimées : la dose par âge de la BSPED est le double de celle de RCH ci-dessus à 1-2 ans (50 contre 25 mg) et à 6-12 ans (100 contre 50 mg). Utiliser un seul schéma, pas un mélange ; le plan d'urgence propre à l'enfant passe en premier. Le désaccord n'est jamais une raison de retarder la première dose.]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | Consensus BSPED 2023 (Royaume-Uni) | glucose et solutés dans la crise surrénalienne | enfants | consensus, sans grade | p. imprimée 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** Glycémie inférieure à 3 mmol/L : glucose à 10 % 2 mL/kg IV ; recontrôler après 15 min et répéter si besoin. Choc ou déshydratation modérée à sévère : chlorure de sodium à 0,9 % 10 mL/kg, répété si besoin. Entretien : chlorure de sodium à 0,9 % avec glucose à 5 %, 100 mL/kg/jour pour les premiers 10 kg, 50 mL/kg/jour pour les 10 kg suivants et 20 mL/kg/jour au-delà de 20 kg. [Note de sécurité, non imprimée : ce volume d'entretien ne comprend pas le déficit ; la ligne RCH ci-dessus compense déficit et entretien en 24 h. Ne pas additionner les deux.]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | lacune d'âge dans les tranches de RCH | note de sécurité, pas un énoncé de la recommandation :** Les tranches de RCH ci-dessus sont écrites « 6 semaines--2 ans » et « 3--12 ans ». Lues en années révolues, un enfant de 2 ans entre dans la première tranche (25 mg) ; lues par anniversaires, l'année entre le deuxième et le troisième anniversaire n'est pas couverte. L'original de RCH n'a pas encore été vérifié : non exécutable pour cet âge tant qu'il ne l'est pas. Ne pas retarder l'hydrocortisone : suivre le plan d'urgence de l'enfant ou la décision du médecin senior ou de l'endocrinologue. La BSPED imprime 50 mg pour 1-5 ans (3Q-AD01)."
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | vérification du produit d'hydrocortisone | Espagne uniquement pour le chiffre du produit (CIMA, enregistrement 28824, tel que consigné dans le module surrénalien de l'adulte) ; ne pas extrapoler à d'autres pays :** Un flacon d'Actocortina 75 mg contient 74,53 mg d'hydrocortisone, et non 100 mg. [Notes de sécurité, calculées, non imprimées : administrer un flacon comme s'il s'agissait de 100 mg donne environ 25 % de moins que prévu. Les volumes en millilitres de la figure de la BSPED concernent un produit du Royaume-Uni de 100 mg dans 1 mL et ne sont pas repris ici. Vérifier la teneur en hydrocortisone sur l'étiquette locale.]"
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-25",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "An eine Nebennierenkrise denken bei einem Kind mit bekannter Nebenniereninsuffizienz/Steroidabhängigkeit oder mit anderweitig unerklärtem Schock, schwerer Dehydratation, Erbrechen, Hypoglykämie, Hyponatriämie und/oder Hyperkaliämie. Cortisol/ACTH und zugehörige endokrine Tests nur dann vor den Steroiden abnehmen, wenn dies **keine Verzögerung** verursacht."
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "Hydrocortison in Stressdosis sofort geben. Altersabhängige Initialdosis IV/IM Hydrocortison-Natriumsuccinat nach RCH: **Geburt--6 Wochen 25 mg; 6 Wochen--2 Jahre 25 mg; 3--12 Jahre 50 mg; >12 Jahre 100 mg**."
+    },
+    {
+     "source": "e6944a12",
+     "text": "Hydrocortison nach der Initialdosis alle 6 h fortsetzen: Geburt--6 Wochen **5--10 mg q6h**; 6 Wochen--2 Jahre **10 mg q6h**; 3--6 Jahre **12,5 mg q6h**; 7--12 Jahre **25 mg q6h**; >12 Jahre **25 mg q6h**. Die initiale Stressdosis in der ersten Stunde wiederholen, wenn das Ansprechen auf Steroid + Flüssigkeit schlecht ist und der leitende/endokrinologische Rat dies stützt."
+    },
+    {
+     "source": "5237fd3d",
+     "text": "Schock/mäßige bis schwere Dehydratation: **Natriumchlorid 0,9 % 10 mL/kg IV** geben, neu beurteilen und nur so oft wiederholen, wie zur Wiederherstellung des Kreislaufs nötig. Danach verbleibendes Defizit + Erhaltung gleichmäßig über **24 h** mit **Natriumchlorid 0,9 % + Glukose 5 %** ersetzen und an Elektrolyte, Glukose und klinischen Zustand anpassen."
+    },
+    {
+     "source": "c8164591",
+     "text": "Hypoglykämie sofort nach dem pädiatrischen Hypoglykämiepfad behandeln (die Dosierung von Glukose 10 % steht in pediatric-emergency-medications). Kalium/EKG überwachen; eine schwere Hyperkaliämie bessert sich meist mit Flüssigkeit und Hydrocortison, aber eine schwere Hyperkaliämie **oder hyperkaliämische EKG-Veränderungen** erfordern den pädiatrischen Hyperkaliämie-Notfallpfad. Ein normales EKG macht kritisch hohes Kalium nicht sicher; vor der Eskalation nicht auf beides, K >7 und EKG-Veränderungen, warten."
+    },
+    {
+     "source": "9878abd4",
+     "text": "Bei primärer Nebenniereninsuffizienz liefert Hydrocortison in Stressdosis zunächst mineralokortikoide Wirkung; Fludrocortison nach endokrinologischer Anleitung wieder aufnehmen/beginnen, sobald eine orale Therapie möglich ist."
+    },
+    {
+     "source": "9f4953f3",
+     "text": "Ist ein Kind mit bekannter Nebenniereninsuffizienz mäßig krank, verträgt aber die orale Therapie, verwendet RCH Hydrocortison mit etwa **30 mg/m2/Tag**; bei leichter Erkrankung kommen **20 mg/m2/Tag** in Betracht. Anhaltendes Erbrechen bedeutet, dass die orale Steroidaufnahme unzuverlässig ist, und soll als drohende Krise mit parenteralem Hydrocortison behandelt werden."
+    },
+    {
+     "source": "0fdedf88",
+     "text": "Die auslösende Erkrankung/Verletzung erkennen und behandeln. Erst dann auf orale Stressdosen umstellen, wenn der Kreislauf stabil ist, Glukose/Elektrolyte kontrolliert sind und die orale Aufnahme zuverlässig ist."
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**Schemazuordnung / Überwachung:** dem individuellen Steroid-Notfallplan des Kindes folgen, wenn vorhanden; die Tabelle oben ist das ausgewählte RCH-Krisenschema, keine Mischung mit abweichenden BSPED-Altersgruppen oder perioperativen RCH-Tabellen. Glukose nach der Notfallbehandlung zeitnah erneut messen und Elektrolyte während Flüssigkeits-/Steroidersatz engmaschig verfolgen. Eine Natriumkorrektur >8 mmol/L in 24 h vermeiden; bei drohender Überkorrektur zum pädiatrischen Natriumpfad eskalieren."
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | BSPED-Konsens 2023 (Vereinigtes Königreich) | Position einer anderen Leitlinie, neben RCH gezeigt und ihr nicht vorgezogen | Kinder mit Nebennierenkrise | Konsens, ohne Grad | gedruckte S. 873, 876 / PDF S. 3, 6; 3Q_A01_BSPED_2023.pdf:** Hydrocortison initial nach Alter, IM oder IV: unter 1 Jahr 25 mg; 1-5 Jahre 50 mg; ab 6 Jahren 100 mg. Alternative nach Gewicht, IV: über 28 Tage korrigiertes Gestationsalter 2 mg/kg (Maximum 100 mg), danach derselbe Bolus alle 6 h; unter 28 Tagen 4 mg/kg, danach alle 6 h. Die neonatale Dosierung wird auch für Säuglinge vorgeschlagen, die für das Gestationsalter sehr klein sind oder nicht gedeihen. Stabil und in Besserung: 1 mg/kg (Maximum 50 mg) IV alle 6 h; Neugeborene 2 mg/kg alle 6 h. Bei verträglicher oraler Aufnahme: 30 mg/m²/Tag in vier Dosen. Bei Erstmanifestation zuerst Blut abnehmen (Nierenwerte, Cortisol, Renin, Aldosteron, ACTH, Glukose), ohne die Behandlung unangemessen zu verzögern. Alter 16-18 Jahre in Erwachsenenabteilungen: Leitlinie für Erwachsene. [Sicherheitshinweise, nicht gedruckt: die Altersdosis der BSPED ist mit 1-2 Jahren (50 gegenüber 25 mg) und mit 6-12 Jahren (100 gegenüber 50 mg) doppelt so hoch wie die RCH-Dosis oben. Nur ein Schema verwenden, keine Mischung; der eigene Notfallplan des Kindes hat Vorrang. Die Abweichung ist nie ein Grund, die erste Dosis zu verzögern.]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | BSPED-Konsens 2023 (Vereinigtes Königreich) | Glukose und Flüssigkeit bei Nebennierenkrise | Kinder | Konsens, ohne Grad | gedruckte S. 873 / PDF S. 3; 3Q_A01_BSPED_2023.pdf:** Glukose unter 3 mmol/L: Glukose 10 % 2 mL/kg IV; nach 15 min erneut messen und bei Bedarf wiederholen. Schock oder mäßige bis schwere Dehydratation: Natriumchlorid 0,9 % 10 mL/kg, bei Bedarf wiederholt. Erhaltung: Natriumchlorid 0,9 % mit Glukose 5 %, 100 mL/kg/Tag für die ersten 10 kg, 50 mL/kg/Tag für die zweiten 10 kg und 20 mL/kg/Tag über 20 kg. [Sicherheitshinweis, nicht gedruckt: diese Erhaltungsmenge enthält das Defizit nicht; die RCH-Zeile oben ersetzt Defizit plus Erhaltung über 24 h. Nicht beides addieren.]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | Alterslücke in den RCH-Gruppen | Sicherheitshinweis, keine Leitlinienaussage:** Die RCH-Gruppen oben lauten „6 Wochen--2 Jahre“ und „3--12 Jahre“. In vollendeten Jahren gelesen, gehört ein Kind von 2 Jahren in die erste Gruppe (25 mg); nach Geburtstagen gelesen, ist das Jahr zwischen dem zweiten und dritten Geburtstag nicht abgedeckt. Das RCH-Original wurde noch nicht geprüft: bis dahin für dieses Alter nicht ausführbar. Hydrocortison nicht verzögern: dem Notfallplan des Kindes oder der Entscheidung des leitenden Arztes bzw. der Endokrinologie folgen. BSPED druckt 50 mg für 1-5 Jahre (3Q-AD01)."
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | Prüfung des Hydrocortison-Präparats | Produktangabe nur für Spanien (CIMA, Reg. 28824, wie im Nebennierenmodul für Erwachsene vermerkt); nicht auf andere Länder übertragen:** Eine Durchstechflasche Actocortina 75 mg enthält 74,53 mg Hydrocortison, nicht 100 mg. [Sicherheitshinweise, berechnet, nicht gedruckt: eine Durchstechflasche zu geben, als wären es 100 mg, ergibt etwa 25 % weniger als beabsichtigt. Die Volumina in Millilitern aus der BSPED-Abbildung gehören zu einem Präparat des Vereinigten Königreichs mit 100 mg in 1 mL und werden hier nicht übernommen. Den Hydrocortisongehalt auf dem lokalen Etikett prüfen.]"
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-25",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "Sospettare una crisi surrenalica in un bambino con insufficienza surrenalica/dipendenza da steroidi nota o con shock, grave disidratazione, vomito, ipoglicemia, iponatriemia e/o iperkaliemia altrimenti inspiegati. Prelevare cortisolo/ACTH e gli esami endocrini correlati prima degli steroidi solo se ciò non causa **alcun ritardo**."
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "Somministrare subito idrocortisone a dose da stress. Idrocortisone sodio succinato IV/IM iniziale per età secondo RCH: **nascita--6 settimane 25 mg; 6 settimane--2 anni 25 mg; 3--12 anni 50 mg; >12 anni 100 mg**."
+    },
+    {
+     "source": "e6944a12",
+     "text": "Continuare idrocortisone ogni 6 h dopo la dose iniziale: nascita--6 settimane **5--10 mg q6h**; 6 settimane--2 anni **10 mg q6h**; 3--6 anni **12,5 mg q6h**; 7--12 anni **25 mg q6h**; >12 anni **25 mg q6h**. Ripetere la dose da stress iniziale nella prima ora se la risposta a steroide + liquidi è scarsa e il parere del senior/endocrinologo lo sostiene."
+    },
+    {
+     "source": "5237fd3d",
+     "text": "Shock/disidratazione moderata-grave: somministrare **cloruro di sodio 0,9 % 10 mL/kg IV**, rivalutare e ripetere solo quanto serve a ripristinare la circolazione. Poi reintegrare il deficit restante + il mantenimento in modo uniforme in **24 h** con **cloruro di sodio 0,9 % + glucosio 5 %**, adattando a elettroliti, glicemia e stato clinico."
+    },
+    {
+     "source": "c8164591",
+     "text": "Trattare subito l'ipoglicemia con il percorso pediatrico dell'ipoglicemia (il dosaggio del glucosio 10 % è in pediatric-emergency-medications). Monitorare potassio/ECG; l'iperkaliemia grave di solito migliora con liquidi e idrocortisone, ma l'iperkaliemia grave **o le alterazioni ECG da iperkaliemia** richiedono il percorso pediatrico di emergenza dell'iperkaliemia. Un ECG normale non rende sicuro un potassio criticamente alto; non attendere sia K >7 sia le alterazioni ECG prima di intensificare le cure."
+    },
+    {
+     "source": "9878abd4",
+     "text": "Nell'insufficienza surrenalica primaria, l'idrocortisone a dose da stress fornisce inizialmente attività mineralcorticoide; riprendere/iniziare il fludrocortisone quando la terapia orale è possibile, con la guida dell'endocrinologo."
+    },
+    {
+     "source": "9f4953f3",
+     "text": "Se un bambino con insufficienza surrenalica nota sta moderatamente male ma tollera la terapia orale, RCH usa idrocortisone a circa **30 mg/m2/giorno**; nella malattia lieve si può usare **20 mg/m2/giorno**. Il vomito persistente rende inaffidabile l'assorbimento orale dello steroide e va trattato come crisi imminente con idrocortisone parenterale."
+    },
+    {
+     "source": "0fdedf88",
+     "text": "Identificare e trattare la malattia/lesione scatenante. Passare alla dose da stress orale solo quando il bambino è emodinamicamente stabile, glicemia/elettroliti sono controllati e l'assunzione orale è affidabile."
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**Identità dello schema / monitoraggio:** seguire il piano steroideo di emergenza individualizzato del bambino quando disponibile; la tabella qui sopra è lo schema di crisi RCH scelto, non una miscela con le diverse fasce di età di BSPED o con le tabelle perioperatorie di RCH. Ricontrollare presto la glicemia dopo il trattamento di soccorso e seguire da vicino gli elettroliti durante il reintegro di liquidi/steroidi. Evitare una correzione del sodio >8 mmol/L in 24 h; se una sovracorrezione è imminente, passare al percorso pediatrico del sodio."
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | Consenso BSPED 2023 (Regno Unito) | posizione di un'altra linea guida, mostrata accanto a RCH e non preferita a essa | bambini con crisi surrenalica | consenso, senza grado | p. stampate 873, 876 / PDF p. 3, 6; 3Q_A01_BSPED_2023.pdf:** Idrocortisone iniziale per età, IM o IV: sotto 1 anno 25 mg; 1-5 anni 50 mg; da 6 anni in su 100 mg. Alternativa per peso, IV: oltre 28 giorni di età gestazionale corretta 2 mg/kg (massimo 100 mg), poi lo stesso bolo ogni 6 h; sotto 28 giorni 4 mg/kg, poi ogni 6 h. Il dosaggio neonatale è suggerito anche per i lattanti molto piccoli per l'età gestazionale o con scarso accrescimento. Stabile e in miglioramento: 1 mg/kg (massimo 50 mg) IV ogni 6 h; neonati 2 mg/kg ogni 6 h. Se tollera la via orale: 30 mg/m²/giorno in quattro dosi. In una prima presentazione prelevare prima il sangue (profilo renale, cortisolo, renina, aldosterone, ACTH, glucosio) senza ritardare indebitamente il trattamento. Età 16-18 anni seguite da servizi per adulti: linea guida per adulti. [Note di sicurezza, non stampate: la dose per età di BSPED è il doppio di quella di RCH qui sopra a 1-2 anni (50 contro 25 mg) e a 6-12 anni (100 contro 50 mg). Usare un solo schema, non una miscela; il piano di emergenza proprio del bambino viene prima. Il disaccordo non è mai un motivo per ritardare la prima dose.]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | Consenso BSPED 2023 (Regno Unito) | glucosio e liquidi nella crisi surrenalica | bambini | consenso, senza grado | p. stampata 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** Glicemia sotto 3 mmol/L: glucosio al 10 % 2 mL/kg IV; ricontrollare dopo 15 min e ripetere se necessario. Shock o disidratazione da moderata a grave: cloruro di sodio allo 0,9 % 10 mL/kg, ripetuto se necessario. Mantenimento: cloruro di sodio allo 0,9 % con glucosio al 5 %, 100 mL/kg/giorno per i primi 10 kg, 50 mL/kg/giorno per i secondi 10 kg e 20 mL/kg/giorno oltre 20 kg. [Nota di sicurezza, non stampata: questo volume di mantenimento non comprende il deficit; la riga di RCH qui sopra reintegra deficit più mantenimento in 24 h. Non sommare l'uno all'altro.]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | lacuna di età nelle fasce di RCH | nota di sicurezza, non un'affermazione della linea guida:** Le fasce di RCH qui sopra sono scritte «6 settimane--2 anni» e «3--12 anni». Lette in anni compiuti, un bambino di 2 anni rientra nella prima fascia (25 mg); lette per compleanni, l'anno tra il secondo e il terzo compleanno non è coperto. L'originale di RCH non è ancora stato verificato: non eseguibile per quell'età finché non lo sarà. Non ritardare l'idrocortisone: seguire il piano di emergenza del bambino o la decisione del medico senior o dell'endocrinologo. BSPED stampa 50 mg per 1-5 anni (3Q-AD01)."
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | verifica del prodotto di idrocortisone | solo Spagna per il dato del prodotto (CIMA, registrazione 28824, come riportato nel modulo surrenalico dell'adulto); non estrapolare ad altri Paesi:** Un flaconcino di Actocortina 75 mg contiene 74,53 mg di idrocortisone, non 100 mg. [Note di sicurezza, calcolate, non stampate: somministrare un flaconcino come se fossero 100 mg dà circa il 25 % in meno del previsto. I volumi in millilitri della figura di BSPED riguardano un prodotto del Regno Unito da 100 mg in 1 mL e non sono riportati qui. Verificare il contenuto di idrocortisone sull'etichetta locale.]"
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-25",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "Подозревать надпочечниковый криз у ребёнка с известной надпочечниковой недостаточностью/стероидной зависимостью либо с не объяснимыми иначе шоком, тяжёлой дегидратацией, рвотой, гипогликемией, гипонатриемией и/или гиперкалиемией. Брать кортизол/АКТГ и связанные эндокринные анализы до стероидов только если это **не вызывает задержки**."
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "Немедленно ввести гидрокортизон в стрессовой дозе. Начальная доза гидрокортизона натрия сукцината IV/IM по возрасту, RCH: **рождение--6 недель 25 mg; 6 недель--2 года 25 mg; 3--12 лет 50 mg; >12 лет 100 mg**."
+    },
+    {
+     "source": "e6944a12",
+     "text": "После начальной дозы продолжать гидрокортизон каждые 6 h: рождение--6 недель **5--10 mg q6h**; 6 недель--2 года **10 mg q6h**; 3--6 лет **12,5 mg q6h**; 7--12 лет **25 mg q6h**; >12 лет **25 mg q6h**. Повторить начальную стрессовую дозу в первый час, если ответ на стероид + жидкости слабый и это поддерживает старший врач/эндокринолог."
+    },
+    {
+     "source": "5237fd3d",
+     "text": "Шок/умеренная или тяжёлая дегидратация: ввести **натрия хлорид 0,9% 10 mL/kg IV**, повторно оценить и повторять только по необходимости для восстановления кровообращения. Затем равномерно за **24 h** возместить оставшийся дефицит + поддержание раствором **натрия хлорид 0,9% + глюкоза 5%**, корректируя по электролитам, глюкозе и клиническому состоянию."
+    },
+    {
+     "source": "c8164591",
+     "text": "Немедленно лечить гипогликемию по педиатрическому протоколу гипогликемии (дозирование глюкозы 10% находится в pediatric-emergency-medications). Контролировать калий/ЭКГ; тяжёлая гиперкалиемия обычно уменьшается на фоне жидкостей и гидрокортизона, но тяжёлая гиперкалиемия **или гиперкалиемические изменения ЭКГ** требуют педиатрического экстренного протокола гиперкалиемии. Нормальная ЭКГ не делает критически высокий калий безопасным; не ждать одновременно K >7 и изменений ЭКГ, прежде чем усиливать помощь."
+    },
+    {
+     "source": "9878abd4",
+     "text": "При первичной надпочечниковой недостаточности гидрокортизон в стрессовой дозе вначале даёт минералокортикоидную активность; возобновить/начать флудрокортизон, когда возможен приём внутрь, под руководством эндокринолога."
+    },
+    {
+     "source": "9f4953f3",
+     "text": "Если ребёнок с известной надпочечниковой недостаточностью болен умеренно, но переносит приём внутрь, RCH применяет гидрокортизон около **30 mg/m2/сутки**; при лёгком заболевании может применяться **20 mg/m2/сутки**. Продолжающаяся рвота означает, что всасывание стероида ненадёжно; её следует расценивать как надвигающийся криз и вводить гидрокортизон парентерально."
+    },
+    {
+     "source": "0fdedf88",
+     "text": "Выявить и лечить провоцирующее заболевание/травму. Переходить на стрессовые дозы внутрь только когда гемодинамика стабильна, глюкоза/электролиты под контролем и приём внутрь надёжен."
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**Идентичность схемы / мониторинг:** следовать индивидуальному экстренному стероидному плану ребёнка, если он есть; таблица выше — выбранная кризовая схема RCH, а не смесь с иными возрастными группами BSPED или периоперационными таблицами RCH. После неотложной помощи быстро перепроверить глюкозу и внимательно следить за электролитами во время введения жидкостей/стероидов. Избегать коррекции натрия >8 mmol/L за 24 h; при угрозе чрезмерной коррекции перейти к педиатрическому протоколу натрия."
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | Консенсус BSPED 2023 (Великобритания) | позиция другого руководства, показана рядом с RCH и не предпочтена ему | дети с надпочечниковым кризом | консенсус, без градации | печатные с. 873, 876 / PDF с. 3, 6; 3Q_A01_BSPED_2023.pdf:** Начальная доза гидрокортизона по возрасту, IM или IV: младше 1 года 25 mg; 1-5 лет 50 mg; 6 лет и старше 100 mg. Альтернатива по массе тела, IV: старше 28 дней скорригированного гестационного возраста 2 mg/kg (максимум 100 mg), затем тот же болюс каждые 6 h; младше 28 дней 4 mg/kg, затем каждые 6 h. Неонатальное дозирование предлагается также для младенцев, очень маленьких для гестационного возраста или плохо прибавляющих в весе. Стабилен и улучшается: 1 mg/kg (максимум 50 mg) IV каждые 6 h; новорождённые 2 mg/kg каждые 6 h. При переносимости приёма внутрь: 30 mg/m²/сутки в четыре приёма. При первом проявлении сначала взять кровь (почечный профиль, кортизол, ренин, альдостерон, АКТГ, глюкоза), не задерживая лечение неоправданно. Возраст 16-18 лет во взрослых отделениях: руководство для взрослых. [Примечания по безопасности, не напечатаны: возрастная доза BSPED вдвое выше дозы RCH, указанной выше, в 1-2 года (50 против 25 mg) и в 6-12 лет (100 против 50 mg). Использовать одну схему, не смешивать; собственный экстренный план ребёнка имеет приоритет. Расхождение никогда не является причиной откладывать первую дозу.]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | Консенсус BSPED 2023 (Великобритания) | глюкоза и жидкости при надпочечниковом кризе | дети | консенсус, без градации | печатная с. 873 / PDF с. 3; 3Q_A01_BSPED_2023.pdf:** Глюкоза ниже 3 mmol/L: глюкоза 10% 2 mL/kg IV; повторно измерить через 15 min и при необходимости повторить. Шок или умеренная либо тяжёлая дегидратация: натрия хлорид 0,9% 10 mL/kg, при необходимости повторно. Поддержание: натрия хлорид 0,9% с глюкозой 5%, 100 mL/kg/сутки на первые 10 kg, 50 mL/kg/сутки на вторые 10 kg и 20 mL/kg/сутки свыше 20 kg. [Примечание по безопасности, не напечатано: этот поддерживающий объём не включает дефицит; строка RCH выше возмещает дефицит плюс поддержание за 24 h. Не складывать одно с другим.]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | возрастной пробел в группах RCH | примечание по безопасности, не положение руководства:** Группы RCH выше записаны как «6 недель--2 года» и «3--12 лет». Если считать по полным годам, ребёнок 2 лет относится к первой группе (25 mg); если считать по дням рождения, год между вторым и третьим днём рождения не охвачен. Оригинал RCH ещё не проверен: до проверки для этого возраста неисполнимо. Не задерживать гидрокортизон: следовать экстренному плану ребёнка или решению старшего врача либо эндокринолога. BSPED печатает 50 mg для 1-5 лет (3Q-AD01)."
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | проверка препарата гидрокортизона | данные о препарате только для Испании (CIMA, рег. 28824, как записано во взрослом надпочечниковом модуле); не переносить на другие страны:** Один флакон Actocortina 75 mg содержит 74,53 mg гидрокортизона, а не 100 mg. [Примечания по безопасности, рассчитаны, не напечатаны: введение одного флакона, как если бы он содержал 100 mg, даёт примерно на 25% меньше намеченного. Объёмы в миллилитрах с рисунка BSPED относятся к британскому препарату 100 mg в 1 mL и здесь не приводятся. Проверить содержание гидрокортизона на местной этикетке.]"
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-25",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "Bilinen adrenal yetmezliği/steroid bağımlılığı olan ya da başka türlü açıklanamayan şok, ağır dehidratasyon, kusma, hipoglisemi, hiponatremi ve/veya hiperkalemisi olan çocukta adrenal krizden kuşkulanın. Kortizol/ACTH ve ilgili endokrin testleri steroidlerden önce yalnızca **hiçbir gecikmeye** yol açmıyorsa alın."
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "Stres dozunda hidrokortizonu hemen verin. RCH'nin yaşa göre başlangıç IV/IM hidrokortizon sodyum süksinat dozu: **doğum--6 hafta 25 mg; 6 hafta--2 yaş 25 mg; 3--12 yaş 50 mg; >12 yaş 100 mg**."
+    },
+    {
+     "source": "e6944a12",
+     "text": "Başlangıç dozundan sonra hidrokortizonu her 6 h sürdürün: doğum--6 hafta **5--10 mg q6h**; 6 hafta--2 yaş **10 mg q6h**; 3--6 yaş **12,5 mg q6h**; 7--12 yaş **25 mg q6h**; >12 yaş **25 mg q6h**. Steroid + sıvıya yanıt kötüyse ve kıdemli hekim/endokrinoloji görüşü destekliyorsa başlangıç stres dozunu ilk saat içinde tekrarlayın."
+    },
+    {
+     "source": "5237fd3d",
+     "text": "Şok/orta-ağır dehidratasyon: **0,9% sodyum klorür 10 mL/kg IV** verin, yeniden değerlendirin ve yalnızca dolaşımı düzeltmek için gerektiği kadar tekrarlayın. Ardından kalan açığı + idameyi **24 h** boyunca eşit biçimde **0,9% sodyum klorür + 5% glukoz** ile yerine koyun; elektrolitlere, glukoza ve klinik duruma göre ayarlayın."
+    },
+    {
+     "source": "c8164591",
+     "text": "Hipoglisemiyi pediatrik hipoglisemi yoluyla hemen tedavi edin (10% glukoz dozu pediatric-emergency-medications içindedir). Potasyum/EKG'yi izleyin; ağır hiperkalemi genellikle sıvı ve hidrokortizonla düzelir, ancak ağır hiperkalemi **veya hiperkalemik EKG değişiklikleri** pediatrik hiperkalemi acil yolunu gerektirir. Normal bir EKG, kritik yükseklikteki potasyumu güvenli kılmaz; tedaviyi yükseltmek için hem K >7 hem de EKG değişikliklerini beklemeyin."
+    },
+    {
+     "source": "9878abd4",
+     "text": "Birincil adrenal yetmezlikte stres dozundaki hidrokortizon başlangıçta mineralokortikoid etki sağlar; ağızdan tedavi mümkün olunca endokrinoloji yönlendirmesiyle fludrokortizonu yeniden başlatın/başlatın."
+    },
+    {
+     "source": "9f4953f3",
+     "text": "Adrenal yetmezliği bilinen bir çocuk orta derecede hasta ama ağızdan tedaviyi tolere ediyorsa RCH hidrokortizonu yaklaşık **30 mg/m2/gün** kullanır; hafif hastalıkta **20 mg/m2/gün** kullanılabilir. Süren kusma, ağızdan steroid emiliminin güvenilmez olduğu anlamına gelir ve yaklaşan kriz olarak parenteral hidrokortizonla tedavi edilmelidir."
+    },
+    {
+     "source": "0fdedf88",
+     "text": "Tetikleyen hastalığı/yaralanmayı bulun ve tedavi edin. Ağızdan stres dozuna yalnızca hemodinami stabil, glukoz/elektrolitler kontrol altında ve ağızdan alım güvenilir olduğunda geçin."
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**Şemanın kimliği / izlem:** varsa çocuğun bireysel acil steroid planını izleyin; yukarıdaki tablo seçilen RCH kriz şemasıdır, farklı BSPED yaş grupları veya RCH perioperatif tablolarıyla bir karışım değildir. Kurtarma tedavisinden sonra glukozu kısa sürede yeniden ölçün ve sıvı/steroid yerine koyma sırasında elektrolitleri yakından izleyin. 24 h içinde >8 mmol/L sodyum düzeltmesinden kaçının; aşırı düzeltme yaklaşıyorsa pediatrik sodyum yoluna yükseltin."
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | BSPED uzlaşısı 2023 (Birleşik Krallık) | başka bir kılavuzun görüşü, RCH'nin yanında gösterilir ve ona tercih edilmez | adrenal krizli çocuklar | uzlaşı, derecesiz | basılı s. 873, 876 / PDF s. 3, 6; 3Q_A01_BSPED_2023.pdf:** Yaşa göre başlangıç hidrokortizonu, IM veya IV: 1 yaş altı 25 mg; 1-5 yaş 50 mg; 6 yaş ve üzeri 100 mg. Kiloya göre alternatif, IV: düzeltilmiş gebelik yaşı 28 günün üzerinde 2 mg/kg (en fazla 100 mg), ardından aynı bolus her 6 h; 28 günün altında 4 mg/kg, ardından her 6 h. Yenidoğan dozu, gebelik yaşına göre çok küçük olan veya büyümesi geri kalan bebekler için de önerilir. Stabil ve düzeliyor: 1 mg/kg (en fazla 50 mg) IV her 6 h; yenidoğanlar 2 mg/kg her 6 h. Ağızdan alımı tolere ediyorsa: 30 mg/m²/gün dört dozda. İlk başvuruda önce kan alın (böbrek profili, kortizol, renin, aldosteron, ACTH, glukoz), tedaviyi gereksiz yere geciktirmeden. Erişkin servislerinde izlenen 16-18 yaş: erişkin kılavuzu. [Güvenlik notları, basılı değil: BSPED yaş dozu, yukarıdaki RCH dozunun 1-2 yaşta (50'ye karşı 25 mg) ve 6-12 yaşta (100'e karşı 50 mg) iki katıdır. Tek bir şema kullanın, karıştırmayın; çocuğun kendi acil planı önce gelir. Uyuşmazlık hiçbir zaman ilk dozu geciktirme nedeni değildir.]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | BSPED uzlaşısı 2023 (Birleşik Krallık) | adrenal krizde glukoz ve sıvılar | çocuklar | uzlaşı, derecesiz | basılı s. 873 / PDF s. 3; 3Q_A01_BSPED_2023.pdf:** Glukoz 3 mmol/L altında: 10% glukoz 2 mL/kg IV; 15 min sonra yeniden ölçün ve gerekirse tekrarlayın. Şok veya orta ile ağır dehidratasyon: 0,9% sodyum klorür 10 mL/kg, gerekirse tekrarlanır. İdame: 5% glukozlu 0,9% sodyum klorür, ilk 10 kg için 100 mL/kg/gün, ikinci 10 kg için 50 mL/kg/gün ve 20 kg üzerinde 20 mL/kg/gün. [Güvenlik notu, basılı değil: bu idame miktarı açığı içermez; yukarıdaki RCH satırı açık artı idameyi 24 h içinde yerine koyar. İkisini toplamayın.]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | RCH yaş gruplarındaki boşluk | güvenlik notu, kılavuz ifadesi değildir:** Yukarıdaki RCH grupları \"6 hafta--2 yaş\" ve \"3--12 yaş\" olarak yazılmıştır. Tamamlanmış yıl olarak okunursa 2 yaşındaki çocuk ilk gruba girer (25 mg); doğum gününe göre okunursa ikinci ile üçüncü doğum günü arasındaki yıl kapsanmaz. RCH özgün metni henüz kontrol edilmedi: kontrol edilene kadar bu yaş için uygulanamaz. Hidrokortizonu geciktirmeyin: çocuğun acil planını veya kıdemli hekimin ya da endokrinolojinin kararını izleyin. BSPED 1-5 yaş için 50 mg basar (3Q-AD01)."
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | hidrokortizon ürün kontrolü | ürün değeri yalnızca İspanya için (CIMA, kayıt 28824, erişkin adrenal modülünde kayıtlı olduğu gibi); başka ülkelere genellemeyin:** Bir flakon Actocortina 75 mg, 100 mg değil 74,53 mg hidrokortizon içerir. [Güvenlik notları, hesaplanmış, basılı değil: bir flakonu 100 mg imiş gibi vermek, hedeflenenden yaklaşık 25% daha az verir. BSPED şeklindeki mililitre cinsinden hacimler, 1 mL içinde 100 mg olan bir Birleşik Krallık ürününe aittir ve buraya alınmamıştır. Yerel etikette hidrokortizon içeriğini kontrol edin.]"
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-25",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "Curigai krisis adrenal pada anak dengan insufisiensi adrenal/ketergantungan steroid yang diketahui atau dengan syok, dehidrasi berat, muntah, hipoglikemia, hiponatremia dan/atau hiperkalemia yang tidak dapat dijelaskan. Ambil kortisol/ACTH dan pemeriksaan endokrin terkait sebelum steroid hanya bila **tidak menyebabkan penundaan**."
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "Segera berikan hidrokortison dosis stres. Hidrokortison natrium suksinat IV/IM awal menurut usia dari RCH: **lahir--6 minggu 25 mg; 6 minggu--2 tahun 25 mg; 3--12 tahun 50 mg; >12 tahun 100 mg**."
+    },
+    {
+     "source": "e6944a12",
+     "text": "Lanjutkan hidrokortison setiap 6 h setelah dosis awal: lahir--6 minggu **5--10 mg q6h**; 6 minggu--2 tahun **10 mg q6h**; usia 3--6 tahun **12,5 mg q6h**; usia 7--12 tahun **25 mg q6h**; >12 tahun **25 mg q6h**. Ulangi dosis stres awal dalam jam pertama bila respons terhadap steroid + cairan buruk dan saran dokter senior/endokrin mendukungnya."
+    },
+    {
+     "source": "5237fd3d",
+     "text": "Syok/dehidrasi sedang-berat: berikan **natrium klorida 0,9% 10 mL/kg IV**, nilai ulang dan ulangi hanya sesuai kebutuhan untuk memulihkan sirkulasi. Lalu ganti sisa defisit + rumatan secara merata selama **24 h** dengan **natrium klorida 0,9% + glukosa 5%**, disesuaikan dengan elektrolit, glukosa dan keadaan klinis."
+    },
+    {
+     "source": "c8164591",
+     "text": "Segera obati hipoglikemia dengan jalur hipoglikemia pediatrik (dosis glukosa 10% ada di pediatric-emergency-medications). Pantau kalium/EKG; hiperkalemia berat biasanya membaik dengan cairan dan hidrokortison, tetapi hiperkalemia berat **atau perubahan EKG hiperkalemik** memerlukan jalur darurat hiperkalemia pediatrik. EKG normal tidak membuat kalium yang sangat tinggi menjadi aman; jangan menunggu K >7 dan perubahan EKG sekaligus sebelum meningkatkan penanganan."
+    },
+    {
+     "source": "9878abd4",
+     "text": "Pada insufisiensi adrenal primer, hidrokortison dosis stres pada awalnya memberi aktivitas mineralokortikoid; lanjutkan kembali/mulai fludrokortison begitu terapi oral memungkinkan dengan panduan endokrin."
+    },
+    {
+     "source": "9f4953f3",
+     "text": "Bila anak dengan insufisiensi adrenal yang diketahui sakit sedang tetapi dapat menerima terapi oral, RCH memakai hidrokortison sekitar **30 mg/m2/hari**; sakit ringan dapat memakai **20 mg/m2/hari**. Muntah yang berlanjut berarti penyerapan steroid oral tidak dapat diandalkan dan harus ditangani sebagai krisis yang mengancam dengan hidrokortison parenteral."
+    },
+    {
+     "source": "0fdedf88",
+     "text": "Kenali dan obati penyakit/cedera pencetus. Beralih ke dosis stres oral hanya bila hemodinamik stabil, glukosa/elektrolit terkendali dan asupan oral dapat diandalkan."
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**Identitas regimen / pemantauan:** ikuti rencana darurat steroid individual anak bila ada; tabel di atas adalah jadwal krisis RCH yang dipilih, bukan campuran dengan kelompok usia BSPED yang berbeda atau tabel perioperatif RCH. Periksa ulang glukosa segera setelah tindakan penyelamatan dan pantau elektrolit dengan ketat selama penggantian cairan/steroid. Hindari koreksi natrium >8 mmol/L dalam 24 h; bila koreksi berlebih mengancam, tingkatkan ke jalur natrium pediatrik."
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | Konsensus BSPED 2023 (Britania Raya) | posisi pedoman lain, ditampilkan di samping RCH dan tidak dipilih di atasnya | anak dengan krisis adrenal | konsensus, tanpa derajat | hlm. tercetak 873, 876 / PDF hlm. 3, 6; 3Q_A01_BSPED_2023.pdf:** Hidrokortison awal menurut usia, IM atau IV: di bawah 1 tahun 25 mg; 1-5 tahun 50 mg; 6 tahun ke atas 100 mg. Alternatif menurut berat badan, IV: usia gestasi terkoreksi di atas 28 hari 2 mg/kg (maksimum 100 mg), lalu bolus yang sama setiap 6 h; di bawah 28 hari 4 mg/kg, lalu setiap 6 h. Dosis neonatus juga disarankan untuk bayi yang sangat kecil untuk usia gestasinya atau gagal tumbuh. Stabil dan membaik: 1 mg/kg (maksimum 50 mg) IV setiap 6 h; neonatus 2 mg/kg setiap 6 h. Bila dapat minum/makan: 30 mg/m²/hari dalam empat dosis. Pada presentasi pertama ambil darah dahulu (profil ginjal, kortisol, renin, aldosteron, ACTH, glukosa) tanpa menunda pengobatan secara tidak semestinya. Usia 16-18 tahun di layanan dewasa: pedoman dewasa. [Catatan keselamatan, tidak tercetak: dosis BSPED menurut usia adalah dua kali dosis RCH di atas pada usia 1-2 tahun (50 dibanding 25 mg) dan 6-12 tahun (100 dibanding 50 mg). Gunakan satu jadwal, bukan campuran; rencana darurat milik anak didahulukan. Perbedaan ini tidak pernah menjadi alasan menunda dosis pertama.]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | Konsensus BSPED 2023 (Britania Raya) | glukosa dan cairan pada krisis adrenal | anak | konsensus, tanpa derajat | hlm. tercetak 873 / PDF hlm. 3; 3Q_A01_BSPED_2023.pdf:** Glukosa di bawah 3 mmol/L: glukosa 10% 2 mL/kg IV; periksa ulang setelah 15 min dan ulangi bila perlu. Syok atau dehidrasi sedang sampai berat: natrium klorida 0,9% 10 mL/kg, diulang bila perlu. Rumatan: natrium klorida 0,9% dengan glukosa 5%, 100 mL/kg/hari untuk 10 kg pertama, 50 mL/kg/hari untuk 10 kg kedua dan 20 mL/kg/hari di atas 20 kg. [Catatan keselamatan, tidak tercetak: angka rumatan ini tidak mencakup defisit; baris RCH di atas mengganti defisit ditambah rumatan selama 24 h. Jangan menjumlahkan keduanya.]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | celah usia pada kelompok RCH | catatan keselamatan, bukan pernyataan pedoman:** Kelompok RCH di atas ditulis \"6 minggu--2 tahun\" dan \"3--12 tahun\". Bila dibaca menurut tahun yang telah genap, anak berusia 2 tahun masuk kelompok pertama (25 mg); bila dibaca menurut ulang tahun, tahun di antara ulang tahun kedua dan ketiga tidak tercakup. Dokumen asli RCH belum diperiksa: tidak dapat dijalankan untuk usia itu sampai diperiksa. Jangan menunda hidrokortison: ikuti rencana darurat anak atau keputusan dokter senior atau endokrinologi. BSPED mencetak 50 mg untuk 1-5 tahun (3Q-AD01)."
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | pemeriksaan produk hidrokortison | angka produk hanya untuk Spanyol (CIMA, reg. 28824, sebagaimana dicatat di modul adrenal dewasa); jangan diekstrapolasi ke negara lain:** Satu vial Actocortina 75 mg mengandung 74,53 mg hidrokortison, bukan 100 mg. [Catatan keselamatan, dihitung, tidak tercetak: memberikan satu vial seolah-olah 100 mg memberi sekitar 25% lebih sedikit dari yang dimaksud. Volume dalam mililiter dari gambar BSPED adalah milik produk Britania Raya 100 mg dalam 1 mL dan tidak disalin di sini. Periksa kandungan hidrokortison pada label setempat.]"
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-25",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "副腎不全/ステロイド依存が既知の小児、または他に説明のつかないショック、重度の脱水、嘔吐、低血糖、低ナトリウム血症、高カリウム血症のある小児では副腎クリーゼを疑う。コルチゾール/ACTH と関連する内分泌検査をステロイド前に採るのは、**まったく遅れを生じない**場合だけとする。"
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "ストレス量のヒドロコルチゾンを直ちに投与する。RCH の年齢別 IV/IM ヒドロコルチゾンコハク酸ナトリウム初回量：**出生--6 週 25 mg；6 週--2 歳 25 mg；3--12 歳 50 mg；>12 歳 100 mg**。"
+    },
+    {
+     "source": "e6944a12",
+     "text": "初回投与後は 6 h ごとにヒドロコルチゾンを続ける：出生--6 週 **5--10 mg q6h**；6 週--2 歳 **10 mg q6h**；3--6 歳 **12.5 mg q6h**；7--12 歳 **25 mg q6h**；>12 歳 **25 mg q6h**。ステロイド + 輸液への反応が悪く、上級医/内分泌科の助言が支持する場合は、最初の一時間以内に初回ストレス量を繰り返す。"
+    },
+    {
+     "source": "5237fd3d",
+     "text": "ショック/中等度から重度の脱水：**0.9% 塩化ナトリウム 10 mL/kg IV** を投与し、再評価し、循環の回復に必要な場合にのみ繰り返す。その後、残りの欠乏量 + 維持量を **0.9% 塩化ナトリウム + 5% グルコース**で **24 h** かけて均等に補い、電解質、血糖、臨床状態に合わせて調整する。"
+    },
+    {
+     "source": "c8164591",
+     "text": "低血糖は小児低血糖パスに従って直ちに治療する（10% グルコースの用量は pediatric-emergency-medications にある）。カリウム/心電図を監視する；重度の高カリウム血症は通常、輸液とヒドロコルチゾンで改善するが、重度の高カリウム血症**または高カリウム性の心電図変化**には小児高カリウム血症の緊急パスが必要である。心電図が正常でも、危機的に高いカリウムが安全になるわけではない；K >7 と心電図変化の両方がそろうのを待ってから対応を強化してはならない。"
+    },
+    {
+     "source": "9878abd4",
+     "text": "原発性副腎不全では、ストレス量のヒドロコルチゾンが当初は鉱質コルチコイド作用を補う；経口療法が可能になれば、内分泌科の指導のもとフルドロコルチゾンを再開/開始する。"
+    },
+    {
+     "source": "9f4953f3",
+     "text": "副腎不全が既知の小児が中等度に具合が悪いが経口療法に耐えられる場合、RCH はヒドロコルチゾンを約 **30 mg/m2/日** 用いる；軽症では **20 mg/m2/日** を用いることがある。嘔吐が続く場合は経口ステロイドの吸収が当てにならず、切迫したクリーゼとして非経口ヒドロコルチゾンで治療する。"
+    },
+    {
+     "source": "0fdedf88",
+     "text": "誘因となった疾患/外傷を特定して治療する。経口ストレス量への移行は、血行動態が安定し、血糖/電解質が管理され、経口摂取が確実な場合に限る。"
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**レジメンの同一性 / モニタリング：** 個別のステロイド緊急時計画があればそれに従う；上の表は選択された RCH のクリーゼ用スケジュールであり、異なる BSPED の年齢区分や RCH の周術期の表と混ぜたものではない。救急処置後は速やかに血糖を再検し、輸液/ステロイド補充中は電解質を綿密に追跡する。24 h で >8 mmol/L のナトリウム補正を避ける；過剰補正が切迫すれば小児ナトリウムパスに移行する。"
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | BSPED コンセンサス 2023（英国） | 別のガイドラインの立場。RCH と並べて示し、RCH より優先しない | 副腎クリーゼの小児 | コンセンサス、グレードなし | 印刷 p. 873, 876 / PDF p. 3, 6; 3Q_A01_BSPED_2023.pdf:** 年齢別のヒドロコルチゾン初回量、IM または IV：1 歳未満 25 mg；1-5 歳 50 mg；6 歳以上 100 mg。体重別の代替、IV：修正在胎齢 28 日超は 2 mg/kg（最大 100 mg）、その後同じボーラスを 6 h ごと；28 日未満は 4 mg/kg、その後 6 h ごと。在胎齢に比べて非常に小さい乳児や発育不良の乳児にも新生児用量が提案されている。安定し改善中：1 mg/kg（最大 50 mg）IV を 6 h ごと；新生児は 2 mg/kg を 6 h ごと。経口摂取が可能なら：30 mg/m²/日を四回に分割。初発例では先に採血する（腎機能、コルチゾール、レニン、アルドステロン、ACTH、グルコース）。ただし治療を不当に遅らせない。成人診療科で診る 16-18 歳：成人ガイドライン。[安全上の注記、印刷なし：BSPED の年齢別用量は、1-2 歳（50 対 25 mg）と 6-12 歳（100 対 50 mg）で上記 RCH 用量の二倍である。一つの用量表だけを使い、混ぜない；その小児自身の緊急時計画を優先する。この不一致は決して初回投与を遅らせる理由にならない。]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | BSPED コンセンサス 2023（英国） | 副腎クリーゼのグルコースと輸液 | 小児 | コンセンサス、グレードなし | 印刷 p. 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** 血糖 3 mmol/L 未満：10% グルコース 2 mL/kg IV；15 min 後に再測定し、必要なら繰り返す。ショックまたは中等度から重度の脱水：0.9% 塩化ナトリウム 10 mL/kg、必要なら繰り返す。維持：5% グルコース加 0.9% 塩化ナトリウム、最初の 10 kg に 100 mL/kg/日、次の 10 kg に 50 mL/kg/日、20 kg を超える分に 20 mL/kg/日。[安全上の注記、印刷なし：この維持量に欠乏量は含まれない；上記 RCH の行は欠乏量と維持量を合わせて 24 h で補う。両者を足し合わせない。]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | RCH の年齢区分の空白 | 安全上の注記であり、ガイドラインの記述ではない:** 上記 RCH の区分は「6 週--2 歳」と「3--12 歳」と書かれている。満年齢として読めば、2 歳児は最初の区分（25 mg）に入る；誕生日で区切って読めば、二回目と三回目の誕生日の間の一年は含まれない。RCH の原文はまだ確認していない：確認するまで、その年齢には実行不可。ヒドロコルチゾンを遅らせない：その小児の緊急時計画、または上級医か内分泌科の決定に従う。BSPED は 1-5 歳に 50 mg と印刷している（3Q-AD01）。"
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | ヒドロコルチゾン製剤の確認 | 製品の数値はスペインのみ（CIMA 登録 28824、成人副腎モジュールの記録による）；他国に当てはめない:** Actocortina 75 mg の一バイアルに含まれるヒドロコルチゾンは 74.53 mg であり、100 mg ではない。[安全上の注記、計算値、印刷なし：一バイアルを 100 mg とみなして投与すると、意図した量より約 25% 少なくなる。BSPED の図にあるミリリットル表示の容量は、1 mL 中 100 mg の英国製品のものであり、ここには転記しない。現地のラベルでヒドロコルチゾン含量を確認する。]"
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-25",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "부신부전/스테로이드 의존이 알려진 소아, 또는 달리 설명되지 않는 쇼크, 심한 탈수, 구토, 저혈당, 저나트륨혈증 및/또는 고칼륨혈증이 있는 소아에서 부신 위기를 의심한다. 코르티솔/ACTH와 관련 내분비 검사는 **전혀 지연되지 않을** 때만 스테로이드 전에 채취한다."
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "스트레스 용량 하이드로코르티손을 즉시 투여한다. RCH의 연령별 초기 IV/IM 하이드로코르티손 숙신산나트륨: **출생--6 주 25 mg; 6 주--2 세 25 mg; 3--12 세 50 mg; >12 세 100 mg**."
+    },
+    {
+     "source": "e6944a12",
+     "text": "초기 용량 후 6 h 마다 하이드로코르티손을 계속한다: 출생--6 주 **5--10 mg q6h**; 6 주--2 세 **10 mg q6h**; 3--6 세 **12.5 mg q6h**; 7--12 세 **25 mg q6h**; >12 세 **25 mg q6h**. 스테로이드 + 수액에 대한 반응이 나쁘고 상급 의사/내분비 자문이 지지하면 첫 한 시간 안에 초기 스트레스 용량을 반복한다."
+    },
+    {
+     "source": "5237fd3d",
+     "text": "쇼크/중등도-중증 탈수: **0.9% 염화나트륨 10 mL/kg IV**를 투여하고 재평가하며, 순환 회복에 필요한 만큼만 반복한다. 그 후 남은 결핍량 + 유지량을 **0.9% 염화나트륨 + 5% 포도당**으로 **24 h**에 걸쳐 고르게 보충하고 전해질, 혈당, 임상 상태에 맞추어 조정한다."
+    },
+    {
+     "source": "c8164591",
+     "text": "저혈당은 소아 저혈당 경로로 즉시 치료한다(10% 포도당 용량은 pediatric-emergency-medications에 있다). 칼륨/심전도를 감시한다; 심한 고칼륨혈증은 대개 수액과 하이드로코르티손으로 호전되지만, 심한 고칼륨혈증 **또는 고칼륨성 심전도 변화**에는 소아 고칼륨혈증 응급 경로가 필요하다. 심전도가 정상이라고 위험하게 높은 칼륨이 안전한 것은 아니다; K >7과 심전도 변화가 모두 나타나기를 기다렸다가 대응을 높이지 않는다."
+    },
+    {
+     "source": "9878abd4",
+     "text": "원발성 부신부전에서 스트레스 용량 하이드로코르티손은 처음에 광물코르티코이드 작용을 제공한다; 경구 치료가 가능해지면 내분비과 지도 아래 플루드로코르티손을 재개/시작한다."
+    },
+    {
+     "source": "9f4953f3",
+     "text": "부신부전이 알려진 소아가 중등도로 아프지만 경구 치료를 견디면 RCH는 하이드로코르티손을 약 **30 mg/m2/일** 사용한다; 가벼운 질환에는 **20 mg/m2/일**을 쓸 수 있다. 구토가 계속되면 경구 스테로이드 흡수를 믿을 수 없으므로 임박한 위기로 보고 비경구 하이드로코르티손으로 치료해야 한다."
+    },
+    {
+     "source": "0fdedf88",
+     "text": "유발 질환/손상을 찾아 치료한다. 혈역학이 안정되고 혈당/전해질이 조절되며 경구 섭취가 확실할 때만 경구 스트레스 용량으로 전환한다."
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**요법의 정체성 / 감시:** 아이의 개별 응급 스테로이드 계획이 있으면 그것을 따른다; 위 표는 선택된 RCH 위기 일정이며, 다른 BSPED 연령 구간이나 RCH 수술 전후 표와 섞은 것이 아니다. 응급 처치 후 혈당을 신속히 다시 확인하고 수액/스테로이드 보충 중 전해질을 면밀히 추적한다. 24 h에 >8 mmol/L의 나트륨 교정을 피한다; 과교정이 임박하면 소아 나트륨 경로로 단계를 높인다."
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | BSPED 합의 2023(영국) | 다른 지침의 입장, RCH와 나란히 표시하며 RCH보다 우선하지 않음 | 부신 위기 소아 | 합의, 등급 없음 | 인쇄 p. 873, 876 / PDF p. 3, 6; 3Q_A01_BSPED_2023.pdf:** 연령별 하이드로코르티손 초기 용량, IM 또는 IV: 1 세 미만 25 mg; 1-5 세 50 mg; 6 세 이상 100 mg. 체중별 대안, IV: 교정 재태연령 28 일 초과 2 mg/kg(최대 100 mg), 이후 같은 볼루스를 6 h 마다; 28 일 미만 4 mg/kg, 이후 6 h 마다. 재태연령에 비해 매우 작거나 성장이 부진한 영아에게도 신생아 용량이 제안된다. 안정되고 호전 중: 1 mg/kg(최대 50 mg) IV 6 h 마다; 신생아 2 mg/kg 6 h 마다. 경구 섭취가 가능하면: 30 mg/m²/일을 네 번에 나누어. 첫 발현이면 먼저 채혈한다(신장 검사, 코르티솔, 레닌, 알도스테론, ACTH, 포도당). 단, 치료를 부당하게 지연시키지 않는다. 성인 진료과에서 보는 16-18 세: 성인 지침. [안전 주의, 인쇄되지 않음: BSPED의 연령별 용량은 1-2 세(50 대 25 mg)와 6-12 세(100 대 50 mg)에서 위 RCH 용량의 두 배이다. 한 가지 용량표만 쓰고 섞지 않는다; 그 아이의 응급 계획이 우선한다. 이 불일치는 결코 첫 용량을 늦출 이유가 아니다.]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | BSPED 합의 2023(영국) | 부신 위기의 포도당과 수액 | 소아 | 합의, 등급 없음 | 인쇄 p. 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** 혈당 3 mmol/L 미만: 10% 포도당 2 mL/kg IV; 15 min 후 다시 측정하고 필요하면 반복한다. 쇼크 또는 중등도에서 중증 탈수: 0.9% 염화나트륨 10 mL/kg, 필요하면 반복. 유지: 5% 포도당을 포함한 0.9% 염화나트륨, 첫 10 kg에 100 mL/kg/일, 다음 10 kg에 50 mL/kg/일, 20 kg 초과분에 20 mL/kg/일. [안전 주의, 인쇄되지 않음: 이 유지량에는 결핍량이 포함되지 않는다; 위 RCH 줄은 결핍량과 유지량을 합해 24 h 동안 보충한다. 둘을 더하지 않는다.]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | RCH 연령 구간의 공백 | 안전 주의이며 지침의 진술이 아님:** 위 RCH 구간은 \"6 주--2 세\"와 \"3--12 세\"로 쓰여 있다. 만 나이로 읽으면 2 세 아이는 첫 구간(25 mg)에 들어간다; 생일 기준으로 읽으면 두 번째와 세 번째 생일 사이의 한 해는 포함되지 않는다. RCH 원문은 아직 확인하지 않았다: 확인할 때까지 그 연령에는 실행할 수 없다. 하이드로코르티손을 지연시키지 않는다: 아이의 응급 계획이나 상급 의사 또는 내분비과의 결정을 따른다. BSPED는 1-5 세에 50 mg을 인쇄한다(3Q-AD01)."
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | 하이드로코르티손 제품 확인 | 제품 수치는 스페인에만 해당(CIMA 등록 28824, 성인 부신 모듈에 기록된 대로); 다른 나라에 적용하지 않음:** Actocortina 75 mg 한 바이알에는 하이드로코르티손이 100 mg이 아니라 74.53 mg 들어 있다. [안전 주의, 계산값, 인쇄되지 않음: 한 바이알을 100 mg인 것처럼 투여하면 의도보다 약 25% 적게 준다. BSPED 그림의 밀리리터 용적은 1 mL에 100 mg인 영국 제품의 것이며 여기에 옮기지 않는다. 현지 라벨에서 하이드로코르티손 함량을 확인한다.]"
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-25",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "ज्ञात एड्रिनल अपर्याप्तता/स्टेरॉइड निर्भरता वाले बच्चे में, या अन्यथा अस्पष्ट शॉक, गंभीर निर्जलीकरण, उल्टी, हाइपोग्लाइसीमिया, हाइपोनेट्रीमिया और/या हाइपरकलेमिया वाले बच्चे में एड्रिनल संकट का संदेह करें। कॉर्टिसोल/ACTH और संबंधित एंडोक्राइन जाँचें स्टेरॉइड से पहले तभी लें जब इससे **कोई देरी न** हो।"
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "तनाव-खुराक हाइड्रोकॉर्टिसोन तुरंत दें। RCH की आयु-आधारित प्रारंभिक IV/IM हाइड्रोकॉर्टिसोन सोडियम सक्सिनेट: **जन्म--6 सप्ताह 25 mg; 6 सप्ताह--2 वर्ष 25 mg; 3--12 वर्ष 50 mg; >12 वर्ष 100 mg**।"
+    },
+    {
+     "source": "e6944a12",
+     "text": "प्रारंभिक खुराक के बाद हर 6 h हाइड्रोकॉर्टिसोन जारी रखें: जन्म--6 सप्ताह **5--10 mg q6h**; 6 सप्ताह--2 वर्ष **10 mg q6h**; आयु 3--6 वर्ष **12.5 mg q6h**; आयु 7--12 वर्ष **25 mg q6h**; >12 वर्ष **25 mg q6h**। स्टेरॉइड + द्रव पर प्रतिक्रिया कमज़ोर हो और वरिष्ठ/एंडोक्राइन सलाह समर्थन करे तो पहले घंटे में प्रारंभिक तनाव-खुराक दोहराएँ।"
+    },
+    {
+     "source": "5237fd3d",
+     "text": "शॉक/मध्यम-गंभीर निर्जलीकरण: **0.9% सोडियम क्लोराइड 10 mL/kg IV** दें, पुनर्मूल्यांकन करें और केवल परिसंचरण बहाल करने की ज़रूरत भर दोहराएँ। फिर बची हुई कमी + रखरखाव को **24 h** में समान रूप से **0.9% सोडियम क्लोराइड + 5% ग्लूकोज़** से पूरा करें, इलेक्ट्रोलाइट, ग्लूकोज़ और नैदानिक स्थिति के अनुसार समायोजित करते हुए।"
+    },
+    {
+     "source": "c8164591",
+     "text": "हाइपोग्लाइसीमिया का उपचार बाल हाइपोग्लाइसीमिया मार्ग से तुरंत करें (10% ग्लूकोज़ की खुराक pediatric-emergency-medications में है)। पोटैशियम/ECG की निगरानी करें; गंभीर हाइपरकलेमिया आम तौर पर द्रव और हाइड्रोकॉर्टिसोन से सुधरता है, पर गंभीर हाइपरकलेमिया **या हाइपरकलेमिक ECG बदलाव** में बाल हाइपरकलेमिया आपात मार्ग ज़रूरी है। सामान्य ECG से अत्यधिक ऊँचा पोटैशियम सुरक्षित नहीं हो जाता; उपचार बढ़ाने के लिए K >7 और ECG बदलाव दोनों की प्रतीक्षा न करें।"
+    },
+    {
+     "source": "9878abd4",
+     "text": "प्राथमिक एड्रिनल अपर्याप्तता में तनाव-खुराक हाइड्रोकॉर्टिसोन शुरू में मिनरलोकॉर्टिकॉइड प्रभाव देता है; मुँह से उपचार संभव होते ही एंडोक्राइन मार्गदर्शन में फ्लूड्रोकॉर्टिसोन फिर शुरू/शुरू करें।"
+    },
+    {
+     "source": "9f4953f3",
+     "text": "यदि ज्ञात एड्रिनल अपर्याप्तता वाला बच्चा मध्यम रूप से अस्वस्थ है पर मुँह से उपचार सहन कर रहा है, तो RCH हाइड्रोकॉर्टिसोन लगभग **30 mg/m2/दिन** देता है; हल्की बीमारी में **20 mg/m2/दिन** दिया जा सकता है। लगातार उल्टी का अर्थ है कि मुँह से स्टेरॉइड का अवशोषण भरोसेमंद नहीं है; इसे आसन्न संकट मानकर पैरेंटरल हाइड्रोकॉर्टिसोन से उपचार करें।"
+    },
+    {
+     "source": "0fdedf88",
+     "text": "कारण बनी बीमारी/चोट पहचानें और उसका उपचार करें। मौखिक तनाव-खुराक पर तभी जाएँ जब हीमोडायनामिक स्थिति स्थिर हो, ग्लूकोज़/इलेक्ट्रोलाइट नियंत्रित हों और मुँह से सेवन भरोसेमंद हो।"
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**योजना की पहचान / निगरानी:** उपलब्ध हो तो बच्चे की व्यक्तिगत आपात स्टेरॉइड योजना का पालन करें; ऊपर की तालिका चुनी हुई RCH संकट सारणी है, BSPED के अलग आयु-वर्गों या RCH की शल्यक्रिया-संबंधी तालिकाओं के साथ मिश्रण नहीं। बचाव उपचार के बाद ग्लूकोज़ शीघ्र फिर जाँचें और द्रव/स्टेरॉइड देते समय इलेक्ट्रोलाइट पर कड़ी नज़र रखें। 24 h में >8 mmol/L सोडियम सुधार से बचें; अति-सुधार निकट हो तो बाल सोडियम मार्ग पर बढ़ें।"
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | BSPED सहमति 2023 (यूनाइटेड किंगडम) | दूसरी गाइडलाइन की स्थिति, RCH के साथ दिखाई गई और उससे ऊपर नहीं चुनी गई | एड्रिनल संकट वाले बच्चे | सहमति, बिना श्रेणी | मुद्रित पृ. 873, 876 / PDF पृ. 3, 6; 3Q_A01_BSPED_2023.pdf:** आयु के अनुसार प्रारंभिक हाइड्रोकॉर्टिसोन, IM या IV: 1 वर्ष से कम 25 mg; 1-5 वर्ष 50 mg; 6 वर्ष और अधिक 100 mg। वजन के अनुसार विकल्प, IV: संशोधित गर्भकालीन आयु 28 दिन से अधिक 2 mg/kg (अधिकतम 100 mg), फिर वही बोलस हर 6 h; 28 दिन से कम 4 mg/kg, फिर हर 6 h। गर्भकालीन आयु के हिसाब से बहुत छोटे या ठीक से न बढ़ रहे शिशुओं के लिए भी नवजात खुराक सुझाई गई है। स्थिर और सुधार में: 1 mg/kg (अधिकतम 50 mg) IV हर 6 h; नवजात 2 mg/kg हर 6 h। मुँह से लेना सहन हो तो: 30 mg/m²/दिन चार खुराकों में। पहली बार सामने आने पर पहले रक्त लें (गुर्दा प्रोफ़ाइल, कॉर्टिसोल, रेनिन, एल्डोस्टेरोन, ACTH, ग्लूकोज़), पर उपचार में अनुचित देरी न करें। वयस्क सेवाओं में 16-18 वर्ष: वयस्क गाइडलाइन। [सुरक्षा टिप्पणियाँ, मुद्रित नहीं: BSPED की आयु-आधारित खुराक ऊपर की RCH खुराक से 1-2 वर्ष (50 बनाम 25 mg) और 6-12 वर्ष (100 बनाम 50 mg) में दोगुनी है। एक ही सारणी इस्तेमाल करें, मिश्रण नहीं; बच्चे की अपनी आपात योजना पहले है। यह असहमति पहली खुराक में देरी का कारण कभी नहीं है।]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | BSPED सहमति 2023 (यूनाइटेड किंगडम) | एड्रिनल संकट में ग्लूकोज़ और द्रव | बच्चे | सहमति, बिना श्रेणी | मुद्रित पृ. 873 / PDF पृ. 3; 3Q_A01_BSPED_2023.pdf:** ग्लूकोज़ 3 mmol/L से कम: 10% ग्लूकोज़ 2 mL/kg IV; 15 min बाद फिर जाँचें और ज़रूरत हो तो दोहराएँ। शॉक या मध्यम से गंभीर निर्जलीकरण: 0.9% सोडियम क्लोराइड 10 mL/kg, ज़रूरत हो तो दोहराएँ। रखरखाव: 5% ग्लूकोज़ के साथ 0.9% सोडियम क्लोराइड, पहले 10 kg के लिए 100 mL/kg/दिन, दूसरे 10 kg के लिए 50 mL/kg/दिन और 20 kg से ऊपर 20 mL/kg/दिन। [सुरक्षा टिप्पणी, मुद्रित नहीं: इस रखरखाव मात्रा में कमी शामिल नहीं है; ऊपर की RCH पंक्ति कमी और रखरखाव दोनों को 24 h में पूरा करती है। दोनों को न जोड़ें।]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | RCH आयु-वर्गों में अंतराल | सुरक्षा टिप्पणी, गाइडलाइन का कथन नहीं:** ऊपर के RCH वर्ग \"6 सप्ताह--2 वर्ष\" और \"3--12 वर्ष\" लिखे हैं। पूरे हो चुके वर्षों में पढ़ें तो 2 वर्ष का बच्चा पहले वर्ग (25 mg) में आता है; जन्मदिन के हिसाब से पढ़ें तो दूसरे और तीसरे जन्मदिन के बीच का वर्ष शामिल नहीं है। RCH का मूल पाठ अभी जाँचा नहीं गया है: जाँच होने तक उस आयु के लिए लागू करने योग्य नहीं। हाइड्रोकॉर्टिसोन में देरी न करें: बच्चे की आपात योजना या वरिष्ठ चिकित्सक/एंडोक्राइनोलॉजी के निर्णय का पालन करें। BSPED 1-5 वर्ष के लिए 50 mg मुद्रित करता है (3Q-AD01)।"
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | हाइड्रोकॉर्टिसोन उत्पाद की जाँच | उत्पाद का आँकड़ा केवल स्पेन के लिए (CIMA पंजी. 28824, जैसा वयस्क एड्रिनल मॉड्यूल में दर्ज है); दूसरे देशों पर लागू न करें:** Actocortina 75 mg की एक शीशी में 74.53 mg हाइड्रोकॉर्टिसोन होता है, 100 mg नहीं। [सुरक्षा टिप्पणियाँ, गणना की गई, मुद्रित नहीं: एक शीशी को 100 mg मानकर देने से इच्छित मात्रा से लगभग 25% कम मिलता है। BSPED के चित्र में मिलीलीटर वाली मात्राएँ यूनाइटेड किंगडम के उस उत्पाद की हैं जिसमें 1 mL में 100 mg है, और यहाँ नहीं दी गई हैं। स्थानीय लेबल पर हाइड्रोकॉर्टिसोन की मात्रा जाँचें।]"
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-25",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "a04b731e",
+     "text": "اشتبه بنوبة القصور الكظري لدى طفل لديه قصور كظري/اعتماد على الستيرويد معروف، أو لديه صدمة أو تجفاف شديد أو قيء أو نقص سكر أو نقص صوديوم و/أو فرط بوتاسيوم بلا تفسير آخر. لا تسحب الكورتيزول/ACTH والفحوص الصماوية ذات الصلة قبل الستيرويد إلا إذا لم يسبب ذلك **أي تأخير**."
+    },
+    {
+     "source": "0b1a6b27",
+     "text": "أعطِ الهيدروكورتيزون بجرعة الشدة فورًا. الجرعة الابتدائية IV/IM من هيدروكورتيزون سكسينات الصوديوم حسب العمر وفق RCH: **الولادة--6 أسابيع 25 mg؛ 6 أسابيع--2 سنة 25 mg؛ 3--12 سنة 50 mg؛ >12 سنة 100 mg**."
+    },
+    {
+     "source": "e6944a12",
+     "text": "واصل الهيدروكورتيزون كل 6 h بعد الجرعة الابتدائية: الولادة--6 أسابيع **5--10 mg q6h**؛ 6 أسابيع--2 سنة **10 mg q6h**؛ العمر 3--6 سنوات **12.5 mg q6h**؛ العمر 7--12 سنة **25 mg q6h**؛ >12 سنة **25 mg q6h**. كرر جرعة الشدة الابتدائية خلال الساعة الأولى إذا كانت الاستجابة للستيرويد + السوائل ضعيفة وأيّد ذلك رأي الطبيب الأقدم/الغدد الصم."
+    },
+    {
+     "source": "5237fd3d",
+     "text": "الصدمة/التجفاف المتوسط إلى الشديد: أعطِ **كلوريد الصوديوم 0.9% بمقدار 10 mL/kg IV**، وأعد التقييم وكرر فقط بقدر ما يلزم لاستعادة الدوران. ثم عوّض العجز المتبقي + الصيانة بالتساوي على مدى **24 h** بـ **كلوريد الصوديوم 0.9% + غلوكوز 5%**، مع التعديل حسب الشوارد والغلوكوز والحالة السريرية."
+    },
+    {
+     "source": "c8164591",
+     "text": "عالج نقص السكر فورًا وفق مسار نقص السكر عند الأطفال (جرعة الغلوكوز 10% موجودة في pediatric-emergency-medications). راقب البوتاسيوم/تخطيط القلب؛ يتحسن فرط البوتاسيوم الشديد عادةً بالسوائل والهيدروكورتيزون، لكن فرط البوتاسيوم الشديد **أو تغيرات تخطيط القلب الناتجة عنه** يستلزم مسار الطوارئ لفرط البوتاسيوم عند الأطفال. تخطيط القلب الطبيعي لا يجعل البوتاسيوم المرتفع بدرجة حرجة آمنًا؛ لا تنتظر اجتماع K >7 مع تغيرات التخطيط قبل تصعيد العلاج."
+    },
+    {
+     "source": "9878abd4",
+     "text": "في القصور الكظري الأولي، يوفر الهيدروكورتيزون بجرعة الشدة في البداية فعالية قشرانية معدنية؛ استأنف/ابدأ الفلودروكورتيزون عندما يصبح العلاج الفموي ممكنًا بتوجيه من الغدد الصم."
+    },
+    {
+     "source": "9f4953f3",
+     "text": "إذا كان طفل معروف بالقصور الكظري متوعكًا بدرجة متوسطة لكنه يتحمل العلاج الفموي، يستخدم RCH الهيدروكورتيزون بنحو **30 mg/m2/يوم**؛ وقد يُستخدم **20 mg/m2/يوم** في المرض الخفيف. استمرار القيء يعني أن امتصاص الستيرويد الفموي غير موثوق، ويجب علاجه كنوبة وشيكة بالهيدروكورتيزون حقنًا."
+    },
+    {
+     "source": "0fdedf88",
+     "text": "حدد المرض/الإصابة المسببة وعالجها. لا تنتقل إلى جرعة الشدة الفموية إلا عند استقرار الدورة الدموية وضبط الغلوكوز/الشوارد وموثوقية التناول الفموي."
+    },
+    {
+     "source": "1e26a1a8",
+     "text": "**هوية النظام العلاجي / المراقبة:** اتبع خطة الستيرويد الطارئة الفردية للطفل عند توفرها؛ الجدول أعلاه هو جدول النوبة المختار من RCH، وليس خليطًا مع فئات BSPED العمرية المختلفة أو جداول RCH لما حول الجراحة. أعد قياس الغلوكوز سريعًا بعد الإنقاذ وتابع الشوارد عن كثب أثناء تعويض السوائل/الستيرويد. تجنب تصحيح الصوديوم >8 mmol/L خلال 24 h؛ وعند اقتراب فرط التصحيح انتقل إلى مسار الصوديوم عند الأطفال."
+    },
+    {
+     "source": "5e37ee6b",
+     "text": "**3Q-AD01 | توافق BSPED 2023 (المملكة المتحدة) | موقف دليل آخر، معروض إلى جانب RCH وغير مُفضَّل عليه | أطفال في نوبة قصور كظري | توافق، بلا درجة | الصفحات المطبوعة 873، 876 / PDF ص 3، 6؛ 3Q_A01_BSPED_2023.pdf:** الهيدروكورتيزون الابتدائي حسب العمر، IM أو IV: أقل من 1 سنة 25 mg؛ 1-5 سنوات 50 mg؛ 6 سنوات فأكثر 100 mg. بديل حسب الوزن، IV: فوق 28 يومًا من العمر الحملي المصحح 2 mg/kg (الحد الأقصى 100 mg)، ثم البلعة نفسها كل 6 h؛ دون 28 يومًا 4 mg/kg، ثم كل 6 h. يُقترح أيضًا مقدار حديثي الولادة للرضّع الصغار جدًا بالنسبة لعمر الحمل أو الذين لا ينمون جيدًا. مستقر ويتحسن: 1 mg/kg (الحد الأقصى 50 mg) IV كل 6 h؛ حديثو الولادة 2 mg/kg كل 6 h. إذا تحمّل الفم: 30 mg/m²/يوم على أربع جرعات. عند الظهور الأول يُسحب الدم أولًا (وظائف الكلى، الكورتيزول، الرينين، الألدوستيرون، ACTH، الغلوكوز) من دون تأخير العلاج بلا مبرر. الأعمار 16-18 سنة في أقسام البالغين: دليل البالغين. [ملاحظات سلامة، غير مطبوعة: جرعة BSPED حسب العمر ضعف جرعة RCH أعلاه في عمر 1-2 سنة (50 مقابل 25 mg) وفي عمر 6-12 سنة (100 مقابل 50 mg). استخدم جدولًا واحدًا لا خليطًا؛ وخطة الطوارئ الخاصة بالطفل أولًا. هذا الاختلاف ليس أبدًا سببًا لتأخير الجرعة الأولى.]"
+    },
+    {
+     "source": "ef483ede",
+     "text": "**3Q-AD02 | توافق BSPED 2023 (المملكة المتحدة) | الغلوكوز والسوائل في نوبة القصور الكظري | الأطفال | توافق، بلا درجة | الصفحة المطبوعة 873 / PDF ص 3؛ 3Q_A01_BSPED_2023.pdf:** الغلوكوز دون 3 mmol/L: غلوكوز 10% بمقدار 2 mL/kg IV؛ أعد القياس بعد 15 min وكرر عند الحاجة. الصدمة أو التجفاف المتوسط إلى الشديد: كلوريد الصوديوم 0.9% بمقدار 10 mL/kg، ويُكرر عند الحاجة. سوائل الصيانة: كلوريد الصوديوم 0.9% مع غلوكوز 5%، بمقدار 100 mL/kg/يوم لأول 10 kg، و 50 mL/kg/يوم لثاني 10 kg، و 20 mL/kg/يوم لما فوق 20 kg. [ملاحظة سلامة، غير مطبوعة: مقدار الصيانة هذا لا يشمل العجز؛ سطر RCH أعلاه يعوّض العجز مع الصيانة خلال 24 h. لا تجمع أحدهما إلى الآخر.]"
+    },
+    {
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | فجوة عمرية في فئات RCH | ملاحظة سلامة، وليست نصًا من الدليل:** فئات RCH أعلاه مكتوبة «6 أسابيع--2 سنة» و«3--12 سنة». إذا قُرئت بالسنوات المكتملة، يقع الطفل بعمر 2 سنة في الفئة الأولى (25 mg)؛ وإذا قُرئت بحسب أعياد الميلاد، فالسنة الواقعة بين عيد الميلاد الثاني والثالث غير مشمولة. لم يُراجَع أصل RCH بعد: غير قابل للتنفيذ لهذا العمر إلى أن يُراجَع. لا تؤخر الهيدروكورتيزون: اتبع خطة الطوارئ الخاصة بالطفل أو قرار الطبيب الأقدم أو طب الغدد الصم. يطبع BSPED مقدار 50 mg لعمر 1-5 سنوات (3Q-AD01)."
+    },
+    {
+     "source": "2e37c827",
+     "text": "**3Q-AD04 | التحقق من مستحضر الهيدروكورتيزون | رقم المستحضر لإسبانيا فقط (CIMA، تسجيل 28824، كما هو مسجل في وحدة الكظر للبالغين)؛ لا يُعمَّم على بلدان أخرى:** تحتوي قنينة واحدة من Actocortina 75 mg على 74.53 mg من الهيدروكورتيزون، وليس 100 mg. [ملاحظات سلامة، محسوبة، غير مطبوعة: إعطاء قنينة واحدة كأنها 100 mg يعطي نحو 25% أقل من المقصود. الأحجام بالمليلتر في شكل BSPED تخص مستحضرًا في المملكة المتحدة يحوي 100 mg في 1 mL ولا تُنقل هنا. تحقق من محتوى الهيدروكورتيزون على الملصق المحلي.]"
     }
    ]
   }

@@ -225,6 +225,7 @@
   },
   "dosing": {
     "loading": "Yükleme dozu",
+    "loadingIcu": "Yükleme dozu · YBÜ",
     "max": "En yüksek",
     "range": "Aralık",
     "start": "Başlangıç dozu",
@@ -267,5 +268,12 @@
     "dexmedetomidine": "Deksmedetomidin",
     "midazolam": "Midazolam",
     "ketamine": "Ketamin"
+  },
+  "print": {
+    "action": "Yazdır / PDF",
+    "printedAt": "Yazdırıldı: {{date}}",
+    "noPatient": "Bu sayfa hastanın kimliğini göstermez: kime ait olduğunu kontrol edin.",
+    "noRate": "İnfüzyon hızı yazdırılmaz: önce verileri tamamlayın veya düzeltin.",
+    "unsupported": "Bu ekran yazdırmaya uygun değil. Kendi yazdırma veya PDF düğmesi varsa onu kullanın."
   }
 }

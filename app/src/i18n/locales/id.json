@@ -220,6 +220,7 @@
   },
   "dosing": {
     "loading": "Dosis muat",
+    "loadingIcu": "Dosis muat · ICU",
     "max": "Maksimum",
     "range": "Rentang",
     "start": "Dosis awal",
@@ -262,5 +263,12 @@
     "dexmedetomidine": "Deksmedetomidin",
     "midazolam": "Midazolam",
     "ketamine": "Ketamin"
+  },
+  "print": {
+    "action": "Cetak / PDF",
+    "printedAt": "Dicetak: {{date}}",
+    "noPatient": "Lembar ini tidak mengidentifikasi pasien: periksa milik siapa.",
+    "noRate": "Laju infus tidak dicetak: lengkapi atau perbaiki data terlebih dahulu.",
+    "unsupported": "Layar ini tidak disiapkan untuk dicetak. Jika ada tombol cetak atau PDF sendiri, gunakan tombol itu."
   }
 }
