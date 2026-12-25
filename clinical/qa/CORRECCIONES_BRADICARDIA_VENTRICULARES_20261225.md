@@ -2,7 +2,7 @@
 
 **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** Continúa `COR-01` ([lote 7](ADULT_GENERAL_REFERENCE_REVIEW_20261225.md)). Ninguna dosis cambia.
 
-**Fecha:** 25/12/2026. **Estado:** texto aceptado por el propietario y aplicado. Fusión no autorizada.
+**Fecha:** 25/12/2026. **Estado:** texto aceptado por el propietario y aplicado. Fusión autorizada el 25/12/2026, con toda la CI en verde.
 
 ## Qué se ha leído
 
@@ -38,7 +38,9 @@ El resto son figuras, remisiones entre apartados, redacción, autoría y referen
 
 ## Decisión del propietario
 
-Se le presentó el texto y la pregunta literal: «¿Aceptas COR-02 y preparo el cambio en una PR en borrador, sin fusionar?». Respuesta literal del Dr. Juan Copado Ceballos, 25/12/2026: «SÍ a COR-02». No autoriza la fusión ni el uso asistencial.
+Se le presentó el texto y la pregunta literal: «¿Aceptas COR-02 y preparo el cambio en una PR en borrador, sin fusionar?». Respuesta literal del Dr. Juan Copado Ceballos, 25/12/2026: «SÍ a COR-02».
+
+**Fusión.** Después se le preguntó: «¿autorizas quitar el borrador de la PR 393, fusionarla en el tronco cuando toda la CI esté en verde y depositar el acta en Drive?». Respuesta literal: «Fusionar y depositar». Ninguna de las dos respuestas autoriza el uso asistencial.
 
 | ID | Alcance | Efecto |
 |---|---|---|
