@@ -152,7 +152,7 @@
       "primary_source": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
       "primary_source_url": "https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1496_8969.pdf",
       "stored_version": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "ESGE2021/capsule2022/ACG2023/ACG-CAG2022 reference comparison completed2026-11-13; drug-specific restart correction and low-certainty guideline divergence preserved. Owner explicitly confirms reversal/restart validated and reconciled and requests GREEN. No new antidote dose, bridging order, institution-specific signature or contract inferred.",
       "focused_review": {
@@ -173,9 +173,17 @@
         "new_named_specialist_signature": false
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "question": "N6-REF-20261224",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line. ESGE 2021 has a published correction (doi:10.1055/a-1528-2092); search extracts show author details only, and the publisher page could not be read."
       }
     },
     "acute-mesenteric-ischemia": {
@@ -183,7 +191,7 @@
       "primary_source": "ESVS mesenteric/renal arteries and veins2025; WSES2022",
       "primary_source_url": "https://doi.org/10.1016/j.ejvs.2025.06.010",
       "stored_version": "ESVS2025; WSES2022; CIRSE2025; UFH-monitoring institutional reference checked2026-11-13",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Owner reference proposal reconciled with primary guidance; GREEN for reviewed etiologic reference pathway. Baseline/monitoring and contraindication gates explicit. No local UFH nomogram, concentration or vascular signoff invented; these remain requirements for individual prescribing/intervention rather than an unresolved bibliography block.",
       "focused_review": {
@@ -194,17 +202,25 @@
         "limitations": "No specific hospital UFH nomogram, patient order, vascular signature or prospective validation claimed."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "question": "N6-REF-20261224",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "major-burns": {
       "priority": "high",
       "primary_source": "ABA Burn Shock Resuscitation guideline and burn referral guidance",
       "primary_source_url": "https://pubmed.ncbi.nlm.nih.gov/38051821/",
-      "stored_version": "ABA burn shock resuscitation 2024",
-      "last_checked": "2026-12-13",
+      "stored_version": "ABA burn shock resuscitation 2024; VICTORY 2026 (doi:10.1001/jama.2026.10616) and ABRUPT2 2026 (doi:10.1097/SLA.0000000000007096), abstracts only",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "2 mL/kg/%TBSA starting estimate applies to adults with at least 20% TBSA; titration and local burn-center protocol remain necessary.",
       "focused_review": {
@@ -214,9 +230,17 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "question": "N6-REF-20261224, QUE-01 and QUE-02",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "VICTORY 2026 (high-dose IV vitamin C, possible harm) and ABRUPT2 2026 (albumin) added with the approved wording. Only the abstracts were read. No dose, status or review-window change."
       }
     },
     "smoke-inhalation-toxic-injury": {
@@ -224,7 +248,7 @@
       "primary_source": "CDC CO guidance reviewed2026-08-21; current EMA Cyanokit SmPC; ABA referral guidance",
       "primary_source_url": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/index.html",
       "stored_version": "CDC CO guidance reviewed2026-08-21; current EMA Cyanokit SmPC; ABA referral guidance",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "CO oxygen/co-oximetry/HBO consult and cyanide5g/15min match. Clarify product-specific reconstitution, renal monitoring7days and CO neurologic follow-up2weeks. Remaining: GREEN is bibliographic only; no hospital stock, specific local presentation or individual antidote order approved.",
       "focused_review": {
@@ -236,9 +260,17 @@
         "limitations": "Official full CDC page, EMA full product PDF and ABA referral page; no new clinician/pharmacist signature or prospective/local release validation claimed."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "question": "N6-REF-20261224",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line. The CDC page refused automated reading on this date and was not checked."
       }
     },
     "acute-ischemic-stroke": {
@@ -456,7 +488,7 @@
       "priority": "high",
       "primary_source": "ERC/RCUK2025 adult ALS and age-specific router",
       "stored_version": "ERC/RCUK2025 adult ALS and age-specific router",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "primary_source_url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
       "note": "Owner-approved manual navigation only: four destinations across two surfaces. Individual treatment guides retain their own scope.",
@@ -475,6 +507,19 @@
         "status": "PASS",
         "browser": "8/8 Chromium navigations",
         "report": "https://github.com/JuanCopado/Emergency/actions/runs/44708374483/job/136193539656"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225 and COR-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Warning about published corrections whose content was not read, with the approved wording. Two of them belong to guidelines that supply dose tables (F02 Table 8 and F04 Table 7). No dose, status or review-window change."
       }
     },
     "hypertensive-emergencies": {
@@ -764,7 +809,7 @@
       "priority": "high",
       "primary_source": "ERC/RCUK PLS2025; RCUK resource folderJan2026",
       "stored_version": "ERC/RCUK PLS2025; RCUK resource folderJan2026",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Assessment triangle/ABCDE, kilograms, dose units/caps and family/safeguarding framework concordant. Only general assessment scope reviewed; pediatric prescribing modules keep own gates. Remaining: No evidence-status block for this general framework. This is not validation of all pediatric drug regimens or a named local hospital protocol.",
       "primary_source_url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
@@ -777,9 +822,17 @@
         "limitations": "Official RCUK PLS page and current primary resource folder indexed; no new local professional signature, stock confirmation or prospective validation inferred."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "question": "N6-REF-20261224",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "iv-antihypertensive-selection": {
@@ -830,7 +883,7 @@
       "priority": "high",
       "primary_source": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
       "stored_version": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Prior source comparison completed; owner explicitly confirms circuit and requests GREEN on2026-11-13. Existing doses retained. No new named obstetric/anesthesia/pharmacy signature or independent product/pump/stock audit inferred; verify exact products for each administration.",
       "primary_source_url": "https://www.acog.org/community/districts-and-sections/district-ii/programs-and-resources/safe-motherhood-initiative/severe-hypertension",
@@ -843,9 +896,17 @@
         "limitations": "Official ACOG current listing and primary bulletin abstract; ACOG-authored reproduced checklist; official NICE. ACOG direct full-page access402 not treated as read.; no new local professional signature, stock confirmation or prospective validation inferred."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "question": "N6-REF-20261224",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line. The ACOG website was not checked on this date; no replacement of Practice Bulletin 222 was found by search."
       }
     },
     "anticoagulation-reversal": {
@@ -960,8 +1021,8 @@
     "toxicology": {
       "priority": "high",
       "primary_source": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
-      "stored_version": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
-      "last_checked": "2026-12-13",
+      "stored_version": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021; activated charcoal consensus 2026 (doi:10.1080/15563650.2025.2609807, abstract only)",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Prior focused safety review plus completed rare-product comparison in stored catalog scope; owner confirms all antidotes available. Updated BAT age distinction, chelator/product specificity and noninterchangeability. Foreign labels do not certify Portuguese brand authorizations; no automatic dosing engine or clinical release.",
       "primary_source_url": "https://doi.org/10.1161/CIR.0000000000001380",
@@ -974,16 +1035,24 @@
         "limitations": "17 product references identified; historical labels explicitly dated. Owner-reported availability, not independently audited brand/lot stock. No new specialist or pharmacy signature."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "question": "N6-REF-20261224, TOX-01, TOX-02 and TOX-03",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "2026 activated-charcoal consensus added (time window; conflict on multiple doses in cardiac glycosides) and warning about the unread WMS 2026 corrigendum, all with the approved wording. Only the abstract of the consensus was read. No dose, status or review-window change."
       }
     },
     "medication-selection-safety": {
       "priority": "high",
       "primary_source": "WHO Medication Without Harm2024; ISMP acute-care2024; FDA TXA route alert2025; ISMP Canada incident report2026",
       "stored_version": "WHO Medication Without Harm2024; ISMP acute-care2024; FDA TXA route alert2025; ISMP Canada incident report2026",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Units/concentrations, patient-product match, independent checks and transitions concordant; explicitly include injectable TXA high-alert and no neuraxial administration. Remaining: Reference safety framework only. No actual Horta pump library, pharmacy process or named product compatibility is certified.",
       "primary_source_url": "https://www.who.int/publications/i/item/9789240062764",
@@ -996,9 +1065,9 @@
         "limitations": "Official WHO/ISMP full primary list indexed; official FDA route warning and ISMP Canada analysis; no new local professional signature, stock confirmation or prospective validation inferred."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_EV01_ADENDA_20261214.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
       },
       "owner_scope_decision": {
         "date": "2026-12-14",
@@ -1006,6 +1075,14 @@
         "question": "P7",
         "answer": "yes",
         "scope": "Scope decision on the stored module only; no canon, dose, plan or status change."
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "question": "N6-REF-20261224",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line. The WHO page was not checked on this date."
       }
     },
     "upper-gi-bleeding": {
@@ -1240,8 +1317,8 @@
     "traumatic-intracranial-mass-effect": {
       "priority": "high",
       "primary_source": "ACS Best Practices Guidelines in the Management of TBI; BTF surgical management of TBI; BTF severe TBI; NICE NG232; ACEP adult mild TBI policy; ENLS Pharmacotherapy; ENLS Intracranial Hypertension and Herniation; CIMA nicardipine product60975; FDA assay-specific indications; CBI-M2025 and cohort evaluation2026",
-      "stored_version": "ACS2024; BTF severe4th/surgical; NICE NG2322023 with2025 minor update; ACEP2023; ENLS6.0; CIMA nicardipine April2026; accepted Horta layer; focused reconciliation2026-11-14 (see linked review)",
-      "last_checked": "2026-12-15",
+      "stored_version": "ACS2024; BTF severe4th/surgical; NICE NG2322023 with2025 minor update; ACEP2023; ENLS6.0; CIMA nicardipine April2026; accepted Horta layer; focused reconciliation2026-11-14 (see linked review); EANS/WSES 2026 TBI in pregnancy (doi:10.1186/s13017-026-00728-5), executive summary only",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-authorized reference review completed: Ensayos12/24h; falsos negativos; consenso PT2026 y CBI-M2026; Horta/urgencia conservados. GREEN denotes current reference framework only; independent specialty/pharmacy signatures, local product/laboratory/operational qualification and prospective validation are not inferred. CLINICALLY_PENDING and19 blocked medication contracts preserved.",
       "primary_source_url": "https://www.facs.org/media/vgfgjpfk/best-practices-guidelines-traumatic-brain-injury.pdf",
@@ -1324,13 +1401,26 @@
           "No new local assay/product/transport/service certification",
           "DGS2018 targeted passages and index, not exhaustive national supersession audit"
         ]
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225 and TCE-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "EANS/WSES 2026 consensus on severe TBI in pregnancy added with the approved wording. Only the executive summary was read. 2N-T48 stays open. No dose, status or review-window change."
       }
     },
     "sodium-emergencies": {
       "priority": "high",
       "primary_source": "Society for Endocrinology hyponatraemia emergency guidance; European hyponatraemia clinical practice guideline; Evaluation and management of hypernatremia in adults: clinical perspectives; Adult hypernatremia correction systematic review; ESE/ERA hyponatraemia candidate guideline; ERA guideline collaboration directory; ESE published guideline directory entry;Pattamin2026 hypernatraemia target-trial emulation;You et al6Nov2026 correction meta-analysis",
       "stored_version": "SfE2022/European2014 published emergency reference;adult hypernatraemia primary2026 observational analysis and6Nov2026 synthesis;ESE/ERA draft tracked,not adopted as final",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "GREEN adult clinical reference. Owner explicitly reconfirms locally prepared NaCl3% with prior recipe and availability of glucose5%,NaCl0.9%,NaCl0.45% and distilled water. Water for IV compounding must be sterile water for injections,never infused alone. Availability/preparation declaration retained;no independent product/material/stability certificate or automatic patient-specific authorization inferred.19 blocked contracts andCLINICALLY_PENDING preserved.",
       "primary_source_url": "https://www.endocrinology.org/media/xhrhxhxm/emergency-management-of-severe-and-moderately-severely-symptomatic-hyponatraemia-in-adult-patients-2022.pdf",
@@ -1471,6 +1561,19 @@
         "local_compounded_preparation": "owner_confirmed_prepared3percent_available",
         "local_preparation_fully_validated": false,
         "clinical_release": "CLINICALLY_PENDING"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line. The 2026 European hyponatraemia guideline has no final version yet and stays under follow-up."
       }
     },
     "potassium-emergencies": {
@@ -1626,7 +1729,7 @@
       "priority": "high",
       "primary_source": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
       "stored_version": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "ACEP2026 parts1/2 compared in full accessible PDFs for the module scope; RCEM2022 remains dose source. Staffing differences, GLP1 risk, monitoring and recovery reconciled; credentialing/local policy remains required.",
       "focused_review": {
@@ -1637,9 +1740,17 @@
       },
       "primary_source_url": "https://www.acmt.net/wp-content/uploads/2026/08/Part-2-Unscheduled-Procedural-Sedation.pdf",
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "question": "N6-REF-20261224",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "diabetic-ketoacidosis-hhs": {
@@ -1673,8 +1784,8 @@
     "acid-base-emergencies": {
       "priority": "high",
       "primary_source": "SRLF/SFMU metabolic acidosis recommendations; ATS Interpretation of ABGs; MSD primary changes and compensation table; NIST units table; BICARICU-2 randomized clinical trial",
-      "stored_version": "Unit/convention and conditional-inference reconciliation2026-11-13; SRLF/SFMU2019, ATS/MSD physiology, NIST, BICARICU-2",
-      "last_checked": "2026-12-15",
+      "stored_version": "Unit/convention and conditional-inference reconciliation2026-11-13; SRLF/SFMU2019, ATS/MSD physiology, NIST, BICARICU-2; SODa-BIC 2026 (doi:10.1056/NEJMoa2600526), abstract only; Kitisin 2026 meta-analysis (doi:10.1007/s00134-026-08602-3)",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "GREEN physiological/manual unit-aware reference;local analyzer profile remains unverified and separate. Owner-authorized review;GREEN is reference review only,not prospective clinical validation. Governance metadata reconciled 2026-11-20: the 19 acute contracts were accepted and enabled within their recorded scope on 2026-11-16; case-specific controls remain active. Evidence review date unchanged.",
       "primary_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6695455/",
@@ -1683,6 +1794,19 @@
         "outcome": "green",
         "report": "qa/NINE_SELECTED_MODULES_REVIEW_2026-11-14.json",
         "reason": "GREEN physiological/manual unit-aware reference;local analyzer profile remains unverified and separate."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225 and ACI-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "SODa-BIC 2026 (abstract only) and the 2026 bicarbonate meta-analysis added with the approved wording. 2R-AB01 is unchanged. No dose, status or review-window change."
       }
     },
     "blood-gas-image": {
@@ -1999,7 +2123,7 @@
       "primary_source": "ACG Acute Liver Failure2023; AASLD current educational review; historical AASLD position2011",
       "primary_source_url": "https://doi.org/10.14309/ajg.0000000000002340",
       "stored_version": "ACG Acute Liver Failure2023; AASLD current educational review; historical AASLD position2011",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Update NAC reference for adult non-acetaminophen ALF; preserve immediate APAP treatment, INR restraint and early transplant contact. Owner explicitly accepts corresponding circuit and requests GREEN. No staffing, on-site resources, transfer guarantee or nominal specialist sign-off inferred.",
       "focused_review": {
@@ -2010,9 +2134,17 @@
         "limitations": "Original ACG guideline PDF hosted by professional society, official ACG listing and AASLD educational page. Do not label listing-access date as new2026 guideline."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "question": "N6-REF-20261224",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "acute-musculoskeletal-pain": {
@@ -2072,7 +2204,7 @@
       "primary_source": "ASAM alcohol withdrawal management; UK DHSC alcohol treatment chapter10; UK DHSC alcohol treatment chapter16",
       "primary_source_url": "https://www.asam.org/docs/default-source/quality-science/the_asam_clinical_practice_guideline_on_alcohol-1.pdf",
       "stored_version": "ASAM2020; UK DHSC alcohol guidelines2025 updatedApril2026; selected stratified thiamine reference",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-requested review/validation within ongoing GREEN workflow completed for adult reference scope. Clinical source comparison and targeted technical verification; no local drug presentation, independent professional signature or prospective diagnostic validation inferred. Existing medication contracts and global CLINICALLY_PENDING preserved.",
       "focused_review": {
@@ -2103,13 +2235,26 @@
           }
         ],
         "technical_qa": "PASS:622Python/434frontend/4guides/7checks; final wording421+5/4 PASS"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "altered-consciousness": {
       "priority": "high",
       "primary_source": "ACR Altered Mental Status, Coma, Delirium and Psychosis; AHA adult and pediatric special circumstances of resuscitation; ASAM glucose/thiamine timing",
       "stored_version": "ACR2024; AHA2025 special circumstances; ASAM2020 glucose/thiamine timing",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "primary_source_url": "https://acsearch.acr.org/docs/3102409/Narrative/",
       "note": "Owner-requested review/validation within ongoing GREEN workflow completed for adult reference scope. Clinical source comparison and targeted technical verification; no local drug presentation, independent professional signature or prospective diagnostic validation inferred. Existing medication contracts and global CLINICALLY_PENDING preserved.",
@@ -2141,6 +2286,19 @@
           }
         ],
         "technical_qa": "PASS:622Python/434frontend/4guides/7checks; final wording421+5/4 PASS"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "chest-xray": {
@@ -2303,7 +2461,7 @@
       "priority": "high",
       "primary_source": "S3 epidermal necrolysis2024; Japanese2025 supplement; international adult DRESS consensus",
       "stored_version": "current syndrome-specific guidance reviewed 2026; focused review2026-11-14",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Explicit owner-authorized review and GREEN reference framework. Critical source boundaries reconciled; no local stock/product/transfer certification or independent specialist signature inferred.19 blocked medication contracts and CLINICALLY_PENDING retained.",
       "focused_review": {
@@ -2334,13 +2492,26 @@
         ],
         "limitations": "GREEN current reference framework only; not independently authenticated specialty/pharmacy signatures, product/operational certification or prospective diagnostic validation"
       },
-      "primary_source_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/ddg.15515"
+      "primary_source_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/ddg.15515",
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
+      }
     },
     "device-complications": {
       "priority": "high",
       "primary_source": "HRS lead management/extraction2026; AHA CIED2024; RCUK special circumstances2025",
       "stored_version": "current society guidance reviewed 2026; focused review2026-11-14",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Explicit owner-authorized review and GREEN reference framework. Critical source boundaries reconciled; no local stock/product/transfer certification or independent specialist signature inferred.19 blocked medication contracts and CLINICALLY_PENDING retained.",
       "focused_review": {
@@ -2366,7 +2537,20 @@
         ],
         "limitations": "GREEN current reference framework only; not independently authenticated specialty/pharmacy signatures, product/operational certification or prospective diagnostic validation"
       },
-      "primary_source_url": "https://www.heartrhythmjournal.com/article/S1547-5271%2826%2902264-2/fulltext"
+      "primary_source_url": "https://www.heartrhythmjournal.com/article/S1547-5271%2826%2902264-2/fulltext",
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225 and COR-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Warning about published corrections whose content was not read, with the approved wording. No dose, status or review-window change."
+      }
     },
     "dvt": {
       "priority": "standard",
@@ -2511,7 +2695,7 @@
       "priority": "high",
       "primary_source": "UK Kidney Association hyperkalaemia guideline; ISMP high-alert medicines in acute care",
       "stored_version": "UpdatedJuly2026; stated review dateOctober2026; 2024list; existing medication-safety review2026-11-13",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "primary_source_url": "https://guidelines.ukkidney.org/hyperkalaemia/",
       "note": "GREEN for source-reconciled adult initial assessment/routing or cross-cutting safety framework, under the owner-requested review/validation workflow. No independent specialist signature, prospective validation, local resources/product guarantee or child-module/procedure promotion inferred. Preserve global CLINICALLY_PENDING and19 blocked medication contracts.",
@@ -2537,13 +2721,26 @@
           }
         ],
         "technical_qa": "PASS:632Python/434frontend/4guides/7checks; browser NOT RUN"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "emergency-infectious-diseases": {
       "priority": "high",
       "primary_source": "Surviving Sepsis Campaign adult sepsis/shock guideline; CDC core infection prevention and control practices; DGS Sistema Nacional de Vigilancia Epidemiologica; IDSA asymptomatic bacteriuria guideline",
       "stored_version": "2026-03-23; Current official online guidance; Current official service page; historical implementation references identified; 2019",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "primary_source_url": "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
       "note": "GREEN for source-reconciled adult initial assessment/routing or cross-cutting safety framework, under the owner-requested review/validation workflow. No independent specialist signature, prospective validation, local resources/product guarantee or child-module/procedure promotion inferred. Preserve global CLINICALLY_PENDING and19 blocked medication contracts.",
@@ -2583,6 +2780,19 @@
           }
         ],
         "technical_qa": "PASS:632Python/434frontend/4guides/7checks; browser NOT RUN"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line. The CDC and DGS pages were not checked on this date."
       }
     },
     "emergency-procedures": {
@@ -2609,7 +2819,7 @@
       "priority": "high",
       "primary_source": "WHO intravascular catheter infection prevention part2 central venous catheters; WHO intravascular catheter infection prevention partI peripheral catheters; Joint Commission Universal Protocol",
       "stored_version": "2026-05-28; 2024-05-12; Current official poster/FAQ;2025standards excerpt",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "GREEN for source-reconciled adult initial assessment/routing or cross-cutting safety framework, under the owner-requested review/validation workflow. No independent specialist signature, prospective validation, local resources/product guarantee or child-module/procedure promotion inferred. Preserve global CLINICALLY_PENDING and19 blocked medication contracts.",
       "catalog_implementation_review": {
@@ -2650,13 +2860,26 @@
           }
         ],
         "technical_qa": "PASS:632Python/434frontend/4guides/7checks; browser NOT RUN"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line. The WHO pages were not checked on this date."
       }
     },
     "endocrine-metabolic": {
       "priority": "high",
       "primary_source": "Society for Endocrinology adrenal crisis guidance; JBDS-IP hospital hypoglycemia in adults with diabetes; Society for Endocrinology emergency pituitary apoplexy guidance; European Journal of Endocrinology pituitary apoplexy update",
       "stored_version": "Current official emergency page; RevisedJanuary2023; 2016; 2026;volume194(2)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "primary_source_url": "https://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/",
       "note": "GREEN for source-reconciled adult initial assessment/routing or cross-cutting safety framework, under the owner-requested review/validation workflow. No independent specialist signature, prospective validation, local resources/product guarantee or child-module/procedure promotion inferred. Preserve global CLINICALLY_PENDING and19 blocked medication contracts.",
@@ -2696,13 +2919,26 @@
           }
         ],
         "technical_qa": "PASS:632Python/434frontend/4guides/7checks; browser NOT RUN"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line. The Society for Endocrinology website was not checked on this date."
       }
     },
     "ent-emergencies": {
       "priority": "high",
       "primary_source": "ENTUK/BLA adult acute severe sore throat guideline; Oxford University Hospitals serious deep neck space infection guidance; AAO-HNSF clinical practice guideline epistaxis; NICE NG98 adult hearing loss recommendations",
       "stored_version": "Current hosted document; revision date not established; Reviewed2025-05-01; 2020; 2018guideline; current official recommendations checked",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "primary_source_url": "https://www.entuk.org/_userfiles/pages/files/resources/adult_sore_throat_clinical_guideline.pdf",
       "note": "GREEN for source-reconciled adult initial assessment/routing or cross-cutting safety framework, under the owner-requested review/validation workflow. No independent specialist signature, prospective validation, local resources/product guarantee or child-module/procedure promotion inferred. Preserve global CLINICALLY_PENDING and19 blocked medication contracts.",
@@ -2742,13 +2978,26 @@
           }
         ],
         "technical_qa": "PASS:632Python/434frontend/4guides/7checks; browser NOT RUN"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "environmental-emergencies": {
       "priority": "high",
       "primary_source": "ERC/RCUK special circumstances in resuscitation; Wilderness Medical Society heat illness guideline",
       "stored_version": "2025-10-27; 2024Update",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "primary_source_url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
       "note": "GREEN for source-reconciled adult initial assessment/routing or cross-cutting safety framework, under the owner-requested review/validation workflow. No independent specialist signature, prospective validation, local resources/product guarantee or child-module/procedure promotion inferred. Preserve global CLINICALLY_PENDING and19 blocked medication contracts.",
@@ -2774,6 +3023,19 @@
           }
         ],
         "technical_qa": "PASS:632Python/434frontend/4guides/7checks; browser NOT RUN"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "geriatric-emergencies": {
@@ -2846,8 +3108,8 @@
     "hematology-oncology": {
       "priority": "high",
       "primary_source": "NICE CG151 neutropenic sepsis recommendations; BSH updated tumour lysis syndrome guideline; EMA Fasturtec Portuguese product information; ATS Scholar management of leukostasis in AML",
-      "stored_version": "2012guideline; current official text checked; 2025-09-03; page reviewed2025-12-08; Current retrieved Portuguese RCM; Online2025-11-06; issueDecember2025",
-      "last_checked": "2026-12-15",
+      "stored_version": "2012guideline; current official text checked; 2025-09-03; page reviewed2025-12-08; Current retrieved Portuguese RCM; Online2025-11-06; issueDecember2025; MASCC 2026 febrile neutropenia with checkpoint inhibitors (doi:10.1007/s00520-026-11045-7)",
+      "last_checked": "2026-12-25",
       "status": "green",
       "primary_source_url": "https://www.nice.org.uk/guidance/cg151/resources/neutropenic-sepsis-prevention-and-management-in-people-with-cancer-pdf-35109626262469",
       "note": "GREEN for source-reconciled adult initial assessment/routing or cross-cutting safety framework, under the owner-requested review/validation workflow. No independent specialist signature, prospective validation, local resources/product guarantee or child-module/procedure promotion inferred. Preserve global CLINICALLY_PENDING and19 blocked medication contracts.",
@@ -2887,6 +3149,19 @@
           }
         ],
         "technical_qa": "PASS:632Python/434frontend/4guides/7checks; browser NOT RUN"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225 and HEM-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "MASCC 2026 position on febrile neutropenia with checkpoint inhibitors added with the approved wording. The printed prednisolone example is not executable as a regimen. No dose, status or review-window change."
       }
     },
     "infective-endocarditis": {
@@ -2961,8 +3236,8 @@
     "non-coronary-chest-pain": {
       "priority": "high",
       "primary_source": "AHA/ACC chest pain evaluation guideline; ACC ED acute chest pain expert consensus decision pathway; ESC myocarditis/pericarditis guideline",
-      "stored_version": "2021; 2022; 2025-08-29",
-      "last_checked": "2026-12-15",
+      "stored_version": "2021; 2022; 2025-08-29; AUGIS 2026 esophageal perforation (doi:10.1093/bjsopen/zrag184)",
+      "last_checked": "2026-12-25",
       "status": "green",
       "primary_source_url": "https://www.jacc.org/doi/full/10.1016/j.jacc.2021.07.053",
       "note": "Owner-requested review/validation in ongoing GREEN workflow. Adult assessment, safety and disposition framework; no universal drug recipe. No independent specialist signature, local stock/resource guarantee or prospective clinical validation inferred. Preserve broader clinical-image gate,19 blocked medication contracts and global CLINICALLY_PENDING.",
@@ -2995,6 +3270,19 @@
           }
         ],
         "technical_qa": "PASS:638Python/434frontend/4guides/7checks; browser NOT RUN; no visual-accuracy validation"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225 and NCP-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "AUGIS 2026 consensus on esophageal perforation before transfer added with the approved wording, without drug doses. No dose, status or review-window change."
       }
     },
     "observation-discharge": {
@@ -3040,8 +3328,8 @@
       "priority": "high",
       "primary_source": "College of Optometrists chemical eye trauma CMG; AAO open-globe assessment/preoperative management; AAO-hosted EyeWiki chemical injury clinical resource; College of Optometrists primary angle closure CMG; AHA central retinal artery occlusion scientific statement; AAO posterior vitreous detachment/retinal breaks/lattice PPP; College of Optometrists orbital/preseptal cellulitis CMG; College of Optometrists postoperative endophthalmitis CMG; BSR giant cell arteritis executive summary",
       "primary_source_url": "https://www.college-optometrists.org/clinical-guidance/clinical-management-guidelines/trauma_chemical",
-      "stored_version": "Updated2026-03-13; 2020professional review; current indexed page checked; Current professional educational resource; Updated2026-09-01,version18; 2021-03-08; Published2025; current primary journal/index checked; Current official summary; exact revision not asserted; Current official summary; exact revision not asserted; 2020",
-      "last_checked": "2026-12-15",
+      "stored_version": "Updated2026-03-13; 2020professional review; current indexed page checked; Current professional educational resource; Updated2026-09-01,version18; 2021-03-08; Published2025; current primary journal/index checked; Current official summary; exact revision not asserted; Current official summary; exact revision not asserted; 2020; TenCRAOS 2026 (doi:10.1056/NEJMoa2508515) and THEIA 2025 (doi:10.1016/S1474-4422(25)00308-4), abstracts only",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-requested review/validation in ongoing GREEN workflow. Adult assessment, safety and disposition framework; no universal drug recipe. No independent specialist signature, local stock/resource guarantee or prospective clinical validation inferred. Preserve broader clinical-image gate,19 blocked medication contracts and global CLINICALLY_PENDING.",
       "focused_review": {
@@ -3115,6 +3403,19 @@
           }
         ],
         "technical_qa": "PASS:638Python/434frontend/4guides/7checks; browser NOT RUN; no visual-accuracy validation"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225 and OFT-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "TenCRAOS and THEIA (IV thrombolysis in central retinal artery occlusion) added with the approved wording. Only the abstracts were read. No dose, status or review-window change."
       }
     },
     "ophthalmology-image": {
@@ -3155,7 +3456,7 @@
       "primary_source": "NICE non-complex and complex fracture guidance plus specialty standards",
       "primary_source_url": "https://www.nice.org.uk/guidance/ng38",
       "stored_version": "NICE NG37/NG38 current online review 2026",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "GREEN NICE NG37/NG38 reference reconciliation. Owner-authorized review;GREEN is reference review only,not prospective clinical validation. Governance metadata reconciled 2026-11-20: the 19 acute contracts were accepted and enabled within their recorded scope on 2026-11-16; case-specific controls remain active. Evidence review date unchanged.",
       "focused_review": {
@@ -3163,6 +3464,19 @@
         "outcome": "green",
         "report": "qa/NINE_SELECTED_MODULES_REVIEW_2026-11-14.json",
         "reason": "GREEN NICE NG37/NG38 reference reconciliation."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "other-clinical-image": {
@@ -3290,7 +3604,7 @@
       "priority": "high",
       "primary_source": "ACEP severe agitation clinical policy; ACEP adult psychiatric patient clinical policy; NICE NG10 violence and aggression; NICE NG225 self-harm; EMA olanzapine product information; Portugal Lei35/2023 mental health law",
       "stored_version": "Approved2023; publishedJanuary2024; April2017; 2015guideline; current official recommendation text checked; 2022guideline; current recommendations checked; EPAR product information updated2026-02-27; Published2023-07-21; original official text consulted",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "primary_source_url": "https://www.acep.org/siteassets/new-pdfs/clinical-policies/severe-agitation-cp.pdf",
       "note": "Owner-requested review/validation in ongoing GREEN workflow. Adult assessment, safety and disposition framework; no universal drug recipe. No independent specialist signature, local stock/resource guarantee or prospective clinical validation inferred. Preserve broader clinical-image gate,19 blocked medication contracts and global CLINICALLY_PENDING.",
@@ -3344,6 +3658,19 @@
           }
         ],
         "technical_qa": "PASS:638Python/434frontend/4guides/7checks; browser NOT RUN; no visual-accuracy validation"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line. NICE NG10 is being updated; the 2015 edition remains in force."
       }
     },
     "rhabdomyolysis": {
@@ -3417,7 +3744,7 @@
       "primary_source": "NICE Self-harm: assessment, management and preventing recurrence",
       "primary_source_url": "https://www.nice.org.uk/guidance/ng225/chapter/recommendations",
       "stored_version": "NICE NG225 2022 current recommendations",
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-24",
       "status": "green",
       "note": "Risk scales must not be used alone to predict suicide or decide discharge.",
       "focused_review": {
@@ -3427,9 +3754,17 @@
         "limitations": "Bibliographic evidence status only; existing local/professional release gates retained."
       },
       "bibliographic_check": {
-        "date": "2026-12-13",
-        "record": "qa/C49_VIGENCIA_20261213.json",
-        "scope": "stored_reference_only"
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-24",
+        "record": "qa/TOXICOLOGY_BURNS_OTHER_REFERENCE_REVIEW_20261224.md",
+        "question": "N6-REF-20261224",
+        "answer": "yes",
+        "response_literal": "sí a todo",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "syncope-falls-frailty": {
@@ -3644,7 +3979,7 @@
       "primary_source": "ERC/RCUK adult advanced life support",
       "primary_source_url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
       "stored_version": "ERC2025; RCUK published2025-10-27",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Source-reconciled clinical reference GREEN in owner-requested ten-module validation workflow. Selected guideline variants and corrected safety discrepancies are explicit. Not independent pediatric/specialist/pharmacy sign-off, local product/equipment/transfer certification, prospective validation or approval of unmodelled calculator timing exceptions. Preserve19 blocked medication contracts and global CLINICALLY_PENDING.",
       "focused_review": {
@@ -3662,6 +3997,19 @@
         ],
         "technical_qa": "PASS:650Python/434frontend/4guides/7checks; browser NOT RUN; operational gates remain",
         "operational_validation": "Not independently established by this source review; existing local product, equipment, EEG/PICU and clinician/team release requirements remain where applicable"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225 and COR-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Warning about published corrections whose content was not read, with the approved wording. No dose, status or review-window change."
       }
     },
     "adult-cardiac-arrest": {
@@ -3669,7 +4017,7 @@
       "primary_source": "ERC/RCUK adult advanced life support",
       "primary_source_url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
       "stored_version": "ERC2025; RCUK published2025-10-27",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Source-reconciled clinical reference GREEN in owner-requested ten-module validation workflow. Selected guideline variants and corrected safety discrepancies are explicit. Not independent pediatric/specialist/pharmacy sign-off, local product/equipment/transfer certification, prospective validation or approval of unmodelled calculator timing exceptions. Preserve19 blocked medication contracts and global CLINICALLY_PENDING.",
       "focused_review": {
@@ -3688,6 +4036,19 @@
         "technical_qa": "PASS:650Python/434frontend/4guides/7checks; browser NOT RUN; operational gates remain",
         "operational_validation": "Not independently established by this source review; existing local product, equipment, EEG/PICU and clinician/team release requirements remain where applicable",
         "calculator_limit": "Existing generic drug calculator does not encode the monitored stacked-shock timing exception; no calculator-timing validation or automatic activation claimed"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225, COR-01, PCR-01 and PCR-02",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Warning about published corrections whose content was not read, with the approved wording. BIHCA and LOGICAL 2026 added from their abstracts, and the ILCOR 2026 annual summary from its pre-publication manuscript, all with the approved wording. The ERC, RCUK and AHA lines are unchanged. No dose, status or review-window change."
       }
     },
     "pediatric-arrhythmias": {
@@ -3773,7 +4134,7 @@
       "primary_source": "ERC 2025 resuscitation guidance and cause-specific authoritative pathways indexed in router",
       "primary_source_url": "https://www.erc.edu/science-research/guidelines/guidelines-2025/",
       "stored_version": "Focused shock phenotype and routing audit 2026-09-28; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14); ESICM circulatory shock and hemodynamic monitoring consensus 2014 (doi:10.1007/s00134-014-3525-z; 2014, older consensus) added as supporting source 2026-12-17",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Phenotype/source-control and dynamic reassessment framework reconciled with current SSC2026 and existing cause-specific routes; no universal sepsis volume/pressor order for undifferentiated shock. Owner requested review/validation2026-11-14; reference GREEN does not certify local products, competency, specialist/pharmacy signatures or prospective clinical release. Owner decision 2026-12-17: ESICM 2014 added as supporting source (older consensus, not an updated guideline); statements without located guideline support are marked as practice in the module; status unchanged.",
       "review_2026_11_14": {
@@ -3781,6 +4142,19 @@
         "report": "qa/TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14.json",
         "operational_release": false,
         "technical_qa": "664Python/434frontend/4guides/7global PASS;14 new regressions"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line. ESICM 2025 is cited from its manuscript; the final version (doi:10.1007/s00134-025-08137-z) was not compared with it."
       }
     },
     "pediatric-shock": {
@@ -3802,8 +4176,8 @@
       "priority": "high",
       "primary_source": "Surviving Sepsis Campaign 2026 (Crit Care Med 2026, doi:10.1097/CCM.0000000000007075); SSC 2021; US product labels (norepinephrine, Vasostrict, epinephrine, dopamine, dobutamine, milrinone, phenylephrine, Giapreza); EU/UK SmPC (noradrenaline, Simdax)",
       "primary_source_url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
-      "stored_version": "SSC adult 2026 + current product labels; v1.36 consolidation review 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
-      "last_checked": "2026-12-15",
+      "stored_version": "SSC adult 2026 + current product labels; v1.36 consolidation review 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14); VASSPR 2026 (doi:10.1001/jama.2026.21333)",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Seven-point documentary reconciliation closed with explicit owner local acceptance. Exact source limits and separate-lumen defaults retained; no universal stability certification, prospective validation or automatic contract release.",
       "review_2026_11_14": {
@@ -3855,6 +4229,19 @@
         "outcome": "green",
         "report": "qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.json",
         "scope": "Seven-point documentary reconciliation and owner-declared local acceptance; not prospective validation or unrestricted preparation/Y-site approval"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225 and VAS-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "VASSPR 2026 added as trial data with the approved wording; it sets no vasopressin threshold. The levosimendan text changed on 2026-12-24 under its own owner decisions and records, outside this review. No dose, status or review-window change."
       }
     },
     "icu-sedation-analgesia-infusions": {
@@ -3862,7 +4249,7 @@
       "primary_source": "SCCM PADIS 2018 (Crit Care Med 2018;46:e825-e873) and PADIS 2025 focused update (Crit Care Med 2025;53:e711-e727); EU/UK SmPC (Dexdor, remifentanil, midazolam, fentanyl, Ketalar); US Diprivan label; KSCCM 2021 PADIS opioid table",
       "primary_source_url": "https://sccm.org/clinical-resources/guidelines/guidelines/focused-update-padis-guideline",
       "stored_version": "SCCM PADIS 2018 + 2025 focused update + current product information; v1.36 consolidation review 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Seven-point documentary reconciliation closed with explicit owner local acceptance. Exact source limits and separate-lumen defaults retained; no universal stability certification, prospective validation or automatic contract release.",
       "review_2026_11_14": {
@@ -3914,6 +4301,19 @@
         "outcome": "green",
         "report": "qa/INFUSION_SEVEN_POINT_CLOSURE_2026-11-14.json",
         "scope": "Seven-point documentary reconciliation and owner-declared local acceptance; not prospective validation or unrestricted preparation/Y-site approval"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line. The European product labels were not checked on this date."
       }
     },
     "pediatric-emergency-medications": {
@@ -4666,7 +5066,7 @@
       "primary_source": "Canonical multi-source registry: current specialty guidelines and original/validated score definitions; key anchors include AHA/ASA stroke, RCP NEWS2, SCCM Phoenix pediatric sepsis, NICE GCS/head injury, ESC PE/ACS and validated original score publications",
       "primary_source_url": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/",
       "stored_version": "Central registry v1.0 created 2026-10-03",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Entrada manual o importación revisada de PDF con texto, TXT o analítica pegada en los 13 formularios interactivos. El médico selecciona la muestra, completa los campos y solicita el cálculo. GRACE conserva su derivación oficial. Los PDF escaneados requieren transcripción. La precisión en informes reales por centro sigue sin cuantificar. El alcance excluye la validación clínica prospectiva.",
       "focused_review": {
@@ -4687,6 +5087,19 @@
         "decision": "D6 VERDE",
         "scope": "Cotejo parcial del 2026-12-15 sobre los 13 formularios. Seis con su fuente registrada (news2, sofa, sofa-2, curb65, glasgow-coma, years-pe). Cinco con fuente alternativa porque la registrada no abrió (perc, wells-dvt, wells-pe, glasgow-blatchford, nihss). heart según la decisión N1. grace-2 sin comprobar: gracescore.org no respondió. Sin verificar: población de validación, texto de interpretación, las 122 escalas sin formulario y las 45 fórmulas. Abiertos: R11 (NIHSS, ítems con UN) y R12 (Glasgow-Blatchford, urea 25 mmol/L).",
         "follow_up": "R11 subsequently checked against the NINDS 2024 instrument. R12 remains open."
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/ADULT_GENERAL_REFERENCE_REVIEW_20261225.md",
+        "question": "N7-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; long supplements were not compared again line by line."
       }
     },
     "pediatric-outpatient-medications": {
