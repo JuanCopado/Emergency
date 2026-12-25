@@ -105,6 +105,9 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     setDose(initialDose(d));
     setRate('');
     setBolusCheck('');
+    // The amount and volume typed for one drug are never offered for another.
+    setCustomAmount('');
+    setCustomVolume('');
     setCustomAmountUnit(d.doseUnit.startsWith('units') ? 'units' : 'mg');
     const td = titrationDefaults(d);
     setTFrom(String(td.from));
