@@ -46,6 +46,12 @@ describe('levosimendan: the app says what the accepted canon says', () => {
     expect(canon).toContain('assess the response with the loading dose or within 30--60 minutes');
     expect(cautions).toContain('assess the response with the loading dose or within 30-60 minutes');
   });
+  it('says how long the effects last after stopping, in canon and app', () => {
+    const cautions = drug.cautions.join(' ');
+    const rest = 'partly because of active metabolites, so they can continue after the infusion is stopped; the exact duration of all of them has not been determined';
+    expect(canon).toContain(`hemodynamic effects generally last 7--10 days, ${rest}`);
+    expect(cautions).toContain(`hemodynamic effects generally last 7-10 days, ${rest}`);
+  });
   it('keeps the dose', () => {
     expect(drug.dosing.loading).toMatchObject({ doseMin: 6, doseMax: 12, durationMin: 10, optional: true });
     expect(drug.dosing.range).toMatchObject({ min: 0.05, max: 0.2 });
