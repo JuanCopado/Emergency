@@ -4,13 +4,8 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-<<<<<<< HEAD
-      "sha256_lf": "af150e71aaaee195cdda75fbcd0de3825323a2ea26d1b2979b8b91e3f5084252",
-      "bytes_lf": 15486
-=======
-      "sha256_lf": "fe96330418db7cd25f87d9c38182cccab206c5d6036e4cef41aa0708d629d994",
-      "bytes_lf": 15438
->>>>>>> claude/imp12-3o-3p-canon
+      "sha256_lf": "4f6025b13112a95bf7f7225b1ccb84541374adaabe2793bc0602d61be433da7c",
+      "bytes_lf": 15594
     },
     "clinical/modules/cardiovascular.md": {
       "sha256_lf": "4b72881fad2e3551c8b6cbc4cbb4ed3de77285e54d1b9551f8e99f81c68341c9",
