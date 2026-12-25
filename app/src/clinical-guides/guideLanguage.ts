@@ -4,20 +4,26 @@ import { sourceTargets } from './inlineSourceParts';
 
 /**
  * Issue #209 (owner, 07/12/2026): the treatment of a guide follows the ACTIVE language of Emergency.
- * Coverage per (guide, language) is one of three states, never inferred from the UI language scope:
+ * Coverage per (guide, language) is one of four states, never inferred from the UI language scope:
  *  - complete: canonical text in that language, or a translation with a recorded clinical review;
  *  - pending: no verified complete treatment in that language (a machine draft may exist and is labelled);
- *  - blocked: a draft exists but its canonical source changed or its numbers/identifiers no longer match.
+ *  - partial (owner, 23/12/2026, #209/8018410592): the source only GAINED blocks. Every drafted block is still in it, word for word
+ *    and in order; the new ones have no translation and are reported in place, never omitted silently. `blocks` stays undefined,
+ *    so a consumer that needs the whole treatment (potassium check) keeps treating the draft as unavailable.
+ *  - blocked: a draft exists but a block it translates changed or left the source, or its numbers/identifiers no longer match.
  * No silent fallback: text in another language is only shown when the user chooses it.
  */
-export type Coverage = 'complete' | 'pending' | 'blocked';
+export type Coverage = 'complete' | 'pending' | 'partial' | 'blocked';
 export type TranslationReview = 'machine_draft_unreviewed' | 'clinically_reviewed';
 type TranslationLocale = { review: TranslationReview; translatedBy: string; date: string; reviewedBy: string | null; blocks: { source: string; text: string }[] };
-export type TranslationFile = { guideId: string; sourcePath: string; sourceLanguage: string; locales: Record<string, TranslationLocale> };
+/** `retired`: translations withdrawn by hand because their source block left the canon; each one keeps its hash, date and reason. */
+export type TranslationFile = { guideId: string; sourcePath: string; sourceLanguage: string; retired?: { source: string; date: string; reason: string }[]; locales: Record<string, TranslationLocale> };
 export type GuideLanguageState = {
   coverage: Coverage;
-  reason: 'source_language' | 'reviewed' | 'draft' | 'no_translation' | 'source_changed' | 'protected_tokens_mismatch';
+  reason: 'source_language' | 'reviewed' | 'draft' | 'draft_partial' | 'no_translation' | 'source_changed' | 'protected_tokens_mismatch';
   blocks?: string[];
+  /** Only when coverage is 'partial': one entry per canonical block, in canonical order; `text` is null where no translation exists. */
+  partial?: { source: string; text: string | null }[];
   date?: string;
   sourceLanguage: string;
 };
@@ -80,9 +86,14 @@ export function guideLanguageState(guide: Pick<CanonicalGuide, 'id' | 'sectionBo
   const entry = file?.locales[lang];
   if (!entry) return { coverage: 'pending', reason: 'no_translation', sourceLanguage };
   const source = canonicalBlocks(guide.sectionBody);
-  if (source.length !== entry.blocks.length || source.some((block, i) => blockHash(block) !== entry.blocks[i]?.source)) return { coverage: 'blocked', reason: 'source_changed', sourceLanguage };
+  // Walk the source once: each drafted block must reappear unchanged and in order. A source block that is not the next drafted
+  // one is new (null). If the walk ends with drafted blocks left over, one of them changed, moved or was removed: block it all.
+  let next = 0;
+  const drafted = source.map((block) => (blockHash(block) === entry.blocks[next]?.source ? entry.blocks[next++]! : null));
+  if (!entry.blocks.length || next !== entry.blocks.length) return { coverage: 'blocked', reason: 'source_changed', sourceLanguage };
   for (const [i, block] of source.entries()) {
-    const text = entry.blocks[i]?.text;
+    if (!drafted[i]) continue;
+    const text = drafted[i].text;
     if (typeof text !== 'string' || !text.trim() || protectedTokens(block) !== protectedTokens(text)) {
       return { coverage: 'blocked', reason: 'protected_tokens_mismatch', sourceLanguage };
     }
@@ -91,6 +102,9 @@ export function guideLanguageState(guide: Pick<CanonicalGuide, 'id' | 'sectionBo
     if (expected.length !== actual.length || expected.some((url, j) => url !== actual[j])) {
       return { coverage: 'blocked', reason: 'protected_tokens_mismatch', sourceLanguage };
     }
+  }
+  if (drafted.includes(null)) {
+    return { coverage: 'partial', reason: 'draft_partial', partial: source.map((block, i) => ({ source: block, text: drafted[i]?.text ?? null })), date: entry.date, sourceLanguage };
   }
   const blocks = entry.blocks.map((block) => block.text);
   if (entry.review === 'clinically_reviewed' && typeof entry.reviewedBy === 'string' && entry.reviewedBy.trim()) return { coverage: 'complete', reason: 'reviewed', blocks, date: entry.date, sourceLanguage };
