@@ -166,20 +166,20 @@ function procedureMatches(text: string): ProcedureRow[] {
 }
 
 const WEIGHT_AFTER = String.raw`kg|kilo|quilo|公斤|(?:, ?)?(?:o|ó|u|ou|or|oder|vs\.?|versus) [^.;\d]{0,20}\d|或`, AGE_AFTER = String.raw`-?\s?(?:a(?:ños?|nos?|ñ)?(?![\p{L}\p{N}])|y(?:ears?|rs?|\/?o)|岁|mes|month|mos?(?![\p{L}\p{N}])|个月)`;
-// A dose to confirm is always a rate: «furosemida 5 mg» is not a mention of 5 mcg/min.
-const RATE_AFTER = /^\s*(?:mcg|μg|ug|microgr\p{L}*|mg|miligr\p{L}*|milligr\p{L}*|ng|ui?|units?|微克|毫克)\s*(?:\/|por|per|公斤)/iu, DOSE_FIGURE = /(?<![\p{N}.,])\p{Nd}+(?:[.,．，]\p{Nd}+)?(?![\p{N}]|[.,]\p{N})/gu;
+// A dose to confirm is always a rate per minute or hour: neither «furosemida 5 mg» nor «omeprazol 5 mg/24 h» is a mention of 5 mcg/min.
+const RATE_FIGURE = /(?<![\p{N}.,])(\p{Nd}+(?:[.,]\p{Nd}+)?)\s*(?:mcg|[uμ]g|microgr\p{L}*|mg|mili?gr\p{L}*|milligr\p{L}*|ng|ui?|units?|微克|毫克)\s*(?:(?:\/|por|per)\s*)?(?:(?:kgs?|[kq]uilo\p{L}*|公斤)\s*(?:(?:\/|por|per)\s*)?)?(?:min(?:ut\p{L}*)?(?!\p{L})|h(?:r|ora|our)?s?(?!\p{L})|分|小?时)/gu;
 const inOneLine = (query: string): string => query.normalize('NFC').replace(/\s+/gu, ' ');
 function quoteFigure(query: string, raw: string, unit: string): string {
   const text = inOneLine(query);
   // The first figure of "72 o 80 kg" has no unit of its own. "72,5" was read as 72.5 and is quoted as written.
   const figure = new RegExp(`(?<![\\p{N}.,])${escapeRe(raw).replace('\\.', '[.,]')}(?![\\p{N}]|[.,]\\p{N})\\s*(?=${unit})`, 'giu');
-  return quoteMentions(text, [...text.matchAll(figure)]);
+  return quoteMentions(text, [...text.matchAll(figure)].map(mention => [mention.index!, mention.index! + mention[0].length]));
 }
 /** The written words around every mention of a figure (up to 120 characters before and 80 after it, as in the history and the plan); without one, the whole text. */
-function quoteMentions(text: string, mentions: RegExpMatchArray[]): string {
+function quoteMentions(text: string, mentions: [number, number][]): string {
   const spans: [number, number][] = [];
-  for (const mention of mentions) {
-    const from = Math.max(0, mention.index! - 120), to = Math.min(text.length, mention.index! + mention[0].length + 80), last = spans.at(-1);
+  for (const [start, end] of mentions) {
+    const from = Math.max(0, start - 120), to = Math.min(text.length, end + 80), last = spans.at(-1);
     if (last && from <= last[1]) last[1] = to; else spans.push([from, to]);
   }
   if (!spans.length) spans.push([0, text.length]);
@@ -191,11 +191,17 @@ export const withoutScoreFigure = (text: string) => text.replace(/(?<![\p{L}\p{N
 
 /** `confirmedWeight`: the entry of `weightOptions` the physician confirmed. Any other value is ignored. `confirmedAge`: the age read is the patient's. */
 const quoteAge = (query: string, raw: string | undefined): string => raw ? quoteFigure(query, raw, AGE_AFTER) : '';
-/** The words around a dose of the request, or the whole request where it is not found. The dose is found by its value: "5.0", "05" and "５" are 5 too. */
+/** The words around a dose of the request, or the whole request where it is not found. It is looked for as the readers do, by its value and without accents or invisible signs: "5.0", "05" and "５" are 5 too. */
 export function quoteDose(query: string, dose: number | string): string {
-  const text = inOneLine(query);
-  return quoteMentions(text, [...text.matchAll(DOSE_FIGURE)].filter(mention => Number(mention[0].normalize('NFKC').replace(',', '.')) === Number(dose)
-    && RATE_AFTER.test(text.slice(mention.index! + mention[0].length, mention.index! + mention[0].length + 24).normalize('NFKC'))));
+  const text = inOneLine(query), at: number[] = [];
+  let plain = '', from = 0;
+  for (const sign of text) {
+    const read = sign.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu, '').toLowerCase();
+    for (let i = 0; i < read.length; i += 1) at.push(from);
+    plain += read; from += sign.length;
+  }
+  const mentions = [...plain.matchAll(RATE_FIGURE)].filter(mention => Number(mention[1]!.replace(',', '.')) === Number(dose));
+  return quoteMentions(text, mentions.map(mention => [at[mention.index!]!, at[mention.index! + mention[1]!.length - 1]! + 1]));
 }
 
 export function resolveFast(input: string, confirmedWeight: string | null = null, confirmedAge = false): FastResolution {

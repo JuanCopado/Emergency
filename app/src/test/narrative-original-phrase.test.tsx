@@ -68,6 +68,14 @@ describe('the phrase beside a dose shows that dose, however it is written', () =
     expect(phrase).toContain('Isoprenalina 5.0 mcg/min');
     expect(phrase).not.toContain('Furosemida');
   });
+  it.each(['5 micrógramos/min', '5 m\u0301cg/min', '5\u200b mcg/min', '5 \u200bmcg/min', '5\u00ad mcg/min', '5.0 mcg/min'])('is not another drug written per 24 h, per ml or per kg: %s', written => {
+    const text = `Omeprazol 5 mg/24 h, morfina 5 mg/ml, amoxicilina 5 mg/kg, furosemida 5 mg por la mañana. ${'Sin otros datos de interés. '.repeat(8)}Isoprenalina ${written}`, read = resolveFast(text);
+    expect(read.dose).toEqual({ value: 5, unit: 'mcg/min' });
+    for (const phrase of [read.doseQuote, quoteDose(text, 5)]) {
+      expect(phrase).toContain('Isoprenalina');
+      expect(phrase).not.toContain('Omeprazol');
+    }
+  });
   it('keeps a decimal dose with its zeros', () => {
     expect(quoteDose(`Furosemida 5 mg. ${'Sin otros datos de interés. '.repeat(8)}Isoprenalina 0.50 mcg/min`, 0.5)).toMatch(/Isoprenalina 0\.50 mcg\/min$/u);
   });
