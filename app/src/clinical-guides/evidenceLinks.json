@@ -859,6 +859,42 @@
       "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
       "RCH 2025 · Hipoglucemia, consulta por sodio y preparación alternativa de la bomba",
       "RCH 2025 · Hipoglicemia, discussão do sódio e preparação alternativa da bomba"
+    ],
+    [
+      "fdcf3b87b983ff",
+      "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+      "NICE NG18 · Posición británica, en actualización · no mezclar con ISPAD",
+      "NICE NG18 · Posição britânica, em atualização · não misturar com a ISPAD"
+    ],
+    [
+      "a7244aac68d50a",
+      "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+      "NICE NG18 §1.4 · Diagnóstico y gravedad",
+      "NICE NG18 §1.4 · Diagnóstico e gravidade"
+    ],
+    [
+      "40e6ee36d65144",
+      "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+      "NICE NG18 §1.4 · Fluidos",
+      "NICE NG18 §1.4 · Fluidos"
+    ],
+    [
+      "a4e48470d5f0a5",
+      "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+      "NICE NG18 §1.4 · Potasio, sodio y bicarbonato",
+      "NICE NG18 §1.4 · Potássio, sódio e bicarbonato"
+    ],
+    [
+      "edc926b50d1fd5",
+      "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+      "NICE NG18 §1.4 · Insulina y glucosa",
+      "NICE NG18 §1.4 · Insulina e glicose"
+    ],
+    [
+      "8a789b4514c997",
+      "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+      "NICE NG18 §1.4 · Vigilancia, edema cerebral e hipopotasemia",
+      "NICE NG18 §1.4 · Vigilância, edema cerebral e hipocaliemia"
     ]
   ],
   "pediatric-sepsis": [
@@ -1255,19 +1291,19 @@
       "Choque hemorrágico. Limite de cristaloides e prioridade dos componentes sanguíneos assim que disponíveis."
     ],
     [
-      "e561f06ee3dae0",
+      "9098fb81d43745",
       "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
       "NICE CG84 · Menores de 5 años · rehidratación oral",
       "NICE CG84 · Menores de 5 anos · reidratação oral"
     ],
     [
-      "5b6965dc1ee89c",
+      "6e4de2d0145c9c",
       "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
       "NICE CG84 §1.3.3 · Menores de 5 años · choque y reevaluación",
       "NICE CG84 §1.3.3 · Menores de 5 anos · choque e reavaliação"
     ],
     [
-      "7b068a5fb9d285",
+      "0c342e71110753",
       "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
       "NICE CG84 §1.3.3 · Menores de 5 años · reposición IV sin hipernatremia",
       "NICE CG84 §1.3.3 · Menores de 5 anos · reposição IV sem hipernatremia"
@@ -1285,7 +1321,7 @@
       "RCH · Limite de descida do sódio na hipernatremia"
     ],
     [
-      "1a46f7f654e4b7",
+      "20abf9c37a409a",
       "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
       "NICE NG29 · Hiponatremia aguda sintomática · NaCl al 2,7 %",
       "NICE NG29 · Hiponatremia aguda sintomática · NaCl a 2,7 %"
@@ -1319,6 +1355,24 @@
       "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-the-management-of-sepsis-and-septic-shock-in",
       "SSC pediátrica 2026 · Bolos según hipotensión y acceso a UCI",
       "SSC pediátrica 2026 · Bólus conforme hipotensão e acesso a cuidados intensivos"
+    ],
+    [
+      "7025f15de85c55",
+      "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
+      "NICE CG84 · Menores de 5 años · riesgo de recaída, antibióticos y antidiarreicos",
+      "NICE CG84 · Menores de 5 anos · risco de recidiva, antibióticos e antidiarreicos"
+    ],
+    [
+      "ce12f8b5ac9a4b",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 §1.6 · Hipernatremia durante fluidoterapia IV (y CG84 §1.3.3 en gastroenteritis)",
+      "NICE NG29 §1.6 · Hipernatremia durante fluidoterapia IV (e CG84 §1.3.3 na gastroenterite)"
+    ],
+    [
+      "943585b4bdb426",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 §1.4 · Volumen habitual de mantenimiento en 24 horas",
+      "NICE NG29 §1.4 · Volume habitual de manutenção em 24 horas"
     ]
   ],
   "pediatric-electrolyte-emergencies": [
@@ -1353,7 +1407,7 @@
       "RCH · Magnésio por via oral e intravenosa"
     ],
     [
-      "6a34c47a60be06",
+      "67f3a0efba9861",
       "https://www.medicines.org.uk/emc/product/6264/smpc",
       "Ficha británica · Gluconato cálcico al 10 % en hipocalcemia sintomática",
       "Ficha britânica · Gluconato de cálcio a 10 % na hipocalcemia sintomática"
@@ -1375,6 +1429,12 @@
       "https://www.rch.org.au/clinicalguide/guideline_index/hypoglycaemia_guideline/",
       "RCH · Hipoglucemia grave, glucosa intravenosa",
       "RCH · Hipoglicemia grave, glicose intravenosa"
+    ],
+    [
+      "ba38e73603fe83",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 §1.7 · Límite de ascenso del sodio tras resolverse los síntomas",
+      "NICE NG29 §1.7 · Limite de subida do sódio após resolução dos sintomas"
     ]
   ],
   "pediatric-blood-transfusion-major-hemorrhage": [
@@ -1481,6 +1541,12 @@
       "https://www.nice.org.uk/guidance/ng254/resources/suspected-sepsis-in-under-16s-recognition-diagnosis-and-early-management-pdf-66144017065669#page=34",
       "NG254. Límite de 250 mL por bolo y ajuste por enfermedad cardiaca o renal.",
       "NG254. Limite de 250 mL por bólus e ajuste por doença cardíaca ou renal."
+    ],
+    [
+      "729819b3e02fac",
+      "https://www.who.int/publications/i/item/9789240103412",
+      "OMS 2024 · Diarrea hasta los 10 años · cinc, antibióticos, probióticos y SRO",
+      "OMS 2024 · Diarreia até aos 10 anos · zinco, antibióticos, probióticos e SRO"
     ]
   ],
   "pediatric-shock": [
