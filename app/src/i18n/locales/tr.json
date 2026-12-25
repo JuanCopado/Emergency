@@ -164,6 +164,13 @@
   },
   "drug": {
     "cautions": "Önlemler ve güvenlik",
-    "contraindications": "Kontrendikasyonlar"
+    "contraindications": "Kontrendikasyonlar",
+    "cautionGroups": {
+      "before": "Başlamadan önce kontrol edin",
+      "limits": "Kullanım sınırları",
+      "during": "İnfüzyon sırasında",
+      "after": "İnfüzyon durdurulduktan sonra",
+      "excipients": "Yardımcı maddeler"
+    }
   }
 }

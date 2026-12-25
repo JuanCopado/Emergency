@@ -38,7 +38,7 @@ const expand = (p: string) => new RegExp(p.replace(/</g, '(?<![\\p{L}\\p{M}])').
 const negated = (code: string, s: string) => ((lexicon as Record<string, string[]>)[code] ?? []).some((p) => expand(p).test(s));
 /** International loanwords that legitimately match the English master. */
 const SAME_AS_ENGLISH = new Set(['it:nav.home', 'de:theme.system', 'ru:nav.home', 'tr:nav.home', 'id:nav.home', 'fr:theme.system', 'de:nav.home', 'tr:theme.system', 'de:settings.appVersion', 'it:settings.appVersion',
-  'fr:home.moduleCount_one', 'fr:home.moduleCount_other', 'fr:home.referenceCount_one', 'fr:home.referenceCount_other']);
+  'fr:drug.cautionGroups.excipients', 'fr:home.moduleCount_one', 'fr:home.moduleCount_other', 'fr:home.referenceCount_one', 'fr:home.referenceCount_other']);
 
 describe('language registry', () => {
   it('offers the 4 maintained and 10 added languages with unique codes', () => {

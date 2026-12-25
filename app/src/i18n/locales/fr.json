@@ -169,6 +169,13 @@
   },
   "drug": {
     "cautions": "Précautions et sécurité",
-    "contraindications": "Contre-indications"
+    "contraindications": "Contre-indications",
+    "cautionGroups": {
+      "before": "À vérifier avant de commencer",
+      "limits": "Limites d'utilisation",
+      "during": "Pendant la perfusion",
+      "after": "Après l'arrêt de la perfusion",
+      "excipients": "Excipients"
+    }
   }
 }

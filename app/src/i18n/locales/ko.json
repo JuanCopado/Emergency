@@ -159,6 +159,13 @@
   },
   "drug": {
     "cautions": "주의사항 및 안전",
-    "contraindications": "금기"
+    "contraindications": "금기",
+    "cautionGroups": {
+      "before": "시작 전 확인",
+      "limits": "사용 제한",
+      "during": "주입 중",
+      "after": "주입 중단 후",
+      "excipients": "첨가제"
+    }
   }
 }

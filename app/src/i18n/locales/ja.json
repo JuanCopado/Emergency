@@ -159,6 +159,13 @@
   },
   "drug": {
     "cautions": "注意事項と安全性",
-    "contraindications": "禁忌"
+    "contraindications": "禁忌",
+    "cautionGroups": {
+      "before": "開始前の確認",
+      "limits": "使用上の制限",
+      "during": "投与中",
+      "after": "投与中止後",
+      "excipients": "添加物"
+    }
   }
 }

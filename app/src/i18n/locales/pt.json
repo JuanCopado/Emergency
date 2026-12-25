@@ -165,6 +165,13 @@
     "workedExamplesNote": "Referências aritméticas do módulo (70 kg quando por peso) — não constituem prescrição.",
     "cautions": "Precauções e segurança",
     "contraindications": "Contraindicações",
+    "cautionGroups": {
+      "before": "Verificar antes de começar",
+      "limits": "Limites de utilização",
+      "during": "Durante a perfusão",
+      "after": "Depois de suspender a perfusão",
+      "excipients": "Excipientes"
+    },
     "source": "Fonte",
     "moduleRules": "Regras do módulo (todos os fármacos)"
   },

@@ -169,6 +169,13 @@
   },
   "drug": {
     "cautions": "Precauzioni e sicurezza",
-    "contraindications": "Controindicazioni"
+    "contraindications": "Controindicazioni",
+    "cautionGroups": {
+      "before": "Verificare prima di iniziare",
+      "limits": "Limiti d'uso",
+      "during": "Durante l'infusione",
+      "after": "Dopo la sospensione dell'infusione",
+      "excipients": "Eccipienti"
+    }
   }
 }

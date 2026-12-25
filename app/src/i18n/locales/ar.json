@@ -184,6 +184,13 @@
   },
   "drug": {
     "cautions": "الاحتياطات والسلامة",
-    "contraindications": "موانع الاستعمال"
+    "contraindications": "موانع الاستعمال",
+    "cautionGroups": {
+      "before": "يُتحقق منه قبل البدء",
+      "limits": "حدود الاستخدام",
+      "during": "أثناء التسريب",
+      "after": "بعد إيقاف التسريب",
+      "excipients": "السواغات"
+    }
   }
 }

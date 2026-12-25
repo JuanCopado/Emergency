@@ -160,6 +160,13 @@
     "workedExamplesNote": "Arithmetic references from the module (70 kg where weight-based) — not a patient prescription.",
     "cautions": "Cautions & safety",
     "contraindications": "Contraindications",
+    "cautionGroups": {
+      "before": "Check before starting",
+      "limits": "Limits of use",
+      "during": "During the infusion",
+      "after": "After stopping the infusion",
+      "excipients": "Excipients"
+    },
     "source": "Source",
     "moduleRules": "Module rules (all agents)"
   },

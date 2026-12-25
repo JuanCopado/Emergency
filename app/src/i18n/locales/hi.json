@@ -164,6 +164,13 @@
   },
   "drug": {
     "cautions": "सावधानियाँ और सुरक्षा",
-    "contraindications": "प्रतिनिर्देश"
+    "contraindications": "प्रतिनिर्देश",
+    "cautionGroups": {
+      "before": "शुरू करने से पहले जाँचें",
+      "limits": "उपयोग की सीमाएँ",
+      "during": "इन्फ्यूज़न के दौरान",
+      "after": "इन्फ्यूज़न रोकने के बाद",
+      "excipients": "सहायक पदार्थ"
+    }
   }
 }

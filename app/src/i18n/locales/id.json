@@ -159,6 +159,13 @@
   },
   "drug": {
     "cautions": "Kewaspadaan dan keamanan",
-    "contraindications": "Kontraindikasi"
+    "contraindications": "Kontraindikasi",
+    "cautionGroups": {
+      "before": "Periksa sebelum memulai",
+      "limits": "Batasan penggunaan",
+      "during": "Selama infus",
+      "after": "Setelah infus dihentikan",
+      "excipients": "Eksipien"
+    }
   }
 }

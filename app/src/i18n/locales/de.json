@@ -164,6 +164,13 @@
   },
   "drug": {
     "cautions": "Vorsichtsmaßnahmen und Sicherheit",
-    "contraindications": "Gegenanzeigen"
+    "contraindications": "Gegenanzeigen",
+    "cautionGroups": {
+      "before": "Vor Beginn prüfen",
+      "limits": "Anwendungsgrenzen",
+      "during": "Während der Infusion",
+      "after": "Nach Beenden der Infusion",
+      "excipients": "Sonstige Bestandteile"
+    }
   }
 }
