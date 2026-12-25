@@ -72,6 +72,13 @@ describe('levosimendan: the app says what the accepted canon says', () => {
     expect(canon).toContain(text);
     expect(drug.cautions.join(' ')).toContain(text);
   });
+  it.each([
+    "hospital use only, in an inpatient unit with monitoring facilities and experience with inotropic agents",
+    "give the infusion by the intravenous route only, through a peripheral or central line",
+    "experience is limited in patients with severe heart failure awaiting heart transplantation"])('closing SmPC point in canon and app: %s', (text) => {
+    expect(canon).toContain(text);
+    expect(drug.cautions.join(' ')).toContain(text);
+  });
   it('keeps the dose', () => {
     expect(drug.dosing.loading).toMatchObject({ doseMin: 6, doseMax: 12, durationMin: 10, optional: true });
     expect(drug.dosing.range).toMatchObject({ min: 0.05, max: 0.2 });
