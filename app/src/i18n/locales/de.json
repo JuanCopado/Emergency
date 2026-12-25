@@ -165,6 +165,14 @@
   "drug": {
     "cautions": "Vorsichtsmaßnahmen und Sicherheit",
     "contraindications": "Gegenanzeigen",
-    "contraindicationsNotListed": "Gegenanzeigen sind in diesem Rechner nicht aufgeführt; Fachinformation beachten."
+    "contraindicationsNotListed": "Gegenanzeigen sind in diesem Rechner nicht aufgeführt; Fachinformation beachten.",
+    "cautionsDuringAfter": "Vorsichtsmaßnahmen während und nach der Infusion",
+    "moreCautionsBelow": "Weitere Vorsichtsmaßnahmen folgen nach dem Ergebnis: während der Infusion und nach deren Beenden.",
+    "cautionGroups": {
+      "before": "Vor Beginn prüfen",
+      "limits": "Anwendungsgrenzen",
+      "during": "Während der Infusion",
+      "after": "Nach Beenden der Infusion"
+    }
   }
 }

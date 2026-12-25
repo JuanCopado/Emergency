@@ -160,6 +160,14 @@
   "drug": {
     "cautions": "주의사항 및 안전",
     "contraindications": "금기",
-    "contraindicationsNotListed": "이 계산기에는 금기가 기재되어 있지 않습니다. 제품 설명서를 확인하십시오."
+    "contraindicationsNotListed": "이 계산기에는 금기가 기재되어 있지 않습니다. 제품 설명서를 확인하십시오.",
+    "cautionsDuringAfter": "주입 중 및 주입 후 주의사항",
+    "moreCautionsBelow": "결과 아래에 추가 주의사항이 있습니다: 주입 중 및 주입 중단 후.",
+    "cautionGroups": {
+      "before": "시작 전 확인",
+      "limits": "사용 제한",
+      "during": "주입 중",
+      "after": "주입 중단 후"
+    }
   }
 }

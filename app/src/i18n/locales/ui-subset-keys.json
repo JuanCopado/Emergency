@@ -117,5 +117,11 @@
   "calc.warn.belowRange",
   "drug.cautions",
   "drug.contraindications",
-  "drug.contraindicationsNotListed"
+  "drug.contraindicationsNotListed",
+  "drug.cautionsDuringAfter",
+  "drug.moreCautionsBelow",
+  "drug.cautionGroups.before",
+  "drug.cautionGroups.limits",
+  "drug.cautionGroups.during",
+  "drug.cautionGroups.after"
 ]

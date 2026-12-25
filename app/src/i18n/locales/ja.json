@@ -160,6 +160,14 @@
   "drug": {
     "cautions": "注意事項と安全性",
     "contraindications": "禁忌",
-    "contraindicationsNotListed": "この計算ツールには禁忌は記載されていません。添付文書を確認してください。"
+    "contraindicationsNotListed": "この計算ツールには禁忌は記載されていません。添付文書を確認してください。",
+    "cautionsDuringAfter": "投与中および投与後の注意事項",
+    "moreCautionsBelow": "結果の後に続きの注意事項があります：投与中および投与中止後。",
+    "cautionGroups": {
+      "before": "開始前の確認",
+      "limits": "使用上の制限",
+      "during": "投与中",
+      "after": "投与中止後"
+    }
   }
 }
