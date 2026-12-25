@@ -41,7 +41,7 @@ Los matices sin cifra que solo había leído Claude (segundo bolo, «large water
 
 ## Pendiente
 
-1. Reauditoría de las correcciones C1 a C7, solo de lo cambiado. No pueden hacerla Claude ni Antigravity.
+1. Reauditoría de C8 y C9, solo de esas dos líneas. No pueden hacerla Claude ni Antigravity.
 2. Segundo límite de la hiponatremia (RCH): falta el original con su diagrama. Hasta entonces solo consta el de NICE, que puede ser el más alto.
 3. Origen del «10» de «10-12 mmol/L/24 h» en hipernatremia. La app enlaza esa línea con RCH; falta leer el original.
 4. ISPAD 2026 y RCH de cetoacidosis para unir cada umbral de sodio corregido con su fórmula (3L-D4); AAP 2018, ESPNIC 2022 y ESPGHAN 2014.
@@ -64,6 +64,11 @@ Correcciones aprobadas por el propietario (25/12/2026, 11:31, #209/8071179829), 
 - C5, 3K-GE01: lista completa de excepciones de antibióticos.
 - C6: población de 3K-FL01; páginas, ceftriaxona y volumen de solución oral en 3K-GE02.
 - C7: traducciones de lo anterior; se quita «y no antes» en árabe y chino.
+
+Reauditoría de C1 a C7 sobre `8f69085b`, 25/12/2026, 11:37-11:49: OpenCode con DeepSeek V4.1 Flash; control 28 de 28. NG18, FAVORABLE CON SALVEDADES (dos menores, sin cambio); traducciones, FAVORABLE; **CG84, NG29 y OMS, DESFAVORABLE**. Correcciones aprobadas por el propietario (25/12/2026, 12:00, #209/8071742479), sin cambiar ninguna cifra de dosis:
+
+- C8, 3K-FL01: la 1.4.1 es para niños y jóvenes de 29 días a menos de 16 años (definiciones, p. 21); los recién nacidos a término tienen ritmos propios en la 1.4.2, que la línea no da.
+- C9, 3K-GE01: «dysenteric» se repite delante de «amoebiasis».
 
 Riesgo que queda: `pediatric-dka` muestra dos guías con reglas distintas. Los rótulos las separan, pero nada impide combinarlas al leer. Antes de activar el módulo, NG18 debería mostrarse plegada y aparte.
 

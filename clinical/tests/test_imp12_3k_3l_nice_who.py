@@ -80,7 +80,11 @@ class NiceWhoPaediatricLines(unittest.TestCase):
 
     def test_cg84_antibiotic_exceptions_are_complete(self):
         self.has(line('pediatric-iv-fluid-therapy', '**3K-GE01 |'), 'Antibiotics are not routine', 'septicaemia', 'spread outside the gut',
-                 'malnutrition or immunocompromise', 'C. difficile', 'giardiasis', 'dysenteric shigellosis or amoebiasis', 'cholera')
+                 'malnutrition or immunocompromise', 'C. difficile', 'giardiasis', 'dysenteric shigellosis, dysenteric amoebiasis, or cholera')
+
+    def test_ng29_maintenance_population_points_neonates_to_their_own_rates(self):
+        self.has(line('pediatric-iv-fluid-therapy', '**3K-FL01 |'), '29 days to under 16 years',
+                 'term neonates have separate rates in recommendation 1.4.2')
 
     def test_ng18_potassium_or_is_never_an_order(self):
         text = line('pediatric-dka', '**3L-DK03 |')
