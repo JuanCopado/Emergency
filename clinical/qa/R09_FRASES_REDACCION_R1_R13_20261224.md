@@ -26,11 +26,12 @@ Nueve líneas del canon, sobre el tronco `2def2269`. Los números S son los de a
 
 Qué añade cada una:
 
-- **Población o alcance de la fuente:** R4 (Beers: adultos mayores), R5 (Haldol UE: tratamiento agudo, en adultos), R6 (NICE CG103: hospital o residencia, cambios de horas o días, quién puede comunicarlos y documentarlos), R11 (ACEP 2017: adultos alerta en urgencias con síntomas psiquiátricos agudos, delirium excluido en esa pregunta, sin pediatría) y R2 (BAP/NAPICU: adultos, documento de salud mental, benzodiazepinas IM).
-- **Rótulo de proyecto:** R1 separa de la cláusula de Beers la nota de que el criterio no retrasa la atención del peligro inmediato.
+- **Población o alcance de la fuente:** R4 (Beers: adultos mayores), R5 (Haldol UE: tratamiento agudo, en adultos), R6 (NICE CG103: hospital o residencia, cambios de horas o días, quién puede comunicarlos y documentarlos), R11 (ACEP 2017: adultos alerta en urgencias con síntomas psiquiátricos agudos, delirium excluido en esa pregunta, sin pediatría) y R2 (BAP/NAPICU: adultos, documento de salud mental no específico de urgencias, benzodiazepinas IM).
+- **Rótulo de proyecto:** R1 separa de la cláusula de Beers la nota de que el criterio no retrasa la atención del peligro inmediato. R13 rotula como medida del proyecto la comprobación del vial.
+- **Año y país de la fuente:** R8 (ACEP 2023, EE. UU.).
 - **Aviso completo:** R3 devuelve al aviso europeo de vigilancia tras olanzapina IM la hipotensión postural y el tratamiento corrector.
 - **Quién hace la valoración psicosocial:** R7 (un profesional de salud mental).
-- **Identificadores de las líneas documentales:** R7, R8, R9, R10, R12 y R13. R13 dice además que comprobar el vial es una medida del proyecto.
+- **Identificadores de las líneas documentales:** R6 (remite el alcance y las exclusiones a 3E-DL01), R7, R8, R9, R10, R12 y R13.
 
 Archivos derivados, regenerados con los guiones del repositorio:
 
