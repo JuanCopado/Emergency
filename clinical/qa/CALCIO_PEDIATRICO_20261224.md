@@ -25,7 +25,7 @@ Módulo: `pediatric-electrolyte-emergencies`. Decisiones del propietario 3L-D2 (
 
 1. **Ritmo máximo de hameln (0,22 mmol de calcio por minuto):** visto solo en extracción automática. No se escribe hasta leer el original; la línea 3L-EL01 queda reservada. Hasta entonces, «5–10 min» no muestra ese límite.
 2. Hipocalcemia de RCH, julio de 2026 (3L-D3): falta la página original.
-3. Auditoría independiente por un agente que no haya leído ni escrito este cambio.
+3. Reauditoría del texto corregido tras la auditoría (ver abajo).
 4. Las 13 traducciones son borradores automáticos sin revisión médica.
 5. El registro de evidencia no se toca: `last_checked` sigue en 15/12/2026. No es una renovación del módulo.
 6. Las fichas españolas no se aplican a otros países. No verificado si ambos productos se comercializan hoy.
@@ -33,3 +33,14 @@ Módulo: `pediatric-electrolyte-emergencies`. Decisiones del propietario 3L-D2 (
 ## Efecto en la app
 
 El comprobador de potasio elige los párrafos de la guía **por posición**. Al insertar 3L-EL04, la rama de hipopotasemia pediátrica habría mostrado «redistribuir el potasio al interior celular», que baja más el potasio. Se corrigen los índices (`potassiumCheck.ts`: hiperpotasemia 1–4, hipopotasemia 5 y 6) y la prueba fija ahora el contenido exacto de cada rama.
+
+## Auditoría independiente
+
+`786b8e72`, 24/12/2026, 18:33–18:38 (Bogotá): OpenCode con Muse Ember 1.1, en solo lectura. Control: 15 de 15 defectos puestos a propósito, detectados. **Canon y código, FAVORABLE CON SALVEDADES; 13 traducciones, FAVORABLE. Sin bloqueantes.**
+
+Correcciones aprobadas por el propietario (24/12/2026, 19:02), sin cambiar ninguna dosis:
+
+- Hipocalcemia: se aclara que la ficha imprime de 28 días a <18 años y que la línea se aplica por encima de 28 días.
+- 3L-EL02: la tabla tampoco cubre por debajo de 3 meses o 5,5 kg; la equivalencia sin diluir es solo de cantidad por minuto y no autoriza a administrar sin diluir.
+- 3L-EL04: aviso de extravasación y remisión a 2Q-CM45 por la vía intracardiaca, no ejecutable.
+- Fechas de revisión vistas en imagen por Claude: 69465, página 10, enero de 2019; 49072, página 7, junio de 2015.
