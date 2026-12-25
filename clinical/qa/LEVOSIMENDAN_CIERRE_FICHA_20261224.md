@@ -14,4 +14,8 @@ No cambian dosis, preparación, cálculos ni plazos. En la app son tres precauci
 
 Se deja fuera a propósito lo menor o informativo del 4.2 al 4.4: efecto de cargas más altas, ausencia de tolerancia y rebote, programa REVIVE, ancianos, tablas de velocidad por peso y equivalencia del etanol en bebidas. La taquicardia figura en la app como contraindicación (4.3).
 
-Auditoría independiente: pendiente. Fusión: no autorizada.
+Auditoría independiente, Gemini Hydrogen High, 24/12/2026, 22:47 (Bogotá), sobre `a4b8f228`: **FAVORABLE CON SALVEDADES**, solo menores por este cambio; 7 de 7 errores de control detectados y las otras 32 traducciones, fieles. Las 39 del repositorio coinciden con el original del que salió la copia auditada, sin los errores de control. Después solo se integra la rama de trabajo y cambia este registro.
+
+Previo y sin decidir, que clasifica como mayor: la advertencia del 4.4 sobre hipotensión (descenso de la presión como efecto inicial, precaución con presión basal baja o riesgo de episodios hipotensivos y pauta más conservadora) está solo dentro del texto de la dosis de carga y no nombra a los pacientes en riesgo. Menor: decir que hay que diluir antes de administrar (4.2).
+
+Fusión: no autorizada.
