@@ -37,7 +37,7 @@ describe('Selected local insulin protocol UI',()=>{
  it('replaces old SC distribution by a transition range and resets mode changes',async()=>{
   await mount();adjustment();fireEvent.click(screen.getByRole('button',{name:'Transición SC'}));
   fill('Ritmo medio IV (UI/h)','1');fill('Horas estables evaluadas','6');fill('Estabilidad clínica y hemodinámica','yes');fill('Nutrición estable','yes');submit();
-  expect(screen.getByLabelText('Resultado de simulación')).toHaveTextContent('14,4–19,2 UI/día');
+  expect(screen.getByLabelText('Resultado de simulación')).toHaveTextContent('14.4–19.2 UI/día');
   expect(screen.getByLabelText('Resultado de simulación')).toHaveTextContent('porcentaje');
   fireEvent.click(screen.getByRole('button',{name:'Ajuste IV'}));expect(screen.getByLabelText('Glucemia actual (mg/dL)')).toHaveValue('');
   expect(screen.getByRole('button',{name:'Simular cálculo'})).toBeDisabled();

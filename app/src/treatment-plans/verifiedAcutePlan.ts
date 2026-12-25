@@ -1,10 +1,12 @@
+import {readPlanNumber,type PlanNumericContext} from './planNumeric';
+import {formatNumber} from '../lib/format';
 import {actionChecks,type ActionBlock} from './actionReview';
 import type {ActionStatus, PlanAction} from './planAction';
 import evidence from './acuteEvidence.json';
 
 export const acuteEvidence = evidence;
 export type AcuteCondition = 'sepsis-shock' | 'edema-agudo-pulmon';
-export type AcuteContext = {
+export type AcuteContext = PlanNumericContext & {
   caseText: string; weight: string; crcl: string; sbp: string; spo2: string;
   allergy: string; scope: string; phenotype: string; focus: string; resistance: string; mrsa: string;
   fluid: boolean; obesity: string; resuscitationWeight: string; respiratoryRisk: string;
@@ -13,7 +15,7 @@ export type AcuteContext = {
   contextReviewed: boolean; betaMode:string; betaReason:string; loopFactor:string;
 };
 export const emptyAcuteContext: AcuteContext = {
-  caseText:'',weight:'',crcl:'',sbp:'',spo2:'',allergy:'',scope:'',phenotype:'',focus:'',resistance:'',mrsa:'',
+  numericEntries:{},caseText:'',weight:'',crcl:'',sbp:'',spo2:'',allergy:'',scope:'',phenotype:'',focus:'',resistance:'',mrsa:'',
   fluid:false,obesity:'',resuscitationWeight:'',respiratoryRisk:'',nitrateContra:'',nitrateHemodynamics:'',priorLoop:'',priorDose:'',
   furoDose:'',congestion:false,vasopressin:false,hydrocortisone:false,dobutamine:false,
   preparationVerified:false,contextReviewed:false,betaMode:'',betaReason:'',loopFactor:'',
@@ -34,16 +36,14 @@ export const mrsaRiskCriteria = [
   'SRG-04: un cribado nasal negativo no retira la cobertura inicial de SARM si hay alto riesgo; con cultivos negativos, apoya suspenderla a las 48–72 h; en infección necrosante no se usa para suspenderla',
   'SRG-05: si faltan los antecedentes, registrar «no determinado», nunca «bajo riesgo»; consultar cultivos previos y decide el médico, sin retrasar el resto del antibiótico',
 ] as const;
-const number = (raw:string,min:number,max:number) => /^\d+(?:[.,]\d+)?$/.test(raw.trim()) && Number.isFinite(Number(raw.replace(',','.')))
-  && Number(raw.replace(',','.'))>=min && Number(raw.replace(',','.'))<=max ? Number(raw.replace(',','.')) : null;
-const fmt = (n:number) => new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}).format(n);
+const fmt = (n:number) => formatNumber(n,'es-ES',2);
 export const nitrateConfirmation = (sbp:string) => `confirmed:${sbp}`;
 
 export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):VerifiedAcutePlan {
   const actions:PlanAction[]=[];
   const {missing,blocks,hold}=actionChecks();
  const warnings:string[]=[],lines:AcuteLine[]=[];
-  const weight=number(c.weight,1,500),crcl=number(c.crcl,0,300),sbp=number(c.sbp,20,300),spo2=number(c.spo2,1,100);
+  const weight=readPlanNumber(c,'weight',1,500),crcl=readPlanNumber(c,'crcl',0,300),sbp=readPlanNumber(c,'sbp',20,300),spo2=readPlanNumber(c,'spo2',1,100);
   const initial:string[]=[],monitoring:string[]=[],destination:string[]=[];
   const add=(line:AcuteLine)=>lines.push(line);
   if(!c.caseText.trim())hold('treatments','Añade el caso sintético que se está revisando.');
@@ -60,7 +60,7 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
   };
   const noradrenaline=()=>{
     if(weight===null||weight<=50)hold('noradrenaline','La presentación de noradrenalina seleccionada solo cubre adultos >50 kg: falta peso válido o se necesita otro producto/pauta.');
-    add({id:'noradrenaline',name:'Noradrenalina · base',dose:'Inicio 0,05–0,15 microgramos/kg/min',route:'Perfusión IV central, con bomba',
+    add({id:'noradrenaline',name:'Noradrenalina · base',dose:'Inicio 0.05–0.15 microgramos/kg/min',route:'Perfusión IV central, con bomba',
       timing:weight!==null&&weight>50?`${fmt(weight*0.05)}–${fmt(weight*0.15)} microgramos/min para ${fmt(weight)} kg`:'No calcular hasta verificar el peso/producto',
       administration:weight!==null&&weight>50?`Producto listo 80 microgramos/mL de BASE: ${fmt(weight*0.05*60/80)}–${fmt(weight*0.15*60/80)} mL/h. No diluir; verificar este producto exacto.`:'80 microgramos/mL de BASE; no equivale a concentración de tartrato.',
       condition:'Hipotensión con hipoperfusión/shock: titular a perfusión y PAM, no administrar como bolo ni como dosis fija de mantenimiento.',sources:['na',...(condition==='sepsis-shock'?['ssc2026' as const]:['nice' as const])]});
@@ -98,7 +98,7 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
       add({id:'meropenem',name:'Meropenem · candidato BLEE',dose:crcl===null?'Ajuste renal pendiente':extended?'Carga1000 mg; mantenimiento1000 mg por dosis':`${dose} mg por dosis`,route:'IV',timing:hours?`Cada ${hours} h`:'Intervalo pendiente',administration:extended?'Perfil UCSF: carga1 g durante30 min solo si aún no está recibiendo meropenem; iniciar mantenimiento4 h tras carga, cada dosis durante3 h. Este perfil solo cubre ClCr≥26.':'Perfusión15–30 min según ficha; elección de pauta corta motivada. Valorar PK/PD en shock, MIC elevada o aclaramiento aumentado.',condition:'Riesgo alto/infección invasiva BLEE susceptible, tras revisión clínica y microbiológica; esta unidad de1 g no es pauta de meningitis ni de patógenos con MIC elevada. Resolver interacción con valproato antes de utilizar.',sources:['mero','amr','cuti',...(extended?['meroEI' as const]:[])]});
     }else if(validSelection&&wide){
       const hours=crcl===null?null:crcl<20?12:crcl<=40?8:6;
-      add({id:'piptazo',name:'Piperacilina/tazobactam',dose:'4 g / 0,5 g (4,5 g total)',route:'IV',timing:extended?'Carga única; mantenimiento cada8 h':hours?`Cada ${hours} h`:'Intervalo renal pendiente',administration:extended?'Perfil UCSF: carga4,5 g durante30 min; inmediatamente después iniciar mantenimiento4,5 g durante4 h cada8 h. Solo ClCr>20 y sin exclusiones del perfil.':'Perfusión30 min de la ficha. Cada6 h si particularmente grave; máximos renales de la misma ficha. Motivo de pauta corta registrado.',condition:'Foco compatible e infección particularmente grave, sensibilidad esperada confirmada. No cubre fiablemente bacteriemia BLEE ni sustituye cobertura SARM/atípicos.',sources:['pip','ssc2026',...(extended?['pipEI' as const]:[])]});
+      add({id:'piptazo',name:'Piperacilina/tazobactam',dose:'4 g / 0.5 g (4.5 g total)',route:'IV',timing:extended?'Carga única; mantenimiento cada8 h':hours?`Cada ${hours} h`:'Intervalo renal pendiente',administration:extended?'Perfil UCSF: carga4.5 g durante30 min; inmediatamente después iniciar mantenimiento4.5 g durante4 h cada8 h. Solo ClCr>20 y sin exclusiones del perfil.':'Perfusión30 min de la ficha. Cada6 h si particularmente grave; máximos renales de la misma ficha. Motivo de pauta corta registrado.',condition:'Foco compatible e infección particularmente grave, sensibilidad esperada confirmada. No cubre fiablemente bacteriemia BLEE ni sustituye cobertura SARM/atípicos.',sources:['pip','ssc2026',...(extended?['pipEI' as const]:[])]});
     }else if(validSelection){
       add({id:'ceftriaxone',name:'Ceftriaxona',dose:'2 g por dosis',route:'IV',timing:'Cada 24 h',administration:'Perfusión al menos30 min. No mezclar ni administrar simultáneamente con calcio IV; revisar ficha, vía y compatibilidad.',condition:'NAC o foco urinario, sin riesgo que invalide ceftriaxona. En ITU: sensibilidad empírica relevante ≥80% en sepsis o ≥90% en shock según IDSA; no asumirla por idioma o país.',sources:['cef',...(lung?['cap' as const]:['cuti' as const])]});
     }
@@ -109,13 +109,13 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
       if(weight===null)hold('vancomycin','Falta peso real para la carga de vancomicina.');
     }
     if(c.fluid||c.phenotype==='shock'){
-      const basis=c.obesity==='no'?weight:c.obesity==='yes'?number(c.resuscitationWeight,1,500):null;
+      const basis=c.obesity==='no'?weight:c.obesity==='yes'?readPlanNumber(c,'resuscitationWeight',1,500):null;
       if(basis===null)hold('crystalloid','Para fluidos: aclarar obesidad y peso de reanimación. Si IMC>30, indicar peso ideal/ajustado revisado; no usar automáticamente el real.');
       add({id:'crystalloid',name:'Cristaloide IV · preferentemente equilibrado',dose:basis===null?'Peso de reanimación pendiente':`Referencia inicial 30 mL/kg = ${fmt(30*basis)} mL en las primeras 3 h`,route:'IV',timing:'Fraccionar y reevaluar tras cada aporte; no es un bolo único automático ni una orden de completar volumen pese a sobrecarga.',administration:'Individualizar volumen/ritmo y respuesta dinámica; vigilar edema pulmonar, congestión y perfusión. Si shock inestable, soporte vasoactivo concurrente puede ser necesario.',condition:'Hipoperfusión inducida por sepsis o shock, no toda sepsis normoperfundida.',sources:['ssc2026']});
     }
     if(c.phenotype==='shock'){
       noradrenaline();
-      if(c.vasopressin)add({id:'vasopressin',name:'Vasopresina · adyuvante',dose:'0,03 unidades/min (1,8 unidades/h)',route:'Perfusión IV',timing:'Dosis fija usual, no por kg; añadir con noradrenalina en escalada',administration:'Verificar unidades, preparación, vía y monitorización. No bolo ni sustitución automática de noradrenalina.',condition:'PAM insuficiente y necesidades crecientes de noradrenalina; vigilar isquemia.',sources:['ssc2026','ssc2021dose']});
+      if(c.vasopressin)add({id:'vasopressin',name:'Vasopresina · adyuvante',dose:'0.03 unidades/min (1.8 unidades/h)',route:'Perfusión IV',timing:'Dosis fija usual, no por kg; añadir con noradrenalina en escalada',administration:'Verificar unidades, preparación, vía y monitorización. No bolo ni sustitución automática de noradrenalina.',condition:'PAM insuficiente y necesidades crecientes de noradrenalina; vigilar isquemia.',sources:['ssc2026','ssc2021dose']});
       if(c.hydrocortisone)add({id:'hydrocortisone',name:'Hidrocortisona · adyuvante',dose:'50 mg por dosis; 200 mg/día',route:'IV',timing:'Cada 6 h; alternativa de la fuente:200 mg/24 h en perfusión',administration:'Revisar producto, glucemia, sodio y evolución. Seleccionar una sola forma de administración.',condition:'Shock con necesidad persistente de vasopresores; no se añade por defecto a sepsis sin shock.',sources:['ssc2026','ssc2021dose']});
       monitoring.push('PAM inicial de referencia65 mmHg; individualizar. SSC2026 sugiere60–65 mmHg en adultos de65 años o más. Titular a perfusión, no solo a cifra aislada.');
     }
@@ -134,14 +134,14 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
     const giveDiuretic=c.phenotype!=='shock'||c.congestion;
     if(giveDiuretic){
       if(!['no','yes'].includes(c.priorLoop))hold('furosemide','Aclarar uso previo de diurético de asa.');
-      const prior=number(c.priorDose,1,1500),factor=number(c.loopFactor,1,2.5);
+      const prior=readPlanNumber(c,'priorDose',1,1500),factor=readPlanNumber(c,'loopFactor',1,2.5);
       const validFactor=[1,2,2.5].includes(factor??0);
       const daily=prior!==null&&validFactor?prior*factor!:null;
       const validDaily=daily!==null&&daily<=1500;
-      const dose=c.priorLoop==='yes'?(validDaily?daily/2:null):number(c.furoDose,20,40);
+      const dose=c.priorLoop==='yes'?(validDaily?daily/2:null):readPlanNumber(c,'furoDose',20,40);
       if(c.priorLoop==='no'&&![20,40].includes(dose??0))hold('furosemide','Elegir inicio20 o40 mg IV de la ficha para paciente sin diurético previo.');
-      if(c.priorLoop==='yes'&&(!validDaily||prior===null))hold('furosemide','Falta equivalente oral DIARIO de furosemida y factor1/2/2,5 elegido; el total IV diario no puede exceder1500 mg. No se usa un máximo diario como dosis inicial.');
-      add({id:'furosemide',name:'Furosemida · congestión confirmada',dose:dose===null?'Dosis inicial pendiente':c.priorLoop==='yes'?`${fmt(dose)} mg por administración; ${fmt(daily!)} mg/24 h en total`:`${fmt(dose)} mg iniciales`,route:'IV lenta',timing:c.priorLoop==='yes'?'Candidato fraccionado cada12 h; reevaluar respuesta antes de mantener o escalar, no administrar el total diario en un bolo.':'Reevaluar diuresis a30–60 min; repetición/aumento solo tras revisar respuesta y perfusión.',administration:'No exceder4 mg/min; en insuficiencia renal avanzada descrita en ficha, no exceder2,5 mg/min. Volumen en mL solo tras verificar producto exacto.',condition:c.priorLoop==='yes'?`Equivalente oral previo revisado: ${c.priorDose} mg/24 h; factor elegido: ${c.loopFactor}. Perfil ACC2024 fraccionado, no pauta ESC ni conversión automática de otros diuréticos.`:'Congestión; referencia inicial20–40 mg IV de la ficha. Considerar edad, función renal, respuesta y estado de volumen.',sources:['furo','nice',...(c.priorLoop==='yes'?['accLoop' as const,'accLoopExample' as const]:[])]});
+      if(c.priorLoop==='yes'&&(!validDaily||prior===null))hold('furosemide','Falta equivalente oral DIARIO de furosemida y factor1/2/2.5 elegido; el total IV diario no puede exceder1500 mg. No se usa un máximo diario como dosis inicial.');
+      add({id:'furosemide',name:'Furosemida · congestión confirmada',dose:dose===null?'Dosis inicial pendiente':c.priorLoop==='yes'?`${fmt(dose)} mg por administración; ${fmt(daily!)} mg/24 h en total`:`${fmt(dose)} mg iniciales`,route:'IV lenta',timing:c.priorLoop==='yes'?'Candidato fraccionado cada12 h; reevaluar respuesta antes de mantener o escalar, no administrar el total diario en un bolo.':'Reevaluar diuresis a30–60 min; repetición/aumento solo tras revisar respuesta y perfusión.',administration:'No exceder4 mg/min; en insuficiencia renal avanzada descrita en ficha, no exceder2.5 mg/min. Volumen en mL solo tras verificar producto exacto.',condition:c.priorLoop==='yes'?`Equivalente oral previo revisado: ${c.priorDose} mg/24 h; factor elegido: ${c.loopFactor}. Perfil ACC2024 fraccionado, no pauta ESC ni conversión automática de otros diuréticos.`:'Congestión; referencia inicial20–40 mg IV de la ficha. Considerar edad, función renal, respuesta y estado de volumen.',sources:['furo','nice',...(c.priorLoop==='yes'?['accLoop' as const,'accLoopExample' as const]:[])]});
     }else warnings.push('Shock sin congestión confirmada: no se añade furosemida automáticamente. Revisar precarga/perfusión antes de diuresis.');
     if(c.phenotype==='hypertensive'){
       warnings.push('Otras indicaciones expertas de nitratos, como isquemia concomitante o valvulopatía regurgitante, requieren su circuito y vigilancia propios.');
@@ -166,7 +166,7 @@ export function verifiedAcutePlan(condition:AcuteCondition, c:AcuteContext):Veri
       noradrenaline();
       if(c.dobutamine){
         if(weight===null)hold('dobutamine','Falta peso para dobutamina.');
-        add({id:'dobutamine',name:'Dobutamina · bajo gasto persistente',dose:'Intervalo habitual2,5–10 microgramos/kg/min',route:'Perfusión IV titulada, con bomba',timing:weight===null?'Peso pendiente':`${fmt(2.5*weight)}–${fmt(10*weight)} microgramos/min para ${fmt(weight)} kg`,administration:'Preparación exacta y vigilancia ECG/PAS/perfusión; riesgo de taquiarritmia e hipotensión. No emplear escalada de ecocardiografía de estrés.',condition:'Bajo gasto/hipoperfusión persistente pese a corregir presión/precarga; no de rutina en congestión sin shock.',sources:['dob','nice']});
+        add({id:'dobutamine',name:'Dobutamina · bajo gasto persistente',dose:'Intervalo habitual2.5–10 microgramos/kg/min',route:'Perfusión IV titulada, con bomba',timing:weight===null?'Peso pendiente':`${fmt(2.5*weight)}–${fmt(10*weight)} microgramos/min para ${fmt(weight)} kg`,administration:'Preparación exacta y vigilancia ECG/PAS/perfusión; riesgo de taquiarritmia e hipotensión. No emplear escalada de ecocardiografía de estrés.',condition:'Bajo gasto/hipoperfusión persistente pese a corregir presión/precarga; no de rutina en congestión sin shock.',sources:['dob','nice']});
       }
     }
     monitoring.push('ECG, PAS/PAM, frecuencia respiratoria, SpO₂, diuresis y balance; reevaluar disnea y perfusión tras cada intervención.',

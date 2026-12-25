@@ -52,8 +52,8 @@ function Episode(){
     <output data-testid="report">{draft.discharge.report}</output>
     <output data-testid="plan">{draft.plan}</output>
     <output data-testid="refs">{JSON.stringify(draft.adultPlanReview?.evidenceRefs)}</output>
-    <button onClick={()=>setDraft(d=>({...d,workspaceText:'Potasio actual 6,8 mmol/L.'}))}>Cargar valor concordante</button>
-    <button onClick={()=>setDraft(d=>({...d,workspaceText:'Potasio actual 2,4 mmol/L.'}))}>Cargar discrepancia</button>
+    <button onClick={()=>setDraft(d=>({...d,workspaceText:'Potasio actual 6.8 mmol/L.'}))}>Cargar valor concordante</button>
+    <button onClick={()=>setDraft(d=>({...d,workspaceText:'Potasio actual 2.4 mmol/L.'}))}>Cargar discrepancia</button>
     <EpisodePlanInNote/>
     {draft.adultPlanReview&&<div data-testid="export-notice"><EpisodePlanExportNotice pending={!episodePlanDocumentsCurrent(draft)} ready={episodePlanDocumentsCurrent(draft)}/></div>}
     <AdultTreatmentPlans/>
@@ -153,7 +153,7 @@ it.each([
   // Changing another radio must not silently remove a documented contraindication.
   expect(reason().getByLabelText('Recurso no disponible')).toBeDisabled();
   if(key==='potassium-emergencies'){
-    fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value:'6,8'}});
+    fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value:'6.8'}});
     expect(radio()).toBeDisabled();
     fireEvent.click(ui.getByText('Borrar transcripción y reiniciar revisión'));
     expect(radio()).toBeDisabled();
@@ -177,7 +177,7 @@ async function prepareCase(id:GuideKey,branch:string,conflict=false,option?:stri
   const ui=await enter();
   fireEvent.change(ui.getByLabelText('Rama clínica'),{target:{value:branch}});
   if(conflict){
-    fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value:'6,8'}});
+    fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value:'6.8'}});
     fireEvent.click(ui.getByLabelText('mmol/L'));
     fireEvent.click(ui.getByLabelText('Informe de laboratorio'));
     fireEvent.change(ui.getByLabelText('Fecha de muestra'),{target:{value:'2026-12-13'}});
@@ -271,10 +271,10 @@ it.each(LANGUAGES)('HDA · $code · idioma del documento e invalidación tras ed
   checkLanguage();
   expect(()=>candidateExportProjection(structuredClone(rawNote) as ClinicalNotePayload,current,{})).toThrow('El plan conjunto necesita nueva revisión');
 });
-it('K1 · historia de 2,4 frente a 6,8 en una rama grave',async()=>{
+it('K1 · historia de 2.4 frente a 6.8 en una rama grave',async()=>{
   const close=await prepareCase('potassium-emergencies','hyper-severe',true);
   expect(close).toBeDisabled();
-  expect(screen.getByTestId('guide-case-form')).toHaveTextContent(/2,4 mmol/);
+  expect(screen.getByTestId('guide-case-form')).toHaveTextContent(/2\.4 mmol/);
   expect(current.adultPlanReview).toBeFalsy();
 });
 it('V1 · cruzar la ventana sin editar invalida solo la nueva exportación',async()=>{
@@ -394,7 +394,7 @@ describe('IMP-12 · circuito sintético',()=>{
       if(branch.id==='hyper-severe')fireEvent.click(screen.getByText('Cargar valor concordante'));
       const ui=await enter();
       const select=ui.getByLabelText('Rama clínica');
-      const k=branch.id==='hypo-oral'?'3,2':branch.id==='hypo-iv'?'2,4':'6,8';
+      const k=branch.id==='hypo-oral'?'3.2':branch.id==='hypo-iv'?'2.4':'6.8';
       if(id==='potassium-emergencies'){
         fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value:k}});
         fireEvent.click(ui.getByLabelText('mmol/L'));
@@ -555,7 +555,7 @@ describe('IMP-12 · circuito sintético',()=>{
           fireEvent.change(ui.getByLabelText('Hora de muestra'),{target:{value:'15:11'}});
           expect(episodePlanDocumentsCurrent(current)).toBe(false);
         }else expect(receipt.text).toContain('Hora no documentada');
-        for(const value of ['4,3',k])fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value}});
+        for(const value of ['4.3',k])fireEvent.change(ui.getByLabelText('Potasio medido'),{target:{value}});
         expect(episodePlanDocumentsCurrent(current)).toBe(false);
         expect(ui.getByRole('checkbox',{name:/He revisado el alcance/})).not.toBeChecked();
         expect(ui.getByText('Vincular actuaciones revisadas')).toBeDisabled();
@@ -638,7 +638,7 @@ describe('IMP-12 · circuito sintético',()=>{
     const change=(label:string,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
     change('Rama clínica',branch.id);
     if(id==='potassium-emergencies'){
-      change('Potasio medido',choice?.id==='oral-mild'?'3,2':branch.id.startsWith('hypo')?'2,8':'6,8');
+      change('Potasio medido',choice?.id==='oral-mild'?'3.2':branch.id.startsWith('hypo')?'2.8':'6.8');
       fireEvent.click(ui.getByLabelText('mmol/L'));
       fireEvent.click(ui.getByLabelText('Informe de laboratorio'));
       change('Fecha de muestra','2026-12-13');
@@ -978,7 +978,7 @@ it.each(manualProfiles.flatMap(row=>{
     const change=(label:string|RegExp,value:string)=>fireEvent.change(ui.getByLabelText(label),{target:{value}});
     change('Rama clínica',branch.id);
     if(id==='potassium-emergencies'){
-      change('Potasio medido',profile.product?'2,4':'6,8');
+      change('Potasio medido',profile.product?'2.4':'6.8');
       fireEvent.click(ui.getByLabelText('mmol/L'));
       fireEvent.click(ui.getByLabelText('Informe de laboratorio'));
       change('Fecha de muestra','2026-12-13');

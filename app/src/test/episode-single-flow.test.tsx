@@ -174,7 +174,7 @@ describe('FLX-03 · treatment given after an inline laboratory label', () => {
 });
 
 describe('Work 07/12 · the report taken from the history follows its reviewed version', () => {
-  const CASE_06 = 'Mujer de 64 años. Alergia a penicilina. Peso 78 kg. Analítica: creatinina 1,6 mg/dL, ClCr 28 mL/min.';
+  const CASE_06 = 'Mujer de 64 años. Alergia a penicilina. Peso 78 kg. Analítica: creatinina 1.6 mg/dL, ClCr 28 mL/min.';
   const reviewAndUse = () => {
     fireEvent.click(screen.getByTestId('hc-reviewed'));
     fireEvent.click(screen.getByTestId('hc-use-report'));

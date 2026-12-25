@@ -93,7 +93,7 @@ describe('HC-LIBRE P1 · complete case in three batches', () => {
     expect(rowOf(history, 'hb')?.values.map(value => `${value.value} ${value.unit}`)).toEqual(['11,9 g/dL']);
     expect(rowOf(history, 'leuc')?.values.map(value => `${value.value} ${value.unit}`)).toEqual(['12,8 10^3/µL']);
     expect(rowOf(history, 'creat')?.values.map(value => [value.value, value.replaced, Boolean(value.correction)])).toEqual([['1,4', true, false], ['1,6', false, true]]);
-    expect(rendered).toContain('1,4 mg/dL (ref. aportada 0,5–1,1; por encima del intervalo aportado) (sustituido por una corrección posterior) · 1,6 mg/dL (valor corregido)');
+    expect(rendered).toContain('1,4 mg/dL (ref. aportada 0,5–1,1) (sustituido por una corrección posterior) · 1,6 mg/dL (valor corregido)');
     expect(rendered).toMatch(/Troponina: 48 ng\/L · 52 ng\/L \[3 h\]; Tendencia calculada de los valores documentados: 48 → 52 ng\/L \(ascenso\)/);
     expect(history.conflicts.some(conflict => conflict.code === 'lab_value_undated_conflict')).toBe(false);
     for (const number of rendered.split('\n').slice(4).join(' ').replace(/\b(?:aportación)\s+\d+/g, '').match(/\d+(?:[.,]\d+)?/g) ?? []) expect(inputs).toContain(number);

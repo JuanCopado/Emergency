@@ -1,26 +1,30 @@
+import {ClinicalNumericInput} from '../components/ClinicalNumericInput';
+import {clinicalNumber,numericTransport,type NumericEntry} from '../lib/clinicalNumber';
 import type { FlowAlert, FlowFacts, FlowInfusionPreparation, FlowReconciliation, FlowReconciliationRule, TherapeuticFlow, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticPlan, TherapySelection } from './types';
+import { quoteDose } from '../lib/fastResolver';
+import { pasteLossLines } from '../lib/pasteLossLines';
 import { useTherapyCopy } from './therapyCopy';
-import { alertActionContext, alertSeverityText, alertTitle, localizedAlertText, testKindText, testProvenanceText } from './therapyPresentation';
+import { alertActionContext, alertSeverityText, alertTitle, doseToConfirm, type DoseToConfirm, issueText, localizedAlertText, testKindText, testProvenanceText } from './therapyPresentation';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
-import { formatCanonicalNumber, parseDecimal, parseFiniteDecimal } from '../lib/format';
+import { formatCanonicalNumber } from '../lib/format';
 import { useState } from 'react';
 import { useFormat } from '../lib/useFormat';
 
 export type FlowDiagnosisStatus = 'established' | 'hypothesis';
 /** Physician-entered isoprenaline preparation (A06). Empty by default; nothing is pre-verified. */
-export type FlowPrep = { amount_mg: string; final_volume_ml: string; diluent: string; product_reference: string; product_verified: boolean; compatibility_verified: boolean };
+export type FlowPrep = { amount_mg: NumericEntry; final_volume_ml: NumericEntry; diluent: string; product_reference: string; product_verified: boolean; compatibility_verified: boolean };
 export const EMPTY_FLOW_PREP: FlowPrep = { amount_mg: '', final_volume_ml: '', diluent: '', product_reference: '', product_verified: false, compatibility_verified: false };
 export type FlowPrepCheck = { facts: FlowFacts | undefined; invalid: { amount: boolean; volume: boolean } };
 /** Canonical decimal parsing (project rule: decimal point, finite, positive). Invalid entries are reported, never coerced to NaN. */
 export function flowPrepCheck(prep: FlowPrep): FlowPrepCheck {
-  const amountText = prep.amount_mg.trim();
-  const volumeText = prep.final_volume_ml.trim();
-  const amount = amountText ? parseDecimal(amountText) : null;
-  const volume = volumeText ? parseDecimal(volumeText) : null;
+  const amountText = prep.amount_mg;
+  const volumeText = prep.final_volume_ml;
+  const amount = clinicalNumber(amountText,{unit:'mg',minimum:'0',exclusiveMinimum:true});
+  const volume = clinicalNumber(volumeText,{unit:'mL',minimum:'0',exclusiveMinimum:true});
   const invalid = { amount: Boolean(amountText) && !(amount !== null && amount > 0), volume: Boolean(volumeText) && !(volume !== null && volume > 0) };
   // Facts are sent only when every field is complete and valid; a partial form stays pending on the server side.
   if (invalid.amount || invalid.volume || amount === null || volume === null || !prep.diluent.trim() || !prep.product_reference.trim()) return { facts: undefined, invalid };
-  return { facts: { infusion_preparation: { drug: 'isoprenaline', amount_mg: amount, final_volume_ml: volume, diluent: prep.diluent.trim(), product_reference: prep.product_reference.trim(), product_verified: prep.product_verified, compatibility_verified: prep.compatibility_verified } }, invalid };
+  return { facts: { infusion_preparation: { drug: 'isoprenaline', amount_mg: numericTransport(amountText,{unit:'mg'})!, final_volume_ml: numericTransport(volumeText,{unit:'mL'})!, diluent: prep.diluent.trim(), product_reference: prep.product_reference.trim(), product_verified: prep.product_verified, compatibility_verified: prep.compatibility_verified } }, invalid };
 }
 /** Keeps the canonical request query and the visible FAST field at dispatch, including during direct preparation. */
 export type FlowResult = {
@@ -40,6 +44,7 @@ export type FlowControls = {
   canRun: boolean; busy: boolean; onRun: () => void;
   diagnosisStatus: FlowDiagnosisStatus; onDiagnosisStatus: (value: FlowDiagnosisStatus) => void;
   prep: FlowPrep; onPrep: (next: FlowPrep) => void; prepVisible: boolean;
+  onNumericEdit?:()=>void;
   onInfusion: (patch: InfusionPatch) => void;
   result: FlowResult | null; stale: boolean;
   currentPlan: TherapeuticPlan | null;
@@ -173,7 +178,7 @@ function sourceUpdateText(state: 'monitor_not_available' | 'publication_detected
 }
 
 /** Structured inputs the physician may change; the service recalculates every derived number. */
-export type InfusionPatch = { amount_mg?: number; base_amount_mg?: number; concentration_multiplier?: 1 | 2 | 4; final_volume_ml?: number; dose_mcg_min?: number };
+export type InfusionPatch = { amount_mg?: number|import('../lib/clinicalNumber').ClinicalDecimal; base_amount_mg?: number|import('../lib/clinicalNumber').ClinicalDecimal; concentration_multiplier?: 1 | 2 | 4; final_volume_ml?: number|import('../lib/clinicalNumber').ClinicalDecimal; dose_mcg_min?: number|import('../lib/clinicalNumber').ClinicalDecimal };
 
 /** An explicit amount replaces any base/multiplier pair; a multiplier replaces the effective amount. The service recomputes both. */
 export function mergeInfusionPatch(current: InfusionPatch, patch: InfusionPatch): InfusionPatch {
@@ -188,25 +193,25 @@ type InfusionProposalView = NonNullable<TherapeuticFlow['infusion_proposal']>;
  * Renders the service's infusion proposal as returned. Rates and concentrations come from the canonical engine; nothing
  * here computes mL/h. Changing dose, amount or volume asks the service again; no weight is requested for this fixed dose.
  */
-export function InfusionProposal({ proposal, c, locale, busy, onChange }: { proposal: InfusionProposalView; c: Copy; locale: string; busy: boolean; onChange: (patch: InfusionPatch) => void }) {
-  const [amountText, setAmountText] = useState<string | null>(null);
-  const [doseText, setDoseText] = useState<string | null>(null);
-  const [volumeText, setVolumeText] = useState<string | null>(null);
-  const positive = (text: string) => { const value = parseFiniteDecimal(text.trim()); return value !== null && value > 0 ? value : null; };
+export function InfusionProposal({ proposal, c, locale, busy, onChange,onNumericEdit }: { proposal: InfusionProposalView; c: Copy; locale: string; busy: boolean; onChange: (patch: InfusionPatch) => void;onNumericEdit?:()=>void }) {
+  const [amountText, setAmountText] = useState<NumericEntry | null>(null);
+  const [doseText, setDoseText] = useState<NumericEntry | null>(null);
+  const [volumeText, setVolumeText] = useState<NumericEntry | null>(null);
+  const positive = (text:NumericEntry,unit:string) => clinicalNumber(text,{unit,minimum:'0',exclusiveMinimum:unit!=='mcg/min'});
   const amountShown = amountText ?? String(proposal.amount_mg);
   const doseShown = doseText ?? String(proposal.dose_mcg_min);
-  const amountValid = positive(amountShown) !== null;
-  const doseValid = positive(doseShown) !== null;
-  const volumeInvalid = volumeText !== null && positive(volumeText) === null;
+  const amountValid = positive(amountShown,'mg') !== null;
+  const doseValid = positive(doseShown,'mcg/min') !== null;
+  const volumeInvalid = volumeText !== null && positive(volumeText,'mL') === null;
   const choose = (patch: InfusionPatch) => { setVolumeText(null); onChange(patch); };
   return <section className="space-y-3 rounded-xl border border-border p-3 text-sm" aria-label={c.infusionProposalTitle} data-testid="flow-infusion-proposal">
     <p className="font-semibold">{c.infusionProposalTitle}</p>
     <p>{c.infusionDose}: <strong>{formatCanonicalNumber(proposal.dose_mcg_min, locale)} mcg/min</strong> · {c.infusionInitialDose}: {formatCanonicalNumber(proposal.initial_dose_mcg_min, locale)} mcg/min · {c.infusionNoWeight}</p>
     <div className="grid gap-2 sm:grid-cols-2">
-      <label><span className="label">{c.infusionDoseInput}</span><input className="input" inputMode="decimal" lang="en" aria-invalid={!doseValid || undefined} value={doseShown} disabled={busy} onChange={event => setDoseText(event.target.value)}/>{!doseValid && <span role="alert" className="mt-1 block text-danger">{c.prepInvalid}</span>}</label>
-      <label><span className="label">{c.infusionAmountInput}</span><input className="input" inputMode="decimal" lang="en" aria-invalid={!amountValid || undefined} value={amountShown} disabled={busy} onChange={event => setAmountText(event.target.value)}/>{!amountValid && <span role="alert" className="mt-1 block text-danger">{c.prepInvalid}</span>}</label>
+      <label><span className="label">{c.infusionDoseInput}</span><ClinicalNumericInput className="input" aria-label={c.infusionDoseInput} scope="flow:infusion:dose" contract={{unit:'mcg/min',minimum:'0'}} aria-invalid={!doseValid || undefined} value={doseShown} disabled={busy} onChange={value=>{setDoseText(value);onNumericEdit?.();}}/>{!doseValid && <span role="alert" className="mt-1 block text-danger">{c.prepInvalid}</span>}</label>
+      <label><span className="label">{c.infusionAmountInput}</span><ClinicalNumericInput className="input" aria-label={c.infusionAmountInput} scope="flow:infusion:amount" contract={{unit:'mg',minimum:'0',exclusiveMinimum:true}} aria-invalid={!amountValid || undefined} value={amountShown} disabled={busy} onChange={value=>{setAmountText(value);onNumericEdit?.();}}/>{!amountValid && <span role="alert" className="mt-1 block text-danger">{c.prepInvalid}</span>}</label>
     </div>
-    <button type="button" className="btn-ghost" disabled={busy || !amountValid || !doseValid} onClick={() => { const amount = positive(amountShown); const dose = positive(doseShown); if (amount !== null && dose !== null) { setAmountText(null); setDoseText(null); choose({ amount_mg: amount, dose_mcg_min: dose }); } }}>{c.infusionApplyInputs}</button>
+    <button type="button" className="btn-ghost" disabled={busy || !amountValid || !doseValid} onClick={() => { const amount = positive(amountShown,'mg'); const dose = positive(doseShown,'mcg/min'); if (amount !== null && dose !== null) { setAmountText(null); setDoseText(null); choose({ amount_mg: numericTransport(amountShown,{unit:'mg'})!, dose_mcg_min: numericTransport(doseShown,{unit:'mcg/min'})! }); } }}>{c.infusionApplyInputs}</button>
     <div role="group" aria-label={c.infusionConcentration} data-testid="flow-infusion-multiplier" className="flex flex-wrap items-center gap-2">
       <span className="label">{c.infusionConcentration} · {c.infusionBaseAmount}: {formatCanonicalNumber(proposal.base_amount_mg, locale)} mg</span>
       {([1, 2, 4] as const).map(factor => <button key={factor} type="button" aria-pressed={proposal.concentration_multiplier === factor} className={`btn ${proposal.concentration_multiplier === factor ? 'btn-primary' : 'btn-ghost'}`} disabled={busy} onClick={() => choose({ base_amount_mg: proposal.base_amount_mg, concentration_multiplier: factor })}>×{factor}</button>)}
@@ -218,8 +223,8 @@ export function InfusionProposal({ proposal, c, locale, busy, onChange }: { prop
       <span className="block text-xs">{c.infusionRate}: {formatCanonicalNumber(option.rate_ml_h, locale)} mL/h · {formatCanonicalNumber(option.concentration_mcg_ml, locale)} mcg/mL</span>
     </button></li>)}</ul>
     <div className="flex flex-wrap items-end gap-2">
-      <label><span className="label">{c.infusionCustomVolume}</span><input className="input" inputMode="decimal" lang="en" aria-invalid={volumeInvalid || undefined} value={volumeText ?? ''} disabled={busy} onChange={event => setVolumeText(event.target.value)}/>{volumeInvalid && <span role="alert" className="mt-1 block text-danger">{c.prepInvalid}</span>}</label>
-      <button type="button" className="btn-ghost" disabled={busy || volumeText === null || volumeInvalid} onClick={() => { const volume = volumeText === null ? null : positive(volumeText); if (volume !== null) choose({ final_volume_ml: volume }); }}>{c.infusionUseCustom}</button>
+      <label><span className="label">{c.infusionCustomVolume}</span><ClinicalNumericInput className="input" aria-label={c.infusionCustomVolume} scope="flow:infusion:volume" contract={{unit:'mL',minimum:'0',exclusiveMinimum:true}} aria-invalid={volumeInvalid || undefined} value={volumeText ?? ''} disabled={busy} onChange={value=>{setVolumeText(value);onNumericEdit?.();}}/>{volumeInvalid && <span role="alert" className="mt-1 block text-danger">{c.prepInvalid}</span>}</label>
+      <button type="button" className="btn-ghost" disabled={busy || volumeText === null || volumeInvalid} onClick={() => { const volume = volumeText === null ? null : positive(volumeText,'mL'); if (volume !== null) choose({ final_volume_ml: numericTransport(volumeText!,{unit:'mL'})! }); }}>{c.infusionUseCustom}</button>
     </div>
     <p>{proposal.ampoule_message}</p>
     <p className="text-xs text-muted">{c.infusionOwnerDecision}: {proposal.owner_decision.id} v{proposal.owner_decision.version}</p>
@@ -264,12 +269,24 @@ function InfusionPreparationRecipe({ preparation, c, locale }: { preparation: Fl
   });
 }
 
-function FlowSummary({ flow, c, sources, locale, busy, hasBlockingIssues, onInfusion }: { flow: TherapeuticFlow; c: Copy; sources: string[]; locale: string; busy: boolean; hasBlockingIssues: boolean; onInfusion: (patch: InfusionPatch) => void }) {
+/** The dose names its drug and waits for the physician beside the original text: nothing is calculated with it before. */
+export function DoseConfirmation({ dose, query, c, locale, disabled, onConfirm }: { dose: DoseToConfirm; query: string; c: Copy; locale: string; disabled: boolean; onConfirm: (dose: number) => void }) {
+  const shown = formatCanonicalNumber(dose.value, locale);
+  // The initial dose is not in the text, so the whole request is shown.
+  const quote = dose.origin === 'emergency_initial' ? query.replace(/\s+/gu, ' ').trim() : quoteDose(query, dose.value);
+  return <div role="note" className="space-y-2 rounded-xl border border-warn p-3 text-sm" data-testid="flow-dose-confirm">
+    <p>{dose.origin === 'emergency_initial' ? c.flowDoseInitial.replace('{dose}', shown) : c.flowDoseNotUsed}</p>
+    <p dir="auto" className="[overflow-wrap:anywhere]" data-testid="flow-dose-quote">«{quote}»</p>
+    <button type="button" className="btn-primary min-h-[44px]" disabled={disabled} onClick={() => onConfirm(dose.value)}>{c.flowDoseConfirm.replace('{dose}', shown)}</button>
+  </div>;
+}
+
+function FlowSummary({ flow, ageUsed, weightUsed, c, sources, locale, busy, hasBlockingIssues, onInfusion,onNumericEdit }: { flow: TherapeuticFlow; ageUsed: boolean; weightUsed: boolean; c: Copy; sources: string[]; locale: string; busy: boolean; hasBlockingIssues: boolean; onInfusion: (patch: InfusionPatch) => void;onNumericEdit?:()=>void }) {
   const { recognized } = flow;
   const infusion = flow.infusion;
   return <div className="space-y-2 text-sm">
     <p className="font-semibold" data-testid="flow-completeness" data-completeness={flow.completeness}>{completenessText(flow, c)}</p>
-    <p data-testid="flow-recognized">{c.flowRecognized}: {c.flowDrug} <strong>{recognized.drug ?? c.flowNone}</strong> · {c.flowAge} {recognized.age_years ?? '—'}{recognized.age_years !== null ? ` ${c.years}` : ''} · {c.weight} {recognized.weight_kg ?? '—'}</p>
+    <p data-testid="flow-recognized">{c.flowRecognized}: {c.flowDrug} <strong>{recognized.drug ?? c.flowNone}</strong> · {c.flowAge} {recognized.age_years ?? '—'}{recognized.age_years !== null ? ` ${c.years}` : ''}{recognized.age_years !== null && !ageUsed && ` (${c.flowAgeNotUsed})`} · {c.weight} {recognized.weight_kg ?? '—'}{recognized.weight_kg !== null && !weightUsed && ` (${c.flowWeightNotUsed})`}</p>
     {recognized.unknown_drug_request && <p role={hasBlockingIssues ? undefined : 'alert'} className="font-semibold text-danger">{c.flowUnknownDrug}</p>}
     {infusion && <div className="space-y-1 rounded-xl border border-border p-3" data-testid="flow-infusion">
       <p className="font-semibold">{c.infusionTitle}</p>
@@ -278,7 +295,7 @@ function FlowSummary({ flow, c, sources, locale, busy, hasBlockingIssues, onInfu
       <p>{infusion.weight_required ? c.infusionWeightRequired : c.infusionNoWeight} · {infusion.scope}</p>
       {sources.length > 0 && <p className="text-xs text-muted">{c.alertSource}: {sources.join(', ')}</p>}
     </div>}
-    {flow.infusion_proposal && <InfusionProposal proposal={flow.infusion_proposal} c={c} locale={locale} busy={busy} onChange={onInfusion}/>}
+    {flow.infusion_proposal && <InfusionProposal proposal={flow.infusion_proposal} c={c} locale={locale} busy={busy} onChange={onInfusion} onNumericEdit={onNumericEdit}/>}
     {!infusion && !flow.infusion_proposal && recognized.drug === 'isoprenaline' && <p className="font-semibold text-warn" data-testid="flow-infusion-pending">{c.infusionPending}</p>}
     {flow.missing?.length ? <div><p className="font-semibold">{c.flowMissing}</p><ul className="mt-1 list-disc ps-5">{flow.missing.map((item, index) => <li key={`${item.code}-${index}`}>{item.message}</li>)}</ul></div> : null}
     {flow.reconciliation && <ReconciliationRules reconciliation={flow.reconciliation} c={c}/>}
@@ -304,12 +321,14 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
   const c = useTherapyCopy();
   const { locale } = useFormat();
   const result = props.result;
-  const blockedIssues = result?.response.blocked ? result.response.issues.map(issue => issue.message) : [];
+  const blockedIssues = result?.response.blocked ? result.response.issues.map(issue => issueText(issue, c, locale)) : [];
+  const dose = result ? doseToConfirm(result.response) : null;
+  const sentAge = result?.request.note.encounter.age;
   const prepInvalid = flowPrepCheck(props.prep).invalid;
   return <section aria-labelledby="flow-title" className="space-y-3 rounded-xl border border-border p-3" data-testid="therapy-flow">
     <h3 id="flow-title" className="font-semibold">{c.flowTitle}</h3>
     <form className="flex flex-wrap items-end gap-2" onSubmit={event => { event.preventDefault(); if (props.canRun && !props.busy) props.onRun(); }}>
-      <label className="block min-w-0 flex-1"><span className="label">{c.flowQuery}</span><input className="input" value={props.query} placeholder={c.flowPlaceholder} onChange={event => props.onQuery(event.target.value)}/></label>
+      <label className="block min-w-0 flex-1"><span className="label">{c.flowQuery}</span><input className="input" value={props.query} placeholder={c.flowPlaceholder} onChange={event => props.onQuery(event.target.value)} onPaste={event => pasteLossLines(event, props.onQuery)}/></label>
       <button type="submit" className="btn-primary" disabled={!props.canRun || props.busy}>{props.busy ? c.preparing : c.flowRun}</button>
     </form>
     {props.onCoexisting && <label className="block text-sm"><span className="label">{c.coexistingLabel}</span><textarea className="input min-h-20" value={props.coexisting ?? ''} onChange={event => props.onCoexisting?.(event.target.value)} data-testid="flow-coexisting"/><span className="block text-xs text-muted">{c.coexistingHint}</span></label>}
@@ -321,8 +340,8 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
       <legend className="label">{c.prepTitle}</legend>
       <p className="text-muted">{c.prepHelp}</p>
       <div className="grid gap-2 sm:grid-cols-2">
-        <label><span className="label">{c.prepAmount}</span><input className="input" inputMode="decimal" lang="en" aria-invalid={prepInvalid.amount || undefined} value={props.prep.amount_mg} onChange={event => props.onPrep({ ...props.prep, amount_mg: event.target.value })}/>{prepInvalid.amount && <span role="alert" className="mt-1 block text-sm text-danger">{c.prepInvalid}</span>}</label>
-        <label><span className="label">{c.prepVolume}</span><input className="input" inputMode="decimal" lang="en" aria-invalid={prepInvalid.volume || undefined} value={props.prep.final_volume_ml} onChange={event => props.onPrep({ ...props.prep, final_volume_ml: event.target.value })}/>{prepInvalid.volume && <span role="alert" className="mt-1 block text-sm text-danger">{c.prepInvalid}</span>}</label>
+        <label><span className="label">{c.prepAmount}</span><ClinicalNumericInput className="input" aria-label={c.prepAmount} scope="flow:preparation:amount_mg" contract={{unit:'mg',minimum:'0',exclusiveMinimum:true}} aria-invalid={prepInvalid.amount || undefined} value={props.prep.amount_mg} onChange={value => props.onPrep({ ...props.prep, amount_mg: value })}/>{prepInvalid.amount && <span role="alert" className="mt-1 block text-sm text-danger">{c.prepInvalid}</span>}</label>
+        <label><span className="label">{c.prepVolume}</span><ClinicalNumericInput className="input" aria-label={c.prepVolume} scope="flow:preparation:final_volume_ml" contract={{unit:'mL',minimum:'0',exclusiveMinimum:true}} aria-invalid={prepInvalid.volume || undefined} value={props.prep.final_volume_ml} onChange={value => props.onPrep({ ...props.prep, final_volume_ml: value })}/>{prepInvalid.volume && <span role="alert" className="mt-1 block text-sm text-danger">{c.prepInvalid}</span>}</label>
         <label><span className="label">{c.prepDiluent}</span><input className="input" value={props.prep.diluent} onChange={event => props.onPrep({ ...props.prep, diluent: event.target.value })}/></label>
         <label><span className="label">{c.prepProduct}</span><input className="input" value={props.prep.product_reference} onChange={event => props.onPrep({ ...props.prep, product_reference: event.target.value })}/></label>
       </div>
@@ -332,7 +351,8 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
     {props.stale && <p role="status" className="rounded-xl border border-warn p-3 text-sm font-semibold text-warn">{c.flowStale}</p>}
     {result && <div className="space-y-3" data-testid="flow-result">
       <FlowBlockingIssues issues={blockedIssues} c={c}/>
-      <FlowSummary flow={result.response.flow} c={c} locale={locale} busy={props.busy} hasBlockingIssues={blockedIssues.length > 0} onInfusion={props.onInfusion} sources={(result.response.plan?.source_refs ?? []).map(source => source.module_id)}/>
+      {dose !== null && <DoseConfirmation dose={dose} query={result.request.intent.query ?? ''} c={c} locale={locale} disabled={props.busy || props.stale} onConfirm={value => props.onInfusion({ dose_mcg_min: value })}/>}
+      <FlowSummary flow={result.response.flow} ageUsed={sentAge?.years != null || sentAge?.months != null} weightUsed={result.request.context.weight_kg !== null} c={c} locale={locale} busy={props.busy} hasBlockingIssues={blockedIssues.length > 0} onInfusion={props.onInfusion} onNumericEdit={props.onNumericEdit} sources={(result.response.plan?.source_refs ?? []).map(source => source.module_id)}/>
       <FlowAlertList alerts={result.response.flow.alerts ?? []} c={c} stale={props.stale}/>
       <FlowTests tests={result.response.flow.tests ?? []} c={c}/>
       {result.response.plan && !result.response.blocked && <div className="space-y-2 rounded-xl border border-border p-3 text-sm">

@@ -1,6 +1,7 @@
 import {expect,it} from 'vitest';
 import {emptyState,makeDoc,upsertDoc} from '../clinical-note/integration/engine';
 import {episodePlanFacts,contextForPlan,episodeActionBlocks} from './episodePlanFacts';
+import {confirmEpisode} from '../test/writtenWeight';
 
 const dates=['2026-01-01','2026-12-10'] as const;
 const cases=[
@@ -9,6 +10,8 @@ const cases=[
   {field:'age',measure:(n:string)=>'Varón de '+n+' años',a:'52',b:'60'},
 ] as const;
 const source={integration:emptyState(),workspaceText:'',age:'',ageUnit:'years' as const,therapyWeight:'',allergies:'',meds:''};
+// The age is only offered until the clinician confirms it; the other facts are read directly.
+const read=(field:string,s:Parameters<typeof episodePlanFacts>[0])=>field==='age'?confirmEpisode(s,['age']):episodePlanFacts(s);
 for(const {field,measure,a,b} of cases){
   const lines=[measure(a)+' ('+dates[0]+').',measure(b)+' ('+dates[1]+').'];
   for(const reverse of [false,true]){
@@ -27,14 +30,14 @@ for(const {field,measure,a,b} of cases){
     });
     it(field+' follows either explicit reference date independently of order, reverse='+reverse,()=>{
       for(const [i,value] of [a,b].entries()){
-        const e=episodePlanFacts({...source,workspaceText:text,integration:{...emptyState(),episodeDate:dates[i]!}});
+        const e=read(field,{...source,workspaceText:text,integration:{...emptyState(),episodeDate:dates[i]!}});
         expect(e.values[field]).toBe(value);
         expect(e.conflicts).not.toContain(field);
       }
     });
   }
   it(field+' permits concordant observations on the same date',()=>{
-    const e=episodePlanFacts({...source,workspaceText:lines[0]+' '+lines[0]});
+    const e=read(field,{...source,workspaceText:lines[0]+' '+lines[0]});
     expect(e.values[field]).toBe(a);
     expect(e.conflicts).not.toContain(field);
   });

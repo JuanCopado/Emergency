@@ -49,12 +49,15 @@ await withClinicalApp(async ({ page, base, browser }) => {
     await page.getByTestId('fast-input').fill(text);
     await page.getByTestId('fast-input').press('Enter');
     const answer = page.getByTestId('fast-score-answer-curb65');
+    await answer.getByTestId('fast-score-missing').waitFor();
+    assert.equal(await answer.getByTestId('fast-score-total').count(), 0, `${language}: no total before the age is confirmed`);
+    await page.getByTestId('fast-age-confirm').check();
     const total = await answer.getByTestId('fast-score-total').innerText();
     const expected = await engineTotal(page, 'curb65', EXPECTED);
     assert.equal(expected, 5, `engine total for ${language}`);
     assert.match(total, new RegExp(String(expected)), `${language}: displayed total is the engine total`);
     assert.equal(await answer.getByTestId('fast-score-field-urea_mmol_L').inputValue(), '8', `${language}: urea read with its unit`);
-    assert.equal(await answer.getByTestId('fast-score-field-age').inputValue(), '72', `${language}: age read`);
+    assert.equal(await answer.getByTestId('fast-score-field-age').inputValue(), '72', `${language}: age confirmed`);
     assert.equal(await page.getByTestId('fast-score-missing').count(), 0, `${language}: nothing requested`);
     report.journeys.push({ id: `curb65-${language}`, total: expected });
   }
@@ -64,6 +67,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.getByTestId('language-switcher').selectOption('es');
   await page.getByTestId('fast-input').fill(CASES[0][1]);
   await page.getByTestId('fast-input').press('Enter');
+  await page.getByTestId('fast-age-confirm').check();
   const answer = page.getByTestId('fast-score-answer-curb65');
   await answer.getByTestId('fast-score-total').waitFor();
   await answer.getByTestId('fast-score-field-age').fill('60');
@@ -105,15 +109,20 @@ await withClinicalApp(async ({ page, base, browser }) => {
     report.journeys.push({ id: `anion-gap-${language}`, value: expected });
   }
 
-  // Renal function: the missing sex is the only question, then both equations answer from the same inputs.
-  await openFast(page, base, 'es', 'función renal: 70 años, 80 kg, creatinina 1,2 mg/dL');
+  // Renal function: the written age and weight are confirmed, the missing sex is the only question, then both equations answer.
+  await openFast(page, base, 'es', 'función renal: 70 años, 80 kg, creatinina 1.2 mg/dL');
   const cg = page.getByTestId('fast-score-answer-cockcroft-gault');
+  assert.match(await cg.getByTestId('fast-score-missing').innerText(), /Peso/, 'a written weight is asked for until it is confirmed');
+  assert.match(await cg.getByTestId('fast-score-missing').innerText(), /Edad/, 'and so is a written age');
+  await page.getByTestId('fast-age-confirm').check();
+  await page.getByTestId('fast-weight-confirm-80').check();
   assert.match(await cg.getByTestId('fast-score-missing').innerText(), /Sexo/);
+  assert.doesNotMatch(await cg.getByTestId('fast-score-missing').innerText(), /Peso/);
   assert.equal(await cg.getByTestId('fast-formula-value').count(), 0, 'no result before the sex is chosen');
   await cg.getByTestId('fast-score-field-sex').selectOption('"male"');
   const cgShown = await cg.getByTestId('fast-formula-value').innerText();
   const cgExpected = await engineFormula(page, 'cockcroft-gault', { Scr: 1.2, age: 70, weight_kg: 80, sex: 'male' });
-  assert.ok(cgShown.includes(String(cgExpected).replace('.', ',')), `Cockcroft-Gault shows the engine value ${cgExpected}: ${cgShown}`);
+  assert.ok(cgShown.includes(String(cgExpected)), `Cockcroft-Gault shows the engine value ${cgExpected}: ${cgShown}`);
   assert.match(cgShown, /mL\/min/);
   const ckd = page.getByTestId('fast-score-answer-ckd-epi-2021');
   await ckd.getByTestId('fast-score-field-sex').selectOption('"male"');
@@ -137,7 +146,8 @@ await withClinicalApp(async ({ page, base, browser }) => {
   report.journeys.push({ id: 'sofa-en', total: sofaExpected });
 
   // GRACE, YEARS, Glasgow-Blatchford and NIHSS: the four admitted scores that had no direct answer.
-  await openFast(page, base, 'es', 'GRACE: 70 años, FC 90, TA 130/80, creatinina 1,1 mg/dL, Killip II, sin parada cardíaca al ingreso, desviación del ST, troponina elevada');
+  await openFast(page, base, 'es', 'GRACE: 70 años, FC 90, TA 130/80, creatinina 1.1 mg/dL, Killip II, sin parada cardíaca al ingreso, desviación del ST, troponina elevada');
+  await page.getByTestId('fast-age-confirm').check();
   const grace = page.getByTestId('fast-score-answer-grace-2');
   await grace.getByTestId('fast-score-official').waitFor();
   assert.match(await grace.getByTestId('fast-score-official').innerText(), /calculadora oficial/);
@@ -172,13 +182,14 @@ await withClinicalApp(async ({ page, base, browser }) => {
   report.journeys.push({ id: 'nihss-zh', total: strokeExpected });
 
   // Bedside formula in the four languages: value and unit from the same engine.
-  const BMI = [['es', 'IMC: 80 kg, talla 1,75 m'], ['pt', 'IMC: 80 kg, altura 1,75 m'], ['en', 'BMI: 80 kg, height 1.75 m'], ['zh', '体重指数：80公斤，身高 1.75 m']];
+  const BMI = [['es', 'IMC: 80 kg, talla 1.75 m'], ['pt', 'IMC: 80 kg, altura 1.75 m'], ['en', 'BMI: 80 kg, height 1.75 m'], ['zh', '体重指数：80公斤，身高 1.75 m']];
   const bmiExpected = await engineFormula(page, 'bmi', { weight_kg: 80, height_m: 1.75 });
   for (const [language, text] of BMI) {
     await openFast(page, base, language, text);
+    await page.getByTestId('fast-weight-confirm-80').check();
     const shown = await page.getByTestId('fast-score-answer-bmi').getByTestId('fast-formula-value').innerText();
     const digits = String(Math.round(bmiExpected * 100) / 100);
-    assert.ok(shown.replace(',', '.').includes(digits.slice(0, 4)) && /kg\/m2/.test(shown), `${language}: BMI ${bmiExpected} with unit, got ${shown}`);
+    assert.ok(shown.includes(digits.slice(0, 4)) && /kg\/m2/.test(shown), `${language}: BMI ${bmiExpected} with unit, got ${shown}`);
     report.journeys.push({ id: `bmi-${language}`, value: bmiExpected });
   }
 
@@ -191,14 +202,14 @@ await withClinicalApp(async ({ page, base, browser }) => {
   assert.equal(await page.getByTestId('fast-score-answer-anion-gap').count(), 0);
   const winterExpected = await engineFormula(page, 'winter-pco2', { HCO3: 14, sample_type: 'arterial' });
   const cao2Expected = await engineFormula(page, 'cao2', { Hb: 14, SaO2: 98, PaO2: 80, sample_type: 'arterial' });
-  assert.ok(winterShown.replace(',', '.').includes(String(winterExpected)), `Winter ${winterExpected}: ${winterShown}`);
-  assert.ok(cao2Shown.replace(',', '.').includes(String(cao2Expected).slice(0, 6)), `CaO2 ${cao2Expected}: ${cao2Shown}`);
+  assert.ok(winterShown.includes(String(winterExpected)), `Winter ${winterExpected}: ${winterShown}`);
+  assert.ok(cao2Shown.includes(String(cao2Expected).slice(0, 6)), `CaO2 ${cao2Expected}: ${cao2Shown}`);
   report.journeys.push({ id: 'blood-gas-es', winter: winterExpected, cao2: cao2Expected });
 
   // Respiratory and haemodynamic formulas in the four languages: the shown value equals the engine for the values written.
   const RESP = [
-    ['es', 'índice ROX: SpO2 94 %, FiO2 0,4, FR 22 rpm'],
-    ['pt', 'índice ROX: SpO2 94 %, FiO2 0,4, frequência respiratória 22 /min'],
+    ['es', 'índice ROX: SpO2 94 %, FiO2 0.4, FR 22 rpm'],
+    ['pt', 'índice ROX: SpO2 94 %, FiO2 0.4, frequência respiratória 22 /min'],
     ['en', 'ROX index: SpO2 94 %, FiO2 0.4, respiratory rate 22 /min'],
     ['zh', 'ROX指数：血氧饱和度 94 %，吸入氧浓度 0.4，呼吸频率 22'],
   ];
@@ -207,7 +218,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
     await openFast(page, base, language, text);
     const rox = page.getByTestId('fast-score-answer-rox');
     const shown = await rox.getByTestId('fast-formula-value').innerText();
-    assert.ok(shown.replace(',', '.').includes(String(Math.round(roxExpected * 100) / 100).slice(0, 5)), `${language}: ROX ${roxExpected}, got ${shown}`);
+    assert.ok(shown.includes(String(Math.round(roxExpected * 100) / 100).slice(0, 5)), `${language}: ROX ${roxExpected}, got ${shown}`);
     report.journeys.push({ id: `rox-${language}`, value: roxExpected });
   }
   await openFast(page, base, 'es', 'resistencia vascular sistémica: PAM 70 mmHg, PVC 5 mmHg, gasto cardíaco 5 L/min');
@@ -221,7 +232,9 @@ await withClinicalApp(async ({ page, base, browser }) => {
   report.journeys.push({ id: 'minute-ventilation-ml-not-converted' });
 
   // Transfer: an explicit action carries the result to the note (memory only), where it is listed and can be removed.
-  await openFast(page, base, 'es', 'función renal: varón, 70 años, 80 kg, creatinina 1,2 mg/dL');
+  await openFast(page, base, 'es', 'función renal: varón, 70 años, 80 kg, creatinina 1.2 mg/dL');
+  await page.getByTestId('fast-weight-confirm-80').check();
+  await page.getByTestId('fast-age-confirm').check();
   const renal = page.getByTestId('fast-score-answer-cockcroft-gault');
   await renal.getByTestId('fast-formula-value').waitFor();
   await renal.getByTestId('fast-score-carry').click();
@@ -238,6 +251,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.evaluate(() => localStorage.setItem('emergency.reference-context.v1', JSON.stringify({ version: 1, mode: 'declared', countryCode: 'BR', organization: 'unspecified', environment: 'unspecified', resources: { ultrasound: 'unknown', laboratory: 'unknown', criticalCare: 'unknown' } })));
   for (const [language, text, label] of [['pt', CASES[1][1], /PT/], ['zh', CASES[3][1], /ZH/]]) {
     await openFast(page, base, language, text);
+    await page.getByTestId('fast-age-confirm').check();
     const line = await page.getByTestId('fast-score-answer-curb65').getByTestId('fast-score-context').innerText();
     assert.match(line, label);
     assert.match(line, /Brasil|巴西|Brazil/, `${language}: declared country kept`);
