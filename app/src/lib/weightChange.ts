@@ -69,9 +69,12 @@ export function weightChange(text: string, start: number, end: number): 'change'
   return RE.CHANGE_AFTER.test(after) ? 'change' : null;
 }
 
+/** «Peso 72 º 5 kg»: the ordinal mark typed for a degree sign would fold to «72 o 5 kg», two weights. */
+const ORDINAL_BEFORE_WEIGHT = /(?<=\d)([ \t\u00a0]{0,3})[\u00ba\u00aa](?=[ \t\r\n\u00a0]{0,3}\d{1,6}(?:[.,]\d{1,6})?[ \t\u00a0]{0,3}(?:[kK][gG]|[kK]ilo|[qQ]uilo))/gu;
+export const markOrdinals = (text: string): string => text.replace(ORDINAL_BEFORE_WEIGHT, '$1\u00b0');
 /** Lower case without accents. «Bajó» (fell) becomes «bajado» first: without its accent it would read as «bajo» (low). */
 export function foldAccents(text: string): string {
-  return markUnreadable(text).normalize('NFKD').toLowerCase().replace(/(?<!\p{L})bajo\u0301(?!\p{L})/gu, 'bajado').replace(/\p{M}/gu, '');
+  return markUnreadable(markOrdinals(text)).normalize('NFKD').toLowerCase().replace(/(?<!\p{L})bajo\u0301(?!\p{L})/gu, 'bajado').replace(/\p{M}/gu, '');
 }
 
 const LOSS_LINES = new RegExp(WEIGHT_CHANGE_PATTERNS.LOSS_AT_LINE_END, 'gu');

@@ -321,7 +321,7 @@ export default function TherapeuticFlowPanel(props: FlowControls) {
   const c = useTherapyCopy();
   const { locale } = useFormat();
   const result = props.result;
-  const blockedIssues = result?.response.blocked ? result.response.issues.map(issue => issueText(issue, c)) : [];
+  const blockedIssues = result?.response.blocked ? result.response.issues.map(issue => issueText(issue, c, locale)) : [];
   const dose = result ? doseToConfirm(result.response) : null;
   const sentAge = result?.request.note.encounter.age;
   const prepInvalid = flowPrepCheck(props.prep).invalid;

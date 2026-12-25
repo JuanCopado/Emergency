@@ -113,6 +113,23 @@ describe('HC-PT-01 · a specific allergy denial is not an allergy', () => {
   });
 });
 
+describe('PR289 · a weight of the text that cannot be read (owner decision of 24/12/2026)', () => {
+  const unread=['Peso 72; 5 kg','Paciente de 72 con 50 kg','Creatinina y peso 1,72 kg'];
+  it.each(unread)('%s: nothing is offered and nothing is used', text => {
+    const facts=episodePlanFacts({...blank,workspaceText:text});
+    expect(facts.values.weight).toBeUndefined();
+    expect(facts.reconciliation.weight).toMatchObject({status:'conflicted',options:[],calcAllowed:false});
+    expect(facts.reconciliation.weight?.observations.some(entry=>entry.weightUnread)).toBe(true);
+  });
+  it.each(unread)('%s: the typed weight is kept, and used once it is confirmed', text => {
+    const source={...blank,workspaceText:text,therapyWeight:'70'}, pending=episodePlanFacts(source).reconciliation.weight!;
+    expect(pending).toMatchObject({status:'conflicted',options:['70'],calcAllowed:false});
+    const receipt=(value:string)=>episodePlanFacts({...source,reconciliationReceipts:[{field:'weight' as const,value,episodeId:'synthetic-A',sourceRevision:3,fingerprint:pending.fingerprint}]});
+    expect(receipt('70').values.weight).toBe('70');
+    expect(receipt('5').values.weight).toBeUndefined();
+  });
+});
+
 describe('HC-PR221-CLN-01 · Gemini ADV-06 · values sharing one unit never reach a plan calculation', () => {
   it('TEP with «78 kg vs 80 kg» and «ClCr 28 vs 45 mL/min»: weight and ClCr are withheld and the plan is blocked', () => {
     const facts=episodePlanFacts({...blank,workspaceText:'TEP confirmado; peso contradictorio (78 kg vs 80 kg) o ClCr contradictorio (28 vs 45 mL/min).'});

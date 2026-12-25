@@ -1,5 +1,6 @@
 import {useTranslation} from 'react-i18next';
 import copy from '../i18n/numericInput.json';
+import {unreadNumberText} from './narrativeNumberError';
 import {clinicalNumber,decimalCandidates,numericText,structuredDecimal} from '../lib/clinicalNumber';
 import {numericCells,type NumericChoices} from './numericReconciliation';
 import type {ReconFieldState} from './factReconciliation';
@@ -10,7 +11,7 @@ export default function NumericReconciliationChoices({state,onChange}:{state:Rec
   const {i18n}=useTranslation();
   const language=i18n.resolvedLanguage??'es';
   const labels=copy[(i18n.resolvedLanguage??'es').split('-')[0] as keyof typeof copy]??copy.en;
-  return <>{state.observations.flatMap(observation=>{
+  return <>{state.needsReview&&state.observations.some(observation=>observation.weightUnread)&&<span role="note" className="block" data-testid="weight-rewrite">{unreadNumberText(language)}</span>}{state.observations.flatMap(observation=>{
     const original=observation.originalValue!==undefined?{...observation,value:observation.originalValue,numericInvalid:true as const}:observation;
     return numericCells(original).flatMap((cell,index)=>{
       const pair=decimalCandidates(cell.raw);if(!pair)return [];

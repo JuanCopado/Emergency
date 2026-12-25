@@ -17,7 +17,7 @@ export const observationIdentity=(observation:ReconObservation)=>JSON.stringify(
 ]);
 export function numericCells(observation:ReconObservation):NumericCell[] {
   // Only the tail of a longer number was beside the unit: there is no whole figure to offer a reading of.
-  if(observation.numericDetached)return [];
+  if(observation.numericDetached||observation.weightUnread)return [];
   if(!observation.numericInvalid)return [];
   const root=observationIdentity(observation);
   const writtenAt=observation.literal.indexOf(observation.written);

@@ -1,10 +1,10 @@
 import {observationIdentity,resolveNumericObservation,validNumericChoices,unambiguousQuantity,type NumericChoices} from './numericReconciliation';
 import {ageFromMonths} from '../treatment-plans/convertedAge';
 import {clinicalNumber,compareDecimals,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
-import { ALTERNATIVE_FIGURE, separateMeasurementsInPlace, UNREADABLE } from '../lib/closedMeasurements';
-import { isAgeUnclear } from '../lib/narrativeAllowList';
+import { ALTERNATIVE_FIGURE, separateMeasurements, separateMeasurementsInPlace, UNREADABLE } from '../lib/closedMeasurements';
+import { isAgeUnclear, isWeightUnclear } from '../lib/narrativeAllowList';
 import { hasAlternativeAfter, isDetachedRemainder, isDuration, parseDecimal, parseMatchedDecimal } from '../lib/format';
-import { weightChangeAt } from '../lib/weightChange';
+import { endLossLines, foldAccents, markOrdinals, weightChangeAt } from '../lib/weightChange';
 /**
  * HC-PLAN-01 (issue #208/#207): reconciliation of critical facts written in free text before any dependent calculation.
  *
@@ -37,6 +37,8 @@ export type ReconSource = {
   before?: string;
   /** Document text right after it: «Varón de 60 años» may be the start of «Varón de 60 años, 65». See `textAfter`. */
   after?: string;
+  /** Wider document text around it (before, after), only to know whether the sentence of a weight is simple. See `phraseOf`. */
+  phrase?: readonly [before: string, after: string];
   /** Structured value typed by the clinician in a form field (already in the field unit). */
   field?: ReconField;
   /** Read only this field from the fragment. */
@@ -50,6 +52,8 @@ export type ReconObservation = {
   numericInvalid?: true;
   /** The figure beside the unit is only the tail of a longer or signed number («72 , 5 kg»): `value` and `written` keep it whole. */
   numericDetached?: true;
+  /** The sentence of a weight is not simple and known: no reading of its figure is offered, the weight has to be typed. */
+  weightUnread?: true;
   /** The figure may be a change of weight or the weight itself: used only after an explicit choice. */
   weightUnclear?: true;
   /** Typed by the clinician in the form field, not read from a text. */
@@ -111,6 +115,11 @@ export function textAfter(docs: readonly { id: string; text: string }[], item: {
   if (item.edited || item.manual) return '';
   return (docs.find(doc => doc.id === item.docId)?.text ?? '').slice(item.end, item.end + 60).normalize('NFC');
 }
+/** The document around a fragment, up to 600 characters on each side: enough for the whole sentence of a weight and the one before. */
+export function phraseOf(docs: readonly { id: string; text: string }[], item: { docId: string; start: number; end: number; edited: boolean; manual: boolean }): readonly [string, string] {
+  const text = item.edited || item.manual ? '' : docs.find(doc => doc.id === item.docId)?.text ?? '';
+  return [text.slice(Math.max(0, item.start - 600), item.start).normalize('NFC'), text.slice(item.end, item.end + 600).normalize('NFC')];
+}
 
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const num = (value: string) => {const n=parseDecimal(value);return n===null?value:String(n);};
@@ -151,6 +160,7 @@ const ALTERNATIVE_PREVIOUS = new RegExp(ALTERNATIVE_FIGURE, 'u');
 /** A full date ends its own figures. Clock times use the shared measurement rule and its weight-pair guard. */
 const CLOSED_DATE = /(?<![\d/.:-])((?:\d{1,2}[/.-]\d{1,2}[/.-](?:19|20)\d{2}|(?:19|20)\d{2}-\d{2}-\d{2}))(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)/g;
 /** «Tª 36.5» closes like any labelled value; «hb» is a label of the same length that the shared rule already knows. */
+const TEMPERATURE_ORDINAL = /(?<![\p{L}\p{N}])[Tt]\u00aa/gu;
 const TEMPERATURE_MARK = /(?<![\p{L}\d])t\u00aa/gu;
 /** Same length as `folded`. Weight and age follow the rule shared with FAST and the server; a laboratory name never closes its
  * own first value, or «Glucemia 110 - 310 mg/dL» would lose the 110. */
@@ -160,6 +170,12 @@ const closedText = (folded: string, field: ReconField) =>
 export const isWrittenAgeUnclear = (text: string, start: number, end: number): boolean => {
   const lead = fold(text.slice(0, start)), age = fold(text.slice(start, end));
   return isAgeUnclear(closedText(lead + age + fold(text.slice(end)), 'age'), lead.length, lead.length + age.length);
+};
+/** The weight written after `before` is in a sentence with something unknown: same rule as FAST and the server, line breaks kept. */
+const isWrittenWeightUnclear = (before: string, figure: string, after: string): boolean => {
+  const plain = (text: string) => foldAccents(text.replace(TEMPERATURE_ORDINAL, 'temp ')).replace(/[^\S\n]+/gu, ' ');
+  const lead = endLossLines(plain(markOrdinals(before + figure).slice(0, before.length))), weight = plain(figure), written = lead + weight + plain(after);
+  return isWeightUnclear(separateMeasurements(written), written, lead.length, lead.length + weight.length);
 };
 /** The whole figure, sign included, that ends right before the tail. */
 const DETACHED_HEAD = /(?:[\d\ufffd][\d\s.,'\u2019\u2018`\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufffd\uff0c\uff0e-]*|[+\u2212\uff0b\uff0d\u2010-\u2015-][\s.,\u2010-\u2015-]*)$/u;
@@ -187,7 +203,7 @@ export function observationsOf(written: ReconSource): ReconObservation[] {
   // The engine may split a number from its own unit at a newline. Rejoin that written span, never invent a digit.
   if (!source.field && /^\s*(?:kg|anos|years?)\b/i.test(source.text) && source.before) {
     const head = /[^\n;!?]*\d[ \t]*[\r\n]\s*$/.exec(source.before);
-    if (head) return observationsOf({...source,text:head[0]+source.text,before:source.before.slice(0,head.index),offset:(source.offset??0)-head[0].length});
+    if (head) return observationsOf({...source,text:head[0]+source.text,before:source.before.slice(0,head.index),...(source.phrase?{phrase:[source.phrase[0].slice(0,-head[0].length),source.phrase[1]] as const}:{}),offset:(source.offset??0)-head[0].length});
   }
   const offset = source.offset ?? 0;
   const base = { sourceId: source.id, docId: source.docId, order: source.order, literal: source.text };
@@ -266,6 +282,10 @@ export function observationsOf(written: ReconSource): ReconObservation[] {
       const change = pattern.field === 'weight' && first && last
         ? weightChangeAt(lead + source.text, lead.length + (first.index ?? 0), lead.length + (found.index ?? 0) + found[0].length) : null;
       if (change === 'change') continue;
+      const [wideBefore, wideAfter] = source.phrase ?? [lead, source.after ?? ''], to = (found.index ?? 0) + found[0].length;
+      // «78/80 kg» and «72 o 80 kg» are read as a whole; «72 y 5 kg» leaves the 72 without an explanation.
+      const together = !chain.slice(1).some((next, i) => /(?:^|\s)(?:y|e|and)\s/u.test(folded.slice((chain[i]?.index ?? 0) + (chain[i]?.[1]?.length ?? 0), next.index))), from = (together ? first?.index : found.index) ?? 0;
+      const unread = pattern.field === 'weight' && isWrittenWeightUnclear(wideBefore + source.text.slice(0, from), source.text.slice(from, to), source.text.slice(to) + wideAfter);
       for (const match of chain) {
       const at = match.index ?? 0;
       if (!groupNamed && !named(at) || pattern.field === 'age' && isDuration(closed, at, at + match[0].length)) continue;
@@ -277,7 +297,7 @@ export function observationsOf(written: ReconSource): ReconObservation[] {
       const upTo = lead.length + at, asWritten = (fold(lead) + folded).slice(0, upTo);
       const headText = pattern.field === 'bp' || match !== first ? null : pattern.field === 'weight' && UNFINISHED_WEIGHT.test(asWritten) ? asWritten : isDetachedRemainder(whole, upTo) && (wholeOnly || !/[a-z]\s+[-\u2010-\u2015]\s+$/.test(asWritten)) ? whole.slice(0, upTo) : null;
       const head = headText === null ? null : DETACHED_HEAD.exec(headText) ?? { 0: '', index: upTo };
-      const numeric=head||wholeOnly&&match===found&&hasAlternativeAfter(closed,match)||pattern.field==='age'&&isAgeUnclear(around,upTo,upTo+match[0].length)?null:/\d-$/.test(before)?parseDecimal(match[1]??''):parseMatchedDecimal(closed,match);
+      const numeric=head||unread||wholeOnly&&match===found&&hasAlternativeAfter(closed,match)||pattern.field==='age'&&isAgeUnclear(around,upTo,upTo+match[0].length)?null:/\d-$/.test(before)?parseDecimal(match[1]??''):parseMatchedDecimal(closed,match);
       // Compare the written decimal before Number can round it onto either boundary.
       const outsideWeight=pattern.field==='weight'&&numeric!==null&&
         (compareDecimals(match[1]??'','1')<0||compareDecimals(match[1]??'','180')>0);
@@ -305,6 +325,7 @@ export function observationsOf(written: ReconSource): ReconObservation[] {
         ...(quantity&&(pattern.field!=='bp'||second)?{quantities:second?[quantity,second]:[quantity]}:{}),
         ...(malformedSign||outsideWeight||numeric===null||pattern.field==='bp'&&(parseMatchedDecimal(folded,match,2)===null||!Number.isInteger(parseDecimal(match[1]??''))||!Number.isInteger(parseDecimal(match[2]??'')))?{numericInvalid:true as const}:{}),
         ...(head?{numericDetached:true as const}:{}),
+        ...(unread?{weightUnread:true as const}:{}),
         ...(change?{weightUnclear:true as const}:{}),
         written: match === found ? literal : `${literal} ${sharedUnit}`.trim() });
       }
@@ -341,6 +362,13 @@ function stateOf(field: ReconField, observations: ReconObservation[], receipts: 
   const invalid=observations.filter(entry=>entry.numericInvalid&&entry.role!=='correction_old'
     && !observations.some(next=>!next.numericInvalid&&next.role==='correction_new'
       && (next.order>entry.order||next.order===entry.order&&next.offset>entry.offset)));
+  // The weight typed by the clinician is kept beside a sentence that is not read. Where that sentence says another figure, the typed one asks for its confirmation.
+  const typed=[...new Set(observations.filter(entry=>entry.entered&&!entry.numericInvalid).map(entry=>entry.value))];
+  if(invalid.length&&typed.length===1&&invalid.every(entry=>entry.weightUnread)&&observations.every(entry=>entry.weightUnread||entry.value===typed[0])){
+    if(invalid.every(entry=>entry.value===typed[0]))return {...empty,status:'single',value:typed[0]!,candidate:typed[0]!,options:typed,calcAllowed:true,needsReview:false};
+    const chosen=receipt?.value===typed[0]?typed[0]!:null;
+    return {...empty,status:chosen?'reconciled':'conflicted',value:chosen,candidate:chosen,options:typed,calcAllowed:Boolean(chosen),needsReview:!chosen};
+  }
   if(invalid.length)return {...empty,status:'conflicted',value:null,candidate:null,options:[],calcAllowed:false,needsReview:true};
   const corrections = observations.filter(entry => entry.role === 'correction_new' || entry.role === 'correction_mention');
   if (corrections.length) {

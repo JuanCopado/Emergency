@@ -99,9 +99,10 @@ describe('FAST resolver (routing only)', () => {
     const quotes = (text: string) => resolveFast(text).weightQuotes;
     expect(quotes('TA 120/80, 72 kg')).toEqual({ '72': 'TA 120/80, 72 kg' });
     expect(quotes('Peso 78 kg en 2019')).toEqual({ '78': 'Peso 78 kg en 2019' });
-    expect(quotes('Sobrino, peso 41 kg')['41']).toContain('Sobrino');
-    const long = `${'Dolor torácico. '.repeat(8)}Sobrino, peso 63 kg. ${'Sin fiebre. '.repeat(8)}`;
-    expect(quotes(long)['63']).toMatch(/^….*Sobrino, peso 63 kg.*…$/);
+    expect(quotes('Ingreso, peso 41 kg')['41']).toContain('Ingreso');
+    expect(quotes('Sobrino, peso 41 kg')).toEqual({});
+    const long = `${'Dolor torácico. '.repeat(8)}Ingreso, peso 63 kg. ${'Sin fiebre. '.repeat(8)}`;
+    expect(quotes(long)['63']).toMatch(/^….*Ingreso, peso 63 kg.*…$/);
     expect(quotes('Bajó 3 kg, peso actual 70 kg'.normalize('NFD'))['70']).toBe('Bajó 3 kg, peso actual 70 kg');
     expect(quotes('Peso 72.5 kg')).toEqual({ '72.5': 'Peso 72.5 kg' });
   });

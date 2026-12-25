@@ -2,6 +2,8 @@
 // dose written after it, so the comma, dash or space between them only separates two entries. Expects normalised
 // text (normalizeFast). Mirror of _CLOSED_MEASUREMENTS in clinical/scripts/therapeutic_flow.py; both are held to
 // clinical/tests/fixtures/narrative-measurement-cases.json.
+import { WEIGHT_JOINED, WEIGHT_PENDING, WEIGHT_SETTLED } from './narrativeAllowPatterns';
+
 export const CLOSED_MEASUREMENTS = [
   String.raw`(?<![a-z0-9])((?:t\.?a\.?|p\.?a\.?|b\.?p\.?|rr|nibp|tension(?: arterial| arterielle)?|pressao(?: arterial)?|presion(?: arterial)?|pressione(?: arteriosa)?|blutdruck|blood pressure|血压|glasgow|gcs|ecg|eva|evn|nrs|vas|dolor|dor|pain)[ \t\r\n\f\v]*(?:[:=][ \t\r\n\f\v]*|(?:de|em|en|a|of|at)[ \t\r\n\f\v]+)?\d{1,3}\/\d{1,3})(?![\d\/])([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+(?:y|e|and)[ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d)`,
   String.raw`(?<![a-z0-9.,\/])((?:[4-9]\d|[12]\d\d)\/(?:[2-9]\d|1\d\d))(?![\d\/])([ \t\r\n\f\v]*[.,][ \t\r\n\f\v]+|[ \t\r\n\f\v]+[.,][ \t\r\n\f\v]*|[ \t\r\n\f\v]+[-\u2010-\u2015][ \t\r\n\f\v]+|[ \t\r\n\f\v]+)(?=\d\d)`,
@@ -68,6 +70,14 @@ const DECIMAL_COMMA = new RegExp(DECIMAL_COMMA_WEIGHT, 'gu');
 /** "Talla y peso 170,72 kg" names two data and then writes two figures: that comma is a list, not a decimal. */
 export const JOINED_LABEL_BEFORE = String.raw`(?<![a-z0-9])(?<!anos de )(?<!meses de )(?<!years of )(?<!months of )(?:talla|altura|estatura|height|edad(?: gestacional)?|idade(?: gestacional)?|age|t\.?a|p\.?a|b\.?p|t\.?a\.?s|t\.?a\.?d|p\.?a\.?s|p\.?a\.?d|p\.?a\.?m|f\.?c|f\.?r|h\.?r|r\.?r|(?:tension|presion|pressao)(?: arterial)?|blood pressure|(?:frecuencia|frequencia) (?:cardiaca|respiratoria)|(?:heart|respiratory) rate|pulso|pulse|s(?:p|a|at)?o2|sat|saturacion|saturacao|saturation|temp|temperatura|temperature|imc|bmi|glucemia|glicemia|glucosa|glucose|gcs|glasgow|eva|perimetro(?: cefalico| abdominal)?)(?![a-z0-9:])[ \t\r\n\f\v.,;&/+|\u2010-\u2015-]*(?:\([^()]{1,12}\)[ \t\r\n\f\v.,;&/+|\u2010-\u2015-]*)?(?:(?:y|e|o|u|ou|and|or|con|com|with|tambien|tambem|tb|ademas|also|el|la|lo|los|os|as|del|de|do|da|su|sus|seu|the|his|her)[ \t\r\n\f\v]+){0,4}$`;
 const JOINED_LABEL = new RegExp(JOINED_LABEL_BEFORE, 'u');
+const PENDING = new RegExp(WEIGHT_PENDING, 'gu'), SETTLED = new RegExp(WEIGHT_SETTLED, 'u'), JOINED = new RegExp(WEIGHT_JOINED, 'u');
+/** «Creatinina y peso 1,72 kg»: a datum named before the weight has no figure yet, so the comma may separate two entries. */
+export function isDatumPending(before: string): boolean {
+  const joined = JOINED.exec(before);
+  if (joined && !SETTLED.test(before.slice(0, joined.index).split(/[,.:;\n](?!\d)/u).pop() ?? '')) return true;
+  const names = [...before.matchAll(PENDING)];
+  return names.some((name, i) => !SETTLED.test(before.slice(name.index + name[0].length, names[i + 1]?.index)));
+}
 /** "peso 90/72, 50 kg" is a pair of weights, not a blood pressure. */
 const WEIGHT_PAIR_BEFORE = /(?:peso|pesa|weight|weighs)[^\d;]{0,40}$/u;
 
@@ -100,7 +110,7 @@ const markSplits = (text: string) => text.replace(SPLIT, (whole: string, figure:
  * whatever makes a figure unreadable becomes UNREADABLE. */
 export function separateMeasurements(text: string): string {
   return close(markSplits(markUnreadable(text).replace(/[\u00a0\u202f]/g, ' '))).replace(DECIMAL_COMMA, (whole: string, figure: string, offset: number, all: string) =>
-    JOINED_LABEL.test(all.slice(Math.max(0, offset - 60), offset)) ? whole : figure + '.');
+    JOINED_LABEL.test(all.slice(Math.max(0, offset - 60), offset)) || isDatumPending(all.slice(Math.max(0, offset - 160), offset)) ? whole : figure + '.');
 }
 
 function close(text: string): string {

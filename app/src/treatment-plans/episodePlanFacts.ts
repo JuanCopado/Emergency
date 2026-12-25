@@ -11,7 +11,7 @@ import type {ClinicalNotePayload} from '../clinical-note/types';
 import {reviewNoteMedication} from '../clinical-note/medicationReview';
 import {isStrictGeneralAllergyNegation} from '../clinical-note/allergyStatus';
 import {resolveFast} from '../lib/fastResolver';
-import {originalPhrases, reconcile, textAfter, textBefore, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
+import {originalPhrases, phraseOf, reconcile, textAfter, textBefore, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
 
 type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'onsetMinutes'|'nihss'|'careSetting'|'allergy'|'recentAnticoagulant'|'egfr';
 type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null;
@@ -123,7 +123,7 @@ function qualifiedMeasures(text:string):Partial<Record<QualifiedField,QualifiedR
       const change=weightChangeAt(text,m.index!,m.index!+m[0].length);
       if(change==='change')continue;
       if(change){invalidWeight=true;continue;}
-      const weight=reconcile([{id:'qualified-weight',docId:'episode',order:1,text:m[0],before:numbers.slice(0,m.index!)}]).weight;
+      const weight=reconcile([{id:'qualified-weight',docId:'episode',order:1,text:m[0],before:numbers.slice(0,m.index!),phrase:[text.slice(0,m.index!),text.slice(m.index!+m[0].length)]}]).weight;
       if(weight.status==='single'&&weight.candidate!==null)found.push({field:'weight',value:weight.candidate,at:m.index!});else invalidWeight=true;
     }
   for(const m of text.matchAll(/(?<![\p{L}\d.,+-])(\d{2,3})\s*%/gu))if(nearestLabel(text.slice(0,m.index!))==='spo2')found.push({field:'spo2',value:String(Number(m[1])),at:m.index!});
@@ -417,7 +417,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
       if(fact.key==='weight'&&fact.unit==='kg'&&!/\b(?:hace|havia|ha)\s+\d/iu.test(item.text)){
         // The engine's rounded numeric projection cannot bypass the shared lexical/unit/range guards.
         const weight = reconcile([{id:item.key,docId:item.docId,order:1,text:item.text,
-          before:textBefore(source.integration.docs,item)}]).weight;
+          before:textBefore(source.integration.docs,item),phrase:phraseOf(source.integration.docs,item)}]).weight;
         if(weight.status==='single'&&weight.candidate!==null&&Number(weight.candidate)===fact.numeric)add('weight',weight.candidate,measured);
       }
       if(fact.key==='spo2'&&(fact.unit??fact.unitImplied)==='%')add('spo2',String(fact.numeric),measured);
@@ -452,9 +452,10 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const staleItems=new Set(note.flags.filter(flag=>flag.code==='outdated').flatMap(flag=>flag.itemKeys));
   current.filter(item=>{const date=effectiveDate(item);return !staleItems.has(item.key)&&(!note.referenceDate||date===null||date===note.referenceDate);})
     .forEach((item,index)=>{
-      reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,before:textBefore(written,item),after:textAfter(written,item),order:index+1});
+      const [lead,tail]=phraseOf(written,item);
+      reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,before:textBefore(written,item),after:textAfter(written,item),phrase:[lead,tail],order:index+1});
       const range=currentSegments.get(item.key);
-      if(range)reconSources.push({id:item.key,text:item.text.slice(...range),docId:item.docId,offset:item.start+range[0],order:index+1,only:'weight'});
+      if(range)reconSources.push({id:item.key,text:item.text.slice(...range),docId:item.docId,offset:item.start+range[0],phrase:[lead+item.text.slice(0,range[0]),item.text.slice(range[1])+tail],order:index+1,only:'weight'});
     });
   // Include independently entered demographics and measured vitals in the same review footprint.
   if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:source.ageUnit==='months'?(ageMonths?.origin.kind==='decimal_control'?numericText(ageMonths):ageMonths?.origin.raw??source.age)+' months':String(age),...(source.ageUnit==='years'?{quantity:ageEntry}:{ageMonths:ageMonths??undefined}),docId:'episode',order:0,field:'age'});

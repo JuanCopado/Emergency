@@ -74,7 +74,12 @@ def _mark_unreadable(text):
     return text
 
 
+# "Peso 72 º 5 kg": the ordinal mark typed for a degree sign would fold to "72 o 5 kg", two weights.
+_ORDINAL_BEFORE_WEIGHT = re.compile(r"(?<=\d)([ \t\u00a0]{0,3})[\u00ba\u00aa](?=[ \t\r\n\u00a0]{0,3}\d{1,6}(?:[.,]\d{1,6})?[ \t\u00a0]{0,3}(?:[kK][gG]|[kK]ilo|[qQ]uilo))")
+
+
 def _normal(value):
+    value = _ORDINAL_BEFORE_WEIGHT.sub("\\1\u00b0", value)
     text = unicodedata.normalize("NFKD", _mark_unreadable(value)).casefold()
     # "bajó" (fell) would read as "bajo" (low) without its accent. Mirror of foldAccents in app/src/lib/weightChange.ts.
     text = re.sub(r"(?<![^\W\d_])bajo\u0301(?![^\W\d_])", "bajado", text)
@@ -188,9 +193,18 @@ def _closed(match):
     return match[1] + ";".ljust(len(match[2]))
 
 
+def _datum_pending(before):
+    """"Creatinina y peso 1,72 kg": a datum named before the weight has no figure yet, so the comma may separate two entries."""
+    joined = allow.WEIGHT_JOINED.search(before)
+    if joined and allow.WEIGHT_SETTLED.search(re.split(r"[,.:;\n](?!\d)", before[:joined.start()])[-1]) is None:
+        return True
+    names = list(allow.WEIGHT_PENDING.finditer(before))
+    return any(allow.WEIGHT_SETTLED.search(before[name.end():names[i + 1].start() if i + 1 < len(names) else len(before)]) is None for i, name in enumerate(names))
+
+
 def _decimal_comma(match):
     joined = _JOINED_LABEL_BEFORE.search(match.string[max(0, match.start() - 60):match.start()])
-    return match[0] if joined else match[1] + "."
+    return match[0] if joined or _datum_pending(match.string[max(0, match.start() - 160):match.start()]) else match[1] + "."
 
 
 def _close(text):
@@ -440,7 +454,8 @@ def _alternatives(text, start, unit):
     return found
 
 
-def _number_values(text, unit_pattern, unit):
+def _number_values(text, unit_pattern, unit, written=None):
+    """The figures written with a unit. None among them: a weight whose sentence is not simple and known, so none is offered."""
     values = set()
     for match in re.finditer(_NUMBER_SPAN + unit_pattern, text):
         separator = _LEADING_SEPARATOR.match(match[1])
@@ -471,12 +486,15 @@ def _number_values(text, unit_pattern, unit):
                                            "weight_kg must be between 1 and 180 kg inclusive") from None
         else:
             value = structured_number(entry, unit=unit)
-        values |= {value} | _alternatives(text, start, unit)
+        unread = written is not None and _weight_unclear(text, written, start, match.end())
+        values |= {None} if unread else {value} | _alternatives(text, start, unit)
     return values
 
 
-def _number_entity(text, unit_pattern, unit):
-    values = _number_values(text, unit_pattern, unit)
+def _number_entity(text, unit_pattern, unit, written=None):
+    values = _number_values(text, unit_pattern, unit, written)
+    if None in values:
+        return None, True
     return (next(iter(values)) if len(values) == 1 else None), len(values) > 1
 
 
@@ -537,6 +555,57 @@ def _dose_unclear(text, numbers):
     return False
 
 
+_LETTERS = re.compile(r"[^\W\d_]+")
+
+
+def _weight_word(word):
+    """Chinese is known word by word here: the vocabulary of the age takes any."""
+    return allow.WEIGHT_WORD.match(word) or allow.DOSE_WORD.match(word) or word.isascii() and allow.AGE_WORD.match(word)
+
+
+def _weight_masked(text):
+    """The figures that say something else are taken out: weights become "#", dates, hours, rates and list numbers disappear."""
+    text = allow.WEIGHT_DATE.sub(lambda date: " " * len(date[0]), allow.WEIGHT_READ.sub(" # ", text))
+    return allow.DOSE_LIST.sub("; ", allow.DOSE_READ.sub(" # ", allow.DOSE_PER_WEIGHT.sub(" ", text)))
+
+
+def _weight_figure(text, figure):
+    """A figure in words, or in digits without a unit, a name or a place in a complete measurement."""
+    before, after = text[max(0, figure.start() - 60):figure.start()], text[figure.end():figure.end() + 40]
+    return not re.match("[0-9]", figure[0]) or not (
+        allow.WEIGHT_UNIT.match(after) or allow.WEIGHT_LABEL.search(before) or _RATE_FIGURE_UNIT.match(after) and not re.match("[ ]{0,3}%[ ]{0,3}#", after)
+        or allow.DOSE_LABEL.search(before) or _HOUR_BEFORE.search(before) or _ends_measurement(text[:figure.end()], "40 kg"))
+
+
+def _weight_unclear(numbers, written, start, end):
+    """The weight is offered only from a simple sentence with every word, sign and figure known (owner decision of 24/12/2026).
+
+    written: as written; numbers: the same with its complete measurements closed. Mirror of isWeightUnclear in narrativeAllowList.ts.
+    """
+    ends = [match.end() for match in _SENTENCE_END.finditer(written) if match.end() <= start]
+    opens, closing = ends[-1] if ends else 0, _SENTENCE_END.search(written, end)
+    closes = closing.start() if closing else len(written)
+    if start - opens > 240 or closes - end > 240 or allow.WEIGHT_ODD_BEFORE.search(numbers[opens:start]) or allow.WEIGHT_ODD_AFTER.match(numbers[end:closes]):
+        return True
+    sentence, earlier = _weight_masked(numbers[opens:closes]), _weight_masked(numbers[max(0, opens - 240):opens])
+    if allow.WEIGHT_NAMED.search(earlier + sentence) or allow.WEIGHT_ODD_SIGN.search(sentence) or any(_weight_figure(sentence, figure) for figure in allow.WEIGHT_FIGURE.finditer(sentence)):
+        return True
+    comma = "," in written[start:end]
+    if comma and _datum_pending(written[max(0, start - 160):start]):
+        return True
+    # "Peso 72; 5 kg", "Peso setenta y; 5 kg", "Ferritina. Peso 1,72 kg": the sentence before may hold the start of this figure, or its own name.
+    last = re.split(r"[;\n\u3002\uff1b]|\.(?=\s)", re.sub(r"[^\w\ufffd#]+$", "", earlier))[-1]
+    alone = not re.search(r"\w", numbers[opens:start])
+    # A figure that is the whole sentence answers for everything written shortly before it: "Paciente de 72. FC 90. 5 kg".
+    near = re.sub(r"^.*?(?:[;\n]|\.\s)", "", earlier, count=1, flags=re.S) if opens > 240 else earlier
+    if any(_weight_figure(near, figure) for figure in allow.WEIGHT_FIGURE.finditer(near)) if alone else any(figure.end() == len(last) and _weight_figure(last, figure) for figure in allow.WEIGHT_FIGURE.finditer(last)):
+        return True
+    if allow.WEIGHT_LEFT.search(last):
+        return True
+    title = _LETTERS.findall(re.split(r"[0-9#,:]", last)[-1]) if comma else []
+    return not all(_weight_word(word) for word in _LETTERS.findall(sentence) + (title if len(title) < 4 else []))
+
+
 _YEARS = re.compile(r"(?<![a-z0-9.,])(?:\d{1,3}(?:[.,]\d{1,3})?)\s*(?:anos|years?|yrs?|\u5c81)(?![a-z])", re.ASCII)
 
 
@@ -570,8 +639,9 @@ def _written_ages(numbers):
 
 
 def written_weights(query):
-    """Every weight written in the request, in kg: the only ones a confirmation can choose between."""
-    return _number_values(separate_measurements(_readable(query)), _WEIGHT_UNIT, "kg")
+    """Every weight the text gives for the patient, both ends of an alternative included. None: one that cannot be read, so it is not offered."""
+    text = _readable(query)
+    return _number_values(separate_measurements(text), _WEIGHT_UNIT, "kg", text)
 
 
 def recognize(query):
@@ -582,7 +652,7 @@ def recognize(query):
     text = _readable(query)
     numbers = separate_measurements(text)
     age_years, age_conflict = _number_entity(numbers, r"(?:anos|years?|yrs?|岁)\b", "years")
-    weight_kg, weight_conflict = _number_entity(numbers, _WEIGHT_UNIT, "kg")
+    weight_kg, weight_conflict = _number_entity(numbers, _WEIGHT_UNIT, "kg", text)
     if age_years is not None and not 0 <= age_years <= 130:
         raise ValueError("age outside supported range")
     if None in _written_ages(numbers):
@@ -853,8 +923,12 @@ def _unsettled_issues(entities, note, context, query):
     pending = set(entities["ambiguities"])
     # A weight written in the request is a candidate. Only the weight the clinician confirmed, carried in the context,
     # is used; that confirmation also settles which one applies when the text names several, but only between those.
-    if "weight" in pending and isinstance(context, dict) and context.get("weight_kg") in tuple(written_weights(query)):
-        pending.discard("weight")
+    # A weight written in a sentence that is not simple is not read: the one typed by the physician settles it.
+    if "weight" in pending and isinstance(context, dict) and context.get("weight_kg") is not None:
+        written = written_weights(query)
+        if context["weight_kg"] in tuple(written) or written == {None}:
+            pending.discard("weight")
+    unread = "weight" in pending and None in written_weights(query)
     # Years that are not clearly the age are settled by the age typed in the note, never against another age that is.
     age = (note.get("encounter") or {}).get("age") or {}
     if "age" in pending and (age.get("years") is not None or age.get("months") is not None):
@@ -865,6 +939,9 @@ def _unsettled_issues(entities, note, context, query):
     if "dose" in pending and entities["drug"] == "isoprenaline":
         pending.discard("dose")
         issues.append({"code": "FLOW_DOSE_REWRITE_REQUIRED", "severity": "REVIEW", "message": "The dose written for isoprenaline is not understood, so no dose is proposed. Write the dose as a single figure in micrograms/min and calculate again."})
+    if unread:
+        pending.discard("weight")
+        issues.append({"code": "FLOW_WEIGHT_REWRITE_REQUIRED", "severity": "REVIEW", "message": "The weight written in the text is not clearly understood, so none is offered. Write the weight as a single figure in kg, or enter it in its field."})
     if pending:
         issues.append({"code": "FLOW_ENTITIES_AMBIGUOUS", "severity": "REVIEW", "message": "Clarify conflicting age, weight or medicine entities before using this request."})
     return issues

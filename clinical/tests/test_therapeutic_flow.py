@@ -52,6 +52,17 @@ class TherapeuticFlowTests(unittest.TestCase):
             result = run(query, other)
             self.assertEqual(result["issues"][0]["code"], "FLOW_ENTITIES_AMBIGUOUS", (query, other))
             self.assertIsNone(result["plan"])
+        # A weight that cannot be read is never offered: it is asked for, and the one the physician typed is kept.
+        for unread in ("EAP. Peso 72; 5 kg", "EAP. Peso ferritina 72 kg", "EAP. Paciente de 72 con 50 kg"):
+            result = run(unread)
+            self.assertEqual([issue["code"] for issue in result["issues"]], ["FLOW_WEIGHT_REWRITE_REQUIRED"], unread)
+            self.assertNotRegex(result["issues"][0]["message"], r"\d")
+            self.assertIsNone(result["plan"])
+            self.assertEqual(run(unread, 70)["plan"]["context"]["weight_kg"], 70, unread)
+        mixed = "EAP. Peso 80 kg.\nPeso 72; 5 kg"
+        self.assertEqual(run(mixed)["issues"][0]["code"], "FLOW_WEIGHT_REWRITE_REQUIRED")
+        with self.assertRaises(ValueError):
+            run("EAP. Creatinina y peso 1,72 kg", 1.72)
         self.assertEqual(run("EAP. Peso 72.5 kg. Peso 80 kg", 72.5)["plan"]["context"]["weight_kg"], 72.5)
 
     def test_fast_does_not_turn_age_into_weight_or_select_unknown_drug(self):

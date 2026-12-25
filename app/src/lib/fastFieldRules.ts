@@ -8,7 +8,7 @@ import {alternativesBefore,hasAlternativeAfter,isDetachedRemainder,isDuration,pa
 import { AGE, bloodPressure, live, negatedAt, type Ambiguity, type Extraction } from './fastScoreText';
 import { normalizeFast } from './fastResolver';
 import { spokenUnits } from './fastSpoken';
-import { isAgeUnclear } from './narrativeAllowList';
+import { isAgeUnclear, isWeightUnclear } from './narrativeAllowList';
 
 const L = (...words: string[]) => `(?<![\\p{L}\\p{N}])(?:${words.join('|')})(?![\\p{L}\\p{N}])`;
 const H = (...words: string[]) => `(?:${words.join('|')})`;
@@ -37,7 +37,10 @@ function numberRule(rule: NumberRule, input: string, out: Extraction) {
   const values = new Map<string,string>();
   let problem: Ambiguity['reason'] | null = null;
   // «ha perdido 5 kg» is a change of weight, not a weight.
-  const meaning = (match: RegExpMatchArray) => rule.weight ? weightChange(text, match.index ?? 0, (match.index ?? 0) + match[0].length) : null;
+  const meaning = (match: RegExpMatchArray) => {
+    const start = match.index ?? 0, end = start + match[0].length;
+    return rule.weight ? weightChange(text, start, end) ?? (isWeightUnclear(text, input, start, end) ? 'unclear' : null) : null;
+  };
   const matches = live(text, pattern).filter(match => meaning(match) !== 'change');
   for (const match of matches) {
     if (meaning(match) === 'unclear') { out.ambiguities.push({ field: rule.key, reason: 'conflict' }); return; }

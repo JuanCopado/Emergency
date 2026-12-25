@@ -179,6 +179,17 @@ describe('FAST direct engine response', () => {
     expect(screen.queryByTestId('fast-engine-proposal')).toBeNull();
   });
 
+  it('asks to write a weight that is not read, offers none, and says it in the language of the screen', async () => {
+    generate.resolves({ blocked: true, issues: [{ severity: 'REVIEW', code: 'FLOW_WEIGHT_REWRITE_REQUIRED', message: 'SYNTHETIC_REWRITE' }], plan: null, flow: { completeness: 'missing_data' } } as unknown as TherapeuticFlowResponse);
+    const user = userEvent.setup();
+    await open('EAP. Peso 72; 5 kg');
+    expect(screen.getByTestId('fast-weight-rewrite').textContent).toMatch(/Escríbelo completo/);
+    expect(screen.queryByTestId('fast-weight')).toBeNull();
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    expect((await screen.findByTestId('fast-engine-blocked')).textContent).toMatch(/Escríbelo completo/);
+  });
+
   it('shows no proposal when the service cannot be reached', async () => {
     generate.fails();
     const user = userEvent.setup();

@@ -22,7 +22,7 @@ import { detectAnswers } from '../lib/fastAnswers';
 import FastScoreAnswer from './FastScoreAnswer';
 import { fetchAcuteCatalog, matchAcuteRegimens, type AcuteCatalogRef } from '../lib/fastAcute';
 import { generateTherapeuticFlow } from '../clinical-note/api';
-import { narrativeNumberMessage } from '../clinical-note/narrativeNumberError';
+import { narrativeNumberMessage, unreadNumberText } from '../clinical-note/narrativeNumberError';
 import { DoseConfirmation, FlowAlertList } from '../clinical-note/TherapeuticFlowPanel';
 import { doseToConfirm, issueText } from '../clinical-note/therapyPresentation';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
@@ -214,6 +214,7 @@ export default function Fast() {
               </div>
             )}
             {resolution.doseRewrite && <p className="mt-3 text-sm font-semibold" role="alert" data-testid="fast-dose-rewrite">{therapyCopy.flowDoseRewrite}</p>}
+            {resolution.weightUnread && <p className="mt-3 text-sm font-semibold" role="alert" data-testid="fast-weight-rewrite">{unreadNumberText(i18n.resolvedLanguage)}</p>}
             {resolution.weightOutOfRange && <p className="mt-3 text-sm font-semibold" role="note" data-testid="fast-weight-range">{c.weightOutOfRange}</p>}
             {resolution.allergyMentions.length > 0 && <p className="mt-2 text-sm font-semibold" role="alert" data-testid="fast-allergy-mention">{fill(c.allergyMention, { items: resolution.allergyMentions.join(', ') })}</p>}
             {resolution.negated.length > 0 && <p className="mt-2 text-sm" role="note">{fill(c.negated, { items: items(resolution.negated) })}</p>}
@@ -317,7 +318,7 @@ function EngineResult({ response, c, therapyCopy, locale, query, weight, age, bu
       {response.blocked && (
         <div role="alert" className="rounded-xl border border-warn p-3 font-semibold" data-testid="fast-engine-blocked">
           <p>{c.engineBlocked}</p>
-          <ul className="mt-1 list-disc ps-5 font-normal">{response.issues.map(issue => <li key={issue.code}><code className="text-xs">{issue.code}</code> {issueText(issue, therapyCopy)}</li>)}</ul>
+          <ul className="mt-1 list-disc ps-5 font-normal">{response.issues.map(issue => <li key={issue.code}><code className="text-xs">{issue.code}</code> {issueText(issue, therapyCopy, locale)}</li>)}</ul>
         </div>
       )}
       {dose !== null && <DoseConfirmation dose={dose} query={query} c={therapyCopy} locale={locale} disabled={busy} onConfirm={onDose} />}

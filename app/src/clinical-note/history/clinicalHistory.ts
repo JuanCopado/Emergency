@@ -22,7 +22,7 @@ import {numericText,type ClinicalDecimal} from '../../lib/clinicalNumber';
 import { ALLERGY_UNKNOWN, LAB_CORRECTION, NOT_EXCLUDED, hashText, integrate, type Flag, type IntegratedNote, type IntegrationState, type Item } from '../integration/engine';
 import { fold } from '../textStructuring';
 import { ANALYTES, type Section } from '../integration/terms';
-import { reconcile, textAfter, textBefore, type ReconField, type ReconObservation, type ReconReceipt, type Reconciliation } from '../factReconciliation';
+import { phraseOf, reconcile, textAfter, textBefore, type ReconField, type ReconObservation, type ReconReceipt, type Reconciliation } from '../factReconciliation';
 import { NOT_DONE, studyStatus, type StudyStatus } from './studyStatus';
 const PENDING_STATUSES: ReadonlySet<StudyStatus> = new Set<StudyStatus>(['pending', 'not_performed_pending']);
 
@@ -438,7 +438,7 @@ function medMentionsOf(items: Item[], state: IntegrationState, batches: Map<stri
 
 /* ---------- HC-PLAN-01: reconciliation of critical values ---------- */
 function reconciliationOf(items: Item[], docs: IntegrationState['docs'], batches: Map<string, number>, receipts: ReconReceipt[],numericLanguage?:string): Reconciliation {
-  return reconcile(items.map(item => ({ id: item.key, text: item.text, docId: item.docId, order: (batches.get(item.docId) ?? 0) * 1e7 + item.start, offset: item.start, before: textBefore(docs, item), after: textAfter(docs, item) })), receipts,numericLanguage);
+  return reconcile(items.map(item => ({ id: item.key, text: item.text, docId: item.docId, order: (batches.get(item.docId) ?? 0) * 1e7 + item.start, offset: item.start, before: textBefore(docs, item), after: textAfter(docs, item), phrase: phraseOf(docs, item) })), receipts,numericLanguage);
 }
 
 export function historyVersion(state: IntegrationState): string {

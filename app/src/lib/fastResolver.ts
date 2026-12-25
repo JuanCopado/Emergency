@@ -1,7 +1,7 @@
 import {canonicalDecimal,compareDecimals,numericTransport,type ClinicalDecimal} from './clinicalNumber';
 import { alternativesBefore, hasAlternativeAfter, isDetachedRate, isDuration, isDetachedRemainder, isOtherDrugRate, hasSecondRate, parseMatchedDecimal } from './format';
 import { endFiguresAtLineBreaks, separateMeasurements } from './closedMeasurements';
-import { isAgeUnclear, isDoseUnclear } from './narrativeAllowList';
+import { isAgeUnclear, isDoseUnclear, isWeightUnclear } from './narrativeAllowList';
 import { endLossLines, foldAccents, weightChange } from './weightChange';
 // Single FAST resolver (text now, voice later feeds the same function).
 // It only routes: it detects the intent and the entities the physician wrote, lists what is missing and
@@ -33,6 +33,8 @@ export type FastResolution = {
   weightQuotes: Record<string, string>;
   /** A single written weight outside 1–180 kg: it is not offered; it must be typed where it is needed. */
   weightOutOfRange: boolean;
+  /** A weight is written and none can be offered: it has to be written again. */
+  weightUnread: boolean;
   /** The age read from the text, a candidate until the physician confirms it: only `ageConfirmed` lets a calculation, a request or a note take it. */
   ageYears: number | null;
   /** Age written in months ("6 meses"); never derived from years. */
@@ -190,12 +192,13 @@ export const quoteDose = (query: string, dose: number | string): string => quote
 export function resolveFast(input: string, confirmedWeight: string | null = null, confirmedAge = false): FastResolution {
   const query = input.trim().slice(0, FAST_MAX_LENGTH);
   const text = spokenUnits(normalizeFast(endFiguresAtLineBreaks(query)));
-  const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, weightOptions: [], weightQuotes: {}, weightOutOfRange: false, ageYears: null, ageMonths: null, ageQuote: '', doseQuote: '', doseRewrite: false, ageConfirmed: false, doseMentioned: false, dose: null, allergyMentions: [], negated: [], ambiguities: [], missing: [], destinations: [] };
+  const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, weightOptions: [], weightQuotes: {}, weightOutOfRange: false, weightUnread: false, ageYears: null, ageMonths: null, ageQuote: '', doseQuote: '', doseRewrite: false, ageConfirmed: false, doseMentioned: false, dose: null, allergyMentions: [], negated: [], ambiguities: [], missing: [], destinations: [] };
   if (!text) return base;
 
   const negated: string[] = [];
   const numbers = separateMeasurements(text);
-  const weight = singleNumber(numbers, /(?<![\p{L}\p{N}])(\ufffd*\d{1,6}(?:[.,]\d+)?\ufffd*|\ufffd+)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])(?!\s*(?:\/(?!\s*\d[\d.,]*\s*(?:kg|kilos?|quilos?)(?![\p{L}\p{N}])(?!\s*\/))|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)/u, weightChange);
+  const weightMeaning = (...at: [string, number, number]): Meaning => weightChange(...at) ?? (isWeightUnclear(numbers, text, at[1], at[2]) ? 'unclear' : null);
+  const weight = singleNumber(numbers, /(?<![\p{L}\p{N}])(\ufffd*\d{1,6}(?:[.,]\d+)?\ufffd*|\ufffd+)\s*(?:(?:kg|kilos?|quilos?|kilogramos?|quilogramas?)(?![\p{L}\p{N}])(?!\s*(?:\/(?!\s*\d[\d.,]*\s*(?:kg|kilos?|quilos?)(?![\p{L}\p{N}])(?!\s*\/))|[.*\u00b7]?\s*m\s?[-\u2212]?\s?2))|公斤)/u, weightMeaning);
   const age = singleNumber(separateMeasurements(withoutScoreFigure(text)), /(?<![\p{L}\p{N}])(\ufffd*\d{1,3}(?:[.,]\d+)?\ufffd*|\ufffd+)(?:[\s-]*(?:anos|years?|yrs?|岁)|\s*y\/o(?![\p{L}\p{N}])|\s*yo(?![\p{L}\p{N}])|a(?![\p{L}\p{N}]))/u, lasted);
   // Beside a clear age in years, months that are not clearly an age are how long something has lasted.
   const months = (...at: [string, number, number]): Meaning => { const read = lasted(...at); return read === 'unclear' && age.value !== null && !age.conflict ? 'change' : read; };
@@ -252,5 +255,5 @@ export function resolveFast(input: string, confirmedWeight: string | null = null
   }
   for (const row of procedureMatches(text)) destinations.push({ kind: 'procedure', to: `/procedures/${row.id}`, label: row.name });
   if (!destinations.length) destinations.push({ kind: 'search', to: '/drugs', label: query, handoff: { target: 'drugs', query } });
-  return { ...base, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, weightOptions, weightQuotes, weightOutOfRange: outsideRange, ageYears: ageValue, ageMonths: ageMonthsValue, ageQuote: quoteAge(query, ageMonthsValue === null ? age.raw : ageMonthsRead.raw), doseQuote: doseCandidate.dose ? quoteDose(query, doseCandidate.dose.value) : '', doseRewrite, ageConfirmed, doseMentioned, dose: doseCandidate.dose, allergyMentions: allergens(text), negated, ambiguities, missing, destinations };
+  return { ...base, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, weightOptions, weightQuotes, weightOutOfRange: outsideRange, weightUnread: weight.conflict && !outsideRange && weightOptions.length === 0, ageYears: ageValue, ageMonths: ageMonthsValue, ageQuote: quoteAge(query, ageMonthsValue === null ? age.raw : ageMonthsRead.raw), doseQuote: doseCandidate.dose ? quoteDose(query, doseCandidate.dose.value) : '', doseRewrite, ageConfirmed, doseMentioned, dose: doseCandidate.dose, allergyMentions: allergens(text), negated, ambiguities, missing, destinations };
 }

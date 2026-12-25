@@ -151,7 +151,7 @@ describe('HC-PR221-CLN-01 · Gemini ADV-06 · values sharing one unit', () => {
     expect(blockedFields(all)).toEqual(['weight', 'glucose', 'crcl', 'creatinine']);
     // Negative controls: a capitalised «Vs.» after a real sentence end, or a «vs.» between people, joins no values.
     expect(reconcile([src('a', 'ClCr 28 vs. 45 mL/min; peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', candidate: '80', value: null, calcAllowed: false });
-    expect(reconcile([src('a', 'Paciente vs. familiar: peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', candidate: '80', value: null, calcAllowed: false });
+    expect(reconcile([src('a', 'Paciente vs. mujer: peso 80 kg.', 1)]).weight).toMatchObject({ status: 'single', candidate: '80', value: null, calcAllowed: false });
     expect(reconcile([src('a', 'Glucemia 110 mg/dL. Vs. ClCr 45 mL/min.', 1)])).toMatchObject({ glucose: { status: 'single', value: '110 mg/dl' }, crcl: { status: 'single', value: '45' } });
   });
 
