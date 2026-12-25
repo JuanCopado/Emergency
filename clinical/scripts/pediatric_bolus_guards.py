@@ -34,5 +34,5 @@ BOLUS_GUARDS = {
 }
 
 
-def validate_bolus(entry_id, weight_kg, context):
-    return validate_regimen(entry_id, weight_kg, context, guards=BOLUS_GUARDS)
+def validate_bolus(entry_id, weight_kg, context, *, today=None):
+    return validate_regimen(entry_id, weight_kg, context, guards=BOLUS_GUARDS, today=today)

@@ -2,7 +2,7 @@
 
 **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** Verde significa marco de referencia aceptado, no exactitud ni autorización asistencial.
 
-**Fecha:** 25/12/2026. **Estado:** aceptado por el propietario y aplicado; sin fusionar. Los veinticinco módulos vencían el 14/01/2027.
+**Fecha:** 25/12/2026. **Estado:** aceptado por el propietario y aplicado. Fusión autorizada el 25/12/2026, con la CI en verde. Los veinticinco módulos vencían el 14/01/2027.
 
 Preparación autorizada por el Dr. Juan Copado Ceballos el 25/12/2026: «prepara el lote 7 en un PR en borrador». El mismo día respondió «Si» a las diez propuestas del final. Ninguna de las dos respuestas autoriza la fusión ni el uso asistencial.
 
@@ -258,6 +258,8 @@ La referencia de parada cardiaca de la app cita el módulo por número de línea
 ## Decisiones del propietario, 25/12/2026
 
 Se le presentaron las diez preguntas, numeradas y con su contenido. Pregunta literal de cierre: «¿Aceptas las diez propuestas para que las aplique en el PR 381, sin quitarle el borrador ni fusionarlo? Puedes responder «sí a todo» o decirme los números que no.». Respuesta literal: «Si».
+
+**Fusión.** Después se le preguntó: «¿Me autorizas a quitar el borrador del PR 381 y fusionarlo en el tronco `work/c49-ev01-evidencia-0c66629b` cuando el 373 haya entrado y toda la CI del 381 esté en verde?». Respuesta literal: «Si». No autoriza el uso asistencial.
 
 | ID | Pregunta | Respuesta | Efecto |
 |---|---|---|---|

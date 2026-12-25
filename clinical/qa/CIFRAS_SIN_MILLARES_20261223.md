@@ -46,7 +46,7 @@ Las cifras se escriben juntas (`3.000 mg` → `3000 mg`, `1,000 / 5,000 USP unit
 
 ## Qué queda y por qué
 - **Canon (`clinical/modules/*.md`):** solo inventario; sus líneas están auditadas en imagen y reescribirlas exige relectura.
-- **`drugs.json` e `infusionReferences.json`:** solo inventario; se cambian en otra rama, sobre la PR #326.
+- **`drugs.json` e `infusionReferences.json`:** solo inventario; se cambian en otra rama, sobre la PR #326. **Hecho el 24/12/2026:** `clinical/qa/PERFUSIONES_SIN_MILLARES_20261224.md` (la milrinona, antes, en `05d4cf2`).
 - **Versiones superadas de perfiles:** histórico.
 - **Fuera del encargo, sin inventariar línea a línea:** otros archivos de la app (p. ej. `guideProductData.ts`, «Normon 2.000 mg», que es nombre de producto) y paquetes históricos de `closure-pack-20261130`.
 
