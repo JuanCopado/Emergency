@@ -514,5 +514,12 @@
       "en": "English",
       "zh": "中文"
     }
+  },
+  "print": {
+    "action": "Print / PDF",
+    "printedAt": "Printed: {{date}}",
+    "noPatient": "This sheet does not identify the patient: check who it belongs to.",
+    "noRate": "No infusion rate is printed: complete or correct the data first.",
+    "unsupported": "This screen is not set up for printing. If it has its own print or PDF button, use that."
   }
 }
