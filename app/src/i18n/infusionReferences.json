@@ -395,6 +395,30 @@
     "Ficha técnica, apartado 4.2: valorar la respuesta con la dosis de carga o en los 30–60 min siguientes a un ajuste de dosis, y según indicación clínica. Si la respuesta es excesiva (hipotensión, taquicardia), bajar la velocidad a 0,05 µg/kg/min o suspender la perfusión.",
     "RCM, secção 4.2: avaliar a resposta com a dose de carga ou nos 30–60 min seguintes a um ajuste de dose, e conforme indicação clínica. Se a resposta for excessiva (hipotensão, taquicardia), reduzir a velocidade para 0,05 µg/kg/min ou suspender a perfusão."
   ],
+  "SmPC sections 4.2 and 4.4: do not use in children or adolescents under 18 years.": [
+    "Ficha técnica, apartados 4.2 y 4.4: no usar en niños ni adolescentes menores de 18 años.",
+    "RCM, secções 4.2 e 4.4: não usar em crianças nem adolescentes com menos de 18 anos."
+  ],
+  "SmPC section 4.2: during treatment, monitor ECG, blood pressure, heart rate and urine output.": [
+    "Ficha técnica, apartado 4.2: durante el tratamiento, vigilar ECG, presión arterial, frecuencia cardíaca y diuresis.",
+    "RCM, secção 4.2: durante o tratamento, vigiar ECG, pressão arterial, frequência cardíaca e diurese."
+  ],
+  "SmPC section 4.2: the infusion rate may be raised to 0.2 micrograms/kg/min if the initial dose is tolerated and a greater hemodynamic effect is needed.": [
+    "Ficha técnica, apartado 4.2: la velocidad se puede aumentar a 0,2 µg/kg/min si se tolera la dosis inicial y se necesita un mayor efecto hemodinámico.",
+    "RCM, secção 4.2: a velocidade pode ser aumentada para 0,2 µg/kg/min se a dose inicial for tolerada e for necessário um maior efeito hemodinâmico."
+  ],
+  "SmPC section 4.4: no information is available on use in restrictive cardiomyopathy, hypertrophic cardiomyopathy, severe mitral valve insufficiency, myocardial rupture, cardiac tamponade or right ventricular infarction.": [
+    "Ficha técnica, apartado 4.4: no hay información sobre su uso en miocardiopatía restrictiva, miocardiopatía hipertrófica, insuficiencia valvular mitral grave, rotura miocárdica, taponamiento cardíaco ni infarto de ventrículo derecho.",
+    "RCM, secção 4.4: não há informação sobre a utilização na miocardiopatia restritiva, miocardiopatia hipertrófica, insuficiência valvular mitral grave, rotura do miocárdio, tamponamento cardíaco ou enfarte do ventrículo direito."
+  ],
+  "SmPC section 4.4: hemoglobin and hematocrit may fall; use with special caution in patients with ischemic cardiovascular disease and concurrent anemia.": [
+    "Ficha técnica, apartado 4.4: pueden descender la hemoglobina y el hematocrito; especial precaución en pacientes con enfermedad cardiovascular isquémica y anemia concomitante.",
+    "RCM, secção 4.4: a hemoglobina e o hematócrito podem diminuir; especial precaução em doentes com doença cardiovascular isquémica e anemia concomitante."
+  ],
+  "SmPC section 4.4: each 5 mL vial contains 3925 mg of ethanol (about 98% v/v), which is harmful in alcohol addiction; take it into account in pregnancy, breastfeeding and high-risk groups such as patients with liver disease or epilepsy; it may alter the effect of other medicines, and its effects may be reduced because the infusion is usually given slowly over 24 hours.": [
+    "Ficha técnica, apartado 4.4: cada vial de 5 mL contiene 3925 mg de etanol (aproximadamente 98 % v/v), perjudicial en la adicción al alcohol; tenerlo en cuenta en el embarazo, la lactancia y los grupos de alto riesgo, como pacientes con enfermedad hepática o epilepsia; puede alterar el efecto de otros medicamentos, y sus efectos pueden verse reducidos porque la perfusión suele administrarse lentamente durante 24 h.",
+    "RCM, secção 4.4: cada frasco de 5 mL contém 3925 mg de etanol (cerca de 98% v/v), prejudicial na dependência do álcool; ter em conta na gravidez, no aleitamento e em grupos de alto risco, como doentes com doença hepática ou epilepsia; pode alterar o efeito de outros medicamentos, e os seus efeitos podem ser reduzidos porque a perfusão é habitualmente administrada lentamente durante 24 h."
+  ],
   "SmPC section 4.4: correct severe hypovolemia and low serum potassium before the infusion, and monitor serum potassium during treatment.": [
     "Ficha técnica, apartado 4.4: corregir la hipovolemia grave y el potasio sérico bajo antes de la perfusión, y vigilar el potasio sérico durante el tratamiento.",
     "RCM, secção 4.4: corrigir a hipovolemia grave e o potássio sérico baixo antes da perfusão, e vigiar o potássio sérico durante o tratamento."
