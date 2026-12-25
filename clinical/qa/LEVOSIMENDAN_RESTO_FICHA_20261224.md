@@ -17,4 +17,15 @@ Dosis, intervalo, preparación, cálculos y plazos de vigilancia no cambian: 0,2
 
 No se añaden, porque no se pidieron: la experiencia limitada con administración repetida, con otros vasoactivos y en espera de trasplante; ni la vía periférica o central.
 
-Auditoría independiente: pendiente. Fusión: no autorizada.
+## Auditoría independiente
+
+Gemini Hydrogen High, 24/12/2026, solo por lectura:
+
+- 19:34 (Bogotá), sobre `f1deda77`: **FAVORABLE CON SALVEDADES**, solo menores por este cambio; 10 de 10 errores de control detectados y las otras 68 traducciones, fieles. Señaló que «its effects», en la frase del etanol, era ambiguo; se cambia por «the effects of the alcohol» en los 14 idiomas.
+- 19:45, sobre `d251d4ba`, frase del etanol: **FAVORABLE CON SALVEDADES**; 13 traducciones fieles y 3 de 3 controles. La salvedad que clasifica como mayor (frase del canon cortada en «section 4.») era del extracto entregado al auditor: en el canon está completa.
+
+Las 78 traducciones del repositorio coinciden con las que el auditor dio por fieles. Después solo cambia este registro.
+
+Previo y sin decidir: experiencia limitada con administración repetida y con otros vasoactivos salvo digoxina (4.2 y 4.4), que clasifica como mayor. La pauta más conservadora con presión arterial basal baja ya figura en la app, en el texto de la dosis de carga.
+
+Fusión: no autorizada.
