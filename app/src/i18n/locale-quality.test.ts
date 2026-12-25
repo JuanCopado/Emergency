@@ -3,6 +3,7 @@ import { LANGUAGES, clinicalResourceAllowed, languageEntry, resources, textDirec
 import en from './locales/en.json';
 import requiredKeys from './locales/ui-subset-keys.json';
 import lexicon from './locales/negation-lexicon.json';
+import sameAsEnglish from './locales/same-as-english.json';
 
 type Tree = { [k: string]: string | Tree };
 function flatten(obj: Tree, prefix = ''): Record<string, string> {
@@ -37,8 +38,7 @@ const NEGATION_EN = /\b(not|no|never|without|cannot|isn't|doesn't|unspecified|un
 const expand = (p: string) => new RegExp(p.replace(/</g, '(?<![\\p{L}\\p{M}])').replace(/>/g, '(?![\\p{L}\\p{M}])'), 'iu');
 const negated = (code: string, s: string) => ((lexicon as Record<string, string[]>)[code] ?? []).some((p) => expand(p).test(s));
 /** International loanwords that legitimately match the English master. */
-const SAME_AS_ENGLISH = new Set(['it:nav.home', 'de:theme.system', 'ru:nav.home', 'tr:nav.home', 'id:nav.home', 'fr:theme.system', 'de:nav.home', 'tr:theme.system', 'de:settings.appVersion', 'it:settings.appVersion',
-  'fr:home.moduleCount_one', 'fr:home.moduleCount_other', 'fr:home.referenceCount_one', 'fr:home.referenceCount_other']);
+const SAME_AS_ENGLISH = new Set<string>(sameAsEnglish);
 
 describe('language registry', () => {
   it('offers the 4 maintained and 10 added languages with unique codes', () => {
