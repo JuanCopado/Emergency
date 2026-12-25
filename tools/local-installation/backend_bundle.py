@@ -18,7 +18,7 @@ PACKAGES = {"uharfbuzz": "0.57.0", "python-bidi": "0.6.12", "reportlab": "5.0.1"
             "cryptography": "50.0.2", "cffi": "2.1.1", "pycparser": "3.12"}
 DATA = {
     "clinical/calculators/registry.json",
-    "app/src/clinical-guides/decisionPaths.json", "app/src/clinical-guides/evidenceLinks.json",
+    "app/src/clinical-guides/decisionPaths.json", "app/src/clinical-guides/evidenceLinks.json", "app/src/clinical-guides/iv-antihypertensive-reference.json",
     *("app/src/treatment-plans/" + name + "Evidence.json" for name in ("frequent", "acute", "fourPlan")),
     "clinical/references/module-index.md", "clinical/references/evidence-registry.json",
     "clinical/references/therapeutic-flow-projections.json", "clinical/updates/pending-updates.json", "clinical/references/coexistence-rules.json", "clinical/references/discharge-instruction-lines.json", "clinical/references/guideline-update-lifecycle.json", "clinical/references/safety-alert-rules-v4.json",

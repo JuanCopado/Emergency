@@ -2,6 +2,9 @@
 
 On 2026-12-25 the note export returned HTTP 500 in the installed package: a new
 label file was read by the exporter but was not listed in the package data.
+
+Limits: only JSON files, named literally in a script or in the coexistence rules.
+It does not see paths built from parts, folder listings or other file types.
 """
 import ast
 import importlib.util
@@ -71,6 +74,13 @@ class LocalBundleDataTests(unittest.TestCase):
                 if paths and not paths & (self.data | set(NOT_NEEDED)):
                     missing.setdefault(script, []).extend(sorted(paths))
         self.assertEqual(missing, {})
+
+    def test_files_named_by_the_coexistence_rules_are_bundled(self):
+        """therapeutic_coexistence opens the paths that this data file names, not literal names in the script."""
+        text = (ROOT / "clinical/references/coexistence-rules.json").read_text(encoding="utf-8")
+        named = {path for path in re.findall(r'"((?:app|clinical)/[^"#]+\.json)', text)}
+        self.assertTrue(named)
+        self.assertEqual(sorted(named - self.data), [])
 
     def test_exceptions_are_real_and_not_also_bundled(self):
         for path in NOT_NEEDED:
