@@ -39,4 +39,4 @@ El auditor no pudo comprobar lo que pide el repositorio entero: que la prueba se
 
 ## Después de la comprobación
 
-Las cifras y los números de línea de esta acta son sobre el tronco `fbc1ee68`. El tronco añadió después entradas nuevas (PR #384 y PR #289), ninguna copia de otra; sobre el tronco `f73ad0d1` el archivo queda en 1402 líneas. Las 38 líneas quitadas son las mismas. `STATE.md` avisa de la regla en su última línea.
+Las cifras y los números de línea de esta acta son sobre el tronco `fbc1ee68`. El tronco añadió después entradas nuevas (PR #384, #289 y #393, hasta `bc57d817`), ninguna copia de otra; el archivo tiene por eso más líneas que las que cuenta esta acta. Las 38 líneas quitadas son las mismas. `STATE.md` avisa de la regla en su última línea.
