@@ -50,7 +50,7 @@ Errores sembrados: tres plazos y un umbral del haloperidol y la olanzapina (1 ho
 - Las partes de cada frase que no citan fuente. El auditor las lista en su informe; entre ellas están la reserva de benzodiazepinas de S03, la sedación de UCI de S05 y la lista de fármacos de alto riesgo de S11.
 - Las tres atribuciones sin línea documental: PADIS 2025, ISMP 2024 y WHO Medication Without Harm.
 
-El auditor anotó 11 hallazgos: ninguno bloqueante, seis mayores y cinco menores en su escala (mayor: cambia la fuerza, la fuente o la población). El informe de control añadió seis observaciones que no eran errores sembrados y que también valen para las frases reales: cuatro dentro de sus hallazgos H-07, H-11, H-12, H-13 y H-14, una en «Frase a frase» (S04) y una en «Sin fuente citada» (S11). Revisados uno a uno contra el canon:
+El auditor anotó 11 hallazgos: ninguno bloqueante, seis mayores y cinco menores en su escala (mayor: cambia la fuerza, la fuente o la población; también calificó así las dos atribuciones sin línea documental). El informe de control añadió observaciones que no eran errores sembrados y que también valen para las frases reales: en sus hallazgos H-07, H-11, H-12, H-13 y H-14 (los dos últimos, sobre la misma frase, van juntos en R9), en «Frase a frase» (S04) y en «Sin fuente citada» (S11). Dan seis filas de la tabla: R7 a R10, R12 y R13. Revisados uno a uno contra el canon:
 
 ### Resueltos contra el PDF de la fuente (2)
 
