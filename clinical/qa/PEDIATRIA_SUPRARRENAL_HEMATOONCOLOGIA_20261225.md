@@ -64,9 +64,11 @@ OpenCode (DeepSeek V4.1 Flash), solo lectura, 25/12/2026, sobre `c65958de`. **Re
 
 Ninguna dosis cambia.
 
+**Reauditoría** de las cinco líneas y de sus traducciones, mismo auditor, 25/12/2026, sobre `025535e5`: **FAVORABLE CON SALVEDADES, sin bloqueantes**. Detectó los 50 errores puestos a propósito. Dos hallazgos «mayores» se deben a que el encargo no avisó a cada parte de las líneas que cotejaba la otra. El tercero es una omisión anterior, sin corregir: en el priapismo, la guía francesa (R19.5) también indica transfundir si fracasan los tratamientos o a partir de 4 h.
+
 ## Pendiente
 
-1. Reauditoría independiente de las cinco líneas corregidas y de sus traducciones: ni Claude ni Antigravity pueden hacerla.
+1. Añadir a 3Q-HO08 la transfusión en el priapismo persistente (R19.5), si el propietario lo aprueba.
 2. Originales de RCH: masa mediastínica (sin contenido todavía en el canon), drepanocitosis de septiembre de 2026 con su diagrama, crisis suprarrenal y neutropenia febril. Irán en otra PR.
 3. Saturación en el síndrome torácico agudo: el canon conserva >96 % hasta leer el original de RCH.
 4. Traducir las 20 líneas anteriores de hematooncología, después del punto 2.
