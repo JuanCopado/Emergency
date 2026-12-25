@@ -22,10 +22,12 @@ DATA = {
     *("app/src/treatment-plans/" + name + "Evidence.json" for name in ("frequent", "acute", "fourPlan")),
     "clinical/references/module-index.md", "clinical/references/evidence-registry.json",
     "clinical/references/therapeutic-flow-projections.json", "clinical/updates/pending-updates.json", "clinical/references/coexistence-rules.json", "clinical/references/discharge-instruction-lines.json", "clinical/references/guideline-update-lifecycle.json", "clinical/references/safety-alert-rules-v4.json",
-    "clinical/references/acute-contract-owner-acceptance-2026-11-16.json",
+    "clinical/references/acute-contract-owner-acceptance-2026-11-16.json", "clinical/references/evidence-review-extensions.json",
     *('clinical/qa/' + n + '.json' for n in (
         'document-labels', 'allergy-general-negation', 'clinical-note-privacy-policy', 'clinical-note-schema', 'clinical-note-diagnostic-rules',
-        'pediatric-outpatient-medications', 'pediatric-outpatient-alert-rules', 'localization-portugal-azores')),
+        'pediatric-outpatient-medications', 'pediatric-outpatient-alert-rules', 'localization-portugal-azores',
+        'numeric-provenance-labels', 'evidence-extension-notice',
+        'PEDIATRIC_OUTPATIENT_OWNER_ACCEPTANCE_2026-12-14', 'pediatric-outpatient-comparison-87f6aeb1')),
     *('clinical/assets/fonts/' + n for n in (
         'DejaVuSans.ttf', 'DejaVuSans-Bold.ttf', 'EmergencyCJK-Regular.ttf', 'EmergencyCJK-Bold.ttf',
         'EmergencyKR-Regular.ttf', 'EmergencyKR-Bold.ttf', 'LICENSE-NotoSansKR.txt',
