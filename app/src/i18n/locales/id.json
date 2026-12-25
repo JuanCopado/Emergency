@@ -26,7 +26,10 @@
   },
   "common": {
     "all": "Semua",
-    "comingSoon": "Segera hadir"
+    "comingSoon": "Segera hadir",
+    "amountNotStated": "Jumlah tidak dinyatakan",
+    "notInSource": "Tidak dinyatakan dalam sumber",
+    "volumeNotStated": "volume tidak dinyatakan"
   },
   "search": {
     "label": "Cari obat",
@@ -151,11 +154,56 @@
       "aboveMax": "Di atas maksimum yang dinyatakan ({{value}} {{unit}}).",
       "aboveRange": "Di atas rentang acuan (batas atas {{value}} {{unit}}).",
       "belowRange": "Di bawah rentang atau dosis awal acuan (batas bawah {{value}} {{unit}})."
+    },
+    "amountUnit": "Satuan",
+    "arithmetic": "Langkah hitungan",
+    "custom": "Konsentrasi khusus",
+    "customHint": "Masukkan jumlah obat dan volume akhir untuk memperoleh konsentrasi.",
+    "deliveredDose": "Dosis yang diberikan",
+    "direction": "Perhitungan",
+    "dose": "Dosis",
+    "doseUnit": "Satuan dosis",
+    "drug": "Obat",
+    "enterDose": "Masukkan dosis untuk menghitung laju pompa.",
+    "enterRate": "Masukkan laju pompa untuk menghitung dosis yang diberikan.",
+    "exact": "Nilai tepat",
+    "forward": "Dosis → mL/h",
+    "reverse": "mL/h → dosis",
+    "inputs": "Data masukan",
+    "needConcentration": "Pilih sediaan atau masukkan konsentrasi khusus yang valid.",
+    "noWeightBody": "Masukkan berat badan pasien. Sampai saat itu gunakan rumus di bawah; berat badan tidak boleh diperkirakan.",
+    "noWeightTitle": "Tidak ada berat badan — tidak ada laju khusus pasien",
+    "outputUnit": "Tampilkan dosis dalam",
+    "preparation": "Sediaan",
+    "preparationSummary": "Sediaan",
+    "pumpRate": "Laju pompa",
+    "rate": "Laju pompa",
+    "reference": "Acuan sumber",
+    "result": "Hasil",
+    "roundingNote": "Laju pompa ditampilkan hingga 0.1 mL/h; perhitungan memakai presisi penuh.",
+    "subtitle": "Dosis ↔ laju pompa (mL/h) dengan setiap langkah hitungan.",
+    "title": "Kalkulator infus",
+    "viewMonograph": "Lihat lembar obat →",
+    "weight": "Berat badan pasien",
+    "weightFromEpisode": "Diambil dari episode saat ini; cocokkan dengan pasien ini.",
+    "weightNotNeeded": "Tidak diperlukan untuk satuan dosis tetap ini.",
+    "weightRequired": "Diperlukan untuk dosis berdasarkan berat badan. Tanpa itu hanya rumus yang ditampilkan.",
+    "steps": {
+      "weight-multiply": "Kalikan dengan berat badan",
+      "per-min-to-per-hour": "Per menit → per jam",
+      "convert-amount": "Konversi satuan agar sesuai dengan konsentrasi",
+      "divide-concentration": "Bagi dengan konsentrasi"
     }
   },
   "bolus": {
     "check": "Periksa dosis muat ({{unit}})",
-    "checkHint": "Opsional: ketik dosis muat untuk membandingkannya hanya dengan rentang dosis muat terdokumentasi obat ini."
+    "checkHint": "Opsional: ketik dosis muat untuk membandingkannya hanya dengan rentang dosis muat terdokumentasi obat ini.",
+    "dose": "Dosis",
+    "noRate": "Bolus ditampilkan sebagai dosis, volume, dan waktu; tidak pernah dikonversi ke mL/h.",
+    "optional": "opsional",
+    "time": "Waktu",
+    "title": "Dosis muat / bolus",
+    "volume": "Volume"
   },
   "drug": {
     "cautions": "Kewaspadaan dan keamanan",
@@ -169,5 +217,50 @@
       "during": "Selama infus",
       "after": "Setelah infus dihentikan"
     }
+  },
+  "dosing": {
+    "loading": "Dosis muat",
+    "max": "Maksimum",
+    "range": "Rentang",
+    "start": "Dosis awal",
+    "titration": "Titrasi"
+  },
+  "prep": {
+    "amount": "Jumlah obat",
+    "concentration": "Konsentrasi",
+    "diluent": "Pengencer",
+    "finalVolume": "Volume akhir"
+  },
+  "titration": {
+    "from": "Dari",
+    "invalid": "Masukkan rentang dan langkah yang valid.",
+    "needsWeight": "Masukkan berat badan pasien untuk membuat tabel.",
+    "note": "Tabel acuan dosis ↔ mL/h untuk sediaan yang dipilih. Sesuaikan rentang dan langkah; ini bukan resep.",
+    "step": "Langkah",
+    "title": "Tabel titrasi",
+    "to": "Sampai"
+  },
+  "categories": {
+    "vasoactive-inotrope": "Vasoaktif / inotropik",
+    "icu-sedation-analgesia": "Sedasi-analgesia ICU"
+  },
+  "drugNames": {
+    "norepinephrine": "Norepinefrin",
+    "vasopressin": "Vasopresin",
+    "epinephrine": "Epinefrin",
+    "dopamine": "Dopamin",
+    "dobutamine": "Dobutamin",
+    "milrinone": "Milrinon",
+    "levosimendan": "Levosimendan",
+    "phenylephrine": "Fenilefrin",
+    "angiotensin-ii": "Angiotensin II",
+    "fentanyl": "Fentanil",
+    "remifentanil": "Remifentanil",
+    "morphine": "Morfin",
+    "hydromorphone": "Hidromorfon",
+    "propofol": "Propofol",
+    "dexmedetomidine": "Deksmedetomidin",
+    "midazolam": "Midazolam",
+    "ketamine": "Ketamin"
   }
 }

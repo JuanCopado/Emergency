@@ -26,7 +26,10 @@
   },
   "common": {
     "all": "전체",
-    "comingSoon": "곧 제공"
+    "comingSoon": "곧 제공",
+    "amountNotStated": "양이 명시되지 않음",
+    "notInSource": "출처에 명시되지 않음",
+    "volumeNotStated": "부피가 명시되지 않음"
   },
   "search": {
     "label": "약물 검색",
@@ -151,11 +154,56 @@
       "aboveMax": "명시된 최대량({{value}} {{unit}})을 초과했습니다.",
       "aboveRange": "참고 범위(상한 {{value}} {{unit}})를 초과했습니다.",
       "belowRange": "참고 범위 또는 시작 용량(하한 {{value}} {{unit}}) 미만입니다."
+    },
+    "amountUnit": "단위",
+    "arithmetic": "계산 과정",
+    "custom": "사용자 지정 농도",
+    "customHint": "약물량과 최종 부피를 입력하면 농도가 계산됩니다.",
+    "deliveredDose": "투여되는 용량",
+    "direction": "계산",
+    "dose": "용량",
+    "doseUnit": "용량 단위",
+    "drug": "약물",
+    "enterDose": "용량을 입력하면 펌프 속도가 계산됩니다.",
+    "enterRate": "펌프 속도를 입력하면 투여되는 용량이 계산됩니다.",
+    "exact": "정확한 값",
+    "forward": "용량 → mL/h",
+    "reverse": "mL/h → 용량",
+    "inputs": "입력",
+    "needConcentration": "조제를 선택하거나 유효한 사용자 지정 농도를 입력하십시오.",
+    "noWeightBody": "환자 체중을 입력하십시오. 그때까지 아래 공식을 사용하고 체중을 추정해서는 안 됩니다.",
+    "noWeightTitle": "체중 없음 — 환자별 속도 없음",
+    "outputUnit": "용량 표시 단위",
+    "preparation": "조제",
+    "preparationSummary": "조제",
+    "pumpRate": "펌프 속도",
+    "rate": "펌프 속도",
+    "reference": "출처 참고값",
+    "result": "결과",
+    "roundingNote": "펌프 속도는 0.1 mL/h 단위로 표시하며 계산은 전체 정밀도를 유지합니다.",
+    "subtitle": "용량 ↔ 펌프 속도(mL/h), 모든 계산 단계를 표시합니다.",
+    "title": "주입 계산기",
+    "viewMonograph": "약물 정보 보기 →",
+    "weight": "환자 체중",
+    "weightFromEpisode": "현재 진료 기록에서 가져온 값입니다. 이 환자와 대조하십시오.",
+    "weightNotNeeded": "이 고정 용량 단위에는 필요하지 않습니다.",
+    "weightRequired": "체중 기반 용량에 필요합니다. 체중이 없으면 공식만 표시됩니다.",
+    "steps": {
+      "weight-multiply": "체중을 곱함",
+      "per-min-to-per-hour": "분당 → 시간당",
+      "convert-amount": "농도에 맞게 단위 환산",
+      "divide-concentration": "농도로 나눔"
     }
   },
   "bolus": {
     "check": "부하 용량 확인 ({{unit}})",
-    "checkHint": "선택 사항: 부하 용량을 입력하면 이 약물의 문서화된 부하 용량 범위와만 비교합니다."
+    "checkHint": "선택 사항: 부하 용량을 입력하면 이 약물의 문서화된 부하 용량 범위와만 비교합니다.",
+    "dose": "용량",
+    "noRate": "볼루스는 용량, 부피, 시간으로 표시하며 mL/h로 환산하지 않습니다.",
+    "optional": "선택 사항",
+    "time": "시간",
+    "title": "부하 용량 / 볼루스",
+    "volume": "부피"
   },
   "drug": {
     "cautions": "주의사항 및 안전",
@@ -169,5 +217,50 @@
       "during": "주입 중",
       "after": "주입 중단 후"
     }
+  },
+  "dosing": {
+    "loading": "부하 용량",
+    "max": "최대",
+    "range": "범위",
+    "start": "시작 용량",
+    "titration": "적정"
+  },
+  "prep": {
+    "amount": "약물량",
+    "concentration": "농도",
+    "diluent": "희석액",
+    "finalVolume": "최종 부피"
+  },
+  "titration": {
+    "from": "시작값",
+    "invalid": "유효한 범위와 단계를 입력하십시오.",
+    "needsWeight": "표를 만들려면 환자 체중을 입력하십시오.",
+    "note": "선택한 조제의 용량 ↔ mL/h 참고 표입니다. 범위와 단계를 조정하십시오. 처방이 아닙니다.",
+    "step": "단계",
+    "title": "적정 표",
+    "to": "끝값"
+  },
+  "categories": {
+    "vasoactive-inotrope": "혈관작용제 / 강심제",
+    "icu-sedation-analgesia": "중환자실 진정·진통"
+  },
+  "drugNames": {
+    "norepinephrine": "노르에피네프린",
+    "vasopressin": "바소프레신",
+    "epinephrine": "에피네프린",
+    "dopamine": "도파민",
+    "dobutamine": "도부타민",
+    "milrinone": "밀리논",
+    "levosimendan": "레보시멘단",
+    "phenylephrine": "페닐에프린",
+    "angiotensin-ii": "안지오텐신 II",
+    "fentanyl": "펜타닐",
+    "remifentanil": "레미펜타닐",
+    "morphine": "모르핀",
+    "hydromorphone": "하이드로모르폰",
+    "propofol": "프로포폴",
+    "dexmedetomidine": "덱스메데토미딘",
+    "midazolam": "미다졸람",
+    "ketamine": "케타민"
   }
 }

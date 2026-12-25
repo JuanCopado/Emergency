@@ -493,17 +493,17 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
               <ul className="num space-y-0.5">
                 {drug.dosing.start && (
                   <li>
-                    {t('dosing.start')}: <b>{f.range(drug.dosing.start.min, drug.dosing.start.max)} {f.unit(drug.doseUnit)}</b>
+                    {t('dosing.start')}: <bdi dir="ltr"><b>{f.range(drug.dosing.start.min, drug.dosing.start.max)} {f.unit(drug.doseUnit)}</b></bdi>
                   </li>
                 )}
                 {drug.dosing.range && (
                   <li>
-                    {t('dosing.range')}: <b>{f.range(drug.dosing.range.min, drug.dosing.range.max)} {f.unit(drug.doseUnit)}</b>
+                    {t('dosing.range')}: <bdi dir="ltr"><b>{f.range(drug.dosing.range.min, drug.dosing.range.max)} {f.unit(drug.doseUnit)}</b></bdi>
                   </li>
                 )}
                 {drug.dosing.max?.value !== null && drug.dosing.max?.value !== undefined && (
                   <li>
-                    {t('dosing.max')}: <b className="text-danger">{f.num(drug.dosing.max.value)} {f.unit(drug.doseUnit)}</b>
+                    {t('dosing.max')}: <bdi dir="ltr"><b className="text-danger">{f.num(drug.dosing.max.value)} {f.unit(drug.doseUnit)}</b></bdi>
                   </li>
                 )}
                 {drug.dosing.titration && (
@@ -540,8 +540,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                       <span className="text-xl font-bold text-primary">mL/h</span>
                     </p>
                     <p className="num mt-1 text-sm text-muted">
-                      {t('calc.exact')}: {f.num(forward.mlPerHour, 4)} mL/h · {f.num(doseNum ?? 0, 4)} {f.unit(effectiveDoseUnit)}
-                      {weightKg && needsWeight ? ` · ${f.num(weightKg)} kg` : ''}
+                      {t('calc.exact')}: <bdi dir="ltr">{f.num(forward.mlPerHour, 4)} mL/h · {f.num(Number(doseNum), 4)} {f.unit(effectiveDoseUnit)}
+                      {weightKg && needsWeight ? ` · ${f.num(weightKg)} kg` : ''}</bdi>
                     </p>
                   </div>
                   <Steps steps={forward.steps} formula={forward.formula} render={stepText} label={stepLabel} />
