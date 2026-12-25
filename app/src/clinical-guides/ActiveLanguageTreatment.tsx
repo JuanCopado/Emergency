@@ -12,7 +12,7 @@ const fill = (text: string, values: Record<string, string>) => text.replace(/\{\
 
 type PartialRow = { index: number; text: string } | { index: number; text: null; sources: string[] };
 /** Identifier that opens a canonical block ("**3G-CA20 | ERC 2025 | …"), when it has one. */
-const blockIds = (sources: string[]) => sources.flatMap((text) => text.match(/^\*\*(\d[A-Z]-[A-Z]+\d+) \|/)?.[1] ?? []);
+const blockIds = (sources: string[]) => sources.flatMap((text) => text.match(/^(?:Other guideline position \([^)]*\): )?\*\*(\d[A-Z]-[A-Z]+\d+) \|/)?.[1] ?? []);
 /** Canonical order kept; consecutive untranslated blocks share one marker at the place where they belong. */
 function partialRows(blocks: { source: string; text: string | null }[]): PartialRow[] {
   const rows: PartialRow[] = [];
