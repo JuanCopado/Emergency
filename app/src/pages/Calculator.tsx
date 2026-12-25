@@ -13,6 +13,7 @@ import { Icon } from '../components/Icon';
 import { NumberField } from '../components/NumberField';
 import { defaultPreparation, drugs, getDrug } from '../data';
 import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation } from '../data/schema';
+import { groupCautions, GROUPS_BEFORE_INPUTS, type GroupedCautions } from '../lib/cautionGroups';
 import { formatCanonicalNumber } from '../lib/format';
 import { numericInputReason } from '../lib/inputReason';
 import { infusionLabel, prepLabel } from '../lib/prepLabel';
@@ -64,6 +65,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const review=import.meta.env.DEV&&!embedded&&['es','pt'].includes(i18n.resolvedLanguage??'');
   const [drugId, setDrugId] = useState(initialDrug.id);
   const drug = getDrug(drugId) ?? initialDrug;
+  const cautionGroups = groupCautions(drug.id, drug.cautions);
+  const groupsAfter = cautionGroups?.filter((g) => !GROUPS_BEFORE_INPUTS.includes(g.group)) ?? [];
 
   const initialPrep = drug.preparations.find((p) => p.id === params.get('prep'))?.id ?? defaultPreparation(drug).id;
   const [prepId, setPrepId] = useState<string>(initialPrep);
@@ -354,14 +357,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
           <Icon name="alert" size={16} className="shrink-0" />
           {t('drug.cautions')}
         </h2>
-        <ul className="space-y-2 text-sm">
-          {drug.cautions.map((c, i) => (
-            <li key={i} className="flex gap-2">
-              <Icon name="alert" size={16} className="mt-0.5 shrink-0 text-warn" />
-              <ClinicalText text={c} />
-            </li>
-          ))}
-        </ul>
+        {groupsAfter.length > 0 && <p className="text-sm font-semibold text-warn" data-testid="calc-more-cautions">{t('drug.moreCautionsBelow')}</p>}
+        {cautionGroups ? <CautionGroups groups={cautionGroups.filter((g) => GROUPS_BEFORE_INPUTS.includes(g.group))} /> : <CautionList cautions={drug.cautions} />}
       </section>}
 
       {(!review||!panel)&&<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -499,17 +496,17 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
               <ul className="num space-y-0.5">
                 {drug.dosing.start && (
                   <li>
-                    {t('dosing.start')}: <b>{f.range(drug.dosing.start.min, drug.dosing.start.max)} {f.unit(drug.doseUnit)}</b>
+                    {t('dosing.start')}: <bdi dir="ltr"><b>{f.range(drug.dosing.start.min, drug.dosing.start.max)} {f.unit(drug.doseUnit)}</b></bdi>
                   </li>
                 )}
                 {drug.dosing.range && (
                   <li>
-                    {t('dosing.range')}: <b>{f.range(drug.dosing.range.min, drug.dosing.range.max)} {f.unit(drug.doseUnit)}</b>
+                    {t('dosing.range')}: <bdi dir="ltr"><b>{f.range(drug.dosing.range.min, drug.dosing.range.max)} {f.unit(drug.doseUnit)}</b></bdi>
                   </li>
                 )}
                 {drug.dosing.max?.value !== null && drug.dosing.max?.value !== undefined && (
                   <li>
-                    {t('dosing.max')}: <b className="text-danger">{f.num(drug.dosing.max.value)} {f.unit(drug.doseUnit)}</b>
+                    {t('dosing.max')}: <bdi dir="ltr"><b className="text-danger">{f.num(drug.dosing.max.value)} {f.unit(drug.doseUnit)}</b></bdi>
                   </li>
                 )}
                 {drug.dosing.titration && (
@@ -546,8 +543,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                       <span className="text-xl font-bold text-primary">mL/h</span>
                     </p>
                     <p className="num mt-1 text-sm text-muted">
-                      {t('calc.exact')}: {f.num(forward.mlPerHour, 4)} mL/h · {f.num(doseNum ?? 0, 4)} {f.unit(effectiveDoseUnit)}
-                      {weightKg && needsWeight ? ` · ${f.num(weightKg)} kg` : ''}
+                      {t('calc.exact')}: <bdi dir="ltr">{f.num(forward.mlPerHour, 4)} mL/h · {f.num(Number(doseNum), 4)} {f.unit(effectiveDoseUnit)}
+                      {weightKg && needsWeight ? ` · ${f.num(weightKg)} kg` : ''}</bdi>
                     </p>
                   </div>
                   <Steps steps={forward.steps} formula={forward.formula} render={stepText} label={stepLabel} />
@@ -619,6 +616,16 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
               </div>
             )}
           </section>
+
+          {groupsAfter.length > 0 && (
+            <section aria-live="off" aria-labelledby="cautions-after-title" className="card space-y-2 p-4 sm:p-5" data-testid="calc-cautions-after-result">
+              <h2 id="cautions-after-title" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-warn">
+                <Icon name="alert" size={16} className="shrink-0" />
+                {t('drug.cautionsDuringAfter')}
+              </h2>
+              <CautionGroups groups={groupsAfter} />
+            </section>
+          )}
 
           {conc && (
             <section aria-labelledby="prep-summary" className="card p-4 sm:p-5">
@@ -793,6 +800,27 @@ function DoseUnitSelect({ options, value, onChange, label }: { options: DoseUnit
 
 function translatedFormula(formula: string, lang?: string) {
   return formula.replace(/\b(?:dose|weight|concentration|rate)\b/g, (term) => infusionLabel(term, lang) ?? term);
+}
+function CautionList({ cautions }: { cautions: readonly string[] }) {
+  return (
+    <ul className="space-y-2 text-sm">
+      {cautions.map((c, i) => (
+        <li key={i} className="flex gap-2">
+          <Icon name="alert" size={16} className="mt-0.5 shrink-0 text-warn" />
+          <ClinicalText text={c} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+function CautionGroups({ groups }: { groups: readonly GroupedCautions[] }) {
+  const { t } = useTranslation();
+  return <>{groups.map(({ group, cautions }) => (
+    <div key={group} className="space-y-2 pt-2" data-testid={`caution-group-${group}`}>
+      <h3 className="text-sm font-bold">{t(`drug.cautionGroups.${group}`)}</h3>
+      <CautionList cautions={cautions} />
+    </div>
+  ))}</>;
 }
 function NeedsWeight({ formula }: { formula: string }) {
   const { t,i18n } = useTranslation();

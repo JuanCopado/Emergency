@@ -156,6 +156,14 @@
     "cautions": "注意事项与安全",
     "contraindications": "禁忌证",
     "contraindicationsNotListed": "本计算器未列出禁忌证；请查阅药品说明书。",
+    "cautionsDuringAfter": "输注期间及输注后的注意事项",
+    "moreCautionsBelow": "结果下方还有更多注意事项：输注期间和停止输注后。",
+    "cautionGroups": {
+      "before": "开始前核对",
+      "limits": "使用限制",
+      "during": "输注期间",
+      "after": "停止输注后"
+    },
     "source": "来源",
     "moduleRules": "模块规则（适用于所有药物）"
   },
