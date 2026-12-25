@@ -55,3 +55,20 @@ describe('the original phrase is shown beside every reading that is offered', ()
     expect(screen.getAllByTestId(`plan-${field}-phrase`).map(entry => entry.textContent)).toContain(`En el texto: «${flat(text)}»`);
   });
 });
+
+describe('the phrase beside a dose shows that dose, however it is written', () => {
+  const before = `Paciente trasladado desde otro centro. Furosemida 5 mg iv en la ambulancia. ${'Sin otros datos de interés. '.repeat(8)}`;
+  it.each(['5 mcg/min', '5.0 mcg/min', '5.00 mcg/min', '05 mcg/min', '５ mcg/min', '5．0 mcg/min', '𝟓 mcg/min', '5 ㎍/min', '5 ｍｃｇ/min', '5.0\nmcg/min', '5.0 microgramos por minuto', '5 m\u0301cg/min', '5\u00ad mcg/min', '5.0 微克/分钟'])('isoprenalina %s', written => {
+    const text = `${before}Isoprenalina ${written}`, read = resolveFast(text);
+    expect(read.dose).toEqual({ value: 5, unit: 'mcg/min' });
+    for (const phrase of [read.doseQuote, quoteDose(text, 5)]) expect(phrase).toContain(`Isoprenalina ${flat(written)}`);
+  });
+  it('leaves out other figures, also the same one where it is not a rate', () => {
+    const phrase = quoteDose(`Furosemida 5 mg, enoxaparina 50 mcg/min, 1.5 mg/h. ${'Sin otros datos de interés. '.repeat(8)}Isoprenalina 5.0 mcg/min`, 5);
+    expect(phrase).toContain('Isoprenalina 5.0 mcg/min');
+    expect(phrase).not.toContain('Furosemida');
+  });
+  it('keeps a decimal dose with its zeros', () => {
+    expect(quoteDose(`Furosemida 5 mg. ${'Sin otros datos de interés. '.repeat(8)}Isoprenalina 0.50 mcg/min`, 0.5)).toMatch(/Isoprenalina 0\.50 mcg\/min$/u);
+  });
+});
