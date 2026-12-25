@@ -1,3 +1,5 @@
+24/12/2026 · Calculadora de perfusiones ([acta](qa/PERFUSIONES_SIN_MILLARES_20261224.md)): los textos de `drugs.json` y sus traducciones a 13 idiomas escriben los millares sin separador (`21,000` y `21 000` → `21000`; OP-06, #209/8018631813). 21 cifras en inglés y 30 en español y portugués; ningún valor cambia. CLINICALLY_PENDING.
+
 24/12/2026 · Calculadoras pediátricas de bolos y antibióticos ([acta](qa/PEDIATRIC_CLI_PESO_FECHA_20261224.md)): peso de 1 a 180 kg, texto del peso solo con dígitos y un punto decimal en la línea de órdenes, y fecha de valoración solo de hoy o de ayer (OP-07, #209/8018631813; R-06, R-17). Sin cambiar ninguna dosis ni límite de edad; CLINICALLY_PENDING.
 
 24/12/2026 · CI: la descarga del modelo OCR (`scripts/prepare_blood_gas_model.py`) reintenta hasta cuatro veces los fallos temporales (429, 5xx, cortes y tiempo agotado). Los errores permanentes, de certificado o de integridad siguen fallando enseguida; URL, tamaño y SHA-256 no cambian. Sin cambios clínicos.
