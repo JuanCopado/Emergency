@@ -21,8 +21,15 @@ describe('calculadora · modo de cálculo al cambiar de fármaco', () => {
     expect(mode().value).toBe('forward');
     expect(screen.queryByTestId('calc-rate')).not.toBeInTheDocument();
     expect(screen.queryByTestId('dose-display')).not.toBeInTheDocument();
-    expect(screen.getByTestId('calc-dose')).toBeInTheDocument();
     expect(screen.getByTestId('calc-weight')).toHaveValue('70');
+    reverse();
+    expect(screen.getByTestId('calc-rate')).toHaveValue('');
+    fireEvent.click(screen.getByText('Dose → mL/h'));
+    const typed = (screen.getByTestId('calc-dose') as HTMLInputElement).value;
+    cleanup();
+    await renderAt('/calculator?drug=dopamine', at, 'en');
+    expect(typed).not.toBe('');
+    expect(typed).toBe((screen.getByTestId('calc-dose') as HTMLInputElement).value);
   });
 
   it('cambiar solo la preparación conserva el modo y la velocidad escrita', async () => {
@@ -47,5 +54,10 @@ describe('midazolam · título de la dosis de carga', () => {
     vi.stubEnv('DEV', false);
     await renderAt('/calculator?drug=midazolam', at, lang);
     expect(screen.getByText(TITLES[lang]!)).toBeInTheDocument();
+  });
+  it('los demás fármacos con dosis de carga conservan su título', async () => {
+    await renderAt('/calculator?drug=milrinone', at, 'en');
+    expect(document.getElementById('bolus-title')).not.toBeNull();
+    expect(document.getElementById('bolus-title')).not.toHaveTextContent('ICU');
   });
 });
