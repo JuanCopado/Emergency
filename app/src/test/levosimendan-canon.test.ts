@@ -52,6 +52,11 @@ describe('levosimendan: the app says what the accepted canon says', () => {
     expect(canon).toContain(`hemodynamic effects generally last 7--10 days, ${rest}`);
     expect(cautions).toContain(`hemodynamic effects generally last 7-10 days, ${rest}`);
   });
+  it('gives the renal and hepatic precaution in canon and app', () => {
+    const text = 'use with caution in mild-moderate renal impairment (active metabolite concentrations may rise, and data on their elimination are limited) and in mild-moderate hepatic impairment (exposure to the metabolites may be prolonged); in both, the hemodynamic effect may be more pronounced and prolonged.';
+    expect(canon).toContain(text);
+    expect(drug.cautions.join(' ')).toContain(text);
+  });
   it('keeps the dose', () => {
     expect(drug.dosing.loading).toMatchObject({ doseMin: 6, doseMax: 12, durationMin: 10, optional: true });
     expect(drug.dosing.range).toMatchObject({ min: 0.05, max: 0.2 });
