@@ -3,11 +3,18 @@
  "sourcePath": "clinical/modules/special-populations.md",
  "sourceLanguage": "en",
  "note": "Machine draft translations aligned 1:1 with canonical English blocks. Numbers, units and route identifiers are checked automatically; clinical semantic equivalence is pending medical review.",
+ "retired": [
+  {
+   "source": "40c54cd4",
+   "date": "2026-12-23",
+   "reason": "DGS 014/2018 comparison moved to clinical/references/portugal-context.md; owner decision #209/8013672314"
+  }
+ ],
  "locales": {
   "es": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -43,8 +50,8 @@
      "text": "Si se requieren catecolaminas a dosis altas, SSC 2026 sugiere añadir vasopresina o seguir titulando las catecolaminas. El uso de inodilatadores en la disfunción miocárdica sigue siendo individualizado porque la evidencia es insuficiente para una recomendación universal."
     },
     {
-     "source": "6cc2072d",
-     "text": "Corticoides: **no** administrar hidrocortisona de rutina cuando se restablece la estabilidad hemodinámica con fluidos/vasoactivos. Si el shock sigue inestable pese a una reanimación adecuada y vasoactivos, la evidencia es insuficiente para una recomendación universal de hidrocortisona; no obstante, administrar hidrocortisona a dosis de estrés cuando se sospeche o documente insuficiencia suprarrenal."
+     "source": "b25213f4",
+     "text": "Corticoides: **no** administrar hidrocortisona de rutina cuando se restablece la estabilidad hemodinámica con fluidos/vasoactivos. Si el shock sigue inestable pese a una reanimación adecuada y vasoactivos, la evidencia es insuficiente para una recomendación universal de hidrocortisona; no obstante, administrar hidrocortisona a dosis de estrés cuando se sospeche o documente insuficiencia suprarrenal. ERC 2025 (p. 9) y la guía RCUK 2025 recogen por separado: considerar hidrocortisona **1--2 mg/kg** si el niño no responde a los fluidos y al soporte vasoactivo, y en patologías específicas (p. ej., insuficiencia suprarrenal) o con medicamentos específicos; no se indican vía, intervalo ni máximo (3H-SH13 en `pediatric-shock`); la hoja de shock séptico RCUK V6 recoge la misma dosis IV (3H-SE06)."
     },
     {
      "source": "53f66150",
@@ -73,17 +80,13 @@
     {
      "source": "1bf31919",
      "text": "**Límite del producto neonatal:** el criterio NICE de >40 semanas anterior no prevalece sobre las restricciones más estrictas de prematuridad, hiperbilirrubinemia o calcio de la ficha técnica de la ceftriaxona dispensada; elegir la alternativa neonatal cuando esté contraindicada."
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**Comparación con Portugal:** la DGS 014/2018 (fiebre PAI, 03/08/2018, vía hospitalaria de riesgo) describe un bolo salino a 20 mL/kg y cefalosporina de tercera generación inmediata a 100 mg/kg/dosis, más ampicilina en lactantes <3 meses. Esto difiere de la referencia general de sepsis NICE 80 mg/kg/día anterior y no debe sustituirse, promediarse ni repetirse en silencio como una pauta abierta de 100 mg/kg. La referencia internacional actualizada usa los límites de reevaluación/recursos de SSC 2026 y pautas antibióticas atribuidas explícitamente; aplicar la pauta por edad/foco aprobada por el servicio. El índice oficial sigue mostrando la DGS 014/2018 sin marca de revocación en la entrada consultada; esta revisión no certifica una sustitución nacional exhaustiva ni la adopción local."
     }
    ]
   },
   "pt": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -119,8 +122,8 @@
      "text": "Se forem necessárias catecolaminas em dose alta, a SSC 2026 sugere acrescentar vasopressina ou continuar a titular as catecolaminas. O uso de inodilatadores na disfunção miocárdica continua individualizado porque a evidência é insuficiente para uma recomendação universal."
     },
     {
-     "source": "6cc2072d",
-     "text": "Corticosteroides: **não** administrar hidrocortisona por rotina quando a estabilidade hemodinâmica é restabelecida com fluidos/vasoativos. Se o choque se mantiver instável apesar de reanimação adequada e vasoativos, a evidência é insuficiente para uma recomendação universal de hidrocortisona; no entanto, administrar hidrocortisona em dose de stress quando houver suspeita ou documentação de insuficiência suprarrenal."
+     "source": "b25213f4",
+     "text": "Corticosteroides: **não** administrar hidrocortisona por rotina quando a estabilidade hemodinâmica é restabelecida com fluidos/vasoativos. Se o choque se mantiver instável apesar de reanimação adequada e vasoativos, a evidência é insuficiente para uma recomendação universal de hidrocortisona; no entanto, administrar hidrocortisona em dose de stress quando houver suspeita ou documentação de insuficiência suprarrenal. O ERC 2025 (p. 9) e a orientação RCUK 2025 indicam separadamente: considerar hidrocortisona **1--2 mg/kg** se a criança não responder aos fluidos e ao suporte vasoativo, e em patologias específicas (p. ex., insuficiência suprarrenal) ou com medicamentos específicos; via, intervalo e máximo não indicados (3H-SH13 em `pediatric-shock`); a folha de choque sético RCUK V6 indica a mesma dose IV (3H-SE06)."
     },
     {
      "source": "53f66150",
@@ -149,17 +152,13 @@
     {
      "source": "1bf31919",
      "text": "**Limite do produto neonatal:** o critério NICE de >40 semanas acima não prevalece sobre as restrições mais estritas de prematuridade, hiperbilirrubinemia ou cálcio do RCM da ceftriaxona dispensada; escolher a alternativa neonatal quando contraindicada."
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**Comparação com Portugal:** a DGS 014/2018 (febre PAI, 03/08/2018, via hospitalar de risco) descreve um bólus salino a 20 mL/kg e cefalosporina de terceira geração imediata a 100 mg/kg/dose, mais ampicilina em lactentes <3 meses. Isto difere da referência geral de sépsis NICE 80 mg/kg/dia acima e não deve ser substituído, ponderado nem repetido em silêncio como um esquema aberto de 100 mg/kg. A referência internacional atualizada usa os limites de reavaliação/recursos da SSC 2026 e esquemas antibióticos atribuídos explicitamente; aplicar o esquema por idade/foco aprovado pelo serviço. O índice oficial continua a listar a DGS 014/2018 sem marca de revogação na entrada consultada; esta revisão não certifica uma substituição nacional exaustiva nem a adoção local."
     }
    ]
   },
   "zh": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -195,8 +194,8 @@
      "text": "若需要大剂量儿茶酚胺，SSC 2026 建议加用血管加压素或进一步上调儿茶酚胺剂量。针对心肌功能障碍使用正性肌力扩血管药仍需个体化，因为证据不足以形成通用推荐。"
     },
     {
-     "source": "6cc2072d",
-     "text": "糖皮质激素：当液体/血管活性药已恢复血流动力学稳定时，**不要**常规给予氢化可的松。若尽管充分复苏并使用血管活性药，休克仍不稳定，则证据不足以形成通用的氢化可的松推荐；但怀疑或已证实肾上腺皮质功能不全时，应给予应激剂量氢化可的松。"
+     "source": "b25213f4",
+     "text": "糖皮质激素：当液体/血管活性药已恢复血流动力学稳定时，**不要**常规给予氢化可的松。若尽管充分复苏并使用血管活性药，休克仍不稳定，则证据不足以形成通用的氢化可的松推荐；但怀疑或已证实肾上腺皮质功能不全时，应给予应激剂量氢化可的松。ERC 2025（p. 9）和 RCUK 2025 指南另行载明：若患儿对液体和血管活性药支持无反应，以及在特定疾病（如肾上腺皮质功能不全）或使用特定药物时，考虑给予氢化可的松 **1--2 mg/kg**；给药途径、间隔和最大量未印出（`pediatric-shock` 中的 3H-SH13）；RCUK V6 脓毒性休克表单载明相同剂量静脉给予（3H-SE06）。"
     },
     {
      "source": "53f66150",
@@ -225,17 +224,13 @@
     {
      "source": "1bf31919",
      "text": "**新生儿产品边界：**上述 NICE >40-week 标准并不凌驾于所发放头孢曲松说明书中关于早产、高胆红素血症或钙剂的更严格限制；存在禁忌时选择新生儿替代药物。"
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**葡萄牙对比：**DGS 014/2018（PAI 发热，03/08/2018，医院风险路径）描述了 20 mL/kg 盐水推注和立即给予第三代头孢菌素 100 mg/kg/dose，<3 months 婴儿加用氨苄西林。这与上文 NICE 80 mg/kg/day 一般脓毒症参考不同，不得被默默替换、取平均值，或作为无限期的 100 mg/kg 方案重复使用。更新后的国际参考采用 SSC 2026 复评/资源限制及明确注明来源的抗生素方案；应采用服务机构批准的按年龄/感染源方案。官方索引在检索到的条目中仍列出 DGS 014/2018，未标注撤销；本审查不认证已穷尽核查国家层面的替代情况或本地采纳情况。"
     }
    ]
   },
   "fr": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -271,8 +266,8 @@
      "text": "Si des catécholamines à forte dose sont nécessaires, la SSC 2026 suggère soit d'ajouter de la vasopressine, soit de poursuivre la titration des catécholamines. L'utilisation d'inodilatateurs en cas de dysfonction myocardique reste individualisée, car les données sont insuffisantes pour une recommandation universelle."
     },
     {
-     "source": "6cc2072d",
-     "text": "Corticoïdes : ne **pas** administrer systématiquement d'hydrocortisone lorsque la stabilité hémodynamique est rétablie par le remplissage/les vasoactifs. Si le choc reste instable malgré une réanimation adéquate et des vasoactifs, les données sont insuffisantes pour une recommandation universelle d'hydrocortisone ; toutefois, administrer de l'hydrocortisone à dose de stress lorsqu'une insuffisance surrénalienne est suspectée ou documentée."
+     "source": "b25213f4",
+     "text": "Corticoïdes : ne **pas** administrer systématiquement d'hydrocortisone lorsque la stabilité hémodynamique est rétablie par le remplissage/les vasoactifs. Si le choc reste instable malgré une réanimation adéquate et des vasoactifs, les données sont insuffisantes pour une recommandation universelle d'hydrocortisone ; toutefois, administrer de l'hydrocortisone à dose de stress lorsqu'une insuffisance surrénalienne est suspectée ou documentée. L'ERC 2025 (p. 9) et la recommandation RCUK 2025 indiquent séparément : envisager l'hydrocortisone **1--2 mg/kg** si l'enfant ne répond pas au remplissage et au soutien vasoactif, et dans des pathologies spécifiques (p. ex. insuffisance surrénalienne) ou avec des médicaments spécifiques ; voie, intervalle et maximum non imprimés (3H-SH13 dans `pediatric-shock`) ; la fiche RCUK V6 sur le choc septique indique la même dose par voie IV (3H-SE06)."
     },
     {
      "source": "53f66150",
@@ -301,17 +296,13 @@
     {
      "source": "1bf31919",
      "text": "**Limite liée au produit néonatal :** le critère du NICE >40 semaines ci-dessus ne prévaut pas sur les restrictions plus strictes concernant la prématurité, l'hyperbilirubinémie ou le calcium figurant dans la notice de la ceftriaxone dispensée ; choisir l'alternative néonatale en cas de contre-indication."
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**Comparaison avec le Portugal :** la DGS 014/2018 (PAI fièvre, 03/08/2018, parcours de risque hospitalier) décrit un bolus de sérum salé de 20 mL/kg et une céphalosporine de troisième génération immédiate à 100 mg/kg/dose, plus de l'ampicilline chez les nourrissons <3 mois. Cela diffère de la référence générale du NICE pour le sepsis, 80 mg/kg/jour, ci-dessus, et ne doit pas être tacitement substitué, moyenné ni répété sous forme d'un schéma ouvert de 100 mg/kg. La référence internationale actualisée utilise les limites de réévaluation/de ressources de la SSC 2026 et des schémas antibiotiques explicitement attribués ; appliquer le schéma selon l'âge/la source approuvé par le service. L'index officiel répertorie toujours la DGS 014/2018 sans marqueur de révocation dans l'entrée consultée ; cette revue ne certifie pas un remplacement national exhaustif ni une adoption locale."
     }
    ]
   },
   "de": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -347,8 +338,8 @@
      "text": "Wenn hochdosierte Katecholamine erforderlich sind, schlägt SSC 2026 vor, entweder Vasopressin hinzuzufügen oder die Katecholamine weiter zu titrieren. Der Einsatz von Inodilatatoren bei myokardialer Dysfunktion bleibt individualisiert, da die Evidenz für eine allgemeine Empfehlung unzureichend ist."
     },
     {
-     "source": "6cc2072d",
-     "text": "Kortikosteroide: Hydrocortison **nicht** routinemäßig geben, wenn die hämodynamische Stabilität mit Flüssigkeit/Vasoaktiva wiederhergestellt ist. Wenn der Schock trotz adäquater Reanimation und Vasoaktiva instabil bleibt, ist die Evidenz für eine allgemeine Hydrocortison-Empfehlung unzureichend; Hydrocortison in Stressdosis jedoch geben, wenn eine Nebenniereninsuffizienz vermutet oder dokumentiert ist."
+     "source": "b25213f4",
+     "text": "Kortikosteroide: Hydrocortison **nicht** routinemäßig geben, wenn die hämodynamische Stabilität mit Flüssigkeit/Vasoaktiva wiederhergestellt ist. Wenn der Schock trotz adäquater Reanimation und Vasoaktiva instabil bleibt, ist die Evidenz für eine allgemeine Hydrocortison-Empfehlung unzureichend; Hydrocortison in Stressdosis jedoch geben, wenn eine Nebenniereninsuffizienz vermutet oder dokumentiert ist. ERC 2025 (S. 9) und die RCUK-2025-Leitlinie geben gesondert an: Hydrocortison **1--2 mg/kg** erwägen, wenn das Kind nicht auf Flüssigkeit und vasoaktive Unterstützung anspricht, sowie bei spezifischen Erkrankungen (z. B. Nebenniereninsuffizienz) oder bei spezifischen Medikamenten; Applikationsweg, Intervall und Maximum nicht gedruckt (3H-SH13 in `pediatric-shock`); das RCUK-V6-Blatt zum septischen Schock nennt dieselbe Dosis IV (3H-SE06)."
     },
     {
      "source": "53f66150",
@@ -377,17 +368,13 @@
     {
      "source": "1bf31919",
      "text": "**Neonatale Produktgrenze:** das oben genannte NICE-Kriterium >40 Wochen hebt strengere Einschränkungen bezüglich Frühgeburtlichkeit, Hyperbilirubinämie oder Calcium in der Produktinformation des abgegebenen Ceftriaxons nicht auf; bei Kontraindikation die neonatale Alternative wählen."
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**Vergleich Portugal:** DGS 014/2018 (PAI Fieber, 03/08/2018, Krankenhaus-Risikopfad) beschreibt einen Kochsalzbolus von 20 mL/kg und ein sofortiges Cephalosporin der dritten Generation 100 mg/kg/Dosis, plus Ampicillin bei Säuglingen <3 Monate. Dies weicht von der oben genannten allgemeinen Sepsis-Referenz von NICE mit 80 mg/kg/Tag ab und darf nicht stillschweigend ersetzt, gemittelt oder als unbefristetes 100 mg/kg-Schema wiederholt werden. Die aktualisierte internationale Referenz verwendet die Neubewertung/Ressourcengrenzen der SSC 2026 und ausdrücklich zugeordnete Antibiotikaschemata; das vom Dienst freigegebene alters-/herdbezogene Schema anwenden. Der offizielle Index führt DGS 014/2018 im abgerufenen Eintrag weiterhin ohne Widerrufsvermerk; diese Prüfung bestätigt weder eine vollständige nationale Ablösung noch eine lokale Übernahme."
     }
    ]
   },
   "it": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -423,8 +410,8 @@
      "text": "Se sono necessarie catecolamine ad alte dosi, SSC 2026 suggerisce di aggiungere vasopressina oppure di titolare ulteriormente le catecolamine. L'uso di inodilatatori per la disfunzione miocardica resta individualizzato perché le prove sono insufficienti per una raccomandazione universale."
     },
     {
-     "source": "6cc2072d",
-     "text": "Corticosteroidi: **non** somministrare di routine idrocortisone quando la stabilità emodinamica è ripristinata con liquidi/vasoattivi. Se lo shock resta instabile nonostante rianimazione e vasoattivi adeguati, le prove sono insufficienti per una raccomandazione universale sull'idrocortisone; tuttavia, somministrare idrocortisone a dose da stress quando l'insufficienza surrenalica è sospettata o documentata."
+     "source": "b25213f4",
+     "text": "Corticosteroidi: **non** somministrare di routine idrocortisone quando la stabilità emodinamica è ripristinata con liquidi/vasoattivi. Se lo shock resta instabile nonostante rianimazione e vasoattivi adeguati, le prove sono insufficienti per una raccomandazione universale sull'idrocortisone; tuttavia, somministrare idrocortisone a dose da stress quando l'insufficienza surrenalica è sospettata o documentata. ERC 2025 (p. 9) e la linea guida RCUK 2025 riportano separatamente: considerare idrocortisone **1--2 mg/kg** se il bambino non risponde a liquidi e supporto vasoattivo, e in patologie specifiche (ad es. insufficienza surrenalica) o con farmaci specifici; via, intervallo e massimo non stampati (3H-SH13 in `pediatric-shock`); la scheda RCUK V6 sullo shock settico riporta la stessa dose IV (3H-SE06)."
     },
     {
      "source": "53f66150",
@@ -453,17 +440,13 @@
     {
      "source": "1bf31919",
      "text": "**Confine del prodotto neonatale:** il criterio NICE >40 settimane sopra indicato non prevale sulle restrizioni più severe per prematurità, iperbilirubinemia o calcio nella scheda tecnica del ceftriaxone dispensato; scegliere l'alternativa neonatale quando controindicato."
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**Confronto con il Portogallo:** DGS 014/2018 (febbre PAI, 03/08/2018, percorso di rischio ospedaliero) descrive un bolo di soluzione salina da 20 mL/kg e una cefalosporina di terza generazione immediata 100 mg/kg/dose, più ampicillina nei lattanti <3 mesi. Ciò differisce dal riferimento NICE generale per la sepsi di 80 mg/kg/die sopra indicato e non deve essere tacitamente sostituito, mediato o ripetuto come schema aperto da 100 mg/kg. Il riferimento internazionale aggiornato usa i limiti di rivalutazione/risorse di SSC 2026 e schemi antibiotici esplicitamente attribuiti; applicare lo schema per età/fonte approvato dal servizio. L'indice ufficiale elenca ancora DGS 014/2018 senza indicatore di revoca nella voce consultata; questa revisione non certifica un superamento nazionale esaustivo né l'adozione locale."
     }
    ]
   },
   "ru": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -499,8 +482,8 @@
      "text": "Если требуются высокие дозы катехоламинов, SSC 2026 предлагает либо добавить вазопрессин, либо продолжить титрование катехоламинов. Применение инодилататоров при дисфункции миокарда остаётся индивидуальным, поскольку данных недостаточно для универсальной рекомендации."
     },
     {
-     "source": "6cc2072d",
-     "text": "Кортикостероиды: **не** назначайте гидрокортизон рутинно, если гемодинамическая стабильность восстановлена инфузией/вазоактивными препаратами. Если шок остаётся нестабильным, несмотря на адекватную реанимацию и вазоактивные препараты, данных недостаточно для универсальной рекомендации по гидрокортизону; однако вводите стрессовую дозу гидрокортизона при подозреваемой или подтверждённой надпочечниковой недостаточности."
+     "source": "b25213f4",
+     "text": "Кортикостероиды: **не** назначайте гидрокортизон рутинно, если гемодинамическая стабильность восстановлена инфузией/вазоактивными препаратами. Если шок остаётся нестабильным, несмотря на адекватную реанимацию и вазоактивные препараты, данных недостаточно для универсальной рекомендации по гидрокортизону; однако вводите стрессовую дозу гидрокортизона при подозреваемой или подтверждённой надпочечниковой недостаточности. ERC 2025 (p. 9) и руководство RCUK 2025 отдельно указывают: рассмотрите гидрокортизон **1--2 mg/kg**, если ребёнок не отвечает на инфузию и вазоактивную поддержку, а также при специфических патологиях (например, надпочечниковой недостаточности) или на фоне приёма специфических лекарственных препаратов; путь введения, интервал и максимум не напечатаны (3H-SH13 в `pediatric-shock`); в листе RCUK V6 по септическому шоку напечатана та же доза в/в (3H-SE06)."
     },
     {
      "source": "53f66150",
@@ -529,17 +512,13 @@
     {
      "source": "1bf31919",
      "text": "**Граница для неонатальных препаратов:** приведённый выше критерий NICE >40 недель не отменяет более строгих ограничений по недоношенности, гипербилирубинемии или кальцию в инструкции к отпущенному цефтриаксону; при противопоказаниях выбирайте неонатальную альтернативу."
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**Сравнение с Португалией:** DGS 014/2018 (PAI fever, 03/08/2018, больничный путь риска) описывает болюс физиологического раствора 20 mL/kg и немедленное введение цефалоспорина третьего поколения 100 mg/kg/доза, а также ампициллина у младенцев <3 месяцев. Это отличается от приведённого выше ориентира NICE 80 mg/kg/сутки для сепсиса в целом и не должно молча подменяться, усредняться или повторяться как бессрочная схема 100 mg/kg. Обновлённый международный ориентир использует повторную оценку/ограничения по ресурсам SSC 2026 и схемы антибиотиков с явным указанием источника; применяйте утверждённую службой схему по возрасту/источнику. Официальный указатель по-прежнему содержит DGS 014/2018 без отметки об отмене в полученной записи; эта проверка не сертифицирует исчерпывающую национальную замену или местное принятие."
     }
    ]
   },
   "tr": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -575,8 +554,8 @@
      "text": "Yüksek doz katekolamin gerekiyorsa, SSC 2026 vazopressin eklenmesini veya katekolaminlerin daha fazla titre edilmesini önerir. Miyokard disfonksiyonu için inodilatör kullanımı bireyselleştirilmiş kalır, çünkü kanıt evrensel bir öneri için yetersizdir."
     },
     {
-     "source": "6cc2072d",
-     "text": "Kortikosteroidler: hemodinamik stabilite sıvılar/vazoaktiflerle sağlandığında hidrokortizonu rutin olarak **vermeyin**. Yeterli resüsitasyon ve vazoaktiflere rağmen şok stabil değilse, kanıt evrensel bir hidrokortizon önerisi için yetersizdir; ancak adrenal yetmezlikten şüphelenildiğinde veya belgelendiğinde stres dozunda hidrokortizon verin."
+     "source": "b25213f4",
+     "text": "Kortikosteroidler: hemodinamik stabilite sıvılar/vazoaktiflerle sağlandığında hidrokortizonu rutin olarak **vermeyin**. Yeterli resüsitasyon ve vazoaktiflere rağmen şok stabil değilse, kanıt evrensel bir hidrokortizon önerisi için yetersizdir; ancak adrenal yetmezlikten şüphelenildiğinde veya belgelendiğinde stres dozunda hidrokortizon verin. ERC 2025 (s. 9) ve RCUK 2025 kılavuzu ayrıca şunu yazar: çocuk sıvılara ve vazoaktif desteğe yanıt vermiyorsa ve spesifik patolojilerde (örn. adrenal yetmezlik) veya spesifik ilaçlarla hidrokortizon **1--2 mg/kg** düşünün; yol, aralık ve maksimum basılı değildir (`pediatric-shock` içinde 3H-SH13); RCUK V6 septik şok çizelgesi aynı dozu IV olarak yazar (3H-SE06)."
     },
     {
      "source": "53f66150",
@@ -605,17 +584,13 @@
     {
      "source": "1bf31919",
      "text": "**Yenidoğan ürün sınırı:** yukarıdaki NICE >40 hafta kriteri, verilen seftriakson etiketindeki daha katı prematürite, hiperbilirubinemi veya kalsiyum kısıtlamalarını geçersiz kılmaz; kontrendike olduğunda yenidoğan alternatifini seçin."
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**Portekiz karşılaştırması:** DGS 014/2018 (PAI ateş, 03/08/2018, hastane risk yolağı) 20 mL/kg salin bolusu ve hemen üçüncü kuşak sefalosporin 100 mg/kg/doz, ayrıca <3 ay bebeklerde ampisilin tanımlar. Bu, yukarıdaki NICE 80 mg/kg/gün genel sepsis referansından farklıdır ve sessizce ikame edilmemeli, ortalaması alınmamalı veya açık uçlu bir 100 mg/kg şeması olarak tekrarlanmamalıdır. Güncellenmiş uluslararası referans SSC 2026 yeniden değerlendirme/kaynak sınırlarını ve açıkça atfedilmiş antibiyotik rejimlerini kullanır; hizmet tarafından onaylanmış yaşa/kaynağa göre rejimi uygulayın. Resmi dizin, alınan kayıtta DGS 014/2018'i hâlâ bir iptal işareti olmadan listelemektedir; bu inceleme kapsamlı ulusal yürürlükten kaldırmayı veya yerel benimsemeyi onaylamaz."
     }
    ]
   },
   "id": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -651,8 +626,8 @@
      "text": "Jika diperlukan katekolamin dosis tinggi, SSC 2026 menyarankan menambahkan vasopresin atau menitrasi katekolamin lebih lanjut. Penggunaan inodilator untuk disfungsi miokard tetap bersifat individual karena bukti tidak cukup untuk rekomendasi universal."
     },
     {
-     "source": "6cc2072d",
-     "text": "Kortikosteroid: **jangan** rutin memberikan hidrokortison bila stabilitas hemodinamik telah pulih dengan cairan/vasoaktif. Jika syok tetap tidak stabil meskipun resusitasi dan vasoaktif adekuat, bukti tidak cukup untuk rekomendasi hidrokortison universal; namun, berikan hidrokortison dosis stres bila insufisiensi adrenal dicurigai atau terdokumentasi."
+     "source": "b25213f4",
+     "text": "Kortikosteroid: **jangan** rutin memberikan hidrokortison bila stabilitas hemodinamik telah pulih dengan cairan/vasoaktif. Jika syok tetap tidak stabil meskipun resusitasi dan vasoaktif adekuat, bukti tidak cukup untuk rekomendasi hidrokortison universal; namun, berikan hidrokortison dosis stres bila insufisiensi adrenal dicurigai atau terdokumentasi. ERC 2025 (hlm. 9) dan pedoman RCUK 2025 secara terpisah mencantumkan: pertimbangkan hidrokortison **1--2 mg/kg** bila anak tidak merespons cairan dan dukungan vasoaktif, serta pada patologi spesifik (mis. insufisiensi adrenal) atau dengan obat spesifik; rute, interval, dan maksimum tidak tercetak (3H-SH13 dalam `pediatric-shock`); lembar syok septik RCUK V6 mencantumkan dosis yang sama secara IV (3H-SE06)."
     },
     {
      "source": "53f66150",
@@ -681,17 +656,13 @@
     {
      "source": "1bf31919",
      "text": "**Batas produk neonatal:** kriteria NICE >40 minggu di atas tidak mengesampingkan pembatasan prematuritas, hiperbilirubinemia, atau kalsium yang lebih ketat pada label seftriakson yang diserahkan; pilih alternatif neonatal bila terdapat kontraindikasi."
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**Perbandingan Portugal:** DGS 014/2018 (PAI demam, 03/08/2018, jalur risiko rumah sakit) menjelaskan bolus salin 20 mL/kg dan sefalosporin generasi ketiga segera 100 mg/kg/dosis, ditambah ampisilin pada bayi <3 bulan. Ini berbeda dari referensi sepsis umum NICE 80 mg/kg/hari di atas dan tidak boleh secara diam-diam diganti, dirata-ratakan, atau diulang sebagai jadwal 100 mg/kg tanpa batas akhir. Referensi internasional yang diperbarui menggunakan penilaian ulang/batas sumber daya SSC 2026 dan regimen antibiotik yang atribusinya eksplisit; terapkan regimen usia/sumber yang disetujui layanan. Indeks resmi masih mencantumkan DGS 014/2018 tanpa penanda pencabutan pada entri yang diambil; tinjauan ini tidak menyertifikasi penggantian nasional secara menyeluruh atau adopsi lokal."
     }
    ]
   },
   "ja": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -727,8 +698,8 @@
      "text": "高用量のカテコラミンが必要な場合、SSC 2026 はバソプレシンの追加か、カテコラミンのさらなる漸増のいずれかを提案している。心筋機能障害に対する強心血管拡張薬の使用は、普遍的な推奨に十分なエビデンスがないため個別化される。"
     },
     {
-     "source": "6cc2072d",
-     "text": "副腎皮質ステロイド：輸液/血管作動薬で血行動態の安定が回復した場合は、ヒドロコルチゾンをルーチンに投与**しない**。適切な蘇生と血管作動薬にもかかわらずショックが不安定なままの場合、普遍的なヒドロコルチゾン推奨にはエビデンスが不十分である。ただし、副腎不全が疑われるか確認されている場合は、ストレス量のヒドロコルチゾンを投与する。"
+     "source": "b25213f4",
+     "text": "副腎皮質ステロイド：輸液/血管作動薬で血行動態の安定が回復した場合は、ヒドロコルチゾンをルーチンに投与**しない**。適切な蘇生と血管作動薬にもかかわらずショックが不安定なままの場合、普遍的なヒドロコルチゾン推奨にはエビデンスが不十分である。ただし、副腎不全が疑われるか確認されている場合は、ストレス量のヒドロコルチゾンを投与する。ERC 2025（p. 9）と RCUK 2025 ガイドラインはそれぞれ別に次のように記載している：小児が輸液と血管作動薬による支持に反応しない場合、および特定の病態（例：副腎不全）や特定の薬剤使用時には、ヒドロコルチゾン **1--2 mg/kg** を考慮する。投与経路、間隔、最大量は記載されていない（`pediatric-shock` の 3H-SH13）。RCUK V6 敗血症性ショックシートは同じ用量を IV で記載している（3H-SE06）。"
     },
     {
      "source": "53f66150",
@@ -757,17 +728,13 @@
     {
      "source": "1bf31919",
      "text": "**新生児の製品の境界：**上記の NICE の >40 週基準は、調剤されたセフトリアキソンの添付文書にある、より厳格な早産、高ビリルビン血症またはカルシウムに関する制限に優先するものではない。禁忌の場合は新生児用の代替薬を選択する。"
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**ポルトガルとの比較：**DGS 014/2018（PAI 発熱、03/08/2018、病院リスク経路）は、20 mL/kg の生理食塩液ボーラスと、直ちに第三世代セファロスポリン 100 mg/kg/dose を投与し、<3 か月の乳児ではアンピシリンを追加することを記載している。これは上記の NICE 80 mg/kg/day の一般敗血症の参照とは異なり、黙って置き換えたり、平均をとったり、期限のない 100 mg/kg スケジュールとして反復したりしてはならない。更新された国際参照は SSC 2026 の再評価/資源の制限と、明示的に出典を示した抗菌薬レジメンを用いる。施設で承認された年齢/感染源別レジメンを適用する。公式索引では、取得した項目において DGS 014/2018 が廃止の表示なしにまだ掲載されている。本レビューは、全国的な置き換えの網羅性や施設での採用を認証するものではない。"
     }
    ]
   },
   "ko": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -803,8 +770,8 @@
      "text": "고용량 카테콜아민이 필요한 경우, SSC 2026은 바소프레신 추가 또는 카테콜아민 추가 적정 중 하나를 제안한다. 심근 기능장애에 대한 강심혈관확장제 사용은 보편적 권고를 하기에 근거가 불충분하므로 개별화한다."
     },
     {
-     "source": "6cc2072d",
-     "text": "코르티코스테로이드: 수액/혈관작용제로 혈역학적 안정이 회복되면 하이드로코르티손을 일상적으로 투여하지 **않는다**. 적절한 소생술과 혈관작용제에도 불구하고 쇼크가 불안정하게 지속되면 보편적인 하이드로코르티손 권고에 대한 근거는 불충분하다. 그러나 부신 기능부전이 의심되거나 확인된 경우에는 스트레스 용량 하이드로코르티손을 투여한다."
+     "source": "b25213f4",
+     "text": "코르티코스테로이드: 수액/혈관작용제로 혈역학적 안정이 회복되면 하이드로코르티손을 일상적으로 투여하지 **않는다**. 적절한 소생술과 혈관작용제에도 불구하고 쇼크가 불안정하게 지속되면 보편적인 하이드로코르티손 권고에 대한 근거는 불충분하다. 그러나 부신 기능부전이 의심되거나 확인된 경우에는 스트레스 용량 하이드로코르티손을 투여한다. ERC 2025(p. 9)와 RCUK 2025 가이드라인은 별도로 다음과 같이 인쇄하고 있다: 소아가 수액과 혈관작용제 지지에 반응하지 않는 경우, 그리고 특정 병태(예: 부신 기능부전)나 특정 약물 사용 시에는 하이드로코르티손 **1--2 mg/kg**을 고려한다. 투여 경로, 간격, 최대량은 인쇄되어 있지 않다(`pediatric-shock`의 3H-SH13). RCUK V6 패혈성 쇼크 시트는 같은 용량을 IV로 인쇄하고 있다(3H-SE06)."
     },
     {
      "source": "53f66150",
@@ -833,17 +800,13 @@
     {
      "source": "1bf31919",
      "text": "**신생아 제품 경계:** 위의 NICE >40주 기준은 조제된 세프트리악손 라벨의 더 엄격한 미숙아, 고빌리루빈혈증 또는 칼슘 제한을 무효화하지 않는다. 금기인 경우 신생아 대체 약제를 선택한다."
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**포르투갈 비교:** DGS 014/2018(PAI 발열, 03/08/2018, 병원 위험 경로)은 20 mL/kg 생리식염수 볼루스와 즉각적인 제삼세대 세팔로스포린 100 mg/kg/dose, 그리고 <3개월 영아에서 암피실린 추가를 기술한다. 이는 위의 NICE 80 mg/kg/day 일반 패혈증 기준과 다르며, 암묵적으로 대체되거나 평균화되거나 기한 없는 100 mg/kg 일정으로 반복되어서는 안 된다. 갱신된 국제 기준은 SSC 2026 재평가/자원 제한과 출처가 명시된 항생제 요법을 사용한다. 서비스에서 승인된 연령/감염원별 요법을 적용한다. 공식 색인은 검색된 항목에서 폐지 표시 없이 DGS 014/2018을 여전히 등재하고 있다. 이 검토는 포괄적인 국가 차원의 대체나 지역 채택을 인증하지 않는다."
     }
    ]
   },
   "hi": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -879,8 +842,8 @@
      "text": "यदि उच्च-खुराक कैटेकोलामाइन की आवश्यकता हो, तो SSC 2026 या तो वैसोप्रेसिन जोड़ने या कैटेकोलामाइन को और टाइट्रेट करने का सुझाव देता है। मायोकार्डियल दुष्क्रिया के लिए इनोडाइलेटर का उपयोग व्यक्तिगत रहता है क्योंकि सार्वभौमिक अनुशंसा के लिए प्रमाण अपर्याप्त हैं।"
     },
     {
-     "source": "6cc2072d",
-     "text": "कॉर्टिकोस्टेरॉइड: जब फ्लूइड/वैसोएक्टिव से हीमोडायनामिक स्थिरता बहाल हो जाए तो नियमित रूप से हाइड्रोकॉर्टिसोन **न** दें। यदि पर्याप्त पुनर्जीवन और वैसोएक्टिव के बावजूद शॉक अस्थिर बना रहता है, तो सार्वभौमिक हाइड्रोकॉर्टिसोन अनुशंसा के लिए प्रमाण अपर्याप्त हैं; हालाँकि, जब अधिवृक्क अपर्याप्तता संदिग्ध या प्रलेखित हो तो स्ट्रेस-डोज़ हाइड्रोकॉर्टिसोन दें।"
+     "source": "b25213f4",
+     "text": "कॉर्टिकोस्टेरॉइड: जब फ्लूइड/वैसोएक्टिव से हीमोडायनामिक स्थिरता बहाल हो जाए तो नियमित रूप से हाइड्रोकॉर्टिसोन **न** दें। यदि पर्याप्त पुनर्जीवन और वैसोएक्टिव के बावजूद शॉक अस्थिर बना रहता है, तो सार्वभौमिक हाइड्रोकॉर्टिसोन अनुशंसा के लिए प्रमाण अपर्याप्त हैं; हालाँकि, जब अधिवृक्क अपर्याप्तता संदिग्ध या प्रलेखित हो तो स्ट्रेस-डोज़ हाइड्रोकॉर्टिसोन दें। ERC 2025 (p. 9) और RCUK 2025 गाइडलाइन अलग से छापते हैं: यदि बच्चा फ्लूइड और वैसोएक्टिव सहायता पर प्रतिक्रिया नहीं दे रहा हो, तथा विशिष्ट रोग-स्थितियों (जैसे अधिवृक्क अपर्याप्तता) में या विशिष्ट दवाओं के साथ, हाइड्रोकॉर्टिसोन **1--2 mg/kg** पर विचार करें; मार्ग, अंतराल और अधिकतम सीमा मुद्रित नहीं हैं (`pediatric-shock` में 3H-SH13); RCUK V6 सेप्टिक शॉक शीट यही खुराक IV छापती है (3H-SE06)।"
     },
     {
      "source": "53f66150",
@@ -909,17 +872,13 @@
     {
      "source": "1bf31919",
      "text": "**नवजात उत्पाद सीमा:** ऊपर दिया गया NICE >40-सप्ताह मानदंड वितरित सेफ्ट्रियाक्सोन लेबल में अधिक सख्त समय-पूर्वता, हाइपरबिलीरुबिनेमिया या कैल्शियम प्रतिबंधों को रद्द नहीं करता; प्रतिनिषिद्ध होने पर नवजात विकल्प चुनें।"
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**पुर्तगाल तुलना:** DGS 014/2018 (PAI बुखार, 03/08/2018, अस्पताल जोखिम मार्ग) 20 mL/kg सलाइन बोलस और तत्काल तृतीय-पीढ़ी सेफ़ालोस्पोरिन 100 mg/kg/dose, साथ ही <3 माह के शिशुओं में एम्पिसिलिन का वर्णन करता है। यह ऊपर दिए गए NICE 80 mg/kg/day सामान्य-सेप्सिस संदर्भ से भिन्न है और इसे चुपचाप प्रतिस्थापित, औसत या खुले-अंत वाले 100 mg/kg शेड्यूल के रूप में दोहराया नहीं जाना चाहिए। अद्यतन अंतर्राष्ट्रीय संदर्भ SSC 2026 पुनर्मूल्यांकन/संसाधन सीमाओं और स्पष्ट रूप से श्रेय दिए गए एंटीबायोटिक रेजिमेन का उपयोग करता है; सेवा-अनुमोदित आयु/स्रोत रेजिमेन लागू करें। आधिकारिक सूचकांक अभी भी प्राप्त प्रविष्टि में DGS 014/2018 को निरसन चिह्न के बिना सूचीबद्ध करता है; यह समीक्षा संपूर्ण राष्ट्रीय प्रतिस्थापन या स्थानीय अंगीकरण को प्रमाणित नहीं करती।"
     }
    ]
   },
   "ar": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -955,8 +914,8 @@
      "text": "إذا لزمت جرعات عالية من الكاتيكولامينات، يقترح SSC 2026 إما إضافة الفازوبريسين أو زيادة معايرة الكاتيكولامينات. يبقى استخدام الموسعات القلوصة لخلل وظيفة العضلة القلبية فردياً لأن الأدلة غير كافية لتوصية عامة."
     },
     {
-     "source": "6cc2072d",
-     "text": "الكورتيكوستيرويدات: **لا** تعطِ الهيدروكورتيزون روتينياً عند استعادة الاستقرار الديناميكي الدموي بالسوائل/الأدوية الفعالة وعائياً. إذا بقيت الصدمة غير مستقرة رغم الإنعاش الكافي والأدوية الفعالة وعائياً، فالأدلة غير كافية لتوصية عامة بالهيدروكورتيزون؛ ومع ذلك، أعطِ الهيدروكورتيزون بجرعة الإجهاد عند الاشتباه بقصور الكظر أو توثيقه."
+     "source": "b25213f4",
+     "text": "الكورتيكوستيرويدات: **لا** تعطِ الهيدروكورتيزون روتينياً عند استعادة الاستقرار الديناميكي الدموي بالسوائل/الأدوية الفعالة وعائياً. إذا بقيت الصدمة غير مستقرة رغم الإنعاش الكافي والأدوية الفعالة وعائياً، فالأدلة غير كافية لتوصية عامة بالهيدروكورتيزون؛ ومع ذلك، أعطِ الهيدروكورتيزون بجرعة الإجهاد عند الاشتباه بقصور الكظر أو توثيقه. يطبع ERC 2025 (p. 9) وإرشادات RCUK 2025 بشكل منفصل: ضع في الاعتبار الهيدروكورتيزون **1--2 mg/kg** إذا لم يستجب الطفل للسوائل والدعم بالأدوية الفعالة وعائياً، وفي حالات مرضية محددة (مثل قصور الكظر) أو مع أدوية محددة؛ ولم يُطبع طريق الإعطاء ولا الفاصل ولا الحد الأقصى (3H-SH13 في `pediatric-shock`)؛ وتطبع ورقة RCUK V6 للصدمة الإنتانية الجرعة نفسها وريدياً IV (3H-SE06)."
     },
     {
      "source": "53f66150",
@@ -985,10 +944,6 @@
     {
      "source": "1bf31919",
      "text": "**حدود المنتج الوليدي:** معيار NICE >40-week أعلاه لا يلغي قيود الخداج أو فرط بيليروبين الدم أو الكالسيوم الأكثر صرامة في نشرة السيفترياكسون المصروف؛ اختر البديل الوليدي عند وجود مانع استعمال."
-    },
-    {
-     "source": "40c54cd4",
-     "text": "**مقارنة البرتغال:** يصف DGS 014/2018 (PAI الحمى، 03/08/2018، مسار الخطورة في المستشفى) دفعة محلول ملحي 20 mL/kg وسيفالوسبورين من الجيل الثالث فوراً 100 mg/kg/جرعة، مع الأمبيسيلين لدى الرضّع <3 months. يختلف هذا عن مرجع NICE للإنتان العام 80 mg/kg/day أعلاه، ويجب عدم استبداله أو حساب متوسطه أو تكراره بصمت كجدول مفتوح 100 mg/kg. يستخدم المرجع الدولي المحدَّث حدود إعادة التقييم/الموارد في SSC 2026 وأنظمة مضادات حيوية منسوبة صراحةً؛ طبّق نظام العمر/المصدر المعتمد من الخدمة. لا يزال الفهرس الرسمي يدرج DGS 014/2018 دون علامة إلغاء في المدخل المسترجَع؛ ولا تُصادق هذه المراجعة على إحلال وطني شامل أو اعتماد محلي."
     }
    ]
   }
