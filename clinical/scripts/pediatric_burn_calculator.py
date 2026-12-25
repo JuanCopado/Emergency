@@ -15,11 +15,12 @@ MIN_MAINTENANCE_AGE_MONTHS = 1.0
 
 WINDOW_ERROR = 'hours_since_burn is 24 h or more: the formula covers only the first 24 h; consult the burns service'
 PRIOR_FLUID_ERROR = ('IV fluid already given reaches or exceeds the first-half volume: '
-                     'no starting rate is calculated; consult the burns service')
+                     'no starting rate is calculated. This is not an instruction to stop fluids; '
+                     'consult the burns service')
 
 @finite_result
-def maintenance_ml_day(weight_kg):
-    """100/50/20 formula, at most 2400 mL/day. Not for infants under 1 month."""
+def _maintenance_ml_day(weight_kg):
+    """100/50/20 formula, at most 2400 mL/day. burn_plan() never calls it under 1 month."""
     w=_positive('weight_kg',weight_kg)
     if w <= 10: return 100*w
     if w <= 20: return 1000+50*(w-10)
@@ -35,11 +36,26 @@ def burn_plan(weight_kg, tbsa_percent, *, hours_since_burn, prior_iv_fluid_ml, a
     if elapsed >= FORMULA_WINDOW_HOURS: raise ValueError(WINDOW_ERROR)
     total=3.0*w*tbsa
     first=total/2.0; second=total/2.0
-    remaining_volume=first-prior
+    # Rounded so that a fluid volume equal to the first half always blocks, whatever the binary residue.
+    remaining_volume=round(first-prior, 6)
     if remaining_volume <= 0: raise ValueError(PRIOR_FLUID_ERROR)
     hours_used=min(elapsed, MAX_ELAPSED_HOURS_USED)
     remaining_hours=8.0-hours_used
-    maintenance=maintenance_ml_day(w) if age >= MIN_MAINTENANCE_AGE_MONTHS else None
+    rate=remaining_volume/remaining_hours
+    second_rate=second/16.0
+    maintenance=_maintenance_ml_day(w) if age >= MIN_MAINTENANCE_AGE_MONTHS else None
+    warnings=[]
+    if elapsed >= MAX_ELAPSED_HOURS_USED:
+        warnings.append('7 h or more since the burn: all the remaining first-half volume is put into 1 h '
+                        f'({rate/w:.1f} mL/kg/h); discuss it with the burns service, without delaying fluids if perfusion is poor')
+    if elapsed >= 8.0:
+        warnings.append('the first 8 h have passed: second_phase_rate_ml_h spreads the second half over 16 h '
+                        'and is not adjusted to the time left until 24 h')
+    if rate < second_rate:
+        warnings.append('the rate is below the second-phase rate because of the fluid already given: '
+                        'not an instruction to stop or slow fluids; consult the burns service')
+    if maintenance is None:
+        warnings.append('under 1 month: maintenance is not calculated and is still needed; use the neonatal fluid plan')
     return {
       'resuscitation_24h_ml':total,
       'first_half_ml':first,
@@ -47,11 +63,12 @@ def burn_plan(weight_kg, tbsa_percent, *, hours_since_burn, prior_iv_fluid_ml, a
       'prior_iv_fluid_ml':prior,
       'first_phase_remaining_ml':remaining_volume,
       'hours_since_burn_used':hours_used,
-      'first_phase_hours_remaining':remaining_hours,
-      'first_phase_rate_ml_h':remaining_volume/remaining_hours,
+      'first_phase_hours_used':remaining_hours,
+      'first_phase_rate_ml_h':rate,
       'elapsed_time_capped':elapsed > MAX_ELAPSED_HOURS_USED,
-      'second_phase_rate_ml_h':second/16.0,
+      'second_phase_rate_ml_h':second_rate,
       'maintenance_ml_day':maintenance,
       'maintenance_ml_h':None if maintenance is None else maintenance/24.0,
-      'urine_target_ml_h':w
+      'urine_target_ml_h':w,
+      'warnings':warnings
     }

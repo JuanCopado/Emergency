@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from pediatric_burn_calculator import burn_plan, maintenance_ml_day  # noqa: E402
+from pediatric_burn_calculator import burn_plan, _maintenance_ml_day  # noqa: E402
 
 
 def plan(weight=10, tbsa=20, hours=0, prior=0, age=24):
@@ -52,7 +52,7 @@ class BurnCalculatorSafety(unittest.TestCase):
             burn_plan(10, 20, 4)
 
     def test_maintenance_ceiling(self):
-        self.assertEqual([maintenance_ml_day(w) for w in (10, 20, 25, 65, 70, 100)], [1000, 1500, 1600, 2400, 2400, 2400])
+        self.assertEqual([_maintenance_ml_day(w) for w in (10, 20, 25, 65, 70, 100)], [1000, 1500, 1600, 2400, 2400, 2400])
         self.assertEqual(plan(weight=70, age=180)['maintenance_ml_h'], 100)
 
     def test_maintenance_is_not_calculated_under_one_month(self):
@@ -62,6 +62,27 @@ class BurnCalculatorSafety(unittest.TestCase):
             self.assertIsNone(result['maintenance_ml_h'])
             self.assertAlmostEqual(result['first_phase_rate_ml_h'], 15)
         self.assertEqual(plan(weight=4, age=1)['maintenance_ml_day'], 400)
+
+    def test_block_at_first_half_survives_decimal_rounding(self):
+        for weight, tbsa, prior in ((2.7, 20, 81.0), (2.1, 10, 31.5), (9.9, 30, 445.5)):
+            with self.subTest(weight=weight), self.assertRaisesRegex(ValueError, 'not an instruction to stop'):
+                plan(weight=weight, tbsa=tbsa, hours=2, prior=prior)
+
+    def test_warnings_say_what_the_rate_does_not(self):
+        self.assertEqual(plan(hours=2)['warnings'], [])
+        self.assertIn('30.0 mL/kg/h', plan(hours=7)['warnings'][0])
+        late = ' '.join(plan(hours=20, prior=290)['warnings'])
+        self.assertIn('not adjusted to the time left until 24 h', late)
+        self.assertIn('below the second-phase rate', late)
+        self.assertIn('still needed', plan(age=0.5)['warnings'][0])
+
+    def test_reported_inputs_match_what_was_used(self):
+        result = plan(hours=12, prior=120)
+        self.assertEqual((result['prior_iv_fluid_ml'], result['hours_since_burn_used'], result['first_phase_hours_used']), (120, 7, 1))
+
+    def test_tbsa_over_100_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, '<=100'):
+            plan(tbsa=101)
 
 
 if __name__ == '__main__':

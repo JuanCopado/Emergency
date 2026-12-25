@@ -142,6 +142,8 @@ class TbiPediatricReferenceSafetyTests(unittest.TestCase):
         self.assertEqual(plan['first_phase_rate_ml_h'], 150)
         self.assertEqual(plan['second_phase_rate_ml_h'], 37.5)
         self.assertEqual(plan['maintenance_ml_h'], 62.5)
+        discounted = burn_plan(20, 20, hours_since_burn=4, prior_iv_fluid_ml=200, age_months=72)
+        self.assertEqual(discounted['first_phase_rate_ml_h'], 100)
         text = module('pediatric-burns')
         self.assertNotIn('no prior-fluid input', text)
         self.assertIn('It requires the hours since the burn, the IV fluid already given and the age', text)
