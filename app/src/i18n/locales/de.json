@@ -161,5 +161,9 @@
   "bolus": {
     "check": "Aufsättigungsdosis prüfen ({{unit}})",
     "checkHint": "Optional: eine Aufsättigungsdosis eingeben, um sie nur mit dem dokumentierten Aufsättigungsbereich dieses Arzneimittels zu vergleichen."
+  },
+  "drug": {
+    "cautions": "Vorsichtsmaßnahmen und Sicherheit",
+    "contraindications": "Gegenanzeigen"
   }
 }

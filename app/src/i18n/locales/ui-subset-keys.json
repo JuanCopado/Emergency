@@ -114,5 +114,7 @@
   "calc.errors.concentration",
   "calc.warn.aboveMax",
   "calc.warn.aboveRange",
-  "calc.warn.belowRange"
+  "calc.warn.belowRange",
+  "drug.cautions",
+  "drug.contraindications"
 ]

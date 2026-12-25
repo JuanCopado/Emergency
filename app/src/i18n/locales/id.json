@@ -156,5 +156,9 @@
   "bolus": {
     "check": "Periksa dosis muat ({{unit}})",
     "checkHint": "Opsional: ketik dosis muat untuk membandingkannya hanya dengan rentang dosis muat terdokumentasi obat ini."
+  },
+  "drug": {
+    "cautions": "Kewaspadaan dan keamanan",
+    "contraindications": "Kontraindikasi"
   }
 }
