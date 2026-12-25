@@ -25,7 +25,7 @@ Módulo: `pediatric-electrolyte-emergencies`. Decisiones del propietario 3L-D2 (
 
 1. **Ritmo máximo de hameln (0,22 mmol de calcio por minuto):** visto solo en extracción automática. No se escribe hasta leer el original; la línea 3L-EL01 queda reservada. Hasta entonces, «5–10 min» no muestra ese límite.
 2. Hipocalcemia de RCH, julio de 2026 (3L-D3): falta la página original.
-3. Reauditoría del texto corregido tras la auditoría (ver abajo).
+3. Reauditoría de la frase de extravasación de 3L-EL04 (F-01, ver abajo).
 4. Las 13 traducciones son borradores automáticos sin revisión médica.
 5. El registro de evidencia no se toca: `last_checked` sigue en 15/12/2026. No es una renovación del módulo.
 6. Las fichas españolas no se aplican a otros países. No verificado si ambos productos se comercializan hoy.
@@ -44,3 +44,7 @@ Correcciones aprobadas por el propietario (24/12/2026, 19:02), sin cambiar ningu
 - 3L-EL02: la tabla tampoco cubre por debajo de 3 meses o 5,5 kg; la equivalencia sin diluir es solo de cantidad por minuto y no autoriza a administrar sin diluir.
 - 3L-EL04: aviso de extravasación y remisión a 2Q-CM45 por la vía intracardiaca, no ejecutable.
 - Fechas de revisión vistas en imagen por Claude: 69465, página 10, enero de 2019; 49072, página 7, junio de 2015.
+
+`fdb580e3`, solo lo corregido, 24/12/2026, 19:10–19:20 (Bogotá): OpenCode con DeepSeek V4.1 Flash, en solo lectura. Control: 14 de 14. **Canon, FAVORABLE CON SALVEDADES; 13 traducciones, FAVORABLE. Sin bloqueantes.** Una salvedad mayor, F-01: 3L-EL04 no decía que la suspensión por extravasación es inmediata ni recogía el tratamiento local que imprime la ficha 49072, página 3.
+
+Texto de F-01 aprobado por el propietario (24/12/2026, 22:44), sin cambiar ninguna dosis: suspensión inmediata de la administración IV en ese punto; procaína al 1 %, a la que se puede añadir hialuronidasa, y calor local, como cita de la ficha, sin dosis impresa y no ejecutable. Aplicado también a las 13 traducciones.
