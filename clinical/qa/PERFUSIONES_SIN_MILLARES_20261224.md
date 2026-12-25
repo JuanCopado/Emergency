@@ -13,7 +13,7 @@ Continúa OP-06 (decisión del propietario del 23/12/2026; #209, comentario 8018
 | `app/src/i18n/infusionReferences.json` | Español y portugués: `21 000 µg/h` → `21000 µg/h` | 16 valores, 30 cifras |
 | `app/src/i18n/infusionTexts/*.json` (11 idiomas) | Solo la clave inglesa. Sus valores ya estaban sin separador | 14 claves por archivo |
 
-Cifras afectadas: 1000, 1200, 1250, 1600, 2500, 4200, 5000, 10000, 10500, 21000 y 84000. Son concentraciones y pasos de los ejemplos de cálculo de dobutamina, dopamina, isoprenalina, nitroglicerina, propofol, fentanilo y midazolam, entre otros.
+Cifras afectadas: 1000, 1200, 1250, 1600, 2500, 4200, 5000, 10000, 10500, 21000 y 84000. Son concentraciones y pasos de los ejemplos de cálculo de siete fármacos: dopamina (2 cadenas), dobutamina (4), fenilefrina (1), angiotensina II (3), fentanilo (1), propofol (2) y ketamina (1). La lista sale de comparar `drugs.json` con su versión anterior; la primera versión de esta acta citaba fármacos que no cambian, y lo señaló la auditoría independiente.
 
 ## Por qué también el español y el portugués
 
