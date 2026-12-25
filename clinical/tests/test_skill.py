@@ -626,7 +626,11 @@ class ModularCoreTests(unittest.TestCase):
         # Conflicting guidelines stay labelled side by side, without choosing one.
         ilcor = line('pediatric-cardiac-arrest', other + '**3G-CA36 |')
         for invariant in ('at least 24 h of temperature control and at least 72 h avoiding fever (3G-CA25, 3G-CA34)', 'do not combine them',
-                          'The adrenaline dose and interval above are unchanged.'):
+                          'The adrenaline dose and interval above are unchanged.',
+                          # PCR-PED-02: provenance, reason for the two protocols, and ventilation.
+                          'May 2026 pre-publication manuscript with line numbers; final published text not compared',
+                          'does not show superiority of either temperature target and is insufficient to recommend alternative durations',
+                          'to avoid hypoventilation (good practice statement)', 'no evidence to make a recommendation on the upper limit for ventilation rate'):
             self.assertIn(invariant, ilcor)
         trauma = line('pediatric-major-trauma', other + '**3I-MT17 |')
         for invariant in ('Empirical bilateral decompression is not recommended without suspected thoracic trauma.', 'ERC 2025 differs on decompression (3I-MT04, 3I-MT12)',

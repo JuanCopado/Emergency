@@ -305,3 +305,24 @@ La publicó otra sesión de Claude en el PR 387. Halló dos omisiones importante
 Pregunta literal: «¿Aceptas estas cinco correcciones (parada traumática, amiodarona, procainamida, neutropenia febril e infección urinaria) para que las aplique en el PR 387 y, cuando haya entrado el PR 386 y la CI esté en verde, le quite el borrador y lo fusione en el tronco `work/c49-ev01-evidencia-0c66629b`? (SÍ/NO)». Respuesta literal: «Si». Ninguna corrección cambia una dosis de los módulos.
 
 **Pendiente:** cotejar 3G-CA36 con la versión final de ILCOR, Circulation 2026;154(23):e801–e883, [10.1161/CIR.0000000000001473](https://doi.org/10.1161/CIR.0000000000001473). El texto actual cita páginas del manuscrito.
+
+## Cotejo de ILCOR 2026, `PCR-PED-02`, 25/12/2026
+
+**La versión final no se pudo abrir.** La página de la revista muestra una comprobación antirrobots y PubMed (43147917) no ofrece el texto completo. El cotejo sigue pendiente. Se comparó el manuscrito de mayo de 2026 (`ilcor.org/uploads/MERGED-2026_ILCOR-CoSTR_May-2026-for-Preprint.pdf`), que es la base de 3G-CA36, con los borradores para comentarios de `costr.ilcor.org`:
+
+| Tema | Borrador de diciembre de 2025 | Manuscrito de mayo de 2026 |
+|---|---|---|
+| Temperatura, PLS 4210.03 (30/12/2025) | Dos protocolos THAPCA, 120 h en total | Igual |
+| Adrenalina, PLS 4080.21 (06/12/2025) | Sugerida dentro y fuera del hospital | Igual |
+| Adrenalina intramuscular, PLS 4090.05 (06/12/2025) | Sin evidencia pediátrica para añadirla | Evidencia insuficiente para añadirla |
+| Ventilación con vía aérea avanzada, PLS 4080.28 (21/12/2025) | Más de 25/min a partir de 1 año (el borrador imprime «1 year of age») y más de 30/min en menores de 1 año | Sin cifras: valores fisiológicos normales para la edad |
+
+La ventilación cambió entre borradores, así que la versión final también podría diferir. Las cifras retiradas no se incorporan. El manuscrito llama fuerte a la recomendación de controlar la temperatura, y su justificación habla de recomendación condicional para cualquiera de los dos protocolos y para controlarla frente a no hacerlo: es lo primero que hay que mirar en el texto final.
+
+| Cambio en 3G-CA36 | Texto |
+|---|---|
+| Procedencia | Manuscrito de mayo de 2026, anterior a la publicación; texto final sin cotejar |
+| Temperatura | Ninguno de los dos objetivos ha demostrado ser superior y falta evidencia para recomendar otras duraciones |
+| Ventilación | Medir la frecuencia y el volumen corriente y evitar la hipoventilación; sin evidencia para recomendar un límite superior |
+
+Pregunta literal: «¿Aplico estas tres mejoras a la línea 3G-CA36 de parada pediátrica en un PR nuevo en borrador, sin fusionar? (SÍ/NO)». Respuesta literal: «Si». No cambian dosis, ni las frecuencias de ERC y RCUK (3G-CA15 y 3G-CA16), ni la fecha de revisión.

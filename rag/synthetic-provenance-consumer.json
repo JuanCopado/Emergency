@@ -18,7 +18,7 @@
   "release": "NO_GO_CLINICAL_RELEASE",
   "snapshot_sha256": {
     "catalog": "3b0b1d3170bdd4e8d6392cf49745dc14121c04152c7e21f51aa41c31d277b89e",
-    "registry": "3b62882836ee6d84a2083e340ae9a8c2211d8a8e0b3c7aa398b74d711246d46d",
+    "registry": "ae0d39763b84740441c8f588eb30ed22a3ee9868a7582c35635f58de6179fc64",
     "graph": "3f974e8e550f756b6d388707124d03f5109246a39e08e555cb10ff7e850f058b"
   }
 }

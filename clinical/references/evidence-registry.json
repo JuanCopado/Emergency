@@ -4214,7 +4214,7 @@
       "owner_reference_decision": {
         "date": "2026-12-25",
         "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
-        "question": "N8-REF-20261225 and PCR-PED-01",
+        "question": "N8-REF-20261225, PCR-PED-01 and PCR-PED-02",
         "answer": "yes",
         "response_literal": "Si",
         "scope": "The ILCOR 2026 annual summary added with the approved wording. It was read in its pre-publication manuscript. The ERC and RCUK lines are unchanged and none is selected. No dose, status or review-window change."
