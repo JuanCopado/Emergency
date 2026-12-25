@@ -17,9 +17,7 @@
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
   "self_review_disclosure": "Revisión v2 de Claude Code sobre el perfil v1 de Gemini (P1 Lote 3). La parte de HIC se contrasta con AHA/ASA 2026 y ESO/EANS 2025; la de HSA y los datos de producto son los de v1, sin releer. NO constituye validación clínica independiente humana.",
-  "pending_owner_medical_decisions": [
-    "Aceptar o rechazar esta v2 (HIC-10 autorizó prepararla, no la aprueba)."
-  ],
+  "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
     {
@@ -344,7 +342,8 @@
     "base_file": "profile_admission_ready_tx_ich_and_sah_adult_v1.json",
     "base_sha256": "9ce967e7e957a34e8bfb55dbcb212e3642d53431428e026a8f27edfac8a4103f",
     "decisions_applied": [
-      "HIC-10: preparar una v2 sin activar del perfil, conservando la v1 («Si a todo», 25/12/2026)"
+      "HIC-10: preparar una v2 sin activar del perfil, conservando la v1 («Si a todo», 25/12/2026)",
+      "HIC-10: v2 aceptada como referencia, sin activarla («Si», 25/12/2026)"
     ],
     "evidence": [
       "AHA/ASA 2026, doi:10.1161/STR.0000000000000541, §3.1.2, 3.1.3, 4.1, 4.2.1-4.2.3, 4.3.1, 4.4 y 5.1.4; clinical/qa/HIC_AHA_2026_SEGUNDA_LECTURA_20261225.md",
@@ -368,9 +367,10 @@
       "No se han releído las fichas técnicas, los productos ni la línea de NICE."
     ],
     "unchanged": "Dosis, preparaciones, velocidades, máximos, productos y contraindicaciones de v1; todo el estrato de HSA; adaptadores ES, PT y UK.",
-    "owner_clinical_acceptance": "PENDING",
-    "owner_question_literal": "¿Aceptas HIC-03 a HIC-11 y las preparo en una PR en borrador?",
-    "owner_response_literal": "Si a todo",
+    "owner_clinical_acceptance": "HIC-10_V2_ACCEPTED_AS_REFERENCE_2026-12-25",
+    "owner_question_literal": "¿Aceptas la v2 del perfil de HIC y HSA como referencia, sin activarla?",
+    "owner_request_literal": "Si a todo",
+    "owner_response_literal": "Si",
     "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
     "runtime_allowed": false
   }

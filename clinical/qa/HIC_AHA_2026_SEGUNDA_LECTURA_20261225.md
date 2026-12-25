@@ -1,6 +1,6 @@
 # Hemorragia intracerebral (HIC): segunda lectura de la guía AHA/ASA 2026
 
-**CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** 25/12/2026. HIC-03 a HIC-11 aceptadas por el propietario y aplicadas; la v2 del perfil (HIC-10) está preparada y espera su aceptación.
+**CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** 25/12/2026. HIC-03 a HIC-11 aceptadas por el propietario y aplicadas; la v2 del perfil (HIC-10), aceptada después como referencia, sin activar.
 
 ## Fuente
 
@@ -90,7 +90,7 @@ Preparar una v2 **sin activar**, conservando la v1. La v1:
 - resume toda la reversión como «Clase I», cuando en 2026 idarucizumab es 2a, CCP para anti-Xa 2b y protamina 2a/2b;
 - ofrece andexanet sin aclarar que la guía de 2026 lo excluye de sus recomendaciones (retirado del mercado de EE. UU.).
 
-La v2 vuelve al propietario para aprobarla. **Recomendación: SÍ.**
+La v2 volvería al propietario para aprobarla. **Recomendación: SÍ.**
 
 ### HIC-11 · Registro de esta lectura
 Registrar la segunda lectura con estos límites y **mantener abiertos** dos pendientes: un lector realmente independiente y la comprobación del número definitivo. **Recomendación: SÍ.**
@@ -103,13 +103,15 @@ Registrar la segunda lectura con estos límites y **mantener abiertos** dos pend
 
 ## Decisión del propietario
 
-Pregunta literal: «¿Aceptas HIC-03 a HIC-11 y las preparo en una PR en borrador?». Respuesta literal del Dr. Juan Copado Ceballos, 25/12/2026: «Si a todo». No autoriza la fusión, el uso asistencial ni la aceptación de la v2 del perfil.
+Pregunta literal: «¿Aceptas HIC-03 a HIC-11 y las preparo en una PR en borrador?». Respuesta literal del Dr. Juan Copado Ceballos, 25/12/2026: «Si a todo». No autoriza la fusión ni el uso asistencial.
+
+Después se le presentó la v2 del perfil con la pregunta literal: «¿Aceptas la v2 del perfil de HIC y HSA como referencia, sin activarla?». Respuesta literal, 25/12/2026: «Si». Conocía los dos hallazgos en HSA, que siguen sin corregir.
 
 | ID | Aplicado en |
 |---|---|
 | HIC-03 | `evidence-source-overrides.json` y `evidence-sources.json`: `src-aha-ich-2026` sustituye a `src-aha-ich-2022` en `hypertensive-emergencies` e `iv-antihypertensive-selection`. Sin cambio de texto |
 | HIC-04 a HIC-09 | Seis líneas nuevas en `spontaneous-intracerebral-hemorrhage`, con el texto literal presentado |
-| HIC-10 | `profile_admission_ready_tx_ich_and_sah_adult_v2_claude.json` y `claude-profile-revisions-20261225-hic.json`. La v1 no cambia y sigue siendo el candidato vigente |
+| HIC-10 | `profile_admission_ready_tx_ich_and_sah_adult_v2_claude.json` y `claude-profile-revisions-20261225-hic.json`. La v2 pasa a candidato vigente, sin activar; la v1 se conserva sin cambios |
 | HIC-11 | Nota del registro de evidencia y `pending-updates.json` |
 
 ## Qué cambia la v2 del perfil
@@ -122,5 +124,4 @@ Corrige los cinco puntos de HIC-10 y, por coherencia con lo aceptado: hematoma c
 
 - Un segundo lector que no sea Claude Code.
 - Comprobar el texto y las páginas en el número definitivo de *Stroke*.
-- La aceptación o el rechazo de la v2 del perfil.
-- Los dos hallazgos en HSA.
+- Los dos hallazgos en HSA, para una v3.
