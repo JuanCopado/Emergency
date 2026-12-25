@@ -344,6 +344,7 @@ class Handler(DeadlineRequestHandler):
                     fields=[dict(name=original['name'], raw=original['raw'], origin=original['origin'],
                                  original_number=original['number'], original_unit=original['unit'],
                                  number=row['number'], unit=row['unit'], review=row['review'],
+                                 numeric_entry=row.get('numeric_entry'),
                                  bbox=original.get('bbox'),
                                  corrected=(row['number'], row['unit']) != (original['number'], original['unit']))
                             for row, original in zip(rows, page['fields'])])

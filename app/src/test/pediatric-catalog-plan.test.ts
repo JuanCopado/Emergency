@@ -1,3 +1,4 @@
+import {wireValues} from './numeric-transport-oracle';
 import { describe, expect, it } from 'vitest';
 import { currentPediatricResponses } from '../../scripts/pediatric-nominal.mjs';
 import { completeResult, curatedPlanGroups, planGroups, planLines, confirmedBatch, planReviewable, type Answers, type PlanResult } from '../pediatrics/batchPlan';
@@ -37,7 +38,7 @@ describe('shared review coverage for the existing catalogue', () => {
       expect(patient.age_months).toBe(13);
       expect(() => confirmedBatch(lines, { ...values, age_months: '12' }, true, value => value)).toThrow(/>1 año/);
     }
-    const request = confirmedBatch(lines, values, true, value => value)[0]!;
+    const request = wireValues(confirmedBatch(lines, values, true, value => value)[0]!);
     expect(request.body.regimen_id).toBe(regimen.id);
     expect((request.body.patient as Fields).age_months).toBe(patient.age_months);
     expect((request.body.patient as Fields).actual_weight_kg).toBe(patient.actual_weight_kg);

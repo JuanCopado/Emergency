@@ -1,3 +1,5 @@
+import {parseDecimal,NUMERIC_TOKEN_PATTERN} from '../../lib/format';
+import { weightChange } from '../../lib/weightChange';
 /**
  * Local, deterministic, EXTRACTIVE integration of clinical documents into one traceable note.
  *
@@ -342,10 +344,10 @@ const VITAL_PATTERNS: { key: string; name: string; re: RegExp; unit: string | nu
   { key: 'qtc', name: 'QTc', re: /(?<![\p{L}\p{N}])qtc(?:\s*\(\s*[\p{L}]+\s*\))?\s*[:=]?\s*(\d{3})\s*(ms)\b/giu, unit: 'ms' },
   { key: 'st', name: 'ST', re: /(?<![\p{L}\p{N}])(descenso|infradesnivel\p{L}*|supradesnivel\p{L}*|elevacion|depresion)\s+(?:del\s+)?st\b[^.]{0,40}?(\d+(?:[.,]\d+)?)\s*(mm)/giu, unit: 'mm' },
   { key: 'gcs', name: 'GCS', re: /(?<![\p{L}\p{N}])(?:glasgow|gcs)\s*[:=]?\s*(\d{1,2})(?:\s*\/\s*15)?/giu, unit: null },
-  { key: 'weight', name: 'Peso', re: new RegExp(`(?<![\\p{L}\\p{N}])(?:peso|weight)(?:\\s+(?:na|en la|en|no|in)\\s+(?:consulta|visita|ingreso)\\s+(?:de|del|of)\\s+${DATE_TOKEN})?\\s*(?:hoy|hoje|actual|today)?\\s*[:=]?\\s*(\\d{1,3}(?:[.,]\\d{1,2})?)\\s*(kg)\\b`, 'giu'), unit: 'kg' },
+  { key: 'weight', name: 'Peso', re: new RegExp(`(?<![\\p{L}\\p{N}])(?:peso|weight)(?:\\s+(?:na|en la|en|no|in)\\s+(?:consulta|visita|ingreso)\\s+(?:de|del|of)\\s+${DATE_TOKEN})?\\s*(?:hoy|hoje|actual|today)?\\s*[:=]?\\s*(${NUMERIC_TOKEN_PATTERN})\\s*(kg)\\b`, 'giu'), unit: 'kg' },
 ];
 const WEIGHT_NOT_MEASURED = /(?<![\p{L}\p{N}])(?:peso|weight)\s*(?:hoy|hoje|actual|today)?\s*[:=]?\s*(nao medido|no medido|no disponible|nao disponivel|not measured)/giu;
-const toNumber = (value: string) => Number(value.replace(',', '.'));
+const toNumber = (value: string) => parseDecimal(value);
 const ambiguousNumber = (value: string) => /^[1-9]\d*[.,]\d{3}$/.test(value);
 const toIso = (raw: string): string | null => findDate(raw);
 
@@ -362,6 +364,9 @@ function parseVitals(folded: string, ctx: Ctx): Fact[] {
   for (const pattern of VITAL_PATTERNS) {
     for (const match of folded.matchAll(pattern.re)) {
       if (pattern.key === 'weight') {
+        // «Pérdida de peso: 5 kg» is a change of weight, not a weight.
+        const end = match.index! + match[0].length;
+        if (weightChange(folded, folded.lastIndexOf(match[2] ?? '', end), end)) continue;
         facts.push({ kind: 'vital', key: 'weight', name: pattern.name, value: match[2] ?? '', unit: 'kg', numeric: toNumber(match[2] ?? ''),
           date: match[1] ? toIso(match[1]) : ctx.date, time: match[1] ? null : ctx.time, unitImplied: null, ...base });
         continue;
@@ -416,10 +421,9 @@ function parseLabs(folded: string, ctx: Ctx, gasOnly?: boolean): Fact[] {
       if (analyte.key === 'creat' && /(?:aclaramiento|depuracion|depuracao|clearance)\s+(?:de\s+)?$/.test(folded.slice(0, match.index ?? 0))) continue;
       const tail = COLLECTION_AFTER.exec(unitMatch ? after.slice(unitMatch[0].length) : after);
       const own = match[1] ? toIso(match[1]) : null;
-      const thousands = known !== null && /^\/µl$/.test(known) && /^\d{1,3}(?:\.\d{3})+$/.test(value);
       facts.push({
         kind: analyte.gas ? 'gas' : 'lab', key: analyte.key, name: analyte.label, value: `${match[4] ?? ''}${value}`, unit: known,
-        numeric: thousands ? Number(value.replace(/\./g, '')) : ambiguousNumber(value) ? null : toNumber(value),
+        numeric: ambiguousNumber(value) ? null : toNumber(value),
         date: own ?? (tail?.[1] ? toIso(tail[1]) : null) ?? ctx.date, time: match[2] ? match[2].padStart(5, '0') : tail?.[2] ?? (own ? null : ctx.time),
         sample: analyte.gas ? sample : null, relative: match[3] ? match[3].replace(/\s+/g, ' ') : null, unitImplied: null,
       });
@@ -1738,7 +1742,7 @@ export function integrate(state: IntegrationState, options: IntegrationOptions =
     for (const fact of item.facts) {
       if (fact.kind === 'vital') {
         if (fact.key === 'weight') continue;
-        const checks: [string, number | null][] = fact.key === 'bp' ? [['sbp', Number(fact.value.split('/')[0])], ['dbp', Number(fact.value.split('/')[1])]] : [[fact.key, fact.numeric]];
+        const checks: [string, number | null][] = fact.key === 'bp' ? [['sbp', parseDecimal(fact.value.split('/')[0]??'')], ['dbp', parseDecimal(fact.value.split('/')[1]??'')]] : [[fact.key, fact.numeric]];
         for (const [name, value] of checks) {
           const range = VITAL_RANGES[name];
           if (range && value !== null && (value < range[0] || value > range[1])) addFlag('value_implausible', 'warn', [item.key], [item.docId], { name: fact.name, value: fact.value });

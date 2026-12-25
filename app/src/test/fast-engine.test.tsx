@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { rememberFastText } from '../lib/caseMemory';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -43,7 +43,8 @@ describe('FAST direct engine response', () => {
     await waitFor(() => expect(screen.getByTestId('fast-engine-result')).toBeTruthy());
     const request = calls[0]!;
     expect(request.intent).toEqual({ query: 'perfusión de isoprenalina, BAV completo, 80 años' });
-    expect(request.note.encounter.age.years).toBe(80);
+    // Neither the age: it is offered and waits for its own confirmation.
+    expect(request.note.encounter.age.years).toBeNull();
     expect(request.context).toEqual({ weight_kg: null, allergies_reviewed: false });
     expect(request.facts).toEqual({ allergy_status: 'unknown', medication_status: 'unknown' });
     const proposalView = screen.getByTestId('fast-engine-proposal');
@@ -66,6 +67,127 @@ describe('FAST direct engine response', () => {
     expect(screen.queryByTestId('fast-engine-continue')).toBeNull();
     // The age, weight and allergies read from the text are not lost when the engine refuses: the note opens with them, without a proposal.
     expect((screen.getByTestId('fast-engine-open-note') as HTMLAnchorElement).getAttribute('href')).toBe('/clinical-note?tab=plan');
+  });
+
+  const WITH_WEIGHT = 'perfusión de isoprenalina, BAV completo, 80 años, 72 kg';
+  it('withdraws the answer requested with a weight as soon as that weight is withdrawn', async () => {
+    generate.resolves(ok);
+    const user = userEvent.setup();
+    await open(WITH_WEIGHT);
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    await waitFor(() => expect(screen.getByTestId('fast-engine-result')).toBeTruthy());
+    expect(calls[0]!.context.weight_kg).toBe(72);
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
+    await user.click(screen.getByTestId('fast-engine-run'));
+    await waitFor(() => expect(screen.getByTestId('fast-engine-result')).toBeTruthy());
+    expect(calls[1]!.context.weight_kg).toBeNull();
+    // Confirming one afterwards does not present the answer obtained without it as its own.
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
+  });
+
+  it('discards an answer that arrives after its weight was withdrawn, or after a change of language', async () => {
+    let deliver: (value: TherapeuticFlowResponse) => void = () => undefined;
+    behaviour = () => new Promise(resolve => { deliver = resolve; });
+    const user = userEvent.setup();
+    await open(WITH_WEIGHT);
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    await act(async () => { deliver(ok); });
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    await act(async () => { deliver(ok); });
+    expect(screen.getByTestId('fast-engine-result')).toBeTruthy();
+    await act(async () => { await i18n.changeLanguage('pt'); });
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
+    await user.click(screen.getByTestId('fast-weight-confirm-72'));
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
+  });
+
+  it('sends the age only while it is confirmed and withdraws the answer when that changes', async () => {
+    generate.resolves(ok);
+    const user = userEvent.setup();
+    await open('perfusión de isoprenalina, BAV completo, 80 años');
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-age-confirm'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    await waitFor(() => expect(screen.getByTestId('fast-engine-result')).toBeTruthy());
+    expect(calls[0]!.note.encounter.age.years).toBe(80);
+    await user.click(screen.getByTestId('fast-age-confirm'));
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
+    await user.click(screen.getByTestId('fast-age-confirm'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    await waitFor(() => expect(screen.getByTestId('fast-engine-result')).toBeTruthy());
+    await act(async () => { await i18n.changeLanguage('pt'); });
+    expect((screen.getByTestId('fast-age-confirm') as HTMLInputElement).checked).toBe(false);
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
+  });
+
+  it('a dose read by the engine is sent only after its button, and is dropped by an edit or a change of language', async () => {
+    const asks = { blocked: true, issues: [{ severity: 'REVIEW', code: 'FLOW_DOSE_CONFIRMATION_REQUIRED', message: 'SYNTHETIC_DOSE' }], plan: null, flow: { completeness: 'missing_data', recognized: { requested_dose_mcg_min: 10 }, dose_to_confirm: { value: 10, unit: 'microgram/min', origin: 'request_text' } } } as unknown as TherapeuticFlowResponse;
+    generate.resolves(asks);
+    const user = userEvent.setup();
+    await open('isoprenalina 10 mcg/min, BAV completo');
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    const confirm = await screen.findByRole('button', { name: 'Confirmo isoprenalina 10 mcg/min' });
+    expect(calls[0]!.facts).not.toHaveProperty('infusion_proposal');
+    expect(screen.getByTestId('flow-dose-quote').textContent).toBe('«isoprenalina 10 mcg/min, BAV completo»');
+    expect(screen.queryByTestId('fast-engine-proposal')).toBeNull();
+    generate.resolves(ok);
+    await user.click(confirm);
+    await waitFor(() => expect(screen.getByTestId('fast-engine-proposal')).toBeTruthy());
+    expect(calls[1]!.facts).toMatchObject({ infusion_proposal: { dose_mcg_min: 10 } });
+    await act(async () => { await i18n.changeLanguage('en'); });
+    expect(screen.queryByTestId('fast-engine-result')).toBeNull();
+    await user.click(screen.getByTestId('fast-engine-run'));
+    await waitFor(() => expect(calls).toHaveLength(3));
+    expect(calls[2]!.facts).not.toHaveProperty('infusion_proposal');
+  });
+
+  it.each(['isoprenalina por kg, BAV completo', 'isoprenalina según peso, BAV completo', 'isoprenalina una ampolla, BAV completo'])('the initial dose is offered for «%s» and sent only after its button', async text => {
+    generate.resolves({ blocked: true, issues: [{ severity: 'REVIEW', code: 'FLOW_DOSE_CONFIRMATION_REQUIRED', message: 'SYNTHETIC_DOSE' }], plan: null, flow: { completeness: 'missing_data', recognized: { requested_dose_mcg_min: null }, dose_to_confirm: { value: 5, unit: 'microgram/min', origin: 'emergency_initial' } } } as unknown as TherapeuticFlowResponse);
+    const user = userEvent.setup();
+    await open(text);
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    const confirm = await screen.findByRole('button', { name: 'Confirmo isoprenalina 5 mcg/min' });
+    expect(screen.getByTestId('flow-dose-quote').textContent).toBe(`«${text}»`);
+    expect(screen.getByTestId('flow-dose-confirm').textContent).toMatch(/5 mcg\/min es la dosis inicial fija de Emergency, no leída del texto/);
+    expect(screen.queryByTestId('fast-engine-proposal')).toBeNull();
+    expect(calls[0]!.facts).not.toHaveProperty('infusion_proposal');
+    generate.resolves(ok);
+    await user.click(confirm);
+    await waitFor(() => expect(screen.getByTestId('fast-engine-proposal')).toBeTruthy());
+    expect(calls[1]!.facts).toMatchObject({ infusion_proposal: { dose_mcg_min: 5 } });
+  });
+
+  it('asks in the language of the screen for a dose that the engine does not understand', async () => {
+    generate.resolves({ blocked: true, issues: [{ severity: 'REVIEW', code: 'FLOW_DOSE_REWRITE_REQUIRED', message: 'SYNTHETIC_REWRITE' }], plan: null, flow: { completeness: 'missing_data' } } as unknown as TherapeuticFlowResponse);
+    const user = userEvent.setup();
+    await open('isoprenalina diez mcg/min, BAV completo');
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    expect((await screen.findByTestId('fast-engine-blocked')).textContent).toMatch(/Escribe la dosis/);
+    expect(screen.queryByTestId('flow-dose-confirm')).toBeNull();
+    expect(screen.queryByTestId('fast-engine-proposal')).toBeNull();
+  });
+
+  it('asks to write a weight that is not read, offers none, and says it in the language of the screen', async () => {
+    generate.resolves({ blocked: true, issues: [{ severity: 'REVIEW', code: 'FLOW_WEIGHT_REWRITE_REQUIRED', message: 'SYNTHETIC_REWRITE' }], plan: null, flow: { completeness: 'missing_data' } } as unknown as TherapeuticFlowResponse);
+    const user = userEvent.setup();
+    await open('EAP. Peso 72; 5 kg');
+    expect(screen.getByTestId('fast-weight-rewrite').textContent).toMatch(/Escríbelo completo/);
+    expect(screen.queryByTestId('fast-weight')).toBeNull();
+    await user.click(screen.getByTestId('fast-privacy'));
+    await user.click(screen.getByTestId('fast-engine-run'));
+    expect((await screen.findByTestId('fast-engine-blocked')).textContent).toMatch(/Escríbelo completo/);
   });
 
   it('shows no proposal when the service cannot be reached', async () => {

@@ -1,13 +1,16 @@
+import {ClinicalNumericInput} from '../components/ClinicalNumericInput';
+import type {NumericEntry} from '../lib/clinicalNumber';
 import {sncBAllergyNote,sncBOffLabel,sncBProducts,sncBInteractionNote,type SncBSelection} from './sncB';
 
 type Props = {
   selection:SncBSelection;
   baseReviewed:boolean;
   allergyHistoryKey:string;
+  editNumber:(value:NumericEntry)=>void;
   edit:(field:keyof SncBSelection,value:string|boolean)=>void;
 };
 
-export function SncBControls({selection:s,baseReviewed,allergyHistoryKey,edit}:Props){
+export function SncBControls({selection:s,baseReviewed,allergyHistoryKey,edit,editNumber}:Props){
   return <fieldset className="mt-3 space-y-3 rounded-xl border p-3" data-testid="snc-b">
     <legend>Vancomicina · primera dosis manual · España · simulación</legend>
     <p>{sncBOffLabel}</p>
@@ -45,7 +48,7 @@ export function SncBControls({selection:s,baseReviewed,allergyHistoryKey,edit}:P
         </select>
       </label>
       <label className="block">Dosis elegida de vancomicina (mg/kg)
-        <input className="input" inputMode="decimal" value={s.vanMgKg??''} onChange={e=>edit('vanMgKg',e.target.value)}/>
+        <ClinicalNumericInput className="input" aria-label="Dosis elegida de vancomicina (mg/kg)" scope="snc:vancomycin:mgkg" contract={{unit:'mg/kg',minimum:'0',exclusiveMinimum:true}} value={s.numericEntries?.vanMgKg??s.vanMgKg??''} onChange={editNumber}/>
       </label>
       <label className="block">Diluyente de vancomicina
         <select className="input" value={s.vanDiluent??''} onChange={e=>edit('vanDiluent',e.target.value)}>

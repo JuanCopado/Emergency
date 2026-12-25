@@ -1,3 +1,6 @@
+import {parseDecimal,parseMatchedDecimal,NUMERIC_TOKEN_PATTERN} from '../../lib/format';
+import {isSplitAge} from '../integration/identity';
+import {numericText,type ClinicalDecimal} from '../../lib/clinicalNumber';
 /**
  * HC-LIBRE-CENTRAL-P1-20261205 (issue #208): free clinical text -> structured clinical history.
  *
@@ -19,7 +22,7 @@
 import { ALLERGY_UNKNOWN, LAB_CORRECTION, NOT_EXCLUDED, hashText, integrate, type Flag, type IntegratedNote, type IntegrationState, type Item } from '../integration/engine';
 import { fold } from '../textStructuring';
 import { ANALYTES, type Section } from '../integration/terms';
-import { reconcile, type ReconField, type ReconObservation, type ReconReceipt, type Reconciliation } from '../factReconciliation';
+import { phraseOf, reconcile, textAfter, textBefore, type ReconField, type ReconObservation, type ReconReceipt, type Reconciliation } from '../factReconciliation';
 import { NOT_DONE, studyStatus, type StudyStatus } from './studyStatus';
 const PENDING_STATUSES: ReadonlySet<StudyStatus> = new Set<StudyStatus>(['pending', 'not_performed_pending']);
 
@@ -50,7 +53,7 @@ export type HcReconRole = 'superseded' | 'correction_pending' | 'correction_conf
 /** Work 08/12: the role of one field inside the entry. A fragment that states several values («Peso 80 kg. ClCr vigente: 45 mL/min.») is marked
  * per field, so the weight mark never reads as applying to the creatinine clearance. `written` is the value as written when the fragment states
  * a single value for the field. */
-export type ReconMark = { field: ReconField; role: HcReconRole; written: string | null };
+export type ReconMark = { field: ReconField; role: HcReconRole; written: string | null; interpreted?:string };
 /** Current medication written inside another sentence («HTA, DM2 en tratamiento con metformina 850 mg/12h»): exact fragment. */
 export type MedMention = { text: string; provenance: Provenance; itemKey: string };
 /** HC-CLS-04: wording that states the course of the illness (duration, onset), es/pt. */
@@ -71,6 +74,7 @@ export type LabValue = {
   correction?: boolean; replacedByCorrection?: boolean;
   /** Set by the clinician's reconciliation of the same parameter: the confirmed value, or one that is no longer current. */
   confirmed?: boolean; notCurrent?: boolean;
+  originalValue?:string;numericResolution?:ClinicalDecimal;
   /** Offset of the value inside its fragment (written order of serial values in one sentence). */
   position: number;
 };
@@ -184,9 +188,12 @@ const SEX_PATTERNS = [
   /\bdo sexo (masculino|feminino)\b/,
 ];
 const AGE_PATTERNS = [
-  /\b(?:varon|hombre|mujer|homem|mulher|paciente|doente|utente|masculino|femenino|feminino|male|female|nino|nina|crianca)\b[^.;]{0,30}?\b(?:de|con|com|,)?\s*(\d{1,3})\s*(?:anos|a\.|years?)\b(?!\s*(?:de evolucion|de evolucao|atras|ago))/,
-  /\bedad\s*[:=]?\s*(\d{1,3})\b/, /\bidade\s*[:=]?\s*(\d{1,3})\b/, /\b(\d{1,3})\s*(?:anos|years?) de (?:edad|idade)\b/, /\b(\d{1,3})-year-old\b/,
-];
+  new RegExp("\\b(?:varon|hombre|mujer|homem|mulher|paciente|doente|utente|masculino|femenino|feminino|male|female|nino|nina|crianca)\\b[^.;]{0,30}?\\b(?:de|con|com|,)?\\s*(__NUMERIC__)\\s*(?:anos|a\\.|years?)\\b(?!\\s*(?:de evolucion|de evolucao|atras|ago))".replace('__NUMERIC__',NUMERIC_TOKEN_PATTERN)),
+  new RegExp("\\bedad\\s*[:=]?\\s*(__NUMERIC__)\\b".replace('__NUMERIC__',NUMERIC_TOKEN_PATTERN)),
+  new RegExp("\\bidade\\s*[:=]?\\s*(__NUMERIC__)\\b".replace('__NUMERIC__',NUMERIC_TOKEN_PATTERN)),
+  new RegExp("\\b(__NUMERIC__)\\s*(?:anos|years?) de (?:edad|idade)\\b".replace('__NUMERIC__',NUMERIC_TOKEN_PATTERN)),
+  new RegExp("\\b(__NUMERIC__)-year-old\\b".replace('__NUMERIC__',NUMERIC_TOKEN_PATTERN)),
+ ];
 
 const DEMOGRAPHIC_ONLY = /^(?:(?:el |la |o |a )?(?:paciente|doente|utente)\s+)?(?:varon|hombre|mujer|homem|mulher|male|female|paciente|doente)?[\s,]*(?:de\s+|com\s+|con\s+)?\d{1,3}\s*(?:anos|a\.|years?)(?:\s+de\s+(?:edad|idade))?\.?$/;
 
@@ -204,7 +211,8 @@ function demographicsOf(items: Item[], state: IntegrationState, batches: Map<str
     }
     for (const re of AGE_PATTERNS) {
       const match = re.exec(folded);
-      if (match && Number(match[1]) <= 120) { age.push({ value: String(Number(match[1])), provenance }); break; }
+      const value=match&&!isSplitAge(folded,match)?parseMatchedDecimal(folded,match):null;
+      if (value!==null&&Number.isInteger(value)&&value<=120) { age.push({ value: String(value), provenance }); break; }
     }
   }
   return { age, sex };
@@ -213,7 +221,7 @@ function demographicsOf(items: Item[], state: IntegrationState, batches: Map<str
 /* ---------- laboratory ---------- */
 const NUM = String.raw`(-?\d+(?:[.,]\d+)?)`;
 const REF_RE = new RegExp(String.raw`^\s*\(\s*(?:vr|v\.r\.|ref\.?|referencia|n|normal|rango|intervalo|ir)?\s*[:=]?\s*${NUM}\s*[-–]\s*${NUM}\s*\)`, 'iu');
-const toNumber = (value: string) => Number(value.replace(',', '.'));
+const toNumber = (value: string) => parseDecimal(value) ?? NaN;
 /** Laboratory parameters that the fact reconciliation also tracks. */
 const LAB_RECON: Partial<Record<string, ReconField>> = { clcr: 'crcl', creat: 'creatinine', glu: 'glucose' };
 const analyteOf = (key: string) => ANALYTES.find(analyte => analyte.key === key);
@@ -274,7 +282,7 @@ function labsOf(note: IntegratedNote, state: IntegrationState, batches: Map<stri
     const active = row.values.filter(value => !value.replaced);
     const units = new Set(active.map(value => value.unit));
     if (active.length < 2 || units.size !== 1) { row.unordered = active.length >= 2; continue; }
-    const hours = (value: LabValue) => (value.relative ? Number.parseFloat(value.relative.replace(',', '.')) : NaN);
+    const hours = (value: LabValue) => (value.relative ? (parseDecimal(value.relative.replace(/\s*h$/u,'')) ?? NaN) : NaN);
     const stamp = (value: LabValue) => (value.date ? `${value.date}T${value.time ?? '99:99'}` : '');
     let ordered: LabValue[] | null = null;
     if (active.every(value => value.date) && new Set(active.map(stamp)).size === active.length) ordered = [...active].sort((a, b) => stamp(a).localeCompare(stamp(b)));
@@ -376,7 +384,7 @@ function hcConflicts(note: IntegratedNote, demographics: ClinicalHistory['demogr
   }
   for (const [key, list] of vitals) {
     const untimed = list.filter(entry => !entry.time);
-    const values = new Set(untimed.map(entry => entry.value.replace(',', '.')));
+    const values = new Set(untimed.map(entry => entry.value));
     if (values.size > 1 && new Set(untimed.map(entry => entry.date ?? '')).size === 1) {
       out.push({ code: 'vital_value_conflict', severity: key === 'weight' ? 'alert' : 'warn', params: { parameter: key, values: [...new Set(untimed.map(entry => entry.value))].join(' / ') },
         itemKeys: untimed.map(entry => entry.key), docIds: [...new Set(untimed.map(entry => entry.docId))], material: key === 'weight' });
@@ -429,8 +437,8 @@ function medMentionsOf(items: Item[], state: IntegrationState, batches: Map<stri
 }
 
 /* ---------- HC-PLAN-01: reconciliation of critical values ---------- */
-function reconciliationOf(items: Item[], batches: Map<string, number>, receipts: ReconReceipt[]): Reconciliation {
-  return reconcile(items.map(item => ({ id: item.key, text: item.text, docId: item.docId, order: (batches.get(item.docId) ?? 0) * 1e7 + item.start, offset: item.start })), receipts);
+function reconciliationOf(items: Item[], docs: IntegrationState['docs'], batches: Map<string, number>, receipts: ReconReceipt[],numericLanguage?:string): Reconciliation {
+  return reconcile(items.map(item => ({ id: item.key, text: item.text, docId: item.docId, order: (batches.get(item.docId) ?? 0) * 1e7 + item.start, offset: item.start, before: textBefore(docs, item), after: textAfter(docs, item), phrase: phraseOf(docs, item) })), receipts,numericLanguage);
 }
 
 export function historyVersion(state: IntegrationState): string {
@@ -438,11 +446,11 @@ export function historyVersion(state: IntegrationState): string {
 }
 
 /** Build the structured clinical history from all batches entered so far (any order, any number of batches). */
-export function buildClinicalHistory(state: IntegrationState, receipts: ReconReceipt[] = []): ClinicalHistory {
+export function buildClinicalHistory(state: IntegrationState, receipts: ReconReceipt[] = [],numericLanguage?:string): ClinicalHistory {
   const note = integrate(state, { narrative: true });
   const batches = batchOf(state);
   const visible = note.items.filter(item => item.text.trim());
-  const reconciliation = reconciliationOf(visible, batches, receipts);
+  const reconciliation = reconciliationOf(visible, state.docs, batches, receipts,numericLanguage);
   const roles = new Map<string, NonNullable<Entry['reconciliation']>>();
   for (const field of Object.values(reconciliation)) {
     if (field.status === 'absent' || field.status === 'single') continue;
@@ -453,7 +461,9 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
       const current = roles.get(key);
       const written = field.observations.find(other => other.sourceId === key && other.value === observation.value)?.written ?? observation.written ?? null;
       const known = current?.marks ?? [];
-      const marks = known.some(entry => entry.field === field.field && entry.written === written) ? known : [...known, { field: field.field, role, written }];
+      const quantities=observation.numericResolution?observation.quantities:undefined;
+      const interpreted=quantities?.length?`${quantities.map(numericText).join(field.field==='bp'?'/':' / ')} ${quantities[0]!.unit}`:undefined;
+      const marks = known.some(entry => entry.field === field.field && entry.written === written) ? known : [...known, { field: field.field, role, written,...(interpreted?{interpreted}:{}) }];
       roles.set(key, { role: current?.role ?? entryRole, fields: [...new Set([...(current?.fields ?? []), field.field])], marks });
     };
     // Antigravity UX-02: once the clinician confirms a value, only the fragment that states it is the confirmed one; every other fragment, earlier
@@ -495,16 +505,21 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
     const field = LAB_RECON[row.key] ? reconciliation[LAB_RECON[row.key]!] : undefined;
     if (field?.status !== 'reconciled' || !field.value) continue;
     const [number, unit] = field.value.split(' ');
-    const matches = (value: LabValue) => toNumber(value.value) === toNumber(number ?? '') && (!unit || fold(value.unit ?? '').replace(/\s/g, '').replace('µ', 'u') === unit);
+    const matches = (value: LabValue) => (value.numericResolution?numericText(value.numericResolution)===number:toNumber(value.value) === toNumber(number ?? '')) && (!unit || fold(value.unit ?? '').replace(/\s/g, '').replace('µ', 'u') === unit);
     // Work C7: «ClCr 28 vs 45 mL/min» confirmed as 45 reads only 28 as a laboratory value. Every value of the reconciled field written in a
     // laboratory fragment is shown in its row with its source, so the confirmed one and each discarded one carry their own mark.
     for (const observation of field.observations) {
+      const quantity=observation.numericResolution?observation.quantities?.[0]:undefined;
+      const originalNumber=observation.numericDetached?observation.written.replace(/\s*[^\d\s]*\s*\/?\s*[^\d\s]*$/u,''):observation.written.match(/\d+(?:[.,]\d+)?/)?.[0]??observation.originalValue;
+      const existing=quantity?row.values.find(value=>value.provenance.docId===observation.docId&&value.provenance.start+value.position===observation.offset&&value.value===originalNumber):undefined;
+      if(existing&&quantity){existing.originalValue=existing.value;existing.value=numericText(quantity);existing.numericResolution=quantity;continue;}
       if (observation.role === 'correction_mention' || row.values.some(value => toNumber(value.value) === toNumber(observation.value))) continue;
       const item = visible.find(entry => entry.key === observation.sourceId && (entry.section === 'labs' || entry.section === 'blood_gas'));
       const [provenance] = item ? provenanceOf(item, state, batches) : [];
       if (!provenance) continue;
-      const number = observation.written.match(/\d+(?:[.,]\d+)?/)?.[0] ?? observation.value;
-      row.values.push({ value: number, unit: observation.written.slice(observation.written.indexOf(number) + number.length).trim() || null, date: null, time: null,
+      const number = originalNumber ?? observation.value;
+      row.values.push({ value: quantity?numericText(quantity):number, unit: quantity?.unit??(observation.written.slice(observation.written.indexOf(number) + number.length).trim() || null), date: null, time: null,
+        ...(quantity?{originalValue:number,numericResolution:quantity}:{}),
         relative: null, reference: null, outOfRange: null, sample: null, replaced: false, provenance, position: observation.offset });
     }
     if (!row.values.some(matches)) continue;
@@ -538,7 +553,9 @@ export function buildClinicalHistory(state: IntegrationState, receipts: ReconRec
     conflicts: [...hcConflicts(note, demographics, entries).filter(conflict => !((conflict.code === 'lab_value_conflict' || conflict.code === 'lab_value_undated_conflict')
       && labs.some(row => row.name === conflict.params.name && row.values.some(value => value.correction || value.confirmed)))
       // The weight discrepancy is carried by the reconciliation below (with its review), not twice.
-      && !(conflict.code === 'vital_value_conflict' && conflict.params.parameter === 'weight' && reconciliation.weight.status !== 'conflicted')),
+      && !(conflict.code === 'vital_value_conflict' && conflict.params.parameter === 'weight' && reconciliation.weight.status !== 'conflicted')
+      && !(conflict.code==='number_ambiguous'&&labs.some(row=>row.name===conflict.params.name&&LAB_RECON[row.key]&&reconciliation[LAB_RECON[row.key]!].calcAllowed
+        &&row.values.some(value=>value.numericResolution&&value.originalValue===conflict.params.value&&conflict.docIds.includes(value.provenance.docId))))),
     // Two weights without a correction are already the material vital conflict above (with its question): not listed twice.
     ...reconciliationConflicts(reconciliation).filter(conflict => !(conflict.params.field === 'weight' && conflict.params.status === 'conflicted'
       && hcConflicts(note, demographics, entries).some(other => other.code === 'vital_value_conflict' && other.params.parameter === 'weight')))], unclassified, medMentions, reconciliation, blocking: note.blocking, note,

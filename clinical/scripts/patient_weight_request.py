@@ -3,7 +3,7 @@ from decimal import Decimal, InvalidOperation
 import json
 
 from acute_medication_contracts import regimens
-from pediatric_numbers import MIN_PATIENT_WEIGHT_KG, MAX_PATIENT_WEIGHT_KG
+from pediatric_numbers import MIN_PATIENT_WEIGHT_KG, MAX_PATIENT_WEIGHT_KG, PATIENT_WEIGHT_RANGE_ERROR
 
 
 _PEDIATRIC_WEIGHTS = ('actual_weight_kg', 'ideal_weight_kg', 'adjusted_weight_kg')
@@ -66,8 +66,37 @@ def _restore_json_numbers(value):
     return value
 
 
+def _check_weight(value):
+    # Missing values, booleans and strings remain subject to the existing
+    # active-field/required/type checks; they are never coerced here.
+    if isinstance(value, Decimal) and not (
+            value.is_finite() and
+            Decimal(MIN_PATIENT_WEIGHT_KG) <= value <= Decimal(MAX_PATIENT_WEIGHT_KG)):
+        raise ValueError(PATIENT_WEIGHT_RANGE_ERROR)
+
+
+COCKCROFT_GAULT_PATHS = ('/api/clinical-scores/formulas/calculate', '/api/clinical-note/therapy/tests/calculate')
+
+
+def _cockcroft_gault_weight(payload):
+    """Weight of a Cockcroft-Gault request only: the other formulas keep their own contract."""
+    def member(value, *keys):
+        for key in keys:
+            value = value.get(key) if isinstance(value, dict) else None
+        return value
+    if member(payload, 'score_id') == 'cockcroft-gault':
+        return member(payload, 'values', 'weight_kg')
+    if member(payload, 'candidate', 'calculator') == 'cockcroft-gault':
+        return member(payload, 'review', 'values', 'weight_kg', 'value')
+    return None
+
+
 def parse_medication_request(raw, path):
     """Keep the JSON numeric contract; do not inspect derived result weights."""
+    if path in COCKCROFT_GAULT_PATHS:
+        payload = json.loads(raw, parse_float=_decimal_literal, object_pairs_hook=_unique_object)
+        _check_weight(_cockcroft_gault_weight(payload))
+        return _restore_json_numbers(payload)
     if path not in _MEDICATION_INPUTS:
         return json.loads(raw)
     payload = json.loads(raw, parse_float=_decimal_literal, object_pairs_hook=_unique_object)
@@ -78,11 +107,5 @@ def parse_medication_request(raw, path):
         if container == 'inputs':
             _check_integer_precision(calculation, inputs)
         for field in fields:
-            value = inputs.get(field)
-            # Missing values, booleans and strings remain subject to the existing
-            # active-field/required/type checks; they are never coerced here.
-            if isinstance(value, Decimal) and not (
-                    value.is_finite() and
-                    Decimal(MIN_PATIENT_WEIGHT_KG) <= value <= Decimal(MAX_PATIENT_WEIGHT_KG)):
-                raise ValueError('patient weight must be between 1 and 180 kg inclusive')
+            _check_weight(inputs.get(field))
     return _restore_json_numbers(payload)

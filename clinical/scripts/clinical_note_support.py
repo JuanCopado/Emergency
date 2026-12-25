@@ -5,6 +5,7 @@ import hashlib
 import hmac
 import json
 import math
+from clinical_note_numeric import numeric_note_issues
 import os
 import re
 import secrets
@@ -440,6 +441,7 @@ def validate_for_analysis(note):
         errors.append({"severity": "STOP", "code": "ENCOUNTER_ID_REQUIRED", "message": "Pseudonymous encounter_id is required."})
     if enc.get("sex") not in {"female", "male", "intersex", "unknown"}:
         errors.append({"severity": "STOP", "code": "SEX_INVALID", "message": "Invalid sex value."})
+    errors.extend(numeric_note_issues(note))
     errors.extend(scan_privacy(note))
     errors.extend(detect_data_quality_issues(note))
     return errors

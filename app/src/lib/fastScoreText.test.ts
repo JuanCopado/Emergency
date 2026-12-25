@@ -3,14 +3,14 @@ import { detectAnswerScores, extractParams } from './fastScoreText';
 
 describe('NEWS2 reading', () => {
   it('reads each value with its unit from Spanish clinical text', () => {
-    const out = extractParams('news2', 'FR 22, saturación 93% con aire ambiente, TA 105/70, FC 110, temperatura 38,5 ºC, alerta');
+    const out = extractParams('news2', 'FR 22, saturación 93% con aire ambiente, TA 105/70, FC 110, temperatura 38.5 ºC, alerta');
     expect(out.values).toMatchObject({ respiratory_rate: '22', spo2_percent: '93', supplemental_oxygen: 'false', systolic_bp_mmHg: '105', pulse_bpm: '110', temperature_c: '38.5', consciousness: '"alert"' });
     expect(out.values['spo2_scale']).toBeUndefined();
   });
   it('reads English, Portuguese and Chinese', () => {
     expect(extractParams('news2', 'RR 24, SpO2 90% on oxygen, BP 95/60, HR 120, temp 39.0 C, responds to voice').values)
       .toMatchObject({ respiratory_rate: '24', spo2_percent: '90', supplemental_oxygen: 'true', systolic_bp_mmHg: '95', pulse_bpm: '120', temperature_c: '39', consciousness: '"voice"' });
-    expect(extractParams('news2', 'FR 18, saturação 97%, PA 120/80, FC 72, temperatura 36,8 °C, ar ambiente').values)
+    expect(extractParams('news2', 'FR 18, saturação 97%, PA 120/80, FC 72, temperatura 36.8 °C, ar ambiente').values)
       .toMatchObject({ respiratory_rate: '18', spo2_percent: '97', pulse_bpm: '72', temperature_c: '36.8', supplemental_oxygen: 'false' });
     expect(extractParams('news2', '呼吸频率 20，血氧饱和度 94%，血压 110/70，心率 88，体温 37.2°C，吸氧').values)
       .toMatchObject({ respiratory_rate: '20', spo2_percent: '94', systolic_bp_mmHg: '110', pulse_bpm: '88', temperature_c: '37.2', supplemental_oxygen: 'true' });
@@ -67,7 +67,7 @@ describe('score detection', () => {
     expect(detectAnswerScores('')).toEqual([]);
   });
   it('recognises TAS as the systolic pressure written alone', () => {
-    const out = extractParams('news2', 'NEWS2 FR 24 sat 93 TAS 95 FC 118 temperatura 38,6 alerta aire ambiente');
+    const out = extractParams('news2', 'NEWS2 FR 24 sat 93 TAS 95 FC 118 temperatura 38.6 alerta aire ambiente');
     expect(out.values).toMatchObject({ systolic_bp_mmHg: '95' });
   });
 });

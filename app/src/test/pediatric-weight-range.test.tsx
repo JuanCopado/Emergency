@@ -1,3 +1,4 @@
+import {wireValues} from './numeric-transport-oracle';
 import { fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import PediatricOutpatient from '../pages/PediatricOutpatient';
@@ -30,7 +31,7 @@ for (const field of ['Peso real (kg)', 'Peso ideal (kg)']) {
     fireEvent.click(screen.getByLabelText('home analgesia antipyresis appropriate'));
     enter(field, value); submit();
     await screen.findByRole('region', { name: 'Resultado pediátrico' });
-    const payload = JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body));
+    const payload = wireValues(JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body)));
     expect(payload.patient[field === 'Peso real (kg)' ? 'actual_weight_kg' : 'ideal_weight_kg']).toBe(Number(value));
   });
 }
@@ -43,7 +44,7 @@ it('keeps absent required weight absent and displays the backend STOP without a 
   const result = await screen.findByRole('region', { name: 'Resultado pediátrico' });
   expect(result).toHaveTextContent('Cálculo bloqueado');
   expect(result).toHaveTextContent('ideal_weight_kg is required');
-  const payload = JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body));
+  const payload = wireValues(JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body)));
   expect(payload.patient).not.toHaveProperty('ideal_weight_kg');
   expect(screen.queryByRole('button', { name: /Exportar/ })).not.toBeInTheDocument();
 });
@@ -54,6 +55,6 @@ it('does not invent or require weight for a non-weight regimen', async () => {
   await mount('albendazole-ascariasis-ge2y');
   enter('Edad (meses)', '84'); submit();
   await screen.findByRole('region', { name: 'Resultado pediátrico' });
-  const payload = JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body));
+  const payload = wireValues(JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body)));
   expect(payload.patient).toEqual({ age_months: 84 });
 });
