@@ -7,7 +7,7 @@
   "es": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -15,8 +15,8 @@
      "text": "Alcance: soporte transversal de dosis/volúmenes de urgencia pediátrica para niños después de la transición neonatal, en general **≥1 mes a <18 años**. No elige el diagnóstico ni la indicación; combinarlo con el módulo del síndrome (`pediatric-cardiac-arrest`, `pediatric-arrhythmias`, `pediatric-shock`, `pediatric-status-epilepticus`, `anaphylaxis`, etc.) más `medication-selection-safety`."
     },
     {
-     "source": "50ba2015",
-     "text": "Usar un peso medido en kg siempre que sea posible; si una estimación de urgencia es inevitable, documentar el método. Aplicar las dosis máximas del adulto cuando la fuente las especifique. RCUK/ERC 2025 advierte específicamente que muchos fármacos de reanimación pediátrica son hidrófilos y que las dosis en la obesidad pueden requerir ajuste; usar una tabla pediátrica de fármacos de urgencia establecida y evitar superar los techos del adulto."
+     "source": "163eb57f",
+     "text": "Usar un peso medido en kg siempre que sea posible; si una estimación de urgencia es inevitable, documentar el método. Aplicar las dosis máximas del adulto cuando la fuente las especifique. RCUK/ERC 2025 advierte específicamente que muchos fármacos de reanimación pediátrica son hidrófilos y que, con un IMC elevado, debe usarse el peso corporal ideal (no el real) en la mayoría de las situaciones de reanimación; usar una tabla pediátrica de fármacos de urgencia establecida y evitar superar los techos del adulto."
     },
     {
      "source": "88b5912a",
@@ -39,8 +39,8 @@
      "text": "**Parada cardiaca (ERC/RCUK 2025):** adrenalina **10 microgramos/kg IV/IO, máx. 1 mg**; repetir según el algoritmo de parada pediátrica. En la parada desfibrilable administrar amiodarona **5 mg/kg, máx. 300 mg tras la 3.ª descarga** y **5 mg/kg, máx. 150 mg tras la 5.ª descarga**. La lidocaína **1 mg/kg IV** es una alternativa cuando la guía de reanimación seleccionada la respalda. ERC/RCUK 2025 sigue siendo la vía europea principal; AHA/AAP PALS 2025 se sigue como comparación independiente y no debe fusionarse silenciosamente cuando los algoritmos difieren."
     },
     {
-     "source": "4f10c80c",
-     "text": "**Bradicardia/mala perfusión previa a la parada:** corregir primero la oxigenación/ventilación. Si la FC sigue **<60/min con mala perfusión pese a soporte respiratorio adecuado**, iniciar RCP y usar adrenalina **10 microgramos/kg IV/IO, máx. 1 mg** de `pediatric-cardiac-arrest`. El bolo pequeño de **1--2 microgramos/kg IV** es una referencia seleccionada previa a la parada antes de cumplirse el criterio de RCP; no sustituirlo una vez indicadas las compresiones. Atropina para causas vagales/de conducción seleccionadas: **20 microgramos/kg IV** con máximos por edad definidos en `pediatric-arrhythmias`."
+     "source": "71ebaa6c",
+     "text": "**Bradicardia/mala perfusión previa a la parada:** corregir primero la oxigenación/ventilación. Si la FC sigue **<60/min con mala perfusión pese a soporte respiratorio adecuado**, iniciar RCP y usar adrenalina **10 microgramos/kg IV/IO, máx. 1 mg** de `pediatric-cardiac-arrest`. El bolo pequeño de **1--2 microgramos/kg IV** es una referencia seleccionada previa a la parada antes de cumplirse el criterio de RCP; no usarlo en lugar de la dosis de parada una vez indicadas las compresiones. Atropina para causas vagales/de conducción seleccionadas: **20 microgramos/kg IV** (máx. **0,5 mg** en ERC 2025 y en la guía RCUK 2025; las hojas RCUK V6 difieren: 3G-AR04, 3G-AR21 en `pediatric-arrhythmias`)."
     },
     {
      "source": "35af04fd",
@@ -51,8 +51,8 @@
      "text": "**Fluidos en el shock (ERC/RCUK 2025):** bolo estándar de reanimación de **10 mL/kg** de cristaloide isotónico con reevaluación tras cada bolo. En el shock cardiogénico, cuando se necesite fluido, usar una referencia más prudente como **5 mL/kg**. En el shock hemorrágico minimizar el cristaloide y mantener el cristaloide acumulado en **no más de 20 mL/kg**, pasando pronto a hemoderivados y a una guía vigente pediátrica/de trauma de hemorragia masiva."
     },
     {
-     "source": "632fe570",
-     "text": "**TXA en trauma en niños que requieren transfusión/hemorragia potencialmente mortal (RCUK/ERC 2025):** carga **15--20 mg/kg IV, máx. 1 g en 10 min**, después **2 mg/kg/h** durante al menos 8 h o hasta que cese la hemorragia, iniciado lo antes posible y en las 3 h siguientes a la lesión. El **máximo de 1 g se aplica a la dosis de carga** en el texto ERC 2025 seleccionado; no es un techo de mantenimiento verificado. No inferir de él un máximo horario ni acumulado de mantenimiento. El ritmo de perfusión en mL/h requiere una concentración final verificada con la fuente procedente de la información oficial del producto o de una fuente reconocida de farmacología pediátrica."
+     "source": "4ba1d27e",
+     "text": "**TXA en trauma en niños que requieren transfusión/hemorragia potencialmente mortal (RCUK/ERC 2025):** carga **15--20 mg/kg IV, máx. 1 g en 10 min**, después **2 mg/kg/h** durante al menos 8 h o hasta que cese la hemorragia, iniciado lo antes posible y, como máximo, en las primeras 3 h (no se indica desde cuándo se cuentan). [Nota de seguridad, no impresa en esta página: en el traumatismo contar las 3 h desde la lesión, no desde la llegada.] En ERC 2025 el **máximo de 1 g se aplica solo a la dosis de carga**; no es un techo de mantenimiento verificado, por lo que no debe inferirse de él un máximo horario ni acumulado de mantenimiento. La guía RCUK 2025 recoge su propio **máx. 1 g** en la perfusión, sin decir si es por hora o en total (3I-MT16 en `pediatric-major-trauma`). El ritmo de perfusión en mL/h requiere una concentración final verificada con la fuente procedente de la información oficial del producto o de una fuente reconocida de farmacología pediátrica."
     },
     {
      "source": "264b3851",
@@ -107,7 +107,7 @@
   "pt": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-07",
+   "date": "2026-12-24",
    "reviewedBy": null,
    "blocks": [
     {
@@ -115,8 +115,8 @@
      "text": "Âmbito: apoio transversal de doses/volumes de emergência pediátrica para crianças após a transição neonatal, em geral **≥1 mês a <18 anos**. Não escolhe o diagnóstico nem a indicação; combiná-lo com o módulo da síndrome (`pediatric-cardiac-arrest`, `pediatric-arrhythmias`, `pediatric-shock`, `pediatric-status-epilepticus`, `anaphylaxis`, etc.) mais `medication-selection-safety`."
     },
     {
-     "source": "50ba2015",
-     "text": "Usar um peso medido em kg sempre que possível; se uma estimativa de emergência for inevitável, documentar o método. Aplicar as doses máximas do adulto quando a fonte as especificar. O RCUK/ERC 2025 adverte especificamente que muitos fármacos de reanimação pediátrica são hidrofílicos e que as doses na obesidade podem precisar de ajuste; usar uma tabela pediátrica de fármacos de emergência estabelecida e evitar exceder os tetos do adulto."
+     "source": "163eb57f",
+     "text": "Usar um peso medido em kg sempre que possível; se uma estimativa de emergência for inevitável, documentar o método. Aplicar as doses máximas do adulto quando a fonte as especificar. O RCUK/ERC 2025 adverte especificamente que muitos fármacos de reanimação pediátrica são hidrofílicos e que, com um IMC elevado, deve usar-se o peso corporal ideal (não o real) na maioria das situações de reanimação; usar uma tabela pediátrica de fármacos de emergência estabelecida e evitar exceder os tetos do adulto."
     },
     {
      "source": "88b5912a",
@@ -139,8 +139,8 @@
      "text": "**Paragem cardíaca (ERC/RCUK 2025):** adrenalina **10 microgramas/kg IV/IO, máx. 1 mg**; repetir segundo o algoritmo de paragem pediátrica. Na paragem desfibrilhável administrar amiodarona **5 mg/kg, máx. 300 mg após o 3.º choque** e **5 mg/kg, máx. 150 mg após o 5.º choque**. A lidocaína **1 mg/kg IV** é uma alternativa quando a norma de reanimação selecionada a suporta. ERC/RCUK 2025 continua a ser a via europeia principal; AHA/AAP PALS 2025 é acompanhada como comparação independente e não deve ser fundida silenciosamente onde os algoritmos diferem."
     },
     {
-     "source": "4f10c80c",
-     "text": "**Bradicardia/má perfusão pré-paragem:** corrigir primeiro a oxigenação/ventilação. Se a FC se mantiver **<60/min com má perfusão apesar de suporte respiratório adequado**, iniciar RCP e usar adrenalina **10 microgramas/kg IV/IO, máx. 1 mg** de `pediatric-cardiac-arrest`. O pequeno bólus de **1--2 microgramas/kg IV** é uma referência pré-paragem selecionada antes de cumprido o critério de RCP; não o substituir uma vez indicadas as compressões. Atropina para causas vagais/de condução selecionadas: **20 microgramas/kg IV** com máximos por idade definidos em `pediatric-arrhythmias`."
+     "source": "71ebaa6c",
+     "text": "**Bradicardia/má perfusão pré-paragem:** corrigir primeiro a oxigenação/ventilação. Se a FC se mantiver **<60/min com má perfusão apesar de suporte respiratório adequado**, iniciar RCP e usar adrenalina **10 microgramas/kg IV/IO, máx. 1 mg** de `pediatric-cardiac-arrest`. O pequeno bólus de **1--2 microgramas/kg IV** é uma referência pré-paragem selecionada antes de cumprido o critério de RCP; não o usar em vez da dose de paragem uma vez indicadas as compressões. Atropina para causas vagais/de condução selecionadas: **20 microgramas/kg IV** (máx. **0,5 mg** no ERC 2025 e na orientação RCUK 2025; as folhas RCUK V6 diferem: 3G-AR04, 3G-AR21 em `pediatric-arrhythmias`)."
     },
     {
      "source": "35af04fd",
@@ -151,8 +151,8 @@
      "text": "**Fluidos no choque (ERC/RCUK 2025):** bólus padrão de reanimação de **10 mL/kg** de cristaloide isotónico com reavaliação após cada bólus. No choque cardiogénico, quando for necessário fluido, usar uma referência mais cautelosa como **5 mL/kg**. No choque hemorrágico minimizar o cristaloide e manter o cristaloide cumulativo em **não mais de 20 mL/kg**, passando cedo a hemoderivados e a uma norma atual pediátrica/de trauma de hemorragia major."
     },
     {
-     "source": "632fe570",
-     "text": "**TXA no trauma em crianças que necessitam de transfusão/hemorragia potencialmente fatal (RCUK/ERC 2025):** carga **15--20 mg/kg IV, máx. 1 g em 10 min**, depois **2 mg/kg/h** durante pelo menos 8 h ou até a hemorragia parar, iniciado o mais cedo possível e nas 3 h após a lesão. O **máximo de 1 g aplica-se à dose de carga** no texto ERC 2025 selecionado; não é um teto de manutenção verificado. Não inferir dele um máximo horário nem cumulativo de manutenção. O débito da perfusão em mL/h exige uma concentração final verificada na fonte, proveniente da informação oficial do produto ou de uma fonte reconhecida de farmacologia pediátrica."
+     "source": "4ba1d27e",
+     "text": "**TXA no trauma em crianças que necessitam de transfusão/hemorragia potencialmente fatal (RCUK/ERC 2025):** carga **15--20 mg/kg IV, máx. 1 g em 10 min**, depois **2 mg/kg/h** durante pelo menos 8 h ou até a hemorragia parar, iniciado o mais cedo possível e, no máximo, nas primeiras 3 h (ponto de partida não indicado). [Nota de segurança, não impressa nesta página: no trauma contar as 3 h desde a lesão, não desde a chegada.] No ERC 2025 o **máximo de 1 g aplica-se apenas à dose de carga**; não é um teto de manutenção verificado, pelo que não se deve inferir dele um máximo horário nem cumulativo de manutenção. A orientação RCUK 2025 indica o seu próprio **máx. 1 g** na perfusão, sem dizer se é por hora ou no total (3I-MT16 em `pediatric-major-trauma`). O débito da perfusão em mL/h exige uma concentração final verificada na fonte, proveniente da informação oficial do produto ou de uma fonte reconhecida de farmacologia pediátrica."
     },
     {
      "source": "264b3851",
