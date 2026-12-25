@@ -220,6 +220,7 @@
   },
   "dosing": {
     "loading": "부하 용량",
+    "loadingIcu": "부하 용량 · 중환자실",
     "max": "최대",
     "range": "범위",
     "start": "시작 용량",
