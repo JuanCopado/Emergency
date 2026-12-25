@@ -5,14 +5,14 @@
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
   "modules": 132,
-  "with_dose_statements": 103,
-  "dose_statements": 1866,
-  "cited": 543,
-  "pending_fields": 1323,
+  "with_dose_statements": 104,
+  "dose_statements": 1875,
+  "cited": 551,
+  "pending_fields": 1324,
   "by_support": {
-   "all_cited_in_bullet": 7,
+   "all_cited_in_bullet": 8,
    "module_primary_source_only": 96,
-   "no_dose_statements": 28,
+   "no_dose_statements": 27,
    "no_module_text": 1
   }
  },
@@ -267,7 +267,7 @@
    "module_id": "arrhythmias-cardiac-arrest",
    "registry_primary_source": "ERC/RCUK2025 adult ALS and age-specific router",
    "registry_status": "green",
-   "bullets": 36,
+   "bullets": 37,
    "dose_statements": 25,
    "cited": 19,
    "pending_evidence_fields": [
@@ -284,7 +284,7 @@
    "module_id": "adult-arrhythmias",
    "registry_primary_source": "ERC/RCUK adult advanced life support",
    "registry_status": "green",
-   "bullets": 16,
+   "bullets": 17,
    "dose_statements": 5,
    "cited": 5,
    "pending_evidence_fields": [],
@@ -294,9 +294,9 @@
    "module_id": "adult-cardiac-arrest",
    "registry_primary_source": "ERC/RCUK adult advanced life support",
    "registry_status": "green",
-   "bullets": 86,
-   "dose_statements": 35,
-   "cited": 7,
+   "bullets": 89,
+   "dose_statements": 38,
+   "cited": 10,
    "pending_evidence_fields": [
     "**BLS compression and ventilation, Europe:** EB, High-quality chest compressions, p. 4 and Rescue breaths, pp. 4–5 and 17, fig. 8j: 100–120/min, depth at least 5 cm and not more than 6 cm; use 30:2 if trained to provide ",
     "**Epinephrine, United States:** A9, Vasopressor Management, recommendations 1–4, p. S548 (PDF p. 11): use is recommended (COR 1, LOE B-R); 1 mg every 3–5 minutes is reasonable (COR 2a, LOE B-R). Give as soon as feasible ",
@@ -1555,8 +1555,8 @@
    "module_id": "traumatic-intracranial-mass-effect",
    "registry_primary_source": "ACS Best Practices Guidelines in the Management of TBI; BTF surgical management of TBI; BTF severe TBI; NICE NG232; ACEP adult mild TBI policy; ENLS Pharmacotherapy; ENLS Intracranial Hypertension and Herniation; CIMA nicardipine product60975; FDA assay-specific indications; CBI-M2025 and cohort evaluation2026",
    "registry_status": "green",
-   "bullets": 74,
-   "dose_statements": 47,
+   "bullets": 76,
+   "dose_statements": 48,
    "cited": 1,
    "pending_evidence_fields": [
     "**Upstream adult mild-TBI assessment / biomarkers:** this section also covers initial adult head-injury triage; the mass-effect emergency pathway below remains immediate. GFAP/UCH-L1 is an adjunct only in selected patien",
@@ -1604,7 +1604,8 @@
     "Other guideline position (not selected over the preceding line): **2N-T44 · Admission and observations:** NICE NG232, PDF p.31, 1.9.1 [2003, amended 2023; no printed evidence grade], admits for clinically important imagi",
     "Other guideline position (not selected over the preceding line): **2N-T45 · Deterioration branch:** NICE NG232, PDF pp.34--35, 1.9.13--1.9.16 [2003, amended 2007 where printed; no evidence grade], requires urgent supervi",
     "Other guideline position (not selected over the preceding line): **2N-T46 · Discharge and follow-up:** NICE NG232, PDF pp.36--40, 1.10.1--1.10.15 [2003/2014/2023 and amendments as printed; no evidence grade], requires ap",
-    "Other guideline position (not selected over the preceding line): **2N-T47 · Infection/support options:** ACS 2024, PDF p.58 (Best Practices; no individual formal grade), avoids routine systemic antibiotic prophylaxis for"
+    "Other guideline position (not selected over the preceding line): **2N-T47 · Infection/support options:** ACS 2024, PDF p.58 (Best Practices; no individual formal grade), avoids routine systemic antibiotic prophylaxis for",
+    "Other guideline position (not selected over the preceding line): **2N-T51 · Severe isolated TBI in pregnancy, targets and drug cautions:** same consensus. ICP and CPP targets as in non-pregnant women: ICP <20--22 mmHg an"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -2004,9 +2005,9 @@
    "module_id": "acid-base-emergencies",
    "registry_primary_source": "SRLF/SFMU metabolic acidosis recommendations; ATS Interpretation of ABGs; MSD primary changes and compensation table; NIST units table; BICARICU-2 randomized clinical trial",
    "registry_status": "green",
-   "bullets": 33,
-   "dose_statements": 16,
-   "cited": 0,
+   "bullets": 35,
+   "dose_statements": 17,
+   "cited": 1,
    "pending_evidence_fields": [
     "**Units and gap convention:** gas pressures must be explicitly mmHg or kPa; 1 kPa is approximately 7.50062 mmHg. Electrolytes/bicarbonate are mmol/L. Albumin g/L must be divided by 10 before using a g/dL formula; hemoglo",
     "After confirming a metabolic-acidosis component, calculate Winter compensation: expected PCO2 `1.5 x HCO3 + 8 +/- 2 mmHg`. A measured PCO2 above this range indicates an added respiratory acidosis; below it indicates an a",
@@ -2131,9 +2132,9 @@
    "module_id": "hematology-oncology",
    "registry_primary_source": "NICE CG151 neutropenic sepsis recommendations; BSH updated tumour lysis syndrome guideline; EMA Fasturtec Portuguese product information; ATS Scholar management of leukostasis in AML",
    "registry_status": "green",
-   "bullets": 54,
-   "dose_statements": 27,
-   "cited": 10,
+   "bullets": 56,
+   "dose_statements": 29,
+   "cited": 12,
    "pending_evidence_fields": [
     "**2W-HO08 | AGIHO 2025 (2024 update; Germany) | risk class and admission | febrile neutropenia in adult cancer patients | narrative AIItr; table 2 prints A/I, B/II and A/I (grade discrepancy) | printed p. 6 / PDF p. 6; 2",
     "**2W-HO09 | AGIHO 2025 (2024 update; Germany) | MASCC, CISNE and qSOFA | febrile neutropenia; CISNE for apparently stable patients | AIIu (MASCC, procalcitonin, CISNE); DIIu (qSOFA) | printed p. 3, 6, 8-9 / PDF p. 3, 6, ",
@@ -2231,11 +2232,11 @@
    "module_id": "ophthalmology-emergencies",
    "registry_primary_source": "College of Optometrists chemical eye trauma CMG; AAO open-globe assessment/preoperative management; AAO-hosted EyeWiki chemical injury clinical resource; College of Optometrists primary angle closure CMG; AHA central retinal artery occlusion scientific statement; AAO posterior vitreous detachment/retinal breaks/lattice PPP; College of Optometrists orbital/preseptal cellulitis CMG; College of Optometrists postoperative endophthalmitis CMG; BSR giant cell arteritis executive summary",
    "registry_status": "green",
-   "bullets": 7,
-   "dose_statements": 0,
-   "cited": 0,
+   "bullets": 8,
+   "dose_statements": 1,
+   "cited": 1,
    "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "field_support": "all_cited_in_bullet"
   },
   {
    "module_id": "ent-emergencies",
@@ -2521,7 +2522,7 @@
    "module_id": "non-coronary-chest-pain",
    "registry_primary_source": "AHA/ACC chest pain evaluation guideline; ACC ED acute chest pain expert consensus decision pathway; ESC myocarditis/pericarditis guideline",
    "registry_status": "green",
-   "bullets": 44,
+   "bullets": 45,
    "dose_statements": 2,
    "cited": 0,
    "pending_evidence_fields": [
@@ -2556,9 +2557,9 @@
    "module_id": "vasoactive-inotrope-infusions",
    "registry_primary_source": "Surviving Sepsis Campaign 2026 (Crit Care Med 2026, doi:10.1097/CCM.0000000000007075); SSC 2021; US product labels (norepinephrine, Vasostrict, epinephrine, dopamine, dobutamine, milrinone, phenylephrine, Giapreza); EU/UK SmPC (noradrenaline, Simdax)",
    "registry_status": "green",
-   "bullets": 96,
-   "dose_statements": 56,
-   "cited": 46,
+   "bullets": 97,
+   "dose_statements": 57,
+   "cited": 47,
    "pending_evidence_fields": [
     "Extravasation of a catecholamine vasopressor: stop the infusion at that site, restart via another line without interrupting support, and per US norepinephrine/dopamine labelling infiltrate phentolamine 5--10 mg in 10--15",
     "**Owner-selected local Empressin standard (14 November 2026):** **40 units (2 mL of 20 units/mL) + 38 mL NaCl 0.9% = 40 mL FINAL at 1 unit/mL**. A 50 mL syringe contains only 40 mL of this mixture; do not top up to 50 mL",
@@ -2684,7 +2685,7 @@
    "module_id": "device-complications",
    "registry_primary_source": "HRS lead management/extraction2026; AHA CIED2024; RCUK special circumstances2025",
    "registry_status": "green",
-   "bullets": 18,
+   "bullets": 19,
    "dose_statements": 9,
    "cited": 4,
    "pending_evidence_fields": [
