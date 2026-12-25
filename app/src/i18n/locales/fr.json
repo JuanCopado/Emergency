@@ -26,7 +26,10 @@
   },
   "common": {
     "all": "Tous",
-    "comingSoon": "Bientôt disponible"
+    "comingSoon": "Bientôt disponible",
+    "amountNotStated": "Quantité non indiquée",
+    "notInSource": "Non indiqué dans la source",
+    "volumeNotStated": "volume non indiqué"
   },
   "search": {
     "label": "Rechercher un médicament",
@@ -161,11 +164,56 @@
       "aboveMax": "Au-dessus du maximum indiqué ({{value}} {{unit}}).",
       "aboveRange": "Au-dessus de la plage de référence (limite supérieure {{value}} {{unit}}).",
       "belowRange": "En dessous de la plage ou de la dose initiale de référence (limite inférieure {{value}} {{unit}})."
+    },
+    "amountUnit": "Unité",
+    "arithmetic": "Calcul détaillé",
+    "custom": "Concentration personnalisée",
+    "customHint": "Saisir la quantité de médicament et le volume final pour obtenir la concentration.",
+    "deliveredDose": "Dose administrée",
+    "direction": "Sens du calcul",
+    "dose": "Dose",
+    "doseUnit": "Unité de dose",
+    "drug": "Médicament",
+    "enterDose": "Saisir une dose pour calculer le débit de la pompe.",
+    "enterRate": "Saisir un débit de pompe pour calculer la dose administrée.",
+    "exact": "Valeur exacte",
+    "forward": "Dose → mL/h",
+    "reverse": "mL/h → dose",
+    "inputs": "Données à saisir",
+    "needConcentration": "Sélectionner une préparation ou saisir une concentration personnalisée valide.",
+    "noWeightBody": "Saisir le poids du patient. En attendant, utiliser la formule ci-dessous ; ne pas estimer le poids.",
+    "noWeightTitle": "Sans poids, pas de débit propre au patient",
+    "outputUnit": "Afficher la dose en",
+    "preparation": "Préparation",
+    "preparationSummary": "Préparation",
+    "pumpRate": "Débit de la pompe",
+    "rate": "Débit de la pompe",
+    "reference": "Référence de la source",
+    "result": "Résultat",
+    "roundingNote": "Débit affiché à 0.1 mL/h près ; les calculs gardent toute la précision.",
+    "subtitle": "Dose ↔ débit de la pompe (mL/h), avec chaque étape du calcul.",
+    "title": "Calculateur de perfusions",
+    "viewMonograph": "Voir la fiche du médicament →",
+    "weight": "Poids du patient",
+    "weightFromEpisode": "Repris de l’épisode en cours ; vérifier qu’il correspond à ce patient.",
+    "weightNotNeeded": "Non nécessaire pour cette unité de dose fixe.",
+    "weightRequired": "Requis pour les doses selon le poids. Sans lui, seule la formule est affichée.",
+    "steps": {
+      "weight-multiply": "Multiplier par le poids",
+      "per-min-to-per-hour": "Par minute → par heure",
+      "convert-amount": "Convertir les unités pour les accorder à la concentration",
+      "divide-concentration": "Diviser par la concentration"
     }
   },
   "bolus": {
     "check": "Vérifier une dose de charge ({{unit}})",
-    "checkHint": "Facultatif : saisir une dose de charge pour la comparer uniquement à la plage de charge documentée de ce médicament."
+    "checkHint": "Facultatif : saisir une dose de charge pour la comparer uniquement à la plage de charge documentée de ce médicament.",
+    "dose": "Dose",
+    "noRate": "Les bolus sont affichés en dose, volume et durée ; ils ne sont jamais convertis en mL/h.",
+    "optional": "facultatif",
+    "time": "Durée",
+    "title": "Dose de charge / bolus",
+    "volume": "Volume"
   },
   "drug": {
     "cautions": "Précautions et sécurité",
@@ -179,5 +227,50 @@
       "during": "Pendant la perfusion",
       "after": "Après l'arrêt de la perfusion"
     }
+  },
+  "dosing": {
+    "loading": "Dose de charge",
+    "max": "Maximum",
+    "range": "Plage",
+    "start": "Début",
+    "titration": "Titration"
+  },
+  "prep": {
+    "amount": "Quantité de médicament",
+    "concentration": "Concentration",
+    "diluent": "Diluant",
+    "finalVolume": "Volume final"
+  },
+  "titration": {
+    "from": "De",
+    "invalid": "Saisir une plage et un incrément valides.",
+    "needsWeight": "Saisir le poids du patient pour générer le tableau.",
+    "note": "Tableau de référence dose ↔ mL/h pour la préparation sélectionnée. Ajuster la plage et l’incrément ; ce n’est pas une prescription.",
+    "step": "Incrément",
+    "title": "Tableau de titration",
+    "to": "À"
+  },
+  "categories": {
+    "vasoactive-inotrope": "Vasoactifs / inotropes",
+    "icu-sedation-analgesia": "Sédation-analgésie en réanimation"
+  },
+  "drugNames": {
+    "norepinephrine": "Noradrénaline",
+    "vasopressin": "Vasopressine",
+    "epinephrine": "Adrénaline",
+    "dopamine": "Dopamine",
+    "dobutamine": "Dobutamine",
+    "milrinone": "Milrinone",
+    "levosimendan": "Lévosimendan",
+    "phenylephrine": "Phényléphrine",
+    "angiotensin-ii": "Angiotensine II",
+    "fentanyl": "Fentanyl",
+    "remifentanil": "Rémifentanil",
+    "morphine": "Morphine",
+    "hydromorphone": "Hydromorphone",
+    "propofol": "Propofol",
+    "dexmedetomidine": "Dexmédétomidine",
+    "midazolam": "Midazolam",
+    "ketamine": "Kétamine"
   }
 }

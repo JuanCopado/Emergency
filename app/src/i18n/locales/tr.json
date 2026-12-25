@@ -26,7 +26,10 @@
   },
   "common": {
     "all": "Tümü",
-    "comingSoon": "Yakında"
+    "comingSoon": "Yakında",
+    "amountNotStated": "Miktar belirtilmiş değil",
+    "notInSource": "Kaynakta belirtilmiş değil",
+    "volumeNotStated": "hacim belirtilmiş değil"
   },
   "search": {
     "label": "İlaç ara",
@@ -156,11 +159,56 @@
       "aboveMax": "Belirtilen azami dozun ({{value}} {{unit}}) üzerinde.",
       "aboveRange": "Referans aralığın (üst sınır {{value}} {{unit}}) üzerinde.",
       "belowRange": "Referans aralığın veya başlangıç dozunun (alt sınır {{value}} {{unit}}) altında."
+    },
+    "amountUnit": "Birim",
+    "arithmetic": "Hesap adımları",
+    "custom": "Özel konsantrasyon",
+    "customHint": "Konsantrasyonu elde etmek için ilaç miktarını ve son hacmi girin.",
+    "deliveredDose": "Verilen doz",
+    "direction": "Hesaplama",
+    "dose": "Doz",
+    "doseUnit": "Doz birimi",
+    "drug": "İlaç",
+    "enterDose": "Pompa hızını hesaplamak için bir doz girin.",
+    "enterRate": "Verilen dozu hesaplamak için bir pompa hızı girin.",
+    "exact": "Tam değer",
+    "forward": "Doz → mL/h",
+    "reverse": "mL/h → doz",
+    "inputs": "Girdiler",
+    "needConcentration": "Bir hazırlama seçin veya geçerli bir özel konsantrasyon girin.",
+    "noWeightBody": "Hastanın ağırlığını girin. O zamana kadar aşağıdaki formülü kullanın; ağırlık tahmin edilmez.",
+    "noWeightTitle": "Ağırlık yok — hastaya özgü hız yok",
+    "outputUnit": "Doz gösterim birimi",
+    "preparation": "Hazırlama",
+    "preparationSummary": "Hazırlama",
+    "pumpRate": "Pompa hızı",
+    "rate": "Pompa hızı",
+    "reference": "Kaynak referansı",
+    "result": "Sonuç",
+    "roundingNote": "Pompa hızı 0.1 mL/h hassasiyetle gösterilir; hesaplar tam hassasiyeti korur.",
+    "subtitle": "Doz ↔ pompa hızı (mL/h), her hesap adımı gösterilir.",
+    "title": "İnfüzyon hesaplayıcısı",
+    "viewMonograph": "İlaç bilgisini gör →",
+    "weight": "Hasta ağırlığı",
+    "weightFromEpisode": "Geçerli epizottan alındı; bu hastayla karşılaştırıp doğrulayın.",
+    "weightNotNeeded": "Bu sabit doz birimi için gerekli değil.",
+    "weightRequired": "Ağırlığa göre dozlar için gereklidir. Ağırlık olmadan yalnızca formül gösterilir.",
+    "steps": {
+      "weight-multiply": "Ağırlıkla çarp",
+      "per-min-to-per-hour": "Dakikada → saatte",
+      "convert-amount": "Birimleri konsantrasyona uyacak biçimde çevir",
+      "divide-concentration": "Konsantrasyona böl"
     }
   },
   "bolus": {
     "check": "Yükleme dozunu kontrol et ({{unit}})",
-    "checkHint": "İsteğe bağlı: yükleme dozunu girerek yalnızca bu ilacın belgelenmiş yükleme aralığıyla karşılaştırın."
+    "checkHint": "İsteğe bağlı: yükleme dozunu girerek yalnızca bu ilacın belgelenmiş yükleme aralığıyla karşılaştırın.",
+    "dose": "Doz",
+    "noRate": "Boluslar doz, hacim ve süre olarak gösterilir; mL/h birimine çevrilmez.",
+    "optional": "isteğe bağlı",
+    "time": "Süre",
+    "title": "Yükleme / bolus dozu",
+    "volume": "Hacim"
   },
   "drug": {
     "cautions": "Önlemler ve güvenlik",
@@ -174,5 +222,50 @@
       "during": "İnfüzyon sırasında",
       "after": "İnfüzyon durdurulduktan sonra"
     }
+  },
+  "dosing": {
+    "loading": "Yükleme dozu",
+    "max": "En yüksek",
+    "range": "Aralık",
+    "start": "Başlangıç",
+    "titration": "Titrasyon"
+  },
+  "prep": {
+    "amount": "İlaç miktarı",
+    "concentration": "Konsantrasyon",
+    "diluent": "Seyreltici",
+    "finalVolume": "Son hacim"
+  },
+  "titration": {
+    "from": "Başlangıç",
+    "invalid": "Geçerli bir aralık ve adım girin.",
+    "needsWeight": "Tabloyu oluşturmak için hastanın ağırlığını girin.",
+    "note": "Seçilen hazırlama için doz ↔ mL/h referans tablosu. Aralığı ve adımı ayarlayın; bu bir reçete değildir.",
+    "step": "Adım",
+    "title": "Titrasyon tablosu",
+    "to": "Bitiş"
+  },
+  "categories": {
+    "vasoactive-inotrope": "Vazoaktif / inotrop",
+    "icu-sedation-analgesia": "YBÜ sedasyon-analjezi"
+  },
+  "drugNames": {
+    "norepinephrine": "Norepinefrin",
+    "vasopressin": "Vazopressin",
+    "epinephrine": "Epinefrin",
+    "dopamine": "Dopamin",
+    "dobutamine": "Dobutamin",
+    "milrinone": "Milrinon",
+    "levosimendan": "Levosimendan",
+    "phenylephrine": "Fenilefrin",
+    "angiotensin-ii": "Anjiyotensin II",
+    "fentanyl": "Fentanil",
+    "remifentanil": "Remifentanil",
+    "morphine": "Morfin",
+    "hydromorphone": "Hidromorfon",
+    "propofol": "Propofol",
+    "dexmedetomidine": "Deksmedetomidin",
+    "midazolam": "Midazolam",
+    "ketamine": "Ketamin"
   }
 }
