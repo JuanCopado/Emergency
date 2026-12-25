@@ -51,16 +51,15 @@ class CoexistenceTests(unittest.TestCase):
     def test_the_flow_revision_changes_with_the_registry(self):
         from therapeutic_flow import revision
         before=revision()
-        registry=coexistence.registry();registry["rules"][0]["reason"]+=" changed"
-        with tempfile.TemporaryDirectory() as directory:
-            path=Path(directory)/"rules.json";path.write_text(json.dumps(registry))
-            real=Path(coexistence.__file__).resolve().parents[1]/"references/coexistence-rules.json"
-            original=real.read_bytes()
-            try:
-                real.write_bytes(path.read_bytes());changed=revision()
-            finally:
-                real.write_bytes(original)
-        self.assertNotEqual(before,changed);self.assertEqual(before,revision())
+        real=Path(coexistence.__file__).resolve().parents[1]/"references/coexistence-rules.json"
+        read=Path.read_bytes;original=read(real)
+        registry=json.loads(original);registry["rules"][0]["reason"]+=" changed"
+        # Only the read is replaced: writing the versioned registry breaks parallel runs and leaves it altered if interrupted.
+        with patch.object(Path,"read_bytes",lambda path:json.dumps(registry).encode() if path.resolve()==real else read(path)):
+            changed=revision()
+        with patch.object(Path,"read_bytes",lambda path:original if path.resolve()==real else read(path)):
+            self.assertEqual(before,revision())
+        self.assertNotEqual(before,changed);self.assertEqual(before,revision());self.assertEqual(original,read(real))
 
 
 if __name__=="__main__":
