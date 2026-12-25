@@ -2704,13 +2704,17 @@
     "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": [
      "anion-gap",
-     "effective-osmolality"
+     "effective-osmolality",
+     "holliday-segar"
     ]
    },
    "reachable_by_fast": [
+    "heart",
     "anion-gap",
     "effective-osmolality"
    ],

@@ -7,7 +7,7 @@
   "es": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -63,6 +63,10 @@
      "text": "**Hiponatremia sintomática aguda:** la guía pediátrica de fluidos IV de NICE respalda **cloruro sódico al 2,7 % 2 mL/kg, máx. 100 mL, en 10–15 min**; repetir una vez si persisten los síntomas y valorar un tercer bolo tras comprobar el sodio si sigue sintomático. Medir el sodio al menos cada hora durante la corrección aguda. No tratar la encefalopatía hiponatrémica solo con restricción hídrica."
     },
     {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29, publicada el 9 de diciembre de 2015, última actualización del 11 de junio de 2020 | guía del Reino Unido; no es un estándar internacional | hiponatremia que aparece DURANTE la fluidoterapia IV; recién nacidos a término y menores de 16 años | recomendaciones 1.7.3-1.7.5, p. impresas 19-20 / PDF p. 19-20; 3K_K01_NICE_NG29.pdf:** Casos agudos sintomáticos: pedir de inmediato consejo experto (por ejemplo, cuidados intensivos pediátricos) y considerar el bolo al 2,7 % de la línea anterior. Una vez resueltos los síntomas, limitar el ascenso del sodio plasmático a 12 mmol/L en 24 h. [Notas de seguridad, no impresas: 12 mmol/L es un techo, no un objetivo. NG29 no da límite para el periodo anterior a la resolución de los síntomas, y este apartado no está escrito para la hiponatremia ya presente a la llegada. Otras guías pueden fijar un techo más bajo; el límite de RCH está pendiente de su original.]"
+    },
+    {
      "source": "134ec901",
      "text": "**Hipoglucemia grave:** si la corrección enteral no es segura o posible, glucosa al 10 % **2 mL/kg IV/IO**; volver a comprobar pronto y continuar con hidratos de carbono de absorción lenta o fluido de mantenimiento con glucosa mientras se trata la causa. La vía pediátrica del estado epiléptico conserva su regla HSE separada de glucosa al 10 % 3 mL/kg y no debe fusionarse en silencio."
     },
@@ -79,7 +83,7 @@
   "pt": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -135,6 +139,10 @@
      "text": "**Hiponatremia sintomática aguda:** a orientação pediátrica NICE de fluidos IV suporta **cloreto de sódio a 2,7 % 2 mL/kg, máx. 100 mL, em 10–15 min**; repetir uma vez se os sintomas persistirem e ponderar um terceiro bólus após verificar o sódio se continuar sintomático. Medir o sódio pelo menos de hora a hora durante a correção aguda. Não tratar a encefalopatia hiponatrémica apenas com restrição hídrica."
     },
     {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29, publicada a 9 de dezembro de 2015, última atualização de 11 de junho de 2020 | orientação do Reino Unido; não é um padrão internacional | hiponatremia que surge DURANTE a fluidoterapia IV; recém-nascidos de termo e menores de 16 anos | recomendações 1.7.3-1.7.5, p. impressas 19-20 / PDF p. 19-20; 3K_K01_NICE_NG29.pdf:** Casos agudos sintomáticos: pedir de imediato aconselhamento especializado (por exemplo, cuidados intensivos pediátricos) e considerar o bólus a 2,7 % da linha anterior. Depois de resolvidos os sintomas, limitar a subida do sódio plasmático a 12 mmol/L em 24 h. [Notas de segurança, não impressas: 12 mmol/L é um teto, não um alvo. A NG29 não dá limite para o período anterior à resolução dos sintomas, e esta secção não está escrita para a hiponatremia já presente à chegada. Outras orientações podem fixar um teto mais baixo; o limite da RCH aguarda o original.]"
+    },
+    {
      "source": "134ec901",
      "text": "**Hipoglicemia grave:** se a correção entérica não for segura ou possível, glicose a 10 % **2 mL/kg IV/IO**; reavaliar rapidamente e continuar com hidratos de carbono de absorção lenta ou fluido de manutenção com glicose enquanto se trata a causa. A via pediátrica do estado de mal epilético mantém a sua regra HSE separada de glicose a 10 % 3 mL/kg e não deve ser fundida silenciosamente."
     },
@@ -151,7 +159,7 @@
   "zh": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -207,6 +215,10 @@
      "text": "**急性有症状低钠血症：**NICE 儿科静脉补液指南支持 **2.7% 氯化钠 2 mL/kg，最大 100 mL，用时 10--15 min**；症状持续可重复一次，若仍有症状，查血钠后考虑第三次推注。急性纠正期间至少每小时测血钠。不要只靠限液治疗低钠性脑病。"
     },
     {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29，发布于 2015 年 十二月 9 日，最后更新于 2020 年 六月 11 日 | 英国指南；非国际标准 | 静脉补液期间（而非之前）发生的低钠血症；足月新生儿及 16 岁以下儿童 | 建议 1.7.3-1.7.5，印刷版第 19-20 页 / PDF 第 19-20 页；3K_K01_NICE_NG29.pdf：**急性有症状病例：立即寻求专家意见（例如儿科重症监护），并考虑上一行的 2.7% 推注。症状缓解后，将血浆钠的升幅限制在 24 h 内 12 mmol/L。[安全提示，未印载：12 mmol/L 是上限，不是目标。NG29 未给出症状缓解之前的限值，且本节不是针对就诊时已存在的低钠血症编写的。其他指南可能设定更低的上限；RCH 的限值尚待其原文。]"
+    },
+    {
      "source": "134ec901",
      "text": "**严重低血糖：**若肠内纠正不安全或不可行，10% 葡萄糖 **2 mL/kg 静脉/骨内注射**；及时复查，随后给予缓释碳水化合物或含葡萄糖的维持液，同时治疗病因。儿科癫痫持续状态路径保留其单独的 HSE 10% 葡萄糖 3 mL/kg 规则，不得在不说明的情况下合并。"
     },
@@ -223,7 +235,7 @@
   "fr": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -279,6 +291,10 @@
      "text": "**Hyponatrémie aiguë symptomatique :** la recommandation pédiatrique NICE sur les solutés IV soutient **chlorure de sodium 2.7% 2 mL/kg, max 100 mL, en 10--15 min** ; répéter une fois si les symptômes persistent et envisager un troisième bolus après contrôle de la natrémie si toujours symptomatique. Mesurer la natrémie au moins toutes les heures pendant la correction aiguë. Ne pas traiter l'encéphalopathie hyponatrémique par la seule restriction hydrique."
     },
     {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29, publiée le 9 décembre 2015, dernière mise à jour le 11 juin 2020 | recommandation du Royaume-Uni ; pas une norme internationale | hyponatrémie survenant PENDANT une perfusion IV de solutés ; nouveau-nés à terme et enfants de moins de 16 ans | recommandations 1.7.3-1.7.5, p. imprimées 19-20 / PDF p. 19-20 ; 3K_K01_NICE_NG29.pdf :** Cas aigus symptomatiques : demander immédiatement un avis d'expert (par exemple, réanimation pédiatrique) et envisager le bolus à 2.7% de la ligne précédente. Une fois les symptômes résolus, limiter la hausse du sodium plasmatique à 12 mmol/L en 24 h. [Notes de sécurité, non imprimées : 12 mmol/L est un plafond, pas une cible. NG29 ne donne aucune limite pour la période précédant la résolution des symptômes, et cette section n'est pas écrite pour une hyponatrémie déjà présente à l'arrivée. D'autres recommandations peuvent fixer un plafond plus bas ; la limite de RCH est en attente de son original.]"
+    },
+    {
      "source": "134ec901",
      "text": "**Hypoglycémie grave :** si la correction entérale est dangereuse/impossible, glucose 10% **2 mL/kg IV/IO** ; recontrôler rapidement puis poursuivre avec des glucides à libération lente ou un soluté d'entretien glucosé tout en traitant la cause. Le parcours pédiatrique de l'état de mal épileptique conserve sa règle HSE distincte de glucose 10% 3 mL/kg et ne doit pas être fusionné en silence."
     },
@@ -295,7 +311,7 @@
   "de": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -351,6 +367,10 @@
      "text": "**Akute symptomatische Hyponatriämie:** die pädiatrische NICE-Leitlinie zur IV-Flüssigkeit stützt **Natriumchlorid 2.7% 2 mL/kg, max. 100 mL, über 10--15 min**; bei anhaltenden Symptomen einmal wiederholen und bei weiter bestehenden Symptomen nach Natriumkontrolle einen dritten Bolus erwägen. Natrium während der akuten Korrektur mindestens stündlich messen. Hyponatriämische Enzephalopathie nicht allein mit Flüssigkeitsrestriktion behandeln."
     },
     {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29, veröffentlicht am 9. Dezember 2015, zuletzt aktualisiert am 11. Juni 2020 | Leitlinie des Vereinigten Königreichs; kein internationaler Standard | Hyponatriämie, die WÄHREND einer IV-Flüssigkeitstherapie auftritt; reife Neugeborene und Kinder unter 16 Jahren | Empfehlungen 1.7.3-1.7.5, gedruckte S. 19-20 / PDF S. 19-20; 3K_K01_NICE_NG29.pdf:** Akute symptomatische Fälle: sofort fachärztlichen Rat einholen (zum Beispiel pädiatrische Intensivmedizin) und den Bolus mit 2.7% aus der vorherigen Zeile erwägen. Nach Abklingen der Symptome den Anstieg des Plasmanatriums auf 12 mmol/L in 24 h begrenzen. [Sicherheitshinweise, nicht gedruckt: 12 mmol/L ist eine Obergrenze, kein Zielwert. NG29 nennt keine Grenze für die Zeit vor Abklingen der Symptome, und dieser Abschnitt ist nicht für eine bereits bei Ankunft bestehende Hyponatriämie geschrieben. Andere Leitlinien können eine niedrigere Obergrenze festlegen; der RCH-Grenzwert steht aus, bis das Original vorliegt.]"
+    },
+    {
      "source": "134ec901",
      "text": "**Schwere Hypoglykämie:** wenn eine enterale Korrektur unsicher/unmöglich ist, Glucose 10% **2 mL/kg IV/IO**; zeitnah erneut kontrollieren und mit langsam resorbierbaren Kohlenhydraten oder glucosehaltiger Erhaltungsinfusion fortfahren, während die Ursache behandelt wird. Der pädiatrische Status-epilepticus-Pfad behält seine eigene HSE-Regel Glucose 10% 3 mL/kg und darf nicht stillschweigend zusammengeführt werden."
     },
@@ -367,7 +387,7 @@
   "it": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -423,6 +443,10 @@
      "text": "**Iponatriemia acuta sintomatica:** la linea guida pediatrica NICE sui fluidi EV supporta **sodio cloruro 2.7% 2 mL/kg, max 100 mL, in 10--15 min**; ripetere una volta se i sintomi persistono e considerare un terzo bolo dopo aver controllato la natriemia se ancora sintomatico. Misurare la natriemia almeno ogni ora durante la correzione acuta. Non trattare l'encefalopatia iponatriemica con la sola restrizione idrica."
     },
     {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29, pubblicata il 9 dicembre 2015, ultimo aggiornamento 11 giugno 2020 | linea guida del Regno Unito; non è uno standard internazionale | iponatriemia che insorge DURANTE la fluidoterapia EV; neonati a termine e minori di 16 anni | raccomandazioni 1.7.3-1.7.5, p. stampate 19-20 / PDF p. 19-20; 3K_K01_NICE_NG29.pdf:** Casi acuti sintomatici: chiedere immediatamente il parere di un esperto (per esempio, terapia intensiva pediatrica) e considerare il bolo al 2.7% della riga precedente. Una volta risolti i sintomi, limitare l'aumento del sodio plasmatico a 12 mmol/L in 24 h. [Note di sicurezza, non stampate: 12 mmol/L è un tetto, non un obiettivo. NG29 non indica un limite per il periodo che precede la risoluzione dei sintomi, e questa sezione non è scritta per l'iponatriemia già presente all'arrivo. Altre linee guida possono fissare un tetto più basso; il limite di RCH è in attesa dell'originale.]"
+    },
+    {
      "source": "134ec901",
      "text": "**Ipoglicemia grave:** se la correzione enterale non è sicura/possibile, glucosio 10% **2 mL/kg EV/IO**; ricontrollare rapidamente e proseguire con carboidrati a lento rilascio o fluido di mantenimento glucosato mentre si tratta la causa. Il percorso pediatrico dello stato epilettico mantiene la sua regola HSE separata di glucosio 10% 3 mL/kg e non deve essere unificato in silenzio."
     },
@@ -439,7 +463,7 @@
   "ru": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -495,6 +519,10 @@
      "text": "**Острая симптомная гипонатриемия:** педиатрическое руководство NICE по в/в инфузионной терапии поддерживает **натрия хлорид 2.7% 2 mL/kg, макс. 100 mL, за 10--15 min**; повторить один раз при сохранении симптомов и рассмотреть третий болюс после проверки натрия, если симптомы сохраняются. Измерять натрий не реже одного раза в час во время острой коррекции. Не лечить гипонатриемическую энцефалопатию только ограничением жидкости."
     },
     {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29, опубликовано 9 декабря 2015, последнее обновление 11 июня 2020 | руководство Великобритании; не международный стандарт | гипонатриемия, возникшая ВО ВРЕМЯ в/в инфузионной терапии; доношенные новорождённые и дети младше 16 лет | рекомендации 1.7.3-1.7.5, печатные с. 19-20 / PDF с. 19-20; 3K_K01_NICE_NG29.pdf:** Острые случаи с симптомами: немедленно получить консультацию эксперта (например, детская реанимация) и рассмотреть болюс 2.7% из предыдущей строки. После исчезновения симптомов ограничить повышение натрия плазмы до 12 mmol/L за 24 h. [Примечания по безопасности, не напечатаны: 12 mmol/L — это верхний предел, а не цель. NG29 не указывает предела для периода до исчезновения симптомов, и этот раздел не написан для гипонатриемии, уже имевшейся при поступлении. Другие руководства могут устанавливать более низкий предел; предел RCH ожидает получения оригинала.]"
+    },
+    {
      "source": "134ec901",
      "text": "**Тяжёлая гипогликемия:** если энтеральная коррекция небезопасна/невозможна, глюкоза 10% **2 mL/kg в/в/в/к**; быстро перепроверить и продолжить медленно усваиваемыми углеводами или глюкозосодержащим поддерживающим раствором, одновременно устраняя причину. Педиатрический алгоритм эпилептического статуса сохраняет своё отдельное правило HSE глюкоза 10% 3 mL/kg, и его нельзя молча объединять."
     },
@@ -511,7 +539,7 @@
   "tr": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -567,6 +595,10 @@
      "text": "**Akut semptomatik hiponatremi:** NICE pediatrik IV sıvı kılavuzu **sodyum klorür 2.7% 2 mL/kg, maks 100 mL, 10--15 min içinde** önerir; semptomlar sürerse bir kez tekrarlayın ve hâlâ semptomatikse sodyumu kontrol ettikten sonra üçüncü bir bolusu düşünün. Akut düzeltme sırasında sodyumu en az saatte bir ölçün. Hiponatremik ensefalopatiyi yalnızca sıvı kısıtlamasıyla tedavi etmeyin."
     },
     {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29, yayın 9 Aralık 2015, son güncelleme 11 Haziran 2020 | Birleşik Krallık kılavuzu; uluslararası bir standart değildir | IV sıvı tedavisi SIRASINDA gelişen hiponatremi; term yenidoğanlar ve 16 yaş altı çocuklar | öneriler 1.7.3-1.7.5, basılı s. 19-20 / PDF s. 19-20; 3K_K01_NICE_NG29.pdf:** Akut semptomatik olgular: derhal uzman görüşü alın (örneğin çocuk yoğun bakım) ve önceki satırdaki 2.7% bolusu düşünün. Semptomlar düzeldikten sonra plazma sodyumundaki artışı 24 h içinde 12 mmol/L ile sınırlayın. [Güvenlik notları, basılı değil: 12 mmol/L bir hedef değil, üst sınırdır. NG29 semptomlar düzelmeden önceki dönem için sınır vermez ve bu bölüm başvuru sırasında zaten var olan hiponatremi için yazılmamıştır. Diğer kılavuzlar daha düşük bir üst sınır koyabilir; RCH sınırı için özgün belge beklenmektedir.]"
+    },
+    {
      "source": "134ec901",
      "text": "**Ağır hipoglisemi:** enteral düzeltme güvensiz/imkânsızsa glukoz 10% **2 mL/kg IV/IO**; nedeni tedavi ederken hızla yeniden kontrol edin ve yavaş salınımlı karbonhidrat veya glukoz içeren idame sıvısıyla devam edin. Pediatrik status epileptikus yolu kendi ayrı HSE glukoz 10% 3 mL/kg kuralını korur ve sessizce birleştirilmemelidir."
     },
@@ -583,7 +615,7 @@
   "id": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -639,6 +671,10 @@
      "text": "**Hiponatremia simtomatik akut:** panduan cairan IV pediatrik NICE mendukung **natrium klorida 2.7% 2 mL/kg, maks 100 mL, selama 10--15 min**; ulangi sekali bila gejala menetap dan pertimbangkan bolus ketiga setelah memeriksa natrium bila masih simtomatik. Ukur natrium setidaknya setiap jam selama koreksi akut. Jangan mengobati ensefalopati hiponatremik hanya dengan restriksi cairan."
     },
     {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29, terbit 9 Desember 2015, terakhir diperbarui 11 Juni 2020 | panduan Inggris Raya; bukan standar internasional | hiponatremia yang timbul SELAMA terapi cairan IV; neonatus cukup bulan dan anak di bawah 16 tahun | rekomendasi 1.7.3-1.7.5, hal. cetak 19-20 / PDF hal. 19-20; 3K_K01_NICE_NG29.pdf:** Kasus akut simtomatik: segera minta saran ahli (misalnya, perawatan intensif anak) dan pertimbangkan bolus 2.7% pada baris sebelumnya. Setelah gejala hilang, batasi kenaikan natrium plasma hingga 12 mmol/L dalam 24 h. [Catatan keselamatan, tidak tercetak: 12 mmol/L adalah batas atas, bukan target. NG29 tidak memberikan batas untuk periode sebelum gejala hilang, dan bagian ini tidak ditulis untuk hiponatremia yang sudah ada saat datang. Panduan lain dapat menetapkan batas atas yang lebih rendah; batas RCH masih menunggu dokumen aslinya.]"
+    },
+    {
      "source": "134ec901",
      "text": "**Hipoglikemia berat:** bila koreksi enteral tidak aman/tidak mungkin, glukosa 10% **2 mL/kg IV/IO**; periksa ulang segera dan lanjutkan dengan karbohidrat lepas lambat atau cairan rumatan berisi glukosa sambil mengobati penyebabnya. Jalur status epileptikus pediatrik mempertahankan aturan HSE tersendiri glukosa 10% 3 mL/kg dan tidak boleh digabungkan secara diam-diam."
     },
@@ -655,7 +691,7 @@
   "ja": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -711,6 +747,10 @@
      "text": "**急性症候性低ナトリウム血症：** NICE の小児輸液ガイドラインは **2.7% 塩化ナトリウム 2 mL/kg、最大 100 mL、10--15 min かけて** を支持する。症状が持続すれば 一回反復し、なお症候性であればナトリウムを確認した後に 三回目のボーラスを検討する。急性期の補正中は少なくとも一時間ごとにナトリウムを測定する。低ナトリウム血症性脳症を水分制限のみで治療しないこと。"
     },
     {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29、2015 年 十二月 9 日発行、最終更新 2020 年 六月 11 日 | 英国のガイドライン；国際標準ではない | 静脈輸液の施行「中」に発生した低ナトリウム血症；正期産新生児および 16 歳未満の小児 | 推奨 1.7.3-1.7.5、印刷版 19-20 ページ / PDF 19-20 ページ；3K_K01_NICE_NG29.pdf：** 急性症候性の症例：直ちに専門家（例：小児集中治療）の助言を求め、前の行の 2.7% ボーラスを考慮する。症状が消失した後は、血漿ナトリウムの上昇を 24 h で 12 mmol/L までに制限する。[安全上の注記、印刷なし：12 mmol/L は上限であり、目標ではない。NG29 は症状消失前の期間の限度を示しておらず、この節は来院時にすでに存在する低ナトリウム血症を対象に書かれたものではない。他のガイドラインはより低い上限を定めている場合がある；RCH の限度は原本の確認待ちである。]"
+    },
+    {
      "source": "134ec901",
      "text": "**重度低血糖：** 経腸での補正が安全でない/不可能な場合、10% ブドウ糖 **2 mL/kg 静注/骨髄内投与**。速やかに再測定し、原因を治療しながら、吸収の遅い炭水化物またはブドウ糖含有維持輸液で継続する。小児てんかん重積状態の経路は独自の HSE 10% ブドウ糖 3 mL/kg の規則を保持しており、黙って統合してはならない。"
     },
@@ -727,7 +767,7 @@
   "ko": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -783,6 +823,10 @@
      "text": "**급성 증상성 저나트륨혈증:** NICE 소아 정맥 수액 지침은 **2.7% 염화나트륨 2 mL/kg, 최대 100 mL, 10--15 min에 걸쳐**를 지지한다. 증상이 지속되면 한 번 반복하고, 여전히 증상이 있으면 나트륨을 확인한 후 세 번째 일시 주입을 고려한다. 급성 교정 중에는 최소 매시간 나트륨을 측정한다. 저나트륨혈증성 뇌병증을 수분 제한만으로 치료하지 않는다."
     },
     {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29, 2015년 십이월 9일 발행, 최종 업데이트 2020년 유월 11일 | 영국 지침; 국제 표준 아님 | 정맥 수액 요법 \"중에\" 발생한 저나트륨혈증; 만삭 신생아 및 16세 미만 소아 | 권고 1.7.3-1.7.5, 인쇄본 19-20쪽 / PDF 19-20쪽; 3K_K01_NICE_NG29.pdf:** 급성 증상성 사례: 즉시 전문가 조언을 구하고(예: 소아 중환자 진료) 앞줄의 2.7% 일시 주입을 고려한다. 증상이 해소된 후에는 혈장 나트륨 상승을 24 h 동안 12 mmol/L로 제한한다. [안전 참고, 인쇄되지 않음: 12 mmol/L는 상한이며 목표가 아니다. NG29는 증상이 해소되기 전 기간의 한도를 제시하지 않으며, 이 절은 내원 시 이미 존재하는 저나트륨혈증을 위해 작성된 것이 아니다. 다른 지침은 더 낮은 상한을 정할 수 있다; RCH 한도는 원본 확인 대기 중이다.]"
+    },
+    {
      "source": "134ec901",
      "text": "**중증 저혈당:** 장관 교정이 안전하지 않거나 불가능하면 10% 포도당 **2 mL/kg 정맥/골내 투여**. 신속히 재확인하고, 원인을 치료하면서 흡수가 느린 탄수화물 또는 포도당 함유 유지 수액으로 이어간다. 소아 뇌전증 지속 상태 경로는 별도의 HSE 10% 포도당 3 mL/kg 규칙을 유지하며, 임의로 통합해서는 안 된다."
     },
@@ -799,7 +843,7 @@
   "hi": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -855,6 +899,10 @@
      "text": "**तीव्र लक्षणात्मक हाइपोनेट्रेमिया:** NICE बाल चिकित्सा IV तरल मार्गदर्शन **सोडियम क्लोराइड 2.7% 2 mL/kg, अधिकतम 100 mL, 10--15 min में** का समर्थन करता है; लक्षण बने रहने पर एक बार दोहराएँ और अभी भी लक्षणात्मक होने पर सोडियम जाँचने के बाद तीसरे बोलस पर विचार करें। तीव्र सुधार के दौरान कम से कम हर घंटे सोडियम मापें। हाइपोनेट्रेमिक एन्सेफैलोपैथी का उपचार केवल तरल प्रतिबंध से न करें।"
     },
     {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29, प्रकाशित 9 दिसंबर 2015, अंतिम अद्यतन 11 जून 2020 | यूनाइटेड किंगडम का दिशानिर्देश; अंतर्राष्ट्रीय मानक नहीं | IV तरल चिकित्सा के \"दौरान\" होने वाला हाइपोनेट्रेमिया; पूर्ण अवधि के नवजात और 16 वर्ष से कम आयु के बच्चे | सिफ़ारिशें 1.7.3-1.7.5, मुद्रित पृ. 19-20 / PDF पृ. 19-20; 3K_K01_NICE_NG29.pdf:** तीव्र लक्षणात्मक मामले: तुरंत विशेषज्ञ की सलाह लें (उदाहरण के लिए, बाल गहन चिकित्सा) और पिछली पंक्ति के 2.7% बोलस पर विचार करें। लक्षण ठीक हो जाने के बाद, प्लाज़्मा सोडियम की वृद्धि को 24 h में 12 mmol/L तक सीमित रखें। [सुरक्षा टिप्पणियाँ, मुद्रित नहीं: 12 mmol/L ऊपरी सीमा है, लक्ष्य नहीं। NG29 लक्षण ठीक होने से पहले की अवधि के लिए कोई सीमा नहीं देता, और यह अनुभाग आगमन के समय पहले से मौजूद हाइपोनेट्रेमिया के लिए नहीं लिखा गया है। अन्य दिशानिर्देश इससे कम ऊपरी सीमा तय कर सकते हैं; RCH की सीमा उसके मूल दस्तावेज़ की प्रतीक्षा में है।]"
+    },
+    {
      "source": "134ec901",
      "text": "**गंभीर हाइपोग्लाइसीमिया:** यदि एंटरल सुधार असुरक्षित/असंभव है, तो ग्लूकोज 10% **2 mL/kg IV/IO**; तुरंत पुनः जाँचें और कारण का उपचार करते हुए धीमी गति से अवशोषित कार्बोहाइड्रेट या ग्लूकोज-युक्त रखरखाव तरल के साथ जारी रखें। बाल चिकित्सा स्टेटस एपिलेप्टिकस मार्ग अपना अलग HSE ग्लूकोज 10% 3 mL/kg नियम बनाए रखता है और इसे चुपचाप विलय नहीं किया जाना चाहिए।"
     },
@@ -871,7 +919,7 @@
   "ar": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -925,6 +973,10 @@
     {
      "source": "042d823d",
      "text": "**نقص صوديوم الدم العرضي الحاد:** يدعم إرشاد NICE للسوائل الوريدية لدى الأطفال **كلوريد الصوديوم 2.7% بمقدار 2 mL/kg، بحد أقصى 100 mL، خلال 10--15 min**؛ كرّره مرة واحدة إذا استمرت الأعراض، وفكّر في دفعة ثالثة بعد فحص الصوديوم إذا بقيت الأعراض. قِس الصوديوم كل ساعة على الأقل أثناء التصحيح الحاد. لا تعالج اعتلال الدماغ الناجم عن نقص صوديوم الدم بتقييد السوائل وحده."
+    },
+    {
+     "source": "7cb36810",
+     "text": "**3L-EL05 | NICE NG29، نُشر في 9 ديسمبر 2015، آخر تحديث 11 يونيو 2020 | إرشاد المملكة المتحدة؛ ليس معيارًا دوليًا | نقص صوديوم الدم الذي ينشأ أثناء العلاج بالسوائل الوريدية (وليس قبله)؛ حديثو الولادة بتمام الحمل والأطفال دون 16 سنة | التوصيات 1.7.3-1.7.5، الصفحتان المطبوعتان 19-20 / PDF ص. 19-20؛ 3K_K01_NICE_NG29.pdf:** الحالات الحادة المصحوبة بأعراض: اطلب مشورة خبير فورًا (مثل العناية المركزة للأطفال) وفكّر في دفعة 2.7% الواردة في السطر السابق. بعد زوال الأعراض، اجعل ارتفاع صوديوم البلازما لا يتجاوز 12 mmol/L خلال 24 h. [ملاحظات سلامة، غير مطبوعة: 12 mmol/L حد أعلى وليس هدفًا. لا يذكر NG29 حدًا للفترة السابقة لزوال الأعراض، ولم يُكتب هذا القسم لنقص صوديوم الدم الموجود أصلًا عند الوصول. قد تضع إرشادات أخرى حدًا أعلى أدنى من ذلك؛ وحد RCH في انتظار نصه الأصلي.]"
     },
     {
      "source": "134ec901",
