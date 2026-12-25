@@ -35,8 +35,10 @@ Antigravity (`gemini-4-hydrogen-high`), aislado y sin el repositorio, con una co
 - Primera, sobre `b85d6649`: control 8 de 8. Las 38 líneas quitadas eran idénticas a la copia que queda. Cuatro hallazgos, ninguno de pérdida de contenido: tres frases de esta acta y tres líneas en blanco seguidas. Corregidos en `83efa469`, junto con un recuento de líneas que el auditor no podía comprobar (1413 por 1412).
 - Segunda, sobre `83efa469`: control 8 de 8. Sin hallazgos. Dictamen favorable.
 
-El auditor no pudo comprobar lo que pide el repositorio entero: que la prueba se ejecuta (en local, 5 casos correctos) y qué más toca el cambio (esta acta, una frase de `STATE.md` y sus huellas).
+El auditor no pudo comprobar lo que pide el repositorio entero: que la prueba se ejecuta (en local, 5 casos correctos) y qué más toca el cambio (solo esta acta).
 
 ## Después de la comprobación
 
-Las cifras y los números de línea de esta acta son sobre el tronco `fbc1ee68`. El tronco añadió después entradas nuevas (PR #384, #289 y #393, hasta `bc57d817`), ninguna copia de otra; el archivo tiene por eso más líneas que las que cuenta esta acta. Las 38 líneas quitadas son las mismas. `STATE.md` avisa de la regla en su última línea.
+Las cifras y los números de línea de esta acta son sobre el tronco `fbc1ee68`. El tronco añadió después entradas nuevas (PR #384, #289, #393, #391, #397 y #399, hasta `802543fe`), ninguna copia de otra; el archivo tiene por eso más líneas que las que cuenta esta acta. Las 38 líneas quitadas son las mismas.
+
+La entrada de este cambio no va en la primera línea del archivo, sino junto a las del 25/12: en la primera chocaba con la entrada que cada rama nueva añade ahí. `STATE.md` no se toca: la frase que un commit anterior de esta rama le añadió se retiró, porque obligaba a regenerar las huellas y chocaba con cada fusión del tronco.
