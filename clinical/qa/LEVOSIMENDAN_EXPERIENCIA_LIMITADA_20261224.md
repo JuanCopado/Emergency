@@ -12,4 +12,8 @@ Decisión del propietario, 24/12/2026, 20:03 (Bogotá): añadir al canon y a la 
 
 No es una contraindicación. La dosis de carga de 6 µg/kg con vasoactivos intravenosos (4.2) ya figuraba y no cambia. Tampoco cambian preparación, cálculos ni plazos. En la app es una precaución más, en 14 idiomas, como borrador sin revisión médica.
 
-Auditoría independiente: pendiente. Fusión: no autorizada.
+Auditoría independiente, Gemini Hydrogen High, 24/12/2026, 20:16 (Bogotá), sobre `6bbed174`: **FAVORABLE**, solo menores por este cambio; 13 traducciones fieles, que coinciden con las del repositorio, y 6 de 6 errores de control detectados. Después solo cambia este registro.
+
+Previo y sin decidir, que clasifica como mayor: uso solo hospitalario, en unidad con monitorización y experiencia con inotrópicos (4.2); vía exclusivamente intravenosa, periférica o central (4.2); experiencia limitada en espera de trasplante cardíaco (4.4). En la app, la precaución por arritmias no repite la taquicardia, que sí figura como contraindicación (4.3).
+
+Fusión: no autorizada.
