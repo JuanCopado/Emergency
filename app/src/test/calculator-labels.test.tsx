@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Calculator from '../pages/Calculator';
-import { drugs } from '../data';
 import i18n, { LANGUAGES, resources } from '../i18n';
 import en from '../i18n/locales/en.json';
 import sameAsEnglish from '../i18n/locales/same-as-english.json';
