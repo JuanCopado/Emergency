@@ -44,7 +44,7 @@ El motor sirve para niños después del periodo neonatal (alcance de `pediatric-
 
 ## Discrepancias de dosis halladas, sin tocar
 
-Correcciones propuestas, sin decidir, en `PEDIATRIC_BOLUS_DOSES_20261225.md`.
+Corregidas y aceptadas por el propietario después, el mismo día: `PEDIATRIC_BOLUS_DOSES_20261225.md`.
 
 | ID | Entrada | Hallazgo |
 |---|---|---|

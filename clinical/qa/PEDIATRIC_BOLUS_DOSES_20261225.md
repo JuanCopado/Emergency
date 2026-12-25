@@ -4,11 +4,15 @@
 
 Encargo del Dr. Juan Copado Ceballos, 25/12/2026: «sí, prepara las cuatro correcciones de dosis en un PR en borrador». Continúa `PEDIATRIC_BOLUS_WEIGHT_ONLY_20261225.md`. La app no usa este motor.
 
-**Estado: las cuatro son propuestas, sin decidir.** El encargo autoriza prepararlas, no las acepta ni autoriza la fusión.
+**Decisión, PED-BOL-09 a 12:** el propietario respondió «1 si 2 si» el 25/12/2026 en la sesión de trabajo. La pregunta 1, sobre la versión `38e1ffc2` del PR #406, era:
 
-## Propuestas
+> ¿Aceptas las cuatro dosis propuestas, PED-BOL-09 (succinilcolina), 10 (rocuronio), 11 (ketamina) y 12 (magnesio), para el PR 406, que seguiría en borrador y sin fusionar? (SÍ/NO)
 
-| ID | Entrada | Antes | Propuesta |
+La pregunta 2 trataba del límite de tiempo de la CI. La aceptación no cambia el estado clínico ni autoriza la fusión o el uso asistencial.
+
+## Dosis aceptadas
+
+| ID | Entrada | Antes | Ahora |
 |---|---|---|---|
 | PED-BOL-09 | Succinilcolina IV | 1–2 mg/kg de 1 a 11 años; sin dosis en el resto | **1 a 11 meses: 2 mg/kg.** 1 a 11 años: 1–2 mg/kg, igual. **12 a 17 años: 1 mg/kg** |
 | PED-BOL-10 | Rocuronio IV | 1–2 mg/kg | **1,2–1,6 mg/kg** |
@@ -21,12 +25,12 @@ Las cuatro muestran además sus precauciones junto a la dosis.
 
 ## En qué se apoya cada una
 
-- **PED-BOL-09.** AEMPS 84088: 2 mg/kg antes del año, 1–2 mg/kg de 1 a 12 años y 1 mg/kg después de los 12. FDA (Quelicin): 2 mg/kg en lactantes y niños pequeños, 1 mg/kg en mayores y adolescentes. INFARMED (Aguettant): por encima de los 12 años, como el adulto, 1 mg/kg; **esa jeringa precargada no debe usarse antes de los 12 años**, porque su graduación no permite medir la dosis. **Interpretación:** a los 12 años justos se propone 1 mg/kg, que cumple las dos bandas de la AEMPS.
+- **PED-BOL-09.** AEMPS 84088: 2 mg/kg antes del año, 1–2 mg/kg de 1 a 12 años y 1 mg/kg después de los 12. FDA (Quelicin): 2 mg/kg en lactantes y niños pequeños, 1 mg/kg en mayores y adolescentes. INFARMED (Aguettant): por encima de los 12 años, como el adulto, 1 mg/kg; **esa jeringa precargada no debe usarse antes de los 12 años**, porque su graduación no permite medir la dosis. **Interpretación:** a los 12 años justos se da 1 mg/kg, que cumple las dos bandas de la AEMPS.
 - **PED-BOL-10.** RCH, vía aérea urgente: 1,2–1,6 mg/kg, el rango que ya eligió `pediatric-airway-rsi`. **Es uso fuera de ficha:** AEMPS 70315, INFARMED (Aguettant) y FDA no recomiendan rocuronio en la secuencia rápida pediátrica.
 - **PED-BOL-11.** RCH, vía aérea urgente: 0,5–2 mg/kg, y pide reducir mucho la dosis en el niño inestable. Las fichas de AEMPS 47034 e INFARMED (Hikma) empiezan en 1 mg/kg para anestesia: la parte de 0,5 a 1 mg/kg sale solo de RCH.
 - **PED-BOL-12.** Rango: ERC 2025. Máximo de 2 g por dosis: AEMPS 78350 y 23622, en hipomagnesemia pediátrica, con 25–50 mg/kg. RCH pone 8 mmol, unos 1970 mg, en 2–4 h y antes si los síntomas son graves. Velocidad máxima: AEMPS 89749 e INFARMED (Basi).
 
-## Lo que conviene saber antes de decidir
+## Lo que se expuso antes de decidir
 
 - **Cita sustituida:** la succinilcolina, el rocuronio y la ketamina citaban un protocolo de Malasia que nadie pudo comprobar aquí. Ahora citan las fuentes de arriba.
 - **Ketamina, velocidad:** las fichas piden ponerla en 60 segundos porque más rápido puede deprimir la respiración. RCH no da velocidad en intubación urgente. No se ha añadido.
