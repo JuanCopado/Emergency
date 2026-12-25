@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 105,
-  "dose_statements": 2135,
+  "dose_statements": 2147,
   "cited": 677,
-  "pending_fields": 1458,
+  "pending_fields": 1470,
   "by_support": {
    "all_cited_in_bullet": 9,
    "module_primary_source_only": 96,
@@ -835,8 +835,8 @@
    "module_id": "pediatric-hematology-oncology-emergencies",
    "registry_primary_source": "RCH/PIC Fever and suspected/confirmed neutropenia + Hyperleukocytosis updated Oct 2025 + Sickle cell disease + PCH rasburicase monograph",
    "registry_status": "green",
-   "bullets": 20,
-   "dose_statements": 12,
+   "bullets": 30,
+   "dose_statements": 20,
    "cited": 3,
    "pending_evidence_fields": [
     "**Febrile neutropenia is a medical emergency.** RCH defines fever as a single temperature >=38.5 °C or >=38.0 °C sustained for 1 h, and neutropenia as ANC <500/mm3 or <1000/mm3 with predicted fall to <500/mm3 within 48 h",
@@ -844,10 +844,18 @@
     "RCH clinically stable first-line: piperacillin-tazobactam **100 mg/kg IV every 6 h, max 4 g/dose** (dose refers to piperacillin component). Non-life-threatening penicillin allergy: cefepime **50 mg/kg IV q8h, max 2 g** p",
     "Immediate/life-threatening beta-lactam allergy: RCH uses ciprofloxacin **10 mg/kg IV q12h, max 400 mg** plus vancomycin **15 mg/kg IV q6h, max 500 mg**, with therapeutic drug monitoring. Local resistance/allergy expertis",
     "Systemic compromise/sepsis, high-risk cancer treatment or inpatient-onset FN: add amikacin **22.5 mg/kg IV q24h** (or **18 mg/kg if >10 y**), max **1.5 g**, with drug-level/renal monitoring. Do not co-infuse aminoglycosi",
+    "**3Q-HO01 | International Pediatric Fever and Neutropenia Guideline 2023 | children with cancer or haematopoietic cell transplantation | other guideline position, not selected over RCH | grades printed with each item | p",
     "Hyperleukocytosis supportive care (RCH 2025): hyperhydrate at **125 mL/m2/h or about double maintenance** using **0.9% sodium chloride + 5% glucose without added potassium**; monitor FBE/electrolytes/calcium-magnesium-ph",
     "If red cells are essential in hyperleukocytosis, discuss with oncology and use small aliquots; RCH limits transfusion to about **5--10 mL/kg** to reduce hyperviscosity risk. Rasburicase/allopurinol and cytoreduction are ",
+    "**3Q-HO03 | BSH 2025 (United Kingdom) | TLS definition and prevention | children with haematological malignancy | 2C (recommendations); doses from table 3 and narrative, ungraded | printed p. 1249, 1251-1253 / PDF p. 2, ",
+    "**3Q-HO04 | BSH 2025 (United Kingdom) | established TLS | children with laboratory or clinical TLS | 1B (hydration, rasburicase); 2C (allopurinol, monitoring, treating before the G6PD result) | printed p. 1252-1255 / PDF",
+    "**3Q-HO05 | NHS England National Patient Safety Alert NatPSA/2025/005/NHSPS, 9 September 2025 | United Kingdom; organisations with an emergency department or cancer services | printed p. 1-2 / PDF p. 1-2; 3Q_H05_NHS_ALER",
     "Sickle vaso-occlusive pain: give analgesia promptly; RCH includes morphine **0.05 mg/kg IV per dose** for moderate-severe pain, repeated/titrated using the pediatric pain pathway. Hydration should restore euvolaemia, not",
-    "**Disease-specific medication boundary:** the RCH febrile-neutropenia vancomycin maximum 500 mg differs from the general RCH pediatric monograph; preserve the attributed oncology regimen and use age/renal-specific specia"
+    "**3Q-HO06 | French multidisciplinary guideline 2025 (adults and children; critical care and emergency) | sickle vaso-occlusive crisis in children | grades printed with each item | printed p. 3-4, 11-12 / PDF p. 3-4, 11-1",
+    "**3Q-HO08 | French multidisciplinary guideline 2025 | transfusion and time-critical complications in children with sickle-cell disease | expert opinion unless stated | printed p. 3, 5-7 / PDF p. 3, 5-7; 3Q_H09_DREPANOCIT",
+    "**3Q-HO09 | McMaster guideline 2026 | critical bleeding in immune thrombocytopenia | children with suspected or confirmed ITP, platelets below 20 x10^9/L and a critical bleed | printed p. 5559, 5566-5569 / PDF p. 2, 9-12",
+    "**Disease-specific medication boundary:** the RCH febrile-neutropenia vancomycin maximum 500 mg differs from the general RCH pediatric monograph; preserve the attributed oncology regimen and use age/renal-specific specia",
+    "**3Q-HO02 | International Pediatric Fever and Neutropenia Guideline 2023 | adjusting and stopping treatment; oncology team decision, not an emergency department decision | printed p. 1777-1778 / PDF p. 4-5; 3Q_H02_IPFNG_"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -963,15 +971,19 @@
    "module_id": "pediatric-adrenal-crisis",
    "registry_primary_source": "RCH/PIC Adrenal crisis and acute adrenal insufficiency current + Starship Stress Steroid Management 2024",
    "registry_status": "green",
-   "bullets": 9,
-   "dose_statements": 5,
+   "bullets": 13,
+   "dose_statements": 9,
    "cited": 0,
    "pending_evidence_fields": [
     "Give stress-dose hydrocortisone immediately. RCH age-based initial IV/IM hydrocortisone sodium succinate: **birth--6 weeks 25 mg; 6 weeks--2 years 25 mg; 3--12 years 50 mg; >12 years 100 mg**.",
     "Continue hydrocortisone every 6 h after the initial dose: birth--6 weeks **5--10 mg q6h**; 6 weeks--2 years **10 mg q6h**; age 3--6 years **12.5 mg q6h**; age 7--12 years **25 mg q6h**; >12 years **25 mg q6h**. Repeat th",
     "Shock/moderate-severe dehydration: give **0.9% sodium chloride 10 mL/kg IV**, reassess and repeat only as required to restore circulation. Then replace remaining deficit + maintenance evenly over **24 h** with **0.9% sod",
     "If a known adrenal-insufficient child is moderately unwell but tolerating oral therapy, RCH uses hydrocortisone about **30 mg/m2/day**; mild illness may use **20 mg/m2/day**. Ongoing vomiting means oral steroid absorptio",
-    "**Regimen identity / monitoring:** follow the child's individualized emergency steroid plan when available; the table above is the selected RCH crisis schedule, not a blend with different BSPED age bands or RCH periopera"
+    "**Regimen identity / monitoring:** follow the child's individualized emergency steroid plan when available; the table above is the selected RCH crisis schedule, not a blend with different BSPED age bands or RCH periopera",
+    "**3Q-AD01 | BSPED consensus 2023 (United Kingdom) | other guideline position, shown next to RCH and not selected over it | children with adrenal crisis | consensus, ungraded | printed p. 873, 876 / PDF p. 3, 6; 3Q_A01_BS",
+    "**3Q-AD02 | BSPED consensus 2023 (United Kingdom) | glucose and fluids in adrenal crisis | children | consensus, ungraded | printed p. 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** Glucose below 3 mmol/L: 10% glucose 2 mL/kg ",
+    "**3Q-AD03 | age gap in the RCH bands | safety note, not a guideline statement:** The RCH bands above are written \"6 weeks--2 years\" and \"3--12 years\". Read in completed years, a 2-year-old falls in the first band (25 mg)",
+    "**3Q-AD04 | hydrocortisone product check | Spain only for the product figure (CIMA reg. 28824, as recorded in the adult adrenal module); do not extrapolate to other countries:** One vial of Actocortina 75 mg contains 74."
    ],
    "field_support": "module_primary_source_only"
   },

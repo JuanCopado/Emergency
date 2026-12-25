@@ -174,6 +174,7 @@
     "max": "最大",
     "titration": "滴定",
     "loading": "负荷剂量",
+    "loadingIcu": "负荷剂量 · ICU",
     "weaning": "撤药",
     "organ": "器官功能调整",
     "alternative": "其他来源"

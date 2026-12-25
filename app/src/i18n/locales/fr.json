@@ -230,6 +230,7 @@
   },
   "dosing": {
     "loading": "Dose de charge",
+    "loadingIcu": "Dose de charge · réanimation",
     "max": "Maximum",
     "range": "Plage",
     "start": "Dose initiale",

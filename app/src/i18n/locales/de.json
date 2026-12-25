@@ -225,6 +225,7 @@
   },
   "dosing": {
     "loading": "Aufsättigungsdosis",
+    "loadingIcu": "Aufsättigungsdosis · Intensivstation",
     "max": "Höchstwert",
     "range": "Bereich",
     "start": "Anfangsdosis",
