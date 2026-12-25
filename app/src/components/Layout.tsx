@@ -13,6 +13,7 @@ import { FavoriteButton } from './FavoriteButton';
 import { MoreMenu } from './MoreMenu';
 import { ToolSearchDialog } from './ToolSearchDialog';
 import { ToolSearchContext } from './toolSearchContext';
+import { PrintUnsupportedNotice } from './PrintUnsupportedNotice';
 import { ValidationStrip } from './ValidationStrip';
 import { FAVORITE_ROUTES, type Favorite } from '../lib/favorites';
 
@@ -117,6 +118,7 @@ export function Layout() {
         <ValidationStrip />
       </header>
       <ToolSearchDialog open={searchOpen} onClose={closeSearch} />
+      <PrintUnsupportedNotice />
 
       {import.meta.env.VITE_INDIVIDUAL_INSTALLATION === '1' && <LocalUpdateNotice />}
 

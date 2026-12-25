@@ -519,5 +519,12 @@
       "en": "English",
       "zh": "中文"
     }
+  },
+  "print": {
+    "action": "Imprimir / PDF",
+    "printedAt": "Impreso: {{date}}",
+    "noPatient": "Esta hoja no identifica al paciente: compruebe a quién corresponde.",
+    "noRate": "No se imprime ninguna velocidad: complete o corrija antes los datos.",
+    "unsupported": "Esta pantalla no está preparada para imprimir. Si tiene su propio botón de imprimir o PDF, úselo."
   }
 }

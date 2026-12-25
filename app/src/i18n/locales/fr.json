@@ -272,5 +272,12 @@
     "dexmedetomidine": "Dexmédétomidine",
     "midazolam": "Midazolam",
     "ketamine": "Kétamine"
+  },
+  "print": {
+    "action": "Imprimer / PDF",
+    "printedAt": "Imprimé : {{date}}",
+    "noPatient": "Cette feuille n'identifie pas le patient : vérifier à qui elle correspond.",
+    "noRate": "Aucun débit n'est imprimé : compléter ou corriger d'abord les données.",
+    "unsupported": "Cet écran n'est pas prévu pour l'impression. S'il possède son propre bouton d'impression ou PDF, l'utiliser."
   }
 }
