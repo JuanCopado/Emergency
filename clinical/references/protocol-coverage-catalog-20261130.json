@@ -3140,7 +3140,9 @@
     "scales": [
      "heart"
     ],
-    "formulas": []
+    "formulas": [
+     "mgkg-dose"
+    ]
    },
    "reachable_by_fast": [
     "heart"
