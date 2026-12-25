@@ -12,6 +12,7 @@ import hashlib
 import hmac
 import json
 import math
+from clinical_note_numeric import valid_therapy_context,numeric_trace
 import os
 from pathlib import Path
 import re
@@ -150,9 +151,7 @@ def suggest(payload):
     context = payload.get("context")
     if not isinstance(selection, dict) or set(selection) != {"label", "module_id", "selection"} or not isinstance(selection.get("label"), str) or not 0 < len(selection["label"].strip()) <= 200 or selection.get("selection") not in {"diagnostic", "manual"} or not (selection.get("module_id") is None or isinstance(selection.get("module_id"), str)):
         issues.append(_issue(note, "THERAPY_SELECTION_INVALID"))
-    if not isinstance(context, dict) or set(context) != {"weight_kg", "allergies_reviewed"} or type(context.get("allergies_reviewed")) is not bool:
-        issues.append(_issue(note, "THERAPY_CONTEXT_INVALID"))
-    elif context["weight_kg"] is not None and (type(context["weight_kg"]) not in (int, float) or not math.isfinite(context["weight_kg"]) or not 0 < context["weight_kg"] <= 1000):
+    if not valid_therapy_context(context):
         issues.append(_issue(note, "THERAPY_CONTEXT_INVALID"))
     if any(x.get("severity") == "STOP" for x in issues):
         return {"blocked": True, "issues": issues, "plan": None}
@@ -188,6 +187,8 @@ def _check_draft(note):
     if not isinstance(plan, dict):
         return [_issue(note, "THERAPY_REQUIRED")]
     if validate_contract(plan, {"$ref": "#/$defs/therapeutic_plan"}):
+        return [_issue(note, "THERAPY_DRAFT_INVALID")]
+    if not valid_therapy_context(plan['context']):
         return [_issue(note, "THERAPY_DRAFT_INVALID")]
     token = plan.get("generation_token", "")
     if not _valid_signature(token, _sign("therapy-draft-v1", _metadata(plan))):
@@ -338,6 +339,8 @@ def export_sections(note):
     if not review_current:
         scope = ("Borrador: no constituye una pauta validada.", "Rascunho: não constitui um plano validado.", "Draft: this is not a validated treatment plan.", "草稿：这不是已验证的治疗方案。")[position]
     source_lines = [f'{source["module_id"]} | {source["path"]} | SHA-256 {source["sha256"]}' for source in plan["source_refs"]]
+    if valid_therapy_context(plan.get('context')):
+        source_lines.extend(numeric_trace(plan['context'],plan['context'],{'weight_kg':'kg'},note.get('language')))
     source_lines.extend(f"[{update['state']}] {update['message']}" for update in plan.get("flow", {}).get("source_updates", []))
     sections.append((labels[6], [scope, f'Plan: {plan["plan_id"]}', f'SHA-256: {review.get("plan_digest", "not-reviewed")}', f'Source revision: {plan["source_revision"]}', *source_lines]))
     return sections

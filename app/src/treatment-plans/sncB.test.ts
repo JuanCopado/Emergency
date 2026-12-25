@@ -99,7 +99,7 @@ describe('SNC-B primera dosis manual · simulación',()=>{
   });
   it('usa los límites físicos de la dosis y distingue el seguimiento renal',()=>{
     for(const [weight,dose] of [[50,1000],[75,1500],[100,2000]] as const){
-      const line=evaluate({}, {...episode,values:{...episode.values,weight:String(weight),crcl:'49,9'}}).line;
+      const line=evaluate({}, {...episode,values:{...episode.values,weight:String(weight),crcl:'49.9'}}).line;
       expect(line?.administration).toContain(dose/5+' mL');
       expect(line?.administration).toContain(dose/10+' min');
       expect(line?.condition).toContain('cada 24 h');

@@ -1,3 +1,4 @@
+import {wireValues} from './numeric-transport-oracle';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import i18n from '../i18n';
@@ -58,12 +59,15 @@ describe('TESTS connected calculators', () => {
 
   it('sends typed numbers with their declared unit and a choice only from the listed options', () => {
     const typed = resolveTestValues(renal(), { age: '60', weight_kg: '70', sex: 'male' });
-    expect(typed.resolved).toEqual({ Scr: { value: 1.2, unit: 'mg/dL' }, age: { value: 60, unit: 'years' }, weight_kg: { value: 70, unit: 'kg' }, sex: { value: 'male', unit: null } });
+    expect(wireValues(typed.resolved)).toEqual({ Scr: { value: 1.2, unit: 'mg/dL' }, age: { value: 60, unit: 'years' }, weight_kg: { value: 70, unit: 'kg' }, sex: { value: 'male', unit: null } });
     expect(typed.missing).toEqual([]);
     expect(resolveTestValues(renal(), { age: '60', weight_kg: '70', sex: 'M' }).missing).toEqual(['sex']);
+    for (const outside of ['0.99999999999999999', '180.0000000000000001', '181', '400']) {
+      expect(resolveTestValues(renal(), { age: '60', weight_kg: outside, sex: 'male' }).invalid).toEqual(['weight_kg']);
+    }
     expect(resolveTestValues(renal(), { age: 'abc' }).invalid).toEqual(['age']);
     // A literal zero typed by the physician is a value for the service to judge, never "missing".
-    expect(resolveTestValues(renal(), { age: '0' }).resolved.age).toEqual({ value: 0, unit: 'years' });
+    expect(wireValues(resolveTestValues(renal(), { age: '0' }).resolved.age)).toEqual({ value: 0, unit: 'years' });
   });
 
   it('does not accept a unit different from the declared one as the unique candidate', () => {

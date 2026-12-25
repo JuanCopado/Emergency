@@ -1,3 +1,5 @@
+import {ClinicalNumericInput} from '../components/ClinicalNumericInput';
+import {numericText,type NumericEntry} from '../lib/clinicalNumber';
 import { useState } from 'react';
 import { languageEntry } from '../i18n';
 import type { CanonicalGuide } from './canonical';
@@ -50,25 +52,25 @@ function branchBlocks(guide: CanonicalGuide, lang: string, indices: number[], so
 export function PotassiumCheck({ guide, lang, sourceLanguage }: { guide: CanonicalGuide; lang: string; sourceLanguage?: string }) {
   useTranslationCatalog();
   const population = potassiumPopulation(guide.id);
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState<NumericEntry>('');
   const [unit, setUnit] = useState<PotassiumUnit>('mmol/L');
-  const [lower, setLower] = useState('');
-  const [upper, setUpper] = useState('');
-  const [weightKg, setWeight] = useState('');
+  const [lower, setLower] = useState<NumericEntry>('');
+  const [upper, setUpper] = useState<NumericEntry>('');
+  const [weightKg, setWeight] = useState<NumericEntry>('');
   const [doubtful, setDoubtful] = useState(false);
   const [ageGroup, setAgeGroup] = useState<AgeGroup | ''>('');
   const [confirmed, setConfirmed] = useState<Record<string, boolean>>({});
   if (!population) return null;
   const copy: Copy = (copyTable as unknown as Record<string, Copy>)[lang] ?? copyTable.en;
   const entry = languageEntry(lang);
-  const touched = value.trim() !== '';
+  const touched = numericText(value).trim() !== '';
   const result = touched ? checkPotassium({ population, value, unit, lower, upper, weightKg, doubtful, ageGroup: ageGroup || undefined }) : undefined;
   const map = POTASSIUM_BLOCKS[population];
   const indices = result?.kind === 'hypo' ? [...map.general, ...map.hypo] : result?.kind === 'hyper' ? [...map.general, ...map.hyper] : [];
   const blocks = indices.length ? branchBlocks(guide, lang, indices, sourceLanguage) : undefined;
   const field = 'mt-1 min-h-[44px] w-full rounded-lg border border-border px-2';
   // Work retest 7494872663: the gate uses the same validator as checkPotassium (an overflowing weight is never valid).
-  const weightOk = parsePositive(weightKg) !== undefined;
+  const weightOk = parsePositive(weightKg,'kg',true) !== undefined;
   const gateMissing = ORDER_GATE[population].filter((item) => (item === 'age' ? ageGroup !== 'child' : item === 'weight' ? !weightOk : !confirmed[item]));
   // An erroneous or contradictory interval blocks the order outright: it cannot be cleared by confirming the gate.
   if (result && (result.kind === 'hypo' || result.kind === 'hyper') && (result.intervalInvalid || result.intervalConflict || (result.kind === 'hypo' && result.intervalImplausible))) gateMissing.push('interval');
@@ -78,16 +80,16 @@ export function PotassiumCheck({ guide, lang, sourceLanguage }: { guide: Canonic
       <p className="text-sm font-semibold" data-testid="potassium-population">{population === 'adult' ? copy.popAdult : copy.popPediatric}</p>
       <p className="mt-1 text-sm font-semibold text-danger" data-testid="potassium-no-order">{copy.noOrder}</p>
       <div className="no-print mt-3 grid gap-2 sm:grid-cols-2">
-        <label className="text-sm">{copy.value}<input className={field} inputMode="decimal" data-testid="potassium-value" value={value} onChange={(e) => setValue(e.target.value)} /></label>
+        <label className="text-sm">{copy.value}<ClinicalNumericInput className={field} aria-label={copy.value} retainSourceTextOnUnitChange scope={`potassium:${guide.id}:value`} contract={{unit:unit,minimum:'0',exclusiveMinimum:true}} data-testid="potassium-value" value={value} onChange={setValue} /></label>
         <label className="text-sm">{copy.unit}<select className={field} data-testid="potassium-unit" value={unit} onChange={(e) => setUnit(e.target.value as PotassiumUnit)}>
           <option value="mmol/L">mmol/L</option><option value="mEq/L">mEq/L</option><option value="other">{copy.unitOther}</option>
         </select></label>
-        <label className="text-sm">{copy.lower}<input className={field} inputMode="decimal" data-testid="potassium-lower" value={lower} onChange={(e) => setLower(e.target.value)} /></label>
-        <label className="text-sm">{copy.upper}<input className={field} inputMode="decimal" data-testid="potassium-upper" value={upper} onChange={(e) => setUpper(e.target.value)} /></label>
+        <label className="text-sm">{copy.lower}<ClinicalNumericInput className={field} aria-label={copy.lower} retainSourceTextOnUnitChange scope={`potassium:${guide.id}:lower`} contract={{unit:unit,minimum:'0',exclusiveMinimum:true}} data-testid="potassium-lower" value={lower} onChange={setLower} /></label>
+        <label className="text-sm">{copy.upper}<ClinicalNumericInput className={field} aria-label={copy.upper} retainSourceTextOnUnitChange scope={`potassium:${guide.id}:upper`} contract={{unit:unit,minimum:'0',exclusiveMinimum:true}} data-testid="potassium-upper" value={upper} onChange={setUpper} /></label>
         {population === 'pediatric' && <label className="text-sm">{copy.ageGroup}<select className={field} data-testid="potassium-age" value={ageGroup} onChange={(e) => setAgeGroup(e.target.value as AgeGroup | '')}>
           <option value="">{copy.ageUnset}</option><option value="child">{copy.ageChild}</option><option value="neonate">{copy.ageNeonate}</option>
         </select></label>}
-        {population === 'pediatric' && <label className="text-sm">{copy.weight}<input className={field} inputMode="decimal" data-testid="potassium-weight" value={weightKg} onChange={(e) => setWeight(e.target.value)} /></label>}
+        {population === 'pediatric' && <label className="text-sm">{copy.weight}<ClinicalNumericInput className={field} aria-label={copy.weight} scope={`potassium:${guide.id}:weightKg`} contract={{unit:'kg',minimum:'1',maximum:'180'}} data-testid="potassium-weight" value={weightKg} onChange={setWeight} /></label>}
         <label className="inline-flex min-h-[44px] items-center gap-2 text-sm"><input type="checkbox" data-testid="potassium-doubtful" checked={doubtful} onChange={(e) => setDoubtful(e.target.checked)} />{copy.doubtful}</label>
       </div>
       {result && <div className="mt-3" role="status" data-testid="potassium-result" data-kind={result.kind}>

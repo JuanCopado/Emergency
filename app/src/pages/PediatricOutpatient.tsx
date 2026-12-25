@@ -1,8 +1,11 @@
+import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
+import { clinicalNumber, numericText, type NumericEntry } from '../lib/clinicalNumber';
+import { useNumericEntries } from '../lib/useNumericEntries';
 import FamilyPlan, { type PlanSummaryProps } from '../pediatrics/FamilyPlan';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { useEpisodeAgeMonths, useEpisodeWeight } from '../clinical-note/draft';
 import { useFormat } from '../lib/useFormat';
-import { formatCanonicalNumber } from '../lib/format';
+import { formatCanonicalNumber, formatNumber } from '../lib/format';
 import { MAX_PATIENT_WEIGHT_KG, MIN_PATIENT_WEIGHT_KG, parsePatientWeight } from '../lib/patientWeight';
 import PediatricExport from '../pediatrics/PediatricExport';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -13,7 +16,7 @@ import errorCopy from './pediatricError.locales.json';
 import reviewLabels from './pediatricReview.locales.json';
 import labelsEsFile from '../pediatrics/labels.es.json';
 import { MrsaProfile } from '../pediatrics/MrsaProfile';
-import { displayedRegimen, calculationBody, calculatePediatric, findRegimen, numericInput, pediatricCatalog, regimensForDrug,
+import { displayedRegimen, calculationBody, calculatePediatric, findRegimen, numericPayload, pediatricCatalog, regimensForDrug,
   type Calculation, type Fields, type Gate, type Regimen, type Value } from '../pediatrics/catalog';
 
 const labels: Record<string, string> = {
@@ -219,6 +222,9 @@ function Flag({ field, title, values, change }: { field: string; title: string; 
 
 function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; initialValues?: Record<string, string> }) {
   const ui = useClinicalUi();
+  const numeric = useNumericEntries(`pediatric:${original.id}`);
+  const units:Record<string,string>={age_months:"months",actual_weight_kg:"kg",ideal_weight_kg:"kg",adjusted_weight_kg:"kg",egfr_mL_min:"mL/min",selected_dose_per_kg:"mg/kg",selected_duration_days:"days",selected_volume_ml:"mL",concentration:"mg/mL"};
+  const read=(field:string)=>field==='actual_weight_kg'&&fromEpisode.has(field)&&episodeWeight!==null?episodeWeight:numeric.entry(field,values[field]??"",units[field]??"");
   const text = useRegimenText();
   const episodeAge = useEpisodeAgeMonths();
   const episodeWeight = useEpisodeWeight();
@@ -232,7 +238,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
   });
   const [values, setValues] = useState<Record<string, string>>(() => initialValues ?? {
     ...(fromEpisode.has('age_months') && episodeAge !== null ? { age_months: episodeAge } : {}),
-    ...(fromEpisode.has('actual_weight_kg') && episodeWeight !== null ? { actual_weight_kg: episodeWeight } : {}),
+    ...(fromEpisode.has('actual_weight_kg') && episodeWeight !== null ? { actual_weight_kg: numericText(episodeWeight) } : {}),
   });
   const regimen = displayedRegimen(original, values.mrsa_profile);
   const [response, setResponse] = useState<Calculation>();
@@ -249,7 +255,9 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
     }
   }, [response]);
   const revision = useRef(0);
-  const change = (field: string, value: string) => {
+  const change = (field: string, entered: NumericEntry) => {
+    numeric.remember(field, entered);
+    const value = numericText(entered);
     revision.current += 1;
     setValues((old) => ({ ...old, ...(field==='concentration'||field==='mrsa_profile'?{product_verified:'',external_verified:''}:{}), [field]: value }));
     setFromEpisode((old) => { if (!old.has(field)) return old; const next = new Set(old); next.delete(field); return next; });
@@ -280,8 +288,9 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
   const numericFields = [...requiredNumbers, ...(renalNeedsEgfr ? ['egfr_mL_min'] : [])];
   const allExcluded = redFlags.every((g) => values[g.field] === 'no' || values[g.field] === 'yes');
   const input = (field: string, title: string, type = 'text') => <label key={field} className="block">{ui(title)}
-    <input className="input mt-1" data-field={field} type={type} inputMode={type === 'text' ? 'decimal' : undefined} lang={type === 'text' ? 'en' : undefined}
-      value={values[field] || ''} onChange={(e) => change(field, e.target.value)} /></label>;
+    {type==='text'?<ClinicalNumericInput className="input mt-1" data-field={field} aria-label={ui(title)}
+      contract={{unit:units[field]??'',...(patientWeightFields.has(field)?{minimum:'1',maximum:'180'}:{minimum:'0'})}} scope={`pediatric:${original.id}:${field}`} value={read(field)} onChange={value=>change(field,value)} />
+      :<input className="input mt-1" data-field={field} type={type} value={values[field]||''} onChange={e=>change(field,e.target.value)}/>}</label>;
   const confirmAll = (checked: boolean) => {
     revision.current += 1;
     setValues((old) => {
@@ -300,12 +309,12 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
       const patient: Fields = {};
       for (const field of numericFields) if (values[field]?.trim()) {
         if (patientWeightFields.has(field)) {
-          const weight = parsePatientWeight(values[field]);
+          const weight = parsePatientWeight(read(field));
           if (weight === null) throw new Error(ui("{{label}}: introduce un peso finito entre {{minimum}} y {{maximum}} kg, ambos incluidos.", {
             label: ui(label(field)), minimum: MIN_PATIENT_WEIGHT_KG, maximum: MAX_PATIENT_WEIGHT_KG,
           }));
-          patient[field] = weight;
-        } else patient[field] = numericInput(values[field], ui(label(field)), !field.includes('weight'));
+          patient[field] = numericPayload(read(field),ui(label(field)),false,'kg',true);
+        } else patient[field] = numericPayload(read(field), ui(label(field)), !field.includes('weight'),units[field]??'');
       }
       for (const gate of [...required, ...redFlags]) if (values[gate.field]) patient[gate.field] = values[gate.field] === 'yes';
       if (values.hepatic_severity && values.known_hepatic_impairment === 'yes') patient.hepatic_severity = values.hepatic_severity;
@@ -320,7 +329,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
       const body = calculationBody(regimen, patient, values, {
         dose: ui("Dosis elegida"), duration: ui("Duración elegida"), volume: ui("Volumen elegido"),
         concentration: ui("Concentración"), confirmProduct: ui("Confirma la presentación exacta antes de calcular mL"),
-      });
+      }, Object.fromEntries(["selected_dose_per_kg","selected_duration_days","selected_volume_ml","concentration"].map(field=>[field,read(field)])));
       setBusy(true);
       const result = await calculatePediatric(body);
       if (revision.current === requestedRevision) { setCalculation(body); setResponse(result); }
@@ -338,7 +347,8 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
       ?tr('¿Hay alergia inmediata o grave a betalactámicos?','Há alergia imediata ou grave a beta-lactâmicos?')
       :humanFlag(gate.field);
   const concentrations=Array.isArray(regimen.verified_concentrations)?regimen.verified_concentrations.flatMap(v=>v&&typeof v==='object'&&!Array.isArray(v)&&typeof v.mg_per_ml==='number'?[v.mg_per_ml]:[]):[];
-  const external=Boolean(values.concentration?.trim())&&concentrations.length>0&&!concentrations.includes(Number(values.concentration));
+  const concentrationValue=clinicalNumber(read("concentration"),{unit:"mg/mL",minimum:"0",exclusiveMinimum:true});
+  const external=concentrationValue!==null&&concentrations.length>0&&!concentrations.includes(concentrationValue);
   const durationRange = Array.isArray(regimen.duration_days)||regimen.id==='clarithromycin-aom-penicillin-allergy';
   return <div className="space-y-4">
     <section id="pediatric-reference" className="card p-4 space-y-2" aria-label={ui("Ficha canónica")}>
@@ -413,7 +423,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
       {regimen.liquid_capable === true && <details className="rounded-xl border border-border p-3" open={Boolean(values.concentration)}>
         <summary className="min-h-11 cursor-pointer font-bold">{ui("Calcular volumen (mL) con la presentación exacta")}</summary>
         <div className="mt-2 space-y-2">
-          {concentrations.length>0&&<p className="text-sm">{tr('Concentraciones del registro','Concentrações do registo')} · {concentrations.map(n=>n.toLocaleString(pt?'pt-PT':'es-ES',{maximumFractionDigits:12})+' mg/mL').join(' · ')}</p>}
+          {concentrations.length>0&&<p className="text-sm">{tr('Concentraciones del registro','Concentrações do registo')} · {concentrations.map(n=>formatNumber(n,pt?'pt-PT':'es-ES',12)+' mg/mL').join(' · ')}</p>}
           {external&&<p className="text-warn font-semibold">{tr('Concentración fuera del registro. Comprobar el envase y la ficha exacta. No cambiar la cifra para desbloquear el cálculo.','Concentração fora do registo. Confirmar a embalagem e o RCM exato. Não alterar o valor para desbloquear o cálculo.')}</p>}
           {input('concentration', ui("Concentración verificada (mg/mL)"))}
           <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={values.product_verified === 'yes'} onChange={(e) => change('product_verified', e.target.checked ? 'yes' : '')} />{ui("He verificado la concentración del producto exacto")}</label>
@@ -438,7 +448,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
       {!byWeight && !response.blocked && response.result && <ResultSummary result={response.result} regimen={regimen} />}
       {byWeight && !response.blocked && response.result && (response.safety.alerts.some(a=>a.code!=='PRODUCT_CONCENTRATION_REQUIRED' || a.severity==='STOP') || external
         ? <p>{tr('Revisar avisos y presentación. Simulación por peso no disponible.','Rever avisos e apresentação. Simulação por peso indisponível.')}</p>
-        : <WeightSimulation kg={parsePatientWeight(values.actual_weight_kg ?? '')!} concentration={Number(values.concentration)||undefined} pt={pt}/>)}
+        : <WeightSimulation kg={parsePatientWeight(read("actual_weight_kg"))!} concentration={concentrationValue??undefined} pt={pt}/>)}
       {!byWeight && !response.blocked && response.result && response.export_report && calculation && <details className="border-t border-border pt-3">
         <summary className="min-h-11 cursor-pointer font-bold">{ui("Exportar o imprimir")}</summary>
         <PediatricExport report={response.export_report} calculation={calculation} result={response.result} />
@@ -522,11 +532,11 @@ export default function PediatricOutpatient({ drugId, embedded = false, initialP
   </div>;
 }
 
-function WeightSimulation({kg,concentration,pt}:{kg:number;concentration?:number;pt:boolean}) {
+export function WeightSimulation({kg,concentration,pt}:{kg:number;concentration?:number;pt:boolean}) {
   // Guía-ABE, gingivoestomatitis herpética. Never reuse the age-band result or export.
   if (!Number.isFinite(kg) || kg <= 0) return null;
   const mg = Math.min(60 * kg / 4, 200);
-  const fmt = (n:number)=>n.toLocaleString(pt?'pt-PT':'es-ES',{maximumFractionDigits:6});
+  const fmt = (n:number)=>formatNumber(n,pt?'pt-PT':'es-ES',6);
   return <aside className="space-y-2 rounded-xl border border-warn p-4">
     <h3 className="font-bold">{pt?'Simulação por peso · não administrar':'Simulación por peso · no administrar'}</h3>
     <p>{pt?'Gengivoestomatite herpética':'Gingivoestomatitis herpética'} · {fmt(kg)} kg · 60 mg/kg/{pt?'dia':'día'} ÷ 4 · {pt?'máximo por toma':'máximo por toma'} 200 mg</p>

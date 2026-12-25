@@ -157,6 +157,12 @@
             }
           },
           "additionalProperties": false
+        },
+        "numeric_provenance": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/clinicalDecimal"
+          }
         }
       },
       "additionalProperties": false
@@ -807,6 +813,15 @@
             "string",
             "null"
           ]
+        },
+        "numeric_provenance": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/clinicalDecimal"
+          }
+        },
+        "numeric_review_pending": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
@@ -1161,6 +1176,12 @@
             "calculation_token": {
               "type": "string",
               "maxLength": 50000
+            },
+            "numeric_provenance": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/clinicalDecimal"
+              }
             }
           },
           "additionalProperties": false
@@ -1353,6 +1374,12 @@
             },
             "allergies_reviewed": {
               "type": "boolean"
+            },
+            "numeric_provenance": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/clinicalDecimal"
+              }
             }
           },
           "additionalProperties": false
@@ -2339,6 +2366,12 @@
                 }
               },
               "additionalProperties": false
+            },
+            "numeric_provenance": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/clinicalDecimal"
+              }
             }
           },
           "additionalProperties": false
@@ -2407,6 +2440,88 @@
             }
           },
           "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "clinicalDecimal": {
+      "type": "object",
+      "required": [
+        "schema",
+        "whole",
+        "fraction",
+        "unit",
+        "origin"
+      ],
+      "properties": {
+        "schema": {
+          "const": "clinical-decimal/v1"
+        },
+        "whole": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)$"
+        },
+        "fraction": {
+          "type": "string",
+          "pattern": "^[0-9]*$"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "origin": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "decimal_control"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "raw"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "validated_text"
+                },
+                "raw": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "raw",
+                "interpretation"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "explicit_choice"
+                },
+                "raw": {
+                  "type": "string"
+                },
+                "interpretation": {
+                  "enum": [
+                    "decimal",
+                    "integer"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
         }
       },
       "additionalProperties": false

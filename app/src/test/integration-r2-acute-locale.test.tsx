@@ -1,3 +1,4 @@
+import {wireValues} from './numeric-transport-oracle';
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import AcuteMedications from '../pages/AcuteMedications';
@@ -15,7 +16,7 @@ const catalog = { source_revision: 'r2-synthetic', regimens: [{
   ],
 }] };
 
-it.each([['es', ','], ['pt', ','], ['en', '.'], ['zh', '.']])('preserves PR20 modes, numeric JSON and invalidation in %s', async (lang, decimal) => {
+it.each([['es', '.'], ['pt', '.'], ['en', '.'], ['zh', '.']])('preserves PR20 modes, numeric JSON and invalidation in %s', async (lang, decimal) => {
   const calculation = { result_kind: 'calculation', dose: .1, dose_unit: 'mg', components: { sample: 1000.5 },
     review_status: 'OWNER_VALIDATED_2026_11_16', monitoring_and_warnings: 'Canonical STOP: do not administer together.' };
   const decision = { result_kind: 'decision_support', dose: null, dose_unit: null,
@@ -33,13 +34,21 @@ it.each([['es', ','], ['pt', ','], ['en', '.'], ['zh', '.']])('preserves PR20 mo
   const input = screen.getByLabelText('Synthetic value');
   expect(input).toHaveAttribute('lang', 'en');
   expect(input).toHaveAccessibleDescription(/0\.1/);
+  for (const raw of ['0,5', '1.000', '1,000', ' 0.5 ', '1 000', '1e3', '-0.5', '+0.5', 'NaN', 'Infinity']) {
+    fireEvent.change(input, { target: { value: raw } });
+    fireEvent.submit(screen.getByTestId('acute-form'));
+    expect(await screen.findByRole('alert')).toHaveTextContent('0.5');
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(document.querySelector('[data-result]')).toBeNull();
+    expect(screen.queryByTestId('acute-export')).not.toBeInTheDocument();
+  }
   fireEvent.change(input, { target: { value: '0.1' } });
   fireEvent.submit(screen.getByTestId('acute-form'));
   await screen.findByTestId('owner-validation');
   expect(document.querySelector('[data-result="dose"]')).toHaveTextContent(`0${decimal}1`);
   expect(document.querySelector('[data-result="components"]')).toHaveTextContent(`1000${decimal}5`);
   expect(screen.getByTestId('acute-warnings')).toHaveTextContent(calculation.monitoring_and_warnings);
-  expect(JSON.parse(String(fetcher.mock.calls[1]?.[1]?.body))).toEqual({
+  expect(wireValues(JSON.parse(String(fetcher.mock.calls[1]?.[1]?.body)))).toEqual({
     regimen_id: 'fixture', source_revision: 'r2-synthetic', inputs: { mode: 'dose', value: .1 },
   });
   const exportButton = screen.getByTestId('acute-export').querySelector('button');
@@ -54,6 +63,6 @@ it.each([['es', ','], ['pt', ','], ['en', '.'], ['zh', '.']])('preserves PR20 mo
   expect(document.querySelector('[data-result="dose"]')).toBeNull();
   expect(document.querySelector('[data-result="pump_ml_h"]')).toBeNull();
   expect(screen.getByRole('checkbox')).not.toBeChecked();
-  expect(JSON.parse(String(fetcher.mock.calls[2]?.[1]?.body)).inputs).toEqual({ mode: 'decision' });
+  expect(wireValues(JSON.parse(String(fetcher.mock.calls[2]?.[1]?.body))).inputs).toEqual({ mode: 'decision' });
   expect(screen.getByText('Canonical review retained.')).toBeInTheDocument();
 });

@@ -3,7 +3,7 @@ import type { ClinicalNotePayload, TherapeuticFlowRequest } from '../clinical-no
 import { documentLanguage } from '../clinical-note/documentLanguage';
 
 /**
- * Minimal note for a FAST consultation: only the age the resolver detected and the text typed by the physician.
+ * Minimal note for a FAST consultation: only the age the physician confirmed and the text typed by the physician.
  * It carries no identifiers; the privacy acknowledgement is the physician's explicit confirmation, never implied.
  */
 export function buildFastNote(ageYears: number | null, language: string, privacyAck: boolean): ClinicalNotePayload {
@@ -21,15 +21,15 @@ export function buildFastNote(ageYears: number | null, language: string, privacy
 }
 
 /**
- * Request for the existing therapeutic engine. No diagnosis is selected here and no weight or dose is added:
+ * Request for the existing therapeutic engine. No diagnosis is selected here; age, weight and dose travel only once the physician has confirmed them:
  * the service recognises what the text states and blocks, with a coded reason, what it cannot support.
  * Allergies are reported as not reviewed, so the service keeps its allergy coverage as not evaluable.
  */
-export function fastFlowRequest(text: string, ageYears: number | null, weightKg: number | null, language: string, privacyAck: boolean): TherapeuticFlowRequest {
+export function fastFlowRequest(text: string, ageYears: number | null, weightKg: number | null, language: string, privacyAck: boolean, doseMcgMin: number | null = null): TherapeuticFlowRequest {
   return {
     note: buildFastNote(ageYears, language, privacyAck),
     intent: { query: text.trim() },
     context: { weight_kg: weightKg, allergies_reviewed: false },
-    facts: { allergy_status: 'unknown', medication_status: 'unknown' },
+    facts: { allergy_status: 'unknown', medication_status: 'unknown', ...(doseMcgMin !== null ? { infusion_proposal: { dose_mcg_min: doseMcgMin } } : {}) },
   };
 }

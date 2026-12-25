@@ -275,3 +275,5 @@ Se le presentaron las diez preguntas, numeradas y con su contenido. Pregunta lit
 | `VAS-01` | ¿Añades a `vasoactive-inotrope-infusions` el ensayo VASSPR, sin fijar umbral? | SÍ | 2I-V071 |
 
 El registro queda igual: 129 verdes, 2 amarillos y 0 rojos. **Sigue abierto:** leer las diez correcciones, primero las de bradicardia y arritmias ventriculares, y compararlas con las tablas de dosis; cotejar ILCOR con su versión final, y leer completo el consenso sobre el embarazo.
+
+**Continuación, 25/12/2026:** leídas las correcciones de bradicardia y de arritmias ventriculares, sin cambios en las tablas de dosis; el aviso de `arrhythmias-cardiac-arrest` cambia con `COR-02` ([acta](CORRECCIONES_BRADICARDIA_VENTRICULARES_20261225.md)). Quedan ocho sin leer.

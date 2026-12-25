@@ -29,6 +29,8 @@ function Episode(){
 function setup(){
   render(<MemoryRouter><ClinicalNoteDraftProvider><Episode/></ClinicalNoteDraftProvider></MemoryRouter>);
   fireEvent.click(screen.getByRole('button',{name:'Cargar historia'}));
+  // The age of the text is offered; the plan takes it once the clinician confirms it.
+  fireEvent.click(screen.getByRole('button',{name:/^Es la edad del paciente: 35/}));
 }
 const read=()=>JSON.parse(screen.getByTestId('receiver').textContent!);
 const select=(label:string,value:string)=>fireEvent.change(screen.getByLabelText(label,{exact:true}),{target:{value}});
@@ -98,6 +100,7 @@ describe('reviewed adult episode → note and professional report',()=>{
 
   it('reads the same age and weight for all eighteen plans and withholds complete review of incomplete actions',()=>{
     setup();
+    fireEvent.click(screen.getByRole('button',{name:/^Es el peso actual del paciente: 70 kg/}));
     const picker=screen.getByLabelText('Patología del adulto') as HTMLSelectElement;
     const ids=Array.from(picker.options).map(option=>option.value).filter(Boolean);
     expect(ids).toHaveLength(18);

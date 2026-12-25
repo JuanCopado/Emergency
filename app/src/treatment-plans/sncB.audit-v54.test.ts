@@ -45,8 +45,8 @@ it.each([
 it.each(['Anafilaxia a vancomicina','Vancomicina: anafilaxia','Niega alergia a penicilina; Anafilaxia a vancomicina'])('v54 B2-R · %s conserva el recibo positivo específico',history=>{
   expect(sncBAllergyHistoryKey(history,'Conciliar el antecedente de glucopéptidos antes de considerar vancomicina.')).toBe(history);
 });
-it('v54 nit · cálculo bruto español con coma; misma dosis, volumen y tiempo',()=>{
-  const p=evaluateSncB(episode,{...selected,vanMgKg:'17,5'},'',true);
-  expect(p.line?.condition).toContain('75 kg × 17,5 mg/kg = 1312,5 mg');expect(p.line?.dose).toBe('1250 mg');
+it('v54 nit · cálculo bruto con punto decimal; misma dosis, volumen y tiempo',()=>{
+  const p=evaluateSncB(episode,{...selected,vanMgKg:'17.5'},'',true);
+  expect(p.line?.condition).toContain('75 kg × 17.5 mg/kg = 1312.5 mg');expect(p.line?.dose).toBe('1250 mg');
   expect(p.line?.administration).toContain('250 mL');expect(p.line?.administration).toContain('125 min');
 });

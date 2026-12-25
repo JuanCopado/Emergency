@@ -1,3 +1,4 @@
+import {wireValues} from './numeric-transport-oracle';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import i18n from '../i18n';
@@ -74,7 +75,7 @@ describe('TESTS → anion-gap focal entry', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: copy.testsCalcConfirm }));
     expect(calculateButton()).toBeEnabled();
     fireEvent.click(calculateButton());
-    expect(onCalculate).toHaveBeenCalledWith({ Na: { value: 140, unit: 'mmol/L' }, Cl: { value: 104, unit: 'mmol/L' }, HCO3: { value: 24, unit: 'mmol/L' } });
+    expect(wireValues(onCalculate.mock.calls.at(-1)?.[0])).toEqual({ Na: { value: 140, unit: 'mmol/L' }, Cl: { value: 104, unit: 'mmol/L' }, HCO3: { value: 24, unit: 'mmol/L' } });
   });
 
   it('rejects a comma decimal visibly instead of coercing it, and keeps the calculation disabled', () => {
