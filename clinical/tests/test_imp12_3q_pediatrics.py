@@ -1,6 +1,6 @@
 """IMP-12 3Q: BSPED 2023, IPFNG 2023, BSH 2025, NatPSA/2025/005, French SCD guideline 2025 and McMaster ITP 2026.
 
-Text approved by the owner on 25/12/2026 (issue #209, comment 8071401256). Fixes labels, limits and "not executable" marks.
+Text approved by the owner on 25/12/2026 (issue #209, comment 8071401256) and corrected after the independent audit, also with the owner's approval. Fixes labels, limits and "not executable" marks.
 It is not clinical validation: CLINICALLY_PENDING.
 """
 import re
@@ -38,7 +38,8 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
         self.has(line(ADRENAL, '**3Q-AD02 |'), '10% glucose 2 mL/kg IV', '10 mL/kg', 'does not include the deficit', 'Do not add one to the other')
 
     def test_age_gap_is_not_executable_and_does_not_delay(self):
-        self.has(line(ADRENAL, '**3Q-AD03 |'), 'not executable for that age', 'Do not delay hydrocortisone')
+        self.has(line(ADRENAL, '**3Q-AD03 |'), 'a 2-year-old falls in the first band (25 mg)', 'the year between the second and third birthday is not covered',
+                 'not executable for that age until it is', 'Do not delay hydrocortisone')
 
     def test_spanish_vial_notice_matches_the_adult_module(self):
         text = line(ADRENAL, '**3Q-AD04 |')
@@ -50,11 +51,18 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
         text = line(HEMONC, '**3Q-HO01 |')
         self.has(text, 'not selected over RCH', 'only if clinically unstable', 'RCH above also adds amikacin', 'No antibiotic dose in mg/kg is printed',
                  'The RCH 30 and 60 min limits above are unchanged')
-        self.has(line(HEMONC, '**3Q-HO02 |'), 'not an emergency department decision', 'do not broaden antibiotics', 'not executable')
+        self.has(line(HEMONC, '**3Q-HO02 |'), 'not an emergency department decision', 'do not broaden antibiotics (strong, low)', 'not executable')
+
+    def test_empirical_antifungal_needs_neutropenia_that_does_not_respond_to_antibiotics(self):
+        text = line(HEMONC, '**3Q-HO02 |')
+        self.has(text, 'prolonged febrile neutropenia (96 h or more) unresponsive to broad-spectrum antibacterial therapy', 'becoming clinically unstable: escalate',
+                 'initial blood cultures negative at 48 h')
+        self.assertNotIn('Fever for 96 h or more', text)
 
     def test_tumour_lysis_limits_and_g6pd_exception(self):
         self.has(line(HEMONC, '**3Q-HO03 |'), '2.5-3 L/m²/day (narrative) and 2-3 L/m²/day (recommendation)', '100 mg/m² every 8 h',
-                 'Febuxostat is not recommended in children', 'fixed 3 mg rasburicase dose is for adult prophylaxis only')
+                 'each also met by a 25% increase from baseline', 'also met by a 25% decrease from baseline', 'age over 12 years, or age-adjusted',
+                 'intermediate risk when allopurinol or febuxostat cannot be taken', 'Febuxostat is not recommended in children', 'fixed 3 mg rasburicase dose is for adult prophylaxis only')
         text = line(HEMONC, '**3Q-HO04 |')
         self.has(text, 'up to 4 L/m²/day', 'printed for adults only', '0.2 mg/kg/day for up to 7 days', 'only if symptomatic', 'the responsible consultant decides',
                  'UNKNOWN result', 'known G6PD deficiency remains a contraindication', 'a ceiling, not a target', 'add no potassium')
@@ -69,15 +77,17 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
         self.has(crisis, 'No codeine under 12 years', '1.5 L/m²/day, not above 2 L/m²/day or 3 L/day', 'not written for acute chest syndrome',
                  'Shock is treated as shock', 'no analgesic dose is printed')
         self.has(chest, 'No routine systemic corticosteroid')
-        self.has(transfusion, 'Acute splenic sequestration', 'more than 2 g/dL', 'ideally within 2 h of onset', 'no higher than 33% ± 3%',
+        self.has(transfusion, 'Acute splenic sequestration', 'more than 2 g/dL', 'ideally within 2 h of onset', 'Haemorrhagic stroke may also need', 'no higher than 33% ± 3%',
                  'transfusion should probably be avoided', 'no transfusion volume', 'not executable without haematology', 'Do not wait for the haemoglobin fall')
         for text in (crisis, chest, transfusion):
             self.assertIsNone(re.search(r'\d\s?(?:mg|mcg|µg|mL)/kg', text))
 
     def test_itp_line_is_limited_to_critical_bleeding_and_states_its_gaps(self):
-        self.has(line(HEMONC, '**3Q-HO09 |'), '30 mg/kg/day IV, up to 1 g, OR dexamethasone 0.6 mg/kg/day IV, maximum 40 mg/day, for 4 days',
+        self.has(line(HEMONC, '**3Q-HO09 |'), '30 mg/kg/day IV, up to 1 g (for 3 days in the summary for adults and children, p. 5559), OR',
+                 'dexamethasone 0.6 mg/kg/day IV for 4 days, maximum 40 mg/day', 'at least 1 dose in the same summary',
                  '0.8-1.0 g/kg for 1 or 2 consecutive days', '10-15 mg/kg IV, maximum 1 g, every 8 h', '5-10 µg/kg SC', 'only if Rh-positive and not asplenic',
-                 'the platelet dose and the aminocaproic maintenance dose are not printed', 'incomplete', 'not for uncomplicated thrombocytopenia')
+                 'Alternative to immunoglobulin: anti-D', 'boxed warning for intravascular haemolysis', 'Alternative to tranexamic acid: aminocaproic acid, loading dose',
+                 'maintenance not executable', 'not for uncomplicated thrombocytopenia')
 
     def test_paediatric_cord_compression_gap_is_declared(self):
         self.has(line(HEMONC, '**3Q-HO10 |'), 'does not prove that none exists', 'do not transfer its doses to a child')

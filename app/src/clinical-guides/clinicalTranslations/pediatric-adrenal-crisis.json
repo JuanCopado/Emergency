@@ -55,8 +55,8 @@
      "text": "**3Q-AD02 | Consenso BSPED 2023 (Reino Unido) | glucosa y líquidos en la crisis suprarrenal | niños | consenso, sin grado | p. impresa 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** Glucosa por debajo de 3 mmol/L: glucosa al 10 % 2 mL/kg IV; repetir la medición a los 15 min y repetir el bolo si hace falta. Shock o deshidratación moderada a grave: cloruro sódico al 0,9 % 10 mL/kg, repetido si hace falta. Mantenimiento: cloruro sódico al 0,9 % con glucosa al 5 %, 100 mL/kg/día para los primeros 10 kg, 50 mL/kg/día para los segundos 10 kg y 20 mL/kg/día por encima de 20 kg. [Nota de seguridad, no impresa: esta cifra de mantenimiento no incluye el déficit; la línea de RCH de arriba repone déficit más mantenimiento en 24 h. No sumar una a la otra.]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | hueco de edad en los tramos de RCH | nota de seguridad, no es una afirmación de la guía:** Los tramos de RCH de arriba están escritos como «6 semanas--2 años» y «3--12 años». Un niño entre su segundo y su tercer cumpleaños no tiene un tramo inequívoco: tal como está impreso, no ejecutable para esa edad. No retrasar la hidrocortisona: seguir el plan de urgencia del niño o la decisión del médico responsable o de endocrinología. BSPED imprime 50 mg para 1-5 años (3Q-AD01)."
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | hueco de edad en los tramos de RCH | nota de seguridad, no es una afirmación de la guía:** Los tramos de RCH de arriba están escritos como «6 semanas--2 años» y «3--12 años». Leídos en años cumplidos, un niño de 2 años entra en el primer tramo (25 mg); leídos por cumpleaños, el año entre el segundo y el tercer cumpleaños no queda cubierto. El original de RCH aún no se ha comprobado: no ejecutable para esa edad hasta que se haga. No retrasar la hidrocortisona: seguir el plan de urgencia del niño o la decisión del médico responsable o de endocrinología. BSPED imprime 50 mg para 1-5 años (3Q-AD01)."
     },
     {
      "source": "2e37c827",
@@ -115,8 +115,8 @@
      "text": "**3Q-AD02 | Consenso BSPED 2023 (Reino Unido) | glicose e fluidos na crise suprarrenal | crianças | consenso, sem grau | p. impressa 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** Glicose abaixo de 3 mmol/L: glicose a 10 % 2 mL/kg IV; repetir a medição aos 15 min e repetir o bólus se necessário. Choque ou desidratação moderada a grave: cloreto de sódio a 0,9 % 10 mL/kg, repetido se necessário. Manutenção: cloreto de sódio a 0,9 % com glicose a 5 %, 100 mL/kg/dia para os primeiros 10 kg, 50 mL/kg/dia para os segundos 10 kg e 20 mL/kg/dia acima de 20 kg. [Nota de segurança, não impressa: este valor de manutenção não inclui o défice; a linha da RCH acima repõe défice mais manutenção em 24 h. Não somar uma à outra.]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | lacuna de idade nas faixas da RCH | nota de segurança, não é uma afirmação da orientação:** As faixas da RCH acima estão escritas como «6 semanas--2 anos» e «3--12 anos». Uma criança entre o segundo e o terceiro aniversário não tem uma faixa inequívoca: tal como está impresso, não executável para essa idade. Não atrasar a hidrocortisona: seguir o plano de emergência da criança ou a decisão do médico sénior ou da endocrinologia. A BSPED imprime 50 mg para 1-5 anos (3Q-AD01)."
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | lacuna de idade nas faixas da RCH | nota de segurança, não é uma afirmação da orientação:** As faixas da RCH acima estão escritas como «6 semanas--2 anos» e «3--12 anos». Lidas em anos completos, uma criança de 2 anos entra na primeira faixa (25 mg); lidas por aniversários, o ano entre o segundo e o terceiro aniversário não fica coberto. O original da RCH ainda não foi verificado: não executável para essa idade até que o seja. Não atrasar a hidrocortisona: seguir o plano de emergência da criança ou a decisão do médico sénior ou da endocrinologia. A BSPED imprime 50 mg para 1-5 anos (3Q-AD01)."
     },
     {
      "source": "2e37c827",
@@ -168,15 +168,15 @@
     },
     {
      "source": "5e37ee6b",
-     "text": "**3Q-AD01 | BSPED 共识 2023（英国） | 另一指南的立场，与 RCH 并列显示，不优先于 RCH | 肾上腺危象患儿 | 共识，未分级 | 印刷版第 873、876 页 / PDF 第 3、6 页；3Q_A01_BSPED_2023.pdf：**按年龄的氢化可的松初始剂量，IM 或 IV：1 岁以下 25 mg；1-5 岁 50 mg；6 岁及以上 100 mg。按体重的替代方案，IV：校正胎龄超过 28 天者 2 mg/kg（最大 100 mg），之后每 6 h 给予同样推注；不足 28 天者 4 mg/kg，之后每 6 h 一次。对明显小于胎龄或生长不良的婴儿，也建议采用新生儿剂量。病情稳定并好转：1 mg/kg（最大 50 mg）IV 每 6 h；新生儿 2 mg/kg 每 6 h。能耐受口服：30 mg/m²/天，分四次。首次发病时先采血（肾功能、皮质醇、肾素、醛固酮、ACTH、葡萄糖），但不得过度延误治疗。由成人科室收治的 16-18 岁者：采用成人指南。[安全提示，未印载：BSPED 按年龄的剂量在 1-2 岁（50 对 25 mg）和 6-12 岁（100 对 50 mg）为上文 RCH 剂量的两倍。只用一种方案，不要混用；患儿自己的应急计划优先。两者不一致绝不是推迟首剂的理由。]"
+     "text": "**3Q-AD01 | BSPED 共识 2023（英国） | 另一指南的立场，与 RCH 并列显示，不优先于 RCH | 肾上腺危象患儿 | 共识，未分级 | 印刷版第 873、876 页 / PDF 第 3、6 页；3Q_A01_BSPED_2023.pdf：**按年龄的氢化可的松初始剂量，IM 或 IV：未满 1 岁 25 mg；1-5 岁 50 mg；6 岁及以上 100 mg。按体重的替代方案，IV：校正胎龄超过 28 天者 2 mg/kg（最大 100 mg），之后每 6 h 给予同样推注；不足 28 天者 4 mg/kg，之后每 6 h 一次。对明显小于胎龄或生长不良的婴儿，也建议采用新生儿剂量。病情稳定并好转：1 mg/kg（最大 50 mg）IV 每 6 h；新生儿 2 mg/kg 每 6 h。能耐受口服：30 mg/m²/天，分四次。首次发病时先采血（肾功能、皮质醇、肾素、醛固酮、ACTH、葡萄糖），但不得过度延误治疗。由成人科室收治的 16-18 岁者：采用成人指南。[安全提示，未印载：BSPED 按年龄的剂量在 1-2 岁（50 对 25 mg）和 6-12 岁（100 对 50 mg）为上文 RCH 剂量的两倍。只用一种方案，不要混用；患儿自己的应急计划优先。两者不一致绝不是推迟首剂的理由。]"
     },
     {
      "source": "ef483ede",
      "text": "**3Q-AD02 | BSPED 共识 2023（英国） | 肾上腺危象的葡萄糖与补液 | 儿童 | 共识，未分级 | 印刷版第 873 页 / PDF 第 3 页；3Q_A01_BSPED_2023.pdf：**血糖低于 3 mmol/L：10% 葡萄糖 2 mL/kg IV；15 min 后复查，必要时重复。休克或中重度脱水：0.9% 氯化钠 10 mL/kg，必要时重复。维持液：0.9% 氯化钠加 5% 葡萄糖，首个 10 kg 为 100 mL/kg/天，第二个 10 kg 为 50 mL/kg/天，超过 20 kg 的部分为 20 mL/kg/天。[安全提示，未印载：该维持量不包括缺失量；上文 RCH 一行在 24 h 内补充缺失量加维持量。不要将两者相加。]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | RCH 年龄段的空缺 | 安全提示，不是指南陈述：**上文 RCH 的年龄段写作“6 周--2 岁”和“3--12 岁”。处于第二个与第三个生日之间的儿童没有明确的年龄段：按印载内容，对该年龄不可执行。不要延误氢化可的松：遵循患儿的应急计划，或由上级医师或内分泌科决定。BSPED 对 1-5 岁印载 50 mg（3Q-AD01）。"
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | RCH 年龄段的空缺 | 安全提示，不是指南陈述：**上文 RCH 的年龄段写作“6 周--2 岁”和“3--12 岁”。若按周岁理解，2 岁儿童属于第一个年龄段（25 mg）；若按生日理解，第二个与第三个生日之间的这一年未被覆盖。尚未核对 RCH 原文：核对之前对该年龄不可执行。不要延误氢化可的松：遵循患儿的应急计划，或由上级医师或内分泌科决定。BSPED 对 1-5 岁印载 50 mg（3Q-AD01）。"
     },
     {
      "source": "2e37c827",
@@ -235,8 +235,8 @@
      "text": "**3Q-AD02 | Consensus BSPED 2023 (Royaume-Uni) | glucose et solutés dans la crise surrénalienne | enfants | consensus, sans grade | p. imprimée 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** Glycémie inférieure à 3 mmol/L : glucose à 10 % 2 mL/kg IV ; recontrôler après 15 min et répéter si besoin. Choc ou déshydratation modérée à sévère : chlorure de sodium à 0,9 % 10 mL/kg, répété si besoin. Entretien : chlorure de sodium à 0,9 % avec glucose à 5 %, 100 mL/kg/jour pour les premiers 10 kg, 50 mL/kg/jour pour les 10 kg suivants et 20 mL/kg/jour au-delà de 20 kg. [Note de sécurité, non imprimée : ce volume d'entretien ne comprend pas le déficit ; la ligne RCH ci-dessus compense déficit et entretien en 24 h. Ne pas additionner les deux.]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | lacune d'âge dans les tranches de RCH | note de sécurité, pas un énoncé de la recommandation :** Les tranches de RCH ci-dessus sont écrites « 6 semaines--2 ans » et « 3--12 ans ». Un enfant entre son deuxième et son troisième anniversaire n'a pas de tranche sans ambiguïté : tel qu'imprimé, non exécutable pour cet âge. Ne pas retarder l'hydrocortisone : suivre le plan d'urgence de l'enfant ou la décision du médecin senior ou de l'endocrinologue. La BSPED imprime 50 mg pour 1-5 ans (3Q-AD01)."
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | lacune d'âge dans les tranches de RCH | note de sécurité, pas un énoncé de la recommandation :** Les tranches de RCH ci-dessus sont écrites « 6 semaines--2 ans » et « 3--12 ans ». Lues en années révolues, un enfant de 2 ans entre dans la première tranche (25 mg) ; lues par anniversaires, l'année entre le deuxième et le troisième anniversaire n'est pas couverte. L'original de RCH n'a pas encore été vérifié : non exécutable pour cet âge tant qu'il ne l'est pas. Ne pas retarder l'hydrocortisone : suivre le plan d'urgence de l'enfant ou la décision du médecin senior ou de l'endocrinologue. La BSPED imprime 50 mg pour 1-5 ans (3Q-AD01)."
     },
     {
      "source": "2e37c827",
@@ -295,8 +295,8 @@
      "text": "**3Q-AD02 | BSPED-Konsens 2023 (Vereinigtes Königreich) | Glukose und Flüssigkeit bei Nebennierenkrise | Kinder | Konsens, ohne Grad | gedruckte S. 873 / PDF S. 3; 3Q_A01_BSPED_2023.pdf:** Glukose unter 3 mmol/L: Glukose 10 % 2 mL/kg IV; nach 15 min erneut messen und bei Bedarf wiederholen. Schock oder mäßige bis schwere Dehydratation: Natriumchlorid 0,9 % 10 mL/kg, bei Bedarf wiederholt. Erhaltung: Natriumchlorid 0,9 % mit Glukose 5 %, 100 mL/kg/Tag für die ersten 10 kg, 50 mL/kg/Tag für die zweiten 10 kg und 20 mL/kg/Tag über 20 kg. [Sicherheitshinweis, nicht gedruckt: diese Erhaltungsmenge enthält das Defizit nicht; die RCH-Zeile oben ersetzt Defizit plus Erhaltung über 24 h. Nicht beides addieren.]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | Alterslücke in den RCH-Gruppen | Sicherheitshinweis, keine Leitlinienaussage:** Die RCH-Gruppen oben lauten „6 Wochen--2 Jahre“ und „3--12 Jahre“. Ein Kind zwischen dem zweiten und dritten Geburtstag hat keine eindeutige Gruppe: wie gedruckt für dieses Alter nicht ausführbar. Hydrocortison nicht verzögern: dem Notfallplan des Kindes oder der Entscheidung des leitenden Arztes bzw. der Endokrinologie folgen. BSPED druckt 50 mg für 1-5 Jahre (3Q-AD01)."
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | Alterslücke in den RCH-Gruppen | Sicherheitshinweis, keine Leitlinienaussage:** Die RCH-Gruppen oben lauten „6 Wochen--2 Jahre“ und „3--12 Jahre“. In vollendeten Jahren gelesen, gehört ein Kind von 2 Jahren in die erste Gruppe (25 mg); nach Geburtstagen gelesen, ist das Jahr zwischen dem zweiten und dritten Geburtstag nicht abgedeckt. Das RCH-Original wurde noch nicht geprüft: bis dahin für dieses Alter nicht ausführbar. Hydrocortison nicht verzögern: dem Notfallplan des Kindes oder der Entscheidung des leitenden Arztes bzw. der Endokrinologie folgen. BSPED druckt 50 mg für 1-5 Jahre (3Q-AD01)."
     },
     {
      "source": "2e37c827",
@@ -355,8 +355,8 @@
      "text": "**3Q-AD02 | Consenso BSPED 2023 (Regno Unito) | glucosio e liquidi nella crisi surrenalica | bambini | consenso, senza grado | p. stampata 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** Glicemia sotto 3 mmol/L: glucosio al 10 % 2 mL/kg IV; ricontrollare dopo 15 min e ripetere se necessario. Shock o disidratazione da moderata a grave: cloruro di sodio allo 0,9 % 10 mL/kg, ripetuto se necessario. Mantenimento: cloruro di sodio allo 0,9 % con glucosio al 5 %, 100 mL/kg/giorno per i primi 10 kg, 50 mL/kg/giorno per i secondi 10 kg e 20 mL/kg/giorno oltre 20 kg. [Nota di sicurezza, non stampata: questo volume di mantenimento non comprende il deficit; la riga di RCH qui sopra reintegra deficit più mantenimento in 24 h. Non sommare l'uno all'altro.]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | lacuna di età nelle fasce di RCH | nota di sicurezza, non un'affermazione della linea guida:** Le fasce di RCH qui sopra sono scritte «6 settimane--2 anni» e «3--12 anni». Un bambino tra il secondo e il terzo compleanno non ha una fascia univoca: così come stampato, non eseguibile per quell'età. Non ritardare l'idrocortisone: seguire il piano di emergenza del bambino o la decisione del medico senior o dell'endocrinologo. BSPED stampa 50 mg per 1-5 anni (3Q-AD01)."
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | lacuna di età nelle fasce di RCH | nota di sicurezza, non un'affermazione della linea guida:** Le fasce di RCH qui sopra sono scritte «6 settimane--2 anni» e «3--12 anni». Lette in anni compiuti, un bambino di 2 anni rientra nella prima fascia (25 mg); lette per compleanni, l'anno tra il secondo e il terzo compleanno non è coperto. L'originale di RCH non è ancora stato verificato: non eseguibile per quell'età finché non lo sarà. Non ritardare l'idrocortisone: seguire il piano di emergenza del bambino o la decisione del medico senior o dell'endocrinologo. BSPED stampa 50 mg per 1-5 anni (3Q-AD01)."
     },
     {
      "source": "2e37c827",
@@ -415,8 +415,8 @@
      "text": "**3Q-AD02 | Консенсус BSPED 2023 (Великобритания) | глюкоза и жидкости при надпочечниковом кризе | дети | консенсус, без градации | печатная с. 873 / PDF с. 3; 3Q_A01_BSPED_2023.pdf:** Глюкоза ниже 3 mmol/L: глюкоза 10% 2 mL/kg IV; повторно измерить через 15 min и при необходимости повторить. Шок или умеренная либо тяжёлая дегидратация: натрия хлорид 0,9% 10 mL/kg, при необходимости повторно. Поддержание: натрия хлорид 0,9% с глюкозой 5%, 100 mL/kg/сутки на первые 10 kg, 50 mL/kg/сутки на вторые 10 kg и 20 mL/kg/сутки свыше 20 kg. [Примечание по безопасности, не напечатано: этот поддерживающий объём не включает дефицит; строка RCH выше возмещает дефицит плюс поддержание за 24 h. Не складывать одно с другим.]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | возрастной пробел в группах RCH | примечание по безопасности, не положение руководства:** Группы RCH выше записаны как «6 недель--2 года» и «3--12 лет». У ребёнка между вторым и третьим днём рождения нет однозначной группы: как напечатано, для этого возраста неисполнимо. Не задерживать гидрокортизон: следовать экстренному плану ребёнка или решению старшего врача либо эндокринолога. BSPED печатает 50 mg для 1-5 лет (3Q-AD01)."
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | возрастной пробел в группах RCH | примечание по безопасности, не положение руководства:** Группы RCH выше записаны как «6 недель--2 года» и «3--12 лет». Если считать по полным годам, ребёнок 2 лет относится к первой группе (25 mg); если считать по дням рождения, год между вторым и третьим днём рождения не охвачен. Оригинал RCH ещё не проверен: до проверки для этого возраста неисполнимо. Не задерживать гидрокортизон: следовать экстренному плану ребёнка или решению старшего врача либо эндокринолога. BSPED печатает 50 mg для 1-5 лет (3Q-AD01)."
     },
     {
      "source": "2e37c827",
@@ -475,8 +475,8 @@
      "text": "**3Q-AD02 | BSPED uzlaşısı 2023 (Birleşik Krallık) | adrenal krizde glukoz ve sıvılar | çocuklar | uzlaşı, derecesiz | basılı s. 873 / PDF s. 3; 3Q_A01_BSPED_2023.pdf:** Glukoz 3 mmol/L altında: 10% glukoz 2 mL/kg IV; 15 min sonra yeniden ölçün ve gerekirse tekrarlayın. Şok veya orta ile ağır dehidratasyon: 0,9% sodyum klorür 10 mL/kg, gerekirse tekrarlanır. İdame: 5% glukozlu 0,9% sodyum klorür, ilk 10 kg için 100 mL/kg/gün, ikinci 10 kg için 50 mL/kg/gün ve 20 kg üzerinde 20 mL/kg/gün. [Güvenlik notu, basılı değil: bu idame miktarı açığı içermez; yukarıdaki RCH satırı açık artı idameyi 24 h içinde yerine koyar. İkisini toplamayın.]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | RCH yaş gruplarındaki boşluk | güvenlik notu, kılavuz ifadesi değildir:** Yukarıdaki RCH grupları \"6 hafta--2 yaş\" ve \"3--12 yaş\" olarak yazılmıştır. İkinci ve üçüncü doğum günü arasındaki bir çocuğun kesin bir grubu yoktur: basıldığı haliyle bu yaş için uygulanamaz. Hidrokortizonu geciktirmeyin: çocuğun acil planını veya kıdemli hekimin ya da endokrinolojinin kararını izleyin. BSPED 1-5 yaş için 50 mg basar (3Q-AD01)."
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | RCH yaş gruplarındaki boşluk | güvenlik notu, kılavuz ifadesi değildir:** Yukarıdaki RCH grupları \"6 hafta--2 yaş\" ve \"3--12 yaş\" olarak yazılmıştır. Tamamlanmış yıl olarak okunursa 2 yaşındaki çocuk ilk gruba girer (25 mg); doğum gününe göre okunursa ikinci ile üçüncü doğum günü arasındaki yıl kapsanmaz. RCH özgün metni henüz kontrol edilmedi: kontrol edilene kadar bu yaş için uygulanamaz. Hidrokortizonu geciktirmeyin: çocuğun acil planını veya kıdemli hekimin ya da endokrinolojinin kararını izleyin. BSPED 1-5 yaş için 50 mg basar (3Q-AD01)."
     },
     {
      "source": "2e37c827",
@@ -535,8 +535,8 @@
      "text": "**3Q-AD02 | Konsensus BSPED 2023 (Britania Raya) | glukosa dan cairan pada krisis adrenal | anak | konsensus, tanpa derajat | hlm. tercetak 873 / PDF hlm. 3; 3Q_A01_BSPED_2023.pdf:** Glukosa di bawah 3 mmol/L: glukosa 10% 2 mL/kg IV; periksa ulang setelah 15 min dan ulangi bila perlu. Syok atau dehidrasi sedang sampai berat: natrium klorida 0,9% 10 mL/kg, diulang bila perlu. Rumatan: natrium klorida 0,9% dengan glukosa 5%, 100 mL/kg/hari untuk 10 kg pertama, 50 mL/kg/hari untuk 10 kg kedua dan 20 mL/kg/hari di atas 20 kg. [Catatan keselamatan, tidak tercetak: angka rumatan ini tidak mencakup defisit; baris RCH di atas mengganti defisit ditambah rumatan selama 24 h. Jangan menjumlahkan keduanya.]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | celah usia pada kelompok RCH | catatan keselamatan, bukan pernyataan pedoman:** Kelompok RCH di atas ditulis \"6 minggu--2 tahun\" dan \"3--12 tahun\". Anak di antara ulang tahun kedua dan ketiga tidak memiliki kelompok yang jelas: sebagaimana tercetak, tidak dapat dijalankan untuk usia itu. Jangan menunda hidrokortison: ikuti rencana darurat anak atau keputusan dokter senior atau endokrinologi. BSPED mencetak 50 mg untuk 1-5 tahun (3Q-AD01)."
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | celah usia pada kelompok RCH | catatan keselamatan, bukan pernyataan pedoman:** Kelompok RCH di atas ditulis \"6 minggu--2 tahun\" dan \"3--12 tahun\". Bila dibaca menurut tahun yang telah genap, anak berusia 2 tahun masuk kelompok pertama (25 mg); bila dibaca menurut ulang tahun, tahun di antara ulang tahun kedua dan ketiga tidak tercakup. Dokumen asli RCH belum diperiksa: tidak dapat dijalankan untuk usia itu sampai diperiksa. Jangan menunda hidrokortison: ikuti rencana darurat anak atau keputusan dokter senior atau endokrinologi. BSPED mencetak 50 mg untuk 1-5 tahun (3Q-AD01)."
     },
     {
      "source": "2e37c827",
@@ -595,8 +595,8 @@
      "text": "**3Q-AD02 | BSPED コンセンサス 2023（英国） | 副腎クリーゼのグルコースと輸液 | 小児 | コンセンサス、グレードなし | 印刷 p. 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** 血糖 3 mmol/L 未満：10% グルコース 2 mL/kg IV；15 min 後に再測定し、必要なら繰り返す。ショックまたは中等度から重度の脱水：0.9% 塩化ナトリウム 10 mL/kg、必要なら繰り返す。維持：5% グルコース加 0.9% 塩化ナトリウム、最初の 10 kg に 100 mL/kg/日、次の 10 kg に 50 mL/kg/日、20 kg を超える分に 20 mL/kg/日。[安全上の注記、印刷なし：この維持量に欠乏量は含まれない；上記 RCH の行は欠乏量と維持量を合わせて 24 h で補う。両者を足し合わせない。]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | RCH の年齢区分の空白 | 安全上の注記であり、ガイドラインの記述ではない:** 上記 RCH の区分は「6 週--2 歳」と「3--12 歳」と書かれている。二回目と三回目の誕生日の間にある小児には明確な区分がない：印刷どおりでは、その年齢には実行不可。ヒドロコルチゾンを遅らせない：その小児の緊急時計画、または上級医か内分泌科の決定に従う。BSPED は 1-5 歳に 50 mg と印刷している（3Q-AD01）。"
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | RCH の年齢区分の空白 | 安全上の注記であり、ガイドラインの記述ではない:** 上記 RCH の区分は「6 週--2 歳」と「3--12 歳」と書かれている。満年齢として読めば、2 歳児は最初の区分（25 mg）に入る；誕生日で区切って読めば、二回目と三回目の誕生日の間の一年は含まれない。RCH の原文はまだ確認していない：確認するまで、その年齢には実行不可。ヒドロコルチゾンを遅らせない：その小児の緊急時計画、または上級医か内分泌科の決定に従う。BSPED は 1-5 歳に 50 mg と印刷している（3Q-AD01）。"
     },
     {
      "source": "2e37c827",
@@ -655,8 +655,8 @@
      "text": "**3Q-AD02 | BSPED 합의 2023(영국) | 부신 위기의 포도당과 수액 | 소아 | 합의, 등급 없음 | 인쇄 p. 873 / PDF p. 3; 3Q_A01_BSPED_2023.pdf:** 혈당 3 mmol/L 미만: 10% 포도당 2 mL/kg IV; 15 min 후 다시 측정하고 필요하면 반복한다. 쇼크 또는 중등도에서 중증 탈수: 0.9% 염화나트륨 10 mL/kg, 필요하면 반복. 유지: 5% 포도당을 포함한 0.9% 염화나트륨, 첫 10 kg에 100 mL/kg/일, 다음 10 kg에 50 mL/kg/일, 20 kg 초과분에 20 mL/kg/일. [안전 주의, 인쇄되지 않음: 이 유지량에는 결핍량이 포함되지 않는다; 위 RCH 줄은 결핍량과 유지량을 합해 24 h 동안 보충한다. 둘을 더하지 않는다.]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | RCH 연령 구간의 공백 | 안전 주의이며 지침의 진술이 아님:** 위 RCH 구간은 \"6 주--2 세\"와 \"3--12 세\"로 쓰여 있다. 두 번째와 세 번째 생일 사이의 아이에게는 명확한 구간이 없다: 인쇄된 그대로는 그 연령에 실행할 수 없다. 하이드로코르티손을 지연시키지 않는다: 아이의 응급 계획이나 상급 의사 또는 내분비과의 결정을 따른다. BSPED는 1-5 세에 50 mg을 인쇄한다(3Q-AD01)."
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | RCH 연령 구간의 공백 | 안전 주의이며 지침의 진술이 아님:** 위 RCH 구간은 \"6 주--2 세\"와 \"3--12 세\"로 쓰여 있다. 만 나이로 읽으면 2 세 아이는 첫 구간(25 mg)에 들어간다; 생일 기준으로 읽으면 두 번째와 세 번째 생일 사이의 한 해는 포함되지 않는다. RCH 원문은 아직 확인하지 않았다: 확인할 때까지 그 연령에는 실행할 수 없다. 하이드로코르티손을 지연시키지 않는다: 아이의 응급 계획이나 상급 의사 또는 내분비과의 결정을 따른다. BSPED는 1-5 세에 50 mg을 인쇄한다(3Q-AD01)."
     },
     {
      "source": "2e37c827",
@@ -715,8 +715,8 @@
      "text": "**3Q-AD02 | BSPED सहमति 2023 (यूनाइटेड किंगडम) | एड्रिनल संकट में ग्लूकोज़ और द्रव | बच्चे | सहमति, बिना श्रेणी | मुद्रित पृ. 873 / PDF पृ. 3; 3Q_A01_BSPED_2023.pdf:** ग्लूकोज़ 3 mmol/L से कम: 10% ग्लूकोज़ 2 mL/kg IV; 15 min बाद फिर जाँचें और ज़रूरत हो तो दोहराएँ। शॉक या मध्यम से गंभीर निर्जलीकरण: 0.9% सोडियम क्लोराइड 10 mL/kg, ज़रूरत हो तो दोहराएँ। रखरखाव: 5% ग्लूकोज़ के साथ 0.9% सोडियम क्लोराइड, पहले 10 kg के लिए 100 mL/kg/दिन, दूसरे 10 kg के लिए 50 mL/kg/दिन और 20 kg से ऊपर 20 mL/kg/दिन। [सुरक्षा टिप्पणी, मुद्रित नहीं: इस रखरखाव मात्रा में कमी शामिल नहीं है; ऊपर की RCH पंक्ति कमी और रखरखाव दोनों को 24 h में पूरा करती है। दोनों को न जोड़ें।]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | RCH आयु-वर्गों में अंतराल | सुरक्षा टिप्पणी, गाइडलाइन का कथन नहीं:** ऊपर के RCH वर्ग \"6 सप्ताह--2 वर्ष\" और \"3--12 वर्ष\" लिखे हैं। दूसरे और तीसरे जन्मदिन के बीच के बच्चे का कोई स्पष्ट वर्ग नहीं है: जैसा मुद्रित है, उस आयु के लिए लागू करने योग्य नहीं। हाइड्रोकॉर्टिसोन में देरी न करें: बच्चे की आपात योजना या वरिष्ठ चिकित्सक/एंडोक्राइनोलॉजी के निर्णय का पालन करें। BSPED 1-5 वर्ष के लिए 50 mg मुद्रित करता है (3Q-AD01)।"
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | RCH आयु-वर्गों में अंतराल | सुरक्षा टिप्पणी, गाइडलाइन का कथन नहीं:** ऊपर के RCH वर्ग \"6 सप्ताह--2 वर्ष\" और \"3--12 वर्ष\" लिखे हैं। पूरे हो चुके वर्षों में पढ़ें तो 2 वर्ष का बच्चा पहले वर्ग (25 mg) में आता है; जन्मदिन के हिसाब से पढ़ें तो दूसरे और तीसरे जन्मदिन के बीच का वर्ष शामिल नहीं है। RCH का मूल पाठ अभी जाँचा नहीं गया है: जाँच होने तक उस आयु के लिए लागू करने योग्य नहीं। हाइड्रोकॉर्टिसोन में देरी न करें: बच्चे की आपात योजना या वरिष्ठ चिकित्सक/एंडोक्राइनोलॉजी के निर्णय का पालन करें। BSPED 1-5 वर्ष के लिए 50 mg मुद्रित करता है (3Q-AD01)।"
     },
     {
      "source": "2e37c827",
@@ -775,8 +775,8 @@
      "text": "**3Q-AD02 | توافق BSPED 2023 (المملكة المتحدة) | الغلوكوز والسوائل في نوبة القصور الكظري | الأطفال | توافق، بلا درجة | الصفحة المطبوعة 873 / PDF ص 3؛ 3Q_A01_BSPED_2023.pdf:** الغلوكوز دون 3 mmol/L: غلوكوز 10% بمقدار 2 mL/kg IV؛ أعد القياس بعد 15 min وكرر عند الحاجة. الصدمة أو التجفاف المتوسط إلى الشديد: كلوريد الصوديوم 0.9% بمقدار 10 mL/kg، ويُكرر عند الحاجة. سوائل الصيانة: كلوريد الصوديوم 0.9% مع غلوكوز 5%، بمقدار 100 mL/kg/يوم لأول 10 kg، و 50 mL/kg/يوم لثاني 10 kg، و 20 mL/kg/يوم لما فوق 20 kg. [ملاحظة سلامة، غير مطبوعة: مقدار الصيانة هذا لا يشمل العجز؛ سطر RCH أعلاه يعوّض العجز مع الصيانة خلال 24 h. لا تجمع أحدهما إلى الآخر.]"
     },
     {
-     "source": "3dad2779",
-     "text": "**3Q-AD03 | فجوة عمرية في فئات RCH | ملاحظة سلامة، وليست نصًا من الدليل:** فئات RCH أعلاه مكتوبة «6 أسابيع--2 سنة» و«3--12 سنة». الطفل بين عيد ميلاده الثاني والثالث ليست له فئة واضحة: كما هو مطبوع، غير قابل للتنفيذ لهذا العمر. لا تؤخر الهيدروكورتيزون: اتبع خطة الطوارئ الخاصة بالطفل أو قرار الطبيب الأقدم أو طب الغدد الصم. يطبع BSPED مقدار 50 mg لعمر 1-5 سنوات (3Q-AD01)."
+     "source": "f5528bd2",
+     "text": "**3Q-AD03 | فجوة عمرية في فئات RCH | ملاحظة سلامة، وليست نصًا من الدليل:** فئات RCH أعلاه مكتوبة «6 أسابيع--2 سنة» و«3--12 سنة». إذا قُرئت بالسنوات المكتملة، يقع الطفل بعمر 2 سنة في الفئة الأولى (25 mg)؛ وإذا قُرئت بحسب أعياد الميلاد، فالسنة الواقعة بين عيد الميلاد الثاني والثالث غير مشمولة. لم يُراجَع أصل RCH بعد: غير قابل للتنفيذ لهذا العمر إلى أن يُراجَع. لا تؤخر الهيدروكورتيزون: اتبع خطة الطوارئ الخاصة بالطفل أو قرار الطبيب الأقدم أو طب الغدد الصم. يطبع BSPED مقدار 50 mg لعمر 1-5 سنوات (3Q-AD01)."
     },
     {
      "source": "2e37c827",

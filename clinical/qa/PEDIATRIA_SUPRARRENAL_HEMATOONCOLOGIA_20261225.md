@@ -2,19 +2,19 @@
 
 CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
 
-Módulos: `pediatric-adrenal-crisis` y `pediatric-hematology-oncology-emergencies`. Decisiones de alcance 3Q-D1 a D9 (25/12/2026, #209/8070696834) y aprobación del texto exacto (25/12/2026, 11:42, Bogotá, #209/8071401256). **+14 líneas; ninguna línea ni dosis anterior cambia.** Los textos se insertaron literalmente desde el documento aprobado (SHA-256 `2636bfda0c7cc2b8e30daecb233b99c7d44fe802c4e06f42ee95f6a7bc149cfe`).
+Módulos: `pediatric-adrenal-crisis` y `pediatric-hematology-oncology-emergencies`. Decisiones de alcance 3Q-D1 a D9 (25/12/2026, #209/8070696834) y aprobación del texto exacto (25/12/2026, 11:42, Bogotá, #209/8071401256). **+14 líneas; ninguna línea ni dosis anterior cambia.** Los textos se insertaron literalmente desde el documento aprobado (SHA-256 `2636bfda0c7cc2b8e30daecb233b99c7d44fe802c4e06f42ee95f6a7bc149cfe`). Cinco se corrigieron después de la auditoría independiente, con otra aprobación del propietario (ver «Auditoría»).
 
 ## Qué se añade
 
 | Línea | Contenido | Por qué |
 |---|---|---|
 | 3Q-AD01, AD02 | BSPED 2023 junto a RCH, sin elegirla: hidrocortisona por edad y por peso, glucosa y líquidos | BSPED dobla a RCH a los 1-2 años (50 frente a 25 mg) y a los 6-12 (100 frente a 50 mg); el canon no lo mostraba |
-| 3Q-AD03 | Hueco entre 2 y 3 años en los tramos de RCH: no ejecutable para esa edad, sin retrasar la hidrocortisona | Un niño de 2 años y medio no tiene tramo claro |
+| 3Q-AD03 | Tramos de RCH a los 2 años: 25 mg si se leen en años cumplidos, sin cubrir si se leen por cumpleaños. No ejecutable para esa edad hasta comprobar el original, sin retrasar la hidrocortisona | Los rótulos admiten dos lecturas |
 | 3Q-AD04 | Aviso español: Actocortina 75 mg contiene 74,53 mg de hidrocortisona | Solo constaba en el módulo de adultos |
 | 3Q-HO01, HO02 | Guía internacional de neutropenia febril 2023: inicio y suspensión | Solo se mostraba RCH; difieren en la amikacina |
 | 3Q-HO03 a HO05 | BSH 2025 y alerta NatPSA/2025/005: lisis tumoral en niños | No había pauta pediátrica |
 | 3Q-HO06 a HO08 | Guía francesa 2025: crisis de dolor, síndrome torácico agudo, transfusión, secuestro esplénico, ictus y priapismo | El secuestro esplénico no figuraba |
-| 3Q-HO09 | McMaster 2026: hemorragia crítica en trombocitopenia inmune | Alcance declarado sin contenido |
+| 3Q-HO09 | McMaster 2026: hemorragia crítica en trombocitopenia inmune | El módulo ya declaraba este alcance, pero antes de esta línea no tenía contenido |
 | 3Q-HO10 | Compresión medular maligna pediátrica: hueco declarado | No se localizó guía |
 
 ## No ejecutable, y declarado en el texto
@@ -22,7 +22,7 @@ Módulos: `pediatric-adrenal-crisis` y `pediatric-hematology-oncology-emergencie
 - Tramo de 2 a 3 años de RCH; fármaco antifúngico, analgésicos, volumen de transfusión y alfa-adrenérgico, sin dosis impresa en las páginas leídas.
 - Dosis renal de alopurinol, sin cifra impresa.
 - «1.5 and 7.5 mg/mL» de rasburicasa: anómalo, como en 2W-HO40.
-- McMaster, en niños: días de metilprednisolona, dosis de plaquetas y mantenimiento de aminocaproico.
+- McMaster, en niños: mantenimiento de aminocaproico. Los días de metilprednisolona y la dosis de plaquetas salen del resumen común a adultos y niños (p. 5559), no de las recomendaciones infantiles, y así consta.
 
 ## Lectura de las fuentes
 
@@ -48,9 +48,25 @@ Borradores automáticos de Claude, sin revisión médica, en los 13 idiomas dist
 - **Crisis suprarrenal:** además, sus nueve líneas anteriores en los 11 idiomas que no las tenían. Sin ellas, esos idiomas habrían mostrado traducida la dosis de BSPED y en inglés la de RCH, que es la elegida.
 - **Hematooncología:** sus 20 líneas anteriores siguen sin traducción en ningún idioma. La app señala cada hueco. Varias cambiarán al llegar RCH 2026.
 
+## Auditoría
+
+OpenCode (DeepSeek V4.1 Flash), solo lectura, 25/12/2026, sobre `c65958de`. **Resultado: DESFAVORABLE hasta corregir**, con un hallazgo bloqueante. Detectó los 104 errores puestos a propósito en las copias de control. Dosis, máximos e intervalos coincidían con las fuentes, y las 29 líneas anteriores no habían cambiado. Correcciones aprobadas por el propietario el 25/12/2026 a las 15:31 (Bogotá):
+
+| N.º | Línea | Corrección |
+|---|---|---|
+| C1, bloqueante | 3Q-HO02 | El antifúngico empírico exige neutropenia febril de 96 h o más que no responde a antibacterianos de amplio espectro; el texto decía «fiebre de 96 h o más» |
+| C2 | 3Q-HO02 | Ampliar la cobertura si el niño se inestabiliza; las 48 h son del hemocultivo inicial |
+| C3, C4 | 3Q-HO03 | El 25 % es aumento en ácido úrico, potasio y fosfato, y descenso en calcio; condición de edad de la creatinina; rasburicasa en riesgo intermedio |
+| C5 | 3Q-HO08 | Ictus hemorrágico |
+| C6, C7 | 3Q-HO09 | Días de metilprednisolona y dosis de plaquetas del resumen común; de qué es alternativa cada fármaco; advertencia del anti-D |
+| C8 | 3Q-AD03 | Las dos lecturas de los tramos de RCH |
+| C9 | Traducciones | Italiano (estrategia pre-emptive), chino (límites de edad) y coreano (nombre de hematología) |
+
+Ninguna dosis cambia.
+
 ## Pendiente
 
-1. Auditoría independiente: ni Claude ni Antigravity pueden hacerla.
+1. Reauditoría independiente de las cinco líneas corregidas y de sus traducciones: ni Claude ni Antigravity pueden hacerla.
 2. Originales de RCH: masa mediastínica (sin contenido todavía en el canon), drepanocitosis de septiembre de 2026 con su diagrama, crisis suprarrenal y neutropenia febril. Irán en otra PR.
 3. Saturación en el síndrome torácico agudo: el canon conserva >96 % hasta leer el original de RCH.
 4. Traducir las 20 líneas anteriores de hematooncología, después del punto 2.
