@@ -40,10 +40,14 @@ class TenEmergencyReviewTests(unittest.TestCase):
             '4 hours including sleep',
             'over 90% at age ≥6 weeks',
             'over 92% if <6 weeks',
-            'DGS Norma 016/2012',
-            'does not claim DGS-equivalent thresholds',
             'specialist ICU exception, not a routine ward/ED prescription',
         ])
+        # Owner decision 2026-12-25 (#209/8056867877): national rules live in the national adapter, not in the international core.
+        self.assertNotIn('DGS', load(ROOT, 'bronchiolitis'))
+        portugal = (ROOT / 'references/portugal-context.md').read_text(encoding='utf-8')
+        self.assertIn('DGS Norma 016/2012', portugal)
+        self.assertIn('does not claim DGS-equivalent thresholds', portugal)
+        self.assertIn('oxygen at SpO2≤92% and inpatient discharge at SpO2≥92%', portugal)
 
     def test_croup_keeps_severity_dose_and_exact_nebulized_concentration(self):
         self.boundaries('croup', [

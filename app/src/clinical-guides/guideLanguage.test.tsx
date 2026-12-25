@@ -45,8 +45,9 @@ const IMP12_DRAFTS: Record<string, string[]> = {
 // Owner decision 23/12/2026 (#209/8018410592): a guide whose source only gained blocks shows its draft with the gaps marked.
 // Exact number of untranslated blocks per guide; every later addition or translation must update it on purpose.
 const PARTIAL: Record<string, number> = {
-  'pediatric-cardiac-arrest': 35, 'pediatric-arrhythmias': 24, 'pediatric-shock': 18, 'pediatric-sepsis': 9,
-  'pediatric-major-trauma': 16, 'pediatric-emergency-medications': 24,
+  'pediatric-cardiac-arrest': 36, 'pediatric-arrhythmias': 25, 'pediatric-shock': 18, 'pediatric-sepsis': 11,
+  'pediatric-major-trauma': 17, 'pediatric-emergency-medications': 24, 'pediatric-toxicology': 1,
+  'pediatric-acute-asthma': 21,
 };
 const draftedFor = (id: string) => IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 
@@ -528,9 +529,11 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     const notice = screen.getByTestId('guide-locale-notice');
     expect(notice).toHaveAttribute('role', 'status');
     expect(notice).toHaveTextContent(copy.partial.replace('{{missing}}', String(gaps.length)).replace('{{total}}', String(canonical.length)).replace('{{language}}', 'English'));
-    const ids = gaps.flatMap((b) => b.match(/^\*\*(\d[A-Z]-[A-Z]+\d+) \|/)?.[1] ?? []);
-    expect(ids.length).toBeGreaterThan(0);
-    expect(screen.getAllByTestId('guide-locale-missing-ids').flatMap((p) => p.textContent!.split(', '))).toEqual(ids);
+    const ids = gaps.flatMap((b) => b.match(/^(?:Other guideline position \([^)]*\): )?\*\*(\d[A-Z]-[A-Z]+\d+) \|/)?.[1] ?? []);
+    // Every gap lists its identifier, also behind the "Other guideline position" label; the toxicology line has none to list.
+    expect(ids).toHaveLength(id === 'pediatric-toxicology' ? 0 : gaps.filter((b) => /^(?:Other guideline position \([^)]*\): )?\*\*\d[A-Z]-/.test(b)).length);
+    if (id !== 'pediatric-toxicology') expect(ids.length).toBeGreaterThan(0);
+    expect(screen.queryAllByTestId('guide-locale-missing-ids').flatMap((p) => p.textContent!.split(', '))).toEqual(ids);
     const markers = screen.getAllByTestId('guide-locale-missing');
     expect(markers.reduce((sum, m) => sum + Number(m.dataset.count), 0)).toBe(gaps.length);
     const list = screen.getByTestId('guide-locale-blocks');
@@ -554,6 +557,11 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     fireEvent.click(screen.getAllByTestId('guide-locale-show-here')[0]!);
     expect(screen.getAllByTestId('guide-locale-untranslated')).toHaveLength(markers.length);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it.each([['pediatric-cardiac-arrest', '3G-CA36'], ['pediatric-arrhythmias', '3G-AR25'], ['pediatric-major-trauma', '3I-MT17'], ['pediatric-sepsis', '3H-SE10']] as const)('%s · the gap marker names %s, whatever label precedes it', (id, line) => {
+    view(id, 'es');
+    expect(screen.getAllByTestId('guide-locale-missing-ids').flatMap((p) => p.textContent!.split(', '))).toContain(line);
   });
 
   it('the choice to read untranslated blocks does not carry over to another language or guide', () => {
