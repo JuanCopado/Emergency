@@ -308,7 +308,7 @@ Pregunta literal: «¿Aceptas estas cinco correcciones (parada traumática, amio
 
 ## Cotejo de ILCOR 2026, `PCR-PED-02`, 25/12/2026
 
-**La versión final no se pudo abrir.** La página de la revista muestra una comprobación antirrobots y PubMed (43147917) no ofrece el texto completo. El cotejo sigue pendiente. Se comparó el manuscrito de mayo de 2026 (`ilcor.org/uploads/MERGED-2026_ILCOR-CoSTR_May-2026-for-Preprint.pdf`), que es la base de 3G-CA36, con los borradores para comentarios de `costr.ilcor.org`:
+**Esta sesión no pudo abrir la versión final;** otra la cotejó después, como consta al final de este apartado. La página de la revista muestra una comprobación antirrobots y PubMed (43147917) no ofrece el texto completo. Se comparó el manuscrito de mayo de 2026 (`ilcor.org/uploads/MERGED-2026_ILCOR-CoSTR_May-2026-for-Preprint.pdf`), que es la base de 3G-CA36, con los borradores para comentarios de `costr.ilcor.org`:
 
 | Tema | Borrador de diciembre de 2025 | Manuscrito de mayo de 2026 |
 |---|---|---|
@@ -317,12 +317,18 @@ Pregunta literal: «¿Aceptas estas cinco correcciones (parada traumática, amio
 | Adrenalina intramuscular, PLS 4090.05 (06/12/2025) | Sin evidencia pediátrica para añadirla | Evidencia insuficiente para añadirla |
 | Ventilación con vía aérea avanzada, PLS 4080.28 (21/12/2025) | Más de 25/min a partir de 1 año (el borrador imprime «1 year of age») y más de 30/min en menores de 1 año | Sin cifras: valores fisiológicos normales para la edad |
 
-La ventilación cambió entre borradores, así que la versión final también podría diferir. Las cifras retiradas no se incorporan. El manuscrito llama fuerte a la recomendación de controlar la temperatura, y su justificación habla de recomendación condicional para cualquiera de los dos protocolos y para controlarla frente a no hacerlo: es lo primero que hay que mirar en el texto final.
+La ventilación cambió entre borradores, así que la versión final también podría diferir. Las cifras retiradas no se incorporan. El manuscrito llama fuerte a la recomendación de controlar la temperatura, y su justificación habla de recomendación condicional para cualquiera de los dos protocolos y para controlarla frente a no hacerlo: era lo primero que había que mirar en el texto final.
 
 | Cambio en 3G-CA36 | Texto |
 |---|---|
-| Procedencia | Manuscrito de mayo de 2026, anterior a la publicación; texto final sin cotejar |
+| Procedencia | Manuscrito de mayo de 2026, anterior a la publicación; texto final sin cotejar (sustituido después, véase abajo) |
 | Temperatura | Ninguno de los dos objetivos ha demostrado ser superior y falta evidencia para recomendar otras duraciones |
 | Ventilación | Medir la frecuencia y el volumen corriente y evitar la hipoventilación; sin evidencia para recomendar un límite superior |
 
 Pregunta literal: «¿Aplico estas tres mejoras a la línea 3G-CA36 de parada pediátrica en un PR nuevo en borrador, sin fusionar? (SÍ/NO)». Respuesta literal: «Si». No cambian dosis, ni las frecuencias de ERC y RCUK (3G-CA15 y 3G-CA16), ni la fecha de revisión.
+
+### Cotejo con la versión final, por otra sesión
+
+Otra sesión de Claude publicó en el PR 389 que había leído el texto final en la página web de la revista, obtenida con Firecrawl el 25/12/2026, y que coincide con 3G-CA36: mismas recomendaciones de temperatura, adrenalina y ventilación, con la misma fuerza y certeza. No vio el PDF ni comprobó sus números de página. La versión final conserva la diferencia entre la recomendación de temperatura (fuerte) y su justificación (condicional); la línea recoge la primera. **No verificado por esta sesión,** que solo ha leído el informe (`CLAUDE_LOTE8_ILCOR_COTEJO_FINAL_20261225_v1.md`, en el Drive del propietario).
+
+Con eso cambia solo la procedencia de 3G-CA36: consta el cotejo, con el límite de que no se vio el PDF, y «printed p.» pasa a «manuscript p.». Pregunta literal: «¿Aplico esta corrección de procedencia a la línea 3G-CA36 en el PR 389 antes de fusionarlo en el tronco con la CI en verde? (SÍ/NO)». Respuesta literal: «Si».

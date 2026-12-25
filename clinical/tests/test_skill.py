@@ -628,7 +628,7 @@ class ModularCoreTests(unittest.TestCase):
         for invariant in ('at least 24 h of temperature control and at least 72 h avoiding fever (3G-CA25, 3G-CA34)', 'do not combine them',
                           'The adrenaline dose and interval above are unchanged.',
                           # PCR-PED-02: provenance, reason for the two protocols, and ventilation.
-                          'May 2026 pre-publication manuscript with line numbers; final published text not compared',
+                          'May 2026 pre-publication manuscript with line numbers, compared on 2026-12-25 with the final text on the journal web page (PDF not seen)', 'manuscript p. 88, 92, 95–96, 101–102',
                           'does not show superiority of either temperature target and is insufficient to recommend alternative durations',
                           'to avoid hypoventilation (good practice statement)', 'no evidence to make a recommendation on the upper limit for ventilation rate'):
             self.assertIn(invariant, ilcor)

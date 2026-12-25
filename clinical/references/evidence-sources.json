@@ -1860,6 +1860,25 @@
       ]
     },
     {
+      "source_id": "src-ae94bec2",
+      "title": "ERC pediatric life support detailed guideline; RCUK pediatric life support basic/advanced; RCUK pediatric emergency algorithms/resources",
+      "organization": "ERC",
+      "source_type": "guideline",
+      "url": "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf",
+      "persistent_id": null,
+      "version": "2025; doi10.1016/j.resuscitation.2025.110767; Published2025-10-27; February2026Version6, supersedingJanuaryVersion5 located in search; ILCOR CoSTR 2026 (doi:10.1161/CIR.0000000000001473), May 2026 manuscript, compared with the final web text on 2026-12-25",
+      "publication_date": null,
+      "last_verified": "2026-12-25",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "pediatric-cardiac-arrest"
+      ]
+    },
+    {
       "source_id": "src-aed9bd4d",
       "title": "AHA/ACC chest pain evaluation guideline; ACC ED acute chest pain expert consensus decision pathway; ESC myocarditis/pericarditis guideline",
       "organization": "ESC",
@@ -2925,25 +2944,6 @@
       "compound_identity": false,
       "modules": [
         "vasoactive-inotrope-infusions"
-      ]
-    },
-    {
-      "source_id": "src-e3bfb74c",
-      "title": "ERC pediatric life support detailed guideline; RCUK pediatric life support basic/advanced; RCUK pediatric emergency algorithms/resources",
-      "organization": "ERC",
-      "source_type": "guideline",
-      "url": "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf",
-      "persistent_id": null,
-      "version": "2025; doi10.1016/j.resuscitation.2025.110767; Published2025-10-27; February2026Version6, supersedingJanuaryVersion5 located in search; ILCOR CoSTR 2026 (doi:10.1161/CIR.0000000000001473), May 2026 manuscript only",
-      "publication_date": null,
-      "last_verified": "2026-12-25",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "pediatric-cardiac-arrest"
       ]
     },
     {
@@ -6191,7 +6191,7 @@
     ],
     "pediatric-cardiac-arrest": [
       {
-        "source_id": "src-e3bfb74c",
+        "source_id": "src-ae94bec2",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
