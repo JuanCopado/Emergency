@@ -210,6 +210,13 @@ describe('issue #209 · K value check (logic)', () => {
     expect([...POTASSIUM_BLOCKS.adult.general, ...POTASSIUM_BLOCKS.adult.hyper, ...POTASSIUM_BLOCKS.adult.hypo]).toEqual(adult.map((_, i) => i));
     expect(POTASSIUM_BLOCKS.pediatric.hypo.map((i) => child[i])).toEqual([expect.stringMatching(/^\*\*Hypokalaemia/), expect.stringMatching(/^\*\*IV potassium is high-risk/)]);
     expect(POTASSIUM_BLOCKS.pediatric.hyper.some((i) => /hypok/i.test(child[i]!))).toBe(false);
+    // Owner decision 3L-D2 (24/12/2026): the Spanish calcium-chloride label belongs to the paediatric hyperkalaemia branch.
+    expect(POTASSIUM_BLOCKS.pediatric.hyper.map((i) => child[i])).toEqual([
+      expect.stringMatching(/^\*\*Hyperkalaemia:\*\*/),
+      expect.stringMatching(/^\*\*Membrane stabilization/),
+      expect.stringMatching(/^\*\*3L-EL04 .*0\.091 mmol\/kg, NOT the 0\.14 mmol\/kg above/),
+      expect.stringMatching(/^\*\*Shift potassium intracellularly/),
+    ]);
   });
   it('copy exists for all 14 manifest languages with the same keys and protected tokens', () => {
     const table = copyTable as unknown as Record<string, Record<string, string>>;
