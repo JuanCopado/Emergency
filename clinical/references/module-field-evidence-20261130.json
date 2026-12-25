@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 105,
-  "dose_statements": 2112,
+  "dose_statements": 2115,
   "cited": 676,
-  "pending_fields": 1436,
+  "pending_fields": 1439,
   "by_support": {
    "all_cited_in_bullet": 9,
    "module_primary_source_only": 96,
@@ -901,13 +901,14 @@
    "module_id": "pediatric-major-trauma",
    "registry_primary_source": "RCH/PIC Major paediatric trauma primary/secondary/tertiary survey + cervical spine assessment, current 2026",
    "registry_status": "green",
-   "bullets": 32,
-   "dose_statements": 9,
+   "bullets": 43,
+   "dose_statements": 10,
    "cited": 6,
    "pending_evidence_fields": [
     "If circulation is inadequate and haemorrhage is not yet established, RCH uses **0.9% sodium chloride 10 mL/kg** while reassessing. With ongoing visible bleeding or suspected occult haemorrhage, give packed red cells **10",
     "**Tertiary survey:** severe trauma should have a documented tertiary survey within **24 h** to reduce missed injuries. RCH defines severe trauma for this purpose as trauma-team activation, PICU admission, or definitive t",
-    "**3I-MT16 | RCUK 2025 guideline | UK; tranexamic acid | children requiring transfusion after trauma or with life-threatening haemorrhage | ungraded | printed p. not paginated / PDF p. 41; 3G_G05_RCUK_PLS_2025.pdf:** Give"
+    "**3I-MT16 | RCUK 2025 guideline | UK; tranexamic acid | children requiring transfusion after trauma or with life-threatening haemorrhage | ungraded | printed p. not paginated / PDF p. 41; 3G_G05_RCUK_PLS_2025.pdf:** Give",
+    "**3P-NA05 | ESR/ESPR 2025 (Eur Radiol) | Europe; initial and follow-up skeletal survey | suspected inflicted injury, by age (abstract: under 2 years full survey; over 2 years case by case) | level of evidence: low for th"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -915,14 +916,16 @@
    "module_id": "pediatric-head-injury",
    "registry_primary_source": "RCH/PIC Head injury current guideline + pediatric trauma guidance; FDA assay-specific indications; CBI-M2025 and cohort evaluation2026",
    "registry_status": "green",
-   "bullets": 20,
-   "dose_statements": 5,
+   "bullets": 26,
+   "dose_statements": 7,
    "cited": 1,
    "pending_evidence_fields": [
     "Mild head injury with risk factors: observe for up to **4 h after injury** with **30-minutely neurological observations for the first 2 h**, then **hourly** observations. Persistent headache/vomiting, GCS 14 or persisten",
-    "Discharge after observation only when the child has returned to normal consciousness/behaviour for at least 1 h, tolerates oral fluids and has no other reason for admission. Provide concussion advice and graded return to",
+    "Discharge after observation only when the child has returned to normal consciousness/behaviour for at least 1 h, tolerates oral fluids, has no other reason for admission, and any safeguarding concern has been addressed t",
     "**3P-HI02 | RCUK 2025 guideline | UK; ventilation and disability care applied to severe head injury | seriously ill or injured children (not TBI-specific) | ungraded | printed p. web page, not paginated / PDF pp. 13, 14 ",
-    "**3P-HI04 | RCUK 2025 guideline | UK; blood pressure target and fluid in traumatic brain injury | children with shock and traumatic brain injury | ungraded | printed p. web page, not paginated / PDF pp. 15–16 and 41; 3G_"
+    "**3P-HI04 | RCUK 2025 guideline | UK; blood pressure target and fluid in traumatic brain injury | children with shock and traumatic brain injury | ungraded | printed p. web page, not paginated / PDF pp. 15–16 and 41; 3G_",
+    "**3P-HI09 | ESR/ESPR 2025 (Eur Radiol) | Europe; MRI of brain and whole spine, follow-up | children with suspected physical abuse, after head CT; p. 1876 text is written for infants under 1 year, but the p. 1869 key reco",
+    "**3P-HI10 | ESR/ESPR 2025 (Eur Radiol) | Europe; head imaging from 1 year of age | children 1–2 years and above 2 years with suspected abuse | level of evidence: low (p. 1869 key recommendations only); abstract, Fig. 6 a"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1276,7 +1279,7 @@
    "cited": 7,
    "pending_evidence_fields": [
     "Convulsive status: generalized convulsion >=5 min or recurrent seizures without recovery. Time seizure; ABC, lateral position/suction, oxygen/continuous SpO2 and cardiorespiratory monitoring, bedside glucose, temperature",
-    "**HSE 2025 glucose gate:** if bedside glucose is **<2.6 mmol/L**, give **10% glucose 3 mL/kg** and recheck glucose in **10 min**, while continuing seizure management.",
+    "**HSE 2025 glucose gate:** if bedside glucose is **<2.6 mmol/L**, give **10% glucose 3 mL/kg** and recheck glucose in **10 min**, while continuing seizure management. Other sources print other thresholds: ERC in 3J-EM13 ",
     "buccal midazolam **0.3 mg/kg** (UK Buccolam label: under 3 months is outside it, 3–6 months in hospital, see 3P-SE10) [Safety note, not printed in the label: this label note is no reason to delay the benzodiazepine in a ",
     "IV lorazepam **0.1 mg/kg (max 4 mg)**, diluted with an equal volume of 0.9% sodium chloride and given slowly;",
     "rectal diazepam **0.5 mg/kg (max 20 mg)** when buccal/IV routes are unavailable, using the local formulation/dose bands.",

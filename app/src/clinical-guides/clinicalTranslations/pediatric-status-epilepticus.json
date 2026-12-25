@@ -22,8 +22,8 @@
      "text": "Estatus convulsivo: convulsión generalizada >=5 min o crisis recurrentes sin recuperación. Cronometrar la crisis; ABC, posición lateral/aspiración, oxígeno/SpO2 continua y monitorización cardiorrespiratoria, glucemia capilar, temperatura, acceso IV/IO sin retrasar la primera benzodiacepina. Buscar la causa (infección febril/meningitis, traumatismo, tóxicos, alteraciones metabólicas/electrolíticas, omisión de medicación anticrisis). Si no se recupera la conciencia tras cesar la crisis motora, considerar estatus no convulsivo/EEG."
     },
     {
-     "source": "6f217c4b",
-     "text": "**Control de glucosa HSE 2025:** si la glucemia capilar es **<2,6 mmol/L**, administrar **glucosa al 10% 3 mL/kg** y volver a medir la glucosa a los **10 min**, mientras se continúa el manejo de la crisis."
+     "source": "cedc3d47",
+     "text": "**Control de glucosa HSE 2025:** si la glucemia capilar es **<2,6 mmol/L**, administrar **glucosa al 10% 3 mL/kg** y volver a medir la glucosa a los **10 min**, mientras se continúa el manejo de la crisis. Otras fuentes imprimen otros umbrales: ERC en 3J-EM13 y RCUK V6 en 3J-EM23. [Nota de seguridad, no impresa en esta página: no utilizar el umbral más bajo como razón para no administrar glucosa.]"
     },
     {
      "source": "7966d260",
@@ -70,8 +70,8 @@
      "text": "Estado de mal convulsivo: convulsão generalizada >=5 min ou crises recorrentes sem recuperação. Cronometrar a crise; ABC, posição lateral/aspiração, oxigénio/SpO2 contínua e monitorização cardiorrespiratória, glicemia capilar, temperatura, acesso IV/IO sem atrasar a primeira benzodiazepina. Procurar a causa (infeção febril/meningite, trauma, tóxicos, alterações metabólicas/eletrolíticas, omissão de medicação anticrise). Se a consciência não recuperar após cessar a crise motora, considerar estado de mal não convulsivo/EEG."
     },
     {
-     "source": "6f217c4b",
-     "text": "**Controlo de glicose HSE 2025:** se a glicemia capilar for **<2,6 mmol/L**, administrar **glicose a 10% 3 mL/kg** e repetir a glicose aos **10 min**, mantendo a gestão da crise."
+     "source": "cedc3d47",
+     "text": "**Controlo de glicose HSE 2025:** se a glicemia capilar for **<2,6 mmol/L**, administrar **glicose a 10% 3 mL/kg** e repetir a glicose aos **10 min**, mantendo a gestão da crise. Outras fontes apresentam outros limiares: ERC em 3J-EM13 e RCUK V6 em 3J-EM23. [Nota de segurança, não impressa nesta página: não utilizar o limiar mais baixo como razão para não administrar glicose.]"
     },
     {
      "source": "7966d260",
@@ -118,8 +118,8 @@
      "text": "惊厥性癫痫持续状态：全面性惊厥 >=5 min 或反复发作且发作间期未恢复。记录发作时间；ABC、侧卧位/吸引、给氧/持续 SpO2 及心肺监护、床旁血糖、体温，建立 IV/IO 通路但不得延误首剂苯二氮䓬类药物。查找病因（发热性感染/脑膜炎、创伤、毒物、代谢/电解质紊乱、漏服抗癫痫发作药物）。若运动性发作停止后意识未恢复，应考虑非惊厥性癫痫持续状态/EEG。"
     },
     {
-     "source": "6f217c4b",
-     "text": "**HSE 2025 血糖关口：**若床旁血糖 **<2.6 mmol/L**，给予 **10% 葡萄糖 3 mL/kg**，并在 **10 min** 时复查血糖，同时继续惊厥处理。"
+     "source": "cedc3d47",
+     "text": "**HSE 2025 血糖关口：**若床旁血糖 **<2.6 mmol/L**，给予 **10% 葡萄糖 3 mL/kg**，并在 **10 min** 时复查血糖，同时继续惊厥处理。其他来源刊载了其他阈值：ERC 见 3J-EM13，RCUK V6 见 3J-EM23。[安全提示，本页未印载：不要以最低阈值为由而不给予葡萄糖。]"
     },
     {
      "source": "7966d260",
@@ -166,8 +166,8 @@
      "text": "État de mal convulsif : convulsion généralisée >=5 min ou crises récurrentes sans récupération. Chronométrer la crise ; ABC, position latérale/aspiration, oxygène/SpO2 continue et monitorage cardiorespiratoire, glycémie au lit du patient, température, accès IV/IO sans retarder la première benzodiazépine. Rechercher la cause (infection fébrile/méningite, traumatisme, toxiques, troubles métaboliques/électrolytiques, oubli du traitement antiépileptique). Si la conscience ne se rétablit pas après l'arrêt de la crise motrice, envisager un état de mal non convulsif/un EEG."
     },
     {
-     "source": "6f217c4b",
-     "text": "**Seuil glycémique HSE 2025 :** si la glycémie au lit du patient est **<2.6 mmol/L**, administrer du **glucose à 10% 3 mL/kg** et recontrôler la glycémie après **10 min**, tout en poursuivant la prise en charge de la crise."
+     "source": "cedc3d47",
+     "text": "**Seuil glycémique HSE 2025 :** si la glycémie au lit du patient est **<2.6 mmol/L**, administrer du **glucose à 10% 3 mL/kg** et recontrôler la glycémie après **10 min**, tout en poursuivant la prise en charge de la crise. D’autres sources indiquent d’autres seuils : ERC en 3J-EM13 et RCUK V6 en 3J-EM23. [Note de sécurité, non imprimée sur cette page : ne pas utiliser le seuil le plus bas comme raison de ne pas administrer de glucose.]"
     },
     {
      "source": "7966d260",
@@ -214,8 +214,8 @@
      "text": "Konvulsiver Status: generalisierter Krampfanfall >=5 min oder wiederholte Anfälle ohne Erholung dazwischen. Anfall zeitlich erfassen; ABC, Seitenlage/Absaugen, Sauerstoff/kontinuierliche SpO2- und kardiorespiratorische Überwachung, Blutzucker am Krankenbett, Temperatur, IV/IO-Zugang ohne Verzögerung des ersten Benzodiazepins. Ursache abklären (fieberhafte Infektion/Meningitis, Trauma, Toxine, Stoffwechsel/Elektrolyte, versäumte anfallssupprimierende Medikation). Wenn das Bewusstsein nach Ende des motorischen Anfalls nicht zurückkehrt, an einen nonkonvulsiven Status denken/EEG."
     },
     {
-     "source": "6f217c4b",
-     "text": "**HSE-2025-Glukoseschwelle:** wenn der Blutzucker am Krankenbett **<2.6 mmol/L** beträgt, **10% Glukose 3 mL/kg** geben und den Blutzucker nach **10 min** erneut kontrollieren, während das Anfallsmanagement fortgesetzt wird."
+     "source": "cedc3d47",
+     "text": "**HSE-2025-Glukoseschwelle:** wenn der Blutzucker am Krankenbett **<2.6 mmol/L** beträgt, **10% Glukose 3 mL/kg** geben und den Blutzucker nach **10 min** erneut kontrollieren, während das Anfallsmanagement fortgesetzt wird. Andere Quellen geben andere Schwellenwerte an: ERC in 3J-EM13 und RCUK V6 in 3J-EM23. [Sicherheitshinweis, nicht auf dieser Seite abgedruckt: den niedrigsten Schwellenwert nicht als Grund verwenden, Glukose vorzuenthalten.]"
     },
     {
      "source": "7966d260",
@@ -262,8 +262,8 @@
      "text": "Stato convulsivo: convulsione generalizzata >=5 min o crisi ricorrenti senza recupero. Cronometrare la crisi; ABC, posizione laterale/aspirazione, ossigeno/SpO2 continua e monitoraggio cardiorespiratorio, glicemia capillare, temperatura, accesso IV/IO senza ritardare la prima benzodiazepina. Ricercare la causa (infezione febbrile/meningite, trauma, tossici, alterazioni metaboliche/elettrolitiche, omissione di farmaci anticrisi). Se la coscienza non si recupera dopo la cessazione della crisi motoria, considerare stato non convulsivo/EEG."
     },
     {
-     "source": "6f217c4b",
-     "text": "**Controllo glicemico HSE 2025:** se la glicemia capillare è **<2.6 mmol/L**, somministrare **glucosio al 10% 3 mL/kg** e ricontrollare la glicemia dopo **10 min**, continuando la gestione della crisi."
+     "source": "cedc3d47",
+     "text": "**Controllo glicemico HSE 2025:** se la glicemia capillare è **<2.6 mmol/L**, somministrare **glucosio al 10% 3 mL/kg** e ricontrollare la glicemia dopo **10 min**, continuando la gestione della crisi. Altre fonti riportano altre soglie: ERC in 3J-EM13 e RCUK V6 in 3J-EM23. [Nota di sicurezza, non stampata in questa pagina: non utilizzare la soglia più bassa come motivo per non somministrare glucosio.]"
     },
     {
      "source": "7966d260",
@@ -310,8 +310,8 @@
      "text": "Судорожный эпилептический статус: генерализованный судорожный приступ >=5 min или повторные приступы без восстановления между ними. Засеките время приступа; ABC, боковое положение/аспирация, кислород/непрерывная SpO2 и кардиореспираторный мониторинг, глюкоза у постели больного, температура, в/в или в/к доступ без задержки первого бензодиазепина. Ищите причину (лихорадочная инфекция/менингит, травма, токсины, метаболические/электролитные нарушения, пропуск противоэпилептического препарата). Если сознание не восстанавливается после прекращения моторного приступа, рассмотрите бессудорожный статус/ЭЭГ."
     },
     {
-     "source": "6f217c4b",
-     "text": "**Порог глюкозы HSE 2025:** если глюкоза у постели больного **<2.6 mmol/L**, введите **10% глюкозу 3 mL/kg** и повторно измерьте глюкозу через **10 min**, продолжая лечение приступа."
+     "source": "cedc3d47",
+     "text": "**Порог глюкозы HSE 2025:** если глюкоза у постели больного **<2.6 mmol/L**, введите **10% глюкозу 3 mL/kg** и повторно измерьте глюкозу через **10 min**, продолжая лечение приступа. Другие источники приводят другие пороговые значения: ERC в 3J-EM13 и RCUK V6 в 3J-EM23. [Примечание по безопасности, не напечатано на этой странице: не используйте самый низкий порог как основание не вводить глюкозу.]"
     },
     {
      "source": "7966d260",
@@ -358,8 +358,8 @@
      "text": "Konvülzif status: >=5 min süren jeneralize konvülsiyon veya arada iyileşme olmadan tekrarlayan nöbetler. Nöbetin süresini ölçün; ABC, lateral pozisyon/aspirasyon, oksijen/sürekli SpO2 ve kardiyorespiratuvar monitörizasyon, yatak başı glukoz, sıcaklık, ilk benzodiazepini geciktirmeden IV/IO erişim. Nedeni araştırın (febril enfeksiyon/menenjit, travma, toksinler, metabolik/elektrolitler, atlanmış antinöbet ilacı). Motor nöbet durduktan sonra bilinç düzelmezse nonkonvülzif statusu/EEG'yi düşünün."
     },
     {
-     "source": "6f217c4b",
-     "text": "**HSE 2025 glukoz eşiği:** yatak başı glukoz **<2.6 mmol/L** ise, nöbet yönetimine devam ederken **10% glukoz 3 mL/kg** verin ve glukozu **10 min** sonra yeniden kontrol edin."
+     "source": "cedc3d47",
+     "text": "**HSE 2025 glukoz eşiği:** yatak başı glukoz **<2.6 mmol/L** ise, nöbet yönetimine devam ederken **10% glukoz 3 mL/kg** verin ve glukozu **10 min** sonra yeniden kontrol edin. Diğer kaynaklar başka eşikler belirtir: ERC 3J-EM13'te ve RCUK V6 3J-EM23'te. [Güvenlik notu, bu sayfada basılı değildir: en düşük eşiği glukoz vermemek için gerekçe olarak kullanmayın.]"
     },
     {
      "source": "7966d260",
@@ -406,8 +406,8 @@
      "text": "Status konvulsif: kejang umum >=5 min atau kejang berulang tanpa pemulihan. Catat waktu kejang; ABC, posisi lateral/pengisapan, oksigen/SpO2 kontinu dan pemantauan kardiorespirasi, glukosa di samping tempat tidur, suhu, akses IV/IO tanpa menunda benzodiazepin pertama. Telusuri penyebab (infeksi demam/meningitis, trauma, toksin, metabolik/elektrolit, obat antikejang yang terlewat). Jika kesadaran tidak pulih setelah kejang motorik berhenti, pertimbangkan status nonkonvulsif/EEG."
     },
     {
-     "source": "6f217c4b",
-     "text": "**Gerbang glukosa HSE 2025:** jika glukosa di samping tempat tidur **<2.6 mmol/L**, berikan **glukosa 10% 3 mL/kg** dan periksa ulang glukosa dalam **10 min**, sambil melanjutkan penanganan kejang."
+     "source": "cedc3d47",
+     "text": "**Gerbang glukosa HSE 2025:** jika glukosa di samping tempat tidur **<2.6 mmol/L**, berikan **glukosa 10% 3 mL/kg** dan periksa ulang glukosa dalam **10 min**, sambil melanjutkan penanganan kejang. Sumber lain mencantumkan ambang lain: ERC di 3J-EM13 dan RCUK V6 di 3J-EM23. [Catatan keselamatan, tidak tercetak pada halaman ini: jangan gunakan ambang terendah sebagai alasan untuk tidak memberikan glukosa.]"
     },
     {
      "source": "7966d260",
@@ -454,8 +454,8 @@
      "text": "痙攣性てんかん重積状態：>=5 min 持続する全般性痙攣、または意識回復を伴わない反復発作。発作時間を計測する。ABC、側臥位/吸引、酸素/持続 SpO2 および心肺モニタリング、ベッドサイド血糖、体温、最初のベンゾジアゼピンを遅らせない範囲での IV/IO アクセス。原因を検索する（発熱性感染症/髄膜炎、外傷、毒物、代謝/電解質、抗てんかん薬の服用忘れ）。運動発作の停止後に意識が回復しない場合は、非痙攣性てんかん重積状態/EEG を考慮する。"
     },
     {
-     "source": "6f217c4b",
-     "text": "**HSE 2025 血糖ゲート：**ベッドサイド血糖が **<2.6 mmol/L** の場合、**10% ブドウ糖 3 mL/kg** を投与し、発作の管理を継続しながら **10 min** 後に血糖を再検する。"
+     "source": "cedc3d47",
+     "text": "**HSE 2025 血糖ゲート：**ベッドサイド血糖が **<2.6 mmol/L** の場合、**10% ブドウ糖 3 mL/kg** を投与し、発作の管理を継続しながら **10 min** 後に血糖を再検する。他の資料には別の閾値が記載されている：ERC は 3J-EM13、RCUK V6 は 3J-EM23。[安全上の注記、このページには記載なし：最も低い閾値を理由にブドウ糖の投与を控えてはならない。]"
     },
     {
      "source": "7966d260",
@@ -502,8 +502,8 @@
      "text": "경련성 뇌전증지속상태: 전신 경련 >=5 min 또는 회복 없이 반복되는 발작. 발작 시간을 측정한다. ABC, 측와위/흡인, 산소/지속 SpO2 및 심폐 모니터링, 현장 혈당, 체온, 첫 벤조디아제핀을 지연시키지 않는 범위에서 IV/IO 경로 확보. 원인을 찾는다(열성 감염/수막염, 외상, 독소, 대사/전해질, 항경련제 복용 누락). 운동성 발작이 멈춘 후에도 의식이 회복되지 않으면 비경련성 뇌전증지속상태/EEG를 고려한다."
     },
     {
-     "source": "6f217c4b",
-     "text": "**HSE 2025 혈당 관문:** 현장 혈당이 **<2.6 mmol/L**이면 **10% 포도당 3 mL/kg**을 투여하고 **10 min** 후 혈당을 재확인하며, 발작 관리를 계속한다."
+     "source": "cedc3d47",
+     "text": "**HSE 2025 혈당 관문:** 현장 혈당이 **<2.6 mmol/L**이면 **10% 포도당 3 mL/kg**을 투여하고 **10 min** 후 혈당을 재확인하며, 발작 관리를 계속한다. 다른 출처에는 다른 역치가 인쇄되어 있다: ERC는 3J-EM13, RCUK V6는 3J-EM23. [안전 참고, 이 페이지에는 인쇄되어 있지 않음: 가장 낮은 역치를 근거로 포도당 투여를 보류하지 않는다.]"
     },
     {
      "source": "7966d260",
@@ -550,8 +550,8 @@
      "text": "कन्वल्सिव स्टेटस: सामान्यीकृत ऐंठन >=5 min या बिना होश में आए बार-बार दौरे। दौरे का समय नोट करें; ABC, पार्श्व स्थिति/सक्शन, ऑक्सीजन/निरंतर SpO2 और कार्डियोरेस्पिरेटरी मॉनिटरिंग, बेडसाइड ग्लूकोज़, तापमान, पहली बेंज़ोडायज़ेपाइन में देरी किए बिना IV/IO पहुँच। कारण खोजें (ज्वरजन्य संक्रमण/मेनिनजाइटिस, आघात, विषाक्त पदार्थ, मेटाबोलिक/इलेक्ट्रोलाइट, छूटी हुई एंटीसीज़र दवा)। यदि मोटर दौरा रुकने के बाद चेतना वापस नहीं आती, तो नॉनकन्वल्सिव स्टेटस/EEG पर विचार करें।"
     },
     {
-     "source": "6f217c4b",
-     "text": "**HSE 2025 ग्लूकोज़ गेट:** यदि बेडसाइड ग्लूकोज़ **<2.6 mmol/L** है, तो **10% ग्लूकोज़ 3 mL/kg** दें और **10 min** में ग्लूकोज़ दोबारा जाँचें, साथ ही दौरे का प्रबंधन जारी रखें।"
+     "source": "cedc3d47",
+     "text": "**HSE 2025 ग्लूकोज़ गेट:** यदि बेडसाइड ग्लूकोज़ **<2.6 mmol/L** है, तो **10% ग्लूकोज़ 3 mL/kg** दें और **10 min** में ग्लूकोज़ दोबारा जाँचें, साथ ही दौरे का प्रबंधन जारी रखें। अन्य स्रोत अन्य सीमा-मान देते हैं: ERC 3J-EM13 में और RCUK V6 3J-EM23 में। [सुरक्षा टिप्पणी, इस पृष्ठ पर मुद्रित नहीं: ग्लूकोज़ रोकने के लिए सबसे निचले सीमा-मान का उपयोग न करें।]"
     },
     {
      "source": "7966d260",
@@ -598,8 +598,8 @@
      "text": "الحالة الصرعية الاختلاجية: اختلاج معمم >=5 min أو نوبات متكررة دون استعادة الوعي بينها. وقّت النوبة؛ ABC، الوضعية الجانبية/الشفط، الأكسجين/المراقبة المستمرة لـ SpO2 والمراقبة القلبية التنفسية، غلوكوز الدم بجانب السرير، الحرارة، مدخل IV/IO دون تأخير أول بنزوديازيبين. ابحث عن السبب (عدوى حموية/التهاب السحايا، رضح، سموم، اضطرابات استقلابية/كهارل، إغفال دواء مضاد للنوبات). إذا لم يُستعد الوعي بعد توقف النوبة الحركية، ففكّر في الحالة الصرعية غير الاختلاجية/تخطيط الدماغ (EEG)."
     },
     {
-     "source": "6f217c4b",
-     "text": "**بوابة الغلوكوز في HSE 2025:** إذا كان غلوكوز الدم بجانب السرير **<2.6 mmol/L**، فأعطِ **غلوكوز 10% 3 mL/kg** وأعد قياس الغلوكوز بعد **10 min**، مع الاستمرار في تدبير النوبة."
+     "source": "cedc3d47",
+     "text": "**بوابة الغلوكوز في HSE 2025:** إذا كان غلوكوز الدم بجانب السرير **<2.6 mmol/L**، فأعطِ **غلوكوز 10% 3 mL/kg** وأعد قياس الغلوكوز بعد **10 min**، مع الاستمرار في تدبير النوبة. تورد مصادر أخرى عتبات أخرى: ERC في 3J-EM13 وRCUK V6 في 3J-EM23. [ملاحظة سلامة، غير مطبوعة في هذه الصفحة: لا تستخدم أدنى عتبة سببًا للامتناع عن إعطاء الغلوكوز.]"
     },
     {
      "source": "7966d260",
