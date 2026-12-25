@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 74,
+  "reachable_by_fast": 75,
   "protocol_gaps": 34
  },
  "protocol_gap_module_ids": [
@@ -2427,12 +2427,19 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart",
+     "pram"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -2453,10 +2460,15 @@
     "scales": [
      "heart"
     ],
-    "formulas": []
+    "formulas": [
+     "do2",
+     "driving-pressure"
+    ]
    },
    "reachable_by_fast": [
-    "heart"
+    "heart",
+    "do2",
+    "driving-pressure"
    ],
    "reachable_by_tests": [],
    "drugs_named": [],
