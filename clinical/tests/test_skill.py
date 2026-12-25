@@ -607,6 +607,75 @@ class ModularCoreTests(unittest.TestCase):
                           'Do not use anion gap or urine ketones alone'):
             self.assertIn(invariant, module)
 
+    def test_january_batch_7_unread_corrections_and_2026_evidence(self):
+        # Owner decisions COR-01, OFT-01, ACI-01, PCR-01, PCR-02, TCE-01, HEM-01, NCP-01 and VAS-01 (2026-12-25).
+        line = lambda text, start: next(l for l in text.splitlines() if l.startswith(start))
+        # The unread corrections stay declared as such next to the sources they affect.
+        router = line(load(ROOT, 'arrhythmias-cardiac-arrest'), '- **Published corrections, content not verified')
+        for doi in ('10.1161/CIR.0000000000000721', '10.1161/CIR.0000000000000614', '10.1093/eurheartj/ehac075'):
+            self.assertIn(doi, router)
+        self.assertIn('Check them before relying on any dose from F02 Table 8 or F04 Table 7.', router)
+        self.assertIn('10.1093/eurheartj/ehaf306', line(load(ROOT, 'adult-arrhythmias'), '- **Published corrections, content not verified'))
+        self.assertIn('10.1093/eurheartj/ehac075', line(load(ROOT, 'device-complications'), '- **Published correction, content not verified'))
+        arrest = load(ROOT, 'adult-cardiac-arrest')
+        self.assertIn('Its content is **not verified**.', line(arrest, '  **First aid corrigendum 111316:**'))
+        # Trials and ILCOR are added; the earlier guideline positions are kept.
+        self.assertIn('It does not change the cause-specific hyperkalaemic-arrest lines.', line(arrest, '- **Sodium bicarbonate, randomized evidence'))
+        self.assertIn('the guideline targets above are unchanged', line(arrest, '- **Post-ROSC oxygen strategy, randomized evidence'))
+        ilcor = line(arrest, '- **ILCOR 2026 annual summary')
+        for invariant in ('**routine thrombolytics during CPR are not recommended**',
+                          'The separate pulmonary-embolism recommendation is unchanged.',
+                          '**Hydroxyethyl starch is not recommended during CPR or after ROSC**',
+                          'the final published text was not compared'):
+            self.assertIn(invariant, ilcor)
+        self.assertIn('The full final 2026 CoSTR has not been reviewed', arrest)
+        retina = line(load(ROOT, 'ophthalmology-emergencies'), '- **IV thrombolysis within 4.5 h of central retinal artery occlusion')
+        for invariant in ('did not show benefit', 'one fatal intracranial hemorrhage', 'The doses are study interventions, not executable here.'):
+            self.assertIn(invariant, retina)
+        acid = load(ROOT, 'acid-base-emergencies')
+        self.assertIn('It supports no routine use in shock and gives no executable dose.', line(acid, '- **2R-AB25 |'))
+        self.assertIn('rather than routine administration', line(acid, '- **2R-AB26 |'))
+        # No drug dose comes from the consensus on pregnancy or on esophageal perforation.
+        brain = load(ROOT, 'traumatic-intracranial-mass-effect')
+        prefix = '- Other guideline position (not selected over the preceding line): '
+        targets = line(brain, prefix + '**2N-T51')
+        self.assertIn('they do not close 2N-T48 for pregnancy/puerperium', targets)
+        chest = line(load(ROOT, 'non-coronary-chest-pain'), '- **2X-CP38 |')
+        self.assertIn('Do not delay transfer or surgical contact.', chest)
+        for text in (line(brain, prefix + '**2N-T50'), targets, chest):
+            self.assertNotRegex(text, r'\d\s*(mg|mcg|g|mL)(/kg|/h)?\b(?!/dL)')
+        blood = load(ROOT, 'hematology-oncology')
+        self.assertIn('never delay antibiotics for this assessment', line(blood, '- **2W-HO49 |'))
+        self.assertIn('not executable as a regimen', line(blood, '- **2W-HO50 |'))
+        self.assertIn('sets no threshold; the SSC positions above are unchanged', line(load(ROOT, 'vasoactive-inotrope-infusions'), '- **2I-V071**'))
+
+    def test_january_batch_6_charcoal_window_and_burn_trials(self):
+        # Owner decisions TOX-01, TOX-02, TOX-03, QUE-01 and QUE-02 (2026-12-24).
+        tox = load(ROOT, 'toxicology')
+        for invariant in ('es apropiado hasta 6 h después de la ingesta en muchos tóxicos',
+                          'No autoriza a darlo con la vía aérea sin proteger ni anula las contraindicaciones de 2T-TX180',
+                          'It does not replace or delay digoxin-specific Fab when Fab is indicated.'):
+            self.assertIn(invariant, tox)
+        line = lambda text, start: next(l for l in text.splitlines() if l.startswith(start))
+        # The earlier positions stay in place; the 2026 notes are appended to them.
+        glycoside = line(tox, '- **2T-TX14 —')
+        self.assertIn('multiple-dose activated charcoal is not currently recommended', glycoside)
+        self.assertIn('which prints no dose or interval: not executable as a regimen', glycoside)
+        self.assertIn('The contraindications above are kept.', line(tox, '- **2T-TX180 |'))
+        lines = tox.splitlines()
+        corrigendum = next(i for i, l in enumerate(lines) if l.startswith('- **WMS 2026 corrigendum'))
+        self.assertIn('**not verified**', lines[corrigendum])
+        self.assertTrue(lines[corrigendum + 1].startswith('- **2T-TX127 |'))
+        # No charcoal dose comes from the 2026 abstract.
+        self.assertNotRegex(line(tox, '- **Plazo del carbón activado'), r'\d\s*(g|mg|mL)\b')
+        burns = load(ROOT, 'major-burns')
+        vitamin_c = line(burns, '- **High-dose IV vitamin C, VICTORY 2026')
+        for invariant in ('15.0% with vitamin C and 7.6% with placebo', 'adjusted RR 1.96, 95% CI 1.32--2.90',
+                          'do not use high-dose IV vitamin C for burn resuscitation outside a trial',
+                          'The regimen above is the study intervention, not a prescription.'):
+            self.assertIn(invariant, vitamin_c)
+        self.assertIn('sets no albumin dose or start time', line(burns, '- **Albumin during resuscitation, ABRUPT2 2026'))
+
     def test_january_batch_5_calcium_salt_potassium_binder_and_basal_interval(self):
         # Owner decisions CA-01, POT-01, POT-02 and CAD-01 (2026-12-24).
         potassium = ' '.join(load(ROOT, 'potassium-emergencies').split())
