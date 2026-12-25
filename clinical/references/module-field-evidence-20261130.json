@@ -1292,7 +1292,7 @@
    "module_id": "pediatric-cardiac-arrest",
    "registry_primary_source": "ERC pediatric life support detailed guideline; RCUK pediatric life support basic/advanced; RCUK pediatric emergency algorithms/resources",
    "registry_status": "green",
-   "bullets": 47,
+   "bullets": 48,
    "dose_statements": 42,
    "cited": 32,
    "pending_evidence_fields": [
