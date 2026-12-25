@@ -6,8 +6,8 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 105,
-  "dose_statements": 2115,
-  "cited": 676,
+  "dose_statements": 2119,
+  "cited": 680,
   "pending_fields": 1439,
   "by_support": {
    "all_cited_in_bullet": 9,
@@ -177,9 +177,9 @@
    "module_id": "spontaneous-intracerebral-hemorrhage",
    "registry_primary_source": "ESO/EANS guideline on spontaneous intracerebral haemorrhage plus AHA/ASA spontaneous ICH guideline",
    "registry_status": "green",
-   "bullets": 43,
-   "dose_statements": 23,
-   "cited": 5,
+   "bullets": 49,
+   "dose_statements": 27,
+   "cited": 9,
    "pending_evidence_fields": [
     "Europe (ESO/EANS 2025): ESO/EANS 2025, Eur Stroke J 10(4), p.1017 (PDF p.11), Expert consensus statements (15/15; no independent GRADE): in minor or moderate spontaneous ICH with haematoma volume <30 mL, suggest SBP <140",
     "If nicardipine is locally compatible, 20 mg to a final volume of 100 mL = 0.2 mg/mL: 5 mg/h = 25 mL/h; increase by 2.5 mg/h = 12.5 mL/h every 5--15 minutes to a usual maximum 15 mg/h = 75 mL/h. The alternative 20 mg/200 ",
