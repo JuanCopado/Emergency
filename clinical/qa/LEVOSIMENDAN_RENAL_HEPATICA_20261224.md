@@ -12,4 +12,6 @@ Decisión del propietario, 24/12/2026, 18:54 (Bogotá): añadir al canon y a la 
 
 La forma grave de cualquiera de las dos sigue siendo contraindicación (4.3). No cambian dosis, preparación, cálculos ni plazos de vigilancia. En la app es una precaución más, en 14 idiomas, como borrador sin revisión médica.
 
-Auditoría independiente: pendiente. Fusión: no autorizada.
+Auditoría independiente, Gemini Hydrogen High, 24/12/2026, 19:04 (Bogotá), sobre `7bc3715d`: **FAVORABLE**, solo un hallazgo menor por este cambio; 13 traducciones fieles y 6 de 6 errores de control detectados. Después solo se actualiza este registro.
+
+Fusión: no autorizada.
