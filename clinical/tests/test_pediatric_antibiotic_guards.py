@@ -1,6 +1,7 @@
 """Synthetic boundary tests for the weight-based pediatric antibiotic guards."""
 
 from datetime import date, timedelta
+from functools import partial
 import json
 from pathlib import Path
 import subprocess
@@ -10,7 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from pediatric_antibiotic_calculator import calculate, load_registry
+from pediatric_antibiotic_calculator import calculate as dated_calculate, load_registry
 from pediatric_antibiotic_guards import GUARDS
 
 NEWBORN = "sepsis-newborn-community-ceftriaxone"
@@ -21,6 +22,9 @@ NEUTROPENIA = "febrile-neutropenia-vancomycin-severe-allergy"
 CANONICAL = ROOT / "qa/pediatric-antibiotics.json"
 BY_SYNDROME = ROOT / "qa/pediatric-antibiotics-by-syndrome.json"
 TODAY = date(2026, 11, 15)
+# The calculators reject an assessment date that is not today's or yesterday's (OP-07).
+# These synthetic cases state their own "today" instead of depending on the real clock.
+calculate = partial(dated_calculate, today=TODAY)
 
 
 def aged(days):
@@ -227,8 +231,8 @@ class AgeBands(GuardCase):
         def on(birth, assessed):
             return {"birth_date": birth, "assessment_date": assessed}
         entry = "cap-severe-coamoxiclav-iv-1to2mo"
-        self.reject("OUTSIDE_VERIFIED_AGE_SCOPE", entry, 4, on("2026-01-31", "2026-02-27"))
-        self.assertEqual(calculate(entry, 4, context=on("2026-01-31", "2026-02-28"))["dose"], 120)
+        self.reject("OUTSIDE_VERIFIED_AGE_SCOPE", entry, 4, on("2026-01-31", "2026-02-27"), today=date(2026, 2, 27))
+        self.assertEqual(calculate(entry, 4, context=on("2026-01-31", "2026-02-28"), today=date(2026, 2, 28))["dose"], 120)
 
     def test_no_weight_based_entry_calculates_from_weight_alone(self):
         found = set()
@@ -252,10 +256,20 @@ class CommandLine(unittest.TestCase):
         self.assertIn("CONTEXT_REQUIRED", missing.stderr)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "context.json"
-            path.write_text(json.dumps(newborn()), encoding="utf-8")
+            # The command line compares the assessment date with this machine's clock.
+            now = date.today()
+            current = {**newborn(), "birth_date": (now - timedelta(days=10)).isoformat(), "assessment_date": now.isoformat()}
+            path.write_text(json.dumps(current), encoding="utf-8")
             result = subprocess.run(command + ["--context-json", str(path)], cwd=tmp, capture_output=True, text=True, check=False)
+            stale_day = now - timedelta(days=3)
+            stale_context = {**newborn(), "birth_date": (stale_day - timedelta(days=10)).isoformat(), "assessment_date": stale_day.isoformat()}
+            path.write_text(json.dumps(stale_context), encoding="utf-8")
+            stale = subprocess.run(command + ["--context-json", str(path)], cwd=tmp, capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["dose"], 150)
+        self.assertNotEqual(stale.returncode, 0)
+        self.assertEqual(stale.stdout, "")
+        self.assertIn("ASSESSMENT_DATE_NOT_CURRENT", stale.stderr)
 
 
 if __name__ == "__main__":
