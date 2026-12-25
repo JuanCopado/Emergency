@@ -166,6 +166,14 @@
     "cautions": "Precauções e segurança",
     "contraindications": "Contraindicações",
     "contraindicationsNotListed": "Contraindicações não incluídas nesta calculadora; consulte o RCM.",
+    "cautionsDuringAfter": "Precauções durante e depois da perfusão",
+    "moreCautionsBelow": "Há mais precauções a seguir ao resultado: durante a perfusão e depois de a suspender.",
+    "cautionGroups": {
+      "before": "Verificar antes de começar",
+      "limits": "Limites de utilização",
+      "during": "Durante a perfusão",
+      "after": "Depois de suspender a perfusão"
+    },
     "source": "Fonte",
     "moduleRules": "Regras do módulo (todos os fármacos)"
   },
