@@ -25,7 +25,7 @@ Módulo: `pediatric-electrolyte-emergencies`. Decisiones del propietario 3L-D2 (
 
 1. **Ritmo máximo de hameln (0,22 mmol de calcio por minuto):** visto solo en extracción automática. No se escribe hasta leer el original; la línea 3L-EL01 queda reservada. Hasta entonces, «5–10 min» no muestra ese límite.
 2. Hipocalcemia de RCH, julio de 2026 (3L-D3): falta la página original.
-3. Reauditoría de la frase de extravasación de 3L-EL04 (F-01, ver abajo).
+3. Reauditoría de las precauciones de administración de 3L-EL04 (F-02, ver abajo).
 4. Las 13 traducciones son borradores automáticos sin revisión médica.
 5. El registro de evidencia no se toca: `last_checked` sigue en 15/12/2026. No es una renovación del módulo.
 6. Las fichas españolas no se aplican a otros países. No verificado si ambos productos se comercializan hoy.
@@ -48,3 +48,7 @@ Correcciones aprobadas por el propietario (24/12/2026, 19:02), sin cambiar ningu
 `fdb580e3`, solo lo corregido, 24/12/2026, 19:10–19:20 (Bogotá): OpenCode con DeepSeek V4.1 Flash, en solo lectura. Control: 14 de 14. **Canon, FAVORABLE CON SALVEDADES; 13 traducciones, FAVORABLE. Sin bloqueantes.** Una salvedad mayor, F-01: 3L-EL04 no decía que la suspensión por extravasación es inmediata ni recogía el tratamiento local que imprime la ficha 49072, página 3.
 
 Texto de F-01 aprobado por el propietario (24/12/2026, 22:44), sin cambiar ninguna dosis: suspensión inmediata de la administración IV en ese punto; procaína al 1 %, a la que se puede añadir hialuronidasa, y calor local, como cita de la ficha, sin dosis impresa y no ejecutable. Aplicado también a las 13 traducciones.
+
+`5f92b03f`, solo la frase de F-01, 24/12/2026, 22:57–23:04 (Bogotá): OpenCode con DeepSeek V4.1 Flash. Control: 13 de 13. **Canon, FAVORABLE CON SALVEDADES (cuatro menores); 13 traducciones, FAVORABLE. Sin bloqueantes ni mayores.**
+
+F-02, vista por Claude al releer la ficha 49072, páginas 2 y 3: la línea, pediátrica, no recogía que en niños nunca se inyecte a través del cuero cabelludo ni se dé por vía oral, ni que se inyecte despacio con aguja pequeña en un vaso grande. Texto aprobado por el propietario (24/12/2026, 23:33), sin cambiar ninguna dosis; añade también la prohibición de inyectar en tejidos, el esfacelo, la infiltración perivascular como desencadenante y que solo está impresa la concentración de la procaína. Aplicado a las 13 traducciones.
