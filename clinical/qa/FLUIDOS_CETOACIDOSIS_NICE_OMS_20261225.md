@@ -37,11 +37,11 @@ Solo de forma: `2500 mL` y `2000 mL` sin separador de millares (OP-06), y la gu�
 
 Lector 1: Claude, en imagen. Lector 2: Antigravity (`gemini-4-hydrogen-high`), en imagen y a ciegas. «Control» son cifras alteradas a propósito que debía copiar tal como estaban.
 
-Lectura única de Claude, por comprobar en la auditoría: segundo bolo «only if perfusion still needs it», «large watery stool», «raise the glucose concentration», la salmonela como una de las excepciones de 1.5.1.2 y la fórmula de Holliday-Segar en NG18.
+Los matices sin cifra que solo había leído Claude (segundo bolo, «large watery stool», «raise the glucose concentration», excepciones de 1.5.1.2 y fórmula de mantenimiento de NG18) los comprobó en imagen el auditor.
 
 ## Pendiente
 
-1. Auditoría independiente. No pueden hacerla Claude ni Antigravity.
+1. Reauditoría de las correcciones C1 a C7, solo de lo cambiado. No pueden hacerla Claude ni Antigravity.
 2. Segundo límite de la hiponatremia (RCH): falta el original con su diagrama. Hasta entonces solo consta el de NICE, que puede ser el más alto.
 3. Origen del «10» de «10-12 mmol/L/24 h» en hipernatremia. La app enlaza esa línea con RCH; falta leer el original.
 4. ISPAD 2026 y RCH de cetoacidosis para unir cada umbral de sodio corregido con su fórmula (3L-D4); AAP 2018, ESPNIC 2022 y ESPGHAN 2014.
@@ -50,6 +50,22 @@ Lectura única de Claude, por comprobar en la auditoría: segundo bolo «only if
 7. Licencia de la OMS, CC BY-NC-SA 3.0 IGO: uso no comercial y misma licencia en las adaptaciones. Revisar antes de cualquier uso comercial.
 8. Traducciones: borradores automáticos de Claude, sin revisión médica. 3L-EL05 y 3K-GE02, en 13 idiomas; el resto, en español y portugués.
 9. `last_checked` no se toca: no es una renovación de evidencia.
+
+## Auditoría independiente
+
+`ee9e6bae`, 25/12/2026, 11:03-11:28 (Bogotá): OpenCode con DeepSeek V4.1 Flash, en solo lectura. Control: 46 de 46 errores puestos a propósito, detectados. **NG29, CG84, NG18 y OMS, FAVORABLE CON SALVEDADES; traducciones, FAVORABLE. Sin bloqueantes ni mayores.** Todas las cifras, plazos, poblaciones y negaciones coinciden con las fuentes.
+
+Correcciones aprobadas por el propietario (25/12/2026, 11:31, #209/8071179829), sin cambiar ninguna cifra:
+
+- C1, 3L-DK02: los signos de mala perfusión no equivalen a shock; consulta precoz en el niño crítico; no reponer la diuresis.
+- C2, 3L-DK03: una subida rápida y mantenida del sodio también puede indicar edema cerebral; no retrasar el potasio; sodio corregido al inicio.
+- C3, 3L-DK04: condiciones para pasar a insulina subcutánea, e insulina IV 1-2 h después de iniciar los fluidos.
+- C4, 3L-DK05: tratar de inmediato el edema cerebral, con sus signos, y pedir consejo especializado.
+- C5, 3K-GE01: lista completa de excepciones de antibióticos.
+- C6: población de 3K-FL01; páginas, ceftriaxona y volumen de solución oral en 3K-GE02.
+- C7: traducciones de lo anterior; se quita «y no antes» en árabe y chino.
+
+Riesgo que queda: `pediatric-dka` muestra dos guías con reglas distintas. Los rótulos las separan, pero nada impide combinarlas al leer. Antes de activar el módulo, NG18 debería mostrarse plegada y aparte.
 
 ## Efecto en la app
 

@@ -68,9 +68,19 @@ class NiceWhoPaediatricLines(unittest.TestCase):
             body = line('pediatric-dka', f'**3L-DK0{number} |')
             self.has(body, 'NICE NG18 2015, UK, under update; not selected over ISPAD 2026')
             self.assertGreater(text.index(body), header)
-        self.has(line('pediatric-dka', '**3L-DK02 |'), 'subtract these boluses from the deficit', 'do NOT subtract it', 'capped at 75 kg')
-        self.has(line('pediatric-dka', '**3L-DK05 |'), 'OR sodium chloride 2.7% or 3%',
+        self.has(line('pediatric-dka', '**3L-DK02 |'), 'subtract these boluses from the deficit', 'do NOT subtract it', 'capped at 75 kg',
+                 'do not by themselves mean shock', 'No extra IV fluid for urinary losses')
+        self.has(line('pediatric-dka', '**3L-DK04 |'), '1-2 h after IV fluids are started',
+                 'Do not switch to subcutaneous insulin until ketosis is resolving')
+        self.has(line('pediatric-dka', '**3L-DK05 |'), 'OR sodium chloride 2.7% or 3%', 'treat immediately', 'seek specialist advice at once',
                  'does not replace the 2.7% 2 mL/kg bolus for hyponatraemia')
+
+    def test_ng18_sodium_rise_is_not_always_reassuring(self):
+        self.has(line('pediatric-dka', '**3L-DK03 |'), 'a fall, or a rapid and sustained rise, may indicate cerebral oedema')
+
+    def test_cg84_antibiotic_exceptions_are_complete(self):
+        self.has(line('pediatric-iv-fluid-therapy', '**3K-GE01 |'), 'Antibiotics are not routine', 'septicaemia', 'spread outside the gut',
+                 'malnutrition or immunocompromise', 'C. difficile', 'giardiasis', 'dysenteric shigellosis or amoebiasis', 'cholera')
 
     def test_ng18_potassium_or_is_never_an_order(self):
         text = line('pediatric-dka', '**3L-DK03 |')
