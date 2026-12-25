@@ -2,15 +2,15 @@
 
 **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** Verde significa marco de referencia aceptado, no exactitud ni autorización asistencial.
 
-**Fecha:** 25/12/2026. **Estado:** preparado, pendiente de respuesta del propietario. No se ha cambiado ningún módulo ni ninguna fecha. Los treinta módulos vencen el 14/01/2027.
+**Fecha:** 25/12/2026. **Estado:** aceptado por el propietario y aplicado; sin fusionar. Los treinta módulos vencían el 14/01/2027.
 
-Preparación autorizada por el Dr. Juan Copado Ceballos el 25/12/2026. Pregunta: «¿preparo el lote 8, con los 30 módulos pediátricos, en un PR nuevo en borrador, sin aplicar nada hasta que aceptes las propuestas?». Respuesta: «Si». Esa respuesta no autoriza cambiar texto clínico, renovar fechas, fusionar ni el uso asistencial.
+Preparación autorizada por el Dr. Juan Copado Ceballos el 25/12/2026. Pregunta: «¿preparo el lote 8, con los 30 módulos pediátricos, en un PR nuevo en borrador, sin aplicar nada hasta que aceptes las propuestas?». Respuesta: «Si». El mismo día respondió «Si» a las doce propuestas del final. Ninguna de las dos respuestas autoriza la fusión ni el uso asistencial.
 
 **Alcance:** los 30 módulos pediátricos que quedaban del 14/01/2027. Con ellos termina la revisión de enero. Los datos de artículos proceden de PubMed, salvo que se diga otra cosa.
 
 ## Resultado
 
-- **Ninguna propuesta cambia una dosis** de las que ya hay en los módulos.
+- **Ninguna decisión cambia una dosis** de las que ya había en los módulos.
 - **Líquidos en el shock séptico:** el ensayo PRoMPT BOLUS, con 9041 niños, no encuentra ventaja del cristaloide balanceado sobre el salino al 0,9 %. El proyecto prefiere el balanceado y acepta el salino.
 - **Hidrocortisona en el shock séptico:** el ensayo RESPOND no demuestra que acorte el shock.
 - **Temperatura tras la parada:** ILCOR 2026 propone 120 h de control. ERC y RCUK 2025 piden al menos 24 h, y evitar la fiebre 72 h.
@@ -19,7 +19,7 @@ Preparación autorizada por el Dr. Juan Copado Ceballos el 25/12/2026. Pregunta:
 - **Correcciones publicadas:** ninguna nueva en las guías pediátricas que cita el proyecto.
 - **Sin cambios de texto:** veinte módulos.
 
-## Texto propuesto por decisión
+## Texto aprobado y aplicado, por decisión
 
 ### Cristaloide balanceado o salino en el shock séptico, `SEP-PED-01`
 
@@ -48,13 +48,13 @@ Línea nueva al final de las 3H en `pediatric-sepsis`. No se repite en `pediatri
 
 Abierto, 15 UCI pediátricas. El 47,1 % del grupo de tratamiento habitual recibió corticoides, lo que diluye la comparación. **Los datos encajan con el módulo:** no la da de rutina si el niño se estabiliza, considera insuficiente la evidencia en el shock inestable, recoge que ERC y RCUK permiten considerarla, y la mantiene si se sospecha insuficiencia suprarrenal.
 
-Línea nueva en `pediatric-sepsis`, después de la anterior. Si se rechaza `SEP-PED-01`, llevará el número 3H-SE09:
+Línea nueva en `pediatric-sepsis`, después de la anterior:
 
 > - **3H-SE10 | RESPOND, JAMA Pediatr 2026 | Australia, New Zealand, India and Brazil, 15 PICUs | children 7 days to <18 years receiving inotropes or vasopressors for septic shock | study data, not a recommendation; no individual grade | web full text, PMC13894263, [10.1001/jamapediatrics.2026.5724](https://doi.org/10.1001/jamapediatrics.2026.5724):** Open-label trial, 386 analysed. Hydrocortisone, alone or with high-dose vitamin C, for up to 72 h did not improve time alive and free of inotropes or vasopressors at 7 days: 5.2 days with both, 5.3 with hydrocortisone alone and 4.9 with standard care. Adjusted differences versus standard care: 0.39 days (95% simultaneous CI −0.49 to 1.27) with both and 0.71 (−0.19 to 1.61) with hydrocortisone alone. Death by 28 days: 12.5%, 11.5% and 9.6%. Hypernatraemia: 18.8%, 9.0% and 6.6%. [Safety note, not printed on this page: 47.1% of the standard-care group received steroids, so a benefit is not excluded. This does not apply to suspected or documented adrenal insufficiency, where stress-dose hydrocortisone must not be withheld. Trial regimens are not executable here. It gives no support for vitamin C.]
 
 ### ILCOR 2026: temperatura tras la parada y adrenalina, `PCR-PED-01`
 
-| | ERC y RCUK 2025, ya en el módulo | ILCOR 2026, [10.1161/CIR.0000000000001473](https://doi.org/10.1161/CIR.0000000000001473) |
+| | ERC y RCUK 2025, que ya estaban en el módulo | ILCOR 2026, [10.1161/CIR.0000000000001473](https://doi.org/10.1161/CIR.0000000000001473) |
 |---|---|---|
 | Control de temperatura | Al menos 24 h | 120 h en total |
 | Evitar la fiebre | Al menos 72 h | Impedir >37,5 °C |
@@ -70,7 +70,7 @@ Línea nueva al final de las 3G en `pediatric-cardiac-arrest`:
 
 Posición conjunta de NAEMSP, ACS-COT, ACEP y AAP, [10.1080/10903127.2026.2660751](https://doi.org/10.1080/10903127.2026.2660751) y [10.1542/peds.2026-079371](https://doi.org/10.1542/peds.2026-079371). Solo se ha leído el resumen, que imprime las recomendaciones.
 
-| | ERC 2025, ya en el módulo | EE. UU. 2026 |
+| | ERC 2025, que ya estaba en el módulo | EE. UU. 2026 |
 |---|---|---|
 | Descompresión del tórax | Bilateral, con o sin signos | Si se sospecha neumotórax a tensión. No bilateral empírica sin sospecha de traumatismo torácico |
 | Compresiones | HOTT tiene prioridad o va a la vez | Más peso que en el adulto; reanimar si la causa no está clara |
@@ -87,7 +87,7 @@ Línea nueva al final de las 3I en `pediatric-major-trauma`:
 | Prono ≥16 h al día o supino | 17,9 frente a 17,4 | 0,0 (IC 95 % −0,8 a 1,0) |
 | Alta frecuencia oscilatoria o convencional | 17,3 frente a 18,0 | −0,3 (IC 95 % −1,5 a 0,5) |
 
-Se detuvo con 424 de 600 niños, por futilidad e inclusión lenta. El módulo no menciona ninguna de las dos técnicas.
+Se detuvo con 424 de 600 niños, por futilidad e inclusión lenta. El módulo no mencionaba ninguna de las dos técnicas.
 
 Viñeta nueva al final de `pediatric-acute-respiratory-support`:
 
@@ -101,7 +101,7 @@ Viñeta nueva al final de `pediatric-acute-respiratory-support`:
 | Más de 28 días, virus positivo o negativo, [10.1016/j.eclinm.2026.104386](https://doi.org/10.1016/j.eclinm.2026.104386) | 0,29 % (0,07–1,18) o 2,76 % (1,46–5,15) |
 | Menos de 29 días, virus positivo o negativo, el mismo estudio | 1,18 % (0,46–2,96) o 5,31 % (3,24–8,59) |
 
-Ponen cifras a lo que el módulo ya dice: un virus baja el riesgo y no lo elimina.
+Ponen cifras a lo que el módulo ya decía: un virus baja el riesgo y no lo elimina.
 
 Dos viñetas nuevas en `febrile-infant-0-90-days`. La primera, después de la que empieza por «61–90 days»:
 
@@ -113,7 +113,7 @@ La segunda, al final:
 
 ### Infección urinaria, guía AAP 2026, `ITU-01`
 
-Guía de la Academia Americana de Pediatría, de 8 días a 5 años, [10.1542/peds.2026-078565](https://doi.org/10.1542/peds.2026-078565). Tiene ocho recomendaciones y cuatro declaraciones de buena práctica. Desde aquí no se abre el texto completo. **Las duraciones y los umbrales que circulan en resúmenes de terceros no están verificados y no se proponen.**
+Guía de la Academia Americana de Pediatría, de 8 días a 5 años, [10.1542/peds.2026-078565](https://doi.org/10.1542/peds.2026-078565). Tiene ocho recomendaciones y cuatro declaraciones de buena práctica. Desde aquí no se abre el texto completo. **Las duraciones y los umbrales que circulan en resúmenes de terceros no están verificados y no se han añadido.**
 
 El registro ambulatorio lleva hoy cefalexina 5 días en la cistitis y deja sin fijar la duración en la pielonefritis. También lleva trimetoprima 3 días y nitrofurantoína 3 o 7 días, según la fuente. Nada de eso cambia.
 
@@ -123,7 +123,7 @@ Viñeta nueva en `pediatric-outpatient-medications`, en «Reglas de seguridad»,
 
 ### Encefalitis infecciosa y autoinmune, `ENC-01`
 
-Guía de las sociedades conjuntas del Reino Unido, [10.1016/j.jinf.2026.106890](https://doi.org/10.1016/j.jinf.2026.106890). Solo se ha leído el resumen. Actualiza la de 2012 y añade la encefalitis autoinmune, que el módulo no menciona.
+Guía de las sociedades conjuntas del Reino Unido, [10.1016/j.jinf.2026.106890](https://doi.org/10.1016/j.jinf.2026.106890). Solo se ha leído el resumen. Actualiza la de 2012 y añade la encefalitis autoinmune, que el módulo no mencionaba.
 
 Viñeta nueva en `pediatric-cns-infection`, después de la que empieza por «Possible HSV encephalitis»:
 
@@ -137,7 +137,7 @@ Viñeta nueva en `pediatric-cns-infection`, después de la que empieza por «Pos
 | Días de antibiótico, de 28 | 8,1 | 13,5 |
 | Efectos adversos graves | 22 % | 21 % |
 
-Diferencia de −4,0 días (IC 95 % −6,0 a −1,9), sin muertes. El módulo no dice nada sobre cuándo suspender. Es una decisión de Oncología, no de urgencias, y el ensayo no tiene potencia para efectos graves raros.
+Diferencia de −4,0 días (IC 95 % −6,0 a −1,9), sin muertes. El módulo no decía nada sobre cuándo suspender. Es una decisión de Oncología, no de urgencias, y el ensayo no tiene potencia para efectos graves raros.
 
 Viñeta nueva al final de `pediatric-hematology-oncology-emergencies`:
 
@@ -145,7 +145,7 @@ Viñeta nueva al final de `pediatric-hematology-oncology-emergencies`:
 
 ### Taquicardia supraventricular en la UCI, guía francesa, `ARR-PED-01`
 
-Guía francesa de 2026 para cuidados intensivos, [10.1016/j.aicoj.2026.100160](https://doi.org/10.1016/j.aicoj.2026.100160), casi toda por opinión de expertos. Lo que añade es el manejo del caso refractario. Su adenosina empieza en 0,1 mg/kg, dentro del intervalo de ERC, pero la segunda dosis es menor (el doble, máximo 12 mg). **No se propone copiar sus dosis**, para no añadir una tercera pauta.
+Guía francesa de 2026 para cuidados intensivos, [10.1016/j.aicoj.2026.100160](https://doi.org/10.1016/j.aicoj.2026.100160), casi toda por opinión de expertos. Lo que añade es el manejo del caso refractario. Su adenosina empieza en 0,1 mg/kg, dentro del intervalo de ERC, pero la segunda dosis es menor (el doble, máximo 12 mg). **No se han copiado sus dosis**, para no añadir una tercera pauta.
 
 Línea nueva al final de las 3G en `pediatric-arrhythmias`:
 
@@ -153,7 +153,7 @@ Línea nueva al final de las 3G en `pediatric-arrhythmias`:
 
 ### Plazo del carbón activado, `TOX-PED-01`
 
-El proyecto da hoy dos plazos. `pediatric-toxicology` cita a RCH, de 1 a 2 h. `renal-metabolic.md` recoge desde el lote 6 el consenso internacional de 2026, [10.1080/15563650.2025.2609807](https://doi.org/10.1080/15563650.2025.2609807), hasta 6 h en muchos tóxicos. El resumen no separa a los niños, pero avisa de que las complicaciones graves al intubar parecen más frecuentes en ellos.
+El proyecto daba dos plazos en sitios distintos. `pediatric-toxicology` cita a RCH, de 1 a 2 h. `renal-metabolic.md` recoge desde el lote 6 el consenso internacional de 2026, [10.1080/15563650.2025.2609807](https://doi.org/10.1080/15563650.2025.2609807), hasta 6 h en muchos tóxicos. El resumen no separa a los niños, pero avisa de que las complicaciones graves al intubar parecen más frecuentes en ellos.
 
 Viñeta nueva en `pediatric-toxicology`, después de la que empieza por «Decontamination»:
 
@@ -161,7 +161,7 @@ Viñeta nueva en `pediatric-toxicology`, después de la que empieza por «Decont
 
 ## Los veinte módulos sin cambios
 
-La web de RCH (Melbourne), de la que salen muchas de estas pautas, no es accesible desde aquí. **Su vigencia no se ha verificado hoy.** Tampoco la de CPS, PCH, HSE y GINA.
+La web de RCH (Melbourne), de la que salen muchas de estas pautas, no es accesible desde aquí. **Su vigencia no se ha verificado hoy.** Tampoco la de las webs de CPS, PCH, HSE, GINA, ACI, CDC, FDA, OMS, DGS, NHSGGC y Starship.
 
 | Módulo | Comprobado el 25/12/2026 |
 |---|---|
@@ -188,7 +188,7 @@ La web de RCH (Melbourne), de la que salen muchas de estas pautas, no es accesib
 
 **Dos guías de NICE que cita el proyecto se van a actualizar.** NG254, sepsis en menores de 16 años, por la escala nacional de alerta pediátrica (revisada el 05/03/2026). NG18, diabetes, en el diagnóstico de la tipo 1 y en la cetoacidosis aguda (revisada el 20/11/2026). NG18 no la usa el módulo de cetoacidosis, sino el perfil pediátrico de tratamiento, como comparador. Ninguna de las dos tiene aún texto nuevo.
 
-## Detectado y no propuesto
+## Detectado y no tocado
 
 - **Apendicitis sin cirugía**, [10.1136/bmjmed-2025-002466](https://doi.org/10.1136/bmjmed-2025-002466): 302 niños de 7 a 17 años. No se demostró la no inferioridad en complicaciones (9,3 % frente a 8,6 %) y se evitó la cirugía en el 69,5 %. Es decisión de Cirugía Pediátrica.
 - **Dosis inicial de adenosina**, [10.1007/s00246-026-04281-5](https://doi.org/10.1007/s00246-026-04281-5): más conversión con dosis más altas, en estudios observacionales. Tiene una **corrección sin leer**, [10.1007/s00246-026-04361-6](https://doi.org/10.1007/s00246-026-04361-6).
@@ -205,11 +205,11 @@ Se han buscado en PubMed las correcciones de guías pediátricas desde 2024, y l
 
 ## Ventana de revisión
 
-Sin cambios: 30 días en los treinta. Lo que se renueve con fecha 25/12/2026 vencerá el 24/01/2027.
+Sin cambios: 30 días en los treinta. Tienen fecha 25/12/2026 y vencen el **24/01/2027**.
 
 ## Texto revisado
 
-SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `2def2269`.
+SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `2def2269`, es decir, antes de aplicar los cambios.
 
 | Módulo | SHA-256 |
 |---|---|
@@ -244,31 +244,48 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `2def22
 | `pediatric-status-epilepticus` | `3a81e3acf1289af7a1941fc39c1b64a2d02208211ac023f74850429dd504816f` |
 | `pediatric-toxicology` | `c9c6570e569c323492ba7f04006f0c3758a513fabf5e66fd3e2e78f861d01980` |
 
+Después de aplicarlos cambian diez secciones; las otras veinte son idénticas:
+
+| Módulo | SHA-256 |
+|---|---|
+| `febrile-infant-0-90-days` | `22ac68419759f385822a2cc51d15cc5ec7c222c09d72450c5769d429a8966f7e` |
+| `pediatric-acute-respiratory-support` | `d7c970c52d490d4f0d58718a7e6dfaf3283bd08f8eeac0070d2d5530e23f5aee` |
+| `pediatric-arrhythmias` | `45dcb5d41d50562519a551c099a868012724399c33677b21cfa47de1c32500cf` |
+| `pediatric-cardiac-arrest` | `985f407068d735c44da7361af0ec63187b37eb95f93e42306712eed26acf95f3` |
+| `pediatric-cns-infection` | `d1bc5cca0948b3334d7c32a3fe1adffab98249ffa933d326add9008134ca6e39` |
+| `pediatric-hematology-oncology-emergencies` | `6017cb548b0717e315e9ec114cfa451c83a5a9871af2230f1157a2c6e553d8e7` |
+| `pediatric-major-trauma` | `848eeee8c80cf05987ca6080257a4b6c67f7f295219c2382d2ef24fd7dd2a54a` |
+| `pediatric-outpatient-medications` | `62395d8dd176dbe6881e1f16cf906cf1e1b7fc44a1e34f16dae35b0816a5ca7d` |
+| `pediatric-sepsis` | `4a838594f93a62a1d1e1b2ddec307307905d7b888b18f6d63ea5d40458e43b0d` |
+| `pediatric-toxicology` | `19b44bd199448ad2082817e57cdc375960c920fdb5e0a1df7062e4c66d124251` |
+
 ## Límites
 
 - Un solo lector. Es una revisión de vigencia, no una segunda lectura independiente.
 - Las líneas 3G, 3H, 3I y 3J no se han vuelto a cotejar una a una con sus fuentes.
 - **Texto completo leído por pasajes:** PRoMPT BOLUS, RESPOND, PROSpect, el metaanálisis de virus, la guía francesa y el manuscrito de ILCOR 2026.
 - **Solo el resumen de PubMed:** parada traumática, prevalencia de 60 a 90 días, guía AAP con sus informes, encefalitis, neutropenia febril y carbón activado.
-- Los párrafos nuevos en inglés aparecerán sin traducir en las guías de la app hasta que se traduzcan.
+- Los párrafos nuevos en inglés aparecen sin traducir en las guías de la app hasta que se traduzcan. La de toxicología pediátrica, que estaba completa en español y portugués, pasa a parcial con un párrafo pendiente. El aviso de la app nombra ahora también las líneas que empiezan por «Other guideline position»; sin ese arreglo, 3G-CA36, 3G-AR25 y 3I-MT17 habrían aparecido como hueco sin identificador.
 
 **PDF que resolverían lo pendiente:** la guía AAP de infección urinaria, por las duraciones y los umbrales, y la guía británica de encefalitis.
 
-## Decisiones pendientes del propietario
+## Decisiones del propietario, 25/12/2026
 
-| ID | Pregunta | Recomendación |
-|---|---|---|
-| `N8-REF-20261225` | ¿Renuevas hasta el 24/01/2027 los treinta módulos, con lo que aceptes de las demás? | SÍ |
-| `SEP-PED-01` | ¿Añades a `pediatric-sepsis` el ensayo de líquidos PRoMPT BOLUS, sin cambiar la preferencia ni los volúmenes? | SÍ |
-| `SEP-PED-02` | ¿Añades a `pediatric-sepsis` el ensayo de hidrocortisona RESPOND, sin cambiar su indicación? | SÍ |
-| `PCR-PED-01` | ¿Añades a `pediatric-cardiac-arrest` la posición de ILCOR 2026 sobre temperatura y adrenalina, junto a ERC y RCUK y sin elegir? | SÍ |
-| `TRA-PED-01` | ¿Añades a `pediatric-major-trauma` la posición de EE. UU. sobre la parada traumática, con sus criterios de no iniciar y de suspender? | SÍ; es la que más conviene leer entera |
-| `SDRA-PED-01` | ¿Añades a `pediatric-acute-respiratory-support` el ensayo PROSpect? | SÍ |
-| `LAC-01` | ¿Añades a `febrile-infant-0-90-days` las prevalencias y el dato de virus, sin cambiar la vía? | SÍ |
-| `ITU-01` | ¿Avisas en `pediatric-outpatient-medications` de que hay guía AAP 2026 sin incorporar? | SÍ |
-| `ENC-01` | ¿Añades a `pediatric-cns-infection` que se piense a la vez en encefalitis infecciosa y autoinmune, sin dosis? | SÍ |
-| `ONC-01` | ¿Añades a `pediatric-hematology-oncology-emergencies` el ensayo de suspensión precoz del antibiótico? | SÍ |
-| `ARR-PED-01` | ¿Añades a `pediatric-arrhythmias` la guía francesa, sin dosis? | SÍ; es la menos necesaria |
-| `TOX-PED-01` | ¿Añades a `pediatric-toxicology` el plazo de 2026 del carbón activado, junto al de RCH y sin elegir? | SÍ |
+Se le presentó una tabla con los doce identificadores y su efecto, los límites de lectura y el aviso de leer entera `TRA-PED-01` antes de responder. Pregunta literal de cierre: «¿Aceptas las doce propuestas (N8-REF, SEP-PED-01, SEP-PED-02, PCR-PED-01, TRA-PED-01, SDRA-PED-01, LAC-01, ITU-01, ENC-01, ONC-01, ARR-PED-01 y TOX-PED-01) para que las aplique en el PR 387, que seguiría en borrador y sin fusionar? Puedes responder «sí a todo» o indicar cuáles no.». Respuesta literal: «Si».
 
-Un NO a cualquiera de las once últimas no impide renovar los módulos.
+| ID | Pregunta | Respuesta | Efecto |
+|---|---|---|---|
+| `N8-REF-20261225` | ¿Renuevas hasta el 24/01/2027 los treinta módulos, con lo que aceptes de las demás? | SÍ | Fecha 25/12/2026 en los treinta |
+| `SEP-PED-01` | ¿Añades a `pediatric-sepsis` el ensayo de líquidos PRoMPT BOLUS, sin cambiar la preferencia ni los volúmenes? | SÍ | 3H-SE09 |
+| `SEP-PED-02` | ¿Añades a `pediatric-sepsis` el ensayo de hidrocortisona RESPOND, sin cambiar su indicación? | SÍ | 3H-SE10 |
+| `PCR-PED-01` | ¿Añades a `pediatric-cardiac-arrest` la posición de ILCOR 2026 sobre temperatura y adrenalina, junto a ERC y RCUK y sin elegir? | SÍ | 3G-CA36 |
+| `TRA-PED-01` | ¿Añades a `pediatric-major-trauma` la posición de EE. UU. sobre la parada traumática, con sus criterios de no iniciar y de suspender? | SÍ | 3I-MT17 |
+| `SDRA-PED-01` | ¿Añades a `pediatric-acute-respiratory-support` el ensayo PROSpect? | SÍ | Una viñeta nueva |
+| `LAC-01` | ¿Añades a `febrile-infant-0-90-days` las prevalencias y el dato de virus, sin cambiar la vía? | SÍ | Dos viñetas nuevas |
+| `ITU-01` | ¿Avisas en `pediatric-outpatient-medications` de que hay guía AAP 2026 sin incorporar? | SÍ | Una viñeta nueva, en español |
+| `ENC-01` | ¿Añades a `pediatric-cns-infection` que se piense a la vez en encefalitis infecciosa y autoinmune, sin dosis? | SÍ | Una viñeta nueva |
+| `ONC-01` | ¿Añades a `pediatric-hematology-oncology-emergencies` el ensayo de suspensión precoz del antibiótico? | SÍ | Una viñeta nueva |
+| `ARR-PED-01` | ¿Añades a `pediatric-arrhythmias` la guía francesa, sin dosis? | SÍ | 3G-AR25 |
+| `TOX-PED-01` | ¿Añades a `pediatric-toxicology` el plazo de 2026 del carbón activado, junto al de RCH y sin elegir? | SÍ | Una viñeta nueva |
+
+El registro queda igual: 129 verdes, 2 amarillos y 0 rojos. **Sigue abierto:** leer completas la guía AAP de infección urinaria, la posición sobre parada traumática, la guía británica de encefalitis y el consenso de carbón activado; y cotejar ILCOR con su versión final.
