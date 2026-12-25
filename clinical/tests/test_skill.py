@@ -659,9 +659,23 @@ class ModularCoreTests(unittest.TestCase):
         line = lambda text, start: next(l for l in text.splitlines() if l.startswith(start))
         # The unread corrections stay declared as such next to the sources they affect.
         router = line(load(ROOT, 'arrhythmias-cardiac-arrest'), '- **Published corrections, content not verified')
-        for doi in ('10.1161/CIR.0000000000000721', '10.1161/CIR.0000000000000614', '10.1093/eurheartj/ehac075'):
-            self.assertIn(doi, router)
-        self.assertIn('Check them before relying on any dose from F02 Table 8 or F04 Table 7.', router)
+        # Owner decision COR-02 (2026-12-25): F02 and F04 were read; the others stay unread.
+        unread, separator, read = router.partition('**Published corrections read (single reader, publisher page, 25/12/2026):**')
+        self.assertTrue(separator)
+        for doi in ('10.1016/j.jacc.2016.11.014', '10.1161/CIR.0000000000001207', '10.1161/CIR.0000000000001218',
+                    '10.1161/CIR.0000000000001263', '10.1093/eurheartj/ehac075'):
+            self.assertIn(doi, unread)
+            self.assertNotIn(doi, read)
+        for doi in ('10.1161/CIR.0000000000000721', '10.1161/CIR.0000000000000614'):
+            self.assertIn(doi, read)
+            self.assertNotIn(doi, unread)
+        self.assertIn('Neither lists a change to F02 Table 8 or F04 Table 7, or to any statement cited here.', read)
+        self.assertIn('The anomalous entries marked below are not corrected by them.', read)
+        arrhythmias = load(ROOT, 'arrhythmias-cardiac-arrest')
+        for anomaly in ('`IV: 5-10 mg qd 15-30 min`: **as printed; anomalous unit; not executable**',
+                        '`≥2.0 mmol/L` is **as printed; anomalous unit; not executable**',
+                        'the missing word in the bolus sentence is left unresolved'):
+            self.assertIn(anomaly, arrhythmias)
         self.assertIn('10.1093/eurheartj/ehaf306', line(load(ROOT, 'adult-arrhythmias'), '- **Published corrections, content not verified'))
         self.assertIn('10.1093/eurheartj/ehac075', line(load(ROOT, 'device-complications'), '- **Published correction, content not verified'))
         arrest = load(ROOT, 'adult-cardiac-arrest')
