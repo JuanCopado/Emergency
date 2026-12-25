@@ -89,6 +89,26 @@ class AssessmentDateRule(unittest.TestCase):
             boluses.calculate_with_selected_concentration(IBUPROFEN, 20, 20, context=child(TODAY - timedelta(days=2)), today=TODAY)
         self.assertEqual(boluses.calculate_with_selected_concentration(IBUPROFEN, 20, 20, context=child(), today=TODAY)["volume_ml"], 10)
 
+    def test_a_stated_today_reaches_the_rule_on_every_path_whatever_the_machine_clock_says(self):
+        # A day that is never the machine's today or yesterday: an ignored `today` fails here on any date.
+        far = date.today() + timedelta(days=1000)
+        sepsis = {"community_acquired": True, "known_infection_focus": False, "ceftriaxone_resistance_history": False,
+                  "calcium_iv_mode": "none", "premature": False, "diluent_contains_lidocaine": False,
+                  "diluent_contains_calcium": False, "renal_hepatic_status": "no_impairment"}
+        paths = {
+            "antibiotic guard": lambda context, today: antibiotics.calculate(MENINGITIS, 20, context=context, today=today),
+            "ceftriaxone sepsis": lambda context, today: antibiotics.calculate(TARGET_ENTRY_ID, 20, context={**context, **sepsis}, today=today),
+            "bolus guard": lambda context, today: boluses.calculate(IBUPROFEN, 20, context=context, today=today),
+            "selected concentration": lambda context, today: boluses.calculate_with_selected_concentration(IBUPROFEN, 20, 20, context=context, today=today),
+        }
+        for name, path in paths.items():
+            with self.subTest(path=name):
+                self.assertIn("dose", path(child(far), far))  # Accepted only if `far` arrives at the rule.
+                with self.assertRaisesRegex(ValueError, "^ASSESSMENT_DATE_NOT_CURRENT:"):
+                    path(child(date.today()), far)  # Seen from `far`, the machine's today is 1000 days old.
+                with self.assertRaisesRegex(ValueError, "^ASSESSMENT_DATE_IN_FUTURE:"):
+                    path(child(far), None)  # Without `today`, the machine clock decides.
+
     def test_malformed_dates_keep_their_own_reason(self):
         for context, code in (({"birth_date": "2018-11-15"}, "AGE_CONTEXT_REQUIRED"),
                               ({"birth_date": "2018-11-15", "assessment_date": "23/12/2026"}, "AGE_CONTEXT_REQUIRED"),
@@ -118,6 +138,19 @@ class EnteredWeightDomain(unittest.TestCase):
         for weight in (1, 12.5, 180):
             with self.subTest(weight=weight):
                 self.assertEqual(antibiotics.calculate(MENINGITIS, weight, context=child(), today=TODAY)["weight_kg"], weight)
+
+    def test_weight_is_refused_before_any_context_and_on_the_selected_concentration_path(self):
+        for weight in (0.99, 180.01):
+            with self.subTest(weight=weight):
+                # Guarded entries with no context at all: the weight is refused first.
+                with self.assertRaisesRegex(ValueError, "between 1 and 180 kg"):
+                    antibiotics.calculate(MENINGITIS, weight)
+                with self.assertRaisesRegex(ValueError, "between 1 and 180 kg"):
+                    boluses.calculate(IBUPROFEN, weight)
+                with self.assertRaisesRegex(ValueError, "between 1 and 180 kg"):
+                    boluses.calculate_with_selected_concentration(UNGUARDED_BOLUS, weight, 2)
+                with self.assertRaisesRegex(ValueError, "between 1 and 180 kg"):
+                    boluses.calculate_with_selected_concentration(IBUPROFEN, weight, 20, context=child(), today=TODAY)
 
     def test_stored_doses_are_unchanged_inside_the_domain(self):
         registry = boluses.load_registry()[UNGUARDED_BOLUS]
