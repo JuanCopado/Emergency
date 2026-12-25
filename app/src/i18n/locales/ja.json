@@ -159,13 +159,13 @@
     "arithmetic": "計算過程",
     "custom": "任意の濃度",
     "customHint": "薬剤量と最終容量を入力すると濃度が算出されます。",
-    "deliveredDose": "投与されている用量",
+    "deliveredDose": "投与中の用量",
     "direction": "計算",
     "dose": "用量",
     "doseUnit": "用量の単位",
     "drug": "薬剤",
     "enterDose": "用量を入力するとポンプ速度が計算されます。",
-    "enterRate": "ポンプ速度を入力すると投与されている用量が計算されます。",
+    "enterRate": "ポンプ速度を入力すると投与中の用量が計算されます。",
     "exact": "正確な値",
     "forward": "用量 → mL/h",
     "reverse": "mL/h → 用量",
@@ -185,7 +185,7 @@
     "title": "持続投与計算機",
     "viewMonograph": "薬剤情報を見る →",
     "weight": "患者の体重",
-    "weightFromEpisode": "現在のエピソードから取得した値です。この患者と照合してください。",
+    "weightFromEpisode": "現在の症例から取得した値です。この患者と照合してください。",
     "weightNotNeeded": "この固定用量の単位では必要ありません。",
     "weightRequired": "体重あたりの用量に必要です。入力がない場合は式のみ表示します。",
     "steps": {
@@ -222,7 +222,7 @@
     "loading": "負荷量",
     "max": "最大",
     "range": "範囲",
-    "start": "開始",
+    "start": "開始用量",
     "titration": "用量漸増"
   },
   "prep": {

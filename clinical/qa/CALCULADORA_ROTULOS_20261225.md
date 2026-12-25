@@ -8,6 +8,6 @@ Decisión del propietario, 25/12/2026, 11:36 (Bogotá): preparar los rótulos de
 - Los nombres de fármaco y las categorías se ven también en el buscador, la lista y las fichas.
 - Árabe: las flechas de «dosis → mL/h» y «mL/h → dosis» siguen el sentido de lectura, y cada cifra queda junto a su unidad. Sin ese ajuste, los dos botones se leían igual o al revés.
 - Español, portugués, inglés y chino no cambian. No cambian dosis, cálculos, unidades, canon ni textos clínicos.
-- Una prueba comprueba que ninguna clave de la calculadora recurre al inglés en esos diez idiomas, con peso y sin él.
+- Una prueba comprueba que ninguna clave de la calculadora recurre al inglés en esos diez idiomas, con peso y sin él, en cálculo inverso, con concentración propia y con dosis fija.
 
-Auditoría independiente: pendiente. Fusión: no autorizada.
+Primera auditoría, Gemini Hydrogen High, 25/12/2026, 11:51 y 11:53 (Bogotá), sobre `b0522e8b`: favorable con salvedades; 10 de 10 errores de control detectados y las otras 800 traducciones, sin errores de sentido. Se corrigen aquí la mayor (pruebas que no cubrían todos los estados) y los términos equívocos o poco naturales con efecto en la lectura. Segunda auditoría: su resultado se anota en la PR. Fusión: no autorizada.

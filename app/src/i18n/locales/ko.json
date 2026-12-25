@@ -185,7 +185,7 @@
     "title": "주입 계산기",
     "viewMonograph": "약물 정보 보기 →",
     "weight": "환자 체중",
-    "weightFromEpisode": "현재 에피소드에서 가져온 값입니다. 이 환자와 대조하십시오.",
+    "weightFromEpisode": "현재 진료 기록에서 가져온 값입니다. 이 환자와 대조하십시오.",
     "weightNotNeeded": "이 고정 용량 단위에는 필요하지 않습니다.",
     "weightRequired": "체중 기반 용량에 필요합니다. 체중이 없으면 공식만 표시됩니다.",
     "steps": {
@@ -222,7 +222,7 @@
     "loading": "부하 용량",
     "max": "최대",
     "range": "범위",
-    "start": "시작",
+    "start": "시작 용량",
     "titration": "적정"
   },
   "prep": {

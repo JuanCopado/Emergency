@@ -176,7 +176,7 @@
     "drug": "Farmaco",
     "enterDose": "Inserire una dose per calcolare la velocità della pompa.",
     "enterRate": "Inserire una velocità della pompa per calcolare la dose somministrata.",
-    "exact": "Esatto",
+    "exact": "Valore esatto",
     "forward": "Dose → mL/h",
     "reverse": "mL/h → dose",
     "inputs": "Dati da inserire",
@@ -232,7 +232,7 @@
     "loading": "Dose di carico",
     "max": "Massimo",
     "range": "Intervallo",
-    "start": "Inizio",
+    "start": "Dose iniziale",
     "titration": "Titolazione"
   },
   "prep": {

@@ -201,7 +201,7 @@
     "steps": {
       "weight-multiply": "Multiplier par le poids",
       "per-min-to-per-hour": "Par minute → par heure",
-      "convert-amount": "Convertir les unités pour les accorder à la concentration",
+      "convert-amount": "Convertir les unités pour les adapter à la concentration",
       "divide-concentration": "Diviser par la concentration"
     }
   },
@@ -232,7 +232,7 @@
     "loading": "Dose de charge",
     "max": "Maximum",
     "range": "Plage",
-    "start": "Début",
+    "start": "Dose initiale",
     "titration": "Titration"
   },
   "prep": {

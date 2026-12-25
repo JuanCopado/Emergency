@@ -171,7 +171,7 @@
     "drug": "Arzneimittel",
     "enterDose": "Eine Dosis eingeben, um die Pumpenrate zu berechnen.",
     "enterRate": "Eine Pumpenrate eingeben, um die verabreichte Dosis zu berechnen.",
-    "exact": "Exakt",
+    "exact": "Genauer Wert",
     "forward": "Dosis → mL/h",
     "reverse": "mL/h → Dosis",
     "inputs": "Eingaben",
@@ -188,7 +188,7 @@
     "roundingNote": "Pumpenrate auf 0.1 mL/h gerundet angezeigt; gerechnet wird mit voller Genauigkeit.",
     "subtitle": "Dosis ↔ Pumpenrate (mL/h) mit jedem Rechenschritt.",
     "title": "Infusionsrechner",
-    "viewMonograph": "Arzneimittelblatt ansehen →",
+    "viewMonograph": "Arzneimittelprofil ansehen →",
     "weight": "Patientengewicht",
     "weightFromEpisode": "Aus der aktuellen Episode übernommen; mit diesem Patienten abgleichen.",
     "weightNotNeeded": "Für diese feste Dosiseinheit nicht erforderlich.",
@@ -196,7 +196,7 @@
     "steps": {
       "weight-multiply": "Mit dem Gewicht multiplizieren",
       "per-min-to-per-hour": "Pro Minute → pro Stunde",
-      "convert-amount": "Einheiten an die Konzentration anpassen",
+      "convert-amount": "Einheiten passend zur Konzentration umrechnen",
       "divide-concentration": "Durch die Konzentration teilen"
     }
   },
@@ -227,7 +227,7 @@
     "loading": "Aufsättigungsdosis",
     "max": "Höchstwert",
     "range": "Bereich",
-    "start": "Beginn",
+    "start": "Anfangsdosis",
     "titration": "Dosistitration"
   },
   "prep": {

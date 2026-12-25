@@ -3,6 +3,7 @@ import { LANGUAGES, clinicalResourceAllowed, languageEntry, resources, textDirec
 import en from './locales/en.json';
 import requiredKeys from './locales/ui-subset-keys.json';
 import lexicon from './locales/negation-lexicon.json';
+import sameAsEnglish from './locales/same-as-english.json';
 
 type Tree = { [k: string]: string | Tree };
 function flatten(obj: Tree, prefix = ''): Record<string, string> {
@@ -37,10 +38,7 @@ const NEGATION_EN = /\b(not|no|never|without|cannot|isn't|doesn't|unspecified|un
 const expand = (p: string) => new RegExp(p.replace(/</g, '(?<![\\p{L}\\p{M}])').replace(/>/g, '(?![\\p{L}\\p{M}])'), 'iu');
 const negated = (code: string, s: string) => ((lexicon as Record<string, string[]>)[code] ?? []).some((p) => expand(p).test(s));
 /** International loanwords that legitimately match the English master. */
-const SAME_AS_ENGLISH = new Set(['it:nav.home', 'de:theme.system', 'ru:nav.home', 'tr:nav.home', 'id:nav.home', 'fr:theme.system', 'de:nav.home', 'tr:theme.system', 'de:settings.appVersion', 'it:settings.appVersion',
-  'fr:home.moduleCount_one', 'fr:home.moduleCount_other', 'fr:home.referenceCount_one', 'fr:home.referenceCount_other',
-  // Calculator labels and drug names spelled the same in both languages.
-  'fr:dosing.max', 'fr:dosing.titration', 'fr:prep.concentration', 'fr:bolus.dose', 'fr:bolus.volume', 'fr:calc.dose', 'fr:calc.forward', 'fr:calc.reverse', 'fr:drugNames.dopamine', 'fr:drugNames.dobutamine', 'fr:drugNames.milrinone', 'fr:drugNames.fentanyl', 'fr:drugNames.morphine', 'fr:drugNames.hydromorphone', 'fr:drugNames.propofol', 'fr:drugNames.midazolam', 'de:drugNames.vasopressin', 'de:drugNames.levosimendan', 'de:drugNames.angiotensin-ii', 'de:drugNames.fentanyl', 'de:drugNames.remifentanil', 'de:drugNames.propofol', 'de:drugNames.midazolam', 'it:bolus.dose', 'it:bolus.volume', 'it:calc.dose', 'it:calc.forward', 'it:calc.reverse', 'it:drugNames.milrinone', 'it:drugNames.levosimendan', 'it:drugNames.remifentanil', 'it:drugNames.propofol', 'it:drugNames.midazolam', 'tr:drugNames.levosimendan', 'tr:drugNames.remifentanil', 'tr:drugNames.propofol', 'tr:drugNames.midazolam', 'id:bolus.volume', 'id:drugNames.levosimendan', 'id:drugNames.angiotensin-ii', 'id:drugNames.remifentanil', 'id:drugNames.propofol', 'id:drugNames.midazolam']);
+const SAME_AS_ENGLISH = new Set<string>(sameAsEnglish);
 
 describe('language registry', () => {
   it('offers the 4 maintained and 10 added languages with unique codes', () => {

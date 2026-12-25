@@ -190,12 +190,12 @@
     "title": "İnfüzyon hesaplayıcısı",
     "viewMonograph": "İlaç bilgisini gör →",
     "weight": "Hasta ağırlığı",
-    "weightFromEpisode": "Geçerli epizottan alındı; bu hastayla karşılaştırıp doğrulayın.",
+    "weightFromEpisode": "Geçerli vakadan alındı; bu hastayla karşılaştırıp doğrulayın.",
     "weightNotNeeded": "Bu sabit doz birimi için gerekli değil.",
     "weightRequired": "Ağırlığa göre dozlar için gereklidir. Ağırlık olmadan yalnızca formül gösterilir.",
     "steps": {
       "weight-multiply": "Ağırlıkla çarp",
-      "per-min-to-per-hour": "Dakikada → saatte",
+      "per-min-to-per-hour": "Dakika başına → saat başına",
       "convert-amount": "Birimleri konsantrasyona uyacak biçimde çevir",
       "divide-concentration": "Konsantrasyona böl"
     }
@@ -227,7 +227,7 @@
     "loading": "Yükleme dozu",
     "max": "En yüksek",
     "range": "Aralık",
-    "start": "Başlangıç",
+    "start": "Başlangıç dozu",
     "titration": "Titrasyon"
   },
   "prep": {

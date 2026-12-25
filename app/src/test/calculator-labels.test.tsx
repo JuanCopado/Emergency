@@ -6,6 +6,7 @@ import Calculator from '../pages/Calculator';
 import { drugs } from '../data';
 import i18n, { LANGUAGES, resources } from '../i18n';
 import en from '../i18n/locales/en.json';
+import sameAsEnglish from '../i18n/locales/same-as-english.json';
 import { renderAt } from './render';
 
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
@@ -27,28 +28,46 @@ describe('rótulos de la calculadora en los diez idiomas en borrador', () => {
     expect(keys.filter((k) => typeof get(en, k) !== 'string')).toEqual([]);
   });
 
-  it.each(drafts)('%s: ninguna clave recurre al inglés', (code) => {
-    expect(keys.filter((k) => typeof get(resources[code]!.translation, k) !== 'string')).toEqual([]);
+  it.each(drafts)('%s: ninguna clave falta, está vacía o repite el inglés, salvo las grafías iguales ya declaradas', (code) => {
+    const text = (k: string) => get(resources[code]!.translation, k);
+    expect(keys.filter((k) => typeof text(k) !== 'string' || !(text(k) as string).trim())).toEqual([]);
+    expect(keys.filter((k) => text(k) === get(en, k) && !sameAsEnglish.includes(`${code}:${k}`))).toEqual([]);
   });
 
-  it.each(drafts)('%s: en pantalla, con y sin peso, no queda ningún rótulo en inglés', async (code) => {
+  it.each(drafts)('%s: en pantalla no queda ningún rótulo en inglés: sin peso, con peso, cálculo inverso, concentración propia y dosis fija', async (code) => {
     vi.stubEnv('DEV', false);
     await renderAt('/calculator?drug=levosimendan', at, code);
     await waitFor(() => expect(document.querySelector('[data-state="draft"]')).not.toBeNull());
-    // A text that is also a legitimate one in this language (German 'Start' for Home) is not an English leftover.
-    const own = new Set(leaves(resources[code]!.translation, '').map((k) => get(resources[code]!.translation, k.slice(1))));
-    const english = keys.filter((k) => !own.has(get(en, k)) && !String(get(en, k)).includes('{{')).map((k) => String(get(en, k)));
-    const check = () => {
-      const texts = [...document.querySelectorAll('body *')].flatMap((n) => [...n.childNodes].filter((c) => c.nodeType === Node.TEXT_NODE).map((c) => c.textContent!.trim()))
-        .concat([...document.querySelectorAll('[aria-label]')].map((n) => n.getAttribute('aria-label')!));
-      expect(texts.filter((x) => english.includes(x))).toEqual([]);
+    // Texts of the calculator keys that this language writes differently. One English word may be the right word for another key
+    // (German 'Start' for Home), so only the calculator itself is read, not the page frame.
+    const english = keys.filter((k) => get(en, k) !== i18n.t(k) && !String(get(en, k)).includes('{{')).map((k) => String(get(en, k)));
+    const legitimate = keys.map((k) => i18n.t(k));
+    const root = screen.getByTestId('calc-contraindications').parentElement!;
+    const check = (state: string) => {
+      const texts = [...root.querySelectorAll('*')].flatMap((n) => [...n.childNodes].filter((c) => c.nodeType === Node.TEXT_NODE).map((c) => c.textContent!))
+        .concat([...root.querySelectorAll('[aria-label], [title], [placeholder]')].flatMap((n) => ['aria-label', 'title', 'placeholder'].map((a) => n.getAttribute(a) ?? '')))
+        .map((x) => x.trim().replace(/[:(]+$/, '').trim());
+      expect(texts.length, state).toBeGreaterThan(50);
+      expect(texts.filter((x) => english.includes(x) && !legitimate.includes(x)), state).toEqual([]);
     };
+    const press = (key: string) => fireEvent.click(screen.getByText(i18n.t(key).replace('\u200f', ''), { exact: false, selector: 'button, button *, label, label *' }));
     expect(screen.getByTestId('needs-weight')).toHaveTextContent(i18n.t('calc.noWeightTitle'));
-    check();
+    check('sin peso');
     fireEvent.change(screen.getByTestId('calc-weight'), { target: { value: '70' } });
     expect(screen.getByTestId('rate-display')).toHaveTextContent(/^16[.,]8$/);
-    check();
-    expect(screen.getByTestId('calc-drug').querySelectorAll('option')).toHaveLength(drugs.length);
+    expect(screen.getByTestId('titration-table')).toBeInTheDocument();
+    check('con peso, carga y tabla');
+    press('calc.reverse');
+    check('inverso, sin velocidad');
+    fireEvent.change(screen.getByTestId('calc-rate'), { target: { value: '16.8' } });
+    expect(screen.getByTestId('dose-display')).toHaveTextContent(/^0[.,]1$/);
+    check('inverso');
+    press('calc.custom');
+    expect(screen.getByTestId('custom-amount')).toBeInTheDocument();
+    check('concentración propia');
+    fireEvent.change(screen.getByTestId('calc-drug'), { target: { value: 'vasopressin' } });
+    expect(root.textContent).toContain(i18n.t('calc.weightNotNeeded'));
+    check('dosis fija');
   });
 
   it('árabe: las flechas siguen el sentido de lectura y cada cifra queda aislada junto a su unidad', async () => {
