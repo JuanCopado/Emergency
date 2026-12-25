@@ -16,6 +16,7 @@ SEROTONIN = "ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB"
 MANIFEST = json.loads((ROOT / "references/claude-profile-revisions-20261223.json").read_text(encoding="utf-8"))
 V4, REVISION = (r for r in MANIFEST["revisions"] if r["profile_id"] == PID)
 DIRECTORY = ROOT / "references" / REVISION["dir"]
+SRG = {r["supersedes_file"]: r["file"] for r in json.loads((ROOT / "references/claude-profile-revisions-20261224-sarm.json").read_text(encoding="utf-8"))["revisions"]}  # later revision, SRG-01 to SRG-05
 ROW = next(r for r in closure.p1_batches_report(batches=(8,))["profiles"] if r["profile_id"] == PID)
 BASE, FOURTH, CURRENT = (json.loads((DIRECTORY / name).read_text(encoding="utf-8")) for name in (REVISION["base_file"], V4["file"], REVISION["file"]))
 RATE = "ALR-VANCOMYCIN-INFUSION-RATE-10MGMIN"
@@ -33,7 +34,7 @@ def _doses(text):
 class FournierProfile(unittest.TestCase):
     def test_revision_is_hash_pinned_review_only_and_keeps_its_base(self):
         self.assertIs(MANIFEST["runtime_allowed"], False)
-        self.assertEqual((ROW["file"], ROW["structural_problems"], ROW["material_blockers"]), (REVISION["superseded_by_file"], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]))
+        self.assertEqual((ROW["file"], ROW["structural_problems"], ROW["material_blockers"]), (SRG[REVISION["superseded_by_file"]], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]))
         for name, digest in ((REVISION["file"], REVISION["sha256"]), (V4["file"], V4["sha256"]), (REVISION["base_file"], REVISION["base_sha256"])):
             self.assertEqual(hashlib.sha256((DIRECTORY / name).read_bytes()).hexdigest(), digest, name)
         note = CURRENT["claude_code_revision"]

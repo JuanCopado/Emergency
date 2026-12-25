@@ -26,6 +26,14 @@ export const sepsisFoci = [
   ['lung','Pulmonar · NAC, no neumonía hospitalaria'],['urine','Urinario complicado'],['abdomen','Intraabdominal complicado'],
   ['unknown','Foco todavía no identificado · selección empírica amplia'],
 ] as const;
+/** Criterios SRG-01 a SRG-05 aceptados por el propietario; solo ayuda: no seleccionan ni deducen la cobertura. */
+export const mrsaRiskCriteria = [
+  'SRG-01: basta uno de estos dos: (a) SARM aislado, como infección o colonización, en los últimos 12 meses; (b) hospitalización y antibiótico IV en los últimos 90 días',
+  'SRG-02: también hay alto riesgo con dos o más de estos factores: residencia de larga estancia, hemodiálisis, catéter u otro dispositivo invasivo de larga duración, herida crónica o infección cutánea de repetición, uso de drogas inyectadas, contacto domiciliario con SARM, SARM hace más de 12 meses',
+  'SRG-03: una prevalencia local de SARM > 20 % en S. aureus invasivos no basta sola, pero reduce a uno los factores exigidos en SRG-02',
+  'SRG-04: un cribado nasal negativo no retira la cobertura inicial de SARM si hay alto riesgo; con cultivos negativos, apoya suspenderla a las 48–72 h; en infección necrosante no se usa para suspenderla',
+  'SRG-05: si faltan los antecedentes, registrar «no determinado», nunca «bajo riesgo»; consultar cultivos previos y decide el médico, sin retrasar el resto del antibiótico',
+] as const;
 const number = (raw:string,min:number,max:number) => /^\d+(?:[.,]\d+)?$/.test(raw.trim()) && Number.isFinite(Number(raw.replace(',','.')))
   && Number(raw.replace(',','.'))>=min && Number(raw.replace(',','.'))<=max ? Number(raw.replace(',','.')) : null;
 const fmt = (n:number) => new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}).format(n);
