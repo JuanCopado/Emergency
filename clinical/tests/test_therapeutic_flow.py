@@ -61,8 +61,11 @@ class TherapeuticFlowTests(unittest.TestCase):
             self.assertEqual(run(unread, 70)["plan"]["context"]["weight_kg"], 70, unread)
         mixed = "EAP. Peso 80 kg.\nPeso 72; 5 kg"
         self.assertEqual(run(mixed)["issues"][0]["code"], "FLOW_WEIGHT_REWRITE_REQUIRED")
-        with self.assertRaises(ValueError):
-            run("EAP. Creatinina y peso 1,72 kg", 1.72)
+        # The comma of a weight that is not offered never voids the typed one: it is not an error of the request.
+        for listed in ("EAP. Creatinina y peso 1,72 kg", "EAP. GRACE: peso 140,72 kg", "EAP. Hipertenso, peso 72,5 kg", "EAP. Peso una, 5 kg"):
+            self.assertEqual([issue["code"] for issue in run(listed)["issues"]], ["FLOW_WEIGHT_REWRITE_REQUIRED"], listed)
+            self.assertIsNone(run(listed)["plan"])
+            self.assertEqual(run(listed, 70)["plan"]["context"]["weight_kg"], 70, listed)
         self.assertEqual(run("EAP. Peso 72.5 kg. Peso 80 kg", 72.5)["plan"]["context"]["weight_kg"], 72.5)
 
     def test_fast_does_not_turn_age_into_weight_or_select_unknown_drug(self):

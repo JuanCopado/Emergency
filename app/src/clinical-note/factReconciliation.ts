@@ -1,10 +1,10 @@
 import {observationIdentity,resolveNumericObservation,validNumericChoices,unambiguousQuantity,type NumericChoices} from './numericReconciliation';
 import {ageFromMonths} from '../treatment-plans/convertedAge';
 import {clinicalNumber,compareDecimals,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
-import { ALTERNATIVE_FIGURE, separateMeasurements, separateMeasurementsInPlace, UNREADABLE } from '../lib/closedMeasurements';
+import { ALTERNATIVE_FIGURE, markWeightSigns, separateMeasurements, separateMeasurementsInPlace, UNREADABLE } from '../lib/closedMeasurements';
 import { isAgeUnclear, isWeightUnclear } from '../lib/narrativeAllowList';
 import { hasAlternativeAfter, isDetachedRemainder, isDuration, parseDecimal, parseMatchedDecimal } from '../lib/format';
-import { endLossLines, foldAccents, markOrdinals, weightChangeAt } from '../lib/weightChange';
+import { endLossLines, foldAccents, weightChangeAt } from '../lib/weightChange';
 /**
  * HC-PLAN-01 (issue #208/#207): reconciliation of critical facts written in free text before any dependent calculation.
  *
@@ -159,13 +159,13 @@ const ALTERNATIVE_PREVIOUS = new RegExp(ALTERNATIVE_FIGURE, 'u');
 
 /** A full date ends its own figures. Clock times use the shared measurement rule and its weight-pair guard. */
 const CLOSED_DATE = /(?<![\d/.:-])((?:\d{1,2}[/.-]\d{1,2}[/.-](?:19|20)\d{2}|(?:19|20)\d{2}-\d{2}-\d{2}))(\s*[.,]\s+|\s+[.,]\s*|\s+[-\u2010-\u2015]\s+|\s+)(?=\d)/g;
-/** «Tª 36.5» closes like any labelled value; «hb» is a label of the same length that the shared rule already knows. */
+/** «Tª 36.5» closes like any labelled value; «t » is a label of the same length that the shared rule already knows. */
 const TEMPERATURE_ORDINAL = /(?<![\p{L}\p{N}])[Tt]\u00aa/gu;
 const TEMPERATURE_MARK = /(?<![\p{L}\d])t\u00aa/gu;
 /** Same length as `folded`. Weight and age follow the rule shared with FAST and the server; a laboratory name never closes its
  * own first value, or «Glucemia 110 - 310 mg/dL» would lose the 110. */
 const closedText = (folded: string, field: ReconField) =>
-  (field === 'weight' || field === 'age' ? separateMeasurementsInPlace(folded.replace(TEMPERATURE_MARK, 'hb')) : folded).replace(CLOSED_DATE, (_, date: string, gap: string) => date + ';'.padEnd(gap.length));
+  (field === 'weight' || field === 'age' ? separateMeasurementsInPlace(folded.replace(TEMPERATURE_MARK, 't ')) : folded).replace(CLOSED_DATE, (_, date: string, gap: string) => date + ';'.padEnd(gap.length));
 /** The years written from `start` to `end` of the document are not clearly the age. */
 export const isWrittenAgeUnclear = (text: string, start: number, end: number): boolean => {
   const lead = fold(text.slice(0, start)), age = fold(text.slice(start, end));
@@ -174,7 +174,7 @@ export const isWrittenAgeUnclear = (text: string, start: number, end: number): b
 /** The weight written after `before` is in a sentence with something unknown: same rule as FAST and the server, line breaks kept. */
 const isWrittenWeightUnclear = (before: string, figure: string, after: string): boolean => {
   const plain = (text: string) => foldAccents(text.replace(TEMPERATURE_ORDINAL, 'temp ')).replace(/[^\S\n]+/gu, ' ');
-  const lead = endLossLines(plain(markOrdinals(before + figure).slice(0, before.length))), weight = plain(figure), written = lead + weight + plain(after);
+  const lead = endLossLines(plain(markWeightSigns(before + figure).slice(0, before.length))), weight = plain(figure), written = lead + weight + plain(after);
   return isWeightUnclear(separateMeasurements(written), written, lead.length, lead.length + weight.length);
 };
 /** The whole figure, sign included, that ends right before the tail. */

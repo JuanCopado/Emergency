@@ -20,11 +20,15 @@ describe('FAST reads a written number whole or not at all', () => {
     expect(r.ambiguities).toContain('weight');
   });
   // Owner request 23/12/2026: offered like any weight read from the text, never used by itself.
-  it.each([['Peso 72,5 kg', '72.5'], ['Peso: 72,50 kg', '72.5'], ['noradrenalina, peso actual 3,12 kg', '3.12'], ['Peso 1,0 kg', '1'], ['Peso 180,0 kg', '180']])('offers the decimal comma of %s', (text, value) => {
+  it.each([['Peso 72,5 kg', '72.5'], ['Peso: 72,50 kg', '72.5'], ['Lactante de 5 meses, peso actual 3,12 kg', '3.12'], ['Peso 1,0 kg', '1'], ['Peso 180,0 kg', '180']])('offers the decimal comma of %s', (text, value) => {
     const r = resolveFast(text);
     expect(r).toMatchObject({ weightKg: null, weightOptions: [value], ambiguities: [], weightOutOfRange: false });
     expect(r.weightQuotes[value]).toBe(text);
     expect(resolveFast(text, value).weightKg).toBe(Number(value));
+  });
+  // Owner decision 25/12/2026: before that comma, only the patient or known data with their own figures.
+  it.each(['noradrenalina, peso actual 3,12 kg', 'Tos seca de tres días. Peso 72,5 kg'])('asks for the weight of %s', text => {
+    expect(resolveFast(text)).toMatchObject({ weightKg: null, weightOptions: [], weightUnread: true });
   });
   it.each(['Peso 0,5 kg', 'Peso 0,99 kg', 'Peso 180,1 kg'])('says that %s is out of range and offers nothing', text => {
     expect(resolveFast(text)).toMatchObject({ weightKg: null, weightOptions: [], weightOutOfRange: true });
@@ -47,7 +51,7 @@ describe('FAST reads a written number whole or not at all', () => {
     expect(offered).toBeGreaterThan(60);
   }, 30_000);
   it('shows the comma figure in its own sentence', () => {
-    const text = `La madre refiere tos seca de tres días de evolución sin fiebre, sin disnea y sin dolor torácico. Peso 72,5 kg. ${'Sin otros datos de interés. '.repeat(3)}`;
+    const text = `Paciente de 60 años, TA 120/80 mmHg, FC 90 lpm, SatO2 98%, Tª 36.5, talla 170 cm, creatinina 1,2 mg/dL. Peso 72,5 kg. ${'Sin otros datos de interés. '.repeat(3)}`;
     expect(resolveFast(text).weightQuotes['72.5']).toContain('Peso 72,5 kg');
   });
   it('offers both figures of two different weights', () => {

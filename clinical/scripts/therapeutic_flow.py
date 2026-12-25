@@ -74,12 +74,9 @@ def _mark_unreadable(text):
     return text
 
 
-# "Peso 72 º 5 kg": the ordinal mark typed for a degree sign would fold to "72 o 5 kg", two weights.
-_ORDINAL_BEFORE_WEIGHT = re.compile(r"(?<=\d)([ \t\u00a0]{0,3})[\u00ba\u00aa](?=[ \t\r\n\u00a0]{0,3}\d{1,6}(?:[.,]\d{1,6})?[ \t\u00a0]{0,3}(?:[kK][gG]|[kK]ilo|[qQ]uilo))")
-
-
 def _normal(value):
-    value = _ORDINAL_BEFORE_WEIGHT.sub("\\1\u00b0", value)
+    # Before folding: they would become a letter, a point or a comma. Mirror of markWeightSigns in app/src/lib/closedMeasurements.ts.
+    value = allow.WEIGHT_POINT.sub(_UNREADABLE, allow.WEIGHT_ORDINAL.sub("\\1\u00b0", value))
     text = unicodedata.normalize("NFKD", _mark_unreadable(value)).casefold()
     # "bajó" (fell) would read as "bajo" (low) without its accent. Mirror of foldAccents in app/src/lib/weightChange.ts.
     text = re.sub(r"(?<![^\W\d_])bajo\u0301(?![^\W\d_])", "bajado", text)
@@ -136,10 +133,8 @@ _CLOSED_MEASUREMENTS = tuple(re.compile(pattern, re.ASCII) for pattern in (
     r"(?<![a-z0-9])(\d{1,3}(?:\.\d+)?[ \t\r\n\f\v]*(?:anos|years?|yrs?|meses|months?))([ \t\r\n\f\v]+(?:y|e|and)[ \t\r\n\f\v]+)(?=\d)",
 ))
 # "Peso 72,5 kg": right after the word for weight, a comma with one or two decimals and its unit has a single reading, so it is
-# offered like "72.5" (owner request 23/12/2026). "72,500", "FC 90,72 kg" and every other comma stay refused.
+# read like "72.5" (owner request 23/12/2026) and offered only when _known_before_weight allows it. "72,500", "FC 90,72 kg" and every other comma stay refused.
 _DECIMAL_COMMA_WEIGHT = re.compile(r"(?<![a-z0-9])((?:peso|pesa|weight|weighs)[ \t\r\n\f\v]*(?:(?:corporal|actual|atual|real|current)[ \t\r\n\f\v]*)?(?:[:=][ \t\r\n\f\v]*|(?:de|es|e|is|of)[ \t\r\n\f\v]+)?\d{1,3}),(?=\d{1,2}[ \t\r\n\f\v]*(?:kgs?|kilos?|quilos?|kilogramos?|quilogramas?)(?![a-z0-9]))", re.ASCII)
-# "Talla y peso 170,72 kg" names two data and then writes two figures: that comma is a list, not a decimal.
-_JOINED_LABEL_BEFORE = re.compile(r"(?<![a-z0-9])(?<!anos de )(?<!meses de )(?<!years of )(?<!months of )(?:talla|altura|estatura|height|edad(?: gestacional)?|idade(?: gestacional)?|age|t\.?a|p\.?a|b\.?p|t\.?a\.?s|t\.?a\.?d|p\.?a\.?s|p\.?a\.?d|p\.?a\.?m|f\.?c|f\.?r|h\.?r|r\.?r|(?:tension|presion|pressao)(?: arterial)?|blood pressure|(?:frecuencia|frequencia) (?:cardiaca|respiratoria)|(?:heart|respiratory) rate|pulso|pulse|s(?:p|a|at)?o2|sat|saturacion|saturacao|saturation|temp|temperatura|temperature|imc|bmi|glucemia|glicemia|glucosa|glucose|gcs|glasgow|eva|perimetro(?: cefalico| abdominal)?)(?![a-z0-9:])[ \t\r\n\f\v.,;&/+|\u2010-\u2015-]*(?:\([^()]{1,12}\)[ \t\r\n\f\v.,;&/+|\u2010-\u2015-]*)?(?:(?:y|e|o|u|ou|and|or|con|com|with|tambien|tambem|tb|ademas|also|el|la|lo|los|os|as|del|de|do|da|su|sus|seu|the|his|her)[ \t\r\n\f\v]+){0,4}$", re.ASCII)
 # "peso 90/72, 50 kg" is a pair of weights, not a blood pressure.
 _WEIGHT_PAIR_BEFORE = re.compile(r"(?:peso|pesa|weight|weighs)[^\d;]{0,40}$")
 
@@ -193,20 +188,6 @@ def _closed(match):
     return match[1] + ";".ljust(len(match[2]))
 
 
-def _datum_pending(before):
-    """"Creatinina y peso 1,72 kg": a datum named before the weight has no figure yet, so the comma may separate two entries."""
-    joined = allow.WEIGHT_JOINED.search(before)
-    if joined and allow.WEIGHT_SETTLED.search(re.split(r"[,.:;\n](?!\d)", before[:joined.start()])[-1]) is None:
-        return True
-    names = list(allow.WEIGHT_PENDING.finditer(before))
-    return any(allow.WEIGHT_SETTLED.search(before[name.end():names[i + 1].start() if i + 1 < len(names) else len(before)]) is None for i, name in enumerate(names))
-
-
-def _decimal_comma(match):
-    joined = _JOINED_LABEL_BEFORE.search(match.string[max(0, match.start() - 60):match.start()])
-    return match[0] if joined or _datum_pending(match.string[max(0, match.start() - 160):match.start()]) else match[1] + "."
-
-
 def _close(text):
     for pattern in _CLOSED_MEASUREMENTS:
         text = pattern.sub(_closed, text)
@@ -228,7 +209,7 @@ def separate_measurements(text):
     """Same length as `text`: the separator after a complete measurement becomes ";", the decimal comma of a weight becomes "." and
     whatever makes a figure unreadable becomes U+FFFD."""
     text = _SPLIT_FIGURE.sub(_split, _mark_unreadable(text).replace("\u00a0", " ").replace("\u202f", " "))
-    return _DECIMAL_COMMA_WEIGHT.sub(_decimal_comma, _close(text))
+    return _DECIMAL_COMMA_WEIGHT.sub("\\1.", _close(text))
 
 
 _DETACHED_BEFORE = re.compile(r"(?:[\d\ufffd][\s.,:'\u2019\u2018\x60\u00b7\u066b\u066c/\u2010-\u2015\u2212\ufe63\u207b\uff0d+~\u223c\u301c\ufffd\uff0c\uff0e-]*|[+\u2212\uff0b\uff0d\ufe63\u207b]\s*|\b(?:a|hasta|ate|to|y|e|and|entre|between)\s*|\b(?:y|e|entre)\s+l?[oa]s\s+|(?<!fc )(?<!hr )(?<!talla )(?<![a-z\d.,\/])\d{1,3}(?:[.,]\d{1,3})?\s+(?:(?:a|hasta|ate|to)\s+(?:l?[oa]s|un[oa]s|about|casi)|quizas?|tal vez|talvez|casi|aprox(?:imadamente|\.)?|posiblemente|probablemente|mejor|mas bien|maybe|perhaps)\s+|\b(?:peso|pesa|weight|weighs)\s*[:=]?\s*(?:(?:actual|estimado|aproximado|aprox\.?|de|es)\s+){0,2}\d{1,3}\s+(?:con|com|with)\s*|\d(?:hasta|ate|to|e|and)\s*)$", re.ASCII)
@@ -577,6 +558,20 @@ def _weight_figure(text, figure):
         or allow.DOSE_LABEL.search(before) or _HOUR_BEFORE.search(before) or _ends_measurement(text[:figure.end()], "40 kg"))
 
 
+def _known_before_weight(before):
+    """Everything written before the weight is known and complete: nothing, the patient, or known data with their own figures.
+    Only then is the comma of "peso 72,5 kg" a decimal one. Mirror of isKnownBeforeWeight in app/src/lib/narrativeAllowList.ts."""
+    before, at = allow.WEIGHT_NAME_END.sub("", before), 0
+    if len(before) > 400:
+        return False
+    while at < len(before):
+        item = allow.WEIGHT_KNOWN.match(before, at)
+        if item is None:
+            return False
+        at = item.end()
+    return True
+
+
 def _weight_unclear(numbers, written, start, end):
     """The weight is offered only from a simple sentence with every word, sign and figure known (owner decision of 24/12/2026).
 
@@ -590,10 +585,9 @@ def _weight_unclear(numbers, written, start, end):
     sentence, earlier = _weight_masked(numbers[opens:closes]), _weight_masked(numbers[max(0, opens - 240):opens])
     if allow.WEIGHT_NAMED.search(earlier + sentence) or allow.WEIGHT_ODD_SIGN.search(sentence) or any(_weight_figure(sentence, figure) for figure in allow.WEIGHT_FIGURE.finditer(sentence)):
         return True
-    comma = "," in written[start:end]
-    if comma and _datum_pending(written[max(0, start - 160):start]):
+    if allow.WEIGHT_ONE.search(written[:start]) or "," in written[start:end] and not _known_before_weight(written[:start]):
         return True
-    # "Peso 72; 5 kg", "Peso setenta y; 5 kg", "Ferritina. Peso 1,72 kg": the sentence before may hold the start of this figure, or its own name.
+    # "Peso 72; 5 kg", "Peso setenta y; 5 kg": the sentence before may hold the start of this figure.
     last = re.split(r"[;\n\u3002\uff1b]|\.(?=\s)", re.sub(r"[^\w\ufffd#]+$", "", earlier))[-1]
     alone = not re.search(r"\w", numbers[opens:start])
     # A figure that is the whole sentence answers for everything written shortly before it: "Paciente de 72. FC 90. 5 kg".
@@ -602,8 +596,7 @@ def _weight_unclear(numbers, written, start, end):
         return True
     if allow.WEIGHT_LEFT.search(last):
         return True
-    title = _LETTERS.findall(re.split(r"[0-9#,:]", last)[-1]) if comma else []
-    return not all(_weight_word(word) for word in _LETTERS.findall(sentence) + (title if len(title) < 4 else []))
+    return not all(_weight_word(word) for word in _LETTERS.findall(sentence))
 
 
 _YEARS = re.compile(r"(?<![a-z0-9.,])(?:\d{1,3}(?:[.,]\d{1,3})?)\s*(?:anos|years?|yrs?|\u5c81)(?![a-z])", re.ASCII)

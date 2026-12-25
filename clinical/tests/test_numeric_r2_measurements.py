@@ -72,7 +72,8 @@ class RoundTwoMeasurements(unittest.TestCase):
 
     def test_hostile_2000_character_inputs_under_one_second(self):
         for text in ['9' * 2000, ' ' * 2000, ('fc 9, ' * 334)[:2000], ('1 - ' * 500), ('70 hasta ' * 223)[:2000],
-                     '5×' * 1000, '5 × ' * 500, '5 coma ' * 285, '5;' * 1000, '5' + ';' * 1999, '5' + ' ' * 1998 + '×', '½' * 2000, '5\u200b' * 1000, ('5 mcg a ' * 250), '5' + '-' * 1999, 'fc 90;' * 333]:
+                     '5×' * 1000, '5 × ' * 500, '5 coma ' * 285, '5;' * 1000, '5' + ';' * 1999, '5' + ' ' * 1998 + '×', '½' * 2000, '5\u200b' * 1000, ('5 mcg a ' * 250), '5' + '-' * 1999, 'fc 90;' * 333,
+                     '72 \u00ba ' * 500, '5\uff0e' * 1000, 'peso una' + ' ,' * 990, 'un ' * 660 + '5 kg', ('fc 90, ' * 290)[:1980] + 'peso 7,5 kg', 'peso' + ' ' * 1980 + '7,5 kg']:
             started = time.perf_counter()
             try:
                 recognize(text)

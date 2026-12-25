@@ -1,5 +1,5 @@
 import * as allow from './narrativeAllowPatterns';
-import { endsMeasurement, isDatumPending, RATE_FIGURE_UNIT, RATE_HOUR } from './closedMeasurements';
+import { endsMeasurement, RATE_FIGURE_UNIT, RATE_HOUR } from './closedMeasurements';
 
 // The isoprenaline dose, the age and the weight are offered only where every nearby word is known (owner contracts of 24/12/2026).
 // Same steps as _dose_unclear, _age_unclear and _weight_unclear of clinical/scripts/therapeutic_flow.py; both are held to the same case table.
@@ -48,7 +48,7 @@ export function isAgeUnclear(text: string, start: number, end: number): boolean 
   return !(BARE.test(before) && (mark || isClauseKnown(before)) || mark && FOR.test(before)) || CHRONIC.test(before) || !(ends || mark && goesOn);
 }
 
-const WEIGHT_WORD = pattern(allow.WEIGHT_WORD), WEIGHT_READ = pattern(allow.WEIGHT_READ, 'gu'), WEIGHT_DATE = pattern(allow.WEIGHT_DATE, 'gu');
+const WEIGHT_WORD = pattern(allow.WEIGHT_WORD), WEIGHT_ONE = pattern(allow.WEIGHT_ONE), WEIGHT_READ = pattern(allow.WEIGHT_READ, 'gu'), WEIGHT_DATE = pattern(allow.WEIGHT_DATE, 'gu');
 const WEIGHT_UNIT = pattern(allow.WEIGHT_UNIT), WEIGHT_LABEL = pattern(allow.WEIGHT_LABEL), WEIGHT_NAMED = pattern(allow.WEIGHT_NAMED);
 const WEIGHT_FIGURES = pattern(allow.WEIGHT_FIGURE, 'gu'), WEIGHT_LEFT = pattern(allow.WEIGHT_LEFT);
 const ODD_SIGN = pattern(allow.WEIGHT_ODD_SIGN), ODD_BEFORE = pattern(allow.WEIGHT_ODD_BEFORE), ODD_AFTER = pattern(allow.WEIGHT_ODD_AFTER);
@@ -66,6 +66,16 @@ function isStrayFigure(text: string, figure: RegExpMatchArray): boolean {
     || LABEL.test(before) || HOUR.test(before) || endsMeasurement(text.slice(0, end), '40 kg'));
 }
 
+const KNOWN = pattern(allow.WEIGHT_KNOWN, 'uy'), NAME_END = pattern(allow.WEIGHT_NAME_END);
+/** Everything written before the weight is known and complete: nothing, the patient, or known data with their own figures.
+ * Only then is the comma of «peso 72,5 kg» a decimal one. Mirror of _known_before_weight in therapeutic_flow.py. */
+function isKnownBeforeWeight(text: string): boolean {
+  const before = text.replace(NAME_END, '');
+  if (before.length > 400) return false;
+  for (KNOWN.lastIndex = 0; KNOWN.lastIndex < before.length;) if (!KNOWN.test(before)) return false;
+  return true;
+}
+
 /** The weight is offered only from a simple sentence with every word, sign and figure known (owner decision of 24/12/2026).
  * `written`: folded, as written; `numbers`: the same with its complete measurements closed. Mirror of _weight_unclear in therapeutic_flow.py. */
 export function isWeightUnclear(numbers: string, written: string, start: number, end: number): boolean {
@@ -74,9 +84,8 @@ export function isWeightUnclear(numbers: string, written: string, start: number,
   if (start - opens > 240 || closes - end > 240 || ODD_BEFORE.test(numbers.slice(opens, start)) || ODD_AFTER.test(numbers.slice(end, closes))) return true;
   const sentence = weightMasked(numbers.slice(opens, closes)), earlier = weightMasked(numbers.slice(Math.max(0, opens - 240), opens));
   if (WEIGHT_NAMED.test(earlier + sentence) || ODD_SIGN.test(sentence) || [...sentence.matchAll(WEIGHT_FIGURES)].some(figure => isStrayFigure(sentence, figure))) return true;
-  const comma = written.slice(start, end).includes(',');
-  if (comma && isDatumPending(written.slice(Math.max(0, start - 160), start))) return true;
-  // «Peso 72; 5 kg», «Peso setenta y; 5 kg», «Ferritina. Peso 1,72 kg»: the sentence before may hold the start of this figure, or its own name.
+  if (WEIGHT_ONE.test(written.slice(0, start)) || written.slice(start, end).includes(',') && !isKnownBeforeWeight(written.slice(0, start))) return true;
+  // «Peso 72; 5 kg», «Peso setenta y; 5 kg»: the sentence before may hold the start of this figure.
   const last = earlier.replace(/[^\p{L}\p{N}_\ufffd#]+$/u, '').split(/[;\n\u3002\uff1b]|\.(?=\s)/u).pop() ?? '';
   const alone = !/[\p{L}\p{N}_]/u.test(numbers.slice(opens, start));
   // A figure that is the whole sentence answers for everything written shortly before it: «Paciente de 72. FC 90. 5 kg».
@@ -84,6 +93,5 @@ export function isWeightUnclear(numbers: string, written: string, start: number,
   if (alone ? [...near.matchAll(WEIGHT_FIGURES)].some(figure => isStrayFigure(near, figure))
     : [...last.matchAll(WEIGHT_FIGURES)].some(figure => figure.index + figure[0].length === last.length && isStrayFigure(last, figure))) return true;
   if (WEIGHT_LEFT.test(last)) return true;
-  const title = comma ? lettersOf(last.split(/[0-9#,:]/u).pop() ?? '') : [];
-  return ![...lettersOf(sentence), ...(title.length < 4 ? title : [])].every(isWeightWord);
+  return !lettersOf(sentence).every(isWeightWord);
 }
