@@ -79,6 +79,13 @@ describe('levosimendan: the app says what the accepted canon says', () => {
     expect(canon).toContain(text);
     expect(drug.cautions.join(' ')).toContain(text);
   });
+  it.each([
+    "dilute before administration",
+    "a fall in systolic and diastolic blood pressure may be an initial hemodynamic effect; use with caution in patients with low baseline systolic and diastolic blood pressure or at risk of hypotensive episodes, for whom a more conservative dosing regimen is recommended; the physician must adapt the dose and duration of treatment to the condition and response of the patient",
+  ])('dilution and hypotension warning in canon and app: %s', (text) => {
+    expect(canon).toContain(text);
+    expect(drug.cautions.join(' ')).toContain(text);
+  });
   it('keeps the dose', () => {
     expect(drug.dosing.loading).toMatchObject({ doseMin: 6, doseMax: 12, durationMin: 10, optional: true });
     expect(drug.dosing.range).toMatchObject({ min: 0.05, max: 0.2 });

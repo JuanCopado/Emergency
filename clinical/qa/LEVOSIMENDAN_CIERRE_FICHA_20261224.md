@@ -10,7 +10,14 @@ Decisión del propietario, 24/12/2026, 22:26 (Bogotá): añadir al canon y a la 
 | 4.2 | «give the infusion by the intravenous route only, through a peripheral or central line» |
 | 4.4 | «experience is limited in patients with severe heart failure awaiting heart transplantation» |
 
-No cambian dosis, preparación, cálculos ni plazos. En la app son tres precauciones más, en 14 idiomas, como borrador sin revisión médica.
+Ampliación, decisión del propietario del 25/12/2026, 10:45 (Bogotá): dilución e hipotensión, que la auditoría señaló como huecos anteriores a este cambio (menor y mayor).
+
+| Apartado | Texto añadido |
+| --- | --- |
+| 4.2 | «dilute before administration» |
+| 4.4 | «a fall in systolic and diastolic blood pressure may be an initial hemodynamic effect; use with caution in patients with low baseline systolic and diastolic blood pressure or at risk of hypotensive episodes, for whom a more conservative dosing regimen is recommended; the physician must adapt the dose and duration of treatment to the condition and response of the patient» |
+
+No cambian dosis, preparación, cálculos ni plazos. En la app son cinco precauciones más, en 14 idiomas, como borrador sin revisión médica.
 
 Se deja fuera a propósito lo menor o informativo del 4.2 al 4.4: efecto de cargas más altas, ausencia de tolerancia y rebote, programa REVIVE, ancianos, tablas de velocidad por peso y equivalencia del etanol en bebidas. La taquicardia figura en la app como contraindicación (4.3).
 
@@ -18,4 +25,4 @@ Auditoría independiente, Gemini Hydrogen High, 24/12/2026, 22:47 (Bogotá), sob
 
 Previo y sin decidir, que clasifica como mayor: la advertencia del 4.4 sobre hipotensión (descenso de la presión como efecto inicial, precaución con presión basal baja o riesgo de episodios hipotensivos y pauta más conservadora) está solo dentro del texto de la dosis de carga y no nombra a los pacientes en riesgo. Menor: decir que hay que diluir antes de administrar (4.2).
 
-Fusión: no autorizada.
+Fusión: autorizada por el propietario el 25/12/2026, 10:45 (Bogotá), solo si la auditoría no deja salvedades mayores causadas por el cambio y la CI acaba en verde.
