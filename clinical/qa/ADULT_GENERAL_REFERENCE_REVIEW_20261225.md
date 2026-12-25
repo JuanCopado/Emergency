@@ -2,24 +2,24 @@
 
 **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** Verde significa marco de referencia aceptado, no exactitud ni autorización asistencial.
 
-**Fecha:** 25/12/2026. **Estado:** preparado, pendiente de respuesta del propietario. No se ha cambiado ningún módulo ni ninguna fecha. Los veinticinco módulos vencen el 14/01/2027.
+**Fecha:** 25/12/2026. **Estado:** aceptado por el propietario y aplicado; sin fusionar. Los veinticinco módulos vencían el 14/01/2027.
 
-Preparación autorizada por el Dr. Juan Copado Ceballos el 25/12/2026: «prepara el lote 7 en un PR en borrador». Esa respuesta no autoriza cambiar texto clínico, renovar fechas, fusionar ni el uso asistencial.
+Preparación autorizada por el Dr. Juan Copado Ceballos el 25/12/2026: «prepara el lote 7 en un PR en borrador». El mismo día respondió «Si» a las diez propuestas del final. Ninguna de las dos respuestas autoriza la fusión ni el uso asistencial.
 
 **Alcance:** el 14/01/2027 vencen 55 módulos. Este lote revisa los 25 no pediátricos. **Los 30 pediátricos quedan para otro lote**, porque el PR 358 está cambiando el archivo donde vive buena parte de ellos.
 
 ## Resultado
 
-- **Ninguna propuesta cambia una dosis** de las que ya hay en los módulos.
+- **Ninguna decisión cambia una dosis** de las que ya había en los módulos.
 - **Retina:** dos ensayos aleatorizados no demuestran beneficio de la trombólisis intravenosa en la oclusión de la arteria central. Uno tuvo una hemorragia intracraneal mortal.
-- **Bicarbonato:** dos ensayos de 2026, en acidosis con shock y en parada intrahospitalaria, no apoyan su uso rutinario. Ninguno figura en el proyecto.
-- **Embarazo con traumatismo craneal grave:** hay un consenso europeo de 2026. El módulo declara ese punto pendiente.
-- **Neutropenia febril con inmunoterapia:** hay un consenso internacional de 2026. Ningún módulo la menciona.
+- **Bicarbonato:** dos ensayos de 2026, en acidosis con shock y en parada intrahospitalaria, no apoyan su uso rutinario. Ninguno figuraba en el proyecto.
+- **Embarazo con traumatismo craneal grave:** hay un consenso europeo de 2026. El módulo declara ese punto pendiente, y sigue abierto.
+- **Neutropenia febril con inmunoterapia:** hay un consenso internacional de 2026. Ningún módulo la mencionaba.
 - **Correcciones publicadas sin declarar:** diez, de ocho guías citadas en cuatro módulos. Dos de esas guías aportan tablas de dosis a los módulos.
-- **Parada cardiaca:** el resumen anual de ILCOR 2026 desaconseja la fibrinólisis rutinaria, el volumen rutinario sin hipovolemia y los almidones. El módulo no lo recoge.
+- **Parada cardiaca:** el resumen anual de ILCOR 2026 desaconseja la fibrinólisis rutinaria, el volumen rutinario sin hipovolemia y los almidones. El módulo no lo recogía.
 - **Sin cambios de texto:** quince módulos.
 
-## Texto propuesto por decisión
+## Texto aprobado y aplicado, por decisión
 
 ### Oclusión de la arteria central de la retina, `OFT-01`
 
@@ -105,7 +105,7 @@ Dos viñetas nuevas en `adult-cardiac-arrest`. La primera, después de «Warning
 
 Publicado el 05/11/2026 en Circulation 2026;154:e801–e883 ([10.1161/CIR.0000000000001473](https://doi.org/10.1161/CIR.0000000000001473)) y en Resuscitation 2026;229:111328 ([10.1016/j.resuscitation.2026.111328](https://doi.org/10.1016/j.resuscitation.2026.111328)). **Se ha leído el manuscrito previo a la publicación, de mayo de 2026, en ilcor.org.** La versión final no se ha podido cotejar.
 
-| Tema | ILCOR 2026 (página del PDF del manuscrito) | Módulo hoy |
+| Tema | ILCOR 2026 (página del PDF del manuscrito) | Módulo antes del cambio |
 |---|---|---|
 | Fibrinólisis durante la RCP | En contra de su uso rutinario; recomendación fuerte, certeza moderada (p. 59). La de embolia pulmonar no cambia (p. 60) | Solo trata la embolia pulmonar |
 | Volumen durante la RCP | En contra de su uso rutinario en parada no traumática indiferenciada; débil, muy baja. Razonable si había hipovolemia (p. 68) | Coincide: Europa, solo si hay hipovolemia |
@@ -173,7 +173,7 @@ En `adult-cardiac-arrest`, después de «Special circumstances corrigendum 11131
 
 **En los módulos con propuesta:** en `vasoactive-inotrope-infusions`, las cifras de las fichas de EE. UU. de dopamina, adrenalina y vasopresina coinciden con el texto. En `hematology-oncology`, [NICE CG151](https://www.nice.org.uk/guidance/cg151) no cambia desde el 14/01/2020 y la guía británica de lisis tumoral de 2025 sigue siendo la última. En `traumatic-intracranial-mass-effect`, [NICE NG232](https://www.nice.org.uk/guidance/ng232) no cambia desde el 18/05/2023.
 
-## Detectado y no propuesto
+## Detectado y no tocado
 
 - **ILCOR 2026, parte pediátrica**: adrenalina, ventilación y control de la temperatura durante al menos 120 horas en total (pp. 86–103 del manuscrito). Corresponde al lote de los 30 módulos pediátricos.
 - **Hidrocortisona y fludrocortisona en shock séptico**, FISSH, [10.1016/S2213-2600(26)00347-4](https://doi.org/10.1016/S2213-2600%2826%2900347-4): sin diferencia en mortalidad. Corresponde a `sepsis-shock`, ya renovado.
@@ -191,11 +191,11 @@ En `adult-cardiac-arrest`, después de «Special circumstances corrigendum 11131
 
 ## Ventana de revisión
 
-Sin cambios: 30 días en los veinticinco. Lo que se renueve con fecha 25/12/2026 vencerá el 24/01/2027.
+Sin cambios: 30 días en los veinticinco. Tienen fecha 25/12/2026 y vencen el **24/01/2027**.
 
 ## Texto revisado
 
-SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `d825f3e2`.
+SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `d825f3e2`, es decir, antes de aplicar los cambios.
 
 | Módulo | SHA-256 |
 |---|---|
@@ -225,6 +225,25 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `d825f3
 | `undifferentiated-shock` | `10920a209494e0f8d17b23f1b9c844afa4dfafa8e7b0579efc461a71d16e7ad8` |
 | `vasoactive-inotrope-infusions` | `d7f1ccfc3349b3468b5a2947e109639e9b4abd481feeb20ceb468c015e207d8e` |
 
+Después de aplicarlos cambian diez secciones; las otras quince son idénticas:
+
+| Módulo | SHA-256 |
+|---|---|
+| `acid-base-emergencies` | `630023ff42f00ccdbf3632382738cfd3efe697b26545b4e6ba352b015ba78352` |
+| `adult-arrhythmias` | `00fee42a8bd5339f3ae687c3257bfadc1bbe90f5321c5f744c0fa468899c7af5` |
+| `adult-cardiac-arrest` | `935f9d9df5b12223b0a6a8234773df6df06b082aaad2bec31477c7f820dd7b80` |
+| `arrhythmias-cardiac-arrest` | `0b403abeecf0aa32b387588923736a56db55a91327fa533f76b068cdea225162` |
+| `device-complications` | `f25ee77b4908f6500802e0fd4b6f87ac2d29806e0904be50c69a5f3817ac13c8` |
+| `hematology-oncology` | `3a468b14453c5c8a3ee21dd50bbc71711a3d1159292270dcd2e0fffa14b76cf1` |
+| `non-coronary-chest-pain` | `e08fb448dda78143b63c94c7cabfa271698dea5f710301a30afba10776b97093` |
+| `ophthalmology-emergencies` | `7bad9312201253e0710e3dccc4ee30b6af6440df6850ccf8a49a51b738799253` |
+| `traumatic-intracranial-mass-effect` | `2804968adb9eeee0a6de72e4b1069c4cd988d27ad92cfd86b2ba76b2b4f7c560` |
+| `vasoactive-inotrope-infusions` | `79cda11c2134189e4b7000cbed77c416fc69b8600175366ba2033eaa6e2ba1e9` |
+
+En `vasoactive-inotrope-infusions` hay además un cambio ajeno a este lote: el texto de levosimendán de los PR 379 y 380, con sus propias decisiones y registros. Con él, y antes de añadir VASSPR, la sección tenía la huella `4eda87bb6a2bc38e36246837dae82bb17fd88cdcb1ef4fd78841ff571d50e401`. Este lote no ha revisado ese texto.
+
+La referencia de parada cardiaca de la app cita el módulo por número de línea. Las viñetas nuevas desplazaban esas citas, así que se han recalculado las 78 y se ha comprobado que cada una apunta al mismo texto que antes.
+
 ## Límites
 
 - Un solo lector. Es una revisión de vigencia, no una segunda lectura independiente.
@@ -236,19 +255,21 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `d825f3
 
 **PDF que resolverían lo pendiente:** las correcciones de bradicardia de 2019 y de arritmias ventriculares de 2018, por las dosis; la de primeros auxilios de ERC, y la versión final de ILCOR 2026. Las páginas de las correcciones devuelven un reto antirrobots, que no se ha sorteado.
 
-## Decisiones pendientes del propietario
+## Decisiones del propietario, 25/12/2026
 
-| ID | Pregunta | Recomendación |
-|---|---|---|
-| `N7-REF-20261225` | ¿Renuevas hasta el 24/01/2027 los veinticinco módulos, con lo que aceptes de las demás? | SÍ |
-| `COR-01` | ¿Avisas en cuatro módulos de que ocho de las guías que citan tienen correcciones sin leer? | SÍ; es la más importante, porque dos afectan a tablas de dosis |
-| `OFT-01` | ¿Añades a `ophthalmology-emergencies` los dos ensayos de trombólisis en la oclusión de la arteria central de la retina? | SÍ |
-| `ACI-01` | ¿Añades a `acid-base-emergencies` SODa-BIC y el metaanálisis de bicarbonato? | SÍ |
-| `PCR-01` | ¿Añades a `adult-cardiac-arrest` los ensayos BIHCA y LOGICAL, sin cambiar pautas ni objetivos? | SÍ |
-| `PCR-02` | ¿Añades a `adult-cardiac-arrest` el resumen de ILCOR 2026, leído en su manuscrito, sin sustituir a ERC, RCUK ni AHA? | SÍ |
-| `TCE-01` | ¿Añades a `traumatic-intracranial-mass-effect` el consenso sobre el embarazo, sin dosis? | SÍ |
-| `HEM-01` | ¿Añades a `hematology-oncology` el consenso sobre neutropenia febril con inmunoterapia? | SÍ |
-| `NCP-01` | ¿Añades a `non-coronary-chest-pain` el consenso británico de perforación esofágica, sin dosis? | SÍ |
-| `VAS-01` | ¿Añades a `vasoactive-inotrope-infusions` el ensayo VASSPR, sin fijar umbral? | SÍ; es la menos necesaria |
+Se le presentaron las diez preguntas, numeradas y con su contenido. Pregunta literal de cierre: «¿Aceptas las diez propuestas para que las aplique en el PR 381, sin quitarle el borrador ni fusionarlo? Puedes responder «sí a todo» o decirme los números que no.». Respuesta literal: «Si».
 
-Un NO a `COR-01` deja sin renovar `adult-arrhythmias`, `arrhythmias-cardiac-arrest`, `device-complications` y `adult-cardiac-arrest`. Un NO a las demás no impide renovar los módulos.
+| ID | Pregunta | Respuesta | Efecto |
+|---|---|---|---|
+| `N7-REF-20261225` | ¿Renuevas hasta el 24/01/2027 los veinticinco módulos, con lo que aceptes de las demás? | SÍ | Fecha 25/12/2026 en los veinticinco |
+| `COR-01` | ¿Avisas en cuatro módulos de que ocho de las guías que citan tienen correcciones sin leer? | SÍ | Un aviso en cada uno |
+| `OFT-01` | ¿Añades a `ophthalmology-emergencies` los dos ensayos de trombólisis en la oclusión de la arteria central de la retina? | SÍ | Una viñeta nueva |
+| `ACI-01` | ¿Añades a `acid-base-emergencies` SODa-BIC y el metaanálisis de bicarbonato? | SÍ | 2R-AB25 y 2R-AB26 |
+| `PCR-01` | ¿Añades a `adult-cardiac-arrest` los ensayos BIHCA y LOGICAL, sin cambiar pautas ni objetivos? | SÍ | Dos viñetas nuevas |
+| `PCR-02` | ¿Añades a `adult-cardiac-arrest` el resumen de ILCOR 2026, leído en su manuscrito, sin sustituir a ERC, RCUK ni AHA? | SÍ | Una viñeta nueva |
+| `TCE-01` | ¿Añades a `traumatic-intracranial-mass-effect` el consenso sobre el embarazo, sin dosis? | SÍ | 2N-T50 y 2N-T51 |
+| `HEM-01` | ¿Añades a `hematology-oncology` el consenso sobre neutropenia febril con inmunoterapia? | SÍ | 2W-HO49 y 2W-HO50. Se le avisó de que cita prednisolona oral 1 mg/kg como ejemplo, marcada como no ejecutable |
+| `NCP-01` | ¿Añades a `non-coronary-chest-pain` el consenso británico de perforación esofágica, sin dosis? | SÍ | 2X-CP38 |
+| `VAS-01` | ¿Añades a `vasoactive-inotrope-infusions` el ensayo VASSPR, sin fijar umbral? | SÍ | 2I-V071 |
+
+El registro queda igual: 129 verdes, 2 amarillos y 0 rojos. **Sigue abierto:** leer las diez correcciones, primero las de bradicardia y arritmias ventriculares, y compararlas con las tablas de dosis; cotejar ILCOR con su versión final, y leer completo el consenso sobre el embarazo.
