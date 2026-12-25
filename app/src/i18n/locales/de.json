@@ -164,6 +164,7 @@
   },
   "drug": {
     "cautions": "Vorsichtsmaßnahmen und Sicherheit",
-    "contraindications": "Gegenanzeigen"
+    "contraindications": "Gegenanzeigen",
+    "contraindicationsNotListed": "Gegenanzeigen sind in diesem Rechner nicht aufgeführt; Fachinformation beachten."
   }
 }

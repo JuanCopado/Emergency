@@ -159,6 +159,7 @@
   },
   "drug": {
     "cautions": "注意事項と安全性",
-    "contraindications": "禁忌"
+    "contraindications": "禁忌",
+    "contraindicationsNotListed": "この計算ツールには禁忌は記載されていません。添付文書を確認してください。"
   }
 }

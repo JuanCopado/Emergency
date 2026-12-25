@@ -69,7 +69,7 @@ The v1.32 draft adds a small-bowel bleeding diagnostic extension to the existing
 
 24/12/2026 · IMP-12 2I y app, borrador: [levosimendán](qa/LEVOSIMENDAN_EXPERIENCIA_LIMITADA_20261224.md) avisa de la experiencia limitada con administración repetida y con otros vasoactivos, salvo digoxina (ficha, 4.4), en 14 idiomas. Sin cambio de dosis.
 
-25/12/2026 · Calculadora, borrador: muestra las [contraindicaciones](qa/CALCULADORA_CONTRAINDICACIONES_20261225.md) de levosimendán y dexmedetomidina antes de las precauciones. Los títulos de ambos bloques dejan de salir en inglés en los diez idiomas en borrador. Sin cambio de dosis ni de textos clínicos.
+25/12/2026 · Calculadora, borrador: muestra las [contraindicaciones](qa/CALCULADORA_CONTRAINDICACIONES_20261225.md) de levosimendán y dexmedetomidina antes de las precauciones. En los otros 15 fármacos avisa de que no están recogidas y remite a la ficha técnica. Los títulos de ambos bloques dejan de salir en inglés en los diez idiomas en borrador. Sin cambio de dosis ni de textos clínicos.
 
 24/12/2026 · IMP-12 2I y app, borrador: [levosimendán](qa/LEVOSIMENDAN_CIERRE_FICHA_20261224.md) añade uso solo hospitalario, dilución previa, vía solo intravenosa, aviso de hipotensión y experiencia limitada en espera de trasplante (ficha, 4.2 y 4.4), en 14 idiomas. Sin cambio de dosis.
 

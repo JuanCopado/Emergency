@@ -159,6 +159,7 @@
   },
   "drug": {
     "cautions": "Kewaspadaan dan keamanan",
-    "contraindications": "Kontraindikasi"
+    "contraindications": "Kontraindikasi",
+    "contraindicationsNotListed": "Kontraindikasi tidak dicantumkan dalam kalkulator ini; periksa informasi produk."
   }
 }

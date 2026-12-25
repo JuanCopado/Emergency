@@ -160,6 +160,7 @@
     "workedExamplesNote": "Arithmetic references from the module (70 kg where weight-based) — not a patient prescription.",
     "cautions": "Cautions & safety",
     "contraindications": "Contraindications",
+    "contraindicationsNotListed": "Contraindications are not listed in this calculator; check the product information.",
     "source": "Source",
     "moduleRules": "Module rules (all agents)"
   },

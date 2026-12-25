@@ -169,6 +169,7 @@
   },
   "drug": {
     "cautions": "Precauzioni e sicurezza",
-    "contraindications": "Controindicazioni"
+    "contraindications": "Controindicazioni",
+    "contraindicationsNotListed": "Le controindicazioni non sono riportate in questo calcolatore; consultare il riassunto delle caratteristiche del prodotto."
   }
 }

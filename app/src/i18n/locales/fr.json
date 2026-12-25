@@ -169,6 +169,7 @@
   },
   "drug": {
     "cautions": "Précautions et sécurité",
-    "contraindications": "Contre-indications"
+    "contraindications": "Contre-indications",
+    "contraindicationsNotListed": "Les contre-indications ne sont pas répertoriées dans ce calculateur ; consulter le RCP."
   }
 }

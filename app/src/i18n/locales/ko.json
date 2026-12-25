@@ -159,6 +159,7 @@
   },
   "drug": {
     "cautions": "주의사항 및 안전",
-    "contraindications": "금기"
+    "contraindications": "금기",
+    "contraindicationsNotListed": "이 계산기에는 금기가 기재되어 있지 않습니다. 제품 설명서를 확인하십시오."
   }
 }

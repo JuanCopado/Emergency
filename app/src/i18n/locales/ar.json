@@ -184,6 +184,7 @@
   },
   "drug": {
     "cautions": "الاحتياطات والسلامة",
-    "contraindications": "موانع الاستعمال"
+    "contraindications": "موانع الاستعمال",
+    "contraindicationsNotListed": "موانع الاستعمال غير مدرجة في هذه الحاسبة؛ راجع معلومات المنتج الدوائي."
   }
 }
