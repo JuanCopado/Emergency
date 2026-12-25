@@ -15,7 +15,7 @@ const get = (tree: unknown, key: string): unknown => key.split('.').reduce<unkno
 const leaves = (tree: unknown, prefix: string): string[] => typeof tree === 'string' ? [prefix] : Object.entries(tree as Tree).flatMap(([k, v]) => leaves(v, `${prefix}.${k}`));
 const source = readFileSync(resolve(process.cwd(), 'src/pages/Calculator.tsx'), 'utf8');
 /** Every interface key the calculator asks for; template keys expand to all their children in the English file. */
-const literal = [...source.matchAll(/\bt\(\s*'([\w.-]+)'/g)].map((m) => m[1]!);
+const literal = [...source.matchAll(/'([a-zA-Z]+(?:\.[\w-]+)+)'/g)].map((m) => m[1]!).filter((k) => typeof get(en, k) === 'string');
 const dynamic = [...source.matchAll(/\bt\(\s*`([\w.-]+)\.\$\{/g)].map((m) => m[1]!).filter((p) => p !== 'calc');
 const keys = [...new Set([...literal, 'calc.forward', 'calc.reverse', ...dynamic.flatMap((p) => leaves(get(en, p), p))])];
 const drafts = LANGUAGES.filter((l) => l.scope === 'ui_subset').map((l) => l.code);
@@ -25,7 +25,9 @@ describe('rótulos de la calculadora en los diez idiomas en borrador', () => {
   it('se comprueban las claves literales y las que se componen al vuelo', () => {
     expect(keys.length).toBeGreaterThan(100);
     for (const k of ['calc.steps.weight-multiply', 'drugNames.levosimendan', 'categories.vasoactive-inotrope', 'calc.noWeightTitle', 'titration.note']) expect(keys).toContain(k);
-    expect(keys.filter((k) => typeof get(en, k) !== 'string')).toEqual([]);
+    // Clinical plausibility alerts, chosen with a condition inside t(...).
+    for (const k of ['highStrong', 'highWarn', 'lowStrong', 'lowWarn', 'bolusHighStrong', 'bolusHighWarn', 'bolusLowStrong', 'bolusLowWarn']) expect(keys).toContain(`calc.plaus.${k}`);
+    expect([...source.matchAll(/\bt\(\s*'([\w.-]+)'/g)].map((m) => m[1]!).filter((k) => !keys.includes(k))).toEqual([]);
   });
 
   it.each(drafts)('%s: ninguna clave falta, está vacía o repite el inglés, salvo las grafías iguales ya declaradas', (code) => {
@@ -45,7 +47,7 @@ describe('rótulos de la calculadora en los diez idiomas en borrador', () => {
     const root = screen.getByTestId('calc-contraindications').parentElement!;
     const check = (state: string) => {
       const texts = [...root.querySelectorAll('*')].flatMap((n) => [...n.childNodes].filter((c) => c.nodeType === Node.TEXT_NODE).map((c) => c.textContent!))
-        .concat([...root.querySelectorAll('[aria-label], [title], [placeholder]')].flatMap((n) => ['aria-label', 'title', 'placeholder'].map((a) => n.getAttribute(a) ?? '')))
+        .concat([...root.querySelectorAll('[aria-label], [title], [placeholder], [label]')].flatMap((n) => ['aria-label', 'title', 'placeholder', 'label'].map((a) => n.getAttribute(a) ?? '')))
         .map((x) => x.trim().replace(/[:(]+$/, '').trim());
       expect(texts.length, state).toBeGreaterThan(50);
       expect(texts.filter((x) => english.includes(x) && !legitimate.includes(x)), state).toEqual([]);
