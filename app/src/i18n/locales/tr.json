@@ -161,5 +161,10 @@
   "bolus": {
     "check": "Yükleme dozunu kontrol et ({{unit}})",
     "checkHint": "İsteğe bağlı: yükleme dozunu girerek yalnızca bu ilacın belgelenmiş yükleme aralığıyla karşılaştırın."
+  },
+  "drug": {
+    "cautions": "Önlemler ve güvenlik",
+    "contraindications": "Kontrendikasyonlar",
+    "contraindicationsNotListed": "Kontrendikasyonlar bu hesaplayıcıda yer almaz; kısa ürün bilgisine bakın."
   }
 }
