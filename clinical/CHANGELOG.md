@@ -67,6 +67,8 @@
 
 24/12/2026 · IMP-12 2I y app, borrador: [levosimendán](qa/LEVOSIMENDAN_CIERRE_FICHA_20261224.md) añade uso solo hospitalario, dilución previa, vía solo intravenosa, aviso de hipotensión y experiencia limitada en espera de trasplante (ficha, 4.2 y 4.4), en 14 idiomas. Sin cambio de dosis.
 
+25/12/2026 · Calculadora, borrador: al cambiar de fármaco se borran la cantidad y el volumen de la [concentración personalizada](qa/CALCULADORA_CONCENTRACION_PROPIA_20261225.md), que antes pasaban al fármaco siguiente, y la dosis de carga a medio escribir. Sin cambio de dosis ni de fórmulas.
+
 25/12/2026 · Calculadora, borrador: las 21 precauciones del levosimendán se ordenan [por momento de uso](qa/LEVOSIMENDAN_GRUPOS_CALCULADORA_20261225.md), sin quitar ni plegar ninguna. Los demás fármacos no cambian. Sin cambio de dosis ni de textos clínicos.
 
 25/12/2026 · Calculadora, borrador: los [rótulos](qa/CALCULADORA_ROTULOS_20261225.md) dejan de salir en inglés en los diez idiomas en borrador; en árabe, flechas y cifras siguen el sentido de lectura. Sin cambio de dosis ni de cálculos.

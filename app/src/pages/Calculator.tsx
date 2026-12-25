@@ -108,6 +108,9 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     setDose(initialDose(d));
     setRate('');
     setBolusCheck('');
+    // The amount and volume typed for one drug are never offered for another.
+    setCustomAmount('');
+    setCustomVolume('');
     setCustomAmountUnit(d.doseUnit.startsWith('units') ? 'units' : 'mg');
     const td = titrationDefaults(d);
     setTFrom(String(td.from));
@@ -703,7 +706,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                 <p className="mt-3 text-sm text-muted">{t('calc.weightRequired')}</p>
               )}
               <div className="mt-3">
-                <NumberField label={t('bolus.check', { unit: f.unit(loading.unit) })} contract={{unit:drug.dosing.loading?.unit ?? drug.doseUnit}} scope={`calculator:bolusCheck`} value={bolusCheck} onChange={setBolusCheck} hint={t('bolus.checkHint')} testId="bolus-check" />
+                <NumberField key={drugId+':bolusCheck'} label={t('bolus.check', { unit: f.unit(loading.unit) })} contract={{unit:drug.dosing.loading?.unit ?? drug.doseUnit}} scope={`calculator:bolusCheck`} value={bolusCheck} onChange={setBolusCheck} hint={t('bolus.checkHint')} testId="bolus-check" />
                 {bolusMessage && (
                   <p role={bolusMessage.level === 'info' ? 'note' : 'alert'} data-level={bolusMessage.level} data-testid="bolus-plausibility"
                     className={bolusMessage.level === 'strong' ? 'mt-2 flex gap-2 rounded-lg border-2 border-warn bg-warn-bg p-3 text-sm font-bold text-warn' : bolusMessage.level === 'warn' ? 'mt-2 flex gap-2 rounded-lg bg-warn-bg p-3 text-sm font-semibold text-warn' : 'mt-2 text-sm text-muted'}>
