@@ -10,6 +10,7 @@ import {emptyState,makeDoc,upsertDoc} from '../clinical-note/integration/engine'
 import type {ClinicalNotePayload} from '../clinical-note/types';
 import rawNote from './fixtures/candidate-export-note.json';
 import {contextForPlan,episodePlanFacts} from '../treatment-plans/episodePlanFacts';
+import {confirmEpisodeWeight,offeredWeight} from './writtenWeight';
 import EpisodeFactsPanel from '../treatment-plans/EpisodeFactsPanel';
 import {applicability,reviewProjection} from '../treatment-plans/actionReview';
 import {allergenNames,allergyTextConflict,confirmedAbsence,rememberAllergens} from '../treatment-plans/allergyTextConflict';
@@ -97,16 +98,18 @@ describe('Acta B · retest compuesto (Work): ninguna basal ni valor imposible se
   });
 });
 /** Three entry routes of the same text: quick paste (transient), saved paste in the history, and a classic text file. */
-const routes:Record<string,(text:string)=>ReturnType<typeof episodePlanFacts>>={
-  'pegado rápido':text=>episodePlanFacts({...blank,workspaceText:text}),
-  'HC (pegado guardado)':text=>episodePlanFacts({...blank,workspaceText:text,integration:upsertDoc(emptyState(),makeDoc({id:'paste',name:'Pegado',kind:'paste',text}))}),
-  'archivo clásico':text=>episodePlanFacts({...blank,integration:upsertDoc(emptyState(),makeDoc({id:'file-1',name:'historia.txt',kind:'text',text}))}),
+const routes:Record<string,(text:string,read?:typeof episodePlanFacts)=>ReturnType<typeof episodePlanFacts>>={
+  'pegado rápido':(text,read=episodePlanFacts)=>read({...blank,workspaceText:text}),
+  'HC (pegado guardado)':(text,read=episodePlanFacts)=>read({...blank,workspaceText:text,integration:upsertDoc(emptyState(),makeDoc({id:'paste',name:'Pegado',kind:'paste',text}))}),
+  'archivo clásico':(text,read=episodePlanFacts)=>read({...blank,integration:upsertDoc(emptyState(),makeDoc({id:'file-1',name:'historia.txt',kind:'text',text}))}),
 };
 
 describe.each(Object.entries(routes))('Acta A/B/C · %s',(_route,facts)=>{
-  it('A: «Peso 80 kg (basal 78 kg)» usa 80 kg y deja 78 kg visible como basal excluido',()=>{
+  it('A: «Peso 80 kg (basal 78 kg)» ofrece 80 kg, los usa tras confirmarlos y deja 78 kg visible como basal excluido',()=>{
     const f=facts(LEAD+A);
-    expect(f.values.weight).toBe('80');
+    expect(offeredWeight(f.reconciliation.weight!)).toBe(80);
+    expect(f.values.weight).toBeUndefined();
+    expect(facts(LEAD+A,confirmEpisodeWeight).values.weight).toBe('80');
     expect(f.conflicts).not.toContain('weight');
     expect(f.baselines).toEqual([expect.objectContaining({field:'weight',value:'78',literal:A})]);
   });
@@ -123,9 +126,10 @@ describe.each(Object.entries(routes))('Acta A/B/C · %s',(_route,facts)=>{
     expect(f.baselines.map(b=>b.value)).toEqual(['92']);
     expect(f.notices.join(' ')).toMatch(/frente a basal 92 %/);
   });
-  it('C: «Peso basal 70 kg, peso 72 kg» usa 72 kg y deja 70 kg como basal excluido',()=>{
+  it('C: «Peso basal 70 kg, peso 72 kg» ofrece 72 kg, los usa tras confirmarlos y deja 70 kg como basal excluido',()=>{
     const f=facts(LEAD+C);
-    expect(f.values.weight).toBe('72');
+    expect(offeredWeight(f.reconciliation.weight!)).toBe(72);
+    expect(facts(LEAD+C,confirmEpisodeWeight).values.weight).toBe('72');
     expect(f.baselines).toEqual([expect.objectContaining({field:'weight',value:'70',literal:C})]);
   });
 });
@@ -133,7 +137,7 @@ describe.each(Object.entries(routes))('Acta A/B/C · %s',(_route,facts)=>{
 describe('Acta A/B/C · variantes y límites',()=>{
   const f=(text:string)=>episodePlanFacts({...blank,workspaceText:LEAD+text});
   it('orden inverso y calificativo entre paréntesis sin número',()=>{
-    expect(f('Peso 72 kg, peso basal 70 kg.').values.weight).toBe('72');
+    expect(offeredWeight(f('Peso 72 kg, peso basal 70 kg.').reconciliation.weight!)).toBe(72);
     const p=f('SpO2 92 % (basal), 88 % ahora.');
     expect(p.values.spo2).toBe('88');expect(p.baselines.map(b=>b.value)).toEqual(['92']);
   });
@@ -161,8 +165,9 @@ describe('Acta A/B/C · variantes y límites',()=>{
     const p=f('FiO2 40 %, SpO2 basal 90 %, SpO2 actual 88 %.');
     expect(p.values.spo2).toBe('88');expect(p.baselines.map(b=>b.value)).toEqual(['90']);
   });
-  it('el valor actual llega al contexto del plan; la basal nunca',()=>{
-    const ctx=contextForPlan({...emptyFrequentContext},f(A+' '+B1));
+  it('el valor actual llega al contexto del plan tras confirmarlo; la basal nunca',()=>{
+    expect(contextForPlan({...emptyFrequentContext},f(A+' '+B1)).weight).toBe('');
+    const ctx=contextForPlan({...emptyFrequentContext},confirmEpisodeWeight({...blank,workspaceText:LEAD+A+' '+B1}));
     expect(ctx.weight).toBe('80');expect(ctx.spo2).toBe('88');
   });
 });
@@ -316,13 +321,16 @@ describe('Acta A/B/C/F · interfaz del plan conectado a la historia',()=>{
     open(LEAD+A+'\n'+B1,'epoc-agudizado');
     const panel=screen.getByRole('region',{name:'Datos de la historia del episodio'});
     // Codex 7642583428 (A/C): actual y basal rotulados por separado; el literal queda como procedencia.
-    expect(within(panel).getByTestId('plan-current-weight').textContent).toBe('Actual (usado en el cálculo): 80 kg · procedencia: «Peso 80 kg (basal 78 kg).»');
+    expect(within(panel).getByTestId('plan-current-weight').textContent).toMatch(/^Actual \(no se usa en el cálculo\): 80 kg/);
+    fireEvent.click(within(panel).getByRole('button',{name:/^Es el peso actual del paciente: 80 kg/}));
+    expect(screen.getByTestId('plan-current-weight').textContent).toBe('Actual (usado en el cálculo): 80 kg · procedencia: «Peso 80 kg (basal 78 kg).»');
     expect(within(panel).getByTestId('plan-baseline-weight').textContent).toMatch(/^Peso real · basal \(excluido del cálculo\): 78 kg · descartado · procedencia: «Peso 80 kg \(basal 78 kg\)\.»/);
     expect(within(panel).getByTestId('plan-baseline-spo2').textContent).toMatch(/^SpO₂ · basal \(excluido del cálculo\): 94 %/);
     expect(within(panel).getAllByRole('alert').map(node=>node.textContent).join(' ')).toMatch(/SpO₂ actual 88 % frente a basal 94 %/);
   });
   it('C: basal 70 kg visible como descartado',()=>{
     open(LEAD+C,'nac-no-grave');
+    fireEvent.click(screen.getByRole('button',{name:/^Es el peso actual del paciente: 72 kg/}));
     expect(screen.getByTestId('plan-current-weight').textContent).toMatch(/^Actual \(usado en el cálculo\): 72 kg · procedencia/);
     expect(screen.getByTestId('plan-baseline-weight').textContent).toMatch(/basal \(excluido del cálculo\): 70 kg · descartado/);
     expect(screen.getByTestId('plan-baseline-weight').textContent).not.toMatch(/: 72 kg/);
@@ -409,16 +417,21 @@ describe('Acta A/B/C · contrato exportado (JSON que alimenta PDF/DOCX)',()=>{
   it('peso actual 80 kg en el contexto y literales íntegros con la basal en el texto exportado',()=>{
     const note=structuredClone(rawNote) as ClinicalNotePayload;
     note.privacy.direct_identifiers_removed=true;note.privacy.free_text_screened=true;note.clinician_validation.reviewed=true;
-    const draft={adultPlanReview:null,adultPlanRevision:1,adultPlanDocuments:null,adultPlanDrafts:{},
+    const draft={encounter:'synthetic-export',planFactSourceRevision:1,planFactReceipts:[],adultPlanReview:null,adultPlanRevision:1,adultPlanDocuments:null,adultPlanDrafts:{},
       age:'60',ageUnit:'years',therapyWeight:'',allergies:'',meds:'',integration:emptyState(),vitalSets:[],
       workspaceText:`Paciente de 60 años\nEnfermedad actual: HISTORIA SINTÉTICA. ${A} ${B1}\nAlergias: Penicilina`,
       workspaceFinal:'',workspaceFinalOrigin:null,workspaceFinalEdited:false,plan:'',chief:'',hpi:'',pmh:'',exam:'',problems:'',
       discharge:{report:'',instructions:'INSTRUCCIONES SINTÉTICAS',treatment:'',followUp:'',warningSigns:''},clinicianReviewed:false,therapeuticReview:null,therapyValidatedSnapshot:null} as unknown as Draft;
     const review={condition:'synthetic',title:'SYNTHETIC',text:'Tratamiento sintético\nDOSE_SYNTHETIC',revision:1,stale:false,reviewedActionIds:['treatment:synthetic'],medicationSafetyReviewed:true as const};
+    const offered=episodePlanFacts({...draft,episodeId:draft.encounter,sourceRevision:draft.planFactSourceRevision}).reconciliation.weight!;
+    expect(offered).toMatchObject({candidate:'80',unconfirmed:true});
+    draft.planFactReceipts=[{field:'weight',value:'80',fingerprint:offered.fingerprint,numericSourceFingerprint:offered.numericSourceFingerprint!,episodeId:draft.encounter,sourceRevision:draft.planFactSourceRevision}];
     const d=synchronizeEpisodePlanDocuments(draft,{...draft,adultPlanReview:review});
     note.discharge={report:d.discharge.report,instructions:d.discharge.instructions,treatment:'',follow_up:'',warning_signs:''};
     const p=candidateExportProjection(note,d,{});
     expect(p.context.weight_kg).toBe(80);
+    // Sin la confirmación, la exportación no inventa el peso.
+    expect(candidateExportProjection(note,{...d,planFactReceipts:[]},{}).context.weight_kg).toBeNull();
     const exported=JSON.stringify(p.note);
     expect(exported).toContain('Peso 80 kg (basal 78 kg).');
     expect(exported).toContain('SpO2 basal 94 %; SpO2 actual 88 %.');

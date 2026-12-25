@@ -41,7 +41,7 @@ def reviewed_contracts(contract, field):
             field('duration_min', 'Duración elegida para esta carga (min); referencia de proyecto: al menos 40', 'number', minimum=40),
             field('calculation_scope', 'Alcance del resultado', 'choice', options=['dose_only', 'verified_preparation'], option_labels={'dose_only': 'Dosis y tiempo', 'verified_preparation': 'Dosis, preparación verificada y bomba'}),
             preparation_field('preparation_product', 'Producto exacto cubierto por la preparación Galway', 'choice', options=['Epanutin 250 mg/5 mL', 'Phenytoin (Mercury) 250 mg/5 mL']),
-            preparation_field('concentration', 'Concentración del producto comprobada (mg/mL)', 'number', expected=50, positive=True),
+            preparation_field('concentration', 'Concentración del producto comprobada (mg/mL)', 'number', unit='mg/mL', expected=50, positive=True),
             preparation_field('product_preparation_matched', 'Producto y procedimiento completo cotejados; no basta una concentración equivalente', expected=True),
             preparation_field('diluent', 'Diluyente de esta preparación', 'choice', options=['NaCl 0.9%'], expected='NaCl 0.9%'),
             preparation_field('diluent_volume_ml', 'Volumen real verificado de NaCl 0,9% antes de añadir el fármaco (mL)', 'number', positive=True),

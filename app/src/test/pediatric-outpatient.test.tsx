@@ -1,3 +1,4 @@
+import {wireValues} from './numeric-transport-oracle';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { useNavigate } from 'react-router-dom';
@@ -134,7 +135,7 @@ it('asks only age for the salbutamol discharge reliever and keeps the safety gat
   const result = await screen.findByRole('region', { name: 'Resultado pediátrico' });
   expect(within(result).getByLabelText('Cálculo y pauta')).toHaveTextContent('Inhalada');
   expect(within(result).getByLabelText('Cálculo y pauta')).toHaveTextContent('según el plan de acción escrito para el asma');
-  const payload = JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body));
+  const payload = wireValues(JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body)));
   expect(payload.patient).toEqual({ age_months: 48, asthma_discharge_criteria_met: true, allergies: [], active_medications: [] });
 });
 
@@ -161,10 +162,10 @@ it('submits stable IDs and explicit data to the canonical backend and shows comp
   const result = await screen.findByRole('region', { name: 'Resultado pediátrico' });
   expect(result).toHaveTextContent('525'); expect(result).not.toHaveTextContent('21,9'); expect(result).toHaveTextContent('175');
   const summary = within(result).getByLabelText('Cálculo y pauta');
-  expect(summary).toHaveTextContent('525'); expect(summary).toHaveTextContent('21,875');
+  expect(summary).toHaveTextContent('525'); expect(summary).toHaveTextContent('21.875');
   expect(result).toHaveTextContent('Número total de tomas'); expect(result).toHaveTextContent('8');
   expect(result).toHaveFocus();
-  const payload = JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body));
+  const payload = wireValues(JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body)));
   expect(payload.regimen_id).toBe(paracetamol);
   expect(payload.source_revision).toBe(pediatricCatalog.source_revision);
   expect(payload.patient).toEqual({ age_months: 120, actual_weight_kg: 55, ideal_weight_kg: 35, home_analgesia_antipyresis_appropriate: true });

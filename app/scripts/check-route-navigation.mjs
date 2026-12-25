@@ -135,13 +135,13 @@ async function checkCorticosteroidComparator(page) {
   await page.getByRole('button', { name: 'Comparar', exact: true }).click();
   await result.waitFor();
   assert.equal(await result.locator('tbody tr').count(), 8);
-  assert.equal(await result.locator('[data-drug="dexamethasone"] [data-amount="mg"]').innerText(), '0,75');
+  assert.equal(await result.locator('[data-drug="dexamethasone"] [data-amount="mg"]').innerText(), '0.75');
   await reference.selectOption('ese-es-2024');
   await result.waitFor({ state: 'detached' });
   assert.equal(await result.count(), 0, 'Changing the source must invalidate the previous comparison');
   await page.getByRole('button', { name: 'Comparar', exact: true }).click();
   await result.waitFor();
-  assert.equal(await result.locator('[data-drug="dexamethasone"] [data-amount="mg"]').innerText(), '0,5');
+  assert.equal(await result.locator('[data-drug="dexamethasone"] [data-amount="mg"]').innerText(), '0.5');
   await dose.fill('21');
   await result.waitFor({ state: 'detached' });
   assert.equal(await result.count(), 0, 'Changing the quantity must invalidate the previous comparison');

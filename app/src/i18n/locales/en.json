@@ -160,6 +160,7 @@
     "workedExamplesNote": "Arithmetic references from the module (70 kg where weight-based) — not a patient prescription.",
     "cautions": "Cautions & safety",
     "contraindications": "Contraindications",
+    "contraindicationsNotListed": "Contraindications are not listed in this calculator; check the product information.",
     "source": "Source",
     "moduleRules": "Module rules (all agents)"
   },
@@ -452,7 +453,7 @@
     "sourceNotice": "Clinical terms, options and results retain their canonical source language (Spanish); changing language translates the controls only.",
     "fieldRequired": "required field",
     "invalidOption": "unsupported value",
-    "invalidNumber": "invalid number",
+    "invalidNumber": "Invalid number: enter 0.5 with a decimal point or 1000 without thousands separators; no spaces, signs or exponents.",
     "outOfRange": "number outside the allowed range",
     "wrongResult": "The result does not match the current form. Reload before calculating.",
     "serviceError": "The request could not be completed. Check the configured service and try again.",

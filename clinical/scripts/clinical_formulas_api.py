@@ -3,6 +3,7 @@ the inputs come from therapeutic_test_calculations.SPECS and the arithmetic from
 
 The physician types the values and sees them before the engine is asked; a result is always a derived arithmetic value.
 """
+from clinical_numeric_input import structured_number
 import hashlib
 import json
 import math
@@ -10,7 +11,7 @@ from pathlib import Path
 
 from clinical_calculator import calculate as canonical_calculate, load_registry
 from pediatric_numbers import finite_number
-from therapeutic_test_calculations import SPECS as TESTS_SPECS, _f, revision as tests_revision
+from therapeutic_test_calculations import SPECS as TESTS_SPECS, _f, check_limits, revision as tests_revision
 
 def _bad(message):
     raise ValueError(message)
@@ -91,7 +92,7 @@ def _field(row):
     if row["kind"] == "choice":
         return {"key": row["key"], "label": row["key"], "type": "choice", "optional": False,
                 "options": [{"value": option, "label": option} for option in row["options"]]}
-    return {"key": row["key"], "label": row["key"], "type": "number", "unit": row["unit"], "minimum": None, "maximum": None,
+    return {"key": row["key"], "label": row["key"], "type": "number", "unit": row["unit"], "minimum": row["minimum"], "maximum": row["maximum"],
             "integer": False, "optional": False, "nonzero": bool(row["nonzero"])}
 
 
@@ -105,6 +106,12 @@ def catalog():
                        "fields": [_field(row) for row in SPECS[name]["fields"]]})
     digest = hashlib.sha256(tests_revision().encode() + json.dumps(scores, sort_keys=True).encode() + Path(__file__).read_bytes() + (Path(__file__).parents[1] / "calculators/registry.json").read_bytes())
     return {"revision": digest.hexdigest(), "scores": scores, "clinical_status": "CLINICALLY_PENDING"}
+
+
+def _numeric_transport(row, value):
+    if not isinstance(value, dict):
+        return value
+    return structured_number(value, unit=row['unit'])
 
 
 def calculate_request(payload):
@@ -128,9 +135,11 @@ def calculate_request(payload):
                 raise ValueError(f"{key} must be one of: " + ", ".join(row["options"]))
             inputs[key] = value
             continue
+        written, value = value, _numeric_transport(row, value)
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise ValueError(f"{key}: finite number required")
         inputs[key] = finite_number(key, value)
+        check_limits(row, written)
         if row["nonzero"] and inputs[key] == 0:
             raise ValueError(f"{key} must not be zero")
     if spec.get("validate"):
@@ -141,4 +150,8 @@ def calculate_request(payload):
     if spec.get("intermediate"):
         result["intermediate"] = spec["intermediate"](inputs)
     json.dumps(result, allow_nan=False)
-    return {"score_id": name, "inputs": inputs, "result": result, "revision": current["revision"], "clinical_status": "CLINICALLY_PENDING"}
+    response = {"score_id": name, "inputs": inputs, "result": result, "revision": current["revision"], "clinical_status": "CLINICALLY_PENDING"}
+    provenance = {key: value for key, value in values.items() if isinstance(value, dict)}
+    if provenance:
+        response['numeric_provenance'] = provenance
+    return response

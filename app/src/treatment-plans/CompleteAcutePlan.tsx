@@ -1,3 +1,5 @@
+import {useClinicalNoteDraft} from '../clinical-note/draft';
+import PlanNumericField from './PlanNumericField';
 import {clinicalText} from './clinicalText';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
 import ReferencePlanDocument from './PlanDocumentView';
@@ -10,6 +12,7 @@ import { adultSources, type AdultSource } from './adultPlanModel';
 import { acuteEvidence, emptyAcuteContext, mrsaRiskCriteria, nitrateConfirmation, sepsisFoci, verifiedAcutePlan, type AcuteCondition, type AcuteContext } from './verifiedAcutePlan';
 
 export default function CompleteAcutePlan({source,episode,caseText,onCaseChange,onConditionChange,catalog=adultSources}:{catalog?:{key:string;title:string}[];source:AdultSource;episode:EpisodePlanFacts;caseText:string;onCaseChange:(text:string)=>void;onConditionChange:(condition:string)=>void}){
+ const {draft}=useClinicalNoteDraft();
   const [local,setContext]=usePlanContext<AcuteContext>(source.key,{...emptyAcuteContext,caseText});
  const context:AcuteContext=contextForPlan(local,episode);
   const sepsis=source.key==='sepsis-shock';
@@ -19,7 +22,7 @@ export default function CompleteAcutePlan({source,episode,caseText,onCaseChange,
  const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??''},episodeBlocks);
  const review=usePlanReview(items,plan.missing,episode,{condition:source.key,title:source.title,revision:plan.revision,catalogs:['acute']},acuteEvidence.sources);
   const update=(patch:Partial<AcuteContext>)=>{setContext(c=>({...c,...patch,...(patch.sbp!==undefined||patch.phenotype!==undefined?{nitrateHemodynamics:''}:{}),contextReviewed:false}));};
-  const input=(key:keyof AcuteContext,label:string)=> isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{clinicalText(label)}</span><input className="input" inputMode="decimal" value={String(context[key])} onChange={event=>update({[key]:event.target.value})}/></label>;
+  const input=(key:keyof AcuteContext,label:string)=> isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{clinicalText(label)}</span><PlanNumericField context={context} field={key} label={clinicalText(label)} scope={`acute:${source.key}:${draft.encounter}:${draft.planFactSourceRevision}`} onChange={(raw,numericEntries)=>update({[key]:raw,numericEntries})}/></label>;
   const select=(key:keyof AcuteContext,label:string,options:readonly(readonly[string,string])[])=> isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{clinicalText(label)}</span><select className="input" value={String(context[key])} onChange={event=>update({[key]:event.target.value})}><option value="">Por aclarar</option>{options.map(([value,text])=><option key={value} value={value}>{clinicalText(text)}</option>)}</select></label>;
   const check=(key:keyof AcuteContext,label:string)=> <label className="flex min-h-11 items-start gap-2"><input type="checkbox" className="mt-1" checked={context[key]===true} onChange={event=>update({[key]:event.target.checked})}/><span>{label}</span></label>;
   return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="complete-acute-plan">

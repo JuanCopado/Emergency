@@ -139,7 +139,7 @@
   "Exportación del resultado y sus alertas · YELLOW · CLINICALLY_PENDING": "结果及警报导出 · YELLOW · CLINICALLY_PENDING",
   "Ver contenido íntegro de la exportación": "查看完整导出内容",
   "No registrado": "未记录",
-  "Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.": "数字输入：使用小数点（0.1），不使用千位分隔符。输出按所选语言显示。",
+  "Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.": "数字输入和输出：使用小数点（0.1），不使用千位分隔符。文献原文引述保留原始格式。",
   "Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.": "临床内容和规范导出保留来源语言；完整临床翻译待完成。",
   "{{label}}: dato obligatorio sin documentar.": "{{label}}：未记录必需值。",
   "{{label}}: introduce un número finito con punto decimal.": "{{label}}：请输入使用小数点的有限数值。",

@@ -5,7 +5,7 @@ import ClinicalNote from '../pages/ClinicalNote';
 import AcuteMedications from '../pages/AcuteMedications';
 import { renderAt } from './render';
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
-it.each([['es','5,3'],['pt','5,3'],['en','5.3'],['zh','5.3']])('P3 %s renders canonical 0.05 dose and 70 kg identically', async (lang, expected) => {
+it.each([['es','5.3'],['pt','5.3'],['en','5.3'],['zh','5.3']])('P3 %s renders canonical 0.05 dose and 70 kg identically', async (lang, expected) => {
   await renderAt('/calculator?drug=norepinephrine&weight=70&dose=0.05',[{path:'/calculator',element:<Calculator/>}],lang);
   expect(screen.getByTestId('rate-display')).toHaveTextContent(expected);expect(screen.getByTestId('calc-dose')).toHaveValue('0.05');
 });
@@ -26,7 +26,7 @@ it.each([['en','Calculation blocked'],['es','Cálculo bloqueado'],['pt','Cálcul
 it('does not silently discard an invalid comma age before clinical analysis', async () => {
   const fetcher=vi.spyOn(globalThis,'fetch');
   await renderAt('/clinical-note',[{path:'/clinical-note',element:<ClinicalNote/>}],'en');
-  fireEvent.change(screen.getByLabelText('Age'),{target:{value:'1,000'}});
+  fireEvent.change(screen.getByLabelText('Age'),{target:{value:'1.000'}});
   fireEvent.click(screen.getByTestId('note-tab-diagnostic'));
   expect(screen.getByRole('button',{name:'Update diagnostic support'})).toBeDisabled();
   fireEvent.click(screen.getByTestId('note-tab-export'));
@@ -35,7 +35,7 @@ it('does not silently discard an invalid comma age before clinical analysis', as
 it('cannot accept an investigation while an invalid age would be serialized as null', async () => {
   const fetcher=vi.spyOn(globalThis,'fetch');
   await renderAt('/clinical-note',[{path:'/clinical-note',element:<ClinicalNote/>}],'en');
-  fireEvent.change(screen.getByLabelText('Age'),{target:{value:'1,000'}});
+  fireEvent.change(screen.getByLabelText('Age'),{target:{value:'1.000'}});
   fireEvent.click(screen.getByTestId('note-tab-mcdt'));
   fireEvent.change(screen.getByLabelText('Investigation name'),{target:{value:'Synthetic ECG'}});
   fireEvent.click(screen.getByRole('button',{name:'Create review card'}));

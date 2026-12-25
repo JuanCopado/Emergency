@@ -80,10 +80,10 @@ describe('Structured Episode → Plan',()=>{
     expect(document.querySelector('[data-medication="stroke-alteplase"],[data-medication="nicardipine"],[data-medication="insulin"]')).toBeNull();
   });
   it('checks product glucose and pressure boundaries independently of the chosen branch',()=>{
-    const selected={branch:'ivt',option:'alteplase',imaging:'no-bleed',weight:'70',glucose:'400',onsetMinutes:'89',nihss:'13',
+    const selected={branch:'ivt',option:'alteplase',imaging:'no-bleed',weight:'70',glucose:'400',glucoseUnit:'mgdl',onsetMinutes:'89',nihss:'13',
       sbp:'150',dbp:'60',spo2:'99',lyticClear:true,recentAnticoagulant:'no',disabling:'yes',bleeding:'no',allergy:'none',preparationVerified:true,scope:'standard'};
     expect(stroke(selected).lines.some(line=>line.id==='stroke-alteplase')).toBe(true);
-    for(const patch of [{glucose:'401'},{glucose:'22,21',glucoseUnit:'mmol'},{glucose:''},{glucose:'49'},{weight:''},{imaging:'bleed'},{sbp:'185'},{preparationVerified:false}]){
+    for(const patch of [{glucose:'401'},{glucose:'22.21',glucoseUnit:'mmol'},{glucose:''},{glucose:'49'},{weight:''},{imaging:'bleed'},{sbp:'185'},{preparationVerified:false}]){
       expect(stroke({...selected,...patch}).lines.some(line=>line.id==='stroke-alteplase')).toBe(false);
     }
     expect(stroke({...selected,branch:'bp',contraBP:'no'}).lines.some(line=>line.id==='nicardipine')).toBe(false);

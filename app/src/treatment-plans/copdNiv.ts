@@ -1,3 +1,5 @@
+import {clinicalNumber,numericText,type ClinicalDecimal} from '../lib/clinicalNumber';
+import {parseDecimal} from '../lib/format';
 /**
  * MED-EPOC-O2-VNI-GUARD-20261205 v2.2 C21 · evaluación de VNI en exacerbación de EPOC.
  * Umbrales de cada guía con su signo y unidad, sin conversión ni sustitución de «>» por «≥»:
@@ -13,6 +15,7 @@ export type NivState =
   | 'PENDIENTE_DE_DATOS';
 
 export type NivInput = {
+  numericEntries?:Record<string,ClinicalDecimal>;
   guideline: string; // 'ers-ats' | 'bts-ics'
   ph: string;
   co2: string;
@@ -30,11 +33,12 @@ export type NivInput = {
 
 export type NivAssessment = {state: NivState; criteriaMet: boolean | null; reasons: string[]};
 
-const decimal = (raw: string, min: number, max: number) => {
-  const text = raw.trim();
-  if (!/^\d+(?:[.,]\d+)?$/.test(text)) return null;
-  const value = Number(text.replace(',', '.'));
-  return Number.isFinite(value) && value >= min && value <= max ? value : null;
+const decimal = (raw: string, min: number, max: number, selected?:ClinicalDecimal,unit='') => {
+  if(selected&&numericText(selected)===raw)return clinicalNumber(selected,{unit,minimum:String(min),maximum:String(max)});
+  const text = raw;
+  if (!/^\d+(?:\.\d+)?$/.test(text)) return null;
+  const value = parseDecimal(text);
+  return value !== null && value >= min && value <= max ? value : null;
 };
 
 export function copdNivAssessment(i: NivInput): NivAssessment {
@@ -48,7 +52,7 @@ export function copdNivAssessment(i: NivInput): NivAssessment {
 
   const pending: string[] = [];
   if (!['ers-ats', 'bts-ics'].includes(i.guideline)) pending.push('Elegir la guía de referencia (ERS/ATS 2017 o BTS/ICS 2016); sus umbrales no se mezclan.');
-  const ph = decimal(i.ph, 6.5, 7.8);
+  const ph = decimal(i.ph, 6.5, 7.8,i.numericEntries?.ph,'');
   if (ph === null) pending.push('Falta pH arterial válido (6,50–7,80).');
   const expectedUnit = i.guideline === 'ers-ats' ? 'mmhg' : i.guideline === 'bts-ics' ? 'kpa' : '';
   if (expectedUnit && i.co2Unit !== expectedUnit) {
@@ -56,11 +60,11 @@ export function copdNivAssessment(i: NivInput): NivAssessment {
       ? 'ERS/ATS expresa el umbral en mmHg (PaCO₂ >45 mmHg): introducir la PaCO₂ en mmHg; no se convierte para no desplazar el umbral.'
       : 'BTS/ICS expresa el umbral en kPa (pCO₂ >6,5 kPa): introducir la pCO₂ en kPa; no se convierte para no desplazar el umbral.');
   }
-  const co2 = i.co2Unit === 'mmhg' ? decimal(i.co2, 10, 200) : i.co2Unit === 'kpa' ? decimal(i.co2, 1, 27) : null;
+  const co2 = i.co2Unit === 'mmhg' ? decimal(i.co2, 10, 200,i.numericEntries?.co2,'mmHg') : i.co2Unit === 'kpa' ? decimal(i.co2, 1, 27,i.numericEntries?.co2,'kPa') : null;
   if (co2 === null) pending.push('Falta CO₂ arterial válido con unidad explícita.');
-  const gcs = decimal(i.gcs, 3, 15);
+  const gcs = decimal(i.gcs, 3, 15,i.numericEntries?.gcs,'');
   if (gcs === null || !Number.isInteger(gcs)) pending.push('Falta GCS entero (3–15).');
-  if (decimal(i.respRate, 1, 80) === null) pending.push('Falta frecuencia respiratoria válida.');
+  if (decimal(i.respRate, 1, 80,i.numericEntries?.respRate,'breaths/min') === null) pending.push('Falta frecuencia respiratoria válida.');
   if (!['no', 'yes'].includes(i.vomiting)) pending.push('Aclarar vómitos o aspiración.');
   if (!['preserved', 'uncertain', 'lost'].includes(i.airway)) pending.push('Aclarar la protección de la vía aérea.');
   if (!['stable', 'unstable', 'refractory'].includes(i.haemodynamic)) pending.push('Aclarar la situación hemodinámica.');

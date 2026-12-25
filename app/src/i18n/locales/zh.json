@@ -155,6 +155,7 @@
     "workedExamplesNote": "模块中的算术参考（按体重给药时为 70 kg）——并非处方。",
     "cautions": "注意事项与安全",
     "contraindications": "禁忌证",
+    "contraindicationsNotListed": "本计算器未列出禁忌证；请查阅药品说明书。",
     "source": "来源",
     "moduleRules": "模块规则（适用于所有药物）"
   },
@@ -447,7 +448,7 @@
     "sourceNotice": "临床术语、选项和结果保留规范来源的语言（西班牙语）；切换语言仅翻译操作控件。",
     "fieldRequired": "必填字段",
     "invalidOption": "不支持的值",
-    "invalidNumber": "无效数值",
+    "invalidNumber": "数值无效：请使用小数点输入 0.5，或输入无千位分隔符的 1000；不要使用空格、正负号或指数。",
     "outOfRange": "数值超出允许范围",
     "wrongResult": "结果与当前表单不匹配。请重新加载后再计算。",
     "serviceError": "无法完成请求。请检查已配置的服务后重试。",

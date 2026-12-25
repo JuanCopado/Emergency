@@ -1,10 +1,12 @@
 import { parseFiniteDecimal } from '../lib/format';
+import { clinicalNumber, type ClinicalDecimal } from '../lib/clinicalNumber';
 
 /** Owner-selected local protocol, 13/11/2026. ADA 2026 is its guideline framework,
  * not the origin of this dose table. No canonical acute-medication gate is bypassed.
  */
 export type Mode = 'iv-start' | 'iv-adjust' | 'iv-restart' | 'sc-transition' | 'iv-bolus';
-export type Values = Record<string,string|number>;
+export const INSULIN_NUMERIC_UNITS:Record<string,string>={glucose:'mg/dL',previous:'mg/dL',potassium:'mmol/L',initialRate:'UI/h',rate:'UI/h',reduction:'UI/h',meanRate:'UI/h',bolusUnits:'UI',minutes:'min',hours:'h'};
+export type Values = Record<string,string|number|ClinicalDecimal>;
 export const PROTOCOL = {
   id:'local-icu-insulin-2026-11-13-v2',
   source:'clinical/qa/INSULIN_UCI_OWNER_SELECTED_LOCAL_PROTOCOL.md',
@@ -28,8 +30,9 @@ function checked(n:number):number {
   if (!Number.isFinite(n) || Math.abs(n)>Number.MAX_SAFE_INTEGER) throw new Error('Resultado fuera del dominio numérico seguro.');
   return n;
 }
-export function parseNumber(raw:string|number|undefined,label:string,zero=false):number {
-  const text=String(raw??'').trim();const n=parseFiniteDecimal(text);
+export function parseNumber(raw:string|number|ClinicalDecimal|undefined,label:string,zero=false,unit?:string):number {
+  const text=typeof raw==='object'?raw.whole+(raw.fraction?'.'+raw.fraction:''):String(raw??'');
+  const n=typeof raw==='object'?(unit===undefined?null:clinicalNumber(raw,{unit})):typeof raw==='number'&&Number.isFinite(raw)?raw:parseFiniteDecimal(text);
   if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)||n===null||n>Number.MAX_SAFE_INTEGER||(zero?n<0:n<=0)) {
     throw new Error(`${label}: introduce un número finito ${zero?'mayor o igual a cero':'mayor que cero'}.`);
   }
@@ -40,7 +43,7 @@ export function simulate(mode:Mode,v:Values):Simulation {
   if ((v.population&&v.population!=='adult')||(v.syndrome&&v.syndrome!=='icu-nonketotic')) throw new Error('Ámbito excluido: pediatría, CAD/HHS e hiperpotasemia requieren su circuito específico.');
   const r:Simulation={status:'CLINICALLY_PENDING',clinicalUseAllowed:false,protocolId:PROTOCOL.id,source:PROTOCOL.source,
     notes:['Protocolo local seleccionado por el propietario. Resultado de prueba, no orden de administración.']};
-  const num=(key:string,label:string,zero=false)=>parseNumber(v[key],label,zero);
+  const num=(key:string,label:string,zero=false)=>parseNumber(v[key],label,zero,INSULIN_NUMERIC_UNITS[key]);
   const block=(why:string):Simulation=>({...r,action:'review',blockedReason:why});
   const rateResult=(dose:number,action:Simulation['action']):Simulation=>({...r,candidateRate:checked(dose),pumpMlH:checked(dose/PROTOCOL.concentration),action});
   if (mode==='sc-transition') {

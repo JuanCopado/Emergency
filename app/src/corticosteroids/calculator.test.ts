@@ -42,8 +42,8 @@ describe('source-attributed systemic equivalence', () => {
     expect(() => compareCorticosteroids(request({ doseBasis: '' }))).toThrow('basis_required');
   });
   it('rejects output overflow and positive output lost to zero', () => {
-    expect(() => compareCorticosteroids(request({ sourceDrugId: 'dexamethasone', doseMg: '1e308' }))).toThrow('unrepresentable');
-    expect(() => compareCorticosteroids(request({ doseMg: '5e-324' }))).toThrow('unrepresentable');
+    expect(() => compareCorticosteroids(request({ sourceDrugId: 'dexamethasone', doseMg: '1'+'0'.repeat(308) }))).toThrow('unrepresentable');
+    expect(() => compareCorticosteroids(request({ doseMg: '0.'+'0'.repeat(323)+'5' }))).toThrow('unrepresentable');
   });
   it('does not round a representable small positive result to zero in any UI locale', () => {
     const value = amount(request({ doseMg: '0.000001' }), 'dexamethasone');

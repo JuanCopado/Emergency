@@ -1,10 +1,14 @@
+import { ClinicalNumericInput } from './ClinicalNumericInput';
+import type { NumericContract, NumericEntry } from '../lib/clinicalNumber';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { useId, type ReactNode } from 'react';
 
 interface Props {
   label: string;
-  value: string;
-  onChange: (v: string) => void;
+  value: NumericEntry;
+  onChange: (v: NumericEntry) => void;
+  contract?: NumericContract;
+  scope?: string;
   suffix?: ReactNode;
   hint?: ReactNode;
   error?: string | null;
@@ -14,7 +18,7 @@ interface Props {
   large?: boolean;
 }
 
-export function NumberField({ label, value, onChange, suffix, hint, error, id, testId, placeholder, large }: Props) {
+export function NumberField({ label, value, onChange, suffix, hint, error, id, testId, placeholder, large, contract = {unit:typeof suffix === 'string' ? suffix : ''}, scope }: Props) {
   const ui = useClinicalUi();
   const defaultHint = hint === undefined;
   hint = hint ?? ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.");
@@ -30,16 +34,18 @@ export function NumberField({ label, value, onChange, suffix, hint, error, id, t
         {label}
       </label>
       <div className="flex items-stretch">
-        <input
+        <ClinicalNumericInput
+          aria-label={label}
+          contract={contract}
+          scope={scope ?? inputId}
           id={inputId}
-          type="text"
           inputMode="decimal"
           lang="en"
           autoComplete="off"
           spellCheck={false}
           value={value}
           placeholder={placeholder}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={onChange}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           data-testid={testId}

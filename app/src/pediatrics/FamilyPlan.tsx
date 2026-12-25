@@ -1,4 +1,8 @@
-import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import {ClinicalNumericInput} from '../components/ClinicalNumericInput';
+import {numericText,decimalBoundary,type NumericContract,type NumericEntry} from '../lib/clinicalNumber';
+import {useNumericEntries} from '../lib/useNumericEntries';
+import {familyNumericUnits} from './batchPlan';
+import { createContext, useContext, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { parsePatientWeight } from '../lib/patientWeight';
@@ -92,13 +96,17 @@ function AntipyreticNotice({ ui, linked = true }: { ui: Ui; linked?: boolean }) 
   </p>;
 }
 
-function Input({ name, label, value, change, decimal = false }: {
-  name: string; label: string; value?: string; change: (name: string, value: string) => void; decimal?: boolean;
+const FamilyNumbers=createContext<ReturnType<typeof useNumericEntries>|null>(null);
+function Input({ name, label, value, change, decimal = false, numericPrefix='shared', limits={} }: {
+  name: string; label: string; value?: string; change: (name: string, value: string, numericValue?:NumericEntry) => void; decimal?: boolean; numericPrefix?:string; limits?:Omit<NumericContract,'unit'>;
 }) {
+  const numeric=useContext(FamilyNumbers);
+  const key=numericPrefix+':'+name;
+  const unit=familyNumericUnits[name]??'';
   return <label className="block space-y-1">
     <span>{label}</span>
-    <input className="input" data-field={name} value={value ?? ''}
-      inputMode={decimal ? 'decimal' : undefined} onChange={event => change(name, event.target.value)} />
+    {decimal?<ClinicalNumericInput aria-label={label} className="input" data-field={name} scope={key} contract={{unit,...(unit==='kg'?{minimum:'1',maximum:'180'}:name==='age_months'?{minimum:'0',maximum:'216',exclusiveMaximum:true}:{minimum:'0'}),...limits}} value={numeric?.entry(key,value??'',unit)??value??''}
+      onChange={entry=>{numeric?.remember(key,entry);change(name,numericText(entry),entry);}}/>:<input className="input" data-field={name} value={value??''} onChange={event=>change(name,event.target.value)}/>}
   </label>;
 }
 
@@ -174,23 +182,24 @@ function Options({ label, ids, age, selected, pick, text, ui, relatedIds, multip
   </fieldset>;
 }
 
-function LineFields({ line: { regimen, values }, change, text, ui }: {
-  line: Line; change: (name: string, value: string) => void; text: RegimenText; ui: Ui;
+function LineFields({ line: { regimen, values }, change, text, ui, numericPrefix }: {
+  numericPrefix:string; line: Line; change: (name: string, value: string) => void; text: RegimenText; ui: Ui;
 }) {
   const concentrations = concentrationsFor(regimen);
   const ranges = durationRange(regimen);
+  const bounds=(values:unknown):Omit<NumericContract,'unit'>=>Array.isArray(values)&&values.length===2&&values.every(v=>typeof v==='number')?{minimum:decimalBoundary(values[0]!),maximum:decimalBoundary(values[1]!)}:{};
   const external = isExternalProduct(values.product_selection);
   const preference = preferredExternalConcentration(regimen);
   const rangeText = (range: unknown[]) => range.join('–');
   return <fieldset className="space-y-2 rounded-xl border border-border p-3">
     <legend className="font-bold">{text.drug(regimen)}</legend>
     <MrsaProfile regimen={regimen} values={values} change={change} label={ui('Fuente')} />
-    {Array.isArray(regimen.dose_mg_per_kg_range) && <Input name="selected_dose_per_kg" decimal
+    {Array.isArray(regimen.dose_mg_per_kg_range) && <Input numericPrefix={numericPrefix} name="selected_dose_per_kg" limits={bounds(regimen.dose_mg_per_kg_range)} decimal
       label={ui('Dosis elegida dentro del rango (mg/kg)') + ` · ${rangeText(regimen.dose_mg_per_kg_range)}`}
       value={values.selected_dose_per_kg} change={change} />}
-    {ranges && <Input name="selected_duration_days" decimal
+    {ranges && <Input numericPrefix={numericPrefix} name="selected_duration_days" limits={bounds(ranges)} decimal
       label={ui('Duración elegida (días)') + ` · ${rangeText(ranges)}`} value={values.selected_duration_days} change={change} />}
-    {regimen.dose_model === 'fixed_volume_band' && <Input name="selected_volume_ml" decimal
+    {regimen.dose_model === 'fixed_volume_band' && <Input numericPrefix={numericPrefix} name="selected_volume_ml" decimal
       label={ui('Volumen elegido dentro del rango (mL)')} value={values.selected_volume_ml} change={change} />}
     {regimen.liquid_capable === true ? <>
       <label className="block">{ui('Presentación exacta')}
@@ -203,7 +212,7 @@ function LineFields({ line: { regimen, values }, change, text, ui }: {
           <option value="external">{ui('Otra presentación · comprobar ficha exacta')}</option>
         </select>
       </label>
-      {external && <Input name="concentration" label={ui('Concentración de la presentación externa (mg/mL)')}
+      {external && <Input numericPrefix={numericPrefix} name="concentration" label={ui('Concentración de la presentación externa (mg/mL)')}
         decimal value={values.concentration} change={change} />}
     </> : <label className="block">{ui('Presentación exacta')}
       {typeof regimen.product_strength === 'string' && <span className="block">{regimen.product_strength}</span>}
@@ -421,6 +430,8 @@ export default function FamilyPlan({ Summary, Details, translate }: {
   Summary: Summary; Details: Details; translate: RegimenText;
 }) {
   const ui = useClinicalUi();
+  const numeric=useNumericEntries('family-plan');
+  const sharedNumber=(field:string,raw:string,unit:string)=>numeric.entry('shared:'+field,raw,unit);
   const [values, setValues] = useState<Answers>({});
   const [groupKey, setGroup] = useState('');
   const [slotIds, setSlots] = useState<Record<string, string>>({});
@@ -442,20 +453,20 @@ export default function FamilyPlan({ Summary, Details, translate }: {
     request.current?.abort();
   }, []);
   const group = carePathway(groupKey);
-  const age = parsePlanAge(values.age_months);
+  const age = parsePlanAge(sharedNumber('age_months',values.age_months??'','months'));
   const lines: Line[] = [...Object.values(slotIds), ...painIds].filter(Boolean).flatMap(id => {
     const regimen = findRegimen(id);
-    return regimen ? [{ regimen, values: { ...proposedPresentation(regimen), ...local[id] }, indicated: false }] : [];
+    return regimen ? [{ numeric:(field,raw,unit)=>numeric.entry('line:'+id+':'+field,raw,unit),regimen, values: { ...proposedPresentation(regimen), ...local[id] }, indicated: false }] : [];
   });
-  const externalProducts = lines.flatMap(({ regimen, values }) => {
-    const concentration = externalProductConcentration(values);
+  const externalProducts = lines.flatMap(({ regimen, values,numeric }) => {
+    const concentration = externalProductConcentration(values,numeric);
     return concentration === undefined ? [] : [{ regimen, concentration }];
   });
   const proposed = proposedContext(lines, values);
   const pendingContext = contextNeedsAttention(lines, proposed);
   const needsIdeal = lines.some(line => line.regimen.weight_basis === 'ideal');
-  const realWeight = parsePatientWeight(values.actual_weight_kg ?? '');
-  const idealWeight = parsePatientWeight(values.ideal_weight_kg ?? '');
+  const realWeight = parsePatientWeight(sharedNumber('actual_weight_kg',values.actual_weight_kg??'','kg'));
+  const idealWeight = parsePatientWeight(sharedNumber('ideal_weight_kg',values.ideal_weight_kg??'','kg'));
   const compareWeights = realWeight !== null && idealWeight !== null && idealWeight !== realWeight;
   const groupLabel = group?.label ?? '';
 
@@ -473,6 +484,7 @@ export default function FamilyPlan({ Summary, Details, translate }: {
   }
 
   function resetSelections(group: string, months: number | null) {
+    numeric.forgetPrefix('line:');
     const plan = carePathway(group);
     setSlots(Object.fromEntries((plan?.slots ?? []).map(slot => [slot.key, slot.optional ? '' :
       slot.ids.find(id => { const regimen = findRegimen(id); return regimen && !ageRestriction(regimen, months); }) ?? ''])));
@@ -486,10 +498,10 @@ export default function FamilyPlan({ Summary, Details, translate }: {
       [field, `${field}_status`])].filter(field => Object.hasOwn(old, field)).map(field => [field, old[field] ?? '']));
   }
 
-  function change(name: string, value: string) {
+  function change(name: string, value: string, numericValue?:NumericEntry) {
     invalidate();
     const contextChanged = name === 'age_months' || name === 'actual_weight_kg';
-    if (contextChanged) resetSelections(groupKey, name === 'age_months' ? parsePlanAge(value) : age);
+    if (contextChanged) resetSelections(groupKey, name === 'age_months' ? parsePlanAge(numericValue??value) : age);
     setValues(old => ({ ...(contextChanged ? keepPatientContext(old) : old), [name]: value }));
   }
 
@@ -502,6 +514,7 @@ export default function FamilyPlan({ Summary, Details, translate }: {
   }
 
   function pickSlot(slot: string, id: string) {
+    numeric.forgetPrefix('line:');
     invalidate();
     setExternalReviewed(false);
     setLocal(old => {
@@ -557,7 +570,7 @@ export default function FamilyPlan({ Summary, Details, translate }: {
     }
     try {
       if (print && !approved) return;
-      const snapshot = confirmedBatch(lines, values, contextConfirmed, ui, externalReviewed, groupKey);
+      const snapshot = confirmedBatch(lines, values, contextConfirmed, ui, externalReviewed, groupKey,sharedNumber);
       const fresh = await calculatePlan(snapshot, controller.signal);
       if (revision.current !== token) return;
       if (!print) {
@@ -584,7 +597,7 @@ export default function FamilyPlan({ Summary, Details, translate }: {
   }
 
   const reviewable = prepared && (result.length ? planReviewable(result) : group?.slots.every(slot => slot.optional));
-  return <div className="space-y-4">
+  return <FamilyNumbers.Provider value={numeric}><div className="space-y-4">
     <section className="card space-y-3 p-4">
       <h2 className="text-xl font-bold">{ui('Plan pediátrico por patología')}</h2>
       <p className="font-semibold text-danger">{ui(simulation)}</p>
@@ -620,7 +633,7 @@ export default function FamilyPlan({ Summary, Details, translate }: {
           actual: realWeight, ideal: idealWeight,
         })}</p>}
       </div>}
-      {lines.map(line => <LineFields key={line.regimen.id} line={line} change={(name, value) => changeLine(line.regimen.id, name, value)} text={translate} ui={ui} />)}
+      {lines.map(line => <LineFields numericPrefix={'line:'+line.regimen.id} key={line.regimen.id} line={line} change={(name, value) => changeLine(line.regimen.id, name, value)} text={translate} ui={ui} />)}
       {externalProducts.length > 0 && <div className="space-y-1 rounded-xl border border-border p-3">
         <p className="font-semibold">{ui('Presentaciones externas para cotejar')}</p>
         <ul className="list-disc ps-5">{externalProducts.map(({ regimen, concentration }) => <li key={regimen.id}>
@@ -657,5 +670,5 @@ export default function FamilyPlan({ Summary, Details, translate }: {
       patientContext={<>{groupLabel} · {ui('Edad en meses')} {age} · {ui('Peso real (kg)')} {realWeight}
         {needsIdeal && <> · {ui('Peso ideal explícito (kg)')} {idealWeight}</>}</>}
       Summary={Summary} Details={Details} translate={translate} ui={ui} />, document.body)}
-  </div>;
+  </div></FamilyNumbers.Provider>;
 }

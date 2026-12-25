@@ -166,5 +166,10 @@
   "bolus": {
     "check": "Vérifier une dose de charge ({{unit}})",
     "checkHint": "Facultatif : saisir une dose de charge pour la comparer uniquement à la plage de charge documentée de ce médicament."
+  },
+  "drug": {
+    "cautions": "Précautions et sécurité",
+    "contraindications": "Contre-indications",
+    "contraindicationsNotListed": "Les contre-indications ne sont pas répertoriées dans ce calculateur ; consulter le RCP."
   }
 }

@@ -48,9 +48,13 @@ class AcuteWeightRange(unittest.TestCase):
                 with self.subTest(regimen=regimen, weight=weight):
                     payload = calculation(regimen)
                     payload['inputs']['weight_kg'] = weight
-                    result = calculate_request(payload)
-                    self.assertTrue(result['blocked'])
-                    self.assertNotIn('result', result)
+                    if isinstance(weight,str):
+                        with self.assertRaises(ValueError):
+                            calculate_request(payload)
+                    else:
+                        result = calculate_request(payload)
+                        self.assertTrue(result['blocked'])
+                        self.assertNotIn('result', result)
             payload = calculation(regimen)
             del payload['inputs']['weight_kg']
             self.assertTrue(calculate_request(payload)['blocked'])

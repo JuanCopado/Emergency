@@ -165,6 +165,7 @@
     "workedExamplesNote": "Referencias aritméticas del módulo (70 kg cuando depende del peso) — no son una prescripción.",
     "cautions": "Precauciones y seguridad",
     "contraindications": "Contraindicaciones",
+    "contraindicationsNotListed": "Contraindicaciones no recogidas en esta calculadora; consulte la ficha técnica.",
     "source": "Fuente",
     "moduleRules": "Reglas del módulo (todos los fármacos)"
   },
@@ -457,7 +458,7 @@
     "sourceNotice": "Los términos, opciones y resultados clínicos conservan el idioma de su fuente canónica (español); cambiar el idioma solo traduce los controles.",
     "fieldRequired": "campo requerido",
     "invalidOption": "valor no permitido",
-    "invalidNumber": "número no válido",
+    "invalidNumber": "Número no válido: escriba 0.5 con punto decimal o 1000 sin separadores de miles; sin espacios, signos ni exponentes.",
     "outOfRange": "número fuera de rango",
     "wrongResult": "El resultado no corresponde al formulario actual. Recargue antes de calcular.",
     "serviceError": "No se pudo completar la solicitud. Compruebe el servicio configurado y vuelva a intentarlo.",
