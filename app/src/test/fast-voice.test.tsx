@@ -62,7 +62,8 @@ describe('local dictation', () => {
     expect(submit.disabled).toBe(false);
     await user.click(submit);
     expect(await screen.findByTestId('fast-result')).toBeTruthy();
-    expect(screen.getByText('70 kg')).toBeTruthy();
+    expect(screen.getByTestId('fast-weight-confirm-70')).toBeTruthy();
+    expect(screen.queryByText('70 kg')).toBeNull();
     expect(screen.queryByTestId('fast-voice-review')).toBeNull();
   });
 

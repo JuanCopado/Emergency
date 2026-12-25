@@ -1,4 +1,5 @@
-import { render, screen, waitFor, cleanup } from '@testing-library/react';
+import { act,render, screen, waitFor, cleanup } from '@testing-library/react';
+import i18n,{LANGUAGES} from '../i18n';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -38,6 +39,22 @@ async function confirm(user:ReturnType<typeof userEvent.setup>){
   await user.click(screen.getByLabelText(/Confirmo la revisión médica/));
 }
 describe('BloodGas medical review',()=>{
+  it.each(LANGUAGES)('$code: OCR quantity needs an explicit choice and repeat review after editing',async({code})=>{
+    await act(async()=>{await i18n.changeLanguage(code);});
+    observation={number:'7.280',raw:'pH 7.280'};
+    const user=await open();await confirm(user);
+    const calculate=screen.getByRole('button',{name:'Interpretar valores confirmados'});
+    expect(calculate).toBeDisabled();
+    expect(screen.getByRole('button',{name:'7280'})).toBeDisabled();
+    await user.click(screen.getByRole('button',{name:'7.28'}));
+    expect(calculate).toBeDisabled();
+    await confirm(user);await user.click(calculate);
+    await screen.findByRole('region',{name:'Resultado revisable'});
+    expect(calls.find(c=>c.route.endsWith('/review'))?.body).toMatchObject({rows:[{raw:'pH 7.280',number:'7.28',numeric_entry:{origin:{kind:'explicit_choice',raw:'7.280',interpretation:'decimal'}}}]});
+    await user.type(screen.getByLabelText('pH cifra'),'1');
+    expect(screen.queryByRole('region',{name:'Resultado revisable'})).toBeNull();
+    expect(calculate).toBeDisabled();
+  });
   it('requires a manual specimen choice and a reason tied to a conflicting selection',async()=>{
     metadata=[{label:'Muestra',value:'arterial blood',kind:'sample_type',normalized_sample_type:'arterial'}];
     const user=await open('');
@@ -252,4 +269,11 @@ describe('BloodGas medical review',()=>{
     await Promise.resolve();
     expect(screen.queryByRole('region',{name:'Resultado revisable'})).toBeNull();
   });
+});
+
+it('a new source page retains its fresh literal values and never inherits the previous review or decimal intent',async()=>{
+ vi.stubGlobal('fetch',vi.fn(async(route:string)=>({ok:true,json:async()=>route.endsWith('/session')?{token:'synthetic-session',synthetic_only:true,extraction_available:true,required_platform:'win32'}:{ticket:'two-pages',pages:[{...structuredClone(page),fields:[{...row,number:'7.280'}]},{...structuredClone(page),source_page:2,fields:[{...row,number:'7.30',raw:'pH 7.30'}]}]}})));
+ const user=await open('arterial');await user.click(screen.getByRole('button',{name:'7.28'}));await user.selectOptions(screen.getByLabelText('Página y muestra'),'1');
+ expect(screen.getByLabelText('pH cifra')).toHaveValue('7.30');expect(screen.getByLabelText('Revisión de pH')).toHaveValue('pending');expect(screen.getByLabelText('Cotejo visual de pH')).not.toBeChecked();
+ await user.selectOptions(screen.getByLabelText('Página y muestra'),'0');expect(screen.getByLabelText('pH cifra')).toHaveValue('7.280');expect(screen.getByRole('button',{name:'7.28'})).toBeEnabled();
 });

@@ -264,6 +264,26 @@ class DirectReviewHTTP(unittest.TestCase):
                 req['rows'][-1].update(number=number,unit=unit,
                     fio2_attestation=[number,unit],correction_reason='Cotejo sintético')
                 status,result=self.send('/review',req)
+                # NUM-01 D (#209/7927081291): a comma in a reviewed input is
+                # rejected, never converted by the server. Keep both original
+                # cases and verify a separately transcribed, re-confirmed pair.
+                if ',' in number:
+                    self.assertEqual(status,422)
+                    self.assertEqual(req['rows'][-1]['number'],number)
+                    self.assertNotIn('fio2_trace',result)
+                    transcribed=copy.deepcopy(req)
+                    point={'0,4':'0.4','0,21':'0.21'}[number]
+                    transcribed['rows'][-1].update(number=point,fio2_attestation=[point,unit],
+                        correction_reason='Transcripción explícita cotejada de cifra y unidad')
+                    transcribed['medicalConfirmed']=False
+                    self.assertEqual(self.send('/review',transcribed)[0],422)
+                    transcribed['medicalConfirmed']=True
+                    status,result=self.send('/review',transcribed)
+                    self.assertEqual(status,200)
+                    self.assertEqual(result['fio2_trace']['reviewed_number'],point)
+                    self.assertEqual(result['fio2_trace']['original_number'],'40')
+                    self.assertEqual(result['fio2_trace']['used_fraction'],expected)
+                    continue
                 self.assertEqual(status,422 if expected is None else 200)
                 if expected is not None:
                     self.assertEqual(result['fio2_trace']['used_fraction'],expected)

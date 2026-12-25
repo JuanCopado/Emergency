@@ -22,7 +22,9 @@ jobs:
   clean-install:
     name: ${{ matrix.os }} / ${{ matrix.install }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    # The complete 8k+ test suite plus build exceeded 15m on Windows twice.
+    # Keep every verification and the Linux budget; only bound Windows at 30m.
+    timeout-minutes: ${{ matrix.os == 'windows-2025' && 30 || 15 }}
     strategy:
       fail-fast: false
       matrix:

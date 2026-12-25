@@ -1,3 +1,5 @@
+import {ClinicalNumericInput} from '../components/ClinicalNumericInput';
+import type {NumericEntry} from '../lib/clinicalNumber';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -25,7 +27,7 @@ export default function Corticosteroids() {
   const drugName = (id: string) => catalog.drugs.find(drug => drug.id === id)?.name[locale] ?? id;
   const [tableId, setTableId] = useState('');
   const [sourceDrugId, setSourceDrugId] = useState('hydrocortisone');
-  const [doseMg, setDoseMg] = useState('');
+  const [doseMg, setDoseMg] = useState<NumericEntry>('');
   const [route, setRoute] = useState('');
   const [doseBasis, setDoseBasis] = useState('');
   const [result, setResult] = useState<ComparisonResult>();
@@ -79,8 +81,8 @@ export default function Corticosteroids() {
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block"><span className="label">{ui.dose}</span>
-            <input className="input" inputMode="decimal" autoComplete="off" value={doseMg} aria-describedby="corticosteroid-input-hint"
-              onChange={event => { clearResult(); setDoseMg(event.target.value); }} />
+            <ClinicalNumericInput aria-label={ui.dose} className="input" contract={{unit:'mg',minimum:'0',exclusiveMinimum:true}} scope="corticosteroid:dose" value={doseMg} aria-describedby="corticosteroid-input-hint"
+              onChange={value => { clearResult(); setDoseMg(value); }} />
           </label>
           <label className="block"><span className="label">{ui.route}</span>
             <select className="input" value={route} onChange={event => { clearResult(); setRoute(event.target.value); }}>

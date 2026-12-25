@@ -19,7 +19,7 @@ def lines(value, prefix=''):
     return [f'{prefix}: {text}']
 
 
-def build_report(payload, result):
+def build_report(payload, result, numeric_provenance=None):
     catalog = build_catalog()
     regimen = next(r for r in catalog['regimens'] if r['id'] == payload['regimen_id'])
     regimen = resolve_profile(regimen, payload["patient"])
@@ -35,6 +35,8 @@ def build_report(payload, result):
         'source': catalog['source'],
         'evidence': evidence,
     }
+    if numeric_provenance:
+        snapshot['numeric_provenance'] = deepcopy(numeric_provenance)
     limits = ['CLINICALLY_PENDING', 'Estado de las referencias: ' + evidence['status'].upper()]
     for decision in reference_decisions(evidence, catalog['regimens']):
         limits.append(f"{decision['id']} · Aceptación médica de {decision['count']} cambios en "
@@ -62,6 +64,8 @@ def build_report(payload, result):
         ['Ficha canónica: indicación, instrucciones y precauciones', lines(regimen)],
         ['Fuente y evidencia', lines({'source': snapshot['source'], 'source_revision': snapshot['source_revision'], 'evidence': evidence})],
     ]
+    if numeric_provenance:
+        sections.insert(4, ['Representación numérica y procedencia', lines(numeric_provenance)])
     return {'snapshot': snapshot, 'sections': sections}
 
 

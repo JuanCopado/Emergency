@@ -223,7 +223,11 @@ class ReviewedStatusContracts(unittest.TestCase):
         ]:
             for value in values:
                 with self.subTest(key=key, value=str(value)):
-                    self.blocked({**PHENYTOIN_DOSE_ONLY_INPUTS, key: value}, code=key)
+                    if isinstance(value,str):
+                        with self.assertRaises(ValueError):
+                            calculate_request(self.payload({**PHENYTOIN_DOSE_ONLY_INPUTS,key:value}))
+                    else:
+                        self.blocked({**PHENYTOIN_DOSE_ONLY_INPUTS, key: value}, code=key)
 
     def test_refractory_returns_actions_and_no_anesthetic_arithmetic(self):
         result = self.result(REFRACTORY_INPUTS, 'status-refractory')

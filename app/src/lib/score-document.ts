@@ -1,5 +1,6 @@
+import {AMBIGUOUS_DECIMAL,clinicalNumber,numericText,structuredDecimal,decimalBoundary,type ClinicalDecimal} from './clinicalNumber';
 export type Field = { key:string; label:string; type:'number'|'choice'; unit?:string; minimum?:number|null; maximum?:number|null; integer?:boolean; optional:boolean; options?:{value:string|number|boolean;label:string;aliases?:string[]}[] };
-export type Candidate = { value:string; source:string };
+export type Candidate = { value:string; source:string; numeric?:ClinicalDecimal; unresolved?:'ambiguous'|'invalid' };
 export type Sample = { label:string; lines:string[]; blockNumber:number; pageNumber?:number };
 const canonicalMicro = (s:string) => s.replaceAll('μ','µ');
 const fold = (s:string) => canonicalMicro(s).trim().normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ');
@@ -18,21 +19,24 @@ export function candidates(fields:Field[], lines:string[]) {
       if (!name) continue;
       const raw = line.slice(name.length).replace(/^\s*[:=]?\s*/, '');
       let value:string;
+      let numeric:ClinicalDecimal|undefined;
+      let unresolved:Candidate['unresolved'];
       if (field.type === 'choice') {
         const option = field.options?.find(o => [o.label, ...(o.aliases ?? [])].some(label => fold(label) === raw));
         if (!option) continue;
         value = JSON.stringify(option.value);
       } else {
-        const match = /^-?\d+(?:[.,]\d+)?/.exec(raw);
-        if (!match || !canonicalMicro(source).trimEnd().endsWith(canonicalMicro(field.unit ?? '')) || raw.slice(match[0].length).trim() !== fold(field.unit ?? '')) continue;
-        // A single separator followed by three digits can be decimal or thousands.
-        if (/^[1-9]\d*[.,]\d{3}$/.test(match[0])) continue;
-        value = match[0].replace(',', '.');
-        const n = Number(value);
-        if (!Number.isFinite(n) || (field.integer && !Number.isInteger(n)) ||
-            (field.minimum != null && n < field.minimum) || (field.maximum != null && n > field.maximum)) continue;
+        const unit=field.unit??'',suffix=fold(unit);
+        const rawNumber=(suffix?raw.slice(0,-suffix.length):raw).trimEnd();
+        if (!canonicalMicro(source).trimEnd().endsWith(canonicalMicro(unit)) || suffix&&!raw.endsWith(suffix)) {
+          // Keep rejected observations visible; a valid sibling never replaces them.
+          (found[field.key]??=[]).push({value:source,source,unresolved:'invalid'});continue;
+        }
+        const n=clinicalNumber(rawNumber,{unit,integer:field.integer,...(field.minimum!=null?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!=null?{maximum:decimalBoundary(field.maximum)}:{})});
+        if(n===null){value=rawNumber;unresolved=AMBIGUOUS_DECIMAL.test(rawNumber)?'ambiguous':'invalid';}
+        else {numeric=structuredDecimal(rawNumber,unit,{kind:'validated_text',raw:rawNumber})??undefined;value=numeric?numericText(numeric):rawNumber;}
       }
-      (found[field.key] ??= []).push({value,source});
+      (found[field.key] ??= []).push({value,source,...(numeric?{numeric}:{}),...(unresolved?{unresolved}:{})});
     }
   }
   return found;

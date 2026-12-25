@@ -38,6 +38,8 @@ try {
   await gate();assert.doesNotMatch(await text(),/(?:78|80) mg por dosis/i);
   const shoot=async s=>{if(process.env.UI_QA_SCREENSHOTS){mkdirSync(process.env.UI_QA_SCREENSHOTS,{recursive:true});await recon.screenshot({path:join(process.env.UI_QA_SCREENSHOTS,s+'-'+width+'.png')});if(s==='peso-confirmado')await page.getByText(/80 mg por dosis/i).first().screenshot({path:join(process.env.UI_QA_SCREENSHOTS,'dosis-vigente-'+width+'.png')});}};
   await shoot('peso-pendiente');await recon.getByRole('button',{name:/Confirmar 80/}).click();
+  // The age of the text waits for its own confirmation too.
+  await page.getByTestId('plan-recon-age').getByRole('button',{name:/^Es la edad del paciente: 64/}).click();
   await gate();await page.getByText(/80 mg por dosis/i).first().waitFor();
   assert.doesNotMatch(await text(),/78 mg por dosis/i);await shoot('peso-confirmado');
   await condition.selectOption('asma-adulto');

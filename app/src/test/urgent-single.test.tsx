@@ -37,7 +37,7 @@ it('requires confirmation, clears results on every edit and never inherits the p
  fireEvent.change(concentration,{target:{value:'50'}});
  expect(panel.querySelector('output')).toBeNull();
  fireEvent.click(within(panel).getByRole('checkbox'));
- expect(panel.querySelector('output')?.textContent).toContain('2,8 mL');
+ expect(panel.querySelector('output')?.textContent).toContain('2.8 mL');
  fireEvent.change(dose,{target:{value:'5'}});
  expect(panel.querySelector('output')).toBeNull();
  expect(within(panel).getByRole('alert')).toBeDefined();

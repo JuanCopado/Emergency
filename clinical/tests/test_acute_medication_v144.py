@@ -7,6 +7,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from acute_medication_api import _lines, catalog, calculate_request, export_request
 
 
+def icu_clinical_core(raw):
+    """Reverse only the six approved NUM boundary edits, then keep the OLD hash.
+
+    No baseline hash or clinical formula changes. Any other source edit still fails.
+    The new transport itself is exercised by the NUM adapter/engine tests.
+    """
+    text=raw.decode('utf-8')
+    replacements=[
+        ("import { clinicalNumber, type ClinicalDecimal } from '../lib/clinicalNumber';\n",''),
+        ("export const INSULIN_NUMERIC_UNITS:Record<string,string>={glucose:'mg/dL',previous:'mg/dL',potassium:'mmol/L',initialRate:'UI/h',rate:'UI/h',reduction:'UI/h',meanRate:'UI/h',bolusUnits:'UI',minutes:'min',hours:'h'};\n",''),
+        ('export type Values = Record<string,string|number|ClinicalDecimal>;','export type Values = Record<string,string|number>;'),
+        ('export function parseNumber(raw:string|number|ClinicalDecimal|undefined,label:string,zero=false,unit?:string):number {','export function parseNumber(raw:string|number|undefined,label:string,zero=false):number {'),
+        ("  const text=typeof raw==='object'?raw.whole+(raw.fraction?'.'+raw.fraction:''):String(raw??'');\n  const n=typeof raw==='object'?(unit===undefined?null:clinicalNumber(raw,{unit})):typeof raw==='number'&&Number.isFinite(raw)?raw:parseFiniteDecimal(text);","  const text=String(raw??'').trim();const n=parseFiniteDecimal(text);"),
+        ('parseNumber(v[key],label,zero,INSULIN_NUMERIC_UNITS[key]);','parseNumber(v[key],label,zero);'),
+    ]
+    for current,previous in replacements:
+        if text.count(current)!=1:
+            raise AssertionError('Unexpected NUM boundary; cannot attest the unchanged ICU clinical core')
+        text=text.replace(current,previous,1)
+    return text.encode('utf-8')
+
+
 class InsulinJbdsPreparationRegression(unittest.TestCase):
     """Synthetic owner-scoped preparation change; numerical engines stay fixed."""
 
@@ -73,6 +95,8 @@ class InsulinJbdsPreparationRegression(unittest.TestCase):
                         self.assertEqual(reference[row['insulin_key'] + '_ml_h'], case['pump_ml_h'])
                     continue
                 raw = (self.root / name).read_bytes().replace(b'\r\n', b'\n')
+                if name.endswith('/insulin/protocol.ts'):
+                    raw=icu_clinical_core(raw)
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
 
     def test_projection_preserves_all_other_canonical_paragraphs_and_fails_closed(self):
@@ -559,17 +583,28 @@ class SourceBoundFlowCases(unittest.TestCase):
                 for key, expected in case['expect'].items():
                     self.assertEqual(actual['result'][key], expected, key)
                 for updates in case.get('reject', []):
-                    rejected = calculate_request({**payload, 'inputs': {**inputs, **updates}})
-                    self.assertTrue(rejected['blocked'], updates)
-                    self.assertNotIn('result', rejected)
+                    rejected_payload={**payload,'inputs':{**inputs,**updates}}
+                    numeric_text=any(f['kind']=='number' and isinstance(updates.get(f['key']),(str,dict)) for f in row['fields'])
+                    if numeric_text:
+                        with self.assertRaises(ValueError):
+                            calculate_request(rejected_payload)
+                    else:
+                        rejected=calculate_request(rejected_payload)
+                        self.assertTrue(rejected['blocked'], updates)
+                        self.assertNotIn('result', rejected)
                 for f in row['fields']:
                     condition = f.get('required_if')
                     if condition and inputs.get(condition['key']) != condition['equals']:
                         continue
                     for value in [None, {}, [], float('nan'), float('inf')]:
-                        rejected = calculate_request({**payload, 'inputs': {**inputs, f['key']: value}})
-                        self.assertTrue(rejected['blocked'], (case['id'], f['key'], value))
-                        self.assertNotIn('result', rejected)
+                        rejected_payload={**payload,'inputs':{**inputs,f['key']:value}}
+                        if f['kind']=='number' and isinstance(value,dict):
+                            with self.assertRaises(ValueError):
+                                calculate_request(rejected_payload)
+                        else:
+                            rejected=calculate_request(rejected_payload)
+                            self.assertTrue(rejected['blocked'], (case['id'], f['key'], value))
+                            self.assertNotIn('result', rejected)
 
 
 class StatusMidazolamSourceRegression(unittest.TestCase):

@@ -3,20 +3,29 @@ import { buildNoteHandoff } from './fastHandoff';
 import { clearCaseHandoff, peekCaseHandoff, setCaseHandoff } from './caseMemory';
 import { resolveFast } from './fastResolver';
 
-const handoffFor = (text: string) => {
-  const read = resolveFast(text);
+const handoffFor = (text: string, confirmed?: string) => {
+  const read = resolveFast(text, confirmed);
   return { read, handoff: buildNoteHandoff(text, { ageYears: read.ageYears, ageMonths: read.ageMonths, weightKg: read.weightKg, allergens: read.allergyMentions, ambiguities: read.ambiguities, negated: read.negated }) };
 };
 
 describe('FAST to note hand-off (memory only)', () => {
   afterEach(() => clearCaseHandoff());
-  it('carries age, weight and the allergen the physician wrote, nothing else', () => {
-    const { handoff } = handoffFor('paciente de 82 años 70 kg alérgico a penicilina noradrenalina');
+  it('carries age, the confirmed weight and the allergen the physician wrote, nothing else', () => {
+    expect(handoffFor('paciente de 82 años 70 kg alérgico a penicilina noradrenalina').handoff).not.toHaveProperty('weightKg');
+    const { handoff } = handoffFor('paciente de 82 años 70 kg alérgico a penicilina noradrenalina', '70');
     expect(handoff).toEqual({ target: 'note', query: 'paciente de 82 años 70 kg alérgico a penicilina noradrenalina', age: { value: 82, unit: 'years' }, weightKg: 70, allergens: ['penicilina'] });
   });
   it('keeps months as months and never converts years to months', () => {
     expect(handoffFor('niño de 18 meses 11 kg').handoff.age).toEqual({ value: 18, unit: 'months' });
     expect(handoffFor('niño de 8 años').handoff.age).toEqual({ value: 8, unit: 'years' });
+  });
+  it('the destination of the resolver carries the age only once it is confirmed', () => {
+    const carried = (text: string, confirmed: boolean) => resolveFast(text, null, confirmed).destinations.map(entry => entry.handoff).filter(entry => entry?.target === 'note').map(entry => (entry as { age?: unknown }).age);
+    const text = 'paciente de 82 años perfusión de isoprenalina bloqueo av completo';
+    expect(carried(text, false)).toEqual([undefined]);
+    expect(carried(text, true)).toEqual([{ value: 82, unit: 'years' }]);
+    // An age that is ambiguous, denied or absent cannot be confirmed.
+    for (const other of ['paciente de 60 o 65 años perfusión de isoprenalina', 'perfusión de isoprenalina']) expect(resolveFast(other, null, true).ageConfirmed).toBe(false);
   });
   it('drops a conflicting weight and a negated allergy', () => {
     expect(handoffFor('70 kg o 80 kg noradrenalina').handoff.weightKg).toBeUndefined();

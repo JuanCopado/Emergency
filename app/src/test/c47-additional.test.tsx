@@ -4,6 +4,7 @@ import ClinicalNote from '../pages/ClinicalNote';
 import {renderAt} from './render';
 import {makeDoc,upsertDoc,integrate,emptyState} from '../clinical-note/integration/engine';
 import {episodePlanFacts,contextForPlan} from '../treatment-plans/episodePlanFacts';
+import {confirmEpisode} from './writtenWeight';
 afterEach(cleanup);
 it.each(['PA 16/10 kPa.','SpO2 92 % basal, PA 16/10 kPa.'])('retains an incompatible BP unit outside numeric plan inputs: %s',workspaceText=>{
  const e=episodePlanFacts({workspaceText,integration:emptyState(),age:'',ageUnit:'years',therapyWeight:'',meds:'',allergies:''});
@@ -25,7 +26,9 @@ it.each([
  ['nihss','NIHSS 5 (2026-01-01). NIHSS 10 (2026-12-10).','10'],
  ['age','Varón de 52 años (2026-01-01). Varón de 60 años (2026-12-10).','60'],
 ] as const)('honours an explicitly selected episode date for %s',(key,workspaceText,value)=>{
- const e=episodePlanFacts({workspaceText,integration:{...emptyState(),episodeDate:'2026-12-10'},age:'',ageUnit:'years',therapyWeight:'',meds:'',allergies:''});
+ const source={workspaceText,integration:{...emptyState(),episodeDate:'2026-12-10'},age:'',ageUnit:'years' as const,therapyWeight:'',meds:'',allergies:''};
+ // The age is offered and waits for the clinician; the rest is read directly.
+ const e=key==='age'?confirmEpisode(source,['age']):episodePlanFacts(source);
  expect(e.values[key]).toBe(value);
 });
 it.each(['Paciente de 52 años (edad no confirmada).','Paciente de 52 años o de 60 años.'])('doubt also clears any cached plan age: %s',workspaceText=>{
