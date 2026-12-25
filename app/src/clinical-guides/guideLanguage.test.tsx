@@ -239,7 +239,8 @@ describe('issue #209 · treatment coverage in the active language', () => {
 
     it('a translation withdrawn by hand is recorded with its reason and its source is really gone', () => {
       const retired = Object.values(translationCatalog).flatMap((file) => (file.retired ?? []).map((row) => ({ id: file.guideId, ...row })));
-      expect(retired.map((row) => `${row.id}/${row.source}`)).toEqual(['pediatric-sepsis/40c54cd4', 'pediatric-status-epilepticus/59476f5e']);
+      // Sorted: the drafts load as lazy chunks, so the catalog order is not fixed.
+      expect(retired.map((row) => `${row.id}/${row.source}`).sort()).toEqual(['pediatric-sepsis/40c54cd4', 'pediatric-status-epilepticus/59476f5e']);
       for (const row of retired) {
         expect(row.reason).toMatch(/#209\/\d+/);
         expect(row.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
