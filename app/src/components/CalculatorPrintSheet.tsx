@@ -14,7 +14,9 @@ interface Props {
   result: { label: string; value: string; exact: string | null } | null;
   problems: string[];
   arithmetic: { formula: string; steps: PrintRow[] } | null;
+  /** Same alerts as the screen, with or without a result. */
   alerts: ReactNode[];
+  thresholds: string | null;
   notes: string[];
   contraindications: readonly string[];
   cautions: readonly string[];
@@ -24,7 +26,7 @@ interface Props {
 const Texts = ({ items }: { items: readonly string[] }) => <ul>{items.map((text, i) => <li key={i}><ClinicalText text={text} /></li>)}</ul>;
 
 /** What the calculator shows, laid out for paper. It receives figures already formatted and calculates nothing. */
-export function CalculatorPrintSheet({ drugName, printedAt, rows, result, problems, arithmetic, alerts, notes, contraindications, cautions, cautionGroups }: Props) {
+export function CalculatorPrintSheet({ drugName, printedAt, rows, result, problems, arithmetic, alerts, thresholds, notes, contraindications, cautions, cautionGroups }: Props) {
   const { t, i18n } = useTranslation();
   const lang = activeLanguage(i18n.resolvedLanguage);
   return createPortal(
@@ -41,7 +43,7 @@ export function CalculatorPrintSheet({ drugName, printedAt, rows, result, proble
               ? <><h2>{result.label}</h2><p className="calc-print-figure"><bdi dir="ltr">{result.value}</bdi></p>{result.exact && <p>{t('calc.exact')}: <bdi dir="ltr">{result.exact}</bdi></p>}</>
               : <><p><strong>{t('print.noRate')}</strong></p>{problems.length > 0 && <ul>{problems.map((p) => <li key={p}>{p}</li>)}</ul>}</>}
           </section>
-          {alerts.length > 0 && <section data-testid="calc-print-alerts"><h2>{t('calc.plaus.title')}</h2><ul>{alerts.map((a, i) => <li key={i}>{a}</li>)}</ul><p>{t('calc.plaus.math')}</p></section>}
+          {alerts.length > 0 && <section data-testid="calc-print-alerts"><h2>{t('calc.plaus.title')}</h2><ul>{alerts.map((a, i) => <li key={i}>{a}</li>)}</ul><p>{t('calc.plaus.math')}</p>{thresholds && <p>{thresholds}</p>}</section>}
           <section>
             <h2>{t('calc.inputs')}</h2>
             <dl>{rows.map((r) => <div key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>

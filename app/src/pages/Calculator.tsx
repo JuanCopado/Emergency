@@ -257,6 +257,11 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     </span>
   ) : it.text;
 
+  const plausThresholds = plausItems.some((it) => it.level !== 'info') ? t('calc.plaus.thresholds', {
+    warn: PLAUSIBILITY_THRESHOLDS.highWarn, strong: PLAUSIBILITY_THRESHOLDS.highStrong,
+    lowWarn: PLAUSIBILITY_THRESHOLDS.lowWarn, lowStrong: PLAUSIBILITY_THRESHOLDS.lowStrong, conc: PLAUSIBILITY_THRESHOLDS.concentrationWarn,
+  }) : null;
+
   const table = useMemo(() => {
     const from = clinicalNumber(tFrom, {unit:drug.doseUnit});
     const to = clinicalNumber(tTo, {unit:drug.doseUnit});
@@ -351,7 +356,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
       ...(conc ? [{ label: t('prep.concentration'), value: ltr(`${f.num(conc.value, 4)} ${f.unit(conc.unit)}`) }] : []),
       { label: t('prep.diluent'), value: preparation?.diluent ? <ClinicalText text={preparation.diluent} /> : t('common.notInSource') },
       ...(weightKg !== null ? [{ label: t('calc.weight'), value: ltr(`${typed(weightKg)} kg`) }] : []),
-      ...(result && direction === 'forward' ? [{ label: t('calc.dose'), value: ltr(doseLine) }] : []),
+      ...(doseNum !== null && direction === 'forward' ? [{ label: t('calc.dose'), value: ltr(doseLine) }] : []),
       ...(result && direction === 'reverse' ? [{ label: t('calc.rate'), value: ltr(`${typed(rateNum)} mL/h`) }] : []),
     ];
     return (
@@ -362,7 +367,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
         result={result}
         problems={problems}
         arithmetic={result && forward?.status === 'ok' ? { formula: f.unit(translatedFormula(forward.formula, i18n.resolvedLanguage)), steps: forward.steps.map((s) => ({ label: stepLabel(s), value: stepText(s) })) } : null}
-        alerts={result ? [...warnings, ...plausItems.map((it) => plausText(it))] : []}
+        alerts={[...warnings.map((w) => <strong>{w}</strong>), ...plausItems.map((it) => it.level === 'info' ? plausText(it) : <strong>{plausText(it)}</strong>)]}
+        thresholds={plausThresholds}
         notes={preparation?.note ? [preparation.note] : []}
         contraindications={drug.contraindications}
         cautions={drug.cautions}
@@ -658,12 +664,9 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                   </p>
                 ))}
                 <p className="text-xs text-muted">{t('calc.plaus.math')}</p>
-                {plausItems.some((it) => it.level !== 'info') && (
+                {plausThresholds && (
                   <p className="text-xs text-muted" data-testid="plausibility-thresholds">
-                    {t('calc.plaus.thresholds', {
-                      warn: PLAUSIBILITY_THRESHOLDS.highWarn, strong: PLAUSIBILITY_THRESHOLDS.highStrong,
-                      lowWarn: PLAUSIBILITY_THRESHOLDS.lowWarn, lowStrong: PLAUSIBILITY_THRESHOLDS.lowStrong, conc: PLAUSIBILITY_THRESHOLDS.concentrationWarn,
-                    })}
+                    {plausThresholds}
                   </p>
                 )}
               </div>
