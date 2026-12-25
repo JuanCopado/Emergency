@@ -3810,8 +3810,8 @@
       "priority": "high",
       "primary_source": "CPS well-appearing febrile infants≤90days",
       "primary_source_url": "https://cps.ca/en/documents/position/management-of-well-appearing-febrile-young-infants-aged-90-days",
-      "stored_version": "Updated2026-05-27; original2023-10-27",
-      "last_checked": "2026-12-15",
+      "stored_version": "Updated2026-05-27; original2023-10-27; 2026 meta-analyses (doi:10.1001/jamapediatrics.2026.1815, abstract only; doi:10.1016/j.eclinm.2026.104386)",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Source-reconciled clinical reference GREEN in owner-requested ten-module validation workflow. Selected guideline variants and corrected safety discrepancies are explicit. Not independent pediatric/specialist/pharmacy sign-off, local product/equipment/transfer certification, prospective validation or approval of unmodelled calculator timing exceptions. Preserve19 blocked medication contracts and global CLINICALLY_PENDING.",
       "focused_review": {
@@ -3829,6 +3829,19 @@
         ],
         "technical_qa": "PASS:650Python/434frontend/4guides/7checks; browser NOT RUN; operational gates remain",
         "operational_validation": "Not independently established by this source review; existing local product, equipment, EEG/PICU and clinician/team release requirements remain where applicable"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225 and LAC-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Two 2026 meta-analyses added with the approved wording. The first was read only as an abstract. The age-based pathway is unchanged. No dose, status or review-window change. The CPS website was not checked on this date."
       }
     },
     "bronchiolitis": {
@@ -3836,7 +3849,7 @@
       "primary_source": "NICE NG9 bronchiolitis; Australasian Bronchiolitis Guideline/PREDICT; DGS Norma016/2012 bronchiolitis",
       "primary_source_url": "https://www.nice.org.uk/guidance/ng9/chapter/1-recommendations",
       "stored_version": "2015; oxygen/discharge update2021; 2025Update; doi10.1111/jpc.70144; Original2012-12-19; updated2015-02-23",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Source-reconciled clinical reference GREEN in owner-requested ten-module validation workflow. Selected guideline variants and corrected safety discrepancies are explicit. Not independent pediatric/specialist/pharmacy sign-off, local product/equipment/transfer certification, prospective validation or approval of unmodelled calculator timing exceptions. Preserve19 blocked medication contracts and global CLINICALLY_PENDING.",
       "focused_review": {
@@ -3869,6 +3882,19 @@
         "technical_qa": "PASS:650Python/434frontend/4guides/7checks; browser NOT RUN; operational gates remain",
         "operational_validation": "Not independently established by this source review; existing local product, equipment, EEG/PICU and clinician/team release requirements remain where applicable",
         "local_concordance": "NICE age/risk oxygen approach selected; DGS2015 difference retained explicitly, not claimed nationally equivalent or institutionally adopted"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The DGS website was not checked on this date."
       }
     },
     "croup": {
@@ -3876,7 +3902,7 @@
       "primary_source": "RCH croup clinical practice guideline; CPS acute management of croup",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/",
       "stored_version": "Current hosted guideline consulted2026-11-14; no new edition year asserted; Current official hosted statement",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Source-reconciled clinical reference GREEN in owner-requested ten-module validation workflow. Selected guideline variants and corrected safety discrepancies are explicit. Not independent pediatric/specialist/pharmacy sign-off, local product/equipment/transfer certification, prospective validation or approval of unmodelled calculator timing exceptions. Preserve19 blocked medication contracts and global CLINICALLY_PENDING.",
       "focused_review": {
@@ -3901,6 +3927,19 @@
         ],
         "technical_qa": "PASS:650Python/434frontend/4guides/7checks; browser NOT RUN; operational gates remain",
         "operational_validation": "Not independently established by this source review; existing local product, equipment, EEG/PICU and clinician/team release requirements remain where applicable"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH and CPS websites were not checked on this date."
       }
     },
     "pediatric-dehydration-shock": {
@@ -3908,7 +3947,7 @@
       "primary_source": "NICE NG254 suspected sepsis under16; NICE NG29 IV fluids in children/young people",
       "primary_source_url": "https://www.nice.org.uk/guidance/ng254/chapter/Antibiotic-therapy-intravenous-fluid-and-oxygen",
       "stored_version": "Published2025-11-19; 2015; bolus amendmentOctober2022",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Source-reconciled clinical reference GREEN in owner-requested ten-module validation workflow. Selected guideline variants and corrected safety discrepancies are explicit. Not independent pediatric/specialist/pharmacy sign-off, local product/equipment/transfer certification, prospective validation or approval of unmodelled calculator timing exceptions. Preserve19 blocked medication contracts and global CLINICALLY_PENDING.",
       "focused_review": {
@@ -3933,6 +3972,19 @@
         ],
         "technical_qa": "PASS:650Python/434frontend/4guides/7checks; browser NOT RUN; operational gates remain",
         "operational_validation": "Not independently established by this source review; existing local product, equipment, EEG/PICU and clinician/team release requirements remain where applicable"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. NICE is updating NG254 for the national paediatric early warning score; the November 2025 text remains in force."
       }
     },
     "pediatric-status-epilepticus": {
@@ -3940,7 +3992,7 @@
       "primary_source": "HSE National Clinical Guideline pediatric status epilepticus; ERC pediatric life support detailed guideline; RCUK pediatric emergency algorithms/resources",
       "primary_source_url": "https://www2.healthservice.hse.ie/files/584/",
       "stored_version": "CDI/0277/1.0/2025,Version0,effective2025-10-15,review2028-10-15; 2025; doi10.1016/j.resuscitation.2025.110767; February2026Version6, supersedingJanuaryVersion5 located in search",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Source-reconciled clinical reference GREEN in owner-requested ten-module validation workflow. Selected guideline variants and corrected safety discrepancies are explicit. Not independent pediatric/specialist/pharmacy sign-off, local product/equipment/transfer certification, prospective validation or approval of unmodelled calculator timing exceptions. Preserve19 blocked medication contracts and global CLINICALLY_PENDING.",
       "focused_review": {
@@ -3972,6 +4024,19 @@
         ],
         "technical_qa": "PASS:650Python/434frontend/4guides/7checks; browser NOT RUN; operational gates remain",
         "operational_validation": "Not independently established by this source review; existing local product, equipment, EEG/PICU and clinician/team release requirements remain where applicable"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The HSE website was not checked on this date."
       }
     },
     "adult-arrhythmias": {
@@ -4055,8 +4120,8 @@
       "priority": "high",
       "primary_source": "RCUK pediatric emergency algorithms/resources; ERC pediatric life support detailed guideline; RCUK pediatric life support basic/advanced",
       "primary_source_url": "https://www.resus.org.uk/sites/default/files/2026-02/RCUK%20Paediatric%20emergency%20algorithms%20and%20resources%20Feb%2026%20V6.pdf",
-      "stored_version": "February2026Version6, supersedingJanuaryVersion5 located in search; 2025; doi10.1016/j.resuscitation.2025.110767; Published2025-10-27",
-      "last_checked": "2026-12-15",
+      "stored_version": "February2026Version6, supersedingJanuaryVersion5 located in search; 2025; doi10.1016/j.resuscitation.2025.110767; Published2025-10-27; French PICU SVT guideline 2026 (doi:10.1016/j.aicoj.2026.100160)",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Source-reconciled clinical reference GREEN in owner-requested ten-module validation workflow. Selected guideline variants and corrected safety discrepancies are explicit. Not independent pediatric/specialist/pharmacy sign-off, local product/equipment/transfer certification, prospective validation or approval of unmodelled calculator timing exceptions. Preserve19 blocked medication contracts and global CLINICALLY_PENDING.",
       "focused_review": {
@@ -4088,14 +4153,27 @@
         ],
         "technical_qa": "PASS:650Python/434frontend/4guides/7checks; browser NOT RUN; operational gates remain",
         "operational_validation": "Not independently established by this source review; existing local product, equipment, EEG/PICU and clinician/team release requirements remain where applicable"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225 and ARR-PED-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "The French 2026 PICU guideline added with the approved wording. No dose was copied. The ERC and RCUK lines are unchanged and none is selected. No dose, status or review-window change. Corrected the same day after a second reading, with a further owner \"Si\": amiodarone administration (R19) and the procainamide condition (R17)."
       }
     },
     "pediatric-cardiac-arrest": {
       "priority": "high",
       "primary_source": "ERC pediatric life support detailed guideline; RCUK pediatric life support basic/advanced; RCUK pediatric emergency algorithms/resources",
       "primary_source_url": "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf",
-      "stored_version": "2025; doi10.1016/j.resuscitation.2025.110767; Published2025-10-27; February2026Version6, supersedingJanuaryVersion5 located in search",
-      "last_checked": "2026-12-15",
+      "stored_version": "2025; doi10.1016/j.resuscitation.2025.110767; Published2025-10-27; February2026Version6, supersedingJanuaryVersion5 located in search; ILCOR CoSTR 2026 (doi:10.1161/CIR.0000000000001473), May 2026 manuscript only",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Source-reconciled clinical reference GREEN in owner-requested ten-module validation workflow. Selected guideline variants and corrected safety discrepancies are explicit. Not independent pediatric/specialist/pharmacy sign-off, local product/equipment/transfer certification, prospective validation or approval of unmodelled calculator timing exceptions. Preserve19 blocked medication contracts and global CLINICALLY_PENDING.",
       "focused_review": {
@@ -4127,6 +4205,19 @@
         ],
         "technical_qa": "PASS:650Python/434frontend/4guides/7checks; browser NOT RUN; operational gates remain",
         "operational_validation": "Not independently established by this source review; existing local product, equipment, EEG/PICU and clinician/team release requirements remain where applicable"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225 and PCR-PED-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "The ILCOR 2026 annual summary added with the approved wording. It was read in its pre-publication manuscript. The ERC and RCUK lines are unchanged and none is selected. No dose, status or review-window change."
       }
     },
     "undifferentiated-shock": {
@@ -4162,7 +4253,7 @@
       "primary_source": "European Resuscitation Council 2025 Paediatric Life Support; Resuscitation Council UK 2025 Paediatric Life Support",
       "primary_source_url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
       "stored_version": "ERC/RCUK Paediatric Life Support 2025; v1.36 focused consolidation review 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "ERC2025 timing/SBP target distinguished from SSC2026 insufficient evidence on catecholamine choice/timing/MAP; resource-dependent bolus limits explicit. Owner requested review/validation2026-11-14; reference GREEN does not certify local products, competency, specialist/pharmacy signatures or prospective clinical release.",
       "review_2026_11_14": {
@@ -4170,6 +4261,19 @@
         "report": "qa/TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14.json",
         "operational_release": false,
         "technical_qa": "664Python/434frontend/4guides/7global PASS;14 new regressions"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one."
       }
     },
     "vasoactive-inotrope-infusions": {
@@ -4328,7 +4432,7 @@
       "primary_source": "ERC/RCUK Paediatric Life Support 2025 + AHA/AAP PALS 2025 + SSC Pediatric Sepsis 2026 + NICE NG29/CG84 + HSE pediatric status 2025 + SCCM PANDEM 2022 + official product information",
       "primary_source_url": "https://www.erc.edu/science-research/guidelines/guidelines-2025/",
       "stored_version": "ERC/RCUK 2025; AHA/AAP PALS 2025; NICE NG51/NG250/NG109/NG111/NG141/NG240; GINA 2026; RCH/NHSGGC analgesia; HSE/PANDEM current set; v1.36 pediatric antibiotic expansion 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "GREEN only for cross-cutting reference/dose-unit framework: CPR-dose boundary and TXA loading-only cap corrected. Does not revalidate every bolus/antibiotic/outpatient/pump registry entry. Owner requested review/validation2026-11-14; reference GREEN does not certify local products, competency, specialist/pharmacy signatures or prospective clinical release.",
       "review_2026_11_14": {
@@ -4336,6 +4440,19 @@
         "report": "qa/TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14.json",
         "operational_release": false,
         "technical_qa": "664Python/434frontend/4guides/7global PASS;14 new regressions"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH, HSE and NHSGGC websites were not checked on this date."
       }
     },
     "pediatric-iv-fluid-therapy": {
@@ -4343,7 +4460,7 @@
       "primary_source": "NICE NG29 IV fluid therapy + NICE CG84 gastroenteritis + SSC Pediatric Sepsis 2026 + ISPAD DKA 2026 (DKA paragraph only, see pediatric-dka D5b) + RCH Dehydration/Hypernatraemia 2026",
       "primary_source_url": "https://www.nice.org.uk/guidance/ng29/chapter/recommendations",
       "stored_version": "NICE NG29 current recommendations incl 2022 bolus update; NICE CG84 current online 2026; SSC pediatric sepsis 2026; ISPAD DKA 2026 (DKA paragraph only, see pediatric-dka D5b); RCH dehydration/hypernatraemia updated 2026; v1.36 fluid build 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "NICE/SSC/RCH fluid framework reconciled; resource conditions,2.7% vs3%, daily-vs-hourly approximation and DKA ownership explicit; no new local sodium preparation approval. Owner requested review/validation2026-11-14; reference GREEN does not certify local products, competency, specialist/pharmacy signatures or prospective clinical release.",
       "review_2026_11_14": {
@@ -4351,6 +4468,19 @@
         "report": "qa/TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14.json",
         "operational_release": false,
         "technical_qa": "664Python/434frontend/4guides/7global PASS;14 new regressions"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH website was not checked on this date."
       }
     },
     "pediatric-acute-asthma": {
@@ -4358,7 +4488,7 @@
       "primary_source": "GINA Strategy Report 2026",
       "primary_source_url": "https://ginasthma.org/2026-gina-strategy-report/",
       "stored_version": "GINA 2026 pediatric acute asthma sections; v1.36 build 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "GINA2026 oxygen and severity-specific SABA corrected; ipratropium nebulized dose age-qualified, steroids/magnesium and escalation checked against official current/indexed text. Full17MB strategy PDF download failed; targeted indexed primary excerpts and full official summary used, not a claimed complete full-report audit. Owner requested review/validation2026-11-14; reference GREEN does not certify local products, competency, specialist/pharmacy signatures or prospective clinical release.",
       "review_2026_11_14": {
@@ -4366,6 +4496,19 @@
         "report": "qa/TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14.json",
         "operational_release": false,
         "technical_qa": "664Python/434frontend/4guides/7global PASS;14 new regressions"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The GINA website was not checked on this date."
       }
     },
     "pediatric-airway-rsi": {
@@ -4373,7 +4516,7 @@
       "primary_source": "Royal Children's Hospital Emergency Airway Management current guideline + pediatric emergency airway/CICO guidance",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Emergency_airway_management/",
       "stored_version": "RCH emergency airway current online 2026; v1.36 build 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "RCH ketamine/rocuronium selected; unnamed alternative removed; SSC2026 etomidate caution, capnography and post-intubation rescue preserved. Owner requested review/validation2026-11-14; reference GREEN does not certify local products, competency, specialist/pharmacy signatures or prospective clinical release.",
       "review_2026_11_14": {
@@ -4381,6 +4524,19 @@
         "report": "qa/TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14.json",
         "operational_release": false,
         "technical_qa": "664Python/434frontend/4guides/7global PASS;14 new regressions"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH website was not checked on this date."
       }
     },
     "pediatric-electrolyte-emergencies": {
@@ -4388,7 +4544,7 @@
       "primary_source": "RCH pediatric hyperkalaemia/hypokalaemia/hypomagnesaemia guidelines + NICE NG29 sodium emergencies + Calcium Gluconate 10% SmPC + RCH hypoglycaemia",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Hyperkalaemia/",
       "stored_version": "RCH hyperkalaemia 2024; hypokalaemia current 2026; hypomagnesaemia current; NICE NG29 current; calcium gluconate SmPC current 2026; RCH hypoglycaemia current; v1.36 build 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "RCH K/Mg, calcium product reference and NICE sodium checked; hyponatraemia caveat for glucose-only K-shift bolus, concentration and line hazards explicit. Owner requested review/validation2026-11-14; reference GREEN does not certify local products, competency, specialist/pharmacy signatures or prospective clinical release.",
       "review_2026_11_14": {
@@ -4396,6 +4552,19 @@
         "report": "qa/TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14.json",
         "operational_release": false,
         "technical_qa": "664Python/434frontend/4guides/7global PASS;14 new regressions"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH website was not checked on this date."
       }
     },
     "pediatric-blood-transfusion-major-hemorrhage": {
@@ -4403,7 +4572,7 @@
       "primary_source": "ERC/RCUK Paediatric Life Support 2025 + RCH Blood Product Prescription + RCH Trauma Primary Survey",
       "primary_source_url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
       "stored_version": "ERC/RCUK PLS 2025; RCH blood product prescription current online (last updated Nov 2023); RCH trauma primary survey current online 2026; v1.36 build 2026-10-02; focused source reconciliation2026-11-14 (scope and access limits in TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "ERC TXA loading-only cap corrected; RCH bleeding/nonbleeding volumes and rates distinguished, exact-weight source gaps fail closed and4h clock starts at blood-bank departure. Owner requested review/validation2026-11-14; reference GREEN does not certify local products, competency, specialist/pharmacy signatures or prospective clinical release.",
       "review_2026_11_14": {
@@ -4411,6 +4580,19 @@
         "report": "qa/TEN_SHOCK_INFUSION_PEDIATRIC_SUPPORT_REVIEW_2026-11-14.json",
         "operational_release": false,
         "technical_qa": "664Python/434frontend/4guides/7global PASS;14 new regressions"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH website was not checked on this date."
       }
     },
     "pediatric-procedural-sedation": {
@@ -4418,7 +4600,7 @@
       "primary_source": "RCH Procedural Sedation + RCH Ketamine Procedural Sedation + RCH Nitrous Oxide + RCH Intranasal Fentanyl; AAP/AAPD reaffirmed2025",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Procedural_sedation/",
       "stored_version": "RCH procedural sedation current online 2026; ketamine CPG current online; nitrous oxide current online; intranasal fentanyl current online; v1.36 build 2026-10-02; focused reconciliation2026-11-14 (see linked review)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-authorized reference review completed: Máximos/concentración de fentanilo IN, capnografía/rescate/recuperación y seguridad nitroso. GREEN denotes current reference framework only; independent specialty/pharmacy signatures, local product/laboratory/operational qualification and prospective validation are not inferred. CLINICALLY_PENDING and19 blocked medication contracts preserved.",
       "focused_review": {
@@ -4469,14 +4651,27 @@
           "No new local assay/product/transport/service certification",
           "DGS2018 targeted passages and index, not exhaustive national supersession audit"
         ]
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH website was not checked on this date."
       }
     },
     "pediatric-acute-respiratory-support": {
       "priority": "high",
       "primary_source": "ERC/RCUK Paediatric Life Support 2025 + Royal Children's Hospital HFNP and CPAP/NIV guidance",
       "primary_source_url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
-      "stored_version": "ERC/RCUK PLS 2025; RCH HFNP/CPAP-NIV current online; v1.36 respiratory-support build 2026-10-02; focused reconciliation2026-11-14 (see linked review)",
-      "last_checked": "2026-12-15",
+      "stored_version": "ERC/RCUK PLS 2025; RCH HFNP/CPAP-NIV current online; v1.36 respiratory-support build 2026-10-02; focused reconciliation2026-11-14 (see linked review); PROSpect 2026 (doi:10.1016/S0140-6736(26)01949-5)",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-authorized reference review completed: HFNO: deterioro no espera2h/4h; oxígeno y escalada por causa. GREEN denotes current reference framework only; independent specialty/pharmacy signatures, local product/laboratory/operational qualification and prospective validation are not inferred. CLINICALLY_PENDING and19 blocked medication contracts preserved.",
       "focused_review": {
@@ -4518,14 +4713,27 @@
           "No new local assay/product/transport/service certification",
           "DGS2018 targeted passages and index, not exhaustive national supersession audit"
         ]
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225 and SDRA-PED-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "PROSpect 2026 added with the approved wording. No dose, status or review-window change. The RCH website was not checked on this date."
       }
     },
     "pediatric-cns-infection": {
       "priority": "high",
       "primary_source": "WHO meningitis guideline 2025 + NICE NG240 2024 + RCH/PIC Meningitis and encephalitis current",
       "primary_source_url": "https://www.who.int/publications/i/item/9789240108042",
-      "stored_version": "WHO 2025; NICE NG240 2024; RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review)",
-      "last_checked": "2026-12-15",
+      "stored_version": "WHO 2025; NICE NG240 2024; RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review); UK Joint Societies encephalitis 2026 (doi:10.1016/j.jinf.2026.106890), abstract only",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-authorized reference review completed: Vancomicina por edad/riñón; límite ceftriaxona0–2meses; dexametasona RCH4d. GREEN denotes current reference framework only; independent specialty/pharmacy signatures, local product/laboratory/operational qualification and prospective validation are not inferred. CLINICALLY_PENDING and19 blocked medication contracts preserved.",
       "focused_review": {
@@ -4558,14 +4766,27 @@
           "No new local assay/product/transport/service certification",
           "DGS2018 targeted passages and index, not exhaustive national supersession audit"
         ]
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225 and ENC-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "The UK 2026 guideline on infectious and autoimmune encephalitis added with the approved wording. Only the abstract was read. No dose, status or review-window change. The RCH and WHO websites were not checked on this date."
       }
     },
     "pediatric-toxicology": {
       "priority": "high",
       "primary_source": "RCH/PIC acute poisoning + activated charcoal + paracetamol + TCA poisoning",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Poisoning_-_Acute_Guidelines_For_Initial_Management/",
-      "stored_version": "RCH/PIC current online; reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review)",
-      "last_checked": "2026-12-15",
+      "stored_version": "RCH/PIC current online; reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review); Activated charcoal consensus 2026 (doi:10.1080/15563650.2025.2609807), abstract only",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-authorized reference review completed: Paracetamol: tiempo, formulaciones especiales, intensificación y volumen total. GREEN denotes current reference framework only; independent specialty/pharmacy signatures, local product/laboratory/operational qualification and prospective validation are not inferred. CLINICALLY_PENDING and19 blocked medication contracts preserved.",
       "focused_review": {
@@ -4607,6 +4828,19 @@
           "No new local assay/product/transport/service certification",
           "DGS2018 targeted passages and index, not exhaustive national supersession audit"
         ]
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225 and TOX-PED-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "The 2026 international consensus on activated charcoal timing added with the approved wording. Only the abstract was read. The RCH line is unchanged and none is selected. No dose, status or review-window change. The RCH website was not checked on this date."
       }
     },
     "pediatric-dka": {
@@ -4614,7 +4848,7 @@
       "primary_source": "ISPAD Clinical Practice Consensus Guidelines 2026: DKA and HHS (doi:10.1159/hrp/adaag078)",
       "primary_source_url": "https://doi.org/10.1159/hrp/adaag078",
       "stored_version": "Accepted manuscript, 2026-12-03. Owner-designated Markdown v1 used in lieu of the publisher PDF. Check the typeset version when available.",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "D5b. Independent technical review of the rewritten module against the owner-accepted substitute on 2026-12-15 UTC. No direct verification of the main PDF. RCH July 2025 remains complementary only for hypoglycaemia, sodium escalation and alternative pump concentration. GREEN applies to this reference review only. No clinical release, automatic orders or local product approval.",
       "focused_review": {
@@ -4654,6 +4888,19 @@
         "erratum_url": "https://drive.google.com/file/d/1YmEZCYDu19uOPceTeT9V5lXTRiCAPX4A/view",
         "historical_review": "focused_review reflects the earlier RCH pathway, superseded for DKA by the D5b decision. The existing ICU escalation warning is retained. Figure 4 and section 5.5 agree on pH <6.9 according to Claude's 2026-12-15 erratum. The 9.9 in the v1 commentary was an OCR error, not a discrepancy in the article. No extension to subcutaneous treatment of mild DKA or mixed DKA/HHS.",
         "runtime_allowed": false
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. ISPAD 2026 is still cited from its accepted manuscript. The RCH website was not checked on this date."
       }
     },
     "pediatric-burns": {
@@ -4661,7 +4908,7 @@
       "primary_source": "RCH/PIC Burns acute management updated April 2026 + NSW ACI Burn fluid resuscitation Feb 2026",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Burns/",
       "stored_version": "RCH April 2026; NSW ACI Feb 2026; reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-authorized reference review completed: Fórmula desde lesión, volumen previo y métodos de mantenimiento distintos. GREEN denotes current reference framework only; independent specialty/pharmacy signatures, local product/laboratory/operational qualification and prospective validation are not inferred. CLINICALLY_PENDING and19 blocked medication contracts preserved.",
       "focused_review": {
@@ -4703,14 +4950,27 @@
           "No new local assay/product/transport/service certification",
           "DGS2018 targeted passages and index, not exhaustive national supersession audit"
         ]
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH and NSW ACI websites were not checked on this date."
       }
     },
     "pediatric-sepsis": {
       "priority": "high",
       "primary_source": "Surviving Sepsis Campaign pediatric 2026 + NICE NG254 2025",
       "primary_source_url": "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-the-management-of-sepsis-and-septic-shock-in",
-      "stored_version": "SSC pediatric sepsis 2026; NICE NG254 published 2025; reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review)",
-      "last_checked": "2026-12-15",
+      "stored_version": "SSC pediatric sepsis 2026; NICE NG254 published 2025; reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review); PRoMPT BOLUS 2026 (doi:10.1056/NEJMoa2601969); RESPOND 2026 (doi:10.1001/jamapediatrics.2026.5724)",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-authorized reference review completed: SSC2026 y recursos; NICE/DGS por separado, sin mezclar dosis. GREEN denotes current reference framework only; independent specialty/pharmacy signatures, local product/laboratory/operational qualification and prospective validation are not inferred. CLINICALLY_PENDING and19 blocked medication contracts preserved.",
       "focused_review": {
@@ -4768,14 +5028,27 @@
             "Source-linked arithmetic remains CLINICAL_REVIEW_REQUIRED; 19 acute blocks unchanged"
           ]
         }
-      ]
+      ],
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225, SEP-PED-01 and SEP-PED-02",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "PRoMPT BOLUS and RESPOND 2026 added with the approved wording. The SSC 2026 fluid preference and the hydrocortisone lines are unchanged. NICE is updating NG254 for the national paediatric early warning score. No dose, status or review-window change."
+      }
     },
     "pediatric-adrenal-crisis": {
       "priority": "high",
       "primary_source": "RCH/PIC Adrenal crisis and acute adrenal insufficiency current + Starship Stress Steroid Management 2024",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
       "stored_version": "RCH/PIC current online reviewed 2026-10-02; Starship 2024; focused reconciliation2026-11-14 (see linked review)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-authorized reference review completed: Pauta RCH identificada; no esperar K>7 y ECG juntos; corrección Na. GREEN denotes current reference framework only; independent specialty/pharmacy signatures, local product/laboratory/operational qualification and prospective validation are not inferred. CLINICALLY_PENDING and19 blocked medication contracts preserved.",
       "focused_review": {
@@ -4808,6 +5081,19 @@
           "No new local assay/product/transport/service certification",
           "DGS2018 targeted passages and index, not exhaustive national supersession audit"
         ]
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH and Starship websites were not checked on this date."
       }
     },
     "pediatric-head-injury": {
@@ -4815,7 +5101,7 @@
       "primary_source": "RCH/PIC Head injury current guideline + pediatric trauma guidance; FDA assay-specific indications; CBI-M2025 and cohort evaluation2026",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Head_injury/",
       "stored_version": "RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review)",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-authorized reference review completed: Biomarcadores adultos no extrapolables; GCS<=8 y deterioro>=2; CBI-M. GREEN denotes current reference framework only; independent specialty/pharmacy signatures, local product/laboratory/operational qualification and prospective validation are not inferred. CLINICALLY_PENDING and19 blocked medication contracts preserved.",
       "focused_review": {
@@ -4897,6 +5183,19 @@
           "No new local assay/product/transport/service certification",
           "DGS2018 targeted passages and index, not exhaustive national supersession audit"
         ]
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH, CDC and FDA websites were not checked on this date."
       }
     },
     "pediatric-abdominal-surgical-emergencies": {
@@ -4904,7 +5203,7 @@
       "primary_source": "RCH/PIC Intussusception updated Feb 2026 + Acute abdominal pain + Acute scrotal pain Jan 2026 + adolescent gynecology Aug 2025",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Intussusception/",
       "stored_version": "RCH/PIC current online 2025-2026; reviewed 2026-10-02; focused review2026-11-14",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Explicit owner-authorized review and GREEN reference framework. Critical source boundaries reconciled; no local stock/product/transfer certification or independent specialist signature inferred.19 blocked medication contracts and CLINICALLY_PENDING retained.",
       "focused_review": {
@@ -4924,14 +5223,27 @@
           }
         ],
         "limitations": "GREEN current reference framework only; not independently authenticated specialty/pharmacy signatures, product/operational certification or prospective diagnostic validation"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH website was not checked on this date."
       }
     },
     "pediatric-major-trauma": {
       "priority": "high",
       "primary_source": "RCH/PIC Major paediatric trauma primary/secondary/tertiary survey + cervical spine assessment, current 2026",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Major_paediatric_trauma_the_primary_survey/",
-      "stored_version": "RCH/PIC current online 2026; cervical-spine flowchart updated July 2026; reviewed 2026-10-02; focused review2026-11-14",
-      "last_checked": "2026-12-15",
+      "stored_version": "RCH/PIC current online 2026; cervical-spine flowchart updated July 2026; reviewed 2026-10-02; focused review2026-11-14; NAEMSP/ACS-COT/ACEP/AAP 2026 (doi:10.1080/10903127.2026.2660751), abstract only",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Explicit owner-authorized review and GREEN reference framework. Critical source boundaries reconciled; no local stock/product/transfer certification or independent specialist signature inferred.19 blocked medication contracts and CLINICALLY_PENDING retained.",
       "focused_review": {
@@ -4946,6 +5258,19 @@
           }
         ],
         "limitations": "GREEN current reference framework only; not independently authenticated specialty/pharmacy signatures, product/operational certification or prospective diagnostic validation"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225 and TRA-PED-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "The NAEMSP/ACS-COT/ACEP/AAP 2026 position on paediatric traumatic arrest added with the approved wording. Only the abstract was read. The ERC lines are unchanged and none is selected. No dose, status or review-window change. The RCH website was not checked on this date. Corrected the same day after a second reading, with a further owner \"Si\": the second printed criterion for stopping and the transfer statement."
       }
     },
     "pediatric-hypertensive-emergency": {
@@ -4953,7 +5278,7 @@
       "primary_source": "Perth Children's Hospital Labetalol monograph reviewed Apr 2026 + Hydralazine monograph 2025 + RCH Hypertension current",
       "primary_source_url": "https://www.pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Labetalol.pdf",
       "stored_version": "PCH labetalol Apr 2026; PCH hydralazine 2025; RCH hypertension current online reviewed 2026-10-02; focused review2026-11-14",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Explicit owner-authorized review and GREEN reference framework. Critical source boundaries reconciled; no local stock/product/transfer certification or independent specialist signature inferred.19 blocked medication contracts and CLINICALLY_PENDING retained.",
       "focused_review": {
@@ -4973,6 +5298,19 @@
           }
         ],
         "limitations": "GREEN current reference framework only; not independently authenticated specialty/pharmacy signatures, product/operational certification or prospective diagnostic validation"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The PCH and RCH websites were not checked on this date."
       }
     },
     "pediatric-foreign-body-emergencies": {
@@ -4980,7 +5318,7 @@
       "primary_source": "RCH/PIC Foreign body ingestion current + Foreign bodies inhaled + ESPGHAN button battery position paper",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Foreign_body_ingestion/",
       "stored_version": "RCH inhalation September2026; RCH ingestion current; ESPGHAN2026; verified14Nov2026",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Explicit owner-authorized review and GREEN reference framework. Critical source boundaries reconciled; no local stock/product/transfer certification or independent specialist signature inferred.19 blocked medication contracts and CLINICALLY_PENDING retained.",
       "focused_review": {
@@ -5005,6 +5343,19 @@
           }
         ],
         "limitations": "GREEN current reference framework only; not independently authenticated specialty/pharmacy signatures, product/operational certification or prospective diagnostic validation"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH website was not checked on this date."
       }
     },
     "pediatric-drowning-hypothermia": {
@@ -5012,7 +5363,7 @@
       "primary_source": "ERC Paediatric Life Support 2025 drowning/hypothermia + RCH/PIC Drowning current",
       "primary_source_url": "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf",
       "stored_version": "ERC PLS 2025; RCH/PIC drowning current online; reviewed 2026-10-02; focused review2026-11-14",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Explicit owner-authorized review and GREEN reference framework. Critical source boundaries reconciled; no local stock/product/transfer certification or independent specialist signature inferred.19 blocked medication contracts and CLINICALLY_PENDING retained.",
       "focused_review": {
@@ -5032,14 +5383,27 @@
           }
         ],
         "limitations": "GREEN current reference framework only; not independently authenticated specialty/pharmacy signatures, product/operational certification or prospective diagnostic validation"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; the 3G-3J lines were not compared again one by one. The RCH website was not checked on this date."
       }
     },
     "pediatric-hematology-oncology-emergencies": {
       "priority": "high",
       "primary_source": "RCH/PIC Fever and suspected/confirmed neutropenia + Hyperleukocytosis updated Oct 2025 + Sickle cell disease + PCH rasburicase monograph",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Fever_and_suspected_or_confirmed_neutropenia/",
-      "stored_version": "RCH FN current; RCH hyperleukocytosis Oct 2025; sickle-cell current online; PCH rasburicase current; reviewed 2026-10-02; focused review2026-11-14",
-      "last_checked": "2026-12-15",
+      "stored_version": "RCH FN current; RCH hyperleukocytosis Oct 2025; sickle-cell current online; PCH rasburicase current; reviewed 2026-10-02; focused review2026-11-14; Early antibiotic discontinuation trial 2026 (doi:10.1016/S2352-4642(26)00039-8), abstract only",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "Explicit owner-authorized review and GREEN reference framework. Critical source boundaries reconciled; no local stock/product/transfer certification or independent specialist signature inferred.19 blocked medication contracts and CLINICALLY_PENDING retained.",
       "focused_review": {
@@ -5059,6 +5423,19 @@
           }
         ],
         "limitations": "GREEN current reference framework only; not independently authenticated specialty/pharmacy signatures, product/operational certification or prospective diagnostic validation"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225 and ONC-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "The Danish 2026 trial on stopping antibiotics early added with the approved wording. Only the abstract was read. First-dose timing is unchanged. No dose, status or review-window change. The RCH and PCH websites were not checked on this date. Corrected the same day after a second reading, with a further owner \"Si\": the trial population."
       }
     },
     "clinical-scores-calculators": {
@@ -5120,8 +5497,8 @@
       "priority": "high",
       "primary_source": "Royal Children's Hospital pediatric acute pain/urticaria/gastroenteritis/asthma/antimicrobial guidance + GINA 2026 + NICE lower-UTI guidance + current SmPC/product labeling + Pediatric Pharmacy Association obesity dosing principles",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/",
-      "stored_version": "v1.38 expanded outpatient registry 2026-10-04",
-      "last_checked": "2026-12-15",
+      "stored_version": "v1.38 expanded outpatient registry 2026-10-04; AAP UTI 2026 (doi:10.1542/peds.2026-078565), abstract only, not incorporated",
+      "last_checked": "2026-12-25",
       "status": "green",
       "note": "The prior owner acceptance of 2026-11-14 is preserved. PED-AMB-20261214 records acceptance of 39 updates at 87f6aeb1 only. Later changes, individual prescriptions, translations, products and release remain outside that decision.",
       "focused_review": {
@@ -5164,6 +5541,19 @@
         "accepted_commit": "87f6aeb172c78d4a52f86b91b07cb0efa64f1537",
         "accepted_source_revision": "81e921ccddf2afbbe69bc5c3e23e4a6dfce5e52a0180be3d205b3726b5995761",
         "clinical_release_status": "CLINICALLY_PENDING"
+      },
+      "bibliographic_check": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "scope": "currency_and_published_corrections_of_stored_sources"
+      },
+      "owner_reference_decision": {
+        "date": "2026-12-25",
+        "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
+        "question": "N8-REF-20261225 and ITU-01",
+        "answer": "yes",
+        "response_literal": "Si",
+        "scope": "Notice of the AAP 2026 urinary tract infection guideline added with the approved wording. Only the abstracts were read; the guideline is not incorporated and no registry duration changes. No dose, status or review-window change. The RCH and GINA websites were not checked on this date. Corrected the same day after a second reading, with a further owner \"Si\": the start of the 72 h window."
       }
     },
     "clinical-note-diagnostic-support": {

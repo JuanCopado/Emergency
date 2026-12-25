@@ -423,6 +423,9 @@
         }
       ],
       "cautions": [
+        "SmPC section 4.2: hospital use only, in an inpatient unit with monitoring facilities and experience with inotropic agents.",
+        "SmPC section 4.2: dilute before administration.",
+        "SmPC section 4.2: give the infusion by the intravenous route only, through a peripheral or central line.",
         "SmPC sections 4.2 and 4.4: do not use in children or adolescents under 18 years.",
         "Loading dose: the 2026 ESC heart-failure guidelines (Supplementary Table S15) do not recommend a bolus because of hypotension and arrhythmias. The SmPC loading dose is shown as label information.",
         "SmPC section 4.2: during treatment, monitor ECG, blood pressure, heart rate and urine output.",
@@ -432,9 +435,12 @@
         "SmPC section 4.4: use with caution in mild-moderate renal impairment (active metabolite concentrations may rise, and data on their elimination are limited) and in mild-moderate hepatic impairment (exposure to the metabolites may be prolonged); in both, the hemodynamic effect may be more pronounced and prolonged.",
         "SmPC section 4.2: assess the response with the loading dose or within 30-60 minutes of a dose adjustment, and as clinically indicated. If the response is excessive (hypotension, tachycardia), lower the infusion rate to 0.05 micrograms/kg/min or stop the infusion.",
         "SmPC section 4.2: the infusion rate may be raised to 0.2 micrograms/kg/min if the initial dose is tolerated and a greater hemodynamic effect is needed.",
+        "SmPC section 4.4: a fall in systolic and diastolic blood pressure may be an initial hemodynamic effect; use with caution in patients with low baseline systolic and diastolic blood pressure or at risk of hypotensive episodes, for whom a more conservative dosing regimen is recommended; the physician must adapt the dose and duration of treatment to the condition and response of the patient.",
         "SmPC section 4.4: correct severe hypovolemia and low serum potassium before the infusion, and monitor serum potassium during treatment.",
         "SmPC section 4.4: use with caution and strict ECG monitoring with ongoing coronary ischemia, a prolonged QT interval of any cause or medicines that prolong it; use with caution with atrial fibrillation with rapid ventricular response or potentially life-threatening arrhythmias.",
         "SmPC section 4.4: levosimendan has not been studied in cardiogenic shock.",
+        "SmPC section 4.4: experience with repeated administration is limited, as is experience with concurrent use of other vasoactive agents, including inotropes (except digoxin); assess benefit and risk individually for each patient.",
+        "SmPC section 4.4: experience is limited in patients with severe heart failure awaiting heart transplantation.",
         "SmPC section 4.4: no information is available on use in restrictive cardiomyopathy, hypertrophic cardiomyopathy, severe mitral valve insufficiency, myocardial rupture, cardiac tamponade or right ventricular infarction.",
         "SmPC section 4.4: hemoglobin and hematocrit may fall; use with special caution in patients with ischemic cardiovascular disease and concurrent anemia.",
         "SmPC section 4.4: each 5 mL vial contains 3925 mg of ethanol (about 98% v/v), which is harmful in alcohol addiction; take it into account in pregnancy, breastfeeding and high-risk groups such as patients with liver disease or epilepsy; it may alter the effect of other medicines, and the effects of the alcohol may be reduced because the infusion is usually given slowly over 24 hours."

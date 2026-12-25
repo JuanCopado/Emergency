@@ -67,6 +67,25 @@ describe('levosimendan: the app says what the accepted canon says', () => {
     expect(canon).toContain(text);
     expect(drug.cautions.join(' ')).toContain(text);
   });
+  it('gives the limited-experience warning in canon and app', () => {
+    const text = 'experience with repeated administration is limited, as is experience with concurrent use of other vasoactive agents, including inotropes (except digoxin); assess benefit and risk individually for each patient';
+    expect(canon).toContain(text);
+    expect(drug.cautions.join(' ')).toContain(text);
+  });
+  it.each([
+    "hospital use only, in an inpatient unit with monitoring facilities and experience with inotropic agents",
+    "give the infusion by the intravenous route only, through a peripheral or central line",
+    "experience is limited in patients with severe heart failure awaiting heart transplantation"])('closing SmPC point in canon and app: %s', (text) => {
+    expect(canon).toContain(text);
+    expect(drug.cautions.join(' ')).toContain(text);
+  });
+  it.each([
+    "dilute before administration",
+    "a fall in systolic and diastolic blood pressure may be an initial hemodynamic effect; use with caution in patients with low baseline systolic and diastolic blood pressure or at risk of hypotensive episodes, for whom a more conservative dosing regimen is recommended; the physician must adapt the dose and duration of treatment to the condition and response of the patient",
+  ])('dilution and hypotension warning in canon and app: %s', (text) => {
+    expect(canon).toContain(text);
+    expect(drug.cautions.join(' ')).toContain(text);
+  });
   it('keeps the dose', () => {
     expect(drug.dosing.loading).toMatchObject({ doseMin: 6, doseMax: 12, durationMin: 10, optional: true });
     expect(drug.dosing.range).toMatchObject({ min: 0.05, max: 0.2 });
