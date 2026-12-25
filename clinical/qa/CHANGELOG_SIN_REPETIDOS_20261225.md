@@ -6,18 +6,19 @@
 
 `clinical/CHANGELOG.md` repetía entradas. Vienen de integraciones entre ramas: al resolver un conflicto en este archivo se conservaron las dos versiones y la misma línea quedó dos o más veces. El informe del 23/12/2026 lo anotó como R-20. Sobre el tronco `fbc1ee68` había 18 entradas repetidas, con 38 copias de más; una estaba siete veces.
 
-Un bloque de entradas del 22 y el 23 de diciembre, y dos párrafos de las versiones 1.31 y 1.32, habían quedado además copiados al principio del archivo, por encima de las entradas del 25.
+Un bloque de entradas del 22 al 24 de diciembre, y dos párrafos de las versiones 1.31 y 1.32, habían quedado además copiados cerca del principio del archivo (líneas 11 a 28), por encima de entradas del 25.
 
 ## Qué se hace
 
 - Se quitan las 38 copias de más. De cada entrada repetida queda la aparición más baja del archivo, que es la más antigua: el archivo va de lo nuevo a lo viejo y las copias se añadieron por encima.
 - Entrada es una línea que empieza por una fecha `dd/mm/aaaa`, o un párrafo de una sola línea.
-- El archivo pasa de 1413 a 1364 líneas: 38 entradas y 11 líneas en blanco que quedaban dobles al quitarlas. Después se añade la entrada de este cambio.
-- No se pierde ninguna entrada distinta: el conjunto de líneas no vacías distintas es el mismo antes y después. No se reordena nada.
+- El archivo pasa de 1412 a 1361 líneas: 38 entradas y 13 líneas en blanco que quedaban dobles o triples al quitarlas. Después se añade la entrada de este cambio con su línea en blanco, y queda en 1363.
+- No se pierde ninguna entrada distinta: las 976 líneas no vacías distintas de antes siguen todas después. Con la entrada de este cambio son 977. No se reordena nada.
 
 ## Qué no se toca
 
-- Dos líneas iguales que no son entradas: son el final de dos párrafos distintos de varias líneas («intactos; CLINICALLY_PENDING global. Navegador nuevo: NO EJECUTADO.» y «Las19 ramas automáticas bloqueadas se conservan; …»).
+- Dos líneas que aparecen dos veces cada una y no son entradas: cada aparición está dentro de un párrafo distinto de varias líneas, con texto antes y después («intactos; CLINICALLY_PENDING global. Navegador nuevo: NO EJECUTADO.», en las líneas 813 y 834 del archivo de antes, y «Las19 ramas automáticas bloqueadas se conservan; CLINICALLY_PENDING global.», en las líneas 887 y 898).
+- Dos pares de líneas en blanco seguidas que ya estaban cerca del final del archivo, junto a los párrafos de las versiones 1.31 y 1.32.
 - Dos entradas del 22/12/2026 que están en dos versiones con texto distinto, la corta y la que añade las frases corregidas por decisión del propietario: «IMP-12 2X (`dvt`)» e «IMP-12 2X, segunda tanda». No son copias exactas; se dejan las dos.
 - El orden del archivo, que sigue sin ser estrictamente cronológico.
 

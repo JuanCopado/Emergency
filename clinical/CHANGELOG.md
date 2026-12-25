@@ -91,8 +91,6 @@
 
 22/12/2026 · App y exportación, [prórroga de la revisión de evidencia](qa/PRORROGA_EVIDENCIA_APP_20261222.md) (decisión del propietario REN-03): la app y el servidor respetan una prórroga registrada, con aviso visible en 14 idiomas y en los documentos exportados (PDF, DOCX y JSON). Regla única y más estricta (sin campos nulos ni concesión futura). Las pruebas ya no dependen del día real. No concede ninguna prórroga; sin cambios de canon, dosis, registro ni ventanas.
 
-
-
 23/12/2026 · Vancomicina, carga máxima: el propietario mantiene 2 g en meningitis del adulto y en necrosis pancreática infectada, y 3 g en sepsis solo con alto riesgo de SARM (VAN-01 a VAN-03). Ninguna dosis, perfil ni cálculo cambia. [Acta](qa/VANCOMYCIN_LOADING_CAP_20261223.md). El acta de sepsis v5 se completa con NICE NG250 (2 g), Payne 2024 y una cohorte de 2026, que no se citaron al pedir SEP-VAN-02. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 23/12/2026 · Las 10 pautas antibióticas pediátricas que aún calculaban solo con el peso exigen edad: cefotaxima neonatal (<28 días), tres de pielonefritis (3 meses a 15 años), trimetoprima y nitrofurantoína (3 meses a 11 años), flucloxacilina (1 mes a 17 años) y tres de neutropenia febril: piperacilina-tazobactam (desde 6 meses), cefepima (desde 2 meses) y ciprofloxacino (desde 1 año). Dosis, máximos y registros sin cambios. Límites aceptados por el propietario (PED-ABX-06 a 09). [Registro](qa/PEDIATRIC_ANTIBIOTIC_GUARDS_20261223.md). CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
