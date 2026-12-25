@@ -6,7 +6,7 @@ It never selects the indication. It computes dose/volume only from a registry en
 
 import json
 from pathlib import Path
-from pediatric_numbers import positive, finite_result
+from pediatric_numbers import positive, patient_weight, finite_result
 from pediatric_dose_units import total_dose_unit
 from pediatric_bolus_guards import BOLUS_GUARDS, validate_bolus
 
@@ -18,13 +18,13 @@ def load_registry(path=DEFAULT_REGISTRY):
     return {x["id"]: x for x in data["entries"]}
 
 @finite_result
-def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, context=None):
-    weight = positive("weight_kg", weight_kg)
+def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, context=None, today=None):
+    weight = patient_weight("weight_kg", weight_kg)
     item = load_registry(path).get(entry_id)
     if not item:
         raise ValueError(f"unknown entry: {entry_id}")
 
-    eligibility = validate_bolus(entry_id, weight, context) if entry_id in BOLUS_GUARDS else {}
+    eligibility = validate_bolus(entry_id, weight, context, today=today) if entry_id in BOLUS_GUARDS else {}
     result = {"id": entry_id, "drug": item["drug"], "weight_kg": weight, "route": item.get("route"), **eligibility}
 
     if "fixed_dose" in item:
@@ -70,7 +70,7 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, context=None):
     raise ValueError(f"{entry_id}: unsupported registry shape")
 
 @finite_result
-def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per_ml, path=DEFAULT_REGISTRY, *, context=None):
+def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per_ml, path=DEFAULT_REGISTRY, *, context=None, today=None):
     """Convert a source-verified dose to mL using the actual selected product concentration.
 
     The concentration is supplied at the point of use; this function never assumes
@@ -79,7 +79,7 @@ def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per
     concentration = positive("concentration_per_ml", concentration_per_ml)
     if concentration <= 0:
         raise ValueError("concentration_per_ml must be > 0")
-    result = calculate(entry_id, weight_kg, path, context=context)
+    result = calculate(entry_id, weight_kg, path, context=context, today=today)
     if "dose" not in result:
         raise ValueError(f"{entry_id}: a single numeric dose is required for mL conversion")
     result = dict(result)

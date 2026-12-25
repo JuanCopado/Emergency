@@ -51,8 +51,16 @@ from sodium_water_balance import calculate as sodium_water_balance
 from acid_base_hyperglycemia import calculate as acid_base_hyperglycemia
 from respiratory_support import calculate as respiratory_support
 from pediatric_pump_table import pump_table as pediatric_pump_table
-from pediatric_bolus_calculator import calculate as pediatric_bolus_calculate, calculate_with_selected_concentration as pediatric_bolus_with_concentration
-from pediatric_antibiotic_calculator import calculate as pediatric_antibiotic_calculate
+from pediatric_bolus_calculator import calculate as dated_pediatric_bolus_calculate, calculate_with_selected_concentration as dated_pediatric_bolus_with_concentration
+from pediatric_antibiotic_calculator import calculate as dated_pediatric_antibiotic_calculate
+# The calculators reject an assessment date that is not today's or yesterday's (OP-07).
+# These synthetic cases state their own "today" instead of depending on the real clock.
+from datetime import date as _assessment_day
+from functools import partial as _dated
+PEDIATRIC_TODAY = _assessment_day(2026, 11, 15)
+pediatric_bolus_calculate = _dated(dated_pediatric_bolus_calculate, today=PEDIATRIC_TODAY)
+pediatric_bolus_with_concentration = _dated(dated_pediatric_bolus_with_concentration, today=PEDIATRIC_TODAY)
+pediatric_antibiotic_calculate = _dated(dated_pediatric_antibiotic_calculate, today=PEDIATRIC_TODAY)
 from pediatric_blood_product_calculator import (
     trauma_rbc_ml as pediatric_trauma_rbc_ml,
     stable_rbc_ml as pediatric_stable_rbc_ml,

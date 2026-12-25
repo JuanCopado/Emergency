@@ -9,7 +9,7 @@ No date of birth is returned or logged.
 from datetime import date
 import re
 
-from ceftriaxone_sepsis_safety import _add_calendar_months
+from ceftriaxone_sepsis_safety import _add_calendar_months, assessment_date_problem
 
 
 class RegimenGuardError(ValueError):
@@ -161,10 +161,18 @@ GUARDS = {
 }
 
 
-def validate_regimen(entry_id, weight_kg, context, guards=GUARDS):
-    """Validate before dose arithmetic; the caller has already checked the weight."""
+def validate_regimen(entry_id, weight_kg, context, guards=GUARDS, *, today=None):
+    """Validate before dose arithmetic; the caller has already checked the weight.
+
+    Every guard derives the age from the two dates, so the assessment date is checked first:
+    it must be today's or yesterday's (owner decision OP-07; see assessment_date_problem).
+    """
     if not isinstance(context, dict):
         raise RegimenGuardError("CONTEXT_REQUIRED", "An explicit clinical context JSON object is required for this regimen.")
+    _birth, assessed = _dates(context)
+    problem = assessment_date_problem(assessed, today)
+    if problem:
+        raise RegimenGuardError(*problem)
     age_days, eligibility = guards[entry_id](weight_kg, context)
     return {
         "age_days": age_days,
