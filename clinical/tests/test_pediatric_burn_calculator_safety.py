@@ -75,6 +75,10 @@ class BurnCalculatorSafety(unittest.TestCase):
         self.assertIn('not adjusted to the time left until 24 h', late)
         self.assertIn('below the second-phase rate', late)
         self.assertIn('still needed', plan(age=0.5)['warnings'][0])
+        self.assertIn('under 3 kg', plan(weight=2.5, age=2)['warnings'][0])
+        self.assertEqual(plan(weight=3, age=2)['warnings'], [])
+        with self.assertRaisesRegex(ValueError, 'not an instruction to stop'):
+            plan(hours=24)
 
     def test_reported_inputs_match_what_was_used(self):
         result = plan(hours=12, prior=120)

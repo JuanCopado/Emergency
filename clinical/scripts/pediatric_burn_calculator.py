@@ -12,8 +12,10 @@ MAX_ELAPSED_HOURS_USED = 7.0
 FORMULA_WINDOW_HOURS = 24.0
 MAX_MAINTENANCE_ML_DAY = 2400.0
 MIN_MAINTENANCE_AGE_MONTHS = 1.0
+LOWEST_TABLE_WEIGHT_KG = 3.0
 
-WINDOW_ERROR = 'hours_since_burn is 24 h or more: the formula covers only the first 24 h; consult the burns service'
+WINDOW_ERROR = ('hours_since_burn is 24 h or more: the formula covers only the first 24 h. '
+                'This is not an instruction to stop fluids; consult the burns service')
 PRIOR_FLUID_ERROR = ('IV fluid already given reaches or exceeds the first-half volume: '
                      'no starting rate is calculated. This is not an instruction to stop fluids; '
                      'consult the burns service')
@@ -56,6 +58,8 @@ def burn_plan(weight_kg, tbsa_percent, *, hours_since_burn, prior_iv_fluid_ml, a
                         'not an instruction to stop or slow fluids; consult the burns service')
     if maintenance is None:
         warnings.append('under 1 month: maintenance is not calculated and is still needed; use the neonatal fluid plan')
+    elif w < LOWEST_TABLE_WEIGHT_KG:
+        warnings.append('under 3 kg: below the lowest weight of the maintenance table used; check maintenance by hand')
     return {
       'resuscitation_24h_ml':total,
       'first_half_ml':first,
