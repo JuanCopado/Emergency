@@ -563,7 +563,7 @@
     "reference": "https://doi.org/10.1161/CIR.0000000000001380",
     "extra": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
     "access": "pending",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 19
   },
@@ -587,7 +587,7 @@
     "reference": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 0
   },
@@ -1267,7 +1267,7 @@
     "reference": "https://pubmed.ncbi.nlm.nih.gov/38051821/",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 3
   },
@@ -1289,7 +1289,7 @@
     "reference": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/index.html",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 3
   },
@@ -1311,7 +1311,7 @@
     "reference": "https://www.acog.org/community/districts-and-sections/district-ii/programs-and-resources/safe-motherhood-initiative/severe-hypertension",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 4
   },
@@ -1752,7 +1752,7 @@
     "reference": "https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1496_8969.pdf",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 3
   },
@@ -1774,7 +1774,7 @@
     "reference": "https://doi.org/10.1016/j.ejvs.2025.06.010",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 1
   },
@@ -2049,7 +2049,7 @@
     "reference": "https://doi.org/10.14309/ajg.0000000000002340",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 0
   },
@@ -2139,7 +2139,7 @@
     "reference": "https://www.who.int/publications/i/item/9789240062764",
     "extra": null,
     "access": "document",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 3
   },
@@ -2404,7 +2404,7 @@
     "reference": "https://www.nice.org.uk/guidance/ng225/chapter/recommendations",
     "extra": null,
     "access": "match",
-    "checked": "2026-12-13",
+    "checked": "2026-12-24",
     "days": 30,
     "pending": 0
   },
