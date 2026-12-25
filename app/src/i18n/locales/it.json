@@ -170,12 +170,14 @@
   "drug": {
     "cautions": "Precauzioni e sicurezza",
     "contraindications": "Controindicazioni",
+    "contraindicationsNotListed": "Le controindicazioni non sono riportate in questo calcolatore; consultare il riassunto delle caratteristiche del prodotto.",
+    "cautionsDuringAfter": "Precauzioni durante e dopo l'infusione",
+    "moreCautionsBelow": "Altre precauzioni seguono il risultato: durante l'infusione e dopo la sua sospensione.",
     "cautionGroups": {
       "before": "Verificare prima di iniziare",
       "limits": "Limiti d'uso",
       "during": "Durante l'infusione",
-      "after": "Dopo la sospensione dell'infusione",
-      "excipients": "Eccipienti"
+      "after": "Dopo la sospensione dell'infusione"
     }
   }
 }

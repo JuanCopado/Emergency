@@ -165,12 +165,14 @@
     "workedExamplesNote": "Referencias aritméticas del módulo (70 kg cuando depende del peso) — no son una prescripción.",
     "cautions": "Precauciones y seguridad",
     "contraindications": "Contraindicaciones",
+    "contraindicationsNotListed": "Contraindicaciones no recogidas en esta calculadora; consulte la ficha técnica.",
+    "cautionsDuringAfter": "Precauciones durante y después de la perfusión",
+    "moreCautionsBelow": "Hay más precauciones tras el resultado: durante la perfusión y después de suspenderla.",
     "cautionGroups": {
       "before": "Comprobar antes de empezar",
       "limits": "Límites de uso",
       "during": "Durante la perfusión",
-      "after": "Después de suspender la perfusión",
-      "excipients": "Excipientes"
+      "after": "Después de suspender la perfusión"
     },
     "source": "Fuente",
     "moduleRules": "Reglas del módulo (todos los fármacos)"

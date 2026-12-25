@@ -165,12 +165,14 @@
   "drug": {
     "cautions": "Önlemler ve güvenlik",
     "contraindications": "Kontrendikasyonlar",
+    "contraindicationsNotListed": "Kontrendikasyonlar bu hesaplayıcıda yer almaz; kısa ürün bilgisine bakın.",
+    "cautionsDuringAfter": "İnfüzyon sırasında ve sonrasında önlemler",
+    "moreCautionsBelow": "Sonuçtan sonra başka önlemler de var: infüzyon sırasında ve durdurulduktan sonra.",
     "cautionGroups": {
       "before": "Başlamadan önce kontrol edin",
       "limits": "Kullanım sınırları",
       "during": "İnfüzyon sırasında",
-      "after": "İnfüzyon durdurulduktan sonra",
-      "excipients": "Yardımcı maddeler"
+      "after": "İnfüzyon durdurulduktan sonra"
     }
   }
 }

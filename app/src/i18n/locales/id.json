@@ -160,12 +160,14 @@
   "drug": {
     "cautions": "Kewaspadaan dan keamanan",
     "contraindications": "Kontraindikasi",
+    "contraindicationsNotListed": "Kontraindikasi tidak dicantumkan dalam kalkulator ini; periksa informasi produk.",
+    "cautionsDuringAfter": "Kewaspadaan selama dan setelah infus",
+    "moreCautionsBelow": "Ada kewaspadaan lain setelah hasil: selama infus dan setelah infus dihentikan.",
     "cautionGroups": {
       "before": "Periksa sebelum memulai",
       "limits": "Batasan penggunaan",
       "during": "Selama infus",
-      "after": "Setelah infus dihentikan",
-      "excipients": "Eksipien"
+      "after": "Setelah infus dihentikan"
     }
   }
 }

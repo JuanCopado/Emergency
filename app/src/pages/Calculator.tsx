@@ -65,6 +65,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const [drugId, setDrugId] = useState(initialDrug.id);
   const drug = getDrug(drugId) ?? initialDrug;
   const cautionGroups = groupCautions(drug.id, drug.cautions);
+  const groupsAfter = cautionGroups?.filter((g) => !GROUPS_BEFORE_INPUTS.includes(g.group)) ?? [];
 
   const initialPrep = drug.preparations.find((p) => p.id === params.get('prep'))?.id ?? defaultPreparation(drug).id;
   const [prepId, setPrepId] = useState<string>(initialPrep);
@@ -325,29 +326,35 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
 
       {(!review||!panel)&&<ClinicalDraftNotice />}
 
-      {(!review||!panel)&&drug.contraindications.length>0&&<section className="card space-y-2 p-4 sm:p-5" aria-label={t('drug.contraindications')} data-testid="calc-contraindications">
-        <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-danger">
+      {(!review||!panel)&&<section className="card space-y-2 p-4 sm:p-5" aria-label={t('drug.contraindications')} data-testid="calc-contraindications">
+        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-danger">
           <Icon name="x" size={16} className="shrink-0" />
           {t('drug.contraindications')}
-        </h3>
-        <ul className="space-y-2 text-sm">
-          {drug.contraindications.map((c, i) => (
-            <li key={i} className="flex gap-2">
-              <Icon name="x" size={16} className="mt-0.5 shrink-0 text-danger" />
-              <ClinicalText text={c} />
-            </li>
-          ))}
-        </ul>
+        </h2>
+        {drug.contraindications.length > 0 ? (
+          <ul className="space-y-2 text-sm">
+            {drug.contraindications.map((c, i) => (
+              <li key={i} className="flex gap-2">
+                <Icon name="x" size={16} className="mt-0.5 shrink-0 text-danger" />
+                <ClinicalText text={c} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="flex gap-2 text-sm font-semibold text-warn" data-testid="calc-contraindications-not-listed">
+            <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
+            <span>{t('drug.contraindicationsNotListed')}</span>
+          </p>
+        )}
       </section>}
 
       {(!review||!panel)&&drug.cautions.length>0&&<section className="card space-y-2 p-4 sm:p-5" aria-label={t('drug.cautions')} data-testid="calc-cautions">
-        <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-warn">
+        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-warn">
           <Icon name="alert" size={16} className="shrink-0" />
           {t('drug.cautions')}
-        </h3>
-        {cautionGroups
-          ? <CautionGroups groups={cautionGroups.filter((g) => GROUPS_BEFORE_INPUTS.includes(g.group))} />
-          : <CautionList cautions={drug.cautions} />}
+        </h2>
+        {groupsAfter.length > 0 && <p className="text-sm font-semibold text-warn" data-testid="calc-more-cautions">{t('drug.moreCautionsBelow')}</p>}
+        {cautionGroups ? <CautionGroups groups={cautionGroups.filter((g) => GROUPS_BEFORE_INPUTS.includes(g.group))} /> : <CautionList cautions={drug.cautions} />}
       </section>}
 
       {(!review||!panel)&&<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -606,13 +613,13 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             )}
           </section>
 
-          {cautionGroups && (
-            <section aria-live="off" aria-label={t('drug.cautions')} className="card space-y-2 p-4 sm:p-5" data-testid="calc-cautions-after-result">
-              <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-warn">
+          {groupsAfter.length > 0 && (
+            <section aria-live="off" aria-labelledby="cautions-after-title" className="card space-y-2 p-4 sm:p-5" data-testid="calc-cautions-after-result">
+              <h2 id="cautions-after-title" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-warn">
                 <Icon name="alert" size={16} className="shrink-0" />
-                {t('drug.cautions')}
-              </h3>
-              <CautionGroups groups={cautionGroups.filter((g) => !GROUPS_BEFORE_INPUTS.includes(g.group))} />
+                {t('drug.cautionsDuringAfter')}
+              </h2>
+              <CautionGroups groups={groupsAfter} />
             </section>
           )}
 
@@ -806,7 +813,7 @@ function CautionGroups({ groups }: { groups: readonly GroupedCautions[] }) {
   const { t } = useTranslation();
   return <>{groups.map(({ group, cautions }) => (
     <div key={group} className="space-y-2 pt-2" data-testid={`caution-group-${group}`}>
-      <h4 className="text-sm font-bold">{t(`drug.cautionGroups.${group}`)}</h4>
+      <h3 className="text-sm font-bold">{t(`drug.cautionGroups.${group}`)}</h3>
       <CautionList cautions={cautions} />
     </div>
   ))}</>;

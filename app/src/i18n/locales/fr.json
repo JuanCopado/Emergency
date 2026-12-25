@@ -170,12 +170,14 @@
   "drug": {
     "cautions": "Précautions et sécurité",
     "contraindications": "Contre-indications",
+    "contraindicationsNotListed": "Les contre-indications ne sont pas répertoriées dans ce calculateur ; consulter le RCP.",
+    "cautionsDuringAfter": "Précautions pendant et après la perfusion",
+    "moreCautionsBelow": "D'autres précautions figurent après le résultat : pendant la perfusion et après son arrêt.",
     "cautionGroups": {
       "before": "À vérifier avant de commencer",
       "limits": "Limites d'utilisation",
       "during": "Pendant la perfusion",
-      "after": "Après l'arrêt de la perfusion",
-      "excipients": "Excipients"
+      "after": "Après l'arrêt de la perfusion"
     }
   }
 }

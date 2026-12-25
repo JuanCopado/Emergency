@@ -160,12 +160,14 @@
     "workedExamplesNote": "Arithmetic references from the module (70 kg where weight-based) — not a patient prescription.",
     "cautions": "Cautions & safety",
     "contraindications": "Contraindications",
+    "contraindicationsNotListed": "Contraindications are not listed in this calculator; check the product information.",
+    "cautionsDuringAfter": "Cautions during and after the infusion",
+    "moreCautionsBelow": "More cautions follow the result: during the infusion and after stopping it.",
     "cautionGroups": {
       "before": "Check before starting",
       "limits": "Limits of use",
       "during": "During the infusion",
-      "after": "After stopping the infusion",
-      "excipients": "Excipients"
+      "after": "After stopping the infusion"
     },
     "source": "Source",
     "moduleRules": "Module rules (all agents)"
