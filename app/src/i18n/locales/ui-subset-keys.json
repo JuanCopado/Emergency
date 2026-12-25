@@ -204,5 +204,10 @@
   "drugNames.propofol",
   "drugNames.dexmedetomidine",
   "drugNames.midazolam",
-  "drugNames.ketamine"
+  "drugNames.ketamine",
+  "print.action",
+  "print.printedAt",
+  "print.noPatient",
+  "print.noRate",
+  "print.unsupported"
 ]

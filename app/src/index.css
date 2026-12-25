@@ -344,3 +344,43 @@ main section[id], main form[id] { scroll-margin-top: 6rem; }
   .heart-print-sheet dl dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .heart-print-sheet dl > div { break-inside: avoid; }
 }
+
+/* Infusion calculator: a sheet of its own, mounted only while the browser prints. */
+.calc-print-sheet { display: none; }
+@media print {
+  @page calculator-sheet { size: A4 portrait; margin: 14mm 12mm; }
+  html:has(> body > .calc-print-sheet), body:has(> .calc-print-sheet), .calc-print-sheet { page: calculator-sheet; }
+  body:has(> .calc-print-sheet) > :not(.calc-print-sheet) { display: none !important; }
+  .calc-print-sheet, .calc-print-sheet * { visibility: visible; color: #000 !important; }
+  .calc-print-sheet { display: block; background: #fff; font-size: 10pt; line-height: 1.3; overflow-wrap: anywhere; font-variant-ligatures: none; }
+  /* Lines hold isolated clinical text: without this, right-to-left ones would hug the left margin. */
+  .calc-print-sheet :is(p, li, td, h1, h2, h3, dt, dd) { unicode-bidi: isolate; text-align: start; }
+  .calc-print-frame { width: 100%; border-collapse: collapse; }
+  .calc-print-frame thead { display: table-header-group; }
+  .calc-print-sheet [data-print-running-notice] { font-size: 8.5pt; font-weight: 700; padding: 0 0 3mm; }
+  .calc-print-sheet [data-print-running-notice] > div { border-bottom: 1px solid #000; padding-bottom: 1.5mm; }
+  .calc-print-sheet h1 { font-size: 15pt; font-weight: 700; }
+  .calc-print-sheet h2 { font-size: 11.5pt; font-weight: 700; margin-top: 4mm; break-after: avoid; }
+  .calc-print-sheet h3 { font-weight: 700; margin-top: 2mm; break-after: avoid; }
+  .calc-print-sheet :is(ul, ol) { list-style-position: outside; padding-inline-start: 5mm; }
+  .calc-print-sheet ul { list-style-type: disc; }
+  .calc-print-sheet ol { list-style-type: decimal; }
+  .calc-print-sheet li { break-inside: avoid; margin-top: 1mm; }
+  .calc-print-sheet dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2mm; }
+  .calc-print-sheet dl > div { break-inside: avoid; }
+  .calc-print-sheet dt { font-size: 8.5pt; }
+  .calc-print-sheet dd { font-weight: 700; }
+  .calc-print-result { border: 2px solid #000; padding: 3mm; margin-top: 3mm; break-inside: avoid; }
+  .calc-print-sheet .calc-print-result h2 { margin-top: 0; }
+  .calc-print-figure { font-size: 22pt; font-weight: 700; line-height: 1.2; }
+  .calc-print-sheet button { display: none !important; }
+}
+
+/* A screen without a sheet used to print blank pages: it prints one line that says so. */
+.print-unsupported { display: none; }
+@media print {
+  body:not(:has(.clinical-guide-sheet, .clinical-module-sheet, .acute-print-sheet, .pediatric-print-sheet, .heart-print-sheet, .plan-print-root, .calc-print-sheet, [data-quick-reference])) {
+    & > :not(.print-unsupported) { display: none !important; }
+    & > .print-unsupported { display: block; visibility: visible; color: #000; font-size: 14pt; font-weight: 700; padding: 10mm; }
+  }
+}
