@@ -49,4 +49,28 @@ describe('calculadora · concentración personalizada al cambiar de fármaco', (
     expect(input('custom-amount').value).toBe('12.5');
     expect(input('custom-volume').value).toBe('250');
   });
+
+  // The two pairs of drugs whose loading dose shares a unit; between the others the field is rebuilt or disappears.
+  it.each([['levosimendan', 'milrinone'], ['milrinone', 'levosimendan'], ['midazolam', 'ketamine'], ['ketamine', 'midazolam']])('dosis de carga: un decimal a medio escribir no pasa de %s a %s', async (from, to) => {
+    await renderAt(`/calculator?drug=${from}`, at, 'en');
+    const field = () => input('bolus-check').closest('[data-numeric-scope]')!;
+    type('bolus-check', '6');
+    fireEvent.click(field().querySelector('button')!);
+    expect(input('bolus-check').value).toBe('6');
+    expect(field().querySelectorAll('input')).toHaveLength(2);
+
+    fireEvent.change(screen.getByTestId('calc-drug'), { target: { value: to } });
+    expect(input('bolus-check').value).toBe('');
+    expect(field().querySelectorAll('input')).toHaveLength(1);
+  });
+
+  it('la unidad de la cantidad propia se ajusta al pasar a un fármaco en unidades', async () => {
+    await renderAt('/calculator?drug=levosimendan', at, 'en');
+    custom();
+    type('custom-amount', '12.5');
+    fireEvent.change(screen.getByTestId('calc-drug'), { target: { value: 'vasopressin' } });
+    custom();
+    expect(input('custom-amount').value).toBe('');
+    expect((document.getElementById('custom-unit') as HTMLSelectElement).value).toBe('units');
+  });
 });

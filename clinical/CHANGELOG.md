@@ -80,7 +80,7 @@ The v1.32 draft adds a small-bowel bleeding diagnostic extension to the existing
 
 24/12/2026 · IMP-12 2I y app, borrador: [levosimendán](qa/LEVOSIMENDAN_CIERRE_FICHA_20261224.md) añade uso solo hospitalario, dilución previa, vía solo intravenosa, aviso de hipotensión y experiencia limitada en espera de trasplante (ficha, 4.2 y 4.4), en 14 idiomas. Sin cambio de dosis.
 
-25/12/2026 · Calculadora, borrador: al cambiar de fármaco se borran la cantidad y el volumen de la [concentración personalizada](qa/CALCULADORA_CONCENTRACION_PROPIA_20261225.md), que antes pasaban al fármaco siguiente. Sin cambio de dosis ni de fórmulas.
+25/12/2026 · Calculadora, borrador: al cambiar de fármaco se borran la cantidad y el volumen de la [concentración personalizada](qa/CALCULADORA_CONCENTRACION_PROPIA_20261225.md), que antes pasaban al fármaco siguiente, y la dosis de carga a medio escribir. Sin cambio de dosis ni de fórmulas.
 
 24/12/2026 · Revisión de evidencia, lote 4 de enero: seis módulos de infección, shock y trauma renovados, cinco hasta el 23/01/2027 y `urologic-emergencies` hasta el 24/03/2027, sin cambiar ninguna dosis de fármaco. La infección necrosante pasa a un límite de 6 h para operar, en lugar de 12 h; sepsis añade ARISE FLUIDS y las precisiones de SSC 2026, con el peso para calcular los 30 mL/kg también en el perfil v7 y el plan de la app; urología añade que la imagen no retrase la cirugía de la torsión probable; trauma añade los ensayos de sangre total prehospitalaria y el análisis de los 90 min del tranexámico. Decisiones N4-REF, PB-01, SEP-01, SEP-02, URO-01, TRA-01 y TRA-02: «SI». [Registro](qa/INFECTION_SHOCK_REFERENCE_REVIEW_20261224.md).
 
