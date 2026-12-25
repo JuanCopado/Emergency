@@ -941,6 +941,60 @@
       "https://www.rch.org.au/clinicalguide/guideline_index/Sickle_cell_disease/",
       "Dolor vasooclusivo. Morfina IV por dosis. La cita no fija un calendario automático de repetición.",
       "Dor vaso-oclusiva. Morfina IV por dose. A referência não define um esquema automático de repetição."
+    ],
+    [
+      "aef5aca2419798",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022858/",
+      "Guía internacional 2023 · Neutropenia febril, tratamiento inicial · posición distinta de RCH",
+      "Orientação internacional 2023 · Neutropenia febril, tratamento inicial · posição distinta da RCH"
+    ],
+    [
+      "ded1d6cbc9d820",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022858/",
+      "Guía internacional 2023 · Ajuste y suspensión del antibiótico · decide oncología",
+      "Orientação internacional 2023 · Ajuste e suspensão do antibiótico · decide a oncologia"
+    ],
+    [
+      "374df2e7630d9d",
+      "https://doi.org/10.1111/bjh.70092",
+      "BSH 2025 · Lisis tumoral en niños · definición y prevención",
+      "BSH 2025 · Lise tumoral em crianças · definição e prevenção"
+    ],
+    [
+      "a23305e84bc8ed",
+      "https://doi.org/10.1111/bjh.70092",
+      "BSH 2025 · Lisis tumoral establecida en niños · hidratación y rasburicasa",
+      "BSH 2025 · Lise tumoral estabelecida em crianças · hidratação e rasburicase"
+    ],
+    [
+      "ef3700ff417e37",
+      "https://www.england.nhs.uk/wp-content/uploads/2025/09/Harm-from-delayed-administration-of-rasburicase-for-tumour-lysis-syndrome-NatPSA-2025-005-NHSPS.pdf",
+      "NHS England NatPSA/2025/005 · Daño por retraso de la rasburicasa",
+      "NHS England NatPSA/2025/005 · Dano por atraso da rasburicase"
+    ],
+    [
+      "ce0ea06122bc17",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123041/",
+      "Guía francesa 2025 · Crisis vasooclusiva en niños · analgesia, líquidos y oxígeno",
+      "Orientação francesa 2025 · Crise vaso-oclusiva em crianças · analgesia, fluidos e oxigénio"
+    ],
+    [
+      "944d235432bc30",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123041/",
+      "Guía francesa 2025 · Síndrome torácico agudo en niños",
+      "Orientação francesa 2025 · Síndrome torácica aguda em crianças"
+    ],
+    [
+      "a6b9c01cc39419",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123041/",
+      "Guía francesa 2025 · Transfusión, secuestro esplénico, ictus y priapismo",
+      "Orientação francesa 2025 · Transfusão, sequestração esplénica, AVC e priapismo"
+    ],
+    [
+      "64c3033a0f9990",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13487680/",
+      "McMaster 2026 · Hemorragia crítica en trombocitopenia inmune, niños",
+      "McMaster 2026 · Hemorragia crítica na trombocitopenia imune, crianças"
     ]
   ],
   "pediatric-drowning-hypothermia": [
@@ -1087,6 +1141,30 @@
       "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
       "Plan individual, control de glucemia y límite de aumento de sodio en 24 horas. La cita no compara regímenes de otros centros.",
       "Plano individual, controlo da glicemia e limite de subida do sódio em 24 horas. A referência não compara esquemas de outros centros."
+    ],
+    [
+      "4504e09f92a632",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646833/",
+      "BSPED 2023 · Hidrocortisona por edad o peso, Reino Unido · no mezclar con RCH",
+      "BSPED 2023 · Hidrocortisona por idade ou peso, Reino Unido · não misturar com RCH"
+    ],
+    [
+      "42f3248dbcb2bf",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646833/",
+      "BSPED 2023 · Glucosa, bolo y mantenimiento en crisis suprarrenal",
+      "BSPED 2023 · Glicose, bólus e manutenção na crise suprarrenal"
+    ],
+    [
+      "d8ad793e44bfe4",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
+      "RCH · Tramos de edad de la hidrocortisona · hueco entre 2 y 3 años",
+      "RCH · Faixas etárias da hidrocortisona · lacuna entre 2 e 3 anos"
+    ],
+    [
+      "276f5a2c52ca0f",
+      "https://cima.aemps.es/cima/dochtml/ft/28824/FT_28824.html",
+      "Ficha española · Actocortina 75 mg · contenido real de hidrocortisona",
+      "Ficha espanhola · Actocortina 75 mg · teor real de hidrocortisona"
     ]
   ],
   "pediatric-burns": [
