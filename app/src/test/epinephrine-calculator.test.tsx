@@ -100,10 +100,10 @@ describe('IMP-12 2A D3 · invariantes numéricos de adrenalina', () => {
     fireEvent.change(screen.getByTestId('calc-dose'), { target: { value: '0.05' } });
     expect(screen.getByTestId('rate-display').textContent).toMatch(/5[.,]3/);
     const result = screen.getByTestId('calc-result').textContent;
-    expect(result).toContain('5,25 mL/h');
-    expect(result).toContain('0,05 mcg/kg/min × 70 kg = 3,5 mcg/min');
-    expect(result).toContain('3,5 mcg/min × 60 min/h = 210 mcg/h');
-    expect(result).toContain('210 mcg/h ÷ 40 mcg/mL = 5,25 mL/h');
+    expect(result).toContain('5.25 mL/h');
+    expect(result).toContain('0.05 mcg/kg/min × 70 kg = 3.5 mcg/min');
+    expect(result).toContain('3.5 mcg/min × 60 min/h = 210 mcg/h');
+    expect(result).toContain('210 mcg/h ÷ 40 mcg/mL = 5.25 mL/h');
   });
 });
 

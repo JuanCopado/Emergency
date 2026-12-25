@@ -1,9 +1,10 @@
+import {wireValues} from './numeric-transport-oracle';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import PediatricOutpatient from '../pages/PediatricOutpatient';
 import { findRegimen, pediatricCatalog, type Fields } from '../pediatrics/catalog';
-import { ageRestriction, calculatePlan, checkedHistory, confirmedBatch, curatedPlanGroups, defaultAntipyretics, parsePlanAge, patientNumberFields, planLines, planReviewable,
-  sharedFacts, snapshotPlan, type Answers, type Line } from '../pediatrics/batchPlan';
+import { ageRestriction, calculatePlan, checkedHistory, confirmedBatch as structuredConfirmedBatch, curatedPlanGroups, defaultAntipyretics, parsePlanAge, patientNumberFields, planLines, planReviewable,
+  sharedFacts, snapshotPlan as structuredSnapshotPlan, type Answers, type Line } from '../pediatrics/batchPlan';
 import { renderAt } from './render';
 
 const amoxicillin = 'amoxicillin-aom';
@@ -231,7 +232,7 @@ const confirmContext = () => screen.getByRole('checkbox', { name: /He valorado l
 describe('plan through the development entry point', () => {
   it('sends three reciprocal lines after one confirmation, labels PRN, and clears results when the product changes', async () => {
     const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
-      const input = JSON.parse(String(init?.body));
+      const input = wireValues(JSON.parse(String(init?.body)));
       const isPain = input.regimen_id !== amoxicillin;
       return answer(mockCalculation(input.regimen_id, { volume_per_dose: {
         exact_ml: 0.123, concentration_mg_per_ml: input.product.concentration_mg_per_ml,
@@ -267,7 +268,7 @@ describe('plan through the development entry point', () => {
     calculate();
     await screen.findByRole('table', { name: 'Cálculos de las pautas elegidas' });
     expect(fetcher).toHaveBeenCalledTimes(3);
-    expect(fetcher.mock.calls.map(([, init]) => JSON.parse(String(init?.body))).map(body => [
+    expect(fetcher.mock.calls.map(([, init]) => wireValues(JSON.parse(String(init?.body)))).map(body => [
       body.regimen_id, body.patient.active_medications, body.source_revision,
     ])).toEqual([
       [amoxicillin, ['paracetamol', 'ibuprofen'], pediatricCatalog.source_revision],
@@ -392,3 +393,6 @@ describe('plan through the development entry point', () => {
     expect(screen.queryByRole('button', { name: /Plan pediátrico por patología/ })).not.toBeInTheDocument();
   });
 });
+
+const snapshotPlan:typeof structuredSnapshotPlan=(...args)=>wireValues(structuredSnapshotPlan(...args));
+const confirmedBatch:typeof structuredConfirmedBatch=(...args)=>wireValues(structuredConfirmedBatch(...args));

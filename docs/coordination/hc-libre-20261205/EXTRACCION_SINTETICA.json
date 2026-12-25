@@ -909,7 +909,101 @@
       }
     ]
   },
-  "discordancias": [],
+  "discordancias": [
+    {
+      "code": "number_ambiguous",
+      "severity": "warn",
+      "params": {
+        "name": "Hb",
+        "value": "13,2"
+      },
+      "itemKeys": [
+        "aportacion-1:labs:9e1460c0"
+      ],
+      "docIds": [
+        "aportacion-1"
+      ],
+      "material": true
+    },
+    {
+      "code": "number_ambiguous",
+      "severity": "warn",
+      "params": {
+        "name": "Leucocitos",
+        "value": "11,4"
+      },
+      "itemKeys": [
+        "aportacion-1:labs:9e1460c0"
+      ],
+      "docIds": [
+        "aportacion-1"
+      ],
+      "material": true
+    },
+    {
+      "code": "number_ambiguous",
+      "severity": "warn",
+      "params": {
+        "name": "K",
+        "value": "4,9"
+      },
+      "itemKeys": [
+        "aportacion-1:labs:95b801d1"
+      ],
+      "docIds": [
+        "aportacion-1"
+      ],
+      "material": true
+    },
+    {
+      "code": "number_ambiguous",
+      "severity": "warn",
+      "params": {
+        "name": "Creatinina",
+        "value": "1,3"
+      },
+      "itemKeys": [
+        "aportacion-1:labs:95b801d1"
+      ],
+      "docIds": [
+        "aportacion-1"
+      ],
+      "material": true
+    },
+    {
+      "code": "number_ambiguous",
+      "severity": "warn",
+      "params": {
+        "name": "INR",
+        "value": "1,1"
+      },
+      "itemKeys": [
+        "aportacion-1:labs:781ffd8a"
+      ],
+      "docIds": [
+        "aportacion-1"
+      ],
+      "material": true
+    },
+    {
+      "code": "fact_reconciliation",
+      "severity": "alert",
+      "material": true,
+      "params": {
+        "field": "creatinine",
+        "status": "conflicted",
+        "candidate": "",
+        "options": "",
+        "superseded": ""
+      },
+      "itemKeys": [
+        "aportacion-1:labs:95b801d1"
+      ],
+      "docIds": [
+        "aportacion-1"
+      ]
+    }
+  ],
   "contrato_planes": {
     "contract": {
       "id": "emergency.hc-libre.plan-input",
@@ -922,7 +1016,7 @@
     "history_schema": "emergency.hc-libre.structured-history/0.1.0",
     "history_version": "hc-5ca75839",
     "episode": "episode-local",
-    "review_hash": "rv-310cc3ba",
+    "review_hash": "rv-ec9df44b",
     "clinical_status": "CLINICALLY_PENDING",
     "release": "NO_GO_CLINICAL_RELEASE",
     "demographics": {
@@ -1924,7 +2018,7 @@
       {
         "field": "age",
         "state": "single",
-        "value": "68",
+        "value": null,
         "candidate": "68",
         "options": [
           "68"
@@ -1934,7 +2028,30 @@
           "f-9f3a149e"
         ],
         "superseded_fact_ids": [],
-        "calc_allowed_by_history": true
+        "calc_allowed_by_history": false,
+        "numeric_observations": [
+          {
+            "value": "68",
+            "original_value": "68",
+            "written": "68 años",
+            "literal": "Varón de 68 años que acude por dolor torácico opresivo de 2 horas de evolución, irradiado a brazo izquierdo, con cortejo vegetativo.",
+            "doc": "aportacion-2",
+            "source_id": "aportacion-2:chief:578fa6b5",
+            "offset": 9,
+            "quantities": [
+              {
+                "schema": "clinical-decimal/v1",
+                "whole": "68",
+                "fraction": "",
+                "unit": "years",
+                "origin": {
+                  "kind": "validated_text",
+                  "raw": "68"
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "field": "bp",
@@ -1949,7 +2066,40 @@
           "f-84e37f81"
         ],
         "superseded_fact_ids": [],
-        "calc_allowed_by_history": true
+        "calc_allowed_by_history": true,
+        "numeric_observations": [
+          {
+            "value": "158/92",
+            "original_value": "158/92",
+            "written": "158/92 mmHg",
+            "literal": "TA 158/92 mmHg, FC 104 lpm, FR 20 rpm, SatO2 95%, Tª 36,8 ºC.",
+            "doc": "aportacion-2",
+            "source_id": "aportacion-2:vitals:8d9b2505",
+            "offset": 460,
+            "quantities": [
+              {
+                "schema": "clinical-decimal/v1",
+                "whole": "158",
+                "fraction": "",
+                "unit": "mmHg",
+                "origin": {
+                  "kind": "validated_text",
+                  "raw": "158"
+                }
+              },
+              {
+                "schema": "clinical-decimal/v1",
+                "whole": "92",
+                "fraction": "",
+                "unit": "mmHg",
+                "origin": {
+                  "kind": "validated_text",
+                  "raw": "92"
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "field": "glucose",
@@ -1962,23 +2112,75 @@
         "fingerprint": "glucose-eb9199f7",
         "fact_ids": [],
         "superseded_fact_ids": [],
-        "calc_allowed_by_history": true
+        "calc_allowed_by_history": true,
+        "numeric_observations": [
+          {
+            "value": "210 mg/dl",
+            "original_value": "210 mg/dl",
+            "written": "210 mg/dL",
+            "literal": "Glucosa 210 mg/dL (VR 70-110), creatinina 1,3 mg/dL, urea 48 mg/dL, Na 136 mmol/L, K 4,9 mmol/L.",
+            "doc": "aportacion-1",
+            "source_id": "aportacion-1:labs:95b801d1",
+            "offset": 70,
+            "quantities": [
+              {
+                "schema": "clinical-decimal/v1",
+                "whole": "210",
+                "fraction": "",
+                "unit": "mg/dL",
+                "origin": {
+                  "kind": "validated_text",
+                  "raw": "210"
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "field": "creatinine",
-        "state": "single",
-        "value": "1.3 mg/dl",
-        "candidate": "1.3 mg/dl",
-        "options": [
-          "1.3 mg/dl"
-        ],
-        "fingerprint": "creatinine-cecd6c88",
+        "state": "conflicted",
+        "value": null,
+        "candidate": null,
+        "options": [],
+        "fingerprint": "creatinine-b681391a",
         "fact_ids": [],
         "superseded_fact_ids": [],
-        "calc_allowed_by_history": true
+        "calc_allowed_by_history": false
       }
     ],
-    "open_conflicts": [],
+    "open_conflicts": [
+      {
+        "code": "number_ambiguous",
+        "material": true,
+        "fact_ids": []
+      },
+      {
+        "code": "number_ambiguous",
+        "material": true,
+        "fact_ids": []
+      },
+      {
+        "code": "number_ambiguous",
+        "material": true,
+        "fact_ids": []
+      },
+      {
+        "code": "number_ambiguous",
+        "material": true,
+        "fact_ids": []
+      },
+      {
+        "code": "number_ambiguous",
+        "material": true,
+        "fact_ids": []
+      },
+      {
+        "code": "fact_reconciliation",
+        "material": true,
+        "fact_ids": []
+      }
+    ],
     "receipt": {
       "reviewed": false,
       "episode": null,
@@ -1987,6 +2189,6 @@
       "reviewer_role": null,
       "rejection": null
     },
-    "content_hash": "11749abd"
+    "content_hash": "5bc70629"
   }
 }

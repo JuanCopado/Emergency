@@ -1,8 +1,10 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import {wireValues} from './numeric-transport-oracle';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
-import TherapeuticFlowPanel, { EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, ReconciliationRules, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts, type FlowResult } from '../clinical-note/TherapeuticFlowPanel';
-import { alertKindText } from '../clinical-note/TherapeuticFlowPanel';
+import { describe, expect, it, vi } from 'vitest';
+import TherapeuticFlowPanel, { DoseConfirmation, EMPTY_FLOW_PREP, FlowAlertList, FlowTests, InfusionProposal, PlanDiff, ReconciliationRules, mergeInfusionPatch, alertAffectsSection, alertStateText, completenessText, flowPrepCheck, sortAlerts, type FlowResult } from '../clinical-note/TherapeuticFlowPanel';
+import { alertKindText, type InfusionPatch } from '../clinical-note/TherapeuticFlowPanel';
 import { THERAPY_COPY } from '../clinical-note/therapyCopy';
 import type { FlowAlert, TherapeuticFlow, TherapeuticFlowResponse, TherapeuticPlan } from '../clinical-note/types';
 import i18n from '../i18n';
@@ -196,29 +198,84 @@ describe('therapeutic flow panel helpers', () => {
     expect(partial.facts).toBeUndefined();
     expect(partial.invalid).toEqual({ amount: false, volume: false });
     const full = flowPrepCheck({ ...EMPTY_FLOW_PREP, amount_mg: '1', final_volume_ml: '100', diluent: 'glucose 5%', product_reference: 'synthetic product' });
-    expect(full.facts?.infusion_preparation).toMatchObject({ drug: 'isoprenaline', amount_mg: 1, final_volume_ml: 100, product_verified: false });
+    expect(wireValues(full.facts?.infusion_preparation)).toMatchObject({ drug: 'isoprenaline', amount_mg: 1, final_volume_ml: 100, product_verified: false });
   });
 });
 
+const INITIAL = (JSON.parse(readFileSync('../clinical/tests/fixtures/narrative-measurement-cases.json', 'utf8')) as { dose_initial: string[] }).dose_initial;
 const recognized: TherapeuticFlow['recognized'] = {
   query: '', drug: null, age_years: null, weight_kg: null, diagnosis: null, unknown_drug_request: false,
 };
 
-async function renderFlowResult(response: TherapeuticFlowResponse, language: keyof typeof THERAPY_COPY) {
+async function renderFlowResult(response: TherapeuticFlowResponse, language: keyof typeof THERAPY_COPY, weight_kg: number | null = null, years: number | null = null, onInfusion: (patch: InfusionPatch) => void = () => {}) {
   await i18n.changeLanguage(language);
   const result: FlowResult = {
     query: '', queryInput: '', response,
-    request: { note: {} as FlowResult['request']['note'], intent: {}, context: { weight_kg: null, allergies_reviewed: false } },
+    request: { note: { encounter: { age: { years, months: null } } } as FlowResult['request']['note'], intent: {}, context: { weight_kg, allergies_reviewed: false } },
     snapshot: 'synthetic', selection: { label: '', module_id: null, selection: 'manual' },
   };
   const noop = () => {};
   render(<SettingsProvider><TherapeuticFlowPanel query="" onQuery={noop} canRun busy={false} onRun={noop}
     diagnosisStatus="established" onDiagnosisStatus={noop} prep={EMPTY_FLOW_PREP} onPrep={noop} prepVisible={false}
-    onInfusion={noop} result={result} stale={false} currentPlan={null} canApply applyReplaces={false} onApply={noop}/></SettingsProvider>);
+    onInfusion={onInfusion} result={result} stale={false} currentPlan={null} canApply applyReplaces={false} onApply={noop}/></SettingsProvider>);
   return within(screen.getByTestId('flow-result'));
 }
 
 describe('therapeutic flow result', () => {
+  it.each(['es', 'en', 'pt', 'zh'] as const)('says in %s that a weight read from the text is not used until it is entered', async language => {
+    const response: TherapeuticFlowResponse = { blocked: false, issues: [], plan: null, flow: { completeness: 'missing_data', recognized: { ...recognized, weight_kg: 72 } } };
+    const read = await renderFlowResult(response, language);
+    expect(read.getByTestId('flow-recognized')).toHaveTextContent(`72 (${THERAPY_COPY[language].flowWeightNotUsed})`);
+    cleanup();
+    const entered = await renderFlowResult(response, language, 72);
+    expect(entered.getByTestId('flow-recognized')).not.toHaveTextContent(THERAPY_COPY[language].flowWeightNotUsed);
+  });
+
+  it.each(['es', 'en', 'pt', 'zh'] as const)('says in %s that an age read from the text is not used until it is entered', async language => {
+    const response: TherapeuticFlowResponse = { blocked: false, issues: [], plan: null, flow: { completeness: 'missing_data', recognized: { ...recognized, age_years: 80 } } };
+    const read = await renderFlowResult(response, language);
+    expect(read.getByTestId('flow-recognized')).toHaveTextContent(THERAPY_COPY[language].flowAgeNotUsed);
+    cleanup();
+    const entered = await renderFlowResult(response, language, null, 80);
+    expect(entered.getByTestId('flow-recognized')).not.toHaveTextContent(THERAPY_COPY[language].flowAgeNotUsed);
+  });
+
+  it.each(['es', 'en', 'pt', 'zh'] as const)('offers in %s the dose read from the text and sends it only when the physician confirms it', async language => {
+    const onInfusion = vi.fn();
+    const refused: TherapeuticFlowResponse = { blocked: true, issues: [{ code: 'FLOW_DOSE_CONFIRMATION_REQUIRED', severity: 'REVIEW', message: 'SYNTHETIC' }], plan: null, flow: { completeness: 'missing_data', recognized: { ...recognized, drug: 'isoprenaline', requested_dose_mcg_min: 10 }, dose_to_confirm: { value: 10, unit: 'microgram/min', origin: 'request_text' } } };
+    const read = await renderFlowResult(refused, language, null, null, onInfusion);
+    const box = within(read.getByTestId('flow-dose-confirm'));
+    expect(box.getByText(THERAPY_COPY[language].flowDoseNotUsed)).toBeVisible();
+    expect(onInfusion).not.toHaveBeenCalled();
+    fireEvent.click(box.getByRole('button', { name: THERAPY_COPY[language].flowDoseConfirm.replace('{dose}', '10') }));
+    expect(onInfusion).toHaveBeenCalledExactlyOnceWith({ dose_mcg_min: 10 });
+    cleanup();
+    // A dose that is written and not understood is asked for in the language of the screen, and none is offered.
+    const unread = await renderFlowResult({ ...refused, issues: [{ code: 'FLOW_DOSE_REWRITE_REQUIRED', severity: 'REVIEW', message: 'SYNTHETIC' }], flow: { ...refused.flow, dose_to_confirm: undefined, recognized: { ...recognized, drug: 'isoprenaline' } } }, language);
+    expect(unread.getByText(THERAPY_COPY[language].flowDoseRewrite)).toBeVisible();
+    expect(unread.queryByTestId('flow-dose-confirm')).toBeNull();
+    cleanup();
+    // Any other refusal offers no dose, even with one recognised.
+    const other = await renderFlowResult({ ...refused, issues: [{ code: 'OTHER', severity: 'STOP', message: 'SYNTHETIC' }] }, language);
+    expect(other.queryByTestId('flow-dose-confirm')).toBeNull();
+  });
+
+  it.each(['es', 'en', 'pt', 'zh'] as const)('offers in %s the initial dose beside the whole request and says that it was not read from it', async language => {
+    const c = THERAPY_COPY[language];
+    for (const query of INITIAL) {
+      const onInfusion = vi.fn();
+      render(<DoseConfirmation dose={{ value: 5, unit: 'microgram/min', origin: 'emergency_initial' }} query={`${query},\n  BAV completo`} c={c} locale={language} disabled={false} onConfirm={onInfusion}/>);
+      expect(screen.getByTestId('flow-dose-quote').textContent).toBe(`«${query}, BAV completo»`);
+      const box = within(screen.getByTestId('flow-dose-confirm'));
+      expect(box.getByText(c.flowDoseInitial.replace('{dose}', '5'))).toBeVisible();
+      expect(box.queryByText(c.flowDoseNotUsed)).toBeNull();
+      expect(onInfusion).not.toHaveBeenCalled();
+      fireEvent.click(box.getByRole('button', { name: c.flowDoseConfirm.replace('{dose}', '5') }));
+      expect(onInfusion).toHaveBeenCalledExactlyOnceWith(5);
+      cleanup();
+    }
+  });
+
   it('announces a blocked result once and retains the original issues with their direction', async () => {
     const messages = ['ملاحظة اختبار رقم 12.\nراجع المرجع رقم 45.', 'Synthetic server issue: X-45.'];
     const flow = await renderFlowResult({
@@ -237,8 +294,8 @@ describe('therapeutic flow result', () => {
   });
 
   it.each([
-    ['es', '1,234567 mg en 123,456789 mL de'],
-    ['pt', '1,234567 mg em 123,456789 mL de'],
+    ['es', '1.234567 mg en 123.456789 mL de'],
+    ['pt', '1.234567 mg em 123.456789 mL de'],
     ['en', '1.234567 mg in 123.456789 mL of'],
     ['zh', '1.234567 mg，123.456789 mL'],
   ] as const)('shows the returned preparation recipe and its full precision in %s', async (language, recipe) => {
@@ -275,6 +332,12 @@ const proposal = {
 } as unknown as NonNullable<TherapeuticFlow['infusion_proposal']>;
 
 describe('infusion proposal and recorded tests', () => {
+  it('N6: explicit zero dose reaches the unchanged nonnegative server contract, while negative remains blocked',()=>{
+    const changes:unknown[]=[];render(<InfusionProposal proposal={proposal} c={c} locale="es" busy={false} onChange={patch=>changes.push(patch)}/>);
+    fireEvent.change(screen.getByLabelText(c.infusionDoseInput),{target:{value:'0'}});expect(screen.getByRole('button',{name:c.infusionApplyInputs})).toBeEnabled();fireEvent.click(screen.getByRole('button',{name:c.infusionApplyInputs}));expect(wireValues(changes)[0]).toMatchObject({dose_mcg_min:0});
+    fireEvent.change(screen.getByLabelText(c.infusionDoseInput),{target:{value:'-1'}});expect(screen.getByRole('button',{name:c.infusionApplyInputs})).toBeDisabled();
+  });
+
   it('shows the service values without computing a rate and asks for a volume', () => {
     const changes: unknown[] = [];
     render(<InfusionProposal proposal={proposal} c={c} locale="es" busy={false} onChange={patch => changes.push(patch)} />);
@@ -282,7 +345,7 @@ describe('infusion proposal and recorded tests', () => {
     expect(screen.getByTestId('flow-infusion-not-evaluable')).toBeTruthy();
     expect(screen.getByText(c.infusionChooseVolume)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /^100 mL/ }));
-    expect(changes).toEqual([{ final_volume_ml: 100 }]);
+    expect(wireValues(changes)).toEqual([{ final_volume_ml: 100 }]);
   });
 
   it('offers x1, x2 and x4 from an explicit base amount and never sends a computed amount', () => {
@@ -291,7 +354,7 @@ describe('infusion proposal and recorded tests', () => {
     const group = screen.getByTestId('flow-infusion-multiplier');
     expect(within(group).getAllByRole('button').map(b => b.textContent)).toEqual(['×1', '×2', '×4']);
     fireEvent.click(within(group).getByRole('button', { name: '×4' }));
-    expect(changes).toEqual([{ base_amount_mg: 1, concentration_multiplier: 4 }]);
+    expect(wireValues(changes)).toEqual([{ base_amount_mg: 1, concentration_multiplier: 4 }]);
   });
 
   it('merges multiplier and explicit amount patches without conflicting fields', () => {
@@ -300,19 +363,19 @@ describe('infusion proposal and recorded tests', () => {
     expect(mergeInfusionPatch({ final_volume_ml: 100, base_amount_mg: 1, concentration_multiplier: 2 }, { dose_mcg_min: 6 })).toEqual({ final_volume_ml: 100, base_amount_mg: 1, concentration_multiplier: 2, dose_mcg_min: 6 });
   });
 
-  it('blocks a non-positive or non-numeric dose, amount or custom volume', () => {
+  it('blocks a negative or non-numeric dose, amount or custom volume', () => {
     const changes: unknown[] = [];
     render(<InfusionProposal proposal={proposal} c={c} locale="es" busy={false} onChange={patch => changes.push(patch)} />);
     const [dose, amount, custom] = screen.getAllByRole('textbox') as HTMLInputElement[];
-    fireEvent.change(dose as HTMLInputElement, { target: { value: '0' } });
+    fireEvent.change(dose as HTMLInputElement, { target: { value: '-1' } });
     fireEvent.change(amount as HTMLInputElement, { target: { value: 'x' } });
     fireEvent.change(custom as HTMLInputElement, { target: { value: '-3' } });
     expect(screen.getAllByRole('alert').length).toBeGreaterThanOrEqual(3);
     expect(screen.getByRole('button', { name: c.infusionUseCustom }).hasAttribute('disabled')).toBe(true);
-    expect(changes).toEqual([]);
+    expect(wireValues(changes)).toEqual([]);
     fireEvent.change(custom as HTMLInputElement, { target: { value: '150' } });
     fireEvent.click(screen.getByRole('button', { name: c.infusionUseCustom }));
-    expect(changes).toEqual([{ final_volume_ml: 150 }]);
+    expect(wireValues(changes)).toEqual([{ final_volume_ml: 150 }]);
   });
 
   it('renders registered tests as recorded, without reinterpretation', () => {

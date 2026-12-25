@@ -26,13 +26,13 @@ it('displays source-specific output and invalidates it when a value or reference
   fireEvent.click(screen.getByRole('button', { name: 'Comparar' }));
   let result = screen.getByRole('region', { name: 'Equivalencias aproximadas' });
   expect(result).toHaveTextContent('Endotext 2018');
-  expect(within(result).getByText('0,75')).toBeVisible();
+  expect(within(result).getByText('0.75')).toBeVisible();
   select('Referencia de equivalencia', 'ese-es-2024');
   expect(screen.queryByRole('region', { name: 'Equivalencias aproximadas' })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Comparar' }));
   result = screen.getByRole('region', { name: 'Equivalencias aproximadas' });
   expect(result).toHaveTextContent('ESE / Endocrine Society 2024');
-  expect(within(result).getAllByText('0,5')).toHaveLength(2);
+  expect(within(result).getAllByText('0.5')).toHaveLength(2);
   select('Cantidad en mg', '1e-9999');
   fireEvent.click(screen.getByRole('button', { name: 'Comparar' }));
   expect(screen.getByRole('alert')).toHaveTextContent('cantidad positiva y finita');

@@ -1,10 +1,13 @@
+import {ClinicalNumericInput} from '../components/ClinicalNumericInput';
+import {numericText,numericTransport,type NumericEntry,type ClinicalDecimal} from '../lib/clinicalNumber';
+import {parseDecimal} from '../lib/format';
 import {isCardiovascularGuide} from './cardiovascularGuides';
 import {sncBAllergyHistoryKey} from './sncB';
 import {vancomycinReviewIssue,trandateChecks,trandateIssue,noridem,additionalCoverage,isModerate,moderateCheck,adjunctFor,regimens,prophylaxis} from './guideRegimens';
 import {SncBControls} from './SncBControls';
 import {RegimenDetails} from './RegimenDetails';
 import {guideLabels} from './guideLabels';
-import {peripheralFields,braunContraindications,checkKclReview,kclProducts} from './kclReview';
+import {peripheralFields,kclNumericUnits,braunContraindications,checkKclReview,kclProducts} from './kclReview';
 import {guideChoices,isVaricealFocus} from './guideInterventions';
 import {compareSample,sampleOrigins} from './guidePotassium';
 import {Link} from 'react-router-dom';
@@ -25,7 +28,7 @@ import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanRe
 
 type Props={id:GuideKey;episode:EpisodePlanFacts;onExit:()=>void};
 type Answers=Record<string,'yes'|'no'|undefined>;
-type Fields=Record<string,string|boolean>;
+type Fields=Record<string,string|boolean|Record<string,ClinicalDecimal>>;
 
 export default function GuideEpisode({id,episode,onExit}:Props){
   const {i18n}=useTranslation();
@@ -82,6 +85,13 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
   const [saved,write]=usePlanContext<Fields>(id,{});
   const revision=String(draft.adultPlanRevision);
   const fields:Fields=saved.revision===revision?saved:{};
+  const entries=fields.numericEntries&&typeof fields.numericEntries==='object'?fields.numericEntries:{};
+  const readNumeric=(field:string,unit:string):NumericEntry=>entries[field]?.unit===unit&&numericText(entries[field]!)===fields[field]?entries[field]!:String(fields[field]??'');
+  const writeNumeric=(field:string,value:NumericEntry,unit:string,resets:Fields={})=>{
+    const next={...entries},entry=numericTransport(value,{unit});
+    if(entry)next[field]=entry;else delete next[field];
+    write({...fields,...resets,[field]:numericText(value),numericEntries:next,safety:false,revision});
+  };
   const branches=guideBranches(id);
   const selected=branches.find(b=>b.id===fields.branch);
   const checks=selected?.checks??[];
@@ -91,7 +101,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
     const answer=fields['check'+i];
     if(answer==='yes'||answer==='no')answers[check]=answer;
   });
-  const sample={value:String(fields.value??''),unit:String(fields.unit??''),
+  const sample={numericEntries:entries,value:String(fields.value??''),unit:String(fields.unit??''),
     lower:String(fields.lower??''),upper:String(fields.upper??''),origin:String(fields.origin??''),
     date:String(fields.date??''),time:String(fields.time??'')};
   const history=episode.reviewLiterals?.length?episode.reviewLiterals:[{text:episode.caseText,document:'Historia'}];
@@ -99,7 +109,14 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
   // Retain exclusions only within this episode revision. An edit never restores a confirmation.
   const reasons=Object.entries(fields).filter(([field,value])=>field.startsWith('reason:')&&value!=='');
   const exclusions=Object.fromEntries(reasons.filter(([,value])=>value===contraindicated));
-  const editSample=(field:string,value:string)=>write({...sample,...exclusions,[field]:value,branch:selected?.id??'',revision});
+  const editSample=(field:string,value:string)=>{
+    const next={...entries},raw:Record<string,string>={};
+    if(field==='unit')for(const key of ['value','lower','upper']){
+      const saved=next[key];if(saved)raw[key]=saved.origin.kind==='decimal_control'?numericText(saved):saved.origin.raw;
+      delete next[key];
+    }
+    write({...sample,...raw,numericEntries:next,...exclusions,[field]:value,branch:selected?.id??'',revision});
+  };
   const choices=guideChoices(selected?.id??'');
   const option=choices.find(c=>c.id===fields.option);
   const focus=choices.find(c=>isVaricealFocus(c.id)&&c.id===fields.focus);
@@ -109,7 +126,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
     .map(([field,value])=>[field.slice(7),String(value)]));
   const reasonCount=Object.keys(considered).length;
   const severeAssertion:Fields=fields.vanSevereAllergy==='yes'?{vanSevereAllergy:'yes',vanAllergyHistory:String(fields.vanAllergyHistory??'')}:{};
-  const selection={
+  const selection={numericEntries:entries,
     trandateAirway:String(fields.trandateAirway??''),trandateCardiac:String(fields.trandateCardiac??''),
     ampBase:String(fields.ampBase??''),ampCount:String(fields.ampCount??''),ampDaily:String(fields.ampDaily??''),
     moderate:fields.moderate===true,listeria:fields.listeria===true,resistance:fields.resistance===true,
@@ -186,7 +203,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
         <div className="grid gap-2 sm:grid-cols-3">
           {(['value','lower','upper'] as const).map((field,i)=><label key={field}>
             {['Potasio medido','Límite inferior del laboratorio','Límite superior del laboratorio'][i]}
-            <input className="input" inputMode="decimal" value={sample[field]} onChange={e=>editSample(field,e.target.value)}/>
+            <ClinicalNumericInput retainSourceTextOnUnitChange className="input" aria-label={['Potasio medido','Límite inferior del laboratorio','Límite superior del laboratorio'][i]} scope={`guide:${id}:sample:${field}`} contract={{unit:sample.unit,minimum:'0',exclusiveMinimum:true}} value={readNumeric(field,sample.unit)} onChange={value=>writeNumeric(field,value,sample.unit,{reviewedSample:'',optionReviewed:false,reviewedRegimen:''})}/>
           </label>)}
         </div>
         {['mmol/L','mEq/L'].map(unit=><label key={unit} className="me-4">
@@ -308,8 +325,8 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
             </label>)}
           </fieldset>}
           {profile.product&&peripheralFields.map(([field,label])=><label key={field} className="block">{label}
-            <input className="input" inputMode="decimal" value={selection[field]} maxLength={6}
-              onChange={e=>write({...fields,[field]:e.target.value,reviewedRegimen:'',optionReviewed:false,safety:false})}/>
+            <ClinicalNumericInput className="input" aria-label={label} scope={`guide:${id}:${field}`} contract={{unit:kclNumericUnits[field],precision:2,minimum:'0',exclusiveMinimum:true}} value={readNumeric(field,kclNumericUnits[field])}
+              onChange={value=>writeNumeric(field,value,kclNumericUnits[field],{reviewedRegimen:'',optionReviewed:false})}/>
           </label>)}
           <label className="block"><input type="checkbox" checked={selection.reviewedRegimen===profile.id}
             disabled={!!profile.trandate&&!!trandateIssue(selection,episode.allergies)||id==='tension-pneumothorax'&&!!pleuralIssue(selected?.id??'',selection)||!!profile.option&&!selection.confirmed||!!profile.eligible&&!profile.eligible(episode,sample)}
@@ -326,10 +343,9 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
         {p.id==='listeria'&&<>
           {([['ampBase','Noridem · pauta habitual antes del ajuste (g/día)'],['ampCount','Noridem · número de dosis al día'],
             ['ampDaily','Noridem · pauta ajustada confirmada (g/día)']] as const).map(([field,label])=>
-            field==='ampDaily'&&Number(episode.values.crcl?.replace(',','.'))>30?null:
-              <label key={field} className="block">{label}<input className="input" inputMode="decimal"
-                disabled={!selection.reviewedRegimen} value={selection[field]} onChange={e=>write({...fields,
-                  ...(field==='ampBase'?{ampDaily:''}:{}),[field]:e.target.value,listeria:false,safety:false})}/></label>)}
+            field==='ampDaily'&&(parseDecimal(episode.values.crcl??'')??NaN)>30?null:
+              <label key={field} className="block">{label}<ClinicalNumericInput className="input" aria-label={label} scope={`guide:${id}:${field}`} contract={{unit:field==='ampCount'?'':'g/day',integer:field==='ampCount',precision:field==='ampCount'?0:3,minimum:'0',exclusiveMinimum:true}}
+                disabled={!selection.reviewedRegimen} value={readNumeric(field,field==='ampCount'?'':'g/day')} onChange={value=>writeNumeric(field,value,field==='ampCount'?'':'g/day',{...(field==='ampBase'?{ampDaily:''}:{}),listeria:false})}/></label>)}
           <p aria-live="polite">{ampIssue}</p>
         </>}
         {p.id==='resistance'&&vancomycinIssue&&<p role="alert">{vancomycinIssue}</p>}
@@ -338,6 +354,7 @@ function GuideForm({id,episode,unlinked}:Omit<Props,'onExit'>&{unlinked:boolean}
             ...(p.id==='resistance'?clearFirstDose:{})})}/> {p.check}</label>
         {p.id==='resistance'&&<SncBControls selection={selection} allergyHistoryKey={sncBAllergyHistoryKey(episode.allergies,vancomycinIssue)}
           baseReviewed={selection.resistance&&!!selection.reviewedRegimen&&!vancomycinIssue}
+          editNumber={value=>writeNumeric('vanMgKg',value,'mg/kg',{vanConfirmed:false})}
           edit={(field,value)=>write({...fields,vanConfirmed:false,safety:false,
             ...(field==='vanPhase'?{vanMgKg:''}:{}),
             ...(field==='vanProduct'?{vanNoAminoglycoside:false}:{}),

@@ -1,4 +1,6 @@
+import { clinicalNumber, type NumericEntry } from '../lib/clinicalNumber';
 import generated from './catalog.generated.json';
+import { parseDecimal } from '../lib/format';
 import type { CorticosteroidCatalog, CorticosteroidLocale, DoseBasis, SystemicRoute } from './types';
 
 export const corticosteroidCatalog = generated as CorticosteroidCatalog;
@@ -12,7 +14,7 @@ export class CorticosteroidCalculationError extends Error {
 export interface ComparisonRequest {
   tableId: string;
   sourceDrugId: string;
-  doseMg: string;
+  doseMg: NumericEntry;
   route: string;
   doseBasis: string;
 }
@@ -36,14 +38,20 @@ export interface ComparisonResult {
 
 /** Parse the shared point-decimal/no-grouping contract without accepting JS coercions. */
 export function parseCorticosteroidDose(raw: unknown): number {
+  if (raw && typeof raw === 'object') {
+    const number=clinicalNumber(raw as NumericEntry,{unit:'mg',minimum:'0',exclusiveMinimum:true});
+    if(number===null)throw new CorticosteroidCalculationError('invalid_dose');
+    return number;
+  }
   if (typeof raw !== 'string') throw new CorticosteroidCalculationError('invalid_dose');
-  const text = raw.trim();
-  if (!text || text.length > 64 || !/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) {
+  // Allow finite canonical expansions previously expressible only as exponents;
+  // keep the overflow/underflow guards in the unchanged calculation below.
+  if (raw.length > 4096) {
     throw new CorticosteroidCalculationError('invalid_dose');
   }
-  const dose = Number(text);
+  const dose = parseDecimal(raw);
   // This rejects zero, negative zero, nonfinite inputs, and nonzero mantissas lost to zero.
-  if (!Number.isFinite(dose) || dose <= 0) throw new CorticosteroidCalculationError('invalid_dose');
+  if (dose === null || dose <= 0) throw new CorticosteroidCalculationError('invalid_dose');
   return dose;
 }
 
@@ -77,8 +85,8 @@ export function corticosteroidLocale(language: string): CorticosteroidLocale {
 
 /** Significant digits prevent a small positive result from being displayed as a zero dose. */
 export function formatCorticosteroidNumber(value: number, language: string): string {
-  const locale = corticosteroidLocale(language);
-  return new Intl.NumberFormat(locale, {
+  void language;
+  return new Intl.NumberFormat('en-US', {
     maximumSignificantDigits: 10,
     useGrouping: false,
     notation: value !== 0 && (Math.abs(value) < 0.0001 || Math.abs(value) >= 1e9) ? 'scientific' : 'standard',

@@ -59,7 +59,7 @@ describe('HC-LIBRE · free text -> structured clinical history', () => {
   it('TEST-HC-02: batches in reverse order (labs, story, ECG/imaging) are merged without loss or duplicated sections', () => {
     const history = buildClinicalHistory(stateOf(HC02_BATCHES));
     expect(history.batches.map(batch => batch.batch)).toEqual([1, 2, 3]);
-    expect(lab(history, 'creat')?.values[0]).toMatchObject({ value: '1,9', unit: 'mg/dL', reference: '0,7–1,2', outOfRange: 'high' });
+    expect(lab(history, 'creat')?.values[0]).toMatchObject({ value: '1,9', unit: 'mg/dL', reference: '0,7–1,2', outOfRange: null });
     expect(lab(history, 'creat')?.values[0]?.provenance.batch).toBe(1);
     expect(textOf(history, 'chief')).toContain('Mujer de 79 años traída por fiebre');
     expect(history.studies.map(study => [study.modality, study.provenance.batch])).toEqual([['ecg', 3], ['xray', 3], ['ultrasound', 3]]);
