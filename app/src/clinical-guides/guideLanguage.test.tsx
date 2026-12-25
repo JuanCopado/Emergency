@@ -47,6 +47,7 @@ const IMP12_DRAFTS: Record<string, string[]> = {
 const PARTIAL: Record<string, number> = {
   'pediatric-cardiac-arrest': 36, 'pediatric-arrhythmias': 25, 'pediatric-shock': 18, 'pediatric-sepsis': 11,
   'pediatric-major-trauma': 17, 'pediatric-emergency-medications': 24, 'pediatric-toxicology': 1,
+  'pediatric-acute-asthma': 21,
 };
 const draftedFor = (id: string) => IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 

@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 105,
-  "dose_statements": 2028,
-  "cited": 661,
-  "pending_fields": 1367,
+  "dose_statements": 2064,
+  "cited": 664,
+  "pending_fields": 1400,
   "by_support": {
    "all_cited_in_bullet": 9,
    "module_primary_source_only": 96,
@@ -736,13 +736,16 @@
    "module_id": "pediatric-acute-respiratory-support",
    "registry_primary_source": "ERC/RCUK Paediatric Life Support 2025 + Royal Children's Hospital HFNP and CPAP/NIV guidance",
    "registry_status": "green",
-   "bullets": 15,
-   "dose_statements": 4,
-   "cited": 1,
+   "bullets": 26,
+   "dose_statements": 9,
+   "cited": 3,
    "pending_evidence_fields": [
     "**HFNO response gate:** if there is no clinical stabilisation within **2 h**, obtain PICU/critical-care review; if not stabilising within **4 h**, consider PICU transfer/escalation. Reassess respiratory rate/effort, HR, ",
-    "**Invasive ventilation after intubation:** in previously healthy children start around **6--8 mL/kg ideal body weight** tidal volume and **PEEP 5 cm H2O**, then individualise PEEP/FiO2 and respiratory rate to oxygenation",
-    "**Reassessment overrides clock thresholds:** deterioration requires immediate escalation; the HFNO 2 h review / 4 h transfer checkpoints are not permission to wait. Nasal prongs must not occlude the nares. The RCH room-a"
+    "**Reassessment overrides clock thresholds:** deterioration requires immediate escalation; the HFNO 2 h review / 4 h transfer checkpoints are not permission to wait. Nasal prongs must not occlude the nares. The RCH room-a",
+    "**3M-RS04 | RCH 11/2021, page marked \"under review\" | RCH Melbourne; Australia, high flow care and transfer | infants and children on high flow | ungraded | printed p. web page, not paginated / PDF pp. 3 and 4; 3M_M05_RC",
+    "**3M-RS06 | PALICC-2 2023 (2024 erratum not read) | PALICC-2; international, PARDS definition | patients <18 years without active perinatal lung disease | ungraded definition statements | printed p. web page, not paginat",
+    "**3M-RS07 | PALICC-2 2023 (2024 erratum not read) | PALICC-2; international, possible PARDS and NIV | possible PARDS or at risk for PARDS | conditional, very low certainty (7.1.1, 7.1.2); ungraded (definition, 7.2) | pri",
+    "**3M-RS08 | PALICC-2 2023 (2024 erratum not read) | PALICC-2; international, tidal volume and pressures | invasively ventilated children with PARDS | conditional, very low certainty (3.2, 3.3.1, 3.3.2); ungraded (6.1.2) "
    ],
    "field_support": "module_primary_source_only"
   },
@@ -969,17 +972,34 @@
    "module_id": "pediatric-acute-asthma",
    "registry_primary_source": "GINA Strategy Report 2026",
    "registry_status": "green",
-   "bullets": 14,
-   "dose_statements": 8,
-   "cited": 1,
+   "bullets": 35,
+   "dose_statements": 26,
+   "cited": 2,
    "pending_evidence_fields": [
+    "**Oxygen (GINA 2026):** supplemental oxygen is indicated when room-air SpO2 is **<92%**. If given, target **>=92% for children <=5 years** and **92--95% for children 6--11 years**, adjusting for altitude, measurement lim",
     "**Salbutamol/albuterol:** pMDI + spacer is preferred when feasible. For children <=5 years, GINA 2026: **4 or more puffs of 100 micrograms/puff**, one puff at a time, or **2.5 mg nebulized**; in moderate/severe exacerbat",
     "**Ipratropium:** for moderate/severe exacerbation or poor initial response, GINA 2026 supports **4 puffs of 20 micrograms** by pMDI/spacer with SABA, up to 3 doses about 20--30 min apart in the first hour. The **250 micr",
     "**Systemic corticosteroid <=5 years:** for moderately severe/severe exacerbation, prednisolone **1--2 mg/kg/day**; maximum **20 mg/day if <2 years** and **30 mg/day if age 2--5 years**, usually **3--5 days**. Alternative",
     "**Systemic corticosteroid 6--11 years:** prednisone/prednisolone **1--2 mg/kg/day, max 40 mg/day**, usually **3--5 days**; oral dexamethasone **0.3--0.6 mg/kg, max 12 mg**, total 1--2 days.",
-    "**IV magnesium sulfate:** for children **>=2 years** with severe acute asthma and inadequate response after initial therapy, GINA 2026 supports **40--50 mg/kg IV, max 2 g**, by slow infusion over **20--60 min**. It is se",
+    "**IV magnesium sulfate:** for children **>=2 years and <=5 years** with severe acute asthma (Box 12-7, printed p. 226 / PDF p. 227: within the immediate treatment, \"consider\" if severe and listed without \"consider\" if li",
+    "Avoid sedatives in a spontaneously breathing child with severe asthma. Routine antibiotics and mucolytics are not standard first-line therapy. GINA 2026 (chapter for age 6 years or more) says IV aminophylline should not ",
     "Escalate for failure to improve within the first hour, oxygen saturation <92%, increasing fatigue, altered consciousness, silent chest, refractory hypoxaemia/hypercapnia or need for SABA more often than every 1--2 h. NIV",
-    "**Anaphylaxis overlap:** give IM adrenaline first when asthma is part of anaphylaxis, then bronchodilators. Review after the last bronchodilator before discharge; sustained improvement and safe caregiver access are requi"
+    "**Anaphylaxis overlap:** give IM adrenaline first when asthma is part of anaphylaxis, then bronchodilators. Review after the last bronchodilator before discharge; sustained improvement and safe caregiver access are requi",
+    "**3M-AS02 | GINA 2026 | GINA; primary care, treatment | adult, adolescent or child ≥6 years | ungraded | printed p. 181 / PDF p. 182; 2K_GINA_2026.pdf:** Salbutamol pMDI 100 mcg/puff with spacer, 1 puff at a time; ipratr",
+    "**3M-AS03 | GINA 2026 | GINA; primary care, response and discharge | adult, adolescent or child ≥6 years | ungraded | printed p. 181 / PDF p. 182; 2K_GINA_2026.pdf:** Review response at 1 hour or earlier (SpO2, respirato",
+    "**3M-AS05 | GINA 2026 | GINA; emergency department, mild and moderate | adult, adolescent or child ≥6 years | ungraded | printed p. 186 / PDF p. 187; 2K_GINA_2026.pdf:** Salbutamol pMDI 100 mcg/puff with spacer, 1 puff a",
+    "**3M-AS06 | GINA 2026 | GINA; emergency department, severe | adult, adolescent or child ≥6 years | ungraded | printed p. 186 / PDF p. 187; 2K_GINA_2026.pdf:** Start treatment immediately. IM epinephrine first if anaphyla",
+    "**3M-AS07 | GINA 2026 | GINA; emergency department, life-threatening | adult, adolescent or child ≥6 years | ungraded | printed p. 186 / PDF p. 187; 2K_GINA_2026.pdf:** Start immediately nebulized salbutamol, ipratropium",
+    "**3M-AS08 | GINA 2026 | GINA; emergency department, response, admission and discharge | adult, adolescent or child ≥6 years | ungraded | printed p. 186 / PDF p. 187; 2K_GINA_2026.pdf:** Review after 1 hour or earlier. Pa",
+    "**3M-AS09 | GINA 2026 | GINA; IV magnesium, age 6 years or more | adults and children (chapter: adults, adolescents, children 6–11 years) | Evidence A for reduced admissions | printed p. 188 / PDF p. 189; 2K_GINA_2026.pd",
+    "**3M-AS10 | GINA 2026 | GINA; IV magnesium, 5 years and younger | children ≥2 years and ≤5 years with severe exacerbation | Evidence D (escalation statement); otherwise ungraded | printed pp. 220, 225 and 226 / PDF pp. 2",
+    "**3M-AS13 | RCH 07/2023 | RCH Melbourne; Australia, mild and moderate | children 1–5 years and ≥6 years | ungraded | printed p. web page, not paginated / PDF pp. 1, 3 and 4; 3M_M04_RCH_ASMA_AGUDA_2023.pdf:** Mild: salbut",
+    "**3M-AS14 | RCH 07/2023 | RCH Melbourne; Australia, severe | children 1–5 years and ≥6 years | ungraded | printed p. web page, not paginated / PDF p. 5; 3M_M04_RCH_ASMA_AGUDA_2023.pdf:** Admit to resuscitation area and i",
+    "**3M-AS15 | RCH 07/2023 | RCH Melbourne; Australia, life-threatening | children 1–5 years and ≥6 years | ungraded | printed p. web page, not paginated / PDF p. 6; 3M_M04_RCH_ASMA_AGUDA_2023.pdf:** Admit to resuscitation ",
+    "**3M-AS16 | RCH 07/2023 | RCH Melbourne; Australia, IV bronchodilators | children with severe or life-threatening asthma | ungraded | printed p. web page, not paginated / PDF pp. 5 and 6; 3M_M04_RCH_ASMA_AGUDA_2023.pdf:*",
+    "**3M-AS18 | GINA 2026 | GINA; emergency department, moderate and severe | children aged 5 years or younger | ungraded | printed p. 226 / PDF p. 227; 2K_GINA_2026.pdf:** Box 12-7. First check for drowsiness, confusion or ",
+    "**3M-AS19 | GINA 2026 | GINA; emergency department, life-threatening | children aged 5 years or younger | ungraded | printed pp. 220, 224 and 226 / PDF pp. 221, 225 and 227; 2K_GINA_2026.pdf:** Life-threatening if drowsy",
+    "**3M-AS20 | GINA 2026 | GINA; emergency department, treatments to avoid and NIV | adults, adolescents and children 6–11 years | Evidence A (IV beta2-agonist); Evidence D (NIV; oxygen without oximetry); otherwise ungraded"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1006,7 +1026,7 @@
     "**3J-EM18 | RCUK V6, February 2026 | UK; drug chart strengths and cross-references | infants and children; chart by age and weight | ungraded | printed p. not paginated / PDF p. 3; PDF p. 6 and 10; 3G_G03_RCUK_ALGORITMOS",
     "**3J-EM20 | RCUK V6, February 2026 | UK; diabetic ketoacidosis, insulin and bicarbonate | children and young people under 18 years | ungraded | printed p. not paginated / PDF p. 13; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** Sta",
     "**3J-EM23 | RCUK V6, February 2026 | UK; status epilepticus, glucose and sodium | children | ungraded | printed p. not paginated / PDF p. 12; drug chart PDF p. 3; 3G_G03_RCUK_ALGORITMOS_2026.pdf:** Check blood glucose an",
-    "**3J-EM24 | RCUK 2025 guideline | UK; severe acute asthma, steroids and IV bronchodilators | children with critical asthma syndrome | ungraded | printed p. not paginated / PDF p. 31; 3G_G05_RCUK_PLS_2025.pdf:** Within th"
+    "**3J-EM24 | RCUK 2025 guideline | UK; severe acute asthma, steroids and IV bronchodilators | children with critical asthma syndrome | ungraded | printed p. not paginated / PDF p. 31; 3G_G05_RCUK_PLS_2025.pdf:** Give 100%"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1105,11 +1125,15 @@
    "module_id": "bronchiolitis",
    "registry_primary_source": "NICE NG9 bronchiolitis; Australasian Bronchiolitis Guideline/PREDICT; DGS Norma016/2012 bronchiolitis",
    "registry_status": "green",
-   "bullets": 7,
-   "dose_statements": 1,
+   "bullets": 16,
+   "dose_statements": 5,
    "cited": 0,
    "pending_evidence_fields": [
-    "For hospital discharge, selected NICE NG9 criteria require clinical stability, adequate oral fluids and room-air SpO2 **over 90% at age ≥6 weeks without underlying disease**, or **over 92% if <6 weeks/underlying disease*"
+    "Clinical diagnosis. Do not routinely order chest radiograph, blood tests or viral PCR; test only if an alternative diagnosis, a severe course or a treatment decision in a high-risk infant makes it useful. Viral testing f",
+    "For hospital discharge, selected NICE NG9 criteria require clinical stability, adequate oral fluids and room-air SpO2 **over 90% at age ≥6 weeks without underlying disease**, or **over 92% if <6 weeks/underlying disease*",
+    "**3N-BR01 | PREDICT 2025 (J Paediatr Child Health) | Australia and Aotearoa New Zealand; tests | infants <12 months with bronchiolitis | strength per item; certainty not printed in this article | printed p. web page, not",
+    "**3N-BR05 | PREDICT 2025 (J Paediatr Child Health) | Australia and Aotearoa New Zealand; high flow and CPAP | infants <12 months; hypoxaemia = persistent SpO2 <90% (≥6 weeks, healthy) or <92% (<6 weeks, or <12 months wit",
+    "**3N-BR09 | RCH 2023 (last updated November 2023; predates PREDICT 2025) | Australia; respiratory escalation and adrenaline exception | infants with bronchiolitis | ungraded | printed p. web page, not paginated / PDF p. "
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1117,13 +1141,22 @@
    "module_id": "croup",
    "registry_primary_source": "RCH croup clinical practice guideline; CPS acute management of croup",
    "registry_status": "green",
-   "bullets": 5,
-   "dose_statements": 3,
+   "bullets": 18,
+   "dose_statements": 12,
    "cited": 0,
    "pending_evidence_fields": [
-    "Selected RCH severity-based approach: barking cough alone without stridor need not receive a steroid. If mild with stridor/risk factors, or moderate disease, use one oral dexamethasone dose **0.15 mg/kg**; severe/life-th",
+    "Selected RCH severity-based approach: barking cough alone without stridor need not receive a steroid. If mild with stridor/risk factors, consider, and in moderate disease give, one oral dexamethasone dose **0.15 mg/kg**;",
     "Reassess response and observe at least 3 h after nebulized epinephrine; discharge only if stridor/retractions do not recur, child drinks, no oxygen need, and caregivers have return precautions. Admit/escalate for persist",
-    "Observe at least 3 h after the **last** nebulized epinephrine dose, longer with recurrent symptoms, overnight presentation, risk factors or difficult return access. Confirm drug mass and verified oral/injectable/nebulize"
+    "Observe at least 3 h after the **last** nebulized epinephrine dose, longer with recurrent symptoms, overnight presentation, risk factors or difficult return access. Confirm drug mass and verified oral/injectable/nebulize",
+    "**3N-CR03 | RCH 2024 (last updated September 2024) | Australia; corticosteroid | children with croup, by severity | ungraded | printed p. web page, not paginated / PDF p. 3, 4; 3N_N04_RCH_CROUP_2024.pdf:** Barking cough ",
+    "**3N-CR04 | RCH 2024 (last updated September 2024) | Australia; nebulised adrenaline | children with moderate, severe or life-threatening croup | ungraded | printed p. web page, not paginated / PDF p. 3, 4; 3N_N04_RCH_CR",
+    "**3N-CR05 | RCH 2024 (last updated September 2024) | Australia; observation and disposition | children with croup | ungraded | printed p. web page, not paginated / PDF p. 4, 5; 3N_N04_RCH_CROUP_2024.pdf:** Discharge once",
+    "**3N-CR07 | TREKK v5.0, 2026 (February 2026) | Canada; corticosteroid, mild and moderate | children in the ED with croup | ungraded | printed p. 1 / PDF p. 1; 3N_N06_TREKK_CROUP_v5_2026.pdf:** Give a single oral dexameth",
+    "**3N-CR08 | TREKK v5.0, 2026 (February 2026) | Canada; severe croup and impending respiratory failure | children in the ED with croup | ungraded | printed p. 1, 2 / PDF p. 1, 2; 3N_N06_TREKK_CROUP_v5_2026.pdf:** Severe (",
+    "**3N-CR09 | TREKK v5.0, 2026 (February 2026) | Canada; disposition | children in the ED with croup | ungraded | printed p. 2 / PDF p. 2; 3N_N06_TREKK_CROUP_v5_2026.pdf:** Discharge: no inspiratory stridor or indrawing at",
+    "**3N-CR10 | CPS practice point (updated January 2026) | Canada; corticosteroid | children in the ED with croup | ungraded | printed p. web page, not paginated / PDF p. 3, 4, 7; 3N_N03_CPS_CROUP_2026.pdf:** Corticosteroid",
+    "**3N-CR11 | CPS practice point (updated January 2026) | Canada; epinephrine and observation | children in the ED with croup | ungraded | printed p. web page, not paginated / PDF p. 4, 7; 3N_N03_CPS_CROUP_2026.pdf:** Text",
+    "**3N-CR12 | CPS practice point (updated January 2026) | Canada; other measures and referral | children in the ED with croup | ungraded | printed p. web page, not paginated / PDF p. 2, 3, 4, 5, 7; 3N_N03_CPS_CROUP_2026.pd"
    ],
    "field_support": "module_primary_source_only"
   },
