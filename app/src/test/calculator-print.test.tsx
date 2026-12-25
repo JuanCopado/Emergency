@@ -161,7 +161,7 @@ describe('hoja de impresión de la calculadora', () => {
     type('calc-rate', '16.8');
     beforePrint();
     expect(screen.getByTestId('calc-print-result')).toHaveTextContent('Delivered dose0.1 mcg/kg/min');
-    expect(sheet()).toHaveTextContent('16.8 mL/h');
+    expect(sheet()).toHaveTextContent('16.8 mL/h × 25 mcg/mL = 420 mcg/h');
   });
 
   it('una dosis por encima del máximo imprime también su alerta', async () => {

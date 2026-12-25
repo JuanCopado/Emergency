@@ -52,8 +52,7 @@ export function CalculatorPrintSheet({ drugName, printedAt, rows, result, proble
           {arithmetic && <section>
             <h2>{t('calc.arithmetic')}</h2>
             <p dir="ltr">{arithmetic.formula}</p>
-            <ol>{arithmetic.steps.map((s) => <li key={s.label}>{s.label}: <bdi dir="ltr">{s.value}</bdi></li>)}</ol>
-            <p>{t('calc.roundingNote')}</p>
+            {arithmetic.steps.length > 0 && <><ol>{arithmetic.steps.map((s) => <li key={s.label}>{s.label}: <bdi dir="ltr">{s.value}</bdi></li>)}</ol><p>{t('calc.roundingNote')}</p></>}
           </section>}
           <section data-testid="calc-print-contraindications">
             <h2>{t('drug.contraindications')}</h2>

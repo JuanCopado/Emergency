@@ -366,7 +366,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
         rows={rows}
         result={result}
         problems={problems}
-        arithmetic={result && forward?.status === 'ok' ? { formula: f.unit(translatedFormula(forward.formula, i18n.resolvedLanguage)), steps: forward.steps.map((s) => ({ label: stepLabel(s), value: stepText(s) })) } : null}
+        arithmetic={result && forward?.status === 'ok' ? { formula: f.unit(translatedFormula(forward.formula, i18n.resolvedLanguage)), steps: forward.steps.map((s) => ({ label: stepLabel(s), value: stepText(s) })) }
+          : result && conc && reverse?.status === 'ok' ? { formula: `${typed(rateNum)} mL/h × ${f.num(conc.value, 4)} ${f.unit(conc.unit)} = ${f.num(reverse.amountPerHour, 4)} ${f.unit(reverse.amountUnit)}/h`, steps: [] } : null}
         alerts={[...warnings.map((w) => <strong>{w}</strong>), ...plausItems.map((it) => it.level === 'info' ? plausText(it) : <strong>{plausText(it)}</strong>)]}
         thresholds={plausThresholds}
         notes={preparation?.note ? [preparation.note] : []}
