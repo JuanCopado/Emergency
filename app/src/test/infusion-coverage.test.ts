@@ -59,8 +59,11 @@ describe('calculator texts in every active language', () => {
     expect(Object.keys(translations).sort()).toEqual([...all].sort());
   });
 
-  it('thousands never look like decimals: no draft writes 1.600 or 1,600 for 1600', () => {
-    for (const text of [...Object.values(drafts).flatMap((file) => Object.values(file.texts)), ...Object.values(translations).flat()]) expect(text.replace(/doi:\S+/g, '')).not.toMatch(/(?<![\d.,])[1-9]\d{0,2}[.,]\d{3}(?!\d)/);
+  it('thousands carry no separator in any language, English included: not 1.600, 1,600 nor 1 600 for 1600', () => {
+    // A point or a comma can be read as a decimal; a space can break the figure across two lines.
+    const every = [...all, ...Object.values(drafts).flatMap((file) => Object.values(file.texts)), ...Object.values(translations).flat()];
+    expect(every.length).toBeGreaterThan(all.length * 13);
+    for (const text of every) expect(text.replace(/doi:\S+/g, '')).not.toMatch(/(?<![\d.,])[1-9]\d{0,2}(?:[.,\u00a0\u202f\u2009 ]\d{3})+(?!\d)/);
   });
 });
 

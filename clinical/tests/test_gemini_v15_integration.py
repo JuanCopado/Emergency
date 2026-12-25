@@ -24,6 +24,8 @@ class GeminiV15(unittest.TestCase):
         revised = {r["base_sha256"]: r["file"] for path in CLAUDE_REVISIONS for r in json.loads(path.read_text(encoding="utf-8"))["revisions"]}
         # Number-format revisions (OP-06) derive from the file that was current, Gemini or Claude Code.
         cifras = {r["base_file"]: r["file"] for r in json.loads((ROOT / "references/claude-profile-revisions-20261223-cifras.json").read_text(encoding="utf-8"))["revisions"]}
+        # Revisions with new accepted content over a number-format file (SRG-01 to SRG-05).
+        srg = {r["supersedes_file"]: r["file"] for r in json.loads((ROOT / "references/claude-profile-revisions-20261224-sarm.json").read_text(encoding="utf-8"))["revisions"]}
         for item in manifest["reemitted_profiles"]:
             raw = (ROOT.parent / item["new_repo_rel_path"]).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), item["new_sha256"], item["new_repo_rel_path"])
@@ -34,7 +36,8 @@ class GeminiV15(unittest.TestCase):
             self.assertEqual(profile["clinical_status"], "CLINICALLY_PENDING")
             self.assertEqual(readiness.detect_defects(profile), [])
             row = rows[item["profile_id"]]
-            self.assertEqual(row["file"], cifras.get(current := revised.get(item["new_sha256"], item["new_repo_rel_path"].rsplit("/", 1)[1]), current))
+            current = cifras.get(current := revised.get(item["new_sha256"], item["new_repo_rel_path"].rsplit("/", 1)[1]), current)
+            self.assertEqual(row["file"], srg.get(current, current))
             self.assertEqual(row["material_blockers"], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"])
             self.assertEqual(row["structural_problems"], [])
 

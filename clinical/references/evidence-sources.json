@@ -32,25 +32,6 @@
       ]
     },
     {
-      "source_id": "src-02190950",
-      "title": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
-      "organization": "NICE",
-      "source_type": "other",
-      "url": "https://www.acog.org/community/districts-and-sections/district-ii/programs-and-resources/safe-motherhood-initiative/severe-hypertension",
-      "persistent_id": null,
-      "version": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "obstetric-emergencies"
-      ]
-    },
-    {
       "source_id": "src-022a5b18",
       "title": "NICE non-complex and complex fracture guidance plus specialty standards",
       "organization": "NICE",
@@ -127,6 +108,25 @@
       ]
     },
     {
+      "source_id": "src-09e97d1f",
+      "title": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
+      "organization": "ACG",
+      "source_type": "other",
+      "url": "https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1496_8969.pdf",
+      "persistent_id": null,
+      "version": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "lower-gi-bleeding"
+      ]
+    },
+    {
       "source_id": "src-0a0d9b01",
       "title": "SBC Guideline on the Analysis and Issuance of Electrocardiographic Reports",
       "organization": null,
@@ -162,6 +162,44 @@
       "compound_identity": true,
       "modules": [
         "environmental-emergencies"
+      ]
+    },
+    {
+      "source_id": "src-0e0a6f32",
+      "title": "ABA Burn Shock Resuscitation guideline and burn referral guidance",
+      "organization": "American Burn Association",
+      "source_type": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38051821/",
+      "persistent_id": null,
+      "version": "ABA burn shock resuscitation 2024; VICTORY 2026 (doi:10.1001/jama.2026.10616) and ABRUPT2 2026 (doi:10.1097/SLA.0000000000007096), abstracts only",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "major-burns"
+      ]
+    },
+    {
+      "source_id": "src-0f05a827",
+      "title": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
+      "organization": "EMA",
+      "source_type": "regulatory_product_info",
+      "url": "https://doi.org/10.1161/CIR.0000000000001380",
+      "persistent_id": "doi:10.1161/CIR.0000000000001380",
+      "version": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021; activated charcoal consensus 2026 (doi:10.1080/15563650.2025.2609807, abstract only)",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "toxicology"
       ]
     },
     {
@@ -314,25 +352,6 @@
       "compound_identity": false,
       "modules": [
         "copd-exacerbation"
-      ]
-    },
-    {
-      "source_id": "src-1d2a4dba",
-      "title": "NICE Self-harm: assessment, management and preventing recurrence",
-      "organization": "NICE",
-      "source_type": "other",
-      "url": "https://www.nice.org.uk/guidance/ng225/chapter/recommendations",
-      "persistent_id": null,
-      "version": "NICE NG225 2022 current recommendations",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "suicide-risk"
       ]
     },
     {
@@ -678,6 +697,25 @@
       ]
     },
     {
+      "source_id": "src-3a44521a",
+      "title": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
+      "organization": "NICE",
+      "source_type": "other",
+      "url": "https://www.acog.org/community/districts-and-sections/district-ii/programs-and-resources/safe-motherhood-initiative/severe-hypertension",
+      "persistent_id": null,
+      "version": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "obstetric-emergencies"
+      ]
+    },
+    {
       "source_id": "src-3a477d26",
       "title": "ACC Expert Consensus Statement on Evaluation and Management of Cardiogenic Shock",
       "organization": null,
@@ -694,25 +732,6 @@
       "compound_identity": false,
       "modules": [
         "cardiogenic-shock"
-      ]
-    },
-    {
-      "source_id": "src-3cd6941e",
-      "title": "ACG Acute Liver Failure2023; AASLD current educational review; historical AASLD position2011",
-      "organization": "AASLD",
-      "source_type": "literature",
-      "url": "https://doi.org/10.14309/ajg.0000000000002340",
-      "persistent_id": "doi:10.14309/ajg.0000000000002340",
-      "version": "ACG Acute Liver Failure2023; AASLD current educational review; historical AASLD position2011",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "acute-liver-failure"
       ]
     },
     {
@@ -789,6 +808,25 @@
       "compound_identity": true,
       "modules": [
         "status-epilepticus"
+      ]
+    },
+    {
+      "source_id": "src-4a9945de",
+      "title": "WHO Medication Without Harm2024; ISMP acute-care2024; FDA TXA route alert2025; ISMP Canada incident report2026",
+      "organization": null,
+      "source_type": "other",
+      "url": "https://www.who.int/publications/i/item/9789240062764",
+      "persistent_id": null,
+      "version": "WHO Medication Without Harm2024; ISMP acute-care2024; FDA TXA route alert2025; ISMP Canada incident report2026",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "medication-selection-safety"
       ]
     },
     {
@@ -944,25 +982,6 @@
       ]
     },
     {
-      "source_id": "src-5bcef10d",
-      "title": "ERC/RCUK PLS2025; RCUK resource folderJan2026",
-      "organization": "ERC",
-      "source_type": "other",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
-      "persistent_id": null,
-      "version": "ERC/RCUK PLS2025; RCUK resource folderJan2026",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "pediatric-emergencies"
-      ]
-    },
-    {
       "source_id": "src-5f45acab",
       "title": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
       "organization": "AHA/ASA",
@@ -1055,25 +1074,6 @@
       "compound_identity": true,
       "modules": [
         "empiric-antibiotics"
-      ]
-    },
-    {
-      "source_id": "src-6a3bff57",
-      "title": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
-      "organization": "ACEP",
-      "source_type": "consensus",
-      "url": "https://www.acmt.net/wp-content/uploads/2026/08/Part-2-Unscheduled-Procedural-Sedation.pdf",
-      "persistent_id": null,
-      "version": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "sedoanalgesia"
       ]
     },
     {
@@ -1230,6 +1230,25 @@
       ]
     },
     {
+      "source_id": "src-85ed0047",
+      "title": "ERC/RCUK PLS2025; RCUK resource folderJan2026",
+      "organization": "ERC",
+      "source_type": "other",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "persistent_id": null,
+      "version": "ERC/RCUK PLS2025; RCUK resource folderJan2026",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "pediatric-emergencies"
+      ]
+    },
+    {
       "source_id": "src-88753dc0",
       "title": "RCH/PIC Burns acute management updated April 2026 + NSW ACI Burn fluid resuscitation Feb 2026",
       "organization": null,
@@ -1246,6 +1265,25 @@
       "compound_identity": true,
       "modules": [
         "pediatric-burns"
+      ]
+    },
+    {
+      "source_id": "src-8a7daec5",
+      "title": "CDC CO guidance reviewed2026-08-21; current EMA Cyanokit SmPC; ABA referral guidance",
+      "organization": "American Burn Association",
+      "source_type": "regulatory_product_info",
+      "url": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/index.html",
+      "persistent_id": null,
+      "version": "CDC CO guidance reviewed2026-08-21; current EMA Cyanokit SmPC; ABA referral guidance",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "smoke-inhalation-toxic-injury"
       ]
     },
     {
@@ -1303,25 +1341,6 @@
       "compound_identity": true,
       "modules": [
         "cardiac-tamponade-pericardial-emergency"
-      ]
-    },
-    {
-      "source_id": "src-9721d52b",
-      "title": "CDC CO guidance reviewed2026-08-21; current EMA Cyanokit SmPC; ABA referral guidance",
-      "organization": "American Burn Association",
-      "source_type": "regulatory_product_info",
-      "url": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/index.html",
-      "persistent_id": null,
-      "version": "CDC CO guidance reviewed2026-08-21; current EMA Cyanokit SmPC; ABA referral guidance",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "smoke-inhalation-toxic-injury"
       ]
     },
     {
@@ -1607,25 +1626,6 @@
       "compound_identity": false,
       "modules": [
         "febrile-infant-0-90-days"
-      ]
-    },
-    {
-      "source_id": "src-ab37b26c",
-      "title": "WHO Medication Without Harm2024; ISMP acute-care2024; FDA TXA route alert2025; ISMP Canada incident report2026",
-      "organization": null,
-      "source_type": "other",
-      "url": "https://www.who.int/publications/i/item/9789240062764",
-      "persistent_id": null,
-      "version": "WHO Medication Without Harm2024; ISMP acute-care2024; FDA TXA route alert2025; ISMP Canada incident report2026",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "medication-selection-safety"
       ]
     },
     {
@@ -2319,25 +2319,6 @@
       ]
     },
     {
-      "source_id": "src-c04756a9",
-      "title": "ABA Burn Shock Resuscitation guideline and burn referral guidance",
-      "organization": "American Burn Association",
-      "source_type": "guideline",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/38051821/",
-      "persistent_id": null,
-      "version": "ABA burn shock resuscitation 2024",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "major-burns"
-      ]
-    },
-    {
       "source_id": "src-c16c1642",
       "title": "RCH/PIC Intussusception updated Feb 2026 + Acute abdominal pain + Acute scrotal pain Jan 2026 + adolescent gynecology Aug 2025",
       "organization": null,
@@ -2392,6 +2373,25 @@
       "compound_identity": true,
       "modules": [
         "observation-discharge"
+      ]
+    },
+    {
+      "source_id": "src-c9514fa8",
+      "title": "ACG Acute Liver Failure2023; AASLD current educational review; historical AASLD position2011",
+      "organization": "AASLD",
+      "source_type": "literature",
+      "url": "https://doi.org/10.14309/ajg.0000000000002340",
+      "persistent_id": "doi:10.14309/ajg.0000000000002340",
+      "version": "ACG Acute Liver Failure2023; AASLD current educational review; historical AASLD position2011",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "acute-liver-failure"
       ]
     },
     {
@@ -2549,25 +2549,6 @@
       ]
     },
     {
-      "source_id": "src-cfbd0e3f",
-      "title": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
-      "organization": "EMA",
-      "source_type": "regulatory_product_info",
-      "url": "https://doi.org/10.1161/CIR.0000000000001380",
-      "persistent_id": "doi:10.1161/CIR.0000000000001380",
-      "version": "AHA2025; EMA/CAPQ/EXTRIP; 17 product references (rare antidotes, chelators, antitoxins, antivenoms); WHO lead2021",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "toxicology"
-      ]
-    },
-    {
       "source_id": "src-cleviprex-dailymed-2022",
       "title": "CLEVIPREX (clevidipine) injectable emulsion — US prescribing information",
       "organization": "DailyMed/NLM",
@@ -2717,25 +2698,6 @@
       "compound_identity": true,
       "modules": [
         "pediatric-sepsis"
-      ]
-    },
-    {
-      "source_id": "src-d53df029",
-      "title": "ESVS mesenteric/renal arteries and veins2025; WSES2022",
-      "organization": "ESVS",
-      "source_type": "other",
-      "url": "https://doi.org/10.1016/j.ejvs.2025.06.010",
-      "persistent_id": "doi:10.1016/j.ejvs.2025.06.010",
-      "version": "ESVS2025; WSES2022; CIRSE2025; UFH-monitoring institutional reference checked2026-11-13",
-      "publication_date": null,
-      "last_verified": "2026-12-13",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "acute-mesenteric-ischemia"
       ]
     },
     {
@@ -2945,6 +2907,44 @@
       "compound_identity": false,
       "modules": [
         "icu-sedation-analgesia-infusions"
+      ]
+    },
+    {
+      "source_id": "src-df46563c",
+      "title": "NICE Self-harm: assessment, management and preventing recurrence",
+      "organization": "NICE",
+      "source_type": "other",
+      "url": "https://www.nice.org.uk/guidance/ng225/chapter/recommendations",
+      "persistent_id": null,
+      "version": "NICE NG225 2022 current recommendations",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "suicide-risk"
+      ]
+    },
+    {
+      "source_id": "src-dfdf1ba9",
+      "title": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
+      "organization": "ACEP",
+      "source_type": "consensus",
+      "url": "https://www.acmt.net/wp-content/uploads/2026/08/Part-2-Unscheduled-Procedural-Sedation.pdf",
+      "persistent_id": null,
+      "version": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
+      "publication_date": null,
+      "last_verified": "2026-12-24",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "sedoanalgesia"
       ]
     },
     {
@@ -3544,22 +3544,22 @@
       ]
     },
     {
-      "source_id": "src-f6ed4445",
-      "title": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
-      "organization": "ACG",
+      "source_id": "src-f4fce79b",
+      "title": "ESVS mesenteric/renal arteries and veins2025; WSES2022",
+      "organization": "ESVS",
       "source_type": "other",
-      "url": "https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1496_8969.pdf",
-      "persistent_id": null,
-      "version": "ESGE LGIB2021; ESGE capsule2022; ACG LGIB2023; ACG-CAG2022",
+      "url": "https://doi.org/10.1016/j.ejvs.2025.06.010",
+      "persistent_id": "doi:10.1016/j.ejvs.2025.06.010",
+      "version": "ESVS2025; WSES2022; CIRSE2025; UFH-monitoring institutional reference checked2026-11-13",
       "publication_date": null,
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-24",
       "language": null,
       "jurisdiction": null,
       "license_status": "unknown",
       "provenance": "legacy_evidence_registry",
       "compound_identity": true,
       "modules": [
-        "lower-gi-bleeding"
+        "acute-mesenteric-ischemia"
       ]
     },
     {
@@ -4990,7 +4990,7 @@
     ],
     "lower-gi-bleeding": [
       {
-        "source_id": "src-f6ed4445",
+        "source_id": "src-09e97d1f",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5017,21 +5017,21 @@
     ],
     "acute-mesenteric-ischemia": [
       {
-        "source_id": "src-d53df029",
+        "source_id": "src-f4fce79b",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "major-burns": [
       {
-        "source_id": "src-c04756a9",
+        "source_id": "src-0e0a6f32",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "smoke-inhalation-toxic-injury": [
       {
-        "source_id": "src-9721d52b",
+        "source_id": "src-8a7daec5",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5255,7 +5255,7 @@
     ],
     "pediatric-emergencies": [
       {
-        "source_id": "src-5bcef10d",
+        "source_id": "src-85ed0047",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -5309,7 +5309,7 @@
     ],
     "obstetric-emergencies": [
       {
-        "source_id": "src-02190950",
+        "source_id": "src-3a44521a",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5350,14 +5350,14 @@
     ],
     "toxicology": [
       {
-        "source_id": "src-cfbd0e3f",
+        "source_id": "src-0f05a827",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
     ],
     "medication-selection-safety": [
       {
-        "source_id": "src-ab37b26c",
+        "source_id": "src-4a9945de",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5530,7 +5530,7 @@
     ],
     "sedoanalgesia": [
       {
-        "source_id": "src-6a3bff57",
+        "source_id": "src-dfdf1ba9",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -5664,7 +5664,7 @@
     ],
     "acute-liver-failure": [
       {
-        "source_id": "src-3cd6941e",
+        "source_id": "src-c9514fa8",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
@@ -6026,7 +6026,7 @@
     ],
     "suicide-risk": [
       {
-        "source_id": "src-1d2a4dba",
+        "source_id": "src-df46563c",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }
