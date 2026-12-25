@@ -168,10 +168,10 @@ function procedureMatches(text: string): ProcedureRow[] {
 const WEIGHT_AFTER = String.raw`kg|kilo|quilo|公斤|(?:, ?)?(?:o|ó|u|ou|or|oder|vs\.?|versus) [^.;\d]{0,20}\d|或`, AGE_AFTER = String.raw`-?\s?(?:a(?:ños?|nos?|ñ)?(?![\p{L}\p{N}])|y(?:ears?|rs?|\/?o)|岁|mes|month|mos?(?![\p{L}\p{N}])|个月)`;
 const DOSE_AFTER = 'mcg|[uµμ]g|microgr|mg|ng|u|微克|毫克';
 /** The written words around every mention of a figure (up to 120 characters before and 80 after it, as in the history and the plan); without one, the whole text. */
-function quoteFigure(query: string, raw: string, unit: string): string {
+function quoteFigure(query: string, raw: string, unit: string, written = escapeRe(raw).replace('\\.', '[.,]')): string {
   const text = query.normalize('NFC').replace(/\s+/gu, ' ');
   // The first figure of "72 o 80 kg" has no unit of its own. "72,5" was read as 72.5 and is quoted as written.
-  const figure = new RegExp(`(?<![\\p{N}.,])${escapeRe(raw).replace('\\.', '[.,]')}(?![\\p{N}]|[.,]\\p{N})\\s*(?=${unit})`, 'giu');
+  const figure = new RegExp(`(?<![\\p{N}.,])(?:${written})(?![\\p{N}]|[.,]\\p{N})\\s*(?=${unit})`, 'giu');
   const spans: [number, number][] = [];
   for (const mention of text.matchAll(figure)) {
     const from = Math.max(0, mention.index! - 120), to = Math.min(text.length, mention.index! + mention[0].length + 80), last = spans.at(-1);
@@ -186,8 +186,14 @@ export const withoutScoreFigure = (text: string) => text.replace(/(?<![\p{L}\p{N
 
 /** `confirmedWeight`: the entry of `weightOptions` the physician confirmed. Any other value is ignored. `confirmedAge`: the age read is the patient's. */
 const quoteAge = (query: string, raw: string | undefined): string => raw ? quoteFigure(query, raw, AGE_AFTER) : '';
-/** The words around a dose of the request, or the whole request where the figure is not written with its digits. */
-export const quoteDose = (query: string, dose: number | string): string => quoteFigure(query, String(dose), DOSE_AFTER);
+/** The words around a dose of the request. «5.0» and «5,0» are the 5 that was read. The whole request where the figure is not
+ * written with its digits, or where the words found do not hold that rate: «5 mg» of another drug never stands for it. */
+export function quoteDose(query: string, dose: number | string): string {
+  const [whole = '', part = ''] = String(dose).split('.');
+  const quote = quoteFigure(query, String(dose), DOSE_AFTER, `${escapeRe(whole)}${part ? `[.,]${escapeRe(part)}0*` : '(?:[.,]0+)?'}`);
+  const read = singleDose(separateMeasurements(spokenUnits(normalizeFast(endFiguresAtLineBreaks(quote))))).dose;
+  return read?.value === Number(dose) ? quote : query.normalize('NFC').replace(/\s+/gu, ' ').trim();
+}
 
 export function resolveFast(input: string, confirmedWeight: string | null = null, confirmedAge = false): FastResolution {
   const query = input.trim().slice(0, FAST_MAX_LENGTH);

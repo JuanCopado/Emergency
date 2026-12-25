@@ -4172,7 +4172,7 @@
       "priority": "high",
       "primary_source": "ERC pediatric life support detailed guideline; RCUK pediatric life support basic/advanced; RCUK pediatric emergency algorithms/resources",
       "primary_source_url": "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf",
-      "stored_version": "2025; doi10.1016/j.resuscitation.2025.110767; Published2025-10-27; February2026Version6, supersedingJanuaryVersion5 located in search; ILCOR CoSTR 2026 (doi:10.1161/CIR.0000000000001473), May 2026 manuscript only",
+      "stored_version": "2025; doi10.1016/j.resuscitation.2025.110767; Published2025-10-27; February2026Version6, supersedingJanuaryVersion5 located in search; ILCOR CoSTR 2026 (doi:10.1161/CIR.0000000000001473), May 2026 manuscript, compared with the final web text on 2026-12-25",
       "last_checked": "2026-12-25",
       "status": "green",
       "note": "Source-reconciled clinical reference GREEN in owner-requested ten-module validation workflow. Selected guideline variants and corrected safety discrepancies are explicit. Not independent pediatric/specialist/pharmacy sign-off, local product/equipment/transfer certification, prospective validation or approval of unmodelled calculator timing exceptions. Preserve19 blocked medication contracts and global CLINICALLY_PENDING.",
@@ -4214,10 +4214,10 @@
       "owner_reference_decision": {
         "date": "2026-12-25",
         "record": "qa/PEDIATRIC_REFERENCE_REVIEW_20261225.md",
-        "question": "N8-REF-20261225 and PCR-PED-01",
+        "question": "N8-REF-20261225, PCR-PED-01 and PCR-PED-02",
         "answer": "yes",
         "response_literal": "Si",
-        "scope": "The ILCOR 2026 annual summary added with the approved wording. It was read in its pre-publication manuscript. The ERC and RCUK lines are unchanged and none is selected. No dose, status or review-window change."
+        "scope": "The ILCOR 2026 annual summary added with the approved wording. It was read in its pre-publication manuscript and later compared, by another Claude session, with the final text on the journal web page. The ERC and RCUK lines are unchanged and none is selected. No dose, status or review-window change."
       }
     },
     "undifferentiated-shock": {
@@ -4732,7 +4732,7 @@
       "priority": "high",
       "primary_source": "WHO meningitis guideline 2025 + NICE NG240 2024 + RCH/PIC Meningitis and encephalitis current",
       "primary_source_url": "https://www.who.int/publications/i/item/9789240108042",
-      "stored_version": "WHO 2025; NICE NG240 2024; RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review); UK Joint Societies encephalitis 2026 (doi:10.1016/j.jinf.2026.106890), abstract only",
+      "stored_version": "WHO 2025; NICE NG240 2024; RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review); UK Joint Societies encephalitis 2026 (doi:10.1016/j.jinf.2026.106890), abstract only; NICE NG240 recommendations 1.4.1, 1.4.6 to 1.4.13, 1.6.1 to 1.6.3 and 1.8.1 to 1.8.7, web page read 2026-12-25",
       "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-authorized reference review completed: Vancomicina por edad/riñón; límite ceftriaxona0–2meses; dexametasona RCH4d. GREEN denotes current reference framework only; independent specialty/pharmacy signatures, local product/laboratory/operational qualification and prospective validation are not inferred. CLINICALLY_PENDING and19 blocked medication contracts preserved.",
@@ -5100,7 +5100,7 @@
       "priority": "high",
       "primary_source": "RCH/PIC Head injury current guideline + pediatric trauma guidance; FDA assay-specific indications; CBI-M2025 and cohort evaluation2026",
       "primary_source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Head_injury/",
-      "stored_version": "RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review)",
+      "stored_version": "RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review); NICE NG232 2023, recommendations 1.5.10 to 1.5.14, web page read 2026-12-25",
       "last_checked": "2026-12-25",
       "status": "green",
       "note": "Owner-authorized reference review completed: Biomarcadores adultos no extrapolables; GCS<=8 y deterioro>=2; CBI-M. GREEN denotes current reference framework only; independent specialty/pharmacy signatures, local product/laboratory/operational qualification and prospective validation are not inferred. CLINICALLY_PENDING and19 blocked medication contracts preserved.",
