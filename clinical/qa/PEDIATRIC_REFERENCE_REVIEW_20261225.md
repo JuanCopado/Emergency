@@ -2,9 +2,9 @@
 
 **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** Verde significa marco de referencia aceptado, no exactitud ni autorización asistencial.
 
-**Fecha:** 25/12/2026. **Estado:** aceptado por el propietario y aplicado; sin fusionar. Los treinta módulos vencían el 14/01/2027.
+**Fecha:** 25/12/2026. **Estado:** aceptado por el propietario, aplicado y corregido tras una segunda lectura. Fusión autorizada. Los treinta módulos vencían el 14/01/2027.
 
-Preparación autorizada por el Dr. Juan Copado Ceballos el 25/12/2026. Pregunta: «¿preparo el lote 8, con los 30 módulos pediátricos, en un PR nuevo en borrador, sin aplicar nada hasta que aceptes las propuestas?». Respuesta: «Si». El mismo día respondió «Si» a las doce propuestas del final. Ninguna de las dos respuestas autoriza la fusión ni el uso asistencial.
+Preparación autorizada por el Dr. Juan Copado Ceballos el 25/12/2026. Pregunta: «¿preparo el lote 8, con los 30 módulos pediátricos, en un PR nuevo en borrador, sin aplicar nada hasta que aceptes las propuestas?». Respuesta: «Si». El mismo día respondió «Si» a las doce propuestas y, después, a cinco correcciones y a la fusión. Nada de ello autoriza el uso asistencial.
 
 **Alcance:** los 30 módulos pediátricos que quedaban del 14/01/2027. Con ellos termina la revisión de enero. Los datos de artículos proceden de PubMed, salvo que se diga otra cosa.
 
@@ -78,7 +78,7 @@ Posición conjunta de NAEMSP, ACS-COT, ACEP y AAP, [10.1080/10903127.2026.266075
 
 Línea nueva al final de las 3I en `pediatric-major-trauma`:
 
-> - Other guideline position (not selected over the preceding lines): **3I-MT17 | NAEMSP, ACS-COT, ACEP and AAP joint position statement 2026 | US; prehospital traumatic circulatory arrest | children | no grade printed in the abstract | abstract, [10.1080/10903127.2026.2660751](https://doi.org/10.1080/10903127.2026.2660751):** Prioritise external haemorrhage control, the least invasive airway that achieves oxygenation and adequate ventilation, and chest decompression if tension pneumothorax is suspected. Empirical bilateral decompression is not recommended without suspected thoracic trauma. Compressions and ventilations have a larger role than in adults, because head injury, hypoxia and other non-haemorrhagic mechanisms are frequent; give CPR when the cause is unclear. Epinephrine has lower priority than the other interventions. Consider POCUS to guide decisions to withhold or stop. Resuscitation may be withheld with injuries incompatible with life, evidence of prolonged arrest (rigor mortis, dependent lividity, decomposition) or a valid do-not-resuscitate order. It may be discontinued without ROSC after at least 15 min of high-quality CPR plus treatment of reversible causes; up to 30 min may be considered with positive predictors, such as an organised rhythm, witnessed arrest, bystander CPR or a nearby trauma centre. [Safety note, not printed on this page: ERC 2025 differs on decompression (3I-MT04, 3I-MT12). These withholding and stopping criteria are for US prehospital systems with medical oversight; local law and policy decide, and one criterion alone is not enough here. They do not cover hypothermia, drowning or arrest from a medical cause. Suspected inflicted injury still needs safeguarding.]
+> - Other guideline position (not selected over the preceding lines): **3I-MT17 | NAEMSP, ACS-COT, ACEP and AAP joint position statement 2026 | US; prehospital traumatic circulatory arrest | children | no grade printed in the abstract | abstract, [10.1080/10903127.2026.2660751](https://doi.org/10.1080/10903127.2026.2660751):** Prioritise external haemorrhage control, the least invasive airway that achieves oxygenation and adequate ventilation, and chest decompression if tension pneumothorax is suspected. Empirical bilateral decompression is not recommended without suspected thoracic trauma. Compressions and ventilations have a larger role than in adults, because head injury, hypoxia and other non-haemorrhagic mechanisms are frequent; give CPR when the cause is unclear. Epinephrine has lower priority than the other interventions. Consider POCUS to guide decisions to withhold or stop. Resuscitation may be withheld with injuries incompatible with life, evidence of prolonged arrest (rigor mortis, dependent lividity, decomposition) or a valid do-not-resuscitate order. It may be discontinued without ROSC after at least 15 min of high-quality CPR plus treatment of reversible causes; up to 30 min may be considered with positive predictors, such as an organised rhythm, witnessed arrest, bystander CPR or a nearby trauma centre. The statement also prints, as a separate criterion for stopping, known predictors of very low probability of survival, such as penetrating trauma without proximate access to a trauma centre, asystole, unwitnessed arrest or lack of bystander CPR. On-scene resuscitation should be balanced against transfer to a proximate trauma centre. [Safety note, not printed on this page: ERC 2025 differs on decompression (3I-MT04, 3I-MT12). These withholding and stopping criteria are for US prehospital systems with medical oversight; local law and policy decide, and one criterion alone is not enough here; none of those predictors alone is used here as a reason to stop. They do not cover hypothermia, drowning or arrest from a medical cause. Suspected inflicted injury still needs safeguarding.]
 
 ### Prono y ventilación de alta frecuencia en el SDRA pediátrico, `SDRA-PED-01`
 
@@ -119,7 +119,7 @@ El registro ambulatorio lleva hoy cefalexina 5 días en la cistitis y deja sin f
 
 Viñeta nueva en `pediatric-outpatient-medications`, en «Reglas de seguridad», después de la que empieza por «Mantener discrepancias de fuente». El módulo está en español:
 
-> - **Infección urinaria de 8 días a 5 años, guía AAP 2026** (EE. UU.; [10.1542/peds.2026-078565](https://doi.org/10.1542/peds.2026-078565); actualiza la de 2011): existe y **no está incorporada**. Solo se ha leído el resumen, que no imprime fármaco, dosis, duración ni umbral diagnóstico. Uno de sus informes técnicos ([10.1542/peds.2026-078568](https://doi.org/10.1542/peds.2026-078568); 60 estudios, certeza baja o muy baja) indica que 7 días o menos de antibiótico pueden no aumentar la recurrencia y probablemente reducen los efectos adversos, que la vía oral puede ser igual de eficaz que la parenteral, y que valorar en las primeras 72 h puede asociarse a menos cicatriz renal. Otro ([10.1542/peds.2026-078566](https://doi.org/10.1542/peds.2026-078566)) incluye la piuria entre los criterios diagnósticos. [Nota de seguridad: no cambia la duración de ninguna pauta del registro ni amplía su edad mínima. No autoriza tratamiento oral en el lactante pequeño febril, que sigue `febrile-infant-0-90-days`.]
+> - **Infección urinaria de 8 días a 5 años, guía AAP 2026** (EE. UU.; [10.1542/peds.2026-078565](https://doi.org/10.1542/peds.2026-078565); actualiza la de 2011): existe y **no está incorporada**. Solo se ha leído el resumen, que no imprime fármaco, dosis, duración ni umbral diagnóstico. Uno de sus informes técnicos ([10.1542/peds.2026-078568](https://doi.org/10.1542/peds.2026-078568); 60 estudios, certeza baja o muy baja) indica que 7 días o menos de antibiótico pueden no aumentar la recurrencia y probablemente reducen los efectos adversos, que la vía oral puede ser igual de eficaz que la parenteral, y que valorar en las primeras 72 h desde el inicio de los síntomas puede asociarse a menos cicatriz renal. Otro ([10.1542/peds.2026-078566](https://doi.org/10.1542/peds.2026-078566)) incluye la piuria entre los criterios diagnósticos. [Nota de seguridad: no cambia la duración de ninguna pauta del registro ni amplía su edad mínima. No autoriza tratamiento oral en el lactante pequeño febril, que sigue `febrile-infant-0-90-days`.]
 
 ### Encefalitis infecciosa y autoinmune, `ENC-01`
 
@@ -141,7 +141,7 @@ Diferencia de −4,0 días (IC 95 % −6,0 a −1,9), sin muertes. El módulo no
 
 Viñeta nueva al final de `pediatric-hematology-oncology-emergencies`:
 
-> - **Stopping empirical antibiotics in high-risk febrile neutropenia, randomized evidence 2026:** in 88 episodes (70 children, three Danish centres) without microbiologically documented infection, stopping IV antibiotics after 48 h without fever and with clinical stability, whatever the neutrophil count, reduced antibiotic days within 28 days versus continuing until neutrophil recovery or 10 days (8.1 versus 13.5; difference −4.0, 95% CI −6.0 to −1.9). Serious adverse events occurred in 22% versus 21%; no deaths ([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8), abstract). [Safety note, not a guideline recommendation: not powered for rare serious events. It concerns inpatients already on treatment and never the decision to start: first-dose timing above is unchanged. Stopping is decided by the oncology team, not in the emergency department.]
+> - **Stopping empirical antibiotics in high-risk febrile neutropenia, randomized evidence 2026:** in 88 episodes (70 children, three Danish centres; intensive chemotherapy and ANC <0.5 x10^9/L expected to last at least 7 more days) without microbiologically documented infection, stopping IV antibiotics after 48 h without fever and with clinical stability, whatever the neutrophil count, reduced antibiotic days within 28 days versus continuing until neutrophil recovery or 10 days (8.1 versus 13.5; difference −4.0, 95% CI −6.0 to −1.9). Serious adverse events occurred in 22% versus 21%; no deaths ([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8), abstract). [Safety note, not a guideline recommendation: not powered for rare serious events. It concerns inpatients already on treatment and never the decision to start: first-dose timing above is unchanged. Stopping is decided by the oncology team, not in the emergency department.]
 
 ### Taquicardia supraventricular en la UCI, guía francesa, `ARR-PED-01`
 
@@ -149,7 +149,7 @@ Guía francesa de 2026 para cuidados intensivos, [10.1016/j.aicoj.2026.100160](h
 
 Línea nueva al final de las 3G en `pediatric-arrhythmias`:
 
-> - Other guideline position (not selected over the preceding lines): **3G-AR25 | French PICU guideline 2026 | France; non-post-operative supraventricular tachycardia in intensive care | children | expert opinion, strong agreement, except antiarrhythmic choice (GRADE 2+) | web full text, PMC13654474, [10.1016/j.aicoj.2026.100160](https://doi.org/10.1016/j.aicoj.2026.100160):** If adenosine fails, perform synchronised electrical cardioversion rapidly (R14). In atrial flutter, synchronised electrical cardioversion is first line (R15). With tachycardia-induced cardiomyopathy, initially slow the rate rather than cardiovert (R13). In refractory or recurrent tachycardia with a decision for chemical cardioversion, intravenous procainamide should probably be used, with amiodarone as the alternative; calcium-channel blockers should probably not be used in children (R17). With cardiogenic shock, give inotropic support but not a vasopressor before treating the arrhythmia (R6, R7), and contact an ECMO centre early if refractory (R8). [Safety note, not printed on this page: no dose is copied here because its second adenosine dose differs from ERC and RCUK; use the labelled lines above. A decompensated child is cardioverted without waiting for these steps (3G-AR09). Do not combine antiarrhythmics without paediatric cardiology.]
+> - Other guideline position (not selected over the preceding lines): **3G-AR25 | French PICU guideline 2026 | France; non-post-operative supraventricular tachycardia in intensive care | children | expert opinion, strong agreement, except antiarrhythmic choice (GRADE 2+) and amiodarone administration (GRADE 1−) | web full text, PMC13654474, [10.1016/j.aicoj.2026.100160](https://doi.org/10.1016/j.aicoj.2026.100160):** If adenosine fails, perform synchronised electrical cardioversion rapidly (R14). In atrial flutter, synchronised electrical cardioversion is first line (R15). With tachycardia-induced cardiomyopathy, initially slow the rate rather than cardiovert (R13). In refractory or recurrent tachycardia with a decision for chemical cardioversion, intravenous procainamide should probably be used, or amiodarone if procainamide is not available; calcium-channel blockers should probably not be used in children (R17). If amiodarone is chosen, it should not be given as a direct IV bolus or over less than 30 min: loading over 30–60 min, sufficiently diluted, through good-calibre proximal venous access, with blood-pressure and heart-rate monitoring (R19). With cardiogenic shock, give inotropic support but not a vasopressor before treating the arrhythmia (R6, R7), and contact an ECMO centre early if refractory (R8). [Safety note, not printed on this page: no dose is copied here because its second adenosine dose differs from ERC and RCUK; use the labelled lines above. For amiodarone, RCUK V6 prints over more than 20 min before the third cardioversion (3G-AR14); both are shown and neither is selected. A decompensated child is cardioverted without waiting for these steps (3G-AR09). Do not combine antiarrhythmics without paediatric cardiology.]
 
 ### Plazo del carbón activado, `TOX-PED-01`
 
@@ -244,24 +244,24 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `2def22
 | `pediatric-status-epilepticus` | `3a81e3acf1289af7a1941fc39c1b64a2d02208211ac023f74850429dd504816f` |
 | `pediatric-toxicology` | `c9c6570e569c323492ba7f04006f0c3758a513fabf5e66fd3e2e78f861d01980` |
 
-Después de aplicarlos cambian diez secciones; las otras veinte son idénticas:
+Con los cambios de este lote, segunda lectura incluida, y antes de integrar los PR 385 y posteriores del tronco, cambian diez secciones; las otras veinte son idénticas:
 
 | Módulo | SHA-256 |
 |---|---|
 | `febrile-infant-0-90-days` | `22ac68419759f385822a2cc51d15cc5ec7c222c09d72450c5769d429a8966f7e` |
 | `pediatric-acute-respiratory-support` | `d7c970c52d490d4f0d58718a7e6dfaf3283bd08f8eeac0070d2d5530e23f5aee` |
-| `pediatric-arrhythmias` | `45dcb5d41d50562519a551c099a868012724399c33677b21cfa47de1c32500cf` |
+| `pediatric-arrhythmias` | `52eff7f96f12faf805e4445dbda97e53e86f21dbd050f380aa41a14a1a5b4a6b` |
 | `pediatric-cardiac-arrest` | `985f407068d735c44da7361af0ec63187b37eb95f93e42306712eed26acf95f3` |
 | `pediatric-cns-infection` | `d1bc5cca0948b3334d7c32a3fe1adffab98249ffa933d326add9008134ca6e39` |
-| `pediatric-hematology-oncology-emergencies` | `6017cb548b0717e315e9ec114cfa451c83a5a9871af2230f1157a2c6e553d8e7` |
-| `pediatric-major-trauma` | `848eeee8c80cf05987ca6080257a4b6c67f7f295219c2382d2ef24fd7dd2a54a` |
-| `pediatric-outpatient-medications` | `62395d8dd176dbe6881e1f16cf906cf1e1b7fc44a1e34f16dae35b0816a5ca7d` |
+| `pediatric-hematology-oncology-emergencies` | `65f4aa445ec86ecd8c1f139f2bcbe2b470205ee311bea9593f60258546500d26` |
+| `pediatric-major-trauma` | `c20ab1a64c7da1e48c95630752bff3e3c7856a244f78746d13a021c7edf1173d` |
+| `pediatric-outpatient-medications` | `b52516d4dbeb49139ccdc83b86c3b65bde3e3b7b2ba0ddec69c1be80d89af008` |
 | `pediatric-sepsis` | `4a838594f93a62a1d1e1b2ddec307307905d7b888b18f6d63ea5d40458e43b0d` |
 | `pediatric-toxicology` | `19b44bd199448ad2082817e57cdc375960c920fdb5e0a1df7062e4c66d124251` |
 
 ## Límites
 
-- Un solo lector. Es una revisión de vigencia, no una segunda lectura independiente.
+- La revisión de vigencia la hizo un solo lector. Otra sesión de Claude cotejó después las doce decisiones con sus fuentes; no es una auditoría de otro modelo ni una validación clínica.
 - Las líneas 3G, 3H, 3I y 3J no se han vuelto a cotejar una a una con sus fuentes.
 - **Texto completo leído por pasajes:** PRoMPT BOLUS, RESPOND, PROSpect, el metaanálisis de virus, la guía francesa y el manuscrito de ILCOR 2026.
 - **Solo el resumen de PubMed:** parada traumática, prevalencia de 60 a 90 días, guía AAP con sus informes, encefalitis, neutropenia febril y carbón activado.
@@ -288,4 +288,20 @@ Se le presentó una tabla con los doce identificadores y su efecto, los límites
 | `ARR-PED-01` | ¿Añades a `pediatric-arrhythmias` la guía francesa, sin dosis? | SÍ | 3G-AR25 |
 | `TOX-PED-01` | ¿Añades a `pediatric-toxicology` el plazo de 2026 del carbón activado, junto al de RCH y sin elegir? | SÍ | Una viñeta nueva |
 
-El registro queda igual: 129 verdes, 2 amarillos y 0 rojos. **Sigue abierto:** leer completas la guía AAP de infección urinaria, la posición sobre parada traumática, la guía británica de encefalitis y el consenso de carbón activado; y cotejar ILCOR con su versión final.
+El registro queda igual: 129 verdes, 2 amarillos y 0 rojos. **Sigue abierto en esa respuesta:** leer completas la guía AAP de infección urinaria, la posición sobre parada traumática, la guía británica de encefalitis y el consenso de carbón activado; y cotejar ILCOR con su versión final.
+
+## Segunda lectura y correcciones, 25/12/2026
+
+La publicó otra sesión de Claude en el PR 387. Halló dos omisiones importantes y tres menores en textos ya aceptados. Se comprobaron en PubMed antes de fusionar: eran ciertas.
+
+| Texto | Qué faltaba | Corrección |
+|---|---|---|
+| `TRA-PED-01`, 3I-MT17 | El resumen imprime dos supuestos para suspender, y solo se había copiado el primero. Tampoco constaba el equilibrio entre reanimar en el lugar y trasladar | Se añaden ambos. Nota: ningún factor aislado se usa aquí como motivo para suspender |
+| `ARR-PED-01`, 3G-AR25 | R19 (GRADE 1−): amiodarona, si se elige, ni en bolo directo ni en menos de 30 min; carga en 30–60 min con vigilancia | Se añade junto a RCUK V6, más de 20 min (3G-AR14), sin elegir |
+| `ARR-PED-01`, 3G-AR25 | R17: la amiodarona es la alternativa si no hay procainamida | Se añade la condición |
+| `ONC-01` | Población del ensayo | Quimioterapia intensiva y neutrófilos < 0,5 × 10⁹/L previstos al menos 7 días más |
+| `ITU-01` | Desde cuándo cuentan las 72 h | Desde el inicio de los síntomas |
+
+Pregunta literal: «¿Aceptas estas cinco correcciones (parada traumática, amiodarona, procainamida, neutropenia febril e infección urinaria) para que las aplique en el PR 387 y, cuando haya entrado el PR 386 y la CI esté en verde, le quite el borrador y lo fusione en el tronco `work/c49-ev01-evidencia-0c66629b`? (SÍ/NO)». Respuesta literal: «Si». Ninguna corrección cambia una dosis de los módulos.
+
+**Pendiente:** cotejar 3G-CA36 con la versión final de ILCOR, Circulation 2026;154(23):e801–e883, [10.1161/CIR.0000000000001473](https://doi.org/10.1161/CIR.0000000000001473). El texto actual cita páginas del manuscrito.

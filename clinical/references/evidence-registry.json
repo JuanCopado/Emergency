@@ -4165,7 +4165,7 @@
         "question": "N8-REF-20261225 and ARR-PED-01",
         "answer": "yes",
         "response_literal": "Si",
-        "scope": "The French 2026 PICU guideline added with the approved wording. No dose was copied. The ERC and RCUK lines are unchanged and none is selected. No dose, status or review-window change."
+        "scope": "The French 2026 PICU guideline added with the approved wording. No dose was copied. The ERC and RCUK lines are unchanged and none is selected. No dose, status or review-window change. Corrected the same day after a second reading, with a further owner \"Si\": amiodarone administration (R19) and the procainamide condition (R17)."
       }
     },
     "pediatric-cardiac-arrest": {
@@ -5270,7 +5270,7 @@
         "question": "N8-REF-20261225 and TRA-PED-01",
         "answer": "yes",
         "response_literal": "Si",
-        "scope": "The NAEMSP/ACS-COT/ACEP/AAP 2026 position on paediatric traumatic arrest added with the approved wording. Only the abstract was read. The ERC lines are unchanged and none is selected. No dose, status or review-window change. The RCH website was not checked on this date."
+        "scope": "The NAEMSP/ACS-COT/ACEP/AAP 2026 position on paediatric traumatic arrest added with the approved wording. Only the abstract was read. The ERC lines are unchanged and none is selected. No dose, status or review-window change. The RCH website was not checked on this date. Corrected the same day after a second reading, with a further owner \"Si\": the second printed criterion for stopping and the transfer statement."
       }
     },
     "pediatric-hypertensive-emergency": {
@@ -5435,7 +5435,7 @@
         "question": "N8-REF-20261225 and ONC-01",
         "answer": "yes",
         "response_literal": "Si",
-        "scope": "The Danish 2026 trial on stopping antibiotics early added with the approved wording. Only the abstract was read. First-dose timing is unchanged. No dose, status or review-window change. The RCH and PCH websites were not checked on this date."
+        "scope": "The Danish 2026 trial on stopping antibiotics early added with the approved wording. Only the abstract was read. First-dose timing is unchanged. No dose, status or review-window change. The RCH and PCH websites were not checked on this date. Corrected the same day after a second reading, with a further owner \"Si\": the trial population."
       }
     },
     "clinical-scores-calculators": {
@@ -5553,7 +5553,7 @@
         "question": "N8-REF-20261225 and ITU-01",
         "answer": "yes",
         "response_literal": "Si",
-        "scope": "Notice of the AAP 2026 urinary tract infection guideline added with the approved wording. Only the abstracts were read; the guideline is not incorporated and no registry duration changes. No dose, status or review-window change. The RCH and GINA websites were not checked on this date."
+        "scope": "Notice of the AAP 2026 urinary tract infection guideline added with the approved wording. Only the abstracts were read; the guideline is not incorporated and no registry duration changes. No dose, status or review-window change. The RCH and GINA websites were not checked on this date. Corrected the same day after a second reading, with a further owner \"Si\": the start of the 72 h window."
       }
     },
     "clinical-note-diagnostic-support": {

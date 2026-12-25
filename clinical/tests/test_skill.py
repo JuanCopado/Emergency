@@ -630,10 +630,13 @@ class ModularCoreTests(unittest.TestCase):
             self.assertIn(invariant, ilcor)
         trauma = line('pediatric-major-trauma', other + '**3I-MT17 |')
         for invariant in ('Empirical bilateral decompression is not recommended without suspected thoracic trauma.', 'ERC 2025 differs on decompression (3I-MT04, 3I-MT12)',
-                          'one criterion alone is not enough here', 'They do not cover hypothermia, drowning or arrest from a medical cause.'):
+                          'one criterion alone is not enough here', 'as a separate criterion for stopping, known predictors of very low probability of survival',
+                          'none of those predictors alone is used here as a reason to stop', 'balanced against transfer to a proximate trauma centre', 'They do not cover hypothermia, drowning or arrest from a medical cause.'):
             self.assertIn(invariant, trauma)
         rhythm = line('pediatric-arrhythmias', other + '**3G-AR25 |')
-        self.assertIn('A decompensated child is cardioverted without waiting for these steps (3G-AR09).', rhythm)
+        for invariant in ('A decompensated child is cardioverted without waiting for these steps (3G-AR09).', 'or amiodarone if procainamide is not available',
+                          'should not be given as a direct IV bolus or over less than 30 min', 'RCUK V6 prints over more than 20 min before the third cardioversion (3G-AR14); both are shown and neither is selected.'):
+            self.assertIn(invariant, rhythm)
         self.assertNotRegex(rhythm, dose)
         charcoal = line('pediatric-toxicology', '- Other guideline position (not selected over the preceding line): **activated charcoal timing')
         self.assertIn('It does not authorise charcoal with an unprotected airway.', charcoal)
@@ -644,10 +647,12 @@ class ModularCoreTests(unittest.TestCase):
         self.assertIn('A positive test does not cancel the age-based evaluation or the urine test.', line('febrile-infant-0-90-days', '- **Positive respiratory viral test'))
         # The AAP guideline is announced, not incorporated.
         urine = line('pediatric-outpatient-medications', '- **Infección urinaria de 8 días a 5 años, guía AAP 2026**')
-        for invariant in ('**no está incorporada**', 'no cambia la duración de ninguna pauta del registro', 'No autoriza tratamiento oral en el lactante pequeño febril'):
+        for invariant in ('**no está incorporada**', 'no cambia la duración de ninguna pauta del registro', 'No autoriza tratamiento oral en el lactante pequeño febril', '72 h desde el inicio de los síntomas'):
             self.assertIn(invariant, urine)
         self.assertIn('never delays aciclovir, antibacterials or seizure control', line('pediatric-cns-infection', '- **Consider infectious and autoimmune encephalitis in parallel**'))
-        self.assertIn('first-dose timing above is unchanged', line('pediatric-hematology-oncology-emergencies', '- **Stopping empirical antibiotics'))
+        stopping = line('pediatric-hematology-oncology-emergencies', '- **Stopping empirical antibiotics')
+        self.assertIn('first-dose timing above is unchanged', stopping)
+        self.assertIn('ANC <0.5 x10^9/L expected to last at least 7 more days', stopping)
 
     def test_january_batch_7_unread_corrections_and_2026_evidence(self):
         # Owner decisions COR-01, OFT-01, ACI-01, PCR-01, PCR-02, TCE-01, HEM-01, NCP-01 and VAS-01 (2026-12-25).
