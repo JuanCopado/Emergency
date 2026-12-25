@@ -23,8 +23,8 @@
      "text": "**Sangre inicial en traumatismo:** la guía de trauma del RCH usa concentrado de hematíes **10 mL/kg** cuando hay sangrado visible persistente o sospecha de sangrado oculto con circulación inadecuada. Tratarlo como referencia precoz en trauma, no como un paquete completo de transfusión masiva."
     },
     {
-     "source": "906b6bd1",
-     "text": "**TXA (ácido tranexámico):** ERC/RCUK 2025: en traumatismo que requiere transfusión o hemorragia con riesgo vital, administrar **15–20 mg/kg IV, máx. 1 g en 10 min**, seguido de **2 mg/kg/h** (la guía RCUK 2025 recoge aquí **máx. 1 g**, sin decir si es por hora o en total, incompleto para ese límite; ERC no indica ese máximo: 3I-MT07, 3I-MT16 en `pediatric-major-trauma`) durante al menos **8 h o hasta que cese el sangrado**, lo antes posible y, como máximo, en las primeras 3 h (no se indica desde cuándo se cuentan). [Nota de seguridad, no impresa en esta página: en el traumatismo contar las 3 h desde la lesión, no desde la llegada.] No duplicar otra pauta de TXA procedente de un documento local antiguo de hemorragia masiva."
+     "source": "bac8c567",
+     "text": "**TXA (ácido tranexámico):** ERC/RCUK 2025: en traumatismo que requiere transfusión o hemorragia con riesgo vital, administrar **15–20 mg/kg IV, máx. 1 g en 10 min**, seguido de **2 mg/kg/h** (la guía RCUK 2025 recoge aquí **máx. 1 g**, sin decir si es por hora o en total, incompleto para ese límite; ERC no indica ese máximo: 3I-MT07, 3I-MT16 en `pediatric-major-trauma`) durante al menos **8 h o hasta que cese el sangrado**, lo antes posible y, como máximo, en las primeras 3 h (\"at least within 3 h\"; no se indica desde cuándo se cuentan). [Nota de seguridad, no impresa en esta página: en el traumatismo contar las 3 h desde la lesión, no desde la llegada.] No duplicar otra pauta de TXA procedente de un documento local antiguo de hemorragia masiva."
     },
     {
      "source": "a19db624",
@@ -95,8 +95,8 @@
      "text": "**Sangue inicial no trauma:** a orientação de trauma do RCH usa concentrado eritrocitário **10 mL/kg** quando há hemorragia visível persistente ou suspeita de hemorragia oculta com circulação inadequada. Tratar como referência precoce no trauma, não como um pacote completo de transfusão maciça."
     },
     {
-     "source": "906b6bd1",
-     "text": "**TXA (ácido tranexâmico):** ERC/RCUK 2025: no trauma que necessita de transfusão ou hemorragia com risco de vida, administrar **15–20 mg/kg IV, máx. 1 g em 10 min**, seguido de **2 mg/kg/h** (a orientação RCUK 2025 indica aqui **máx. 1 g**, sem dizer se é por hora ou no total, incompleto quanto a esse limite; o ERC não indica esse máximo: 3I-MT07, 3I-MT16 em `pediatric-major-trauma`) durante pelo menos **8 h ou até a hemorragia parar**, o mais cedo possível e, no máximo, nas primeiras 3 h (ponto de partida não indicado). [Nota de segurança, não impressa nesta página: no trauma contar as 3 h desde a lesão, não desde a chegada.] Não duplicar outro esquema de TXA de um documento local antigo de hemorragia maciça."
+     "source": "bac8c567",
+     "text": "**TXA (ácido tranexâmico):** ERC/RCUK 2025: no trauma que necessita de transfusão ou hemorragia com risco de vida, administrar **15–20 mg/kg IV, máx. 1 g em 10 min**, seguido de **2 mg/kg/h** (a orientação RCUK 2025 indica aqui **máx. 1 g**, sem dizer se é por hora ou no total, incompleto quanto a esse limite; o ERC não indica esse máximo: 3I-MT07, 3I-MT16 em `pediatric-major-trauma`) durante pelo menos **8 h ou até a hemorragia parar**, o mais cedo possível e, no máximo, nas primeiras 3 h (\"at least within 3 h\"; ponto de partida não indicado). [Nota de segurança, não impressa nesta página: no trauma contar as 3 h desde a lesão, não desde a chegada.] Não duplicar outro esquema de TXA de um documento local antigo de hemorragia maciça."
     },
     {
      "source": "a19db624",
@@ -167,8 +167,8 @@
      "text": "**创伤初始用血：**RCH 创伤指南在持续可见出血，或怀疑隐匿性出血且循环不足时使用浓缩红细胞 **10 mL/kg**。将其视为早期创伤参考，而非完整的大量输血包。"
     },
     {
-     "source": "906b6bd1",
-     "text": "**TXA：**ERC/RCUK 2025：需要输血的创伤或危及生命的出血，给予 **15--20 mg/kg 静脉注射，最大 1 g，用时 10 min**，随后 **2 mg/kg/h**（RCUK 2025 指南在此载明**最大 1 g**，但未说明是每小时还是总量，该上限信息不完整；ERC 无此上限：`pediatric-major-trauma` 中的 3I-MT07、3I-MT16），持续至少 **8 h 或直至出血停止**，尽早开始，最迟不超过 3 h（起算点未印出）。[安全提示，本页未印出：创伤时 3 h 应从受伤时起算，而非从到院时起算。] 不要重复使用旧版本地大出血文件中的另一种 TXA 方案。"
+     "source": "bac8c567",
+     "text": "**TXA：**ERC/RCUK 2025：需要输血的创伤或危及生命的出血，给予 **15--20 mg/kg 静脉注射，最大 1 g，用时 10 min**，随后 **2 mg/kg/h**（RCUK 2025 指南在此载明**最大 1 g**，但未说明是每小时还是总量，该上限信息不完整；ERC 无此上限：`pediatric-major-trauma` 中的 3I-MT07、3I-MT16），持续至少 **8 h 或直至出血停止**，尽早开始，最迟不超过 3 h（\"at least within 3 h\"；起算点未印出）。[安全提示，本页未印出：创伤时 3 h 应从受伤时起算，而非从到院时起算。] 不要重复使用旧版本地大出血文件中的另一种 TXA 方案。"
     },
     {
      "source": "a19db624",
@@ -239,8 +239,8 @@
      "text": "**Sang initial en traumatologie :** les recommandations de traumatologie du RCH utilisent des concentrés de globules rouges **10 mL/kg** en cas de saignement visible persistant ou de saignement occulte suspecté avec circulation inadéquate. Considérer ceci comme une référence précoce en traumatologie, et non comme un pack complet de transfusion massive."
     },
     {
-     "source": "906b6bd1",
-     "text": "**Acide tranexamique (TXA) :** ERC/RCUK 2025 : en cas de traumatisme nécessitant une transfusion ou d'hémorragie menaçant le pronostic vital, administrer **15--20 mg/kg IV, max 1 g en 10 min**, puis **2 mg/kg/h** (la recommandation RCUK 2025 indique ici **max. 1 g**, sans préciser s'il s'agit d'un maximum par heure ou au total, donc incomplète pour cette limite ; l'ERC n'indique pas ce maximum : 3I-MT07, 3I-MT16 dans `pediatric-major-trauma`) pendant au moins **8 h ou jusqu'à l'arrêt du saignement**, le plus tôt possible et au plus tard dans les 3 h (point de départ non imprimé). [Note de sécurité, non imprimée sur cette page : en traumatologie, compter les 3 h à partir de la blessure, et non de l'arrivée.] Ne pas dupliquer un schéma de TXA différent issu d'un document local plus ancien sur l'hémorragie massive."
+     "source": "bac8c567",
+     "text": "**Acide tranexamique (TXA) :** ERC/RCUK 2025 : en cas de traumatisme nécessitant une transfusion ou d'hémorragie menaçant le pronostic vital, administrer **15--20 mg/kg IV, max 1 g en 10 min**, puis **2 mg/kg/h** (la recommandation RCUK 2025 indique ici **max. 1 g**, sans préciser s'il s'agit d'un maximum par heure ou au total, donc incomplète pour cette limite ; l'ERC n'indique pas ce maximum : 3I-MT07, 3I-MT16 dans `pediatric-major-trauma`) pendant au moins **8 h ou jusqu'à l'arrêt du saignement**, le plus tôt possible et au plus tard dans les 3 h (\"at least within 3 h\"; point de départ non imprimé). [Note de sécurité, non imprimée sur cette page : en traumatologie, compter les 3 h à partir de la blessure, et non de l'arrivée.] Ne pas dupliquer un schéma de TXA différent issu d'un document local plus ancien sur l'hémorragie massive."
     },
     {
      "source": "a19db624",
@@ -311,8 +311,8 @@
      "text": "**Initiales Blut beim Trauma:** die RCH-Traumaleitlinie verwendet Erythrozytenkonzentrat **10 mL/kg** bei anhaltender sichtbarer Blutung oder Verdacht auf okkulte Blutung mit unzureichender Zirkulation. Dies als frühe Trauma-Referenz behandeln, nicht als vollständiges Massivtransfusionspaket."
     },
     {
-     "source": "906b6bd1",
-     "text": "**TXA:** ERC/RCUK 2025: bei Trauma mit Transfusionsbedarf oder lebensbedrohlicher Blutung **15--20 mg/kg IV, max 1 g über 10 min** geben, dann **2 mg/kg/h** (die RCUK-2025-Leitlinie nennt hier **max. 1 g**, ohne anzugeben, ob pro Stunde oder insgesamt, und ist für diese Grenze unvollständig; ERC nennt diese nicht: 3I-MT07, 3I-MT16 in `pediatric-major-trauma`) für mindestens **8 h oder bis die Blutung stoppt**, so früh wie möglich und spätestens innerhalb von 3 h (Startpunkt nicht gedruckt). [Sicherheitshinweis, nicht auf dieser Seite gedruckt: beim Trauma die 3 h ab der Verletzung zählen, nicht ab dem Eintreffen.] Kein abweichendes TXA-Schema aus einem älteren lokalen Massivblutungsdokument zusätzlich anwenden."
+     "source": "bac8c567",
+     "text": "**TXA:** ERC/RCUK 2025: bei Trauma mit Transfusionsbedarf oder lebensbedrohlicher Blutung **15--20 mg/kg IV, max 1 g über 10 min** geben, dann **2 mg/kg/h** (die RCUK-2025-Leitlinie nennt hier **max. 1 g**, ohne anzugeben, ob pro Stunde oder insgesamt, und ist für diese Grenze unvollständig; ERC nennt diese nicht: 3I-MT07, 3I-MT16 in `pediatric-major-trauma`) für mindestens **8 h oder bis die Blutung stoppt**, so früh wie möglich und spätestens innerhalb von 3 h (\"at least within 3 h\"; Startpunkt nicht gedruckt). [Sicherheitshinweis, nicht auf dieser Seite gedruckt: beim Trauma die 3 h ab der Verletzung zählen, nicht ab dem Eintreffen.] Kein abweichendes TXA-Schema aus einem älteren lokalen Massivblutungsdokument zusätzlich anwenden."
     },
     {
      "source": "a19db624",
@@ -383,8 +383,8 @@
      "text": "**Sangue iniziale nel trauma:** le indicazioni RCH sul trauma utilizzano emazie concentrate **10 mL/kg** in presenza di sanguinamento visibile in corso o sospetto sanguinamento occulto con circolo inadeguato. Considerarlo un riferimento precoce per il trauma, non un pacchetto completo di trasfusione massiva."
     },
     {
-     "source": "906b6bd1",
-     "text": "**TXA:** ERC/RCUK 2025: nel trauma che richiede trasfusione o nell'emorragia potenzialmente letale, somministrare **15--20 mg/kg IV, max 1 g in 10 min**, poi **2 mg/kg/h** (la linea guida RCUK 2025 riporta qui **max. 1 g**, senza dire se per ora o in totale, ed è incompleta per tale limite; ERC non riporta tale massimo: 3I-MT07, 3I-MT16 in `pediatric-major-trauma`) per almeno **8 h o fino all'arresto del sanguinamento**, il più presto possibile e al più tardi entro 3 h (punto di partenza non stampato). [Nota di sicurezza, non stampata in questa pagina: nel trauma contare le 3 h dal trauma, non dall'arrivo.] Non duplicare un diverso regime di TXA tratto da un documento locale di emorragia massiva più vecchio."
+     "source": "bac8c567",
+     "text": "**TXA:** ERC/RCUK 2025: nel trauma che richiede trasfusione o nell'emorragia potenzialmente letale, somministrare **15--20 mg/kg IV, max 1 g in 10 min**, poi **2 mg/kg/h** (la linea guida RCUK 2025 riporta qui **max. 1 g**, senza dire se per ora o in totale, ed è incompleta per tale limite; ERC non riporta tale massimo: 3I-MT07, 3I-MT16 in `pediatric-major-trauma`) per almeno **8 h o fino all'arresto del sanguinamento**, il più presto possibile e al più tardi entro 3 h (\"at least within 3 h\"; punto di partenza non stampato). [Nota di sicurezza, non stampata in questa pagina: nel trauma contare le 3 h dal trauma, non dall'arrivo.] Non duplicare un diverso regime di TXA tratto da un documento locale di emorragia massiva più vecchio."
     },
     {
      "source": "a19db624",
@@ -455,8 +455,8 @@
      "text": "**Начальная трансфузия при травме:** рекомендации RCH по травме предусматривают эритроцитарную массу **10 mL/kg** при продолжающемся видимом кровотечении или подозрении на скрытое кровотечение с неадекватным кровообращением. Рассматривайте это как ранний ориентир при травме, а не как полный пакет массивной трансфузии."
     },
     {
-     "source": "906b6bd1",
-     "text": "**Транексамовая кислота (TXA):** ERC/RCUK 2025: при травме, требующей трансфузии, или жизнеугрожающем кровотечении вводите **15--20 mg/kg в/в, максимум 1 g за 10 min**, затем **2 mg/kg/h** (руководство RCUK 2025 указывает здесь **макс. 1 g**, не уточняя, в час или суммарно, — сведения об этом ограничении неполные; у ERC его нет: 3I-MT07, 3I-MT16 в `pediatric-major-trauma`) в течение как минимум **8 h или до остановки кровотечения**, как можно раньше и не позднее чем через 3 h (точка отсчёта не напечатана). [Примечание по безопасности, не напечатано на этой странице: при травме отсчитывайте 3 h от момента травмы, а не от поступления.] Не дублируйте другую схему TXA из более старого местного документа по массивному кровотечению."
+     "source": "bac8c567",
+     "text": "**Транексамовая кислота (TXA):** ERC/RCUK 2025: при травме, требующей трансфузии, или жизнеугрожающем кровотечении вводите **15--20 mg/kg в/в, максимум 1 g за 10 min**, затем **2 mg/kg/h** (руководство RCUK 2025 указывает здесь **макс. 1 g**, не уточняя, в час или суммарно, — сведения об этом ограничении неполные; у ERC его нет: 3I-MT07, 3I-MT16 в `pediatric-major-trauma`) в течение как минимум **8 h или до остановки кровотечения**, как можно раньше и не позднее чем через 3 h (\"at least within 3 h\"; точка отсчёта не напечатана). [Примечание по безопасности, не напечатано на этой странице: при травме отсчитывайте 3 h от момента травмы, а не от поступления.] Не дублируйте другую схему TXA из более старого местного документа по массивному кровотечению."
     },
     {
      "source": "a19db624",
@@ -527,8 +527,8 @@
      "text": "**İlk travma kanı:** RCH travma kılavuzu, süregelen görünür kanama veya yetersiz dolaşımla birlikte şüpheli gizli kanama olduğunda eritrosit süspansiyonu **10 mL/kg** kullanır. Bunu tam bir masif transfüzyon paketi olarak değil, erken bir travma referansı olarak ele alın."
     },
     {
-     "source": "906b6bd1",
-     "text": "**TXA:** ERC/RCUK 2025: transfüzyon gerektiren travma veya hayatı tehdit eden kanamada **15--20 mg/kg IV, max 1 g, 10 min içinde** verin, ardından en az **8 h boyunca veya kanama durana kadar** **2 mg/kg/h** (RCUK 2025 kılavuzu burada saat başına mı yoksa toplamda mı olduğunu belirtmeden **maks. 1 g** yazar, bu sınır açısından eksiktir; ERC'de yok: `pediatric-major-trauma` içinde 3I-MT07, 3I-MT16) verin, mümkün olduğunca erken ve en geç 3 h içinde (başlangıç noktası basılı değil). [Güvenlik notu, bu sayfada basılı değildir: travmada 3 h süresini varıştan değil, yaralanmadan itibaren sayın.] Daha eski bir yerel masif kanama belgesinde yer alan farklı bir TXA rejimini mükerrer uygulamayın."
+     "source": "bac8c567",
+     "text": "**TXA:** ERC/RCUK 2025: transfüzyon gerektiren travma veya hayatı tehdit eden kanamada **15--20 mg/kg IV, max 1 g, 10 min içinde** verin, ardından en az **8 h boyunca veya kanama durana kadar** **2 mg/kg/h** (RCUK 2025 kılavuzu burada saat başına mı yoksa toplamda mı olduğunu belirtmeden **maks. 1 g** yazar, bu sınır açısından eksiktir; ERC'de yok: `pediatric-major-trauma` içinde 3I-MT07, 3I-MT16) verin, mümkün olduğunca erken ve en geç 3 h içinde (\"at least within 3 h\"; başlangıç noktası basılı değil). [Güvenlik notu, bu sayfada basılı değildir: travmada 3 h süresini varıştan değil, yaralanmadan itibaren sayın.] Daha eski bir yerel masif kanama belgesinde yer alan farklı bir TXA rejimini mükerrer uygulamayın."
     },
     {
      "source": "a19db624",
@@ -599,8 +599,8 @@
      "text": "**Darah awal trauma:** panduan trauma RCH menggunakan sel darah merah pekat **10 mL/kg** bila terdapat perdarahan nyata yang berlangsung atau dugaan perdarahan tersembunyi dengan sirkulasi tidak adekuat. Perlakukan ini sebagai acuan trauma awal, bukan paket transfusi masif lengkap."
     },
     {
-     "source": "906b6bd1",
-     "text": "**TXA:** ERC/RCUK 2025: untuk trauma yang memerlukan transfusi atau perdarahan yang mengancam jiwa, berikan **15--20 mg/kg IV, maks 1 g selama 10 min**, kemudian **2 mg/kg/h** (pedoman RCUK 2025 mencantumkan **maks. 1 g** di sini, tanpa menyebutkan apakah per jam atau total, sehingga tidak lengkap untuk batas tersebut; ERC tidak mencantumkannya: 3I-MT07, 3I-MT16 dalam `pediatric-major-trauma`) selama setidaknya **8 h atau hingga perdarahan berhenti**, sedini mungkin dan paling lambat dalam 3 h (titik awal tidak tercetak). [Catatan keselamatan, tidak tercetak di halaman ini: pada trauma, hitung 3 h sejak cedera, bukan sejak kedatangan.] Jangan menduplikasi regimen TXA lain yang berasal dari dokumen perdarahan masif lokal yang lebih lama."
+     "source": "bac8c567",
+     "text": "**TXA:** ERC/RCUK 2025: untuk trauma yang memerlukan transfusi atau perdarahan yang mengancam jiwa, berikan **15--20 mg/kg IV, maks 1 g selama 10 min**, kemudian **2 mg/kg/h** (pedoman RCUK 2025 mencantumkan **maks. 1 g** di sini, tanpa menyebutkan apakah per jam atau total, sehingga tidak lengkap untuk batas tersebut; ERC tidak mencantumkannya: 3I-MT07, 3I-MT16 dalam `pediatric-major-trauma`) selama setidaknya **8 h atau hingga perdarahan berhenti**, sedini mungkin dan paling lambat dalam 3 h (\"at least within 3 h\"; titik awal tidak tercetak). [Catatan keselamatan, tidak tercetak di halaman ini: pada trauma, hitung 3 h sejak cedera, bukan sejak kedatangan.] Jangan menduplikasi regimen TXA lain yang berasal dari dokumen perdarahan masif lokal yang lebih lama."
     },
     {
      "source": "a19db624",
@@ -671,8 +671,8 @@
      "text": "**初期の外傷時輸血：**RCH の外傷ガイダンスでは、目に見える出血が持続している場合、または循環が不十分で潜在性出血が疑われる場合に、濃厚赤血球 **10 mL/kg** を用いる。これは早期の外傷時の参照値として扱い、完全な大量輸血パックとはみなさない。"
     },
     {
-     "source": "906b6bd1",
-     "text": "**TXA：**ERC/RCUK 2025：輸血を要する外傷または生命を脅かす出血では、**15--20 mg/kg IV、最大 1 g を 10 min かけて**投与し、その後 **2 mg/kg/h**（RCUK 2025 ガイドラインはここに**最大 1 g** と記載しているが、毎時か総量かは示しておらず、この上限については不完全である。ERC には記載なし：`pediatric-major-trauma` の 3I-MT07、3I-MT16）を少なくとも **8 h または出血が止まるまで**投与する。投与は可能な限り早期に、遅くとも 3 h 以内に行う（起算点は記載されていない）。[安全上の注記、このページには印刷されていない：外傷では 3 h は到着時ではなく受傷時から数える。] 古い施設の大量出血文書にある別の TXA レジメンと重複させてはならない。"
+     "source": "bac8c567",
+     "text": "**TXA：**ERC/RCUK 2025：輸血を要する外傷または生命を脅かす出血では、**15--20 mg/kg IV、最大 1 g を 10 min かけて**投与し、その後 **2 mg/kg/h**（RCUK 2025 ガイドラインはここに**最大 1 g** と記載しているが、毎時か総量かは示しておらず、この上限については不完全である。ERC には記載なし：`pediatric-major-trauma` の 3I-MT07、3I-MT16）を少なくとも **8 h または出血が止まるまで**投与する。投与は可能な限り早期に、遅くとも 3 h 以内に行う（\"at least within 3 h\"；起算点は記載されていない）。[安全上の注記、このページには印刷されていない：外傷では 3 h は到着時ではなく受傷時から数える。] 古い施設の大量出血文書にある別の TXA レジメンと重複させてはならない。"
     },
     {
      "source": "a19db624",
@@ -743,8 +743,8 @@
      "text": "**초기 외상 혈액:** RCH 외상 지침은 눈에 보이는 출혈이 지속되거나 순환이 부적절하면서 잠재 출혈이 의심될 때 농축적혈구 **10 mL/kg**을 사용한다. 이것을 완전한 대량수혈 팩이 아니라 조기 외상 참고값으로 취급한다."
     },
     {
-     "source": "906b6bd1",
-     "text": "**TXA:** ERC/RCUK 2025: 수혈이 필요한 외상 또는 생명을 위협하는 출혈에서 **15--20 mg/kg IV, 최대 1 g, 10 min에 걸쳐** 투여한 후 **2 mg/kg/h**(RCUK 2025 가이드라인은 여기에 **최대 1 g**을 인쇄하고 있으나 시간당인지 총량인지 밝히지 않아 해당 상한에 대해서는 불완전하다. ERC에는 없음: `pediatric-major-trauma`의 3I-MT07, 3I-MT16)를 최소 **8 h 동안 또는 출혈이 멈출 때까지** 투여하며, 가능한 한 조기에, 늦어도 3 h 이내에 투여한다(기산 시점은 인쇄되어 있지 않다). [안전 참고, 이 페이지에는 인쇄되지 않음: 외상에서는 3 h를 도착 시점이 아니라 손상 시점부터 계산한다.] 오래된 현지 대량출혈 문서의 다른 TXA 요법을 중복 적용하지 않는다."
+     "source": "bac8c567",
+     "text": "**TXA:** ERC/RCUK 2025: 수혈이 필요한 외상 또는 생명을 위협하는 출혈에서 **15--20 mg/kg IV, 최대 1 g, 10 min에 걸쳐** 투여한 후 **2 mg/kg/h**(RCUK 2025 가이드라인은 여기에 **최대 1 g**을 인쇄하고 있으나 시간당인지 총량인지 밝히지 않아 해당 상한에 대해서는 불완전하다. ERC에는 없음: `pediatric-major-trauma`의 3I-MT07, 3I-MT16)를 최소 **8 h 동안 또는 출혈이 멈출 때까지** 투여하며, 가능한 한 조기에, 늦어도 3 h 이내에 투여한다(\"at least within 3 h\"; 기산 시점은 인쇄되어 있지 않다). [안전 참고, 이 페이지에는 인쇄되지 않음: 외상에서는 3 h를 도착 시점이 아니라 손상 시점부터 계산한다.] 오래된 현지 대량출혈 문서의 다른 TXA 요법을 중복 적용하지 않는다."
     },
     {
      "source": "a19db624",
@@ -815,8 +815,8 @@
      "text": "**प्रारंभिक आघात रक्त:** RCH आघात मार्गदर्शन में, जब निरंतर दृश्य रक्तस्राव हो या अपर्याप्त परिसंचरण के साथ छिपे रक्तस्राव का संदेह हो, पैक्ड रेड सेल्स **10 mL/kg** का उपयोग किया जाता है। इसे प्रारंभिक आघात संदर्भ मानें, पूर्ण मैसिव-ट्रांसफ़्यूज़न पैक नहीं।"
     },
     {
-     "source": "906b6bd1",
-     "text": "**TXA:** ERC/RCUK 2025: ट्रांसफ़्यूज़न की आवश्यकता वाले आघात या जानलेवा रक्तस्राव में **15--20 mg/kg IV, अधिकतम 1 g, 10 min में** दें, फिर **2 mg/kg/h** (RCUK 2025 गाइडलाइन यहाँ **अधिकतम 1 g** छापती है, यह बताए बिना कि प्रति घंटा है या कुल, इसलिए उस सीमा के लिए अपूर्ण है; ERC में कोई नहीं: `pediatric-major-trauma` में 3I-MT07, 3I-MT16) कम से कम **8 h तक या रक्तस्राव रुकने तक**, जितनी जल्दी संभव हो और अधिक से अधिक 3 h के भीतर (आरंभ बिंदु मुद्रित नहीं)। [सुरक्षा टिप्पणी, इस पृष्ठ पर मुद्रित नहीं: आघात में 3 h चोट के समय से गिनें, आगमन से नहीं।] किसी पुराने स्थानीय मेजर-हेमरेज दस्तावेज़ में दी गई किसी दूसरी TXA रेजिमेन को दोहराकर न दें।"
+     "source": "bac8c567",
+     "text": "**TXA:** ERC/RCUK 2025: ट्रांसफ़्यूज़न की आवश्यकता वाले आघात या जानलेवा रक्तस्राव में **15--20 mg/kg IV, अधिकतम 1 g, 10 min में** दें, फिर **2 mg/kg/h** (RCUK 2025 गाइडलाइन यहाँ **अधिकतम 1 g** छापती है, यह बताए बिना कि प्रति घंटा है या कुल, इसलिए उस सीमा के लिए अपूर्ण है; ERC में कोई नहीं: `pediatric-major-trauma` में 3I-MT07, 3I-MT16) कम से कम **8 h तक या रक्तस्राव रुकने तक**, जितनी जल्दी संभव हो और अधिक से अधिक 3 h के भीतर (\"at least within 3 h\"; आरंभ बिंदु मुद्रित नहीं)। [सुरक्षा टिप्पणी, इस पृष्ठ पर मुद्रित नहीं: आघात में 3 h चोट के समय से गिनें, आगमन से नहीं।] किसी पुराने स्थानीय मेजर-हेमरेज दस्तावेज़ में दी गई किसी दूसरी TXA रेजिमेन को दोहराकर न दें।"
     },
     {
      "source": "a19db624",
@@ -887,8 +887,8 @@
      "text": "**الدم الأولي في الرضح:** تستخدم إرشادات الرضح في RCH كريات الدم الحمراء المركزة **10 mL/kg** عند وجود نزف مرئي مستمر أو نزف خفي مشتبه به مع دوران غير كافٍ. تعامل مع هذا كمرجع مبكر في الرضح، وليس كحزمة كاملة لنقل الدم الكثيف."
     },
     {
-     "source": "906b6bd1",
-     "text": "**حمض الترانيكساميك (TXA):** ERC/RCUK 2025: في الرضح الذي يتطلب نقل الدم أو النزف المهدد للحياة، أعطِ **15--20 mg/kg وريديًا، بحد أقصى 1 g خلال 10 min**، ثم **2 mg/kg/h** (تطبع إرشادات RCUK 2025 هنا **حداً أقصى 1 g** دون بيان ما إذا كان لكل ساعة أم إجمالياً، فهي غير مكتملة بشأن هذا الحد؛ ولا يذكر ERC هذا الحد: 3I-MT07، 3I-MT16 في `pediatric-major-trauma`) لمدة **8 h على الأقل أو حتى توقف النزف**، في أبكر وقت ممكن وخلال 3 h كحد أقصى (لم تُطبع نقطة بدء الحساب). [ملاحظة أمان، غير مطبوعة في هذه الصفحة: في الرضح احسب 3 h من وقت الإصابة، لا من وقت الوصول.] لا تكرر نظامًا مختلفًا من TXA مأخوذًا من وثيقة محلية أقدم للنزف الكبير."
+     "source": "bac8c567",
+     "text": "**حمض الترانيكساميك (TXA):** ERC/RCUK 2025: في الرضح الذي يتطلب نقل الدم أو النزف المهدد للحياة، أعطِ **15--20 mg/kg وريديًا، بحد أقصى 1 g خلال 10 min**، ثم **2 mg/kg/h** (تطبع إرشادات RCUK 2025 هنا **حداً أقصى 1 g** دون بيان ما إذا كان لكل ساعة أم إجمالياً، فهي غير مكتملة بشأن هذا الحد؛ ولا يذكر ERC هذا الحد: 3I-MT07، 3I-MT16 في `pediatric-major-trauma`) لمدة **8 h على الأقل أو حتى توقف النزف**، في أبكر وقت ممكن وخلال 3 h كحد أقصى (\"at least within 3 h\"؛ لم تُطبع نقطة بدء الحساب). [ملاحظة أمان، غير مطبوعة في هذه الصفحة: في الرضح احسب 3 h من وقت الإصابة، لا من وقت الوصول.] لا تكرر نظامًا مختلفًا من TXA مأخوذًا من وثيقة محلية أقدم للنزف الكبير."
     },
     {
      "source": "a19db624",
