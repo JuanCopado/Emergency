@@ -87,7 +87,8 @@
       "route": "IV",
       "administration": "over 2-4 h; shorter only with severe symptoms, never faster than 10 mg/kg/min",
       "cautions": [
-        "renal impairment or hypermagnesaemia: check the product label before giving it"
+        "contraindicated with hypermagnesaemia or severe renal failure; reduce the dose in lesser renal impairment",
+        "can cause profound hypotension and bradycardia: keep IV calcium available"
       ],
       "source_concentration_per_ml": null,
       "concentration_unit": null,

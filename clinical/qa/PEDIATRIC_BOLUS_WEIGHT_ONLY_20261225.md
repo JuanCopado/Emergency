@@ -44,6 +44,8 @@ El motor sirve para niños después del periodo neonatal (alcance de `pediatric-
 
 ## Discrepancias de dosis halladas, sin tocar
 
+Correcciones propuestas, sin decidir, en `PEDIATRIC_BOLUS_DOSES_20261225.md`.
+
 | ID | Entrada | Hallazgo |
 |---|---|---|
 | PED-BOL-09 | `rsi-succinylcholine` | Con el límite nuevo, los menores de 1 año y los de 12 o más no obtienen dosis. Haría falta una entrada de 2 mg/kg y otra de 1 mg/kg (AEMPS 84088) |

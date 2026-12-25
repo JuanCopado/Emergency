@@ -148,9 +148,10 @@ class BolusGuards(unittest.TestCase):
         for condition in ("over 2-4 h", "severe symptoms", "10 mg/kg/min"):
             self.assertIn(condition, administration)
 
-    def test_intubation_drugs_show_their_main_hazard(self):
+    def test_corrected_doses_show_their_main_hazard(self):
         dates = {entry: born(band[0]) for entry, band, _dose in AGE_BANDS}
         for entry, hazard in (
+            ("hypomagnesemia-magnesium", "severe renal failure"),
             ("rsi-ketamine", "marked dose reduction"), ("rsi-rocuronium", "do not recommend"), ("rsi-succinylcholine-lt1", "hyperkalaemi"),
             ("rsi-succinylcholine", "hyperkalaemi"), ("rsi-succinylcholine-12to17", "hyperkalaemi"),
         ):

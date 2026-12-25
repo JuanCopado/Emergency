@@ -657,29 +657,33 @@ class ModularCoreTests(unittest.TestCase):
     def test_january_batch_7_unread_corrections_and_2026_evidence(self):
         # Owner decisions COR-01, OFT-01, ACI-01, PCR-01, PCR-02, TCE-01, HEM-01, NCP-01 and VAS-01 (2026-12-25).
         line = lambda text, start: next(l for l in text.splitlines() if l.startswith(start))
-        # The unread corrections stay declared as such next to the sources they affect.
-        router = line(load(ROOT, 'arrhythmias-cardiac-arrest'), '- **Published corrections, content not verified')
-        # Owner decision COR-02 (2026-12-25): F02 and F04 were read; the others stay unread.
-        unread, separator, read = router.partition('**Published corrections read (single reader, publisher page, 25/12/2026):**')
-        self.assertTrue(separator)
-        for doi in ('10.1016/j.jacc.2016.11.014', '10.1161/CIR.0000000000001207', '10.1161/CIR.0000000000001218',
-                    '10.1161/CIR.0000000000001263', '10.1093/eurheartj/ehac075'):
-            self.assertIn(doi, unread)
-            self.assertNotIn(doi, read)
-        for doi in ('10.1161/CIR.0000000000000721', '10.1161/CIR.0000000000000614'):
+        # Owner decisions COR-02 and COR-03 (2026-12-25): the ten corrections were read by a single reader.
+        read_start = '- **Published corrections read (single reader, publisher pages, 25/12/2026):**'
+        af_corrections = ('10.1161/CIR.0000000000001207', '10.1161/CIR.0000000000001218', '10.1161/CIR.0000000000001263')
+        read = line(load(ROOT, 'arrhythmias-cardiac-arrest'), read_start)
+        for doi in ('10.1016/j.jacc.2016.11.014', '10.1161/CIR.0000000000000721', *af_corrections,
+                    '10.1161/CIR.0000000000000614', '10.1093/eurheartj/ehac075'):
             self.assertIn(doi, read)
-            self.assertNotIn(doi, unread)
-        self.assertIn('Neither lists a change to F02 Table 8 or F04 Table 7, or to any statement cited here.', read)
+        self.assertIn('None lists a change to F02 Table 8 or F04 Table 7, or to any statement cited here.', read)
+        self.assertIn('F04 is the accepted manuscript.', read)
         self.assertIn('The anomalous entries marked below are not corrected by them.', read)
         arrhythmias = load(ROOT, 'arrhythmias-cardiac-arrest')
         for anomaly in ('`IV: 5-10 mg qd 15-30 min`: **as printed; anomalous unit; not executable**',
                         '`≥2.0 mmol/L` is **as printed; anomalous unit; not executable**',
                         'the missing word in the bolus sentence is left unresolved'):
             self.assertIn(anomaly, arrhythmias)
-        self.assertIn('10.1093/eurheartj/ehaf306', line(load(ROOT, 'adult-arrhythmias'), '- **Published corrections, content not verified'))
-        self.assertIn('10.1093/eurheartj/ehac075', line(load(ROOT, 'device-complications'), '- **Published correction, content not verified'))
+        adult = line(load(ROOT, 'adult-arrhythmias'), read_start)
+        for doi in ('10.1093/eurheartj/ehaf306', *af_corrections, '10.1093/eurheartj/ehz827'):
+            self.assertIn(doi, adult)
+        device = line(load(ROOT, 'device-complications'), '- **Published correction read (single reader, publisher page, 25/12/2026):**')
+        self.assertIn('10.1093/eurheartj/ehac075', device)
+        for text in (adult, device):
+            self.assertIn('change to any statement cited here.', text)
+            self.assertIn('already include', text)
         arrest = load(ROOT, 'adult-cardiac-arrest')
-        self.assertIn('Its content is **not verified**.', line(arrest, '  **First aid corrigendum 111316:**'))
+        first_aid = line(arrest, '  **First aid corrigendum 111316:**')
+        self.assertIn('naloxone is probably not effective once cardiac arrest has occurred', first_aid)
+        self.assertIn('it gives no naloxone regimen for cardiac arrest.', first_aid)
         # Trials and ILCOR are added; the earlier guideline positions are kept.
         self.assertIn('It does not change the cause-specific hyperkalaemic-arrest lines.', line(arrest, '- **Sodium bicarbonate, randomized evidence'))
         self.assertIn('the guideline targets above are unchanged', line(arrest, '- **Post-ROSC oxygen strategy, randomized evidence'))
