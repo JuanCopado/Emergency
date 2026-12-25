@@ -1,7 +1,8 @@
 """Synthetic boundary tests for the pediatric bolus age and weight guards."""
 
 from contextlib import redirect_stderr, redirect_stdout
-from datetime import date
+from datetime import date, timedelta
+from functools import partial
 import io
 import json
 import os
@@ -14,11 +15,15 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from pediatric_bolus_calculator import calculate, calculate_with_selected_concentration, load_registry
+from pediatric_bolus_calculator import calculate as dated_calculate, calculate_with_selected_concentration as dated_with_concentration, load_registry
 from pediatric_bolus_guards import BOLUS_GUARDS
 from pediatric_dose_cli import run
 
 TODAY = date(2026, 11, 15)
+# The calculators reject an assessment date that is not today's or yesterday's (OP-07).
+# These synthetic cases state their own "today" instead of depending on the real clock.
+calculate = partial(dated_calculate, today=TODAY)
+calculate_with_selected_concentration = partial(dated_with_concentration, today=TODAY)
 FENTANYL = "pain-fentanyl-intranasal"
 IBUPROFEN = "pain-ibuprofen-po"
 AGE_BAND_TEXT_ONLY = "urticaria-cetirizine-age-bands"  # stores no arithmetic dose
@@ -109,7 +114,10 @@ class BolusGuards(unittest.TestCase):
         self.assertIn("CONTEXT_REQUIRED", missing.stderr)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "context.json"
-            path.write_text(json.dumps(born("2025-11-15")), encoding="utf-8")
+            # The command line compares the assessment date with this machine's clock.
+            now = date.today()
+            current = {"birth_date": (now - timedelta(days=365)).isoformat(), "assessment_date": now.isoformat()}
+            path.write_text(json.dumps(current), encoding="utf-8")
             result = subprocess.run(command + ["--context-json", str(path)], cwd=tmp, capture_output=True, text=True, check=False)
             path.write_text("[]", encoding="utf-8")
             wrong = subprocess.run(command + ["--context-json", str(path)], cwd=tmp, capture_output=True, text=True, check=False)
