@@ -225,6 +225,7 @@
   },
   "dosing": {
     "loading": "Yükleme dozu",
+    "loadingIcu": "Yükleme dozu · YBÜ",
     "max": "En yüksek",
     "range": "Aralık",
     "start": "Başlangıç dozu",

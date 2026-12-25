@@ -108,6 +108,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     setPrepId(defaultPreparation(d).id);
     setDoseUnit(d.doseUnit);
     setDose(initialDose(d));
+    // A new drug always starts from its dose: the reverse mode is never carried over.
+    setDirection('forward');
     setRate('');
     setBolusCheck('');
     // The amount and volume typed for one drug are never offered for another.
@@ -731,7 +733,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
           {loading && (
             <section aria-labelledby="bolus-title" className="card p-4 sm:p-5">
               <h2 id="bolus-title" className="flex items-center gap-2 text-base font-bold">
-                <Icon name="syringe" size={18} /> {drug.id==='midazolam' ? t('dosing.loading')+' · UCI' : t('bolus.title')}
+                <Icon name="syringe" size={18} /> {drug.id==='midazolam' ? t('dosing.loadingIcu') : t('bolus.title')}
                 {loading.optional && <span className="text-xs font-semibold text-muted">({t('bolus.optional')})</span>}
               </h2>
               <p className="mt-1 text-xs text-muted">{t('bolus.noRate')}</p>

@@ -2,7 +2,7 @@
 
 CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
 
-Decisión del propietario, 25/12/2026, 15:21 (Bogotá): preparar una PR en borrador con las dos cosas. La fusión no está autorizada.
+Decisión del propietario, 25/12/2026, 15:21 (Bogotá): preparar una PR en borrador con las dos cosas. Fusión autorizada por el propietario el 25/12/2026, 16:42 (Bogotá), y hecha a las 16:43 (PR #408, `fe0bce89`).
 
 - Defecto: al imprimir la calculadora (Ctrl+P) con levosimendán salían 7 páginas en blanco. También salían en blanco otras 12 pantallas comprobadas, como fármacos, scores, procedimientos o nota clínica.
 - Hoja nueva, con el botón «Imprimir / PDF» o desde el menú del navegador: fármaco, preparación, peso, dosis, velocidad, pasos del cálculo, avisos de plausibilidad, contraindicaciones y todas las precauciones. Cada página repite el aviso de borrador, el fármaco y la fecha y hora de impresión.

@@ -184,6 +184,7 @@
     "max": "Máximo",
     "titration": "Titulación",
     "loading": "Dosis de carga",
+    "loadingIcu": "Dosis de carga · UCI",
     "weaning": "Retirada",
     "organ": "Ajuste por órgano",
     "alternative": "Otras fuentes"
