@@ -47,3 +47,5 @@ Se le presentó el texto y la pregunta literal: «¿Aceptas COR-02 y preparo el 
 | `COR-02` | F02 y F04 salen del aviso «content not verified» y se añade la constancia de lectura | Un párrafo de `arrhythmias-cardiac-arrest`; ninguna dosis |
 
 El texto aprobado va en el mismo párrafo del aviso, a continuación, y no en una línea aparte: una línea nueva desplazaría las citas por número de línea de la referencia de parada de la app.
+
+**Continuación, 25/12/2026:** las otras ocho correcciones se leyeron después, con `COR-03` ([acta](CORRECCIONES_COR03_20261225.md)).
