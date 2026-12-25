@@ -16,6 +16,7 @@ Preparación autorizada por el Dr. Juan Copado Ceballos el 25/12/2026: «prepara
 - **Embarazo con traumatismo craneal grave:** hay un consenso europeo de 2026. El módulo declara ese punto pendiente.
 - **Neutropenia febril con inmunoterapia:** hay un consenso internacional de 2026. Ningún módulo la menciona.
 - **Correcciones publicadas sin declarar:** diez, de ocho guías citadas en cuatro módulos. Dos de esas guías aportan tablas de dosis a los módulos.
+- **Parada cardiaca:** el resumen anual de ILCOR 2026 desaconseja la fibrinólisis rutinaria, el volumen rutinario sin hipovolemia y los almidones. El módulo no lo recoge.
 - **Sin cambios de texto:** quince módulos.
 
 ## Texto propuesto por decisión
@@ -100,6 +101,25 @@ Dos viñetas nuevas en `adult-cardiac-arrest`. La primera, después de «Warning
 > - **Sodium bicarbonate, randomized evidence after the 2025 guidelines:** BIHCA (double-blind, 21 Danish hospitals, 779 adults analysed with in-hospital arrest who had received at least one dose of adrenaline) compared IV sodium bicarbonate up to 100 mmol with placebo. Sustained ROSC 39% versus 37% (RR 1.05, 95% CI 0.88--1.24); survival at 30 days 12% versus 9.1% (RR 1.25, 95% CI 0.84--1.88); alkalosis and hypernatraemia were more common with bicarbonate ([10.1001/jama.2026.10628](https://doi.org/10.1001/jama.2026.10628)). The authors do not support routine administration. [Safety note: read from the abstract; the dose is the study intervention. It does not change the cause-specific hyperkalaemic-arrest lines.]
 > - **Post-ROSC oxygen strategy, randomized evidence after the 2025 guidelines:** LOGICAL (53 ICUs, 1840 unresponsive ventilated adults) compared conservative oxygen (upper SpO2 alarm 95%, FiO2 down to 0.21) with liberal oxygen (no upper SpO2 limit, minimum FiO2 0.3), both with a default lower SpO2 limit of 90%. Favourable functional outcome at 180 days 38.2% versus 39.7% (RR 0.97, 95% CI 0.87--1.09) ([10.1056/NEJMoa2513814](https://doi.org/10.1056/NEJMoa2513814)). [Safety note: read from the abstract. The trial supports neither strategy over the other; the guideline targets above are unchanged.]
 
+### Resumen anual de ILCOR 2026, `PCR-02`
+
+Publicado el 05/11/2026 en Circulation 2026;154:e801–e883 ([10.1161/CIR.0000000000001473](https://doi.org/10.1161/CIR.0000000000001473)) y en Resuscitation 2026;229:111328 ([10.1016/j.resuscitation.2026.111328](https://doi.org/10.1016/j.resuscitation.2026.111328)). **Se ha leído el manuscrito previo a la publicación, de mayo de 2026, en ilcor.org.** La versión final no se ha podido cotejar.
+
+| Tema | ILCOR 2026 (página del PDF del manuscrito) | Módulo hoy |
+|---|---|---|
+| Fibrinólisis durante la RCP | En contra de su uso rutinario; recomendación fuerte, certeza moderada (p. 59). La de embolia pulmonar no cambia (p. 60) | Solo trata la embolia pulmonar |
+| Volumen durante la RCP | En contra de su uso rutinario en parada no traumática indiferenciada; débil, muy baja. Razonable si había hipovolemia (p. 68) | Coincide: Europa, solo si hay hipovolemia |
+| Hidroxietilalmidón | En contra, durante la RCP y tras la recuperación; fuerte, muy baja (p. 68) | No lo menciona |
+| Adrenalina intramuscular añadida | Evidencia insuficiente (p. 63) | Solo la cita en anafilaxia |
+| Videolaringoscopia | Evidencia insuficiente para preferirla; razonable si está disponible y hay experiencia (pp. 72–73) | No la menciona |
+| Ventilación | 30:2, o 10 por minuto con compresiones continuas, con o sin vía aérea avanzada; 400–600 mL si puede medirse (p. 27) | 10 por minuto tras la vía aérea avanzada; sin volumen |
+| Bolsa del adulto | 1500–1600 mL (p. 32) | No la menciona |
+| Carga del desfibrilador manual | Durante las compresiones, antes o después de analizar el ritmo (p. 52) | No la menciona |
+
+Una viñeta nueva en `adult-cardiac-arrest`, después de «Warnings on drugs without routine benefit». La viñeta de alcance no cambia: dice que la versión final completa está sin revisar, y sigue siendo cierto:
+
+> - **ILCOR 2026 annual summary, international (doi 10.1161/CIR.0000000000001473), after the 2025 guidelines:** **routine thrombolytics during CPR are not recommended** (strong recommendation, moderate certainty); in the largest trial intracranial haemorrhage was 14/518 (2.7%) versus 2/514 (0.39%). The separate pulmonary-embolism recommendation is unchanged. Routine intravascular volume during CPR is suggested against in undifferentiated non-traumatic arrest (weak, very low certainty), but may be reasonable if hypovolaemia preceded the arrest (good practice statement). **Hydroxyethyl starch is not recommended during CPR or after ROSC** (strong, very low certainty). Evidence is insufficient to recommend adding intra-arrest IM epinephrine to standard care, or to prefer video over direct laryngoscopy; video laryngoscopy may be reasonable where it is available and the operator is well trained (good practice statement). Ventilation in adults: 2 breaths per 30 compressions, or 10/min with continuous compressions, with or without an advanced airway; when tidal volume can be measured, 400--600 mL (6--10 mL/kg of ideal or predicted body weight); a standard adult bag, maximum volume 1500--1600 mL; manual defibrillator charging during compressions, before or after rhythm analysis (each weak, very low certainty). [Safety note: single-reader check on 2026-12-25 of the May 2026 pre-publication manuscript on ilcor.org; the final published text was not compared. ILCOR statements are not a local protocol and do not replace the ERC, RCUK or AHA lines, which keep their own scope.]
+
 ### Correcciones publicadas sin leer, `COR-01`
 
 | Guía citada | Corrección, según PubMed | Módulo |
@@ -113,7 +133,7 @@ Dos viñetas nuevas en `adult-cardiac-arrest`. La primera, después de «Warning
 | ESC 2024, fibrilación auricular, [10.1093/eurheartj/ehae176](https://doi.org/10.1093/eurheartj/ehae176) | [10.1093/eurheartj/ehaf306](https://doi.org/10.1093/eurheartj/ehaf306), 03/11/2025 | `adult-arrhythmias` |
 | ESC 2019, taquicardia supraventricular, [10.1093/eurheartj/ehz467](https://doi.org/10.1093/eurheartj/ehz467) | [10.1093/eurheartj/ehz827](https://doi.org/10.1093/eurheartj/ehz827), 21/11/2020 | `adult-arrhythmias` |
 
-**Su contenido es desconocido:** PubMed no lo imprime y las webs de las editoriales no son accesibles desde aquí. La copia de cada guía usada en el proyecto podría ser ya la corregida; tampoco se ha verificado.
+**Su contenido es desconocido:** PubMed no lo imprime y las webs de las editoriales no se dejan leer desde aquí. La copia de cada guía usada en el proyecto podría ser ya la corregida; tampoco se ha verificado.
 
 Una viñeta de aviso en cada módulo, junto a la lista de fuentes. En `arrhythmias-cardiac-arrest`:
 
@@ -155,7 +175,7 @@ En `adult-cardiac-arrest`, después de «Special circumstances corrigendum 11131
 
 ## Detectado y no propuesto
 
-- **ILCOR 2026**, resumen anual, [10.1161/CIR.0000000000001473](https://doi.org/10.1161/CIR.0000000000001473): solo se ha visto el resumen de PubMed. Su web y la de la AHA no son accesibles desde aquí. El módulo ya declara que no está revisado.
+- **ILCOR 2026, parte pediátrica**: adrenalina, ventilación y control de la temperatura durante al menos 120 horas en total (pp. 86–103 del manuscrito). Corresponde al lote de los 30 módulos pediátricos.
 - **Hidrocortisona y fludrocortisona en shock séptico**, FISSH, [10.1016/S2213-2600(26)00347-4](https://doi.org/10.1016/S2213-2600%2826%2900347-4): sin diferencia en mortalidad. Corresponde a `sepsis-shock`, ya renovado.
 - **Isoflurano en UCI**, SAVE-ICU, [10.1001/jama.2026.18471](https://doi.org/10.1001/jama.2026.18471): sin diferencia en mortalidad. El módulo no trata la sedación inhalada.
 - **Dobutamina durante la cirugía**, [10.1001/jama.2026.21322](https://doi.org/10.1001/jama.2026.21322): menos lesión renal aguda. Es de quirófano, no de urgencias.
@@ -210,10 +230,11 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `d825f3
 - Un solo lector. Es una revisión de vigencia, no una segunda lectura independiente.
 - Los suplementos largos no se han vuelto a cotejar línea a línea con sus fuentes.
 - **Texto completo leído por pasajes:** VASSPR, el metaanálisis de bicarbonato y los consensos MASCC, AUGIS y EANS/WSES (este, en su resumen ejecutivo).
+- **Manuscrito previo a la publicación, por pasajes:** ILCOR 2026.
 - **Solo el resumen de PubMed:** TenCRAOS, THEIA, SODa-BIC, BIHCA y LOGICAL.
 - Las correcciones se han buscado en PubMed. Una fuente sin DOI no puede comprobarse así.
 
-**PDF que resolverían lo pendiente:** las correcciones de bradicardia de 2019 y de arritmias ventriculares de 2018, por las dosis; la de primeros auxilios de ERC, y el resumen de ILCOR 2026.
+**PDF que resolverían lo pendiente:** las correcciones de bradicardia de 2019 y de arritmias ventriculares de 2018, por las dosis; la de primeros auxilios de ERC, y la versión final de ILCOR 2026. Las páginas de las correcciones devuelven un reto antirrobots, que no se ha sorteado.
 
 ## Decisiones pendientes del propietario
 
@@ -224,6 +245,7 @@ SHA-256 de cada sección, desde su `##` hasta el siguiente, en el tronco `d825f3
 | `OFT-01` | ¿Añades a `ophthalmology-emergencies` los dos ensayos de trombólisis en la oclusión de la arteria central de la retina? | SÍ |
 | `ACI-01` | ¿Añades a `acid-base-emergencies` SODa-BIC y el metaanálisis de bicarbonato? | SÍ |
 | `PCR-01` | ¿Añades a `adult-cardiac-arrest` los ensayos BIHCA y LOGICAL, sin cambiar pautas ni objetivos? | SÍ |
+| `PCR-02` | ¿Añades a `adult-cardiac-arrest` el resumen de ILCOR 2026, leído en su manuscrito, sin sustituir a ERC, RCUK ni AHA? | SÍ |
 | `TCE-01` | ¿Añades a `traumatic-intracranial-mass-effect` el consenso sobre el embarazo, sin dosis? | SÍ |
 | `HEM-01` | ¿Añades a `hematology-oncology` el consenso sobre neutropenia febril con inmunoterapia? | SÍ |
 | `NCP-01` | ¿Añades a `non-coronary-chest-pain` el consenso británico de perforación esofágica, sin dosis? | SÍ |
