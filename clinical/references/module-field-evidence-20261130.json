@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 105,
-  "dose_statements": 2076,
-  "cited": 664,
-  "pending_fields": 1412,
+  "dose_statements": 2117,
+  "cited": 671,
+  "pending_fields": 1446,
   "by_support": {
    "all_cited_in_bullet": 9,
    "module_primary_source_only": 96,
@@ -753,8 +753,8 @@
    "module_id": "pediatric-cns-infection",
    "registry_primary_source": "WHO meningitis guideline 2025 + NICE NG240 2024 + RCH/PIC Meningitis and encephalitis current",
    "registry_status": "green",
-   "bullets": 11,
-   "dose_statements": 7,
+   "bullets": 28,
+   "dose_statements": 22,
    "cited": 1,
    "pending_evidence_fields": [
     "Timing: RCH advises antibiotics within **30 min of the decision to treat**; NICE NG240 requires IV antibiotics **within 1 h of hospital arrival**. If LP is contraindicated or delayed >30 min, treat first. A normal CT doe",
@@ -762,7 +762,22 @@
     "Age 1--2 months: use a young-infant regimen. RCH lists benzylpenicillin **60 mg/kg IV every 4 h** once >4 weeks plus cefotaxime **50 mg/kg IV every 6 h**; ceftriaxone **100 mg/kg IV every 24 h, max 2 g in this 0--2-month",
     "Meningococcal disease: give a third-generation cephalosporin immediately; RCH uses ceftriaxone **100 mg/kg IV daily, max 4 g** when >4 weeks. Do not delay for investigations in an unstable child.",
     "Adjunct dexamethasone: for children >=2 months with presumed bacterial meningitis, RCH uses **0.15 mg/kg IV every 6 h, max 10 mg**, started just before or with the first antibiotic dose. The selected RCH reference durati",
-    "Possible HSV encephalitis: add aciclovir promptly. RCH: <3 months corrected age **20 mg/kg IV every 8 h** (>30 weeks gestation); age 3 months--12 years **500 mg/m2 IV every 8 h** or **20 mg/kg IV every 8 h**; >12 years *"
+    "Possible HSV encephalitis: add aciclovir promptly (all age and gestation branches: 3O-CN08, RCH; UK 2026: 3O-CN09). RCH: <3 months corrected age **20 mg/kg IV every 8 h** (>30 weeks gestation); age 3 months--12 years **5",
+    "**3O-CN02 | RCH (last updated October 2024) | Australia; immediate care | children with suspected meningitis or encephalitis | ungraded | printed p. web page, not paginated / PDF p. 2, 3; 3O_O06_RCH_MENINGITIS.pdf:** Cov",
+    "**3O-CN03 | RCH (last updated October 2024) | Australia; lumbar puncture and imaging | children with suspected meningitis or encephalitis | ungraded | printed p. web page, not paginated / PDF p. 1, 2, 3; 3O_O06_RCH_MENIN",
+    "**3O-CN04 | UK Joint Societies encephalitis 2026, Journal Pre-proof | United Kingdom; lumbar puncture, CT and contraindications | children up to and including 16 years | A, II for LP and CT timing; Table 3 and Figure 1 u",
+    "**3O-CN05 | RCH (last updated October 2024) | Australia; empiric meningitis antibiotics 0 to 2 months | infants 0–2 months, if no local guideline | ungraded | printed p. web page, not paginated / PDF p. 3, 4; 3O_O06_RCH_",
+    "**3O-CN06 | RCH (last updated October 2024) | Australia; antibiotics and steroid from 2 months | children ≥2 months; steroid statements for bacterial meningitis | ungraded | printed p. web page, not paginated / PDF p. 3;",
+    "**3O-CN07 | MHRA Drug Safety Update, October 2009 (page 11/12/2014) | United Kingdom; ceftriaxone and calcium | newborns and all patients, per item | ungraded | printed p. web page, not paginated / no PDF, web page read ",
+    "**3O-CN08 | RCH (last updated October 2024) | Australia; empiric aciclovir | neonates and children with encephalitis, with the antibiotics above | ungraded | printed p. web page, not paginated / PDF p. 3; 3O_O06_RCH_MENI",
+    "**3O-CN09 | UK Joint Societies encephalitis 2026, Journal Pre-proof | United Kingdom; aciclovir dose | children up to and including 16 years | A, II unless stated | printed p. 13, 46, 47 / PDF p. 15, 48, 49; 3O_O04_UK_EN",
+    "**3O-CN10 | UK Joint Societies encephalitis 2026, Journal Pre-proof | United Kingdom; aciclovir course and stopping | children up to and including 16 years | grades per item | printed p. 13, 47, 48, 55 / PDF p. 15, 49, 5",
+    "**3O-CN12 | UK Joint Societies encephalitis 2026, Journal Pre-proof | United Kingdom; MRI, CT and EEG | children up to and including 16 years | grades per item | printed p. 34, 35, 40 / PDF p. 36, 37, 42; 3O_O04_UK_ENCEF",
+    "**3O-CN13 | UK Joint Societies encephalitis 2026, Journal Pre-proof | United Kingdom; autoimmune encephalitis: tests and early treatment | children up to and including 16 years | grades per item | printed p. 32, 68, 70, ",
+    "**3O-CN14 | UK Joint Societies encephalitis 2026, Journal Pre-proof | United Kingdom; first-line immunotherapy regimens in Figure 1 | children up to and including 16 years | algorithm figure (its Figure 1 caption is on p",
+    "**3O-CN15 | UK Joint Societies encephalitis 2026, Journal Pre-proof | United Kingdom; seizures, deterioration, setting and transfer | children up to and including 16 years | grades per item | printed p. 43, 44, 54 / PDF ",
+    "**3O-CN16 | RCH (last updated October 2024) | Australia; monitoring, isolation and disposition | children with meningitis or encephalitis | ungraded | printed p. web page, not paginated / PDF p. 4, 5; 3O_O06_RCH_MENINGIT",
+    "**3O-CN17 | UK Joint Societies encephalitis 2026, Journal Pre-proof | United Kingdom; cerebral oedema, deterioration and aciclovir toxicity | children up to and including 16 years | grades per item | printed p. 50, 53 / "
    ],
    "field_support": "module_primary_source_only"
   },
@@ -894,13 +909,14 @@
    "module_id": "pediatric-major-trauma",
    "registry_primary_source": "RCH/PIC Major paediatric trauma primary/secondary/tertiary survey + cervical spine assessment, current 2026",
    "registry_status": "green",
-   "bullets": 32,
-   "dose_statements": 9,
+   "bullets": 43,
+   "dose_statements": 10,
    "cited": 6,
    "pending_evidence_fields": [
     "If circulation is inadequate and haemorrhage is not yet established, RCH uses **0.9% sodium chloride 10 mL/kg** while reassessing. With ongoing visible bleeding or suspected occult haemorrhage, give packed red cells **10",
     "**Tertiary survey:** severe trauma should have a documented tertiary survey within **24 h** to reduce missed injuries. RCH defines severe trauma for this purpose as trauma-team activation, PICU admission, or definitive t",
-    "**3I-MT16 | RCUK 2025 guideline | UK; tranexamic acid | children requiring transfusion after trauma or with life-threatening haemorrhage | ungraded | printed p. not paginated / PDF p. 41; 3G_G05_RCUK_PLS_2025.pdf:** Give"
+    "**3I-MT16 | RCUK 2025 guideline | UK; tranexamic acid | children requiring transfusion after trauma or with life-threatening haemorrhage | ungraded | printed p. not paginated / PDF p. 41; 3G_G05_RCUK_PLS_2025.pdf:** Give",
+    "**3P-NA05 | ESR/ESPR 2025 (Eur Radiol) | Europe; initial and follow-up skeletal survey | suspected inflicted injury, by age (abstract: under 2 years full survey; over 2 years case by case) | level of evidence: low for th"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -908,12 +924,16 @@
    "module_id": "pediatric-head-injury",
    "registry_primary_source": "RCH/PIC Head injury current guideline + pediatric trauma guidance; FDA assay-specific indications; CBI-M2025 and cohort evaluation2026",
    "registry_status": "green",
-   "bullets": 14,
-   "dose_statements": 2,
-   "cited": 0,
+   "bullets": 26,
+   "dose_statements": 7,
+   "cited": 1,
    "pending_evidence_fields": [
     "Mild head injury with risk factors: observe for up to **4 h after injury** with **30-minutely neurological observations for the first 2 h**, then **hourly** observations. Persistent headache/vomiting, GCS 14 or persisten",
-    "Discharge after observation only when the child has returned to normal consciousness/behaviour for at least 1 h, tolerates oral fluids and has no other reason for admission. Provide concussion advice and graded return to"
+    "Discharge after observation only when the child has returned to normal consciousness/behaviour for at least 1 h, tolerates oral fluids, has no other reason for admission, and any safeguarding concern has been addressed t",
+    "**3P-HI02 | RCUK 2025 guideline | UK; ventilation and disability care applied to severe head injury | seriously ill or injured children (not TBI-specific) | ungraded | printed p. web page, not paginated / PDF pp. 13, 14 ",
+    "**3P-HI04 | RCUK 2025 guideline | UK; blood pressure target and fluid in traumatic brain injury | children with shock and traumatic brain injury | ungraded | printed p. web page, not paginated / PDF pp. 15–16 and 41; 3G_",
+    "**3P-HI09 | ESR/ESPR 2025 (Eur Radiol) | Europe; MRI of brain and whole spine, follow-up | children with suspected physical abuse, after head CT; p. 1876 text is written for infants under 1 year, but the p. 1869 key reco",
+    "**3P-HI10 | ESR/ESPR 2025 (Eur Radiol) | Europe; head imaging from 1 year of age | children 1–2 years and above 2 years with suspected abuse | level of evidence: low (p. 1869 key recommendations only); abstract, Fig. 6 a"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1122,14 +1142,24 @@
    "module_id": "febrile-infant-0-90-days",
    "registry_primary_source": "CPS well-appearing febrile infants≤90days",
    "registry_status": "green",
-   "bullets": 9,
-   "dose_statements": 6,
+   "bullets": 19,
+   "dose_statements": 16,
    "cited": 2,
    "pending_evidence_fields": [
     "Scope: infant ≤90 days with documented rectal temperature ≥38.0 °C at home or in care, or temperature <36.0 °C/ill appearance. This pathway is for a previously healthy, term, well-appearing infant only; prematurity, sign",
     "Selected CPS 2026 pathway, 0–28 days: obtain blood count/differential, inflammatory markers, blood culture, urinalysis and urine culture in all febrile infants. Hospital observation is required even when a validated stra",
     "29–60 days: use a validated algorithm (e.g., PECARN or Step-by-Step) with urinalysis, urine culture, blood culture and inflammatory markers. LP, antibiotics and admission are guided by clinical status and marker risk; a ",
-    "61–90 days: at minimum urine evaluation/culture; consider applying a validated 29–60-day pathway, with close follow-up if managed as outpatient. Ensure reassessment within 24–48 h and reliable caregiver access."
+    "61–90 days: at minimum urine evaluation/culture; consider applying a validated 29–60-day pathway, with close follow-up if managed as outpatient. Ensure reassessment within 24–48 h and reliable caregiver access.",
+    "**3O-FI01 | CPS 2026 (updated April 2026) | Canada; scope and exclusions | infants ≤90 days | ungraded | printed p. web page, not paginated / PDF p. 1, 2, 3, 6; 3O_O05_CPS_FEBRIL_2026.pdf:** Fever is any rectal temperatu",
+    "**3O-FI02 | CPS 2026 (updated April 2026) | Canada; ill appearance and initial tests | febrile infants ≤90 days | ungraded | printed p. web page, not paginated / PDF p. 2, 3; 3O_O05_CPS_FEBRIL_2026.pdf:** Ill-appearing i",
+    "**3O-FI03 | CPS 2026 (updated April 2026) | Canada; risk rules and thresholds | well-appearing febrile infants | ungraded | printed p. web page, not paginated / PDF p. 2, 4; 3O_O05_CPS_FEBRIL_2026.pdf:** PCT is the test ",
+    "**3O-FI04 | CPS 2026 (updated April 2026) | Canada; 0 to 28 days | well-appearing febrile infants 0–28 days | ungraded | printed p. web page, not paginated / PDF p. 4; 3O_O05_CPS_FEBRIL_2026.pdf:** All: CBC with differen",
+    "**3O-FI05 | CPS 2026 (updated April 2026) | Canada; 29 to 60 days | well-appearing febrile infants 29–60 days | ungraded | printed p. web page, not paginated / PDF p. 4; 3O_O05_CPS_FEBRIL_2026.pdf:** All: CBC with differ",
+    "**3O-FI06 | CPS 2026 (updated April 2026) | Canada; 61 to 90 days and discharge | febrile infants 61–90 days; discharge items for febrile infants ≤90 days | ungraded | printed p. web page, not paginated / PDF p. 3, 4, 5;",
+    "**3O-FI07 | CPS 2026 (updated April 2026) | Canada; neurological signs and CSF reading | febrile infants ≤90 days | ungraded | printed p. web page, not paginated / PDF p. 3, 7; 3O_O05_CPS_FEBRIL_2026.pdf:** LP should not",
+    "**3O-FI08 | CPS 2026 (updated April 2026) | Canada; HSV risk | infants at risk of HSV; score derived in infants ≤60 days | ungraded | printed p. web page, not paginated / PDF p. 6; 3O_O05_CPS_FEBRIL_2026.pdf:** Invasive ",
+    "**3O-FI09 | CPS 2026 (updated April 2026) | Canada; empiric antimicrobials 0 to 28 days | infants ≥37 weeks gestation, by post-natal age | ungraded | printed p. web page, not paginated / PDF p. 5; 3O_O05_CPS_FEBRIL_2026.",
+    "**3O-FI10 | CPS 2026 (updated April 2026) | Canada; empiric antimicrobials 29 to 90 days | infants ≥37 weeks gestation, by post-natal age | ungraded | printed p. web page, not paginated / PDF p. 5; 3O_O05_CPS_FEBRIL_2026"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1251,18 +1281,22 @@
    "module_id": "pediatric-status-epilepticus",
    "registry_primary_source": "HSE National Clinical Guideline pediatric status epilepticus; ERC pediatric life support detailed guideline; RCUK pediatric emergency algorithms/resources",
    "registry_status": "green",
-   "bullets": 14,
-   "dose_statements": 9,
-   "cited": 1,
+   "bullets": 23,
+   "dose_statements": 19,
+   "cited": 7,
    "pending_evidence_fields": [
     "Convulsive status: generalized convulsion >=5 min or recurrent seizures without recovery. Time seizure; ABC, lateral position/suction, oxygen/continuous SpO2 and cardiorespiratory monitoring, bedside glucose, temperature",
-    "**HSE 2025 glucose gate:** if bedside glucose is **<2.6 mmol/L**, give **10% glucose 3 mL/kg** and recheck glucose in **10 min**, while continuing seizure management.",
-    "buccal midazolam **0.3 mg/kg**; HSE dose bands: 1--3 months 0.3 mg/kg (max 2.5 mg), 3--11 months 2.5 mg, 1--4 y 5 mg, 5--9 y 7.5 mg, 10--17 y 10 mg;",
+    "**HSE 2025 glucose gate:** if bedside glucose is **<2.6 mmol/L**, give **10% glucose 3 mL/kg** and recheck glucose in **10 min**, while continuing seizure management. Other sources print other thresholds: ERC in 3J-EM13 ",
+    "buccal midazolam **0.3 mg/kg** (UK Buccolam label: under 3 months is outside it, 3–6 months in hospital, see 3P-SE10) [Safety note, not printed in the label: this label note is no reason to delay the benzodiazepine in a ",
     "IV lorazepam **0.1 mg/kg (max 4 mg)**, diluted with an equal volume of 0.9% sodium chloride and given slowly;",
     "rectal diazepam **0.5 mg/kg (max 20 mg)** when buccal/IV routes are unavailable, using the local formulation/dose bands.",
     "If seizure persists after 2 benzodiazepine doses / around **15 min from onset**, urgently involve senior pediatrics, anesthesia/PICU and give IV levetiracetam **40 mg/kg (max 3 g)**, diluted to **50 mg/mL** and infused o",
-    "Ongoing seizure after levetiracetam: HSE 2025 next step is IV phenytoin **20 mg/kg (max 2 g)** using a large vein with continuous ECG monitoring because of arrhythmia/extravasation risk; then phenobarbital **20 mg/kg (ma",
-    "**Consultant-neurology alternatives in HSE 2025:** lacosamide **10 mg/kg** may be used after specialist discussion; sodium valproate **20 mg/kg IV (max 3 g)** is another option. Avoid valproate in hepatic dysfunction, me"
+    "**Consultant-neurology alternatives in HSE 2025:** lacosamide **10 mg/kg** may be used after specialist discussion; sodium valproate **20 mg/kg IV (max 3 g)** is another option. Avoid valproate in hepatic dysfunction, me",
+    "**3P-SE02 | RCUK V6, February 2026 | UK; status epilepticus, first-line benzodiazepines compared with the HSE bullets | children (no age limits printed on these pages) | ungraded | printed p. not paginated / PDF p. 12; 3",
+    "**3P-SE04 | RCUK V6, February 2026 | UK; status epilepticus, second and third line compared with the HSE sequence | children (no age limits printed on these pages) | ungraded | printed p. not paginated / PDF p. 12; 3G_G0",
+    "**3P-SE05 | RCUK 2025 guideline | UK; status epilepticus, text recommendations, infusion times and anaesthesia deadline | children (no age limits printed on these pages) | ungraded | printed p. web page, not paginated / ",
+    "**3P-SE07 | HSE 2025 as recorded in this module (HSE PDF not read in this lot) | Ireland; infusion times and rates missing from the HSE sequence | 1 month–18 years | ungraded | printed p. not available / PDF p. not avail",
+    "**3P-SE10 | UK label Buccolam, SmPC revised 07/10/2024, web page read 25/12/2026 | UK; buccal midazolam oromucosal solution, this product | infants from 3 months, children, adolescents and adults with prolonged acute con"
    ],
    "field_support": "module_primary_source_only"
   },
