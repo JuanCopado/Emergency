@@ -1,3 +1,9 @@
+import {episodeNumber} from './episodeNumeric';
+import type {PlanContextValue} from './planNumeric';
+import {AMBIGUOUS_DECIMAL,clinicalNumber,numericText,numericTransport,type ClinicalDecimal} from '../lib/clinicalNumber';
+import {separateMeasurementsInPlace} from '../lib/closedMeasurements';
+import {parseDecimal} from '../lib/format';
+import {weightChangeAt} from '../lib/weightChange';
 import {demographicDoubts} from '../clinical-note/integration/demographicFill';
 import type {ActionBlock} from './actionReview';
 import {findDate, findDateTime, findDemographics, hasMultipleDates, integrate, makeDoc, upsertDoc, type IntegratedNote, type IntegrationState, type Item} from '../clinical-note/integration/engine';
@@ -5,7 +11,7 @@ import type {ClinicalNotePayload} from '../clinical-note/types';
 import {reviewNoteMedication} from '../clinical-note/medicationReview';
 import {isStrictGeneralAllergyNegation} from '../clinical-note/allergyStatus';
 import {resolveFast} from '../lib/fastResolver';
-import {reconcile, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
+import {originalPhrases, phraseOf, reconcile, textAfter, textBefore, type ReconField, type ReconFieldState, type ReconReceipt, type ReconSource} from '../clinical-note/factReconciliation';
 
 type Field = 'age'|'weight'|'sbp'|'dbp'|'spo2'|'glucose'|'glucoseUnit'|'crcl'|'onsetMinutes'|'nihss'|'careSetting'|'allergy'|'recentAnticoagulant'|'egfr';
 type Provenance = {value:string; literal:string; document:string; date:string|null; time:string|null;
@@ -15,6 +21,7 @@ export type EpisodePlanFacts = {
   caseText:string;
   reviewLiterals?:{text:string;document:string}[];
   values:Partial<Record<Field,string>>;
+  numericEntries?:Record<string,ClinicalDecimal>;
   facts:Partial<Record<Field,Provenance[]>>;
   conflicts:Field[];
   blocking:boolean;
@@ -24,6 +31,8 @@ export type EpisodePlanFacts = {
   reconciliation:Partial<Record<ReconField,ReconFieldState>>;
   /** Fields whose value is withheld until a clinician confirms it (receipt bound to the exact fingerprint). */
   needsReview:ReconField[];
+  /** The original phrases of a weight or an age that awaits confirmation. */
+  contexts?:Partial<Record<'weight'|'age',string[]>>;
   /** Baseline weight, SpO₂ and manual blood pressure are displayed as excluded from calculations. */
   baselines:BaselineTrace[];
   /** Acta A/B/C: visible notices (current SpO₂ against baseline; wording that does not say which value is current). */
@@ -39,6 +48,8 @@ export {names as episodeFactNames};
 
 export type PlanFactReceipt = ReconReceipt & {episodeId:string;sourceRevision:number};
 type ContextSource = {
+  numericLanguage?:string;
+  noteNumericEntries?:Record<string,ClinicalDecimal>;
   episodeId?:string;sourceRevision?:number;
   workspaceText:string;
   integration:IntegrationState;
@@ -81,7 +92,7 @@ const weightLabel=/(?<![\p{L}\p{N}])(?:peso|pesa|weight)(?![\p{L}\p{N}])/iu;
 const spo2Labels=/(?<![\p{L}\p{N}])(?:spo2|spo₂|sato2|sato₂|sat|saturaci[oó]n|satura[cç][aã]o)(?![\p{L}\p{N}])/giu;
 const otherPercentLabels=/(?<![\p{L}\p{N}])(?:fio2|fio₂|hba1c|hb|hto|hematocrito|fevi|fe|ef|lvef|pef)(?![\p{L}\p{N}])/giu;
 type QualifiedField='weight'|'spo2';
-type QualifiedResult={current?:string;baselines:string[];ambiguous:boolean;literal:string};
+type QualifiedResult={current?:string;/** Where the current value is written. */range?:[number,number];baselines:string[];ambiguous:boolean;literal:string};
 /** Segments of one fragment: «;», «,» not between digits, a full stop, « y/e/and », and a parenthesis that holds a
  *  number. A parenthesis without a number («(basal)») stays inside its segment as a qualifier. */
 function segmentRanges(text:string):[number,number][] {
@@ -104,31 +115,40 @@ function nearestLabel(before:string):'spo2'|'other'|null {
  *  qualifiers or two values, is ambiguous. */
 function qualifiedMeasures(text:string):Partial<Record<QualifiedField,QualifiedResult>> {
   const found:{field:QualifiedField;value:string;at:number}[]=[];
+  const numbers=separateMeasurementsInPlace(text);
+  let invalidWeight=false;
   if(weightLabel.test(text)&&!/\b(?:hace|havia|ha)\s+\d/iu.test(text))
-    for(const m of text.matchAll(/(?<![\d.,])(\d{1,3}(?:[.,]\d+)?)\s*kg(?![\p{L}/])/giu))found.push({field:'weight',value:String(Number(m[1]!.replace(',','.'))),at:m.index!});
-  for(const m of text.matchAll(/(?<![\d.,])(\d{2,3})\s*%/gu))if(nearestLabel(text.slice(0,m.index!))==='spo2')found.push({field:'spo2',value:String(Number(m[1])),at:m.index!});
+    for(const m of numbers.matchAll(/(?<![\p{L}\d.,+-])(\d{1,3}(?:[.,]\d+)?)\s*kg(?!\p{L}|\/(?!\s*\d[\d.,]*\s*kg(?!\p{L})))(?!\s*(?:[/.*\u00b7]\s*)?m\s?\^?\s?[-\u2212]?\s?[2\u00b2])/giu)){
+      // «Peso 72 kg, ha perdido 5 kg»: the 5 is a change of weight. An unclear figure needs review.
+      const change=weightChangeAt(text,m.index!,m.index!+m[0].length);
+      if(change==='change')continue;
+      if(change){invalidWeight=true;continue;}
+      const weight=reconcile([{id:'qualified-weight',docId:'episode',order:1,text:m[0],before:numbers.slice(0,m.index!),phrase:[text.slice(0,m.index!),text.slice(m.index!+m[0].length)]}]).weight;
+      if(weight.status==='single'&&weight.candidate!==null)found.push({field:'weight',value:weight.candidate,at:m.index!});else invalidWeight=true;
+    }
+  for(const m of text.matchAll(/(?<![\p{L}\d.,+-])(\d{2,3})\s*%/gu))if(nearestLabel(text.slice(0,m.index!))==='spo2')found.push({field:'spo2',value:String(Number(m[1])),at:m.index!});
   const result:Partial<Record<QualifiedField,QualifiedResult>>={};
   const ranges=segmentRanges(text);
   // F3 safeguard kept: a current value whose number is also written in a «basal» segment for another datum stays ambiguous.
   const basalNumbers:{value:string;field:QualifiedField|null}[]=[];
   for(const [s,e] of ranges)if(basalWord.test(text.slice(s,e)))for(const m of text.slice(s,e).matchAll(/\d+(?:[.,]\d+)?/gu)){
     const at=s+m.index!;
-    basalNumbers.push({value:String(Number(m[0].replace(',','.'))),field:found.find(f=>f.at===at)?.field??null});
+    const n=parseDecimal(m[0]);if(n!==null)basalNumbers.push({value:String(n),field:found.find(f=>f.at===at)?.field??null});
   }
   for(const field of ['weight','spo2'] as const){
     const own=found.filter(f=>f.field===field);
-    if(!own.length)continue;
-    const entry:QualifiedResult={baselines:[],ambiguous:false,literal:text};
-    const current=new Set<string>();
+    if(!own.length&&!(field==='weight'&&invalidWeight))continue;
+    const entry:QualifiedResult={baselines:[],ambiguous:field==='weight'&&invalidWeight,literal:text};
+    const current=new Set<string>();let range:[number,number]|undefined;
     for(const [s,e] of ranges){
       const inside=own.filter(f=>f.at>=s&&f.at<e);
       if(!inside.length)continue;
       const segment=text.slice(s,e),basal=basalWord.test(segment),now=currentWord.test(segment);
       if(inside.length>1||basal&&now){entry.ambiguous=true;continue;}
-      if(basal)entry.baselines.push(inside[0]!.value);else current.add(inside[0]!.value);
+      if(basal)entry.baselines.push(inside[0]!.value);else{current.add(inside[0]!.value);range=[s,e];}
     }
     if(current.size>1||[...current].some(value=>basalNumbers.some(n=>n.value===value&&n.field!==field)))entry.ambiguous=true;
-    else if(current.size===1&&!entry.ambiguous)entry.current=[...current][0];
+    else if(current.size===1&&!entry.ambiguous){entry.current=[...current][0];entry.range=range;}
     result[field]=entry;
   }
   return result;
@@ -225,6 +245,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const note=projectedNote(source);
   const blocking=note.blocking||note.needsReference||Boolean(source.integration.inputLanguage&&note.unsupported)||note.quarantined.length>0;
   const facts:EpisodePlanFacts['facts']={};
+  const held=new Set<Field>();
   // A written saturation outside 0-100 % is impossible: it is never a usable value, and the field is withheld with a notice.
   const impossible=new Map<Field,Set<string>>();
   const add=(key:Field,value:string,provenance:Omit<Provenance,'value'>)=>{
@@ -238,9 +259,16 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const current=note.items.filter(item=>item.scope==='current'&&!item.superseded&&!item.resolved);
   const replaced=new Set(note.replaced.map(r=>[r.itemKey,r.factKey].join('/')));
   const episodeField={document:'Dato revisado en el episodio',date:null,time:null};
-  const age=Number(source.age.replace(',','.'))/(source.ageUnit==='months'?12:1);
-  if(/^\d+(?:[.,]\d+)?$/u.test(source.age)&&age>=0&&age<=120)add('age',String(age),{...episodeField,literal:source.age});
-  if(/^\d+(?:[.,]\d+)?$/u.test(source.therapyWeight))add('weight',String(Number(source.therapyWeight.replace(',','.'))),{...episodeField,literal:source.therapyWeight});
+  const ageEntry=source.noteNumericEntries?.age;
+  const rawAge=ageEntry&&numericText(ageEntry)===source.age?clinicalNumber(ageEntry,{unit:source.ageUnit}):/^\d+(?:\.\d+)?$/u.test(source.age)?parseDecimal(source.age):null;
+  const age=rawAge===null?null:rawAge/(source.ageUnit==='months'?12:1);
+  const ageMonths=source.ageUnit==='months'?(ageEntry&&numericText(ageEntry)===source.age?ageEntry:numericTransport(source.age,{unit:'months'})):undefined;
+  const weightEntry=source.noteNumericEntries?.therapyWeight;
+  const manualWeight=weightEntry&&numericText(weightEntry)===source.therapyWeight?clinicalNumber(weightEntry,{unit:'kg',minimum:'1',maximum:'180'}):/^\d+(?:\.\d+)?$/u.test(source.therapyWeight)?parseDecimal(source.therapyWeight):null;
+  if(source.age!==''&&rawAge===null&&!(source.ageUnit==='years'&&AMBIGUOUS_DECIMAL.test(source.age)))held.add('age');
+  if(source.therapyWeight!==''&&manualWeight===null&&!AMBIGUOUS_DECIMAL.test(source.therapyWeight))held.add('weight');
+  if(age!==null&&age>=0&&age<=120)add('age',String(age),{...episodeField,literal:source.age});
+  if(manualWeight!==null)add('weight',String(manualWeight),{...episodeField,literal:source.therapyWeight});
   const baselines:BaselineTrace[]=[],notices:string[]=[];
   // An impossible written baseline (SpO₂ outside 0-100 %) is not kept as a baseline trace; only a notice remains.
   const addBaseline=(trace:BaselineTrace)=>{
@@ -292,8 +320,9 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     if(!date||source.integration.episodeDate)return;
     const seen=dates.get(key)??new Set<string>();seen.add(date);dates.set(key,seen);
   };
-  const held=new Set<Field>();
   const ambiguousBaseline=new Set<Field>();
+  // «Peso basal 70 kg, actual 72 kg»: the reconciliation leaves out a text that names a former weight, so it is given the current segment.
+  const currentSegments=new Map<string,[number,number]>();
   // F-A01 (PR235): written observations are kept until the date of each field is known, so an ambiguous field keeps
   // every observation with value, date, literal and document while it stays withheld.
   const pending:{key:Field;value:string;provenance:Omit<Provenance,'value'>;active:boolean}[]=[];
@@ -351,7 +380,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
     if(subscript?.[1])addText('spo2',String(Number(subscript[1])));
     for(const [field,pattern] of Object.entries(explicit) as [keyof typeof explicit,RegExp][]){
       for(const match of explicitScopes(item.text).flatMap(text=>[...text.matchAll(pattern)])){
-        if(match[1])addText(field,String(Number(match[1].replace(',','.'))),basalOnly?undefined:match.index!+match[0].length);
+        const n=parseDecimal(match[1]??'');if(n===null)held.add(field);if(n!==null)addText(field,String(n),basalOnly?undefined:match.index!+match[0].length);
       }
     }
     if(!activeDate)continue;
@@ -362,7 +391,10 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
       if(entry.ambiguous){
         ambiguousBaseline.add(field);
         notices.push(`${names[field]}: la redacción no delimita cuál es el valor actual («${provenance.literal}»). Confirmar en la historia; no se usa en el cálculo.`);
-      }else if(entry.current!==undefined)add(field,entry.current,provenance);
+      }else if(entry.current!==undefined){
+        add(field,entry.current,provenance);
+        if(field==='weight'&&entry.range&&basalWord.test(item.text))currentSegments.set(item.key,entry.range);
+      }
     }
     for(const fact of item.edited?[]:item.facts){
       if(replaced.has([item.key,fact.key].join('/'))||note.referenceDate&&fact.date&&fact.date!==note.referenceDate)continue;
@@ -372,17 +404,22 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
         if(placement==='ambiguous')(FACT_FIELDS[fact.key]??[]).forEach(key=>ambiguousBaseline.add(key));
         if(placement!=='current')continue;
       }
-      if(fact.key==='bp'&&(fact.unit??fact.unitImplied)!=='mmHg'){
+      if(fact.key==='bp'&&fact.unit!=='mmHg'){
         held.add('sbp');held.add('dbp');continue;
       }
       const measured={...provenance,date:fact.date,time:fact.time};
-      if(fact.key==='bp'&&/^\d{2,3}\/\d{2,3}$/u.test(fact.value)&&(fact.unit??fact.unitImplied)==='mmHg'){
+      if(fact.key==='bp'&&/^\d{2,3}\/\d{2,3}$/u.test(fact.value)&&fact.unit==='mmHg'){
         const [sbp='',dbp='']=fact.value.split('/');
         add('sbp',sbp,measured);
         add('dbp',dbp,measured);
       }
       if(fact.numeric===null)continue;
-      if(fact.key==='weight'&&fact.unit==='kg'&&!/\b(?:hace|havia|ha)\s+\d/iu.test(item.text))add('weight',String(fact.numeric),measured);
+      if(fact.key==='weight'&&fact.unit==='kg'&&!/\b(?:hace|havia|ha)\s+\d/iu.test(item.text)){
+        // The engine's rounded numeric projection cannot bypass the shared lexical/unit/range guards.
+        const weight = reconcile([{id:item.key,docId:item.docId,order:1,text:item.text,
+          before:textBefore(source.integration.docs,item),phrase:phraseOf(source.integration.docs,item)}]).weight;
+        if(weight.status==='single'&&weight.candidate!==null&&Number(weight.candidate)===fact.numeric)add('weight',weight.candidate,measured);
+      }
       if(fact.key==='spo2'&&(fact.unit??fact.unitImplied)==='%')add('spo2',String(fact.numeric),measured);
       if(fact.key==='glu'&&['mg/dl','mmol/l'].includes(fact.unit?.toLowerCase()??'')&&/^\d+(?:[.,]\d+)?$/u.test(fact.value)){
         add('glucose',String(fact.numeric),measured);
@@ -410,21 +447,45 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   // or incompatible critical value is withheld (no calculation) until a clinician confirms it; only the confirmed value
   // is then used, and any later change invalidates the confirmation. The superseded value is never used.
   const reconSources:ReconSource[]=[];
-  if(/^\d+(?:[.,]\d+)?$/u.test(source.therapyWeight))reconSources.push({id:'form-weight',text:source.therapyWeight,docId:'episode',order:0,field:'weight'});
+  if(source.therapyWeight!=='')reconSources.push({id:'form-weight',text:source.therapyWeight,quantity:weightEntry,docId:'episode',order:0,field:'weight'});
+  const written=[...source.integration.docs.filter(doc=>doc.id!=='paste'),...['paste','plan-paste'].map(id=>({id,text:source.workspaceText}))];
   const staleItems=new Set(note.flags.filter(flag=>flag.code==='outdated').flatMap(flag=>flag.itemKeys));
   current.filter(item=>{const date=effectiveDate(item);return !staleItems.has(item.key)&&(!note.referenceDate||date===null||date===note.referenceDate);})
-    .forEach((item,index)=>reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,order:index+1}));
+    .forEach((item,index)=>{
+      const [lead,tail]=phraseOf(written,item);
+      reconSources.push({id:item.key,text:item.text,docId:item.docId,offset:item.start,before:textBefore(written,item),after:textAfter(written,item),phrase:[lead,tail],order:index+1});
+      const range=currentSegments.get(item.key);
+      if(range)reconSources.push({id:item.key,text:item.text.slice(...range),docId:item.docId,offset:item.start+range[0],phrase:[lead+item.text.slice(0,range[0]),item.text.slice(range[1])+tail],order:index+1,only:'weight'});
+    });
   // Include independently entered demographics and measured vitals in the same review footprint.
-  if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:String(age),docId:'episode',order:0,field:'age'});
+  if(facts.age?.some(f=>f.document===episodeField.document))reconSources.unshift({id:'form-age',text:source.ageUnit==='months'?(ageMonths?.origin.kind==='decimal_control'?numericText(ageMonths):ageMonths?.origin.raw??source.age)+' months':String(age),...(source.ageUnit==='years'?{quantity:ageEntry}:{ageMonths:ageMonths??undefined}),docId:'episode',order:0,field:'age'});
+  else if(source.age!==''&&source.ageUnit==='years')reconSources.unshift({id:'form-age',text:source.age,quantity:ageEntry,docId:'episode',order:0,field:'age'});
   for(const [index,vital] of (source.vitalSets??[]).entries()){
     if(manualBaselineLabel.test(vital.time_label??''))continue;
     if(vital.bp)reconSources.unshift({id:'vital-'+index,text:vital.bp.replace(/\s*(?:mmHg)?\s*$/iu,'').replace(/\s/g,''),docId:'episode',order:0,field:'bp'});
   }
   const reconciliation:EpisodePlanFacts['reconciliation']={};
+  const numericEntries:Record<string,ClinicalDecimal>={};
   const needsReview:ReconField[]=[];
+  const contexts:NonNullable<EpisodePlanFacts['contexts']>={};
   const receipts=(source.reconciliationReceipts??[]).filter(r=>Boolean(source.episodeId)&&Number.isSafeInteger(source.sourceRevision)&&
     r.episodeId===source.episodeId&&r.sourceRevision===source.sourceRevision);
-  for(const state of Object.values(reconcile(reconSources,receipts))){
+  for(const state of Object.values(reconcile(reconSources,receipts,source.numericLanguage))){
+    if(state.calcAllowed&&state.value){
+      const observation=state.observations.find(entry=>entry.value===state.value&&entry.quantities);
+      const targets=(RECON_TO_FIELDS[state.field]??[]).filter(key=>key!=='glucoseUnit');
+      targets.forEach((key,index)=>{const quantity=observation?.quantities?.[index];if(quantity)numericEntries[key]=quantity;});
+    }
+    // Owner decisions (22 and 23/12/2026): the weight and the age written in the text are shown with their literal and
+    // never fill a value by themselves. They stay outside the conflicts: a plan that does not need them is not held.
+    if((state.field==='weight'||state.field==='age')&&(state.unconfirmed||state.needsReview))
+      contexts[state.field]=originalPhrases(written,current,state.observations.filter(entry=>current.some(item=>item.key===entry.sourceId)));
+    if(state.unconfirmed){
+      reconciliation[state.field]=state;
+      const confirmable=state.field==='age'?'age':'weight';
+      delete values[confirmable];
+      continue;
+    }
     if(state.status==='absent'||state.status==='single')continue;
     reconciliation[state.field]=state;
     const targets=RECON_TO_FIELDS[state.field]??[];
@@ -444,6 +505,9 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   }
   // Unknown or unconfirmed observations invalidate competing values. Never substitute an indexed eGFR for ClCr.
   const unavailable=(key:Field)=>{delete values[key];if(!conflicts.includes(key))conflicts.push(key);};
+  // Whatever route read it, a weight or an age without the form field or a confirmation is not usable.
+  if(values.age!==undefined&&age===null&&reconciliation.age?.status!=='reconciled')unavailable('age');
+  if(values.weight!==undefined&&manualWeight===null&&reconciliation.weight?.status!=='reconciled')unavailable('weight');
   const uncertainFields:[RegExp,Field[]][]=[
     [/\b(?:peso|weight)\b/iu,['weight']], [/\b(?:edad|idade|age)\b/iu,['age']],
     [/\b(?:clcr|crcl|aclaramiento|depuração)\b/iu,['crcl']], [/\b(?:egfr|fg|filtrado)\b/iu,['egfr']],
@@ -469,6 +533,7 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   // dates for one field cannot select the older observation or restore a cached value.
   for(const [key,seen] of dates)if(seen.size>1)unavailable(key);
   held.forEach(unavailable);
+  if((held.has('sbp')||held.has('dbp'))&&!needsReview.includes('bp'))needsReview.push('bp');
   if(allergyConflict)unavailable('allergy');
   if(note.flags.some(f=>f.code==='med_dose_discrepancy'&&current.some(i=>f.itemKeys.includes(i.key)&&/anticoagul|apixab|rivaroxab|heparin|warfarin/iu.test(i.text))))unavailable('recentAnticoagulant');
   if(conflicts.includes('glucoseUnit')||conflicts.includes('glucose')){
@@ -483,13 +548,23 @@ export function episodePlanFacts(source:ContextSource):EpisodePlanFacts {
   const usableText=source.workspaceText===source.integration.excludedPaste||source.integration.docs.some(doc=>doc.id==='paste'&&doc.scope==='prior')?'':source.workspaceText;
   const reviewLiterals=current.map(item=>({text:item.text,
     document:source.integration.docs.find(doc=>doc.id===item.docId)?.name??'Texto del episodio'}));
-  return {reviewLiterals,caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
-    blocking,allergies,meds,reconciliation,needsReview,baselines,notices};
+  // Carry only quantities supported by the final, unrestricted effective value.
+  // Temporal/conflict guards below reconciliation remain authoritative.
+  for(const [key,entry] of Object.entries(numericEntries))if(values[key as Field]!==numericText(entry)||conflicts.includes(key as Field))delete numericEntries[key];
+  if(ageMonths&&values.age===String(age)&&!conflicts.includes('age'))numericEntries.ageMonths=ageMonths;
+  return {reviewLiterals,...(Object.keys(numericEntries).length?{numericEntries}:{}),caseText:usableText||current.map(item=>item.text).join('\n'),values,facts,conflicts,
+    blocking,allergies,meds,reconciliation,needsReview,...(Object.keys(contexts).length?{contexts}:{}),baselines,notices};
 }
 
 /** Apply episode restrictions after merging so persisted manual values cannot reappear at calculation time. */
-export function contextForPlan<T extends Record<string,string|boolean>>(local:T,episode:EpisodePlanFacts):T {
-  const merged:Record<string,string|boolean>={...local,...episode.values,caseText:episode.caseText||local.caseText};
+export function contextForPlan<T extends Record<string,PlanContextValue>>(local:T,episode:EpisodePlanFacts):T {
+  const merged:Record<string,PlanContextValue>={...local,...episode.values,caseText:episode.caseText||local.caseText};
+  const entries=local.numericEntries;
+  if(Object.hasOwn(local,'numericEntries'))merged.numericEntries=entries&&typeof entries==='object'&&!Array.isArray(entries)&&(!episode.caseText||episode.caseText===local.caseText)?Object.fromEntries(Object.entries(entries).filter(([key])=>!Object.hasOwn(episode.values,key)&&!episode.conflicts.includes(key as Field))):{};
+  const episodeEntries=Object.fromEntries(Object.entries(episode.numericEntries??{}).filter(([key,entry])=>
+    episode.values[key as Field]===numericText(entry)&&!episode.conflicts.includes(key as Field)&&clinicalNumber(entry,{unit:entry.unit})!==null));
+  if(episode.numericEntries?.ageMonths&&episode.values.age&&!episode.conflicts.includes('age'))episodeEntries.ageMonths=episode.numericEntries.ageMonths;
+  if(Object.keys(episodeEntries).length)merged.numericEntries={...(typeof merged.numericEntries==='object'?merged.numericEntries:{}),...episodeEntries};
   for(const key of episode.conflicts)merged[key]='';
   if(episode.conflicts.includes('weight'))merged.resuscitationWeight='';
   if(episode.conflicts.includes('age')){merged.age='';merged.scope='';merged.weight='';}
@@ -497,8 +572,8 @@ export function contextForPlan<T extends Record<string,string|boolean>>(local:T,
   if(episode.conflicts.includes('recentAnticoagulant'))merged.lyticClear=false;
   if(episode.needsReview.includes('anticoagulation'))merged.recentAnticoagulant='';
   if(episode.needsReview.includes('creatinine')){merged.crcl='';merged.egfr='';}
-  if(episode.blocking || (episode.values.age!==undefined && Number(episode.values.age)<18)){
-    for(const key of Object.keys(merged))if(key!=='caseText')merged[key]=typeof merged[key]==='boolean'?false:'';
+  if(episode.blocking || (episode.values.age!==undefined && !(episodeNumber(episode,'age')>=18))){
+    for(const key of Object.keys(merged))if(key!=='caseText')merged[key]=key==='numericEntries'?{}:typeof merged[key]==='boolean'?false:'';
   }
   return merged as T;
 }
@@ -510,7 +585,7 @@ export function isEpisodeField(facts:EpisodePlanFacts,key:string){
 
 export function episodeActionBlocks(episode:EpisodePlanFacts, lines:{id:string;name:string;dose:string;route:string;timing:string}[]):ActionBlock[] {
   const blocked:ActionBlock[]=[];
-  if(episode.blocking||episode.values.age!==undefined&&Number(episode.values.age)<18){
+  if(episode.blocking||episode.values.age!==undefined&&!(episodeNumber(episode,'age')>=18)){
     blocked.push({targets:['*'],reason:'Conciliar datos de la historia y confirmar el alcance de adulto antes de validar.'});
   }
   if(episode.conflicts.length){

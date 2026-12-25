@@ -457,7 +457,7 @@
     "sourceNotice": "Os termos, opções e resultados clínicos mantêm o idioma da fonte canónica (espanhol); mudar o idioma traduz apenas os controlos.",
     "fieldRequired": "campo obrigatório",
     "invalidOption": "valor não permitido",
-    "invalidNumber": "número inválido",
+    "invalidNumber": "Número inválido: escreva 0.5 com ponto decimal ou 1000 sem separadores de milhares; sem espaços, sinais ou expoentes.",
     "outOfRange": "número fora do intervalo",
     "wrongResult": "O resultado não corresponde ao formulário atual. Recarregue antes de calcular.",
     "serviceError": "Não foi possível concluir o pedido. Verifique o serviço configurado e tente novamente.",

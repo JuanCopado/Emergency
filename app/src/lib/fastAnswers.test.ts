@@ -18,14 +18,14 @@ describe('formula reading with strict units', () => {
     expect(values('formula', 'corrected-sodium-glucose', 'sodio 130 mmol/L glucosa 540 mg/dL')).toEqual({ Na: '130', glucose: '540' });
   });
   it('reads renal inputs: creatinine, age, weight and sex', () => {
-    const text = 'varón de 70 años, 80 kg, creatinina 1,2 mg/dL';
+    const text = 'varón de 70 años, 80 kg, creatinina 1.2 mg/dL';
     expect(values('formula', 'cockcroft-gault', text)).toEqual({ Scr: '1.2', age: '70', weight_kg: '80', sex: '"male"' });
     expect(values('formula', 'ckd-epi-2021', 'mujer de 64 años creatinina 0.9 mg/dL')).toEqual({ Scr: '0.9', age: '64', sex: '"female"' });
     expect(values('formula', 'ckd-epi-2021', 'woman, 64 years, creatinine 0.9 mg/dL')).toEqual({ Scr: '0.9', age: '64', sex: '"female"' });
     expect(values('formula', 'cockcroft-gault', '男性，70岁，80公斤，肌酐 1.2 mg/dL')).toMatchObject({ sex: '"male"', age: '70', weight_kg: '80' });
   });
   it('keeps FiO2 as a fraction and the QT in ms with a rate', () => {
-    expect(values('formula', 'pao2-fio2', 'PaO2 80 mmHg FiO2 0,4 gasometría arterial')).toEqual({ PaO2: '80', FiO2: '0.4', sample_type: '"arterial"' });
+    expect(values('formula', 'pao2-fio2', 'PaO2 80 mmHg FiO2 0.4 gasometría arterial')).toEqual({ PaO2: '80', FiO2: '0.4', sample_type: '"arterial"' });
     expect(amb('formula', 'pao2-fio2', 'PaO2 80 mmHg FiO2 40%')).toContainEqual({ field: 'FiO2', reason: 'unit_unsupported' });
     expect(amb('formula', 'pao2-fio2', 'PaO2 80 mmHg FiO2 40')).toContainEqual({ field: 'FiO2', reason: 'out_of_range' });
     expect(values('formula', 'qtc-bazett', 'QT 400 ms FC 75 lpm')).toEqual({ QT: '400', HR: '75' });
@@ -33,13 +33,13 @@ describe('formula reading with strict units', () => {
   });
   it('does not take a blood pressure phrase for an arterial sample and flags ionised calcium', () => {
     expect(values('formula', 'winter-pco2', 'bicarbonato 10 mmol/L, presión arterial 120/80')).toEqual({ HCO3: '10' });
-    expect(amb('formula', 'corrected-calcium', 'calcio iónico 1,1 mmol/L calcio 8 mg/dL albúmina 2 g/dL')).toContainEqual({ field: 'Ca', reason: 'ionized_calcium' });
+    expect(amb('formula', 'corrected-calcium', 'calcio iónico 1.1 mmol/L calcio 8 mg/dL albúmina 2 g/dL')).toContainEqual({ field: 'Ca', reason: 'ionized_calcium' });
   });
 });
 
 describe('score reading beyond NEWS2, CURB-65 and Glasgow', () => {
   it('reads SOFA inputs with their units and never fills the unwritten ones', () => {
-    const out = values('score', 'sofa', 'SOFA: PaFi 180, ventilación mecánica, plaquetas 90 x10^9/L, bilirrubina 2,4 mg/dL, PAM 60 mmHg, noradrenalina 0,2 mcg/kg/min, Glasgow 12, creatinina 2,1 mg/dL');
+    const out = values('score', 'sofa', 'SOFA: PaFi 180, ventilación mecánica, plaquetas 90 x10^9/L, bilirrubina 2.4 mg/dL, PAM 60 mmHg, noradrenalina 0.2 mcg/kg/min, Glasgow 12, creatinina 2.1 mg/dL');
     expect(out).toEqual({ pao2_fio2_mmHg: '180', respiratory_support: 'true', platelets_10e3_uL: '90', bilirubin_mg_dL: '2.4', map_mmHg: '60', 'vasoactive_mcg_kg_min.norepinephrine': '0.2', gcs: '12', creatinine_mg_dL: '2.1' });
     expect(amb('score', 'sofa', 'plaquetas 90')).toContainEqual({ field: 'platelets_10e3_uL', reason: 'unit_missing' });
     expect(values('score', 'sofa', 'sin ventilación mecánica')).toEqual({ respiratory_support: 'false' });
@@ -60,18 +60,18 @@ describe('bedside formulas, CaO2 and blood-gas intent', () => {
   it('reads each bedside formula with strict units in the four languages', () => {
     expect(values('formula', 'map', 'presión arterial media: TA 120/80')).toEqual({ SBP: '120', DBP: '80' });
     expect(values('formula', 'shock-index-formula', 'índice de shock: FC 110 lpm, TA 90/60')).toEqual({ HR: '110', SBP: '90', DBP: '60' });
-    expect(values('formula', 'spo2-fio2', 'SpO2/FiO2: SpO2 94 %, FiO2 0,4')).toEqual({ SpO2: '94', FiO2: '0.4' });
-    expect(values('formula', 'bmi', 'IMC: 80 kg, talla 1,75 m')).toEqual({ weight_kg: '80', height_m: '1.75' });
+    expect(values('formula', 'spo2-fio2', 'SpO2/FiO2: SpO2 94 %, FiO2 0.4')).toEqual({ SpO2: '94', FiO2: '0.4' });
+    expect(values('formula', 'bmi', 'IMC: 80 kg, talla 1.75 m')).toEqual({ weight_kg: '80', height_m: '1.75' });
     expect(amb('formula', 'bmi', 'IMC: 80 kg, talla 175 cm')).toContainEqual({ field: 'height_m', reason: 'unit_unsupported' });
     expect(values('formula', 'ibw-devine', 'ideal body weight: male, height 175 cm')).toEqual({ height_cm: '175', sex: '"male"' });
     expect(values('formula', 'bsa-mosteller', 'superfície corporal: 80 kg, altura 175 cm')).toEqual({ height_cm: '175', weight_kg: '80' });
     expect(values('formula', 'bsa-mosteller', '体表面积：80公斤，身高 175 cm')).toEqual({ height_cm: '175', weight_kg: '80' });
     expect(values('formula', 'cao2', 'CaO2: hemoglobina 14 g/dL, SaO2 98 %, PaO2 95 mmHg, gasometría arterial')).toEqual({ Hb: '14', SaO2: '98', PaO2: '95', sample_type: '"arterial"' });
-    expect(amb('formula', 'cao2', 'hemoglobina 14 g/dL, SaO2 0,98, PaO2 95 mmHg')).toContainEqual({ field: 'SaO2', reason: 'unit_missing' });
+    expect(amb('formula', 'cao2', 'hemoglobina 14 g/dL, SaO2 0.98, PaO2 95 mmHg')).toContainEqual({ field: 'SaO2', reason: 'unit_missing' });
   });
   it('offers the blood-gas formulas whose inputs are all written, and only those', () => {
     const ids = (text: string) => detectAnswers(text).map(r => r.id);
-    expect(ids('gasometría arterial: HCO3 14 mmol/L, PaO2 80 mmHg, FiO2 0,4')).toEqual(['winter-pco2', 'pao2-fio2']);
+    expect(ids('gasometría arterial: HCO3 14 mmol/L, PaO2 80 mmHg, FiO2 0.4')).toEqual(['winter-pco2', 'pao2-fio2']);
     expect(ids('acidosis metabólica: Na 140 mmol/L, Cl 108 mmol/L, HCO3 14 mmol/L')).toEqual(['anion-gap', 'winter-pco2']);
     expect(ids('blood gas: Hb 14 g/dL, SaO2 98 %, PaO2 95 mmHg')).toEqual(['cao2']);
     expect(ids('gasometría sin valores')).toEqual([]);
@@ -82,18 +82,18 @@ describe('bedside formulas, CaO2 and blood-gas intent', () => {
 
 describe('GRACE, YEARS, Glasgow-Blatchford and NIHSS reading', () => {
   it('reads GRACE inputs, Killip in roman or Arabic and explicit negations', () => {
-    expect(values('score', 'grace-2', '70 años, FC 90, TA 130/80, creatinina 1,1 mg/dL, Killip II, sin parada cardíaca al ingreso, desviación del ST, troponina elevada'))
+    expect(values('score', 'grace-2', '70 años, FC 90, TA 130/80, creatinina 1.1 mg/dL, Killip II, sin parada cardíaca al ingreso, desviación del ST, troponina elevada'))
       .toEqual({ age: '70', heart_rate_bpm: '90', systolic_bp_mmHg: '130', diastolic_bp_mmHg: '80', creatinine_mg_dL: '1.1', killip_class: '2', cardiac_arrest_at_admission: 'false', st_segment_deviation: 'true', elevated_cardiac_biomarkers: 'true' });
     expect(values('score', 'grace-2', 'Killip 3, troponina negativa')).toEqual({ killip_class: '3', elevated_cardiac_biomarkers: 'false' });
     expect(values('score', 'grace-2', 'sin elevación del ST').st_segment_deviation).toBe('false');
-    expect(amb('score', 'grace-2', 'Killip V creatinina 1,1')).toContainEqual({ field: 'creatinine_mg_dL', reason: 'unit_missing' });
+    expect(amb('score', 'grace-2', 'Killip V creatinina 1.1')).toContainEqual({ field: 'creatinine_mg_dL', reason: 'unit_missing' });
     expect(values('score', 'grace-2', 'Killip V').killip_class).toBeUndefined();
   });
   it('reads YEARS with the D-dimer only in ng/mL FEU and never converts DDU or other units', () => {
     expect(values('score', 'years-pe', 'YEARS: sin signos de TVP, hemoptisis, TEP como diagnóstico más probable, dímero D 450 ng/mL FEU'))
       .toEqual({ clinical_signs_dvt: 'false', hemoptysis: 'true', pe_most_likely: 'true', d_dimer_ng_mL_feu: '450' });
     expect(values('score', 'years-pe', 'YEARS: sem sinais de TVP, hemoptise, TEP como diagnóstico mais provável, dímero D 450 ng/mL FEU')).toEqual({ clinical_signs_dvt: 'false', hemoptysis: 'true', pe_most_likely: 'true', d_dimer_ng_mL_feu: '450' });
-    for (const text of ['dímero D 450 ng/mL', 'dímero D 450 ng/mL DDU', 'dímero D 0,45 µg/mL', 'dímero D 450']) {
+    for (const text of ['dímero D 450 ng/mL', 'dímero D 450 ng/mL DDU', 'dímero D 0.45 µg/mL', 'dímero D 450']) {
       expect(values('score', 'years-pe', text).d_dimer_ng_mL_feu).toBeUndefined();
       expect(amb('score', 'years-pe', text).length).toBeGreaterThan(0);
     }
@@ -137,7 +137,7 @@ describe('detecting what to answer', () => {
     expect(detectAnswers('Wells').map(r => r.id)).toEqual(['wells-pe', 'wells-dvt']);
     expect(detectAnswers('Wells TVP').map(r => r.id)).toEqual(['wells-dvt']);
     expect(detectAnswers('PERC')).toEqual([{ kind: 'score', id: 'perc' }]);
-    expect(detectAnswers('función renal: varón de 70 años, 80 kg, creatinina 1,2 mg/dL').map(r => r.id)).toEqual(['cockcroft-gault', 'ckd-epi-2021']);
+    expect(detectAnswers('función renal: varón de 70 años, 80 kg, creatinina 1.2 mg/dL').map(r => r.id)).toEqual(['cockcroft-gault', 'ckd-epi-2021']);
     expect(detectAnswers('Cockcroft 70 años').map(r => r.id)).toEqual(['cockcroft-gault']);
     expect(detectAnswers('QTc Bazett QT 400 FC 75').map(r => r.id)).toEqual(['qtc-bazett']);
     expect(detectAnswers('QT corregido').map(r => r.id)).toEqual(['qtc-bazett', 'qtc-fridericia']);

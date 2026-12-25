@@ -60,7 +60,7 @@ describe('H1 · fecha y valor de la misma versión', () => {
 });
 
 describe('Regresión E2E · documento pegado sin fecha (docDate undefined, como syncPastedSource)', () => {
-  const CASE='Varón de 52 años. Analítica: creatinina 0,9 mg/dL, ClCr 95 mL/min.';
+  const CASE='Varón de 52 años. Analítica: creatinina 0.9 mg/dL, ClCr 95 mL/min.';
   const ui=(text:string)=>upsertDoc(emptyState(),makeDoc({id:'paste',kind:'paste',name:'Texto de esta pantalla',text,docDate:undefined}));
   it('un caso sin fechas no retiene edad ni ClCr', () => {
     const e=episodePlanFacts({...source,age:'52',workspaceText:CASE,integration:ui(CASE)});
@@ -69,7 +69,7 @@ describe('Regresión E2E · documento pegado sin fecha (docDate undefined, como 
   });
   it('una edición sin fecha de un caso sin fechas sigue siendo utilizable', () => {
     const state=ui(CASE);
-    const e=episodePlanFacts({...source,workspaceText:CASE,integration:edit(state,'ClCr','Analítica: creatinina 0,9 mg/dL, ClCr 90 mL/min.')});
+    const e=episodePlanFacts({...source,workspaceText:CASE,integration:edit(state,'ClCr','Analítica: creatinina 0.9 mg/dL, ClCr 90 mL/min.')});
     expect(e.values.crcl).toBe('90');
     expect(e.facts.crcl?.[0]).toMatchObject({origin:'edit',date:null});
   });

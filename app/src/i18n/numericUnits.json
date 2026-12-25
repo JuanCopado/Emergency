@@ -1,0 +1,19 @@
+{
+  "review": "machine_draft_unreviewed",
+  "languages": {
+    "es": {"meses":"meses","años":"años","horas":"horas","microgramos":"microgramos","notice":"Unidades: borrador pendiente de revisión lingüística"},
+    "en": {"meses":"months","años":"years","horas":"hours","microgramos":"micrograms","notice":"Unit names: draft pending linguistic review"},
+    "pt": {"meses":"meses","años":"anos","horas":"horas","microgramos":"microgramas","notice":"Unidades: rascunho pendente de revisão linguística"},
+    "zh": {"meses":"个月","años":"岁","horas":"小时","microgramos":"微克","notice":"单位名称：草稿，待语言审核"},
+    "fr": {"meses":"mois","años":"ans","horas":"heures","microgramos":"microgrammes","notice":"Unités : brouillon en attente de révision linguistique"},
+    "de": {"meses":"Monate","años":"Jahre","horas":"Stunden","microgramos":"Mikrogramm","notice":"Einheiten: Entwurf, sprachliche Prüfung ausstehend"},
+    "it": {"meses":"mesi","años":"anni","horas":"ore","microgramos":"microgrammi","notice":"Unità: bozza in attesa di revisione linguistica"},
+    "ru": {"meses":"месяцев","años":"лет","horas":"часов","microgramos":"микрограммов","notice":"Единицы: черновик, ожидается лингвистическая проверка"},
+    "ja": {"meses":"か月","años":"歳","horas":"時間","microgramos":"マイクログラム","notice":"単位名：草案、言語レビュー待ち"},
+    "ko": {"meses":"개월","años":"세","horas":"시간","microgramos":"마이크로그램","notice":"단위 이름: 초안, 언어 검토 대기 중"},
+    "hi": {"meses":"महीने","años":"वर्ष","horas":"घंटे","microgramos":"माइक्रोग्राम","notice":"इकाई नाम: मसौदा, भाषाई समीक्षा लंबित"},
+    "tr": {"meses":"ay","años":"yıl","horas":"saat","microgramos":"mikrogram","notice":"Birim adları: taslak, dil incelemesi bekleniyor"},
+    "id": {"meses":"bulan","años":"tahun","horas":"jam","microgramos":"mikrogram","notice":"Nama satuan: draf menunggu tinjauan bahasa"},
+    "ar": {"meses":"أشهر","años":"سنوات","horas":"ساعات","microgramos":"ميكروغرام","notice":"أسماء الوحدات: مسودة بانتظار المراجعة اللغوية"}
+  }
+}

@@ -69,7 +69,7 @@ describe('C21 · ictus isquémico (MED-ICTUS-DISFAGIA-PA-20261205 v2.1 C21)',()=
  it('no habilita asistencia: runtimeAllowed=false',()=>{expect(stroke().runtimeAllowed).toBe(false);});
 });
 
-const niv=(patch:Partial<NivInput>={}):NivInput=>({guideline:'ers-ats',ph:'7,30',co2:'60',co2Unit:'mmhg',optimalTreatment:'',respRate:'28',gcs:'15',vomiting:'no',airway:'preserved',haemodynamic:'stable',arrest:'no',nivFailure:'no',expertTeam:'yes',...patch});
+const niv=(patch:Partial<NivInput>={}):NivInput=>({guideline:'ers-ats',ph:'7.30',co2:'60',co2Unit:'mmhg',optimalTreatment:'',respRate:'28',gcs:'15',vomiting:'no',airway:'preserved',haemodynamic:'stable',arrest:'no',nivFailure:'no',expertTeam:'yes',...patch});
 
 describe('C21 · EPOC VNI (MED-EPOC-O2-VNI-GUARD-20261205 v2.2 C21)',()=>{
  it('ERS/ATS: frontera pH 7,35 + PaCO₂ 45 no dispara; 45,1 sí; pH 7,36 no',()=>{

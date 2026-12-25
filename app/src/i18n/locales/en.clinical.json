@@ -139,7 +139,7 @@
   "Exportación del resultado y sus alertas · YELLOW · CLINICALLY_PENDING": "Export of result and alerts · YELLOW · CLINICALLY_PENDING",
   "Ver contenido íntegro de la exportación": "View complete export content",
   "No registrado": "Not recorded",
-  "Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.": "Numeric input: use a decimal point (0.1), without thousands separators. Output follows the selected language.",
+  "Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.": "Numeric input and output: use a decimal point (0.1) and no thousands separators. Literal quotations retain their original format.",
   "Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.": "Clinical content and canonical exports remain in the source language; full clinical translation is pending.",
   "{{label}}: dato obligatorio sin documentar.": "{{label}}: required value not documented.",
   "{{label}}: introduce un número finito con punto decimal.": "{{label}}: enter a finite number using a decimal point.",

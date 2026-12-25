@@ -4,11 +4,12 @@ import { buildTitrationTable, computeBolus, convertDose, doseToRate, rateToDose 
 
 describe('explicit patient weight domain', () => {
   it.each(['', '0', '-1', '5e-324', '0.99999999999999999999', '180.000000000000000001',
-    '181', 'NaN', 'Infinity', '1e99999999999999999999', '1e-99999999999999999999', '1,5', '70kg'])('rejects literal %s before rounding', value => {
+    '181', 'NaN', 'Infinity', '1e99999999999999999999', '1e-99999999999999999999', '1,5', '70kg',
+    '.1e1', '1.8e2', '1.000', '70.125', '1,000', ' 70', '70 ', '7 0', '+70'])('rejects literal %s before rounding', value => {
     expect(parsePatientWeight(value)).toBeNull();
   });
-  it.each([['1', 1], ['1.00000000000000000000', 1], ['.1e1', 1], ['70.125', 70.125],
-    ['180', 180], ['180.000000000000000000', 180], ['1.8e2', 180], ['000180', 180]])('preserves permitted literal %s', (value, expected) => {
+  it.each([['1', 1], ['1.00000000000000000000', 1], ['1.0', 1], ['70.1250', 70.125],
+    ['180', 180], ['180.000000000000000000', 180], ['180.0', 180], ['000180', 180]])('preserves permitted literal %s', (value, expected) => {
     expect(parsePatientWeight(String(value))).toBe(expected);
   });
   it.each([undefined, null, true, false, 0, Number.MIN_VALUE, .999, 181, NaN, Infinity, -Infinity, '70'])('does not coerce invalid runtime weight %s', value => {

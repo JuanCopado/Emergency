@@ -234,7 +234,7 @@ export const hcLabels = (lang: HcLanguage) => LABELS[lang];
  * the superseded weight never reads as a superseded creatinine clearance. Shared by the document and the history panel. */
 export function reconMarks(entry: Entry, l: Labels): string[] {
   const role = { superseded: l.superseded, correction_pending: l.correctionPending, correction_confirmed: l.correctionConfirmed, conflicted: l.reconConflicted };
-  return (entry.reconciliation?.marks ?? []).map(mark => `${l.reconField[mark.field] ?? mark.field}${mark.written ? ` ${mark.written}` : ''}: ${role[mark.role]}`);
+  return (entry.reconciliation?.marks ?? []).map(mark => `${l.reconField[mark.field] ?? mark.field}${mark.written ? ` ${mark.written}` : ''}${mark.interpreted?` → ${mark.interpreted}`:''}: ${role[mark.role]}`);
 }
 const flat = (text: string) => text.trim().replace(/\s*\n+\s*/g, ' ');
 function qualifiers(entry: Entry, l: Labels, ownSubheading = false): string {
@@ -254,7 +254,7 @@ function labLine(row: LabRow, l: Labels): string {
   const values = row.values.map(value => {
     const when = [value.relative, value.date, value.time].filter(Boolean).join(' ');
     const ref = value.reference ? ` (${l.reference} ${value.reference}${value.outOfRange ? `; ${value.outOfRange === 'high' ? l.high : l.low}` : ''})` : '';
-    return `${value.value}${value.unit ? ` ${value.unit}` : ''}${when ? ` [${when}]` : ''}${ref}${value.notCurrent ? ` (${l.notCurrent})` : value.replaced ? ` (${value.replacedByCorrection ? l.replacedByCorrection : l.replaced})` : ''}${value.confirmed ? ` (${l.correctionConfirmed})` : value.correction ? ` (${l.correctionValue})` : ''}`;
+    return `${value.originalValue!==undefined?`${value.originalValue}${value.unit?` ${value.unit}`:''} → `:''}${value.value}${value.unit ? ` ${value.unit}` : ''}${when ? ` [${when}]` : ''}${ref}${value.notCurrent ? ` (${l.notCurrent})` : value.replaced ? ` (${value.replacedByCorrection ? l.replacedByCorrection : l.replaced})` : ''}${value.confirmed ? ` (${l.correctionConfirmed})` : value.correction ? ` (${l.correctionValue})` : ''}`;
   });
   const trend = row.trend ? `; ${l.trend}: ${row.trend.text} (${l.trendDir[row.trend.direction]})` : row.unordered ? `; ${l.unordered}` : '';
   return `  ${row.name}: ${values.join(' · ')}${trend}`;

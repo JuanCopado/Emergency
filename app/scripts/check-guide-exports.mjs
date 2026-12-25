@@ -52,7 +52,7 @@ await withClinicalApp(async({page,base,browser})=>{
      await ui.getByLabel('Informe de laboratorio').check();
      await ui.getByLabel('Fecha de muestra').fill('2026-12-13');
      await ui.getByLabel('Hora de muestra').fill('10:10');
-     await ui.getByLabel('Potasio medido').fill('6,8');
+     await ui.getByLabel('Potasio medido').fill('6.8');
      await ui.getByLabel('mmol/L',{exact:true}).check();
    }
    if(id==='tension-pneumothorax'){
