@@ -67,6 +67,11 @@ describe('levosimendan: the app says what the accepted canon says', () => {
     expect(canon).toContain(text);
     expect(drug.cautions.join(' ')).toContain(text);
   });
+  it('gives the limited-experience warning in canon and app', () => {
+    const text = 'experience with repeated administration is limited, as is experience with concurrent use of other vasoactive agents, including inotropes (except digoxin); assess benefit and risk individually for each patient';
+    expect(canon).toContain(text);
+    expect(drug.cautions.join(' ')).toContain(text);
+  });
   it('keeps the dose', () => {
     expect(drug.dosing.loading).toMatchObject({ doseMin: 6, doseMax: 12, durationMin: 10, optional: true });
     expect(drug.dosing.range).toMatchObject({ min: 0.05, max: 0.2 });
