@@ -34,7 +34,7 @@ const NOT_LISTED: Record<string, string> = {
   ja: "この計算ツールには禁忌は記載されていません。添付文書を確認してください。",
   ko: "이 계산기에는 금기가 기재되어 있지 않습니다. 제품 설명서를 확인하십시오.",
   hi: "इस कैलकुलेटर में प्रतिनिर्देश सूचीबद्ध नहीं हैं; औषधि की उत्पाद जानकारी देखें।",
-  tr: "Bu hesaplayıcıda kontrendikasyon listesi yoktur; kısa ürün bilgisine bakın.",
+  tr: "Kontrendikasyonlar bu hesaplayıcıda yer almaz; kısa ürün bilgisine bakın.",
   id: "Kontraindikasi tidak dicantumkan dalam kalkulator ini; periksa informasi produk.",
   ar: "موانع الاستعمال غير مدرجة في هذه الحاسبة؛ راجع معلومات المنتج الدوائي.",
 };

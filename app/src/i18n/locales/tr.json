@@ -165,6 +165,6 @@
   "drug": {
     "cautions": "Önlemler ve güvenlik",
     "contraindications": "Kontrendikasyonlar",
-    "contraindicationsNotListed": "Bu hesaplayıcıda kontrendikasyon listesi yoktur; kısa ürün bilgisine bakın."
+    "contraindicationsNotListed": "Kontrendikasyonlar bu hesaplayıcıda yer almaz; kısa ürün bilgisine bakın."
   }
 }
