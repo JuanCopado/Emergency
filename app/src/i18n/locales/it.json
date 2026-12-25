@@ -166,5 +166,10 @@
   "bolus": {
     "check": "Controllare una dose di carico ({{unit}})",
     "checkHint": "Facoltativo: inserire una dose di carico per confrontarla solo con l’intervallo di carico documentato di questo farmaco."
+  },
+  "drug": {
+    "cautions": "Precauzioni e sicurezza",
+    "contraindications": "Controindicazioni",
+    "contraindicationsNotListed": "Le controindicazioni non sono riportate in questo calcolatore; consultare il riassunto delle caratteristiche del prodotto."
   }
 }

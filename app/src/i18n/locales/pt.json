@@ -165,6 +165,7 @@
     "workedExamplesNote": "Referências aritméticas do módulo (70 kg quando por peso) — não constituem prescrição.",
     "cautions": "Precauções e segurança",
     "contraindications": "Contraindicações",
+    "contraindicationsNotListed": "Contraindicações não incluídas nesta calculadora; consulte o RCM.",
     "source": "Fonte",
     "moduleRules": "Regras do módulo (todos os fármacos)"
   },
