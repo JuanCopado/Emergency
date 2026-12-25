@@ -1,7 +1,9 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { getDrug } from '../data';
 import { LANGUAGES } from '../i18n';
 import Calculator from '../pages/Calculator';
+import DrugDetail from '../pages/DrugDetail';
 import { renderAt } from './render';
 
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
@@ -59,5 +61,15 @@ describe('midazolam · título de la dosis de carga', () => {
     await renderAt('/calculator?drug=milrinone', at, 'en');
     expect(document.getElementById('bolus-title')).not.toBeNull();
     expect(document.getElementById('bolus-title')).not.toHaveTextContent('ICU');
+  });
+  // Midazolam has no loading example in the source today: a neutral one is lent to the page for the test only.
+  it.each(LANGUAGES.map((l) => l.code))('%s: la ficha del fármaco usa el mismo título si hay un ejemplo de carga', async (lang) => {
+    const midazolam = getDrug('midazolam')!;
+    const own = midazolam.bolusExamples;
+    midazolam.bolusExamples = [{ ...getDrug('levosimendan')!.bolusExamples[0]!, text: 'TEST' }];
+    try {
+      await renderAt('/drugs/midazolam', [{ path: '/drugs/:id', element: <DrugDetail /> }], lang);
+      expect(screen.getByText(TITLES[lang]!)).toBeInTheDocument();
+    } finally { midazolam.bolusExamples = own; }
   });
 });
