@@ -97,7 +97,10 @@ class TenEmergencyReviewTests(unittest.TestCase):
             'amiodarone after the third stacked shock',
             'adrenaline after 4 minutes',
             'second amiodarone **after the fifth shock**',
-            'Do not move the pediatric doses to a fifth/seventh-shock scheme',
+            # Owner decision 2026-12-24 (#209/8047821134): the RCUK 2025 timing is shown next to ERC, labelled and never merged.
+            'The RCUK 2025 guideline prints a different drug timing for the same situation',
+            'adrenaline and first amiodarone after the 5th shock, second amiodarone after the 7th: 3G-CA35',
+            'follow one labelled sequence; do not mix them or import the adult stacked-shock counter',
             'more than 5 shocks',
         ])
         self.assertNotIn('a second amiodarone after the 7th shock', text)

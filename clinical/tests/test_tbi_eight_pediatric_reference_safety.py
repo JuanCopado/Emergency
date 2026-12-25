@@ -148,7 +148,12 @@ class TbiPediatricReferenceSafetyTests(unittest.TestCase):
         text = module('pediatric-sepsis')
         self.assertIn('do not give bolus fluid for sepsis without hypotension', text)
         self.assertIn('not the initial target', text)
-        self.assertIn('DGS 014/2018', text)
+        # Owner decision 2026-12-23 (#209/8013672314): national rules live in the national adapter, not in the international core.
+        self.assertNotIn('DGS 014/2018', text)
+        self.assertIn('do not substitute, average or stack regimens from different sources', text)
+        portugal = (ROOT / 'references/portugal-context.md').read_text()
+        self.assertIn('DGS 014/2018', portugal)
+        self.assertIn('must not be silently substituted, averaged or repeated', portugal)
         text = module('pediatric-adrenal-crisis')
         self.assertIn('do not wait for both K >7 and ECG changes', text)
         self.assertIn('not a blend with different BSPED age bands', text)
