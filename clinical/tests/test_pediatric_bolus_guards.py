@@ -87,6 +87,14 @@ class BolusGuards(unittest.TestCase):
         self.reject("WEIGHT_BELOW_DECLARED_MINIMUM", FENTANYL, 9.99, born("2023-11-15"))
         self.assertAlmostEqual(calculate(FENTANYL, 10, context=born("2023-11-15"))["volume_ml"], 0.3)
 
+    def test_intranasal_fentanyl_ceiling_matches_the_50_microgram_per_ml_product(self):
+        # Owner decision #209/8079311527: 75 micrograms with 50 micrograms/mL, as in pediatric-procedural-sedation.
+        for weight, dose, volume in ((49, 73.5, 1.47), (50, 75, 1.5), (60, 75, 1.5), (100, 75, 1.5)):
+            with self.subTest(weight=weight):
+                result = calculate(FENTANYL, weight, context=born("2012-11-15"))
+                self.assertAlmostEqual(result["dose"], dose)
+                self.assertAlmostEqual(result["volume_ml"], volume)
+
     def test_selected_concentration_cannot_bypass_the_guard(self):
         with self.assertRaisesRegex(ValueError, "^CONTEXT_REQUIRED:"):
             calculate_with_selected_concentration(IBUPROFEN, 10, 20)

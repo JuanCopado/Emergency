@@ -193,7 +193,7 @@
       "indication": "acute severe pain without IV access; age >=1 y / weight >=10 kg in cited ED guidance",
       "dose_per_kg": 1.5,
       "dose_unit": "micrograms/kg",
-      "max_dose": 100,
+      "max_dose": 75,
       "max_dose_unit": "micrograms",
       "route": "intranasal",
       "source_concentration_per_ml": 50,
@@ -204,7 +204,7 @@
         "significant head injury/altered consciousness",
         "nasal obstruction/trauma"
       ],
-      "source": "NHSGGC pediatric ED pain guideline 2025 + RCH Acute Pain Management 2024: fentanyl 1.5 micrograms/kg; 50 micrograms/mL injection used intranasally",
+      "source": "NHSGGC pediatric ED pain guideline 2025 + RCH Acute Pain Management 2024: fentanyl 1.5 micrograms/kg; 50 micrograms/mL injection used intranasally. Maximum 75 micrograms with 50 micrograms/mL: RCH wording in the pediatric-procedural-sedation module and ACI NSW ECAT Paediatric Burns P12.1 (April 2024). RCH Acute Pain Management 2024 prints a maximum of 100 micrograms without tying it to a concentration; the module gives 100 micrograms with the 300 micrograms/mL solution, which this entry does not cover",
       "status": "source_verified"
     },
     {
