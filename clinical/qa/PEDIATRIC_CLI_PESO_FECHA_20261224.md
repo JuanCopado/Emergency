@@ -42,9 +42,10 @@ Siguen aceptando cualquier peso positivo: `pediatric_emergency_calculator.py`, `
 
 ## Pruebas
 
-- Nuevas: `clinical/tests/test_pediatric_assessment_date_and_weight_text.py`, 13 pruebas.
+- Nuevas: `clinical/tests/test_pediatric_assessment_date_and_weight_text.py`, 15 pruebas.
 - Adaptadas: las pruebas sintéticas con fechas fijas declaran su propio «hoy»; las de línea de órdenes usan el reloj real y comprueban además el rechazo de una fecha de hace tres días.
-- 542 pruebas de los archivos afectados, sin fallos.
+- 544 pruebas de los archivos afectados, sin fallos.
 - Once mutaciones del código (quitar la regla de fecha en cada vía, admitir anteayer, admitir mañana, volver al peso solo positivo, volver a `float()`, aceptar dígitos no ASCII, no pasar el «hoy» a la guarda): las pruebas detectan las once.
+- **Añadido tras la primera pasada de la auditoría independiente (24/12/2026):** el auditor señaló que ninguna prueba garantizaba, cualquiera que fuese la fecha del reloj, que el «hoy» indicado llega a la regla. Dos pruebas más: una usa un «hoy» a 1000 días del reloj por las cuatro vías (guarda de antibióticos, ceftriaxona en sepsis, guarda de bolos y concentración elegida); otra comprueba que el peso se rechaza antes de mirar el contexto y por la vía de concentración elegida. Cinco mutaciones más (dejar de pasar `today` en cada punto): detectadas.
 
 Es prueba técnica. No es validación clínica.
