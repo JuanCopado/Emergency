@@ -53,7 +53,7 @@ const PARTIAL: Record<string, number> = {
   'pediatric-acute-asthma': 21, 'pediatric-status-epilepticus': 10, [IMP12_3Q]: 20,
 };
 /** Guides whose untranslated lines carry no `3X-NN` identifier to list. */
-const GAPS_WITHOUT_ID = ['pediatric-toxicology', IMP12_3Q];
+const GAPS_WITHOUT_ID = [IMP12_3Q];
 const draftedFor = (id: string) => id === IMP12_3Q ? ALL_DRAFTS : IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 
 describe('issue #209 · treatment coverage in the active language', () => {
