@@ -2,7 +2,7 @@
 
 **CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** Continúa `COR-01` ([lote 7](ADULT_GENERAL_REFERENCE_REVIEW_20261225.md)) y `COR-02` ([acta](CORRECCIONES_BRADICARDIA_VENTRICULARES_20261225.md)). Ninguna dosis cambia.
 
-**Fecha:** 25/12/2026. **Estado:** texto aceptado por el propietario y aplicado. Fusión no autorizada.
+**Fecha:** 25/12/2026. **Estado:** texto aceptado por el propietario y aplicado. Fusión autorizada el 25/12/2026, con toda la CI en verde.
 
 ## Qué se ha leído
 
@@ -31,7 +31,9 @@ De las guías ESC se anota solo qué partes cambian. No se incorpora texto suyo 
 
 ## Decisión del propietario
 
-Se le presentó la propuesta y la pregunta literal: «¿SÍ a COR-03: marcar las ocho correcciones como leídas y precisar la frase de naloxona, en una PR nueva en borrador?». Respuesta literal del Dr. Juan Copado Ceballos, 25/12/2026: «Si». No autoriza la fusión ni el uso asistencial.
+Se le presentó la propuesta y la pregunta literal: «¿SÍ a COR-03: marcar las ocho correcciones como leídas y precisar la frase de naloxona, en una PR nueva en borrador?». Respuesta literal del Dr. Juan Copado Ceballos, 25/12/2026: «Si». Lo confirmó después: «SÍ a COR-03».
+
+**Fusión.** Después se le preguntó: «¿autorizas quitar el borrador de la PR 400, fusionarla en el tronco cuando toda la CI esté en verde y depositar el acta de COR-03 en Drive?». Respuesta literal: «Si». Ninguna de estas respuestas autoriza el uso asistencial.
 
 | ID | Alcance | Efecto |
 |---|---|---|
