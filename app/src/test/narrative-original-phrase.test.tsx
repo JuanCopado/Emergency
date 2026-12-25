@@ -55,3 +55,24 @@ describe('the original phrase is shown beside every reading that is offered', ()
     expect(screen.getAllByTestId(`plan-${field}-phrase`).map(entry => entry.textContent)).toContain(`En el texto: «${flat(text)}»`);
   });
 });
+
+describe('the phrase beside a dose is the one that holds that dose', () => {
+  const before = 'Paciente con hipertensión arterial que recibió 5 mg de furosemida por disnea hace dos horas y ahora presenta bloqueo AV completo; ';
+  const after = ' en perfusión continua intravenosa por vía periférica como puente hasta colocar marcapasos.';
+
+  it.each([['5.0 mcg/min', 5], ['5.00 mcg/min', 5], ['5 mcg/min', 5], ['5.0 microgramos por minuto', 5], ['5.0 \u338d/min', 5], ['2.50 mcg/min', 2.5]] as const)('«%s» after 5 mg of another drug', (written, dose) => {
+    expect(quoteDose(`${before}iniciar isoprenalina ${written}${after}`, dose)).toContain(`isoprenalina ${written}`);
+  });
+
+  it('shows the whole request when the figures found are not that rate', () => {
+    const text = `${before}iniciar isoprenalina a cinco mcg/min${after}`;
+    expect(quoteDose(text, 5)).toBe(text);
+  });
+
+  it('still cuts a long request around the dose, with the marks of what is left out', () => {
+    const filler = 'Refiere mareo leve desde ayer. '.repeat(8);
+    const quote = quoteDose(`${filler}Iniciar isoprenalina 5.0 mcg/min. ${filler}`, 5);
+    expect(quote).toMatch(/^….*isoprenalina 5\.0 mcg\/min.*…$/u);
+    expect(quote.length).toBeLessThan(230);
+  });
+});

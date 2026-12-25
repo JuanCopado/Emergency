@@ -128,7 +128,10 @@ class TbiPediatricReferenceSafetyTests(unittest.TestCase):
                 if line.startswith(('- Scope:', '- Use pediatric_dka_calculator.py')):
                     continue
                 link_id = hashlib.sha256((name + '\n' + line[2:]).encode()).hexdigest()[:14]
-                expected = paths[key]['extra'] if line.startswith('- Retained from RCH') else primary
+                # IMP-12 3L-D5: the UK position (NICE NG18) links to its own source, never to ISPAD.
+                ng18 = line.startswith(('- **Other guideline position (not selected over ISPAD 2026 above): NICE NG18', '- **3L-DK'))
+                expected = ('https://www.nice.org.uk/guidance/ng18/chapter/Recommendations' if ng18
+                            else paths[key]['extra'] if line.startswith('- Retained from RCH') else primary)
                 self.assertEqual(fields.get(link_id), expected, line[:60])
 
     def test_burn_arithmetic_is_an_initial_estimate_not_prior_fluid_accounting(self):

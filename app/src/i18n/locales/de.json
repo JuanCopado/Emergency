@@ -26,7 +26,10 @@
   },
   "common": {
     "all": "Alle",
-    "comingSoon": "Demnächst verfügbar"
+    "comingSoon": "Demnächst verfügbar",
+    "amountNotStated": "Menge nicht angegeben",
+    "notInSource": "In der Quelle nicht angegeben",
+    "volumeNotStated": "Volumen nicht angegeben"
   },
   "search": {
     "label": "Arzneimittel suchen",
@@ -156,15 +159,120 @@
       "aboveMax": "Über dem angegebenen Maximum ({{value}} {{unit}}).",
       "aboveRange": "Über dem Referenzbereich (obere Grenze {{value}} {{unit}}).",
       "belowRange": "Unter dem Referenzbereich bzw. der Anfangsdosis (untere Grenze {{value}} {{unit}})."
+    },
+    "amountUnit": "Einheit",
+    "arithmetic": "Rechenweg",
+    "custom": "Eigene Konzentration",
+    "customHint": "Arzneimittelmenge und Endvolumen eingeben, um die Konzentration zu berechnen.",
+    "deliveredDose": "Verabreichte Dosis",
+    "direction": "Berechnung",
+    "dose": "Dosis",
+    "doseUnit": "Dosiseinheit",
+    "drug": "Arzneimittel",
+    "enterDose": "Eine Dosis eingeben, um die Pumpenrate zu berechnen.",
+    "enterRate": "Eine Pumpenrate eingeben, um die verabreichte Dosis zu berechnen.",
+    "exact": "Genauer Wert",
+    "forward": "Dosis → mL/h",
+    "reverse": "mL/h → Dosis",
+    "inputs": "Eingaben",
+    "needConcentration": "Eine Zubereitung wählen oder eine gültige eigene Konzentration eingeben.",
+    "noWeightBody": "Das Patientengewicht eingeben. Bis dahin die Formel unten verwenden; das Gewicht nicht schätzen.",
+    "noWeightTitle": "Kein Gewicht – keine patientenspezifische Rate",
+    "outputUnit": "Dosis anzeigen in",
+    "preparation": "Zubereitung",
+    "preparationSummary": "Zubereitung",
+    "pumpRate": "Pumpenrate",
+    "rate": "Pumpenrate",
+    "reference": "Angaben der Quelle",
+    "result": "Ergebnis",
+    "roundingNote": "Pumpenrate auf 0.1 mL/h gerundet angezeigt; gerechnet wird mit voller Genauigkeit.",
+    "subtitle": "Dosis ↔ Pumpenrate (mL/h) mit jedem Rechenschritt.",
+    "title": "Infusionsrechner",
+    "viewMonograph": "Arzneimittelprofil ansehen →",
+    "weight": "Patientengewicht",
+    "weightFromEpisode": "Aus der aktuellen Episode übernommen; mit diesem Patienten abgleichen.",
+    "weightNotNeeded": "Für diese feste Dosiseinheit nicht erforderlich.",
+    "weightRequired": "Für gewichtsbezogene Dosen erforderlich. Ohne Gewicht wird nur die Formel angezeigt.",
+    "steps": {
+      "weight-multiply": "Mit dem Gewicht multiplizieren",
+      "per-min-to-per-hour": "Pro Minute → pro Stunde",
+      "convert-amount": "Einheiten passend zur Konzentration umrechnen",
+      "divide-concentration": "Durch die Konzentration teilen"
     }
   },
   "bolus": {
     "check": "Aufsättigungsdosis prüfen ({{unit}})",
-    "checkHint": "Optional: eine Aufsättigungsdosis eingeben, um sie nur mit dem dokumentierten Aufsättigungsbereich dieses Arzneimittels zu vergleichen."
+    "checkHint": "Optional: eine Aufsättigungsdosis eingeben, um sie nur mit dem dokumentierten Aufsättigungsbereich dieses Arzneimittels zu vergleichen.",
+    "dose": "Dosis",
+    "noRate": "Boli werden als Dosis, Volumen und Zeit angezeigt und nie in mL/h umgerechnet.",
+    "optional": "fakultativ",
+    "time": "Zeit",
+    "title": "Aufsättigungsdosis / Bolus",
+    "volume": "Volumen"
   },
   "drug": {
     "cautions": "Vorsichtsmaßnahmen und Sicherheit",
     "contraindications": "Gegenanzeigen",
-    "contraindicationsNotListed": "Gegenanzeigen sind in diesem Rechner nicht aufgeführt; Fachinformation beachten."
+    "contraindicationsNotListed": "Gegenanzeigen sind in diesem Rechner nicht aufgeführt; Fachinformation beachten.",
+    "cautionsDuringAfter": "Vorsichtsmaßnahmen während und nach der Infusion",
+    "moreCautionsBelow": "Weitere Vorsichtsmaßnahmen folgen nach dem Ergebnis: während der Infusion und nach deren Beenden.",
+    "cautionGroups": {
+      "before": "Vor Beginn prüfen",
+      "limits": "Anwendungsgrenzen",
+      "during": "Während der Infusion",
+      "after": "Nach Beenden der Infusion"
+    }
+  },
+  "dosing": {
+    "loading": "Aufsättigungsdosis",
+    "max": "Höchstwert",
+    "range": "Bereich",
+    "start": "Anfangsdosis",
+    "titration": "Dosistitration"
+  },
+  "prep": {
+    "amount": "Arzneimittelmenge",
+    "concentration": "Konzentration",
+    "diluent": "Verdünnungsmittel",
+    "finalVolume": "Endvolumen"
+  },
+  "titration": {
+    "from": "Von",
+    "invalid": "Einen gültigen Bereich und eine gültige Schrittweite eingeben.",
+    "needsWeight": "Zum Erstellen der Tabelle das Patientengewicht eingeben.",
+    "note": "Referenztabelle Dosis ↔ mL/h für die gewählte Zubereitung. Bereich und Schrittweite anpassen; dies ist keine Verordnung.",
+    "step": "Schrittweite",
+    "title": "Titrationstabelle",
+    "to": "Bis"
+  },
+  "categories": {
+    "vasoactive-inotrope": "Vasoaktiva / Inotropika",
+    "icu-sedation-analgesia": "Sedierung und Analgesie auf der Intensivstation"
+  },
+  "drugNames": {
+    "norepinephrine": "Noradrenalin",
+    "vasopressin": "Vasopressin",
+    "epinephrine": "Adrenalin",
+    "dopamine": "Dopamin",
+    "dobutamine": "Dobutamin",
+    "milrinone": "Milrinon",
+    "levosimendan": "Levosimendan",
+    "phenylephrine": "Phenylephrin",
+    "angiotensin-ii": "Angiotensin II",
+    "fentanyl": "Fentanyl",
+    "remifentanil": "Remifentanil",
+    "morphine": "Morphin",
+    "hydromorphone": "Hydromorphon",
+    "propofol": "Propofol",
+    "dexmedetomidine": "Dexmedetomidin",
+    "midazolam": "Midazolam",
+    "ketamine": "Ketamin"
+  },
+  "print": {
+    "action": "Drucken / PDF",
+    "printedAt": "Gedruckt: {{date}}",
+    "noPatient": "Dieses Blatt identifiziert den Patienten nicht: Zuordnung prüfen.",
+    "noRate": "Es wird keine Infusionsrate gedruckt: zuerst die Daten ergänzen oder korrigieren.",
+    "unsupported": "Diese Ansicht ist nicht zum Drucken eingerichtet. Falls sie eine eigene Druck- oder PDF-Schaltfläche hat, diese verwenden."
   }
 }

@@ -2704,13 +2704,17 @@
     "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": [
      "anion-gap",
-     "effective-osmolality"
+     "effective-osmolality",
+     "holliday-segar"
     ]
    },
    "reachable_by_fast": [
+    "heart",
     "anion-gap",
     "effective-osmolality"
    ],
@@ -2888,7 +2892,11 @@
     "map"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "fentanyl",
+    "midazolam",
+    "propofol"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -3136,7 +3144,9 @@
     "scales": [
      "heart"
     ],
-    "formulas": []
+    "formulas": [
+     "mgkg-dose"
+    ]
    },
    "reachable_by_fast": [
     "heart"

@@ -7,7 +7,7 @@
   "es": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code + Codex (ISPAD 2026 draft, owner-supplied reference)",
-   "date": "2026-12-15",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -85,13 +85,37 @@
     {
      "source": "7873ef3b",
      "text": "Usar pediatric_dka_calculator.py para sodio corregido, velocidades de bomba de insulina e intervalos de volumen para lesión cerebral. Son alternativas y no una orden conjunta. Los cálculos no sustituyen la reevaluación bioquímica y neurológica seriada."
+    },
+    {
+     "source": "74ab488c",
+     "text": "**Posición de otra guía (no elegida por encima de ISPAD 2026, arriba): NICE NG18, publicada el 1 de agosto de 2015, última actualización del 11 de mayo de 2023 | guía del Reino Unido; NICE ha anunciado que actualizará sus recomendaciones de CAD; no es un estándar internacional | 3L_L02_NICE_NG18.pdf. No mezclar sus pasos con los de ISPAD.**"
+    },
+    {
+     "source": "d8d43580",
+     "text": "**3L-DK01 | NICE NG18 2015, Reino Unido, en actualización; no elegida por encima de ISPAD 2026 | diagnóstico y gravedad | 1.4.8-1.4.9, p. impresa 74 / PDF p. 74:** Niño o joven con diabetes y los tres criterios: glucosa por encima de 11 mmol/L; pH inferior a 7,3 o bicarbonato inferior a 15 mmol/L; beta-hidroxibutirato por encima de 3 mmol/L o cetonuria ++ o más. Gravedad según pH o bicarbonato: leve, por debajo de 7,3 o 15; moderada, por debajo de 7,2 o 10; grave, por debajo de 7,1 o 5."
+    },
+    {
+     "source": "1310d95f",
+     "text": "**3L-DK02 | NICE NG18 2015, Reino Unido, en actualización; no elegida por encima de ISPAD 2026 | fluidos | 1.4.23-1.4.27 y 1.4.35, p. impresas 76-79 / PDF p. 76-79:** Deshidratado sin shock: cloruro sódico al 0,9 % 10 mL/kg en 30 min; considerar un segundo bolo solo si hace falta para mejorar la perfusión, tras reevaluar y hablarlo con el pediatra sénior responsable; restar estos bolos del déficit. El shock (pulso débil y filiforme e hipotensión) es raro: cloruro sódico al 0,9 % 10 mL/kg lo antes posible; NO restarlo. El relleno capilar lento, la taquicardia y la taquipnea son frecuentes en la CAD de moderada a grave y no significan shock por sí solos. Déficit: 5 % si el pH es de 7,1 o más, 10 % si es inferior a 7,1, repuesto de manera uniforme en 48 h, más el mantenimiento de Holliday-Segar (fórmula en `pediatric-iv-fluid-therapy`) con el peso limitado a 75 kg. Niño crítico: hablar pronto del plan de fluidos con el pediatra sénior o el intensivista pediátrico, porque el riesgo de edema cerebral es mayor. No dar fluido IV adicional por las pérdidas urinarias. Usar cloruro sódico al 0,9 % sin glucosa hasta que la glucosa sea inferior a 14 mmol/L."
+    },
+    {
+     "source": "b6bf4c6d",
+     "text": "**3L-DK03 | NICE NG18 2015, Reino Unido, en actualización; no elegida por encima de ISPAD 2026 | potasio, sodio y bicarbonato | 1.4.29-1.4.34, p. impresas 78-79 / PDF p. 78-79:** Cloruro potásico 40 mmol/L en todos los fluidos excepto los bolos iniciales, salvo que haya anuria o el potasio esté por encima del intervalo normal; no retrasarlo, porque el potasio puede bajar una vez iniciada la insulina. Potasio por encima del intervalo: el PDF une sus dos condiciones (inferior a 5,5 mmol/L; antecedente de haber orinado) con «o»; ambiguo, NO ejecutable. Hipopotasemia a la llegada: potasio en los fluidos antes de iniciar la insulina. Vigilar el sodio durante todo el tratamiento y calcular el sodio corregido al inicio. El sodio debe subir durante el tratamiento; un descenso, o un ascenso rápido y mantenido, puede indicar edema cerebral. No dar bicarbonato IV salvo que una hiperpotasemia con riesgo vital o una acidosis grave comprometan la contractilidad cardiaca, y solo tras hablarlo con el intensivista pediátrico. [Nota: estas páginas no imprimen un umbral de potasio para retrasar la insulina ni fórmula o valores de alerta del sodio corregido.]"
+    },
+    {
+     "source": "9a1be1fa",
+     "text": "**3L-DK04 | NICE NG18 2015, Reino Unido, en actualización; no elegida por encima de ISPAD 2026 | insulina y glucosa | 1.4.36-1.4.45, p. impresas 79-80 / PDF p. 79-80:** Iniciar la insulina IV 1-2 h después de iniciar los fluidos IV, a 0,05-0,1 unidades/kg/h, sin bolo; desconectar la bomba de insulina si la lleva. Glucosa inferior a 14 mmol/L: cloruro sódico al 0,9 % con glucosa al 5 % y cloruro potásico 40 mmol/L. Glucosa inferior a 6 mmol/L: aumentar la concentración de glucosa y, si persiste la cetosis, mantener la insulina en 0,05 unidades/kg/h o más. Beta-hidroxibutirato que no baja en 6-8 h: considerar 0,1 unidades/kg/h o más. No pasar a insulina subcutánea hasta que la cetosis se esté resolviendo, el niño esté alerta y tolere líquidos orales sin náuseas ni vómitos. Después, antes de parar la insulina IV: insulina subcutánea al menos 30 min antes, o bomba reiniciada al menos 60 min antes."
+    },
+    {
+     "source": "17f55546",
+     "text": "**3L-DK05 | NICE NG18 2015, Reino Unido, en actualización; no elegida por encima de ISPAD 2026 | vigilancia y complicaciones | 1.4.47, 1.4.50 y 1.4.55-1.4.59, p. impresas 83 y 85 / PDF p. 83 y 85:** Consciencia y frecuencia cardiaca cada 30 min si tiene menos de 2 años o el pH es inferior a 7,1. Analítica 2 h después de iniciar el tratamiento y después al menos cada 4 h. Sospecha de edema cerebral: tratar de inmediato; los signos que obligan a ello son descenso del nivel de consciencia, respiración anormal, como pausas, parálisis oculomotora, o pupilas desiguales o dilatadas. Usar lo que esté disponible antes: manitol al 20 % 0,5-1 g/kg en 10-15 min, O cloruro sódico al 2,7 % o al 3 % 2,5-5 mL/kg en 10-15 min; después, pedir consejo especializado sin demora. Potasio inferior a 3 mmol/L: considerar pausar la insulina y pedir con urgencia consejo de cuidados críticos pediátricos; las soluciones por encima de 40 mmol/L necesitan vía central. [Nota de seguridad: este intervalo de suero salino hipertónico es solo para el edema cerebral en la CAD. No sustituye al bolo al 2,7 % de 2 mL/kg de la hiponatremia.]"
     }
    ]
   },
   "pt": {
    "review": "machine_draft_unreviewed",
    "translatedBy": "Claude Code + Codex (ISPAD 2026 draft, owner-supplied reference)",
-   "date": "2026-12-15",
+   "date": "2026-12-25",
    "reviewedBy": null,
    "blocks": [
     {
@@ -169,6 +193,30 @@
     {
      "source": "7873ef3b",
      "text": "Usar pediatric_dka_calculator.py para sódio corrigido, débitos da bomba de insulina e intervalos de volume para lesão cerebral. São alternativas e não uma ordem conjunta. Os cálculos não substituem a reavaliação bioquímica e neurológica seriada."
+    },
+    {
+     "source": "74ab488c",
+     "text": "**Posição de outra orientação (não escolhida acima da ISPAD 2026, acima): NICE NG18, publicada a 1 de agosto de 2015, última atualização de 11 de maio de 2023 | orientação do Reino Unido; a NICE anunciou que vai atualizar as suas recomendações de CAD; não é um padrão internacional | 3L_L02_NICE_NG18.pdf. Não misturar os seus passos com os da ISPAD.**"
+    },
+    {
+     "source": "d8d43580",
+     "text": "**3L-DK01 | NICE NG18 2015, Reino Unido, em atualização; não escolhida acima da ISPAD 2026 | diagnóstico e gravidade | 1.4.8-1.4.9, p. impressa 74 / PDF p. 74:** Criança ou jovem com diabetes e os três critérios: glicose acima de 11 mmol/L; pH inferior a 7,3 ou bicarbonato inferior a 15 mmol/L; beta-hidroxibutirato acima de 3 mmol/L ou cetonúria ++ ou mais. Gravidade segundo o pH ou o bicarbonato: ligeira, abaixo de 7,3 ou 15; moderada, abaixo de 7,2 ou 10; grave, abaixo de 7,1 ou 5."
+    },
+    {
+     "source": "1310d95f",
+     "text": "**3L-DK02 | NICE NG18 2015, Reino Unido, em atualização; não escolhida acima da ISPAD 2026 | fluidos | 1.4.23-1.4.27 e 1.4.35, p. impressas 76-79 / PDF p. 76-79:** Desidratado sem choque: cloreto de sódio a 0,9 % 10 mL/kg em 30 min; considerar um segundo bólus apenas se for necessário para melhorar a perfusão, após reavaliar e discutir com o pediatra sénior responsável; subtrair estes bólus ao défice. O choque (pulso fraco e filiforme e hipotensão) é raro: cloreto de sódio a 0,9 % 10 mL/kg o mais cedo possível; NÃO o subtrair. O preenchimento capilar lento, a taquicardia e a taquipneia são frequentes na CAD moderada a grave e não significam choque por si sós. Défice: 5 % se o pH for de 7,1 ou mais, 10 % se for inferior a 7,1, reposto de forma uniforme em 48 h, mais a manutenção de Holliday-Segar (fórmula em `pediatric-iv-fluid-therapy`) com o peso limitado a 75 kg. Criança em estado crítico: discutir cedo o plano de fluidos com o pediatra sénior ou o intensivista pediátrico, porque o risco de edema cerebral é maior. Não dar fluido IV adicional pelas perdas urinárias. Usar cloreto de sódio a 0,9 % sem glicose até a glicose ser inferior a 14 mmol/L."
+    },
+    {
+     "source": "b6bf4c6d",
+     "text": "**3L-DK03 | NICE NG18 2015, Reino Unido, em atualização; não escolhida acima da ISPAD 2026 | potássio, sódio e bicarbonato | 1.4.29-1.4.34, p. impressas 78-79 / PDF p. 78-79:** Cloreto de potássio 40 mmol/L em todos os fluidos exceto os bólus iniciais, salvo se houver anúria ou o potássio estiver acima do intervalo normal; não o adiar, porque o potássio pode descer depois de iniciada a insulina. Potássio acima do intervalo: o PDF une as suas duas condições (inferior a 5,5 mmol/L; antecedente de ter urinado) com «ou»; ambíguo, NÃO executável. Hipocaliemia à chegada: potássio nos fluidos antes de iniciar a insulina. Vigiar o sódio durante todo o tratamento e calcular o sódio corrigido no início. O sódio deve subir durante o tratamento; uma descida, ou uma subida rápida e mantida, pode indicar edema cerebral. Não dar bicarbonato IV, salvo se uma hipercaliemia com risco de vida ou uma acidose grave comprometerem a contratilidade cardíaca, e apenas após discussão com o intensivista pediátrico. [Nota: estas páginas não imprimem um limiar de potássio para adiar a insulina nem fórmula ou valores de alerta do sódio corrigido.]"
+    },
+    {
+     "source": "9a1be1fa",
+     "text": "**3L-DK04 | NICE NG18 2015, Reino Unido, em atualização; não escolhida acima da ISPAD 2026 | insulina e glicose | 1.4.36-1.4.45, p. impressas 79-80 / PDF p. 79-80:** Iniciar a insulina IV 1-2 h depois de iniciar os fluidos IV, a 0,05-0,1 unidades/kg/h, sem bólus; desligar a bomba de insulina, se existir. Glicose inferior a 14 mmol/L: cloreto de sódio a 0,9 % com glicose a 5 % e cloreto de potássio 40 mmol/L. Glicose inferior a 6 mmol/L: aumentar a concentração de glicose e, se a cetose persistir, manter a insulina em 0,05 unidades/kg/h ou mais. Beta-hidroxibutirato que não desce em 6-8 h: considerar 0,1 unidades/kg/h ou mais. Não passar para insulina subcutânea até a cetose estar a resolver, a criança estar alerta e tolerar líquidos orais sem náuseas nem vómitos. Depois, antes de parar a insulina IV: insulina subcutânea pelo menos 30 min antes, ou bomba reiniciada pelo menos 60 min antes."
+    },
+    {
+     "source": "17f55546",
+     "text": "**3L-DK05 | NICE NG18 2015, Reino Unido, em atualização; não escolhida acima da ISPAD 2026 | vigilância e complicações | 1.4.47, 1.4.50 e 1.4.55-1.4.59, p. impressas 83 e 85 / PDF p. 83 e 85:** Consciência e frequência cardíaca a cada 30 min se tiver menos de 2 anos ou o pH for inferior a 7,1. Análises 2 h depois de iniciar o tratamento e depois pelo menos a cada 4 h. Suspeita de edema cerebral: tratar de imediato; os sinais que obrigam a isso são descida do nível de consciência, respiração anormal, como pausas, paralisia oculomotora, ou pupilas desiguais ou dilatadas. Usar o que estiver disponível primeiro: manitol a 20 % 0,5-1 g/kg em 10-15 min, OU cloreto de sódio a 2,7 % ou a 3 % 2,5-5 mL/kg em 10-15 min; depois, pedir aconselhamento especializado sem demora. Potássio inferior a 3 mmol/L: considerar suspender temporariamente a insulina e pedir com urgência aconselhamento de cuidados críticos pediátricos; as soluções acima de 40 mmol/L precisam de via central. [Nota de segurança: este intervalo de soro salino hipertónico é apenas para o edema cerebral na CAD. Não substitui o bólus a 2,7 % de 2 mL/kg da hiponatremia.]"
     }
    ]
   }

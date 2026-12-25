@@ -166,6 +166,14 @@
     "cautions": "Precauciones y seguridad",
     "contraindications": "Contraindicaciones",
     "contraindicationsNotListed": "Contraindicaciones no recogidas en esta calculadora; consulte la ficha técnica.",
+    "cautionsDuringAfter": "Precauciones durante y después de la perfusión",
+    "moreCautionsBelow": "Hay más precauciones tras el resultado: durante la perfusión y después de suspenderla.",
+    "cautionGroups": {
+      "before": "Comprobar antes de empezar",
+      "limits": "Límites de uso",
+      "during": "Durante la perfusión",
+      "after": "Después de suspender la perfusión"
+    },
     "source": "Fuente",
     "moduleRules": "Reglas del módulo (todos los fármacos)"
   },
@@ -511,5 +519,12 @@
       "en": "English",
       "zh": "中文"
     }
+  },
+  "print": {
+    "action": "Imprimir / PDF",
+    "printedAt": "Impreso: {{date}}",
+    "noPatient": "Esta hoja no identifica al paciente: compruebe a quién corresponde.",
+    "noRate": "No se imprime ninguna velocidad: complete o corrija antes los datos.",
+    "unsupported": "Esta pantalla no está preparada para imprimir. Si tiene su propio botón de imprimir o PDF, úselo."
   }
 }
