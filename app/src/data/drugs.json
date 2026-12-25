@@ -274,7 +274,7 @@
           "concentration": { "value": 1600, "unit": "mcg/mL" },
           "isDefault": true,
           "label": "Premix",
-          "note": "Premixed 400 mg/250 mL = 1,600 micrograms/mL (labelled premix; 250 mL is the common standard)."
+          "note": "Premixed 400 mg/250 mL = 1600 micrograms/mL (labelled premix; 250 mL is the common standard)."
         }
       ],
       "cautions": [
@@ -283,7 +283,7 @@
       ],
       "contraindications": [],
       "workedExamples": [
-        { "weightKg": 70, "dose": 5, "doseUnit": "mcg/kg/min", "preparationId": "dopa-400mg-250ml", "expectedMlH": 13.1, "text": "5 x 70 x 60 = 21,000 micrograms/h; 21,000 / 1,600 = 13.1 mL/h" }
+        { "weightKg": 70, "dose": 5, "doseUnit": "mcg/kg/min", "preparationId": "dopa-400mg-250ml", "expectedMlH": 13.1, "text": "5 x 70 x 60 = 21000 micrograms/h; 21000 / 1600 = 13.1 mL/h" }
       ],
       "bolusExamples": [],
       "reviewStatus": "draft-pending-clinical-review"
@@ -315,7 +315,7 @@
           "concentration": { "value": 2500, "unit": "mcg/mL" },
           "isDefault": true,
           "label": "Standard",
-          "note": "250 mg to a final volume of 100 mL = 2,500 micrograms/mL."
+          "note": "250 mg to a final volume of 100 mL = 2500 micrograms/mL."
         },
         {
           "id": "dobu-250mg-200ml",
@@ -325,7 +325,7 @@
           "concentration": { "value": 1250, "unit": "mcg/mL" },
           "isDefault": false,
           "label": "Dilute",
-          "note": "Or 250 mg/200 mL = 1,250 micrograms/mL."
+          "note": "Or 250 mg/200 mL = 1250 micrograms/mL."
         }
       ],
       "cautions": [
@@ -333,8 +333,8 @@
       ],
       "contraindications": [],
       "workedExamples": [
-        { "weightKg": 70, "dose": 2.5, "doseUnit": "mcg/kg/min", "preparationId": "dobu-250mg-100ml", "expectedMlH": 4.2, "text": "2.5 x 70 x 60 = 10,500 micrograms/h; 10,500 / 2,500 = 4.2 mL/h" },
-        { "weightKg": 70, "dose": 2.5, "doseUnit": "mcg/kg/min", "preparationId": "dobu-250mg-200ml", "expectedMlH": 8.4, "text": "8.4 mL/h at 1,250 micrograms/mL" }
+        { "weightKg": 70, "dose": 2.5, "doseUnit": "mcg/kg/min", "preparationId": "dobu-250mg-100ml", "expectedMlH": 4.2, "text": "2.5 x 70 x 60 = 10500 micrograms/h; 10500 / 2500 = 4.2 mL/h" },
+        { "weightKg": 70, "dose": 2.5, "doseUnit": "mcg/kg/min", "preparationId": "dobu-250mg-200ml", "expectedMlH": 8.4, "text": "8.4 mL/h at 1250 micrograms/mL" }
       ],
       "bolusExamples": [],
       "reviewStatus": "draft-pending-clinical-review"
@@ -497,7 +497,7 @@
       ],
       "contraindications": [],
       "workedExamples": [
-        { "weightKg": null, "dose": 20, "doseUnit": "mcg/min", "preparationId": "phe-10mg-500ml", "expectedMlH": 60, "text": "20 micrograms/min x 60 = 1,200 micrograms/h; 1,200 / 20 = 60 mL/h" }
+        { "weightKg": null, "dose": 20, "doseUnit": "mcg/min", "preparationId": "phe-10mg-500ml", "expectedMlH": 60, "text": "20 micrograms/min x 60 = 1200 micrograms/h; 1200 / 20 = 60 mL/h" }
       ],
       "bolusExamples": [],
       "reviewStatus": "draft-pending-clinical-review"
@@ -529,7 +529,7 @@
           "concentration": { "value": 10000, "unit": "ng/mL" },
           "isDefault": true,
           "label": "Standard",
-          "note": "2.5 mg in 250 mL sodium chloride 0.9% = 10,000 ng/mL."
+          "note": "2.5 mg in 250 mL sodium chloride 0.9% = 10000 ng/mL."
         },
         {
           "id": "at2-2.5mg-500ml",
@@ -539,7 +539,7 @@
           "concentration": { "value": 5000, "unit": "ng/mL" },
           "isDefault": false,
           "label": "Dilute",
-          "note": "Or 2.5 mg/500 mL = 5,000 ng/mL."
+          "note": "Or 2.5 mg/500 mL = 5000 ng/mL."
         }
       ],
       "cautions": [
@@ -548,7 +548,7 @@
       ],
       "contraindications": [],
       "workedExamples": [
-        { "weightKg": 70, "dose": 20, "doseUnit": "ng/kg/min", "preparationId": "at2-2.5mg-250ml", "expectedMlH": 8.4, "text": "20 x 70 x 60 = 84,000 ng/h; 84,000 / 10,000 = 8.4 mL/h" }
+        { "weightKg": 70, "dose": 20, "doseUnit": "ng/kg/min", "preparationId": "at2-2.5mg-250ml", "expectedMlH": 8.4, "text": "20 x 70 x 60 = 84000 ng/h; 84000 / 10000 = 8.4 mL/h" }
       ],
       "bolusExamples": [],
       "reviewStatus": "draft-pending-clinical-review"
@@ -582,7 +582,7 @@
           "concentration": { "value": 10, "unit": "mcg/mL" },
           "isDefault": true,
           "label": "Standard",
-          "note": "1,000 micrograms (20 mL of 50 micrograms/mL) to a final volume of 100 mL = 10 micrograms/mL."
+          "note": "1000 micrograms (20 mL of 50 micrograms/mL) to a final volume of 100 mL = 10 micrograms/mL."
         }
       ],
       "cautions": [
@@ -748,7 +748,7 @@
           "concentration": { "value": 10, "unit": "mg/mL" },
           "isDefault": true,
           "label": "1% undiluted",
-          "note": "Undiluted 10 mg/mL (1%; 1,000 mg in a 100 mL vial)."
+          "note": "Undiluted 10 mg/mL (1%; 1000 mg in a 100 mL vial)."
         },
         {
           "id": "prop-2pct",
@@ -770,7 +770,7 @@
       ],
       "contraindications": [],
       "workedExamples": [
-        { "weightKg": 70, "dose": 5, "doseUnit": "mcg/kg/min", "preparationId": "prop-1pct", "expectedMlH": 2.1, "text": "5 x 70 x 60 = 21,000 micrograms/h = 21 mg/h; 21 / 10 = 2.1 mL/h" },
+        { "weightKg": 70, "dose": 5, "doseUnit": "mcg/kg/min", "preparationId": "prop-1pct", "expectedMlH": 2.1, "text": "5 x 70 x 60 = 21000 micrograms/h = 21 mg/h; 21 / 10 = 2.1 mL/h" },
         { "weightKg": 70, "dose": 25, "doseUnit": "mcg/kg/min", "preparationId": "prop-1pct", "expectedMlH": 10.5, "text": "at 25 micrograms/kg/min = 10.5 mL/h" },
         { "weightKg": 70, "dose": 50, "doseUnit": "mcg/kg/min", "preparationId": "prop-1pct", "expectedMlH": 21, "text": "at 50 micrograms/kg/min = 21 mL/h" },
         { "weightKg": 70, "dose": 4, "doseUnit": "mg/kg/h", "preparationId": "prop-1pct", "expectedMlH": 28, "text": "4 mg/kg/h = 280 mg/h = 28 mL/h" }
@@ -912,7 +912,7 @@
       ],
       "contraindications": [],
       "workedExamples": [
-        { "weightKg": 70, "dose": 1, "doseUnit": "mcg/kg/min", "preparationId": "ket-100mg-100ml", "expectedMlH": 4.2, "text": "1 x 70 x 60 = 4,200 micrograms/h = 4.2 mg/h = 4.2 mL/h" },
+        { "weightKg": 70, "dose": 1, "doseUnit": "mcg/kg/min", "preparationId": "ket-100mg-100ml", "expectedMlH": 4.2, "text": "1 x 70 x 60 = 4200 micrograms/h = 4.2 mg/h = 4.2 mL/h" },
         { "weightKg": 70, "dose": 2, "doseUnit": "mcg/kg/min", "preparationId": "ket-100mg-100ml", "expectedMlH": 8.4, "text": "2 micrograms/kg/min = 8.4 mL/h" }
       ],
       "bolusExamples": [

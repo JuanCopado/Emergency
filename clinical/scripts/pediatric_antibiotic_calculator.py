@@ -7,7 +7,7 @@ This tool performs arithmetic only and never substitutes a dose from another syn
 
 import json
 from pathlib import Path
-from pediatric_numbers import positive, finite_result
+from pediatric_numbers import positive, patient_weight, finite_result
 from pediatric_dose_units import total_dose_unit
 from ceftriaxone_sepsis_safety import TARGET_ENTRY_ID, CeftriaxoneSafetyError, validate_context
 from pediatric_antibiotic_guards import GUARDS, validate_regimen
@@ -20,20 +20,20 @@ def load_registry(path=DEFAULT_REGISTRY):
     return {x["id"]: x for x in data["entries"]}
 
 @finite_result
-def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, context=None):
+def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, context=None, today=None):
     try:
-        weight = positive("weight_kg", weight_kg)
+        weight = patient_weight("weight_kg", weight_kg)
     except ValueError:
         if entry_id == TARGET_ENTRY_ID:
-            raise CeftriaxoneSafetyError("INVALID_WEIGHT", "weight_kg must be a positive finite number.") from None
+            raise CeftriaxoneSafetyError("INVALID_WEIGHT", "weight_kg must be a finite number between 1 and 180 kg inclusive.") from None
         raise
     item = load_registry(path).get(entry_id)
     if not item:
         raise ValueError(f"unknown antibiotic entry: {entry_id}")
     if item.get("dose_automation") is False or item.get("status") in {"agent_verified_dose_external", "source_verified_selection_dose_external"}:
         raise ValueError(f"{entry_id}: agent is verified but pediatric dose remains delegated to an external dose source")
-    guarded_context = validate_context(item, weight, context) if entry_id == TARGET_ENTRY_ID else None
-    eligibility = validate_regimen(entry_id, weight, context) if entry_id in GUARDS else {}
+    guarded_context = validate_context(item, weight, context, today=today) if entry_id == TARGET_ENTRY_ID else None
+    eligibility = validate_regimen(entry_id, weight, context, today=today) if entry_id in GUARDS else {}
     result = {
         "id": entry_id,
         "syndrome": item.get("syndrome"),
