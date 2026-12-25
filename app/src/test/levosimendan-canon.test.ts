@@ -63,7 +63,7 @@ describe('levosimendan: the app says what the accepted canon says', () => {
     "the infusion rate may be raised to 0.2 micrograms/kg/min if the initial dose is tolerated and a greater hemodynamic effect is needed",
     "no information is available on use in restrictive cardiomyopathy, hypertrophic cardiomyopathy, severe mitral valve insufficiency, myocardial rupture, cardiac tamponade or right ventricular infarction",
     "hemoglobin and hematocrit may fall; use with special caution in patients with ischemic cardiovascular disease and concurrent anemia",
-    "each 5 mL vial contains 3925 mg of ethanol (about 98% v/v), which is harmful in alcohol addiction; take it into account in pregnancy, breastfeeding and high-risk groups such as patients with liver disease or epilepsy; it may alter the effect of other medicines, and its effects may be reduced because the infusion is usually given slowly over 24 hours"])('remaining SmPC point in canon and app: %s', (text) => {
+    "each 5 mL vial contains 3925 mg of ethanol (about 98% v/v), which is harmful in alcohol addiction; take it into account in pregnancy, breastfeeding and high-risk groups such as patients with liver disease or epilepsy; it may alter the effect of other medicines, and the effects of the alcohol may be reduced because the infusion is usually given slowly over 24 hours"])('remaining SmPC point in canon and app: %s', (text) => {
     expect(canon).toContain(text);
     expect(drug.cautions.join(' ')).toContain(text);
   });
