@@ -44,6 +44,8 @@ export type FastResolution = {
   doseQuote: string;
   /** Isoprenaline has a dose written that is not understood: it is asked for. */
   doseRewrite: boolean;
+  /** The figure of the dose is not read as written («2,5», «2.500»): the screen says how to write it. */
+  doseUnread: boolean;
   ageConfirmed: boolean;
   /** True when a dose-like quantity is written. It is shown but never applied. */
   doseMentioned: boolean;
@@ -134,10 +136,10 @@ const DOSE = /\d{1,6}(?:[.,]\d{1,6})?\s{0,3}(?:(?:mcg|µg|μg|mg)\b|(?:ug|g|ml|u
 const RATE_DOSE = /(?<![\p{L}\p{N}])(\ufffd*\d{1,6}(?:[.,]\d{1,6})?\ufffd*|\ufffd+)\s{0,3}(mcg|µg|μg|ug|micrograms?|microgramos?|mg|ng|units?|ui|u)\s{0,3}\/\s{0,3}((?:kg\s{0,3}\/\s{0,3})?(?:min|h|hora|hr))(?![\p{L}\p{N}])(\s{0,3}(?:(?:\/|[.*x\u00b7]|por|per|y|e|and)\s{0,3})?(?:(?:cada|de)\s{1,3})?(?:kgs?|kilos?|quilos?|kilogram[oa]?s?|quilogramas?)(?![\p{L}\p{N}]))?/u;
 
 /** One rate dose with value and unit, or none; two different doses are a conflict and none is proposed. */
-function singleDose(text: string): { dose: FastDose | null; conflict: boolean } {
+function singleDose(text: string): { dose: FastDose | null; conflict: boolean; unread?: boolean } {
   const live = positive(text, RATE_DOSE);
   // "5 o 10 mcg/min": two doses with one unit are a conflict too.
-  if(live.some(m=>quantity(text,m,m[2])===null||isOtherDrugRate(text,m)||hasSecondRate(text,m)||alternativesBefore(text,m.index??0).length>0))return {dose:null,conflict:true};
+  if(live.some(m=>quantity(text,m,m[2])===null||isOtherDrugRate(text,m)||hasSecondRate(text,m)||alternativesBefore(text,m.index??0).length>0))return {dose:null,conflict:true,unread:live.some(m=>parseMatchedDecimal(text,m)===null)};
   const doses = new Map<string, FastDose>();
   for (const m of live) {
     const value = quantity(text,m,m[2]) ?? NaN;
@@ -198,7 +200,7 @@ export function quoteDose(query: string, dose: number | string): string {
 export function resolveFast(input: string, confirmedWeight: string | null = null, confirmedAge = false): FastResolution {
   const query = input.trim().slice(0, FAST_MAX_LENGTH);
   const text = spokenUnits(normalizeFast(endFiguresAtLineBreaks(query)));
-  const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, weightOptions: [], weightQuotes: {}, weightOutOfRange: false, weightUnread: false, ageYears: null, ageMonths: null, ageQuote: '', doseQuote: '', doseRewrite: false, ageConfirmed: false, doseMentioned: false, dose: null, allergyMentions: [], negated: [], ambiguities: [], missing: [], destinations: [] };
+  const base: FastResolution = { query, empty: !text, drug: null, weightKg: null, weightOptions: [], weightQuotes: {}, weightOutOfRange: false, weightUnread: false, ageYears: null, ageMonths: null, ageQuote: '', doseQuote: '', doseRewrite: false, doseUnread: false, ageConfirmed: false, doseMentioned: false, dose: null, allergyMentions: [], negated: [], ambiguities: [], missing: [], destinations: [] };
   if (!text) return base;
 
   const negated: string[] = [];
@@ -236,7 +238,7 @@ export function resolveFast(input: string, confirmedWeight: string | null = null
   const drug = matched.length === 1 ? matched[0]?.drug ?? null : null;
   const doseMentioned = DOSE.test(text);
   const doseRewrite = isDoseUnclear(text, numbers, negatedAt);
-  const doseCandidate = doseRewrite ? { dose: null, conflict: true } : singleDose(numbers);
+  const doseCandidate: ReturnType<typeof singleDose> = doseRewrite ? { dose: null, conflict: true } : singleDose(numbers);
   if (doseCandidate.conflict) ambiguities.push('dose');
   const destinations: FastDestination[] = [];
   const missing: FastMissing[] = [];
@@ -261,5 +263,5 @@ export function resolveFast(input: string, confirmedWeight: string | null = null
   }
   for (const row of procedureMatches(text)) destinations.push({ kind: 'procedure', to: `/procedures/${row.id}`, label: row.name });
   if (!destinations.length) destinations.push({ kind: 'search', to: '/drugs', label: query, handoff: { target: 'drugs', query } });
-  return { ...base, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, weightOptions, weightQuotes, weightOutOfRange: outsideRange, weightUnread: weight.conflict && !outsideRange && weightOptions.length === 0, ageYears: ageValue, ageMonths: ageMonthsValue, ageQuote: quoteAge(query, ageMonthsValue === null ? age.raw : ageMonthsRead.raw), doseQuote: doseCandidate.dose ? quoteDose(query, doseCandidate.dose.value) : '', doseRewrite, ageConfirmed, doseMentioned, dose: doseCandidate.dose, allergyMentions: allergens(text), negated, ambiguities, missing, destinations };
+  return { ...base, doseUnread: doseCandidate.unread === true, drug: drug ? { id: drug.id, name: drug.name } : null, weightKg: weightValue, weightOptions, weightQuotes, weightOutOfRange: outsideRange, weightUnread: weight.conflict && !outsideRange && weightOptions.length === 0, ageYears: ageValue, ageMonths: ageMonthsValue, ageQuote: quoteAge(query, ageMonthsValue === null ? age.raw : ageMonthsRead.raw), doseQuote: doseCandidate.dose ? quoteDose(query, doseCandidate.dose.value) : '', doseRewrite, ageConfirmed, doseMentioned, dose: doseCandidate.dose, allergyMentions: allergens(text), negated, ambiguities, missing, destinations };
 }
