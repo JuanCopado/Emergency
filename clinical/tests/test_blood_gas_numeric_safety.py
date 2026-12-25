@@ -8,6 +8,12 @@ from blood_gas_review import interpret, parse
 
 
 class NumericSafety(unittest.TestCase):
+    def test_ambiguous_or_comma_ocr_literal_never_has_an_implicit_numeric_reading(self):
+        for raw in ('7.280', '7,28'):
+            with self.subTest(raw=raw):
+                cell = parse('pH ' + raw, 1)[0]
+                self.assertEqual(cell['number'], raw)
+                self.assertIsNone(cell['numeric_value'])
     def test_extraction_rejects_numeric_overflow(self):
         with self.assertRaisesRegex(ValueError, 'finito'):
             parse('sO2 ' + '9' * 400 + ' %', 1)
@@ -43,6 +49,12 @@ class NumericSafety(unittest.TestCase):
             rows = parse('pH 7.28\nBE ' + literal + ' mmol/L\nHCO3 0 mmol/L', 1)
             for row in rows:
                 row['review'] = 'confirmed'
+            if ',' in literal:
+                # NUM-D: source quotation remains intact; a comma is not executable input.
+                self.assertEqual(rows[1]['number'], literal)
+                with self.assertRaisesRegex(ValueError, 'ambiguo'):
+                    interpret(rows, 'arterial')
+                continue
             result = interpret(rows, 'arterial')
             self.assertEqual(result['confirmed_values'][1]['number'], 0)
             self.assertEqual(result['confirmed_values'][2]['number'], 0)

@@ -58,8 +58,8 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await review.getByRole('combobox').selectOption('male');
   await confirm.check();
   await run.click();
-  await page.getByTestId('tests-calc-result').filter({ hasText: /64,81/ }).waitFor();
-  report.journeys.push({ id: 'cockcroft-gault', reviewer_only_fields_blocked_then_entered: 'PASS', value: '64,81 mL/min' });
+  await page.getByTestId('tests-calc-result').filter({ hasText: /64\.81/ }).waitFor();
+  report.journeys.push({ id: 'cockcroft-gault', reviewer_only_fields_blocked_then_entered: 'PASS', value: '64.81 mL/min' });
 
   // 3. Corrected sodium: glucose reported in mmol/L is never converted; the formula stays blocked.
   await choose('corrected-sodium-glucose');

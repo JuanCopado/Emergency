@@ -4,6 +4,7 @@ from functools import wraps
 
 MIN_PATIENT_WEIGHT_KG = 1.0
 MAX_PATIENT_WEIGHT_KG = 180.0
+PATIENT_WEIGHT_RANGE_ERROR = 'patient weight must be between 1 and 180 kg inclusive'
 
 
 def finite_number(name, value):

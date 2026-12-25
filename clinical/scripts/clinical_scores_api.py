@@ -1,4 +1,6 @@
 """Form contract only. All score arithmetic/interpretation stays in the canonical engine."""
+from clinical_numeric_input import structured_number
+from copy import deepcopy
 import hashlib
 import os
 import json
@@ -133,6 +135,21 @@ def _normalize_extended_inputs(sid, inputs):
             raise ValueError('DBP > SBP')
 
 
+def _numeric_transport_value(field, value):
+    if not isinstance(value, dict):
+        return value
+    return structured_number(value, unit=field.get('unit') or '', integer=field.get('integer', False),
+                             minimum=field.get('minimum'), maximum=field.get('maximum'))
+
+
+def _numeric_provenance(values):
+    return {key: deepcopy(value) for key, value in values.items() if isinstance(value, dict)}
+
+
+def _provenance_response(provenance):
+    return {'numeric_provenance': provenance} if provenance else {}
+
+
 def calculate_request(payload):
     if not isinstance(payload, dict):
         raise ValueError('request must be an object')
@@ -149,19 +166,23 @@ def calculate_request(payload):
     if set(values)-known:
         raise ValueError('Unknown input field')
     inputs = {}
+    provenance = {}
     for f in FORMS[sid]:
         field = f['key']
         if _skip_extended_field(sid, field, inputs):
             continue
         value = values.get(field)
+        original_value = value
         if value is None:
             if f['optional']:
                 continue
             raise ValueError(f"{f['label']}: required")
         if f['type']=='number':
+            value = _numeric_transport_value(f, value)
             _validate_numeric_field(f, value)
         elif not any(type(value) is type(o['value']) and value==o['value'] for o in f['options']):
             raise ValueError(f"{f['label']}: unsupported value")
+        provenance.update(_numeric_provenance({field: original_value}))
         parts = f['key'].split('.')
         target = inputs
         for part in parts[:-1]:
@@ -176,4 +197,5 @@ def calculate_request(payload):
         result = calculate_scale(sid,inputs)
     json.dumps(result, allow_nan=False)
     return {'score_id':sid, 'inputs':inputs, 'result':result, 'revision':cat['revision'],
-            'evidence':cat['evidence'], 'clinical_status':'CLINICALLY_PENDING'}
+            'evidence':cat['evidence'], 'clinical_status':'CLINICALLY_PENDING',
+            **_provenance_response(provenance)}

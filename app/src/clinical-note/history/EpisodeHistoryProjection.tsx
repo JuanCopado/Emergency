@@ -118,7 +118,8 @@ export function useEpisodeHistory(): { history: ClinicalHistory; language: HcLan
   const [slot] = useOptionalNoteDraftField('hcLibre', emptyHcLibreSlot);
   const [encounter] = useOptionalNoteDraftField('encounter', () => 'episode-local');
   const { state, receipts, review, language } = slot;
-  const history = useMemo(() => buildClinicalHistory(state, receipts), [state, receipts]);
+  const numericLanguage=i18n.resolvedLanguage??'es';
+  const history = useMemo(() => buildClinicalHistory(state, receipts,numericLanguage), [state, receipts,numericLanguage]);
   if (!state.docs.length) return null;
   // An unreconciled critical value keeps the history unreviewed for every consumer (Antigravity 07/12, P1).
   const reconOpen = Object.values(history.reconciliation).some(field => field.needsReview);

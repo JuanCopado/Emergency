@@ -139,7 +139,7 @@
   "Exportación del resultado y sus alertas · YELLOW · CLINICALLY_PENDING": "Exportación del resultado y sus alertas · YELLOW · CLINICALLY_PENDING",
   "Ver contenido íntegro de la exportación": "Ver contenido íntegro de la exportación",
   "No registrado": "No registrado",
-  "Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.": "Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.",
+  "Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.": "Entrada y salida numérica: use punto decimal (0.1) y ningún separador de miles. Las citas literales conservan su formato original.",
   "Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.": "Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.",
   "{{label}}: dato obligatorio sin documentar.": "{{label}}: dato obligatorio sin documentar.",
   "{{label}}: introduce un número finito con punto decimal.": "{{label}}: introduce un número finito con punto decimal.",

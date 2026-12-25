@@ -20,7 +20,12 @@ await withClinicalApp(async ({ context, base, browser }) => {
     post('/api/clinical-note/therapy/flow', { note, intent: { query }, context, facts: { allergy_status: 'unknown', medication_status: 'unknown', ...facts } });
 
   // A06 / A07 / A08: FAST direct answer, no silent substitution.
-  const iso = await flow('perfusion de isoprenalina bloqueo av completo');
+  const asked = await flow('perfusion de isoprenalina bloqueo av completo');
+  assert.equal(asked.body.blocked, true); assert.equal(asked.body.plan, null);
+  assert.deepEqual(asked.body.flow.dose_to_confirm, { value: 5, unit: 'microgram/min', origin: 'emergency_initial' });
+  assert.doesNotMatch(JSON.stringify(asked.body), /rate_ml_h/, 'nothing is calculated before the initial dose is confirmed');
+  const confirmed = { infusion_proposal: { dose_mcg_min: 5 } };
+  const iso = await flow('perfusion de isoprenalina bloqueo av completo', confirmed);
   assert.equal(iso.status, 200); assert.equal(iso.body.blocked, false);
   assert.equal(iso.body.flow.recognized.drug, 'isoprenaline');
   assert.equal(iso.body.flow.recognized.weight_kg, null, 'isoprenaline does not require a weight');
@@ -43,13 +48,13 @@ await withClinicalApp(async ({ context, base, browser }) => {
   // A09: allergy and interaction coverage never turns into a false clear, even with documented lists.
   const state = (response, code) => response.body.flow.alerts.find(alert => alert.code === code)?.state;
   for (const code of ['ALLERGY_COVERAGE', 'INTERACTION_COVERAGE']) assert.equal(state(iso, code), 'not_evaluable', code);
-  const documented = await flow('perfusion de isoprenalina bloqueo av completo', { allergy_status: 'documented', medication_status: 'documented' });
+  const documented = await flow('perfusion de isoprenalina bloqueo av completo', { ...confirmed, allergy_status: 'documented', medication_status: 'documented' });
   for (const code of ['ALLERGY_COVERAGE', 'INTERACTION_COVERAGE']) assert.equal(state(documented, code), 'not_evaluable', `${code} stays not evaluable with documented lists`);
   assert.equal(documented.body.plan.medication_safety.actionable, false);
   report.journeys.push({ id: 'A09-no-false-clear', allergy: state(documented, 'ALLERGY_COVERAGE'), interaction: state(documented, 'INTERACTION_COVERAGE') });
 
   // A11: coexisting diagnoses are reconciled by rule, never merged.
-  const co = await flow('perfusion de isoprenalina bloqueo av completo', { coexisting_diagnoses: ['Diabetes mellitus'] });
+  const co = await flow('perfusion de isoprenalina bloqueo av completo', { ...confirmed, coexisting_diagnoses: ['Diabetes mellitus'] });
   const reconciliation = co.body.flow.reconciliation;
   assert.equal(reconciliation.differential_hypotheses_merged, false);
   assert.equal(reconciliation.evaluation_state, 'not_evaluable_missing_data');

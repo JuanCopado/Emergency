@@ -1,6 +1,7 @@
+import type {ClinicalDecimal} from './clinicalNumber';
 import type { CaseHandoff } from './caseMemory';
 
-type Facts = { ageYears: number | null; ageMonths: number | null; weightKg: number | null; allergens: string[]; ambiguities: string[]; negated: string[] };
+type Facts = {numericEntries?:Record<string,ClinicalDecimal>; ageYears: number | null; ageMonths: number | null; weightKg: number | null; allergens: string[]; ambiguities: string[]; negated: string[] };
 
 /**
  * What the physician already wrote in FAST that the note would otherwise ask for again. Only what the text states:
@@ -9,7 +10,7 @@ type Facts = { ageYears: number | null; ageMonths: number | null; weightKg: numb
  */
 export function buildNoteHandoff(query: string, facts: Facts): Extract<CaseHandoff, { target: 'note' }> {
   const blocked = (key: 'age' | 'weight') => facts.ambiguities.includes(key) || facts.negated.includes(key);
-  const handoff: Extract<CaseHandoff, { target: 'note' }> = { target: 'note', query, allergens: facts.allergens.slice(0, 5) };
+  const handoff: Extract<CaseHandoff, { target: 'note' }> = { target: 'note', query,...(facts.numericEntries?{numericEntries:facts.numericEntries}:{}), allergens: facts.allergens.slice(0, 5) };
   if (!blocked('age')) {
     if (facts.ageMonths !== null) handoff.age = { value: facts.ageMonths, unit: 'months' };
     else if (facts.ageYears !== null) handoff.age = { value: facts.ageYears, unit: 'years' };
