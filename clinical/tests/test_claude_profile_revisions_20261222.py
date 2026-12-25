@@ -23,6 +23,7 @@ LINEZOLID = "ALR-SEROTONIN-LINEZOLID-AND-DANTROLENE-CCB"
 MANIFEST = json.loads((ROOT / "references/claude-profile-revisions-20261222.json").read_text(encoding="utf-8"))
 V4, V5, V6, V7, V8, V9, REVISION = MANIFEST["revisions"]
 DIRECTORY = ROOT / "references" / REVISION["dir"]
+SRG = {r["supersedes_file"]: r["file"] for r in json.loads((ROOT / "references/claude-profile-revisions-20261224-sarm.json").read_text(encoding="utf-8"))["revisions"]}  # later revision, SRG-01 to SRG-05
 ROW = next(r for r in closure.p1_batches_report(batches=(5,))["profiles"] if r["profile_id"] == PID)
 
 
@@ -45,7 +46,7 @@ class PancreatitisProfile(unittest.TestCase):
     def test_revision_is_hash_pinned_review_only_and_keeps_its_base(self):
         self.assertIs(MANIFEST["runtime_allowed"], False)
         self.assertIn("NOT Gemini deliveries", MANIFEST["provenance"])
-        self.assertEqual(ROW["file"], REVISION["superseded_by_file"])
+        self.assertEqual(ROW["file"], SRG[REVISION["superseded_by_file"]])
         self.assertEqual(ROW["structural_problems"], [])
         self.assertEqual(ROW["material_blockers"], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"])
         for name, digest in [(r["file"], r["sha256"]) for r in MANIFEST["revisions"]] + [(REVISION["base_file"], REVISION["base_sha256"])]:
