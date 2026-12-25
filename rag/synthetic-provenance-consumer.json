@@ -17,8 +17,8 @@
   "clinical": "CLINICALLY_PENDING",
   "release": "NO_GO_CLINICAL_RELEASE",
   "snapshot_sha256": {
-    "catalog": "40900ae409bd0e87bc58c00613ba2366f483ef34740b1a1498c0c354e7f4921d",
-    "registry": "b12f31f85e8742591ecbd53f78f9d46b0d28d31fde10d9caea556a3c9800c76e",
-    "graph": "f39c018375b724885caea3c6f31c2c9c6766f4ce5a5cd6e289ee56228e79910f"
+    "catalog": "5f4a06dfe069fc0b4560571b11675bc7189e3740019e777a9871a5af531faa87",
+    "registry": "7b81abd7069c690d4a8446c6a80fa5b467331942a399f6ce0382e2c20420894b",
+    "graph": "b5a40874477fed695fde33f260f19eece61ce0bfcdc70940cecd38f5b65ffe21"
   }
 }

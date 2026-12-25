@@ -32,25 +32,6 @@
       ]
     },
     {
-      "source_id": "src-01ba2c21",
-      "title": "WHO meningitis guideline 2025 + NICE NG240 2024 + RCH/PIC Meningitis and encephalitis current",
-      "organization": "NICE",
-      "source_type": "guideline",
-      "url": "https://www.who.int/publications/i/item/9789240108042",
-      "persistent_id": null,
-      "version": "WHO 2025; NICE NG240 2024; RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review); UK Joint Societies encephalitis 2026 (doi:10.1016/j.jinf.2026.106890), abstract only",
-      "publication_date": null,
-      "last_verified": "2026-12-25",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "pediatric-cns-infection"
-      ]
-    },
-    {
       "source_id": "src-038fb039",
       "title": "Society for Endocrinology hyponatraemia emergency guidance; European hyponatraemia clinical practice guideline; Evaluation and management of hypernatremia in adults: clinical perspectives; Adult hypernatremia correction systematic review; ESE/ERA hyponatraemia candidate guideline; ERA guideline collaboration directory; ESE published guideline directory entry;Pattamin2026 hypernatraemia target-trial emulation;You et al6Nov2026 correction meta-analysis",
       "organization": "Society for Endocrinology",
@@ -1283,6 +1264,25 @@
       "compound_identity": true,
       "modules": [
         "dvt"
+      ]
+    },
+    {
+      "source_id": "src-94c8b52d",
+      "title": "WHO meningitis guideline 2025 + NICE NG240 2024 + RCH/PIC Meningitis and encephalitis current",
+      "organization": "NICE",
+      "source_type": "guideline",
+      "url": "https://www.who.int/publications/i/item/9789240108042",
+      "persistent_id": null,
+      "version": "WHO 2025; NICE NG240 2024; RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review); UK Joint Societies encephalitis 2026 (doi:10.1016/j.jinf.2026.106890), abstract only; NICE NG240 recommendations 1.4.1, 1.4.6 to 1.4.13, 1.6.1 to 1.6.3 and 1.8.1 to 1.8.7, web page read 2026-12-25",
+      "publication_date": null,
+      "last_verified": "2026-12-25",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "pediatric-cns-infection"
       ]
     },
     {
@@ -2947,6 +2947,25 @@
       ]
     },
     {
+      "source_id": "src-e4c9a493",
+      "title": "RCH/PIC Head injury current guideline + pediatric trauma guidance; FDA assay-specific indications; CBI-M2025 and cohort evaluation2026",
+      "organization": null,
+      "source_type": "guideline",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Head_injury/",
+      "persistent_id": null,
+      "version": "RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review); NICE NG232 2023, recommendations 1.5.10 to 1.5.14, web page read 2026-12-25",
+      "publication_date": null,
+      "last_verified": "2026-12-25",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "pediatric-head-injury"
+      ]
+    },
+    {
       "source_id": "src-e57cf762",
       "title": "ATS NIRS guideline2026; ERS HFNC2022; ERS/ATS NIV2017",
       "organization": "ERS",
@@ -2963,25 +2982,6 @@
       "compound_identity": true,
       "modules": [
         "acute-respiratory-failure"
-      ]
-    },
-    {
-      "source_id": "src-e607cc74",
-      "title": "RCH/PIC Head injury current guideline + pediatric trauma guidance; FDA assay-specific indications; CBI-M2025 and cohort evaluation2026",
-      "organization": null,
-      "source_type": "guideline",
-      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Head_injury/",
-      "persistent_id": null,
-      "version": "RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review)",
-      "publication_date": null,
-      "last_verified": "2026-12-25",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "pediatric-head-injury"
       ]
     },
     {
@@ -6432,7 +6432,7 @@
     ],
     "pediatric-cns-infection": [
       {
-        "source_id": "src-01ba2c21",
+        "source_id": "src-94c8b52d",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
@@ -6544,7 +6544,7 @@
     ],
     "pediatric-head-injury": [
       {
-        "source_id": "src-e607cc74",
+        "source_id": "src-e4c9a493",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },
