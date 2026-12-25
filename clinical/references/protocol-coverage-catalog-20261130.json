@@ -2920,6 +2920,7 @@
    "reachable_by_fast": [],
    "reachable_by_tests": [],
    "drugs_named": [
+    "fentanyl",
     "morphine"
    ],
    "discharge_template_in_repo": false,
