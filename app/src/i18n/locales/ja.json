@@ -156,5 +156,10 @@
   "bolus": {
     "check": "負荷量を確認する（{{unit}}）",
     "checkHint": "任意：負荷量を入力すると、この薬剤の文書化された負荷量の範囲とのみ比較します。"
+  },
+  "drug": {
+    "cautions": "注意事項と安全性",
+    "contraindications": "禁忌",
+    "contraindicationsNotListed": "この計算ツールには禁忌は記載されていません。添付文書を確認してください。"
   }
 }
