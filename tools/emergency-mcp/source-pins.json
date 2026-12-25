@@ -4,8 +4,8 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "b88bc6449a59234e7d5cea8026b4415df9dbba624b427f8cb34b1c4d59534e84",
-      "bytes_lf": 12560
+      "sha256_lf": "22e89bc9d7fd1d2300668a92fe75c3959f2fd4d88c94f7ec1539ae5ca162889c",
+      "bytes_lf": 12892
     },
     "clinical/modules/cardiovascular.md": {
       "sha256_lf": "bc7e008cd8257fc5cfb3a3c6cdcc261ddc721899c431baa7b209c26431a03043",
@@ -44,16 +44,16 @@
       "bytes_lf": 233349
     },
     "clinical/modules/renal-metabolic.md": {
-      "sha256_lf": "b53baafeaeff6f4c840b5d59bd6f5747104da672e1ae08f935d7a003e5556782",
-      "bytes_lf": 584405
+      "sha256_lf": "ef6d12990243bc8f0e9782948248c5e3e329bf4bed44fc856ffa60107d4de314",
+      "bytes_lf": 586566
     },
     "clinical/modules/special-populations.md": {
       "sha256_lf": "be98b9dc4317c65a48b66c33cc83da3cc1a02f0fb5b1fc85673a401a88df3816",
       "bytes_lf": 294878
     },
     "clinical/modules/trauma-surgical.md": {
-      "sha256_lf": "35b38d521eb13ba0d51f4f8854433c4c2359b46303281d8bd7e1a4e6d27d279e",
-      "bytes_lf": 293405
+      "sha256_lf": "c9944c5498421dfa5dc06a83d683b18420fa5d1931e50a50f7c621922438eacd",
+      "bytes_lf": 295174
     },
     "clinical/pharmacology/corticosteroids.json": {
       "sha256_lf": "48a87025fcf2484dd5c8b4d2d4a701ab107b2042671e4a031770faa6c2ffe499",
@@ -80,12 +80,12 @@
       "bytes_lf": 2248
     },
     "clinical/references/evidence-registry.json": {
-      "sha256_lf": "2f87ca0d790c127542e3d6772fa0146f2bf597f02a918324921fae51da6019b0",
-      "bytes_lf": 315284
+      "sha256_lf": "d71fc91224c8c5eb314efdb210a6f7420e7728d4a2d12da607908fbcf48ca64b",
+      "bytes_lf": 321526
     },
     "clinical/references/evidence-sources.json": {
-      "sha256_lf": "37329d2cb4c06a16da3ac6a6bb14d159cd0881b713bcc2d9081acc6009e0f6ad",
-      "bytes_lf": 252173
+      "sha256_lf": "9d4445d65d26b387d1d0d81852ea3005ccd1e857f6b2613de23d6c8f457bd80e",
+      "bytes_lf": 252371
     },
     "clinical/references/module-index.md": {
       "sha256_lf": "1e06e639bb7e89487b4ac6dfbdc4ea534ef1f2cf59f161eb75f937657ac52301",

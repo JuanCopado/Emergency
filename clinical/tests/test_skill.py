@@ -607,6 +607,33 @@ class ModularCoreTests(unittest.TestCase):
                           'Do not use anion gap or urine ketones alone'):
             self.assertIn(invariant, module)
 
+    def test_january_batch_6_charcoal_window_and_burn_trials(self):
+        # Owner decisions TOX-01, TOX-02, TOX-03, QUE-01 and QUE-02 (2026-12-24).
+        tox = load(ROOT, 'toxicology')
+        for invariant in ('es apropiado hasta 6 h después de la ingesta en muchos tóxicos',
+                          'No autoriza a darlo con la vía aérea sin proteger ni anula las contraindicaciones de 2T-TX180',
+                          'It does not replace or delay digoxin-specific Fab when Fab is indicated.'):
+            self.assertIn(invariant, tox)
+        line = lambda text, start: next(l for l in text.splitlines() if l.startswith(start))
+        # The earlier positions stay in place; the 2026 notes are appended to them.
+        glycoside = line(tox, '- **2T-TX14 —')
+        self.assertIn('multiple-dose activated charcoal is not currently recommended', glycoside)
+        self.assertIn('which prints no dose or interval: not executable as a regimen', glycoside)
+        self.assertIn('The contraindications above are kept.', line(tox, '- **2T-TX180 |'))
+        lines = tox.splitlines()
+        corrigendum = next(i for i, l in enumerate(lines) if l.startswith('- **WMS 2026 corrigendum'))
+        self.assertIn('**not verified**', lines[corrigendum])
+        self.assertTrue(lines[corrigendum + 1].startswith('- **2T-TX127 |'))
+        # No charcoal dose comes from the 2026 abstract.
+        self.assertNotRegex(line(tox, '- **Plazo del carbón activado'), r'\d\s*(g|mg|mL)\b')
+        burns = load(ROOT, 'major-burns')
+        vitamin_c = line(burns, '- **High-dose IV vitamin C, VICTORY 2026')
+        for invariant in ('15.0% with vitamin C and 7.6% with placebo', 'adjusted RR 1.96, 95% CI 1.32--2.90',
+                          'do not use high-dose IV vitamin C for burn resuscitation outside a trial',
+                          'The regimen above is the study intervention, not a prescription.'):
+            self.assertIn(invariant, vitamin_c)
+        self.assertIn('sets no albumin dose or start time', line(burns, '- **Albumin during resuscitation, ABRUPT2 2026'))
+
     def test_january_batch_5_calcium_salt_potassium_binder_and_basal_interval(self):
         # Owner decisions CA-01, POT-01, POT-02 and CAD-01 (2026-12-24).
         potassium = ' '.join(load(ROOT, 'potassium-emergencies').split())
