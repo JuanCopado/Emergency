@@ -2120,9 +2120,9 @@ class ModularCoreTests(unittest.TestCase):
         ): self.assertIn(invariant, module)
 
     def test_v136_pediatric_hypertension_pump_calculations(self):
-        self.assertAlmostEqual(pediatric_labetalol_ml_h(20, 0.5, 1.0), 10.0)
-        self.assertAlmostEqual(pediatric_labetalol_ml_h(20, 0.5, 5.0), 2.0)
-        self.assertAlmostEqual(pediatric_hydralazine_ml_h(20, 4, 400), 12.0)
+        self.assertAlmostEqual(pediatric_labetalol_ml_h(20, 0.5, 1.0)['ml_h'], 10.0)
+        self.assertAlmostEqual(pediatric_labetalol_ml_h(20, 0.5, 5.0)['ml_h'], 2.0)
+        self.assertAlmostEqual(pediatric_hydralazine_ml_h(20, 4, 400)['ml_h'], 12.0)
 
     def test_v136_pediatric_foreign_body_time_critical_rules(self):
         module = ' '.join(load(ROOT, 'pediatric-foreign-body-emergencies').split())
