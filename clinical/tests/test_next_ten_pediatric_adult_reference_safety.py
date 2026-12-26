@@ -88,7 +88,8 @@ class PediatricHypertensionCalculatorBounds(unittest.TestCase):
                 (lambda: labetalol_ml_h(20, 1, 2), 'must be one of 1.0, 5.0'),
                 (lambda: hydralazine_ml_h(20, 0.5), 'between 1.0 and 6.0'),
                 (lambda: hydralazine_ml_h(20, 7), 'between 1.0 and 6.0'),
-                (lambda: hydralazine_ml_h(20, 4, 20), 'must be one of 400.0')):
+                (lambda: hydralazine_ml_h(20, 4, 20), 'must be one of 400.0'),
+                (lambda: hydralazine_ml_h(70, 6), 'only for children up to 50 kg')):
             with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
                 call()
 
@@ -98,9 +99,7 @@ class PediatricHypertensionCalculatorBounds(unittest.TestCase):
         self.assertEqual(high['mg_h'], 210)
         self.assertIn('above the PCH initial-rate ceiling of 120 mg/h', high['warnings'][0])
         self.assertEqual(labetalol_ml_h(40, 3, 1)['warnings'], [])
-        # 70 kg at 6 micrograms/kg/min = 420 micrograms/min, above the printed maximum of 300.
-        with self.assertRaisesRegex(ValueError, 'above the printed maximum of 300 micrograms/min'):
-            hydralazine_ml_h(70, 6)
+        # At or below 50 kg the total is still checked: 50 kg at 6 micrograms/kg/min is exactly the printed maximum.
         self.assertEqual(hydralazine_ml_h(50, 6)['mcg_min'], 300)
 
     def test_bolus_duration_never_exceeds_ten_milligrams_per_minute(self):
@@ -109,3 +108,23 @@ class PediatricHypertensionCalculatorBounds(unittest.TestCase):
                 self.assertAlmostEqual(labetalol_bolus_minutes(dose), minutes)
         with self.assertRaises(ValueError):
             labetalol_bolus_minutes(0)
+
+    def test_a_bolus_above_the_printed_maximum_is_refused_not_timed(self):
+        # A misplaced decimal point used to come back as a plausible infusion time.
+        for dose in (40.1, 400, 4000):
+            with self.subTest(dose=dose), self.assertRaisesRegex(ValueError, 'above the printed maximum of 40 mg per bolus'):
+                labetalol_bolus_minutes(dose)
+
+    def test_the_hydralazine_infusion_stops_at_the_weight_the_module_prints(self):
+        # The module prints this infusion only for children up to 50 kg; above that, D2 is pending.
+        self.assertEqual(hydralazine_ml_h(50, 6)['mcg_min'], 300)
+        for weight, dose in ((50.1, 4), (60, 4), (75, 4), (180, 1)):
+            with self.subTest(weight=weight), self.assertRaisesRegex(ValueError, 'only for children up to 50 kg'):
+                hydralazine_ml_h(weight, dose)
+
+    def test_error_messages_say_what_to_do_next(self):
+        for call in (lambda: labetalol_ml_h(20, 5, 1), lambda: hydralazine_ml_h(20, 9)):
+            with self.subTest(call=call), self.assertRaisesRegex(ValueError, 'PICU or retrieval team'):
+                call()
+        with self.assertRaisesRegex(ValueError, 'confirm the dispensed concentration'):
+            labetalol_ml_h(20, 1, 2)
