@@ -18,6 +18,7 @@
     "vasoactive-inotrope-infusions": "therapy/infusion support",
     "ecg-pocus-integration": "multimodal diagnostic integration infrastructure",
     "clinical-note-diagnostic-support": "documentation/reasoning infrastructure itself",
-    "final-human-review-gate": "project governance/human-review module"
+    "final-human-review-gate": "project governance/human-review module",
+    "pediatric-fever-3-months-5-years": "reference-only module accepted by the owner; not routed by the diagnostic engine"
   }
 }

@@ -3810,7 +3810,7 @@
       "priority": "high",
       "primary_source": "CPS well-appearing febrile infants≤90days",
       "primary_source_url": "https://cps.ca/en/documents/position/management-of-well-appearing-febrile-young-infants-aged-90-days",
-      "stored_version": "Updated2026-05-27; original2023-10-27; 2026 meta-analyses (doi:10.1001/jamapediatrics.2026.1815, abstract only; doi:10.1016/j.eclinm.2026.104386)",
+      "stored_version": "Updated2026-05-27; original2023-10-27; 2026 meta-analyses (doi:10.1001/jamapediatrics.2026.1815, abstract only; doi:10.1016/j.eclinm.2026.104386); NICE NG143 2019, recommendations 1.1.1 to 1.1.3, 1.2.2, 1.2.12, 1.2.21, 1.5.2 to 1.5.7, 1.5.15 to 1.5.21, 1.5.23 and 1.5.27, web page read 2026-12-26",
       "last_checked": "2026-12-25",
       "status": "green",
       "note": "Source-reconciled clinical reference GREEN in owner-requested ten-module validation workflow. Selected guideline variants and corrected safety discrepancies are explicit. Not independent pediatric/specialist/pharmacy sign-off, local product/equipment/transfer certification, prospective validation or approval of unmodelled calculator timing exceptions. Preserve19 blocked medication contracts and global CLINICALLY_PENDING.",
@@ -3843,6 +3843,15 @@
         "response_literal": "Si",
         "scope": "Two 2026 meta-analyses added with the approved wording. The first was read only as an abstract. The age-based pathway is unchanged. No dose, status or review-window change. The CPS website was not checked on this date."
       }
+    },
+    "pediatric-fever-3-months-5-years": {
+      "priority": "high",
+      "primary_source": "NICE NG143 Fever in under 5s: assessment and initial management",
+      "primary_source_url": "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations",
+      "stored_version": "7 November 2019; page updated 26 November 2021; web page read 2026-12-26",
+      "last_checked": "2026-12-26",
+      "status": "green",
+      "note": "Reference only: commissioned by the owner (NICE-PED-04) and accepted by the owner as reference on 2026-12-26 (NICE-PED-05 and NICE-PED-06). Single source; NICE dates most of the investigation and treatment recommendations to 2007 and decided on 2025-04-30 not to update them. Kawasaki disease: suspicion only; AHA 2024 and CPS 2026 not read. No drug dose. CLINICALLY_PENDING."
     },
     "bronchiolitis": {
       "priority": "high",
@@ -3991,7 +4000,7 @@
       "priority": "high",
       "primary_source": "HSE National Clinical Guideline pediatric status epilepticus; ERC pediatric life support detailed guideline; RCUK pediatric emergency algorithms/resources",
       "primary_source_url": "https://www2.healthservice.hse.ie/files/584/",
-      "stored_version": "CDI/0277/1.0/2025,Version0,effective2025-10-15,review2028-10-15; 2025; doi10.1016/j.resuscitation.2025.110767; February2026Version6, supersedingJanuaryVersion5 located in search",
+      "stored_version": "CDI/0277/1.0/2025,Version0,effective2025-10-15,review2028-10-15; 2025; doi10.1016/j.resuscitation.2025.110767; February2026Version6, supersedingJanuaryVersion5 located in search; NICE NG217, updated 2026-08-05, recommendations 7.1.1 to 7.1.12, 7.2.1 to 7.2.4, 7.3.1 to 7.3.4 and box 2, web page read 2026-12-26",
       "last_checked": "2026-12-25",
       "status": "green",
       "note": "Source-reconciled clinical reference GREEN in owner-requested ten-module validation workflow. Selected guideline variants and corrected safety discrepancies are explicit. Not independent pediatric/specialist/pharmacy sign-off, local product/equipment/transfer certification, prospective validation or approval of unmodelled calculator timing exceptions. Preserve19 blocked medication contracts and global CLINICALLY_PENDING.",

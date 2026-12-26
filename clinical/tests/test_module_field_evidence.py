@@ -16,10 +16,10 @@ class FieldEvidence(unittest.TestCase):
 
     def test_every_module_is_audited_once_and_totals_add_up(self):
         ids = [r["module_id"] for r in STORED["modules"]]
-        self.assertEqual(len(ids), 132)
-        self.assertEqual(len(set(ids)), 132)
+        self.assertEqual(len(ids), 133)
+        self.assertEqual(len(set(ids)), 133)
         self.assertEqual(STORED["totals"]["dose_statements"], sum(r["dose_statements"] for r in STORED["modules"]))
-        self.assertEqual(sum(STORED["totals"]["by_support"].values()), 132)
+        self.assertEqual(sum(STORED["totals"]["by_support"].values()), 133)
 
     def test_a_pending_field_never_blocks_the_whole_module_and_is_listed_by_text(self):
         for r in STORED["modules"]:

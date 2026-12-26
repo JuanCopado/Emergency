@@ -6,7 +6,7 @@ import titles from '../clinical-guides/titles.json';
 import registry from '../../../clinical/references/evidence-registry.json';
 const remaining=canonicalGuides.filter(g=>!hasFlow(g.id,'es')&&!urgent(g.id)&&g.id!=='sedoanalgesia');
 it('covers every remaining module exactly once',()=>{
- expect(remaining).toHaveLength(124);
+ expect(remaining).toHaveLength(125);
  expect(Object.keys(paths).sort()).toEqual(remaining.map(g=>g.id).sort());
 });
 it.each(remaining)('checks both branches, destinations and provenance of $id',({id})=>{
