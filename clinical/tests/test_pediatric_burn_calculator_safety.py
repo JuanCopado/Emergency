@@ -84,6 +84,14 @@ class BurnCalculatorSafety(unittest.TestCase):
         result = plan(hours=12, prior=120)
         self.assertEqual((result['prior_iv_fluid_ml'], result['hours_since_burn_used'], result['first_phase_hours_used']), (120, 7, 1))
 
+    def test_tbsa_under_10_percent_warns(self):
+        self.assertIn('TBSA under 10%', plan(tbsa=9.9)['warnings'][0])
+        self.assertEqual(plan(tbsa=10)['warnings'], [])
+
+    def test_blocked_result_does_not_delay_bolus_or_maintenance(self):
+        with self.assertRaisesRegex(ValueError, 'do not delay a bolus'):
+            plan(prior=300)
+
     def test_tbsa_over_100_is_rejected(self):
         with self.assertRaisesRegex(ValueError, '<=100'):
             plan(tbsa=101)

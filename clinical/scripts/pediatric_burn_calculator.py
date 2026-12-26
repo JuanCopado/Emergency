@@ -13,12 +13,14 @@ FORMULA_WINDOW_HOURS = 24.0
 MAX_MAINTENANCE_ML_DAY = 2400.0
 MIN_MAINTENANCE_AGE_MONTHS = 1.0
 LOWEST_TABLE_WEIGHT_KG = 3.0
+MIN_RESUSCITATION_TBSA_PERCENT = 10.0
 
 WINDOW_ERROR = ('hours_since_burn is 24 h or more: the formula covers only the first 24 h. '
                 'This is not an instruction to stop fluids; consult the burns service')
 PRIOR_FLUID_ERROR = ('IV fluid already given reaches or exceeds the first-half volume: '
-                     'no starting rate is calculated. This is not an instruction to stop fluids; '
-                     'consult the burns service')
+                     'no starting rate is calculated; consult the burns service now. '
+                     'This is not an instruction to stop fluids; do not delay a bolus for '
+                     'haemodynamic instability or maintenance fluid')
 
 @finite_result
 def _maintenance_ml_day(weight_kg):
@@ -47,6 +49,9 @@ def burn_plan(weight_kg, tbsa_percent, *, hours_since_burn, prior_iv_fluid_ml, a
     second_rate=second/16.0
     maintenance=_maintenance_ml_day(w) if age >= MIN_MAINTENANCE_AGE_MONTHS else None
     warnings=[]
+    if tbsa < MIN_RESUSCITATION_TBSA_PERCENT:
+        warnings.append('TBSA under 10%: RCH starts formal IV resuscitation from 10%; '
+                        'do not prescribe this rate as burn resuscitation without burns service advice')
     if elapsed >= MAX_ELAPSED_HOURS_USED:
         warnings.append('7 h or more since the burn: all the remaining first-half volume is put into 1 h '
                         f'({rate/w:.1f} mL/kg/h); discuss it with the burns service, without delaying fluids if perfusion is poor')
