@@ -1,0 +1,95 @@
+"""IMP-12 3Z, first batch: RCR reporting standard (3rd ed., 2025) and ACR-AAPM-SIIM electronic practice standard (2022, amended 2023).
+
+Owner said yes to a draft with these three lines on 26/12/2026 (issue #209, comment 8099725598) and to the five audit corrections C1-C5 (comment 8100772711) and to O1-O3 (comment 8101540567). Fixes labels, limits and the
+frozen RAG source. It is not clinical validation: CLINICALLY_PENDING.
+"""
+import hashlib
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from load_module import load  # noqa: E402
+
+CT = 'ct-mri-screenshot'
+RAG_SOURCE_SHA256 = 'ec1e12141ee3cdc864f1c2e1071a1877dd859634ac1157bf882448db1167780a'
+
+
+def bullets(module):
+    return [x[2:] for x in load(ROOT, module).splitlines() if x.startswith('- ')]
+
+
+def line(module, start):
+    found = [x for x in bullets(module) if x.startswith(start)]
+    assert len(found) == 1, (module, start, len(found))
+    return found[0]
+
+
+class ImagingReportAndTransmissionLines(unittest.TestCase):
+    def has(self, text, *anchors):
+        for anchor in anchors:
+            self.assertIn(anchor, text)
+
+    def test_ai_content_is_labelled_and_a_named_human_approves(self):
+        text = line(CT, '**3Z-RP01 |')
+        self.has(text, 'third edition, October 2025 (United Kingdom)', 'printed p. 5-6, 9 / PDF p. 5-6, 9; IMP12_233_RCR.pdf',
+                 'clearly identified as such within the report', 'reviewed, verified and approved by a named human author',
+                 'should not be used to imply a degree of scrutiny that has not taken place',
+                 'as should the need for a repeat examination or for caveats in the report')
+
+    def test_the_standard_is_not_presented_as_a_measure_of_accuracy(self):
+        text = line(CT, '**3Z-RP01 |')
+        self.has(text, "not a measure of this module's accuracy", 'never the formal report',
+                 'No diagnostic-accuracy figure for AI is printed on the pages read')
+
+    def test_a_partial_capture_cannot_meet_the_complete_reading_standard(self):
+        text = line(CT, '**3Z-RP02 |')
+        self.has(text, 'printed p. 8-9 / PDF p. 8-9; IMP12_233_RCR.pdf', 'All images acquired, including planning (eg scout) images and non-target areas',
+                 'limitations in the likely sensitivity or specificity', "avoiding blanket phrases such as 'clinical correlation advised'",
+                 'Careful proofreading can prevent missed negatives, word substitution and wrong side attribution',
+                 "beyond the reporting author's scope of practice, additional review by a radiologist should be sought; if such imaging is unavailable",
+                 'usually does not contain all images acquired; unless it is shown to, a reading made from it cannot meet this standard',
+                 'and, if so, recommend further tests or actions',
+                 'see the first line of this section (R54)', 'State what was not supplied')
+        self.assertEqual(bullets(CT)[0], 'Isolated CT/MRI screenshots or incomplete series do not replace a complete evaluation.')
+
+    def test_lossy_compression_has_no_general_amount_and_a_capture_cannot_be_checked(self):
+        text = line(CT, '**3Z-AC01 |')
+        self.has(text, 'revised 2022, amended 2023 (United States)', 'PDF p. 6-7, 10; IMP12_234_ACR.pdf', 'not written for photographs or screenshots',
+                 'only if the quality of the result is sufficient to reliably perform the clinical task',
+                 'makes no general statement on the type or amount that is appropriate', 'may be used under the direction of a qualified physician, with no reduction in clinical diagnostic performance',
+                 'The FDA requires a displayed image to be labelled', 'with approximately what compression ratio',
+                 'prior application of irreversible compression, processing or cropping should be indicated', 'preserve the correct patient orientation labels',
+                 'unless such a record is supplied, these conditions cannot be checked',
+                 'do not state that a screenshot or a secondary capture of CT or MRI is acceptable for diagnosis',
+                 '"secondary capture" appears only for breast tomosynthesis')
+
+    def test_notes_that_are_not_in_the_sources_are_labelled(self):
+        for start, label in (('**3Z-RP01 |', '[Notes, not printed:'), ('**3Z-RP02 |', '[Safety note, not printed:'), ('**3Z-AC01 |', '[Safety notes, not printed:')):
+            text = line(CT, start)
+            self.assertEqual(text.count('['), 1, start)
+            self.assertTrue(text.endswith(']'), start)
+            self.assertIn(label, text)
+
+    def test_no_dose_and_no_reading_room_figure_is_copied(self):
+        for start in ('**3Z-RP01 |', '**3Z-RP02 |', '**3Z-AC01 |'):
+            body = line(CT, start).split(':**', 1)[1].replace('(R54)', '')
+            self.assertIsNone(re.search(r'\d', body), start)
+            self.assertIsNone(re.search(r'\b(?:mg|mcg|mL|lux|cm|minutes?)\b', body), start)
+
+    def test_the_three_lines_close_the_section_and_earlier_lines_stay(self):
+        section = bullets(CT)
+        self.assertEqual([x[2:9] for x in section[-3:]], ['3Z-RP01', '3Z-RP02', '3Z-AC01'])
+        self.assertEqual(len(section), 14)
+        self.assertTrue(section[-4].startswith('When hemorrhage and mass effect coexist'))
+
+    def test_the_frozen_rag_source_is_untouched(self):
+        raw = (ROOT / 'modules/clinical-images.md').read_bytes().replace(b'\r\n', b'\n')
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), RAG_SOURCE_SHA256)
+        self.assertNotIn('3Z-', raw.decode('utf-8'))
+
+
+if __name__ == '__main__':
+    unittest.main()
