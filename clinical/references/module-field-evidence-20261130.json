@@ -925,7 +925,7 @@
     "**3T-HY01 | Perth Children's Hospital, Hydralazine monograph, first issued October 2025, next review October 2028 | Australia, hospital monograph, not a guideline | hydralazine IV: contraindications, weight basis and inf",
     "**3T-HT01 | Sodium nitroprusside in 0.9% sodium chloride injection, US label, Hainan Poly Pharm. Co., Ltd., ANDA215846 (DailyMed set id 72a9b7df-3a2f-4c16-93a9-b645bc0e8143, label revised 11/2021, listing revised 12/2022",
     "**3T-HT02 | Sodium nitroprusside in 0.9% sodium chloride injection, US label, Hainan Poly Pharm. Co., Ltd., ANDA215846 (DailyMed set id 72a9b7df-3a2f-4c16-93a9-b645bc0e8143, label revised 11/2021, listing revised 12/2022",
-    "**Pump arithmetic (reference only):** `pediatric_hypertension_calculator.py` accepts only the ranges printed in this section (weight 1-180 kg; labetalol 0.25-3 mg/kg/h at 1 or 5 mg/mL; hydralazine 1-6 micrograms/kg/min a",
+    "**Pump arithmetic (reference only):** `pediatric_hypertension_calculator.py` accepts only the ranges printed in this section (weight 1-180 kg; labetalol 0.25-3 mg/kg/h at 1 or 5 mg/mL; hydralazine at 400 micrograms/mL, 1",
     "**Preparation/administration:** the PCH labetalol reference permits NaCl 0.9% or glucose 5%; 30 mg in final 30 mL at 1 mg/mL and 250 mg/final 50 mL at 5 mg/mL. Its diluted solution has a 6 h room-temperature stability re",
     "**Hydralazine boundaries:** usual IV daily maximum 3 mg/kg/day, capped 60 mg/day; assess renal/hepatic interval adjustments. Its 20 mg/final 50 mL infusion uses NaCl 0.9%, prepared immediately before use. At 400 microgra"
    ],

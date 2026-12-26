@@ -15,7 +15,8 @@ LABETALOL_MAX_BOLUS_MG = 40.0
 # PCH hydralazine monograph (October 2025) as quoted in the same section.
 HYDRALAZINE_DOSE_RANGE_MCG_KG_MIN = (1.0, 6.0)
 HYDRALAZINE_MAX_MCG_MIN = 300.0
-HYDRALAZINE_MAX_WEIGHT_KG = 50.0
+HYDRALAZINE_MAX_WEIGHT_KG = 50.0  # above this the monograph prints micrograms/min, not per kg
+HYDRALAZINE_ABOVE_50_KG_RANGE_MCG_MIN = (50.0, 300.0)
 HYDRALAZINE_CONCENTRATION_MCG_ML = 400.0
 
 
@@ -52,8 +53,8 @@ def labetalol_ml_h(weight_kg, dose_mg_kg_h, concentration_mg_ml):
 def hydralazine_ml_h(weight_kg, dose_mcg_kg_min, concentration_mcg_ml=HYDRALAZINE_CONCENTRATION_MCG_ML):
     w = patient_weight('weight_kg', weight_kg)
     if w > HYDRALAZINE_MAX_WEIGHT_KG:
-        raise ValueError('the module prints this infusion only for children up to 50 kg: above that weight no per-kg '
-                         'rate is written here; take the rate from the monograph with the PICU or retrieval team')
+        raise ValueError('the per-kg infusion is printed only for children up to 50 kg: above that weight the '
+                         'monograph prints 50-300 micrograms/min, not per kg; use hydralazine_above_50_kg_ml_h')
     d = _in_range('dose_mcg_kg_min', dose_mcg_kg_min, *HYDRALAZINE_DOSE_RANGE_MCG_KG_MIN, 'micrograms/kg/min')
     c = _one_of('concentration_mcg_ml', concentration_mcg_ml, (HYDRALAZINE_CONCENTRATION_MCG_ML,), 'micrograms/mL')
     total = w * d
@@ -61,6 +62,17 @@ def hydralazine_ml_h(weight_kg, dose_mcg_kg_min, concentration_mcg_ml=HYDRALAZIN
         raise ValueError('calculated dose is above the printed maximum of 300 micrograms/min: the module prints no '
                          'per-kg regimen above 50 kg; consult the monograph and the PICU team')
     return {'ml_h': total * 60.0 / c, 'mcg_min': total, 'concentration_mcg_ml': c, 'warnings': []}
+
+
+@finite_result
+def hydralazine_above_50_kg_ml_h(weight_kg, dose_mcg_min, concentration_mcg_ml=HYDRALAZINE_CONCENTRATION_MCG_ML):
+    """Above 50 kg the PCH monograph (October 2025, p. 2) prints micrograms/min, never per kg."""
+    w = patient_weight('weight_kg', weight_kg)
+    if w <= HYDRALAZINE_MAX_WEIGHT_KG:
+        raise ValueError('this flat rate is printed only above 50 kg: at 50 kg or less use hydralazine_ml_h, per kg')
+    d = _in_range('dose_mcg_min', dose_mcg_min, *HYDRALAZINE_ABOVE_50_KG_RANGE_MCG_MIN, 'micrograms/min')
+    c = _one_of('concentration_mcg_ml', concentration_mcg_ml, (HYDRALAZINE_CONCENTRATION_MCG_ML,), 'micrograms/mL')
+    return {'ml_h': d * 60.0 / c, 'mcg_min': d, 'concentration_mcg_ml': c, 'warnings': []}
 
 
 @finite_result
