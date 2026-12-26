@@ -231,7 +231,7 @@ describe('IMP-12 2B · fidelidad al canon y cifras con unidad',()=>{
     expect(guideChoices(branch.id).map(c=>c.id)).toEqual(['sah-external-ventricular-drain','sah-lumbar-drainage-communicating']);
     const lumbar=guideChoices(branch.id)[1]!;
     expect(lumbar.confirm).toContain('comunicante');
-    expect(lumbar.confirm).toContain('sin hematoma con efecto masa');
+    expect(lumbar.confirm).toContain('sin edema cerebral importante ni hematoma con efecto masa');
   });
   it('HSA · hematoma con efecto masa: evacuación urgente y pinzado por consenso, fiel al canon',()=>{
     const canon=getCanonicalGuide('headache-sah')!.body;
@@ -246,13 +246,13 @@ describe('IMP-12 2B · fidelidad al canon y cifras con unidad',()=>{
     expect(text).toContain('consenso de expertos (11/13)');
     expect(guideChoices(branch.id).map(c=>c.id)).toEqual(['sah-emergency-hematoma-evacuation']);
   });
-  it('HSA · la vía lumbar queda excluida con hidrocefalia obstructiva o hematoma con efecto masa, en plan y ficha',()=>{
-    expect(getCanonicalGuide('headache-sah')!.body).toContain('[Safety note, not printed as such in either guideline: do not use lumbar drainage or lumbar puncture with obstructive hydrocephalus or a space-occupying hematoma.]');
-    const rule='No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva o hematoma con efecto masa';
+  it('HSA · la vía lumbar queda excluida con hidrocefalia obstructiva, edema cerebral importante o hematoma con efecto masa, en plan y ficha',()=>{
+    expect(getCanonicalGuide('headache-sah')!.body).toContain('[Safety note: do not use lumbar drainage or lumbar puncture with obstructive hydrocephalus, significant cerebral edema or a space-occupying hematoma. ESO/EANS/ESMINT 2026 PICO 7 supporting text states the contraindication');
+    const rule='No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva, edema cerebral importante o hematoma con efecto masa';
     for(const id of ['sah-acute-hydrocephalus','sah-space-occupying-hematoma']){
       const branch=guideAlternatives('headache-sah').find(b=>b.id===id)!;
       expect(branch.warning).toContain(rule);
-      expect(branch.steps.map(s=>s[1]).join(' ')).toContain('nota de seguridad del proyecto');
+      expect(branch.steps.map(s=>s[1]).join(' ')).toContain('ESO/EANS/ESMINT 2026 PICO 7, texto de apoyo: contraindicado con hidrocefalia obstructiva o edema cerebral importante');
     }
     const sheet=planDocumentText(guideReference('headache-sah'));
     expect(sheet).toContain(rule);
@@ -263,6 +263,10 @@ describe('IMP-12 2B · fidelidad al canon y cifras con unidad',()=>{
     const hydro=guideAlternatives('headache-sah').find(b=>b.id==='sah-acute-hydrocephalus')!;
     expect(hydro.initial).toContain(rule);
     for(const choice of guideChoices(hydro.id))expect(choice.detail).toContain(rule);
+    // Las confirmaciones previas a la vía lumbar preguntan por el mismo edema que el aviso.
+    expect(checksOf('headache-sah',hydro.id).join(' ')).toContain('edema cerebral importante');
+    expect(guideChoices(hydro.id).find(c=>c.id==='sah-lumbar-drainage-communicating')!.confirm).toContain('sin edema cerebral importante ni hematoma con efecto masa');
+    expect(allGuideText('headache-sah')).not.toContain('ninguna de las dos guías la imprime');
   });
   it('HSA · no haber avisado aún a neurocirugía no es criterio que excluya la rama urgente',()=>{
     for(const id of ['sah-acute-hydrocephalus','sah-space-occupying-hematoma']){

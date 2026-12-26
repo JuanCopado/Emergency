@@ -76,4 +76,16 @@ Un agente aparte, sin conocer la clave ni cuál era la copia de control, compar�
 2. **NICE-PED-03.** ¿Aceptas las líneas 3P-SE11 a 3P-SE13 (estado epiléptico y crisis repetidas, NICE NG217) como referencia separada, con HSE 2025 como vía de base? Recomendación: SÍ.
 3. **NICE-PED-04.** ¿Preparo, en otro PR en borrador, la fiebre sin foco de 3 meses a 5 años, con el semáforo de NG143 y la sospecha de Kawasaki? Recomendación: SÍ.
 
-Respuesta: pendiente.
+## Respuesta
+
+El propietario respondió «Si» el 26/12/2026 (Bogotá) a esta pregunta, precedida de la recomendación «sí a todas»:
+
+> ¿Aceptas las líneas de fiebre y de estado epiléptico del PR 421, y que prepare en otro PR en borrador la fiebre sin foco de 3 meses a 5 años con la sospecha de Kawasaki? Puedes responder «sí a todo» o indicar cuáles no.
+
+| ID | Versión | Alcance | Respuesta |
+|---|---|---|---|
+| NICE-PED-02 | v1 | 3O-FI11 y 3O-FI12, referencia separada; CPS 2026, vía de base | Aceptada |
+| NICE-PED-03 | v1 | 3P-SE11 a 3P-SE13, referencia separada; HSE 2025, vía de base | Aceptada |
+| NICE-PED-04 | v1 | Preparar en otro PR en borrador la fiebre sin foco de 3 meses a 5 años y la sospecha de Kawasaki | Encargada |
+
+No autoriza fusionar el PR 421, activar perfiles ni el uso asistencial.
