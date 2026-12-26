@@ -1,6 +1,6 @@
 """IMP-12 3Z, first batch: RCR reporting standard (3rd ed., 2025) and ACR-AAPM-SIIM electronic practice standard (2022, amended 2023).
 
-Owner said yes to a draft with these three lines on 26/12/2026 (issue #209, comment 8099725598) and to the five audit corrections C1-C5 (comment 8100772711). Fixes labels, limits and the
+Owner said yes to a draft with these three lines on 26/12/2026 (issue #209, comment 8099725598) and to the five audit corrections C1-C5 (comment 8100772711) and to O1-O3 (comment 8101540567). Fixes labels, limits and the
 frozen RAG source. It is not clinical validation: CLINICALLY_PENDING.
 """
 import hashlib
@@ -50,7 +50,8 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
                  'limitations in the likely sensitivity or specificity', "avoiding blanket phrases such as 'clinical correlation advised'",
                  'Careful proofreading can prevent missed negatives, word substitution and wrong side attribution',
                  "beyond the reporting author's scope of practice, additional review by a radiologist should be sought; if such imaging is unavailable",
-                 'does not contain all images acquired, so a reading made from it cannot meet this standard',
+                 'usually does not contain all images acquired; unless it is shown to, a reading made from it cannot meet this standard',
+                 'and, if so, recommend further tests or actions',
                  'see the first line of this section (R54)', 'State what was not supplied')
         self.assertEqual(bullets(CT)[0], 'Isolated CT/MRI screenshots or incomplete series do not replace a complete evaluation.')
 
@@ -61,7 +62,7 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
                  'makes no general statement on the type or amount that is appropriate', 'may be used under the direction of a qualified physician, with no reduction in clinical diagnostic performance',
                  'The FDA requires a displayed image to be labelled', 'with approximately what compression ratio',
                  'prior application of irreversible compression, processing or cropping should be indicated', 'preserve the correct patient orientation labels',
-                 'none of these conditions can be checked',
+                 'unless such a record is supplied, these conditions cannot be checked',
                  'do not state that a screenshot or a secondary capture of CT or MRI is acceptable for diagnosis',
                  '"secondary capture" appears only for breast tomosynthesis')
 

@@ -61,4 +61,12 @@ Codex CLI 0.171.0, solo lectura, 26/12/2026, sobre `4584a440` y las imágenes de
 
 Sin cambio: edición y paginación no comprobables con solo esas páginas; las notas entre corchetes son categóricas y siguen rotuladas «not printed».
 
-Reauditoría de lo corregido: pendiente. Sin fusión hasta nuevo sí del propietario.
+Reauditoría de C1 a C5 (Codex, `61a8ed82`): control 5 de 5; **FAVORABLE CON OBSERVACIONES**, con las cinco conformes. Tres observaciones nuevas, aplicadas con el sí del propietario (#209/8101540567):
+
+| N.º | Línea | Corrección |
+|---|---|---|
+| O1 | 3Z-RP02 | Se añade «and, if so, recommend further tests or actions» (RCR p. 9, comprobado en imagen) |
+| O2 | 3Z-RP02, nota | «usually does not contain… unless it is shown to», en vez de la afirmación categórica |
+| O3 | 3Z-AC01, nota | «unless such a record is supplied, these conditions cannot be checked» |
+
+Límites conocidos que no cambian: edición y paginación no comprobables con solo esas páginas; el ACR dice «razón aproximada y/o factor de calidad» e «imagen y/o superposición», y la línea lo abrevia.
