@@ -55,7 +55,7 @@ class PrinciplesAndHandoverLines(unittest.TestCase):
         self.has(text, 'advance directives', 'known allergies or their absence', 'outpatient therapy and adherence to it', 'under Despacho n.º 2784/2013 de 11 de fevereiro',
                  'foci of attention, diagnoses and active interventions', 'complementary diagnostic and therapeutic procedures (MCDT)',
                  'healthcare-associated colonisation or infection and measures to implement',
-                 'drug and non-drug therapy started', 'needs of the informal caregiver')
+                 'drug and non-drug therapy started', 'needs of the informal caregiver', 'caregiver training (capacitação do cuidador)')
 
     def test_notes_are_labelled_and_no_dose_is_added(self):
         for module, start in ((GATE, '**4E-EM01 |'), (NOTE, '**4E-PT01 |')):

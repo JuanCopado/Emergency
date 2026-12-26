@@ -50,4 +50,12 @@ Codex CLI, solo lectura, 26/12/2026, sobre `f9a1eea6` y las cinco imágenes de p
 | C4 | 4E-PT01 | «MCDT agendados» son medios complementarios de diagnóstico y terapéutica, no solo pruebas |
 | C5 | 4E-EM01 | El país no está impreso en la página; la cabecera lo dice |
 
-Reauditoría de lo corregido: pendiente. Sin fusión hasta sí expreso del propietario.
+Reauditoría (Codex, `b97654f6`): control 5 de 5; **FAVORABLE CON OBSERVACIONES**, con C1 a C5 conformes y 4E-EM01 sin discrepancias. Una corrección más, aplicada sin nueva pasada de auditoría:
+
+| N.º | Línea | Corrección |
+|---|---|---|
+| C6 | 4E-PT01 | «capacitação do cuidador» es capacitación, no capacidad; se traduce «caregiver training» y se conserva el término portugués |
+
+Límites conocidos, señalados por el auditor y no aplicados: la línea no recoge el punto 5 a) de la norma (en transiciones no contempladas por el Despacho, la información debe corresponder al Anexo I) ni «estratégias de tratamento» de la descripción general de «Avaliação»; «Portugal only» y la ausencia de menciones a software no se pueden comprobar para las páginas no leídas.
+
+Sin fusión hasta sí expreso del propietario.
