@@ -40,4 +40,14 @@ Lector 1: Claude, en imagen. Lector 2: Antigravity (`gemini-4-hydrogen-high`), e
 
 ## Auditoría
 
-Pendiente. La hará un agente que no haya leído las fuentes en esta tanda. Sin fusión hasta auditoría y sí expreso del propietario.
+Codex CLI, solo lectura, 26/12/2026, sobre `f9a1eea6` y las cinco imágenes de página. Detectó los 6 errores puestos a propósito en la copia de control. **Resultado: FAVORABLE CON OBSERVACIONES.** Sin dosis. 4E-EM01, todas las frases coincidentes. Cinco correcciones de fidelidad, comprobadas por Claude en imagen y aplicadas:
+
+| N.º | Línea | Corrección |
+|---|---|---|
+| C1 | 4E-PT01 | La transmisión escrita es «nos termos do Despacho n.º 2784/2013»; se añade la referencia |
+| C2 | 4E-PT01 | «terapêutica de ambulatório» es terapia, no solo medicación |
+| C3 | 4E-PT01 | «ativas» califica a las intervenciones, no a los focos |
+| C4 | 4E-PT01 | «MCDT agendados» son medios complementarios de diagnóstico y terapéutica, no solo pruebas |
+| C5 | 4E-EM01 | El país no está impreso en la página; la cabecera lo dice |
+
+Reauditoría de lo corregido: pendiente. Sin fusión hasta sí expreso del propietario.

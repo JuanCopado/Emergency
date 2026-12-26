@@ -28,7 +28,7 @@ class PrinciplesAndHandoverLines(unittest.TestCase):
 
     def test_physician_keeps_authority_and_deployment_needs_independent_validation(self):
         text = line(GATE, '**4E-EM01 |')
-        self.has(text, 'approved July 2026 (United States)', 'single page; 4E_EM_AI_v2_2026.pdf',
+        self.has(text, 'approved July 2026 (United States, per the download site; no country is printed on the page)', 'single page; 4E_EM_AI_v2_2026.pdf',
                  'emergency physicians retaining authority for patient care decisions (human-in-the-loop)',
                  'AI must enhance, not replace, clinical judgment', 'physician-led governance framework',
                  'is a prerequisite to deployment',
@@ -52,7 +52,8 @@ class PrinciplesAndHandoverLines(unittest.TestCase):
 
     def test_annex_lists_keep_allergy_absence_and_advance_directives(self):
         text = line(NOTE, '**4E-PT01 |')
-        self.has(text, 'advance directives', 'known allergies or their absence', 'outpatient medication and adherence',
+        self.has(text, 'advance directives', 'known allergies or their absence', 'outpatient therapy and adherence to it', 'under Despacho n.º 2784/2013 de 11 de fevereiro',
+                 'foci of attention, diagnoses and active interventions', 'complementary diagnostic and therapeutic procedures (MCDT)',
                  'healthcare-associated colonisation or infection and measures to implement',
                  'drug and non-drug therapy started', 'needs of the informal caregiver')
 
