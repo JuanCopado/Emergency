@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 106,
-  "dose_statements": 2183,
+  "dose_statements": 2184,
   "cited": 684,
-  "pending_fields": 1499,
+  "pending_fields": 1500,
   "by_support": {
    "all_cited_in_bullet": 9,
    "module_primary_source_only": 97,
@@ -913,8 +913,8 @@
    "module_id": "pediatric-hypertensive-emergency",
    "registry_primary_source": "Perth Children's Hospital Labetalol monograph reviewed Apr 2026 + Hydralazine monograph 2025 + RCH Hypertension current",
    "registry_status": "green",
-   "bullets": 21,
-   "dose_statements": 12,
+   "bullets": 22,
+   "dose_statements": 13,
    "cited": 0,
    "pending_evidence_fields": [
     "**Rate of reduction:** avoid abrupt normalization. Current PCH labetalol monograph advises a controlled reduction with target **<25% in the first 6--8 h**; RCH current guidance similarly emphasizes gradual staged reducti",
@@ -922,6 +922,7 @@
     "PCH source concentrations for labetalol infusion: **1 mg/mL** via peripheral IV (30 mg final 30 mL) or **5 mg/mL** via central access (250 mg final 50 mL). Continuous cardiac monitoring is required; check BP/HR **5--10 m",
     "**Hydralazine IV, age >=4 weeks:** intermittent **0.1--0.2 mg/kg/dose**, maximum **20 mg/dose**, typically every 4--6 h; the 2025 PCH monograph allows titration up to **0.6 mg/kg/dose, max 20 mg** when necessary. Give sl",
     "PCH hydralazine infusion reference for children <=50 kg: **1--6 micrograms/kg/min, max 300 micrograms/min**; for hypertensive emergency the monograph suggests starting **4--6 micrograms/kg/min** then reducing as tolerate",
+    "**3T-LB01 | Perth Children's Hospital, Labetalol monograph, last reviewed April 2026, next review August 2029 | Australia, hospital monograph, not a guideline | labetalol IV: contraindications, precautions, line compatib",
     "**3T-HY01 | Perth Children's Hospital, Hydralazine monograph, first issued October 2025, next review October 2028 | Australia, hospital monograph, not a guideline | hydralazine IV: contraindications, weight basis and inf",
     "**3T-HY02 | Perth Children's Hospital, Hydralazine monograph, first issued October 2025, next review October 2028 | Australia, hospital monograph, not a guideline | hydralazine IV: reconstitution, line compatibility and ",
     "**3T-HT01 | Sodium nitroprusside in 0.9% sodium chloride injection, US label, Hainan Poly Pharm. Co., Ltd., ANDA215846 (DailyMed set id 72a9b7df-3a2f-4c16-93a9-b645bc0e8143, label revised 11/2021, listing revised 12/2022",
