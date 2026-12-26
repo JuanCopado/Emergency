@@ -83,6 +83,11 @@ class PrehospitalBenzylpenicillinTest(unittest.TestCase):
                    "neither repeat it automatically nor omit it", "3O-CN06, from 2 months of age")
         self.check(CNS, "3O-CN22", "Do not delay transfer to prepare or give the dose", "Genus: not to be used")
 
+    def test_wording_does_not_name_an_adult_chest_pain_score(self) -> None:
+        # The coverage catalogue reads the bare word as the HEART score.
+        self.assertNotRegex(line(CNS, "3O-CN22"), r"(?i)\bheart\b")
+        self.check(CNS, "3O-CN22", "In renal or cardiac failure do not dissolve it in sodium-containing liquids")
+
     def test_hospital_wording_in_the_fever_module(self) -> None:
         self.check(FEVER, "3O-FC04", "In hospital, including a general emergency department")
         self.check(FEVER, "3O-FC06", "This line has no antibiotic or aciclovir doses")

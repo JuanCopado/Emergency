@@ -11,7 +11,7 @@
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 80,
+  "reachable_by_fast": 79,
   "protocol_gaps": 35
  },
  "protocol_gap_module_ids": [
@@ -2653,14 +2653,10 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [
-     "heart"
-    ],
+    "scales": [],
     "formulas": []
    },
-   "reachable_by_fast": [
-    "heart"
-   ],
+   "reachable_by_fast": [],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
