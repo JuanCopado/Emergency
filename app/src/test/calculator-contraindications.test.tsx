@@ -43,8 +43,8 @@ const withList = drugs.filter((d) => d.contraindications.length > 0).map((d) => 
 const withoutList = drugs.filter((d) => d.contraindications.length === 0).map((d) => d.id);
 
 describe('calculadora · contraindicaciones', () => {
-  it('los fármacos con lista propia son levosimendán y dexmedetomidina', () => {
-    expect([...withList].sort()).toEqual(['dexmedetomidine', 'levosimendan']);
+  it('los fármacos con lista propia son siete: cinco vasoactivos, levosimendán y dexmedetomidina', () => {
+    expect([...withList].sort()).toEqual(['dexmedetomidine', 'dobutamine', 'dopamine', 'epinephrine', 'levosimendan', 'norepinephrine', 'vasopressin']);
   });
 
   it.each(withList)('%s: muestra todas, antes de las precauciones y de los datos', async (id) => {
@@ -65,12 +65,12 @@ describe('calculadora · contraindicaciones', () => {
   });
 
   it('el aviso de lista ausente cambia al cambiar de fármaco', async () => {
-    await renderAt('/calculator?drug=norepinephrine', at, 'es');
+    await renderAt('/calculator?drug=milrinone', at, 'es');
     expect(screen.getByTestId('calc-contraindications')).toHaveTextContent(NOT_LISTED.es!);
     fireEvent.change(screen.getByTestId('calc-drug'), { target: { value: 'levosimendan' } });
     expect(screen.queryByTestId('calc-contraindications-not-listed')).not.toBeInTheDocument();
     expect(screen.getByTestId('calc-contraindications').querySelectorAll('li')).toHaveLength(1);
-    fireEvent.change(screen.getByTestId('calc-drug'), { target: { value: 'norepinephrine' } });
+    fireEvent.change(screen.getByTestId('calc-drug'), { target: { value: 'milrinone' } });
     expect(screen.getByTestId('calc-contraindications-not-listed')).toBeInTheDocument();
   });
 
