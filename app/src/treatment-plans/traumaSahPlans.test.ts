@@ -247,7 +247,7 @@ describe('IMP-12 2B · fidelidad al canon y cifras con unidad',()=>{
     expect(guideChoices(branch.id).map(c=>c.id)).toEqual(['sah-emergency-hematoma-evacuation']);
   });
   it('HSA · la vía lumbar queda excluida con hidrocefalia obstructiva o hematoma con efecto masa, en plan y ficha',()=>{
-    expect(getCanonicalGuide('headache-sah')!.body).toContain('[Safety note, not printed as such in either guideline: do not use lumbar drainage or lumbar puncture with obstructive hydrocephalus or a space-occupying hematoma.]');
+    expect(getCanonicalGuide('headache-sah')!.body).toContain('[Safety note: do not use lumbar drainage or lumbar puncture with obstructive hydrocephalus, significant cerebral edema or a space-occupying hematoma. ESO/EANS/ESMINT 2026 PICO 7 supporting text states the contraindication');
     const rule='No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva o hematoma con efecto masa';
     for(const id of ['sah-acute-hydrocephalus','sah-space-occupying-hematoma']){
       const branch=guideAlternatives('headache-sah').find(b=>b.id===id)!;
