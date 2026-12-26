@@ -41,7 +41,7 @@ class MCPReadOnlyTests(unittest.TestCase):
         self.assertTrue(first["content"].startswith("## adrenal-crisis"))
         self.assertFalse(store.get_clinical_module("thyroid-storm")["result"]["content_returned"])
 
-    def test_all_131_ids_have_unique_sections(self):
+    def test_all_132_ids_have_unique_sections(self):
         for key in self.store.modules:
             with self.subTest(module=key):
                 self.assertEqual(self.store.get_clinical_module(key)["result"]["module_id"], key)

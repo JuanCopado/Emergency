@@ -43,7 +43,7 @@ Página web oficial de recomendaciones, leída entera el 26/12/2026 (UTC). No se
 ## Límites
 
 - **NICE no imprime dosis de antibiótico, aciclovir ni antitérmicos.** Esas líneas no son ejecutables y remiten a los módulos que sí las tienen. La única cantidad por kilo es el bolo de 10 mL/kg.
-- **Kawasaki: solo sospecha.** NICE no imprime cuántos signos hacen falta, ni pruebas, ecocardiografía o tratamiento. Los documentos específicos, AHA 2024 (10.1161/CIR.0000000000001295) y Sociedad Canadiense de Pediatría 2026 (10.1093/pch/pxag014), están localizados en PubMed y **no leídos**.
+- **Kawasaki: solo sospecha.** NICE no imprime cuántos signos hacen falta, ni pruebas, ecocardiografía o tratamiento. Los documentos específicos, AHA 2024 (10.1161/CIR.0000000000001295) y Sociedad Canadiense de Pediatría 2026 (10.1093/pch/pxag014), están localizados en PubMed y **no leídos**: el 26/12/2026, `cps.ca` pidió una verificación antirrobots y `ahajournals.org` rechazó la conexión. Hace falta que el propietario aporte los PDF.
 - **Bencilpenicilina:** NICE la nombra ante sospecha de enfermedad meningocócica, pero ningún módulo tiene su dosis entre los 3 meses y los 5 años. Sin protocolo local, esa opción no es ejecutable; la cefalosporina sí tiene dosis en `pediatric-cns-infection`.
 - **Orina:** NICE remite a NG224 para decidir cuándo pedirla. No leída para este módulo.
 - Fuera de alcance: inmunodepresión y neutropenia, que tienen su propio módulo.
