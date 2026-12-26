@@ -89,6 +89,8 @@ export const drugSchema = z.object({
   }),
   preparations: z.array(preparationSchema).min(1),
   cautions: z.array(z.string()),
+  /** Rule that qualifies the whole list; shown above it as a notice, never as one more contraindication. */
+  contraindicationsNote: z.string().optional(),
   contraindications: z.array(z.string()),
   workedExamples: z.array(workedExampleSchema),
   bolusExamples: z.array(bolusExampleSchema),
