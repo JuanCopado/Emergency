@@ -8,7 +8,7 @@ El propietario respondió «Si» el 26/12/2026 (Bogotá) a esta pregunta:
 
 > ¿Quieres que busque en fuentes oficiales la dosis de bencilpenicilina de 3 meses a 5 años y te la proponga en un PR nuevo en borrador, sin fusionar?
 
-Reserva: #209/8105484758. No autoriza fusionar ni aprueba la dosis.
+Reserva: #209/8105484758. No autoriza fusionar ni aprueba la dosis. La aceptación consta en «Respuesta».
 
 ## Resultado
 
@@ -69,6 +69,15 @@ Los máximos no coinciden y NICE indica ceftriaxona, que el módulo ya tiene con
 - **BPEN-02:** ¿aceptas dejar fuera la pauta hospitalaria de bencilpenicilina y mantener la ceftriaxona? (SÍ/NO)
 
 La fusión se pregunta aparte.
+
+## Respuesta
+
+El propietario respondió «sí, acepto BPEN-01 y BPEN-02» el 26/12/2026 (Bogotá), sobre la versión `b85c89ef` del PR 431; registrado en #209/8105823221:
+
+- **BPEN-01, aceptada:** 3O-CN20 a 3O-CN22 como referencia, con la dosis única antes del hospital.
+- **BPEN-02, aceptada:** sin pauta hospitalaria de bencilpenicilina; se mantiene la ceftriaxona.
+
+El texto de las líneas no ha cambiado desde esa versión. No autoriza fusionar el PR. No es validación clínica ni autorización asistencial.
 
 ## Auditoría
 
