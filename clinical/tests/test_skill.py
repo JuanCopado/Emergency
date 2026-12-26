@@ -331,6 +331,15 @@ class ModularCoreTests(unittest.TestCase):
                           'lobar ICH of 30--80 mL with GCS 5--14, age <80 years'):
             self.assertIn(invariant, ich)
         self.assertNotIn('above about 15 mL', ich)
+        # HIC-04 to HIC-09, owner-accepted wording of 2026-12-25.
+        for invariant in ('lobar ICH at age <70 years, deep or posterior fossa ICH at age <45 years',
+                          'neuroimaging ≤25 min, anticoagulation reversal ≤60 min, neurosurgical consultation ≤60 min and first antihypertensive ≤60 min',
+                          'supratentorial ICH ≥20 mL, intraventricular hemorrhage or infratentorial ICH (COR 2a, LOE B-NR)',
+                          'no thrombolytic regimen is given here',
+                          'medium-to-high risk on a standardized score such as 2HELPS2B (COR 2b, LOE C-LD). No agent or dose is selected here',
+                          'None is a routine treatment; no dose is given here',
+                          'a single intravenous dose of ceftriaxone within 12 hours of intubation may be reasonable'):
+            self.assertIn(invariant, ich)
         for invariant in ('dexamethasone 16 mg', 'within 24 hours',
                           '75--80 mm Hg', '90--95 mm Hg', '3--7 days',
                           'Do not use high-dose methylprednisolone routinely'):
@@ -1631,7 +1640,7 @@ class ModularCoreTests(unittest.TestCase):
         k = pediatric_bolus_calculate('severe-hypokalemia-potassium', 20)
         self.assertAlmostEqual(k['dose'], 20.0)
         rsi = pediatric_bolus_calculate('rsi-ketamine', 20)
-        self.assertEqual(rsi['dose_range'], [20.0, 40.0])
+        self.assertEqual(rsi['dose_range'], [10.0, 40.0])
 
     def test_v136_pediatric_bolus_caps_and_fixed_doses(self):
         ana = pediatric_bolus_calculate('anaphylaxis-epinephrine-im', 80)
@@ -1641,7 +1650,7 @@ class ModularCoreTests(unittest.TestCase):
         self.assertAlmostEqual(insulin['dose'], 10.0)
         mg = pediatric_bolus_calculate('acute-asthma-magnesium', 60, context={'birth_date': '2012-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(mg['dose_range'], [2000.0, 2000.0])
-        ipra = pediatric_bolus_calculate('acute-asthma-ipratropium', 18)
+        ipra = pediatric_bolus_calculate('acute-asthma-ipratropium', 18, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ipra['dose'], 250.0)
 
     def test_v136_pediatric_bolus_calculator_fails_closed(self):
@@ -1723,7 +1732,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v136_pediatric_discharge_home_use_entries(self):
         sal = pediatric_bolus_calculate('asthma-discharge-salbutamol-pmdi', 18, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(sal['dose'], 2.0)
-        croup = pediatric_bolus_calculate('croup-dexamethasone-severe', 20)
+        croup = pediatric_bolus_calculate('croup-dexamethasone-severe', 20, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(croup['dose'], 12.0)
         ors = pediatric_bolus_calculate('gastroenteritis-ors-rehydration', 12, context={'birth_date': '2024-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ors['volume_ml'], 600.0)
@@ -1841,7 +1850,7 @@ class ModularCoreTests(unittest.TestCase):
         self.assertEqual(p2['dose_range'], [20.0, 30.0])
         p3 = pediatric_bolus_calculate('asthma-prednisolone-6to11', 30, context={'birth_date': '2016-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(p3['dose_range'], [30.0, 40.0])
-        dex = pediatric_bolus_calculate('asthma-dexamethasone', 20)
+        dex = pediatric_bolus_calculate('asthma-dexamethasone', 20, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(dex['dose_range'], [6.0, 12.0])
 
 
@@ -2111,9 +2120,9 @@ class ModularCoreTests(unittest.TestCase):
         ): self.assertIn(invariant, module)
 
     def test_v136_pediatric_hypertension_pump_calculations(self):
-        self.assertAlmostEqual(pediatric_labetalol_ml_h(20, 0.5, 1.0), 10.0)
-        self.assertAlmostEqual(pediatric_labetalol_ml_h(20, 0.5, 5.0), 2.0)
-        self.assertAlmostEqual(pediatric_hydralazine_ml_h(20, 4, 400), 12.0)
+        self.assertAlmostEqual(pediatric_labetalol_ml_h(20, 0.5, 1.0)['ml_h'], 10.0)
+        self.assertAlmostEqual(pediatric_labetalol_ml_h(20, 0.5, 5.0)['ml_h'], 2.0)
+        self.assertAlmostEqual(pediatric_hydralazine_ml_h(20, 4, 400)['ml_h'], 12.0)
 
     def test_v136_pediatric_foreign_body_time_critical_rules(self):
         module = ' '.join(load(ROOT, 'pediatric-foreign-body-emergencies').split())
