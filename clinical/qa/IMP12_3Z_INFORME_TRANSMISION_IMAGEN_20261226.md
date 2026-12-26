@@ -69,4 +69,11 @@ Reauditoría de C1 a C5 (Codex, `61a8ed82`): control 5 de 5; **FAVORABLE CON OBS
 | O2 | 3Z-RP02, nota | «usually does not contain… unless it is shown to», en vez de la afirmación categórica |
 | O3 | 3Z-AC01, nota | «unless such a record is supplied, these conditions cannot be checked» |
 
-Límites conocidos que no cambian: edición y paginación no comprobables con solo esas páginas; el ACR dice «razón aproximada y/o factor de calidad» e «imagen y/o superposición», y la línea lo abrevia.
+Tercera pasada (Codex, `5e99772e`): control 4 de 4; **FAVORABLE CON OBSERVACIONES**. Todas las frases atribuidas a las fuentes, incluida O1, figuran como coincidentes; ninguna discrepancia.
+
+Límites conocidos que no cambian, señalados por el auditor:
+- Edición y paginación no comprobables con solo esas páginas.
+- El ACR dice «razón aproximada y/o factor de calidad», «compression ratio» e «imagen y/o superposición»; la línea lo abrevia.
+- La p. 7 del ACR añade que la FDA no permite compresión irreversible en mamografía digital para conservación, transmisión o interpretación final. No se copia: la mamografía queda fuera de `ct-mri-screenshot`.
+- «R54» es un identificador interno del proyecto, no de las fuentes.
+- Las notas entre corchetes son inferencias de Claude sobre capturas y sobre el módulo, rotuladas «not printed».
