@@ -9,7 +9,7 @@ const drafts = import.meta.glob<{ review: string; date: string; texts: Record<st
 const textsOf = (d: (typeof db.drugs)[number]): string[] => {
   const m = db.modules[d.moduleId as keyof typeof db.modules];
   const y = d.dosing;
-  return [...m.rules, m.evidence.primarySource, m.evidence.note, ...d.cautions, ...d.contraindications, d.position, y.start?.text, y.max?.text, y.range?.text, y.titration?.text, y.loading?.text, y.loading?.volumeNote, y.weaning, y.organAdjustment, ...(y.alternativeDosing ?? []), ...d.preparations.flatMap((p) => [p.note, p.diluent]), ...[...d.workedExamples, ...d.bolusExamples].map((e) => e.text)]
+  return [...m.rules, m.evidence.primarySource, m.evidence.note, ...d.cautions, ...d.contraindications, d.contraindicationsNote, d.position, y.start?.text, y.max?.text, y.range?.text, y.titration?.text, y.loading?.text, y.loading?.volumeNote, y.weaning, y.organAdjustment, ...(y.alternativeDosing ?? []), ...d.preparations.flatMap((p) => [p.note, p.diluent]), ...[...d.workedExamples, ...d.bolusExamples].map((e) => e.text)]
     .filter((text): text is string => typeof text === 'string' && text !== '');
 };
 const all = [...new Set(db.drugs.flatMap(textsOf))];

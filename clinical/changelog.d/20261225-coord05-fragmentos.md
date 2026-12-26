@@ -1,0 +1,1 @@
+25/12/2026 · Registro de cambios por fragmentos: cada PR añade una entrada en un archivo propio; validación de duplicados, lectura completa y consolidación ocasional. Sin cambio clínico. CLINICALLY_PENDING.

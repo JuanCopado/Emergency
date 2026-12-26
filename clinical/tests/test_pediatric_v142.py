@@ -108,10 +108,21 @@ class PediatricFiniteNumbers(unittest.TestCase):
                  lambda: emergency.infusion_per_kg_hour_ml_h(1e308, 20, 1),
                  lambda: fluids.shock_bolus(1e308), lambda: fluids.symptomatic_hyponatremia_bolus(1e308),
                  lambda: blood.ffp_range_ml(1e308),
-                 lambda: burns.burn_plan(1e308, 10, hours_since_burn=0, prior_iv_fluid_ml=0, age_months=72), lambda: dka.cerebral_injury_rescue(1e308),
-                 lambda: hypertension.hydralazine_ml_h(1e308, 10)]
+                 lambda: burns.burn_plan(1e308, 10, hours_since_burn=0, prior_iv_fluid_ml=0, age_months=72), lambda: dka.cerebral_injury_rescue(1e308)]
+        # The hypertension calculator is bounded instead: see test_hypertension_calculator_bounds_replace_overflow.
         for i, call in enumerate(calls):
             with self.subTest(calculator=i), self.assertRaisesRegex(ValueError, 'finite'):
+                call()
+
+    def test_hypertension_calculator_bounds_replace_overflow(self):
+        # Owner decision #209/8081874041 (D3): weight, dose and concentration are bounded, so
+        # a non-finite result is unreachable; the inputs that used to overflow are now refused.
+        for call, message in ((lambda: hypertension.hydralazine_ml_h(1e308, 6), 'between 1 and 180 kg'),
+                             (lambda: hypertension.labetalol_ml_h(1e308, 1, 1), 'between 1 and 180 kg'),
+                             (lambda: hypertension.labetalol_ml_h(20, 1e308, 1), 'between 0.25 and 3.0 mg/kg/h'),
+                             (lambda: hypertension.labetalol_ml_h(20, 1, 1e-308), 'must be one of 1.0, 5.0'),
+                             (lambda: hypertension.hydralazine_ml_h(20, 1e-308), 'between 1.0 and 6.0')):
+            with self.subTest(call=message), self.assertRaisesRegex(ValueError, message):
                 call()
 
     def test_valid_calculations_keep_expected_finite_results(self):

@@ -2695,9 +2695,9 @@
       "identified_on": "2026-12-23",
       "status": "open_gap_recorded_human_review_required",
       "finding_id": "HIC-AHA-2026-PARTIAL-READING-20261223",
-      "current_source": "AHA/ASA 2026 (doi:10.1161/STR.0000000000000541): summary, what is new and recommendations read up to page 66 of 104 by a single reader",
-      "new_source": "AHA/ASA 2026 (doi:10.1161/STR.0000000000000541), pages not yet read and a second independent reader",
-      "action": "Open. Read the remaining pages and obtain a second reader before presenting the guideline as verified; pagination may change (online before its final issue). No module text or figure changes with this record. See qa/CARDIO_NEURO_REFERENCE_REVIEW_20261223.md.",
+      "current_source": "AHA/ASA 2026 (doi:10.1161/STR.0000000000000541): read up to page 66 of 104 on 2026-12-23; all recommendation tables and Figures 2-4 in a second reading on 2026-12-25, on the official first-proof PDF, with supporting text in part; both readings by Claude Code",
+      "new_source": "AHA/ASA 2026: a reader other than Claude Code, and the final issue",
+      "action": "Open. HIC-11 (owner, 2026-12-25): second reading recorded; it is not independent. Obtain an independent reader and check text and pages against the final issue. See qa/HIC_AHA_2026_SEGUNDA_LECTURA_20261225.md.",
       "human_review_required": true,
       "clinical_release_status": "CLINICALLY_PENDING"
     },
@@ -2708,12 +2708,15 @@
         "iv-antihypertensive-selection"
       ],
       "identified_on": "2026-12-23",
-      "status": "open_gap_recorded_human_review_required",
+      "status": "owner_accepted_reference_applied_release_pending",
       "finding_id": "HIC-AHA-2022-STILL-CITED-20261223",
       "current_source": "AHA/ASA 2022 (doi:10.1161/STR.0000000000000407), source src-aha-ich-2022 in references/evidence-sources.json for hypertensive-emergencies and iv-antihypertensive-selection",
       "new_source": "AHA/ASA 2026 (doi:10.1161/STR.0000000000000541)",
-      "action": "Open. Reconcile the spontaneous ICH content of both modules with AHA/ASA 2026. No module text, figure or source registration changes with this record.",
+      "action": "Applied. HIC-03: src-aha-ich-2026 replaces src-aha-ich-2022 in both modules. No module text, figure or review date changed. See qa/HIC_AHA_2026_SEGUNDA_LECTURA_20261225.md.",
       "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "Si a todo",
+      "owner_response_date": "2026-12-25",
       "clinical_release_status": "CLINICALLY_PENDING"
     },
     {
@@ -2723,7 +2726,7 @@
       "finding_id": "HIC-SAH-PROFILE-V1-2022-20261223",
       "current_source": "Profile candidate tx-ich-and-sah-adult v1 (references/profile-candidates-p1-batch3): cites AHA/ASA 2022 for ICH and asks for the SBP target in <= 1 hour",
       "new_source": "AHA/ASA 2026 (doi:10.1161/STR.0000000000000541)",
-      "action": "Open. Prepare a reviewed profile revision; v1 is not modified or activated by this record. See qa/HIC_DOS_POSICIONES_20261223.md.",
+      "action": "ICH part applied. HIC-10 (owner, 2026-12-25): v2 accepted as reference and current candidate, not activated; v1 kept as history. Open: v1 and v2 print SBP < 160 mm Hg in SAH next to AHA/ASA 2023, which gives no numeric target according to headache-sah, and neither cites ESO/EANS/ESMINT 2026. See qa/HIC_AHA_2026_SEGUNDA_LECTURA_20261225.md.",
       "human_review_required": true,
       "clinical_release_status": "CLINICALLY_PENDING"
     },
@@ -3110,6 +3113,20 @@
       "human_review_required": true,
       "owner_clinical_acceptance": true,
       "owner_response_literal": "Si",
+      "owner_response_date": "2026-12-25",
+      "clinical_release_status": "CLINICALLY_PENDING"
+    },
+    {
+      "module": "spontaneous-intracerebral-hemorrhage",
+      "identified_on": "2026-12-25",
+      "status": "owner_accepted_reference_applied_release_pending",
+      "finding_id": "HIC-AHA-2026-ADDITIONS-20261225",
+      "current_source": "spontaneous-intracerebral-hemorrhage without these AHA/ASA 2026 statements",
+      "new_source": "doi:10.1161/STR.0000000000000541 (official first-proof PDF)",
+      "action": "Applied. HIC-04 to HIC-09: vascular imaging criteria and serial CT; Code ICH times and transfer; other surgical options; antiseizure prophylaxis exception by EEG; uncertain hemostatic agents; ceftriaxone after intubation and hemoglobin target. United States position, next to ESO/EANS 2025, none selected. No existing drug dose changed; one reference dose added (ceftriaxone 2 g, single dose), no calculator. See qa/HIC_AHA_2026_SEGUNDA_LECTURA_20261225.md.",
+      "human_review_required": true,
+      "owner_clinical_acceptance": true,
+      "owner_response_literal": "Si a todo",
       "owner_response_date": "2026-12-25",
       "clinical_release_status": "CLINICALLY_PENDING"
     }

@@ -373,6 +373,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
         alerts={[...warnings.map((w) => <strong>{w}</strong>), ...plausItems.map((it) => it.level === 'info' ? plausText(it) : <strong>{plausText(it)}</strong>)]}
         thresholds={plausThresholds}
         notes={preparation?.note ? [preparation.note] : []}
+        contraindicationsNote={drug.contraindicationsNote}
         contraindications={drug.contraindications}
         cautions={drug.cautions}
         cautionGroups={cautionGroups}
@@ -403,6 +404,10 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
           <Icon name="x" size={16} className="shrink-0" />
           {t('drug.contraindications')}
         </h2>
+        {drug.contraindicationsNote && <p className="flex gap-2 text-sm font-semibold text-warn" data-testid="calc-contraindications-note">
+          <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
+          <ClinicalText text={drug.contraindicationsNote} />
+        </p>}
         {drug.contraindications.length > 0 ? (
           <ul className="space-y-2 text-sm">
             {drug.contraindications.map((c, i) => (
