@@ -20,7 +20,7 @@ Aplicar `references/international-guideline-policy.md`: núcleo clínico global 
 5. No inventar evidencia, casos, disponibilidad farmacológica ni conformidad regulatoria o institucional. Verificar los organismos y productos aplicables a la jurisdicción seleccionada.
 6. No duplicar módulos: consultar el índice y la cola de actualizaciones.
 7. Al acabar, correr validadores pertinentes y actualizar índice, registro de
-   evidencia y `CURRENT_STATE.md`, y crear un fragmento por PR `changelog.d/AAAAMMDD-<slug>.md` con una entrada fechada; `CHANGELOG.md` es histórico; documentar límites de validación.
+   evidencia y `CURRENT_STATE.md`, y crear un fragmento por PR `changelog.d/AAAAMMDD-<slug>.md` con una entrada cuya primera línea empieza por `dd/mm/aaaa · ` (la misma fecha que el nombre); `CHANGELOG.md` es histórico; documentar límites de validación.
 8. Si el usuario pide un cambio de la competencia ejecutable, editar la carpeta
    real de la competencia y seguir sus reglas de sincronización; este ZIP por sí
    solo no instala ni modifica la competencia.

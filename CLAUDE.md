@@ -42,4 +42,4 @@ Dosis, unidades, diluyente, concentración, aritmética, mL/h, máximos, contrai
 ## Verificar antes de cerrar (solo lo afectado)
 - Clínico: `cd clinical && python3 scripts/validate_modules.py && python3 scripts/audit_evidence_coverage.py | tail -3 && python3 -m unittest discover -s tests -q`
 - App: `cd app && npm test && npm run build`
-- Al terminar: actualizar `STATE.md` (sustituir, no añadir histórico) y crear un fragmento por PR `clinical/changelog.d/AAAAMMDD-<slug>.md`, con una entrada fechada; `clinical/CHANGELOG.md` es histórico.
+- Al terminar: actualizar `STATE.md` (sustituir, no añadir histórico) y crear un fragmento por PR `clinical/changelog.d/AAAAMMDD-<slug>.md`, con una entrada cuya primera línea empieza por `dd/mm/aaaa · ` (la misma fecha que el nombre); `clinical/CHANGELOG.md` es histórico.

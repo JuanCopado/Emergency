@@ -131,7 +131,7 @@ Before giving protocol-level advice in update-sensitive domains:
 3. If status is `yellow` or `red`, or the topic is highly update-sensitive, verify current external guidance before presenting the recommendation as definitive.
 4. Compare new guidance against the stored recommendation using `references/update-policy.md`.
 5. Do not silently overwrite clinical recommendations. Record proposed changes in `updates/pending-updates.json`.
-6. A human-reviewed release should promote accepted changes into the stable module set and add one dated fragment per PR in `changelog.d/AAAAMMDD-<slug>.md`; `CHANGELOG.md` is historical.
+6. A human-reviewed release should promote accepted changes into the stable module set and add one fragment per PR in `changelog.d/AAAAMMDD-<slug>.md`, whose first line starts with `dd/mm/yyyy · ` (same date as the name); `CHANGELOG.md` is historical.
 
 Every manifest module must have an evidence-registry record. A missing record is
 a release-blocking audit error. A `yellow` record requires current authoritative

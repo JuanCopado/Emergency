@@ -2,14 +2,15 @@
 import argparse
 from collections import Counter
 from datetime import datetime
+import os
 from pathlib import Path
 import re
 import sys
 
 CLINICAL = Path(__file__).resolve().parents[1]
-NAME = re.compile(r"(\d{8})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md\Z")
-DATED = re.compile(r"\d{2}/\d{2}/\d{4}")
-FIRST = re.compile(r"\d{2}/\d{2}/\d{4} · \S")
+NAME = re.compile(r"(\d{8})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md\Z", re.ASCII)
+DATED = re.compile(r"\d{2}/\d{2}/\d{4}", re.ASCII)
+FIRST = re.compile(r"\d{2}/\d{2}/\d{4} · \S", re.ASCII)
 
 
 def entries(text):
@@ -72,7 +73,11 @@ def main():
             sys.stdout.write(render(historical, fragments))
         elif args.fold:
             if fragments:
-                (CLINICAL / "CHANGELOG.md").write_text(render(historical, fragments), encoding="utf-8", newline="\n")
+                # Write beside the target and swap it in, so an interrupted fold never truncates the history.
+                target = CLINICAL / "CHANGELOG.md"
+                temporary = target.with_name(target.name + ".fold-tmp")
+                temporary.write_text(render(historical, fragments), encoding="utf-8", newline="\n")
+                os.replace(temporary, target)
                 for path, _ in fragments:
                     path.unlink()
             print(f"Folded {len(fragments)} changelog fragments.")
