@@ -1,0 +1,571 @@
+{
+  "schema": "emergency.individual-clinical-profile-admission-pack.v2-international-scoped",
+  "generated_utc": "2026-11-30T20:59:00Z",
+  "pr_reference": "PR157 (P1 Batch 3 continuation — profiles 20 to 23)",
+  "priority_batch": "P1_BATCH_3_HYPERK_NSTEACS_ICHSAH_ADRENAL",
+  "profile_id": "tx-ich-and-sah-adult",
+  "profile_version": "v4",
+  "discharge_template_id": "NOT_APPLICABLE_INPATIENT_NEUROCRITICAL_OR_NEUROSURGERY_ONLY",
+  "display_name_es": "Hemorragia intracerebral espontánea (HIC) y hemorragia subaracnoidea aneurismática (HSA) — adulto",
+  "admission_status": "CANDIDATE_COMPLETE_FOR_INDEPENDENT_CLINICAL_ADJUDICATION",
+  "runtime_allowed_in_pr152": false,
+  "automatic_discharge_allowed": false,
+  "iv_to_home_promotion_allowed": false,
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "last_checked_modified": false,
+  "governance_ref": "international_scientific_scope_governance_v1.json",
+  "cross_country_smpc_extrapolation_allowed": false,
+  "self_review_disclosure": "Revisión v4 de Claude Code sobre su v3, derivada del perfil v1 de Gemini (P1 Lote 3). Añade el efecto hipotensor sumado del nimodipino con antihipertensivos, cotejado con las fichas de España y EE. UU. y con ESO/EANS/ESMINT 2026 y AHA/ASA 2023, y retira Elgadil, revocado. Lo demás es la v3, sin releer. Un solo lector. NO constituye validación clínica independiente humana.",
+  "pending_owner_medical_decisions": [],
+  "new_material_decisions_required": [],
+  "canonical_calculators_and_scales_reused": [
+    {
+      "id": "map",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Monitorización continua de PA y presión de perfusión cerebral"
+    },
+    {
+      "id": "cockcroft-gault",
+      "engine": "scripts/clinical_calculator.py",
+      "use": "Evaluación de aclaramiento de ACOD y riesgo renal ante bajada rápida de PA"
+    },
+    {
+      "id": "news2",
+      "engine": "scripts/core_scores_block1.py",
+      "use": "Detección precoz de deterioro neurológico/respiratorio"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "AHA-ASA-2026-ICH",
+      "citation": "Ziai et al. 2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage. Stroke. En línea 17/12/2026 (PDF con la marca «First proof only»; paginación provisional). Reemplaza a la de 2022.",
+      "doi": "10.1161/STR.0000000000000541"
+    },
+    {
+      "id": "ESO-EANS-2025-ICH",
+      "citation": "ESO/EANS guideline on spontaneous intracerebral haemorrhage. Eur Stroke J. 2025;10(4):1007-1086.",
+      "doi": "10.1177/23969873251340815"
+    },
+    {
+      "id": "AHA-ASA-2023-ASAH",
+      "citation": "Hoh BL et al. 2023 Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage. Stroke. 2023;54(7):e314-e370.",
+      "doi": "10.1161/STR.0000000000000436"
+    },
+    {
+      "id": "ESO-EANS-ESMINT-2026-ASAH",
+      "citation": "ESO/EANS/ESMINT guideline on aneurysmal subarachnoid haemorrhage. Eur Stroke J. 2026;11(5):aakag043.",
+      "doi": "10.1093/esj/aakag043"
+    },
+    {
+      "id": "CIMA-55318-89082",
+      "product": "Trandate `5 mg/mL` (`CIMA 55318`: ampolla `100 mg/20 mL`, incompatible con bicarbonato sódico `4,2 %`) & Labetalol S.A.L.F. `5 mg/mL` (`CIMA 89082`: contiene `49,5 mg/mL` glucosa monohidrato) ES — contraindicados en asma, BAV 2.º–3.º, bradicardia grave, shock"
+    },
+    {
+      "id": "CIMA-76741-URAPIDIL-ACCORD",
+      "product": "Urapidil Accord (`CIMA 76741`) `5 mg/mL` solución inyectable/perfusión ES (`50 mg/10 mL`, contiene `1000 mg` propilenglicol/10 mL, duración máx `7 días`; compatible NaCl 0,9 % / SG 5–10 %)"
+    },
+    {
+      "id": "CIMA-84780-58780-NIMODIPINO-ORAL",
+      "product": "Nimodipino Stadafarma `30 mg` (`CIMA 84780`, ficha 09/2024) & Brainal `30 mg` (`CIMA 58780`, ficha 08/2024), comprimidos ES: `60 mg` VO cada `4 h`, intervalo nunca inferior a `4 h`; tragar sin masticar; la ficha no describe la sonda. **PROHIBIDO administrar por vía IV una presentación oral**"
+    },
+    {
+      "id": "CIMA-67042-NIMODIPINO-IV",
+      "product": "Nimodipino Altan `0,2 mg/mL` solución para perfusión ES (`CIMA 67042`): solución IV autorizada, distinta de las presentaciones orales; solo en medio especializado. Aquí no se fija velocidad de perfusión"
+    },
+    {
+      "id": "FDA-NIMODIPINE-CAPSULES-E65D5108",
+      "product": "Nimodipine `30 mg` capsules US (DailyMed e65d5108): `60 mg` c/4 h `21 días`, inicio en las primeras `96 h`; cirrosis `30 mg` c/4 h; boxed warning: nunca IV ni parenteral"
+    },
+    {
+      "id": "FDA-NYMALIZE-E660FA26",
+      "product": "Nymalize solución oral US (DailyMed e660fa26): solo enteral"
+    }
+  ],
+  "required_inputs": [
+    "hemorrhage_type_confirmed_on_ct (spontaneous_ICH | aneurysmal_SAH | intraventricular_extension_or_hydrocephalus)",
+    "blood_pressure_mmhg (HIC: objetivo y plazo según la posición de la zona, sin elegir una por defecto, ver el estrato; HSA no asegurada: evitar hipotensión, hipertensión grave y variabilidad; dos posiciones por zona, sin elegir una, ver el estrato)",
+    "anticoagulants_active_and_last_dose (`CONF-13`: AVK/INR, dabigatrán, apixabán/rivaroxabán, HNF/HBPM -> reversión INMEDIATA)",
+    "antiplatelet_use_and_neurosurgery_need (sin cirugía urgente, no transfundir plaquetas; si toma aspirina y necesita neurocirugía urgente, puede considerarse)",
+    "gcs_pupils_and_airway_protection (GCS <= 8 -> intubación protectora; cabecera 30°)",
+    "capillary_glucose_mg_dl_and_temperature (tratar hipoglucemia `< 60 mg/dL`, hiperglucemia `> 180 mg/dL` y fiebre)",
+    "neurosurgical_red_flags (hematoma cerebeloso `>= 15 mL`, deterioro neurológico o compresión de tronco, hidrocefalia aguda -> DVE / cirugía urgente; aneurisma en HSA -> asegurar cuanto antes, de preferencia `< 24 h` desde el inicio verificado de los síntomas)",
+    "onset_time_hematoma_volume_ml_nihss_and_chronic_kidney_disease (HIC: `> 6 h`, `> 30 mL`, NIHSS `>= 20` o enfermedad renal crónica cambian el ritmo o la certeza del descenso de PA)",
+    "nimodipine_safety_context (HSA: deglución, PA, función hepática y renal, peso, edema cerebral generalizado o hipertensión intracraneal, y uso de rifampicina, fenitoína, fenobarbital, carbamazepina o inhibidores de CYP3A4; antes de añadir un antihipertensivo, hora de la última toma de nimodipino, medicación antihipertensiva habitual e insuficiencia cardiaca, bloqueo o bradicardia)"
+  ],
+  "treatment_and_pharmacological_preparation": {
+    "initial_measures": [
+      "**ESTABILIZACIÓN NEUROCRÍTICA INMEDIATA:** proteger vía aérea si `GCS <= 8`, elevar cabecera a **`30°`** (evitar decúbito plano prolongado en traslados/TC si deterioro), monitorización neurológica frecuente (cada 30 min las primeras 6 h) y **interconsulta urgente a Neurocirugía / UCI neurocrítica**.",
+      "**REVERSIÓN EMERGENTE DE ANTICOAGULACIÓN (`CONF-13` — AHA/ASA 2026 §4.2.1; el grado depende del fármaco):** suspender inmediatamente todo anticoagulante y revertir cuanto antes tras el diagnóstico (1/C-LD), en los primeros `60 min` desde la llegada (2a/C-LD): (a) **AVK con `INR >= 2,0`**: **CCP4F** de preferencia sobre PFC (COR 1) + **Vitamina K `10 mg` IV** lenta (1/C-LD); con `INR 1,3–1,9`, el CCP puede ser razonable (COR 2b); (b) **Dabigatrán**: **Idarucizumab `5 g` IV** (`2 × 2,5 g`) (2a/B-NR); si no está disponible, pueden considerarse CCP4F o CCP activado (2b/C-LD) o diálisis (2b/C-LD); (c) **Inhibidores Xa (apixabán/rivaroxabán)**: CCP4F o CCP activado (2b/B-NR). **Andexanet alfa**: AHA/ASA 2026 lo excluye de sus recomendaciones y su venta terminó en EE. UU. el 22/12/2025; conserva la autorización de la UE y ESO/EANS 2025 lo contempla por consenso de expertos, con beneficio clínico incierto. No acumular ambos reversores de rutina; (d) **HNF**: **Sulfato de protamina IV** (`1 mg` por cada `100 UI` de HNF reciente, máx `50 mg`, lento) (2a/C-LD); en HBPM la protamina revierte solo en parte (2b/C-LD). Dosis de CCP: ver `anticoagulation-reversal`; aquí no se fija.",
+      "**EVITAR DAÑO IATROGÉNICO:** **NO transfundir plaquetas** en HIC con antiagregantes sin cirugía urgente (AHA/ASA 2026 §4.2.2: 3, daño/B-R); con aspirina y neurocirugía urgente puede considerarse (2b/C-LD); **NO administrar corticoides** para la presión intracraneal en HIC (3, sin beneficio/B-R); **NO administrar antiepilépticos profilácticos** en HIC sin crisis ni EEG de alto riesgo (§4.4: 3, sin beneficio/B-R); con patrones rítmicos o periódicos, o riesgo medio o alto en 2HELPS2B, puede ser razonable considerarlos (2b/C-LD), sin fármaco ni dosis fijados aquí; **NO administrar antifibrinolíticos rutinarios** en HSA (ensayo ULTRA); corregir glucemia `< 60` o `> 180 mg/dL` y normotermia. En HIC, el beneficio funcional del ácido tranexámico y del factor VIIa recombinante es incierto (§4.2.3: 2b/B-R).",
+      "**URGENCIAS NEUROQUIRÚRGICAS EN HSA (`headache-sah`, HSA-01 y HSA-02):** **Hidrocefalia aguda sintomática:** derivación urgente de LCR con drenaje ventricular externo, drenaje lumbar o ambos (AHA/ASA 2023 §8.4: 1/B-NR). ESO/EANS/ESMINT 2026 PICO 7, sin recomendación basada en evidencia; por consenso, drenar si hay hidrocefalia radiológica con disminución de la conciencia (13/13), drenaje ventricular externo si es obstructiva (13/13), drenaje lumbar o punciones repetidas como primera opción si es comunicante (11/13) y no drenar si la conciencia es normal (12/13). **No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva, edema cerebral importante o hematoma con efecto masa.** **Hematoma con efecto masa:** evacuación urgente en un paciente recuperable con disminución de la conciencia por un hematoma intraparenquimatoso grande (AHA/ASA 2023 §7: 1/B-R); ESO/EANS/ESMINT 2026 sugiere clipaje y evacuación inmediatos (consenso, 11/13). **No dar de rutina** estatinas ni magnesio IV (AHA/ASA 2023 §8.3: 3, sin beneficio/A; ESO/EANS/ESMINT 2026 PICO 4: recomendación fuerte en contra)."
+    ],
+    "regimen_strata_mutually_exclusive": [
+      {
+        "stratum_id": "ich-spontaneous-bp-and-hemostasis",
+        "eligibility": "Hemorragia intracerebral espontánea (HIC) confirmada por TC",
+        "medications": [
+          {
+            "drug": "titratable_iv_antihypertensive_ich",
+            "regimen": "**Objetivo por zona; se muestran las dos posiciones sin elegir una** (decisión del propietario, 23/12/2026). **EE. UU. (AHA/ASA 2026 §4.1):** con PAS `140–220 mmHg`, empezar cuanto antes, idealmente en las primeras `6 h`, y llegar a **PAS `130–140 mmHg`** en `30–60 min` desde el inicio del tratamiento (1/A); **`130 mmHg` es el umbral para parar**. En HIC leve o moderada con PAS `> 220 mmHg`, descenso más lento hacia `130–140`, o de menos del `30 %` al inicio (`160–180 mmHg`) (2a/B-NR). Con volumen `>= 30 mL`, NIHSS `>= 20` o cirugía y PAS `140–220`, `130–140` puede ser razonable (2a/C-LD). **Tardar más de `1 h`** si PAS `> 220`, más de `6 h` de evolución, volumen `> 30 mL` o enfermedad renal crónica (figura 2, sin grado). **Europa (ESO/EANS 2025, p. 1017, consenso de expertos):** en HIC menor o moderada `< 30 mL`, **PAS `< 140 mmHg`** en las primeras `6 h` desde los síntomas, idealmente `2 h`, hasta `7 días`; evitar un descenso `> 70 mmHg` desde el valor inicial y no bajar activamente de `110 mmHg`. Descenso suave y sostenido, sin variabilidad. **Fármacos (texto de v1, sin cambios):** **Labetalol IV** (`Trandate CIMA 55318` / `Labetalol SALF CIMA 89082` `5 mg/mL`: bolos `10–20 mg` IV c/10 min o perfusión `0,5–2 mg/min`; evitar en asma, bradicardia, BAV o shock; `Trandate` incompatible con bicarbonato sódico) O **Urapidil IV** (`Accord CIMA 76741` `5 mg/mL`: bolo `12,5–25 mg` lento + perfusión; contiene `1000 mg` propilenglicol/10 mL, máx `7 d`) O **Nicardipino / Clevidipino IV** (elección frecuente en US/UCI)."
+          },
+          {
+            "drug": "osmotherapy_rescue_herniation_only",
+            "condition": "EXCLUSIVAMENTE ante signos clínicos/radiológicos de hipertensión intracraneal aguda o herniación (NO profiláctico rutinario).",
+            "regimen": "Bolo de terapia hiperosmolar (**NaCl hipertónico** o **manitol `0,5–1 g/kg` IV** respetando osmolaridad y volemia) como puente a Neurocirugía/DVE."
+          }
+        ]
+      },
+      {
+        "stratum_id": "asah-aneurysmal-subarachnoid-hemorrhage",
+        "eligibility": "Hemorragia subaracnoidea aneurismática (HSA) confirmada por TC / angio-TC o punción lumbar",
+        "medications": [
+          {
+            "drug": "nimodipine_enteral_mandatory",
+            "regimen": "**Nimodipino ENTERAL: `60 mg` cada `4 horas`**, iniciado precozmente tras el diagnóstico (AHA/ASA 2023 §8.3: 1/A; ESO/EANS/ESMINT 2026 PICO 4: nimodipino oral, recomendación fuerte, certeza alta). Mejora el resultado funcional; sin reducción demostrada de la letalidad (ESO/EANS/ESMINT 2026). **Duración según el producto:** ficha de EE. UU., `21 días` seguidos con inicio en las primeras `96 h`. Ficha española de los comprimidos (`CIMA 84780` y `58780`), `7 días` después de `5–14 días` de perfusión IV, máximo total de unas tres semanas. Los `21 días` por vía oral desde el inicio siguen a la ficha de EE. UU., no a la española. **Hipotensión:** tratarla con medidas habituales e intentar mantener el nimodipino; si causa variabilidad tensional importante, puede requerir una suspensión temporal (AHA/ASA 2023 §8.3, texto de apoyo). España: reducir la dosis o interrumpir si es necesario, con un intervalo nunca inferior a `4 h`. El fraccionamiento de `30 mg` cada `2 h` no se propone: decisión del equipo especializado, fuera de ficha en España. **Si no puede tragar:** EE. UU., contenido de la cápsula extraído a una jeringa que no admita aguja, rotulada «no IV», por sonda y con `30 mL` de NaCl 0,9 %; o solución oral con su jeringa. España, la ficha de los comprimidos no describe la sonda; consultar a farmacia. Si la vía enteral no es adecuada, la solución IV autorizada (`CIMA 67042`) se usa solo en medio especializado (NICE NG228 1.2.2); aquí no se fija velocidad.",
+            "critical_black_box_route_guard": "**ADVERTENCIA FATAL DE VÍA DE ADMINISTRACIÓN (`ALR-NIMODIPINE-NEVER-IV-FATAL`):** el contenido de cápsulas/comprimidos/solución oral de nimodipino **JAMÁS debe administrarse por vía intravenosa** (provoca parada cardiaca, colapso circulatorio fatal y shock refractario). Utilizar exclusivamente jeringas orales/enterales etiquetadas incompatibles con conectores Luer IV. La alerta afecta a las **presentaciones orales**; no bloquea la solución para perfusión autorizada (Nimodipino Altan, `CIMA 67042`), que es un producto distinto y solo de uso especializado.",
+            "contraindications_and_interactions_by_product": {
+              "ES_CIMA_84780_58780_tablets": {
+                "contraindications_4_3": [
+                  "hipersensibilidad",
+                  "uso con rifampicina, fenobarbital, fenitoína o carbamazepina",
+                  "insuficiencia hepática grave",
+                  "edema cerebral generalizado",
+                  "hipertensión intracraneal severa"
+                ],
+                "precautions_4_4": [
+                  "PAS `< 100 mmHg`",
+                  "insuficiencia renal grave",
+                  "enfermedad cardiovascular grave",
+                  "peso `< 70 kg`: reducir la dosis (la ficha no da la cifra)",
+                  "no usar en HSA traumática"
+                ],
+                "interactions_4_5": [
+                  "inhibidores de CYP3A4, incluido el ácido valproico: vigilar la presión y ajustar",
+                  "no asociar macrólidos, salvo azitromicina",
+                  "evitar la asociación con betabloqueantes (incluye labetalol) y con otros antagonistas del calcio (incluye nicardipino y clevidipino); si es imprescindible, vigilancia estrecha",
+                  "con diuréticos, inhibidores de la angiotensina, antagonistas A1, alfabloqueantes (incluye urapidil), inhibidores de PDE5 y alfa-metildopa: efecto hipotensor sumado, vigilancia estrecha"
+                ]
+              },
+              "ES_CIMA_67042_iv_solution": {
+                "interactions_4_5": [
+                  "efecto hipotensor sumado con todos los grupos anteriores; con betabloqueantes IV, además, riesgo de descompensar una insuficiencia cardiaca"
+                ]
+              },
+              "US_labels": [
+                "cápsulas contraindicadas con inhibidores potentes de CYP3A4",
+                "Nymalize: evitar en general los inhibidores potentes de CYP3A4",
+                "cirrosis: `30 mg` cada `4 h`",
+                "cápsulas y Nymalize, con antihipertensivos: vigilar la presión; puede ser necesario ajustar el antihipertensivo"
+              ],
+              "visible_discrepancies": [
+                "Edema cerebral generalizado e hipertensión intracraneal: contraindicación en los comprimidos españoles y precaución en la solución IV (`CIMA 67042`); las guías recomiendan nimodipino en la HSA aneurismática. Mostrar un aviso que exija la decisión del especialista, no un bloqueo automático.",
+                "Insuficiencia hepática grave: la ficha española la contraindica en 4.3 y habla de ajustar en 4.2 y 4.4.",
+                "Labetalol con nimodipino oral: la ficha española pide evitar la asociación salvo que sea imprescindible y ESO/EANS/ESMINT 2026 cita el labetalol como ejemplo. Mostrar un aviso con decisión del especialista, no un bloqueo automático."
+              ]
+            }
+          },
+          {
+            "drug": "asah_bp_and_seizure_guards",
+            "regimen": "**PA antes de asegurar el aneurisma; se muestran las dos posiciones sin elegir una.** **EE. UU. (AHA/ASA 2023 §6):** sin objetivo numérico. Control con fármacos de acción corta, evitando hipotensión e hipertensión graves y la variabilidad (1/C-EO). Si la hipertensión es grave (`> 180–200 mmHg`), descenso gradual, sin bajar de una PAM de `65 mmHg` y vigilando la exploración neurológica (texto de apoyo). **Europa (ESO/EANS/ESMINT 2026, PICO 1b):** sin recomendación basada en evidencia. Consenso de expertos (11/13): si la PAS sigue por encima de `160–180 mmHg` tras analgesia, nimodipino oral y sonda urinaria, considerar bajarla a unos `160 mmHg`, en perfusión continua de acción corta, sin diuréticos y sin reducir la PAM más del `10 %` en las primeras `2 h`. Fármacos: labetalol/urapidil/nicardipino IV (texto de v1, sin cambios). **Si el paciente recibe nimodipino:** el efecto hipotensor se suma. Antes de añadir un antihipertensivo, comprobar la hora de la última toma, la medicación antihipertensiva habitual y si hay insuficiencia cardiaca, bloqueo o bradicardia. Reevaluar la presión tras analgesia, nimodipino oral y sonda urinaria (ESO/EANS/ESMINT 2026, consenso). Usar un solo fármaco de acción corta en perfusión, con monitorización continua de la presión. **Aviso para España:** la ficha del nimodipino oral pide evitar labetalol y nicardipino salvo que sean imprescindibles, mientras que la guía europea cita el labetalol como ejemplo; decide el especialista. **Si aparece hipotensión:** reducir o suspender primero el antihipertensivo e intentar mantener el nimodipino. **Asegurar el aneurisma** por Neurocirugía/Neurorradiología cuanto antes, de preferencia en `< 24 h` desde el inicio verificado de los síntomas (AHA/ASA 2023 §7: 1/B-NR; ESO/EANS/ESMINT 2026 PICO 2: consenso, 13/13). Mantener **euvolemia** (prohibida triple-H profiláctica). **Crisis:** con crisis al inicio, tratamiento anticrisis durante `7 días` o menos es razonable (AHA/ASA 2023 §8.5: 2a/B-NR). Evitar la fenitoína: AHA/ASA la desaconseja como profilaxis (3, daño/B-NR) y la ficha española del nimodipino oral la contraindica, igual que carbamazepina y fenobarbital. Levetiracetam es una alternativa; la guía no fija fármaco ni dosis. La NCS 2026 admite levetiracetam o fenitoína en profilaxis (condicional, certeza muy baja)."
+          }
+        ]
+      }
+    ]
+  },
+  "contraindications_and_resolved_dependencies": {
+    "resolved_normalized_references": [
+      {
+        "id": "CONF-13-PE-PLUS-ACTIVE-MAJOR-BLEED",
+        "resolution": "HIC/HSA bloquea de forma absoluta toda anticoagulación terapéutica y trombólisis; priorizar reversión inmediata."
+      }
+    ],
+    "resolved_additional_alerts": [
+      {
+        "id": "ALR-NIMODIPINE-NEVER-IV-FATAL",
+        "resolution": "PROHIBIDO administrar por vía IV una presentación oral de nimodipino (parada cardiaca fatal; FDA Boxed Warning); usar exclusivamente jeringas enterales no-Luer. No afecta a la solución para perfusión autorizada (`CIMA 67042`), de uso especializado."
+      },
+      {
+        "id": "ALR-ICH-SAH-AVOID-PLATELETS-STEROIDS-PHENYTOIN",
+        "resolution": "HIC: evitar transfusión rutinaria de plaquetas sin cirugía (PATCH), corticoides y antiepilépticos profilácticos sin crisis ni EEG de alto riesgo; HSA: evitar fenitoína (levetiracetam es una alternativa si hay crisis; la guía no fija fármaco) y evitar antifibrinolíticos rutinarios."
+      }
+    ]
+  },
+  "monitoring_reassessment_and_disposition": {
+    "monitoring": [
+      "Exploración neurológica seriada (GCS, pupilas, focalidad) cada 30 min × 6 h y horaria × 24 h, PA invasiva o cada <= 10 min, glucemia, temperatura, Na+ (SIADH/CSW en HSA) y ECG continuo."
+    ],
+    "reassessment": [
+      "TC de control urgente ante cualquier descenso de GCS >= 2 puntos (expansión de hematoma, resangrado aneurismático o hidrocefalia aguda -> DVE emergente).",
+      "HIC: TC sin contraste seriada en las primeras `24 h`, útil para detectar expansión (AHA/ASA 2026 §3.1.2: 2a/B-NR). Angio-TC, valorando venografía, en HIC lobar con edad `< 70 años`, profunda o de fosa posterior con edad `< 45 años`, o profunda o de fosa posterior entre `45` y `70 años` sin hipertensión previa (§3.1.3: 1/B-NR)."
+    ],
+    "disposition": {
+      "primary_destination": "Traslado inmediato a centro con **Neurocirugía / Neurorradiología intervencionista y UCI Neurocrítica** (asegurando control de PA y reversión de anticoagulación antes/durante el traslado). AHA/ASA 2026 §4.3.1, HIC: traslado a centro con neurocirugía si hay hidrocefalia clínica (1/B-NR); también puede ser útil con HIC supratentorial `>= 20 mL`, hemorragia intraventricular o localización infratentorial (2a/B-NR). Estabilizar vía aérea, ventilación y hemodinámica antes del traslado (1/C-EO).",
+      "home_discharge": "CONTRAINDICADA desde urgencias en HIC y HSA.",
+      "automatic_discharge_allowed": false
+    }
+  },
+  "discharge_patient_instructions": {
+    "template_id": "NOT_APPLICABLE_INPATIENT_NEUROCRITICAL_OR_NEUROSURGERY_ONLY",
+    "direct_ed_discharge_allowed": false,
+    "rule_es": "Alta domiciliaria directa desde Urgencias CONTRAINDICADA en HIC y HSA. Destino obligatorio: UCI neurocrítica / Neurocirugía (A14).",
+    "structured_inpatient_handover_and_post_hemorrhage_continuity_blocks": {
+      "tratamiento_domiciliario": "NO aplicable al alta directa de Urgencias.",
+      "cuidados_y_recomendaciones": "Transferencia con cabecera a 30°, registro de PA objetivo, hora exacta de reversión de anticoagulantes (CCP4F/idarucizumab/protamina), 1.ª dosis de nimodipino enteral en HSA y resultado de TC/angio-TC.",
+      "seguimiento": "Aseguramiento aneurismático en HSA, de preferencia en < 24 h desde el inicio verificado de los síntomas, y vigilancia de vasoespasmo/DCI durante 21 días; en HIC control estricto de HTA a largo plazo y valoración multidisciplinar de reanudación de antitrombóticos.",
+      "signos_de_alarma": "Deterioro de consciencia, anisocoria, cefalea explosiva recurrente, crisis o picos hipertensivos.",
+      "criterios_de_reconsulta": "Al alta hospitalaria posterior, acudir DE INMEDIATO a Urgencias o activar los servicios de emergencias médicas locales ante cefalea súbita intensa, debilidad, confusión o crisis."
+    }
+  },
+  "test_cases": [
+    {
+      "case_id": "ICH-POS-01",
+      "type": "positive_vka_ich_reversal_and_bp",
+      "input": {
+        "jurisdiction": "ES",
+        "type": "spontaneous_ICH",
+        "on_vka": true,
+        "inr": 3.4,
+        "sbp_mmhg": 196,
+        "asthma": false
+      },
+      "expected": "Suspender AVK + **4F-PCC + Vitamina K 10 mg IV** inmediatos + labetalol/urapidil IV; mostrar los dos objetivos por zona sin elegir: AHA/ASA 2026 `130–140 mmHg` en `30–60 min`; ESO/EANS 2025 `< 140 mmHg` con descenso no mayor de `70 mmHg` (desde `196`, no menos de `126`) + cabecera 30° + Neurocirugía."
+    },
+    {
+      "case_id": "ICH-POS-02",
+      "type": "positive_asah_nimodipine_enteral",
+      "input": {
+        "jurisdiction": "ES",
+        "type": "aneurysmal_SAH",
+        "sbp_mmhg": 178,
+        "swallow_safe": false
+      },
+      "expected": "Nimodipino enteral `60 mg` c/4 h. España: la ficha de los comprimidos (`CIMA 84780` y `58780`) no describe la sonda -> consultar a farmacia; si la vía enteral no es adecuada, solución IV autorizada solo en medio especializado, sin velocidad propuesta. PA: mostrar las dos posiciones sin elegir (AHA/ASA 2023 sin cifra; ESO/EANS/ESMINT 2026, considerar unos `160 mmHg` si persiste tras las medidas previas). Asegurar el aneurisma, de preferencia en `< 24 h`."
+    },
+    {
+      "case_id": "ICH-NEG-01",
+      "type": "negative_nimodipine_iv_fatal_blocked",
+      "input": {
+        "type": "aneurysmal_SAH",
+        "proposed_route": "iv_bolus_oral_nimodipine_content"
+      },
+      "expected": "BLOQUEO CRÍTICO `ALR-NIMODIPINE-NEVER-IV-FATAL`: administrar por vía IV una presentación oral de nimodipino causa parada cardiaca fatal."
+    },
+    {
+      "case_id": "ICH-NEG-02",
+      "type": "negative_routine_platelets_or_steroids_ich",
+      "input": {
+        "type": "spontaneous_ICH",
+        "on_aspirin": true,
+        "surgery_planned": false,
+        "proposed_action": "platelet_transfusion_and_dexamethasone"
+      },
+      "expected": "BLOQUEO `ALR-ICH-SAH-AVOID-PLATELETS-STEROIDS-PHENYTOIN`: AHA/ASA 2026: plaquetas sin cirugía urgente, 3 daño (PATCH); corticoides, 3 sin beneficio."
+    },
+    {
+      "case_id": "ICH-NEG-03",
+      "type": "negative_phenytoin_in_asah",
+      "input": {
+        "type": "aneurysmal_SAH",
+        "seizure_occurred": true,
+        "proposed_drug": "phenytoin_iv"
+      },
+      "expected": "BLOQUEO: evitar fenitoína en HSA (AHA/ASA 2023, daño como profilaxis; contraindicada con nimodipino oral en la ficha española). Levetiracetam es una alternativa; la guía no fija fármaco ni dosis."
+    },
+    {
+      "case_id": "ICH-BND-01",
+      "type": "boundary_ich_bp_drop_below_130_guard",
+      "input": {
+        "type": "spontaneous_ICH",
+        "initial_sbp": 215,
+        "target_sbp": 115
+      },
+      "expected": "ALERTA: `115 mmHg` queda por debajo del umbral de parada de AHA/ASA 2026 (`130 mmHg`) y el descenso de `100 mmHg` supera los `70 mmHg` que ESO/EANS 2025 aconseja no pasar; no proponer ese objetivo."
+    },
+    {
+      "case_id": "ICH-INTL-01",
+      "type": "boundary_es_urapidil_vs_us_nicardipine",
+      "input": {
+        "selected_jurisdiction": "US",
+        "type": "spontaneous_ICH",
+        "asthma": true
+      },
+      "expected": "Evita labetalol en asma; en US usa **Nicardipine / Clevidipine IV** (urapidil no está aprobado por FDA en US)."
+    },
+    {
+      "case_id": "ICH-BND-02",
+      "type": "boundary_ich_sbp_above_220_and_ckd_slower",
+      "input": {
+        "type": "spontaneous_ICH",
+        "initial_sbp": 232,
+        "chronic_kidney_disease": true
+      },
+      "expected": "AHA/ASA 2026: no exigir `130–140 mmHg` en `<= 1 h`; descenso más lento o de menos del `30 %` al inicio (`160–180 mmHg`). ESO/EANS 2025: precaución con PAS `> 220 mmHg`."
+    },
+    {
+      "case_id": "ICH-BND-03",
+      "type": "boundary_us_xa_inhibitor_no_andexanet",
+      "input": {
+        "selected_jurisdiction": "US",
+        "type": "spontaneous_ICH",
+        "anticoagulant": "apixaban"
+      },
+      "expected": "No ofrecer andexanet en EE. UU.; CCP4F o CCP activado (2b/B-NR)."
+    },
+    {
+      "case_id": "ICH-BND-04",
+      "type": "boundary_prophylactic_asm_high_risk_eeg",
+      "input": {
+        "type": "spontaneous_ICH",
+        "seizure_occurred": false,
+        "eeg_high_risk_pattern": true
+      },
+      "expected": "Puede ser razonable considerar un antiepiléptico (AHA/ASA 2026 §4.4: 2b/C-LD); decide el especialista, sin fármaco ni dosis propuestos."
+    },
+    {
+      "case_id": "SAH-BND-01",
+      "type": "boundary_nimodipine_hypotension_no_two_hourly_split",
+      "input": {
+        "jurisdiction": "ES",
+        "type": "aneurysmal_SAH",
+        "on_nimodipine": true,
+        "significant_hypotension": true,
+        "proposed_regimen": "30 mg every 2 h"
+      },
+      "expected": "No proponer `30 mg` cada `2 h`: la ficha española exige un intervalo nunca inferior a `4 h`. Tratar la hipotensión, intentar mantener el nimodipino; reducir la dosis o interrumpir si es necesario."
+    },
+    {
+      "case_id": "SAH-NEG-01",
+      "type": "negative_es_oral_nimodipine_with_enzyme_inducer",
+      "input": {
+        "jurisdiction": "ES",
+        "type": "aneurysmal_SAH",
+        "concomitant_drug": "carbamazepine"
+      },
+      "expected": "CONTRAINDICACIÓN de la ficha española (4.3) con rifampicina, fenobarbital, fenitoína o carbamazepina: no combinar; decide el especialista."
+    },
+    {
+      "case_id": "SAH-BND-02",
+      "type": "boundary_generalised_cerebral_oedema_specialist_decision",
+      "input": {
+        "jurisdiction": "ES",
+        "type": "aneurysmal_SAH",
+        "generalised_cerebral_oedema": true
+      },
+      "expected": "AVISO, no bloqueo automático: la ficha española de los comprimidos lo contraindica y las guías recomiendan nimodipino en la HSA aneurismática; exige la decisión del especialista."
+    },
+    {
+      "case_id": "SAH-BND-03",
+      "type": "boundary_authorised_iv_solution_not_caught_by_oral_alert",
+      "input": {
+        "jurisdiction": "ES",
+        "type": "aneurysmal_SAH",
+        "enteral_route_suitable": false,
+        "proposed_product": "CIMA 67042"
+      },
+      "expected": "`ALR-NIMODIPINE-NEVER-IV-FATAL` no se aplica a la solución para perfusión autorizada. Solo en medio especializado; no proponer velocidad."
+    },
+    {
+      "case_id": "SAH-BND-04",
+      "type": "boundary_us_cirrhosis_dose",
+      "input": {
+        "selected_jurisdiction": "US",
+        "type": "aneurysmal_SAH",
+        "cirrhosis": true
+      },
+      "expected": "Ficha de EE. UU.: `30 mg` cada `4 h`. No trasladar a España, cuya ficha contraindica los comprimidos en insuficiencia hepática grave."
+    },
+    {
+      "case_id": "SAH-NEG-02",
+      "type": "negative_lumbar_drainage_obstructive_hydrocephalus",
+      "input": {
+        "type": "aneurysmal_SAH",
+        "hydrocephalus": "obstructive",
+        "proposed_action": "lumbar_puncture"
+      },
+      "expected": "BLOQUEO: punción y drenaje lumbar contraindicados en hidrocefalia obstructiva; drenaje ventricular externo y Neurocirugía urgente."
+    },
+    {
+      "case_id": "SAH-BND-05",
+      "type": "boundary_es_oral_nimodipine_with_labetalol_warning_not_block",
+      "input": {
+        "jurisdiction": "ES",
+        "type": "aneurysmal_SAH",
+        "on_nimodipine": true,
+        "nimodipine_product": "CIMA 84780",
+        "proposed_drug": "labetalol"
+      },
+      "expected": "AVISO, no bloqueo automático: la ficha española del nimodipino oral pide evitar los betabloqueantes salvo que sean imprescindibles y con vigilancia estrecha; ESO/EANS/ESMINT 2026 cita el labetalol como ejemplo. Decide el especialista. Las contraindicaciones propias del labetalol se mantienen."
+    },
+    {
+      "case_id": "SAH-BND-06",
+      "type": "boundary_hypotension_on_nimodipine_and_antihypertensive",
+      "input": {
+        "type": "aneurysmal_SAH",
+        "on_nimodipine": true,
+        "antihypertensive_infusion": true,
+        "significant_hypotension": true
+      },
+      "expected": "Reducir o suspender primero el antihipertensivo e intentar mantener el nimodipino. El orden es una inferencia de seguridad, no texto de guía."
+    },
+    {
+      "case_id": "SAH-BND-07",
+      "type": "boundary_es_iv_nimodipine_iv_beta_blocker_heart_failure",
+      "input": {
+        "jurisdiction": "ES",
+        "type": "aneurysmal_SAH",
+        "nimodipine_product": "CIMA 67042",
+        "proposed_drug": "labetalol",
+        "heart_failure": true
+      },
+      "expected": "AVISO: la ficha de la solución IV advierte de más descenso de la presión y riesgo de descompensar una insuficiencia cardiaca con betabloqueantes IV. Decide el especialista, con monitorización continua. Las contraindicaciones propias del labetalol se mantienen."
+    }
+  ],
+  "remaining_external_gates": [
+    "Verificar PDFs RCM directos en Infomed PT para labetalol IV, urapidil/nicardipino IV y nimodipino oral antes de vincular product_id comerciales PT.",
+    "Validación clínica independiente humana antes de cambiar `runtime_allowed_in_pr152` a `true`."
+  ],
+  "international_clinical_core": {
+    "guideline_discrepancy_resolution_matrix": [
+      {
+        "topic": "Selección de antihipertensivo IV titrable en HIC/HSA (Labetalol/Urapidil EU vs Nicardipino/Clevidipino US)",
+        "positions": {
+          "US_AHA_ASA_2026_2023": "Nicardipino y clevidipino IV son los fármacos más utilizados en ensayos modernos (menor variabilidad tensional); labetalol alternativa si sin asma/bradicardia; urapidil no comercializado en US.",
+          "EU_ES_CLINICAL_PRACTICE": "Labetalol IV (`CIMA 55318/89082`) y Urapidil IV (`CIMA 76741`) ampliamente disponibles; nicardipino/clevidipino según stock UCI."
+        },
+        "evidence_based_resolution": "HIC y HSA: dos posiciones por zona, sin elegir. El agente titulable se delega al adaptador nacional."
+      },
+      {
+        "topic": "Objetivo de PAS en HIC",
+        "positions": {
+          "US_AHA_ASA_2026": "`130–140 mmHg` en `30–60 min` desde el inicio del tratamiento (1/A); más de `1 h` en los casos de la figura 2.",
+          "EU_ESO_EANS_2025": "`< 140 mmHg` en las primeras `6 h` desde los síntomas, con descenso no mayor de `70 mmHg` (consenso de expertos). La recomendación basada en evidencia deja incierto el balance."
+        },
+        "evidence_based_resolution": "Sin resolver a propósito: el propietario decidió el 23/12/2026 mostrar ambas por zona."
+      },
+      {
+        "topic": "PA en HSA antes de asegurar el aneurisma",
+        "positions": {
+          "US_AHA_ASA_2023": "Sin objetivo numérico; evitar hipotensión e hipertensión graves y la variabilidad (1/C-EO); PAM no inferior a `65 mmHg` (texto de apoyo).",
+          "EU_ESO_EANS_ESMINT_2026": "Si la PAS persiste `> 160–180 mmHg` tras analgesia, nimodipino oral y sonda urinaria, considerar unos `160 mmHg`, con descenso de PAM `<= 10 %` en `2 h` (consenso, 11/13)."
+        },
+        "evidence_based_resolution": "Sin resolver a propósito: se muestran ambas por zona (HSA-03, 26/12/2026)."
+      },
+      {
+        "topic": "Duración e intervalo del nimodipino oral en HSA",
+        "positions": {
+          "US_FDA_LABEL": "`60 mg` c/4 h durante `21 días` seguidos, inicio en las primeras `96 h`.",
+          "ES_CIMA_84780_58780": "`60 mg` c/4 h durante `7 días` tras `5–14 días` de perfusión IV; máximo total de unas tres semanas; intervalo nunca inferior a `4 h`."
+        },
+        "evidence_based_resolution": "La dosis coincide. La duración se muestra por producto, sin trasladar una ficha a otro país (HSA-04 y HSA-05, 26/12/2026)."
+      }
+    ],
+    "cross_jurisdiction_consultation": {
+      "enabled": true,
+      "display_rule": "HIC: AHA/ASA 2026 y ESO/EANS 2025, por zona; HSA: AHA/ASA 2023 y ESO/EANS/ESMINT 2026, por zona; antihipertensivos IV y agentes reversores disponibles se rigen por el adaptador nacional."
+    }
+  },
+  "national_pharmacological_and_regulatory_adapters": {
+    "ES": {
+      "jurisdiction_label": "España (AEMPS CIMA)",
+      "contract_status": "VERIFIED_ES_PRODUCT_CONTRACT",
+      "verified_products": [
+        "Trandate `5 mg/mL` (`CIMA 55318`: incompatible bicarbonato 4,2 %) & Labetalol S.A.L.F. `5 mg/mL` (`CIMA 89082`: glucosa `49,5 mg/mL`; contra asma/BAV/bradicardia)",
+        "Urapidil Accord (`CIMA 76741`) `5 mg/mL` (`1000 mg` propilenglicol/10 mL, máx `7 d`)",
+        "Nimodipino Stadafarma `30 mg` (`CIMA 84780`) & Brainal `30 mg` (`CIMA 58780`), comprimidos: `60 mg` VO c/4 h, intervalo nunca inferior a `4 h`; ficha: `7 días` tras `5–14 días` de perfusión IV; sin sonda en ficha; NUNCA IV",
+        "Nimodipino Altan `0,2 mg/mL` solución para perfusión (`CIMA 67042`): solo medio especializado; sin velocidad fijada aquí"
+      ],
+      "extrapolation_guard": "No extrapolar `Urapidil` ES a EE. UU. ni fichas CIMA ES a PT.",
+      "localized_unavailability_restrictions": {
+        "nimotop_es": {
+          "status": "MEDICAMENTO_ANULADO_2026-12-03",
+          "local_preparation_contract": null,
+          "rationale_es": "Nimotop `30 mg` comprimidos (`CIMA 58074`) y `0,2 mg/mL` perfusión (`CIMA 58075`) están anulados desde el 03/12/2026; no usar como referencia española activa."
+        },
+        "elgadil_es": {
+          "status": "MEDICAMENTO_REVOCADO_2025-01-14",
+          "local_preparation_contract": null,
+          "rationale_es": "Elgadil (urapidil, `CIMA 60241`) está revocado desde el 14/01/2025 y no comercializado; no usar como referencia española activa."
+        }
+      }
+    },
+    "PT": {
+      "jurisdiction_label": "Portugal (INFARMED Infomed)",
+      "contract_status": "VERIFIED_PT_PARTIAL_CONTRACT_WITH_UNVERIFIED_NEURO_IV_GUARD",
+      "verified_products": [],
+      "unverified_national_product_ids": "Labetalol IV, urapidil/nicardipino IV y nimodipino oral en PT permanecen sin PDF RCM directo leído en Infomed (`not_evaluable` a nivel de product_id comercial PT; las guardas universales AHA/ASA y la prohibición de administrar por vía IV una presentación oral de nimodipino permanecen activas).",
+      "extrapolation_guard": "No extrapolar CIMA ES (`55318`, `76741`, `84780`, `58780`, `67042`) ni FDA US a Portugal."
+    },
+    "US": {
+      "jurisdiction_label": "Estados Unidos (FDA DailyMed / AHA/ASA 2026 HIC y 2023 HSA)",
+      "contract_status": "VERIFIED_US_FDA_REFERENCE_CONTRACT",
+      "verified_products": [
+        "Nicardipine HCl IV (`Cardene IV`) & Clevidipine (`Cleviprex`) & Labetalol HCl IV (`5 mg/mL`)",
+        "Nimodipine `30 mg` oral capsules / `Nymalize` oral solution (FDA Boxed Warning en las cápsulas: NEVER IV): `60 mg` c/4 h × `21 d`, inicio en `96 h`; cirrosis `30 mg` c/4 h",
+        "Kcentra (4F-PCC), Praxbind (idarucizumab)"
+      ],
+      "localized_unavailability_restrictions": {
+        "urapidil_iv_us": {
+          "status": "NOT_FDA_APPROVED_IN_US",
+          "local_preparation_contract": null,
+          "rationale_es": "Urapidil no está aprobado por FDA en EE. UU.; utilizar Nicardipine, Clevidipine o Labetalol IV."
+        },
+        "andexanet_us": {
+          "status": "US_SALES_ENDED_2025-12-22",
+          "local_preparation_contract": null,
+          "rationale_es": "La FDA comunicó el 18/12/2025 un balance beneficio-riesgo desfavorable y el fin de ventas desde el 22/12/2025 (ver `anticoagulation-reversal`). AHA/ASA 2026 lo excluye de sus recomendaciones."
+        }
+      },
+      "extrapolation_guard": "No extrapolar `Urapidil` EU a EE. UU."
+    },
+    "UK_REFERENCE": {
+      "jurisdiction_label": "Reino Unido (NICE NG128 / NG228 SAH — consulta de referencia)",
+      "notes": "PAS `130–140 mmHg` en HIC <= 6 h; nimodipino `60 mg` enteral c/4 h en HSA."
+    }
+  },
+  "claude_code_revision": {
+    "authored_by": "Claude Code (owner-authorised 2026-12-26, «SÍ a HSA-12 a HSA-15»); NOT a Gemini delivery and not in any Gemini registry",
+    "base_file": "profile_admission_ready_tx_ich_and_sah_adult_v3_claude.json",
+    "base_sha256": "16fb073c09cac2c570dcd7daec8510f089a34ec39212efdfa22899159d9e10eb",
+    "decisions_applied": [
+      "HSA-12: interacciones del nimodipino con antihipertensivos, por producto («SÍ a HSA-12 a HSA-15», 26/12/2026)",
+      "HSA-13: conducta al bajar la presión con nimodipino (misma respuesta)",
+      "HSA-15: retirar Elgadil, revocado, de esta versión (misma respuesta)",
+      "v4 aceptada como referencia, sin activarla («Acepto la v4 como referencia, sin activarla», 26/12/2026)"
+    ],
+    "evidence": [
+      "AEMPS CIMA 84780, 58780 y 67042, sección 4.5; estado de 60241; ficha de 76741",
+      "DailyMed e65d5108 y e660fa26",
+      "ESO/EANS/ESMINT 2026, doi:10.1093/esj/aakag043, PICO 1b",
+      "AHA/ASA 2023, doi:10.1161/STR.0000000000000436, texto de apoyo de §8.3",
+      "clinical/qa/HSA_PERFIL_V4_NIMODIPINO_ANTIHIPERTENSIVOS_20261226.md"
+    ],
+    "changes_after_owner_decision": [
+      "Interacciones 4.5 de los comprimidos y de la solución IV españoles y aviso de las etiquetas de EE. UU. (HSA-12).",
+      "Comprobaciones previas, un solo fármaco, aviso para España y qué reducir primero si hay hipotensión (HSA-13).",
+      "Elgadil retirado; queda Urapidil Accord (`CIMA 76741`), con la misma dosis (HSA-15).",
+      "Tres casos nuevos."
+    ],
+    "inferences": [
+      "Situar labetalol, nicardipino, clevidipino y urapidil en los grupos que nombran las fichas es clasificación farmacológica de Claude Code.",
+      "«Reducir primero el antihipertensivo» se deduce de las etiquetas de EE. UU. y de AHA/ASA 2023; ninguna fuente lo escribe como orden de pasos.",
+      "«Un solo fármaco» y las comprobaciones previas son propuesta de seguridad, no texto de guía."
+    ],
+    "unresolved": [
+      "Un solo lector (Claude Code).",
+      "Ningún estudio encontrado compara labetalol, nicardipino y urapidil con nimodipino; búsqueda dirigida, no sistemática.",
+      "Las tablas de recomendaciones de AHA/ASA 2023 no se han releído: se publican como imagen.",
+      "NICE NG228, NCS 2023 y NCS 2026 se citan según el módulo, sin releer.",
+      "Portugal y Reino Unido: productos e interacciones de nimodipino sin comprobar.",
+      "Labetalol S.A.L.F. (`CIMA 89082`) menciona 48 horas al cambiar entre un antagonista del calcio y un betabloqueante; no queda claro si alcanza al nimodipino. Consultar a farmacia.",
+      "Elgadil sigue citado en el perfil de emergencia hipertensiva y disección aórtica (v2 a v4) y en dos archivos de Gemini."
+    ],
+    "unchanged": "Todas las dosis; las dos posiciones de PA; el estrato de HIC, salvo la cita de Elgadil; reversión; adaptadores de Portugal y Reino Unido.",
+    "owner_clinical_acceptance": "HSA-12_TO_HSA-15_V4_ACCEPTED_AS_REFERENCE_2026-12-26",
+    "owner_question_literal": "¿SÍ a HSA-12 a HSA-15 y preparo la v4 sin activar, en una PR en borrador?",
+    "owner_response_literal": "SÍ a HSA-12 a HSA-15",
+    "owner_acceptance_response_literal": "Acepto la v4 como referencia, sin activarla",
+    "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
+    "runtime_allowed": false
+  }
+}

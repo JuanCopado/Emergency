@@ -1,3 +1,4 @@
+import {clinicalNumber,numericText,type NumericEntry} from '../lib/clinicalNumber';
 /**
  * Issue #209 · K value check (adult `potassium-emergencies`, pediatric `pediatric-electrolyte-emergencies`).
  * Owner order 07/12/2026 16:19 UTC: K 1.2 mmol/L must show the hypokalaemia alert and the complete pathway at once,
@@ -10,7 +11,7 @@ export type Population = 'adult' | 'pediatric';
 export type PotassiumUnit = 'mmol/L' | 'mEq/L' | 'other';
 export type AgeGroup = 'child' | 'neonate';
 export type HypoSeverity = 'mild' | 'moderate' | 'severe' | 'critical' | 'below_interval';
-export type PotassiumInput = { population: Population; value: string; unit: PotassiumUnit; lower: string; upper: string; weightKg?: string; ageGroup?: AgeGroup; doubtful: boolean };
+export type PotassiumInput = { population: Population; value: NumericEntry; unit: PotassiumUnit; lower: NumericEntry; upper: NumericEntry; weightKg?: NumericEntry; ageGroup?: AgeGroup; doubtful: boolean };
 export type PotassiumResult =
   | { kind: 'invalid'; issue: 'value' | 'unit' | 'interval' }
   | { kind: 'out_of_scope'; k: number }
@@ -47,21 +48,18 @@ export const pediatricWeightUnusual = (weight: number | undefined): boolean =>
   weight !== undefined && (weight < PEDIATRIC_WEIGHT_PLAUSIBLE_KG.min || weight > PEDIATRIC_WEIGHT_PLAUSIBLE_KG.max);
 
 /** Single positive-number parser for K, interval and weight, shared by the logic and the panel (Work retest 7494872663). */
-export const parsePositive = (raw: string | undefined): number | undefined => {
-  const text = (raw ?? '').trim().replace(',', '.');
-  if (!/^\d+(?:\.\d+)?$/.test(text)) return undefined;
-  const value = Number(text);
-  // Work retest 07/12: a 310-digit entry overflows to Infinity; non-finite values are rejected (K, weight, interval).
-  return Number.isFinite(value) && value > 0 ? value : undefined;
+export const parsePositive = (raw: NumericEntry | undefined,unit='',weight=false): number | undefined => {
+  const value=clinicalNumber(raw??'',{unit,minimum:weight?'1':'0',exclusiveMinimum:!weight,...(weight?{maximum:'180'}:{})});
+  return value===null?undefined:value;
 };
 
 export function checkPotassium(input: PotassiumInput): PotassiumResult {
   if (input.unit === 'other') return { kind: 'invalid', issue: 'unit' };
-  const k = parsePositive(input.value);
+  const k = parsePositive(input.value,input.unit);
   if (k === undefined) return { kind: 'invalid', issue: 'value' };
   // The interval is optional; if given it must be complete and ordered. No interval is ever assumed.
-  const hasLower = (input.lower ?? '').trim() !== '', hasUpper = (input.upper ?? '').trim() !== '';
-  const lower = parsePositive(input.lower), upper = parsePositive(input.upper);
+  const hasLower = numericText(input.lower ?? '').trim() !== '', hasUpper = numericText(input.upper ?? '').trim() !== '';
+  const lower = parsePositive(input.lower,input.unit), upper = parsePositive(input.upper,input.unit);
   // Neonates are outside the paediatric (beyond neonatal transition) pathway.
   if (input.population === 'pediatric' && input.ageGroup === 'neonate') return { kind: 'out_of_scope', k };
   // Work retest 07/12: an erroneous optional interval must not hide an alert defined by literal source thresholds.
@@ -74,7 +72,7 @@ export function checkPotassium(input: PotassiumInput): PotassiumResult {
   const interval = validInterval && !implausible;
   const flag = intervalInvalid ? ({ intervalInvalid: true } as const) : implausible ? ({ intervalImplausible: true } as const) : {};
   // mmol/L and mEq/L are identical for the monovalent K+ ion: no conversion is performed.
-  const weight = parsePositive(input.weightKg);
+  const weight = parsePositive(input.weightKg,'kg',true);
   const missing: string[] = SAFETY_DATA.filter((item) => item !== 'weight' || (input.population === 'pediatric' && weight === undefined));
   const weightFlag = input.population === 'pediatric' && pediatricWeightUnusual(weight) ? ({ weightUnusual: true } as const) : {};
   const severity = hypoSeverity(input.population, k);
@@ -94,8 +92,8 @@ export function checkPotassium(input: PotassiumInput): PotassiumResult {
 
 /** Canonical block indices (0-based, `- ` items of sectionBody) shown for each branch. */
 export const POTASSIUM_BLOCKS: Record<Population, { guide: string; general: number[]; hyper: number[]; hypo: number[] }> = {
-  adult: { guide: 'potassium-emergencies', general: [0], hyper: [1, 2, 3], hypo: [4] },
-  pediatric: { guide: 'pediatric-electrolyte-emergencies', general: [0], hyper: [1, 2, 3], hypo: [4, 5] },
+  adult: { guide: 'potassium-emergencies', general: [0], hyper: [1, 2, 3, 4, 5, 6], hypo: [7] },
+  pediatric: { guide: 'pediatric-electrolyte-emergencies', general: [0], hyper: [1, 2, 3, 4], hypo: [5, 6] },
 };
 
 /** Population fixed by the guide itself: the adult and paediatric modules are never interchangeable. */

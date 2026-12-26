@@ -5,11 +5,11 @@ import {GuideReader} from '../clinical-guides/GuideReader';
 import {getCanonicalGuide} from '../clinical-guides/canonical';
 import {resolveFast,FAST_MAX_LENGTH} from '../lib/fastResolver';
 
-export default function QuickPlan({text,lang}:{text:string;lang:string}){
+export default function QuickPlan({text,lang,weight=null}:{text:string;lang:string;/** Confirmed in FAST or typed in the note. */weight?:string|null}){
  const [picked,setPicked]=useState('');
  const pt=lang==='pt', t=(es:string,p:string)=>pt?p:es;
  if(!['es','pt'].includes(lang)||!text.trim()||text.length>FAST_MAX_LENGTH)return null;
- const q=foldPlanText(text), r=resolveFast(text), candidates=planMatches(text);
+ const q=foldPlanText(text), r=resolveFast(text,weight), candidates=planMatches(text);
  const child=r.ageMonths!==null&&r.ageMonths<216||r.ageYears!==null&&r.ageYears<18||/\b(nino|nina|crianca|pediatrico|lactante)\b/.test(q);
  const id=picked||(candidates.length===1&&!child&&!r.ambiguities.length?candidates[0]:'')||'';
  const guide=getCanonicalGuide(id);

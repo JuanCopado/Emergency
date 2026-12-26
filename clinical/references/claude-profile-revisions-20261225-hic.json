@@ -1,0 +1,34 @@
+{
+  "schema": "emergency.claude-code-profile-revisions.v1",
+  "recorded_on": "2026-12-25",
+  "authority": "HIC-10, «Si a todo», 2026-12-25: prepare a v2, not activated, keeping v1. v2 accepted as reference, not activated, «Si», 2026-12-25.",
+  "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the file it was derived from (base_file/base_sha256) byte for byte.",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "review_status": "Technical and coherence review only; not independent human clinical validation.",
+  "current_candidate": "v2 until 2026-12-26; superseded by v3 (claude-profile-revisions-20261226-hsa.json). v2 and v1 kept as history.",
+  "revisions": [
+    {
+      "profile_id": "tx-ich-and-sah-adult",
+      "tier": "P1-lote3",
+      "dir": "profile-candidates-p1-batch3",
+      "file": "profile_admission_ready_tx_ich_and_sah_adult_v2_claude.json",
+      "version": "v2",
+      "sha256": "84cb698056e6c892ae32bcb87ccc205ead14de831731f19efbe26a88a758a5d0",
+      "bytes": 26442,
+      "base_file": "profile_admission_ready_tx_ich_and_sah_adult_v1.json",
+      "base_sha256": "9ce967e7e957a34e8bfb55dbcb212e3642d53431428e026a8f27edfac8a4103f",
+      "recorded_on": "2026-12-25",
+      "decisions_applied": [
+        "HIC-10: preparar una v2 sin activar del perfil, conservando la v1 («Si a todo», 25/12/2026)",
+        "HIC-10: v2 aceptada como referencia, sin activarla («Si», 25/12/2026)"
+      ],
+      "owner_clinical_acceptance": "HIC-10_V2_ACCEPTED_AS_REFERENCE_2026-12-25",
+      "record": "clinical/qa/HIC_AHA_2026_SEGUNDA_LECTURA_20261225.md",
+      "owner_question_literal": "¿Aceptas la v2 del perfil de HIC y HSA como referencia, sin activarla?",
+      "owner_request_literal": "Si a todo",
+      "owner_response_literal": "Si"
+    }
+  ]
+}

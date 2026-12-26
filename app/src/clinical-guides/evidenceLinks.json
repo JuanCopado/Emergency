@@ -1,4 +1,118 @@
 {
+  "hypertensive-emergencies": [
+    [
+      "4907177b90618c",
+      "https://cima.aemps.es/cima/dochtml/ft/55318/FT_55318.html",
+      "España · AEMPS 55318 §§4.2–4.5 · Labetalol IV.",
+      "Espanha · AEMPS 55318 §§4.2–4.5 · Labetalol IV."
+    ],
+    [
+      "f4975407476d07",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6cb2c117-584c-4440-acfb-e4b1af4dc509",
+      "EE. UU. · DailyMed · Labetalol IV, contraindicaciones y administración.",
+      "EUA · DailyMed · Labetalol IV, contraindicações e administração."
+    ],
+    [
+      "60d6ffca1461da",
+      "https://cima.aemps.es/cima/dochtml/ft/60975/FT_60975.html",
+      "AEMPS 60975 §§4.1–4.5 · Vasonase",
+      "AEMPS 60975 §§4.1–4.5 · Vasonase"
+    ],
+    [
+      "7b5474d581e05f",
+      "https://cima.aemps.es/cima/dochtml/ft/57127/FT_57127.html",
+      "AEMPS 57127 §§4.1–4.5 · Solinitrina Fuerte",
+      "AEMPS 57127 §§4.1–4.5 · Solinitrina Fuerte"
+    ],
+    [
+      "46fb0277f37188",
+      "https://cima.aemps.es/cima/dochtml/ft/72608/FichaTecnica_72608.html",
+      "AEMPS 72608 §§4.1–4.5 · Brevibloc 10 mg/mL",
+      "AEMPS 72608 §§4.1–4.5 · Brevibloc 10 mg/mL"
+    ]
+  ],
+  "tension-pneumothorax": [
+    [
+      "83ac2b975f48e9",
+      "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf#page=32",
+      "ERC 2025 · Parada traumática y descompresión torácica, p. 32.",
+      "ERC 2025 · Paragem traumática e descompressão torácica, p. 32."
+    ],
+    [
+      "b8157262f7b2f1",
+      "https://www.brit-thoracic.org.uk/document-library/clinical-statements/pleural-procedures/clinical-statement-on-pleural-procedures",
+      "BTS · Fijación y control tras drenaje pleural.",
+      "BTS · Fixação e controlo após drenagem pleural."
+    ],
+    [
+      "e181f46faf8453",
+      "https://www.nice.org.uk/guidance/ng39/chapter/recommendations",
+      "NICE NG39 · Management of chest trauma",
+      "NICE NG39 · Management of chest trauma"
+    ]
+  ],
+  "cns-infection": [
+    [
+      "c4a25c83a19d11",
+      "https://academic.oup.com/cid/article/47/3/303/313455",
+      "IDSA 2008, recomendación 21. Aciclovir empírico en sospecha de encefalitis mientras se estudia la causa.",
+      "IDSA 2008, recomendação 21. Aciclovir empírico na suspeita de encefalite enquanto se investiga a causa."
+    ],
+    [
+      "df183fdac2172b",
+      "https://cima.aemps.es/cima/dochtml/ft/81361/FT_81361.html",
+      "España · AEMPS, aciclovir Hikma IV, apartados 4.2 y 4.4. Ajuste renal, hidratación y precauciones del producto.",
+      "Espanha · AEMPS, aciclovir Hikma IV, secções 4.2 e 4.4. Ajuste renal, hidratação e precauções do medicamento."
+    ],
+    [
+      "0e8b5a9b94b387",
+      "https://cima.aemps.es/cima/dochtml/ft/62637/FichaTecnica_62637.html",
+      "AEMPS 62637 §§4.2–4.5, 6.6 · Ceftriaxona Normon",
+      "AEMPS 62637 §§4.2–4.5, 6.6 · Ceftriaxona Normon"
+    ],
+    [
+      "e1baa425d5e771",
+      "https://cdn.who.int/media/docs/default-source/crs-crr/epiwin_bacterial-meningitis-toolkit.pdf#page=31",
+      "WHO · Bacterial meningitis toolkit · IV antibiotic dosing",
+      "WHO · Bacterial meningitis toolkit · IV antibiotic dosing"
+    ],
+    [
+      "a834fa234876c2",
+      "https://www.nice.org.uk/guidance/ng240/chapter/Recommendations",
+      "NICE NG240 · Antibiotic allergy",
+      "NICE NG240 · Antibiotic allergy"
+    ],
+    [
+      "0311653bed27e8",
+      "https://cdn.who.int/media/docs/default-source/crs-crr/epiwin_bacterial-meningitis-toolkit.pdf#page=33",
+      "WHO · Bacterial meningitis toolkit · Adjunctive corticosteroids",
+      "WHO · Bacterial meningitis toolkit · Adjunctive corticosteroids"
+    ],
+    [
+      "97cbd2d339f072",
+      "https://cima.aemps.es/cima/dochtml/ft/91126/FT_91126.html",
+      "AEMPS 91126 §§4.2–4.3 · Ampicilina Noridem",
+      "AEMPS 91126 §§4.2–4.3 · Ampicilina Noridem"
+    ],
+    [
+      "3c45c2a89b4c0e",
+      "https://cima.aemps.es/cima/dochtml/ft/85651/FT_85651.html",
+      "AEMPS 85651 §§4.1–4.6, 6.6 · Vancomicina Normon",
+      "AEMPS 85651 §§4.1–4.6, 6.6 · Vancomicina Normon"
+    ],
+    [
+      "2c2ea25f431fd3",
+      "https://cima.aemps.es/cima/dochtml/ft/67282/FT_67282.html",
+      "AEMPS 67282 §§4.1–4.6, 6.6 · Vancomicina Sala",
+      "AEMPS 67282 §§4.1–4.6, 6.6 · Vancomicina Sala"
+    ],
+    [
+      "60ce749d6183cf",
+      "https://cima.aemps.es/cima/dochtml/ft/78672/FT_78672.html",
+      "AEMPS 78672 §§4.1–4.6, 6.6 · Vancomicina MIP",
+      "AEMPS 78672 §§4.1–4.6, 6.6 · Vancomicina MIP"
+    ]
+  ],
   "musculoskeletal-xray": [
     [
       "1e3b4660c7660a",
@@ -10,9 +124,9 @@
   "spontaneous-intracerebral-hemorrhage": [
     [
       "f74a2fcf18dc20",
-      "https://www.heart.org/en/-/media/Files/Professional/Quality-Improvement/Hemorrhagic--Stroke/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-ICH-Clinical-Update-Slides.pdf#page=12",
-      "AHA/ASA. Rango de presión sistólica en hemorragia intracerebral espontánea leve o moderada. No extrapolar a casos graves.",
-      "AHA/ASA. Intervalo de pressão sistólica na hemorragia intracerebral espontânea ligeira ou moderada. Não extrapolar para casos graves."
+      "https://doi.org/10.1161/STR.0000000000000541",
+      "AHA/ASA 2026. Objetivo de presión sistólica en hemorragia intracerebral espontánea. Pautas aparte para presión muy alta y casos graves.",
+      "AHA/ASA 2026. Alvo de pressão sistólica na hemorragia intracerebral espontânea. Orientações próprias para pressão muito alta e casos graves."
     ],
     [
       "15991c7d3f2fbe",
@@ -22,15 +136,15 @@
     ],
     [
       "260143d6506991",
-      "https://www.heart.org/-/media/CPR2-Files/Private/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-Intracerebral-Hemorrhage-1.pdf#page=42",
-      "Criterios de evacuación urgente en hemorragia cerebelosa, incluido el volumen.",
-      "Critérios de evacuação urgente na hemorragia cerebelosa, incluindo o volume."
+      "https://doi.org/10.1161/STR.0000000000000541",
+      "AHA/ASA 2026. Criterios de evacuación urgente en hemorragia cerebelosa, incluido el volumen.",
+      "AHA/ASA 2026. Critérios de evacuação urgente na hemorragia cerebelosa, incluindo o volume."
     ],
     [
       "525a6f477d1d57",
-      "https://professional.heart.org/-/media/Files/Professional/Quality-Improvement/Hemorrhagic--Stroke/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-ICH-Clinical-Update-Slides.pdf#page=18",
-      "Compresión neumática desde el diagnóstico y momento de valorar profilaxis farmacológica.",
-      "Compressão pneumática desde o diagnóstico e momento de ponderar profilaxia farmacológica."
+      "https://doi.org/10.1161/STR.0000000000000541",
+      "AHA/ASA 2026. Compresión neumática desde el diagnóstico y momento de valorar profilaxis farmacológica.",
+      "AHA/ASA 2026. Compressão pneumática desde o diagnóstico e momento de ponderar profilaxia farmacológica."
     ]
   ],
   "pulmonary-embolism": [
@@ -103,6 +217,120 @@
       "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
       "RCUK 2025 · Amiodarona · tercera y quinta descargas",
       "RCUK 2025 · Amiodarona · terceiro e quinto choques"
+    ],
+    [
+      "53a149d96f60a0",
+      "https://doi.org/10.1016/j.resuscitation.2025.110769",
+      "Europa · ERC 2025 Adult ALS; secciones citadas por rama",
+      "Europa · ERC 2025 Adult ALS · original"
+    ],
+    [
+      "7c34e8704a9933",
+      "https://doi.org/10.1161/CIR.0000000000001369",
+      "Estados Unidos · AHA 2025 Part 7, BLS adulto",
+      "Estados Unidos · AHA 2025 Part 7 · original"
+    ],
+    [
+      "e2c8ae616da576",
+      "https://doi.org/10.1161/CIR.0000000000001376",
+      "Estados Unidos · AHA 2025 Part 9, ALS adulto",
+      "Estados Unidos · AHA 2025 Part 9 · original"
+    ],
+    [
+      "3f0a96a5955846",
+      "https://doi.org/10.1161/CIR.0000000000001380",
+      "Estados Unidos · AHA 2025 Part 10, circunstancias especiales",
+      "Estados Unidos · AHA 2025 Part 10 · original"
+    ],
+    [
+      "8e803dffbe5793",
+      "https://doi.org/10.1016/j.resuscitation.2025.110809",
+      "Europa · ERC–ESICM 2025 cuidados posparada",
+      "Europa · ERC–ESICM 2025 pós-paragem · original"
+    ],
+    [
+      "4a9c5b942af169",
+      "https://www.erc.edu/media/wrhj5sye/gl2025-04-bls-e.pdf",
+      "Europa · ERC 2025 Adult BLS · pp. 4–5, 17",
+      "Europa · ERC 2025 Adult BLS · pp. 4–5, 17 · original"
+    ],
+    [
+      "c7863df31c71f6",
+      "https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf",
+      "Europa · ERC 2025 Special Circumstances · pasajes por rama",
+      "Europa · ERC 2025 Special Circumstances · pasajes por rama · original"
+    ],
+    [
+      "3f9b43f1d0ca5f",
+      "https://doi.org/10.1016/j.resuscitation.2025.110734",
+      "Europa · ERC 2025 Ethics · pp. 4, 9–10",
+      "Europa · ERC 2025 Ethics · pp. 4, 9–10 · original"
+    ],
+    [
+      "78416c279d4ba1",
+      "https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf",
+      "Europa · ERC 2025 First Aid · pp. 7, 9",
+      "Europa · ERC 2025 First Aid · pp. 7, 9 · original"
+    ],
+    [
+      "bf15d148585eec",
+      "https://www.erc.edu/media/atqopqm4/gl2025-07-post-resus-e.pdf",
+      "Europa · ERC–ESICM 2025 Post-Resuscitation Care · pasajes por rama",
+      "Europa · ERC–ESICM 2025 Post-Resuscitation Care · pasajes por rama · original"
+    ],
+    [
+      "6d56e24266ad71",
+      "https://www.resus.org.uk/print/pdf/node/36441",
+      "Reino Unido · RCUK 2025 Post-resuscitation care · pp. 2–10",
+      "Reino Unido · RCUK 2025 Post-resuscitation care · pp. 2–10 · original"
+    ],
+    [
+      "366b52c8f24c2a",
+      "https://www.resus.org.uk/print/pdf/node/36437",
+      "Reino Unido · RCUK 2025 Adult BLS · p. 6",
+      "Reino Unido · RCUK 2025 Adult BLS · p. 6 · original"
+    ],
+    [
+      "69e4f619c248ed",
+      "https://www.resus.org.uk/print/pdf/node/36442",
+      "Reino Unido · RCUK 2025 Special Circumstances · pasajes por rama",
+      "Reino Unido · RCUK 2025 Special Circumstances · pasajes por rama · original"
+    ],
+    [
+      "7dbb7022688be2",
+      "https://www.resus.org.uk/print/pdf/node/36438",
+      "Reino Unido · RCUK 2025 Adult ALS · pp. 4–6",
+      "Reino Unido · RCUK 2025 Adult ALS · pp. 4–6 · original"
+    ],
+    [
+      "33ed711cd617f8",
+      "https://www.resus.org.uk/print/pdf/node/36444",
+      "Reino Unido · RCUK 2025 Ethics · p. 5",
+      "Reino Unido · RCUK 2025 Ethics · p. 5 · original"
+    ],
+    [
+      "1eb84b0943f10c",
+      "https://www.resus.org.uk/print/pdf/node/36662",
+      "Reino Unido · RCUK 2025 First Aid · p. 7",
+      "Reino Unido · RCUK 2025 First Aid · p. 7 · original"
+    ],
+    [
+      "04273bbbb6928a",
+      "https://doi.org/10.1016/j.resuscitation.2026.111313",
+      "Europa · corrección ERC Adult ALS 2026 · p. 1; sin cambio de pautas de este módulo",
+      "Europa · corrección ERC Adult ALS 2026 · p. 1; sin cambio de pautas de este módulo · original"
+    ],
+    [
+      "9a576c8ea6af78",
+      "https://doi.org/10.1016/j.resuscitation.2026.111314",
+      "Europa · corrección ERC Special Circumstances 2026 · pp. 1–2, figura 5",
+      "Europa · corrección ERC Special Circumstances 2026 · pp. 1–2, figura 5 · original"
+    ],
+    [
+      "045177b9ad693e",
+      "https://doi.org/10.1016/j.resuscitation.2026.111315",
+      "Europa · corrección ERC–ESICM 2026 · pp. 1–2, figura 3",
+      "Europa · corrección ERC–ESICM 2026 · pp. 1–2, figura 3 · original"
     ]
   ],
   "sodium-emergencies": [
@@ -151,7 +379,7 @@
       "UKKA 16.2. Sal de cálcio e equivalência na toxicidade eletrocardiográfica por hipercaliemia."
     ],
     [
-      "08b41f51d40574",
+      "b7f77d8a0d0075",
       "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf#page=14",
       "UKKA 16.3. Insulina soluble y glucosa en hiperpotasemia grave, con vigilancia de hipoglucemia.",
       "UKKA 16.3. Insulina solúvel e glicose na hipercaliemia grave, com vigilância da hipoglicemia."
@@ -167,6 +395,18 @@
       "https://sps.nhs.uk/articles/hypokalaemia/",
       "Reposición de potasio en adultos. Selección de vía y precauciones con la vía IV.",
       "Reposição de potássio em adultos. Escolha da via e precauções com a via IV."
+    ],
+    [
+      "ea5f6a90441f24",
+      "https://cima.aemps.es/cima/dochtml/ft/60354",
+      "KCl IV Braun 2 mEq/ml · España · AEMPS 60354 §4.3. Contraindicado con función renal disminuida u oliguria postoperatoria.",
+      "KCl IV Braun 2 mEq/ml · Espanha · AEMPS 60354 §4.3. Contraindicado em caso de função renal diminuída ou oligúria pós-operatória."
+    ],
+    [
+      "00d164a1b9652e",
+      "https://cima.aemps.es/cima/dochtml/ft/61371/FT_61371.htm",
+      "KCl IV Meinsol 2 mEq/ml · España · AEMPS 61371 §§4.2–4.4. Reducir la dosis en alteración renal. Garantizar y monitorizar la diuresis.",
+      "KCl IV Meinsol 2 mEq/ml · Espanha · AEMPS 61371 §§4.2–4.4. Reduzir a dose em caso de compromisso renal. Garantir e monitorizar a diurese."
     ]
   ],
   "calcium-magnesium-emergencies": [
@@ -519,70 +759,142 @@
   ],
   "pediatric-dka": [
     [
-      "1fab7b460d0788",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Tríada diagnóstica pediátrica",
-      "RCH · Tríade diagnóstica pediátrica"
+      "adfb792ff6da4a",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · Diagnóstico pediátrico",
+      "ISPAD 2026 · Diagnóstico pediátrico"
     ],
     [
-      "56a124aa9e36d5",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Expansión inicial con signos de hipoperfusión",
-      "RCH · Expansão inicial com sinais de hipoperfusão"
+      "6e70b4f3c81506",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §3 · Gravedad",
+      "ISPAD 2026 · §3 · Gravidade"
     ],
     [
-      "e631d1b9284458",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Potasio, diuresis y límites de reposición",
-      "RCH · Potássio, diurese e limites de reposição"
+      "e270b4d023b6f3",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · Evaluación y criterios de cuidados intensivos",
+      "ISPAD 2026 · Avaliação e critérios de cuidados intensivos"
     ],
     [
-      "bcef1aff7b1a3b",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Insulina tras la primera hora de hidratación",
-      "RCH · Insulina após a primeira hora de hidratação"
+      "bc472b6ed08540",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.3.1 · Expansión sin shock",
+      "ISPAD 2026 · §5.3.1 · Expansão sem choque"
     ],
     [
-      "ea5415ebc68793",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Concentraciones de insulina y preparación para bomba",
-      "RCH · Concentrações de insulina e preparação para bomba"
+      "64b57ede793366",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.3.2 · Shock y reevaluación",
+      "ISPAD 2026 · §5.3.2 · Choque e reavaliação"
     ],
     [
-      "333fe90006a7bd",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Aporte de glucosa según glucemia y acidosis",
-      "RCH · Aporte de glicose conforme glicemia e acidose"
+      "9a68d15b1f3d63",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.3.3 · Déficit y mantenimiento",
+      "ISPAD 2026 · §5.3.3 · Défice e manutenção"
     ],
     [
-      "5a95c656d828e1",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Hipoglucemia durante el tratamiento",
-      "RCH · Hipoglicemia durante o tratamento"
+      "90a06e6a5bc7f2",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.3.4, tabla 2 · Potasio al ingreso y durante el tratamiento",
+      "ISPAD 2026 · §5.3.4, tabela 2 · Potássio na admissão e durante o tratamento"
     ],
     [
-      "9513367f010ba4",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Corrección del sodio por glucemia",
-      "RCH · Correção do sódio pela glicemia"
+      "9074ee33f0eff5",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · Fosfato",
+      "ISPAD 2026 · Fosfato"
     ],
     [
-      "595db4a187d62c",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Sospecha de lesión cerebral y terapia hiperosmolar",
-      "RCH · Suspeita de lesão cerebral e terapêutica hiperosmolar"
+      "b980e6e383283c",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.4 · Insulina IV sin bolo",
+      "ISPAD 2026 · §5.4 · Insulina IV sem bólus"
     ],
     [
-      "304b07afffdd1a",
-      "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Transición a insulina rápida subcutánea",
-      "RCH · Transição para insulina rápida subcutânea"
+      "fd85d04b6241f2",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.4.5 · Aporte de glucosa",
+      "ISPAD 2026 · §5.4.5 · Aporte de glicose"
     ],
     [
-      "cb47cdd342a3f8",
+      "9a3bb03f58595c",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.5 · Límites del bicarbonato",
+      "ISPAD 2026 · §5.5 · Limites do bicarbonato"
+    ],
+    [
+      "852fa7e27a4378",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · Vigilancia metabólica y neurológica",
+      "ISPAD 2026 · Vigilância metabólica e neurológica"
+    ],
+    [
+      "044fc4f3b356d4",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · Suplemento 5 · Fórmulas",
+      "ISPAD 2026 · Suplemento 5 · Fórmulas"
+    ],
+    [
+      "ba88eb250dd378",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §7.2.1 · Lesión cerebral",
+      "ISPAD 2026 · §7.2.1 · Lesão cerebral"
+    ],
+    [
+      "d655eb28a4ebf2",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §§5.4 y 5.6 · Resolución",
+      "ISPAD 2026 · §§5.4 e 5.6 · Resolução"
+    ],
+    [
+      "d574c051d6bad5",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 · §5.6 · Transición a insulina SC o bomba",
+      "ISPAD 2026 · §5.6 · Transição para insulina SC ou bomba"
+    ],
+    [
+      "9fa9a786a1558b",
       "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
-      "RCH · Control de potasio y solapamiento de insulina rápida",
-      "RCH · Vigilância do potássio e sobreposição de insulina rápida"
+      "RCH 2025 · Hipoglucemia, consulta por sodio y preparación alternativa de la bomba",
+      "RCH 2025 · Hipoglicemia, discussão do sódio e preparação alternativa da bomba"
+    ],
+    [
+      "fdcf3b87b983ff",
+      "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+      "NICE NG18 · Posición británica, en actualización · no mezclar con ISPAD",
+      "NICE NG18 · Posição britânica, em atualização · não misturar com a ISPAD"
+    ],
+    [
+      "a7244aac68d50a",
+      "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+      "NICE NG18 §1.4 · Diagnóstico y gravedad",
+      "NICE NG18 §1.4 · Diagnóstico e gravidade"
+    ],
+    [
+      "40e6ee36d65144",
+      "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+      "NICE NG18 §1.4 · Fluidos",
+      "NICE NG18 §1.4 · Fluidos"
+    ],
+    [
+      "a4e48470d5f0a5",
+      "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+      "NICE NG18 §1.4 · Potasio, sodio y bicarbonato",
+      "NICE NG18 §1.4 · Potássio, sódio e bicarbonato"
+    ],
+    [
+      "edc926b50d1fd5",
+      "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+      "NICE NG18 §1.4 · Insulina y glucosa",
+      "NICE NG18 §1.4 · Insulina e glicose"
+    ],
+    [
+      "8a789b4514c997",
+      "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+      "NICE NG18 §1.4 · Vigilancia, edema cerebral e hipopotasemia",
+      "NICE NG18 §1.4 · Vigilância, edema cerebral e hipocaliemia"
     ]
   ],
   "pediatric-sepsis": [
@@ -665,6 +977,60 @@
       "https://www.rch.org.au/clinicalguide/guideline_index/Sickle_cell_disease/",
       "Dolor vasooclusivo. Morfina IV por dosis. La cita no fija un calendario automático de repetición.",
       "Dor vaso-oclusiva. Morfina IV por dose. A referência não define um esquema automático de repetição."
+    ],
+    [
+      "aef5aca2419798",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022858/",
+      "Guía internacional 2023 · Neutropenia febril, tratamiento inicial · posición distinta de RCH",
+      "Orientação internacional 2023 · Neutropenia febril, tratamento inicial · posição distinta da RCH"
+    ],
+    [
+      "c5c44c98231ee6",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022858/",
+      "Guía internacional 2023 · Ajuste y suspensión del antibiótico · decide oncología",
+      "Orientação internacional 2023 · Ajuste e suspensão do antibiótico · decide a oncologia"
+    ],
+    [
+      "34adc38e2a2ca3",
+      "https://doi.org/10.1111/bjh.70092",
+      "BSH 2025 · Lisis tumoral en niños · definición y prevención",
+      "BSH 2025 · Lise tumoral em crianças · definição e prevenção"
+    ],
+    [
+      "a23305e84bc8ed",
+      "https://doi.org/10.1111/bjh.70092",
+      "BSH 2025 · Lisis tumoral establecida en niños · hidratación y rasburicasa",
+      "BSH 2025 · Lise tumoral estabelecida em crianças · hidratação e rasburicase"
+    ],
+    [
+      "ef3700ff417e37",
+      "https://www.england.nhs.uk/wp-content/uploads/2025/09/Harm-from-delayed-administration-of-rasburicase-for-tumour-lysis-syndrome-NatPSA-2025-005-NHSPS.pdf",
+      "NHS England NatPSA/2025/005 · Daño por retraso de la rasburicasa",
+      "NHS England NatPSA/2025/005 · Dano por atraso da rasburicase"
+    ],
+    [
+      "ce0ea06122bc17",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123041/",
+      "Guía francesa 2025 · Crisis vasooclusiva en niños · analgesia, líquidos y oxígeno",
+      "Orientação francesa 2025 · Crise vaso-oclusiva em crianças · analgesia, fluidos e oxigénio"
+    ],
+    [
+      "944d235432bc30",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123041/",
+      "Guía francesa 2025 · Síndrome torácico agudo en niños",
+      "Orientação francesa 2025 · Síndrome torácica aguda em crianças"
+    ],
+    [
+      "e8eef4c7f23e3c",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123041/",
+      "Guía francesa 2025 · Transfusión, secuestro esplénico, ictus y priapismo",
+      "Orientação francesa 2025 · Transfusão, sequestração esplénica, AVC e priapismo"
+    ],
+    [
+      "6565b8e654f2bb",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13487680/",
+      "McMaster 2026 · Hemorragia crítica en trombocitopenia inmune, niños",
+      "McMaster 2026 · Hemorragia crítica na trombocitopenia imune, crianças"
     ]
   ],
   "pediatric-drowning-hypothermia": [
@@ -811,6 +1177,30 @@
       "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
       "Plan individual, control de glucemia y límite de aumento de sodio en 24 horas. La cita no compara regímenes de otros centros.",
       "Plano individual, controlo da glicemia e limite de subida do sódio em 24 horas. A referência não compara esquemas de outros centros."
+    ],
+    [
+      "4504e09f92a632",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646833/",
+      "BSPED 2023 · Hidrocortisona por edad o peso, Reino Unido · no mezclar con RCH",
+      "BSPED 2023 · Hidrocortisona por idade ou peso, Reino Unido · não misturar com RCH"
+    ],
+    [
+      "42f3248dbcb2bf",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646833/",
+      "BSPED 2023 · Glucosa, bolo y mantenimiento en crisis suprarrenal",
+      "BSPED 2023 · Glicose, bólus e manutenção na crise suprarrenal"
+    ],
+    [
+      "f864e10fc6ccc6",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/",
+      "RCH · Tramos de edad de la hidrocortisona · hueco entre 2 y 3 años",
+      "RCH · Faixas etárias da hidrocortisona · lacuna entre 2 e 3 anos"
+    ],
+    [
+      "276f5a2c52ca0f",
+      "https://cima.aemps.es/cima/dochtml/ft/28824/FT_28824.html",
+      "Ficha española · Actocortina 75 mg · contenido real de hidrocortisona",
+      "Ficha espanhola · Actocortina 75 mg · teor real de hidrocortisona"
     ]
   ],
   "pediatric-burns": [
@@ -979,19 +1369,19 @@
       "Choque hemorrágico. Limite de cristaloides e prioridade dos componentes sanguíneos assim que disponíveis."
     ],
     [
-      "e561f06ee3dae0",
+      "9098fb81d43745",
       "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
       "NICE CG84 · Menores de 5 años · rehidratación oral",
       "NICE CG84 · Menores de 5 anos · reidratação oral"
     ],
     [
-      "5b6965dc1ee89c",
+      "6e4de2d0145c9c",
       "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
       "NICE CG84 §1.3.3 · Menores de 5 años · choque y reevaluación",
       "NICE CG84 §1.3.3 · Menores de 5 anos · choque e reavaliação"
     ],
     [
-      "7b068a5fb9d285",
+      "0c342e71110753",
       "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
       "NICE CG84 §1.3.3 · Menores de 5 años · reposición IV sin hipernatremia",
       "NICE CG84 §1.3.3 · Menores de 5 anos · reposição IV sem hipernatremia"
@@ -1009,16 +1399,16 @@
       "RCH · Limite de descida do sódio na hipernatremia"
     ],
     [
-      "1a46f7f654e4b7",
+      "20abf9c37a409a",
       "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
       "NICE NG29 · Hiponatremia aguda sintomática · NaCl al 2,7 %",
       "NICE NG29 · Hiponatremia aguda sintomática · NaCl a 2,7 %"
     ],
     [
-      "9bf39f5411146f",
-      "https://www.ispad.org/static/6dd62eae-c8cb-4b4a-84e1efc768505746/Ch11PediatricDiabetes.pdf#page=2",
-      "Cetoacidosis diabética. Secuencia de líquidos antes de la insulina, duración del bolo y reposición posterior. No verifica los umbrales específicos del RCH.",
-      "Cetoacidose diabética. Sequência de fluidos antes da insulina, duração do bólus e reposição posterior. Não verifica os limiares específicos do RCH."
+      "e9bbbb2233e753",
+      "https://doi.org/10.1159/hrp/adaag078",
+      "ISPAD 2026 §§5.3–5.4 · Líquidos específicos de la CAD pediátrica",
+      "ISPAD 2026 §§5.3–5.4 · Fluidos específicos da CAD pediátrica"
     ],
     [
       "3a257ea9087886",
@@ -1043,6 +1433,24 @@
       "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-the-management-of-sepsis-and-septic-shock-in",
       "SSC pediátrica 2026 · Bolos según hipotensión y acceso a UCI",
       "SSC pediátrica 2026 · Bólus conforme hipotensão e acesso a cuidados intensivos"
+    ],
+    [
+      "7025f15de85c55",
+      "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
+      "NICE CG84 · Menores de 5 años · riesgo de recaída, antibióticos y antidiarreicos",
+      "NICE CG84 · Menores de 5 anos · risco de recidiva, antibióticos e antidiarreicos"
+    ],
+    [
+      "ce12f8b5ac9a4b",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 §1.6 · Hipernatremia durante fluidoterapia IV (y CG84 §1.3.3 en gastroenteritis)",
+      "NICE NG29 §1.6 · Hipernatremia durante fluidoterapia IV (e CG84 §1.3.3 na gastroenterite)"
+    ],
+    [
+      "943585b4bdb426",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 §1.4 · Volumen habitual de mantenimiento en 24 horas",
+      "NICE NG29 §1.4 · Volume habitual de manutenção em 24 horas"
     ]
   ],
   "pediatric-electrolyte-emergencies": [
@@ -1077,7 +1485,7 @@
       "RCH · Magnésio por via oral e intravenosa"
     ],
     [
-      "6a34c47a60be06",
+      "67f3a0efba9861",
       "https://www.medicines.org.uk/emc/product/6264/smpc",
       "Ficha británica · Gluconato cálcico al 10 % en hipocalcemia sintomática",
       "Ficha britânica · Gluconato de cálcio a 10 % na hipocalcemia sintomática"
@@ -1099,6 +1507,12 @@
       "https://www.rch.org.au/clinicalguide/guideline_index/hypoglycaemia_guideline/",
       "RCH · Hipoglucemia grave, glucosa intravenosa",
       "RCH · Hipoglicemia grave, glicose intravenosa"
+    ],
+    [
+      "ba38e73603fe83",
+      "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "NICE NG29 §1.7 · Límite de ascenso del sodio tras resolverse los síntomas",
+      "NICE NG29 §1.7 · Limite de subida do sódio após resolução dos sintomas"
     ]
   ],
   "pediatric-blood-transfusion-major-hemorrhage": [
@@ -1205,6 +1619,12 @@
       "https://www.nice.org.uk/guidance/ng254/resources/suspected-sepsis-in-under-16s-recognition-diagnosis-and-early-management-pdf-66144017065669#page=34",
       "NG254. Límite de 250 mL por bolo y ajuste por enfermedad cardiaca o renal.",
       "NG254. Limite de 250 mL por bólus e ajuste por doença cardíaca ou renal."
+    ],
+    [
+      "729819b3e02fac",
+      "https://www.who.int/publications/i/item/9789240103412",
+      "OMS 2024 · Diarrea hasta los 10 años · cinc, antibióticos, probióticos y SRO",
+      "OMS 2024 · Diarreia até aos 10 anos · zinco, antibióticos, probióticos e SRO"
     ]
   ],
   "pediatric-shock": [
@@ -1428,21 +1848,21 @@
   "copd-exacerbation": [
     [
       "fda5cc861138a0",
-      "https://goldcopd.org/wp-content/uploads/2025/11/GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV.pdf#page=44",
-      "GOLD. Broncodilatadores de acción corta como tratamiento inicial de la exacerbación.",
-      "GOLD. Broncodilatadores de curta duração como tratamento inicial da exacerbação."
+      "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=125",
+      "GOLD 2027. Broncodilatadores de acción corta como tratamiento inicial de la exacerbación.",
+      "GOLD 2027. Broncodilatadores de curta duração como tratamento inicial da exacerbação."
     ],
     [
       "67f74b1cf1f1ca",
-      "https://goldcopd.org/wp-content/uploads/2026/03/GOLD-2026-guidelines-SPANISH-full-version_Final_WMV.pdf#page=115",
-      "GOLD 2026. Equivalente de prednisona y duración del ciclo en la exacerbación de EPOC.",
-      "GOLD 2026. Equivalente de prednisona e duração do ciclo na exacerbação da DPOC."
+      "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=125",
+      "GOLD 2027. Equivalente de prednisona y duración del ciclo en la exacerbación de EPOC.",
+      "GOLD 2027. Equivalente de prednisona e duração do ciclo na exacerbação da DPOC."
     ],
     [
       "f5afe34069a3fe",
-      "https://goldcopd.org/wp-content/uploads/2025/11/GOLD-REPORT-2026-v1.2-20Nov2025_WMV.pdf#page=115",
-      "GOLD 2026. Combinación de síntomas que incluye esputo purulento para considerar antibiótico. No selecciona el producto local.",
-      "GOLD 2026. Combinação de sintomas incluindo expetoração purulenta para ponderar antibiótico. Não seleciona o produto local."
+      "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=126",
+      "GOLD 2027. Combinación de síntomas que incluye esputo purulento para considerar antibiótico. No selecciona el producto local.",
+      "GOLD 2027. Combinação de sintomas incluindo expetoração purulenta para ponderar antibiótico. Não seleciona o produto local."
     ],
     [
       "f1a0c0f7ccb105",
@@ -1631,16 +2051,52 @@
   ],
   "upper-gi-bleeding": [
     [
+      "516d234b76f6be",
+      "https://cima.aemps.es/cima/dochtml/ft/81798/FT_81798.html",
+      "AEMPS 81798 §§4.1–4.5 · Esomeprazol Normon oral · continuación tras fase IV",
+      "AEMPS 81798 §§4.1–4.5 · Esomeprazol Normon oral · continuação após fase IV"
+    ],
+    [
       "d258c7d1edb367",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/",
-      "Baveno VII. Inicio de vasoactivos en sospecha de hemorragia varicosa y profilaxis antibiótica en cirrosis.",
-      "Baveno VII. Início de vasoativos na suspeita de hemorragia varicosa e profilaxia antibiótica na cirrose."
+      "Baveno VII §§6.5–6.9. Inicio y duración de vasoactivos en sospecha de hemorragia varicosa y profilaxis antibiótica en cirrosis.",
+      "Baveno VII §§6.5–6.9. Início e duração de vasoativos na suspeita de hemorragia varicosa e profilaxia antibiótica na cirrose."
     ],
     [
       "650cfc0529a898",
       "https://www.journal-of-hepatology.eu/cms/10.1016/j.jhep.2026.07.030/attachment/90bfb286-92c7-432b-99b4-a7da61cd1eec/mmc3.pdf#page=9",
       "Baveno VIII, apartados sobre hemorragia varicosa. Inicio y duración de vasoactivos y condiciones para acortar el tratamiento.",
       "Baveno VIII, secções sobre hemorragia varicosa. Início e duração dos vasoativos e condições para encurtar o tratamento."
+    ],
+    [
+      "5532f05be537e4",
+      "https://cima.aemps.es/cima/dochtml/ft/76898/FichaTecnica_76898.html",
+      "AEMPS 76898 §§4.2–4.5 · Esomeprazol Normon",
+      "AEMPS 76898 §§4.2–4.5 · Esomeprazol Normon"
+    ],
+    [
+      "1e73b967a46832",
+      "https://cima.aemps.es/cima/dochtml/ft/72359/FT_72359.html",
+      "AEMPS 72359 §§4.2–4.5 · Glypressin",
+      "AEMPS 72359 §§4.2–4.5 · Glypressin"
+    ],
+    [
+      "247b5db5201552",
+      "https://cima.aemps.es/cima/dochtml/ft/59561/FT_59561.html",
+      "AEMPS 59561 §§4.2–4.5 · Sandostatin",
+      "AEMPS 59561 §§4.2–4.5 · Sandostatin"
+    ],
+    [
+      "e07c9fa27fb87b",
+      "https://cima.aemps.es/cima/dochtml/ft/63672/FT_63672.html",
+      "AEMPS 63672 §§4.2–4.5 · Somatostatina GP Pharm",
+      "AEMPS 63672 §§4.2–4.5 · Somatostatina GP Pharm"
+    ],
+    [
+      "ddcdfa91165291",
+      "https://www.esge.com/assets/downloads/pdfs/guidelines/2022_a-1939-4887.pdf#page=14",
+      "ESGE 2022 · Profilaxis antibiótica · p. 14",
+      "ESGE 2022 · Profilaxis antibiótica · p. 14"
     ]
   ],
   "lower-gi-bleeding": [
@@ -2043,8 +2499,14 @@
     [
       "9525d2f8dec99e",
       "https://www.escardio.org/communities/councils/cardiology-practice/scientific-documents-and-publications/ejournal/volume-15/Pericardiocentesis-in-cardiac-tamponade-indications-and-practical-aspects",
-      "Taponamiento. Expansión limitada solo en hipotensión con hipovolemia como puente al drenaje.",
-      "Tamponamento. Expansão limitada apenas em hipotensão com hipovolemia como ponte para drenagem."
+      "ESC · Pericardiocentesis, tabla 2, preparación, técnica y controles posteriores. Expansión limitada solo en hipotensión con hipovolemia como puente al drenaje.",
+      "ESC · Pericardiocentese, tabela 2, preparação, técnica e vigilância posterior. Expansão limitada apenas em hipotensão com hipovolemia como ponte para drenagem."
+    ],
+    [
+      "90df8c7d5c8ad8",
+      "https://academic.oup.com/eurheartj/article/46/40/3952/8234483?login=false",
+      "ESC 2025 · Pericardiocentesis y drenaje",
+      "ESC 2025 · Pericardiocentesis y drenaje"
     ]
   ],
   "dvt": [
@@ -2077,6 +2539,44 @@
       "https://www.ema.europa.eu/en/documents/product-information/xarelto-epar-product-information_en.pdf#page=217",
       "Ficha europea de rivaroxabán. Fase inicial, cambio después del día 21 y administración con alimentos.",
       "Resumo europeu do rivaroxabano. Fase inicial, mudança após o dia 21 e administração com alimentos."
+    ]
+  ],
+  "acute-coronary-syndrome": [
+    [
+      "961d278ca9074e",
+      "https://doi.org/10.1093/eurheartj/ehad191",
+      "Europa · ESC 2023 SCA, tablas y suplemento S10–S11; localizadores por rama",
+      "Europa · ESC 2023 SCA · original"
+    ],
+    [
+      "53e53b80950d16",
+      "https://doi.org/10.1161/CIR.0000000000001309",
+      "Estados Unidos · ACC/AHA 2025 SCA; localizadores por rama",
+      "Estados Unidos · ACC/AHA 2025 SCA · original"
+    ],
+    [
+      "bfb90bd15cc27e",
+      "https://doi.org/10.1161/CIR.0000000000001346",
+      "ACC/AHA 2025 · corrección oficial de tabla de anticoagulación",
+      "ACC/AHA 2025 · correção oficial"
+    ],
+    [
+      "ae8cfffb5014a9",
+      "https://doi.org/10.1161/CIR.0000000000001397",
+      "ACC/AHA 2025 · corrección oficial de enoxaparina",
+      "ACC/AHA 2025 · correção oficial"
+    ],
+    [
+      "0082eb6e465330",
+      "https://doi.org/10.1093/eurheartj/ehad870",
+      "ESC 2023 · corrección oficial",
+      "ESC 2023 · correção oficial"
+    ],
+    [
+      "511593a0597648",
+      "https://www.nice.org.uk/guidance/ng185",
+      "Reino Unido · NICE NG185; secciones citadas en cada rama",
+      "Reino Unido · NICE NG185 · original"
     ]
   ]
 }

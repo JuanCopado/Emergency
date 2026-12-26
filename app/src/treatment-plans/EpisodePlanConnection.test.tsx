@@ -1,10 +1,13 @@
 import {act,fireEvent,render,screen,within} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
-import {describe,it,expect} from 'vitest';
+import {describe,it,expect,vi} from 'vitest';
 import {ClinicalNoteDraftProvider,useClinicalNoteDraft} from '../clinical-note/draft';
 import {makeDoc,upsertDoc} from '../clinical-note/integration/engine';
 import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
 import {EpisodePlanInNote} from './EpisodePlanConnection';
+
+// These jsdom integration tests exceed the default per-test timeout; the limit applies only to this file.
+vi.setConfig({ testTimeout: 20000 });
 
 const note='Paciente de 35 años. Peso actual 70 kg.\nAlergias: Sin alergias medicamentosas conocidas\nMedicación habitual: Ninguna';
 function Episode(){
@@ -26,6 +29,8 @@ function Episode(){
 function setup(){
   render(<MemoryRouter><ClinicalNoteDraftProvider><Episode/></ClinicalNoteDraftProvider></MemoryRouter>);
   fireEvent.click(screen.getByRole('button',{name:'Cargar historia'}));
+  // The age of the text is offered; the plan takes it once the clinician confirms it.
+  fireEvent.click(screen.getByRole('button',{name:/^Es la edad del paciente: 35/}));
 }
 const read=()=>JSON.parse(screen.getByTestId('receiver').textContent!);
 const select=(label:string,value:string)=>fireEvent.change(screen.getByLabelText(label,{exact:true}),{target:{value}});
@@ -95,6 +100,7 @@ describe('reviewed adult episode → note and professional report',()=>{
 
   it('reads the same age and weight for all eighteen plans and withholds complete review of incomplete actions',()=>{
     setup();
+    fireEvent.click(screen.getByRole('button',{name:/^Es el peso actual del paciente: 70 kg/}));
     const picker=screen.getByLabelText('Patología del adulto') as HTMLSelectElement;
     const ids=Array.from(picker.options).map(option=>option.value).filter(Boolean);
     expect(ids).toHaveLength(18);

@@ -137,7 +137,11 @@ jobs:
     runs-on: ubuntu-24.04
     # R39: the measured work of this job (locked dependencies, Python tests with coverage, frontend tests) takes about 17.7 min on a hosted runner,
     # so the former 20 min limit left ~2 min of margin before any variability. 30 min = measured work + the 12 min cap of the FFmpeg step below.
-    timeout-minutes: 30
+    # 22/12/2026: PR299 exhausted 30 min twice and PR289 once during frontend coverage, with Python already passed and no failed test.
+    # Suites, thresholds and the 12 min FFmpeg cap are unchanged. Owner authorization: issue #209, comment 7937065086.
+    # 25/12/2026: 3 of 15 complete runs that day (PR389, PR398 and the working branch) hit 45 min; the 12 that passed took 25-42 min.
+    # In PR389 every test had passed and only the coverage upload was missing. 45 -> 60 min; suites, thresholds and the FFmpeg cap unchanged.
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1

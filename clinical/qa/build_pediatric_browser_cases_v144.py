@@ -39,7 +39,7 @@ def expected(e, c):
     model = e['dose_model']
     if e.get('bands') and b is None:
         return None
-    out = {'route': e.get('route', 'PO'), 'weight_basis': e['weight_basis']}
+    out = {'route': e.get('route', 'PO'), 'weight_basis': (b or {}).get('weight_basis', e['weight_basis'])}
     duration = (b or {}).get('duration_days', e.get('duration_days'))
     if isinstance(duration, list):
         duration = c['selected_duration_days']
@@ -118,6 +118,8 @@ cases = []
 inventory = []
 for e in entries:
     age = max(e.get('min_age_months', 60), 1)
+    if 'min_age_months_exclusive' in e:
+        age = max(age, e['min_age_months_exclusive'] + 1)
     age = min(age, e.get('max_age_months', age))
     p = dict(age_months=age, actual_weight_kg=20, allergies=[], active_medications=[], known_renal_impairment=False, known_hepatic_impairment=False)
     for g in e.get('required_patient_flags', []):
@@ -149,6 +151,13 @@ for e in entries:
         if 'dose_ml_range' in b:
             base['selected_volume_ml'] = b['dose_ml_range'][0]
 
+    if e['id'] == 'clarithromycin-cap-penicillin-allergy':
+        p.update(age_months=60, actual_weight_kg=20)
+    if e['id'] == 'oseltamivir-influenza-lt1y':
+        p.update(age_months=8, actual_weight_kg=8)
+    if e['id'] == 'ibuprofen-pain-fever-home':
+        p.update(age_months=60, actual_weight_kg=18)
+
     def add(name, changes=None, patient=None, rejection=False, alerts=None, local_error=False):
         c = copy.deepcopy(base)
         c.update(changes or {})
@@ -174,7 +183,8 @@ for e in entries:
     add('context-alerts', patient={'allergies': None, 'active_medications': None}, alerts=['ALLERGY_STATUS_NOT_DOCUMENTED', 'MEDICATION_RECONCILIATION_NOT_DOCUMENTED'])
     for bound, direction in [('min_age_months', -1), ('max_age_months', 1)]:
         if bound in e:
-            add(bound + '-at', patient={'age_months': e[bound]})
+            add(bound + '-at', patient={'age_months': e[bound]},
+                rejection=bound == 'min_age_months' and e[bound] == e.get('min_age_months_exclusive'))
             if e[bound] + direction >= 0:
                 add(bound + '-outside', patient={'age_months': e[bound] + direction}, rejection=True)
     for i, b in enumerate(e.get('bands', [])):

@@ -26,7 +26,10 @@
   },
   "common": {
     "all": "Tutti",
-    "comingSoon": "Prossimamente"
+    "comingSoon": "Prossimamente",
+    "amountNotStated": "Quantità non indicata",
+    "notInSource": "Non indicato nella fonte",
+    "volumeNotStated": "volume non indicato"
   },
   "search": {
     "label": "Cerca farmaci",
@@ -99,7 +102,7 @@
   },
   "languageStatus": {
     "title": "Traduzione dell’interfaccia in bozza",
-    "body": "L’interfaccia è stata tradotta automaticamente e non è stata revisionata da un clinico. Contenuti clinici, dosi, calcolatori e avvisi restano mostrati nella lingua revisionata (inglese). Verifica la terminologia prima di farvi affidamento."
+    "body": "L’interfaccia è stata tradotta automaticamente e non è stata revisionata da un clinico. I contenuti clinici non tradotti restano in inglese. I testi clinici tradotti sono bozze senza revisione medica e riportano un proprio avviso. Verifica la terminologia prima di farvi affidamento."
   },
   "list": {
     "title": "Farmaci",
@@ -161,10 +164,121 @@
       "aboveMax": "Sopra il massimo indicato ({{value}} {{unit}}).",
       "aboveRange": "Sopra l’intervallo di riferimento (limite superiore {{value}} {{unit}}).",
       "belowRange": "Sotto l’intervallo o la dose iniziale di riferimento (limite inferiore {{value}} {{unit}})."
+    },
+    "amountUnit": "Unità",
+    "arithmetic": "Calcolo dettagliato",
+    "custom": "Concentrazione personalizzata",
+    "customHint": "Inserire la quantità di farmaco e il volume finale per ottenere la concentrazione.",
+    "deliveredDose": "Dose somministrata",
+    "direction": "Calcolo",
+    "dose": "Dose",
+    "doseUnit": "Unità di dose",
+    "drug": "Farmaco",
+    "enterDose": "Inserire una dose per calcolare la velocità della pompa.",
+    "enterRate": "Inserire una velocità della pompa per calcolare la dose somministrata.",
+    "exact": "Valore esatto",
+    "forward": "Dose → mL/h",
+    "reverse": "mL/h → dose",
+    "inputs": "Dati da inserire",
+    "needConcentration": "Selezionare una preparazione o inserire una concentrazione personalizzata valida.",
+    "noWeightBody": "Inserire il peso del paziente. Nel frattempo usare la formula qui sotto; non stimare il peso.",
+    "noWeightTitle": "Senza peso, nessuna velocità specifica per il paziente",
+    "outputUnit": "Mostra la dose in",
+    "preparation": "Preparazione",
+    "preparationSummary": "Preparazione",
+    "pumpRate": "Velocità della pompa",
+    "rate": "Velocità della pompa",
+    "reference": "Riferimento della fonte",
+    "result": "Risultato",
+    "roundingNote": "Velocità mostrata con approssimazione a 0.1 mL/h; i calcoli mantengono la precisione completa.",
+    "subtitle": "Dose ↔ velocità della pompa (mL/h) con ogni passaggio del calcolo.",
+    "title": "Calcolatore di infusioni",
+    "viewMonograph": "Vedi la scheda del farmaco →",
+    "weight": "Peso del paziente",
+    "weightFromEpisode": "Ripreso dall’episodio in corso; verificarlo con questo paziente.",
+    "weightNotNeeded": "Non necessario per questa unità di dose fissa.",
+    "weightRequired": "Necessario per le dosi in base al peso. Senza di esso si mostra solo la formula.",
+    "steps": {
+      "weight-multiply": "Moltiplicare per il peso",
+      "per-min-to-per-hour": "Al minuto → all’ora",
+      "convert-amount": "Convertire le unità per farle corrispondere alla concentrazione",
+      "divide-concentration": "Dividere per la concentrazione"
     }
   },
   "bolus": {
     "check": "Controllare una dose di carico ({{unit}})",
-    "checkHint": "Facoltativo: inserire una dose di carico per confrontarla solo con l’intervallo di carico documentato di questo farmaco."
+    "checkHint": "Facoltativo: inserire una dose di carico per confrontarla solo con l’intervallo di carico documentato di questo farmaco.",
+    "dose": "Dose",
+    "noRate": "I boli sono mostrati come dose, volume e tempo; non vengono mai convertiti in mL/h.",
+    "optional": "facoltativo",
+    "time": "Tempo",
+    "title": "Dose di carico / bolo",
+    "volume": "Volume"
+  },
+  "drug": {
+    "cautions": "Precauzioni e sicurezza",
+    "contraindications": "Controindicazioni",
+    "contraindicationsNotListed": "Le controindicazioni non sono riportate in questo calcolatore; consultare il riassunto delle caratteristiche del prodotto.",
+    "cautionsDuringAfter": "Precauzioni durante e dopo l'infusione",
+    "moreCautionsBelow": "Altre precauzioni seguono il risultato: durante l'infusione e dopo la sua sospensione.",
+    "cautionGroups": {
+      "before": "Verificare prima di iniziare",
+      "limits": "Limiti d'uso",
+      "during": "Durante l'infusione",
+      "after": "Dopo la sospensione dell'infusione"
+    }
+  },
+  "dosing": {
+    "loading": "Dose di carico",
+    "loadingIcu": "Dose di carico · terapia intensiva",
+    "max": "Massimo",
+    "range": "Intervallo",
+    "start": "Dose iniziale",
+    "titration": "Titolazione"
+  },
+  "prep": {
+    "amount": "Quantità di farmaco",
+    "concentration": "Concentrazione",
+    "diluent": "Diluente",
+    "finalVolume": "Volume finale"
+  },
+  "titration": {
+    "from": "Da",
+    "invalid": "Inserire un intervallo e un incremento validi.",
+    "needsWeight": "Inserire il peso del paziente per generare la tabella.",
+    "note": "Tabella di riferimento dose ↔ mL/h per la preparazione selezionata. Regolare l’intervallo e l’incremento; non è una prescrizione.",
+    "step": "Incremento",
+    "title": "Tabella di titolazione",
+    "to": "A"
+  },
+  "categories": {
+    "vasoactive-inotrope": "Vasoattivi / inotropi",
+    "icu-sedation-analgesia": "Sedazione-analgesia in terapia intensiva"
+  },
+  "drugNames": {
+    "norepinephrine": "Noradrenalina",
+    "vasopressin": "Vasopressina",
+    "epinephrine": "Adrenalina",
+    "dopamine": "Dopamina",
+    "dobutamine": "Dobutamina",
+    "milrinone": "Milrinone",
+    "levosimendan": "Levosimendan",
+    "phenylephrine": "Fenilefrina",
+    "angiotensin-ii": "Angiotensina II",
+    "fentanyl": "Fentanil",
+    "remifentanil": "Remifentanil",
+    "morphine": "Morfina",
+    "hydromorphone": "Idromorfone",
+    "propofol": "Propofol",
+    "dexmedetomidine": "Dexmedetomidina",
+    "midazolam": "Midazolam",
+    "ketamine": "Ketamina"
+  },
+  "print": {
+    "action": "Stampa / PDF",
+    "printedAt": "Stampato: {{date}}",
+    "noPatient": "Questo foglio non identifica il paziente: verificare a chi appartiene.",
+    "noRate": "Non viene stampata alcuna velocità: completare o correggere prima i dati.",
+    "unsupported": "Questa schermata non è predisposta per la stampa. Se ha un proprio pulsante di stampa o PDF, usare quello."
   }
 }

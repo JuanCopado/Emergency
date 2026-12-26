@@ -1,6 +1,6 @@
 {
   "source": "clinical/qa/pediatric-outpatient-medications.json",
-  "source_revision": "c6fce6dccf65f669968d22aac4364911aa3b955e47718798b2165d1592b38620",
+  "source_revision": "6532a58fb181d18ae430c3b2b7ffe06f66b5b0b5beab0c28bf188aaa34eb1980",
   "status": "yellow_human_pediatric_pharmacy_review_required",
   "safety_rules": [
     "Select regimen by diagnosis; never copy a dose across indications.",
@@ -624,6 +624,11 @@
           "field": "varicella_oral_antiviral_indication_confirmed",
           "equals": true,
           "message": "oral aciclovir is not routinely recommended for otherwise healthy children with uncomplicated typical varicella; confirm a guideline-supported indication"
+        },
+        {
+          "field": "immunocompetent_varicella_confirmed",
+          "equals": true,
+          "message": "Confirm immunocompetence. Immunosuppression or severe disease requires urgent assessment for IV therapy."
         }
       ],
       "administration": "Start as early as clinically appropriate; in immunocompetent chickenpox product information advises beginning within 24 hours of rash onset. Maintain adequate hydration. Shake suspension.",
@@ -654,6 +659,11 @@
           "field": "severe_or_disseminated_varicella",
           "equals": true,
           "message": "severe/disseminated or immunocompromised varicella requires urgent specialist/inpatient assessment and usually IV aciclovir"
+        },
+        {
+          "field": "immunocompromised",
+          "equals": true,
+          "message": "Urgent assessment for IV therapy in immunocompromised children with varicella."
         }
       ],
       "drug_id": "aciclovir"
@@ -793,11 +803,8 @@
       "dose_mg_per_kg": 22.5,
       "max_mg_per_dose": 875,
       "doses_per_day": 2,
-      "frequency": "twice daily",
-      "duration_days": [
-        10,
-        14
-      ],
+      "frequency": "Twice daily. Total IV plus oral therapy at least 10 days. Reconcile prior doses and set the remaining oral course and stop date with the treating team.",
+      "duration_days": null,
       "liquid_capable": true,
       "verified_concentrations": [
         {
@@ -811,7 +818,7 @@
         "previous severe immediate beta-lactam hypersensitivity",
         "previous co-amoxiclav-associated jaundice/hepatic impairment"
       ],
-      "source": "RCH Periorbital and orbital cellulitis",
+      "source": "RCH Periorbital and orbital cellulitis (total IV + oral course)",
       "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Periorbital_and_orbital_cellulitis/",
       "renal_adjustment": {
         "mode": "standard_if_egfr_at_least",
@@ -837,6 +844,7 @@
         }
       ],
       "min_age_months": 1,
+      "stepdown_total_includes_iv": true,
       "drug_id": "amoxicillin-clavulanate"
     },
     {
@@ -1149,10 +1157,11 @@
         "severe hepatic impairment",
         "GFR <10 mL/min requires caution",
         "severe hepatic impairment requires caution",
-        "QT prolongation/arrhythmia risk"
+        "QT prolongation/arrhythmia risk",
+        "Consider admission for every symptomatic infant under 6 months. In neonates monitor for pyloric stenosis with macrolides."
       ],
       "source": "RCH Antimicrobial guidelines; azithromycin 200 mg/5 mL SmPC 2026",
-      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/whooping_cough_pertussis/",
       "renal_adjustment": {
         "mode": "standard_if_egfr_at_least",
         "minimum_egfr": 10,
@@ -1194,10 +1203,11 @@
         "severe hepatic impairment",
         "GFR <10 mL/min requires caution",
         "severe hepatic impairment requires caution",
-        "QT prolongation/arrhythmia risk"
+        "QT prolongation/arrhythmia risk",
+        "Consider admission for every symptomatic infant under 6 months. In neonates monitor for pyloric stenosis with macrolides."
       ],
       "source": "RCH Antimicrobial guidelines; azithromycin 200 mg/5 mL SmPC 2026",
-      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/whooping_cough_pertussis/",
       "renal_adjustment": {
         "mode": "standard_if_egfr_at_least",
         "minimum_egfr": 10,
@@ -1296,7 +1306,7 @@
       "id": "cefalexin-cellulitis",
       "category": "oral_antibiotic",
       "drug": "cefalexin",
-      "diagnosis": "mild/moderate cellulitis suitable for oral outpatient therapy",
+      "diagnosis": "mild cellulitis suitable for oral outpatient therapy",
       "route": "PO",
       "weight_basis": "actual",
       "dose_model": "mg_per_kg_per_dose",
@@ -1327,7 +1337,7 @@
         "RCH general antimicrobial guidance does not apply to neonates unless specifically stated; neonatal infection requires a dedicated neonatal pathway."
       ],
       "source": "RCH Antimicrobial guidelines; cefalexin SmPC",
-      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Cellulitis_and_other_bacterial_skin_infections/",
       "renal_adjustment": {
         "mode": "block_standard_regimen",
         "message": "marked renal impairment requires cefalexin dose reduction/individualization; standard outpatient regimen is blocked"
@@ -1340,7 +1350,7 @@
         {
           "field": "cellulitis_outpatient_criteria_met",
           "equals": true,
-          "message": "oral cellulitis treatment requires mild/moderate disease suitable for outpatient therapy with review if worsening or no improvement by ~48 hours"
+          "message": "Mild cellulitis, oral treatment tolerated. Reassess immediately if worsening or if not improving at 48 h."
         }
       ],
       "min_age_months": 1,
@@ -1676,11 +1686,8 @@
       "dose_mg_per_kg": 45,
       "max_mg_per_dose": 1500,
       "doses_per_day": 3,
-      "frequency": "three times daily",
-      "duration_days": [
-        7,
-        10
-      ],
+      "frequency": "Three times daily. Total IV plus oral therapy 7–10 days. Reconcile prior doses and set the remaining oral course and stop date with the treating team.",
+      "duration_days": null,
       "liquid_capable": true,
       "verified_concentrations": [
         {
@@ -1696,7 +1703,7 @@
         "NICE also permits first-line oral cefalexin in selected children >=3 months with pyelonephritis using different age-banded doses; preserve that as a separate source-specific strategy rather than merging doses",
         "under 3 months, toxic/systemically unwell, vomiting or sepsis-risk children require specialist/hospital pathway"
       ],
-      "source": "RCH UTI",
+      "source": "RCH UTI (total IV + oral course)",
       "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Urinary_tract_infection/",
       "renal_adjustment": {
         "mode": "block_standard_regimen",
@@ -1722,6 +1729,7 @@
           "message": "pediatric UTI/pyelonephritis treatment requires an age-appropriate urine sample for urinalysis/culture before antibiotics whenever clinically feasible"
         }
       ],
+      "stepdown_total_includes_iv": true,
       "drug_id": "cefalexin"
     },
     {
@@ -1737,11 +1745,8 @@
       "dose_mg_per_kg": 25,
       "max_mg_per_dose": 1000,
       "doses_per_day": 4,
-      "frequency": "four times daily",
-      "duration_days": [
-        7,
-        10
-      ],
+      "frequency": "Four times daily. Total IV plus oral therapy 7–10 days. Reconcile prior doses and set the remaining oral course and stop date with the treating team.",
+      "duration_days": null,
       "liquid_capable": true,
       "verified_concentrations": [
         {
@@ -1757,7 +1762,7 @@
         "NICE also permits first-line oral cefalexin in selected children >=3 months with pyelonephritis using different age-banded doses; preserve that as a separate source-specific strategy rather than merging doses",
         "under 3 months, toxic/systemically unwell, vomiting or sepsis-risk children require specialist/hospital pathway"
       ],
-      "source": "RCH UTI",
+      "source": "RCH UTI (total IV + oral course)",
       "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Urinary_tract_infection/",
       "renal_adjustment": {
         "mode": "block_standard_regimen",
@@ -1783,6 +1788,7 @@
           "message": "pediatric UTI/pyelonephritis treatment requires an age-appropriate urine sample for urinalysis/culture before antibiotics whenever clinically feasible"
         }
       ],
+      "stepdown_total_includes_iv": true,
       "drug_id": "cefalexin"
     },
     {
@@ -1927,6 +1933,11 @@
           "field": "sight_threatening_red_eye_excluded",
           "equals": true,
           "message": "outpatient conjunctivitis treatment requires exclusion of severe pain, photophobia, reduced visual acuity, corneal involvement/trauma or other sight-threatening red-eye features"
+        },
+        {
+          "field": "chloramphenicol_blood_risks_excluded",
+          "equals": true,
+          "message": "Exclude personal or family blood dyscrasias and concurrent bone marrow suppressants."
         }
       ],
       "min_age_months": 1,
@@ -1936,6 +1947,9 @@
           "equals": true,
           "message": "neonatal conjunctivitis requires neonatal/systemic infection assessment and specialist advice rather than the generic outpatient conjunctivitis pathway"
         }
+      ],
+      "additional_source_urls": [
+        "https://www.medicines.org.uk/emc/product/427/smpc"
       ],
       "drug_id": "chloramphenicol"
     },
@@ -1983,10 +1997,19 @@
       ],
       "cautions": [
         "this product indication specifies intact tympanic membrane",
-        "verify exact product and diagnosis"
+        "verify exact product and diagnosis",
+        "At exactly 12 months review the product. Section 4.1 states older than 1 year, but section 4.2 includes 1 year. The calculator does not resolve this discrepancy automatically."
       ],
-      "source": "Cetraxal 2 mg/mL SmPC",
+      "source": "Cetraxal 2 mg/mL SmPC 8847, sections 4.1, 4.2 and 4.4. Standard dose without an ear wick.",
       "source_url": "https://www.medicines.org.uk/emc/product/8847/smpc",
+      "min_age_months_exclusive": 12,
+      "required_patient_flags": [
+        {
+          "field": "intact_tm_without_wick_confirmed",
+          "equals": true,
+          "message": "Confirm an intact tympanic membrane and absence of an ear wick. With a wick, the product requires a different first dose. Review separately."
+        }
+      ],
       "drug_id": "ciprofloxacin"
     },
     {
@@ -2053,34 +2076,34 @@
           ]
         },
         {
-          "min_weight_kg": 11,
           "max_weight_kg": 19,
           "dose_mg": 125,
           "doses_per_day": 2,
           "duration_days": [
             5,
             7
-          ]
+          ],
+          "min_weight_kg_inclusive": 12
         },
         {
-          "min_weight_kg": 19,
           "max_weight_kg": 29,
           "dose_mg": 187.5,
           "doses_per_day": 2,
           "duration_days": [
             5,
             7
-          ]
+          ],
+          "min_weight_kg_inclusive": 20
         },
         {
-          "min_weight_kg": 29,
           "max_weight_kg": 40,
           "dose_mg": 250,
           "doses_per_day": 2,
           "duration_days": [
             5,
             7
-          ]
+          ],
+          "min_weight_kg_inclusive": 30
         }
       ],
       "frequency": "twice daily",
@@ -2097,7 +2120,8 @@
         "electrolyte disturbance",
         "CrCl <30 mL/min/1.73m² requires half the usual total daily dose",
         "hepatic impairment",
-        "QT prolongation and major CYP3A interactions"
+        "QT prolongation and major CYP3A interactions",
+        "Do not round weight into a different band. Ages 12–17 years need separate prescriber selection per NICE."
       ],
       "source": "NICE NG91 acute otitis media, amended 2022; clarithromycin SmPC for product use",
       "source_url": "https://www.nice.org.uk/guidance/ng91/chapter/Recommendations",
@@ -2110,6 +2134,7 @@
         "mode": "caution_no_specific_reduction",
         "detail": "Use caution in hepatic impairment; avoid severe hepatic failure combined with renal impairment."
       },
+      "max_age_months": 143,
       "drug_id": "clarithromycin"
     },
     {
@@ -2134,35 +2159,50 @@
           "dose_mg": null,
           "dose_mg_per_kg": 7.5,
           "doses_per_day": 2,
-          "duration_days": 5
+          "duration_days": 5,
+          "min_age_months": 1,
+          "max_age_months": 2
+        },
+        {
+          "max_weight_kg": 7.999,
+          "dose_mg": null,
+          "dose_mg_per_kg": 7.5,
+          "doses_per_day": 2,
+          "duration_days": 3,
+          "min_age_months": 3,
+          "max_age_months": 143
         },
         {
           "min_weight_kg_inclusive": 8,
           "max_weight_kg": 11,
           "dose_mg": 62.5,
           "doses_per_day": 2,
-          "duration_days": 5
+          "duration_days": 3,
+          "min_age_months": 3
         },
         {
-          "min_weight_kg": 11,
           "max_weight_kg": 19,
           "dose_mg": 125,
           "doses_per_day": 2,
-          "duration_days": 5
+          "duration_days": 3,
+          "min_weight_kg_inclusive": 12,
+          "min_age_months": 3
         },
         {
-          "min_weight_kg": 19,
           "max_weight_kg": 29,
           "dose_mg": 187.5,
           "doses_per_day": 2,
-          "duration_days": 5
+          "duration_days": 3,
+          "min_weight_kg_inclusive": 20,
+          "min_age_months": 3
         },
         {
-          "min_weight_kg": 29,
           "max_weight_kg": 40,
           "dose_mg": 250,
           "doses_per_day": 2,
-          "duration_days": 5
+          "duration_days": 3,
+          "min_weight_kg_inclusive": 30,
+          "min_age_months": 3
         }
       ],
       "frequency": "twice daily",
@@ -2173,10 +2213,11 @@
         "renal/hepatic impairment",
         "CrCl <30 mL/min/1.73m² requires half the usual total daily dose",
         "hepatic impairment",
-        "QT prolongation and major CYP3A interactions"
+        "QT prolongation and major CYP3A interactions",
+        "Do not round weight into a different band. Ages 12–17 years need separate prescriber selection per NICE."
       ],
-      "source": "NICE NG250 pneumonia; RCH CAP allergy pathway",
-      "source_url": "https://www.nice.org.uk/guidance/NG250/chapter/recommendations",
+      "source": "NICE NG250 (2025), recommendations 1.6.4–6 and Table 2, non-severe community-acquired pneumonia",
+      "source_url": "https://www.nice.org.uk/guidance/ng250/chapter/Recommendations",
       "renal_adjustment": {
         "mode": "standard_if_egfr_at_least",
         "minimum_egfr": 30,
@@ -2188,6 +2229,19 @@
       },
       "contraindications": [
         "macrolide hypersensitivity"
+      ],
+      "max_age_months": 143,
+      "required_patient_flags": [
+        {
+          "field": "cap_outpatient_criteria_met",
+          "equals": true,
+          "message": "outpatient CAP regimen requires a clinically stable child without admission-level respiratory distress/hypoxaemia, able to tolerate oral treatment, with appropriate follow-up"
+        },
+        {
+          "field": "nice_uncomplicated_cap_age_confirmed",
+          "equals": true,
+          "message": "Confirm corrected age band and non-severe pneumonia without complications or underlying disease. Reassess if not clinically stable by day 3 or earlier if worsening."
+        }
       ],
       "drug_id": "clarithromycin"
     },
@@ -2223,10 +2277,11 @@
         "QT prolongation",
         "CrCl <30 mL/min/1.73m² requires half the usual total daily dose",
         "hepatic impairment",
-        "QT prolongation and major CYP3A interactions"
+        "QT prolongation and major CYP3A interactions",
+        "Consider admission for every symptomatic infant under 6 months. In neonates monitor for pyloric stenosis with macrolides."
       ],
       "source": "RCH antimicrobial pertussis regimen; clarithromycin 125 mg/5 mL SmPC",
-      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/whooping_cough_pertussis/",
       "renal_adjustment": {
         "mode": "standard_if_egfr_at_least",
         "minimum_egfr": 30,
@@ -2270,25 +2325,25 @@
           "duration_days": 5
         },
         {
-          "min_weight_kg": 11,
           "max_weight_kg": 19,
           "dose_mg": 125,
           "doses_per_day": 2,
-          "duration_days": 5
+          "duration_days": 5,
+          "min_weight_kg_inclusive": 12
         },
         {
-          "min_weight_kg": 19,
           "max_weight_kg": 29,
           "dose_mg": 187.5,
           "doses_per_day": 2,
-          "duration_days": 5
+          "duration_days": 5,
+          "min_weight_kg_inclusive": 20
         },
         {
-          "min_weight_kg": 29,
           "max_weight_kg": 40,
           "dose_mg": 250,
           "doses_per_day": 2,
-          "duration_days": 5
+          "duration_days": 5,
+          "min_weight_kg_inclusive": 30
         }
       ],
       "frequency": "twice daily",
@@ -2304,7 +2359,8 @@
         "CYP3A interactions",
         "CrCl <30 mL/min/1.73m² requires half the usual total daily dose",
         "hepatic impairment",
-        "QT prolongation and major CYP3A interactions"
+        "QT prolongation and major CYP3A interactions",
+        "Do not round weight into a different band. Ages 12–17 years need separate prescriber selection per NICE."
       ],
       "source": "NICE NG79 acute sinusitis",
       "source_url": "https://www.nice.org.uk/guidance/ng79/chapter/Recommendations",
@@ -2317,6 +2373,7 @@
         "mode": "caution_no_specific_reduction",
         "detail": "Use caution in hepatic impairment; avoid severe hepatic failure combined with renal impairment."
       },
+      "max_age_months": 143,
       "drug_id": "clarithromycin"
     },
     {
@@ -2329,8 +2386,8 @@
       "dose_model": "mg_per_kg_per_dose",
       "dose_mg_per_kg": 10,
       "max_mg_per_dose": 450,
-      "doses_per_day": 4,
-      "frequency": "four times daily",
+      "doses_per_day": 3,
+      "frequency": "three times daily",
       "duration_days": 5,
       "liquid_capable": true,
       "administration": "Oral solution; take at least 30 minutes before lying down to reduce oesophageal irritation.",
@@ -2341,7 +2398,7 @@
         "renal/hepatic monitoring for prolonged therapy",
         "RCH general antimicrobial guidance does not apply to neonates unless specifically stated; neonatal infection requires a dedicated neonatal pathway."
       ],
-      "source": "RCH antimicrobial MRSA pathway",
+      "source": "RCH Antimicrobial guidelines, Oct 2026, sections 2–3. Mild MRSA skin infection, oral route.",
       "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
       "verified_concentrations": [
         {
@@ -2361,6 +2418,9 @@
         "clindamycin/lincomycin hypersensitivity"
       ],
       "min_age_months": 1,
+      "additional_source_urls": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Cellulitis_and_other_bacterial_skin_infections/"
+      ],
       "drug_id": "clindamycin"
     },
     {
@@ -2395,8 +2455,8 @@
       "weight_basis": "topical",
       "dose_model": "topical",
       "topical_instructions": "Apply a thin layer to affected and surrounding skin 2-3 times daily. Continue for at least 1 month for dermatophyte infection according to the cited SmPC. Keep skin clean and dry.",
-      "frequency": "2-3 times daily",
-      "duration_days": 28,
+      "frequency": "2–3 times daily for at least one month",
+      "duration_days": null,
       "liquid_capable": false,
       "contraindications": [
         "hypersensitivity to clotrimazole/product excipients"
@@ -2541,7 +2601,7 @@
         }
       ],
       "source": "RCH Croup; dexamethasone product concentration",
-      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Croup/",
+      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/",
       "renal_adjustment": {
         "mode": "none_required",
         "detail": "No renal dose adjustment is required for the cited oral formulations."
@@ -2561,8 +2621,11 @@
         {
           "field": "croup_discharge_criteria_met",
           "equals": true,
-          "message": "outpatient croup treatment requires discharge criteria to be met (including no stridor at rest; observe appropriately after nebulised adrenaline if used)"
+          "message": "No stridor at rest. After nebulised adrenaline observe for at least 3 hours and reassess before discharge."
         }
+      ],
+      "additional_source_urls": [
+        "https://www.childrens.health.qld.gov.au/for-health-professionals/queensland-paediatric-emergency-care-qpec/queensland-paediatric-clinical-guidelines/croup"
       ],
       "drug_id": "dexamethasone"
     },
@@ -2670,8 +2733,11 @@
         {
           "field": "anaphylaxis_discharge_criteria_met",
           "equals": true,
-          "message": "adrenaline auto-injector discharge plan requires clinical stability, appropriate post-adrenaline observation and discharge education/follow-up"
+          "message": "adrenaline auto-injector discharge plan requires clinical stability, appropriate post-adrenaline observation and discharge education/follow-up Confirm the RCH device thresholds and the actual dispensed device."
         }
+      ],
+      "cautions": [
+        "RCH weight bands only. At 20 or 50 kg check the exact device and local pathway, including ASCIA differences."
       ],
       "drug_id": "epinephrine"
     },
@@ -2700,7 +2766,7 @@
       ],
       "administration": "For the 120 mg adolescent tablet regimen, take before a meal. Product/age licensing varies; verify exact product.",
       "source": "Current fexofenadine SmPC / product labeling",
-      "source_url": "https://www.medicines.org.uk/",
+      "source_url": "https://www.medicines.org.uk/emc/product/5529/smpc",
       "renal_adjustment": {
         "mode": "block_standard_regimen",
         "message": "renal impairment in children requires product-specific review because pediatric safety/efficacy data are not established"
@@ -2715,6 +2781,9 @@
       "cautions": [
         "renal/hepatic impairment requires pediatric product-specific review",
         "separate aluminium/magnesium antacids per product instructions"
+      ],
+      "additional_source_urls": [
+        "https://www.medicines.org.uk/emc/product/1433/smpc"
       ],
       "drug_id": "fexofenadine"
     },
@@ -2892,10 +2961,24 @@
       ],
       "cautions": [
         "anticoagulant use",
-        "bleeding risk"
+        "bleeding risk",
+        "Treat fever-related distress, not the temperature alone. Do not give both antipyretics together for fever. Check the exact age, weight, product and previous doses.",
+        "UK product 4560, 3–6 months only if over 5 kg and for at most 24 h. Its age-based dose is separate."
       ],
       "source": "RCH Acute Pain Management 2024; ibuprofen 100 mg/5 mL SmPC",
       "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/",
+      "additional_source_urls": [
+        "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations",
+        "https://www.medicines.org.uk/emc/product/4560/smpc"
+      ],
+      "required_patient_flags": [
+        {
+          "field": "ibuprofen_age_weight_product_checked",
+          "equals": true,
+          "message": "Confirm age over 3 months, weight and duration allowed by the exact product, hydration and renal safety."
+        }
+      ],
+      "min_age_months_exclusive": 3,
       "drug_id": "ibuprofen"
     },
     {
@@ -3014,8 +3097,8 @@
         "dose is titrated to response",
         "contains manufacturing residues of lactose/galactose/fructose; check relevant intolerances"
       ],
-      "source": "NICE CG99 plus Duphalac 3.335 g/5 mL SmPC",
-      "source_url": "https://www.nice.org.uk/guidance/cg99/chapter/Recommendations",
+      "source": "NICE CG99 full guidance, table 4 (volume per dose). Duphalac UK SmPC 5525 for strength and precautions only, not for this dosing schedule.",
+      "source_url": "https://www.nice.org.uk/guidance/cg99/resources/full-guidance-pdf-245466253#page=12",
       "product_strength": "3.335 g/5 mL (667 mg/mL)",
       "excluded_patient_flags": [
         {
@@ -3023,6 +3106,9 @@
           "equals": true,
           "message": "laxative outpatient pathway is blocked when bowel obstruction or a constipation red flag suggests an organic/surgical cause"
         }
+      ],
+      "additional_source_urls": [
+        "https://www.medicines.org.uk/emc/product/5525/smpc"
       ],
       "drug_id": "lactulose"
     },
@@ -3046,12 +3132,20 @@
         {
           "max_weight_kg": 30,
           "dose_mg": 5,
-          "doses_per_day": 1
+          "doses_per_day": 1,
+          "max_age_months": 144
         },
         {
           "min_weight_kg": 30,
           "dose_mg": 10,
-          "doses_per_day": 1
+          "doses_per_day": 1,
+          "max_age_months": 144
+        },
+        {
+          "max_age_months": 215,
+          "dose_mg": 10,
+          "doses_per_day": 1,
+          "min_age_months": 145
         }
       ],
       "frequency": "once daily",
@@ -3064,6 +3158,12 @@
       ],
       "source": "Clarityn Allergy 1 mg/mL SmPC 2025",
       "source_url": "https://www.medicines.org.uk/emc/product/13696/smpc",
+      "max_age_months": 215,
+      "hepatic_adjustment": {
+        "mode": "block_if_severe",
+        "block_if_severe": true,
+        "message": "Severe hepatic impairment requires a different initial interval."
+      },
       "drug_id": "loratadine"
     },
     {
@@ -3079,18 +3179,24 @@
       "bands": [
         {
           "min_age_months": 12,
-          "max_age_months": 71,
+          "max_age_months": 23,
+          "sachets_per_day": 1,
+          "max_sachets_per_day": 2
+        },
+        {
+          "min_age_months": 24,
+          "max_age_months": 83,
           "sachets_per_day": 1,
           "max_sachets_per_day": 4
         },
         {
-          "min_age_months": 72,
+          "min_age_months": 84,
           "max_age_months": 143,
           "sachets_per_day": 2,
           "max_sachets_per_day": 4
         }
       ],
-      "frequency": "daily; titrate to regular soft stools",
+      "frequency": "Daily, titrate to soft stools. Under 2 years maximum 2 paediatric sachets/day. Ages 2–11 usually no more than 4/day.",
       "duration_days": null,
       "liquid_capable": false,
       "administration": "For the referenced paediatric formulation each sachet contains macrogol 3350 6.563 g with electrolytes and is reconstituted in 62.5 mL water. Adjust dose to response; do not stop abruptly after prolonged treatment.",
@@ -3099,8 +3205,8 @@
         "ileus",
         "severe inflammatory bowel disease/toxic megacolon per product SmPC"
       ],
-      "source": "NICE CG99 + Movicol Paediatric Plain 6.9 g SmPC",
-      "source_url": "https://www.nice.org.uk/guidance/cg99/chapter/Recommendations",
+      "source": "Movicol Paediatric Plain 6.9 g, SmPC 52 section 4.2. NICE CG99 for management.",
+      "source_url": "https://www.medicines.org.uk/emc/product/52/smpc",
       "product_strength": "macrogol 3350 6.563 g per paediatric sachet",
       "excluded_patient_flags": [
         {
@@ -3108,6 +3214,9 @@
           "equals": true,
           "message": "laxative outpatient pathway is blocked when bowel obstruction or a constipation red flag suggests an organic/surgical cause"
         }
+      ],
+      "additional_source_urls": [
+        "https://www.nice.org.uk/guidance/cg99/chapter/Recommendations"
       ],
       "drug_id": "macrogol-3350-electrolytes"
     },
@@ -3171,16 +3280,28 @@
         "not recommended by cited SmPC for faecal impaction with impaired cardiovascular function or renal insufficiency",
         "review within 1 week"
       ],
-      "source": "NICE CG99; paediatric macrogol SmPC",
-      "source_url": "https://www.nice.org.uk/guidance/cg99/chapter/Recommendations",
+      "source": "Movicol Paediatric Plain 6.9 g, SmPC 52 section 4.2. NICE CG99 for management.",
+      "source_url": "https://www.medicines.org.uk/emc/product/52/smpc",
       "product_strength": "macrogol 3350 6.563 g per paediatric sachet",
       "excluded_patient_flags": [
         {
           "field": "suspected_bowel_obstruction_or_constipation_red_flag",
           "equals": true,
           "message": "laxative outpatient pathway is blocked when bowel obstruction or a constipation red flag suggests an organic/surgical cause"
+        },
+        {
+          "field": "impaired_cardiovascular_function",
+          "equals": true,
+          "message": "Movicol Paediatric Plain SmPC section 4.2 does not recommend disimpaction in children with impaired cardiovascular function. Review individually."
         }
       ],
+      "additional_source_urls": [
+        "https://www.nice.org.uk/guidance/cg99/chapter/Recommendations"
+      ],
+      "renal_adjustment": {
+        "mode": "block_standard_regimen",
+        "message": "Movicol Paediatric Plain SmPC section 4.2 does not recommend disimpaction in children with impaired renal function. Review individually."
+      },
       "drug_id": "macrogol-3350-electrolytes"
     },
     {
@@ -3217,6 +3338,9 @@
       ],
       "source": "CDC Pinworm Clinical Overview 2024",
       "source_url": "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
+      "additional_source_urls": [
+        "https://www.medicines.org.uk/emc/product/975/smpc"
+      ],
       "drug_id": "mebendazole"
     },
     {
@@ -3322,13 +3446,17 @@
         }
       ],
       "frequency": "once daily",
-      "administration": "Review for agitation, sleep disturbance or altered mood and stop/reassess if these occur.",
+      "administration": "Give in the evening. Stop and seek medical advice immediately for new or worsening behavioural, mood or sleep changes.",
       "cautions": [
         "neuropsychiatric adverse effects",
         "not an acute reliever"
       ],
       "source": "RCH asthma 6-11 years; INFARMED pediatric 5 mg chewable presentations",
       "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Asthma_in_primary_school-aged_children_%286-11_years%29/",
+      "additional_source_urls": [
+        "https://www.medicines.org.uk/emc/product/9915/smpc",
+        "https://www.gov.uk/drug-safety-update/montelukast-reminder-of-the-risk-of-neuropsychiatric-reactions"
+      ],
       "drug_id": "montelukast"
     },
     {
@@ -3351,13 +3479,24 @@
         }
       ],
       "frequency": "once daily",
-      "administration": "Chewable/granule product depends on age and local product. Stop and review if agitation, sleep disturbance, mood or behavioral changes occur.",
+      "administration": "Give in the evening. Stop and seek medical advice immediately for new or worsening behavioural, mood or sleep changes.",
       "cautions": [
         "neuropsychiatric adverse effects",
         "not for acute bronchospasm"
       ],
       "source": "RCH Preschool asthma; INFARMED confirms 4 mg pediatric chewable presentations in Portugal",
       "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Preschool_asthma_%281-5_years%29/",
+      "additional_source_urls": [
+        "https://www.medicines.org.uk/emc/product/100604/smpc",
+        "https://www.gov.uk/drug-safety-update/montelukast-reminder-of-the-risk-of-neuropsychiatric-reactions"
+      ],
+      "required_patient_flags": [
+        {
+          "field": "montelukast_product_role_confirmed",
+          "equals": true,
+          "message": "At 12–23 months use granules as add-on only. Ages 2–5, consider replacing low-dose ICS only in mild persistent asthma if inhalation is not feasible and no recent severe attack required oral steroids. Review in 2–4 weeks."
+        }
+      ],
       "drug_id": "montelukast"
     },
     {
@@ -3384,8 +3523,7 @@
       "route": "PO",
       "weight_basis": "actual",
       "min_age_months": 3,
-      "dose_model": "mg_per_kg_per_dose",
-      "dose_mg_per_kg": 0.75,
+      "dose_model": "fixed_age_band",
       "doses_per_day": 4,
       "frequency": "four times daily",
       "duration_days": 3,
@@ -3421,8 +3559,8 @@
           "message": "nitrofurantoin must not be used for pyelonephritis/renal parenchymal infection"
         }
       ],
-      "source": "NICE NG109 short-course lower UTI regimen; nitrofurantoin 25 mg/5 mL SmPC for product/food/contraindications",
-      "source_url": "https://www.nice.org.uk/guidance/ng109",
+      "source": "NICE NG109 table 4, immediate release. Check renal function against indexed eGFR (mL/min/1.73 m²).",
+      "source_url": "https://www.nice.org.uk/guidance/ng109/chapter/Recommendations",
       "renal_adjustment": {
         "mode": "standard_if_egfr_at_least",
         "minimum_egfr": 45,
@@ -3441,13 +3579,35 @@
       ],
       "cautions": [
         "not for renal parenchymal/upper UTI",
-        "pulmonary/hepatic/neurologic toxicity precautions"
+        "pulmonary/hepatic/neurologic toxicity precautions",
+        "Age 12–15 years, immediate-release formulation only. Modified-release 100 mg twice daily for 3 days is a distinct option. Never convert that option to suspension."
       ],
       "required_patient_flags": [
         {
           "field": "urine_sample_obtained_before_antibiotic",
           "equals": true,
           "message": "pediatric UTI/pyelonephritis treatment requires an age-appropriate urine sample for urinalysis/culture before antibiotics whenever clinically feasible"
+        },
+        {
+          "field": "uncomplicated_lower_uti_confirmed",
+          "equals": true,
+          "message": "Confirm uncomplicated lower UTI without fever, upper tract or systemic signs. Check culture and response within 48 h."
+        }
+      ],
+      "max_age_months": 191,
+      "bands": [
+        {
+          "min_age_months": 3,
+          "max_age_months": 143,
+          "dose_mg_per_kg": 0.75,
+          "doses_per_day": 4
+        },
+        {
+          "min_age_months": 144,
+          "max_age_months": 191,
+          "dose_mg": 50,
+          "doses_per_day": 4,
+          "weight_basis": "fixed_age_band"
         }
       ],
       "drug_id": "nitrofurantoin"
@@ -3497,7 +3657,7 @@
           "message": "not for renal parenchymal/upper UTI"
         }
       ],
-      "source": "Nitrofurantoin 25 mg/5 mL SmPC, updated 2026",
+      "source": "Nitrofurantoin 25 mg/5 mL SmPC 9953 section 4.2, 7 days, separate from NICE NG109.",
       "source_url": "https://www.medicines.org.uk/emc/product/9953/smpc",
       "renal_adjustment": {
         "mode": "standard_if_egfr_at_least",
@@ -3526,6 +3686,7 @@
           "message": "pediatric UTI/pyelonephritis treatment requires an age-appropriate urine sample for urinalysis/culture before antibiotics whenever clinically feasible"
         }
       ],
+      "min_age_months_exclusive": 3,
       "drug_id": "nitrofurantoin"
     },
     {
@@ -3537,7 +3698,7 @@
       "weight_basis": "topical",
       "min_age_months": 36,
       "dose_model": "topical",
-      "topical_instructions": "Instil 1 drop into affected eye(s) twice daily, approximately 8-hourly. Avoid touching the dropper tip. Remove contact lenses according to product instructions.",
+      "topical_instructions": "One drop in each affected eye twice daily, approximately 8 hours apart. Keep the tip clean and follow product directions for contact lenses.",
       "drops_per_dose": 1,
       "doses_per_day": 2,
       "duration_days": null,
@@ -3624,6 +3785,11 @@
           "message": "ondansetron for gastroenteritis requires consideration/exclusion of red flags and alternative diagnoses, particularly bilious vomiting, vomiting without diarrhoea, surgical abdomen or raised intracranial pressure"
         }
       ],
+      "additional_source_urls": [
+        "https://doi.org/10.1056/NEJMoa2503596",
+        "https://cps.ca/en/documents/position/oral-ondansetron"
+      ],
+      "frequency": "One initial dose to facilitate oral rehydration. No automatic repeat prescription.",
       "drug_id": "ondansetron"
     },
     {
@@ -3837,7 +4003,8 @@
       "cautions": [
         "known renal impairment requires age-specific adjustment/review",
         "monitor for neuropsychiatric events",
-        "clinical benefit is greatest when started as early as possible, ideally within 48 hours for uncomplicated outpatients; high-risk/severe/progressive illness should be treated promptly even when presentation is later"
+        "clinical benefit is greatest when started as early as possible, ideally within 48 hours for uncomplicated outpatients; high-risk/severe/progressive illness should be treated promptly even when presentation is later",
+        "AAP 2026–27 alternative for 9–11 months only, 3.5 mg/kg per oral dose twice daily for 5 days. Do not combine with the CDC schedule."
       ],
       "administration": "Oral suspension; may be taken with or without food. Use the exact 6 mg/mL product concentration where verified.",
       "required_patient_flags": [
@@ -3845,6 +4012,21 @@
           "field": "influenza_antiviral_indication_confirmed",
           "equals": true,
           "message": "oseltamivir should be used when influenza antiviral treatment is clinically indicated (priority high-risk/severe/progressive groups, or selected uncomplicated outpatients when early treatment is appropriate)"
+        },
+        {
+          "field": "term_infant_cdc_treatment_confirmed",
+          "equals": true,
+          "message": "Confirm term birth and selection of CDC treatment. For preterm infants check postmenstrual age separately. At 9–11 months compare AAP before choosing."
+        }
+      ],
+      "additional_source_urls": [
+        "https://doi.org/10.1542/peds.2026-078778"
+      ],
+      "excluded_patient_flags": [
+        {
+          "field": "preterm_birth",
+          "equals": true,
+          "message": "Preterm infant, check postmenstrual age before choosing the dose."
         }
       ],
       "drug_id": "oseltamivir"
@@ -3853,10 +4035,10 @@
       "id": "paracetamol-pain-fever-home",
       "category": "analgesic_antipyretic",
       "drug": "paracetamol",
-      "diagnosis": "mild/moderate pain or fever in a child >1 month suitable for home treatment",
+      "diagnosis": "mild/moderate pain or fever-related distress from 3 months, after assessment for home care",
       "route": "PO",
       "weight_basis": "ideal",
-      "min_age_months": 1,
+      "min_age_months": 3,
       "dose_model": "mg_per_kg_per_dose",
       "dose_mg_per_kg": 15,
       "max_mg_per_dose": 1000,
@@ -3884,7 +4066,9 @@
         "severe renal impairment",
         "malnutrition or glutathione depletion",
         "duplicate paracetamol products",
-        "fever in an infant under 3 months requires age-specific febrile-infant assessment and must not be treated as a simple home-fever problem solely because a paracetamol dose can be calculated"
+        "fever in an infant under 3 months requires age-specific febrile-infant assessment and must not be treated as a simple home-fever problem solely because a paracetamol dose can be calculated",
+        "Treat fever-related distress, not the temperature alone. Do not give both antipyretics together for fever. Check the exact age, weight, product and previous doses.",
+        "Under 3 months, use the young-infant assessment and product-specific pathway. No routine home course."
       ],
       "source": "RCH Acute Pain Management 2024; current paracetamol SmPC 120 mg/5 mL",
       "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/",
@@ -3894,6 +4078,10 @@
           "equals": true,
           "message": "home paracetamol calculation requires that the child has been clinically assessed as suitable for home analgesia/antipyresis"
         }
+      ],
+      "additional_source_urls": [
+        "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations",
+        "https://www.medicines.org.uk/emc/product/4108/smpc"
       ],
       "drug_id": "paracetamol"
     },
@@ -3905,9 +4093,9 @@
       "route": "topical",
       "weight_basis": "topical",
       "dose_model": "topical",
-      "topical_instructions": "Apply as directed to the entire appropriate skin surface; RCH describes neck-down application left on for at least 8 hours, usually overnight. Repeat after 7 days if required. Treat household/close contacts simultaneously and decontaminate clothing/bedding per local advice.",
+      "topical_instructions": "Apply 5% cream for 8–14 hours. In infants and young children include head, neck and body per product, avoiding eyes and mucosa. Repeat after 7 days if indicated. Treat contacts and wash clothing and bedding.",
       "frequency": "single application; repeat after 7 days when indicated",
-      "duration_days": 7,
+      "duration_days": null,
       "liquid_capable": false,
       "cautions": [
         "infants/young children may require head/neck/scalp application per product/local guideline",
@@ -3916,6 +4104,11 @@
       ],
       "source": "RCH Antimicrobial guidelines",
       "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+      "min_age_months": 2,
+      "additional_source_urls": [
+        "https://www.cdc.gov/scabies/treatment/",
+        "https://www.cdc.gov/scabies/hcp/clinical-care/"
+      ],
       "drug_id": "permethrin"
     },
     {
@@ -3951,6 +4144,13 @@
       ],
       "source": "NICE NG91 acute otitis media, amended 2022",
       "source_url": "https://www.nice.org.uk/guidance/ng91/chapter/Recommendations",
+      "required_patient_flags": [
+        {
+          "field": "intact_tm_no_discharge_no_immediate_antibiotic",
+          "equals": true,
+          "message": "Confirm intact tympanic membrane, no otorrhoea and no immediate oral antibiotic."
+        }
+      ],
       "drug_id": "phenazone-lidocaine"
     },
     {
@@ -4086,6 +4286,16 @@
       ],
       "source": "CDC Schistosomiasis Clinical Care 2024",
       "source_url": "https://www.cdc.gov/schistosomiasis/hcp/treatment/index.html",
+      "required_patient_flags": [
+        {
+          "field": "praziquantel_exclusions_reviewed",
+          "equals": true,
+          "message": "Exclude ocular cysticercosis and strong CYP3A inducers before using praziquantel."
+        }
+      ],
+      "additional_source_urls": [
+        "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=34ce1cdd-648e-4f1e-8512-bf3d4cc22eb9"
+      ],
       "drug_id": "praziquantel"
     },
     {
@@ -4247,8 +4457,7 @@
         {
           "max_weight_kg": 39.999,
           "dose_mg": 5,
-          "doses_per_day": 1,
-          "note": "may repeat once after at least 2 hours if headache recurs; max 2 doses/24h"
+          "doses_per_day": 1
         },
         {
           "min_weight_kg": 40,
@@ -4257,14 +4466,14 @@
           "note": "source states >40 kg; exact 40 kg intentionally left unmatched/fail-closed"
         }
       ],
-      "frequency": "single dose early in migraine; may repeat once after >=2 h if recurrence; max 2 doses/24 h",
+      "frequency": "Single initial dose only. No automatic repeat within 24 h. Check the specific product and prior treatment.",
       "administration": "Use after simple oral analgesics are ineffective. Maintain hydration/rest in dark quiet environment. Avoid opioids.",
       "cautions": [
-        "propranolol increases rizatriptan concentration—avoid or use lower dose with specialist advice",
+        "Do not use these standard bands with propranolol.",
         "cardiovascular contraindications/triptan interactions require product-specific screening",
         "exactly 40 kg is unresolved by cited RCH wording and should be clinician-reviewed"
       ],
-      "source": "RCH Headache",
+      "source": "RCH Headache (initial dose only). US DailyMed ODT sections 2.2 and 2.4, repeat and interaction safeguards.",
       "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Headache/",
       "required_patient_flags": [
         {
@@ -4272,6 +4481,10 @@
           "equals": true,
           "message": "migraine-directed outpatient treatment requires secondary headache red flags to be excluded or appropriately investigated"
         }
+      ],
+      "max_age_months": 215,
+      "additional_source_urls": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e547fac-a9e5-4c7b-adba-4e6b75141183"
       ],
       "drug_id": "rizatriptan"
     },
@@ -4298,13 +4511,13 @@
       ],
       "frequency": "per written asthma action plan; urgent review if reliever is required again within 4 h after discharge",
       "administration": "One puff at a time through spacer with correct technique. Ensure written action plan and controller review.",
-      "source": "RCH asthma discharge education; GINA 2026 acute asthma",
+      "source": "RCH inpatient discharge education, local written plan only",
       "source_url": "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Asthma_Inpatient_Discharge_Education/",
       "required_patient_flags": [
         {
           "field": "asthma_discharge_criteria_met",
           "equals": true,
-          "message": "discharge salbutamol regimen requires clinical resolution sufficient for discharge, adequate oxygenation/oral intake and a written asthma action plan"
+          "message": "Confirm clinical stability, adequate oxygenation and oral intake, controller review and that the written RCH plan specifically prescribes this inhaler dose."
         }
       ],
       "drug_id": "salbutamol"
@@ -4313,7 +4526,7 @@
       "id": "tmp-smx-mrsa-skin",
       "category": "oral_antibiotic",
       "drug": "trimethoprim/sulfamethoxazole",
-      "diagnosis": "mild MRSA-suspected/confirmed skin infection when TMP-SMX selected",
+      "diagnosis": "mild cellulitis with risk of non-multiresistant MRSA, susceptible to TMP-SMX",
       "route": "PO",
       "weight_basis": "actual",
       "min_age_months": 1.5,
@@ -4342,8 +4555,8 @@
         "renal impairment requires age-specific specialist review",
         "monitor potassium/renal function when clinically indicated"
       ],
-      "source": "RCH Antimicrobial guidelines; Co-Trimoxazole pediatric suspension SmPC 2026",
-      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+      "source": "Queensland CHQ-GDL-01202, mild cellulitis with non-multiresistant MRSA risk, dose in trimethoprim. CHQ-GDL-01057 for duration.",
+      "source_url": "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0037/176878/Antibiocard.pdf#page=15",
       "renal_adjustment": {
         "mode": "block_standard_regimen",
         "message": "pediatric co-trimoxazole renal-failure dosing is not defined for children <=12 years in the cited SmPC; standard regimen is blocked in known renal impairment"
@@ -4352,6 +4565,17 @@
         "mode": "block_if_severe",
         "block_if_severe": true,
         "message": "significant hepatic dysfunction requires specialist/product-specific review"
+      },
+      "additional_source_urls": [
+        "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0032/176882/DUG-Early-Intra.pdf"
+      ],
+      "alternative_profile": {
+        "max_mg_per_dose": 320,
+        "source": "RCH Melbourne, AU, Antimicrobial guidelines, October 2026, cellulitis and note 3. Oral TMP/SMX 4/20 mg/kg twice daily (max 320/1600 mg per dose). Dose expressed in TMP. Not the Queensland cap or a UK product indication.",
+        "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+        "additional_source_urls": [
+          "https://www.medicines.org.uk/emc/product/6994/smpc"
+        ]
       },
       "drug_id": "trimethoprim-sulfamethoxazole"
     },
@@ -4380,8 +4604,8 @@
       "contraindications": [
         "sulfonamide/trimethoprim hypersensitivity"
       ],
-      "source": "RCH antimicrobial pertussis regimen; Co-Trimoxazole SmPC",
-      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/Antimicrobial_guidelines/",
+      "source": "RCH Whooping cough, treatment only. Confirm actual age in days and product eligibility.",
+      "source_url": "https://www.rch.org.au/clinicalguide/guideline_index/whooping_cough_pertussis/",
       "renal_adjustment": {
         "mode": "block_standard_regimen",
         "message": "pediatric co-trimoxazole renal-failure dosing is not defined for children <=12 years in the cited SmPC; standard regimen is blocked in known renal impairment"
@@ -4393,7 +4617,18 @@
       },
       "cautions": [
         "renal impairment requires age-specific specialist review",
-        "monitor potassium/renal function when clinically indicated"
+        "monitor potassium/renal function when clinically indicated",
+        "Consider admission for every symptomatic infant under 6 months. In neonates monitor for pyloric stenosis with macrolides."
+      ],
+      "required_patient_flags": [
+        {
+          "field": "rch_pertussis_age_and_product_confirmed",
+          "equals": true,
+          "message": "Verify age over 6 weeks in days and that the RCH course and exact product apply. The US CDC pathway is different."
+        }
+      ],
+      "additional_source_urls": [
+        "https://www.cdc.gov/pertussis/hcp/clinical-care/index.html"
       ],
       "drug_id": "trimethoprim-sulfamethoxazole"
     },
@@ -4405,8 +4640,7 @@
       "route": "PO",
       "weight_basis": "actual",
       "min_age_months": 3,
-      "dose_model": "mg_per_kg_per_dose",
-      "dose_mg_per_kg": 4,
+      "dose_model": "fixed_age_band",
       "max_mg_per_dose": 200,
       "doses_per_day": 2,
       "frequency": "twice daily",
@@ -4428,6 +4662,11 @@
           "field": "urine_sample_obtained_before_antibiotic",
           "equals": true,
           "message": "pediatric UTI/pyelonephritis treatment requires an age-appropriate urine sample for urinalysis/culture before antibiotics whenever clinically feasible"
+        },
+        {
+          "field": "uncomplicated_lower_uti_confirmed",
+          "equals": true,
+          "message": "Confirm uncomplicated lower UTI without fever, upper tract or systemic signs. Check culture and response within 48 h."
         }
       ],
       "excluded_patient_flags": [
@@ -4462,6 +4701,22 @@
         "block_if_severe": true,
         "message": "trimethoprim is contraindicated in severe hepatic insufficiency"
       },
+      "max_age_months": 191,
+      "bands": [
+        {
+          "min_age_months": 3,
+          "max_age_months": 143,
+          "dose_mg_per_kg": 4,
+          "doses_per_day": 2
+        },
+        {
+          "min_age_months": 144,
+          "max_age_months": 191,
+          "dose_mg": 200,
+          "doses_per_day": 2,
+          "weight_basis": "fixed_age_band"
+        }
+      ],
       "drug_id": "trimethoprim"
     }
   ],
@@ -4479,5 +4734,18 @@
     "documented_presentation_descriptions": 58,
     "verified_liquid_products": 28,
     "hidden_regimens": 0
-  }
+  },
+  "reference_decisions": [
+    {
+      "id": "PED-AMB-20261214",
+      "commit": "87f6aeb172c78d4a52f86b91b07cb0efa64f1537",
+      "source_revision": "81e921ccddf2afbbe69bc5c3e23e4a6dfce5e52a0180be3d205b3726b5995761",
+      "count": 39,
+      "changed_after_review": [
+        "lactulose-constipation-1mo18y",
+        "macrogol3350-electrolytes-disimpaction-5to11",
+        "tmp-smx-mrsa-skin"
+      ]
+    }
+  ]
 }

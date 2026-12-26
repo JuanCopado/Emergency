@@ -4,6 +4,7 @@ import CountryReferences from '../components/CountryReferences';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { CategoryBadge, EvidenceBadge } from '../components/Badges';
+import { ClinicalDraftNotice } from '../components/ClinicalDraftNotice';
 import { ClinicalText } from '../components/ClinicalText';
 import { DraftBanner } from '../components/DraftBanner';
 import { FavoriteButton } from '../components/FavoriteButton';
@@ -12,7 +13,7 @@ import { db, getDrug, getModule, isWeightBased } from '../data';
 import type { Drug } from '../data/schema';
 import { useFormat } from '../lib/useFormat';
 import { useClinicalUi } from '../i18n/useClinicalUi';
-import { cautionText, prepLabel } from '../lib/prepLabel';
+import { prepLabel } from '../lib/prepLabel';
 import NotFound from './NotFound';
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
@@ -84,12 +85,8 @@ function DrugDetailView({ drug }: { drug: Drug }) {
             </div>
           </div>
         </div>
-        {i18n.language !== 'en' && (
-          <p className="mt-4 flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 text-xs text-muted">
-            <Icon name="globe" size={16} /> {import.meta.env.DEV && ['es','pt'].includes(i18n.resolvedLanguage??'') ? (i18n.resolvedLanguage==='pt'?'Tradução para revisão clínica · simulação':'Traducción para revisión clínica · simulación') : t('drug.englishMaster')}
-          </p>
-        )}
       </header>
+      <ClinicalDraftNotice />
       {drug.id==="dobutamine"&&<DobutamineReview/>}
       <IvReference key={`iv-${drug.id}`} id={drug.id}/>
 
@@ -98,11 +95,15 @@ function DrugDetailView({ drug }: { drug: Drug }) {
         {drug.contraindications.length > 0 && (
           <>
             <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wide text-danger">{t('drug.contraindications')}</h3>
+            {drug.contraindicationsNote && <p className="mb-2 flex gap-2 text-sm font-semibold text-warn" data-testid="drug-contraindications-note">
+              <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
+              <ClinicalText text={drug.contraindicationsNote} />
+            </p>}
             <ul className="mb-3 space-y-2 text-sm">
               {drug.contraindications.map((c, i) => (
                 <li key={i} className="flex gap-2">
                   <Icon name="x" size={16} className="mt-0.5 shrink-0 text-danger" />
-                  <ClinicalText text={import.meta.env.DEV && ['es','pt'].includes(i18n.resolvedLanguage??'') ? c : cautionText(c, ui)} />
+                  <ClinicalText text={c} />
                 </li>
               ))}
             </ul>
@@ -194,6 +195,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
                   </span>
                   {d.loading.optional && <span className="ms-2 text-xs font-semibold text-muted">({t('bolus.optional')})</span>}
                   <p className="mt-0.5 text-muted"><ClinicalText text={d.loading.text} /></p>
+                  {d.loading.volumeNote && <p className="mt-1 rounded-lg bg-warn-bg p-2 font-semibold text-warn" role="note" data-testid="loading-volume-note"><ClinicalText text={d.loading.volumeNote} /></p>}
                 </Row>
               )}
               {d.weaning && <Row label={t('dosing.weaning')}><ClinicalText text={d.weaning} /></Row>}
@@ -282,7 +284,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
               ))}
               {drug.bolusExamples.map((b, i) => (
                 <li key={`b${i}`} className="rounded-xl border border-dashed border-border p-3 text-sm">
-                  <span className="text-xs font-bold uppercase tracking-wide text-muted">{drug.id==='midazolam' ? t('dosing.loading')+' · UCI' : t('bolus.title')}</span>
+                  <span className="text-xs font-bold uppercase tracking-wide text-muted">{drug.id==='midazolam' ? t('dosing.loadingIcu') : t('bolus.title')}</span>
                   <p className="mt-1 font-mono text-xs text-muted" ><ClinicalText text={b.text}/></p>
                 </li>
               ))}

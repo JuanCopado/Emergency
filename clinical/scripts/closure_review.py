@@ -20,7 +20,7 @@ def _json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-# Registry v12 reissued the discharge matrix (v3, a78ff0e8…dbf166); Claude Code matrix v4 only moves the renal-colic pointer to v7_claude. No stale pointer is tolerated.
+# Registry v12 reissued the discharge matrix (v3, a78ff0e8…dbf166); Claude Code matrix v4 moved the renal-colic pointer to v7_claude and v5 moves STEMI, AF and PE to their number-format revisions (OP-06). No stale pointer is tolerated.
 STALE_MATRIX_POINTERS_V9 = frozenset()
 
 
@@ -39,7 +39,7 @@ def unexpected_matrix_problems(report):
 def discharge_matrix_report(directory=CANDIDATES_V5, files=None):
     from profile_integration_readiness import CANDIDATE_FILES_V6
     files = CANDIDATE_FILES_V6 if files is None else files  # current versions; the matrix follows them (rev2)
-    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v4_claude.json")
+    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v5_claude.json")
     problems = []
     inv = matrix["global_invariants"]
     if inv.get("automatic_discharge_allowed") is not False or inv.get("iv_to_home_promotion_allowed") is not False:
@@ -114,7 +114,7 @@ def discharge_for_treatment(profile_id, plan_digest, country_code=None):
     inpatient-only profile returns its hand-over block marked not applicable. Nothing here is called by a route.
     """
     from intl_profile_case_resolvers import localize_emergency_text
-    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v4_claude.json")
+    matrix = _json(PACK / "individualized_discharge_matrix_11_profiles_v5_claude.json")
     row = next((r for r in matrix["profiles"] if r["profile_id"] == profile_id), None)
     if row is None:
         raise ValueError("unknown profile")
@@ -146,8 +146,15 @@ def _canon_texts():
     texts = {}
     for pattern in _CANON_FILES:
         for path in glob.glob(str(ROOT.parent / pattern)):
-            texts[Path(path).name] = Path(path).read_text(encoding="utf-8", errors="ignore").lower()
+            text = Path(path).read_text(encoding="utf-8", errors="ignore").lower()
+            texts.update(_sections(Path(path).name, text) if path.endswith(".md") else {Path(path).name: text})
     return texts
+
+
+def _sections(name, text):
+    """One entry per `## ` section: a bundle holds many unrelated modules, so sharing a file is not sharing a rule."""
+    head, *rest = text.split("\n## ")
+    return {name: head, **{f"{name}#{part.split(chr(10), 1)[0].strip()}": part for part in rest}}
 
 
 def canon_contrast():
@@ -160,7 +167,7 @@ def canon_contrast():
     for rule_id, tokens in _ALERT_TOKENS.items():
         found = {token: where(token) for token in tokens}
         same_file = set.intersection(*(set(v) for v in found.values())) if all(found.values()) else set()
-        # All the tokens must sit in one canonical file: the same words scattered over unrelated modules are not the rule.
+        # All the tokens must sit in one canonical section: the same words scattered over unrelated modules are not the rule.
         alerts[rule_id] = {"tokens_missing_in_canon": [t for t, v in found.items() if not v], "files_with_all_tokens": sorted(same_file),
                            "status": "canon_backed" if same_file else "label_evidence_only_not_canon_backed"}
     coexistence = {}

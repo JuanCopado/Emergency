@@ -1,8 +1,18 @@
+import {languageNotice} from './partialLanguage';
+import {isGuideKey} from '../clinical-guides/guidePlanKeys';
+import {useGuideExpiry} from './guideValidity';
+import {EvidenceExtensionNotice} from './EvidenceExtensionNotice';
 import {useTranslation as useI18n} from 'react-i18next';
 import {Link} from 'react-router-dom';
 import {useClinicalNoteDraft} from '../clinical-note/draft';
 import {episodePlanDocumentsCurrent,restoreLinkedDocumentBase} from './episodePlanDocuments';
 
+const PARTIAL={
+  es:['Propuesta parcial revisada en simulación.','Propuesta parcial vinculada a la nota y al informe. No acredita administración ni prescripción.','Revisar propuesta parcial','Revisión bibliográfica vencida. Se conserva el borrador histórico. No exportar como propuesta vigente.'],
+  pt:['Proposta parcial revista em simulação.','Proposta parcial associada à nota e ao relatório. Não comprova administração nem prescrição.','Rever proposta parcial','Revisão bibliográfica expirada. Rascunho histórico preservado. Não exportar como proposta atual.'],
+  en:['Partial proposal reviewed in simulation.','Partial proposal linked to the note and report. Neither administration nor prescription is confirmed.','Review partial proposal','Evidence review expired. Historical draft retained. Do not export as current.'],
+  zh:['已在模拟环境中复核部分建议。','部分建议已关联至病历及报告。不代表已用药或开具处方。','复核部分建议','证据复核已过期。历史草稿已保留，不得作为当前建议导出。'],
+} as const;
 const COPY={
   es:{
     aria:'Tratamiento conjunto del episodio',
@@ -93,16 +103,44 @@ const COPY={
 type Lang='es'|'pt'|'en'|'zh';
 const pick=(code:string|undefined):Lang=>(code?.startsWith('pt')?'pt':code?.startsWith('en')?'en':code?.startsWith('zh')?'zh':'es');
 
+function PartialLanguageNotice(){
+  const {i18n}=useI18n();
+  const lang=i18n.resolvedLanguage?.split('-')[0]??'es';
+  if(lang==='es')return null;
+  const code=Object.hasOwn(languageNotice,lang)?lang:'en';
+  return <span className="block font-semibold" data-translation-status="pending" lang={code} dir="auto">{languageNotice[code]}</span>;
+}
+
+const partialExport={
+  es:['Revisa de nuevo la propuesta parcial antes de exportar.','La propuesta parcial y sus fuentes se incluirán tras revisar el contenido clínico y la privacidad. No acredita administración ni prescripción.'],
+  pt:['Volte a rever a proposta parcial antes de exportar.','A proposta parcial e as fontes serão incluídas após revisão clínica e de privacidade. Não comprova administração nem prescrição.'],
+  en:['Review the partial proposal again before exporting.','The partial proposal and its sources will be included after clinical and privacy review. Neither administration nor prescription is confirmed.'],
+  zh:['导出前请重新复核部分建议。','完成临床及隐私复核后，将纳入部分建议及其来源。不代表已用药或开具处方。'],
+} as const;
+
+export function EpisodePlanExportNotice({pending,ready}:{pending:boolean;ready:boolean}){
+  const {i18n}=useI18n();
+  const {draft}=useClinicalNoteDraft();
+  const id=draft.adultPlanReview?.condition;
+  const copy=id&&isGuideKey(id)?partialExport[pick(i18n.resolvedLanguage)]:undefined;
+  const language=copy&&<PartialLanguageNotice/>;
+  if(pending)return <div role="alert">{language}{copy?.[0]??'El tratamiento vinculado cambió: vuelve a revisar y validar el plan completo antes de exportar.'}</div>;
+  if(ready)return <p role="note">{language}{copy?.[1]??'El plan conjunto y sus fuentes se incluirán tras las comprobaciones de revisión médica y privacidad de esta versión.'}</p>;
+  return null;
+}
+
 export function EpisodePlanInNote(){
   const {i18n}=useI18n();
   const c=COPY[pick(i18n.resolvedLanguage)];
   const {draft}=useClinicalNoteDraft(),r=draft.adultPlanReview;
+  const partial=r&&isGuideKey(r.condition)?PARTIAL[pick(i18n.resolvedLanguage)]:undefined;
+  const expired=useGuideExpiry(r?.condition);
   return <section className="card space-y-3 p-4" aria-label={c.aria}>
     <h2 className="text-xl font-bold">{c.title}</h2>
-    {r?<><p role="status">{r.stale?c.stale:c.reviewed} {r.title}</p><details><summary>{c.viewDetails}</summary><p className="whitespace-pre-wrap">{r.text}</p></details></>:<p>{c.reuseHint}</p>}
-    <Link className="btn-primary inline-block" to="/treatment-plans">{r?.stale?c.reviewAgain:c.chooseReview}</Link>
+    {r?<><p role="status">{partial&&<PartialLanguageNotice/>}{expired?partial?.[3]:r.stale?c.stale:partial?.[0]??c.reviewed} {r.title}</p><details><summary>{c.viewDetails}</summary><p className="whitespace-pre-wrap">{r.text}</p></details></>:<p>{c.reuseHint}</p>}
+    <Link className="btn-primary inline-block" to="/treatment-plans">{partial?.[2]??(r?.stale?c.reviewAgain:c.chooseReview)}</Link>
     <EpisodePlanDocumentsStatus/>
-    <p className="text-sm">{c.footer}</p>
+    <p className="text-sm">{partial?c.proposalNote:c.footer}</p>
   </section>;
 }
 
@@ -110,11 +148,14 @@ export function EpisodePlanDocumentsStatus(){
   const {i18n}=useI18n();
   const c=COPY[pick(i18n.resolvedLanguage)];
   const {draft,setDraft}=useClinicalNoteDraft();
+  const expired=useGuideExpiry(draft.adultPlanReview?.condition);
   if(!draft.adultPlanReview)return null;
   const current=episodePlanDocumentsCurrent(draft);
+  const partial=isGuideKey(draft.adultPlanReview.condition)?PARTIAL[pick(i18n.resolvedLanguage)]:undefined;
   const names=c.names;
   return <aside className="space-y-2 rounded-xl border border-border p-3" data-testid="episode-plan-documents-status">
-    <p role="status">{current?c.docsCurrent:c.docsPending}</p>
+    <p role="status">{partial&&<PartialLanguageNotice/>}{expired?partial?.[3]:current?partial?.[1]??c.docsCurrent:c.docsPending}</p>
+    <EvidenceExtensionNotice id={draft.adultPlanReview.condition}/>
     {!current&&<Link className="btn-ghost inline-block" to="/treatment-plans">{c.backPlan}</Link>}
     {!!draft.adultPlanDocuments?.conflicts.length&&<p role="alert">{c.conflict}{draft.adultPlanDocuments.conflicts.map(key=>names[key]).join(', ')}{c.conflictEnd}</p>}
     {draft.adultPlanDocuments?.conflicts.map(key=><button type="button" className="btn-ghost" key={key} onClick={()=>{

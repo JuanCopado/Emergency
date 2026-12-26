@@ -1,0 +1,160 @@
+{
+  "schema": "emergency.claude-code-profile-revisions.v1",
+  "recorded_on": "2026-12-22",
+  "authority": "Owner request of 2026-12-22 («Corregir el perfil v3»): Claude Code prepares a corrected version in a draft pull request.",
+  "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the Gemini file it was derived from (base_file/base_sha256).",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "review_status": "Technical and coherence review only; not independent human clinical validation.",
+  "revisions": [
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "tier": "P1-lote5",
+      "dir": "profile-candidates-p1-batch5",
+      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v4_claude.json",
+      "version": "v4",
+      "sha256": "921f3a778387ea8cf08c4b8c1c1b52b41c06807358d226af21c82d2d04784da6",
+      "bytes": 32619,
+      "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
+      "base_sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
+      "decisions_applied": [
+        "PANCREATITIS-COTEJO-20261222: líneas PA-01, PA-03, PA-04, PA-05, PA-06 y PA-07 (SÍ, 22/12/2026)",
+        "PANCREATITIS-PROFILE-V4-20261222, preguntas 1 y 2: perfil v4 como referencia de adulto y plazos de drenaje por grado según la redacción de TG18 (SÍ a las dos, 22/12/2026)"
+      ],
+      "owner_clinical_acceptance": "ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+      "record": "clinical/qa/PANCREATITIS_PROFILE_V4_20261222.md",
+      "owner_response_literal": "Sí a las dos decisiones",
+      "superseded_by_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v5_claude.json"
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "tier": "P1-lote5",
+      "dir": "profile-candidates-p1-batch5",
+      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v5_claude.json",
+      "version": "v5",
+      "sha256": "7878a4ae38f882ac82e605944a99549ef08da39eba92bfc4748d5d7b8f7736f9",
+      "bytes": 33569,
+      "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
+      "base_sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
+      "supersedes_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v4_claude.json",
+      "supersedes_sha256": "921f3a778387ea8cf08c4b8c1c1b52b41c06807358d226af21c82d2d04784da6",
+      "decisions_applied": [
+        "PANCREATITIS-PROFILE-V5-20261222: plazo de reevaluación en colangitis de 12–24 h a 24 h, solo en Grado I, con la CPRE en 24 h de PA-07 («Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h», 22/12/2026)"
+      ],
+      "owner_clinical_acceptance": "ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+      "record": "clinical/qa/PANCREATITIS_PROFILE_V5_20261222.md",
+      "owner_response_literal": "Corregir la reevaluación de 12–24 h a 24 h / Limitar al Grado I / Añadir la CPRE en 24 h",
+      "superseded_by_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v6_claude.json"
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "tier": "P1-lote5",
+      "dir": "profile-candidates-p1-batch5",
+      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v6_claude.json",
+      "version": "v6",
+      "sha256": "dba35876481ef0c514e4d55ff7928527c2ba970574088d214f1585108192b098",
+      "bytes": 51393,
+      "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
+      "base_sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
+      "supersedes_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v5_claude.json",
+      "supersedes_sha256": "7878a4ae38f882ac82e605944a99549ef08da39eba92bfc4748d5d7b8f7736f9",
+      "decisions_applied": [
+        "PANCREATITIS-PROFILE-V6-20261222: líneas NEC-01 a NEC-08, estrato de necrosis pancreática infectada («SÍ a NEC-01 a NEC-08», 22/12/2026)"
+      ],
+      "owner_clinical_acceptance": "NEC-01_TO_NEC-08_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+      "record": "clinical/qa/PANCREATITIS_PROFILE_V6_20261222.md",
+      "owner_request_literal": "Añadir el estrato de necrosis pancreática infectada",
+      "owner_response_literal": "SÍ a NEC-01 a NEC-08",
+      "superseded_by_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v7_claude.json"
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "tier": "P1-lote5",
+      "dir": "profile-candidates-p1-batch5",
+      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v7_claude.json",
+      "version": "v7",
+      "sha256": "909bc7a07acacbd1554a413dc38c82267e461f4a60edd2d2c54cca73bed820d7",
+      "bytes": 58617,
+      "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
+      "base_sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
+      "supersedes_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v6_claude.json",
+      "supersedes_sha256": "dba35876481ef0c514e4d55ff7928527c2ba970574088d214f1585108192b098",
+      "decisions_applied": [
+        "PANCREATITIS-PROFILE-V7-20261222: líneas NEC-09 y NEC-10, ficha nacional de ciprofloxacino IV («Si», 22/12/2026)"
+      ],
+      "owner_clinical_acceptance": "NEC-01_TO_NEC-10_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+      "record": "clinical/qa/PANCREATITIS_PROFILE_V7_20261222.md",
+      "owner_request_literal": "ficha nacional de ciprofloxacino IV.",
+      "owner_response_literal": "Si",
+      "superseded_by_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v8_claude.json"
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "tier": "P1-lote5",
+      "dir": "profile-candidates-p1-batch5",
+      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v8_claude.json",
+      "version": "v8",
+      "sha256": "bd9b74e3ca99083d6e240b8a2acc24dc6d86ae9f9e6cd55d8824583ec92e39c9",
+      "bytes": 80221,
+      "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
+      "base_sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
+      "supersedes_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v7_claude.json",
+      "supersedes_sha256": "909bc7a07acacbd1554a413dc38c82267e461f4a60edd2d2c54cca73bed820d7",
+      "decisions_applied": [
+        "PANCREATITIS-PROFILE-V8-20261222: líneas NEC-11 a NEC-14, cobertura de grampositivos en alergia grave a betalactámicos («SÍ a NEC-11 a NEC-14», 22/12/2026)"
+      ],
+      "owner_clinical_acceptance": "NEC-01_TO_NEC-14_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+      "record": "clinical/qa/PANCREATITIS_PROFILE_V8_20261222.md",
+      "owner_request_literal": "«Si» a «¿Busco la evidencia para cubrir grampositivos en la necrosis infectada con alergia grave a betalactámicos?»",
+      "owner_response_literal": "SÍ a NEC-11 a NEC-14",
+      "superseded_by_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v9_claude.json"
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "tier": "P1-lote5",
+      "dir": "profile-candidates-p1-batch5",
+      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v9_claude.json",
+      "version": "v9",
+      "sha256": "2a90381154e71de9024aa98414f73d05eeeb219ed963061ca9e2804b1ce41f2e",
+      "bytes": 87416,
+      "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
+      "base_sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
+      "supersedes_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v8_claude.json",
+      "supersedes_sha256": "bd9b74e3ca99083d6e240b8a2acc24dc6d86ae9f9e6cd55d8824583ec92e39c9",
+      "recorded_on": "2026-12-23",
+      "decisions_applied": [
+        "NSV-01: en necrosis infectada con sepsis o shock y alergia grave a betalactámicos, carga máxima de 3 g en 300 min con alto riesgo de SARM y de 2 g en 200 min por otro motivo («SÍ a NSV-01 y NSV-02», 23/12/2026)",
+        "NSV-02: una sola carga; no sumar las de los dos perfiles, ni repetirla o completarla si ya se administró («SÍ a NSV-01 y NSV-02», 23/12/2026)"
+      ],
+      "owner_clinical_acceptance": "NSV-01_AND_NSV-02_ACCEPTED_2026-12-23; NEC-01_TO_NEC-14_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+      "record": "clinical/qa/NECROSIS_SEPSIS_VANCOMYCIN_20261223.md",
+      "owner_request_literal": "Preparar la evidencia de necrosis infectada y sepsis",
+      "owner_question_literal": "¿Aceptas NSV-01 y NSV-02, SÍ o NO a cada una?",
+      "owner_response_literal": "SÍ a NSV-01 y NSV-02",
+      "superseded_by_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v10_claude.json"
+    },
+    {
+      "profile_id": "tx-acute-pancreatitis-and-cholangitis-adult",
+      "tier": "P1-lote5",
+      "dir": "profile-candidates-p1-batch5",
+      "file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v10_claude.json",
+      "superseded_by_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v11_claude.json",
+      "version": "v10",
+      "sha256": "e883aa2bcd6dbcd1cca014232f077e60a548fc9da70cd591d33890816457160f",
+      "bytes": 92407,
+      "base_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v3.json",
+      "base_sha256": "4e7ecca200d2aa0f0bad3dc1aa45a1d9b16cafab9993de933f542358b76c327e",
+      "supersedes_file": "profile_admission_ready_tx_acute_pancreatitis_and_cholangitis_adult_v9_claude.json",
+      "supersedes_sha256": "2a90381154e71de9024aa98414f73d05eeeb219ed963061ca9e2804b1ce41f2e",
+      "recorded_on": "2026-12-24",
+      "decisions_applied": [
+        "LZD-01: linezolid contraindicado con serotoninérgicos, incluidos ISRS y opioides, salvo que sea absolutamente necesario y con vigilancia del síndrome serotoninérgico («Si», 24/12/2026)"
+      ],
+      "owner_clinical_acceptance": "LZD-01_ACCEPTED_2026-12-24; NSV-01_AND_NSV-02_ACCEPTED_2026-12-23; NEC-01_TO_NEC-14_ACCEPTED_2026-12-22; v5 content ACCEPTED_AS_ADULT_REFERENCE_2026-12-22",
+      "record": "clinical/qa/PANCREATITIS_LINEZOLID_SEROTONIN_20261224.md",
+      "owner_question_literal": "¿añado al perfil de pancreatitis la contraindicación de linezolid con serotoninérgicos y opioides?",
+      "owner_response_literal": "Si"
+    }
+  ]
+}

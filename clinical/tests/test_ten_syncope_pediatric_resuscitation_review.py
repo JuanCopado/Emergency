@@ -1,4 +1,5 @@
 """Critical source boundaries and arithmetic for ten reviewed emergency references."""
+from datetime import date
 import sys
 import unittest
 from pathlib import Path
@@ -40,10 +41,14 @@ class TenEmergencyReviewTests(unittest.TestCase):
             '4 hours including sleep',
             'over 90% at age ≥6 weeks',
             'over 92% if <6 weeks',
-            'DGS Norma 016/2012',
-            'does not claim DGS-equivalent thresholds',
             'specialist ICU exception, not a routine ward/ED prescription',
         ])
+        # Owner decision 2026-12-25 (#209/8056867877): national rules live in the national adapter, not in the international core.
+        self.assertNotIn('DGS', load(ROOT, 'bronchiolitis'))
+        portugal = (ROOT / 'references/portugal-context.md').read_text(encoding='utf-8')
+        self.assertIn('DGS Norma 016/2012', portugal)
+        self.assertIn('does not claim DGS-equivalent thresholds', portugal)
+        self.assertIn('oxygen at SpO2≤92% and inpatient discharge at SpO2≥92%', portugal)
 
     def test_croup_keeps_severity_dose_and_exact_nebulized_concentration(self):
         self.boundaries('croup', [
@@ -97,14 +102,18 @@ class TenEmergencyReviewTests(unittest.TestCase):
             'amiodarone after the third stacked shock',
             'adrenaline after 4 minutes',
             'second amiodarone **after the fifth shock**',
-            'Do not move the pediatric doses to a fifth/seventh-shock scheme',
+            # Owner decision 2026-12-24 (#209/8047821134): the RCUK 2025 timing is shown next to ERC, labelled and never merged.
+            'The RCUK 2025 guideline prints a different drug timing for the same situation',
+            'adrenaline and first amiodarone after the 5th shock, second amiodarone after the 7th: 3G-CA35',
+            'follow one labelled sequence; do not mix them or import the adult stacked-shock counter',
             'more than 5 shocks',
         ])
         self.assertNotIn('a second amiodarone after the 7th shock', text)
 
     def test_severe_croup_existing_calculator_matches_selected_reference_cap(self):
-        self.assertEqual(bolus('croup-dexamethasone-severe', 10)['dose'], 6)
-        self.assertEqual(bolus('croup-dexamethasone-severe', 30)['dose'], 12)
+        dated = {'context': {'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'}, 'today': date(2026, 11, 15)}
+        self.assertEqual(bolus('croup-dexamethasone-severe', 10, **dated)['dose'], 6)
+        self.assertEqual(bolus('croup-dexamethasone-severe', 30, **dated)['dose'], 12)
 
     def test_reference_dose_caps_and_unit_conversion_on_synthetic_weights(self):
         # Arithmetic-only checks; no patient prescription, compatibility or stock claim.

@@ -6,15 +6,31 @@
 import frequent from './frequentEvidence.json';
 import acute from './acuteEvidence.json';
 import four from './fourPlanEvidence.json';
+import {guideKeys} from '../clinical-guides/guidePlanKeys';
+import links from '../clinical-guides/evidenceLinks.json';
+
+// Wire IDs must start with a letter even when the evidenceLinks hash starts with a digit.
+const guideIds = new Map<string,string>();
+for (const key of guideKeys) {
+  guideIds.set(key,key);
+  for (const [id] of links[key as keyof typeof links] ?? []) {
+    if (id && /^[a-f0-9]{14}$/.test(id)) guideIds.set(id,'link-'+id);
+  }
+}
 
 const CATALOGS = { frequent: frequent.sources, acute: acute.sources, fourPlan: four.sources } as Record<string, Record<string, unknown>>;
-export type EvidenceCatalog = 'frequent' | 'acute' | 'fourPlan';
+export type EvidenceCatalog = 'frequent' | 'acute' | 'fourPlan' | 'guide';
 export type EvidenceRef = { catalog: EvidenceCatalog; id: string };
 
 /** First catalog, in the plan's own lookup order, that holds the identifier; null when none does (never guessed). */
 export function evidenceRef(id: string, order: readonly EvidenceCatalog[]): EvidenceRef | null {
-  const catalog = order.find(name => Object.hasOwn(CATALOGS[name] ?? {}, id));
-  return catalog ? { catalog, id } : null;
+  for (const catalog of order) {
+    if (catalog === 'guide') {
+      const key = guideIds.get(id);
+      if (key) return {catalog,id:key};
+    } else if (Object.hasOwn(CATALOGS[catalog] ?? {},id)) return {catalog,id};
+  }
+  return null;
 }
 
 export function actionEvidenceRefs(actions: readonly { sources: readonly string[] }[], order: readonly EvidenceCatalog[]): EvidenceRef[] {

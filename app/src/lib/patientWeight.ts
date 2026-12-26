@@ -1,3 +1,6 @@
+import { clinicalNumber, type NumericEntry } from './clinicalNumber';
+import { parseFiniteDecimal } from './format';
+
 /** Owner-approved domain for an explicitly entered patient weight, in kg. */
 export const MIN_PATIENT_WEIGHT_KG = 1;
 export const MAX_PATIENT_WEIGHT_KG = 180;
@@ -8,8 +11,10 @@ export function isPatientWeight(value: unknown): value is number {
 }
 
 /** Compare the decimal literal before Number can round an out-of-range value. */
-export function parsePatientWeight(input: string): number | null {
-  const text = input.trim();
+export function parsePatientWeight(input: NumericEntry): number | null {
+  if (typeof input === 'object') return clinicalNumber(input, {unit:'kg',minimum:'1',maximum:'180'});
+  if (parseFiniteDecimal(input) === null) return null;
+  const text = input;
   const match = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:e([+-]?\d+))?$/i.exec(text);
   if (!match || match[1] === '-') return null;
   const fraction = match[3] ?? match[4] ?? '';

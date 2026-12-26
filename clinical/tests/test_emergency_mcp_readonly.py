@@ -15,8 +15,8 @@ class MCPReadOnlyTests(unittest.TestCase):
 
     def test_canonical_module_count_graph_and_clinical_scope(self):
         result = self.store.get_project_state()
-        self.assertEqual(result["result"]["module_count"], 131)
-        self.assertEqual(result["result"]["knowledge_graph"]["node_count"], 397)
+        self.assertEqual(result["result"]["module_count"], 132)
+        self.assertEqual(result["result"]["knowledge_graph"]["node_count"], 402)
         self.assertEqual(result["clinical"], "CLINICALLY_PENDING")
         self.assertFalse(result["prescribing_authorized"])
         self.assertFalse(result["network_used"])
@@ -24,7 +24,7 @@ class MCPReadOnlyTests(unittest.TestCase):
     def test_default_module_metadata_preserves_evidence(self):
         result = self.store.get_clinical_module("adrenal-crisis")
         self.assertFalse(result["result"]["content_returned"])
-        self.assertEqual(result["result"]["evidence"]["last_checked"], "2026-12-13")
+        self.assertEqual(result["result"]["evidence"]["last_checked"], "2026-12-24")
         self.assertNotIn("content", result["result"])
         self.assertTrue(result["provenance"][0]["sha256"])
 
@@ -41,7 +41,7 @@ class MCPReadOnlyTests(unittest.TestCase):
         self.assertTrue(first["content"].startswith("## adrenal-crisis"))
         self.assertFalse(store.get_clinical_module("thyroid-storm")["result"]["content_returned"])
 
-    def test_all_131_ids_have_unique_sections(self):
+    def test_all_132_ids_have_unique_sections(self):
         for key in self.store.modules:
             with self.subTest(module=key):
                 self.assertEqual(self.store.get_clinical_module(key)["result"]["module_id"], key)

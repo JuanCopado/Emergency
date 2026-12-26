@@ -3,9 +3,13 @@
 
 import json
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
+from evidence_extensions import load_extensions as _load_extensions
+from evidence_extensions import owner_extension_until as _owner_extension_until
+from evidence_extensions import file_errors as _extension_file_errors
+from evidence_extensions import scope_errors as _extension_scope_errors
 from validate_modules import validate as validate_modules
 
 
@@ -34,7 +38,13 @@ REQUIRED_SOURCE_FIELDS = {
 }
 
 
-def _review_days(priority: str, policy: dict) -> int:
+def _review_days(priority: str, policy: dict, module_id: str = "") -> int:
+    # Explicit owner-approved list of frameworks/stable references without dose or critical decision.
+    if module_id and module_id in policy.get("stable_reference_modules", []):
+        return int(policy.get("stable_reference_days", 30))
+    # Explicit owner-approved window for a single module; its priority does not change.
+    if module_id in policy.get("module_days", {}):
+        return int(policy["module_days"][module_id])
     if priority == "high":
         return int(policy.get("high_risk_days", 30))
     if priority == "standard":
@@ -42,8 +52,27 @@ def _review_days(priority: str, policy: dict) -> int:
     return int(policy.get("low_change_days", 180))
 
 
+def _unknown_stable_references(policy: dict, registry: dict) -> list[str]:
+    lists = {"stable reference list": policy.get("stable_reference_modules", []),
+             "module window list": policy.get("module_days", {})}
+    unknown = {name: sorted(set(modules) - set(registry)) for name, modules in lists.items()}
+    return [f"{name} has unknown modules: {modules}" for name, modules in unknown.items() if modules]
+
+
+def _record_overdue_green(message, extension, checked, max_age, today, errors, warnings):
+    until = _owner_extension_until(extension, checked, max_age, today)
+    if until is not None and today <= until:
+        warnings.append(
+            message
+            + f"; green kept by owner extension until {until.isoformat()}"
+            + " (evidence NOT re-reviewed; last_checked unchanged)"
+        )
+    else:
+        errors.append(message + "; green cannot remain current past its review window")
+
+
 def audit(root: Path, today: date | None = None):
-    today = today or date.today()
+    today = today or datetime.now(timezone.utc).date()
     manifest, module_errors = validate_modules(root)
     registry_doc = json.loads(
         (root / "references/evidence-registry.json").read_text(encoding="utf-8")
@@ -53,11 +82,13 @@ def audit(root: Path, today: date | None = None):
     )
     registry = registry_doc.get("modules", {})
     policy = registry_doc.get("review_policy", {})
+    extensions = _load_extensions(root)
     source_items = source_doc.get("sources", [])
     sources = {item.get("source_id"): item for item in source_items}
     module_sources = source_doc.get("module_sources", {})
     errors = list(module_errors)
     warnings = []
+    errors.extend(_extension_file_errors(root))
 
     if len(sources) != len(source_items):
         errors.append("normalized source catalog contains duplicate source_id values")
@@ -65,6 +96,8 @@ def audit(root: Path, today: date | None = None):
     unknown = sorted(set(registry) - set(manifest))
     if unknown:
         errors.append(f"registry has unknown modules: {unknown}")
+    errors.extend(_unknown_stable_references(policy, registry))
+    errors.extend(_extension_scope_errors(extensions, registry))
     missing_high_risk = sorted(HIGH_RISK - set(registry))
     if missing_high_risk:
         errors.append(f"high-risk modules missing evidence records: {missing_high_risk}")
@@ -125,15 +158,18 @@ def audit(root: Path, today: date | None = None):
             errors.append(f"{module_id}: last_checked is in the future ({checked.isoformat()})")
             continue
 
-        max_age = _review_days(record.get("priority", ""), policy)
+        max_age = _review_days(record.get("priority", ""), policy, module_id)
         age_days = (today - checked).days
-        if age_days > max_age:
+        # Overdue from the start of day checked + max_age, as in the app and the export guard.
+        if age_days >= max_age:
             message = (
                 f"{module_id}: evidence review overdue "
                 f"({age_days} days; limit {max_age}; status {status})"
             )
             if status == "green":
-                errors.append(message + "; green cannot remain current past its review window")
+                _record_overdue_green(
+                    message, extensions.get(module_id), checked, max_age, today, errors, warnings
+                )
             else:
                 warnings.append(message)
 

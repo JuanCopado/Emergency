@@ -1,8 +1,9 @@
 import { fireEvent,render,screen,within } from '@testing-library/react';
 import { describe,it,expect } from 'vitest';
 import AdultTreatmentPlans from '../pages/AdultTreatmentPlans';
+import { adultSources } from '../treatment-plans/adultPlanModel';
 import { clinicalText } from '../treatment-plans/clinicalText';
-import { acuteEvidence,emptyAcuteContext,nitrateConfirmation,verifiedAcutePlan,type AcuteContext } from '../treatment-plans/verifiedAcutePlan';
+import { acuteEvidence,emptyAcuteContext,mrsaRiskCriteria,nitrateConfirmation,verifiedAcutePlan,type AcuteContext } from '../treatment-plans/verifiedAcutePlan';
 
 const patient=(patch:Partial<AcuteContext>={}):AcuteContext=>({...emptyAcuteContext,caseText:'CASO SINTÉTICO',weight:'70',crcl:'80',sbp:'120',spo2:'96',allergy:'none',scope:'standard',phenotype:'sepsis',focus:'urine',resistance:'low',mrsa:'no',respiratoryRisk:'no',preparationVerified:true,contextReviewed:true,betaMode:'smpc',betaReason:'CASO SINTÉTICO: restricción de acceso para perfusión prolongada',...patch});
 const sepsis=(patch:Partial<AcuteContext>={})=>verifiedAcutePlan('sepsis-shock',patient(patch));
@@ -44,7 +45,7 @@ describe('source-bound complete initial acute proposals',()=>{
    expect(sepsis().lines.some(l=>['crystalloid','noradrenaline','hydrocortisone'].includes(l.id))).toBe(false);
    const shock=sepsis({phenotype:'shock',obesity:'no'});
    expect(shock.lines.find(l=>l.id==='crystalloid')?.dose).toContain('2100');
-   expect(shock.lines.find(l=>l.id==='noradrenaline')?.administration).toContain('2,63–7,88 mL/h');
+   expect(shock.lines.find(l=>l.id==='noradrenaline')?.administration).toContain('2.63–7.88 mL/h');
    expect(shock.lines.some(l=>l.id==='hydrocortisone')).toBe(false);
    const obese=sepsis({phenotype:'shock',weight:'150',obesity:'yes',resuscitationWeight:'70'});
    expect(obese.lines.find(l=>l.id==='crystalloid')?.dose).toContain('2100');
@@ -54,7 +55,7 @@ describe('source-bound complete initial acute proposals',()=>{
    expect(sepsis({phenotype:'shock',weight:'50',obesity:'no'}).missing.join(' ')).toContain('>50 kg');
    const p=sepsis({hydrocortisone:true,vasopressin:true});expect(p.lines.some(l=>['hydrocortisone','vasopressin'].includes(l.id))).toBe(false);
    const q=sepsis({phenotype:'shock',obesity:'no',hydrocortisone:true,vasopressin:true});
-   expect(q.lines.find(l=>l.id==='vasopressin')?.dose).toContain('0,03 unidades/min');
+   expect(q.lines.find(l=>l.id==='vasopressin')?.dose).toContain('0.03 unidades/min');
    expect(q.lines.find(l=>l.id==='hydrocortisone')?.dose).toContain('200 mg/día');
  });
  it('caps MRSA loading and enforces infusion time without fabricating fixed maintenance',()=>{
@@ -88,6 +89,21 @@ describe('source-bound complete initial acute proposals',()=>{
    expect(eap().lines.some(l=>l.id==='oxygen')).toBe(false);
    expect(eap({spo2:'80'}).lines.find(l=>l.id==='oxygen')?.dose).toContain('15 L/min');
    expect(eap({spo2:'86',respiratoryRisk:'yes'}).lines.find(l=>l.id==='oxygen')?.timing).toContain('88–92%');
+ });
+ it('shows the accepted MRSA risk criteria as help only, with the text of the sepsis profile',()=>{
+   const source=adultSources.find(item=>item.key==='sepsis-shock')!;
+   const definition=source.requiredInputs.find(item=>item.startsWith('high_mrsa_risk_criteria'))!;
+   expect(mrsaRiskCriteria.map(rule=>rule.slice(0,6))).toEqual(['SRG-01','SRG-02','SRG-03','SRG-04','SRG-05']);
+   for(const rule of mrsaRiskCriteria)expect(definition).toContain(rule);
+   render(<AdultTreatmentPlans/>);
+   fireEvent.change(screen.getByLabelText('Patología del adulto'),{target:{value:'sepsis-shock'}});
+   const help=screen.getByTestId('mrsa-risk-criteria');
+   for(const rule of mrsaRiskCriteria)expect(help).toHaveTextContent(rule);
+   expect(help).toHaveTextContent('La aplicación no los evalúa ni elige la cobertura');
+   expect(within(help).queryAllByRole('checkbox')).toHaveLength(0);
+   expect(screen.getByLabelText('Cobertura SARM justificada')).toHaveValue('');
+   fireEvent.change(screen.getByLabelText('Patología del adulto'),{target:{value:'edema-agudo-pulmon'}});
+   expect(screen.queryByTestId('mrsa-risk-criteria')).toBeNull();
  });
  it('renders the whole source-bound plan, validates once, and invalidates it after every edit',()=>{
    render(<AdultTreatmentPlans/>);

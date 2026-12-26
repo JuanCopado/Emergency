@@ -165,6 +165,15 @@
     "workedExamplesNote": "Referencias aritméticas del módulo (70 kg cuando depende del peso) — no son una prescripción.",
     "cautions": "Precauciones y seguridad",
     "contraindications": "Contraindicaciones",
+    "contraindicationsNotListed": "Contraindicaciones no recogidas en esta calculadora; consulte la ficha técnica.",
+    "cautionsDuringAfter": "Precauciones durante y después de la perfusión",
+    "moreCautionsBelow": "Hay más precauciones tras el resultado: durante la perfusión y después de suspenderla.",
+    "cautionGroups": {
+      "before": "Comprobar antes de empezar",
+      "limits": "Límites de uso",
+      "during": "Durante la perfusión",
+      "after": "Después de suspender la perfusión"
+    },
     "source": "Fuente",
     "moduleRules": "Reglas del módulo (todos los fármacos)"
   },
@@ -175,6 +184,7 @@
     "max": "Máximo",
     "titration": "Titulación",
     "loading": "Dosis de carga",
+    "loadingIcu": "Dosis de carga · UCI",
     "weaning": "Retirada",
     "organ": "Ajuste por órgano",
     "alternative": "Otras fuentes"
@@ -457,7 +467,7 @@
     "sourceNotice": "Los términos, opciones y resultados clínicos conservan el idioma de su fuente canónica (español); cambiar el idioma solo traduce los controles.",
     "fieldRequired": "campo requerido",
     "invalidOption": "valor no permitido",
-    "invalidNumber": "número no válido",
+    "invalidNumber": "Número no válido: escriba 0.5 con punto decimal o 1000 sin separadores de miles; sin espacios, signos ni exponentes.",
     "outOfRange": "número fuera de rango",
     "wrongResult": "El resultado no corresponde al formulario actual. Recargue antes de calcular.",
     "serviceError": "No se pudo completar la solicitud. Compruebe el servicio configurado y vuelva a intentarlo.",
@@ -498,7 +508,7 @@
   },
   "languageStatus": {
     "title": "Traducción de la interfaz en borrador",
-    "body": "La interfaz está traducida automáticamente y no ha sido revisada por un clínico. El contenido clínico, las dosis, las calculadoras y las alertas se muestran en el idioma revisado (inglés). Verifique la terminología antes de fiarse de ella."
+    "body": "La interfaz está traducida automáticamente y no ha sido revisada por un clínico. El contenido clínico sin traducir se muestra en inglés. Los textos clínicos traducidos son borradores sin revisión médica y llevan su propio aviso. Verifique la terminología antes de fiarse de ella."
   },
   "noteLanguage": {
     "label": "Idioma de salida de la nota",
@@ -510,5 +520,12 @@
       "en": "English",
       "zh": "中文"
     }
+  },
+  "print": {
+    "action": "Imprimir / PDF",
+    "printedAt": "Impreso: {{date}}",
+    "noPatient": "Esta hoja no identifica al paciente: compruebe a quién corresponde.",
+    "noRate": "No se imprime ninguna velocidad: complete o corrija antes los datos.",
+    "unsupported": "Esta pantalla no está preparada para imprimir. Si tiene su propio botón de imprimir o PDF, úselo."
   }
 }

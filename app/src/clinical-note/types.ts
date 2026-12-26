@@ -1,3 +1,4 @@
+import type {ClinicalDecimal} from '../lib/clinicalNumber';
 export type QualitativeConfidence = 'high' | 'moderate' | 'low';
 export type ReviewState = 'pending' | 'accepted' | 'rejected';
 
@@ -76,7 +77,7 @@ export type TherapySelection = {
   module_id: string | null;
   selection: 'diagnostic' | 'manual';
 };
-export type TherapyContext = { weight_kg: number | null; allergies_reviewed: boolean };
+export type TherapyContext = { numeric_provenance?:Record<string,ClinicalDecimal>; weight_kg: number | null; allergies_reviewed: boolean };
 export type TherapeuticSections = {
   initial_actions: string;
   medications: string;
@@ -104,17 +105,20 @@ export type TherapeuticPlan = {
 };
 export type FlowDiagnosis = {label:string;module_id:string;status:'established'|'hypothesis';origin:'direct'|'episode'};
 export type FlowInfusionPreparation = {drug:'isoprenaline';amount_mg:number;final_volume_ml:number;diluent:string;product_reference:string;product_verified:boolean;compatibility_verified:boolean};
-export type FlowFacts = {allergy_status?:'unknown'|'reviewed_none'|'documented';medication_status?:'unknown'|'reviewed_none'|'documented';coexisting_diagnoses?:string[];infusion_preparation?:FlowInfusionPreparation;infusion_proposal?:{amount_mg?:number;base_amount_mg?:number;concentration_multiplier?:1|2|4;final_volume_ml?:number;dose_mcg_min?:number};parameters?:Record<string,{state:'confirmed'|'unknown';value:string|number|boolean|null;unit:string|null;source:string|null}>};
+export type FlowFacts = {allergy_status?:'unknown'|'reviewed_none'|'documented';medication_status?:'unknown'|'reviewed_none'|'documented';coexisting_diagnoses?:string[];infusion_preparation?:Omit<FlowInfusionPreparation,'amount_mg'|'final_volume_ml'>&{amount_mg:number|ClinicalDecimal;final_volume_ml:number|ClinicalDecimal};infusion_proposal?:{amount_mg?:number|ClinicalDecimal;base_amount_mg?:number|ClinicalDecimal;concentration_multiplier?:1|2|4;final_volume_ml?:number|ClinicalDecimal;dose_mcg_min?:number|ClinicalDecimal};parameters?:Record<string,{state:'confirmed'|'unknown';value:string|number|boolean|null;unit:string|null;source:string|null}>};
 export type FlowAlertKind='contraindication'|'precaution'|'interaction'|'insufficient_data'|'none';
 export type FlowAlert = {code:string;state:'detected'|'clear_within_coverage'|'not_evaluable';kind?:FlowAlertKind;severity:string;affected:string;message:string;action:string;source_refs:TherapeuticPlan['source_refs']};
 export type FlowRecognition = {query:string;drug:string|null;age_years:number|null;weight_kg:number|null;diagnosis:{label:string;module_id:string}|null;unknown_drug_request:boolean;ambiguities?:string[];supported_flow?:boolean;matched_contracts?:string[];weight_based_request?:boolean;requested_dose_mcg_min?:number|null;presentation_reference?:string|null};
 export type FlowReconciliationRule = {conflict_id:string;severity:string;activation:'active_in_acute_calculator'|'active_as_reference_guard'|'isolated'|'isolated_draft_not_admitted';reason:string;coexisting_pair:string[];clinical_conflict_es:string;required_action_es:string;evidence_paths:string[];evidence_checked_here:boolean};
 export type FlowReconciliation = {policy:Record<string,string>;confirmed_coexisting:string[];differential_hypotheses_merged:false;evaluation_state:'not_evaluable_missing_data';rules:FlowReconciliationRule[]};
 export type TherapeuticFlow = {
+  numeric_provenance?:Record<string,ClinicalDecimal>;
   reconciliation?:FlowReconciliation;
   flow_revision?:string;
   source_review_revision?:string;
   scope?:string;
+  /** The isoprenaline dose of a refused request that only lacks the physician's confirmation: read from the text, or the fixed initial one. */
+  dose_to_confirm?:{value:number;unit:'microgram/min';origin:'request_text'|'emergency_initial'};
   infusion_proposal?:{drug:'isoprenaline';dose_unit:'microgram/min';initial_dose_mcg_min:number;dose_mcg_min:number;amount_mg:number;base_amount_mg:number;concentration_multiplier:1|2|4;selected_final_volume_ml:number|null;
     options:{final_volume_ml:number;concentration_mcg_ml:number;rate_ml_h:number;base_concentration_mcg_ml:number;base_rate_ml_h:number}[];weight_required:false;stock_assumed:false;operational_preparation_confirmed:boolean;ampoule_message:string;
     owner_decision:{id:string;version:number;path:string;record_digest:string};medication_text_digest:string};
@@ -128,7 +132,7 @@ export type TherapeuticFlow = {
 export type TherapeuticFlowRequest = {note:ClinicalNotePayload;intent:{query?:string;diagnosis?:FlowDiagnosis;diagnosis_status?:'established'|'hypothesis';diagnosis_origin?:'direct'|'episode'};context:TherapyContext;facts?:FlowFacts};
 export type TherapeuticFlowResponse = {blocked:boolean;issues:TherapyIssue[];plan:TherapeuticPlan|null;flow:TherapeuticFlow;context_note?:ClinicalNotePayload};
 export type TestReportReference={bucket:'laboratory'|'blood_gas'|'other';index:number};
-export type TestCandidateMatch={raw:string;value:number|null;unit:string|null;start:number;end:number};
+export type TestCandidateMatch={numeric_entry?:ClinicalDecimal;raw:string;value:number|null;unit:string|null;start:number;end:number};
 export type TestCalculatorId='anion-gap'|'albumin-corrected-anion-gap'|'delta-ratio'|'corrected-sodium-glucose'|'corrected-calcium'|'effective-osmolality'|'calculated-osmolality'|'winter-pco2'|'cockcroft-gault'|'ckd-epi-2021'|'qtc-bazett'|'qtc-fridericia'|'free-water-deficit'|'bedside-schwartz'|'pao2-fio2'|'maddrey-formula'|'fena'|'feurea'|'aa-gradient'|'cao2'|'meld-na-formula';
 /** unit/kind/options come from the service; a candidate without them is read as a number in mmol/L (anion gap). */
 export type TestFieldCandidate={state:'single'|'missing'|'ambiguous'|'unsupported_unit';matches:TestCandidateMatch[];unit?:string|null;kind?:'number'|'choice';options?:string[]|null};
@@ -136,8 +140,8 @@ export type TestCalculationCandidate={schema_version:'1.0';calculator:TestCalcul
   source:{reference:string|null;time_label:string|null;provenance:string;sha256:string};
   fields:Record<string,TestFieldCandidate>;
   context_digest:string;calculator_revision:string;generation_token:string};
-export type ReviewedTestValues=Record<string,{value:number|string;unit:string|null}>;
-export type ReviewedTestResult={calculator:TestCalculatorId;value:number;unit:string;inputs:Record<string,number|string>;
+export type ReviewedTestValues=Record<string,{value:number|string|ClinicalDecimal;unit:string|null}>;
+export type ReviewedTestResult={numeric_provenance?:Record<string,ClinicalDecimal>;calculator:TestCalculatorId;value:number;unit:string;inputs:Record<string,number|string>;
   source:TestCalculationCandidate['source'];edited_fields:string[];context_digest:string;calculator_revision:string;reviewed_at:string;calculation_token:string};
 export type TherapeuticReview = {
   status: 'validated';
@@ -156,13 +160,14 @@ export type TherapyCatalogEntry = {
 
 export type ClinicalNotePayload = {
   schema_version: '1.0';
-  language: 'pt-PT' | 'es-ES' | 'en' | 'zh';
+  language: import('./documentLanguage').DocumentLanguage;
   discharge?: {report:string;instructions:string;treatment:string;follow_up:string;warning_signs:string};
   therapeutic_plan?: TherapeuticPlan;
   therapeutic_review?: TherapeuticReview;
   /** F2: canonical source identifiers; title/URL are resolved and rendered by the server, never sent by the client. */
-  evidence_refs?: { catalog: 'frequent' | 'acute' | 'fourPlan'; id: string }[];
+  evidence_refs?: { catalog: 'frequent' | 'acute' | 'fourPlan' | 'guide'; id: string }[];
   encounter: {
+    numeric_provenance?:Record<string,ClinicalDecimal>;
     encounter_id: string;
     age: { years: number | null; months: number | null };
     sex: 'female' | 'male' | 'intersex' | 'unknown';
@@ -195,6 +200,8 @@ export type ClinicalNotePayload = {
   timeline: { time_label: string; event: string; source: string | null }[];
   exam: {
     vitals: {
+      numeric_review_pending?:boolean;
+      numeric_provenance?:Record<string,ClinicalDecimal>;
       time_label: string | null;
       bp: string | null;
       hr: number | null;

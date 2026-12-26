@@ -126,9 +126,16 @@
       ],
       "cautions": [
         "Critical check: 8 mg of tartrate salt contains about 4 mg base; confirm how the ampoule is labelled.",
-        "Rising requirements should prompt reassessment of cause, volume, cardiac function, adrenal insufficiency and source control."
+        "Epinephrine and norepinephrine have the same default concentration here, 40 micrograms/mL. Check the drug name on the syringe or bag and on the pump.",
+        "Rising requirements should prompt reassessment of cause, volume, cardiac function, adrenal insufficiency and source control.",
+        "The US label (Levophed, revised 10/2020) lists no contraindications; it asks to correct hypovolemia first and to avoid the drug in mesenteric or peripheral vascular thrombosis."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Hypersensitivity to norepinephrine or any of the excipients (Spanish labels, section 4.3).",
+        "Hypotension due to hypovolemia, except as an emergency measure to maintain coronary and cerebral perfusion until volume is replaced (most of the Spanish labels reviewed).",
+        "Anesthesia with cyclopropane or halothane, because of the risk of severe arrhythmias, including ventricular fibrillation.",
+        "Some Spanish labels add: gastrointestinal ulcer or bleeding, sulfite intolerance, profound hypoxia or hypercapnia, and avoiding leg veins in older patients or in occlusive vascular disease."
+      ],
       "workedExamples": [
         { "weightKg": 70, "dose": 0.05, "doseUnit": "mcg/kg/min", "preparationId": "ne-8mg-200ml", "expectedMlH": 5.25, "text": "0.05 x 70 x 60 = 210 micrograms/h; 210 / 40 = 5.25 mL/h" },
         { "weightKg": 70, "dose": 0.05, "doseUnit": "mcg/kg/min", "preparationId": "ne-8mg-100ml", "expectedMlH": 2.6, "text": "2.6 mL/h at 80 micrograms/mL" },
@@ -181,7 +188,10 @@
         "Watch digital/mesenteric ischemia, hyponatremia and reduced cardiac output.",
         "Diluted solution: discard after 18 hours at room temperature or 24 hours refrigerated (label)."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Hypersensitivity to argipressin or any of the excipients (Spanish label Empressin, CIMA 83405, 03/2026).",
+        "US label (Vasostrict, revised 2/2023): allergy or hypersensitivity to vasopressin; for the 10 mL multiple-dose vial, also to chlorobutanol."
+      ],
       "workedExamples": [
         { "weightKg": null, "dose": 0.03, "doseUnit": "units/min", "preparationId": "vp-100u-100ml", "expectedMlH": 1.8, "text": "0.03 units/min x 60 = 1.8 units/h = 1.8 mL/h" },
         { "weightKg": null, "dose": 0.01, "doseUnit": "units/min", "preparationId": "vp-100u-100ml", "expectedMlH": 0.6, "text": "0.01 units/min = 0.6 mL/h" },
@@ -207,7 +217,7 @@
         "titration": { "stepMin": 0.05, "stepMax": 0.2, "text": "Titrated every 10-15 minutes in steps of 0.05-0.2 micrograms/kg/min." },
         "alternativeDosing": [],
         "loading": null,
-        "weaning": "After stability wean incrementally, e.g. every 30 minutes over 12-24 hours.",
+        "weaning": "After hemodynamic stabilization, wean incrementally. The US label gives as an example a dose decrease every 10 minutes and does not fix a step size or a total duration.",
         "organAdjustment": null
       },
       "preparations": [
@@ -215,27 +225,37 @@
           "id": "epi-4mg-100ml",
           "amount": { "value": 4, "unit": "mg" },
           "finalVolumeMl": 100,
-          "diluent": null,
+          "diluent": "Glucose 5% or sodium chloride 0.9% (Galway University Hospitals). The US 1 mg/mL vial label does not recommend saline alone.",
           "concentration": { "value": 40, "unit": "mcg/mL" },
           "isDefault": true,
           "label": "Standard",
-          "note": "4 mg to a final volume of 100 mL = 40 micrograms/mL. US label uses glucose 5% and a 1 microgram/mL dilution, so confirm local diluent/concentration."
+          "note": "4 ampoules of 1 mg/1 mL (4 mg) to a final volume of 100 mL = 40 micrograms/mL of epinephrine base (NSW Health CEC, 2026; consulted 22/12/2026, public access withdrawn afterwards). Same concentration as the US premixed bag (DailyMed 61b0e2a2) and one of the two ASHP adult standards (20 and 40 micrograms/mL)."
         },
         {
           "id": "epi-8mg-200ml",
           "amount": { "value": 8, "unit": "mg" },
           "finalVolumeMl": 200,
-          "diluent": null,
+          "diluent": "Glucose 5% or sodium chloride 0.9% (Galway University Hospitals). The US 1 mg/mL vial label does not recommend saline alone.",
           "concentration": { "value": 40, "unit": "mcg/mL" },
           "isDefault": false,
           "label": "Standard (200 mL)",
-          "note": "Or 8 mg/200 mL; confirm local diluent/concentration."
+          "note": "8 ampoules of 1 mg/1 mL (8 mg) to a final volume of 200 mL = 40 micrograms/mL of epinephrine base: twice the amount and volume of the 100 mL preparation. Not printed in the NSW Health table (consulted 22/12/2026, public access withdrawn afterwards)."
         }
       ],
       "cautions": [
-        "Monitor tachyarrhythmia, myocardial ischemia, hyperglycemia and a beta-2-mediated lactate rise that must not be misread in isolation as worsening perfusion."
+        "Check that the ampoule is 1 mg/mL before counting ampoules: 1 mL ampoules with other amounts exist (the Portuguese Labesfal label lists 0.1, 0.25, 1 and 2 mg). Check whether your ampoule is labelled as base or as salt.",
+        "Use immediately after dilution (AEMPS labels 68552 and 85059). Keep the ampoules in their original packaging to protect them from light. Epinephrine in solution deteriorates rapidly on contact with air or light (US premixed bag label, DailyMed 61b0e2a2). No beyond-use time in hours was located for this mixture; the 24-hour limit of the US premixed bag does not apply to it.",
+        "Epinephrine and norepinephrine have the same default concentration here, 40 micrograms/mL. Check the drug name on the syringe or bag and on the pump.",
+        "Monitor tachyarrhythmia, myocardial ischemia, hyperglycemia and a beta-2-mediated lactate rise that must not be misread in isolation as worsening perfusion.",
+        "Off-label in Spain (IV infusion in shock): the label of Adrenalina B. Braun 1 mg/mL (CIMA 68552) contains no continuous intravenous infusion regimen; for Adrenalina Basi 1 mg/mL (CIMA 89175) only the indications section was reviewed, and it does not include infusion in shock. Use as a vasopressor/inotropic infusion requires explicit physician indication, an institutional protocol and continuous hemodynamic monitoring. In Portugal and other jurisdictions the regulatory status is pending verification in the local product label (do not extrapolate).",
+        "The US label (Adrenalin, revised 6/2026) lists no contraindications. The Spanish labels reviewed are not authorized for continuous infusion in shock."
       ],
-      "contraindications": [],
+      "contraindicationsNote": "In life-threatening emergencies, contraindications are relative (Spanish labels Ethypharm, CIMA 85059, 06/2026, and Basi, CIMA 89175, 07/2023).",
+      "contraindications": [
+        "Hypersensitivity to epinephrine, sympathomimetics or any of the excipients. The presence of sulfites does not prevent its use in an emergency (Spanish label B. Braun).",
+        "Do not use if the solution is discolored (Spanish label Ethypharm).",
+        "The Spanish label B. Braun (CIMA 68552, 11/2019) also lists: heart failure or cardiac dilatation, coronary insufficiency and most arrhythmias; generally, hyperthyroidism and severe hypertension; pheochromocytoma (avoid); organic brain lesions; angle-closure glaucoma; anesthesia with cyclopropane or halogenated hydrocarbons such as chloroform or trichloroethylene (avoid; extreme caution with halothane); and childbirth. It states that in extremely serious situations there are no absolute contraindications."
+      ],
       "workedExamples": [
         { "weightKg": 70, "dose": 0.05, "doseUnit": "mcg/kg/min", "preparationId": "epi-4mg-100ml", "expectedMlH": 5.25, "text": "0.05 x 70 x 60 = 210 micrograms/h; 210 / 40 = 5.25 mL/h; each 0.05 micrograms/kg/min step = 5.25 mL/h" }
       ],
@@ -269,16 +289,20 @@
           "concentration": { "value": 1600, "unit": "mcg/mL" },
           "isDefault": true,
           "label": "Premix",
-          "note": "Premixed 400 mg/250 mL = 1,600 micrograms/mL (labelled premix; 250 mL is the common standard)."
+          "note": "Premixed 400 mg/250 mL = 1600 micrograms/mL (labelled premix; 250 mL is the common standard)."
         }
       ],
       "cautions": [
         "Into a large vein.",
         "Stop for tachyarrhythmia or ischemia; extravasation as above."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Hypersensitivity to dopamine or any of the excipients (Spanish label, CIMA 90395, 01/2025).",
+        "Pheochromocytoma.",
+        "Uncorrected atrial or ventricular tachyarrhythmias, or ventricular fibrillation."
+      ],
       "workedExamples": [
-        { "weightKg": 70, "dose": 5, "doseUnit": "mcg/kg/min", "preparationId": "dopa-400mg-250ml", "expectedMlH": 13.1, "text": "5 x 70 x 60 = 21,000 micrograms/h; 21,000 / 1,600 = 13.1 mL/h" }
+        { "weightKg": 70, "dose": 5, "doseUnit": "mcg/kg/min", "preparationId": "dopa-400mg-250ml", "expectedMlH": 13.1, "text": "5 x 70 x 60 = 21000 micrograms/h; 21000 / 1600 = 13.1 mL/h" }
       ],
       "bolusExamples": [],
       "reviewStatus": "draft-pending-clinical-review"
@@ -310,7 +334,7 @@
           "concentration": { "value": 2500, "unit": "mcg/mL" },
           "isDefault": true,
           "label": "Standard",
-          "note": "250 mg to a final volume of 100 mL = 2,500 micrograms/mL."
+          "note": "250 mg to a final volume of 100 mL = 2500 micrograms/mL."
         },
         {
           "id": "dobu-250mg-200ml",
@@ -320,16 +344,23 @@
           "concentration": { "value": 1250, "unit": "mcg/mL" },
           "isDefault": false,
           "label": "Dilute",
-          "note": "Or 250 mg/200 mL = 1,250 micrograms/mL."
+          "note": "Or 250 mg/200 mL = 1250 micrograms/mL."
         }
       ],
       "cautions": [
-        "Reduce or stop for tachyarrhythmia, ischemia or worsening hypotension."
+        "Reduce or stop for tachyarrhythmia, ischemia or worsening hypotension.",
+        "The Spanish label has a separate list of contraindications for cardiac stress testing, which is not shown here."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Hypersensitivity to dobutamine, any of the excipients, sodium metabisulfite or other sulfites (Spanish label, CIMA 85914, 10/2025).",
+        "Known mechanical obstruction of ventricular filling or outflow, such as cardiac tamponade, severe aortic stenosis, constrictive pericarditis, hypertrophic obstructive cardiomyopathy or idiopathic hypertrophic subaortic stenosis.",
+        "Hypovolemia, unless corrected by volume replacement.",
+        "Uncontrolled severe ventricular arrhythmias.",
+        "Pheochromocytoma."
+      ],
       "workedExamples": [
-        { "weightKg": 70, "dose": 2.5, "doseUnit": "mcg/kg/min", "preparationId": "dobu-250mg-100ml", "expectedMlH": 4.2, "text": "2.5 x 70 x 60 = 10,500 micrograms/h; 10,500 / 2,500 = 4.2 mL/h" },
-        { "weightKg": 70, "dose": 2.5, "doseUnit": "mcg/kg/min", "preparationId": "dobu-250mg-200ml", "expectedMlH": 8.4, "text": "8.4 mL/h at 1,250 micrograms/mL" }
+        { "weightKg": 70, "dose": 2.5, "doseUnit": "mcg/kg/min", "preparationId": "dobu-250mg-100ml", "expectedMlH": 4.2, "text": "2.5 x 70 x 60 = 10500 micrograms/h; 10500 / 2500 = 4.2 mL/h" },
+        { "weightKg": 70, "dose": 2.5, "doseUnit": "mcg/kg/min", "preparationId": "dobu-250mg-200ml", "expectedMlH": 8.4, "text": "8.4 mL/h at 1250 micrograms/mL" }
       ],
       "bolusExamples": [],
       "reviewStatus": "draft-pending-clinical-review"
@@ -348,7 +379,7 @@
         "max": null,
         "titration": null,
         "alternativeDosing": [],
-        "loading": { "doseMin": 50, "doseMax": 50, "unit": "mcg/kg", "durationMin": 10, "optional": true, "text": "Label: optional loading 50 micrograms/kg over 10 minutes; in shock or hypotension the loading dose is commonly omitted (practice, not label)." },
+        "loading": { "doseMin": 50, "doseMax": 50, "unit": "mcg/kg", "durationMin": 10, "optional": true, "text": "Label: optional loading 50 micrograms/kg over 10 minutes; in shock or hypotension the loading dose is commonly omitted (practice, not label).", "concentration": { "value": 1, "unit": "mg/mL" }, "volumeNote": "Volume of the 1 mg/mL vial (label table; 70 kg: 3.5 mL), given undiluted, or diluted to a total volume of 10 or 20 mL and the whole diluted volume given. Do not draw 17.5 mL from the 1 mg/mL vial: that is 17.5 mg, five times the dose. The label states that the ready-made bag (milrinone in 5% dextrose, 200 micrograms/mL) should not be used for the loading dose." },
         "weaning": null,
         "organAdjustment": "Renal adjustment (label, CrCl mL/min/1.73 m2): 50 -> 0.43, 40 -> 0.38, 30 -> 0.33, 20 -> 0.28, 10 -> 0.23, 5 -> 0.2 micrograms/kg/min."
       },
@@ -365,14 +396,15 @@
         }
       ],
       "cautions": [
+        "Cardiogenic shock: the ACC 2025 expert consensus (Table 2) gives 0.125-0.5 micrograms/kg/min; the label and ESC 2026 give 0.375-0.75 micrograms/kg/min. Both are shown without choosing between them. The out-of-range notice in the calculator uses the label range.",
         "Long half-life: a rate change takes hours to reach steady state; monitor BP, arrhythmia, renal function and platelets."
       ],
       "contraindications": [],
       "workedExamples": [
-        { "weightKg": 70, "dose": 0.375, "doseUnit": "mcg/kg/min", "preparationId": "mil-20mg-100ml", "expectedMlH": 7.9, "text": "0.375 x 70 x 60 = 1,575 micrograms/h; 1,575 / 200 = 7.9 mL/h" }
+        { "weightKg": 70, "dose": 0.375, "doseUnit": "mcg/kg/min", "preparationId": "mil-20mg-100ml", "expectedMlH": 7.9, "text": "0.375 x 70 x 60 = 1575 micrograms/h; 1575 / 200 = 7.9 mL/h" }
       ],
       "bolusExamples": [
-        { "weightKg": 70, "dosePerKg": 50, "unit": "mcg/kg", "preparationId": "mil-20mg-100ml", "expectedAmount": 3500, "expectedAmountUnit": "mcg", "expectedVolumeMl": 17.5, "durationMin": 10, "text": "loading 50 x 70 = 3,500 micrograms = 17.5 mL over 10 minutes if used" }
+        { "weightKg": 70, "dosePerKg": 50, "unit": "mcg/kg", "preparationId": null, "expectedAmount": 3500, "expectedAmountUnit": "mcg", "expectedVolumeMl": 3.5, "durationMin": 10, "text": "loading 50 x 70 = 3500 micrograms over 10 minutes if used: 3.5 mL of the 1 mg/mL vial (label table)" }
       ],
       "reviewStatus": "draft-pending-clinical-review"
     },
@@ -390,7 +422,7 @@
         "max": null,
         "titration": null,
         "alternativeDosing": [],
-        "loading": { "doseMin": 6, "doseMax": 12, "unit": "mcg/kg", "durationMin": 10, "optional": true, "text": "EU SmPC (Simdax): loading 6-12 micrograms/kg over 10 minutes (6 micrograms/kg or omit when already on IV inotropes/vasodilators or BP is low, per SmPC caution)." },
+        "loading": { "doseMin": 6, "doseMax": 12, "unit": "mcg/kg", "durationMin": 10, "optional": true, "text": "EU SmPC (Simdax): loading 6-12 micrograms/kg over 10 minutes; 6 micrograms/kg when already on IV inotropes/vasodilators (section 4.2); with low baseline blood pressure, a more conservative regimen is advised (section 4.4). Omitting the loading dose is not an SmPC recommendation." },
         "weaning": null,
         "organAdjustment": null
       },
@@ -417,10 +449,30 @@
         }
       ],
       "cautions": [
-        "Active metabolites peak about 48 hours after stopping, so monitor for at least 3 days (5 days with mild-moderate renal/hepatic impairment)."
+        "SmPC section 4.2: hospital use only, in an inpatient unit with monitoring facilities and experience with inotropic agents.",
+        "SmPC section 4.2: dilute before administration.",
+        "SmPC section 4.2: give the infusion by the intravenous route only, through a peripheral or central line.",
+        "SmPC sections 4.2 and 4.4: do not use in children or adolescents under 18 years.",
+        "Loading dose: the 2026 ESC heart-failure guidelines (Supplementary Table S15) do not recommend a bolus because of hypotension and arrhythmias. The SmPC loading dose is shown as label information.",
+        "SmPC section 4.2: during treatment, monitor ECG, blood pressure, heart rate and urine output.",
+        "Active metabolites peak about 48 hours after stopping (SmPC section 4.4). Monitor for at least 3 days after the end of the infusion or until clinically stable; with mild-moderate renal/hepatic impairment, for at least 5 days (section 4.2).",
+        "SmPC section 4.4 also advises non-invasive monitoring for at least 4-5 days after the end of the infusion, until the fall in blood pressure has reached its maximum and pressure starts to rise again. It may need more than 5 days with any sign of a persistent fall, may be shorter than 5 days if the patient is clinically stable, and may need to be longer with mild-moderate renal/hepatic impairment.",
+        "SmPC section 4.4: hemodynamic effects generally last 7-10 days, partly because of active metabolites, so they can continue after the infusion is stopped; the exact duration of all of them has not been determined.",
+        "SmPC section 4.4: use with caution in mild-moderate renal impairment (active metabolite concentrations may rise, and data on their elimination are limited) and in mild-moderate hepatic impairment (exposure to the metabolites may be prolonged); in both, the hemodynamic effect may be more pronounced and prolonged.",
+        "SmPC section 4.2: assess the response with the loading dose or within 30-60 minutes of a dose adjustment, and as clinically indicated. If the response is excessive (hypotension, tachycardia), lower the infusion rate to 0.05 micrograms/kg/min or stop the infusion.",
+        "SmPC section 4.2: the infusion rate may be raised to 0.2 micrograms/kg/min if the initial dose is tolerated and a greater hemodynamic effect is needed.",
+        "SmPC section 4.4: a fall in systolic and diastolic blood pressure may be an initial hemodynamic effect; use with caution in patients with low baseline systolic and diastolic blood pressure or at risk of hypotensive episodes, for whom a more conservative dosing regimen is recommended; the physician must adapt the dose and duration of treatment to the condition and response of the patient.",
+        "SmPC section 4.4: correct severe hypovolemia and low serum potassium before the infusion, and monitor serum potassium during treatment.",
+        "SmPC section 4.4: use with caution and strict ECG monitoring with ongoing coronary ischemia, a prolonged QT interval of any cause or medicines that prolong it; use with caution with atrial fibrillation with rapid ventricular response or potentially life-threatening arrhythmias.",
+        "SmPC section 4.4: levosimendan has not been studied in cardiogenic shock.",
+        "SmPC section 4.4: experience with repeated administration is limited, as is experience with concurrent use of other vasoactive agents, including inotropes (except digoxin); assess benefit and risk individually for each patient.",
+        "SmPC section 4.4: experience is limited in patients with severe heart failure awaiting heart transplantation.",
+        "SmPC section 4.4: no information is available on use in restrictive cardiomyopathy, hypertrophic cardiomyopathy, severe mitral valve insufficiency, myocardial rupture, cardiac tamponade or right ventricular infarction.",
+        "SmPC section 4.4: hemoglobin and hematocrit may fall; use with special caution in patients with ischemic cardiovascular disease and concurrent anemia.",
+        "SmPC section 4.4: each 5 mL vial contains 3925 mg of ethanol (about 98% v/v), which is harmful in alcohol addiction; take it into account in pregnancy, breastfeeding and high-risk groups such as patients with liver disease or epilepsy; it may alter the effect of other medicines, and the effects of the alcohol may be reduced because the infusion is usually given slowly over 24 hours."
       ],
       "contraindications": [
-        "Contraindicated with severe hypotension/tachycardia, CrCl below 30 mL/min or severe hepatic impairment."
+        "Contraindicated with hypersensitivity to levosimendan or any of the excipients, severe hypotension/tachycardia, significant mechanical obstruction of ventricular filling or emptying, history of torsades de pointes, CrCl below 30 mL/min or severe hepatic impairment."
       ],
       "workedExamples": [
         { "weightKg": 70, "dose": 0.1, "doseUnit": "mcg/kg/min", "preparationId": "levo-12.5mg-500ml", "expectedMlH": 16.8, "text": "0.1 x 70 x 60 = 420 micrograms/h; 420 / 25 = 16.8 mL/h" }
@@ -476,7 +528,7 @@
       ],
       "contraindications": [],
       "workedExamples": [
-        { "weightKg": null, "dose": 20, "doseUnit": "mcg/min", "preparationId": "phe-10mg-500ml", "expectedMlH": 60, "text": "20 micrograms/min x 60 = 1,200 micrograms/h; 1,200 / 20 = 60 mL/h" }
+        { "weightKg": null, "dose": 20, "doseUnit": "mcg/min", "preparationId": "phe-10mg-500ml", "expectedMlH": 60, "text": "20 micrograms/min x 60 = 1200 micrograms/h; 1200 / 20 = 60 mL/h" }
       ],
       "bolusExamples": [],
       "reviewStatus": "draft-pending-clinical-review"
@@ -508,7 +560,7 @@
           "concentration": { "value": 10000, "unit": "ng/mL" },
           "isDefault": true,
           "label": "Standard",
-          "note": "2.5 mg in 250 mL sodium chloride 0.9% = 10,000 ng/mL."
+          "note": "2.5 mg in 250 mL sodium chloride 0.9% = 10000 ng/mL."
         },
         {
           "id": "at2-2.5mg-500ml",
@@ -518,7 +570,7 @@
           "concentration": { "value": 5000, "unit": "ng/mL" },
           "isDefault": false,
           "label": "Dilute",
-          "note": "Or 2.5 mg/500 mL = 5,000 ng/mL."
+          "note": "Or 2.5 mg/500 mL = 5000 ng/mL."
         }
       ],
       "cautions": [
@@ -527,7 +579,7 @@
       ],
       "contraindications": [],
       "workedExamples": [
-        { "weightKg": 70, "dose": 20, "doseUnit": "ng/kg/min", "preparationId": "at2-2.5mg-250ml", "expectedMlH": 8.4, "text": "20 x 70 x 60 = 84,000 ng/h; 84,000 / 10,000 = 8.4 mL/h" }
+        { "weightKg": 70, "dose": 20, "doseUnit": "ng/kg/min", "preparationId": "at2-2.5mg-250ml", "expectedMlH": 8.4, "text": "20 x 70 x 60 = 84000 ng/h; 84000 / 10000 = 8.4 mL/h" }
       ],
       "bolusExamples": [],
       "reviewStatus": "draft-pending-clinical-review"
@@ -561,7 +613,7 @@
           "concentration": { "value": 10, "unit": "mcg/mL" },
           "isDefault": true,
           "label": "Standard",
-          "note": "1,000 micrograms (20 mL of 50 micrograms/mL) to a final volume of 100 mL = 10 micrograms/mL."
+          "note": "1000 micrograms (20 mL of 50 micrograms/mL) to a final volume of 100 mL = 10 micrograms/mL."
         }
       ],
       "cautions": [
@@ -727,7 +779,7 @@
           "concentration": { "value": 10, "unit": "mg/mL" },
           "isDefault": true,
           "label": "1% undiluted",
-          "note": "Undiluted 10 mg/mL (1%; 1,000 mg in a 100 mL vial)."
+          "note": "Undiluted 10 mg/mL (1%; 1000 mg in a 100 mL vial)."
         },
         {
           "id": "prop-2pct",
@@ -749,7 +801,7 @@
       ],
       "contraindications": [],
       "workedExamples": [
-        { "weightKg": 70, "dose": 5, "doseUnit": "mcg/kg/min", "preparationId": "prop-1pct", "expectedMlH": 2.1, "text": "5 x 70 x 60 = 21,000 micrograms/h = 21 mg/h; 21 / 10 = 2.1 mL/h" },
+        { "weightKg": 70, "dose": 5, "doseUnit": "mcg/kg/min", "preparationId": "prop-1pct", "expectedMlH": 2.1, "text": "5 x 70 x 60 = 21000 micrograms/h = 21 mg/h; 21 / 10 = 2.1 mL/h" },
         { "weightKg": 70, "dose": 25, "doseUnit": "mcg/kg/min", "preparationId": "prop-1pct", "expectedMlH": 10.5, "text": "at 25 micrograms/kg/min = 10.5 mL/h" },
         { "weightKg": 70, "dose": 50, "doseUnit": "mcg/kg/min", "preparationId": "prop-1pct", "expectedMlH": 21, "text": "at 50 micrograms/kg/min = 21 mL/h" },
         { "weightKg": 70, "dose": 4, "doseUnit": "mg/kg/h", "preparationId": "prop-1pct", "expectedMlH": 28, "text": "4 mg/kg/h = 280 mg/h = 28 mL/h" }
@@ -891,7 +943,7 @@
       ],
       "contraindications": [],
       "workedExamples": [
-        { "weightKg": 70, "dose": 1, "doseUnit": "mcg/kg/min", "preparationId": "ket-100mg-100ml", "expectedMlH": 4.2, "text": "1 x 70 x 60 = 4,200 micrograms/h = 4.2 mg/h = 4.2 mL/h" },
+        { "weightKg": 70, "dose": 1, "doseUnit": "mcg/kg/min", "preparationId": "ket-100mg-100ml", "expectedMlH": 4.2, "text": "1 x 70 x 60 = 4200 micrograms/h = 4.2 mg/h = 4.2 mL/h" },
         { "weightKg": 70, "dose": 2, "doseUnit": "mcg/kg/min", "preparationId": "ket-100mg-100ml", "expectedMlH": 8.4, "text": "2 micrograms/kg/min = 8.4 mL/h" }
       ],
       "bolusExamples": [

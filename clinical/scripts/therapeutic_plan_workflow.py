@@ -12,6 +12,7 @@ import hashlib
 import hmac
 import json
 import math
+from clinical_note_numeric import valid_therapy_context,numeric_trace
 import os
 from pathlib import Path
 import re
@@ -150,9 +151,7 @@ def suggest(payload):
     context = payload.get("context")
     if not isinstance(selection, dict) or set(selection) != {"label", "module_id", "selection"} or not isinstance(selection.get("label"), str) or not 0 < len(selection["label"].strip()) <= 200 or selection.get("selection") not in {"diagnostic", "manual"} or not (selection.get("module_id") is None or isinstance(selection.get("module_id"), str)):
         issues.append(_issue(note, "THERAPY_SELECTION_INVALID"))
-    if not isinstance(context, dict) or set(context) != {"weight_kg", "allergies_reviewed"} or type(context.get("allergies_reviewed")) is not bool:
-        issues.append(_issue(note, "THERAPY_CONTEXT_INVALID"))
-    elif context["weight_kg"] is not None and (type(context["weight_kg"]) not in (int, float) or not math.isfinite(context["weight_kg"]) or not 0 < context["weight_kg"] <= 1000):
+    if not valid_therapy_context(context):
         issues.append(_issue(note, "THERAPY_CONTEXT_INVALID"))
     if any(x.get("severity") == "STOP" for x in issues):
         return {"blocked": True, "issues": issues, "plan": None}
@@ -189,6 +188,8 @@ def _check_draft(note):
         return [_issue(note, "THERAPY_REQUIRED")]
     if validate_contract(plan, {"$ref": "#/$defs/therapeutic_plan"}):
         return [_issue(note, "THERAPY_DRAFT_INVALID")]
+    if not valid_therapy_context(plan['context']):
+        return [_issue(note, "THERAPY_DRAFT_INVALID")]
     token = plan.get("generation_token", "")
     if not _valid_signature(token, _sign("therapy-draft-v1", _metadata(plan))):
         return [_issue(note, "THERAPY_DRAFT_INVALID")]
@@ -203,7 +204,9 @@ def _check_draft(note):
             issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
     try:
         reference = build_reference(plan["diagnosis"]["module_id"], plan["population"], note.get("evidence_refs"))
-        if any(plan[key] != reference[key] for key in ("source_revision", "source_refs", "reference_text")):
+        from canonical_references import guide_sources_current
+        if (any(plan[key] != reference[key] for key in ("source_revision", "source_refs", "reference_text"))
+                or not guide_sources_current(plan["source_refs"])):
             issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
     except (ValueError, KeyError, OSError, RuntimeError):
         issues.append(_issue(note, "THERAPY_SOURCE_CHANGED"))
@@ -288,8 +291,11 @@ def export_payload(note):
     result = deepcopy(note)
     if result.get("evidence_refs"):
         # F2: the JSON carries the server-resolved canonical entries next to the identifiers sent by the client.
-        from canonical_references import resolve
+        from canonical_references import extension_notices, resolve
         result["evidence_references_resolved"] = resolve(result["evidence_refs"])
+        notices = extension_notices(result, result["evidence_references_resolved"])
+        if notices:
+            result["evidence_extension_notices"] = notices
     if result.get("therapeutic_plan"):
         for key in ("treatment_suggestions", "disposition", "reassessment"):
             result["assessment"][key] = []
@@ -313,6 +319,12 @@ def export_sections(note):
     labels = [word[position] for word in words]
     if not review_current:
         labels[0] = ("BORRADOR: tratamiento pendiente de revisión", "RASCUNHO: tratamento por rever", "DRAFT: treatment awaiting review", "草稿：治疗方案尚待复核")[position]
+    from clinical_note_export_labels import DOCUMENT_COPY, DRAFT_LANGUAGES
+    if note.get("language") in DRAFT_LANGUAGES:
+        copy = DOCUMENT_COPY[note["language"]]
+        labels = list(copy["therapy"])
+        if not review_current:
+            labels[0] = copy["draft"]
     sections = [(labels[0], [plan["diagnosis"]["label"], f'{plan["population"]} | {review.get("reviewed_at", "")} | {review.get("mode", "pending")}'])]
     sections.extend((labels[index + 1], [plan["sections"][key]]) for index, key in enumerate(SECTION_KEYS))
     if plan.get("flow", {}).get("alerts"):
@@ -327,6 +339,8 @@ def export_sections(note):
     if not review_current:
         scope = ("Borrador: no constituye una pauta validada.", "Rascunho: não constitui um plano validado.", "Draft: this is not a validated treatment plan.", "草稿：这不是已验证的治疗方案。")[position]
     source_lines = [f'{source["module_id"]} | {source["path"]} | SHA-256 {source["sha256"]}' for source in plan["source_refs"]]
+    if valid_therapy_context(plan.get('context')):
+        source_lines.extend(numeric_trace(plan['context'],plan['context'],{'weight_kg':'kg'},note.get('language')))
     source_lines.extend(f"[{update['state']}] {update['message']}" for update in plan.get("flow", {}).get("source_updates", []))
     sections.append((labels[6], [scope, f'Plan: {plan["plan_id"]}', f'SHA-256: {review.get("plan_digest", "not-reviewed")}', f'Source revision: {plan["source_revision"]}', *source_lines]))
     return sections

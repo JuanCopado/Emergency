@@ -1,5 +1,16 @@
 """Static export labels only. Clinical content is preserved verbatim."""
 
+import json
+from pathlib import Path
+
+DOCUMENT_COPY = json.loads((Path(__file__).resolve().parents[1] / "qa" / "document-labels.json").read_text(encoding="utf8"))
+# Review describes the UI labels only. Keep the warning if status and copy disagree.
+DRAFT_LANGUAGES = {
+    code for code, entry in DOCUMENT_COPY.items()
+    if entry.get("review") != "maintained" or "draft" in entry
+}
+
+
 EXPORT_TRANSLATIONS = {
     "Nota Clínica de Apoio ao Diagnóstico": {"en": "Clinical note for diagnostic support", "zh": "诊断支持病历"},
     "Relatório profissional": {"en": "Professional report", "zh": "专业报告"},
@@ -91,4 +102,11 @@ EXPORT_TRANSLATIONS = {
 
 
 def export_label(language, text):
+    if language in DRAFT_LANGUAGES:
+        labels = DOCUMENT_COPY[language]
+        localized = {"Relatório profissional": "report", "Motivo de admissão / queixa principal": "chief"}
+        if text in localized:
+            return labels[localized[text]]
+        # The simulation banner explicitly identifies untranslated portions.
+        language = "en"
     return EXPORT_TRANSLATIONS.get(text, {}).get(language, text)

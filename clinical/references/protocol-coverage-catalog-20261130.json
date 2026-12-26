@@ -6,13 +6,13 @@
  "clinical_status": "CLINICALLY_PENDING",
  "release_status": "NO_GO_CLINICAL_RELEASE",
  "totals": {
-  "modules": 132,
+  "modules": 133,
   "procedures": 8,
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
-  "reachable_by_fast": 35,
-  "protocol_gaps": 34
+  "reachable_by_fast": 79,
+  "protocol_gaps": 35
  },
  "protocol_gap_module_ids": [
   "abdominal-aortic-aneurysm",
@@ -39,6 +39,7 @@
   "pediatric-cns-infection",
   "pediatric-dehydration-shock",
   "pediatric-drowning-hypothermia",
+  "pediatric-fever-3-months-5-years",
   "pediatric-head-injury",
   "pediatric-hypertensive-emergency",
   "pediatric-iv-fluid-therapy",
@@ -66,9 +67,13 @@
    "candidate_profile_ids": [],
    "calculators_named": {
     "scales": [],
-    "formulas": []
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -88,7 +93,9 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "sofa"
+    ],
     "formulas": [
      "anion-gap",
      "delta-ratio",
@@ -97,6 +104,7 @@
     ]
    },
    "reachable_by_fast": [
+    "sofa",
     "anion-gap",
     "delta-ratio",
     "do2",
@@ -126,10 +134,18 @@
     "tx-acute-intra-abdominal-infection-appendicitis-diverticulitis-peritonitis-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "qsofa",
+     "sofa"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "sofa",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -151,12 +167,22 @@
     "tx-hypertensive-emergency-and-aortic-dissection-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "angiotensin-ii",
+    "morphine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -177,12 +203,19 @@
     "tx-stemi-acute-phase-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "fentanyl",
+    "morphine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -234,17 +267,24 @@
    ],
    "calculators_named": {
     "scales": [
-     "nihss"
+     "abcd2",
+     "aspects",
+     "nihss",
+     "pc-aspects"
     ],
     "formulas": [
+     "map",
      "mgkg-dose"
     ]
    },
    "reachable_by_fast": [
-    "nihss"
+    "nihss",
+    "map"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -262,12 +302,22 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "sirs"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "map"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "norepinephrine",
+    "propofol",
+    "vasopressin"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -287,10 +337,17 @@
     "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -333,12 +390,23 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "bmi",
+     "do2"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "bmi",
+    "do2"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -414,10 +482,14 @@
     "tx-acute-adrenal-crisis-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -441,6 +513,8 @@
    ],
    "calculators_named": {
     "scales": [
+     "cha2ds2-va",
+     "cha2ds2-vasc",
      "heart"
     ],
     "formulas": []
@@ -449,7 +523,9 @@
     "heart"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "dopamine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -467,12 +543,23 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "dobutamine",
+    "epinephrine",
+    "vasopressin"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -491,9 +578,13 @@
    "candidate_profile_ids": [],
    "calculators_named": {
     "scales": [],
-    "formulas": []
+    "formulas": [
+     "do2"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "do2"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [
     "ketamine",
@@ -516,10 +607,14 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [
     "dopamine"
@@ -545,11 +640,14 @@
    "calculators_named": {
     "scales": [
      "ciwa-ar",
+     "heart",
      "rass"
     ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [
     "dexmedetomidine"
@@ -624,10 +722,16 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart",
+     "nihss"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "nihss"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -647,12 +751,26 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "cha2ds2-va",
+     "cha2ds2-vasc",
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "dexmedetomidine",
+    "dopamine",
+    "epinephrine",
+    "fentanyl",
+    "midazolam",
+    "propofol",
+    "remifentanil"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -724,12 +842,18 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -774,17 +898,20 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart",
+     "scai-shock"
+    ],
     "formulas": [
      "map"
     ]
    },
    "reachable_by_fast": [
+    "heart",
     "map"
    ],
    "reachable_by_tests": [],
    "drugs_named": [
-    "dobutamine",
     "dopamine",
     "epinephrine",
     "milrinone",
@@ -1048,7 +1175,9 @@
     "heart"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "angiotensin-ii"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1118,14 +1247,19 @@
    "calculators_named": {
     "scales": [
      "cam",
-     "cam-icu"
+     "cam-icu",
+     "heart",
+     "rass"
     ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [
-    "dexmedetomidine"
+    "dexmedetomidine",
+    "dopamine"
    ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
@@ -1169,10 +1303,17 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1211,7 +1352,9 @@
     "anion-gap",
     "effective-osmolality"
    ],
-   "drugs_named": [],
+   "drugs_named": [
+    "angiotensin-ii"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1231,11 +1374,21 @@
     "tx-pulmonary-embolism-dvt-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "child-pugh",
+     "heart"
+    ],
+    "formulas": [
+     "cockcroft-gault"
+    ]
    },
-   "reachable_by_fast": [],
-   "reachable_by_tests": [],
+   "reachable_by_fast": [
+    "heart",
+    "cockcroft-gault"
+   ],
+   "reachable_by_tests": [
+    "cockcroft-gault"
+   ],
    "drugs_named": [],
    "discharge_template_in_repo": false,
    "protocol_gap": false
@@ -1373,10 +1526,17 @@
     "tx-cap-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1470,10 +1630,14 @@
     "tx-severe-accidental-hypothermia-and-heat-stroke-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1568,9 +1732,13 @@
    ],
    "calculators_named": {
     "scales": [],
-    "formulas": []
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1592,12 +1760,25 @@
     "tx-febrile-neutropenia-and-tumor-lysis-syndrome-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "bishop",
+     "cisne",
+     "heart",
+     "mascc",
+     "qsofa",
+     "sirs"
+    ],
+    "formulas": [
+     "mgkg-dose"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "angiotensin-ii"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1715,12 +1896,14 @@
    ],
    "calculators_named": {
     "scales": [
-     "heart"
+     "heart",
+     "nihss"
     ],
     "formulas": []
    },
    "reachable_by_fast": [
-    "heart"
+    "heart",
+    "nihss"
    ],
    "reachable_by_tests": [],
    "drugs_named": [],
@@ -1741,12 +1924,25 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart",
+     "nihss"
+    ],
+    "formulas": [
+     "map",
+     "svr"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "nihss",
+    "map",
+    "svr"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -1764,10 +1960,17 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1787,12 +1990,19 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart",
+     "oakland"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -1815,9 +2025,13 @@
     "scales": [
      "lund-browder"
     ],
-    "formulas": []
+    "formulas": [
+     "cardiac-index"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "cardiac-index"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1916,10 +2130,14 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -1939,12 +2157,21 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "do2"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "do2"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "morphine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -2069,7 +2296,9 @@
    },
    "reachable_by_fast": [],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "morphine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -2110,10 +2339,21 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "bmi",
+     "minute-ventilation",
+     "rox"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart",
+    "bmi",
+    "minute-ventilation",
+    "rox"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -2135,10 +2375,17 @@
     "tx-acute-pancreatitis-and-cholangitis-adult"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "bisap",
+     "sirs"
+    ],
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "map"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -2181,12 +2428,19 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart",
+     "pram"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -2207,10 +2461,15 @@
     "scales": [
      "heart"
     ],
-    "formulas": []
+    "formulas": [
+     "do2",
+     "driving-pressure"
+    ]
    },
    "reachable_by_fast": [
-    "heart"
+    "heart",
+    "do2",
+    "driving-pressure"
    ],
    "reachable_by_tests": [],
    "drugs_named": [],
@@ -2292,7 +2551,10 @@
     "heart"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine",
+    "ketamine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -2364,10 +2626,14 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -2439,17 +2705,160 @@
     "tx-pediatric-critical-status-epilepticus-dka-and-intussusception"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "anion-gap",
+     "effective-osmolality",
+     "holliday-segar"
+    ]
    },
-   "reachable_by_fast": [],
-   "reachable_by_tests": [],
+   "reachable_by_fast": [
+    "heart",
+    "anion-gap",
+    "effective-osmolality"
+   ],
+   "reachable_by_tests": [
+    "anion-gap",
+    "effective-osmolality"
+   ],
    "drugs_named": [],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
   {
    "module_id": "pediatric-drowning-hypothermia",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "avpu"
+    ],
+    "formulas": [
+     "mgkg-dose"
+    ]
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "epinephrine",
+    "midazolam"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
+  },
+  {
+   "module_id": "pediatric-electrolyte-emergencies",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": []
+   },
+   "reachable_by_fast": [
+    "heart"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pediatric-emergencies",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "avpu",
+     "glasgow-coma",
+     "heart"
+    ],
+    "formulas": [
+     "bmi"
+    ]
+   },
+   "reachable_by_fast": [
+    "glasgow-coma",
+    "heart",
+    "bmi"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pediatric-emergency-medications",
+   "source": "modules/special-populations.md",
+   "populations": [
+    "pediatric"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": true
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "bmi",
+     "holliday-segar",
+     "mgkg-dose"
+    ]
+   },
+   "reachable_by_fast": [
+    "heart",
+    "bmi"
+   ],
+   "reachable_by_tests": [],
+   "drugs_named": [
+    "epinephrine",
+    "fentanyl",
+    "ketamine",
+    "midazolam",
+    "milrinone",
+    "propofol",
+    "vasopressin"
+   ],
+   "discharge_template_in_repo": false,
+   "protocol_gap": false
+  },
+  {
+   "module_id": "pediatric-fever-3-months-5-years",
    "source": "modules/special-populations.md",
    "populations": [
     "pediatric"
@@ -2470,81 +2879,6 @@
    "drugs_named": [],
    "discharge_template_in_repo": false,
    "protocol_gap": true
-  },
-  {
-   "module_id": "pediatric-electrolyte-emergencies",
-   "source": "modules/special-populations.md",
-   "populations": [
-    "pediatric"
-   ],
-   "kind": "clinical",
-   "layers": {
-    "flow_projection": false,
-    "review_only_candidate_profile": false,
-    "reference_only": true
-   },
-   "candidate_profile_ids": [],
-   "calculators_named": {
-    "scales": [],
-    "formulas": []
-   },
-   "reachable_by_fast": [],
-   "reachable_by_tests": [],
-   "drugs_named": [],
-   "discharge_template_in_repo": false,
-   "protocol_gap": false
-  },
-  {
-   "module_id": "pediatric-emergencies",
-   "source": "modules/special-populations.md",
-   "populations": [
-    "pediatric"
-   ],
-   "kind": "clinical",
-   "layers": {
-    "flow_projection": false,
-    "review_only_candidate_profile": false,
-    "reference_only": true
-   },
-   "candidate_profile_ids": [],
-   "calculators_named": {
-    "scales": [],
-    "formulas": []
-   },
-   "reachable_by_fast": [],
-   "reachable_by_tests": [],
-   "drugs_named": [],
-   "discharge_template_in_repo": false,
-   "protocol_gap": false
-  },
-  {
-   "module_id": "pediatric-emergency-medications",
-   "source": "modules/special-populations.md",
-   "populations": [
-    "pediatric"
-   ],
-   "kind": "clinical",
-   "layers": {
-    "flow_projection": false,
-    "review_only_candidate_profile": false,
-    "reference_only": true
-   },
-   "candidate_profile_ids": [],
-   "calculators_named": {
-    "scales": [],
-    "formulas": [
-     "holliday-segar",
-     "mgkg-dose"
-    ]
-   },
-   "reachable_by_fast": [],
-   "reachable_by_tests": [],
-   "drugs_named": [
-    "fentanyl",
-    "propofol"
-   ],
-   "discharge_template_in_repo": false,
-   "protocol_gap": false
   },
   {
    "module_id": "pediatric-foreign-body-emergencies",
@@ -2584,11 +2918,19 @@
    "candidate_profile_ids": [],
    "calculators_named": {
     "scales": [],
-    "formulas": []
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "map"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "fentanyl",
+    "midazolam",
+    "propofol"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -2612,6 +2954,7 @@
    "reachable_by_fast": [],
    "reachable_by_tests": [],
    "drugs_named": [
+    "fentanyl",
     "morphine"
    ],
    "discharge_template_in_repo": false,
@@ -2686,11 +3029,17 @@
     "scales": [
      "avpu"
     ],
-    "formulas": []
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "map"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "epinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -2767,6 +3116,7 @@
    "reachable_by_tests": [],
    "drugs_named": [
     "epinephrine",
+    "ketamine",
     "norepinephrine",
     "vasopressin"
    ],
@@ -2801,8 +3151,10 @@
    "reachable_by_tests": [],
    "drugs_named": [
     "epinephrine",
+    "ketamine",
     "milrinone",
-    "norepinephrine"
+    "norepinephrine",
+    "propofol"
    ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
@@ -2824,10 +3176,16 @@
     "tx-status-epilepticus-adult-pediatric"
    ],
    "calculators_named": {
-    "scales": [],
-    "formulas": []
+    "scales": [
+     "heart"
+    ],
+    "formulas": [
+     "mgkg-dose"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [
     "midazolam"
@@ -2945,12 +3303,26 @@
     "tx-severe-agitation-serotonin-syndrome-and-nms-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "child-pugh",
+     "heart"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "dexmedetomidine",
+    "dopamine",
+    "epinephrine",
+    "ketamine",
+    "midazolam",
+    "norepinephrine",
+    "phenylephrine",
+    "vasopressin"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -2999,12 +3371,19 @@
     "tx-rhabdomyolysis-and-hypercalcemia-of-malignancy-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart",
+     "mcmahon-rhabdo"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "propofol"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -3054,10 +3433,12 @@
    "calculators_named": {
     "scales": [],
     "formulas": [
+     "bmi",
      "map"
     ]
    },
    "reachable_by_fast": [
+    "bmi",
     "map"
    ],
    "reachable_by_tests": [],
@@ -3133,12 +3514,18 @@
     "tx-severe-symptomatic-hyponatremia-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "glasgow-coma"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "glasgow-coma"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "vasopressin"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -3159,10 +3546,16 @@
     "tx-ssti-cellulitis-abscess-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart",
+     "lrinec",
+     "sirs"
+    ],
     "formulas": []
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "heart"
+   ],
    "reachable_by_tests": [],
    "drugs_named": [],
    "discharge_template_in_repo": false,
@@ -3185,12 +3578,15 @@
    ],
    "calculators_named": {
     "scales": [
-     "heart"
+     "heart",
+     "ich-score",
+     "nihss"
     ],
     "formulas": []
    },
    "reachable_by_fast": [
-    "heart"
+    "heart",
+    "nihss"
    ],
    "reachable_by_tests": [],
    "drugs_named": [],
@@ -3219,6 +3615,7 @@
    "reachable_by_fast": [],
    "reachable_by_tests": [],
    "drugs_named": [
+    "ketamine",
     "midazolam",
     "propofol"
    ],
@@ -3244,7 +3641,9 @@
    },
    "reachable_by_fast": [],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "ketamine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -3265,6 +3664,7 @@
    ],
    "calculators_named": {
     "scales": [
+     "clinical-frailty",
      "heart"
     ],
     "formulas": []
@@ -3323,15 +3723,23 @@
    ],
    "calculators_named": {
     "scales": [
+     "apache2",
+     "cha2ds2-va",
+     "cha2ds2-vasc",
      "heart"
     ],
-    "formulas": []
+    "formulas": [
+     "cardiac-index"
+    ]
    },
    "reachable_by_fast": [
-    "heart"
+    "heart",
+    "cardiac-index"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "dopamine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -3352,18 +3760,34 @@
     "tx-critical-toxicology-bb-ccb-tca-and-toxic-alcohols-adult"
    ],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": [
-     "anion-gap"
+     "anion-gap",
+     "do2"
     ]
    },
    "reachable_by_fast": [
-    "anion-gap"
+    "heart",
+    "anion-gap",
+    "do2"
    ],
    "reachable_by_tests": [
     "anion-gap"
    ],
-   "drugs_named": [],
+   "drugs_named": [
+    "dobutamine",
+    "dopamine",
+    "epinephrine",
+    "fentanyl",
+    "ketamine",
+    "midazolam",
+    "morphine",
+    "norepinephrine",
+    "propofol",
+    "vasopressin"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -3384,11 +3808,18 @@
    ],
    "calculators_named": {
     "scales": [],
-    "formulas": []
+    "formulas": [
+     "map"
+    ]
    },
-   "reachable_by_fast": [],
+   "reachable_by_fast": [
+    "map"
+   ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "dobutamine",
+    "norepinephrine"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
   },
@@ -3406,16 +3837,21 @@
    },
    "candidate_profile_ids": [],
    "calculators_named": {
-    "scales": [],
+    "scales": [
+     "heart"
+    ],
     "formulas": [
      "map"
     ]
    },
    "reachable_by_fast": [
+    "heart",
     "map"
    ],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "propofol"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },
@@ -3513,12 +3949,16 @@
      "heart"
     ],
     "formulas": [
-     "map"
+     "cardiac-index",
+     "map",
+     "svr"
     ]
    },
    "reachable_by_fast": [
     "heart",
-    "map"
+    "cardiac-index",
+    "map",
+    "svr"
    ],
    "reachable_by_tests": [],
    "drugs_named": [

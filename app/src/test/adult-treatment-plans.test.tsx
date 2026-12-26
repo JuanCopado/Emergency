@@ -88,7 +88,7 @@ describe('adult condition proposals, not clinical runtime', () => {
     }
     expect(button).toBeEnabled();
     const meds=screen.getByRole('region',{name:'Plan conjunto con dosis'});
-    expect(within(meds).getByText('0,5 mg (500 microgramos) por bolo')).toBeVisible();
+    expect(within(meds).getByText('0.5 mg (500 microgramos) por bolo')).toBeVisible();
     expect(meds).not.toHaveTextContent('adenosina');
     fireEvent.click(button);expect(screen.getByRole('status')).toHaveTextContent('Plan completo revisado en simulación');
     fireEvent.change(screen.getByLabelText('Caso de evaluación · entrada libre'),{target:{value:'CASO SINTÉTICO EDITADO'}});

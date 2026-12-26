@@ -1,7 +1,9 @@
+import { unreadNumberText } from './narrativeNumberError';
 import { THERAPY_COPY } from './therapyCopy';
-import type { FlowAlert } from './types';
+import type { FlowAlert, TherapeuticFlow, TherapeuticFlowResponse } from './types';
 
 type Copy = typeof THERAPY_COPY.en;
+export type DoseToConfirm = NonNullable<TherapeuticFlow['dose_to_confirm']>;
 
 const alertTitles = {
   ALLERGIES_DOCUMENTED: 'alertTitleAllergiesDocumented',
@@ -88,4 +90,13 @@ export function testKindText(kind: string, c: Copy): string {
 
 export function testProvenanceText(provenance: string, c: Copy): string {
   return labelFor(provenance, testProvenanceKeys, c);
+}
+
+/** An issue as the service words it; the request to write the dose or the weight again is said in the language of the screen. */
+export const issueText = (issue: { code: string; message: string }, c: Copy, language: string | undefined): string => issue.code === 'FLOW_DOSE_REWRITE_REQUIRED' ? c.flowDoseRewrite
+  : issue.code === 'FLOW_WEIGHT_REWRITE_REQUIRED' ? unreadNumberText(language) : issue.message;
+
+/** The dose of a refused request that only lacks the physician's confirmation; null otherwise. */
+export function doseToConfirm(response: TherapeuticFlowResponse): DoseToConfirm | null {
+  return response.blocked && response.issues.some(issue => issue.code === 'FLOW_DOSE_CONFIRMATION_REQUIRED') ? response.flow.dose_to_confirm ?? null : null;
 }

@@ -1,10 +1,12 @@
+import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
+import { clinicalNumber, numericText, type NumericEntry } from '../lib/clinicalNumber';
 import AcuteMedications from './AcuteMedications';
 import {InsulinEvidence} from '../insulin/InsulinEvidence';
 import { useFormat } from '../lib/useFormat';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { MODES, PROTOCOL, simulate, type Mode, type Simulation, type Values } from '../insulin/protocol';
+import { INSULIN_NUMERIC_UNITS, MODES, PROTOCOL, simulate, type Mode, type Simulation, type Values } from '../insulin/protocol';
 
 type Field={key:string;label:string;options?:[string,string][]};
 const yesNo:[string,string][]=[['yes','Sí'],['no','No']];
@@ -31,6 +33,11 @@ export default function InsulinUci(){
  function reset(){clear();setValues({});setSynthetic(false);}
  function submit(e:FormEvent){e.preventDefault();clear();if(!synthetic)return;try{setResult(simulate(mode,values));}catch(e){setError(e instanceof Error?e.message:String(e));}}
  const selected=MODES.find(m=>m.id===mode)!;
+
+ const numericEntry=(entry:Values[string]|undefined):NumericEntry=>typeof entry==='number'?String(entry):entry??'';
+ const g=values.glucose;
+ const glucoseValue=typeof g==='number'?(Number.isFinite(g)?g:null):clinicalNumber(g??'',{unit:'mg/dL'});
+ const update=(key:string,value:NumericEntry)=>{clear();setValues(old=>({...old,...(['pathway','glucose','potassium'].includes(key)?{initialRate:'',persistent:''}:{}),[key]:value}));};
  return <div className="space-y-6">
   <header className="card p-5 sm:p-7"><p className="section-title">{ui('Metabolismo · UCI adulto')}</p>
    <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{ui('Insulinoterapia UCI')}</h1>
@@ -53,12 +60,12 @@ export default function InsulinUci(){
     {mode==='iv-adjust'&&<p>Selecciona una reducción sólo cuando corresponda a la banda 101–139 mg/dL. El programa no decide entre 1 y 2 UI/h.</p>}
     {mode==='iv-start'&&<p>ADA 2026 · Comprobar glucemia y potasio antes del inicio. En crisis confirmada se abre el cálculo por peso. En UCI general se convierte el ritmo prescrito.</p>}
     {mode==='iv-bolus'&&<p>Conversión de una dosis ya prescrita. Una glucemia elevada o el aporte calórico no generan por sí solos una orden de bolo.</p>}
-    {mode==='iv-start'&&Number(values.glucose)>=600&&<p role="alert" className="font-bold text-danger">Glucemia ≥600 mg/dL · Evaluación urgente de crisis hiperglucémica. No esperar una segunda medición para iniciar la evaluación. Comprobar cetonas, pH, bicarbonato, osmolalidad y potasio.</p>}
+    {mode==='iv-start'&&glucoseValue!==null&&glucoseValue>=600&&<p role="alert" className="font-bold text-danger">Glucemia ≥600 mg/dL · Evaluación urgente de crisis hiperglucémica. No esperar una segunda medición para iniciar la evaluación. Comprobar cetonas, pH, bicarbonato, osmolalidad y potasio.</p>}
     {(mode==='iv-start'||mode==='iv-bolus')&&<p className="text-sm">Seguridad del simulador · K⁺ &gt;3,5 mmol/L. <a className="underline" href="https://doi.org/10.2337/dci24-0032" target="_blank" rel="noreferrer">Consenso ADA/EASD de crisis hiperglucémicas (2024)</a></p>}
-    {fields[mode].filter(f=>!['initialRate','persistent'].includes(f.key)||(values.pathway==='general'&&Number(values.glucose)<600)).map(f=><label className="block" key={f.key}><span className="block mb-1 font-semibold">{f.label}</span>
-     {f.options?<select className="input" aria-label={f.label} value={values[f.key]??''} onChange={e=>{clear();setValues(old=>({...old,...(f.key==='pathway'||f.key==='glucose'||f.key==='potassium'?{initialRate:'',persistent:''}:{}),[f.key]:e.target.value}));}}>
+    {fields[mode].filter(f=>!['initialRate','persistent'].includes(f.key)||(values.pathway==='general'&&glucoseValue!==null&&glucoseValue<600)).map(f=><label className="block" key={f.key}><span className="block mb-1 font-semibold">{f.label}</span>
+     {f.options?<select className="input" aria-label={f.label} value={numericText(values[f.key])} onChange={e=>{clear();setValues(old=>({...old,...(f.key==='pathway'||f.key==='glucose'||f.key==='potassium'?{initialRate:'',persistent:''}:{}),[f.key]:e.target.value}));}}>
       <option value="">Sin documentar</option>{f.options.map(([value,label])=><option key={value} value={value}>{label}</option>)}
-     </select>:<input className="input" aria-label={f.label} inputMode="decimal" lang="en" autoComplete="off" value={values[f.key]??''} onChange={e=>{clear();setValues(old=>({...old,...(f.key==='pathway'||f.key==='glucose'||f.key==='potassium'?{initialRate:'',persistent:''}:{}),[f.key]:e.target.value}));}}/>}
+     </select>:<ClinicalNumericInput className="input" aria-label={f.label} contract={{unit:INSULIN_NUMERIC_UNITS[f.key]??'',minimum:'0',exclusiveMinimum:f.key!=='rate'}} scope={`insulin:${mode}:${f.key}`} value={numericEntry(values[f.key])} onChange={value=>update(f.key,value)}/>}
     </label>)}
     <label className="flex items-start gap-2"><input type="checkbox" checked={synthetic} className="mt-1" onChange={e=>{clear();setSynthetic(e.target.checked);}}/>
      <span>Usaré exclusivamente datos sintéticos para comprobar el programa; no genera una prescripción.</span></label>
@@ -84,8 +91,8 @@ export default function InsulinUci(){
      {result.bolusUnits!==undefined&&<p data-testid="bolus-volume">Conversión del bolo prescrito: <strong>{fmt(result.bolusUnits)} UI = {fmt(result.bolusMl!)} mL</strong>. Sin velocidad de administración calculada.</p>}
      <ul className="list-disc ps-5 space-y-2">{result.notes.map(n=><li key={n}>{n}</li>)}</ul>
     </section>}
-    {result?.crisisRegimen&&<AcuteMedications embedded initialRegimen={result.crisisRegimen} initialValues={{glucose_mg_dl:String(values.glucose),potassium_mmol_l:String(values.potassium)}}/>}
-    <section className="card p-5 space-y-2" aria-label="Preparación seleccionada"><h2 className="font-bold">{ui('Preparación seleccionada')}</h2>
+    {result?.crisisRegimen&&<AcuteMedications embedded initialRegimen={result.crisisRegimen} initialValues={{glucose_mg_dl:numericEntry(values.glucose),potassium_mmol_l:numericEntry(values.potassium)}}/>}
+    <section className="card p-5 space-y-2" aria-label={ui('Preparación local seleccionada')}><h2 className="font-bold">{ui('Preparación local seleccionada')}</h2>
      <p>{PROTOCOL.totalUnits} UI de insulina humana regular hasta {PROTOCOL.finalVolumeMl} mL finales con NaCl 0,9%: <strong>1 UI/mL</strong>.</p>
      <p>Con vial U-100: 1 mL de insulina + 99 mL de SF. Cebado elegido: 20 mL antes de conectar, nunca al paciente.</p>
      <p>Recambio elegido: 24 h bajo condiciones documentadas de producto, envase y asepsia; no es garantía microbiológica universal.</p>

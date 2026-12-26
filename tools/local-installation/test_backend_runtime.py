@@ -30,7 +30,9 @@ class BackendWheelPinTests(unittest.TestCase):
             self.pins[name]=(version,hashlib.sha256(data).hexdigest())
     def tearDown(self):self.temporary.cleanup()
     def test_complete_trusted_fixture_passes(self):
-        self.assertEqual(len(bundle.collect_wheels(self.root,self.pins)),6)
+        self.assertEqual({w[1] for w in bundle.collect_wheels(self.root,self.pins)},
+                         {"cffi", "charset-normalizer", "cryptography", "pillow", "pycparser",
+                          "reportlab", "python-bidi", "uharfbuzz"})
     def test_only_root_runtime_receipt_is_exempt_from_inventory(self):
         root_receipt=self.root/'INSTALLATION_RECEIPT.json';root_receipt.write_text('{}')
         nested=self.root/'nested/INSTALLATION_RECEIPT.json';nested.parent.mkdir();nested.write_text('{}')

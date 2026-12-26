@@ -1,5 +1,15 @@
 # Emergency — instrucciones comunes de colaboración
 
+## Regla permanente de aceptación clínica en todos los idiomas activos · 14/12/2026
+
+Todos los idiomas activos deben superar pruebas funcionales y de seguridad clínica en cada flujo afectado antes de aceptar un cambio o liberar una versión. La fuente de idiomas es el registro vigente de la aplicación (`LANGUAGES` en `app/src/i18n`). Recorrerlo automáticamente, incluidos idiomas con interfaz parcial, borradores, escritura de derecha a izquierda y futuras incorporaciones. ES/PT/EN no delimitan el alcance del proyecto.
+
+- Probar con casos sintéticos positivos y negativos la navegación, la vista clínica, el cambio de idioma durante el episodio, la impresión y las exportaciones aplicables. Comprobar legibilidad, dirección, unidades, cifras, separadores decimales y ausencia de datos de otro episodio.
+- Cotejar con el contenido canónico las indicaciones, dosis, vías, intervalos, límites, negaciones, alergias, contraindicaciones, alertas, fuentes y bloqueos tras editar. El idioma no debe activar opciones, cambiar decisiones clínicas ni omitir guardas.
+- Si falta equivalencia verificada, mostrar el aviso de traducción pendiente, permitir consultar voluntariamente el original identificado y mantener los bloqueos clínicos. Probar ese comportamiento no acredita la traducción ni autoriza el uso asistencial.
+- Registrar por idioma, flujo y SHA las pruebas realizadas, resultados y carencias en la matriz y el checkpoint existentes. Cualquier fallo o prueba pendiente impide declarar completitud o liberación global. Mantener PARCIAL y CLINICALLY_PENDING hasta acreditar la cobertura y revisión clínica correspondientes.
+
+
 ## CONTRATO CLÍNICO GLOBAL, VINCULANTE Y TRANSVERSAL · 09/12/2026 · P1
 
 **Alcance: TODOS los casos clínicos de urgencias y emergencias, presentes y futuros, NO SOLO los 18 planes iniciales.** La aceptación de los 18 planes adultos fue un primer lote de evaluación sintética, nunca el límite del producto. Extender el mismo criterio a todas las patologías, síndromes, cuadros tiempo-dependientes y procedimientos de atención urgente/emergente clínicamente aplicables del catálogo actual y sus futuras incorporaciones, incluidos adultos, pediatría, gestación y perfiles internacionales según alcance verificado. Los IDs de guías incluyen también escalas, herramientas, imágenes y procedimientos: no llamarlos automáticamente «planes terapéuticos completos» ni inventar una enfermedad para cada ID. **Reutilizar módulo, algoritmo, procedimiento y fármaco canónicos; no duplicarlos.** Fuentes de decisión del propietario: [#207](https://github.com/JuanCopado/Emergency/issues/207) y [#209](https://github.com/JuanCopado/Emergency/issues/209), ambas desde 05/12/2026; esta directriz reafirma y hace exigible su alcance, no pide otra aprobación clínica.

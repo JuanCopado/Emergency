@@ -15,7 +15,8 @@ from functools import lru_cache, partial
 from datetime import datetime, timezone
 
 from clinical_note_support import validate_for_export
-from clinical_note_export_labels import export_label
+from clinical_note_numeric import numeric_trace
+from clinical_note_export_labels import DOCUMENT_COPY, DRAFT_LANGUAGES, export_label
 
 LABELS = {
  "pt-PT":{
@@ -54,6 +55,9 @@ def _labels(note):
     translated.update({key: export_label(language, value) for key, value in (
         ("evidence_for", "a favor"), ("evidence_against", "contra"), ("missing", "falta discriminar"),
     )})
+    if language in DRAFT_LANGUAGES:
+        for key in ("title", "encounter", "pmh", "meds", "allergies", "hpi", "exam", "problems"):
+            translated[key] = DOCUMENT_COPY[language][key]
     return translated
 
 def _txt(value):
@@ -92,7 +96,7 @@ def _code_txt(language, value):
     entry = _CODE_TEXT.get(value) if isinstance(value, str) else None
     if not entry:
         return value
-    key = language if language in {"en", "zh"} else ("es" if str(language).lower().startswith("es") else "pt")
+    key = _lang_key(language)
     return entry[key]
 
 
@@ -134,6 +138,9 @@ def _suggestion_lines(items):
     return out
 
 def _lang_key(language):
+    # Only unlocalized legacy fragments use this key. The document itself keeps its language.
+    if language in DRAFT_LANGUAGES:
+        return "en"
     return language if language in {"en", "zh"} else ("es" if str(language).lower().startswith("es") else "pt")
 
 
@@ -291,8 +298,21 @@ def _report_lines(reports, language, trace=None, section=None):
 
 DISCHARGE_DOCUMENTS = ("full", "professional", "patient")
 PROFESSIONAL_REPORT_PDF = "professional-report"
-PATIENT_INSTRUCTIONS_TITLE = "Instrucciones para el paciente"
-PATIENT_DOCUMENT_TITLES = (PATIENT_INSTRUCTIONS_TITLE, "Tratamiento al alta", "Seguimiento", "Signos de alarma")
+DISCHARGE_FIELDS = ("report", "instructions", "treatment", "follow_up", "warning_signs")
+
+
+def _discharge_sections(note, document, labels):
+    values = note.get("discharge") or {}
+    fields = DISCHARGE_FIELDS
+    if document == "patient":
+        if not values.get("instructions", "").strip():
+            raise ValueError("patient document requires physician-authored instructions")
+        fields = tuple(key for key in fields if key != "report")
+    elif document == "professional":
+        fields = tuple(key for key in fields if key != "instructions")
+    return [(labels[key], [values[key]]) for key in fields if values.get(key, "").strip()]
+
+
 _TRANSFER_COURSE_HEADERS = {"Evolución", "Evolução", "Course", "病程"}
 _TRANSFER_HEADER = re.compile(r"^(Plan|Plano|计划|Evolución|Evolução|Course|病程):[ \t]*\r?$", re.MULTILINE)
 
@@ -363,6 +383,8 @@ _STATUS_TEXT = {
 
 
 def simulation_banner(language):
+    if language in DRAFT_LANGUAGES:
+        return DOCUMENT_COPY[language]["warning"] + " · " + RELEASE_STATUS
     return _SIMULATION_BANNER[_lang_key(language)]
 
 
@@ -395,7 +417,7 @@ def _encounter_context(encounter, language, report=False):
     else:
         age_text = "no documentada" if es else "não documentada"
 
-    if language in {"en", "zh"}:
+    if _lang_key(language) in {"en", "zh"}:
         if age.get("years") is not None:
             age_text = f"{age['years']} {export_label(language, 'anos')}"
         elif age.get("months") is not None:
@@ -411,7 +433,7 @@ def _encounter_context(encounter, language, report=False):
         f"Edad: {age_text}" if es else f"Idade: {age_text}",
         f"Sexo: {sex_text}",
     ]
-    if language in {"en", "zh"}:
+    if _lang_key(language) in {"en", "zh"}:
         context = [
             f"{export_label(language, 'ID pseudónimo do episódio')}: {encounter.get('encounter_id', '')}",
             f"{export_label(language, 'Idade')}: {age_text}",
@@ -434,6 +456,7 @@ def _encounter_context(encounter, language, report=False):
     for key, label in context_fields:
         if encounter.get(key):
             context.append(f"{export_label(language, label)}: {encounter[key]}")
+    context.extend(numeric_trace(encounter,age,{'years':'years','months':'months'},language))
     return context
 
 
@@ -507,7 +530,11 @@ def _history_and_timeline_sections(note, L, X, document, plan_course_transfer):
 def _exam_sections(ex, L, X, language):
     es = language == "es-ES"
     sections = []
-    vital_lines = ["- " + _txt(v) for v in ex.get("vitals", [])]
+    vital_lines=[]
+    for vital in ex.get("vitals",[]):
+        displayed={key:value for key,value in vital.items() if key not in {'numeric_provenance','numeric_review_pending'}}
+        vital_lines.append("- "+_txt(displayed))
+        vital_lines.extend(numeric_trace(vital,vital,{'hr':'bpm','rr':'breaths/min','spo2':'%','temperature_c':'°C','gcs':''},language))
     if vital_lines:
         sections.append((X["vitals"], vital_lines))
 
@@ -568,7 +595,7 @@ def _complementary_test_sections(tests, X, language):
     return sections
 
 
-def _assessment_and_discharge_sections(note, L):
+def _assessment_and_discharge_sections(note, L, discharge_sections):
     a = note["assessment"]
     sections = []
     if a.get("active_problems"):
@@ -592,17 +619,7 @@ def _assessment_and_discharge_sections(note, L):
     disposition = [] if note.get("therapeutic_plan") else _suggestion_lines(a.get("disposition")) + _suggestion_lines(a.get("reassessment"))
     if disposition:
         sections.append((L["disposition"], disposition))
-    discharge = note.get("discharge")
-    if discharge:
-        for key, title in (
-            ("report", "Informe de alta"),
-            ("instructions", "Instrucciones para el paciente"),
-            ("treatment", "Tratamiento al alta"),
-            ("follow_up", "Seguimiento"),
-            ("warning_signs", "Signos de alarma"),
-        ):
-            if discharge[key].strip():
-                sections.append((title, [discharge[key]]))
+    sections.extend(discharge_sections)
     if a.get("contradictions_to_clarify"):
         sections.append((L["clarify"], [f"- {x}" for x in a["contradictions_to_clarify"]]))
     if a.get("limitations"):
@@ -617,8 +634,13 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
     """document: full (default, unchanged), professional (no patient instructions) or patient (physician-authored discharge text only)."""
     if document not in DISCHARGE_DOCUMENTS:
         raise ValueError("document must be one of: " + ", ".join(DISCHARGE_DOCUMENTS))
-    L = _labels(note)
     language = note.get("language")
+    if not isinstance(language, str) or language in ("es", "pt"):
+        raise ValueError("unsupported document language")
+    code = {"es-ES": "es", "pt-PT": "pt"}.get(language, language)
+    if code not in DOCUMENT_COPY:
+        raise ValueError("unsupported document language")
+    L = _labels(note)
     es = language == "es-ES"
 
     X = {
@@ -645,7 +667,8 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
     sections.extend(_history_and_timeline_sections(note, L, X, document, plan_course_transfer))
     sections.extend(_exam_sections(note["exam"], L, X, language))
     sections.extend(_complementary_test_sections(note["complementary_tests"], X, language))
-    sections.extend(_assessment_and_discharge_sections(note, L))
+    discharge = _discharge_sections(note, document, DOCUMENT_COPY[code]["discharge"])
+    sections.extend(_assessment_and_discharge_sections(note, L, discharge))
     # F2: canonical references resolved and rendered by the server from structured identifiers, after the privacy scan.
     references = reference_section(note)
     if references:
@@ -653,15 +676,8 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
     sections.append(_validation_section(note))
 
     sections = [(heading, [p for p in paragraphs if p]) for heading, paragraphs in sections if heading and (paragraphs or heading == L["title"])]
-    if document == "professional":
-        return [(heading, lines) for heading, lines in sections if heading != PATIENT_INSTRUCTIONS_TITLE]
     if document == "patient":
-        selected = [(heading, lines) for heading, lines in sections if heading in PATIENT_DOCUMENT_TITLES]
-        if not any(heading == PATIENT_INSTRUCTIONS_TITLE for heading, _ in selected):
-            raise ValueError("patient document requires physician-authored instructions")
-        patient_title = {"es": "Documento para el paciente", "pt": "Documento para o doente", "en": "Patient document", "zh": "患者文件"}[
-            language if language in {"en", "zh"} else ("es" if es else "pt")]
-        return [(patient_title, [simulation_banner(language)])] + selected
+        return [(DOCUMENT_COPY[code]["patient"], [simulation_banner(language)])] + discharge
     return sections
 
 
@@ -687,6 +703,34 @@ def export_docx(note, out_path, document="full", plan_course_transfer=None):
     return export_sections_docx(note_to_sections(note, document, plan_course_transfer), out_path)
 
 
+def _arabic_word_runs(text):
+    """Emit logical text in source order. Let Word place runs, never reverse digits."""
+    result = []
+    for line_index, line in enumerate(text.split("\n")):
+        if line_index:
+            result.append("<w:r><w:br/></w:r>")
+        # Keep marks bound to the preceding letter. Explicitly mark only Arabic
+        # letters and their spacing, leaving Latin units and numeric runs LTR.
+        arabic = False
+        start = 0
+        for i, char in enumerate(line):
+            direction = unicodedata.bidirectional(char)
+            use_rtl = direction == "AL" or (arabic and direction in {"NSM", "WS"})
+            if arabic != use_rtl:
+                if i > start:
+                    result.append(_word_run(line[start:i], arabic))
+                start = i
+                arabic = use_rtl
+        if line:
+            result.append(_word_run(line[start:], arabic))
+    return "".join(result)
+
+
+def _word_run(text, rtl):
+    direction = '<w:rtl/><w:lang w:bidi="ar-SA"/>' if rtl else '<w:rtl w:val="0"/>'
+    return f'<w:r><w:rPr>{direction}</w:rPr><w:t xml:space="preserve">{_xml_escape(text)}</w:t></w:r>'
+
+
 def export_sections_docx(sections, out_path, running_header=None):
     paras=[]
     for idx,(heading,lines) in enumerate(sections):
@@ -699,7 +743,16 @@ def export_sections_docx(sections, out_path, running_header=None):
     def pxml(style,text,keep_next=False):
         keep='<w:keepNext/><w:keepLines/>' if keep_next else '<w:keepLines/>'
         runs = '<w:br/>'.join(f'<w:t xml:space="preserve">{_xml_escape(line)}</w:t>' for line in text.split('\n'))
-        return f'<w:p><w:pPr><w:pStyle w:val="{style}"/>{keep}</w:pPr><w:r>{runs}</w:r></w:p>'
+        if any(unicodedata.bidirectional(c) == "AL" for c in text):
+            # Let Word resolve neutral punctuation in context. Never reverse numbers or Latin units.
+            rtl = next((unicodedata.bidirectional(c) for c in text
+                        if unicodedata.bidirectional(c) in {"L", "R", "AL"}), "L") in {"AL", "R"}
+            if rtl:
+                keep += '<w:bidi/>'
+            content = _arabic_word_runs(text)
+        else:
+            content = f"<w:r>{runs}</w:r>"
+        return f'<w:p><w:pPr><w:pStyle w:val="{style}"/>{keep}</w:pPr>{content}</w:p>'
     def block_xml(style,text):
         # A01 (06/12/2026): a multi-line text keeps its paragraph structure; the lines of one block (no blank line
         # between them) stay together when they fit. Word/LibreOffice may still paginate differently; no data is hidden.
@@ -885,6 +938,10 @@ def _pdf_plain_markup(line, primary_glyphs, fallback):
     return _pdf_mixed_text(line, primary_glyphs, fallback) if fallback else html.escape(line)
 
 
+def _complex_line(line):
+    return bool(re.search(r"[\u0600-\u06ff\u0900-\u097f\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]", line))
+
+
 def _pdf_line_flowables(lines, markup, style, frame_height, language_key, group):
     """One Paragraph per non-empty line, a Spacer per blank line; consecutive lines form an A01 block when `group`."""
     from reportlab.platypus import Paragraph, Spacer
@@ -900,7 +957,11 @@ def _pdf_line_flowables(lines, markup, style, frame_height, language_key, group)
 
     for line in lines:
         if line:
-            block.append(Paragraph(markup(line), style))
+            if _complex_line(line):
+                from clinical_note_shaping import shaped_lines
+                block.extend(shaped_lines(line, style, _pdf_fonts))
+            else:
+                block.append(Paragraph(markup(line), style))
         else:
             flush()
             out.append(Spacer(1, style.leading))
@@ -946,6 +1007,10 @@ def export_sections_pdf(sections, out_path, *, report_body=False, language=None,
             missing = sorted({ord(ch) for ch in text if ch not in "\n\r\t" and not glyphs.get(ord(ch))})
             fallback = None
             primary_glyphs = glyphs
+            if missing and _complex_line(text):
+                # Each complex line checks every input glyph in its own font run.
+                missing = sorted({ord(ch) for line in text.splitlines() if not _complex_line(line)
+                                  for ch in line if ch != "\t" and not glyphs.get(ord(ch))})
             if missing:
                 fallback = "EmergencyCJKBold" if kind in {"title", "heading"} else "EmergencyCJK"
                 glyphs = _pdf_fonts(cjk=True)[fallback].face.charToGlyph

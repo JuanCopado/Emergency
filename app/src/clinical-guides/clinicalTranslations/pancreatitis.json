@@ -1,0 +1,892 @@
+{
+ "guideId": "pancreatitis",
+ "sourcePath": "clinical/modules/trauma-surgical.md",
+ "sourceLanguage": "en",
+ "note": "PA-01 a PA-10 y líneas previas · Traducción de evaluación, sin validación clínica. Conservar el original y sus límites.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "Diagnosticar a partir de dolor compatible más enzimas y/o imagen; buscar enfermedad biliar, alcohol, triglicéridos, fármacos y causas quirúrgicas alternativas."
+    },
+    {
+     "source": "41971618",
+     "text": "Utilizar analgesia, antieméticos y reanimación individualizada y moderadamente agresiva con Ringer lactato, con reevaluación frecuente de la sobrecarga, la función renal y la respuesta; evitar volúmenes grandes fijos, sobre todo con enfermedad cardíaca o renal."
+    },
+    {
+     "source": "8adc36bc",
+     "text": "En la enfermedad leve, iniciar la alimentación oral baja en grasa en un plazo de 24--48 horas según tolerancia, sin esperar a que se normalicen las enzimas. Usar nutrición enteral en lugar de parenteral cuando no sea posible la ingesta oral."
+    },
+    {
+     "source": "f074c715",
+     "text": "Evitar los antibióticos profilácticos sistemáticos y el tratamiento antibiótico de la necrosis estéril. Organizar CPRE urgente en la pancreatitis complicada con colangitis; no realizar CPRE urgente de forma sistemática en toda pancreatitis biliar sin colangitis ni obstrucción persistente."
+    },
+    {
+     "source": "74df399d",
+     "text": "Valorar el fallo orgánico y la colangitis u obstrucción que requieran intervención urgente. Ingresar si hay afectación sistémica persistente, disfunción orgánica o incapacidad para tolerar la ingesta oral.\n\n**Líneas PA-01 a PA-10 (referencia aceptada por el propietario, 2026-12-22).** Referencia de adulto. Fuentes: IAP/APA/EPC/IPC/JPS 2025 (internacional; Q = pregunta), iLATAM-AP 2026 (península ibérica y Latinoamérica; apartado) y ACG 2024 (Estados Unidos; R = recomendación, KC = concepto clave). Cada grado corresponde a su propia fuente. Los valores marcados como «convertido» no figuran impresos en la fuente."
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | Diagnóstico | IAP Q1, fuerte / baja; iLATAM 3.1.2, fuerte / moderada:** Al menos dos de tres criterios: dolor agudo compatible en abdomen superior, lipasa o amilasa séricas >3 veces el límite superior de la normalidad, imagen característica. La TC no es sistemática a la llegada; reservarla para la duda diagnóstica o la falta de mejoría tras 48-72 h (ACG KC1). Para graduar la gravedad, la primera TC es preferible al menos 72-96 h después del inicio de los síntomas (IAP Q7, fuerte / moderada)."
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | Velocidad de fluidos | IAP Q10-Q11, fuerte / moderada; iLATAM 3.1.8 (grado de la velocidad: fuerte / alta); ACG R3, condicional / baja:** Ringer lactato a 1,5 mL/kg/h. Añadir un bolo solo con hipovolemia o hipotensión: 10 mL/kg (texto de la ACG; iLATAM, en 2 h), repetido solo si la hipovolemia persiste o reaparece (iLATAM). Esto cuantifica el término «moderadamente agresiva» anterior y no respalda ninguna velocidad sistemática mayor. Mayor cautela en la enfermedad prevista como grave (IAP Q11, comentarios) y en pacientes mayores, cardíacos o renales (ACG KC10 y texto)."
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | Reevaluación de fluidos | IAP Q12, declaración de buena práctica:** Objetivos razonables: presión arterial media 65-85 mmHg, diuresis ≥0,5 mL/kg/h, nitrógeno ureico (BUN) <20 mg/dL (7,1 mmol/L, convertido) y hematocrito <44%. Repetir la analítica como máximo 6-8 h después del ingreso (texto de la ACG). Reducir o suspender los fluidos si aparece sobrecarga (iLATAM 3.1.8)."
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | EXCEPCIÓN DE SEGURIDAD AL RINGER LACTATO | IAP Q63, declaración de buena práctica; pancreatitis relacionada con hiperparatiroidismo primario:** Si el calcio sérico es >14 mg/dL (3,5 mmol/L, convertido), o la hipercalcemia coexiste con alteración del sensorio, reducir el calcio de forma emergente y expandir la volemia con salino isotónico, NO con Ringer lactato. Evitar los suplementos de calcio y la vitamina D. El calcio sérico forma parte de las pruebas etiológicas iniciales (IAP Q2; iLATAM 3.1.3)."
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | EXCEPCIÓN A LA ALIMENTACIÓN PRECOZ, hipertrigliceridemia | IAP Q64-Q66; iLATAM 3.1.5:** Medir los triglicéridos al ingreso; >1000 mg/dL (11,3 mmol/L, convertido) apoya la causalidad. Ayuno durante las primeras 48 h y después dieta blanda baja en grasa (IAP Q66, fuerte / baja). La insulina se recomienda en pacientes con diabetes y puede considerarse en otros (IAP Q64, fuerte / moderada); aquí no se indica ninguna dosis de insulina. La plasmaféresis no es sistemática: considerarla con fallo orgánico persistente y triglicéridos altos (IAP Q65, condicional / baja). No administrar emulsión lipídica intravenosa si los triglicéridos son ≥400 mg/dL (4,5 mmol/L, convertido) (IAP Q66)."
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | Antibióticos | IAP Q17-Q19, fuerte; iLATAM 3.1.10, fuerte / alta:** Sin profilaxis y sin antibióticos para la necrosis estéril (ACG KC15), cuyo manejo precoz es conservador (IAP Q30). Administrar antibióticos en la colangitis aguda, la infección extrapancreática demostrada o la necrosis infectada confirmada o sospechada (IAP: sospecha firme); el gas dentro de la colección la sugiere. La elevación de proteína C reactiva, leucocitos o procalcitonina POR SÍ SOLA no justifica iniciar antibióticos (IAP Q18); iLATAM acepta la procalcitonina para guiar el tratamiento. Aquí no se selecciona fármaco ni dosis."
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | Enfermedad biliar:** Ecografía en todos los pacientes (ACG R1, condicional / muy baja; IAP Q2). Con colangitis, CPRE en 24 h (iLATAM 3.1.13, fuerte / alta; ACG KC13; IAP Q28 permite hasta 72 h). Coledocolitiasis sin colangitis: confirmar mediante colangio-RM o ecoendoscopia y después CPRE programada (ACG KC14; IAP Q29). Pancreatitis biliar leve: colecistectomía durante el mismo ingreso (IAP Q84, fuerte / moderada; ACG KC21)."
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | Analgesia | IAP Q14, fuerte / moderada; iLATAM 3.1.9:** Opioide o AINE según la intensidad; los opioides alivian mejor el dolor intenso. Usar los AINE con precaución o evitarlos en la insuficiencia renal (iLATAM, fuerte / baja). Aquí no se selecciona fármaco ni dosis."
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | Tromboprofilaxis | iLATAM 3.1.11, fuerte / baja:** Profilaxis farmacológica en la enfermedad moderadamente grave o grave, prevista o establecida, o con riesgo trombótico alto, salvo que el riesgo de sangrado esté aumentado; en ese caso considerar profilaxis mecánica (débil / baja). Aquí no se selecciona fármaco ni dosis."
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | Destino:** UCI si hay fallo orgánico de grado ≥2 en la escala de Marshall modificada (IAP Q15, declaración de buena práctica), fallo orgánico que no responde a la reanimación inicial o dura >48 h, o necrosis infectada con compromiso sistémico (iLATAM 3.1.7, fuerte / moderada). Cuidados intermedios o vigilancia estrecha si BISAP ≥3, SIRS persistente o fallo orgánico aislado que responde (iLATAM 3.1.7). Trasladar el fallo orgánico o la necrosis infectada si falta experiencia local (IAP Q6). La línea de ingreso anterior no es una regla de alta: el alta exige un paciente estable que tolera la dieta oral, con mejoría de la proteína C reactiva y/o los leucocitos, sin fiebre persistente y sin analgesia o con analgesia no opioide mínima (IAP Q82, condicional / baja)."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "Diagnosticar a partir de dor compatível mais enzimas e/ou imagem; procurar doença biliar, álcool, triglicéridos, fármacos e causas cirúrgicas alternativas."
+    },
+    {
+     "source": "41971618",
+     "text": "Utilizar analgesia, antieméticos e ressuscitação individualizada e moderadamente agressiva com lactato de Ringer, com reavaliação frequente da sobrecarga, da função renal e da resposta; evitar grandes volumes fixos, sobretudo na doença cardíaca ou renal."
+    },
+    {
+     "source": "8adc36bc",
+     "text": "Na doença ligeira, iniciar alimentação oral pobre em gordura num prazo de 24--48 horas conforme a tolerância, sem esperar pela normalização das enzimas. Usar nutrição entérica em vez de parentérica quando a ingestão oral não for possível."
+    },
+    {
+     "source": "f074c715",
+     "text": "Evitar antibióticos profiláticos por rotina e o tratamento antibiótico da necrose estéril. Organizar CPRE urgente na pancreatite complicada por colangite; não realizar CPRE urgente por rotina em toda a pancreatite biliar sem colangite nem obstrução persistente."
+    },
+    {
+     "source": "74df399d",
+     "text": "Avaliar a falência de órgão e a colangite ou obstrução que exijam intervenção urgente. Internar se houver doença sistémica persistente, disfunção de órgão ou incapacidade de tolerar a ingestão oral.\n\n**Linhas PA-01 a PA-10 (referência aceite pelo proprietário, 2026-12-22).** Referência de adulto. Fontes: IAP/APA/EPC/IPC/JPS 2025 (internacional; Q = pergunta), iLATAM-AP 2026 (Península Ibérica e América Latina; secção) e ACG 2024 (Estados Unidos; R = recomendação, KC = conceito-chave). Cada grau pertence à sua própria fonte. Os valores marcados como «convertido» não estão impressos na fonte."
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | Diagnóstico | IAP Q1, forte / baixa; iLATAM 3.1.2, forte / moderada:** Pelo menos dois de três critérios: dor aguda compatível no abdómen superior, lipase ou amilase séricas >3 vezes o limite superior do normal, imagem característica. A TC não é de rotina à chegada; reservá-la para incerteza diagnóstica ou ausência de melhoria após 48-72 h (ACG KC1). Para graduar a gravidade, a primeira TC é preferível pelo menos 72-96 h após o início dos sintomas (IAP Q7, forte / moderada)."
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | Débito de fluidos | IAP Q10-Q11, forte / moderada; iLATAM 3.1.8 (grau do débito: forte / alta); ACG R3, condicional / baixa:** Lactato de Ringer a 1,5 mL/kg/h. Acrescentar um bólus apenas com hipovolemia ou hipotensão: 10 mL/kg (texto da ACG; iLATAM, em 2 h), repetido apenas se a hipovolemia persistir ou reaparecer (iLATAM). Isto quantifica o termo «moderadamente agressiva» acima e não apoia nenhum débito de rotina superior. Maior cautela na doença prevista como grave (IAP Q11, comentários) e em doentes idosos, cardíacos ou renais (ACG KC10 e texto)."
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | Reavaliação de fluidos | IAP Q12, declaração de boa prática:** Alvos razoáveis: pressão arterial média 65-85 mmHg, débito urinário ≥0,5 mL/kg/h, azoto ureico (BUN) <20 mg/dL (7,1 mmol/L, convertido) e hematócrito <44%. Repetir a avaliação laboratorial no máximo 6-8 h após a admissão (texto da ACG). Reduzir ou suspender os fluidos se surgir sobrecarga (iLATAM 3.1.8)."
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | EXCEÇÃO DE SEGURANÇA AO LACTATO DE RINGER | IAP Q63, declaração de boa prática; pancreatite relacionada com hiperparatiroidismo primário:** Se o cálcio sérico for >14 mg/dL (3,5 mmol/L, convertido), ou se a hipercalcemia coexistir com alteração do estado de consciência, reduzir o cálcio de forma emergente e expandir a volemia com soro salino isotónico, NÃO com lactato de Ringer. Evitar suplementos de cálcio e vitamina D. O cálcio sérico faz parte dos exames etiológicos iniciais (IAP Q2; iLATAM 3.1.3)."
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | EXCEÇÃO À ALIMENTAÇÃO PRECOCE, hipertrigliceridemia | IAP Q64-Q66; iLATAM 3.1.5:** Medir os triglicéridos na admissão; >1000 mg/dL (11,3 mmol/L, convertido) apoia a causalidade. Jejum durante as primeiras 48 h e depois dieta mole pobre em gordura (IAP Q66, forte / baixa). A insulina é recomendada em doentes com diabetes e pode ser considerada noutros (IAP Q64, forte / moderada); não se indica aqui nenhuma dose de insulina. A plasmaférese não é de rotina: considerá-la com falência de órgão persistente e triglicéridos elevados (IAP Q65, condicional / baixa). Não administrar emulsão lipídica intravenosa se os triglicéridos forem ≥400 mg/dL (4,5 mmol/L, convertido) (IAP Q66)."
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | Antibióticos | IAP Q17-Q19, forte; iLATAM 3.1.10, forte / alta:** Sem profilaxia e sem antibióticos para a necrose estéril (ACG KC15), cujo tratamento precoce é conservador (IAP Q30). Administrar antibióticos na colangite aguda, na infeção extrapancreática comprovada ou na necrose infetada confirmada ou suspeita (IAP: forte suspeita); a presença de gás na coleção sugere-a. A elevação de proteína C reativa, leucócitos ou procalcitonina ISOLADAMENTE não justifica iniciar antibióticos (IAP Q18); a iLATAM aceita a procalcitonina para orientar a terapêutica. Não se seleciona aqui fármaco nem dose."
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | Doença biliar:** Ecografia em todos os doentes (ACG R1, condicional / muito baixa; IAP Q2). Com colangite, CPRE em 24 h (iLATAM 3.1.13, forte / alta; ACG KC13; IAP Q28 permite até 72 h). Coledocolitíase sem colangite: confirmar por colangio-RM ou ecoendoscopia e depois CPRE eletiva (ACG KC14; IAP Q29). Pancreatite biliar ligeira: colecistectomia durante o mesmo internamento (IAP Q84, forte / moderada; ACG KC21)."
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | Analgesia | IAP Q14, forte / moderada; iLATAM 3.1.9:** Opioide ou AINE conforme a intensidade; os opioides aliviam melhor a dor intensa. Usar os AINE com precaução ou evitá-los na insuficiência renal (iLATAM, forte / baixa). Não se seleciona aqui fármaco nem dose."
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | Tromboprofilaxia | iLATAM 3.1.11, forte / baixa:** Profilaxia farmacológica na doença moderadamente grave ou grave, prevista ou estabelecida, ou com risco trombótico elevado, salvo se o risco hemorrágico estiver aumentado; nesse caso considerar profilaxia mecânica (fraca / baixa). Não se seleciona aqui fármaco nem dose."
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | Destino:** UCI se houver falência de órgão de grau ≥2 na escala de Marshall modificada (IAP Q15, declaração de boa prática), falência de órgão que não responde à ressuscitação inicial ou dura >48 h, ou necrose infetada com compromisso sistémico (iLATAM 3.1.7, forte / moderada). Cuidados intermédios ou vigilância apertada se BISAP ≥3, SIRS persistente ou falência de órgão isolada que responde (iLATAM 3.1.7). Transferir a falência de órgão ou a necrose infetada se faltar experiência local (IAP Q6). A linha de internamento acima não é uma regra de alta: a alta exige um doente estável que tolera a dieta oral, com melhoria da proteína C reativa e/ou dos leucócitos, sem febre persistente e sem analgesia ou com analgesia não opioide mínima (IAP Q82, condicional / baixa)."
+    }
+   ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "依据相符的疼痛加上酶学和/或影像学作出诊断；查找胆道疾病、酒精、甘油三酯、药物及其他外科病因。"
+    },
+    {
+     "source": "41971618",
+     "text": "给予镇痛、止吐，以及中等积极、个体化的乳酸林格液复苏，并频繁复评液体过负荷、肾功能和治疗反应；避免固定的大容量补液，尤其是合并心脏/肾脏疾病时。"
+    },
+    {
+     "source": "8adc36bc",
+     "text": "轻症患者应在 24--48 小时内按耐受情况开始低脂经口进食，而不是等待酶恢复正常。无法经口进食时，使用肠内营养而非肠外营养。"
+    },
+    {
+     "source": "f074c715",
+     "text": "避免常规预防性使用抗生素，也避免对无菌性坏死进行抗生素治疗。胰腺炎并发胆管炎时安排紧急 ERCP；对没有胆管炎或持续性梗阻的胆源性胰腺炎，不要一律常规行紧急 ERCP。"
+    },
+    {
+     "source": "74df399d",
+     "text": "评估需要紧急干预的器官衰竭及胆管炎/梗阻。存在持续性全身性病情、器官功能障碍或不能耐受经口进食时收入院。\n\n**PA-01 至 PA-10 条（项目所有者已接受的参考，2026-12-22）。** 成人参考。来源：IAP/APA/EPC/IPC/JPS 2025（国际；Q = 问题）、iLATAM-AP 2026（伊比利亚半岛和拉丁美洲；章节）及 ACG 2024（美国；R = 推荐，KC = 关键概念）。每个等级仅属于其各自来源。标注“换算”的数值并未印在来源中。"
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | 诊断 | IAP Q1，强 / 低；iLATAM 3.1.2，强 / 中：** 三项标准中至少符合两项：相符的急性上腹痛、血清脂肪酶或淀粉酶 >3 倍正常上限、特征性影像学表现。到院时不常规行 CT；仅用于诊断不明确或 48-72 h 后仍无改善者（ACG KC1）。用于严重程度分级时，首次 CT 最好在症状出现至少 72-96 h 之后进行（IAP Q7，强 / 中）。"
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | 补液速度 | IAP Q10-Q11，强 / 中；iLATAM 3.1.8（速度推荐的等级：强 / 高）；ACG R3，有条件 / 低：** 乳酸林格液 1.5 mL/kg/h。仅在低血容量或低血压时加用一次快速补液：10 mL/kg（ACG 正文；iLATAM，用时 2 h），仅在低血容量持续或再次出现时重复（iLATAM）。这是对上文“中等积极”的量化，并不支持更高的常规速度。预测为重症者（IAP Q11 备注）以及老年、心脏病或肾脏病患者（ACG KC10 及正文）应更加谨慎。"
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | 补液复评 | IAP Q12，良好实践声明：** 合理目标：平均动脉压 65-85 mmHg，尿量 ≥0.5 mL/kg/h，血尿素氮（BUN）<20 mg/dL（7.1 mmol/L，换算），红细胞压积 <44%。最迟在入院后 6-8 h 复查实验室指标（ACG 正文）。出现液体过负荷时减少或停止补液（iLATAM 3.1.8）。"
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | 乳酸林格液的安全例外 | IAP Q63，良好实践声明；原发性甲状旁腺功能亢进相关胰腺炎：** 如血清钙 >14 mg/dL（3.5 mmol/L，换算），或高钙血症同时伴有意识改变，应紧急降钙，并使用等渗盐水扩容，不得使用乳酸林格液。避免补充钙剂和维生素 D。血清钙属于初始病因学检查（IAP Q2；iLATAM 3.1.3）。"
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | 早期进食的例外：高甘油三酯血症 | IAP Q64-Q66；iLATAM 3.1.5：** 入院时检测甘油三酯；>1000 mg/dL（11.3 mmol/L，换算）支持其为病因。最初 48 h 禁食，之后给予低脂软食（IAP Q66，强 / 低）。糖尿病患者推荐使用胰岛素，其他患者可考虑使用（IAP Q64，强 / 中）；此处不提供胰岛素剂量。血浆置换并非常规：在持续性器官衰竭且甘油三酯升高时考虑（IAP Q65，有条件 / 低）。甘油三酯 ≥400 mg/dL（4.5 mmol/L，换算）时，不得给予静脉脂肪乳（IAP Q66）。"
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | 抗生素 | IAP Q17-Q19，强；iLATAM 3.1.10，强 / 高：** 不作预防性使用，无菌性坏死也不使用抗生素（ACG KC15），其早期处理为保守治疗（IAP Q30）。急性胆管炎、已证实的胰腺外感染，或已确诊或疑似的感染性坏死（IAP：高度怀疑）应给予抗生素；积聚物内有气体提示感染性坏死。仅凭 C 反应蛋白、白细胞或降钙素原升高，不得启动抗生素（IAP Q18）；iLATAM 接受以降钙素原指导治疗。此处不选择药物或剂量。"
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | 胆道疾病：** 所有患者均行超声检查（ACG R1，有条件 / 极低；IAP Q2）。合并胆管炎时，24 h 内行 ERCP（iLATAM 3.1.13，强 / 高；ACG KC13；IAP Q28 允许至 72 h）。胆管结石而无胆管炎：以 MRCP 或超声内镜确认，然后择期 ERCP（ACG KC14；IAP Q29）。轻症胆源性胰腺炎：同次住院期间行胆囊切除术（IAP Q84，强 / 中；ACG KC21）。"
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | 镇痛 | IAP Q14，强 / 中；iLATAM 3.1.9：** 根据疼痛强度选用阿片类药物或 NSAID；阿片类药物缓解重度疼痛效果更好。肾衰竭时慎用或避免使用 NSAID（iLATAM，强 / 低）。此处不选择药物或剂量。"
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | 血栓预防 | iLATAM 3.1.11，强 / 低：** 预测或已确定为中度重症或重症，或血栓风险高者，给予药物预防，除非出血风险增加；出血风险增加时考虑机械预防（弱 / 低）。此处不选择药物或剂量。"
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | 去向：** 以下情况收入 ICU：改良 Marshall 评分器官衰竭 ≥2 级（IAP Q15，良好实践声明）、对初始复苏无反应或持续 >48 h 的器官衰竭，或伴全身受累的感染性坏死（iLATAM 3.1.7，强 / 中）。BISAP ≥3、持续性 SIRS 或有治疗反应的孤立性器官衰竭：中间监护或密切监测（iLATAM 3.1.7）。当地缺乏专业经验时，转运器官衰竭或感染性坏死患者（IAP Q6）。上文的入院条目并非出院规则：出院要求患者病情稳定、耐受经口饮食，C 反应蛋白和/或白细胞好转，无持续发热，且不需要镇痛或仅需极少量非阿片类镇痛（IAP Q82，有条件 / 低）。"
+    }
+   ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "Poser le diagnostic sur une douleur compatible associée aux enzymes et/ou à l'imagerie ; rechercher une maladie biliaire, l'alcool, les triglycérides, les médicaments et d'autres causes chirurgicales."
+    },
+    {
+     "source": "41971618",
+     "text": "Utiliser une analgésie, des antiémétiques et une réanimation individualisée et modérément agressive par Ringer lactate, avec réévaluation fréquente de la surcharge, de la fonction rénale et de la réponse ; éviter les grands volumes fixes, surtout en cas de maladie cardiaque ou rénale."
+    },
+    {
+     "source": "8adc36bc",
+     "text": "Dans la forme légère, débuter une alimentation orale pauvre en graisses dans les 24--48 heures selon la tolérance, sans attendre la normalisation des enzymes. Utiliser la nutrition entérale plutôt que parentérale lorsque l'alimentation orale n'est pas possible."
+    },
+    {
+     "source": "f074c715",
+     "text": "Éviter l'antibioprophylaxie systématique et le traitement antibiotique de la nécrose stérile. Organiser une CPRE urgente en cas de pancréatite compliquée d'angiocholite ; ne pas réaliser de CPRE urgente systématique dans toute pancréatite biliaire sans angiocholite ni obstruction persistante."
+    },
+    {
+     "source": "74df399d",
+     "text": "Évaluer la défaillance d'organe et l'angiocholite ou l'obstruction nécessitant une intervention urgente. Hospitaliser en cas d'atteinte systémique persistante, de dysfonction d'organe ou d'incapacité à tolérer l'alimentation orale.\n\n**Lignes PA-01 à PA-10 (référence acceptée par le propriétaire, 2026-12-22).** Référence pour l'adulte. Sources : IAP/APA/EPC/IPC/JPS 2025 (internationale ; Q = question), iLATAM-AP 2026 (péninsule Ibérique et Amérique latine ; section) et ACG 2024 (États-Unis ; R = recommandation, KC = concept clé). Chaque grade appartient à sa propre source. Les valeurs marquées « converti » ne sont pas imprimées dans la source."
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | Diagnostic | IAP Q1, forte / faible ; iLATAM 3.1.2, forte / modérée :** Au moins deux critères sur trois : douleur abdominale haute aiguë compatible, lipase ou amylase sérique >3 fois la limite supérieure de la normale, imagerie caractéristique. La TDM n'est pas systématique à l'arrivée ; la réserver au doute diagnostique ou à l'absence d'amélioration après 48-72 h (ACG KC1). Pour grader la sévérité, la première TDM est préférable au moins 72-96 h après le début des symptômes (IAP Q7, forte / modérée)."
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | Débit de remplissage | IAP Q10-Q11, forte / modérée ; iLATAM 3.1.8 (grade du débit : forte / élevée) ; ACG R3, conditionnelle / faible :** Ringer lactate à 1.5 mL/kg/h. Ajouter un bolus uniquement en cas d'hypovolémie ou d'hypotension : 10 mL/kg (texte de l'ACG ; iLATAM, en 2 h), répété uniquement si l'hypovolémie persiste ou réapparaît (iLATAM). Cela quantifie le terme « modérément agressive » ci-dessus et ne justifie aucun débit systématique supérieur. Plus de prudence dans la forme sévère prédite (IAP Q11, commentaires) et chez les patients âgés, cardiaques ou rénaux (ACG KC10 et texte)."
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | Réévaluation du remplissage | IAP Q12, énoncé de bonne pratique :** Cibles raisonnables : pression artérielle moyenne 65-85 mmHg, diurèse ≥0.5 mL/kg/h, azote uréique (BUN) <20 mg/dL (7.1 mmol/L, converti) et hématocrite <44%. Répéter le bilan biologique au plus tard 6-8 h après l'admission (texte de l'ACG). Réduire ou arrêter le remplissage si une surcharge apparaît (iLATAM 3.1.8)."
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | EXCEPTION DE SÉCURITÉ AU RINGER LACTATE | IAP Q63, énoncé de bonne pratique ; pancréatite liée à une hyperparathyroïdie primaire :** Si la calcémie est >14 mg/dL (3.5 mmol/L, converti), ou si l'hypercalcémie s'accompagne d'une altération de la conscience, abaisser la calcémie en extrême urgence et assurer l'expansion volémique par soluté salé isotonique, PAS par Ringer lactate. Éviter les suppléments de calcium et la vitamine D. La calcémie fait partie du bilan étiologique initial (IAP Q2 ; iLATAM 3.1.3)."
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | EXCEPTION À L'ALIMENTATION PRÉCOCE, hypertriglycéridémie | IAP Q64-Q66 ; iLATAM 3.1.5 :** Doser les triglycérides à l'admission ; >1000 mg/dL (11.3 mmol/L, converti) étaye la causalité. Jeûne pendant les premières 48 h, puis régime mou pauvre en graisses (IAP Q66, forte / faible). L'insuline est recommandée chez les patients diabétiques et peut être envisagée chez les autres (IAP Q64, forte / modérée) ; aucune dose d'insuline n'est donnée ici. La plasmaphérèse n'est pas systématique : l'envisager en cas de défaillance d'organe persistante et de triglycérides élevés (IAP Q65, conditionnelle / faible). Ne pas administrer d'émulsion lipidique intraveineuse si les triglycérides sont ≥400 mg/dL (4.5 mmol/L, converti) (IAP Q66)."
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | Antibiotiques | IAP Q17-Q19, forte ; iLATAM 3.1.10, forte / élevée :** Pas de prophylaxie et pas d'antibiotiques pour la nécrose stérile (ACG KC15), dont la prise en charge initiale est conservatrice (IAP Q30). Donner des antibiotiques en cas d'angiocholite aiguë, d'infection extrapancréatique prouvée ou de nécrose infectée confirmée ou suspectée (IAP : fortement suspectée) ; la présence de gaz dans la collection l'évoque. L'élévation de la protéine C réactive, des leucocytes ou de la procalcitonine À ELLE SEULE ne justifie pas de débuter des antibiotiques (IAP Q18) ; iLATAM accepte la procalcitonine pour guider le traitement. Aucun médicament ni aucune dose ne sont sélectionnés ici."
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | Maladie biliaire :** Échographie chez tous les patients (ACG R1, conditionnelle / très faible ; IAP Q2). En cas d'angiocholite, CPRE dans les 24 h (iLATAM 3.1.13, forte / élevée ; ACG KC13 ; IAP Q28 admet jusqu'à 72 h). Calcul de la voie biliaire principale sans angiocholite : confirmer par cholangio-IRM ou écho-endoscopie, puis CPRE programmée (ACG KC14 ; IAP Q29). Pancréatite biliaire légère : cholécystectomie pendant la même hospitalisation (IAP Q84, forte / modérée ; ACG KC21)."
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | Analgésie | IAP Q14, forte / modérée ; iLATAM 3.1.9 :** Opioïde ou AINS selon l'intensité ; les opioïdes soulagent mieux la douleur sévère. Utiliser les AINS avec prudence ou les éviter en cas d'insuffisance rénale (iLATAM, forte / faible). Aucun médicament ni aucune dose ne sont sélectionnés ici."
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | Thromboprophylaxie | iLATAM 3.1.11, forte / faible :** Prophylaxie pharmacologique dans la forme modérément sévère ou sévère, prédite ou établie, ou en cas de risque thrombotique élevé, sauf si le risque hémorragique est accru ; envisager alors une prophylaxie mécanique (faible / faible). Aucun médicament ni aucune dose ne sont sélectionnés ici."
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | Orientation :** Réanimation / soins intensifs en cas de défaillance d'organe de grade ≥2 au score de Marshall modifié (IAP Q15, énoncé de bonne pratique), de défaillance d'organe ne répondant pas à la réanimation initiale ou durant >48 h, ou de nécrose infectée avec retentissement systémique (iLATAM 3.1.7, forte / modérée). Soins intermédiaires ou surveillance rapprochée si BISAP ≥3, SIRS persistant ou défaillance d'organe isolée répondant au traitement (iLATAM 3.1.7). Transférer la défaillance d'organe ou la nécrose infectée si l'expertise locale fait défaut (IAP Q6). La ligne d'hospitalisation ci-dessus n'est pas une règle de sortie : la sortie exige un patient stable qui tolère l'alimentation orale, avec amélioration de la protéine C réactive et/ou des leucocytes, sans fièvre persistante et sans analgésie ou avec une analgésie non opioïde minime (IAP Q82, conditionnelle / faible)."
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "Diagnose aus passendem Schmerz plus Enzymen und/oder Bildgebung stellen; nach Gallenwegserkrankung, Alkohol, Triglyceriden, Medikamenten und alternativen chirurgischen Ursachen suchen."
+    },
+    {
+     "source": "41971618",
+     "text": "Analgesie, Antiemetika und eine moderat aggressive, individualisierte Volumentherapie mit Ringer-Laktat einsetzen, mit häufiger Neubeurteilung von Überladung, Nierenfunktion und Ansprechen; feste große Volumina vermeiden, besonders bei Herz- oder Nierenerkrankung."
+    },
+    {
+     "source": "8adc36bc",
+     "text": "Bei leichter Erkrankung innerhalb von 24--48 Stunden je nach Verträglichkeit mit fettarmer oraler Kost beginnen, statt auf die Normalisierung der Enzyme zu warten. Enterale statt parenteraler Ernährung verwenden, wenn orale Aufnahme nicht möglich ist."
+    },
+    {
+     "source": "f074c715",
+     "text": "Routinemäßige Antibiotikaprophylaxe und die antibiotische Behandlung einer sterilen Nekrose vermeiden. Bei Pankreatitis mit komplizierender Cholangitis eine dringliche ERCP veranlassen; keine routinemäßige dringliche ERCP bei jeder biliären Pankreatitis ohne Cholangitis oder persistierende Obstruktion."
+    },
+    {
+     "source": "74df399d",
+     "text": "Organversagen sowie Cholangitis/Obstruktion mit dringlichem Interventionsbedarf beurteilen. Stationäre Aufnahme bei anhaltender systemischer Erkrankung, Organdysfunktion oder fehlender Verträglichkeit oraler Aufnahme.\n\n**Zeilen PA-01 bis PA-10 (vom Projektinhaber akzeptierte Referenz, 2026-12-22).** Referenz für Erwachsene. Quellen: IAP/APA/EPC/IPC/JPS 2025 (international; Q = Frage), iLATAM-AP 2026 (Iberische Halbinsel und Lateinamerika; Abschnitt) und ACG 2024 (Vereinigte Staaten; R = Empfehlung, KC = Schlüsselkonzept). Jeder Grad gehört zu seiner eigenen Quelle. Als „umgerechnet“ gekennzeichnete Werte sind in der Quelle nicht abgedruckt."
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | Diagnose | IAP Q1, stark / niedrig; iLATAM 3.1.2, stark / moderat:** Mindestens zwei von drei Kriterien: passender akuter Oberbauchschmerz, Serumlipase oder -amylase >3-fach über der oberen Normgrenze, charakteristische Bildgebung. Keine routinemäßige CT bei Ankunft; sie ist diagnostischer Unsicherheit oder fehlender Besserung nach 48-72 h vorbehalten (ACG KC1). Zur Schweregradeinteilung erfolgt die erste CT am besten frühestens 72-96 h nach Symptombeginn (IAP Q7, stark / moderat)."
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | Infusionsrate | IAP Q10-Q11, stark / moderat; iLATAM 3.1.8 (Grad für die Rate: stark / hoch); ACG R3, bedingt / niedrig:** Ringer-Laktat mit 1.5 mL/kg/h. Einen Bolus nur bei Hypovolämie oder Hypotonie ergänzen: 10 mL/kg (ACG-Text; iLATAM, über 2 h), Wiederholung nur, wenn die Hypovolämie fortbesteht oder erneut auftritt (iLATAM). Dies quantifiziert das obige „moderat aggressiv“ und stützt keine höhere Routinerate. Mehr Zurückhaltung bei vorhergesagtem schwerem Verlauf (IAP Q11, Anmerkungen) und bei älteren, herz- oder nierenkranken Patienten (ACG KC10 und Text)."
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | Neubeurteilung der Volumentherapie | IAP Q12, Good-Practice-Statement:** Sinnvolle Zielwerte: arterieller Mitteldruck 65-85 mmHg, Urinausscheidung ≥0.5 mL/kg/h, Harnstoff-Stickstoff (BUN) <20 mg/dL (7.1 mmol/L, umgerechnet) und Hämatokrit <44%. Laborkontrolle spätestens 6-8 h nach Aufnahme wiederholen (ACG-Text). Volumenzufuhr reduzieren oder beenden, wenn eine Überladung auftritt (iLATAM 3.1.8)."
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | SICHERHEITSAUSNAHME ZU RINGER-LAKTAT | IAP Q63, Good-Practice-Statement; Pankreatitis bei primärem Hyperparathyreoidismus:** Bei einem Serumkalzium >14 mg/dL (3.5 mmol/L, umgerechnet) oder bei Hyperkalzämie mit Bewusstseinsstörung das Kalzium notfallmäßig senken und das Volumen mit isotoner Kochsalzlösung auffüllen, NICHT mit Ringer-Laktat. Kalziumpräparate und Vitamin D vermeiden. Das Serumkalzium gehört zur initialen ätiologischen Diagnostik (IAP Q2; iLATAM 3.1.3)."
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | AUSNAHME VON DER FRÜHEN ERNÄHRUNG, Hypertriglyceridämie | IAP Q64-Q66; iLATAM 3.1.5:** Triglyceride bei Aufnahme messen; >1000 mg/dL (11.3 mmol/L, umgerechnet) stützt die Kausalität. Nüchtern in den ersten 48 h, danach fettarme weiche Kost (IAP Q66, stark / niedrig). Insulin wird bei Patienten mit Diabetes empfohlen und kann bei anderen erwogen werden (IAP Q64, stark / moderat); hier wird keine Insulindosis angegeben. Plasmapherese ist keine Routine: bei persistierendem Organversagen und hohen Triglyceriden erwägen (IAP Q65, bedingt / niedrig). Keine intravenöse Fettemulsion geben, wenn die Triglyceride ≥400 mg/dL (4.5 mmol/L, umgerechnet) betragen (IAP Q66)."
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | Antibiotika | IAP Q17-Q19, stark; iLATAM 3.1.10, stark / hoch:** Keine Prophylaxe und keine Antibiotika bei steriler Nekrose (ACG KC15), deren frühe Behandlung konservativ ist (IAP Q30). Antibiotika geben bei akuter Cholangitis, nachgewiesener extrapankreatischer Infektion oder bestätigter bzw. vermuteter infizierter Nekrose (IAP: dringender Verdacht); Gas in der Kollektion weist darauf hin. Erhöhtes C-reaktives Protein, erhöhte Leukozyten oder erhöhtes Procalcitonin ALLEIN sind kein Grund für den Beginn von Antibiotika (IAP Q18); iLATAM akzeptiert Procalcitonin zur Therapiesteuerung. Hier werden weder Wirkstoff noch Dosis ausgewählt."
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | Gallenwegserkrankung:** Sonographie bei allen Patienten (ACG R1, bedingt / sehr niedrig; IAP Q2). Bei Cholangitis ERCP innerhalb von 24 h (iLATAM 3.1.13, stark / hoch; ACG KC13; IAP Q28 lässt bis zu 72 h zu). Gallengangsstein ohne Cholangitis: durch MRCP oder Endosonographie bestätigen, dann elektive ERCP (ACG KC14; IAP Q29). Leichte biliäre Pankreatitis: Cholezystektomie während desselben Aufenthalts (IAP Q84, stark / moderat; ACG KC21)."
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | Analgesie | IAP Q14, stark / moderat; iLATAM 3.1.9:** Opioid oder NSAR je nach Intensität; Opioide lindern starke Schmerzen besser. NSAR bei Niereninsuffizienz mit Vorsicht einsetzen oder vermeiden (iLATAM, stark / niedrig). Hier werden weder Wirkstoff noch Dosis ausgewählt."
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | Thromboseprophylaxe | iLATAM 3.1.11, stark / niedrig:** Medikamentöse Prophylaxe bei vorhergesagter oder gesicherter mittelschwerer oder schwerer Erkrankung oder hohem Thromboserisiko, außer bei erhöhtem Blutungsrisiko; dann mechanische Prophylaxe erwägen (schwach / niedrig). Hier werden weder Wirkstoff noch Dosis ausgewählt."
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | Weiterversorgung:** Intensivstation bei Organversagen Grad ≥2 nach modifiziertem Marshall-Score (IAP Q15, Good-Practice-Statement), bei Organversagen, das auf die initiale Stabilisierung nicht anspricht oder >48 h anhält, oder bei infizierter Nekrose mit systemischer Beteiligung (iLATAM 3.1.7, stark / moderat). Intermediate Care oder engmaschige Überwachung bei BISAP ≥3, persistierendem SIRS oder isoliertem, ansprechendem Organversagen (iLATAM 3.1.7). Bei Organversagen oder infizierter Nekrose verlegen, wenn örtliche Expertise fehlt (IAP Q6). Die obige Aufnahmezeile ist keine Entlassungsregel: Eine Entlassung erfordert einen stabilen Patienten, der orale Kost verträgt, mit rückläufigem C-reaktivem Protein und/oder rückläufigen Leukozyten, ohne anhaltendes Fieber und ohne oder mit nur minimaler nichtopioider Analgesie (IAP Q82, bedingt / niedrig)."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "Porre la diagnosi in base a dolore compatibile più enzimi e/o imaging; ricercare malattia biliare, alcol, trigliceridi, farmaci e cause chirurgiche alternative."
+    },
+    {
+     "source": "41971618",
+     "text": "Utilizzare analgesia, antiemetici e una rianimazione individualizzata e moderatamente aggressiva con Ringer lattato, con rivalutazione frequente di sovraccarico, funzione renale e risposta; evitare grandi volumi fissi, soprattutto in caso di malattia cardiaca o renale."
+    },
+    {
+     "source": "8adc36bc",
+     "text": "Nella malattia lieve, iniziare l'alimentazione orale a basso contenuto di grassi entro 24--48 ore secondo tolleranza, senza attendere la normalizzazione degli enzimi. Usare la nutrizione enterale anziché parenterale quando l'assunzione orale non è possibile."
+    },
+    {
+     "source": "f074c715",
+     "text": "Evitare la profilassi antibiotica di routine e il trattamento antibiotico della necrosi sterile. Organizzare ERCP urgente nella pancreatite complicata da colangite; non eseguire ERCP urgente di routine in ogni pancreatite biliare senza colangite né ostruzione persistente."
+    },
+    {
+     "source": "74df399d",
+     "text": "Valutare l'insufficienza d'organo e la colangite/ostruzione che richiedono un intervento urgente. Ricoverare in caso di malattia sistemica persistente, disfunzione d'organo o incapacità di tollerare l'assunzione orale.\n\n**Righe da PA-01 a PA-10 (riferimento accettato dal proprietario, 2026-12-22).** Riferimento per adulti. Fonti: IAP/APA/EPC/IPC/JPS 2025 (internazionale; Q = domanda), iLATAM-AP 2026 (Penisola Iberica e America Latina; sezione) e ACG 2024 (Stati Uniti; R = raccomandazione, KC = concetto chiave). Ogni grado appartiene alla propria fonte. I valori contrassegnati come «convertito» non sono stampati nella fonte."
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | Diagnosi | IAP Q1, forte / bassa; iLATAM 3.1.2, forte / moderata:** Almeno due criteri su tre: dolore acuto compatibile ai quadranti addominali superiori, lipasi o amilasi sierica >3 volte il limite superiore della norma, imaging caratteristico. La TC non è di routine all'arrivo; riservarla all'incertezza diagnostica o al mancato miglioramento dopo 48-72 h (ACG KC1). Per graduare la gravità, la prima TC è preferibile almeno 72-96 h dopo l'esordio dei sintomi (IAP Q7, forte / moderata)."
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | Velocità dei fluidi | IAP Q10-Q11, forte / moderata; iLATAM 3.1.8 (grado della velocità: forte / alta); ACG R3, condizionale / bassa:** Ringer lattato a 1.5 mL/kg/h. Aggiungere un bolo solo in caso di ipovolemia o ipotensione: 10 mL/kg (testo ACG; iLATAM, in 2 h), ripetuto solo se l'ipovolemia persiste o ricompare (iLATAM). Questo quantifica il termine «moderatamente aggressiva» di cui sopra e non supporta alcuna velocità di routine superiore. Maggiore cautela nella malattia prevista come grave (IAP Q11, commenti) e nei pazienti anziani, cardiopatici o nefropatici (ACG KC10 e testo)."
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | Rivalutazione dei fluidi | IAP Q12, dichiarazione di buona pratica:** Obiettivi ragionevoli: pressione arteriosa media 65-85 mmHg, diuresi ≥0.5 mL/kg/h, azoto ureico (BUN) <20 mg/dL (7.1 mmol/L, convertito) ed ematocrito <44%. Ripetere gli esami di laboratorio non oltre 6-8 h dal ricovero (testo ACG). Ridurre o sospendere i fluidi se compare sovraccarico (iLATAM 3.1.8)."
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | ECCEZIONE DI SICUREZZA AL RINGER LATTATO | IAP Q63, dichiarazione di buona pratica; pancreatite correlata a iperparatiroidismo primario:** Se il calcio sierico è >14 mg/dL (3.5 mmol/L, convertito), o se l'ipercalcemia coesiste con alterazione dello stato di coscienza, ridurre il calcio in emergenza ed espandere la volemia con soluzione salina isotonica, NON con Ringer lattato. Evitare supplementi di calcio e vitamina D. Il calcio sierico fa parte degli esami eziologici iniziali (IAP Q2; iLATAM 3.1.3)."
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | ECCEZIONE ALL'ALIMENTAZIONE PRECOCE, ipertrigliceridemia | IAP Q64-Q66; iLATAM 3.1.5:** Misurare i trigliceridi al ricovero; >1000 mg/dL (11.3 mmol/L, convertito) supporta la causalità. Digiuno per le prime 48 h, poi dieta morbida a basso contenuto di grassi (IAP Q66, forte / bassa). L'insulina è raccomandata nei pazienti con diabete e può essere considerata negli altri (IAP Q64, forte / moderata); qui non è indicata alcuna dose di insulina. La plasmaferesi non è di routine: considerarla in caso di insufficienza d'organo persistente e trigliceridi elevati (IAP Q65, condizionale / bassa). Non somministrare emulsione lipidica endovenosa se i trigliceridi sono ≥400 mg/dL (4.5 mmol/L, convertito) (IAP Q66)."
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | Antibiotici | IAP Q17-Q19, forte; iLATAM 3.1.10, forte / alta:** Nessuna profilassi e nessun antibiotico per la necrosi sterile (ACG KC15), la cui gestione precoce è conservativa (IAP Q30). Somministrare antibiotici per colangite acuta, infezione extrapancreatica dimostrata o necrosi infetta confermata o sospetta (IAP: forte sospetto); la presenza di gas nella raccolta la suggerisce. L'aumento di proteina C reattiva, leucociti o procalcitonina DA SOLO non giustifica di iniziare antibiotici (IAP Q18); iLATAM accetta la procalcitonina per guidare la terapia. Qui non si seleziona alcun farmaco né dose."
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | Malattia biliare:** Ecografia in tutti i pazienti (ACG R1, condizionale / molto bassa; IAP Q2). In caso di colangite, ERCP entro 24 h (iLATAM 3.1.13, forte / alta; ACG KC13; IAP Q28 consente fino a 72 h). Calcolo della via biliare principale senza colangite: confermare con colangio-RM o ecoendoscopia, poi ERCP elettiva (ACG KC14; IAP Q29). Pancreatite biliare lieve: colecistectomia durante lo stesso ricovero (IAP Q84, forte / moderata; ACG KC21)."
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | Analgesia | IAP Q14, forte / moderata; iLATAM 3.1.9:** Oppioide o FANS secondo l'intensità; gli oppioidi alleviano meglio il dolore intenso. Usare i FANS con cautela o evitarli nell'insufficienza renale (iLATAM, forte / bassa). Qui non si seleziona alcun farmaco né dose."
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | Tromboprofilassi | iLATAM 3.1.11, forte / bassa:** Profilassi farmacologica nella malattia moderatamente grave o grave, prevista o accertata, o in caso di alto rischio trombotico, salvo che il rischio di sanguinamento sia aumentato; in tal caso considerare la profilassi meccanica (debole / bassa). Qui non si seleziona alcun farmaco né dose."
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | Destinazione:** Terapia intensiva per insufficienza d'organo di grado ≥2 secondo il punteggio di Marshall modificato (IAP Q15, dichiarazione di buona pratica), insufficienza d'organo che non risponde alla rianimazione iniziale o che dura >48 h, o necrosi infetta con compromissione sistemica (iLATAM 3.1.7, forte / moderata). Terapia semintensiva o monitoraggio stretto per BISAP ≥3, SIRS persistente o insufficienza d'organo isolata che risponde (iLATAM 3.1.7). Trasferire l'insufficienza d'organo o la necrosi infetta se manca l'esperienza locale (IAP Q6). La riga sul ricovero di cui sopra non è una regola di dimissione: la dimissione richiede un paziente stabile che tollera la dieta orale, con proteina C reattiva e/o leucociti in miglioramento, senza febbre persistente e senza analgesia o con analgesia non oppioide minima (IAP Q82, condizionale / bassa)."
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "Устанавливайте диагноз на основании характерной боли в сочетании с ферментами и/или визуализацией; ищите болезни желчных путей, алкоголь, триглицериды, лекарственные препараты и альтернативные хирургические причины."
+    },
+    {
+     "source": "41971618",
+     "text": "Применяйте обезболивание, противорвотные средства и умеренно агрессивную индивидуализированную инфузионную терапию лактатом Рингера с частой повторной оценкой перегрузки жидкостью, функции почек и ответа; избегайте фиксированных больших объёмов, особенно при болезнях сердца или почек."
+    },
+    {
+     "source": "8adc36bc",
+     "text": "При лёгком течении начинайте пероральное питание с низким содержанием жиров в течение 24--48 часов по переносимости, не дожидаясь нормализации ферментов. Если пероральный приём невозможен, используйте энтеральное, а не парентеральное питание."
+    },
+    {
+     "source": "f074c715",
+     "text": "Избегайте рутинной антибиотикопрофилактики и антибактериального лечения стерильного некроза. Организуйте срочную ЭРХПГ при панкреатите, осложнённом холангитом; не выполняйте срочную ЭРХПГ рутинно при любом билиарном панкреатите без холангита или стойкой обструкции."
+    },
+    {
+     "source": "74df399d",
+     "text": "Оцените органную недостаточность и холангит/обструкцию, требующие срочного вмешательства. Госпитализируйте при сохраняющемся системном заболевании, органной дисфункции или невозможности переносить пероральный приём.\n\n**Строки PA-01 – PA-10 (справочный материал, принятый владельцем проекта, 2026-12-22).** Справочный материал для взрослых. Источники: IAP/APA/EPC/IPC/JPS 2025 (международный; Q = вопрос), iLATAM-AP 2026 (Пиренейский полуостров и Латинская Америка; раздел) и ACG 2024 (США; R = рекомендация, KC = ключевое положение). Каждая градация относится к своему источнику. Значения с пометкой «пересчитано» в источнике не напечатаны."
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | Диагностика | IAP Q1, сильная / низкая; iLATAM 3.1.2, сильная / умеренная:** Не менее двух из трёх критериев: характерная острая боль в верхней части живота, липаза или амилаза сыворотки >3 раз выше верхней границы нормы, характерная картина при визуализации. КТ при поступлении не является рутинной; оставьте её для диагностической неопределённости или отсутствия улучшения через 48-72 h (ACG KC1). Для оценки тяжести первую КТ лучше выполнять не ранее чем через 72-96 h от начала симптомов (IAP Q7, сильная / умеренная)."
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | Скорость инфузии | IAP Q10-Q11, сильная / умеренная; iLATAM 3.1.8 (градация для скорости: сильная / высокая); ACG R3, условная / низкая:** Лактат Рингера 1.5 mL/kg/h. Добавляйте болюс только при гиповолемии или гипотензии: 10 mL/kg (текст ACG; iLATAM, за 2 h), повторно только если гиповолемия сохраняется или возникает вновь (iLATAM). Это количественно уточняет приведённое выше выражение «умеренно агрессивную» и не обосновывает более высокую рутинную скорость. Большая осторожность при прогнозируемом тяжёлом течении (IAP Q11, комментарии) и у пожилых пациентов, пациентов с болезнями сердца или почек (ACG KC10 и текст)."
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | Повторная оценка инфузии | IAP Q12, положение о надлежащей практике:** Разумные цели: среднее артериальное давление 65-85 mmHg, диурез ≥0.5 mL/kg/h, азот мочевины крови (BUN) <20 mg/dL (7.1 mmol/L, пересчитано) и гематокрит <44%. Повторите лабораторное обследование не позднее 6-8 h после поступления (текст ACG). Уменьшите или прекратите инфузию при появлении перегрузки жидкостью (iLATAM 3.1.8)."
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | ИСКЛЮЧЕНИЕ ПО БЕЗОПАСНОСТИ ДЛЯ ЛАКТАТА РИНГЕРА | IAP Q63, положение о надлежащей практике; панкреатит, связанный с первичным гиперпаратиреозом:** Если кальций сыворотки >14 mg/dL (3.5 mmol/L, пересчитано) или гиперкальциемия сочетается с нарушением сознания, экстренно снижайте кальций и восполняйте объём изотоническим раствором натрия хлорида, НЕ лактатом Рингера. Избегайте препаратов кальция и витамина D. Кальций сыворотки входит в начальное этиологическое обследование (IAP Q2; iLATAM 3.1.3)."
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | ИСКЛЮЧЕНИЕ ИЗ РАННЕГО ПИТАНИЯ, гипертриглицеридемия | IAP Q64-Q66; iLATAM 3.1.5:** Измерьте триглицериды при поступлении; >1000 mg/dL (11.3 mmol/L, пересчитано) подтверждает причинную связь. Голод в течение первых 48 h, затем мягкая диета с низким содержанием жиров (IAP Q66, сильная / низкая). Инсулин рекомендуется пациентам с диабетом и может рассматриваться у остальных (IAP Q64, сильная / умеренная); доза инсулина здесь не указана. Плазмаферез не является рутинным: рассмотрите его при стойкой органной недостаточности и высоких триглицеридах (IAP Q65, условная / низкая). Не вводите внутривенную жировую эмульсию, если триглицериды ≥400 mg/dL (4.5 mmol/L, пересчитано) (IAP Q66)."
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | Антибиотики | IAP Q17-Q19, сильная; iLATAM 3.1.10, сильная / высокая:** Без профилактики и без антибиотиков при стерильном некрозе (ACG KC15), раннее ведение которого консервативное (IAP Q30). Назначайте антибиотики при остром холангите, доказанной внепанкреатической инфекции либо подтверждённом или подозреваемом инфицированном некрозе (IAP: сильное подозрение); на него указывает газ внутри скопления. Повышение C-реактивного белка, лейкоцитов или прокальцитонина САМО ПО СЕБЕ не является основанием для начала антибиотиков (IAP Q18); iLATAM допускает использование прокальцитонина для управления терапией. Препарат и доза здесь не выбираются."
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | Болезни желчных путей:** Ультразвуковое исследование всем пациентам (ACG R1, условная / очень низкая; IAP Q2). При холангите ЭРХПГ в течение 24 h (iLATAM 3.1.13, сильная / высокая; ACG KC13; IAP Q28 допускает до 72 h). Камень желчного протока без холангита: подтвердите с помощью МРХПГ или эндоскопического ультразвука, затем плановая ЭРХПГ (ACG KC14; IAP Q29). Лёгкий билиарный панкреатит: холецистэктомия в ту же госпитализацию (IAP Q84, сильная / умеренная; ACG KC21)."
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | Обезболивание | IAP Q14, сильная / умеренная; iLATAM 3.1.9:** Опиоид или НПВП в зависимости от интенсивности; опиоиды лучше купируют сильную боль. При почечной недостаточности применяйте НПВП с осторожностью или избегайте их (iLATAM, сильная / низкая). Препарат и доза здесь не выбираются."
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | Тромбопрофилактика | iLATAM 3.1.11, сильная / низкая:** Фармакологическая профилактика при прогнозируемом или установленном среднетяжёлом или тяжёлом течении либо при высоком тромботическом риске, если риск кровотечения не повышен; если он повышен, рассмотрите механическую профилактику (слабая / низкая). Препарат и доза здесь не выбираются."
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | Маршрутизация:** ОРИТ при органной недостаточности степени ≥2 по модифицированной шкале Marshall (IAP Q15, положение о надлежащей практике), органной недостаточности, не отвечающей на начальную реанимационную терапию или длящейся >48 h, либо инфицированном некрозе с системными нарушениями (iLATAM 3.1.7, сильная / умеренная). Палата промежуточной терапии или тщательное наблюдение при BISAP ≥3, стойком SIRS или изолированной органной недостаточности, отвечающей на лечение (iLATAM 3.1.7). При органной недостаточности или инфицированном некрозе переведите пациента, если местного опыта недостаточно (IAP Q6). Приведённая выше строка о госпитализации не является правилом выписки: для выписки нужен стабильный пациент, который переносит пероральное питание, с улучшением C-реактивного белка и/или лейкоцитов, без стойкой лихорадки и без обезболивания либо с минимальным неопиоидным обезболиванием (IAP Q82, условная / низкая)."
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "合致する疼痛に加え、酵素および／または画像所見により診断する。胆道疾患、アルコール、中性脂肪、薬剤、その他の外科的原因を検索する。"
+    },
+    {
+     "source": "41971618",
+     "text": "鎮痛薬、制吐薬、および個別化した中等度に積極的な乳酸リンゲル液による蘇生を行い、過負荷、腎機能、反応を頻回に再評価する。特に心疾患・腎疾患では、固定した大量輸液を避ける。"
+    },
+    {
+     "source": "8adc36bc",
+     "text": "軽症では、酵素の正常化を待たず、忍容性に応じて 24--48 時間以内に低脂肪の経口摂取を開始する。経口摂取が不可能な場合は、静脈栄養ではなく経腸栄養を用いる。"
+    },
+    {
+     "source": "f074c715",
+     "text": "ルーチンの予防的抗菌薬投与、および無菌性壊死に対する抗菌薬治療を避ける。胆管炎を合併した膵炎では緊急 ERCP を手配する。胆管炎や持続性閉塞のない胆石性膵炎すべてに、ルーチンで緊急 ERCP を行わない。"
+    },
+    {
+     "source": "74df399d",
+     "text": "緊急介入を要する臓器不全および胆管炎・閉塞を評価する。持続する全身性疾患、臓器機能障害、または経口摂取に耐えられない場合は入院とする。\n\n**PA-01 から PA-10 の各行（プロジェクト所有者が承認した参考情報、2026-12-22）。** 成人向け参考情報。出典：IAP/APA/EPC/IPC/JPS 2025（国際；Q = 質問）、iLATAM-AP 2026（イベリア半島およびラテンアメリカ；節）、ACG 2024（米国；R = 推奨、KC = 重要概念）。各グレードはそれぞれの出典に固有である。「換算」と記した値は出典に印刷されていない。"
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | 診断 | IAP Q1、強い / 低；iLATAM 3.1.2、強い / 中：** 三つの基準のうち少なくとも二つ：合致する急性上腹部痛、血清リパーゼまたはアミラーゼが正常上限の >3 倍、特徴的な画像所見。CT は来院時のルーチン検査ではなく、診断が不確実な場合、または 48-72 h 後も改善しない場合に限る（ACG KC1）。重症度判定のための初回 CT は、発症から少なくとも 72-96 h 経過後が望ましい（IAP Q7、強い / 中）。"
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | 輸液速度 | IAP Q10-Q11、強い / 中；iLATAM 3.1.8（速度に関するグレード：強い / 高）；ACG R3、条件付き / 低：** 乳酸リンゲル液 1.5 mL/kg/h。循環血液量減少または低血圧がある場合に限りボーラスを追加する：10 mL/kg（ACG 本文；iLATAM は 2 h かけて）。反復は循環血液量減少が持続または再出現する場合に限る（iLATAM）。これは上記の「中等度に積極的な」を数値化したものであり、これより速いルーチン速度を支持するものではない。重症化が予測される場合（IAP Q11 注記）、および高齢、心疾患、腎疾患の患者（ACG KC10 および本文）ではより慎重に行う。"
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | 輸液の再評価 | IAP Q12、グッドプラクティスステートメント：** 妥当な目標：平均動脈圧 65-85 mmHg、尿量 ≥0.5 mL/kg/h、血中尿素窒素（BUN）<20 mg/dL（7.1 mmol/L、換算）、ヘマトクリット <44%。入院後遅くとも 6-8 h までに検査を再度行う（ACG 本文）。過負荷が現れたら輸液を減量または中止する（iLATAM 3.1.8）。"
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | 乳酸リンゲル液に対する安全上の例外 | IAP Q63、グッドプラクティスステートメント；原発性副甲状腺機能亢進症に関連する膵炎：** 血清カルシウムが >14 mg/dL（3.5 mmol/L、換算）の場合、または高カルシウム血症に意識障害を伴う場合は、緊急にカルシウムを低下させ、等張食塩液で容量を補充する。乳酸リンゲル液は使用しない。カルシウム製剤とビタミン D を避ける。血清カルシウムは初期の病因検査に含まれる（IAP Q2；iLATAM 3.1.3）。"
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | 早期経口摂取の例外：高トリグリセリド血症 | IAP Q64-Q66；iLATAM 3.1.5：** 入院時に中性脂肪を測定する。>1000 mg/dL（11.3 mmol/L、換算）は因果関係を支持する。最初の 48 h は絶食とし、その後は低脂肪の軟食とする（IAP Q66、強い / 低）。インスリンは糖尿病患者で推奨され、その他の患者でも考慮してよい（IAP Q64、強い / 中）。ここではインスリン用量を示さない。血漿交換はルーチンではなく、持続する臓器不全と中性脂肪高値がある場合に考慮する（IAP Q65、条件付き / 低）。中性脂肪が ≥400 mg/dL（4.5 mmol/L、換算）の場合は、静注用脂肪乳剤を投与しない（IAP Q66）。"
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | 抗菌薬 | IAP Q17-Q19、強い；iLATAM 3.1.10、強い / 高：** 予防投与は行わず、無菌性壊死にも抗菌薬を投与しない（ACG KC15）。無菌性壊死の早期管理は保存的である（IAP Q30）。急性胆管炎、証明された膵外感染、または確定もしくは疑いのある感染性壊死（IAP：強い疑い）には抗菌薬を投与する。貯留内のガスは感染性壊死を示唆する。C 反応性蛋白、白血球、プロカルシトニンの上昇のみでは抗菌薬を開始しない（IAP Q18）。iLATAM は治療の指標としてプロカルシトニンを認めている。ここでは薬剤も用量も選択しない。"
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | 胆道疾患：** 全患者に超音波検査を行う（ACG R1、条件付き / 非常に低；IAP Q2）。胆管炎があれば 24 h 以内に ERCP を行う（iLATAM 3.1.13、強い / 高；ACG KC13；IAP Q28 は 72 h まで許容）。胆管炎のない胆管結石：MRCP または超音波内視鏡で確認し、その後待機的 ERCP を行う（ACG KC14；IAP Q29）。軽症胆石性膵炎：同一入院中に胆嚢摘出術を行う（IAP Q84、強い / 中；ACG KC21）。"
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | 鎮痛 | IAP Q14、強い / 中；iLATAM 3.1.9：** 強度に応じてオピオイドまたは NSAID を用いる。重度の疼痛にはオピオイドの方が有効である。腎不全では NSAID を慎重に使用するか避ける（iLATAM、強い / 低）。ここでは薬剤も用量も選択しない。"
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | 血栓予防 | iLATAM 3.1.11、強い / 低：** 予測または確定した中等症もしくは重症、または血栓リスクが高い場合は、出血リスクが高くない限り薬物的予防を行う。出血リスクが高い場合は機械的予防を考慮する（弱い / 低）。ここでは薬剤も用量も選択しない。"
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | 入院先・転送先：** ICU の適応：修正 Marshall スコアで臓器不全グレード ≥2（IAP Q15、グッドプラクティスステートメント）、初期蘇生に反応しない、または >48 h 続く臓器不全、全身性の障害を伴う感染性壊死（iLATAM 3.1.7、強い / 中）。BISAP ≥3、持続する SIRS、または治療に反応する単独の臓器不全では、中間ケアまたは厳重な監視とする（iLATAM 3.1.7）。施設に専門的経験がない場合、臓器不全または感染性壊死は転送する（IAP Q6）。上記の入院に関する行は退院基準ではない。退院には、状態が安定し、経口食に耐え、C 反応性蛋白および／または白血球が改善し、持続する発熱がなく、鎮痛薬が不要または非オピオイド鎮痛薬が最小限であることが必要である（IAP Q82、条件付き / 低）。"
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "부합하는 통증과 효소 및/또는 영상 소견으로 진단한다. 담도 질환, 알코올, 중성지방, 약물 및 다른 외과적 원인을 찾는다."
+    },
+    {
+     "source": "41971618",
+     "text": "진통제, 항구토제, 그리고 개별화된 중등도로 적극적인 젖산 링거액 소생술을 시행하고, 과부하, 신기능, 반응을 자주 재평가한다. 특히 심장/신장 질환에서는 고정된 대량 수액을 피한다."
+    },
+    {
+     "source": "8adc36bc",
+     "text": "경증에서는 효소가 정상화되기를 기다리지 말고 견디는 정도에 따라 24--48 시간 이내에 저지방 경구 식이를 시작한다. 경구 섭취가 불가능하면 정맥영양이 아닌 경장영양을 사용한다."
+    },
+    {
+     "source": "f074c715",
+     "text": "통상적인 예방적 항생제와 무균성 괴사에 대한 항생제 치료를 피한다. 담관염이 합병된 췌장염에서는 긴급 ERCP를 준비한다. 담관염이나 지속적 폐쇄가 없는 모든 담석성 췌장염에 긴급 ERCP를 통상적으로 시행하지 않는다."
+    },
+    {
+     "source": "74df399d",
+     "text": "긴급 중재가 필요한 장기부전과 담관염/폐쇄를 평가한다. 지속적인 전신 질환, 장기 기능장애 또는 경구 섭취를 견디지 못하는 경우 입원시킨다.\n\n**PA-01부터 PA-10까지의 항목(프로젝트 소유자가 승인한 참고자료, 2026-12-22).** 성인 참고자료. 출처: IAP/APA/EPC/IPC/JPS 2025(국제; Q = 질문), iLATAM-AP 2026(이베리아반도 및 라틴아메리카; 절), ACG 2024(미국; R = 권고, KC = 핵심 개념). 각 등급은 해당 출처에만 속한다. “환산”으로 표시한 값은 출처에 인쇄되어 있지 않다."
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | 진단 | IAP Q1, 강함 / 낮음; iLATAM 3.1.2, 강함 / 중등도:** 세 가지 기준 중 최소 두 가지: 부합하는 급성 상복부 통증, 혈청 리파아제 또는 아밀라아제가 정상 상한의 >3 배, 특징적 영상 소견. CT는 도착 시 통상적으로 시행하지 않으며, 진단이 불확실하거나 48-72 h 후에도 호전되지 않을 때로 제한한다(ACG KC1). 중증도 판정을 위한 첫 CT는 증상 발생 후 최소 72-96 h가 지난 뒤가 가장 좋다(IAP Q7, 강함 / 중등도)."
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | 수액 속도 | IAP Q10-Q11, 강함 / 중등도; iLATAM 3.1.8(속도 권고 등급: 강함 / 높음); ACG R3, 조건부 / 낮음:** 젖산 링거액 1.5 mL/kg/h. 저혈량 또는 저혈압이 있을 때만 볼루스를 추가한다: 10 mL/kg(ACG 본문; iLATAM, 2 h에 걸쳐). 저혈량이 지속되거나 다시 나타날 때만 반복한다(iLATAM). 이는 위의 “중등도로 적극적인”을 수치화한 것이며 더 높은 통상 속도를 지지하지 않는다. 중증으로 예측되는 경우(IAP Q11 비고)와 고령, 심장 또는 신장 질환 환자(ACG KC10 및 본문)에서는 더 신중하게 투여한다."
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | 수액 재평가 | IAP Q12, 모범 진료 진술문:** 합리적 목표: 평균동맥압 65-85 mmHg, 소변량 ≥0.5 mL/kg/h, 혈액요소질소(BUN) <20 mg/dL(7.1 mmol/L, 환산), 적혈구용적률 <44%. 늦어도 입원 후 6-8 h까지 검사를 반복한다(ACG 본문). 과부하가 나타나면 수액을 줄이거나 중단한다(iLATAM 3.1.8)."
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | 젖산 링거액에 대한 안전 예외 | IAP Q63, 모범 진료 진술문; 원발성 부갑상선기능항진증 관련 췌장염:** 혈청 칼슘이 >14 mg/dL(3.5 mmol/L, 환산)이거나 고칼슘혈증과 의식 변화가 함께 있으면 응급으로 칼슘을 낮추고 등장성 식염수로 용적을 보충한다. 젖산 링거액은 사용하지 않는다. 칼슘 보충제와 비타민 D를 피한다. 혈청 칼슘은 초기 원인 검사에 포함된다(IAP Q2; iLATAM 3.1.3)."
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | 조기 식이의 예외, 고중성지방혈증 | IAP Q64-Q66; iLATAM 3.1.5:** 입원 시 중성지방을 측정한다. >1000 mg/dL(11.3 mmol/L, 환산)은 인과관계를 뒷받침한다. 처음 48 h 동안 금식하고 이후 저지방 연식을 제공한다(IAP Q66, 강함 / 낮음). 인슐린은 당뇨병 환자에게 권고되며 다른 환자에서도 고려할 수 있다(IAP Q64, 강함 / 중등도). 여기에는 인슐린 용량을 제시하지 않는다. 혈장교환술은 통상적 치료가 아니며, 지속적 장기부전과 높은 중성지방이 있을 때 고려한다(IAP Q65, 조건부 / 낮음). 중성지방이 ≥400 mg/dL(4.5 mmol/L, 환산)이면 정맥 지방유제를 투여하지 않는다(IAP Q66)."
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | 항생제 | IAP Q17-Q19, 강함; iLATAM 3.1.10, 강함 / 높음:** 예방적 투여를 하지 않으며 무균성 괴사에도 항생제를 투여하지 않는다(ACG KC15). 무균성 괴사의 초기 치료는 보존적이다(IAP Q30). 급성 담관염, 입증된 췌장 외 감염, 또는 확진되거나 의심되는 감염성 괴사(IAP: 강한 의심)에는 항생제를 투여한다. 고인 액체 안의 가스는 감염성 괴사를 시사한다. C 반응성 단백, 백혈구 또는 프로칼시토닌 상승만으로는 항생제를 시작하지 않는다(IAP Q18). iLATAM은 치료 지침으로 프로칼시토닌을 인정한다. 여기서는 약제나 용량을 선택하지 않는다."
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | 담도 질환:** 모든 환자에서 초음파를 시행한다(ACG R1, 조건부 / 매우 낮음; IAP Q2). 담관염이 있으면 24 h 이내에 ERCP를 시행한다(iLATAM 3.1.13, 강함 / 높음; ACG KC13; IAP Q28은 72 h까지 허용). 담관염이 없는 담관결석: MRCP 또는 내시경초음파로 확인한 후 예정된 ERCP를 시행한다(ACG KC14; IAP Q29). 경증 담석성 췌장염: 같은 입원 기간에 담낭절제술을 시행한다(IAP Q84, 강함 / 중등도; ACG KC21)."
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | 진통 | IAP Q14, 강함 / 중등도; iLATAM 3.1.9:** 강도에 따라 오피오이드 또는 NSAID를 사용한다. 심한 통증은 오피오이드가 더 잘 완화한다. 신부전에서는 NSAID를 주의해서 사용하거나 피한다(iLATAM, 강함 / 낮음). 여기서는 약제나 용량을 선택하지 않는다."
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | 혈전 예방 | iLATAM 3.1.11, 강함 / 낮음:** 예측되거나 확립된 중등도 중증 또는 중증 질환이거나 혈전 위험이 높으면, 출혈 위험이 증가하지 않은 한 약물적 예방을 시행한다. 출혈 위험이 증가한 경우에는 기계적 예방을 고려한다(약함 / 낮음). 여기서는 약제나 용량을 선택하지 않는다."
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | 배치:** 수정 Marshall 점수 ≥2 등급의 장기부전(IAP Q15, 모범 진료 진술문), 초기 소생술에 반응하지 않거나 >48 h 지속되는 장기부전, 또는 전신 손상을 동반한 감염성 괴사는 중환자실에 입원시킨다(iLATAM 3.1.7, 강함 / 중등도). BISAP ≥3, 지속적 SIRS 또는 치료에 반응하는 단독 장기부전은 준중환자 치료 또는 면밀한 감시를 시행한다(iLATAM 3.1.7). 현지 전문 경험이 부족하면 장기부전 또는 감염성 괴사 환자를 전원한다(IAP Q6). 위의 입원 항목은 퇴원 기준이 아니다. 퇴원하려면 환자가 안정적이고 경구 식이를 견디며, C 반응성 단백 및/또는 백혈구가 호전되고, 지속적 발열이 없으며, 진통제가 필요 없거나 최소한의 비오피오이드 진통제만 필요해야 한다(IAP Q82, 조건부 / 낮음)."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "संगत दर्द के साथ एंजाइम और/या इमेजिंग के आधार पर निदान करें; पित्त रोग, शराब, ट्राइग्लिसराइड, दवाओं और अन्य शल्य कारणों की खोज करें।"
+    },
+    {
+     "source": "41971618",
+     "text": "दर्द निवारण, वमनरोधी दवाएँ और मध्यम रूप से आक्रामक, व्यक्ति-अनुरूप रिंगर लैक्टेट द्रव पुनर्जीवन दें, तथा द्रव-अधिभार, गुर्दे के कार्य और प्रतिक्रिया का बार-बार पुनर्मूल्यांकन करें; निश्चित बड़ी मात्राओं से बचें, विशेषकर हृदय/गुर्दे के रोग में।"
+    },
+    {
+     "source": "8adc36bc",
+     "text": "हल्के रोग में एंजाइम सामान्य होने की प्रतीक्षा करने के बजाय, सहनशीलता के अनुसार 24--48 घंटों के भीतर कम वसा वाला मौखिक आहार शुरू करें। जब मौखिक सेवन संभव न हो, तो पैरेंटेरल के बजाय एंटरल पोषण दें।"
+    },
+    {
+     "source": "f074c715",
+     "text": "नियमित रोगनिरोधी एंटीबायोटिक और जीवाणुरहित नेक्रोसिस के एंटीबायोटिक उपचार से बचें। कोलेंजाइटिस से जटिल हुए पैंक्रियाटाइटिस में तत्काल ERCP की व्यवस्था करें; कोलेंजाइटिस या लगातार अवरोध के बिना हर पित्तजन्य पैंक्रियाटाइटिस में नियमित रूप से तत्काल ERCP न करें।"
+    },
+    {
+     "source": "74df399d",
+     "text": "अंग विफलता और तत्काल हस्तक्षेप की आवश्यकता वाले कोलेंजाइटिस/अवरोध का आकलन करें। लगातार प्रणालीगत रोग, अंग दुष्क्रिया या मौखिक सेवन सहन न कर पाने पर भर्ती करें।\n\n**पंक्तियाँ PA-01 से PA-10 (परियोजना स्वामी द्वारा स्वीकृत संदर्भ, 2026-12-22)।** वयस्क संदर्भ। स्रोत: IAP/APA/EPC/IPC/JPS 2025 (अंतरराष्ट्रीय; Q = प्रश्न), iLATAM-AP 2026 (आइबेरियाई प्रायद्वीप और लैटिन अमेरिका; अनुभाग) और ACG 2024 (संयुक्त राज्य अमेरिका; R = अनुशंसा, KC = मुख्य अवधारणा)। प्रत्येक श्रेणी अपने ही स्रोत की है। “परिवर्तित” अंकित मान स्रोत में मुद्रित नहीं हैं।"
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | निदान | IAP Q1, प्रबल / निम्न; iLATAM 3.1.2, प्रबल / मध्यम:** तीन में से कम से कम दो मानदंड: संगत तीव्र ऊपरी पेट दर्द, सीरम लाइपेज या एमाइलेज सामान्य की ऊपरी सीमा से >3 गुना, विशिष्ट इमेजिंग। पहुँचने पर CT नियमित नहीं है; इसे निदान की अनिश्चितता या 48-72 h के बाद सुधार न होने के लिए रखें (ACG KC1)। गंभीरता के श्रेणीकरण के लिए पहला CT लक्षण शुरू होने के कम से कम 72-96 h बाद सबसे अच्छा है (IAP Q7, प्रबल / मध्यम)।"
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | द्रव दर | IAP Q10-Q11, प्रबल / मध्यम; iLATAM 3.1.8 (दर की श्रेणी: प्रबल / उच्च); ACG R3, सशर्त / निम्न:** रिंगर लैक्टेट 1.5 mL/kg/h पर। बोलस केवल हाइपोवोलेमिया या निम्न रक्तचाप होने पर जोड़ें: 10 mL/kg (ACG पाठ; iLATAM, 2 h में), और केवल तभी दोहराएँ जब हाइपोवोलेमिया बना रहे या फिर से हो (iLATAM)। यह ऊपर के “मध्यम रूप से आक्रामक” को मात्रा देता है और इससे अधिक नियमित दर का समर्थन नहीं करता। अनुमानित गंभीर रोग में (IAP Q11 टिप्पणियाँ) तथा वृद्ध, हृदय या गुर्दे के रोगियों में अधिक सावधानी रखें (ACG KC10 और पाठ)।"
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | द्रव का पुनर्मूल्यांकन | IAP Q12, उत्तम अभ्यास कथन:** उचित लक्ष्य: माध्य धमनी दाब 65-85 mmHg, मूत्र उत्पादन ≥0.5 mL/kg/h, रक्त यूरिया नाइट्रोजन (BUN) <20 mg/dL (7.1 mmol/L, परिवर्तित) और हेमाटोक्रिट <44%। भर्ती के अधिकतम 6-8 h के भीतर प्रयोगशाला जाँच दोहराएँ (ACG पाठ)। द्रव-अधिभार दिखने पर द्रव कम करें या बंद करें (iLATAM 3.1.8)।"
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | रिंगर लैक्टेट का सुरक्षा अपवाद | IAP Q63, उत्तम अभ्यास कथन; प्राथमिक हाइपरपैराथायरॉइडिज़्म से संबंधित पैंक्रियाटाइटिस:** यदि सीरम कैल्शियम >14 mg/dL (3.5 mmol/L, परिवर्तित) हो, या हाइपरकैल्सीमिया के साथ चेतना में परिवर्तन हो, तो कैल्शियम को आपातकालीन रूप से कम करें और आइसोटोनिक सलाइन से आयतन बढ़ाएँ, रिंगर लैक्टेट से नहीं। कैल्शियम सप्लीमेंट और विटामिन D से बचें। सीरम कैल्शियम प्रारंभिक कारण-संबंधी जाँचों का हिस्सा है (IAP Q2; iLATAM 3.1.3)।"
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | शीघ्र आहार का अपवाद, हाइपरट्राइग्लिसराइडेमिया | IAP Q64-Q66; iLATAM 3.1.5:** भर्ती पर ट्राइग्लिसराइड मापें; >1000 mg/dL (11.3 mmol/L, परिवर्तित) कारणता का समर्थन करता है। पहले 48 h उपवास रखें, फिर कम वसा वाला नरम आहार दें (IAP Q66, प्रबल / निम्न)। मधुमेह के रोगियों में इंसुलिन की अनुशंसा है और अन्य में इस पर विचार किया जा सकता है (IAP Q64, प्रबल / मध्यम); यहाँ इंसुलिन की कोई खुराक नहीं दी गई है। प्लाज़्माफेरेसिस नियमित नहीं है: लगातार अंग विफलता और उच्च ट्राइग्लिसराइड होने पर इस पर विचार करें (IAP Q65, सशर्त / निम्न)। यदि ट्राइग्लिसराइड ≥400 mg/dL (4.5 mmol/L, परिवर्तित) हों, तो अंतःशिरा वसा इमल्शन न दें (IAP Q66)।"
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | एंटीबायोटिक | IAP Q17-Q19, प्रबल; iLATAM 3.1.10, प्रबल / उच्च:** कोई रोगनिरोधी उपयोग नहीं, और जीवाणुरहित नेक्रोसिस के लिए कोई एंटीबायोटिक नहीं (ACG KC15); इसका प्रारंभिक प्रबंधन संरक्षणात्मक (conservative) है (IAP Q30)। तीव्र कोलेंजाइटिस, सिद्ध अग्न्याशय-बाह्य संक्रमण, अथवा पुष्ट या संदिग्ध संक्रमित नेक्रोसिस (IAP: प्रबल संदेह) में एंटीबायोटिक दें; संग्रह के भीतर गैस संक्रमित नेक्रोसिस का संकेत देती है। केवल C-रिएक्टिव प्रोटीन, ल्यूकोसाइट या प्रोकैल्सिटोनिन बढ़ने पर एंटीबायोटिक शुरू न करें (IAP Q18); iLATAM उपचार के मार्गदर्शन के लिए प्रोकैल्सिटोनिन को स्वीकार करता है। यहाँ कोई दवा या खुराक नहीं चुनी गई है।"
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | पित्त रोग:** सभी रोगियों में अल्ट्रासाउंड (ACG R1, सशर्त / अति निम्न; IAP Q2)। कोलेंजाइटिस होने पर 24 h के भीतर ERCP (iLATAM 3.1.13, प्रबल / उच्च; ACG KC13; IAP Q28 72 h तक की अनुमति देता है)। कोलेंजाइटिस के बिना पित्त नली की पथरी: MRCP या एंडोस्कोपिक अल्ट्रासाउंड से पुष्टि करें, फिर नियोजित ERCP (ACG KC14; IAP Q29)। हल्का पित्तजन्य पैंक्रियाटाइटिस: उसी भर्ती के दौरान कोलेसिस्टेक्टॉमी (IAP Q84, प्रबल / मध्यम; ACG KC21)।"
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | दर्द निवारण | IAP Q14, प्रबल / मध्यम; iLATAM 3.1.9:** तीव्रता के अनुसार ओपिओइड या NSAID; ओपिओइड तीव्र दर्द में बेहतर राहत देते हैं। गुर्दे की विफलता में NSAID सावधानी से दें या उनसे बचें (iLATAM, प्रबल / निम्न)। यहाँ कोई दवा या खुराक नहीं चुनी गई है।"
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | थ्रोम्बोप्रोफिलैक्सिस | iLATAM 3.1.11, प्रबल / निम्न:** अनुमानित या स्थापित मध्यम-गंभीर या गंभीर रोग में, या थ्रोम्बोसिस का उच्च जोखिम होने पर औषधीय रोकथाम दें, जब तक रक्तस्राव का जोखिम बढ़ा हुआ न हो; बढ़ा हुआ हो तो यांत्रिक रोकथाम पर विचार करें (दुर्बल / निम्न)। यहाँ कोई दवा या खुराक नहीं चुनी गई है।"
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | गंतव्य:** संशोधित Marshall स्कोर के अनुसार श्रेणी ≥2 की अंग विफलता (IAP Q15, उत्तम अभ्यास कथन), प्रारंभिक पुनर्जीवन से प्रतिक्रिया न देने वाली या >48 h तक चलने वाली अंग विफलता, अथवा प्रणालीगत प्रभाव वाले संक्रमित नेक्रोसिस में ICU (iLATAM 3.1.7, प्रबल / मध्यम)। BISAP ≥3, लगातार SIRS या उपचार पर प्रतिक्रिया देने वाली एकल अंग विफलता में मध्यवर्ती देखभाल या निकट निगरानी (iLATAM 3.1.7)। स्थानीय विशेषज्ञता न होने पर अंग विफलता या संक्रमित नेक्रोसिस वाले रोगी को स्थानांतरित करें (IAP Q6)। भर्ती संबंधी ऊपर की पंक्ति छुट्टी का नियम नहीं है: छुट्टी के लिए रोगी स्थिर हो और मौखिक आहार सहन करे, C-रिएक्टिव प्रोटीन और/या ल्यूकोसाइट में सुधार हो, लगातार बुखार न हो, और दर्द निवारण की आवश्यकता न हो या केवल न्यूनतम गैर-ओपिओइड दर्द निवारण चाहिए (IAP Q82, सशर्त / निम्न)।"
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "Tanıyı uyumlu ağrı ile birlikte enzimler ve/veya görüntülemeye dayanarak koyun; safra yolu hastalığı, alkol, trigliserit, ilaçlar ve alternatif cerrahi nedenleri araştırın."
+    },
+    {
+     "source": "41971618",
+     "text": "Analjezi, antiemetikler ve orta derecede agresif, bireyselleştirilmiş Ringer laktat resüsitasyonu uygulayın; aşırı yüklenme, böbrek fonksiyonu ve yanıt açısından sık yeniden değerlendirin; özellikle kalp veya böbrek hastalığında sabit büyük hacimlerden kaçının."
+    },
+    {
+     "source": "8adc36bc",
+     "text": "Hafif hastalıkta, enzimlerin normalleşmesini beklemeden, tolere edildiği ölçüde 24--48 saat içinde düşük yağlı oral beslenmeye başlayın. Oral alım mümkün değilse parenteral yerine enteral beslenme kullanın."
+    },
+    {
+     "source": "f074c715",
+     "text": "Rutin profilaktik antibiyotikten ve steril nekrozun antibiyotikle tedavisinden kaçının. Kolanjit ile komplike pankreatitte acil ERCP düzenleyin; kolanjit veya kalıcı obstrüksiyon olmayan her biliyer pankreatitte rutin olarak acil ERCP yapmayın."
+    },
+    {
+     "source": "74df399d",
+     "text": "Organ yetmezliğini ve acil girişim gerektiren kolanjit/obstrüksiyonu değerlendirin. Kalıcı sistemik hastalık, organ disfonksiyonu veya oral alımı tolere edememe durumunda yatırın.\n\n**PA-01 ile PA-10 arası satırlar (proje sahibi tarafından kabul edilen referans, 2026-12-22).** Erişkin referansı. Kaynaklar: IAP/APA/EPC/IPC/JPS 2025 (uluslararası; Q = soru), iLATAM-AP 2026 (İber Yarımadası ve Latin Amerika; bölüm) ve ACG 2024 (Amerika Birleşik Devletleri; R = öneri, KC = temel kavram). Her derece kendi kaynağına aittir. “Dönüştürülmüş” olarak işaretlenen değerler kaynakta basılı değildir."
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | Tanı | IAP Q1, güçlü / düşük; iLATAM 3.1.2, güçlü / orta:** Üç ölçütten en az ikisi: uyumlu akut üst karın ağrısı, serum lipaz veya amilazın normalin üst sınırının >3 katı olması, karakteristik görüntüleme. BT başvuruda rutin değildir; tanısal belirsizlik veya 48-72 h sonra düzelme olmaması durumuna saklayın (ACG KC1). Şiddeti derecelendirmek için ilk BT tercihen semptom başlangıcından en az 72-96 h sonra yapılır (IAP Q7, güçlü / orta)."
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | Sıvı hızı | IAP Q10-Q11, güçlü / orta; iLATAM 3.1.8 (hız için derece: güçlü / yüksek); ACG R3, koşullu / düşük:** Ringer laktat 1.5 mL/kg/h. Yalnızca hipovolemi veya hipotansiyon varsa bolus ekleyin: 10 mL/kg (ACG metni; iLATAM, 2 h içinde); yalnızca hipovolemi sürerse veya yeniden ortaya çıkarsa tekrarlayın (iLATAM). Bu, yukarıdaki “orta derecede agresif” ifadesini sayısallaştırır ve daha yüksek bir rutin hızı desteklemez. Ağır seyir öngörülen hastalıkta (IAP Q11, açıklamalar) ve yaşlı, kalp veya böbrek hastalarında daha temkinli olun (ACG KC10 ve metin)."
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | Sıvının yeniden değerlendirilmesi | IAP Q12, iyi uygulama bildirimi:** Makul hedefler: ortalama arter basıncı 65-85 mmHg, idrar çıkışı ≥0.5 mL/kg/h, kan üre azotu (BUN) <20 mg/dL (7.1 mmol/L, dönüştürülmüş) ve hematokrit <44%. Laboratuvar değerlendirmesini yatıştan en geç 6-8 h sonra tekrarlayın (ACG metni). Aşırı yüklenme ortaya çıkarsa sıvıyı azaltın veya durdurun (iLATAM 3.1.8)."
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | RINGER LAKTAT İÇİN GÜVENLİK İSTİSNASI | IAP Q63, iyi uygulama bildirimi; primer hiperparatiroidizme bağlı pankreatit:** Serum kalsiyumu >14 mg/dL (3.5 mmol/L, dönüştürülmüş) ise veya hiperkalsemi bilinç değişikliği ile birlikteyse, kalsiyumu acilen düşürün ve hacmi izotonik salin ile genişletin, Ringer laktat ile DEĞİL. Kalsiyum takviyelerinden ve D vitamininden kaçının. Serum kalsiyumu ilk etiyolojik testler arasındadır (IAP Q2; iLATAM 3.1.3)."
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | ERKEN BESLENME İSTİSNASI, hipertrigliseridemi | IAP Q64-Q66; iLATAM 3.1.5:** Trigliseritleri yatışta ölçün; >1000 mg/dL (11.3 mmol/L, dönüştürülmüş) nedenselliği destekler. İlk 48 h aç bırakın, ardından düşük yağlı yumuşak diyet verin (IAP Q66, güçlü / düşük). İnsülin diyabetli hastalarda önerilir, diğerlerinde düşünülebilir (IAP Q64, güçlü / orta); burada insülin dozu verilmemiştir. Plazmaferez rutin değildir: kalıcı organ yetmezliği ve yüksek trigliserit varlığında düşünün (IAP Q65, koşullu / düşük). Trigliserit ≥400 mg/dL (4.5 mmol/L, dönüştürülmüş) ise intravenöz yağ emülsiyonu vermeyin (IAP Q66)."
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | Antibiyotikler | IAP Q17-Q19, güçlü; iLATAM 3.1.10, güçlü / yüksek:** Profilaksi yok ve steril nekroz için antibiyotik yok (ACG KC15); steril nekrozun erken yönetimi konservatiftir (IAP Q30). Akut kolanjit, kanıtlanmış pankreas dışı enfeksiyon veya doğrulanmış ya da şüphelenilen enfekte nekrozda (IAP: kuvvetli şüphe) antibiyotik verin; koleksiyon içinde gaz bunu düşündürür. C-reaktif protein, lökosit veya prokalsitonin yüksekliği TEK BAŞINA antibiyotik başlama gerekçesi değildir (IAP Q18); iLATAM tedaviyi yönlendirmek için prokalsitonini kabul eder. Burada ilaç veya doz seçilmemiştir."
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | Safra yolu hastalığı:** Tüm hastalarda ultrasonografi (ACG R1, koşullu / çok düşük; IAP Q2). Kolanjit varsa 24 h içinde ERCP (iLATAM 3.1.13, güçlü / yüksek; ACG KC13; IAP Q28 en fazla 72 h süreye izin verir). Kolanjitsiz koledok taşı: MRCP veya endoskopik ultrasonografi ile doğrulayın, ardından elektif ERCP (ACG KC14; IAP Q29). Hafif biliyer pankreatit: aynı yatışta kolesistektomi (IAP Q84, güçlü / orta; ACG KC21)."
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | Analjezi | IAP Q14, güçlü / orta; iLATAM 3.1.9:** Şiddete göre opioid veya NSAİİ; opioidler şiddetli ağrıyı daha iyi giderir. Böbrek yetmezliğinde NSAİİ'leri dikkatle kullanın veya kaçının (iLATAM, güçlü / düşük). Burada ilaç veya doz seçilmemiştir."
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | Tromboprofilaksi | iLATAM 3.1.11, güçlü / düşük:** Öngörülen veya yerleşmiş orta derecede ağır ya da ağır hastalıkta veya yüksek trombotik riskte, kanama riski artmış olmadıkça farmakolojik profilaksi; kanama riski artmışsa mekanik profilaksiyi düşünün (zayıf / düşük). Burada ilaç veya doz seçilmemiştir."
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | Yönlendirme:** Modifiye Marshall skoruna göre derece ≥2 organ yetmezliği (IAP Q15, iyi uygulama bildirimi), ilk resüsitasyona yanıt vermeyen veya >48 h süren organ yetmezliği ya da sistemik etkilenmenin eşlik ettiği enfekte nekroz için yoğun bakım (iLATAM 3.1.7, güçlü / orta). BISAP ≥3, kalıcı SIRS veya yanıt veren izole organ yetmezliği için ara yoğun bakım veya yakın izlem (iLATAM 3.1.7). Yerel deneyim yoksa organ yetmezliğini veya enfekte nekrozu sevk edin (IAP Q6). Yukarıdaki yatış satırı bir taburculuk kuralı değildir: taburculuk, oral diyeti tolere eden, C-reaktif proteini ve/veya lökositleri düzelen, kalıcı ateşi olmayan ve analjezi gerektirmeyen ya da yalnızca minimal opioid dışı analjezi alan stabil bir hasta gerektirir (IAP Q82, koşullu / düşük)."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "Tegakkan diagnosis dari nyeri yang sesuai ditambah enzim dan/atau pencitraan; cari penyakit bilier, alkohol, trigliserida, obat, dan penyebab bedah alternatif."
+    },
+    {
+     "source": "41971618",
+     "text": "Gunakan analgesia, antiemetik, dan resusitasi Ringer laktat yang agresif sedang dan diindividualisasi, dengan penilaian ulang yang sering terhadap kelebihan cairan, fungsi ginjal, dan respons; hindari volume besar yang tetap, terutama pada penyakit jantung/ginjal."
+    },
+    {
+     "source": "8adc36bc",
+     "text": "Pada penyakit ringan, mulai makan oral rendah lemak dalam 24--48 jam sesuai toleransi, tanpa menunggu normalisasi enzim. Gunakan nutrisi enteral, bukan parenteral, bila asupan oral tidak memungkinkan."
+    },
+    {
+     "source": "f074c715",
+     "text": "Hindari antibiotik profilaksis rutin dan pengobatan antibiotik pada nekrosis steril. Atur ERCP segera untuk pankreatitis dengan komplikasi kolangitis; jangan melakukan ERCP segera secara rutin pada semua pankreatitis bilier tanpa kolangitis atau obstruksi persisten."
+    },
+    {
+     "source": "74df399d",
+     "text": "Nilai gagal organ dan kolangitis/obstruksi yang memerlukan intervensi segera. Rawat inap bila terdapat penyakit sistemik persisten, disfungsi organ, atau ketidakmampuan menoleransi asupan oral.\n\n**Baris PA-01 sampai PA-10 (referensi yang diterima pemilik proyek, 2026-12-22).** Referensi dewasa. Sumber: IAP/APA/EPC/IPC/JPS 2025 (internasional; Q = pertanyaan), iLATAM-AP 2026 (Semenanjung Iberia dan Amerika Latin; bagian) dan ACG 2024 (Amerika Serikat; R = rekomendasi, KC = konsep kunci). Setiap derajat milik sumbernya masing-masing. Nilai bertanda “dikonversi” tidak tercetak dalam sumber."
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | Diagnosis | IAP Q1, kuat / rendah; iLATAM 3.1.2, kuat / sedang:** Setidaknya dua dari tiga kriteria: nyeri akut perut bagian atas yang sesuai, lipase atau amilase serum >3 kali batas atas normal, pencitraan yang khas. CT tidak rutin saat datang; cadangkan untuk ketidakpastian diagnosis atau tidak adanya perbaikan setelah 48-72 h (ACG KC1). Untuk menentukan derajat keparahan, CT pertama sebaiknya dilakukan setidaknya 72-96 h setelah awitan gejala (IAP Q7, kuat / sedang)."
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | Laju cairan | IAP Q10-Q11, kuat / sedang; iLATAM 3.1.8 (derajat untuk laju: kuat / tinggi); ACG R3, bersyarat / rendah:** Ringer laktat 1.5 mL/kg/h. Tambahkan bolus hanya bila ada hipovolemia atau hipotensi: 10 mL/kg (teks ACG; iLATAM, selama 2 h), diulang hanya bila hipovolemia menetap atau muncul kembali (iLATAM). Ini mengkuantifikasi istilah “agresif sedang” di atas dan tidak mendukung laju rutin yang lebih tinggi. Lebih berhati-hati pada penyakit yang diprediksi berat (IAP Q11, catatan) dan pada pasien lanjut usia, jantung, atau ginjal (ACG KC10 dan teks)."
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | Penilaian ulang cairan | IAP Q12, pernyataan praktik baik:** Target yang wajar: tekanan arteri rerata 65-85 mmHg, keluaran urine ≥0.5 mL/kg/h, nitrogen urea darah (BUN) <20 mg/dL (7.1 mmol/L, dikonversi), dan hematokrit <44%. Ulangi pemeriksaan laboratorium paling lambat 6-8 h setelah masuk rawat (teks ACG). Kurangi atau hentikan cairan bila muncul kelebihan cairan (iLATAM 3.1.8)."
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | PENGECUALIAN KEAMANAN TERHADAP RINGER LAKTAT | IAP Q63, pernyataan praktik baik; pankreatitis terkait hiperparatiroidisme primer:** Bila kalsium serum >14 mg/dL (3.5 mmol/L, dikonversi), atau hiperkalsemia disertai gangguan kesadaran, turunkan kalsium secara darurat dan lakukan ekspansi volume dengan salin isotonik, BUKAN Ringer laktat. Hindari suplemen kalsium dan vitamin D. Kalsium serum termasuk pemeriksaan etiologi awal (IAP Q2; iLATAM 3.1.3)."
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | PENGECUALIAN TERHADAP PEMBERIAN MAKAN DINI, hipertrigliseridemia | IAP Q64-Q66; iLATAM 3.1.5:** Ukur trigliserida saat masuk rawat; >1000 mg/dL (11.3 mmol/L, dikonversi) mendukung kausalitas. Puasakan selama 48 h pertama, lalu diet lunak rendah lemak (IAP Q66, kuat / rendah). Insulin direkomendasikan pada pasien diabetes dan dapat dipertimbangkan pada pasien lain (IAP Q64, kuat / sedang); tidak ada dosis insulin yang diberikan di sini. Plasmaferesis tidak rutin: pertimbangkan bila ada gagal organ persisten dan trigliserida tinggi (IAP Q65, bersyarat / rendah). Jangan berikan emulsi lemak intravena bila trigliserida ≥400 mg/dL (4.5 mmol/L, dikonversi) (IAP Q66)."
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | Antibiotik | IAP Q17-Q19, kuat; iLATAM 3.1.10, kuat / tinggi:** Tanpa profilaksis dan tanpa antibiotik untuk nekrosis steril (ACG KC15), yang tata laksana dininya konservatif (IAP Q30). Berikan antibiotik untuk kolangitis akut, infeksi ekstrapankreas yang terbukti, atau nekrosis terinfeksi yang terkonfirmasi atau dicurigai (IAP: kecurigaan kuat); gas di dalam koleksi mengarah ke hal ini. Peningkatan protein C-reaktif, leukosit, atau prokalsitonin SAJA bukan alasan untuk memulai antibiotik (IAP Q18); iLATAM menerima prokalsitonin untuk memandu terapi. Tidak ada obat atau dosis yang dipilih di sini."
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | Penyakit bilier:** Ultrasonografi pada semua pasien (ACG R1, bersyarat / sangat rendah; IAP Q2). Bila ada kolangitis, ERCP dalam 24 h (iLATAM 3.1.13, kuat / tinggi; ACG KC13; IAP Q28 membolehkan hingga 72 h). Batu saluran empedu tanpa kolangitis: konfirmasi dengan MRCP atau ultrasonografi endoskopik, lalu ERCP elektif (ACG KC14; IAP Q29). Pankreatitis bilier ringan: kolesistektomi pada perawatan yang sama (IAP Q84, kuat / sedang; ACG KC21)."
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | Analgesia | IAP Q14, kuat / sedang; iLATAM 3.1.9:** Opioid atau OAINS sesuai intensitas; opioid lebih baik meredakan nyeri berat. Gunakan OAINS dengan hati-hati atau hindari pada gagal ginjal (iLATAM, kuat / rendah). Tidak ada obat atau dosis yang dipilih di sini."
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | Tromboprofilaksis | iLATAM 3.1.11, kuat / rendah:** Profilaksis farmakologis pada penyakit sedang-berat atau berat, baik yang diprediksi maupun yang sudah terjadi, atau pada risiko trombosis tinggi, kecuali risiko perdarahan meningkat; dalam hal itu pertimbangkan profilaksis mekanis (lemah / rendah). Tidak ada obat atau dosis yang dipilih di sini."
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | Tujuan perawatan:** ICU untuk gagal organ derajat ≥2 menurut skor Marshall termodifikasi (IAP Q15, pernyataan praktik baik), gagal organ yang tidak merespons resusitasi awal atau berlangsung >48 h, atau nekrosis terinfeksi dengan gangguan sistemik (iLATAM 3.1.7, kuat / sedang). Perawatan intermediet atau pemantauan ketat untuk BISAP ≥3, SIRS persisten, atau gagal organ terisolasi yang merespons (iLATAM 3.1.7). Rujuk gagal organ atau nekrosis terinfeksi bila keahlian setempat tidak ada (IAP Q6). Baris rawat inap di atas bukan aturan pemulangan: pemulangan mensyaratkan pasien stabil yang menoleransi diet oral, dengan protein C-reaktif dan/atau leukosit yang membaik, tanpa demam persisten, dan tanpa analgesia atau hanya analgesia nonopioid minimal (IAP Q82, bersyarat / rendah)."
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Claude Code",
+   "date": "2026-12-22",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "e4df38c3",
+     "text": "يُشخَّص المرض اعتمادًا على ألم متوافق مع الإنزيمات و/أو التصوير؛ ابحث عن المرض الصفراوي والكحول والدهون الثلاثية والأدوية والأسباب الجراحية البديلة."
+    },
+    {
+     "source": "41971618",
+     "text": "استخدم المسكنات ومضادات القيء وإنعاشًا فرديًا معتدل الشدة بمحلول رينغر لاكتات، مع إعادة تقييم متكررة لفرط الحمل ووظيفة الكلى والاستجابة؛ وتجنب الحجوم الكبيرة الثابتة، ولا سيما مع مرض القلب أو الكلى."
+    },
+    {
+     "source": "8adc36bc",
+     "text": "في المرض الخفيف، ابدأ التغذية الفموية قليلة الدسم خلال ‎24-48 ساعة حسب التحمل بدلًا من انتظار عودة الإنزيمات إلى طبيعتها. واستخدم التغذية المعوية بدلًا من الوريدية عندما يتعذر التناول الفموي."
+    },
+    {
+     "source": "f074c715",
+     "text": "تجنب المضادات الحيوية الوقائية الروتينية والعلاج بالمضادات الحيوية للنخر العقيم. رتّب ERCP عاجلًا لالتهاب البنكرياس المصحوب بالتهاب الأقنية الصفراوية؛ ولا تُجرِ ERCP عاجلًا بصورة روتينية لكل التهاب بنكرياس صفراوي دون التهاب الأقنية الصفراوية أو انسداد مستمر."
+    },
+    {
+     "source": "74df399d",
+     "text": "قيّم فشل الأعضاء والتهاب الأقنية الصفراوية/الانسداد الذي يتطلب تدخلًا عاجلًا. أدخِل المريض إلى المستشفى عند وجود مرض جهازي مستمر أو خلل في وظائف الأعضاء أو عدم القدرة على تحمل التناول الفموي.\n\n**السطور من PA-01 إلى PA-10 (مرجع قبِله مالك المشروع، ‎2026-12-22).** مرجع للبالغين. المصادر: IAP/APA/EPC/IPC/JPS 2025 (دولي؛ Q = سؤال)، وiLATAM-AP 2026 (شبه الجزيرة الأيبيرية وأمريكا اللاتينية؛ القسم)، وACG 2024 (الولايات المتحدة؛ R = توصية، KC = مفهوم أساسي). كل درجة تخص مصدرها وحده. القيم الموسومة بكلمة «محوَّل» غير مطبوعة في المصدر."
+    },
+    {
+     "source": "293d7552",
+     "text": "**PA-01 | التشخيص | IAP Q1، قوية / منخفضة؛ iLATAM 3.1.2، قوية / متوسطة:** معياران على الأقل من ثلاثة معايير: ألم حاد متوافق في أعلى البطن، وليباز أو أميلاز المصل ‎>3 أضعاف الحد الأعلى الطبيعي، وتصوير مميز. لا يُجرى التصوير المقطعي روتينيًا عند الوصول؛ واحتفظ به لعدم اليقين التشخيصي أو عدم التحسن بعد ‎48-72 h (ACG KC1). ولتحديد درجة الشدة، يُفضَّل إجراء أول تصوير مقطعي بعد ‎72-96 h على الأقل من بدء الأعراض (IAP Q7، قوية / متوسطة)."
+    },
+    {
+     "source": "f9ec77ba",
+     "text": "**PA-02 | معدل السوائل | IAP Q10-Q11، قوية / متوسطة؛ iLATAM 3.1.8 (درجة المعدل: قوية / عالية)؛ ACG R3، مشروطة / منخفضة:** رينغر لاكتات بمعدل ‎1.5 mL/kg/h. أضف جرعة وريدية سريعة (bolus) فقط عند نقص حجم الدم أو انخفاض ضغط الدم: ‎10 mL/kg (نص ACG؛ وفي iLATAM خلال ‎2 h)، ولا تُكرَّر إلا إذا استمر نقص حجم الدم أو عاد للظهور (iLATAM). يحدد ذلك كميًا عبارة «معتدل الشدة» أعلاه ولا يدعم أي معدل روتيني أعلى. توخَّ حذرًا أكبر في المرض المتوقع أن يكون شديدًا (IAP Q11، الملاحظات) ولدى كبار السن ومرضى القلب أو الكلى (ACG KC10 والنص)."
+    },
+    {
+     "source": "53fbe115",
+     "text": "**PA-03 | إعادة تقييم السوائل | IAP Q12، بيان ممارسة جيدة:** أهداف معقولة: متوسط الضغط الشرياني ‎65-85 mmHg، وإدرار البول ‎≥0.5 mL/kg/h، ونيتروجين يوريا الدم (BUN) ‎<20 mg/dL (‎7.1 mmol/L، محوَّل)، والهيماتوكريت ‎<44%. كرر التقييم المخبري في موعد لا يتجاوز ‎6-8 h بعد الدخول (نص ACG). خفّض السوائل أو أوقفها إذا ظهر فرط الحمل (iLATAM 3.1.8)."
+    },
+    {
+     "source": "1e1a1c87",
+     "text": "**PA-04 | استثناء السلامة من رينغر لاكتات | IAP Q63، بيان ممارسة جيدة؛ التهاب البنكرياس المرتبط بفرط جارات الدرق الأولي:** إذا كان كالسيوم المصل ‎>14 mg/dL (‎3.5 mmol/L، محوَّل)، أو ترافق فرط كالسيوم الدم مع تغير في الوعي، فاخفض الكالسيوم بصورة طارئة ووسّع الحجم بمحلول ملحي متساوي التوتر، وليس برينغر لاكتات. تجنب مكملات الكالسيوم وفيتامين D. كالسيوم المصل من فحوص السبب الأولية (IAP Q2؛ iLATAM 3.1.3)."
+    },
+    {
+     "source": "7a5fcc32",
+     "text": "**PA-05 | استثناء من التغذية المبكرة، فرط ثلاثيات غليسريد الدم | IAP Q64-Q66؛ iLATAM 3.1.5:** قِس الدهون الثلاثية عند الدخول؛ القيمة ‎>1000 mg/dL (‎11.3 mmol/L، محوَّل) تدعم العلاقة السببية. صيام خلال أول ‎48 h ثم حمية لينة قليلة الدسم (IAP Q66، قوية / منخفضة). يوصى بالإنسولين لمرضى السكري ويمكن النظر فيه لدى غيرهم (IAP Q64، قوية / متوسطة)؛ ولا تُذكر هنا أي جرعة إنسولين. فصادة البلازما ليست روتينية: انظر فيها عند فشل الأعضاء المستمر مع ارتفاع الدهون الثلاثية (IAP Q65، مشروطة / منخفضة). لا تعطِ مستحلبًا دهنيًا وريديًا إذا كانت الدهون الثلاثية ‎≥400 mg/dL (‎4.5 mmol/L، محوَّل) (IAP Q66)."
+    },
+    {
+     "source": "fb1a1e3f",
+     "text": "**PA-06 | المضادات الحيوية | IAP Q17-Q19، قوية؛ iLATAM 3.1.10، قوية / عالية:** لا وقاية، ولا مضادات حيوية للنخر العقيم (ACG KC15)، وتدبيره المبكر تحفظي (IAP Q30). أعطِ المضادات الحيوية عند التهاب الأقنية الصفراوية الحاد، أو العدوى المثبتة خارج البنكرياس، أو النخر المصاب بالعدوى المؤكد أو المشتبه به (IAP: اشتباه قوي)؛ ووجود غاز داخل التجمع يشير إليه. ارتفاع البروتين التفاعلي C أو الكريات البيض أو البروكالسيتونين وحده لا يبرر بدء المضادات الحيوية (IAP Q18)؛ ويقبل iLATAM البروكالسيتونين لتوجيه العلاج. لا يُختار هنا أي دواء أو جرعة."
+    },
+    {
+     "source": "e4ce07ca",
+     "text": "**PA-07 | المرض الصفراوي:** تصوير بالموجات فوق الصوتية لجميع المرضى (ACG R1، مشروطة / منخفضة جدًا؛ IAP Q2). عند التهاب الأقنية الصفراوية، ERCP خلال ‎24 h (iLATAM 3.1.13، قوية / عالية؛ ACG KC13؛ ويسمح IAP Q28 بما يصل إلى ‎72 h). حصاة القناة الصفراوية دون التهاب الأقنية الصفراوية: أكّدها بواسطة MRCP أو التنظير بالموجات فوق الصوتية، ثم ERCP اختياري (ACG KC14؛ IAP Q29). التهاب البنكرياس الصفراوي الخفيف: استئصال المرارة خلال فترة الدخول نفسها (IAP Q84، قوية / متوسطة؛ ACG KC21)."
+    },
+    {
+     "source": "804c6580",
+     "text": "**PA-08 | تسكين الألم | IAP Q14، قوية / متوسطة؛ iLATAM 3.1.9:** مسكّن أفيوني أو NSAID حسب الشدة؛ والمسكنات الأفيونية أفضل في تخفيف الألم الشديد. استخدم NSAID بحذر أو تجنبها في الفشل الكلوي (iLATAM، قوية / منخفضة). لا يُختار هنا أي دواء أو جرعة."
+    },
+    {
+     "source": "91fc9300",
+     "text": "**PA-09 | الوقاية من الخثار | iLATAM 3.1.11، قوية / منخفضة:** وقاية دوائية في المرض متوسط الشدة أو الشديد، المتوقع أو المثبت، أو عند ارتفاع خطر الخثار، ما لم يكن خطر النزف مرتفعًا؛ وعندئذ انظر في الوقاية الميكانيكية (ضعيفة / منخفضة). لا يُختار هنا أي دواء أو جرعة."
+    },
+    {
+     "source": "2c5e9d31",
+     "text": "**PA-10 | الوجهة:** العناية المركزة عند فشل الأعضاء بدرجة ‎≥2 وفق مقياس Marshall المعدل (IAP Q15، بيان ممارسة جيدة)، أو فشل الأعضاء الذي لا يستجيب للإنعاش الأولي أو يدوم ‎>48 h، أو النخر المصاب بالعدوى مع تأثر جهازي (iLATAM 3.1.7، قوية / متوسطة). الرعاية المتوسطة أو المراقبة اللصيقة عند BISAP ‎≥3 أو SIRS المستمر أو فشل عضو معزول مستجيب للعلاج (iLATAM 3.1.7). انقل المريض المصاب بفشل الأعضاء أو النخر المصاب بالعدوى إذا لم تتوفر الخبرة المحلية (IAP Q6). سطر الإدخال أعلاه ليس قاعدة للخروج: يتطلب الخروج مريضًا مستقرًا يتحمل الغذاء الفموي، مع تحسن البروتين التفاعلي C و/أو الكريات البيض، ودون حمى مستمرة، ودون تسكين أو بتسكين غير أفيوني في حده الأدنى (IAP Q82، مشروطة / منخفضة)."
+    }
+   ]
+  }
+ }
+}

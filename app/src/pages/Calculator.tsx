@@ -1,3 +1,4 @@
+import { clinicalNumber, numericText, type NumericEntry } from '../lib/clinicalNumber';
 import UrgentPicker from './UrgentPicker';
 import {DobutamineReview} from '../components/EvidenceReview';
 import {IvReference} from '../components/IvReference';
@@ -6,14 +7,17 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import { clearCaseHandoff, peekCaseHandoff } from '../lib/caseMemory';
+import { CalculatorPrintSheet, type PrintRow } from '../components/CalculatorPrintSheet';
+import { ClinicalDraftNotice } from '../components/ClinicalDraftNotice';
 import { ClinicalText } from '../components/ClinicalText';
 import { Icon } from '../components/Icon';
 import { NumberField } from '../components/NumberField';
 import { defaultPreparation, drugs, getDrug } from '../data';
 import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation } from '../data/schema';
-import { formatCanonicalNumber, parseDecimal } from '../lib/format';
+import { groupCautions, GROUPS_BEFORE_INPUTS, type GroupedCautions } from '../lib/cautionGroups';
+import { formatCanonicalNumber } from '../lib/format';
 import { numericInputReason } from '../lib/inputReason';
-import { prepLabel } from '../lib/prepLabel';
+import { infusionLabel, prepLabel } from '../lib/prepLabel';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { assessBolus, assessConcentration, assessDose, assessTitrationRange, assessUnitFamily, PLAUSIBILITY_THRESHOLDS, type DosePlausibility } from '../lib/plausibility';
@@ -32,6 +36,7 @@ import {
 } from '../lib/infusion';
 import { titrationDefaults } from '../lib/titration';
 import { useFormat } from '../lib/useFormat';
+import { usePrintSheet } from '../lib/usePrintSheet';
 
 type Direction = 'forward' | 'reverse';
 const CUSTOM = 'custom';
@@ -62,28 +67,30 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const review=import.meta.env.DEV&&!embedded&&['es','pt'].includes(i18n.resolvedLanguage??'');
   const [drugId, setDrugId] = useState(initialDrug.id);
   const drug = getDrug(drugId) ?? initialDrug;
+  const cautionGroups = groupCautions(drug.id, drug.cautions);
+  const groupsAfter = cautionGroups?.filter((g) => !GROUPS_BEFORE_INPUTS.includes(g.group)) ?? [];
 
   const initialPrep = drug.preparations.find((p) => p.id === params.get('prep'))?.id ?? defaultPreparation(drug).id;
   const [prepId, setPrepId] = useState<string>(initialPrep);
-  const [customAmount, setCustomAmount] = useState('');
+  const [customAmount, setCustomAmount] = useState<NumericEntry>('');
   const [customAmountUnit, setCustomAmountUnit] = useState<AmountUnit>(drug.doseUnit.startsWith('units') ? 'units' : 'mg');
-  const [customVolume, setCustomVolume] = useState('');
+  const [customVolume, setCustomVolume] = useState<NumericEntry>('');
   // Weight already written in the current episode pre-fills an empty field (never over a handed-over or typed weight);
   // it stays editable, is shown as taken from the episode, and typing drops that mark.
   const episodeWeight = useEpisodeWeight();
   const [weightFromEpisode, setWeightFromEpisode] = useState(() => !embedded && !params.get('weight') && episodeWeight !== null);
-  const [weight, setWeightValue] = useState(params.get('weight') ?? (!embedded && episodeWeight ? episodeWeight : ''));
-  const setWeight = (value: string) => { setWeightFromEpisode(false); setWeightValue(value); };
+  const [weight, setWeightValue] = useState<NumericEntry>(handoff?.numericEntries?.weight??params.get('weight') ?? (!embedded && episodeWeight ? episodeWeight : ''));
+  const setWeight = (value: NumericEntry) => { setWeightFromEpisode(false); setWeightValue(value); };
   const [direction, setDirection] = useState<Direction>('forward');
-  const [dose, setDose] = useState(params.get('dose') ?? initialDose(drug));
+  const [dose, setDose] = useState<NumericEntry>(params.get('dose') ?? initialDose(drug));
   const [doseUnit, setDoseUnit] = useState<DoseUnit>(drug.doseUnit);
-  const [rate, setRate] = useState('');
-  const [bolusCheck, setBolusCheck] = useState('');
+  const [rate, setRate] = useState<NumericEntry>('');
+  const [bolusCheck, setBolusCheck] = useState<NumericEntry>('');
 
   const defaults = titrationDefaults(drug);
-  const [tFrom, setTFrom] = useState(String(defaults.from));
-  const [tTo, setTTo] = useState(String(defaults.to));
-  const [tStep, setTStep] = useState(String(defaults.step));
+  const [tFrom, setTFrom] = useState<NumericEntry>(String(defaults.from));
+  const [tTo, setTTo] = useState<NumericEntry>(String(defaults.to));
+  const [tStep, setTStep] = useState<NumericEntry>(String(defaults.step));
 
   // The URL keeps only the drug and the preparation; the weight and the dose typed for a patient stay in this screen's
   // state (a legacy link that still carries them is read once and rewritten without them).
@@ -101,8 +108,13 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     setPrepId(defaultPreparation(d).id);
     setDoseUnit(d.doseUnit);
     setDose(initialDose(d));
+    // A new drug always starts from its dose: the reverse mode is never carried over.
+    setDirection('forward');
     setRate('');
     setBolusCheck('');
+    // The amount and volume typed for one drug are never offered for another.
+    setCustomAmount('');
+    setCustomVolume('');
     setCustomAmountUnit(d.doseUnit.startsWith('units') ? 'units' : 'mg');
     const td = titrationDefaults(d);
     setTFrom(String(td.from));
@@ -115,8 +127,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   // Resolve concentration (standard or custom amount/volume)
   const concResult = useMemo((): { conc: Concentration | null; error: string | null } => {
     if (preparation) return { conc: preparation.concentration, error: null };
-    const a = parseDecimal(customAmount);
-    const v = parseDecimal(customVolume);
+    const a = clinicalNumber(customAmount, {unit:customAmountUnit});
+    const v = clinicalNumber(customVolume, {unit:'mL'});
     if (a === null || v === null) return { conc: null, error: null };
     try {
       return { conc: concentrationFromAmount(a, customAmountUnit, v), error: null };
@@ -130,16 +142,16 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const effectiveDoseUnit = unitOptions.includes(doseUnit) ? doseUnit : drug.doseUnit;
 
   const weightNum = parsePatientWeight(weight);
-  const reasonText = (v: string) => { const r = numericInputReason(v); return r ? ` ${t(`calc.errors.reason.${r}`)}` : ''; };
+  const reasonText = (v: NumericEntry) => { const r = numericInputReason(numericText(v)); return r ? ` ${t(`calc.errors.reason.${r}`)}` : ''; };
   const weightError = weight && weightNum === null ? `${t('calc.errors.weight')}${reasonText(weight)}` : null;
   const weightKg = weightNum !== null && !weightError ? weightNum : null;
   const needsWeight = isWeightBasedUnit(effectiveDoseUnit);
   let weightHint = needsWeight ? t('calc.weightRequired') : t('calc.weightNotNeeded');
   if (weightFromEpisode) weightHint = t('calc.weightFromEpisode');
 
-  const doseNum = parseDecimal(dose);
+  const doseNum = clinicalNumber(dose, {unit:effectiveDoseUnit});
   const doseError = dose && (doseNum === null || doseNum <= 0) ? `${t('calc.errors.dose')}${reasonText(dose)}` : null;
-  const rateNum = parseDecimal(rate);
+  const rateNum = clinicalNumber(rate, {unit:'mL/h'});
   const rateError = rate && (rateNum === null || rateNum <= 0) ? `${t('calc.errors.rate')}${reasonText(rate)}` : null;
 
   const forward = useMemo(() => {
@@ -178,6 +190,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   // In right-to-left text a number with its unit is kept as one left-to-right run (bidi isolate) so it reads in order.
   const rtl = i18n.dir() === 'rtl';
   const refParts = (value: number, unit: string, digits?: number) => ({ reference: `${rtl ? '\u2066' : ''}${f.num(value, digits)}`, unit: `${f.unit(unit)}${rtl ? '\u2069' : ''}` });
+  const limitParts = (value: number, unit: string, digits?: number) => { const p = refParts(value, unit, digits); return { value: p.reference, unit: p.unit }; };
   type PlausLevel = 'strong' | 'warn' | 'info';
   const doseMessage = (p: DosePlausibility): { level: PlausLevel; text: string } | null => {
     if (p.kind === 'above' && p.level !== 'over') {
@@ -206,13 +219,13 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     const coveredByMagnitude = dosePlaus.kind === 'above' && magnitudeAlert !== null;
     if (!coveredByMagnitude) {
       if (maxV !== null && currentDoseRef > maxV * (1 + 1e-9))
-        warnings.push(t('calc.warn.aboveMax', { value: f.num(maxV), unit: f.unit(drug.doseUnit) }));
+        warnings.push(t('calc.warn.aboveMax', limitParts(maxV, drug.doseUnit)));
       else if (r?.max !== null && r?.max !== undefined && currentDoseRef > r.max * (1 + 1e-9))
-        warnings.push(t('calc.warn.aboveRange', { value: f.num(r.max), unit: f.unit(drug.doseUnit) }));
+        warnings.push(t('calc.warn.aboveRange', limitParts(r.max, drug.doseUnit)));
     }
     const lower = drug.dosing.range?.min ?? drug.dosing.start?.min ?? null;
     if (lower !== null && currentDoseRef < lower * (1 - 1e-9) && !(dosePlaus.kind === 'below' && magnitudeAlert !== null))
-      warnings.push(t('calc.warn.belowRange', { value: f.num(lower), unit: f.unit(drug.doseUnit) }));
+      warnings.push(t('calc.warn.belowRange', limitParts(lower, drug.doseUnit)));
   }
 
   const plausItems: Array<{ key: string; level: PlausLevel; text: string; quote?: string }> = [];
@@ -238,10 +251,23 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     plausItems.push({ key: 'ok', level: 'info', text: t('calc.plaus.ok') });
   }
 
+  const plausText = (it: { text: string; quote?: string }) => it.quote !== undefined ? (
+    <span>
+      {it.text.split(QUOTE_MARK)[0]}
+      <ClinicalText text={it.quote} />
+      {it.text.split(QUOTE_MARK)[1]}
+    </span>
+  ) : it.text;
+
+  const plausThresholds = plausItems.some((it) => it.level !== 'info') ? t('calc.plaus.thresholds', {
+    warn: PLAUSIBILITY_THRESHOLDS.highWarn, strong: PLAUSIBILITY_THRESHOLDS.highStrong,
+    lowWarn: PLAUSIBILITY_THRESHOLDS.lowWarn, lowStrong: PLAUSIBILITY_THRESHOLDS.lowStrong, conc: PLAUSIBILITY_THRESHOLDS.concentrationWarn,
+  }) : null;
+
   const table = useMemo(() => {
-    const from = parseDecimal(tFrom);
-    const to = parseDecimal(tTo);
-    const step = parseDecimal(tStep);
+    const from = clinicalNumber(tFrom, {unit:drug.doseUnit});
+    const to = clinicalNumber(tTo, {unit:drug.doseUnit});
+    const step = clinicalNumber(tStep, {unit:drug.doseUnit});
     if (!conc || from === null || to === null || step === null) return [];
     try {
       return buildTitrationTable({ from, to, step, doseUnit: drug.doseUnit, concentration: conc, weightKg });
@@ -250,17 +276,19 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     }
   }, [tFrom, tTo, tStep, conc, drug.doseUnit, weightKg]);
 
-  const titrationRange = assessTitrationRange(drug, parseDecimal(tFrom), parseDecimal(tTo));
+  const titrationRange = assessTitrationRange(drug, clinicalNumber(tFrom, {unit:drug.doseUnit}), clinicalNumber(tTo, {unit:drug.doseUnit}));
   const titrationItems: Array<{ key: string; level: PlausLevel; text: string }> = [];
-  for (const [key, end, raw] of [['from', titrationRange.from, parseDecimal(tFrom)], ['to', titrationRange.to, parseDecimal(tTo)]] as const) {
+  for (const [key, end, raw] of [['from', titrationRange.from, clinicalNumber(tFrom, {unit:drug.doseUnit})], ['to', titrationRange.to, clinicalNumber(tTo, {unit:drug.doseUnit})]] as const) {
     const message = doseMessage(end);
-    if (message && raw !== null) titrationItems.push({ key, level: message.level, text: `${t('calc.plaus.titrationEnd', { value: f.num(raw, 4), unit: f.unit(drug.doseUnit) })} ${message.text}` });
+    if (message && raw !== null) titrationItems.push({ key, level: message.level, text: `${t('calc.plaus.titrationEnd', limitParts(raw, drug.doseUnit, 4))} ${message.text}` });
   }
 
   const loading = drug.dosing.loading;
+  // The label may give the loading dose from another presentation (milrinone: 1 mg/mL vial), not from the infusion on screen.
+  const loadingConc = loading?.concentration ?? conc;
   const bolus = useMemo(() => {
     if (!loading || weightKg === null) return null;
-    const massConc = conc && !conc.unit.startsWith('units') ? conc : null;
+    const massConc = loadingConc && !loadingConc.unit.startsWith('units') ? loadingConc : null;
     try {
       return {
         min: computeBolus({ dosePerKg: loading.doseMin, unit: loading.unit, weightKg, concentration: massConc, durationMin: loading.durationMin }),
@@ -272,8 +300,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     } catch {
       return null;
     }
-  }, [loading, weightKg, conc]);
-  const bolusDose = parseDecimal(bolusCheck);
+  }, [loading, weightKg, loadingConc]);
+  const bolusDose = clinicalNumber(bolusCheck, {unit:drug.dosing.loading?.unit ?? drug.doseUnit});
   const bolusPlaus = loading ? assessBolus(drug, bolusDose, loading.unit) : ({ kind: 'no-reference' } as const);
   const bolusMessage = ((): { level: PlausLevel; text: string } | null => {
     if (bolusPlaus.kind === 'above' && bolusPlaus.level !== 'plain') {
@@ -282,8 +310,8 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     if (bolusPlaus.kind === 'below' && bolusPlaus.level !== 'plain') {
       return { level: bolusPlaus.level, text: t(bolusPlaus.level === 'strong' ? 'calc.plaus.bolusLowStrong' : 'calc.plaus.bolusLowWarn', { ratio: ratioText(bolusPlaus.ratio), ...refParts(bolusPlaus.reference, loading?.unit ?? '') }) };
     }
-    if (bolusPlaus.kind === 'above') return { level: 'warn', text: t('calc.warn.aboveRange', { value: f.num(bolusPlaus.reference), unit: f.unit(loading?.unit ?? '') }) };
-    if (bolusPlaus.kind === 'below') return { level: 'warn', text: t('calc.warn.belowRange', { value: f.num(bolusPlaus.reference), unit: f.unit(loading?.unit ?? '') }) };
+    if (bolusPlaus.kind === 'above') return { level: 'warn', text: t('calc.warn.aboveRange', limitParts(bolusPlaus.reference, loading?.unit ?? '')) };
+    if (bolusPlaus.kind === 'below') return { level: 'warn', text: t('calc.warn.belowRange', limitParts(bolusPlaus.reference, loading?.unit ?? '')) };
     if (bolusPlaus.kind === 'within') return { level: 'info', text: t('calc.plaus.ok') };
     return null;
   })();
@@ -304,6 +332,55 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   };
   const stepLabel = (s: CalcStep) => t(`calc.steps.${s.kind}`);
 
+  const drugName = t(`drugNames.${drug.id}`, { defaultValue: drug.name });
+  const [printedAt, print] = usePrintSheet(!embedded && !(review && panel));
+  const printSheet = () => {
+    if (!printedAt) return null;
+    const ltr = (text: string) => <bdi dir="ltr">{text}</bdi>;
+    const problems = [weightError, doseError && direction === 'forward' ? doseError : null, rateError && direction === 'reverse' ? rateError : null, concResult.error].filter((x): x is string => Boolean(x));
+    const calculated = direction === 'forward' ? forward : reverse;
+    if (calculated?.status === 'needs-weight' && !weightError) problems.push(t('calc.noWeightTitle'));
+    if (!conc && !concResult.error) problems.push(t('calc.needConcentration'));
+    if (!calculated && problems.length === 0) problems.push(t(direction === 'forward' ? 'calc.enterDose' : 'calc.enterRate'));
+    const ready = problems.length === 0;
+    const typed = (value: number | null) => formatCanonicalNumber(Number(value), f.locale);
+    const doseLine = `${typed(doseNum)} ${f.unit(effectiveDoseUnit)}`;
+    let result: { label: string; value: string; exact: string | null } | null = null;
+    if (ready && forward?.status === 'ok') result = { label: t('calc.pumpRate'), value: `${f.rate(forward.mlPerHourDisplay)} mL/h`, exact: `${f.num(forward.mlPerHour, 4)} mL/h` };
+    if (ready && reverse?.status === 'ok') result = { label: t('calc.deliveredDose'), value: `${f.num(reverse.dose, 3)} ${f.unit(effectiveDoseUnit)}`, exact: null };
+    const rows: PrintRow[] = [
+      { label: t('calc.preparation'), value: preparation ? prepLabel(preparation.label, ui) : t('calc.custom') },
+      ...(conc && !preparation ? [{ label: t('prep.amount'), value: ltr(`${typed(clinicalNumber(customAmount, { unit: customAmountUnit }))} ${f.unit(customAmountUnit)}`) }, { label: t('prep.finalVolume'), value: ltr(`${typed(clinicalNumber(customVolume, { unit: 'mL' }))} mL`) }] : []),
+      ...(preparation ? [
+        { label: t('prep.amount'), value: preparation.amount ? ltr(`${f.num(preparation.amount.value)} ${f.unit(preparation.amount.unit)}`) : t('common.amountNotStated') },
+        { label: t('prep.finalVolume'), value: preparation.finalVolumeMl ? ltr(`${f.num(preparation.finalVolumeMl)} mL`) : t('common.volumeNotStated') },
+      ] : []),
+      ...(conc ? [{ label: t('prep.concentration'), value: ltr(`${f.num(conc.value, 4)} ${f.unit(conc.unit)}`) }] : []),
+      { label: t('prep.diluent'), value: preparation?.diluent ? <ClinicalText text={preparation.diluent} /> : t('common.notInSource') },
+      ...(weightKg !== null ? [{ label: t('calc.weight'), value: ltr(`${typed(weightKg)} kg`) }] : []),
+      ...(doseNum !== null && direction === 'forward' ? [{ label: t('calc.dose'), value: ltr(doseLine) }] : []),
+      ...(result && direction === 'reverse' ? [{ label: t('calc.rate'), value: ltr(`${typed(rateNum)} mL/h`) }] : []),
+    ];
+    return (
+      <CalculatorPrintSheet
+        drugName={drugName}
+        printedAt={new Intl.DateTimeFormat(f.locale, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short', numberingSystem: 'latn' }).format(printedAt)}
+        rows={rows}
+        result={result}
+        problems={problems}
+        arithmetic={result && forward?.status === 'ok' ? { formula: f.unit(translatedFormula(forward.formula, i18n.resolvedLanguage)), steps: forward.steps.map((s) => ({ label: stepLabel(s), value: stepText(s) })) }
+          : result && conc && reverse?.status === 'ok' ? { formula: `${typed(rateNum)} mL/h × ${f.num(conc.value, 4)} ${f.unit(conc.unit)} = ${f.num(reverse.amountPerHour, 4)} ${f.unit(reverse.amountUnit)}/h`, steps: [] } : null}
+        alerts={[...warnings.map((w) => <strong>{w}</strong>), ...plausItems.map((it) => it.level === 'info' ? plausText(it) : <strong>{plausText(it)}</strong>)]}
+        thresholds={plausThresholds}
+        notes={preparation?.note ? [preparation.note] : []}
+        contraindicationsNote={drug.contraindicationsNote}
+        contraindications={drug.contraindications}
+        cautions={drug.cautions}
+        cautionGroups={cautionGroups}
+      />
+    );
+  };
+
   const amountUnits: AmountUnit[] = drug.doseUnit.startsWith('units') ? ['units'] : ['mg', 'mcg', 'ng'];
   const currentRowDose = direction === 'forward' ? currentDoseRef : null;
 
@@ -316,6 +393,46 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
         {embedded ? <h2 className="text-xl font-bold">{t('calc.title')}</h2> : <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t('calc.title')}</h1>}
         <p className="mt-1 text-muted">{t('calc.subtitle')}</p>
       </header>}
+
+      {!embedded && (!review || !panel) && <button type="button" className="btn-ghost" onClick={print} data-testid="calc-print">{t('print.action')}</button>}
+      {printSheet()}
+
+      {(!review||!panel)&&<ClinicalDraftNotice />}
+
+      {(!review||!panel)&&<section className="card space-y-2 p-4 sm:p-5" aria-label={t('drug.contraindications')} data-testid="calc-contraindications">
+        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-danger">
+          <Icon name="x" size={16} className="shrink-0" />
+          {t('drug.contraindications')}
+        </h2>
+        {drug.contraindicationsNote && <p className="flex gap-2 text-sm font-semibold text-warn" data-testid="calc-contraindications-note">
+          <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
+          <ClinicalText text={drug.contraindicationsNote} />
+        </p>}
+        {drug.contraindications.length > 0 ? (
+          <ul className="space-y-2 text-sm">
+            {drug.contraindications.map((c, i) => (
+              <li key={i} className="flex gap-2">
+                <Icon name="x" size={16} className="mt-0.5 shrink-0 text-danger" />
+                <ClinicalText text={c} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="flex gap-2 text-sm font-semibold text-warn" data-testid="calc-contraindications-not-listed">
+            <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
+            <span>{t('drug.contraindicationsNotListed')}</span>
+          </p>
+        )}
+      </section>}
+
+      {(!review||!panel)&&drug.cautions.length>0&&<section className="card space-y-2 p-4 sm:p-5" aria-label={t('drug.cautions')} data-testid="calc-cautions">
+        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-warn">
+          <Icon name="alert" size={16} className="shrink-0" />
+          {t('drug.cautions')}
+        </h2>
+        {groupsAfter.length > 0 && <p className="text-sm font-semibold text-warn" data-testid="calc-more-cautions">{t('drug.moreCautionsBelow')}</p>}
+        {cautionGroups ? <CautionGroups groups={cautionGroups.filter((g) => GROUPS_BEFORE_INPUTS.includes(g.group))} /> : <CautionList cautions={drug.cautions} />}
+      </section>}
 
       {(!review||!panel)&&<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* ------- Inputs ------- */}
@@ -379,7 +496,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             </div>
             {prepId === CUSTOM && (
               <div className="mt-3 grid grid-cols-2 gap-3 rounded-xl bg-surface-2 p-3">
-                <NumberField label={t('prep.amount')} value={customAmount} onChange={setCustomAmount} testId="custom-amount" />
+                <NumberField label={t('prep.amount')} contract={{unit:customAmountUnit}} scope={`calculator:customAmount`} value={customAmount} onChange={setCustomAmount} testId="custom-amount" />
                 <div>
                   <label htmlFor="custom-unit" className="label">
                     {t('calc.amountUnit')}
@@ -393,7 +510,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                   </select>
                 </div>
                 <div className="col-span-2">
-                  <NumberField label={t('prep.finalVolume')} value={customVolume} onChange={setCustomVolume} suffix="mL" error={concResult.error} testId="custom-volume" />
+                  <NumberField label={t('prep.finalVolume')} contract={{unit:'mL'}} scope={`calculator:customVolume`} value={customVolume} onChange={setCustomVolume} suffix="mL" error={concResult.error} testId="custom-volume" />
                 </div>
                 <p className="col-span-2 text-xs text-muted">
                   {conc ? (
@@ -410,7 +527,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
 
           <NumberField
             label={t('calc.weight')}
-            value={weight}
+            contract={{unit:'kg',minimum:'1',maximum:'180'}} scope={`calculator:weight`} value={weight}
             onChange={setWeight}
             suffix="kg"
             error={weightError}
@@ -436,12 +553,12 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
 
           {direction === 'forward' ? (
             <div className="grid grid-cols-[1fr_auto] items-end gap-2">
-              <NumberField label={t('calc.dose')} value={dose} onChange={setDose} error={doseError} testId="calc-dose" large />
+              <NumberField key={drugId+':dose'} label={t('calc.dose')} contract={{unit:effectiveDoseUnit}} scope={`calculator:dose`} value={dose} onChange={setDose} error={doseError} testId="calc-dose" large />
               <DoseUnitSelect options={unitOptions} value={effectiveDoseUnit} onChange={setDoseUnit} />
             </div>
           ) : (
             <div className="space-y-3">
-              <NumberField label={t('calc.rate')} value={rate} onChange={setRate} suffix="mL/h" error={rateError} testId="calc-rate" large />
+              <NumberField key={drugId+':rate'} label={t('calc.rate')} contract={{unit:'mL/h'}} scope={`calculator:rate`} value={rate} onChange={setRate} suffix="mL/h" error={rateError} testId="calc-rate" large />
               <DoseUnitSelect options={unitOptions} value={effectiveDoseUnit} onChange={setDoseUnit} label={t('calc.outputUnit')} />
             </div>
           )}
@@ -452,17 +569,17 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
               <ul className="num space-y-0.5">
                 {drug.dosing.start && (
                   <li>
-                    {t('dosing.start')}: <b>{f.range(drug.dosing.start.min, drug.dosing.start.max)} {f.unit(drug.doseUnit)}</b>
+                    {t('dosing.start')}: <bdi dir="ltr"><b>{f.range(drug.dosing.start.min, drug.dosing.start.max)} {f.unit(drug.doseUnit)}</b></bdi>
                   </li>
                 )}
                 {drug.dosing.range && (
                   <li>
-                    {t('dosing.range')}: <b>{f.range(drug.dosing.range.min, drug.dosing.range.max)} {f.unit(drug.doseUnit)}</b>
+                    {t('dosing.range')}: <bdi dir="ltr"><b>{f.range(drug.dosing.range.min, drug.dosing.range.max)} {f.unit(drug.doseUnit)}</b></bdi>
                   </li>
                 )}
                 {drug.dosing.max?.value !== null && drug.dosing.max?.value !== undefined && (
                   <li>
-                    {t('dosing.max')}: <b className="text-danger">{f.num(drug.dosing.max.value)} {f.unit(drug.doseUnit)}</b>
+                    {t('dosing.max')}: <bdi dir="ltr"><b className="text-danger">{f.num(drug.dosing.max.value)} {f.unit(drug.doseUnit)}</b></bdi>
                   </li>
                 )}
                 {drug.dosing.titration && (
@@ -492,15 +609,15 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                 <div>
                   <div className="bg-primary/10 p-5">
                     <p className="section-title">{t('calc.pumpRate')}</p>
-                    <p className="mt-1 flex items-baseline gap-2">
+                    <p dir="ltr" className="mt-1 flex items-baseline gap-2 rtl:justify-end">
                       <span className="num text-5xl font-extrabold tracking-tight text-primary" data-testid="rate-display">
                         {f.rate(forward.mlPerHourDisplay)}
                       </span>
                       <span className="text-xl font-bold text-primary">mL/h</span>
                     </p>
                     <p className="num mt-1 text-sm text-muted">
-                      {t('calc.exact')}: {f.num(forward.mlPerHour, 4)} mL/h · {f.num(doseNum ?? 0, 4)} {f.unit(effectiveDoseUnit)}
-                      {weightKg && needsWeight ? ` · ${f.num(weightKg)} kg` : ''}
+                      {t('calc.exact')}: <bdi dir="ltr">{f.num(forward.mlPerHour, 4)} mL/h · {f.num(Number(doseNum), 4)} {f.unit(effectiveDoseUnit)}
+                      {weightKg && needsWeight ? ` · ${f.num(weightKg)} kg` : ''}</bdi>
                     </p>
                   </div>
                   <Steps steps={forward.steps} formula={forward.formula} render={stepText} label={stepLabel} />
@@ -513,7 +630,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             ) : (
               <div className="bg-primary/10 p-5">
                 <p className="section-title">{t('calc.deliveredDose')}</p>
-                <p className="mt-1 flex flex-wrap items-baseline gap-2">
+                <p dir="ltr" className="mt-1 flex flex-wrap items-baseline gap-2 rtl:justify-end">
                   <span className="num text-5xl font-extrabold tracking-tight text-primary" data-testid="dose-display">
                     {f.num(reverse.dose, 3)}
                   </span>
@@ -551,27 +668,28 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                     }
                   >
                     {it.level !== 'info' && <Icon name="alert" size={18} className="shrink-0" />}{' '}
-                    {it.quote !== undefined ? (
-                      <span>
-                        {it.text.split(QUOTE_MARK)[0]}
-                        <span lang="en" dir="ltr" className="inline-block">{it.quote}</span>
-                        {it.text.split(QUOTE_MARK)[1]}
-                      </span>
-                    ) : it.text}
+                    {plausText(it)}
                   </p>
                 ))}
                 <p className="text-xs text-muted">{t('calc.plaus.math')}</p>
-                {plausItems.some((it) => it.level !== 'info') && (
+                {plausThresholds && (
                   <p className="text-xs text-muted" data-testid="plausibility-thresholds">
-                    {t('calc.plaus.thresholds', {
-                      warn: PLAUSIBILITY_THRESHOLDS.highWarn, strong: PLAUSIBILITY_THRESHOLDS.highStrong,
-                      lowWarn: PLAUSIBILITY_THRESHOLDS.lowWarn, lowStrong: PLAUSIBILITY_THRESHOLDS.lowStrong, conc: PLAUSIBILITY_THRESHOLDS.concentrationWarn,
-                    })}
+                    {plausThresholds}
                   </p>
                 )}
               </div>
             )}
           </section>
+
+          {groupsAfter.length > 0 && (
+            <section aria-live="off" aria-labelledby="cautions-after-title" className="card space-y-2 p-4 sm:p-5" data-testid="calc-cautions-after-result">
+              <h2 id="cautions-after-title" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-warn">
+                <Icon name="alert" size={16} className="shrink-0" />
+                {t('drug.cautionsDuringAfter')}
+              </h2>
+              <CautionGroups groups={groupsAfter} />
+            </section>
+          )}
 
           {conc && (
             <section aria-labelledby="prep-summary" className="card p-4 sm:p-5">
@@ -586,14 +704,14 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                       ? preparation.amount
                         ? `${f.num(preparation.amount.value)} ${f.unit(preparation.amount.unit)}`
                         : '—'
-                      : `${formatCanonicalNumber(parseDecimal(customAmount) ?? Number.NaN, f.locale)} ${f.unit(customAmountUnit)}`}
+                      : `${formatCanonicalNumber(clinicalNumber(customAmount, {unit:customAmountUnit}) ?? Number.NaN, f.locale)} ${f.unit(customAmountUnit)}`}
                   </dd>
                 </div>
                 
                 <div className="rounded-xl bg-surface-2 p-3">
                   <dt className="text-xs text-muted">{t('prep.finalVolume')}</dt>
                   <dd className="num font-bold">
-                    {preparation ? (preparation.finalVolumeMl ? `${f.num(preparation.finalVolumeMl)} mL` : '—') : `${formatCanonicalNumber(parseDecimal(customVolume) ?? Number.NaN, f.locale)} mL`}
+                    {preparation ? (preparation.finalVolumeMl ? `${f.num(preparation.finalVolumeMl)} mL` : '—') : `${formatCanonicalNumber(clinicalNumber(customVolume, {unit:'mL'}) ?? Number.NaN, f.locale)} mL`}
                   </dd>
                 </div>
                 <div className="rounded-xl bg-surface-2 p-3">
@@ -620,7 +738,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
           {loading && (
             <section aria-labelledby="bolus-title" className="card p-4 sm:p-5">
               <h2 id="bolus-title" className="flex items-center gap-2 text-base font-bold">
-                <Icon name="syringe" size={18} /> {drug.id==='midazolam' ? t('dosing.loading')+' · UCI' : t('bolus.title')}
+                <Icon name="syringe" size={18} /> {drug.id==='midazolam' ? t('dosing.loadingIcu') : t('bolus.title')}
                 {loading.optional && <span className="text-xs font-semibold text-muted">({t('bolus.optional')})</span>}
               </h2>
               <p className="mt-1 text-xs text-muted">{t('bolus.noRate')}</p>
@@ -641,7 +759,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                     <dd className="num font-bold">
                       {bolus.min.volumeMl !== null ? `${f.num(bolus.min.volumeMl, 2)}${bolus.max?.volumeMl ? `–${f.num(bolus.max.volumeMl, 2)}` : ''} mL` : '—'}
                     </dd>
-                    <dd className="num text-xs text-muted">{conc ? `@ ${f.num(conc.value, 4)} ${f.unit(conc.unit)}` : ''}</dd>
+                    <dd className="num text-xs text-muted">{loadingConc ? `@ ${f.num(loadingConc.value, 4)} ${f.unit(loadingConc.unit)}` : ''}</dd>
                   </div>
                   <div className="rounded-xl bg-surface-2 p-3">
                     <dt className="text-xs text-muted">{t('bolus.time')}</dt>
@@ -652,7 +770,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                 <p className="mt-3 text-sm text-muted">{t('calc.weightRequired')}</p>
               )}
               <div className="mt-3">
-                <NumberField label={t('bolus.check', { unit: f.unit(loading.unit) })} value={bolusCheck} onChange={setBolusCheck} hint={t('bolus.checkHint')} testId="bolus-check" />
+                <NumberField key={drugId+':bolusCheck'} label={t('bolus.check', { unit: f.unit(loading.unit) })} contract={{unit:drug.dosing.loading?.unit ?? drug.doseUnit}} scope={`calculator:bolusCheck`} value={bolusCheck} onChange={setBolusCheck} hint={t('bolus.checkHint')} testId="bolus-check" />
                 {bolusMessage && (
                   <p role={bolusMessage.level === 'info' ? 'note' : 'alert'} data-level={bolusMessage.level} data-testid="bolus-plausibility"
                     className={bolusMessage.level === 'strong' ? 'mt-2 flex gap-2 rounded-lg border-2 border-warn bg-warn-bg p-3 text-sm font-bold text-warn' : bolusMessage.level === 'warn' ? 'mt-2 flex gap-2 rounded-lg bg-warn-bg p-3 text-sm font-semibold text-warn' : 'mt-2 text-sm text-muted'}>
@@ -663,6 +781,12 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
               <p className="mt-3 text-xs text-muted">
                 <ClinicalText text={loading.text} />
               </p>
+              {loading.volumeNote && (
+                <p className="mt-3 flex gap-2 rounded-lg bg-warn-bg p-3 text-sm font-semibold text-warn" role="note" data-testid="loading-volume-note">
+                  <Icon name="alert" size={18} className="mt-0.5 shrink-0" />
+                  <ClinicalText text={loading.volumeNote} />
+                </p>
+              )}
             </section>
           )}
 
@@ -672,9 +796,9 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
             </h2>
             <p className="mt-1 text-xs text-muted">{t('titration.note')}</p>
             <div className="mt-3 grid grid-cols-3 gap-2">
-              <NumberField label={t('titration.from')} value={tFrom} onChange={setTFrom} />
-              <NumberField label={t('titration.to')} value={tTo} onChange={setTTo} />
-              <NumberField label={t('titration.step')} value={tStep} onChange={setTStep} />
+              <NumberField key={drugId+':tFrom'} label={t('titration.from')} contract={{unit:drug.doseUnit}} scope={`calculator:tFrom`} value={tFrom} onChange={setTFrom} />
+              <NumberField key={drugId+':tTo'} label={t('titration.to')} contract={{unit:drug.doseUnit}} scope={`calculator:tTo`} value={tTo} onChange={setTTo} />
+              <NumberField key={drugId+':tStep'} label={t('titration.step')} contract={{unit:drug.doseUnit}} scope={`calculator:tStep`} value={tStep} onChange={setTStep} />
             </div>
             {titrationItems.map((it) => (
               <p key={it.key} role="alert" data-level={it.level} data-testid={`titration-plausibility-${it.key}`}
@@ -738,9 +862,29 @@ function DoseUnitSelect({ options, value, onChange, label }: { options: DoseUnit
   );
 }
 
-function translatedFormula(formula:string,lang?:string){
- if(lang!=='es'&&lang!=='pt')return formula;
- return formula.replace(/\bdose\b/g,lang==='pt'?'dose':'dosis').replace(/\bweight\b/g,'peso').replace(/\bconcentration\b/g,lang==='pt'?'concentração':'concentración').replace(/\brate\b/g,lang==='pt'?'débito':'ritmo');
+function translatedFormula(formula: string, lang?: string) {
+  return formula.replace(/\b(?:dose|weight|concentration|rate)\b/g, (term) => infusionLabel(term, lang) ?? term);
+}
+function CautionList({ cautions }: { cautions: readonly string[] }) {
+  return (
+    <ul className="space-y-2 text-sm">
+      {cautions.map((c, i) => (
+        <li key={i} className="flex gap-2">
+          <Icon name="alert" size={16} className="mt-0.5 shrink-0 text-warn" />
+          <ClinicalText text={c} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+function CautionGroups({ groups }: { groups: readonly GroupedCautions[] }) {
+  const { t } = useTranslation();
+  return <>{groups.map(({ group, cautions }) => (
+    <div key={group} className="space-y-2 pt-2" data-testid={`caution-group-${group}`}>
+      <h3 className="text-sm font-bold">{t(`drug.cautionGroups.${group}`)}</h3>
+      <CautionList cautions={cautions} />
+    </div>
+  ))}</>;
 }
 function NeedsWeight({ formula }: { formula: string }) {
   const { t,i18n } = useTranslation();
@@ -751,7 +895,7 @@ function NeedsWeight({ formula }: { formula: string }) {
         <Icon name="alert" size={20} /> {t('calc.noWeightTitle')}
       </p>
       <p className="mt-1 text-sm text-muted">{t('calc.noWeightBody')}</p>
-      <p className="mt-3 rounded-xl bg-surface-2 p-3 font-mono text-sm">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
+      <p dir="ltr" className="mt-3 rounded-xl bg-surface-2 p-3 font-mono text-sm">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
     </div>
   );
 }
@@ -762,7 +906,7 @@ function Steps({ steps, formula, render, label }: { steps: CalcStep[]; formula: 
   return (
     <div className="p-5">
       <p className="section-title">{t('calc.arithmetic')}</p>
-      <p className="mt-2 rounded-lg bg-surface-2 px-3 py-2 font-mono text-xs text-muted">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
+      <p dir="ltr" className="mt-2 rounded-lg bg-surface-2 px-3 py-2 font-mono text-xs text-muted">{f.unit(translatedFormula(formula,i18n.resolvedLanguage))}</p>
       <ol className="mt-3 space-y-2">
         {steps.map((s, i) => (
           <li key={i} className="flex gap-3 text-sm">

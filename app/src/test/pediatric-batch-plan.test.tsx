@@ -1,9 +1,10 @@
+import {wireValues} from './numeric-transport-oracle';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import PediatricOutpatient from '../pages/PediatricOutpatient';
 import { findRegimen, pediatricCatalog, type Fields } from '../pediatrics/catalog';
-import { ageRestriction, calculatePlan, checkedHistory, confirmedBatch, curatedPlanGroups, defaultAntipyretics, parsePlanAge, patientNumberFields, planLines, planReviewable,
-  sharedFacts, snapshotPlan, type Answers, type Line } from '../pediatrics/batchPlan';
+import { ageRestriction, calculatePlan, checkedHistory, confirmedBatch as structuredConfirmedBatch, curatedPlanGroups, defaultAntipyretics, parsePlanAge, patientNumberFields, planLines, planReviewable,
+  sharedFacts, snapshotPlan as structuredSnapshotPlan, type Answers, type Line } from '../pediatrics/batchPlan';
 import { renderAt } from './render';
 
 const amoxicillin = 'amoxicillin-aom';
@@ -124,7 +125,8 @@ describe('canonical batch request projection', () => {
     const recorded = planLines('middle', amoxicillin, [], { [amoxicillin]: { concentration: '50', product_selection: '50' } });
     expect(confirmedBatch(recorded, context, true, text)[0]?.body.product)
       .toEqual({ concentration_mg_per_ml: 50, external_concentration_verified: false });
-    const onlyPain = confirmedBatch(pain, { ...context, ideal_weight_kg: '14' }, true, text);
+    expect(() => confirmedBatch(pain, { ...context, ideal_weight_kg: '14' }, true, text)).toThrow(/pendientes/);
+    const onlyPain = confirmedBatch(pain, { ...context, ideal_weight_kg: '14', ibuprofen_age_weight_product_checked:'yes' }, true, text);
     expect(onlyPain[0]?.body.patient).toHaveProperty('home_analgesia_antipyresis_appropriate', true);
     expect(onlyPain[0]?.body).not.toHaveProperty('product');
     const influenza = planLines('influenza', 'oseltamivir-influenza-ge1y', [], {});
@@ -135,7 +137,8 @@ describe('canonical batch request projection', () => {
 
   it('defaults only the eligible compatible antipyretics for each age and indication', () => {
     expect(defaultAntipyretics('middle', 60)).toEqual([paracetamol, ibuprofen]);
-    expect(defaultAntipyretics('pain', 2)).toEqual([paracetamol]);
+    expect(defaultAntipyretics('pain', 2)).toEqual([]);
+    expect(defaultAntipyretics('pain', 3)).toEqual([paracetamol]);
     expect(defaultAntipyretics('urticaria', 60)).toEqual([paracetamol]);
     expect(defaultAntipyretics('middle', 0)).toEqual([]);
     expect(defaultAntipyretics('middle', null)).toEqual([]);
@@ -229,7 +232,7 @@ const confirmContext = () => screen.getByRole('checkbox', { name: /He valorado l
 describe('plan through the development entry point', () => {
   it('sends three reciprocal lines after one confirmation, labels PRN, and clears results when the product changes', async () => {
     const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
-      const input = JSON.parse(String(init?.body));
+      const input = wireValues(JSON.parse(String(init?.body)));
       const isPain = input.regimen_id !== amoxicillin;
       return answer(mockCalculation(input.regimen_id, { volume_per_dose: {
         exact_ml: 0.123, concentration_mg_per_ml: input.product.concentration_mg_per_ml,
@@ -239,6 +242,7 @@ describe('plan through the development entry point', () => {
     await baseUi();
     expect(screen.getByRole('button', { name: 'Calcular seleccionados' })).toBeDisabled();
     selectOtitis(true);
+    change(screen.getByLabelText(/verificado edad, peso y producto para el ibuprofeno/i), 'yes');
     expect(screen.getByRole('checkbox', { name: /^ibuprofeno$/i })).toBeChecked();
     expect(screen.getByRole('checkbox', { name: /^paracetamol$/i })).toBeChecked();
     const antibiotic = within(screen.getByRole('group', { name: /^amoxicilina$/i }));
@@ -264,7 +268,7 @@ describe('plan through the development entry point', () => {
     calculate();
     await screen.findByRole('table', { name: 'Cálculos de las pautas elegidas' });
     expect(fetcher).toHaveBeenCalledTimes(3);
-    expect(fetcher.mock.calls.map(([, init]) => JSON.parse(String(init?.body))).map(body => [
+    expect(fetcher.mock.calls.map(([, init]) => wireValues(JSON.parse(String(init?.body)))).map(body => [
       body.regimen_id, body.patient.active_medications, body.source_revision,
     ])).toEqual([
       [amoxicillin, ['paracetamol', 'ibuprofen'], pediatricCatalog.source_revision],
@@ -306,7 +310,7 @@ describe('plan through the development entry point', () => {
     expect(screen.getByRole('radio', { name: /(?:fenazona|phenazone)/i })).toBeChecked();
     change(screen.getByLabelText('Edad en meses'), '12');
     change(screen.getByLabelText('Patología o indicación'), 'external');
-    expect(screen.getByText(/mínimo del registro es 12 meses/)).toBeVisible();
+    expect(screen.getByText(/A los 12 meses.*la posología incluye un año/)).toBeVisible();
     expect(screen.getByRole('radio', { name: /^ciprofloxacin 2 mg\/mL ear/i })).toBeDisabled();
     expect(screen.getByRole('radio', { name: /dexamet(?:h)?ason[ae]/i })).toBeEnabled();
   });
@@ -389,3 +393,6 @@ describe('plan through the development entry point', () => {
     expect(screen.queryByRole('button', { name: /Plan pediátrico por patología/ })).not.toBeInTheDocument();
   });
 });
+
+const snapshotPlan:typeof structuredSnapshotPlan=(...args)=>wireValues(structuredSnapshotPlan(...args));
+const confirmedBatch:typeof structuredConfirmedBatch=(...args)=>wireValues(structuredConfirmedBatch(...args));

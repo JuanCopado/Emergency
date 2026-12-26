@@ -79,6 +79,9 @@ export const drugSchema = z.object({
         durationMin: z.number().positive().nullable(),
         optional: z.boolean(),
         text: z.string(),
+        /** Presentation the loading volume is drawn from, when the label gives one; it is never the infusion bag. */
+        concentration: z.object({ value: z.number().positive(), unit: concentrationUnitSchema }).optional(),
+        volumeNote: z.string().min(1).optional(),
       })
       .nullable(),
     weaning: z.string().nullable(),
@@ -86,6 +89,8 @@ export const drugSchema = z.object({
   }),
   preparations: z.array(preparationSchema).min(1),
   cautions: z.array(z.string()),
+  /** Rule that qualifies the whole list; shown above it as a notice, never as one more contraindication. */
+  contraindicationsNote: z.string().optional(),
   contraindications: z.array(z.string()),
   workedExamples: z.array(workedExampleSchema),
   bolusExamples: z.array(bolusExampleSchema),

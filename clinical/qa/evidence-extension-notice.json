@@ -1,0 +1,19 @@
+{
+  "purpose": "Notice shown while a guide is kept current only by an owner extension. {checked} is the last real evidence review; {until} is the last day of the extension. An extension is never an evidence review. In right-to-left text the dates go in parentheses: the PDF export keeps the order of the digits there.",
+  "notices": {
+    "es": {"review": "maintained", "text": "Evidencia sin volver a revisar desde {checked}. El propietario del proyecto prorrogó la vigencia hasta {until}. Consultar las fuentes antes de continuar."},
+    "en": {"review": "machine_draft_unreviewed", "text": "Evidence not re-reviewed since {checked}. The project owner extended its validity until {until}. Check the sources before continuing."},
+    "pt": {"review": "machine_draft_unreviewed", "text": "Evidência sem nova revisão desde {checked}. O proprietário do projeto prorrogou a vigência até {until}. Consultar as fontes antes de continuar."},
+    "zh": {"review": "machine_draft_unreviewed", "text": "自 {checked} 起证据未再复核。项目负责人已将有效期延长至 {until}。继续之前请查阅来源。"},
+    "fr": {"review": "machine_draft_unreviewed", "text": "Données probantes non réexaminées depuis {checked}. Le propriétaire du projet a prolongé leur validité jusqu'au {until}. Consulter les sources avant de continuer."},
+    "de": {"review": "machine_draft_unreviewed", "text": "Evidenz seit {checked} nicht erneut geprüft. Der Projektinhaber hat die Gültigkeit bis {until} verlängert. Vor dem Fortfahren die Quellen prüfen."},
+    "it": {"review": "machine_draft_unreviewed", "text": "Evidenze non più riesaminate dal {checked}. Il titolare del progetto ha prorogato la validità fino al {until}. Consultare le fonti prima di continuare."},
+    "ru": {"review": "machine_draft_unreviewed", "text": "Доказательные данные не пересматривались с {checked}. Владелец проекта продлил срок действия до {until}. Перед продолжением проверьте источники."},
+    "ja": {"review": "machine_draft_unreviewed", "text": "{checked} 以降、エビデンスは再確認されていません。プロジェクト責任者が有効期限を {until} まで延長しました。続行する前に出典を確認してください。"},
+    "ko": {"review": "machine_draft_unreviewed", "text": "{checked} 이후 근거가 다시 검토되지 않았습니다. 프로젝트 책임자가 유효 기간을 {until}까지 연장했습니다. 계속하기 전에 출처를 확인하십시오."},
+    "hi": {"review": "machine_draft_unreviewed", "text": "{checked} के बाद से साक्ष्य की दोबारा समीक्षा नहीं हुई है। परियोजना के स्वामी ने वैधता {until} तक बढ़ाई है। आगे बढ़ने से पहले स्रोत देखें।"},
+    "tr": {"review": "machine_draft_unreviewed", "text": "Kanıtlar {checked} tarihinden beri yeniden incelenmedi. Proje sahibi geçerliliği {until} tarihine kadar uzattı. Devam etmeden önce kaynaklara bakın."},
+    "id": {"review": "machine_draft_unreviewed", "text": "Bukti belum ditinjau ulang sejak {checked}. Pemilik proyek memperpanjang masa berlakunya hingga {until}. Periksa sumber sebelum melanjutkan."},
+    "ar": {"review": "machine_draft_unreviewed", "text": "لم تُراجَع الأدلة مجددًا منذ ({checked}). مدّد مالك المشروع صلاحيتها حتى ({until}). يُرجى مراجعة المصادر قبل المتابعة."}
+  }
+}

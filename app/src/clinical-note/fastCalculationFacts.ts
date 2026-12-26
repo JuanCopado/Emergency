@@ -1,3 +1,4 @@
+import {numericText} from '../lib/clinicalNumber';
 import type { CaseCalculation } from '../lib/caseMemory';
 import type { FlowFacts } from './types';
 
@@ -20,4 +21,4 @@ export function fastFlowParameters(calculations: CaseCalculation[]): Parameters 
 }
 
 /** One discharge-draft line per carried calculation. */
-export const fastCalculationLine = (item: CaseCalculation) => `FAST ${item.name}: ${item.value} ${item.unit ?? 'points'}`;
+export const fastCalculationLine = (item: CaseCalculation) => `FAST ${item.name}: ${item.value} ${item.unit ?? 'points'}${item.numeric_provenance?' · '+Object.entries(item.numeric_provenance).map(([key,value])=>key+': '+numericText(value)+' '+value.unit+' (original '+(value.origin.kind==='decimal_control'?'decimal control':value.origin.raw)+')').join('; '):''}`;

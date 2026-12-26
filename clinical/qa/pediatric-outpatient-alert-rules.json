@@ -241,12 +241,12 @@
     {
       "id": "rizatriptan-propranolol",
       "drug": "rizatriptan",
-      "severity": "ALERT",
+      "severity": "STOP",
       "medications": [
         "propranolol"
       ],
       "message": "Propranolol substantially increases rizatriptan exposure.",
-      "action": "Use the product-specific reduced 5 mg regimen and review pediatric appropriateness; do not use the standard 10 mg band.",
+      "action": "Do not use the standard band with propranolol. Verify the product and seek specialist review.",
       "source_url": "https://www.medicines.org.uk/emc/product/14472/smpc"
     },
     {
@@ -259,6 +259,31 @@
       "message": "Aluminium/magnesium antacids can reduce fexofenadine absorption.",
       "action": "Separate administration according to the exact product SmPC.",
       "source_url": "https://www.medicines.org.uk/"
+    },
+    {
+      "id": "mebendazole-metronidazole",
+      "drug": "mebendazole",
+      "severity": "STOP",
+      "medications": [
+        "metronidazole",
+        "metronidazol"
+      ],
+      "message": "Avoid mebendazole with metronidazole due to possible severe skin reactions.",
+      "action": "Review interacting medicines and select another regimen.",
+      "source_url": "https://www.medicines.org.uk/emc/product/975/smpc"
+    },
+    {
+      "id": "praziquantel-rifampicin",
+      "drug": "praziquantel",
+      "severity": "STOP",
+      "medications": [
+        "rifampin",
+        "rifampicin",
+        "rifampicina"
+      ],
+      "message": "Praziquantel with rifampicin is contraindicated.",
+      "action": "Review interacting medicines and select another regimen.",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=34ce1cdd-648e-4f1e-8512-bf3d4cc22eb9"
     }
   ],
   "condition_rules": [

@@ -184,7 +184,10 @@ export default function ClinicalGuides() {
   const status = (quickGuide?.status ?? canonicalGuide?.status ?? 'yellow') as GuideStatus;
   const sourceModule = quickGuide?.sourceModule ?? canonicalGuide?.id ?? id;
   const sourcePath = quickGuide?.sourcePath ?? canonicalGuide?.sourcePath ?? '';
-  const reviewedAt = path?.checked ?? (fr?undefined:quickGuide?.reviewedAt) ?? tr('según repositorio actual','conforme o repositório atual','current repository');
+  const metadata = canonicalGuide && decisionPaths[canonicalGuide.id as keyof typeof decisionPaths];
+  const printReview = metadata && 'printReviewLabel' in metadata ? metadata : undefined;
+  const reviewedGuide = printReview ?? path;
+  const reviewedAt = reviewedGuide?.checked ?? (fr?undefined:quickGuide?.reviewedAt) ?? tr('según repositorio actual','conforme o repositório atual','current repository');
   const format = quickGuide ? 'algorithm' : (canonicalGuide?.format ?? 'guide');
   const formatLabel = fr ? 'Fiche de révision' : diagram ? tr('Algoritmo visual','Algoritmo visual','Flowchart') : quickGuide ? tr('Algoritmo rápido + módulo completo','Algoritmo rápido e módulo completo','Quick algorithm and full module') : format === 'algorithm' ? tr('Algoritmo','Algoritmo','Algorithm') : format === 'procedure' ? tr('Procedimiento','Procedimento','Procedure') : tr('Guía clínica','Guia clínico','Clinical guide');
 
@@ -215,7 +218,7 @@ export default function ClinicalGuides() {
           </div>
           <div className="mt-3 grid gap-1 text-xs text-slate-600 sm:grid-cols-2">
             <p hidden><strong>{tr('Módulo fuente:','Módulo de origem:','Source module:')}</strong> {sourceModule}</p>
-            <p><strong>{tr('Revisión:','Revisão:','Review:')}</strong> {reviewedAt}</p>
+            <p><strong>{tr('Revisión:','Revisão:','Review:')}</strong> {reviewedAt}{printReview?.printReviewLabel && ' · '+printReview.printReviewLabel}</p>
             <p><strong>{tr('Formato:','Formato:','Format:')}</strong> {formatLabel}</p>
           </div>
         </header>}
@@ -252,7 +255,7 @@ export default function ClinicalGuides() {
         ) : null}
 
 
-        {canonicalGuide ? <GuideReader hideEnergy={id==='asystole-pea'} guide={canonicalGuide} lang={lang} /> : null}
+        {canonicalGuide ? <GuideReader hideEnergy={id==='asystole-pea'} guide={canonicalGuide} lang={lang} printOpenSource={Boolean(printReview)} /> : null}
         <CountryReferences key={id} moduleId={id} />
         {canonicalGuide?.id === 'arrhythmias-cardiac-arrest' ? <ResuscitationCircuits base="/guides" /> : null}
         {canonicalGuide && <ChestPainCircuits moduleId={canonicalGuide.id} base="/guides" />}

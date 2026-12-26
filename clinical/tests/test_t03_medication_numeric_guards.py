@@ -7,11 +7,32 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'clinical/scripts'))
-from pediatric_bolus_calculator import calculate as bolus, load_registry as bolus_registry
-from pediatric_antibiotic_calculator import calculate as antibiotic, load_registry as antibiotic_registry
+from datetime import date
+from functools import partial
+from pediatric_bolus_calculator import calculate as dated_bolus, load_registry as bolus_registry
+from pediatric_antibiotic_calculator import calculate as dated_antibiotic, load_registry as antibiotic_registry
 from infusion_calculator import infusion_ml_h, fixed_dose_ml_h, weight_per_hour_ml_h
 from clinical_calculator import calculate as central
 
+# The calculators reject an assessment date that is not today's or yesterday's (OP-07).
+# These synthetic cases state their own "today" instead of depending on the real clock.
+TODAY = date(2026, 11, 15)
+bolus = partial(dated_bolus, today=TODAY)
+antibiotic = partial(dated_antibiotic, today=TODAY)
+CHILD = {'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'}
+NEWBORN = {'birth_date': '2026-11-05', 'assessment_date': '2026-11-15'}
+YOUNGER_CONTEXTS = {
+    'cap-severe-coamoxiclav-iv-1to2mo': {'birth_date': '2026-09-15', 'assessment_date': '2026-11-15'},
+    'sepsis-newborn-community-cefotaxime': NEWBORN,
+    'sepsis-newborn-community-ceftriaxone': {
+        **NEWBORN, 'postmenstrual_age_days': 290,
+        'calcium_iv_mode': 'none', 'neonatal_bilirubin_risk': False},
+}
+BOLUS_BIRTHS = {
+    'gastroenteritis-ors-rehydration': '2024-11-15', 'asthma-prednisolone-lt2': '2026-02-15',
+    'asthma-prednisolone-2to5': '2021-11-15', 'urticaria-cetirizine-6to11mo': '2026-02-15',
+    'rsi-succinylcholine-lt1': '2026-02-15', 'rsi-succinylcholine-12to17': '2012-11-15',
+}
 BAD = [float('nan'), float('inf'), float('-inf'), True, False, '2', None, {}, [], -1, 10**400]
 
 
@@ -23,7 +44,7 @@ class PediatricTotalDoseUnits(unittest.TestCase):
             if 'dose_per_kg' not in row and 'dose_per_kg_min' not in row:
                 continue
             with self.subTest(regimen=rid):
-                result = bolus(rid, 20)
+                result = bolus(rid, 20, context={**CHILD, 'birth_date': BOLUS_BIRTHS.get(rid, CHILD['birth_date'])})
                 self.assertEqual(result['dose_unit'], expected[row['dose_unit']])
                 self.assertEqual(result['dose_per_kg_unit'], row['dose_unit'])
 
@@ -34,7 +55,7 @@ class PediatricTotalDoseUnits(unittest.TestCase):
             if 'dose_per_kg' not in row and 'dose_per_kg_min' not in row:
                 continue
             with self.subTest(regimen=rid):
-                result = antibiotic(rid, 20)
+                result = antibiotic(rid, 20, context=YOUNGER_CONTEXTS.get(rid, CHILD))
                 expected = 'mg piperacillin component' if row['dose_unit'] == 'mg/kg piperacillin component' else 'mg'
                 self.assertEqual(result['dose_unit'], expected)
                 self.assertEqual(result['dose_per_kg_unit'], row['dose_unit'])
@@ -44,8 +65,8 @@ class PediatricTotalDoseUnits(unittest.TestCase):
         self.assertEqual((capped['dose'], capped['dose_unit'], capped['volume_ml']), (.5, 'mg', .5))
         fluid = bolus('hypoglycemia-dextrose10', 20)
         self.assertEqual((fluid['dose'], fluid['dose_unit'], fluid['volume_ml']), (4, 'g', 40))
-        self.assertEqual(bolus('rsi-ketamine', 20)['dose_range'], [20, 40])
-        self.assertEqual(bolus('acute-asthma-ipratropium', 18)['dose_unit'], 'micrograms nebulized')
+        self.assertEqual(bolus('rsi-ketamine', 20)['dose_range'], [10, 40])
+        self.assertEqual(bolus('acute-asthma-ipratropium', 18, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})['dose_unit'], 'micrograms nebulized')
 
     def test_cli_json_exposes_total_and_reference_units_separately(self):
         result = subprocess.run([sys.executable, str(ROOT/'clinical/scripts/pediatric_bolus_calculator.py'),

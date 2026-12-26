@@ -51,8 +51,16 @@ from sodium_water_balance import calculate as sodium_water_balance
 from acid_base_hyperglycemia import calculate as acid_base_hyperglycemia
 from respiratory_support import calculate as respiratory_support
 from pediatric_pump_table import pump_table as pediatric_pump_table
-from pediatric_bolus_calculator import calculate as pediatric_bolus_calculate, calculate_with_selected_concentration as pediatric_bolus_with_concentration
-from pediatric_antibiotic_calculator import calculate as pediatric_antibiotic_calculate
+from pediatric_bolus_calculator import calculate as dated_pediatric_bolus_calculate, calculate_with_selected_concentration as dated_pediatric_bolus_with_concentration
+from pediatric_antibiotic_calculator import calculate as dated_pediatric_antibiotic_calculate
+# The calculators reject an assessment date that is not today's or yesterday's (OP-07).
+# These synthetic cases state their own "today" instead of depending on the real clock.
+from datetime import date as _assessment_day
+from functools import partial as _dated
+PEDIATRIC_TODAY = _assessment_day(2026, 11, 15)
+pediatric_bolus_calculate = _dated(dated_pediatric_bolus_calculate, today=PEDIATRIC_TODAY)
+pediatric_bolus_with_concentration = _dated(dated_pediatric_bolus_with_concentration, today=PEDIATRIC_TODAY)
+pediatric_antibiotic_calculate = _dated(dated_pediatric_antibiotic_calculate, today=PEDIATRIC_TODAY)
 from pediatric_blood_product_calculator import (
     trauma_rbc_ml as pediatric_trauma_rbc_ml,
     stable_rbc_ml as pediatric_stable_rbc_ml,
@@ -132,6 +140,22 @@ from core_scores_block13_toxicology import evaluate_rumack_matthew, evaluate_hun
 
 
 class ModularCoreTests(unittest.TestCase):
+    def test_utc_evidence_dates_keep_future_and_overdue_guards(self):
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        import check_evidence_registry as checks
+        instant = datetime(2026, 12, 15, 3, 1, tzinfo=timezone.utc)
+        with patch("audit_evidence_coverage.datetime", wraps=datetime) as clock:
+            clock.now.return_value = instant
+            self.assertEqual(audit_evidence_coverage(ROOT)["audit_date"], "2026-12-15")
+            clock.now.assert_called_once_with(timezone.utc)
+        with patch.object(checks, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = instant
+            self.assertEqual(checks.days_since("2026-12-15"), 0)
+            clock.now.assert_called_once_with(timezone.utc)
+            self.assertEqual(checks.days_since("2026-12-16"), -1)
+            self.assertEqual(checks.days_since("2026-11-14"), 31)
+
     def test_all_declared_high_risk_modules_have_evidence_records(self):
         result = audit_evidence_coverage(ROOT)
         self.assertEqual(result['errors'], [])
@@ -186,11 +210,67 @@ class ModularCoreTests(unittest.TestCase):
         aorta = ' '.join(load(ROOT, 'acute-aortic-syndrome').split())
         tamponade = ' '.join(load(
             ROOT, 'cardiac-tamponade-pericardial-emergency').split())
-        for invariant in ('SCAI stage', '8 mg to a final volume of 100 mL = 80 micrograms/mL',
-                          '250 mg/100 mL = 2,500 micrograms/mL',
-                          'Do not give automatic large fluid boluses',
-                          'temporary mechanical circulatory support reflexively'):
+        for invariant in ('SCAI stage', 'Do not give automatic large fluid boluses',
+                          'temporary mechanical circulatory support reflexively',
+                          'use `vasoactive-inotrope-infusions` as the single source'):
             self.assertIn(invariant, shock)
+        # Owner decision D3 (2026-12-17): the duplicated norepinephrine/dobutamine recipes live only in the infusion module.
+        for retired in ('8 mg to a final volume of 100 mL = 80 micrograms/mL',
+                        '250 mg/100 mL = 2,500 micrograms/mL', 'Pump rate = dose'):
+            self.assertNotIn(retired, shock)
+        infusions = ' '.join(load(ROOT, 'vasoactive-inotrope-infusions').split())
+        for source in ('8 mg/100 mL = 80 micrograms/mL', '250 mg to a final volume of 100 mL = 2,500 micrograms/mL'):
+            self.assertIn(source, infusions)
+        # Owner decisions D5/D6 (2026-12-17): local 100 micrograms/mL stays blocked; epinephrine infusion off-label in Spain.
+        self.assertIn('stays BLOCKED for pump use until the INFARMED', infusions)
+        self.assertIn('Off-label in Spain', infusions)
+        # Owner decision of 22/12/2026 (#209, comments 7970351916 and 7970624607): the epinephrine 40 micrograms/mL block is lifted, with its limits.
+        for lifted in ('Local epinephrine 40 micrograms/mL — block lifted (owner decision 2026-12-22)',
+                       'which approves neither a dose nor clinical use',
+                       'no beyond-use time in hours was located for this mixture',
+                       'epinephrine in solution deteriorates rapidly on contact with air or light (US premixed bag label, DailyMed 61b0e2a2, section 11)',
+                       'The local norepinephrine 100 micrograms/mL preparation remains blocked'):
+            self.assertIn(lifted, infusions)
+        for retired in ('BLOCKED pending pharmacy', 'owner-blocked epinephrine', 'at the blocked 40 micrograms/mL'):
+            self.assertNotIn(retired, infusions)
+        # D2: ESC HF 2026 Table 10 cited for referral only, without turning class IIa/III into indications or prohibitions.
+        for cited in ('Table of Recommendations 10', 'class IIa, level B1', 'class III, level B1', 'no device selection'):
+            self.assertIn(cited, shock)
+        # D2-P1/P2 (2026-12-17): the drug figures live only in vasoactive-inotrope-infusions; cardiogenic-shock keeps only the qualitative text.
+        for retired in ('0.02--0.1 micrograms/kg/min', '2.5--5 micrograms/kg/min', '3 mL/h with', '4.8 mL/h', '9.6 mL/h',
+                        'Provisional figures retained here', 'not a milrinone dose', '80 kg'):
+            self.assertNotIn(retired, shock)
+        for kept in ('Titrate every 2--5 minutes', 'often initially MAP at least 65 mm Hg',
+                     'stop or reduce for tachyarrhythmia, ischemia or worsening hypotension',
+                     'Milrinone is not a default substitute in hypotensive or renally impaired patients',
+                     'starting dose range and the pump-rate formula: use `vasoactive-inotrope-infusions` as the single source',
+                     'no dose, mixture or pump-rate figure is kept in this section'):
+            self.assertIn(kept, shock)
+        self.assertIn('Draft reference start 0.05--0.1 micrograms/kg/min, individualized', infusions)
+        self.assertIn('Label: start 0.5--1 micrograms/kg/min', infusions)
+        self.assertIn('ACC 2025 expert consensus gives 0.05--1 micrograms/kg/min', infusions)
+        self.assertIn('ESC 2026 heart-failure guidelines (Supplementary Table S16) give 0.2--1.0 micrograms/kg/min', infusions)
+        # P3: the off-label notice missing from the calculator is a release blocker of the infusion module.
+        self.assertIn('Release blocker (owner decision 2026-12-17):**', infusions)
+        # P4: children are routed to pediatric-shock from cardiogenic-shock too.
+        self.assertIn('Referral for age under 18 (owner decision 2026-12-17):** children are routed to `pediatric-shock`', shock)
+        # m-1, m-2: journal named; class III stated as a recommendation against use.
+        self.assertIn('Eur Heart J 2026;47(38):5346-5457', shock)
+        self.assertIn('class III, level B1: a recommendation against its use, because of risk of harm', shock)
+        self.assertNotIn('at risk of harm', shock)
+        # m-5: only what the source reconciliation verified for the AEMPS labels.
+        self.assertIn('only section 4.1 (indications) was checked', infusions)
+        self.assertNotIn('the AEMPS labels cited in the 2026-12-17', infusions)
+        # m-4: sources actually reviewed for the practice statements.
+        self.assertIn('in the sources reviewed (SSC 2026, ERC 2025 ALS and the ESICM 2014 consensus; no trauma guideline was consulted)',
+                      ' '.join(load(ROOT, 'undifferentiated-shock').split()))
+        # m-6: the registry note no longer calls the retained figures pump-ready examples.
+        import json as _json
+        note = _json.loads((ROOT.parent / 'clinical/references/evidence-registry.json').read_text(encoding='utf8'))['modules']['cardiogenic-shock']['note']
+        self.assertNotIn('pump-ready examples', note)
+        self.assertIn('keeps no drug dose, mixture or pump-rate figure', note)
+        # D7 (2026-12-17): pregnancy or pregnancy-related cause is routed to obstetric-emergencies.
+        self.assertIn('pregnancy or a pregnancy-related cause is routed to `obstetric-emergencies`', shock)
         for invariant in ('ESC 2024 anti-impulse targets: HR at most 60/min', 'SBP below 120 mm Hg',
                           '2 g to a final volume of 100 mL = 20 mg/mL',
                           'Never start a pure vasodilator before impulse control',
@@ -234,11 +314,31 @@ class ModularCoreTests(unittest.TestCase):
         ich = ' '.join(load(ROOT, 'spontaneous-intracerebral-hemorrhage').split())
         cord = ' '.join(load(ROOT, 'acute-spinal-cord-compression').split())
         cauda = ' '.join(load(ROOT, 'cauda-equina-conus-emergency').split())
-        for invariant in ('maintain 130--150 mm Hg',
-                          'lowering below 130 mm Hg can be harmful',
+        self.assertNotIn('maintain 130--150 mm Hg', ich)
+        for invariant in ('presenting with SBP 140--220 mm Hg',
+                          'aim for SBP 130--140 mm Hg within 30--60 minutes of starting treatment',
+                          'Treat 130 mm Hg as the stop-treatment threshold',
+                          'by less than 30% initially (160--180 mm Hg)',
+                          'must not be transferred to traumatic intracranial hemorrhage',
                           '20 mg to a final volume of 100 mL = 0.2 mg/mL',
                           'Do not give platelet transfusion routinely',
-                          'Do not use corticosteroids to treat elevated ICP'):
+                          'Do not use corticosteroids to treat elevated ICP',
+                          'within 60 minutes of emergency department arrival (COR 2a, LOE C-LD)',
+                          'or hematoma volume ≥15 mL, obtain urgent neurosurgical evaluation',
+                          'Do not rely on external ventricular drainage alone in cerebellar ICH',
+                          'withdrawal of medical support for at least 48 hours',
+                          'Supratentorial surgery is a specialist decision, never an automatic order',
+                          'lobar ICH of 30--80 mL with GCS 5--14, age <80 years'):
+            self.assertIn(invariant, ich)
+        self.assertNotIn('above about 15 mL', ich)
+        # HIC-04 to HIC-09, owner-accepted wording of 2026-12-25.
+        for invariant in ('lobar ICH at age <70 years, deep or posterior fossa ICH at age <45 years',
+                          'neuroimaging ≤25 min, anticoagulation reversal ≤60 min, neurosurgical consultation ≤60 min and first antihypertensive ≤60 min',
+                          'supratentorial ICH ≥20 mL, intraventricular hemorrhage or infratentorial ICH (COR 2a, LOE B-NR)',
+                          'no thrombolytic regimen is given here',
+                          'medium-to-high risk on a standardized score such as 2HELPS2B (COR 2b, LOE C-LD). No agent or dose is selected here',
+                          'None is a routine treatment; no dose is given here',
+                          'a single intravenous dose of ceftriaxone within 12 hours of intubation may be reasonable'):
             self.assertIn(invariant, ich)
         for invariant in ('dexamethasone 16 mg', 'within 24 hours',
                           '75--80 mm Hg', '90--95 mm Hg', '3--7 days',
@@ -249,6 +349,58 @@ class ModularCoreTests(unittest.TestCase):
                           'Do not use a nominal 48-hour window',
                           'Do not give dexamethasone routinely'):
             self.assertIn(invariant, cauda)
+
+    def test_respiratory_reference_review_20261224(self):
+        rsi = ' '.join(load(ROOT, 'airway-rsi').split())
+        copd = ' '.join(load(ROOT, 'copd-exacerbation').split())
+        ards = ' '.join(load(ROOT, 'acute-respiratory-failure').split())
+        for invariant in ('ketamine 1--2 mg/kg IV, etomidate 0.2--0.3 mg/kg IV',
+                          'do not assume that ketamine protects blood pressure',
+                          '22.1% versus 17.0%; difference 5.1 percentage points, 95% CI 1.9 to 8.3',
+                          'This line selects neither drug and changes no dose',
+                          'Safety note, not a trial recommendation'):
+            self.assertIn(invariant, rsi)
+        self.assertNotIn('GOLD 2026', copd)
+        for invariant in ('GOLD 2027 advises against routine high SABA doses: one nebulized dose hourly for 2--3 doses',
+                          '40 mg PO once daily for 5 days',
+                          'at most 5 days recommended for responding outpatients (GOLD 2027)',
+                          'describes the supporting evidence as still weak',
+                          'Safety note, not printed as such in GOLD'):
+            self.assertIn(invariant, copd)
+        self.assertEqual(ards.count('Superseded by ATS 2024 and ESICM 2023, below.'), 2)
+        for invariant in ('recommends against prolonged maneuvers in moderate to severe ARDS (strong, moderate certainty)',
+                          'in sessions of 16 consecutive hours or more (strong, high)',
+                          'that meets the EOLIA trial criteria, in an ECMO center',
+                          'Differences shown without choosing between them'):
+            self.assertIn(invariant, ards)
+
+    def test_infection_shock_reference_review_20261224(self):
+        sepsis, soft, uro, trauma = (' '.join(load(ROOT, module).split()) for module in
+                                     ('sepsis-shock', 'soft-tissue-infections', 'urologic-emergencies', 'trauma-major-hemorrhage'))
+        for invariant in ('consider at least 30 mL/kg IV crystalloid in the first 3 hours',
+                          'actual body weight, or with adjusted or ideal body weight when BMI is >30 kg/m2 (SSC 2026)',
+                          'SSC 2026 suggests 0.9% saline when sepsis coexists with traumatic brain injury',
+                          'median difference -1108 mL, 95% CI -1395 to -850',
+                          'This line selects neither strategy',
+                          'does not cancel its suggestion of at least 30 mL/kg'):
+            self.assertIn(invariant, sepsis)
+        for invariant in ('at least within the first 12 h after admission',
+                          'Later pathway from the same societies: 3A-ST32, 6 h.',
+                          '"as soon as possible, but at least within the first 6 h after admission"',
+                          '6 h is an outer limit, not a permitted wait, and replaces the 12 h of 3A-ST07'):
+            self.assertIn(invariant, soft)
+        for invariant in ('prepare exploration; imaging must not delay it',
+                          'use it to grade risk, not to exclude torsion',
+                          'elapsed time alone does not rule out a viable testis',
+                          '24 h is the study cut-off, not a permitted wait'):
+            self.assertIn(invariant, uro)
+        self.assertNotIn('EAU', uro)
+        for invariant in ('within 3 hours of injury: **1 g IV over 10 min, followed by 1 g IV over 8 h**',
+                          'neither showed superiority over blood components',
+                          'adjusted OR 1.24, 95% CI 0.87--1.76',
+                          'exploratory; the guideline window remains 3 h',
+                          'do not withhold it between 90 min and 3 h'):
+            self.assertIn(invariant, trauma)
 
     def test_v121_iv_antihypertensive_alternatives(self):
         selection = ' '.join(load(ROOT, 'iv-antihypertensive-selection').split())
@@ -278,18 +430,25 @@ class ModularCoreTests(unittest.TestCase):
         rhabdo = ' '.join(load(ROOT, 'rhabdomyolysis').split())
         suicide = ' '.join(load(ROOT, 'suicide-risk').split())
         self.assertIn('not a generic treatment', sah)
+        for invariant in ('acute symptomatic hydrocephalus, perform urgent CSF diversion',
+                          'Safety note: do not use lumbar drainage or lumbar puncture with obstructive hydrocephalus, significant cerebral edema or a space-occupying hematoma',
+                          'perform emergency clot evacuation to reduce mortality',
+                          'primary coiling is preferred over clipping',
+                          'Do not give statins or intravenous magnesium routinely',
+                          'This does not replace the AHA/ASA 2023 warning above against phenytoin'):
+            self.assertIn(invariant, sah)
         self.assertIn('never allow cultures, lumbar puncture or CT to delay', meningitis)
         self.assertIn('at least three appropriately collected blood-culture sets', endocarditis)
         self.assertIn('do not perform urgent ERCP routinely', pancreatitis)
         self.assertIn('transplant-capable liver center at first recognition', liver)
         self.assertIn('only when a reliable validated assessment', withdrawal)
-        self.assertIn('Do not use bicarbonate, mannitol or loop diuretics routinely', rhabdo)
+        self.assertIn('Do not use bicarbonate, mannitol or loop diuretics to prevent rhabdomyolysis-associated AKI', rhabdo)
         self.assertIn('Do not use a risk scale', suicide)
 
     def test_every_manifest_module_resolves(self):
         manifest, errors = validate(ROOT)
         self.assertEqual(errors, [])
-        self.assertEqual(len(manifest), 131)
+        self.assertEqual(len(manifest), 132)
         for module_id in manifest:
             self.assertIn(f"\n## {module_id}\n", load(ROOT, module_id))
 
@@ -395,7 +554,7 @@ class ModularCoreTests(unittest.TestCase):
                           '10 mmol/L in the first 24 hours', 'relowering strategy'):
             self.assertIn(invariant, sodium)
         for invariant in ('calcium gluconate 10% 30 mL',
-                          'soluble insulin 10 units IV plus glucose 25 g',
+                          'soluble insulin 10 units in glucose 25 g by IV infusion',
                           '50 mL/h for 5 hours', 'Never IV-push potassium'):
             self.assertIn(invariant, potassium)
         self.assertIn('8 mmol IV over 10 min', calcium)
@@ -457,6 +616,163 @@ class ModularCoreTests(unittest.TestCase):
                           'Do not use anion gap or urine ketones alone'):
             self.assertIn(invariant, module)
 
+    def test_january_batch_8_paediatric_2026_evidence(self):
+        # Owner decisions SEP-PED-01/02, PCR-PED-01, TRA-PED-01, SDRA-PED-01, LAC-01, ITU-01, ENC-01, ONC-01, ARR-PED-01, TOX-PED-01 (2026-12-25).
+        def line(module, start):
+            found = [l for l in load(ROOT, module).splitlines() if l.startswith(start)]
+            self.assertEqual(len(found), 1, start)
+            return found[0]
+        other = '- Other guideline position (not selected over the preceding lines): '
+        dose = r'\d\s*(mg|mcg|µg|g|mL|J)(/kg|/h)?\b'
+        # Trial data never replace the guideline positions, and stress-dose steroids are kept.
+        fluid = line('pediatric-sepsis', '- **3H-SE09 | PRoMPT BOLUS')
+        for invariant in ('study data, not a recommendation', 'The SSC 2026 preference above is unchanged.', 'Do not delay a needed bolus to obtain balanced fluid.'):
+            self.assertIn(invariant, fluid)
+        steroid = line('pediatric-sepsis', '- **3H-SE10 | RESPOND')
+        for invariant in ('stress-dose hydrocortisone must not be withheld', 'Trial regimens are not executable here.'):
+            self.assertIn(invariant, steroid)
+        self.assertNotRegex(steroid, dose)
+        # Conflicting guidelines stay labelled side by side, without choosing one.
+        ilcor = line('pediatric-cardiac-arrest', other + '**3G-CA36 |')
+        for invariant in ('at least 24 h of temperature control and at least 72 h avoiding fever (3G-CA25, 3G-CA34)', 'do not combine them',
+                          'The adrenaline dose and interval above are unchanged.',
+                          # PCR-PED-02: provenance, reason for the two protocols, and ventilation.
+                          'May 2026 pre-publication manuscript with line numbers, compared on 2026-12-25 with the final text on the journal web page (PDF not seen)', 'manuscript p. 88, 92, 95–96, 101–102',
+                          'does not show superiority of either temperature target and is insufficient to recommend alternative durations',
+                          'to avoid hypoventilation (good practice statement)', 'no evidence to make a recommendation on the upper limit for ventilation rate'):
+            self.assertIn(invariant, ilcor)
+        trauma = line('pediatric-major-trauma', other + '**3I-MT17 |')
+        for invariant in ('Empirical bilateral decompression is not recommended without suspected thoracic trauma.', 'ERC 2025 differs on decompression (3I-MT04, 3I-MT12)',
+                          'one criterion alone is not enough here', 'as a separate criterion for stopping, known predictors of very low probability of survival',
+                          'none of those predictors alone is used here as a reason to stop', 'balanced against transfer to a proximate trauma centre', 'They do not cover hypothermia, drowning or arrest from a medical cause.'):
+            self.assertIn(invariant, trauma)
+        rhythm = line('pediatric-arrhythmias', other + '**3G-AR25 |')
+        for invariant in ('A decompensated child is cardioverted without waiting for these steps (3G-AR09).', 'or amiodarone if procainamide is not available',
+                          'should not be given as a direct IV bolus or over less than 30 min', 'RCUK V6 prints over more than 20 min before the third cardioversion (3G-AR14); both are shown and neither is selected.'):
+            self.assertIn(invariant, rhythm)
+        self.assertNotRegex(rhythm, dose)
+        charcoal = line('pediatric-toxicology', '- Other guideline position (not selected over the preceding line): **activated charcoal timing')
+        self.assertIn('It does not authorise charcoal with an unprotected airway.', charcoal)
+        self.assertIn('usually within **1--2 h**', load(ROOT, 'pediatric-toxicology'))
+        self.assertIn('It does not test either technique as rescue', line('pediatric-acute-respiratory-support', '- **Prone positioning and high-frequency oscillation'))
+        # Prevalence figures do not shorten the febrile-infant pathway.
+        self.assertIn('so urine evaluation is unchanged', line('febrile-infant-0-90-days', '- **60--90 days, prevalence 2026**'))
+        self.assertIn('A positive test does not cancel the age-based evaluation or the urine test.', line('febrile-infant-0-90-days', '- **Positive respiratory viral test'))
+        # The AAP guideline is announced, not incorporated.
+        urine = line('pediatric-outpatient-medications', '- **Infección urinaria de 8 días a 5 años, guía AAP 2026**')
+        for invariant in ('**no está incorporada**', 'no cambia la duración de ninguna pauta del registro', 'No autoriza tratamiento oral en el lactante pequeño febril', '72 h desde el inicio de los síntomas'):
+            self.assertIn(invariant, urine)
+        self.assertIn('never delays aciclovir, antibacterials or seizure control', line('pediatric-cns-infection', '- **Consider infectious and autoimmune encephalitis in parallel**'))
+        stopping = line('pediatric-hematology-oncology-emergencies', '- **Stopping empirical antibiotics')
+        self.assertIn('first-dose timing above is unchanged', stopping)
+        self.assertIn('ANC <0.5 x10^9/L expected to last at least 7 more days', stopping)
+
+    def test_january_batch_7_unread_corrections_and_2026_evidence(self):
+        # Owner decisions COR-01, OFT-01, ACI-01, PCR-01, PCR-02, TCE-01, HEM-01, NCP-01 and VAS-01 (2026-12-25).
+        line = lambda text, start: next(l for l in text.splitlines() if l.startswith(start))
+        # Owner decisions COR-02 and COR-03 (2026-12-25): the ten corrections were read by a single reader.
+        read_start = '- **Published corrections read (single reader, publisher pages, 25/12/2026):**'
+        af_corrections = ('10.1161/CIR.0000000000001207', '10.1161/CIR.0000000000001218', '10.1161/CIR.0000000000001263')
+        read = line(load(ROOT, 'arrhythmias-cardiac-arrest'), read_start)
+        for doi in ('10.1016/j.jacc.2016.11.014', '10.1161/CIR.0000000000000721', *af_corrections,
+                    '10.1161/CIR.0000000000000614', '10.1093/eurheartj/ehac075'):
+            self.assertIn(doi, read)
+        self.assertIn('None lists a change to F02 Table 8 or F04 Table 7, or to any statement cited here.', read)
+        self.assertIn('F04 is the accepted manuscript.', read)
+        self.assertIn('The anomalous entries marked below are not corrected by them.', read)
+        arrhythmias = load(ROOT, 'arrhythmias-cardiac-arrest')
+        for anomaly in ('`IV: 5-10 mg qd 15-30 min`: **as printed; anomalous unit; not executable**',
+                        '`≥2.0 mmol/L` is **as printed; anomalous unit; not executable**',
+                        'the missing word in the bolus sentence is left unresolved'):
+            self.assertIn(anomaly, arrhythmias)
+        adult = line(load(ROOT, 'adult-arrhythmias'), read_start)
+        for doi in ('10.1093/eurheartj/ehaf306', *af_corrections, '10.1093/eurheartj/ehz827'):
+            self.assertIn(doi, adult)
+        device = line(load(ROOT, 'device-complications'), '- **Published correction read (single reader, publisher page, 25/12/2026):**')
+        self.assertIn('10.1093/eurheartj/ehac075', device)
+        for text in (adult, device):
+            self.assertIn('change to any statement cited here.', text)
+            self.assertIn('already include', text)
+        arrest = load(ROOT, 'adult-cardiac-arrest')
+        first_aid = line(arrest, '  **First aid corrigendum 111316:**')
+        self.assertIn('naloxone is probably not effective once cardiac arrest has occurred', first_aid)
+        self.assertIn('it gives no naloxone regimen for cardiac arrest.', first_aid)
+        # Trials and ILCOR are added; the earlier guideline positions are kept.
+        self.assertIn('It does not change the cause-specific hyperkalaemic-arrest lines.', line(arrest, '- **Sodium bicarbonate, randomized evidence'))
+        self.assertIn('the guideline targets above are unchanged', line(arrest, '- **Post-ROSC oxygen strategy, randomized evidence'))
+        ilcor = line(arrest, '- **ILCOR 2026 annual summary')
+        for invariant in ('**routine thrombolytics during CPR are not recommended**',
+                          'The separate pulmonary-embolism recommendation is unchanged.',
+                          '**Hydroxyethyl starch is not recommended during CPR or after ROSC**',
+                          'the final published text was not compared'):
+            self.assertIn(invariant, ilcor)
+        self.assertIn('The full final 2026 CoSTR has not been reviewed', arrest)
+        retina = line(load(ROOT, 'ophthalmology-emergencies'), '- **IV thrombolysis within 4.5 h of central retinal artery occlusion')
+        for invariant in ('did not show benefit', 'one fatal intracranial hemorrhage', 'The doses are study interventions, not executable here.'):
+            self.assertIn(invariant, retina)
+        acid = load(ROOT, 'acid-base-emergencies')
+        self.assertIn('It supports no routine use in shock and gives no executable dose.', line(acid, '- **2R-AB25 |'))
+        self.assertIn('rather than routine administration', line(acid, '- **2R-AB26 |'))
+        # No drug dose comes from the consensus on pregnancy or on esophageal perforation.
+        brain = load(ROOT, 'traumatic-intracranial-mass-effect')
+        prefix = '- Other guideline position (not selected over the preceding line): '
+        targets = line(brain, prefix + '**2N-T51')
+        self.assertIn('they do not close 2N-T48 for pregnancy/puerperium', targets)
+        chest = line(load(ROOT, 'non-coronary-chest-pain'), '- **2X-CP38 |')
+        self.assertIn('Do not delay transfer or surgical contact.', chest)
+        for text in (line(brain, prefix + '**2N-T50'), targets, chest):
+            self.assertNotRegex(text, r'\d\s*(mg|mcg|g|mL)(/kg|/h)?\b(?!/dL)')
+        blood = load(ROOT, 'hematology-oncology')
+        self.assertIn('never delay antibiotics for this assessment', line(blood, '- **2W-HO49 |'))
+        self.assertIn('not executable as a regimen', line(blood, '- **2W-HO50 |'))
+        self.assertIn('sets no threshold; the SSC positions above are unchanged', line(load(ROOT, 'vasoactive-inotrope-infusions'), '- **2I-V071**'))
+
+    def test_january_batch_6_charcoal_window_and_burn_trials(self):
+        # Owner decisions TOX-01, TOX-02, TOX-03, QUE-01 and QUE-02 (2026-12-24).
+        tox = load(ROOT, 'toxicology')
+        for invariant in ('es apropiado hasta 6 h después de la ingesta en muchos tóxicos',
+                          'No autoriza a darlo con la vía aérea sin proteger ni anula las contraindicaciones de 2T-TX180',
+                          'It does not replace or delay digoxin-specific Fab when Fab is indicated.'):
+            self.assertIn(invariant, tox)
+        line = lambda text, start: next(l for l in text.splitlines() if l.startswith(start))
+        # The earlier positions stay in place; the 2026 notes are appended to them.
+        glycoside = line(tox, '- **2T-TX14 —')
+        self.assertIn('multiple-dose activated charcoal is not currently recommended', glycoside)
+        self.assertIn('which prints no dose or interval: not executable as a regimen', glycoside)
+        self.assertIn('The contraindications above are kept.', line(tox, '- **2T-TX180 |'))
+        lines = tox.splitlines()
+        corrigendum = next(i for i, l in enumerate(lines) if l.startswith('- **WMS 2026 corrigendum'))
+        self.assertIn('**not verified**', lines[corrigendum])
+        self.assertTrue(lines[corrigendum + 1].startswith('- **2T-TX127 |'))
+        # No charcoal dose comes from the 2026 abstract.
+        self.assertNotRegex(line(tox, '- **Plazo del carbón activado'), r'\d\s*(g|mg|mL)\b')
+        burns = load(ROOT, 'major-burns')
+        vitamin_c = line(burns, '- **High-dose IV vitamin C, VICTORY 2026')
+        for invariant in ('15.0% with vitamin C and 7.6% with placebo', 'adjusted RR 1.96, 95% CI 1.32--2.90',
+                          'do not use high-dose IV vitamin C for burn resuscitation outside a trial',
+                          'The regimen above is the study intervention, not a prescription.'):
+            self.assertIn(invariant, vitamin_c)
+        self.assertIn('sets no albumin dose or start time', line(burns, '- **Albumin during resuscitation, ABRUPT2 2026'))
+
+    def test_january_batch_5_calcium_salt_potassium_binder_and_basal_interval(self):
+        # Owner decisions CA-01, POT-01, POT-02 and CAD-01 (2026-12-24).
+        potassium = ' '.join(load(ROOT, 'potassium-emergencies').split())
+        for invariant in ('give calcium chloride 10% 10 mL IV over 5 minutes',
+                          'the UKKA dose is 6.8 mmol, not only a volume',
+                          '9.13 mEq = 4.565 mmol per 10 mL',
+                          'this line changes no dose and does not authorize a larger volume',
+                          'use sodium zirconium cyclosilicate in the emergency management of severe hyperkalemia (K at least 6.5 mmol/L; UKKA 16.6.1a, 1B)',
+                          'Binders do not replace immediate cardioprotection',
+                          'doi.org/10.1001/jamainternmed.2026.6614',
+                          "It does not change this module's 25 g regimen"):
+            self.assertIn(invariant, potassium)
+        self.assertNotRegex(potassium, r'14\.9 mL|15 mL')
+        dka = ' '.join(load(ROOT, 'diabetic-ketoacidosis-hhs').split())
+        self.assertIn('administer the subcutaneous basal insulin 2 hours before stopping IV insulin (ADA 2027 section 16, S393; the 2026 edition printed 2--4 hours)', dka)
+        self.assertNotIn('2--4 hours before stopping IV insulin (ADA 2026 section 16)', dka)
+        self.assertIn('ADA 2026 §16 DKA/HHS, S349/PDF 355 (NG): administer subcutaneous basal insulin 2--4 hours before stopping IV insulin', dka)
+        self.assertIn('**Adopted source (owner decision CAD-01, 24 December 2026):**', dka)
+
     def test_acid_base_calculator_detects_mixed_dka_physiology(self):
         result = acid_base_hyperglycemia({
             'ph': 7.10, 'pco2_mm_hg': 32, 'hco3_mmol_l': 10,
@@ -474,9 +790,11 @@ class ModularCoreTests(unittest.TestCase):
         self.assertTrue(result['dka_criteria']['all_present'])
         self.assertAlmostEqual(result['effective_serum_osmolality_mosm_kg'], 295)
         self.assertAlmostEqual(
-            result['insulin_infusion_reference']['dka_or_mixed_initial_ml_h'], 7)
+            result['insulin_infusion_reference']['dka_or_mixed_initial_units_h'], 7)
         self.assertAlmostEqual(
-            result['insulin_infusion_reference']['dka_after_glucose_below_250_ml_h'], 3.5)
+            result['insulin_infusion_reference']['dka_after_glucose_below_250_units_h'], 3.5)
+        self.assertFalse(any(key.endswith('_ml_h') for key in result['insulin_infusion_reference']))
+        self.assertIn('required', result['insulin_infusion_reference']['concentration_note'])
 
     def test_hhs_calculator_uses_all_four_domains(self):
         result = acid_base_hyperglycemia({
@@ -861,7 +1179,8 @@ class ModularCoreTests(unittest.TestCase):
             '1 J/kg',
             '4 J/kg',
             'amiodarone 5 mg/kg',
-            '25--50 mg/kg IV'
+            '**50 mg/kg IV** (max 2 g; infusion time not printed)',
+            'the RCUK V6 sheet prints **25--50 mg/kg** (max 2 g) over 10--15 min'
         ):
             self.assertIn(invariant, rhythm)
         for invariant in (
@@ -910,6 +1229,9 @@ class ModularCoreTests(unittest.TestCase):
             'cualquier médico puede activar',
             'No extender tranexámico de rutina a toda hemorragia digestiva por AOD',
             'idarucizumab 5 g IV',
+            'la dosis de 5 g contiene **4 g de sorbitol**',
+            'intolerancia hereditaria a la fructosa',
+            'Para ICH, AHA/ASA 2026',
             '400 mg IV',
             '4 mg/min durante 120 min',
             '800 mg IV',
@@ -1318,7 +1640,7 @@ class ModularCoreTests(unittest.TestCase):
         k = pediatric_bolus_calculate('severe-hypokalemia-potassium', 20)
         self.assertAlmostEqual(k['dose'], 20.0)
         rsi = pediatric_bolus_calculate('rsi-ketamine', 20)
-        self.assertEqual(rsi['dose_range'], [20.0, 40.0])
+        self.assertEqual(rsi['dose_range'], [10.0, 40.0])
 
     def test_v136_pediatric_bolus_caps_and_fixed_doses(self):
         ana = pediatric_bolus_calculate('anaphylaxis-epinephrine-im', 80)
@@ -1326,9 +1648,9 @@ class ModularCoreTests(unittest.TestCase):
         self.assertAlmostEqual(ana['volume_ml'], 0.5)
         insulin = pediatric_bolus_calculate('hyperkalemia-arrest-insulin', 150)
         self.assertAlmostEqual(insulin['dose'], 10.0)
-        mg = pediatric_bolus_calculate('acute-asthma-magnesium', 60)
+        mg = pediatric_bolus_calculate('acute-asthma-magnesium', 60, context={'birth_date': '2012-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(mg['dose_range'], [2000.0, 2000.0])
-        ipra = pediatric_bolus_calculate('acute-asthma-ipratropium', 18)
+        ipra = pediatric_bolus_calculate('acute-asthma-ipratropium', 18, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ipra['dose'], 250.0)
 
     def test_v136_pediatric_bolus_calculator_fails_closed(self):
@@ -1339,11 +1661,11 @@ class ModularCoreTests(unittest.TestCase):
 
 
     def test_v136_pediatric_analgesia_and_home_dose_registry(self):
-        para = pediatric_bolus_calculate('pain-paracetamol-po', 20)
+        para = pediatric_bolus_calculate('pain-paracetamol-po', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(para['dose'], 300.0)
-        ibu = pediatric_bolus_calculate('pain-ibuprofen-po', 20)
+        ibu = pediatric_bolus_calculate('pain-ibuprofen-po', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ibu['dose'], 200.0)
-        fent = pediatric_bolus_calculate('pain-fentanyl-intranasal', 20)
+        fent = pediatric_bolus_calculate('pain-fentanyl-intranasal', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(fent['dose'], 30.0)
         self.assertAlmostEqual(fent['volume_ml'], 0.6)
         nal = pediatric_bolus_calculate('opioid-toxicity-naloxone-initial', 20)
@@ -1369,13 +1691,13 @@ class ModularCoreTests(unittest.TestCase):
         sepsis = pediatric_antibiotic_calculate('sepsis-community-ceftriaxone', 20, context=context)
         self.assertAlmostEqual(sepsis['dose'], 1600.0)
         self.assertEqual(sepsis['frequency'], 'once daily')
-        pyelo = pediatric_antibiotic_calculate('pyelonephritis-ceftriaxone', 20)
+        pyelo = pediatric_antibiotic_calculate('pyelonephritis-ceftriaxone', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(pyelo['dose_range'], [1000.0, 1600.0])
-        gent = pediatric_antibiotic_calculate('pyelonephritis-gentamicin-initial', 20)
+        gent = pediatric_antibiotic_calculate('pyelonephritis-gentamicin-initial', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(gent['dose'], 140.0)
-        uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 20)
+        uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(uti['dose'], 80.0)
-        cellulitis = pediatric_antibiotic_calculate('cellulitis-flucloxacillin-iv', 20)
+        cellulitis = pediatric_antibiotic_calculate('cellulitis-flucloxacillin-iv', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(cellulitis['dose_range'], [250.0, 500.0])
 
     def test_v136_pediatric_antibiotic_caps_and_boundaries(self):
@@ -1388,9 +1710,9 @@ class ModularCoreTests(unittest.TestCase):
         }
         with self.assertRaisesRegex(ValueError, '^ADULT_INDICATION_REGIMEN_REQUIRED:'):
             pediatric_antibiotic_calculate('sepsis-community-ceftriaxone', 80, context=context)
-        uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 80)
+        uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 80, context={'birth_date': '2014-11-16', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(uti['dose'], 200.0)
-        meningitis = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20)
+        meningitis = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(meningitis['dose'], 2000.0)
         self.assertEqual(meningitis['frequency'], 'once daily')
         with self.assertRaises(ValueError):
@@ -1408,11 +1730,11 @@ class ModularCoreTests(unittest.TestCase):
 
 
     def test_v136_pediatric_discharge_home_use_entries(self):
-        sal = pediatric_bolus_calculate('asthma-discharge-salbutamol-pmdi', 18)
+        sal = pediatric_bolus_calculate('asthma-discharge-salbutamol-pmdi', 18, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(sal['dose'], 2.0)
-        croup = pediatric_bolus_calculate('croup-dexamethasone-severe', 20)
+        croup = pediatric_bolus_calculate('croup-dexamethasone-severe', 20, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(croup['dose'], 12.0)
-        ors = pediatric_bolus_calculate('gastroenteritis-ors-rehydration', 12)
+        ors = pediatric_bolus_calculate('gastroenteritis-ors-rehydration', 12, context={'birth_date': '2024-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ors['volume_ml'], 600.0)
 
 
@@ -1429,7 +1751,7 @@ class ModularCoreTests(unittest.TestCase):
             'replace the water deficit **over 48 h**',
             '<=0.5 mmol/L/h',
             '2.7% sodium chloride 2 mL/kg, max 100 mL, over 10--15 min',
-            '0.9% saline 10--20 mL/kg over 20--30 min',
+            '0.9% sodium chloride 10--20 mL/kg over 20--30 min',
             '24--48 h',
             '100/50/20 mL/kg/day',
             '50--80% of calculated maintenance'
@@ -1480,11 +1802,11 @@ class ModularCoreTests(unittest.TestCase):
         self.assertAlmostEqual(next(x['ml_h'] for x in k50['rows'] if x['dose'] == 0.2), 2.5)
 
     def test_v136_pediatric_meningitis_doses_are_age_specific(self):
-        cef = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20)
+        cef = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(cef['dose'], 2000.0)
-        cefotax = pediatric_antibiotic_calculate('meningitis-cefotaxime-ge2mo', 20)
+        cefotax = pediatric_antibiotic_calculate('meningitis-cefotaxime-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(cefotax['dose'], 1000.0)
-        dex = pediatric_antibiotic_calculate('meningitis-dexamethasone-ge2mo', 20)
+        dex = pediatric_antibiotic_calculate('meningitis-dexamethasone-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(dex['dose'], 3.0)
         self.assertEqual(dex['frequency'], 'every 6 hours for 4 days')
 
@@ -1522,13 +1844,13 @@ class ModularCoreTests(unittest.TestCase):
             self.assertIn(invariant, module)
 
     def test_v136_pediatric_asthma_steroid_calculations(self):
-        p1 = pediatric_bolus_calculate('asthma-prednisolone-lt2', 8)
+        p1 = pediatric_bolus_calculate('asthma-prednisolone-lt2', 8, context={'birth_date': '2026-02-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(p1['dose_range'], [8.0, 16.0])
-        p2 = pediatric_bolus_calculate('asthma-prednisolone-2to5', 20)
+        p2 = pediatric_bolus_calculate('asthma-prednisolone-2to5', 20, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(p2['dose_range'], [20.0, 30.0])
-        p3 = pediatric_bolus_calculate('asthma-prednisolone-6to11', 30)
+        p3 = pediatric_bolus_calculate('asthma-prednisolone-6to11', 30, context={'birth_date': '2016-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(p3['dose_range'], [30.0, 40.0])
-        dex = pediatric_bolus_calculate('asthma-dexamethasone', 20)
+        dex = pediatric_bolus_calculate('asthma-dexamethasone', 20, context={'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(dex['dose_range'], [6.0, 12.0])
 
 
@@ -1554,7 +1876,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v136_pediatric_transfusion_major_hemorrhage_module(self):
         module = ' '.join(load(ROOT, 'pediatric-blood-transfusion-major-hemorrhage').split())
         for invariant in (
-            'maximum about 20 mL/kg',
+            '**max. 20 mL/kg**',
             'packed red cells **10 mL/kg**',
             '15--20 mg/kg IV, max 1 g over 10 min',
             'RBC volume (mL) = weight (kg) x 0.5 x desired Hb rise (g/L)',
@@ -1656,9 +1978,9 @@ class ModularCoreTests(unittest.TestCase):
             self.assertIn(invariant, module)
 
     def test_v136_pediatric_meningitis_antibiotic_registry(self):
-        c = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20)
+        c = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(c['dose'], 2000.0)
-        v = pediatric_antibiotic_calculate('meningitis-vancomycin-pneumococcal-risk', 60)
+        v = pediatric_antibiotic_calculate('meningitis-vancomycin-pneumococcal-risk', 60, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(v['dose'], 750.0)
 
     def test_v136_croup_current_rch_maximum(self):
@@ -1670,23 +1992,35 @@ class ModularCoreTests(unittest.TestCase):
     def test_v136_pediatric_dka_core_safety(self):
         module = ' '.join(load(ROOT, 'pediatric-dka').split())
         for invariant in (
-            '10 mL/kg 0.9% sodium chloride over 30 min',
-            '1 h of IV rehydration',
-            '0.1 units/kg/h',
-            '0.05 units/kg/h',
-            '40 mmol/L KCl',
-            '10% glucose 2 mL/kg IV',
-            'mannitol 20% 0.5 g/kg IV over 20 min',
-            '3% sodium chloride 3 mL/kg IV over 15 min'
+            '10.1159/hrp/adaag078', 'Do not use the adult DKA/HHS pathway',
+            '0.9% sodium chloride 10--20 mL/kg over 20--30 min', '20 mL/kg** if peripheral perfusion is poor',
+            'Track shock volume separately', '5% (mild), 7% (moderate), 10% (severe)',
+            '24--48 h', 'no earlier than 1 h', '0.1 units/kg/h', '0.05 units/kg/h',
+            '40 mmol/L', '0.5 mmol/kg/h', 'absolute maximum 40 mmol/h',
+            'K >5.5', 'urine output is documented', 'defer insulin until K >=3.5 mmol/L',
+            'withhold insulin if K falls <3.0 mmol/L', '17 mmol/L', '>5 mmol/L/h',
+            'pH <6.9', '10% glucose 2 mL/kg IV', 'RCH (July 2025)',
+            'mannitol 20% 0.5--1 g/kg IV over 10--15 min', '3% sodium chloride 2.5--5 mL/kg IV over 10--15 min',
+            '15--30 min', 'Do not use ketonuria', 'BOHB <1 mmol/L', 'normal anion gap',
         ): self.assertIn(invariant, module)
 
     def test_v136_pediatric_dka_calculator(self):
-        self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 25), 137.8)
+        self.assertEqual(pediatric_dka_corrected_sodium(130, 5.6), 130)
+        self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 11.2), 131.6)
+        self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 25), 135.54285714285714)
+        self.assertAlmostEqual(pediatric_dka_corrected_sodium(130, 30), 136.97142857142856)
         self.assertAlmostEqual(pediatric_dka_insulin_ml_h(20, 0.1, 1.0), 2.0)
         self.assertAlmostEqual(pediatric_dka_insulin_ml_h(20, 0.1, 0.1), 20.0)
-        rescue = pediatric_dka_cerebral_rescue(20)
-        self.assertAlmostEqual(rescue['mannitol_20_percent_ml'], 50.0)
-        self.assertAlmostEqual(rescue['hypertonic_3_percent_ml'], 60.0)
+        for weight in (2.5, 20, 37):
+            rescue = pediatric_dka_cerebral_rescue(weight)
+            self.assertEqual(rescue, {
+                'mannitol_20_percent_ml': {'min': 2.5 * weight, 'max': 5 * weight},
+                'hypertonic_3_percent_ml': {'min': 2.5 * weight, 'max': 5 * weight},
+                'duration_min': {'min': 10, 'max': 15},
+            })
+        for invalid in (0, -1, True, None, '20', float('nan'), float('inf'), 1e308):
+            with self.assertRaises(ValueError):
+                pediatric_dka_cerebral_rescue(invalid)
 
     def test_v136_pediatric_burns_core(self):
         module = ' '.join(load(ROOT, 'pediatric-burns').split())
@@ -1786,9 +2120,9 @@ class ModularCoreTests(unittest.TestCase):
         ): self.assertIn(invariant, module)
 
     def test_v136_pediatric_hypertension_pump_calculations(self):
-        self.assertAlmostEqual(pediatric_labetalol_ml_h(20, 0.5, 1.0), 10.0)
-        self.assertAlmostEqual(pediatric_labetalol_ml_h(20, 0.5, 5.0), 2.0)
-        self.assertAlmostEqual(pediatric_hydralazine_ml_h(20, 4, 400), 12.0)
+        self.assertAlmostEqual(pediatric_labetalol_ml_h(20, 0.5, 1.0)['ml_h'], 10.0)
+        self.assertAlmostEqual(pediatric_labetalol_ml_h(20, 0.5, 5.0)['ml_h'], 2.0)
+        self.assertAlmostEqual(pediatric_hydralazine_ml_h(20, 4, 400)['ml_h'], 12.0)
 
     def test_v136_pediatric_foreign_body_time_critical_rules(self):
         module = ' '.join(load(ROOT, 'pediatric-foreign-body-emergencies').split())
@@ -1838,11 +2172,11 @@ class ModularCoreTests(unittest.TestCase):
         ): self.assertIn(invariant, module)
 
     def test_v136_febrile_neutropenia_antibiotic_registry(self):
-        p = pediatric_antibiotic_calculate('febrile-neutropenia-piptazo', 20)
+        p = pediatric_antibiotic_calculate('febrile-neutropenia-piptazo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(p['dose'], 2000.0)
-        c = pediatric_antibiotic_calculate('febrile-neutropenia-cefepime', 20)
+        c = pediatric_antibiotic_calculate('febrile-neutropenia-cefepime', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(c['dose'], 1000.0)
-        v = pediatric_antibiotic_calculate('febrile-neutropenia-vancomycin-severe-allergy', 50)
+        v = pediatric_antibiotic_calculate('febrile-neutropenia-vancomycin-severe-allergy', 50, context={'birth_date': '2014-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(v['dose'], 500.0)
 
 
@@ -1863,13 +2197,13 @@ class ModularCoreTests(unittest.TestCase):
             pediatric_antibiotic_calculate('cellulitis-clarithromycin-po', 20)
 
     def test_v136_nice_2025_pediatric_pneumonia_antibiotics(self):
-        c1 = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-1to2mo', 5)
+        c1 = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-1to2mo', 5, context={'birth_date': '2026-09-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(c1['dose'], 150.0)
         self.assertEqual(c1['frequency'], 'twice daily')
-        c2 = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 20)
+        c2 = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(c2['dose'], 600.0)
         self.assertEqual(c2['frequency'], 'three times daily')
-        mac = pediatric_antibiotic_calculate('cap-severe-clarithromycin-iv-1mto11y', 20)
+        mac = pediatric_antibiotic_calculate('cap-severe-clarithromycin-iv-1mto11y', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(mac['dose'], 150.0)
         data = json.loads((ROOT / 'qa' / 'pediatric-antibiotics.json').read_text(encoding='utf-8'))
         oral = next(x for x in data['entries'] if x['id'] == 'cap-nonsevere-amoxicillin-age-bands')
@@ -1878,11 +2212,11 @@ class ModularCoreTests(unittest.TestCase):
 
 
     def test_v136_pediatric_urticaria_and_gastroenteritis_discharge_entries(self):
-        cet = pediatric_bolus_calculate('urticaria-cetirizine-6to11mo', 8)
+        cet = pediatric_bolus_calculate('urticaria-cetirizine-6to11mo', 8, context={'birth_date': '2026-02-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(cet['dose'], 2.0)
-        ond = pediatric_bolus_calculate('gastroenteritis-ondansetron-single-dose', 20)
+        ond = pediatric_bolus_calculate('gastroenteritis-ondansetron-single-dose', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ond['dose'], 3.0)
-        capped = pediatric_bolus_calculate('gastroenteritis-ondansetron-single-dose', 80)
+        capped = pediatric_bolus_calculate('gastroenteritis-ondansetron-single-dose', 80, context={'birth_date': '2010-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(capped['dose'], 8.0)
 
     def test_v136_pediatric_urticaria_age_bands_are_not_fake_mgkg(self):
@@ -1908,13 +2242,13 @@ class ModularCoreTests(unittest.TestCase):
         }
         sepsis = pediatric_antibiotic_calculate('sepsis-community-ceftriaxone', 20, context=context)
         self.assertAlmostEqual(sepsis['dose'], 1600.0)
-        cap = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 20)
+        cap = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(cap['dose'], 600.0)
-        uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 20)
+        uti = pediatric_antibiotic_calculate('lower-uti-trimethoprim', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(uti['dose'], 80.0)
-        pyelo = pediatric_antibiotic_calculate('pyelonephritis-ceftriaxone', 20)
+        pyelo = pediatric_antibiotic_calculate('pyelonephritis-ceftriaxone', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(pyelo['dose_range'], [1000.0, 1600.0])
-        cellulitis = pediatric_antibiotic_calculate('cellulitis-flucloxacillin-iv', 20)
+        cellulitis = pediatric_antibiotic_calculate('cellulitis-flucloxacillin-iv', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertEqual(cellulitis['dose_range'], [250.0, 500.0])
 
     def test_v136_pediatric_antibiotic_caps_and_external_dose_gate(self):
@@ -1927,23 +2261,23 @@ class ModularCoreTests(unittest.TestCase):
         }
         with self.assertRaisesRegex(ValueError, '^ADULT_INDICATION_REGIMEN_REQUIRED:'):
             pediatric_antibiotic_calculate('sepsis-community-ceftriaxone', 80, context=context)
-        cap = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 60)
+        cap = pediatric_antibiotic_calculate('cap-severe-coamoxiclav-iv-ge3mo', 60, context={'birth_date': '2010-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(cap['dose'], 1200.0)
-        men = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20)
+        men = pediatric_antibiotic_calculate('meningitis-ceftriaxone-ge2mo', 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(men['dose'], 2000.0)
         with self.assertRaises(ValueError):
             pediatric_antibiotic_calculate('unknown-entry', 20)
 
 
     def test_v136_home_liquid_volume_requires_selected_product_concentration(self):
-        para = pediatric_bolus_with_concentration('pain-paracetamol-po', 20, 40)
+        para = pediatric_bolus_with_concentration('pain-paracetamol-po', 20, 40, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(para['dose'], 300.0)
         self.assertAlmostEqual(para['volume_ml'], 7.5)
-        ibu = pediatric_bolus_with_concentration('pain-ibuprofen-po', 20, 20)
+        ibu = pediatric_bolus_with_concentration('pain-ibuprofen-po', 20, 20, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
         self.assertAlmostEqual(ibu['dose'], 200.0)
         self.assertAlmostEqual(ibu['volume_ml'], 10.0)
         with self.assertRaises(ValueError):
-            pediatric_bolus_with_concentration('pain-paracetamol-po', 20, 0)
+            pediatric_bolus_with_concentration('pain-paracetamol-po', 20, 0, context={'birth_date': '2018-11-15', 'assessment_date': '2026-11-15'})
 
 
     def test_v136_blinded_image_dataset_gate_accepts_valid_structure(self):
@@ -2871,6 +3205,25 @@ class ModularCoreTests(unittest.TestCase):
             self.assertEqual(item['implementation_status'], 'dedicated_source_encoded_v1')
             self.assertIn('source_url', item)
 
+    def test_nihss_un_only_where_ninds_permits_it(self):
+        from clinical_scores_api import FORMS
+        from core_scores_block1 import NIHSS_ITEM_MAX, calculate_nihss
+        allowed = {"5a_left_arm", "5b_right_arm", "6a_left_leg", "6b_right_leg", "7_limb_ataxia", "10_dysarthria"}
+        self.assertEqual(len(FORMS["nihss"]), 15)
+        for field in FORMS["nihss"]:
+            name = field["key"].split(".")[1]
+            with self.subTest(item=name):
+                self.assertEqual("UN" in [o["value"] for o in field["options"]], name in allowed)
+                items = dict.fromkeys(NIHSS_ITEM_MAX, 0)
+                items[name] = " un "
+                if name in allowed:
+                    result = calculate_nihss({"items": items})
+                    self.assertIsNone(result["total"])
+                    self.assertEqual(result["status"], "untestable_item_present")
+                else:
+                    with self.assertRaises(ValueError):
+                        calculate_nihss({"items": items})
+
     def test_v137_heart_source_encoded_boundaries(self):
         low = calculate_heart({
             'history':'slightly_suspicious','ecg':'normal','age':40,
@@ -2880,13 +3233,17 @@ class ModularCoreTests(unittest.TestCase):
         self.assertEqual(low['total'],0)
         self.assertEqual(low['risk_band'],'low_0_3')
 
-        high = calculate_heart({
-            'history':'highly_suspicious','ecg':'significant_st_depression','age':70,
-            'risk_factor_count':3,'known_atherosclerotic_disease':False,
-            'troponin_multiple_uln':3.0
-        })
-        self.assertEqual(high['total'],10)
-        self.assertEqual(high['risk_band'],'high_7_10')
+        # N1: Backus et al. 2013, Table 1, p. 2154 (troponin component).
+        for ratio, points in [(0.99, 0), (1.0, 0), (1.01, 1), (2.99, 1), (3.0, 2), (3.01, 2)]:
+            with self.subTest(troponin_multiple_uln=ratio):
+                high = calculate_heart({
+                    'history':'highly_suspicious','ecg':'significant_st_depression','age':70,
+                    'risk_factor_count':3,'known_atherosclerotic_disease':False,
+                    'troponin_multiple_uln':ratio
+                })
+                self.assertEqual(high['components']['troponin'],points)
+                self.assertEqual(high['total'],8+points)
+                self.assertEqual(high['risk_band'],'high_7_10')
 
     def test_v137_grace2_routes_to_official_calculator_without_fake_probability(self):
         result = prepare_grace2({
@@ -4578,7 +4935,8 @@ class ModularCoreTests(unittest.TestCase):
             selected_duration_days=2,
         )
         self.assertAlmostEqual(liquid['volume_per_dose']['exact_ml'], 21.875)
-        self.assertEqual(liquid['volume_per_dose']['rounded_0_1_ml'], 21.9)
+        self.assertNotIn('rounded_0_1_ml', liquid['volume_per_dose'])
+        self.assertIn('exceeds', liquid['volume_per_dose']['warning'])
 
         with self.assertRaisesRegex(ValueError, 'ideal_weight_kg'):
             calculate_pediatric_outpatient(
@@ -4621,7 +4979,7 @@ class ModularCoreTests(unittest.TestCase):
             'ibuprofen-pain-fever-home',
             {
                 'age_months':72,'actual_weight_kg':20,
-                'dehydrated':False,'significant_renal_impairment':False,
+                'ibuprofen_age_weight_product_checked':True,'dehydrated':False,'significant_renal_impairment':False,
                 'nsaid_hypersensitivity':False,'active_or_recurrent_peptic_ulcer_bleeding':False
             },
             {'concentration_mg_per_ml':20},
@@ -4637,7 +4995,7 @@ class ModularCoreTests(unittest.TestCase):
                 'ibuprofen-pain-fever-home',
                 {
                     'age_months':72,'actual_weight_kg':20,
-                    'dehydrated':True,'significant_renal_impairment':False,
+                    'ibuprofen_age_weight_product_checked':True,'dehydrated':True,'significant_renal_impairment':False,
                     'nsaid_hypersensitivity':False,'active_or_recurrent_peptic_ulcer_bleeding':False
                 },
                 selected_duration_days=1,
@@ -4645,7 +5003,7 @@ class ModularCoreTests(unittest.TestCase):
 
     def test_v138_pediatric_outpatient_nitrofurantoin_preserves_source_variants_and_gates(self):
         patient={
-            'age_months':120,'actual_weight_kg':20,'egfr_mL_min':90,
+            'age_months':120,'actual_weight_kg':20,'egfr_mL_min':90,'uncomplicated_lower_uti_confirmed':True,
             'g6pd_deficiency':False,'acute_porphyria':False,'suspected_pyelonephritis':False,'urine_sample_obtained_before_antibiotic':True
         }
         nice = calculate_pediatric_outpatient(
@@ -4787,7 +5145,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v138_blockA_montelukast_is_controller_not_reliever(self):
         result=calculate_pediatric_outpatient(
             'montelukast-controller-preschool',
-            {'age_months':48,'actual_weight_kg':18,'sight_threatening_red_eye_excluded':True}
+            {'age_months':48,'actual_weight_kg':18,'montelukast_product_role_confirmed':True}
         )
         self.assertEqual(result['dose_mg'],4)
         self.assertEqual(result['doses_per_day'],1)
@@ -4805,7 +5163,7 @@ class ModularCoreTests(unittest.TestCase):
             'permethrin5-scabies',
             {'age_months':84,'actual_weight_kg':25}
         )
-        self.assertIn('8 hours',scabies['instructions'])
+        self.assertIn('8–14 hours',scabies['instructions'])
         self.assertIn('7 days',scabies['frequency'])
 
         tinea=calculate_pediatric_outpatient(
@@ -4813,7 +5171,8 @@ class ModularCoreTests(unittest.TestCase):
             {'age_months':120,'actual_weight_kg':30,'secondary_headache_red_flags_excluded':True}
         )
         self.assertIn('2-3 times daily',tinea['instructions'])
-        self.assertEqual(tinea['duration_days'],28)
+        self.assertIsNone(tinea['duration_days'])
+        self.assertIn('at least 1 month',tinea['instructions'])
 
     def test_v138_blockB_ors_weight_volume_and_gate(self):
         ors=calculate_pediatric_outpatient(
@@ -4910,7 +5269,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v138_blockC_acyclovir_volume_and_renal_gate(self):
         v40=calculate_pediatric_outpatient(
             'acyclovir-varicella-standard-renal',
-            {'age_months':84,'actual_weight_kg':20,'renal_adjustment_required':False,'varicella_oral_antiviral_indication_confirmed':True,'severe_or_disseminated_varicella':False},
+            {'age_months':84,'actual_weight_kg':20,'renal_adjustment_required':False,'varicella_oral_antiviral_indication_confirmed':True,'immunocompetent_varicella_confirmed':True,'severe_or_disseminated_varicella':False},
             {'concentration_mg_per_ml':40}
         )
         self.assertEqual(v40['dose_mg'],400)
@@ -4919,7 +5278,7 @@ class ModularCoreTests(unittest.TestCase):
 
         v80=calculate_pediatric_outpatient(
             'acyclovir-varicella-standard-renal',
-            {'age_months':84,'actual_weight_kg':20,'renal_adjustment_required':False,'varicella_oral_antiviral_indication_confirmed':True,'severe_or_disseminated_varicella':False},
+            {'age_months':84,'actual_weight_kg':20,'renal_adjustment_required':False,'varicella_oral_antiviral_indication_confirmed':True,'immunocompetent_varicella_confirmed':True,'severe_or_disseminated_varicella':False},
             {'concentration_mg_per_ml':80}
         )
         self.assertEqual(v80['volume_per_dose']['exact_ml'],5)
@@ -4934,7 +5293,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v138_blockC_ent_eye_regimens(self):
         eye=calculate_pediatric_outpatient(
             'chloramphenicol05-bacterial-conjunctivitis',
-            {'age_months':72,'actual_weight_kg':20,'sight_threatening_red_eye_excluded':True},
+            {'age_months':72,'actual_weight_kg':20,'sight_threatening_red_eye_excluded':True,'chloramphenicol_blood_risks_excluded':True},
             selected_duration_days=5
         )
         self.assertEqual(eye['drops_per_dose'],1)
@@ -5108,7 +5467,7 @@ class ModularCoreTests(unittest.TestCase):
                 'age_months':84,'actual_weight_kg':20,
                 'low_resistance_risk_or_susceptible':True,
                 'suspected_pyelonephritis':False,
-                'urine_sample_obtained_before_antibiotic':True
+                'uncomplicated_lower_uti_confirmed':True,'urine_sample_obtained_before_antibiotic':True
             },
             {'concentration_mg_per_ml':10}
         )
@@ -5123,7 +5482,7 @@ class ModularCoreTests(unittest.TestCase):
                     'age_months':84,'actual_weight_kg':20,
                     'low_resistance_risk_or_susceptible':False,
                     'suspected_pyelonephritis':False,
-                    'urine_sample_obtained_before_antibiotic':True
+                    'uncomplicated_lower_uti_confirmed':True,'urine_sample_obtained_before_antibiotic':True
                 }
             )
         with self.assertRaisesRegex(ValueError,'pyelonephritis'):
@@ -5133,7 +5492,7 @@ class ModularCoreTests(unittest.TestCase):
                     'age_months':84,'actual_weight_kg':20,
                     'low_resistance_risk_or_susceptible':True,
                     'suspected_pyelonephritis':True,
-                    'urine_sample_obtained_before_antibiotic':True
+                    'uncomplicated_lower_uti_confirmed':True,'urine_sample_obtained_before_antibiotic':True
                 }
             )
 
@@ -5279,7 +5638,8 @@ class ModularCoreTests(unittest.TestCase):
         )
         self.assertEqual(result['dose_mg'],200)
         self.assertAlmostEqual(result['volume_per_dose']['exact_ml'],13.333333333333334)
-        self.assertEqual(result['total_doses'],20)
+        self.assertEqual(result['doses_per_day'],3)
+        self.assertEqual(result['total_doses'],15)
 
     def test_v138_pharmacy_review_fexofenadine_pediatric_organ_gate(self):
         with self.assertRaisesRegex(ValueError,'renal impairment'):
@@ -5358,7 +5718,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v138_alert_ibuprofen_anticoagulant_and_dehydration(self):
         risk=evaluate_pediatric_alerts(
             'ibuprofen-pain-fever-home',
-            {'age_months':120,'actual_weight_kg':30,'dehydrated':False},
+            {'age_months':120,'actual_weight_kg':30,'ibuprofen_age_weight_product_checked':True,'dehydrated':False},
             active_medications=['warfarin','enalapril','furosemide']
         )
         self.assertFalse(risk['blocked'])
@@ -5366,7 +5726,7 @@ class ModularCoreTests(unittest.TestCase):
 
         dry=evaluate_pediatric_alerts(
             'ibuprofen-pain-fever-home',
-            {'age_months':120,'actual_weight_kg':30,'dehydrated':True}
+            {'age_months':120,'actual_weight_kg':30,'ibuprofen_age_weight_product_checked':True,'dehydrated':True}
         )
         self.assertTrue(dry['blocked'])
 
@@ -5385,9 +5745,9 @@ class ModularCoreTests(unittest.TestCase):
             {'age_months':180,'actual_weight_kg':50,'secondary_headache_red_flags_excluded':True},
             active_medications=['propranolol']
         )
-        self.assertFalse(result['blocked'])
-        self.assertEqual(result['highest_severity'],'ALERT')
-        self.assertTrue(any('5 mg' in x['action'] for x in result['alerts']))
+        self.assertTrue(result['blocked'])
+        self.assertEqual(result['highest_severity'],'STOP')
+        self.assertTrue(any('Do not use the standard band with propranolol' in x['action'] for x in result['alerts']))
 
         blocked=evaluate_pediatric_alerts(
             'rizatriptan-migraine-rch',
@@ -5399,7 +5759,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v138_alert_duplicate_ingredient_and_class(self):
         duplicate=evaluate_pediatric_alerts(
             'ibuprofen-pain-fever-home',
-            {'age_months':120,'actual_weight_kg':30,'secondary_headache_red_flags_excluded':True},
+            {'age_months':120,'actual_weight_kg':30,'ibuprofen_age_weight_product_checked':True},
             active_medications=[{'name':'ibuprofen','classes':['nsaid']}]
         )
         self.assertFalse(duplicate['blocked'])
@@ -5496,10 +5856,13 @@ class ModularCoreTests(unittest.TestCase):
         ok=calculate_pediatric_outpatient(
             'amox-clav-preseptal-stepdown',
             {'age_months':120,'actual_weight_kg':30,'allergies':[],'active_medications':[],'orbital_cellulitis_stepdown_after_iv_confirmed':True},
-            {'concentration_mg_per_ml':80},
-            selected_duration_days=10
+            {'concentration_mg_per_ml':80}
         )
         self.assertEqual(ok['dose_mg'],675)
+        self.assertTrue(ok['oral_course_reconciliation_required'])
+        self.assertIsNone(ok['duration_days'])
+        self.assertNotIn('total_doses',ok)
+        self.assertNotIn('estimated_total_course_ml',ok)
 
     def test_v138_pediatric_clinical_pyelo_high_dose_stepdown_gate(self):
         with self.assertRaises(MedicationSafetyStop):
@@ -5512,10 +5875,13 @@ class ModularCoreTests(unittest.TestCase):
         ok=calculate_pediatric_outpatient(
             'cefalexin-pyelonephritis-ge12mo',
             {'age_months':120,'actual_weight_kg':25,'allergies':[],'active_medications':[],'rch_pyelo_high_dose_stepdown_confirmed':True,'urine_sample_obtained_before_antibiotic':True},
-            {'concentration_mg_per_ml':50},
-            selected_duration_days=7
+            {'concentration_mg_per_ml':50}
         )
         self.assertEqual(ok['dose_mg'],1125)
+        self.assertTrue(ok['oral_course_reconciliation_required'])
+        self.assertIsNone(ok['duration_days'])
+        self.assertNotIn('total_doses',ok)
+        self.assertNotIn('estimated_total_course_ml',ok)
 
     def test_v138_pediatric_clinical_ors_nice_under5_scope(self):
         ok=calculate_pediatric_outpatient(
@@ -5530,7 +5896,7 @@ class ModularCoreTests(unittest.TestCase):
             )
 
     def test_v138_pediatric_clinical_varicella_requires_indication(self):
-        patient={'age_months':156,'actual_weight_kg':45,'allergies':[],'active_medications':[],'renal_adjustment_required':False,'severe_or_disseminated_varicella':False}
+        patient={'age_months':156,'actual_weight_kg':45,'allergies':[],'active_medications':[],'renal_adjustment_required':False,'severe_or_disseminated_varicella':False,'immunocompetent_varicella_confirmed':True}
         with self.assertRaises(MedicationSafetyStop):
             calculate_pediatric_outpatient(
                 'acyclovir-varicella-standard-renal',patient,{'concentration_mg_per_ml':40}
@@ -5563,7 +5929,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_v138_pediatric_clinical_uti_requires_urine_sample(self):
         base={
             'age_months':84,'actual_weight_kg':20,'allergies':[],'active_medications':[],
-            'low_resistance_risk_or_susceptible':True,'suspected_pyelonephritis':False
+            'low_resistance_risk_or_susceptible':True,'suspected_pyelonephritis':False,'uncomplicated_lower_uti_confirmed':True
         }
         with self.assertRaises(MedicationSafetyStop):
             calculate_pediatric_outpatient(
@@ -6103,10 +6469,10 @@ class ModularCoreTests(unittest.TestCase):
     def test_v139_diagnostic_coverage_audit(self):
         result=audit_clinical_note_diagnostic_coverage()
         self.assertEqual(result['status'],'PASS',result)
-        self.assertEqual(result['module_count'],131)
+        self.assertEqual(result['module_count'],132)
         self.assertEqual(result['diagnostic_rule_count'],92)
         self.assertEqual(result['covered_or_routed_count'],116)
-        self.assertEqual(result['allowed_non_diagnostic_count'],16)
+        self.assertEqual(result['allowed_non_diagnostic_count'],17)
         self.assertEqual(result['unexpected_uncovered'],[])
         self.assertEqual(result['stale_allowed'],[])
 

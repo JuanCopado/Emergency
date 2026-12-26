@@ -74,17 +74,17 @@ export function PlanContinuationActions({items,sources,review}:ActionSection) {
   </>;
 }
 
-export function PlanReviewClosure({count,missing,review,children,footer}:
-  {count:number;missing:readonly string[];review:Review;children?:ReactNode;footer?:string}) {
-  return <section className="card space-y-3 p-4" aria-label="Validación del plan completo">
+export function PlanReviewClosure({count,missing,review,children,footer,partial}:
+  {count:number;missing:readonly string[];review:Review;children?:ReactNode;footer?:string;partial?:boolean}) {
+  return <section className="card space-y-3 p-4" aria-label={partial?'Revisión de la propuesta inicial':'Validación del plan completo'}>
     <h2 className="text-lg font-bold">Cierre de la revisión</h2>
     {children}
     {missing.length>0&&<ul id="pendientes-del-plan" className="list-disc space-y-1 ps-5 text-warn" aria-label="Pendientes del plan">
       {missing.map(reason=><li key={reason}>{clinicalText(reason)}</li>)}
     </ul>}
     <button type="button" className="btn-primary min-h-11" disabled={!review.allEligible||review.complete}
-      onClick={review.reviewComplete}>Validar plan completo</button>
-    <p role="status" className="font-semibold">{review.complete?'Plan completo revisado en simulación.':
+      onClick={review.reviewComplete}>{partial?'Vincular actuaciones revisadas':'Validar plan completo'}</button>
+    <p role="status" className="font-semibold">{review.complete?(partial?'Actuaciones iniciales revisadas en simulación.':'Plan completo revisado en simulación.'):
       `Plan pendiente de revisión. ${review.reviewedIds.length} de ${count} actuaciones registradas.`}</p>
     {review.transferred&&<p>Propuesta revisada vinculada a la nota y al informe.</p>}
     {footer&&<p className="text-sm text-muted">{footer}</p>}

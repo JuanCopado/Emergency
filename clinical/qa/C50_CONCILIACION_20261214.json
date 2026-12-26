@@ -1,0 +1,70 @@
+{
+  "date_utc": "2026-12-14",
+  "clinical": "CLINICALLY_PENDING",
+  "release": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "inputs": {
+    "PR263": "0490db2d300333ba8d2026fa194db6ff760452ca",
+    "PR264": "77b92feb3c09fffe4bd7e9e3f1f5b73fbb2c94bd",
+    "PR265": "37066b52028df9e6bdc08e6e650ae7ca1ed912c4",
+    "PR265_inicial": "aed2d5e2085058321383c768edb9953b62a70ebc",
+    "v1_sha256": "215c9cf5f69fd333d53345aa394042ecadf866271b084fbdb9e8404d3ae22efb",
+    "v2_sha256": "7ce28edb6cc428d9ff5848c2e5a544a7f713e4c2f0290e31715c2c019b22525b"
+  },
+  "preserved": [
+    "clinical/qa/C49_VIGENCIA_20261213.json",
+    "clinical/qa/C49_EV01_ADENDA_20261214.json",
+    "clinical/qa/C50_DECISIONES_VIGENCIA_20261214.json"
+  ],
+  "reconciliation": "El primer corte de PR265 registra el corte histórico de Claude sobre PR263. Sus diez renovaciones coinciden en fecha, fuentes y rutas con PR264. Se incorporan las diez decisiones de alcance sin duplicar las renovaciones. El registro conserva el enlace a la adenda EV-01 de PR264 y el acta de PR265 remite al cotejo C49 original. La sección not_renewed describe exclusivamente el corte PR265. Los cinco cotejos adicionales de PR264 son bibliográficos, sin convalidar decisiones posteriores. El corte posterior de PR265 documenta P18 y P19, únicas dos fechas actualizadas al 14/12 por lectura íntegra. Los tres restantes se mantienen en el alcance de EV-01, sin promoción de estado.",
+  "scope_decisions": {
+    "hypertensive-emergencies": "P3",
+    "iv-antihypertensive-selection": "P3",
+    "cardiac-tamponade-pericardial-emergency": "P4",
+    "anticoagulation-reversal": "P5",
+    "empiric-antibiotics": "P6",
+    "medication-selection-safety": "P7",
+    "tension-pneumothorax": "P8",
+    "potassium-emergencies": "P9",
+    "cns-infection": "P10",
+    "rhabdomyolysis": "P11",
+    "acute-heart-failure": "P18",
+    "pulmonary-embolism": "P19"
+  },
+  "bibliographic_only_in_PR264": [
+    "acute-heart-failure",
+    "myxedema-coma",
+    "pulmonary-embolism",
+    "thyroid-storm",
+    "urologic-emergencies"
+  ],
+  "owner_record": "P1–P11 y P18–P19 según el acta de PR265. P14–P16, respuesta expresa SÍ de Juan comunicada por Work el 14/12/2026 UTC, limitada a las referencias documentales indicadas. Sin autorización de uso ni selección automática.",
+  "follow_up": {
+    "P12": "Solo ámbito previo de NICE NG111. No se universaliza, no se imputa la pauta a EAU ni se decide preferencia nueva.",
+    "P13": "Corrección de atribución documental. Se retira la alternativa de infusión continua atribuida a ETJ-26-0043 en tormenta. Se conserva en coma mixedematoso según ETJ-26-0044.",
+    "P14": "SÍ · Tormenta. Carbimazol 80–100 mg/día como alternativa especializada a metimazol, sin selección automática.",
+    "P15": "SÍ · Coma mixedematoso. Considerar carga IV reducida de levotiroxina 100–200 µg en pacientes de menor tamaño, mayores, con cardiopatía isquémica o arritmia significativa, sin cálculo automático.",
+    "P16": "SÍ · Coma mixedematoso. El consenso recomienda antibióticos de amplio espectro hasta descartar infección. Revisión clínica, sin pauta automática.",
+    "P17": {
+      "scope": "Índice documental EAU 2026 por dominio. Sin desdoblar la identidad del registro congelado.",
+      "sources": {
+        "Urolithiasis": "https://uroweb.org/guidelines/urolithiasis/chapter/guidelines",
+        "Urological Infections": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+        "Paediatric Urology": "https://uroweb.org/guidelines/paediatric-urology/chapter/acute-scrotum"
+      }
+    },
+    "P18": "Acute-heart-failure. SÍ · Renovación bibliográfica según lectura íntegra del 14/12 documentada en PR265.",
+    "P19": "Pulmonary-embolism. SÍ · Renovación bibliográfica según lectura íntegra del 14/12 documentada en PR265."
+  },
+  "sources": {
+    "P13–P14": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/",
+    "P13, P15–P16": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452032/"
+  },
+  "P20": {
+    "owner_decision": "Sí. Alinear las tres guías de adultos. Sin cambios de dosis ni pediatría.",
+    "modules": ["iv-antihypertensive-selection", "acute-aortic-syndrome", "spontaneous-intracerebral-hemorrhage"],
+    "sources": ["https://cima.aemps.es/cima/dochtml/ft/55318/FT_55318.html#4-3-contraindicaciones", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6cb2c117-584c-4440-acfb-e4b1af4dc509"]
+  },
+  "P21": "PR266 → work/c49-ev01-evidencia-0c66629b. Solo evaluación tras CI y dictamen favorables. Sin main.",
+  "imp12": "BLOCKED_DEPENDENCY"
+}

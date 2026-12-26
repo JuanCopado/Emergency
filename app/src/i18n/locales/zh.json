@@ -155,6 +155,15 @@
     "workedExamplesNote": "模块中的算术参考（按体重给药时为 70 kg）——并非处方。",
     "cautions": "注意事项与安全",
     "contraindications": "禁忌证",
+    "contraindicationsNotListed": "本计算器未列出禁忌证；请查阅药品说明书。",
+    "cautionsDuringAfter": "输注期间及输注后的注意事项",
+    "moreCautionsBelow": "结果下方还有更多注意事项：输注期间和停止输注后。",
+    "cautionGroups": {
+      "before": "开始前核对",
+      "limits": "使用限制",
+      "during": "输注期间",
+      "after": "停止输注后"
+    },
     "source": "来源",
     "moduleRules": "模块规则（适用于所有药物）"
   },
@@ -165,6 +174,7 @@
     "max": "最大",
     "titration": "滴定",
     "loading": "负荷剂量",
+    "loadingIcu": "负荷剂量 · ICU",
     "weaning": "撤药",
     "organ": "器官功能调整",
     "alternative": "其他来源"
@@ -447,7 +457,7 @@
     "sourceNotice": "临床术语、选项和结果保留规范来源的语言（西班牙语）；切换语言仅翻译操作控件。",
     "fieldRequired": "必填字段",
     "invalidOption": "不支持的值",
-    "invalidNumber": "无效数值",
+    "invalidNumber": "数值无效：请使用小数点输入 0.5，或输入无千位分隔符的 1000；不要使用空格、正负号或指数。",
     "outOfRange": "数值超出允许范围",
     "wrongResult": "结果与当前表单不匹配。请重新加载后再计算。",
     "serviceError": "无法完成请求。请检查已配置的服务后重试。",
@@ -488,7 +498,7 @@
   },
   "languageStatus": {
     "title": "界面翻译为草稿",
-    "body": "界面为机器翻译，尚未经临床医生审核。临床内容、剂量、计算器和警示仍以已审核的语言（英文）显示。依赖前请核对术语。"
+    "body": "界面为机器翻译，尚未经临床医生审核。未翻译的临床内容以英文显示。已翻译的临床文本是未经医学审核的草稿，并带有单独提示。依赖前请核对术语。"
   },
   "noteLanguage": {
     "label": "病历输出语言",
@@ -500,5 +510,12 @@
       "en": "English",
       "zh": "中文"
     }
+  },
+  "print": {
+    "action": "打印 / PDF",
+    "printedAt": "打印时间：{{date}}",
+    "noPatient": "本页不含患者身份信息：请核对属于哪位患者。",
+    "noRate": "未打印输注速率：请先补全或更正数据。",
+    "unsupported": "此页面不支持打印。如页面自带打印或 PDF 按钮，请使用该按钮。"
   }
 }

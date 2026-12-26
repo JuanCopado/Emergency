@@ -1,3 +1,15 @@
+14/12/2026 Bogotá · [Medicación pediátrica ambulatoria](qa/PED_AMB_20261214.md) · [PED-AMB-20261214](qa/PEDIATRIC_OUTPATIENT_OWNER_ACCEPTANCE_2026-12-14.json). El propietario respondió «SI» a las 39 modificaciones de 87f6aeb1. Se mantienen la aceptación previa del 14/11, las variantes y los bloqueos. Esta decisión excluye cambios posteriores y el uso asistencial. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+14/12/2026 Bogotá · [IMP-12 PR267 · O1 y F1](qa/IMP12_REFERENCIAS_P21.md). Braun ES 60354 §4.3 y trazabilidad de potassium-emergencies (UKKA 2026 §§18.1–18.3, 19.6), cns-infection (OMS 2025 A.1, A.2.4, B.2.1) y upper-gi-bleeding (Baveno VII §6.20). Borradores pendientes de revisión. Sin cambio de vigencia, dosis ni autorización. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+14/12/2026 Bogotá · IMP-12 PR267 · cns-infection. Conciliación de [B.2.2](qa/C50_DECISION_CNS_LISTERIA_BETALACTAM_20261214.json) y [C.4](qa/C50_DECISION_CNS_HEARING_20261214.json) con R4. Sin automatizar por edad ni modificar vigencia o dosis. ES/PT pendientes de revisión. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+14/12/2026 Bogotá · [IMP-12 R4](qa/IMP12_REFERENCIAS_P21.md) · cns-infection, OMS 2025 B.2.2 y C.4. Canon EN, borradores ES/PT y seguimiento audiológico en las dos ramas de meningitis. Sin selección automática, cambios de vigencia ni liberación clínica.
+
+14/12/2026 Bogotá · [Índice de las seis guías · IMP-12](qa/IMP12_REFERENCIAS_P21.md). Cotejo R1–R4 de taponamiento y SNC. Propuestas parciales de adulto, revisión manual y bloqueo al vencer las fuentes. Sin cambio de vigencias ni aceptaciones. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
+13/12/2026 Bogotá · [Índice IMP-12](qa/IMP12_REFERENCIAS_P21.md) · Los seis cuadros reutilizan módulos y procedimientos existentes. Sin nuevas altas ni cambios de admisión. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 ## T05/gasometría y T06 · integración técnica · 19/11/2026
 
 Se incorporan las rutas de revisión local de gasometrías y laboratorio T06 a la aplicación común, con sus implementaciones recuperadas y procesos separados. T05 conserva revisión visual, trazabilidad de FiO₂ y extracción protegida solo en Windows; T06 conserva R6/B1/Q4 para escenarios TLS sintéticos solo en Linux. JSON ambiguo y pérdida numérica a cero se rechazan en la frontera T05. No se modifican fórmulas, recomendaciones, aceptaciones ni estados/fechas clínicas. `CLINICALLY_PENDING`. Uso: `../docs/LOCAL_REVIEW.md`; procedencia y alcance: `qa/T05_T06_INTEGRATION_20261119.md`. Los apartados siguientes conservan antecedentes históricos.
@@ -441,6 +453,7 @@ El estado green/yellow corresponde al registro de evidencia, no a una declaraci�
 | `pediatric-electrolyte-emergencies` | `modules/special-populations.md` | green |
 | `pediatric-blood-transfusion-major-hemorrhage` | `modules/special-populations.md` | green |
 | `febrile-infant-0-90-days` | `modules/special-populations.md` | green |
+| `pediatric-fever-3-months-5-years` | `modules/special-populations.md` | green |
 | `bronchiolitis` | `modules/special-populations.md` | green |
 | `croup` | `modules/special-populations.md` | green |
 | `pediatric-dehydration-shock` | `modules/special-populations.md` | green |

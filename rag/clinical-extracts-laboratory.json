@@ -3,8 +3,8 @@
   "task_id": "F4-RAG-FHIR-HL7-PACS-AGENTES-G05",
   "authority": "owner_phase2_instruction_2026-11-27_for_local_project_owned_clinical_content",
   "permission_scope": "bounded_own_project_synthesis_local_indexing_retrieval_quotation_testing_only",
-  "source_commit": "a3ae85412a868c105c64ca8b491e1cb3a1df065c",
-  "metadata_snapshot_commit": "e6951e6073f28985796376515f785f56aab0e181",
+  "source_commit": "630c08219ed74953b650e0bd023214f01ca8d5cc",
+  "metadata_snapshot_commit": "630c08219ed74953b650e0bd023214f01ca8d5cc",
   "allowed_uses": [
     "local_indexing",
     "local_retrieval",
@@ -21,8 +21,8 @@
   "date_policy": "Consumer snapshot revalidation, not clinical evidence currency, review date or legal expiry. Fixture states/dates are simulated.",
   "external_source_content_admitted": [],
   "bibliographic_links_not_content_permissions": [
-    "src-66a6ae9d",
-    "src-3538c398"
+    "src-00e9c71a",
+    "src-d642ff82"
   ],
   "historical_binding_not_promoted": "src-internal-image-safety-workflow:historical_component_pending_reconciliation",
   "conflict_policy": "Compare only pinned, manually curated claim slots; no semantic contradiction inference or automated reconciliation.",
@@ -31,8 +31,8 @@
       "document_id": "own-clinical-acs-recognition",
       "path": "clinical/modules/cardiovascular.md",
       "source_class": "project_clinical_synthesis",
-      "version": "git:a3ae85412a868c105c64ca8b491e1cb3a1df065c",
-      "sha256": "bb4a7ff6179f2a55fd73133c217ad3ba50839b5fdfee42f3458a46d34d75ebab",
+      "version": "git:630c08219ed74953b650e0bd023214f01ca8d5cc",
+      "sha256": "13fcb894d07b8f623fd5e7d3787d801fd9ef437f846ab1595f0a037aa0e28310",
       "copy_state": "current",
       "valid_through": "2026-12-04",
       "spans": [
@@ -45,9 +45,9 @@
           "stance": "not-exclusion"
         },
         {
-          "start": 10,
+          "start": 11,
           "end": 11,
-          "sha256": "e27cf5fa558cd368ce0271a5b713e6718e6ab0afb1c03d2d8ee797fdd811fb61",
+          "sha256": "01b0e947ab0f7f4e8768e29b58871fedf5979a5a0d41f78f021413a81ae6f203",
           "topic": "acs-assessment",
           "claim_key": "initial-assessment",
           "stance": "serial-assessment"
@@ -55,22 +55,22 @@
       ],
       "module_id": "acute-coronary-syndrome",
       "module_index_line": 108,
-      "bibliographic_source_id": "src-66a6ae9d",
+      "bibliographic_source_id": "src-00e9c71a",
       "declared_bibliographic_version": "ESC ACS 2023 (2024 correction); ACC/AHA 2025 currency comparison"
     },
     {
       "document_id": "own-clinical-adrenal-recognition",
       "path": "clinical/modules/renal-metabolic.md",
       "source_class": "project_clinical_synthesis",
-      "version": "git:a3ae85412a868c105c64ca8b491e1cb3a1df065c",
-      "sha256": "455f3006c1ab3279e164701433d433fbbc9f4cf966995c7e7d5b53f6eefab12c",
+      "version": "git:630c08219ed74953b650e0bd023214f01ca8d5cc",
+      "sha256": "d156d29f3e9a79a475f2ae9341566a1aed608fbe6a02c623a8987ac99ad7f638",
       "copy_state": "current",
       "valid_through": "2026-12-04",
       "spans": [
         {
-          "start": 185,
-          "end": 185,
-          "sha256": "d3b6ccb44bd771c270a88de1dd9458945c5fd8c38a4d6df7252f186c2b4df2d3",
+          "start": 483,
+          "end": 483,
+          "sha256": "42d8bbe675b17f688adbe162059dc204608dd8ce90d1cdc2151e73fcb2f5c066",
           "topic": "adrenal-recognition",
           "claim_key": "potassium-absence",
           "stance": "may-be-absent"
@@ -78,7 +78,7 @@
       ],
       "module_id": "adrenal-crisis",
       "module_index_line": 185,
-      "bibliographic_source_id": "src-3538c398",
+      "bibliographic_source_id": "src-d642ff82",
       "declared_bibliographic_version": "Society for Endocrinology current guidance; ESE/Endocrine Society 2024 corroboration"
     },
     {

@@ -2,12 +2,22 @@
 """Source-encoded CORE clinical scores — block 4 GI / pneumonia / pediatric sepsis."""
 
 import math
+from fractions import Fraction
 
 SOURCES={
   "glasgow-blatchford":{
     "authority":"Blatchford et al. Lancet 2000 + validated table",
     "url":"https://pubmed.ncbi.nlm.nih.gov/11073021/",
     "version":"Glasgow-Blatchford Score",
+    "table":"Blatchford et al. Lancet 2000, Table 1 (PMID 11073021)",
+    "derived_bun":"Urea mmol/L × 2.8 = BUN mg/dL (derived, one decimal display only)",
+    "bands":[
+        "<6.5 ↔ <18.2 → 0",
+        "≥6.5–<8.0 ↔ 18.2–22.3 → 2",
+        "≥8.0–<10.0 ↔ 22.4–27.9 → 3",
+        "≥10.0–<25.0 ↔ 28.0–69.9 → 4",
+        "≥25.0 ↔ ≥70.0 → 6",
+    ],
   },
   "curb65":{
     "authority":"Lim et al. Thorax 2003",
@@ -38,7 +48,13 @@ def calculate_glasgow_blatchford(data):
         raise ValueError("GBS requires urea_mmol_L or bun_mg_dL")
     if data.get("urea_mmol_L") is not None and data.get("bun_mg_dL") is not None:
         raise ValueError("provide only one of urea_mmol_L or bun_mg_dL")
-    urea=_num(data["urea_mmol_L"],"urea_mmol_L") if data.get("urea_mmol_L") is not None else _num(data["bun_mg_dL"],"bun_mg_dL")/2.8
+    if data.get("urea_mmol_L") is not None:
+        urea = _num(data["urea_mmol_L"], "urea_mmol_L")
+    else:
+        # Preserve the input side of each threshold. Binary division of the
+        # predecessor of 28 by 2.8 yields exactly 10.0 on this API's floats.
+        bun = _num(data["bun_mg_dL"], "bun_mg_dL")
+        urea = Fraction(str(bun)) / Fraction("2.8")
     hb=_num(data["hemoglobin_g_dL"],"hemoglobin_g_dL")
     sbp=_num(data["systolic_bp_mmHg"],"systolic_bp_mmHg")
     pulse=_num(data["pulse_bpm"],"pulse_bpm")
@@ -50,7 +66,7 @@ def calculate_glasgow_blatchford(data):
     if urea<6.5: urea_score=0
     elif urea<8.0: urea_score=2
     elif urea<10.0: urea_score=3
-    elif urea<=25.0: urea_score=4
+    elif urea<25.0: urea_score=4
     else: urea_score=6
 
     female=sex in {"female","f"}

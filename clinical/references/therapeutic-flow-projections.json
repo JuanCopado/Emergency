@@ -4,7 +4,7 @@
   "profiles": {
     "acute-heart-failure": {
       "source_module": "acute-heart-failure",
-      "source_file_sha256": "bb4a7ff6179f2a55fd73133c217ad3ba50839b5fdfee42f3458a46d34d75ebab",
+      "source_file_sha256": "13fcb894d07b8f623fd5e7d3787d801fd9ef437f846ab1595f0a037aa0e28310",
       "populations": [
         "adult"
       ],
@@ -110,36 +110,36 @@
     },
     "acute-coronary-syndrome": {
       "source_module": "acute-coronary-syndrome",
-      "source_file_sha256": "bb4a7ff6179f2a55fd73133c217ad3ba50839b5fdfee42f3458a46d34d75ebab",
+      "source_file_sha256": "13fcb894d07b8f623fd5e7d3787d801fd9ef437f846ab1595f0a037aa0e28310",
       "populations": [
         "adult"
       ],
       "clinical_scope": "incorporated_canonical",
       "entries": {
         "p0": {
-          "paragraph_index": 0,
-          "paragraph_sha256": "4c5d1b2c523545f48454e869a1152cc8a24b797199b4f09c58e7ed35675f18f8",
-          "localizer": "## acute-coronary-syndrome; paragraph 0"
+          "paragraph_index": 1,
+          "paragraph_sha256": "1706f0d4a5d7038eb5aca12eec8c4194887ff357c5c5ab318d308711cded0224",
+          "localizer": "## acute-coronary-syndrome; paragraph 1"
         },
         "p1": {
           "paragraph_index": 1,
-          "paragraph_sha256": "d121644dc38198477929438baf99b51a61db96d8a23c2bcfd38ae60d52aa4c6c",
+          "paragraph_sha256": "1706f0d4a5d7038eb5aca12eec8c4194887ff357c5c5ab318d308711cded0224",
           "localizer": "## acute-coronary-syndrome; paragraph 1"
         },
         "p2": {
-          "paragraph_index": 2,
-          "paragraph_sha256": "e1a28702fb1e212152e84ef3bf74eafa233b43f1980ade42f0f4a1c0388579ea",
-          "localizer": "## acute-coronary-syndrome; paragraph 2"
-        },
-        "p3": {
           "paragraph_index": 3,
-          "paragraph_sha256": "4e248e85b76c22dd39535b7fcf2c1d3050980fb3cb3e6c92c76ddb3cfbd3e195",
+          "paragraph_sha256": "dd5d00f0f0655248775aa7f3211d5f4c4f4a5a30fa1239bee304924d0da17b8b",
           "localizer": "## acute-coronary-syndrome; paragraph 3"
         },
+        "p3": {
+          "paragraph_index": 2,
+          "paragraph_sha256": "ed6bf18825cb6727f14f9e7de3593c6f6f497434f46ce6c17cab0436a8367106",
+          "localizer": "## acute-coronary-syndrome; paragraph 2"
+        },
         "p4": {
-          "paragraph_index": 4,
-          "paragraph_sha256": "044468bf65a3642acebbc5f6549f7981b8414cbd56f9af0cae37d3c31e21f0ec",
-          "localizer": "## acute-coronary-syndrome; paragraph 4"
+          "paragraph_index": 15,
+          "paragraph_sha256": "b002fcc2b8b98c8085e81c663ea970903747b91cf0a102a16cc7ba90840772cc",
+          "localizer": "## acute-coronary-syndrome; paragraph 15"
         }
       },
       "sections": {
@@ -223,7 +223,7 @@
     },
     "adult-arrhythmias": {
       "source_module": "adult-arrhythmias",
-      "source_file_sha256": "bb4a7ff6179f2a55fd73133c217ad3ba50839b5fdfee42f3458a46d34d75ebab",
+      "source_file_sha256": "13fcb894d07b8f623fd5e7d3787d801fd9ef437f846ab1595f0a037aa0e28310",
       "populations": [
         "adult"
       ],
@@ -231,28 +231,28 @@
       "entries": {
         "p0": {
           "paragraph_index": 0,
-          "paragraph_sha256": "9e0b0713147c5226ec6a159b0b0e132fa0863630162205f869c6c5d150f604a3",
+          "paragraph_sha256": "76fca0898c8df1fa7043d95dee761083dbceaef6dbc0fc2f9d77a6a8fb937f4b",
           "localizer": "## adult-arrhythmias; paragraph 0"
         },
         "p4": {
-          "paragraph_index": 4,
-          "paragraph_sha256": "77b7c9edefaabc3a378613f8cc12f42f65a0a63cbaed7140c22a8337ba841140",
-          "localizer": "## adult-arrhythmias; paragraph 4"
+          "paragraph_index": 6,
+          "paragraph_sha256": "175cf1c16fb4c3de1adf845bde7dcc28b1a690fe763845e20dc0feb835e134ef",
+          "localizer": "## adult-arrhythmias; paragraph 6"
         },
         "p5": {
-          "paragraph_index": 5,
-          "paragraph_sha256": "9e31bd9753ee5f5379fdc71e12bbc5ed37d4efd0d1cabb6c5d8bc9625d27bcd5",
-          "localizer": "## adult-arrhythmias; paragraph 5"
-        },
-        "p7": {
           "paragraph_index": 7,
-          "paragraph_sha256": "85f6ea901d7d26b8f591ba161c1819d70fbe7cdc7badcfec7a6e9d004387cb3c",
+          "paragraph_sha256": "f8e5d51995911cd42d95bc9c473ee33c896ed3206d25fb6dfa7ca0e0fcab3bfa",
           "localizer": "## adult-arrhythmias; paragraph 7"
         },
+        "p7": {
+          "paragraph_index": 10,
+          "paragraph_sha256": "85f6ea901d7d26b8f591ba161c1819d70fbe7cdc7badcfec7a6e9d004387cb3c",
+          "localizer": "## adult-arrhythmias; paragraph 10"
+        },
         "p9": {
-          "paragraph_index": 9,
+          "paragraph_index": 12,
           "paragraph_sha256": "68c99dc3c9ec88f47c8e84df0392a33c6ba198ee0b226967ea8002e0a6b62259",
-          "localizer": "## adult-arrhythmias; paragraph 9"
+          "localizer": "## adult-arrhythmias; paragraph 12"
         }
       },
       "sections": {

@@ -18,7 +18,7 @@ async function assertDescriptions(field, expected) {
 try {
  browser=await chromium.launch({executablePath:chromiumPath(),headless:true,args:['--no-sandbox']});
  const url=server.resolvedUrls.local[0];
- for(const [lang,decimal,rate,stop] of [['es',',','5,3','STOP de privacidad'],['pt',',','5,3','STOP privacidade'],['en','.','5.3','Privacy STOP'],['zh','.','5.3','隐私 STOP']]) {
+ for(const [lang,decimal,rate,stop] of [['es','.','5.3','STOP de privacidad'],['pt','.','5.3','STOP privacidade'],['en','.','5.3','Privacy STOP'],['zh','.','5.3','隐私 STOP']]) {
   const labels=JSON.parse(readFileSync(new URL(`../src/i18n/locales/${lang}.clinical.json`,import.meta.url)));
   const ui=JSON.parse(readFileSync(new URL(`../src/i18n/locales/${lang}.json`,import.meta.url)));
   const numericHint=labels['Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.'];
@@ -45,7 +45,7 @@ try {
   assert.equal(await forward.isChecked(),true);
   assert.equal(await page.getByTestId('rate-display').innerText(),rate);passed();
   await page.getByTestId('language-switcher').selectOption(lang==='en'?'es':'en');
-  assert.equal(await page.getByTestId('rate-display').innerText(),lang==='en'?'5,3':'5.3');
+  assert.equal(await page.getByTestId('rate-display').innerText(),'5.3');
   assert.equal(await page.getByTestId('calc-dose').inputValue(),'0.05');passed();
   await page.getByTestId('language-switcher').selectOption(lang);
   await page.getByTestId('calc-dose').fill('1,000');

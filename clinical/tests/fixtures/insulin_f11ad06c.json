@@ -1,0 +1,2647 @@
+{
+  "base": "f11ad06cbb910a07f4ad48fb2d0968424a075b4d",
+  "source_revision": "2131ba418cd332bb7c9b6d58abf62b66e90c00796fc08b8cbfc38e2a6875e378",
+  "cases": [
+    {
+      "regimen_id": "insulin-dka",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 1,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 300,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true
+      },
+      "dose": 0.1,
+      "pump_ml_h": 0.1,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA — fase inicial",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 0.1,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 0.1,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-dka",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 40,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 300,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true
+      },
+      "dose": 4.0,
+      "pump_ml_h": 4.0,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA — fase inicial",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 4.0,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 4.0,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-dka",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 49.5,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 300,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true
+      },
+      "dose": 4.95,
+      "pump_ml_h": 4.95,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA — fase inicial",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 4.95,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 4.95,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-dka",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 70,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 300,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true
+      },
+      "dose": 7.0,
+      "pump_ml_h": 7.0,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA — fase inicial",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 7.0,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 7.0,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-dka",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 110.25,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 300,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true
+      },
+      "dose": 11.025,
+      "pump_ml_h": 11.025,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA — fase inicial",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 11.025,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 11.025,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-dka",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 180,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 300,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true
+      },
+      "dose": 18.0,
+      "pump_ml_h": 18.0,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA — fase inicial",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 18.0,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 18.0,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-mixed",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 1,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 300,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true
+      },
+      "dose": 0.1,
+      "pump_ml_h": 0.1,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA/HHS mixto — fase inicial",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 0.1,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 0.1,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-mixed",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 40,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 300,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true
+      },
+      "dose": 4.0,
+      "pump_ml_h": 4.0,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA/HHS mixto — fase inicial",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 4.0,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 4.0,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-mixed",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 49.5,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 300,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true
+      },
+      "dose": 4.95,
+      "pump_ml_h": 4.95,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA/HHS mixto — fase inicial",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 4.95,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 4.95,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-mixed",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 70,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 300,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true
+      },
+      "dose": 7.0,
+      "pump_ml_h": 7.0,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA/HHS mixto — fase inicial",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 7.0,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 7.0,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-mixed",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 110.25,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 300,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true
+      },
+      "dose": 11.025,
+      "pump_ml_h": 11.025,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA/HHS mixto — fase inicial",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 11.025,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 11.025,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-mixed",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 180,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 300,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true
+      },
+      "dose": 18.0,
+      "pump_ml_h": 18.0,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA/HHS mixto — fase inicial",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 18.0,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 18.0,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-dextrose",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 1,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 200,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true,
+        "dextrose_started": true
+      },
+      "dose": 0.05,
+      "pump_ml_h": 0.05,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA — glucosa inferior a 250 mg/dL / euglucémica",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 0.05,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 0.05,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-dextrose",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 40,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 200,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true,
+        "dextrose_started": true
+      },
+      "dose": 2.0,
+      "pump_ml_h": 2.0,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA — glucosa inferior a 250 mg/dL / euglucémica",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 2.0,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 2.0,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-dextrose",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 49.5,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 200,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true,
+        "dextrose_started": true
+      },
+      "dose": 2.475,
+      "pump_ml_h": 2.475,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA — glucosa inferior a 250 mg/dL / euglucémica",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 2.475,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 2.475,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-dextrose",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 70,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 200,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true,
+        "dextrose_started": true
+      },
+      "dose": 3.5,
+      "pump_ml_h": 3.5,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA — glucosa inferior a 250 mg/dL / euglucémica",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 3.5,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 3.5,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-dextrose",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 110.25,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 200,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true,
+        "dextrose_started": true
+      },
+      "dose": 5.5125,
+      "pump_ml_h": 5.5125,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA — glucosa inferior a 250 mg/dL / euglucémica",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 5.5125,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 5.5125,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-dextrose",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 180,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 200,
+        "concentration": 1,
+        "preparation_verified": true,
+        "dka_or_mixed_confirmed": true,
+        "dextrose_started": true
+      },
+      "dose": 9.0,
+      "pump_ml_h": 9.0,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "DKA — glucosa inferior a 250 mg/dL / euglucémica",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 9.0,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 9.0,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-hhs",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 1,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 600,
+        "concentration": 1,
+        "preparation_verified": true,
+        "hhs_without_ketosis_acidosis": true,
+        "fluid_osmolality_plan": true
+      },
+      "dose": 0.05,
+      "pump_ml_h": 0.05,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "HHS sin cetosis/acidosis significativa",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 0.05,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 0.05,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-hhs",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 40,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 600,
+        "concentration": 1,
+        "preparation_verified": true,
+        "hhs_without_ketosis_acidosis": true,
+        "fluid_osmolality_plan": true
+      },
+      "dose": 2.0,
+      "pump_ml_h": 2.0,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "HHS sin cetosis/acidosis significativa",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 2.0,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 2.0,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-hhs",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 49.5,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 600,
+        "concentration": 1,
+        "preparation_verified": true,
+        "hhs_without_ketosis_acidosis": true,
+        "fluid_osmolality_plan": true
+      },
+      "dose": 2.475,
+      "pump_ml_h": 2.475,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "HHS sin cetosis/acidosis significativa",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 2.475,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 2.475,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-hhs",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 70,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 600,
+        "concentration": 1,
+        "preparation_verified": true,
+        "hhs_without_ketosis_acidosis": true,
+        "fluid_osmolality_plan": true
+      },
+      "dose": 3.5,
+      "pump_ml_h": 3.5,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "HHS sin cetosis/acidosis significativa",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 3.5,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 3.5,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-hhs",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 110.25,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 600,
+        "concentration": 1,
+        "preparation_verified": true,
+        "hhs_without_ketosis_acidosis": true,
+        "fluid_osmolality_plan": true
+      },
+      "dose": 5.5125,
+      "pump_ml_h": 5.5125,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "HHS sin cetosis/acidosis significativa",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 5.5125,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 5.5125,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    },
+    {
+      "regimen_id": "insulin-hhs",
+      "inputs": {
+        "population": "adult",
+        "route": "IV",
+        "indication_confirmed": true,
+        "allergy_contraindication_present": false,
+        "interaction_reviewed": true,
+        "monitoring_ready": true,
+        "local_protocol_verified": true,
+        "weight_kg": 180,
+        "potassium_mmol_l": 4,
+        "glucose_mg_dl": 600,
+        "concentration": 1,
+        "preparation_verified": true,
+        "hhs_without_ketosis_acidosis": true,
+        "fluid_osmolality_plan": true
+      },
+      "dose": 9.0,
+      "pump_ml_h": 9.0,
+      "blocked": false,
+      "alerts": [],
+      "result": {
+        "indication": "HHS sin cetosis/acidosis significativa",
+        "drug": "Insulina soluble/regular",
+        "route": "IV",
+        "dose": 9.0,
+        "dose_unit": "units/h",
+        "concentration": {
+          "value": 1,
+          "unit": "units/mL",
+          "role": "final"
+        },
+        "components": null,
+        "withdrawal_ml": null,
+        "administration_volume_ml": null,
+        "pump_ml_h": 9.0,
+        "duration_min": null,
+        "amount_per_hour": null,
+        "amount_per_hour_unit": null,
+        "correction_ceiling_mmol_l": null,
+        "maximum": null,
+        "preparation": "JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.",
+        "compatibility": null,
+        "stability": null,
+        "administration": "Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.",
+        "limitations": [
+          "K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.",
+          "No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.",
+          "Diagnóstico y fase requieren confirmación profesional; no se diagnostican automáticamente con estos campos."
+        ],
+        "clinical_status": "CLINICALLY_PENDING",
+        "review_status": "CLINICAL_REVIEW_REQUIRED"
+      },
+      "monitoring_sha256": "f54c6ac14e22f3039c8065b133133ecec835db535b97a3c9abe18f9b59b03211"
+    }
+  ],
+  "acid_base": [
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "insulin_concentration_units_ml": 0.5
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "insulin_concentration_units_ml": 1
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "insulin_concentration_units_ml": 2
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 1
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 1.0,
+          "dka_or_mixed_initial_units_h": 0.1,
+          "dka_or_mixed_initial_ml_h": 0.1,
+          "dka_after_glucose_below_250_units_h": 0.05,
+          "dka_after_glucose_below_250_ml_h": 0.05,
+          "hhs_without_significant_ketosis_units_h": 0.05,
+          "hhs_without_significant_ketosis_ml_h": 0.05,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 1,
+        "insulin_concentration_units_ml": 0.5
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 0.5,
+          "dka_or_mixed_initial_units_h": 0.1,
+          "dka_or_mixed_initial_ml_h": 0.2,
+          "dka_after_glucose_below_250_units_h": 0.05,
+          "dka_after_glucose_below_250_ml_h": 0.1,
+          "hhs_without_significant_ketosis_units_h": 0.05,
+          "hhs_without_significant_ketosis_ml_h": 0.1,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 1,
+        "insulin_concentration_units_ml": 1
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 1.0,
+          "dka_or_mixed_initial_units_h": 0.1,
+          "dka_or_mixed_initial_ml_h": 0.1,
+          "dka_after_glucose_below_250_units_h": 0.05,
+          "dka_after_glucose_below_250_ml_h": 0.05,
+          "hhs_without_significant_ketosis_units_h": 0.05,
+          "hhs_without_significant_ketosis_ml_h": 0.05,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 1,
+        "insulin_concentration_units_ml": 2
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 2.0,
+          "dka_or_mixed_initial_units_h": 0.1,
+          "dka_or_mixed_initial_ml_h": 0.05,
+          "dka_after_glucose_below_250_units_h": 0.05,
+          "dka_after_glucose_below_250_ml_h": 0.025,
+          "hhs_without_significant_ketosis_units_h": 0.05,
+          "hhs_without_significant_ketosis_ml_h": 0.025,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 70
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 1.0,
+          "dka_or_mixed_initial_units_h": 7.0,
+          "dka_or_mixed_initial_ml_h": 7.0,
+          "dka_after_glucose_below_250_units_h": 3.5,
+          "dka_after_glucose_below_250_ml_h": 3.5,
+          "hhs_without_significant_ketosis_units_h": 3.5,
+          "hhs_without_significant_ketosis_ml_h": 3.5,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 70,
+        "insulin_concentration_units_ml": 0.5
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 0.5,
+          "dka_or_mixed_initial_units_h": 7.0,
+          "dka_or_mixed_initial_ml_h": 14.0,
+          "dka_after_glucose_below_250_units_h": 3.5,
+          "dka_after_glucose_below_250_ml_h": 7.0,
+          "hhs_without_significant_ketosis_units_h": 3.5,
+          "hhs_without_significant_ketosis_ml_h": 7.0,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 70,
+        "insulin_concentration_units_ml": 1
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 1.0,
+          "dka_or_mixed_initial_units_h": 7.0,
+          "dka_or_mixed_initial_ml_h": 7.0,
+          "dka_after_glucose_below_250_units_h": 3.5,
+          "dka_after_glucose_below_250_ml_h": 3.5,
+          "hhs_without_significant_ketosis_units_h": 3.5,
+          "hhs_without_significant_ketosis_ml_h": 3.5,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 70,
+        "insulin_concentration_units_ml": 2
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 2.0,
+          "dka_or_mixed_initial_units_h": 7.0,
+          "dka_or_mixed_initial_ml_h": 3.5,
+          "dka_after_glucose_below_250_units_h": 3.5,
+          "dka_after_glucose_below_250_ml_h": 1.75,
+          "hhs_without_significant_ketosis_units_h": 3.5,
+          "hhs_without_significant_ketosis_ml_h": 1.75,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 150
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 1.0,
+          "dka_or_mixed_initial_units_h": 15.0,
+          "dka_or_mixed_initial_ml_h": 15.0,
+          "dka_after_glucose_below_250_units_h": 7.5,
+          "dka_after_glucose_below_250_ml_h": 7.5,
+          "hhs_without_significant_ketosis_units_h": 7.5,
+          "hhs_without_significant_ketosis_ml_h": 7.5,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 150,
+        "insulin_concentration_units_ml": 0.5
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 0.5,
+          "dka_or_mixed_initial_units_h": 15.0,
+          "dka_or_mixed_initial_ml_h": 30.0,
+          "dka_after_glucose_below_250_units_h": 7.5,
+          "dka_after_glucose_below_250_ml_h": 15.0,
+          "hhs_without_significant_ketosis_units_h": 7.5,
+          "hhs_without_significant_ketosis_ml_h": 15.0,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 150,
+        "insulin_concentration_units_ml": 1
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 1.0,
+          "dka_or_mixed_initial_units_h": 15.0,
+          "dka_or_mixed_initial_ml_h": 15.0,
+          "dka_after_glucose_below_250_units_h": 7.5,
+          "dka_after_glucose_below_250_ml_h": 7.5,
+          "hhs_without_significant_ketosis_units_h": 7.5,
+          "hhs_without_significant_ketosis_ml_h": 7.5,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 150,
+        "insulin_concentration_units_ml": 2
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 2.0,
+          "dka_or_mixed_initial_units_h": 15.0,
+          "dka_or_mixed_initial_ml_h": 7.5,
+          "dka_after_glucose_below_250_units_h": 7.5,
+          "dka_after_glucose_below_250_ml_h": 3.75,
+          "hhs_without_significant_ketosis_units_h": 7.5,
+          "hhs_without_significant_ketosis_ml_h": 3.75,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 150.5
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 1.0,
+          "dka_or_mixed_initial_units_h": 15.05,
+          "dka_or_mixed_initial_ml_h": 15.05,
+          "dka_after_glucose_below_250_units_h": 7.525,
+          "dka_after_glucose_below_250_ml_h": 7.525,
+          "hhs_without_significant_ketosis_units_h": 7.525,
+          "hhs_without_significant_ketosis_ml_h": 7.525,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 150.5,
+        "insulin_concentration_units_ml": 0.5
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 0.5,
+          "dka_or_mixed_initial_units_h": 15.05,
+          "dka_or_mixed_initial_ml_h": 30.1,
+          "dka_after_glucose_below_250_units_h": 7.525,
+          "dka_after_glucose_below_250_ml_h": 15.05,
+          "hhs_without_significant_ketosis_units_h": 7.525,
+          "hhs_without_significant_ketosis_ml_h": 15.05,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 150.5,
+        "insulin_concentration_units_ml": 1
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 1.0,
+          "dka_or_mixed_initial_units_h": 15.05,
+          "dka_or_mixed_initial_ml_h": 15.05,
+          "dka_after_glucose_below_250_units_h": 7.525,
+          "dka_after_glucose_below_250_ml_h": 7.525,
+          "hhs_without_significant_ketosis_units_h": 7.525,
+          "hhs_without_significant_ketosis_ml_h": 7.525,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 150.5,
+        "insulin_concentration_units_ml": 2
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 2.0,
+          "dka_or_mixed_initial_units_h": 15.05,
+          "dka_or_mixed_initial_ml_h": 7.525,
+          "dka_after_glucose_below_250_units_h": 7.525,
+          "dka_after_glucose_below_250_ml_h": 3.7625,
+          "hhs_without_significant_ketosis_units_h": 7.525,
+          "hhs_without_significant_ketosis_ml_h": 3.7625,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 180
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 1.0,
+          "dka_or_mixed_initial_units_h": 18.0,
+          "dka_or_mixed_initial_ml_h": 18.0,
+          "dka_after_glucose_below_250_units_h": 9.0,
+          "dka_after_glucose_below_250_ml_h": 9.0,
+          "hhs_without_significant_ketosis_units_h": 9.0,
+          "hhs_without_significant_ketosis_ml_h": 9.0,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 180,
+        "insulin_concentration_units_ml": 0.5
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 0.5,
+          "dka_or_mixed_initial_units_h": 18.0,
+          "dka_or_mixed_initial_ml_h": 36.0,
+          "dka_after_glucose_below_250_units_h": 9.0,
+          "dka_after_glucose_below_250_ml_h": 18.0,
+          "hhs_without_significant_ketosis_units_h": 9.0,
+          "hhs_without_significant_ketosis_ml_h": 18.0,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 180,
+        "insulin_concentration_units_ml": 1
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 1.0,
+          "dka_or_mixed_initial_units_h": 18.0,
+          "dka_or_mixed_initial_ml_h": 18.0,
+          "dka_after_glucose_below_250_units_h": 9.0,
+          "dka_after_glucose_below_250_ml_h": 9.0,
+          "hhs_without_significant_ketosis_units_h": 9.0,
+          "hhs_without_significant_ketosis_ml_h": 9.0,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    },
+    {
+      "inputs": {
+        "ph": 7.1,
+        "hco3_mmol_l": 10,
+        "glucose_mg_dl": 450,
+        "weight_kg": 180,
+        "insulin_concentration_units_ml": 2
+      },
+      "result": {
+        "ph_state": "acidemia",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "dka_criteria": {
+          "diabetes_or_hyperglycemia": true,
+          "ketosis": false,
+          "metabolic_acidosis": true,
+          "all_present": false
+        },
+        "hhs_criteria": {
+          "glucose_at_least_600_mg_dl": false,
+          "hyperosmolality": false,
+          "no_significant_ketonemia": false,
+          "no_acidosis": false,
+          "all_present": false
+        },
+        "insulin_infusion_reference": {
+          "concentration_units_ml": 2.0,
+          "dka_or_mixed_initial_units_h": 18.0,
+          "dka_or_mixed_initial_ml_h": 9.0,
+          "dka_after_glucose_below_250_units_h": 9.0,
+          "dka_after_glucose_below_250_ml_h": 4.5,
+          "hhs_without_significant_ketosis_units_h": 9.0,
+          "hhs_without_significant_ketosis_ml_h": 4.5,
+          "safety": "Do not start insulin while potassium is below 3.5 mmol/L."
+        }
+      }
+    }
+  ],
+  "blood_gas": [
+    {
+      "rows": [
+        {
+          "name": "pH",
+          "number": "7.10",
+          "unit": "",
+          "review": "confirmed"
+        },
+        {
+          "name": "pCO2",
+          "number": "32",
+          "unit": "mmHg",
+          "review": "confirmed"
+        },
+        {
+          "name": "HCO3",
+          "number": "10",
+          "unit": "mmol/L",
+          "review": "confirmed"
+        },
+        {
+          "name": "Na",
+          "number": "135",
+          "unit": "mmol/L",
+          "review": "confirmed"
+        },
+        {
+          "name": "Cl",
+          "number": "100",
+          "unit": "mmol/L",
+          "review": "confirmed"
+        },
+        {
+          "name": "Glucose",
+          "number": "450",
+          "unit": "mg/dL",
+          "review": "confirmed"
+        },
+        {
+          "name": "FiO2",
+          "number": "40",
+          "unit": "%",
+          "review": "confirmed"
+        },
+        {
+          "name": "pO2",
+          "number": "80",
+          "unit": "mmHg",
+          "review": "confirmed"
+        }
+      ],
+      "sample": "arterial",
+      "result": {
+        "ph_state": "acidemia",
+        "calculated_hco3_from_henderson_hasselbalch_mmol_l": 9.6,
+        "pao2_fio2_ratio_mm_hg": 200.0,
+        "oxygenation_safety": "Quantifies oxygenation impairment only; do not diagnose ARDS from P/F ratio alone. Verify arterial sample, actual FiO2, respiratory support/PEEP, timing, imaging and edema origin.",
+        "anion_gap_mmol_l": 25.0,
+        "anion_gap_convention": "without_potassium",
+        "anion_gap_reference_used_mmol_l": 12.0,
+        "anion_gap_reference_source": "generic_12_not_a_verified_local_interval",
+        "delta_ratio": 0.9285714285714286,
+        "delta_ratio_basis": "uncorrected_without_potassium_albumin_unknown",
+        "delta_ratio_safety": "Interpret only in established high-gap metabolic acidosis, using a matching no-potassium reference; not a diagnosis by itself.",
+        "winters_expected_pco2_mm_hg": {
+          "center": 23.0,
+          "low": 21.0,
+          "high": 25.0
+        },
+        "metabolic_acidosis_compensation_if_confirmed": "additional_respiratory_acidosis",
+        "compensation_safety": "Low bicarbonate alone does not establish primary metabolic acidosis; exclude compensation for a primary respiratory disorder and verify sample type before interpreting a PaCO2 compensation rule.",
+        "respiratory_alkalosis_expected_hco3_mmol_l": {
+          "acute": 22.4,
+          "chronic": 20.8
+        },
+        "effective_serum_osmolality_mosm_kg": 295.0,
+        "glucose_corrected_sodium_1_6_mmol_l": 140.6,
+        "confirmed_sample_type": "arterial",
+        "fio2_trace": {
+          "reviewed_number": "40",
+          "reviewed_unit": "%",
+          "normalized_fraction": 0.4,
+          "used_fraction": 0.4
+        },
+        "confirmed_values": [
+          {
+            "name": "pH",
+            "number": 7.1,
+            "unit": ""
+          },
+          {
+            "name": "pCO2",
+            "number": 32.0,
+            "unit": "mmHg"
+          },
+          {
+            "name": "HCO3",
+            "number": 10.0,
+            "unit": "mmol/L"
+          },
+          {
+            "name": "Na",
+            "number": 135.0,
+            "unit": "mmol/L"
+          },
+          {
+            "name": "Cl",
+            "number": 100.0,
+            "unit": "mmol/L"
+          },
+          {
+            "name": "Glucose",
+            "number": 450.0,
+            "unit": "mg/dL"
+          },
+          {
+            "name": "FiO2",
+            "number": 40.0,
+            "unit": "%"
+          },
+          {
+            "name": "pO2",
+            "number": 80.0,
+            "unit": "mmHg"
+          }
+        ],
+        "limitations": [
+          "Confirmación médica de cifras y unidades requerida en cada revisión.",
+          "Los valores complementarios se muestran sin alertas automáticas de umbral.",
+          "No se infiere FiO2 del dispositivo ni el tipo de muestra del idioma."
+        ]
+      }
+    },
+    {
+      "rows": [
+        {
+          "name": "pH",
+          "number": "7.10",
+          "unit": "",
+          "review": "confirmed"
+        },
+        {
+          "name": "pCO2",
+          "number": "32",
+          "unit": "mmHg",
+          "review": "confirmed"
+        },
+        {
+          "name": "HCO3",
+          "number": "10",
+          "unit": "mmol/L",
+          "review": "confirmed"
+        },
+        {
+          "name": "Na",
+          "number": "135",
+          "unit": "mmol/L",
+          "review": "confirmed"
+        },
+        {
+          "name": "Cl",
+          "number": "100",
+          "unit": "mmol/L",
+          "review": "confirmed"
+        },
+        {
+          "name": "Glucose",
+          "number": "450",
+          "unit": "mg/dL",
+          "review": "confirmed"
+        },
+        {
+          "name": "FiO2",
+          "number": "40",
+          "unit": "%",
+          "review": "confirmed"
+        },
+        {
+          "name": "pO2",
+          "number": "80",
+          "unit": "mmHg",
+          "review": "confirmed"
+        }
+      ],
+      "sample": "venosa",
+      "result": {
+        "ph_state": "acidemia",
+        "anion_gap_mmol_l": 25.0,
+        "anion_gap_convention": "without_potassium",
+        "anion_gap_reference_used_mmol_l": 12.0,
+        "anion_gap_reference_source": "generic_12_not_a_verified_local_interval",
+        "delta_ratio": 0.9285714285714286,
+        "delta_ratio_basis": "uncorrected_without_potassium_albumin_unknown",
+        "delta_ratio_safety": "Interpret only in established high-gap metabolic acidosis, using a matching no-potassium reference; not a diagnosis by itself.",
+        "effective_serum_osmolality_mosm_kg": 295.0,
+        "glucose_corrected_sodium_1_6_mmol_l": 140.6,
+        "confirmed_sample_type": "venosa",
+        "fio2_trace": {
+          "reviewed_number": "40",
+          "reviewed_unit": "%",
+          "normalized_fraction": 0.4,
+          "used_fraction": null
+        },
+        "confirmed_values": [
+          {
+            "name": "pH",
+            "number": 7.1,
+            "unit": ""
+          },
+          {
+            "name": "pCO2",
+            "number": 32.0,
+            "unit": "mmHg"
+          },
+          {
+            "name": "HCO3",
+            "number": 10.0,
+            "unit": "mmol/L"
+          },
+          {
+            "name": "Na",
+            "number": 135.0,
+            "unit": "mmol/L"
+          },
+          {
+            "name": "Cl",
+            "number": 100.0,
+            "unit": "mmol/L"
+          },
+          {
+            "name": "Glucose",
+            "number": 450.0,
+            "unit": "mg/dL"
+          },
+          {
+            "name": "FiO2",
+            "number": 40.0,
+            "unit": "%"
+          },
+          {
+            "name": "pO2",
+            "number": 80.0,
+            "unit": "mmHg"
+          }
+        ],
+        "limitations": [
+          "Confirmación médica de cifras y unidades requerida en cada revisión.",
+          "Los valores complementarios se muestran sin alertas automáticas de umbral.",
+          "No se infiere FiO2 del dispositivo ni el tipo de muestra del idioma."
+        ]
+      }
+    },
+    {
+      "rows": [
+        {
+          "name": "pH",
+          "number": "7.10",
+          "unit": "",
+          "review": "confirmed"
+        },
+        {
+          "name": "pCO2",
+          "number": "32",
+          "unit": "mmHg",
+          "review": "confirmed"
+        },
+        {
+          "name": "HCO3",
+          "number": "10",
+          "unit": "mmol/L",
+          "review": "confirmed"
+        },
+        {
+          "name": "Na",
+          "number": "135",
+          "unit": "mmol/L",
+          "review": "confirmed"
+        },
+        {
+          "name": "Cl",
+          "number": "100",
+          "unit": "mmol/L",
+          "review": "confirmed"
+        },
+        {
+          "name": "Glucose",
+          "number": "450",
+          "unit": "mg/dL",
+          "review": "confirmed"
+        },
+        {
+          "name": "FiO2",
+          "number": "40",
+          "unit": "%",
+          "review": "confirmed"
+        },
+        {
+          "name": "pO2",
+          "number": "80",
+          "unit": "mmHg",
+          "review": "confirmed"
+        }
+      ],
+      "sample": "capilar",
+      "result": {
+        "ph_state": "acidemia",
+        "anion_gap_mmol_l": 25.0,
+        "anion_gap_convention": "without_potassium",
+        "anion_gap_reference_used_mmol_l": 12.0,
+        "anion_gap_reference_source": "generic_12_not_a_verified_local_interval",
+        "delta_ratio": 0.9285714285714286,
+        "delta_ratio_basis": "uncorrected_without_potassium_albumin_unknown",
+        "delta_ratio_safety": "Interpret only in established high-gap metabolic acidosis, using a matching no-potassium reference; not a diagnosis by itself.",
+        "effective_serum_osmolality_mosm_kg": 295.0,
+        "glucose_corrected_sodium_1_6_mmol_l": 140.6,
+        "confirmed_sample_type": "capilar",
+        "fio2_trace": {
+          "reviewed_number": "40",
+          "reviewed_unit": "%",
+          "normalized_fraction": 0.4,
+          "used_fraction": null
+        },
+        "confirmed_values": [
+          {
+            "name": "pH",
+            "number": 7.1,
+            "unit": ""
+          },
+          {
+            "name": "pCO2",
+            "number": 32.0,
+            "unit": "mmHg"
+          },
+          {
+            "name": "HCO3",
+            "number": 10.0,
+            "unit": "mmol/L"
+          },
+          {
+            "name": "Na",
+            "number": 135.0,
+            "unit": "mmol/L"
+          },
+          {
+            "name": "Cl",
+            "number": 100.0,
+            "unit": "mmol/L"
+          },
+          {
+            "name": "Glucose",
+            "number": 450.0,
+            "unit": "mg/dL"
+          },
+          {
+            "name": "FiO2",
+            "number": 40.0,
+            "unit": "%"
+          },
+          {
+            "name": "pO2",
+            "number": 80.0,
+            "unit": "mmHg"
+          }
+        ],
+        "limitations": [
+          "Confirmación médica de cifras y unidades requerida en cada revisión.",
+          "Los valores complementarios se muestran sin alertas automáticas de umbral.",
+          "No se infiere FiO2 del dispositivo ni el tipo de muestra del idioma."
+        ]
+      }
+    }
+  ]
+}

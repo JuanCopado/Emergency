@@ -1,3 +1,5 @@
+import {useClinicalNoteDraft} from '../clinical-note/draft';
+import PlanNumericField from './PlanNumericField';
 import {clinicalText} from './clinicalText';
 import EpisodeFactsPanel from './EpisodeFactsPanel';
 import ReferencePlanDocument from './PlanDocumentView';
@@ -7,9 +9,10 @@ import {PlanContinuationActions,PlanReviewClosure,PlanTreatments} from './PlanRe
 import {omittedTreatments,reviewProjection} from './actionReview';
 import {usePlanContext,usePlanReview} from './usePlanReview';
 import { adultSources, type AdultSource } from './adultPlanModel';
-import { acuteEvidence, emptyAcuteContext, nitrateConfirmation, sepsisFoci, verifiedAcutePlan, type AcuteCondition, type AcuteContext } from './verifiedAcutePlan';
+import { acuteEvidence, emptyAcuteContext, mrsaRiskCriteria, nitrateConfirmation, sepsisFoci, verifiedAcutePlan, type AcuteCondition, type AcuteContext } from './verifiedAcutePlan';
 
 export default function CompleteAcutePlan({source,episode,caseText,onCaseChange,onConditionChange,catalog=adultSources}:{catalog?:{key:string;title:string}[];source:AdultSource;episode:EpisodePlanFacts;caseText:string;onCaseChange:(text:string)=>void;onConditionChange:(condition:string)=>void}){
+ const {draft}=useClinicalNoteDraft();
   const [local,setContext]=usePlanContext<AcuteContext>(source.key,{...emptyAcuteContext,caseText});
  const context:AcuteContext=contextForPlan(local,episode);
   const sepsis=source.key==='sepsis-shock';
@@ -19,7 +22,7 @@ export default function CompleteAcutePlan({source,episode,caseText,onCaseChange,
  const items=reviewProjection({...plan,primarySource:plan.sourceIds[0]??''},episodeBlocks);
  const review=usePlanReview(items,plan.missing,episode,{condition:source.key,title:source.title,revision:plan.revision,catalogs:['acute']},acuteEvidence.sources);
   const update=(patch:Partial<AcuteContext>)=>{setContext(c=>({...c,...patch,...(patch.sbp!==undefined||patch.phenotype!==undefined?{nitrateHemodynamics:''}:{}),contextReviewed:false}));};
-  const input=(key:keyof AcuteContext,label:string)=> isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{clinicalText(label)}</span><input className="input" inputMode="decimal" value={String(context[key])} onChange={event=>update({[key]:event.target.value})}/></label>;
+  const input=(key:keyof AcuteContext,label:string)=> isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{clinicalText(label)}</span><PlanNumericField context={context} field={key} label={clinicalText(label)} scope={`acute:${source.key}:${draft.encounter}:${draft.planFactSourceRevision}`} onChange={(raw,numericEntries)=>update({[key]:raw,numericEntries})}/></label>;
   const select=(key:keyof AcuteContext,label:string,options:readonly(readonly[string,string])[])=> isEpisodeField(episode,key)?null:<label className="block space-y-1"><span>{clinicalText(label)}</span><select className="input" value={String(context[key])} onChange={event=>update({[key]:event.target.value})}><option value="">Por aclarar</option>{options.map(([value,text])=><option key={value} value={value}>{clinicalText(text)}</option>)}</select></label>;
   const check=(key:keyof AcuteContext,label:string)=> <label className="flex min-h-11 items-start gap-2"><input type="checkbox" className="mt-1" checked={context[key]===true} onChange={event=>update({[key]:event.target.checked})}/><span>{label}</span></label>;
   return <div className="mx-auto max-w-5xl space-y-5 pb-8" data-testid="complete-acute-plan">
@@ -41,6 +44,7 @@ export default function CompleteAcutePlan({source,episode,caseText,onCaseChange,
       <p className="text-sm text-muted" data-testid="scope-criteria">Alcance estándar: adulto no gestante, sin diálisis, lesión renal aguda ni insuficiencia hepática grave.</p>
       {sepsis?<>
         <div className="grid gap-3 sm:grid-cols-2">{select('focus','Foco infeccioso',sepsisFoci)}{select('resistance','Riesgo microbiológico y opción empírica',[['low','Sin riesgo resistente que invalide la pauta, sensibilidad esperada revisada'],['pseudomonas','Riesgo Pseudomonas, sin BLEE ni resistencia a la opción'],['esbl','Riesgo alto/infección invasiva BLEE susceptible a meropenem']])}{select('mrsa','Cobertura SARM justificada',[['no','No'],['yes','Sí · añadir carga de vancomicina']])}</div>
+        <details className="rounded-lg border border-border p-3" data-testid="mrsa-risk-criteria"><summary className="cursor-pointer font-semibold">Criterios de alto riesgo de SARM</summary><p className="mt-3 text-sm">Ayuda para decidir. La aplicación no los evalúa ni elige la cobertura.</p><ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{mrsaRiskCriteria.map(rule=><li key={rule}>{rule}</li>)}</ul></details>
         {(['abdomen','unknown'].includes(context.focus)||['pseudomonas','esbl'].includes(context.resistance))&&<div className="space-y-2">{select('betaMode','Perfil de perfusión betalactámica',[['extended','Prolongada tras carga · perfil UCSF explícito'],['smpc','Corta · ficha técnica, con motivo clínico']])}{context.betaMode==='smpc'&&<label className="block space-y-1"><span>Motivo de perfusión corta</span><input className="input" value={context.betaReason} onChange={event=>update({betaReason:event.target.value})}/></label>}<p className="text-sm">SSC2026 recomienda mantenimiento prolongado. El perfil UCSF excluye, entre otros, fibrosis quística, acceso insuficiente, microorganismo resistente/intermedio y entorno periprocedimiento; comprobar adecuación antes de usarlo.</p></div>}
         {context.phenotype!=='shock'&&check('fluid','Hay hipoperfusión: incluir reanimación con fluidos')}
         {(context.fluid||context.phenotype==='shock')&&<div className="grid gap-3 sm:grid-cols-2">{select('obesity','IMC superior a30 kg/m²',[['no','No · peso real'],['yes','Sí · peso ideal/ajustado revisado']])}{context.obesity==='yes'&&input('resuscitationWeight','Peso ideal/ajustado para fluidos (kg)')}</div>}

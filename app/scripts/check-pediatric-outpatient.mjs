@@ -54,7 +54,7 @@ try {
   await page.getByLabel('He verificado la concentración del producto exacto', { exact: true }).check();
   await calculate(); await result().waitFor();
   const text = await result().innerText();
-  assert.match(text, /525/); assert.match(text, /21,9/); assert.match(text, /175/);
+  assert.match(text, /525/); assert.match(text, /21\.875/); assert.doesNotMatch(text, /21\.9/); assert.match(text, /175/);
   assert.equal(await result().evaluate(el => el === el.ownerDocument.activeElement), true);
   if (process.env.UI_QA_SCREENSHOTS) {
     mkdirSync(process.env.UI_QA_SCREENSHOTS, { recursive: true });
@@ -105,7 +105,7 @@ try {
   await page.getByLabel('Concentración verificada (mg/mL)', { exact: true }).fill('0.4');
   await page.getByLabel('He verificado la concentración del producto exacto', { exact: true }).check();
   await calculate(); await result().waitFor();
-  assert.match(await result().innerText(), /6,7[45]/);
+  assert.match(await result().innerText(), /6\.7[45]/);
   console.log('PASS real API: dexamethasone croup single-dose volume');
   await choose('rizatriptan-migraine-rch');
   await page.getByLabel('Edad (meses)', { exact: true }).fill('120');
@@ -114,6 +114,80 @@ try {
   await calculate(); await page.getByRole('alert').filter({ hasText: 'no matching' }).waitFor();
   assert.equal(await result().count(), 0);
   console.log('PASS real API: unresolved 40 kg rizatriptan boundary remains blocked');
+  const field = key => page.locator(`form#pediatric-input [data-field="${key}"]`);
+  const checkedResult = async () => {
+    const [reply] = await Promise.all([
+      page.waitForResponse(r => isCalculation(r.url()) && r.request().method() === 'POST'),
+      calculate(),
+    ]);
+    assert.equal(reply.status(), 200);
+    await result().waitFor();
+    return reply.json();
+  };
+  await choose('tmp-smx-mrsa-skin');
+  await field('age_months').fill('144');
+  await field('actual_weight_kg').fill('60');
+  const chq = (await checkedResult()).result;
+  assert.equal(chq.dose_mg, 160);
+  assert.match(chq.source_url, /qld\.gov\.au/);
+  await field('mrsa_profile').selectOption('rch-2026');
+  assert.equal(await result().count(), 0);
+  const rch = (await checkedResult()).result;
+  assert.equal(rch.dose_mg, 240);
+  assert.match(rch.source_url, /rch\.org\.au/);
+  await openDetails();
+  await field('allergies').fill('cotrimoxazol');
+  assert.equal(await result().count(), 0);
+  assert.equal((await checkedResult()).blocked, true);
+  console.log('PASS change of MRSA source and allergy invalidates the previous result');
+  await choose('clarithromycin-cap-penicillin-allergy');
+  await field('age_months').fill('60');
+  await field('actual_weight_kg').fill('20');
+  await field('cap_outpatient_criteria_met').check();
+  assert.equal((await checkedResult()).blocked, true);
+  await field('nice_uncomplicated_cap_age_confirmed').check();
+  const cap = (await checkedResult()).result;
+  assert.deepEqual([cap.dose_mg, cap.doses_per_day, cap.duration_days, cap.total_doses], [187.5, 2, 3, 6]);
+  assert.match(await result().innerText(), /187\.5/);
+  console.log('PASS clinical criteria and the three-day alternative in eligible non-severe pneumonia');
+  await choose('clindamycin-mrsa-skin');
+  await field('age_months').fill('120');
+  await field('actual_weight_kg').fill('20');
+  const skin = (await checkedResult()).result;
+  assert.deepEqual([skin.dose_mg, skin.doses_per_day, skin.duration_days, skin.total_doses], [200, 3, 5, 15]);
+  console.log('PASS oral clindamycin dose, frequency and total');
+  await choose('ciprofloxacin-aoe-ge1y-intact-tm');
+  await field('age_months').fill('12');
+  await field('intact_tm_without_wick_confirmed').check();
+  assert.equal((await checkedResult()).blocked, true);
+  assert.equal(await page.getByRole('button', { name: 'Exportar JSON', exact: true }).count(), 0);
+  await field('age_months').fill('13');
+  const ear = (await checkedResult()).result;
+  assert.deepEqual([ear.volume_per_administration_ml, ear.doses_per_day, ear.duration_days], [0.25, 2, 7]);
+  assert.match(await result().innerText(), /una ampolla monodosis de 0,25 mL/);
+  console.log('PASS otic ampoule age boundary and visible product instructions');
+  await choose('loratadine-allergic-rhinitis-urticaria');
+  await field('age_months').fill('145');
+  await field('actual_weight_kg').fill('25');
+  await openDetails();
+  await field('known_hepatic_impairment').check();
+  const missingSeverity = await checkedResult();
+  assert.equal(missingSeverity.blocked, true);
+  assert.ok(missingSeverity.safety.alerts.some(a => a.code === 'HEPATIC_SEVERITY_REQUIRED'));
+  assert.equal(await page.getByRole('button', { name: 'Exportar JSON', exact: true }).count(), 0);
+  console.log('PASS standard loratadine is blocked pending liver impairment severity');
+  await choose('amox-clav-preseptal-stepdown');
+  await field('age_months').fill('120');
+  await field('actual_weight_kg').fill('30');
+  await field('orbital_cellulitis_stepdown_after_iv_confirmed').check();
+  await page.getByLabel('Sin alergias conocidas', { exact: true }).check();
+  await page.getByLabel('Sin medicación actual', { exact: true }).check();
+  const stepdown = await checkedResult();
+  assert.equal(stepdown.result.dose_mg, 675);
+  assert.equal(stepdown.result.total_doses, undefined);
+  assert.equal(stepdown.export_report.snapshot.safety.prescription_status, 'REVIEW_REQUIRED');
+  assert.match(await result().innerText(), /La duración total incluye el tratamiento intravenoso previo/);
+  console.log('PASS oral dose and reconciliation alert survive IV step-down, with no duplicate course');
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

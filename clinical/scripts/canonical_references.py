@@ -7,22 +7,111 @@ that does not resolve to a complete https entry is reported as "not verifiable",
 
 The privacy detector is not involved and not modified: it still scans the whole note, including these identifiers.
 """
+from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
 import re
 
+from evidence_extensions import load_extensions, owner_extension_until
+
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG_FILES = {
     "frequent": ROOT / "app/src/treatment-plans/frequentEvidence.json",
     "acute": ROOT / "app/src/treatment-plans/acuteEvidence.json",
     "fourPlan": ROOT / "app/src/treatment-plans/fourPlanEvidence.json",
+    "guide": ROOT / "app/src/clinical-guides/decisionPaths.json",
+}
+GUIDE_LINKS = ROOT / "app/src/clinical-guides/evidenceLinks.json"
+EXTENSION_NOTICES = ROOT / "clinical/qa/evidence-extension-notice.json"
+# Server-side admission is explicit and independent of route parameters.
+GUIDE_TITLES = {
+    "potassium-emergencies": "UK Kidney Association · hiperpotasemia en adultos",
+    "hypertensive-emergencies": "AHA/ACC · hipertensión arterial 2025",
+    "cns-infection": "OMS · meningitis 2025",
+    "upper-gi-bleeding": "ESGE · hemorragia por úlcera péptica 2026",
+    "cardiac-tamponade-pericardial-emergency": "ESC · enfermedades pericárdicas 2025",
+    "tension-pneumothorax": "ERC · circunstancias especiales 2025",
+    "undifferentiated-shock": "ERC · reanimación 2025 y vías específicas por causa",
+    "cardiogenic-shock": "ACC · consenso de expertos sobre shock cardiogénico 2025",
 }
 
 
 def _sha(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def catalog_path(name, key):
+    if name == "guide" and key.startswith("link-"):
+        return GUIDE_LINKS
+    return CATALOG_FILES[name]
+
+
+def _guide_catalog(paths):
+    links = json.loads(GUIDE_LINKS.read_text(encoding="utf-8"))
+    entries = {}
+
+    def add(key, title, url, revision):
+        if not (isinstance(title, str) and title.strip() and isinstance(url, str) and url.startswith("https://")):
+            return
+        record = {"title": title, "url": url, "section": None, "revision": revision}
+        if key in entries and entries[key]["sha256"] != _sha(record):
+            raise ValueError("Conflicting canonical guide identifiers")
+        entries[key] = {**record, "sha256": _sha(record)}
+
+    for key, title in GUIDE_TITLES.items():
+        path = paths[key]
+        add(key, title, path["reference"], path["checked"])
+        for link_id, url, label, *_ in links.get(key, []):
+            if re.fullmatch(r"[a-f0-9]{14}", link_id):
+                add("link-" + link_id, label, url, path["checked"])
+    return {"revision": "IMP-12", "entries": entries, "file_sha256": _sha(entries)}
+
+
+def _guide_window(key, path, now):
+    """(due, end, last extended day or None). Limits are midnight UTC, as in the app (guideValidity.ts)."""
+    start = datetime.fromisoformat(path["checked"]).replace(tzinfo=timezone.utc)
+    due = start + timedelta(days=path["days"])
+    until = owner_extension_until(load_extensions(ROOT / "clinical").get(key), start.date(), path["days"], now.date())
+    end = due if until is None else start + timedelta(days=(until - start.date()).days + 1)
+    return (due, end, until) if end > due else (due, due, None)
+
+
+def _guide_ids(key, links):
+    return {key, *("link-" + row[0] for row in links.get(key, []))}
+
+
+def _extension_notices(ids, language, now):
+    """One line per guide that is current only by an owner extension. The exports must say so."""
+    paths = json.loads(CATALOG_FILES["guide"].read_text(encoding="utf-8"))
+    links = json.loads(GUIDE_LINKS.read_text(encoding="utf-8"))
+    notices = json.loads(EXTENSION_NOTICES.read_text(encoding="utf-8"))["notices"]
+    text = notices.get(str(language).split("-")[0], notices["es"])["text"]
+    lines = []
+    for key in GUIDE_TITLES:
+        due, end, until = _guide_window(key, paths[key], now)
+        if ids & _guide_ids(key, links) and due <= now < end:
+            lines.append(f"[guide/{key}] " + text.replace("{checked}", paths[key]["checked"]).replace("{until}", until.isoformat()))
+    return lines
+
+
+def guide_sources_current(sources):
+    """Check signed guide IDs against their parent module, including link-only plans."""
+    ids = {ref["module_id"].split("/", 1)[1] for ref in sources if ref["module_id"].startswith("guide/")}
+    if not ids:
+        return True
+    paths = json.loads(CATALOG_FILES["guide"].read_text(encoding="utf-8"))
+    links = json.loads(GUIDE_LINKS.read_text(encoding="utf-8"))
+    now = datetime.now(timezone.utc)
+    matched = set()
+    for key in GUIDE_TITLES:
+        related = ids & _guide_ids(key, links)
+        if related:
+            if now >= _guide_window(key, paths[key], now)[1]:
+                return False
+            matched.update(related)
+    return matched == ids
 
 
 @lru_cache(maxsize=1)
@@ -32,6 +121,9 @@ def catalog():
     for name, path in CATALOG_FILES.items():
         raw = path.read_bytes()
         data = json.loads(raw.decode("utf-8"))
+        if name == "guide":
+            loaded[name] = _guide_catalog(data)
+            continue
         entries = {}
         for key, entry in (data.get("sources") or {}).items():
             title, url = entry.get("title"), entry.get("url")
@@ -94,6 +186,12 @@ _REJECTED = {
 }
 
 
+def extension_notices(note, resolved):
+    """Notices of the guides cited by a note that are current only by an owner extension (PDF, DOCX and JSON)."""
+    guides = {item["id"] for item in resolved if item["status"] == "verified" and item["catalog"] == "guide"}
+    return _extension_notices(guides, note.get("language"), datetime.now(timezone.utc)) if guides else []
+
+
 def reference_section(note):
     """(heading, lines) for the exports, or None when the note carries no identifiers."""
     refs = note.get("evidence_refs")
@@ -103,7 +201,8 @@ def reference_section(note):
     key = {"es-ES": "es", "pt-PT": "pt", "en": "en", "zh": "zh"}.get(language, "pt")
     heading, missing, revision = _WORDS[key]
     lines = []
-    for item in resolve(refs):
+    resolved = resolve(refs)
+    for item in resolved:
         if item["status"] == "rejected":
             lines.append(_REJECTED[key])
         elif item["status"] == "verified":
@@ -111,4 +210,4 @@ def reference_section(note):
             lines.append(f"[{item['catalog']}/{item['id']}] {item['title']}{section} · {item['url']} · {revision} {item['revision']} · SHA-256 {item['sha256'][:12]}")
         else:
             lines.append(f"[{item['catalog']}/{item['id']}] {missing}")
-    return heading, lines
+    return heading, lines + extension_notices(note, resolved)

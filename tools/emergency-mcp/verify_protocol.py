@@ -47,8 +47,8 @@ def verify(receipt):
         check(value["write_performed"] is False and value["network_used"] is False)
         check(value["prescribing_authorized"] is False and bool(value["provenance"]))
         values.append(value["result"])
-    check(values[0]["module_count"] == 131 and values[0]["knowledge_graph"]["node_count"] == 397)
-    check(values[0]["knowledge_graph"]["edge_count"] == 417)
+    check(values[0]["module_count"] == 132 and values[0]["knowledge_graph"]["node_count"] == 402)
+    check(values[0]["knowledge_graph"]["edge_count"] == 422)
     check(values[1]["module_id"] == MODULE and values[1]["content_returned"] is False)
     check("content" not in values[1])
     check(values[2]["matches"] and values[2]["fulltext_read_or_permission_inferred"] is False)
@@ -74,7 +74,7 @@ def verify(receipt):
             "calls": [{key: row[key] for key in ("tool", "is_error", "response_bytes", "response_sha256")}
                       for row in receipt["calls"]],
             "server_info": receipt["server_info"], "elapsed_ms": receipt["elapsed_ms"],
-            "canonical_source_commit": "08b5000104cd4324d4c07d44064294e71e1cae7b",
+            "canonical_source_commit": "0dbb276d4872b54394d26e58e7670d8783590110",
             "clinical": "CLINICALLY_PENDING", "release": "NO_GO_CLINICAL_RELEASE",
             "receipt_scope": "Protocol and metadata only; not clinical validation or live CI certification."}
 

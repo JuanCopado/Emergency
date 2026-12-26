@@ -2,7 +2,34 @@
 from pediatric_numbers import MIN_PATIENT_WEIGHT_KG, MAX_PATIENT_WEIGHT_KG
 
 
+# The unit is contract data, never parsed out of the visible label: a label note
+# such as "(0 si ninguna)" next to a value could be read as an extra digit.
+# '' is a deliberate count or ratio. A new numeric key must be declared here or
+# pass unit=...; `concentration` always declares its own unit.
+NUMERIC_FIELD_UNITS = {
+    'weight_kg': 'kg', 'age_years': 'años', 'age_months': 'meses',
+    'glucose_mg_dl': 'mg/dL', 'potassium_mmol_l': 'mmol/L',
+    'sodium_start_mmol_l': 'mmol/L', 'sodium_current_mmol_l': 'mmol/L',
+    'dose_mg_kg': 'mg/kg', 'max_rate_mg_min': 'mg/min', 'stock_concentration_mg_ml': 'mg/mL',
+    'drug_amount_mg': 'mg', 'enoxaparin_mg': 'mg', 'last_dose_mg': 'mg',
+    'last_im_dose_micrograms': 'microgramos', 'previous_im_dose_micrograms': 'microgramos',
+    'recent_ufh_units': 'U', 'dalteparin_dose_to_neutralize_anti_xa_iu': 'UI anti-Xa',
+    'diluent_volume_ml': 'mL', 'final_volume_ml': 'mL', 'measurement_increment_ml': 'mL',
+    'minimum_measurable_volume_ml': 'mL', 'post_flush_volume_ml': 'mL', 'syringe_capacity_ml': 'mL',
+    'bp_interval_min': 'min', 'duration_min': 'min', 'elapsed_min': 'min',
+    'elapsed_since_preparation_min': 'min', 'minutes_since_last_im': 'min',
+    'minutes_since_previous_im': 'min', 'preparation_age_min': 'min', 'verified_use_limit_min': 'min',
+    'last_dose_hours': 'horas', 'recent_window_hours': 'horas',
+    'pretreatment_inr': '', 'previous_complete_5g_courses': '', 'prior_bzd_doses': '',
+    'prior_im_doses': '', 'shock_count': '',
+}
+
+
 def field(key, label, kind='boolean', **rules):
+    if kind == 'number' and 'unit' not in rules:
+        if key not in NUMERIC_FIELD_UNITS:
+            raise ValueError('Numeric field requires an explicit unit: ' + key)
+        rules['unit'] = NUMERIC_FIELD_UNITS[key]
     if key == 'weight_kg' and kind == 'number':
         rules['minimum'] = max(MIN_PATIENT_WEIGHT_KG, rules.get('minimum', MIN_PATIENT_WEIGHT_KG))
         rules['maximum'] = min(MAX_PATIENT_WEIGHT_KG, rules.get('maximum', MAX_PATIENT_WEIGHT_KG))
@@ -57,7 +84,7 @@ def regimens():
             'bundle': 'cardiovascular.md', 'concentration': {'value': 50, 'unit': 'mg/mL', 'role': 'stock'},
             'localization_drug': 'amiodarone',
             'product_anchor': '50 mg/mL; ampoule 3 mL',
-            'fields': common() + [field('concentration', 'Concentración del producto (mg/mL; no dilución final)', 'number', expected=50, positive=True),
+            'fields': common() + [field('concentration', 'Concentración del producto (mg/mL; no dilución final)', 'number', unit='mg/mL', expected=50, positive=True),
                                   field('product_verified', 'Presentación exacta y concentración del producto comprobadas', expected=True)] + item['fields'],
             'preparation': None, 'compatibility': None, 'stability': None, 'maximum': None,
             'limitations': ['Diluyente, concentración final, estabilidad y acceso local no especificados en el registro.',
@@ -89,6 +116,40 @@ def contract(rid, label, group, group_label, drug, bundle, module, anchors, fiel
             'administration': '', 'limitations': ['Revisión clínica y conciliación local pendientes.'], **values}
 
 
+JBDS02_DOSE_ADVICE = (
+    'JBDS 02 (March 2023), p.14, original in English: >150 kg; INSULIN DOSE PER HOUR (units): '
+    '"15 (any dose higher than this should be on the advice of the Diabetes Specialist Team)". '
+    'Source condition shown as a warning by owner decision (2026-12-21); no automatic dose cap.',
+    'JBDS 02 (March 2023), p.49, example management chart, original in English: '
+    '"Maximum 15ml/hour (starting dose)". '
+    'Source condition shown as a warning by owner decision (2026-12-21); no automatic dose cap.',
+)
+JBDS02_ADVICE_PREFIX = '- **JBDS 02 source condition; warning by owner decision, not an executable cap:** '
+
+JBDS06_WEIGHT_ADVICE = (
+    'JBDS 06 (February 2022), printed/PDF p.38, Appendix 1 Action 3 (0.05 units/kg), original in English: '
+    '"*<50 kg or >140 kg: seek senior advice or advice from the Diabetes Specialist Team". '
+    'Source condition shown as a warning by owner decision (2026-12-21); no automatic dose cap or block.',
+)
+JBDS06_ADVICE_PREFIX = '- **JBDS 06 source condition; warning by owner decision, not an executable cap or block:** '
+JBDS06_BAND_ADVICE = (
+    'JBDS 06 (February 2022), printed/PDF p.38, Appendix 1 Action 3, original in English: '
+    'row "50-59*" (2.5 units/hr). Its asterisk refers to the footnote '
+    '"*<50 kg or >140 kg: seek senior advice or advice from the Diabetes Specialist Team", '
+    'whose printed lower threshold is <50 kg. This is an internal source discrepancy. '
+    'Source condition shown as a warning by owner decision (2026-12-21); no automatic dose cap or block.',
+)
+JBDS06_BAND_PREFIX = '- **Source discrepancy (as printed; internal discrepancy between table row and footnote; owner decision recorded):** '
+JBDS06_BAND_CONDITION = (
+    '- **JBDS 06 HHS warning activation; owner decision 2026-12-21:** '
+    'Only insulin-hhs: weight <60 kg or >140 kg; <50 and >140 use the footnote warning, '
+    '50 <= weight <60 uses the starred-row discrepancy warning. The next unstarred printed band is 60-69 kg. '
+    'Extending the warning to intermediate weights below 60 kg (e.g. 59.5) is an implementation decision '
+    'confirmed by the owner (issue #209, comment 7926192544), not printed guidance. '
+    'Weight 140 kg has no warning. Other insulin contracts unchanged.'
+)
+
+
 def insulin_regimens():
     rows = []
     for suffix, label, key, extra in [
@@ -99,14 +160,17 @@ def insulin_regimens():
     ]:
         rows.append(contract('insulin-' + suffix, label, 'insulin', 'Insulina / DKA', 'Insulina soluble/regular',
             'renal-metabolic.md', 'diabetic-ketoacidosis-hhs',
-            ['0.1 units/kg/h', '0.05 units/kg/h', '100 units in a final volume of 100 mL', 'potassium is above 3.5 mmol/L'],
+            ['0.1 units/kg/h', '0.05 units/kg/h',
+             '50 units of human soluble insulin (Actrapid or Humulin S); "made up to 50 ml with 0.9% sodium chloride solution"',
+             'Actrapid, dose "50 UNITS"; volume "Made up to 50 ml with NaCl 0.9% (1 unit per mL)"; route IV',
+             'potassium is above 3.5 mmol/L'],
             [field('weight_kg', 'Peso verificado (kg)', 'number', positive=True),
              field('potassium_mmol_l', 'Potasio previo a insulina (mmol/L)', 'number', exclusive_minimum=3.5),
-             field('concentration', 'Concentración final verificada (units/mL)', 'number', expected=1),
-             field('preparation_verified', '100 unidades en volumen FINAL de 100 mL de NaCl 0,9%; producto y cebado local verificados', expected=True)] + extra,
+             field('concentration', 'Concentración final verificada (units/mL)', 'number', unit='units/mL', expected=1),
+             field('preparation_verified', 'JBDS: 50 unidades hasta 50 mL con NaCl 0,9% (JBDS 02 p.27; JBDS 06 p.38); 1 unidad/mL (JBDS 02 p.14; JBDS 06 p.38); producto y cebado local verificados', expected=True)] + extra,
             model='insulin', insulin_key=key, dose_unit='units/h',
             concentration={'value': 1, 'unit': 'units/mL', 'role': 'final'},
-            preparation='Insulina soluble/regular: 100 unidades en volumen FINAL de 100 mL de NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.',
+            preparation='JBDS 02 (marzo 2023, p.27): 50 unidades de insulina humana soluble (Actrapid/Humulin S), completar hasta 50 mL con NaCl 0,9%. JBDS 06 (febrero 2022, p.38): Actrapid 50 unidades, completar hasta 50 mL con NaCl 0,9%; 1 unidad/mL. Cebado según protocolo local.',
             administration='Perfusión IV continua mediante bomba. No es un bolo. Vigilar glucosa, potasio, cetonas, pH, fluidos y osmolalidad según el módulo completo.',
             limitations=['K = 3,5 mmol/L se bloquea conservadoramente: la fuente exige superar 3,5 para iniciar/reanudar; requiere revisión profesional.',
                          'No calcula reposición de potasio ni dosis subcutánea de transición. No suspender por normalización aislada de glucosa.',
@@ -115,7 +179,7 @@ def insulin_regimens():
 
 
 def sodium_regimens():
-    product = [field('concentration', 'Concentración de NaCl (%)', 'number', expected=3),
+    product = [field('concentration', 'Concentración de NaCl (%)', 'number', unit='%', expected=3),
                field('product_verified', 'Producto NaCl 3% verificado', expected=True)]
     metadata = {'dose_unit': 'mL', 'concentration': {'value': 3, 'unit': '%', 'role': 'ready-to-use'},
                 'preparation': 'Producto NaCl 3% verificado; no se calcula preparación desde concentrados.',
@@ -183,7 +247,7 @@ def anaphylaxis_regimens():
     ]:
         rows.append(contract('anaphylaxis-' + key, label + ' — adrenalina IM', 'anaphylaxis', 'Anafilaxia',
             'Adrenalina', 'infection-respiratory.md', 'anaphylaxis', ['1 mg/mL (1:1000)', '500 micrograms IM (0.5 mL)', '5 min'],
-            [field('concentration', 'Concentración del producto (mg/mL)', 'number', expected=1),
+            [field('concentration', 'Concentración del producto (mg/mL)', 'number', unit='mg/mL', expected=1),
              field('product_verified', 'Producto adrenalina IM 1 mg/mL verificado', expected=True),
              field('abc_compromise', 'Problemas de vía aérea, respiración o circulación por anafilaxia persistentes', expected=True),
              field('prior_im_doses', 'Dosis IM adecuadas ya administradas', 'number', minimum=0, maximum=1, integer=True),

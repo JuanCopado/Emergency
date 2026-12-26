@@ -1,11 +1,14 @@
 import administrationPT from '../i18n/acuteAdministration.json';
 import AcuteDirectory from './AcuteDirectory';
 import {acuteText} from '../i18n/acuteText';
+import {numericUnitPresentation} from '../i18n/numericUnits';
 import CountryReferences from '../components/CountryReferences';
 import { localRevisionHeaders } from '../lib/individualTransport';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import ClinicalValue from '../components/ClinicalValue';
-import { parseFiniteDecimal } from '../lib/format';
+import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
+import {clinicalNumber, numericTransport,decimalBoundary,numericText,type NumericEntry,type NumericContract} from '../lib/clinicalNumber';
+import {useNumericEntries} from '../lib/useNumericEntries';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useEpisodeWeight } from '../clinical-note/draft';
@@ -14,7 +17,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import unavailableCopy from './acuteUnavailable.locales.json';
 
-type Field = {key:string; label:string; kind:'number'|'boolean'|'choice'; integer?:boolean; expected?:unknown; options?:string[]; option_labels?:Record<string,string>; required_if?:{key:string; equals:string}; minimum?:number; maximum?:number; exclusive_minimum?:number; exclusive_maximum?:number};
+type Field = {key:string; label:string; kind:'number'|'boolean'|'choice'; unit?:string; integer?:boolean; expected?:unknown; options?:string[]; option_labels?:Record<string,string>; required_if?:{key:string; equals:string}; minimum?:number; maximum?:number; exclusive_minimum?:number; exclusive_maximum?:number};
 type Regimen = {administration?:string; model?:string; dose?:number|null; maximum?:{value:number}|null;id:string; label:string; group:string; group_label:string; drug:string; route:string|null; dose_unit:string|null; fields:Field[]; source:{module?:string;body:string; preamble:string; contract_review?:{body:string}}; limitations:string[]};
 type Catalog = {source_revision:string; regimens:Regimen[]};
 type Result = Record<string, unknown>;
@@ -32,12 +35,23 @@ const calculationFields = {indication:'Indicación', drug:'Fármaco', route:'Ví
 const decisionFields = {indication:'Situación evaluada', decision_support:'Orientación clínica', next_actions:'Siguientes pasos', limitations:'Alcance y límites'};
 const fieldActive = (field:Field, values:Record<string,string>) => !field.required_if || values[field.required_if.key] === field.required_if.equals;
 
-export default function AcuteMedications({initialRegimen, embedded = false, initialValues}:{initialRegimen?:string; embedded?:boolean; initialValues?:Record<string,string>} = {}) {
+// Contract data from the server. Never parse it out of the visible label.
+const numericUnit=(field:Field)=>field.key==='weight_kg'?'kg':field.unit??'';
+const numericContract=(field:Field):NumericContract=>({unit:numericUnit(field),integer:field.integer===true||(typeof field.expected==='number'&&Number.isInteger(field.expected)),
+  ...(field.minimum!==undefined?{minimum:decimalBoundary(field.minimum)}:{}),...(field.maximum!==undefined?{maximum:decimalBoundary(field.maximum)}:{}),
+  ...(field.exclusive_minimum!==undefined?{minimum:decimalBoundary(field.exclusive_minimum),exclusiveMinimum:true}:{}),
+  ...(field.exclusive_maximum!==undefined?{maximum:decimalBoundary(field.exclusive_maximum),exclusiveMaximum:true}:{}),
+  ...(field.key==='weight_kg'?{minimum:decimalBoundary(Math.max(1,field.minimum??1,field.exclusive_minimum??1)),maximum:decimalBoundary(Math.min(180,field.maximum??180,field.exclusive_maximum??180)),
+    exclusiveMinimum:field.exclusive_minimum!==undefined&&field.exclusive_minimum>=Math.max(1,field.minimum??1),
+    exclusiveMaximum:field.exclusive_maximum!==undefined&&field.exclusive_maximum<=Math.min(180,field.maximum??180)}:{})});
+
+export default function AcuteMedications({initialRegimen, embedded = false, initialValues}:{initialRegimen?:string; embedded?:boolean; initialValues?:Record<string,NumericEntry>} = {}) {
   const ui = useClinicalUi();
   const display = (value: unknown) => value == null ? ui("No especificado en la fuente; requiere verificación profesional") : <ClinicalValue value={typeof value==='string'?acuteLabel(value):value} />;
   const [catalog, setCatalog] = useState<Catalog>();
   const [group, setGroup] = useState('');
-  const [id, setId] = useState('');
+  const [id, setId] = useState(initialRegimen??'');
+  const numeric=useNumericEntries(`acute:${id}`);
   const [values, setValues] = useState<Record<string,string>>({});
   const episodeWeight = useEpisodeWeight();
   const [weightFromEpisode, setWeightFromEpisode] = useState(false);
@@ -48,7 +62,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
   const [error, setError] = useState('');
   const revision = useRef(0);
   const [searchParams] = useSearchParams();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const acuteLabel=(v:string)=>acuteText(v,i18n.resolvedLanguage);
   const unavailable = unavailableCopy[i18n.resolvedLanguage as keyof typeof unavailableCopy] ?? unavailableCopy.en;
   useEffect(() => {
@@ -64,17 +78,28 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     setGroup(match.group); setId(match.id);
     // Detected data only fills the numeric inputs this contract defines; every confirmation stays unchecked.
     const keys = new Set(match.fields.filter(f => f.kind === 'number').map(f => f.key));
-    setValues(Object.fromEntries(Object.entries(initialValues ?? {}).filter(([key]) => keys.has(key))));
+    setValues(Object.fromEntries(Object.entries(initialValues ?? {}).filter(([key]) => keys.has(key)).map(([key,value])=>[key,numericText(value)])));
   }, [catalog, requested]); // eslint-disable-line react-hooks/exhaustive-deps
+  const initialNumericSeed=useRef('');
+  const rememberInitial=numeric.remember;
+  useEffect(()=>{
+    const identity=`${catalog?.source_revision}:${id}`;
+    if(!id||id!==requested||!catalog||initialNumericSeed.current===identity)return;
+    initialNumericSeed.current=identity;
+    const row=catalog.regimens.find(r=>r.id===id);
+    for(const field of row?.fields??[])if(field.kind==='number'&&typeof initialValues?.[field.key]==='object')rememberInitial(field.key,initialValues[field.key]!);
+  },[catalog,id,requested,initialValues,rememberInitial]);
   const clear = () => {revision.current++; setOutcome(undefined); setConfirmed(false); setCalculation(undefined); setError(''); setBusy(false);};
   const regimen = catalog?.regimens.find(r => r.id === id);
   // Episode continuity: weight already written in the note pre-fills an empty field (read-only, editable, flagged).
   const hasWeightField = !!regimen?.fields.some(f => f.key === 'weight_kg');
+  const {remember:rememberNumeric}=numeric;
   useEffect(() => {
     if (embedded || !hasWeightField || episodeWeight === null) return;
-    setValues(v => v.weight_kg ? v : {...v, weight_kg: episodeWeight});
+    rememberNumeric('weight_kg',episodeWeight);
+    setValues(v => v.weight_kg ? v : {...v, weight_kg: numericText(episodeWeight)});
     setWeightFromEpisode(true);
-  }, [id, hasWeightField, episodeWeight, embedded]);
+  }, [id, hasWeightField, episodeWeight, embedded,rememberNumeric]);
   async function calculate(event:FormEvent) {
     event.preventDefault(); clear();
     if (!catalog || !regimen) return;
@@ -83,11 +108,19 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
       const inputs:Record<string,unknown> = {};
       for (const f of regimen.fields) {
         if (!fieldActive(f, values)) continue;
-        const value = values[f.key]?.trim();
+        const value = f.kind === 'number' ? values[f.key] : values[f.key]?.trim();
         if (!value) throw new Error(ui("{{label}}: dato obligatorio sin documentar.", {label:f.label}));
         if (f.kind === 'number') {
           const integerGate = f.integer === true || (typeof f.expected === 'number' && Number.isInteger(f.expected));
-          const number = f.key === 'weight_kg' ? parsePatientWeight(value) : parseFiniteDecimal(value, integerGate);
+          const parsed = clinicalNumber(numeric.entry(f.key,value,numericUnit(f)),{...numericContract(f),integer:integerGate});
+          if (parsed === null) {
+            if(f.key==='weight_kg'&&clinicalNumber(numeric.entry(f.key,value,numericUnit(f)),{unit:'kg'})!==null){
+              if(parsePatientWeight(numeric.entry(f.key,value,numericUnit(f)))===null)throw new Error(ui("El peso debe estar entre 1 y 180 kg, ambos incluidos."));
+              throw new Error(ui("El peso no cumple los límites específicos de esta pauta."));
+            }
+            throw new Error(`${acuteLabel(f.label)}: ${t('scores.invalidNumber')}`);
+          }
+          const number = f.key === 'weight_kg' ? parsePatientWeight(numeric.entry(f.key,value,numericUnit(f))) : parsed;
           if (f.key === 'weight_kg') {
             if (number === null) throw new Error(ui("El peso debe estar entre 1 y 180 kg, ambos incluidos."));
             if ((f.minimum !== undefined && number < f.minimum) || (f.maximum !== undefined && number > f.maximum)
@@ -97,7 +130,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
             }
           }
           if (number === null) throw new Error(ui("{{label}}: introduce un número finito con punto decimal.", {label:f.label}));
-          inputs[f.key] = number;
+          inputs[f.key] = numericTransport(numeric.entry(f.key,value,numericUnit(f)),{...numericContract(f),integer:integerGate});
         } else inputs[f.key] = f.kind === 'boolean' ? value === 'yes' : value;
       }
       const body = {regimen_id:id, source_revision:catalog.source_revision, inputs};
@@ -132,8 +165,8 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     reversal:tr('Hemorragia y reversión de antitrombóticos','Hemorragia e reversão de antitrombóticos')
   };
   const guided=import.meta.env.DEV&&(pt||i18n.resolvedLanguage==='es')&&groups.length>0&&groups.every(([key])=>!!problems[key]);
-  const chooseGroup=(key:string)=>{clear();setGroup(key);setId('');setValues({});setWeightFromEpisode(false)};
-  const chooseRegimen=(key:string)=>{clear();setId(key);setValues({});setWeightFromEpisode(false)};
+  const chooseGroup=(key:string)=>{clear();numeric.clear();setGroup(key);setId('');setValues({});setWeightFromEpisode(false)};
+  const chooseRegimen=(key:string)=>{clear();numeric.clear();setId(key);setValues({});setWeightFromEpisode(false)};
   const options=catalog?.regimens.filter(r=>r.group===group)??[];
   const visible=regimen?.fields.filter(f=>fieldActive(f,values))??[];
   const pending=visible.filter(f=>!values[f.key]?.trim());
@@ -194,7 +227,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
       </aside>}
       {guided&&regimen.administration&&regimen.id!=='status-diazepam'&&<aside className="card space-y-2 p-3" data-testid="acute-reference">
         <strong>{acuteLabel(regimen.drug)} · {regimen.route&&acuteLabel(regimen.route)}</strong>
-        {regimen.model==='weight'&&regimen.dose!=null&&regimen.maximum&&<p className="text-xl font-bold">{String(regimen.dose).replace('.',',')} {regimen.dose_unit}/kg · {tr('máximo','máximo')} {regimen.maximum.value} {regimen.dose_unit}</p>}
+        {regimen.model==='weight'&&regimen.dose!=null&&regimen.maximum&&<p className="text-xl font-bold">{String(regimen.dose)} {regimen.dose_unit}/kg · {tr('máximo','máximo')} {regimen.maximum.value} {regimen.dose_unit}</p>}
         {regimen.model==='adrenaline_im'&&regimen.dose!=null&&regimen.id!=='anaphylaxis-over12'&&<p className="text-xl font-bold">{regimen.dose} {tr('microgramos','microgramas')} IM · 1 mg/mL</p>}
         {regimen.group==='insulin'&&<strong className="block">{tr('Antes de iniciar o reanudar, comprobar potasio >3,5 mmol/L.','Antes de iniciar ou retomar, verificar potássio >3,5 mmol/L.')}</strong>}
         {regimen.id.startsWith('amiodarone-arrest')&&<p>{tr('Contar choques del algoritmo. La serie inicial de descargas consecutivas en la excepción monitorizada cuenta como un choque.','Contar choques do algoritmo. A série inicial de choques consecutivos na exceção monitorizada conta como um choque.')}</p>}
@@ -215,14 +248,14 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
         {sections.filter(section=>section.fields.length).map(section=><fieldset className="min-w-0" key={section.name}>
           {guided&&<legend className="mb-2 font-semibold">{section.name}</legend>}
           <div className={guided?'grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-3':'space-y-3'}>
-        {section.fields.map(f => <label className="block min-w-0 text-sm" key={f.key}>{acuteLabel(f.label)}{f.kind === 'number' ? <input className="input" aria-label={acuteLabel(f.label)} data-field={f.key} inputMode="decimal" lang="en" aria-describedby="acute-number-policy" value={values[f.key] || ''} onChange={e => {clear(); if (f.key === 'weight_kg') setWeightFromEpisode(false); setValues(v => ({...v,[f.key]:e.target.value}));}} /> : <select className="input" aria-label={acuteLabel(f.label)} data-field={f.key} value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}}><option value="">{ui("Sin documentar")}</option>{(f.kind === 'boolean' ? ['yes','no'] : f.options || []).map(v => <option key={v} value={v}>{v === 'yes' ? ui("Sí") : v === 'no' ? ui("No") : acuteLabel(f.option_labels?.[v] || v)}</option>)}</select>}</label>)}
+        {section.fields.map(f => <label className="block min-w-0 text-sm" key={f.key}>{acuteLabel(f.label)}{f.kind === 'number' ? <ClinicalNumericInput className="input" aria-label={acuteLabel(f.label)} data-field={f.key} contract={numericContract(f)} unitPresentation={numericUnitPresentation(numericUnit(f),i18n.resolvedLanguage)} scope={`acute:${id}:${f.key}`} aria-describedby="acute-number-policy" value={numeric.entry(f.key,values[f.key]??'',numericUnit(f))} onChange={(value:NumericEntry) => {clear();numeric.remember(f.key,value); if (f.key === 'weight_kg') setWeightFromEpisode(false); setValues(v => ({...v,[f.key]:numericText(value)}));}} /> : <select className="input" aria-label={acuteLabel(f.label)} data-field={f.key} value={values[f.key] || ''} onChange={e => {clear(); setValues(v => ({...v,[f.key]:e.target.value}));}}><option value="">{ui("Sin documentar")}</option>{(f.kind === 'boolean' ? ['yes','no'] : f.options || []).map(v => <option key={v} value={v}>{v === 'yes' ? ui("Sí") : v === 'no' ? ui("No") : acuteLabel(f.option_labels?.[v] || v)}</option>)}</select>}</label>)}
           </div>
         </fieldset>)}
         {guided&&pending[0]&&<button type="button" className="text-start text-sm underline" onClick={e=>{
           const control=Array.from(e.currentTarget.form?.querySelectorAll<HTMLElement>('[data-field]')??[]).find(x=>x.dataset.field===pending[0]?.key);
           control?.focus();
         }}>{tr('Ir al primer dato pendiente','Ir para o primeiro dado em falta')} · {acuteLabel(pending[0].label)}</button>}
-        {weightFromEpisode && values.weight_kg === episodeWeight && <p className="text-sm text-muted" role="note" data-testid="episode-prefill-note">{ui("Peso tomado del episodio actual; compruébelo con este paciente.")}</p>}
+        {weightFromEpisode && values.weight_kg === (episodeWeight===null?null:numericText(episodeWeight)) && <p className="text-sm text-muted" role="note" data-testid="episode-prefill-note">{ui("Peso tomado del episodio actual; compruébelo con este paciente.")}</p>}
         <button type="submit" className="btn-primary" disabled={busy}>{ui("Comprobar y calcular")}</button>
       </form></details>
     </>}
@@ -250,6 +283,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
         {outcome.result.result_kind !== 'decision_support' && Array.isArray(outcome.result.next_actions) && outcome.result.next_actions.length > 0 && <div><h3 className="font-bold">{ui("Siguientes pasos")}</h3><div className="whitespace-pre-wrap">{display(outcome.result.next_actions)}</div></div>}
         {sourceLabel}
         <div className="whitespace-pre-wrap" data-testid="acute-warnings">{display(outcome.result.monitoring_and_warnings)}</div>
+        {Array.isArray(outcome.result.warnings) && outcome.result.warnings.map((warning: string) => <p role="alert" data-testid="acute-dose-advice" key={warning}>{acuteLabel(warning)}</p>)}
         <label className="block"><input type="checkbox" checked={confirmed} onChange={e => {revision.current++; setConfirmed(e.target.checked); setBusy(false);}} />{ui("Confirmo haber revisado el resultado completo, sus límites y advertencias")}</label>
         <div data-testid="acute-export" className="flex flex-wrap gap-2">{(['json','pdf','docx'] as const).map(f => <button key={f} className="btn-ghost" disabled={!confirmed || busy} onClick={() => download(f)}>{ui("Exportar")} {f.toUpperCase()}</button>)}<button className="btn-ghost" disabled={!confirmed} onClick={() => window.print()}>{ui("Imprimir resultado")}</button></div>
         <details><summary>{ui("Contenido íntegro de la exportación")}</summary><div data-testid="acute-export-content">{reportContent}</div></details>

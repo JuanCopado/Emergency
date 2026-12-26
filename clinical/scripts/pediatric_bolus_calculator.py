@@ -6,26 +6,29 @@ It never selects the indication. It computes dose/volume only from a registry en
 
 import json
 from pathlib import Path
-from pediatric_numbers import positive, finite_result
+from pediatric_numbers import positive, patient_weight, finite_result
 from pediatric_dose_units import total_dose_unit
+from pediatric_bolus_guards import BOLUS_GUARDS, validate_bolus
 
 ROOT = Path(__file__).parents[1]
 DEFAULT_REGISTRY = ROOT / "qa" / "pediatric-bolus-medications.json"
-
-from cli_paths import input_file
+# Shown with every dose: a number without its indication or rate is unsafe to read alone.
+CONDITIONS_OF_USE = ("indication", "administration", "repeat", "frequency", "daily_limit", "cautions")
 
 def load_registry(path=DEFAULT_REGISTRY):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     return {x["id"]: x for x in data["entries"]}
 
 @finite_result
-def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY):
-    weight = positive("weight_kg", weight_kg)
+def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, context=None, today=None):
+    weight = patient_weight("weight_kg", weight_kg)
     item = load_registry(path).get(entry_id)
     if not item:
         raise ValueError(f"unknown entry: {entry_id}")
 
-    result = {"id": entry_id, "drug": item["drug"], "weight_kg": weight, "route": item.get("route")}
+    eligibility = validate_bolus(entry_id, weight, context, today=today) if entry_id in BOLUS_GUARDS else {}
+    result = {"id": entry_id, "drug": item["drug"], "weight_kg": weight, "route": item.get("route"), **eligibility}
+    result.update({field: item[field] for field in CONDITIONS_OF_USE if field in item})
 
     if "fixed_dose" in item:
         result["dose"] = positive("fixed_dose", item["fixed_dose"])
@@ -70,7 +73,7 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY):
     raise ValueError(f"{entry_id}: unsupported registry shape")
 
 @finite_result
-def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per_ml, path=DEFAULT_REGISTRY):
+def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per_ml, path=DEFAULT_REGISTRY, *, context=None, today=None):
     """Convert a source-verified dose to mL using the actual selected product concentration.
 
     The concentration is supplied at the point of use; this function never assumes
@@ -79,7 +82,7 @@ def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per
     concentration = positive("concentration_per_ml", concentration_per_ml)
     if concentration <= 0:
         raise ValueError("concentration_per_ml must be > 0")
-    result = calculate(entry_id, weight_kg, path)
+    result = calculate(entry_id, weight_kg, path, context=context, today=today)
     if "dose" not in result:
         raise ValueError(f"{entry_id}: a single numeric dose is required for mL conversion")
     result = dict(result)
@@ -88,18 +91,5 @@ def calculate_with_selected_concentration(entry_id, weight_kg, concentration_per
     return result
 
 if __name__ == "__main__":
-    import argparse
-    p = argparse.ArgumentParser()
-    p.add_argument("entry_id")
-    p.add_argument("weight_kg", type=float)
-    p.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY)
-    args = p.parse_args()
-    # Validate every supplied path before business processing. The launcher grants the roots.
-    try:
-        if args.registry is DEFAULT_REGISTRY:
-            args.registry = DEFAULT_REGISTRY
-        else:
-            args.registry = input_file(args.registry)
-    except argparse.ArgumentTypeError as error:
-        p.error(str(error))
-    print(json.dumps(calculate(args.entry_id, args.weight_kg, args.registry), indent=2))
+    from pediatric_dose_cli import run
+    run(calculate, DEFAULT_REGISTRY)

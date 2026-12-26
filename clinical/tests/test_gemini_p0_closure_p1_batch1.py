@@ -39,9 +39,11 @@ class P0Closure(unittest.TestCase):
         self.assertEqual(closure.STALE_MATRIX_POINTERS_V9, frozenset())
         self.assertEqual(closure.unexpected_matrix_problems(report), [])
         import hashlib
-        raw = (closure.PACK / "individualized_discharge_matrix_11_profiles_v4_claude.json").read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), "ee65c83d63fc35af7eeccb64f74cb836962a4659a846b35a5ac440ddedfc4733")
-        # Gemini matrix v3 (registry v12) stays as history; v4_claude only moves the renal-colic pointer to v7_claude
+        raw = (closure.PACK / "individualized_discharge_matrix_11_profiles_v5_claude.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), "cbdf3df49f5eacb99e2f854640a96adf984d5c150fb960a57b017b96b858e59d")
+        v4 = (closure.PACK / "individualized_discharge_matrix_11_profiles_v4_claude.json").read_bytes()
+        self.assertEqual(hashlib.sha256(v4).hexdigest(), "ee65c83d63fc35af7eeccb64f74cb836962a4659a846b35a5ac440ddedfc4733")
+        # Gemini matrix v3 (registry v12) and v4_claude stay as history; v4 moved the renal-colic pointer, v5 the three number-format revisions
         v3 = (closure.PACK / "individualized_discharge_matrix_11_profiles_v3.json").read_bytes()
         self.assertEqual(hashlib.sha256(v3).hexdigest(), "a78ff0e8760f1c3cdce77cf7ba4cc7d0ae503a78325b0b59d2002e7e10dbf166")
 

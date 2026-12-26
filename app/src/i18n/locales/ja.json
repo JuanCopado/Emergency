@@ -26,7 +26,10 @@
   },
   "common": {
     "all": "すべて",
-    "comingSoon": "近日公開"
+    "comingSoon": "近日公開",
+    "amountNotStated": "量の記載なし",
+    "notInSource": "出典に記載なし",
+    "volumeNotStated": "容量の記載なし"
   },
   "search": {
     "label": "薬剤を検索",
@@ -91,7 +94,7 @@
   },
   "languageStatus": {
     "title": "インターフェース翻訳（下書き）",
-    "body": "インターフェースは機械翻訳であり、臨床医による確認を受けていません。臨床内容、用量、計算機、警告は、引き続き確認済みの言語（英語）で表示されます。頼る前に用語を確認してください。"
+    "body": "インターフェースは機械翻訳であり、臨床医による確認を受けていません。未翻訳の臨床内容は英語で表示されます。翻訳された臨床テキストは医学的確認を受けていない下書きで、個別の注意書きが付きます。頼る前に用語を確認してください。"
   },
   "list": {
     "title": "薬剤",
@@ -151,10 +154,121 @@
       "aboveMax": "記載された最大量（{{value}} {{unit}}）を超えています。",
       "aboveRange": "参照範囲（上限 {{value}} {{unit}}）を超えています。",
       "belowRange": "参照範囲または開始用量（下限 {{value}} {{unit}}）を下回っています。"
+    },
+    "amountUnit": "単位",
+    "arithmetic": "計算過程",
+    "custom": "任意の濃度",
+    "customHint": "薬剤量と最終容量を入力すると濃度が算出されます。",
+    "deliveredDose": "投与中の用量",
+    "direction": "計算",
+    "dose": "用量",
+    "doseUnit": "用量の単位",
+    "drug": "薬剤",
+    "enterDose": "用量を入力するとポンプ速度が計算されます。",
+    "enterRate": "ポンプ速度を入力すると投与中の用量が計算されます。",
+    "exact": "正確な値",
+    "forward": "用量 → mL/h",
+    "reverse": "mL/h → 用量",
+    "inputs": "入力",
+    "needConcentration": "調製を選択するか、有効な任意の濃度を入力してください。",
+    "noWeightBody": "患者の体重を入力してください。それまでは下の式を使用し、体重を推定しないでください。",
+    "noWeightTitle": "体重なし：患者個別の速度は表示できません",
+    "outputUnit": "用量の表示単位",
+    "preparation": "調製",
+    "preparationSummary": "調製",
+    "pumpRate": "ポンプ速度",
+    "rate": "ポンプ速度",
+    "reference": "出典の参照値",
+    "result": "結果",
+    "roundingNote": "ポンプ速度は 0.1 mL/h 単位で表示し、計算は完全な精度で行います。",
+    "subtitle": "用量 ↔ ポンプ速度（mL/h）。計算の各段階を表示します。",
+    "title": "持続投与計算機",
+    "viewMonograph": "薬剤情報を見る →",
+    "weight": "患者の体重",
+    "weightFromEpisode": "現在の症例から取得した値です。この患者と照合してください。",
+    "weightNotNeeded": "この固定用量の単位では必要ありません。",
+    "weightRequired": "体重あたりの用量に必要です。入力がない場合は式のみ表示します。",
+    "steps": {
+      "weight-multiply": "体重を掛ける",
+      "per-min-to-per-hour": "毎分 → 毎時",
+      "convert-amount": "濃度に合わせて単位を換算する",
+      "divide-concentration": "濃度で割る"
     }
   },
   "bolus": {
     "check": "負荷量を確認する（{{unit}}）",
-    "checkHint": "任意：負荷量を入力すると、この薬剤の文書化された負荷量の範囲とのみ比較します。"
+    "checkHint": "任意：負荷量を入力すると、この薬剤の文書化された負荷量の範囲とのみ比較します。",
+    "dose": "用量",
+    "noRate": "ボーラスは用量、容量、時間で表示し、mL/h には換算しません。",
+    "optional": "任意",
+    "time": "時間",
+    "title": "負荷量・ボーラス",
+    "volume": "容量"
+  },
+  "drug": {
+    "cautions": "注意事項と安全性",
+    "contraindications": "禁忌",
+    "contraindicationsNotListed": "この計算ツールには禁忌は記載されていません。添付文書を確認してください。",
+    "cautionsDuringAfter": "投与中および投与後の注意事項",
+    "moreCautionsBelow": "結果の後に続きの注意事項があります：投与中および投与中止後。",
+    "cautionGroups": {
+      "before": "開始前の確認",
+      "limits": "使用上の制限",
+      "during": "投与中",
+      "after": "投与中止後"
+    }
+  },
+  "dosing": {
+    "loading": "負荷量",
+    "loadingIcu": "負荷量 · ICU",
+    "max": "最大",
+    "range": "範囲",
+    "start": "開始用量",
+    "titration": "用量漸増"
+  },
+  "prep": {
+    "amount": "薬剤量",
+    "concentration": "濃度",
+    "diluent": "希釈液",
+    "finalVolume": "最終容量"
+  },
+  "titration": {
+    "from": "開始値",
+    "invalid": "有効な範囲と刻み幅を入力してください。",
+    "needsWeight": "表を作成するには患者の体重を入力してください。",
+    "note": "選択した調製の用量 ↔ mL/h 参照表です。範囲と刻み幅を調整してください。処方ではありません。",
+    "step": "刻み幅",
+    "title": "用量漸増表",
+    "to": "終了値"
+  },
+  "categories": {
+    "vasoactive-inotrope": "血管作動薬・強心薬",
+    "icu-sedation-analgesia": "ICU の鎮静・鎮痛"
+  },
+  "drugNames": {
+    "norepinephrine": "ノルアドレナリン",
+    "vasopressin": "バソプレシン",
+    "epinephrine": "アドレナリン",
+    "dopamine": "ドパミン",
+    "dobutamine": "ドブタミン",
+    "milrinone": "ミルリノン",
+    "levosimendan": "レボシメンダン",
+    "phenylephrine": "フェニレフリン",
+    "angiotensin-ii": "アンジオテンシン II",
+    "fentanyl": "フェンタニル",
+    "remifentanil": "レミフェンタニル",
+    "morphine": "モルヒネ",
+    "hydromorphone": "ヒドロモルフォン",
+    "propofol": "プロポフォール",
+    "dexmedetomidine": "デクスメデトミジン",
+    "midazolam": "ミダゾラム",
+    "ketamine": "ケタミン"
+  },
+  "print": {
+    "action": "印刷 / PDF",
+    "printedAt": "印刷日時：{{date}}",
+    "noPatient": "この用紙には患者を特定する情報がありません。どの患者のものか確認してください。",
+    "noRate": "注入速度は印刷されません。先にデータを入力または修正してください。",
+    "unsupported": "この画面は印刷に対応していません。画面に専用の印刷または PDF ボタンがある場合は、それを使用してください。"
   }
 }

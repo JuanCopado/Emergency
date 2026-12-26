@@ -1,0 +1,736 @@
+{
+ "guideId": "upper-gi-bleeding",
+ "sourcePath": "clinical/modules/trauma-surgical.md",
+ "sourceLanguage": "en",
+ "note": "IMP-12 · Traducción de evaluación, sin validación clínica. Conservar el original y sus límites.",
+ "locales": {
+  "es": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Codex",
+   "date": "2026-12-13",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "En la valoración primaria comprobar protección de la vía aérea, shock o pérdida activa, cirrosis o hipertensión portal, comorbilidad, embarazo y antitrombóticos. Obtener accesos de gran calibre, grupo sanguíneo y pruebas cruzadas. Reevaluar perfusión y analítica de forma seriada y activar soporte para hemorragia masiva cuando proceda. Una única hemoglobina temprana no descarta pérdida aguda importante. Evitar demoras en la transfusión y el control del foco, así como cargas indiscriminadas de cristaloides."
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "Distinguir pronto la sospecha de origen varicoso o no varicoso. La hematoquecia con shock puede proceder de una hemorragia alta rápida. Utilizar Glasgow–Blatchford (GBS) y juicio clínico. Un GBS ≤1 solo apoya manejo ambulatorio si existe estabilidad, sin otra indicación de ingreso y con seguimiento fiable. Una puntuación nunca prevalece sobre shock, sangrado activo o comorbilidad."
+    },
+    {
+     "source": "b00afe3f",
+     "text": "Transfusión. En adultos estables sin enfermedad cardiovascular suele aplicarse un umbral restrictivo de hematíes en torno a Hb 7 g/dL. Individualizar por exanguinación activa, isquemia o enfermedad cardiovascular y contexto global. ESGE 2026 sugiere Hb ≤8 g/dL y objetivo tras transfusión ≥10 g/dL ante hemorragia digestiva alta aguda con enfermedad cardiovascular aguda o crónica. La evidencia es baja y el objetivo flexible. En hemorragia mayor, suspender el anticoagulante y reservar la reversión para amenaza vital o sangrado grave persistente con efecto residual plausible. ESGE 2026 contempla reversión específica de anticoagulantes orales directos o complejo protrombínico en sangrado grave persistente. ACG-CAG desaconseja su uso rutinario con evidencia de certeza muy baja. Consultar a especialistas en digestivo, hematología y farmacia sin retrasar la endoscopia. Para aspirina distinguir prevención primaria y secundaria. Mantener o reanudar pronto la de prevención secundaria tras la hemostasia. Con doble antiagregación o stent reciente, continuar aspirina si es posible y coordinar la interrupción y reinicio del inhibidor P2Y12 con cardiología. Tras control duradero, individualizar el reinicio de anticoagulación según riesgo trombótico y de resangrado. Ver `anticoagulation-reversal`."
+    },
+    {
+     "source": "e78954c4",
+     "text": "Vía aérea y preparación endoscópica. Evitar intubación profiláctica sistemática. Valorar protección selectiva ante hematemesis activa, agitación o encefalopatía con incapacidad para proteger la vía aérea. No colocar ni aspirar sonda nasogástrica de rutina. Si el sangrado es clínicamente grave o sigue activo y es probable que queden sangre o coágulos, administrar eritromicina 250 mg IV una vez 30–120 minutos antes de la endoscopia si no hay contraindicación. Mejora la visualización sin beneficio demostrado en supervivencia. Si no hay eritromicina IV, ESGE 2026 sugiere condicionalmente metoclopramida IV en casos seleccionados con evidencia de baja calidad. Valorar QT, arritmias, interacciones y riesgos extrapiramidales y serotoninérgicos sin retrasar la endoscopia. Evitar cápsula convencional o detectora de sangre rutinaria para estratificar el riesgo agudo."
+    },
+    {
+     "source": "34f11aa5",
+     "text": "Sospecha de úlcera péptica no varicosa. Puede usarse un inhibidor de la bomba de protones IV previo según protocolo local sin retrasar endoscopia ni reanimación. Realizar endoscopia en las primeras 24 h desde la presentación tras reanimación adecuada. ESGE 2026 no exige endoscopia sistemática en ≤6 h ni ≤12 h en pacientes estables adecuadamente reanimados. La inestabilidad persistente o hemorragia incontrolada requiere coordinación inmediata con especialistas de digestivo, anestesia, radiología intervencionista y cirugía."
+    },
+    {
+     "source": "8f4381bd",
+     "text": "En endoscopia tratar estigmas Forrest Ia/Ib/IIa de úlcera péptica con modalidad mecánica o térmica aceptada. La inyección de adrenalina diluida nunca será el único método hemostático. Para coágulo adherido IIb, ESGE2026 sugiere retirarlo y tratar endoscópicamente cuando el operador pueda manejar con seguridad el paso a sangrado activo o de alto riesgo. Individualizar si falta esa experiencia. IIc/III generalmente no requieren hemostasia endoscópica. Para úlceras de alto riesgo tras hemostasia y algunos coágulos adheridos sin tratar, usar inhibidor de la bomba de protones a dosis altas durante 72 h con carga de 80 mg IV y después 8 mg/h, o una pauta intermitente IV u oral de dosis altas respaldada por guía. Solo si farmacia verifica compatibilidad y estabilidad del producto elegido a 80 mg/100 mL (0,8 mg/mL), 8 mg/h equivalen a 10 mL/h. Con 80 mg/200 mL corresponden 20 mL/h. Verificar duración de la carga, diluyente e intervalo de recambio. Nunca presuponer estabilidad de la bolsa durante 72 horas."
+    },
+    {
+     "source": "87d65557",
+     "text": "Resangrado de úlcera péptica. Repetir endoscopia y tratamiento. El clip montado sobre capuchón es una opción de rescate. Si falla la nueva hemostasia endoscópica, recurrir a embolización arterial transcatéter (TAE) y a cirugía si no está disponible o fracasa. Reservar TAE profiláctica para riesgo de resangrado muy alto. Investigar y tratar H. pylori, repetir pruebas inicialmente negativas cuando proceda por posibles falsos negativos con inhibidores de la bomba de protones. Abordar AINE, antitrombóticos, ferropenia o anemia y seguimiento."
+    },
+    {
+     "source": "56e763d5",
+     "text": "Sospecha de sangrado varicoso o cirrosis. Iniciar al ingreso vasoactivo (terlipresina, octreótido o somatostatina) y continuar hasta 5 días según pauta especializada o local. Dar pronto profilaxis antibiótica (ESGE propone ceftriaxona 1 g/día hasta 7 días en enfermedad hepática crónica avanzada, adaptada a alergias y resistencia local). Endoscopia en las primeras 12 h tras reanimación hemodinámica. Eritromicina 250 mg IV 30–120 min antes si resulta segura. Para varices esofágicas, ligadura endoscópica con bandas. Las gástricas requieren equipo experimentado y adhesivo, obliteración u otra técnica especializada según lesión. Identificar candidatos de alto riesgo para TIPS preventivo en 72 h, preferiblemente 24 h (Child–Pugh C ≤13 o Child–Pugh B >7 con sangrado activo pese al vasoactivo, o gradiente de presión venosa hepática >20 mmHg). Si persiste o recurre sangrado incontrolado, activar TIPS urgente de rescate o traslado a centro avanzado. Tras el control, planificar profilaxis secundaria con hepatología, con betabloqueante no selectivo y ligadura seriada en varices esofágicas cuando proceda."
+    },
+    {
+     "source": "502706b8",
+     "text": "Los tiempos y recomendaciones endoscópicas ESGE 2026 para úlcera péptica se refieren a hemorragia ulcerosa no varicosa. El sangrado varicoso mantiene sus propios tiempos y control del foco. Revertir o reiniciar anticoagulación según agente e indicación con `anticoagulation-reversal` y apoyo especializado. Para estudiar un origen bajo, o ante sospecha de sangrado del intestino delgado tras endoscopia alta y baja no diagnósticas, consultar la extensión de `lower-gi-bleeding` y escalar a digestivo o radiología intervencionista según proceda."
+    },
+    {
+     "source": "908db124",
+     "text": "**Actualización focal Baveno VIII2026.** Diferenciar el abordaje varicoso del de la úlcera no varicosa. Iniciar pronto vasoactivos si se sospecha hemorragia varicosa, generalmente 2–5 días o hasta el TIPS indicado. Una pauta más breve tras hemostasia duradera exige selección especializada. Vigilar sodio con terlipresina. En sangrado esofágico refractario, donde exista experiencia se prefiere una prótesis metálica autoexpandible cubierta específica frente al balón como puente. Coordinar urgentemente el TIPS de rescate. El sangrado gástrico GOV2/IGV1 necesita un plan endoscópico o ecoendoscópico y vascular definitivo propio. Evitar aplicar por defecto la ligadura esofágica."
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. Organizar cuidados intensivos o intermedios ante hemorragia varicosa aguda."
+    },
+    {
+     "source": "5800f50c",
+     "text": "**Conciliación de reversión y reinicio.** No hay un día universal para reiniciar. Documentar anticoagulante, última dosis, función renal, control del sangrado e indicación antitrombótica. Coordinar digestivo, hematología y cardiología y elegir mediante el circuito de reversión aceptado. ACG-CAG desaconseja la reversión rutinaria de anticoagulantes orales directos o el complejo protrombínico. El rescate selectivo en hemorragia vital constituye una decisión aparte. Si se suspendió la aspirina de prevención secundaria, ACG-CAG respalda reanudarla al confirmar la hemostasia endoscópica. El estado GREEN de la evidencia no acredita disponibilidad local de endoscopia, TAE o TIPS."
+    }
+   ]
+  },
+  "pt": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "Avaliação primária: avaliar proteção da via aérea, choque ou perda hemática ativa, cirrose ou hipertensão portal, comorbilidade, gravidez e antitrombóticos. Acessos venosos de grande calibre, tipagem sanguínea e provas cruzadas, reavaliação seriada de perfusão e análises, e suporte de hemorragia maciça conforme indicado; não usar uma única hemoglobina precoce para excluir perda aguda grave. Evitar tanto atrasos em hemoderivados ou controlo do foco como sobrecarga indiscriminada de cristaloides."
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "Distinguir precocemente suspeita de hemorragia não varicosa de varicosa; hematoquezia com choque pode ainda assim ter origem digestiva alta rápida. Usar Glasgow–Blatchford (GBS) com juízo clínico; GBS ≤1 pode apoiar seguimento ambulatório apenas se estável, sem outra indicação de internamento e com seguimento fiável. Uma pontuação nunca prevalece sobre choque, hemorragia ativa ou comorbilidade."
+    },
+    {
+     "source": "b00afe3f",
+     "text": "Transfusão: em adultos estáveis sem doença cardiovascular, um limiar restritivo de eritrócitos em torno de Hb 7 g/dL é habitual; individualizar perante exsanguinação ativa, isquemia ou doença cardiovascular e o quadro clínico global. A ESGE 2026 sugere Hb ≤8 g/dL e pós-transfusão ≥10 g/dL na HDA aguda com doença cardiovascular aguda ou crónica; a evidência é baixa e o alvo não é um mandato rígido. Na hemorragia major, suspender o anticoagulante; a reversão é seletiva para hemorragia com risco de vida ou grave persistente com efeito residual plausível. A ESGE 2026 considera reversão específica de DOAC ou CCP na HDA grave persistente, enquanto a ACG-CAG sugere contra o uso por rotina (evidência de certeza muito baixa); envolver gastrenterologia, hematologia e farmácia diferenciadas sem atrasar a endoscopia. Para aspirina, distinguir prevenção primária de secundária; manter ou reiniciar prontamente a aspirina de prevenção secundária após hemóstase. Com dupla antiagregação ou stent recente, manter aspirina se possível e coordenar interrupção e reinício do inibidor P2Y12 com cardiologia. Reiniciar anticoagulação após controlo duradouro conforme risco trombótico e de ressangramento; o momento é individualizado. Ver `anticoagulation-reversal`."
+    },
+    {
+     "source": "e78954c4",
+     "text": "Via aérea e preparação endoscópica: não intubar profilaticamente em todos os casos. Considerar proteção da via aérea seletivamente perante hematemese ativa, agitação ou encefalopatia com incapacidade de proteger a via aérea. Não colocar nem aspirar sonda nasogástrica por rotina. Em hemorragia clinicamente grave ou ativa persistente com provável sangue ou coágulos retidos, administrar eritromicina 250 mg IV em dose única 30–120 minutos antes da endoscopia se não houver contraindicação; melhora a visualização, sem benefício comprovado na sobrevivência. Se eritromicina IV não estiver disponível, a ESGE 2026 sugere condicionalmente metoclopramida IV em doentes selecionados (evidência de baixa qualidade); avaliar QT/arritmia, interações e riscos extrapiramidais/serotoninérgicos, sem atrasar a endoscopia. Não usar cápsula convencional ou detetora de sangue por rotina para estratificação aguda do risco."
+    },
+    {
+     "source": "34f11aa5",
+     "text": "Suspeita de úlcera péptica não varicosa: IBP IV pré-endoscopia pode ser usado segundo protocolo local, mas não deve atrasar a endoscopia nem a reanimação. Endoscopia em 24 h após apresentação e reanimação adequada; a ESGE 2026 não exige endoscopia de rotina ultra-urgente ≤6 h nem urgente ≤12 h em doentes estáveis adequadamente reanimados. Instabilidade persistente ou hemorragia não controlada exige coordenação imediata com gastrenterologia, anestesia, radiologia de intervenção e cirurgia diferenciadas."
+    },
+    {
+     "source": "8f4381bd",
+     "text": "Na endoscopia, tratar estigmas de úlcera péptica Forrest Ia/Ib/IIa. Usar uma modalidade mecânica ou térmica aceite; injeção de adrenalina diluída não deve ser o único método de hemóstase. Para coágulo aderente IIb, a ESGE2026 sugere remoção do coágulo e tratamento endoscópico quando o endoscopista puder gerir com segurança a conversão para hemorragia ativa ou de alto risco; individualizar quando essa experiência não estiver disponível; IIc/III geralmente não necessitam de hemóstase endoscópica. Para úlceras de alto risco após hemóstase (e coágulo aderente não tratado selecionado), IBP em dose elevada durante 72 h: carga de 80 mg IV seguida de 8 mg/h, ou esquema intermitente IV/oral de dose elevada apoiado por norma. Se a farmácia verificar compatibilidade e estabilidade do IBP escolhido a 80 mg/100 mL (0,8 mg/mL), 8 mg/h = 10 mL/h; 80 mg/200 mL corresponde a 20 mL/h. Verificar tempo de administração da carga, diluente e intervalo de troca do saco; nunca assumir estabilidade do saco por 72 horas."
+    },
+    {
+     "source": "87d65557",
+     "text": "Recidiva hemorrágica de úlcera péptica: repetir endoscopia e retratar; um clipe montado em capuz (over-the-scope) é opção de resgate. Se falhar nova hemóstase endoscópica, embolização arterial transcateter (TAE); cirurgia se TAE indisponível ou sem sucesso. A TAE profilática é seletiva para risco muito elevado de ressangramento, não de rotina. Pesquisar e tratar H. pylori, repetir testes inicialmente negativos quando apropriado (IBP pode causar falsos negativos) e abordar AINE, antitrombóticos, ferropenia/anemia e seguimento."
+    },
+    {
+     "source": "56e763d5",
+     "text": "Suspeita de hemorragia varicosa ou cirrose: iniciar terapêutica vasoativa (terlipressina, octreótido ou somatostatina) à apresentação e manter até 5 dias segundo esquema especializado/local; administrar profilaxia antibiótica prontamente (ESGE: ceftriaxona 1 g/dia até 7 dias na doença hepática crónica avançada, ajustada a alergia/resistência local). Endoscopia em 12 h após reanimação hemodinâmica; eritromicina 250 mg IV 30–120 min antes se seguro. Varizes esofágicas: laqueação elástica endoscópica (EBL). Varizes gástricas exigem equipa experiente e cola/obliteração específica da lesão ou outra técnica especializada. Identificar candidatos de alto risco para TIPS preventivo em 72 h (preferencialmente 24 h; Child–Pugh C ≤13, ou Child–Pugh B >7 com hemorragia ativa apesar de terapêutica vasoativa, ou HVPG >20 mmHg); hemorragia persistente/recorrente não controlada requer TIPS de resgate urgente ou escalada para centro avançado. Após controlo, planear profilaxia secundária (betabloqueante não seletivo mais EBL seriada para varizes esofágicas quando apropriado) com hepatologia."
+    },
+    {
+     "source": "502706b8",
+     "text": "Os prazos e recomendações endoscópicas da ESGE 2026 para úlcera péptica aplicam-se à hemorragia ulcerosa não varicosa; não substituem a via separada de prazos e controlo do foco da hemorragia varicosa. A reversão e reinício de anticoagulantes são específicos do fármaco e da indicação; usar `anticoagulation-reversal` e apoio especializado. Para avaliação de origem baixa, e perante suspeita de hemorragia do intestino delgado após endoscopia alta e baixa não diagnósticas, usar a extensão diagnóstica em `lower-gi-bleeding`; escalar para gastrenterologia ou radiologia de intervenção conforme indicado."
+    },
+    {
+     "source": "908db124",
+     "text": "**Atualização focal Baveno VIII2026:** a terapêutica varicosa é distinta do tratamento da úlcera não varicosa. Iniciar tratamento vasoativo prontamente na suspeita de hemorragia varicosa, geralmente 2–5 dias ou até ao TIPS indicado; tratamento mais curto selecionado após hemóstase duradoura requer seleção especializada. Monitorizar sódio com terlipressina. Na hemorragia esofágica refratária, prefere-se uma prótese metálica autoexpansível coberta dedicada face ao tamponamento com balão como ponte onde exista experiência; TIPS de resgate exige coordenação especializada urgente. A hemorragia gástrica GOV2/IGV1 requer plano endoscópico/ecoendoscópico e vascular definitivo próprio, não laqueação esofágica por defeito."
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. Organizar cuidados intensivos ou intermédios para hemorragia varicosa aguda."
+    },
+    {
+     "source": "5800f50c",
+     "text": "**Conciliação de reinício/reversão:** não existe um dia universal de reinício. Documentar o anticoagulante, última dose, função renal, controlo hemorrágico e indicação trombótica, coordenar gastrenterologia, hematologia e cardiologia e selecionar pela via de reversão aceite. A ACG-CAG desaconselha reversão por rotina de DOAC ou CCP; o resgate seletivo na hemorragia com risco de vida permanece decisão separada. Para aspirina de prevenção secundária, se interrompida, a ACG-CAG apoia retoma quando confirmada a hemóstase endoscópica. Não inferir disponibilidade local de endoscopia, TAE ou TIPS a partir do estado GREEN da evidência."
+    }
+   ]
+  },
+  "zh": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "初级评估：评估气道保护、休克或持续失血、肝硬化/门静脉高压、合并症、妊娠及抗栓药物。建立大口径静脉通路、查血型与交叉配血、连续复评灌注与化验，并按指征启动大出血支持；切勿仅凭单次早期血红蛋白排除急性大失血。既要避免延误输血与出血源控制，也要避免无节制晶体液负荷。"
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "尽早区分疑似非静脉曲张与静脉曲张出血；伴休克的便血仍可能源自快速上消化道出血。结合临床判断使用Glasgow–Blatchford评分（GBS）；仅当血流动力学稳定、无其他住院指征且随访可靠时，GBS ≤1 才可支持门诊处理。评分绝不可凌驾于休克、活动性出血或合并症之上。"
+    },
+    {
+     "source": "b00afe3f",
+     "text": "输血：无心血管疾病的稳定成人通常采用限制性红细胞输注阈值约 Hb 7 g/dL；对于持续大失血、缺血/心血管疾病及整体临床情况应个体化处理。ESGE 2026 建议合并急/慢性心血管疾病的急性上消化道出血采用 Hb ≤8 g/dL 且输血后 ≥10 g/dL；证据等级低，该目标并非僵化指令。大出血时停用抗凝药；逆转治疗仅选择性用于危及生命或伴合理残留药效的严重持续出血。ESGE 2026 在严重持续上消化道出血中考虑特异性DOAC逆转剂/PCC，而ACG-CAG建议不常规使用（极低确定性证据）；请资深消化、血液及药学团队协助，切勿延误内镜。对于阿司匹林，需区分一级与二级预防；止血后应尽快保留或重启二级预防阿司匹林。双联抗血小板或近期支架患者尽量继续阿司匹林，并与心内科协调P2Y12抑制剂的停用与重启。持久止血后根据血栓与再出血风险个体化重启抗凝。参见 `anticoagulation-reversal`。"
+    },
+    {
+     "source": "e78954c4",
+     "text": "气道与内镜前准备：切勿对所有病例预防性插管。仅在活动性呕血、躁动或脑病致无法保护气道时选择性考虑气道保护。不常规置入或抽吸鼻胃管。对于临床重度或持续活动性出血且可能残留血液/血凝块者，若无禁忌，内镜前 30–120 分钟静脉单次给予红霉素 250 mg；可改善视野，但未证实提高生存率。若无静脉红霉素，ESGE 2026 有条件建议在精选患者中使用静脉甲氧氯普胺（低质量证据）；需评估QT/心律失常、相互作用及锥体外系/血清素风险，且不得延误内镜。不常规使用胶囊内镜或血敏胶囊进行急性危险分层。"
+    },
+    {
+     "source": "34f11aa5",
+     "text": "疑似非静脉曲张消化性溃疡：可按本地流程在内镜前静脉使用PPI，但不得延误内镜或复苏。就诊并充分复苏后 24 h 内行内镜；ESGE 2026 对充分复苏且稳定的患者不要求常规超紧急 ≤6 h 或紧急 ≤12 h 内镜。持续不稳定或难以控制的出血需立即联合资深消化、麻醉、介入放射及外科团队。"
+    },
+    {
+     "source": "8f4381bd",
+     "text": "内镜下处理消化性溃疡Forrest Ia/Ib/IIa征象。采用公认的机械或热凝止血方式；稀释肾上腺素注射不得作为唯一止血方法。对于IIb附着血凝块，ESGE2026建议在内镜医师能安全处理转为活动性/高危出血时清除血凝块并行内镜治疗；缺乏该条件时个体化处理；IIc/III一般无需内镜止血。高危溃疡止血后（及精选未处理的附着血凝块），给予大剂量PPI持续 72 h：负荷量 80 mg 静脉给药后 8 mg/h，或指南支持的大剂量间歇静脉/口服方案。若药学部核实所选PPI在 80 mg/100 mL (0.8 mg/mL) 下的配伍与稳定性，则 8 mg/h = 10 mL/h；80 mg/200 mL 则为 20 mL/h。核实负荷给药时长、稀释液及换袋间隔；切勿假定单袋可稳定维持 72 小时。"
+    },
+    {
+     "source": "87d65557",
+     "text": "消化性溃疡再出血：重复内镜并再次止血；帽式/吻合夹（OTSC）可作为挽救选择。若再次内镜止血失败，行经导管动脉栓塞（TAE）；若TAE不可用或失败则行外科手术。预防性TAE仅选择性用于极高再出血风险，非常规。检测并治疗幽门螺杆菌，适当时复查初次阴性者（PPI可致假阴性），并处理NSAIDs、抗栓药、缺铁/贫血及随访。"
+    },
+    {
+     "source": "56e763d5",
+     "text": "疑似静脉曲张出血/肝硬化：就诊即刻启动血管活性药物（特利加压素、奥曲肽或生长抑素），按专科/本地流程维持至多 5 天；尽早给予预防性抗生素（ESGE：进展期慢性肝病予头孢曲松 1 g/日，最多 7 天，按过敏/本地耐药调整）。血流动力学复苏后 12 h 内行内镜；安全时提前 30–120 min 静脉予红霉素 250 mg。食管静脉曲张：内镜下套扎术（EBL）。胃底静脉曲张需经验丰富团队行针对病灶的组织胶/闭塞或其他专科技术。识别高危患者于 72 h 内（优选 24 h）行抢先TIPS（Child–Pugh C级 ≤13，或Child–Pugh B级 >7 且血管活性药下仍活动性出血，或HVPG >20 mmHg）；持续/复发难控出血需紧急挽救TIPS或升级至高级中心。控制后联合肝病科制定二级预防（非选择性β受体阻滞剂联合适当时食管曲张静脉序贯EBL）。"
+    },
+    {
+     "source": "502706b8",
+     "text": "ESGE 2026 消化性溃疡时机与内镜建议仅针对非静脉曲张溃疡出血，不替代独立的静脉曲张时机与止血路径。抗凝逆转与重启取决于具体药物与指征；使用 `anticoagulation-reversal` 并请专科协助。对于下消化道出血源评估，以及在上下消化道内镜检查均未明确诊断后的疑似小肠出血，使用 `lower-gi-bleeding` 中的诊断扩展路径，并按指征升级至消化科/介入放射科。"
+    },
+    {
+     "source": "908db124",
+     "text": "**Baveno VIII2026 重点更新：**静脉曲张治疗与非静脉曲张溃疡处理不同。疑似静脉曲张出血应尽早启动血管活性药物，通常 2–5 天或直至行有指征的TIPS；持久止血后缩短疗程需专科甄选。使用特利加压素期间监测血钠。难治性食管静脉曲张出血在具备经验的中心优先采用专用覆膜自膨式金属支架替代球囊压迫作为过渡；挽救性TIPS需紧急专科协调。GOV2/IGV1胃底静脉曲张出血需制定专门的内镜/超声内镜及确定性血管方案，切勿默认采用食管套扎。"
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. 为急性静脉曲张出血安排重症或中级监护。"
+    },
+    {
+     "source": "5800f50c",
+     "text": "**重启/逆转协调：**不存在统一重启日。记录抗凝药、末次剂量、肾功能、出血控制情况及血栓指征，协调消化、血液及心内科，并经认可的逆转路径选择方案。ACG-CAG不鼓励常规DOAC逆转/PCC；危及生命出血中的选择性挽救仍为独立决策。若停用二级预防阿司匹林，ACG-CAG支持在确认内镜止血后恢复。切勿由证据状态GREEN推断本地具备内镜、TAE或TIPS条件。"
+    }
+   ]
+  },
+  "fr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "Évaluation primaire : évaluer la protection des voies aériennes, le choc ou la perte sanguine active, la cirrhose/hypertension portale, les comorbidités, la grossesse et les antithrombotiques. Voies veineuses de gros calibre, groupage/RAI, réévaluation sériée de la perfusion et de la biologie, et protocole d'hémorragie massive selon indication ; ne pas utiliser une hémoglobine précoce isolée pour exclure une spoliation aiguë majeure. Éviter à la fois le retard transfusionnel ou de contrôle de la source et le remplissage indiscriminé par cristalloïdes."
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "Distinguer précocement une origine non variqueuse d'une origine variqueuse ; une hématochézie avec choc peut provenir d'une source digestive haute rapide. Utiliser le score de Glasgow–Blatchford (GBS) avec jugement clinique ; un GBS ≤1 ne peut appuyer une prise en charge ambulatoire que si le patient est stable, sans autre indication d'hospitalisation et avec un suivi fiable. Un score ne prime jamais sur un choc, un saignement actif ou une comorbidité."
+    },
+    {
+     "source": "b00afe3f",
+     "text": "Transfusion : chez l'adulte stable sans maladie cardiovasculaire, un seuil transfusionnel restrictif autour de Hb 7 g/dL est habituel ; individualiser en cas d'exsanguination active, d'ischémie/maladie cardiovasculaire et selon le tableau global. ESGE 2026 suggère Hb ≤8 g/dL et un objectif post-transfusionnel ≥10 g/dL dans l'HDH aiguë avec maladie cardiovasculaire aiguë ou chronique ; le niveau de preuve est faible et la cible n'est pas impérative. En cas d'hémorragie majeure, suspendre l'anticoagulant ; la réversion est sélective pour une hémorragie menaçant le pronostic vital ou grave persistante avec effet résiduel plausible. ESGE 2026 envisage une réversion spécifique des AOD/CCP en cas d'HDH grave persistante, tandis qu'ACG-CAG suggère contre un usage systématique (certitude très faible) ; solliciter gastro-entérologie, hématologie et pharmacie seniors sans retarder l'endoscopie. Pour l'aspirine, distinguer prévention primaire et secondaire ; maintenir ou reprendre rapidement l'aspirine de prévention secondaire après hémostase. Sous bithérapie antiplaquettaire ou stent récent, poursuivre l'aspirine si possible et coordonner l'arrêt/reprise de l'inhibiteur P2Y12 avec la cardiologie. Reprendre l'anticoagulation après contrôle durable selon les risques thrombotique et hémorragique ; le délai est individualisé. Voir `anticoagulation-reversal`."
+    },
+    {
+     "source": "e78954c4",
+     "text": "Voies aériennes et préparation endoscopique : ne pas intuber à titre prophylactique dans tous les cas. Envisager sélectivement la protection des voies aériennes en cas d'hématémèse active, d'agitation ou d'encéphalopathie empêchant leur protection. Ne pas poser ni aspirer de sonde nasogastrique en routine. En cas de saignement cliniquement sévère ou actif persistant avec sang/caillots probablement retenus, administrer érythromycine 250 mg IV une fois 30–120 minutes avant l'endoscopie en l'absence de contre-indication ; cela améliore la visibilité sans gain démontré de survie. Si l'érythromycine IV est indisponible, ESGE 2026 suggère conditionnellement le métoclopramide IV chez des patients sélectionnés (preuve de faible qualité) ; évaluer QT/arythmie, interactions et risques extrapyramidaux/sérotoninergiques sans retarder l'endoscopie. Pas de capsule ni de capsule détectrice de sang en routine pour la stratification aiguë du risque."
+    },
+    {
+     "source": "34f11aa5",
+     "text": "Ulcère peptique non variqueux suspecté : un IPP IV pré-endoscopique peut être utilisé selon le protocole local mais ne doit pas retarder l'endoscopie ni la réanimation. Endoscopie dans les 24 h après présentation et réanimation adéquate ; ESGE 2026 n'impose pas d'endoscopie systématique ultra-urgente ≤6 h ni urgente ≤12 h chez les patients stables correctement réanimés. Une instabilité persistante ou une hémorragie incontrôlée impose une coordination immédiate avec gastro-entérologie, anesthésie, radiologie interventionnelle et chirurgie seniors."
+    },
+    {
+     "source": "8f4381bd",
+     "text": "À l'endoscopie, traiter les stigmates d'ulcère peptique Forrest Ia/Ib/IIa. Utiliser une modalité mécanique ou thermique reconnue ; l'injection d'adrénaline diluée ne doit jamais être la seule méthode d'hémostase. Pour un caillot adhérent IIb, ESGE2026 suggère l'ablation du caillot et le traitement endoscopique lorsque l'endoscopiste peut gérer en sécurité un passage en saignement actif ou à haut risque ; individualiser en l'absence de cette expertise ; IIc/III ne nécessitent généralement pas d'hémostase endoscopique. Pour les ulcères à haut risque après hémostase (et caillots adhérents non traités sélectionnés), IPP à forte dose pendant 72 h : bolus de 80 mg IV puis 8 mg/h, ou schéma intermittent IV/oral à forte dose validé par les recommandations. Si la pharmacie vérifie la compatibilité et la stabilité de l'IPP choisi à 80 mg/100 mL (0,8 mg/mL), 8 mg/h = 10 mL/h ; 80 mg/200 mL donne 20 mL/h. Vérifier la durée du bolus, le diluant et l'intervalle de changement de poche ; ne jamais présumer une stabilité de poche de 72 heures."
+    },
+    {
+     "source": "87d65557",
+     "text": "Récidive hémorragique d'ulcère peptique : répéter l'endoscopie et retraiter ; un clip monté sur capuchon (over-the-scope) est une option de sauvetage. En cas d'échec de la nouvelle hémostase endoscopique, embolisation artérielle transcathéter (TAE) ; chirurgie si la TAE est indisponible ou échoue. La TAE prophylactique est sélective pour un très haut risque de récidive, non systématique. Rechercher et traiter H. pylori, recontrôler les tests initialement négatifs lorsque approprié (les IPP peuvent causer des faux négatifs) et traiter AINS, antithrombotiques, carence martiale/anémie et suivi."
+    },
+    {
+     "source": "56e763d5",
+     "text": "Suspicion de saignement variqueux/cirrhose : débuter un traitement vasoactif (terlipressine, octréotide ou somatostatine) dès l'admission et poursuivre jusqu'à 5 jours selon le schéma spécialisé/local ; administrer rapidement une antibioprophylaxie (ESGE : ceftriaxone 1 g/jour jusqu'à 7 jours dans l'ACLD, adaptée aux allergies/résistances locales). Endoscopie dans les 12 h après réanimation hémodynamique ; érythromycine 250 mg IV 30–120 min avant si sûre. Varices œsophagiennes : ligature élastique endoscopique (EBL). Les varices gastriques nécessitent une équipe expérimentée et une colle/oblitération ciblée ou une autre technique spécialisée. Identifier les candidats à haut risque de TIPS préemptif dans les 72 h (de préférence 24 h ; Child–Pugh C ≤13, ou Child–Pugh B >7 avec saignement actif malgré traitement vasoactif, ou HVPG >20 mmHg) ; un saignement persistant/récidivant non contrôlé exige un TIPS de sauvetage urgent ou une escalade vers un centre expert. Après contrôle, planifier la prophylaxie secondaire (bêtabloquant non sélectif plus EBL sériée pour varices œsophagiennes si approprié) avec l'hépatologie."
+    },
+    {
+     "source": "502706b8",
+     "text": "Les délais et recommandations endoscopiques ESGE 2026 pour l'ulcère peptique concernent l'hémorragie ulcéreuse non variqueuse ; ils ne remplacent pas le parcours distinct de délais et de contrôle de la source des hémorragies variqueuses. La réversion et la reprise des anticoagulants dépendent de l'agent et de l'indication ; utiliser `anticoagulation-reversal` et un avis spécialisé. Pour l'évaluation d'une origine basse, ainsi que pour une suspicion de saignement du grêle après endoscopies haute et basse non diagnostiques, utiliser l'extension diagnostique dans `lower-gi-bleeding` ; escalader vers la gastro-entérologie/radiologie interventionnelle selon indication."
+    },
+    {
+     "source": "908db124",
+     "text": "**Mise à jour ciblée Baveno VIII2026 :** la prise en charge variqueuse est distincte de celle de l'ulcère non variqueux. Débuter rapidement le traitement vasoactif en cas de suspicion de saignement variqueux, généralement 2–5 jours ou jusqu'au TIPS indiqué ; un traitement plus court après hémostase durable exige une sélection spécialisée. Surveiller la natrémie sous terlipressine. En cas de saignement œsophagien réfractaire, une prothèse métallique auto-expansible couverte dédiée est préférée au tamponnement par ballonnet comme pont lorsque l'expertise existe ; le TIPS de sauvetage impose une coordination spécialisée urgente. Le saignement gastrique GOV2/IGV1 requiert son propre plan endoscopique/écho-endoscopique et vasculaire définitif, et non une ligature œsophagienne par défaut."
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. Organiser une surveillance en soins intensifs ou continus pour l'hémorragie variqueuse aiguë."
+    },
+    {
+     "source": "5800f50c",
+     "text": "**Conciliation reprise/réversion :** il n'existe pas de jour universel de reprise. Documenter l'anticoagulant, la dernière dose, la fonction rénale, le contrôle du saignement et l'indication thrombotique, coordonner gastro-entérologie, hématologie et cardiologie et décider via le circuit de réversion validé. ACG-CAG déconseille la réversion systématique des AOD/CCP ; le sauvetage sélectif en cas d'hémorragie vitale reste une décision distincte. Pour l'aspirine de prévention secondaire, si elle a été interrompue, ACG-CAG soutient sa reprise dès confirmation de l'hémostase endoscopique. Ne pas déduire la disponibilité locale de l'endoscopie, de la TAE ou du TIPS du statut de preuve GREEN."
+    }
+   ]
+  },
+  "de": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "Erstbeurteilung: Atemwegsschutz, Schock/anhaltenden Blutverlust, Zirrhose/portale Hypertension, Komorbidität, Schwangerschaft und Antithrombotika erfassen. Großlumige Zugänge, Blutgruppe/Kreuzprobe, serielle Perfusions- und Laborkontrollen sowie Massivblutungsunterstützung nach Indikation; ein einzelner früher Hämoglobinwert schließt keinen schweren akuten Blutverlust aus. Sowohl verzögerte Blutgabe/Quellenkontrolle als auch unkritische Kristalloidüberladung vermeiden."
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "Frühzeitig zwischen vermuteter nicht-variköser und variköser Blutung unterscheiden; Hämatochezie mit Schock kann dennoch aus einer raschen oberen Quelle stammen. Glasgow–Blatchford-Score (GBS) mit klinischer Einschätzung nutzen; GBS ≤1 kann ambulante Versorgung nur stützen, wenn Stabilität besteht, keine andere Aufnahmeindikation vorliegt und die Nachsorge verlässlich ist. Ein Score überstimmt niemals Schock, anhaltende Blutung oder Komorbidität."
+    },
+    {
+     "source": "b00afe3f",
+     "text": "Transfusion: Bei stabilen Erwachsenen ohne kardiovaskuläre Erkrankung ist eine restriktive Erythrozyten-Schwelle um Hb 7 g/dL üblich; bei anhaltender Verblutung, Ischämie/kardiovaskulärer Erkrankung und im Gesamtbild individualisieren. ESGE 2026 schlägt bei akuter OGIB mit akuter/chronischer kardiovaskulärer Erkrankung Hb ≤8 g/dL und posttransfusionell ≥10 g/dL vor; die Evidenz ist niedrig und das Ziel kein starres Gebot. Bei schwerer Blutung Antikoagulans pausieren; Antagonisierung erfolgt selektiv bei lebensbedrohlicher oder schwerer anhaltender Blutung mit plausibler Restwirkung. ESGE 2026 erwägt substanzspezifische DOAK-Antagonisierung/PPSB bei schwerer anhaltender OGIB, während ACG-CAG gegen Routineeinsatz rät (sehr niedrige Evidenzsicherheit); erfahrene Gastroenterologie/Hämatologie/Pharmazie einbeziehen und Endoskopie nicht verzögern. Bei Aspirin Primär- von Sekundärprävention trennen; Sekundärpräventions-Aspirin nach Hämostase rasch fortführen/wiederaufnehmen. Bei DAPT/frischem Stent Aspirin möglichst fortführen und P2Y12-Pause/-Neustart mit Kardiologie abstimmen. Antikoagulation nach dauerhafter Blutstillung gemäß Thromboembolie- und Nachblutungsrisiko individuell wiederaufnehmen. Siehe `anticoagulation-reversal`."
+    },
+    {
+     "source": "e78954c4",
+     "text": "Atemwegs- und Endoskopievorbereitung: Nicht pauschal prophylaktisch intubieren. Atemwegssicherung selektiv bei aktiver Hämatemesis, Agitation oder Enzephalopathie mit fehlendem Atemwegsschutz erwägen. Keine routinemäßige Anlage/Aspiration einer Magensonde. Bei klinisch schwerer oder anhaltend aktiver Blutung mit wahrscheinlich retiniertem Blut/Koageln einmalig Erythromycin 250 mg IV 30–120 Minuten vor Endoskopie geben, sofern keine Kontraindikation besteht; verbessert die Sicht, ohne belegten Überlebensvorteil. Ist IV-Erythromycin nicht verfügbar, schlägt ESGE 2026 bedingt IV-Metoclopramid bei ausgewählten Patienten vor (niedrige Evidenzqualität); QT/Arrhythmie, Interaktionen und extrapyramidale/serotonerge Risiken prüfen und Endoskopie nicht verzögern. Keine Routine-Kapsel oder blutdetektierende Kapsel zur akuten Risikostratifizierung."
+    },
+    {
+     "source": "34f11aa5",
+     "text": "Verdacht auf nicht-variköses peptisches Ulkus: Präendoskopisches IV-PPI kann gemäß lokalem Protokoll eingesetzt werden, darf aber Endoskopie oder Stabilisierung nicht verzögern. Endoskopie innerhalb von 24 h nach Vorstellung und adäquater Stabilisierung; ESGE 2026 verlangt bei adäquat stabilisierten Patienten keine routinemäßige ultradringliche ≤6 h oder dringliche ≤12 h Endoskopie. Anhaltende Instabilität oder unkontrollierte Blutung erfordert sofortige Koordination erfahrener Gastroenterologie, Anästhesie, interventioneller Radiologie und Chirurgie."
+    },
+    {
+     "source": "8f4381bd",
+     "text": "Bei der Endoskopie peptische Ulkusstigmata Forrest Ia/Ib/IIa behandeln. Eine anerkannte mechanische oder thermische Methode anwenden; verdünnte Adrenalininjektion darf nicht alleinige Hämostasemaßnahme sein. Bei adhärentem Koagel IIb schlägt ESGE2026 Koagelentfernung und endoskopische Therapie vor, wenn der Untersucher den Übergang in eine aktive/Hochrisikoblutung sicher beherrschen kann; ohne diese Expertise individualisieren; IIc/III benötigen meist keine endoskopische Hämostase. Bei Hochrisikoulzera nach Hämostase (und ausgewählten unbehandelten adhärenten Koageln) hochdosiertes PPI über 72 h: 80 mg IV Bolus, dann 8 mg/h, oder ein leitliniengestütztes hochdosiertes intermittierendes IV-/orales Schema. Bestätigt die Pharmazie Kompatibilität/Stabilität des gewählten PPI bei 80 mg/100 mL (0,8 mg/mL), entspricht 8 mg/h = 10 mL/h; 80 mg/200 mL ergibt 20 mL/h. Bolusdauer, Verdünnungsmittel und Beutelwechselintervall prüfen; niemals 72 Stunden Beutelstabilität annehmen."
+    },
+    {
+     "source": "87d65557",
+     "text": "Rezidivblutung eines peptischen Ulkus: Endoskopie wiederholen und erneut behandeln; ein Kappen-/Over-the-Scope-Clip ist eine Rettungsoption. Versagt die erneute endoskopische Hämostase, transkatheterarterielle Embolisation (TAE); Operation, falls TAE nicht verfügbar oder erfolglos ist. Prophylaktische TAE nur selektiv bei sehr hohem Rezidivblutungsrisiko, nicht routinemäßig. H. pylori testen/behandeln, initial negative Tests bei Bedarf wiederholen (PPI können falsch-negative Ergebnisse verursachen) und NSAR, Antithrombotika, Eisenmangel/Anämie sowie Nachsorge adressieren."
+    },
+    {
+     "source": "56e763d5",
+     "text": "Verdacht auf Varizenblutung/Zirrhose: Vasoaktive Therapie (Terlipressin, Octreotid oder Somatostatin) bei Vorstellung starten und bis zu 5 Tage gemäß Fach-/Lokalprotokoll fortführen; rasch Antibiotikaprophylaxe geben (ESGE: Ceftriaxon 1 g/Tag bis zu 7 Tage bei ACLD, angepasst an Allergie/lokale Resistenz). Endoskopie innerhalb von 12 h nach hämodynamischer Stabilisierung; Erythromycin 250 mg IV 30–120 min vorher, falls sicher. Ösophagusvarizen: endoskopische Gummibandligatur (EBL). Magenvarizen erfordern ein erfahrenes Team und läsionsspezifischen Gewebekleber/Obliteration oder andere Fachverfahren. Hochrisikokandidaten für präemptiven TIPS innerhalb von 72 h (vorzugsweise 24 h; Child–Pugh C ≤13 oder Child–Pugh B >7 mit aktiver Blutung trotz vasoaktiver Therapie oder HVPG >20 mmHg) identifizieren; anhaltende/rezidivierende unkontrollierte Blutung erfordert dringenden Rettungs-TIPS oder Eskalation an ein spezialisiertes Zentrum. Nach Kontrolle Sekundärprophylaxe (nicht-selektiver Betablocker plus serielle EBL bei Ösophagusvarizen soweit geeignet) mit Hepatologie planen."
+    },
+    {
+     "source": "502706b8",
+     "text": "Die ESGE 2026 Zeit- und Endoskopieempfehlungen zum peptischen Ulkus betreffen die nicht-variköse Ulkusblutung; sie ersetzen nicht den separaten Zeit- und Quellenkontrollpfad der Varizenblutung. Antikoagulanzien-Antagonisierung/-Neustart ist wirkstoff- und indikationsspezifisch; `anticoagulation-reversal` und fachärztlichen Rat nutzen. Zur Abklärung unterer Blutungsquellen sowie bei vermuteter Dünndarmblutung nach nicht-diagnostischer oberer und unterer Endoskopie die diagnostische Erweiterung in `lower-gi-bleeding` nutzen; bei Indikation an Gastroenterologie/interventionelle Radiologie eskalieren."
+    },
+    {
+     "source": "908db124",
+     "text": "**Fokussiertes Update Baveno VIII2026:** Die Varizentherapie unterscheidet sich von der nicht-varikösen Ulkusversorgung. Vasoaktive Behandlung bei vermuteter Varizenblutung rasch beginnen, meist 2–5 Tage oder bis zum indizierten TIPS; eine ausgewählte kürzere Behandlung nach dauerhafter Hämostase erfordert fachärztliche Auswahl. Natrium unter Terlipressin überwachen. Bei refraktärer Ösophagusblutung wird ein dedizierter gecoverter selbstexpandierender Metallstent gegenüber der Ballontamponade als Überbrückung bevorzugt, sofern Expertise besteht; Rettungs-TIPS erfordert dringende fachärztliche Koordination. GOV2/IGV1-Magenvarizenblutungen benötigen einen eigenen endoskopischen/EUS- und definitiven Gefäßplan, nicht standardmäßig Ösophagusligatur."
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. Intensiv- oder Intermediate-Care-Überwachung bei akuter Varizenblutung organisieren."
+    },
+    {
+     "source": "5800f50c",
+     "text": "**Abstimmung Neustart/Antagonisierung:** Es gibt keinen universellen Neustarttag. Antikoagulans, letzte Dosis, Nierenfunktion, Blutungskontrolle und Thromboseindikation dokumentieren, Gastroenterologie/Hämatologie/Kardiologie koordinieren und über den anerkannten Antagonisierungspfad entscheiden. ACG-CAG rät von routinemäßiger DOAK-Antagonisierung/PPSB ab; selektive Rettung bei lebensbedrohlicher Blutung bleibt eine gesonderte Entscheidung. Wurde Sekundärpräventions-Aspirin pausiert, unterstützt ACG-CAG die Wiederaufnahme nach bestätigter endoskopischer Hämostase. Aus dem Evidenzstatus GREEN nicht auf lokale Verfügbarkeit von Endoskopie, TAE oder TIPS schließen."
+    }
+   ]
+  },
+  "it": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "Valutazione primaria: verificare protezione delle vie aeree, shock o perdita ematica attiva, cirrosi/ipertensione portale, comorbilità, gravidanza e antitrombotici. Accessi venosi di grosso calibro, gruppo sanguigno/prove crociate, rivalutazione seriata di perfusione ed esami, e supporto per emorragia massiva secondo indicazione; non usare un singolo valore precoce di emoglobina per escludere una grave perdita acuta. Evitare sia il ritardo nel supporto trasfusionale/controllo della fonte sia il carico indiscriminato di cristalloidi."
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "Distinguere precocemente il sospetto sanguinamento non varicoso da quello varicoso; l'ematochezia con shock può comunque derivare da una rapida fonte digestiva alta. Usare il punteggio di Glasgow–Blatchford (GBS) con giudizio clinico; GBS ≤1 può supportare la gestione ambulatoriale solo se il paziente è stabile, senza altra indicazione al ricovero e con follow-up affidabile. Nessun punteggio prevale mai su shock, sanguinamento attivo o comorbilità."
+    },
+    {
+     "source": "b00afe3f",
+     "text": "Trasfusione: negli adulti stabili senza malattia cardiovascolare è abituale una soglia restrittiva di emazie attorno a Hb 7 g/dL; individualizzare per dissanguamento attivo, ischemia/malattia cardiovascolare e quadro clinico complessivo. ESGE 2026 suggerisce Hb ≤8 g/dL e post-trasfusione ≥10 g/dL nell'emorragia digestiva alta acuta con malattia cardiovascolare acuta o cronica; l'evidenza è bassa e il target non è un obbligo rigido. Nell'emorragia maggiore sospendere l'anticoagulante; l'antagonizzazione è selettiva per emorragia potenzialmente fatale o grave persistente con plausibile effetto residuo del farmaco. ESGE 2026 considera antagonizzazione specifica dei DOAC/PCC nell'emorragia digestiva alta grave persistente, mentre ACG-CAG sconsiglia l'uso routinario (certezza molto bassa); coinvolgere gastroenterologia, ematologia e farmacia esperte senza ritardare l'endoscopia. Per l'aspirina, distinguere prevenzione primaria da secondaria; mantenere o riprendere prontamente l'aspirina in prevenzione secondaria dopo l'emostasi. Con DAPT o stent recente, proseguire l'aspirina se possibile e coordinare sospensione/ripresa dell'inibitore P2Y12 con la cardiologia. Riprendere l'anticoagulazione dopo controllo duraturo in base ai rischi trombotico e di risanguinamento; la tempistica è individualizzata. Vedere `anticoagulation-reversal`."
+    },
+    {
+     "source": "e78954c4",
+     "text": "Preparazione di vie aeree ed endoscopia: non intubare profilatticamente in tutti i casi. Valutare la protezione delle vie aeree selettivamente per ematemesi attiva, agitazione o encefalopatia con incapacità di proteggerle. Non posizionare né aspirare di routine un sondino nasogastrico. Nel sanguinamento clinicamente severo o attivo persistente con probabile sangue/coaguli ritenuti, somministrare eritromicina 250 mg EV in dose singola 30–120 minuti prima dell'endoscopia se non controindicata; migliora la visualizzazione ma non ha dimostrato beneficio sulla sopravvivenza. Se l'eritromicina EV non è disponibile, ESGE 2026 suggerisce condizionatamente metoclopramide EV in pazienti selezionati (evidenza di bassa qualità); valutare QT/aritmie, interazioni e rischi extrapiramidali/serotoninergici, senza ritardare l'endoscopia. Nessuna capsula endoscopica o capsula rilevatrice di sangue di routine per la stratificazione acuta del rischio."
+    },
+    {
+     "source": "34f11aa5",
+     "text": "Sospetta ulcera peptica non varicosa: IPP EV pre-endoscopia può essere impiegato secondo protocollo locale ma non deve ritardare endoscopia né rianimazione. Endoscopia entro 24 h dalla presentazione e adeguata rianimazione; ESGE 2026 non richiede endoscopia routinaria ultra-urgente ≤6 h né urgente ≤12 h nei pazienti stabili adeguatamente rianimati. Instabilità persistente o emorragia incontrollata richiede coordinamento immediato con gastroenterologia, anestesia, radiologia interventistica e chirurgia esperte."
+    },
+    {
+     "source": "8f4381bd",
+     "text": "All'endoscopia, trattare le stigmate di ulcera peptica Forrest Ia/Ib/IIa. Usare una metodica meccanica o termica riconosciuta; l'iniezione di adrenalina diluita non deve essere l'unico metodo di emostasi. Per coagulo adeso IIb, ESGE2026 suggerisce rimozione del coagulo e trattamento endoscopico quando l'endoscopista può gestire in sicurezza la conversione a sanguinamento attivo o ad alto rischio; individualizzare se tale esperienza manca; IIc/III generalmente non richiedono emostasi endoscopica. Per ulcere ad alto rischio dopo emostasi (e coaguli adesi non trattati selezionati), IPP ad alte dosi per 72 h: carico 80 mg EV seguito da 8 mg/h, oppure schema intermittente EV/orale ad alte dosi supportato da linee guida. Se la farmacia verifica compatibilità e stabilità dell'IPP scelto a 80 mg/100 mL (0,8 mg/mL), 8 mg/h = 10 mL/h; 80 mg/200 mL corrisponde a 20 mL/h. Verificare tempo di infusione del carico, diluente e intervallo di sostituzione della sacca; non presumere mai una stabilità della sacca di 72 ore."
+    },
+    {
+     "source": "87d65557",
+     "text": "Recidiva emorragica da ulcera peptica: ripetere endoscopia e ritrattare; una clip montata su cappuccio (over-the-scope) è un'opzione di salvataggio. Se fallisce la nuova emostasi endoscopica, embolizzazione arteriosa transcatetere (TAE); chirurgia se la TAE non è disponibile o fallisce. La TAE profilattica è selettiva per rischio molto elevato di risanguinamento, non routinaria. Ricercare e trattare H. pylori, ripetere i test inizialmente negativi quando appropriato (gli IPP possono dare falsi negativi) e gestire FANS, antitrombotici, carenza marziale/anemia e follow-up."
+    },
+    {
+     "source": "56e763d5",
+     "text": "Sospetto sanguinamento varicoso/cirrosi: avviare terapia vasoattiva (terlipressina, octreotide o somatostatina) alla presentazione e proseguire fino a 5 giorni secondo schema specialistico/locale; somministrare prontamente profilassi antibiotica (ESGE: ceftriaxone 1 g/die fino a 7 giorni nell'ACLD, adattata ad allergie/resistenze locali). Endoscopia entro 12 h dopo rianimazione emodinamica; eritromicina 250 mg EV 30–120 min prima se sicura. Varici esofagee: legatura elastica endoscopica (EBL). Le varici gastriche richiedono un'équipe esperta e colla/obliterazione mirata alla lesione o altra tecnica specialistica. Identificare i candidati ad alto rischio per TIPS preventivo entro 72 h (preferibilmente 24 h; Child–Pugh C ≤13, oppure Child–Pugh B >7 con sanguinamento attivo nonostante terapia vasoattiva, oppure HVPG >20 mmHg); il sanguinamento persistente/ricorrente incontrollato richiede TIPS di salvataggio urgente o invio a centro avanzato. Dopo il controllo, pianificare profilassi secondaria (betabloccante non selettivo più EBL seriata per varici esofagee quando appropriato) con l'epatologia."
+    },
+    {
+     "source": "502706b8",
+     "text": "Tempi e raccomandazioni endoscopiche ESGE 2026 per l'ulcera peptica riguardano l'emorragia ulcerosa non varicosa; non sostituiscono il percorso separato di tempistiche e controllo della fonte del sanguinamento varicoso. Antagonizzazione e ripresa degli anticoagulanti dipendono dal farmaco e dall'indicazione; usare `anticoagulation-reversal` e consulenza specialistica. Per la valutazione di origine bassa, e per il sospetto sanguinamento del tenue dopo endoscopie alta e bassa non diagnostiche, usare l'estensione diagnostica in `lower-gi-bleeding`; escalare a gastroenterologia/radiologia interventistica secondo indicazione."
+    },
+    {
+     "source": "908db124",
+     "text": "**Aggiornamento mirato Baveno VIII2026:** la terapia varicosa è distinta dal trattamento dell'ulcera non varicosa. Avviare prontamente la terapia vasoattiva nel sospetto sanguinamento varicoso, generalmente 2–5 giorni o fino al TIPS indicato; una durata più breve selezionata dopo emostasi duratura richiede selezione specialistica. Monitorare il sodio con terlipressina. Nel sanguinamento esofageo refrattario, uno stent metallico autoespandibile ricoperto dedicato è preferito al tamponamento con palloncino come ponte laddove esista esperienza; il TIPS di salvataggio richiede coordinamento specialistico urgente. Il sanguinamento gastrico GOV2/IGV1 richiede un proprio piano endoscopico/EUS e vascolare definitivo, non la legatura esofagea di default."
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. Organizzare ricovero in terapia intensiva o subintensiva per il sanguinamento varicoso acuto."
+    },
+    {
+     "source": "5800f50c",
+     "text": "**Conciliazione ripresa/antagonizzazione:** non esiste un giorno universale di ripresa. Documentare anticoagulante, ultima dose, funzione renale, controllo del sanguinamento e indicazione trombotica, coordinare gastroenterologia, ematologia e cardiologia e decidere tramite il percorso di antagonizzazione accettato. ACG-CAG sconsiglia l'antagonizzazione routinaria di DOAC/PCC; il salvataggio selettivo nell'emorragia potenzialmente fatale resta una decisione separata. Per l'aspirina in prevenzione secondaria, se sospesa, ACG-CAG supporta la ripresa una volta confermata l'emostasi endoscopica. Non dedurre la disponibilità locale di endoscopia, TAE o TIPS dallo stato GREEN dell'evidenza."
+    }
+   ]
+  },
+  "ru": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "Первичный осмотр: оцените защиту дыхательных путей, шок/продолжающуюся кровопотерю, цирроз/портальную гипертензию, сопутствующие заболевания, беременность и антитромботические препараты. Установите катетеры большого диаметра, определите группу крови/совместимость, проводите серийную оценку перфузии и анализов, активируйте поддержку при массивном кровотечении по показаниям; не используйте единичный ранний уровень гемоглобина для исключения тяжёлой острой кровопотери. Избегайте как задержки трансфузии и контроля источника, так и бесконтрольной нагрузки кристаллоидами."
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "Рано разграничивайте подозреваемое неварикозное и варикозное кровотечение; гематохезия с шоком всё же может иметь быстрый верхний источник. Используйте шкалу Glasgow–Blatchford (GBS) с клиническим суждением; GBS ≤1 может поддерживать амбулаторное ведение только при стабильности, отсутствии иных показаний к госпитализации и надёжном наблюдении. Шкала никогда не отменяет шок, продолжающееся кровотечение или коморбидность."
+    },
+    {
+     "source": "b00afe3f",
+     "text": "Трансфузия: у стабильных взрослых без сердечно-сосудистых заболеваний обычно применяется рестриктивный порог эритроцитов около Hb 7 g/dL; индивидуализируйте при продолжающемся массивном кровотечении, ишемии/сердечно-сосудистых заболеваниях и с учётом общей клинической картины. ESGE 2026 предлагает Hb ≤8 g/dL и целевой уровень после трансфузии ≥10 g/dL при остром ЖКК из верхних отделов с острым/хроническим сердечно-сосудистым заболеванием; доказательность низкая, и цель не является жёстким требованием. При массивном кровотечении отмените антикоагулянт; реверсия избирательна при угрожающем жизни или тяжёлом продолжающемся кровотечении с вероятным остаточным действием препарата. ESGE 2026 рассматривает специфическую реверсию ПОАК/КПК при тяжёлом продолжающемся верхнем ЖКК, тогда как ACG-CAG не рекомендует рутинное применение (очень низкая достоверность доказательств); привлеките опытных гастроэнтеролога/гематолога/фармаколога и не задерживайте эндоскопию. Для аспирина различайте первичную и вторичную профилактику; сохраняйте/быстро возобновляйте аспирин вторичной профилактики после гемостаза. При ДАТТ/недавнем стенте по возможности продолжайте аспирин и согласуйте паузу/возобновление ингибитора P2Y12 с кардиологом. Возобновляйте антикоагуляцию после устойчивого контроля с учётом тромботического риска и риска повторного кровотечения; сроки индивидуализируются. См. `anticoagulation-reversal`."
+    },
+    {
+     "source": "e78954c4",
+     "text": "Подготовка дыхательных путей и эндоскопии: не интубируйте профилактически в каждом случае. Рассматривайте защиту дыхательных путей избирательно при активной гематемезисе, возбуждении или энцефалопатии с неспособностью защищать дыхательные пути. Не устанавливайте и не аспирируйте назогастральный зонд рутинно. При клинически тяжёлом или продолжающемся активном кровотечении с вероятным наличием крови/сгустков введите эритромицин 250 mg в/в однократно за 30–120 минут до эндоскопии при отсутствии противопоказаний; это улучшает визуализацию, но не доказало влияние на выживаемость. При недоступности в/в эритромицина ESGE 2026 условно предлагает в/в метоклопрамид у отдельных пациентов (низкое качество доказательств); оцените QT/аритмии, взаимодействия и экстрапирамидные/серотонинергические риски и не задерживайте эндоскопию. Не используйте рутинно капсульную эндоскопию или капсулы для детекции крови для острой стратификации риска."
+    },
+    {
+     "source": "34f11aa5",
+     "text": "Подозреваемая неварикозная пептическая язва: в/в ИПП до эндоскопии может применяться по локальному протоколу, но не должен задерживать эндоскопию или реанимацию. Эндоскопия в течение 24 h после поступления и адекватной реанимации; ESGE 2026 не требует рутинной сверхсрочной ≤6 h или срочной ≤12 h эндоскопии у адекватно стабилизированных пациентов. Сохраняющаяся нестабильность или неконтролируемое кровотечение требует немедленной координации опытных гастроэнтеролога, анестезиолога, интервенционного радиолога и хирурга."
+    },
+    {
+     "source": "8f4381bd",
+     "text": "При эндоскопии лечите стигмы пептической язвы Forrest Ia/Ib/IIa. Используйте признанный механический или термический метод; инъекция разведённого адреналина не должна быть единственным способом гемостаза. При фиксированном сгустке IIb ESGE2026 предлагает удаление сгустка и эндоскопическое лечение, если эндоскопист может безопасно справиться с переходом в активное/высокорисковое кровотечение; при отсутствии такого опыта индивидуализируйте; IIc/III обычно не требуют эндоскопического гемостаза. При язвах высокого риска после гемостаза (и отдельных нелеченных фиксированных сгустках) — высокодозный ИПП на 72 h: нагрузочная доза 80 mg в/в, затем 8 mg/h, либо поддержанный рекомендациями высокодозный интермиттирующий в/в или пероральный режим. Если аптека подтверждает совместимость/стабильность выбранного ИПП при 80 mg/100 mL (0,8 mg/mL), 8 mg/h = 10 mL/h; при 80 mg/200 mL — 20 mL/h. Проверьте время введения нагрузочной дозы, растворитель и интервал смены инфузионного мешка; никогда не предполагайте стабильность мешка в течение 72 часов."
+    },
+    {
+     "source": "87d65557",
+     "text": "Рецидив язвенного кровотечения: повторите эндоскопию и проведите повторный гемостаз; клипса на колпачке (over-the-scope) является вариантом спасения. При неудаче повторного эндоскопического гемостаза — транскатетерная артериальная эмболизация (TAE); хирургическое лечение при недоступности или неэффективности TAE. Профилактическая TAE избирательна при очень высоком риске рецидива, не рутинна. Проведите диагностику и лечение H. pylori, повторите первоначально отрицательные тесты при необходимости (ИПП могут давать ложноотрицательные результаты), скорректируйте НПВП, антитромботики, дефицит железа/анемию и наблюдение."
+    },
+    {
+     "source": "56e763d5",
+     "text": "Подозрение на варикозное кровотечение/цирроз: начните вазоактивную терапию (терлипрессин, октреотид или соматостатин) при поступлении и продолжайте до 5 дней по специализированному/локальному режиму; немедленно назначьте антибиотикопрофилактику (ESGE: цефтриаксон 1 g/сут до 7 дней при прогрессирующем хроническом заболевании печени, с поправкой на аллергию/локальную резистентность). Эндоскопия в течение 12 h после гемодинамической стабилизации; эритромицин 250 mg в/в за 30–120 min при безопасности. Варикозные вены пищевода: эндоскопическое лигирование (EBL). Варикозные вены желудка требуют опытной команды и специфической облитерации клеем или иной специализированной методики. Выявите кандидатов высокого риска для превентивного TIPS в течение 72 h (предпочтительно 24 h; Child–Pugh C ≤13, или Child–Pugh B >7 с активным кровотечением несмотря на вазоактивную терапию, или HVPG >20 mmHg); персистирующее/рецидивирующее неконтролируемое кровотечение требует экстренного спасательного TIPS или перевода в специализированный центр. После контроля спланируйте вторичную профилактику (неселективный бета-блокатор плюс серийное EBL для вен пищевода при показаниях) совместно с гепатологом."
+    },
+    {
+     "source": "502706b8",
+     "text": "Сроки и эндоскопические рекомендации ESGE 2026 по пептическим язвам относятся к неварикозному язвенному кровотечению; они не заменяют отдельный маршрут сроков и контроля источника при варикозном кровотечении. Реверсия и возобновление антикоагулянтов зависят от препарата и показания; используйте `anticoagulation-reversal` и мнение специалистов. Для оценки нижнего источника, а также при подозрении на тонкокишечное кровотечение после неинформативных верхней и нижней эндоскопий используйте диагностическое расширение в `lower-gi-bleeding`; эскалируйте к гастроэнтерологу/интервенционному радиологу по показаниям."
+    },
+    {
+     "source": "908db124",
+     "text": "**Фокусное обновление Baveno VIII2026:** терапия варикозного кровотечения отличается от ведения неварикозной язвы. Начинайте вазоактивную терапию незамедлительно при подозрении на варикозное кровотечение, обычно 2–5 дней или до показанного TIPS; более короткий курс после стойкого гемостаза требует специализированного отбора. Контролируйте натрий при применении терлипрессина. При рефрактерном пищеводном кровотечении специализированный покрытый саморасширяющийся металлический стент предпочтительнее баллонной тампонады как мост при наличии опыта; спасательный TIPS требует срочной координации специалистов. Желудочное кровотечение GOV2/IGV1 требует собственного эндоскопического/ЭУС и окончательного сосудистого плана, а не пищеводного лигирования по умолчанию."
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. Организуйте интенсивную или промежуточную терапию при остром варикозном кровотечении."
+    },
+    {
+     "source": "5800f50c",
+     "text": "**Согласование возобновления/реверсии:** универсального дня возобновления не существует. Задокументируйте антикоагулянт, последнюю дозу, функцию почек, контроль кровотечения и тромботическое показание, скоординируйте гастроэнтеролога/гематолога/кардиолога и выберите тактику через принятый маршрут реверсии. ACG-CAG не одобряет рутинную реверсию ПОАК/КПК; избирательное спасение при угрожающем жизни кровотечении остаётся отдельным решением. Если аспирин вторичной профилактики был прерван, ACG-CAG поддерживает его возобновление после подтверждения эндоскопического гемостаза. Не делайте вывод о локальной доступности эндоскопии, TAE или TIPS исходя из статуса доказательности GREEN."
+    }
+   ]
+  },
+  "ja": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "初期評価：気道保護、ショック・持続出血、肝硬変・門脈圧亢進症、併存疾患、妊娠および抗血栓薬を評価する。太い静脈路の確保、血液型・交差適合試験、灌流と検査値の経時的再評価、および適応に応じた大量出血支援を行う。早期の単回ヘモグロビン値のみで急性大量出血を除外してはならない。輸血・出血源制御の遅延と無差別な晶質液負荷の両方を避ける。"
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "非静脈瘤性出血と静脈瘤性出血の疑いを早期に鑑別する。ショックを伴う血便でも急速な上部消化管出血の可能性がある。Glasgow–Blatchfordスコア（GBS）は臨床判断と併用し、GBS ≤1 は循環動態が安定し他の入院適応がなく確実なフォローが可能な場合に限り外来管理を支持しうる。スコアがショック、持続出血、併存疾患に優先することは決してない。"
+    },
+    {
+     "source": "b00afe3f",
+     "text": "輸血：心血管疾患のない安定した成人では Hb 7 g/dL 前後の制限的赤血球輸血閾値が一般的であるが、持続する大量出血、虚血・心血管疾患および全体像に応じて個別化する。ESGE 2026 は急性・慢性心血管疾患を伴う急性上部消化管出血で Hb ≤8 g/dL、輸血後 ≥10 g/dL を示唆するが、エビデンスは低く厳格な義務ではない。大出血では抗凝固薬を休薬し、拮抗は残存薬効が妥当な致死的または重症持続出血に選択的に行う。ESGE 2026 は重症持続性上部消化管出血で特異的DOAC拮抗薬/PCCを考慮する一方、ACG-CAGはルーチン使用に反対を示唆する（極めて低い確実性）。内視鏡を遅らせず上級消化器・血液・薬剤部門と協議する。アスピリンは一次予防と二次予防を区別し、止血後は二次予防アスピリンを速やかに継続・再開する。DAPTまたは最近のステント留置例では可能ならアスピリンを継続し、P2Y12阻害薬の中断・再開を循環器科と調整する。持続的止血後の抗凝固再開は血栓リスクと再出血リスクに基づき個別化する。`anticoagulation-reversal` を参照。"
+    },
+    {
+     "source": "e78954c4",
+     "text": "気道・内視鏡前処置：全例に予防的挿管を行ってはならない。活動性吐血、不穏、または気道保護不能な脳症で選択的に気道確保を検討する。経鼻胃管のルーチン留置・吸引は行わない。臨床的に重症または持続する活動性出血で血液・血塊の貯留が想定される場合、禁忌がなければ内視鏡 30–120 分前にエリスロマイシン 250 mg を単回静注する。視野改善に有効だが生存率改善は証明されていない。静注エリスロマイシンが入手できない場合、ESGE 2026 は選択された患者で静注メトクロプラミドを条件付きで示唆する（低質エビデンス）。QT延長・不整脈、相互作用、錐体外路・セロトニンリスクを評価し内視鏡を遅らせない。急性期リスク層別化にカプセル内視鏡や血液感知カプセルをルーチン使用しない。"
+    },
+    {
+     "source": "34f11aa5",
+     "text": "非静脈瘤性消化性潰瘍疑い：内視鏡前の静注PPIは地域プロトコルに従い使用しうるが、内視鏡や蘇生を遅らせてはならない。来院および適切な蘇生後 24 h 以内に内視鏡を行う。ESGE 2026 は適切に蘇生された安定患者でルーチンの超緊急 ≤6 h または緊急 ≤12 h 内視鏡を求めていない。持続する不安定性や制御不能出血では上級消化器・麻酔・IVR・外科の即時連携が必要である。"
+    },
+    {
+     "source": "8f4381bd",
+     "text": "内視鏡では消化性潰瘍のForrest Ia/Ib/IIa所見を治療する。確立された機械的または熱凝固法を用い、希釈アドレナリン局注単独での止血を行ってはならない。IIb付着血塊では、内視鏡医が活動性・高リスク出血への移行を安全に管理できる場合に血塊除去と内視鏡治療を行うことをESGE2026は示唆し、その熟練がない場合は個別化する。IIc/IIIは通常内視鏡止血を要しない。止血後の高リスク潰瘍（および未治療付着血塊の一部）には 72 h の高用量PPIを投与する：80 mg 静注負荷後に 8 mg/h、またはガイドライン支持の高用量間欠静注・経口レジメン。薬剤部が選択PPIの 80 mg/100 mL (0.8 mg/mL) での配合変化・安定性を確認すれば 8 mg/h = 10 mL/h、80 mg/200 mL では 20 mL/h となる。負荷投与時間、希釈液、バッグ交換間隔を確認し、72 時間のバッグ安定性を決して仮定しない。"
+    },
+    {
+     "source": "87d65557",
+     "text": "消化性潰瘍の再出血：内視鏡を再施行して再治療し、キャップ装着型/OTSCクリップは救済選択肢となる。再度の内視鏡止血が失敗した場合は経カテーテル動脈塞栓術（TAE）、TAEが実施不能または不成功なら手術を行う。予防的TAEは極めて高い再出血リスクに選択的でありルーチンではない。H. pyloriの検査・除菌を行い、初回陰性時は適切に再検し（PPIによる偽陰性あり）、NSAIDs、抗血栓薬、鉄欠乏・貧血およびフォローアップに対応する。"
+    },
+    {
+     "source": "56e763d5",
+     "text": "静脈瘤出血・肝硬変疑い：来院時に血管作動薬（テルリプレシン、オクトレオチドまたはソマトスタチン）を開始し、専門・地域プロトコルに従い最大 5 日間継続する。速やかに予防的抗菌薬を投与する（ESGE：進行慢性肝疾患でセフトリアキソン 1 g/日を最大 7 日間、アレルギー・地域耐性に応じ調整）。血行動態蘇生後 12 h 以内に内視鏡を行い、安全であれば 30–120 min 前にエリスロマイシン 250 mg を静注する。食道静脈瘤には内視鏡的静脈瘤結紮術（EBL）を行う。胃静脈瘤は熟練チームによる病変特異的接着剤・閉塞術または他の専門手技を要する。72 h 以内（望ましくは 24 h；Child–Pugh C ≤13、血管作動薬下でも活動性出血を伴うChild–Pugh B >7、またはHVPG >20 mmHg）の先行TIPS高リスク候補を同定し、持続・再発する制御不能出血は緊急救済TIPSまたは高度施設へのエスカレーションを要する。止血後は肝臓専門医と二次予防（非選択的β遮断薬および適応時の食道静脈瘤反復EBL）を計画する。"
+    },
+    {
+     "source": "502706b8",
+     "text": "ESGE 2026 の消化性潰瘍の時期および内視鏡推奨は非静脈瘤性潰瘍出血に関するものであり、静脈瘤出血の独立した時期・出血源制御経路に代わるものではない。抗凝固薬の拮抗・再開は薬剤と適応に依存するため `anticoagulation-reversal` と専門医の助言を用いる。下部出血源の評価、および上部・下部内視鏡のいずれも非診断的であった後の小腸出血疑いには `lower-gi-bleeding` の診断拡張を用い、適応に応じ消化器科・IVRへエスカレーションする。"
+    },
+    {
+     "source": "908db124",
+     "text": "**Baveno VIII2026 重点アップデート：**静脈瘤治療は非静脈瘤性潰瘍治療とは区別される。静脈瘤出血が疑われる場合は速やかに血管作動薬を開始し、通常 2–5 日間または適応TIPSまで継続する。持続的止血後の短縮投与は専門医の選択を要する。テルリプレシン投与中はナトリウムを監視する。難治性食道静脈瘤出血では熟練施設においてバルーンタンポナーデより専用被覆自己拡張型金属ステントが橋渡しとして優先され、救済TIPSには緊急専門連携が必要である。GOV2/IGV1胃静脈瘤出血には既定の食道結紮ではなく独自の内視鏡・EUSおよび確定的血管治療計画が必要である。"
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. 急性静脈瘤出血には集中治療または中間治療管理を手配する。"
+    },
+    {
+     "source": "5800f50c",
+     "text": "**再開・拮抗の調整：**一律の再開日は存在しない。抗凝固薬、最終投与、腎機能、止血状況および血栓適応を記録し、消化器・血液・循環器科と連携して承認された拮抗経路から選択する。ACG-CAGはルーチンのDOAC拮抗/PCCを推奨しないが、致死的出血での選択的救済は別個の判断である。二次予防アスピリンを中断した場合、ACG-CAGは内視鏡的止血確認後の再開を支持する。エビデンス状態GREENから地域での内視鏡・TAE・TIPSの利用可能性を推測してはならない。"
+    }
+   ]
+  },
+  "ko": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "초기 평가: 기도 보호, 쇼크/지속 출혈, 간경변증/문맥압항진증, 동반질환, 임신 및 항혈전제를 평가한다. 대구경 정맥로, 혈액형/교차시험, 관류 및 검사실 연속 재평가, 적응 시 대량출혈 지원을 시행하며, 단일 초기 혈색소 수치만으로 급성 대량출혈을 배제하지 않는다. 혈액/출혈원 조절 지연과 무분별한 정질액 부하를 모두 피한다."
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "비정맥류 출혈과 정맥류 출혈 의심을 조기에 구분한다. 쇼크를 동반한 혈변도 빠른 상부위장관 출혈일 수 있다. 임상 판단과 함께 Glasgow–Blatchford(GBS) 점수를 사용하며, GBS ≤1 은 안정적이고 다른 입원 적응증이 없으며 추적 관찰이 신뢰할 수 있는 경우에만 외래 진료를 지지할 수 있다. 점수가 쇼크, 지속 출혈 또는 동반질환에 우선하지 않는다."
+    },
+    {
+     "source": "b00afe3f",
+     "text": "수혈: 심혈관질환이 없는 안정 성인에서는 Hb 7 g/dL 부근의 제한적 적혈구 수혈 기준이 일반적이며, 지속적 대량실혈, 허혈/심혈관질환 및 전체 임상상에 따라 개별화한다. ESGE 2026은 급성/만성 심혈관질환이 동반된 급성 상부위장관 출혈에서 Hb ≤8 g/dL 및 수혈 후 ≥10 g/dL을 제안하지만 근거 수준이 낮고 경직된 의무 목표는 아니다. 주요 출혈 시 항응고제를 중단하고, 역전은 잔존 약효가 타당한 생명 위협적 또는 중증 지속 출혈에 선택적으로 시행한다. ESGE 2026은 중증 지속 상부위장관 출혈에서 약제 특이 DOAC 역전제/PCC를 고려하는 반면 ACG-CAG는 일상적 사용을 권하지 않는다(매우 낮은 근거 확실성). 내시경을 지연시키지 말고 상급 소화기/혈액/약학 자문을 구한다. 아스피린은 일차 예방과 이차 예방을 구분하고, 지혈 후 이차 예방 아스피린을 신속히 유지/재개한다. 이중항혈소판요법이나 최근 스텐트 시술 환자는 가능하면 아스피린을 유지하고 P2Y12 억제제 중단/재개를 순환기내과와 조율한다. 지속적 지혈 후 혈전 및 재출혈 위험에 따라 항응고제 재개 시점을 개별화한다. `anticoagulation-reversal` 참조."
+    },
+    {
+     "source": "e78954c4",
+     "text": "기도/내시경 준비: 모든 환자에게 예방적 삽관을 시행하지 않는다. 활동성 토혈, 초조 또는 기도를 보호할 수 없는 뇌병증에서 선택적으로 기도 보호를 고려한다. 비위관을 일상적으로 삽입하거나 흡인하지 않는다. 임상적으로 중증이거나 혈액/혈괴 저류가 예상되는 지속 활동성 출혈에서는 금기가 없으면 내시경 30–120 분 전 에리스로마이신 250 mg IV를 단회 투여한다. 시야를 개선하나 생존율 향상은 입증되지 않았다. IV 에리스로마이신이 없으면 ESGE 2026은 선별된 환자에서 IV 메토클로프라마이드를 조건부 제안한다(낮은 근거 질). QT/부정맥, 상호작용 및 추체외로/세로토닌 위험을 평가하고 내시경을 지연시키지 않는다. 급성 위험층화에 일반 캡슐이나 혈액감지 캡슐을 일상적으로 사용하지 않는다."
+    },
+    {
+     "source": "34f11aa5",
+     "text": "비정맥류 소화성 궤양 의심: 내시경 전 IV PPI는 지역 프로토콜에 따라 사용할 수 있으나 내시경이나 소생을 지연시켜서는 안 된다. 내원 및 적절한 소생 후 24 h 이내 내시경을 시행한다. ESGE 2026은 적절히 소생된 안정 환자에서 일상적 초응급 ≤6 h 또는 응급 ≤12 h 내시경을 요구하지 않는다. 지속적 불안정이나 조절되지 않는 출혈은 상급 소화기/마취/중재방사선/외과와의 즉각 협진이 필요하다."
+    },
+    {
+     "source": "8f4381bd",
+     "text": "내시경 시 소화성 궤양 Forrest Ia/Ib/IIa 소견을 치료한다. 인정된 기계적 또는 열 지혈법을 사용하며 희석 에피네프린 단독 주입을 유일한 지혈법으로 사용해서는 안 된다. IIb 부착 혈괴는 내시경 의사가 활동성/고위험 출혈 전환을 안전하게 관리할 수 있을 때 혈괴 제거 및 내시경 치료를 ESGE2026이 제안하며, 해당 전문성이 없으면 개별화한다. IIc/III는 일반적으로 내시경 지혈이 불필요하다. 지혈 후 고위험 궤양(및 선별된 미치료 부착 혈괴)에는 72 h 동안 고용량 PPI를 투여한다: 80 mg IV 부하 후 8 mg/h, 또는 가이드라인 지지 고용량 간헐 IV/경구 요법. 약제부가 선택 PPI의 80 mg/100 mL (0.8 mg/mL) 적합성/안정성을 확인하면 8 mg/h = 10 mL/h, 80 mg/200 mL는 20 mL/h이다. 부하 투여 시간, 희석액 및 백 교체 주기를 확인하고 72 시간 백 안정성을 절대 가정하지 않는다."
+    },
+    {
+     "source": "87d65557",
+     "text": "소화성 궤양 재출혈: 내시경을 반복하고 재치료하며, 캡 장착형/OTSC 클립이 구조 선택지이다. 반복 내시경 지혈 실패 시 경카테터 동맥색전술(TAE), TAE 불가 또는 실패 시 수술을 시행한다. 예방적 TAE는 매우 높은 재출혈 위험에 선택적이며 일상적이지 않다. H. pylori 검사/치료를 시행하고 초기 음성 시 적절히 재검하며(PPI로 위음성 가능), NSAIDs, 항혈전제, 철결핍/빈혈 및 추적 관찰을 다룬다."
+    },
+    {
+     "source": "56e763d5",
+     "text": "정맥류 출혈/간경변증 의심: 내원 시 혈관작용제(테를리프레신, 옥트레오타이드 또는 소마토스타틴)를 시작하고 전문/지역 요법에 따라 최대 5 일간 유지하며, 즉시 예방적 항생제를 투여한다(ESGE: 진행성 만성간질환에서 세프트리악손 1 g/일 최대 7 일, 알레르기/지역 내성에 따라 조정). 혈역학 소생 후 12 h 이내 내시경을 시행하고 안전하면 30–120 min 전에 에리스로마이신 250 mg IV를 투여한다. 식도정맥류는 내시경 정맥류 결찰술(EBL)을 시행한다. 위정맥류는 숙련 팀과 병변 특이 접착제/폐색술 또는 기타 전문 술기가 필요하다. 72 h 이내(바람직하게는 24 h; Child–Pugh C ≤13, 혈관작용제에도 활동성 출혈이 있는 Child–Pugh B >7, 또는 HVPG >20 mmHg) 선제적 TIPS 고위험 후보를 식별하며, 지속/재발 조절 불가 출혈은 응급 구조 TIPS 또는 상급 센터 전원/협진이 필요하다. 조절 후 간내과와 이차 예방(비선택적 베타차단제 및 적응 시 식도정맥류 연속 EBL)을 계획한다."
+    },
+    {
+     "source": "502706b8",
+     "text": "ESGE 2026 소화성 궤양 시기 및 내시경 권고는 비정맥류 궤양 출혈에 해당하며, 별도의 정맥류 시기/출혈원 조절 경로를 대체하지 않는다. 항응고제 역전/재개는 약제와 적응증에 따라 다르므로 `anticoagulation-reversal` 및 전문가 자문을 활용한다. 하부 출혈원 평가, 그리고 상부 및 하부 내시경 모두에서 진단되지 않은 후의 소장 출혈 의심에는 `lower-gi-bleeding`의 진단 확장을 사용하고 적응 시 소화기내과/중재방사선과로 상향 의뢰한다."
+    },
+    {
+     "source": "908db124",
+     "text": "**Baveno VIII2026 집중 업데이트:** 정맥류 치료는 비정맥류 궤양 관리와 구별된다. 정맥류 출혈 의심 시 혈관작용제를 신속히 시작하며 일반적으로 2–5 일 또는 적응 TIPS까지 유지한다. 지속적 지혈 후 선별적 단기 치료는 전문가 판단이 필요하다. 테를리프레신 사용 시 나트륨을 감시한다. 난치성 식도 출혈에서는 전문성이 있는 경우 풍선 탐포네이드보다 전용 피복 자가팽창형 금속 스텐트가 가교로 선호되며, 구조 TIPS는 긴급 전문 협진이 필요하다. GOV2/IGV1 위출혈은 기본 식도 결찰이 아니라 고유한 내시경/EUS 및 확정적 혈관 치료 계획이 필요하다."
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. 급성 정맥류 출혈에는 중환자실 또는 준중환자 치료를 준비한다."
+    },
+    {
+     "source": "5800f50c",
+     "text": "**재개/역전 조율:** 보편적 재개일은 없다. 항응고제, 마지막 투여, 신기능, 출혈 조절 및 혈전 적응증을 기록하고 소화기/혈액/순환기내과와 조율하여 승인된 역전 경로로 선택한다. ACG-CAG는 일상적 DOAC 역전/PCC를 권하지 않으며 생명 위협적 출혈에서의 선택적 구조는 별도 결정이다. 이차 예방 아스피린을 중단한 경우 ACG-CAG는 내시경 지혈 확인 시 재개를 지지한다. 근거 상태 GREEN만으로 지역 내 내시경, TAE 또는 TIPS 가용성을 추론하지 않는다."
+    }
+   ]
+  },
+  "hi": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "प्राथमिक आकलन: वायुमार्ग सुरक्षा, शॉक/जारी रक्तस्राव, सिरोसिस/पोर्टल हाइपरटेंशन, सह-रुग्णता, गर्भावस्था और एंटीथ्रॉम्बोटिक्स का मूल्यांकन करें। बड़े बोर का IV मार्ग, रक्त समूह/क्रॉसमैच, क्रमिक परफ्यूजन/लैब पुनर्मूल्यांकन और संकेत के अनुसार बड़े रक्तस्राव सहायता सक्रिय करें; गंभीर तीव्र रक्तहानि को खारिज करने के लिए केवल एक प्रारंभिक हीमोग्लोबिन पर निर्भर न रहें। रक्त/स्रोत नियंत्रण में देरी और अंधाधुंध क्रिस्टलॉइड लोडिंग दोनों से बचें।"
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "संदिग्ध नॉन-वैरिसियल और वैरिसियल रक्तस्राव में शीघ्र अंतर करें; शॉक के साथ हेमाटोचेज़िया का स्रोत भी तेज ऊपरी GI रक्तस्राव हो सकता है। नैदानिक निर्णय के साथ Glasgow–Blatchford (GBS) का उपयोग करें; GBS ≤1 तभी आउटपेशेंट देखभाल का समर्थन कर सकता है जब रोगी स्थिर हो, भर्ती का कोई अन्य संकेत न हो और फॉलो-अप विश्वसनीय हो। कोई भी स्कोर कभी शॉक, जारी रक्तस्राव या सह-रुग्णता पर भारी नहीं पड़ता।"
+    },
+    {
+     "source": "b00afe3f",
+     "text": "रक्ताधान: बिना हृदय-संवहनी रोग वाले स्थिर वयस्कों में Hb 7 g/dL के आसपास प्रतिबंधात्मक RBC सीमा सामान्य है; जारी अत्यधिक रक्तस्राव, इस्केमिया/हृदय-संवहनी रोग और समग्र नैदानिक स्थिति के अनुसार व्यक्तिगत निर्णय लें। ESGE 2026 तीव्र/दीर्घकालिक हृदय-संवहनी रोग के साथ तीव्र UGIB में Hb ≤8 g/dL और रक्ताधान के बाद ≥10 g/dL सुझाता है; साक्ष्य कम है और यह लक्ष्य कठोर अनिवार्यता नहीं है। बड़े रक्तस्राव में एंटीकोएगुलेंट रोकें; संभावित अवशिष्ट दवा प्रभाव वाले जीवन-घातक या गंभीर जारी रक्तस्राव में ही चयनित रिवर्सल करें। ESGE 2026 गंभीर जारी UGIB में एजेंट-विशिष्ट DOAC रिवर्सल/PCC पर विचार करता है, जबकि ACG-CAG नियमित उपयोग के विरुद्ध सुझाव देता है (अत्यंत कम निश्चितता); वरिष्ठ GI/हेमेटोलॉजी/फार्मेसी सलाह लें और एंडोस्कोपी में देरी न करें। एस्पिरिन के लिए प्राथमिक बनाम द्वितीयक रोकथाम में अंतर करें; हीमोस्टेसिस के बाद द्वितीयक-रोकथाम एस्पिरिन को शीघ्र जारी/पुनरारंभ करें। DAPT/हाल के स्टेंट में संभव हो तो एस्पिरिन जारी रखें और P2Y12 विराम/पुनरारंभ कार्डियोलॉजी के साथ समन्वित करें। स्थायी नियंत्रण के बाद थ्रॉम्बोटिक और पुनः रक्तस्राव जोखिम के अनुसार एंटीकोएगुलेशन व्यक्तिगत समय पर पुनः शुरू करें। `anticoagulation-reversal` देखें।"
+    },
+    {
+     "source": "e78954c4",
+     "text": "वायुमार्ग/एंडोस्कोपी तैयारी: हर मामले में रोगनिरोधी इंट्यूबेशन न करें। सक्रिय हेमेटेमेसिस, उत्तेजना या एन्सेफैलोपैथी में वायुमार्ग सुरक्षित रखने में असमर्थता होने पर चयनित रूप से वायुमार्ग सुरक्षा पर विचार करें। नियमित रूप से नासोगैस्ट्रिक ट्यूब न डालें/एस्पिरेट न करें। नैदानिक रूप से गंभीर या जारी सक्रिय रक्तस्राव में रक्त/थक्का बने रहने की संभावना होने पर, कोई विरोधाभास न हो तो एंडोस्कोपी से 30–120 मिनट पहले एरिथ्रोमाइसिन 250 mg IV एक बार दें; यह दृश्यता बढ़ाता है, जीवित रहने का प्रमाणित लाभ नहीं। यदि IV एरिथ्रोमाइसिन उपलब्ध न हो, तो ESGE 2026 चयनित रोगियों में सशर्त IV मेटोक्लोप्रामाइड सुझाता है (निम्न गुणवत्ता साक्ष्य); QT/अतालता, अंतःक्रियाएं और एक्स्ट्रापायरामिडल/सेरोटोनर्जिक जोखिम जांचें और एंडोस्कोपी में देरी न करें। तीव्र जोखिम स्तरीकरण के लिए नियमित कैप्सूल/रक्त-संवेदी कैप्सूल का उपयोग न करें।"
+    },
+    {
+     "source": "34f11aa5",
+     "text": "संदिग्ध नॉन-वैरिसियल पेप्टिक अल्सर: स्थानीय प्रोटोकॉल के अनुसार एंडोस्कोपी-पूर्व IV PPI का उपयोग किया जा सकता है, लेकिन इससे एंडोस्कोपी या पुनर्जीवन में देरी नहीं होनी चाहिए। प्रस्तुति और पर्याप्त पुनर्जीवन के बाद 24 h के भीतर एंडोस्कोपी करें; ESGE 2026 पर्याप्त रूप से पुनर्जीवित स्थिर रोगियों में नियमित अति-तात्कालिक ≤6 h या तात्कालिक ≤12 h एंडोस्कोपी की अपेक्षा नहीं करता। निरंतर अस्थिरता या अनियंत्रित रक्तस्राव में वरिष्ठ GI/एनेस्थीसिया/IR/सर्जरी का तत्काल समन्वय आवश्यक है।"
+    },
+    {
+     "source": "8f4381bd",
+     "text": "एंडोस्कोपी में पेप्टिक-अल्सर Forrest Ia/Ib/IIa चिह्नों का उपचार करें। स्वीकृत मैकेनिकल या थर्मल विधि अपनाएं; पतला एपिनेफ्रीन इंजेक्शन अकेला हीमोस्टेसिस तरीका नहीं होना चाहिए। IIb चिपके थक्के के लिए ESGE2026 तब थक्का हटाने और एंडोस्कोपिक उपचार का सुझाव देता है जब एंडोस्कोपिस्ट सक्रिय/उच्च-जोखिम रक्तस्राव में परिवर्तन को सुरक्षित संभाल सके; वह विशेषज्ञता न होने पर व्यक्तिगत निर्णय लें; IIc/III को सामान्यतः एंडोस्कोपिक हीमोस्टेसिस नहीं चाहिए। हीमोस्टेसिस के बाद उच्च-जोखिम अल्सर (और चयनित अनुपचारित चिपके थक्के) के लिए 72 h तक उच्च-खुराक PPI: 80 mg IV लोडिंग के बाद 8 mg/h, या गाइडलाइन-समर्थित उच्च-खुराक अंतराल IV/मौखिक व्यवस्था। यदि फार्मेसी चयनित PPI की 80 mg/100 mL (0.8 mg/mL) पर अनुकूलता/स्थिरता सत्यापित करे, तो 8 mg/h = 10 mL/h; 80 mg/200 mL से 20 mL/h मिलता है। लोडिंग समय, डायल्यूएंट और बैग बदलने का अंतराल जांचें; कभी 72 घंटे की बैग स्थिरता मानकर न चलें।"
+    },
+    {
+     "source": "87d65557",
+     "text": "पुनरावर्ती पेप्टिक-अल्सर रक्तस्राव: एंडोस्कोपी दोहराएं और पुनः उपचार करें; कैप-माउंटेड/ओवर-द-स्कोप क्लिप बचाव विकल्प है। पुनः एंडोस्कोपिक हीमोस्टेसिस विफल होने पर ट्रांसकैथेटर आर्टेरियल एम्बोलाइजेशन (TAE); TAE अनुपलब्ध या असफल होने पर सर्जरी। रोगनिरोधी TAE केवल अत्यंत उच्च पुनः रक्तस्राव जोखिम में चयनित है, नियमित नहीं। H. pylori की जांच/उपचार करें, उपयुक्त होने पर प्रारंभिक नकारात्मक परीक्षण दोहराएं (PPI से झूठे नकारात्मक आ सकते हैं), और NSAIDs, एंटीथ्रॉम्बोटिक्स, आयरन कमी/एनीमिया व फॉलो-अप का प्रबंधन करें।"
+    },
+    {
+     "source": "56e763d5",
+     "text": "संदिग्ध वैरिसियल रक्तस्राव/सिरोसिस: प्रस्तुति पर वैसोएक्टिव थेरेपी (टेरलिप्रेसिन, ऑक्ट्रियोटाइड या सोमैटोस्टैटिन) शुरू करें और विशेषज्ञ/स्थानीय व्यवस्था के अनुसार 5 दिनों तक जारी रखें; शीघ्र एंटीबायोटिक प्रोफिलैक्सिस दें (ESGE: ACLD में सेफ्ट्रिएक्सोन 1 g/दिन 7 दिनों तक, एलर्जी/स्थानीय प्रतिरोध के अनुसार संशोधित)। हेमोडायनामिक पुनर्जीवन के बाद 12 h के भीतर एंडोस्कोपी; सुरक्षित होने पर 30–120 min पहले एरिथ्रोमाइसिन 250 mg IV। इसोफेजियल वैरिसेस: एंडोस्कोपिक बैंड लिगेशन (EBL)। गैस्ट्रिक वैरिसेस के लिए अनुभवी टीम और घाव-विशिष्ट ग्लू/ऑब्लिटरेशन या अन्य विशेषज्ञ तकनीक आवश्यक है। 72 h के भीतर (प्राथमिकता 24 h; Child–Pugh C ≤13, या वैसोएक्टिव थेरेपी के बावजूद सक्रिय रक्तस्राव वाला Child–Pugh B >7, या HVPG >20 mmHg) प्री-एम्प्टिव TIPS के उच्च-जोखिम उम्मीदवारों की पहचान करें; निरंतर/पुनरावर्ती अनियंत्रित रक्तस्राव में तत्काल बचाव TIPS या उन्नत केंद्र एस्केलेशन चाहिए। नियंत्रण के बाद हेपेटोलॉजी के साथ द्वितीयक प्रोफिलैक्सिस (नॉन-सेलेक्टिव बीटा-ब्लॉकर तथा उपयुक्त होने पर इसोफेजियल वैरिसेस हेतु क्रमिक EBL) की योजना बनाएं।"
+    },
+    {
+     "source": "502706b8",
+     "text": "ESGE 2026 के पेप्टिक-अल्सर समय और एंडोस्कोपिक सुझाव नॉन-वैरिसियल पेप्टिक-अल्सर रक्तस्राव से संबंधित हैं; वे अलग वैरिसियल समय/स्रोत-नियंत्रण मार्ग की जगह नहीं लेते। एंटीकोएगुलेंट रिवर्सल/पुनरारंभ एजेंट और संकेत के अनुसार विशिष्ट है; `anticoagulation-reversal` और विशेषज्ञ सलाह का उपयोग करें। निचले स्रोत के मूल्यांकन के लिए, तथा अनिर्णायक ऊपरी और निचली दोनों एंडोस्कोपी के बाद संदिग्ध छोटी आंत रक्तस्राव के लिए `lower-gi-bleeding` में नैदानिक विस्तार उपयोग करें; संकेत के अनुसार गैस्ट्रोएंटेरोलॉजी/IR को संदर्भित करें।"
+    },
+    {
+     "source": "908db124",
+     "text": "**Baveno VIII2026 केंद्रित अद्यतन:** वैरिसियल उपचार नॉन-वैरिसियल अल्सर देखभाल से भिन्न है। संदिग्ध वैरिसियल रक्तस्राव के लिए शीघ्र वैसोएक्टिव उपचार शुरू करें, सामान्यतः 2–5 दिन या संकेतित TIPS तक; स्थायी हीमोस्टेसिस के बाद चयनित छोटा उपचार विशेषज्ञ चयन मांगता है। टेरलिप्रेसिन के साथ सोडियम की निगरानी करें। रिफ्रैक्टरी इसोफेजियल रक्तस्राव में जहां विशेषज्ञता हो, सेतु के रूप में बैलून टैम्पोनेड पर समर्पित कवर्ड सेल्फ-एक्सपैंडिंग मेटल स्टेंट को प्राथमिकता दी जाती है; बचाव TIPS को तत्काल विशेषज्ञ समन्वय चाहिए। GOV2/IGV1 गैस्ट्रिक रक्तस्राव के लिए अपनी एंडोस्कोपिक/EUS और निश्चित संवहनी योजना चाहिए, डिफ़ॉल्ट रूप से इसोफेजियल बैंडिंग नहीं।"
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. तीव्र वैरिसियल रक्तस्राव के लिए गहन या मध्यवर्ती देखभाल की व्यवस्था करें।"
+    },
+    {
+     "source": "5800f50c",
+     "text": "**पुनरारंभ/रिवर्सल समन्वय:** कोई सार्वभौमिक पुनरारंभ दिन नहीं है। एंटीकोएगुलेंट/अंतिम खुराक/गुर्दा कार्य, रक्तस्राव नियंत्रण और थ्रॉम्बोटिक संकेत दर्ज करें, GI/हेमेटोलॉजी/कार्डियोलॉजी का समन्वय करें और स्वीकृत रिवर्सल मार्ग से चयन करें। ACG-CAG नियमित DOAC रिवर्सल/PCC को हतोत्साहित करता है; जीवन-घातक रक्तस्राव में चयनित बचाव अलग निर्णय है। द्वितीयक-रोकथाम एस्पिरिन यदि रोकी गई हो, तो ACG-CAG एंडोस्कोपिक हीमोस्टेसिस की पुष्टि पर इसे फिर से शुरू करने का समर्थन करता है। GREEN साक्ष्य स्थिति से स्थानीय स्तर पर एंडोस्कोपी, TAE या TIPS की उपलब्धता न मानें।"
+    }
+   ]
+  },
+  "tr": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "Birincil değerlendirme: havayolu koruması, şok/süren kan kaybı, siroz/portal hipertansiyon, komorbidite, gebelik ve antitrombotikleri değerlendirin. Geniş çaplı damar yolu, kan grubu/çapraz karşılaştırma, seri perfüzyon/laboratuvar yeniden değerlendirmesi ve endikasyon halinde masif kanama desteği sağlayın; tek bir erken hemoglobin değerini ciddi akut kan kaybını dışlamak için kullanmayın. Hem kan/kaynak kontrolü gecikmesinden hem de kontrolsüz kristalloid yüklemesinden kaçının."
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "Şüpheli varis dışı ve varis kanamasını erken ayırt edin; şokla birlikte hematokezya yine de hızlı bir üst GİS kaynağından gelebilir. Glasgow–Blatchford (GBS) skorunu klinik yargıyla kullanın; GBS ≤1 yalnızca hasta stabilse, başka yatış endikasyonu yoksa ve takip güvenilirse ayaktan izlemi destekleyebilir. Hiçbir skor şok, aktif kanama veya komorbiditenin önüne geçmez."
+    },
+    {
+     "source": "b00afe3f",
+     "text": "Transfüzyon: kardiyovasküler hastalığı olmayan stabil erişkinlerde Hb 7 g/dL civarında kısıtlayıcı eritrosit eşiği olağandır; süren ağır kanama, iskemi/kardiyovasküler hastalık ve genel klinik tabloya göre bireyselleştirin. ESGE 2026 akut/kronik kardiyovasküler hastalığı olan akut üst GİS kanamasında Hb ≤8 g/dL ve transfüzyon sonrası ≥10 g/dL önermektedir; kanıt düzeyi düşüktür ve hedef katı bir zorunluluk değildir. Majör kanamada antikoagülanı kesin; geri döndürme yalnızca yaşamı tehdit eden veya olası rezidüel ilaç etkisi bulunan şiddetli süren kanamada seçici olarak yapılır. ESGE 2026 şiddetli süren üst GİS kanamasında ajana özgü DOAK geri döndürme/PCC'yi değerlendirirken ACG-CAG rutin kullanıma karşı öneride bulunur (çok düşük kanıt kesinliği); deneyimli gastroenteroloji/hematoloji/eczacılık görüşü alın ve endoskopiyi geciktirmeyin. Aspirinde birincil ve ikincil korumayı ayırın; hemostaz sonrası ikincil koruma aspirinini hızla sürdürün/yeniden başlatın. DAPT/yakın stent varsa mümkünse aspirine devam edin ve P2Y12 kesintisi/yeniden başlatmasını kardiyoloji ile koordine edin. Kalıcı kontrol sonrası antikoagülasyonu trombotik ve tekrar kanama risklerine göre bireysel zamanlamayla yeniden başlatın. Bkz. `anticoagulation-reversal`."
+    },
+    {
+     "source": "e78954c4",
+     "text": "Havayolu/endoskopi hazırlığı: her olguda profilaktik entübasyon yapmayın. Aktif hematemez, ajitasyon veya havayolunu koruyamayan ensefalopatide seçici olarak havayolu korumasını düşünün. Rutin nazogastrik sonda takmayın/aspire etmeyin. Klinik olarak şiddetli veya süren aktif kanamada kan/pıhtı retansiyonu olasılığı varsa, kontrendikasyon yoksa endoskopiden 30–120 dakika önce tek doz eritromisin 250 mg IV verin; görüşü iyileştirir ancak sağkalım faydası kanıtlanmamıştır. IV eritromisin yoksa ESGE 2026 seçilmiş hastalarda koşullu olarak IV metoklopramid önerir (düşük kanıt kalitesi); QT/aritmi, etkileşimler ve ekstrapiramidal/serotonerjik riskleri değerlendirin ve endoskopiyi geciktirmeyin. Akut risk sınıflaması için rutin kapsül/kan algılayıcı kapsül kullanmayın."
+    },
+    {
+     "source": "34f11aa5",
+     "text": "Şüpheli varis dışı peptik ülser: endoskopi öncesi IV PPI yerel protokole göre kullanılabilir ancak endoskopiyi veya resüsitasyonu geciktirmemelidir. Başvuru ve yeterli resüsitasyon sonrası 24 h içinde endoskopi; ESGE 2026 yeterince resüsite edilmiş stabil hastalarda rutin çok acil ≤6 h veya acil ≤12 h endoskopi gerektirmez. Süren instabilite veya kontrolsüz kanama derhal deneyimli gastroenteroloji/anestezi/girişimsel radyoloji/cerrahi koordinasyonu gerektirir."
+    },
+    {
+     "source": "8f4381bd",
+     "text": "Endoskopide peptik ülser Forrest Ia/Ib/IIa bulgularını tedavi edin. Kabul edilmiş mekanik veya termal yöntem kullanın; seyreltilmiş adrenalin enjeksiyonu tek hemostaz yöntemi olmamalıdır. IIb yapışık pıhtıda ESGE2026, endoskopist aktif/yüksek riskli kanamaya dönüşümü güvenle yönetebiliyorsa pıhtı çıkarılmasını ve endoskopik tedaviyi önerir; bu deneyim yoksa bireyselleştirin; IIc/III genellikle endoskopik hemostaz gerektirmez. Hemostaz sonrası yüksek riskli ülserlerde (ve seçilmiş tedavi edilmemiş yapışık pıhtıda) 72 h yüksek doz PPI: 80 mg IV yükleme ardından 8 mg/h veya kılavuz destekli yüksek doz aralıklı IV/oral rejim. Eczane seçilen PPI'nin 80 mg/100 mL (0,8 mg/mL) uyumluluk/stabilitesini doğrularsa 8 mg/h = 10 mL/h; 80 mg/200 mL için 20 mL/h olur. Yükleme süresini, seyrelticiyi ve torba değişim aralığını doğrulayın; asla 72 saatlik torba stabilitesi varsaymayın."
+    },
+    {
+     "source": "87d65557",
+     "text": "Tekrarlayan peptik ülser kanaması: endoskopiyi tekrarlayın ve yeniden tedavi edin; kapak üstü/over-the-scope klip kurtarma seçeneğidir. Tekrar endoskopik hemostaz başarısız olursa transkateter arteriyel embolizasyon (TAE); TAE yoksa veya başarısızsa cerrahi. Profilaktik TAE yalnızca çok yüksek tekrar kanama riskinde seçicidir, rutin değildir. H. pylori araştırın/tedavi edin, başlangıçta negatif testleri uygun olduğunda tekrarlayın (PPI yanlış negatifliğe yol açabilir) ve NSAİİ, antitrombotikler, demir eksikliği/anemi ile takibi düzenleyin."
+    },
+    {
+     "source": "56e763d5",
+     "text": "Şüpheli varis kanaması/siroz: başvuruda vazoaktif tedaviye (terlipressin, oktreotid veya somatostatin) başlayın ve uzman/yerel rejime göre 5 güne kadar sürdürün; derhal antibiyotik profilaksisi verin (ESGE: ileri kronik karaciğer hastalığında seftriakson 1 g/gün 7 güne kadar, alerji/yerel dirence göre uyarlanmış). Hemodinamik resüsitasyon sonrası 12 h içinde endoskopi; güvenliyse 30–120 min önce eritromisin 250 mg IV. Özofagus varisleri: endoskopik bant ligasyonu (EBL). Gastrik varisler deneyimli ekip ve lezyona özgü doku yapıştırıcısı/obliterasyon veya başka uzman tekniği gerektirir. 72 h içinde (tercihen 24 h; Child–Pugh C ≤13, veya vazoaktif tedaviye rağmen aktif kanamalı Child–Pugh B >7, veya HVPG >20 mmHg) önleyici TIPS için yüksek riskli adayları belirleyin; süren/tekrarlayan kontrolsüz kanama acil kurtarma TIPS'i veya ileri merkeze yönlendirme gerektirir. Kontrol sonrası hepatoloji ile ikincil profilaksi (uygun olduğunda özofagus varisleri için seçici olmayan beta bloker artı seri EBL) planlayın."
+    },
+    {
+     "source": "502706b8",
+     "text": "ESGE 2026 peptik ülser zamanlama ve endoskopi önerileri varis dışı peptik ülser kanamasına ilişkindir; ayrı varis zamanlama/kaynak kontrolü yolunun yerini almaz. Antikoagülan geri döndürme/yeniden başlatma ajana ve endikasyona özgüdür; `anticoagulation-reversal` ve uzman görüşü kullanın. Alt kaynak değerlendirmesi için ve tanısal olmayan üst ve alt endoskopi sonrası şüpheli ince bağırsak kanaması için `lower-gi-bleeding` içindeki tanısal uzantıyı kullanın; endikasyon halinde gastroenteroloji/girişimsel radyolojiye yönlendirin."
+    },
+    {
+     "source": "908db124",
+     "text": "**Baveno VIII2026 odaklı güncelleme:** varis tedavisi varis dışı ülser bakımından ayrıdır. Şüpheli varis kanamasında vazoaktif tedaviye hızla başlayın, genellikle 2–5 gün veya endike TIPS'e kadar; kalıcı hemostaz sonrası seçilmiş daha kısa tedavi uzman seçimi gerektirir. Terlipressin ile sodyumu izleyin. Dirençli özofagus kanamasında uzmanlık mevcutsa köprü olarak balon tamponad yerine özel kaplı kendiliğinden genişleyen metal stent tercih edilir; kurtarma TIPS'i acil uzman koordinasyonu gerektirir. GOV2/IGV1 gastrik kanama, varsayılan özofagus bantlaması değil kendi endoskopik/EUS ve kesin vasküler planını gerektirir."
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. Akut varis kanaması için yoğun veya ara bakım organize edin."
+    },
+    {
+     "source": "5800f50c",
+     "text": "**Yeniden başlatma/geri döndürme uzlaşısı:** evrensel bir yeniden başlatma günü yoktur. Antikoagülanı, son dozu, böbrek fonksiyonunu, kanama kontrolünü ve trombotik endikasyonu belgeleyin, gastroenteroloji/hematoloji/kardiyolojiyi koordine edin ve kabul edilmiş geri döndürme yoluyla karar verin. ACG-CAG rutin DOAK geri döndürme/PCC kullanımına karşı öneride bulunur; yaşamı tehdit eden kanamada seçici kurtarma ayrı bir karardır. İkincil koruma aspirini kesildiyse ACG-CAG endoskopik hemostaz doğrulandığında yeniden başlatmayı destekler. GREEN kanıt durumundan yerel endoskopi, TAE veya TIPS mevcudiyetini varsaymayın."
+    }
+   ]
+  },
+  "id": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "Survei primer: nilai proteksi jalan napas, syok/perdarahan aktif, sirosis/hipertensi portal, komorbiditas, kehamilan, dan antitrombotik. Akses vena berdiameter besar, golongan darah/uji silang, penilaian ulang serial perfusi/laboratorium, serta dukungan perdarahan masif sesuai indikasi; jangan menggunakan satu nilai hemoglobin awal untuk menyingkirkan kehilangan darah akut berat. Hindari keterlambatan transfusi/pengendalian sumber maupun pemberian kristaloid berlebihan tanpa indikasi."
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "Bedakan sejak dini dugaan perdarahan nonvarises dan varises; hematokezia dengan syok tetap dapat berasal dari sumber saluran cerna atas yang deras. Gunakan skor Glasgow–Blatchford (GBS) bersama penilaian klinis; GBS ≤1 dapat mendukung rawat jalan hanya bila stabil, tidak ada indikasi rawat inap lain, dan tindak lanjut dapat diandalkan. Skor tidak pernah mengesampingkan syok, perdarahan aktif, atau komorbiditas."
+    },
+    {
+     "source": "b00afe3f",
+     "text": "Transfusi: pada dewasa stabil tanpa penyakit kardiovaskular, ambang transfusi PRC restriktif sekitar Hb 7 g/dL lazim digunakan; individualisasikan pada eksanguinasi aktif, iskemia/penyakit kardiovaskular, dan gambaran klinis menyeluruh. ESGE 2026 menyarankan Hb ≤8 g/dL dan pascatransfusi ≥10 g/dL untuk UGIB akut dengan penyakit kardiovaskular akut/kronis; bukti lemah dan target bukan kewajiban kaku. Pada perdarahan mayor, hentikan antikoagulan; pembalikan bersifat selektif untuk perdarahan mengancam jiwa atau berat berlanjut dengan efek sisa obat yang masuk akal. ESGE 2026 mempertimbangkan pembalikan DOAC spesifik/PCC pada UGIB berat berlanjut, sedangkan ACG-CAG menyarankan menolak penggunaan rutin (kepastian bukti sangat rendah); libatkan gastroenterologi/hematologi/farmasi senior dan jangan menunda endoskopi. Untuk aspirin, bedakan pencegahan primer dan sekunder; pertahankan/mulai ulang segera aspirin pencegahan sekunder setelah hemostasis. Pada DAPT/stent baru, lanjutkan aspirin bila memungkinkan dan koordinasikan penghentian/mulai ulang penghambat P2Y12 dengan kardiologi. Mulai ulang antikoagulasi setelah kontrol menetap sesuai risiko trombotik dan perdarahan ulang; waktunya diindividualisasikan. Lihat `anticoagulation-reversal`."
+    },
+    {
+     "source": "e78954c4",
+     "text": "Persiapan jalan napas/endoskopi: jangan melakukan intubasi profilaksis pada setiap kasus. Pertimbangkan proteksi jalan napas secara selektif pada hematemesis aktif, agitasi, atau ensefalopati dengan ketidakmampuan melindungi jalan napas. Jangan memasang/mengaspirasi pipa nasogastrik secara rutin. Pada perdarahan berat secara klinis atau perdarahan aktif berlanjut dengan kemungkinan darah/bekuan tertahan, berikan eritromisin 250 mg IV satu kali 30–120 menit sebelum endoskopi bila tanpa kontraindikasi; ini memperbaiki visualisasi namun belum terbukti meningkatkan kesintasan. Jika eritromisin IV tidak tersedia, ESGE 2026 secara bersyarat menyarankan metoklopramid IV pada pasien terpilih (bukti berkualitas rendah); nilai QT/aritmia, interaksi, serta risiko ekstrapiramidal/serotonergik, dan jangan menunda endoskopi. Tidak ada kapsul/kapsul pendeteksi darah rutin untuk stratifikasi risiko akut."
+    },
+    {
+     "source": "34f11aa5",
+     "text": "Dugaan ulkus peptikum nonvarises: PPI IV pra-endoskopi dapat digunakan sesuai protokol lokal tetapi tidak boleh menunda endoskopi atau resusitasi. Endoskopi dalam 24 h setelah presentasi dan resusitasi adekuat; ESGE 2026 tidak mewajibkan endoskopi rutin ultra-darurat ≤6 h atau darurat ≤12 h pada pasien stabil yang telah diresusitasi adekuat. Ketidakstabilan berkelanjutan atau perdarahan tak terkendali memerlukan koordinasi segera gastroenterologi/anestesi/radiologi intervensi/bedah senior."
+    },
+    {
+     "source": "8f4381bd",
+     "text": "Saat endoskopi, tangani stigmata ulkus peptikum Forrest Ia/Ib/IIa. Gunakan modalitas mekanis atau termal yang diakui; injeksi epinefrin encer tidak boleh menjadi metode hemostasis tunggal. Untuk bekuan melekat IIb, ESGE2026 menyarankan pengangkatan bekuan dan terapi endoskopik bila endoskopis dapat menangani konversi ke perdarahan aktif/risiko tinggi secara aman; individualisasikan bila keahlian tersebut tidak tersedia; IIc/III umumnya tidak memerlukan hemostasis endoskopik. Untuk ulkus risiko tinggi setelah hemostasis (dan bekuan melekat tidak ditangani terpilih), PPI dosis tinggi selama 72 h: dosis muat 80 mg IV lalu 8 mg/h, atau rejimen intermiten IV/oral dosis tinggi yang didukung pedoman. Jika farmasi memverifikasi kompatibilitas/stabilitas PPI terpilih pada 80 mg/100 mL (0,8 mg/mL), 8 mg/h = 10 mL/h; 80 mg/200 mL memberikan 20 mL/h. Verifikasi durasi dosis muat, pelarut, dan interval penggantian kantong; jangan pernah mengasumsikan stabilitas kantong selama 72 jam."
+    },
+    {
+     "source": "87d65557",
+     "text": "Perdarahan ulang ulkus peptikum: ulangi endoskopi dan terapi ulang; klip terpasang pada tudung (over-the-scope) merupakan opsi penyelamatan. Jika hemostasis endoskopik ulang gagal, lakukan embolisasi arteri transkateter (TAE); pembedahan bila TAE tidak tersedia atau gagal. TAE profilaksis selektif untuk risiko perdarahan ulang sangat tinggi, bukan rutin. Periksa/obati H. pylori, ulangi tes negatif awal bila sesuai (PPI dapat menyebabkan negatif palsu), serta tangani OAINS, antitrombotik, defisiensi besi/anemia, dan tindak lanjut."
+    },
+    {
+     "source": "56e763d5",
+     "text": "Dugaan perdarahan varises/sirosis: mulai terapi vasoaktif (terlipresin, oktreotid, atau somatostatin) saat presentasi dan lanjutkan hingga 5 hari sesuai rejimen spesialis/lokal; berikan profilaksis antibiotik segera (ESGE: seftriakson 1 g/hari hingga 7 hari pada ACLD, disesuaikan alergi/resistensi lokal). Endoskopi dalam 12 h setelah resusitasi hemodinamik; eritromisin 250 mg IV 30–120 min sebelumnya bila aman. Varises esofagus: ligasi pita endoskopik (EBL). Varises lambung memerlukan tim berpengalaman dan lem/obliterasi spesifik lesi atau teknik spesialis lain. Identifikasi kandidat risiko tinggi untuk TIPS pre-emptif dalam 72 h (sebaiknya 24 h; Child–Pugh C ≤13, atau Child–Pugh B >7 dengan perdarahan aktif meski terapi vasoaktif, atau HVPG >20 mmHg); perdarahan persisten/berulang tak terkendali memerlukan TIPS penyelamatan darurat atau eskalasi ke pusat rujukan. Setelah terkendali, rencanakan profilaksis sekunder (penghambat beta nonselektif ditambah EBL serial untuk varises esofagus bila sesuai) bersama hepatologi."
+    },
+    {
+     "source": "502706b8",
+     "text": "Waktu dan rekomendasi endoskopik ESGE 2026 untuk ulkus peptikum berlaku bagi perdarahan ulkus peptikum nonvarises; keduanya tidak menggantikan jalur waktu/pengendalian sumber terpisah untuk perdarahan varises. Pembalikan/mulai ulang antikoagulan spesifik menurut agen dan indikasi; gunakan `anticoagulation-reversal` dan masukan spesialis. Untuk evaluasi sumber bawah, serta untuk dugaan perdarahan usus halus setelah endoskopi atas dan bawah tidak diagnostik, gunakan perluasan diagnostik pada `lower-gi-bleeding`; eskalasi ke gastroenterologi/IR sesuai indikasi."
+    },
+    {
+     "source": "908db124",
+     "text": "**Pembaruan terfokus Baveno VIII2026:** terapi varises berbeda dari perawatan ulkus nonvarises. Mulai terapi vasoaktif segera untuk dugaan perdarahan varises, umumnya 2–5 hari atau hingga TIPS yang diindikasikan; terapi lebih singkat terpilih setelah hemostasis menetap memerlukan seleksi spesialis. Pantau natrium saat menggunakan terlipresin. Untuk perdarahan esofagus refrakter, stent logam swaekspansi tertutup khusus lebih dipilih dibanding tamponade balon sebagai jembatan bila keahlian tersedia; TIPS penyelamatan memerlukan koordinasi spesialis segera. Perdarahan lambung GOV2/IGV1 memerlukan rencana endoskopik/EUS dan vaskular definitif tersendiri, bukan ligasi esofagus secara bawaan."
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. Atur perawatan intensif atau intermediet untuk perdarahan varises akut."
+    },
+    {
+     "source": "5800f50c",
+     "text": "**Rekonsiliasi mulai ulang/pembalikan:** tidak ada hari mulai ulang universal. Dokumentasikan antikoagulan/dosis terakhir/fungsi ginjal, kontrol perdarahan, dan indikasi trombotik, koordinasikan GI/hematologi/kardiologi, lalu pilih melalui jalur pembalikan yang diterima. ACG-CAG tidak menganjurkan pembalikan DOAC/PCC rutin; penyelamatan selektif pada perdarahan mengancam jiwa tetap keputusan terpisah. Untuk aspirin pencegahan sekunder bila dihentikan, ACG-CAG mendukung dimulainya kembali setelah hemostasis endoskopik terkonfirmasi. Jangan menyimpulkan ketersediaan lokal endoskopi, TAE, atau TIPS dari status bukti GREEN."
+    }
+   ]
+  },
+  "ar": {
+   "review": "machine_draft_unreviewed",
+   "translatedBy": "Gemini",
+   "date": "2026-12-15",
+   "reviewedBy": null,
+   "blocks": [
+    {
+     "source": "f736669a",
+     "text": "المسح الأولي: قيّم حماية مجرى الهواء، والصدمة أو النزف المستمر، وتشمع الكبد/فرط ضغط الدم البابي، والأمراض المرافقة، والحمل، والأدوية المضادة للخثار. أمّن مداخل وريدية واسعة القطر، وفصيلة الدم/التوافق، وإعادة تقييم متسلسلة للتروية والتحاليل، ودعم النزف الجسيم وفق الاستطباب؛ لا تعتمد على قياس هيموغلوبين مبكر وحيد لاستبعاد فقد دم حاد كبير. تجنّب تأخير نقل الدم والسيطرة على المصدر، وكذلك التحميل العشوائي بالمحاليل البلورية."
+    },
+    {
+     "source": "9f49fa3d",
+     "text": "ميّز مبكرًا بين النزف المشتبه به غير الدوالي والنزف الدوالي؛ قد يبقى التغوط المدمّى المصحوب بصدمة ناتجًا عن مصدر هضمي علوي سريع. استخدم مقياس غلاسكو–بلاتشفورد (GBS) مع التقدير السريري؛ يمكن لـ GBS ≤1 دعم الرعاية الخارجية فقط عند الاستقرار وعدم وجود استطباب آخر للإدخال وتوفر متابعة موثوقة. لا يتفوّق أي مقياس أبدًا على الصدمة أو النزف المستمر أو الأمراض المرافقة."
+    },
+    {
+     "source": "b00afe3f",
+     "text": "نقل الدم: لدى البالغين المستقرين دون مرض قلبي وعائي، يُعد الحد التقييدي لنقل الكريات الحمراء حول Hb 7 g/dL معتادًا؛ فرّد القرار في النزف الصاعق المستمر أو الإقفار/المرض القلبي الوعائي ووفق الصورة السريرية الكاملة. تقترح ESGE 2026 عتبة Hb ≤8 g/dL وهدفًا بعد النقل ≥10 g/dL في النزف الهضمي العلوي الحاد مع مرض قلبي وعائي حاد/مزمن؛ الدليل منخفض والهدف ليس إلزامًا جامدًا. في النزف الكبير، أوقف مضاد التخثر؛ ويكون العكس انتقائيًا للنزف المهدد للحياة أو الشديد المستمر مع أثر دوائي متبقٍ محتمل. تنظر ESGE 2026 في العكس النوعي لمضادات التخثر الفموية المباشرة/PCC في النزف الهضمي العلوي الشديد المستمر، بينما تقترح ACG-CAG عدم الاستخدام الروتيني (يقين دليل منخفض جدًا)؛ استشر مختصي الهضمية/الدم/الصيدلة دون تأخير التنظير. بالنسبة للأسبرين، ميّز بين الوقاية الأولية والثانوية؛ حافظ على أسبرين الوقاية الثانوية أو استأنفه سريعًا بعد الإرقاء. مع العلاج المزدوج للصفيحات أو دعامة حديثة، استمر بالأسبرين إن أمكن ونسّق إيقاف/استئناف مثبط P2Y12 مع طب القلب. استأنف مضاد التخثر بعد سيطرة دائمة وفق مخاطر الخثار وإعادة النزف بتوقيت فردي. راجع `anticoagulation-reversal`."
+    },
+    {
+     "source": "e78954c4",
+     "text": "تحضير مجرى الهواء والتنظير: لا تُجرِ التنبيب الوقائي في كل حالة. فكّر بحماية مجرى الهواء انتقائيًا عند القيء الدموي النشط أو الهياج أو الاعتلال الدماغي مع عدم القدرة على حماية مجرى الهواء. لا تضع أنبوبًا أنفيًا معديًا ولا تُجرِ الشفط عبره روتينيًا. في النزف النشط الشديد سريريًا أو المستمر مع احتمال وجود دم/خثرات محتجزة، أعطِ إريثروميسين 250 mg وريديًا مرة واحدة قبل التنظير بـ 30–120 دقيقة إن لم يوجد مانع؛ فهو يحسّن الرؤية دون إثبات تحسّن البقيا. إذا تعذّر الإريثروميسين الوريدي، تقترح ESGE 2026 مشروطًا ميتوكلوبراميد وريديًا لدى مرضى منتقَين (دليل منخفض الجودة)؛ قيّم QT/اضطراب النظم والتداخلات والمخاطر خارج الهرمية/السيروتونينية دون تأخير التنظير. لا استخدام روتيني للكبسولة أو الكبسولة الكاشفة للدم لتصنيف الخطورة الحادة."
+    },
+    {
+     "source": "34f11aa5",
+     "text": "الاشتباه بقرحة هضمية غير دوالية: يمكن استخدام مثبط مضخة البروتون الوريدي قبل التنظير وفق البروتوكول المحلي على ألا يؤخّر التنظير أو الإنعاش. يُجرى التنظير خلال 24 h من القدوم وبعد إنعاش كافٍ؛ لا تتطلب ESGE 2026 تنظيرًا روتينيًا فائق الاستعجال ≤6 h أو عاجلًا ≤12 h لدى المرضى المستقرين المنعَشين جيدًا. يتطلب عدم الاستقرار المستمر أو النزف غير المضبوط تنسيقًا فوريًا مع كبار مختصي الهضمية والتخدير والأشعة التداخلية والجراحة."
+    },
+    {
+     "source": "8f4381bd",
+     "text": "عند التنظير، عالج علامات القرحة الهضمية Forrest Ia/Ib/IIa. استخدم وسيلة ميكانيكية أو حرارية معتمدة؛ يجب ألا يكون حقن الإبينفرين المخفف الوسيلة الوحيدة للإرقاء. للخثرة الملتصقة IIb، تقترح ESGE2026 إزالة الخثرة والعلاج التنظيري عندما يستطيع المنظّر التعامل بأمان مع التحول إلى نزف نشط/عالي الخطورة؛ وفرّد القرار عند غياب هذه الخبرة؛ لا تحتاج IIc/III عادةً لإرقاء تنظيري. للقرحات عالية الخطورة بعد الإرقاء (وخثرات ملتصقة غير معالجة منتقاة)، أعطِ مثبط مضخة بروتون بجرعة عالية لمدة 72 h: جرعة تحميل 80 mg وريديًا ثم 8 mg/h، أو نظامًا متقطعًا وريديًا/فمويًا عالي الجرعة مدعومًا بالإرشادات. إذا تحققت الصيدلية من توافق/ثبات الدواء المختار بتركيز 80 mg/100 mL (0.8 mg/mL) فإن 8 mg/h = 10 mL/h؛ ويعطي 80 mg/200 mL معدل 20 mL/h. تحقّق من مدة التحميل والممدّد وفاصل تبديل الكيس؛ لا تفترض أبدًا ثبات الكيس لمدة 72 ساعة."
+    },
+    {
+     "source": "87d65557",
+     "text": "عودة نزف القرحة الهضمية: كرّر التنظير وأعد العلاج؛ يُعد المشبك المثبّت على الغطاء (over-the-scope) خيار إنقاذ. إذا فشل الإرقاء التنظيري المتكرر، فأجرِ الإصمام الشرياني عبر القسطرة (TAE)؛ والجراحة إذا تعذّر TAE أو فشل. يكون TAE الوقائي انتقائيًا لخطر إعادة النزف العالي جدًا وليس روتينيًا. افحص وعالج H. pylori، وأعد الاختبارات السلبية مبدئيًا عند الاقتضاء (قد تسبب مثبطات مضخة البروتون نتائج سلبية كاذبة)، وراجِع استخدام مضادات الالتهاب غير الستيرويدية والأدوية المضادة للخثار وعوز الحديد/فقر الدم والمتابعة."
+    },
+    {
+     "source": "56e763d5",
+     "text": "الاشتباه بنزف دوالي/تشمع كبد: ابدأ العلاج الفعال في الأوعية (تيرليبريسين أو أوكتريوتيد أو سوماتوستاتين) عند القدوم واستمر حتى 5 أيام وفق النظام التخصصي/المحلي؛ وأعطِ الوقاية بالمضادات الحيوية سريعًا (ESGE: سيفترياكسون 1 g/يوم حتى 7 أيام في مرض الكبد المزمن المتقدم، معدّلًا للحساسية/المقاومة المحلية). التنظير خلال 12 h بعد الإنعاش الديناميكي الدموي؛ وإريثروميسين 250 mg وريديًا قبل ذلك بـ 30–120 min إن كان آمنًا. دوالي المريء: الربط التنظيري بالأشرطة (EBL). تتطلب دوالي المعدة فريقًا خبيرًا وتصليبًا/انسدادًا باللاصق الخاص بالآفة أو تقنية تخصصية أخرى. حدّد المرشحين عالي الخطورة لتحويلة TIPS الاستباقية خلال 72 h (يفضّل 24 h؛ Child–Pugh C ≤13، أو Child–Pugh B >7 مع نزف نشط رغم العلاج الفعال في الأوعية، أو HVPG >20 mmHg)؛ ويتطلب النزف المستمر/المتكرر غير المضبوط TIPS إنقاذية عاجلة أو التصعيد إلى مركز متقدم. بعد السيطرة، خطّط للوقاية الثانوية (حاصر بيتا غير انتقائي مع EBL متسلسل لدوالي المريء عند الاقتضاء) مع طب الكبد."
+    },
+    {
+     "source": "502706b8",
+     "text": "تخص توصيات وتوقيتات ESGE 2026 للقرحة الهضمية النزف القرحي غير الدوالي؛ ولا تحل محل المسار المنفصل لتوقيت النزف الدوالي والسيطرة على مصدره. يعتمد عكس/استئناف مضادات التخثر على الدواء والاستطباب؛ استخدم `anticoagulation-reversal` ورأي الاختصاصيين. لتقييم المصدر السفلي، وكذلك عند الاشتباه بنزف الأمعاء الدقيقة بعد تنظير علوي وسفلي غير تشخيصيَّين، استخدم الامتداد التشخيصي في `lower-gi-bleeding` وصعّد إلى الهضمية/الأشعة التداخلية وفق الاستطباب."
+    },
+    {
+     "source": "908db124",
+     "text": "**تحديث مركز Baveno VIII2026:** يختلف علاج الدوالي عن رعاية القرحة غير الدوالية. ابدأ العلاج الفعال في الأوعية سريعًا للاشتباه بنزف دوالي، عادةً 2–5 أيام أو حتى إجراء TIPS المستطب؛ وتتطلب المدة الأقصر المنتقاة بعد إرقاء دائم اختيارًا تخصصيًا. راقب الصوديوم مع التيرليبريسين. في النزف المريئي المعنّد، يُفضّل استخدام دعامة معدنية مغطاة ذاتية التوسع مخصصة على الدك بالبالون كجسر حيث تتوفر الخبرة؛ وتتطلب TIPS الإنقاذية تنسيقًا تخصصيًا عاجلًا. يحتاج النزف المعدي GOV2/IGV1 إلى خطة تنظيرية/تنظير صدوي ووعائية نهائية خاصة به، وليس ربط المريء افتراضيًا."
+    },
+    {
+     "source": "1391361c",
+     "text": "[Baveno VII](https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/) §6.20. رتّب رعاية مركزة أو متوسطة للنزف الدوالي الحاد."
+    },
+    {
+     "source": "5800f50c",
+     "text": "**تسوية الاستئناف/العكس:** لا يوجد يوم عالمي للاستئناف. وثّق مضاد التخثر/آخر جرعة/وظيفة الكلى والسيطرة على النزف والاستطباب الخثاري، ونسّق بين الهضمية والدم والقلب، واختر عبر مسار العكس المعتمد. لا تشجع ACG-CAG العكس الروتيني لـ DOAC/PCC؛ ويبقى الإنقاذ الانتقائي في النزف المهدد للحياة قرارًا مستقلًا. بالنسبة لأسبرين الوقاية الثانوية إذا أُوقف، تدعم ACG-CAG استئنافه عند تأكيد الإرقاء التنظيري. لا تستنتج توفر التنظير أو TAE أو TIPS محليًا من حالة الدليل GREEN."
+    }
+   ]
+  }
+ }
+}

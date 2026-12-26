@@ -160,6 +160,15 @@
     "workedExamplesNote": "Arithmetic references from the module (70 kg where weight-based) — not a patient prescription.",
     "cautions": "Cautions & safety",
     "contraindications": "Contraindications",
+    "contraindicationsNotListed": "Contraindications are not listed in this calculator; check the product information.",
+    "cautionsDuringAfter": "Cautions during and after the infusion",
+    "moreCautionsBelow": "More cautions follow the result: during the infusion and after stopping it.",
+    "cautionGroups": {
+      "before": "Check before starting",
+      "limits": "Limits of use",
+      "during": "During the infusion",
+      "after": "After stopping the infusion"
+    },
     "source": "Source",
     "moduleRules": "Module rules (all agents)"
   },
@@ -170,6 +179,7 @@
     "max": "Maximum",
     "titration": "Titration",
     "loading": "Loading dose",
+    "loadingIcu": "Loading dose · ICU",
     "weaning": "Weaning",
     "organ": "Organ adjustment",
     "alternative": "Other sources"
@@ -452,7 +462,7 @@
     "sourceNotice": "Clinical terms, options and results retain their canonical source language (Spanish); changing language translates the controls only.",
     "fieldRequired": "required field",
     "invalidOption": "unsupported value",
-    "invalidNumber": "invalid number",
+    "invalidNumber": "Invalid number: enter 0.5 with a decimal point or 1000 without thousands separators; no spaces, signs or exponents.",
     "outOfRange": "number outside the allowed range",
     "wrongResult": "The result does not match the current form. Reload before calculating.",
     "serviceError": "The request could not be completed. Check the configured service and try again.",
@@ -493,7 +503,7 @@
   },
   "languageStatus": {
     "title": "Interface translation in draft",
-    "body": "The interface is machine-translated and has not been reviewed by a clinician. Clinical content, doses, calculators and alerts are shown in the reviewed language (English). Verify terminology before relying on it."
+    "body": "The interface is machine-translated and has not been reviewed by a clinician. Untranslated clinical content is shown in English. Translated clinical texts are drafts without medical review and carry their own notice. Verify terminology before relying on it."
   },
   "noteLanguage": {
     "label": "Note output language",
@@ -505,5 +515,12 @@
       "en": "English",
       "zh": "中文"
     }
+  },
+  "print": {
+    "action": "Print / PDF",
+    "printedAt": "Printed: {{date}}",
+    "noPatient": "This sheet does not identify the patient: check who it belongs to.",
+    "noRate": "No infusion rate is printed: complete or correct the data first.",
+    "unsupported": "This screen is not set up for printing. If it has its own print or PDF button, use that."
   }
 }

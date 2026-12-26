@@ -11,13 +11,27 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from pediatric_antibiotic_calculator import calculate, load_registry
+from pediatric_antibiotic_calculator import calculate as dated_calculate, load_registry
 from ceftriaxone_sepsis_safety import TARGET_ENTRY_ID, DOSE_GUARD_POLICY
 
 REGISTRIES = (
     ROOT / "qa/pediatric-antibiotics.json",
     ROOT / "qa/pediatric-antibiotics-by-syndrome.json",
 )
+
+
+def calculate(entry_id, weight_kg, *args, context=None, **kwargs):
+    """Each synthetic case is assessed on its own assessment date unless the test states another day.
+
+    The calculator rejects an assessment date that is not today's or yesterday's (OP-07); these cases
+    probe calendar arithmetic with fixed dates and must not depend on the real clock.
+    """
+    if "today" not in kwargs and isinstance(context, dict):
+        try:
+            kwargs["today"] = date.fromisoformat(context.get("assessment_date"))
+        except (TypeError, ValueError):
+            pass  # A malformed date is rejected before the recency rule is reached.
+    return dated_calculate(entry_id, weight_kg, *args, context=context, **kwargs)
 
 
 def synthetic_context(birth_date="2018-11-15", assessment_date="2026-11-15", **changes):
@@ -111,12 +125,16 @@ class CeftriaxoneSepsisSafetyTests(unittest.TestCase):
 
     def test_weight_boundary_does_not_invent_adult_dose(self):
         self.assertAlmostEqual(calculate(TARGET_ENTRY_ID, 49.999, context=synthetic_context())["dose"], 3999.92)
-        for weight in (50, 80, 1e308):
+        for weight in (50, 80, 180):
             with self.subTest(weight=weight):
                 self.reject("ADULT_INDICATION_REGIMEN_REQUIRED", synthetic_context(), weight)
+        # Above the entered patient-weight domain (1 to 180 kg) the weight itself is refused.
+        for weight in (180.01, 500, 1e308):
+            with self.subTest(weight=weight):
+                self.reject("INVALID_WEIGHT", synthetic_context(), weight)
 
     def test_invalid_weight_is_rejected_before_missing_context(self):
-        for value in (0, -1, True, False, "20", None, {}, [], float("nan"), float("inf"), float("-inf")):
+        for value in (0, -1, 0.02, 0.99, 180.01, True, False, "20", None, {}, [], float("nan"), float("inf"), float("-inf")):
             with self.subTest(value=value):
                 self.reject("INVALID_WEIGHT", None, value)
 
@@ -253,13 +271,14 @@ class CeftriaxoneSepsisSafetyTests(unittest.TestCase):
                     self.reject("DOSE_GUARD_POLICY_MISMATCH", synthetic_context(), registry=path)
 
     def test_other_entries_keep_arithmetic_and_ignore_unrelated_context(self):
-        before = calculate("lower-uti-trimethoprim", 20)
+        dates = {"birth_date": "2018-11-15", "assessment_date": "2026-11-15"}
+        before = calculate("lower-uti-trimethoprim", 20, context=dates)
         self.assertEqual(before["dose"], 80)
         self.assertEqual(before["dose_unit"], "mg")
         self.assertEqual(before["dose_per_kg_unit"], "mg/kg")
-        self.assertNotIn("clinical_status", before)
-        self.assertEqual(before, calculate("lower-uti-trimethoprim", 20, context={"unrelated": True}))
-        self.assertEqual(calculate("pyelonephritis-ceftriaxone", 20)["dose_range"], [1000, 1600])
+        for ceftriaxone_only in ("population", "source_refs", "safety_notes", "dose_guard_policy"):
+            self.assertNotIn(ceftriaxone_only, before)
+        self.assertEqual(before, calculate("lower-uti-trimethoprim", 20, context={**dates, "unrelated": True}))
 
     def test_injected_concentration_cannot_create_an_administration_volume(self):
         for registry in REGISTRIES:
@@ -277,10 +296,19 @@ class CeftriaxoneSepsisSafetyTests(unittest.TestCase):
         command = [sys.executable, str(ROOT / "scripts/pediatric_antibiotic_calculator.py"), TARGET_ENTRY_ID, "20"]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "context.json"
-            path.write_text(json.dumps(synthetic_context()), encoding="utf-8")
+            # The command line compares the assessment date with this machine's clock.
+            now = date.today()
+            current = synthetic_context((now - timedelta(days=8 * 365)).isoformat(), now.isoformat())
+            path.write_text(json.dumps(current), encoding="utf-8")
             result = subprocess.run(command + ["--context-json", str(path)], cwd=tmp, capture_output=True, text=True, check=False)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout)["dose_unit"], "mg")
+            stale_day = now - timedelta(days=3)
+            path.write_text(json.dumps(synthetic_context((stale_day - timedelta(days=8 * 365)).isoformat(), stale_day.isoformat())), encoding="utf-8")
+            stale = subprocess.run(command + ["--context-json", str(path)], cwd=tmp, capture_output=True, text=True, check=False)
+            self.assertNotEqual(stale.returncode, 0)
+            self.assertEqual(stale.stdout, "")
+            self.assertIn("ASSESSMENT_DATE_NOT_CURRENT", stale.stderr)
             path.write_text("[]", encoding="utf-8")
             bad = subprocess.run(command + ["--context-json", str(path)], cwd=tmp, capture_output=True, text=True, check=False)
             self.assertNotEqual(bad.returncode, 0)

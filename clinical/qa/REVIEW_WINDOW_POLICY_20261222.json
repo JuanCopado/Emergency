@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "record": "REVIEW-WINDOW-POLICY-20261222",
+  "scope": "Ventanas de revisión de evidencia. Política de mantenimiento; no es validación clínica ni autorización de uso.",
+  "decided_on": "2026-12-22",
+  "decided_by": "Dr. Juan Copado Ceballos (propietario clínico), en sesión",
+  "proposal_literal": "Ventana de 30 días. Obliga a repetir unos 113 módulos cada mes. Recomiendo mantenerla donde haya dosis o decisiones críticas y valorar 120 días para marcos y referencias estables. Es un cambio de política clínica y requiere tu aprobación.",
+  "owner_response_literal": "ok",
+  "windows_days": {
+    "high_risk": 30,
+    "standard": 90,
+    "low_change": 180,
+    "stable_reference": 120
+  },
+  "inclusion_rule": "Lista explícita. Marco o referencia estable cuyo texto canónico no contiene dosis, pauta, umbral terapéutico ni orden de actuación urgente.",
+  "module_selection": "Selección propuesta al aplicar la decisión; la decisión fija el criterio y no nombra módulos. La lista queda sujeta a la revisión de esta PR.",
+  "stable_reference_modules": {
+    "ecg-pocus-integration": {
+      "previous_window_days": 30,
+      "last_checked_unchanged": "2026-11-20",
+      "reason": "Reglas generales de integración; sin dosis ni orden de actuación urgente."
+    },
+    "final-human-review-gate": {
+      "previous_window_days": 30,
+      "last_checked_unchanged": "2026-11-20",
+      "reason": "Gobernanza de la revisión humana; sin contenido terapéutico."
+    },
+    "other-clinical-image": {
+      "previous_window_days": 90,
+      "last_checked_unchanged": "2026-11-20",
+      "reason": "Límites generales de descripción de imágenes; pasa de 90 a 120 días."
+    },
+    "pocus": {
+      "previous_window_days": 30,
+      "last_checked_unchanged": "2026-12-15",
+      "reason": "Marco general de ecografía dirigida; la interpretación de imagen queda en pocus-image."
+    },
+    "pocus-image": {
+      "previous_window_days": 30,
+      "last_checked_unchanged": "2026-11-20",
+      "reason": "Límites de lectura de imagen o clip; sin dosis ni orden de actuación urgente."
+    }
+  },
+  "kept_at_priority_window": {
+    "blood-gas-image": "Ordena tratar de inmediato ante valores críticos.",
+    "ct-mri-screenshot": "Ordena escalar ante hemorragia, efecto de masa, oclusión de gran vaso, TEP o disección.",
+    "ecg-image": "Patrones de oclusión coronaria e hiperpotasemia, sensibles al tiempo.",
+    "ophthalmology-image": "Irrigación inmediata y escalado urgente.",
+    "chest-xray": "Señala hallazgos de acción inmediata (90 días).",
+    "skin-wound-image": "Escalado por infección necrosante (90 días).",
+    "clinical-scores-calculators": "Umbrales que modifican decisiones.",
+    "emergency-procedures": "Indicaciones, contraindicaciones y rescate."
+  },
+  "effect": [
+    "No renueva last_checked ni equivale a releer las fuentes.",
+    "final-human-review-gate, ecg-pocus-integration y pocus-image dejan de depender de la prórroga hasta el 19/01/2027; su límite pasa al 20/03/2027. El registro de la prórroga se conserva.",
+    "blood-gas-image, ct-mri-screenshot, ecg-image y ophthalmology-image siguen con prórroga hasta el 19/01/2027."
+  ],
+  "amended_by": "IMG-VENT-01, 23/12/2026 (qa/IMAGE_REFERENCE_REVIEW_20261223.md): blood-gas-image, ct-mri-screenshot, ecg-image y ophthalmology-image pasan de 30 a 90 días y dejan de depender de la prórroga.",
+  "open_point": "No se ha decidido si 120 días sustituyen a los 90 de la prioridad standard; standard_days no cambia.",
+  "clinical": "CLINICALLY_PENDING",
+  "release": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false
+}

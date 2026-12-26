@@ -33,7 +33,8 @@ from http_transport import (
 )
 from clinical_http_boundary import configure_local_server, require_local_request
 from pediatric_outpatient_calculator import ZERO_ROUNDED_VOLUME_ERROR
-from patient_weight_request import parse_medication_request
+from pediatric_numbers import PATIENT_WEIGHT_RANGE_ERROR
+from patient_weight_request import COCKCROFT_GAULT_PATHS, parse_medication_request
 
 from clinical_note_diagnostic_engine import analyze
 from clinical_note_exporter import DISCHARGE_DOCUMENTS, PROFESSIONAL_REPORT_PDF, export_docx, export_json, export_pdf
@@ -75,6 +76,10 @@ TEXT_MIME_TYPES = {
     "text/plain", "text/csv", "application/json", "application/xml",
     "text/xml", "text/markdown", "text/tab-separated-values",
 }
+
+
+# Static codes only: the interface explains them; the clinician's text is never echoed.
+NARRATIVE_NUMBER_CODES = frozenset({"NARRATIVE_NUMBER_UNRESOLVED", "NARRATIVE_WEIGHT_RANGE"})
 
 
 class TextUploadTooLarge(ValueError):
@@ -678,6 +683,19 @@ def dispatch(path, payload):
     return HTTPStatus.NOT_FOUND, {"error": "unknown endpoint"}
 
 
+# Audited, static messages of known safety boundaries, by route. Arbitrary exception text could contain PHI and is never echoed.
+_PUBLIC_ERRORS = {
+    "no matching age/weight band for regimen": ("/api/pediatric-outpatient/calculate",),
+    ZERO_ROUNDED_VOLUME_ERROR: ("/api/pediatric-outpatient/calculate", "/api/pediatric-outpatient/export"),
+    PATIENT_WEIGHT_RANGE_ERROR: COCKCROFT_GAULT_PATHS,
+}
+
+
+def _public_error(path, exc):
+    message = exc.args[0] if len(exc.args) == 1 and isinstance(exc.args[0], str) else None
+    return message if path in _PUBLIC_ERRORS.get(message, ()) else "invalid clinical request"
+
+
 class ClinicalNoteHandler(DeadlineRequestHandler):
     server_version = "EmergencyClinicalNoteAPI/1.0"
 
@@ -750,16 +768,10 @@ class ClinicalNoteHandler(DeadlineRequestHandler):
         except image_upload_guard.MediaRejected:
             self._send(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": "invalid or unsupported clinical image or filename"})
         except ValueError as exc:
-            # Return only audited, static messages for known safety boundaries.
-            # Never echo arbitrary exception text, which could contain PHI.
-            public_error = "invalid clinical request"
-            if (self.path == "/api/pediatric-outpatient/calculate"
-                    and exc.args == ("no matching age/weight band for regimen",)):
-                public_error = "no matching age/weight band for regimen"
-            elif (self.path in ("/api/pediatric-outpatient/calculate", "/api/pediatric-outpatient/export")
-                    and exc.args == (ZERO_ROUNDED_VOLUME_ERROR,)):
-                public_error = ZERO_ROUNDED_VOLUME_ERROR
-            self._send(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": public_error})
+            body = {"error": _public_error(self.path, exc)}
+            if getattr(exc, "code", None) in NARRATIVE_NUMBER_CODES:
+                body["error_code"] = exc.code
+            self._send(HTTPStatus.UNPROCESSABLE_ENTITY, body)
         except Exception:
             # Preserve the HTTP contract without echoing exception text or PHI.
             self._send(HTTPStatus.INTERNAL_SERVER_ERROR, {

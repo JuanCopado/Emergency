@@ -1,3 +1,6 @@
+import {LANGUAGES} from '../i18n';
+import {documentLanguage} from '../clinical-note/documentLanguage';
+import labels from '../../../clinical/qa/document-labels.json';
 import {afterEach,it,expect} from 'vitest';
 import {cleanup,fireEvent,render,screen} from '@testing-library/react';
 import {ClinicalNoteDraftProvider,useClinicalNoteDraft} from '../clinical-note/draft';
@@ -21,6 +24,19 @@ function Probe({editor=false}:{editor?:boolean}){
  <button onClick={()=>setDraft(s=>({...s,discharge:{...s.discharge,report:'Prefijo de alta\n'+s.discharge.report}}))}>Report edit</button>
  <button onClick={()=>setDraft(s=>({...s,workspaceFinal:s.workspaceFinal.replace('Tratamiento del episodio · propuesta revisada en evaluación local','Delimitador editado')}))}>Broken boundary</button>
  <button onClick={()=>setDraft(s=>restoreLinkedDocumentBase(s,'final'))}>Recover</button>
+ {(['plan','final','report'] as const).map(key=><button key={key} onClick={()=>setDraft(s=>{
+   const part=s.adultPlanDocuments!.parts[key];
+   const copy=part.segment.trimStart().replace('DOSE_SYNTHETIC_A','UNREVIEWED_COPY');
+   if(key==='plan')return {...s,plan:s.plan+'\n'+copy};
+   if(key==='final')return {...s,workspaceFinal:s.workspaceFinal+'\n'+copy};
+   return {...s,discharge:{...s.discharge,report:s.discharge.report+'\n'+copy}};
+ })}>Paste {key}</button>)}
+ <button onClick={()=>setDraft(s=>({...s,workspaceText:raw+'\nFin de la propuesta terapéutica revisada.'}))}>Unlinked</button>
+ <button onClick={()=>setDraft(s=>({...s,workspaceFinal:s.workspaceFinal+labels.ar.end}))}>Mixed paste</button>
+ <button onClick={()=>setDraft(s=>({...s,workspaceFinal:s.workspaceFinal.slice(0,s.workspaceFinal.lastIndexOf('\n'))}))}>Missing end</button>
+ <select aria-label="Language" onChange={e=>{const language=documentLanguage(e.target.value);setDraft(s=>({...s,language}));}}>
+  {LANGUAGES.map(({code})=><option key={code}>{code}</option>)}
+ </select>
  <button onClick={reset}>Reset</button>
  <output data-testid="state">{JSON.stringify({draft,current:episodePlanDocumentsCurrent(draft)})}</output>
  {editor&&<FreeTextWorkspace sharedSource current={{chief:draft.chief,hpi:draft.hpi,pmh:draft.pmh,allergies:draft.allergies,meds:draft.meds,exam:draft.exam,problems:draft.problems,plan:draft.plan}} onApply={()=>{}} onGoExport={()=>{}} hasIdentifier={()=>false}/>}
@@ -37,6 +53,37 @@ it('one validation incorporates exact dose/source into final note, canonical pla
  expect(draft.discharge.treatment).toBe('Tratamiento domiciliario previo');expect(draft.discharge.instructions).toBe('Instrucciones previas');
  expect(draft.discharge.report).toContain('no acredita administración ni pauta domiciliaria');
  expect(draft.therapeuticReview).toBeNull();expect(draft.clinicianReviewed).toBe(false);
+});
+it('never nests a fresh review inside an unlinked pasted block',()=>{
+ setup('Unlinked');
+ const {draft,current}=state();
+ expect(current).toBe(false);
+ expect(draft.adultPlanReview.stale).toBe(true);
+ expect(draft.workspaceText).toContain('Fin de la propuesta');
+ expect(draft.plan).toBe('');
+ expect(draft.discharge.report).toBe('');
+ click('Raw only');click('Validate');expect(state().current).toBe(true);
+});
+it.each(['plan','final','report'])('refuses to revalidate an edited second copy in %s',key=>{
+ setup();
+ click('Paste '+key);
+ expect(state().current).toBe(false);
+ click('Validate');
+ const {draft,current}=state();
+ const text=key==='plan'?draft.plan:key==='final'?draft.workspaceFinal:draft.discharge.report;
+ expect(text).toContain('UNREVIEWED_COPY');
+ expect(current).toBe(false);
+ expect(draft.adultPlanDocuments.conflicts).toContain(key);
+});
+it('keeps a pasted withdrawn block out of a new review and preserves it during explicit recovery',()=>{
+ setup();click('Weight');click('Paste final');click('Validate');
+ expect(state().current).toBe(false);
+ expect(state().draft.adultPlanDocuments.conflicts).toEqual(['final']);
+ click('Recover');
+ expect(state().draft.workspaceFinal).toBe('Nota final previa');
+ expect(state().draft.adultPlanDocuments.withdrawn.at(-1).text).toContain('UNREVIEWED_COPY');
+ click('Validate');expect(state().current).toBe(true);
+ expect(state().draft.workspaceFinal).not.toContain('UNREVIEWED_COPY');
 });
 it('revalidates without duplicating a dose or a source URL',()=>{
  setup();click('Validate');click('Validate');
@@ -82,4 +129,31 @@ it('blocks final copy/download on a changed patient even when the original text 
  expect(screen.getByTestId('free-text-copy')).toBeEnabled();expect(screen.getByTestId('free-text-download')).toBeEnabled();
  click('Weight');expect(screen.getByTestId('free-text-copy')).toBeDisabled();expect(screen.getByTestId('free-text-download')).toBeDisabled();
  click('Restore weight');expect(screen.getByTestId('free-text-copy')).toBeDisabled();click('Validate');expect(screen.getByTestId('free-text-copy')).toBeEnabled();
+});
+
+it.each(LANGUAGES)('matches the document label review and warning to the registry in $code',({code,review})=>{
+ const copy=labels[code as keyof typeof labels];
+ expect(copy.review).toBe(review);
+ expect('draft' in copy).toBe(review==='machine_draft_unreviewed');
+ expect(copy.warning.trim()).not.toBe('');
+});
+
+it.each(LANGUAGES)('keeps the reviewed block unique and recoverable in $code',({code})=>{
+ render(<ClinicalNoteDraftProvider><Probe/></ClinicalNoteDraftProvider>);
+ fireEvent.change(screen.getByLabelText('Language'),{target:{value:code}});
+ click('Existing');click('Validate');click('Validate');
+ const copy=labels[code as keyof typeof labels];
+ expect(state().current).toBe(true);
+ for(const text of [state().draft.workspaceFinal,state().draft.plan,state().draft.discharge.report]){
+   expect(text.split(copy.begin)).toHaveLength(2);
+   expect(text.split(copy.end)).toHaveLength(2);
+ }
+ click('Missing end');click('Validate');
+ expect(state().current).toBe(false);
+ expect(state().draft.adultPlanDocuments.conflicts).toContain('final');
+ click('Recover');click('Validate');
+ expect(state().current).toBe(true);
+ click('Mixed paste');click('Validate');
+ expect(state().current).toBe(false);
+ expect(state().draft.adultPlanDocuments.conflicts).toContain('final');
 });
