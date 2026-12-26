@@ -1,4 +1,5 @@
 """Critical source boundaries and arithmetic for ten reviewed emergency references."""
+from datetime import date
 import sys
 import unittest
 from pathlib import Path
@@ -110,8 +111,9 @@ class TenEmergencyReviewTests(unittest.TestCase):
         self.assertNotIn('a second amiodarone after the 7th shock', text)
 
     def test_severe_croup_existing_calculator_matches_selected_reference_cap(self):
-        self.assertEqual(bolus('croup-dexamethasone-severe', 10)['dose'], 6)
-        self.assertEqual(bolus('croup-dexamethasone-severe', 30)['dose'], 12)
+        dated = {'context': {'birth_date': '2021-11-15', 'assessment_date': '2026-11-15'}, 'today': date(2026, 11, 15)}
+        self.assertEqual(bolus('croup-dexamethasone-severe', 10, **dated)['dose'], 6)
+        self.assertEqual(bolus('croup-dexamethasone-severe', 30, **dated)['dose'], 12)
 
     def test_reference_dose_caps_and_unit_conversion_on_synthetic_weights(self):
         # Arithmetic-only checks; no patient prescription, compatibility or stock claim.

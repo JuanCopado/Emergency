@@ -1,4 +1,84 @@
 {
+  "Hypersensitivity to norepinephrine or any of the excipients (Spanish labels, section 4.3).": [
+    "Hipersensibilidad a la noradrenalina o a alguno de los excipientes (fichas técnicas españolas, apartado 4.3).",
+    "Hipersensibilidade à noradrenalina ou a qualquer dos excipientes (RCM espanhóis, secção 4.3)."
+  ],
+  "Hypotension due to hypovolemia, except as an emergency measure to maintain coronary and cerebral perfusion until volume is replaced (most of the Spanish labels reviewed).": [
+    "Hipotensión por hipovolemia, salvo como medida de emergencia para mantener la perfusión coronaria y cerebral hasta reponer el volumen (la mayoría de las fichas técnicas españolas revisadas).",
+    "Hipotensão por hipovolemia, exceto como medida de emergência para manter a perfusão coronária e cerebral até à reposição do volume (a maioria dos RCM espanhóis revistos)."
+  ],
+  "Anesthesia with cyclopropane or halothane, because of the risk of severe arrhythmias, including ventricular fibrillation.": [
+    "Anestesia con ciclopropano o halotano, por el riesgo de arritmias graves, incluida la fibrilación ventricular.",
+    "Anestesia com ciclopropano ou halotano, pelo risco de arritmias graves, incluindo fibrilhação ventricular."
+  ],
+  "Some Spanish labels add: gastrointestinal ulcer or bleeding, sulfite intolerance, profound hypoxia or hypercapnia, and avoiding leg veins in older patients or in occlusive vascular disease.": [
+    "Algunas fichas técnicas españolas añaden: úlcera o sangrado gastrointestinal, intolerancia a los sulfitos, hipoxia profunda o hipercapnia, y evitar las venas de las piernas en pacientes de edad avanzada o con enfermedad vascular oclusiva.",
+    "Alguns RCM espanhóis acrescentam: úlcera ou hemorragia gastrointestinal, intolerância aos sulfitos, hipóxia profunda ou hipercapnia, e evitar as veias das pernas em doentes idosos ou com doença vascular oclusiva."
+  ],
+  "The US label (Levophed, revised 10/2020) lists no contraindications; it asks to correct hypovolemia first and to avoid the drug in mesenteric or peripheral vascular thrombosis.": [
+    "La ficha técnica de EE. UU. (Levophed, revisión 10/2020) no recoge ninguna contraindicación; pide corregir antes la hipovolemia y evitar el fármaco en la trombosis vascular mesentérica o periférica.",
+    "A informação do medicamento dos EUA (Levophed, revisão 10/2020) não indica nenhuma contraindicação; pede que se corrija primeiro a hipovolemia e que se evite o fármaco na trombose vascular mesentérica ou periférica."
+  ],
+  "In life-threatening emergencies, contraindications are relative (Spanish labels Ethypharm, CIMA 85059, 06/2026, and Basi, CIMA 89175, 07/2023).": [
+    "En emergencias con peligro de muerte, las contraindicaciones son relativas (fichas técnicas españolas de Ethypharm, CIMA 85059, 06/2026, y Basi, CIMA 89175, 07/2023).",
+    "Em emergências com risco de vida, as contraindicações são relativas (RCM espanhóis da Ethypharm, CIMA 85059, 06/2026, e da Basi, CIMA 89175, 07/2023)."
+  ],
+  "Hypersensitivity to epinephrine, sympathomimetics or any of the excipients. The presence of sulfites does not prevent its use in an emergency (Spanish label B. Braun).": [
+    "Hipersensibilidad a la adrenalina, a los simpaticomiméticos o a alguno de los excipientes. La presencia de sulfitos no impide su uso en una emergencia (ficha técnica española de B. Braun).",
+    "Hipersensibilidade à adrenalina, aos simpaticomiméticos ou a qualquer dos excipientes. A presença de sulfitos não impede a sua utilização numa emergência (RCM espanhol da B. Braun)."
+  ],
+  "Do not use if the solution is discolored (Spanish label Ethypharm).": [
+    "No utilizar si la solución está descolorida (ficha técnica española de Ethypharm).",
+    "Não utilizar se a solução apresentar alteração da cor (RCM espanhol da Ethypharm)."
+  ],
+  "The Spanish label B. Braun (CIMA 68552, 11/2019) also lists: heart failure or cardiac dilatation, coronary insufficiency and most arrhythmias; generally, hyperthyroidism and severe hypertension; pheochromocytoma (avoid); organic brain lesions; angle-closure glaucoma; anesthesia with cyclopropane or halogenated hydrocarbons such as chloroform or trichloroethylene (avoid; extreme caution with halothane); and childbirth. It states that in extremely serious situations there are no absolute contraindications.": [
+    "La ficha técnica española de B. Braun (CIMA 68552, 11/2019) recoge además: insuficiencia o dilatación cardiaca, insuficiencia coronaria y la mayoría de las arritmias; en general, hipertiroidismo e hipertensión arterial grave; feocromocitoma (evitar); lesiones orgánicas cerebrales; glaucoma de ángulo cerrado; anestesia con ciclopropano o con hidrocarburos halogenados como cloroformo o tricloroetileno (evitar; extrema precaución con halotano); y parto. Indica que en situaciones de extrema gravedad no hay contraindicaciones absolutas.",
+    "O RCM espanhol da B. Braun (CIMA 68552, 11/2019) indica ainda: insuficiência ou dilatação cardíaca, insuficiência coronária e a maioria das arritmias; em geral, hipertiroidismo e hipertensão arterial grave; feocromocitoma (evitar); lesões orgânicas cerebrais; glaucoma de ângulo fechado; anestesia com ciclopropano ou com hidrocarbonetos halogenados como clorofórmio ou tricloroetileno (evitar; extrema precaução com halotano); e parto. Refere que em situações de extrema gravidade não há contraindicações absolutas."
+  ],
+  "The US label (Adrenalin, revised 6/2026) lists no contraindications. The Spanish labels reviewed are not authorized for continuous infusion in shock.": [
+    "La ficha técnica de EE. UU. (Adrenalin, revisión 6/2026) no recoge ninguna contraindicación. Las fichas técnicas españolas revisadas no autorizan la perfusión continua en el shock.",
+    "A informação do medicamento dos EUA (Adrenalin, revisão 6/2026) não indica nenhuma contraindicação. Os RCM espanhóis revistos não autorizam a perfusão contínua no choque."
+  ],
+  "Hypersensitivity to argipressin or any of the excipients (Spanish label Empressin, CIMA 83405, 03/2026).": [
+    "Hipersensibilidad a la argipresina o a alguno de los excipientes (ficha técnica española de Empressin, CIMA 83405, 03/2026).",
+    "Hipersensibilidade à argipressina ou a qualquer dos excipientes (RCM espanhol do Empressin, CIMA 83405, 03/2026)."
+  ],
+  "US label (Vasostrict, revised 2/2023): allergy or hypersensitivity to vasopressin; for the 10 mL multiple-dose vial, also to chlorobutanol.": [
+    "Ficha técnica de EE. UU. (Vasostrict, revisión 2/2023): alergia o hipersensibilidad a la vasopresina; en el vial multidosis de 10 mL, también al clorobutanol.",
+    "Informação do medicamento dos EUA (Vasostrict, revisão 2/2023): alergia ou hipersensibilidade à vasopressina; no frasco multidose de 10 mL, também ao clorobutanol."
+  ],
+  "Hypersensitivity to dobutamine, any of the excipients, sodium metabisulfite or other sulfites (Spanish label, CIMA 85914, 10/2025).": [
+    "Hipersensibilidad a la dobutamina, a alguno de los excipientes, al metabisulfito de sodio o a otros sulfitos (ficha técnica española, CIMA 85914, 10/2025).",
+    "Hipersensibilidade à dobutamina, a qualquer dos excipientes, ao metabissulfito de sódio ou a outros sulfitos (RCM espanhol, CIMA 85914, 10/2025)."
+  ],
+  "Known mechanical obstruction of ventricular filling or outflow, such as cardiac tamponade, severe aortic stenosis, constrictive pericarditis, hypertrophic obstructive cardiomyopathy or idiopathic hypertrophic subaortic stenosis.": [
+    "Obstrucción mecánica conocida del llenado o de la salida ventricular, como taponamiento cardiaco, estenosis aórtica grave, pericarditis constrictiva, miocardiopatía hipertrófica obstructiva o estenosis subaórtica hipertrófica idiopática.",
+    "Obstrução mecânica conhecida do enchimento ou da ejeção ventricular, como tamponamento cardíaco, estenose aórtica grave, pericardite constritiva, cardiomiopatia hipertrófica obstrutiva ou estenose subaórtica hipertrófica idiopática."
+  ],
+  "Hypovolemia, unless corrected by volume replacement.": [
+    "Hipovolemia, salvo que se haya corregido con reposición de volumen.",
+    "Hipovolemia, exceto se tiver sido corrigida com reposição de volume."
+  ],
+  "Uncontrolled severe ventricular arrhythmias.": [
+    "Arritmias ventriculares graves no controladas.",
+    "Arritmias ventriculares graves não controladas."
+  ],
+  "Pheochromocytoma.": [
+    "Feocromocitoma.",
+    "Feocromocitoma."
+  ],
+  "The Spanish label has a separate list of contraindications for cardiac stress testing, which is not shown here.": [
+    "La ficha técnica española tiene otra lista de contraindicaciones para la prueba de esfuerzo cardiaco, que no se muestra aquí.",
+    "O RCM espanhol tem outra lista de contraindicações para a prova de esforço cardíaco, que não é mostrada aqui."
+  ],
+  "Hypersensitivity to dopamine or any of the excipients (Spanish label, CIMA 90395, 01/2025).": [
+    "Hipersensibilidad a la dopamina o a alguno de los excipientes (ficha técnica española, CIMA 90395, 01/2025).",
+    "Hipersensibilidade à dopamina ou a qualquer dos excipientes (RCM espanhol, CIMA 90395, 01/2025)."
+  ],
+  "Uncorrected atrial or ventricular tachyarrhythmias, or ventricular fibrillation.": [
+    "Taquiarritmias auriculares o ventriculares no corregidas, o fibrilación ventricular.",
+    "Taquiarritmias auriculares ou ventriculares não corrigidas, ou fibrilhação ventricular."
+  ],
   "BP every 2 minutes until target, then every 5 minutes (US label); adjust in small steps (for example 0.02-0.05 micrograms/kg/min) every 2-5 minutes to an initial MAP 65 mm Hg in septic shock (60-65 mm Hg is suggested at age 65 years or older).": [
     "Medir la presión arterial cada 2 minutos hasta alcanzar el objetivo y después cada 5 minutos (ficha de EE. UU.). Ajustar en pequeños incrementos, por ejemplo de 0,02–0,05 microgramos/kg/min cada 2–5 minutos. En shock séptico, objetivo inicial de presión arterial media de 65 mmHg. A partir de los 65 años se sugieren 60–65 mmHg.",
     "Medir a pressão arterial a cada 2 minutos até atingir o alvo e depois a cada 5 minutos (informação dos EUA). Ajustar em pequenos incrementos, por exemplo de 0,02–0,05 microgramas/kg/min a cada 2–5 minutos. No choque séptico, o alvo inicial de pressão arterial média é 65 mmHg. A partir dos 65 anos sugerem-se 60–65 mmHg."
