@@ -1,6 +1,6 @@
 """IMP-12 3Z, first batch: RCR reporting standard (3rd ed., 2025) and ACR-AAPM-SIIM electronic practice standard (2022, amended 2023).
 
-Owner said yes to a draft with these three lines on 26/12/2026 (issue #209, comment 8099725598). Fixes labels, limits and the
+Owner said yes to a draft with these three lines on 26/12/2026 (issue #209, comment 8099725598) and to the five audit corrections C1-C5 (comment 8100772711). Fixes labels, limits and the
 frozen RAG source. It is not clinical validation: CLINICALLY_PENDING.
 """
 import hashlib
@@ -37,7 +37,7 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
         self.has(text, 'third edition, October 2025 (United Kingdom)', 'printed p. 5-6, 9 / PDF p. 5-6, 9; IMP12_233_RCR.pdf',
                  'clearly identified as such within the report', 'reviewed, verified and approved by a named human author',
                  'should not be used to imply a degree of scrutiny that has not taken place',
-                 'a repeat examination or caveats in the report')
+                 'as should the need for a repeat examination or for caveats in the report')
 
     def test_the_standard_is_not_presented_as_a_measure_of_accuracy(self):
         text = line(CT, '**3Z-RP01 |')
@@ -48,7 +48,8 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
         text = line(CT, '**3Z-RP02 |')
         self.has(text, 'printed p. 8-9 / PDF p. 8-9; IMP12_233_RCR.pdf', 'All images acquired, including planning (eg scout) images and non-target areas',
                  'limitations in the likely sensitivity or specificity', "avoiding blanket phrases such as 'clinical correlation advised'",
-                 'missed negatives, word substitution and wrong side attribution',
+                 'Careful proofreading can prevent missed negatives, word substitution and wrong side attribution',
+                 "beyond the reporting author's scope of practice, additional review by a radiologist should be sought; if such imaging is unavailable",
                  'does not contain all images acquired, so a reading made from it cannot meet this standard',
                  'see the first line of this section (R54)', 'State what was not supplied')
         self.assertEqual(bullets(CT)[0], 'Isolated CT/MRI screenshots or incomplete series do not replace a complete evaluation.')
@@ -57,8 +58,9 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
         text = line(CT, '**3Z-AC01 |')
         self.has(text, 'revised 2022, amended 2023 (United States)', 'PDF p. 6-7, 10; IMP12_234_ACR.pdf', 'not written for photographs or screenshots',
                  'only if the quality of the result is sufficient to reliably perform the clinical task',
-                 'makes no general statement on the type or amount that is appropriate', 'under the direction of a qualified physician',
-                 'processing or cropping should be indicated', 'preserve the correct patient orientation labels',
+                 'makes no general statement on the type or amount that is appropriate', 'may be used under the direction of a qualified physician, with no reduction in clinical diagnostic performance',
+                 'The FDA requires a displayed image to be labelled', 'with approximately what compression ratio',
+                 'prior application of irreversible compression, processing or cropping should be indicated', 'preserve the correct patient orientation labels',
                  'none of these conditions can be checked',
                  'do not state that a screenshot or a secondary capture of CT or MRI is acceptable for diagnosis',
                  '"secondary capture" appears only for breast tomosynthesis')

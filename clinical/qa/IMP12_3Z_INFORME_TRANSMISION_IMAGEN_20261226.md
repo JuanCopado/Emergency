@@ -25,7 +25,7 @@ El texto propuesto situaba RP01 y RP02 en `clinical-image-interpretation` (`clin
 
 Único cambio de texto: en la nota entre corchetes de RP02, «see R54 above» pasa a «see the first line of this section (R54)», porque R54 es la primera línea de `ct-mri-screenshot`.
 
-Consecuencia: RP01 y RP02 solo se cargan con TC y RM, no con las demás modalidades de imagen. **Pendiente de confirmación del propietario.**
+Consecuencia: RP01 y RP02 solo se cargan con TC y RM, no con las demás modalidades de imagen. **Confirmado por el propietario el 26/12/2026, 13:56 (#209/8100772711).**
 
 ## Lectura de las fuentes
 
@@ -36,7 +36,7 @@ Consecuencia: RP01 y RP02 solo se cargan con TC y RM, no con las demás modalida
 
 Lector 1: Claude, en imagen. Lector 2: Antigravity (`gemini-4-hydrogen-high`), en imagen y a ciegas. «Control» son datos alterados a propósito que debía copiar tal como estaban. Resultado en #209/8099000531.
 
-**Lectura única (Claude), a comprobar por el auditor:** el resto del RCR, leído solo como texto; la edición del ACR, tomada del texto de la p. 22; «with its approximate ratio» es un resumen mío de la frase del ACR sobre la razón de compresión.
+**Lectura única (Claude):** el resto del RCR, leído solo como texto; la edición del ACR, tomada del texto de la p. 22.
 
 Las notas entre corchetes son de Claude, no de las fuentes, y van rotuladas «not printed».
 
@@ -49,4 +49,16 @@ Las notas entre corchetes son de Claude, no de las fuentes, y van rotuladas «no
 
 ## Auditoría
 
-Pendiente. La hará un agente que no haya leído las fuentes en esta tanda (ni Claude ni Antigravity). Sin fusión hasta auditoría y nuevo sí del propietario.
+Codex CLI 0.171.0, solo lectura, 26/12/2026, sobre `4584a440` y las imágenes de página. Detectó los 6 errores puestos a propósito en la copia de control. **Resultado: FAVORABLE CON OBSERVACIONES.** Sin dosis; ninguna cifra, cargo ni plazo sin respaldo. Cinco correcciones de matiz y contexto, aplicadas con el sí del propietario (#209/8100772711) tras comprobarlas Claude en imagen:
+
+| N.º | Línea | Corrección |
+|---|---|---|
+| C1 | 3Z-RP01 | Se reconoce también «the need for» repetir el estudio o incluir salvedades (RCR p. 5) |
+| C2 | 3Z-RP02 | «can prevent», no «prevents» (RCR p. 8) |
+| C3 | 3Z-AC01 | «may be used», y «with no reduction in clinical diagnostic performance» (ACR p. 6) |
+| C4 | 3Z-RP02 | La imagen previa no disponible es la de una modalidad o región fuera del ámbito de práctica de quien informa, que debe pasar a un radiólogo (RCR p. 8) |
+| C5 | 3Z-AC01 | La razón aproximada de compresión la exige la FDA (ACR p. 7); la p. 10 pide indicar compresión, procesado o recorte |
+
+Sin cambio: edición y paginación no comprobables con solo esas páginas; las notas entre corchetes son categóricas y siguen rotuladas «not printed».
+
+Reauditoría de lo corregido: pendiente. Sin fusión hasta nuevo sí del propietario.

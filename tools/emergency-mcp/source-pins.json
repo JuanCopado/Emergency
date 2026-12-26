@@ -4,8 +4,8 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "9e91a5a59f744153590a8e2629ca4c8b5b61f97240743751557549a6105caf14",
-      "bytes_lf": 17987
+      "sha256_lf": "0217b4983a4c2faccbc3149f202bc382aa2720ee47acd14e2fe71e14db10ad58",
+      "bytes_lf": 17998
     },
     "clinical/modules/cardiovascular.md": {
       "sha256_lf": "13fcb894d07b8f623fd5e7d3787d801fd9ef437f846ab1595f0a037aa0e28310",
@@ -28,8 +28,8 @@
       "bytes_lf": 7902
     },
     "clinical/modules/image-modalities.md": {
-      "sha256_lf": "8f18cd544f56b685e49d76e0a73e3f60fb2a151a4ffff1a41420396c002a526f",
-      "bytes_lf": 20048
+      "sha256_lf": "e2887f506473d98f959af769ba1c4e3e1fa3089f260cae545db79b0b01b2b933",
+      "bytes_lf": 20430
     },
     "clinical/modules/infection-respiratory.md": {
       "sha256_lf": "4f3bb0464aba73f36cadcb9b809b42d402db06a6fe57b3dd37c61fa0132bd5db",
