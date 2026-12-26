@@ -18,6 +18,8 @@ import type { CanonicalGuide } from './canonical';
 import { ClinicalFlow } from './ClinicalFlow';
 import { Sedation } from './StudyMap';
 import { InlineSource } from './InlineSource';
+import { guidelineGroup } from './guidelineGroups';
+import { OtherGuideline } from './OtherGuideline';
 import { ActiveLanguageTreatment } from './ActiveLanguageTreatment';
 import { PotassiumCheck } from './PotassiumCheckPanel';
 import { guideLanguageState, useTranslationCatalog } from './guideLanguage';
@@ -36,14 +38,16 @@ export function GuideReader({guide,lang,hideEnergy=false,planReference=false,pri
   const steps=axes[guide.id as keyof typeof axes]?.[pt?1:0];
   const originalEs=['toxicology','pediatric-outpatient-medications','anticoagulation-reversal','emergency-procedures','clinical-scores-calculators'].includes(guide.id);
   const original=<section className="canonical-body mt-4 space-y-3 break-words text-sm leading-relaxed" dir="ltr">
-    {[guide.sharedPreamble,guide.sectionBody].map((part,j)=><div key={j} className="space-y-3" lang={j===1&&originalEs?'es':'en'}>
-      {part.split(/\n(?=#+ |[-] |\n)/).map((block,i)=>{
-        const clean=block.trim().replace(/^#{1,4} |^- /,'');
-        if(!clean) return null;
-        return block.trim().startsWith('#')?<h3 className="text-lg font-bold" key={i}><InlineSource text={clean}/></h3>:
-          <p key={i} className="border-s-2 border-sky-200 ps-3"><InlineSource text={clean}/></p>;
-      })}
-    </div>)}
+    {[guide.sharedPreamble,guide.sectionBody].map((part,j)=>{
+      const rows=part.split(/\n(?=#+ |[-] |\n)/).map(block=>({heading:block.trim().startsWith('#'),clean:block.trim().replace(/^#{1,4} |^- /,'')})).filter(row=>row.clean);
+      const group=j===1?guidelineGroup(guide.id,rows.map(row=>row.clean)):null;
+      const shown=rows.map(({heading,clean},i)=>heading?<h3 className="text-lg font-bold" key={i}><InlineSource text={clean}/></h3>:
+        <p key={i} className="border-s-2 border-sky-200 ps-3"><InlineSource text={clean}/></p>);
+      return <div key={j} className="space-y-3" lang={j===1&&originalEs?'es':'en'}>
+        {group?[...shown.slice(0,group.start),...shown.slice(group.end)]:shown}
+        {group&&<OtherGuideline key={guide.id+'/'+lang} group={group} lang={lang}><div className="space-y-3">{shown.slice(group.start,group.end)}</div></OtherGuideline>}
+      </div>;
+    })}
   </section>;
   const languageIndex=lang==='es'?0:lang==='pt'?1:lang==='fr'?2:-1;
   const family=commonReview[guide.sharedPreamble.split('\n')[0]?.slice(2) as keyof typeof commonReview];

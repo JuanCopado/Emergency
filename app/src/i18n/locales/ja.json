@@ -220,6 +220,7 @@
   },
   "dosing": {
     "loading": "負荷量",
+    "loadingIcu": "負荷量 · ICU",
     "max": "最大",
     "range": "範囲",
     "start": "開始用量",
