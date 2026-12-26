@@ -157,10 +157,10 @@ const options:Record<string,Choice[]>={
   'sah-acute-hydrocephalus':[
     {id:'sah-external-ventricular-drain',label:'Drenaje ventricular externo por neurocirugía',
       confirm:'He confirmado HSA aneurismática con hidrocefalia aguda sintomática y he avisado con urgencia a neurocirugía, que decide la técnica.',
-      detail:'En HSA aneurismática con hidrocefalia aguda sintomática, realizar derivación urgente de LCR mediante drenaje ventricular externo, drenaje lumbar o ambos (AHA/ASA 2023 §8.4 rec 1: COR 1, LOE B-NR). ESO/EANS/ESMINT 2026 PICO 7, por consenso de expertos: drenaje ventricular externo si la hidrocefalia es obstructiva (13/13). No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva o hematoma con efecto masa.'},
+      detail:'En HSA aneurismática con hidrocefalia aguda sintomática, realizar derivación urgente de LCR mediante drenaje ventricular externo, drenaje lumbar o ambos (AHA/ASA 2023 §8.4 rec 1: COR 1, LOE B-NR). ESO/EANS/ESMINT 2026 PICO 7, por consenso de expertos: drenaje ventricular externo si la hidrocefalia es obstructiva (13/13). No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva, edema cerebral importante o hematoma con efecto masa.'},
     {id:'sah-lumbar-drainage-communicating',label:'Drenaje lumbar o punciones lumbares repetidas · solo si la hidrocefalia es comunicante',
-      confirm:'He confirmado en la imagen hidrocefalia comunicante, sin hematoma con efecto masa, y he avisado con urgencia a neurocirugía, que decide la técnica.',
-      detail:'ESO/EANS/ESMINT 2026 PICO 7, por consenso de expertos (11/13): drenaje lumbar o punciones lumbares repetidas como primera opción si la hidrocefalia es comunicante. No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva o hematoma con efecto masa (nota de seguridad del proyecto; ninguna de las dos guías la imprime así).'},
+      confirm:'He confirmado en la imagen hidrocefalia comunicante, sin edema cerebral importante ni hematoma con efecto masa, y he avisado con urgencia a neurocirugía, que decide la técnica.',
+      detail:'ESO/EANS/ESMINT 2026 PICO 7, por consenso de expertos (11/13): drenaje lumbar o punciones lumbares repetidas como primera opción si la hidrocefalia es comunicante. No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva, edema cerebral importante o hematoma con efecto masa (ESO/EANS/ESMINT 2026 PICO 7, texto de apoyo: contraindicado con hidrocefalia obstructiva o edema cerebral importante, y riesgo de herniación mortal si hay efecto masa importante).'},
   ],
   'sah-space-occupying-hematoma':[
     {id:'sah-emergency-hematoma-evacuation',label:'Evacuación urgente del hematoma por neurocirugía',

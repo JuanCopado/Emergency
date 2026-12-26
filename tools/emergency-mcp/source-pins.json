@@ -4,8 +4,8 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "a9a95878f2c248a925f4935f0f018422c01a4df61eecba8b396799747b02b982",
-      "bytes_lf": 17587
+      "sha256_lf": "403a3b09a650e90df6022c740c78b8920692dd76d9c91466f53bbb6ccf1fc1f7",
+      "bytes_lf": 18172
     },
     "clinical/modules/cardiovascular.md": {
       "sha256_lf": "13fcb894d07b8f623fd5e7d3787d801fd9ef437f846ab1595f0a037aa0e28310",
@@ -28,16 +28,16 @@
       "bytes_lf": 7902
     },
     "clinical/modules/image-modalities.md": {
-      "sha256_lf": "ffebf0f6e20201b2d52c5d614ef8853bebb3abe95dbd6f9134c8ad1e9d6a98a0",
-      "bytes_lf": 16337
+      "sha256_lf": "5a5f7c6afbeb94e3e05962f81784009e9585db9bbe54791d6bb8a5ac5299074c",
+      "bytes_lf": 20531
     },
     "clinical/modules/infection-respiratory.md": {
       "sha256_lf": "4f3bb0464aba73f36cadcb9b809b42d402db06a6fe57b3dd37c61fa0132bd5db",
       "bytes_lf": 218864
     },
     "clinical/modules/neurologic.md": {
-      "sha256_lf": "19ff7ad378f93754f003e00e8ee4a771f250004746db342b847a2e76e8b142eb",
-      "bytes_lf": 280036
+      "sha256_lf": "bbd96e2d0f04ba742b115b02ff7e7d0f5f6a4e1d0ee9ef5f5fcbaf785d412245",
+      "bytes_lf": 280217
     },
     "clinical/modules/procedures-pharmacology.md": {
       "sha256_lf": "2cd49daa3887e0ce5f452272137fd5e01bc80a1df1a2920237e0f597942cfc70",
@@ -48,8 +48,8 @@
       "bytes_lf": 588443
     },
     "clinical/modules/special-populations.md": {
-      "sha256_lf": "c0741380d647a7a7dcef7e9732fa5384609818bc4812e26c48fc0ac8307c2292",
-      "bytes_lf": 664523
+      "sha256_lf": "2225e12507a8b6da20ab52e2fa4e808e210a253e20be3ff98c69da6511565cdf",
+      "bytes_lf": 707514
     },
     "clinical/modules/trauma-surgical.md": {
       "sha256_lf": "c9944c5498421dfa5dc06a83d683b18420fa5d1931e50a50f7c621922438eacd",
@@ -80,8 +80,8 @@
       "bytes_lf": 2248
     },
     "clinical/references/evidence-registry.json": {
-      "sha256_lf": "c453dbbfe12ae2b8301b9cc8f8f2f6928cb66ccf2c41b4aecb3ef761e1fa19f5",
-      "bytes_lf": 361310
+      "sha256_lf": "48cbb155a791332cbab600943550a3f197f91e66f0feeb17c0f4da4d86134387",
+      "bytes_lf": 361391
     },
     "clinical/references/evidence-sources.json": {
       "sha256_lf": "092b8af65947fced58fb16cad758e7aab981773a6dc60822d5f253828b2642d4",

@@ -431,7 +431,7 @@ class ModularCoreTests(unittest.TestCase):
         suicide = ' '.join(load(ROOT, 'suicide-risk').split())
         self.assertIn('not a generic treatment', sah)
         for invariant in ('acute symptomatic hydrocephalus, perform urgent CSF diversion',
-                          'Safety note, not printed as such in either guideline: do not use lumbar drainage or lumbar puncture',
+                          'Safety note: do not use lumbar drainage or lumbar puncture with obstructive hydrocephalus, significant cerebral edema or a space-occupying hematoma',
                           'perform emergency clot evacuation to reduce mortality',
                           'primary coiling is preferred over clipping',
                           'Do not give statins or intravenous magnesium routinely',
