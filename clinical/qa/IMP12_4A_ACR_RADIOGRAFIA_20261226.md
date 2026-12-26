@@ -38,4 +38,13 @@ Lector 1: Claude, en imagen. Lector 2: Antigravity (`gemini-4-hydrogen-high`), e
 
 ## Auditoría
 
-Pendiente. La hará un agente que no haya leído las fuentes en esta tanda. Sin fusión hasta auditoría y sí expreso del propietario.
+Codex CLI, solo lectura, 26/12/2026, sobre `31a6bbbd` y las cuatro imágenes de página. Detectó los 6 errores puestos a propósito en la copia de control. **Resultado: FAVORABLE CON OBSERVACIONES.** Las 16 regiones copiadas de la Tabla 1 coinciden fila por fila; 4A-CX01, todas las frases coincidentes. Sin dosis. Dos correcciones, comprobadas por Claude en imagen y aplicadas sin nueva pasada de auditoría:
+
+| N.º | Línea | Corrección |
+|---|---|---|
+| C1 | 4A-EX01 | La frase sobre comparativas contralaterales recupera sus condiciones: «when imaging a symptomatic bone or joint» y «to verify or exclude pathology after initial review of the symptomatic extremity» |
+| C2 | 4A-EX01, cabecera | «in many instances expert opinion», en vez de «largely» |
+
+Límites señalados por el auditor que no cambian: título, año y paginación no comprobables con solo esas páginas; el ACR atribuye la modificación del examen de tórax al médico o al técnico cualificado, y la línea no lo dice; las notas son de Claude y van rotuladas.
+
+Sin fusión hasta sí expreso del propietario.

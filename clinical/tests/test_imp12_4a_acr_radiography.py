@@ -32,7 +32,7 @@ class AcrRadiographyLines(unittest.TestCase):
 
     def test_minimum_views_by_region(self):
         text = line(MSK, '**4A-EX01 |')
-        self.has(text, 'PDF p. 2-3; IMP12_250_ACR.pdf', 'revision year not read on these pages',
+        self.has(text, 'PDF p. 2-3; IMP12_250_ACR.pdf', 'revision year not read on these pages', 'in many instances expert opinion',
                  'wrist, hand and fingers PA, oblique and lateral',
                  'elbow, forearm, humerus, femur and tibia-fibula AP and lateral',
                  'one of which should be AP or Grashey', 'clavicle AP and AP angulated',
@@ -50,7 +50,8 @@ class AcrRadiographyLines(unittest.TestCase):
     def test_children_and_weight_bearing(self):
         text = line(MSK, '**4A-EX01 |')
         self.has(text, 'an oblique view of the tibia may be helpful', 'Weight-bearing radiographs should be considered, if feasible',
-                 'contralateral bone or joint generally are not indicated', 'limited comparison views may be helpful in some children')
+                 'contralateral bone or joint generally are not indicated', 'when imaging a symptomatic bone or joint',
+                 'limited comparison views may be helpful to verify or exclude pathology after initial review of the symptomatic extremity in some children')
 
     def test_standard_chest_examination_and_coverage(self):
         text = line(CXR, '**4A-CX01 |')
