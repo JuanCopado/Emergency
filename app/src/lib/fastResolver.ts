@@ -44,7 +44,7 @@ export type FastResolution = {
   doseQuote: string;
   /** Isoprenaline has a dose written that is not understood: it is asked for. */
   doseRewrite: boolean;
-  /** The figure of the dose is not read as written («2,5», «2.500»): the screen says how to write it. */
+  /** The figure of the dose is not read as written («2,5», «2.500», «,5», «2, 5»): the screen says how to write it. */
   doseUnread: boolean;
   ageConfirmed: boolean;
   /** True when a dose-like quantity is written. It is shown but never applied. */
@@ -135,11 +135,13 @@ const DOSE = /\d{1,6}(?:[.,]\d{1,6})?\s{0,3}(?:(?:mcg|µg|μg|mg)\b|(?:ug|g|ml|u
 
 const RATE_DOSE = /(?<![\p{L}\p{N}])(\ufffd*\d{1,6}(?:[.,]\d{1,6})?\ufffd*|\ufffd+)\s{0,3}(mcg|µg|μg|ug|micrograms?|microgramos?|mg|ng|units?|ui|u)\s{0,3}\/\s{0,3}((?:kg\s{0,3}\/\s{0,3})?(?:min|h|hora|hr))(?![\p{L}\p{N}])(\s{0,3}(?:(?:\/|[.*x\u00b7]|por|per|y|e|and)\s{0,3})?(?:(?:cada|de)\s{1,3})?(?:kgs?|kilos?|quilos?|kilogram[oa]?s?|quilogramas?)(?![\p{L}\p{N}]))?/u;
 
+/** What is left before the 5 of «,5», «2, 5» or «2·5»: the figure is written in two pieces. */
+const BROKEN_FIGURE = /[.,]$|\d\s{0,3}[.,'’·٫]\s{0,3}$/u;
 /** One rate dose with value and unit, or none; two different doses are a conflict and none is proposed. */
 function singleDose(text: string): { dose: FastDose | null; conflict: boolean; unread?: boolean } {
   const live = positive(text, RATE_DOSE);
   // "5 o 10 mcg/min": two doses with one unit are a conflict too.
-  if(live.some(m=>quantity(text,m,m[2])===null||isOtherDrugRate(text,m)||hasSecondRate(text,m)||alternativesBefore(text,m.index??0).length>0))return {dose:null,conflict:true,unread:live.some(m=>parseMatchedDecimal(text,m)===null)};
+  if(live.some(m=>quantity(text,m,m[2])===null||isOtherDrugRate(text,m)||hasSecondRate(text,m)||alternativesBefore(text,m.index??0).length>0))return {dose:null,conflict:true,unread:live.some(m=>BROKEN_FIGURE.test(text.slice(0,m.index??0))||parseMatchedDecimal(text,m)===null)};
   const doses = new Map<string, FastDose>();
   for (const m of live) {
     const value = quantity(text,m,m[2]) ?? NaN;

@@ -19,6 +19,8 @@ describe('FAST says how to write a dose whose figure is not read', () => {
   it.each([
     'Bloqueo AV completo; iniciar isoprenalina 2,5 mcg/min.', 'Bloqueo AV completo; iniciar isoprenalina 2.500 mcg/min.',
     'BAV completo; iniciar isoprenalina 2,5 mcg/min.', 'noradrenalina 0,1 mcg/kg/min',
+    'Iniciar noradrenalina ,5 mcg/kg/min en paciente de 60 kg.', 'noradrenalina .5 mcg/kg/min', 'dopamina a ,25 mcg/kg/min',
+    'noradrenalina 2, 5 mcg/min', 'noradrenalina 2 , 5 mcg/min', 'noradrenalina 2. 5 mcg/min', "heparina 1'000 UI/h", 'noradrenalina 2·5 mcg/min', 'noradrenalina 1 000 mcg/min',
   ])('asks for it with a decimal point, and still reads no dose: %s', async text => {
     await i18n.changeLanguage('es');
     const read = resolveFast(text);
@@ -30,7 +32,7 @@ describe('FAST says how to write a dose whose figure is not read', () => {
 
   it.each([
     'Bloqueo AV completo; iniciar isoprenalina 2.5 mcg/min.', 'Bloqueo AV completo; iniciar isoprenalina 2 a 10 mcg/min.', 'Bloqueo AV completo; iniciar isoprenalina 2, 5 mcg/min.', 'Bloqueo AV completo; iniciar isoprenalina.',
-    'Bloqueo AV completo; sin isoprenalina 2,5 mcg/min.', 'noradrenalina 5 o 10 mcg/min', 'noradrenalina 5 mcg/min; dopamina 10 mcg/min', 'paciente de 72 kg, 80 años',
+    'Bloqueo AV completo; sin isoprenalina 2,5 mcg/min.', 'noradrenalina 5 o 10 mcg/min', 'noradrenalina 5 a 10 mcg/min', 'noradrenalina 5 mcg/min', 'Paciente grave. Noradrenalina 5 mcg/min', 'TA 120/80, FC 90. 5 mcg/min de noradrenalina', 'noradrenalina 5 mcg/min; dopamina 10 mcg/min', 'paciente de 72 kg, 80 años',
   ])('says nothing of it where the figure is read, is not the problem or is not there: %s', async text => {
     await i18n.changeLanguage('es');
     expect(resolveFast(text).doseUnread).toBe(false);
