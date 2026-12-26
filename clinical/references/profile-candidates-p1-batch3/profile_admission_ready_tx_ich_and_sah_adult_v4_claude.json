@@ -17,9 +17,7 @@
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
   "self_review_disclosure": "Revisión v4 de Claude Code sobre su v3, derivada del perfil v1 de Gemini (P1 Lote 3). Añade el efecto hipotensor sumado del nimodipino con antihipertensivos, cotejado con las fichas de España y EE. UU. y con ESO/EANS/ESMINT 2026 y AHA/ASA 2023, y retira Elgadil, revocado. Lo demás es la v3, sin releer. Un solo lector. NO constituye validación clínica independiente humana.",
-  "pending_owner_medical_decisions": [
-    "Aceptar o rechazar esta v4 como referencia (HSA-12 a HSA-15 autorizaron prepararla, no la aprueban)."
-  ],
+  "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
     {
@@ -532,7 +530,8 @@
     "decisions_applied": [
       "HSA-12: interacciones del nimodipino con antihipertensivos, por producto («SÍ a HSA-12 a HSA-15», 26/12/2026)",
       "HSA-13: conducta al bajar la presión con nimodipino (misma respuesta)",
-      "HSA-15: retirar Elgadil, revocado, de esta versión (misma respuesta)"
+      "HSA-15: retirar Elgadil, revocado, de esta versión (misma respuesta)",
+      "v4 aceptada como referencia, sin activarla («Acepto la v4 como referencia, sin activarla», 26/12/2026)"
     ],
     "evidence": [
       "AEMPS CIMA 84780, 58780 y 67042, sección 4.5; estado de 60241; ficha de 76741",
@@ -562,9 +561,10 @@
       "Elgadil sigue citado en el perfil de emergencia hipertensiva y disección aórtica (v2 a v4) y en dos archivos de Gemini."
     ],
     "unchanged": "Todas las dosis; las dos posiciones de PA; el estrato de HIC, salvo la cita de Elgadil; reversión; adaptadores de Portugal y Reino Unido.",
-    "owner_clinical_acceptance": "PENDING",
+    "owner_clinical_acceptance": "HSA-12_TO_HSA-15_V4_ACCEPTED_AS_REFERENCE_2026-12-26",
     "owner_question_literal": "¿SÍ a HSA-12 a HSA-15 y preparo la v4 sin activar, en una PR en borrador?",
     "owner_response_literal": "SÍ a HSA-12 a HSA-15",
+    "owner_acceptance_response_literal": "Acepto la v4 como referencia, sin activarla",
     "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
     "runtime_allowed": false
   }

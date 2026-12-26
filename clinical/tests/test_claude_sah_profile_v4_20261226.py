@@ -1,4 +1,4 @@
-"""Claude Code revision of 2026-12-26: ICH/SAH profile v4 (HSA-12 to HSA-15). Prepared, not activated; awaits the owner."""
+"""Claude Code revision of 2026-12-26: ICH/SAH profile v4 (HSA-12 to HSA-15). Accepted as reference, not activated."""
 import hashlib
 import json
 import re
@@ -26,14 +26,14 @@ NIMODIPINE, PRESSURE = _strata(CURRENT)[1]["medications"]
 
 
 class SahProfileV4(unittest.TestCase):
-    def test_v4_is_hash_pinned_review_only_and_not_yet_the_current_candidate(self):
+    def test_v4_is_hash_pinned_review_only_and_the_current_candidate(self):
         self.assertIs(MANIFEST["runtime_allowed"], False)
         for name, digest in ((REVISION["file"], REVISION["sha256"]), (REVISION["base_file"], REVISION["base_sha256"])):
             self.assertEqual(hashlib.sha256((DIRECTORY / name).read_bytes()).hexdigest(), digest, name)
         self.assertEqual((DIRECTORY / REVISION["file"]).stat().st_size, REVISION["bytes"])
         note = CURRENT["claude_code_revision"]
         self.assertIn("NOT a Gemini delivery", note["authored_by"])
-        self.assertEqual((note["owner_clinical_acceptance"], REVISION["owner_clinical_acceptance"]), ("PENDING",) * 2)
+        self.assertEqual((note["owner_clinical_acceptance"], REVISION["owner_clinical_acceptance"]), ("HSA-12_TO_HSA-15_V4_ACCEPTED_AS_REFERENCE_2026-12-26",) * 2)
         self.assertEqual(REVISION["owner_response_literal"], "SÍ a HSA-12 a HSA-15")
         self.assertIs(note["runtime_allowed"], False)
         self.assertEqual(CURRENT["clinical_status"], "CLINICALLY_PENDING")
@@ -41,7 +41,7 @@ class SahProfileV4(unittest.TestCase):
             self.assertIs(CURRENT[flag], False, flag)
         self.assertEqual(readiness.detect_defects(CURRENT), [])
         row = next(r for r in closure.p1_batches_report(batches=(3,))["profiles"] if r["profile_id"] == REVISION["profile_id"])
-        self.assertEqual(row["file"], REVISION["base_file"])
+        self.assertEqual((row["file"], row["structural_problems"], row["material_blockers"]), (REVISION["file"], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]))
 
     def test_regimens_only_gain_the_accepted_text_and_lose_elgadil(self):
         old_ich, new_ich = (_strata(p)[0]["medications"] for p in (BASE, CURRENT))

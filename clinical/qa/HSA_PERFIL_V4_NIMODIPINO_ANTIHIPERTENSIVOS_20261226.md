@@ -1,6 +1,6 @@
 # HSA: nimodipino junto con antihipertensivos. Evidencia para decidir
 
-**CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** 26/12/2026. HSA-12 a HSA-15 aceptadas por el propietario. La v4 está preparada, sin activar, y espera su aceptación como referencia.
+**CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** 26/12/2026. HSA-12 a HSA-15 aceptadas por el propietario. La v4 está aceptada como referencia, sin activar.
 
 - Perfil: `tx-ich-and-sah-adult` v3, aceptada como referencia y sin activar.
 - Alcance: solo la HSA aneurismática, salvo HSA-15, que afecta a un producto citado en todo el perfil.
@@ -84,7 +84,9 @@ También lo citan el perfil de emergencia hipertensiva y disección aórtica (v2
 
 ## Decisión del propietario
 
-Pregunta literal: «¿SÍ a HSA-12 a HSA-15 y preparo la v4 sin activar, en una PR en borrador?». Respuesta literal del Dr. Juan Copado Ceballos, 26/12/2026: «SÍ a HSA-12 a HSA-15». No autoriza la fusión, el uso asistencial ni la aceptación de la v4.
+Pregunta literal: «¿SÍ a HSA-12 a HSA-15 y preparo la v4 sin activar, en una PR en borrador?». Respuesta literal del Dr. Juan Copado Ceballos, 26/12/2026: «SÍ a HSA-12 a HSA-15». No autoriza la fusión ni el uso asistencial.
+
+Con la v4 ya en la PR, el propietario escribió literalmente, 26/12/2026: «Acepto la v4 como referencia, sin activarla».
 
 | ID | Aplicado en |
 |---|---|
@@ -93,10 +95,9 @@ Pregunta literal: «¿SÍ a HSA-12 a HSA-15 y preparo la v4 sin activar, en una 
 | HSA-14 | Módulo `headache-sah` y los dos planes de HSA confirmada de la app. Sin casillas ni bloqueos nuevos, y sin renovar la fecha de revisión |
 | HSA-15 | v4: Elgadil retirado; queda Urapidil Accord (CIMA 76741) con la misma dosis. Se añade una nota de producto revocado, igual que la de Nimotop |
 
-Archivos: `profile_admission_ready_tx_ich_and_sah_adult_v4_claude.json` y `claude-profile-revisions-20261226-hsa-v4.json`. La v3 no cambia y sigue siendo el candidato vigente. Tres casos de prueba nuevos: nimodipino oral más labetalol en España, hipotensión con ambos, y nimodipino IV más betabloqueante IV con insuficiencia cardiaca.
+Archivos: `profile_admission_ready_tx_ich_and_sah_adult_v4_claude.json` y `claude-profile-revisions-20261226-hsa-v4.json`. La v4 pasa a candidato vigente, sin activar; la v3, la v2 y la v1 se conservan sin cambios. Tres casos de prueba nuevos: nimodipino oral más labetalol en España, hipotensión con ambos, y nimodipino IV más betabloqueante IV con insuficiencia cardiaca.
 
 ## Qué sigue abierto
 
-- La aceptación o el rechazo de la v4.
 - Elgadil en el perfil de emergencia hipertensiva y disección aórtica y en dos archivos de Gemini.
 - Un segundo lector que no sea Claude Code.
