@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 106,
-  "dose_statements": 2180,
+  "dose_statements": 2181,
   "cited": 684,
-  "pending_fields": 1496,
+  "pending_fields": 1497,
   "by_support": {
    "all_cited_in_bullet": 9,
    "module_primary_source_only": 97,
@@ -710,7 +710,7 @@
    "module_id": "pediatric-emergencies",
    "registry_primary_source": "ERC/RCUK PLS2025; RCUK resource folderJan2026",
    "registry_status": "green",
-   "bullets": 7,
+   "bullets": 8,
    "dose_statements": 1,
    "cited": 0,
    "pending_evidence_fields": [
@@ -913,8 +913,8 @@
    "module_id": "pediatric-hypertensive-emergency",
    "registry_primary_source": "Perth Children's Hospital Labetalol monograph reviewed Apr 2026 + Hydralazine monograph 2025 + RCH Hypertension current",
    "registry_status": "green",
-   "bullets": 17,
-   "dose_statements": 9,
+   "bullets": 19,
+   "dose_statements": 10,
    "cited": 0,
    "pending_evidence_fields": [
     "**Rate of reduction:** avoid abrupt normalization. Current PCH labetalol monograph advises a controlled reduction with target **<25% in the first 6--8 h**; RCH current guidance similarly emphasizes gradual staged reducti",
@@ -922,7 +922,8 @@
     "PCH source concentrations for labetalol infusion: **1 mg/mL** via peripheral IV (30 mg final 30 mL) or **5 mg/mL** via central access (250 mg final 50 mL). Continuous cardiac monitoring is required; check BP/HR **5--10 m",
     "**Hydralazine IV, age >=4 weeks:** intermittent **0.1--0.2 mg/kg/dose**, maximum **20 mg/dose**, typically every 4--6 h; the 2025 PCH monograph allows titration up to **0.6 mg/kg/dose, max 20 mg** when necessary. Give sl",
     "PCH hydralazine infusion reference for children <=50 kg: **1--6 micrograms/kg/min, max 300 micrograms/min**; for hypertensive emergency the monograph suggests starting **4--6 micrograms/kg/min** then reducing as tolerate",
-    "**3T-HT01 | Sodium nitroprusside in 0.9% sodium chloride injection, US label (DailyMed set id 72a9b7df-3a2f-4c16-93a9-b645bc0e8143, label revised 11/2021, listing revised 12/2022; web page read 25/12/2026) | United State",
+    "**3T-HT01 | Sodium nitroprusside in 0.9% sodium chloride injection, US label, Hainan Poly Pharm. Co., Ltd., ANDA215846 (DailyMed set id 72a9b7df-3a2f-4c16-93a9-b645bc0e8143, label revised 11/2021, listing revised 12/2022",
+    "**3T-HT02 | Sodium nitroprusside in 0.9% sodium chloride injection, US label, Hainan Poly Pharm. Co., Ltd., ANDA215846 (DailyMed set id 72a9b7df-3a2f-4c16-93a9-b645bc0e8143, label revised 11/2021, listing revised 12/2022",
     "**Pump arithmetic (reference only):** labetalol mL/h = dose(mg/kg/h) x weight(kg) / concentration(mg/mL). For an illustrative 10 kg child, 0.25 mg/kg/h gives 2.5 mg/h = 2.5 mL/h at 1 mg/mL or 0.5 mL/h at 5 mg/mL. These c",
     "**Preparation/administration:** the PCH labetalol reference permits NaCl 0.9% or glucose 5%; 30 mg in final 30 mL at 1 mg/mL and 250 mg/final 50 mL at 5 mg/mL. Its diluted solution has a 6 h room-temperature stability re",
     "**Hydralazine boundaries:** usual IV daily maximum 3 mg/kg/day, capped 60 mg/day; assess renal/hepatic interval adjustments. Its 20 mg/final 50 mL infusion uses NaCl 0.9%, prepared immediately before use. At 400 microgra"

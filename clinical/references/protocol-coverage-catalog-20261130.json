@@ -2798,6 +2798,8 @@
    "candidate_profile_ids": [],
    "calculators_named": {
     "scales": [
+     "avpu",
+     "glasgow-coma",
      "heart"
     ],
     "formulas": [
@@ -2805,6 +2807,7 @@
     ]
    },
    "reachable_by_fast": [
+    "glasgow-coma",
     "heart",
     "bmi"
    ],
