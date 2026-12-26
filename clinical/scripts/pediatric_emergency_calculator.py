@@ -48,13 +48,13 @@ def fluid_bolus_ml(weight_kg, ml_per_kg=10):
 
 @finite_result
 def maintenance_ml_day(weight_kg):
-    """Holliday-Segar daily maintenance for children/young people."""
+    """Holliday-Segar daily maintenance for children/young people, at most 2400 mL/day (RCH, January 2026)."""
     weight = _positive("weight_kg", weight_kg)
     if weight <= 10:
         return 100.0 * weight
     if weight <= 20:
         return 1000.0 + 50.0 * (weight - 10.0)
-    return 1500.0 + 20.0 * (weight - 20.0)
+    return min(1500.0 + 20.0 * (weight - 20.0), 2400.0)
 
 @finite_result
 def maintenance_ml_h(weight_kg):
