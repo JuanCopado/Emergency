@@ -220,6 +220,7 @@
   },
   "dosing": {
     "loading": "Dosis muat",
+    "loadingIcu": "Dosis muat · ICU",
     "max": "Maksimum",
     "range": "Rentang",
     "start": "Dosis awal",

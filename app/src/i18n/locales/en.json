@@ -179,6 +179,7 @@
     "max": "Maximum",
     "titration": "Titration",
     "loading": "Loading dose",
+    "loadingIcu": "Loading dose · ICU",
     "weaning": "Weaning",
     "organ": "Organ adjustment",
     "alternative": "Other sources"

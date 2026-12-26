@@ -230,6 +230,7 @@
   },
   "dosing": {
     "loading": "Dose di carico",
+    "loadingIcu": "Dose di carico · terapia intensiva",
     "max": "Massimo",
     "range": "Intervallo",
     "start": "Dose iniziale",
