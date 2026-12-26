@@ -21,7 +21,9 @@ const BATCH3 = ['anaphylaxis', 'pediatric-dka', 'pediatric-acute-asthma', 'pedia
 // Issue #209 · batch 4 (risk order): paediatric reference and time-critical therapeutic guides.
 const BATCH4 = ['pediatric-emergency-medications', 'pediatric-iv-fluid-therapy', 'pediatric-arrhythmias', 'pediatric-adrenal-crisis', 'pediatric-toxicology', 'pediatric-burns'];
 const IMP12_ES = ['hypertensive-emergencies','tension-pneumothorax','cardiac-tamponade-pericardial-emergency','upper-gi-bleeding'];
-const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4, ...IMP12_ES, 'cns-infection', 'pancreatitis'];
+// IMP-12 3Q (25/12/2026, #209/8071401256): its ten new lines are drafted in every language; the earlier twenty have no draft and stay marked as gaps.
+const IMP12_3Q = 'pediatric-hematology-oncology-emergencies';
+const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4, ...IMP12_ES, 'cns-infection', 'pancreatitis', IMP12_3Q];
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
 const DRAFTED = ['es', 'pt'];
 // Owner decision DEC-209-A (07/12/2026): further languages in phases, as unreviewed drafts. Phase 1: Simplified Chinese for the P1 batch.
@@ -41,15 +43,18 @@ const IMP12_DRAFTS: Record<string, string[]> = {
   'hypertensive-emergencies': ALL_DRAFTS,
   'cns-infection': ALL_DRAFTS,
   pancreatitis: ALL_DRAFTS,
+  'pediatric-adrenal-crisis': ALL_DRAFTS,
 };
 // Owner decision 23/12/2026 (#209/8018410592): a guide whose source only gained blocks shows its draft with the gaps marked.
 // Exact number of untranslated blocks per guide; every later addition or translation must update it on purpose.
 const PARTIAL: Record<string, number> = {
   'pediatric-cardiac-arrest': 37, 'pediatric-arrhythmias': 25, 'pediatric-shock': 18, 'pediatric-sepsis': 11,
   'pediatric-major-trauma': 28, 'pediatric-emergency-medications': 24, 'pediatric-toxicology': 1,
-  'pediatric-acute-asthma': 21, 'pediatric-status-epilepticus': 10,
+  'pediatric-acute-asthma': 21, 'pediatric-status-epilepticus': 10, [IMP12_3Q]: 20,
 };
-const draftedFor = (id: string) => IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
+/** Guides whose untranslated lines carry no `3X-NN` identifier to list. */
+const GAPS_WITHOUT_ID = ['pediatric-toxicology', IMP12_3Q];
+const draftedFor = (id: string) => id === IMP12_3Q ? ALL_DRAFTS : IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 
 describe('issue #209 · treatment coverage in the active language', () => {
   it('drafts load as lazy chunks; a guide whose file is not loaded fails safe (pending, no text, never complete)', async () => {
@@ -531,9 +536,9 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     expect(notice).toHaveAttribute('role', 'status');
     expect(notice).toHaveTextContent(copy.partial.replace('{{missing}}', String(gaps.length)).replace('{{total}}', String(canonical.length)).replace('{{language}}', 'English'));
     const ids = gaps.flatMap((b) => b.match(/^(?:Other guideline position \([^)]*\): )?\*\*(\d[A-Z]-[A-Z]+\d+) \|/)?.[1] ?? []);
-    // Every gap lists its identifier, also behind the "Other guideline position" label; the toxicology line has none to list.
-    expect(ids).toHaveLength(id === 'pediatric-toxicology' ? 0 : gaps.filter((b) => /^(?:Other guideline position \([^)]*\): )?\*\*\d[A-Z]-/.test(b)).length);
-    if (id !== 'pediatric-toxicology') expect(ids.length).toBeGreaterThan(0);
+    // Every gap lists its identifier, also behind the "Other guideline position" label; some earlier lines have none to list.
+    expect(ids).toHaveLength(GAPS_WITHOUT_ID.includes(id) ? 0 : gaps.filter((b) => /^(?:Other guideline position \([^)]*\): )?\*\*\d[A-Z]-/.test(b)).length);
+    if (!GAPS_WITHOUT_ID.includes(id)) expect(ids.length).toBeGreaterThan(0);
     expect(screen.queryAllByTestId('guide-locale-missing-ids').flatMap((p) => p.textContent!.split(', '))).toEqual(ids);
     const markers = screen.getAllByTestId('guide-locale-missing');
     expect(markers.reduce((sum, m) => sum + Number(m.dataset.count), 0)).toBe(gaps.length);
