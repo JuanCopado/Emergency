@@ -1,0 +1,34 @@
+{
+  "schema": "emergency.claude-code-profile-revisions.v1",
+  "recorded_on": "2026-12-26",
+  "authority": "HSA-12 to HSA-15, «SÍ a HSA-12 a HSA-15», 2026-12-26: prepare a v4, not activated, keeping v3. The v4 text itself awaits the owner.",
+  "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the file it was derived from (base_file/base_sha256) byte for byte.",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "review_status": "Technical and coherence review only; not independent human clinical validation.",
+  "current_candidate": "v3 stays the current candidate in profile-adjudication-prep-p1-batch3-20261130.json until the owner accepts v4.",
+  "revisions": [
+    {
+      "profile_id": "tx-ich-and-sah-adult",
+      "tier": "P1-lote3",
+      "dir": "profile-candidates-p1-batch3",
+      "file": "profile_admission_ready_tx_ich_and_sah_adult_v4_claude.json",
+      "version": "v4",
+      "sha256": "555250bc79344c850199cb16f5934525353678e31f2f97d08446e9bbd1c554d0",
+      "bytes": 43268,
+      "base_file": "profile_admission_ready_tx_ich_and_sah_adult_v3_claude.json",
+      "base_sha256": "16fb073c09cac2c570dcd7daec8510f089a34ec39212efdfa22899159d9e10eb",
+      "recorded_on": "2026-12-26",
+      "decisions_applied": [
+        "HSA-12: interacciones del nimodipino con antihipertensivos, por producto («SÍ a HSA-12 a HSA-15», 26/12/2026)",
+        "HSA-13: conducta al bajar la presión con nimodipino (misma respuesta)",
+        "HSA-15: retirar Elgadil, revocado, de esta versión (misma respuesta)"
+      ],
+      "owner_clinical_acceptance": "PENDING",
+      "record": "clinical/qa/HSA_PERFIL_V4_NIMODIPINO_ANTIHIPERTENSIVOS_20261226.md",
+      "owner_question_literal": "¿SÍ a HSA-12 a HSA-15 y preparo la v4 sin activar, en una PR en borrador?",
+      "owner_response_literal": "SÍ a HSA-12 a HSA-15"
+    }
+  ]
+}
