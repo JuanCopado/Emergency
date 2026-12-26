@@ -31,8 +31,8 @@
      "text": "Referencia de Parkland modificada: **3 mL x peso (kg) x %SCQ** de Hartmann en las primeras 24 h. Administrar **la mitad en las primeras 8 h desde la lesión** y la otra mitad en las 16 h siguientes. En niños, el fluido de mantenimiento es adicional según la fórmula **100/50/20 mL/kg/día**."
     },
     {
-     "source": "85bff146",
-     "text": "Si la presentación se retrasa dentro de las primeras 8 h, el volumen restante de la primera mitad debe administrarse en el tiempo que queda hasta la hora 8; no reiniciar un nuevo reloj de 8 horas a la llegada al hospital. La fórmula calculada es solo una estimación inicial."
+     "source": "a4e575ba",
+     "text": "Si la presentación se retrasa dentro de las primeras 8 h, el volumen restante de la primera mitad (primera mitad menos el fluido IV ya administrado) se administra en el tiempo que queda hasta la hora 8, contando como máximo 7 h desde la quemadura, es decir, nunca en menos de 1 h; no reiniciar un nuevo reloj de 8 horas a la llegada al hospital. La fórmula calculada es solo una estimación inicial."
     },
     {
      "source": "36559ce1",
@@ -51,12 +51,12 @@
      "text": "Consultar/trasladar a un servicio de quemados pediátrico en quemaduras complejas, incluidas >5% SCQ, >5% de espesor total, áreas especiales (cara/ojos/orejas/cuello/manos/pies/genitales/periné/grandes articulaciones), lesión por inhalación, circunferenciales, químicas/eléctricas, traumatismo asociado, edad <12 meses o sospecha de lesión no accidental."
     },
     {
-     "source": "d3cca426",
-     "text": "Usar pediatric_burn_calculator.py para la aritmética de Parkland modificada y del mantenimiento. Ajustar siempre el ritmo calculado a la diuresis, la perfusión, el edema y la orientación especializada de quemados."
+     "source": "ab0b052f",
+     "text": "Usar pediatric_burn_calculator.py para la aritmética de Parkland modificada y del mantenimiento (RCH, quemaduras, abril de 2026; RCH, fluidos intravenosos, enero de 2026). Exige las horas desde la quemadura, el fluido IV ya administrado y la edad. Ritmo inicial = (volumen de la primera mitad - fluido IV ya administrado) / (8 - horas desde la quemadura), contando 7 h como máximo. No da ritmo si el fluido ya administrado alcanza el volumen de la primera mitad o si han pasado 24 h: consultar al servicio de quemados. [Límites del proyecto, no impresos en la fuente: el bloqueo cuando el fluido ya administrado iguala exactamente la primera mitad y el bloqueo desde las 24 h.] Un resultado bloqueado no es una orden de detener los fluidos. El mantenimiento se limita a 2400 mL/día y no se calcula por debajo de 1 mes de edad. RCH excluye también a los prematuros, que la calculadora no puede detectar, y da esta tabla para niños sanos: ajustarla en niños enfermos. Ajustar siempre el ritmo calculado a la diuresis, la perfusión, el edema y la orientación especializada de quemados."
     },
     {
-     "source": "6abb736a",
-     "text": "**Límite de cálculo/traslado (corroboración ACI noviembre 2026):** conciliar todo el fluido ya administrado antes de fijar el ritmo restante de las primeras 8 horas; la presentación tardía no obliga a una recuperación sin monitorizar. La calculadora actual no tiene entrada de fluido previo y supone que no hubo volumen de reanimación previo. Su resultado de mantenimiento usa la **fórmula diaria 100/50/20 dividida entre 24** indicada; la **regla horaria 4:2:1** de ACI es una aproximación distinta, no un cálculo exactamente igual. Seleccionar un único método de mantenimiento documentado y titular con el equipo de quemados. Los umbrales de consulta al servicio de quemados son distintos del umbral de reanimación con fluidos de ≥10%."
+     "source": "a79dfc2d",
+     "text": "**Límite de cálculo/traslado (corroboración ACI noviembre 2026):** conciliar todo el fluido ya administrado antes de fijar el ritmo restante de las primeras 8 horas; la presentación tardía no obliga a una recuperación sin monitorizar. [Nota de seguridad, no impresa en la fuente: a partir de 7 h desde la quemadura, el ritmo calculado concentra en 1 h todo el volumen restante de la primera mitad; consultarlo con el servicio de quemados, sin retrasar los fluidos si hay mala perfusión.] El resultado de mantenimiento de la calculadora usa la **fórmula diaria 100/50/20 dividida entre 24** indicada; la **regla horaria 4:2:1** de ACI es una aproximación distinta, no un cálculo exactamente igual. Seleccionar un único método de mantenimiento documentado y titular con el equipo de quemados. Los umbrales de consulta al servicio de quemados son distintos del umbral de reanimación con fluidos de ≥10%."
     }
    ]
   },
@@ -87,8 +87,8 @@
      "text": "Referência de Parkland modificada: **3 mL x peso (kg) x %SCQ** de Hartmann nas primeiras 24 h. Administrar **metade nas primeiras 8 h após a lesão** e a outra metade nas 16 h seguintes. Nas crianças, o fluido de manutenção é adicional segundo a fórmula **100/50/20 mL/kg/dia**."
     },
     {
-     "source": "85bff146",
-     "text": "Se a apresentação for tardia dentro das primeiras 8 h, o volume restante da primeira metade deve ser administrado no tempo que falta até à hora 8; não reiniciar um novo relógio de 8 horas à chegada ao hospital. A fórmula calculada é apenas uma estimativa inicial."
+     "source": "a4e575ba",
+     "text": "Se a apresentação for tardia dentro das primeiras 8 h, o volume restante da primeira metade (primeira metade menos o fluido IV já administrado) é administrado no tempo que falta até à hora 8, contando no máximo 7 h desde a queimadura, ou seja, nunca em menos de 1 h; não reiniciar um novo relógio de 8 horas à chegada ao hospital. A fórmula calculada é apenas uma estimativa inicial."
     },
     {
      "source": "36559ce1",
@@ -107,12 +107,12 @@
      "text": "Consultar/transferir para um serviço de queimados pediátrico nas queimaduras complexas, incluindo >5% SCQ, >5% de espessura total, áreas especiais (face/olhos/orelhas/pescoço/mãos/pés/genitais/períneo/grandes articulações), lesão inalatória, circunferenciais, químicas/elétricas, trauma associado, idade <12 meses ou suspeita de lesão não acidental."
     },
     {
-     "source": "d3cca426",
-     "text": "Usar pediatric_burn_calculator.py para a aritmética de Parkland modificada e da manutenção. Ajustar sempre o débito calculado à diurese, à perfusão, ao edema e à orientação especializada de queimados."
+     "source": "ab0b052f",
+     "text": "Usar pediatric_burn_calculator.py para a aritmética de Parkland modificada e da manutenção (RCH, queimaduras, abril de 2026; RCH, fluidos intravenosos, janeiro de 2026). Exige as horas desde a queimadura, o fluido IV já administrado e a idade. Débito inicial = (volume da primeira metade - fluido IV já administrado) / (8 - horas desde a queimadura), contando 7 h no máximo. Não indica débito se o fluido já administrado atingir o volume da primeira metade ou se tiverem passado 24 h: consultar o serviço de queimados. [Limites do projeto, não impressos na fonte: o bloqueio quando o fluido já administrado iguala exatamente a primeira metade e o bloqueio a partir das 24 h.] Um resultado bloqueado não é uma ordem para parar os fluidos. A manutenção é limitada a 2400 mL/dia e não é calculada abaixo de 1 mês de idade. O RCH exclui também os prematuros, que a calculadora não consegue detetar, e apresenta esta tabela para crianças saudáveis: ajustá-la em crianças doentes. Ajustar sempre o débito calculado à diurese, à perfusão, ao edema e à orientação especializada de queimados."
     },
     {
-     "source": "6abb736a",
-     "text": "**Limite de cálculo/transferência (corroboração ACI novembro 2026):** conciliar todo o fluido já administrado antes de definir o débito restante das primeiras 8 horas; a apresentação tardia não obriga a uma recuperação sem monitorização. A calculadora atual não tem entrada de fluido prévio e assume que não houve volume de reanimação anterior. O seu resultado de manutenção usa a **fórmula diária 100/50/20 dividida por 24** indicada; a **regra horária 4:2:1** da ACI é uma aproximação distinta, não um cálculo exatamente igual. Selecionar um único método de manutenção documentado e titular com a equipa de queimados. Os limiares de consulta ao serviço de queimados são distintos do limiar de reanimação com fluidos de ≥10%."
+     "source": "a79dfc2d",
+     "text": "**Limite de cálculo/transferência (corroboração ACI novembro 2026):** conciliar todo o fluido já administrado antes de definir o débito restante das primeiras 8 horas; a apresentação tardia não obriga a uma recuperação sem monitorização. [Nota de segurança, não impressa na fonte: a partir de 7 h desde a queimadura, o débito calculado concentra em 1 h todo o volume restante da primeira metade; discuti-lo com o serviço de queimados, sem atrasar os fluidos se houver má perfusão.] O resultado de manutenção da calculadora usa a **fórmula diária 100/50/20 dividida por 24** indicada; a **regra horária 4:2:1** da ACI é uma aproximação distinta, não um cálculo exatamente igual. Selecionar um único método de manutenção documentado e titular com a equipa de queimados. Os limiares de consulta ao serviço de queimados são distintos do limiar de reanimação com fluidos de ≥10%."
     }
    ]
   }

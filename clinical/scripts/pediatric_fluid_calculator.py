@@ -7,6 +7,9 @@ It only calculates volumes/rates for a plan already selected from a verified pat
 
 from pediatric_numbers import positive as _positive, finite_result
 
+# RCH Intravenous fluids, January 2026: normal maximum for full maintenance. Never applied to boluses or deficit.
+MAX_MAINTENANCE_ML_DAY = 2400
+
 @finite_result
 def maintenance_ml_day(weight_kg):
     w=_positive("weight_kg", weight_kg)
@@ -14,7 +17,7 @@ def maintenance_ml_day(weight_kg):
         return 100*w
     if w <= 20:
         return 1000 + 50*(w-10)
-    return 1500 + 20*(w-20)
+    return min(1500 + 20*(w-20), MAX_MAINTENANCE_ML_DAY)
 
 @finite_result
 def maintenance_ml_h(weight_kg, fraction=1.0):
