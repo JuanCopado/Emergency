@@ -280,7 +280,7 @@ function DrugDetailView({ drug }: { drug: Drug }) {
               ))}
               {drug.bolusExamples.map((b, i) => (
                 <li key={`b${i}`} className="rounded-xl border border-dashed border-border p-3 text-sm">
-                  <span className="text-xs font-bold uppercase tracking-wide text-muted">{drug.id==='midazolam' ? t('dosing.loading')+' · UCI' : t('bolus.title')}</span>
+                  <span className="text-xs font-bold uppercase tracking-wide text-muted">{drug.id==='midazolam' ? t('dosing.loadingIcu') : t('bolus.title')}</span>
                   <p className="mt-1 font-mono text-xs text-muted" ><ClinicalText text={b.text}/></p>
                 </li>
               ))}
