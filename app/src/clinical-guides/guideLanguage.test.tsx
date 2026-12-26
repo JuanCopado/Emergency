@@ -49,11 +49,11 @@ const IMP12_DRAFTS: Record<string, string[]> = {
 // Exact number of untranslated blocks per guide; every later addition or translation must update it on purpose.
 const PARTIAL: Record<string, number> = {
   'pediatric-cardiac-arrest': 37, 'pediatric-arrhythmias': 25, 'pediatric-shock': 18, 'pediatric-sepsis': 11,
-  'pediatric-major-trauma': 28, 'pediatric-emergency-medications': 24, 'pediatric-toxicology': 1,
+  'pediatric-major-trauma': 28, 'pediatric-emergency-medications': 24, 'pediatric-toxicology': 18, 'pediatric-burns': 25,
   'pediatric-acute-asthma': 21, 'pediatric-status-epilepticus': 13, [IMP12_3Q]: 20,
 };
 /** Guides whose untranslated lines carry no `3X-NN` identifier to list. */
-const GAPS_WITHOUT_ID = ['pediatric-toxicology', IMP12_3Q];
+const GAPS_WITHOUT_ID = [IMP12_3Q];
 const draftedFor = (id: string) => id === IMP12_3Q ? ALL_DRAFTS : IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 
 describe('issue #209 · treatment coverage in the active language', () => {
