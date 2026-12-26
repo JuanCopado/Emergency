@@ -2929,6 +2929,25 @@
       ]
     },
     {
+      "source_id": "src-e189ed54",
+      "title": "NICE NG143 Fever in under 5s: assessment and initial management",
+      "organization": "NICE",
+      "source_type": "other",
+      "url": "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations",
+      "persistent_id": null,
+      "version": "7 November 2019; page updated 26 November 2021; web page read 2026-12-26",
+      "publication_date": null,
+      "last_verified": "2026-12-26",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "pediatric-fever-3-months-5-years"
+      ]
+    },
+    {
       "source_id": "src-e4c9a493",
       "title": "RCH/PIC Head injury current guideline + pediatric trauma guidance; FDA assay-specific indications; CBI-M2025 and cohort evaluation2026",
       "organization": null,
@@ -6045,6 +6064,13 @@
         "source_id": "src-aap-febrile-infant-2021",
         "role": "historical_component_pending_reconciliation",
         "claim_scope": "well-appearing febrile infants 8–60 days"
+      }
+    ],
+    "pediatric-fever-3-months-5-years": [
+      {
+        "source_id": "src-e189ed54",
+        "role": "canonical_registry_identity",
+        "claim_scope": "module-level"
       }
     ],
     "bronchiolitis": [

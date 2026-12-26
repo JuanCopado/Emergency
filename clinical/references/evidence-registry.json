@@ -3844,6 +3844,15 @@
         "scope": "Two 2026 meta-analyses added with the approved wording. The first was read only as an abstract. The age-based pathway is unchanged. No dose, status or review-window change. The CPS website was not checked on this date."
       }
     },
+    "pediatric-fever-3-months-5-years": {
+      "priority": "high",
+      "primary_source": "NICE NG143 Fever in under 5s: assessment and initial management",
+      "primary_source_url": "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations",
+      "stored_version": "7 November 2019; page updated 26 November 2021; web page read 2026-12-26",
+      "last_checked": "2026-12-26",
+      "status": "yellow",
+      "note": "New module, reference only: pending the owner's review of its content (NICE-PED-04, commissioned on 2026-12-26). Single source; NICE dates most of the investigation and treatment recommendations to 2007 and decided on 2025-04-30 not to update them. Kawasaki disease: suspicion only; AHA 2024 and CPS 2026 not read. No drug dose. CLINICALLY_PENDING."
+    },
     "bronchiolitis": {
       "priority": "high",
       "primary_source": "NICE NG9 bronchiolitis; Australasian Bronchiolitis Guideline/PREDICT; DGS Norma016/2012 bronchiolitis",

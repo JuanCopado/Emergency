@@ -4,14 +4,14 @@
  "release_status": "NO_GO_CLINICAL_RELEASE",
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
-  "modules": 132,
-  "with_dose_statements": 106,
-  "dose_statements": 2184,
-  "cited": 684,
-  "pending_fields": 1500,
+  "modules": 133,
+  "with_dose_statements": 107,
+  "dose_statements": 2192,
+  "cited": 685,
+  "pending_fields": 1507,
   "by_support": {
    "all_cited_in_bullet": 9,
-   "module_primary_source_only": 97,
+   "module_primary_source_only": 98,
    "no_dose_statements": 25,
    "no_module_text": 1
   }
@@ -2923,6 +2923,24 @@
    "cited": 0,
    "pending_evidence_fields": [],
    "field_support": "no_dose_statements"
+  },
+  {
+   "module_id": "pediatric-fever-3-months-5-years",
+   "registry_primary_source": "NICE NG143 Fever in under 5s: assessment and initial management",
+   "registry_status": "yellow",
+   "bullets": 11,
+   "dose_statements": 8,
+   "cited": 1,
+   "pending_evidence_fields": [
+    "Scope: child from 3 months to under 5 years with fever, to estimate the risk of serious illness, choose tests when there is no apparent source, and suspect Kawasaki disease. Under 3 months, or up to 90 days: `febrile-inf",
+    "**3O-FC01 | NICE NG143, 7 November 2019 (page updated 26 November 2021) | UK; first look, measurements and risk assessment | children aged 3 months to under 5 years with fever | ungraded | printed p. web page, not pagina",
+    "**3O-FC02 | NICE NG143, 7 November 2019 (page updated 26 November 2021) | UK; red features, high risk | children aged 3 months to under 5 years with fever | ungraded | printed p. web page, not paginated / PDF p. not avai",
+    "**3O-FC03 | NICE NG143, 7 November 2019 (page updated 26 November 2021) | UK; amber features, intermediate risk | children aged 3 months to under 5 years with fever | ungraded | printed p. web page, not paginated / PDF p",
+    "**3O-FC05 | NICE NG143, 7 November 2019 (page updated 26 November 2021) | UK; tests by colour, paediatric specialist | children aged 3 months to under 5 years with fever; each sentence says when it needs fever without ap",
+    "**3O-FC06 | NICE NG143, 7 November 2019 (page updated 26 November 2021) | UK; immediate treatment | children aged 3 months to under 5 years with fever | ungraded | printed p. web page, not paginated / PDF p. not availabl",
+    "**3O-FC09 | NICE NG143, 7 November 2019 (page updated 26 November 2021) | UK; admission, discharge and advice for home | children aged 3 months to under 5 years with fever | ungraded | printed p. web page, not paginated "
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "ent-emergencies:bell-palsy",
