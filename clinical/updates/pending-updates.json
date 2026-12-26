@@ -3169,7 +3169,7 @@
       "finding_id": "ELGADIL-REVOKED-OTHER-PROFILES-20261226",
       "current_source": "Hypertensive emergency and aortic dissection profile (v2 to v4) and two Gemini files cite Elgadil (CIMA 60241)",
       "new_source": "AEMPS CIMA 60241: revoked on 2025-01-14, not marketed",
-      "action": "Open. HSA-15 removed Elgadil only from the ICH/SAH profile v4. The other files were not changed and need their own decision. See qa/HSA_PERFIL_V4_NIMODIPINO_ANTIHIPERTENSIVOS_20261226.md.",
+      "action": "URA-01 to URA-05 (owner, 2026-12-26, «Si»): v5 of the hypertensive emergency profile removes Elgadil; that v5 and the ICH/SAH v5 add Urapidil Kalceks (CIMA 85873) and the label contraindication (aortic isthmus stenosis, arteriovenous shunt). Both prepared, not activated; both v4 stay the current candidates until the owner accepts the v5 files. Still open: the two Gemini files, not edited. See qa/HTA_URAPIDIL_KALCEKS_ELGADIL_20261226.md.",
       "owner_clinical_acceptance": false,
       "clinical_release_status": "CLINICALLY_PENDING"
     }
