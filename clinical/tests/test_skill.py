@@ -331,6 +331,15 @@ class ModularCoreTests(unittest.TestCase):
                           'lobar ICH of 30--80 mL with GCS 5--14, age <80 years'):
             self.assertIn(invariant, ich)
         self.assertNotIn('above about 15 mL', ich)
+        # HIC-04 to HIC-09, owner-accepted wording of 2026-12-25.
+        for invariant in ('lobar ICH at age <70 years, deep or posterior fossa ICH at age <45 years',
+                          'neuroimaging ≤25 min, anticoagulation reversal ≤60 min, neurosurgical consultation ≤60 min and first antihypertensive ≤60 min',
+                          'supratentorial ICH ≥20 mL, intraventricular hemorrhage or infratentorial ICH (COR 2a, LOE B-NR)',
+                          'no thrombolytic regimen is given here',
+                          'medium-to-high risk on a standardized score such as 2HELPS2B (COR 2b, LOE C-LD). No agent or dose is selected here',
+                          'None is a routine treatment; no dose is given here',
+                          'a single intravenous dose of ceftriaxone within 12 hours of intubation may be reasonable'):
+            self.assertIn(invariant, ich)
         for invariant in ('dexamethasone 16 mg', 'within 24 hours',
                           '75--80 mm Hg', '90--95 mm Hg', '3--7 days',
                           'Do not use high-dose methylprednisolone routinely'):
