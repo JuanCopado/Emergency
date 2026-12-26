@@ -31,7 +31,7 @@ describe('IMP-12 2B · HSA · consulta de referencia sin formulario',()=>{
       const urgent=ref.querySelector(`[data-alternative="${id}"]`)!;
       expect(urgent).toBeVisible();
       expect(urgent).toHaveTextContent('Avisar con urgencia a neurocirugía');
-      expect(urgent).toHaveTextContent('No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva o hematoma con efecto masa');
+      expect(urgent).toHaveTextContent('No usar drenaje lumbar ni punción lumbar con hidrocefalia obstructiva, edema cerebral importante o hematoma con efecto masa');
     }
     expect(ref.querySelector('input,select,textarea')).toBeNull();
     expect(screen.getByRole('button',{name:'Imprimir / guardar PDF (A4)'})).toBeVisible();

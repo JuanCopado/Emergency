@@ -1,6 +1,6 @@
 # Hemorragia subaracnoidea aneurismática (HSA): evidencia para una v3 del perfil
 
-**CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** 26/12/2026. HSA-03 a HSA-11 aceptadas por el propietario. La v3 está preparada, sin activar, y espera su aceptación como referencia.
+**CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** 26/12/2026. HSA-03 a HSA-11 aceptadas por el propietario. La v3 está aceptada como referencia, sin activar.
 
 - Perfil: `tx-ich-and-sah-adult`, v2 (`profile_admission_ready_tx_ich_and_sah_adult_v2_claude.json`), aceptada como referencia y sin activar.
 - Alcance: solo la parte de HSA y sus datos de nimodipino. La parte de hemorragia intracerebral no cambia.
@@ -106,18 +106,19 @@ Con lo que se acepte: v3 sin activar, v2 conservada, casos de prueba corregidos 
 
 ## Decisión del propietario
 
-Pregunta literal: «¿SÍ a HSA-03 a HSA-11 y preparo la v3 sin activar, en una PR en borrador?». Respuesta literal del Dr. Juan Copado Ceballos, 26/12/2026: «Si». No autoriza la fusión, el uso asistencial ni la aceptación de la v3.
+Pregunta literal: «¿SÍ a HSA-03 a HSA-11 y preparo la v3 sin activar, en una PR en borrador?». Respuesta literal del Dr. Juan Copado Ceballos, 26/12/2026: «Si». No autoriza la fusión ni el uso asistencial.
+
+Después se le presentó la v3 con la pregunta literal: «¿Aceptas la v3 como referencia, sin activarla, y corrijo la frase de la vía lumbar en la app?». Respuesta literal, 26/12/2026: «Si».
 
 | ID | Aplicado en |
 |---|---|
 | HSA-03 a HSA-09 | `profile_admission_ready_tx_ich_and_sah_adult_v3_claude.json`, solo la parte de HSA y los datos de nimodipino |
 | HSA-10 | Nota de seguridad de `headache-sah` y su registro de evidencia, sin renovar la fecha de revisión |
-| HSA-11 | v3 y `claude-profile-revisions-20261226-hsa.json`. La v2 no cambia y sigue siendo el candidato vigente |
+| HSA-11 | v3 y `claude-profile-revisions-20261226-hsa.json`. La v3 pasa a candidato vigente, sin activar; la v2 y la v1 se conservan sin cambios |
+| Frase de la vía lumbar en la app | Plan y ficha de HSA: se corrige la fuente y se añade el edema cerebral importante. Las dos confirmaciones previas a la vía lumbar preguntan también por el edema, para que coincidan con el aviso |
 
 Casos de prueba de la v3: tres corregidos y seis nuevos.
 
 ## Qué sigue abierto
 
-- La aceptación o el rechazo de la v3.
-- El plan de HSA de la app repite en cuatro lugares la frase corregida en HSA-10 («ninguna de las dos guías la imprime así») y no nombra el edema. No se ha tocado: exige su propia decisión.
 - Un segundo lector que no sea Claude Code.

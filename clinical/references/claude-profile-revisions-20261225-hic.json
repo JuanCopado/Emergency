@@ -7,7 +7,7 @@
   "release_status": "NO_GO_CLINICAL_RELEASE",
   "runtime_allowed": false,
   "review_status": "Technical and coherence review only; not independent human clinical validation.",
-  "current_candidate": "v2, in profile-adjudication-prep-p1-batch3-20261130.json; v1 kept as history.",
+  "current_candidate": "v2 until 2026-12-26; superseded by v3 (claude-profile-revisions-20261226-hsa.json). v2 and v1 kept as history.",
   "revisions": [
     {
       "profile_id": "tx-ich-and-sah-adult",

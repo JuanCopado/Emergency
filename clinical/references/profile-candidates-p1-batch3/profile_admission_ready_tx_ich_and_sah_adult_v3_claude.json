@@ -17,9 +17,7 @@
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
   "self_review_disclosure": "Revisión v3 de Claude Code sobre su v2, derivada del perfil v1 de Gemini (P1 Lote 3). La parte de HSA se contrasta con AHA/ASA 2023 y ESO/EANS/ESMINT 2026, y los datos de nimodipino con las fichas de España y EE. UU.; la de HIC y los demás productos son los de la v2, sin releer. Un solo lector. NO constituye validación clínica independiente humana.",
-  "pending_owner_medical_decisions": [
-    "Aceptar o rechazar esta v3 como referencia (HSA-11 autorizó prepararla, no la aprueba)."
-  ],
+  "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
     {
@@ -482,7 +480,8 @@
     "base_sha256": "84cb698056e6c892ae32bcb87ccc205ead14de831731f19efbe26a88a758a5d0",
     "decisions_applied": [
       "HSA-03 a HSA-09: corrección de la parte de HSA («Si», 26/12/2026)",
-      "HSA-11: preparar una v3 sin activar, conservando la v2 («Si», 26/12/2026)"
+      "HSA-11: preparar una v3 sin activar, conservando la v2 («Si», 26/12/2026)",
+      "HSA-11: v3 aceptada como referencia, sin activarla («Si», 26/12/2026)"
     ],
     "evidence": [
       "AHA/ASA 2023, doi:10.1161/STR.0000000000000436, texto de apoyo de §6, §8.3 y §8.5; los grados proceden del módulo headache-sah",
@@ -511,9 +510,11 @@
       "Las fichas españolas avisan de un efecto hipotensor sumado con antihipertensivos (4.5); no se presentó al propietario y no se ha añadido."
     ],
     "unchanged": "Dosis de nimodipino (`60 mg` c/4 h); todo el estrato de HIC; reversión; labetalol, urapidil y nicardipino; adaptador del Reino Unido.",
-    "owner_clinical_acceptance": "PENDING",
+    "owner_clinical_acceptance": "HSA-11_V3_ACCEPTED_AS_REFERENCE_2026-12-26",
     "owner_question_literal": "¿SÍ a HSA-03 a HSA-11 y preparo la v3 sin activar, en una PR en borrador?",
     "owner_response_literal": "Si",
+    "owner_acceptance_question_literal": "¿Aceptas la v3 como referencia, sin activarla, y corrijo la frase de la vía lumbar en la app?",
+    "owner_acceptance_response_literal": "Si",
     "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
     "runtime_allowed": false
   }

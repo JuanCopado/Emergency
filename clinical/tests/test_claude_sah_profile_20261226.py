@@ -1,4 +1,4 @@
-"""Claude Code revision of 2026-12-26: ICH/SAH profile v3 (HSA-03 to HSA-11). Prepared, not activated, awaiting the owner."""
+"""Claude Code revision of 2026-12-26: ICH/SAH profile v3 (HSA-03 to HSA-11). Accepted as reference, not activated."""
 import hashlib
 import json
 import sys
@@ -29,7 +29,7 @@ NIMODIPINE, PRESSURE = _strata(CURRENT)[1]["medications"]
 
 
 class SahProfileV3(unittest.TestCase):
-    def test_v3_is_hash_pinned_review_only_and_v2_stays_the_current_candidate(self):
+    def test_v3_is_hash_pinned_review_only_and_the_current_candidate(self):
         self.assertEqual(len(MANIFEST["revisions"]), 1)
         self.assertIs(MANIFEST["runtime_allowed"], False)
         for name, digest in ((REVISION["file"], REVISION["sha256"]), (REVISION["base_file"], REVISION["base_sha256"])):
@@ -37,15 +37,14 @@ class SahProfileV3(unittest.TestCase):
         self.assertEqual((DIRECTORY / REVISION["file"]).stat().st_size, REVISION["bytes"])
         note = CURRENT["claude_code_revision"]
         self.assertIn("NOT a Gemini delivery", note["authored_by"])
-        self.assertEqual((note["owner_clinical_acceptance"], REVISION["owner_clinical_acceptance"]), ("PENDING",) * 2)
-        self.assertEqual(len(CURRENT["pending_owner_medical_decisions"]), 1)
+        self.assertEqual((note["owner_clinical_acceptance"], REVISION["owner_clinical_acceptance"]), ("HSA-11_V3_ACCEPTED_AS_REFERENCE_2026-12-26",) * 2)
         self.assertIs(note["runtime_allowed"], False)
         self.assertEqual(CURRENT["clinical_status"], "CLINICALLY_PENDING")
         for flag in ("runtime_allowed_in_pr152", "automatic_discharge_allowed", "iv_to_home_promotion_allowed", "cross_country_smpc_extrapolation_allowed"):
             self.assertIs(CURRENT[flag], False, flag)
         self.assertEqual(readiness.detect_defects(CURRENT), [])
         row = next(r for r in closure.p1_batches_report(batches=(3,))["profiles"] if r["profile_id"] == REVISION["profile_id"])
-        self.assertEqual(row["file"], REVISION["base_file"])
+        self.assertEqual((row["file"], row["structural_problems"], row["material_blockers"]), (REVISION["file"], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]))
 
     def test_the_ich_part_and_the_nimodipine_dose_are_unchanged(self):
         self.assertEqual(_strata(CURRENT)[0], _strata(BASE)[0])
