@@ -1,6 +1,7 @@
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Calculator from '../pages/Calculator';
+import DrugDetail from '../pages/DrugDetail';
 import { drugs, getDrug } from '../data';
 import { LANGUAGES } from '../i18n';
 import { renderAt } from './render';
@@ -38,13 +39,30 @@ const NOT_LISTED: Record<string, string> = {
   id: "Kontraindikasi tidak dicantumkan dalam kalkulator ini; periksa informasi produk.",
   ar: "موانع الاستعمال غير مدرجة في هذه الحاسبة؛ راجع معلومات المنتج الدوائي.",
 };
+/** Emergency rule of epinephrine, written out. */
+const NOTE: Record<string, string> = {
+  es: "En emergencias con peligro de muerte, las contraindicaciones son relativas",
+  pt: "Em emergências com risco de vida, as contraindicações são relativas",
+  zh: "在危及生命的紧急情况下，禁忌证是相对的",
+  fr: "Dans les urgences mettant la vie en danger, les contre-indications sont relatives",
+  de: "In lebensbedrohlichen Notfällen sind Gegenanzeigen relativ",
+  it: "Nelle emergenze con pericolo di vita le controindicazioni sono relative",
+  ru: "При угрожающих жизни неотложных состояниях противопоказания являются относительными",
+  ja: "生命を脅かす緊急時には、禁忌は相対的である",
+  ko: "생명을 위협하는 응급상황에서 금기는 상대적이다",
+  hi: "जानलेवा आपात स्थितियों में निषेध सापेक्ष होते हैं",
+  tr: "Yaşamı tehdit eden acil durumlarda kontrendikasyonlar görecelidir",
+  id: "Dalam keadaan darurat yang mengancam jiwa, kontraindikasi bersifat relatif",
+  ar: "في الطوارئ المهددة للحياة تكون موانع الاستعمال نسبية",
+  en: "In life-threatening emergencies, contraindications are relative",
+};
 const at = [{ path: '/calculator', element: <Calculator /> }];
 const withList = drugs.filter((d) => d.contraindications.length > 0).map((d) => d.id);
 const withoutList = drugs.filter((d) => d.contraindications.length === 0).map((d) => d.id);
 
 describe('calculadora · contraindicaciones', () => {
-  it('los fármacos con lista propia son levosimendán y dexmedetomidina', () => {
-    expect([...withList].sort()).toEqual(['dexmedetomidine', 'levosimendan']);
+  it('los fármacos con lista propia son siete: cinco vasoactivos, levosimendán y dexmedetomidina', () => {
+    expect([...withList].sort()).toEqual(['dexmedetomidine', 'dobutamine', 'dopamine', 'epinephrine', 'levosimendan', 'norepinephrine', 'vasopressin']);
   });
 
   it.each(withList)('%s: muestra todas, antes de las precauciones y de los datos', async (id) => {
@@ -65,12 +83,12 @@ describe('calculadora · contraindicaciones', () => {
   });
 
   it('el aviso de lista ausente cambia al cambiar de fármaco', async () => {
-    await renderAt('/calculator?drug=norepinephrine', at, 'es');
+    await renderAt('/calculator?drug=milrinone', at, 'es');
     expect(screen.getByTestId('calc-contraindications')).toHaveTextContent(NOT_LISTED.es!);
     fireEvent.change(screen.getByTestId('calc-drug'), { target: { value: 'levosimendan' } });
     expect(screen.queryByTestId('calc-contraindications-not-listed')).not.toBeInTheDocument();
     expect(screen.getByTestId('calc-contraindications').querySelectorAll('li')).toHaveLength(1);
-    fireEvent.change(screen.getByTestId('calc-drug'), { target: { value: 'norepinephrine' } });
+    fireEvent.change(screen.getByTestId('calc-drug'), { target: { value: 'milrinone' } });
     expect(screen.getByTestId('calc-contraindications-not-listed')).toBeInTheDocument();
   });
 
@@ -84,10 +102,38 @@ describe('calculadora · contraindicaciones', () => {
     await renderAt(`/calculator?drug=${id}`, at, lang);
     const block = screen.getByTestId('calc-contraindications');
     const list = getDrug(id)!.contraindications;
-    await waitFor(() => expect(block.querySelectorAll(`[lang="${htmlLang}"][dir="${dir}"]`)).toHaveLength(list.length));
+    await waitFor(() => expect(block.querySelectorAll(`[lang="${htmlLang}"][dir="${dir}"]`)).toHaveLength(list.length + (getDrug(id)!.contraindicationsNote ? 1 : 0)));
     expect(block.querySelectorAll('[lang="en"]')).toHaveLength(0);
     for (const text of list) expect(block.textContent).not.toContain(text);
     const title = block.querySelector('h2')!.textContent;
     expect(title).toBe(TITLES[lang]);
+  });
+
+  it.each(LANGUAGES.map((l) => l.code))('%s, adrenalina: la regla de emergencia va primero, como aviso y sin cruz, en pantalla, hoja impresa y ficha', async (lang) => {
+    vi.stubEnv('DEV', false);
+    const drug = getDrug('epinephrine')!;
+    const checkBlock = async (block: HTMLElement, noteId: string) => {
+      const note = within(block).getByTestId(noteId);
+      if (lang !== 'en') await waitFor(() => expect(note.querySelector('[data-state="draft"]')).not.toBeNull());
+      expect(note.textContent).toContain(NOTE[lang]!);
+      expect(note.closest('li')).toBeNull();
+      expect(note.compareDocumentPosition(block.querySelector('ul')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    };
+    await renderAt('/calculator?drug=epinephrine', at, lang);
+    const block = screen.getByTestId('calc-contraindications');
+    await checkBlock(block, 'calc-contraindications-note');
+    expect(block.querySelectorAll('li')).toHaveLength(drug.contraindications.length);
+    act(() => { window.dispatchEvent(new Event('beforeprint')); });
+    const sheet = screen.getByTestId('calc-print-contraindications');
+    expect(sheet.textContent).toContain(NOTE[lang]!);
+    expect(sheet.querySelector('ul')!.textContent).not.toContain(NOTE[lang]!);
+    cleanup();
+    await renderAt('/drugs/epinephrine', [{ path: '/drugs/:id', element: <DrugDetail /> }], lang);
+    await checkBlock(document.getElementById('sec-cautions')!.closest('section') ?? document.body, 'drug-contraindications-note');
+  });
+
+  it('los demás fármacos no muestran esa regla', async () => {
+    await renderAt('/calculator?drug=norepinephrine', at, 'en');
+    expect(screen.queryByTestId('calc-contraindications-note')).not.toBeInTheDocument();
   });
 });

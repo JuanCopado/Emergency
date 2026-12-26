@@ -6,9 +6,13 @@ paragraphs are not entries and are allowed.
 """
 
 import collections
+import sys
 from pathlib import Path
 import re
 import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import changelog_fragments
 
 CHANGELOG = Path(__file__).resolve().parents[1] / "CHANGELOG.md"
 DATED = re.compile(r"\d{2}/\d{2}/\d{4}")
@@ -33,11 +37,12 @@ def repeated(text):
 
 class ChangelogEntriesAreUnique(unittest.TestCase):
     def test_no_entry_is_repeated(self):
-        found = repeated(CHANGELOG.read_text(encoding="utf-8"))
+        historical, fragments = changelog_fragments.load()
+        found = repeated(changelog_fragments.render(historical, fragments))
         self.assertEqual(
             [],
             [line[:100] for line in found],
-            "clinical/CHANGELOG.md repeats an entry. When a merge conflicts in this file, keep each line once.",
+            "The changelog repeats an entry.",
         )
 
     def test_a_repeated_dated_line_is_found_even_inside_a_block(self):

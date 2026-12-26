@@ -27,7 +27,7 @@ Autorizado por el Dr. Juan Copado Ceballos el 23/12/2026 como PR en borrador: «
 - **Interpretación en fentanilo:** la barra de «age >=1 y / weight >=10 kg» se lee como «y», la opción más restrictiva.
 - **Sin edad mínima declarada:** salbutamol, rehidratación oral y prednisolona en menores de 2 años. No se añade ninguna.
 - **Sin edad máxima declarada:** magnesio, paracetamol, ibuprofeno, fentanilo y ondansetrón. No se añade ninguna.
-- **Calculan solo con el peso porque su entrada no declara edad (14):** adrenalina en anafilaxia, glucosa al 10 % en hipoglucemia, insulina y glucosa en parada por hiperpotasemia, potasio, magnesio en hipomagnesemia, ipratropio, ketamina, rocuronio, succinilcolina, las dos de naloxona, dexametasona en laringitis grave y dexametasona en asma.
+- **Calculan solo con el peso porque su entrada no declara edad (14; revisadas en `PEDIATRIC_BOLUS_WEIGHT_ONLY_20261225.md`):** adrenalina en anafilaxia, glucosa al 10 % en hipoglucemia, insulina y glucosa en parada por hiperpotasemia, potasio, magnesio en hipomagnesemia, ipratropio, ketamina, rocuronio, succinilcolina, las dos de naloxona, dexametasona en laringitis grave y dexametasona en asma.
 - **No calcula nada:** `urticaria-cetirizine-age-bands` guarda texto por edades y sigue rechazándose.
 - **Sin evaluar:** contraindicaciones y precauciones de cada entrada, función renal, dosis previas y límite diario.
 

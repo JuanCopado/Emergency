@@ -48,7 +48,7 @@ const IMP12_DRAFTS: Record<string, string[]> = {
 // Owner decision 23/12/2026 (#209/8018410592): a guide whose source only gained blocks shows its draft with the gaps marked.
 // Exact number of untranslated blocks per guide; every later addition or translation must update it on purpose.
 const PARTIAL: Record<string, number> = {
-  'pediatric-cardiac-arrest': 36, 'pediatric-arrhythmias': 25, 'pediatric-shock': 18, 'pediatric-sepsis': 11,
+  'pediatric-cardiac-arrest': 37, 'pediatric-arrhythmias': 25, 'pediatric-shock': 18, 'pediatric-sepsis': 11,
   'pediatric-major-trauma': 28, 'pediatric-emergency-medications': 24, 'pediatric-toxicology': 1,
   'pediatric-acute-asthma': 21, 'pediatric-status-epilepticus': 10, [IMP12_3Q]: 20,
 };

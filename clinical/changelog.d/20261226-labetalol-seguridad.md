@@ -1,0 +1,1 @@
+26/12/2026 · `pediatric-hypertensive-emergency`, por decisión del propietario (26/12/2026, 11:09): contraindicaciones del labetalol según la monografía de PCH revisada en abril de 2026 (antes «evitar o reconsiderar») y nueva línea 3T-LB01 con precauciones, 12 fármacos incompatibles y vigilancia durante y después de la perfusión. Sin cambio de dosis. CLINICALLY_PENDING.

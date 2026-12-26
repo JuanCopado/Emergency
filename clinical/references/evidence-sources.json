@@ -1994,26 +1994,6 @@
       ]
     },
     {
-      "source_id": "src-aha-ich-2022",
-      "title": "2022 AHA/ASA Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage",
-      "organization": "AHA/ASA",
-      "source_type": "guideline",
-      "url": "https://professional.heart.org/en/guidelines-statements/2022-guideline-for-the-management-of-patients-with-spontaneous-intracerebralstr0000000000000407",
-      "persistent_id": "doi:10.1161/STR.0000000000000407",
-      "version": "2022",
-      "publication_date": "2022-05-17",
-      "last_verified": "2026-10-02",
-      "language": "en",
-      "jurisdiction": "US",
-      "license_status": "unknown",
-      "provenance": "verified_official_source",
-      "compound_identity": false,
-      "modules": [
-        "hypertensive-emergencies",
-        "iv-antihypertensive-selection"
-      ]
-    },
-    {
       "source_id": "src-aha-ich-2026",
       "title": "2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association",
       "organization": "AHA/ASA",
@@ -2029,6 +2009,8 @@
       "provenance": "verified_official_source",
       "compound_identity": false,
       "modules": [
+        "hypertensive-emergencies",
+        "iv-antihypertensive-selection",
         "spontaneous-intracerebral-hemorrhage"
       ]
     },
@@ -5144,7 +5126,7 @@
         "claim_scope": "acute aortic syndrome blood-pressure strategy"
       },
       {
-        "source_id": "src-aha-ich-2022",
+        "source_id": "src-aha-ich-2026",
         "role": "historical_component_pending_reconciliation",
         "claim_scope": "intracerebral hemorrhage blood-pressure strategy"
       },
@@ -5287,7 +5269,7 @@
         "claim_scope": "aortic syndrome blood-pressure strategy"
       },
       {
-        "source_id": "src-aha-ich-2022",
+        "source_id": "src-aha-ich-2026",
         "role": "historical_component_pending_reconciliation",
         "claim_scope": "intracerebral hemorrhage blood-pressure strategy"
       },
