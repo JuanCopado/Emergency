@@ -127,9 +127,15 @@
       "cautions": [
         "Critical check: 8 mg of tartrate salt contains about 4 mg base; confirm how the ampoule is labelled.",
         "Epinephrine and norepinephrine have the same default concentration here, 40 micrograms/mL. Check the drug name on the syringe or bag and on the pump.",
-        "Rising requirements should prompt reassessment of cause, volume, cardiac function, adrenal insufficiency and source control."
+        "Rising requirements should prompt reassessment of cause, volume, cardiac function, adrenal insufficiency and source control.",
+        "The US label (Levophed, revised 10/2020) lists no contraindications; it asks to correct hypovolemia first and to avoid the drug in mesenteric or peripheral vascular thrombosis."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Hypersensitivity to norepinephrine or any of the excipients (Spanish labels, section 4.3).",
+        "Hypotension due to hypovolemia, except as an emergency measure to maintain coronary and cerebral perfusion until volume is replaced (most of the Spanish labels reviewed).",
+        "Anesthesia with cyclopropane or halothane, because of the risk of severe arrhythmias, including ventricular fibrillation.",
+        "Some Spanish labels add: gastrointestinal ulcer or bleeding, sulfite intolerance, profound hypoxia or hypercapnia, and avoiding leg veins in older patients or in occlusive vascular disease."
+      ],
       "workedExamples": [
         { "weightKg": 70, "dose": 0.05, "doseUnit": "mcg/kg/min", "preparationId": "ne-8mg-200ml", "expectedMlH": 5.25, "text": "0.05 x 70 x 60 = 210 micrograms/h; 210 / 40 = 5.25 mL/h" },
         { "weightKg": 70, "dose": 0.05, "doseUnit": "mcg/kg/min", "preparationId": "ne-8mg-100ml", "expectedMlH": 2.6, "text": "2.6 mL/h at 80 micrograms/mL" },
@@ -182,7 +188,10 @@
         "Watch digital/mesenteric ischemia, hyponatremia and reduced cardiac output.",
         "Diluted solution: discard after 18 hours at room temperature or 24 hours refrigerated (label)."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Hypersensitivity to argipressin or any of the excipients (Spanish label Empressin, CIMA 83405, 03/2026).",
+        "US label (Vasostrict, revised 2/2023): allergy or hypersensitivity to vasopressin; for the 10 mL multiple-dose vial, also to chlorobutanol."
+      ],
       "workedExamples": [
         { "weightKg": null, "dose": 0.03, "doseUnit": "units/min", "preparationId": "vp-100u-100ml", "expectedMlH": 1.8, "text": "0.03 units/min x 60 = 1.8 units/h = 1.8 mL/h" },
         { "weightKg": null, "dose": 0.01, "doseUnit": "units/min", "preparationId": "vp-100u-100ml", "expectedMlH": 0.6, "text": "0.01 units/min = 0.6 mL/h" },
@@ -238,9 +247,15 @@
         "Use immediately after dilution (AEMPS labels 68552 and 85059). Keep the ampoules in their original packaging to protect them from light. Epinephrine in solution deteriorates rapidly on contact with air or light (US premixed bag label, DailyMed 61b0e2a2). No beyond-use time in hours was located for this mixture; the 24-hour limit of the US premixed bag does not apply to it.",
         "Epinephrine and norepinephrine have the same default concentration here, 40 micrograms/mL. Check the drug name on the syringe or bag and on the pump.",
         "Monitor tachyarrhythmia, myocardial ischemia, hyperglycemia and a beta-2-mediated lactate rise that must not be misread in isolation as worsening perfusion.",
-        "Off-label in Spain (IV infusion in shock): the label of Adrenalina B. Braun 1 mg/mL (CIMA 68552) contains no continuous intravenous infusion regimen; for Adrenalina Basi 1 mg/mL (CIMA 89175) only the indications section was reviewed, and it does not include infusion in shock. Use as a vasopressor/inotropic infusion requires explicit physician indication, an institutional protocol and continuous hemodynamic monitoring. In Portugal and other jurisdictions the regulatory status is pending verification in the local product label (do not extrapolate)."
+        "Off-label in Spain (IV infusion in shock): the label of Adrenalina B. Braun 1 mg/mL (CIMA 68552) contains no continuous intravenous infusion regimen; for Adrenalina Basi 1 mg/mL (CIMA 89175) only the indications section was reviewed, and it does not include infusion in shock. Use as a vasopressor/inotropic infusion requires explicit physician indication, an institutional protocol and continuous hemodynamic monitoring. In Portugal and other jurisdictions the regulatory status is pending verification in the local product label (do not extrapolate).",
+        "The US label (Adrenalin, revised 6/2026) lists no contraindications. The Spanish labels reviewed are not authorized for continuous infusion in shock."
       ],
-      "contraindications": [],
+      "contraindicationsNote": "In life-threatening emergencies, contraindications are relative (Spanish labels Ethypharm, CIMA 85059, 06/2026, and Basi, CIMA 89175, 07/2023).",
+      "contraindications": [
+        "Hypersensitivity to epinephrine, sympathomimetics or any of the excipients. The presence of sulfites does not prevent its use in an emergency (Spanish label B. Braun).",
+        "Do not use if the solution is discolored (Spanish label Ethypharm).",
+        "The Spanish label B. Braun (CIMA 68552, 11/2019) also lists: heart failure or cardiac dilatation, coronary insufficiency and most arrhythmias; generally, hyperthyroidism and severe hypertension; pheochromocytoma (avoid); organic brain lesions; angle-closure glaucoma; anesthesia with cyclopropane or halogenated hydrocarbons such as chloroform or trichloroethylene (avoid; extreme caution with halothane); and childbirth. It states that in extremely serious situations there are no absolute contraindications."
+      ],
       "workedExamples": [
         { "weightKg": 70, "dose": 0.05, "doseUnit": "mcg/kg/min", "preparationId": "epi-4mg-100ml", "expectedMlH": 5.25, "text": "0.05 x 70 x 60 = 210 micrograms/h; 210 / 40 = 5.25 mL/h; each 0.05 micrograms/kg/min step = 5.25 mL/h" }
       ],
@@ -281,7 +296,11 @@
         "Into a large vein.",
         "Stop for tachyarrhythmia or ischemia; extravasation as above."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Hypersensitivity to dopamine or any of the excipients (Spanish label, CIMA 90395, 01/2025).",
+        "Pheochromocytoma.",
+        "Uncorrected atrial or ventricular tachyarrhythmias, or ventricular fibrillation."
+      ],
       "workedExamples": [
         { "weightKg": 70, "dose": 5, "doseUnit": "mcg/kg/min", "preparationId": "dopa-400mg-250ml", "expectedMlH": 13.1, "text": "5 x 70 x 60 = 21000 micrograms/h; 21000 / 1600 = 13.1 mL/h" }
       ],
@@ -329,9 +348,16 @@
         }
       ],
       "cautions": [
-        "Reduce or stop for tachyarrhythmia, ischemia or worsening hypotension."
+        "Reduce or stop for tachyarrhythmia, ischemia or worsening hypotension.",
+        "The Spanish label has a separate list of contraindications for cardiac stress testing, which is not shown here."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Hypersensitivity to dobutamine, any of the excipients, sodium metabisulfite or other sulfites (Spanish label, CIMA 85914, 10/2025).",
+        "Known mechanical obstruction of ventricular filling or outflow, such as cardiac tamponade, severe aortic stenosis, constrictive pericarditis, hypertrophic obstructive cardiomyopathy or idiopathic hypertrophic subaortic stenosis.",
+        "Hypovolemia, unless corrected by volume replacement.",
+        "Uncontrolled severe ventricular arrhythmias.",
+        "Pheochromocytoma."
+      ],
       "workedExamples": [
         { "weightKg": 70, "dose": 2.5, "doseUnit": "mcg/kg/min", "preparationId": "dobu-250mg-100ml", "expectedMlH": 4.2, "text": "2.5 x 70 x 60 = 10500 micrograms/h; 10500 / 2500 = 4.2 mL/h" },
         { "weightKg": 70, "dose": 2.5, "doseUnit": "mcg/kg/min", "preparationId": "dobu-250mg-200ml", "expectedMlH": 8.4, "text": "8.4 mL/h at 1250 micrograms/mL" }

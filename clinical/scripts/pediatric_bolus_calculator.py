@@ -12,6 +12,8 @@ from pediatric_bolus_guards import BOLUS_GUARDS, validate_bolus
 
 ROOT = Path(__file__).parents[1]
 DEFAULT_REGISTRY = ROOT / "qa" / "pediatric-bolus-medications.json"
+# Shown with every dose: a number without its indication or rate is unsafe to read alone.
+CONDITIONS_OF_USE = ("indication", "administration", "repeat", "frequency", "daily_limit", "cautions")
 
 def load_registry(path=DEFAULT_REGISTRY):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -26,6 +28,7 @@ def calculate(entry_id, weight_kg, path=DEFAULT_REGISTRY, *, context=None, today
 
     eligibility = validate_bolus(entry_id, weight, context, today=today) if entry_id in BOLUS_GUARDS else {}
     result = {"id": entry_id, "drug": item["drug"], "weight_kg": weight, "route": item.get("route"), **eligibility}
+    result.update({field: item[field] for field in CONDITIONS_OF_USE if field in item})
 
     if "fixed_dose" in item:
         result["dose"] = positive("fixed_dose", item["fixed_dose"])
