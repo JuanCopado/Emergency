@@ -18,6 +18,7 @@ interface Props {
   alerts: ReactNode[];
   thresholds: string | null;
   notes: string[];
+  contraindicationsNote?: string;
   contraindications: readonly string[];
   cautions: readonly string[];
   cautionGroups: GroupedCautions[] | null;
@@ -26,7 +27,7 @@ interface Props {
 const Texts = ({ items }: { items: readonly string[] }) => <ul>{items.map((text, i) => <li key={i}><ClinicalText text={text} /></li>)}</ul>;
 
 /** What the calculator shows, laid out for paper. It receives figures already formatted and calculates nothing. */
-export function CalculatorPrintSheet({ drugName, printedAt, rows, result, problems, arithmetic, alerts, thresholds, notes, contraindications, cautions, cautionGroups }: Props) {
+export function CalculatorPrintSheet({ drugName, printedAt, rows, result, problems, arithmetic, alerts, thresholds, notes, contraindicationsNote, contraindications, cautions, cautionGroups }: Props) {
   const { t, i18n } = useTranslation();
   const lang = activeLanguage(i18n.resolvedLanguage);
   return createPortal(
@@ -56,6 +57,7 @@ export function CalculatorPrintSheet({ drugName, printedAt, rows, result, proble
           </section>}
           <section data-testid="calc-print-contraindications">
             <h2>{t('drug.contraindications')}</h2>
+            {contraindicationsNote && <p><strong><ClinicalText text={contraindicationsNote} /></strong></p>}
             {contraindications.length > 0 ? <Texts items={contraindications} /> : <p><strong>{t('drug.contraindicationsNotListed')}</strong></p>}
           </section>
           {cautions.length > 0 && <section data-testid="calc-print-cautions">
