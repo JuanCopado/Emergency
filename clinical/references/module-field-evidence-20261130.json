@@ -31,7 +31,7 @@
    "module_id": "musculoskeletal-xray",
    "registry_primary_source": "NICE NG38 non-complex fractures; NICE CG124 hip fracture management; Emergency clinical-image workflow safety specification",
    "registry_status": "green",
-   "bullets": 10,
+   "bullets": 11,
    "dose_statements": 1,
    "cited": 0,
    "pending_evidence_fields": [
@@ -43,7 +43,7 @@
    "module_id": "chest-xray",
    "registry_primary_source": "ACR-SPR-STR Practice Parameter for the Performance of Chest Radiography",
    "registry_status": "green",
-   "bullets": 6,
+   "bullets": 7,
    "dose_statements": 0,
    "cited": 0,
    "pending_evidence_fields": [],
