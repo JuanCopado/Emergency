@@ -22,7 +22,7 @@ from pediatric_bolus_guards import BOLUS_GUARDS
 from pediatric_dose_cli import run, weight_argument
 
 TODAY = date(2026, 12, 23)
-UNGUARDED_BOLUS = "croup-dexamethasone-severe"
+UNGUARDED_BOLUS = "opioid-toxicity-naloxone-initial"
 MENINGITIS = "meningitis-ceftriaxone-ge2mo"
 IBUPROFEN = "pain-ibuprofen-po"
 

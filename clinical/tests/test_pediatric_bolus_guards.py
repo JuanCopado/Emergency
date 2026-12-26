@@ -27,12 +27,12 @@ calculate_with_selected_concentration = partial(dated_with_concentration, today=
 FENTANYL = "pain-fentanyl-intranasal"
 IBUPROFEN = "pain-ibuprofen-po"
 AGE_BAND_TEXT_ONLY = "urticaria-cetirizine-age-bands"  # stores no arithmetic dose
-NO_DECLARED_AGE = {
+# Reviewed on 25/12/2026: no source consulted prints an age limit that changes these doses.
+WEIGHT_ONLY = {
     "anaphylaxis-epinephrine-im", "hypoglycemia-dextrose10", "hyperkalemia-arrest-insulin",
     "hyperkalemia-arrest-dextrose10", "severe-hypokalemia-potassium", "hypomagnesemia-magnesium",
-    "acute-asthma-ipratropium", "rsi-ketamine", "rsi-rocuronium", "rsi-succinylcholine",
+    "rsi-ketamine", "rsi-rocuronium",
     "opioid-toxicity-naloxone-initial", "opioid-toxicity-naloxone-escalation",
-    "croup-dexamethasone-severe", "asthma-dexamethasone",
 }
 # Each band: youngest and oldest eligible birth dates, then the first ones outside.
 AGE_BANDS = (  # entry, band, dose or dose range for 10 kg
@@ -47,6 +47,12 @@ AGE_BANDS = (  # entry, band, dose or dose range for 10 kg
     ("asthma-prednisolone-6to11", ("2020-11-15", "2014-11-16", "2020-11-16", "2014-11-15"), [10, 20]),
     ("urticaria-cetirizine-6to11mo", ("2026-05-15", "2025-11-16", "2026-05-16", "2025-11-15"), 2.5),
     ("gastroenteritis-ondansetron-single-dose", ("2026-05-15", None, "2026-05-16", None), 1.5),
+    ("acute-asthma-ipratropium", ("2026-10-15", "2014-11-16", "2026-10-16", "2014-11-15"), 250),
+    ("rsi-succinylcholine-lt1", ("2026-10-15", "2025-11-16", "2026-10-16", "2025-11-15"), 20),
+    ("rsi-succinylcholine", ("2025-11-15", "2014-11-16", "2025-11-16", "2014-11-15"), [10, 20]),
+    ("rsi-succinylcholine-12to17", ("2014-11-15", "2008-11-16", "2014-11-16", "2008-11-15"), 10),
+    ("croup-dexamethasone-severe", ("2026-05-15", None, "2026-05-16", None), 6),
+    ("asthma-dexamethasone", ("2025-11-15", "2014-11-16", "2025-11-16", "2014-11-15"), [3, 6]),
 )
 
 
@@ -103,16 +109,78 @@ class BolusGuards(unittest.TestCase):
         result = calculate_with_selected_concentration(IBUPROFEN, 10, 20, context=born("2025-11-15"))
         self.assertAlmostEqual(result["volume_ml"], 5)
 
-    def test_every_entry_is_guarded_or_listed_as_declaring_no_age(self):
+    def test_every_entry_is_guarded_or_listed_as_weight_only(self):
         self.assertEqual({entry for entry, _band, _dose in AGE_BANDS}, set(BOLUS_GUARDS))
-        self.assertEqual(set(load_registry()) - set(BOLUS_GUARDS) - {AGE_BAND_TEXT_ONLY}, NO_DECLARED_AGE)
+        self.assertEqual(set(load_registry()) - set(BOLUS_GUARDS) - {AGE_BAND_TEXT_ONLY}, WEIGHT_ONLY)
 
-    def test_entries_without_a_declared_age_still_calculate_from_weight(self):
-        for entry in sorted(NO_DECLARED_AGE):
+    def test_weight_only_entries_still_calculate_without_dates(self):
+        for entry in sorted(WEIGHT_ONLY):
             with self.subTest(entry=entry):
                 result = calculate(entry, 10)
                 self.assertTrue("dose" in result or "dose_range" in result)
                 self.assertNotIn("eligibility", result)
+
+    def test_succinylcholine_has_exactly_one_dose_at_every_age(self):
+        entries = sorted(entry for entry in load_registry() if entry.startswith("rsi-succinylcholine"))
+        self.assertEqual(len(entries), 3)
+        for months in range(1, 18 * 12):
+            year, month = divmod(2026 * 12 + 10 - months, 12)
+            answers = []
+            for entry in entries:
+                try:
+                    answers.append(calculate(entry, 10, context=born(date(year, month + 1, 15).isoformat())))
+                except ValueError as error:
+                    self.assertIn("OUTSIDE_VERIFIED_AGE_SCOPE", str(error))
+            with self.subTest(months=months):
+                self.assertEqual(len(answers), 1)
+                expected = 20 if months < 12 else 10 if months >= 144 else [10, 20]
+                self.assertEqual(answers[0].get("dose", answers[0].get("dose_range")), expected)
+
+    def test_intubation_ranges_match_the_pediatric_airway_module(self):
+        module = (ROOT / "modules/procedures-pharmacology.md").read_text(encoding="utf-8")
+        airway = module.split("\n## pediatric-airway-rsi\n")[1].split("\n## ")[0]
+        for entry, printed, expected in (
+            ("rsi-ketamine", "ketamine **0.5--2 mg/kg IV**", [5, 20]),
+            ("rsi-rocuronium", "rocuronium **1.2--1.6 mg/kg IV**", [12, 16]),
+        ):
+            with self.subTest(entry=entry):
+                self.assertIn(printed, airway)
+                for shown, dose in zip(calculate(entry, 10)["dose_range"], expected, strict=True):
+                    self.assertAlmostEqual(shown, dose)
+
+    def test_magnesium_for_hypomagnesemia_never_exceeds_two_grams(self):
+        for weight, expected in ((10, [300, 500]), (40, [1200, 2000]), (41, [1230, 2000]), (70, [2000, 2000])):
+            with self.subTest(weight=weight):
+                self.assertEqual(calculate("hypomagnesemia-magnesium", weight)["dose_range"], expected)
+        administration = calculate("hypomagnesemia-magnesium", 10)["administration"]
+        for condition in ("over 2-4 h", "severe symptoms", "10 mg/kg/min"):
+            self.assertIn(condition, administration)
+
+    def test_corrected_doses_show_their_main_hazard(self):
+        dates = {entry: born(band[0]) for entry, band, _dose in AGE_BANDS}
+        for entry, hazard in (
+            ("hypomagnesemia-magnesium", "severe renal failure"),
+            ("rsi-ketamine", "marked dose reduction"), ("rsi-rocuronium", "do not recommend"), ("rsi-succinylcholine-lt1", "hyperkalaemi"),
+            ("rsi-succinylcholine", "hyperkalaemi"), ("rsi-succinylcholine-12to17", "hyperkalaemi"),
+        ):
+            with self.subTest(entry=entry):
+                self.assertIn(hazard, " ".join(calculate(entry, 10, context=dates.get(entry))["cautions"]))
+
+    def test_potassium_dose_is_never_shown_without_its_rate_and_indication(self):
+        result = calculate("severe-hypokalemia-potassium", 10)
+        self.assertEqual(result["dose"], 10)
+        self.assertIn("2 mmol/min", result["administration"])
+        self.assertIn("cardiac arrest", result["indication"])
+
+    def test_results_carry_the_stored_conditions_of_use(self):
+        dates = {entry: born(band[0]) for entry, band, _dose in AGE_BANDS}
+        for entry, stored in load_registry().items():
+            if entry == AGE_BAND_TEXT_ONLY:
+                continue
+            result = calculate(entry, 10, context=dates.get(entry))
+            for field in ("indication", "administration", "repeat", "frequency", "daily_limit", "cautions"):
+                with self.subTest(entry=entry, field=field):
+                    self.assertEqual(result.get(field), stored.get(field))
 
     def test_cli_needs_context_and_prints_no_dose_without_it(self):
         command = [sys.executable, str(ROOT / "scripts/pediatric_bolus_calculator.py"), IBUPROFEN, "10"]
