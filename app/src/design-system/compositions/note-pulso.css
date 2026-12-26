@@ -1,0 +1,10 @@
+/* Composition · clinical note under the Pulso theme: numbered section rail and flat header. Layout only. */
+@media screen {
+  [data-ds='pulso'] .ux-note-tabs { background: rgb(var(--c-bg)); border-bottom: 2px solid rgb(var(--c-fg)); }
+  [data-ds='pulso'] .ux-note-tablist { counter-reset: pul-tab; gap: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+  [data-ds='pulso'] .ux-note-tablist > button { counter-increment: pul-tab; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 0; padding-inline: 0.75rem; color: rgb(var(--c-muted)); background: transparent; font-weight: 700; box-shadow: none; }
+  [data-ds='pulso'] .ux-note-tablist > button::before { content: counter(pul-tab); content: counter(pul-tab) / ''; font-family: var(--ds-font-display); font-stretch: 70%; font-weight: 800; font-size: 1.25rem; line-height: 1; color: rgb(var(--c-muted) / 0.8); }
+  [data-ds='pulso'] .ux-note-tablist > button:hover { background: rgb(var(--ds-primary-tint)); color: rgb(var(--c-fg)); }
+  [data-ds='pulso'] .ux-note-tablist > button[aria-current='page']::before { color: rgb(var(--c-fg)); }
+  [data-ds='pulso'] .ux-note-header { border-width: 0 0 1px; border-radius: 0; padding-inline: 0; background: transparent; }
+}

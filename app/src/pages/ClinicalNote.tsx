@@ -1283,9 +1283,9 @@ function ClinicalNoteEditor(){
       <label><span className="label">{ui("Origem / transferência")}</span><input data-testid="note-origin" aria-label={ui("Origem")} className="input" value={origin} onChange={e=>{setOrigin(e.target.value);touch()}} placeholder={ui("Sem identificadores diretos")}/></label>
  </div>;
 
- return <div ref={workspaceRoot} className="space-y-4" data-testid="clinical-note-workspace">
-   <section className={card}>
-    <div className="flex flex-wrap items-center gap-2">
+ return <div ref={workspaceRoot} className="ux-note space-y-4" data-testid="clinical-note-workspace">
+   <section className={`${card} ux-note-header`}>
+    <div className="ux-note-title-row flex flex-wrap items-center gap-2">
       <h1 className="me-auto min-w-0 text-xl font-extrabold">{t('nav.clinicalNote')}</h1>
       <button type="button" className="btn-ghost !px-3" onClick={()=>{
         if(!draftSession.hasContent || window.confirm(t('noteDraft.discardConfirm'))) draftSession.reset();
@@ -1296,8 +1296,8 @@ function ClinicalNoteEditor(){
       <span className="chip !min-h-0 !px-2.5 !py-0.5 !text-xs">{clinicianReviewed?ui("Revisto pelo médico"):ui("Revisão pendente")}</span>
       <span className="chip !min-h-0 !px-2.5 !py-0.5 !text-xs">{assessment&&!diagnosticStale?ui("Apoio atualizado"):ui("Apoio pendente")}</span>
     </div>
-    <p id="note-number-policy" className="mt-2 text-xs text-muted">{ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.")}</p>
-    <p className="mt-1 text-xs font-semibold text-muted">{ui("A verificação automática é limitada. Reveja o texto e os ficheiros antes de aceitar ou exportar.")}</p>
+    <p id="note-number-policy" className="ux-note-help mt-2 text-xs text-muted">{ui("Entrada numérica: usa punto decimal (0.1), sin separadores de miles. La salida sigue el idioma seleccionado.")}</p>
+    <p className="ux-note-help mt-1 text-xs font-semibold text-muted">{ui("A verificação automática é limitada. Reveja o texto e os ficheiros antes de aceitar ou exportar.")}</p>
     <details className="mt-1" data-testid="note-details">
       <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-primary">{t('noteDraft.detailsTitle')}</summary>
       <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted">{ui("Nota clínica · episódio seudónimo")}</p>
@@ -1323,13 +1323,13 @@ function ClinicalNoteEditor(){
    {privacyStop&&<div role="alert" className="rounded-xl border border-danger bg-surface p-4 text-sm font-semibold text-danger">{ui("STOP: possível identificador direto no texto. Remova-o antes de análise/exportação.")}</div>}
    {apiError&&<div ref={errorElement} tabIndex={-1} role="alert" className="rounded-xl border border-danger bg-surface p-4 text-sm text-danger">{apiError}</div>}
 
-   <nav ref={tabsNav} className="overflow-x-auto" aria-label={ui("Secções da nota")}><div className="flex min-w-max gap-1 rounded-xl border border-border bg-surface p-1">
+   <nav ref={tabsNav} className="ux-note-tabs overflow-x-auto" aria-label={ui("Secções da nota")}><div className="ux-note-tablist flex min-w-max gap-1 rounded-xl border border-border bg-surface p-1">
     {tabs.map(([id,label])=><button key={id} data-testid={`note-tab-${id}`} onClick={()=>setTab(id)} className={`min-h-[44px] rounded-lg px-3 py-2 text-sm font-semibold ${tab===id?'bg-primary text-primary-fg':'text-muted hover:bg-surface-2'}`} aria-current={tab===id?'page':undefined}>{tabLabel(id,label)}{id==='mcdt'&&pending>0?` (${pending})`:''}</button>)}
    </div></nav>
 
-   <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
-     <div className="min-w-0">{content}</div>
-     <aside className={`${card} h-fit lg:sticky lg:top-24`} aria-label={ui("Timeline clínica")}>
+   <div className="ux-note-layout grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
+     <div className="ux-note-main min-w-0">{content}</div>
+     <aside className={`${card} ux-note-timeline h-fit lg:sticky lg:top-24`} aria-label={ui("Timeline clínica")}>
        <div className="flex items-center gap-2"><h2 className="font-bold">{ui("Timeline")}</h2><span className="chip ms-auto">{timeline.length}</span></div>
        <div className="mt-4 space-y-3 border-s border-border ps-4">
          {timelineItems.length?timelineItems.map((x,i)=><div key={i} className="relative text-sm"><span className="absolute -start-[21px] top-1.5 h-2 w-2 rounded-full bg-primary"/>{x.time_label&&<p className="text-xs font-semibold text-muted">{x.time_label}</p>}<p className="whitespace-pre-wrap break-words">{x.event}</p>{x.source&&<p className="mt-1 text-[11px] text-muted [overflow-wrap:anywhere]">{ui("Proveniência:")} {timelineSourceLabel(x.source)}</p>}</div>):<p className="text-sm text-muted">{ui("Sem eventos aceites ainda.")}</p>}

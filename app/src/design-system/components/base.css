@@ -1,0 +1,86 @@
+/* Design system · base recipes: page, typography, focus and the shared primitives of src/index.css
+   (.card .btn .btn-primary .btn-ghost .input .label .chip .section-title), radius and shadow utilities, icon stroke and
+   the legibility floor. Theme-agnostic: reads tokens only. Sizes never go below 12 px text. No @media print rule. */
+@media screen {
+  html[data-ds] { font-size: var(--ds-root-font-size); }
+  [data-ds] { color: rgb(var(--c-fg)); background-color: rgb(var(--c-bg)); }
+  html[data-ds] body { background: rgb(var(--c-bg)); }
+  /* Theme fonts cover Latin scripts; other languages keep the stack of tailwind.config.js. */
+  html[data-ds]:is(:lang(es), :lang(pt), :lang(en), :lang(de), :lang(fr), :lang(it), :lang(tr), :lang(id)) body,
+  [data-ds]:not(html):is(:lang(es), :lang(pt), :lang(en), :lang(de), :lang(fr), :lang(it), :lang(tr), :lang(id)) { font-family: var(--ds-font-body); }
+  [data-ds] :is(input, select, textarea, button) { font-family: inherit; }
+  /* Keyboard focus is not left under the fixed bottom navigation on small screens. */
+  @media (max-width: 1023px) {
+    html[data-ds] { scroll-padding-bottom: 88px; }
+  }
+  [data-ds] .max-w-6xl { max-width: var(--ds-page-max); }
+
+  /* Focus: always visible on keyboard navigation. */
+  [data-ds] :focus-visible {
+    outline: var(--ds-focus-width) solid rgb(var(--ds-focus-color));
+    outline-offset: var(--ds-focus-offset);
+  }
+
+  /* Shared primitives, restyled only under a managed theme. Sizes never go below 44 px targets / 12 px text. */
+  [data-ds] :is(.card, .shadow-card) { box-shadow: var(--ds-shadow-card); }
+  [data-ds] :is(.card, .rounded-2xl, .rounded-3xl) { border-radius: var(--ds-radius-card); }
+  [data-ds] :is(.rounded-xl, .rounded-lg, .rounded-md) { border-radius: var(--ds-radius-control); }
+  [data-ds] svg[viewBox='0 0 24 24'][stroke-linecap='round'] { stroke-width: var(--ds-icon-stroke); }
+  [data-ds] .btn,
+  [data-ds] .btn-primary,
+  [data-ds] .btn-ghost {
+    border-radius: var(--ds-radius-control);
+    font-weight: var(--ds-weight-action);
+    letter-spacing: 0;
+  }
+  [data-ds] .btn-primary:hover:not(:disabled) {
+    opacity: 1;
+    background: rgb(var(--ds-primary-strong));
+  }
+  [data-ds] .btn-ghost {
+    border-width: var(--ds-border-w-control);
+    border-color: rgb(var(--ds-ghost-border));
+  }
+  [data-ds] .btn-ghost:hover:not(:disabled) {
+    border-color: rgb(var(--ds-ghost-border-hover));
+    background: rgb(var(--ds-primary-tint));
+  }
+  /* Disabled actions stay readable (the former 50 % opacity fell below legibility) and clearly inactive. */
+  [data-ds] :is(.btn, .btn-primary, .btn-ghost):disabled {
+    opacity: 1;
+    cursor: not-allowed;
+    color: rgb(var(--c-muted));
+    background: rgb(var(--c-surface-2));
+    border: 1px dashed rgb(var(--ds-control-border));
+  }
+  [data-ds] .input {
+    border-width: var(--ds-border-w-control);
+    border-radius: var(--ds-radius-control);
+    border-color: rgb(var(--ds-control-border));
+  }
+  /* Placeholders stay AA-legible but must never read as an entered value: lighter and italic (Latin scripts). */
+  [data-ds] .input::placeholder {
+    color: rgb(var(--c-muted) / 0.85);
+    opacity: 1;
+    font-style: italic;
+  }
+  [data-ds] :is(:lang(ar), :lang(zh), :lang(ja), :lang(ko), :lang(hi)) .input::placeholder,
+  [data-ds]:is(:lang(ar), :lang(zh), :lang(ja), :lang(ko), :lang(hi)) .input::placeholder { font-style: normal; }
+  [data-ds] .input:focus {
+    border-color: rgb(var(--ds-focus-color));
+  }
+  [data-ds] .label {
+    font-weight: 600;
+  }
+  [data-ds] .section-title {
+    letter-spacing: var(--ds-tracking-label);
+  }
+  /* Legibility floor: no text under 12 px, whatever the density. */
+  [data-ds] [class~='!text-xs'] { font-size: max(0.75rem, 12px) !important; }
+  [data-ds] :is([class*='text-[9px]'], [class*='text-[10px]'], [class*='text-[11px]'], .section-title, .evidence-status-pill),
+  [data-ds] .text-xs:not([class*='sm:text-'], [class*='md:text-'], [class*='lg:text-']) { font-size: max(0.75rem, 12px); }
+  /* Windows high contrast: the current section keeps a non-colour indicator. */
+  @media (forced-colors: active) {
+    [data-ds] [aria-current='page'] { outline: 2px solid CanvasText; outline-offset: -2px; }
+  }
+}
