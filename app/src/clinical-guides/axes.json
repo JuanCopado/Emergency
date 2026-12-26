@@ -635,6 +635,18 @@
       "Exames, observação e seguimento"
     ]
   ],
+  "pediatric-fever-3-months-5-years": [
+    [
+      "Color de riesgo: rojo, ámbar o verde",
+      "Foco, deshidratación y signos de enfermedad grave",
+      "Fiebre de 5 días o más: valorar Kawasaki"
+    ],
+    [
+      "Cor de risco: vermelho, âmbar ou verde",
+      "Foco, desidratação e sinais de doença grave",
+      "Febre de 5 dias ou mais: avaliar Kawasaki"
+    ]
+  ],
   "bronchiolitis": [
     [
       "Edad, apneas y alimentación",

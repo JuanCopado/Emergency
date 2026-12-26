@@ -1068,6 +1068,31 @@
     "days": 30,
     "pending": 4
   },
+  "pediatric-fever-3-months-5-years": {
+    "es": [
+      "¿Algún signo rojo: color anormal, no despierta, quejido, exantema que no blanquea, rigidez de nuca o crisis?",
+      "Derivar con urgencia a pediatría. Si hay choque, no despierta o se sospecha meningococo, tratar sin esperar las pruebas.",
+      "Buscar signos ámbar y foco, incluida la orina. Con 5 días o más de fiebre, valorar enfermedad de Kawasaki. Explicar cuándo volver."
+    ],
+    "pt": [
+      "Algum sinal vermelho: cor anormal, não acorda, gemido, exantema que não desaparece à pressão, rigidez da nuca ou convulsão?",
+      "Referenciar com urgência à pediatria. Em choque, se não acorda ou perante suspeita de meningococo, tratar sem aguardar os exames.",
+      "Procurar sinais âmbar e foco, incluindo a urina. Com 5 ou mais dias de febre, avaliar doença de Kawasaki. Explicar quando voltar."
+    ],
+    "scores": [],
+    "related": [
+      "pediatric-sepsis",
+      "pediatric-cns-infection",
+      "febrile-infant-0-90-days"
+    ],
+    "reference": "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations",
+    "extra": null,
+    "access": "document",
+    "checked": "2026-12-26",
+    "days": 30,
+    "pending": 0,
+    "consulted": "26/12/2026"
+  },
   "bronchiolitis": {
     "es": [
       "¿Apneas, agotamiento, hipoxemia persistente o ingesta insuficiente?",

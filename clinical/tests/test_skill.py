@@ -448,7 +448,7 @@ class ModularCoreTests(unittest.TestCase):
     def test_every_manifest_module_resolves(self):
         manifest, errors = validate(ROOT)
         self.assertEqual(errors, [])
-        self.assertEqual(len(manifest), 131)
+        self.assertEqual(len(manifest), 132)
         for module_id in manifest:
             self.assertIn(f"\n## {module_id}\n", load(ROOT, module_id))
 
@@ -6469,10 +6469,10 @@ class ModularCoreTests(unittest.TestCase):
     def test_v139_diagnostic_coverage_audit(self):
         result=audit_clinical_note_diagnostic_coverage()
         self.assertEqual(result['status'],'PASS',result)
-        self.assertEqual(result['module_count'],131)
+        self.assertEqual(result['module_count'],132)
         self.assertEqual(result['diagnostic_rule_count'],92)
         self.assertEqual(result['covered_or_routed_count'],116)
-        self.assertEqual(result['allowed_non_diagnostic_count'],16)
+        self.assertEqual(result['allowed_non_diagnostic_count'],17)
         self.assertEqual(result['unexpected_uncovered'],[])
         self.assertEqual(result['stale_allowed'],[])
 
