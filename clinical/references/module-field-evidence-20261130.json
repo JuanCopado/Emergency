@@ -1713,7 +1713,7 @@
    "module_id": "headache-sah",
    "registry_primary_source": "AHA/ASA aneurysmal subarachnoid hemorrhage guideline, ESO/EANS/ESMINT 2026 aneurysmal subarachnoid hemorrhage guideline and ACEP acute headache policy",
    "registry_status": "green",
-   "bullets": 14,
+   "bullets": 15,
    "dose_statements": 7,
    "cited": 5,
    "pending_evidence_fields": [
