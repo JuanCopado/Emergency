@@ -264,6 +264,11 @@
     "Évaluer état général et foyer",
     "Choisir le parcours infectieux selon l’âge"
   ],
+  "pediatric-fever-3-months-5-years": [
+    "Classer le risque : rouge, orange ou vert",
+    "Rechercher un foyer, une déshydratation et des signes de gravité",
+    "Fièvre de 5 jours ou plus : évoquer une maladie de Kawasaki"
+  ],
   "bronchiolitis": [
     "Évaluer apnées et travail respiratoire",
     "Vérifier prises alimentaires et hydratation",

@@ -4,8 +4,8 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "b06e67c4407f33774f5319989a8720fc60b4f8bd963faa971f7d3d9f076b665c",
-      "bytes_lf": 18482
+      "sha256_lf": "4bc00009e597644adcb42984032eda494f81f48243e4c4fe437da02cc8e62176",
+      "bytes_lf": 18710
     },
     "clinical/modules/cardiovascular.md": {
       "sha256_lf": "13fcb894d07b8f623fd5e7d3787d801fd9ef437f846ab1595f0a037aa0e28310",
@@ -48,8 +48,8 @@
       "bytes_lf": 588443
     },
     "clinical/modules/special-populations.md": {
-      "sha256_lf": "9159e82316de4dbae6d0c0552e4f2f56e9b7251bc0945265442e4824f4f9ac72",
-      "bytes_lf": 674198
+      "sha256_lf": "ad23fe462b84b0246ec382b62abbccedd94aea6d763869d730e670c706389a4c",
+      "bytes_lf": 692594
     },
     "clinical/modules/trauma-surgical.md": {
       "sha256_lf": "c9944c5498421dfa5dc06a83d683b18420fa5d1931e50a50f7c621922438eacd",
@@ -80,16 +80,16 @@
       "bytes_lf": 2248
     },
     "clinical/references/evidence-registry.json": {
-      "sha256_lf": "ee1f8d6d010ccd4207c2b54f45a492281e78fa7d5d6e70f38d49c391687cde1e",
-      "bytes_lf": 361675
+      "sha256_lf": "afb72b63652f99875365e9d7cce3298168e08e63110545f022e1a740b4f1cb9f",
+      "bytes_lf": 362488
     },
     "clinical/references/evidence-sources.json": {
-      "sha256_lf": "aa73bb42b5b6928dd21485ef0c4ee8ae7e4c7cb267a2a8abc160ca1c2c2da9da",
-      "bytes_lf": 253480
+      "sha256_lf": "ac7d1ebe68ee94feb195032152d254f8bbe6915c847946296625e752b5324bee",
+      "bytes_lf": 254366
     },
     "clinical/references/module-index.md": {
-      "sha256_lf": "1e06e639bb7e89487b4ac6dfbdc4ea534ef1f2cf59f161eb75f937657ac52301",
-      "bytes_lf": 18781
+      "sha256_lf": "6471bdd76ba0078e0f00780fa4d9bfbd8bac127e34ed2c8532c5051453aea602",
+      "bytes_lf": 18853
     },
     "clinical/references/owner-decisions-2026-11-27.json": {
       "sha256_lf": "97c888151f9b224af5b29fbf307051a4b8f987221e420fb413f89c0a5baae489",

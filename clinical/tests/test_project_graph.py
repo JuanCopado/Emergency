@@ -67,7 +67,7 @@ class ProjectGraphTests(unittest.TestCase):
         module_sources = source_doc["module_sources"]
         registry = json.loads((CLINICAL_ROOT / "references/evidence-registry.json").read_text(encoding="utf-8"))["modules"]
         self.assertEqual(set(module_sources), set(registry))
-        self.assertEqual(len(module_sources), 131)
+        self.assertEqual(len(module_sources), 132)
         self.assertTrue(all(module_sources.values()))
 
     def test_graph_is_deterministic_and_does_not_promote_evidence(self):

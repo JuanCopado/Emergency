@@ -453,6 +453,7 @@ El estado green/yellow corresponde al registro de evidencia, no a una declaraci√
 | `pediatric-electrolyte-emergencies` | `modules/special-populations.md` | green |
 | `pediatric-blood-transfusion-major-hemorrhage` | `modules/special-populations.md` | green |
 | `febrile-infant-0-90-days` | `modules/special-populations.md` | green |
+| `pediatric-fever-3-months-5-years` | `modules/special-populations.md` | green |
 | `bronchiolitis` | `modules/special-populations.md` | green |
 | `croup` | `modules/special-populations.md` | green |
 | `pediatric-dehydration-shock` | `modules/special-populations.md` | green |

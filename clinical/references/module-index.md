@@ -225,3 +225,4 @@ bundle; `scripts/validate_modules.py` enforces that invariant.
 
 | clinical-note-diagnostic-support | `modules/documentation-governance.md` |
 | final-human-review-gate | `modules/documentation-governance.md` |
+| pediatric-fever-3-months-5-years | `modules/special-populations.md` |

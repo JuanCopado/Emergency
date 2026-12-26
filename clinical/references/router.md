@@ -106,6 +106,7 @@ each changes immediate decisions; do not load an entire category.
 
 ## Special populations
 - infant ≤90 days with fever ≥38.0°C or unexplained hypothermia -> febrile-infant-0-90-days + pediatric-emergencies + empiric-antibiotics; if ill-appearing add sepsis-shock and urgent neonatal/pediatric escalation
+- child from 3 months to 5 years with fever, with or without apparent source, or fever for 5 days or longer (suspected Kawasaki disease) -> pediatric-fever-3-months-5-years + pediatric-emergencies; add pediatric-sepsis, pediatric-shock or pediatric-cns-infection when supported
 - infant/child <2 years with typical first-episode bronchiolitis -> bronchiolitis + pediatric-emergencies; add acute-respiratory-failure for respiratory failure
 - barky cough/stridor consistent with croup -> croup + pediatric-emergencies; add airway-rsi only for airway intervention
 - pediatric dehydration, gastroenteritis with dehydration, IV fluid selection/rate, maintenance or deficit calculation -> pediatric-dehydration-shock + pediatric-iv-fluid-therapy + pediatric-emergencies + pediatric-emergency-medications; add pediatric-shock, sepsis-shock, diabetic-ketoacidosis-hhs, trauma-major-hemorrhage or cardiogenic-shock when supported
