@@ -6,9 +6,9 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2197,
+  "dose_statements": 2200,
   "cited": 686,
-  "pending_fields": 1511,
+  "pending_fields": 1514,
   "by_support": {
    "all_cited_in_bullet": 9,
    "module_primary_source_only": 98,
@@ -755,8 +755,8 @@
    "module_id": "pediatric-cns-infection",
    "registry_primary_source": "WHO meningitis guideline 2025 + NICE NG240 2024 + RCH/PIC Meningitis and encephalitis current",
    "registry_status": "green",
-   "bullets": 30,
-   "dose_statements": 24,
+   "bullets": 33,
+   "dose_statements": 27,
    "cited": 1,
    "pending_evidence_fields": [
     "Timing: RCH advises antibiotics within **30 min of the decision to treat**; NICE NG240 requires IV antibiotics **within 1 h of hospital arrival**. If LP is contraindicated or delayed >30 min, treat first. A normal CT doe",
@@ -781,7 +781,10 @@
     "**3O-CN16 | RCH (last updated October 2024) | Australia; monitoring, isolation and disposition | children with meningitis or encephalitis | ungraded | printed p. web page, not paginated / PDF p. 4, 5; 3O_O06_RCH_MENINGIT",
     "**3O-CN17 | UK Joint Societies encephalitis 2026, Journal Pre-proof | United Kingdom; cerebral oedema, deterioration and aciclovir toxicity | children up to and including 16 years | grades per item | printed p. 50, 53 / ",
     "**3O-CN18 | NICE NG240, 19 March 2024 | United Kingdom; antibiotic timing, lumbar puncture and imaging | people with suspected bacterial meningitis; not babies up to and including 28 days corrected gestational age, nor p",
-    "**3O-CN19 | NICE NG240, 19 March 2024 | United Kingdom; dexamethasone and other corticosteroids | bacterial meningitis over 3 months of age, with a separate branch from 28 days to 3 months; meningococcal disease; same ex"
+    "**3O-CN19 | NICE NG240, 19 March 2024 | United Kingdom; dexamethasone and other corticosteroids | bacterial meningitis over 3 months of age, with a separate branch from 28 days to 3 months; meningococcal disease; same ex",
+    "**3O-CN20 | UKHSA, guidance for public health management of meningococcal disease, updated November 2026 | United Kingdom; single antibiotic dose before hospital | children with suspected meningococcal infection; age ban",
+    "**3O-CN21 | NICE NG240, 19 March 2024 | United Kingdom; antibiotics before hospital, and in hospital for meningococcal disease | people with suspected bacterial meningitis or meningococcal disease; for newborn babies NIC",
+    "**3O-CN22 | UK product labels, Genus 600 mg vial (21 April 2026) and Bowmed 600 mg vial (24 March 2026); Spanish product label, Penilevel (June 2025) | United Kingdom and Spain; benzylpenicillin sodium, units and prepara"
    ],
    "field_support": "module_primary_source_only"
   },
