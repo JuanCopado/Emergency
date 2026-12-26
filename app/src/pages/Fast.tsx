@@ -215,6 +215,7 @@ export default function Fast() {
             )}
             {resolution.doseRewrite && <p className="mt-3 text-sm font-semibold" role="alert" data-testid="fast-dose-rewrite">{therapyCopy.flowDoseRewrite}</p>}
             {resolution.weightUnread && <p className="mt-3 text-sm font-semibold" role="alert" data-testid="fast-weight-rewrite">{unreadNumberText(i18n.resolvedLanguage)}</p>}
+            {resolution.doseUnread && !resolution.weightUnread && <p className="mt-3 text-sm font-semibold" role="alert" data-testid="fast-dose-unread">{unreadNumberText(i18n.resolvedLanguage)}</p>}
             {resolution.weightOutOfRange && <p className="mt-3 text-sm font-semibold" role="note" data-testid="fast-weight-range">{c.weightOutOfRange}</p>}
             {resolution.allergyMentions.length > 0 && <p className="mt-2 text-sm font-semibold" role="alert" data-testid="fast-allergy-mention">{fill(c.allergyMention, { items: resolution.allergyMentions.join(', ') })}</p>}
             {resolution.negated.length > 0 && <p className="mt-2 text-sm" role="note">{fill(c.negated, { items: items(resolution.negated) })}</p>}
