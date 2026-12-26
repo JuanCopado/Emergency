@@ -6,9 +6,9 @@
  "totals": {
   "modules": 132,
   "with_dose_statements": 106,
-  "dose_statements": 2184,
-  "cited": 684,
-  "pending_fields": 1500,
+  "dose_statements": 2189,
+  "cited": 685,
+  "pending_fields": 1504,
   "by_support": {
    "all_cited_in_bullet": 9,
    "module_primary_source_only": 97,
@@ -1197,8 +1197,8 @@
    "module_id": "febrile-infant-0-90-days",
    "registry_primary_source": "CPS well-appearing febrile infants≤90days",
    "registry_status": "green",
-   "bullets": 19,
-   "dose_statements": 16,
+   "bullets": 21,
+   "dose_statements": 18,
    "cited": 2,
    "pending_evidence_fields": [
     "Scope: infant ≤90 days with documented rectal temperature ≥38.0 °C at home or in care, or temperature <36.0 °C/ill appearance. This pathway is for a previously healthy, term, well-appearing infant only; prematurity, sign",
@@ -1214,7 +1214,9 @@
     "**3O-FI07 | CPS 2026 (updated April 2026) | Canada; neurological signs and CSF reading | febrile infants ≤90 days | ungraded | printed p. web page, not paginated / PDF p. 3, 7; 3O_O05_CPS_FEBRIL_2026.pdf:** LP should not",
     "**3O-FI08 | CPS 2026 (updated April 2026) | Canada; HSV risk | infants at risk of HSV; score derived in infants ≤60 days | ungraded | printed p. web page, not paginated / PDF p. 6; 3O_O05_CPS_FEBRIL_2026.pdf:** Invasive ",
     "**3O-FI09 | CPS 2026 (updated April 2026) | Canada; empiric antimicrobials 0 to 28 days | infants ≥37 weeks gestation, by post-natal age | ungraded | printed p. web page, not paginated / PDF p. 5; 3O_O05_CPS_FEBRIL_2026.",
-    "**3O-FI10 | CPS 2026 (updated April 2026) | Canada; empiric antimicrobials 29 to 90 days | infants ≥37 weeks gestation, by post-natal age | ungraded | printed p. web page, not paginated / PDF p. 5; 3O_O05_CPS_FEBRIL_2026"
+    "**3O-FI10 | CPS 2026 (updated April 2026) | Canada; empiric antimicrobials 29 to 90 days | infants ≥37 weeks gestation, by post-natal age | ungraded | printed p. web page, not paginated / PDF p. 5; 3O_O05_CPS_FEBRIL_2026",
+    "**3O-FI11 | NICE NG143, 7 November 2019 (page updated 26 November 2021) | UK; temperature route, investigations and lumbar puncture | infants younger than 3 months with fever | ungraded | printed p. web page, not paginat",
+    "**3O-FI12 | NICE NG143, 7 November 2019 (page updated 26 November 2021; bolus volume lowered from 20 to 10 mL/kg in October 2022) | UK; parenteral antibiotics, aciclovir and shock | infants younger than 3 months with fev"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1337,9 +1339,9 @@
    "module_id": "pediatric-status-epilepticus",
    "registry_primary_source": "HSE National Clinical Guideline pediatric status epilepticus; ERC pediatric life support detailed guideline; RCUK pediatric emergency algorithms/resources",
    "registry_status": "green",
-   "bullets": 23,
-   "dose_statements": 19,
-   "cited": 8,
+   "bullets": 26,
+   "dose_statements": 22,
+   "cited": 9,
    "pending_evidence_fields": [
     "Convulsive status: generalized convulsion >=5 min or recurrent seizures without recovery. Time seizure; ABC, lateral position/suction, oxygen/continuous SpO2 and cardiorespiratory monitoring, bedside glucose, temperature",
     "**HSE 2025 glucose gate:** if bedside glucose is **<2.6 mmol/L**, give **10% glucose 3 mL/kg** and recheck glucose in **10 min**, while continuing seizure management. Other sources print other thresholds: ERC in 3J-EM13 ",
@@ -1351,7 +1353,9 @@
     "**3P-SE02 | RCUK V6, February 2026 | UK; status epilepticus, first-line benzodiazepines compared with the HSE bullets | children (no age limits printed on these pages) | ungraded | printed p. not paginated / PDF p. 12; 3",
     "**3P-SE04 | RCUK V6, February 2026 | UK; status epilepticus, second and third line compared with the HSE sequence | children (no age limits printed on these pages) | ungraded | printed p. not paginated / PDF p. 12; 3G_G0",
     "**3P-SE05 | RCUK 2025 guideline | UK; status epilepticus, text recommendations, infusion times and anaesthesia deadline | children (no age limits printed on these pages) | ungraded | printed p. web page, not paginated / ",
-    "**3P-SE10 | UK label Buccolam, SmPC revised 07/10/2024, web page read 25/12/2026 | UK; buccal midazolam oromucosal solution, this product | infants from 3 months, children, adolescents and adults with prolonged acute con"
+    "**3P-SE10 | UK label Buccolam, SmPC revised 07/10/2024, web page read 25/12/2026 | UK; buccal midazolam oromucosal solution, this product | infants from 3 months, children, adolescents and adults with prolonged acute con",
+    "**3P-SE11 | NICE NG217, 27 April 2022 (page updated 5 August 2026) | UK; convulsive status epilepticus, first line and second dose | children, young people and adults; no lower age limit printed on this page | ungraded |",
+    "**3P-SE13 | NICE NG217, 27 April 2022 (page updated 5 August 2026) | UK; repeated, cluster and prolonged seizures, and plan after the episode | children, young people and adults; no lower age limit printed on this page |"
    ],
    "field_support": "module_primary_source_only"
   },
