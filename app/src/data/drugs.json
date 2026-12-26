@@ -250,9 +250,10 @@
         "Off-label in Spain (IV infusion in shock): the label of Adrenalina B. Braun 1 mg/mL (CIMA 68552) contains no continuous intravenous infusion regimen; for Adrenalina Basi 1 mg/mL (CIMA 89175) only the indications section was reviewed, and it does not include infusion in shock. Use as a vasopressor/inotropic infusion requires explicit physician indication, an institutional protocol and continuous hemodynamic monitoring. In Portugal and other jurisdictions the regulatory status is pending verification in the local product label (do not extrapolate).",
         "The US label (Adrenalin, revised 6/2026) lists no contraindications. The Spanish labels reviewed are not authorized for continuous infusion in shock."
       ],
+      "contraindicationsNote": "In life-threatening emergencies, contraindications are relative (Spanish labels Ethypharm, CIMA 85059, 06/2026, and Basi, CIMA 89175, 07/2023).",
       "contraindications": [
-        "In life-threatening emergencies, contraindications are relative (Spanish labels Ethypharm, CIMA 85059, 06/2026, and Basi, CIMA 89175, 07/2023).",
         "Hypersensitivity to epinephrine, sympathomimetics or any of the excipients. The presence of sulfites does not prevent its use in an emergency (Spanish label B. Braun).",
+        "Do not use if the solution is discolored (Spanish label Ethypharm).",
         "The Spanish label B. Braun (CIMA 68552, 11/2019) also lists: heart failure or cardiac dilatation, coronary insufficiency and most arrhythmias; generally, hyperthyroidism and severe hypertension; pheochromocytoma (avoid); organic brain lesions; angle-closure glaucoma; anesthesia with cyclopropane or halogenated hydrocarbons such as chloroform or trichloroethylene (avoid; extreme caution with halothane); and childbirth. It states that in extremely serious situations there are no absolute contraindications."
       ],
       "workedExamples": [

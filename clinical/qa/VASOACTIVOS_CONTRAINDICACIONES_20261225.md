@@ -2,17 +2,18 @@
 
 CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
 
-Decisión del propietario, 25/12/2026, 18:35 (Bogotá): propuestas CV-0 a CV-5 aceptadas; PR en borrador en canon y app. La fusión no está autorizada.
+Decisión del propietario, 25/12/2026, 18:35 (Bogotá): propuestas CV-0 a CV-5 aceptadas; PR en borrador en canon y app. Fusión autorizada por el propietario el 25/12/2026, 19:51 (Bogotá), solo si la nueva auditoría no deja salvedades mayores causadas por el cambio y la CI acaba en verde.
 
 - Antes, la calculadora decía «no recogidas» para noradrenalina, adrenalina, vasopresina, dobutamina y dopamina. Ahora muestra su lista. Otros diez fármacos siguen sin lista y con ese aviso.
 - CV-0: manda la ficha española, con el país escrito. Que las fichas de EE. UU. de Levophed y Adrenalin no recojan ninguna se dice aparte, como precaución.
 - CV-1, noradrenalina: lista común; aparte, lo que añaden solo algunas fichas.
 - CV-2, adrenalina: primero, que en una emergencia vital son relativas; la lista de B. Braun (2019) va aparte, con nombre y fecha.
+- Ampliación, decisión del propietario del 25/12/2026, 19:51 (Bogotá), tras la auditoría: se añade «no utilizar si la solución está descolorida» (Ethypharm, 4.3), y la regla de emergencia se muestra como aviso, sin la cruz roja, en la calculadora, la ficha del fármaco y la hoja impresa.
 - CV-3, vasopresina: hipersensibilidad; el vial multidosis de EE. UU. añade el clorobutanol.
 - CV-4, dobutamina: cinco puntos generales. La lista de la prueba de esfuerzo no se muestra, y se dice.
 - CV-5, dopamina: redacción de la ficha de Basi. El canon anota la diferencia con la de Grifols.
 - Dos fechas del canon corregidas: Vasostrict, revisada 2/2023, y dopamina Hospira, revisada 9/2023. Las que figuraban eran las de actualización de la página de DailyMed.
-- 19 textos en 14 idiomas; las traducciones son borradores automáticos sin revisión médica (`machine_draft_unreviewed`).
+- 20 textos en 14 idiomas; las traducciones son borradores automáticos sin revisión médica (`machine_draft_unreviewed`).
 - No cambian dosis, preparaciones, concentraciones, fórmulas ni límites.
 
 Fuentes, leídas en su texto literal el 25/12/2026. CIMA (AEMPS), apartado 4.3, presentaciones comercializadas:
