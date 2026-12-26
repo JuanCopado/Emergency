@@ -95,6 +95,10 @@ function DrugDetailView({ drug }: { drug: Drug }) {
         {drug.contraindications.length > 0 && (
           <>
             <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wide text-danger">{t('drug.contraindications')}</h3>
+            {drug.contraindicationsNote && <p className="mb-2 flex gap-2 text-sm font-semibold text-warn" data-testid="drug-contraindications-note">
+              <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
+              <ClinicalText text={drug.contraindicationsNote} />
+            </p>}
             <ul className="mb-3 space-y-2 text-sm">
               {drug.contraindications.map((c, i) => (
                 <li key={i} className="flex gap-2">
