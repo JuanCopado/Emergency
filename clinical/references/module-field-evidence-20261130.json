@@ -2927,7 +2927,7 @@
   {
    "module_id": "pediatric-fever-3-months-5-years",
    "registry_primary_source": "NICE NG143 Fever in under 5s: assessment and initial management",
-   "registry_status": "yellow",
+   "registry_status": "green",
    "bullets": 11,
    "dose_statements": 8,
    "cited": 1,

@@ -22,7 +22,7 @@
       "medication-selection-safety",
       "ecg-pocus-integration"
     ],
-    "reference_only_pending_owner_review": [
+    "reference_only_not_routed": [
       "pediatric-fever-3-months-5-years"
     ],
     "governance_and_note_infrastructure": [

@@ -105,14 +105,14 @@ class FebrileChildTest(unittest.TestCase):
                 self.assertIn(phrase, row)
             self.assertNotIn("heart rate", row.lower())  # the catalogue script reads "heart" as the HEART score
 
-    def test_module_is_reachable_and_not_promoted(self) -> None:
+    def test_module_is_reachable_and_accepted_as_reference(self) -> None:
         router = (ROOT / "references/router.md").read_text(encoding="utf-8")
         self.assertRegex(router, rf"3 months to 5 years.*-> {MODULE} \+ pediatric-emergencies")
         entry = json.loads((ROOT / "references/evidence-registry.json").read_text(encoding="utf-8"))["modules"][MODULE]
-        self.assertEqual(entry["status"], "yellow")
+        self.assertEqual(entry["status"], "green")
         catalog = json.loads((ROOT / "references/protocol-coverage-catalog-20261130.json").read_text(encoding="utf-8"))
         self.assertEqual([m["populations"] for m in catalog["modules"] if m["module_id"] == MODULE], [["pediatric"]])
-        self.assertIn("owner", entry["note"].lower())
+        self.assertIn("accepted by the owner as reference on 2026-12-26 (NICE-PED-05 and NICE-PED-06)", entry["note"])
 
 
 if __name__ == "__main__":

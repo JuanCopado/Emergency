@@ -8,7 +8,7 @@ El propietario respondió «Si» el 26/12/2026 (~17:42Z) a esta pregunta:
 
 > ¿Aceptas las líneas de fiebre y de estado epiléptico del PR 421, y que prepare en otro PR en borrador la fiebre sin foco de 3 meses a 5 años con la sospecha de Kawasaki? Puedes responder «sí a todo» o indicar cuáles no.
 
-De ahí sale NICE-PED-04, registrada en #209/8099347788. Autoriza a preparar este borrador. No autoriza fusionar, ni aprueba el módulo ni ninguna dosis.
+De ahí sale NICE-PED-04, registrada en #209/8099347788. Autoriza a preparar este borrador. No autoriza fusionar ni aprueba ninguna dosis. La aceptación del módulo consta en «Respuesta».
 
 ## Fuente
 
@@ -35,7 +35,7 @@ Página web oficial de recomendaciones, leída entera el 26/12/2026 (UTC). No se
 | 3O-FC09 | Ingreso, alta y consejos para casa |
 | 3O-FC10 | Antitérmicos: cuándo y cómo, sin dosis |
 
-- **Estado amarillo** hasta la respuesta del propietario. Está fuera del motor diagnóstico de notas: solo se consulta.
+- **Estado verde de referencia**, no asistencial, desde la respuesta del propietario. Está fuera del motor diagnóstico de notas: solo se consulta.
 - No cambia ninguna frase ni dosis de otro módulo. Por debajo de 3 meses, y hasta los 90 días, sigue mandando `febrile-infant-0-90-days`.
 - La app muestra el módulo en inglés, con título, ejes y resumen de decisión en español y portugués.
 - La ficha de la app imprimía «Consulta bibliográfica · 03/12/2026» para todos los módulos. En este muestra su fecha real; en los demás no cambia.
@@ -69,4 +69,9 @@ En local, sobre el texto final: 230 archivos de prueba clínicos (2879 pruebas) 
 
 ## Respuesta
 
-Pendiente.
+El propietario respondió «sí a todo» el 26/12/2026 (Bogotá), registrado en #209/8103576134:
+
+- **NICE-PED-05, aceptada:** módulo como referencia; pasa de amarillo a verde.
+- **NICE-PED-06, aceptada:** 3O-FC08 solo como sospecha y derivación.
+
+No autoriza fusionar este PR. No es validación clínica ni autorización asistencial.

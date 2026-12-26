@@ -3850,8 +3850,8 @@
       "primary_source_url": "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations",
       "stored_version": "7 November 2019; page updated 26 November 2021; web page read 2026-12-26",
       "last_checked": "2026-12-26",
-      "status": "yellow",
-      "note": "New module, reference only: pending the owner's review of its content (NICE-PED-04, commissioned on 2026-12-26). Single source; NICE dates most of the investigation and treatment recommendations to 2007 and decided on 2025-04-30 not to update them. Kawasaki disease: suspicion only; AHA 2024 and CPS 2026 not read. No drug dose. CLINICALLY_PENDING."
+      "status": "green",
+      "note": "Reference only: commissioned by the owner (NICE-PED-04) and accepted by the owner as reference on 2026-12-26 (NICE-PED-05 and NICE-PED-06). Single source; NICE dates most of the investigation and treatment recommendations to 2007 and decided on 2025-04-30 not to update them. Kawasaki disease: suspicion only; AHA 2024 and CPS 2026 not read. No drug dose. CLINICALLY_PENDING."
     },
     "bronchiolitis": {
       "priority": "high",
