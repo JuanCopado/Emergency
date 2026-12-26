@@ -4,8 +4,8 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "b5e66f9c2f35fcd2ef218e1f7b8025f625429323e667a5be65bb0a496ed96f1e",
-      "bytes_lf": 18210
+      "sha256_lf": "4bc00009e597644adcb42984032eda494f81f48243e4c4fe437da02cc8e62176",
+      "bytes_lf": 18710
     },
     "clinical/modules/cardiovascular.md": {
       "sha256_lf": "13fcb894d07b8f623fd5e7d3787d801fd9ef437f846ab1595f0a037aa0e28310",
@@ -24,8 +24,8 @@
       "bytes_lf": 122724
     },
     "clinical/modules/documentation-governance.md": {
-      "sha256_lf": "688befc192106a8c0d56a47fe7b6c371c4c9e26a591c39d9b9b02bbc3ea9c733",
-      "bytes_lf": 7902
+      "sha256_lf": "42f6cea765aee85d675ded07f06186a90c7894317dedc10a4fae7785701dc833",
+      "bytes_lf": 10813
     },
     "clinical/modules/image-modalities.md": {
       "sha256_lf": "5a5f7c6afbeb94e3e05962f81784009e9585db9bbe54791d6bb8a5ac5299074c",
@@ -48,8 +48,8 @@
       "bytes_lf": 588443
     },
     "clinical/modules/special-populations.md": {
-      "sha256_lf": "c374f9183728968c977ef734d4dea7c36167b8e67b57ff161a0f1802095724fe",
-      "bytes_lf": 681673
+      "sha256_lf": "ad23fe462b84b0246ec382b62abbccedd94aea6d763869d730e670c706389a4c",
+      "bytes_lf": 692594
     },
     "clinical/modules/trauma-surgical.md": {
       "sha256_lf": "c9944c5498421dfa5dc06a83d683b18420fa5d1931e50a50f7c621922438eacd",
@@ -80,12 +80,12 @@
       "bytes_lf": 2248
     },
     "clinical/references/evidence-registry.json": {
-      "sha256_lf": "c65cbcd627fc2ec16ac90c534496f57a4afe7ed0be1216383eaa3d7934fb149f",
-      "bytes_lf": 362204
+      "sha256_lf": "afb72b63652f99875365e9d7cce3298168e08e63110545f022e1a740b4f1cb9f",
+      "bytes_lf": 362488
     },
     "clinical/references/evidence-sources.json": {
-      "sha256_lf": "933f3111e01daad0bba1e1f05d5d3181f9e5cdb175c3f586a380a53e37a98dab",
-      "bytes_lf": 254082
+      "sha256_lf": "ac7d1ebe68ee94feb195032152d254f8bbe6915c847946296625e752b5324bee",
+      "bytes_lf": 254366
     },
     "clinical/references/module-index.md": {
       "sha256_lf": "6471bdd76ba0078e0f00780fa4d9bfbd8bac127e34ed2c8532c5051453aea602",
