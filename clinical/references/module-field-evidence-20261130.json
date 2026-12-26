@@ -5,14 +5,14 @@
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
   "modules": 132,
-  "with_dose_statements": 105,
-  "dose_statements": 2178,
+  "with_dose_statements": 106,
+  "dose_statements": 2183,
   "cited": 684,
-  "pending_fields": 1494,
+  "pending_fields": 1499,
   "by_support": {
    "all_cited_in_bullet": 9,
-   "module_primary_source_only": 96,
-   "no_dose_statements": 26,
+   "module_primary_source_only": 97,
+   "no_dose_statements": 25,
    "no_module_text": 1
   }
  },
@@ -710,11 +710,13 @@
    "module_id": "pediatric-emergencies",
    "registry_primary_source": "ERC/RCUK PLS2025; RCUK resource folderJan2026",
    "registry_status": "green",
-   "bullets": 3,
-   "dose_statements": 0,
+   "bullets": 8,
+   "dose_statements": 1,
    "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "pending_evidence_fields": [
+    "**3T-EM03 | Routing of this module, 25/12/2026 | this module; where each emergency is written | children | ungraded | printed p. not applicable / PDF p. not applicable; pointer line, no new source:** Arrest, `pediatric-c"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "pediatric-procedural-sedation",
@@ -911,8 +913,8 @@
    "module_id": "pediatric-hypertensive-emergency",
    "registry_primary_source": "Perth Children's Hospital Labetalol monograph reviewed Apr 2026 + Hydralazine monograph 2025 + RCH Hypertension current",
    "registry_status": "green",
-   "bullets": 16,
-   "dose_statements": 8,
+   "bullets": 21,
+   "dose_statements": 12,
    "cited": 0,
    "pending_evidence_fields": [
     "**Rate of reduction:** avoid abrupt normalization. Current PCH labetalol monograph advises a controlled reduction with target **<25% in the first 6--8 h**; RCH current guidance similarly emphasizes gradual staged reducti",
@@ -920,9 +922,13 @@
     "PCH source concentrations for labetalol infusion: **1 mg/mL** via peripheral IV (30 mg final 30 mL) or **5 mg/mL** via central access (250 mg final 50 mL). Continuous cardiac monitoring is required; check BP/HR **5--10 m",
     "**Hydralazine IV, age >=4 weeks:** intermittent **0.1--0.2 mg/kg/dose**, maximum **20 mg/dose**, typically every 4--6 h; the 2025 PCH monograph allows titration up to **0.6 mg/kg/dose, max 20 mg** when necessary. Give sl",
     "PCH hydralazine infusion reference for children <=50 kg: **1--6 micrograms/kg/min, max 300 micrograms/min**; for hypertensive emergency the monograph suggests starting **4--6 micrograms/kg/min** then reducing as tolerate",
-    "**Pump arithmetic (reference only):** labetalol mL/h = dose(mg/kg/h) x weight(kg) / concentration(mg/mL). For an illustrative 10 kg child, 0.25 mg/kg/h gives 2.5 mg/h = 2.5 mL/h at 1 mg/mL or 0.5 mL/h at 5 mg/mL. These c",
+    "**3T-HY01 | Perth Children's Hospital, Hydralazine monograph, first issued October 2025, next review October 2028 | Australia, hospital monograph, not a guideline | hydralazine IV: contraindications, weight basis and inf",
+    "**3T-HY02 | Perth Children's Hospital, Hydralazine monograph, first issued October 2025, next review October 2028 | Australia, hospital monograph, not a guideline | hydralazine IV: reconstitution, line compatibility and ",
+    "**3T-HT01 | Sodium nitroprusside in 0.9% sodium chloride injection, US label, Hainan Poly Pharm. Co., Ltd., ANDA215846 (DailyMed set id 72a9b7df-3a2f-4c16-93a9-b645bc0e8143, label revised 11/2021, listing revised 12/2022",
+    "**3T-HT02 | Sodium nitroprusside in 0.9% sodium chloride injection, US label, Hainan Poly Pharm. Co., Ltd., ANDA215846 (DailyMed set id 72a9b7df-3a2f-4c16-93a9-b645bc0e8143, label revised 11/2021, listing revised 12/2022",
+    "**Pump arithmetic (reference only):** `pediatric_hypertension_calculator.py` accepts only the ranges printed in this section (weight 1-180 kg; labetalol 0.25-3 mg/kg/h at 1 or 5 mg/mL; hydralazine at 400 micrograms/mL, 1",
     "**Preparation/administration:** the PCH labetalol reference permits NaCl 0.9% or glucose 5%; 30 mg in final 30 mL at 1 mg/mL and 250 mg/final 50 mL at 5 mg/mL. Its diluted solution has a 6 h room-temperature stability re",
-    "**Hydralazine boundaries:** usual IV daily maximum 3 mg/kg/day, capped 60 mg/day; assess renal/hepatic interval adjustments. Its 20 mg/final 50 mL infusion uses NaCl 0.9%, prepared immediately before use. At 400 microgra"
+    "**Hydralazine boundaries:** usual daily maximum 3 mg/kg/day, capped 60 mg/day, printed under intermittent IV injection and not under the continuous infusion. Renal impairment, intermittent IV and oral doses only: eGFR ab"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1435,7 +1441,7 @@
    "module_id": "iv-antihypertensive-selection",
    "registry_primary_source": "2024 ESC hypertension guideline plus syndrome-specific ACC/AHA, AHA/ASA and ACOG guidance and current product labels",
    "registry_status": "green",
-   "bullets": 215,
+   "bullets": 216,
    "dose_statements": 122,
    "cited": 70,
    "pending_evidence_fields": [
