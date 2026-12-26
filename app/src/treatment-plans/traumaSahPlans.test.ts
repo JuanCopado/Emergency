@@ -203,6 +203,16 @@ describe('IMP-12 2B · fidelidad al canon y cifras con unidad',()=>{
     expect(JSON.stringify(branch)).toContain('preferiblemente dentro de las 24 horas (<24 h) desde el inicio verificado de los síntomas');
     expect(JSON.stringify(branch)).toContain('Dr. Juan Copado Ceballos, 17/12/2026');
   });
+  it('HSA · los dos planes confirmados avisan del efecto hipotensor sumado del nimodipino, sin casillas nuevas',()=>{
+    for(const id of ['sah-confirmed-nimodipine','sah-bp-before-securing']){
+      const branch=guideAlternatives('headache-sah').find(b=>b.id===id)!;
+      const step=branch.steps.find(([title])=>title==='Nimodipino junto con otros antihipertensivos')!;
+      expect(step[1]).toContain('pide evitar betabloqueantes (como labetalol) y otros antagonistas del calcio (como nicardipino), salvo que sean imprescindibles y con vigilancia estrecha');
+      expect(step[1]).toContain('Si aparece hipotensión, revisar primero el antihipertensivo');
+      expect(checksOf('headache-sah',id)).toHaveLength(4);
+      expect(checksOf('headache-sah',id).join(' ')).not.toMatch(/labetalol|nicardipino/i);
+    }
+  });
   it('HSA · el nimodipino no trata cefalea indiferenciada ni hipertensión y no retrasa imagen ni cierre',()=>{
     const text=allGuideText('headache-sah');
     expect(text).toContain('El nimodipino no es tratamiento genérico de cefalea indiferenciada ni de hipertensión y no debe retrasar la imagen diagnóstica ni la vía de cierre del aneurisma');

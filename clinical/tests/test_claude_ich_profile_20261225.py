@@ -36,7 +36,7 @@ class IchProfileV2(unittest.TestCase):
             self.assertIs(CURRENT[flag], False, flag)
         self.assertEqual(readiness.detect_defects(CURRENT), [])
         row = next(r for r in closure.p1_batches_report(batches=(3,))["profiles"] if r["profile_id"] == REVISION["profile_id"])
-        self.assertEqual(row["file"], "profile_admission_ready_tx_ich_and_sah_adult_v3_claude.json")
+        self.assertEqual(row["file"], "profile_admission_ready_tx_ich_and_sah_adult_v4_claude.json")
 
     def test_sah_drugs_products_and_spanish_portuguese_adapters_are_unchanged(self):
         self.assertEqual(_strata(CURRENT)[1], _strata(BASE)[1])
