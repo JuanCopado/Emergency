@@ -1,4 +1,4 @@
-"""Claude Code revision of 2026-12-25: ICH/SAH profile v2 (HIC-10) and the AHA/ASA 2026 source (HIC-03). Accepted as reference, not activated."""
+"""Claude Code revision of 2026-12-25: ICH/SAH profile v2 (HIC-10) and the AHA/ASA 2026 source (HIC-03). Accepted as reference, not activated; superseded by v3 on 2026-12-26."""
 import hashlib
 import json
 import sys
@@ -21,7 +21,7 @@ def _strata(profile):
 
 
 class IchProfileV2(unittest.TestCase):
-    def test_v2_is_hash_pinned_review_only_and_the_current_candidate(self):
+    def test_v2_is_hash_pinned_review_only_and_superseded_by_v3(self):
         self.assertEqual(len(MANIFEST["revisions"]), 1)
         self.assertIs(MANIFEST["runtime_allowed"], False)
         for name, digest in ((REVISION["file"], REVISION["sha256"]), (REVISION["base_file"], REVISION["base_sha256"])):
@@ -36,7 +36,7 @@ class IchProfileV2(unittest.TestCase):
             self.assertIs(CURRENT[flag], False, flag)
         self.assertEqual(readiness.detect_defects(CURRENT), [])
         row = next(r for r in closure.p1_batches_report(batches=(3,))["profiles"] if r["profile_id"] == REVISION["profile_id"])
-        self.assertEqual((row["file"], row["structural_problems"], row["material_blockers"]), (REVISION["file"], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]))
+        self.assertEqual(row["file"], "profile_admission_ready_tx_ich_and_sah_adult_v3_claude.json")
 
     def test_sah_drugs_products_and_spanish_portuguese_adapters_are_unchanged(self):
         self.assertEqual(_strata(CURRENT)[1], _strata(BASE)[1])

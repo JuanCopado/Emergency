@@ -1,0 +1,36 @@
+{
+  "schema": "emergency.claude-code-profile-revisions.v1",
+  "recorded_on": "2026-12-26",
+  "authority": "HSA-11, «Si», 2026-12-26: prepare a v3, not activated, keeping v2. v3 accepted as reference, not activated, «Si», 2026-12-26.",
+  "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the file it was derived from (base_file/base_sha256) byte for byte.",
+  "clinical_status": "CLINICALLY_PENDING",
+  "release_status": "NO_GO_CLINICAL_RELEASE",
+  "runtime_allowed": false,
+  "review_status": "Technical and coherence review only; not independent human clinical validation.",
+  "current_candidate": "v3, in profile-adjudication-prep-p1-batch3-20261130.json; v2 and v1 kept as history.",
+  "revisions": [
+    {
+      "profile_id": "tx-ich-and-sah-adult",
+      "tier": "P1-lote3",
+      "dir": "profile-candidates-p1-batch3",
+      "file": "profile_admission_ready_tx_ich_and_sah_adult_v3_claude.json",
+      "version": "v3",
+      "sha256": "16fb073c09cac2c570dcd7daec8510f089a34ec39212efdfa22899159d9e10eb",
+      "bytes": 38952,
+      "base_file": "profile_admission_ready_tx_ich_and_sah_adult_v2_claude.json",
+      "base_sha256": "84cb698056e6c892ae32bcb87ccc205ead14de831731f19efbe26a88a758a5d0",
+      "recorded_on": "2026-12-26",
+      "decisions_applied": [
+        "HSA-03 a HSA-09: corrección de la parte de HSA («Si», 26/12/2026)",
+        "HSA-11: preparar una v3 sin activar, conservando la v2 («Si», 26/12/2026)",
+        "HSA-11: v3 aceptada como referencia, sin activarla («Si», 26/12/2026)"
+      ],
+      "owner_clinical_acceptance": "HSA-11_V3_ACCEPTED_AS_REFERENCE_2026-12-26",
+      "record": "clinical/qa/HSA_PERFIL_V3_EVIDENCIA_20261226.md",
+      "owner_question_literal": "¿SÍ a HSA-03 a HSA-11 y preparo la v3 sin activar, en una PR en borrador?",
+      "owner_response_literal": "Si",
+      "owner_acceptance_question_literal": "¿Aceptas la v3 como referencia, sin activarla, y corrijo la frase de la vía lumbar en la app?",
+      "owner_acceptance_response_literal": "Si"
+    }
+  ]
+}
