@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from pediatric_hypertension_calculator import labetalol_ml_h,hydralazine_ml_h,labetalol_bolus_minutes
+from pediatric_hypertension_calculator import labetalol_ml_h,hydralazine_ml_h,hydralazine_above_50_kg_ml_h,labetalol_bolus_minutes
 
 def body(mid):
     for p in (ROOT/'modules').glob('*.md'):
@@ -116,11 +116,21 @@ class PediatricHypertensionCalculatorBounds(unittest.TestCase):
                 labetalol_bolus_minutes(dose)
 
     def test_the_hydralazine_infusion_stops_at_the_weight_the_module_prints(self):
-        # The module prints this infusion only for children up to 50 kg; above that, D2 is pending.
+        # The module prints this infusion only for children up to 50 kg; above that PCH prints micrograms/min.
         self.assertEqual(hydralazine_ml_h(50, 6)['mcg_min'], 300)
         for weight, dose in ((50.1, 4), (60, 4), (75, 4), (180, 1)):
             with self.subTest(weight=weight), self.assertRaisesRegex(ValueError, 'only for children up to 50 kg'):
                 hydralazine_ml_h(weight, dose)
+
+    def test_hydralazine_above_50_kg_is_a_flat_rate(self):
+        # PCH monograph, October 2025, p. 2: 50-300 micrograms/min above 50 kg.
+        for dose, ml_h in ((50, 7.5), (200, 30), (300, 45)):
+            with self.subTest(dose=dose):
+                self.assertAlmostEqual(hydralazine_above_50_kg_ml_h(70, dose)['ml_h'], ml_h)
+        self.assertEqual(hydralazine_above_50_kg_ml_h(50.1, 200)['ml_h'], hydralazine_above_50_kg_ml_h(120, 200)['ml_h'])
+        for weight, dose, message in ((50, 200, 'only above 50 kg'), (70, 301, 'between 50.0 and 300.0'), (70, 6, 'between 50.0 and 300.0')):
+            with self.subTest(weight=weight, dose=dose), self.assertRaisesRegex(ValueError, message):
+                hydralazine_above_50_kg_ml_h(weight, dose)
 
     def test_error_messages_say_what_to_do_next(self):
         for call in (lambda: labetalol_ml_h(20, 5, 1), lambda: hydralazine_ml_h(20, 9)):
