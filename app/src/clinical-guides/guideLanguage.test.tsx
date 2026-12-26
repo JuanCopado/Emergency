@@ -50,7 +50,7 @@ const IMP12_DRAFTS: Record<string, string[]> = {
 const PARTIAL: Record<string, number> = {
   'pediatric-cardiac-arrest': 37, 'pediatric-arrhythmias': 25, 'pediatric-shock': 18, 'pediatric-sepsis': 11,
   'pediatric-major-trauma': 28, 'pediatric-emergency-medications': 24, 'pediatric-toxicology': 1,
-  'pediatric-acute-asthma': 21, 'pediatric-status-epilepticus': 10, [IMP12_3Q]: 20,
+  'pediatric-acute-asthma': 21, 'pediatric-status-epilepticus': 13, [IMP12_3Q]: 20,
 };
 /** Guides whose untranslated lines carry no `3X-NN` identifier to list. */
 const GAPS_WITHOUT_ID = ['pediatric-toxicology', IMP12_3Q];
