@@ -31,7 +31,7 @@
    "module_id": "musculoskeletal-xray",
    "registry_primary_source": "NICE NG38 non-complex fractures; NICE CG124 hip fracture management; Emergency clinical-image workflow safety specification",
    "registry_status": "green",
-   "bullets": 11,
+   "bullets": 12,
    "dose_statements": 1,
    "cited": 0,
    "pending_evidence_fields": [

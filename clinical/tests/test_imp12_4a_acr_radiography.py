@@ -102,7 +102,11 @@ class AcrRadiographyLines(unittest.TestCase):
             self.assertEqual(text.count('['), 1, start)
             self.assertTrue(text.endswith(']'), start)
             self.assertIn('[Notes, not printed:', text)
-            self.assertEqual(bullets(module)[-1], text)
+            if module == MSK:
+                self.assertEqual(bullets(module)[-2], text)
+                self.assertTrue(bullets(module)[-1].startswith('**4A-NG01 |'))
+            else:
+                self.assertEqual(bullets(module)[-1], text)
 
 
 if __name__ == '__main__':
