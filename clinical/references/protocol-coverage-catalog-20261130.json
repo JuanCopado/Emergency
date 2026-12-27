@@ -2608,7 +2608,12 @@
    },
    "reachable_by_fast": [],
    "reachable_by_tests": [],
-   "drugs_named": [],
+   "drugs_named": [
+    "fentanyl",
+    "ketamine",
+    "morphine",
+    "propofol"
+   ],
    "discharge_template_in_repo": false,
    "protocol_gap": true
   },

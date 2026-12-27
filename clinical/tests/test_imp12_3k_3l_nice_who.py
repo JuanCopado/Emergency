@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from load_module import load  # noqa: E402
-from pediatric_fluid_calculator import maintenance_ml_day  # noqa: E402
+from pediatric_emergency_calculator import maintenance_ml_day as emergency_maintenance_ml_day  # noqa: E402
+from pediatric_fluid_calculator import maintenance_ml_day, maintenance_ml_h  # noqa: E402
 
 
 def line(module, start):
@@ -35,10 +36,11 @@ class NiceWhoPaediatricLines(unittest.TestCase):
     def test_maintenance_usual_volume_matches_the_formula(self):
         text = line('pediatric-iv-fluid-therapy', '**3K-FL01 |')
         self.has(text, '2500 mL in 24 h (males)', '2000 mL in 24 h (females)', '2000 mL/day above 45 kg', '2500 mL/day above 70 kg',
-                 'not an absolute maximum', 'applies no ceiling')
+                 'not an absolute maximum', 'stop maintenance at 2400 mL/day', 'not by NICE')
         self.assertIsNone(re.search(r'\d,\d{3}', text))
-        self.assertEqual((maintenance_ml_day(45), maintenance_ml_day(70)), (2000, 2500))
-        self.assertGreater(maintenance_ml_day(80), 2500)
+        for daily in (maintenance_ml_day, emergency_maintenance_ml_day):
+            self.assertEqual([daily(w) for w in (10, 20, 45, 64, 65, 70, 100)], [1000, 1500, 2000, 2380, 2400, 2400, 2400])
+        self.assertEqual((maintenance_ml_h(70), maintenance_ml_h(70, 0.5)), (100, 50))
 
     def test_hypernatraemia_guidelines_are_not_merged(self):
         text = line('pediatric-iv-fluid-therapy', '**3K-FL02 |')
