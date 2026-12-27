@@ -76,6 +76,7 @@ const answerLabel: Answers = {
   low_resistance_risk_or_susceptible: '¿Se ha comprobado un riesgo bajo de resistencias o la sensibilidad del microorganismo?',
   renal_adjustment_required: '¿Se requiere ajuste por función renal?',
   known_qt_prolongation_or_ventricular_arrhythmia: '¿Consta QT prolongado o arritmia ventricular?',
+  known_congenital_long_qt: '¿Consta síndrome de QT largo congénito?',
   hypokalaemia_or_hypomagnesaemia: '¿Consta hipopotasemia o hipomagnesemia?',
 };
 const oralRoute = 'PO';

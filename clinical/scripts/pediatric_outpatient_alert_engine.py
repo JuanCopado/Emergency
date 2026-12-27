@@ -3,6 +3,7 @@
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 from pediatric_numbers import outpatient_inputs
 
@@ -18,7 +19,40 @@ def _load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 def _norm(value):
-    return re.sub(r"[^a-z0-9]+"," ",str(value).strip().lower()).strip()
+    """Lower-case words without accents, so «clavulánico» and «clavulanico» are the same name."""
+    folded=unicodedata.normalize("NFKD",str(value)).encode("ascii","ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+"," ",folded.lower()).strip()
+
+def _has_words(text, term):
+    return f" {term} " in f" {text} "
+
+def _recognised(text, rules):
+    """Medicines named in free text (Spanish, Portuguese or English), as registry names."""
+    text=_norm(text)
+    return {name for name,aliases in rules.get("name_aliases",{}).items()
+            if any(_has_words(text,_norm(term)) for term in (name,*aliases))}
+
+def _ingredients(names):
+    return {part for name in names for part in
+            (("amoxicillin","clavulanate") if name=="amoxicillin clavulanate" else
+             ("trimethoprim","sulfamethoxazole") if name=="trimethoprim sulfamethoxazole" else (name,))}
+
+def _recorded_allergy(item, rules):
+    """Ingredients, drug classes and severity stated by one allergy entry."""
+    a=_allergy_parts(item)
+    names=_recognised(a["substance"],rules)
+    aliases=rules.get("class_aliases",{})
+    classes={cls for cls,members in rules.get("allergen_classes",{}).items() if names & set(members)}
+    classes|={aliases[term] for term in aliases if _has_words(a["substance"],term.replace("_"," "))}
+    if a["class"]:
+        classes.add(aliases.get(a["class"],a["class"]))
+    if classes & {"penicillins","cephalosporins"}:
+        classes.discard("beta_lactam")
+    words=" ".join((a["substance"],a["severity"],a["phenotype"])).replace("_"," ")
+    severe=(a["severity"] in {"severe","anaphylaxis","life_threatening"} or
+            a["phenotype"] in {"immediate_severe","anaphylaxis","scar","sjs","ten","dress","agep"} or
+            any(term in words for term in rules.get("severe_reaction_terms",[])))
+    return a,_ingredients(names),classes,severe
 
 def _med_name(item):
     if isinstance(item,str): return _norm(item)
@@ -165,9 +199,11 @@ def _allergy_alerts(patient, drug, classes, rules, alerts):
         "trimethoprim sulfamethoxazole": {"cotrimoxazol", "cotrimoxazole", "trimetoprima",
                                          "trimetoprim", "sulfametoxazol", "sulfamidas", "sulfas"},
     }
+    prescribed=_ingredients(_recognised(drug,rules))
     for raw in allergies:
-        a=_allergy_parts(raw)
-        if a["substance"] and (a["substance"]==drug_norm or a["substance"] in drug_norm or drug_norm in a["substance"]):
+        a,ingredients,recorded,severe=_recorded_allergy(raw,rules)
+        if a["substance"] and (a["substance"]==drug_norm or a["substance"] in drug_norm or drug_norm in a["substance"]
+                               or prescribed & ingredients):
             alerts.append(_alert("STOP","ALLERGY_EXACT",
               f"Recorded allergy matches {drug}.",
               "Do not prescribe until the allergy record is clarified or an alternative is chosen.",
@@ -178,34 +214,33 @@ def _allergy_alerts(patient, drug, classes, rules, alerts):
             alerts.append(_alert("STOP", "ALLERGY_RECONCILIATION",
                 f"Possible hypersensitivity relevant to {drug}.",
                 "Clarify the allergy before prescribing.", details={"allergy":raw}))
-        cls=rules.get("class_aliases",{}).get(a["class"],a["class"])
-        if not cls and a["substance"]:
-            alias_key=a["substance"].replace(" ","_")
-            cls=rules.get("class_aliases",{}).get(alias_key,"")
-        severe=a["severity"] in {"severe","anaphylaxis","life_threatening"} or a["phenotype"] in {"immediate_severe","anaphylaxis","scar","sjs","ten","dress","agep"}
         beta_classes={"penicillins","cephalosporins"}
-        if (cls=="beta_lactam" or cls in beta_classes) and (beta_classes & classes):
-            same_class = cls in classes
-            sev="STOP" if severe or same_class else "ALERT"
-            alerts.append(_alert(sev,"ALLERGY_BETA_LACTAM",
-              "Recorded beta-lactam allergy may conflict with this beta-lactam regimen.",
-              "Review timing, phenotype and severity; immediate/severe reactions require avoidance of relevant beta-lactams.",
-              "https://www.rch.org.au/clinicalguide/guideline_index/Antibiotic_prescribing_in_children_with_reported_penicillin_or_cephalosporin_allergy/",
-              {"allergy":raw,"recorded_class":cls,"prescribed_classes":sorted(classes)}))
-        elif cls in classes:
-            severe=a["severity"] in {"severe","anaphylaxis","life_threatening"} or a["phenotype"] in {"immediate_severe","anaphylaxis","scar","sjs","ten","dress","agep"}
-            alerts.append(_alert("STOP" if severe else "ALERT","ALLERGY_CLASS",
-              f"Recorded {cls} allergy may conflict with {drug}.",
-              "Review allergy phenotype/severity and choose an alternative if clinically significant.",
-              details={"allergy":raw,"drug_class":cls}))
+        for cls in sorted(recorded):
+            if cls in beta_classes | {"beta_lactam","carbapenems"}:
+                if beta_classes & classes:
+                    alerts.append(_alert("STOP" if severe or cls in classes or cls=="beta_lactam" else "ALERT","ALLERGY_BETA_LACTAM",
+                      "Recorded beta-lactam allergy may conflict with this beta-lactam regimen.",
+                      "Review timing, phenotype and severity; immediate/severe reactions require avoidance of relevant beta-lactams.",
+                      "https://www.rch.org.au/clinicalguide/guideline_index/Antibiotic_prescribing_in_children_with_reported_penicillin_or_cephalosporin_allergy/",
+                      {"allergy":raw,"recorded_class":cls,"prescribed_classes":sorted(classes)}))
+            elif cls in classes:
+                # The ibuprofen entry lists any previous NSAID hypersensitivity as a contraindication.
+                alerts.append(_alert("STOP" if severe or cls=="nsaids" else "ALERT","ALLERGY_CLASS",
+                  f"Recorded {cls} allergy may conflict with {drug}.",
+                  "Review allergy phenotype/severity and choose an alternative if clinically significant.",
+                  details={"allergy":raw,"drug_class":cls}))
 
-        if a["substance"] in {"amoxicillin","ampicillin"} and "cephalosporins" in classes:
-            severe=a["severity"] in {"severe","anaphylaxis","life_threatening"} or a["phenotype"] in {"immediate","immediate_severe","anaphylaxis","scar","sjs","ten","dress","agep"}
-            alerts.append(_alert("STOP" if severe else "ALERT","ALLERGY_SHARED_SIDE_CHAIN",
+        if ingredients & {"amoxicillin","ampicillin"} and "cephalosporins" in classes:
+            alerts.append(_alert("STOP" if severe or a["phenotype"]=="immediate" else "ALERT","ALLERGY_SHARED_SIDE_CHAIN",
               "Amoxicillin/ampicillin allergy may cross-react with cefalexin, especially with immediate/severe reactions.",
               "Avoid cefalexin in immediate/severe allergy; use alternate beta-lactam only for non-immediate non-severe reactions after review.",
               "https://www.rch.org.au/clinicalguide/guideline_index/Antibiotic_prescribing_in_children_with_reported_penicillin_or_cephalosporin_allergy/",
               {"allergy":raw}))
+        if not ingredients and not recorded:
+            alerts.append(_alert("ALERT","ALLERGY_NOT_RECOGNISED",
+              "A recorded allergy was not matched to any known medicine or class, so it has not been checked.",
+              "Check it by hand against this medicine and its excipients before prescribing.",
+              details={"allergy":raw}))
 
 
 def _active_classes(active, active_names, rules):
@@ -220,10 +255,21 @@ def _active_classes(active, active_names, rules):
     return active_classes
 
 
+def _unrecognised_medicines(active, registry, rules, alerts):
+    known=[_norm(entry["drug"]) for entry in registry["entries"]]
+    for item in active:
+        name=_med_name(item)
+        if name and not _med_classes(item) and not _recognised(name,rules) and not any(name in drug or drug in name for drug in known):
+            alerts.append(_alert("CAUTION","MEDICATION_NOT_RECOGNISED",
+              "A current medicine was not recognised, so duplicates and interactions were not checked for it.",
+              "Check it by hand before prescribing.",details={"active_medication":name}))
+
+
 def _duplication_alerts(drug, classes, active_names, active_classes, rules, alerts):
     drug_norm = _norm(drug)
+    prescribed = _ingredients(_recognised(drug,rules))
     for name in active_names:
-        if name==drug_norm or (name and drug_norm and (name in drug_norm or drug_norm in name)):
+        if name==drug_norm or (name and drug_norm and (name in drug_norm or drug_norm in name)) or prescribed & _ingredients(_recognised(name,rules)):
             alerts.append(_alert("ALERT","DUPLICATE_INGREDIENT",
               f"{drug} appears to duplicate an active medication.",
               "Confirm whether the existing medicine should be stopped, continued or replaced before prescribing.",
@@ -329,6 +375,31 @@ def _product_alerts(e, product, alerts):
           "Verify the exact product/SmPC concentration before calculating mL."))
 
 
+def _plausibility_alerts(e, patient, rules, alerts):
+    """Project limits against typing errors; they never change a registry dose."""
+    limits=rules.get("plausibility_limits")
+    if not limits:
+        return
+    age,actual,ideal=(patient.get(k) for k in ("age_months","actual_weight_kg","ideal_weight_kg"))
+    if age is not None:
+        if age > limits["max_age_months"]:
+            alerts.append(_alert("STOP","AGE_IMPLAUSIBLE",f"Age is above {limits['max_age_months']} months.",
+              "Check that the age is in months; this calculator is paediatric."))
+        band=next(b for b in limits["weight_by_age"] if age < b.get("below_months",float("inf")))
+        for label,weight in (("Actual",actual),("Ideal",ideal)):
+            if weight is not None and not band["min_kg"] <= weight <= band["max_kg"]:
+                alerts.append(_alert("STOP","WEIGHT_AGE_IMPLAUSIBLE",
+                  f"{label} weight does not fit the age (accepted {band['min_kg']}-{band['max_kg']} kg).",
+                  "Check the weight and that the age is in months."))
+    if e.get("weight_basis")=="ideal" and None not in (actual,ideal) and ideal > actual:
+        alerts.append(_alert("STOP","IDEAL_ABOVE_ACTUAL_WEIGHT",
+          "Ideal weight is above the actual weight, which would raise the dose.",
+          "Check both weights; if the child is underweight, get specialist or pharmacy advice."))
+    if _norm(e["drug"])=="ibuprofen" and age is not None and age < 6 and actual is not None and actual <= 5:
+        alerts.append(_alert("STOP","IBUPROFEN_UNDER_6_MONTHS_WEIGHT",
+          "Under 6 months this regimen's product note requires more than 5 kg.","Choose another option.",e["additional_source_urls"][-1]))
+
+
 def _summarize(regimen_id, drug, alerts):
     seen=set(); dedup=[]
     for a in alerts:
@@ -376,7 +447,9 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
     _clinical_values(e, patient, alerts)
     _allergy_alerts(patient, drug, classes, rules, alerts)
     active = active_medications if active_medications is not None else patient.get("active_medications") or []
-    active_names = [_med_name(x) for x in active if _med_name(x)]
+    written_names = [_med_name(x) for x in active if _med_name(x)]
+    active_names = sorted({name for x in written_names for name in (x, *_recognised(x, rules))})
+    _unrecognised_medicines(active, registry, rules, alerts)
     active_classes = _active_classes(active, active_names, rules)
     _duplication_alerts(drug, classes, active_names, active_classes, rules, alerts)
     _interaction_alerts(e, active_names, active_classes, rules, alerts)
@@ -384,6 +457,7 @@ def evaluate(regimen_id, patient, active_medications=None, product=None, registr
     _renal_alerts(e, patient, alerts)
     _review_alerts(e, patient, alerts)
     _product_alerts(e, product, alerts)
+    _plausibility_alerts(e, patient, rules, alerts)
     return _summarize(regimen_id, drug, alerts)
 
 

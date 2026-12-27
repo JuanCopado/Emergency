@@ -17,6 +17,8 @@ from pediatric_outpatient_alert_engine import evaluate as evaluate_alerts
 from pediatric_numbers import finite_number, positive, patient_weight, outpatient_inputs, finite_tree, finite_result
 
 REGISTRY = Path(__file__).parents[1] / "qa" / "pediatric-outpatient-medications.json"
+LIMITS = json.loads((Path(__file__).parents[1] / "qa" / "pediatric-outpatient-alert-rules.json")
+                    .read_text(encoding="utf-8"))["plausibility_limits"]
 ZERO_ROUNDED_VOLUME_ERROR = "Positive dose volume rounds to 0.0 mL at 0.1 mL precision"
 
 class MedicationSafetyStop(ValueError):
@@ -111,7 +113,13 @@ def _volume(dose_mg, concentration_mg_per_ml, entry, verified_external=False):
     if allowed and not any(abs(conc-x)<1e-9 for x in allowed) and not verified_external:
         raise ValueError("concentration is not in registry; set external_concentration_verified=true only after checking the exact product/SmPC")
     exact=positive("calculated volume", dose_mg/conc)
-    return {"exact_ml":exact,"rounded_0_1_ml":_rounded_volume_ml(exact),"concentration_mg_per_ml":conc}
+    rounded=_rounded_volume_ml(exact)
+    low,high=LIMITS["concentration_mg_per_ml"]
+    if not low <= conc <= high:
+        raise ValueError(f"concentration is outside {low}-{high} mg/mL; check the unit and the exact product label")
+    if exact > LIMITS["max_ml_per_dose"]:
+        raise ValueError(f"calculated volume exceeds {LIMITS['max_ml_per_dose']} mL per dose; check the concentration or use a solid form")
+    return {"exact_ml":exact,"rounded_0_1_ml":rounded,"concentration_mg_per_ml":conc}
 
 def _matched_verified_concentration(entry, concentration_mg_per_ml):
     conc=_num(concentration_mg_per_ml,"concentration_mg_per_ml")
@@ -493,6 +501,11 @@ def calculate(regimen_id, patient, product=None, selected_dose_per_kg=None, sele
                         ("selected_volume_ml", selected_volume_ml)):
         if value is not None:
             positive(name, value)
+    if selected_duration_days is not None and float(selected_duration_days) != int(selected_duration_days):
+        raise ValueError("selected_duration_days must be a whole number of days")
+    if (entry["drug"] == "ibuprofen" and patient.get("age_months") is not None and patient["age_months"] < 6
+            and selected_duration_days is not None and selected_duration_days > 1):
+        raise ValueError("ibuprofen under 6 months: this regimen's product note allows at most 24 h")
     safety=preflight(regimen_id,patient,active_medications=active_medications,product=product,registry=registry)
     if safety["blocked"]:
         raise MedicationSafetyStop(safety)

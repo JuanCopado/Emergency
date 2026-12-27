@@ -1,0 +1,115 @@
+"""Outpatient paediatric engine: names in es/pt/en and typing-error limits (owner decision #209/8107330170)."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from pediatric_outpatient_alert_engine import evaluate  # noqa: E402
+from pediatric_outpatient_calculator import calculate, load_registry  # noqa: E402
+
+RULES = json.loads((ROOT / 'qa/pediatric-outpatient-alert-rules.json').read_text(encoding='utf-8'))
+AMOX, CEFA = 'amoxicillin-aom', 'cefalexin-gas-sore-throat-nonimmediate-penicillin-allergy'
+IBU, PARA = 'ibuprofen-pain-fever-home', 'paracetamol-pain-fever-home'
+FLAGS = {'home_analgesia_antipyresis_appropriate': True, 'ibuprofen_age_weight_product_checked': True,
+         'secondary_headache_red_flags_excluded': True}
+
+
+def child(**extra):
+    return {'age_months': 24, 'actual_weight_kg': 12, 'ideal_weight_kg': 12, 'allergies': [],
+            'active_medications': [], **FLAGS, **extra}
+
+
+def codes(regimen, severity=None, **extra):
+    return {a['code'] for a in evaluate(regimen, child(**extra))['alerts'] if severity in (None, a['severity'])}
+
+
+class NamesInThreeLanguages(unittest.TestCase):
+    def test_same_allergy_blocks_in_every_language(self):
+        cases = {
+            AMOX: ('penicillin', 'penicilina', 'Alergia a la PENICILINA', 'amoxicilina', 'Augmentine', 'Clavamox',
+                   'betalactámicos', 'anafilaxia a cefalexina'),
+            IBU: ('ibuprofeno', 'aspirin', 'aspirina', 'ácido acetilsalicílico', 'AINE', 'AINEs', 'naproxeno',
+                  'anti-inflamatórios'),
+            PARA: ('paracetamol', 'acetaminophen', 'acetaminofén', 'Ben-u-ron', 'Panadol'),
+        }
+        for regimen, names in cases.items():
+            for name in names:
+                with self.subTest(regimen=regimen, name=name):
+                    self.assertTrue(evaluate(regimen, child(allergies=[name]))['blocked'])
+
+    def test_severe_words_raise_the_cross_class_alert(self):
+        self.assertIn('ALLERGY_BETA_LACTAM', codes(CEFA, 'ALERT', allergies=['penicilina']))
+        for name in ('anafilaxia a penicilina', 'shock anafiláctico por penicilina',
+                     {'substance': 'penicilina', 'severity': 'grave'}):
+            with self.subTest(name=name):
+                self.assertIn('ALLERGY_BETA_LACTAM', codes(CEFA, 'STOP', allergies=[name]))
+
+    def test_unrelated_allergy_does_not_block(self):
+        self.assertFalse(evaluate(PARA, child(allergies=['ibuprofeno', 'penicilina']))['blocked'])
+        self.assertFalse(evaluate(IBU, child(allergies=['paracetamol']))['blocked'])
+
+    def test_unrecognised_names_are_never_silent(self):
+        self.assertIn('ALLERGY_NOT_RECOGNISED', codes(AMOX, 'ALERT', allergies=['marca inventada']))
+        self.assertIn('MEDICATION_NOT_RECOGNISED', codes(AMOX, 'CAUTION', active_medications=['marca inventada']))
+        self.assertNotIn('ALLERGY_NOT_RECOGNISED', codes(AMOX, allergies=['ibuprofeno']))
+
+    def test_duplicates_and_interactions(self):
+        for name in ('acetaminofén', 'Panadol', 'paracetamol 500 mg'):
+            self.assertIn('DUPLICATE_INGREDIENT', codes(PARA, 'ALERT', active_medications=[name]), name)
+        self.assertIn('DUPLICATE_CLASS', codes(IBU, 'ALERT', active_medications=['naproxeno']))
+        self.assertIn('DRUG_INTERACTION:ibuprofen-anticoagulant', codes(IBU, active_medications=['varfarina']))
+        self.assertIn('DRUG_INTERACTION:ondansetron-qt',
+                      codes('ondansetron-migraine-vomiting-ed', active_medications=['azitromicina']))
+
+    def test_dictionary_is_unambiguous_and_covers_registry_drugs(self):
+        owner = {}
+        for name, aliases in RULES['name_aliases'].items():
+            for term in (name, *aliases):
+                self.assertEqual(owner.setdefault(term, name), name, term)
+        self.assertFalse([e['drug'] for e in load_registry()['entries']
+                          if 'MEDICATION_NOT_RECOGNISED' in codes(AMOX, active_medications=[e['drug']])])
+
+
+class TypingErrorLimits(unittest.TestCase):
+    def test_ideal_weight_cannot_raise_the_dose(self):
+        self.assertIn('IDEAL_ABOVE_ACTUAL_WEIGHT', codes(PARA, 'STOP', ideal_weight_kg=12.1))
+        self.assertNotIn('IDEAL_ABOVE_ACTUAL_WEIGHT', codes(PARA, ideal_weight_kg=11))
+
+    def test_weight_must_fit_age(self):
+        for age, weight in ((3, 21), (12, 3.9), (59, 61), (60, 7.9), (143, 151), (144, 14.9)):
+            with self.subTest(age=age, weight=weight):
+                self.assertIn('WEIGHT_AGE_IMPLAUSIBLE', codes(AMOX, 'STOP', age_months=age, actual_weight_kg=weight))
+        for age, weight in ((3, 20), (12, 4), (59, 60), (60, 8), (143, 150), (144, 15), (216, 180)):
+            with self.subTest(age=age, weight=weight):
+                self.assertFalse({'WEIGHT_AGE_IMPLAUSIBLE', 'AGE_IMPLAUSIBLE'} &
+                                 codes(AMOX, age_months=age, actual_weight_kg=weight, ideal_weight_kg=weight))
+        self.assertIn('AGE_IMPLAUSIBLE', codes(AMOX, 'STOP', age_months=217, actual_weight_kg=60))
+
+    def test_concentration_volume_and_days(self):
+        for concentration in (0.001, 0.09, 201):
+            with self.subTest(concentration=concentration), self.assertRaises(ValueError):
+                calculate(PARA, child(), {'concentration_mg_per_ml': concentration, 'external_concentration_verified': True},
+                          selected_duration_days=1)
+        with self.assertRaisesRegex(ValueError, '50 mL per dose'):
+            calculate(PARA, child(), {'concentration_mg_per_ml': 3.5, 'external_concentration_verified': True},
+                      selected_duration_days=1)
+        with self.assertRaisesRegex(ValueError, 'whole number'):
+            calculate(PARA, child(), selected_duration_days=1.5)
+
+    def test_ibuprofen_under_six_months_follows_its_own_note(self):
+        small = dict(age_months=4, ideal_weight_kg=5)
+        self.assertIn('IBUPROFEN_UNDER_6_MONTHS_WEIGHT', codes(IBU, 'STOP', actual_weight_kg=5, **small))
+        with self.assertRaisesRegex(ValueError, 'at most 24 h'):
+            calculate(IBU, child(actual_weight_kg=6, **small), selected_duration_days=2)
+        self.assertEqual(calculate(IBU, child(actual_weight_kg=6, **small), selected_duration_days=1)['dose_mg'], 60)
+
+    def test_ondansetron_and_congenital_long_qt(self):
+        regimen = 'ondansetron-migraine-vomiting-ed'
+        self.assertTrue(evaluate(regimen, child(known_congenital_long_qt=True))['blocked'])
+        self.assertFalse(evaluate(regimen, child(known_qt_prolongation_or_ventricular_arrhythmia=True))['blocked'])
+
+
+if __name__ == '__main__':
+    unittest.main()
