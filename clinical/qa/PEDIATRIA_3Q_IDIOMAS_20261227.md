@@ -1,0 +1,22 @@
+# 3Q: antibióticos del síndrome torácico agudo y traducciones que faltaban · 27/12/2026
+
+CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
+
+Módulo: `pediatric-hematology-oncology-emergencies`. Continúa `PEDIATRIA_3Q_RCH_20261226.md`. Encargo autorizado por el propietario el 26/12/2026 a las 23:22 (Bogotá), en borrador y sin fusionar. **El texto inglés de la línea cambiada está pendiente de su aprobación.**
+
+## 1. Línea «Acute chest syndrome»
+
+Antes pedía «early antibiotics including a third-generation cephalosporin plus atypical coverage» sin decir de qué guía salía. Las dos guías del módulo no coinciden: la francesa combina un antibiótico contra bacterias intracelulares con otro contra piógenas (3Q-HO07, grado 2+); RCH los considera si hay sospecha fuerte de neumonía y da una cefalosporina IV de tercera generación a todo niño febril (3Q-HO13). Ahora constan las dos, atribuidas y sin elegir. No se ha leído ninguna fuente nueva: el contenido sale de esas dos líneas, ya auditadas. Oxígeno, analgesia, hidratación y aviso a la unidad de intensivos no cambian. Ninguna dosis cambia.
+
+## 2. Traducciones
+
+19 líneas en 13 idiomas (247 textos). La guía queda completa. Borradores automáticos, **sin revisión médica**.
+
+- Redacción de la línea 1 y traducción: Codex. Control: Claude, que reordenó la frase inglesa y corrigió en español y portugués el plazo del primer antibiótico, la preferencia por cefepima y los días de antibiótico contados en 28 días.
+- Cifras, unidades, intervalos y vías coinciden en los 247 (control automático; no acredita equivalencia clínica).
+
+## Pendiente
+
+1. Aprobación del texto inglés por el propietario.
+2. Auditoría independiente: ni Codex ni Claude.
+3. Revisión médica de las traducciones.
