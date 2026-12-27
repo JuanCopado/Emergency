@@ -199,7 +199,7 @@ for e in entries:
     if e['id'] == 'ibuprofen-pain-fever-home':
         p.update(age_months=60, actual_weight_kg=18)
 
-    def add(name, changes=None, patient=None, rejection=False, alerts=None, local_error=False):
+    def add(name, changes=None, patient=None, rejection=False, alerts=None, local_error=False, entry=e):
         c = copy.deepcopy(base)
         c.update(changes or {})
         c['patient'].update(patient or {})
@@ -208,7 +208,7 @@ for e in entries:
         c['expect_rejection'] = rejection
         c['expect_alerts'] = alerts or []
         c['local_error'] = local_error
-        if not coherent(e, c['patient'], name):
+        if not coherent(entry, c['patient'], name):
             c['expect_rejection'] = rejection = True
             c['expect_alerts'] = [*c['expect_alerts'], 'WEIGHT_AGE_IMPLAUSIBLE']
         if not rejection:
