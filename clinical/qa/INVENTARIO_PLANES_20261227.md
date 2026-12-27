@@ -3,7 +3,7 @@
 Punto 6 del contrato clínico global de `AGENTS.md`. Documento generado por `clinical/scripts/plan_inventory.py`; no editar a mano.
 `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false`. No cambia canon, dosis, app ni estados de evidencia.
 
-**La prioridad es una propuesta. La decide el propietario.**
+**La prioridad es una propuesta. La decide el propietario.** El orden de la primera tanda ya está aceptado.
 
 ## Resultado
 
@@ -25,7 +25,9 @@ Prioridad propuesta: secciones sin plan completo, P1 85, P2 24, P3 2; procedimie
 - Los déficits son señales mecánicas. «Sin cifras de dosis propias» puede ser correcto si la sección remite a otra. No sustituyen la lectura clínica de cada cuadro.
 - Los planes y el esquema de decisión de tres pasos solo se muestran en la versión de desarrollo. Cuatro secciones tienen flujo propio también fuera de ella: `adult-cardiac-arrest`, `altered-consciousness`, `anaphylaxis` y `sedoanalgesia`.
 
-## Primera tanda propuesta
+## Primera tanda, orden aceptado
+
+Decisión `PLAN-INV-01` del propietario, 2026-12-27: «Acepto el orden propuesto de los diez primeros cuadros». Alcance: orden de trabajo de la primera tanda de diez cuadros. No cubre: contenido clínico, dosis o validación de ningún plan; prioridad propuesta del resto de filas; fusión; uso asistencial.
 
 | Orden | Cuadro | Motivo |
 |---|---|---|

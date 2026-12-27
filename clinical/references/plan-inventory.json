@@ -190,6 +190,15 @@
   "Sarna",
   "Anafilaxia · plan después de estabilización"
  ],
+ "first_batch_decision": {
+  "id": "PLAN-INV-01",
+  "date": "2026-12-27",
+  "question": "¿Aceptas el orden propuesto de los diez primeros cuadros?",
+  "answer_literal": "Acepto el orden propuesto de los diez primeros cuadros",
+  "version": "commit 91c1d7c1b60e4bfb85f791c617bf091071c6ce0a; INVENTARIO_PLANES_20261227.md SHA-256 fe6e93cc7b5e2962be5ac38e450e9c86657e8817b0a41a0df65c912dfb46335d",
+  "scope": "orden de trabajo de la primera tanda de diez cuadros",
+  "not_covered": "contenido clínico, dosis o validación de ningún plan; prioridad propuesta del resto de filas; fusión; uso asistencial"
+ },
  "first_batch_proposed": [
   {
    "what": "`acute-ischemic-stroke`: cotejar el plan con el canon actual",

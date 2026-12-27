@@ -167,7 +167,7 @@ def build():
                        "without_section": len(missing), "without_section_priorities": dict(sorted(Counter(m["proposed_priority"] for m in missing).items()))},
             "accredited_plans": [{"plan": key, "section": ident, "scope": plan["scope"], "missing_in_section": plan["missing"]} for ident, plan in judged["plans"].items() for key in plan["keys"]],
             "pediatric_simulation_plans": pediatric_plans(),
-            "first_batch_proposed": judged["first_batch_proposed"], "sections": sections, "procedures": rows, "without_section": missing}
+            "first_batch_decision": judged["first_batch_decision"], "first_batch_proposed": judged["first_batch_proposed"], "sections": sections, "procedures": rows, "without_section": missing}
 
 
 def _titles():
@@ -185,7 +185,7 @@ def report(data):
     out = ["# Inventario de cuadros y procedimientos · 27/12/2026", "",
            "Punto 6 del contrato clínico global de `AGENTS.md`. Documento generado por `clinical/scripts/plan_inventory.py`; no editar a mano.",
            "`CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false`. No cambia canon, dosis, app ni estados de evidencia.", "",
-           "**La prioridad es una propuesta. La decide el propietario.**", "", "## Resultado", "",
+           "**La prioridad es una propuesta. La decide el propietario.** El orden de la primera tanda ya está aceptado.", "", "## Resultado", "",
            "| Grupo | Total | PLAN COMPLETO | PENDIENTE | SOLO GUÍA | NO APLICA PLAN |", "|---|---|---|---|---|---|"]
     st = t["section_states"]
     out.append("| Secciones canónicas | %d | %s |" % (t["sections"], " | ".join(str(st.get(s, 0)) for s in ("PLAN COMPLETO", "PENDIENTE", "SOLO GUÍA", "NO APLICA PLAN"))))
@@ -202,7 +202,9 @@ def report(data):
             "- **Hechos:** se leen del repositorio en cada ejecución. **Juicio:** tipo, riesgo, prioridad y alcance de cada plan (`clinical/references/plan-inventory-judgements.json`), sin segundo lector.",
             "- Los déficits son señales mecánicas. «Sin cifras de dosis propias» puede ser correcto si la sección remite a otra. No sustituyen la lectura clínica de cada cuadro.",
             "- Los planes y el esquema de decisión de tres pasos solo se muestran en la versión de desarrollo. Cuatro secciones tienen flujo propio también fuera de ella: `adult-cardiac-arrest`, `altered-consciousness`, `anaphylaxis` y `sedoanalgesia`.", "",
-            "## Primera tanda propuesta", "", "| Orden | Cuadro | Motivo |", "|---|---|---|"]
+            "## Primera tanda, orden aceptado", "",
+            "Decisión `%s` del propietario, %s: «%s». Alcance: %s. No cubre: %s." % tuple(data["first_batch_decision"][k] for k in ("id", "date", "answer_literal", "scope", "not_covered")), "",
+            "| Orden | Cuadro | Motivo |", "|---|---|---|"]
     out += ["| %d | %s | %s |" % (i, b["what"], b["why"]) for i, b in enumerate(data["first_batch_proposed"], 1)]
     out += ["", "## Los 18 planes acreditados el 09/12/2026", "", "Su acreditación de estructura no se reabre. La tabla dice qué queda fuera en la sección a la que pertenecen.", "",
             "| Plan | Sección | Alcance dentro de la sección | Queda fuera o pendiente |", "|---|---|---|---|"]

@@ -60,6 +60,7 @@ class PlanInventory(unittest.TestCase):
     def test_nothing_is_activated_and_judgements_hold_no_dose(self):
         self.assertIs(STORED["runtime_allowed"], False)
         self.assertEqual((STORED["clinical_status"], STORED["release_status"], STORED["priority_status"]), ("CLINICALLY_PENDING", "NO_GO_CLINICAL_RELEASE", "PROPOSED_PENDING_OWNER"))
+        self.assertEqual((STORED["first_batch_decision"]["id"], len(STORED["first_batch_proposed"])), ("PLAN-INV-01", 10))
         self.assertIsNone(inventory.DOSE.search(json.dumps(JUDGED, ensure_ascii=False)))
 
     def test_candidate_profiles_named_for_conditions_without_section_exist(self):
