@@ -35,9 +35,13 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
     def test_ai_content_is_labelled_and_a_named_human_approves(self):
         text = line(CT, '**3Z-RP01 |')
         self.has(text, 'third edition, October 2025 (United Kingdom)', 'printed p. 5-6, 9 / PDF p. 5-6, 9; IMP12_233_RCR.pdf',
-                 'clearly identified as such within the report', 'reviewed, verified and approved by a named human author',
-                 'should not be used to imply a degree of scrutiny that has not taken place',
-                 'as should the need for a repeat examination or for caveats in the report')
+                 "summarized in this project's own words, not a reproduction of the document",
+                 'be labelled there as AI output', 'a named human author check, verify and sign off every AI contribution and answer for the final report',
+                 'must not suggest more scrutiny than the study actually received',
+                 'together with the need to repeat the study or to qualify the report')
+        for verbatim in ('clearly identified as such within the report', 'reviewed, verified and approved by a named human author',
+                         'imply a degree of scrutiny that has not taken place'):
+            self.assertNotIn(verbatim, text)
 
     def test_the_standard_is_not_presented_as_a_measure_of_accuracy(self):
         text = line(CT, '**3Z-RP01 |')
@@ -46,12 +50,13 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
 
     def test_a_partial_capture_cannot_meet_the_complete_reading_standard(self):
         text = line(CT, '**3Z-RP02 |')
-        self.has(text, 'printed p. 8-9 / PDF p. 8-9; IMP12_233_RCR.pdf', 'All images acquired, including planning (eg scout) images and non-target areas',
-                 'limitations in the likely sensitivity or specificity', "avoiding blanket phrases such as 'clinical correlation advised'",
-                 'Careful proofreading can prevent missed negatives, word substitution and wrong side attribution',
-                 "beyond the reporting author's scope of practice, additional review by a radiologist should be sought; if such imaging is unavailable",
+        self.has(text, 'printed p. 8-9 / PDF p. 8-9; IMP12_233_RCR.pdf', "summarized in this project's own words, not a reproduction of the document",
+                 'For patient safety the whole acquisition has to be reviewed', 'takes in the planning (scout) images and the areas outside the target',
+                 'how the likely sensitivity or specificity of the study is limited', "instead of stock phrases such as 'clinical correlation advised'",
+                 'can prevent omitted negatives, substituted words and the wrong side being named',
+                 "outside the reporter's scope of practice, further review by a radiologist should be sought; if that earlier imaging cannot be obtained",
                  'usually does not contain all images acquired; unless it is shown to, a reading made from it cannot meet this standard',
-                 'and, if so, recommend further tests or actions',
+                 'and then suggest further tests or actions',
                  'see the first line of this section (R54)', 'State what was not supplied')
         self.assertEqual(bullets(CT)[0], 'Isolated CT/MRI screenshots or incomplete series do not replace a complete evaluation.')
 
