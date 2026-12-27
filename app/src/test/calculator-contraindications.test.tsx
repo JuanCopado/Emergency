@@ -61,8 +61,9 @@ const withList = drugs.filter((d) => d.contraindications.length > 0).map((d) => 
 const withoutList = drugs.filter((d) => d.contraindications.length === 0).map((d) => d.id);
 
 describe('calculadora · contraindicaciones', () => {
-  it('los fármacos con lista propia son siete: cinco vasoactivos, levosimendán y dexmedetomidina', () => {
-    expect([...withList].sort()).toEqual(['dexmedetomidine', 'dobutamine', 'dopamine', 'epinephrine', 'levosimendan', 'norepinephrine', 'vasopressin']);
+  it('tienen lista propia todos menos milrinona, fenilefrina y angiotensina II', () => {
+    expect([...withList].sort()).toEqual(['dexmedetomidine', 'dobutamine', 'dopamine', 'epinephrine', 'fentanyl', 'hydromorphone', 'ketamine', 'levosimendan', 'midazolam', 'morphine', 'norepinephrine', 'propofol', 'remifentanil', 'vasopressin']);
+    expect([...withoutList].sort()).toEqual(['angiotensin-ii', 'milrinone', 'phenylephrine']);
   });
 
   it.each(withList)('%s: muestra todas, antes de las precauciones y de los datos', async (id) => {
@@ -93,7 +94,7 @@ describe('calculadora · contraindicaciones', () => {
   });
 
   it.each(LANGUAGES.map((l) => l.code))('%s: aviso de lista ausente en su idioma', async (lang) => {
-    await renderAt('/calculator?drug=ketamine', at, lang);
+    await renderAt('/calculator?drug=milrinone', at, lang);
     expect(screen.getByTestId('calc-contraindications-not-listed')).toHaveTextContent(NOT_LISTED[lang]!);
   });
 
