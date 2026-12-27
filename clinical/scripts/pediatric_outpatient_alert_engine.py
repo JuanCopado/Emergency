@@ -81,9 +81,10 @@ def _recorded_allergy(item, rules):
     names,classes=read(written)
     if classes & {"penicillins","cephalosporins"}:
         classes.discard("beta_lactam")
-    none_known=not a["class"] and a["substance"] in rules.get("no_allergy_statements",[])
     entered=[item] if not isinstance(item,dict) else [v for v in item.values() if isinstance(v,str)]
-    unread=not none_known and (not (names or classes) or any(_other_script(text) for text in entered) or
+    unreadable=any(_other_script(text) for text in entered)
+    none_known=not unreadable and not a["class"] and a["substance"] in rules.get("no_allergy_statements",[])
+    unread=not none_known and (not (names or classes) or unreadable or
                                any(not any(read(part)) and not _describes_reaction(part,rules) for part in _fragments(_written(item))))
     words=" ".join((a["substance"],a["severity"],a["phenotype"])).replace("_"," ")
     severe=(a["severity"] in {"severe","anaphylaxis","life_threatening"} or
@@ -301,10 +302,11 @@ def _unrecognised_medicines(active, registry, rules, alerts):
     known={_norm(entry["drug"]) for entry in registry["entries"]}
     for item in active:
         name=_med_name(item)
-        if name in known or name in rules.get("no_medication_statements",[]) or _med_classes(item):
-            continue
         written=item.get("name") or _written(item) if isinstance(item,dict) else item
-        if _other_script(written) or any(not _recognised(part,rules) and part not in known for part in _fragments(written)):
+        unreadable=_other_script(written)
+        if not unreadable and (name in known or name in rules.get("no_medication_statements",[]) or _med_classes(item)):
+            continue
+        if unreadable or any(not _recognised(part,rules) and part not in known for part in _fragments(written)):
             alerts.append(_alert("CAUTION","MEDICATION_NOT_RECOGNISED",
               "A current medicine was not recognised, so duplicates and interactions were not checked for it.",
               "Check it by hand before prescribing.",details={"active_medication":written}))

@@ -80,6 +80,25 @@ class NamesInThreeLanguages(unittest.TestCase):
         self.assertIn('ALLERGY_EXACT', codes(IBU, 'STOP', allergies=['布洛芬 ibuprofeno']))
         self.assertNotIn('ALLERGY_NOT_RECOGNISED', codes(IBU, allergies=['β-lactámicos']))
 
+    def test_no_allergies_statement_never_hides_unreadable_text(self):
+        for text in ('sin alergias; 阿莫西林', 'sem alergias; ибупрофен', 'NKDA; アモキシシリン',
+                     'no known allergies; أموكسيسيلين', 'ninguna, 布洛芬', 'no 阿莫西林', '阿莫西林 no'):
+            for item in (text, {'substance': text}, {'name': text}):
+                with self.subTest(item=item):
+                    self.assertIn('ALLERGY_NOT_RECOGNISED', codes(IBU, 'ALERT', allergies=[item]))
+        self.assertIn('ALLERGY_NOT_RECOGNISED', codes(IBU, 'ALERT', allergies=[{'substance': 'none', 'class': '青霉素'}]))
+        for text in ('ninguna 布洛芬', 'no 布洛芬', 'amoxicillin 布洛芬'):
+            for item in (text, {'name': text}):
+                self.assertIn('MEDICATION_NOT_RECOGNISED', codes(IBU, 'CAUTION', active_medications=[item]), item)
+        for text in ('sin alergias', 'sem alergias', 'NKDA', 'no known allergies'):
+            self.assertNotIn('ALLERGY_NOT_RECOGNISED', codes(IBU, allergies=[text]), text)
+
+    def test_invisible_and_direction_marks_do_not_hide_an_allergy(self):
+        for text in ('ibu\u200bprofeno', '\u200fibuprofeno', '\u202eibuprofeno\u202c', 'ibu\u00adprofeno'):
+            with self.subTest(text=ascii(text)):
+                self.assertTrue(codes(IBU, 'STOP', allergies=[text]) or
+                                'ALLERGY_NOT_RECOGNISED' in codes(IBU, 'ALERT', allergies=[text]))
+
     def test_unrelated_allergy_does_not_block(self):
         self.assertFalse(evaluate(PARA, child(allergies=['ibuprofeno', 'penicilina']))['blocked'])
         self.assertFalse(evaluate(IBU, child(allergies=['paracetamol']))['blocked'])
