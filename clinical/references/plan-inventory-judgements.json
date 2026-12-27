@@ -701,7 +701,7 @@
     "bradicardia"
    ],
    "scope": "bradicardia sintomática",
-   "missing": "taquiarritmias; en trasplante cardiaco no recoge la aminofilina que sí está en el canon",
+   "missing": "taquiarritmias; la bradicardia se cotejó el 27/12/2026 (BRA-01 a BRA-10): ya recoge la aminofilina de la denervación, el glucagón, el riesgo de asistolia, la percusión y las notas de producto españolas",
    "whole_section": false
   },
   "acute-severe-asthma": {
@@ -1550,7 +1550,7 @@
   },
   {
    "what": "`adult-arrhythmias`: actualizar bradicardia",
-   "why": "el plan excluye la atropina en trasplantados, pero no recoge la aminofilina ni la percusión precordial del canon actual"
+   "why": "el plan excluía la atropina en trasplantados, pero no recogía la aminofilina ni la percusión precordial del canon; cotejado y aplicado el 27/12/2026 (BRA-01 a BRA-10), queda pendiente el bloque de taquiarritmias"
   },
   {
    "what": "Hemorragia posparto, dentro de `obstetric-emergencies`",

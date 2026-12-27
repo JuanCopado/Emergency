@@ -32,7 +32,7 @@ Decisión `PLAN-INV-01` del propietario, 2026-12-27: «Acepto el orden propuesto
 | Orden | Cuadro | Motivo |
 |---|---|---|
 | 1 | `acute-ischemic-stroke`: cotejar el plan con el canon actual | el plan deja fuera la ventana extendida y del despertar; el canon se ha ampliado mucho desde que se acreditó |
-| 2 | `adult-arrhythmias`: actualizar bradicardia | el plan excluye la atropina en trasplantados, pero no recoge la aminofilina ni la percusión precordial del canon actual |
+| 2 | `adult-arrhythmias`: actualizar bradicardia | el plan excluía la atropina en trasplantados, pero no recogía la aminofilina ni la percusión precordial del canon; cotejado y aplicado el 27/12/2026 (BRA-01 a BRA-10), queda pendiente el bloque de taquiarritmias |
 | 3 | Hemorragia posparto, dentro de `obstetric-emergencies` | solo hay fichas técnicas y un perfil candidato; muerte materna evitable |
 | 4 | `adult-cardiac-arrest` y `pediatric-cardiac-arrest` | máxima urgencia; el adulto ya tiene plan de referencia en simulación |
 | 5 | `status-epilepticus` y `pediatric-status-epilepticus` | tiempo-dependiente; canon con dosis y perfil candidato |
@@ -52,7 +52,7 @@ Su acreditación de estructura no se reabre. La tabla dice qué queda fuera en l
 | `sepsis-shock` | `sepsis-shock` | sepsis y shock séptico del adulto | antimicrobianos por foco sin auditar por opción |
 | `ictus-isquemico` | `acute-ischemic-stroke` | trombólisis estándar, antiagregación, control tensional por fase y guía visible de trombectomía, complicaciones y edema | dosis en ventana extendida y del despertar, por decisión del propietario; técnica de trombectomía y segundo lector de lo añadido (ICT-01 a ICT-12) |
 | `edema-agudo-pulmon` | `acute-heart-failure` | edema agudo de pulmón | insuficiencia cardiaca sin edema y cotejo de la pauta con ESC 2026 |
-| `bradicardia` | `adult-arrhythmias` | bradicardia sintomática | taquiarritmias; en trasplante cardiaco no recoge la aminofilina que sí está en el canon |
+| `bradicardia` | `adult-arrhythmias` | bradicardia sintomática | taquiarritmias; la bradicardia se cotejó el 27/12/2026 (BRA-01 a BRA-10): ya recoge la aminofilina de la denervación, el glucagón, el riesgo de asistolia, la percusión y las notas de producto españolas |
 | `asma-adulto` | `acute-severe-asthma` | crisis moderada o grave | rescate de riesgo vital y ventilación |
 | `epoc-agudizado` | `copd-exacerbation` | agudización sin ventilación inmediata | hipercapnia y ventilación |
 | `anafilaxia-adulto` | `anaphylaxis` | primera línea del adulto | forma refractaria y pediatría |
@@ -85,7 +85,7 @@ Aparte, la app tiene 40 planes pediátricos ambulatorios por patología, solo en
 | P1 | `acute-severe-asthma` | Asma aguda grave | cuadro clínico | adulto | PENDIENTE | green | agotamiento y parada respiratoria | plan solo para crisis moderada o grave; falta rescate de riesgo vital y ventilación; fuera de desarrollo solo hay un esquema breve, sin algoritmo | `infection-respiratory.md` |
 | P1 | `acute-spinal-cord-compression` | Compresión medular aguda | cuadro clínico | adulto | SOLO GUÍA | green | paraplejia por retraso | fuera de desarrollo solo hay un esquema breve, sin algoritmo | `neurologic.md` |
 | P1 | `adrenal-crisis` | Crisis suprarrenal | cuadro clínico | adulto | PENDIENTE | green | shock por retraso del corticoide | plan de referencia en simulación, sin cierre; fuera de desarrollo solo hay un esquema breve, sin algoritmo | `renal-metabolic.md` |
-| P1 | `adult-arrhythmias` | Arritmias en adultos | cuadro clínico | adulto | PENDIENTE | green | inestabilidad y fármaco contraindicado para el ritmo | plan solo para bradicardia sintomática; falta taquiarritmias; en trasplante cardiaco no recoge la aminofilina que sí está en el canon; plan de referencia en simulación, sin cierre; fuera de desarrollo solo hay un esquema breve, sin algoritmo; copia del canon desactualizada en `adultPlanSources.json`; la vista actual no la muestra | `cardiovascular.md` |
+| P1 | `adult-arrhythmias` | Arritmias en adultos | cuadro clínico | adulto | PENDIENTE | green | inestabilidad y fármaco contraindicado para el ritmo | plan solo para bradicardia sintomática; falta taquiarritmias; la bradicardia se cotejó el 27/12/2026 (BRA-01 a BRA-10): ya recoge la aminofilina de la denervación, el glucagón, el riesgo de asistolia, la percusión y las notas de producto españolas; plan de referencia en simulación, sin cierre; fuera de desarrollo solo hay un esquema breve, sin algoritmo; copia del canon desactualizada en `adultPlanSources.json`; la vista actual no la muestra | `cardiovascular.md` |
 | P1 | `adult-cardiac-arrest` | Parada cardiaca en adultos | cuadro clínico | adulto | PENDIENTE | green | retraso de compresiones, desfibrilación o causa reversible | plan de referencia en simulación, sin cierre | `cardiovascular.md` |
 | P1 | `airway-rsi` | Vía aérea e intubación de secuencia rápida | tratamiento o técnica transversal | adulto | SOLO GUÍA | green | hipoxemia, colapso hemodinámico o intubación fallida | fuera de desarrollo solo hay un esquema breve, sin algoritmo | `procedures-pharmacology.md` |
 | P1 | `alcohol-withdrawal` | Abstinencia alcohólica | cuadro clínico | adulto | SOLO GUÍA | green | convulsión, delirium tremens y Wernicke | fuera de desarrollo solo hay un esquema breve, sin algoritmo | `renal-metabolic.md` |

@@ -56,7 +56,7 @@ describe('plan individual · solo la pauta aplicable llega al documento',()=>{
     expect(d.treatments.find(x=>x.id==='pe-alteplase')?.regimen?.dose).toContain('100 mg TOTALES');
   });
   it('bradicardia con bloqueo avanzado: atropina EXCLUIDA sin dosis',()=>{
-    const p=verifiedFourPlan('bradicardia',{...caseBase,branch:'unstable',framework:'aha',advancedBlock:'yes',secondary:'none',option:''});
+    const p=verifiedFourPlan('bradicardia',{...caseBase,branch:'unstable',framework:'aha',advancedBlock:'yes',denervated:'no',asystoleRisk:'no',bradyCause:'unknown',secondary:'none',option:''});
     const d=projectIndividual(planDescriptor('four','bradicardia','Bradicardia'),snap(p));
     const t=d.treatments.find(x=>x.id==='atropine')!;expect(t.group).toBe('EXCLUIDO');expect(t.regimen).toBeNull();
     expect(planDocumentText(d)).not.toContain('1 mg (1000 microgramos)');

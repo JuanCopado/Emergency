@@ -6,12 +6,12 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2238,
-  "cited": 688,
-  "pending_fields": 1550,
+  "dose_statements": 2240,
+  "cited": 689,
+  "pending_fields": 1551,
   "by_support": {
-   "all_cited_in_bullet": 9,
-   "module_primary_source_only": 98,
+   "all_cited_in_bullet": 8,
+   "module_primary_source_only": 99,
    "no_dose_statements": 25,
    "no_module_text": 1
   }
@@ -286,11 +286,13 @@
    "module_id": "adult-arrhythmias",
    "registry_primary_source": "ERC/RCUK adult advanced life support",
    "registry_status": "green",
-   "bullets": 17,
-   "dose_statements": 5,
-   "cited": 5,
-   "pending_evidence_fields": [],
-   "field_support": "all_cited_in_bullet"
+   "bullets": 20,
+   "dose_statements": 7,
+   "cited": 6,
+   "pending_evidence_fields": [
+    "**Spanish product information for the bradycardia pathway (BRA-05 to BRA-08; AEMPS/CIMA, single reader, 27/12/2026; Spanish profile only, not extrapolated to other countries):** **Atropina Aguettant 0.1 mg/mL** (reg. 815"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "adult-cardiac-arrest",

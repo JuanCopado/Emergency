@@ -4,7 +4,7 @@
   "profiles": {
     "acute-heart-failure": {
       "source_module": "acute-heart-failure",
-      "source_file_sha256": "13fcb894d07b8f623fd5e7d3787d801fd9ef437f846ab1595f0a037aa0e28310",
+      "source_file_sha256": "28bee48b4800887876548dcaefb0160f7920534f8119b08795bac04cf6af2fd9",
       "populations": [
         "adult"
       ],
@@ -110,7 +110,7 @@
     },
     "acute-coronary-syndrome": {
       "source_module": "acute-coronary-syndrome",
-      "source_file_sha256": "13fcb894d07b8f623fd5e7d3787d801fd9ef437f846ab1595f0a037aa0e28310",
+      "source_file_sha256": "28bee48b4800887876548dcaefb0160f7920534f8119b08795bac04cf6af2fd9",
       "populations": [
         "adult"
       ],
@@ -223,7 +223,7 @@
     },
     "adult-arrhythmias": {
       "source_module": "adult-arrhythmias",
-      "source_file_sha256": "13fcb894d07b8f623fd5e7d3787d801fd9ef437f846ab1595f0a037aa0e28310",
+      "source_file_sha256": "28bee48b4800887876548dcaefb0160f7920534f8119b08795bac04cf6af2fd9",
       "populations": [
         "adult"
       ],
@@ -236,7 +236,7 @@
         },
         "p4": {
           "paragraph_index": 6,
-          "paragraph_sha256": "175cf1c16fb4c3de1adf845bde7dcc28b1a690fe763845e20dc0feb835e134ef",
+          "paragraph_sha256": "d00601d6a7fced13de3a747952fef3acf062808532e0986a7c7a0629771d1d82",
           "localizer": "## adult-arrhythmias; paragraph 6"
         },
         "p5": {
@@ -245,14 +245,14 @@
           "localizer": "## adult-arrhythmias; paragraph 7"
         },
         "p7": {
-          "paragraph_index": 10,
+          "paragraph_index": 13,
           "paragraph_sha256": "85f6ea901d7d26b8f591ba161c1819d70fbe7cdc7badcfec7a6e9d004387cb3c",
-          "localizer": "## adult-arrhythmias; paragraph 10"
+          "localizer": "## adult-arrhythmias; paragraph 13"
         },
         "p9": {
-          "paragraph_index": 12,
+          "paragraph_index": 15,
           "paragraph_sha256": "68c99dc3c9ec88f47c8e84df0392a33c6ba198ee0b226967ea8002e0a6b62259",
-          "localizer": "## adult-arrhythmias; paragraph 12"
+          "localizer": "## adult-arrhythmias; paragraph 15"
         }
       },
       "sections": {

@@ -2,6 +2,7 @@ import {readPlanNumber} from './planNumeric';
 import {formatNumber} from '../lib/format';
 import {actionChecks,type ActionBlock} from './actionReview';
 import type {PlanAction} from './planAction';
+import {bradyAminophyllineLine,bradyAsystoleCriteria,bradyCaptureDetail,bradyPercussionDetail} from './bradyReference';
 import {strokeAngioedemaDetail,strokeBpContraindications,strokeBpDrugs,strokeBpExtensionNote,strokeBpLine,strokeEvtCriteria,strokeMonitoringSchedule,strokeSichDetail,type StrokeBpDrug} from './strokeReference';
 import fourEvidence from './fourPlanEvidence.json';
 import {acuteEvidence,emptyAcuteContext,verifiedAcutePlan,type AcuteContext,type AcuteLine} from './verifiedAcutePlan';
@@ -11,12 +12,12 @@ export {fourEvidence};
 export type FourCondition='embolia-pulmonar'|'neumonia-grave'|'bradicardia'|'ictus-isquemico';
 export type FourContext=AcuteContext & {
  branch:string;option:string;bleeding:string;recentAnticoagulant:string;hit:string;riskReviewed:boolean;lyticClear:boolean;
- framework:string;advancedBlock:string;atropineGiven:string;secondary:string;ischaemia:string;
+ framework:string;advancedBlock:string;denervated:string;bradyCause:string;asystoleRisk:string;atropineGiven:string;secondary:string;ischaemia:string;
  imaging:string;onsetMinutes:string;dbp:string;glucose:string;glucoseUnit:string;nihss:string;disabling:string;swallow:string;
  priorIVTHours:string;controlImaging:string;cardioembolic:string;steroid:string;steroidContra:string;capConfirmed:boolean;contraBP:string;
  evtStatus:string;evtHours:string;bpTarget:string;bpIndication:string;antihypertensive:string;insulinIntensive:string;bpDrug:string;daptProfile:string;
 };
-export const emptyFourContext:FourContext={...emptyAcuteContext,branch:'',option:'',bleeding:'',recentAnticoagulant:'',hit:'',riskReviewed:false,lyticClear:false,framework:'',advancedBlock:'',atropineGiven:'',secondary:'',ischaemia:'',imaging:'',onsetMinutes:'',dbp:'',glucose:'',glucoseUnit:'',nihss:'',disabling:'',swallow:'',priorIVTHours:'',controlImaging:'',cardioembolic:'',steroid:'',steroidContra:'',capConfirmed:false,contraBP:'',evtStatus:'',evtHours:'',bpTarget:'',bpIndication:'',antihypertensive:'',insulinIntensive:'',bpDrug:'nicardipine',daptProfile:'minor'};
+export const emptyFourContext:FourContext={...emptyAcuteContext,branch:'',option:'',bleeding:'',recentAnticoagulant:'',hit:'',riskReviewed:false,lyticClear:false,framework:'',advancedBlock:'',denervated:'',bradyCause:'',asystoleRisk:'',atropineGiven:'',secondary:'',ischaemia:'',imaging:'',onsetMinutes:'',dbp:'',glucose:'',glucoseUnit:'',nihss:'',disabling:'',swallow:'',priorIVTHours:'',controlImaging:'',cardioembolic:'',steroid:'',steroidContra:'',capConfirmed:false,contraBP:'',evtStatus:'',evtHours:'',bpTarget:'',bpIndication:'',antihypertensive:'',insulinIntensive:'',bpDrug:'nicardipine',daptProfile:'minor'};
 export type FourLine=Omit<AcuteLine,'sources'>&{sources:string[]};
 export type FourPlan={condition:FourCondition;revision:string;lines:FourLine[];initial:string[];monitoring:string[];destination:string[];warnings:string[];actions:PlanAction[];blocks:ActionBlock[];missing:string[];sourceIds:string[];runtimeAllowed:false;context:FourContext};
 const f=(value:number)=>formatNumber(value,'es-ES',2);
@@ -124,38 +125,58 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
    support();
    if(!['erc','aha'].includes(c.framework))hold(['atropine','brady-adrenaline','isoprenaline','dopamine'],'Seleccionar un marco completo ERC/RCUK2025 o AHA2025; no mezclar dosis iniciales.');
    if(!['stable','unstable'].includes(c.branch))hold(['atropine','brady-adrenaline','isoprenaline','dopamine','destination'],'Confirmar si hay compromiso hemodinámico/signos adversos.');
-   if(!['no','yes'].includes(c.advancedBlock))hold('atropine','Aclarar bloqueo AV de alto grado con QRS ancho/trasplante y riesgo de asistolia.');
+   if(!['no','yes'].includes(c.advancedBlock))hold('atropine','Aclarar si hay bloqueo AV de alto grado con QRS ancho.');
+   // BRA-01: la denervación deja de ir mezclada con el bloqueo porque su salida es distinta (atropina excluida Y aminofilina disponible).
+   if(!['no','yes'].includes(c.denervated))hold(['atropine','aminophylline'],'Aclarar si hay trasplante cardiaco o lesión medular: la atropina queda excluida y la guía ofrece aminofilina.');
+   // BRA-03: los cuatro criterios de riesgo de asistolia se declaran en las dos ramas, no solo en la inestable.
+   if(!['no','yes'].includes(c.asystoleRisk))hold('destination','Declarar riesgo de asistolia: '+bradyAsystoleCriteria);
+   if(c.asystoleRisk==='yes')warnings.push('Riesgo de asistolia declarado: preparar estimulación y ayuda experta desde ahora. '+bradyAsystoleCriteria);
    initial.push('ABCDE, ECG12 derivaciones sin demorar tratamiento, monitor ECG/PAS/SpO₂, acceso IV y búsqueda de hipoxia, isquemia, alteración electrolítica o toxicidad farmacológica.',
-     'Con shock, síncope, isquemia o IC grave: preparar estimulación transcutánea y ayuda experta. Confirmar captura MECÁNICA/pulso, no solo espiga/captura eléctrica. Analgesia/sedación titulada por equipo competente sin retrasar estimulación; su dosis no se inventa aquí.');
+     'Con shock, síncope, isquemia o IC grave: preparar estimulación transcutánea y ayuda experta. '+bradyCaptureDetail);
    if(c.branch==='unstable'){
-     if(c.advancedBlock==='no'){
+     if(c.advancedBlock==='no'&&c.denervated==='no'){
        const dose=c.framework==='aha'?1:0.5,received=readPlanNumber(c,'atropineGiven',0,3);
        if(received===null||Math.abs(received/dose-Math.round(received/dose))>1e-8)hold('atropine','Aclarar atropina acumulada y coherencia con el marco elegido; no fabricar una dosis parcial ni reiniciar el contador.');
        if(received!==null&&received<=3-dose)add({id:'atropine',name:`Atropina · ${c.framework==='aha'?'AHA':'ERC/RCUK'}`,dose:`${f(dose)} mg (${f(dose*1000)} microgramos) por bolo`,route:'IV',timing:`Repetir cada3–5 min si precisa; máximo acumulado3 mg. Declarado previo: ${f(received)} mg; restante hasta máximo: ${f(3-received)} mg.`,administration:'No reiniciar la dosis acumulada al cambiar el formulario; repetir solo tras valorar respuesta. Revisar presentación exacta.',condition:'Bradicardia con compromiso; no retrasar estimulación si respuesta inadecuada.',sources:[c.framework==='aha'?'ahaBrady2025':'erc2025']});
        else if(received===3)warnings.push('Atropina acumulada3 mg: no proponer otro bolo; valorar estimulación/puente.');
      }else{
-       warnings.push('Bloqueo de alto grado con QRS ancho/trasplante: no se propone atropina; preparar estimulación inmediata y ayuda experta, sin esperar una respuesta farmacológica.');
+       warnings.push((c.denervated==='yes'?'Trasplante cardiaco o lesión medular declarados':'Bloqueo de alto grado con QRS ancho')+': no se propone atropina; preparar estimulación inmediata y ayuda experta, sin esperar una respuesta farmacológica.');
        // P1: the atropine alternative stays visible as an explained exclusion (reference regimen of the selected framework), never silently absent nor applicable.
-       if(c.advancedBlock==='yes'&&(c.framework==='erc'||c.framework==='aha')){
+       if((c.advancedBlock==='yes'||c.denervated==='yes')&&(c.framework==='erc'||c.framework==='aha')){
          const dose=c.framework==='aha'?1:0.5;
          add({id:'atropine',name:`Atropina · ${c.framework==='aha'?'AHA':'ERC/RCUK'}`,dose:`${f(dose)} mg (${f(dose*1000)} microgramos) por bolo · pauta de referencia del marco`,route:'IV',timing:'Repetir cada3–5 min si precisa; máximo acumulado3 mg.',administration:'Revisar presentación exacta.',condition:'Solo bradicardia con compromiso sin bloqueo de alto grado con QRS ancho ni trasplante cardiaco.',sources:[c.framework==='aha'?'ahaBrady2025':'erc2025']});
-         exclude('atropine','Bloqueo AV de alto grado con QRS ancho o trasplante cardiaco declarado: atropina NO INDICADA en este caso (respuesta improbable o paradójica y riesgo de demorar la estimulación). Estimulación transcutánea inmediata y ayuda experta; puente farmacológico solo según el marco elegido.','NO INDICADO',false);
+         exclude('atropine',(c.denervated==='yes'?'Trasplante cardiaco o lesión medular declarados: la atropina puede causar bloqueo AV de alto grado o parada sinusal en el corazón denervado':'Bloqueo AV de alto grado con QRS ancho declarado: respuesta improbable o paradójica y riesgo de demorar la estimulación')+'. Atropina NO INDICADA en este caso. Estimulación transcutánea inmediata y ayuda experta; puente farmacológico solo según el marco elegido.','NO INDICADO',false);
        }
+     }
+     // BRA-01: en la denervación la guía seleccionada ofrece una alternativa concreta; se muestra con su disponibilidad real, no como opción silenciada.
+     if(c.denervated==='yes')add({...bradyAminophyllineLine});
+     // BRA-02: la causa farmacológica abre su propia opción; el protocolo toxicológico del canon sigue mandando.
+     if(!['unknown','betaCcb','other'].includes(c.bradyCause))hold('glucagon','Declarar si un betabloqueante o un antagonista del calcio puede ser la causa: cambia las opciones disponibles.');
+     if(c.bradyCause==='betaCcb'){
+       add({id:'glucagon',name:'Glucagón · causa por betabloqueante o antagonista del calcio (ERC/RCUK)',dose:'3–10 mg por bolo, uno o más',route:'IV en 1–2 min',
+         timing:'Si es eficaz, continuar con 2–5 mg/h. Otra posición de fuente, no fusionada: ACC/AHA/HRS2018 imprime 3–10 mg y después 3–5 mg/h, o insulina a dosis altas 1 unidad/kg y después 0,5 unidades/kg/h vigilando glucosa y potasio.',
+         administration:'FUERA DE FICHA en España: GlucaGen HypoKit 1 mg solo está indicado en la hipoglucemia grave y en la inhibición de la motilidad digestiva, de modo que 3–10 mg exigen de 3 a 10 viales. Contraindicado en feocromocitoma. Seguir el protocolo toxicológico del canon, que prevalece sobre esta línea.',
+         condition:'Solo con esa causa posible declarada; no sustituye a la estimulación ni a la atropina cuando están indicadas.',sources:['erc2025','accBrady2018','glucagenEs']});
+       warnings.push('Causa farmacológica declarada: aplicar el protocolo toxicológico específico (betabloqueantes o antagonistas del calcio) sin extrapolar esta pauta general de bradicardia.');
      }
      const choices=c.framework==='erc'?['none','adrenaline','isoprenaline']:c.framework==='aha'?['none','adrenaline','dopamine']:[];
      if(!choices.includes(c.secondary))hold('destination','Elegir puente: estimulación sin fármaco adicional o UNA perfusión del marco seleccionado.');
-     if(c.secondary==='adrenaline')add({id:'brady-adrenaline',name:'Adrenalina · puente condicionado',dose:'2–10 microgramos/min, FIJOS',route:'Perfusión IV con bomba',timing:'Titular a respuesta mientras se prepara estimulación; NO bolo de1 mg de parada.',administration:'Preparación final comprobada; no confundir mg con microgramos ni concentración del vial con la perfusión.',condition:'Solo si atropina ineficaz/no apropiada o como puente experto; no administración automática junto a todos los fármacos.',sources:[c.framework==='aha'?'ahaBrady2025':'erc2025']});
+     if(c.secondary==='adrenaline')add({id:'brady-adrenaline',name:'Adrenalina · puente condicionado',dose:'2–10 microgramos/min, FIJOS',route:'Perfusión IV con bomba',timing:'Titular a respuesta mientras se prepara estimulación; NO bolo de1 mg de parada.',administration:'Preparación final comprobada; no confundir mg con microgramos ni concentración del vial con la perfusión. Uso FUERA DE FICHA en España: Adrenalina Bradex 1 mg/ml solo está indicada en la anafilaxia aguda y en la reanimación cardiopulmonar; esta perfusión procede de las guías.',condition:'Solo si atropina ineficaz/no apropiada o como puente experto; no administración automática junto a todos los fármacos. No combinar con isoprenalina.',sources:[c.framework==='aha'?'ahaBrady2025':'erc2025','adrenalinaEs']});
      if(c.secondary==='isoprenaline'&&c.framework==='erc'){
        if(c.ischaemia!=='no')hold('isoprenaline','Isoprenalina: excluir isquemia/SCA activa; si existe, seleccionar otro puente/estimulación.');
-       add({id:'isoprenaline',name:'Isoprenalina · puente ERC',dose:'Inicio5 microgramos/min FIJOS, nunca por kg',route:'Perfusión IV',timing:'Titular a respuesta con monitorización; esquema fijo previamente aceptado por propietario.',administration:'Preparación verificada1 mg en100/250/500 mL equivale a30/75/150 mL/h respectivamente. Seleccionar producto/dilución, no sumar esas velocidades.',condition:'Puente con precaución isquémica; no sustituye estimulación/transvenoso si indicado.',sources:['erc2025']});
+       // BRA-06: la pauta fija de la guía y la pauta por peso de la ficha española vigente se muestran juntas, con su procedencia, sin fusionarlas.
+       add({id:'isoprenaline',name:'Isoprenalina · puente ERC',dose:'Inicio5 microgramos/min, dosis fija (ERC/RCUK2025)',route:'Perfusión IV',timing:'Titular a respuesta con monitorización; esquema fijo previamente aceptado por propietario.',
+         administration:'Preparación verificada1 mg en100/250/500 mL equivale a30/75/150 mL/h respectivamente. Seleccionar producto/dilución, no sumar esas velocidades. OTRA PAUTA VIGENTE, no se fusiona con la anterior: la ficha española de Labrycor 0,2 mg/ml (texto de octubre de2026), autorizada justo para esta indicación, dosifica POR PESO: inicio 0,01 microgramos/kg/min, incrementos de 0,01 hasta un máximo de 0,15, ajustando a 50–60 latidos por minuto, con dilución de10 mL (2 mg) en500 mL de cloruro sódico al0,9 % o glucosa al5 % (=4 microgramos/mL) y uso en unidad monitorizada. Comprobar qué producto y qué concentración hay delante antes de aplicar una u otra. Aleudrina 0,2 mg/ml arrastra texto de2011 por goteo y problema de suministro desde el21/10/2021.',
+         condition:'Puente con precaución isquémica; no sustituye estimulación/transvenoso si indicado. NO administrar junto con adrenalina: ambas fichas españolas lo contraindican por riesgo de arritmias (si ambos fueran necesarios, Labrycor admite alternarlos cada4 h). Contraindicada además en arritmias ventriculares preexistentes, intoxicación digitálica, infarto de miocardio, taquiarritmias y angina.',sources:['erc2025','isoprenalinaEs','aleudrinaEs']});
      }
      if(c.secondary==='dopamine'&&c.framework==='aha'){
        if(weight===null)hold('dopamine','Falta peso real para dopamina.');
-       add({id:'dopamine',name:'Dopamina · puente AHA',dose:'5–20 microgramos/kg/min',route:'Perfusión IV con bomba',timing:weight===null?'Peso pendiente':`${f(5*weight)}–${f(20*weight)} microgramos/min para ${f(weight)} kg`,administration:'Titular a respuesta y retirar gradualmente; preparación exacta comprobada. No calcular mL/h con concentración desconocida.',condition:'Atropina ineficaz/puente mientras se organiza estimulación. Alternativa a adrenalina, no combinación rutinaria.',sources:['ahaBrady2025']});
+       add({id:'dopamine',name:'Dopamina · puente AHA',dose:'5–20 microgramos/kg/min',route:'Perfusión IV con bomba',timing:weight===null?'Peso pendiente':`${f(5*weight)}–${f(20*weight)} microgramos/min para ${f(weight)} kg`,administration:'Titular a respuesta y retirar gradualmente; preparación exacta comprobada. No calcular mL/h con concentración desconocida. Ficha española de Dopamina Basi 40 mg/ml: indicada en el shock con rango de 2,5 a 50 microgramos/kg/min, dentro del cual queda este rango; sin datos de seguridad ni eficacia en pediatría; contraindica feocromocitoma y taquiarritmias no corregidas o fibrilación ventricular. Dopamina Grifols 200 mg figura con problema de suministro.',condition:'Atropina ineficaz/puente mientras se organiza estimulación. Alternativa a adrenalina, no combinación rutinaria.',sources:['ahaBrady2025','dopaminaEs']});
      }
    }
+   if(c.branch==='unstable')warnings.push(bradyPercussionDetail);
    monitoring.push('ECG y pulso/perfusión continuos, presión frecuente, corrección de causa reversible. Si intoxicación, seguir el protocolo específico sin extrapolar esta pauta general.');
-   destination.push(c.branch==='stable'?'Observación y valoración de riesgo de asistolia; MobitzII/bloqueo completo/QRS ancho requieren ayuda experta aunque la presión sea normal.':'Ayuda experta y entorno monitorizado; estimulación transvenosa si necesaria, sin retrasarla por dosis repetidas ineficaces.');
+   destination.push(c.branch==='stable'?'Observación y valoración de riesgo de asistolia; MobitzII/bloqueo completo/QRS ancho requieren ayuda experta aunque la presión sea normal. '+bradyAsystoleCriteria:'Ayuda experta y entorno monitorizado; estimulación transvenosa temprana si es necesaria, sin retrasarla por dosis repetidas ineficaces (ERC/RCUK2025; ESC2021 I/C ante bradiarritmia con compromiso refractaria a cronotropos IV, transcutánea si la transvenosa no está disponible, IIa/C). Si la estimulación no produce captura eléctrica y mecánica inmediata, reiniciar la RCP.');
  }else{
    const dbp=readPlanNumber(c,'dbp',10,200),minutes=readPlanNumber(c,'onsetMinutes',0,10080),nihss=readPlanNumber(c,'nihss',0,42);
    const mmol=c.glucoseUnit==='mmol';

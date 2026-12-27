@@ -17,6 +17,7 @@ import type {PlanAction} from './planAction';
 import {frequentCatalog} from './frequentCatalog';
 import {emptyFrequentContext,frequentEvidence,frequentFields,verifiedFrequentPlan,type FrequentContext} from './verifiedFrequentPlan';
 import {acuteEvidence,emptyAcuteContext,sepsisFoci,verifiedAcutePlan,type AcuteCondition,type AcuteContext} from './verifiedAcutePlan';
+import {bradyReferenceSnapshot} from './bradyReference';
 import {strokeReferenceSnapshot} from './strokeReference';
 import {emptyFourContext,fourEvidence,fourSources,verifiedFourPlan,type FourCondition,type FourContext} from './verifiedFourPlan';
 
@@ -84,8 +85,13 @@ function fourVariants(condition:FourCondition):Variant[]{
     ...(['low','intermediate','incipient'] as const).flatMap(branch=>peOptions.map(([option,label])=>run({branch,option},`${{low:'Bajo riesgo',intermediate:'Categoría C',incipient:'Categoría D'}[branch]} · ${label}`))),
     run({branch:'shock',option:'alteplase'},'Categoría E · alto riesgo / shock · alteplasa')];
   if(condition==='neumonia-grave')return [run({branch:'severe'},'NAC grave sin shock'),run({branch:'shock'},'NAC grave con shock séptico')];
-  if(condition==='bradicardia')return (['erc','aha'] as const).flatMap(framework=>[run({framework,branch:'stable'},`${framework.toUpperCase()} · sin signos adversos`),
-    ...(framework==='erc'?['none','adrenaline','isoprenaline']:['none','adrenaline','dopamine']).map(secondary=>run({framework,branch:'unstable',secondary},`${framework.toUpperCase()} · con compromiso · puente: ${secondary}`))]);
+  if(condition==='bradicardia'){
+    const brady={advancedBlock:'no',denervated:'no',asystoleRisk:'no',bradyCause:'unknown'} as const;
+    return [...(['erc','aha'] as const).flatMap(framework=>[run({...brady,framework,branch:'stable'},`${framework.toUpperCase()} · sin signos adversos`),
+      ...(framework==='erc'?['none','adrenaline','isoprenaline']:['none','adrenaline','dopamine']).map(secondary=>run({...brady,framework,branch:'unstable',secondary},`${framework.toUpperCase()} · con compromiso · puente: ${secondary}`))]),
+      run({...brady,framework:'erc',branch:'unstable',bradyCause:'betaCcb',secondary:'none'},'ERC · causa por betabloqueante o antagonista del calcio · glucagón'),
+      run({...brady,framework:'aha',branch:'stable',asystoleRisk:'yes'},'AHA · riesgo de asistolia declarado')];
+  }
   return [...(['ivt','bp'] as const).flatMap(branch=>(['tenecteplase','alteplase'] as const).map(option=>run({branch,option},`${branch==='ivt'?'IVT estándar':'Control de PA previo a IVT'} · ${option}`))),
     run({branch:'antiplatelet'},'Antiagregación simple sin IVT'),run({branch:'dapt'},'DAPT minor seleccionada'),run({branch:'dapt',daptProfile:'atherosclerotic'},'DAPT con aterosclerosis presunta'),
     run({branch:'post-ivt'},'Vigilancia postIVT'),run({branch:'bp-evt',evtStatus:'planned'},'Control de PA en trombectomía')];
@@ -109,8 +115,8 @@ const BANNER_REFERENCE=['BORRADOR NO VALIDADO · DOCUMENTO DE REFERENCIA','No es
 
 /** REFERENCIA: algorithm + all alternatives reachable through the form selectors, with an empty case. */
 export function referenceDocument(d:PlanDescriptor):PlanDocument{
-  // ICT-01 a ICT-12: guía de consulta del ictus, visible sin rellenar el formulario; no es una rama del motor.
-  return composeReference(d,variants(d),d.family==='four'&&d.key==='ictus-isquemico'?[{label:'Guía de consulta',plan:strokeReferenceSnapshot}]:[]);
+  // ICT-01 a ICT-12 e BRA-01 a BRA-10: guía de consulta del ictus y de la bradicardia, visible sin rellenar el formulario; no es una rama del motor.
+  return composeReference(d,variants(d),d.family==='four'&&d.key==='ictus-isquemico'?[{label:'Guía de consulta',plan:strokeReferenceSnapshot}]:d.family==='four'&&d.key==='bradicardia'?[{label:'Guía de consulta',plan:bradyReferenceSnapshot}]:[]);
 }
 
 export function composeReference(d:Omit<PlanDescriptor,'family'>&{family:PlanDocument['family']},vs:Variant[],guide:Variant[]=[]):PlanDocument{

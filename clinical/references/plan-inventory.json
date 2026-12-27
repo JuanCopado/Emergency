@@ -67,7 +67,7 @@
    "plan": "bradicardia",
    "section": "adult-arrhythmias",
    "scope": "bradicardia sintomática",
-   "missing_in_section": "taquiarritmias; en trasplante cardiaco no recoge la aminofilina que sí está en el canon"
+   "missing_in_section": "taquiarritmias; la bradicardia se cotejó el 27/12/2026 (BRA-01 a BRA-10): ya recoge la aminofilina de la denervación, el glucagón, el riesgo de asistolia, la percusión y las notas de producto españolas"
   },
   {
    "plan": "asma-adulto",
@@ -206,7 +206,7 @@
   },
   {
    "what": "`adult-arrhythmias`: actualizar bradicardia",
-   "why": "el plan excluye la atropina en trasplantados, pero no recoge la aminofilina ni la percusión precordial del canon actual"
+   "why": "el plan excluía la atropina en trasplantados, pero no recogía la aminofilina ni la percusión precordial del canon; cotejado y aplicado el 27/12/2026 (BRA-01 a BRA-10), queda pendiente el bloque de taquiarritmias"
   },
   {
    "what": "Hemorragia posparto, dentro de `obstetric-emergencies`",
@@ -665,7 +665,7 @@
    "state": "PENDIENTE",
    "risk": "inestabilidad y fármaco contraindicado para el ritmo",
    "gaps": [
-    "plan solo para bradicardia sintomática; falta taquiarritmias; en trasplante cardiaco no recoge la aminofilina que sí está en el canon",
+    "plan solo para bradicardia sintomática; falta taquiarritmias; la bradicardia se cotejó el 27/12/2026 (BRA-01 a BRA-10): ya recoge la aminofilina de la denervación, el glucagón, el riesgo de asistolia, la percusión y las notas de producto españolas",
     "plan de referencia en simulación, sin cierre",
     "fuera de desarrollo solo hay un esquema breve, sin algoritmo",
     "copia del canon desactualizada en `adultPlanSources.json`; la vista actual no la muestra"
