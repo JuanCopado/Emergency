@@ -52,10 +52,10 @@ class AcrRadiographyLines(unittest.TestCase):
     def test_view_sets_keep_the_clinical_data(self):
         text = line(MSK, '**4A-EX01 |')
         self.has(text, 'PDF p. 2-3; IMP12_250_ACR.pdf',
-                 'at least a frontal and a lateral projection for the upper arm, forearm, thigh and lower leg and for the elbow and knee',
-                 'three projections (frontal, oblique and lateral) for the wrist, hand, fingers, ankle, foot and toes',
-                 'at the ankle the oblique is the mortise view', 'one of them a frontal or Grashey view',
-                 'a frontal view and a second, angled frontal view', 'a frontal view of that hip or of the whole pelvis, together with a lateral',
+                 'at least an AP and a lateral projection for the upper arm, forearm, thigh and lower leg and for the elbow and knee',
+                 'the wrist, hand and fingers (PA, oblique and lateral)', 'the ankle, foot and toes (AP, oblique and lateral)',
+                 'at the ankle the oblique is the mortise view', 'one of them an AP or Grashey view',
+                 'an AP view and a second, angled AP view', 'an AP view of that hip or of the pelvis, together with a lateral',
                  'the heel a lateral and an axial view', 'For an injured knee the lateral is preferably taken with a horizontal beam')
 
     def test_view_sets_are_expert_opinion_and_a_guide(self):
@@ -67,7 +67,7 @@ class AcrRadiographyLines(unittest.TestCase):
 
     def test_children_and_weight_bearing(self):
         text = line(MSK, '**4A-EX01 |')
-        self.has(text, "An oblique view of the tibia can show a toddler's fracture that the frontal and lateral views miss",
+        self.has(text, "An oblique view of the tibia can show a toddler's fracture that the AP and lateral views miss",
                  'films taken standing should be considered when the patient is able',
                  'When a child has one symptomatic bone or joint, the opposite side is generally not filmed as a routine',
                  'a limited comparison view can help to confirm or exclude a lesion in some children, once the first films have been reviewed')
@@ -77,7 +77,7 @@ class AcrRadiographyLines(unittest.TestCase):
         self.has(text, 'PDF p. 2-3; IMP12_251_ACR.pdf', 'two films taken upright at full inspiration, a back-to-front frontal film and a left lateral',
                  'One frontal film alone can be enough in some patients, for instance in pregnancy or in a child',
                  'cannot stand or is at risk of falling can be filmed front-to-back while seated',
-                 'the top of both lungs and both costophrenic angles', 'the spine midway between the clavicles',
+                 'A frontal film should show the top of both lungs and both costophrenic angles', 'the spine midway between the clavicles',
                  'state that the film is incomplete')
 
     def test_pneumothorax_films_and_routine_films(self):
@@ -85,7 +85,8 @@ class AcrRadiographyLines(unittest.TestCase):
         self.has(text, 'Decubitus films help to show a pneumothorax and to tell free pleural fluid from loculated fluid',
                  'a film in expiration adds little for detecting a pneumothorax',
                  'does not accept the chest film as a substitute for chest CT in the routine restaging of a tumour',
-                 'unnecessary in children to confirm that an uncomplicated pneumonia has cleared', 'inappropriate before surgery',
+                 'unnecessary in children to confirm that an uncomplicated pneumonia has cleared', 'routine pre-operative films as inappropriate',
+                 'patients with cardiac or respiratory symptoms in whom chest disease could affect the anaesthetic or the surgical result',
                  'daily films be limited in patients on life-support devices whose clinical state and devices have not changed')
 
     def test_acquisition_factors_and_figures_are_not_copied(self):

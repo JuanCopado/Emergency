@@ -50,6 +50,15 @@ Codex CLI, solo lectura, 26/12/2026, sobre `31a6bbbd` y las cuatro imágenes de 
 
 Límites señalados por el auditor que no cambian: título, año y paginación no comprobables con solo esas páginas; el ACR atribuye la modificación del examen de tórax al médico o al técnico cualificado, y la línea no lo dice; las notas son de Claude y van rotuladas.
 
-**Reescritura con palabras propias (tras la auditoría anterior):** el texto auditado arriba ya no es el de la rama. Reauditoría del texto reescrito: pendiente.
+**Reescritura con palabras propias (tras la auditoría anterior):** el texto auditado arriba ya no es el de la rama. Reauditoría del texto reescrito (Codex, `5c814344`): control superado (5 de 6 errores de dato y la frase literal puesta a propósito); literalidad, sin frases reproducidas. **Resultado: DESFAVORABLE**, por defectos introducidos al reescribir, corregidos después:
+
+| N.º | Línea | Corrección |
+|---|---|---|
+| R1, alta | 4A-CX01 | La placa preoperatoria que no procede es la de rutina; se dice así y se añade cuándo sí la contempla el ACR |
+| R2, media | 4A-EX01 | Se recuperan AP y PA en cada región; «frontal» perdía la distinción |
+| R3, media | 4A-CX01 | «should show», no «is complete only if» |
+| R4, baja | 4A-EX01 | «of the pelvis», sin «whole» |
+
+Segunda reauditoría, sobre el texto corregido: pendiente.
 
 Sin fusión hasta reauditoría y nuevo sí expreso del propietario.
