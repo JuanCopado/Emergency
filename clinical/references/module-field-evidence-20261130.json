@@ -2958,7 +2958,7 @@
    "module_id": "clinical-note-diagnostic-support",
    "registry_primary_source": "GDPR privacy-by-design/data-minimization principles + EDPB Guidelines 01/2025 on Pseudonymisation + existing Emergency syndrome/image/score modules; clinical-layout design informed by six clinician-supplied de-identified history examples",
    "registry_status": "yellow",
-   "bullets": 83,
+   "bullets": 84,
    "dose_statements": 0,
    "cited": 0,
    "pending_evidence_fields": [],
