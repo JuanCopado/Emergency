@@ -30,16 +30,9 @@ const EARLIER = ['Cardiogenic shock: the ACC 2025', 'Long half-life', 'It can re
 describe('milrinone, phenylephrine and angiotensin II: contraindications in canon and app', () => {
   it.each(Object.keys(TERMS))('%s: every term of the label, and the same sentences in both, in both directions', (id) => {
     for (const term of TERMS[id]!) expect(list(id)).toContain(term);
-    let rest = canon(id).split(HEADER)[1]!.split(' US label: DailyMed')[0]!;
-    for (const text of drug(id).contraindications) {
-      expect(rest).toContain(text);
-      rest = rest.replace(text, '');
-    }
-    for (const text of drug(id).cautions.filter((c) => !EARLIER.some((start) => c.startsWith(start)))) {
-      expect(rest).toContain(text);
-      rest = rest.replace(text, '');
-    }
-    expect(rest.trim()).toBe('');
+    const [contraindications, cautions] = canon(id).split(HEADER)[1]!.split(' US label: DailyMed')[0]!.split(' Cautions from the same labels: ');
+    expect(contraindications).toBe(drug(id).contraindications.join(' '));
+    expect(cautions).toBe(drug(id).cautions.filter((c) => !EARLIER.some((start) => c.startsWith(start))).join(' '));
   });
   it.each(CAUTIONS)('%s: «%s» is a caution', (id, term) => {
     expect(drug(id).cautions.filter((c) => c.includes(term))).toHaveLength(1);
