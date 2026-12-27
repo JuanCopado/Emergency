@@ -619,7 +619,11 @@
       "cautions": [
         "Lipophilic accumulation with prolonged infusion; CYP3A4 inhibitors increase exposure; serotonergic co-medication risk."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Hypersensitivity to fentanyl, other opioids or any of the excipients (Spanish labels, section 4.3).",
+        "Respiratory failure without mechanical ventilation (Spanish label Kalceks, CIMA 85456, 03/2024).",
+        "The Spanish label Fentanest (CIMA 41764, 02/2024) adds: traumatic brain injury, raised intracranial pressure or coma; and children under 2 years. The other Spanish labels reviewed do not list them."
+      ],
       "workedExamples": [
         { "weightKg": 70, "dose": 0.7, "doseUnit": "mcg/kg/h", "preparationId": "fen-1000mcg-100ml", "expectedMlH": 4.9, "text": "0.7 x 70 = 49 micrograms/h; 49 / 10 = 4.9 mL/h" },
         { "weightKg": 70, "dose": 1.5, "doseUnit": "mcg/kg/h", "preparationId": "fen-1000mcg-100ml", "expectedMlH": 10.5, "text": "at 1.5 micrograms/kg/h = 105 micrograms/h = 10.5 mL/h" }
@@ -661,7 +665,11 @@
         "Boluses not recommended in ICU; studied up to 3 days.",
         "Rapid offset causes abrupt pain: establish alternative analgesia before stopping."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Epidural or intrathecal injection, because the product contains glycine (Spanish labels, section 4.3).",
+        "Hypersensitivity to remifentanil, other fentanyl analogues or any of the excipients.",
+        "Use as the only drug to induce anesthesia."
+      ],
       "workedExamples": [
         { "weightKg": 70, "dose": 0.1, "doseUnit": "mcg/kg/min", "preparationId": "remi-5mg-100ml", "expectedMlH": 8.4, "text": "0.1 x 70 x 60 = 420 micrograms/h; 420 / 50 = 8.4 mL/h" },
         { "weightKg": 70, "dose": 0.025, "doseUnit": "mcg/kg/min", "preparationId": "remi-5mg-100ml", "expectedMlH": 2.1, "text": "each 0.025 step = 2.1 mL/h" }
@@ -702,9 +710,16 @@
       "cautions": [
         "Morphine also releases histamine.",
         "Accumulation of active metabolites in renal/hepatic dysfunction.",
-        "Verify local restrictions before use."
+        "Verify local restrictions before use.",
+        "The US label of morphine (Hospira, revised 12/2025) adds known or suspected gastrointestinal obstruction, including paralytic ileus."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Allergy or hypersensitivity to morphine or any of the excipients (Spanish labels, section 4.3); some of these labels add other opioids.",
+        "Respiratory depression or severe obstructive respiratory disease.",
+        "Epidural or intrathecal route if there is infection at the injection site or a severe coagulation disorder.",
+        "Some Spanish presentations by B. Braun (CIMA 82748, 82749 and 82750, 10/2024) add: acute bronchial asthma; MAO inhibitors, also within 14 days after stopping them; shock; head injury or raised intracranial pressure; coma; acute or severe liver disease; renal or biliary tract spasm; risk of paralytic ileus; ulcerative colitis; and acute alcoholism.",
+        "The Spanish labels by Serra (CIMA 37472 and 37473, 02/2026) add: bronchial asthma; MAO inhibitors, also within 10 days after stopping them; shock; anoxia, especially with cyanosis; and excessive bronchial secretions."
+      ],
       "workedExamples": [
         { "weightKg": null, "dose": 2, "doseUnit": "mg/h", "preparationId": "mor-100mg-100ml", "expectedMlH": 2, "text": "2 mg/h = 2 mL/h" }
       ],
@@ -743,9 +758,18 @@
       ],
       "cautions": [
         "Verify the product strength (high-potency hydromorphone presentations exist) and local restrictions before use.",
-        "Accumulation in renal/hepatic dysfunction."
+        "Accumulation in renal/hepatic dysfunction.",
+        "The US label of hydromorphone (Fresenius Kabi, revised 6/2026) adds: known or suspected gastrointestinal obstruction; acute bronchial asthma without monitoring or resuscitation equipment; hypersensitivity to sulfite-containing medicines; and, for the high-potency formulation, patients who are not opioid tolerant."
       ],
-      "contraindications": [],
+      "contraindicationsNote": "CIMA (Spain) lists no injectable hydromorphone. This list comes from the UK label Palladone 2 mg/mL (section 4.3, revised 11/2025).",
+      "contraindications": [
+        "Hypersensitivity to hydromorphone or any of the excipients.",
+        "Severe respiratory depression with hypoxia or hypercapnia.",
+        "Severe chronic obstructive pulmonary disease or severe bronchial asthma.",
+        "Coma or cor pulmonale.",
+        "Acute abdomen or paralytic ileus.",
+        "MAO inhibitors, also within two weeks after stopping them."
+      ],
       "workedExamples": [
         { "weightKg": null, "dose": 0.5, "doseUnit": "mg/h", "preparationId": "hm-10mg-100ml", "expectedMlH": 5, "text": "0.5 mg/h = 5 mL/h" }
       ],
@@ -797,9 +821,15 @@
         "Lipid 0.1 g/mL, about 1.1 kcal/mL: include in nutrition.",
         "Check triglycerides at baseline/early and periodically during prolonged or high-dose use (no universal threshold verified in this review).",
         "PRIS: suspect with unexplained metabolic acidosis, hyperkalemia, rhabdomyolysis/rising CK, arrhythmia, AKI or rising triglycerides, especially with high doses (label highlights more than 5 mg/kg/h for more than 48 hours) or concurrent catecholamines/steroids; stop propofol and switch sedative.",
-        "Strict asepsis; discard tubing and product per label interval (12 hours)."
+        "Strict asepsis; discard tubing and product per label interval (12 hours).",
+        "The US label (Diprivan, revised 1/2025) adds a history of anaphylaxis to eggs, egg products, soybeans or soy products.",
+        "The Spanish propofol labels also have contraindications for anesthesia and procedures, which are not shown here."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Hypersensitivity to propofol, soy, peanut or any of the excipients (Spanish labels, section 4.3).",
+        "Sedation in intensive care in patients aged 16 years or younger.",
+        "The 5 mg/mL (0.5%) presentation is contraindicated for sedation in intensive care (Spanish label Propofol Lipuro, CIMA 70956, 07/2024)."
+      ],
       "workedExamples": [
         { "weightKg": 70, "dose": 5, "doseUnit": "mcg/kg/min", "preparationId": "prop-1pct", "expectedMlH": 2.1, "text": "5 x 70 x 60 = 21000 micrograms/h = 21 mg/h; 21 / 10 = 2.1 mL/h" },
         { "weightKg": 70, "dose": 25, "doseUnit": "mcg/kg/min", "preparationId": "prop-1pct", "expectedMlH": 10.5, "text": "at 25 micrograms/kg/min = 10.5 mL/h" },
@@ -896,9 +926,13 @@
         }
       ],
       "cautions": [
-        "Accumulates with renal impairment (active glucuronide), hepatic dysfunction, obesity and CYP3A4 inhibitors; taper to avoid withdrawal."
+        "Accumulates with renal impairment (active glucuronide), hepatic dysfunction, obesity and CYP3A4 inhibitors; taper to avoid withdrawal.",
+        "The US label of premixed midazolam in sodium chloride (WG Critical Care, revised 7/2025) adds acute narrow-angle glaucoma."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Hypersensitivity to midazolam, other benzodiazepines or any of the excipients (Spanish labels, section 4.3).",
+        "Only for conscious sedation: severe respiratory failure or acute respiratory depression."
+      ],
       "workedExamples": [
         { "weightKg": 70, "dose": 0.03, "doseUnit": "mg/kg/h", "preparationId": "mid-100mg-100ml", "expectedMlH": 2.1, "text": "0.03 x 70 = 2.1 mg/h = 2.1 mL/h" },
         { "weightKg": 70, "dose": 0.1, "doseUnit": "mg/kg/h", "preparationId": "mid-100mg-100ml", "expectedMlH": 7, "text": "0.1 mg/kg/h = 7 mL/h" },
@@ -941,7 +975,11 @@
         "The SmPC warns it is not for long-term use (cystitis, hepatotoxicity reported with prolonged use).",
         "Watch hypertension/tachycardia, emergence phenomena and secretions."
       ],
-      "contraindications": [],
+      "contraindications": [
+        "Hypersensitivity to ketamine or any of the excipients (Spanish label Ketolar, CIMA 47034, 11/2023, section 4.3).",
+        "Patients in whom a rise in blood pressure could be a serious hazard.",
+        "Eclampsia or preeclampsia."
+      ],
       "workedExamples": [
         { "weightKg": 70, "dose": 1, "doseUnit": "mcg/kg/min", "preparationId": "ket-100mg-100ml", "expectedMlH": 4.2, "text": "1 x 70 x 60 = 4200 micrograms/h = 4.2 mg/h = 4.2 mL/h" },
         { "weightKg": 70, "dose": 2, "doseUnit": "mcg/kg/min", "preparationId": "ket-100mg-100ml", "expectedMlH": 8.4, "text": "2 micrograms/kg/min = 8.4 mL/h" }
