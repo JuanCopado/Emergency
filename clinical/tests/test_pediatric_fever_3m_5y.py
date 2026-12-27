@@ -88,9 +88,9 @@ class FebrileChildTest(unittest.TestCase):
 
     def test_second_reading_findings_stay_fixed(self) -> None:
         """Dose pointers must lead to a dose for this age, and each test sentence must say who it covers."""
-        self.check("3O-FC04", "has no benzylpenicillin dose for this age: use the local protocol")
+        self.check("3O-FC04", "are in 3O-CN20, and how to prepare benzylpenicillin in 3O-CN22")
         self.check("3O-FC06", "suspected meningitis, encephalitis or meningococcal disease: `pediatric-cns-infection`",
-                   "This line has no doses", "at 92%, consider oxygen",
+                   "This line has no antibiotic or aciclovir doses", "at 92%, consider oxygen",
                    "parenteral benzylpenicillin or a third-generation cephalosporin")
         self.check("3O-FC05", "Red without apparent source:", "Any red:", "Any green:",
                    "Fever without apparent source: consider a period of observation")
