@@ -27,7 +27,9 @@ describe('ictus isquémico · ICT-01 a ICT-12',()=>{
     expect(doc.decisions.find(d=>d.title.startsWith('Código ictus'))?.branches).toEqual(['Todas las ramas']);
     expect(doc.provenance.find(p=>p.label==='Ramas del algoritmo recorridas')?.value).toBe('9');
     expect(doc.decisions.find(d=>d.title.startsWith('Edema cerebral'))?.branches).toEqual(['Guía de consulta']);
-    expect(planDocumentText(referenceDocument(planDescriptor('four','bradicardia','Bradicardia')))).not.toContain('Guía de consulta');
+    const brady=planDocumentText(referenceDocument(planDescriptor('four','bradicardia','Bradicardia')));
+    expect(brady).toContain('Guía de consulta');
+    expect(brady).not.toMatch(/ASPECTS|tenecteplasa|alteplasa|trombectomía|NIHSS/i);
   });
   it('todas las fuentes citadas existen',()=>{
     for(const id of [...strokeReferenceSnapshot.sourceIds,...strokeReferenceSnapshot.lines.flatMap(l=>l.sources)])expect((fourSources as Record<string,{url:string}>)[id]?.url,id).toMatch(/^https:\/\//);
