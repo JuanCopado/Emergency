@@ -11,6 +11,7 @@ Decisión del propietario, 26/12/2026, 21:33 (Bogotá): propuestas CT-0 a CT-5 a
 - CT-4: tres precauciones del apartado 4.4, con su ficha: milrinona, válvulas obstructivas e infarto agudo; fenilefrina, insuficiencia cardiaca grave o shock cardiogénico; angiotensina II, shock no distributivo.
 - CT-5: Giapreza consta como autorizada en la UE y comercializada en España; Portugal, sin verificar. Dos fechas de fichas de EE. UU. de fenilefrina eran las de la página web: son 4/2025 y 4/2024.
 - 13 textos en 14 idiomas; las traducciones son borradores automáticos sin revisión médica (`machine_draft_unreviewed`).
+- Auditoría independiente (Gemini, 26/12/2026) sobre `3303c89b`: 12 de 12 errores de control, favorable con salvedades. Corregido: la advertencia de la fenilefrina en el shock cardiogénico está en las cuatro fichas españolas, no solo en la de Altan 0,1 mg/mL, y la ficha de Hikma se refiere al producto y a sus componentes. Nueva lectura de esas dos frases, pendiente.
 - No cambian dosis, preparaciones, concentraciones, fórmulas ni límites.
 
 Fuentes, leídas el 26/12/2026:
@@ -21,4 +22,4 @@ Fuentes, leídas el 26/12/2026:
 | Fenilefrina | Aguettant 85084, 07/2021, y 80352, 09/2020; Altan 70638, 10/2025, y 84988, 01/2020 | Cardinal Health 6d59ee85, 4/2025; Hikma e1a7ab4b, 4/2024 |
 | Angiotensina II | Giapreza 1191384003, renovación de 16/05/2024; no imprime fecha de revisión | c265d69a, 12/2021 |
 
-Límites: las cuatro fichas españolas de fenilefrina se refieren a la hipotensión durante la anestesia, y una también a la inducida por fármacos; ninguna nombra el shock séptico. Del apartado 4.4 solo se leyó el comienzo. No verificado: fichas de Portugal, Reino Unido y Brasil. Son pruebas técnicas; no equivalen a una aprobación médica.
+Límites: las cuatro fichas españolas de fenilefrina se refieren a la hipotensión durante la anestesia, y una también a la inducida por fármacos; ninguna nombra el shock séptico. El apartado 4.4 completo contiene otras advertencias que no se muestran en la calculadora; están propuestas al propietario. No verificado: fichas de Portugal, Reino Unido y Brasil. Son pruebas técnicas; no equivalen a una aprobación médica.

@@ -22,6 +22,8 @@ const CAUTIONS: [string, string][] = [
   ['phenylephrine', 'severe heart failure or cardiogenic shock'], ['phenylephrine', 'lists no contraindications'],
   ['angiotensin-ii', 'does not recommend it in cardiogenic shock'], ['angiotensin-ii', 'lists no contraindications'], ['angiotensin-ii', 'VTE prophylaxis'],
 ];
+/** Openings of the cautions added with these lists; the earlier ones stay elsewhere in the canon line. */
+const ADDED = ['The Spanish label', 'The EU label', 'The US label', 'Of the US phenylephrine labels'];
 describe('milrinone, phenylephrine and angiotensin II: contraindications in canon and app', () => {
   it.each(Object.keys(TERMS))('%s: every term of the label, and the same sentences in both, in both directions', (id) => {
     for (const term of TERMS[id]!) expect(list(id)).toContain(term);
@@ -30,7 +32,10 @@ describe('milrinone, phenylephrine and angiotensin II: contraindications in cano
       expect(rest).toContain(text);
       rest = rest.replace(text, '');
     }
-    for (const text of drug(id).cautions) rest = rest.replace(text, '');
+    for (const text of drug(id).cautions.filter((c) => /label/.test(c) && ADDED.some((start) => c.startsWith(start)))) {
+      expect(rest).toContain(text);
+      rest = rest.replace(text, '');
+    }
     expect(rest.trim()).toBe('');
   });
   it.each(CAUTIONS)('%s: «%s» is a caution', (id, term) => {
@@ -44,8 +49,7 @@ describe('milrinone, phenylephrine and angiotensin II: contraindications in cano
     }
   });
   it('the canon gives the revision date of the US phenylephrine labels, apart from the date of the web page', () => {
-    const text = lines.join('\n');
-    expect(text).toContain('revised 4/2025, DailyMed page updated 7/2026');
-    expect(text).toContain('revised 4/2024, DailyMed page updated 8/2026');
+    expect(canon('phenylephrine')).toContain('revised 4/2025, DailyMed page updated 7/2026');
+    expect(lines.find((line) => line.startsWith('- **Phenylephrine, another current US label'))).toContain('revised 4/2024, DailyMed page updated 8/2026');
   });
 });
