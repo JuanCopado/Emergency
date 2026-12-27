@@ -68,8 +68,10 @@ class PediatricPatientWeightRangeTests(unittest.TestCase):
 
     def test_inclusive_boundaries_and_fractional_weights_survive_json_export(self):
         for case_id, field in (('dexamethasone', 'actual_weight_kg'), ('paracetamol', 'ideal_weight_kg')):
-            for value in (1, 18.25, 180):
+            for value, age in ((1, 6), (18.25, 48), (180, 168)):
                 body = body_for(case_id)
+                # Age and real weight must fit the entered weight (project limits against typing errors).
+                body['patient'].update(age_months=age, actual_weight_kg=value)
                 body['patient'][field] = value
                 with self.subTest(regimen=body['regimen_id'], weight=value):
                     computed = calculate_request(body)
