@@ -63,8 +63,9 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
                  'the standard declines to name a general method or amount',
                  "may be used under a qualified physician's direction and must not lower clinical diagnostic performance",
                  'an FDA requirement that a displayed image carry a notice saying whether lossy compression was applied and roughly at what ratio',
-                 'earlier lossy compression, processing or cropping be shown', 'must keep the patient-orientation labels correct',
-                 'where those data are available and can be calibrated to the acquisition device',
+                 'earlier lossy compression (with its ratio), processing or cropping be shown',
+                 "the labels showing the patient's orientation have to stay correct",
+                 'whenever those data exist and can be calibrated against the acquisition device',
                  'unless such a record is supplied, these conditions cannot be checked',
                  'do not state that a screenshot or a secondary capture of CT or MRI is acceptable for diagnosis',
                  '"secondary capture" appears only for breast tomosynthesis')
