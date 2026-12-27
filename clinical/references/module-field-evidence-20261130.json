@@ -2537,7 +2537,7 @@
    "module_id": "emergency-procedures",
    "registry_primary_source": "WHO intravascular catheter infection prevention part2 central venous catheters; WHO intravascular catheter infection prevention partI peripheral catheters; Joint Commission Universal Protocol",
    "registry_status": "green",
-   "bullets": 14,
+   "bullets": 16,
    "dose_statements": 0,
    "cited": 0,
    "pending_evidence_fields": [],
