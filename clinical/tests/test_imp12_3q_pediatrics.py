@@ -1,6 +1,7 @@
-"""IMP-12 3Q: BSPED 2023, IPFNG 2023, BSH 2025, NatPSA/2025/005, French SCD guideline 2025 and McMaster ITP 2026.
+"""IMP-12 3Q: BSPED 2023, IPFNG 2023, BSH 2025, NatPSA/2025/005, French SCD guideline 2025, McMaster ITP 2026 and four RCH guidelines.
 
-Text approved by the owner on 25/12/2026 (issue #209, comment 8071401256) and corrected after the independent audit, also with the owner's approval. Fixes labels, limits and "not executable" marks.
+Text approved by the owner on 25/12/2026 (issue #209, comment 8071401256) and corrected after the independent audit, also with the owner's approval.
+Second batch (four RCH guidelines): text approved on 26/12/2026 (issue #209, comment 8108095943). Fixes labels, limits and "not executable" marks.
 It is not clinical validation: CLINICALLY_PENDING.
 """
 import re
@@ -39,7 +40,14 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
 
     def test_age_gap_is_not_executable_and_does_not_delay(self):
         self.has(line(ADRENAL, '**3Q-AD03 |'), 'a 2-year-old falls in the first band (25 mg)', 'the year between the second and third birthday is not covered',
-                 'not executable for that age until it is', 'Do not delay hydrocortisone')
+                 'Both RCH tables print "6 weeks-2 years" and "3-12 years"', 'The gap is in the source: not executable for that age', 'Do not delay hydrocortisone')
+        self.assertNotIn('has not been checked yet', line(ADRENAL, '**3Q-AD03 |'))
+
+    def test_rch_tables_differ_at_age_six_and_the_crisis_schedule_stays(self):
+        text = line(ADRENAL, '**3Q-AD05 |')
+        self.has(text, 'Crisis table: 3-6 years 12.5 mg, 7-12 years 25 mg', 'Perioperative table: 3-5 years 12.5 mg, 6-12 years 25 mg', 'internal discrepancy, as printed',
+                 'The crisis schedule above stays as it is', 'must not be delayed')
+        self.has(line(ADRENAL, 'Continue hydrocortisone every 6 h'), 'age 3--6 years **12.5 mg q6h**; age 7--12 years **25 mg q6h**')
 
     def test_spanish_vial_notice_matches_the_adult_module(self):
         text = line(ADRENAL, '**3Q-AD04 |')
@@ -91,6 +99,48 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
 
     def test_paediatric_cord_compression_gap_is_declared(self):
         self.has(line(HEMONC, '**3Q-HO10 |'), 'does not prove that none exists', 'do not transfer its doses to a child')
+
+    def test_priapism_shows_both_guidelines_and_selects_neither(self):
+        self.has(line(HEMONC, '**3Q-HO08 |'), 'transfusion is also suggested when non-invasive and invasive treatments fail, or after at least 4 h (R19.5)',
+                 'RCH does not recommend it: see 3Q-HO11')
+        self.has(line(HEMONC, '**3Q-HO11 |'), 'neither selected', 'Acute transfusion is not recommended to manage priapism', 'No ice', 'haematology decides',
+                 'Do not delay urology, injection or drainage', 'not executable')
+
+    def test_splenic_sequestration_volume_keeps_its_limits(self):
+        self.has(line(HEMONC, '**3Q-HO12 |'), 'at least 20 g/L below', 'First transfusion 5-10 mL/kg', 'initial haemoglobin target 50-60 g/L', '0.9% sodium chloride 10-20 mL/kg',
+                 'increases the risk of stroke', 'printed as an initial target; do not take it as a final one', 'Do not wait for the haemoglobin result if there is shock')
+
+    def test_acute_chest_saturation_matches_rch_2026(self):
+        self.has(line(HEMONC, 'Acute chest syndrome: oxygen'), 'RCH 2026 target 95% or more, 3Q-HO13')
+        self.assertNotIn('>96%', load(ROOT, HEMONC))
+        self.has(line(HEMONC, '**3Q-HO13 |'), 'a saturation of 95% or more', 'consider antibiotics if pneumonia is strongly suspected', 'initial simple transfusion to haemoglobin 100 g/L',
+                 'haemoglobin is below 50 g/L', 'should generally not exceed 100 g/L', 'do not merge the two sets of targets')
+
+    def test_mediastinal_mass_airway_warnings(self):
+        text = line(HEMONC, '**3Q-HO14 |')
+        self.has(text, 'never force them to lie flat', 'only if the child can lie flat comfortably', 'no corticosteroids without consulting oncology',
+                 'before any sedation', 'not executable')
+        self.assertIsNone(re.search(r'\d\s?(?:mg|mcg|µg|mL)/kg', text))
+
+    def test_rch_neutropenia_differences_are_labelled(self):
+        self.has(line(HEMONC, '**3Q-HO15 |'), 'neither selected', 'the table prints only the second reason: internal discrepancy', 'after 24-48 h', '24-72 h in 3Q-HO02',
+                 'more than 72 h here and 96 h or more in 3Q-HO02', 'without delaying the first antibiotic', 'not to the emergency department', 'not executable')
+
+    def test_sickle_morphine_figure_is_limited_to_the_printed_age(self):
+        text = line(HEMONC, 'Sickle vaso-occlusive pain')
+        self.has(text, 'RCH prints no morphine dose in its sickle-cell guideline', '0.05 mg/kg IV or subcutaneous only for 1-12 months', 'see 3S-BU06 in `pediatric-burns`')
+        self.assertNotIn('RCH includes morphine', load(ROOT, HEMONC))
+        self.has(line('pediatric-burns', '**3S-BU06 |'), 'under 1 month 0.025 mg/kg', '1–12 months 0.05 mg/kg', 'over 12 months up to 0.2 mg/kg (maximum 5–10 mg')
+
+    def test_audit_corrections_keep_the_safety_conditions(self):
+        self.has(line(HEMONC, '**3Q-HO13 |'), 'transfusion should not be withheld in a life-threatening situation because it is unavailable', 'code stroke with haematology consultation',
+                 'Safety note, not printed: the discussion with haematology must not delay a life-saving transfusion.')
+        self.has(line(HEMONC, '**3Q-HO11 |'), 'consider transfer, ideally to a sickle-cell treatment centre')
+        self.has(line(HEMONC, '**3Q-HO15 |'), 'Stop amikacin and/or vancomycin, if started', 'discuss either exception with infectious diseases', 'consult infectious diseases; amphotericin')
+        self.has(line(HEMONC, '**3Q-HO14 |'), 'distended jugular veins, muffled cardiac sounds, low blood pressure', 'consider CT chest, only if the child can lie flat comfortably', 'flow cytometry')
+        # The coverage catalogue reads the bare word as the HEART score.
+        self.assertNotRegex(line(HEMONC, '**3Q-HO14 |'), r'(?i)\bheart\b')
+        self.has(line(HEMONC, 'Sickle vaso-occlusive pain'), 'and different doses for other ages: see 3S-BU06')
 
 
 if __name__ == '__main__':
