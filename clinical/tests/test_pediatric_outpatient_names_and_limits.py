@@ -88,7 +88,7 @@ class TypingErrorLimits(unittest.TestCase):
         self.assertIn('AGE_IMPLAUSIBLE', codes(AMOX, 'STOP', age_months=217, actual_weight_kg=60))
 
     def test_concentration_volume_and_days(self):
-        for concentration in (0.001, 0.09, 201):
+        for concentration in (0.001, 0.09, 301):
             with self.subTest(concentration=concentration), self.assertRaises(ValueError):
                 calculate(PARA, child(), {'concentration_mg_per_ml': concentration, 'external_concentration_verified': True},
                           selected_duration_days=1)

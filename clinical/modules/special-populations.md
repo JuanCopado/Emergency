@@ -1173,7 +1173,7 @@ Para cada pauta seleccionada por diagnóstico, mostrar cuando aplique:
 - **No generar gotas sin factor de gotero verificado para el producto exacto.** No asumir 20 gotas/mL ni ninguna equivalencia universal.
 - Una concentración fuera del registro solo puede utilizarse tras verificación explícita de SmPC/ficha técnica del producto.
 - **Alergias y medicación actual:** el motor reconoce nombres en español, portugués e inglés. Una alergia que no reconoce genera un aviso y hay que comprobarla a mano; la ausencia de aviso no sustituye la anamnesis. [Nota de seguridad del proyecto.]
-- **Límites contra errores de escritura, propios del proyecto y no impresos en ninguna fuente:** peso ideal no superior al real, peso acorde con la edad en márgenes muy amplios, hasta 216 meses de edad, concentración de 0.1 a 200 mg/mL, 50 mL por toma como máximo y duración en días enteros. No son percentiles ni validan el peso introducido.
+- **Límites contra errores de escritura, propios del proyecto y no impresos en ninguna fuente:** peso ideal no superior al real, peso acorde con la edad en márgenes muy amplios, hasta 216 meses de edad, concentración de 0.1 a 300 mg/mL, 50 mL por toma como máximo y duración en días enteros. No son percentiles ni validan el peso introducido.
 - No reutilizar una dosis de un antibiótico para otra infección: la pauta es **diagnóstico-específica**.
 - No seleccionar automáticamente un punto dentro de un rango mg/kg o duración; el clínico debe elegir dentro del rango fuente.
 - Aplicar máximo por toma y máximo diario/adulto cuando la fuente lo indique.

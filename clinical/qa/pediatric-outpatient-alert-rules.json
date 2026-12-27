@@ -1205,7 +1205,7 @@
     ],
     "concentration_mg_per_ml": [
       0.1,
-      200
+      300
     ],
     "max_ml_per_dose": 50
   }

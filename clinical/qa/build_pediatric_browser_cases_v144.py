@@ -114,6 +114,47 @@ def expected(e, c):
     return out
 
 
+limits = json.loads((QA / 'pediatric-outpatient-alert-rules.json').read_text(encoding='utf-8'))['plausibility_limits']
+
+
+def weight_range(age):
+    band = next(b for b in limits['weight_by_age'] if age < b.get('below_months', float('inf')))
+    return band['min_kg'], band['max_kg']
+
+
+def fits(p):
+    low, high = weight_range(p['age_months'])
+    return all(low <= p[k] <= high for k in ('actual_weight_kg', 'ideal_weight_kg') if k in p)
+
+
+def coherent(e, p, name):
+    """Give a synthetic patient an age and weight that belong together; False if the regimen allows none."""
+    if p['actual_weight_kg'] <= 0:
+        return True
+    if 'ideal_weight_kg' in p:
+        p['actual_weight_kg'] = max(p['actual_weight_kg'], p['ideal_weight_kg'])
+    if fits(p):
+        return True
+    match = band_for(e, p)
+    if 'age_months' not in name:
+        low = max(e.get('min_age_months', 0), e.get('min_age_months_exclusive', -1) + 1)
+        high = min(e.get('max_age_months', limits['max_age_months']), limits['max_age_months'])
+        ages = (a for a in (1, 6, 12, 24, 59, 60, 72, 120, 144, 168) if low <= a <= high)
+        for age in sorted(ages, key=lambda a: abs(a - p['age_months'])):
+            trial = {**p, 'age_months': age}
+            if fits(trial) and band_for(e, trial) == match:
+                p['age_months'] = age
+                return True
+    if name == 'dose-cap' or 'weight_kg' in name:
+        return False
+    low, high = weight_range(p['age_months'])
+    trial = {**p, 'actual_weight_kg': min(max(p['actual_weight_kg'], low), high)}
+    if band_for(e, trial) != match:
+        return False
+    p.update(trial)
+    return True
+
+
 cases = []
 inventory = []
 for e in entries:
@@ -167,6 +208,9 @@ for e in entries:
         c['expect_rejection'] = rejection
         c['expect_alerts'] = alerts or []
         c['local_error'] = local_error
+        if not coherent(e, c['patient'], name):
+            c['expect_rejection'] = rejection = True
+            c['expect_alerts'] = [*c['expect_alerts'], 'WEIGHT_AGE_IMPLAUSIBLE']
         if not rejection:
             match = band_for(e, c['patient'])
             if match and 'dose_ml_range' in match:
