@@ -6,6 +6,7 @@ It is not clinical validation: CLINICALLY_PENDING.
 """
 import re
 import sys
+import json
 import unittest
 from pathlib import Path
 
@@ -146,6 +147,32 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
         text = line(HEMONC, 'Acute chest syndrome: oxygen')
         self.has(text, 'the two guidelines differ and neither is selected', '3Q-HO07', '3Q-HO13', 'considers antibiotics if pneumonia is strongly suspected', 'IV third-generation cephalosporin to any febrile child')
         self.assertNotIn('atypical coverage', text)
+
+    def test_acute_chest_syndrome_minor_corrections(self):
+        self.has(line(HEMONC, 'Acute chest syndrome: oxygen'), 'Avoid excess fluids, which may precipitate acute chest syndrome (3Q-HO13).')
+        self.assertNotIn('worsen pulmonary disease', load(ROOT, HEMONC))
+        self.has(line(HEMONC, '**3Q-HO13 |'), 'treat concomitant conditions such as an asthma exacerbation', 'For both antibiotic indications, RCH refers to the local antimicrobial guidelines.')
+        # Hindi 'samjhauta' means agreement, not physiological compromise.
+        folder = ROOT.parent / 'app/src/clinical-guides/clinicalTranslations'
+        for name in (HEMONC, 'pediatric-major-trauma'):
+            self.assertNotRegex((folder / f'{name}.json').read_text(encoding='utf-8'), 'समझौत')
+
+    def test_translations_keep_the_threshold_and_the_unselected_label(self):
+        path = ROOT.parent / 'app/src/clinical-guides/clinicalTranslations' / f'{HEMONC}.json'
+        locales = json.loads(path.read_text(encoding='utf-8'))['locales']
+
+        def text(locale, start):
+            return next(b['text'] for b in locales[locale]['blocks'] if b['text'].startswith(start))
+        # 'Compromise' must not narrow to 'instability', nor 'distress' to 'failure'.
+        # Hindi keeps the English term alone until a Hindi-speaking physician translates it.
+        self.assertEqual(sum('systemic compromise' in b['text'] for b in locales['hi']['blocks']), 2)
+        self.assertFalse(any('प्रणालीगत प्रभाव' in b['text'] or 'प्रणालीगत अस्थिरता' in b['text'] for b in locales['hi']['blocks']))
+        self.assertNotIn('дыхательной недостаточности', text('ru', '**3Q-HO13 |'))
+        self.assertNotIn('дыхательная недостаточность', text('ru', '**3Q-HO14 |'))
+        old = {'fr': 'préférée', 'it': 'preferita', 'de': 'vorgezogen', 'ja': '優先しない', 'ko': '우선하지', 'ar': 'فضيل', 'tr': 'tercih edilmez', 'ru': 'не предпочтена', 'zh': '不优先'}
+        for locale, words in old.items():
+            for line_id in ('3Q-HO11', '3Q-HO13', '3Q-HO15'):
+                self.assertNotIn(words, text(locale, f'**{line_id} |').split(':**')[0], (locale, line_id))
 
 
 if __name__ == '__main__':
