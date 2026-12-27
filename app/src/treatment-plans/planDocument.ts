@@ -17,6 +17,7 @@ import type {PlanAction} from './planAction';
 import {frequentCatalog} from './frequentCatalog';
 import {emptyFrequentContext,frequentEvidence,frequentFields,verifiedFrequentPlan,type FrequentContext} from './verifiedFrequentPlan';
 import {acuteEvidence,emptyAcuteContext,sepsisFoci,verifiedAcutePlan,type AcuteCondition,type AcuteContext} from './verifiedAcutePlan';
+import {strokeReferenceSnapshot} from './strokeReference';
 import {emptyFourContext,fourEvidence,fourSources,verifiedFourPlan,type FourCondition,type FourContext} from './verifiedFourPlan';
 
 export const PLAN_DOCUMENT_STATUS='CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false';
@@ -86,7 +87,8 @@ function fourVariants(condition:FourCondition):Variant[]{
   if(condition==='bradicardia')return (['erc','aha'] as const).flatMap(framework=>[run({framework,branch:'stable'},`${framework.toUpperCase()} · sin signos adversos`),
     ...(framework==='erc'?['none','adrenaline','isoprenaline']:['none','adrenaline','dopamine']).map(secondary=>run({framework,branch:'unstable',secondary},`${framework.toUpperCase()} · con compromiso · puente: ${secondary}`))]);
   return [...(['ivt','bp'] as const).flatMap(branch=>(['tenecteplase','alteplase'] as const).map(option=>run({branch,option},`${branch==='ivt'?'IVT estándar':'Control de PA previo a IVT'} · ${option}`))),
-    run({branch:'antiplatelet'},'Antiagregación simple sin IVT'),run({branch:'dapt'},'DAPT minor seleccionada'),run({branch:'post-ivt'},'Vigilancia postIVT')];
+    run({branch:'antiplatelet'},'Antiagregación simple sin IVT'),run({branch:'dapt'},'DAPT minor seleccionada'),run({branch:'dapt',daptProfile:'atherosclerotic'},'DAPT con aterosclerosis presunta'),
+    run({branch:'post-ivt'},'Vigilancia postIVT'),run({branch:'bp-evt',evtStatus:'planned'},'Control de PA en trombectomía')];
 }
 
 export type PlanDescriptor={family:PlanFamily;key:string;title:string;revision:string;scope:string;sources:Sources};
@@ -107,24 +109,26 @@ const BANNER_REFERENCE=['BORRADOR NO VALIDADO · DOCUMENTO DE REFERENCIA','No es
 
 /** REFERENCIA: algorithm + all alternatives reachable through the form selectors, with an empty case. */
 export function referenceDocument(d:PlanDescriptor):PlanDocument{
-  return composeReference(d,variants(d));
+  // ICT-01 a ICT-12: guía de consulta del ictus, visible sin rellenar el formulario; no es una rama del motor.
+  return composeReference(d,variants(d),d.family==='four'&&d.key==='ictus-isquemico'?[{label:'Guía de consulta',plan:strokeReferenceSnapshot}]:[]);
 }
 
-export function composeReference(d:Omit<PlanDescriptor,'family'>&{family:PlanDocument['family']},vs:Variant[]):PlanDocument{
+export function composeReference(d:Omit<PlanDescriptor,'family'>&{family:PlanDocument['family']},vs:Variant[],guide:Variant[]=[]):PlanDocument{
+  const shown=[...vs,...guide];
   const treatments=new Map<string,DocTreatment>();
-  for(const v of vs)for(const l of v.plan.lines){
+  for(const v of shown)for(const l of v.plan.lines){
     const k=l.id+'\u0000'+l.dose+'\u0000'+l.timing;const t=treatments.get(k);
     if(t)t.branches=uniq([...t.branches,v.label]);
     else treatments.set(k,{id:l.id,name:l.name,group:'REFERENCIA',status:'REFERENCIA',branches:[v.label],regimen:regimenOf(l),reasons:[],sources:[...l.sources]});
   }
   const decisions=new Map<string,{title:string;detail:string;branches:string[]}>();
-  for(const v of vs)for(const a of v.plan.actions){const k=a.title+'\u0000'+a.detail;const x=decisions.get(k);
+  for(const v of shown)for(const a of v.plan.actions){const k=a.title+'\u0000'+a.detail;const x=decisions.get(k);
     if(x)x.branches=uniq([...x.branches,v.label]);else decisions.set(k,{title:a.title,detail:a.detail,branches:[v.label]});}
   // A step/regimen common to every traversed branch is labelled once instead of listing all branches.
   const every=(branches:string[])=>branches.length===vs.length&&vs.length>1?['Todas las ramas']:branches;
   for(const t of treatments.values())t.branches=every(t.branches);
   for(const x of decisions.values())x.branches=every(x.branches);
-  const all=(pick:(p:PlanSnapshot)=>readonly string[])=>uniq(vs.flatMap(v=>pick(v.plan)));
+  const all=(pick:(p:PlanSnapshot)=>readonly string[])=>uniq(shown.flatMap(v=>pick(v.plan)));
   const ids=all(p=>p.sourceIds).concat([...treatments.values()].flatMap(t=>t.sources));
   const missingOptions=uniq(vs.filter(v=>v.expect&&!v.plan.lines.some(l=>l.id===v.expect||l.id.startsWith(v.expect+'-'))).map(v=>v.label));
   const gaps=[

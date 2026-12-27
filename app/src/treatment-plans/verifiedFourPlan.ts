@@ -2,6 +2,7 @@ import {readPlanNumber} from './planNumeric';
 import {formatNumber} from '../lib/format';
 import {actionChecks,type ActionBlock} from './actionReview';
 import type {PlanAction} from './planAction';
+import {strokeAngioedemaDetail,strokeBpContraindications,strokeBpDrugs,strokeBpExtensionNote,strokeBpLine,strokeEvtCriteria,strokeMonitoringSchedule,strokeSichDetail,type StrokeBpDrug} from './strokeReference';
 import fourEvidence from './fourPlanEvidence.json';
 import {acuteEvidence,emptyAcuteContext,verifiedAcutePlan,type AcuteContext,type AcuteLine} from './verifiedAcutePlan';
 
@@ -13,9 +14,9 @@ export type FourContext=AcuteContext & {
  framework:string;advancedBlock:string;atropineGiven:string;secondary:string;ischaemia:string;
  imaging:string;onsetMinutes:string;dbp:string;glucose:string;glucoseUnit:string;nihss:string;disabling:string;swallow:string;
  priorIVTHours:string;controlImaging:string;cardioembolic:string;steroid:string;steroidContra:string;capConfirmed:boolean;contraBP:string;
- evtStatus:string;evtHours:string;bpTarget:string;bpIndication:string;antihypertensive:string;insulinIntensive:string;
+ evtStatus:string;evtHours:string;bpTarget:string;bpIndication:string;antihypertensive:string;insulinIntensive:string;bpDrug:string;daptProfile:string;
 };
-export const emptyFourContext:FourContext={...emptyAcuteContext,branch:'',option:'',bleeding:'',recentAnticoagulant:'',hit:'',riskReviewed:false,lyticClear:false,framework:'',advancedBlock:'',atropineGiven:'',secondary:'',ischaemia:'',imaging:'',onsetMinutes:'',dbp:'',glucose:'',glucoseUnit:'',nihss:'',disabling:'',swallow:'',priorIVTHours:'',controlImaging:'',cardioembolic:'',steroid:'',steroidContra:'',capConfirmed:false,contraBP:'',evtStatus:'',evtHours:'',bpTarget:'',bpIndication:'',antihypertensive:'',insulinIntensive:''};
+export const emptyFourContext:FourContext={...emptyAcuteContext,branch:'',option:'',bleeding:'',recentAnticoagulant:'',hit:'',riskReviewed:false,lyticClear:false,framework:'',advancedBlock:'',atropineGiven:'',secondary:'',ischaemia:'',imaging:'',onsetMinutes:'',dbp:'',glucose:'',glucoseUnit:'',nihss:'',disabling:'',swallow:'',priorIVTHours:'',controlImaging:'',cardioembolic:'',steroid:'',steroidContra:'',capConfirmed:false,contraBP:'',evtStatus:'',evtHours:'',bpTarget:'',bpIndication:'',antihypertensive:'',insulinIntensive:'',bpDrug:'nicardipine',daptProfile:'minor'};
 export type FourLine=Omit<AcuteLine,'sources'>&{sources:string[]};
 export type FourPlan={condition:FourCondition;revision:string;lines:FourLine[];initial:string[];monitoring:string[];destination:string[];warnings:string[];actions:PlanAction[];blocks:ActionBlock[];missing:string[];sourceIds:string[];runtimeAllowed:false;context:FourContext};
 const f=(value:number)=>formatNumber(value,'es-ES',2);
@@ -31,7 +32,7 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
  if(!c.caseText.trim())hold('treatments','Añadir el caso sintético concreto.');
  if(c.scope!=='standard')hold('treatments','Este candidato cubre adulto no gestante, sin diálisis, lesión renal aguda ni hepatopatía grave; individualizar fuera de ese alcance.');
  if(c.allergy!=='none')hold('treatments','Aclarar alergias a los tratamientos y excipientes propuestos; no hay sustitución automática.');
- if(sbp===null||spo2===null)hold(['oxygen','noradrenaline','pe-alteplase','pe-ufh-after-lysis','nicardipine','stroke-ivt'],'Faltan presión sistólica y saturación válidas.');
+ if(sbp===null||spo2===null)hold(['oxygen','noradrenaline','pe-alteplase','pe-ufh-after-lysis',...strokeBpDrugs,'stroke-ivt'],'Faltan presión sistólica y saturación válidas.');
  if(!['no','yes'].includes(c.respiratoryRisk))hold('oxygen','Aclarar riesgo hipercápnico para el soporte de oxígeno.');
  if(!c.contextReviewed)hold('treatments','Confirmar revisión de datos, condiciones, medicación previa y contraindicaciones de todo el caso.');
  if(!c.preparationVerified)hold('treatments','Verificar producto/presentación, preparación, compatibilidad, vías y monitorización; el idioma no determina país ni producto.');
@@ -160,12 +161,17 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
    const mmol=c.glucoseUnit==='mmol';
    const glucose=readPlanNumber(c,'glucose',mmol?0.1:1,mmol?80:1000);
    const lowGlucose=glucose!==null&&glucose<(mmol?60/18:60);
-   if(c.imaging!=='no-bleed')hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','aspirin','clopidogrel','nicardipine'],'Neuroimagen debe excluir HIC antes de tratar como ictus isquémico; una hemorragia exige otro protocolo.');
-   if(dbp===null||glucose===null||minutes===null)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','nicardipine'],'Faltan diastólica, glucemia y minutos desde última vez bien; no inferirlos del texto.');
-   if(!['ivt','antiplatelet','dapt','post-ivt','bp'].includes(c.branch))hold('destination','Elegir estrategia: IVT, antiagregación sin IVT, DAPT seleccionada, postIVT o control previo de PA.');
+   const bpDrugs=[...strokeBpDrugs];
+   // ICT-03 y ICT-04 · control de PA: antes de IVT, tras IVT o alrededor de la trombectomía; cada fase con su límite.
+   const bpPhase=c.branch==='bp'?'pre-ivt':c.branch==='post-ivt'?'post-ivt':c.branch==='bp-evt'?(c.evtStatus==='planned'?'pre-evt':c.evtStatus&&c.evtStatus!=='none'?'evt':''):'';
+   if(c.imaging!=='no-bleed')hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','aspirin','clopidogrel',...bpDrugs],'Neuroimagen debe excluir HIC antes de tratar como ictus isquémico; una hemorragia exige otro protocolo.');
+   if(dbp===null||glucose===null||minutes===null)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase',...(dbp===null||!['post-ivt','evt','pre-evt'].includes(bpPhase)?bpDrugs:[])],'Faltan diastólica, glucemia y minutos desde última vez bien; no inferirlos del texto.');
+   if(!['ivt','antiplatelet','dapt','post-ivt','bp','bp-evt'].includes(c.branch))hold('destination','Elegir estrategia: IVT, antiagregación sin IVT, DAPT seleccionada, postIVT, control previo de PA o control de PA en trombectomía.');
    initial.push('Activar código ictus; glucemia inmediata, neuroimagen urgente y evaluación neurológica estructurada/NIHSS. El texto libre no determina diagnóstico, tiempo ni elegibilidad.',
-     'Buscar oclusión de gran vaso y activar traslado/EVT con neurología. No retrasar EVT por esperar efecto de IVT, ni demorar IVT elegible por imagen multimodal adicional innecesaria. Ventanas extendidas requieren selección experta por imagen, no esta rama estándar.');
+     'Buscar oclusión de gran vaso y activar traslado/EVT con neurología. No retrasar EVT por esperar efecto de IVT, ni demorar IVT elegible por imagen multimodal adicional innecesaria. Ventanas extendidas requieren selección experta por imagen, no esta rama estándar: criterios en el documento de referencia.');
    support();
+   // ICT-12 · en ictus, oxígeno solo con hipoxia; la línea común viene del soporte respiratorio.
+   lines=lines.map(l=>l.id==='oxygen'?{...l,condition:`Solo con hipoxia, para SpO₂ >94 % sin riesgo de hipercapnia; no de rutina en normoxemia (AHA/ASA 2026). ${l.condition}`,sources:[...l.sources,'stroke2026']}:l);
    const extremeGlucose=glucose!==null&&glucose>(mmol?22.2:400);
    const bpKnown=sbp!==null&&dbp!==null;
    const preIVTPressureHigh=bpKnown&&(sbp>=185||dbp>=110);
@@ -175,17 +181,24 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
      minutes!==null&&minutes<=270&&bpKnown&&!preIVTPressureHigh&&c.imaging==='no-bleed'&&
      c.bleeding==='no'&&c.disabling==='yes'&&c.lyticClear&&c.recentAnticoagulant==='no'&&
      nihss!==null&&Number.isInteger(nihss)&&nihss<=25&&c.allergy==='none'&&c.preparationVerified&&c.scope==='standard';
+   const bpDrug=(strokeBpDrugs as readonly string[]).includes(c.bpDrug)?c.bpDrug as StrokeBpDrug:'nicardipine';
+   const bpOverLimit=bpKnown&&(bpPhase==='post-ivt'?sbp>=180||dbp>=105:bpPhase==='evt'?sbp>180||dbp>105:bpPhase==='pre-evt'?sbp>185||dbp>110:false);
    actions.push(
      {id:'stroke-imaging',title:'Código ictus y neuroimagen urgente',status:'INDICADO',source:'stroke2026',detail:'ABC y acceso IV, NIHSS seriado, última vez bien y TC craneal sin contraste urgente. Coordinar imagen vascular para detectar oclusión de gran vaso y valoración de trombectomía. Considerar hemorragia, crisis con déficit posictal e imitadores metabólicos sin demorar el circuito.'},
+     {id:'stroke-evt',title:'Trombectomía mecánica',status:'CONDICIONAL',source:'stroke2026',detail:strokeEvtCriteria+' Otros vasos, discapacidad previa, núcleo grande y basilar: ver el documento de referencia y decidir con el equipo de ictus.'},
      {id:'stroke-glucose',title:'Evaluar y corregir la alteración de glucemia',status:glucose===null?'PENDIENTE DE DATOS':lowGlucose||extremeGlucose?'INDICADO':'CONDICIONAL',source:extremeGlucose?'hyperglycemicCrises':'stroke2026',
        detail:extremeGlucose?'Confirmar glucemia, evaluar estado de volumen y solicitar electrolitos, función renal, cetonas, gas venoso y osmolalidad si se sospecha crisis hiperglucémica. Corregir según el protocolo verificado, con producto, potasio, función renal y monitorización. Repetir glucemia y reevaluar déficit; continuar en paralelo neuroimagen y valoración de trombectomía.':'Comprobar glucemia y tratar la hipoglucemia <60 mg/dL (COR 1, LOE C-LD). En hiperglucemia persistente, objetivo 140–180 mg/dL (COR 2a, LOE C-LD). Insulina IV intensiva con objetivo 80–130 mg/dL: COR 3: No Benefit (LOE A), aumenta la hipoglucemia grave. Reevaluar el déficit.'},
      {id:'stroke-ivt',treatment:'stroke-ivt',title:'Reperfusión intravenosa',status:c.imaging==='bleed'||lyticGlucoseExcluded?'CONTRAINDICADO':lyticReady?'CONDICIONAL':withIVT||!c.branch?'PENDIENTE DE DATOS':'CONDICIONAL',source:'stroke2026',
        detail:lyticGlucoseExcluded?'La glucemia actual excluye la pauta según las fichas seleccionadas. Corregir y reevaluar el déficit y la elegibilidad en ventana con neurología.':'La ventana sola no establece elegibilidad. Verificar neuroimagen, peso real, contraindicaciones, producto y anticoagulación reciente antes de presentar una dosis.'},
-     {id:'stroke-bp',treatment:'nicardipine',title:'Reducción aguda de presión arterial',status:!bpKnown?'PENDIENTE DE DATOS':withIVT&&preIVTPressureHigh||sbp>=220||dbp>=120?'CONDICIONAL':c.branch==='post-ivt'&&(sbp>=180||dbp>=105)?'CONDICIONAL':'NO INDICADO',source:'stroke2026',detail:'Reevaluar según estrategia de reperfusión y otras indicaciones urgentes. Antes de IVT la PA debe cumplir el umbral de la pauta elegida. Evitar descensos intensivos tras reperfusión y descensos rutinarios cuando las cifras no los justifican.'},
+     {id:'stroke-bp',treatment:bpDrug,title:'Reducción aguda de presión arterial',status:!bpKnown?'PENDIENTE DE DATOS':withIVT&&preIVTPressureHigh||bpOverLimit||sbp>=220||dbp>=120?'CONDICIONAL':'NO INDICADO',source:'stroke2026',extraSource:'esoBp2025',detail:'Reevaluar según estrategia de reperfusión y otras indicaciones urgentes. Límites: antes de IVT <185/110 mmHg; antes de trombectomía sin IVT ≤185/110; durante la reperfusión y 24 h después <180/105 tras IVT y ≤180/105 con trombectomía. Evitar descensos intensivos tras reperfusión, caídas de la sistólica durante la trombectomía y descensos rutinarios cuando las cifras no los justifican.'},
      {id:'stroke-swallow',title:'Cribado de deglución',status:c.swallow==='safe'?'CONDICIONAL':'INDICADO',source:'strokeSupport',detail:'Cribado validado por personal entrenado antes de líquidos, alimentos o fármacos por boca. Mantener vía oral suspendida hasta confirmar seguridad, sin demorar reperfusión.'},
      {id:'stroke-catheter',title:'Sondaje urinario rutinario',status:'NO INDICADO',source:'strokeSupport',detail:'Vigilar retención y balance. Valorar sonda solo por una indicación individual, como retención no resuelta, y retirarla tan pronto sea posible.'},
-     {id:'stroke-monitor',title:'Vigilancia y destino',status:'INDICADO',source:'stroke2026',detail:'Unidad de ictus o traslado al centro adecuado. Monitorizar neurología, PA, ritmo, SpO₂, temperatura y glucemia. Deterioro neurológico: valoración y neuroimagen urgente. Aplicar la frecuencia de vigilancia específica si se reperfunde.'},
+     {id:'stroke-monitor',title:'Vigilancia y destino',status:'INDICADO',source:'stroke2026',detail:'Unidad de ictus o traslado al centro adecuado. Monitorizar neurología, PA, ritmo, SpO₂, temperatura y glucemia. Deterioro neurológico: valoración y neuroimagen urgente. Tras fibrinólisis: '+strokeMonitoringSchedule},
    );
+   // ICT-07 y ICT-08 · rescate de complicaciones, visible desde que se plantea o se ha dado la fibrinólisis.
+   if(['ivt','post-ivt'].includes(c.branch))actions.push(
+     {id:'stroke-sich',title:'Hemorragia intracraneal tras la fibrinólisis',status:c.branch==='post-ivt'&&c.controlImaging==='bleed'?'INDICADO':'CONDICIONAL',source:'stroke2026',extraSource:'metalyse25',detail:strokeSichDetail},
+     {id:'stroke-angioedema',title:'Angioedema orolingual tras la fibrinólisis',status:'CONDICIONAL',source:'stroke2026',extraSource:'enlsStroke',detail:strokeAngioedemaDetail});
    // MED-ICTUS-DISFAGIA-PA-20261205 v2.1 C21 · AHA/ASA 2026 §4.3 y §4.5. Solo evaluación; no habilita objetivos intensivos.
    const evtHours=readPlanNumber(c,'evtHours',0,720),evtSuccess=c.evtStatus==='success-anterior',postIVT=c.branch==='post-ivt';
    if(c.bpTarget==='intensive-lt140'){
@@ -211,15 +224,15 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
      warnings.push('Alerta: antihipertensivo activo con PAS <140 mmHg en las primeras 72 h tras EVT exitosa y sin indicación independiente: revisar; no mantener una reducción intensiva (COR 3: Harm).');
    if(c.insulinIntensive==='requested')
      actions.push({id:'stroke-glucose-intensive',title:'Insulina IV intensiva con objetivo 80–130 mg/dL · COR 3: No Benefit',status:'NO INDICADO',source:'stroke2026',detail:'No se habilita la plantilla intensiva (AHA/ASA 2026 §4.5, COR 3: No Benefit, LOE A): no mejora el resultado funcional y aumenta la hipoglucemia grave. Objetivo en hiperglucemia persistente: 140–180 mg/dL (COR 2a, LOE C-LD).'});
-   if(lowGlucose)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','aspirin','clopidogrel','nicardipine'],'Hipoglucemia<60 mg/dL: tratar y reevaluar déficit antes de validar esta estrategia; no se confirma ictus desde una glucemia baja.');
-   if(c.bleeding!=='no')hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','aspirin','clopidogrel','nicardipine'],'Excluir hemorragia activa/alto riesgo y contraindicaciones antes de lítico o antiagregantes.');
+   if(lowGlucose)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','aspirin','clopidogrel',...bpDrugs],'Hipoglucemia<60 mg/dL: tratar y reevaluar déficit antes de validar esta estrategia; no se confirma ictus desde una glucemia baja.');
+   if(c.bleeding!=='no')hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','aspirin','clopidogrel',...bpDrugs],'Excluir hemorragia activa/alto riesgo y contraindicaciones antes de lítico o antiagregantes.');
    if(c.branch==='ivt'||c.branch==='bp'){
      if(weight===null)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase'],'Falta peso para el fibrinolítico.');
-     if(minutes===null||minutes>270)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','nicardipine'],'Rama IVT estándar:≤270 min desde última vez bien. Ventana extendida/despertar requiere otra selección experta por imagen.');
-     if(c.disabling!=='yes'||!c.lyticClear)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','nicardipine'],'Confirmar déficit discapacitante y elegibilidad IVT completa: neuroimagen, antecedentes, procedimientos, plaquetas/coagulación cuando proceda y medicación; NIHSS solo no decide.');
-     if(c.recentAnticoagulant!=='no')hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','nicardipine'],'Anticoagulante reciente o sin aclarar: resolver producto, última dosis y pruebas específicas antes de IVT; no desbloquear por una frase genérica.');
-     if(nihss===null||!Number.isInteger(nihss)||nihss>25)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','nicardipine'],'Las presentaciones de lítico citadas requieren valorar ictus grave/NIHSS>25; NIHSS entero y elegibilidad de producto no pueden quedar contradichos por la confirmación global. Individualizar fuera de esta variante.');
-     if(extremeGlucose)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase','nicardipine'],'Glucemia >400 mg/dL o >22.2 mmol/L es contraindicación de las fichas de lítico elegidas; corregir/evaluar antes de considerar esta variante, también si se plantea control de PA previo.');
+     if(minutes===null||minutes>270)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase',...bpDrugs],'Rama IVT estándar:≤270 min desde última vez bien. Ventana extendida/despertar requiere otra selección experta por imagen.');
+     if(c.disabling!=='yes'||!c.lyticClear)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase',...bpDrugs],'Confirmar déficit discapacitante y elegibilidad IVT completa: neuroimagen, antecedentes, procedimientos, plaquetas/coagulación cuando proceda y medicación; NIHSS solo no decide.');
+     if(c.recentAnticoagulant!=='no')hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase',...bpDrugs],'Anticoagulante reciente o sin aclarar: resolver producto, última dosis y pruebas específicas antes de IVT; no desbloquear por una frase genérica.');
+     if(nihss===null||!Number.isInteger(nihss)||nihss>25)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase',...bpDrugs],'Las presentaciones de lítico citadas requieren valorar ictus grave/NIHSS>25; NIHSS entero y elegibilidad de producto no pueden quedar contradichos por la confirmación global. Individualizar fuera de esta variante.');
+     if(extremeGlucose)hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase',...bpDrugs],'Glucemia >400 mg/dL o >22.2 mmol/L es contraindicación de las fichas de lítico elegidas; corregir/evaluar antes de considerar esta variante, también si se plantea control de PA previo.');
      if(c.branch==='ivt'&&(sbp===null||dbp===null||sbp>=185||dbp>=110))hold(['stroke-ivt','stroke-alteplase','stroke-tenecteplase'],'Antes de IVT estándar: PA<185/110; primero controlar y documentar respuesta, no validar lisis pendiente.');
      if(!['tenecteplase','alteplase'].includes(c.option))hold('stroke-ivt','Elegir UN lítico y su presentación; no sumar tenecteplasa y alteplasa.');
      if(c.option==='tenecteplase'&&weight!==null&&weight<=50)hold('stroke-ivt','MetalyseEMA≤50 kg exige valoración beneficio/riesgo individual; este candidato no valida esa subpoblación automáticamente.');
@@ -238,26 +251,44 @@ export function verifiedFourPlan(condition:FourCondition,c:FourContext):FourPlan
      if(c.priorIVTHours!=='none')hold(['aspirin','clopidogrel'],'Esta rama exige no haber recibido IVT en el episodio; usar rama postIVT si corresponde.');
      if(c.swallow!=='safe')hold(['aspirin','clopidogrel'],'Comprobar deglución/vía antes de antiagregante oral; no administrar por boca si no es segura.');
      if(c.cardioembolic!=='no')hold(['aspirin','clopidogrel'],'Valorar etiología cardioembólica y estrategia antitrombótica; no sustituir anticoagulación indicada por DAPT.');
-     if(c.branch==='dapt'&&(nihss===null||!Number.isInteger(nihss)||nihss>3||c.disabling!=='no'||minutes===null||minutes>1440||!c.riskReviewed))hold(['aspirin','clopidogrel'],'DAPT candidata: NIHSS0–3 no discapacitante/no cardioembólico,≤24 h y bajo riesgo hemorrágico revisado; fuera de ello individualizar.');
-     add({id:'aspirin',name:'Ácido acetilsalicílico · variante canadiense',dose:'Carga162 mg; después81 mg/día',route:'Oral si deglución segura',timing:'Iniciar tras descartar HIC; idealmente primeras24 h. No administrar en primeras24 h postIVT.',administration:'Comprobar alergia, sangrado y tratamientos previos. Vía alternativa si disfagia requiere producto/pauta específica, no conversión automática.',condition:'Sin IVT y estrategia antiagregante elegida; no es una orden de anticoagular FA en fase aguda.',sources:['canadianAntiplatelet']});
-     if(c.branch==='dapt')add({id:'clopidogrel',name:'Clopidogrel · DAPT seleccionada',dose:'Carga300 mg; después75 mg/día',route:'Oral',timing:'Con AAS durante21 días; después UNA monoterapia revisada, no DAPT indefinida.',administration:'Variante canadiense dentro del intervalo de carga300–600 mg; se elige300, no se suman ambos. Revisar sangrado e interacciones.',condition:'Minor no discapacitante/no cardioembólico elegible, sin IVT ni anticoagulante previo no resuelto.',sources:['canadianAntiplatelet','stroke2026']});
+     const atherosclerotic=c.branch==='dapt'&&c.daptProfile==='atherosclerotic';
+     // ICT-10 · AHA/ASA 2026 §4.8 Rec 14 (COR 2a): NIHSS 4–5 en ≤24 h, o NIHSS ≤5 a las 24–72 h, con aterosclerosis presunta. NIHSS ≤3 en ≤24 h usa la otra variante (COR 1).
+     if(atherosclerotic&&(nihss===null||!Number.isInteger(nihss)||nihss>5||c.disabling!=='no'||minutes===null||minutes>4320||nihss<=3&&minutes<=1440||!c.riskReviewed))hold(['aspirin','clopidogrel'],'DAPT con aterosclerosis presunta: NIHSS4–5 en ≤24 h, o NIHSS0–5 o AIT con ABCD2 ≥4 entre 24 y 72 h, no discapacitante/no cardioembólico, con estenosis ≥50 % o patrón de gran arteria y bajo riesgo hemorrágico revisados; NIHSS0–3 en ≤24 h usa la variante minor.');
+     if(c.branch==='dapt'&&!atherosclerotic&&(nihss===null||!Number.isInteger(nihss)||nihss>3||c.disabling!=='no'||minutes===null||minutes>1440||!c.riskReviewed))hold(['aspirin','clopidogrel'],'DAPT candidata: NIHSS0–3 no discapacitante/no cardioembólico,≤24 h y bajo riesgo hemorrágico revisado; fuera de ello individualizar.');
+     if(atherosclerotic){
+       add({id:'aspirin',name:'Ácido acetilsalicílico · DAPT con aterosclerosis presunta',dose:'Carga 100–300 mg; después 100 mg/día',route:'Oral si deglución segura',timing:'Con clopidogrel durante 21 días. No administrar en las primeras 24 h postIVT.',administration:'Pauta del ensayo INSPIRES (AHA/ASA 2026, Tabla 9). Comprobar alergia, sangrado y tratamientos previos. No sumar a la carga de la variante canadiense.',condition:'Sin IVT, no cardioembólico, con estenosis ≥50 % o patrón de infarto de gran arteria (COR 2a).',sources:['stroke2026']});
+       add({id:'clopidogrel',name:'Clopidogrel · DAPT con aterosclerosis presunta',dose:'Carga 300 mg; después 75 mg/día',route:'Oral',timing:'Con AAS durante 21 días; después UNA monoterapia revisada, no DAPT indefinida.',administration:'Pauta del ensayo INSPIRES (AHA/ASA 2026, Tabla 9). Revisar sangrado e interacciones.',condition:'NIHSS 4–5 en ≤24 h, o NIHSS ≤5 o AIT con ABCD2 ≥4 a las 24–72 h; sin IVT ni anticoagulante previo no resuelto.',sources:['stroke2026']});
+     }else{
+       add({id:'aspirin',name:'Ácido acetilsalicílico · variante canadiense',dose:'Carga162 mg; después81 mg/día',route:'Oral si deglución segura',timing:'Iniciar tras descartar HIC; idealmente primeras24 h y dentro de las primeras 48 h (AHA COR 1). No administrar en primeras24 h postIVT.',administration:'Comprobar alergia, sangrado y tratamientos previos. Vía alternativa si disfagia requiere producto/pauta específica, no conversión automática.',condition:'Sin IVT y estrategia antiagregante elegida; no es una orden de anticoagular FA en fase aguda.',sources:['canadianAntiplatelet']});
+       if(c.branch==='dapt')add({id:'clopidogrel',name:'Clopidogrel · DAPT seleccionada',dose:'Carga300 mg; después75 mg/día',route:'Oral',timing:'Con AAS durante21 días; después UNA monoterapia revisada, no DAPT indefinida.',administration:'Variante canadiense dentro del intervalo de carga300–600 mg; se elige300, no se suman ambos. Revisar sangrado e interacciones.',condition:'Minor no discapacitante/no cardioembólico elegible, sin IVT ni anticoagulante previo no resuelto.',sources:['canadianAntiplatelet','stroke2026']});
+     }
    }
    if(c.branch==='post-ivt'){
-     if(c.controlImaging==='bleed')hold(['stroke-monitor','monitoring','destination'],'Hemorragia en imagen de control: activar protocolo hemorrágico y valoración urgente a cualquier hora, no validar vigilancia isquémica rutinaria.');
+     if(c.controlImaging==='bleed')hold(['stroke-monitor','monitoring','destination'],'Hemorragia en imagen de control: activar protocolo hemorrágico y valoración urgente a cualquier hora, no validar vigilancia isquémica rutinaria. Secuencia en «Hemorragia intracraneal tras la fibrinólisis».');
      const hours=readPlanNumber(c,'priorIVTHours',0,720);
      if(hours===null)hold(['monitoring','destination'],'Indicar horas transcurridas desde IVT para esta fase.');
      if(hours!==null&&hours<24)warnings.push('Antes de24 h postIVT: no se incluye AAS/P2Y12/anticoagulante; vigilancia y neuroimagen urgente si deterioro.');
      if(hours!==null&&hours>=24&&c.controlImaging==='no-bleed')warnings.push('Ya≥24 h e imagen de control sin hemorragia: decidir antitrombótico según etiología y equipo. Esta fase no agrega automáticamente AAS ni anticoagulación.');
      if(hours!==null&&hours>=24&&c.controlImaging!=='no-bleed')hold(['monitoring','destination'],'Tras24 h falta neuroimagen de control sin hemorragia antes de decidir antitrombótico.');
    }
+   const bpContraReason=`${strokeBpLine(bpDrug,'','').name.replace(' · ','')}: revisar contraindicaciones/producto e indicación antes de controlar PA; no bajar presión por rutina. ${strokeBpContraindications[bpDrug]}`;
    if(c.branch==='bp'){
-     if(sbp!==null&&dbp!==null&&sbp<185&&dbp<110)hold('nicardipine','La PA registrada no impide IVT por este umbral: no proponer reducción rutinaria con esta rama; revisar estrategia.');
-     if(c.contraBP!=='no')hold('nicardipine','Nicardipino: revisar contraindicaciones/producto e indicación antes de controlar PA; no bajar presión por rutina.');
-     if(preIVTPressureHigh&&!lyticGlucoseExcluded&&c.contraBP==='no'&&c.preparationVerified)add({id:'nicardipine',name:'Nicardipino · control de PA antes de IVT',dose:'Inicio5 mg/h',route:'Perfusión IV con bomba',timing:'Subir2.5 mg/h cada5–15 min según respuesta; máximo15 mg/h.',administration:'Monitorización estrecha; preparación exacta verificada, no convertir mL/h de una ampolla sin dilución. Evitar caída brusca y reevaluar neurología.',condition:'PA impide IVT y control clínicamente indicado. Cambiar a rama IVT solo tras registrar PA<185/110 y demás condiciones; no autoriza lisis simultánea.',sources:['enlsStroke','stroke2026']});
+     if(sbp!==null&&dbp!==null&&sbp<185&&dbp<110)hold(bpDrugs,'La PA registrada no impide IVT por este umbral: no proponer reducción rutinaria con esta rama; revisar estrategia.');
+     if(c.contraBP!=='no')hold(bpDrugs,bpContraReason);
+     if(preIVTPressureHigh&&!lyticGlucoseExcluded&&c.contraBP==='no'&&c.preparationVerified)add(strokeBpLine(bpDrug,'control de PA antes de IVT','PA impide IVT y control clínicamente indicado. Cambiar a rama IVT solo tras registrar PA<185/110 y demás condiciones; no autoriza lisis simultánea.'));
+   }
+   if(bpPhase&&!(strokeBpDrugs as readonly string[]).includes(c.bpDrug))hold(bpDrugs,'Elegir UN antihipertensivo IV; no se asigna uno por defecto si queda sin aclarar.');
+   if(c.branch==='bp-evt'&&!bpPhase)hold([...bpDrugs,'destination'],'Indicar si la trombectomía está prevista, en curso o terminada: el límite de PA depende de la fase.');
+   if(c.branch==='bp-evt'&&bpPhase&&bpKnown&&!bpOverLimit)warnings.push(`PA dentro del límite de la fase (${bpPhase==='pre-evt'?'≤185/110':'≤180/105'} mmHg): no añadir antihipertensivo.`);
+   if(['post-ivt','evt','pre-evt'].includes(bpPhase)&&bpOverLimit&&c.controlImaging!=='bleed'){
+     if(c.contraBP!=='no')hold(bpDrugs,bpContraReason);
+     else if(c.preparationVerified)add(strokeBpLine(bpDrug,bpPhase==='pre-evt'?'control de PA antes de trombectomía':bpPhase==='evt'?'control de PA durante o tras trombectomía':'control de PA tras IVT',
+       `PA por encima del límite de la fase: objetivo ${bpPhase==='pre-evt'?'≤185/110':bpPhase==='evt'?'≤180/105':'<180/105'} mmHg, sin caídas bruscas y sin buscar sistólica <140 mmHg. ${strokeBpExtensionNote}`));
    }
    monitoring.push('Si IVT: PA<180/105 durante24 h y monitorización neurológica/hemodinámica seriada; TC urgente si deterioro, cefalea intensa, vómitos o hipertensión aguda.',
      'No imponer PAS<140 tras EVT exitosa de gran vaso; evitar descenso intensivo perjudicial. Sin reperfusión ni otra emergencia, no bajar PA rutinariamente: reevaluar si≥220/120 y comorbilidades.',
-     'Unidad de ictus, deglución, temperatura/glucemia, complicaciones y rehabilitación precoz. No oxígeno rutinario en normoxemia.');
+     'Unidad de ictus, deglución, temperatura/glucemia, complicaciones y rehabilitación precoz, sin movilización intensa en las primeras24 h. No oxígeno rutinario en normoxemia; si hay hipoxia, SpO₂>94 %. Tratar temperatura>37.5 °C. Con movilidad reducida, compresión neumática intermitente; no medias elásticas.',
+     'Infarto cerebral o cerebeloso grande: vigilar nivel de conciencia los primeros días y avisar pronto a neurocirugía; criterios de craniectomía y ventriculostomía en el documento de referencia.');
    destination.push('Código ictus/neurología, unidad de ictus y EVT/traslado según oclusión, ventana e imagen. La rama postIVT es un plan de vigilancia, no debe fabricar un medicamento para permitir validar.');
  }
  const sourceIds=[...new Set([...actions.map(action=>action.source),...lines.flatMap(l=>l.sources)].concat(condition==='embolia-pulmonar'?['pe2026']:condition==='neumonia-grave'?['cap','ats2025']:condition==='bradicardia'?[c.framework==='aha'?'ahaBrady2025':'erc2025']:['stroke2026','canadianAntiplatelet']))];

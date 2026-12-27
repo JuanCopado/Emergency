@@ -684,8 +684,8 @@
    "keys": [
     "ictus-isquemico"
    ],
-   "scope": "trombólisis estándar, antiagregación y control tensional",
-   "missing": "ventana extendida y del despertar, técnica de trombectomía y cotejo con el canon actual",
+   "scope": "trombólisis estándar, antiagregación, control tensional por fase y guía visible de trombectomía, complicaciones y edema",
+   "missing": "dosis en ventana extendida y del despertar, por decisión del propietario; técnica de trombectomía y segundo lector de lo añadido (ICT-01 a ICT-12)",
    "whole_section": false
   },
   "acute-heart-failure": {

@@ -276,7 +276,8 @@
     "acute-ischemic-stroke": {
       "priority": "high",
       "primary_source": "AHA/ASA acute ischemic stroke guideline",
-      "stored_version": "AHA/ASA 2026",
+      "stored_version": "AHA/ASA 2026; ESO blood pressure in acute stroke, 2025 update (Eur Stroke J 2026;11(5):aakag004)",
+      "note": "Owner decision 2026-12-27 (ICT-03): the ESO 2025 blood pressure update (doi 10.1093/esj/aakag004, published 2026-05-06) is recorded alongside AHA/ASA 2026. It does not renew this module; last_checked and next_review are unchanged. See qa/ICTUS_COTEJO_20261227.md.",
       "last_checked": "2026-12-23",
       "status": "green",
       "primary_source_url": "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke",

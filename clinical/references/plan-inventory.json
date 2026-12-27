@@ -54,8 +54,8 @@
   {
    "plan": "ictus-isquemico",
    "section": "acute-ischemic-stroke",
-   "scope": "trombólisis estándar, antiagregación y control tensional",
-   "missing_in_section": "ventana extendida y del despertar, técnica de trombectomía y cotejo con el canon actual"
+   "scope": "trombólisis estándar, antiagregación, control tensional por fase y guía visible de trombectomía, complicaciones y edema",
+   "missing_in_section": "dosis en ventana extendida y del despertar, por decisión del propietario; técnica de trombectomía y segundo lector de lo añadido (ICT-01 a ICT-12)"
   },
   {
    "plan": "edema-agudo-pulmon",
@@ -466,7 +466,7 @@
    "state": "PENDIENTE",
    "risk": "pérdida de la ventana de reperfusión y hemorragia",
    "gaps": [
-    "plan solo para trombólisis estándar, antiagregación y control tensional; falta ventana extendida y del despertar, técnica de trombectomía y cotejo con el canon actual",
+    "plan solo para trombólisis estándar, antiagregación, control tensional por fase y guía visible de trombectomía, complicaciones y edema; falta dosis en ventana extendida y del despertar, por decisión del propietario; técnica de trombectomía y segundo lector de lo añadido (ICT-01 a ICT-12)",
     "fuera de desarrollo solo hay un esquema breve, sin algoritmo",
     "copia del canon desactualizada en `adultPlanSources.json`; la vista actual no la muestra"
    ],
