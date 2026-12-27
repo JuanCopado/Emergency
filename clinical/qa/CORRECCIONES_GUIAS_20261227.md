@@ -2,19 +2,21 @@
 
 `CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false`
 
-El detector señaló 20 correcciones ([acta](DETECTOR_CAMBIOS_GUIAS_20261227.md)). Encargo del propietario: buscar su texto y proponer cambios **sin aplicarlos**. Este PR no modifica ningún módulo.
+El detector señaló 20 correcciones ([acta](DETECTOR_CAMBIOS_GUIAS_20261227.md)). Encargo del propietario: buscar su texto y proponer cambios sin aplicarlos. Solo se ha aplicado después `SDRA-02`, con su aceptación.
 
-## Propuesta pendiente de decisión: `SDRA-02`
+## Aceptada y aplicada: `SDRA-02`
 
-Fe de erratas de la guía ATS/ESICM/SCCM 2017 de ventilación en SDRA, [10.1164/rccm.19511erratum](https://doi.org/10.1164/rccm.19511erratum), p. 1540, leída entera en el PDF de la American Thoracic Society. Los grados del resumen solo reflejaban la mortalidad. `acute-respiratory-failure` copia los tres sin corregir:
+Fe de erratas de la guía ATS/ESICM/SCCM 2017 de ventilación en SDRA, [10.1164/rccm.19511erratum](https://doi.org/10.1164/rccm.19511erratum), p. 1540, leída entera en el PDF de la American Thoracic Society. Los grados del resumen solo reflejaban la mortalidad. `acute-respiratory-failure` copiaba los tres sin corregir:
 
-| Recomendación (Overview) | Confianza en el módulo | Corregida |
+| Recomendación (Overview) | Confianza que imprimía el módulo | Corregida |
 |---|---|---|
 | 1b, decúbito prono | moderate | moderate-high |
 | 2a, contra la ventilación oscilatoria de rutina | high | moderate-high |
 | 3b, maniobras de reclutamiento | low | low-moderate |
 
-No cambia ninguna dosis ni el sentido o la fuerza de las recomendaciones. La 3b ya consta en el módulo como superada por ATS 2024 y ESICM 2023.
+No cambia ninguna dosis ni el sentido o la fuerza de las recomendaciones. La 3b ya consta en el módulo como superada por ATS 2024 y ESICM 2023. La 3a (PEEP) no figura en la fe de erratas y no cambia. Cada línea conserva el grado impreso al principio.
+
+**Decisión.** Pregunta literal: «¿Aceptas que corrija los tres grados de confianza en el módulo de insuficiencia respiratoria aguda, dentro del PR 442 y sin fusionarlo? (SÍ/NO)». Respuesta literal del Dr. Juan Copado Ceballos, 27/12/2026: «Si». Alcance: esas tres líneas. No autoriza la fusión ni el uso asistencial.
 
 ## Leídas, sin cambios que hacer
 
