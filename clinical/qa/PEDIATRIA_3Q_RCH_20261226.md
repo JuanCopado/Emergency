@@ -1,0 +1,49 @@
+# 3Q, segunda tanda: cuatro guías de RCH · 26/12/2026
+
+CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
+
+Módulos: `pediatric-adrenal-crisis` y `pediatric-hematology-oncology-emergencies`. Continúa `PEDIATRIA_SUPRARRENAL_HEMATOONCOLOGIA_20261225.md`. Texto exacto aprobado por el propietario el 26/12/2026 a las 20:00 (Bogotá), #209/8108095943; insertado literalmente desde el documento aprobado (SHA-256 `612806ea9faf4ba1da16f36de040c9546a4ae5eeef01526a4d0273c55dc3da1d`). **+6 líneas, 1 frase añadida, 1 aviso sustituido y 1 cifra de saturación corregida. Ninguna dosis anterior cambia.**
+
+## Qué cambia
+
+| Línea | Contenido | Por qué |
+|---|---|---|
+| 3Q-HO08, frase añadida | Guía francesa (R19.5): transfusión en el priapismo persistente si fracasan los tratamientos o a partir de 4 h | Omisión señalada por la auditoría de #398 |
+| 3Q-HO11 | RCH 2026: priapismo, sin transfusión aguda | Contradice a la francesa: se muestran las dos, sin elegir |
+| 3Q-HO12 | RCH 2026: secuestro esplénico, volumen inicial y objetivo | La guía francesa no imprime volumen |
+| 3Q-HO13 | RCH 2026: síndrome torácico agudo, ictus, crisis aplásica y límites de transfusión | Solo constaba la posición francesa |
+| Línea «Acute chest syndrome: oxygen…» | Saturación atribuida a RCH: de >96 % a 95 % o más | Es lo que imprime la edición de septiembre de 2026 |
+| 3Q-HO14 | RCH 2025: masa mediastínica | El canon no tenía contenido (3Q-D5) |
+| 3Q-HO15 | RCH: vancomicina y fiebre prolongada en la neutropenia febril | El diagrama y la tabla de RCH difieren, y RCH difiere de la guía internacional |
+| 3Q-AD03, sustituida | El hueco entre los 2 y los 3 años está en las dos tablas del original | Antes constaba como sin comprobar |
+| 3Q-AD05 | A los 6 años, RCH imprime 12,5 mg en la tabla de crisis y 25 mg en la perioperatoria, cada 6 h | Discrepancia interna; se mantiene la de crisis |
+
+## Lectura de las fuentes
+
+| Archivo | Edición | Páginas PDF | Datos | Control | SHA-256 (inicio) |
+|---|---|---|---|---|---|
+| `3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf` | Diciembre de 2025 | 1, 2 | 12 de 12 | 5 de 5 | `c56ca814` |
+| `3Q_H08_RCH_DREPANOCITOSIS_2026.pdf` | Septiembre de 2026 | 1, 3-7 | 21 de 21 | 8 de 8 | `11e2f23b` |
+| `3Q_A02_RCH_ADRENAL_2024.pdf` | Octubre de 2024 | 2-4 | 17 de 17 | 7 de 7 | `d9659710` |
+| `3Q_H01_RCH_NEUTROPENIA.pdf` | Sin fecha impresa | 1, 3-5, 7, 8 | 19 de 19 | 7 de 7 | `08e23caf` |
+
+Lector 1: Claude, en imagen. Lector 2: Antigravity (`gemini-4-hydrogen-high`), en imagen y a ciegas, 26/12/2026. «Control» son datos alterados a propósito que debía copiar tal como estaban. Ninguno de los dos puede auditar.
+
+**Lectura única (Claude), a comprobar por el auditor:** trombocitopenia y edad en el secuestro esplénico; que la radiografía no retrase el tratamiento; traslado a una unidad con recambio; signos de la masa mediastínica no preguntados; excepciones para no suspender amikacina y vancomicina; antifúngico en bajo riesgo.
+
+## No ejecutable, y declarado en el texto
+
+Alcalinización de la orina, antifúngicos, antibióticos en la drepanocitosis y fármacos en la masa mediastínica: sin dosis en estas páginas. Hidrocortisona entre los 2 y los 3 años: sin tramo impreso.
+
+## Traducciones
+
+Borradores automáticos de Claude, sin revisión médica, en los 13 idiomas distintos del inglés: las 6 líneas nuevas y las 2 cambiadas. Cifras, unidades, operadores e intervalos coinciden con el original en las 104 (control automático; no acredita equivalencia clínica). La línea del oxígeno en el síndrome torácico agudo es una de las 20 anteriores de hematooncología, que siguen sin traducir.
+
+## Pendiente
+
+1. Auditoría independiente de quien no haya leído ni escrito.
+2. Morfina en la crisis vasooclusiva: el canon atribuye a RCH 0,05 mg/kg IV por dosis sin límite de edad. La guía de dolor agudo de RCH (octubre de 2024, PDF p. 5, comprobada en imagen por Claude) la imprime solo de 1 a 12 meses, como ya recoge 3S-BU06. Requiere decisión del propietario; aquí no se toca.
+3. Traducir las 20 líneas anteriores de hematooncología.
+4. Revisión médica de las traducciones.
+5. Condiciones de reproducción de RCH, sin verificar: aquí se resume con palabras propias.
+6. `last_checked` no se toca. Vence el 24/01/2027.
