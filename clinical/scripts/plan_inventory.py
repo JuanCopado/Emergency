@@ -59,82 +59,105 @@ def stale_copies(bodies):
     return found
 
 
-def build():
-    judged = _json(JUDGEMENTS)
-    guides = _json(APP / "data/generatedClinicalGuides.json")
-    procedures = _json(APP / "data/generatedProcedures.json")
-    sheets = _json(APP / "data/generatedProcedureSheets.json")
-    sheets = {s["procedure_id"]: s for s in (sheets if isinstance(sheets, list) else next(v for v in sheets.values() if isinstance(v, list)))}
+def section_state(ident, kind, plan, keys):
+    if kind in ("imagen", "herramienta"):
+        return "NO APLICA PLAN"
+    if plan and plan["whole_section"]:
+        return "PLAN COMPLETO"
+    return "PENDIENTE" if plan or ident in keys or ident == PEDIATRIC_SECTION else "SOLO GUÍA"
+
+
+def plan_gaps(ident, state, plan, keys, body):
+    """Gaps of a section that can hold a plan."""
+    gaps = []
+    if plan and not plan["whole_section"]:
+        gaps.append("plan solo para " + plan["scope"] + "; falta " + plan["missing"])
+    elif plan and plan["missing"]:
+        gaps.append(plan["missing"])
+    if ident in keys and state != "PLAN COMPLETO":
+        gaps.append("plan de referencia en simulación, sin cierre")
+    if ident == PEDIATRIC_SECTION:
+        gaps.append("%d planes ambulatorios por patología, en simulación, fuera de la acreditación C22" % len(pediatric_plans()))
+    if state != "PLAN COMPLETO" and ident not in FLOW_ALWAYS:
+        gaps.append("fuera de desarrollo solo hay un esquema breve, sin algoritmo")
+    if not DOSE.search(body):
+        gaps.append("sección sin cifras de dosis propias")
+    if len(body) < SHORT:
+        gaps.append("sección breve")
+    return gaps
+
+
+def section_rows(judged, guides, bodies):
     registry = _json(ROOT / "references/evidence-registry.json")["modules"]
     paths = _json(APP / "clinical-guides/decisionPaths.json")
     coverage = {m["module_id"]: m for m in _json(ROOT / "references/protocol-coverage-catalog-20261130.json")["modules"]}
     translations = {p.stem for p in (APP / "clinical-guides/clinicalTranslations").glob("*.json")}
-    bodies = {g["id"]: g["sectionBody"] for g in guides}
     stale, keys, titles = stale_copies(bodies), set(guide_keys()), _titles()
-    sections = []
+    rows = []
     for guide in guides:
         ident = guide["id"]
         kind, priority, risk = judged["sections"][ident]
         plan = judged["plans"].get(ident)
-        doses = len(DOSE.findall(bodies[ident]))
-        gaps = []
-        if kind in ("imagen", "herramienta"):
-            state = "NO APLICA PLAN"
-        elif plan and plan["whole_section"]:
-            state = "PLAN COMPLETO"
-        elif plan or ident in keys or ident == PEDIATRIC_SECTION:
-            state = "PENDIENTE"
-        else:
-            state = "SOLO GUÍA"
-        if state != "NO APLICA PLAN":
-            if plan and not plan["whole_section"]:
-                gaps.append("plan solo para " + plan["scope"] + "; falta " + plan["missing"])
-            elif plan and plan["missing"]:
-                gaps.append(plan["missing"])
-            if ident in keys and not (plan and plan["whole_section"]):
-                gaps.append("plan de referencia en simulación, sin cierre")
-            if ident == PEDIATRIC_SECTION:
-                gaps.append("%d planes ambulatorios por patología, en simulación, fuera de la acreditación C22" % len(pediatric_plans()))
-            if state != "PLAN COMPLETO" and ident not in FLOW_ALWAYS:
-                gaps.append("fuera de desarrollo solo hay un esquema breve, sin algoritmo")
-            if not doses:
-                gaps.append("sección sin cifras de dosis propias")
-            if len(bodies[ident]) < SHORT:
-                gaps.append("sección breve")
+        state = section_state(ident, kind, plan, keys)
+        gaps = [] if state == "NO APLICA PLAN" else plan_gaps(ident, state, plan, keys, bodies[ident])
         if ident in stale:
             gaps.append("copia del canon desactualizada en `adultPlanSources.json`; la vista actual no la muestra")
         if registry[ident]["status"] != "green":
             gaps.append("evidencia en " + registry[ident]["status"])
-        sections.append({
+        rows.append({
             "id": ident, "title": titles[ident], "source": guide["sourcePath"], "type": kind,
             "population": coverage[ident]["populations"],
             "evidence_status": registry[ident]["status"], "state": state, "risk": risk, "gaps": gaps, "proposed_priority": priority,
-            "signals": {"has_dose_figures": bool(doses), "three_step_path": ident in paths, "draft_translation": ident in translations,
+            "signals": {"has_dose_figures": bool(DOSE.search(bodies[ident])), "three_step_path": ident in paths, "draft_translation": ident in translations,
                         "simulation_plan": ident in keys, "review_only_profiles": coverage[ident]["candidate_profile_ids"]},
         })
+    return rows
+
+
+def procedure_population(judged, procedure, family):
+    if family == "PROC-PED" or "PED" in procedure["level"]:
+        return ["pediatric"]
+    return ["neonatal"] if procedure["id"] in judged["neonatal_procedures"] else ["unspecified"]
+
+
+def procedure_rows(judged, sheets):
     rows = []
-    for procedure in procedures:
+    for procedure in _json(APP / "data/generatedProcedures.json"):
         ident = procedure["id"]
         family = ident.rsplit("-", 1)[0]
         sheet = sheets[ident]
-        text = " ".join(sheet["provenance"]["sections"].values())
         gaps = []
-        if not MONITORING.search(text):
+        if not MONITORING.search(" ".join(sheet["provenance"]["sections"].values())):
             gaps.append("no menciona monitorización")
         if sheet["rescue"] is None:
             gaps.append("sin apartado de rescate")
         rows.append({"id": ident, "title": procedure["name"], "source": procedure["sourcePath"], "level": procedure["level"],
-                     "population": ["pediatric"] if family == "PROC-PED" or "PED" in procedure["level"] else ["neonatal"] if ident in judged["neonatal_procedures"] else ["unspecified"],
+                     "population": procedure_population(judged, procedure, family),
                      "evidence_status": sheet["status"].lower(), "state": "SOLO GUÍA", "risk": judged["procedure_families"][family], "gaps": gaps,
                      "proposed_priority": "P1" if ident in judged["procedures_p1"] else "P3" if ident in judged["procedures_p3"] else "P2"})
+    return rows
+
+
+def missing_rows(judged, bodies, sheets):
+    """Conditions without a section of their own, with the sections or sheets that mention them."""
     corpus = {**bodies, **{i: s["name"] + " " + " ".join(s["provenance"]["sections"].values()) for i, s in sheets.items()}}
-    missing = []
+    rows = []
     for item in judged["without_section"]:
         pattern = re.compile(item["search"], re.I)
         hits = sorted(((len(pattern.findall(body)), ident) for ident, body in corpus.items()), key=lambda h: (-h[0], h[1]))
         hits = [ident for count, ident in hits if count]
-        missing.append({"title": item["title"], "population": item["population"], "state": "PENDIENTE", "search": item["search"], "mentions": hits,
-                        "review_only_profiles": item.get("profiles", []), "suggested_home": item["home"], "risk": item["risk"], "proposed_priority": item["priority"]})
+        rows.append({"title": item["title"], "population": item["population"], "state": "PENDIENTE", "search": item["search"], "mentions": hits,
+                     "review_only_profiles": item.get("profiles", []), "suggested_home": item["home"], "risk": item["risk"], "proposed_priority": item["priority"]})
+    return rows
+
+
+def build():
+    judged = _json(JUDGEMENTS)
+    guides = _json(APP / "data/generatedClinicalGuides.json")
+    sheets = _json(APP / "data/generatedProcedureSheets.json")
+    sheets = {s["procedure_id"]: s for s in (sheets if isinstance(sheets, list) else next(v for v in sheets.values() if isinstance(v, list)))}
+    bodies = {g["id"]: g["sectionBody"] for g in guides}
+    sections, rows, missing = section_rows(judged, guides, bodies), procedure_rows(judged, sheets), missing_rows(judged, bodies, sheets)
     return {"schema_version": "1.0", "generated_on": "2026-12-27", "status": "DERIVED_REVIEW_ONLY", "runtime_allowed": False,
             "clinical_status": "CLINICALLY_PENDING", "release_status": "NO_GO_CLINICAL_RELEASE", "priority_status": "PROPOSED_PENDING_OWNER",
             "totals": {"sections": len(sections), "section_states": dict(sorted(Counter(s["state"] for s in sections).items())),
