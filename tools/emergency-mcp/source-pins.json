@@ -48,13 +48,8 @@
       "bytes_lf": 588443
     },
     "clinical/modules/special-populations.md": {
-<<<<<<< HEAD
-      "sha256_lf": "87fa7ce6e9edd3146383e0076afe50b48c3d3883ddfce06d8852332d233fd93a",
-      "bytes_lf": 738333
-=======
-      "sha256_lf": "913ff568c1446cc6e4229b827ed0659e3e9beaefc994d86d9dba4b4dda303a65",
-      "bytes_lf": 745198
->>>>>>> 8d2c69990e37333d033388772ee6057b15195d91
+      "sha256_lf": "5439bc851ab0304909eec2e88356e46c12a45c02ad78068af4493a88341dab7a",
+      "bytes_lf": 745801
     },
     "clinical/modules/trauma-surgical.md": {
       "sha256_lf": "c9944c5498421dfa5dc06a83d683b18420fa5d1931e50a50f7c621922438eacd",
