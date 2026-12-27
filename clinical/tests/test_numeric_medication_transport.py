@@ -98,6 +98,8 @@ class MedicationNumericTransport(unittest.TestCase):
 
     def test_http_unambiguous_and_selected_readings_survive_real_server(self):
         acute, pediatric = self.bodies()
+        # The transported ideal weight is 70.125 kg, so the synthetic patient must weigh more.
+        pediatric['patient'].update(age_months=144, actual_weight_kg=75)
         for body,path,parent,field in [(acute,'/api/acute-medications/calculate','inputs','weight_kg'),
                                        (pediatric,'/api/pediatric-outpatient/calculate','patient','ideal_weight_kg')]:
             for entry in [quantity('70.1250','kg'),dict(schema='clinical-decimal/v1',whole='70',fraction='125',unit='kg',origin=dict(kind='explicit_choice',raw='70.125',interpretation='decimal'))]:

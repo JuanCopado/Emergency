@@ -944,6 +944,25 @@
       ]
     },
     {
+      "source_id": "src-62732935",
+      "title": "WHO meningitis guideline 2025 + NICE NG240 2024 + RCH/PIC Meningitis and encephalitis current",
+      "organization": "NICE",
+      "source_type": "guideline",
+      "url": "https://www.who.int/publications/i/item/9789240108042",
+      "persistent_id": null,
+      "version": "WHO 2025; NICE NG240 2024; RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review); UK Joint Societies encephalitis 2026 (doi:10.1016/j.jinf.2026.106890), abstract only; NICE NG240 recommendations 1.4.1, 1.4.6 to 1.4.13, 1.6.1 to 1.6.3 and 1.8.1 to 1.8.7, web page read 2026-12-25; NICE NG240 recommendations 1.2.1 to 1.2.6 and 1.7.1 to 1.7.3, web page read 2026-12-26; UKHSA guidance for public health management of meningococcal disease, updated November 2026, p. 13 only (https://www.gov.uk/government/publications/meningococcal-disease-guidance-on-public-health-management); benzylpenicillin sodium product labels Genus 2026-04-21, Bowmed 2026-03-24 and Penilevel June 2025, read 2026-12-26",
+      "publication_date": null,
+      "last_verified": "2026-12-25",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "pediatric-cns-infection"
+      ]
+    },
+    {
       "source_id": "src-62b4ce6a",
       "title": "British Thoracic Society emergency oxygen guidance; Resuscitation Council UK ABCDE and adult emergency handbook; device-specific NHS oxygen policies",
       "organization": "Resuscitation Council UK",
@@ -1245,25 +1264,6 @@
       "compound_identity": true,
       "modules": [
         "dvt"
-      ]
-    },
-    {
-      "source_id": "src-94c8b52d",
-      "title": "WHO meningitis guideline 2025 + NICE NG240 2024 + RCH/PIC Meningitis and encephalitis current",
-      "organization": "NICE",
-      "source_type": "guideline",
-      "url": "https://www.who.int/publications/i/item/9789240108042",
-      "persistent_id": null,
-      "version": "WHO 2025; NICE NG240 2024; RCH/PIC current online reviewed 2026-10-02; focused reconciliation2026-11-14 (see linked review); UK Joint Societies encephalitis 2026 (doi:10.1016/j.jinf.2026.106890), abstract only; NICE NG240 recommendations 1.4.1, 1.4.6 to 1.4.13, 1.6.1 to 1.6.3 and 1.8.1 to 1.8.7, web page read 2026-12-25",
-      "publication_date": null,
-      "last_verified": "2026-12-25",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": true,
-      "modules": [
-        "pediatric-cns-infection"
       ]
     },
     {
@@ -6440,7 +6440,7 @@
     ],
     "pediatric-cns-infection": [
       {
-        "source_id": "src-94c8b52d",
+        "source_id": "src-62732935",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       },

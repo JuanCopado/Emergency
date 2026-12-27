@@ -61,7 +61,61 @@
     "systemic_corticosteroid": "systemic_corticosteroids",
     "antihistamine": "antihistamines",
     "benzimidazole": "benzimidazoles",
-    "fluoroquinolone": "fluoroquinolones"
+    "fluoroquinolone": "fluoroquinolones",
+    "penicilina": "penicillins",
+    "penicilinas": "penicillins",
+    "betalactamico": "beta_lactam",
+    "betalactamicos": "beta_lactam",
+    "beta_lactamico": "beta_lactam",
+    "beta_lactamicos": "beta_lactam",
+    "betalactam": "beta_lactam",
+    "betalactams": "beta_lactam",
+    "cefalosporina": "cephalosporins",
+    "cefalosporinas": "cephalosporins",
+    "macrolido": "macrolides",
+    "macrolidos": "macrolides",
+    "macrolideo": "macrolides",
+    "macrolideos": "macrolides",
+    "sulfonamida": "sulfonamide_antibiotics",
+    "sulfonamidas": "sulfonamide_antibiotics",
+    "sulfamida": "sulfonamide_antibiotics",
+    "sulfamidas": "sulfonamide_antibiotics",
+    "sulfa": "sulfonamide_antibiotics",
+    "sulfas": "sulfonamide_antibiotics",
+    "aine": "nsaids",
+    "aines": "nsaids",
+    "antiinflamatorio": "nsaids",
+    "antiinflamatorios": "nsaids",
+    "anti_inflamatorio": "nsaids",
+    "anti_inflamatorios": "nsaids",
+    "antiinflammatory": "nsaids",
+    "antiinflammatories": "nsaids",
+    "corticoide": "systemic_corticosteroids",
+    "corticoides": "systemic_corticosteroids",
+    "corticosteroide": "systemic_corticosteroids",
+    "corticosteroides": "systemic_corticosteroids",
+    "corticosteroids": "systemic_corticosteroids",
+    "antihistaminico": "antihistamines",
+    "antihistaminicos": "antihistamines",
+    "anti_histaminico": "antihistamines",
+    "anti_histaminicos": "antihistamines",
+    "antihistamines": "antihistamines",
+    "quinolona": "fluoroquinolones",
+    "quinolonas": "fluoroquinolones",
+    "quinolone": "fluoroquinolones",
+    "quinolones": "fluoroquinolones",
+    "fluoroquinolona": "fluoroquinolones",
+    "fluoroquinolonas": "fluoroquinolones",
+    "fluoroquinolones": "fluoroquinolones",
+    "benzimidazoles": "benzimidazoles",
+    "bencimidazol": "benzimidazoles",
+    "bencimidazoles": "benzimidazoles",
+    "benzimidazol": "benzimidazoles",
+    "benzimidazois": "benzimidazoles",
+    "penicilinico": "penicillins",
+    "penicilinicos": "penicillins",
+    "antiinflamatorio_no_esteroideo": "nsaids",
+    "anti_inflamatorio_nao_esteroide": "nsaids"
   },
   "interactions": [
     {
@@ -414,6 +468,16 @@
       "message": "Pregnancy changes NSAID benefit-risk and gestational-age restrictions apply.",
       "action": "Review gestational age and pregnancy-specific NSAID guidance before prescribing.",
       "source_url": "https://www.medicines.org.uk/emc/product/10524/smpc"
+    },
+    {
+      "id": "ondansetron-congenital-long-qt",
+      "drug": "ondansetron",
+      "field": "known_congenital_long_qt",
+      "equals": true,
+      "severity": "STOP",
+      "message": "Avoid ondansetron in congenital long QT syndrome.",
+      "action": "Do not use this regimen. Choose another strategy with specialist advice.",
+      "source_url": "https://www.medicines.org.uk/emc/product/5216/smpc"
     }
   ],
   "duplicate_rules": [
@@ -518,6 +582,714 @@
       "aluminium hydroxide",
       "magnesium hydroxide",
       "magaldrate"
+    ],
+    "nsaids": [
+      "ibuprofen",
+      "aspirin",
+      "naproxen",
+      "diclofenac",
+      "ketoprofen",
+      "dexketoprofen",
+      "indometacin",
+      "ketorolac",
+      "celecoxib",
+      "etoricoxib",
+      "mefenamic acid",
+      "meloxicam",
+      "piroxicam"
+    ],
+    "macrolides": [
+      "azithromycin",
+      "clarithromycin",
+      "erythromycin"
+    ],
+    "antihistamines": [
+      "cetirizine",
+      "loratadine",
+      "desloratadine",
+      "fexofenadine"
+    ],
+    "systemic_corticosteroids": [
+      "prednisolone",
+      "prednisone",
+      "dexamethasone",
+      "methylprednisolone"
     ]
-  }
+  },
+  "name_aliases": {
+    "paracetamol": [
+      "acetaminophen",
+      "acetaminofen",
+      "acetaminofeno",
+      "apiretal",
+      "termalgin",
+      "gelocatil",
+      "efferalgan",
+      "ben u ron",
+      "panadol",
+      "tylenol",
+      "calpol",
+      "dolocatil",
+      "febrectal"
+    ],
+    "ibuprofen": [
+      "ibuprofeno",
+      "dalsy",
+      "junifen",
+      "espidifen",
+      "brufen",
+      "nurofen",
+      "advil",
+      "motrin",
+      "neobrufen"
+    ],
+    "aspirin": [
+      "aspirina",
+      "acido acetilsalicilico",
+      "acetilsalicilico",
+      "acetylsalicylic acid",
+      "acetylsalicylic",
+      "aas",
+      "adiro"
+    ],
+    "naproxen": [
+      "naproxeno"
+    ],
+    "diclofenac": [
+      "diclofenaco",
+      "voltaren"
+    ],
+    "ketoprofen": [
+      "ketoprofeno",
+      "cetoprofeno"
+    ],
+    "dexketoprofen": [
+      "dexketoprofeno",
+      "dexcetoprofeno",
+      "enantyum"
+    ],
+    "indometacin": [
+      "indometacina",
+      "indomethacin"
+    ],
+    "ketorolac": [
+      "ketorolaco",
+      "cetorolac"
+    ],
+    "celecoxib": [],
+    "etoricoxib": [],
+    "mefenamic acid": [
+      "acido mefenamico"
+    ],
+    "meloxicam": [],
+    "piroxicam": [],
+    "metamizole": [
+      "metamizol",
+      "dipirona",
+      "dipyrone",
+      "nolotil"
+    ],
+    "amoxicillin": [
+      "amoxicilina",
+      "amoxycillin",
+      "clamoxyl"
+    ],
+    "clavulanate": [
+      "clavulanic acid",
+      "acido clavulanico",
+      "clavulanico",
+      "clavulanato"
+    ],
+    "amoxicillin clavulanate": [
+      "amoxicilina clavulanico",
+      "amoxicilina acido clavulanico",
+      "amoxicilina clavulanato",
+      "co amoxiclav",
+      "coamoxiclav",
+      "augmentin",
+      "augmentine",
+      "clavamox"
+    ],
+    "phenoxymethylpenicillin": [
+      "fenoximetilpenicilina",
+      "penicillin v",
+      "penicilina v"
+    ],
+    "benzylpenicillin": [
+      "bencilpenicilina",
+      "benzilpenicilina",
+      "penicillin g",
+      "penicilina g",
+      "benzetacil"
+    ],
+    "ampicillin": [
+      "ampicilina"
+    ],
+    "cloxacillin": [
+      "cloxacilina"
+    ],
+    "flucloxacillin": [
+      "flucloxacilina"
+    ],
+    "dicloxacillin": [
+      "dicloxacilina"
+    ],
+    "piperacillin": [
+      "piperacilina"
+    ],
+    "cefalexin": [
+      "cefalexina",
+      "cephalexin"
+    ],
+    "cefuroxime": [
+      "cefuroxima",
+      "zinnat"
+    ],
+    "cefixime": [
+      "cefixima"
+    ],
+    "cefaclor": [],
+    "cefadroxil": [
+      "cefadroxilo"
+    ],
+    "cefazolin": [
+      "cefazolina",
+      "cephazolin"
+    ],
+    "ceftriaxone": [
+      "ceftriaxona"
+    ],
+    "cefotaxime": [
+      "cefotaxima"
+    ],
+    "ceftazidime": [
+      "ceftazidima"
+    ],
+    "meropenem": [],
+    "imipenem": [],
+    "ertapenem": [],
+    "azithromycin": [
+      "azitromicina",
+      "zithromax",
+      "zitromax"
+    ],
+    "clarithromycin": [
+      "claritromicina",
+      "klacid"
+    ],
+    "erythromycin": [
+      "eritromicina"
+    ],
+    "clindamycin": [
+      "clindamicina",
+      "dalacin"
+    ],
+    "lincomycin": [
+      "lincomicina"
+    ],
+    "trimethoprim": [
+      "trimetoprim",
+      "trimetoprima"
+    ],
+    "sulfamethoxazole": [
+      "sulfametoxazol"
+    ],
+    "trimethoprim sulfamethoxazole": [
+      "cotrimoxazol",
+      "cotrimoxazole",
+      "co trimoxazole",
+      "co trimoxazol",
+      "trimetoprim sulfametoxazol",
+      "trimetoprima sulfametoxazol",
+      "tmp smx",
+      "tmp smz",
+      "septrin",
+      "bactrim"
+    ],
+    "sulfadiazine": [
+      "sulfadiazina"
+    ],
+    "sulfasalazine": [
+      "sulfasalazina"
+    ],
+    "ciprofloxacin": [
+      "ciprofloxacino",
+      "ciprofloxacina"
+    ],
+    "levofloxacin": [
+      "levofloxacino",
+      "levofloxacina"
+    ],
+    "nitrofurantoin": [
+      "nitrofurantoina"
+    ],
+    "aciclovir": [
+      "acyclovir"
+    ],
+    "oseltamivir": [
+      "tamiflu"
+    ],
+    "albendazole": [
+      "albendazol"
+    ],
+    "mebendazole": [
+      "mebendazol"
+    ],
+    "metronidazole": [
+      "metronidazol"
+    ],
+    "ivermectin": [
+      "ivermectina"
+    ],
+    "praziquantel": [],
+    "pyrantel": [
+      "pirantel"
+    ],
+    "permethrin": [
+      "permetrina"
+    ],
+    "clotrimazole": [
+      "clotrimazol"
+    ],
+    "fluconazole": [
+      "fluconazol"
+    ],
+    "ketoconazole": [
+      "ketoconazol",
+      "cetoconazol"
+    ],
+    "mupirocin": [
+      "mupirocina"
+    ],
+    "chloramphenicol": [
+      "cloranfenicol",
+      "cloramfenicol"
+    ],
+    "rifampicin": [
+      "rifampicina",
+      "rifampin"
+    ],
+    "ondansetron": [
+      "ondansetrom",
+      "zofran"
+    ],
+    "apomorphine": [
+      "apomorfina"
+    ],
+    "domperidone": [
+      "domperidona"
+    ],
+    "prednisolone": [
+      "prednisolona",
+      "estilsona"
+    ],
+    "prednisone": [
+      "prednisona"
+    ],
+    "methylprednisolone": [
+      "metilprednisolona"
+    ],
+    "dexamethasone": [
+      "dexametasona",
+      "fortecortin"
+    ],
+    "hydrocortisone": [
+      "hidrocortisona"
+    ],
+    "mometasone": [
+      "mometasona"
+    ],
+    "fluticasone": [
+      "fluticasona"
+    ],
+    "budesonide": [
+      "budesonida"
+    ],
+    "ciclesonide": [
+      "ciclesonida"
+    ],
+    "formoterol": [],
+    "salbutamol": [
+      "albuterol",
+      "ventolin"
+    ],
+    "montelukast": [
+      "montelucaste"
+    ],
+    "epinephrine": [
+      "adrenaline",
+      "adrenalina",
+      "epinefrina"
+    ],
+    "cetirizine": [
+      "cetirizina",
+      "zyrtec"
+    ],
+    "loratadine": [
+      "loratadina"
+    ],
+    "desloratadine": [
+      "desloratadina"
+    ],
+    "fexofenadine": [
+      "fexofenadina"
+    ],
+    "azelastine": [
+      "azelastina"
+    ],
+    "olopatadine": [
+      "olopatadina"
+    ],
+    "ketotifen": [
+      "ketotifeno",
+      "cetotifeno"
+    ],
+    "lidocaine": [
+      "lidocaina"
+    ],
+    "phenazone": [
+      "fenazona"
+    ],
+    "pimecrolimus": [],
+    "dimeticone": [
+      "dimeticona",
+      "dimethicone"
+    ],
+    "lactulose": [
+      "lactulosa"
+    ],
+    "macrogol": [
+      "polietilenglicol",
+      "polietilenoglicol",
+      "polyethylene glycol"
+    ],
+    "docusate": [
+      "docusato"
+    ],
+    "rizatriptan": [
+      "rizatriptano"
+    ],
+    "sumatriptan": [
+      "sumatriptano"
+    ],
+    "zolmitriptan": [
+      "zolmitriptano"
+    ],
+    "naratriptan": [
+      "naratriptano"
+    ],
+    "ergotamine": [
+      "ergotamina"
+    ],
+    "dihydroergotamine": [
+      "dihidroergotamina",
+      "di hidroergotamina"
+    ],
+    "propranolol": [],
+    "simvastatin": [
+      "simvastatina",
+      "sinvastatina"
+    ],
+    "lovastatin": [
+      "lovastatina"
+    ],
+    "colchicine": [
+      "colchicina"
+    ],
+    "midazolam": [],
+    "cisapride": [
+      "cisaprida"
+    ],
+    "pimozide": [
+      "pimozida"
+    ],
+    "terfenadine": [
+      "terfenadina"
+    ],
+    "ivabradine": [
+      "ivabradina"
+    ],
+    "ranolazine": [
+      "ranolazina"
+    ],
+    "ticagrelor": [],
+    "clopidogrel": [],
+    "warfarin": [
+      "warfarina",
+      "varfarina",
+      "aldocumar"
+    ],
+    "apixaban": [
+      "apixabano"
+    ],
+    "rivaroxaban": [
+      "rivaroxabano"
+    ],
+    "dabigatran": [
+      "dabigatrano"
+    ],
+    "edoxaban": [
+      "edoxabano"
+    ],
+    "amiodarone": [
+      "amiodarona"
+    ],
+    "sotalol": [],
+    "methotrexate": [
+      "metotrexato",
+      "metotrexate"
+    ],
+    "spironolactone": [
+      "espironolactona"
+    ],
+    "eplerenone": [
+      "eplerenona"
+    ],
+    "amiloride": [
+      "amilorida"
+    ],
+    "furosemide": [
+      "furosemida"
+    ],
+    "hydrochlorothiazide": [
+      "hidroclorotiazida"
+    ],
+    "indapamide": [
+      "indapamida"
+    ],
+    "enalapril": [],
+    "lisinopril": [],
+    "captopril": [],
+    "ramipril": [],
+    "perindopril": [],
+    "losartan": [
+      "losartana"
+    ],
+    "valsartan": [],
+    "candesartan": [],
+    "irbesartan": [],
+    "sertraline": [
+      "sertralina"
+    ],
+    "fluoxetine": [
+      "fluoxetina"
+    ],
+    "escitalopram": [],
+    "citalopram": [],
+    "paroxetine": [
+      "paroxetina"
+    ],
+    "fluvoxamine": [
+      "fluvoxamina"
+    ],
+    "venlafaxine": [
+      "venlafaxina"
+    ],
+    "duloxetine": [
+      "duloxetina"
+    ],
+    "desvenlafaxine": [
+      "desvenlafaxina"
+    ],
+    "tramadol": [],
+    "lithium": [
+      "litio"
+    ],
+    "phenelzine": [
+      "fenelzina"
+    ],
+    "tranylcypromine": [
+      "tranilcipromina"
+    ],
+    "moclobemide": [
+      "moclobemida"
+    ],
+    "linezolid": [
+      "linezolida"
+    ],
+    "aluminium hydroxide": [
+      "hidroxido de aluminio",
+      "aluminum hydroxide"
+    ],
+    "magnesium hydroxide": [
+      "hidroxido de magnesio"
+    ],
+    "magaldrate": [
+      "magaldrato"
+    ],
+    "oral rehydration solution": [
+      "suero de rehidratacion oral",
+      "suero oral",
+      "solucion de rehidratacion oral",
+      "solucao de reidratacao oral",
+      "sais de reidratacao oral"
+    ]
+  },
+  "allergen_classes": {
+    "penicillins": [
+      "amoxicillin",
+      "amoxicillin clavulanate",
+      "phenoxymethylpenicillin",
+      "benzylpenicillin",
+      "ampicillin",
+      "cloxacillin",
+      "flucloxacillin",
+      "dicloxacillin",
+      "piperacillin"
+    ],
+    "cephalosporins": [
+      "cefalexin",
+      "cefuroxime",
+      "cefixime",
+      "cefaclor",
+      "cefadroxil",
+      "cefazolin",
+      "ceftriaxone",
+      "cefotaxime",
+      "ceftazidime"
+    ],
+    "macrolides": [
+      "azithromycin",
+      "clarithromycin",
+      "erythromycin"
+    ],
+    "sulfonamide_antibiotics": [
+      "sulfamethoxazole",
+      "trimethoprim sulfamethoxazole",
+      "sulfadiazine",
+      "sulfasalazine"
+    ],
+    "nsaids": [
+      "ibuprofen",
+      "aspirin",
+      "naproxen",
+      "diclofenac",
+      "ketoprofen",
+      "dexketoprofen",
+      "indometacin",
+      "ketorolac",
+      "celecoxib",
+      "etoricoxib",
+      "mefenamic acid",
+      "meloxicam",
+      "piroxicam"
+    ],
+    "fluoroquinolones": [
+      "ciprofloxacin",
+      "levofloxacin"
+    ],
+    "carbapenems": [
+      "meropenem",
+      "imipenem",
+      "ertapenem"
+    ]
+  },
+  "severe_reaction_terms": [
+    "anafila",
+    "anaphyla",
+    "anafilactic",
+    "shock",
+    "choque",
+    "stevens johnson",
+    "necrolisis",
+    "necrolysis",
+    "angioedema",
+    "grave",
+    "severe",
+    "severa",
+    "severo",
+    "edema de glotis",
+    "laringoespasmo",
+    "laryngospasm",
+    "glottic edema",
+    "necrolise",
+    "edema de glote",
+    "edema da glote",
+    "laringospasmo"
+  ],
+  "plausibility_limits": {
+    "note": "Project limits to stop typing errors; not growth percentiles and not printed in a source.",
+    "max_age_months": 216,
+    "weight_by_age": [
+      {
+        "below_months": 12,
+        "min_kg": 1,
+        "max_kg": 20
+      },
+      {
+        "below_months": 60,
+        "min_kg": 4,
+        "max_kg": 60
+      },
+      {
+        "below_months": 144,
+        "min_kg": 6,
+        "max_kg": 150
+      },
+      {
+        "min_kg": 12,
+        "max_kg": 180
+      }
+    ],
+    "concentration_mg_per_ml": [
+      0.1,
+      300
+    ],
+    "max_ml_per_dose": 50
+  },
+  "related_allergens": {
+    "ibuprofen": [
+      "metamizole",
+      "phenazone"
+    ],
+    "phenazone 40 mg g lidocaine 10 mg g ear drops": [
+      "metamizole"
+    ]
+  },
+  "severe_reaction_words": [
+    "sjs",
+    "ten",
+    "dress",
+    "agep",
+    "scar",
+    "inmediata",
+    "imediata",
+    "immediate",
+    "net"
+  ],
+  "no_allergy_statements": [
+    "nkda",
+    "nka",
+    "no",
+    "none",
+    "no known allergies",
+    "no known drug allergies",
+    "ninguna",
+    "ninguna conocida",
+    "sin alergias",
+    "sin alergias conocidas",
+    "no alergias conocidas",
+    "no refiere alergias",
+    "nenhuma",
+    "sem alergias",
+    "sem alergias conhecidas",
+    "no conocidas",
+    "no refiere",
+    "niega alergias",
+    "nao conhecidas",
+    "nao refere",
+    "nega alergias"
+  ],
+  "no_medication_statements": [
+    "no",
+    "none",
+    "nada",
+    "ninguna",
+    "ninguno",
+    "nenhuma",
+    "nenhum",
+    "sin medicacion",
+    "sem medicacao",
+    "no medication"
+  ]
 }

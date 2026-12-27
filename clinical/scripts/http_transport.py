@@ -118,10 +118,12 @@ class BoundedHTTPServer(ThreadingHTTPServer):
         except Exception:
             self.handle_error(request, client_address)
         finally:
+            # Free the slot before closing: a peer that sees the close may reconnect
+            # at once, and a full server would reject it.
             try:
-                self.shutdown_request(request)
-            finally:
                 self._slots.release()
+            finally:
+                self.shutdown_request(request)
 
     def handle_error(self, request, client_address):
         error_type = type(sys.exception()).__name__
