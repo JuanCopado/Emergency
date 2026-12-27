@@ -6,15 +6,9 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-<<<<<<< HEAD
-  "dose_statements": 2232,
+  "dose_statements": 2235,
   "cited": 686,
-  "pending_fields": 1546,
-=======
-  "dose_statements": 2234,
-  "cited": 686,
-  "pending_fields": 1548,
->>>>>>> 8d2c69990e37333d033388772ee6057b15195d91
+  "pending_fields": 1549,
   "by_support": {
    "all_cited_in_bullet": 8,
    "module_primary_source_only": 99,

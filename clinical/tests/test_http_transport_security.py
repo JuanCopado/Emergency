@@ -329,6 +329,33 @@ class TlsAvailabilityTests(unittest.TestCase):
                     pass  # OpenSSL/OS may abort instead of sending EOF.
             self.assertEqual(health(server, self.client_context)[0], 200)
 
+    def test_slot_is_free_once_the_peer_can_see_the_close(self):
+        # Hold the worker right after it closes the socket: a client that reacts to
+        # that close must find the only slot free, whatever the machine load.
+        resume = threading.Event()
+        with running_server(tls_context=self.server_context, max_workers=1) as server:
+            close = server.shutdown_request
+
+            def close_then_wait(request):
+                close(request)
+                resume.wait(2)
+
+            with patch.object(server, "shutdown_request", close_then_wait):
+                try:
+                    with socket.create_connection(server.server_address, timeout=2) as bad:
+                        bad.sendall(b"NOT-A-TLS-CLIENT")
+                        try:
+                            self.assertEqual(bad.recv(1024), b"")
+                        except ConnectionResetError:
+                            pass  # OpenSSL/OS may abort instead of sending EOF.
+                    try:
+                        status = health(server, self.client_context)[0]
+                    except OSError as error:
+                        self.fail(f"rejected while the slot was still held: {type(error).__name__}")
+                    self.assertEqual(status, 200)
+                finally:
+                    resume.set()
+
     def test_valid_client_hello_trickle_cannot_reset_handshake_timeout(self):
         incoming, outgoing = ssl.MemoryBIO(), ssl.MemoryBIO()
         client_tls = self.client_context.wrap_bio(incoming, outgoing, server_hostname="127.0.0.1")
