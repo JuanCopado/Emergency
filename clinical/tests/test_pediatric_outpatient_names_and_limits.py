@@ -70,6 +70,16 @@ class NamesInThreeLanguages(unittest.TestCase):
             self.assertNotIn('MEDICATION_NOT_RECOGNISED', codes(AMOX, active_medications=[text]), text)
         self.assertIn('MEDICATION_NOT_RECOGNISED', codes(AMOX, active_medications=['Apiretal 500 mg/Marcax']))
 
+    def test_other_scripts_are_never_silent(self):
+        for name in ('阿莫西林', 'ибупрофен', 'アモキシシリン', 'أموكسيسيلين'):
+            for text in (name, f'penicilina; {name}', f'penicilina {name}', f'{name} penicilina', f'penicilina、{name}'):
+                with self.subTest(text=text):
+                    self.assertIn('ALLERGY_NOT_RECOGNISED', codes(IBU, 'ALERT', allergies=[text]))
+                    self.assertIn('MEDICATION_NOT_RECOGNISED', codes(IBU, 'CAUTION', active_medications=[text]))
+        self.assertIn('ALLERGY_NOT_RECOGNISED', codes(IBU, 'ALERT', allergies=[{'substance': 'penicilina', 'class': '青霉素'}]))
+        self.assertIn('ALLERGY_EXACT', codes(IBU, 'STOP', allergies=['布洛芬 ibuprofeno']))
+        self.assertNotIn('ALLERGY_NOT_RECOGNISED', codes(IBU, allergies=['β-lactámicos']))
+
     def test_unrelated_allergy_does_not_block(self):
         self.assertFalse(evaluate(PARA, child(allergies=['ibuprofeno', 'penicilina']))['blocked'])
         self.assertFalse(evaluate(IBU, child(allergies=['paracetamol']))['blocked'])

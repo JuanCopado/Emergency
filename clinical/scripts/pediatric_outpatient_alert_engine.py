@@ -28,7 +28,7 @@ def _has_words(text, term):
     return f" {term} " in f" {text} " or f" {term}s " in f" {text} "
 
 _STRENGTH=re.compile(r"\d+(?:[.,]\d+)?\s*[a-zµ]*\s*/\s*(?:\d+(?:[.,]\d+)?\s*)?(?:ml|mg|kg|g|h|d|dia|dias|day|dose|dosis|toma)\b|\d+(?:[.,]\d+)?\s*/\s*\d+",re.I)
-_SEPARATORS=re.compile(r"(?<!\d),|,(?!\d)|[;/+&()\n]|\.(?=\s|$)|\s-\s|\s(?:y|e|and|con|com|with|o|ou|or|ni|nem|nor)\s",re.I)
+_SEPARATORS=re.compile(r"(?<!\d),|,(?!\d)|[;/+&()\n、，；،]|\.(?=\s|$)|\s-\s|\s(?:y|e|and|con|com|with|o|ou|or|ni|nem|nor)\s",re.I)
 
 def _fragments(value):
     """Separate names written together: «penicilina y marca X», «A; B», «A/B».
@@ -55,6 +55,12 @@ def _written(item):
         return item.get("substance") or item.get("drug") or item.get("name") or item.get("active_ingredient") or ""
     return item
 
+def _other_script(value):
+    """Letters the dictionary cannot read (Chinese, Cyrillic, Arabic...), wherever they appear."""
+    return any(ch.isalpha() and ch not in "αβΒµμ" and
+               not unicodedata.name(ch,"").startswith(("LATIN","FEMININE","MASCULINE","FULLWIDTH LATIN"))
+               for ch in str(value))
+
 def _describes_reaction(text, rules):
     """The fragment names a severe reaction, not a medicine."""
     return (any(term in text for term in rules.get("severe_reaction_terms",[])) or
@@ -76,7 +82,8 @@ def _recorded_allergy(item, rules):
     if classes & {"penicillins","cephalosporins"}:
         classes.discard("beta_lactam")
     none_known=not a["class"] and a["substance"] in rules.get("no_allergy_statements",[])
-    unread=not none_known and (not (names or classes) or
+    entered=[item] if not isinstance(item,dict) else [v for v in item.values() if isinstance(v,str)]
+    unread=not none_known and (not (names or classes) or any(_other_script(text) for text in entered) or
                                any(not any(read(part)) and not _describes_reaction(part,rules) for part in _fragments(_written(item))))
     words=" ".join((a["substance"],a["severity"],a["phenotype"])).replace("_"," ")
     severe=(a["severity"] in {"severe","anaphylaxis","life_threatening"} or
@@ -296,10 +303,11 @@ def _unrecognised_medicines(active, registry, rules, alerts):
         name=_med_name(item)
         if name in known or name in rules.get("no_medication_statements",[]) or _med_classes(item):
             continue
-        if any(not _recognised(part,rules) and part not in known for part in _fragments(item.get("name") or _written(item) if isinstance(item,dict) else item)):
+        written=item.get("name") or _written(item) if isinstance(item,dict) else item
+        if _other_script(written) or any(not _recognised(part,rules) and part not in known for part in _fragments(written)):
             alerts.append(_alert("CAUTION","MEDICATION_NOT_RECOGNISED",
               "A current medicine was not recognised, so duplicates and interactions were not checked for it.",
-              "Check it by hand before prescribing.",details={"active_medication":name}))
+              "Check it by hand before prescribing.",details={"active_medication":written}))
 
 
 def _duplication_alerts(drug, classes, active_names, active_classes, rules, alerts):
