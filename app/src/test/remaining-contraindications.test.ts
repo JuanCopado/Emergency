@@ -5,7 +5,7 @@ import data from '../data/drugs.json';
 
 const lines = readFileSync(resolve(process.cwd(), '../clinical/modules/cardiovascular.md'), 'utf8').split('\n');
 const START: Record<string, string> = { milrinone: '- **Milrinone**, position', phenylephrine: '- **Phenylephrine**, position', 'angiotensin-ii': '- **Angiotensin II** (only if' };
-const HEADER = 'owner decisions CT-0 to CT-5, 2026-12-26): ';
+const HEADER = 'owner decisions CT-0 to CT-6, 2026-12-26): ';
 const canon = (id: string) => lines.find((line) => line.startsWith(START[id]!))!;
 const drug = (id: string) => data.drugs.find((d) => d.id === id)!;
 const list = (id: string) => drug(id).contraindications.join(' ');
@@ -20,10 +20,13 @@ const TERMS: Record<string, string[]> = {
 const CAUTIONS: [string, string][] = [
   ['milrinone', 'severe obstructive aortic or pulmonary valve disease or hypertrophic subaortic stenosis'], ['milrinone', 'acute phase of myocardial infarction'],
   ['phenylephrine', 'severe heart failure or cardiogenic shock'], ['phenylephrine', 'lists no contraindications'],
-  ['angiotensin-ii', 'does not recommend it in cardiogenic shock'], ['angiotensin-ii', 'lists no contraindications'], ['angiotensin-ii', 'VTE prophylaxis'],
+  ['angiotensin-ii', 'does not recommend it in cardiogenic shock'], ['angiotensin-ii', 'lists no contraindications'], ['angiotensin-ii', 'Give concurrent VTE prophylaxis'],
+  ['milrinone', 'stop the infusion until it returns to normal'], ['milrinone', 'atrial flutter or fibrillation'], ['milrinone', 'Correct hypokalemia'],
+  ['phenylephrine', 'tissue necrosis'], ['phenylephrine', 'none names septic shock'],
+  ['angiotensin-ii', 'Peripheral ischemia'], ['angiotensin-ii', 'abrupt or premature withdrawal'], ['angiotensin-ii', 'non-pharmacological prophylaxis may be considered'],
 ];
-/** Openings of the cautions added with these lists; the earlier ones stay elsewhere in the canon line. */
-const ADDED = ['The Spanish label', 'The EU label', 'The US label', 'Of the US phenylephrine labels'];
+/** Cautions that were there before these lists: they stay elsewhere in the canon line, sometimes in other words. */
+const EARLIER = ['Cardiogenic shock: the ACC 2025', 'Long half-life', 'It can reduce cardiac output', 'This dilute concentration', 'Central line recommended', 'Give concurrent VTE prophylaxis'];
 describe('milrinone, phenylephrine and angiotensin II: contraindications in canon and app', () => {
   it.each(Object.keys(TERMS))('%s: every term of the label, and the same sentences in both, in both directions', (id) => {
     for (const term of TERMS[id]!) expect(list(id)).toContain(term);
@@ -32,7 +35,7 @@ describe('milrinone, phenylephrine and angiotensin II: contraindications in cano
       expect(rest).toContain(text);
       rest = rest.replace(text, '');
     }
-    for (const text of drug(id).cautions.filter((c) => /label/.test(c) && ADDED.some((start) => c.startsWith(start)))) {
+    for (const text of drug(id).cautions.filter((c) => !EARLIER.some((start) => c.startsWith(start)))) {
       expect(rest).toContain(text);
       rest = rest.replace(text, '');
     }

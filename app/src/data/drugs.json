@@ -398,7 +398,10 @@
       "cautions": [
         "Cardiogenic shock: the ACC 2025 expert consensus (Table 2) gives 0.125-0.5 micrograms/kg/min; the label and ESC 2026 give 0.375-0.75 micrograms/kg/min. Both are shown without choosing between them. The out-of-range notice in the calculator uses the label range.",
         "Long half-life: a rate change takes hours to reach steady state; monitor BP, arrhythmia, renal function and platelets.",
-        "The Spanish label Corotrope (section 4.4) warns that milrinone may worsen the obstruction in severe obstructive aortic or pulmonary valve disease or hypertrophic subaortic stenosis, and must not replace its surgical relief; it does not recommend milrinone in the acute phase of myocardial infarction."
+        "The Spanish label Corotrope (section 4.4) warns that milrinone may worsen the obstruction in severe obstructive aortic or pulmonary valve disease or hypertrophic subaortic stenosis, and must not replace its surgical relief; it does not recommend milrinone in the acute phase of myocardial infarction.",
+        "If blood pressure falls markedly with milrinone, stop the infusion until it returns to normal and then resume at a lower rate if needed; use with caution if there was hypotension before treatment (Spanish labels, section 4.4).",
+        "Milrinone may increase the ventricular rate in atrial flutter or fibrillation: consider prior digitalization or another drug that prolongs atrioventricular conduction (Spanish labels, section 4.4).",
+        "Correct hypokalemia before or during milrinone: potassium loss from excessive diuresis may cause arrhythmias in digitalized patients (Spanish labels, section 4.4)."
       ],
       "contraindications": [
         "Hypersensitivity to milrinone or any of the excipients (Spanish label Corotrope, CIMA 58849, 10/2022, section 4.3).",
@@ -530,7 +533,9 @@
         "It can reduce cardiac output and cause reflex bradycardia.",
         "This dilute concentration is volume-heavy; higher concentrations only per pharmacy/local protocol.",
         "Of the US phenylephrine labels reviewed, one (Cardinal Health, revised 4/2025) lists no contraindications and the other (Hikma, revised 4/2024) lists only hypersensitivity to the product or its components.",
-        "The Spanish labels (section 4.4) warn that phenylephrine may worsen heart failure in patients with severe heart failure or cardiogenic shock."
+        "The Spanish labels (section 4.4) warn that phenylephrine may worsen heart failure in patients with severe heart failure or cardiogenic shock.",
+        "Avoid extravasation of phenylephrine: it may cause tissue necrosis (Spanish labels, section 4.4).",
+        "The Spanish labels of phenylephrine are for hypotension during anesthesia, and one of them also for drug-induced hypotension; none names septic shock."
       ],
       "contraindications": [
         "Hypersensitivity to phenylephrine or any of the excipients (Spanish labels, section 4.3).",
@@ -588,7 +593,10 @@
         "Central line recommended.",
         "Give concurrent VTE prophylaxis (thrombosis excess in trial).",
         "The US label (Giapreza, revised 12/2021) lists no contraindications.",
-        "The EU label Giapreza (section 4.4) does not recommend it in cardiogenic shock or other non-distributive types of shock, because those patients were excluded from the clinical trials."
+        "The EU label Giapreza (section 4.4) does not recommend it in cardiogenic shock or other non-distributive types of shock, because those patients were excluded from the clinical trials.",
+        "Peripheral ischemia has been reported with angiotensin II: use the lowest dose that maintains adequate mean arterial pressure and tissue perfusion (EU label, section 4.4).",
+        "Withdraw angiotensin II gradually: abrupt or premature withdrawal may cause hypotension or worsening of the underlying shock (EU label, section 4.4).",
+        "If pharmacological VTE prophylaxis is contraindicated, non-pharmacological prophylaxis may be considered (EU label, section 4.4)."
       ],
       "contraindications": [
         "Hypersensitivity to angiotensin II or any of the excipients (EU label Giapreza, CIMA 1191384003, section 4.3)."
