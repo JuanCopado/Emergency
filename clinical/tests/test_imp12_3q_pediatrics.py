@@ -108,7 +108,7 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
 
     def test_splenic_sequestration_volume_keeps_its_limits(self):
         self.has(line(HEMONC, '**3Q-HO12 |'), 'at least 20 g/L below', 'First transfusion 5-10 mL/kg', 'initial haemoglobin target 50-60 g/L', '0.9% sodium chloride 10-20 mL/kg',
-                 'increases the risk of stroke', 'a first target, not a final one', 'Do not wait for the haemoglobin result if there is shock')
+                 'increases the risk of stroke', 'printed as an initial target; do not take it as a final one', 'Do not wait for the haemoglobin result if there is shock')
 
     def test_acute_chest_saturation_matches_rch_2026(self):
         self.has(line(HEMONC, 'Acute chest syndrome: oxygen'), 'RCH 2026 target 95% or more, 3Q-HO13')
@@ -131,6 +131,15 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
         self.has(text, 'RCH prints no morphine dose in its sickle-cell guideline', '0.05 mg/kg IV or subcutaneous only for 1-12 months', 'see 3S-BU06 in `pediatric-burns`')
         self.assertNotIn('RCH includes morphine', load(ROOT, HEMONC))
         self.has(line('pediatric-burns', '**3S-BU06 |'), 'under 1 month 0.025 mg/kg', '1–12 months 0.05 mg/kg', 'over 12 months up to 0.2 mg/kg (maximum 5–10 mg')
+
+    def test_audit_corrections_keep_the_safety_conditions(self):
+        self.has(line(HEMONC, '**3Q-HO13 |'), 'transfusion should not be withheld in a life-threatening situation because it is unavailable', 'code stroke with haematology consultation')
+        self.has(line(HEMONC, '**3Q-HO11 |'), 'consider transfer, ideally to a sickle-cell treatment centre')
+        self.has(line(HEMONC, '**3Q-HO15 |'), 'Stop amikacin and/or vancomycin, if started', 'discuss either exception with infectious diseases', 'consult infectious diseases; amphotericin')
+        self.has(line(HEMONC, '**3Q-HO14 |'), 'distended jugular veins, muffled cardiac sounds, low blood pressure', 'consider CT chest, only if the child can lie flat comfortably', 'flow cytometry')
+        # The coverage catalogue reads the bare word as the HEART score.
+        self.assertNotRegex(line(HEMONC, '**3Q-HO14 |'), r'(?i)\bheart\b')
+        self.has(line(HEMONC, 'Sickle vaso-occlusive pain'), 'and different doses for other ages: see 3S-BU06')
 
 
 if __name__ == '__main__':

@@ -2,7 +2,7 @@
 
 CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
 
-Módulos: `pediatric-adrenal-crisis` y `pediatric-hematology-oncology-emergencies`. Continúa `PEDIATRIA_SUPRARRENAL_HEMATOONCOLOGIA_20261225.md`. Texto exacto aprobado por el propietario el 26/12/2026 a las 20:00 (Bogotá), #209/8108095943; insertado literalmente desde el documento aprobado (SHA-256 `612806ea9faf4ba1da16f36de040c9546a4ae5eeef01526a4d0273c55dc3da1d`). **+6 líneas, 1 frase añadida, 1 aviso sustituido y 1 cifra de saturación corregida.** Además, la frase de la morfina, aprobada aparte a las 20:45 (#209/8108991857): 0,05 mg/kg pasa a valer solo de 1 a 12 meses. Ninguna otra dosis anterior cambia.
+Módulos: `pediatric-adrenal-crisis` y `pediatric-hematology-oncology-emergencies`. Continúa `PEDIATRIA_SUPRARRENAL_HEMATOONCOLOGIA_20261225.md`. Texto exacto aprobado por el propietario el 26/12/2026 a las 20:00 (Bogotá), #209/8108095943; insertado literalmente desde el documento aprobado (SHA-256 `612806ea9faf4ba1da16f36de040c9546a4ae5eeef01526a4d0273c55dc3da1d`). **+6 líneas, 1 frase añadida, 1 aviso sustituido y 1 cifra de saturación corregida.** Además, la frase de la morfina, aprobada aparte a las 20:45 (#209/8108991857): 0,05 mg/kg pasa a valer solo de 1 a 12 meses. Ninguna otra dosis anterior cambia. Las correcciones C1 a C8 de la auditoría, aprobadas a las 21:31 (#209/8109880348), no cambian ninguna dosis.
 
 ## Qué cambia
 
@@ -42,9 +42,28 @@ Alcalinización de la orina, antifúngicos, antibióticos en la drepanocitosis y
 
 Borradores automáticos de Claude, sin revisión médica, en los 13 idiomas distintos del inglés: las 6 líneas nuevas, las 2 cambiadas y la de la morfina. Cifras, unidades, operadores e intervalos coinciden con el original en las 117 (control automático; no acredita equivalencia clínica). La línea del oxígeno en el síndrome torácico agudo es una de las 19 anteriores de hematooncología que siguen sin traducir.
 
+## Auditoría independiente y correcciones
+
+OpenCode con DeepSeek V4.1 Flash, 26/12/2026, sobre `a4546398b9c91adadd284188c235e50ed5112ac6`: **FAVORABLE CON SALVEDADES, sin bloqueantes**; 60 de 60 errores de control detectados. Cifras, unidades, edades, plazos y negaciones coinciden con las imágenes. Correcciones aplicadas:
+
+| | Línea | Corrección | PDF |
+|---|---|---|---|
+| C1 | 3Q-HO13 | No negar la transfusión en riesgo vital por falta de sangre de fenotipo compatible | p. 6 |
+| C2 | 3Q-HO13 | Ictus: hematología y neurología urgentes o código ictus; traslado a una unidad con recambio | p. 4 |
+| C3 | 3Q-HO11 | Si hace falta cirugía: hematología y considerar el traslado | p. 6, 7 |
+| C4 | 3Q-HO15 | Amikacina y/o vancomicina, si se iniciaron; excepciones y antifúngico, con infecciosas | p. 3, 7, 8 |
+| C5 | 3Q-HO14 | Signos de taponamiento, citometría de flujo; «considerar» en la TC y en la consulta a oncología | p. 2 |
+| C6 | 3Q-HO12 | Página citada y nota del objetivo inicial de hemoglobina | p. 5, 7 |
+| C7 | Dolor vasooclusivo | La guía de dolor agudo imprime otras dosis de morfina para otras edades | p. 5 |
+| C8 | Traducciones | C1 a C7 en 13 idiomas y matices en turco, ruso, indonesio y otros (tumbarse en horizontal) | |
+
+En C5 se escribe «muffled cardiac sounds» y no «heart sounds», como en el texto aprobado: el catálogo de cobertura lee «heart» como la escala HEART. El sentido no cambia.
+
+No aceptado: valles de vancomicina y amikacina y factores de riesgo fúngico (seguimiento por oncología). Queda pendiente, por ser anterior a esta entrega, atribuir los antibióticos de la línea «Acute chest syndrome».
+
 ## Pendiente
 
-1. Auditoría independiente de quien no haya leído ni escrito.
+1. Reauditoría independiente de las líneas corregidas.
 2. Traducir las 19 líneas anteriores de hematooncología.
 3. Revisión médica de las traducciones.
 4. Condiciones de reproducción de RCH, sin verificar: aquí se resume con palabras propias.
