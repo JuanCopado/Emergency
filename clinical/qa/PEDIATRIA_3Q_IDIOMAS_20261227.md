@@ -2,7 +2,7 @@
 
 CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
 
-Módulo: `pediatric-hematology-oncology-emergencies`. Continúa `PEDIATRIA_3Q_RCH_20261226.md`. Encargo autorizado por el propietario el 26/12/2026 a las 23:22 (Bogotá), en borrador y sin fusionar. **El texto inglés de la línea cambiada está pendiente de su aprobación.**
+Módulo: `pediatric-hematology-oncology-emergencies`. Continúa `PEDIATRIA_3Q_RCH_20261226.md`. Encargo autorizado por el propietario el 26/12/2026 a las 23:22 (Bogotá), en borrador y sin fusionar. Texto inglés de la línea cambiada, aprobado el 27/12/2026 a las 00:36 (#209/8112994593).
 
 ## 1. Línea «Acute chest syndrome»
 
@@ -15,8 +15,10 @@ Antes pedía «early antibiotics including a third-generation cephalosporin plus
 - Redacción de la línea 1 y traducción: Codex. Control: Claude, que reordenó la frase inglesa y corrigió en español y portugués el plazo del primer antibiótico, la preferencia por cefepima y los días de antibiótico contados en 28 días.
 - Cifras, unidades, intervalos y vías coinciden en los 247 (control automático; no acredita equivalencia clínica).
 
+## Auditoría
+
+Independiente, por quien no redactó, tradujo ni controló (ni Codex ni Claude). SHA auditado y dictamen, en #209 y en la PR #443.
+
 ## Pendiente
 
-1. Aprobación del texto inglés por el propietario.
-2. Auditoría independiente: ni Codex ni Claude.
-3. Revisión médica de las traducciones.
+1. Revisión médica de las traducciones.
