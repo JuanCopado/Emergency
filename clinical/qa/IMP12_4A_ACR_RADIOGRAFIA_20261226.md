@@ -50,7 +50,7 @@ Codex CLI, solo lectura, 26/12/2026, sobre `31a6bbbd` y las cuatro imágenes de 
 
 Límites señalados por el auditor que no cambian: título, año y paginación no comprobables con solo esas páginas; el ACR atribuye la modificación del examen de tórax al médico o al técnico cualificado, y la línea no lo dice; las notas son de Claude y van rotuladas.
 
-**Reescritura con palabras propias (tras la auditoría anterior):** el texto auditado arriba ya no es el de la rama. Reauditoría del texto reescrito (Codex, `5c814344`): control superado (5 de 6 errores de dato y la frase literal puesta a propósito); literalidad, sin frases reproducidas. **Resultado: DESFAVORABLE**, por defectos introducidos al reescribir, corregidos después:
+**Reescritura con palabras propias (tras la auditoría anterior):** el texto auditado arriba ya no es el de la rama; las tres reauditorías siguientes son sobre el texto reescrito. Reauditoría del texto reescrito (Codex, `5c814344`): control superado (5 de 6 errores de dato y la frase literal puesta a propósito); literalidad, sin frases reproducidas. **Resultado: DESFAVORABLE**, por defectos introducidos al reescribir, corregidos después:
 
 | N.º | Línea | Corrección |
 |---|---|---|
@@ -61,6 +61,6 @@ Límites señalados por el auditor que no cambian: título, año y paginación n
 
 Segunda reauditoría (Codex, `1693a8a2`): control 5 de 5 y la frase literal; **FAVORABLE CON OBSERVACIONES**; los juegos de proyecciones coinciden con la tabla. Seis ajustes aplicados después: dispositivos «que no se han movido» (no «cambiado»); dos pasajes aún próximos al original, reformulados; «poca o ninguna evidencia»; «cadera afectada»; probabilidad «significativa» y morbimortalidad perioperatoria en el preoperatorio; «should not take the place» en vez de «does not accept».
 
-Tercera reauditoría, sobre el texto final: pendiente.
+Tercera reauditoría (Codex, `13fa9278`): control 5 de 5 y la frase literal; **FAVORABLE CON OBSERVACIONES**; las series coinciden región por región con la tabla y ninguna frase reproduce la fuente. Dos ajustes aplicados después, sin nueva pasada: la lateral con haz horizontal es «tras un traumatismo de rodilla» (no «rodilla lesionada») y las placas en carga, «cuando sea factible».
 
-Sin fusión hasta reauditoría y nuevo sí expreso del propietario.
+Sin fusión hasta nuevo sí expreso del propietario.

@@ -56,7 +56,7 @@ class AcrRadiographyLines(unittest.TestCase):
                  'the wrist, hand and fingers (PA, oblique and lateral)', 'the ankle, foot and toes (AP, oblique and lateral)',
                  'at the ankle the oblique is the mortise view', 'two projections with an AP or a Grashey view among them',
                  'an AP view and a second, angled AP view', 'an AP view of the affected hip or of the pelvis, together with a lateral',
-                 'the heel a lateral and an axial view', 'For an injured knee the lateral is preferably taken with a horizontal beam')
+                 'the heel a lateral and an axial view', 'After knee trauma the lateral is preferably taken with a horizontal beam')
 
     def test_view_sets_are_expert_opinion_and_a_guide(self):
         text = line(MSK, '**4A-EX01 |')
@@ -68,7 +68,7 @@ class AcrRadiographyLines(unittest.TestCase):
     def test_children_and_weight_bearing(self):
         text = line(MSK, '**4A-EX01 |')
         self.has(text, "An oblique view of the tibia can show a toddler's fracture that the AP and lateral views miss",
-                 'films taken standing should be considered when the patient is able',
+                 'films taken standing should be considered when feasible',
                  'When a child has one symptomatic bone or joint, the opposite side is generally not filmed as a routine',
                  'in some children a restricted film of the other side, taken after looking at the first images, can settle whether a lesion is present')
 
