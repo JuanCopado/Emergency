@@ -147,6 +147,15 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
         self.has(text, 'the two guidelines differ and neither is selected', '3Q-HO07', '3Q-HO13', 'considers antibiotics if pneumonia is strongly suspected', 'IV third-generation cephalosporin to any febrile child')
         self.assertNotIn('atypical coverage', text)
 
+    def test_acute_chest_syndrome_minor_corrections(self):
+        self.has(line(HEMONC, 'Acute chest syndrome: oxygen'), 'Avoid excess fluids, which may precipitate acute chest syndrome (3Q-HO13).')
+        self.assertNotIn('worsen pulmonary disease', load(ROOT, HEMONC))
+        self.has(line(HEMONC, '**3Q-HO13 |'), 'treat concomitant conditions such as an asthma exacerbation', 'For both antibiotic indications, RCH refers to the local antimicrobial guidelines.')
+        # Hindi 'samjhauta' means agreement, not physiological compromise.
+        folder = ROOT.parent / 'app/src/clinical-guides/clinicalTranslations'
+        for name in (HEMONC, 'pediatric-major-trauma'):
+            self.assertNotRegex((folder / f'{name}.json').read_text(encoding='utf-8'), 'समझौत')
+
 
 if __name__ == '__main__':
     unittest.main()
