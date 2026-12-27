@@ -4,8 +4,8 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "fcc24c227e92eb4dc49841b6c01333d3694db9d5ea84df5b79e16de422afbdae",
-      "bytes_lf": 20087
+      "sha256_lf": "ffaa5a16fe5f941f8662ab1df450aa84eda7210e630151daa6e454566e5d2c6b",
+      "bytes_lf": 20422
     },
     "clinical/modules/cardiovascular.md": {
       "sha256_lf": "be42dd2f4ad3fd157f6e7283883043b863f5b1c065b5433234ec116765b4acd4",
@@ -28,12 +28,12 @@
       "bytes_lf": 10813
     },
     "clinical/modules/image-modalities.md": {
-      "sha256_lf": "7b9536f0f4343b2e849839401bcb02ddac612818fed48aa8646e0d4186db3e8e",
-      "bytes_lf": 25073
+      "sha256_lf": "65709497002d8e6617166a260bf7de1443cb920bcd2e60e16f62f494a15ec2e3",
+      "bytes_lf": 25195
     },
     "clinical/modules/infection-respiratory.md": {
-      "sha256_lf": "4f3bb0464aba73f36cadcb9b809b42d402db06a6fe57b3dd37c61fa0132bd5db",
-      "bytes_lf": 218864
+      "sha256_lf": "0cbadd922efcbf858e898dfbad97e263c76c10600fa13add03ce86691732cc68",
+      "bytes_lf": 219247
     },
     "clinical/modules/neurologic.md": {
       "sha256_lf": "652bc7e06da996d639250e0067625413195a20ac6c31280aecc6c6fed073f2b7",
