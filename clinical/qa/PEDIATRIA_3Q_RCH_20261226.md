@@ -68,7 +68,7 @@ Mismo auditor, 26/12/2026, sobre `3cc9314a2ae14674ba7ccb4195efd1b047b77978`: **F
 ## Pendiente
 
 1. Aceptación clínica: sigue CLINICALLY_PENDING.
-2. Traducir las 19 líneas anteriores de hematooncología.
+2. Líneas anteriores de hematooncología: traducidas en `PEDIATRIA_3Q_IDIOMAS_20261227.md`, en borrador.
 3. Revisión médica de las traducciones.
 4. Condiciones de reproducción de RCH, sin verificar: aquí se resume con palabras propias.
 5. `last_checked` no se toca. Vence el 24/01/2027.

@@ -142,6 +142,11 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
         self.assertNotRegex(line(HEMONC, '**3Q-HO14 |'), r'(?i)\bheart\b')
         self.has(line(HEMONC, 'Sickle vaso-occlusive pain'), 'and different doses for other ages: see 3S-BU06')
 
+    def test_acute_chest_syndrome_antibiotics_are_attributed(self):
+        text = line(HEMONC, 'Acute chest syndrome: oxygen')
+        self.has(text, 'the two guidelines differ and neither is selected', '3Q-HO07', '3Q-HO13', 'considers antibiotics if pneumonia is strongly suspected', 'IV third-generation cephalosporin to any febrile child')
+        self.assertNotIn('atypical coverage', text)
+
 
 if __name__ == '__main__':
     unittest.main()
