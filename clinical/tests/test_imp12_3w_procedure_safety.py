@@ -20,7 +20,10 @@ class ProcedureSafetyLines(unittest.TestCase):
 
     def test_headers_and_end_of_section(self):
         rc, pt = self.line('3W-RC01'), self.line('3W-PT01')
-        self.assertEqual([x for x in self.lines if x.strip()][-2:], [rc, pt])
+        tail = [x for x in self.lines if x.strip()]
+        self.assertEqual(tail[-4:-2], [rc, pt])
+        self.assertTrue(tail[-2].startswith('- **3W-PT02 |'))
+        self.assertTrue(tail[-1].startswith('- **3W-PT03 |'))
         for line, source, pdf in ((rc, 'The Royal College of Emergency Medicine', '3W_RCEM_Invasive.pdf'),
                                   (pt, 'Direção-Geral da Saúde', '3W_PT_ID.pdf')):
             for part in ('Source: ' + source, "summarized in this project's own words, not a reproduction of the document", 'PDF p.', pdf, '[Notes, not printed:'):
