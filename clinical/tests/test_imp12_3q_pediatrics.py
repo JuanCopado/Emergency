@@ -133,7 +133,8 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
         self.has(line('pediatric-burns', '**3S-BU06 |'), 'under 1 month 0.025 mg/kg', '1–12 months 0.05 mg/kg', 'over 12 months up to 0.2 mg/kg (maximum 5–10 mg')
 
     def test_audit_corrections_keep_the_safety_conditions(self):
-        self.has(line(HEMONC, '**3Q-HO13 |'), 'transfusion should not be withheld in a life-threatening situation because it is unavailable', 'code stroke with haematology consultation')
+        self.has(line(HEMONC, '**3Q-HO13 |'), 'transfusion should not be withheld in a life-threatening situation because it is unavailable', 'code stroke with haematology consultation',
+                 'Safety note, not printed: the discussion with haematology must not delay a life-saving transfusion.')
         self.has(line(HEMONC, '**3Q-HO11 |'), 'consider transfer, ideally to a sickle-cell treatment centre')
         self.has(line(HEMONC, '**3Q-HO15 |'), 'Stop amikacin and/or vancomycin, if started', 'discuss either exception with infectious diseases', 'consult infectious diseases; amphotericin')
         self.has(line(HEMONC, '**3Q-HO14 |'), 'distended jugular veins, muffled cardiac sounds, low blood pressure', 'consider CT chest, only if the child can lie flat comfortably', 'flow cytometry')

@@ -61,9 +61,13 @@ En C5 se escribe «muffled cardiac sounds» y no «heart sounds», como en el te
 
 No aceptado: valles de vancomicina y amikacina y factores de riesgo fúngico (seguimiento por oncología). Queda pendiente, por ser anterior a esta entrega, atribuir los antibióticos de la línea «Acute chest syndrome».
 
+## Reauditoría y D1
+
+Mismo auditor, 26/12/2026, sobre `3cc9314a2ae14674ba7ccb4195efd1b047b77978`: **FAVORABLE CON SALVEDADES, sin bloqueantes ni mayores**; 50 de 50 errores de control. Mejora D1, aprobada a las 22:31 (#209/8110893696): 3Q-HO13 avisa, como nota no impresa, de que hablar con hematología no debe retrasar una transfusión que salva la vida. Frase traducida por Codex a 13 idiomas y cabecera turca de esa línea precisada. Ninguna dosis cambia. La reauditoría de esa línea y su dictamen constan en #209.
+
 ## Pendiente
 
-1. Reauditoría independiente de las líneas corregidas.
+1. Aceptación clínica: sigue CLINICALLY_PENDING.
 2. Traducir las 19 líneas anteriores de hematooncología.
 3. Revisión médica de las traducciones.
 4. Condiciones de reproducción de RCH, sin verificar: aquí se resume con palabras propias.
