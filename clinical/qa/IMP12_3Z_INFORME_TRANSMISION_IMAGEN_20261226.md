@@ -88,4 +88,6 @@ Reauditoría (Codex, `fe305f55`, imágenes de ACR pp. 6, 7 y 10): control 4 de 4
 
 ## Reescritura de 3Z-RP01 y 3Z-RP02 con palabras propias (26/12/2026)
 
-El PDF del RCR lleva «© The Royal College of Radiologists» y no imprime licencia de reproducción. Por decisión del propietario (19:20, Bogotá, #209/8107349478), las dos líneas pasan a ser un resumen con palabras propias, con la fuente citada y sin cambiar ningún dato. Las notas entre corchetes no cambian. Reauditoría de datos y de literalidad: pendiente.
+El PDF del RCR lleva «© The Royal College of Radiologists» y no imprime licencia de reproducción. Por decisión del propietario (19:20, Bogotá, #209/8107349478), las dos líneas pasan a ser un resumen con palabras propias, con la fuente citada y sin cambiar ningún dato. Las notas entre corchetes no cambian.
+
+Reauditoría (Codex, `5aa24059`, imágenes de RCR pp. 5, 6, 8 y 9): control 5 de 5 y la frase literal; **FAVORABLE CON OBSERVACIONES**. Dos ajustes aplicados después, sin nueva pasada: «a named human author» y la primera frase de RP02, reformulada por proximidad al original.

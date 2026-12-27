@@ -36,7 +36,7 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
         text = line(CT, '**3Z-RP01 |')
         self.has(text, 'third edition, October 2025 (United Kingdom)', 'printed p. 5-6, 9 / PDF p. 5-6, 9; IMP12_233_RCR.pdf',
                  "summarized in this project's own words, not a reproduction of the document",
-                 'be labelled there as AI output', 'a named person check, verify and sign off every AI contribution and answer for the final report',
+                 'be labelled there as AI output', 'a named human author check, verify and sign off every AI contribution and answer for the final report',
                  'must not suggest more scrutiny than the study actually received',
                  'together with the need to repeat the study or to qualify the report')
         for verbatim in ('clearly identified as such within the report', 'reviewed, verified and approved by a named human author',
@@ -51,7 +51,7 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
     def test_a_partial_capture_cannot_meet_the_complete_reading_standard(self):
         text = line(CT, '**3Z-RP02 |')
         self.has(text, 'printed p. 8-9 / PDF p. 8-9; IMP12_233_RCR.pdf', "summarized in this project's own words, not a reproduction of the document",
-                 'Every image that was acquired is to be looked at', 'planning (scout) images and areas outside the target included',
+                 'For patient safety the whole acquisition has to be reviewed', 'takes in the planning (scout) images and the areas outside the target',
                  'how the likely sensitivity or specificity of the study is limited', "instead of stock phrases such as 'clinical correlation advised'",
                  'can prevent omitted negatives, substituted words and the wrong side being named',
                  "outside the reporter's scope of practice, further review by a radiologist should be sought; if that earlier imaging cannot be obtained",
