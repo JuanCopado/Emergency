@@ -65,7 +65,7 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
                  'an FDA requirement that a displayed image carry a notice saying whether lossy compression was applied and roughly at what ratio (and/or quality factor)',
                  'accurate linear measurements and pixel-value determinations, in the values proper to each modality',
                  'the name or type of the compression scheme should be shown as well',
-                 'The FDA restriction on lossy compression of digital mammograms (PDF p. 7) is not covered in this section.',
+                 'The FDA restriction on lossy compression of digital mammograms, stated on the pages read, is not covered in this section.',
                  'be calculated and displayed whenever those data exist and can be calibrated against the acquisition device',
                  'earlier lossy compression (with its ratio), processing or cropping be shown',
                  'orientation labels remain right for the patient after an image is turned or flipped',
