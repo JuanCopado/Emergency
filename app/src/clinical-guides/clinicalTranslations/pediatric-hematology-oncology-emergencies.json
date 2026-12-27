@@ -11,8 +11,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "Ámbito: urgencias de oncología y hematología en niños, especialmente neutropenia febril, hiperleucocitosis/leucostasis, síndrome de lisis tumoral (SLT), síndrome torácico agudo/fiebre/ictus en la drepanocitosis, anemia o trombocitopenia graves y complicaciones del tratamiento. Contactar pronto con el equipo tratante de hematología u oncología, pero **no retrasar el primer tratamiento tiempo-dependiente mientras se espera el contacto**."
+    },
+    {
+     "source": "2eef6809",
+     "text": "**La neutropenia febril es una urgencia médica.** RCH define la fiebre como una temperatura única >=38,5 °C o >=38,0 °C mantenida durante 1 h, y la neutropenia como ANC <500/mm3 o <1000/mm3 con descenso previsto a <500/mm3 en 48 h."
+    },
+    {
+     "source": "c4075e26",
+     "text": "Administrar el primer antibiótico IV **en los primeros 30 min cuando hay sepsis o compromiso sistémico** y **en los primeros 60 min en los demás casos**. Obtener hemocultivos (incluidas las luces del CVAD cuando corresponda) antes de los antibióticos solo si esto no retrasa el tratamiento."
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "Primera línea de RCH en pacientes clínicamente estables: piperacilina-tazobactam **100 mg/kg IV cada 6 h, máximo 4 g/dosis** (la dosis se refiere al componente piperacilina). Alergia a penicilina sin riesgo vital: cefepima **50 mg/kg IV q8h, máximo 2 g** (preferida), o ceftazidima **50 mg/kg IV q8h, máximo 2 g**."
+    },
+    {
+     "source": "6abc6792",
+     "text": "Alergia inmediata o con riesgo vital a betalactámicos: RCH usa ciprofloxacino **10 mg/kg IV q12h, máximo 400 mg** más vancomicina **15 mg/kg IV q6h, máximo 500 mg**, con monitorización de concentraciones. Siguen aplicándose los conocimientos locales sobre resistencia y alergias."
+    },
+    {
+     "source": "6834fdbb",
+     "text": "Compromiso sistémico o sepsis, tratamiento oncológico de alto riesgo o neutropenia febril de inicio hospitalario: añadir amikacina **22,5 mg/kg IV q24h** (o **18 mg/kg si >10 años**), máximo **1,5 g**, con monitorización de concentraciones y función renal. No infundir conjuntamente aminoglucósidos por la misma vía sin lavar que las penicilinas de tipo piperacilina."
+    },
+    {
+     "source": "fc78a727",
+     "text": "La sospecha de infección por grampositivos resistentes (CVAD infectado, celulitis, bacteriemia grampositiva demostrada, colonización relevante por MRSA) puede requerir vancomicina; **la fiebre persistente por sí sola en un niño clínicamente estable no es indicación para añadir vancomicina**. La infección abdominal o perineal puede requerir cobertura anaerobia cuando el régimen de base carece de ella."
+    },
+    {
+     "source": "35fbaac8",
+     "text": "En la sepsis con neutropenia febril, RCH usa inicialmente **suero salino al 0,9% 20 mL/kg IV en <=10 min**, con reevaluación tras cada bolo; pueden usarse bolos adicionales hasta un acumulado de **40 mL/kg**, con revisión por un médico sénior antes de administrar volúmenes mayores y soporte vasoactivo temprano si no mejora la perfusión. Conciliar este enfoque de líquidos oncológico anterior con `pediatric-sepsis`/SSC 2026, en lugar de administrar automáticamente 40 mL/kg."
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | Guía internacional pediátrica de fiebre y neutropenia 2023 | niños con cáncer o trasplante de progenitores hematopoyéticos | posición de otra guía, sin elegirla por encima de RCH | grados impresos con cada punto | p. impresas 1777-1778, 1783 / PDF p. 4-5, 10; 3Q_H02_IPFNG_2023.pdf:** Alto riesgo: monoterapia con un betalactámico antipseudomónico, una cefalosporina de cuarta generación o un carbapenem (fuerte, calidad alta). Añadir un segundo fármaco frente a gramnegativos o un glucopéptido solo si hay inestabilidad clínica, si se sospecha infección resistente o en centros con alta tasa de resistencias (fuerte, moderada). Hemocultivos de todas las luces del catéter central (fuerte, baja). Radiografía de tórax solo con signos o síntomas respiratorios (fuerte, moderada). Febril e inestable: antibiótico lo antes posible, idealmente mucho antes de 1 h (declaración de buena práctica). Bajo riesgo: solo se puede considerar la atención ambulatoria si hay medios de vigilancia y seguimiento (condicional, moderada). [Notas: RCH, arriba, añade además amikacina en el tratamiento oncológico de alto riesgo y en la fiebre de inicio hospitalario en un niño estable; esta guía no. En las páginas leídas no se imprime ninguna dosis de antibiótico en mg/kg. Los límites de RCH de 30 y 60 min de arriba no cambian.]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**Hiperleucocitosis:** WCC >100 x10^9/L es leucemia con recuento elevado; la AML puede desarrollar leucostasis con recuentos menores (alrededor de >=50 x10^9/L). La disfunción neurológica o respiratoria puede representar leucostasis y requiere participación urgente de oncología, UCI pediátrica y transporte especializado."
+    },
+    {
+     "source": "e3438620",
+     "text": "Tratamiento de apoyo de la hiperleucocitosis (RCH 2025): hiperhidratar a **125 mL/m2/h o aproximadamente el doble del mantenimiento** con **cloruro de sodio al 0,9% + glucosa al 5% sin potasio añadido**; controlar con frecuencia hemograma, electrolitos, calcio, magnesio, fosfato y ácido úrico. Mantener las plaquetas **>50 x10^9/L**, corregir la coagulopatía y evitar la transfusión sistemática de eritrocitos, porque el aumento de viscosidad puede empeorar la leucostasis."
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "Si los eritrocitos son imprescindibles en la hiperleucocitosis, consultarlo con oncología y usar alícuotas pequeñas; RCH limita la transfusión a unos **5--10 mL/kg** para reducir el riesgo de hiperviscosidad. La rasburicasa, el alopurinol y la citorreducción los dirige oncología; comprobar el estado de G6PD antes de la rasburicasa por el riesgo de hemólisis y metahemoglobinemia."
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**Síndrome de lisis tumoral:** anticiparlo antes de la quimioterapia en enfermedad voluminosa o con recuentos elevados. Vigilar potasio, fosfato, calcio, ácido úrico, creatinina y ECG; evitar añadir potasio a la hiperhidratación. Tratar la hiperpotasemia con riesgo vital o la arritmia hipocalcémica según la vía pediátrica de electrolitos e implicar pronto a nefrología y UCI pediátrica ante alteraciones electrolíticas refractarias o insuficiencia renal."
     },
     {
      "source": "ac7dbcd8",
@@ -35,8 +83,20 @@
      "text": "**3Q-HO14 | RCH (última actualización, diciembre de 2025) | Australia; masa mediastínica en niños | sin grado | p. impresas: página web, sin paginar / PDF p. 1, 2; 3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf:** **Riesgo de deterioro respiratorio agudo; el niño puede pasar rápidamente a estado crítico.** Buscar estridor o sibilancias, ortopnea, dolor óseo, colapso o mareo; derrame pericárdico o taponamiento (venas yugulares distendidas, tonos cardíacos apagados, presión arterial baja); obstrucción de la vena cava superior, con el signo de Pemberton (ambos brazos elevados junto a la cara: congestión facial, cianosis y dificultad respiratoria); organomegalia o adenopatías. Dejar que el niño elija la postura en que esté cómodo y **no forzarlo nunca a tumbarse en horizontal**. Organizar el traslado urgente a un hospital pediátrico terciario con oncología y UCI pediátrica. Radiografía lateral de tórax; considerar una TC de tórax, solo si el niño puede tumbarse en horizontal cómodamente; ecocardiograma urgente y valoración por cardiología si están disponibles. Considerar comentarlo con oncología antes de extraer más sangre, para no repetir extracciones; los análisis incluyen citometría de flujo en sangre periférica, que puede ser diagnóstica. La sedación, la anestesia general y todo procedimiento invasivo exigen una planificación cuidadosa por la vía aérea. Hidratación según indique oncología; **sin corticoides sin consultar a oncología**. [Nota de seguridad, no impresa: estas páginas no dan dosis de fármacos ni una secuencia de rescate de la vía aérea: no ejecutable. Avisar a un anestesista experto y a la UCI pediátrica antes de cualquier sedación.]"
     },
     {
+     "source": "112ffd94",
+     "text": "**Drepanocitosis:** la fiebre es de alto riesgo por la asplenia funcional; obtener cultivos y administrar pronto una cefalosporina IV de tercera generación según la vía de drepanocitosis o infecciosas. El dolor torácico, la hipoxemia o los síntomas respiratorios deben tratarse como posible **síndrome torácico agudo**, no como dolor vasooclusivo no complicado."
+    },
+    {
+     "source": "1cf54054",
+     "text": "Síndrome torácico agudo: oxígeno (objetivo de RCH 2026 del 95% o más, 3Q-HO13), analgesia, hidratación prudente y participación temprana de UCI pediátrica y hematología. Antibióticos: las dos guías difieren y no se elige ninguna: la guía francesa 2025 combina uno frente a bacterias intracelulares con otro frente a bacterias piógenas (3Q-HO07); RCH 2026 considera antibióticos si se sospecha fuertemente neumonía y administra una cefalosporina IV de tercera generación a todo niño febril (3Q-HO13). Evitar la sobrecarga de líquidos porque puede empeorar la enfermedad pulmonar."
+    },
+    {
      "source": "6c4dd009",
      "text": "Dolor vasooclusivo de la drepanocitosis: dar analgesia pronto; RCH no imprime dosis de morfina en su guía de drepanocitosis. Su guía de dolor agudo (octubre de 2024) imprime 0,05 mg/kg IV o subcutánea solo para 1-12 meses, y dosis distintas para otras edades: ver 3S-BU06 en `pediatric-burns`, con sus límites, y la vía de dolor pediátrico. La hidratación debe restaurar la euvolemia, no producir una sobrehidratación indiscriminada."
+    },
+    {
+     "source": "a5371193",
+     "text": "Ictus o déficit neurológico agudo en la drepanocitosis: neuroimagen urgente y participación de hematología y neurología; pueden requerirse apoyo transfusional y recambio de eritrocitos. No retrasar el traslado especializado mientras se tratan las alteraciones del ABC."
     },
     {
      "source": "7063330d",
@@ -67,6 +127,22 @@
      "text": "**3Q-HO09 | Guía McMaster 2026 | hemorragia crítica en la trombocitopenia inmune | niños con PTI sospechada o confirmada, plaquetas por debajo de 20 x10^9/L y una hemorragia crítica | p. impresas 5559, 5566-5569 / PDF p. 2, 9-12; 3Q_H12_MCMASTER_PTI_2026.pdf:** Hemorragia crítica: en un sitio crítico (intracraneal, intraespinal, intraocular con pérdida visual, retroperitoneal, pericárdica, o intramuscular con síndrome compartimental), o con inestabilidad hemodinámica o compromiso respiratorio. Administrar lo siguiente en combinación y lo antes posible (recomendaciones fuertes, certeza baja o muy baja): metilprednisolona 30 mg/kg/día IV, hasta 1 g (durante 3 días en el resumen para adultos y niños, p. 5559), O dexametasona 0,6 mg/kg/día IV durante 4 días, máximo 40 mg/día; inmunoglobulina IV 0,8-1,0 g/kg durante 1 o 2 días consecutivos; transfusión de plaquetas (al menos 1 dosis en el mismo resumen; reevaluar si hacen falta más); ácido tranexámico 10-15 mg/kg IV, máximo 1 g, cada 8 h durante 1-3 días; agonista del receptor de la trombopoyetina (romiplostim 5-10 µg/kg SC), cuyo efecto tarda unos 5 días. Alternativa a la inmunoglobulina: anti-D 75 µg/kg una vez, solo si es Rh positivo y no es asplénico; advertencia destacada de hemólisis intravascular, que puede ser mortal; riesgo de coagulación intravascular diseminada; precaución si hay hemólisis autoinmune activa y anemia. Alternativa al ácido tranexámico: ácido aminocaproico, dosis de carga de 100 mg/kg IV, máximo 5 g, en 1 h, y después mantenimiento o hasta controlar la hemorragia. Factor VII activado: se sugiere no usarlo, salvo que falten o fracasen las demás opciones. Esplenectomía urgente: se sugiere cuando fracasan los demás tratamientos. [Notas de seguridad: las recomendaciones para niños no imprimen los días de metilprednisolona ni la dosis de plaquetas; ambos datos proceden del resumen común. En las páginas leídas no se imprime ninguna dosis de mantenimiento de ácido aminocaproico para niños: mantenimiento no ejecutable. Con hematuria, el ácido tranexámico puede causar coágulos obstructivos. Sin hemorragia crítica, en general se deben evitar las transfusiones de plaquetas. Llamar a hematología de inmediato; esta línea no es para la trombocitopenia no complicada ni para la trombocitopenia causada por el cáncer o su tratamiento.]"
     },
     {
+     "source": "af2589cc",
+     "text": "**Límite de transfusión:** los umbrales de componentes sanguíneos en oncología y drepanocitosis difieren de los de la hemorragia masiva. Remitir la dosificación de componentes a `pediatric-blood-transfusion-major-hemorrhage` solo cuando exista fisiología hemorrágica; en los demás casos seguir la guía hematológica específica de la enfermedad."
+    },
+    {
+     "source": "e984c24f",
+     "text": "**Conciliación de sepsis 2026:** para la reanimación activa seguir `pediatric-sepsis`/SSC 2026 con alícuotas de 10--20 mL/kg y reevaluación; detenerse ante sobrecarga y aumentar el soporte vasoactivo u organizar el traslado cuando esté indicado. El texto oncológico anterior de RCH de 20 mL/kg/40 mL/kg sigue siendo un comparador atribuido, no una secuencia obligatoria de bolos. La hiperhidratación oncológica no es un bolo para el shock y debe individualizarse ante disfunción renal o cardíaca o sobrecarga de líquidos."
+    },
+    {
+     "source": "17f33d87",
+     "text": "**Límite de medicación específico de la enfermedad:** el máximo de vancomicina de 500 mg de RCH para neutropenia febril difiere de la monografía pediátrica general de RCH; conservar el régimen oncológico atribuido y recurrir a revisión especializada y monitorización de concentraciones según edad y función renal, especialmente en lactantes pequeños. La rasburicasa está contraindicada en el déficit de G6PD; no considerar un estado de G6PD desconocido como una prueba negativa. La sospecha de SLT requiere valoración especializada urgente; la hipocalcemia asintomática no indica automáticamente la reposición de calcio. La fiebre persistente por sí sola no justifica la ampliación indiscriminada de antibióticos."
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**Suspensión de antibióticos empíricos en neutropenia febril de alto riesgo, evidencia aleatorizada 2026:** en 88 episodios (70 niños, tres centros daneses; quimioterapia intensiva y ANC <0,5 x10^9/L previsto durante al menos 7 días más) sin infección documentada microbiológicamente, suspender los antibióticos IV tras 48 h sin fiebre y con estabilidad clínica, cualquiera que fuera el recuento de neutrófilos, redujo los días de tratamiento antibiótico contados a lo largo de 28 días, frente a continuarlos hasta la recuperación de neutrófilos o 10 días (8,1 frente a 13,5; diferencia −4,0, IC del 95% −6,0 a −1,9). Hubo acontecimientos adversos graves en el 22% frente al 21%; ninguna muerte ([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8), resumen). [Nota de seguridad, no es una recomendación de guía: el estudio no tenía potencia para acontecimientos graves raros. Se refiere a pacientes hospitalizados ya en tratamiento y nunca a la decisión de iniciarlo: el plazo de la primera dosis indicado arriba no cambia. La suspensión la decide el equipo de oncología, no el servicio de urgencias.]"
+    },
+    {
      "source": "5df95374",
      "text": "**3Q-HO02 | Guía internacional pediátrica de fiebre y neutropenia 2023 | ajuste y suspensión del tratamiento; decisión del equipo de oncología, no de urgencias | p. impresas 1777-1778 / PDF p. 4-5; 3Q_H02_IPFNG_2023.pdf:** Paciente que responde: suspender la doble cobertura frente a gramnegativos o el glucopéptido empírico tras 24-72 h si no hay motivo microbiológico para continuar (fuerte, moderada). Paciente estable solo con fiebre persistente: no ampliar el antibiótico (fuerte, baja). Fiebre persistente que pasa a inestabilidad clínica: ampliar para cubrir bacterias gramnegativas resistentes, grampositivas y anaerobias (fuerte, muy baja). Buen estado y sin fiebre durante al menos 24 h con los hemocultivos iniciales negativos a las 48 h: suspender si hay recuperación medular (fuerte, baja); en bajo riesgo, considerar suspender sin recuperación medular (condicional, moderada). Pacientes con alto riesgo de enfermedad fúngica invasiva y neutropenia febril prolongada (96 h o más) que no responde al tratamiento antibacteriano de amplio espectro: caspofungina o anfotericina B liposomal salvo que se elija una estrategia anticipada (fuerte, alta; en estas páginas no se imprime dosis: no ejecutable)."
     },
@@ -83,8 +159,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "Escopo: emergências de oncologia e hematologia em crianças, especialmente neutropenia febril, hiperleucocitose/leucostase, síndrome de lise tumoral (SLT), síndrome torácica aguda/febre/AVC na doença falciforme, anemia ou trombocitopenia graves e complicações do tratamento. Contactar precocemente a equipa assistente de hematologia ou oncologia, mas **não atrasar o primeiro tratamento tempo-dependente enquanto se aguarda o contacto**."
+    },
+    {
+     "source": "2eef6809",
+     "text": "**A neutropenia febril é uma emergência médica.** O RCH define febre como uma temperatura única >=38,5 °C ou >=38,0 °C mantida durante 1 h, e neutropenia como ANC <500/mm3 ou <1000/mm3 com descida prevista para <500/mm3 em 48 h."
+    },
+    {
+     "source": "c4075e26",
+     "text": "Administrar o primeiro antibiótico IV **nos primeiros 30 min quando há sépsis ou compromisso sistémico** e **nos primeiros 60 min nos restantes casos**. Colher hemoculturas (incluindo os lúmenes do CVAD quando aplicável) antes dos antibióticos apenas se isso não atrasar o tratamento."
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "Primeira linha do RCH em doentes clinicamente estáveis: piperacilina-tazobactam **100 mg/kg IV a cada 6 h, máximo 4 g/dose** (a dose refere-se ao componente piperacilina). Alergia à penicilina sem risco de vida: cefepima **50 mg/kg IV q8h, máximo 2 g** (preferida), ou ceftazidima **50 mg/kg IV q8h, máximo 2 g**."
+    },
+    {
+     "source": "6abc6792",
+     "text": "Alergia imediata ou com risco de vida a betalactâmicos: o RCH usa ciprofloxacina **10 mg/kg IV q12h, máximo 400 mg** mais vancomicina **15 mg/kg IV q6h, máximo 500 mg**, com monitorização das concentrações. Continua a aplicar-se a experiência local em resistência e alergias."
+    },
+    {
+     "source": "6834fdbb",
+     "text": "Compromisso sistémico ou sépsis, tratamento oncológico de alto risco ou neutropenia febril de início hospitalar: acrescentar amicacina **22,5 mg/kg IV q24h** (ou **18 mg/kg se >10 anos**), máximo **1,5 g**, com monitorização das concentrações e da função renal. Não coinfundir aminoglicosídeos pela mesma linha não lavada usada para penicilinas do tipo piperacilina."
+    },
+    {
+     "source": "fc78a727",
+     "text": "A suspeita de infeção por Gram-positivos resistentes (CVAD infetado, celulite, bacteriemia por Gram-positivos comprovada, colonização relevante por MRSA) pode exigir vancomicina; **a febre persistente isolada numa criança clinicamente estável não é indicação para acrescentar vancomicina**. A infeção abdominal ou perineal pode exigir cobertura anaeróbia quando o esquema de base não a inclui."
+    },
+    {
+     "source": "35fbaac8",
+     "text": "Na sépsis com neutropenia febril, o RCH usa inicialmente **soro salino a 0,9% 20 mL/kg IV em <=10 min**, com reavaliação após cada bólus; podem ser usados bólus adicionais até um total acumulado de **40 mL/kg**, com avaliação sénior antes de volumes maiores e suporte vasoativo precoce se a perfusão não melhorar. Conciliar esta abordagem mais antiga de fluidos específica da oncologia com `pediatric-sepsis`/SSC 2026, em vez de administrar automaticamente 40 mL/kg."
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | Orientação internacional pediátrica de febre e neutropenia 2023 | crianças com cancro ou transplante de células hematopoiéticas | posição de outra orientação, sem a escolher acima da RCH | graus impressos em cada ponto | p. impressas 1777-1778, 1783 / PDF p. 4-5, 10; 3Q_H02_IPFNG_2023.pdf:** Alto risco: monoterapia com um betalactâmico antipseudomonas, uma cefalosporina de quarta geração ou um carbapenemo (forte, qualidade alta). Acrescentar um segundo fármaco contra gram-negativos ou um glicopeptídeo apenas se houver instabilidade clínica, se se suspeitar de infeção resistente ou em centros com alta taxa de resistências (forte, moderada). Hemoculturas de todos os lúmenes do cateter central (forte, baixa). Radiografia do tórax apenas com sinais ou sintomas respiratórios (forte, moderada). Febril e instável: antibiótico o mais cedo possível, idealmente muito antes de 1 h (declaração de boa prática). Baixo risco: os cuidados em ambulatório só podem ser considerados com meios de vigilância e seguimento (condicional, moderada). [Notas: a RCH, acima, acrescenta também amicacina no tratamento oncológico de alto risco e na febre de início hospitalar numa criança estável; esta orientação não. Nas páginas lidas não é impressa nenhuma dose de antibiótico em mg/kg. Os limites da RCH de 30 e 60 min acima não mudam.]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**Hiperleucocitose:** WCC >100 x10^9/L é leucemia com contagem elevada; a AML pode desenvolver leucostase com contagens inferiores (cerca de >=50 x10^9/L). A disfunção neurológica ou respiratória pode representar leucostase e exige envolvimento urgente da oncologia, cuidados intensivos pediátricos e transporte especializado."
+    },
+    {
+     "source": "e3438620",
+     "text": "Cuidados de suporte na hiperleucocitose (RCH 2025): hiper-hidratar a **125 mL/m2/h ou cerca do dobro da manutenção** com **cloreto de sódio a 0,9% + glicose a 5% sem potássio adicionado**; monitorizar frequentemente hemograma, eletrólitos, cálcio, magnésio, fosfato e ácido úrico. Manter plaquetas **>50 x10^9/L**, corrigir a coagulopatia e evitar transfusão rotineira de eritrócitos, pois o aumento da viscosidade pode agravar a leucostase."
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "Se os eritrócitos forem essenciais na hiperleucocitose, discutir com a oncologia e usar pequenas alíquotas; o RCH limita a transfusão a cerca de **5--10 mL/kg** para reduzir o risco de hiperviscosidade. A rasburicase, o alopurinol e a citorredução são orientados pela oncologia; verificar o estado de G6PD antes da rasburicase devido ao risco de hemólise e meta-hemoglobinemia."
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**Síndrome de lise tumoral:** antecipar antes da quimioterapia na doença volumosa ou com contagem elevada. Monitorizar potássio, fosfato, cálcio, ácido úrico, creatinina e ECG; evitar adicionar potássio à hiper-hidratação. Tratar a hipercaliemia com risco de vida ou a arritmia hipocalcémica segundo a via pediátrica de eletrólitos e envolver precocemente nefrologia e cuidados intensivos pediátricos perante perturbações eletrolíticas refratárias ou insuficiência renal."
     },
     {
      "source": "ac7dbcd8",
@@ -107,8 +231,20 @@
      "text": "**3Q-HO14 | RCH (última atualização, dezembro de 2025) | Austrália; massa mediastínica em crianças | sem grau | p. impressas: página web, sem paginação / PDF p. 1, 2; 3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf:** **Risco de deterioração respiratória aguda; a criança pode ficar rapidamente em estado crítico.** Procurar estridor ou sibilância, ortopneia, dor óssea, colapso ou tonturas; derrame pericárdico ou tamponamento (veias jugulares distendidas, sons cardíacos abafados, pressão arterial baixa); obstrução da veia cava superior, com o sinal de Pemberton (ambos os braços elevados junto à face: congestão facial, cianose e dificuldade respiratória); organomegalia ou adenopatias. Deixar a criança escolher a posição de conforto e **nunca a forçar a deitar-se na horizontal**. Organizar a transferência urgente para um hospital pediátrico terciário com oncologia e UCI pediátrica. Radiografia lateral do tórax; considerar TC do tórax, apenas se a criança conseguir deitar-se na horizontal confortavelmente; ecocardiograma urgente e parecer de cardiologia se disponíveis. Considerar discutir com a oncologia antes de colher mais sangue, para evitar repetir colheitas; as análises incluem citometria de fluxo do sangue periférico, que pode ser diagnóstica. A sedação, a anestesia geral e todo o procedimento invasivo exigem planeamento cuidadoso por causa da via aérea. Hidratação conforme indicação da oncologia; **sem corticoides sem consultar a oncologia**. [Nota de segurança, não impressa: estas páginas não dão dose de fármacos nem sequência de resgate da via aérea: não executável. Chamar um anestesista sénior e a UCI pediátrica antes de qualquer sedação.]"
     },
     {
+     "source": "112ffd94",
+     "text": "**Doença falciforme:** a febre é de alto risco devido à asplenia funcional; colher culturas e administrar prontamente uma cefalosporina IV de terceira geração segundo a via de doença falciforme ou infecciologia. Dor torácica, hipoxemia ou sintomas respiratórios devem ser tratados como possível **síndrome torácica aguda**, não como dor vaso-oclusiva não complicada."
+    },
+    {
+     "source": "1cf54054",
+     "text": "Síndrome torácica aguda: oxigénio (objetivo do RCH 2026 de 95% ou mais, 3Q-HO13), analgesia, hidratação cautelosa e participação precoce dos cuidados intensivos pediátricos e da hematologia. Antibióticos: as duas diretrizes diferem e nenhuma é selecionada: a diretriz francesa 2025 combina um contra bactérias intracelulares com outro contra bactérias piogénicas (3Q-HO07); o RCH 2026 considera antibióticos se houver forte suspeita de pneumonia e administra uma cefalosporina IV de terceira geração a qualquer criança febril (3Q-HO13). Evitar sobrecarga hídrica porque pode agravar a doença pulmonar."
+    },
+    {
      "source": "6c4dd009",
      "text": "Dor vaso-oclusiva na doença falciforme: dar analgesia prontamente; a RCH não imprime dose de morfina na sua orientação de doença falciforme. A sua orientação de dor aguda (outubro de 2024) imprime 0,05 mg/kg IV ou subcutânea apenas para 1-12 meses, e doses diferentes para outras idades: ver 3S-BU06 em `pediatric-burns`, com os seus limites, e a via de dor pediátrica. A hidratação deve restaurar a euvolemia, não produzir uma sobre-hidratação indiscriminada."
+    },
+    {
+     "source": "a5371193",
+     "text": "AVC ou défice neurológico agudo na doença falciforme: neuroimagem urgente e intervenção da hematologia e neurologia; podem ser necessários suporte transfusional e troca de eritrócitos. Não atrasar a transferência especializada enquanto se tratam as alterações do ABC."
     },
     {
      "source": "7063330d",
@@ -139,6 +275,22 @@
      "text": "**3Q-HO09 | Orientação McMaster 2026 | hemorragia crítica na trombocitopenia imune | crianças com PTI suspeita ou confirmada, plaquetas abaixo de 20 x10^9/L e uma hemorragia crítica | p. impressas 5559, 5566-5569 / PDF p. 2, 9-12; 3Q_H12_MCMASTER_PTI_2026.pdf:** Hemorragia crítica: num local crítico (intracraniana, intraespinal, intraocular com perda visual, retroperitoneal, pericárdica, ou intramuscular com síndrome compartimental), ou com instabilidade hemodinâmica ou compromisso respiratório. Administrar o seguinte em combinação e o mais cedo possível (recomendações fortes, certeza baixa ou muito baixa): metilprednisolona 30 mg/kg/dia IV, até 1 g (durante 3 dias no resumo para adultos e crianças, p. 5559), OU dexametasona 0,6 mg/kg/dia IV durante 4 dias, máximo 40 mg/dia; imunoglobulina IV 0,8-1,0 g/kg durante 1 ou 2 dias consecutivos; transfusão de plaquetas (pelo menos 1 dose no mesmo resumo; reavaliar se são necessárias mais); ácido tranexâmico 10-15 mg/kg IV, máximo 1 g, a cada 8 h durante 1-3 dias; agonista do recetor da trombopoietina (romiplostim 5-10 µg/kg SC), cujo efeito demora cerca de 5 dias. Alternativa à imunoglobulina: anti-D 75 µg/kg uma vez, apenas se Rh positivo e não asplénico; advertência destacada de hemólise intravascular, que pode ser mortal; risco de coagulação intravascular disseminada; precaução se houver hemólise autoimune ativa e anemia. Alternativa ao ácido tranexâmico: ácido aminocaproico, dose de carga de 100 mg/kg IV, máximo 5 g, em 1 h, e depois manutenção ou até controlar a hemorragia. Fator VII ativado: sugere-se não usar, salvo se as outras opções faltarem ou falharem. Esplenectomia urgente: sugerida quando os outros tratamentos falham. [Notas de segurança: as recomendações para crianças não imprimem os dias de metilprednisolona nem a dose de plaquetas; ambos os dados vêm do resumo comum. Nas páginas lidas não é impressa nenhuma dose de manutenção de ácido aminocaproico para crianças: manutenção não executável. Com hematúria, o ácido tranexâmico pode causar coágulos obstrutivos. Sem hemorragia crítica, em geral devem evitar-se as transfusões de plaquetas. Contactar de imediato a hematologia; esta linha não é para a trombocitopenia não complicada nem para a trombocitopenia causada pelo cancro ou pelo seu tratamento.]"
     },
     {
+     "source": "af2589cc",
+     "text": "**Limite transfusional:** os limiares de componentes sanguíneos em oncologia e doença falciforme diferem dos da hemorragia maciça. Encaminhar a dosagem de componentes para `pediatric-blood-transfusion-major-hemorrhage` apenas quando houver fisiologia hemorrágica; caso contrário seguir a orientação hematológica específica da doença."
+    },
+    {
+     "source": "e984c24f",
+     "text": "**Conciliação da sépsis 2026:** na reanimação ativa seguir `pediatric-sepsis`/SSC 2026 com alíquotas de 10--20 mL/kg e reavaliação; parar perante sobrecarga e intensificar os vasoativos ou a transferência quando indicado. O texto oncológico anterior do RCH de 20 mL/kg/40 mL/kg mantém-se como comparador atribuído, não como sequência obrigatória de bólus. A hiper-hidratação oncológica não é um bólus para choque e deve ser individualizada em caso de disfunção renal ou cardíaca ou sobrecarga hídrica."
+    },
+    {
+     "source": "17f33d87",
+     "text": "**Limite de medicação específico da doença:** o máximo de vancomicina de 500 mg do RCH para neutropenia febril difere da monografia pediátrica geral do RCH; preservar o esquema oncológico atribuído e recorrer a revisão especializada e monitorização de concentrações segundo a idade e a função renal, sobretudo em lactentes pequenos. A rasburicase está contraindicada na deficiência de G6PD; não considerar um estado de G6PD desconhecido como teste negativo. A suspeita de SLT exige avaliação especializada urgente; a hipocalcemia assintomática não é indicação automática para reposição de cálcio. A febre persistente isolada não justifica o alargamento indiscriminado dos antibióticos."
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**Suspensão de antibióticos empíricos na neutropenia febril de alto risco, evidência aleatorizada 2026:** em 88 episódios (70 crianças, três centros dinamarqueses; quimioterapia intensiva e ANC <0,5 x10^9/L previsto por pelo menos mais 7 dias) sem infeção documentada microbiologicamente, suspender antibióticos IV após 48 h sem febre e com estabilidade clínica, qualquer que fosse a contagem de neutrófilos, reduziu os dias de tratamento antibiótico contados ao longo de 28 dias, face à continuação até recuperação dos neutrófilos ou 10 dias (8,1 versus 13,5; diferença −4,0, IC de 95% −6,0 a −1,9). Ocorreram acontecimentos adversos graves em 22% versus 21%; nenhuma morte ([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8), resumo). [Nota de segurança, não é recomendação de diretriz: o estudo não tinha potência para acontecimentos graves raros. Refere-se a internados já em tratamento e nunca à decisão de iniciar: o prazo da primeira dose acima mantém-se. A suspensão é decidida pela equipa de oncologia, não pelo serviço de urgência.]"
+    },
+    {
      "source": "5df95374",
      "text": "**3Q-HO02 | Orientação internacional pediátrica de febre e neutropenia 2023 | ajuste e suspensão do tratamento; decisão da equipa de oncologia, não da urgência | p. impressas 1777-1778 / PDF p. 4-5; 3Q_H02_IPFNG_2023.pdf:** Doente que responde: suspender a dupla cobertura contra gram-negativos ou o glicopeptídeo empírico após 24-72 h se não houver razão microbiológica para continuar (forte, moderada). Doente estável apenas com febre persistente: não alargar o antibiótico (forte, baixa). Febre persistente que passa a instabilidade clínica: alargar para cobrir bactérias gram-negativas resistentes, gram-positivas e anaeróbias (forte, muito baixa). Bem e sem febre há pelo menos 24 h com as hemoculturas iniciais negativas às 48 h: suspender se houver recuperação medular (forte, baixa); no baixo risco, considerar suspender sem recuperação medular (condicional, moderada). Doentes com alto risco de doença fúngica invasiva e neutropenia febril prolongada (96 h ou mais) que não responde ao tratamento antibacteriano de largo espetro: caspofungina ou anfotericina B lipossómica, salvo se for escolhida uma estratégia antecipada (forte, alta; nestas páginas não é impressa dose: não executável)."
     },
@@ -155,8 +307,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "范围：儿童肿瘤科/血液科急症，尤其是发热性中性粒细胞减少、白细胞增多过多/白细胞淤滞、肿瘤溶解综合征（TLS）、镰状细胞病急性胸部综合征/发热/卒中、重度贫血/血小板减少及治疗并发症。尽早联系负责治疗的血液科/肿瘤科团队，但**等待联系期间不要延误首项时间紧迫的治疗**。"
+    },
+    {
+     "source": "2eef6809",
+     "text": "**发热性中性粒细胞减少是医疗急症。** RCH 将发热定义为单次体温 >=38.5 °C 或 >=38.0 °C 持续 1 h，将中性粒细胞减少定义为 ANC <500/mm3，或 <1000/mm3 且预计在 48 h 内降至 <500/mm3。"
+    },
+    {
+     "source": "c4075e26",
+     "text": "**存在脓毒症/全身状况受损时在 30 min 内**给予首剂 IV 抗生素，**其他情况下在 60 min 内**给予。仅在不会延误治疗时才于使用抗生素前采集血培养（适用时包括 CVAD 各腔）。"
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "RCH 临床稳定者一线治疗：哌拉西林-他唑巴坦 **100 mg/kg IV 每 6 h，最大 4 g/剂**（剂量指哌拉西林成分）。非危及生命的青霉素过敏：首选头孢吡肟 **50 mg/kg IV q8h，最大 2 g**，或头孢他啶 **50 mg/kg IV q8h，最大 2 g**。"
+    },
+    {
+     "source": "6abc6792",
+     "text": "即刻型/危及生命的 β-内酰胺过敏：RCH 使用环丙沙星 **10 mg/kg IV q12h，最大 400 mg** 加万古霉素 **15 mg/kg IV q6h，最大 500 mg**，并进行治疗药物监测。仍须参考当地耐药/过敏方面的专家意见。"
+    },
+    {
+     "source": "6834fdbb",
+     "text": "全身状况受损/脓毒症、高风险癌症治疗或住院期间发生 FN：加用阿米卡星 **22.5 mg/kg IV q24h**（或 **>10 y 时 18 mg/kg**），最大 **1.5 g**，并监测药物浓度/肾功能。不要将氨基糖苷类与哌拉西林类青霉素通过同一未经冲洗的管路共同输注。"
+    },
+    {
+     "source": "fc78a727",
+     "text": "疑似耐药革兰阳性菌感染（CVAD 感染、蜂窝织炎、已证实的革兰阳性菌菌血症、相关 MRSA 定植）可能需要万古霉素；**临床稳定患儿仅有持续发热并不是加用万古霉素的指征**。腹部/会阴感染在基础方案缺乏厌氧菌覆盖时可能需要增加该覆盖。"
+    },
+    {
+     "source": "35fbaac8",
+     "text": "发热性中性粒细胞减少伴脓毒症时，RCH 初始使用 **0.9% 生理盐水 20 mL/kg IV 在 <=10 min 内输注**，每次推注后重新评估；可追加推注至累计 **40 mL/kg**，更大容量前须由资深医师评估，如灌注无改善则早期给予血管活性药物支持。应将这一较早的肿瘤科专用补液方法与 `pediatric-sepsis`/SSC 2026 协调，而不是自动给予 40 mL/kg。"
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | 国际儿科发热与中性粒细胞减少指南 2023 | 癌症或造血细胞移植患儿 | 另一指南的立场，不优先于 RCH | 各条均印有分级 | 印刷版第 1777-1778、1783 页 / PDF 第 4-5、10 页；3Q_H02_IPFNG_2023.pdf：**高风险：抗假单胞菌 β-内酰胺类、第四代头孢菌素或碳青霉烯类单药治疗（强，高质量）。仅在临床不稳定、怀疑耐药感染或所在中心耐药率高时，加用第二种抗革兰阴性菌药物或糖肽类（强，中等）。从中心静脉导管所有管腔采集血培养（强，低）。仅在有呼吸道体征或症状时拍胸片（强，中等）。发热且不稳定：尽快给予抗生素，理想情况下远早于 1 h（良好实践声明）。低风险：只有具备监测和随访条件时才可考虑门诊治疗（有条件，中等）。[说明：上文 RCH 对病情稳定的患儿，在高风险抗癌治疗和院内发热时也加用阿米卡星；本指南不加。所读页面未印载任何以 mg/kg 表示的抗生素剂量。上文 RCH 的 30 和 60 min 时限不变。]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**白细胞增多过多：**WCC >100 x10^9/L 属高白细胞计数白血病；AML 可在更低计数时出现白细胞淤滞（约 >=50 x10^9/L）。神经系统或呼吸功能障碍可能提示白细胞淤滞，须紧急请肿瘤科/PICU/转运团队参与。"
+    },
+    {
+     "source": "e3438620",
+     "text": "白细胞增多过多的支持治疗（RCH 2025）：用**不加钾的 0.9% 氯化钠 + 5% 葡萄糖**以 **125 mL/m2/h 或约两倍维持量**进行过度水化；频繁监测 FBE/电解质/钙-镁-磷酸盐/尿酸。将血小板维持在 **>50 x10^9/L**，纠正凝血病并避免常规输注红细胞，因为黏度增加可能加重白细胞淤滞。"
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "如白细胞增多过多时必须输注红细胞，与肿瘤科讨论并分小量输注；RCH 将输血量限制在约 **5--10 mL/kg** 以降低高黏滞风险。拉布立酶/别嘌醇及细胞减灭治疗由肿瘤科指导；因溶血/高铁血红蛋白血症风险，使用拉布立酶前检查 G6PD 状态。"
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**肿瘤溶解综合征：**肿瘤负荷大/细胞计数高的疾病应在化疗前预判。监测钾、磷酸盐、钙、尿酸、肌酐和 ECG；避免在过度水化液中加钾。按照儿科电解质路径治疗危及生命的高钾血症/低钙血症性心律失常；难治性电解质紊乱或肾衰竭时尽早请肾脏科/PICU 参与。"
     },
     {
      "source": "ac7dbcd8",
@@ -179,8 +379,20 @@
      "text": "**3Q-HO14 | RCH（最后更新 2025 年十二月） | 澳大利亚；儿童纵隔肿块 | 未分级 | 印刷版页码：网页，无页码 / PDF 第 1、2 页；3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf：** **有急性呼吸恶化的风险；患儿可能迅速变为危重。**寻找喘鸣或哮鸣、端坐呼吸、骨痛、虚脱或头晕；心包积液或心脏压塞（颈静脉怒张、心音低钝、血压低）；上腔静脉阻塞，伴 Pemberton 征（双臂举至面部两侧：面部充血、发绀和呼吸窘迫）；器官肿大或淋巴结肿大。让患儿自行选择舒适体位，**绝不强迫其平躺**。安排紧急转运至设有肿瘤科和儿科重症监护室的三级儿童医院。胸部侧位 X 线；考虑胸部 CT，仅限患儿能舒适平躺时；如可获得，紧急超声心动图和心内科意见。再次采血前考虑先与肿瘤科讨论，以避免重复采血；检查包括外周血流式细胞术，该检查可能具有诊断意义。由于气道问题，镇静、全身麻醉和一切有创操作都需要周密计划。按肿瘤科建议补液；**未咨询肿瘤科不得使用皮质类固醇**。[安全提示，非印载内容：这些页面未给出药物剂量，也未给出气道抢救步骤：不可执行。任何镇静之前先呼叫资深麻醉医师和儿科重症监护室。]"
     },
     {
+     "source": "112ffd94",
+     "text": "**镰状细胞病：**功能性无脾使发热风险高；采集培养并按镰状细胞病/ID 路径及时 IV 给予第三代头孢菌素。胸痛、低氧血症或呼吸道症状应按可能的**急性胸部综合征**处理，而非视为无并发症的血管闭塞性疼痛。"
+    },
+    {
+     "source": "1cf54054",
+     "text": "急性胸部综合征：吸氧（RCH 2026 目标 95% 或以上，3Q-HO13）、镇痛、谨慎补液和早期请 PICU/血液科参与。抗生素方面：两部指南不同，均未被选为首选：法国指南 2025 联用一种针对胞内菌的药物和一种针对化脓菌的药物（3Q-HO07）；RCH 2026 在高度怀疑肺炎时考虑抗生素，并对任何发热患儿 IV 给予第三代头孢菌素（3Q-HO13）。避免液体过量，因为可能加重肺部疾病。"
+    },
+    {
      "source": "6c4dd009",
      "text": "镰状细胞病血管闭塞性疼痛：尽快给予镇痛；RCH 在其镰状细胞病指南中未印载吗啡剂量。其急性疼痛指南（2024 年十月）印载 0.05 mg/kg IV 或皮下，仅用于 1-12 个月，其他年龄则为不同剂量：见 `pediatric-burns` 中的 3S-BU06 及其限度，以及儿科疼痛路径。补液应恢复正常血容量，而不是造成不加区别的过度水化。"
+    },
+    {
+     "source": "a5371193",
+     "text": "镰状细胞病卒中/急性神经功能缺损：紧急神经影像检查并请血液科/神经科参与；可能需要输血支持和红细胞置换。处理 ABC 异常时不要延误转至专科。"
     },
     {
      "source": "7063330d",
@@ -211,6 +423,22 @@
      "text": "**3Q-HO09 | McMaster 指南 2026 | 免疫性血小板减少症的危急出血 | 疑似或确诊 ITP、血小板低于 20 x10^9/L 且有危急出血的儿童 | 印刷版第 5559、5566-5569 页 / PDF 第 2、9-12 页；3Q_H12_MCMASTER_PTI_2026.pdf：**危急出血：危急部位（颅内、椎管内、伴视力丧失的眼内、腹膜后、心包，或伴筋膜室综合征的肌肉内），或血流动力学不稳定或呼吸受损。尽快联合给予以下治疗（强建议，确定性低或极低）：甲泼尼龙 30 mg/kg/天 IV，最多 1 g（在成人和儿童共用的摘要中为 3 天，第 5559 页），或地塞米松 0.6 mg/kg/天 IV，共 4 天，最大 40 mg/天；免疫球蛋白 IV 0.8-1.0 g/kg，连续 1 或 2 天；输注血小板（同一摘要中为至少 1 个剂量；重新评估是否需要更多）；氨甲环酸 10-15 mg/kg IV，最大 1 g，每 8 h 一次，共 1-3 天；血小板生成素受体激动剂（罗米司亭 5-10 µg/kg SC），约需 5 天起效。免疫球蛋白的替代：抗 D 75 µg/kg 一次，仅限 Rh 阳性且非无脾者；黑框警告：血管内溶血，可致命；有弥散性血管内凝血风险；有活动性自身免疫性溶血和贫血时慎用。氨甲环酸的替代：氨基己酸，负荷剂量 100 mg/kg IV，最大 5 g，输注 1 h，随后维持或直至出血得到控制。活化因子 VII：建议不用，除非没有其他选择或其他选择无效。紧急脾切除：其他治疗无效时建议。[安全提示：儿童建议中既未印载甲泼尼龙的天数，也未印载血小板剂量；两者均来自共用摘要。所读页面未印载儿童氨基己酸维持剂量：维持治疗不可执行。有血尿时，氨甲环酸可能引起阻塞性血块。无危急出血时，一般应避免输注血小板。立即联系血液科；本行不适用于无并发症的血小板减少症，也不适用于由癌症或其治疗引起的血小板减少症。]"
     },
     {
+     "source": "af2589cc",
+     "text": "**输血界限：**肿瘤/镰状细胞病的血液成分输注阈值不同于大出血。仅存在出血生理状态时才按 `pediatric-blood-transfusion-major-hemorrhage` 确定成分剂量；否则遵循针对具体疾病的血液科指导。"
+    },
+    {
+     "source": "e984c24f",
+     "text": "**2026 脓毒症方案协调：**积极复苏时遵循 `pediatric-sepsis`/SSC 2026，分次给予 10--20 mL/kg 并重新评估；出现容量负荷过重时停止，有指征时加强血管活性药物/转运。上文较早的 RCH 肿瘤科 20 mL/kg/40 mL/kg 内容仍作为注明来源的比较，并非强制推注顺序。肿瘤科过度水化不是休克推注，肾/心功能障碍或液体过量时必须个体化。"
+    },
+    {
+     "source": "17f33d87",
+     "text": "**疾病专用药物界限：**RCH 发热性中性粒细胞减少的万古霉素最大剂量 500 mg 与 RCH 普通儿科药物专论不同；保留注明来源的肿瘤科方案，并按年龄/肾功能进行专科/TDM 评估，尤其是小婴儿。G6PD 缺乏时禁用拉布立酶；不要将 G6PD 状态未知视为检测阴性。疑似 TLS 需要紧急专科评估；无症状低钙血症不自动构成补钙指征。仅有持续发热不足以支持不加区别地升级抗生素。"
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**高风险发热性中性粒细胞减少停用经验性抗生素，2026 年随机证据：**在无微生物学证实感染的 88 个发作中（70 名儿童，三个丹麦中心；强化化疗且 ANC <0.5 x10^9/L 预计还将持续至少 7 天），无论中性粒细胞计数如何，在无发热 48 h 且临床稳定后停用 IV 抗生素，与持续用药直至中性粒细胞恢复或 10 天相比，减少了 28 天内抗生素使用天数（8.1 对 13.5；差值 −4.0，95% CI −6.0 至 −1.9）。严重不良事件发生率为 22% 对 21%；无死亡（[10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8)，摘要）。[安全提示，并非指南建议：对罕见严重事件的统计效能不足。该研究涉及已接受治疗的住院患者，绝不涉及开始治疗的决定：上述首剂时间不变。停药由肿瘤团队决定，而非急诊科决定。]"
+    },
+    {
      "source": "5df95374",
      "text": "**3Q-HO02 | 国际儿科发热与中性粒细胞减少指南 2023 | 调整和停止治疗；由肿瘤团队决定，而非急诊科决定 | 印刷版第 1777-1778 页 / PDF 第 4-5 页；3Q_H02_IPFNG_2023.pdf：**治疗有反应者：若无继续使用的微生物学理由，24-72 h 后停用双重抗革兰阴性菌覆盖或经验性糖肽类（强，中等）。病情稳定、仅持续发热者：不要扩大抗生素（强，低）。持续发热且出现临床不稳定者：扩大治疗以覆盖耐药革兰阴性菌、革兰阳性菌和厌氧菌（强，极低）。状况良好、退热至少 24 h 且初始血培养在 48 h 时为阴性：有骨髓恢复则停药（强，低）；低风险者即使无骨髓恢复也可考虑停药（有条件，中等）。侵袭性真菌病高风险、中性粒细胞减少伴发热持续（96 h 或更久）且对广谱抗菌治疗无反应的患者：卡泊芬净或两性霉素 B 脂质体，除非选择抢先治疗策略（强，高；这些页面未印载剂量：不可执行）。"
     },
@@ -227,8 +455,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "Champ : urgences d'oncologie et d'hématologie chez l'enfant, notamment neutropénie fébrile, hyperleucocytose/leucostase, syndrome de lyse tumorale (SLT), syndrome thoracique aigu/fièvre/AVC dans la drépanocytose, anémie ou thrombopénie sévère et complications du traitement. Contacter précocement l'équipe traitante d'hématologie ou d'oncologie, mais **ne pas retarder le premier traitement dont le délai est critique en attendant ce contact**."
+    },
+    {
+     "source": "2eef6809",
+     "text": "**La neutropénie fébrile est une urgence médicale.** Le RCH définit la fièvre par une température unique >=38,5 °C ou >=38,0 °C maintenue pendant 1 h, et la neutropénie par ANC <500/mm3 ou <1000/mm3 avec baisse prévue à <500/mm3 dans les 48 h."
+    },
+    {
+     "source": "c4075e26",
+     "text": "Administrer le premier antibiotique IV **dans les 30 min en présence de sepsis ou de défaillance systémique** et **dans les 60 min sinon**. Prélever des hémocultures (y compris dans les lumières du CVAD le cas échéant) avant les antibiotiques seulement si cela ne retarde pas le traitement."
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "Première ligne du RCH chez le patient cliniquement stable : pipéracilline-tazobactam **100 mg/kg IV toutes les 6 h, maximum 4 g/dose** (la dose concerne la pipéracilline). Allergie à la pénicilline sans risque vital : céfépime **50 mg/kg IV q8h, maximum 2 g** de préférence, ou ceftazidime **50 mg/kg IV q8h, maximum 2 g**."
+    },
+    {
+     "source": "6abc6792",
+     "text": "Allergie immédiate ou engageant le pronostic vital aux bêta-lactamines : le RCH utilise ciprofloxacine **10 mg/kg IV q12h, maximum 400 mg** plus vancomycine **15 mg/kg IV q6h, maximum 500 mg**, avec suivi des concentrations. L'expertise locale concernant les résistances et les allergies reste applicable."
+    },
+    {
+     "source": "6834fdbb",
+     "text": "Défaillance systémique ou sepsis, traitement anticancéreux à haut risque ou neutropénie fébrile débutant à l'hôpital : ajouter amikacine **22,5 mg/kg IV q24h** (ou **18 mg/kg si >10 ans**), maximum **1,5 g**, avec surveillance des concentrations et de la fonction rénale. Ne pas coadministrer les aminosides sur la même ligne non rincée que les pénicillines de type pipéracilline."
+    },
+    {
+     "source": "fc78a727",
+     "text": "Une suspicion d'infection à bactéries Gram positives résistantes (CVAD infecté, cellulite, bactériémie à Gram positif prouvée, colonisation pertinente par MRSA) peut nécessiter de la vancomycine ; **une fièvre persistante isolée chez un enfant cliniquement stable n'est pas une indication d'ajout de vancomycine**. Une infection abdominale ou périnéale peut nécessiter une couverture des anaérobies si le traitement de base n'en comporte pas."
+    },
+    {
+     "source": "35fbaac8",
+     "text": "Dans le sepsis avec neutropénie fébrile, le RCH utilise initialement **sérum salé à 0,9% 20 mL/kg IV en <=10 min**, avec réévaluation après chaque bolus ; des bolus supplémentaires peuvent être administrés jusqu'à un cumul de **40 mL/kg**, avec évaluation par un médecin senior avant des volumes plus élevés et soutien vasoactif précoce si la perfusion ne s'améliore pas. Concilier cette approche liquidienne oncologique antérieure avec `pediatric-sepsis`/SSC 2026 plutôt que d'administrer automatiquement 40 mL/kg."
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | Recommandation internationale pédiatrique fièvre et neutropénie 2023 | enfants atteints de cancer ou greffés de cellules hématopoïétiques | position d'une autre recommandation, non préférée à RCH | grades imprimés à chaque point | p. imprimées 1777-1778, 1783 / PDF p. 4-5, 10; 3Q_H02_IPFNG_2023.pdf:** Haut risque : monothérapie par une bêtalactamine antipseudomonale, une céphalosporine de quatrième génération ou un carbapénème (forte, qualité élevée). Ajouter un second agent anti-Gram négatif ou un glycopeptide seulement en cas d'instabilité clinique, de suspicion d'infection résistante ou dans les centres à fort taux de résistance (forte, modérée). Hémocultures sur toutes les lumières du cathéter central (forte, faible). Radiographie du thorax seulement en présence de signes ou symptômes respiratoires (forte, modérée). Fébrile et instable : antibiotique dès que possible, idéalement bien avant 1 h (énoncé de bonne pratique). Bas risque : une prise en charge ambulatoire ne peut être envisagée qu'avec des moyens de surveillance et de suivi (conditionnelle, modérée). [Notes : RCH, ci-dessus, ajoute aussi l'amikacine en cas de traitement anticancéreux à haut risque et de fièvre survenue à l'hôpital chez un enfant stable ; cette recommandation ne le fait pas. Aucune dose d'antibiotique en mg/kg n'est imprimée sur les pages lues. Les limites de RCH de 30 et 60 min ci-dessus sont inchangées.]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**Hyperleucocytose :** WCC >100 x10^9/L correspond à une leucémie à numération élevée ; une AML peut entraîner une leucostase à des numérations inférieures (environ >=50 x10^9/L). Un dysfonctionnement neurologique ou respiratoire peut traduire une leucostase et nécessite l'intervention urgente de l'oncologie, de la réanimation pédiatrique et du transport spécialisé."
+    },
+    {
+     "source": "e3438620",
+     "text": "Soins de support de l'hyperleucocytose (RCH 2025) : hyperhydrater à **125 mL/m2/h ou environ le double de l'entretien** avec **chlorure de sodium à 0,9% + glucose à 5% sans ajout de potassium** ; surveiller fréquemment NFS, électrolytes, calcium, magnésium, phosphate et acide urique. Maintenir les plaquettes **>50 x10^9/L**, corriger la coagulopathie et éviter la transfusion systématique de globules rouges, car l'augmentation de viscosité peut aggraver la leucostase."
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "Si les globules rouges sont indispensables en cas d'hyperleucocytose, en discuter avec l'oncologie et utiliser de petites aliquotes ; le RCH limite la transfusion à environ **5--10 mL/kg** pour réduire le risque d'hyperviscosité. La rasburicase, l'allopurinol et la cytoréduction sont dirigés par l'oncologie ; vérifier le statut G6PD avant la rasburicase en raison du risque d'hémolyse et de méthémoglobinémie."
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**Syndrome de lyse tumorale :** l'anticiper avant la chimiothérapie en cas de maladie volumineuse ou de numération élevée. Surveiller potassium, phosphate, calcium, acide urique, créatinine et ECG ; éviter d'ajouter du potassium à l'hyperhydratation. Traiter l'hyperkaliémie menaçant le pronostic vital ou l'arythmie hypocalcémique selon la filière pédiatrique des électrolytes et faire intervenir précocement néphrologie et réanimation pédiatrique en cas de trouble électrolytique réfractaire ou d'insuffisance rénale."
     },
     {
      "source": "ac7dbcd8",
@@ -251,8 +527,20 @@
      "text": "**3Q-HO14 | RCH (dernière mise à jour, décembre 2025) | Australie ; masse médiastinale chez l'enfant | sans grade | p. imprimées : page web, non paginée / PDF p. 1, 2; 3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf:** **Risque de détérioration respiratoire aiguë ; l'enfant peut rapidement devenir gravement malade.** Rechercher un stridor ou des sibilants, une orthopnée, des douleurs osseuses, un collapsus ou des vertiges ; un épanchement péricardique ou une tamponnade (veines jugulaires distendues, bruits du cœur assourdis, pression artérielle basse) ; une obstruction de la veine cave supérieure, avec le signe de Pemberton (les deux bras levés contre le visage : congestion du visage, cyanose et détresse respiratoire) ; une organomégalie ou des adénopathies. Laisser l'enfant choisir sa position de confort et **ne jamais le forcer à s'allonger à plat**. Organiser le transfert urgent vers un hôpital pédiatrique tertiaire avec l'oncologie et la réanimation pédiatrique. Radiographie thoracique de profil ; envisager une TDM thoracique, seulement si l'enfant peut s'allonger à plat confortablement ; échocardiographie urgente et avis cardiologique si disponibles. Envisager d'en discuter avec l'oncologie avant tout nouveau prélèvement sanguin, pour éviter de répéter les prélèvements ; ils comprennent une cytométrie en flux du sang périphérique, qui peut être diagnostique. La sédation, l'anesthésie générale et tout geste invasif exigent une planification soigneuse en raison des voies aériennes. Hydratation selon l'avis de l'oncologie ; **pas de corticoïdes sans avis de l'oncologie**. [Note de sécurité, non imprimée : ces pages ne donnent ni dose de médicament ni séquence de secours des voies aériennes : non exécutable. Appeler un anesthésiste senior et la réanimation pédiatrique avant toute sédation.]"
     },
     {
+     "source": "112ffd94",
+     "text": "**Drépanocytose :** la fièvre présente un risque élevé en raison de l'asplénie fonctionnelle ; prélever des cultures et administrer rapidement une céphalosporine IV de troisième génération selon la filière drépanocytose ou infectiologie. Une douleur thoracique, une hypoxémie ou des symptômes respiratoires doivent être traités comme un possible **syndrome thoracique aigu**, et non comme une douleur vaso-occlusive non compliquée."
+    },
+    {
+     "source": "1cf54054",
+     "text": "Syndrome thoracique aigu : oxygène (objectif RCH 2026 de 95% ou plus, 3Q-HO13), analgésie, hydratation prudente et intervention précoce de la réanimation pédiatrique et de l'hématologie. Antibiotiques : les deux recommandations diffèrent et aucune n'est retenue : la recommandation française 2025 associe un antibiotique contre les bactéries intracellulaires à un autre contre les bactéries pyogènes (3Q-HO07) ; le RCH 2026 envisage des antibiotiques si une pneumonie est fortement suspectée et donne une céphalosporine IV de troisième génération à tout enfant fébrile (3Q-HO13). Éviter la surcharge hydrique qui peut aggraver l'atteinte pulmonaire."
+    },
+    {
      "source": "6c4dd009",
      "text": "Douleur vaso-occlusive de la drépanocytose : donner rapidement une analgésie ; RCH n'imprime pas de dose de morphine dans sa recommandation sur la drépanocytose. Sa recommandation sur la douleur aiguë (octobre 2024) imprime 0,05 mg/kg IV ou sous-cutanée uniquement pour 1-12 mois, et des doses différentes pour les autres âges : voir 3S-BU06 dans `pediatric-burns`, avec ses limites, et le parcours de douleur pédiatrique. L'hydratation doit rétablir l'euvolémie, non provoquer une surhydratation sans discernement."
+    },
+    {
+     "source": "a5371193",
+     "text": "AVC ou déficit neurologique aigu drépanocytaire : neuro-imagerie urgente et intervention de l'hématologie et de la neurologie ; un soutien transfusionnel et un échange érythrocytaire peuvent être nécessaires. Ne pas retarder le transfert spécialisé pendant le traitement des anomalies ABC."
     },
     {
      "source": "7063330d",
@@ -283,6 +571,22 @@
      "text": "**3Q-HO09 | Recommandation McMaster 2026 | hémorragie critique dans la thrombopénie immunologique | enfants avec PTI suspectée ou confirmée, plaquettes inférieures à 20 x10^9/L et hémorragie critique | p. imprimées 5559, 5566-5569 / PDF p. 2, 9-12; 3Q_H12_MCMASTER_PTI_2026.pdf:** Hémorragie critique : site critique (intracrânien, intrarachidien, intraoculaire avec perte visuelle, rétropéritonéal, péricardique, ou intramusculaire avec syndrome des loges), ou instabilité hémodynamique ou atteinte respiratoire. Administrer en association et dès que possible (recommandations fortes, certitude faible ou très faible) : méthylprednisolone 30 mg/kg/jour IV, jusqu'à 1 g (pendant 3 jours dans le résumé pour adultes et enfants, p. 5559), OU dexaméthasone 0,6 mg/kg/jour IV pendant 4 jours, maximum 40 mg/jour ; immunoglobulines IV 0,8-1,0 g/kg pendant 1 ou 2 jours consécutifs ; transfusion de plaquettes (au moins 1 dose dans le même résumé ; réévaluer si davantage est nécessaire) ; acide tranexamique 10-15 mg/kg IV, maximum 1 g, toutes les 8 h pendant 1-3 jours ; agoniste du récepteur de la thrombopoïétine (romiplostim 5-10 µg/kg SC), dont l'effet demande environ 5 jours. Alternative aux immunoglobulines : anti-D 75 µg/kg une fois, seulement si Rh positif et non asplénique ; mise en garde encadrée pour hémolyse intravasculaire, qui peut être mortelle ; risque de coagulation intravasculaire disséminée ; prudence en cas d'hémolyse auto-immune active et d'anémie. Alternative à l'acide tranexamique : acide aminocaproïque, dose de charge de 100 mg/kg IV, maximum 5 g, en 1 h, puis entretien ou jusqu'au contrôle du saignement. Facteur VII activé : il est suggéré de ne pas l'utiliser, sauf si les autres options manquent ou échouent. Splénectomie en urgence : suggérée quand les autres traitements échouent. [Notes de sécurité : les recommandations pour l'enfant n'impriment ni les jours de méthylprednisolone ni la dose de plaquettes ; les deux viennent du résumé commun. Aucune dose d'entretien d'acide aminocaproïque pour l'enfant n'est imprimée sur les pages lues : entretien non exécutable. En cas d'hématurie, l'acide tranexamique peut provoquer des caillots obstructifs. Sans hémorragie critique, les transfusions de plaquettes doivent en général être évitées. Appeler l'hématologie immédiatement ; cette ligne ne concerne pas la thrombopénie non compliquée ni la thrombopénie causée par le cancer ou son traitement.]"
     },
     {
+     "source": "af2589cc",
+     "text": "**Limite transfusionnelle :** les seuils des composants sanguins en oncologie et dans la drépanocytose diffèrent de ceux de l'hémorragie majeure. Utiliser `pediatric-blood-transfusion-major-hemorrhage` pour la posologie des composants seulement en présence d'une physiologie hémorragique ; sinon suivre les recommandations hématologiques propres à la maladie."
+    },
+    {
+     "source": "e984c24f",
+     "text": "**Conciliation sepsis 2026 :** pour la réanimation active suivre `pediatric-sepsis`/SSC 2026 avec des aliquotes de 10--20 mL/kg et réévaluation ; arrêter en cas de surcharge et renforcer les vasoactifs ou organiser le transfert si indiqué. Le texte oncologique antérieur du RCH à 20 mL/kg/40 mL/kg reste un comparateur attribué, et non une séquence obligatoire de bolus. L'hyperhydratation oncologique n'est pas un bolus de choc et doit être individualisée en cas de dysfonction rénale ou cardiaque ou de surcharge hydrique."
+    },
+    {
+     "source": "17f33d87",
+     "text": "**Limite médicamenteuse propre à la maladie :** le maximum de vancomycine de 500 mg du RCH pour la neutropénie fébrile diffère de la monographie pédiatrique générale du RCH ; conserver le protocole oncologique attribué et recourir à une évaluation spécialisée et à un suivi des concentrations adaptés à l'âge et à la fonction rénale, surtout chez les jeunes nourrissons. La rasburicase est contre-indiquée en cas de déficit en G6PD ; ne pas considérer un statut G6PD inconnu comme un test négatif. Une suspicion de SLT nécessite une évaluation spécialisée urgente ; l'hypocalcémie asymptomatique n'indique pas automatiquement une supplémentation en calcium. Une fièvre persistante isolée ne justifie pas une escalade indiscriminée des antibiotiques."
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**Arrêt des antibiotiques empiriques dans la neutropénie fébrile à haut risque, données randomisées 2026 :** dans 88 épisodes (70 enfants, trois centres danois ; chimiothérapie intensive et ANC <0,5 x10^9/L prévu pendant au moins 7 jours supplémentaires) sans infection documentée microbiologiquement, arrêter les antibiotiques IV après 48 h sans fièvre et avec stabilité clinique, quel que soit le nombre de neutrophiles, a réduit les jours d'antibiotiques sur 28 jours par rapport à leur poursuite jusqu'à la récupération des neutrophiles ou 10 jours (8,1 contre 13,5 ; différence −4,0, IC à 95% −6,0 à −1,9). Des événements indésirables graves sont survenus dans 22% contre 21% ; aucun décès ([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8), résumé). [Note de sécurité, pas une recommandation de bonnes pratiques : puissance insuffisante pour les événements graves rares. Cela concerne les patients hospitalisés déjà traités et jamais la décision de commencer : le délai de première dose ci-dessus reste inchangé. L'arrêt est décidé par l'équipe d'oncologie, pas aux urgences.]"
+    },
+    {
      "source": "5df95374",
      "text": "**3Q-HO02 | Recommandation internationale pédiatrique fièvre et neutropénie 2023 | adapter et arrêter le traitement ; décision de l'équipe d'oncologie, pas des urgences | p. imprimées 1777-1778 / PDF p. 4-5; 3Q_H02_IPFNG_2023.pdf:** Patient répondeur : arrêter la double couverture anti-Gram négatif ou le glycopeptide empirique après 24-72 h s'il n'y a pas de raison microbiologique de poursuivre (forte, modérée). Patient stable avec seulement une fièvre persistante : ne pas élargir l'antibiothérapie (forte, faible). Fièvre persistante avec apparition d'une instabilité clinique : élargir pour couvrir les bactéries à Gram négatif résistantes, à Gram positif et anaérobies (forte, très faible). En bon état et apyrétique depuis au moins 24 h avec les hémocultures initiales négatives à 48 h : arrêter s'il y a récupération médullaire (forte, faible) ; en cas de bas risque, envisager l'arrêt sans récupération médullaire (conditionnelle, modérée). Patients à haut risque d'infection fongique invasive avec neutropénie fébrile prolongée (96 h ou plus) ne répondant pas au traitement antibactérien à large spectre : caspofungine ou amphotéricine B liposomale, sauf si une stratégie préemptive est choisie (forte, élevée ; aucune dose imprimée sur ces pages : non exécutable)."
     },
@@ -299,8 +603,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "Geltungsbereich: onkologische und hämatologische Notfälle bei Kindern, insbesondere febrile Neutropenie, Hyperleukozytose/Leukostase, Tumorlysesyndrom (TLS), akutes Thoraxsyndrom/Fieber/Schlaganfall bei Sichelzellkrankheit, schwere Anämie oder Thrombozytopenie und Behandlungskomplikationen. Das behandelnde hämatologische oder onkologische Team früh kontaktieren, aber **die erste zeitkritische Behandlung während des Wartens auf den Kontakt nicht verzögern**."
+    },
+    {
+     "source": "2eef6809",
+     "text": "**Febrile Neutropenie ist ein medizinischer Notfall.** RCH definiert Fieber als einmalige Temperatur >=38,5 °C oder >=38,0 °C über 1 h und Neutropenie als ANC <500/mm3 oder <1000/mm3 mit erwartetem Abfall auf <500/mm3 innerhalb von 48 h."
+    },
+    {
+     "source": "c4075e26",
+     "text": "Das erste Antibiotikum IV **bei Sepsis oder systemischer Beeinträchtigung innerhalb von 30 min** und **sonst innerhalb von 60 min** geben. Blutkulturen (gegebenenfalls einschließlich der CVAD-Lumina) vor Antibiotika abnehmen, nur wenn dies die Behandlung nicht verzögert."
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "RCH-Erstlinie bei klinisch stabilen Patienten: Piperacillin-Tazobactam **100 mg/kg IV alle 6 h, maximal 4 g/Dosis** (die Dosis bezieht sich auf Piperacillin). Nicht lebensbedrohliche Penicillinallergie: Cefepim **50 mg/kg IV q8h, maximal 2 g** bevorzugt, oder Ceftazidim **50 mg/kg IV q8h, maximal 2 g**."
+    },
+    {
+     "source": "6abc6792",
+     "text": "Sofortige oder lebensbedrohliche Betalaktamallergie: RCH verwendet Ciprofloxacin **10 mg/kg IV q12h, maximal 400 mg** plus Vancomycin **15 mg/kg IV q6h, maximal 500 mg**, mit therapeutischer Spiegelkontrolle. Lokale Expertise zu Resistenzen und Allergien gilt weiterhin."
+    },
+    {
+     "source": "6834fdbb",
+     "text": "Systemische Beeinträchtigung oder Sepsis, onkologische Hochrisikobehandlung oder im Krankenhaus beginnende febrile Neutropenie: Amikacin **22,5 mg/kg IV q24h** hinzufügen (oder **18 mg/kg bei >10 Jahren**), maximal **1,5 g**, mit Spiegel- und Nierenfunktionskontrolle. Aminoglykoside nicht über dieselbe ungespülte Leitung wie Penicilline vom Piperacillin-Typ koinfundieren."
+    },
+    {
+     "source": "fc78a727",
+     "text": "Bei Verdacht auf eine resistente grampositive Infektion (infizierter CVAD, Zellulitis, nachgewiesene grampositive Bakteriämie, relevante MRSA-Besiedlung) kann Vancomycin nötig sein; **anhaltendes Fieber allein ist bei einem klinisch stabilen Kind keine Indikation zur Zugabe von Vancomycin**. Eine abdominale oder perineale Infektion kann eine anaerobe Abdeckung erfordern, wenn das Basisschema diese nicht enthält."
+    },
+    {
+     "source": "35fbaac8",
+     "text": "Bei Sepsis mit febriler Neutropenie verwendet RCH initial **0,9% Kochsalzlösung 20 mL/kg IV über <=10 min**, mit Neubeurteilung nach jedem Bolus; weitere Boli können bis insgesamt **40 mL/kg** gegeben werden, mit Beurteilung durch einen erfahrenen Arzt vor größeren Volumina und frühzeitiger vasoaktiver Unterstützung bei ausbleibender Besserung der Perfusion. Diesen älteren onkologischen Flüssigkeitsansatz mit `pediatric-sepsis`/SSC 2026 abstimmen, statt automatisch 40 mL/kg zu geben."
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | Internationale pädiatrische Leitlinie Fieber und Neutropenie 2023 | Kinder mit Krebs oder hämatopoetischer Zelltransplantation | Position einer anderen Leitlinie, RCH nicht vorgezogen | Grade bei jedem Punkt gedruckt | gedruckte S. 1777-1778, 1783 / PDF S. 4-5, 10; 3Q_H02_IPFNG_2023.pdf:** Hohes Risiko: Monotherapie mit einem Pseudomonas-wirksamen Betalaktam, einem Cephalosporin der vierten Generation oder einem Carbapenem (stark, hohe Qualität). Ein zweites Mittel gegen gramnegative Erreger oder ein Glykopeptid nur bei klinischer Instabilität, bei Verdacht auf eine resistente Infektion oder in Zentren mit hoher Resistenzrate ergänzen (stark, mäßig). Blutkulturen aus allen Lumina des zentralen Katheters (stark, niedrig). Röntgen-Thorax nur bei respiratorischen Zeichen oder Symptomen (stark, mäßig). Fiebernd und instabil: Antibiotikum so früh wie möglich, idealerweise deutlich früher als 1 h (Aussage zur guten Praxis). Niedriges Risiko: ambulante Behandlung kommt nur mit Möglichkeiten zur Überwachung und Nachsorge in Betracht (bedingt, mäßig). [Hinweise: RCH oben ergänzt Amikacin auch bei Hochrisiko-Krebstherapie und im Krankenhaus aufgetretenem Fieber beim stabilen Kind; diese Leitlinie nicht. Auf den gelesenen Seiten ist keine Antibiotikadosis in mg/kg gedruckt. Die RCH-Grenzen von 30 und 60 min oben bleiben unverändert.]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**Hyperleukozytose:** WCC >100 x10^9/L ist eine Leukämie mit hoher Zellzahl; bei AML kann sich eine Leukostase bei niedrigeren Werten entwickeln (etwa >=50 x10^9/L). Neurologische oder respiratorische Funktionsstörungen können eine Leukostase darstellen und erfordern dringend Onkologie, pädiatrische Intensivstation und spezialisierten Transport."
+    },
+    {
+     "source": "e3438620",
+     "text": "Supportivbehandlung der Hyperleukozytose (RCH 2025): Hyperhydrierung mit **125 mL/m2/h oder etwa dem Doppelten des Erhaltungsbedarfs** durch **0,9% Natriumchlorid + 5% Glukose ohne Kaliumzusatz**; Blutbild, Elektrolyte, Kalzium, Magnesium, Phosphat und Harnsäure häufig kontrollieren. Thrombozyten **>50 x10^9/L** halten, Koagulopathie korrigieren und routinemäßige Erythrozytentransfusion vermeiden, da die erhöhte Viskosität die Leukostase verschlimmern kann."
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "Wenn Erythrozyten bei Hyperleukozytose unverzichtbar sind, mit der Onkologie besprechen und kleine Aliquots verwenden; RCH begrenzt die Transfusion auf etwa **5--10 mL/kg**, um das Hyperviskositätsrisiko zu senken. Rasburicase, Allopurinol und Zytoreduktion werden von der Onkologie gesteuert; vor Rasburicase den G6PD-Status wegen des Risikos von Hämolyse und Methämoglobinämie prüfen."
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**Tumorlysesyndrom:** bei großer Tumorlast oder hoher Zellzahl vor der Chemotherapie damit rechnen. Kalium, Phosphat, Kalzium, Harnsäure, Kreatinin und EKG überwachen; keinen Kaliumzusatz zur Hyperhydrierung geben. Lebensbedrohliche Hyperkaliämie oder hypokalzämische Arrhythmie nach dem pädiatrischen Elektrolytpfad behandeln und bei refraktärer Elektrolytstörung oder Nierenversagen früh Nephrologie und pädiatrische Intensivstation einbeziehen."
     },
     {
      "source": "ac7dbcd8",
@@ -323,8 +675,20 @@
      "text": "**3Q-HO14 | RCH (letzte Aktualisierung Dezember 2025) | Australien; mediastinale Raumforderung bei Kindern | ohne Grad | gedruckte S.: Webseite, nicht paginiert / PDF S. 1, 2; 3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf:** **Risiko einer akuten respiratorischen Verschlechterung; das Kind kann rasch kritisch krank werden.** Achten auf Stridor oder Giemen, Orthopnoe, Knochenschmerzen, Kollaps oder Schwindel; Perikarderguss oder Tamponade (gestaute Jugularvenen, gedämpfte Herztöne, niedriger Blutdruck); Obstruktion der oberen Hohlvene mit Pemberton-Zeichen (beide Arme seitlich ans Gesicht gehoben: Gesichtsstauung, Zyanose und Atemnot); Organomegalie oder Lymphadenopathie. Das Kind die bequeme Haltung wählen lassen und **es niemals zum flachen Hinlegen zwingen**. Dringende Verlegung in ein tertiäres Kinderkrankenhaus mit Onkologie und pädiatrischer Intensivstation organisieren. Seitliches Thoraxröntgen; Thorax-CT erwägen, nur wenn das Kind bequem flach liegen kann; dringendes Echokardiogramm und kardiologische Beurteilung, falls verfügbar. Erwägen, vor weiteren Blutentnahmen mit der Onkologie zu sprechen, um wiederholte Entnahmen zu vermeiden; dazu gehört die Durchflusszytometrie des peripheren Blutes, die diagnostisch sein kann. Sedierung, Allgemeinanästhesie und jeder invasive Eingriff müssen wegen des Atemwegs sorgfältig geplant werden. Flüssigkeit nach Rat der Onkologie; **keine Kortikosteroide ohne Rücksprache mit der Onkologie**. [Sicherheitshinweis, nicht gedruckt: diese Seiten geben weder eine Arzneimitteldosis noch eine Atemwegs-Rettungssequenz an: nicht ausführbar. Vor jeder Sedierung einen erfahrenen Anästhesisten und die pädiatrische Intensivstation rufen.]"
     },
     {
+     "source": "112ffd94",
+     "text": "**Sichelzellkrankheit:** Fieber ist wegen funktioneller Asplenie mit hohem Risiko verbunden; Kulturen abnehmen und umgehend ein Cephalosporin der dritten Generation IV gemäß Sichelzell- oder Infektiologiepfad geben. Thoraxschmerz, Hypoxämie oder Atemwegssymptome als mögliches **akutes Thoraxsyndrom** behandeln, nicht als unkomplizierten vasookklusiven Schmerz."
+    },
+    {
+     "source": "1cf54054",
+     "text": "Akutes Thoraxsyndrom: Sauerstoff (RCH-Ziel 2026 von 95% oder mehr, 3Q-HO13), Analgesie, vorsichtige Hydrierung und frühe Beteiligung von pädiatrischer Intensivstation und Hämatologie. Antibiotika: Die beiden Leitlinien unterscheiden sich und keine wird ausgewählt: Die französische Leitlinie 2025 kombiniert eines gegen intrazelluläre Bakterien mit einem gegen pyogene Bakterien (3Q-HO07); RCH 2026 erwägt Antibiotika bei starkem Pneumonieverdacht und gibt jedem fiebernden Kind ein Cephalosporin der dritten Generation IV (3Q-HO13). Flüssigkeitsüberlastung vermeiden, da sie die Lungenerkrankung verschlimmern kann."
+    },
+    {
      "source": "6c4dd009",
      "text": "Vasookklusiver Schmerz bei Sichelzellkrankheit: umgehend Analgesie geben; RCH druckt in seiner Leitlinie zur Sichelzellkrankheit keine Morphindosis. Seine Leitlinie zu akuten Schmerzen (Oktober 2024) druckt 0,05 mg/kg IV oder subkutan nur für 1-12 Monate und andere Dosen für andere Altersgruppen: siehe 3S-BU06 in `pediatric-burns`, mit den dortigen Grenzen, und den pädiatrischen Schmerzpfad. Die Flüssigkeitsgabe soll die Euvolämie wiederherstellen, nicht wahllos überwässern."
+    },
+    {
+     "source": "a5371193",
+     "text": "Schlaganfall oder akutes neurologisches Defizit bei Sichelzellkrankheit: dringende Neurobildgebung und Beteiligung von Hämatologie und Neurologie; Transfusionsunterstützung und Erythrozytenaustausch können erforderlich sein. Die spezialisierte Verlegung während der Behandlung von ABC-Störungen nicht verzögern."
     },
     {
      "source": "7063330d",
@@ -355,6 +719,22 @@
      "text": "**3Q-HO09 | McMaster-Leitlinie 2026 | kritische Blutung bei Immunthrombozytopenie | Kinder mit vermuteter oder bestätigter ITP, Thrombozyten unter 20 x10^9/L und kritischer Blutung | gedruckte S. 5559, 5566-5569 / PDF S. 2, 9-12; 3Q_H12_MCMASTER_PTI_2026.pdf:** Kritische Blutung: kritische Lokalisation (intrakraniell, intraspinal, intraokular mit Sehverlust, retroperitoneal, perikardial oder intramuskulär mit Kompartmentsyndrom) oder hämodynamische Instabilität oder respiratorische Beeinträchtigung. Folgendes kombiniert und so früh wie möglich geben (starke Empfehlungen, niedrige oder sehr niedrige Evidenzsicherheit): Methylprednisolon 30 mg/kg/Tag IV, bis 1 g (über 3 Tage in der Zusammenfassung für Erwachsene und Kinder, S. 5559), ODER Dexamethason 0,6 mg/kg/Tag IV über 4 Tage, Maximum 40 mg/Tag; Immunglobulin IV 0,8-1,0 g/kg an 1 oder 2 aufeinanderfolgenden Tagen; Thrombozytentransfusion (mindestens 1 Dosis in derselben Zusammenfassung; weiteren Bedarf neu beurteilen); Tranexamsäure 10-15 mg/kg IV, Maximum 1 g, alle 8 h über 1-3 Tage; Thrombopoetinrezeptor-Agonist (Romiplostim 5-10 µg/kg SC), dessen Wirkung etwa 5 Tage braucht. Alternative zum Immunglobulin: Anti-D 75 µg/kg einmalig, nur bei Rh-positiven, nicht asplenischen Kindern; hervorgehobene Warnung vor intravasaler Hämolyse, die tödlich sein kann; Risiko einer disseminierten intravasalen Gerinnung; Vorsicht bei aktiver Autoimmunhämolyse und Anämie. Alternative zur Tranexamsäure: Aminocapronsäure, Aufsättigungsdosis 100 mg/kg IV, Maximum 5 g, über 1 h, danach Erhaltung oder bis die Blutung kontrolliert ist. Aktivierter Faktor VII: es wird vorgeschlagen, ihn nicht zu verwenden, außer andere Optionen fehlen oder versagen. Notfallsplenektomie: vorgeschlagen, wenn andere Behandlungen versagen. [Sicherheitshinweise: die Empfehlungen für Kinder drucken weder die Behandlungstage mit Methylprednisolon noch die Thrombozytendosis; beides stammt aus der gemeinsamen Zusammenfassung. Auf den gelesenen Seiten ist keine Erhaltungsdosis der Aminocapronsäure für Kinder gedruckt: Erhaltung nicht ausführbar. Bei Hämaturie kann Tranexamsäure obstruierende Gerinnsel verursachen. Ohne kritische Blutung sollten Thrombozytentransfusionen im Allgemeinen vermieden werden. Sofort die Hämatologie anrufen; diese Zeile gilt nicht für die unkomplizierte Thrombozytopenie und nicht für eine Thrombozytopenie durch Krebs oder dessen Behandlung.]"
     },
     {
+     "source": "af2589cc",
+     "text": "**Transfusionsgrenze:** Schwellenwerte für Blutkomponenten in der Onkologie und bei Sichelzellkrankheit unterscheiden sich von denen bei schwerer Blutung. Die Komponentendosierung nur bei vorhandener Blutungsphysiologie nach `pediatric-blood-transfusion-major-hemorrhage` richten; sonst die krankheitsspezifische hämatologische Anleitung befolgen."
+    },
+    {
+     "source": "e984c24f",
+     "text": "**Sepsis-Abstimmung 2026:** für die aktive Reanimation `pediatric-sepsis`/SSC 2026 mit Aliquots von 10--20 mL/kg und Neubeurteilung befolgen; bei Überlastung stoppen und bei Indikation vasoaktive Unterstützung steigern oder verlegen. Der ältere onkologische RCH-Text mit 20 mL/kg/40 mL/kg bleibt ein zugeordneter Vergleich, keine verpflichtende Bolusfolge. Onkologische Hyperhydrierung ist kein Schockbolus und muss bei Nieren- oder Herzfunktionsstörung oder Flüssigkeitsüberlastung individualisiert werden."
+    },
+    {
+     "source": "17f33d87",
+     "text": "**Krankheitsspezifische Arzneimittelgrenze:** das RCH-Vancomycinmaximum von 500 mg bei febriler Neutropenie unterscheidet sich von der allgemeinen pädiatrischen RCH-Monographie; das zugeordnete onkologische Schema beibehalten und alters- und nierenspezifische fachärztliche Beurteilung und Spiegelkontrolle nutzen, besonders bei jungen Säuglingen. Rasburicase ist bei G6PD-Mangel kontraindiziert; einen unbekannten G6PD-Status nicht als negativen Test behandeln. TLS-Verdacht erfordert dringende fachärztliche Beurteilung; asymptomatische Hypokalzämie ist keine automatische Indikation für Kalziumersatz. Anhaltendes Fieber allein rechtfertigt keine wahllose Ausweitung der Antibiotika."
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**Absetzen empirischer Antibiotika bei febriler Hochrisikoneutropenie, randomisierte Evidenz 2026:** bei 88 Episoden (70 Kinder, drei dänische Zentren; intensive Chemotherapie und ANC <0,5 x10^9/L voraussichtlich für mindestens weitere 7 Tage) ohne mikrobiologisch dokumentierte Infektion verringerte das Absetzen der Antibiotika IV nach 48 h ohne Fieber und bei klinischer Stabilität, unabhängig von der Neutrophilenzahl, die Antibiotikatage innerhalb von 28 Tagen gegenüber der Fortsetzung bis zur Erholung der Neutrophilen oder 10 Tagen (8,1 gegenüber 13,5; Differenz −4,0, 95% KI −6,0 bis −1,9). Schwere unerwünschte Ereignisse traten bei 22% gegenüber 21% auf; keine Todesfälle ([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8), Abstract). [Sicherheitshinweis, keine Leitlinienempfehlung: nicht ausreichend statistisch abgesichert für seltene schwere Ereignisse. Dies betrifft bereits behandelte stationäre Patienten und niemals die Entscheidung zum Beginn: der obige Zeitpunkt der ersten Dosis bleibt unverändert. Das Absetzen entscheidet das Onkologieteam, nicht die Notaufnahme.]"
+    },
+    {
      "source": "5df95374",
      "text": "**3Q-HO02 | Internationale pädiatrische Leitlinie Fieber und Neutropenie 2023 | Behandlung anpassen und beenden; Entscheidung des Onkologieteams, nicht der Notaufnahme | gedruckte S. 1777-1778 / PDF S. 4-5; 3Q_H02_IPFNG_2023.pdf:** Ansprechender Patient: doppelte Abdeckung gegen gramnegative Erreger oder empirisches Glykopeptid nach 24-72 h beenden, wenn kein mikrobiologischer Grund zur Fortsetzung besteht (stark, mäßig). Stabiler Patient, der nur anhaltend fiebert: Antibiotika nicht erweitern (stark, niedrig). Anhaltendes Fieber und neu auftretende klinische Instabilität: erweitern, um resistente gramnegative, grampositive und anaerobe Bakterien abzudecken (stark, sehr niedrig). Wohlauf und seit mindestens 24 h fieberfrei bei negativen initialen Blutkulturen nach 48 h: beenden, wenn sich das Knochenmark erholt (stark, niedrig); bei niedrigem Risiko Beenden ohne Knochenmarkerholung erwägen (bedingt, mäßig). Patienten mit hohem Risiko für eine invasive Pilzerkrankung und prolongierter febriler Neutropenie (96 h oder länger), die auf eine antibakterielle Breitspektrumtherapie nicht anspricht: Caspofungin oder liposomales Amphotericin B, sofern kein präemptives Vorgehen gewählt wird (stark, hoch; auf diesen Seiten keine Dosis gedruckt: nicht ausführbar)."
     },
@@ -371,8 +751,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "Ambito: emergenze oncologiche ed ematologiche nei bambini, in particolare neutropenia febbrile, iperleucocitosi/leucostasi, sindrome da lisi tumorale (SLT), sindrome toracica acuta/febbre/ictus nella drepanocitosi, anemia o trombocitopenia gravi e complicanze del trattamento. Contattare precocemente il team curante di ematologia o oncologia, ma **non ritardare il primo trattamento tempo-dipendente in attesa del contatto**."
+    },
+    {
+     "source": "2eef6809",
+     "text": "**La neutropenia febbrile è un'emergenza medica.** RCH definisce la febbre come una singola temperatura >=38,5 °C o >=38,0 °C mantenuta per 1 h, e la neutropenia come ANC <500/mm3 o <1000/mm3 con diminuzione prevista a <500/mm3 entro 48 h."
+    },
+    {
+     "source": "c4075e26",
+     "text": "Somministrare il primo antibiotico IV **entro 30 min in presenza di sepsi o compromissione sistemica** ed **entro 60 min negli altri casi**. Prelevare emocolture (inclusi i lumi del CVAD ove applicabile) prima degli antibiotici solo se ciò non ritarda il trattamento."
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "Prima linea RCH nel paziente clinicamente stabile: piperacillina-tazobactam **100 mg/kg IV ogni 6 h, massimo 4 g/dose** (la dose si riferisce alla piperacillina). Allergia alla penicillina non pericolosa per la vita: cefepime **50 mg/kg IV q8h, massimo 2 g** preferito, oppure ceftazidime **50 mg/kg IV q8h, massimo 2 g**."
+    },
+    {
+     "source": "6abc6792",
+     "text": "Allergia immediata o pericolosa per la vita ai betalattamici: RCH usa ciprofloxacina **10 mg/kg IV q12h, massimo 400 mg** più vancomicina **15 mg/kg IV q6h, massimo 500 mg**, con monitoraggio delle concentrazioni. Resta applicabile l'esperienza locale su resistenze e allergie."
+    },
+    {
+     "source": "6834fdbb",
+     "text": "Compromissione sistemica o sepsi, trattamento oncologico ad alto rischio o neutropenia febbrile insorta in ospedale: aggiungere amikacina **22,5 mg/kg IV q24h** (oppure **18 mg/kg se >10 anni**), massimo **1,5 g**, con monitoraggio delle concentrazioni e della funzione renale. Non coinfondere aminoglicosidi nella stessa linea non lavata usata per penicilline di tipo piperacillina."
+    },
+    {
+     "source": "fc78a727",
+     "text": "Una sospetta infezione da Gram positivi resistenti (CVAD infetto, cellulite, batteriemia da Gram positivi accertata, colonizzazione rilevante da MRSA) può richiedere vancomicina; **la sola febbre persistente in un bambino clinicamente stabile non è un'indicazione ad aggiungere vancomicina**. Un'infezione addominale o perineale può richiedere copertura anaerobica se il regime di base ne è privo."
+    },
+    {
+     "source": "35fbaac8",
+     "text": "Nella sepsi con neutropenia febbrile, RCH usa inizialmente **soluzione fisiologica allo 0,9% 20 mL/kg IV in <=10 min**, rivalutando dopo ogni bolo; si possono usare boli aggiuntivi fino a un totale di **40 mL/kg**, con valutazione di un medico esperto prima di volumi maggiori e supporto vasoattivo precoce se la perfusione non migliora. Conciliare questo precedente approccio ai fluidi specifico per l'oncologia con `pediatric-sepsis`/SSC 2026 invece di somministrare automaticamente 40 mL/kg."
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | Linea guida internazionale pediatrica su febbre e neutropenia 2023 | bambini con cancro o trapianto di cellule ematopoietiche | posizione di un'altra linea guida, non preferita a RCH | gradi stampati per ogni punto | p. stampate 1777-1778, 1783 / PDF p. 4-5, 10; 3Q_H02_IPFNG_2023.pdf:** Alto rischio: monoterapia con un betalattamico antipseudomonas, una cefalosporina di quarta generazione o un carbapenemico (forte, qualità alta). Aggiungere un secondo farmaco contro i Gram negativi o un glicopeptide solo in caso di instabilità clinica, di sospetta infezione resistente o nei centri con alto tasso di resistenza (forte, moderata). Emocolture da tutti i lumi del catetere centrale (forte, bassa). Radiografia del torace solo con segni o sintomi respiratori (forte, moderata). Febbrile e instabile: antibiotico il prima possibile, idealmente molto prima di 1 h (dichiarazione di buona pratica). Basso rischio: la gestione ambulatoriale si può considerare solo con mezzi di monitoraggio e di follow-up (condizionale, moderata). [Note: RCH, qui sopra, aggiunge anche amikacina nel trattamento oncologico ad alto rischio e nella febbre insorta in ospedale in un bambino stabile; questa linea guida no. Nelle pagine lette non è stampata alcuna dose di antibiotico in mg/kg. I limiti di RCH di 30 e 60 min qui sopra non cambiano.]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**Iperleucocitosi:** WCC >100 x10^9/L è leucemia con conta elevata; la AML può sviluppare leucostasi a conte inferiori (circa >=50 x10^9/L). Una disfunzione neurologica o respiratoria può rappresentare leucostasi e richiede il coinvolgimento urgente di oncologia, terapia intensiva pediatrica e trasporto specializzato."
+    },
+    {
+     "source": "e3438620",
+     "text": "Terapia di supporto dell'iperleucocitosi (RCH 2025): iperidratare a **125 mL/m2/h o circa il doppio del mantenimento** con **cloruro di sodio allo 0,9% + glucosio al 5% senza potassio aggiunto**; monitorare spesso emocromo, elettroliti, calcio, magnesio, fosfato e acido urico. Mantenere le piastrine **>50 x10^9/L**, correggere la coagulopatia ed evitare la trasfusione routinaria di emazie perché l'aumento della viscosità può peggiorare la leucostasi."
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "Se le emazie sono essenziali nell'iperleucocitosi, discuterne con l'oncologia e usare piccole aliquote; RCH limita la trasfusione a circa **5--10 mL/kg** per ridurre il rischio di iperviscosità. Rasburicasi, allopurinolo e citoriduzione sono guidati dall'oncologia; verificare lo stato G6PD prima della rasburicasi per il rischio di emolisi e metaemoglobinemia."
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**Sindrome da lisi tumorale:** prevederla prima della chemioterapia in caso di malattia voluminosa o con conta elevata. Monitorare potassio, fosfato, calcio, acido urico, creatinina ed ECG; evitare di aggiungere potassio all'iperidratazione. Trattare l'iperkaliemia pericolosa per la vita o l'aritmia ipocalcemica secondo il percorso pediatrico degli elettroliti e coinvolgere precocemente nefrologia e terapia intensiva pediatrica in caso di alterazioni elettrolitiche refrattarie o insufficienza renale."
     },
     {
      "source": "ac7dbcd8",
@@ -395,8 +823,20 @@
      "text": "**3Q-HO14 | RCH (ultimo aggiornamento, dicembre 2025) | Australia; massa mediastinica nei bambini | senza grado | p. stampate: pagina web, non paginata / PDF p. 1, 2; 3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf:** **Rischio di deterioramento respiratorio acuto; il bambino può diventare rapidamente critico.** Cercare stridore o sibili, ortopnea, dolore osseo, collasso o vertigini; versamento pericardico o tamponamento (vene giugulari distese, toni cardiaci ovattati, pressione arteriosa bassa); ostruzione della vena cava superiore, con il segno di Pemberton (entrambe le braccia sollevate ai lati del viso: congestione del volto, cianosi e distress respiratorio); organomegalia o linfoadenopatia. Lasciare che il bambino scelga la posizione di comfort e **non costringerlo mai a sdraiarsi in posizione orizzontale**. Organizzare il trasferimento urgente in un ospedale pediatrico terziario con oncologia e terapia intensiva pediatrica. Radiografia laterale del torace; considerare una TC del torace, solo se il bambino può sdraiarsi comodamente in posizione orizzontale; ecocardiogramma urgente e parere cardiologico se disponibili. Considerare di discuterne con l'oncologia prima di altri prelievi di sangue, per evitare di ripeterli; gli esami comprendono la citometria a flusso del sangue periferico, che può essere diagnostica. La sedazione, l'anestesia generale e ogni procedura invasiva richiedono una pianificazione accurata per via delle vie aeree. Idratazione come indicato dall'oncologia; **niente corticosteroidi senza consultare l'oncologia**. [Nota di sicurezza, non stampata: queste pagine non danno dosi di farmaci né una sequenza di salvataggio delle vie aeree: non eseguibile. Chiamare un anestesista senior e la terapia intensiva pediatrica prima di qualsiasi sedazione.]"
     },
     {
+     "source": "112ffd94",
+     "text": "**Drepanocitosi:** la febbre è ad alto rischio per l'asplenia funzionale; prelevare colture e somministrare prontamente una cefalosporina IV di terza generazione secondo il percorso per drepanocitosi o infettivologia. Dolore toracico, ipossiemia o sintomi respiratori devono essere trattati come possibile **sindrome toracica acuta**, non come dolore vaso-occlusivo non complicato."
+    },
+    {
+     "source": "1cf54054",
+     "text": "Sindrome toracica acuta: ossigeno (obiettivo RCH 2026 del 95% o più, 3Q-HO13), analgesia, idratazione prudente e coinvolgimento precoce di terapia intensiva pediatrica ed ematologia. Antibiotici: le due linee guida differiscono e non se ne sceglie nessuna: la linea guida francese 2025 associa un antibiotico contro batteri intracellulari a uno contro batteri piogeni (3Q-HO07); RCH 2026 considera antibiotici se vi è forte sospetto di polmonite e somministra una cefalosporina IV di terza generazione a ogni bambino febbrile (3Q-HO13). Evitare il sovraccarico di liquidi perché può peggiorare la malattia polmonare."
+    },
+    {
      "source": "6c4dd009",
      "text": "Dolore vaso-occlusivo nella malattia falciforme: dare subito l'analgesia; RCH non stampa alcuna dose di morfina nella sua linea guida sulla malattia falciforme. La sua linea guida sul dolore acuto (ottobre 2024) stampa 0,05 mg/kg IV o sottocutanea solo per 1-12 mesi, e dosi diverse per le altre età: vedere 3S-BU06 in `pediatric-burns`, con i suoi limiti, e il percorso del dolore pediatrico. L'idratazione deve ripristinare l'euvolemia, non produrre un'iperidratazione indiscriminata."
+    },
+    {
+     "source": "a5371193",
+     "text": "Ictus o deficit neurologico acuto nella drepanocitosi: neuroimaging urgente e coinvolgimento di ematologia e neurologia; possono essere necessari supporto trasfusionale ed eritroexchange. Non ritardare il trasferimento specialistico mentre si trattano le alterazioni ABC."
     },
     {
      "source": "7063330d",
@@ -427,6 +867,22 @@
      "text": "**3Q-HO09 | Linea guida McMaster 2026 | sanguinamento critico nella trombocitopenia immune | bambini con ITP sospetta o confermata, piastrine sotto 20 x10^9/L e un sanguinamento critico | p. stampate 5559, 5566-5569 / PDF p. 2, 9-12; 3Q_H12_MCMASTER_PTI_2026.pdf:** Sanguinamento critico: sede critica (intracranica, intraspinale, intraoculare con perdita visiva, retroperitoneale, pericardica o intramuscolare con sindrome compartimentale), oppure instabilità emodinamica o compromissione respiratoria. Somministrare quanto segue in combinazione e il prima possibile (raccomandazioni forti, certezza bassa o molto bassa): metilprednisolone 30 mg/kg/giorno IV, fino a 1 g (per 3 giorni nel riassunto per adulti e bambini, p. 5559), OPPURE desametasone 0,6 mg/kg/giorno IV per 4 giorni, massimo 40 mg/giorno; immunoglobuline IV 0,8-1,0 g/kg per 1 o 2 giorni consecutivi; trasfusione di piastrine (almeno 1 dose nello stesso riassunto; rivalutare se ne servono altre); acido tranexamico 10-15 mg/kg IV, massimo 1 g, ogni 8 h per 1-3 giorni; agonista del recettore della trombopoietina (romiplostim 5-10 µg/kg SC), il cui effetto richiede circa 5 giorni. Alternativa alle immunoglobuline: anti-D 75 µg/kg una volta, solo se Rh positivo e non asplenico; avvertenza in evidenza per emolisi intravascolare, che può essere mortale; rischio di coagulazione intravascolare disseminata; cautela in caso di emolisi autoimmune attiva e anemia. Alternativa all'acido tranexamico: acido aminocaproico, dose di carico di 100 mg/kg IV, massimo 5 g, in 1 h, poi mantenimento o fino al controllo del sanguinamento. Fattore VII attivato: si suggerisce di non usarlo, salvo che le altre opzioni manchino o falliscano. Splenectomia urgente: suggerita quando gli altri trattamenti falliscono. [Note di sicurezza: le raccomandazioni per i bambini non stampano né i giorni di metilprednisolone né la dose di piastrine; entrambi vengono dal riassunto comune. Nelle pagine lette non è stampata alcuna dose di mantenimento di acido aminocaproico per i bambini: mantenimento non eseguibile. Con ematuria, l'acido tranexamico può causare coaguli ostruenti. Senza sanguinamento critico, in genere le trasfusioni di piastrine vanno evitate. Chiamare subito l'ematologia; questa riga non è per la trombocitopenia non complicata né per la trombocitopenia causata dal cancro o dal suo trattamento.]"
     },
     {
+     "source": "af2589cc",
+     "text": "**Limite trasfusionale:** le soglie degli emocomponenti in oncologia e nella drepanocitosi differiscono da quelle dell'emorragia maggiore. Fare riferimento a `pediatric-blood-transfusion-major-hemorrhage` per il dosaggio dei componenti solo in presenza di fisiologia emorragica; altrimenti seguire le indicazioni ematologiche specifiche della malattia."
+    },
+    {
+     "source": "e984c24f",
+     "text": "**Conciliazione sepsi 2026:** per la rianimazione attiva seguire `pediatric-sepsis`/SSC 2026 con aliquote di 10--20 mL/kg e rivalutazione; interrompere in caso di sovraccarico e intensificare i vasoattivi o il trasferimento quando indicato. Il precedente testo oncologico RCH di 20 mL/kg/40 mL/kg rimane un comparatore attribuito, non una sequenza obbligatoria di boli. L'iperidratazione oncologica non è un bolo per lo shock e deve essere individualizzata in caso di disfunzione renale o cardiaca o sovraccarico di liquidi."
+    },
+    {
+     "source": "17f33d87",
+     "text": "**Limite farmacologico specifico della malattia:** il massimo di vancomicina RCH di 500 mg per neutropenia febbrile differisce dalla monografia pediatrica generale RCH; mantenere il regime oncologico attribuito e ricorrere a valutazione specialistica e monitoraggio delle concentrazioni specifici per età e funzione renale, soprattutto nei lattanti piccoli. La rasburicasi è controindicata nel deficit di G6PD; non considerare uno stato G6PD sconosciuto come un test negativo. Il sospetto di SLT richiede una valutazione specialistica urgente; l'ipocalcemia asintomatica non è un'indicazione automatica alla supplementazione di calcio. La sola febbre persistente non giustifica l'ampliamento indiscriminato degli antibiotici."
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**Interruzione degli antibiotici empirici nella neutropenia febbrile ad alto rischio, evidenza randomizzata 2026:** in 88 episodi (70 bambini, tre centri danesi; chemioterapia intensiva e ANC <0,5 x10^9/L previsto per almeno altri 7 giorni) senza infezione documentata microbiologicamente, interrompere gli antibiotici IV dopo 48 h senza febbre e con stabilità clinica, qualunque fosse la conta dei neutrofili, ha ridotto i giorni di antibiotico entro 28 giorni rispetto alla prosecuzione fino al recupero dei neutrofili o a 10 giorni (8,1 contro 13,5; differenza −4,0, IC al 95% da −6,0 a −1,9). Eventi avversi gravi si sono verificati nel 22% contro 21%; nessun decesso ([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8), abstract). [Nota di sicurezza, non è una raccomandazione di linea guida: potenza insufficiente per eventi gravi rari. Riguarda pazienti ricoverati già in trattamento e mai la decisione di iniziarlo: i tempi della prima dose sopra restano invariati. L'interruzione è decisa dal team oncologico, non in pronto soccorso.]"
+    },
+    {
      "source": "5df95374",
      "text": "**3Q-HO02 | Linea guida internazionale pediatrica su febbre e neutropenia 2023 | adeguare e sospendere il trattamento; decisione dell'équipe oncologica, non del pronto soccorso | p. stampate 1777-1778 / PDF p. 4-5; 3Q_H02_IPFNG_2023.pdf:** Paziente che risponde: sospendere la doppia copertura contro i Gram negativi o il glicopeptide empirico dopo 24-72 h se non c'è un motivo microbiologico per continuare (forte, moderata). Paziente stabile con sola febbre persistente: non ampliare l'antibiotico (forte, bassa). Febbre persistente con comparsa di instabilità clinica: ampliare per coprire batteri Gram negativi resistenti, Gram positivi e anaerobi (forte, molto bassa). In buone condizioni e senza febbre da almeno 24 h con le emocolture iniziali negative a 48 h: sospendere se c'è recupero midollare (forte, bassa); nel basso rischio, considerare la sospensione senza recupero midollare (condizionale, moderata). Pazienti ad alto rischio di malattia fungina invasiva con neutropenia febbrile prolungata (96 h o più) che non risponde alla terapia antibatterica ad ampio spettro: caspofungina o amfotericina B liposomiale, salvo che si scelga una strategia pre-emptive (anticipatoria) (forte, alta; in queste pagine non è stampata alcuna dose: non eseguibile)."
     },
@@ -443,8 +899,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "Область: неотложные состояния в детской онкологии/гематологии, особенно фебрильная нейтропения, гиперлейкоцитоз/лейкостаз, синдром лизиса опухоли (TLS), острый грудной синдром/лихорадка/инсульт при серповидноклеточной болезни, тяжелая анемия/тромбоцитопения и осложнения лечения. Свяжитесь с лечащей командой гематологии/онкологии на раннем этапе, но **не откладывайте первое неотложное лечение в ожидании связи**."
+    },
+    {
+     "source": "2eef6809",
+     "text": "**Фебрильная нейтропения — неотложное состояние.** RCH определяет лихорадку как однократную температуру >=38,5 °C или >=38,0 °C в течение 1 h, а нейтропению как ANC <500/mm3 или <1000/mm3 с ожидаемым снижением до <500/mm3 в течение 48 h."
+    },
+    {
+     "source": "c4075e26",
+     "text": "Введите первый антибиотик IV **в течение 30 min при сепсисе/системном нарушении** и **в течение 60 min в остальных случаях**. Возьмите посевы крови (включая просветы CVAD, если применимо) до антибиотиков только если это не задержит лечение."
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "Первая линия RCH при клинической стабильности: пиперациллин-тазобактам **100 mg/kg IV каждые 6 h, максимум 4 g/доза** (доза относится к компоненту пиперациллина). При аллергии на пенициллин без угрозы жизни предпочтителен цефепим **50 mg/kg IV q8h, максимум 2 g**, либо цефтазидим **50 mg/kg IV q8h, максимум 2 g**."
+    },
+    {
+     "source": "6abc6792",
+     "text": "Немедленная/угрожающая жизни аллергия на бета-лактамы: RCH применяет ципрофлоксацин **10 mg/kg IV q12h, максимум 400 mg** вместе с ванкомицином **15 mg/kg IV q6h, максимум 500 mg**, с терапевтическим лекарственным мониторингом. Также учитывайте местные экспертные рекомендации по резистентности/аллергии."
+    },
+    {
+     "source": "6834fdbb",
+     "text": "Системное нарушение/сепсис, противоопухолевое лечение высокого риска или возникшая в стационаре FN: добавьте амикацин **22,5 mg/kg IV q24h** (или **18 mg/kg при >10 y**), максимум **1,5 g**, с мониторингом уровня препарата/функции почек. Не вводите аминогликозиды совместно с пенициллинами типа пиперациллина через одну непромытую линию."
+    },
+    {
+     "source": "fc78a727",
+     "text": "При подозрении на резистентную грамположительную инфекцию (инфицированный CVAD, целлюлит, доказанная грамположительная бактериемия, значимая колонизация MRSA) может потребоваться ванкомицин; **одна лишь сохраняющаяся лихорадка у клинически стабильного ребенка не является показанием для добавления ванкомицина**. При инфекции живота/промежности может потребоваться покрытие анаэробов, если его нет в базовой схеме."
+    },
+    {
+     "source": "35fbaac8",
+     "text": "При фебрильном нейтропеническом сепсисе RCH первоначально применяет **0,9% физиологический раствор 20 mL/kg IV за <=10 min**, повторно оценивая состояние после каждого болюса; дополнительные болюсы возможны до суммарных **40 mL/kg**, перед большими объемами необходима оценка старшего врача, а при отсутствии улучшения перфузии — ранняя вазоактивная поддержка. Согласуйте этот более старый онкологический подход к инфузии с `pediatric-sepsis`/SSC 2026, а не вводите автоматически 40 mL/kg."
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | Международное педиатрическое руководство по лихорадке и нейтропении 2023 | дети с онкологическими заболеваниями или трансплантацией гемопоэтических клеток | позиция другого руководства, не предпочтена RCH | градации напечатаны при каждом пункте | печатные с. 1777-1778, 1783 / PDF с. 4-5, 10; 3Q_H02_IPFNG_2023.pdf:** Высокий риск: монотерапия антисинегнойным бета-лактамом, цефалоспорином четвёртого поколения или карбапенемом (сильная, высокое качество). Добавлять второй препарат против грамотрицательных бактерий или гликопептид только при клинической нестабильности, при подозрении на резистентную инфекцию или в центрах с высокой частотой резистентности (сильная, умеренное). Посев крови из всех просветов центрального катетера (сильная, низкое). Рентгенография грудной клетки только при респираторных признаках или симптомах (сильная, умеренное). Лихорадка и нестабильность: антибиотик как можно раньше, в идеале намного раньше 1 h (положение о надлежащей практике). Низкий риск: амбулаторное ведение можно рассматривать только при наличии условий для мониторинга и наблюдения (условная, умеренное). [Примечания: RCH выше добавляет амикацин также при высокорисковом противоопухолевом лечении и при лихорадке, начавшейся в стационаре, у стабильного ребёнка; это руководство — нет. На прочитанных страницах не напечатано ни одной дозы антибиотика в mg/kg. Пределы RCH 30 и 60 min выше не меняются.]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**Гиперлейкоцитоз:** WCC >100 x10^9/L — лейкоз с высоким числом клеток; при AML лейкостаз может развиться при меньших значениях (около >=50 x10^9/L). Неврологические или дыхательные нарушения могут указывать на лейкостаз и требуют срочного участия онкологии/PICU/транспортной службы."
+    },
+    {
+     "source": "e3438620",
+     "text": "Поддерживающая терапия гиперлейкоцитоза (RCH 2025): гипергидратация со скоростью **125 mL/m2/h или примерно вдвое выше поддерживающей** с использованием **0,9% хлорида натрия + 5% глюкозы без добавления калия**; часто контролируйте FBE/электролиты/кальций-магний-фосфат/мочевую кислоту. Поддерживайте тромбоциты **>50 x10^9/L**, корректируйте коагулопатию и избегайте рутинного переливания эритроцитов, поскольку повышение вязкости может усугубить лейкостаз."
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "Если эритроциты при гиперлейкоцитозе необходимы, обсудите с онкологом и используйте небольшие порции; RCH ограничивает переливание примерно **5--10 mL/kg** для снижения риска гипервязкости. Расбуриказа/аллопуринол и циторедукция назначаются онкологом; перед расбуриказой проверьте статус G6PD из-за риска гемолиза/метгемоглобинемии."
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**Синдром лизиса опухоли:** предвидьте его до химиотерапии при большой опухолевой массе/высоком числе клеток. Контролируйте калий, фосфат, кальций, мочевую кислоту, креатинин и ECG; не добавляйте калий при гипергидратации. Лечите угрожающую жизни гиперкалиемию/гипокальциемическую аритмию согласно педиатрическому протоколу электролитных нарушений и рано привлекайте нефрологию/PICU при рефрактерном электролитном нарушении или почечной недостаточности."
     },
     {
      "source": "ac7dbcd8",
@@ -467,8 +971,20 @@
      "text": "**3Q-HO14 | RCH (последнее обновление — декабрь 2025) | Австралия; объёмное образование средостения у детей | без градации | печатные с.: веб-страница, без нумерации / PDF с. 1, 2; 3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf:** **Риск острого ухудшения дыхания; состояние ребёнка может быстро стать критическим.** Искать стридор или свистящее дыхание, ортопноэ, боль в костях, коллапс или головокружение; перикардиальный выпот или тампонаду (набухшие яремные вены, приглушённые тоны сердца, низкое артериальное давление); обструкцию верхней полой вены с признаком Пембертона (обе руки подняты к боковым сторонам лица: застойная гиперемия лица, цианоз и дыхательная недостаточность); органомегалию или лимфаденопатию. Позволить ребёнку выбрать удобное положение и **никогда не заставлять его лечь горизонтально**. Организовать срочный перевод в детскую больницу третьего уровня с онкологией и детской реанимацией. Рентгенография грудной клетки в боковой проекции; рассмотреть КТ грудной клетки, только если ребёнок может без затруднений лежать горизонтально; срочная эхокардиография и консультация кардиолога, если доступны. Рассмотреть обсуждение с онкологом до дальнейшего взятия крови, чтобы избежать повторных заборов; анализы включают проточную цитометрию периферической крови, которая может быть диагностической. Седация, общая анестезия и любая инвазивная процедура требуют тщательного планирования из-за дыхательных путей. Гидратация по указанию онколога; **никаких кортикостероидов без консультации с онкологом**. [Примечание по безопасности, не напечатано: на этих страницах нет ни дозы препаратов, ни последовательности спасения дыхательных путей: неисполнимо. Вызвать старшего анестезиолога и детскую реанимацию до любой седации.]"
     },
     {
+     "source": "112ffd94",
+     "text": "**Серповидноклеточная болезнь:** лихорадка связана с высоким риском из-за функциональной асплении; возьмите посевы и быстро введите цефалоспорин третьего поколения IV согласно протоколу серповидноклеточной болезни/ID. Боль в груди, гипоксемию или респираторные симптомы следует лечить как возможный **острый грудной синдром**, а не как неосложненную вазоокклюзионную боль."
+    },
+    {
+     "source": "1cf54054",
+     "text": "Острый грудной синдром: кислород (цель RCH 2026 95% или выше, 3Q-HO13), обезболивание, осторожная гидратация и раннее участие PICU/гематологии. Антибиотики: два руководства различаются, ни одно не выбрано: французское руководство 2025 сочетает один препарат против внутриклеточных бактерий с одним против пиогенных бактерий (3Q-HO07); RCH 2026 рассматривает антибиотики при серьезном подозрении на пневмонию и вводит цефалоспорин третьего поколения IV любому ребенку с лихорадкой (3Q-HO13). Избегайте перегрузки жидкостью, поскольку она может ухудшить заболевание легких."
+    },
+    {
      "source": "6c4dd009",
      "text": "Вазоокклюзивная боль при серповидноклеточной болезни: быстро дать обезболивание; RCH не печатает дозу морфина в своём руководстве по серповидноклеточной болезни. Его руководство по острой боли (октябрь 2024) печатает 0,05 mg/kg IV или подкожно только для 1-12 месяцев, а для других возрастов — другие дозы: см. 3S-BU06 в `pediatric-burns`, с указанными там пределами, и педиатрический алгоритм лечения боли. Гидратация должна восстанавливать эуволемию, а не вызывать неизбирательную гипергидратацию."
+    },
+    {
+     "source": "a5371193",
+     "text": "Инсульт при серповидноклеточной болезни/острый неврологический дефицит: срочная нейровизуализация и консультация гематологии/неврологии; могут потребоваться трансфузионная поддержка и обменное переливание эритроцитов. Не задерживайте перевод к специалистам при лечении нарушений ABC."
     },
     {
      "source": "7063330d",
@@ -499,6 +1015,22 @@
      "text": "**3Q-HO09 | Руководство McMaster 2026 | критическое кровотечение при иммунной тромбоцитопении | дети с предполагаемой или подтверждённой ИТП, тромбоцитами ниже 20 x10^9/L и критическим кровотечением | печатные с. 5559, 5566-5569 / PDF с. 2, 9-12; 3Q_H12_MCMASTER_PTI_2026.pdf:** Критическое кровотечение: критическая локализация (внутричерепная, интраспинальная, внутриглазная с потерей зрения, забрюшинная, перикардиальная или внутримышечная с компартмент-синдромом) либо гемодинамическая нестабильность или нарушение дыхания. Применять следующее в сочетании и как можно раньше (сильные рекомендации, низкая или очень низкая достоверность): метилпреднизолон 30 mg/kg/сутки IV, до 1 g (в течение 3 дней в резюме для взрослых и детей, с. 5559), ИЛИ дексаметазон 0,6 mg/kg/сутки IV в течение 4 дней, максимум 40 mg/сутки; иммуноглобулин IV 0,8-1,0 g/kg в течение 1 или 2 дней подряд; трансфузия тромбоцитов (не менее 1 дозы в том же резюме; повторно оценивать, нужны ли ещё); транексамовая кислота 10-15 mg/kg IV, максимум 1 g, каждые 8 h в течение 1-3 дней; агонист рецептора тромбопоэтина (ромиплостим 5-10 µg/kg SC), эффект которого наступает примерно через 5 дней. Альтернатива иммуноглобулину: анти-D 75 µg/kg однократно, только при Rh-положительной крови и сохранной селезёнке; предупреждение в рамке о внутрисосудистом гемолизе, который может быть смертельным; риск диссеминированного внутрисосудистого свёртывания; осторожность при активном аутоиммунном гемолизе и анемии. Альтернатива транексамовой кислоте: аминокапроновая кислота, нагрузочная доза 100 mg/kg IV, максимум 5 g, за 1 h, затем поддерживающая доза или до остановки кровотечения. Активированный фактор VII: предлагается не применять, кроме случаев, когда другие варианты отсутствуют или неэффективны. Экстренная спленэктомия: предлагается, когда другие методы неэффективны. [Примечания по безопасности: в рекомендациях для детей не напечатаны ни число дней метилпреднизолона, ни доза тромбоцитов; обе величины взяты из общего резюме. На прочитанных страницах поддерживающая доза аминокапроновой кислоты для детей не напечатана: поддержание неисполнимо. При гематурии транексамовая кислота может вызвать обструктивные сгустки. Без критического кровотечения трансфузий тромбоцитов, как правило, следует избегать. Немедленно связаться с гематологом; эта строка не для неосложнённой тромбоцитопении и не для тромбоцитопении, вызванной раком или его лечением.]"
     },
     {
+     "source": "af2589cc",
+     "text": "**Граница применения трансфузии:** пороги компонентов крови при онкологической/серповидноклеточной болезни отличаются от порогов при массивном кровотечении. Используйте `pediatric-blood-transfusion-major-hemorrhage` для дозирования компонентов только при физиологических признаках кровотечения; иначе следуйте гематологическим рекомендациям для конкретного заболевания."
+    },
+    {
+     "source": "e984c24f",
+     "text": "**Согласование подходов к сепсису 2026:** при активной реанимации следуйте `pediatric-sepsis`/SSC 2026, вводя порции 10--20 mL/kg с повторной оценкой; остановитесь при перегрузке и при показаниях усиливайте вазоактивную поддержку/организуйте перевод. Приведенный выше старый онкологический текст RCH 20 mL/kg/40 mL/kg остается сравнением с указанием источника, а не обязательной последовательностью болюсов. Онкологическая гипергидратация не является болюсом при шоке и должна подбираться индивидуально при почечной/сердечной дисфункции или перегрузке жидкостью."
+    },
+    {
+     "source": "17f33d87",
+     "text": "**Граница применения лекарств при конкретном заболевании:** максимум ванкомицина 500 mg по RCH при фебрильной нейтропении отличается от общей педиатрической монографии RCH; сохраняйте онкологическую схему с указанием источника и проводите специализированную оценку/TDM с учетом возраста/функции почек, особенно у младенцев раннего возраста. Расбуриказа противопоказана при дефиците G6PD; не считайте неизвестный статус G6PD отрицательным тестом. Подозрение на TLS требует срочной оценки специалиста; бессимптомная гипокальциемия не является автоматическим показанием к введению кальция. Одна лишь сохраняющаяся лихорадка не оправдывает неизбирательного расширения антибиотикотерапии."
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**Отмена эмпирических антибиотиков при фебрильной нейтропении высокого риска, рандомизированные данные 2026:** в 88 эпизодах (70 детей, три датских центра; интенсивная химиотерапия и ANC <0,5 x10^9/L с ожидаемой длительностью еще не менее 7 дней) без микробиологически подтвержденной инфекции отмена антибиотиков IV после 48 h без лихорадки при клинической стабильности, независимо от числа нейтрофилов, сократила число дней антибиотикотерапии в течение 28 дней по сравнению с продолжением до восстановления нейтрофилов или 10 дней (8,1 против 13,5; разница −4,0, 95% CI −6,0 до −1,9). Серьезные нежелательные явления возникли в 22% против 21%; смертей не было ([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8), аннотация). [Примечание по безопасности, не рекомендация руководства: исследование не обладало достаточной мощностью для редких серьезных событий. Оно касается стационарных пациентов, уже получающих лечение, и никогда не решения о начале: сроки первой дозы выше не меняются. Решение об отмене принимает онкологическая команда, а не отделение неотложной помощи.]"
+    },
+    {
      "source": "5df95374",
      "text": "**3Q-HO02 | Международное педиатрическое руководство по лихорадке и нейтропении 2023 | коррекция и прекращение лечения; решение онкологической команды, а не отделения неотложной помощи | печатные с. 1777-1778 / PDF с. 4-5; 3Q_H02_IPFNG_2023.pdf:** Пациент отвечает на лечение: прекратить двойное покрытие грамотрицательных бактерий или эмпирический гликопептид через 24-72 h, если нет микробиологических оснований продолжать (сильная, умеренное). Стабильный пациент только с сохраняющейся лихорадкой: не расширять антибиотики (сильная, низкое). Сохраняющаяся лихорадка с развитием клинической нестабильности: расширить терапию для охвата резистентных грамотрицательных, грамположительных и анаэробных бактерий (сильная, очень низкое). Хорошее состояние и отсутствие лихорадки не менее 24 h при отрицательных первоначальных посевах крови к 48 h: прекратить, если есть восстановление костного мозга (сильная, низкое); при низком риске рассмотреть прекращение без восстановления костного мозга (условная, умеренное). Пациенты с высоким риском инвазивной грибковой инфекции и длительной фебрильной нейтропенией (96 h или дольше), не отвечающей на антибактериальную терапию широкого спектра: каспофунгин или липосомальный амфотерицин B, если не выбран упреждающий подход (сильная, высокое; доза на этих страницах не напечатана: неисполнимо)."
     },
@@ -515,8 +1047,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "Kapsam: çocuklarda onkoloji/hematoloji acilleri, özellikle ateşli nötropeni, hiperlökositoz/lökostaz, tümör lizis sendromu (TLS), orak hücre hastalığında akut göğüs sendromu/ateş/inme, ağır anemi/trombositopeni ve tedavi komplikasyonları. Tedaviyi yürüten hematoloji/onkoloji ekibiyle erken iletişim kurun, ancak **iletişim kurulmasını beklerken zamana duyarlı ilk tedaviyi geciktirmeyin**."
+    },
+    {
+     "source": "2eef6809",
+     "text": "**Ateşli nötropeni tıbbi bir acildir.** RCH ateşi tek ölçümde >=38,5 °C veya 1 h boyunca süren >=38,0 °C, nötropeniyi ise ANC <500/mm3 veya 48 h içinde <500/mm3 düzeyine düşmesi öngörülen <1000/mm3 olarak tanımlar."
+    },
+    {
+     "source": "c4075e26",
+     "text": "İlk IV antibiyotiği **sepsis/sistemik bozulma varsa 30 min içinde** ve **diğer durumlarda 60 min içinde** verin. Antibiyotik öncesinde kan kültürlerini (uygunsa CVAD lümenleri dahil) yalnızca tedaviyi geciktirmeyecekse alın."
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "RCH klinik olarak stabil hastada ilk seçenek: piperasilin-tazobaktam **100 mg/kg IV her 6 h, en fazla 4 g/doz** (doz piperasilin bileşenine aittir). Yaşamı tehdit etmeyen penisilin alerjisi: sefepim **50 mg/kg IV q8h, en fazla 2 g** tercih edilir veya seftazidim **50 mg/kg IV q8h, en fazla 2 g**."
+    },
+    {
+     "source": "6abc6792",
+     "text": "Ani/yaşamı tehdit eden beta-laktam alerjisi: RCH siprofloksasin **10 mg/kg IV q12h, en fazla 400 mg** ve vankomisin **15 mg/kg IV q6h, en fazla 500 mg** kullanır; terapötik ilaç izlemi yapılır. Yerel direnç ve alerji uzmanlığı da geçerlidir."
+    },
+    {
+     "source": "6834fdbb",
+     "text": "Sistemik bozulma/sepsis, yüksek riskli kanser tedavisi veya hastanede başlayan FN: amikasin **22,5 mg/kg IV q24h** (veya **>10 y ise 18 mg/kg**), en fazla **1,5 g** ekleyin; ilaç düzeyi/böbrek izlemi yapın. Aminoglikozidleri piperasilin tipi penisilinlerle aynı yıkanmamış hattan birlikte infüze etmeyin."
+    },
+    {
+     "source": "fc78a727",
+     "text": "Dirençli Gram pozitif enfeksiyon kuşkusu (enfekte CVAD, selülit, kanıtlanmış Gram pozitif bakteriyemi, ilgili MRSA kolonizasyonu) vankomisin gerektirebilir; **klinik olarak stabil bir çocukta yalnızca süren ateş vankomisin ekleme endikasyonu değildir**. Temel rejimde yoksa karın/perine enfeksiyonu anaerob kapsama gerektirebilir."
+    },
+    {
+     "source": "35fbaac8",
+     "text": "Ateşli nötropenik sepsiste RCH başlangıçta **0,9% serum fizyolojik 20 mL/kg IV <=10 min içinde** kullanır ve her bolustan sonra yeniden değerlendirir; toplam **40 mL/kg** düzeyine kadar ek boluslar kullanılabilir, daha büyük hacimlerden önce kıdemli hekim değerlendirmesi ve perfüzyon düzelmezse erken vazoaktif destek gerekir. Otomatik olarak 40 mL/kg vermek yerine bu eski onkolojiye özgü sıvı yaklaşımını `pediatric-sepsis`/SSC 2026 ile uzlaştırın."
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | Uluslararası Pediatrik Ateş ve Nötropeni Kılavuzu 2023 | kanserli veya hematopoetik hücre nakli yapılan çocuklar | başka bir kılavuzun görüşü, RCH'ye tercih edilmez | dereceler her maddede basılı | basılı s. 1777-1778, 1783 / PDF s. 4-5, 10; 3Q_H02_IPFNG_2023.pdf:** Yüksek risk: antipsödomonal bir beta-laktam, dördüncü kuşak bir sefalosporin veya bir karbapenem ile monoterapi (güçlü, yüksek kalite). Gram negatiflere karşı ikinci bir ilaç veya bir glikopeptit yalnızca klinik olarak stabil değilse, dirençli enfeksiyon kuşkusu varsa veya direnç oranı yüksek merkezlerde ekleyin (güçlü, orta). Santral kateterin tüm lümenlerinden kan kültürü (güçlü, düşük). Akciğer grafisi yalnızca solunum bulgusu veya belirtisi varsa (güçlü, orta). Ateşli ve stabil değil: antibiyotik olabildiğince erken, ideali 1 h dolmadan çok önce (iyi uygulama ifadesi). Düşük risk: ayaktan bakım yalnızca izlem ve takip olanağı varsa düşünülebilir (koşullu, orta). [Notlar: yukarıdaki RCH, yüksek riskli kanser tedavisinde ve hastanede başlayan ateşte stabil çocukta da amikasin ekler; bu kılavuz eklemez. Okunan sayfalarda mg/kg olarak antibiyotik dozu basılı değildir. Yukarıdaki RCH sınırları olan 30 ve 60 min değişmez.]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**Hiperlökositoz:** WCC >100 x10^9/L yüksek sayımlı lösemidir; AML daha düşük sayımlarda (yaklaşık >=50 x10^9/L) lökostaz geliştirebilir. Nörolojik veya solunumsal işlev bozukluğu lökostazı gösterebilir ve onkoloji/PICU/nakil ekibinin acil katılımını gerektirir."
+    },
+    {
+     "source": "e3438620",
+     "text": "Hiperlökositoz destek tedavisi (RCH 2025): **potasyum eklenmemiş 0,9% sodyum klorür + 5% glukoz** ile **125 mL/m2/h veya yaklaşık idamenin iki katı** hızında hiperhidrasyon yapın; FBE/elektrolitler/kalsiyum-magnezyum-fosfat/ürik asidi sık izleyin. Trombositleri **>50 x10^9/L** düzeyinde tutun, koagülopatiyi düzeltin ve rutin eritrosit transfüzyonundan kaçının; artan viskozite lökostazı kötüleştirebilir."
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "Hiperlökositozda eritrositler zorunluysa onkolojiyle görüşün ve küçük alikotlar kullanın; RCH hiperviskozite riskini azaltmak için transfüzyonu yaklaşık **5--10 mL/kg** ile sınırlar. Rasburikaz/allopurinol ve sitoredüksiyon onkoloji tarafından yönlendirilir; hemoliz/methemoglobinemi riski nedeniyle rasburikazdan önce G6PD durumunu kontrol edin."
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**Tümör lizis sendromu:** büyük tümör yükü/yüksek sayımlı hastalıkta kemoterapiden önce öngörün. Potasyum, fosfat, kalsiyum, ürik asit, kreatinin ve ECG izleyin; hiperhidrasyona potasyum eklemekten kaçının. Yaşamı tehdit eden hiperkalemiye/hipokalsemik aritmiye pediatrik elektrolit yoluna göre tedavi verin ve dirençli elektrolit bozukluğu veya böbrek yetmezliğinde nefroloji/PICU'yu erken dahil edin."
     },
     {
      "source": "ac7dbcd8",
@@ -539,8 +1119,20 @@
      "text": "**3Q-HO14 | RCH (son güncelleme Aralık 2025) | Avustralya; çocuklarda mediastinal kitle | derecesiz | basılı s.: web sayfası, sayfa numarası yok / PDF s. 1, 2; 3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf:** **Akut solunumsal kötüleşme riski; çocuk hızla kritik duruma gelebilir.** Stridor veya hışıltı, ortopne, kemik ağrısı, kollaps veya baş dönmesi; perikardiyal efüzyon veya tamponad (dolgun juguler venler, derinden gelen kalp sesleri, düşük kan basıncı); Pemberton belirtisiyle birlikte üst vena kava tıkanıklığı (her iki kol yüzün yanlarına kaldırılır: yüzde konjesyon, siyanoz ve solunum sıkıntısı); organomegali veya lenfadenopati arayın. Çocuğun rahat ettiği pozisyonu seçmesine izin verin ve **onu asla düz yatmaya zorlamayın**. Onkolojisi ve çocuk yoğun bakım ünitesi bulunan üçüncü basamak bir çocuk hastanesine acil nakil düzenleyin. Yan akciğer grafisi; toraks BT'yi yalnızca çocuk rahatça düz yatabiliyorsa düşünün; varsa acil ekokardiyogram ve kardiyoloji görüşü. Yinelenen örneklemeyi önlemek için yeniden kan almadan önce onkolojiyle görüşmeyi düşünün; tetkikler tanı koydurabilen periferik kan akım sitometrisini de içerir. Sedasyon, genel anestezi ve her invaziv işlem havayolu nedeniyle dikkatli planlama gerektirir. Hidrasyon onkolojinin önerisine göre; **onkolojiye danışmadan kortikosteroid vermeyin**. [Güvenlik notu, basılı değil: bu sayfalar ilaç dozu veya havayolu kurtarma sırası vermez: uygulanamaz. Herhangi bir sedasyondan önce kıdemli anesteziyi ve çocuk yoğun bakımını arayın.]"
     },
     {
+     "source": "112ffd94",
+     "text": "**Orak hücre hastalığı:** işlevsel aspleni nedeniyle ateş yüksek risklidir; kültür alın ve orak hücre/ID yoluna göre hızla IV üçüncü kuşak sefalosporin verin. Göğüs ağrısı, hipoksemi veya solunum belirtileri komplike olmayan vazooklüzif ağrı olarak değil, olası **akut göğüs sendromu** olarak tedavi edilmelidir."
+    },
+    {
+     "source": "1cf54054",
+     "text": "Akut göğüs sendromu: oksijen (RCH 2026 hedefi 95% veya üzeri, 3Q-HO13), analjezi, dikkatli hidrasyon ve erken PICU/hematoloji görüşü. Antibiyotikler: iki kılavuz farklıdır ve hiçbiri seçilmemiştir: Fransız kılavuzu 2025 hücre içi bakterilere karşı bir ilaçla piyojen bakterilere karşı bir ilacı birleştirir (3Q-HO07); RCH 2026 pnömoniden güçlü biçimde şüphelenilirse antibiyotikleri değerlendirir ve ateşli her çocuğa IV üçüncü kuşak sefalosporin verir (3Q-HO13). Akciğer hastalığını kötüleştirebileceği için sıvı yüklenmesinden kaçının."
+    },
+    {
      "source": "6c4dd009",
      "text": "Orak hücre hastalığında vazooklüzif ağrı: analjeziyi hızla verin; RCH orak hücre kılavuzunda morfin dozu basmaz. Akut ağrı kılavuzu (Ekim 2024) 0,05 mg/kg IV veya subkutan dozu yalnızca 1-12 ay için, diğer yaşlar için ise farklı dozlar basar: sınırlarıyla birlikte `pediatric-burns` içindeki 3S-BU06 satırına ve pediatrik ağrı yoluna bakın. Hidrasyon övolemiyi geri getirmeli, gelişigüzel aşırı hidrasyona yol açmamalıdır."
+    },
+    {
+     "source": "a5371193",
+     "text": "Orak hücre hastalığında inme/akut nörolojik defisit: acil nörogörüntüleme ve hematoloji/nöroloji görüşü; transfüzyon desteği ve eritrosit değişimi gerekebilir. ABC bozukluklarını tedavi ederken uzman merkeze nakli geciktirmeyin."
     },
     {
      "source": "7063330d",
@@ -571,6 +1163,22 @@
      "text": "**3Q-HO09 | McMaster kılavuzu 2026 | immün trombositopenide kritik kanama | kuşkulu veya doğrulanmış ITP'si, trombositi 20 x10^9/L altında ve kritik kanaması olan çocuklar | basılı s. 5559, 5566-5569 / PDF s. 2, 9-12; 3Q_H12_MCMASTER_PTI_2026.pdf:** Kritik kanama: kritik bölge (kafa içi, omurga içi, görme kaybı yapan göz içi, retroperitoneal, perikardiyal veya kompartman sendromlu kas içi) ya da hemodinamik dengesizlik veya solunumun bozulması. Aşağıdakileri birlikte ve olabildiğince erken verin (güçlü öneriler, düşük veya çok düşük kesinlik): metilprednizolon 30 mg/kg/gün IV, 1 g dozuna kadar (erişkin ve çocuk özetinde 3 gün, s. 5559), VEYA deksametazon 0,6 mg/kg/gün IV 4 gün, en fazla 40 mg/gün; IV immünoglobulin 0,8-1,0 g/kg art arda 1 veya 2 gün; trombosit transfüzyonu (aynı özette en az 1 doz; daha fazlası gerekip gerekmediğini yeniden değerlendirin); traneksamik asit 10-15 mg/kg IV, en fazla 1 g, her 8 h, 1-3 gün; trombopoietin reseptör agonisti (romiplostim 5-10 µg/kg SC), etkisi yaklaşık 5 gün sürede başlar. İmmünoglobulin alternatifi: anti-D 75 µg/kg bir kez, yalnızca Rh pozitif ve asplenik değilse; ölümcül olabilen damar içi hemoliz için kutulu uyarı; yaygın damar içi pıhtılaşma riski; aktif otoimmün hemoliz ve anemide dikkat. Traneksamik asit alternatifi: aminokaproik asit, yükleme dozu 100 mg/kg IV, en fazla 5 g, 1 h içinde, ardından idame veya kanama kontrol altına alınana kadar. Aktive faktör VII: diğer seçeneklerin bulunmadığı veya başarısız olduğu durumlar dışında kullanılmaması önerilir. Acil splenektomi: diğer tedaviler başarısız olduğunda önerilir. [Güvenlik notları: çocuk önerilerinde metilprednizolonun gün sayısı da trombosit dozu da basılı değildir; ikisi de ortak özetten alınmıştır. Okunan sayfalarda çocuklar için aminokaproik asit idame dozu basılı değildir: idame uygulanamaz. Hematüride traneksamik asit tıkayıcı pıhtılara yol açabilir. Kritik kanama yoksa trombosit transfüzyonundan genel olarak kaçınılmalıdır. Hemen hematolojiyi arayın; bu satır komplike olmayan trombositopeni ya da kanserin veya tedavisinin yol açtığı trombositopeni için değildir.]"
     },
     {
+     "source": "af2589cc",
+     "text": "**Transfüzyon sınırı:** onkoloji/orak hücre hastalığında kan bileşeni eşikleri majör kanamadan farklıdır. Bileşen dozlaması için `pediatric-blood-transfusion-major-hemorrhage` yolunu yalnızca kanama fizyolojisi varsa kullanın; aksi halde hastalığa özgü hematoloji rehberliğini izleyin."
+    },
+    {
+     "source": "e984c24f",
+     "text": "**2026 sepsis uzlaştırması:** aktif resüsitasyonda `pediatric-sepsis`/SSC 2026 yolunu 10--20 mL/kg alikotlar ve yeniden değerlendirme ile izleyin; yüklenmede durun ve endikeyse vazoaktif tedaviyi/nakli artırın. Yukarıdaki eski RCH onkoloji 20 mL/kg/40 mL/kg metni kaynağı belirtilmiş bir karşılaştırma olarak kalır, zorunlu bolus sırası değildir. Onkolojik hiperhidrasyon şok bolusu değildir ve böbrek/kalp işlev bozukluğu veya sıvı yüklenmesinde bireyselleştirilmelidir."
+    },
+    {
+     "source": "17f33d87",
+     "text": "**Hastalığa özgü ilaç sınırı:** RCH ateşli nötropeni vankomisin üst sınırı 500 mg, genel RCH pediatrik monografından farklıdır; kaynağı belirtilmiş onkoloji rejimini koruyun ve özellikle küçük bebeklerde yaşa/böbreğe özgü uzman/TDM değerlendirmesi kullanın. Rasburikaz G6PD eksikliğinde kontrendikedir; bilinmeyen G6PD durumunu negatif test gibi değerlendirmeyin. TLS kuşkusu acil uzman değerlendirmesi gerektirir; asemptomatik hipokalsemi otomatik kalsiyum replasmanı endikasyonu değildir. Yalnızca süren ateş gelişigüzel antibiyotik genişletmesini haklı çıkarmaz."
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**Yüksek riskli ateşli nötropenide ampirik antibiyotiklerin kesilmesi, randomize kanıt 2026:** mikrobiyolojik olarak belgelenmiş enfeksiyonu olmayan 88 epizotta (70 çocuk, üç Danimarka merkezi; yoğun kemoterapi ve en az 7 gün daha sürmesi beklenen ANC <0,5 x10^9/L), nötrofil sayısı ne olursa olsun 48 h ateşsizlik ve klinik stabiliteden sonra IV antibiyotiklerin kesilmesi, nötrofil düzelmesine veya 10 gün dolana kadar sürdürmeye kıyasla 28 gün içindeki antibiyotik günlerini azalttı (8,1 karşısında 13,5; fark −4,0, 95% CI −6,0 ila −1,9). Ciddi advers olaylar 22% karşısında 21% görüldü; ölüm olmadı ([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8), özet). [Güvenlik notu, kılavuz önerisi değildir: nadir ciddi olaylar için yeterli istatistiksel gücü yoktur. Zaten tedavi alan yatan hastalarla ilgilidir ve başlama kararıyla asla ilgili değildir: yukarıdaki ilk doz zamanlaması değişmez. Kesme kararını acil servis değil, onkoloji ekibi verir.]"
+    },
+    {
      "source": "5df95374",
      "text": "**3Q-HO02 | Uluslararası Pediatrik Ateş ve Nötropeni Kılavuzu 2023 | tedaviyi ayarlama ve kesme; acil servisin değil onkoloji ekibinin kararı | basılı s. 1777-1778 / PDF s. 4-5; 3Q_H02_IPFNG_2023.pdf:** Yanıt veren hasta: sürdürmek için mikrobiyolojik neden yoksa çift Gram negatif kapsamı veya ampirik glikopeptidi 24-72 h sonra kesin (güçlü, orta). Yalnızca süren ateşi olan stabil hasta: antibiyotiği genişletmeyin (güçlü, düşük). Ateşi süren ve klinik olarak dengesizleşen hasta: dirençli Gram negatif, Gram pozitif ve anaerop bakterileri kapsayacak biçimde genişletin (güçlü, çok düşük). İyi durumda, en az 24 h ateşsiz ve başlangıçta alınan kan kültürleri 48 h sonunda negatif: kemik iliği toparlanması varsa kesin (güçlü, düşük); düşük riskte, kemik iliği toparlanması olmadan kesmeyi düşünün (koşullu, orta). İnvaziv mantar hastalığı riski yüksek olan ve geniş spektrumlu antibakteriyel tedaviye yanıt vermeyen uzamış febril nötropenili (96 h veya daha uzun) hastalar: önleyici (pre-emptif) yaklaşım seçilmedikçe kaspofungin veya lipozomal amfoterisin B (güçlü, yüksek; bu sayfalarda doz basılı değil: uygulanamaz)."
     },
@@ -587,8 +1195,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "Cakupan: kegawatdaruratan onkologi/hematologi pada anak, terutama neutropenia demam, hiperleukositosis/leukostasis, sindrom lisis tumor (SLT), sindrom dada akut/demam/stroke pada penyakit sel sabit, anemia/trombositopenia berat dan komplikasi pengobatan. Hubungi tim hematologi/onkologi yang merawat sejak awal, tetapi **jangan menunda pengobatan pertama yang mendesak sambil menunggu kontak**."
+    },
+    {
+     "source": "2eef6809",
+     "text": "**Neutropenia demam adalah kegawatdaruratan medis.** RCH mendefinisikan demam sebagai satu kali suhu >=38,5 °C atau >=38,0 °C yang menetap selama 1 h, dan neutropenia sebagai ANC <500/mm3 atau <1000/mm3 dengan perkiraan turun menjadi <500/mm3 dalam 48 h."
+    },
+    {
+     "source": "c4075e26",
+     "text": "Berikan antibiotik IV pertama **dalam 30 min bila ada sepsis/gangguan sistemik** dan **dalam 60 min pada keadaan lain**. Ambil kultur darah (termasuk lumen CVAD jika berlaku) sebelum antibiotik hanya jika tidak menunda pengobatan."
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "Pilihan pertama RCH pada pasien stabil secara klinis: piperasilin-tazobaktam **100 mg/kg IV setiap 6 h, maksimal 4 g/dosis** (dosis merujuk pada komponen piperasilin). Alergi penisilin yang tidak mengancam nyawa: sefepim **50 mg/kg IV q8h, maksimal 2 g** lebih dipilih, atau seftazidim **50 mg/kg IV q8h, maksimal 2 g**."
+    },
+    {
+     "source": "6abc6792",
+     "text": "Alergi beta-laktam segera/mengancam nyawa: RCH menggunakan siprofloksasin **10 mg/kg IV q12h, maksimal 400 mg** ditambah vankomisin **15 mg/kg IV q6h, maksimal 500 mg**, dengan pemantauan kadar obat terapeutik. Keahlian setempat mengenai resistensi/alergi tetap berlaku."
+    },
+    {
+     "source": "6834fdbb",
+     "text": "Gangguan sistemik/sepsis, pengobatan kanker berisiko tinggi atau FN yang timbul saat rawat inap: tambahkan amikasin **22,5 mg/kg IV q24h** (atau **18 mg/kg jika >10 y**), maksimal **1,5 g**, dengan pemantauan kadar obat/fungsi ginjal. Jangan menginfus aminoglikosida bersamaan melalui jalur yang sama tanpa dibilas dengan penisilin jenis piperasilin."
+    },
+    {
+     "source": "fc78a727",
+     "text": "Kecurigaan infeksi Gram positif resisten (CVAD terinfeksi, selulitis, bakteremia Gram positif terbukti, kolonisasi MRSA yang relevan) dapat memerlukan vankomisin; **demam menetap saja pada anak yang stabil secara klinis bukan indikasi penambahan vankomisin**. Infeksi abdomen/perineum dapat memerlukan cakupan anaerob bila rejimen dasar tidak memilikinya."
+    },
+    {
+     "source": "35fbaac8",
+     "text": "Pada sepsis neutropenia demam, RCH menggunakan awal **salin 0,9% 20 mL/kg IV selama <=10 min**, dengan penilaian ulang setelah setiap bolus; bolus tambahan dapat digunakan hingga kumulatif **40 mL/kg**, dengan peninjauan dokter senior sebelum volume lebih besar dan dukungan vasoaktif dini bila perfusi tidak membaik. Selaraskan pendekatan cairan khusus onkologi yang lebih lama ini dengan `pediatric-sepsis`/SSC 2026, jangan otomatis memberikan 40 mL/kg."
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | Pedoman Internasional Demam dan Neutropenia Pediatrik 2023 | anak dengan kanker atau transplantasi sel hematopoietik | posisi pedoman lain, tidak dipilih di atas RCH | derajat tercetak pada tiap butir | hlm. tercetak 1777-1778, 1783 / PDF hlm. 4-5, 10; 3Q_H02_IPFNG_2023.pdf:** Risiko tinggi: monoterapi dengan beta-laktam antipseudomonas, sefalosporin generasi keempat atau karbapenem (kuat, kualitas tinggi). Tambahkan obat kedua untuk Gram negatif atau glikopeptida hanya bila klinis tidak stabil, bila dicurigai infeksi resisten, atau di pusat dengan tingkat resistensi tinggi (kuat, sedang). Kultur darah dari semua lumen kateter sentral (kuat, rendah). Foto toraks hanya bila ada tanda atau gejala pernapasan (kuat, sedang). Demam dan tidak stabil: antibiotik sesegera mungkin, idealnya jauh lebih cepat dari 1 h (pernyataan praktik baik). Risiko rendah: rawat jalan hanya dapat dipertimbangkan bila ada sarana pemantauan dan tindak lanjut (kondisional, sedang). [Catatan: RCH di atas juga menambahkan amikasin pada pengobatan kanker risiko tinggi dan demam yang muncul di rumah sakit pada anak stabil; pedoman ini tidak. Pada halaman yang dibaca tidak tercetak dosis antibiotik dalam mg/kg. Batas RCH 30 dan 60 min di atas tidak berubah.]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**Hiperleukositosis:** WCC >100 x10^9/L adalah leukemia dengan hitung tinggi; AML dapat mengalami leukostasis pada hitung lebih rendah (sekitar >=50 x10^9/L). Gangguan neurologis atau pernapasan dapat menunjukkan leukostasis dan memerlukan keterlibatan segera onkologi/PICU/tim transportasi."
+    },
+    {
+     "source": "e3438620",
+     "text": "Perawatan suportif hiperleukositosis (RCH 2025): hiperhidrasi dengan kecepatan **125 mL/m2/h atau sekitar dua kali pemeliharaan** menggunakan **natrium klorida 0,9% + glukosa 5% tanpa tambahan kalium**; sering pantau FBE/elektrolit/kalsium-magnesium-fosfat/asam urat. Pertahankan trombosit **>50 x10^9/L**, koreksi koagulopati dan hindari transfusi eritrosit rutin karena peningkatan viskositas dapat memperburuk leukostasis."
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "Jika eritrosit sangat diperlukan pada hiperleukositosis, diskusikan dengan onkologi dan gunakan alikuot kecil; RCH membatasi transfusi sekitar **5--10 mL/kg** untuk mengurangi risiko hiperviskositas. Rasburikase/alopurinol dan sitoreduksi diarahkan oleh onkologi; periksa status G6PD sebelum rasburikase karena risiko hemolisis/methemoglobinemia."
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**Sindrom lisis tumor:** antisipasi sebelum kemoterapi pada penyakit dengan massa besar/hitung tinggi. Pantau kalium, fosfat, kalsium, asam urat, kreatinin dan ECG; hindari penambahan kalium pada hiperhidrasi. Tangani hiperkalemia/aritmia hipokalsemik yang mengancam nyawa menggunakan alur elektrolit pediatrik dan libatkan nefrologi/PICU sejak awal untuk gangguan elektrolit refrakter atau gagal ginjal."
     },
     {
      "source": "ac7dbcd8",
@@ -611,8 +1267,20 @@
      "text": "**3Q-HO14 | RCH (pembaruan terakhir Desember 2025) | Australia; massa mediastinum pada anak | tanpa derajat | hlm. tercetak: halaman web, tanpa nomor halaman / PDF hlm. 1, 2; 3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf:** **Risiko perburukan napas akut; anak dapat cepat menjadi kritis.** Cari stridor atau mengi, ortopnea, nyeri tulang, kolaps atau pusing; efusi perikardium atau tamponade (vena jugularis melebar, bunyi jantung redup, tekanan darah rendah); obstruksi vena kava superior, dengan tanda Pemberton (kedua lengan diangkat ke sisi wajah: kongesti wajah, sianosis dan distres napas); organomegali atau pembesaran kelenjar getah bening. Biarkan anak memilih posisi yang nyaman dan **jangan pernah memaksanya berbaring telentang datar**. Atur pemindahan segera ke rumah sakit anak tersier dengan onkologi dan PICU. Foto toraks lateral; pertimbangkan CT toraks, hanya bila anak dapat berbaring telentang datar dengan nyaman; ekokardiogram segera dan pendapat kardiologi bila tersedia. Pertimbangkan untuk berdiskusi dengan onkologi sebelum mengambil darah lagi, agar tidak perlu mengulang pengambilan; pemeriksaan darah mencakup sitometri alir darah tepi, yang dapat bersifat diagnostik. Sedasi, anestesi umum dan setiap tindakan invasif memerlukan perencanaan cermat karena jalan napas. Hidrasi sesuai saran onkologi; **jangan beri kortikosteroid tanpa berkonsultasi dengan onkologi**. [Catatan keselamatan, tidak tercetak: halaman ini tidak memberi dosis obat maupun urutan penyelamatan jalan napas: tidak dapat dijalankan. Panggil dokter anestesi senior dan PICU sebelum sedasi apa pun.]"
     },
     {
+     "source": "112ffd94",
+     "text": "**Penyakit sel sabit:** demam berisiko tinggi karena asplenia fungsional; ambil kultur dan segera berikan sefalosporin generasi ketiga IV sesuai alur sel sabit/ID. Nyeri dada, hipoksemia atau gejala pernapasan harus ditangani sebagai kemungkinan **sindrom dada akut**, bukan nyeri vaso-oklusif tanpa komplikasi."
+    },
+    {
+     "source": "1cf54054",
+     "text": "Sindrom dada akut: oksigen (target RCH 2026 95% atau lebih, 3Q-HO13), analgesia, hidrasi hati-hati dan masukan dini PICU/hematologi. Antibiotik: kedua pedoman berbeda dan tidak satu pun dipilih: pedoman Prancis 2025 menggabungkan satu obat terhadap bakteri intraseluler dengan satu obat terhadap bakteri piogenik (3Q-HO07); RCH 2026 mempertimbangkan antibiotik jika pneumonia sangat dicurigai dan memberikan sefalosporin generasi ketiga IV kepada setiap anak demam (3Q-HO13). Hindari kelebihan cairan karena dapat memperburuk penyakit paru."
+    },
+    {
      "source": "6c4dd009",
      "text": "Nyeri vaso-oklusif pada penyakit sel sabit: segera beri analgesia; RCH tidak mencetak dosis morfin dalam pedoman penyakit sel sabitnya. Pedoman nyeri akutnya (Oktober 2024) mencetak 0,05 mg/kg IV atau subkutan hanya untuk 1-12 bulan, dan dosis berbeda untuk usia lain: lihat 3S-BU06 di `pediatric-burns`, dengan batas-batasnya, dan jalur nyeri pediatrik. Hidrasi harus memulihkan euvolemia, bukan menimbulkan kelebihan hidrasi tanpa pertimbangan."
+    },
+    {
+     "source": "a5371193",
+     "text": "Stroke sel sabit/defisit neurologis akut: pencitraan saraf segera dan masukan hematologi/neurologi; dukungan transfusi dan pertukaran eritrosit mungkin diperlukan. Jangan menunda transfer spesialis saat menangani kelainan ABC."
     },
     {
      "source": "7063330d",
@@ -643,6 +1311,22 @@
      "text": "**3Q-HO09 | Pedoman McMaster 2026 | perdarahan kritis pada trombositopenia imun | anak dengan ITP yang dicurigai atau terkonfirmasi, trombosit di bawah 20 x10^9/L dan perdarahan kritis | hlm. tercetak 5559, 5566-5569 / PDF hlm. 2, 9-12; 3Q_H12_MCMASTER_PTI_2026.pdf:** Perdarahan kritis: lokasi kritis (intrakranial, intraspinal, intraokular dengan kehilangan penglihatan, retroperitoneal, perikardial, atau intramuskular dengan sindrom kompartemen), atau ketidakstabilan hemodinamik atau gangguan pernapasan. Berikan yang berikut secara kombinasi dan sesegera mungkin (rekomendasi kuat, kepastian rendah atau sangat rendah): metilprednisolon 30 mg/kg/hari IV, hingga 1 g (selama 3 hari dalam ringkasan untuk dewasa dan anak, hlm. 5559), ATAU deksametason 0,6 mg/kg/hari IV selama 4 hari, maksimum 40 mg/hari; imunoglobulin IV 0,8-1,0 g/kg selama 1 atau 2 hari berturut-turut; transfusi trombosit (sedikitnya 1 dosis dalam ringkasan yang sama; nilai ulang apakah perlu lagi); asam traneksamat 10-15 mg/kg IV, maksimum 1 g, setiap 8 h selama 1-3 hari; agonis reseptor trombopoietin (romiplostim 5-10 µg/kg SC), yang efeknya memerlukan sekitar 5 hari. Alternatif untuk imunoglobulin: anti-D 75 µg/kg sekali, hanya bila Rh positif dan tidak asplenik; peringatan khusus hemolisis intravaskular, yang dapat berakibat fatal; risiko koagulasi intravaskular diseminata; hati-hati pada hemolisis autoimun aktif dan anemia. Alternatif untuk asam traneksamat: asam aminokaproat, dosis muatan 100 mg/kg IV, maksimum 5 g, selama 1 h, lalu rumatan atau sampai perdarahan terkendali. Faktor VII teraktivasi: disarankan tidak digunakan, kecuali pilihan lain tidak ada atau gagal. Splenektomi segera: disarankan bila pengobatan lain gagal. [Catatan keselamatan: rekomendasi untuk anak tidak mencetak jumlah hari metilprednisolon maupun dosis trombosit; keduanya berasal dari ringkasan bersama. Tidak ada dosis rumatan asam aminokaproat untuk anak yang tercetak pada halaman yang dibaca: rumatan tidak dapat dijalankan. Pada hematuria, asam traneksamat dapat menyebabkan bekuan yang menyumbat. Tanpa perdarahan kritis, transfusi trombosit umumnya sebaiknya dihindari. Segera hubungi hematologi; baris ini bukan untuk trombositopenia tanpa komplikasi atau trombositopenia akibat kanker atau pengobatannya.]"
     },
     {
+     "source": "af2589cc",
+     "text": "**Batas transfusi:** ambang komponen darah pada onkologi/penyakit sel sabit berbeda dari perdarahan masif. Gunakan `pediatric-blood-transfusion-major-hemorrhage` untuk dosis komponen hanya bila terdapat fisiologi perdarahan; jika tidak, ikuti panduan hematologi khusus penyakit."
+    },
+    {
+     "source": "e984c24f",
+     "text": "**Penyelarasan sepsis 2026:** untuk resusitasi aktif ikuti `pediatric-sepsis`/SSC 2026 dengan alikuot 10--20 mL/kg dan penilaian ulang; hentikan bila terjadi kelebihan cairan dan tingkatkan vasoaktif/transfer bila diindikasikan. Teks onkologi RCH lama 20 mL/kg/40 mL/kg di atas tetap sebagai pembanding dengan sumbernya, bukan urutan bolus wajib. Hiperhidrasi onkologi bukan bolus untuk syok dan harus disesuaikan pada disfungsi ginjal/jantung atau kelebihan cairan."
+    },
+    {
+     "source": "17f33d87",
+     "text": "**Batas obat khusus penyakit:** batas maksimum vankomisin 500 mg RCH untuk neutropenia demam berbeda dari monografi pediatrik umum RCH; pertahankan rejimen onkologi beserta sumbernya dan gunakan peninjauan spesialis/TDM sesuai usia/fungsi ginjal, terutama pada bayi kecil. Rasburikase dikontraindikasikan pada defisiensi G6PD; jangan anggap status G6PD yang tidak diketahui sebagai hasil tes negatif. Kecurigaan SLT memerlukan penilaian spesialis segera; hipokalsemia tanpa gejala bukan indikasi otomatis penggantian kalsium. Demam menetap saja tidak membenarkan eskalasi antibiotik secara sembarangan."
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**Penghentian antibiotik empiris pada neutropenia demam berisiko tinggi, bukti acak 2026:** pada 88 episode (70 anak, tiga pusat di Denmark; kemoterapi intensif dan ANC <0,5 x10^9/L yang diperkirakan berlangsung setidaknya 7 hari lagi) tanpa infeksi yang terdokumentasi secara mikrobiologis, penghentian antibiotik IV setelah 48 h tanpa demam dan dengan stabilitas klinis, berapa pun jumlah neutrofil, mengurangi hari penggunaan antibiotik dalam 28 hari dibandingkan melanjutkan hingga pemulihan neutrofil atau 10 hari (8,1 dibandingkan 13,5; selisih −4,0, 95% CI −6,0 hingga −1,9). Kejadian merugikan serius terjadi pada 22% dibandingkan 21%; tidak ada kematian ([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8), abstrak). [Catatan keamanan, bukan rekomendasi pedoman: tidak memiliki kekuatan statistik untuk kejadian serius yang jarang. Ini menyangkut pasien rawat inap yang sudah menjalani pengobatan dan tidak pernah menyangkut keputusan memulai: waktu dosis pertama di atas tidak berubah. Penghentian diputuskan oleh tim onkologi, bukan di unit gawat darurat.]"
+    },
+    {
      "source": "5df95374",
      "text": "**3Q-HO02 | Pedoman Internasional Demam dan Neutropenia Pediatrik 2023 | menyesuaikan dan menghentikan pengobatan; keputusan tim onkologi, bukan keputusan unit gawat darurat | hlm. tercetak 1777-1778 / PDF hlm. 4-5; 3Q_H02_IPFNG_2023.pdf:** Pasien yang merespons: hentikan cakupan ganda Gram negatif atau glikopeptida empiris setelah 24-72 h bila tidak ada alasan mikrobiologis untuk melanjutkan (kuat, sedang). Pasien stabil dengan demam menetap saja: jangan perluas antibiotik (kuat, rendah). Demam menetap dan menjadi tidak stabil secara klinis: perluas untuk mencakup bakteri Gram negatif resistan, Gram positif dan anaerob (kuat, sangat rendah). Baik dan bebas demam sedikitnya 24 h dengan kultur darah awal negatif pada 48 h: hentikan bila ada pemulihan sumsum tulang (kuat, rendah); pada risiko rendah, pertimbangkan menghentikan tanpa pemulihan sumsum tulang (kondisional, sedang). Pasien berisiko tinggi penyakit jamur invasif dengan neutropenia febril berkepanjangan (96 h atau lebih) yang tidak merespons terapi antibakteri spektrum luas: kaspofungin atau amfoterisin B liposomal kecuali dipilih pendekatan pre-emptif (kuat, tinggi; tidak ada dosis tercetak pada halaman ini: tidak dapat dijalankan)."
     },
@@ -659,8 +1343,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "対象：小児の腫瘍・血液疾患の救急、特に発熱性好中球減少症、白血球過多症／白血球うっ滞、腫瘍崩壊症候群（TLS）、鎌状赤血球症の急性胸部症候群／発熱／脳卒中、重度の貧血／血小板減少症、および治療合併症。担当の血液内科／腫瘍科チームに早期に連絡するが、**連絡を待つ間に、時間が重要な初回治療を遅らせない**。"
+    },
+    {
+     "source": "2eef6809",
+     "text": "**発熱性好中球減少症は救急疾患である。** RCH は発熱を単回の体温 >=38.5 °C または >=38.0 °C が 1 h 持続すること、好中球減少を ANC <500/mm3 または <1000/mm3 で 48 h 以内に <500/mm3 へ低下すると予測されることと定義する。"
+    },
+    {
+     "source": "c4075e26",
+     "text": "初回 IV 抗菌薬を、**敗血症／全身状態の悪化がある場合は 30 min 以内に**、**それ以外は 60 min 以内に**投与する。治療を遅らせない場合に限り、抗菌薬投与前に血液培養を採取する（該当する場合は CVAD の各ルーメンを含む）。"
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "臨床的に安定している場合の RCH 第一選択：ピペラシリン・タゾバクタム **100 mg/kg IV 6 h ごと、最大 4 g/回**（用量はピペラシリン成分を指す）。生命を脅かさないペニシリンアレルギー：セフェピム **50 mg/kg IV q8h、最大 2 g** を優先、またはセフタジジム **50 mg/kg IV q8h、最大 2 g**。"
+    },
+    {
+     "source": "6abc6792",
+     "text": "即時型／生命を脅かすベータラクタムアレルギー：RCH はシプロフロキサシン **10 mg/kg IV q12h、最大 400 mg** とバンコマイシン **15 mg/kg IV q6h、最大 500 mg** を併用し、薬物治療モニタリングを行う。地域の耐性状況とアレルギーの専門知識も引き続き適用する。"
+    },
+    {
+     "source": "6834fdbb",
+     "text": "全身状態の悪化／敗血症、高リスクのがん治療、または院内発症の FN：アミカシン **22.5 mg/kg IV q24h**（または **>10 y なら 18 mg/kg**）、最大 **1.5 g** を追加し、血中濃度／腎機能をモニタリングする。アミノグリコシドをピペラシリン系ペニシリンと同じ、フラッシュしていないラインから同時注入しない。"
+    },
+    {
+     "source": "fc78a727",
+     "text": "耐性グラム陽性菌感染が疑われる場合（感染した CVAD、蜂窩織炎、証明されたグラム陽性菌菌血症、関連する MRSA 保菌）はバンコマイシンが必要なことがある；**臨床的に安定した小児では発熱の持続だけではバンコマイシン追加の適応にならない**。腹部／会陰部感染では基本レジメンに嫌気性菌へのカバーがなければ追加が必要なことがある。"
+    },
+    {
+     "source": "35fbaac8",
+     "text": "発熱性好中球減少症の敗血症では、RCH は初期に **0.9% 生理食塩水 20 mL/kg IV を <=10 min で**投与し、各ボーラス後に再評価する；累積 **40 mL/kg** まで追加ボーラスを使用でき、さらに多い量の前に上級医が評価し、灌流が改善しなければ早期に血管作動薬で支援する。この従来の腫瘍科固有の輸液方針は、40 mL/kg を自動的に投与するのではなく `pediatric-sepsis`/SSC 2026 と整合させる。"
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | 国際小児発熱・好中球減少ガイドライン 2023 | がんまたは造血細胞移植の小児 | 別のガイドラインの立場。RCH より優先しない | グレードは各項目に印刷 | 印刷 p. 1777-1778, 1783 / PDF p. 4-5, 10; 3Q_H02_IPFNG_2023.pdf:** 高リスク：抗緑膿菌ベータラクタム、第四世代セファロスポリン、またはカルバペネムの単剤療法（強い、質は高い）。第二のグラム陰性菌用薬またはグリコペプチドの追加は、臨床的に不安定な場合、耐性菌感染が疑われる場合、または耐性率の高い施設に限る（強い、中等度）。中心静脈カテーテルの全ルーメンから血液培養（強い、低い）。胸部 X 線は呼吸器の徴候または症状がある場合のみ（強い、中等度）。発熱して不安定：抗菌薬をできるだけ早く、理想的には 1 h よりはるかに早く（良好な実践に関する声明）。低リスク：外来診療は、監視と追跡の体制がある場合にのみ考慮できる（条件付き、中等度）。[注記：上記 RCH は、安定した小児でも高リスクのがん治療中や院内発症の発熱にアミカシンを加える；本ガイドラインは加えない。読んだページには mg/kg での抗菌薬用量は印刷されていない。上記 RCH の 30 および 60 min の期限は変わらない。]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**白血球過多症：** WCC >100 x10^9/L は高白血球数の白血病である；AML ではより低い数（およそ >=50 x10^9/L）で白血球うっ滞が起こりうる。神経または呼吸機能障害は白血球うっ滞を示す可能性があり、腫瘍科／PICU／搬送チームの緊急の関与が必要である。"
+    },
+    {
+     "source": "e3438620",
+     "text": "白血球過多症の支持療法（RCH 2025）：**カリウム無添加の 0.9% 塩化ナトリウム + 5% ブドウ糖**を用いて **125 mL/m2/h または維持量の約二倍**で過剰輸液する；FBE／電解質／カルシウム・マグネシウム・リン酸／尿酸を頻回に監視する。血小板を **>50 x10^9/L** に維持し、凝固障害を補正し、粘稠度の上昇が白血球うっ滞を悪化させうるためルーチンの赤血球輸血を避ける。"
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "白血球過多症で赤血球が不可欠な場合は腫瘍科と相談し、少量ずつ投与する；RCH は過粘稠のリスクを減らすため輸血を約 **5--10 mL/kg** に制限する。ラスブリカーゼ／アロプリノールと細胞減少療法は腫瘍科の指示による；溶血／メトヘモグロビン血症のリスクがあるためラスブリカーゼの前に G6PD の状態を確認する。"
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**腫瘍崩壊症候群：** 腫瘍量が多い／血球数が高い疾患では化学療法前から予測する。カリウム、リン酸、カルシウム、尿酸、クレアチニン、ECG を監視し、過剰輸液にカリウムを加えない。生命を脅かす高カリウム血症／低カルシウム血症による不整脈を小児電解質パスに従って治療し、難治性電解質異常または腎不全では腎臓内科／PICU を早期に関与させる。"
     },
     {
      "source": "ac7dbcd8",
@@ -683,8 +1415,20 @@
      "text": "**3Q-HO14 | RCH（最終更新 2025 年十二月） | オーストラリア；小児の縦隔腫瘤 | グレードなし | 印刷 p.: ウェブページ、ページ番号なし / PDF p. 1, 2; 3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf:** **急性の呼吸状態悪化のリスクがあり、小児は急速に重篤になりうる。** 吸気性喘鳴または呼気性喘鳴、起坐呼吸、骨痛、虚脱、めまい；心嚢液貯留または心タンポナーデ（頸静脈怒張、心音減弱、低血圧）；Pemberton 徴候を伴う上大静脈閉塞（両腕を顔の両側まで挙げると、顔面のうっ血、チアノーゼ、呼吸窮迫）；臓器腫大またはリンパ節腫大を探す。小児に楽な姿勢を選ばせ、**決して無理に平らに寝かせない**。腫瘍科と小児集中治療室のある三次小児病院への緊急転送を手配する。胸部側面 X 線；胸部 CT は、小児が楽に平らに寝られる場合に限り検討する；可能なら緊急の心エコーと循環器科の意見。採血の繰り返しを避けるため、追加の採血の前に腫瘍科との相談を検討する；検査には末梢血フローサイトメトリーが含まれ、診断につながることがある。気道の問題があるため、鎮静、全身麻酔、すべての侵襲的手技は慎重な計画を要する。補液は腫瘍科の助言に従う；**腫瘍科に相談せずにコルチコステロイドを使わない**。[安全上の注記、印刷なし：これらのページに薬の用量も気道救済の手順もない：実行不可。どのような鎮静でも、その前に上級の麻酔科医と小児集中治療室を呼ぶ。]"
     },
     {
+     "source": "112ffd94",
+     "text": "**鎌状赤血球症：** 機能的無脾症のため発熱は高リスクである；培養を採取し、鎌状赤血球症／感染症パスに従って第三世代セファロスポリンを速やかに IV 投与する。胸痛、低酸素血症または呼吸器症状は、合併症のない血管閉塞性疼痛ではなく、**急性胸部症候群**の可能性として治療する。"
+    },
+    {
+     "source": "1cf54054",
+     "text": "急性胸部症候群：酸素（RCH 2026 の目標は 95% 以上、3Q-HO13）、鎮痛、慎重な輸液、早期の PICU／血液内科の意見。抗菌薬については二つのガイドラインが異なり、どちらも選択されていない：フランスの 2025 年ガイドラインは細胞内寄生菌に対する薬と化膿菌に対する薬を一つずつ併用する（3Q-HO07）；RCH 2026 は肺炎が強く疑われる場合に抗菌薬を考慮し、発熱した小児全員に第三世代セファロスポリンを IV 投与する（3Q-HO13）。肺疾患を悪化させうるため輸液過剰を避ける。"
+    },
+    {
      "source": "6c4dd009",
      "text": "鎌状赤血球症の血管閉塞性疼痛：速やかに鎮痛する；RCH は鎌状赤血球症のガイドラインにモルヒネの用量を印刷していない。急性疼痛ガイドライン（2024 年十月）は 0.05 mg/kg IV または皮下を 1-12 か月にのみ印刷し、ほかの年齢には異なる用量を印刷している：`pediatric-burns` の 3S-BU06 とその上限、および小児疼痛経路を参照。補液は正常な循環血液量を回復させるためのもので、無差別な過剰輸液にしてはならない。"
+    },
+    {
+     "source": "a5371193",
+     "text": "鎌状赤血球症の脳卒中／急性神経障害：緊急の神経画像検査と血液内科／神経内科の意見；輸血による支援と赤血球交換が必要な場合がある。ABC の異常を治療する間、専門施設への搬送を遅らせない。"
     },
     {
      "source": "7063330d",
@@ -715,6 +1459,22 @@
      "text": "**3Q-HO09 | McMaster ガイドライン 2026 | 免疫性血小板減少症の危機的出血 | ITP が疑われるか確定し、血小板 20 x10^9/L 未満で危機的出血のある小児 | 印刷 p. 5559, 5566-5569 / PDF p. 2, 9-12; 3Q_H12_MCMASTER_PTI_2026.pdf:** 危機的出血：危機的部位（頭蓋内、脊柱管内、視力低下を伴う眼内、後腹膜、心膜、またはコンパートメント症候群を伴う筋肉内）、あるいは血行動態の不安定または呼吸障害。以下を併用し、できるだけ早く投与する（強い推奨、確実性は低いまたは非常に低い）：メチルプレドニゾロン 30 mg/kg/日 IV、1 g まで（成人と小児の要約では 3 日間、p. 5559）、またはデキサメタゾン 0.6 mg/kg/日 IV を 4 日間、最大 40 mg/日；免疫グロブリン IV 0.8-1.0 g/kg を連続 1 または 2 日；血小板輸血（同じ要約では少なくとも 1 用量；追加の必要性を再評価する）；トラネキサム酸 10-15 mg/kg IV、最大 1 g、8 h ごとに 1-3 日間；トロンボポエチン受容体作動薬（ロミプロスチム 5-10 µg/kg SC）、効果まで約 5 日かかる。免疫グロブリンの代替：抗 D 75 µg/kg を一回、Rh 陽性で無脾でない場合のみ；致死的となりうる血管内溶血の枠組み警告あり；播種性血管内凝固のリスク；活動性の自己免疫性溶血と貧血があれば慎重に。トラネキサム酸の代替：アミノカプロン酸、負荷用量 100 mg/kg IV、最大 5 g、1 h で、その後は維持投与または出血が制御されるまで。活性化第 VII 因子：他の選択肢がないか無効な場合を除き、使用しないことが提案される。緊急脾摘：他の治療が無効な場合に提案される。[安全上の注記：小児の推奨にはメチルプレドニゾロンの日数も血小板の用量も印刷されていない；どちらも共通の要約による。読んだページに小児のアミノカプロン酸維持量は印刷されていない：維持投与は実行不可。血尿があると、トラネキサム酸は閉塞性の血塊を起こしうる。危機的出血がなければ、血小板輸血は一般に避けるべきである。直ちに血液内科に連絡する；この行は合併症のない血小板減少症や、がんまたはその治療による血小板減少症のためのものではない。]"
     },
     {
+     "source": "af2589cc",
+     "text": "**輸血の境界：** 腫瘍疾患／鎌状赤血球症の血液成分の閾値は大量出血のものと異なる。出血の病態がある場合に限り血液成分の投与量を `pediatric-blood-transfusion-major-hemorrhage` に従わせ、それ以外は疾患固有の血液内科の指針に従う。"
+    },
+    {
+     "source": "e984c24f",
+     "text": "**2026 年の敗血症との整合：** 積極的な蘇生では `pediatric-sepsis`/SSC 2026 に従い 10--20 mL/kg ずつ投与して再評価する；過負荷があれば中止し、適応があれば血管作動薬を強化し／搬送する。上記の従来の RCH 腫瘍科の 20 mL/kg/40 mL/kg の記述は出典を明示した比較対象であり、必須のボーラス順序ではない。腫瘍科の過剰輸液はショックに対するボーラスではなく、腎／心機能障害または輸液過剰に応じて個別化しなければならない。"
+    },
+    {
+     "source": "17f33d87",
+     "text": "**疾患固有の薬剤の境界：** RCH の発熱性好中球減少症におけるバンコマイシン最大量 500 mg は一般の RCH 小児医薬品モノグラフと異なる；出典を明示した腫瘍科レジメンを維持し、特に低月齢乳児では年齢／腎機能に応じた専門医／TDM の評価を用いる。ラスブリカーゼは G6PD 欠損では禁忌；G6PD の状態が不明であることを陰性検査結果として扱わない。TLS が疑われる場合は緊急の専門医評価が必要；無症候性低カルシウム血症は自動的にカルシウム補充の適応とはならない。発熱の持続だけでは無差別な抗菌薬強化は正当化されない。"
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**高リスク発熱性好中球減少症における経験的抗菌薬の中止、2026 年のランダム化エビデンス：** 微生物学的に証明された感染がない 88 エピソード（小児 70 人、デンマークの三施設；集中的化学療法と ANC <0.5 x10^9/L がさらに少なくとも 7 日続くと予測）において、好中球数にかかわらず、48 h 無熱で臨床的に安定した後に IV 抗菌薬を中止すると、好中球回復または 10 日まで継続する場合に比べ 28 日以内の抗菌薬投与日数が減少した（8.1 対 13.5；差 −4.0、95% CI −6.0 から −1.9）。重篤な有害事象は 22% 対 21% で発生；死亡なし（[10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8)、抄録）。［安全上の注記、ガイドラインの推奨ではない：まれな重篤事象を評価する検出力はない。すでに治療中の入院患者に関するもので、開始の判断には決して関係しない：上記の初回投与の期限は変わらない。中止は救急部門ではなく腫瘍科チームが決定する。］"
+    },
+    {
      "source": "5df95374",
      "text": "**3Q-HO02 | 国際小児発熱・好中球減少ガイドライン 2023 | 治療の調整と中止；救急部門ではなく腫瘍チームの決定 | 印刷 p. 1777-1778 / PDF p. 4-5; 3Q_H02_IPFNG_2023.pdf:** 反応している患者：継続する微生物学的理由がなければ、グラム陰性菌の二重カバーまたは経験的グリコペプチドを 24-72 h 後に中止する（強い、中等度）。発熱の持続だけで安定している患者：抗菌薬を広げない（強い、低い）。発熱が持続し臨床的に不安定になった患者：耐性グラム陰性菌、グラム陽性菌、嫌気性菌をカバーするよう広げる（強い、非常に低い）。良好で少なくとも 24 h 解熱し、初回の血液培養が 48 h の時点で陰性：骨髄回復があれば中止する（強い、低い）；低リスクでは、骨髄回復がなくても中止を考慮する（条件付き、中等度）。侵襲性真菌症の高リスク患者で、広域抗菌薬治療に反応しない遷延性の発熱性好中球減少（96 h 以上）：先制治療を選ばない限り、カスポファンギンまたはリポソーマルアムホテリシン B（強い、高い；これらのページに用量の印刷なし：実行不可）。"
     },
@@ -731,8 +1491,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "범위: 소아 종양·혈액 응급, 특히 발열성 호중구감소증, 백혈구증가증/백혈구정체, 종양용해증후군(TLS), 겸상적혈구병의 급성 흉부 증후군/발열/뇌졸중, 중증 빈혈/혈소판감소증 및 치료 합병증. 담당 혈액종양팀에 일찍 연락하되, **연락을 기다리면서 시간이 중요한 첫 치료를 지연하지 않는다**."
+    },
+    {
+     "source": "2eef6809",
+     "text": "**발열성 호중구감소증은 응급질환이다.** RCH는 발열을 단회 체온 >=38.5 °C 또는 >=38.0 °C가 1 h 지속되는 것으로, 호중구감소증을 ANC <500/mm3 또는 <1000/mm3이면서 48 h 이내에 <500/mm3으로 떨어질 것으로 예상되는 것으로 정의한다."
+    },
+    {
+     "source": "c4075e26",
+     "text": "첫 IV 항생제는 **패혈증/전신 상태 악화가 있으면 30 min 이내**, **그 외에는 60 min 이내**에 투여한다. 치료가 지연되지 않을 때에만 항생제 전에 혈액배양을 채취한다(해당하면 CVAD의 각 내강 포함)."
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "임상적으로 안정적인 경우 RCH 일차 치료: 피페라실린-타조박탐 **100 mg/kg IV 6 h마다, 최대 4 g/회**(용량은 피페라실린 성분 기준). 생명을 위협하지 않는 페니실린 알레르기: 세페핌 **50 mg/kg IV q8h, 최대 2 g**을 선호하거나 세프타지딤 **50 mg/kg IV q8h, 최대 2 g**을 사용한다."
+    },
+    {
+     "source": "6abc6792",
+     "text": "즉시형/생명을 위협하는 베타락탐 알레르기: RCH는 시프로플록사신 **10 mg/kg IV q12h, 최대 400 mg**과 반코마이신 **15 mg/kg IV q6h, 최대 500 mg**을 병용하고 치료약물농도를 감시한다. 지역의 내성 및 알레르기 전문 지식도 여전히 적용한다."
+    },
+    {
+     "source": "6834fdbb",
+     "text": "전신 상태 악화/패혈증, 고위험 암 치료 또는 입원 중 발생한 FN: 아미카신 **22.5 mg/kg IV q24h**(또는 **>10 y이면 18 mg/kg**), 최대 **1.5 g**을 추가하고 약물 농도/신기능을 감시한다. 아미노글리코사이드를 피페라실린계 페니실린과 세척하지 않은 동일한 라인으로 동시에 주입하지 않는다."
+    },
+    {
+     "source": "fc78a727",
+     "text": "내성 그람양성균 감염 의심(감염된 CVAD, 봉와직염, 확인된 그람양성균 균혈증, 관련 MRSA 집락화)에는 반코마이신이 필요할 수 있다. **임상적으로 안정적인 소아에서 지속 발열만으로는 반코마이신 추가 적응증이 아니다**. 복부/회음부 감염에서는 기본 요법에 혐기성균에 대한 치료가 없으면 이를 추가해야 할 수 있다."
+    },
+    {
+     "source": "35fbaac8",
+     "text": "발열성 호중구감소성 패혈증에서 RCH는 처음에 **0.9% 생리식염수 20 mL/kg IV를 <=10 min에 걸쳐** 투여하고 각 일시 투여 후 재평가한다. 누적 **40 mL/kg**까지 추가 일시 투여할 수 있으며, 더 많은 양을 투여하기 전에 상급자가 검토하고 관류가 개선되지 않으면 혈관작용제를 조기에 지원한다. 이 오래된 종양 질환 특이 수액 접근법은 40 mL/kg을 자동 투여하는 대신 `pediatric-sepsis`/SSC 2026과 조화시킨다."
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | 국제 소아 발열·호중구감소 지침 2023 | 암 또는 조혈세포이식 소아 | 다른 지침의 입장, RCH보다 우선하지 않음 | 등급은 항목마다 인쇄됨 | 인쇄 p. 1777-1778, 1783 / PDF p. 4-5, 10; 3Q_H02_IPFNG_2023.pdf:** 고위험: 항녹농균 베타락탐, 사세대 세팔로스포린 또는 카바페넴 단독요법(강함, 높은 질). 두 번째 그람음성균 약제나 글리코펩타이드는 임상적으로 불안정하거나, 내성 감염이 의심되거나, 내성률이 높은 기관에서만 추가한다(강함, 중등도). 중심정맥관의 모든 내강에서 혈액배양(강함, 낮음). 흉부 X선은 호흡기 징후나 증상이 있을 때만(강함, 중등도). 발열이 있고 불안정: 항생제를 가능한 한 빨리, 이상적으로는 1 h 보다 훨씬 빨리(모범 진료 성명). 저위험: 외래 진료는 감시와 추적 여건이 있을 때만 고려할 수 있다(조건부, 중등도). [주: 위 RCH는 안정된 소아라도 고위험 항암치료 중이거나 병원 내에서 시작된 발열이면 아미카신을 추가한다; 이 지침은 추가하지 않는다. 읽은 쪽에는 mg/kg 단위 항생제 용량이 인쇄되어 있지 않다. 위 RCH의 30 및 60 min 한계는 바뀌지 않는다.]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**백혈구증가증:** WCC >100 x10^9/L은 백혈구 수가 높은 백혈병이다. AML은 더 낮은 수치(약 >=50 x10^9/L)에서도 백혈구정체가 발생할 수 있다. 신경계 또는 호흡 기능 장애는 백혈구정체일 수 있으며 종양과/PICU/이송팀의 긴급한 관여가 필요하다."
+    },
+    {
+     "source": "e3438620",
+     "text": "백혈구증가증의 지지 치료(RCH 2025): **칼륨을 추가하지 않은 0.9% 염화나트륨 + 5% 포도당**으로 **125 mL/m2/h 또는 유지량의 약 두 배**로 과수화한다. FBE/전해질/칼슘·마그네슘·인산/요산을 자주 감시한다. 혈소판을 **>50 x10^9/L**로 유지하고 응고장애를 교정하며, 점도 증가가 백혈구정체를 악화시킬 수 있으므로 일상적인 적혈구 수혈을 피한다."
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "백혈구증가증에서 적혈구가 필수적이면 종양과와 상의하고 소량씩 투여한다. RCH는 과점도 위험을 줄이기 위해 수혈을 약 **5--10 mL/kg**으로 제한한다. 라스부리카제/알로푸리놀 및 세포감소 치료는 종양과가 지시한다. 용혈/메트헤모글로빈혈증 위험 때문에 라스부리카제 전에 G6PD 상태를 확인한다."
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**종양용해증후군:** 종양량이 많거나 혈구 수가 높은 질환에서는 항암화학요법 전에 예상한다. 칼륨, 인산, 칼슘, 요산, 크레아티닌과 ECG를 감시하고 과수화 수액에 칼륨을 추가하지 않는다. 생명을 위협하는 고칼륨혈증/저칼슘혈증성 부정맥은 소아 전해질 경로에 따라 치료하고 난치성 전해질 장애 또는 신부전에는 신장과/PICU를 일찍 관여시킨다."
     },
     {
      "source": "ac7dbcd8",
@@ -755,8 +1563,20 @@
      "text": "**3Q-HO14 | RCH(최종 갱신 2025년 십이월) | 호주; 소아의 종격동 종괴 | 등급 없음 | 인쇄 p.: 웹페이지, 쪽 번호 없음 / PDF p. 1, 2; 3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf:** **급성 호흡 악화의 위험이 있으며, 아이가 빠르게 위중해질 수 있다.** 협착음이나 쌕쌕거림, 기좌호흡, 뼈 통증, 허탈 또는 어지럼; 심낭삼출 또는 심장눌림증(목정맥 팽대, 둔한 심음, 낮은 혈압); Pemberton 징후를 동반한 상대정맥 폐쇄(양팔을 얼굴 옆까지 올리면 안면 울혈, 청색증, 호흡곤란); 장기비대 또는 림프절 비대를 찾는다. 아이가 편한 자세를 고르게 하고 **절대로 억지로 평평하게 눕히지 않는다**. 종양학과와 소아중환자실이 있는 삼차 어린이병원으로 긴급 이송을 준비한다. 흉부 측면 X선; 흉부 CT는 아이가 편하게 평평히 누울 수 있을 때만 고려한다; 가능하면 긴급 심초음파와 심장내과 의견. 반복 채혈을 피하기 위해 추가 채혈 전에 종양학과와 상의하는 것을 고려한다; 검사에는 말초혈액 유세포분석이 포함되며, 이는 진단적일 수 있다. 기도 때문에 진정, 전신마취와 모든 침습적 시술은 신중한 계획이 필요하다. 수액은 종양학과의 조언에 따른다; **종양학과와 상의 없이 코르티코스테로이드를 쓰지 않는다**. [안전 주의, 인쇄되지 않음: 이 쪽들에는 약물 용량도 기도 구조 순서도 없다: 실행 불가. 어떤 진정이든 그 전에 상급 마취과 의사와 소아중환자실을 부른다.]"
     },
     {
+     "source": "112ffd94",
+     "text": "**겸상적혈구병:** 기능적 무비증 때문에 발열은 고위험이다. 배양을 채취하고 겸상적혈구병/감염내과 경로에 따라 삼세대 세팔로스포린을 신속히 IV 투여한다. 흉통, 저산소혈증 또는 호흡기 증상은 단순 혈관폐쇄성 통증이 아니라 **급성 흉부 증후군** 가능성으로 치료한다."
+    },
+    {
+     "source": "1cf54054",
+     "text": "급성 흉부 증후군: 산소(RCH 2026 목표 95% 이상, 3Q-HO13), 진통, 신중한 수액 공급 및 조기 PICU/혈액과 자문. 항생제에 대해서는 두 지침이 다르며 어느 쪽도 선택되지 않았다. 프랑스 지침 2025는 세포내 세균에 대한 약 하나와 화농성 세균에 대한 약 하나를 병용한다(3Q-HO07). RCH 2026은 폐렴이 강하게 의심되면 항생제를 고려하고 발열이 있는 모든 소아에게 삼세대 세팔로스포린을 IV 투여한다(3Q-HO13). 수액 과부하는 폐질환을 악화시킬 수 있으므로 피한다."
+    },
+    {
      "source": "6c4dd009",
      "text": "겸상적혈구병의 혈관폐쇄성 통증: 신속히 진통한다; RCH는 겸상적혈구병 지침에 모르핀 용량을 인쇄하지 않는다. 급성 통증 지침(2024년 시월)은 0.05 mg/kg IV 또는 피하를 1-12 개월에만 인쇄하고, 다른 연령에는 다른 용량을 인쇄한다: `pediatric-burns`의 3S-BU06과 그 한계, 그리고 소아 통증 경로를 참조한다. 수액은 정상 혈량을 회복시켜야 하며 무분별한 과수화를 일으켜서는 안 된다."
+    },
+    {
+     "source": "a5371193",
+     "text": "겸상적혈구병의 뇌졸중/급성 신경학적 결손: 긴급 신경영상과 혈액과/신경과 자문이 필요하며 수혈 지원과 적혈구 교환이 필요할 수 있다. ABC 이상을 치료하면서 전문기관 이송을 지연하지 않는다."
     },
     {
      "source": "7063330d",
@@ -787,6 +1607,22 @@
      "text": "**3Q-HO09 | McMaster 지침 2026 | 면역혈소판감소증의 위급 출혈 | ITP가 의심되거나 확진되고 혈소판 20 x10^9/L 미만이며 위급 출혈이 있는 소아 | 인쇄 p. 5559, 5566-5569 / PDF p. 2, 9-12; 3Q_H12_MCMASTER_PTI_2026.pdf:** 위급 출혈: 위급 부위(두개내, 척추관내, 시력 상실을 동반한 안구내, 후복막, 심낭, 또는 구획증후군을 동반한 근육내), 또는 혈역학적 불안정이나 호흡 저하. 다음을 병용하여 가능한 한 빨리 투여한다(강한 권고, 확실성 낮음 또는 매우 낮음): 메틸프레드니솔론 30 mg/kg/일 IV, 1 g까지(성인과 소아 요약에서는 3 일간, p. 5559), 또는 덱사메타손 0.6 mg/kg/일 IV 4 일간, 최대 40 mg/일; 면역글로불린 IV 0.8-1.0 g/kg 연속 1 또는 2 일; 혈소판 수혈(같은 요약에서 최소 1 회 용량; 추가 필요성을 재평가한다); 트라넥삼산 10-15 mg/kg IV, 최대 1 g, 8 h 마다 1-3 일간; 트롬보포이에틴 수용체 작용제(로미플로스팀 5-10 µg/kg SC), 효과까지 약 5 일이 걸린다. 면역글로불린의 대안: 항-D 75 µg/kg 한 번, Rh 양성이고 무비증이 아닌 경우에만; 치명적일 수 있는 혈관내 용혈에 대한 박스 경고; 파종혈관내응고 위험; 활동성 자가면역 용혈과 빈혈이 있으면 주의. 트라넥삼산의 대안: 아미노카프로산, 부하 용량 100 mg/kg IV, 최대 5 g, 1 h 동안, 이후 유지 투여 또는 출혈이 조절될 때까지. 활성화 VII 인자: 다른 선택지가 없거나 실패한 경우가 아니면 쓰지 않도록 제안된다. 응급 비장절제: 다른 치료가 실패할 때 제안된다. [안전 주의: 소아 권고에는 메틸프레드니솔론의 투여 일수도 혈소판 용량도 인쇄되어 있지 않다; 둘 다 공통 요약에서 가져왔다. 읽은 쪽에 소아의 아미노카프로산 유지 용량은 인쇄되어 있지 않다: 유지 투여는 실행 불가. 혈뇨가 있으면 트라넥삼산이 폐쇄성 혈괴를 일으킬 수 있다. 위급 출혈이 없으면 혈소판 수혈은 일반적으로 피해야 한다. 즉시 혈액내과에 연락한다; 이 줄은 합병증 없는 혈소판감소증이나, 암 또는 그 치료로 인한 혈소판감소증을 위한 것이 아니다.]"
     },
     {
+     "source": "af2589cc",
+     "text": "**수혈의 경계:** 종양/겸상적혈구병의 혈액성분 수혈 역치는 대량 출혈과 다르다. 출혈의 생리적 상태가 있을 때만 혈액성분 용량에 `pediatric-blood-transfusion-major-hemorrhage`를 적용하고, 그 외에는 질환별 혈액과 지침을 따른다."
+    },
+    {
+     "source": "e984c24f",
+     "text": "**2026 패혈증 지침과의 조화:** 적극적 소생에서는 `pediatric-sepsis`/SSC 2026에 따라 10--20 mL/kg씩 투여하고 재평가한다. 과부하가 있으면 중단하고 적응증이 있으면 혈관작용제를 강화하고/이송한다. 위의 오래된 RCH 종양 지침의 20 mL/kg/40 mL/kg 문구는 출처가 명시된 비교 대상이며 필수 일시 투여 순서가 아니다. 종양 질환의 과수화는 쇼크 일시 투여가 아니며 신장/심장 기능 장애 또는 수액 과부하에 맞춰 개별화해야 한다."
+    },
+    {
+     "source": "17f33d87",
+     "text": "**질환별 약물의 경계:** RCH 발열성 호중구감소증의 반코마이신 최대 500 mg은 일반 RCH 소아 약물 지침과 다르다. 출처가 명시된 종양 치료 요법을 유지하고, 특히 어린 영아에서는 연령/신기능별 전문의/TDM 검토를 적용한다. 라스부리카제는 G6PD 결핍에서 금기이며, G6PD 상태 미상을 검사 음성으로 취급하지 않는다. TLS 의심에는 긴급 전문의 평가가 필요하다. 무증상 저칼슘혈증이 자동으로 칼슘 보충의 적응증이 되는 것은 아니다. 지속 발열만으로 무분별한 항생제 확대를 정당화할 수 없다."
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**고위험 발열성 호중구감소증에서 경험적 항생제 중단, 2026 무작위 근거:** 미생물학적으로 확인된 감염이 없는 88 에피소드(소아 70명, 덴마크 세 센터; 집중 항암화학요법과 ANC <0.5 x10^9/L이 앞으로 최소 7일 더 지속될 것으로 예상)에서, 호중구 수와 관계없이 48 h 동안 발열이 없고 임상적으로 안정된 후 IV 항생제를 중단하면 호중구 회복 또는 10일까지 지속한 경우보다 28일 이내 항생제 투여일이 줄었다(8.1 대 13.5; 차이 −4.0, 95% CI −6.0에서 −1.9). 중대한 이상반응은 22% 대 21%에서 발생했고 사망은 없었다([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8), 초록). [안전 주의, 지침 권고가 아님: 드문 중대한 사건을 평가할 검정력이 없다. 이미 치료 중인 입원 환자에 관한 것이며 치료 시작 결정에는 결코 적용하지 않는다. 위의 첫 투여 시한은 변하지 않는다. 중단은 응급실이 아니라 종양팀이 결정한다.]"
+    },
+    {
      "source": "5df95374",
      "text": "**3Q-HO02 | 국제 소아 발열·호중구감소 지침 2023 | 치료 조정과 중단; 응급실이 아니라 종양팀의 결정 | 인쇄 p. 1777-1778 / PDF p. 4-5; 3Q_H02_IPFNG_2023.pdf:** 반응하는 환자: 계속할 미생물학적 이유가 없으면 24-72 h 후 그람음성균 이중 치료 또는 경험적 글리코펩타이드를 중단한다(강함, 중등도). 발열만 지속되는 안정된 환자: 항생제를 넓히지 않는다(강함, 낮음). 발열이 지속되고 임상적으로 불안정해진 환자: 내성 그람음성균, 그람양성균, 혐기성균을 포함하도록 넓힌다(강함, 매우 낮음). 상태가 좋고 최소 24 h 열이 없으며 처음 시행한 혈액배양이 48 h 시점에 음성: 골수 회복이 있으면 중단한다(강함, 낮음); 저위험에서는 골수 회복이 없어도 중단을 고려한다(조건부, 중등도). 침습성 진균 질환 고위험이면서 광범위 항균제 치료에 반응하지 않는 지속성 발열성 호중구감소증(96 h 이상) 환자: 선제 치료 방식을 택하지 않는 한 카스포펀진 또는 리포솜 암포테리신 B(강함, 높음; 이 쪽들에 용량이 인쇄되지 않음: 실행 불가)."
     },
@@ -803,8 +1639,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "दायरा: बच्चों में ऑन्कोलॉजी/हेमेटोलॉजी आपात स्थितियाँ, विशेषकर ज्वरयुक्त न्यूट्रोपीनिया, अत्यधिक श्वेतकोशिकता/ल्यूकोस्टेसिस, ट्यूमर लाइसिस सिंड्रोम (TLS), सिकल सेल रोग में तीव्र वक्ष सिंड्रोम/बुखार/स्ट्रोक, गंभीर एनीमिया/थ्रोम्बोसाइटोपीनिया और उपचार की जटिलताएँ। उपचार कर रही हेमेटोलॉजी/ऑन्कोलॉजी टीम से जल्दी संपर्क करें, लेकिन **संपर्क की प्रतीक्षा में समय-संवेदी प्रथम उपचार में देरी न करें**।"
+    },
+    {
+     "source": "2eef6809",
+     "text": "**ज्वरयुक्त न्यूट्रोपीनिया एक चिकित्सीय आपात स्थिति है।** RCH बुखार को एक बार तापमान >=38.5 °C या >=38.0 °C का 1 h तक बना रहना और न्यूट्रोपीनिया को ANC <500/mm3 या <1000/mm3 के साथ 48 h के भीतर <500/mm3 तक गिरने की संभावना के रूप में परिभाषित करता है।"
+    },
+    {
+     "source": "c4075e26",
+     "text": "पहली IV एंटीबायोटिक **सेप्सिस/प्रणालीगत समझौता मौजूद होने पर 30 min के भीतर** और **अन्यथा 60 min के भीतर** दें। एंटीबायोटिक से पहले रक्त कल्चर (जहाँ लागू हो CVAD के ल्यूमेन सहित) केवल तभी लें जब इससे उपचार में देरी न हो।"
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "नैदानिक रूप से स्थिर रोगी में RCH का प्रथम विकल्प: पाइपेरासिलिन-टैजोबैक्टम **100 mg/kg IV हर 6 h, अधिकतम 4 g/खुराक** (खुराक पाइपेरासिलिन घटक की है)। जानलेवा न होने वाली पेनिसिलिन एलर्जी: सेफेपिम **50 mg/kg IV q8h, अधिकतम 2 g** वरीय है, या सेफ्टाजिडीम **50 mg/kg IV q8h, अधिकतम 2 g**।"
+    },
+    {
+     "source": "6abc6792",
+     "text": "तत्काल/जानलेवा बीटा-लैक्टम एलर्जी: RCH सिप्रोफ्लोक्सासिन **10 mg/kg IV q12h, अधिकतम 400 mg** के साथ वैनकोमाइसिन **15 mg/kg IV q6h, अधिकतम 500 mg** देता है और चिकित्सीय दवा निगरानी करता है। स्थानीय प्रतिरोध और एलर्जी की विशेषज्ञता भी लागू रहती है।"
+    },
+    {
+     "source": "6834fdbb",
+     "text": "प्रणालीगत समझौता/सेप्सिस, उच्च जोखिम वाला कैंसर उपचार या अस्पताल में शुरू हुआ FN: एमिकासिन **22.5 mg/kg IV q24h** (या **>10 y पर 18 mg/kg**), अधिकतम **1.5 g**, दवा स्तर/वृक्क निगरानी सहित जोड़ें। एमिनोग्लाइकोसाइड को पाइपेरासिलिन प्रकार की पेनिसिलिन के साथ उसी बिना फ्लश की गई लाइन से एक साथ न चढ़ाएँ।"
+    },
+    {
+     "source": "fc78a727",
+     "text": "प्रतिरोधी ग्राम-पॉजिटिव संक्रमण का संदेह (संक्रमित CVAD, सेल्युलाइटिस, प्रमाणित ग्राम-पॉजिटिव बैक्टीरीमिया, प्रासंगिक MRSA उपनिवेशन) होने पर वैनकोमाइसिन आवश्यक हो सकता है; **नैदानिक रूप से स्थिर बच्चे में केवल लगातार बुखार वैनकोमाइसिन जोड़ने का संकेत नहीं है**। पेट/पेरिनियम के संक्रमण में मूल उपचार में अवायवीय जीवों का कवरेज न हो तो उसकी आवश्यकता हो सकती है।"
+    },
+    {
+     "source": "35fbaac8",
+     "text": "ज्वरयुक्त न्यूट्रोपीनिया के सेप्सिस में RCH प्रारंभ में **0.9% सलाइन 20 mL/kg IV को <=10 min में** देता है और प्रत्येक बोलस के बाद पुनर्मूल्यांकन करता है; संचयी **40 mL/kg** तक अतिरिक्त बोलस दिए जा सकते हैं, अधिक मात्रा से पहले वरिष्ठ समीक्षा और परफ्यूजन न सुधरने पर शीघ्र वासोएक्टिव सहायता दी जाती है। इस पुराने ऑन्कोलॉजी विशिष्ट द्रव दृष्टिकोण को 40 mL/kg स्वतः देने के बजाय `pediatric-sepsis`/SSC 2026 से समन्वित करें।"
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | अंतरराष्ट्रीय बाल ज्वर और न्यूट्रोपीनिया गाइडलाइन 2023 | कैंसर या हेमेटोपोएटिक कोशिका प्रत्यारोपण वाले बच्चे | दूसरी गाइडलाइन की स्थिति, RCH से ऊपर नहीं चुनी गई | हर बिंदु के साथ श्रेणी मुद्रित | मुद्रित पृ. 1777-1778, 1783 / PDF पृ. 4-5, 10; 3Q_H02_IPFNG_2023.pdf:** उच्च जोखिम: एंटीस्यूडोमोनल बीटा-लैक्टम, चौथी पीढ़ी के सेफालोस्पोरिन या कार्बापेनेम से एकल चिकित्सा (मज़बूत, उच्च गुणवत्ता)। ग्राम-ऋणात्मक के विरुद्ध दूसरी दवा या ग्लाइकोपेप्टाइड तभी जोड़ें जब रोगी चिकित्सकीय रूप से अस्थिर हो, प्रतिरोधी संक्रमण का संदेह हो, या केंद्र में प्रतिरोध की दर ऊँची हो (मज़बूत, मध्यम)। केंद्रीय कैथेटर के सभी ल्यूमेन से रक्त कल्चर (मज़बूत, निम्न)। छाती का एक्स-रे केवल श्वसन संकेत या लक्षण होने पर (मज़बूत, मध्यम)। ज्वरग्रस्त और अस्थिर: एंटीबायोटिक यथाशीघ्र, आदर्श रूप से 1 h से बहुत पहले (सुव्यवहार कथन)। कम जोखिम: बाह्य-रोगी देखभाल पर तभी विचार हो सकता है जब निगरानी और अनुवर्तन की व्यवस्था हो (सशर्त, मध्यम)। [टिप्पणियाँ: ऊपर RCH स्थिर बच्चे में भी उच्च जोखिम कैंसर उपचार और अस्पताल में शुरू हुए ज्वर में एमिकासिन जोड़ता है; यह गाइडलाइन नहीं जोड़ती। पढ़े गए पृष्ठों पर mg/kg में कोई एंटीबायोटिक खुराक मुद्रित नहीं है। ऊपर की RCH की 30 और 60 min सीमाएँ नहीं बदलतीं।]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**अत्यधिक श्वेतकोशिकता:** WCC >100 x10^9/L उच्च कोशिका संख्या वाला ल्यूकेमिया है; AML में कम संख्या पर भी (लगभग >=50 x10^9/L) ल्यूकोस्टेसिस हो सकता है। तंत्रिका या श्वसन की कार्यहीनता ल्यूकोस्टेसिस का संकेत हो सकती है और इसमें ऑन्कोलॉजी/PICU/रिट्रीवल टीम की तत्काल भागीदारी आवश्यक है।"
+    },
+    {
+     "source": "e3438620",
+     "text": "अत्यधिक श्वेतकोशिकता में सहायक देखभाल (RCH 2025): **बिना अतिरिक्त पोटैशियम के 0.9% सोडियम क्लोराइड + 5% ग्लूकोज** से **125 mL/m2/h या रखरखाव के लगभग दोगुने** पर हाइपरहाइड्रेशन करें; FBE/इलेक्ट्रोलाइट/कैल्शियम-मैग्नीशियम-फॉस्फेट/यूरिक एसिड की बार-बार निगरानी करें। प्लेटलेट **>50 x10^9/L** बनाए रखें, कोएगुलोपैथी सुधारें और नियमित लाल कोशिका आधान से बचें क्योंकि बढ़ी श्यानता ल्यूकोस्टेसिस बिगाड़ सकती है।"
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "अत्यधिक श्वेतकोशिकता में लाल कोशिकाएँ अनिवार्य हों तो ऑन्कोलॉजी से चर्चा करें और छोटी मात्रा में दें; अतिश्यानता का जोखिम घटाने के लिए RCH आधान लगभग **5--10 mL/kg** तक सीमित करता है। रासब्यूरिकेज/एलोप्यूरिनॉल और कोशिका संख्या घटाने का उपचार ऑन्कोलॉजी के निर्देशन में है; हीमोलाइसिस/मेटहीमोग्लोबिनेमिया के जोखिम के कारण रासब्यूरिकेज से पहले G6PD स्थिति जाँचें।"
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**ट्यूमर लाइसिस सिंड्रोम:** बड़े ट्यूमर भार/उच्च कोशिका संख्या वाले रोग में कीमोथेरेपी से पहले इसकी आशंका रखें। पोटैशियम, फॉस्फेट, कैल्शियम, यूरिक एसिड, क्रिएटिनिन और ECG की निगरानी करें; हाइपरहाइड्रेशन में पोटैशियम न जोड़ें। जानलेवा हाइपरकलीमिया/हाइपोकैल्सीमिया से संबंधित अतालता का उपचार बाल चिकित्सा इलेक्ट्रोलाइट पाथवे से करें और दुर्दम्य इलेक्ट्रोलाइट विकार या वृक्क विफलता में नेफ्रोलॉजी/PICU को जल्दी शामिल करें।"
     },
     {
      "source": "ac7dbcd8",
@@ -827,8 +1711,20 @@
      "text": "**3Q-HO14 | RCH (अंतिम अद्यतन दिसंबर 2025) | ऑस्ट्रेलिया; बच्चों में मीडियास्टाइनल मास | बिना श्रेणी | मुद्रित पृ.: वेब पेज, पृष्ठ संख्या नहीं / PDF पृ. 1, 2; 3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf:** **श्वसन के अचानक बिगड़ने का जोखिम; बच्चा तेज़ी से गंभीर हो सकता है।** स्ट्राइडर या घरघराहट, ऑर्थोप्निया, हड्डी का दर्द, गिर पड़ना या चक्कर; पेरिकार्डियल इफ़्यूज़न या टैम्पोनेड (गर्दन की फूली हुई जुगुलर नसें, दबी हुई हृदय ध्वनियाँ, निम्न रक्तचाप); पेम्बर्टन चिह्न के साथ सुपीरियर वीना कावा का अवरोध (दोनों बाँहें चेहरे के दोनों ओर उठाने पर: चेहरे पर कंजेशन, सायनोसिस और श्वसन कष्ट); अंगों का बढ़ना या लिम्फ नोड का बढ़ना खोजें। बच्चे को आरामदायक स्थिति स्वयं चुनने दें और **उसे कभी भी सीधा सपाट लेटने के लिए मजबूर न करें**। ऑन्कोलॉजी और बाल ICU वाले तृतीयक बाल अस्पताल में तत्काल स्थानांतरण की व्यवस्था करें। छाती का पार्श्व (लेटरल) एक्स-रे; छाती के CT पर विचार करें, केवल तब जब बच्चा आराम से सीधा सपाट लेट सके; उपलब्ध हो तो तत्काल इकोकार्डियोग्राम और कार्डियोलॉजी की राय। और रक्त लेने से पहले ऑन्कोलॉजी से चर्चा करने पर विचार करें, ताकि बार-बार नमूना न लेना पड़े; जाँचों में परिधीय रक्त की फ़्लो साइटोमेट्री शामिल है, जो निदानात्मक हो सकती है। वायुमार्ग के कारण सेडेशन, सामान्य एनेस्थीसिया और हर इनवेसिव प्रक्रिया की सावधानी से योजना बनाना ज़रूरी है। हाइड्रेशन ऑन्कोलॉजी की सलाह के अनुसार; **ऑन्कोलॉजी से परामर्श किए बिना कॉर्टिकोस्टेरॉइड नहीं**। [सुरक्षा टिप्पणी, मुद्रित नहीं: इन पृष्ठों पर न दवा की खुराक है, न वायुमार्ग बचाव का क्रम: लागू करने योग्य नहीं। किसी भी सेडेशन से पहले वरिष्ठ एनेस्थेटिस्ट और बाल ICU को बुलाएँ।]"
     },
     {
+     "source": "112ffd94",
+     "text": "**सिकल सेल रोग:** क्रियात्मक अस्प्लीनिया के कारण बुखार उच्च जोखिम वाला है; कल्चर लें और सिकल सेल/ID पाथवे के अनुसार तीसरी पीढ़ी का सेफालोस्पोरिन शीघ्र IV दें। छाती में दर्द, हाइपोक्सीमिया या श्वसन लक्षणों का उपचार संभावित **तीव्र वक्ष सिंड्रोम** के रूप में करें, जटिलतारहित वासो-ऑक्लूसिव दर्द के रूप में नहीं।"
+    },
+    {
+     "source": "1cf54054",
+     "text": "तीव्र वक्ष सिंड्रोम: ऑक्सीजन (RCH 2026 लक्ष्य 95% या अधिक, 3Q-HO13), दर्द निवारण, सावधानीपूर्वक हाइड्रेशन और PICU/हेमेटोलॉजी से जल्दी सलाह। एंटीबायोटिक पर दोनों दिशानिर्देश भिन्न हैं और किसी एक को नहीं चुना गया है: फ्रांसीसी दिशानिर्देश 2025 अंतःकोशिकीय जीवाणुओं के विरुद्ध एक और पूयजनक जीवाणुओं के विरुद्ध एक दवा मिलाता है (3Q-HO07); RCH 2026 निमोनिया का प्रबल संदेह होने पर एंटीबायोटिक पर विचार करता है और हर ज्वरग्रस्त बच्चे को तीसरी पीढ़ी का सेफालोस्पोरिन IV देता है (3Q-HO13)। द्रव अधिभार से बचें क्योंकि यह फेफड़ों का रोग बिगाड़ सकता है।"
+    },
+    {
      "source": "6c4dd009",
      "text": "सिकल सेल रोग में वासो-ऑक्लूसिव दर्द: तुरंत दर्द-निवारण दें; RCH अपनी सिकल सेल गाइडलाइन में मॉर्फ़ीन की कोई खुराक मुद्रित नहीं करता। उसकी तीव्र दर्द गाइडलाइन (अक्टूबर 2024) 0.05 mg/kg IV या त्वचा के नीचे केवल 1-12 महीने के लिए मुद्रित करती है, और अन्य आयु के लिए अलग खुराकें: `pediatric-burns` में 3S-BU06, उसकी सीमाओं सहित, और बाल दर्द मार्ग देखें। हाइड्रेशन से सामान्य रक्त-आयतन लौटना चाहिए, अंधाधुंध अति-हाइड्रेशन नहीं होना चाहिए।"
+    },
+    {
+     "source": "a5371193",
+     "text": "सिकल सेल स्ट्रोक/तीव्र तंत्रिका संबंधी कमी: तत्काल न्यूरोइमेजिंग और हेमेटोलॉजी/न्यूरोलॉजी की सलाह; आधान सहायता और लाल कोशिका विनिमय आवश्यक हो सकते हैं। ABC असामान्यताओं का उपचार करते समय विशेषज्ञ केंद्र में स्थानांतरण में देरी न करें।"
     },
     {
      "source": "7063330d",
@@ -859,6 +1755,22 @@
      "text": "**3Q-HO09 | McMaster गाइडलाइन 2026 | प्रतिरक्षी थ्रोम्बोसाइटोपीनिया में गंभीर (क्रिटिकल) रक्तस्राव | संदिग्ध या पुष्ट ITP, 20 x10^9/L से कम प्लेटलेट और क्रिटिकल रक्तस्राव वाले बच्चे | मुद्रित पृ. 5559, 5566-5569 / PDF पृ. 2, 9-12; 3Q_H12_MCMASTER_PTI_2026.pdf:** क्रिटिकल रक्तस्राव: क्रिटिकल स्थान (कपाल के भीतर, मेरु-नाल के भीतर, दृष्टि हानि के साथ आँख के भीतर, रेट्रोपेरिटोनियल, पेरिकार्डियल, या कम्पार्टमेंट सिंड्रोम के साथ मांसपेशी के भीतर), या हीमोडायनामिक अस्थिरता या श्वसन में बाधा। निम्नलिखित को एक साथ और यथाशीघ्र दें (मज़बूत सिफ़ारिशें, निम्न या बहुत निम्न निश्चितता): मिथाइलप्रेडनिसोलोन 30 mg/kg/दिन IV, 1 g तक (वयस्कों और बच्चों के सारांश में 3 दिन, पृ. 5559), या डेक्सामेथासोन 0.6 mg/kg/दिन IV 4 दिन, अधिकतम 40 mg/दिन; IV इम्युनोग्लोबुलिन 0.8-1.0 g/kg लगातार 1 या 2 दिन; प्लेटलेट रक्ताधान (उसी सारांश में कम से कम 1 खुराक; और ज़रूरत है या नहीं, इसका पुनर्मूल्यांकन करें); ट्रानेक्सामिक एसिड 10-15 mg/kg IV, अधिकतम 1 g, हर 8 h, 1-3 दिन; थ्रोम्बोपोइटिन रिसेप्टर एगोनिस्ट (रोमिप्लोस्टिम 5-10 µg/kg SC), जिसका असर लगभग 5 दिन में आता है। इम्युनोग्लोबुलिन का विकल्प: एंटी-D 75 µg/kg एक बार, केवल Rh धनात्मक और प्लीहा-विहीन न हो तो; इंट्रावैस्कुलर हीमोलिसिस की बॉक्स चेतावनी, जो घातक हो सकता है; डिसेमिनेटेड इंट्रावैस्कुलर कोएगुलेशन का जोखिम; सक्रिय ऑटोइम्यून हीमोलिसिस और एनीमिया में सावधानी। ट्रानेक्सामिक एसिड का विकल्प: एमिनोकैप्रोइक एसिड, लोडिंग खुराक 100 mg/kg IV, अधिकतम 5 g, 1 h में, फिर रखरखाव या रक्तस्राव नियंत्रित होने तक। सक्रिय फ़ैक्टर VII: न देने का सुझाव, सिवाय जब दूसरे विकल्प न हों या विफल हों। आपात स्प्लेनेक्टॉमी: दूसरे उपचार विफल होने पर सुझाई गई। [सुरक्षा टिप्पणियाँ: बच्चों की सिफ़ारिशों में न मिथाइलप्रेडनिसोलोन के दिन मुद्रित हैं, न प्लेटलेट की खुराक; दोनों साझा सारांश से हैं। पढ़े गए पृष्ठों पर बच्चों के लिए एमिनोकैप्रोइक एसिड की कोई रखरखाव खुराक मुद्रित नहीं है: रखरखाव लागू करने योग्य नहीं। मूत्र में रक्त होने पर ट्रानेक्सामिक एसिड से रुकावट वाले थक्के बन सकते हैं। क्रिटिकल रक्तस्राव न हो तो प्लेटलेट रक्ताधान से आम तौर पर बचना चाहिए। हेमेटोलॉजी को तुरंत बुलाएँ; यह पंक्ति बिना जटिलता वाले थ्रोम्बोसाइटोपीनिया या कैंसर अथवा उसके उपचार से हुए थ्रोम्बोसाइटोपीनिया के लिए नहीं है।]"
     },
     {
+     "source": "af2589cc",
+     "text": "**आधान सीमा:** ऑन्कोलॉजी/सिकल सेल रोग में रक्त घटकों की सीमाएँ बड़े रक्तस्राव से भिन्न हैं। रक्त घटक की खुराक के लिए `pediatric-blood-transfusion-major-hemorrhage` का उपयोग केवल रक्तस्राव की शरीरक्रिया मौजूद होने पर करें; अन्यथा रोग-विशिष्ट हेमेटोलॉजी मार्गदर्शन अपनाएँ।"
+    },
+    {
+     "source": "e984c24f",
+     "text": "**2026 सेप्सिस समन्वय:** सक्रिय पुनर्जीवन में `pediatric-sepsis`/SSC 2026 के अनुसार 10--20 mL/kg की मात्रा और पुनर्मूल्यांकन करें; अधिभार पर रोकें और संकेत होने पर वासोएक्टिव उपचार बढ़ाएँ/स्थानांतरण करें। ऊपर पुराना RCH ऑन्कोलॉजी 20 mL/kg/40 mL/kg पाठ स्रोत सहित तुलना के लिए है, अनिवार्य बोलस क्रम नहीं। ऑन्कोलॉजी हाइपरहाइड्रेशन शॉक बोलस नहीं है और वृक्क/हृदय की कार्यहीनता या द्रव अधिभार के अनुसार व्यक्तिगत करना आवश्यक है।"
+    },
+    {
+     "source": "17f33d87",
+     "text": "**रोग-विशिष्ट दवा सीमा:** RCH ज्वरयुक्त न्यूट्रोपीनिया में वैनकोमाइसिन की अधिकतम 500 mg खुराक सामान्य RCH बाल चिकित्सा मोनोग्राफ से भिन्न है; स्रोत सहित ऑन्कोलॉजी उपचार बनाए रखें और विशेषकर छोटे शिशुओं में आयु/वृक्क स्थिति के अनुसार विशेषज्ञ/TDM समीक्षा करें। G6PD की कमी में रासब्यूरिकेज निषिद्ध है; अज्ञात G6PD स्थिति को नकारात्मक परीक्षण न मानें। संदिग्ध TLS में तत्काल विशेषज्ञ मूल्यांकन आवश्यक है; लक्षणरहित हाइपोकैल्सीमिया स्वतः कैल्शियम पूर्ति का संकेत नहीं है। केवल लगातार बुखार अंधाधुंध एंटीबायोटिक बढ़ाने का औचित्य नहीं है।"
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**उच्च जोखिम वाले ज्वरयुक्त न्यूट्रोपीनिया में अनुभवजन्य एंटीबायोटिक बंद करना, 2026 यादृच्छिक साक्ष्य:** सूक्ष्मजीवविज्ञान से प्रमाणित संक्रमण रहित 88 प्रकरणों (70 बच्चे, डेनमार्क के तीन केंद्र; गहन कीमोथेरेपी और ANC <0.5 x10^9/L कम से कम अगले 7 दिन रहने की संभावना) में, न्यूट्रोफिल संख्या चाहे जो हो, 48 h बुखार न होने और नैदानिक स्थिरता के बाद IV एंटीबायोटिक रोकने से न्यूट्रोफिल की बहाली या 10 दिन तक जारी रखने की तुलना में 28 दिन के भीतर एंटीबायोटिक दिन घटे (8.1 बनाम 13.5; अंतर −4.0, 95% CI −6.0 से −1.9)। गंभीर प्रतिकूल घटनाएँ 22% बनाम 21% में हुईं; कोई मृत्यु नहीं ([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8), सारांश)। [सुरक्षा टिप्पणी, दिशानिर्देश की सिफारिश नहीं: दुर्लभ गंभीर घटनाओं के लिए अध्ययन में पर्याप्त सांख्यिकीय शक्ति नहीं थी। यह पहले से उपचाररत भर्ती मरीजों से संबंधित है और उपचार शुरू करने के निर्णय से कभी नहीं: ऊपर पहली खुराक का समय अपरिवर्तित है। बंद करने का निर्णय आपात विभाग नहीं, ऑन्कोलॉजी टीम करती है।]"
+    },
+    {
      "source": "5df95374",
      "text": "**3Q-HO02 | अंतरराष्ट्रीय बाल ज्वर और न्यूट्रोपीनिया गाइडलाइन 2023 | उपचार समायोजित करना और रोकना; निर्णय ऑन्कोलॉजी टीम का, आपात विभाग का नहीं | मुद्रित पृ. 1777-1778 / PDF पृ. 4-5; 3Q_H02_IPFNG_2023.pdf:** प्रतिक्रिया दे रहा रोगी: जारी रखने का सूक्ष्मजैविक कारण न हो तो दोहरा ग्राम-ऋणात्मक कवर या अनुभवजन्य ग्लाइकोपेप्टाइड 24-72 h बाद रोकें (मज़बूत, मध्यम)। केवल लगातार ज्वर वाला स्थिर रोगी: एंटीबायोटिक का दायरा न बढ़ाएँ (मज़बूत, निम्न)। लगातार ज्वर और नैदानिक रूप से अस्थिर हो रहा रोगी: प्रतिरोधी ग्राम-ऋणात्मक, ग्राम-धनात्मक और अवायवीय जीवाणुओं को शामिल करने के लिए दायरा बढ़ाएँ (मज़बूत, बहुत निम्न)। ठीक और कम से कम 24 h से ज्वरमुक्त, शुरुआती रक्त कल्चर 48 h पर ऋणात्मक: अस्थिमज्जा सुधर रही हो तो रोकें (मज़बूत, निम्न); कम जोखिम में, अस्थिमज्जा के सुधार के बिना भी रोकने पर विचार करें (सशर्त, मध्यम)। आक्रामक फंगल रोग के उच्च जोखिम वाले वे रोगी जिनमें लंबे समय का ज्वरयुक्त न्यूट्रोपीनिया (96 h या अधिक) ब्रॉड-स्पेक्ट्रम जीवाणुरोधी उपचार से ठीक नहीं हो रहा: कैस्पोफंगिन या लिपोसोमल एम्फोटेरिसिन B, जब तक पूर्व-निवारक तरीका न चुना जाए (मज़बूत, उच्च; इन पृष्ठों पर खुराक मुद्रित नहीं: लागू करने योग्य नहीं)।"
     },
@@ -875,8 +1787,56 @@
    "reviewedBy": null,
    "blocks": [
     {
+     "source": "bef32c5e",
+     "text": "النطاق: طوارئ الأورام وأمراض الدم عند الأطفال، ولا سيما قلة العدلات الحموية، وفرط الكريات البيضاء/ركود الكريات البيضاء، ومتلازمة انحلال الورم (TLS)، ومتلازمة الصدر الحادة/الحمى/السكتة في الداء المنجلي، وفقر الدم الشديد/قلة الصفيحات ومضاعفات العلاج. اتصل مبكرًا بفريق أمراض الدم/الأورام المعالج، لكن **لا تؤخر العلاج الأول الحساس للوقت أثناء انتظار الاتصال**."
+    },
+    {
+     "source": "2eef6809",
+     "text": "**قلة العدلات الحموية حالة طبية طارئة.** يعرّف RCH الحمى بأنها درجة حرارة واحدة >=38.5 °C أو >=38.0 °C مستمرة لمدة 1 h، وقلة العدلات بأنها ANC <500/mm3 أو <1000/mm3 مع توقع الانخفاض إلى <500/mm3 خلال 48 h."
+    },
+    {
+     "source": "c4075e26",
+     "text": "أعطِ أول مضاد حيوي IV **خلال 30 min عند وجود إنتان/اختلال جهازي** و**خلال 60 min في غير ذلك**. خذ زرع الدم (بما في ذلك لمعات CVAD عند الاقتضاء) قبل المضادات الحيوية فقط إذا لم يؤخر ذلك العلاج."
+    },
+    {
+     "source": "8d0f8c8f",
+     "text": "الخيار الأول لدى المستقر سريريًا وفق RCH: بيبيراسيلين-تازوباكتام **100 mg/kg IV كل 6 h، الحد الأقصى 4 g/جرعة** (تشير الجرعة إلى مكوّن البيبيراسيلين). حساسية البنسلين غير المهددة للحياة: يُفضَّل سيفيبيم **50 mg/kg IV q8h، الحد الأقصى 2 g**، أو سيفتازيديم **50 mg/kg IV q8h، الحد الأقصى 2 g**."
+    },
+    {
+     "source": "6abc6792",
+     "text": "حساسية بيتا لاكتام الفورية/المهددة للحياة: يستخدم RCH سيبروفلوكساسين **10 mg/kg IV q12h، الحد الأقصى 400 mg** مع فانكومايسين **15 mg/kg IV q6h، الحد الأقصى 500 mg**، مع مراقبة مستويات الدواء العلاجية. تظل الخبرة المحلية بالمقاومة والحساسية سارية."
+    },
+    {
+     "source": "6834fdbb",
+     "text": "اختلال جهازي/إنتان، أو علاج سرطان عالي الخطورة، أو قلة عدلات حموية FN بدأت أثناء الإقامة: أضف أميكاسين **22.5 mg/kg IV q24h** (أو **18 mg/kg إذا كان العمر >10 y**)، بحد أقصى **1.5 g**، مع مراقبة مستوى الدواء/وظيفة الكلى. لا تُسرب الأمينوغليكوزيدات مع بنسلينات من نوع البيبيراسيلين عبر الخط نفسه من دون غسله."
+    },
+    {
+     "source": "fc78a727",
+     "text": "قد تتطلب عدوى إيجابية الغرام مقاومة مشتبه بها (CVAD مصاب بعدوى، التهاب نسيج خلوي، تجرثم دم مثبت بإيجابيات الغرام، استعمار MRSA ذي صلة) فانكومايسين؛ **الحمى المستمرة وحدها لدى طفل مستقر سريريًا ليست استطبابًا لإضافة الفانكومايسين**. قد تتطلب عدوى البطن/العجان تغطية اللاهوائيات عندما يفتقر إليها النظام الأساسي."
+    },
+    {
+     "source": "35fbaac8",
+     "text": "في إنتان قلة العدلات الحموية يستخدم RCH مبدئيًا **محلولًا ملحيًا 0.9% بمقدار 20 mL/kg IV خلال <=10 min**، مع إعادة التقييم بعد كل بلعة؛ يمكن إعطاء بلعات إضافية حتى مجموع **40 mL/kg**، مع مراجعة طبيب أقدم قبل الأحجام الأكبر ودعم مبكر بأدوية فعالة وعائيًا إذا لم تتحسن التروية. وفّق هذا النهج القديم للسوائل الخاص بالأورام مع `pediatric-sepsis`/SSC 2026 بدل إعطاء 40 mL/kg تلقائيًا."
+    },
+    {
      "source": "673ed767",
      "text": "**3Q-HO01 | الدليل الدولي للحمى وقلة العدلات عند الأطفال 2023 | أطفال مصابون بالسرطان أو خضعوا لزرع الخلايا المكوّنة للدم | موقف دليل آخر، غير مُفضَّل على RCH | الدرجات مطبوعة مع كل بند | الصفحات المطبوعة 1777-1778، 1783 / PDF ص 4-5، 10؛ 3Q_H02_IPFNG_2023.pdf:** خطر مرتفع: علاج أحادي ببيتا-لاكتام مضاد للزائفة أو سيفالوسبورين من الجيل الرابع أو كاربابينيم (قوية، جودة عالية). لا يُضاف دواء ثانٍ ضد سلبيات الغرام أو غليكوببتيد إلا عند عدم الاستقرار السريري أو الاشتباه بعدوى مقاومة أو في المراكز ذات المقاومة المرتفعة (قوية، متوسطة). زرع دم من جميع لمعات القسطرة المركزية (قوية، منخفضة). صورة الصدر فقط عند وجود علامات أو أعراض تنفسية (قوية، متوسطة). محموم وغير مستقر: مضاد حيوي في أسرع وقت، ويُفضَّل قبل 1 h بكثير (بيان ممارسة جيدة). خطر منخفض: لا يمكن التفكير بالرعاية الخارجية إلا بتوفر وسائل المراقبة والمتابعة (مشروطة، متوسطة). [ملاحظات: يضيف RCH أعلاه الأميكاسين أيضًا عند الطفل المستقر في علاج السرطان عالي الخطورة وفي الحمى التي تبدأ داخل المستشفى؛ أما هذا الدليل فلا يضيفه. لا توجد في الصفحات المقروءة أي جرعة مضاد حيوي مطبوعة بوحدة mg/kg. حدود RCH أعلاه 30 و 60 min لا تتغير.]"
+    },
+    {
+     "source": "4bd133cf",
+     "text": "**فرط الكريات البيضاء:** WCC >100 x10^9/L هو ابيضاض دم مرتفع العدد؛ وقد يحدث ركود الكريات البيضاء في AML عند أعداد أقل (نحو >=50 x10^9/L). قد يمثل الخلل العصبي أو التنفسي ركود الكريات البيضاء ويتطلب مشاركة عاجلة من الأورام/PICU/فريق النقل."
+    },
+    {
+     "source": "e3438620",
+     "text": "الرعاية الداعمة لفرط الكريات البيضاء (RCH 2025): إماهة مفرطة بمعدل **125 mL/m2/h أو نحو ضعف الصيانة** باستخدام **كلوريد الصوديوم 0.9% + غلوكوز 5% دون إضافة بوتاسيوم**؛ راقب FBE/الشوارد/الكالسيوم والمغنيسيوم والفوسفات/حمض البول كثيرًا. حافظ على الصفيحات **>50 x10^9/L**، وصحح اعتلال التخثر وتجنب نقل الكريات الحمراء الروتيني لأن زيادة اللزوجة قد تفاقم ركود الكريات البيضاء."
+    },
+    {
+     "source": "4f5c94ca",
+     "text": "إذا كانت الكريات الحمراء ضرورية في فرط الكريات البيضاء فناقش الأمر مع الأورام واستخدم كميات صغيرة؛ يحد RCH النقل إلى نحو **5--10 mL/kg** لتقليل خطر فرط اللزوجة. يوجّه فريق الأورام استعمال الراسبوريكاز/الألوبورينول وخفض الخلايا؛ تحقق من حالة G6PD قبل الراسبوريكاز لخطر انحلال الدم/ميتهيموغلوبينية الدم."
+    },
+    {
+     "source": "6f135e2b",
+     "text": "**متلازمة انحلال الورم:** توقعها قبل العلاج الكيميائي عند ضخامة الورم/ارتفاع تعداد الخلايا. راقب البوتاسيوم والفوسفات والكالسيوم وحمض البول والكرياتينين وECG؛ وتجنب إضافة البوتاسيوم إلى الإماهة المفرطة. عالج فرط بوتاسيوم الدم المهدد للحياة/اضطراب النظم الناجم عن نقص كالسيوم الدم وفق مسار شوارد الأطفال، وأشرك أمراض الكلى/PICU مبكرًا عند اضطراب الشوارد المقاوم للعلاج أو الفشل الكلوي."
     },
     {
      "source": "ac7dbcd8",
@@ -899,8 +1859,20 @@
      "text": "**3Q-HO14 | RCH (آخر تحديث، ديسمبر 2025) | أستراليا؛ كتلة منصفية عند الأطفال | بلا درجة | الصفحات المطبوعة: صفحة ويب بلا ترقيم / PDF ص 1، 2؛ 3Q_H07_RCH_MASA_MEDIASTINICA_2025.pdf:** **خطر تدهور تنفسي حاد؛ وقد تصبح حالة الطفل حرجة بسرعة.** ابحث عن صرير أو أزيز، وضيق نفس اضطجاعي، وألم عظمي، ووهط أو دوخة؛ وانصباب تأموري أو اندحاس (توسع الأوردة الوداجية، وخفوت أصوات القلب، وانخفاض ضغط الدم)؛ وانسداد الوريد الأجوف العلوي مع علامة بمبرتون (رفع الذراعين كلتيهما إلى جانبي الوجه: احتقان الوجه وزرقة وضائقة تنفسية)؛ وتضخم الأعضاء أو تضخم العقد اللمفية. دع الطفل يختار الوضعية المريحة و**لا تجبره أبدًا على الاستلقاء المسطح**. رتّب نقلًا عاجلًا إلى مستشفى أطفال من المستوى الثالث فيه أورام وعناية مركزة للأطفال. صورة صدر جانبية؛ فكّر في تصوير الصدر المقطعي، فقط إذا استطاع الطفل الاستلقاء المسطح براحة؛ ومخطط صدى القلب العاجل ورأي طب القلب إن توفرا. فكّر في مناقشة الأورام قبل سحب مزيد من الدم لتجنب تكرار السحب؛ وتشمل الفحوص قياس التدفق الخلوي للدم المحيطي، وقد يكون تشخيصيًا. يتطلب التهدئة والتخدير العام وكل إجراء باضع تخطيطًا دقيقًا بسبب مجرى الهواء. الإماهة حسب نصيحة الأورام؛ **لا كورتيكوستيرويدات دون استشارة الأورام**. [ملاحظة سلامة، غير مطبوعة: لا تعطي هذه الصفحات جرعة دواء ولا تسلسلًا لإنقاذ مجرى الهواء: غير قابل للتنفيذ. استدعِ طبيب تخدير أقدم والعناية المركزة للأطفال قبل أي تهدئة.]"
     },
     {
+     "source": "112ffd94",
+     "text": "**الداء المنجلي:** الحمى عالية الخطورة بسبب اللاطحالية الوظيفية؛ خذ الزروع وأعطِ سيفالوسبورين من الجيل الثالث IV سريعًا وفق مسار الداء المنجلي/الأمراض المعدية. يجب علاج ألم الصدر أو نقص أكسجة الدم أو الأعراض التنفسية باعتبارها **متلازمة الصدر الحادة** المحتملة، لا ألم انسداد وعائي غير مختلط."
+    },
+    {
+     "source": "1cf54054",
+     "text": "متلازمة الصدر الحادة: أكسجين (هدف RCH 2026 هو 95% أو أكثر، 3Q-HO13)، وتسكين، وإماهة حذرة، ومشورة مبكرة من PICU/أمراض الدم. المضادات الحيوية: يختلف الدليلان ولم يُختر أي منهما؛ يجمع الدليل الفرنسي 2025 دواءً ضد الجراثيم داخل الخلوية مع آخر ضد الجراثيم المقيّحة (3Q-HO07)؛ وينظر RCH 2026 في المضادات الحيوية إذا اشتُبه بشدة في التهاب رئوي ويعطي كل طفل محموم سيفالوسبورين من الجيل الثالث IV (3Q-HO13). تجنب فرط السوائل لأنه قد يفاقم مرض الرئة."
+    },
+    {
      "source": "6c4dd009",
      "text": "ألم الانسداد الوعائي في الداء المنجلي: أعطِ التسكين سريعًا؛ لا يطبع RCH جرعة مورفين في دليله للداء المنجلي. يطبع دليله للألم الحاد (أكتوبر 2024) 0.05 mg/kg IV أو تحت الجلد لعمر 1-12 شهرًا فقط، وجرعات مختلفة للأعمار الأخرى: انظر 3S-BU06 في `pediatric-burns` مع حدوده، ومسار الألم عند الأطفال. ينبغي أن تعيد الإماهة حجم الدم السوي، لا أن تسبب فرط إماهة عشوائيًا."
+    },
+    {
+     "source": "a5371193",
+     "text": "السكتة المنجلية/العجز العصبي الحاد: تصوير عصبي عاجل ومشورة أمراض الدم/الأعصاب؛ قد يلزم دعم بنقل الدم وتبادل الكريات الحمراء. لا تؤخر النقل إلى مركز متخصص أثناء علاج اضطرابات ABC."
     },
     {
      "source": "7063330d",
@@ -929,6 +1901,22 @@
     {
      "source": "b3e799f6",
      "text": "**3Q-HO09 | دليل McMaster 2026 | النزف الحرج في قلة الصفيحات المناعية | أطفال لديهم ITP مشتبه بها أو مؤكدة وصفيحات دون 20 x10^9/L ونزف حرج | الصفحات المطبوعة 5559، 5566-5569 / PDF ص 2، 9-12؛ 3Q_H12_MCMASTER_PTI_2026.pdf:** النزف الحرج: موقع حرج (داخل القحف، داخل القناة الشوكية، داخل العين مع فقد الرؤية، خلف الصفاق، التاموري، أو داخل العضل مع متلازمة الحيز)، أو عدم استقرار الدورة الدموية أو تدهور التنفس. أعطِ ما يلي معًا وفي أسرع وقت (توصيات قوية، يقين منخفض أو منخفض جدًا): ميثيل بريدنيزولون 30 mg/kg/يوم IV، حتى 1 g (لمدة 3 أيام في الملخص الخاص بالبالغين والأطفال، ص 5559)، أو ديكساميثازون 0.6 mg/kg/يوم IV لمدة 4 أيام، الحد الأقصى 40 mg/يوم؛ غلوبولين مناعي IV بمقدار 0.8-1.0 g/kg لمدة 1 أو 2 يوم متتاليين؛ نقل صفيحات (جرعة 1 على الأقل في الملخص نفسه؛ أعد تقييم الحاجة إلى المزيد)؛ حمض الترانيكساميك 10-15 mg/kg IV، الحد الأقصى 1 g، كل 8 h لمدة 1-3 أيام؛ ناهض مستقبل الثرومبوبويتين (روميبلوستيم 5-10 µg/kg SC)، ويستغرق تأثيره نحو 5 أيام. بديل الغلوبولين المناعي: مضاد D بمقدار 75 µg/kg مرة واحدة، فقط إذا كان Rh إيجابيًا وغير فاقد للطحال؛ تحذير مؤطَّر من انحلال الدم داخل الأوعية الذي قد يكون مميتًا؛ خطر التخثر المنتثر داخل الأوعية؛ الحذر عند وجود انحلال دم مناعي ذاتي نشط وفقر دم. بديل حمض الترانيكساميك: حمض الأمينوكابرويك، جرعة تحميل 100 mg/kg IV، الحد الأقصى 5 g، خلال 1 h، ثم جرعة صيانة أو إلى أن يُضبط النزف. العامل VII المفعّل: يُقترح عدم استخدامه إلا إذا غابت الخيارات الأخرى أو فشلت. استئصال الطحال العاجل: يُقترح عند فشل العلاجات الأخرى. [ملاحظات سلامة: لا تطبع توصيات الأطفال عدد أيام الميثيل بريدنيزولون ولا جرعة الصفيحات؛ وكلاهما من الملخص المشترك. لا جرعة صيانة من حمض الأمينوكابرويك للأطفال مطبوعة في الصفحات المقروءة: الصيانة غير قابلة للتنفيذ. مع البيلة الدموية قد يسبب حمض الترانيكساميك جلطات سادّة. من دون نزف حرج يجب عمومًا تجنب نقل الصفيحات. اتصل بأمراض الدم فورًا؛ هذا السطر ليس لقلة الصفيحات غير المختلطة ولا لقلة الصفيحات الناجمة عن السرطان أو علاجه.]"
+    },
+    {
+     "source": "af2589cc",
+     "text": "**حدود نقل الدم:** تختلف عتبات مكونات الدم في الأورام/الداء المنجلي عنها في النزف الكبير. اتبع `pediatric-blood-transfusion-major-hemorrhage` لجرعات المكونات فقط عند وجود فيزيولوجيا النزف؛ وإلا فاتبع إرشادات أمراض الدم الخاصة بالمرض."
+    },
+    {
+     "source": "e984c24f",
+     "text": "**التوفيق مع إرشادات الإنتان 2026:** في الإنعاش النشط اتبع `pediatric-sepsis`/SSC 2026 بكميات 10--20 mL/kg مع إعادة التقييم؛ أوقف عند فرط السوائل وصعّد الأدوية الفعالة وعائيًا/النقل عند الاستطباب. يبقى نص RCH القديم للأورام أعلاه بشأن 20 mL/kg/40 mL/kg مقارنة منسوبة إلى مصدرها، لا تسلسل بلعات إلزاميًا. الإماهة المفرطة في الأورام ليست بلعة لعلاج الصدمة ويجب تفصيلها حسب الخلل الكلوي/القلبي أو فرط السوائل."
+    },
+    {
+     "source": "17f33d87",
+     "text": "**حدود الأدوية الخاصة بالمرض:** الحد الأقصى للفانكومايسين 500 mg في قلة العدلات الحموية لدى RCH يختلف عن النشرة العامة للأطفال لدى RCH؛ حافظ على نظام الأورام المنسوب إلى مصدره واستخدم مراجعة اختصاصية/مراقبة دوائية TDM خاصة بالعمر والكلية، ولا سيما عند الرضع الصغار. الراسبوريكاز مضاد استطباب عند نقص G6PD؛ لا تعتبر حالة G6PD المجهولة اختبارًا سلبيًا. يتطلب اشتباه TLS تقييمًا اختصاصيًا عاجلًا؛ نقص كالسيوم الدم بلا أعراض ليس استطبابًا تلقائيًا لتعويض الكالسيوم. الحمى المستمرة وحدها لا تبرر التصعيد العشوائي للمضادات الحيوية."
+    },
+    {
+     "source": "940b5cfe",
+     "text": "**إيقاف المضادات الحيوية التجريبية في قلة العدلات الحموية عالية الخطورة، دليل عشوائي 2026:** في 88 نوبة (70 طفلًا، ثلاثة مراكز دنماركية؛ علاج كيميائي مكثف وتوقع استمرار ANC <0.5 x10^9/L مدة 7 أيام أخرى على الأقل) بلا عدوى موثقة ميكروبيولوجيًا، أدى إيقاف المضادات الحيوية IV بعد 48 h بلا حمى ومع الاستقرار السريري، مهما كان تعداد العدلات، إلى تقليل أيام المضادات خلال 28 يومًا مقارنة بالاستمرار حتى تعافي العدلات أو 10 أيام (8.1 مقابل 13.5؛ الفرق −4.0، 95% CI من −6.0 إلى −1.9). حدثت أحداث ضائرة خطيرة لدى 22% مقابل 21%؛ ولم تحدث وفيات ([10.1016/S2352-4642(26)00039-8](https://doi.org/10.1016/S2352-4642%2826%2900039-8)، الملخص). [ملاحظة سلامة، ليست توصية إرشادية: لم تكن للدراسة قوة كافية للأحداث الخطيرة النادرة. تتعلق بمرضى منومين يتلقون العلاج بالفعل ولا تتعلق أبدًا بقرار البدء: توقيت الجرعة الأولى أعلاه لم يتغير. يقرر فريق الأورام الإيقاف، لا قسم الطوارئ.]"
     },
     {
      "source": "5df95374",
