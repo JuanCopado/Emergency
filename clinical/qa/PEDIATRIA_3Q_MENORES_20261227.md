@@ -29,7 +29,17 @@ Auditor: OpenCode (deepseek-v4.1-flash-free); 40 de 40 errores de control detect
 | N3 | fr, 3Q-HO11 y 3Q-HO13 | «acute transfusion»: transfusión aguda, no urgente |
 | N4 | fr, it, de, ja, ko, ar, tr, ru, zh; 3Q-HO11, HO13 y HO15 | «not selected»: no elegida, en lugar de no preferida; en zh, también en la línea «Acute chest syndrome» |
 
+## Reauditoría de `a18ac471`, correcciones O1 a O4 y criterio de cierre
+
+Mismo auditor; 18 de 18 errores de control detectados. Ningún bloqueante; seis mayores de redacción. N2 y N4, correctas. Aprobado por el propietario el 27/12/2026 a las 13:09 (Bogotá), sin cambios de cifras:
+
+- **O1**, hindi, dos textos: «systemic compromise» queda solo en inglés hasta que lo traduzca un médico hablante de hindi. Sustituye a M4 y N1: los dos términos probados movían el criterio.
+- **O2**, francés, 3Q-HO11 y 3Q-HO13: transfusión en fase aguda.
+- **O3**, francés e italiano, 3Q-HO15: página consultada el 26 de diciembre.
+- **O4**, turco, 3Q-HO13: rango de líneas 3Q-HO06 a HO08, más directo.
+- **Criterio de cierre para traducciones, desde ahora:** bloquea la fusión lo que cambie qué se hace, a quién, cuándo, con qué fármaco, dosis o vía, o lo que invierta una negación o una elección entre guías. Lo demás se anota para la revisión médica del idioma, que sigue siendo obligatoria.
+
 ## Pendiente
 
-1. Reauditoría de N1 a N4, por quien no redactó, tradujo ni controló. Dictamen, en #209 y en la PR.
-2. Revisión médica de las traducciones. Ningún médico hablante nativo ha verificado M4, M5 ni N1 a N4.
+1. Última auditoría, de O1 a O4, por quien no redactó, tradujo ni controló. Dictamen, en #209 y en la PR.
+2. Revisión médica de las traducciones. Ningún médico hablante nativo ha verificado M5, N2 a N4 ni O2 a O4; en hindi falta traducir «systemic compromise».

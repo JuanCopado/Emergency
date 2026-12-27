@@ -164,7 +164,9 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
         def text(locale, start):
             return next(b['text'] for b in locales[locale]['blocks'] if b['text'].startswith(start))
         # 'Compromise' must not narrow to 'instability', nor 'distress' to 'failure'.
+        # Hindi keeps the English term alone until a Hindi-speaking physician translates it.
         self.assertEqual(sum('systemic compromise' in b['text'] for b in locales['hi']['blocks']), 2)
+        self.assertFalse(any('प्रणालीगत प्रभाव' in b['text'] or 'प्रणालीगत अस्थिरता' in b['text'] for b in locales['hi']['blocks']))
         self.assertNotIn('дыхательной недостаточности', text('ru', '**3Q-HO13 |'))
         self.assertNotIn('дыхательная недостаточность', text('ru', '**3Q-HO14 |'))
         old = {'fr': 'préférée', 'it': 'preferita', 'de': 'vorgezogen', 'ja': '優先しない', 'ko': '우선하지', 'ar': 'فضيل', 'tr': 'tercih edilmez', 'ru': 'не предпочтена', 'zh': '不优先'}
