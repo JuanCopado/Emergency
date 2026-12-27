@@ -58,13 +58,23 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
     def test_lossy_compression_has_no_general_amount_and_a_capture_cannot_be_checked(self):
         text = line(CT, '**3Z-AC01 |')
         self.has(text, 'revised 2022, amended 2023 (United States)', 'PDF p. 6-7, 10; IMP12_234_ACR.pdf', 'not written for photographs or screenshots',
-                 'only if the quality of the result is sufficient to reliably perform the clinical task',
-                 'makes no general statement on the type or amount that is appropriate', 'may be used under the direction of a qualified physician, with no reduction in clinical diagnostic performance',
-                 'The FDA requires a displayed image to be labelled', 'with approximately what compression ratio',
-                 'prior application of irreversible compression, processing or cropping should be indicated', 'preserve the correct patient orientation labels',
+                 "summarized in this project's own words, not a reproduction of the document",
+                 'only when the compressed image is still good enough for the clinical task in hand',
+                 'the standard declines to name a general method or amount',
+                 "may be used under a qualified physician's direction and must not lower clinical diagnostic performance",
+                 'an FDA requirement that a displayed image carry a notice saying whether lossy compression was applied and roughly at what ratio',
+                 'earlier lossy compression, processing or cropping be shown', 'must keep the patient-orientation labels correct',
+                 'where those data are available and can be calibrated to the acquisition device',
                  'unless such a record is supplied, these conditions cannot be checked',
                  'do not state that a screenshot or a secondary capture of CT or MRI is acceptable for diagnosis',
                  '"secondary capture" appears only for breast tomosynthesis')
+
+    def test_acr_sentences_are_not_reproduced(self):
+        text = line(CT, '**3Z-AC01 |')
+        for verbatim in ('only if the quality of the result is sufficient to reliably perform the clinical task',
+                         'make no general statement on the type or amount', 'Rotating or flipping',
+                         'must preserve the correct patient orientation labels'):
+            self.assertNotIn(verbatim, text)
 
     def test_notes_that_are_not_in_the_sources_are_labelled(self):
         for start, label in (('**3Z-RP01 |', '[Notes, not printed:'), ('**3Z-RP02 |', '[Safety note, not printed:'), ('**3Z-AC01 |', '[Safety notes, not printed:')):

@@ -77,3 +77,9 @@ Límites conocidos que no cambian, señalados por el auditor:
 - La p. 7 del ACR añade que la FDA no permite compresión irreversible en mamografía digital para conservación, transmisión o interpretación final. No se copia: la mamografía queda fuera de `ct-mri-screenshot`.
 - «R54» es un identificador interno del proyecto, no de las fuentes.
 - Las notas entre corchetes son inferencias de Claude sobre capturas y sobre el módulo, rotuladas «not printed».
+
+## Reescritura de 3Z-AC01 con palabras propias (26/12/2026)
+
+El ACR no autoriza la reproducción ni la modificación de sus parámetros de práctica y normas técnicas por entidades que no presten servicios de radiología (aviso impreso en sus documentos y en su web). Por decisión del propietario (19:05, Bogotá, #209/8107053326), 3Z-AC01 pasa a ser un resumen con palabras propias, con la fuente citada y sin cambiar ningún dato. La nota entre corchetes no cambia. Reauditoría del texto reescrito: pendiente.
+
+3Z-RP01 y 3Z-RP02 (RCR) no se tocan en este cambio. El PDF del RCR lleva «© The Royal College of Radiologists» y dice que el material se produce para uso interno de las especialidades en el Reino Unido; no imprime una licencia de reproducción. Decisión pendiente del propietario.
