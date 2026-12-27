@@ -6,7 +6,7 @@ import { drugs, getDrug } from '../data';
 import { LANGUAGES } from '../i18n';
 import { renderAt } from './render';
 
-afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); while (restore.length) restore.pop()!(); });
 /** Expected texts, written out so the test does not compare the interface with itself. */
 const TITLES: Record<string, string> = {
   fr: "Contre-indications",
@@ -58,12 +58,14 @@ const NOTE: Record<string, string> = {
 };
 const at = [{ path: '/calculator', element: <Calculator /> }];
 const withList = drugs.filter((d) => d.contraindications.length > 0).map((d) => d.id);
-const withoutList = drugs.filter((d) => d.contraindications.length === 0).map((d) => d.id);
+/** Every drug has its own list now: the notice stays as a guard, tested on a drug whose list is emptied for the test. */
+const emptied = (id: string) => { const drug = getDrug(id)!; const list = drug.contraindications; drug.contraindications = []; restore.push(() => { drug.contraindications = list; }); };
+const restore: (() => void)[] = [];
 
 describe('calculadora · contraindicaciones', () => {
-  it('tienen lista propia todos menos milrinona, fenilefrina y angiotensina II', () => {
-    expect([...withList].sort()).toEqual(['dexmedetomidine', 'dobutamine', 'dopamine', 'epinephrine', 'fentanyl', 'hydromorphone', 'ketamine', 'levosimendan', 'midazolam', 'morphine', 'norepinephrine', 'propofol', 'remifentanil', 'vasopressin']);
-    expect([...withoutList].sort()).toEqual(['angiotensin-ii', 'milrinone', 'phenylephrine']);
+  it('los 17 fármacos tienen lista propia', () => {
+    expect(withList).toHaveLength(17);
+    expect(drugs).toHaveLength(17);
   });
 
   it.each(withList)('%s: muestra todas, antes de las precauciones y de los datos', async (id) => {
@@ -76,7 +78,9 @@ describe('calculadora · contraindicaciones', () => {
       expect(block.compareDocumentPosition(screen.getByTestId(later)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it.each(withoutList)('%s: sin lista propia, lo dice en lugar de callar', async (id) => {
+  it('un fármaco sin lista propia lo dice en lugar de callar', async () => {
+    const id = 'milrinone';
+    emptied(id);
     await renderAt(`/calculator?drug=${id}`, at, 'en');
     const block = screen.getByTestId('calc-contraindications');
     expect(block).toHaveTextContent(NOT_LISTED.en!);
@@ -84,6 +88,7 @@ describe('calculadora · contraindicaciones', () => {
   });
 
   it('el aviso de lista ausente cambia al cambiar de fármaco', async () => {
+    emptied('milrinone');
     await renderAt('/calculator?drug=milrinone', at, 'es');
     expect(screen.getByTestId('calc-contraindications')).toHaveTextContent(NOT_LISTED.es!);
     fireEvent.change(screen.getByTestId('calc-drug'), { target: { value: 'levosimendan' } });
@@ -94,6 +99,7 @@ describe('calculadora · contraindicaciones', () => {
   });
 
   it.each(LANGUAGES.map((l) => l.code))('%s: aviso de lista ausente en su idioma', async (lang) => {
+    emptied('milrinone');
     await renderAt('/calculator?drug=milrinone', at, lang);
     expect(screen.getByTestId('calc-contraindications-not-listed')).toHaveTextContent(NOT_LISTED[lang]!);
   });
