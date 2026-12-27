@@ -30,7 +30,7 @@ describe('vasoactive drugs: contraindications in canon and app', () => {
     expect(note).toMatch(/^In life-threatening emergencies, contraindications are relative/);
     expect(canon('epinephrine')).toContain(note);
     expect(list.join(' ')).not.toContain('contraindications are relative');
-    expect(data.drugs.filter((d) => 'contraindicationsNote' in d).map((d) => d.id)).toEqual(['epinephrine']);
+    expect(data.drugs.filter((d) => 'contraindicationsNote' in d).map((d) => d.id)).toEqual(['epinephrine', 'hydromorphone']);
   });
   it.each(['norepinephrine', 'epinephrine'])('%s: says that the US label lists none, as a caution and not as a contraindication', (id) => {
     const note = drug(id).cautions.filter((c) => /^The US label .*lists no contraindications/.test(c));
