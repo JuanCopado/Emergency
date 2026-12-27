@@ -1,4 +1,84 @@
 {
+  "Hypersensitivity to milrinone or any of the excipients (Spanish label Corotrope, CIMA 58849, 10/2022, section 4.3).": [
+    "Hipersensibilidad a la milrinona o a alguno de los excipientes (ficha técnica española de Corotrope, CIMA 58849, 10/2022, apartado 4.3).",
+    "Hipersensibilidade à milrinona ou a qualquer dos excipientes (RCM espanhol do Corotrope, CIMA 58849, 10/2022, secção 4.3)."
+  ],
+  "Severe hypovolemia.": [
+    "Hipovolemia grave.",
+    "Hipovolemia grave."
+  ],
+  "The Spanish label Corotrope (section 4.4) warns that milrinone may worsen the obstruction in severe obstructive aortic or pulmonary valve disease or hypertrophic subaortic stenosis, and must not replace its surgical relief; it does not recommend milrinone in the acute phase of myocardial infarction.": [
+    "La ficha técnica española de Corotrope (apartado 4.4) advierte de que la milrinona puede agravar la obstrucción en la valvulopatía aórtica o pulmonar obstructiva grave o en la estenosis subaórtica hipertrófica, y no debe sustituir a su corrección quirúrgica; no recomienda la milrinona en la fase aguda del infarto de miocardio.",
+    "O RCM espanhol do Corotrope (secção 4.4) adverte que a milrinona pode agravar a obstrução na valvulopatia aórtica ou pulmonar obstrutiva grave ou na estenose subaórtica hipertrófica, e não deve substituir a sua correção cirúrgica; não recomenda a milrinona na fase aguda do enfarte do miocárdio."
+  ],
+  "Hypersensitivity to phenylephrine or any of the excipients (Spanish labels, section 4.3).": [
+    "Hipersensibilidad a la fenilefrina o a alguno de los excipientes (fichas técnicas españolas, apartado 4.3).",
+    "Hipersensibilidade à fenilefrina ou a qualquer dos excipientes (RCM espanhóis, secção 4.3)."
+  ],
+  "Severe hypertension or peripheral vascular disease, because of the risk of ischemic gangrene or vascular thrombosis.": [
+    "Hipertensión arterial grave o enfermedad vascular periférica, por el riesgo de gangrena isquémica o trombosis vascular.",
+    "Hipertensão arterial grave ou doença vascular periférica, pelo risco de gangrena isquémica ou trombose vascular."
+  ],
+  "Non-selective MAO inhibitors, also within 2 weeks after stopping them, because of the risk of paroxysmal hypertension and potentially fatal hyperthermia.": [
+    "Inhibidores no selectivos de la MAO, también en las 2 semanas posteriores a suspenderlos, por el riesgo de hipertensión paroxística e hipertermia potencialmente mortal.",
+    "Inibidores não seletivos da MAO, também nas 2 semanas após a sua suspensão, pelo risco de hipertensão paroxística e hipertermia potencialmente fatal."
+  ],
+  "Severe hyperthyroidism; the Spanish label Altan 0.1 mg/mL (CIMA 84988, 01/2020) lists hyperthyroidism without requiring it to be severe.": [
+    "Hipertiroidismo grave; la ficha técnica española de Altan 0,1 mg/mL (CIMA 84988, 01/2020) recoge el hipertiroidismo sin exigir que sea grave.",
+    "Hipertiroidismo grave; o RCM espanhol da Altan 0,1 mg/mL (CIMA 84988, 01/2020) indica o hipertiroidismo sem exigir que seja grave."
+  ],
+  "Of the US phenylephrine labels reviewed, one (Cardinal Health, revised 4/2025) lists no contraindications and the other (Hikma, revised 4/2024) lists only hypersensitivity to the product or its components.": [
+    "De las fichas técnicas de EE. UU. de la fenilefrina revisadas, una (Cardinal Health, revisión 4/2025) no recoge ninguna contraindicación y la otra (Hikma, revisión 4/2024) solo recoge la hipersensibilidad al producto o a sus componentes.",
+    "Das informações do medicamento dos EUA da fenilefrina revistas, uma (Cardinal Health, revisão 4/2025) não indica nenhuma contraindicação e a outra (Hikma, revisão 4/2024) indica apenas a hipersensibilidade ao produto ou aos seus componentes."
+  ],
+  "The Spanish labels (section 4.4) warn that phenylephrine may worsen heart failure in patients with severe heart failure or cardiogenic shock.": [
+    "Las fichas técnicas españolas (apartado 4.4) advierten de que la fenilefrina puede empeorar la insuficiencia cardiaca en pacientes con insuficiencia cardiaca grave o shock cardiogénico.",
+    "Os RCM espanhóis (secção 4.4) advertem que a fenilefrina pode agravar a insuficiência cardíaca em doentes com insuficiência cardíaca grave ou choque cardiogénico."
+  ],
+  "Hypersensitivity to angiotensin II or any of the excipients (EU label Giapreza, CIMA 1191384003, section 4.3).": [
+    "Hipersensibilidad a la angiotensina II o a alguno de los excipientes (ficha técnica europea de Giapreza, CIMA 1191384003, apartado 4.3).",
+    "Hipersensibilidade à angiotensina II ou a qualquer dos excipientes (RCM europeu do Giapreza, CIMA 1191384003, secção 4.3)."
+  ],
+  "The US label (Giapreza, revised 12/2021) lists no contraindications.": [
+    "La ficha técnica de EE. UU. (Giapreza, revisión 12/2021) no recoge ninguna contraindicación.",
+    "A informação do medicamento dos EUA (Giapreza, revisão 12/2021) não indica nenhuma contraindicação."
+  ],
+  "The EU label Giapreza (section 4.4) does not recommend it in cardiogenic shock or other non-distributive types of shock, because those patients were excluded from the clinical trials.": [
+    "La ficha técnica europea de Giapreza (apartado 4.4) no recomienda su uso en el shock cardiogénico ni en otros tipos de shock no distributivo, porque esos pacientes se excluyeron de los ensayos clínicos.",
+    "O RCM europeu do Giapreza (secção 4.4) não recomenda a sua utilização no choque cardiogénico nem noutros tipos de choque não distributivo, porque esses doentes foram excluídos dos ensaios clínicos."
+  ],
+  "If blood pressure falls markedly with milrinone, stop the infusion until it returns to normal and then resume at a lower rate if needed; use with caution if there was hypotension before treatment (Spanish labels, section 4.4).": [
+    "Si la presión arterial baja de forma importante con la milrinona, interrumpir la perfusión hasta que vuelva a valores normales y reanudarla después a menor ritmo si es necesario; usar con precaución si había hipotensión antes del tratamiento (fichas técnicas españolas, apartado 4.4).",
+    "Se a pressão arterial descer de forma importante com a milrinona, interromper a perfusão até voltar a valores normais e retomá-la depois a um ritmo inferior, se necessário; usar com precaução se existia hipotensão antes do tratamento (RCM espanhóis, secção 4.4)."
+  ],
+  "Milrinone may increase the ventricular rate in atrial flutter or fibrillation: consider prior digitalization or another drug that prolongs atrioventricular conduction (Spanish labels, section 4.4).": [
+    "La milrinona puede aumentar la frecuencia ventricular en el flutter o la fibrilación auricular: considerar la digitalización previa u otro fármaco que prolongue la conducción auriculoventricular (fichas técnicas españolas, apartado 4.4).",
+    "A milrinona pode aumentar a frequência ventricular no flutter ou na fibrilhação auricular: considerar a digitalização prévia ou outro fármaco que prolongue a condução auriculoventricular (RCM espanhóis, secção 4.4)."
+  ],
+  "Correct hypokalemia before or during milrinone: potassium loss from excessive diuresis may cause arrhythmias in digitalized patients (Spanish labels, section 4.4).": [
+    "Corregir la hipopotasemia antes o durante el tratamiento con milrinona: la pérdida de potasio por una diuresis excesiva puede causar arritmias en pacientes digitalizados (fichas técnicas españolas, apartado 4.4).",
+    "Corrigir a hipocaliemia antes ou durante o tratamento com milrinona: a perda de potássio por diurese excessiva pode causar arritmias em doentes digitalizados (RCM espanhóis, secção 4.4)."
+  ],
+  "Avoid extravasation of phenylephrine: it may cause tissue necrosis (Spanish labels, section 4.4).": [
+    "Evitar la extravasación de la fenilefrina: puede causar necrosis tisular (fichas técnicas españolas, apartado 4.4).",
+    "Evitar a extravasão da fenilefrina: pode causar necrose tecidular (RCM espanhóis, secção 4.4)."
+  ],
+  "The Spanish labels of phenylephrine are for hypotension during anesthesia, and one of them also for drug-induced hypotension; none names septic shock.": [
+    "Las fichas técnicas españolas de la fenilefrina son para la hipotensión durante la anestesia, y una de ellas también para la inducida por fármacos; ninguna nombra el shock séptico.",
+    "Os RCM espanhóis da fenilefrina são para a hipotensão durante a anestesia, e um deles também para a induzida por fármacos; nenhum menciona o choque séptico."
+  ],
+  "Peripheral ischemia has been reported with angiotensin II: use the lowest dose that maintains adequate mean arterial pressure and tissue perfusion (EU label, section 4.4).": [
+    "Se ha notificado isquemia periférica con la angiotensina II: usar la dosis más baja que mantenga una presión arterial media y una perfusión tisular adecuadas (ficha técnica europea, apartado 4.4).",
+    "Foi notificada isquemia periférica com a angiotensina II: usar a dose mais baixa que mantenha uma pressão arterial média e uma perfusão tecidular adequadas (RCM europeu, secção 4.4)."
+  ],
+  "Withdraw angiotensin II gradually: abrupt or premature withdrawal may cause hypotension or worsening of the underlying shock (EU label, section 4.4).": [
+    "Retirar la angiotensina II de forma gradual: la retirada brusca o prematura puede causar hipotensión o empeorar el shock de base (ficha técnica europea, apartado 4.4).",
+    "Retirar a angiotensina II de forma gradual: a retirada brusca ou prematura pode causar hipotensão ou agravar o choque subjacente (RCM europeu, secção 4.4)."
+  ],
+  "If pharmacological VTE prophylaxis is contraindicated, non-pharmacological prophylaxis may be considered (EU label, section 4.4).": [
+    "Si la profilaxis farmacológica de la TEV está contraindicada, se puede considerar la no farmacológica (ficha técnica europea, apartado 4.4).",
+    "Se a profilaxia farmacológica do TEV estiver contraindicada, pode considerar-se a não farmacológica (RCM europeu, secção 4.4)."
+  ],
   "Hypersensitivity to propofol, soy, peanut or any of the excipients (Spanish labels, section 4.3).": [
     "Hipersensibilidad al propofol, a la soja, al cacahuete o a alguno de los excipientes (fichas técnicas españolas, apartado 4.3).",
     "Hipersensibilidade ao propofol, à soja, ao amendoim ou a qualquer dos excipientes (RCM espanhóis, secção 4.3)."
@@ -703,9 +783,9 @@
     "Asociar profilaxis de tromboembolia venosa por mayor frecuencia de trombosis en el ensayo.",
     "Associar profilaxia do tromboembolismo venoso pela maior frequência de trombose no ensaio."
   ],
-  "Only if authorised, supplied and in local protocol; EU/Portuguese availability not verified here. SSC 2026 suggests norepinephrine over angiotensin II (conditional, very low certainty).": [
-    "Solo con autorización, suministro y protocolo local. Disponibilidad en la UE y Portugal sin verificar. SSC 2026 sugiere noradrenalina frente a angiotensina II (condicional, certeza muy baja).",
-    "Apenas com autorização, fornecimento e protocolo local. Disponibilidade na UE e em Portugal por verificar. A SSC 2026 sugere noradrenalina face a angiotensina II (condicional, certeza muito baixa)."
+  "Only if supplied and in local protocol. Giapreza is authorised in the EU and listed as marketed in Spain (CIMA, 12/2026); availability in Portugal not verified. SSC 2026 suggests norepinephrine over angiotensin II (conditional, very low certainty).": [
+    "Solo con suministro y protocolo local. Giapreza está autorizada en la UE y consta como comercializada en España (CIMA, 12/2026); disponibilidad en Portugal sin verificar. SSC 2026 sugiere noradrenalina frente a angiotensina II (condicional, certeza muy baja).",
+    "Apenas com fornecimento e protocolo local. O Giapreza está autorizado na UE e consta como comercializado em Espanha (CIMA, 12/2026); disponibilidade em Portugal por verificar. A SSC 2026 sugere noradrenalina face a angiotensina II (condicional, certeza muito baixa)."
   ],
   "Label (Giapreza): start 20 ng/kg/min.": [
     "Inicio según ficha de Giapreza, 20 ng/kg/min.",
