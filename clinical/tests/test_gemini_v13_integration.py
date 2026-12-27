@@ -12,6 +12,7 @@ import profile_integration_readiness as readiness  # noqa: E402
 PACK = ROOT / "references/closure-pack-20261130"
 PT = ROOT / "references/pt-infomed-v13"
 CLAUDE_REVISIONS = ROOT / "references/claude-profile-revisions-20261223.json"
+URAPIDIL_REVISIONS = ROOT / "references/claude-profile-revisions-20261226-urapidil.json"
 
 
 class GeminiV13(unittest.TestCase):
@@ -21,7 +22,7 @@ class GeminiV13(unittest.TestCase):
         self.assertEqual(len(manifest["reemitted_profiles"]), 8)
         rows = {r["profile_id"]: r for r in closure.p1_batches_report()["profiles"]}
         # A registered Claude Code revision may replace a Gemini file as current candidate only if it derives from that exact file.
-        revised = {r["base_sha256"]: r["file"] for r in json.loads(CLAUDE_REVISIONS.read_text(encoding="utf-8"))["revisions"]}
+        revised = {r["base_sha256"]: r["file"] for path in (CLAUDE_REVISIONS, URAPIDIL_REVISIONS) for r in json.loads(path.read_text(encoding="utf-8"))["revisions"]}
         # Number-format revisions (OP-06) derive from the file that was current, Gemini or Claude Code.
         cifras = {r["base_file"]: r["file"] for r in json.loads((ROOT / "references/claude-profile-revisions-20261223-cifras.json").read_text(encoding="utf-8"))["revisions"]}
         # Revisions with new accepted content over a number-format file (SRG-01 to SRG-05).
