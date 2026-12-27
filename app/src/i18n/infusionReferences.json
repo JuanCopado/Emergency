@@ -67,9 +67,9 @@
     "Uso como único fármaco para inducir la anestesia.",
     "Utilização como único fármaco para induzir a anestesia."
   ],
-  "Allergy or hypersensitivity to morphine (Spanish labels, section 4.3); some of these labels add other opioids.": [
-    "Alergia o hipersensibilidad a la morfina (fichas técnicas españolas, apartado 4.3); algunas de estas fichas añaden otros opioides.",
-    "Alergia ou hipersensibilidade à morfina (RCM espanhóis, secção 4.3); alguns destes RCM acrescentam outros opioides."
+  "Allergy or hypersensitivity to morphine or any of the excipients (Spanish labels, section 4.3); some of these labels add other opioids.": [
+    "Alergia o hipersensibilidad a la morfina o a alguno de los excipientes (fichas técnicas españolas, apartado 4.3); algunas de estas fichas añaden otros opioides.",
+    "Alergia ou hipersensibilidade à morfina ou a qualquer dos excipientes (RCM espanhóis, secção 4.3); alguns destes RCM acrescentam outros opioides."
   ],
   "Respiratory depression or severe obstructive respiratory disease.": [
     "Depresión respiratoria o enfermedad respiratoria obstructiva grave.",
@@ -87,9 +87,9 @@
     "Las fichas técnicas españolas de Serra (CIMA 37472 y 37473, 02/2026) añaden: asma bronquial; inhibidores de la MAO, también en los 10 días posteriores a suspenderlos; shock; anoxia, sobre todo con cianosis; y secreción bronquial excesiva.",
     "Os RCM espanhóis da Serra (CIMA 37472 e 37473, 02/2026) acrescentam: asma brônquica; inibidores da MAO, também nos 10 dias após a sua suspensão; choque; anóxia, sobretudo com cianose; e secreções brônquicas excessivas."
   ],
-  "The US label of morphine (Hospira, revised 12/2025) adds known or suspected gastrointestinal obstruction.": [
-    "La ficha técnica de EE. UU. de la morfina (Hospira, revisión 12/2025) añade la obstrucción gastrointestinal conocida o sospechada.",
-    "A informação do medicamento dos EUA da morfina (Hospira, revisão 12/2025) acrescenta a obstrução gastrointestinal conhecida ou suspeita."
+  "The US label of morphine (Hospira, revised 12/2025) adds known or suspected gastrointestinal obstruction, including paralytic ileus.": [
+    "La ficha técnica de EE. UU. de la morfina (Hospira, revisión 12/2025) añade la obstrucción gastrointestinal conocida o sospechada, incluido el íleo paralítico.",
+    "A informação do medicamento dos EUA da morfina (Hospira, revisão 12/2025) acrescenta a obstrução gastrointestinal conhecida ou suspeita, incluindo o íleo paralítico."
   ],
   "CIMA (Spain) lists no injectable hydromorphone. This list comes from the UK label Palladone 2 mg/mL (section 4.3, revised 11/2025).": [
     "CIMA (España) no recoge ninguna hidromorfona inyectable. Esta lista procede de la ficha técnica británica de Palladone 2 mg/mL (apartado 4.3, revisión 11/2025).",
@@ -119,9 +119,9 @@
     "Inhibidores de la MAO, también en las dos semanas posteriores a suspenderlos.",
     "Inibidores da MAO, também nas duas semanas após a sua suspensão."
   ],
-  "The US label of hydromorphone (Fresenius Kabi, revised 6/2026) adds: known or suspected gastrointestinal obstruction; hypersensitivity to sulfite-containing medicines; and, for the high-potency formulation, patients who are not opioid tolerant.": [
-    "La ficha técnica de EE. UU. de la hidromorfona (Fresenius Kabi, revisión 6/2026) añade: obstrucción gastrointestinal conocida o sospechada; hipersensibilidad a medicamentos con sulfitos; y, para la formulación de alta potencia, pacientes sin tolerancia a los opioides.",
-    "A informação do medicamento dos EUA da hidromorfona (Fresenius Kabi, revisão 6/2026) acrescenta: obstrução gastrointestinal conhecida ou suspeita; hipersensibilidade a medicamentos com sulfitos; e, para a formulação de alta potência, doentes sem tolerância aos opioides."
+  "The US label of hydromorphone (Fresenius Kabi, revised 6/2026) adds: known or suspected gastrointestinal obstruction; acute bronchial asthma without monitoring or resuscitation equipment; hypersensitivity to sulfite-containing medicines; and, for the high-potency formulation, patients who are not opioid tolerant.": [
+    "La ficha técnica de EE. UU. de la hidromorfona (Fresenius Kabi, revisión 6/2026) añade: obstrucción gastrointestinal conocida o sospechada; asma bronquial aguda sin monitorización o sin equipo de reanimación; hipersensibilidad a medicamentos con sulfitos; y, para la formulación de alta potencia, pacientes sin tolerancia a los opioides.",
+    "A informação do medicamento dos EUA da hidromorfona (Fresenius Kabi, revisão 6/2026) acrescenta: obstrução gastrointestinal conhecida ou suspeita; asma brônquica aguda sem monitorização ou sem equipamento de reanimação; hipersensibilidade a medicamentos com sulfitos; e, para a formulação de alta potência, doentes sem tolerância aos opioides."
   ],
   "Hypersensitivity to norepinephrine or any of the excipients (Spanish labels, section 4.3).": [
     "Hipersensibilidad a la noradrenalina o a alguno de los excipientes (fichas técnicas españolas, apartado 4.3).",

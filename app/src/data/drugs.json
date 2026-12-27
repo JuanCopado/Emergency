@@ -711,10 +711,10 @@
         "Morphine also releases histamine.",
         "Accumulation of active metabolites in renal/hepatic dysfunction.",
         "Verify local restrictions before use.",
-        "The US label of morphine (Hospira, revised 12/2025) adds known or suspected gastrointestinal obstruction."
+        "The US label of morphine (Hospira, revised 12/2025) adds known or suspected gastrointestinal obstruction, including paralytic ileus."
       ],
       "contraindications": [
-        "Allergy or hypersensitivity to morphine (Spanish labels, section 4.3); some of these labels add other opioids.",
+        "Allergy or hypersensitivity to morphine or any of the excipients (Spanish labels, section 4.3); some of these labels add other opioids.",
         "Respiratory depression or severe obstructive respiratory disease.",
         "Epidural or intrathecal route if there is infection at the injection site or a severe coagulation disorder.",
         "Some Spanish presentations by B. Braun (CIMA 82748, 82749 and 82750, 10/2024) add: acute bronchial asthma; MAO inhibitors, also within 14 days after stopping them; shock; head injury or raised intracranial pressure; coma; acute or severe liver disease; renal or biliary tract spasm; risk of paralytic ileus; ulcerative colitis; and acute alcoholism.",
@@ -759,7 +759,7 @@
       "cautions": [
         "Verify the product strength (high-potency hydromorphone presentations exist) and local restrictions before use.",
         "Accumulation in renal/hepatic dysfunction.",
-        "The US label of hydromorphone (Fresenius Kabi, revised 6/2026) adds: known or suspected gastrointestinal obstruction; hypersensitivity to sulfite-containing medicines; and, for the high-potency formulation, patients who are not opioid tolerant."
+        "The US label of hydromorphone (Fresenius Kabi, revised 6/2026) adds: known or suspected gastrointestinal obstruction; acute bronchial asthma without monitoring or resuscitation equipment; hypersensitivity to sulfite-containing medicines; and, for the high-potency formulation, patients who are not opioid tolerant."
       ],
       "contraindicationsNote": "CIMA (Spain) lists no injectable hydromorphone. This list comes from the UK label Palladone 2 mg/mL (section 4.3, revised 11/2025).",
       "contraindications": [

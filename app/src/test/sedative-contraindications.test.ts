@@ -19,13 +19,19 @@ const TERMS: Record<string, string[]> = {
   ketamine: ['Hypersensitivity to ketamine', 'rise in blood pressure could be a serious hazard', 'Eclampsia or preeclampsia'],
   fentanyl: ['other opioids', 'Respiratory failure without mechanical ventilation (Spanish label Kalceks', 'Fentanest (CIMA 41764, 02/2024) adds: traumatic brain injury, raised intracranial pressure or coma; and children under 2 years', 'other Spanish labels reviewed do not list them'],
   remifentanil: ['Epidural or intrathecal injection, because the product contains glycine', 'other fentanyl analogues', 'only drug to induce anesthesia'],
-  morphine: ['Respiratory depression or severe obstructive respiratory disease', 'infection at the injection site or a severe coagulation disorder', 'acute bronchial asthma', 'within 14 days', 'head injury or raised intracranial pressure', 'coma', 'liver disease', 'renal or biliary tract spasm', 'paralytic ileus', 'ulcerative colitis', 'acute alcoholism', 'within 10 days', 'anoxia, especially with cyanosis', 'excessive bronchial secretions'],
+  morphine: ['hypersensitivity to morphine or any of the excipients', 'Respiratory depression or severe obstructive respiratory disease', 'infection at the injection site or a severe coagulation disorder', 'acute bronchial asthma', 'within 14 days', 'head injury or raised intracranial pressure', 'coma', 'liver disease', 'renal or biliary tract spasm', 'paralytic ileus', 'ulcerative colitis', 'acute alcoholism', 'within 10 days', 'anoxia, especially with cyanosis', 'excessive bronchial secretions'],
   hydromorphone: ['Hypersensitivity', 'hypoxia or hypercapnia', 'chronic obstructive pulmonary disease', 'severe bronchial asthma', 'Coma or cor pulmonale', 'Acute abdomen or paralytic ileus', 'within two weeks'],
 };
 describe('sedatives and opioids: contraindications in canon and app', () => {
   it.each(Object.keys(TERMS))('%s: every term of the label, and the same sentences in both', (id) => {
     for (const term of TERMS[id]!) expect(list(id)).toContain(term);
     for (const text of drug(id).contraindications) expect(canon(id)).toContain(text);
+  });
+  it.each(Object.keys(TERMS))('%s: the canon list holds no sentence that the app leaves out', (id) => {
+    const start = id === 'morphine' ? '**Morphine:** ' : id === 'hydromorphone' ? '**Hydromorphone:** ' : 'owner decisions CS-0 to CS-7, 2026-12-26): ';
+    let rest = canon(id).slice(canon(id).indexOf(start) + start.length).split(/ (?:US label read on DailyMed|UK label: emc)/)[0]!;
+    for (const text of [drug(id).contraindicationsNote ?? '', ...drug(id).contraindications, ...drug(id).cautions]) rest = rest.replace(text, '');
+    expect(rest.trim()).toBe('');
   });
   it('morphine: each MAO inhibitor interval stays with its own label', () => {
     const [braun, serra] = ['B. Braun', 'Serra'].map((name) => drug('morphine').contraindications.filter((c) => c.includes(name)));
@@ -41,7 +47,7 @@ describe('sedatives and opioids: contraindications in canon and app', () => {
     expect(note).toMatch(/^CIMA \(Spain\) lists no injectable hydromorphone\. This list comes from the UK label Palladone 2 mg\/mL/);
     expect(canon('hydromorphone')).toContain(note);
   });
-  it.each([['propofol', 'anaphylaxis to eggs'], ['midazolam', 'acute narrow-angle glaucoma'], ['morphine', 'gastrointestinal obstruction'], ['hydromorphone', 'high-potency formulation, patients who are not opioid tolerant']])('%s: what only the US label adds is a caution, with its country', (id, term) => {
+  it.each([['propofol', 'anaphylaxis to eggs'], ['midazolam', 'acute narrow-angle glaucoma'], ['morphine', 'gastrointestinal obstruction'], ['hydromorphone', 'gastrointestinal obstruction'], ['hydromorphone', 'acute bronchial asthma without monitoring'], ['hydromorphone', 'sulfite'], ['hydromorphone', 'high-potency formulation, patients who are not opioid tolerant']])('%s: what only the US label adds is a caution, with its country', (id, term) => {
     const note = drug(id).cautions.filter((c) => c.includes(term) && c.startsWith('The US label'));
     expect(note).toHaveLength(1);
     expect(canon(id)).toContain(note[0]);
