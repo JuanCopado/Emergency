@@ -44,7 +44,7 @@ class SahProfileV3(unittest.TestCase):
             self.assertIs(CURRENT[flag], False, flag)
         self.assertEqual(readiness.detect_defects(CURRENT), [])
         row = next(r for r in closure.p1_batches_report(batches=(3,))["profiles"] if r["profile_id"] == REVISION["profile_id"])
-        self.assertEqual(row["file"], "profile_admission_ready_tx_ich_and_sah_adult_v4_claude.json")
+        self.assertEqual(row["file"], "profile_admission_ready_tx_ich_and_sah_adult_v5_claude.json")
 
     def test_the_ich_part_and_the_nimodipine_dose_are_unchanged(self):
         self.assertEqual(_strata(CURRENT)[0], _strata(BASE)[0])
