@@ -27,9 +27,16 @@ def _has_words(text, term):
     """Whole words only; a final plural s is the same name."""
     return f" {term} " in f" {text} " or f" {term}s " in f" {text} "
 
+_STRENGTH=re.compile(r"\d+(?:[.,]\d+)?\s*[a-zµ]*\s*/\s*(?:\d+(?:[.,]\d+)?\s*)?(?:ml|mg|kg|g|h|d|dia|dias|day|dose|dosis|toma)\b|\d+(?:[.,]\d+)?\s*/\s*\d+",re.I)
+_SEPARATORS=re.compile(r"(?<!\d),|,(?!\d)|[;/+&()\n]|\.(?=\s|$)|\s-\s|\s(?:y|e|and|con|com|with|o|ou|or|ni|nem|nor)\s",re.I)
+
 def _fragments(value):
-    """Separate names written together: «penicilina y marca X», «A; B», «A/B»."""
-    return [part for part in map(_norm,re.split(r"[,;/+\n]|\s(?:y|e|and)\s",str(value))) if part]
+    """Separate names written together: «penicilina y marca X», «A; B», «A/B».
+
+    Strengths such as 100 mg/ml are not names. Text in another script is kept as written.
+    """
+    parts=_SEPARATORS.split(_STRENGTH.sub(" ",str(value)))
+    return [_norm(part) or part.strip() for part in parts if any(ch.isalpha() for ch in part)]
 
 def _recognised(text, rules):
     """Medicines named in free text (Spanish, Portuguese or English), as registry names."""
@@ -48,6 +55,11 @@ def _written(item):
         return item.get("substance") or item.get("drug") or item.get("name") or item.get("active_ingredient") or ""
     return item
 
+def _describes_reaction(text, rules):
+    """The fragment names a severe reaction, not a medicine."""
+    return (any(term in text for term in rules.get("severe_reaction_terms",[])) or
+            any(_has_words(text,term) for term in rules.get("severe_reaction_words",[])))
+
 def _recorded_allergy(item, rules):
     """Ingredients, drug classes and severity stated by one allergy entry."""
     a=_allergy_parts(item)
@@ -65,7 +77,7 @@ def _recorded_allergy(item, rules):
         classes.discard("beta_lactam")
     none_known=not a["class"] and a["substance"] in rules.get("no_allergy_statements",[])
     unread=not none_known and (not (names or classes) or
-                               any(not any(read(part)) for part in _fragments(_written(item))))
+                               any(not any(read(part)) and not _describes_reaction(part,rules) for part in _fragments(_written(item))))
     words=" ".join((a["substance"],a["severity"],a["phenotype"])).replace("_"," ")
     severe=(a["severity"] in {"severe","anaphylaxis","life_threatening"} or
             a["phenotype"] in {"immediate_severe","anaphylaxis","scar","sjs","ten","dress","agep"} or
@@ -282,7 +294,7 @@ def _unrecognised_medicines(active, registry, rules, alerts):
     known={_norm(entry["drug"]) for entry in registry["entries"]}
     for item in active:
         name=_med_name(item)
-        if name in known or _med_classes(item):
+        if name in known or name in rules.get("no_medication_statements",[]) or _med_classes(item):
             continue
         if any(not _recognised(part,rules) and part not in known for part in _fragments(item.get("name") or _written(item) if isinstance(item,dict) else item)):
             alerts.append(_alert("CAUTION","MEDICATION_NOT_RECOGNISED",

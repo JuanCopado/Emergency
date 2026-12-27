@@ -1201,7 +1201,11 @@
     "edema de glotis",
     "laringoespasmo",
     "laryngospasm",
-    "glottic edema"
+    "glottic edema",
+    "necrolise",
+    "edema de glote",
+    "edema da glote",
+    "laringospasmo"
   ],
   "plausibility_limits": {
     "note": "Project limits to stop typing errors; not growth percentiles and not printed in a source.",
@@ -1250,7 +1254,8 @@
     "scar",
     "inmediata",
     "imediata",
-    "immediate"
+    "immediate",
+    "net"
   ],
   "no_allergy_statements": [
     "nkda",
@@ -1267,6 +1272,24 @@
     "no refiere alergias",
     "nenhuma",
     "sem alergias",
-    "sem alergias conhecidas"
+    "sem alergias conhecidas",
+    "no conocidas",
+    "no refiere",
+    "niega alergias",
+    "nao conhecidas",
+    "nao refere",
+    "nega alergias"
+  ],
+  "no_medication_statements": [
+    "no",
+    "none",
+    "nada",
+    "ninguna",
+    "ninguno",
+    "nenhuma",
+    "nenhum",
+    "sin medicacion",
+    "sem medicacao",
+    "no medication"
   ]
 }

@@ -53,6 +53,23 @@ class NamesInThreeLanguages(unittest.TestCase):
             self.assertNotIn('ALLERGY_BETA_LACTAM',
                              codes(CEFA, 'STOP', allergies=[{'substance': 'penicillin', 'phenotype': phenotype}]))
 
+    def test_severe_reactions_in_portuguese_and_abbreviated(self):
+        for text in ('penicilina, necrólise epidérmica', 'NET por penicilina', 'edema de glote por penicilina',
+                     'edema da glote, penicilina', 'laringospasmo penicilina'):
+            with self.subTest(text=text):
+                self.assertIn('ALLERGY_BETA_LACTAM', codes(CEFA, 'STOP', allergies=[text]))
+
+    def test_second_unknown_name_is_never_silent(self):
+        for text in ('penicilina. Marcax', 'penicilina (Marcax)', 'penicilina - Marcax', 'penicilina & Marcax',
+                     'penicilina con Marcax', 'penicilina ou Marcax', 'penicilina y 布洛芬'):
+            with self.subTest(text=text):
+                self.assertIn('ALLERGY_NOT_RECOGNISED', codes(IBU, 'ALERT', allergies=[text]))
+
+    def test_strengths_and_no_medication_are_not_unknown_names(self):
+        for text in ('Apiretal 100 mg/ml', 'Dalsy 20 mg/ml', 'salbutamol 2 puff/4 h', 'ninguna', 'no', 'nada'):
+            self.assertNotIn('MEDICATION_NOT_RECOGNISED', codes(AMOX, active_medications=[text]), text)
+        self.assertIn('MEDICATION_NOT_RECOGNISED', codes(AMOX, active_medications=['Apiretal 500 mg/Marcax']))
+
     def test_unrelated_allergy_does_not_block(self):
         self.assertFalse(evaluate(PARA, child(allergies=['ibuprofeno', 'penicilina']))['blocked'])
         self.assertFalse(evaluate(IBU, child(allergies=['paracetamol']))['blocked'])
