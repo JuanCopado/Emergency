@@ -134,6 +134,18 @@ class DetectionTests(unittest.TestCase):
         self.assertEqual(noted["status"], gcd.UNCHANGED)
         self.assertEqual(noted["documented"][0]["doi"], BRADY_FIX)
 
+    def test_correction_cited_by_its_short_number_is_listed_apart(self):
+        """Los módulos escriben a veces «correction 1485» o «Correction notices ehad776», sin DOI."""
+        for text, expected in (("with correction 0721 where cited", gcd.UNCHANGED),
+                               ("page 721; correction pending", gcd.CHANGED)):
+            with self.subTest(text=text):
+                item = run({"a": module(f"{BRADY}. {text}")}, FakeClient([MEDLINE]))["modules"]["a"]
+                self.assertEqual(item["status"], expected)
+                self.assertEqual(len(item["documented"]) + len(item["changes"]), 1)
+        self.assertTrue(gcd.cited_by_number("10.1093/eurheartj/ehad776", "Correction notices ehad776 (p. 1) and ehae877"))
+        self.assertTrue(gcd.cited_by_number("10.1093/eurheartj/ehae877", "Correction notices ehad776 (p. 1) and ehae877"))
+        self.assertFalse(gcd.cited_by_number(None, "correction 1485"))
+
     def test_a_longer_doi_does_not_hide_a_shorter_one(self):
         report = run({"a": module(BRADY)}, FakeClient([MEDLINE]), f"acta: {BRADY_FIX}9")
         self.assertEqual(report["modules"]["a"]["status"], gcd.CHANGED)

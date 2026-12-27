@@ -35,7 +35,7 @@ Se probó con ocho guías antiguas y la que sustituyó a cada una: sepsis SSC, f
 
 Sin consultas fallidas. 25 módulos con cambios que revisar, 71 sin cambios detectados y 36 sin fuente comprobable.
 
-**Correcciones publicadas que no constaban en el proyecto. Contenido sin leer: se desconoce si afectan a lo que dice cada módulo.**
+**Veinte correcciones publicadas cuyo DOI no constaba en el proyecto.** Rectificación: tres de ellas, de `infective-endocarditis`, sí estaban leídas; el módulo las cita como «correction 1485», «correction 0955» y «ehad776». El detector reconoce ahora esas citas y las muestra como ya anotadas. El resultado de buscar las veinte está en [CORRECCIONES_GUIAS_20261227.md](CORRECCIONES_GUIAS_20261227.md).
 
 | Guía o estudio citado | Corrección | Módulos |
 |---|---|---|

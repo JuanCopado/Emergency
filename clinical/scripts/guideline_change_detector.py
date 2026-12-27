@@ -300,6 +300,16 @@ def _is_known(change: dict, known: tuple[set[str], set[str]]) -> bool:
     return change["doi"] in known[0] or change["pmid"] in known[1]
 
 
+def cited_by_number(doi: str | None, text: str) -> bool:
+    """El módulo nombra la corrección sin DOI: «correction 1485», «Correction notices ehad776»."""
+    code = re.split(r"[./]", doi)[-1].lstrip("0") if doi else ""
+    if len(code) < 3:
+        return False
+    # Un número suelto puede ser una página: tiene que ir justo detrás de «correction».
+    gap = r"\s+" if code.isdigit() else r"\b[^\n]{0,80}?\b"
+    return re.search(rf"(?:correction|erratum|corrección)(?: notices?)?{gap}0*{re.escape(code)}\b", text, re.I) is not None
+
+
 def _article_changes(item: dict, source: str) -> list[dict]:
     changes = [{**notice, "source": source} for notice in item["notices"]]
     if "Retracted Publication" in item["types"] and not any(n["kind"].startswith("retract") for n in item["notices"]):
@@ -354,7 +364,9 @@ def detect(modules: dict, documented: str, client) -> dict:
             for change in _article_changes(item, doi) + _newer_changes(newer.get(item["pmid"], []), doi, since):
                 if not _is_known(change, own):
                     found.setdefault(change["doi"] or change["pmid"] or change["text"], change)
-        changes = [change for change in found.values() if not _is_known(change, everywhere)]
+        noted = {key for key, change in found.items()
+                 if _is_known(change, everywhere) or cited_by_number(change["doi"], entry["text"])}
+        changes = [change for key, change in found.items() if key not in noted]
         changes += _nice_changes(codes, dates, entry["last_checked"])
         pmids = {articles[doi]["pmid"] for doi in dois & set(articles)}
         failed = sorted((dois | pmids) & pubmed.failed) + sorted(codes & set(nice_problems))
@@ -362,7 +374,7 @@ def detect(modules: dict, documented: str, client) -> dict:
             "last_checked": entry["last_checked"].isoformat(),
             "status": _status(changes, bool(failed), len(pmids) + len(codes & set(dates))),
             "changes": changes,
-            "documented": [change for change in found.values() if _is_known(change, everywhere)],
+            "documented": [change for key, change in found.items() if key in noted],
             "checked": sorted(dois & set(articles)) + sorted(codes & set(dates)),
             "not_found": sorted(dois - set(articles) - pubmed.failed),
             "failed": failed,
@@ -396,7 +408,7 @@ def render(report: dict) -> str:
             lines += ["", f"## {status.capitalize()}", "", ", ".join(names)]
     noted = [f"- `{name}`, {_lines(change)[2:]}" for name, item in modules.items() for change in item["documented"]]
     if noted:
-        lines += ["", "## Ya anotado en el proyecto, pero no citado en el módulo", "",
+        lines += ["", "## Ya anotado en el proyecto, sin su DOI en el módulo", "",
                   "Anotado no significa leído: puede constar como pendiente.", "", *noted]
     return "\n".join(lines) + "\n"
 
