@@ -2033,7 +2033,7 @@ class ModularCoreTests(unittest.TestCase):
         ): self.assertIn(invariant, module)
 
     def test_v136_pediatric_burn_calculator(self):
-        p = pediatric_burn_plan(20, 15, hours_since_burn=2)
+        p = pediatric_burn_plan(20, 15, hours_since_burn=2, prior_iv_fluid_ml=0, age_months=72)
         self.assertAlmostEqual(p['resuscitation_24h_ml'], 900.0)
         self.assertAlmostEqual(p['first_half_ml'], 450.0)
         self.assertAlmostEqual(p['first_phase_rate_ml_h'], 75.0)
