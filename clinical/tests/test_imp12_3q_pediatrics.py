@@ -126,6 +126,12 @@ class PaediatricAdrenalAndHaematologyLines(unittest.TestCase):
         self.has(line(HEMONC, '**3Q-HO15 |'), 'neither selected', 'the table prints only the second reason: internal discrepancy', 'after 24-48 h', '24-72 h in 3Q-HO02',
                  'more than 72 h here and 96 h or more in 3Q-HO02', 'without delaying the first antibiotic', 'not to the emergency department', 'not executable')
 
+    def test_sickle_morphine_figure_is_limited_to_the_printed_age(self):
+        text = line(HEMONC, 'Sickle vaso-occlusive pain')
+        self.has(text, 'RCH prints no morphine dose in its sickle-cell guideline', '0.05 mg/kg IV or subcutaneous only for 1-12 months', 'see 3S-BU06 in `pediatric-burns`')
+        self.assertNotIn('RCH includes morphine', load(ROOT, HEMONC))
+        self.has(line('pediatric-burns', '**3S-BU06 |'), 'under 1 month 0.025 mg/kg', '1–12 months 0.05 mg/kg', 'over 12 months up to 0.2 mg/kg (maximum 5–10 mg')
+
 
 if __name__ == '__main__':
     unittest.main()
