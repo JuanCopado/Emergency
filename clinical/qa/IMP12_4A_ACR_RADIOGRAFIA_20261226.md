@@ -59,6 +59,8 @@ Límites señalados por el auditor que no cambian: título, año y paginación n
 | R3, media | 4A-CX01 | «should show», no «is complete only if» |
 | R4, baja | 4A-EX01 | «of the pelvis», sin «whole» |
 
-Segunda reauditoría, sobre el texto corregido: pendiente.
+Segunda reauditoría (Codex, `1693a8a2`): control 5 de 5 y la frase literal; **FAVORABLE CON OBSERVACIONES**; los juegos de proyecciones coinciden con la tabla. Seis ajustes aplicados después: dispositivos «que no se han movido» (no «cambiado»); dos pasajes aún próximos al original, reformulados; «poca o ninguna evidencia»; «cadera afectada»; probabilidad «significativa» y morbimortalidad perioperatoria en el preoperatorio; «should not take the place» en vez de «does not accept».
+
+Tercera reauditoría, sobre el texto final: pendiente.
 
 Sin fusión hasta reauditoría y nuevo sí expreso del propietario.
